@@ -46,16 +46,45 @@ tavolo sono in [`CHECKLIST-TRASCRIZIONE-SERATA.md`](CHECKLIST-TRASCRIZIONE-SERAT
 | Vuoi | Aggiungi |
 |---|---|
 | La prova di un minuto, prima della serata | `--prova 60` (scrive nella sottocartella `prova/`) |
-| Un microfono diverso da quello di sistema | `--sorgente N`, col numero di `wpctl status` |
+| Un microfono diverso da quello di sistema | `--sorgente N`, mai 0 (esce con 2). Il numero di `wpctl status` non è verificato: l'help di `pw-record` dice che `--target` vuole il serial o il nome, e lo dice la prova di 60 secondi. In alternativa il serial o il `node.name` di `wpctl inspect N` |
 | Fermarti e riprendere senza trascrivere | `--solo-registra`; l'ultima volta senza, e le parti si uniscono |
+| Unire e trascrivere le parti già registrate, a microfono chiuso | `--senza-registrare --out CARTELLA` |
 
 Se whisper, ffmpeg o il modello mancano, il comando lo dice **prima** e
 registra lo stesso: l'audio della serata non si rifà, la trascrizione sì. Il
 resto della guida spiega i pezzi uno per uno.
 
-**Non provato sul PC del DM.** Nel container non c'è microfono: `pw-record` e
-la scheda sono stati sostituiti da finti nei test. La prova di un minuto serve
-a questo.
+Cosa fa da solo, e cosa no:
+
+- **A inizio serata** avvisa se ci sono meno di 3 GB liberi (non blocca). Una
+  serata di 4 ore pesa 0,6-0,8 GB di FLAC, ma con il WAV della trascrizione e
+  l'unione delle parti ne servono circa 2.
+- **Ogni minuto** scrive i MB; sotto 500 MB liberi aggiunge «DISCO QUASI PIENO».
+  `pw-record` non segnala da solo il disco pieno.
+- **Se `pw-record` esce da solo** a metà serata (non è Ctrl-C) stampa «IL
+  REGISTRATORE SI E' FERMATO DA SOLO», non trascrive ed esce con 1. L'audio
+  resta. Rilanciando lo stesso comando la registrazione riprende in una parte
+  nuova, numerata dopo la più alta che c'è, e a fine serata le parti si
+  uniscono. L'unione scrive su un file provvisorio e sostituisce `serata.flac`
+  solo se riesce.
+- **Una parte sotto i 2048 byte** (tipico di una sorgente sbagliata) è un
+  errore: la parte viene tolta ed esce con 1.
+- **Ctrl-C durante la trascrizione** esce con 130; un errore di ffmpeg o di
+  whisper esce con 1. In tutti e due i casi l'audio è salvo e l'ultima riga è
+  il comando per riprovare.
+
+**Non provato sul PC del DM.** Il comando è girato solo con `pw-record`,
+ffmpeg e whisper finti nei test: mai su un microfono vero, mai sulla scheda,
+mai su quel PC. La prova di un minuto serve a questo.
+
+**Limiti noti, non risolti:**
+
+- rilanciare `trascrivi` sovrascrive `bozza-session.md`: chi l'ha già corretta
+  a mano la copi prima;
+- gli avvisi sono solo sul terminale, senza suono: se non lo guardi, non li
+  vedi;
+- chiudere il terminale o un SIGKILL può far perdere l'ultimo pezzo
+  dell'audio.
 
 ---
 
@@ -71,7 +100,8 @@ Bazzite usa PipeWire, e `pw-record` c'è già. Il comando `serata` qui sopra
 lo lancia per te; a mano è così:
 
 ```bash
-wpctl status                       # sotto «Sources» trova il numero del microfono, es. 57
+wpctl status                       # sotto «Sources» trova l'id del microfono, es. 57
+wpctl inspect 57                   # il serial o il node.name, se l'id non basta
 mkdir -p ~/RumblingStone-serate/2026-11-20
 pw-record --target 57 --rate 48000 --channels 1 \
     ~/RumblingStone-serate/2026-11-20/serata.flac
@@ -242,9 +272,16 @@ La misura vera è la tua serata.
 
 | Sintomo | Cosa fare |
 |---|---|
-| `serata`: «IL FILE NON CRESCE» | Il microfono non registra: Ctrl-C, `wpctl status`, rilancia con `--sorgente N` |
+| `serata`: «IL FILE NON CRESCE» | Il microfono non registra (o il disco è pieno): Ctrl-C, `wpctl status`, rilancia con `--sorgente N`, mai 0. Se l'id non funziona, prova il serial o il `node.name` di `wpctl inspect N` |
+| `serata`: «IL REGISTRATORE SI E' FERMATO DA SOLO» | `pw-record` è uscito senza Ctrl-C. Nessuna trascrizione, uscita 1, l'audio è salvo. Rilancia lo stesso comando: la parte nuova si unisce alle precedenti. Se la serata è finita lì, il comando stampato sotto (con `--senza-registrare`) unisce e trascrive quello che c'è senza aprire il microfono |
+| `serata`: «non ha registrato niente», parte tolta | La parte pesava meno di 2048 byte: di solito la sorgente è sbagliata. Controlla `wpctl status` e rilancia con `--sorgente N` |
+| `serata`: «--sorgente 0 non collega nessun microfono» | Uscita 2. Togli `--sorgente`, o dai il `node.name` o il serial di `wpctl inspect N` |
+| `serata`: «Poco spazio libero» all'avvio | Meno di 3 GB: non blocca. Libera spazio o usa `--out` su un altro disco |
+| `serata`: «DISCO QUASI PIENO» | Meno di 500 MB liberi: libera spazio subito, `pw-record` non avvisa da solo |
+| `serata`: «Unione delle parti fallita» | Le `parte-NN.flac` sono salve e `serata.flac` di prima non è toccato. Libera spazio, poi copia il comando stampato: `serata --consenso --senza-registrare --out CARTELLA --data DATA` riprova l'unione e trascrive, senza registrare altro |
 | `serata`: `Manca pw-record` | Sei nella distrobox senza `pipewire-utils`: installalo (§2) o lancia fuori dalla distrobox con `--whisper` |
-| Ctrl-C premuto due volte, trascrizione interrotta | L'audio è salvo in `parte-NN.flac`: il comando per riprovare è nell'ultima riga stampata |
+| Ctrl-C durante la trascrizione (uscita 130), o errore di ffmpeg o whisper (uscita 1) | L'audio è salvo in `parte-NN.flac` o in `serata.flac`: il comando per riprovare è nell'ultima riga stampata |
+| `bozza-session.md` sparita dopo un nuovo `trascrivi` | Il comando la sovrascrive: copia la bozza corretta a mano prima di rilanciarlo |
 | `Manca whisper-cli` ed esce con codice 3 | Non è un errore: ripeti il §2 o passa `--whisper` col percorso |
 | `Serve --consenso` | Hai chiesto a tutti? Allora aggiungi `--consenso` |
 | `non entrano mai nel repo` | `--out` punta dentro la copia del repo: usa `~/RumblingStone-serate/…` |

@@ -49,6 +49,7 @@ import difflib
 import json
 import os
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -57,6 +58,7 @@ import time
 import unicodedata
 from datetime import date
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dmcore.bozza_trascrizione import MARCATORE  # noqa: E402
@@ -68,6 +70,15 @@ STATE_YAML = REPO / "campaign" / "state.yaml"
 MODELLO_PREDEFINITO = "ggml-large-v3-turbo-q8_0.bin"
 
 ESCE_SENZA_STRUMENTI = 3
+
+#: Sotto questi byte una parte non e' una registrazione: e' la sola intestazione
+#: di un file che pw-record ha aperto e non ha mai riempito (bersaglio sbagliato).
+MINIMO_PARTE = 2048
+
+#: Spazio libero: 4 ore sono circa 0,6 GB di FLAC, piu' il WAV e l'unione delle
+#: parti. pw-record non segnala gli errori di scrittura: avvisa questo script.
+SPAZIO_PER_PARTIRE = 3 * 10**9
+SPAZIO_MINIMO = 500 * 10**6
 
 #: Dove finiscono le serate se `serata` non riceve `--out`: fuori dal repo.
 CARTELLA_SERATE = Path.home() / "RumblingStone-serate"
@@ -307,11 +318,28 @@ def _ferma(processo: "subprocess.Popen") -> None:
         processo.wait(timeout=5)
 
 
+class Registrazione(NamedTuple):
+    secondi: float
+    #: codice d'uscita di pw-record (0 se chiuso con SIGINT come si deve)
+    codice: "int | None"
+    #: vero se il registratore e' uscito senza che il DM premesse Ctrl-C e
+    #: senza che il tempo della prova fosse finito: NON e' la fine della serata
+    da_sola: bool
+
+
+def spazio_libero(cartella: Path) -> int:
+    """Byte liberi sul disco che contiene `cartella` (anche se non esiste ancora)."""
+    p = cartella
+    while not p.exists() and p != p.parent:
+        p = p.parent
+    return shutil.disk_usage(p).free
+
+
 def registra(pw_record: str, file: Path, sorgente: "str | None", secondi: "float | None",
-             ogni: float = 60.0) -> float:
+             ogni: float = 60.0) -> Registrazione:
     """Registra su `file` finche' il DM preme Ctrl-C (o per `secondi`).
     Stampa ogni `ogni` secondi quanto ha scritto: se il numero non cresce, il
-    microfono non sta registrando. Torna i secondi registrati."""
+    microfono non sta registrando (o il disco e' pieno: pw-record non lo dice)."""
     comando = [pw_record, "--rate", "48000", "--channels", "1"]
     if sorgente:
         comando += ["--target", str(sorgente)]
@@ -319,40 +347,64 @@ def registra(pw_record: str, file: Path, sorgente: "str | None", secondi: "float
     t0 = time.monotonic()
     processo = subprocess.Popen(comando)
     ultimo_avviso, ultima_misura = t0, -1
+    fermata_da_noi = False
     try:
         while processo.poll() is None:
             time.sleep(0.2)
             ora = time.monotonic()
             if secondi is not None and ora - t0 >= secondi:
+                fermata_da_noi = True
                 break
             if ora - ultimo_avviso >= ogni or (ultima_misura < 0 and ora - t0 >= 5):
                 ultimo_avviso = ora
                 peso = file.stat().st_size if file.is_file() else 0
-                fermo = peso <= max(ultima_misura, 0)
+                # alla prima misura basta l'intestazione per non essere «fermo»
+                # solo se supera il minimo: il bersaglio sbagliato scrive quella.
+                fermo = peso < MINIMO_PARTE if ultima_misura < 0 else peso <= ultima_misura
+                stretto = spazio_libero(file.parent) < SPAZIO_MINIMO
                 print(f"[serata] {int((ora - t0) // 60):3d} min · {peso / 1e6:6.1f} MB"
-                      + ("  ⚠ IL FILE NON CRESCE: controlla il microfono" if fermo else ""),
+                      + ("  ⚠ IL FILE NON CRESCE: controlla il microfono e il disco" if fermo else "")
+                      + ("  ⚠ DISCO QUASI PIENO: libera spazio ORA" if stretto else ""),
                       flush=True)
                 ultima_misura = peso
     except KeyboardInterrupt:
+        fermata_da_noi = True
         print("\n[serata] Ctrl-C: chiudo la registrazione…", flush=True)
     finally:
         _ferma(processo)
-    return time.monotonic() - t0
+    return Registrazione(time.monotonic() - t0, processo.returncode, not fermata_da_noi)
 
 
 def _parti(out: Path) -> "list[Path]":
     return sorted(out.glob("parte-[0-9][0-9].flac"))
 
 
+def _prossima_parte(out: Path) -> Path:
+    """La parte dopo l'ultima, per NUMERO e non per quante ce ne sono: se il DM
+    ha tolto parte-02, contare i file darebbe 03 e sovrascriverebbe quella buona."""
+    ultimo = max((int(p.stem.split("-")[1]) for p in _parti(out)), default=0)
+    return out / f"parte-{ultimo + 1:02d}.flac"
+
+
+def comando_ripeti(audio: Path, out: Path, data: str) -> str:
+    return (f"python3 scripts/transcribe_session.py trascrivi {shlex.quote(str(audio))} "
+            f"--consenso --out {shlex.quote(str(out))} --data {data}")
+
+
 def unisci_parti(ffmpeg: str, parti: "list[Path]", intero: Path) -> None:
     """Piu' registrazioni della stessa serata (pausa, riavvio) in un file solo."""
     elenco = intero.with_suffix(".txt")
+    # Si scrive su un file a parte e si sostituisce solo a unione riuscita: un
+    # ffmpeg che si ferma a meta' (disco pieno) non tocca la serata.flac di prima.
+    provvisorio = intero.with_name(intero.stem + ".provvisorio" + intero.suffix)
     elenco.write_text("".join(f"file '{p.name}'\n" for p in parti), encoding="utf-8")
     try:
         subprocess.run([ffmpeg, "-v", "error", "-y", "-f", "concat", "-safe", "0",
-                        "-i", str(elenco), "-c:a", "flac", str(intero)], check=True)
+                        "-i", str(elenco), "-c:a", "flac", str(provvisorio)], check=True)
+        os.replace(provvisorio, intero)
     finally:
         elenco.unlink(missing_ok=True)
+        provvisorio.unlink(missing_ok=True)
 
 
 def cmd_serata(args) -> int:
@@ -370,8 +422,15 @@ def cmd_serata(args) -> int:
         print("[serata] ✗ Audio e trascrizione non entrano mai nel repo: "
               "scegli una cartella fuori (es. ~/RumblingStone-serate/DATA).", file=sys.stderr)
         return 2
+    if args.sorgente is not None and str(args.sorgente).strip() == "0":
+        print("[serata] ✗ --sorgente 0 non collega nessun microfono (per pw-record «0» "
+              "vuol dire «non collegare»): il file resterebbe vuoto. Lascia perdere "
+              "--sorgente per il microfono di sistema, o dai il suo nome (`node.name`) o serial "
+              "da `wpctl inspect N`.",
+              file=sys.stderr)
+        return 2
     pw_record = args.pw_record or shutil.which("pw-record")
-    if not pw_record or not Path(pw_record).is_file():
+    if not args.senza_registrare and (not pw_record or not Path(pw_record).is_file()):
         print(COME_REGISTRARE, file=sys.stderr)
         return ESCE_SENZA_STRUMENTI
 
@@ -386,31 +445,66 @@ def cmd_serata(args) -> int:
         print(f"[serata] ⚠ Manca {', '.join(mancanti)}: REGISTRO LO STESSO, "
               "la trascrizione la farai dopo (guida §2).", file=sys.stderr)
 
+    if spazio_libero(out) < SPAZIO_PER_PARTIRE:
+        print(f"[serata] ⚠ Poco spazio libero ({spazio_libero(out) / 1e9:.1f} GB) dove registro: "
+              "una serata di 4 ore ne chiede circa 2. Libera spazio o usa --out su un altro disco.",
+              file=sys.stderr)
     out.mkdir(parents=True, exist_ok=True)
+    if args.senza_registrare:
+        # Dopo un registratore fermato da solo o un'unione fallita: si lavora
+        # sulle parti che ci sono, senza aprire il microfono.
+        if not _parti(out):
+            print(f"[serata] ✗ --senza-registrare: in {out} non c'e' nessuna "
+                  "`parte-NN.flac` da trascrivere.", file=sys.stderr)
+            return 1
+        return _unisci_e_trascrivi(args, out, data, mancanti)
     if args.prova:
         for vecchia in _parti(out):
             vecchia.unlink()
-    parte = out / f"parte-{len(_parti(out)) + 1:02d}.flac"
+    parte = _prossima_parte(out)
     if parte.name != "parte-01.flac":
         print(f"[serata] In {out} ci sono gia' {len(_parti(out))} parti: questa e' "
               f"{parte.name}, e a fine serata le unisco.")
     print(f"[serata] ● REGISTRO in {parte}"
           + (f" per {args.prova:g} secondi." if args.prova else ". A fine serata: Ctrl-C."),
           flush=True)
-    registra(pw_record, parte, args.sorgente, args.prova, ogni=args.ogni)
+    esito = registra(pw_record, parte, args.sorgente, args.prova, ogni=args.ogni)
 
-    if not parte.is_file() or parte.stat().st_size == 0:
+    if not parte.is_file() or parte.stat().st_size < MINIMO_PARTE:
         parte.unlink(missing_ok=True)
-        print(f"[serata] ✗ pw-record non ha scritto niente. Controlla il microfono con "
-              "`wpctl status` e passa il suo numero con --sorgente N.", file=sys.stderr)
+        print("[serata] ✗ pw-record non ha registrato niente"
+              + (f" (e' uscito con codice {esito.codice})" if esito.da_sola else "")
+              + ". Controlla il microfono con `wpctl status`: senza --sorgente uso quello "
+              "di sistema; con --sorgente dai nome (`node.name`) o serial da `wpctl inspect N`, mai 0.", file=sys.stderr)
         return 1
-    parti = _parti(out)
-    ripeti = (f"python3 scripts/transcribe_session.py trascrivi {out / 'serata.flac'} "
-              f"--consenso --out {out} --data {data}")
+    senza = comando_senza_registrare(out, data)
+    if esito.da_sola:
+        print(f"[serata] ✗ IL REGISTRATORE SI E' FERMATO DA SOLO dopo {esito.secondi / 60:.1f} min "
+              f"(pw-record, codice {esito.codice}): non era Ctrl-C. NON trascrivo. "
+              f"L'audio fino a li' e' salvo in {parte}.\n"
+              f"  Per riprendere a registrare rilancia lo stesso comando: questa diventa "
+              f"la parte precedente e le parti si uniscono.\n"
+              f"  Per trascrivere solo quello che c'e', senza registrare altro:\n  {senza}",
+              file=sys.stderr)
+        return 1
     if args.solo_registra:
         print(f"[serata] ✓ Registrato {parte.name} ({parte.stat().st_size / 1e6:.1f} MB). "
               "Per riprendere rilancia lo stesso comando; l'ultima volta senza --solo-registra.")
         return 0
+    return _unisci_e_trascrivi(args, out, data, mancanti)
+
+
+def comando_senza_registrare(out: Path, data: str) -> str:
+    """Il comando che unisce e trascrive le parti che ci sono, a microfono chiuso."""
+    return shlex.join([
+        "python3", "scripts/transcribe_session.py", "serata", "--consenso",
+        "--senza-registrare", "--out", str(out), "--data", data])
+
+
+def _unisci_e_trascrivi(args, out: Path, data: str, mancanti: list) -> int:
+    """La coda di `serata`: unisce le parti, trascrive, scrive la bozza."""
+    parti = _parti(out)
+    ripeti = comando_ripeti(parti[0] if len(parti) == 1 else out / "serata.flac", out, data)
     ffmpeg = shutil.which("ffmpeg")
     audio = parti[0]
     if len(parti) > 1:
@@ -420,18 +514,31 @@ def cmd_serata(args) -> int:
             print(COME_INSTALLARE.format(cosa="ffmpeg"), file=sys.stderr)
             return ESCE_SENZA_STRUMENTI
         audio = out / "serata.flac"
-        unisci_parti(ffmpeg, parti, audio)
+        try:
+            unisci_parti(ffmpeg, parti, audio)
+        except (subprocess.CalledProcessError, OSError) as e:
+            print(f"[serata] ✗ Unione delle parti fallita ({e}). L'audio e' salvo: "
+                  f"{len(parti)} parti `parte-NN.flac` in {out}. Libera spazio e riprova, "
+                  f"senza registrare altro:\n  {comando_senza_registrare(out, data)}", file=sys.stderr)
+            return 1
         print(f"[serata] {len(parti)} parti unite in {audio.name}.")
-    else:
-        ripeti = ripeti.replace(str(out / "serata.flac"), str(audio))
     if mancanti:
         print(f"[serata] ✓ L'audio e' salvo in {audio}. Quando hai installato "
               f"{', '.join(mancanti)}:\n  {ripeti}", file=sys.stderr)
         return ESCE_SENZA_STRUMENTI
-    rc = trascrivi(argparse.Namespace(
-        audio=str(audio), out=str(out), consenso=True, data=data, whisper=args.whisper,
-        modello=args.modello, vad_modello=args.vad_modello,
-        nomi_nel_prompt=args.nomi_nel_prompt, thread=args.thread, tieni_wav=False))
+    try:
+        rc = trascrivi(argparse.Namespace(
+            audio=str(audio), out=str(out), consenso=True, data=data, whisper=args.whisper,
+            modello=args.modello, vad_modello=args.vad_modello,
+            nomi_nel_prompt=args.nomi_nel_prompt, thread=args.thread, tieni_wav=False))
+    except KeyboardInterrupt:
+        print(f"\n[serata] Interrotto. L'audio e' salvo in {audio}. Per riprovare:\n  {ripeti}",
+              file=sys.stderr)
+        return 130
+    except (subprocess.CalledProcessError, OSError) as e:
+        print(f"[serata] ✗ La trascrizione si e' fermata ({e}). L'audio e' salvo in {audio}. "
+              f"Per riprovare:\n  {ripeti}", file=sys.stderr)
+        return 1
     if rc != 0:
         print(f"[serata] L'audio resta in {audio}. Per riprovare:\n  {ripeti}", file=sys.stderr)
     return rc
@@ -597,7 +704,10 @@ def main(argv: "list[str] | None" = None) -> int:
                    help="tutti i giocatori hanno accettato la registrazione prima che partisse")
     s.add_argument("--out", help=f"cartella FUORI dal repo (default {CARTELLA_SERATE}/DATA)")
     s.add_argument("--data", help="data della serata (default: oggi)")
-    s.add_argument("--sorgente", help="numero del microfono in `wpctl status` (default: quello di sistema)")
+    s.add_argument("--sorgente", help="nome (`node.name`) o serial del microfono da `wpctl inspect N`, mai 0; "
+                        "se basta l'id di `wpctl status` non e' verificato (default: microfono di sistema)")
+    s.add_argument("--senza-registrare", action="store_true",
+                   help="non apre il microfono: unisce e trascrive le parti gia' registrate")
     s.add_argument("--prova", type=float, metavar="SECONDI",
                    help="registra solo SECONDI e trascrive, nella sottocartella prova/")
     s.add_argument("--solo-registra", action="store_true",

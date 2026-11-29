@@ -51,7 +51,13 @@ al DM e non al tavolo, e il campo «cosa hanno capito male» si scrive a mano.
    DM l'ha chiesto il 27/11 per la serata del 30: «tutti i passi da fare in
    modo automatico e velocemente». Nel container non c'è microfono: il
    percorso è provato con registratore, ffmpeg e whisper finti, non sul PC del
-   DM.
+   DM. Se `pw-record` esce da solo non è la fine della serata: `serata` non
+   trascrive, esce con 1 e lascia l'audio; rilanciato, aggiunge una parte nuova
+   e le parti si uniscono; `--senza-registrare` unisce e trascrive le parti
+   che ci sono senza riaprire il microfono. Una parte sotto i 2048 byte è un errore, `--sorgente
+   0` è rifiutata, e un Ctrl-C durante la trascrizione esce con 130 lasciando
+   l'audio e il comando per riprovare. Limiti dichiarati: gli avvisi sono solo
+   sul terminale, e chiudere il terminale può far perdere l'ultimo pezzo.
 
 ## Misura
 

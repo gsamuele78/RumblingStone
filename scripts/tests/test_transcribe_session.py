@@ -6,11 +6,16 @@ pulita senza binario, sezioni pubbliche vuote, segno di bozza rispettato da
 `state_apply` e `session_recap`, misure.
 """
 
+import contextlib
+import io
 import json
 import os
+import signal
 import stat
+import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -53,6 +58,33 @@ while True:
     f.write(b"x" * 1000); f.flush(); time.sleep(0.05)
 """
 
+# pw-record che muore da solo a meta' serata (PipeWire riavviato, microfono staccato)
+FINTO_PW_MUORE = """#!/usr/bin/env python3
+import sys, time
+f = open(sys.argv[-1], "wb")
+f.write(b"x" * 5000); f.flush(); time.sleep(0.2)
+print("pw-record: stream errored", file=sys.stderr)
+sys.exit(1)
+"""
+
+# pw-record col bersaglio sbagliato: resta vivo, scrive la sola intestazione
+FINTO_PW_SOLO_INTESTAZIONE = """#!/usr/bin/env python3
+import signal, sys, time
+f = open(sys.argv[-1], "wb")
+f.write(b"fLaC" + b"\\0" * 80); f.flush()
+def fine(*_):
+    f.close(); sys.exit(0)
+signal.signal(signal.SIGINT, fine)
+while True:
+    time.sleep(0.05)
+"""
+
+FINTO_FFMPEG_ROTTO = """#!/usr/bin/env python3
+import sys
+open(sys.argv[-1], "wb").write(b"mezzo")
+sys.exit(1)
+"""
+
 FINTO_FFMPEG = """#!/usr/bin/env python3
 import sys
 open(sys.argv[-1], "wb").write(b"\\0" * 32000 * 60)   # un minuto a 16 kHz, 16 bit
@@ -75,6 +107,12 @@ def _eseguibile(p: Path, testo: str) -> Path:
                  encoding="utf-8")
     p.chmod(p.stat().st_mode | stat.S_IXUSR)
     return p
+
+
+def _registra_finta(pw, file, *a, **k):
+    """Un registratore che ha scritto 4 KB e si e' fermato come si deve."""
+    file.write_bytes(b"x" * 4096)
+    return ts.Registrazione(1.0, 0, False)
 
 
 class TestSerata(unittest.TestCase):
@@ -149,7 +187,7 @@ class TestSerata(unittest.TestCase):
         _eseguibile(self.bin / "ffmpeg", FINTO_FFMPEG)
         with mock.patch.dict(os.environ, {"PATH": str(self.bin)}), \
                 mock.patch.object(ts, "registra",
-                                  side_effect=lambda pw, f, *a, **k: f.write_bytes(b"x") or 1.0):
+                                  side_effect=_registra_finta):
             self.assertEqual(ts.main(base + ["--solo-registra"]), 0)
             self.assertFalse((self.out / "bozza-session.md").exists())
             self.assertEqual(ts.main(base), 0)
@@ -157,6 +195,184 @@ class TestSerata(unittest.TestCase):
                          ["parte-01.flac", "parte-02.flac"])
         self.assertTrue((self.out / "serata.flac").is_file())
         self.assertTrue((self.out / "bozza-session.md").is_file())
+
+    # --- le parti non si sovrascrivono (ripresa dopo una pausa) ---------------
+
+    def test_una_parte_cancellata_non_fa_sovrascrivere_la_successiva(self):
+        """parte-01 e parte-03 ci sono, parte-02 no: la nuova e' la 04. Contare
+        i file darebbe 03 e cancellerebbe la registrazione di un'ora."""
+        self.out.mkdir()
+        (self.out / "parte-01.flac").write_bytes(b"u" * 4096)
+        (self.out / "parte-03.flac").write_bytes(b"t" * 4096)
+        base = ["serata", "--consenso", "--out", str(self.out), "--pw-record", str(self.pw),
+                "--solo-registra"]
+        with mock.patch.object(ts, "registra", side_effect=_registra_finta):
+            self.assertEqual(ts.main(base), 0)
+        self.assertEqual((self.out / "parte-03.flac").read_bytes(), b"t" * 4096)
+        self.assertTrue((self.out / "parte-04.flac").is_file())
+
+    # --- il registratore non parte o muore: il DM deve vederlo ----------------
+
+    def test_pw_record_che_muore_da_solo_non_e_un_ctrl_c(self):
+        """Se il registratore esce prima del tempo non e' la fine serata: l'audio
+        resta, non si trascrive, e l'uscita dice cosa e' successo e come riprendere."""
+        _eseguibile(self.bin / "pw-record", FINTO_PW_MUORE)
+        errori = io.StringIO()
+        with contextlib.redirect_stderr(errori):
+            rc = self._serata("--consenso", "--prova", "5")
+        prova = self.out / "prova"
+        self.assertEqual(rc, 1)
+        self.assertEqual((prova / "parte-01.flac").stat().st_size, 5000)
+        self.assertFalse((prova / "bozza-session.md").exists())
+        self.assertFalse((prova / "trascrizione.json").exists())
+        msg = errori.getvalue()
+        self.assertIn("SI E' FERMATO DA SOLO", msg)
+        self.assertIn("codice 1", msg)
+        self.assertIn("--senza-registrare", msg)
+
+    def test_bersaglio_sbagliato_scrive_solo_l_intestazione(self):
+        """Un file che non e' mai cresciuto non e' una registrazione: errore, non
+        una bozza vuota che sembra riuscita."""
+        _eseguibile(self.bin / "pw-record", FINTO_PW_SOLO_INTESTAZIONE)
+        errori = io.StringIO()
+        with contextlib.redirect_stderr(errori):
+            rc = self._serata("--consenso")
+        prova = self.out / "prova"
+        self.assertEqual(rc, 1)
+        self.assertFalse((prova / "parte-01.flac").exists())
+        self.assertFalse((prova / "bozza-session.md").exists())
+        self.assertIn("non ha registrato niente", errori.getvalue())
+
+    def test_sorgente_zero_e_rifiutata(self):
+        """`pw-record --target 0` NON collega nulla (pw-cat.c): resta in ascolto
+        di niente, e il file e' vuoto."""
+        errori = io.StringIO()
+        with contextlib.redirect_stderr(errori):
+            rc = self._serata("--consenso", "--sorgente", "0")
+        self.assertEqual(rc, 2)
+        self.assertFalse(self.out.exists())
+        self.assertIn("--sorgente 0", errori.getvalue())
+
+    def test_registra_riporta_l_uscita_e_chi_l_ha_voluta(self):
+        r = ts.registra(str(self.pw), self.dir / "a.flac", None, 0.5)
+        self.assertFalse(r.da_sola)
+        self.assertEqual(r.codice, 0)
+        _eseguibile(self.bin / "pw-record", FINTO_PW_MUORE)
+        r = ts.registra(str(self.pw), self.dir / "b.flac", None, 5)
+        self.assertTrue(r.da_sola)
+        self.assertEqual(r.codice, 1)
+
+    def test_ctrl_c_chiude_il_file_e_torna(self):
+        """Il vero SIGINT al processo Python, come dal terminale."""
+        file = self.dir / "c.flac"
+        timer = threading.Timer(0.6, os.kill, (os.getpid(), signal.SIGINT))
+        timer.start()
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                r = ts.registra(str(self.pw), file, None, None, ogni=60)
+        finally:
+            timer.cancel()
+        self.assertFalse(r.da_sola)
+        self.assertEqual(r.codice, 0)       # il finto ha chiuso il file e uscito con 0
+        self.assertGreater(file.stat().st_size, 0)
+
+    # --- disco ---------------------------------------------------------------
+
+    def test_avviso_se_il_disco_sta_finendo_mentre_registra(self):
+        """pw-record non segnala gli errori di scrittura (pw-cat.c, on_process):
+        l'unico testimone e' il controllo periodico."""
+        uscita = io.StringIO()
+        with mock.patch.object(ts, "spazio_libero", return_value=100 * 10**6), \
+                contextlib.redirect_stdout(uscita):
+            ts.registra(str(self.pw), self.dir / "d.flac", None, 0.8, ogni=0.2)
+        self.assertIn("DISCO", uscita.getvalue())
+
+    def test_avviso_prima_di_partire_se_il_disco_e_stretto(self):
+        errori = io.StringIO()
+        with mock.patch.object(ts, "spazio_libero", return_value=10**9), \
+                contextlib.redirect_stderr(errori):
+            self.assertEqual(self._serata("--consenso"), 0)
+        self.assertIn("spazio", errori.getvalue())
+
+    # --- dopo la registrazione: l'audio e' salvo e il DM lo sa ----------------
+
+    def test_secondo_ctrl_c_durante_la_trascrizione_lascia_l_audio(self):
+        errori = io.StringIO()
+        with mock.patch.object(ts, "trascrivi", side_effect=KeyboardInterrupt), \
+                contextlib.redirect_stderr(errori):
+            rc = self._serata("--consenso")
+        self.assertEqual(rc, 130)
+        parte = self.out / "prova" / "parte-01.flac"
+        self.assertGreater(parte.stat().st_size, 0)
+        msg = errori.getvalue()
+        self.assertIn("L'audio e' salvo", msg)
+        self.assertIn(f"trascrivi {parte}", msg)
+
+    def test_ffmpeg_che_fallisce_lascia_l_audio_e_non_il_traceback(self):
+        _eseguibile(self.bin / "ffmpeg", FINTO_FFMPEG_ROTTO)
+        errori = io.StringIO()
+        with mock.patch.dict(os.environ, {"PATH": str(self.bin)}), \
+                contextlib.redirect_stderr(errori):
+            rc = ts.main(["serata", "--consenso", "--out", str(self.out), "--prova", "0.6",
+                          "--pw-record", str(self.pw), "--whisper", str(self.whisper),
+                          "--modello", str(self.modello)])
+        self.assertEqual(rc, 1)
+        self.assertIn("L'audio e' salvo", errori.getvalue())
+        self.assertGreater((self.out / "prova" / "parte-01.flac").stat().st_size, 0)
+
+    def test_unione_fallita_non_rovina_la_serata_di_prima(self):
+        """ffmpeg che si ferma a meta' non deve lasciare un serata.flac troncato
+        al posto di quello buono."""
+        self.out.mkdir()
+        for n in (1, 2):
+            (self.out / f"parte-0{n}.flac").write_bytes(b"p" * 4096)
+        (self.out / "serata.flac").write_bytes(b"BUONO")
+        _eseguibile(self.bin / "ffmpeg", FINTO_FFMPEG_ROTTO)
+        with mock.patch.dict(os.environ, {"PATH": str(self.bin)}), \
+                self.assertRaises(subprocess.CalledProcessError):
+            ts.unisci_parti(str(self.bin / "ffmpeg"), ts._parti(self.out), self.out / "serata.flac")
+        self.assertEqual((self.out / "serata.flac").read_bytes(), b"BUONO")
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()),
+                         ["parte-01.flac", "parte-02.flac", "serata.flac"])
+
+    def test_senza_registrare_unisce_e_trascrive_le_parti_che_ci_sono(self):
+        """Dopo un registratore fermato da solo: si trascrive a microfono chiuso."""
+        self.out.mkdir()
+        for n in (1, 2):
+            (self.out / f"parte-0{n}.flac").write_bytes(b"p" * 4096)
+        _eseguibile(self.bin / "ffmpeg", FINTO_FFMPEG)
+        with mock.patch.dict(os.environ, {"PATH": str(self.bin)}):
+            rc = ts.main(["serata", "--consenso", "--senza-registrare", "--out", str(self.out),
+                          "--pw-record", str(self.dir / "non-esiste-ma-va-bene"),
+                          "--whisper", str(self.whisper), "--modello", str(self.modello)])
+        self.assertEqual(rc, 0)
+        self.assertEqual([p.name for p in ts._parti(self.out)], ["parte-01.flac", "parte-02.flac"])
+        self.assertTrue((self.out / "serata.flac").is_file())
+        self.assertTrue((self.out / "bozza-session.md").is_file())
+
+    def test_senza_registrare_e_senza_parti_lo_dice(self):
+        errori = io.StringIO()
+        with mock.patch.dict(os.environ, {"PATH": str(self.bin)}), \
+                contextlib.redirect_stderr(errori):
+            rc = ts.main(["serata", "--consenso", "--senza-registrare", "--out", str(self.out),
+                          "--pw-record", str(self.pw)])
+        self.assertEqual(rc, 1)
+        self.assertIn("nessuna", errori.getvalue())
+
+    def test_unione_fallita_da_il_comando_che_non_registra(self):
+        self.out.mkdir()
+        for n in (1, 2):
+            (self.out / f"parte-0{n}.flac").write_bytes(b"p" * 4096)
+        _eseguibile(self.bin / "ffmpeg", FINTO_FFMPEG_ROTTO)
+        errori = io.StringIO()
+        with mock.patch.dict(os.environ, {"PATH": str(self.bin)}), \
+                contextlib.redirect_stderr(errori):
+            rc = ts.main(["serata", "--consenso", "--senza-registrare", "--out", str(self.out),
+                          "--pw-record", str(self.pw), "--whisper", str(self.whisper),
+                          "--modello", str(self.modello)])
+        self.assertEqual(rc, 1)
+        self.assertIn("--senza-registrare", errori.getvalue())
+        self.assertNotIn("--solo-registra", errori.getvalue())
 
 
 class TestTrascrivi(unittest.TestCase):

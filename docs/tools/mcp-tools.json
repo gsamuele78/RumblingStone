@@ -1420,11 +1420,15 @@
           },
           "sorgente": {
             "type": "string",
-            "description": "(serata) numero del microfono in `wpctl status`."
+            "description": "(serata) nome (`node.name`) o serial del microfono da `wpctl inspect N`; mai 0 (non collega nulla). Se basta l'id di `wpctl status` non e' verificato."
           },
           "solo-registra": {
             "type": "boolean",
             "description": "(serata) non trascrive alla fine: pausa, poi le parti si uniscono."
+          },
+          "senza-registrare": {
+            "type": "boolean",
+            "description": "(serata) non apre il microfono: unisce e trascrive le parti gia' registrate."
           }
         },
         "required": [
@@ -1435,9 +1439,10 @@
       "outputs": [],
       "exit_codes": {
         "0": "ok",
-        "1": "la registrazione non ha scritto niente",
+        "1": "la registrazione non ha scritto niente, o pw-record si e' fermato da solo (non Ctrl-C), o la trascrizione si e' fermata: l'audio resta e l'uscita dice come riprendere",
         "2": "senza consenso, cartella nel repo o file mancante",
-        "3": "pw-record, whisper-cli, ffmpeg o modello mancanti (esce pulito; `serata` registra lo stesso se manca solo la trascrizione)"
+        "3": "pw-record, whisper-cli, ffmpeg o modello mancanti (esce pulito; `serata` registra lo stesso se manca solo la trascrizione)",
+        "130": "Ctrl-C durante la trascrizione di `serata`: l'audio resta e l'uscita dice come riprovare"
       },
       "deterministic": false
     },
