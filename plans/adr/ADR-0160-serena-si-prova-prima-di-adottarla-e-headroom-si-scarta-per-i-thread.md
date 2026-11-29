@@ -1,4 +1,4 @@
-# ADR-0159 — Serena si prova prima di adottarla, Headroom si scarta per i thread
+# ADR-0160 — Serena si prova prima di adottarla, Headroom si scarta per i thread
 
 **Stato**: proposta (2026-11-29)
 **Data**: 2026-11-29
@@ -39,7 +39,7 @@ Un thread parte a circa 125.000 token (131k misurati il 19/11) e li rilegge dall
   | `pytest --collect-only` | 14.288 | 14.288 | 0% |
 
   Il guadagno sta nei payload ripetitivi (JSON, grep) ed è nullo su codice e prosa, che sono il grosso di questo repo. Il modello di testo (Kompress) non è stato provato.
-- Il suo server MCP aggiungerebbe tool senza comprimere ciò che il modello non ha ancora letto. `headroom learn` scrive su `CLAUDE.md` e `CLAUDE.local.md` e si sovrapporrebbe alla memoria del progetto. Una compressione che cambia i byte dei risultati può rompere i prefissi di cache: il progetto la limita alla «live zone», qui non è stato misurato.
+- Il suo server MCP (`headroom_compress`, `headroom_retrieve`, `headroom_stats`) comprime solo su chiamata del modello, dopo che ha già ricevuto il contenuto, quindi non riduce il contesto e in più aggiunge tool. La telemetria si spegne con `HEADROOM_BEACON=off` o `DO_NOT_TRACK=1`. L'unico uso sensato sarebbe comprimere dentro i tool di `rumblingstone-tools` prima che il modello veda l'output, e non è stato misurato. `headroom learn` scrive su `CLAUDE.md` e `CLAUDE.local.md` e si sovrapporrebbe alla memoria del progetto. Una compressione che cambia i byte dei risultati può rompere i prefissi di cache: il progetto la limita alla «live zone», qui non è stato misurato.
 
 ## Decisione
 
@@ -52,7 +52,7 @@ Un thread parte a circa 125.000 token (131k misurati il 19/11) e li rilegge dall
    - canale unstable (ADR-0099), con `SERENA_USAGE_REPORTING=false` e contesto `claude-code`;
    - si adotta solo con una riduzione di almeno il 5% sui compiti di codice e nessun peggioramento sui compiti di contenuto. Altrimenti si scarta, e la riga di `AGENTS.md` si corregge.
 3. **Headroom: scartato per i thread.** Non si applica all'architettura (il processo che parla col modello è dell'harness) e sul contenuto tipico del repo il guadagno misurato è zero. Si riapre solo se l'ambiente permetterà un `ANTHROPIC_BASE_URL` proprio per il processo principale; in quel caso si legge prima `LICENSES.md` dell'addestramento dei pesi e si prova il modello di testo.
-4. **Da verificare, non è un fatto.** L'ambiente di questo thread mostra `CLAUDE_CODE_AUTO_COMPACT_WINDOW=500000` nell'ambiente di processo, mentre `.claude/settings.json` dice `250000` (PR #546). Un `env` nei settings del progetto dovrebbe avere la precedenza, come misurato in MS-0250 con `claude -p /context --settings`, ma qui nessuno ha visto la finestra effettiva a thread avviato. Se vale 500000, la stima di ADR-0158 sulla compattazione (circa 2,10 miliardi su 2,44) non si realizza. Controllo: `misura_contesto.py --ultima` su un thread aperto dopo il merge della #546.
+4. **Finestra di compattazione, da verificare.** Secondo il coordinatore, nel thread di contesto `CLAUDE_CODE_AUTO_COMPACT_WINDOW` vale 250000, come in `.claude/settings.json` (PR #546). Il 500000 visto riguarda solo l'ambiente del thread di valutazione. Resta da controllare con `misura_contesto.py --ultima` su un thread di contesto aperto dopo il merge della #546: se risulta 250000, la stima di ADR-0158 sulla compattazione (circa 2,10 miliardi su 2,44) regge; se risulta 500000, non si realizza.
 
 ## Alternative considerate
 
@@ -71,7 +71,7 @@ Quello che si paga:
 - **La stima del costo è un'ipotesi** (23.800 chiamate dei thread C, 3,6k token fissi); la misura dell'A/B può darla diversa, e la prova ha 3 compiti con 2 ripetizioni: il campione è piccolo.
 - **Se la prova favorisce Serena, entrano due obblighi**: domini aperti per i download nei thread cloud e la GPL-3.0-or-later da rispettare (strumento esterno, mai codice nel repo).
 - **Headroom resta scartato su una prova parziale**: il modello di testo non è stato provato e la cache non è stata misurata. La condizione di riapertura è scritta, ma nessuno la controlla da solo.
-- **La finestra di compattazione resta un dubbio** finché qualcuno non guarda un thread vero.
+- **La finestra di compattazione resta da verificare** con `misura_contesto.py --ultima` su un thread di contesto vero.
 
 ## Come si torna indietro
 

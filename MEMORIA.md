@@ -84,7 +84,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Serena e Headroom valutate per ridurre il contesto dei thread (ADR-0159, propos… | 🟡 solo documenti, nessuno script cambiato; Serena in attesa della prova dopo il 2/12, licenza dei pesi di Headroom non verificata (`LICENSES.md` dell'addestram… |
+| 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Serena e Headroom valutate per ridurre il contesto dei thread (ADR-0160, propos… | 🟡 solo documenti, nessuno script cambiato; Serena in attesa della prova dopo il 2/12, licenza dei pesi di Headroom non verificata (`LICENSES.md` dell'addestram… |
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il modello parte dal minimo misurato e il contesto si misura (ADR-0158, card di… | 🟡 stima sullo storico di 89 thread: lettura di cache −2,44 miliardi su 13,84 (18%, compattazione compresa), scrittura −8%; prove degli agenti 127 esecuzioni, p… |
 | 2026-11-27 | PIATTAFORMA-DI-SVILUPPO | Il contesto dei thread si compatta intorno ai 200.000 token (card di Jfs del 27… | ✅ `claude -p /context` mostra la finestra nuova; stima sullo storico di 89 thread −22% di lettura dalla cache |
 | 2026-11-27 | P16 · REGOLE | DEF-4 di ARC-07 allineato alla scheda A.1-bis di Skullcrusher il Vecchio (canon… | 🟡 numeri allineati alla scheda; aperti al DM: C.3 contro CA 43 dà «fuggito» nel 99,9% dei casi (misura del regolista, problema dichiarato e non risolto), quand… |
