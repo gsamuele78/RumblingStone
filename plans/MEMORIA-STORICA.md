@@ -2871,3 +2871,16 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `plans/eval/componenti.json` · `scripts/eval_componenti.py` · `scripts/tests/test_eval_componenti.py` · `.github/workflows/ci.yml` · `plans/adr/ADR-0155-un-registro-e-un-runner-per-le-misure-dei-componenti.md`
 - **Fuori dal repo:** `/mnt/project-files/agenti-eval-2026-11-27/CANALE-MIGLIORAMENTO.md` (i lotti E0-E11 che entreranno come voci)
 - **Solo qui:** ADR-0155 non è prenotato in `plans/adr-prenotati.json` (il thread non scrive su main): lo dichiara la PR. Il primo resoconto dell'agente sviluppatore si è interrotto per il limite d'uso settimanale; il thread ha verificato il lavoro lasciato (45 test verdi, runner al tetto) e l'ha finito. Il numero MS-0254 è il successivo a MS-0246 di main `7397b293`.
+
+
+### MS-0255 · 2026-11-29 · Il cricchetto dei tetti non salta più in locale
+
+- **Data:** 2026-11-29
+- **PR:** —
+- **ADR:** ADR-0155
+- **Temi:** eval componenti cricchetto gate_locale ci base ref origin locale
+- **Origine:** riga del 2026-11-29 «correzione del limite noto 3» in `plans/CHANGELOG.md`
+- **Testo:** Causa radice del limite 3 di ADR-0155: il passo CI dava il ramo di base con `env: BASE`, e `gate_locale.py` esegue `run:` con `bash -c` senza impostare `BASE` (sostituisce solo `${{ github.base_ref }}` nel testo), quindi `"origin/$BASE"` diventava `origin/`. Correzione: `"origin/${BASE:-main}"` nel comando; in CI `BASE` è sempre impostato e non cambia niente, in locale vale `origin/main`. Nessun codice nuovo in `gate_locale.py`: la shell espande il default. Il runner già stampa «il ref … non esiste qui, controllo saltato» ed esce 0 (test `test_un_ref_che_non_esiste_lo_dice_ed_esce_0`), e non si è toccato.
+- **Questioni aperte:** restano i limiti 1, 2 e 4 di ADR-0155. Un clone senza `origin/main` continua a passare dicendolo, per scelta: in un clone shallow il controllo non è possibile.
+- **Trovato nel repo:** `.github/workflows/ci.yml` · `scripts/tests/test_gate_locale.py` · `plans/adr/ADR-0155-un-registro-e-un-runner-per-le-misure-dei-componenti.md`
+- **Solo qui:** Il numero MS-0255 è il successivo a MS-0254 di main `5090bf86`; si rinumera al merge se un'altra PR prende prima lo stesso numero.
