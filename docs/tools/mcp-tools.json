@@ -1372,6 +1372,81 @@
       "deterministic": true
     },
     {
+      "name": "transcribe_session",
+      "description": "«Ho registrato la serata con il consenso di tutti: come ritrovo i momenti giusti per scrivere il log senza riascoltare quattro ore?»\n\nRegistra e trascrive in locale la serata con whisper.cpp e scrive FUORI dal repo una bozza del log, mai canone (ADR-0135).",
+      "use_case": "«Ho registrato la serata con il consenso di tutti: come ritrovo i momenti giusti per scrivere il log senza riascoltare quattro ore?»",
+      "invocation": "python3 scripts/transcribe_session.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "comando": {
+            "type": "string",
+            "description": "serata | trascrivi | bozza | misura | misura-bozza.",
+            "enum": [
+              "serata",
+              "trascrivi",
+              "bozza",
+              "misura",
+              "misura-bozza"
+            ]
+          },
+          "out": {
+            "type": "string",
+            "description": "(serata, trascrivi, bozza) cartella FUORI dal repo."
+          },
+          "consenso": {
+            "type": "boolean",
+            "description": "(serata, trascrivi) tutti i giocatori hanno accettato la registrazione."
+          },
+          "modello": {
+            "type": "string",
+            "description": "(serata, trascrivi) modello ggml di whisper."
+          },
+          "whisper": {
+            "type": "string",
+            "description": "(serata, trascrivi) percorso di whisper-cli."
+          },
+          "vad-modello": {
+            "type": "string",
+            "description": "(serata, trascrivi) modello Silero VAD per saltare i silenzi."
+          },
+          "nomi-nel-prompt": {
+            "type": "boolean",
+            "description": "(serata, trascrivi) passa a whisper i nomi di state.yaml (prova A/B)."
+          },
+          "prova": {
+            "type": "number",
+            "description": "(serata) registra solo N secondi e trascrive, nella sottocartella prova/."
+          },
+          "sorgente": {
+            "type": "string",
+            "description": "(serata) nome (`node.name`) o serial del microfono da `wpctl inspect N`; mai 0 (non collega nulla). Se basta l'id di `wpctl status` non e' verificato."
+          },
+          "solo-registra": {
+            "type": "boolean",
+            "description": "(serata) non trascrive alla fine: pausa, poi le parti si uniscono."
+          },
+          "senza-registrare": {
+            "type": "boolean",
+            "description": "(serata) non apre il microfono: unisce e trascrive le parti gia' registrate."
+          }
+        },
+        "required": [
+          "comando"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "la registrazione non ha scritto niente, o pw-record si e' fermato da solo (non Ctrl-C), o la trascrizione si e' fermata: l'audio resta e l'uscita dice come riprendere",
+        "2": "senza consenso, cartella nel repo o file mancante",
+        "3": "pw-record, whisper-cli, ffmpeg o modello mancanti (esce pulito; `serata` registra lo stesso se manca solo la trascrizione)",
+        "130": "Ctrl-C durante la trascrizione di `serata`: l'audio resta e l'uscita dice come riprovare"
+      },
+      "deterministic": false
+    },
+    {
       "name": "update_xp",
       "description": "«A che punto sono con gli XP i quattro PG, contando tutte le sessioni e non a memoria?»\n\nRegistro XP cumulativo per PG dai blocchi '## XP awarded' dei session log; scrive campaign/pg/xp-ledger.md.",
       "use_case": "«A che punto sono con gli XP i quattro PG, contando tutte le sessioni e non a memoria?»",
