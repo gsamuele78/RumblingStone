@@ -29,7 +29,7 @@ skills & scripts», secondi del passo). Il passo ha `continue-on-error`, quindi
 l'API lo dà `success` anche quando fallisce: l'esito vero è nel log.
 
 - 263 log del job letti, tra la riga `##[group]Run python scripts/genera_pianta_citta.py --tutte --check` e il gruppo successivo: nessuna riga `##[error]` e in tutti la riga `✓ genera_pianta_citta: 3 piante allineate ai loro programmi`.
-- Versione: `shapely==2.2.0` in tutti i 262 log di `main` fino al 27/11 (uv la installa dal wheel `cp313 manylinux_2_28`). Il wheel porta il suo GEOS e i log non lo stampano: la CI non ha visto altre versioni, e in locale lo stesso wheel dà GEOS 3.14.1.
+- Versione: `shapely==2.2.0` in tutti i 263 log (uv la installa dal wheel `cp313 manylinux_2_28`). Il wheel porta il suo GEOS e i log non lo stampano: la CI non ha visto altre versioni, e in locale lo stesso wheel dà GEOS 3.14.1.
 - Python del runner: 3.13.16, 3.13.17 e 3.13.18 (aggiornamenti del runner), stesso esito.
 - Durata del passo: mediana 11 s (da 6 a 16), l'1,4% del job.
 
@@ -40,7 +40,8 @@ Tre run su `main` hanno concluso `failure` dal 23/10, tutti il 2026-11-08 fra le
 `Install typst` e `Strumenti binari da mise.lock` e i job in prova di mise,
 mentre il passo delle piante è verde e allineato in tutti e tre. Sono la
 mattina in cui si è assestata l'installazione dei binari (promozioni del
-2026-11-08), nessun legame con shapely. Gli altri 260 sono verdi. Il run
+2026-11-08), nessun legame con shapely. Degli altri 260, 259 sono verdi e uno (ee912085, 27/11) non ha una
+conclusione registrata; il passo delle piante è verde in tutti. Il run
 0ea6f358 non era ancora concluso alla misura.
 
 ## Il job prima e dopo
@@ -55,7 +56,7 @@ Per questo il confronto è sul passo, non su una prova a parte:
 | Job «Validate skills & scripts», mediana su 263 run | 751 s | 751 s, +0% |
 | Passi del job | gli stessi | gli stessi |
 
-Il job «Validate» mediano degli ultimi 10 run è 829 s, con il passo a 9,5 s. Il
+La media del job «Validate» negli ultimi 10 run è 802 s, con il passo a 9,5 s. Il
 +5% di soglia vale 37 s: il passo ne occupa 11.
 
 ## Limiti
