@@ -98,9 +98,15 @@ def creature(cartella: Path) -> "dict[str, dict]":
                 att = _attacchi(v("full attack") or v("attack"))
                 if att:
                     voce["attacchi"] = att
+                # velocità a terra in piedi: «base speed 40 ft.» se la riga parte da quella in armatura
+                vel = re.search(r"base (?:land )?speed (\d+) ft", v("speed")) or re.match(r"(\d+) ft", v("speed"))
+                if vel:
+                    voce["vel"] = int(vel.group(1))
                 mdl = re.match(r"\+(\d+)", v("level adjustment"))
                 if mdl:
                     voce["mdl"] = int(mdl.group(1))
+                if "character class" in v("advancement").lower():
+                    voce["avanza"] = "classe"
                 gs = re.match(r"(\d+(?:/\d+)?)", v("challenge rating"))
                 if gs:
                     voce["gs"] = gs.group(1) if "/" in gs.group(1) else int(gs.group(1))
@@ -124,6 +130,43 @@ def draghi(cartella: Path) -> "dict[str, dict]":
             if r and r[0] in TAGLIE:
                 out[r[0]] = {c: {"dado": d, "n": 2 if c in ("claw", "wing") else 1}
                              for c, d in zip(colonne, r[2:]) if re.fullmatch(r"\d+d\d+", d)}
+    return out
+
+
+_TAGLIA_SIGLA = {"T": "Tiny", "S": "Small", "M": "Medium", "L": "Large", "H": "Huge", "G": "Gargantuan", "C": "Colossal"}
+
+
+def draghi_per_eta(cartella: Path) -> "dict[str, dict]":
+    """I draghi veri per colore e categoria d'età: taglia, dadi vita, caratteristiche, armatura
+    naturale e grado di sfida, dalle tabelle «X Dragons by Age» e «X Dragon Abilities by Age»
+    e dalla riga «Challenge Ratings» di ogni drago."""
+    out: dict[str, dict] = {}
+    for f in sorted(cartella.glob("*.md")):
+        testo = f.read_text(encoding="utf-8")
+        for m in re.finditer(r"^### (\w+) Dragon\n(.*?)(?=^### |^## |\Z)", testo, flags=re.S | re.M):
+            colore, corpo = m.group(1).lower(), m.group(2)
+            gs = re.search(r"\*\*Challenge Ratings?:\*\*([^\n]+)", corpo)
+            per_eta = re.search(r"<table[^>]*>(?:(?!</table>).)*Dragons by Age</th>.*?</table>", corpo, flags=re.S)
+            capacita = re.search(r"<table[^>]*>(?:(?!</table>).)*Abilities by Age</th>.*?</table>", corpo, flags=re.S)
+            if not (gs and per_eta and capacita):
+                continue
+            gradi = {e.strip().lower(): int(n) for e, n in re.findall(r"([A-Za-z ]+?) (\d+)(?:;|$)", gs.group(1).strip())}
+            naturale = {}
+            for r in (_celle(x) for x in re.findall(r"<tr>(.*?)</tr>", capacita.group(0), flags=re.S)):
+                n = re.search(r"\+(\d+) natural", r[3]) if len(r) > 3 else None
+                if n:
+                    naturale[r[0].lower()] = int(n.group(1))
+            voci = {}
+            for r in (_celle(x) for x in re.findall(r"<tr>(.*?)</tr>", per_eta.group(0), flags=re.S)):
+                dv = re.match(r"(\d+)d12", r[2]) if len(r) > 8 else None
+                eta = r[0].lower() if r else ""
+                if not dv or r[1] not in _TAGLIA_SIGLA or eta not in gradi or eta not in naturale:
+                    continue
+                voci[eta] = {"taglia": _TAGLIA_SIGLA[r[1]], "dv": int(dv.group(1)), "naturale": naturale[eta],
+                             "car": dict(zip(("for", "des", "cos", "int", "sag", "car"), map(int, r[3:9]))),
+                             "gs": gradi[eta]}
+            if voci:
+                out[colore] = voci
     return out
 
 
@@ -187,6 +230,10 @@ def main(argv: "list[str]") -> int:
           "# sulla tabella creature_details di book-b1…b4.db di PSRD-Data (PRD PF1e, OGL). Non si corregge a mano.")
     print("# dv/dado = dadi vita razziali; naturale = bonus di armatura naturale; attacchi = attacchi")
     print("# naturali col dado della creatura e quanti; mdl = modificatore di livello; gs = grado di sfida.")
+    if srd:
+        print("# vel = velocità a terra in piedi, senza armatura (riga «Speed»; manca a chi non cammina).")
+        print("# avanza = \"classe\": la riga «Advancement» dice «By character class» (SRD, «Improving Monsters»:")
+        print("# solo queste creature hanno l'equipaggiamento di un PNG; le altre hanno un tesoro).")
     print(f"# {len(cr)} creature.\n\n[creature_base]")
     for nome in sorted(cr):
         print(f'"{nome}" = {_toml(cr[nome])}')
@@ -195,6 +242,12 @@ def main(argv: "list[str]") -> int:
         print("# tabella «Dragon Space/Reach, Attacks, and Damage» di monsters-dr-dw.md.\n[draghi]")
         for taglia, att in draghi(Path(argv[2])).items():
             print(f'{taglia} = {_toml(att)}')
+        print("\n# I draghi veri per colore e categoria d'età: taglia, dadi vita (d12), armatura naturale,")
+        print("# caratteristiche e grado di sfida, dalle tabelle «Dragons by Age» e «Dragon Abilities by Age».")
+        for colore, voci in sorted(draghi_per_eta(Path(argv[2])).items()):
+            print(f"\n[draghi_eta.{colore}]")
+            for eta, voce in voci.items():
+                print(f'"{eta}" = {_toml(voce)}')
     return 0
 
 

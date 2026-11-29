@@ -64,6 +64,8 @@ Solo stdlib.
 from __future__ import annotations
 
 import argparse
+import copy
+import functools
 import json
 import math
 import random
@@ -77,6 +79,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from dmcore import caratteristiche as CAR  # noqa: E402
 from dmcore import incantesimi as INC  # noqa: E402
+from dmcore import modelli as MOD  # noqa: E402
 from dmcore import tabelle as T  # noqa: E402
 from dmcore import sistemi as S  # noqa: E402
 from dmcore.progressione import ts_base_di  # noqa: E402
@@ -368,7 +371,8 @@ def genera(gs: int, *, tipo: str = "humanoid", taglia: str = "medium",
            classe: tuple[str, int] | None = None, piu_cattivi: bool = False,
            rng: random.Random | None = None, funzione: str | None = None,
            incantesimi_pf1e: bool | None = None,
-           talenti: str | None = "dnd35") -> tuple[Statblocco, Conto]:
+           talenti: str | None = "dnd35",
+           modello: str | None = None) -> tuple[Statblocco, Conto]:
     """Un blocco completo, e il conto che l'ha prodotto.
 
     `funzione` è la funzione da incantatore (controllore · blaster · supporto ·
@@ -383,7 +387,20 @@ def genera(gs: int, *, tipo: str = "humanoid", taglia: str = "medium",
 
     `talenti` è il sistema di cui si applicano i talenti (`applica_talenti`);
     None li lascia a chi converte il blocco in un altro sistema dopo.
+
+    `modello` è un modello semplice di PF1e (`dmcore/modelli.py`, lotto J):
+    advanced, giant, young, celestial, fiendish, entropic, resolute. Si applica
+    al blocco finito senza cambiare il GS scritto. `piu_cattivi` è il modello
+    «advanced» coi bersagli e gli incantesimi di PF1e: i due nomi dicono la
+    stessa cosa e chiederli insieme con un modello diverso è un errore.
     """
+    if modello:
+        modello = MOD.modello(modello)["chiave"]
+        if modello == "advanced":
+            piu_cattivi = True
+        elif piu_cattivi:
+            raise ValueError("«più cattivi» è il modello advanced: non si somma a "
+                             f"«{modello}»")
     rng = rng or random.Random()
     ruolo = normalizza_ruolo(ruolo)
     if ruolo not in RUOLI:
@@ -400,12 +417,17 @@ def genera(gs: int, *, tipo: str = "humanoid", taglia: str = "medium",
     else:
         sb, conto = _genera_mostro(gs, tipo, taglia, R, dv, piu_cattivi, conto, rng)
 
-    if piu_cattivi:
-        _applica_advanced(sb, conto)
+    traccia = None
+    if piu_cattivi or modello:
+        traccia = MOD.applica(sb, modello or "advanced")
+        for riga in traccia.righe:
+            conto.rincaro(riga)
     if talenti:
         applica_talenti(sb, conto, talenti, ruolo, rng)
     sb.fonte = _fonte(gs, tipo, taglia, ruolo, classe, piu_cattivi, conto,
                       funzione, incantesimi_pf1e)
+    if traccia:
+        sb.fonte += f" template={traccia.modello}-PF1e-gs-reale={traccia.gs_reale}"
     return sb, conto
 
 
@@ -746,53 +768,6 @@ def _collaudo_png(pf: int, ca: int, gs: int, gs_atteso: int, ruolo: str,
     conto(f"per confronto, un MOSTRO di GS {gs} avrebbe {bersaglio['pf']} pf e "
           f"CA {bersaglio['ca']}: questo PNG ({pf} pf, CA {ca}) non regge un "
           "incontro da solo, e va accompagnato o protetto")
-
-
-def _applica_advanced(sb: Statblocco, conto: Conto) -> None:
-    """Il template Advanced di PF1e, applicato senza alzare il GS.
-
-    Regole di ricostruzione: +4 a tutte le caratteristiche, +2 di armatura
-    naturale. Vale GS +1 — e non alzarlo è il punto: la creatura è più cattiva
-    di quanto il suo GS prometta, che è quello che il DM ha chiesto. Una riga
-    sola da disfare quando al tavolo è troppo.
-    """
-    attr = {}
-    for pezzo in sb.attributi.split():
-        if pezzo.isdigit() and attr:
-            ultimo = list(attr)[-1]
-            attr[ultimo] = int(pezzo) + ADVANCED["caratteristiche"]
-        elif pezzo == "—" and attr:
-            attr[list(attr)[-1]] = "—"     # chi non ha il punteggio non lo guadagna
-        else:
-            attr[pezzo] = None
-    sb.attributi = " ".join(f"{k} {v}" for k, v in attr.items())
-
-    # senza Costituzione il template non dà pf (il PF1e li ridà al non morto
-    # col Carisma, ma lo fa converti, che li ricalcola)
-    delta_cos = 0 if attr.get("Cos") == "—" else ADVANCED["caratteristiche"] // 2
-    dv = int(sb.pf_dado.split("d")[0])
-    sb.pf = str(int(sb.pf) + delta_cos * dv)
-    sb.ca = str(int(sb.ca) + ADVANCED["naturale"] + ADVANCED["caratteristiche"] // 2)
-    sb.ca_dettaglio = sb.ca_dettaglio.rstrip(")") + f", +{ADVANCED['naturale']} Advanced)"
-    delta_tiri = ADVANCED["caratteristiche"] // 2
-    sb.attacchi = [_rincara_attacco(a, delta_tiri) for a in sb.attacchi]
-    sb.ts = re.sub(r"([+-]\d+)",
-                   lambda mm: f"{int(mm.group(1)) + delta_tiri:+d}", sb.ts)
-    sb.voci.append("⚠ template Advanced (PF1e) applicato SENZA alzare il GS: "
-                   f"vale in realtà GS {int(sb.gs) + ADVANCED['gs_reale']}")
-    conto.rincaro(f"+{ADVANCED['caratteristiche']} a tutte le caratteristiche "
-                  f"(→ {delta_cos * dv:+d} pf, {delta_cos:+d} CA da Des), "
-                  f"+{ADVANCED['naturale']} armatura naturale")
-    conto.rincaro(f"il template vale GS +{ADVANCED['gs_reale']} e NON è stato "
-                  f"contato: la creatura è venduta come GS {sb.gs} ma picchia "
-                  f"come un GS {int(sb.gs) + ADVANCED['gs_reale']}")
-
-
-def _rincara_attacco(riga: str, delta: int) -> str:
-    """Le regole rapide di Advanced: +2 su tutti i tiri, danno compreso."""
-    riga = re.sub(r"([+-]\d+) \(", lambda m: f"{int(m.group(1)) + delta:+d} (", riga, count=1)
-    return re.sub(r"\(([0-9d]+)([+-]\d+)?\)",
-                  lambda m: f"({m.group(1)}{int(m.group(2) or 0) + delta:+d})", riga)
 
 
 # ── gli incantesimi scelti ──────────────────────────────────────────────────
@@ -1164,7 +1139,11 @@ def costruisci_parser() -> argparse.ArgumentParser:
                    help="forza la matrice standard (13,12,11,10,9,8)")
     p.add_argument("--piu-cattivi", action="store_true",
                    help="sale ai bersagli PF1e, più duri a pari GS. Ogni rincaro "
-                        "è elencato in fonte:")
+                        "è elencato in fonte:. È «--template advanced»")
+    p.add_argument("--template", default=None, metavar="NOME", choices=MOD.nomi(),
+                   help="un modello semplice di PF1e applicato al blocco finito senza "
+                        "cambiare il GS scritto: " + ", ".join(MOD.nomi()) + ". Il blocco "
+                        "dice in una voce quanto vale davvero")
     p.add_argument("--sistema", default=None,
                    help="sistema di gioco del blocco (sistemi.toml): pf1e ricalcola dado, BAB, "
                         "TS, BMC/DMC e gradi dal PRD (dmcore/creature_pf1e.py). Se omesso, "
@@ -1201,6 +1180,90 @@ _CLASSE_35_IT = {"barbarian": "barbaro", "bard": "bardo", "cleric": "chierico", 
                  "rogue": "ladro", "sorcerer": "stregone", "wizard": "mago"}
 
 
+#: i talenti che valgono solo su una scuola di incantesimi
+_FOCALIZZATI = ("Spell Focus", "Greater Spell Focus")
+#: i nomi italiani delle scuole 3.5 (Conjuration è «evocazione», Evocation è «invocazione»)
+_SCUOLE_IT = {"abjuration": "abiurazione", "conjuration": "evocazione", "divination": "divinazione",
+              "enchantment": "ammaliamento", "evocation": "invocazione", "illusion": "illusione",
+              "necromancy": "necromanzia", "transmutation": "trasmutazione"}
+
+
+@functools.cache
+def _scuole_per_nome() -> "dict[str, str]":
+    """Nome normalizzato (inglese o italiano) → scuola, dalle tabelle [scuole] dell'SRD 3.5 e del PRD."""
+    import lessico_regole as LR
+    scuole = S.dati("dnd35", "creature.liste_incantesimi").get("scuole", {})
+    out = {LR.norma(k): v for k, v in scuole.items()}
+    # gli incantesimi dell'APG che il generatore scrive «nome (PF1e: nome PRD)»
+    out.update({LR.norma(k): v for k, v in S.dati("pf1e", "creature.incantesimi").get("scuole", {}).items()})
+    for v in LR.tabella_35():
+        sc = v["tipo"] == "incantesimo" and out.get(LR.norma(v["srd35"]))
+        if sc:
+            for it in [v["it"], *filter(None, v.get("varianti", "").split("|"))]:
+                out.setdefault(LR.norma(it), sc)
+    # le liste di classe PF1e (PRD, 1536 incantesimi): col nome del PRD e col nome
+    # italiano che il generatore dei PNG a classi scrive sul blocco. Dove il nome è
+    # anche dell'SRD 3.5 la scuola è la stessa (598 nomi, 0 differenze, 2026-11-18)
+    pf = S.dati("pf1e", "creature.liste_incantesimi")
+    for en, sc in pf.get("scuole", {}).items():
+        if sc in _SCUOLE_IT:   # «universal» non si focalizza
+            out.setdefault(LR.norma(en), sc)
+            if en in pf.get("nomi_it", {}):
+                out.setdefault(LR.norma(pf["nomi_it"][en]), sc)
+    return out
+
+
+def incantesimi_del_blocco(voci: "list[str]") -> "list[tuple[int, str]]":
+    """Gli incantesimi scelti dal generatore (righe «Preparati —» e «Conosciuti —»), col livello.
+
+    I nomi sono separati da «, » ma alcuni la portano dentro (*parola del potere,
+    stordire*): si prende il nome più lungo che la tabella delle scuole conosce."""
+    import lessico_regole as LR
+    noti = _scuole_per_nome()
+    out = []
+    for v in voci:
+        m = re.match(r"(?:Preparati|Conosciuti) — (.*)", v)
+        for pezzo in (m.group(1).split(" · ") if m else []):
+            k = re.match(r"(\d)°:\s*(.*)", pezzo)
+            if not k:
+                continue
+            parti, i = k.group(2).split(", "), 0
+            while i < len(parti):
+                for j in range(len(parti), i, -1):
+                    nome = ", ".join(parti[i:j])
+                    prd = re.search(r"\(PF1e: (.*)\)$", nome)
+                    nome = prd.group(1) if prd else nome
+                    if j == i + 1 or LR.norma(nome) in noti:
+                        out.append((int(k.group(1)), nome))
+                        i = j
+                        break
+    return out
+
+
+def scuola_prevalente(incantesimi: "list[tuple[int, str]]") -> "tuple[str | None, str]":
+    """La scuola di Incantesimi focalizzati: quella che ha più incantesimi sul blocco.
+
+    A parità vince la scuola dell'incantesimo di livello più alto, poi l'ordine
+    alfabetico. Torna (scuola in italiano o None, il conto da scrivere)."""
+    import lessico_regole as LR
+    noti = _scuole_per_nome()
+    conti: "dict[str, list[int]]" = {}
+    ignoti = []
+    for liv, nome in incantesimi:
+        sc = noti.get(LR.norma(nome))
+        if sc:
+            conti.setdefault(sc, []).append(liv)
+        else:
+            ignoti.append(nome)
+    if not conti:
+        return None, f"nessuno dei {len(incantesimi)} incantesimi ha una scuola nelle tabelle dell'SRD e del PRD"
+    sc = max(sorted(conti), key=lambda x: (len(conti[x]), max(conti[x])))
+    conto = ", ".join(f"{_SCUOLE_IT[x]} {len(conti[x])}" for x in sorted(conti, key=lambda x: -len(conti[x])))
+    if ignoti:
+        conto += f"; senza scuola nella tabella: {', '.join(ignoti)}"
+    return _SCUOLE_IT[sc], conto
+
+
 def applica_talenti(sb: Statblocco, conto: Conto, sistema: str, ruolo: str, rng: random.Random) -> None:
     """Sostituisce il «talento firma» con i talenti della regola, e ne applica gli effetti.
 
@@ -1220,19 +1283,44 @@ def applica_talenti(sb: Statblocco, conto: Conto, sistema: str, ruolo: str, rng:
     if "sorcerer" in st["livelli"]:
         stile = "Arcane"
     s = TL.Stato(car=attr, bab=st["bab"], livelli=st["livelli"], lic=st["lic"], dv=st.get("dv", 0))
-    if firma and TL.nome_inglese(sistema, firma) and TL.manca(sistema, TL.nome_inglese(sistema, firma), s):
+    incantesimi = incantesimi_del_blocco(sb.voci)
+    # Senza incantesimi sul blocco Incantesimi focalizzati non fa niente: si prende il
+    # talento seguente del ruolo (DM, card del 2026-11-17). Lo stesso se nessuno degli
+    # incantesimi ha una scuola nelle tabelle: il talento si scriverebbe senza scuola.
+    scuola, perche = scuola_prevalente(incantesimi) if incantesimi else (None, "")
+    esclusi = () if scuola else _FOCALIZZATI
+
+    def vietato(en: str) -> bool:
+        return en in esclusi or bool(TL.manca(sistema, en, s))
+
+    if firma and TL.nome_inglese(sistema, firma) and vietato(TL.nome_inglese(sistema, firma)):
         # il carattere tira un talento che il PNG non può avere: si prende un altro
         # carattere dello stesso ruolo il cui talento è lecito (o non è un talento)
         leciti = [c for c in CARATTERE.get(ruolo, [])
-                  if not TL.nome_inglese(sistema, c[0]) or not TL.manca(sistema, TL.nome_inglese(sistema, c[0]), s)]
+                  if not TL.nome_inglese(sistema, c[0]) or not vietato(TL.nome_inglese(sistema, c[0]))]
         if leciti:
             vecchio = firma
             firma, sb.tattica, debolezza = rng.choice(leciti)
             sb.voci = [f"Debolezza: {debolezza}" if v.startswith("Debolezza:") else v for v in sb.voci]
             conto(f"carattere: «{vecchio}» non è lecito per questo PNG, il carattere diventa «{firma}»")
+    # la nota va nel conto solo se l'esclusione ha cambiato la scelta: si rifà la scelta
+    # senza esclusi su copie dello stato e del generatore casuale (impronte, 2026-11-18)
+    controprova = None
+    if esclusi:
+        rng_copia = random.Random()
+        rng_copia.setstate(rng.getstate())
+        controprova = TL.scegli(sistema, ruolo, copy.deepcopy(s), dv_razziali=st["dv_razziali"], firma=firma,
+                                stile=stile, rng=rng_copia, obbligati=st.get("obbligati"))
     scelta = TL.scegli(sistema, ruolo, s, dv_razziali=st["dv_razziali"], firma=firma, stile=stile, rng=rng,
-                       obbligati=st.get("obbligati"))
+                       obbligati=st.get("obbligati"), esclusi=esclusi)
     en = [n for n, _ in scelta.talenti]
+    if controprova and any(n in _FOCALIZZATI for n, _ in controprova.talenti):
+        conto("talenti: niente Incantesimi focalizzati, "
+              + (f"nessuna scuola si ricava dagli incantesimi del blocco ({perche})" if incantesimi
+                 else "il blocco non ha incantesimi") + " (card del DM del 2026-11-17)")
+    if any(n in _FOCALIZZATI for n in en):
+        conto(f"talenti: Incantesimi focalizzati sulla scuola con più incantesimi sul blocco, "
+              f"{scuola} ({perche})")
     m = re.match(r"^(?:Mischia|Distanza)\s+(.+?)\s+[+-]\d+", sb.attacchi[0]) if sb.attacchi else None
     arma = m.group(1) if m else ""
     nomi = []
@@ -1240,6 +1328,8 @@ def applica_talenti(sb: Statblocco, conto: Conto, sistema: str, ruolo: str, rng:
         it = TL.italiano(sistema, n)
         if n in ("Weapon Focus", "Weapon Specialization", "Improved Critical", "Greater Weapon Focus") and arma:
             it += f" ({arma})"
+        if n in _FOCALIZZATI and scuola:
+            it += f" ({scuola})"
         nomi.append(it)
     sb.voci = [v for v in sb.voci if not v.startswith("Talenti:")]
     i = next((k for k, v in enumerate(sb.voci) if v.startswith("Debolezza:")), len(sb.voci))
@@ -1293,6 +1383,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.sistema != "pf1e":
             raise SystemExit(f"genera_creatura: nessuna conversione per «{args.sistema}»")
         from dmcore import creature_pf1e as CP
+        if args.classe and args.template:
+            raise SystemExit("genera_creatura: --template su un PNG PF1e con classe non è "
+                             "ancora gestito (BMC e DMC non si ricalcolano); funziona sui "
+                             "mostri e sui blocchi 3.5")
         if args.classe:
             # PF1e: costruito dalle tabelle del PRD (classi.toml), per tutte le
             # classi e in multiclasse, non portato dal 3.5
@@ -1313,16 +1407,25 @@ def main(argv: list[str] | None = None) -> int:
 
     rng = random.Random(args.seed)
     fuori = []
+    if args.template and args.piu_cattivi and args.template != "advanced":
+        raise SystemExit("genera_creatura: --piu-cattivi è --template advanced, non si "
+                         f"somma a --template {args.template}")
     for i in range(args.quanti):
-        sb, conto = genera(args.gs, tipo=args.tipo, taglia=args.taglia,
-                           ruolo=args.ruolo, dv=args.dv, elite=args.elite,
-                           classe=args.classe, piu_cattivi=args.piu_cattivi,
-                           rng=rng, funzione=args.funzione,
-                           incantesimi_pf1e=(None if args.incantesimi is None
-                                             else args.incantesimi == "pf1e"),
-                           talenti=None if args.sistema == "pf1e" else "dnd35")
+        try:
+            sb, conto = genera(args.gs, tipo=args.tipo, taglia=args.taglia,
+                               ruolo=args.ruolo, dv=args.dv, elite=args.elite,
+                               classe=args.classe, piu_cattivi=args.piu_cattivi,
+                               modello=args.template,
+                               rng=rng, funzione=args.funzione,
+                               incantesimi_pf1e=(None if args.incantesimi is None
+                                                 else args.incantesimi == "pf1e"),
+                               talenti=None if args.sistema == "pf1e" else "dnd35")
+        except MOD.ModelloVietato as e:
+            raise SystemExit(f"genera_creatura: {e}")
         if args.sistema == "pf1e":
-            sb, righe = CP.converti(sb, args.tipo, args.taglia, pf_bersaglio=bersaglio_di(
+            # un modello può aver cambiato la taglia: si converte quella del blocco
+            sb, righe = CP.converti(sb, args.tipo, MOD.taglia_di(sb) if args.template
+                                    else args.taglia, pf_bersaglio=bersaglio_di(
                 args.gs, normalizza_ruolo(args.ruolo), piu_cattivi=False)[0]["pf"])
             conto.righe.extend(righe)
             if conto.talenti and not conto.talenti.get("livelli"):

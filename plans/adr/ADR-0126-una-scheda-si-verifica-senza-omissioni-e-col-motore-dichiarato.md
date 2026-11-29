@@ -1040,3 +1040,421 @@ leone spettrale e leone crudele scheletrico scrivono «Tratti dei non morti».
 Le quattro schede sono corrette e `IN_ATTESA` di `test_difese.py` è vuoto.
 Misura su `Bestiario 0*/`: violazioni 37 → 33, non verificabili 374 → 374.
 
+### Lotto 8, terza parte — adamantio, mithral, bastoni con le cariche (2026-11-13)
+
+**Contesto.** Dopo la seconda parte restavano fuori dalla somma i materiali
+speciali e i bastoni. Una «armatura completa +1 di mithral» valeva 1.000 mo
+invece di 10.000.
+
+**Decisione.** `estrai_oggetti.py` aggiunge a `oggetti.toml` la tabella
+`[oggetti.materiali]` dalle due tabelle di «Special Materials» dell'SRD:
+adamantio (armatura leggera, media, pesante, arma) e mithral (armatura
+leggera, media, pesante, scudo). `verifica_scheda` somma il costo del
+materiale al potenziamento, e conta anche l'oggetto senza «+N» («mithral
+chainmail», «ascia di adamantio»). La categoria dell'armatura viene da
+`[movimento.armature]`. Un bastone conta solo con le cariche scritte, in
+proporzione alle 50 di un bastone nuovo, come le bacchette. Il materiale conta
+solo attaccato al nome o al bonus; un'arma di mithral e uno scudo di adamantio
+non si contano, perché la tabella non li prezza.
+
+**Conseguenze.** Misura su `Bestiario 0*/`: violazioni 33 → 33, non
+verificabili 374 → 375. Il non verificabile nuovo è Ghaurush Cenerevento
+(GS 16): col bastone del fuoco da 10 cariche (3.550 mo) l'equipaggiamento
+arriva a 36.300 mo contro i 35.000 di un PNG di 13 dadi vita, ma il
+modificatore di livello della razza non si conosce. Banco `muta_ricchezza.py`,
+terza prova (armatura completa +1 di adamantio, ascia bipenne di adamantio,
+bastone del fuoco con 40 cariche, aggiunti a 125 schede): violazioni 1 → 52.
+Limiti: il materiale scritto dopo una capacità speciale («pugnale +1 infuocato
+di adamantio») non si legge; ferro freddo, argento alchemico, legnoscuro e
+pelle di drago restano fuori (dipendono dal prezzo o dal peso dell'oggetto);
+il prezzo base degli oggetti comuni non si conta; PF1e non ha le tabelle. Del
+lotto 8 restano il prezzo base degli oggetti comuni e la tabella PF1e.
+
+### Addendum 2026-11-13: cinque decisioni del DM sulle card
+
+Il DM ha risposto sulle card del 13/11 (thread dell'audit). (1) I due duergar
+con classi da PG hanno il grado di sfida della regola: `duergar-ladro1-cr2.md`
+GS 2 e `duergar-mago-ladro8-cr8.md` GS 8, con i file rinominati. (2) Il goblin
+combattente di 1° è GS 1/3 come nell'SRD; il file resta
+`goblin-warrior1-cr05.md`. `IN_ATTESA` di `test_grado_di_sfida.py` è vuoto.
+(3) Le tre righe accorciate di Balvar in `ARC07-DEF-4` tornano intere: il DM
+non ha scelto la consigliata, e la scheda di Balvar si spezza su due pagine
+nel booklet della notte (tetto `schede_spezzate` da 0 a 1 per i due booklet
+in `docs/audit/stampa-booklet.json`). (4) Terros ha 348 pf (30d8+210, +3 di
+Robustezza); le soglie 260 e 172 restano. (5) Il talento *Wingover* si chiama
+«Virare», come nelle due fonti italiane, e non più «Virata»: scheda di
+Skullcrusher, `ARC07-DEF-4`, booklet e le altre schede che lo nominano; il
+testo del talento è riscontrato sull'SRD («Monster Feats»). Misura su
+`Bestiario 0*/`: violazioni 33 → 30, non verificabili 375 → 372. Il nome
+`goblin-warrior1-cr05.md` resta per scelta del DM: `extract_statblocks.py`
+lo sa da `GS_COL_NOME_VECCHIO`. Il `pf-dado` di Terros è `30d8+213`.
+
+### Lotto 8, quarta parte — prezzo base, dove sta scritto l'equipaggiamento, dati di ADR-0134 (2026-11-14)
+
+`oggetti.toml` del 3.5 ha `[oggetti.comuni]` (66 armi, 12 armature, scudi
+per bonus alla CA, dalle tabelle «Weapons» e «Armor and Shields» dell'SRD) e
+`[oggetti.perfetta]` (300 mo l'arma, 150 l'armatura). La verifica `ricchezza`
+somma il prezzo base e la fattura a ogni arma o armatura magica e conta gli
+oggetti comuni; legge l'equipaggiamento anche dentro la riga delle Statistiche
+(la forma di ADR-0091) e nelle voci «Equipaggiamento da combattimento» e
+«Altro equipaggiamento», e lo conta una volta sola se sta sia nel recinto sia
+nella prosa. Regola nuova `equipaggiamento.da_png`: una creatura base che non
+avanza per classe e non ha livelli di classe ha un tesoro, e la Tabella 4-23
+non la giudica (`avanza = "classe"` su 52 creature di `creature_base.toml`).
+Una riga «Equipaggiamento sopra la tabella: … DM …» dichiara lo scarto come
+scelta del DM. I dati di PF1e (Tabella 14-9 e 454 PNG dei Codex) e la regola
+ibrida stanno in [ADR-0134](ADR-0134-l-equipaggiamento-standard-viene-dai-codex-pf1e-entro-il-valore-del-3-5.md).
+
+**Conseguenze.** Misura su `Bestiario 0*/`: violazioni 30 → 30, non
+verificabili 372 → 374. Sette schede vere superano la tabella dei PNG ora che
+l'equipaggiamento si legge dov'è scritto: Avarthel, Bothor e Malvur, il
+comandante dei mercenari di Dauth, il blackguard e il chierico di Abbathor,
+Krusk, Ur-Vrax. Il DM ha risposto alle sette card il 2026-11-14 («Tieni e
+dichiara»): ogni scheda porta la riga «Equipaggiamento sopra la tabella:
+scelta del DM» col valore, il tetto e il GS, nessun numero cambia e
+`IN_ATTESA` di `test_ricchezza.py` è vuoto. Senza le sette dichiarazioni la
+misura sarebbe 37. Banco `muta_ricchezza.py`,
+quarta prova (gli oggetti della prima scritti nella riga delle Statistiche):
+0 → 50 su 118. Limiti: una scheda PF1e non si giudica (mancano i prezzi
+PF1e); ferro freddo, argento alchemico e gli altri materiali restano fuori;
+uno scudo si prezza dal bonus alla CA, quindi «d'acciaio» vale come «di
+legno» (7 mo invece di 20); la ricerca nei Codex lascia «?» sugli oggetti che
+`ricchezza` non riconosce. Il lotto 8 è chiuso per il 3.5; restano i prezzi
+degli oggetti PF1e.
+
+### Lotto 7, quinta parte — i linguaggi delle razze senza dadi vita razziali (2026-11-14)
+
+**Contesto.** La verifica `linguaggi` conosceva solo le sette razze del
+capitolo delle razze. Una scheda di hobgoblin, orco, drow o duergar con la riga
+dei linguaggi non si giudicava. L'ha chiesto il thread del volume, che scrive
+le righe dei linguaggi nelle schede.
+
+**Decisione.** `estrai_linguaggi.py` legge anche la riga «Automatic Languages»
+che l'SRD scrive nel capitolo dei mostri per nove razze di `mdl.toml`: aasimar,
+drow, duergar, goblin, hobgoblin, coboldo, orco, svirfneblin, tiefling. Il
+marinide non ha la riga e resta fuori. La razza si riconosce come in
+`ricchezza`: un solo nome di `[mdl.nomi]`, col suo tipo, e nessun modello nel
+titolo. Restano fuori le razze coi dadi vita razziali (bugbear, gnoll, ogre,
+troll, lucertoloide e le altre): per loro la riga dell'SRD vale per il
+personaggio giocante, e il mostro del manuale può parlare meno.
+
+**Conseguenze.** Misura su `Bestiario 0*/`: violazioni di `linguaggi` 0 → 0.
+Banco `muta_linguaggi.py`: schede giudicate 7 → 14 su 24 con la riga, linguaggi
+tolti e trovati 13 su 13 → 27 su 27. Nessuna scheda toccata.
+
+### Lotto 6, terza parte — razze dei mostri, taglia e velocità nelle abilità (2026-11-14)
+
+**Contesto.** Il margine contato voce per voce valeva solo per le sette razze
+del capitolo delle razze. Un hobgoblin o un orco fatti di soli livelli di classe
+tenevano il margine fisso di 4. Due regole dell'SRD mancavano del tutto: il +4
+di taglia a Nascondersi dei Piccoli e il modificatore della velocità a Saltare.
+
+**Decisione.** `estrai_gradi.py` legge i bonus alle abilità anche dal capitolo
+dei mostri, per le nove razze senza dadi vita razziali che hanno la sezione dei
+personaggi (le stesse dei linguaggi). Una sottorazza tiene per tetto anche i
+bonus della razza da cui viene: il drow quelli dell'elfo, il duergar quelli del
+nano, lo svirfneblin quelli dello gnomo. Razziale e taglia si sommano, perché
+sono bonus di tipo diverso. `[salto]` porta la regola di Saltare: +4 ogni 10
+piedi di velocità sopra i 30, −6 ogni 10 sotto. La velocità è quella scritta
+nella scheda, e conta solo dove il margine è contato.
+
+**Conseguenze.** Misura su `Bestiario 0*/`, verifica `abilita`: violazioni
+0 → 1, non verificabili 2 → 2. La violazione nuova è Bothor e Malvur, nani a 6
+metri con Saltare +6: con 9 gradi, +5 di Forza, −6 di armatura e scudo e −6 di
+velocità la regola dà +2. La scheda non si tocca: decide il DM sulla card.
+Banco `muta_abilita.py`: una abilità +4, 4 → 6 su 31; tutte +3, 10 → 12;
+ciascuna +4, 16 su 162 → 24 su 160. Il guadagno è piccolo perché poche schede
+di queste razze scrivono la riga delle abilità coi numeri.
+
+**Limiti dichiarati.** La velocità scritta si prende per buona: se è sbagliata,
+anche il conto di Saltare lo è. La verifica `velocita` conosce ancora solo le
+sette razze. I bonus razziali delle razze coi dadi vita razziali restano nel
+margine fisso.
+
+### Lotto 7, sesta parte — la velocità delle razze senza dadi vita razziali (2026-11-14)
+
+**Contesto.** La verifica `velocita` giudicava solo le sette razze. La terza
+parte del lotto 6 prende per buona la velocità scritta per il conto di Saltare:
+serviva giudicare quella velocità anche per hobgoblin, orchi e drow.
+
+**Decisione.** `estrai_movimento.py` legge «base land speed» dal capitolo dei
+mostri per aasimar, goblin, hobgoblin, coboldo, orco e tiefling; drow, duergar
+e svirfneblin tengono la velocità di elfo, nano e gnomo, e il duergar come il
+nano non rallenta in armatura. Regola nuova di prudenza, che vale per tutte le
+razze: se la velocità scritta è quella ridotta da un'armatura media o pesante e
+la scheda non scompone la CA, l'esito è un dubbio e non una violazione.
+
+**Conseguenze.** Misura su `Bestiario 0*/`, verifica `velocita`: violazioni
+0 → 2, schede giudicate 18 → 34 su 100. Le due violazioni sono vere e aspettano
+il DM su due card: la Furia della Mano va a 12 m con una corazza di piastre,
+che è media (la regola dà 9 m); il bladebearer hobgoblin scrive «corazza di
+piastre +1» dove l'esportazione PCGen citata dice «Chain Shirt +1». Stanno in
+`IN_ATTESA` di `test_velocita.py`. Banco `muta_velocita.py`: più 3 m da 15 su 18
+a 27 su 34, meno 3 m da 15 su 18 a 26 su 34.
+
+### Addendum 2026-11-14: tre decisioni del DM sulle card dei lotti 6 e 7
+
+Il DM ha risposto alle tre card lo stesso giorno, e le schede sono scritte:
+
+- Bothor e Malvur: «Correggi a +2». Saltare +6 → +2 in `Bestiario/png/bothor-malvur-cr6.md`.
+- Furia della Mano: «Corazza di mithral, resta 12 m». La corazza di piastre +2
+  è di mithral, conta leggera e i 12 m sono legali. La ricchezza dichiarata
+  sopra il tetto sale da circa 32.700 a circa 36.700 mo contro 16.000.
+- Bladebearer hobgoblin: «Scrivi giaco di maglia +1», come nella fonte PCGen.
+
+Misura dopo le risposte: `abilita` 0 violazioni, `velocita` 0 violazioni,
+`IN_ATTESA` di `test_velocita.py` vuoto.
+
+### Lotto 8, quinta parte — la ricchezza di un file con più schede (2026-11-14)
+
+**Contesto.** `ricchezza` usciva senza dire niente quando il file aveva più di
+un recinto `statblocco`. Le dodici schede di ARC07-DEF-4 non erano giudicate
+contro la Tabella 4-23, e una misura «senza violazioni nuove» lì voleva dire
+«non controllate». L'ha trovato il thread del volume leggendo il codice.
+
+**Decisione.** Un file con più schede si taglia coi blocchi di `--fatti`
+(`_blocchi_dei_fatti`): ogni scheda va dal suo titolo alla scheda dopo e si
+giudica da sola, con la riga contata nel file e il titolo nella chiave
+`scheda`. La dichiarazione «Equipaggiamento sopra la tabella» vale solo per la
+scheda che la porta. In un master il nome del file non aiuta a riconoscere la
+razza: conta solo il titolo della scheda.
+
+**Conseguenze.** Misura su `Bestiario 0*/`: violazioni di `ricchezza` negli
+archi 0 → 1. È Durin Rocciadura (ARC07-DEF-4, riga 4428): armatura completa +1,
+scudo pesante +1 e ascia da guerra nanica +1 valgono 6.137 mo contro i 5.600 di
+un PNG di 6°. La scheda non si tocca: card al DM, titolo in `IN_ATTESA` del
+cancello nuovo `Archi` di `test_ricchezza.py`.
+Il DM ha scelto sulla card del 2026-11-14 lo scudo pesante perfetto al posto
+dello scudo pesante +1: CA 22 → 21, `IN_ATTESA` vuoto, violazioni 1 → 0.
+
+**Limiti dichiarati.** Le altre verifiche che leggono una scheda sola
+(`velocita`, `linguaggi`, `abilita`) non sono ancora portate ai file con più
+schede.
+
+### Lotti 6 e 7 — velocità, linguaggi e abilità di un file con più schede (2026-11-14)
+
+**Contesto.** Il limite dichiarato qui sopra: in un master d'arco `velocita` e
+`linguaggi` uscivano mute (chiedono una sola riga in tutto il file) e `abilita`
+giudicava soltanto la prima scheda.
+
+**Decisione.** Il taglio fatto per `ricchezza` diventa una funzione sola,
+`_scheda_per_scheda(p, giudica)`, e le quattro verifiche la usano. `VT.leggi`
+ha la gemella `VT.leggi_testo` per leggere i livelli di classe del pezzo e non
+del file.
+
+**Conseguenze.** Misura su `Bestiario 0*/`: violazioni 30 → 30, non
+verificabili 383 → 384 (un dubbio di `abilita` che prima usciva una volta ora
+esce per due schede). I file con più recinti sono 5, con 30 schede, 17
+leggibili: `velocita` ne legge 11 (prima 0), `linguaggi` 3 (prima 0), `abilita`
+11 (prima le 5 in testa ai file). Nessuna violazione nuova e nessuna scheda
+toccata.
+
+**Limiti dichiarati.** 13 schede su 30 dei master non si leggono (senza riga
+degli attributi o del GS nel recinto). Le altre verifiche di `verifica_scheda`
+(talenti, incantatori, prestigio, difese, grado di sfida) hanno ciascuna il suo
+modo di trattare i master e non passano da questa funzione.
+
+### Lotto 8, sesta parte — merci, proiettili, pezzi doppi e arco composito (2026-11-14)
+
+**Contesto.** Il thread del volume riempie le schede con l'equipaggiamento dei Codex e ha mandato l'elenco di 96 voci che `ricchezza` non sapeva prezzare: nessuna aveva un prezzo su main. Una voce senza prezzo non entra nel totale, quindi la verifica dà «almeno N mo» più basso del vero e una scheda troppo ricca passa.
+
+**Decisione.** I prezzi che l'SRD 3.5 ha si leggono dall'SRD, col generatore e non a mano:
+
+- `estrai_oggetti.py` scrive in `oggetti.toml` le merci di «Table: Goods and Services» (`[oggetti.comuni.merci]`; sotto 1 mo valgono 0), i proiettili col numero di pezzi del prezzo (`ammo`), lo scudo d'acciaio (`scudi_acciaio`), le armi che costano 0, le perle del potere e le collane delle palle di fuoco per tipo, il costo per punto di Forza dell'arco composito (`arco_forza`: 100 mo il lungo, 75 il corto) e i 6 mo di fattura perfetta di un proiettile.
+- `_oggetti_col_prezzo` conta: le merci in inglese e in italiano (i nomi italiani vengono dal lessico, tipo `equipaggiamento`); le armi a più pezzi («2 pugnali +1», «giavellotti (4)») e al plurale; i proiettili comuni e magici (potenziamento diviso 50 per pezzo, più fattura e prezzo base); lo scudo «d'acciaio» scritto prima o dopo il bonus; «mezza armatura»; le pozioni con la forza nel nome e il numero di dosi; l'arco composito con la Forza scritta fra parentesi («(For +1)», «(+2 Str)»).
+- «Pozione di scudo della fede +2» non è più letta come uno scudo +2.
+
+**Cosa non entra.** L'arco composito conta la Forza solo se sta scritta accanto al nome: dal bonus ai danni non si deduce. Gli oggetti che ha solo PF1e (terbutje, dogslicer, o-yoroi, headband…) non hanno prezzo nell'SRD 3.5 e restano fuori: 33 voci su 96, che vanno a card e le porta il thread del volume. Ferro freddo, argento alchemico, veleni e «worth N gp» sono un secondo giro.
+
+**Misura** (worktree pulito su 7193c7b7 contro il ramo). Elenco dei Codex: 0 → 63 voci col prezzo su 96. Nelle righe di equipaggiamento di `Bestiario` e degli archi: 472 → 489 voci col prezzo, 2.218.392 → 2.271.561 mo contati. `verifica_scheda.py Bestiario 0*/`: violazioni 30 → 30, non verificabili 384 → 384; cambiano due testi di «non verificabile» perché il totale sale (Therysol 20.335 → 20.435 mo per la lente; Vreek 22.100 → 26.704 mo per i due pugnali +1, prima contati zero). Il guadagno nel repo di oggi è piccolo (17 voci): serve alle schede che il thread del volume sta riempiendo.
+
+**Conseguenze.** Lo scudo pesante «d'acciaio» +2 vale 4.170 mo e non 4.157: il test che lo fissava è aggiornato. Un totale che sale può far scattare una violazione di ricchezza su una scheda che prima passava per difetto: è il comportamento voluto, e una scheda non si corregge senza la risposta del DM.
+
+### Lotto 5, quinta parte — i draghi veri per colore e categoria d'età (2026-11-14)
+
+**Contesto.** Dei draghi veri `creature.base` aveva solo il dado degli attacchi per taglia. Dadi vita, armatura naturale e grado di sfida di un drago stanno nelle tabelle per età dell'SRD, e senza quelle i tre draghi del Bestiario uscivano «dadi vita razziali senza una creatura base riconosciuta».
+
+**Decisione.** `estrai_creature_base.py` genera `[draghi_eta.<colore>]` in `creature_base.toml`: dieci colori per dodici età (120 voci) con taglia, dadi vita, armatura naturale, caratteristiche e grado di sfida, dalle tabelle «Dragons by Age» e «Dragon Abilities by Age» e dalla riga «Challenge Ratings». `creature_base.drago` porta questi numeri solo se il testo dice colore **ed** età («Drago Rosso (Young Adult)», «drago nero adulto maturo») e la taglia della scheda è quella dell'età. Poi:
+
+- l'armatura naturale diversa da quella dell'età è una violazione (`numero.CA.naturale`);
+- il grado di sfida si giudica dalla base, come per le altre creature;
+- dadi vita diversi da quelli dell'età non sono una violazione: un drago cresce di dadi vita dentro la sua età (riga «Advancement»), e la scheda può essere di un'altra età. Esce «non verificabile»;
+- un modello scritto nel tipo («Avanzato») cambia l'armatura naturale: «non verificabile», non violazione.
+
+**Cosa non entra.** L'età non si deduce dai dadi vita o dalla taglia: va scritta. Caratteristiche, tiri salvezza, soffio e resistenza agli incantesimi per età non si giudicano ancora. I draghi di PF1e restano alla loro tabella dei Bestiary.
+
+**Misura** (contro main bff08716). `verifica_scheda.py Bestiario 0*/`: violazioni 30 → 33, non verificabili 376 → 380. Le tre violazioni nuove sono vere e stanno su card al DM del 14/11: Arbitrax (GS 15 contro 13 e armatura naturale +24 contro +18 del giovane adulto rosso) e Tyrgarun (armatura naturale +29 contro +26: il titolo dice «Old», il corpo è del molto vecchio). Ozyrrandion torna: +19 è l'adulto verde, e i 22 dadi vita sono un avanzamento dichiarato. Skullcrusher (tre blocchi, «Avanzato» nel tipo) esce «non verificabile». I tre «senza una creatura base riconosciuta» dei draghi spariscono.
+
+**Conseguenze.** Arbitrax entra in `IN_ATTESA` del cancello del grado di sfida finché il DM non risponde. Le schede non si toccano senza la sua risposta.
+
+### Lotto 5, sesta parte — il grado di sfida di chi avanza per dadi vita (2026-11-14)
+
+**Contesto.** Una creatura con più dadi vita razziali della sua base usciva sempre «avanzata per dadi vita»: non verificabile. L'SRD ha la regola («Table: Improved Monster CR Increase», `improving-monsters.md`).
+
+**Decisione.** `gs.toml` ha `[gs.avanzamento]`: quanti dadi vita aggiunti danno +1 al grado di sfida, per tipo d'origine (4 per aberrazioni, costrutti, elementali, folletti, giganti, umanoidi, melme, vegetali, non morti, parassiti; 3 per animali, bestie magiche, umanoidi mostruosi; 2 per draghi ed esterni). `gs.atteso` la applica solo se:
+
+- la scheda **dichiara** la base (riga della fonte, o colore ed età di un drago). Una base trovata solo per nome non basta: un flind non è uno gnoll avanzato, l'ogre Skullcrusher non è un ogre con più dadi vita;
+- non ci sono livelli di classe («Do not stack this CR increase with any increase from class levels»);
+- i dadi vita sono di più, non di meno.
+
+Se la taglia non è quella della base il grado atteso è un intervallo: +1 se è cresciuta di taglia.
+
+**Cosa non entra.** Le capacità speciali aggiunte (+1 o +2 a giudizio) non stanno nei dati: una scheda sopra il conto deve dichiarare lo scarto. Il PF1e ha un'altra regola e non è toccato.
+
+**Misura** (contro main 676f296f). `verifica_scheda.py Bestiario 0*/`: violazioni 33 → 34, non verificabili 380 → 378. Ozyrrandion ora è giudicato e torna: adulto verde GS 13, due dadi vita in più, GS 14. Tyrgarun passa da «non verificabile» a violazione: «Old» GS 18 con 30 dadi vita, tre più del vecchio blu, dà GS 19. È la stessa scheda già su card al DM (età e grado di sfida): la violazione non è una scoperta nuova, è il conto che la card chiedeva. Flind e ogre Skullcrusher restano «non verificabili», come devono.
+
+**Conseguenze.** Tyrgarun entra in `IN_ATTESA` del cancello del grado di sfida insieme ad Arbitrax, fino alla risposta del DM.
+
+### Le tre risposte del DM del 2026-11-14: monaco, Arbitrax, Tyrgarun
+
+**Contesto.** Tre scarti stavano su card al DM: la velocità del monaco «Pugno del Destino», armatura naturale e grado di sfida di Arbitrax, età e grado di sfida di Tyrgarun. Il DM ha risposto il 2026-11-14.
+
+**Decisione.**
+
+- Monaco «Pugno del Destino»: velocità 24 m → 15 m (hobgoblin 9 m, più 6 m del monaco di 7°); «Hobgoblin» torna nel titolo.
+- Arbitrax: variante del DM, i numeri restano (armatura naturale +24, GS 15). È la voce RC-002 di `campaign/REGOLE-CUSTOM.md`.
+- Tyrgarun: molto vecchio, GS 19, come l'SRD per 30 DV e +29 di armatura naturale. Le citazioni vive negli archi e in `state.md` seguono.
+
+**Come si dichiara una variante.** Una riga «Armatura naturale diversa dalla base: N …» o «Grado di sfida diverso dalla regola: N …» con «DM», una voce RC o un ADR. Il primo numero dopo i due punti deve essere quello della scheda: se la scheda cambia e la riga no, lo scarto torna. È la stessa forma di «Equipaggiamento sopra la tabella» (lotto 8).
+
+**Misura** (contro main 99c09bb6). `verifica_scheda.py Bestiario 0*/`: violazioni 34 → 30, non verificabili 378 → 375.
+
+**Conseguenze.** `IN_ATTESA` del cancello del grado di sfida è vuoto. Il file di Tyrgarun diventa `tyrgarun-blue-very-old-cr19.md`: `extract_statblocks.py --check` vuole nel nome il GS del blocco. Il GS «16–17» di Tyrgarun a terra (Fase 4) non è stato ricalcolato: resta al DM.
+
+### Lotto 5, settima parte — il grado di sfida dei modelli dell'SRD (2026-11-14)
+
+**Contesto.** Una scheda con un modello nel tipo o nel titolo usciva sempre non verificabile. Dieci modelli dell'SRD 3.5 hanno il conto scritto nella riga «Challenge Rating» del loro «Creating a …».
+
+**Decisione.** `gs.toml` ha `[gs.modelli_gs]`:
+
+- aumento per soglie di dadi vita: celestiale e immondo (0, +1, +2 a 3, 7 e oltre), mezzo-celestiale (+1, +2, +3 a 5, 10 e oltre), mezzo-immondo (+1, +2, +3 a 4, 10 e oltre);
+- aumento fisso: mezzo-drago +2 e mai sotto 3; lich, vampiro e fantasma +2;
+- grado dai dadi vita: scheletro e zombi. La base non serve, i livelli di classe si perdono.
+
+`gs.modello_noto` riconosce un solo modello e toglie le parole che lo accompagnano («template», «archetipo», «augmented»). Se resta un avanzamento, una cavalcatura o un secondo modello il grado resta non verificabile. Per i modelli ad aumento il conto è quello della scheda senza modello, più l'aumento; i dadi vita per le soglie sono quelli razziali più i livelli.
+
+**Cosa non entra.** Il licantropo conta i dadi vita dell'animale, che la scheda non separa. Il mezzo dado vita dello scheletro (GS 1/6) e dello zombi (GS 1/8) non si legge. I modelli dei manuali non OGL non sono nei dati. L'armatura naturale e le caratteristiche che il modello cambia non si riscontrano ancora.
+
+**Misura** (contro main ce805024). `verifica_scheda.py Bestiario 0*/`: violazioni 30 → 31, non verificabili 375 → 372. Draxoksus ora è giudicato e torna (hobgoblin di 6° mezzo-immondo, 6 + 2), e così l'hell hound mezzo-immondo (3 + 1): `[gs.nomi_base]` dice che «hell hound» nel titolo è «hellhound» nei dati. Skeletal Dire Lion da non verificabile a violazione: 16 dadi vita da scheletro danno 7, la scheda scrive 6. Il gufo gigante celestiale ora trova la base ma resta non verificabile: ha 8 dadi vita contro 4 e la fonte, che nomina un modello, non vale come base dichiarata. L'ariete celestiale non ha una base nell'SRD.
+
+**Conseguenze.** Skeletal Dire Lion entra in `IN_ATTESA` fino alla risposta del DM (card del 2026-11-14). Nella stessa PR: `conformita_statblocchi._attacco_di_scheda` non legge più come attacco una voce di equipaggiamento, talenti o abilità («doppia ascia orchesca +1 (…)» in una scheda senza `attacchi:`); lo stato dei numeri sul repo non cambia.
+
+
+### Lotto 5, ottava parte — la base dichiarata con un modello che non ne cambia i numeri (2026-11-14)
+
+**Contesto.** Una fonte che nomina un modello non dichiarava mai la base: il gufo gigante celestiale («SRD 3.5 (gufo gigante, avanzamento a 8 DV, modello celestiale)») restava senza riscontro su dadi vita, armatura naturale, dadi degli attacchi e grado di sfida.
+
+**Decisione.** Tre regole, tutte in `creature_base.dichiarata` e in `verifica_scheda.creatura_base`:
+
+- celestiale e immondo (SRD, celestial-creature e fiendish-creature) lasciano alla base dadi vita, armatura naturale e attacchi: la fonte che nomina solo loro dichiara la base. I «mezzi» (mezzo-celestiale, mezzo-immondo, mezzo-drago) no, perché cambiano armatura naturale e caratteristiche;
+- la base può stare fra parentesi dopo «SRD 3.5» e avere il nome di `[gs.nomi_base]` («gufo gigante», «hell hound»);
+- se la fonte dichiara l'avanzamento («avanzamento a 8 DV», «advanced to 8 HD») e i dadi scritti sono quelli, con il dado della base, i dadi vita in più non sono una violazione. Il grado di sfida li conta già (tabella «Improved Monster CR Increase»).
+
+**Cosa non entra.** Il massimo della riga «Advancement» di ogni creatura non è nei dati: un avanzamento dichiarato oltre quel massimo passa. Le caratteristiche che crescono con la taglia non si riscontrano. L'armatura naturale dei «mezzi» e dello scheletro resta da fare.
+
+**Misura** (contro main 2ade1d5c). `verifica_scheda.py Bestiario 0*/`: violazioni 31 = 31, non verificabili 372 → 369. Le tre voci tolte sono del gufo gigante celestiale, ora giudicato per intero e in regola (3 della base, +1 per quattro dadi vita in più, +2 da celestiale con 8 dadi vita = 6). Nessun'altra scheda cambia giudizio.
+
+**Scartato in corsa.** Far dichiarare la base a qualsiasi fonte che ne contenga il nome accanto a un modello: l'Ogre Skullcrusher (Races of Faerûn, col nome «Ogre» nel percorso del file) diventava un ogre dell'SRD avanzato e prendeva una violazione falsa sul grado di sfida.
+
+### Lotto 5 — risposta del DM sullo Skeletal Dire Lion (2026-11-14)
+
+**Decisione del DM** (card del thread delle regole, 2026-11-14): i 16 dadi vita restano e il grado di sfida è 7, il valore che l'SRD dà a uno scheletro da 16 dadi vita. La scheda toglie «2x HD» (il modello scheletro non raddoppia i dadi vita) e scrive che il leone crudele ha 16 dadi vita di suo.
+
+**Conseguenze.** Il file diventa `Bestiario/mostri/skeletal-dire-lion-cr7.md`, perché `extract_statblocks --check` vuole il grado nel nome; aggiornati i rimandi vivi (composizione delle armate, incontri del viaggio verso Cannath Vale, catalogo storico, baseline dei punteggi), rigenerati catalogo e impronta. `IN_ATTESA` di `test_grado_di_sfida.py` torna vuoto. Misura contro main e88959fd: violazioni 31 → 30, non verificabili 368 = 368.
+
+**Non toccato, resta al DM.** Il livello d'incontro delle due righe della tabella del viaggio che usano questi leoni (10 e 12) e i PX. L'armatura naturale +4 della scheda: lo scheletro Grande dell'SRD ha +2, e il controllo dell'armatura naturale dei modelli non c'è ancora.
+
+### Lotto 5, nona parte — l'armatura naturale dei modelli dell'SRD (2026-11-14)
+
+**Contesto.** Il controllo dell'armatura naturale guardava solo la creatura base dichiarata. Chi porta un modello (mezzo-immondo, mezzo-drago, lich, vampiro, scheletro, zombi) restava fuori, e lo Skeletal Dire Lion scriveva +4 senza che nessuno lo vedesse.
+
+**Decisione.** Ogni voce di `[gs.modelli_gs]` in `sistemi/dnd35/dati/gs.toml` prende una chiave `naturale` con la riga «Armor Class» del suo «Creating a …» dell'SRD: mezzo-celestiale e mezzo-immondo +1 sopra la base, mezzo-drago +4, vampiro +6, lich +5 o la base se è più alta, scheletro il numero della taglia al posto della base, zombi un numero per taglia sopra la base. `gs.naturale_col_modello` fa il conto; `verifica_scheda._naturale_col_modello` lo applica alle schede con un blocco solo e un solo modello riconosciuto (lo stesso riconoscimento del grado di sfida), dentro la verifica `creatura_base` e con la regola `numero.CA.naturale`.
+
+**Dove la base si conosce.** Lo scheletro non ne ha bisogno. Per gli altri la base è nota solo se il tipo nomina una razza di `razze_fonte`, cioè una razza fatta di soli livelli di classe: 0, il coboldo +1 (`naturale_razze`). Negli altri casi si giudica solo il minimo che il modello dà da solo, e sopra il minimo la scheda resta non verificabile. La variante del DM si dichiara con la stessa riga «Armatura naturale diversa dalla base: N …».
+
+**Cosa ha trovato, e la risposta del DM.** `skeletal-dire-lion-cr7.md` scriveva +4, l'armatura del leone crudele vivo; lo scheletro Grande ha +2. Il DM ha scelto sulla card del 2026-11-15 «+2 come l'SRD, CA 13»: la scheda è corretta in questa stessa PR (CA 15 → 13). Draxoksus (hobgoblin mezzo-immondo, +1) ora è giudicato e torna. `hell-hound-mezzoimmondo-cr4.md` scrive la CA senza addendi e resta non verificabile.
+
+**Misura** contro main fc5c1a8e con `verifica_scheda.py Bestiario 0*/`: violazioni 30 = 30, non verificabili 368 → 369 (il cane infernale mezzo-immondo); schede con modello giudicate sull'armatura naturale 0 → 2.
+
+**Limiti dichiarati.** Azarr Kul (versione finale) e Therysol sono mezzi-draghi ma il tipo scrive solo «dragon (augmented …)»: il modello non si riconosce e il loro +4 non è giudicato. Il Ghostlord non ha la riga del tipo nel blocco: il +5 da lich non è giudicato. Il fantasma (bonus di deviazione dal Carisma) e il licantropo (+2, forme diverse) non hanno la chiave. Le caratteristiche che i modelli cambiano non sono in questo pezzo. PF1e non ha `[gs.modelli_gs]`: lì il controllo tace.
+
+### Lotto 5, decima parte — le caratteristiche che i modelli dell'SRD cambiano (2026-11-15)
+
+**Contesto.** I modelli cambiano le caratteristiche: i «mezzi» le alzano, i non morti perdono la Costituzione, scheletro e zombi perdono anche l'Intelligenza e hanno Saggezza 10 e Carisma 1. Nessun controllo lo guardava.
+
+**Decisione.** Ogni voce di `[gs.modelli_gs]` prende una chiave `caratteristiche` con la riga «Abilities» del suo «Creating a …» dell'SRD: `piu` (aumenti sopra la base), `senza` (punteggi tolti), `fisse` (punteggi fissati), `almeno` (celestiale e immondo: Intelligenza 3). `gs.caratteristiche_col_modello` fa il conto; `verifica_scheda._caratteristiche_col_modello` lo applica dentro la verifica `creatura_base`, alle schede con un blocco solo e un solo modello riconosciuto, con la regola `numero.caratteristiche.modello`. Una violazione sola per scheda, con tutti i punteggi che non tornano.
+
+**Dove la base si conosce.** I punteggi tolti e fissati si giudicano sempre. Gli aumenti si giudicano solo sopra la creatura base che la fonte dichiara («MM Dire Lion + Skeleton template»): `creature_base.dichiarata` prende `col_modello=True` e rende la base anche quando la fonte nomina il modello. Servono la stessa taglia e nessun livello di classe. Il punteggio scritto non può stare sotto base più aumento; sopra può starci (un punto ogni quattro dadi vita, gli oggetti) e non si giudica. Negli altri casi il controllo dice che gli aumenti non si riscontrano. La variante del DM si dichiara con la riga «Caratteristiche diverse dal modello: …» con DM, RC o ADR.
+
+**Cosa ha trovato.** `skeletal-dire-lion-cr7.md` scrive Des 15 e Car 10, i punteggi del leone crudele vivo: lo scheletro ha Des 17 e Car 1. Con Des 17 la CA passa da 13 a 14 e i Riflessi da +7 a +8. Il DM ha scelto sulla card del 2026-11-15 «Des 17 e Car 1 come l'SRD»: la scheda è corretta in questa stessa PR (CA 13 → 14, Riflessi +7 → +8). Letta a mano, fuori dal controllo: `hell-hound-mezzoimmondo-cr4.md` ha nel titolo «mezzo-immondo» ma i punteggi (For 15, Cos 15, Car 8 contro 13, 13, 6 del segugio dell'SRD) e il sottotipo «dragonblood» sono del modello draconico di un manuale fuori dall'SRD; sulla card il DM ha scelto «Rifarlo mezzo-immondo dall'SRD», e la scheda si rifà in una PR sua.
+
+**Misura** contro main 53d48bfe con `verifica_scheda.py Bestiario 0*/`: violazioni 30 → 31 prima della risposta del DM (lo Skeletal Dire Lion) e 30 = 30 dopo la correzione, non verificabili 369 → 371 (segugio infernale e Draxoksus: la fonte non dichiara una base dell'SRD). Schede con modello giudicate sulle caratteristiche 0 → 5.
+
+**Limiti dichiarati.** Le schede con più blocchi restano fuori, come per l'armatura naturale. Sopra il minimo non si giudica: un punteggio troppo alto passa. Con livelli di classe i punteggi di partenza non sono quelli dell'SRD e gli aumenti non si riscontrano. Il licantropo non ha la chiave. PF1e non ha `[gs.modelli_gs]`.
+
+### Lotto 7, settima parte — la velocità delle creature coi dadi vita razziali (2026-11-15)
+
+**Contesto.** La verifica `velocita` giudicava solo chi è fatto di soli livelli di classe. Un ogre barbaro o un bugbear ladro uscivano senza giudizio: «la velocità è della creatura».
+
+**Decisione.** `estrai_creature_base.py` legge dalla riga «Speed» dell'SRD la velocità a terra senza armatura («base speed 40 ft.» dove la riga parte da quella in armatura) e la scrive come `vel` in `creature_base.toml`: 378 creature su 409, le altre non camminano. `verifica_scheda._creatura_per_la_velocita` prende la creatura base che la fonte dichiara, con la stessa regola del lotto 5 (un blocco solo, stesso tipo), e il conto prosegue come per le razze: movimento veloce del barbaro e del monaco, armatura media o pesante che riduce, mithral. Taglia diversa dalla base: dubbio.
+
+**Cosa ha trovato.** `ogre-frantumapietra-barbaro6-cr9.md` scrive 12 m con la nota «12 m anche in armatura: andatura veloce da Barbaro». L'SRD dà 40 piedi all'ogre, +10 al barbaro, e la cotta di maglia media riduce 50 a 35: 10,5 m. La nota nella riga fa dello scarto un dubbio e non una violazione; la scheda non si tocca e la scelta è del DM, su card. Il DM sceglie sulla card del 2026-11-15 «10,5 m come l'SRD»: la riga e la prosa ora scrivono 10,5 m in cotta di maglia e 15 m senza armatura.
+
+**Ricchezza coi dadi vita dichiarati.** La verifica `ricchezza` prendeva il livello dalla somma delle classi lette; una classe che il parser non riconosce («Diviner 5») abbassava il livello e faceva sembrare troppo ricco un corredo giusto (Dovil Runecaster, patch del thread del volume). Ora il livello è il massimo fra quella somma e i dadi vita dichiarati nella scheda (`L.dv_totali`). Test `TestDadiVitaDichiarati`.
+
+**Misura** sopra il pezzo precedente con `verifica_scheda.py Bestiario 0*/`: violazioni invariate, non verificabili 371 → 372 (l'ogre). Schede coi dadi vita razziali che arrivano al giudizio della velocità 0 → 5 (bugbear assassino, gnoll in sella, gufo gigante celestiale, ogre barbaro, Ghaurush). Banco `muta_velocita.py`: giudicate 34 → 42 su 100, più 3 m trovate 33 su 42, meno 3 m 31 su 41; il file delle misure era fermo a prima di due correzioni del DM, quindi non tutto il guadagno è di questo pezzo.
+
+**Limiti dichiarati.** Solo la velocità a terra: volo, nuoto, scavare e scalare non sono nei dati. Solo il 3.5: `creature_base.toml` del PF1e non è rigenerato. Le schede con più blocchi e quelle che non dichiarano la base dopo «SRD» o «MM» restano fuori. Lo gnoll in sella e Ghaurush scrivono una nota nella riga: uno scarto lì sarebbe un dubbio, e il banco li conta fra i persi.
+
+
+### Lotto 5, undicesima parte — il segugio infernale rifatto mezzo-immondo e l'armatura naturale sopra la base dichiarata (2026-11-17)
+
+**Contesto.** Il DM ha scelto sulla card del 2026-11-15 «Rifarlo mezzo-immondo dall'SRD» per `hell-hound-mezzoimmondo-cr4.md`: la scheda portava i numeri del modello draconico di Races of the Dragon (For 15, Cos 15, Car 8, sottotipo dragonblood, Clinging Breath) sotto il nome «mezzo-immondo». Il controllo dell'armatura naturale dei modelli (nona parte) conosceva la base solo per chi è fatto di livelli di classe con una razza della fonte nel tipo: per tutti gli altri giudicava il minimo del modello.
+
+**Decisione.** La scheda si rifà dal segugio infernale dell'SRD più il mezzo-immondo dell'SRD, con la fonte scritta come «SRD 3.5 Hell Hound + modello Half-Fiend (SRD)», così la base è dichiarata. La versione di prima resta nel blocco storico della scheda. La verifica `creatura_base` usa per l'armatura naturale anche la base che la fonte dichiara, se ha la stessa taglia del blocco: l'armatura naturale cambia con la taglia, non coi dadi vita né coi livelli di classe. Il conto diventa esatto (base più modello) e un bonus in più si dichiara con la riga di variante del DM, come per gli altri modelli.
+
+**Conti della scheda.** For 17, Des 17, Cos 15, Int 10, Sag 10, Car 8 (13/13/13/6/10/6 più 4/4/2/4/0/2). CA 19 (+3 Des, +6 naturale: +5 del segugio, +1 del modello). Iniziativa +7. Tiri salvezza +6/+7/+4. Lotta +7. Artigli 1d4+3 primari, morso 1d8+1 secondario (−5, metà Forza; l'1d8 del segugio batte l'1d6 della tabella del modello) più 1d6 di fuoco. Soffio CD 14. Punire il bene +4, *oscurità* 3/giorno e *dissacrare* 1/giorno (Int 10). RD 5/magia, RI 14, immunità al veleno, resistenze 10. Grado di sfida 3 + 1 = 4. Abilità: (8 + Int 0) × (4 + 3) = 56 punti; le sei del segugio al massimo ne prendono 42, gli altri 14 vanno fuori classe come ha scelto il DM sulla card del 2026-11-17 (Acrobazia 3, Intimidire 3, Scalare 1; Acrobazia +8 con la sinergia di Saltare). Talenti dell'SRD (Iniziativa Migliorata, Correre, Seguire Tracce B): Enlarge Breath del .pcg viene da un manuale fuori dall'SRD.
+
+**Misura** contro main ec5fca70 con `verifica_scheda.py Bestiario 0*/`: violazioni 34 = 34, non verificabili 388 → 387. Il segugio si giudica ora su CA, armatura naturale e caratteristiche, e passa; restano non verificabili i dadi dei suoi attacchi naturali, perché la verifica del danno non applica ancora la tabella dei modelli.
+
+**Limiti dichiarati.** La base dichiarata vale solo con la stessa taglia. Il dado degli attacchi naturali coi modelli non si giudica ancora. Draxoksus resta non verificabile sulle caratteristiche: ha livelli di classe.
+### Il generatore: Incantesimi focalizzati con la scuola (2026-11-17)
+
+**Contesto.** Il generatore scriveva «Incantesimi focalizzati (bene, caos, legge o male)»: il lessico aveva preso per Spell Focus il nome del talento del *Libro delle Imprese Eroiche* che lo estende agli allineamenti (che il lessico ha già a parte, «Incantesimi Focalizzati (Bene)»). La scuola mancava sempre, e il talento finiva anche su mostri senza incantesimi, dove non fa niente. Il difetto l'ha trovato il thread Document AI.
+
+**Decisione.**
+- Il nome italiano di Spell Focus è «Incantesimi focalizzati» (`scripts/lessico_it_35.tsv`, `talenti.toml` rigenerato).
+- `estrai_liste.py` legge dall'SRD 3.5 anche la scuola di ogni incantesimo (la riga sotto il titolo) e la scrive in `[scuole]` di `liste_incantesimi.toml`: 600 incantesimi, fuori «Universal» e «Any». Per i 45 incantesimi dell'APG che il generatore usa, la scuola viene dal PRD (`[scuole]` di `sistemi/pf1e/dati/incantesimi.toml`).
+- `genera_creatura.py` dà a Incantesimi focalizzati e a Incantesimi focalizzati superiore la scuola con più incantesimi sul blocco; a parità vince la scuola dell'incantesimo di livello più alto, poi l'ordine alfabetico. Il conto lo scrive.
+- Un blocco senza incantesimi non prende Incantesimi focalizzati: prende il talento seguente del suo ruolo, anche quando il carattere tirato era «Incantesimi Focalizzati». Lo ha scelto il DM sulla card del 2026-11-17 (la consigliata).
+- Lo stesso vale per un blocco i cui incantesimi non hanno nessuno una scuola nelle tabelle (gli estratti dell'alchimista PF1e, come *spezzalinee*): il talento si scriverebbe senza scuola. L'ha notato la revisione di Codex; sui PNG PF1e a classi (945 generati, 21 classi) erano 44 talenti senza scuola su 665.
+
+- Ricontrollo del 2026-11-18. Le liste di classe PF1e non avevano la scuola: 912 voci su 8548, e sui PNG a classi un incantesimo su sette restava fuori dal conto della scuola. Ora `estrai_prd_pf1e.py` scrive `[scuole]` anche in `sistemi/pf1e/dati/liste_incantesimi.toml`, per tutti i 1536 incantesimi delle liste (`spell_details.school` del PRD). Il generatore li riconosce col nome del PRD e col nome italiano. Sui 598 nomi che sono anche dell'SRD 3.5 la scuola è la stessa. I 5 incantesimi «universal» restano senza scuola da focalizzare. La nota «niente Incantesimi focalizzati» esce nel conto solo se l'esclusione ha cambiato la scelta (#470).
+
+**Misura** sull'impronta delle creature (720 blocchi generati), contro main: nome sbagliato 234 → 0; Incantesimi focalizzati senza scuola 312 → 0, con la scuola 0 → 102; su blocchi senza incantesimi 210 → 0.
+
+**Limiti dichiarati.** La scuola è quella degli incantesimi scelti, non una scelta di personaggio: il DM la cambia se vuole un mago specialista. La CD scritta nel blocco non aggiunge il +1 (o +2) sulla scuola. Gli altri talenti da incantatore (Incantare in combattimento, metamagia, Incantesimo Rapido) restano possibili su un mostro senza incantesimi: la card chiedeva solo di Incantesimi focalizzati. Nel PRD «thunderous drums» si chiama «Thundering Drums»: la scuola è presa da lì, il nome nei dati non è corretto in questa PR.
+
+### Addendum 2026-11-19: le scelte storiche ricontrollate con una seconda fonte
+
+**Contesto.** Il DM ha aperto all'ambiente dnd.arkalseif.info (D&D Tools: classi, talenti, incantesimi, domini e divinità dei manuali 3.5) e ha chiesto di ricontrollare con essa le scelte già fatte sulle schede, comprese quelle decise su card nelle settimane prima. È una fonte non OGL: nel repo entrano solo nomi, numeri e pagine, e nessun test di CI la legge.
+
+**Decisione.** Una correzione che il sito decide da solo (una pagina citata sbagliata, una nota «non verificato» che ora ha risposta) si applica con la fonte accanto. Una correzione che lascia una scelta va su card, una alla volta, con la consigliata e le fonti per verificarla. Un dominio di chierico è legale se è nella lista del dio del Deities and Demigods o del FRCS; l'allineamento sta a un passo da quello del dio (SRD).
+
+**Conseguenze.** Venti card risolte il 19/11 (elenco nella voce MS e nel registro della revisione). Due errori di conto trovati rifacendo gli slot sulla tabella SRD sono corretti con le card che li contenevano. `magia.py` conta lo slot di scuola dello specialista anche allo 0 nel 3.5 (SRD «per spell level»; nel PRD dal 1°), e `verifica_scheda.py` conta gli incantesimi bonus del Maestro del Sapere e legge il livello di classe, non il LI, per ranger e paladino. Misura contro main 517a3e79: violazioni 34 → 2.
+
+**Limiti dichiarati.** Il sito copre poco il Monster Manual e il Magic Item Compendium, e per gli dei del Deities and Demigods non dà la lista dei Reami: quello che non copre resta non verificato, con il nome nella voce MS.
+
+### Addendum 2026-11-25: le caratteristiche dentro una regola misurabile
+
+**Contesto.** Il lotto «razze coi dadi vita razziali» ha misurato le caratteristiche di 64 schede contro le serie della DMG 3.5 (p. 110): 49 non combaciano. Le serie sono una scelta e non una regola, quindi lo scarto da solo non è una violazione.
+
+**Decisione del DM (2026-11-20).** Una scheda passa se le sue caratteristiche, tolti razza, un aumento ogni 4 livelli o dadi vita, età, oggetti e ira, sono una di queste: il .pcg che la scheda cita, un acquisto a punti fino a 32, la serie normale, la serie d'élite. Chi non rientra va su card, scheda per scheda. Una scheda può restare fuori solo con una riga che lo dichiara come scelta del DM.
+
+**Conseguenze.** Le bocciate scendono da 21 a 3, e nessuna delle tre è un difetto della scheda: lo script legge l'Orog Guardia Nera come orco e Zin'thara come elfa invece che drow, e Tempestas dichiara il suo acquisto a 60 punti. Grimjaw non è nella misura, perché la sua scheda sta in ARC08-02 e non nel Bestiario: entra dopo la #517. Il bonus razziale alle abilità delle creature coi dadi vita razziali entra nel conto voce per voce (`[razze_dv]` in `gradi.toml`). La scheda che cita un .pcg si confronta col .pcg più la razza.
+
+**Limiti dichiarati.** La regola non è un cancello: la misura sta in `/mnt/project-files/regole-razze-dv-2026-11-20/misura_regola_jfs.py`, fuori dal repo. Il verificatore non conosce l'orog e lo tratta come orco. Gli oggetti di caratteristica si leggono dal testo della scheda.
+
+**Dopo la verifica (2026-11-26).** La PR #521 era stata dichiarata pronta con la sola CI. Regolista e custode del canone, in sola lettura, hanno trovato errori che `verifica_scheda.py` non vede: sulle 13 schede dava 0 violazioni. Cambiate le caratteristiche, i derivati non erano stati ricalcolati tutti (Tempra e frusta della sacerdotessa drow, Saltare di Dauth, la CD del Pugno Stordente di Maewen), e le copie in prosa di ARC-08 e dell'arco 09 portavano ancora i numeri vecchi dell'Orog Guardia Nera e del comandante di Dauth. Altri errori c'erano già su main, nel trickster arcano, nella guardia nobile e in Bothor. Il DM ha scelto su card di correggerli tutti nella stessa PR; l'elenco sta in MS-0227.
+
+Il verificatore è cieco su tiri salvezza, attacchi, CD, abilità con penalità di armatura e di velocità, e su ogni copia in prosa di una scheda. Per questo una PR di schede si dichiara pronta solo dopo il passaggio di regolista e custode del canone: la CI verde dice che le voci contate tornano, e niente sulle altre. I rilievi di Codex hanno poi corretto il verificatore stesso: la taglia entra nel conto di Nascondersi delle creature coi dadi vita razziali, e un oggetto che il .pcg tiene solo «Carried» non dà il suo bonus. Resta aperto, e chiede una card perché è canone, il tesoro della tenda di Balvar in ARC07-DEF-4, che non conta i suoi cinque oggetti +2.

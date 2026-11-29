@@ -42,6 +42,17 @@ al DM e non al tavolo, e il campo «cosa hanno capito male» si scrive a mano.
    (silero) è **spento** di serie: su FLEURS col `q8_0` porta le parole
    sbagliate dal 2,3% all'8,6%, perché taglia pezzi di frase.
 
+6. (2026-11-29) Un comando solo per la serata: `transcribe_session.py serata
+   --consenso` registra con `pw-record` fuori dal repo, mostra ogni minuto che
+   il file cresce, e al Ctrl-C trascrive e scrive la bozza. Se mancano gli
+   strumenti della trascrizione lo dice prima e **registra lo stesso**, perché
+   l'audio non si rifà; senza `pw-record` esce con 3 senza scrivere niente.
+   Più registrazioni della stessa serata si uniscono prima di trascrivere. Il
+   DM l'ha chiesto il 27/11 per la serata del 30: «tutti i passi da fare in
+   modo automatico e velocemente». Nel container non c'è microfono: il
+   percorso è provato con registratore, ffmpeg e whisper finti, non sul PC del
+   DM.
+
 ## Misura
 
 Banco non personale (`plans/esperimenti/trascrizione-2026-11-14/MISURE.md`),

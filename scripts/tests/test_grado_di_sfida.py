@@ -73,7 +73,9 @@ class Conto(unittest.TestCase):
     def test_il_mezzorco_non_e_un_modello_il_mezzo_immondo_si(self):
         self.assertIsNone(GS.modello("Medium humanoid (orc), mezzorco, half-orc", T35))
         self.assertIsNotNone(GS.modello("segugio infernale mezzo-immondo", T35))
-        self.assertIn("perche", GS.atteso({"fighter": 3}, 0, None, "half-fiend human", T35))
+        # dal lotto 5, settima parte, il mezzo-immondo ha il suo conto: guerriero di 3°, +1 fino a 4 dadi vita
+        self.assertEqual(GS.atteso({"fighter": 3}, 0, None, "half-fiend human", T35)["min"], 4)
+        self.assertIn("perche", GS.atteso({"fighter": 3}, 0, None, "human, pseudonatural template", T35))
 
     def test_creatura_base_con_livelli_e_una_forbice(self):
         """SRD, improving-monsters.md: ogre GS 3 con 4 DV; Barbaro 6 associato dà 9, non associato
@@ -121,10 +123,75 @@ class Scheda(unittest.TestCase):
         self.assertEqual(nv, [])
         self.assertEqual([(x["atteso"], x["ha"]) for x in v], [("10", "12")])
 
+    def test_avanzata_per_dadi_vita(self):
+        # SRD, «Improved Monster CR Increase»: drago +1 ogni 2 DV aggiunti, gigante +1 ogni 4
+        drago = {"gs": 13, "dv": 20, "tipo": "dragon"}
+        e = GS.atteso({}, 22, drago, "drago verde adulto", T35, dichiarata=True, stessa_taglia=True)
+        self.assertEqual((e["min"], e["max"], e["regola"]), (14, 14, "gs.base.avanzata"))
+        ogre = {"gs": 3, "dv": 4, "tipo": "giant"}
+        e = GS.atteso({}, 8, ogre, "ogre", T35, dichiarata=True, stessa_taglia=False)
+        self.assertEqual((e["min"], e["max"]), (4, 5))            # +1 se è cresciuta di taglia
+        # trovata solo per nome (un flind non è uno gnoll avanzato), o con livelli di classe: non si conta
+        self.assertIn("perche", GS.atteso({}, 8, ogre, "ogre", T35))
+        self.assertIn("perche", GS.atteso({"barbarian": 2}, 8, ogre, "ogre", T35, dichiarata=True))
+        self.assertIn("perche", GS.atteso({}, 3, ogre, "ogre", T35, dichiarata=True))   # meno dadi vita della base
+
+
+class Modelli(unittest.TestCase):
+    """I modelli dell'SRD col conto scritto nella riga «Challenge Rating» (lotto 5, settima parte)."""
+
+    def test_scheletro_e_zombi_dai_dadi_vita(self):
+        e = GS.atteso({}, 16, None, "Large undead, skeleton template", T35)
+        self.assertEqual((e["min"], e["max"], e["regola"]), (7, 7, "gs.modello.dv"))
+        self.assertEqual(GS.atteso({}, 1, None, "scheletro umano", T35)["min"], GS.frazione("1/3"))
+        self.assertEqual(GS.atteso({}, 4, None, "zombi di ogre", T35)["min"], 1)
+        self.assertIn("perche", GS.atteso({}, 24, None, "skeleton", T35))              # oltre i 20 dadi vita
+        self.assertIn("perche", GS.atteso({"fighter": 2}, 4, None, "skeleton", T35))   # i livelli si perdono
+
+    def test_base_piu_aumento(self):
+        ogre = {"gs": 3, "dv": 4, "tipo": "giant"}
+        self.assertEqual(GS.atteso({}, 4, ogre, "ogre mezzo-immondo", T35)["min"], 4)      # fino a 4 DV: +1
+        self.assertEqual(GS.atteso({}, 4, ogre, "ogre immondo", T35)["min"], 4)            # da 4 a 7 DV: +1
+        self.assertEqual(GS.atteso({}, 4, ogre, "half-dragon ogre", T35)["min"], 5)        # +2
+        self.assertEqual(GS.atteso({}, 4, ogre, "ghost ogre (template)", T35)["min"], 5)
+        # hobgoblin con sei livelli da PG, mezzo-immondo: 6, più 2 fra 5 e 10 dadi vita
+        e = GS.atteso({"dragon shaman": 6}, 0, None, "hobgoblin mezzo-immondo, Dragon Shaman 6", T35)
+        self.assertEqual((e["min"], e["max"], e["regola"]), (8, 8, "gs.modello"))
+        # mezzo-drago: mai sotto 3
+        self.assertEqual(GS.atteso({"warrior": 1}, 0, None, "half-dragon kobold warrior", T35)["min"], 3)
+
+    def test_il_nome_della_scheda_trova_la_base(self):
+        """«Hell Hound» nel titolo è «hellhound» nei dati (`[gs.nomi_base]`): 3, più 1 da mezzo-immondo con 4 dadi vita."""
+        tipo = "Medium outsider (evil, extraplanar, fire, lawful), 4 HD, LE"
+        self.assertEqual(giudica("4", tipo, "4d8+8", titolo="Hell Hound mezzo-immondo", nome="hell-hound-cr4.md"), ([], []))
+        v, _ = giudica("6", tipo, "4d8+8", titolo="Hell Hound mezzo-immondo", nome="hell-hound-cr6.md")
+        self.assertEqual([(x["atteso"], x["ha"]) for x in v], [("4", "6")])
+
+    def test_base_dichiarata_avanzata_col_modello(self):
+        """Gufo gigante (3, 4 DV) avanzato a 8 DV: +1 ogni 3 dadi vita; celestiale con 8 dadi vita: +2."""
+        scheda = SCHEDA.replace("# {titolo}\n", "# {titolo}\n**Faction**: prova | **CR**: {gs} | **Source**: SRD 3.5 (gufo "
+                                "gigante, avanzamento a 8 DV, modello celestiale) | **Status**: prova\n").replace(
+            "pf: 30\n", "ca: 16\nca-dettaglio: (-1 taglia, +4 Des, +3 naturale)\npf: 52\nts: Temp +7, Rifl +10, Vol +4\n")
+        with tempfile.TemporaryDirectory() as d:
+            for gs, attese in (("6", []), ("7", [("6", "7")])):
+                p = Path(d) / f"gufo-cr{gs}.md"
+                p.write_text(scheda.format(gs=gs, tipo="Large magical beast (extraplanar), 8 DV, NB", dadi="8d10+8",
+                                           titolo="Gufo gigante celestiale"), encoding="utf-8")
+                v, nv = V.grado_di_sfida(p)
+                self.assertEqual(([(x["atteso"], x["ha"]) for x in v], nv), (attese, []))
+
+    def test_due_modelli_o_un_avanzamento_non_si_contano(self):
+        ogre = {"gs": 3, "dv": 4, "tipo": "giant"}
+        for dove in ("ogre mezzo-immondo avanzato", "ogre celestiale mezzo-drago", "ogre licantropo", "vampire spawn",
+                     "ogre mezzo-immondo in sella"):
+            self.assertIn("perche", GS.atteso({}, 4, ogre, dove, T35), dove)
+
 
 class Bestiario(unittest.TestCase):
-    #: scarti veri in attesa della decisione del DM (card del thread delle regole)
-    IN_ATTESA = {"duergar-ladro1-cr1.md", "duergar-mago-ladro8-cr7.md", "goblin-warrior1-cr05.md"}
+    #: scarti veri in attesa della decisione del DM (card del thread delle regole): oggi nessuno.
+    #: Arbitrax e Tyrgarun sono chiusi dalle risposte del DM del 2026-11-14 (RC-002; molto vecchio, GS 19)
+    #: Skeletal Dire Lion chiuso dalla risposta del DM del 2026-11-14 (16 dadi vita, GS 7)
+    IN_ATTESA: "set[str]" = set()
 
     def test_il_bestiario_non_ha_altri_scarti(self):
         trovate, attese = [], set()

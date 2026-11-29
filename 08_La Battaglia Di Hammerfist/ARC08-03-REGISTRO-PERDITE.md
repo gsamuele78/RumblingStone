@@ -140,7 +140,7 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 | **1** | `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
 | **2** | `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
 
-**Orog Guardie Nere (1 Unità d'Élite)** | AU: **+13** | DU: **19** | PFU: 13 | Morale: +3
+**Orog Guardie Nere (1 Unità d'Élite)** | AU: **+14** | DU: **21** | PFU: 13 | Morale: +3
 *Abilità: Guardia del Corpo (intercetta danni per Grimjaw), Attacco Poderoso, Lealtà Incrollabile*
 | # | PFU |
 | :- | :--- |
@@ -260,7 +260,7 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 | **Madre Sup. Dana** | _______ / 142 | Canto di Battaglia `[ ]` |
 | **Le Cantitrici della Pietra** | _______ / 98 (ciascuna) | Coro della Montagna: Terremoto `[ ]` Cura di Massa `[ ]` Urlo `[ ]` |
 | | | |
-| **Generale Grimjaw** | _______ / 178 | Furia Comandante `[ ]` |
+| **Generale Grimjaw** | _______ / 122 (150 in Furia) | Furia Comandante `[ ]` · sotto 61 ripiega e beve, sotto 30 si ritira |
 | **Gorthak il Trifronte** | _______ / 195 | Furia sotto 97 PF |
 | **Fauci di Palude** | _______ / 337 (meno il carry-over, `ARC08-10` §4.1) | Soffio a Cono `[ ]` · Presa di Thorik `[ ]` |
 | | | |
@@ -268,5 +268,9 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 | **Signore Ventolesto** | _______ / 95 | Punire il Male `[ ]` |
 | **Capitano Lunapiena** | _______ / 88 | Corno del Valhalla `[ ]` Frecce Morte Drago `[ ] [ ] [ ]` |
 | **Orion Pelleorsa** | _______ / 98 | Forma Selvatica `[ ][ ][ ][ ][ ]` |
-| **Maestro Tempestas** | _______ / 91 | Musica Bardica `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
+| **Maestro Tempestas** | _______ / 97 | Musica Bardica `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
 | **Ranger Elfici (11)** | *Tracciati come unità o narrativamente* | |
+
+<!-- storico -->
+era: fino al 2026-11-20 gli orog della guardia nera avevano AU +13 e DU 19; ora +14 e 21, con la serie d'élite più la razza orog (card del DM del 2026-11-20).
+<!-- /storico -->

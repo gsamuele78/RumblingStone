@@ -968,8 +968,12 @@ def conti_del_recinto(b: dict, fratelli: "dict[str, dict]" = None,
 
     def scarto(campo, scritto, atteso, nota, conto=None):
         x = {"campo": campo, "riga": b["riga"], "scritto": scritto, "atteso": atteso, "nota": nota}
-        if conto and not fa(sistema, conto):
-            x["prova"] = conto
+        # il conto resta scritto anche dopo la promozione (testing → stable):
+        # `prova` dice solo che non blocca ancora (ADR-0119)
+        if conto:
+            x["conto"] = conto
+            if not fa(sistema, conto):
+                x["prova"] = conto
         fuori.append(x)
 
     pf = _int(sb.pf)
@@ -1510,14 +1514,20 @@ UNO_CONTRO_UNO = re.compile(r"[Uu]no contro uno:?\**\s*`([^`]+\.md)`(?:\s*§\s*�
 TITOLO_UNITA = re.compile(r"^#{2,4}\s+\**(.+?)\**\s*$", re.M)
 
 
+#: Le voci del blocco che elencano oggetti, talenti o abilità: un «+1» lì è un potenziamento, non un attacco
+_VOCE_NON_ATTACCO = re.compile(r"(?:altro\s+|other\s+)?(?:equipaggiamento|equipment|possessions|gear|tesoro|treasure|"
+                               r"talenti|feats|abilit[àa]|skills)\b", re.I)
+
+
 def _attacco_di_scheda(s: Scheda) -> str:
-    """La riga del primo attacco in mischia, o del primo attacco qualunque."""
+    """La riga del primo attacco in mischia, o del primo attacco qualunque. Le voci
+    dell'equipaggiamento non contano: «doppia ascia orchesca +1 (…)» è un oggetto."""
     if s.mischia:
         return s.mischia
     blocco = L.BLOCCO.search(s.testo)
     voci = re.findall(r"^\s*-\s*(.+)$", blocco.group(1), re.M) if blocco else []
     for v in voci:
-        if not re.match(r"(?:Distanza|Ranged)\b", v, re.I) and PRIMO_ATTACCO.search(v):
+        if not re.match(r"(?:Distanza|Ranged)\b", v, re.I) and not _VOCE_NON_ATTACCO.match(v) and PRIMO_ATTACCO.search(v):
             return v
     return ""
 
@@ -1699,10 +1709,25 @@ def numeri_delle_unita(p: Path, testo: str) -> "list[dict]":
     return fuori
 
 
+def md_del_repo(radice: Path = ROOT) -> "list[Path]":
+    """I .md tracciati più i nuovi non ignorati, come `validate_docs.sorgenti`:
+    le cartelle di `.gitignore` (build/, gli specchi delle skill) restano fuori.
+    Fuori da un clone git, tutti i .md."""
+    import subprocess
+    try:
+        uscite = [subprocess.run(["git", "ls-files", "-z", *extra, "*.md"], cwd=radice,
+                                 capture_output=True, text=True, check=True).stdout
+                  for extra in ((), ("--others", "--exclude-standard"))]
+    except (OSError, subprocess.CalledProcessError):
+        return sorted(radice.rglob("*.md"))
+    nomi = {n for u in uscite for n in u.split("\0") if n}
+    return sorted(radice / n for n in nomi if (radice / n).is_file())
+
+
 def numeri_dei_file() -> "tuple[list[dict], list[str]]":
     """Gli scarti di master, moduli e unità, e i file con numeri che nessuno legge."""
     scarti_, scoperti = [], []
-    for p in sorted(ROOT.rglob("*.md")):
+    for p in md_del_repo():
         r = _rel(p)
         if r.startswith(FUORI_DAI_NUMERI) or any(x in r for x in FUORI_DAI_NUMERI) \
                 or r.startswith("Bestiario/"):

@@ -55,7 +55,21 @@ class TestDati(unittest.TestCase):
         self.assertEqual(self.r["sinergie"]["tumble"], ["jump"])
         self.assertEqual(self.r["razze"]["elf"], {"listen": 2, "search": 2, "spot": 2})
         self.assertEqual(self.r["razze"]["human"], {})
-        self.assertEqual(set(self.r["razze"]), set(self.r["razze_nomi"]) - {"altre"})
+        senza_dv = set(S.dati("dnd35", "creature.costruzione")["mdl"]["razze"]) - {"merfolk"}
+        self.assertEqual(set(self.r["razze"]), (set(self.r["razze_nomi"]) - {"altre"}) | senza_dv)
+
+    def test_razza_e_taglia_si_sommano(self):
+        """Lotto 6, terza parte: il +4 di taglia a Nascondersi dei Piccoli e le razze senza dadi vita razziali."""
+        self.assertEqual(self.r["razze"]["halfling"]["hide"], 4)
+        self.assertEqual(self.r["razze"]["gnome"], {"craft": 2, "hide": 4, "listen": 2})
+        self.assertEqual(self.r["razze"]["hobgoblin"], {"move silently": 4})
+        self.assertEqual(self.r["razze"]["goblin"], {"hide": 4, "move silently": 4, "ride": 4})
+        self.assertEqual(self.r["razze"]["orc"], {})
+        self.assertEqual(self.r["razze"]["drow"], self.r["razze"]["elf"])                 # sottorazza: tiene l'elfo
+        self.assertEqual(self.r["razze"]["duergar"]["move silently"], 4)
+        self.assertEqual(self.r["razze"]["duergar"]["appraise"], 2)                       # dal nano
+        self.assertEqual(self.r["razze"]["svirfneblin"]["hide"], 8)                       # +4 sottoterra, +4 di taglia
+        self.assertEqual(self.r["salto"], {"velocita": 30, "ogni": 10, "meno": 6, "piu": 4})
 
     def test_ogni_abilita_dei_dati_ha_la_sua_chiave(self):
         chiave = self.r["chiave"]
@@ -129,9 +143,84 @@ class TestMargineVero(unittest.TestCase):
         con = _umano(self.testo).replace("Intimidate +7", "Bluff +1, Intimidate +10")
         self.assertEqual(_prova("umano-sergente-cr5.md", con)[0], [])
 
+    def test_hobgoblin_senza_la_parola_razziale_ha_il_margine_contato(self):
+        """Lotto 6, terza parte: l'hobgoblin ha +4 razziale a Muoversi Silenziosamente e niente a Intimidire."""
+        pulita = re.sub(r"(?i)razzial\w*|racial", "di razza", self.testo)
+        self.assertEqual(_prova(SERGENTE.name, pulita)[0], [])
+        viol, _ = _prova(SERGENTE.name, pulita.replace("Intimidate +7", "Intimidate +10"))
+        self.assertEqual([(v["regola"], v["ha"], v["atteso"]) for v in viol], [("gradi.massimo", 9, 8)])
+
+    def test_la_velocita_conta_a_saltare(self):
+        """SRD, Saltare: +4 ogni 10 piedi sopra i 30, −6 ogni 10 sotto. Umano Fighter 5, For 14 (+2),
+        massimo 8, 20 piedi di velocità (la penalità dell'armatura qui non si legge e non conta)."""
+        def gradi(salto: str, velocita: str = "20 ft") -> list:
+            testo = _umano(self.testo).replace("Intimidate +7", f"Jump {salto}")
+            self.assertIn("velocita: 20 ft (armored)", testo)
+            testo = testo.replace("velocita: 20 ft (armored)", f"velocita: {velocita} (armored)")
+            return [v["ha"] for v in _prova("umano-sergente-cr5.md", testo)[0]]
+        self.assertEqual(gradi("+6"), [])                    # 6 − 2 − 2 di margine + 6 di velocità = 8
+        self.assertEqual(gradi("+7"), [9])
+        self.assertEqual(gradi("+12", "30 ft"), [])          # a 30 piedi la velocità non conta
+        self.assertEqual(gradi("+13", "30 ft"), [9])
+        self.assertEqual(gradi("+16", "40 ft"), [])          # +4 sopra i 30
+        self.assertEqual(gradi("+17", "12 m"), [9])
+
     def test_chi_non_e_di_una_razza_dell_srd_tiene_il_margine_di_prima(self):
         # lo stesso +10 sull'hobgoblin vero non è una violazione
         self.assertEqual(_prova(SERGENTE.name, self.testo.replace("Intimidate +7", "Intimidate +10"))[0], [])
+
+
+BUGBEAR = ROOT / "Bestiario" / "mostri" / "bugbear-assassino-ladro5-assassino2-cr9.md"
+# 3 DV razziali + Ladro 5 / Assassino 2: massimo 13 gradi, Des 17 (+3), Furtivo (+2 a
+# Nascondersi e Muoversi Silenziosamente), +4 razziale a Muoversi Silenziosamente (SRD)
+
+
+class TestRazzeCoiDadiVita(unittest.TestCase):
+    """Le creature coi dadi vita razziali hanno il bonus del loro capitolo dei mostri
+    contato voce per voce, invece del margine fisso di +4 o +8."""
+
+    def setUp(self):
+        self.testo = BUGBEAR.read_text(encoding="utf-8")
+        self.r = S.dati("dnd35", "creature.gradi")
+
+    def test_i_dati_dall_srd(self):
+        self.assertEqual(self.r["razze_dv"]["bugbear"], {"move silently": 4})
+        self.assertEqual(self.r["razze_dv"]["minotaur"], {"listen": 4, "search": 4, "spot": 4})
+        self.assertEqual(self.r["razze_dv"]["gnoll"], {})                 # nessun bonus è un fatto
+        # il paragrafo «Skills:» senza grassetto (ettin) e «this bonus improves to +8» (troglodita)
+        self.assertEqual(self.r["razze_dv"]["ettin"], {"listen": 2, "search": 2, "spot": 2})
+        self.assertEqual(self.r["razze_dv"]["troglodyte"], {"hide": 8})
+        self.assertEqual(self.r["razze_dv"]["hill giant"], {})            # non il +8 del gigante delle pietre
+        self.assertNotIn("werewolf, human form", self.r["razze_dv"])     # un modello, non una razza
+
+    def test_la_scheda_vera_e_pulita(self):
+        self.assertEqual(_prova(BUGBEAR.name, self.testo)[0], [])
+
+    def test_senza_bonus_razziale_il_margine_non_copre_piu(self):
+        # Nascondersi +21: 21 − 3 − 2 di oggetto − 2 di Furtivo = 14 gradi; col margine fisso di +8 passava
+        viol, _ = _prova(BUGBEAR.name, self.testo.replace("Nascondersi +17", "Nascondersi +21"))
+        self.assertEqual([(v["regola"], v["abilita"], v["ha"], v["atteso"]) for v in viol],
+                         [("gradi.massimo", "hide", 14, 13)])
+
+    def test_il_bonus_razziale_conta_dove_c_e(self):
+        # Muoversi Silenziosamente +24: 24 − 3 − 2 − 4 razziale − 2 = 13 gradi, al massimo
+        su = self.testo.replace("Muoversi Silenziosamente +21", "Muoversi Silenziosamente +24")
+        self.assertEqual(_prova(BUGBEAR.name, su)[0], [])
+        su = self.testo.replace("Muoversi Silenziosamente +21", "Muoversi Silenziosamente +25")
+        self.assertEqual([v["ha"] for v in _prova(BUGBEAR.name, su)[0]], [14])
+
+    def test_la_taglia_conta_a_nascondersi(self):
+        """SRD, Hide: una creatura Grande ha −4. Nascondersi +17 del bugbear vero sono 10 gradi
+        (17 − 3 − 2 di oggetto − 2 di Furtivo); se la creatura base fosse Grande sarebbero 14,
+        oltre il massimo di 13."""
+        from unittest import mock
+        from dmcore import creature_base as CB
+        vera = CB.tabella("dnd35")
+        grande = {**vera, "bugbear": {**vera["bugbear"], "taglia": "Large"}}
+        self.assertEqual(_prova(BUGBEAR.name, self.testo)[0], [])
+        with mock.patch.object(CB, "tabella", return_value=grande):
+            viol, _ = _prova(BUGBEAR.name, self.testo)
+        self.assertEqual([(v["abilita"], v["ha"], v["atteso"]) for v in viol], [("hide", 14, 13)])
 
 
 # Guerriero 4 umano, For 16: Scalare e Nuotare sono di classe, massimo 7 gradi, margine 2 (oggetto).

@@ -51,6 +51,13 @@ regenerate via `dm.py recap --hype` / `dm.py handout`, never edit by hand.
 > niente di utile resta nello scratchpad di una sessione: prima di chiudere
 > entra nel repo.
 >
+> **Il lavoro che non è ancora su main** (PR aperte, rami, cartelle dei thread)
+> sta in [`plans/LAVORO-IN-CORSO.md`](plans/LAVORO-IN-CORSO.md), che si
+> rigenera con `python3 scripts/lavoro_in_corso.py --fetch` dal registro curato
+> `plans/lavoro-in-corso.json`; in Claude Code e in OpenCode il comando è
+> `/lavoro-in-corso`
+> ([ADR-0157](plans/adr/ADR-0157-il-lavoro-fuori-da-main-ha-una-pagina-dal-vivo.md)).
+>
 > **La storia dietro una scelta** (regressione, soluzione già provata) sta in
 > [`plans/MEMORIA-STORICA.md`](plans/MEMORIA-STORICA.md): si cerca con
 > `python3 scripts/memoria_storica.py --pr N | --adr N | --tema T | parole`.
@@ -58,6 +65,15 @@ regenerate via `dm.py recap --hype` / `dm.py handout`, never edit by hand.
 > voce lì (decisioni, misure, questioni aperte: la CI la esige), e chi
 > toglie una riga dalla memoria delle sessioni la archivia lì prima
 > ([ADR-0127](plans/adr/ADR-0127-la-memoria-corta-archivia-nel-repo-prima-di-togliere.md)).
+> Il lavoro che non finisce in una PR (scelta su card, dato verificato, thread
+> che si risolve) lascia la sua voce nella coda del thread, e
+> `python3 scripts/memoria_coda.py DIR --thread "Titolo"` dice se manca
+> ([ADR-0138](plans/adr/ADR-0138-la-coda-della-memoria-storica-ha-un-cancello.md)).
+> Prima di togliere righe dalla memoria del progetto e prima di un merge,
+> `python3 scripts/memoria_custode.py verifica` dice quali righe tolte non
+> sono archiviate (`archivia` le scrive in coda), e l'agente
+> `custode-memoria` risponde da memoria del progetto, file storico e coda
+> ([ADR-0151](plans/adr/ADR-0151-la-memoria-del-progetto-ha-uno-specchio-e-un-custode.md)).
 
 > **DMs: start with `campaign/DM-CAMPAIGN-PLAYBOOK.md`**: session workflow,
 > worked examples, the `§0` dashboard and the new-group reset
@@ -199,11 +215,47 @@ queste skill da solo: è questa sezione a instradarli.
 | `skills/rumblingstone-debugging/` | debugging per root cause, **solo infrastruttura**; vendorizzata da obra/superpowers (MIT), ADR-0010 |
 | `skills/dnd-35-rules/` | meta-router legacy: rimanda alle skill qui sopra |
 
+### Gli agenti di `.claude/agents/`
+
+Quattordici agenti ([ADR-0146](plans/adr/ADR-0146-le-skill-di-prosa-si-caricano-per-vincolo.md)),
+ognuno con le sue skill precaricate. Li lancia il thread con lo strumento Agent
+(`subagent_type: "<nome>"`); un agente non ne avvia altri, quindi la catena la
+guida il thread. Ogni catena che cambia file finisce con `autore-documenti`, e
+la riga «Catena: a → b» nelle istruzioni del thread ferma push e PR finché
+manca una chiamata (`scripts/instradamento_agenti.py --cancello`).
+
+| Agente | Classe | Quando |
+|---|---|---|
+| `autore-prosa-gioco` | Autori | box read-aloud, handout, recap, dialoghi, introduzioni e appendici dei volumi |
+| `autore-master` | Autori | master DEF di un arco: stanze, incontri, tattiche, bottega |
+| `autore-documenti` | Autori | ADR, piani, guide, corpi di PR; la documentazione dopo ogni lavoro |
+| `integratore-dm` | Tecnici | `dm.py`, `dmcore`, plugin di sistema, server MCP, manifest degli strumenti |
+| `sviluppatore` | Tecnici | il resto di `scripts/`, CI, test, hook |
+| `piattaforma` | Tecnici | canali, versioni fissate, promozioni, rilasci, roadmap |
+| `cartografo` | Tecnici | mappe tattiche, Watabou, UVTT |
+| `impaginatore` | Tecnici | booklet, PDF, typst, licenze e gate d'uscita |
+| `art-director` | Tecnici | immagini, prompt, set coerenti |
+| `regolista` | Tecnici | statblock, schede, potenziamenti, arbitrati 3.5 e PF1e |
+| `sincronizzatore-giocato` | Tecnici | il giocato sul ramo di gruppo e il merge di main in quel ramo ([ADR-0149](plans/adr/ADR-0149-il-giocato-arriva-sul-ramo-di-gruppo-con-un-agente-e-una-misura.md)) |
+| `custode-memoria` | Tecnici | che cosa sanno memoria del progetto, file storico e coda; righe tolte da `MEMORY.md`, tetto della memoria, merge fermato dal custode ([ADR-0151](plans/adr/ADR-0151-la-memoria-del-progetto-ha-uno-specchio-e-un-custode.md)) |
+| `lettore-a-freddo` | Verificatori, sola lettura | lettura a freddo di prosa o master appena scritti |
+| `custode-canone` | Verificatori, sola lettura | coerenza con il canone della campagna e del 1372 DR |
+
+Un agente nuovo entra in questa tabella nella stessa PR: la CI lo controlla
+con `scripts/documentazione_allineata.py`
+([ADR-0153](plans/adr/ADR-0153-la-documentazione-segue-la-struttura.md)).
+
 ### Quando un agente risponde
 
 1. Applica il principio: **chi legge, in che forma esce**. Poi guarda la
    tabella per compito.
-2. Carica il `SKILL.md` della skill scelta **per primo**; segui la sua tabella
+2. Carica il `SKILL.md` della skill scelta **per primo**, con lo strumento
+   Skill e non a memoria: in Claude Code un hook ferma la scrittura di prosa di
+   gioco (handout, recap, introduzioni dei volumi, box read-aloud) se
+   `rumblingstone-narrative-style` non è stata caricata, e ricorda
+   `rumblingstone-prosa-documenti` sui documenti
+   ([ADR-0146](plans/adr/ADR-0146-le-skill-di-prosa-si-caricano-per-vincolo.md)).
+   Gli agenti di `.claude/agents/` le precaricano. Segui la sua tabella
    di routing interna.
 3. Per domande di campagna, carica anche `campaign/state.md` e
    `skills/rumblingstone-campaign/references/campaign-coherence.md`.
@@ -311,7 +363,7 @@ il compito lo chiede, e le skill `rumblingstone-*` hanno sempre la precedenza.
 
 | Server MCP | Quando si usa |
 |---|---|
-| `rumblingstone-tools` | i 77 tool di `scripts/tools.manifest.json` ([ADR-0030](plans/adr/ADR-0030-server-mcp-sui-tool.md)). Gira in sola lettura: i tool che scrivono canone restano bloccati (ADR-0007) |
+| `rumblingstone-tools` | i tool di `scripts/tools.manifest.json` (quanti sono lo dice `python3 scripts/tools_manifest.py --check`) ([ADR-0030](plans/adr/ADR-0030-server-mcp-sui-tool.md)). Gira in sola lettura: i tool che scrivono canone restano bloccati (ADR-0007) |
 | Canva, Fonts | immagini e tipografia (`rumblingstone-art-direction`, `rumblingstone-editoria`) |
 | Context7 | documentazione di librerie e di Typst |
 | Firecrawl | ricerche di lore e regole sul web |
@@ -321,9 +373,22 @@ il compito lo chiede, e le skill `rumblingstone-*` hanno sempre la precedenza.
 | Serena | navigazione del codice |
 
 **Spenti in questo progetto**: Gmail, Google Drive, Tavily, arxiv, bioRxiv,
-r-btw. Se un compito ne richiede uno, l'agente lo dice al DM, che lo riaccende
-con `/mcp`. Lo stesso vale per i plugin spenti a livello globale: un agente non
+r-btw. Gmail, Google Drive, Channel3, Clipkit, Mobbin, Microsoft Learn, MDN,
+Shutterstock, bioRxiv e pg-aiguide sono negati da `permissions.deny` di
+`.claude/settings.json`, che toglie i loro tool dal contesto (scelta del DM del
+2026-11-19, ADR-0140). Se un compito ne richiede uno, l'agente lo dice al DM,
+che lo riaccende con `/mcp` o togliendo la regola. I plugin dell'account che il
+repo non ha mai usato sono spenti con `enabledPlugins: false`: restano accesi
+`pdf-viewer`, `review` e `tdd`, più i nove di metodo di sviluppo (`sdd`, `sadd`,
+`engineering`, `reflexion`, `docs`, `fpf`, `ddd`, `recursive-decomposition`,
+`mcp`) riaccesi su scelta del DM (ADR-0140, punto 5). Lo stesso vale per i plugin spenti a livello globale: un agente non
 può accenderli da solo.
+
+**File generati e vendorizzati**: `.claudeignore` elenca ciò che l'agente non
+deve leggere, ma Claude Code non lo legge da solo: `scripts/claudeignore_deny.py`
+lo traduce in regole `Read(...)` di `permissions.deny` (ADR-0142), che valgono
+anche per Grep e Glob. Le scelte e come tornare indietro sono in
+`docs/how-to/GUIDA-CONFIGURAZIONE-CLAUDE.md`.
 
 ---
 
@@ -338,7 +403,10 @@ game-system skills (ADR-0111, L6): a skill listed by a plugin in
 are always built. Per-agent mirrors are **generated artifacts**, not committed
 to git (see `.gitignore`); each developer/CI builds them locally:
 
-- **Claude Code** → `.claude/skills/<skill>/` (compact.md format)
+- **Claude Code** → `.claude/skills/<skill>/` (compact.md format). Claude Code also gets THIS file
+  split into `.claude/rules/rs-*.md` by `python3 scripts/regole_claude.py`
+  (ADR-0141): each section loads only with the files it is for. Edit AGENTS.md,
+  then regenerate; `--check` fails when the two drift apart.
 - **OpenAI Codex** → `.agents/skills/<skill>/` (machine.json)
 - **GitHub Copilot** → `.github/copilot/skills/<skill>/` (compact.md)
 - **Cursor** → `.cursor/skills/<skill>/` (machine.json)
@@ -367,9 +435,19 @@ Build commands:
   `./scripts/build-skills.sh && ./scripts/sync-skills.sh --no-build`, then
   continue the conversation normally. If the user declines, proceed reading
   the canonical `skills/` tree directly (always current in git).
+- **Claude Code started OUTSIDE the repo** (the project threads on claude.ai
+  start in the folder that contains the clone): `scripts/claude-progetto.sh`,
+  run by the cloud environment's setup script, writes there a short
+  `CLAUDE.md`, the repo's `.claude/settings.json` with absolute paths and the
+  `.mcp.json`, so the hook, the skills and `rumblingstone-tools` apply
+  ([ADR-0140](plans/adr/ADR-0140-la-configurazione-claude-del-repo-arriva-anche-nei-thread.md)).
 - **Other agents / plain git users**: run `./scripts/install-git-hooks.sh`
   once; it installs a `post-merge` git hook that resyncs the mirrors after
-  every `git pull` that touches `skills/`.
+  every `git pull` that touches `skills/`, and a `pre-push` hook that runs the
+  blocking, fast CI gates (`python3 scripts/gate_locale.py --pre-push`, about
+  45 s, via pre-commit when installed;
+  [ADR-0143](plans/adr/ADR-0143-i-gate-veloci-girano-prima-del-push.md)). In
+  Claude Code cloud sessions the SessionStart hook installs both.
 
 Treat `skills/` as the only thing humans edit; mirrors regenerate
 deterministically from it.

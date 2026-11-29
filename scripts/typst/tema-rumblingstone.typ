@@ -30,9 +30,14 @@
 // heading must be of level 1». Questo è fuori dall'indice e dai segnalibri,
 // che restano di quello nascosto, e si disegna com'era: `corpo` porta già la
 // sua forma, e le spaziature del `show heading` del tema qui non valgono.
-#let titolo-visibile(livello, corpo) = {
+//
+// Con `segnalibro: true` (l'apertura di capitolo) è lui a fare il segnalibro:
+// typst annida un segnalibro sotto l'ultimo titolo che lo precede, e se il
+// titolo di livello 1 più vicino non ha segnalibro le sezioni salgono al
+// primo livello. Era la causa dei segnalibri piatti (ADR-0145).
+#let titolo-visibile(livello, corpo, segnalibro: false) = {
   show heading: set block(above: 0pt, below: 0pt, sticky: false)
-  heading(level: livello, outlined: false, bookmarked: false, corpo)
+  heading(level: livello, outlined: false, bookmarked: segnalibro, corpo)
 }
 
 #let SERIF = "EB Garamond"
@@ -50,7 +55,8 @@
   // L'heading (voce d'indice + segnalibro PDF) va emesso PRIMA del float:
   // altrimenti la testatina della pagina d'apertura mostra ancora il capitolo
   // precedente, perché la query si risolve prima che il float atterri.
-  hide(heading(level: 1, titolo))
+  // Il segnalibro lo fa il titolo visibile (sotto): vedi `titolo-visibile`.
+  hide(heading(level: 1, bookmarked: false, titolo))
   place(top, float: true, scope: "parent", clearance: 14pt)[
     #block(width: 100%, above: 0pt)[
       #line(length: 100%, stroke: 0.6pt + seppia)
@@ -58,7 +64,7 @@
       #grid(columns: (1.5cm, 1fr), column-gutter: 10pt, align: horizon,
         // il fregio è decorazione: un artefatto, senza testo alternativo (PDF/UA-1)
         if fregio != none { pdf.artifact(image(fregio, width: 1.5cm)) } else { [] },
-        titolo-visibile(1, text(font: TITOLI, size: 17pt, weight: 600, fill: rosso)[#titolo]))
+        titolo-visibile(1, text(font: TITOLI, size: 17pt, weight: 600, fill: rosso)[#titolo], segnalibro: true))
       #v(5pt)
       #line(length: 100%, stroke: 0.6pt + seppia)
     ]
@@ -76,6 +82,55 @@
   // ricomposti uscivano «LALBA» per «L'ALBA» (misura titoli_rovinati)
   else if c.func() == smartquote { if c.at("double", default: true) { "\u{201D}" } else { "\u{2019}" } }
   else { "" }
+}
+
+// Il numero di pagina dietro un rimando a un capitolo del volume («cap. V
+// Scena 6» → «cap. V Scena 6, p. 50»), come fanno gli AP («see page 50»):
+// un rimando senza pagina obbliga il DM a sfogliare. `rom` è il numero romano
+// del capitolo, `chiave` l'inizio del titolo cercato dentro quel capitolo
+// («SCENA 6», «§8» o «8.», «C.2»); vuota, vale la pagina d'apertura. Se il
+// titolo non c'è non stampa niente: meglio nessun numero che uno sbagliato.
+// Lo inserisce l'esportatore quando il manifest ha `"pagine_nei_rimandi"`.
+#let _rif-inizia(t, k) = {
+  let t = upper(t.trim().replace("\u{2019}", "'"))
+  let k = upper(k.replace("\u{2019}", "'"))
+  if not t.starts-with(k) { return false }
+  if t.len() == k.len() { return true }
+  t.slice(k.len()).match(regex("^[\p{L}\p{N}-]")) == none
+}
+#let rif-pagina(rom, chiave) = context {
+  // senza capitolo («statistiche in A.6»): il primo titolo con quella sigla
+  // DOPO il rimando, cioè l'appendice del master che lo cita
+  if rom == "" {
+    let dopo = query(selector(heading).after(here())).filter(h => _rif-inizia(to-string(h.body), chiave))
+    if dopo.len() == 0 or dopo.first().location().page() == here().page() { return }
+    let l = dopo.first().location()
+    return [, #link(l)[p.~#counter(page).at(l).first()]]
+  }
+  let aperture = query(heading.where(level: 1))
+  let caps = aperture.filter(h => to-string(h.body).starts-with(rom + " ·"))
+  if caps.len() == 0 { return }
+  let inizio = caps.first().location()
+  let dopo = aperture.filter(h => h.location().page() > inizio.page() or (
+    h.location().page() == inizio.page() and h.location().position().y > inizio.position().y))
+  let sel = selector(heading).after(inizio, inclusive: false)
+  if dopo.len() > 0 { sel = sel.before(dopo.first().location(), inclusive: false) }
+  let bersaglio = if chiave == "" { inizio } else if chiave.starts-with("?") {
+    // «?Balvar»: il primo titolo del capitolo che contiene la parola (la
+    // scheda di una persona, la pagina delle mappe); se non c'è, l'apertura
+    let k = upper(chiave.slice(1).replace("\u{2019}", "'"))
+    let trovati = query(sel).filter(h => upper(to-string(h.body).replace("\u{2019}", "'")).contains(k))
+    if trovati.len() == 0 { inizio } else { trovati.first().location() }
+  } else {
+    let chiavi = if chiave.starts-with("§") { (chiave, chiave.slice("§".len()) + ".") } else { (chiave,) }
+    let trovati = query(sel).filter(h => chiavi.any(k => _rif-inizia(to-string(h.body), k)))
+    if trovati.len() == 0 { none } else { trovati.first().location() }
+  }
+  if bersaglio == none { return }
+  let n = counter(page).at(bersaglio).first()
+  // il rimando punta a una pagina che il DM ha già sotto gli occhi: niente numero
+  if bersaglio.page() == here().page() { return }
+  [, #link(bersaglio)[p.~#n]]
 }
 
 // Una figura: se è più larga che alta scavalca le due colonne (le tavole
@@ -245,7 +300,30 @@
     numbering: none,
   )
   if larga { place(top, float: true, scope: "parent", clearance: 12pt, block(width: 100%, corpo)) }
-  else { block(width: 100%, above: 0.8em, below: 0.8em, corpo) }
+  else {
+    // Se non entra nello spazio che resta nella colonna, va a capo colonna
+    // da sé, come la scheda delle creature: sotto un float a tutta pagina
+    // Typst 0.15 sbaglia lo spazio che resta, e la figura, che non si
+    // spezza, usciva dal foglio (il ritratto di Vatore nella serata di
+    // ARC-07, 2026-11-19; misura `immagini_tagliate` di misura_stampa.py).
+    // `layout` dà la larghezza vera della colonna; il blocco esterno porta la
+    // spaziatura di sempre, che `layout` da solo cambierebbe di qualche punto
+    // (una scheda spezzata in più nel fascicolo dei giocatori di ARC-07).
+    // Solo `context`, senza `layout`, non basta: il ritratto esce lo stesso.
+    block(width: 100%, above: 0.8em, below: 0.8em, layout(spazio => context {
+      let a5 = page.width < 16cm
+      let larghezza = spazio.width
+      let colonna = page.height - if a5 { 2.9cm } else { 4.1cm }
+      let fondo-col = page.height - if a5 { 1.4cm } else { 2.0cm }
+      let alto = measure(block(width: larghezza, corpo)).height + 0.8em.to-absolute()
+      let resta = fondo-col - here().position().y
+      // Un float di colonna sarebbe meglio (il testo dopo riempirebbe lo
+      // spazio), ma Typst 0.15 lo colloca lo stesso sotto i float a tutta
+      // pagina e l'immagine esce ancora dal foglio: provato e scartato.
+      if alto > resta and alto < colonna { colbreak() }
+      corpo
+    }))
+  }
 }
 
 // Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco
@@ -447,7 +525,26 @@
     // la pagina del primo e dell'ultimo segnaposto dice se il riquadro si spezza.
     #metadata(to-string(nome)) <sb-inizio>
     #testa
-    #resto(tattiche)
+    // ADR-0133: in una pagina a una colonna la scheda sarebbe larga tutta la
+    // pagina, con righe da 130 caratteri e più. Burnt Offerings e Red Hand of
+    // Doom stampano la scheda sempre in una colonna di due: qui il corpo si
+    // divide in due colonne pari dentro il riquadro. Sotto i 6 cm resta
+    // intero: due colonne di tre righe si leggono peggio di una. Il blocco è
+    // alto metà del corpo più 16pt di gioco, perché le fasce non si dividono
+    // mai esattamente a metà; se il riquadro si spezza a pagina girata, le
+    // due colonne riprendono nella pagina dopo.
+    #context {
+      if page.columns == 1 {
+        layout(size => {
+          let canale = 16pt
+          let meta = (size.width - canale) / 2
+          let alto = measure(block(width: meta, resto(tattiche))).height
+          if alto < 6cm { resto(tattiche) } else {
+            block(width: 100%, height: alto / 2 + 16pt, columns(2, gutter: canale, resto(tattiche)))
+          }
+        })
+      } else { resto(tattiche) }
+    }
     #metadata(to-string(nome)) <sb-fine>
   ]
   // Il riquadro più alto di una colonna, in appendice: si spezza per forza, e
@@ -587,13 +684,25 @@
       let colonna = page.height - if a5 { 2.9cm } else { 4.1cm }
       let fondo-col = page.height - if a5 { 1.4cm } else { 2.0cm }
       let alto = measure(intero(tattiche, spezzabile: false), width: larghezza).height
-      let resta = fondo-col - here().position().y - 12pt
-      // Se non entra nello spazio che resta ma entra in una colonna, va a
-      // capo colonna. Lì si misura di nuovo: la colonna dopo può essere
-      // accorciata da un float a tutta pagina (la scheda d'entrata, una
-      // tabella larga), e un blocco che non si spezza finirebbe sopra il
-      // piede. Intero solo se entra davvero dove cade; se no si spezza.
-      if alto >= resta and alto < colonna * 0.92 and resta < colonna * 0.8 { colbreak() }
+      // Su una pagina a una colonna (l'appendice A4 delle statistiche) non
+      // c'è una colonna accanto né una pagina girata da evitare: il riquadro
+      // che sta in una pagina non si spezza, e Typst lo porta da sé alla
+      // pagina dopo. La scelta presa su `here()` qui non convergeva: la
+      // scheda del Vecchio (DEF-4, A.1-bis) andava a capo, tornava su e
+      // spostava di una pagina tutto quello che segue, e il volume d'arco
+      // stampava 15 rimandi sbagliati su 242 (misura_rimandi.py, 2026-11-19).
+      if page.columns < 2 {
+        intero(tattiche, spezzabile: alto >= colonna * 0.92)
+        return
+      }
+      // Qui c'era un primo «a capo colonna» preso sulla posizione prima del
+      // riquadro, e dentro un secondo controllo che rimisura. Il primo non
+      // convergeva: l'Abbazia della Rotta Sicura stampava nell'indice un
+      // numero di pagina diverso a ogni giro (30, 31, 32). Resta solo il
+      // secondo, che fa la stessa scelta dove il riquadro cade davvero.
+      // La colonna dopo può essere accorciata da un float a tutta pagina (la
+      // scheda d'entrata, una tabella larga), e un blocco che non si spezza
+      // finirebbe sopra il piede: intero solo se entra davvero dove cade.
       context {
         let qui = fondo-col - here().position().y - 4pt
         // in cima a una colonna quasi intera si fa come prima della prova
@@ -603,14 +712,37 @@
         }
         // in fondo a una colonna resterebbe il solo titolo: si va a capo, e
         // lì si spezza solo se la colonna è accorciata da un float
-        else if alto < colonna * 0.92 and qui < colonna * 0.5 {
+        else if alto < colonna * 0.97 and qui < colonna * 0.66 {
           colbreak()
-          intero(tattiche, spezzabile: true)
+          // ADR-0144: in cima alla colonna nuova si misura di nuovo. Se un
+          // float l'accorcia e la colonna è quella di destra, il riquadro si
+          // spezzerebbe a pagina girata: va alla pagina dopo, che comincia a
+          // sinistra e lascia la colonna accanto per continuare.
+          context {
+            let qui2 = fondo-col - here().position().y - 4pt
+            if alto >= qui2 and here().position().x > page.width / 2 { colbreak() }
+            // In cima alla colonna di sinistra accorciata da un float a tutta
+            // pagina, anche quella di destra è accorciata allo stesso modo: se
+            // il riquadro non sta nelle due, si spezzerebbe a pagina girata
+            // e va alla pagina dopo (lo Skullcrusher Vecchio nel volume
+            // d'arco, pp. 204-205, finiva su tre colonne).
+            else if alto > 2 * qui2 - 12pt and qui2 < colonna * 0.8 { colbreak(); colbreak() }
+            intero(tattiche, spezzabile: true)
+          }
         } else {
           // un riquadro più alto di una colonna si spezza. Nella colonna di
           // sinistra continua accanto, sulla stessa pagina; in fondo a quella
           // di destra lascerebbe il titolo da solo a pagina girata, e va a capo
-          if qui < colonna * 0.33 and here().position().x > page.width / 2 { colbreak() }
+          // ADR-0144: un riquadro che sta in due colonne non si spezza a
+          // pagina girata. Se comincia a destra va alla pagina dopo, dove
+          // scorre da sinistra a destra; se comincia a sinistra e non entra
+          // in quel che resta più la colonna accanto, va anche lui alla
+          // pagina dopo. Si paga lo spazio bianco che lascia.
+          let destra = here().position().x > page.width / 2
+          let due = page.columns > 1 and alto < colonna * 1.9
+          if due and destra { colbreak() }
+          else if due and alto > qui + colonna - 12pt { colbreak(); colbreak() }
+          else if qui < colonna * 0.33 and destra { colbreak() }
           intero(tattiche, spezzabile: true)
         }
       }
@@ -751,7 +883,7 @@
 // «da stampare stasera» non sono lo stesso file.
 #let libro(titolo: "", sottotitolo: "", brand: "", banner: "", meta: "", capitolo: "",
            apparato: true, carta: "avorio", formato: "a4", copertina: none, intro: none,
-           crediti: none,
+           crediti: none, indice-profondita: 4,
            corpo) = {
   // A5 è il formato «libretto»: **una colonna sola**, perché in A5 due colonne
   // sarebbero da 5 cm e nessuno impagina un manuale così.
@@ -813,8 +945,13 @@
   show heading: it => {
     let etichetta = it.at("label", default: none)
     // `<come-N>`: un titolo che nei master saltava un livello sale nell'albero
-    // dei tag (export_booklet_typst.titoli_senza_salti) ma si disegna come prima
-    let livello = if etichetta == <come-3> { 3 } else if etichetta == <come-4> { 4 } else { it.level }
+    // dei tag (export_booklet_typst.titoli_senza_salti) ma si disegna come prima.
+    // Si disegna per `depth`, non per `level`: dentro un capitolo i titoli dei
+    // master scendono di un livello nei segnalibri (`offset: 1`,
+    // export_booklet_typst.titoli_annidati, ADR-0145) e la pagina resta uguale.
+    // I titoli con `level` esplicito (capitolo, carta, scheda) portano già la
+    // loro forma nel corpo.
+    let livello = if etichetta == <come-2> { 2 } else if etichetta == <come-3> { 3 } else if etichetta == <come-4> { 4 } else { it.depth }
     set text(font: TITOLI, fill: if livello == 1 { rosso } else { seppia })
     if livello == 1 { text(size: 15pt, weight: 600)[#it.body] }
     else {
@@ -889,7 +1026,7 @@
   // Indice cliccabile (e segnalibri PDF dagli heading)
   align(center)[#text(font: TITOLI, size: 13pt, fill: rosso)[Indice]]
   v(0.4cm)
-  outline(title: none, depth: 3, indent: 1em)
+  outline(title: none, depth: indice-profondita, indent: 1em)
   pagebreak()
 
   set page(columns: if a5 { 1 } else { 2 })

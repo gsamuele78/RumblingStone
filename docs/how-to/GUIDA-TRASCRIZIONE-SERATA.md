@@ -30,6 +30,35 @@
 
 ---
 
+## In breve · La serata con un comando solo
+
+Con whisper.cpp già installato (§2), tutta la serata è un comando:
+
+```bash
+python3 scripts/transcribe_session.py serata --consenso
+```
+
+Registra dal microfono di sistema in `~/RumblingStone-serate/DATA-DI-OGGI/`,
+scrive ogni minuto quanti MB ha registrato, e al **Ctrl-C** di fine serata
+trascrive e scrive la bozza con il segno in testa. I passi da tenere aperti al
+tavolo sono in [`CHECKLIST-TRASCRIZIONE-SERATA.md`](CHECKLIST-TRASCRIZIONE-SERATA.md).
+
+| Vuoi | Aggiungi |
+|---|---|
+| La prova di un minuto, prima della serata | `--prova 60` (scrive nella sottocartella `prova/`) |
+| Un microfono diverso da quello di sistema | `--sorgente N`, col numero di `wpctl status` |
+| Fermarti e riprendere senza trascrivere | `--solo-registra`; l'ultima volta senza, e le parti si uniscono |
+
+Se whisper, ffmpeg o il modello mancano, il comando lo dice **prima** e
+registra lo stesso: l'audio della serata non si rifà, la trascrizione sì. Il
+resto della guida spiega i pezzi uno per uno.
+
+**Non provato sul PC del DM.** Nel container non c'è microfono: `pw-record` e
+la scheda sono stati sostituiti da finti nei test. La prova di un minuto serve
+a questo.
+
+---
+
 ## §1 · Registrare (Bazzite / KDE)
 
 **Il microfono conta più del modello.** Un solo microfono omnidirezionale al
@@ -38,7 +67,8 @@ da tavolo va bene. Il microfono del portatile, vicino alla ventola, è la scelta
 peggiore. Il telefono, appoggiato al centro, è un buon secondo registratore di
 riserva.
 
-Bazzite usa PipeWire, e `pw-record` c'è già.
+Bazzite usa PipeWire, e `pw-record` c'è già. Il comando `serata` qui sopra
+lo lancia per te; a mano è così:
 
 ```bash
 wpctl status                       # sotto «Sources» trova il numero del microfono, es. 57
@@ -68,7 +98,8 @@ distrobox create --nvidia --name whisper \
     --image registry.fedoraproject.org/fedora-toolbox:43
 distrobox enter whisper
 sudo dnf install -y git cmake gcc-c++ ffmpeg-free \
-    vulkan-headers vulkan-loader-devel glslc
+    vulkan-headers vulkan-loader-devel glslc \
+    pipewire-utils python3-pyyaml      # per lanciare `serata` da dentro la distrobox
 cd ~ && git clone https://github.com/ggml-org/whisper.cpp && cd whisper.cpp
 cmake -B build -DGGML_VULKAN=1 && cmake --build build -j --config Release
 sh models/download-ggml-model.sh large-v3-turbo-q8_0     # ~870 MB, il consigliato
@@ -211,6 +242,9 @@ La misura vera è la tua serata.
 
 | Sintomo | Cosa fare |
 |---|---|
+| `serata`: «IL FILE NON CRESCE» | Il microfono non registra: Ctrl-C, `wpctl status`, rilancia con `--sorgente N` |
+| `serata`: `Manca pw-record` | Sei nella distrobox senza `pipewire-utils`: installalo (§2) o lancia fuori dalla distrobox con `--whisper` |
+| Ctrl-C premuto due volte, trascrizione interrotta | L'audio è salvo in `parte-NN.flac`: il comando per riprovare è nell'ultima riga stampata |
 | `Manca whisper-cli` ed esce con codice 3 | Non è un errore: ripeti il §2 o passa `--whisper` col percorso |
 | `Serve --consenso` | Hai chiesto a tutti? Allora aggiungi `--consenso` |
 | `non entrano mai nel repo` | `--out` punta dentro la copia del repo: usa `~/RumblingStone-serate/…` |

@@ -20,6 +20,7 @@ quello che un controllo di prestampa misura, più le schede delle creature:
 | `corpo_mediano_pt` | il corpo più frequente del testo | 9,5-11 pt (C8 di RIFERIMENTI-AP) |
 | `fuori_margine` | righe che escono dall'area di stampa | 0 |
 | `immagini_sotto_300dpi` | immagini sotto 300 dpi alla dimensione stampata | 0 |
+| `immagini_tagliate` | immagini che escono dal foglio oltre la smarginatura di 3 mm, quindi tagliate in stampa | 0 |
 | `schede_spezzate` | riquadri di creatura che cominciano su una pagina e finiscono su un'altra | 0 |
 | `rimandi_sbagliati` | «scheda a pagina N» senza la creatura a pagina N, «continua a pagina N» senza «(segue)» a pagina N, «continua nella colonna accanto» senza «(segue)» sulla stessa pagina | 0 |
 | `pagine_con_immagine` | quota di pagine con un'immagine raster di almeno un quarto di pagina | da registrare |
@@ -77,7 +78,8 @@ CARTELLA = ROOT / "build" / "misura-stampa"
 REGISTRO = ROOT / "docs" / "audit" / "stampa-booklet.json"
 #: Le misure con un tetto: si scende soltanto. Le altre si registrano e basta.
 CON_TETTO = ("testi_sotto_minimo", "fuori_margine", "immagini_sotto_300dpi",
-             "schede_spezzate", "font_non_incorporati", "rimandi_sbagliati")
+             "schede_spezzate", "font_non_incorporati", "rimandi_sbagliati",
+             "immagini_tagliate", "difetti_ordine")
 REGISTRATE = ("pagine", "corpo_mediano_pt", "corpo_minimo_pt", "schede", "pagine_con_immagine",
               "pagine_con_immagine_decimo", "parole", "quota_parole_ripetute")
 #: Le misure in prova (canale testing, ADR-0099): nate dal giro di lettura del
@@ -93,6 +95,9 @@ PAGINE_DI_TESTATINA = 8
 RIGHE_DI_BORDO = 3
 MINIMO_PT = 7.0
 DPI_MINIMI = 300
+#: Quanto un'immagine al vivo può uscire dal foglio: la smarginatura di 3 mm
+#: che la tipografia rifila. Oltre, la stampa taglia l'immagine.
+SMARGINATURA_PT = 3 * 72 / 25.4 + 1
 # Typst appende punteggiatura e trattini nel margine (text.overhang, la
 # «sporgenza ottica» dei tipografi): fino a 4 pt fuori è composizione voluta.
 TOLLERANZA_PT = 4.0
@@ -112,16 +117,22 @@ def compila_misurabile(mp: Path) -> tuple[Path, list[dict], str]:
         if esito.returncode != 0:
             raise RuntimeError(f"{mp.name}: typst non compila\n{esito.stderr[-2000:]}")
         # Un'impaginazione che non converge stampa rimandi sbagliati: «scheda a
-        # pagina N», «continua a pagina N» presi da un giro precedente.
-        if "did not converge" in esito.stderr:
+        # pagina N», «continua a pagina N» presi da un giro precedente. Si
+        # guarda l'avviso del numero di pagina, che è quello stampato: fino al
+        # 2026-11-19 il controllo leggeva lo stderr, che col typst di PyPI è
+        # vuoto, e il volume d'arco di ARC-07 passava con 15 rimandi su 242
+        # sbagliati di una pagina.
+        instabili = esito.stderr.split("\n") if esito.stderr else []
+        if instabili:
             raise RuntimeError(f"{mp.name}: l'impaginazione non converge, i rimandi di pagina "
-                               f"possono essere sbagliati\n{esito.stderr[-2000:]}")
+                               f"possono essere sbagliati\n" + "\n".join(instabili[:6]))
         schede = interroga_schede(typ)
     finally:
         typ.unlink(missing_ok=True)
-    # Un volume fatto solo di schede da tavolo ha la gabbia della scheda
-    # (scheda-pg.typ), non quella del libro.
-    if man.get("chapters") and all(c.get("layout") == "schede" for c in man["chapters"]):
+    # Un volume fatto solo di schede o di carte da tavolo ha la gabbia del
+    # foglio sciolto (scheda-pg.typ, carte-tavolo.typ: 1 cm per lato), non
+    # quella del libro.
+    if man.get("chapters") and all(c.get("layout") in ("schede", "carte") for c in man["chapters"]):
         formato = "scheda"
     return pdf, schede, formato
 
@@ -134,9 +145,12 @@ SOLO_FONT_DEL_REPO = ["--ignore-system-fonts", "--font-path", str(ex.FONTS)]
 
 
 def compila_senza_font_di_sistema(typ: Path, pdf: Path) -> subprocess.CompletedProcess:
+    """Il PDF senza font di sistema. Se compila, lo stderr porta solo gli
+    avvisi dei numeri di pagina instabili (`typst_motore.numeri_instabili`)."""
     e = typst_motore.compila(typ, pdf, root=ROOT, font=ex.FONTS, pacchetti=ex.PACCHETTI,
                              solo_font_del_repo=True)
-    return subprocess.CompletedProcess(["typst", "compile", str(typ)], 0 if e.ok else 1, "", e.errore)
+    stderr = e.errore if not e.ok else "\n".join(typst_motore.numeri_instabili(e))
+    return subprocess.CompletedProcess(["typst", "compile", str(typ)], 0 if e.ok else 1, "", stderr)
 
 
 def interroga_schede(typ: Path) -> list[dict]:
@@ -193,6 +207,7 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
     doc = pymupdf.open(pdf)
     corpi: Counter = Counter()
     sotto, fuori, immagini_basse, pagine_illustrate, pagine_illustrate_decimo = [], [], [], 0, 0
+    tagliate = []
     minimo = 99.0
     font_mancanti: set[str] = set()
     for n, pagina in enumerate(doc, 1):
@@ -232,6 +247,11 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
         for r, im in immagini:
             if min(r.width, r.height) < ILLUSTRAZIONE_MINIMA_PT:
                 continue        # icone ed emoji delle mappe: non sono illustrazioni
+            # Il foglio allargato della smarginatura: un'immagine che ne esce
+            # perde in stampa la parte di fuori (il ritratto di Vatore, ARC-07).
+            foglio = area + (-SMARGINATURA_PT, -SMARGINATURA_PT, SMARGINATURA_PT, SMARGINATURA_PT)
+            if not foglio.contains(r):
+                tagliate.append((n, round(max(area.y0 - r.y0, r.y1 - area.y1, area.x0 - r.x0, r.x1 - area.x1))))
             dpi = min(im["width"] / (r.width / 72), im["height"] / (r.height / 72))
             # Typst rasterizza i filtri degli SVG (ombre, sfocature della
             # pergamena) in uno strato a bassa risoluzione sopra l'immagine
@@ -260,6 +280,7 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
         "testi_sotto_minimo": len(sotto),
         "fuori_margine": len(fuori),
         "immagini_sotto_300dpi": len(immagini_basse),
+        "immagini_tagliate": len(tagliate),
         "schede": len(schede),
         "schede_spezzate": len(spezzate),
         "rimandi_sbagliati": len(rimandi),
@@ -273,7 +294,7 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
         "pagine_con_immagine_decimo": round(pagine_illustrate_decimo / len(doc), 3) if len(doc) else 0,
         "dettaglio": {
             "sotto_minimo": sotto[:30], "fuori_margine": fuori[:30],
-            "immagini_basse": immagini_basse[:30],
+            "immagini_basse": immagini_basse[:30], "immagini_tagliate": tagliate[:30],
             "schede_spezzate": spezzate, "rimandi_sbagliati": rimandi[:30],
             "sigle_morte": sigle[:30], "righe_brevi_incomplete": brevi[:30],
             "titoli_rovinati": titoli[:30],
@@ -462,7 +483,9 @@ def main(argv: list[str] | None = None) -> int:
     for mp in a.manifest:
         mp = mp.resolve()
         pdf, schede, formato = compila_misurabile(mp)
-        risultati[mp.relative_to(ROOT).as_posix()] = misura_pdf(pdf, schede, formato)
+        v = misura_pdf(pdf, schede, formato)
+        v["difetti_ordine"], v["dettaglio"]["ordine"] = difetti_ordine(mp, pdf)
+        risultati[mp.relative_to(ROOT).as_posix()] = v
     if a.json:
         print(json.dumps(risultati, ensure_ascii=False, indent=2))
         return 0
@@ -495,6 +518,18 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"✓ {len(risultati)} booklet, nessuno sopra i suoi tetti di stampa")
     return 0
+
+
+def difetti_ordine(mp: Path, pdf: Path) -> tuple[int, list]:
+    """ADR-0145: i difetti d'ordine del booklet (`misura_ordine.py`), se il
+    suo manifest dichiara i ruoli dei capitoli; 0 se non li dichiara, perché
+    senza ruoli l'ordine non si misura. Il dettaglio sono le regole violate."""
+    import misura_ordine as mo
+    man = json.loads(mp.read_text(encoding="utf-8"))
+    if not mo.ha_ruoli(man):
+        return 0, []
+    m, _, n = mo.misura_completa(pdf, mo.regole_per(pdf, mp))
+    return n, mo.violazioni(m)
 
 
 def valore(v: dict, misura: str) -> int:

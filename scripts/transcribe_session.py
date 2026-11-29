@@ -29,6 +29,8 @@ Vincoli (§3, §3.1, ADR-0135):
     lo script si rifiuta di scrivere dentro il repo e la bozza nomina solo i PG.
 
 Uso:
+    python3 scripts/transcribe_session.py serata --consenso        # registra; Ctrl-C a fine serata → bozza
+    python3 scripts/transcribe_session.py serata --consenso --prova 60   # la prova di un minuto, prima
     python3 scripts/transcribe_session.py trascrivi SERATA.flac --consenso \\
         --out ~/RumblingStone-serate/2026-11-20 --modello ~/whisper.cpp/models/ggml-large-v3-turbo-q8_0.bin
     python3 scripts/transcribe_session.py bozza DIR/trascrizione.json --out DIR
@@ -48,6 +50,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -65,6 +68,15 @@ STATE_YAML = REPO / "campaign" / "state.yaml"
 MODELLO_PREDEFINITO = "ggml-large-v3-turbo-q8_0.bin"
 
 ESCE_SENZA_STRUMENTI = 3
+
+#: Dove finiscono le serate se `serata` non riceve `--out`: fuori dal repo.
+CARTELLA_SERATE = Path.home() / "RumblingStone-serate"
+
+COME_REGISTRARE = """\
+Manca pw-record (PipeWire). Su Bazzite c'e' gia'; dentro la distrobox si installa con
+  sudo dnf install -y pipewire-utils
+In alternativa registra con Audacity o col telefono e poi usa `trascrivi FILE`.
+Passi completi: docs/how-to/GUIDA-TRASCRIZIONE-SERATA.md"""
 
 COME_INSTALLARE = """\
 Manca {cosa}. Sul PC del DM (Bazzite) si installa in una distrobox:
@@ -281,6 +293,150 @@ def trascrivi(args) -> int:
     return 0
 
 
+# ------------------------------------------------------------------ serata
+
+
+def _ferma(processo: "subprocess.Popen") -> None:
+    """Ferma il registratore con SIGINT, cosi' chiude bene il file."""
+    if processo.poll() is None:
+        processo.send_signal(signal.SIGINT)
+    try:
+        processo.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        processo.terminate()
+        processo.wait(timeout=5)
+
+
+def registra(pw_record: str, file: Path, sorgente: "str | None", secondi: "float | None",
+             ogni: float = 60.0) -> float:
+    """Registra su `file` finche' il DM preme Ctrl-C (o per `secondi`).
+    Stampa ogni `ogni` secondi quanto ha scritto: se il numero non cresce, il
+    microfono non sta registrando. Torna i secondi registrati."""
+    comando = [pw_record, "--rate", "48000", "--channels", "1"]
+    if sorgente:
+        comando += ["--target", str(sorgente)]
+    comando.append(str(file))
+    t0 = time.monotonic()
+    processo = subprocess.Popen(comando)
+    ultimo_avviso, ultima_misura = t0, -1
+    try:
+        while processo.poll() is None:
+            time.sleep(0.2)
+            ora = time.monotonic()
+            if secondi is not None and ora - t0 >= secondi:
+                break
+            if ora - ultimo_avviso >= ogni or (ultima_misura < 0 and ora - t0 >= 5):
+                ultimo_avviso = ora
+                peso = file.stat().st_size if file.is_file() else 0
+                fermo = peso <= max(ultima_misura, 0)
+                print(f"[serata] {int((ora - t0) // 60):3d} min · {peso / 1e6:6.1f} MB"
+                      + ("  ⚠ IL FILE NON CRESCE: controlla il microfono" if fermo else ""),
+                      flush=True)
+                ultima_misura = peso
+    except KeyboardInterrupt:
+        print("\n[serata] Ctrl-C: chiudo la registrazione…", flush=True)
+    finally:
+        _ferma(processo)
+    return time.monotonic() - t0
+
+
+def _parti(out: Path) -> "list[Path]":
+    return sorted(out.glob("parte-[0-9][0-9].flac"))
+
+
+def unisci_parti(ffmpeg: str, parti: "list[Path]", intero: Path) -> None:
+    """Piu' registrazioni della stessa serata (pausa, riavvio) in un file solo."""
+    elenco = intero.with_suffix(".txt")
+    elenco.write_text("".join(f"file '{p.name}'\n" for p in parti), encoding="utf-8")
+    try:
+        subprocess.run([ffmpeg, "-v", "error", "-y", "-f", "concat", "-safe", "0",
+                        "-i", str(elenco), "-c:a", "flac", str(intero)], check=True)
+    finally:
+        elenco.unlink(missing_ok=True)
+
+
+def cmd_serata(args) -> int:
+    """Un comando per la serata: registra, e a Ctrl-C trascrive e scrive la bozza."""
+    if not args.consenso:
+        print("[serata] ✗ Serve --consenso: conferma che TUTTI i giocatori al tavolo "
+              "hanno accettato la registrazione prima che partisse (ADR-0135).",
+              file=sys.stderr)
+        return 2
+    data = args.data or date.today().isoformat()
+    out = Path(args.out).expanduser() if args.out else CARTELLA_SERATE / data
+    if args.prova:
+        out = out / "prova"
+    if dentro_il_repo(out):
+        print("[serata] ✗ Audio e trascrizione non entrano mai nel repo: "
+              "scegli una cartella fuori (es. ~/RumblingStone-serate/DATA).", file=sys.stderr)
+        return 2
+    pw_record = args.pw_record or shutil.which("pw-record")
+    if not pw_record or not Path(pw_record).is_file():
+        print(COME_REGISTRARE, file=sys.stderr)
+        return ESCE_SENZA_STRUMENTI
+
+    # Gli strumenti della trascrizione si controllano PRIMA di registrare, ma se
+    # mancano si registra lo stesso: l'audio della serata non si rifa'.
+    mancanti = [cosa for manca, cosa in (
+        (not trova_whisper(args.whisper), "whisper-cli (whisper.cpp)"),
+        (not shutil.which("ffmpeg"), "ffmpeg"),
+        (not trova_modello(args.modello), f"il modello ({args.modello or MODELLO_PREDEFINITO})"),
+    ) if manca]
+    if mancanti:
+        print(f"[serata] ⚠ Manca {', '.join(mancanti)}: REGISTRO LO STESSO, "
+              "la trascrizione la farai dopo (guida §2).", file=sys.stderr)
+
+    out.mkdir(parents=True, exist_ok=True)
+    if args.prova:
+        for vecchia in _parti(out):
+            vecchia.unlink()
+    parte = out / f"parte-{len(_parti(out)) + 1:02d}.flac"
+    if parte.name != "parte-01.flac":
+        print(f"[serata] In {out} ci sono gia' {len(_parti(out))} parti: questa e' "
+              f"{parte.name}, e a fine serata le unisco.")
+    print(f"[serata] ● REGISTRO in {parte}"
+          + (f" per {args.prova:g} secondi." if args.prova else ". A fine serata: Ctrl-C."),
+          flush=True)
+    registra(pw_record, parte, args.sorgente, args.prova, ogni=args.ogni)
+
+    if not parte.is_file() or parte.stat().st_size == 0:
+        parte.unlink(missing_ok=True)
+        print(f"[serata] ✗ pw-record non ha scritto niente. Controlla il microfono con "
+              "`wpctl status` e passa il suo numero con --sorgente N.", file=sys.stderr)
+        return 1
+    parti = _parti(out)
+    ripeti = (f"python3 scripts/transcribe_session.py trascrivi {out / 'serata.flac'} "
+              f"--consenso --out {out} --data {data}")
+    if args.solo_registra:
+        print(f"[serata] ✓ Registrato {parte.name} ({parte.stat().st_size / 1e6:.1f} MB). "
+              "Per riprendere rilancia lo stesso comando; l'ultima volta senza --solo-registra.")
+        return 0
+    ffmpeg = shutil.which("ffmpeg")
+    audio = parti[0]
+    if len(parti) > 1:
+        if not ffmpeg:
+            print(f"[serata] ⚠ Manca ffmpeg: le {len(parti)} parti restano separate in {out}.",
+                  file=sys.stderr)
+            print(COME_INSTALLARE.format(cosa="ffmpeg"), file=sys.stderr)
+            return ESCE_SENZA_STRUMENTI
+        audio = out / "serata.flac"
+        unisci_parti(ffmpeg, parti, audio)
+        print(f"[serata] {len(parti)} parti unite in {audio.name}.")
+    else:
+        ripeti = ripeti.replace(str(out / "serata.flac"), str(audio))
+    if mancanti:
+        print(f"[serata] ✓ L'audio e' salvo in {audio}. Quando hai installato "
+              f"{', '.join(mancanti)}:\n  {ripeti}", file=sys.stderr)
+        return ESCE_SENZA_STRUMENTI
+    rc = trascrivi(argparse.Namespace(
+        audio=str(audio), out=str(out), consenso=True, data=data, whisper=args.whisper,
+        modello=args.modello, vad_modello=args.vad_modello,
+        nomi_nel_prompt=args.nomi_nel_prompt, thread=args.thread, tieni_wav=False))
+    if rc != 0:
+        print(f"[serata] L'audio resta in {audio}. Per riprovare:\n  {ripeti}", file=sys.stderr)
+    return rc
+
+
 # ------------------------------------------------------------------ bozza
 
 
@@ -435,6 +591,25 @@ def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("serata", help="registra; a Ctrl-C trascrive e scrive la bozza")
+    s.add_argument("--consenso", action="store_true",
+                   help="tutti i giocatori hanno accettato la registrazione prima che partisse")
+    s.add_argument("--out", help=f"cartella FUORI dal repo (default {CARTELLA_SERATE}/DATA)")
+    s.add_argument("--data", help="data della serata (default: oggi)")
+    s.add_argument("--sorgente", help="numero del microfono in `wpctl status` (default: quello di sistema)")
+    s.add_argument("--prova", type=float, metavar="SECONDI",
+                   help="registra solo SECONDI e trascrive, nella sottocartella prova/")
+    s.add_argument("--solo-registra", action="store_true",
+                   help="alla fine non trascrive: per una pausa, poi si rilancia e le parti si uniscono")
+    s.add_argument("--pw-record", help="percorso di pw-record")
+    s.add_argument("--ogni", type=float, default=60.0, help=argparse.SUPPRESS)
+    s.add_argument("--whisper", help="percorso di whisper-cli")
+    s.add_argument("--modello", help=f"modello ggml (default ~/whisper.cpp/models/{MODELLO_PREDEFINITO})")
+    s.add_argument("--vad-modello", help="modello Silero VAD ggml: salta i silenzi")
+    s.add_argument("--nomi-nel-prompt", action="store_true", help=argparse.SUPPRESS)
+    s.add_argument("--thread", type=int)
+    s.set_defaults(func=cmd_serata)
 
     t = sub.add_parser("trascrivi", help="audio → trascrizione + bozza, fuori dal repo")
     t.add_argument("audio")

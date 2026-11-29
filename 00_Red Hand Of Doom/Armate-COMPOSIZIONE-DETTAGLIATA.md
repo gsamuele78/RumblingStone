@@ -81,7 +81,7 @@
 
 | Unità | CR | Statblock file | Note |
 |---|---|---|---|
-| Goblin Warrior 1 | 1/2 | [CANONE — DM 2026-05-05] `Bestiario/mostri/goblin-warrior1-cr05.md` | MM Goblin |
+| Goblin Warrior 1 | 1/3 | [CANONE — DM 2026-05-05] `Bestiario/mostri/goblin-warrior1-cr05.md` | MM Goblin |
 | Goblin Worg Rider | 5 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/goblin worg raider cr5.htm` | 300 unità |
 | Worg (cavalcatura) | 2 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Worg.htm` | MM |
 | Orc Regular | 1/2 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/orc_regular.pcg` | MM Orc |
@@ -130,9 +130,9 @@
 | Drago | Tipo / Età | CR | File | Stato campagna |
 |---|---|---|---|---|
 | **Abithriax** | Red Adult | 15 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Arbitrax Drago Rosso.htm` | Vivo, Rethmar Fase 1 |
-| **Regiarix** | Black Young Adult | 10 | `09_.../Arco-Post-Hammerfist-P2-RHEST-ENCOUNTER-SAARVITH-REGIARIX-STATBLOCCHI.md` | A rischio (P2 Rhest) |
+| **Regiarix** | Black Young Adult | 10 | `09_.../Arco-Post-Hammerfist-P2-LHESPER-ENCOUNTER-SAARVITH-REGIARIX-STATBLOCCHI.md` | A rischio (P2 Lhesper) |
 | **Ozyrrandion** | Green Adult (AP), 22 DV | 14 | `Bestiario/villain/ozyrrandion-drago-verde-cr14.md` (base storica: `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Ozyrrandion drago Verde cr8.pcg` + `green dragon.htm`) | A rischio (P2A Torre) |
-| **Tyrgarun** | **Blue Old (terrore dei cieli, D11 v2)** | **18** | [CANONE — DM 2026-05-05] `Bestiario/villain/Tyrgarun/tyrgarun-blue-old-cr18.md` | Vivo; hazard aereo Fasi 1-3, inchiodato dal Mythal in Fase 4 (CR eff. ~16-17) — NON cavalcatura di Azarr Kul |
+| **Tyrgarun** | **Blue Very Old (terrore dei cieli, D11 v2)** | **19** | [CANONE — DM 2026-05-05] `Bestiario/villain/Tyrgarun/tyrgarun-blue-very-old-cr19.md` | Vivo; hazard aereo Fasi 1-3, inchiodato dal Mythal in Fase 4 (CR eff. ~16-17) — NON cavalcatura di Azarr Kul |
 | **Fauci di Palude** | Black Adult avanzato | 15 | `08_…/00_Schede_dei_Personaggi_Unità_…md` §1 | Ramo condizionale D10, non deciso (default: fugge <50 PF, assente da Rethmar; alternativa: ucciso ad Hammerfist) |
 | Draon-hamann (cr8) | Red Young (escort) | 8 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Draon-hamann-cr8.pcg` | Gith mount |
 | Green dragon (generic) | — | 8 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/green dragon.htm` | Swap pool |
@@ -145,7 +145,7 @@ Varianti colore Tiamat. Base template + delta per colore.
 
 | Variante | CR | File | Assegnazione |
 |---|---|---|---|
-| Razorfiend base (Black) | 8 | `09_…/Arco-Post-Hammerfist-P2-RHEST-ENCOUNTER-RAZORFIEND-NIDO.md` | Saarvith/Rhest |
+| Razorfiend base (Black) | 8 | `09_…/Arco-Post-Hammerfist-P2-LHESPER-ENCOUNTER-RAZORFIEND-NIDO.md` | Saarvith/Lhesper |
 | Razorfiend Black (alt statblock) | 8 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Incontro-RedHandof-doom/` | — |
 | Razorfiend Red | 9 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-red-cr9.md` | Wyrmlord Karruk |
 | Razorfiend Blue | 9 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-blue-cr9.md` | Ozyrrandion/Tower |
@@ -160,7 +160,7 @@ Varianti colore Tiamat. Base template + delta per colore.
 |---|---|---|---|
 | Azarr Kul (Gran Signore) | 17 | `09_…/Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-STATBLOCCHI-EPICI.md` | Boss finale Fase 3 |
 | Koth (Signore dei Dragoni) | 9 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/signore dei Dragoni Koth.htm` | Vraath Keep / field commander |
-| Saarvith | 11 | `09_…/Arco-Post-Hammerfist-P2-RHEST-ENCOUNTER-SAARVITH-REGIARIX-STATBLOCCHI.md` | Rhest boss |
+| Saarvith | 11 | `09_…/Arco-Post-Hammerfist-P2-LHESPER-ENCOUNTER-SAARVITH-REGIARIX-STATBLOCCHI.md` | Lhesper boss |
 | Zalkatar | 13 | `09_…/Arco-Post-Hammerfist-P2A-Torre-PARTE4-STATBLOCCHI-Zalkatar.md` | Torre Invisibile boss |
 | Karruk | 13 | [CANONE — DM 2026-05-05] `Bestiario/villain/Wyrmlord_Karruk/wyrmlord-karruk-cr13.md` | Rethmar Fase 1 assault leader |
 | Ulwai Stormcaller (Bard) | 8 | Base: `Lómyn redTongue bard 8.pcg` | Variante nominata |
@@ -179,7 +179,7 @@ Comanda **Sonjak**, la Matrona: una persona sola, che Salvatore conosce soltanto
 | Underdark Dovil Runecaster (Deep Diviner) | 7 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Underdark dovil runecaster deep diviner cr7.htm` | Wizard |
 | Drow Warrior (base) | 1 | [CANONE — DM 2026-05-05] `Bestiario/mostri/drow-warrior-cr1.md` | FRCS; fanteria drow |
 | Drow Fighter 3 | 4 | [CANONE — DM 2026-05-05] `Bestiario/mostri/drow-fighter3-cr4.md` | Guardia casata |
-| Drow Priestess 9 of Lolth | 11 | [CANONE — DM 2026-05-05] `Bestiario/mostri/drow-priestess9-cr11.md` | Sajak rituali Fase 0 |
+| Drow Priestess 9 of Lolth | 10 | [CANONE — DM 2026-05-05] `Bestiario/mostri/drow-priestess9-cr10.md` | Sajak rituali Fase 0 |
 | Drow Wizard 7 | 8 | [CANONE — DM 2026-05-05] `Bestiario/mostri/drow-wizard7-cr8.md` | Supporto mago |
 | Drow Noble House Guard | 5 | [CANONE — DM 2026-05-05] `Bestiario/mostri/drow-noble-guard-cr5.md` | Élite Sajak |
 | Sonjak, la Matrona (per Sal «Matrona Sajak») | 13 | `Bestiario/villain/Sonjak/Sonjak.md` | Villain nominato; GS dalla scheda |
@@ -280,9 +280,13 @@ Fonte principale: file Arc-04/05/06/07 + `Bestiario/pregen-pcgen/` vari.
 | Grell Necromante / Patriarca | 7/9 | `01_LaMiniera/grell necromante.txt` / `grellPatriarca.txt` | Miniera |
 | Bone Naga (Ghostlord) | 10 | [CANONE — DM 2026-05-05] `Bestiario/mostri/bone-naga-cr10.md` | MM II |
 | Deathlock | 8 | [CANONE — DM 2026-05-05] `Bestiario/mostri/deathlock-cr8.md` | MM III |
-| Skeletal Dire Lion | 6 | [CANONE — DM 2026-05-05] `Bestiario/mostri/skeletal-dire-lion-cr6.md` | Pride Ghostlord |
+| Skeletal Dire Lion | 7 | [CANONE — DM 2026-05-05] `Bestiario/mostri/skeletal-dire-lion-cr7.md` | Pride Ghostlord |
 | Spectre | 7 | [REF MM p.232] | Ghostlord pride |
 | Allip | 3 | [REF MM p.11] | Minion non-morto |
+
+<!-- storico -->
+> Storia della tabella: Skeletal Dire Lion da GS 6 a GS 7 e file `skeletal-dire-lion-cr7.md` (decisione del DM del 2026-11-14: 16 dadi vita da scheletro, ADR-0126); Tyrgarun da «Old» GS 18 a «Very Old» GS 19 (decisione del DM del 2026-11-14).
+<!-- /storico -->
 
 Ghostlord branch completo:
 
@@ -315,11 +319,11 @@ Per l'uso in Rethmar Fase 1-4 (difensori) o encounter di supporto.
 | Signore Ventolesto (Gufo Celestiale Alpha) | 8 | `08_…/00_Schede_dei_Personaggi…md` §2 | NPC |
 | Orion Pelleorsa (Druido umano) | 9 | `08_…/00_Schede_dei_Personaggi…md` §2 | NPC |
 | Capitano Lunapiena (Ranger elfico) | 10 | `08_…/00_Schede_dei_Personaggi…md` §2 | NPC |
-| Dana Forgiapietra (Madre Superiora) | 12 | `08_…/00_Schede_dei_Personaggi…md` §2 | NPC |
+| Dagmar Forgiapietra (Madre Superiora) | 12 | `08_…/00_Schede_dei_Personaggi…md` §2 | NPC |
 | Re Thorek Hammerfist | 13 | `08_…/00_Schede_dei_Personaggi…md` §2 | NPC |
-| Borin Ferropugno (Ftr/Champion) | 8 | `08_…/00_Schede_dei_Personaggi…md` §3 | NPC giocabile |
+| Borin Giuraferro (Ftr/Champion) | 8 | `08_…/00_Schede_dei_Personaggi…md` §3 | NPC giocabile |
 | Dara Occhiolesto (Ranger) | 8 | `08_…/00_Schede_dei_Personaggi…md` §3 | NPC giocabile |
-| Thorin Runaforte (Cleric) | 8 | `08_…/00_Schede_dei_Personaggi…md` §3 | NPC giocabile |
+| Harbek Runaforte (Cleric) | 8 | `08_…/00_Schede_dei_Personaggi…md` §3 | NPC giocabile |
 | Nala Cantapietre (Bard) | 8 | `08_…/00_Schede_dei_Personaggi…md` §3 | NPC giocabile |
 
 ---
@@ -390,7 +394,7 @@ Tutti marcati `[CANONE — DM 2026-05-05]`; fonte AP RHoD + SRD/MM/FRCS.
 | 07 Portale Forgia | Aberrazioni, Fauci (pre-ritorno), Terros |
 | 08 Hammerfist | Mano Rossa §1-4, Fauci §5, Ogre/Ettin §3, Difensori §15 |
 | 09 P1 Hella | Druidi §15, Mano Rossa skirmish §1-2 |
-| 09 P2 Rhest | Drow §8 (Saarvith subset), Razorfiend §6, Regiarix §5 |
+| 09 P2 Lhesper | Drow §8 (Saarvith subset), Razorfiend §6, Regiarix §5 |
 | 09 P2A Torre | Ozyrrandion §5, Zalkatar §7, Aberrazioni (Illithid) |
 | 09 P2B Dauth | Difensori nani §15, Villain torneo (vedi file P2B-VILLAIN) |
 | 09 P3 Fase 0 | Drow Sonjak §8 full |

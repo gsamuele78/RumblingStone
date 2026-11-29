@@ -35,7 +35,7 @@
 
 ### Dragoni / Razorfiend (varianti)
 
-- `tyrgarun-blue-old-cr18.md`
+- `tyrgarun-blue-very-old-cr19.md`
 - `razorfiend-red-cr9.md`
 - `razorfiend-blue-cr9.md`
 - `razorfiend-white-cr8.md`
@@ -89,7 +89,7 @@
 
 - `bone-naga-cr10.md`
 - `deathlock-cr8.md`
-- `skeletal-dire-lion-cr6.md`
+- `skeletal-dire-lion-cr7.md`
 
 ### Alleati difensori
 

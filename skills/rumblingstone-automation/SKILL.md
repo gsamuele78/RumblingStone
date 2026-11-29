@@ -60,8 +60,10 @@ Gli script scrivono canone (i tre file sopra, `campaign/sessions/*`)
 SOLO se valgono **tutte insieme**:
 
 1. **Branch**: mai su `main`/`master` — il canone vivo di un gruppo sta su
-   `campaign-group-<nome>` (guardia `campaign_branch.py`; il branch non si
-   mergia mai in `main`).
+   `campaign-group-<nome>` (guardia `campaign_branch.py guard`, che rifiuta
+   anche i rami morti di `plans/rami-di-gruppo.json`; il branch non si
+   mergia mai in `main`, è `main` che entra nel branch, e
+   `sincronia_giocato.py` misura se è indietro: ADR-0149).
 2. **Conferma**: il DM vede e conferma il **diff esatto, blocco per
    blocco** (`--yes` esiste solo per test/CI).
 3. **Regioni marcate**: in `state.md` **non resta nessuna regione `auto:`**
@@ -85,6 +87,11 @@ Un agente che "aggiorna state.md" a mano fuori dalle regioni marcate, dentro
 `gen:state:` invece che in `state.yaml`, o su `main`, viola l'ADR: si ferma e propone il flusso corretto.
 
 ## Procedura
+
+Prima di proporre una libreria o uno strumento nuovo per gli script, dichiara il
+canale e la misura: entra in unstable, poi in testing con versione fissata, CI
+non bloccante e misura prima e dopo, e sale a stable dopo 14 giorni e 10 run su
+`main` con l'ok del DM ([ADR-0099](../../plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)).
 
 ### Flusso di sessione (`dm.py session`)
 

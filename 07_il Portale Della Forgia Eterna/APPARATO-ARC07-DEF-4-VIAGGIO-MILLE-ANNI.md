@@ -63,8 +63,6 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 5 | firma si estirpa con Sapienza Magica | 20 |
 | SCENA 5 | legge Artemis con Usare Oggetti Magici | 27 |
 | SCENA 5 | livello dell'incantatore, come il silenzio a | 23 |
-| SCENA 5 | altrimenti Artemis, a | 25 |
-| SCENA 5 | le gravi e a | 27 |
 | SCENA 6 | Muoversi Silenziosamente | 20 |
 | SCENA 6 | Nascondersi | 22 |
 | SCENA 6 | chi non è invisibile tira Nascondersi | 18 |
@@ -138,11 +136,15 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 11 | sul gruppo più fitto (Riflessi | 31 |
 | SCENA 11 | Ognuna tira a parte Volontà | 25 |
 | SCENA 11 | un incantesimo nella nube serve Concentrazione | 21 |
+| SCENA 11 | contro il volare della pozione | 16 |
+| SCENA 11 | volte su 10, contro l'invisibilità comprata | 14 |
+| SCENA 11 | quella del re (incantatore di 12° | 23 |
+| SCENA 11 | Volontà | 17 |
 | SCENA 11 | prova di Forza | 25 |
 | SCENA 11 | Forza | 10 |
 | SCENA 11 | se il gancio prende, Forza | 25 |
 | SCENA 11 | aiuta, +2 a testa (aiutare, Forza | 10 |
-| SCENA 11 | 40 con armatura magica), soffio 16d4 | 31 |
+| SCENA 11 | armatura magica), contatto 13, soffio 16d4 | 31 |
 | SCENA 11 | Presenza | 26 |
 | SCENA 11 | m, pungiglione +10 con veleno Tempra | 17 |
 | SCENA 12 | Volontà | 20 |

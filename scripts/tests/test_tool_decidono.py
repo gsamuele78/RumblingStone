@@ -112,8 +112,16 @@ class TestValidateSkills(BaseDecisione):
                 encoding="utf-8")
 
     def test_una_skill_sana_passa(self):
+        # ADR-0114, stable dal 2026-11-25: una skill sana ha la scheda intera, in
+        # ordine, e tre casi di prova in evals/ (prima mancavano e avvisava soltanto)
+        scheda = "".join(f"## {s}\n\nx\n\n" for s in (
+            "Quando no", "Fonti", "Procedura", "Formato d'uscita",
+            "Prima di consegnare", "Cancelli deterministici"))
         with cartella() as d:
-            self._skill(d, "---\nname: finta\ndescription: Una skill di prova.\n---\n\n# Finta\n")
+            self._skill(d, "---\nname: finta\ndescription: Una skill di prova.\n---\n\n# Finta\n\n"
+                        + scheda)
+            for i in range(3):
+                (d / "skills" / "finta" / "evals" / f"caso-{i}").mkdir(parents=True)
             self.assertEsce("validate_skills", 0, esegui("validate_skills.py", "--repo-root", str(d)))
 
     def test_frontmatter_rotto_viene_bocciato(self):
@@ -535,6 +543,19 @@ class TestCampaignBranch(BaseDecisione):
         mod = self._modulo()
         with mock.patch.object(mod.cfg, "load_group", return_value=None):
             self.assertIn(mod.cmd_guard(mod.REPO), (0, 1))
+
+    def test_un_ramo_morto_del_registro_rifiuta(self):
+        """ADR-0090: il ramo morto non riceve canone, anche se è un campaign-group-*."""
+        from unittest import mock
+        mod = self._modulo()
+        morto = "campaign-group-rumblingstone-dm-gianfranco"
+        with mock.patch.object(mod.cfg, "load_group", return_value=None), \
+                mock.patch.object(mod.gitio, "guard_canon_branch", return_value=morto):
+            self.assertEqual(mod.cmd_guard(mod.REPO), 1)
+        with mock.patch.object(mod.cfg, "load_group", return_value=None), \
+                mock.patch.object(mod.gitio, "guard_canon_branch",
+                                  return_value="campaign-group-rumblingstone"):
+            self.assertEqual(mod.cmd_guard(mod.REPO), 0)
 
     def test_ensure_senza_gruppo_da_2(self):
         mod = self._modulo()

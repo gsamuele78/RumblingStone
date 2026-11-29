@@ -348,7 +348,7 @@ The party descends through a chain of connected underground locations:
 | Force | Units | Commander(s) |
 |---|---|---|
 | **Red Hand Army** | 900 (7:1 numerical advantage) | Fauci di Palude (Black Dragon CR 15), Generale Grimjaw (Orog Fighter 10/Warlord 3, CR 14), Gorthak il Trifronte (3-Headed Ettin, CR 12) |
-| **Hammerfist Dwarves** | 300 | Re Thorek Hammerfist (Fighter 15/Noble 2, CR 16), Madre Superiora Dana Forgiapietra (Cleric 12/Divine Singer 3, CR 14) |
+| **Hammerfist Dwarves** | 300 | Re Thorek Hammerfist (Fighter 15/Noble 2, CR 16), Madre Superiora Dagmar Forgiapietra (Cleric 12/Divine Singer 3, CR 14) |
 | **External Allies** | ~20 | Signore Ventolesto (Celestial Giant Owl, CR 8), 12 Ranger Elfici su Gufi (CR 8 each), Orion Pelleorsa (Druid 14, CR 14), Maestro Tempestas (Bard 12/Stormsinger 2, CR 14) |
 
 **Red Hand Structure:** 4 assault lines — 1st Wave (450 hobgoblin/orc infantry), 2nd Wave (233 heavy infantry + sergeants), 3rd Line (45 giants/artiglieria + mages), 4th Line (66 command/reserve), Aerial (Fauci di Palude + rider), Flanks (50 Worg Riders)
@@ -356,7 +356,7 @@ The party descends through a chain of connected underground locations:
 **Session Structure (4 Sessions):**
 
 - **Session 1 — L'Ombra sulla Montagna:**
-  - Players control **4 temporary dwarven PNGs**: Borin Ferropugno (Fighter 10/Champion 3, CR 13), Dara Occhiolesto (Ranger 8/Mountain Scout 4, CR 12), Thorin Runaforte (Cleric 9/Runepriest 3, CR 12), Nala Cantapietre (Bard 8/Spymaster 4, CR 12)
+  - Players control **4 temporary dwarven PNGs**: Borin Giuraferro (Fighter 10/Champion 3, CR 13), Dara Occhiolesto (Ranger 8/Mountain Scout 4, CR 12), Harbek Runaforte (Cleric 9/Runepriest 3, CR 12), Nala Cantapietre (Bard 8/Spymaster 4, CR 12)
   - Reconnaissance mission, Council of War, fortify defenses
   - PNG actions determine initial battle bonuses/maluses
 
@@ -392,7 +392,7 @@ The party descends through a chain of connected underground locations:
 
 - Borin → Fighter PC: +2 morale to attacks with dwarven weapons (permanent)
 - Dara → Druid/Ranger: +4 competence to Survival/Spot in mountains (permanent)
-- Thorin → Monk/Paladin: +2 sacred AC when defending ally (permanent)
+- Harbek → Monk/Paladin: +2 sacred AC when defending ally (permanent)
 - Nala → Warlock/Rogue: 1/day *Invisibility* as swift action (permanent)
 
 **Rewards:** 50,000gp each in gems, Thane titles, personal fortress, legendary fame across Faerûn
@@ -426,15 +426,15 @@ The party descends through a chain of connected underground locations:
 - Ring powers undergo further awakening (Ultimate Chaos abilities)
 - Source: `Arco-Post-Hammerfist-P2A-Torre-*` (12 files)
 
-##### Part 2 — Rhest: Città Sommersa & Drago Nero
+##### Part 2 — Lhesper: Città Sommersa & Drago Nero
 
 - **Source:** Red Hand pag 67–80, adapted to Cannath Vale
-- Lake Rhest exploration — sunken city ruins, boat/underwater mechanics
+- Lhesper exploration — sunken city ruins, boat/underwater mechanics
 - Razorfiend encounters in the swamp
 - **Wyrmlord Saarvith** (CR 12, fighter/dragon disciple) commands the area
-- Boss: **Regiarix** Adult Black Dragon (CR 13)
+- Boss: **Regiarix** drago nero giovane adulto (GS 9, SRD) `[CANONE — DM 2026-11-15]`
 - Consequences: Slows horde 3 days, critical intelligence gathered
-- Source: `Arco-Post-Hammerfist-P2-RHEST-*` (8 files)
+- Source: `Arco-Post-Hammerfist-P2-LHESPER-*` (8 files)
 
 ##### Part 2B (P2B): Tordek's Personal Quest — Torneo Epico di Dauth
 
@@ -459,7 +459,7 @@ The party descends through a chain of connected underground locations:
   - **Phase 0 — Notte dei Drow:** Night infiltration by drow + fungal aberrations → attack Rethmar temple to steal evil artifact. Connection to Sonjak/Il Collezionista/Mother of Fungi faction. Therysol may appear as ally here.
   - **Phase 1 — Assedio Esterno:** Red Hand horde (hobgoblins, ogres, bugbears, Giants, etc) + Githyanki red dragon faction (if not defeated at Dauth) + drow faction. Multiple dragon colors.
   - **Phase 2 — Ritualisti Draconici:** 10-round ritual to summon Avatar of Tiamat + Azarr Kul
-  - **Phase 3 — Azarr Kul & Avatar of Tiamat:** Epic boss fight. Azarr Kul (CR 15 Cleric 10/Fighter 4, half-blue-dragon hobgoblin), fighting on foot — **Tyrgarun** (Old Blue Dragon, CR 18) is NOT his mount (D11 v2); it's a separate sky-terror encounter, grounded and killable only once the Phase 4 Mythal completes
+  - **Phase 3 — Azarr Kul & Avatar of Tiamat:** Epic boss fight. Azarr Kul (CR 15 Cleric 10/Fighter 4, half-blue-dragon hobgoblin), fighting on foot — **Tyrgarun** (Very Old Blue Dragon, CR 19) is NOT his mount (D11 v2); it's a separate sky-terror encounter, grounded and killable only once the Phase 4 Mythal completes
   - **Phase 4 — Circolo degli Otto & Mythal:** 8 archmages create mythal barrier in 7 rounds, animate city statues as stone golems (à la Harry Potter Battle of Hogwarts)
 - **Allied reinforcements (conditional):**
   - Hammerfist dwarves: 90 survivors of Arc 08 + Re Thorek
@@ -588,7 +588,7 @@ and back to the surface for the Red Hand campaign mainline.
   ├── P1: Hella's Quest — Cerchio Sacro della Foresta
   ├── P2A: Artemis's Quest — Torre Invisibile (vs Zalkatar)
   ├── P2B: Tordek's Quest — Torneo Epico di Dauth
-  ├── P2 Rhest: Città Sommersa & Regiarix (Black Dragon)
+  ├── P2 Lhesper: Città Sommersa & Regiarix (Black Dragon)
   ├── P3 Alliances: Starsong Hill, Ghostlord, Sabotaggio Drow
   └── P3 FINALE: Battle of Rethmar (5 phases → Azarr Kul + Avatar of Tiamat)
 ```

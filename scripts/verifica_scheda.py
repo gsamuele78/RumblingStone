@@ -257,6 +257,29 @@ def _e_umano(testo: str, nomi) -> bool:
     return bool(re.search(rf"\b(?:{'|'.join(nomi)})\b", testo, re.I))
 
 
+def _salto_da_velocita(testo: str, regole: dict) -> int:
+    """Quanto la velocità scritta dà a Saltare (SRD, «Jump»: +4 ogni 10 piedi
+    oltre i 30, −6 ogni 10 piedi sotto). 0 se la scheda non scrive una sola
+    riga della velocità."""
+    r = regole.get("salto")
+    righe = list(_RIGA_VELOCITA.finditer(testo))
+    if not r or len(righe) != 1:
+        return 0
+    numero = float(righe[0].group(1).replace(",", "."))
+    piedi = round(numero * 5 / 1.5) if righe[0].group(2).lower() == "m" else round(numero)
+    passi = (piedi - r["velocita"]) // r["ogni"]
+    return passi * (r["piu"] if passi > 0 else r["meno"])
+
+
+def _razza_senza_dv(senza_dv: dict, dove: str, tipo: str) -> "str | None":
+    """Quale razza senza dadi vita razziali di `[mdl]` è la scheda (hobgoblin,
+    drow, orco…), o None: una sola deve combaciare, col suo tipo, e senza un
+    modello nel titolo."""
+    sue = [r for r, rx in senza_dv["nomi"].items() if re.search(rf"(?<![\w-])(?:{rx})(?![\w-])", dove, re.I)
+           and re.search(rf"\b{senza_dv['razze'][r]['tipo']}\b", _tipo_en(tipo), re.I)]
+    return sue[0] if len(sue) == 1 and not _MODELLO.search(dove) else None
+
+
 def _razza_srd(dove: str, regole: dict) -> "str | None":
     """Quale delle razze di `[razze]` è la scheda, o None: una sola deve
     combaciare, e nessuna delle «altre» (un duergar è «umanoide (nano)» ma i
@@ -271,6 +294,32 @@ def _razza_srd(dove: str, regole: dict) -> "str | None":
         trovate = [r for r, v in nomi.items() if r != "altre" and not r.startswith("half-")
                    and any(re.search(rf"\b(?:{n})\b", dove, re.I) for n in v)]
     return trovate[0] if len(trovate) == 1 else None
+
+
+#: SRD 3.5, Hide: «Size» (le taglie sotto la Media non arrivano qui, vedi _razza_coi_dv)
+_NASCONDERSI_DI_TAGLIA = {"Large": -4, "Huge": -8, "Gargantuan": -12, "Colossal": -16}
+
+
+def _razza_coi_dv(testo: str, dove: str, tipo: str, regole: dict, sistema: str) -> "str | None":
+    """Quale creatura coi dadi vita razziali di `[razze_dv]` è la scheda (bugbear, gnoll,
+    minotauro…), o None. La dichiara la riga della fonte («SRD *Bugbear* + Rogue 5»);
+    altrimenti il suo nome deve stare, solo, nel titolo o nel tipo. In tutti e due i casi
+    il tipo della creatura base deve essere quello della scheda, e niente modello nel titolo."""
+    from dmcore import creature_base as CB
+    tabella = regole.get("razze_dv") or {}
+    if not tabella or _MODELLO.search(dove):
+        return None
+    m = _FONTE_SCHEDA.search(testo)
+    trovata = CB.dichiarata(m.group(1), sistema) if m else None
+    if trovata is None:
+        nomi = [k for k in tabella if re.search(rf"(?<![\w-]){re.escape(k)}s?(?![\w-])", dove, re.I)]
+        voci = CB.tabella(sistema)
+        trovata = (nomi[0], voci[nomi[0]]) if len(nomi) == 1 and nomi[0] in voci else None
+    if trovata is None or trovata[0] not in tabella or trovata[1]["tipo"] not in _tipo_en(tipo):
+        return None
+    if trovata[1]["taglia"] not in ("Medium", "Large", "Huge", "Gargantuan", "Colossal"):
+        return None        # più piccola di Media: il bonus di taglia a Nascondersi non è nella tabella
+    return trovata[0]
 
 
 _RIGA_CA = re.compile(r"^(?:ca-dettaglio:|\W*(?:CA|AC)\b)", re.I)
@@ -326,6 +375,30 @@ def _penalita_di_prova(testo: str, regole: dict, sistema: str) -> "tuple[int, st
     return trovate[0] if len(trovate) == 1 else (0, "")
 
 
+def _scheda_per_scheda(p: Path, giudica) -> "tuple[list[dict], list[dict]]":
+    """Applica `giudica(p, testo, riga0, dal_nome)` al file, o a ognuna delle sue schede.
+
+    Un file con più recinti (un master d'arco) si taglia coi blocchi di
+    `--fatti`: ogni scheda si giudica da sola, dal suo titolo alla scheda dopo,
+    e le sue voci portano il titolo nella chiave `scheda`. `riga0` sono le righe
+    che precedono il pezzo nel file; `dal_nome` le parole del nome del file che
+    aiutano a riconoscere la razza (vuote in un master, dove il nome del file
+    non dice di chi è la scheda)."""
+    import conformita_statblocchi as C
+    intero = p.read_text(encoding="utf-8", errors="replace")
+    with contextlib.redirect_stderr(io.StringIO()):
+        recinti = list(C._recinti_del_master(intero))
+    if len(recinti) <= 1:
+        return giudica(p, intero, 0, p.stem.replace("-", " "))
+    righe = intero.split("\n")
+    viol, nv = [], []
+    for b in _blocchi_dei_fatti(righe, VT.sistema_di(p, intero)):
+        v, n = giudica(p, "\n".join(righe[b["inizio"] - 1:b["fine"]]), b["inizio"] - 1, "")
+        viol += [dict(x, scheda=b["titolo"]) for x in v]
+        nv += [dict(x, scheda=b["titolo"]) for x in n]
+    return viol, nv
+
+
 def abilita(p: Path) -> "tuple[list[dict], list[dict]]":
     """(violazioni, non verificabili) dei gradi delle abilità.
 
@@ -342,14 +415,20 @@ def abilita(p: Path) -> "tuple[list[dict], list[dict]]":
     La penalità di armatura alla prova (lotto 6): l'armatura e lo scudo della riga della CA
     abbassano il bonus scritto delle abilità di forza e destrezza che la subiscono, quindi
     alzano i gradi minimi; si conta la più bassa possibile (oggetti perfetti).
-    Con margini larghi vede gli errori grossi, non quelli di un punto."""
+    Con margini larghi vede gli errori grossi, non quelli di un punto.
+    Un file con più schede si giudica scheda per scheda (`_scheda_per_scheda`)."""
+    return _scheda_per_scheda(p, _abilita_di_una_scheda)
+
+
+def _abilita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "tuple[list[dict], list[dict]]":
+    """Il giudizio di `abilita` su una scheda sola (vedi `_scheda_per_scheda`)."""
     import lessico_regole as LR
     from dmcore import sistemi as S
-    f = VT.leggi(p) or {}
-    s = L.leggi(p)
+    f = VT.leggi_testo(testo, p) or {}
+    s = L.leggi_testo(testo, p)
     if s is None:
         return [], []
-    n_riga, riga = next(((i + 1, m.group(1)) for i, r in enumerate(s.testo.splitlines())
+    n_riga, riga = next(((i + 1 + riga0, m.group(1)) for i, r in enumerate(s.testo.splitlines())
                          if (m := RIGA_ABILITA.search(r)) and re.search(r"[+−-]\d", m.group(1))), (None, None))
     if riga is None:
         return [], []
@@ -430,11 +509,28 @@ def abilita(p: Path) -> "tuple[list[dict], list[dict]]":
     # delle razze dell'SRD, razza e sinergie si contano voce per voce invece del margine fisso
     preciso, scritte = None, {en for _, en, _ in voci}
     if sue is not None and not razziali and regole.get("margine"):
-        razza_ = _razza_srd(" ".join((riga_tipo, s.testo.split("\n", 1)[0], p.stem.replace("-", " "))), regole)
+        dove_ = " ".join((riga_tipo, s.testo.split("\n", 1)[0], dal_nome))
+        razza_ = _razza_srd(dove_, regole) or _razza_senza_dv(
+            S.dati(sistema, "creature.costruzione").get("mdl") or {"razze": {}, "nomi": {}}, dove_, s.tipo or riga_tipo)
         if razza_ is not None and not re.search(r"razzial|racial", s.testo, re.I):
             preciso = regole["razze"].get(razza_, {})
+    if razziali and regole.get("margine"):
+        # chi ha dadi vita razziali (bugbear, gnoll, minotauro…): il bonus razziale del suo
+        # capitolo dei mostri, voce per voce, invece del margine fisso di +4 o +8
+        dove_ = " ".join((riga_tipo, s.testo.split("\n", 1)[0], dal_nome))
+        coi_dv = _razza_coi_dv(testo, dove_, s.tipo or riga_tipo, regole, sistema)
+        if coi_dv is not None:
+            from dmcore import creature_base as CB
+            preciso = dict(regole["razze_dv"][coi_dv])
+            # il modificatore di taglia a Nascondersi (SRD, Hide: Grande −4, Enorme −8, Mastodontica
+            # −12, Colossale −16) sta nel bonus scritto: senza, i gradi dedotti di un gigante
+            # sarebbero 4 in meno e un'abilità oltre il massimo passerebbe
+            di_taglia = _NASCONDERSI_DI_TAGLIA.get(CB.tabella(sistema)[coi_dv]["taglia"], 0)
+            if di_taglia:
+                preciso["hide"] = preciso.get("hide", 0) + di_taglia
     pp = regole.get("penalita_di_prova") or {}
     penalita, da_armatura = _penalita_di_prova(s.testo, regole, sistema)
+    da_velocita = _salto_da_velocita(s.testo, regole) if preciso is not None else 0
     for nome, en, bonus in voci:
         lette += 1
         mod = (car.get(chiave[en], 10) - 10) // 2 if chiave[en] else 0
@@ -443,6 +539,8 @@ def abilita(p: Path) -> "tuple[list[dict], list[dict]]":
             fonti = [x for x in regole.get("sinergie", {}).get(en, []) if x in scritte]
             margine = regole["margine"]["oggetto"] + preciso.get(en, 0) + regole["margine"]["sinergia"] * len(fonti)
         pen = penalita * (2 if en in pp.get("doppia", ()) else 1) if en in pp.get("abilita", ()) else 0
+        if en == "jump":
+            margine += da_velocita                       # SRD, Saltare: +4 o −6 ogni 10 piedi di velocità
         minimi = int(bonus.replace("−", "-")) - mod - margine - talento + pen
         if sue is not None and not razziali and not any(a == en or a.startswith(en + " (") for a in sue):
             # fuori classe: il massimo è la metà e ogni grado costa il doppio (SRD, «Skills Summary»)
@@ -700,6 +798,31 @@ _SPECIALISTA = re.compile(r"specialist|scuol[ae] proibit|prohibited school|\b(?:
 _CAR = {"Sag": r"(?:Sag|Wis)", "Int": r"Int", "Car": r"(?:Car|Cha)"}
 
 
+#: I segreti del Maestro del Sapere (SRD 3.5, «Loremaster»): Newfound Arcana dà un
+#: incantesimo bonus di 1°, More Newfound Arcana uno di 2°.
+_SEGRETI = ((re.compile(r"(?<!Altro )(?<!More )\b(?:Arcano Ritrovato|Newfound Arcana)\b", re.I), 1),
+            (re.compile(r"\b(?:Altro Arcano Ritrovato|More Newfound Arcana)\b", re.I), 2))
+
+
+def _con_i_segreti(attesi: "list[tuple[int, int]] | None", intorno: str) -> "list[tuple[int, int]] | None":
+    """Gli slot attesi più quelli dei segreti del Maestro del Sapere scritti vicino alla lista."""
+    if not attesi:
+        return attesi
+    attesi = list(attesi)
+    for rx, liv in _SEGRETI:
+        if rx.search(intorno) and liv < len(attesi) and attesi[liv][0] >= 0:
+            attesi[liv] = (attesi[liv][0], attesi[liv][1] + 1)
+    return attesi
+
+
+def _sezione(righe: "list[str]", i: int) -> str:
+    """Il testo fra il titolo sopra la riga i e il titolo successivo: la scheda di
+    quella creatura, non quelle accanto nello stesso file."""
+    su = next((j for j in range(i, -1, -1) if righe[j].lstrip().startswith("#")), 0)
+    giu = next((j for j in range(i + 1, len(righe)) if righe[j].lstrip().startswith("#")), len(righe))
+    return "\n".join(righe[su:giu])
+
+
 def _testa_della_lista(righe: "list[str]", i: int) -> "int | None":
     """L'intestazione degli incantesimi sopra la riga i (come `_classe_che_lancia`)."""
     altro = 0
@@ -798,7 +921,10 @@ def incantatori(p: Path) -> "tuple[list[dict], list[dict]]":
             t = righe[testa]
             pezzo = t[TESTA_INCANTESIMI.search(t).start():]
             li = _LI.search(pezzo)
-            livello = _livello_scritto(pezzo, classe) or (int(li.group(1)) if li else None)
+            # il LI del ranger e del paladino è metà del livello di classe (3.5) o il livello − 3
+            # (PF1e): la tabella vuole il livello di classe, che si cerca sopra la lista
+            livello = _livello_scritto(pezzo, classe) or (
+                int(li.group(1)) if li and classe not in ("paladin", "ranger") else None)
             # una classe di prestigio alza il livello con cui la lista si lancia (ADR-0126, lotto 3-ter)
             pr = _prestigio_nel_tipo(righe, testa, classe, sis)
             if pr and not (livello and _livello_scritto(pezzo, classe) is None and classe in ("paladin", "ranger")):
@@ -833,7 +959,9 @@ def incantatori(p: Path) -> "tuple[list[dict], list[dict]]":
             spec = classe == "wizard" and bool(_SPECIALISTA.search(intorno))
             var = dati.get("variante_del_dm")
             liste[testa] = {"classe": classe, "livello": livello, "punti": punti, "foc": foc, "testa": testa,
-                            "prove": [(M.al_giorno(classe, livello, punti, x, spec), M.conosciuti(classe, livello, x), [])
+                            "prove": [(_con_i_segreti(M.al_giorno(classe, livello, punti, x, spec),
+                                                      _sezione(righe, testa)),
+                                       M.conosciuti(classe, livello, x), [])
                                       for x in ([sis, var] if var else [sis])],
                             "variante": var, "car": dati["caratteristica"]}
             scritti = M.leggi_al_giorno(pezzo)
@@ -1117,6 +1245,8 @@ def classe_armatura(p: Path) -> "tuple[list[dict], list[dict]]":
     return viol, nv
 
 
+#: l'avanzamento per dadi vita che la fonte dichiara: «avanzamento a 8 DV», «advanced to 8 HD»
+_AVANZAMENTO_DICHIARATO = re.compile(r"(?:avanzament\w+|advance[d]?)\s+(?:a|to)\s+(\d+)\s*(?:DV|HD|dadi vita)\b", re.I)
 _FONTE_SCHEDA = re.compile(r"\*\*(?:Source|Fonte)\*\*\s*:?\s*([^|\n]*)", re.I)
 _TAGLIE_IT = {"minuscola": "Fine", "minuta": "Diminutive", "piccolissima": "Tiny", "piccola": "Small",
               "media": "Medium", "grande": "Large", "enorme": "Huge", "mastodontica": "Gargantuan",
@@ -1157,6 +1287,165 @@ def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str) -> "tuple[st
     return trovata[0], trovata[1], taglia == trovata[1]["taglia"]
 
 
+#: Le righe con cui il DM dichiara una variante sua (campaign/REGOLE-CUSTOM.md): la riga deve
+#: portare il numero che la scheda scrive, e chi l'ha deciso (DM, una voce RC o un ADR)
+_VARIANTE_NATURALE = re.compile(r"^>?\s*armatura naturale (?:diversa|sopra|oltre|sotto)[^\n]*", re.I | re.M)
+_VARIANTE_GS = re.compile(r"^>?\s*grado di sfida (?:diverso|sopra|oltre|sotto)[^\n]*", re.I | re.M)
+
+
+def _variante_del_dm(schema: "re.Pattern", testo: str, numero: str) -> bool:
+    """Vero se una riga di `schema` dichiara proprio quel `numero` come scelta del DM."""
+    for m in schema.finditer(testo):
+        riga = m.group(0).replace("−", "-")
+        primo = re.search(r":\s*([+-]?\d+(?:/\d+)?)", riga)      # il numero dichiarato è il primo dopo i due punti
+        if re.search(r"\b(?:DM|RC-\d+|ADR-\d+)\b", riga) and primo and primo.group(1) == numero:
+            return True
+    return False
+
+
+_NATURALE_SCRITTA = re.compile(r"([+-]?\d+)\s*(?:naturale|natural|nat\b)", re.I)
+
+
+def _taglia_del_blocco(sb) -> "str | None":
+    """La taglia del blocco col nome dell'SRD («Large»), dalla riga della taglia o dal tipo."""
+    dove = (sb.taglia or "").lower() + " " + (sb.tipo or "").lower()
+    return next((en for it, en in _TAGLIE_IT.items() if re.search(rf"\b{it}\b", dove)), None) or next(
+        (t for t in _TAGLIE_IT.values() if re.search(rf"\b{t.lower()}\b", dove)), None)
+
+
+def _naturale_col_modello(p: Path, testo: str, sis: str, blocchi: list) -> "tuple[list[dict], list[dict], bool]":
+    """L'armatura naturale di chi porta un modello dell'SRD (ADR-0126, lotto 5, nona parte).
+
+    Vale per le schede con un blocco solo e un solo modello riconosciuto nel tipo, nel titolo o nel
+    nome del file. Lo scheletro ha il numero della sua taglia. Gli altri stanno sopra la base: la base
+    si conosce solo per chi è fatto di livelli di classe e ha nel tipo una razza della fonte (0, il
+    coboldo +1); altrimenti si giudica il minimo che il modello dà da solo. Il terzo valore dice se
+    il modello ha preso in carico l'armatura naturale del blocco."""
+    from dmcore import gs as GS
+    from dmcore import sistemi as S
+    if len(blocchi) != 1:
+        return [], [], False
+    sb = blocchi[0]["sb"]
+    tabella = S.dati(sis, "creature.costruzione").get("gs") or {}
+    dove = " ".join((sb.tipo or "", testo.split("\n", 1)[0], p.stem.replace("-", " ")))
+    noto = GS.modello_noto(dove, tabella)
+    if not noto or "naturale" not in noto[1]:
+        return [], [], False
+    nome, regola = noto[0], noto[1]["naturale"]
+    base = {"file": VT_rel(p), "riga": blocchi[0]["riga"], "verifica": "creatura_base", "fonte": "srd",
+            "regola": "numero.CA.naturale"}
+    nat = _NATURALE_SCRITTA.search((sb.ca_dettaglio or "").replace("−", "-"))
+    tipo = sb.tipo or ""
+    della_razza = None
+    if any(re.search(rf"\b(?:{e})\b", tipo, re.I) for e in tabella.get("razze_fonte", [])):
+        della_razza = next((n for e, n in (tabella.get("modelli_gs") or {}).get("naturale_razze", []) if re.search(rf"\b(?:{e})\b", tipo, re.I)), 0)
+    if della_razza is None:
+        # la base che la fonte dichiara («SRD Hell Hound + Half-Fiend»), se ha la stessa taglia:
+        # l'armatura naturale cambia con la taglia, non coi dadi vita né coi livelli di classe
+        from dmcore import creature_base as CB
+        fonte = _FONTE_SCHEDA.search(testo)
+        trovata = CB.dichiarata(fonte.group(1), sis, col_modello=True) if fonte else None
+        if trovata and "naturale" in trovata[1] and trovata[1].get("taglia") == _taglia_del_blocco(sb):
+            della_razza = trovata[1]["naturale"]
+    atteso = GS.naturale_col_modello(regola, _taglia_del_blocco(sb), della_razza)
+    if atteso is None:
+        return [], [dict(base, testo=f"«{nome}»: la scheda non scrive la taglia, l'armatura naturale del modello non si riscontra")], True
+    if not nat:
+        quanto = f"{atteso['esatto']:+d}" if "esatto" in atteso else f"almeno {atteso['minimo']:+d}"
+        # «contatto 11, alla sprovvista 16» non è un conto: serve almeno un addendo col segno
+        if re.search(r"[+-]\d+\s+[A-Za-zÀ-ú]", (sb.ca_dettaglio or "").replace("−", "-")) \
+                and atteso.get("esatto", atteso.get("minimo", 0)) > 0:
+            return [dict(base, atteso=quanto, ha="nessuna",
+                         testo=f"«{nome}»: il modello dà armatura naturale {quanto} e la scheda non la scrive nella CA")], [], True
+        return [], [dict(base, testo=f"«{nome}»: la scheda non scrive gli addendi della CA, l'armatura naturale del modello ({quanto}) non si riscontra")], True
+    ha = int(nat.group(1))
+    if _variante_del_dm(_VARIANTE_NATURALE, testo, f"{ha:+d}"):
+        return [], [], True
+    if "esatto" in atteso:
+        if ha != atteso["esatto"]:
+            return [dict(base, atteso=atteso["esatto"], ha=ha,
+                         testo=f"armatura naturale {ha:+d}: col modello «{nome}» la regola dà {atteso['esatto']:+d} "
+                               f"(un bonus in più va dichiarato con la sua sorgente)")], [], True
+        return [], [], True
+    if ha < atteso["minimo"]:
+        return [dict(base, atteso=f"almeno {atteso['minimo']:+d}", ha=ha,
+                     testo=f"armatura naturale {ha:+d}: il modello «{nome}» da solo dà {atteso['minimo']:+d}")], [], True
+    return [], [dict(base, testo=f"«{nome}»: armatura naturale {ha:+d}, il modello dà {atteso['minimo']:+d} sopra la base "
+                                 f"e la base non è nei dati: il di più non si riscontra")], True
+
+
+_CARATTERISTICA_SCRITTA = re.compile(r"\b(For|Des|Cos|Int|Sag|Car)\s*[:=]?\s*(\d+|[—–-])(?![\w+])")
+_VARIANTE_CARATTERISTICHE = re.compile(r"^>?\s*caratteristiche diverse dal modello[^\n]*", re.I | re.M)
+
+
+def _caratteristiche_col_modello(p: Path, testo: str, sis: str, blocchi: list) -> "tuple[list[dict], list[dict]]":
+    """Le caratteristiche di chi porta un modello dell'SRD (ADR-0126, lotto 5, decima parte).
+
+    Vale per le schede con un blocco solo e un solo modello riconosciuto. I punteggi che il modello
+    toglie o fissa si giudicano sempre. Gli aumenti si giudicano sopra la creatura base che la fonte
+    dichiara («MM Dire Lion + Skeleton template»), se la taglia è la stessa e non ci sono livelli di
+    classe: il punteggio scritto non può stare sotto base più aumento. Sopra può starci (un punto ogni
+    quattro dadi vita, gli oggetti). Una violazione sola per scheda, con tutti i punteggi."""
+    from dmcore import creature_base as CB
+    from dmcore import gs as GS
+    from dmcore import sistemi as S
+    if len(blocchi) != 1:
+        return [], []
+    sb = blocchi[0]["sb"]
+    tabella = S.dati(sis, "creature.costruzione").get("gs") or {}
+    dove = " ".join((sb.tipo or "", testo.split("\n", 1)[0], p.stem.replace("-", " ")))
+    noto = GS.modello_noto(dove, tabella)
+    if not noto or "caratteristiche" not in noto[1]:
+        return [], []
+    nome, regola = noto[0], noto[1]["caratteristiche"]
+    voce = {"file": VT_rel(p), "riga": blocchi[0]["riga"], "verifica": "creatura_base", "fonte": "srd",
+            "regola": "numero.caratteristiche.modello"}
+    scritte = {c.lower(): (None if not v.isdigit() else int(v))
+               for c, v in _CARATTERISTICA_SCRITTA.findall((sb.attributi or "").replace("−", "-"))}
+    if not scritte:
+        return [], [dict(voce, testo=f"«{nome}»: la scheda non scrive le caratteristiche, quelle del modello non si riscontrano")]
+    if _VARIANTE_CARATTERISTICHE.search(testo) and re.search(r"\b(?:DM|RC-\d+|ADR-\d+)\b", _VARIANTE_CARATTERISTICHE.search(testo).group(0)):
+        return [], []
+    # la base: quella che la fonte dichiara, anche se accanto nomina il modello
+    fonte = _FONTE_SCHEDA.search(testo)
+    trovata = CB.dichiarata(fonte.group(1), sis, col_modello=True) if fonte else None
+    base, perche = None, "la fonte non dichiara una creatura base dell'SRD"
+    if trovata and trovata[1].get("car"):
+        tipo = sb.tipo or ""
+        nomi = sorted(set(_classi_it()) | set(_classi_it().values()), key=len, reverse=True)
+        classi = re.search(rf"\b(?:{'|'.join(map(re.escape, nomi))})\s+\d+\b", tipo, re.I)
+        if classi:
+            perche = f"{trovata[0]} con livelli di classe: i punteggi di partenza non sono quelli dell'SRD"
+        elif _taglia_del_blocco(sb) != trovata[1]["taglia"]:
+            perche = f"taglia diversa da quella di {trovata[0]} ({trovata[1]['taglia']})"
+        else:
+            base = trovata[1]["car"]
+    attese = GS.caratteristiche_col_modello(regola, base)
+    scarti = []
+    for car in ("for", "des", "cos", "int", "sag", "car"):
+        a = attese.get(car)
+        if a is None or car not in scritte:
+            continue
+        ha, sigla = scritte[car], car.capitalize()
+        if "senza" in a and ha is not None:
+            scarti.append((sigla, str(ha), "—"))
+        elif "esatto" in a and ha != a["esatto"]:
+            scarti.append((sigla, "—" if ha is None else str(ha), str(a["esatto"])))
+        elif "minimo" in a and (ha is None or ha < a["minimo"]):
+            scarti.append((sigla, "—" if ha is None else str(ha), f"almeno {a['minimo']}"))
+    viol, nv = [], []
+    if scarti:
+        su = f" sopra {trovata[0]}" if base else ""
+        viol.append(dict(voce, atteso=", ".join(f"{c} {a}" for c, _, a in scarti),
+                         ha=", ".join(f"{c} {h}" for c, h, _ in scarti),
+                         testo=f"caratteristiche {', '.join(f'{c} {h}' for c, h, _ in scarti)}: il modello «{nome}»{su} dà "
+                               f"{', '.join(f'{c} {a}' for c, _, a in scarti)} (una scelta diversa va dichiarata)"))
+    if base is None and regola.get("piu"):
+        nv.append(dict(voce, testo=f"«{nome}»: {perche}, gli aumenti del modello "
+                                   f"({', '.join(f'{c.capitalize()} {n:+d}' for c, n in regola['piu'].items())}) non si riscontrano"))
+    return viol, nv
+
+
 def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
     """Dadi vita razziali e armatura naturale della creatura base dichiarata (ADR-0126, lotto 5)."""
     import conformita_statblocchi as C
@@ -1165,6 +1454,12 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
     viol, nv = [], []
     with contextlib.redirect_stderr(io.StringIO()):
         blocchi = list(C._recinti_del_master(testo))
+    mv, mn, col_modello = _naturale_col_modello(p, testo, sis, blocchi)
+    viol += mv
+    nv += mn
+    cv, cn = _caratteristiche_col_modello(p, testo, sis, blocchi)
+    viol += cv
+    nv += cn
     for b in blocchi:
         sb = b["sb"]
         trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis)
@@ -1177,8 +1472,17 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
         # dadi vita razziali: «4d8» dell'ogre deve stare nei dadi scritti
         dadi = " ".join(x for x in (sb.pf_dado or "", sb.tipo or "") if x)
         scritti = re.findall(r"(\d+)d(\d+)", dadi)
-        if scritti and isinstance(voce["dv"], int):
-            if (str(voce["dv"]), str(voce["dado"])) not in scritti:
+        if scritti and voce.get("drago") and not any(n == str(voce["dv"]) for n, _ in scritti):
+            # un drago vero cresce di dadi vita dentro la sua età (riga «Advancement»): non è un errore
+            nv.append(dict(base, regola="numero.dv.razziali",
+                           testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)} contro i {voce['dv']}d12 di "
+                                 f"{nome}: avanzato per dadi vita o di un'altra categoria d'età"))
+        elif scritti and isinstance(voce["dv"], int):
+            fonte = _FONTE_SCHEDA.search(testo) if len(blocchi) == 1 else None
+            av = _AVANZAMENTO_DICHIARATO.search(fonte.group(1)) if fonte else None
+            if av and int(av.group(1)) > voce["dv"] and (av.group(1), str(voce["dado"])) in scritti:
+                pass  # la fonte dichiara l'avanzamento («avanzamento a 8 DV») e i dadi scritti sono quelli
+            elif (str(voce["dv"]), str(voce["dado"])) not in scritti:
                 viol.append(dict(base, regola="numero.dv.razziali", atteso=f"{voce['dv']}d{voce['dado']}",
                                  ha="+".join(f"{n}d{f}" for n, f in scritti),
                                  testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)}: la creatura base "
@@ -1187,10 +1491,20 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
             nv.append(dict(base, regola="numero.dv.razziali",
                            testo=f"la scheda non scrive i dadi vita: i {voce['dv']}d{voce['dado']} di {nome} non si riscontrano"))
         # armatura naturale: la base, se la taglia è la stessa
-        nat = re.search(r"([+-]?\d+)\s*(?:naturale|natural|nat\b)", (sb.ca_dettaglio or "").replace("−", "-"), re.I)
-        if nat and stessa:
+        if col_modello:
+            continue               # l'armatura naturale l'ha giudicata il modello
+        nat = _NATURALE_SCRITTA.search((sb.ca_dettaglio or "").replace("−", "-"))
+        from dmcore import gs as GS
+        from dmcore import sistemi as S
+        dichiarato = voce.get("drago") and GS.modello(sb.tipo or "", S.dati(sis, "creature.costruzione").get("gs") or {})
+        if nat and dichiarato:
+            # un modello dichiarato nel tipo («Avanzato») cambia l'armatura naturale del drago
+            nv.append(dict(base, regola="numero.CA.naturale",
+                           testo=f"«{dichiarato}» nel tipo: l'armatura naturale di {nome} ({voce['naturale']:+d}) "
+                                 f"cambia col modello e non si riscontra"))
+        elif nat and stessa:
             ha = int(nat.group(1))
-            if ha != voce["naturale"]:
+            if ha != voce["naturale"] and not _variante_del_dm(_VARIANTE_NATURALE, testo, f"{ha:+d}"):
                 viol.append(dict(base, regola="numero.CA.naturale", atteso=voce["naturale"], ha=ha,
                                  testo=f"armatura naturale {ha:+d}: la creatura base {nome} ha {voce['naturale']:+d} "
                                        f"(un bonus in più va dichiarato con la sua sorgente)"))
@@ -1198,6 +1512,135 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
             nv.append(dict(base, regola="numero.CA.naturale",
                            testo=f"taglia diversa da quella di {nome} ({voce['taglia']}): l'armatura naturale non si riscontra"))
     return viol, nv
+
+
+#: dove stanno i salvataggi PCGen che le schede citano (ADR-0126, lotto delle razze)
+_PREGEN = Path(__file__).resolve().parents[1] / "Bestiario" / "pregen-pcgen"
+_STAT_PCG = (("STR", "For"), ("DEX", "Des"), ("CON", "Cos"), ("INT", "Int"), ("WIS", "Sag"), ("CHA", "Car"))
+#: i modelli che cambiano le caratteristiche in un .pcg; il resto di TEMPLATESAPPLIED
+#: (sottorazza «Hill Dwarf», capacità come «RighteousMightDR» o «Bite») non le tocca
+_MODELLO_PCG = re.compile(r"half-?(?:fiend|celestial|dragon)|draconic|fiendish|celestial|vampire|lich|"
+                          r"skeleton|zombie|lycanthrop|ghost|juvenile|adult|young|wyrm|hatchling|SIZE_|"
+                          r"LEVEL_ADJUSTMENT", re.I)
+#: gli oggetti dell'SRD che danno un bonus di potenziamento a una caratteristica: la scheda
+#: può scriverla con l'oggetto o senza, ed è legale in tutti e due i casi
+_OGGETTI_CARATTERISTICA = ((re.compile(r"Gauntlets of Ogre Power", re.I), "For", 2),
+                           (re.compile(r"Belt of Giant Strength \+(\d)", re.I), "For", None),
+                           (re.compile(r"Gloves of Dexterity \+(\d)", re.I), "Des", None),
+                           (re.compile(r"Amulet of Health \+(\d)", re.I), "Cos", None),
+                           (re.compile(r"Headband of Intellect \+(\d)", re.I), "Int", None),
+                           (re.compile(r"Periapt of Wisdom \+(\d)", re.I), "Sag", None),
+                           (re.compile(r"Cloak of Charisma \+(\d)", re.I), "Car", None))
+#: un export (HTML, PDF, testo) scrive i punteggi finali: quando la scheda lo cita, la fonte è lui
+_EXPORT = re.compile(r"\.(?:html?|pdf|txt)\b", re.I)
+#: le razze senza modificatori alle caratteristiche (SRD, «Races»)
+_SENZA_MODIFICATORI = {"human", "half-elf"}
+
+
+@lru_cache(maxsize=1)
+def _salvataggi_pcg() -> "dict[str, Path]":
+    return {q.name: q for q in _PREGEN.rglob("*.pcg")} if _PREGEN.is_dir() else {}
+
+
+def _modificatori_della_razza(razza: str, sistema: str) -> "dict[str, int] | None":
+    """I modificatori razziali alle caratteristiche di una razza come PCGen la scrive
+    («Orc», «Minotaur»): dalla tabella `[[razze]]` del plugin, altrimenti dalla creatura
+    base dell'SRD (punteggio − 10, o − 11 se dispari: la base dei mostri è 10/11). None
+    se la razza non si conosce."""
+    from dmcore import creature_base as CB
+    from dmcore import sistemi as S
+    nome = razza.strip().lower()
+    if nome in _SENZA_MODIFICATORI:
+        return {}
+    for r in S.dati(sistema, "creature.costruzione").get("razze") or []:
+        if r["nome"] == nome:
+            return dict(r["modificatori"])
+    voce = CB.tabella(sistema).get(nome)
+    if voce is None or len(voce.get("car") or {}) != 6:
+        return None
+    return {it: v - (10 if v % 2 == 0 else 11) for (_, it), v in
+            zip(_STAT_PCG, (voce["car"][k] for k in ("for", "des", "cos", "int", "sag", "car")))
+            if v - (10 if v % 2 == 0 else 11)}
+
+
+def caratteristiche_dalla_fonte(p: Path) -> "tuple[list[dict], list[dict]]":
+    """Le caratteristiche di una scheda che cita un salvataggio PCGen (ADR-0126, lotto
+    delle razze; scelta del DM sulla card del 2026-11-20). Il .pcg scrive il punteggio
+    prima della razza (`STAT:STR|SCORE:14`): la scheda deve dare quello più i
+    modificatori razziali SRD, con o senza il bonus degli oggetti che il .pcg porta
+    (guanti della potenza dell'orco…). La riga `attributi` è quella fuori dall'ira e da
+    ogni effetto temporaneo: l'acquisto a punti sta già nel .pcg. Non si giudicano: una
+    scheda trascritta da un export (ha già i punteggi finali), un modello applicato nel
+    .pcg, una razza che non si conosce, una scheda con più dadi vita del salvataggio
+    (avanzata) o un file con più blocchi. Se la scheda cita più .pcg, basta che uno combaci."""
+    import conformita_statblocchi as C
+    testo = p.read_text(encoding="utf-8")
+    citati = [q for n, q in _salvataggi_pcg().items() if n in testo]
+    if not citati:
+        return [], []
+    fonte = _FONTE_SCHEDA.search(testo)
+    if fonte and _EXPORT.search(fonte.group(1)):
+        return [], []          # la scheda è trascritta da un export, che ha già la razza dentro
+    with contextlib.redirect_stderr(io.StringIO()):
+        blocchi = list(C._recinti_del_master(testo))
+    base = {"file": VT_rel(p), "verifica": "caratteristiche", "regola": "numero.caratteristiche.fonte",
+            "fonte": "srd"}
+    if not blocchi:
+        return [], []          # un elenco che nomina il .pcg, senza una scheda
+    if len(blocchi) != 1:
+        return [], [dict(base, testo=f"{len(blocchi)} blocchi nel file: non si sa a quale va il .pcg")]
+    sb, riga = blocchi[0]["sb"], blocchi[0]["riga"]
+    base["riga"] = riga
+    scritte = {c: int(v) for c, v in re.findall(r"\b(For|Des|Cos|Int|Sag|Car)\s+(\d+)", sb.attributi or "")}
+    if len(scritte) != 6:
+        return [], [dict(base, testo="la scheda non scrive le sei caratteristiche")]
+    sistema = VT.sistema_di(p, testo)
+    dadi = sum(int(n) for n, _ in re.findall(r"(\d+)d(\d+)", sb.pf_dado or "")) or sum(
+        int(n) for n in re.findall(r"\b[A-Za-zÀ-ÿ]+\s+(\d{1,2})\b", sb.tipo or ""))
+    scarti, nv = [], []
+    for q in citati:
+        pcg = q.read_text(encoding="utf-8", errors="replace")
+        stat = dict(re.findall(r"^STAT:(\w+)\|SCORE:(\d+)", pcg, re.M))
+        razza = (re.search(r"^RACE:([^|\n]*)", pcg, re.M) or [None, ""])[1]
+        modelli = [x.strip() for x in re.findall(r"TEMPLATESAPPLIED:\[NAME:([^]|~]*)", pcg)
+                   if _MODELLO_PCG.search(x)]
+        mod = _modificatori_della_razza(razza, sistema)
+        if modelli or mod is None or len(stat) < 6:
+            nv.append(dict(base, testo=f"{q.name}: " + (f"modello {', '.join(modelli)} nel .pcg" if modelli else
+                                                        f"razza «{razza}» senza modificatori noti" if mod is None else
+                                                        "caratteristiche non leggibili")))
+            continue
+        livelli = sum(int(n) for n in re.findall(r"^CLASS:[^\n]*?\|LEVEL:(\d+)", pcg, re.M))
+        if dadi and livelli and dadi != livelli:
+            nv.append(dict(base, testo=f"{q.name}: {livelli} livelli nel .pcg, {dadi} dadi vita nella scheda "
+                                       f"(avanzata oltre il salvataggio): gli aumenti di livello non si riscontrano"))
+            continue
+        attese = {it: int(stat[en]) + mod.get(it, 0) for en, it in _STAT_PCG}
+        oggetti = {}
+        # un oggetto che l'insieme d'equipaggiamento del .pcg tiene solo nello zaino («Carried»,
+        # «Not Carried») non dà il suo bonus: conta chi è indossato, o chi non sta in nessun insieme
+        posti = {}
+        for posto, valore in re.findall(r"^EQUIPSET:([^|\n]+)\|ID:[\d.]+\|VALUE:([^|\n]+)", pcg, re.M):
+            posti.setdefault(valore.strip(), set()).add(posto.strip())
+        for nome_o in re.findall(r"^EQUIPNAME:([^|\n]+)", pcg, re.M):
+            if posti.get(nome_o.strip()) and posti[nome_o.strip()] <= {"Carried", "Not Carried"}:
+                continue
+            for rx, car, fisso in _OGGETTI_CARATTERISTICA:
+                if (m := rx.search(nome_o)):
+                    oggetti[car] = max(oggetti.get(car, 0), fisso or int(m.group(1)))
+        # legale con l'oggetto e senza; l'ira e gli altri effetti temporanei non stanno nella riga
+        diverse = [(it, scritte[it], attese[it]) for _, it in _STAT_PCG
+                   if scritte[it] not in (attese[it], attese[it] + oggetti.get(it, 0))]
+        if not diverse:
+            return [], []
+        scarti.append((q.name, razza, [(it, h, a, a + oggetti.get(it, 0)) for it, h, a in diverse]))
+    if not scarti:
+        return [], nv
+    nome, razza, diverse = scarti[0]
+    return [dict(base, atteso={it: a for it, _, a, _ in diverse}, ha={it: h for it, h, _, _ in diverse},
+                 testo=f"caratteristiche {', '.join(f'{it} {h}' for it, h, _, _ in diverse)}: {nome} ({razza}) "
+                       f"più i modificatori razziali dà "
+                       + ", ".join(f"{it} {a}" + (f" ({o} con l'oggetto)" if o != a else "") for it, _, a, o in diverse))], nv
 
 
 def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
@@ -1256,16 +1699,18 @@ def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
         tipo_en = (s.tipo or "").lower()
         for it_, en_ in _TIPI_IT.items():
             tipo_en = tipo_en.replace(it_, en_)
-        for come, chiave in CB._nomi(sistema):
-            v = CB.tabella(sistema)[chiave]
+        altri = tuple((tabella.get("nomi_base") or {}).items())
+        for come, chiave in altri + CB._nomi(sistema):
+            v = CB.tabella(sistema).get(chiave) or {}
             if re.search(rf"\b{re.escape(come)}s?\b", dove, re.I) and v.get("tipo") and v["tipo"] in tipo_en \
                     and "dv" in v and v.get("gs") is not None:
                 voce = v
                 break
-    esito = GS.atteso(livelli, dv_razziali, voce, dove, tabella)
+    esito = GS.atteso(livelli, dv_razziali, voce, dove, tabella, dichiarata=trovata is not None,
+                      stessa_taglia=trovata[2] if trovata else None)
     if "perche" in esito:
         return [], [dict(base, regola="numero.gs", testo=esito["perche"])]
-    if esito["min"] <= ha <= esito["max"]:
+    if esito["min"] <= ha <= esito["max"] or _variante_del_dm(_VARIANTE_GS, s.testo, GS.scritto(ha)):
         return [], []
     atteso = GS.scritto(esito["min"]) if esito["min"] == esito["max"] else (
         f"da {GS.scritto(esito['min'])} a {GS.scritto(esito['max'])}")
@@ -1466,9 +1911,33 @@ def velocita(p: Path) -> "tuple[list[dict], list[dict]]":
     barbaro (non in armatura pesante) o del monaco (senza armatura né scudo),
     ridotta dall'armatura media o pesante se la razza rallenta. Il mithral conta
     una categoria più leggera. Chi nomina stivali della velocità o un incantesimo che la cambia, o
-    scrive una nota nella riga stessa, non è una violazione: è un non verificabile."""
+    scrive una nota nella riga stessa, non è una violazione: è un non verificabile.
+    Un file con più schede si giudica scheda per scheda (`_scheda_per_scheda`)."""
+    return _scheda_per_scheda(p, _velocita_di_una_scheda)
+
+
+def _creatura_per_la_velocita(testo: str, sistema: str) -> "tuple[str, int] | dict | None":
+    """(nome, velocità a terra in piedi) della creatura base che la scheda dichiara nella fonte
+    (ADR-0126, lotto 7, settima parte); un dubbio (dict) se la base c'è ma la taglia è un'altra;
+    None se la scheda non dichiara una base, ha più blocchi o la base non cammina."""
+    import conformita_statblocchi as C
+    with contextlib.redirect_stderr(io.StringIO()):
+        blocchi = list(C._recinti_del_master(testo))
+    if len(blocchi) != 1:
+        return None
+    trovata = _base_del_blocco(testo, blocchi[0]["sb"], True, sistema)
+    if trovata is None or "vel" not in trovata[1]:
+        return None
+    if not trovata[2]:
+        return {"regola": "numero.velocita",
+                "testo": f"taglia diversa da quella di {trovata[0]} ({trovata[1]['taglia']}): la velocità non si riscontra"}
+    return trovata[0], trovata[1]["vel"]
+
+
+def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "tuple[list[dict], list[dict]]":
+    """Il giudizio di `velocita` su una scheda sola (vedi `_scheda_per_scheda`)."""
     from dmcore import sistemi as S
-    s = L.leggi(p)
+    s = L.leggi_testo(testo, p)
     if s is None:
         return [], []
     sistema = VT.sistema_di(p, s.testo)
@@ -1481,23 +1950,34 @@ def velocita(p: Path) -> "tuple[list[dict], list[dict]]":
     if not mv or len(righe) != 1:
         return [], []
     m = righe[0]
-    n_riga = s.testo[:m.start()].count("\n") + 1
+    n_riga = s.testo[:m.start()].count("\n") + 1 + riga0
     base = {"file": VT_rel(p), "riga": n_riga, "verifica": "velocita", "fonte": sistema}
     numero = float(m.group(1).replace(",", "."))
     ha = round(numero * mv["piedi_per_metro_e_mezzo"] / 1.5) if m.group(2).lower() == "m" else round(numero)
-    f = VT.leggi(p) or {}
+    f = VT.leggi_testo(testo, p) or {}
     livelli: dict[str, int] = {}
     it = _classi_it()
     for nome, n in dict(f.get("livelli") or L.livelli_di_classe(s)).items():
         en = it.get(nome.lower(), nome.lower())
         livelli[en] = livelli.get(en, 0) + n
     ignote = f.get("classi_ignote") or []
+    velocita_razze = dict(mv["razze"])
     if not livelli or sum(g.n for g in s.gruppi) != sum(livelli.values()) + sum(
             int(v.rpartition(" ")[2]) for v in ignote):
-        return [], []                                   # dadi vita razziali: la velocità è della creatura
-    razza = _razza_srd(" ".join((s.tipo or "", s.testo.split("\n", 1)[0], p.stem.replace("-", " "))), gradi)
-    if razza is None or razza not in mv["razze"]:
-        return [], []
+        # dadi vita razziali: la velocità è quella della creatura base che la fonte dichiara
+        razza = _creatura_per_la_velocita(testo, sistema)
+        if razza is None:
+            return [], []
+        if isinstance(razza, dict):
+            return [], [{**base, **razza}]
+        velocita_razze[razza[0]] = razza[1]
+        razza = razza[0]
+    else:
+        dove = " ".join((s.tipo or "", s.testo.split("\n", 1)[0], dal_nome))
+        razza = _razza_srd(dove, gradi) or _razza_senza_dv(
+            S.dati(sistema, "creature.costruzione").get("mdl") or {"razze": {}, "nomi": {}}, dove, s.tipo or "")
+        if razza is None or razza not in mv["razze"]:
+            return [], []
     if ignote:
         return [], [{**base, "regola": "numero.velocita",
                      "testo": "velocità non ricostruibile: " + ", ".join(ignote) + " fuori dalle regole del plugin"}]
@@ -1518,7 +1998,7 @@ def velocita(p: Path) -> "tuple[list[dict], list[dict]]":
         if _MATERIALI[0][1].search(voce):               # mithral: una categoria più leggera
             c = ordine[max(0, ordine.index(c) - 1)]
         categoria, nome_armatura = c, nome
-    atteso, perche = mv["razze"][razza], [f"{razza} {mv['razze'][razza]}"]
+    atteso, perche = velocita_razze[razza], [f"{razza} {velocita_razze[razza]}"]
     barbaro = mv["classi"].get("barbarian") or {}
     if livelli.get("barbarian") and barbaro and categoria not in barbaro.get("non_in", []):
         atteso += barbaro["piu"]
@@ -1535,12 +2015,18 @@ def velocita(p: Path) -> "tuple[list[dict], list[dict]]":
     if ha == atteso:
         return [], []
     testo = f"velocità {m.group(1)} {m.group(2)} ({ha} piedi), la regola dà {atteso} piedi ({', '.join(perche)})"
+    if not oggetti and ha == mv["ridotta"].get(str(atteso)) and not _CA_CON_LE_VOCI.search(s.testo):
+        # la velocità è quella di chi porta un'armatura media o pesante, e la scheda non scompone la CA
+        return [], [{**base, "regola": "numero.velocita",
+                     "testo": testo + "; è la velocità ridotta da un'armatura, e la scheda non scompone la CA"}]
     if _ALTRA_VELOCITA.search(s.testo) or _NOTA_VELOCITA.search(m.group(3)):
         return [], [{**base, "regola": "numero.velocita",
                      "testo": testo + "; la scheda nomina un oggetto, un incantesimo o una nota che la cambia"}]
     return [{**base, "regola": "numero.velocita", "atteso": atteso, "ha": ha, "testo": testo}], []
 
 
+#: una riga della CA che ne scrive le voci («+5 corazza di piastre», «+1 Des»)
+_CA_CON_LE_VOCI = re.compile(r"^(?:ca-dettaglio:|.*\b(?:CA|AC)\b).*[+]\d+\s+[A-Za-zà]", re.M)
 _SCRITTA_RI = re.compile(r"(?<![\w/])(?:RI|SR|resistenza agli incantesimi|spell resistance)\b[\s:*]*(\d+)([^|·\n]{0,60})",
                          re.I)
 _SCRITTA_RD = re.compile(r"(?<![\w/])(?:RD|DR|riduzione del danno|damage reduction)\b[\s:*]*(\d+)\s*/\s*(?:—|–|-)(?![\w])",
@@ -1680,11 +2166,17 @@ def linguaggi(p: Path) -> "tuple[list[dict], list[dict]]":
     """I linguaggi che razza e classe danno da soli stanno nella riga dei linguaggi (ADR-0126, lotto 7).
 
     Solo per chi scrive una riga «Linguaggi» (una sola, fuori dalle righe di
-    storia): una delle sette razze dell'SRD ha i suoi linguaggi automatici, il
-    druido ha il Druidico. Quanti linguaggi in più si possono avere non si
-    giudica: dipende da regione e gradi che la scheda non scrive."""
+    storia): una delle sette razze dell'SRD, o una razza senza dadi vita razziali
+    (hobgoblin, orco, drow…), ha i suoi linguaggi automatici, il druido ha il Druidico. Quanti linguaggi in più si possono avere non si
+    giudica: dipende da regione e gradi che la scheda non scrive.
+    Un file con più schede si giudica scheda per scheda (`_scheda_per_scheda`)."""
+    return _scheda_per_scheda(p, _linguaggi_di_una_scheda)
+
+
+def _linguaggi_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "tuple[list[dict], list[dict]]":
+    """Il giudizio di `linguaggi` su una scheda sola (vedi `_scheda_per_scheda`)."""
     from dmcore import sistemi as S
-    s = L.leggi(p)
+    s = L.leggi_testo(testo, p)
     if s is None:
         return [], []
     sistema = VT.sistema_di(p, s.testo)
@@ -1695,17 +2187,19 @@ def linguaggi(p: Path) -> "tuple[list[dict], list[dict]]":
         return [], []
     if not d:
         return [], []
-    trovate = [(n + 1, m.group(1)) for n, r in enumerate(s.testo.split("\n")) if not _RIGA_DI_STORIA.match(r)
+    trovate = [(n + 1 + riga0, m.group(1)) for n, r in enumerate(s.testo.split("\n")) if not _RIGA_DI_STORIA.match(r)
                for m in _RIGA_LINGUAGGI.finditer(r)]
     if len(trovate) != 1:
         return [], []
     n_riga, scritti = trovate[0]
     attesi, perche = [], []
-    razza = _razza_srd(" ".join((s.tipo or "", s.testo.split("\n", 1)[0], p.stem.replace("-", " "))), gradi)
+    dove = " ".join((s.tipo or "", s.testo.split("\n", 1)[0], dal_nome))
+    razza = _razza_srd(dove, gradi) or _razza_senza_dv(
+        S.dati(sistema, "creature.costruzione").get("mdl") or {"razze": {}, "nomi": {}}, dove, s.tipo or "")
     if razza in d["razze"]:
         attesi += d["razze"][razza]
         perche.append(razza)
-    f = VT.leggi(p) or {}
+    f = VT.leggi_testo(testo, p) or {}
     it = _classi_it()
     for nome in dict(f.get("livelli") or L.livelli_di_classe(s)):
         en = it.get(nome.lower(), nome.lower())
@@ -1721,7 +2215,11 @@ def linguaggi(p: Path) -> "tuple[list[dict], list[dict]]":
                       f"(SRD, linguaggi automatici)"}], []
 
 
-_TESTA_EQUIP = re.compile(r"^\W*(?:equipaggiamento|equipment|possessions|gear|oggetti magici|magic items)\b", re.I)
+_TESTA_EQUIP = re.compile(r"^\W*(?:equipaggiamento|altro equipaggiamento|equipment|possessions|(?:combat |other )?gear|"
+                          r"oggetti magici|magic items)\b", re.I)
+#: «· **Equipaggiamento** …» dentro la riga delle Statistiche (la forma di ADR-0091): fino alla voce dopo
+_EQUIP_NELLA_RIGA = re.compile(r"·\s*\*\*((?:altro\s+)?equipaggiamento(?:\s+da\s+combattimento)?)\*\*:?\s*(.+?)"
+                               r"(?=\s·\s+\*\*|$)", re.I)
 _FINE_EQUIP = re.compile(r"^\s*(?:#{1,6}\s|---+\s*$|\*\*[^*|]{2,60}\*\*\s*:?\s*$|```)")
 
 
@@ -1740,7 +2238,25 @@ def _righe_dell_equipaggiamento(testo: str) -> "list[tuple[int, str]]":
                 dentro = False
             elif r.strip() and not _RIGA_DI_STORIA.match(r):
                 out.append((n, r))
+        elif "·" in r and not _RIGA_DI_STORIA.match(r):
+            out += [(n, m.group(2)) for m in _EQUIP_NELLA_RIGA.finditer(r)]
     return out
+
+
+def _senza_la_copia(testo: str, oggetti: "list[tuple[int, tuple[str, int]]]") -> "list[tuple[int, tuple[str, int]]]":
+    """Una scheda scrive l'equipaggiamento due volte, nel recinto `statblocco` e nella prosa sotto:
+    è lo stesso equipaggiamento, e si conta una volta sola, dalla parte che ne riconosce di più."""
+    nel_recinto, dentro = set(), False
+    for n, r in enumerate(testo.split("\n"), 1):
+        if r.lstrip().startswith("```"):
+            dentro = not dentro
+        elif dentro:
+            nel_recinto.add(n)
+    blocco = [o for o in oggetti if o[0] in nel_recinto]
+    prosa = [o for o in oggetti if o[0] not in nel_recinto]
+    if not blocco or not prosa:
+        return oggetti
+    return blocco if sum(o[1][1] for o in blocco) >= sum(o[1][1] for o in prosa) else prosa
 
 
 _PREFISSI_OGGETTO = (("ring of ", "anell[oi]"), ("rod of ", "vergh?[ae]"), ("staff of ", "baston[ei]"))
@@ -1780,6 +2296,29 @@ def _oggetti_del_lessico(sistema: str) -> "tuple[tuple[re.Pattern, str], ...]":
                 out += [(re.compile(rf"(?<!\w)(?:{parola}|{prefisso.split()[0]}s?)\s+{_PREP}{_schema_del_nome(n)}(?!\w)",
                                     re.I), prefisso + en) for n in nomi]
     return tuple(sorted(out, key=lambda x: -len(x[0].pattern)))
+
+
+_MATERIALE = r"mithr[ai]l|adamantin[eoa]|adamantio"
+_PERFETTA = r"perfett[oaie]|masterwork|mwk"
+_MATERIALE_DOPO = re.compile(rf"\s*(?:(?:di|in|d['’])\s*)?(?<!\w)({_MATERIALE})(?!\w)", re.I)
+_MATERIALE_PRIMA = re.compile(rf"(?<!\w)({_MATERIALE})\s+$", re.I)
+
+
+@lru_cache(maxsize=None)
+def _bastoni_del_lessico(sistema: str) -> "dict[str, str]":
+    """Nome italiano o inglese dell'effetto («fuoco», «fire») → chiave del prezzo («staff of fire»).
+    La parola «bastone» davanti la chiede chi cerca: qui un nome corto non è un rischio."""
+    import lessico_regole as LR
+    from dmcore import sistemi as S
+    prezzi = S.dati(sistema, "creature.costruzione")["oggetti"]["prezzi"]
+    out = {k[len("staff of "):]: k for k in prezzi if k.startswith("staff of ")}
+    for v in LR.tabella_35():
+        chiave = "staff of " + v["srd35"].lower().strip()
+        if v["tipo"] == "oggetto magico" and chiave in prezzi:
+            for n in [v["it"]] + (v.get("varianti") or "").split("|"):
+                if n.strip():
+                    out.setdefault(n.strip().lower(), chiave)
+    return out
 
 
 @lru_cache(maxsize=None)
@@ -1830,18 +2369,74 @@ def _oggetti_col_prezzo(riga: str, d: dict, sistema: str) -> "list[tuple[str, in
     armature, scudi = CA.tabelle(sistema)
     armi = [n for a in S.dati(sistema, "creature.armi").get("armi", []) for n in a["nomi"]]
     capacita = _capacita_del_lessico(sistema)
+    categorie = {(v["ca"], v["des_max"]): v["categoria"]
+                 for v in S.dati(sistema, "creature.costruzione").get("movimento", {}).get("armature", {}).values()}
+
+    comuni, perfetta = d.get("comuni") or {}, d.get("perfetta") or {}
+    inglesi = {(v["ca"], v["des_max"]): k
+               for k, v in S.dati(sistema, "creature.costruzione").get("movimento", {}).get("armature", {}).items()}
+    prezzo_arma = {n: comuni.get("armi", {}).get(re.sub(r"\s*\(\d+\)$", "", a["nome"].lower()), 0)
+                   for a in S.dati(sistema, "creature.armi").get("armi", []) for n in a["nomi"]}
+
+    def base(nome: str, che: str, acciaio: bool = False) -> int:
+        """Il prezzo dell'oggetto comune: l'arma di taglia Media, l'armatura, lo scudo meno caro col suo bonus."""
+        if che == "arma":
+            return 0 if nome in scudi or nome in armature else prezzo_arma.get(nome, 0)
+        if nome in scudi:
+            return comuni.get("scudi_acciaio" if acciaio else "scudi", {}).get(str(scudi[nome][0]), 0)
+        return comuni.get("armature", {}).get(inglesi.get(armature.get(nome), ""), 0)
+
+    def per_la_forza(nome: str, dopo: str) -> "tuple[int, str]":
+        """Quanto costa in più l'arco composito fatto per una Forza scritta accanto: «(For +1)», «(+2 Str)»."""
+        if "composit" not in nome.lower():
+            return 0, ""
+        m = _FORZA_DELL_ARCO.match(dopo)
+        punti = int(m.group(1) or m.group(2)) if m else 0
+        che_arco = "longbow" if re.search(r"lung|long", nome, re.I) else "shortbow"
+        return punti * (comuni.get("arco_forza") or {}).get(che_arco, 0), f" (For +{punti})" if punti else ""
+
+    def in_piu(materiale: "str | None", nome: str, che: str) -> "tuple[int, str]":
+        """Quanto costa in più l'oggetto di adamantio o di mithral, se la tabella ha la sua categoria."""
+        if not materiale:
+            return 0, ""
+        chiave = "mithral" if materiale.lower().startswith("mith") else "adamantine"
+        if che == "arma" and (nome in scudi or nome in armature):
+            return 0, ""                                # uno scudo fra le armi: la tabella non lo prezza
+        categoria = "arma" if che == "arma" else "scudo" if nome in scudi else categorie.get(armature.get(nome))
+        mo = (d.get("materiali") or {}).get(chiave, {}).get(categoria, 0)
+        return mo, f" di {chiave.replace('adamantine', 'adamantio')}" if mo else ""
     for nomi, tabella, che in ((list(armature) + list(scudi), d["potenziamento"]["armatura"], "armatura"),
                                (armi, d["potenziamento"]["arma"], "arma")):
         for nome in sorted(set(nomi), key=len, reverse=True):
-            for m in re.finditer(rf"(?<!\w){re.escape(nome)}(?!\w)((?:\s+[^\W\d]+){{0,3}})\s*\+(\d+)(?!\d)([^,;|()]*)",
-                                 riga, re.I):
-                n = int(m.group(2))
-                if not (1 <= n <= len(tabella) and libero(*m.span())):
-                    continue
+            if che == "arma" and any(re.fullmatch(s, nome, re.I) for s in _AMMO.values()):
+                continue                                # proiettili: il potenziamento vale per 50, più sotto
+            # «spada lunga infuocata +1 …» oppure, all'inglese, «+1 flaming longsword»; un'arma anche
+            # al plurale («due spade corte +1», «+1 daggers (2)»)
+            s = "|".join(re.escape(x) for x in dict.fromkeys((nome, _plurale(nome), nome + "s"))) if che == "arma" \
+                else re.escape(nome)
+            for m in re.finditer(rf"(?<!\w)(?:{s})(?!\w)((?:\s+[^\W\d]+(?:['’][^\W\d]+)?){{0,3}})\s*\+(\d+)(?!\d)([^,;|()]*)"
+                                 rf"|(?<![\w+])\+(\d+)\s+((?:[^\W\d]+\s+){{0,3}}?)(?:{s})(?!\w)", riga, re.I):
+                n = int(m.group(2) or m.group(4))
+                if not (1 <= n <= len(tabella) and libero(*m.span())) or _DENTRO_POZIONE.search(riga[:m.start()]):
+                    continue                            # «pozione di scudo della fede +2» non è uno scudo
+                # quanti pezzi: il numero davanti («due spade corte +1») o fra parentesi dopo («… (2)»)
+                prima_ = re.search(rf"(?<!\w)(\d+|un[ao]?|due|tre|quattro|cinque|sei)\s+$", riga[:m.start()], re.I)
+                dopo_ = re.match(r"\s*\((\d+)\)", riga[m.end():])
+                pezzi = int(dopo_.group(1)) if dopo_ else quanti(prima_.group(1)) if prima_ else 1
+                acciaio = nome in scudi and bool(_ACCIAIO.search(m.group(0)) or _ACCIAIO.match(riga[m.end():]))
                 # una capacità conta solo se sta attaccata al nome o al bonus («spadone sacrilego +2»,
                 # «spada lunga +1 infuocata e affilata»): più in là può essere un nome proprio
                 bonus, mo, dette = 0, 0, []
-                for tratto in (m.group(1), m.group(3)):
+                # il materiale conta come le capacità: attaccato al nome o al bonus, prima o dopo
+                tratti = [m.group(1), m.group(3)] if m.group(2) else [m.group(5), ""]
+                materiale = None
+                for i, tratto in enumerate(tratti):
+                    mm = _MATERIALE_DOPO.match(tratto) if i else _MATERIALE_DOPO.search(tratto)
+                    if mm and not materiale:
+                        materiale, tratti[i] = mm.group(1), tratto[:mm.start()] + tratto[mm.end():]
+                prima = _MATERIALE_PRIMA.search(riga[:m.start()])
+                materiale = materiale or (prima.group(1) if prima else None)
+                for tratto in tratti:
                     resto = tratto
                     while True:
                         resto = re.sub(r"^\s*(?:e\s+|and\s+)?", "", resto)
@@ -1854,21 +2449,48 @@ def _oggetti_col_prezzo(riga: str, d: dict, sistema: str) -> "list[tuple[str, in
                         dette.append(c[2])
                 if n + bonus > len(tabella):
                     bonus, mo, dette = 0, 0, []     # oltre la tabella: resta il solo potenziamento
+                piu, detto = in_piu(materiale, nome, che)
                 presi.append(m.span())
-                trovati.append((f"{nome} +{n}{''.join(' ' + x for x in dette)} ({che})", tabella[n + bonus - 1] + mo))
+                # un oggetto magico è di fattura perfetta: prezzo comune, fattura, potenziamento. Il mithral
+                # e l'adamantio hanno la fattura già nel loro prezzo
+                fattura = 0 if piu else perfetta.get(che, 0) if base(nome, che) else 0
+                arco, per_forza = per_la_forza(nome, riga[m.end():])
+                trovati.append((f"{f'{pezzi} × ' if pezzi > 1 else ''}{nome} +{n}{detto}"
+                                f"{''.join(' ' + x for x in dette)}{_D_ACCIAIO if acciaio and 'steel' not in nome else ''}"
+                                f"{per_forza} ({che})",
+                                (tabella[n + bonus - 1] + mo + piu + base(nome, che, acciaio) + fattura + arco) * pezzi))
+    # lo stesso senza il «+N» dopo il nome: «mithral chainmail», «+1 mithral full plate», «ascia di adamantio»
+    for nomi, tabella, che in ((list(armature) + list(scudi), d["potenziamento"]["armatura"], "armatura"),
+                               (armi, d["potenziamento"]["arma"], "arma")):
+        for nome in sorted(set(nomi), key=len, reverse=True):
+            for m in re.finditer(rf"(?:\+(\d+)\s+)?(?<!\w)({_MATERIALE})\s+{re.escape(nome)}(?!\w)"
+                                 rf"|(?<!\w){re.escape(nome)}\s+(?:di|in|d['’])\s*({_MATERIALE})(?!\w)", riga, re.I):
+                piu, detto = in_piu(m.group(2) or m.group(3), nome, che)
+                n = int(m.group(1) or 0)
+                if not piu or n > len(tabella) or not libero(*m.span()):
+                    continue
+                presi.append(m.span())
+                trovati.append((f"{nome}{f' +{n}' if n else ''}{detto} ({che})",
+                                piu + base(nome, che) + (tabella[n - 1] if n else 0)))
     # pozioni e pergamene di un incantesimo, bacchette con le cariche scritte
     incantesimi = _incantesimi_it()
     for parole, prefisso, tabella in ((r"pozion[ei]|oli[oi]|potions?|oils?", "potion of ", d["prezzi"]),
                                       (r"pergamen[ae]|scrolls?", "", d.get("pergamene", {})),
                                       (r"bacchett[ae]|wands?", "wand of ", d["prezzi"])):
         for m in re.finditer(rf"(?<!\w){_QUANTI}(?:{parole})\s+{_PREP}[*_]*([^*_,;|()×]+?)[*_]*\s*"
-                             rf"(?:[×x]\s*(\d+)\s*)?(?:\((\d+)\s+cariche\)|\(|[,;|.]|$)", riga, re.I):
+                             rf"(?:[×x]\s*(\d+)\s*)?(?:\((\d+)\s+(?:cariche|charges)\)|\((\d+)\)|\(|[,;|.]|$)", riga, re.I):
             import lessico_regole as LR
             detto = m.group(2).strip()
+            forza = re.search(r"\s*(\+\d)$", detto)                # «pozione di scudo della fede +2»
+            detto = detto[:forza.start()] if forza else detto
             en = incantesimi.get(LR.norma(detto), detto).lower().replace("’", "'")
             # più voci per lo stesso incantesimo (livello dell'incantatore diverso): vale la meno cara
-            chiavi = sorted((k for k in tabella if k == prefisso + en or k.startswith(f"{prefisso}{en} (")),
-                            key=lambda k: tabella[k])
+            # e più voci per la stessa pozione con la forza nel nome («barkskin +2», «protection from
+            # arrows 10/magic»): anche lì la meno cara
+            chiavi = sorted((k for k in tabella if k == prefisso + en
+                             or re.match(rf"{re.escape(prefisso + en)} [(+\d]", k)), key=lambda k: tabella[k])
+            if forza:
+                chiavi = [k for k in chiavi if f" {forza.group(1)} " in k]
             if not chiavi or not libero(*m.span()):
                 continue
             if prefisso == "wand of ":
@@ -1876,9 +2498,16 @@ def _oggetti_col_prezzo(riga: str, d: dict, sistema: str) -> "list[tuple[str, in
                     continue
                 mo, n = tabella[chiavi[0]] * min(int(m.group(4)), 50) // 50, 1
             else:
-                mo, n = tabella[chiavi[0]], quanti(m.group(1)) * int(m.group(3) or 1)
+                mo, n = tabella[chiavi[0]], quanti(m.group(1)) * int(m.group(3) or m.group(5) or 1)
             presi.append(m.span())
             trovati.append((f"{n} × {chiavi[0]}" if n > 1 else chiavi[0], mo * n))
+    # bastoni: solo con le cariche scritte, in proporzione alle 50 di un bastone nuovo
+    for m in re.finditer(rf"(?<!\w)(?:baston[ei]|staffs?)\s+{_PREP}[*_]*([^*_,;|()]+?)[*_]*\s*"
+                         rf"\([^()]*?(\d+)\s+(?:cariche|charges)\)", riga, re.I):
+        chiave = _bastoni_del_lessico(sistema).get(re.sub(r"\s+", " ", m.group(1).strip().lower()))
+        if chiave and libero(*m.span()):
+            presi.append(m.span())
+            trovati.append((f"{chiave} ({m.group(2)} cariche)", d["prezzi"][chiave] * min(int(m.group(2)), 50) // 50))
     # gli altri oggetti che il lessico nomina
     for schema, chiave in _oggetti_del_lessico(sistema):
         for m in schema.finditer(riga):
@@ -1887,7 +2516,153 @@ def _oggetti_col_prezzo(riga: str, d: dict, sistema: str) -> "list[tuple[str, in
             if nome in d["prezzi"] and libero(*m.span()):
                 presi.append(m.span())
                 trovati.append((nome, d["prezzi"][nome]))
+    # armi, armature e scudi comuni, con la fattura perfetta se sta scritta accanto. Un nome corto
+    # («pelle», «rete») conta solo se è di fattura perfetta: da solo può essere un'altra cosa
+    for nomi, che in ((list(armature) + list(scudi), "armatura"), (armi, "arma")):
+        for nome in sorted(set(nomi), key=len, reverse=True):
+            mo = base(nome, che)
+            if mo < 1 or any(re.fullmatch(s, nome, re.I) for s in _AMMO.values()):
+                continue                                # i proiettili si contano più sotto, col loro numero
+            for m in re.finditer(rf"(?<!\w)(?:({_PERFETTA})\s+)?{re.escape(nome)}(?!\w)"
+                                 rf"(?:\s+(?:[^\W\d]+\s+){{0,2}}?(?:di\s+fattura\s+)?({_PERFETTA})(?!\w))?", riga, re.I):
+                fine = bool(m.group(1) or m.group(2))
+                if (len(nome) < 6 and not fine) or not libero(*m.span()) or _DENTRO_POZIONE.search(riga[:m.start()]):
+                    continue
+                acciaio = nome in scudi and bool(_ACCIAIO.search(m.group(0)) or _ACCIAIO.match(riga[m.end():]))
+                presi.append(m.span())
+                arco, per_forza = per_la_forza(nome, riga[m.end():])
+                trovati.append((f"{nome}{' perfetta' if fine else ''}{_D_ACCIAIO if acciaio and 'steel' not in nome else ''}"
+                                f"{per_forza} ({che})",
+                                base(nome, che, acciaio) + (perfetta.get(che, 0) if fine else 0) + arco))
+    # proiettili magici: il prezzo del potenziamento è per 50 (SRD, nota a «Table: Weapons»), più la
+    # fattura perfetta di ognuno e il prezzo comune; «+1 frost bolts (6)», «5 frecce infuocate +1»
+    ammo = comuni.get("ammo") or {}
+    for chiave, s in _AMMO.items():
+        per = ammo.get(chiave)
+        if not per:
+            continue
+        for m in re.finditer(rf"(?<!\w){_QUANTI}(?:\+(\d)\s+((?:[\w'’-]+\s+){{0,2}}?)(?:{s})|(?:{s})((?:\s+[^\W\d]+){{0,2}}?)\s*\+(\d))"
+                             rf"(?!\w)\s*(?:\((\d+)\))?", riga, re.I):
+            n, tratto = int(m.group(2) or m.group(5)), (m.group(3) or m.group(4) or "")
+            quante = int(m.group(6)) if m.group(6) else quanti(m.group(1)) if m.group(1) else 0
+            if not quante or not libero(*m.span()):
+                continue                                # senza il numero dei proiettili il prezzo non c'è
+            # «dwarf-bane»: la capacità è bane, il nemico scelto non cambia il prezzo
+            bonus, mo, dette, resto = 0, 0, [], re.sub(r"[\w'’]+-bane\b", "bane", tratto, flags=re.I)
+            while True:
+                resto = re.sub(r"^\s*(?:e\s+|and\s+)?", "", resto)
+                c = next(((x.match(resto), v, en) for x, v, en in capacita.get("arma", ()) if x.match(resto)), None)
+                if c is None:
+                    break
+                resto, bonus, mo = resto[c[0].end():], bonus + c[1].get("bonus", 0), mo + c[1].get("mo", 0)
+                dette.append(c[2])
+            if resto.strip() or n + bonus > len(d["potenziamento"]["arma"]):
+                continue                                # una parola che il conto non conosce: non si prezza
+            presi.append(m.span())
+            l_uno = (d["potenziamento"]["arma"][n + bonus - 1] + mo) / 50 + perfetta.get("proiettile", 0) \
+                + comuni["armi"].get(chiave, 0) / per
+            trovati.append((f"{quante} × {chiave} +{n}{''.join(' ' + x for x in dette)}", int(l_uno * quante)))
+
+    def voce_intera(schema: str):
+        """Lo schema quando è tutta la voce dell'elenco (fra virgole), col numero davanti o fra parentesi."""
+        return re.finditer(rf"(?:^|[,;:])\s*{_QUANTI}(?:({_PERFETTA})\s+)?{schema}(?:\s+({_PERFETTA}))?"
+                           rf"\s*(?:\((\d+)\)|[×x]\s*(\d+))?\s*(?=$|[,;.])", riga, re.I)
+
+    # proiettili comuni che sono tutta la voce: «arrows (20)», «10 quadrelli perfetti»
+    for chiave, s in _AMMO.items():
+        for m in voce_intera(rf"(?:{s})") if ammo.get(chiave) else ():
+            if not libero(*m.span()):
+                continue
+            n = int(m.group(4) or m.group(5) or 0) or quanti(m.group(1))
+            fine = bool(m.group(2) or m.group(3))
+            uno = comuni["armi"].get(chiave, 0) / ammo[chiave] + (perfetta.get("proiettile", 0) if fine else 0)
+            presi.append(m.span())
+            trovati.append((f"{n} × {chiave}{' perfetti' if fine else ''}", int(uno * n)))
+    # un'arma comune che è tutta la voce: anche col nome corto, al plurale, a più pezzi, e a 0 mo
+    for nome in sorted(set(armi), key=len, reverse=True):
+        if nome not in prezzo_arma or nome in scudi or nome in armature:
+            continue
+        for m in voce_intera(rf"{re.escape(nome)}(?:e?s)?"):
+            if not libero(*m.span()):
+                continue
+            n = int(m.group(4) or m.group(5) or 0) or quanti(m.group(1))
+            fine = bool(m.group(2) or m.group(3))
+            uno = prezzo_arma[nome] + (perfetta.get("arma", 0) if fine else 0)
+            presi.append(m.span())
+            trovati.append((f"{f'{n} × ' if n > 1 else ''}{nome}{' perfetta' if fine else ''} (arma)", int(uno * n)))
+    # le merci dell'SRD (attrezzatura, sostanze alchemiche, attrezzi, cavalcature): un nome di più
+    # parole vale dovunque nella riga, uno di una parola sola quando è tutta la voce
+    for schema, chiave, sciolto in _merci_del_lessico(sistema):
+        for m in (re.finditer(rf"(?<!\w){_QUANTI}(){schema}()\s*(?:\((\d+)\)|[×x]\s*(\d+))?", riga, re.I)
+                  if sciolto else voce_intera(schema)):
+            if not libero(*m.span()):
+                continue
+            n = int(m.group(4) or m.group(5) or 0) or quanti(m.group(1))
+            presi.append(m.span())
+            trovati.append((f"{f'{n} × ' if n > 1 else ''}{chiave}", comuni["merci"][chiave] * n))
     return trovati
+
+
+#: ciò che sta davanti a un nome dentro una pozione, una pergamena o una bacchetta («pozione di scudo della fede»)
+_DENTRO_POZIONE = re.compile(r"(?<!\w)(?:pozion[ei]|oli[oi]|potions?|oils?|pergamen[ae]|scrolls?|bacchett[ae]|wands?)\s+"
+                             r"(?:di|del|dello|della|dei|degli|delle|dell['’]|of)\s*[^,;|()]*$", re.I)
+#: la Forza per cui è fatto un arco composito, scritta fra parentesi subito dopo: «(For +1)», «(+2 Str)»
+_FORZA_DELL_ARCO = re.compile(r"\s*\(\s*(?:\+(\d)\s*(?:For|Str)\w*|(?:For|Str)\w*\s*\+(\d))\s*\)", re.I)
+#: lo scudo d'acciaio costa più di quello di legno (SRD, «Table: Armor and Shields»)
+_ACCIAIO = re.compile(r"\s*(?:d['’]\s*|di\s+|in\s+)?(?<!\w)(?:acciaio|metallo|steel|metal)(?!\w)", re.I)
+_D_ACCIAIO = " d'acciaio"
+_NON_PLURALE = frozenset({"da", "di", "a", "del", "della", "dello", "dei", "con", "in", "e", "ad"})
+
+
+def _plurale(nome: str) -> str:
+    """Il plurale italiano del nome di un'arma, fino alla prima preposizione («spada corta» →
+    «spade corte», «ascia da battaglia» → «asce da battaglia»). Un nome inglese resta com'è."""
+    fuori, fermo = [], False
+    for p in nome.split(" "):
+        fermo = fermo or p in _NON_PLURALE
+        if not fermo:
+            for a, b in (("cia", "ce"), ("gia", "ge"), ("ca", "che"), ("ga", "ghe"), ("co", "chi"), ("go", "ghi"),
+                         ("io", "i"), ("a", "e"), ("o", "i"), ("e", "i")):
+                if p.endswith(a):
+                    p = p[:-len(a)] + b
+                    break
+        fuori.append(p)
+    return " ".join(fuori)
+
+
+#: come una scheda scrive i proiettili di `[oggetti.comuni.ammo]` (la chiave è quella di «Table: Weapons»)
+_AMMO = {"arrows": r"arrows?|frecc(?:ia|e)", "bolts": r"(?:crossbow\s+)?bolts?|quadrell[oi]",
+         "bullets, sling": r"sling\s+bullets?|proiettil[ei]\s+da\s+fionda", "shuriken": r"shuriken"}
+
+
+@lru_cache(maxsize=None)
+def _merci_del_lessico(sistema: str) -> "tuple[tuple[str, str, bool], ...]":
+    """(schema, chiave del prezzo, vale dovunque) delle merci di `[oggetti.comuni.merci]`: il nome
+    dell'SRD nei due ordini («holy symbol, wooden», «wooden holy symbol»), al plurale, con la
+    fattura perfetta scritta in tre modi, e i nomi italiani del lessico (`equipaggiamento`)."""
+    import lessico_regole as LR
+    from dmcore import sistemi as S
+    merci = (S.dati(sistema, "creature.costruzione").get("oggetti", {}).get("comuni") or {}).get("merci") or {}
+    italiani: dict[str, list[str]] = {}
+    for v in LR.tabella_35():
+        if v["tipo"] == "equipaggiamento":
+            en = re.sub(r"\s*\([^)]*\)", "", v["srd35"]).lower().replace("’", "'").strip()
+            italiani.setdefault(en, []).extend(
+                re.sub(r"\s*\([^)]*\)", "", n).strip() for n in [v["it"]] + (v.get("varianti") or "").split("|") if n)
+    out = []
+    for chiave in merci:
+        testa, _, coda = chiave.partition(", ")
+        forme = {chiave}
+        if coda and " or " not in chiave and not re.search(r"\d", chiave):
+            forme |= {f"{coda} {testa}", f"{testa} {coda}"}
+        forme |= set(italiani.get(chiave, []))
+        for f in forme:
+            s = re.escape(f).replace("\\ ", r"\s+").replace("'", "['’]")
+            s = re.sub(r"masterwork", f"(?:{_PERFETTA})", s)
+            # SRD, «Holy Symbol»: il simbolo sacrilego è come quello sacro
+            s = (s.replace("holy", "(?:un)?holy") if "symbol" in f else s) + r"(?:e?s)?"
+            out.append((s + r"(?!\w)", chiave, " " in f.strip() and len(f) >= 8))
+    return tuple(sorted(out, key=lambda x: -len(x[0])))
 
 
 _MODELLO = re.compile(r"half[- ]|mezzo?[- ]?(?:drag|immond|celest)|vampir|lich\b|licantrop|lycanthrop|\bwere|mannar|"
@@ -1901,6 +2676,10 @@ def _tipo_en(tipo: str) -> str:
     return tipo
 
 
+#: La riga con cui il DM dichiara che l'equipaggiamento supera la tabella per scelta sua
+_SOPRA_LA_TABELLA = re.compile(r"^>?\s*equipaggiamento (?:sopra|oltre) la tabella[^\n]*\b(?:DM|ADR-\d+)\b", re.I | re.M)
+
+
 def ricchezza(p: Path) -> "tuple[list[dict], list[dict]]":
     """Il valore dell'equipaggiamento contro quello di un PNG del suo livello (ADR-0126, lotto 8).
 
@@ -1912,10 +2691,24 @@ def ricchezza(p: Path) -> "tuple[list[dict], list[dict]]":
     quello effettivo: dadi vita più il modificatore di livello della creatura
     base, o della razza senza dadi vita razziali (`[mdl]`: hobgoblin, drow,
     orco…); se né razza né base si conoscono, o la scheda nomina un modello,
-    uno scarto è un non verificabile. Sotto la tabella non si dice niente."""
+    uno scarto è un non verificabile. Sotto la tabella non si dice niente.
+    Una creatura base che non avanza per classe («Advancement» dell'SRD) e
+    senza livelli di classe ha un tesoro, non l'equipaggiamento di un PNG
+    (SRD, «Improving Monsters»): lo scarto è un non verificabile
+    `equipaggiamento.da_png` e la tabella non la giudica. Una riga
+    «Equipaggiamento sopra la tabella: … DM …» dichiara lo scarto come scelta
+    del DM, e la verifica tace."""
+    return _scheda_per_scheda(p, _ricchezza_di_una_scheda)
+
+
+def _ricchezza_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "tuple[list[dict], list[dict]]":
+    """Il giudizio di `ricchezza` su una scheda sola: `testo` è il file o il pezzo
+    di un master, `riga0` le righe che lo precedono nel file, `dal_nome` le
+    parole del nome del file che aiutano a riconoscere la razza (vuote in un
+    master, dove il nome del file non dice di chi è la scheda)."""
     import conformita_statblocchi as C
     from dmcore import sistemi as S
-    s = L.leggi(p)
+    s = L.leggi_testo(testo, p)
     if s is None:
         return [], []
     sistema = VT.sistema_di(p, s.testo)
@@ -1924,35 +2717,43 @@ def ricchezza(p: Path) -> "tuple[list[dict], list[dict]]":
         gradi = S.dati(sistema, "creature.gradi")
     except S.ErroreSistemi:
         return [], []
-    if not d:
+    if not d or "per_livello" not in d.get("png", {}):
+        # PF1e ha la Tabella 14-9 ma non ancora i prezzi dei suoi oggetti: non si giudica
         return [], []
     with contextlib.redirect_stderr(io.StringIO()):
         blocchi = list(C._recinti_del_master(s.testo))
     if len(blocchi) > 1:
         return [], []
     righe = _righe_dell_equipaggiamento(s.testo)
-    oggetti = [(n, o) for n, r in righe for o in _oggetti_col_prezzo(r, d, sistema)]
-    dadi_vita = sum(g.n for g in s.gruppi)
+    oggetti = _senza_la_copia(s.testo, [(n, o) for n, r in righe for o in _oggetti_col_prezzo(r, d, sistema)])
+    # una classe che la lettura dei dadi non conosce («Diviner 5») manca dai gruppi: valgono i dadi vita dichiarati
+    dadi_vita = max(sum(g.n for g in s.gruppi), L.dv_totali(s.testo) or 0)
     if not oggetti or not dadi_vita:
         return [], []
     totale = sum(o[1] for _, o in oggetti)
     tabella = d["png"]["per_livello"]
-    base = {"file": VT_rel(p), "riga": oggetti[0][0], "verifica": "ricchezza", "fonte": sistema,
+    base = {"file": VT_rel(p), "riga": oggetti[0][0] + riga0, "verifica": "ricchezza", "fonte": sistema,
             "regola": "equipaggiamento.valore"}
     elenco = ", ".join(f"{nome} {mo}" for _, (nome, mo) in oggetti)
     if totale <= tabella[min(dadi_vita, len(tabella)) - 1]:
         return [], []
-    dove = " ".join((s.tipo or "", s.testo.split("\n", 1)[0], p.stem.replace("-", " ")))
+    dove = " ".join((s.tipo or "", s.testo.split("\n", 1)[0], dal_nome))
     mdl = 0 if _razza_srd(dove, gradi) else None
     if mdl is None:
         # una razza senza dadi vita razziali (hobgoblin, drow, orco…): il suo modificatore di livello
         senza_dv = S.dati(sistema, "creature.costruzione").get("mdl") or {"razze": {}, "nomi": {}}
-        sue = [r for r, rx in senza_dv["nomi"].items() if re.search(rf"(?<![\w-])(?:{rx})(?![\w-])", dove, re.I)
-               and re.search(rf"\b{senza_dv['razze'][r]['tipo']}\b", _tipo_en(s.tipo or ""), re.I)]
-        if len(sue) == 1 and not _MODELLO.search(dove):
-            mdl = senza_dv["razze"][sue[0]]["mdl"]
+        sua = _razza_senza_dv(senza_dv, dove, s.tipo or "")
+        if sua:
+            mdl = senza_dv["razze"][sua]["mdl"]
     if mdl is None and blocchi:
         trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], True, sistema)
+        if trovata and trovata[1].get("avanza") != "classe" and not L.livelli_di_classe(s):
+            # SRD, «Improving Monsters»: l'equipaggiamento di un PNG spetta solo a chi avanza per classe
+            return [], [dict(base, regola="equipaggiamento.da_png",
+                             testo=f"equipaggiamento per almeno {totale} mo ({elenco}), ma «{trovata[0]}» non avanza "
+                                   f"per classe e la scheda non ha livelli di classe: per l'SRD («Improving "
+                                   f"Monsters») ha un tesoro, non l'equipaggiamento di un PNG, e la Tabella 4-23 "
+                                   f"non la giudica")]
         if trovata and isinstance(trovata[1].get("mdl"), int):
             mdl = trovata[1]["mdl"]
     if mdl is None:
@@ -1963,7 +2764,7 @@ def ricchezza(p: Path) -> "tuple[list[dict], list[dict]]":
     if livello > len(tabella):
         return [], [dict(base, testo=f"livello effettivo {livello}: la tabella dei PNG si ferma al {len(tabella)}°")]
     limite = tabella[livello - 1]
-    if totale <= limite:
+    if totale <= limite or _SOPRA_LA_TABELLA.search(s.testo):
         return [], []
     return [dict(base, atteso=f"al più {limite} mo", ha=f"almeno {totale} mo",
                  testo=f"equipaggiamento per almeno {totale} mo ({elenco}) contro i {limite} mo di un PNG di "
@@ -2008,6 +2809,8 @@ def main(argv: "list[str] | None" = None) -> int:
         pv, pn = prestigio(p)
         qv, qn = numero_talenti(p)
         bv, bn = creatura_base(p)
+        xv, xn = caratteristiche_dalla_fonte(p)
+        bv, bn = bv + xv, bn + xn
         gv, gn = grado_di_sfida(p)
         ev, en_ = velocita(p)
         fv, fn = difese(p)

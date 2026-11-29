@@ -309,10 +309,12 @@ def dalla_scheda(testo: str) -> "tuple[dict, str] | None":
     contava come «scelti» avevano i numeri del DM scritti due righe sotto il
     blocco. Sono i numeri che si giocano: battono la fonte e battono i vincoli.
 
-    Si legge fuori dal blocco e fuori dalle righe di marca, e solo se la
-    scheda porta **una** sestina: due (una variante, un'ira) sono una scelta.
+    Si legge fuori dal blocco, fuori dalle righe di marca e fuori dal blocco
+    storico (i numeri di prima), e solo se la scheda porta **una** sestina:
+    due (una variante, un'ira) sono una scelta.
     """
-    fuori = BLOCCO.sub("", testo)
+    from dmcore.testo import togli_storico  # i numeri di prima non contano
+    fuori = BLOCCO.sub("", togli_storico(testo))
     fuori = "\n".join(r for r in fuori.splitlines() if not r.startswith(("> [INFERRED", "> [GENERATO")))
     trovate = {tuple(_punteggio(v) for v in m) for m in SESTINA.findall(fuori)}
     if len(trovate) != 1:
@@ -411,15 +413,24 @@ TALENTI = (
 RESISTENZA = re.compile(r"(?:cloak of resistance|mantello (?:della|di) resistenza)\s*\+(\d)", re.I)
 
 
+#: L'inizio della riga che descrive una variante della scheda, non la scheda.
+VARIANTE = ("**Variante", "**Varianti")
+
+
 def talenti(testo: str) -> dict:
     """{campo: bonus} dei talenti e degli oggetti che la scheda dichiara.
 
     Dal lotto 1 (ADR-0126) il conto lo fa `dmcore.bonus`: le sorgenti stanno in
     `sistemi/d20/dati/bonus.toml` e due bonus dello stesso tipo non si sommano.
     L'iniziativa resta qui, perché il suo schema serve anche ad altri lettori.
+
+    🐛 La riga di una variante («**Variante «Combattente GS2»**: … Volontà di
+    Ferro al posto di Arma Focalizzata») non è la scheda: il suo talento finiva
+    nei TS attesi dell'hobgoblin regolare (Vol +1≠3, audit del 2026-11-18).
     """
     from dmcore import bonus
-    pulito = senza_note(testo)
+    pulito = "\n".join(r for r in senza_note(testo).splitlines()
+                        if not r.lstrip().startswith(VARIANTE))
     fuori = bonus.totali(pulito)
     if INIZIATIVA_MIGLIORATA.search(pulito):
         fuori["init"] = fuori.get("init", 0) + 4

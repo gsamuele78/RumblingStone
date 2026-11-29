@@ -6,18 +6,21 @@ dell'ASUS, la Dell) senza torch né transformers: il recupero resta quello del
 container, cambia solo chi risponde SÌ/NO.
 
   1. nel container:  python estrai_rag.py --radice DIR --out X.json --k 20 \
-                       --modello ollama:qwen2.5:7b --domande-out misure/domande.json
-  2. sulla macchina: python3 leggi_ollama.py misure/domande.json --modello qwen2.5:7b \
+                       --modello ollama:qwen2.5:7b --domande-out misure/domande-ollama.json
+                     (già fatto il 2026-11-15: 636 domande, 556 sul repo e 80 sui mutanti)
+  2. sulla macchina: python3 leggi_ollama.py misure/domande-ollama.json --modello qwen2.5:7b \
                        --out misure/risposte-qwen2.5-7b.json
   3. nel container:  python estrai_rag.py ... --modello ollama:qwen2.5:7b \
                        --cache misure/cache-llm.json --unisci misure/risposte-qwen2.5-7b.json
 
 Greedy (temperature 0, seed 0), al massimo 3 token, come con transformers. Le
-risposte si salvano ogni 20, quindi una corsa interrotta riparte da dove era.
+risposte si salvano ogni 20 e all'uscita, anche su errore: una corsa interrotta
+riparte da dove era.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -46,16 +49,22 @@ def main(argv=None) -> int:
     domande = json.loads(a.domande.read_text(encoding="utf-8"))
     risposte = json.loads(a.out.read_text(encoding="utf-8")) if a.out.exists() else {}
     t0, nuove = time.time(), 0
-    for d in domande:
-        if d["h"] in risposte:
-            continue
-        risposte[d["h"]] = chiedi(a.url, a.modello, d["sistema"], d["utente"], a.timeout)
-        nuove += 1
-        if nuove % 20 == 0:
+    try:
+        for d in domande:
+            # la chiave è quella della cache di estrai_rag.py per «ollama:<modello>»: così lo stesso
+            # file di domande serve per qualunque modello, non solo per quello con cui è stato scritto
+            h = hashlib.sha256(("ollama:" + a.modello + d["utente"]).encode()).hexdigest()
+            if h in risposte:
+                continue
+            risposte[h] = chiedi(a.url, a.modello, d["sistema"], d["utente"], a.timeout)
+            nuove += 1
+            if nuove % 20 == 0:
+                a.out.write_text(json.dumps(risposte, ensure_ascii=False), encoding="utf-8")
+                sec = time.time() - t0
+                print(f"  {len(risposte)}/{len(domande)}  {sec / nuove:.2f} s a domanda", file=sys.stderr, flush=True)
+    finally:  # anche su errore del server o Ctrl-C: le risposte già avute non si perdono
+        if nuove:
             a.out.write_text(json.dumps(risposte, ensure_ascii=False), encoding="utf-8")
-            sec = time.time() - t0
-            print(f"  {len(risposte)}/{len(domande)}  {sec / nuove:.2f} s a domanda", file=sys.stderr, flush=True)
-    a.out.write_text(json.dumps(risposte, ensure_ascii=False), encoding="utf-8")
     sec = time.time() - t0
     print(f"✓ {len(risposte)}/{len(domande)} risposte, {nuove} nuove in {sec:.0f} s"
           + (f" ({sec / nuove:.2f} s a domanda)" if nuove else ""))

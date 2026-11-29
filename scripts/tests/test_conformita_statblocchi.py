@@ -121,6 +121,20 @@ class TestITalentiMordono(unittest.TestCase):
         # «Iniziativa/Scacciare Migliorato» sono due talenti in una parola
         self.assertEqual(LC.talenti("Talenti: Iniziativa/Scacciare Migliorato")["init"], 4)
 
+    def test_il_talento_di_una_variante_non_e_della_scheda(self):
+        # hobgoblin regolare (audit del 2026-11-18): la Volontà di Ferro sta
+        # solo nella riga della variante «Combattente GS2»; contarla dava Vol +1≠3
+        testo = ("Talenti: Allerta, Arma Focalizzata (spada lunga); mantello della resistenza +1\n"
+                 "**Variante «Combattente GS2»**: Volontà di Ferro al posto di Arma Focalizzata.")
+        self.assertEqual(LC.talenti(testo).get("Vol"), 1)
+        corpo = ("gs: 2\ntipo: Medium humanoid (goblinoid), Warrior 3\nca: 19\npf: 23\n"
+                 "ts: Temp +6, Rifl +3, Vol +1\nattributi: For 13 Des 13 Cos 14 Int 10 Sag 9 Car 8\n"
+                 "voci:\n  - Talenti: Allerta, Arma Focalizzata (spada lunga)\n"
+                 "  - Altro equipaggiamento: mantello della resistenza +1")
+        s = scheda(corpo, "**hp 23** (3 HD)\n**Variante «Combattente GS2»**: Volontà di Ferro al posto di "
+                   "Arma Focalizzata.", titolo="# Hobgoblin (Warrior 3)")
+        self.assertNotIn("Vol", C.scarti(C.verifica(s)))
+
     def test_iniziativa_e_un_identita(self):
         s = scheda("gs: 3\nca: 14\npf: 15\niniziativa: -1\nts: Temp +6, Rifl +0, Vol +0\n"
                    "attributi: For 14 Des 10 Cos 16 Int 2 Sag 11 Car 9\nvoci:\n  - Talenti: Allerta")
@@ -461,6 +475,19 @@ class TestCancelloDeiNumeri(unittest.TestCase):
                              "Arma Focalizzata (martello da guerra)", 0)
         self.assertEqual(r[:2], (14, 14))
 
+    def test_l_equipaggiamento_non_e_un_attacco(self):
+        """Senza `attacchi:` la voce «Altro equipaggiamento: … ascia +1 (…)» non è l'attacco della scheda."""
+        testo = ("# Portalame (Fighter 6)\n\n```statblocco\ngs: 6\ntipo: Medium humanoid (goblinoid), Fighter 6, LE\n"
+                 "pf: 50\nattributi: For 16 Des 16 Cos 15 Int 10 Sag 12 Car 8\nvoci:\n"
+                 "  - Altro equipaggiamento: giaco di maglia +1, doppia ascia orchesca +1 (una testa perfetta)\n"
+                 "  - Talenti: Arma Focalizzata (ascia) +1 (già contato)\n{attacco}```\n")
+        with tempfile.TemporaryDirectory() as d:
+            q = Path(d) / "portalame-cr6.md"
+            q.write_text(testo.format(attacco=""), encoding="utf-8")
+            self.assertEqual(C._attacco_di_scheda(LC.leggi(q)), "")
+            q.write_text(testo.format(attacco="  - Morso +9 (1d6+3)\n"), encoding="utf-8")
+            self.assertEqual(C._attacco_di_scheda(LC.leggi(q)), "Morso +9 (1d6+3)")
+
     def test_arma_focalizzata_vale_per_la_sua_arma(self):
         # Karkator: il talento è sul tentacolo, il morso non lo prende
         testo = "  - Morso +17 (2d8+9)\n  - 4 tentacoli +16 (2d6+4)\nTalenti Arma Focalizzata (tentacolo)"
@@ -494,16 +521,16 @@ class TestCancelloDeiNumeri(unittest.TestCase):
              "### **FANTERIA SENZA SCHEDA**\n\n**AU (Spada):** +10 | **Danno:** 1d8\n")
 
     def test_l_au_e_l_attacco_della_creatura_singola(self):
-        # orog: ascia +13 nella scheda uno contro uno, quindi AU +13 (ARC08-02 §4).
-        # Il «+2 effetto massa» è della variante 2d6: +15 non torna.
-        r = C.numeri_delle_unita(ROOT / "prova.md", self.UNITA.format(au=13))
+        # orog: ascia +14 nella scheda uno contro uno (+13 fino al 2026-11-20), quindi AU +14 (ARC08-02 §4).
+        # Il «+2 effetto massa» è della variante 2d6: +16 non torna.
+        r = C.numeri_delle_unita(ROOT / "prova.md", self.UNITA.format(au=14))
         self.assertEqual([x["titolo"] for x in r], ["FANTERIA SENZA SCHEDA"])
-        r = C.numeri_delle_unita(ROOT / "prova.md", self.UNITA.format(au=15))
+        r = C.numeri_delle_unita(ROOT / "prova.md", self.UNITA.format(au=16))
         orog = [x for x in r if x["titolo"] == "OROG GUARDIE NERE"]
-        self.assertEqual((orog[0]["scritto"], orog[0]["atteso"]), (15, 13))
+        self.assertEqual((orog[0]["scritto"], orog[0]["atteso"]), (16, 14))
 
     def test_l_unita_senza_scheda_non_ha_conto(self):
-        r = C.numeri_delle_unita(ROOT / "prova.md", self.UNITA.format(au=13))
+        r = C.numeri_delle_unita(ROOT / "prova.md", self.UNITA.format(au=14))
         self.assertIsNone(r[0]["atteso"])
 
     def test_la_balista_toglie_quattro_a_chi_e_medio(self):
@@ -538,6 +565,21 @@ class TestCancelloDeiNumeri(unittest.TestCase):
 
 
 class TestIFileGeneratiRestanoFuori(unittest.TestCase):
+    def test_le_cartelle_di_gitignore_restano_fuori(self):
+        # Nei thread l'avvio costruisce le skill in build/ (ignorata da git):
+        # 112 copie di SKILL.md facevano rosso il cancello sul repo, 2026-11-19.
+        import subprocess
+        radice = Path(tempfile.mkdtemp())
+        subprocess.run(["git", "init", "-q", str(radice)], check=True)
+        (radice / ".gitignore").write_text("build/\n", encoding="utf-8")
+        (radice / "build").mkdir()
+        (radice / "build" / "copia.md").write_text("x", encoding="utf-8")
+        (radice / "nuovo.md").write_text("x", encoding="utf-8")
+        (radice / "tracciato.md").write_text("x", encoding="utf-8")
+        subprocess.run(["git", "-C", str(radice), "add", "tracciato.md"], check=True)
+        trovati = [q.relative_to(radice).as_posix() for q in C.md_del_repo(radice)]
+        self.assertEqual(trovati, ["nuovo.md", "tracciato.md"])
+
     def test_memoria_non_e_un_file_di_schede(self):
         # MEMORIA.md ripete le ultime righe di plans/CHANGELOG.md: una riga che nomina
         # il BAB lo faceva entrare tra i «file con numeri che nessun conto legge»
