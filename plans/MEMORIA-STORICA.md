@@ -2838,10 +2838,10 @@ repo scritto con altre parole.
 ### MS-0252 · 2026-11-29 · shapely sale a stable dopo 263 run su main senza un rosso del passo
 
 - **Data:** 2026-11-29
-- **PR:** #548
+- **PR:** #550
 - **ADR:** ADR-0099 ADR-0102
 - **Temi:** piattaforma canali testing stable promozione shapely piante citta ci geos decisione-dm misura converters
 - **Origine:** riga del 2026-11-29 «shapely sale da testing a stable» in `plans/CHANGELOG.md`
 - **Testo:** Jfs ha scelto il 27/11, su card, di promuovere shapely e correggere la riga di `converters/`. Letti i log del passo «Piante delle città allineate ai programmi» in 263 run di CI su `main` dal 23/10 al 29/11 (il passo non è mai stato rosso: il `continue-on-error` fa risultare `success` anche un passo fallito nell'API, quindi la misura è sulle righe `##[error]` e sulla riga «3 piante allineate»). Tre run di `main` rossi, tutti l'8/11 mattina, per l'installazione di typst e di mise, non per le piante. Con il passo già attivo, togliere `continue-on-error` non cambia i tempi: mediana 11 s del passo, 751 s del job. `converters/` nel §2 diceva ancora testing dal 23/10 mentre ADR-0099 e P9 dicono stable dall'8/11: corretto.
 - **Trovato nel repo:** `plans/esperimenti/promozioni-2026-11-27/MISURE.md` · `plans/esperimenti/promozioni-2026-11-27/passi-main.tsv` · `.github/workflows/ci.yml` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
-- **Solo qui:** i log di CI scaricati con `gh api` non stampano la versione di GEOS (il wheel 2.2.0 ne porta una sua; in locale 3.14.1), quindi «versioni di GEOS viste» non ha un numero di CI. Il merge e l'ok del DM sulla PR sono del coordinatore. Il numero #548 è quello atteso, da correggere se la PR ne prende un altro. Si torna indietro con un revert (ADR-0099 punto 4).
+- **Solo qui:** i log di CI scaricati con `gh api` non stampano la versione di GEOS (il wheel 2.2.0 ne porta una sua; in locale 3.14.1), quindi «versioni di GEOS viste» non ha un numero di CI. Il merge e l'ok del DM sulla PR sono del coordinatore. Si torna indietro con un revert (ADR-0099 punto 4).
