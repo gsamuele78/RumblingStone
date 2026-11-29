@@ -2884,3 +2884,16 @@ repo scritto con altre parole.
 - **Questioni aperte:** restano i limiti 1, 2 e 4 di ADR-0155. Un clone senza `origin/main` continua a passare dicendolo, per scelta: in un clone shallow il controllo non è possibile.
 - **Trovato nel repo:** `.github/workflows/ci.yml` · `scripts/tests/test_gate_locale.py` · `plans/adr/ADR-0155-un-registro-e-un-runner-per-le-misure-dei-componenti.md`
 - **Solo qui:** Il numero MS-0255 è il successivo a MS-0254 di main `5090bf86`; si rinumera al merge se un'altra PR prende prima lo stesso numero.
+
+### MS-0257 · 2026-11-29 · Gli hook di Claude Code partono anche con uno spazio nel percorso
+
+- **Data:** 2026-11-29
+- **PR:** —
+- **ADR:** ADR-0140
+- **Temi:** hook settings claude project dir virgolette spazio percorso claude-progetto shlex quote
+- **Origine:** riga del 2026-11-29 «E0» in `plans/CHANGELOG.md`
+- **Testo:** Lotto E0 del canale di miglioramento. In `.claude/settings.json` i comandi degli hook sono dieci (il censimento ne contava sette): con uno spazio nel percorso la shell li spezzava in due parole. Ora citano `"$CLAUDE_PROJECT_DIR/…"` fra virgolette. `scripts/claude-progetto.sh` sostituiva la variabile con `shlex.quote(repo)`; dentro le virgolette nuove il percorso finiva fra apici e si rompeva, quindi ora si scrive il percorso senza quote di shell, con l'escape di barra rovesciata, virgolette, dollaro e apice inverso (valeva per i due punti dello script, progetto e utente). Misure: test nuovo rosso sul vecchio file (20 subtest falliti, 3 test passati, errore `python3: can't open file '/tmp/…/Repo'`), verde dopo (3 test, 20 subtest); con i due test vicini 33 passati e 25 subtest; `gate_locale.py --pre-push` 57 passi, 0 rossi. Il test non prova il comportamento reale di Claude Code: esegue i comandi con `bash -c` e stub al posto degli script. Come Claude Code espande la variabile e lancia il comando non è misurato.
+- **Questioni aperte:** una prova con Claude Code vero, in una cartella con lo spazio, resta da fare. ADR-0140 dice solo che `$CLAUDE_PROJECT_DIR` è «sostituito dal percorso del repo» e non nomina `shlex.quote`: non toccato.
+- **Trovato nel repo:** `.claude/settings.json` · `scripts/claude-progetto.sh` · `scripts/tests/test_hook_settings_percorso_con_spazio.py` · `scripts/tests/test_claude_progetto.py` · `scripts/scala_modelli.py` · `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md`
+- **Fuori dal repo:** `/mnt/project-files/agenti-eval-2026-11-27/CANALE-MIGLIORAMENTO.md` (riga E0: «sono sette»; stato aggiornato a fatto)
+- **Solo qui:** MS-0257 è provvisorio: il coordinatore lo rinumera al merge (#543 = MS-0255, #549 = MS-0256, #551 rinumerata, poi questa).
