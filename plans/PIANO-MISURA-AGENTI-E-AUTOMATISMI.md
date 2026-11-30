@@ -290,7 +290,7 @@ e §4) in `/mnt/project-files/agenti-eval-2026-11-27/` e
 
 M3, M3-bis e M4-M7 del §3 restano come sono. E8 è M4, E3 è M5, E4 è M6, E7 è M6-bis,
 E10 è M7: qui prendono il numero del canale, e il conto dei lotti è 17, non 21
-(M1, M2, M2-bis, M3, M3-bis, più E0-E11).
+(M1, M2, M2-bis, M3, M3-bis, più E0-E11). La percentuale (~29%, 5 lotti chiusi su 17) è un conto dei lotti, non una misura: i lotti pesano ognuno uguale, e non lo sono.
 
 ### I limiti noti di ADR-0155 ancora aperti
 
