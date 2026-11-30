@@ -2961,11 +2961,11 @@ repo scritto con altre parole.
 ### MS-0262 · 2026-11-30 · Il lavoro rimasto dopo E2 ha un elenco solo
 
 - **Data:** 2026-11-30
-- **PR:** —
+- **PR:** #557
 - **ADR:** ADR-0155 ADR-0154 ADR-0148
 - **Temi:** misura agenti eval componenti piano e2 e3 e4 limiti audit
 - **Origine:** riga del 2026-11-30 «Un elenco unico del lavoro rimasto dopo E2» in `plans/CHANGELOG.md`
-- **Testo:** Jfs ha chiesto un piano con tutto ciò che resta dopo E2, perché non si perdesse nulla. Il §3-ter di `PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` raccoglie i lotti E2-E11 con la misura di uscita, i limiti 1, 2 e 4 di ADR-0155, i difetti P1 (#533) e P2 (#510) dell'audit, le date fisse (2/12 per le prove con `claude -p`, 2026-12-04 per `verifica_rimandi`) e i rimandi ai thread degli altri. Le righe di CHANGELOG delle #552 (af914cbe) e #553 entrano nella PR del fix P1, per ordine del coordinatore: non si spinge sui rami di Dependabot.
+- **Testo:** Jfs ha chiesto un piano con tutto ciò che resta dopo E2, perché non si perdesse nulla. Il §3-ter di `PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` raccoglie i lotti E2-E11 con la misura di uscita, i limiti 1, 2 e 4 di ADR-0155, i difetti P1 (#533) e P2 (#510) dell'audit, le date fisse (2/12 per le prove con `claude -p`, che è un'assunzione del thread sulle catene, e 2026-12-04 per `verifica_rimandi`) e i rimandi ai thread degli altri. La riga di CHANGELOG della #552 (af914cbe), e quella della #553 se sarà unita, entrano nella PR del fix P1, per ordine del coordinatore: non si spinge sui rami di Dependabot.
 - **Questioni aperte:** le card a Jfs di E3, E6 ed E10 non sono ancora fatte; E2 non è iniziato.
 - **Trovato nel repo:** `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` · `plans/adr/ADR-0155-un-registro-e-un-runner-per-le-misure-dei-componenti.md`
 - **Fuori dal repo:** `/mnt/project-files/agenti-eval-2026-11-27/CANALE-MIGLIORAMENTO.md` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` · `/mnt/project-files/agenti-pipeline-2026-11-30/PIANO-PIPELINE-AGENTI.md`
