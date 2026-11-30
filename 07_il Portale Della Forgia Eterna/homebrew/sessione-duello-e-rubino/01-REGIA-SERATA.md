@@ -10,7 +10,8 @@
 > **Stasera** `[CANONE GIOCATO 2026-11-20]`. Si riparte nel mezzo
 > dell'assedio, dal colpo di Artemis che ha preso il drago a 72 m. Si gioca il
 > resto del duello, poi il Rituale della Forgia Eterna e il Rubino, e ci si
-> ferma sul filo dello strappo, la Scena 1 di `DEF-5`.
+> ferma dopo il salto, quando ognuno ha in mano la scheda del nano della sua
+> gemma (`DEF-4` Scena 13-bis) `[CANONE — DM 2026-11-30]`.
 >
 > **Pilastri della serata**: Salvatore guida il duello, la Casa di Davide
 > guida l'incudine (la pietra che entra, il torque che passa da un re a un
@@ -32,11 +33,12 @@
 | — | Pausa | | 10 | 15 |
 | **II** | Il Rituale della Forgia Eterna, i cinque momenti | `DEF-4` Scena 12 | 20 | 30 |
 | **III** | Il Rubino, tre box di fila | `DEF-4` Scena 13 | 5 | 10 |
-| **IV** | Lo strappo, e lo stop | `DEF-5` §3, Scena 1 | 5 | 5 |
+| **IV** | Il salto: la Tempra di Artemis, la caduta, le sei gemme, e lo stop | `DEF-4` Scena 13-bis | 15 | 20 |
 | — | Il registro di fine serata, i PX | §5 e §7 qui | 10 | 15 |
 
-**Totale**: circa **2 ore e 15** nella colonna «tre ore», **3 ore** in quella
-intera. Il margine serve al duello, che con gli hobgoblin ancora sul
+**Totale**: circa **2 ore e 25** nella colonna «tre ore», **3 ore e 15** in quella
+intera. I minuti del salto sono una stima: sei frasi lette al primo, tre al
+quarto, e quattro box del corpo nuovo. Il margine serve al duello, che con gli hobgoblin ancora sul
 camminamento può durare più dei 60-75 minuti del master. Per stare nelle tre
 ore si taglia una cosa sola: il duello in tre scambi (`DEF-4` Appendice C.3).
 **La Scena 12 non si taglia**: se salta, il torque del re finisce murato
@@ -62,7 +64,7 @@ senza griglia»). Musica e immagini dell'incudine: `DEF-4` §9.
 | 5 | `DEF-4` Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
 | 5 | `DEF-4` Scene 12 e 13: i cinque momenti e i tre box |
 | 5 | `DEF-4` §6 (l'ultima riga, il vinto sporco) e §7 (il tono del Rubino) |
-| 5 | `DEF-5` §3, Scena 1, e il §0 «Prima di aprire, segna da DEF-4» |
+| 5 | `DEF-4` Scena 13-bis, o il fascicolo `SALTO-DM`: i dieci passi del salto |
 
 **Lo stato, dal log della sessione 6**<!-- apparato --> (`campaign/sessions/2026-11-20_session-6.md`,
 sul ramo del gruppo)<!-- /apparato --> `[CANONE GIOCATO 2026-11-20]`. L'ultima colonna dice
@@ -226,7 +228,7 @@ Scena 12, Momento 5: *«Si dà a chi è rimasto, anche quando non bastava.»*
 
 ---
 
-## §4 · Atti II-IV — L'incudine, il Rubino, lo strappo
+## §4 · Atti II-IV — L'incudine, il Rubino, il salto
 
 **Scena 12, il Rituale** (`DEF-4` Scena 12). Il rito non si fallisce: si
 gioca nella voce che l'esito ha scelto (§3). Prima di cominciare, una cosa da
@@ -250,20 +252,22 @@ Hella non ha chiamato nessuno `[CANONE — DM 2026-11-27, serata-30-11 n. 10]`. 
 scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
 *protezione* lanciata alla vista del drago.
 
-**`DEF-5` Scena 1, lo strappo.** Si legge subito dopo il terzo box della Scena
-13. Poi i tiri:
+**`DEF-4` Scena 13-bis, il salto.** Subito dopo la chiusa di Moradin. La
+regia passo per passo è nella scena, e in stampa nel fascicolo `SALTO-DM`. Qui
+solo i due tiri:
 
-- **Volontà CD 15**, tutti tranne Thorik, che è immune: chi fallisce arriva
-  frastornato per 1 round, e lo paga alla Scena 2, la serata dopo;
-- **Tempra CD 20 per Artemis**, il pegno di carne: fallita, un livello
-  negativo fino all'alba successiva e affaticato; superata, solo affaticato
-  `[CANONE — DM 2026-11-25, card «pegno di Artemis»]`.
+- **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: affaticato
+  comunque; fallita, anche un livello negativo. Tutti e due si segnano sulla
+  scheda di Artemis, quella coperta, e durano fino all'alba successiva
+  all'arrivo `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM 2026-11-30]`;
+- **l'iniziativa**, per l'ordine di scelta delle gemme: Thorik non tira e
+  sceglie per primo.
 
-Segna i risultati. Il tempo nel filo non passa: la Scena 2 riparte da qui.
+La **Volontà CD 15** dello strappo stasera non si tira: resta all'arrivo,
+`DEF-5` Scena 1, la serata dopo le tre coi nani delle gemme.
 
-**Lo stop.** Dopo i tiri ci si ferma. L'ultima riga detta è quella del box
-dello strappo: *«Siete tornati, e siete tornati nel momento peggiore.»* Non
-aggiungere niente.
+**Lo stop.** Ci si ferma quando hai girato le schede delle due gemme rimaste e
+detto i due nomi (passo 10 della regia del salto). Non aggiungere niente.
 
 ---
 
@@ -287,8 +291,8 @@ Si trascrive **sul ramo del gruppo**<!-- apparato --> (`python3 scripts/dm.py se
 | ☐ | La prima frase di Aegis Fang allo Stage 1 | |
 | ☐ | Il torque: al collo di Thorik, o murato nell'incudine | |
 | ☐ | Il tono del Rubino | |
-| ☐ | La Volontà dello strappo: chi è frastornato | |
-| ☐ | La Tempra di Artemis: livello negativo sì o no | |
+| ☐ | Le gemme: chi ha preso quale, in che ordine; le due rimaste, e se la viola è fra loro | |
+| ☐ | La Tempra di Artemis: livello negativo sì o no (affaticato comunque), segnato sulla sua scheda | |
 | ☐ | Cosa resta di incantesimi, usi e cariche: è la tabella di `DEF-5` §0 | |
 | ☐ | I PX di Hella (§7) | |
 
@@ -301,9 +305,10 @@ hanno parlato dello zio; la runa nata dal martello di Balvar, se ha colpito.
 
 ## §6 · Il salto verso l'ARC-08
 
-La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo)
-arriva dal lavoro sul ponte ARC-07→ARC-08, dopo il voto alla cieca del DM.
-Finché non c'è, si legge `DEF-5` Scena 1 e la serata si chiude lì.
+La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo) è
+quella votata alla cieca dal DM il 25/11, ed è in `DEF-4` Scena 13-bis; in
+stampa, il fascicolo `SALTO-DM`. La serata si chiude lì (§4, «Lo stop»).
+`DEF-5` Scena 1, lo strappo, apre la serata dopo le tre coi nani delle gemme.
 
 ---
 

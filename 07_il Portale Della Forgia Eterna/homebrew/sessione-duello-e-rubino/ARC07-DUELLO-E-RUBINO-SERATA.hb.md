@@ -11,7 +11,7 @@
 ## Il Duello e il Rubino
 ___
 
-### Hammerfist mille anni fa · il drago sopra le mura · il Rituale della Forgia Eterna · lo strappo fra le ere
+### Hammerfist mille anni fa · il drago sopra le mura · il Rituale della Forgia Eterna · il salto del Rubino
 
 {{banner BOOKLET DELLA SERATA}}
 
@@ -41,8 +41,9 @@ ___
 La deflagrazione con *Eldritch Spear*, da 72 m, ha colpito Skullcrusher; i
 danni non sono stati tirati. Si tirano adesso, subito dopo il box, e poi si
 va avanti con il duello (cap. I §2). Poi, nell'ordine: il
-Rituale della Forgia Eterna, il Rubino, lo strappo fra le ere. La serata si
-chiude sul filo rosso di cap. VII Scena 1.
+Rituale della Forgia Eterna, il Rubino, il salto con le sei gemme. La serata
+si chiude quando ognuno ha in mano la scheda del nano della sua gemma (cap. VI
+Scena 13-bis).
 
 **Lo stato da segnare, prima del primo tiro**, dal log della sessione 6:
 
@@ -76,9 +77,9 @@ Il resto, con le domande da fare al tavolo, è nella tabella della regia, §1.
 |---|---|---|
 | «Il foglio della serata» | ⚠ DM | accanto allo schermo, per tutta la serata |
 | cap. I | ⚠ DM | da leggere prima, da tenere aperto durante |
-| capp. IV e VI, Scene 11-13, §6-8, Appendici A.1-bis, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
-| cap. VII, §3, Scena 1 | ⚠ DM | l'ultimo box della serata |
-| cap. VIII | ⚠ DM | aperto durante il duello, per segnare le ferite |
+| capp. IV e VI, Scene 11-13-bis, §6-8, Appendici A.1-bis, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
+| il fascicolo `SALTO-DM` | ⚠ DM | il salto stampato: regia, testi, gemme e nani |
+| cap. VII | ⚠ DM | aperto durante il duello, per segnare le ferite |
 
 
 \page
@@ -92,7 +93,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 # Il foglio della serata
 
-Una pagina sola, da tenere aperta accanto allo schermo. Non aggiunge niente al master: dice dove guardare. cap. IV è cap. IV, cap. VII è cap. VII.
+Una pagina sola, da tenere aperta accanto allo schermo. Non aggiunge niente al master: dice dove guardare. cap. IV è cap. IV, «Il Ritorno a Hammerfist» è `ARC07-DEF-5-RITORNO-HAMMERFIST.md`.
 
 **Si comincia così.** Leggi il box di «Dove siamo», in testa al volume. Poi tira i danni della deflagrazione di Artemis su Skullcrusher: prima la resistenza agli incantesimi, 22, se al tavolo non è stata tirata; niente immagini, perché *immagine speculare* non c'è ancora (cap. I §2). Descrivi il colpo, poi fissa con il tavolo dove sta ognuno: i PG sul camminamento est vicino al torrione di sinistra, la torre est di M7-B; la torre nord, con la balestra runica, a circa 20 m; il drago e le due viverne a circa 50 m d'altezza, gli hobgoblin sulle scale e sul camminamento, l'ariete al portone, il re nel cortile. Poi iniziativa. Il drago non ha ancora agito: al suo primo turno la Presenza (Volontà CD 26, Thorik non tira), che si tira prima di risolvere l'attacco, poi il soffio.
 
@@ -100,9 +101,9 @@ Una pagina sola, da tenere aperta accanto allo schermo. Non aggiunge niente al m
 
 - **Il duello, ripreso a metà** (cap. IV Scena 11; A.1-bis, A.6; mappa M7-B in cap. III): Skullcrusher il Vecchio e due viverne, EL 17. Balvar è morto: il drago combatte a −2 e fugge a metà dei pf.
 - **Il Rituale della Forgia Eterna** (cap. V Scena 12): il Rubino sull'incudine, Aegis Fang che parla, l'Aura, il torque del re.
-- **Il Rubino** (cap. VI Scena 13): tre box di fila, senza tiri.
-- **Lo strappo** («Il Ritorno a Hammerfist» §3, Scena 1): un box, la Volontà CD 15, la Tempra CD 20 di Artemis.
-- **Il salto verso l'ARC-08**: non ancora scritto. La serata si chiude sullo strappo (cap. I §6).
+- **Il Rubino** (cap. VI Scena 13): tre box di fila, senza tiri; il terzo è la chiusa di Moradin.
+- **Il salto** (cap. VI Scena 13-bis; in stampa il fascicolo `SALTO-DM`): la Tempra CD 20 di Artemis alla partenza, i tre box della caduta, le sei gemme, i corpi nuovi. La serata si chiude qui.
+- **Lo strappo** («Il Ritorno a Hammerfist» Scena 1): non stasera. Si legge all'arrivo, dopo le tre serate coi nani delle gemme, con la Volontà CD 15.
 
 **Segreti e indizi**, da far uscire dove capita
 
@@ -120,7 +121,7 @@ Una pagina sola, da tenere aperta accanto allo schermo. Non aggiunge niente al m
 
 **Se il tempo stringe**: il duello in tre scambi (cap. IV Appendice C.3); le ferite si segnano lo stesso, N = scambi vinti. La Scena 12 non si taglia: se salta, il torque finisce murato nell'incudine.
 
-**Cosa stampare**: la scheda da tavolo della Scena 11; le schede A.1-bis (il Vecchio) e A.6 (le viverne); la mappa M7-B; la tabella della Forgia ricorda (cap. VIII); i box delle Scene 12 e 13 e di cap. VII Scena 1; la pagina «I PX e il livello» della regia (§7).
+**Cosa stampare**: la scheda da tavolo della Scena 11; le schede A.1-bis (il Vecchio) e A.6 (le viverne); la mappa M7-B; la tabella della Forgia ricorda (cap. VII); i box delle Scene 12 e 13 e di «Il Ritorno a Hammerfist» Scena 1; la pagina «I PX e il livello» della regia (§7).
 
 
 \page
@@ -218,13 +219,14 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > master: dice **quale paragrafo aprire, quando, per quanto**, e cosa
 > annotare. Per l'ordine della serata vale questa regia; per le regole vince il
 > master, e prima ancora vince lo stato della campagna. cap. IV è
-> cap. IV, cap. VII è
-> cap. VII.
+> cap. IV, «Il Ritorno a Hammerfist» è
+> `ARC07-DEF-5-RITORNO-HAMMERFIST.md`.
 >
 > **Stasera**. Si riparte nel mezzo
 > dell'assedio, dal colpo di Artemis che ha preso il drago a 72 m. Si gioca il
 > resto del duello, poi il Rituale della Forgia Eterna e il Rubino, e ci si
-> ferma sul filo dello strappo, la Scena 1 di cap. VII.
+> ferma dopo il salto, quando ognuno ha in mano la scheda del nano della sua
+> gemma (cap. VI Scena 13-bis).
 >
 > **Pilastri della serata**: Salvatore guida il duello, la Casa di Davide
 > guida l'incudine (la pietra che entra, il torque che passa da un re a un
@@ -246,11 +248,12 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 | — | Pausa | | 10 | 15 |
 | **II** | Il Rituale della Forgia Eterna, i cinque momenti | cap. V Scena 12 | 20 | 30 |
 | **III** | Il Rubino, tre box di fila | cap. VI Scena 13 | 5 | 10 |
-| **IV** | Lo strappo, e lo stop | «Il Ritorno a Hammerfist» §3, Scena 1 | 5 | 5 |
+| **IV** | Il salto: la Tempra di Artemis, la caduta, le sei gemme, e lo stop | cap. VI Scena 13-bis | 15 | 20 |
 | — | Il registro di fine serata, i PX | §5 e §7 qui | 10 | 15 |
 
-**Totale**: circa **2 ore e 15** nella colonna «tre ore», **3 ore** in quella
-intera. Il margine serve al duello, che con gli hobgoblin ancora sul
+**Totale**: circa **2 ore e 25** nella colonna «tre ore», **3 ore e 15** in quella
+intera. I minuti del salto sono una stima: sei frasi lette al primo, tre al
+quarto, e quattro box del corpo nuovo. Il margine serve al duello, che con gli hobgoblin ancora sul
 camminamento può durare più dei 60-75 minuti del master. Per stare nelle tre
 ore si taglia una cosa sola: il duello in tre scambi (cap. IV Appendice C.3).
 **La Scena 12 non si taglia**: se salta, il torque del re finisce murato
@@ -276,7 +279,7 @@ senza griglia»). Musica e immagini dell'incudine: «Il Viaggio a 1.000 Anni fa�
 | 5 | cap. IV Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
 | 5 | capp. V e VI Scene 12 e 13: i cinque momenti e i tre box |
 | 5 | cap. IV §6 (l'ultima riga, il vinto sporco) e §7 (il tono del Rubino) |
-| 5 | «Il Ritorno a Hammerfist» §3, Scena 1, e il §0 «Prima di aprire, segna da cap. IV» |
+| 5 | cap. VI Scena 13-bis, o il fascicolo `SALTO-DM`: i dieci passi del salto |
 
 **Lo stato, dal log della sessione 6**. L'ultima colonna dice
 cosa chiedere al tavolo, dove il log tace.
@@ -315,7 +318,7 @@ Grask è rimasto al campo.
 
 **Chi è morto alla tenda**: Zog'tar, Balvar, Grask e tre guardie.
 La quarta guardia e il sacerdote no:
-dove il master li conta fra i morti (cap. IX §7, «La notte del barile», e §8 A,
+dove il master li conta fra i morti (cap. VIII §7, «La notte del barile», e §8 A,
 la riga della tenda), vale questa riga.
 
 ---
@@ -421,16 +424,16 @@ Il finisher, se il drago muore, **va al giocatore** (`[HDYWTDT]`, Scena 11,
 L'esito si segna con le etichette del master (Scena 11, «Esito del duello», e
 §6). La tabella dice dove pesa, stasera e dopo.
 
-| Esito | Quando | Scena 12, la voce del rito | Il Rubino (§7) | cap. VII | Fauci nel 1372 (B4) |
+| Esito | Quando | Scena 12, la voce del rito | Il Rubino (§7) | «Il Ritorno a Hammerfist» | Fauci nel 1372 (B4) |
 |---|---|---|---|---|---|
 | **UCCISO** | 0 pf | trionfo, e un imbarazzo | «nessuna pietà» | ramo luminoso | −10% pf e Presenza ridotta contro i portatori |
 | **FERITO GRAVE** | fugge alla soglia: stasera **a metà dei pf**, perché Balvar è morto | mestiere: si conta chi manca | «dovere» | ramo luminoso | perde un uso del soffio |
 | **FUGGITO** | i PG scelgono di salvarsi o non lo intaccano; la Catena spezzata è una vittoria | sollievo con un'ombra | «vigile» | **meno luminoso** se i PG si sono ritirati o non l'hanno intaccato; luminoso se hanno spezzato la Catena | +2 iniziativa, ma fugge prima |
 | **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile: Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia/dovere»; nessuna ferita ancestrale | **meno luminoso** | nessun carry-over: Fauci a piena forza |
 
-Le righe di cap. VII vengono da «Il Ritorno a Hammerfist» §0-bis, «I due rami dell'arrivo»;
-quelle di Fauci da cap. VIII §2. Se i
-segni non concordano, vince l'esito del duello (cap. IX §7).
+Le righe di «Il Ritorno a Hammerfist» vengono da «Il Ritorno a Hammerfist» §0-bis, «I due rami dell'arrivo»;
+quelle di Fauci da cap. VII §2. Se i
+segni non concordano, vince l'esito del duello (cap. VIII §7).
 
 Cosa cambia in tutti i rami: con il drago via l'orda perde lo sprone e si
 sfalda (Scena 13, primo box); il sangue di Skullcrusher sopravvive comunque,
@@ -439,7 +442,7 @@ Scena 12, Momento 5: *«Si dà a chi è rimasto, anche quando non bastava.»*
 
 ---
 
-## §4 · Atti II-IV — L'incudine, il Rubino, lo strappo
+## §4 · Atti II-IV — L'incudine, il Rubino, il salto
 
 **Scena 12, il Rituale** (cap. V Scena 12). Il rito non si fallisce: si
 gioca nella voce che l'esito ha scelto (§3). Prima di cominciare, una cosa da
@@ -463,20 +466,22 @@ Hella non ha chiamato nessuno. Il lampo è un'altra
 scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
 *protezione* lanciata alla vista del drago.
 
-**cap. VII Scena 1, lo strappo.** Si legge subito dopo il terzo box della Scena
-13. Poi i tiri:
+**cap. VI Scena 13-bis, il salto.** Subito dopo la chiusa di Moradin. La
+regia passo per passo è nella scena, e in stampa nel fascicolo `SALTO-DM`. Qui
+solo i due tiri:
 
-- **Volontà CD 15**, tutti tranne Thorik, che è immune: chi fallisce arriva
-  frastornato per 1 round, e lo paga alla Scena 2, la serata dopo;
-- **Tempra CD 20 per Artemis**, il pegno di carne: fallita, un livello
-  negativo fino all'alba successiva e affaticato; superata, solo affaticato.
-  
+- **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: affaticato
+  comunque; fallita, anche un livello negativo. Tutti e due si segnano sulla
+  scheda di Artemis, quella coperta, e durano fino all'alba successiva
+  all'arrivo;
+- **l'iniziativa**, per l'ordine di scelta delle gemme: Thorik non tira e
+  sceglie per primo.
 
-Segna i risultati. Il tempo nel filo non passa: la Scena 2 riparte da qui.
+La **Volontà CD 15** dello strappo stasera non si tira: resta all'arrivo,
+«Il Ritorno a Hammerfist» Scena 1, la serata dopo le tre coi nani delle gemme.
 
-**Lo stop.** Dopo i tiri ci si ferma. L'ultima riga detta è quella del box
-dello strappo: *«Siete tornati, e siete tornati nel momento peggiore.»* Non
-aggiungere niente.
+**Lo stop.** Ci si ferma quando hai girato le schede delle due gemme rimaste e
+detto i due nomi (passo 10 della regia del salto). Non aggiungere niente.
 
 ---
 
@@ -500,23 +505,24 @@ Si trascrive **sul ramo del gruppo**.
 | ☐ | La prima frase di Aegis Fang allo Stage 1 | |
 | ☐ | Il torque: al collo di Thorik, o murato nell'incudine | |
 | ☐ | Il tono del Rubino | |
-| ☐ | La Volontà dello strappo: chi è frastornato | |
-| ☐ | La Tempra di Artemis: livello negativo sì o no | |
+| ☐ | Le gemme: chi ha preso quale, in che ordine; le due rimaste, e se la viola è fra loro | |
+| ☐ | La Tempra di Artemis: livello negativo sì o no (affaticato comunque), segnato sulla sua scheda | |
 | ☐ | Cosa resta di incantesimi, usi e cariche: è la tabella di «Il Ritorno a Hammerfist» §0 | |
 | ☐ | I PX di Hella (§7) | |
 
 **Echi da armare**, se il tavolo li ha prodotti (proposte: il DM decide quali
 e con che sigla): la frase del finisher; la prima frase dell'ascia, che a
-Hammerfist qualcuno ripeterà storta (cap. IX §7); Hald sulle mura, se i PG gli
+Hammerfist qualcuno ripeterà storta (cap. VIII §7); Hald sulle mura, se i PG gli
 hanno parlato dello zio; la runa nata dal martello di Balvar, se ha colpito.
 
 ---
 
 ## §6 · Il salto verso l'ARC-08
 
-La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo)
-arriva dal lavoro sul ponte ARC-07→ARC-08, dopo il voto alla cieca del DM.
-Finché non c'è, si legge cap. VII Scena 1 e la serata si chiude lì.
+La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo) è
+quella votata alla cieca dal DM il 25/11, ed è in cap. VI Scena 13-bis; in
+stampa, il fascicolo `SALTO-DM`. La serata si chiude lì (§4, «Lo stop»).
+«Il Ritorno a Hammerfist» Scena 1, lo strappo, apre la serata dopo le tre coi nani delle gemme.
 
 ---
 
@@ -550,7 +556,7 @@ conti stanno sotto i 104.999: per Hella stasera non c'è un tetto da applicare.
 I numeri esatti li dà la tabella dei PX della DMG sul giocato, come nel log
 della sessione 6; i «≈» del master valgono per un gruppo di quattro di 13°.
 
-I PX di cap. VII (1.000 per il ritorno e la Manifestazione, 2.000 per il
+I PX di «Il Ritorno a Hammerfist» (1.000 per il ritorno e la Manifestazione, 2.000 per il
 completamento dell'arco) non si danno stasera: la Manifestazione è la Scena
 2, la serata dopo, e i 1.000 del ritorno si danno tutti lì, quando il ritorno è
 compiuto («Il Ritorno a Hammerfist» §8 A).
@@ -693,7 +699,7 @@ Uno per master: il picco che il DM sa in anticipo, e che non manda di fretta.
 | «Il Ritorno e gli Affreschi» | **La Visione Condivisa** dei Quattro Eroi (§5) | l'unico momento dell'arco in cui i quattro vedono **la stessa cosa** |
 | «La Resurrezione di Hella» | **Hella apre gli occhi** (§7) | tre sessioni di lutto si chiudono in una riga. Non aggiungere niente dopo |
 | cap. IV | **Il colpo finale del duello** (Scena 11): chi abbatte Skullcrusher, e *«com'è che lo fai?»* | il drago di mille anni fa cade per mano loro, o fugge ferito. Il gesto di Thorgrim con l'ascia di Thorik (Scena 4) è già stato giocato |
-| cap. VII | **La manifestazione** (§4) | la disfatta che si ribalta davanti a chi l'aveva già data per persa |
+| «Il Ritorno a Hammerfist» | **La manifestazione** (§4) | la disfatta che si ribalta davanti a chi l'aveva già data per persa |
 
 ⚠️ **La regola**: un beat che non sa qual è il suo picco lo brucia correndo. Se la
 serata è in ritardo, **si taglia altro** — non questo.
@@ -1478,7 +1484,7 @@ alla vittoria nella battaglia antica**. È adesso.
 | **Thorik** | irradia **+4 di morale** ad attacchi e tiri salvezza per ogni nano che lo veda |
 | **I nemici dei nani** | **Volontà CD 20** o **scossi** per 1 minuto |
 
-⏱️ **Durata e cadenza**: dura **fino all'alba del giorno dopo** la prima volta, quindi i PG arrivano a cap. VII con *Possenza Divina* e *Protezione dal Male* ancora addosso; e da allora
+⏱️ **Durata e cadenza**: dura **fino all'alba del giorno dopo** la prima volta, quindi i PG arrivano a «Il Ritorno a Hammerfist» con *Possenza Divina* e *Protezione dal Male* ancora addosso; e da allora
 resta alla Corona come potere **1/settimana**. È la cosa che la Corona sa fare
 da quando ha preso la terza pietra, e non una ricarica. L'Aura viene dal rito,
 non dal ritorno, e non aspetta che la Corona sia completa.
@@ -1539,7 +1545,7 @@ che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
 \page
 
-# VI · Il Rubino e il ritorno
+# VI · Il Rubino e il salto
 
 {{note
 ##### ⚠ SOLO DM
@@ -1550,7 +1556,8 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 **In scena** — Dove: l'incudine — Chi: nessuno
 
-L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri.
+L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri. La
+terza è la chiusa di Moradin, votata alla cieca da Jfs il 25/11; subito dopo viene il salto (Scena 13-bis).
 
 > **Read-aloud — l'incudine, 1 di 3: la profezia compiuta.** *L'orda,
 > senza generale e senza drago a spronarla, si sfalda come sabbia, e
@@ -1566,22 +1573,150 @@ L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri.
 > momento in cui ognuno di voi ha scelto. La pietra li tiene tutti, uno per
 > uno, come si tiene una cosa che servirà.*
 
-> **Read-aloud — l'incudine, 3 di 3: la voce.** *Poi una voce, come
-> una campana che batte una volta sola: «Ben fatto, figli miei. Avete salvato
-> la fortezza come doveva accadere. Avete chiuso il cerchio.» Nessuno ha visto muoversi una bocca:
-> la voce è nei denti, e ci resta. La luce comincia a tirare e vi porta via, verso
-> casa, verso una fortezza che brucia mille anni più in là.*
+> **Read-aloud — l'incudine, 3 di 3: la voce.** *Poi una voce,
+> come una campana che batte una volta sola: «Ben fatto, figli miei. Avete
+> salvato la fortezza come doveva accadere. Avete chiuso il cerchio. Questo
+> ferro l'ho messo io sul fuoco, e stamattina l'avete battuto voi, davanti a
+> tutti. Quello che è battuto non torna minerale. Ora andate: la luce del Rubino non ha finito.» Nessuno ha visto muoversi una bocca. La voce è nei
+> denti, e ci resta.*
 
 ✏️ *I lampi della battuta 2 si adattano a quello che il tavolo ha fatto davvero:
 gli alberi in marcia sono i Treant di Hella, e se non hanno caricato il lampo è
 un'altra scelta sua. Se Zog'tar è uscito vivo dalla tenda, il generale non cade:
 si inginocchia. Il resto non si tocca.*
 
+### SCENA 13-bis — Il salto: la caduta e le sei gemme
+
+**In scena** — Dove: la caduta — Chi: nessuno
+
+ Il Rubino porta i quattro avanti
+di mille anni, e il suo ultimo fuoco si divide in sei gemme. Ogni gemma porta
+a uno dei sei eroi di Hammerfist del 1372 (Borin, Dara, Harbek, Nala,
+Ragnhild, Yrsa): l'essenza di chi la sceglie entra nel corpo di quel nano, e
+ci resta per le tre serate coi pregen, da `ARC08-DEF-1` in poi. Il ritorno nei
+corpi dei PG è al Cuore della Montagna («Il Ritorno a Hammerfist», Scena 1). La regia stampabile,
+con le pietre di vetro e i tempi, è il fascicolo `SALTO-DM` della serata.
+
+**La regia, in dieci passi.**
+
+1. Box 1 e 2 della Scena 13.
+2. La chiusa di Moradin (box 3 della Scena 13).
+3. **Il pegno di carne, alla partenza**. Artemis,
+   l'unico che non è un nano, tira **Tempra CD 20**. Se la fallisce prende
+   **un livello negativo**; affaticato lo è **in ogni caso**. Tutti e due si
+   segnano **sulla scheda di Artemis**, che resta coperta, non sul nano che
+   il giocatore muove nelle serate dei pregen. Durano fino all'alba
+   successiva all'arrivo al Cuore della Montagna («Il Ritorno a Hammerfist», Scena 1).
+4. I tre box della caduta, di fila.
+5. Le schede dei PG si girano a faccia in giù; sei pietre di vetro in mezzo
+   al tavolo, una per colore.
+6. **Thorik sceglie per primo**, con tutte e sei le gemme davanti: il Rubino
+   è sulla sua fronte. Gli altri tre tirano l'iniziativa del loro PG e
+   scelgono in quell'ordine (a parità il modificatore più alto, poi si
+   ritira; SRD).
+7. A chi è di turno il DM legge le frasi delle gemme **ancora sul tavolo**,
+   toccando la pietra: sei al primo, cinque al secondo, quattro al terzo, tre
+   al quarto. Non si ritira la mano.
+8. Quando tutti hanno scelto, ognuno sente il suo box del corpo nuovo,
+   nell'ordine di scelta.
+9. Ognuno riceve la scheda e la carta del nano della sua gemma
+   (`ARC08-15`); le schede si girano insieme, e ognuno dice il nome che legge.
+10. Il DM gira le schede delle due gemme rimaste e dice i due nomi. Quei due
+    eroi li muove lui, sullo sfondo (`ARC08-DEF-1` §0-bis, «Sei eroi, quattro
+    giocatori»). **Se nessuno prende la viola**, Dara la muove il DM come
+    guida del gruppo di ricognizione: porta il gruppo sul crinale, ma dove
+    andare lo decidono i giocatori.
+
+La Volontà CD 15 dello strappo resta all'arrivo («Il Ritorno a Hammerfist», Scena 1). Non si
+dice quante serate dura, che cosa trovano i PG dopo, né chi c'è dietro una
+gemma prima del passo 8.
+
+
+> **Read-aloud — la caduta, 1 di 3: la piena.** *Prima viene il
+> caldo, sulla faccia, come quando si apre la bocca di una fornace. La luce
+> del Rubino riempie il cortile fino ai merli, rossa, e dentro quella luce i
+> piedi non toccano più. Poi la montagna trema dalle radici, e la luce parte.
+> Vi porta con sé come una piena porta i tronchi: gli alberi del bosco si
+> piegano fino a terra al vostro passaggio, le voci dei nani restano
+> indietro, e non c'è niente a cui tenersi. Sotto di voi le stagioni girano
+> come i raggi di una ruota. Un nano posa una pietra, e suo nipote ne posa
+> cento sopra la sua.*
+
+> **Read-aloud — la caduta, 2 di 3: la fortezza che cresce.**
+> *Hammerfist, quella che avete difeso stamattina, cresce come cresce una
+> cosa viva. Mette torri. Perde un bastione e lo rifà più largo; scava, si
+> alza, butta fuori guglie dalla roccia. I cortili si riempiono e si vuotano
+> di gente che ha appena il tempo di invecchiare. La targa di bronzo accanto
+> alla porta, lucida un momento fa, si fa bruna, poi nera, e le lettere non
+> si leggono più. Gli inverni le passano sopra a centinaia, e fanno un rumore
+> solo, lungo, di vento.*
+
+> **Read-aloud — la caduta, 3 di 3: sei.** *Poi la luce del
+> Rubino rallenta, o siete voi. Il suo potere vi ha portati tutti e quattro
+> attraverso tutto questo, e adesso si consuma. Davanti a voi la luce si
+> assottiglia, trema, e si divide. Sei fasci, aperti a ventaglio, a distanza
+> uguale: uno bianco, uno azzurro, uno viola, uno color del rame, uno grigio
+> come il fumo, uno bruno. A guardarli bene, ogni fascio finisce in un punto
+> fermo e duro, che la luce attraversa. Sei gemme. È l'ultimo fuoco del
+> Rubino, spartito in sei, e ognuna brucia per conto suo.*
+
+**Le sei gemme.** Si leggono a chi è di turno, toccando la pietra.
+
+| Gemma | Frase |
+|---|---|
+| bianca | *Fuliggine sulle dita, e l'umido che esce dai muri: una stanza sotto terra, piena di cose scritte che nessuno scende più a leggere. Dopo il buio, la luce del giorno fa male come un rumore.* |
+| azzurra | *Una sala piena che ride, e il caldo di tanta gente vicina. Una delle risate arriva un momento dopo le altre: è di chi, mentre rideva, ascoltava il tavolo accanto.* |
+| viola | *Roccia fredda sotto gli stivali, in cima a una cresta, e vento sugli zigomi. Sotto c'è tutta la valle, lontana e piccola. Due occhi la guardano da ore, e non hanno fretta.* |
+| color rame | *Qualcosa di alto legato alla schiena, da così tanti anni che, senza, la schiena non sa più stare dritta. Dietro, rumore di passi in una fila: sono molti, e tengono il tempo dei tuoi.* |
+| grigia come il fumo | *Ferro caldo e pietra bagnata, sotto un arco. I piedi sono piantati larghi, e stanno bene così. Di qui non è mai passato nessuno che non dovesse.* |
+| bruna | *Polvere sotto le unghie, e odore di lucerne. Ginocchia che sentono la pioggia in anticipo, consumate sempre sulla stessa pietra; si alzano lo stesso, senza appoggiarsi.* |
+
+**Il corpo nuovo.** Ogni box va al giocatore del suo PG, davanti a tutti,
+nell'ordine in cui hanno scelto.
+
+> **Read-aloud — il corpo nuovo, Thorik e l'ascia.**
+> *Per te il viaggio finisce di colpo, Thorik. La tua essenza è attirata
+> verso un altro corpo, e ci arriva come un martello che trova l'incudine:
+> un colpo solo, e sei fermo. La prima cosa che manca è un suono. L'ascia
+> non canta. Non c'è, e la destra, chiusa per abitudine, stringe aria. Poi
+> manca il resto: la Corona sulla fronte, il Peso nel petto. Quello che c'è,
+> invece, è di qualcun altro. Un altro fiato. Un'altra schiena. In bocca, il
+> sapore di una cena che non hai mangiato. Quel corpo ha un nome suo. Qualcuno, lì accanto, lo dice.*
+
+> **Read-aloud — il corpo nuovo, Tordek in tre respiri.**
+> *Tordek. Tre respiri. Il primo è ancora tuo, nella luce rossa. Il secondo non lo è
+> già più: il respiro entra
+> in un petto fatto in un altro modo, dove c'è già un fiato che ha il suo
+> passo. Al terzo sei in piedi su una pietra vera, ma le gambe hanno
+> un'altra misura e il pavimento non è dove l'hai sempre trovato. Barcolli,
+> e per restare in piedi ti appoggi a un muro. La mano contro il muro non è
+> la tua: altre nocche, altri calli, nessun Braciere al polso. Di un corpo
+> solo avevi fatto un attrezzo che conoscevi a occhi chiusi. Questo non lo
+> conosci. È di un altro, è vivo, è caldo, e adesso lo abiti tu.*
+
+> **Read-aloud — il corpo nuovo, Hella come un seme.** *Sei già
+> morta una volta, Hella, e ti sei già svegliata in una carne rifatta. Questo
+> è diverso. Tu scendi piano, come scende un seme, e dove ti fermi c'è già
+> qualcuno: un corpo intero, caldo, che respirava da prima di te. E ci entri, piano. Poi lo stupore, tutto
+> insieme. Lungo le braccia non risponde nessuna radice. Sul petto non pesa
+> la Collana, e accanto alla gamba non c'è Durik. C'è un altro sangue, più
+> svelto. Altre mani. Addosso, l'odore di una vita che non è la tua. Non sei
+> più tu, e sei sveglia.*
+
+> **Read-aloud — il corpo nuovo, Artemis buttato giù.** *Tu
+> non sei di questa pietra, Artemis, e la luce del Rubino se n'è accorta. Gli altri li ha lasciati posare; te la luce tiene un momento di più, ti rigira, e poi ti butta giù di traverso, come si butta un osso. La
+> tua essenza è attirata verso un altro corpo, che non è fatto come il tuo.
+> Il pavimento è troppo vicino. Le spalle sono larghe, le gambe corte e
+> piantate, e ogni passo ha un peso che i tuoi non hanno mai avuto. Sul dito
+> l'Anello non c'è: c'è il dito, nudo, per la prima volta da quando si è
+> legato a te. Qui non hai ali. Hai due mani forti, che non hai mai visto.*
+
 
 - **Attivazione gemme**: portale aperto da Topazio+Smeraldo; il **Rubino
   si accende SOLO ORA** e diventa il motore del ritorno al 1372.
-- **Raccordo**: → riemersione al **Cuore della Montagna**, Giorno 3
-  dell'assedio del 1372. La **cucitura** è il **cap. VII**.
+- **Raccordo**: → il salto e le sei gemme (Scena 13-bis), le tre serate coi
+  pregen (da `ARC08-DEF-1` in poi), poi la riemersione al **Cuore
+  della Montagna**, Giorno 3 dell'assedio del 1372. La **cucitura** è il **«Il Ritorno a Hammerfist»**.
 - ► **Esito**: il **tono del Rubino** dipende da come è finito il duello (§7).
   Corona ora a **3 gemme accese**.
 
@@ -1590,80 +1725,7 @@ si inginocchia. Il resto non si tocca.*
 
 \page
 
-# VII · Lo strappo fra le ere
-
-{{note
-##### ⚠ SOLO DM
-Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
-}}
-
-### SCENA 1 — Lo strappo fra le ere
-
-**In scena** — Dove: lo strappo — Chi: nessuno
-
-Si legge subito dopo l'ultimo box di cap. IV, quello in cui la luce comincia a
-tirare: l'accensione del Rubino e la voce di Moradin stanno là, nelle tre
-battute della Scena 13. Qui c'è solo il filo, e nessuna azione.
-
-> **Read-aloud — lo strappo, il filo.** *Il rosso vi stringe in
-> un filo tirato attraverso mille anni, e non fa male: è una vertigine calda, in
-> cui le cose accadono al contrario. Il drago risale in cielo, il generale si
-> rialza dalla polvere, le mura anneriscono di secoli in pochi battiti, e un re
-> torna polvere mentre la sua stirpe arriva fino a un altro re, steso su una
-> pietra. Poi fumo, e il rombo di una battaglia. Siete tornati, e siete tornati
-> nel momento peggiore.*
-
-All'arrivo, **Volontà CD 15** o frastornati 1 round (§2, Zona 1). Chi la
-fallisce arriva con gli altri, ma resta frastornato mentre gli altri fanno il
-loro primo gesto (Scena 2). Thorik non tira: la *Mente Vuota* della Corona lo
-rende immune agli effetti mentali, e la pagina a tre gemme che il giocatore ha
-in mano lo dice. Il suo primo ordine da portatore della Corona arriva sempre
-col primo gesto della Scena 2, nel giro dei gesti.
-
-**Il pegno di carne**. All'arrivo
-Artemis, l'unico dei quattro che non è un nano, tira anche **Tempra CD 20**.
-Se la fallisce prende **un livello negativo** fino all'alba successiva, ed è
-**affaticato**; se la supera è solo affaticato. L'alba successiva è la prima
-dopo l'arrivo: i quattro arrivano il Giorno 3 dell'assedio (`ARC08-11`), ed è
-quella del giorno dopo. Tutto quello che si gioca il giorno dell'arrivo,
-Artemis lo gioca col pegno addosso.
-
-- *Il livello negativo* `[SRD: Energy Drained]`: −1 ai tiri per colpire, ai
-  tiri salvezza, alle prove di abilità e alle prove di caratteristica; 5
-  punti ferita in meno; −1 al livello effettivo, per la potenza, la durata e
-  la CD di incantesimi e capacità speciali; un incantatore perde anche un
-  incantesimo o uno slot del livello più alto che può lanciare. Qui **non
-  diventa permanente**: all'alba successiva se ne va da solo, senza il tiro
-  di Tempra che l'SRD chiede dopo 24 ore.
-- *Affaticato* `[SRD: Fatigued]`: −2 a Forza e Destrezza, e non può correre
-  né caricare; passa con otto ore di riposo completo. Affaticato su
-  affaticato dà **esausto**: se Artemis fa o subisce qualcosa che affatica,
-  passa a metà velocità e a −6 a Forza e Destrezza, e dopo un'ora di riposo
-  completo torna affaticato `[SRD: Exhausted]`.
-- *Che cosa li toglie.* *Ristorare inferiore* toglie l'affaticato e non il
-  livello negativo `[SRD: Lesser Restoration]`: lo lancia Hella, se le resta.
-  *Ristorare* toglie tutti e due `[SRD: Restoration]`, in tre round, e nel
-  gruppo viene solo dalle pergamene comprate da Brynja (cap. IV, «Cosa hanno
-  comprato»), lette da Artemis con Usare Oggetti Magici CD 27. Sono le
-  stesse che rialzano Re Thorek (Scena 3): quella letta per Artemis al re
-  non resta.
-
-Thorik, Tordek e Hella non pagano niente: per loro il Rubino paga, ed è
-speso.
-
-
-**Che cosa torna con loro.** Tutto quello che portano addosso, comprato al
-banco della fucina compreso: pozioni, pergamene, bacchette, rune, come l'ascia
-e lo scudo del capo fabbro (cap. IV §6).
-La ricchezza si riconta nell'ARC-08.
-
-
----
-
-
-\page
-
-# VIII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude
+# VII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude
 
 {{note
 ##### ⚠ SOLO DM
@@ -1743,7 +1805,7 @@ Indipendente dall'esito (si somma):
 
 \page
 
-# IX · Dopo la serata: PX ed echi
+# VIII · Dopo la serata: PX ed echi
 
 {{note
 ##### ⚠ SOLO DM
@@ -1941,7 +2003,7 @@ questa tabella.
 | **Cavalieri dei lupi** | il primo e l'ultimo blocco | il worg qui sotto. Goblin in sella: combattente 1, Ascoltare e Osservare +2 |
 | **Vedette goblin** | complicazione 4 | goblin SRD (GS 1/3): Ascoltare e Osservare +2, scurovisione 18 m |
 | **Squadrone di 6 hobgoblin** | complicazione 6 | a 24 m; manda il corridore. Nello skill challenge sente con Ascoltare e Osservare +2 (Scena 6); se combatte, ha i numeri della pattuglia dei tre fallimenti, qui sotto |
-| **Ronda di orchi** | accorre alla tenda e agli scontri (Scene 6 e 8) | quattro orchi della ronda, qui sotto (gli stessi di cap. VII A.1), col loro sergente |
+| **Ronda di orchi** | accorre alla tenda e agli scontri (Scene 6 e 8) | quattro orchi della ronda, qui sotto (gli stessi di «Il Ritorno a Hammerfist» A.1), col loro sergente |
 | **La pattuglia dei tre fallimenti** | skill challenge | otto hobgoblin guerrieri di 4° livello, EL 10, qui sotto; ogni round 1d6, con 1 uno corre alla tenda |
 | **Treant di Adamantio** | la Collana di Hella (Scene 5, 8, 10, 11) | qui sotto in breve; la scheda intera è in «La Resurrezione di Hella» A.2 |
 | **Wyvern** (2, scalatura per un gruppo di 13°) | scortano il drago dal round 2 (Scena 11) | qui sotto |

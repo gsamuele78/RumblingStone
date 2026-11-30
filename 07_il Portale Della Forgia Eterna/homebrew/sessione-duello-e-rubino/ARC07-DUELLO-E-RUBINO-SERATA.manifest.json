@@ -1,7 +1,7 @@
 {
   "brand": "RUMBLING STONE · ARC-07 · IL PORTALE DELLA FORGIA ETERNA",
   "title": "Il Duello e il Rubino",
-  "subtitle": "Hammerfist mille anni fa · il drago sopra le mura · il Rituale della Forgia Eterna · lo strappo fra le ere",
+  "subtitle": "Hammerfist mille anni fa · il drago sopra le mura · il Rituale della Forgia Eterna · il salto del Rubino",
   "banner": "BOOKLET DELLA SERATA",
   "meta": "Sessione D&D 3.5 di circa tre ore per 4 personaggi di 13° livello · Faerûn, ≈372 DR · Campagna privata RumblingStone · regia della serata, cast e voci, la mappa del cortile, il duello con Skullcrusher ripreso a metà, il Rituale, il Rubino, lo strappo, la tabella delle ferite",
   "header": "La serata: dal colpo di Artemis sul drago allo strappo fra le ere, con stop dopo i tiri dello strappo.",
@@ -94,36 +94,26 @@
       "scena": 12
     },
     {
-      "title": "VI · Il Rubino e il ritorno",
+      "title": "VI · Il Rubino e il salto",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
-        "SCENA 13"
+        "SCENA 13 —",
+        "SCENA 13-bis"
       ],
-      "quando": "tre box di fila, senza tiri",
+      "quando": "le due battute dell'accensione, la chiusa di Moradin, la Tempra di Artemis, i tre box della caduta, le sei gemme e i corpi nuovi. La serata si ferma qui",
       "ruolo": "gioco",
       "scena": 13
     },
     {
-      "title": "VII · Lo strappo fra le ere",
-      "file": "../../ARC07-DEF-5-RITORNO-HAMMERFIST.md",
-      "tag": "dm",
-      "sezioni": [
-        "SCENA 1 — Lo strappo fra le ere"
-      ],
-      "quando": "subito dopo il terzo box del Rubino: un box, la Volontà CD 15, la Tempra CD 20 di Artemis, e lo stop",
-      "ruolo": "gioco",
-      "scena": 14
-    },
-    {
-      "title": "VIII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude",
+      "title": "VII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude",
       "file": "../../PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md",
       "tag": "dm",
       "quando": "durante il duello si segnano le ferite; a fine duello l'esito diventa la ferita di Fauci di Palude",
       "ruolo": "fuori-serata"
     },
     {
-      "title": "IX · Dopo la serata: PX ed echi",
+      "title": "VIII · Dopo la serata: PX ed echi",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -187,12 +177,12 @@
       "scena": 12
     },
     {
-      "titolo": "^SCENA 13",
+      "titolo": "^SCENA 13 —",
       "ruolo": "gioco",
       "scena": 13
     },
     {
-      "titolo": "^SCENA 1 — Lo strappo",
+      "titolo": "^SCENA 13-bis",
       "ruolo": "gioco",
       "scena": 14
     },

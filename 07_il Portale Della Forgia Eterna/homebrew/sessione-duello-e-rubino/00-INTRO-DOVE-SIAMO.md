@@ -18,8 +18,9 @@
 La deflagrazione con *Eldritch Spear*, da 72 m, ha colpito Skullcrusher; i
 danni non sono stati tirati. Si tirano adesso, subito dopo il box, e poi si
 va avanti con il duello (`01-REGIA-SERATA.md` §2). Poi, nell'ordine: il
-Rituale della Forgia Eterna, il Rubino, lo strappo fra le ere. La serata si
-chiude sul filo rosso di `DEF-5` Scena 1.
+Rituale della Forgia Eterna, il Rubino, il salto con le sei gemme. La serata
+si chiude quando ognuno ha in mano la scheda del nano della sua gemma (`DEF-4`
+Scena 13-bis).
 
 **Lo stato da segnare, prima del primo tiro**, dal log della sessione 6<!-- apparato -->
 (`campaign/sessions/2026-11-20_session-6.md`, sul ramo del gruppo)<!-- /apparato -->:
@@ -54,6 +55,6 @@ Il resto, con le domande da fare al tavolo, è nella tabella della regia, §1.
 |---|---|---|
 | `00-FOGLIO-DELLA-SERATA.md` | ⚠ DM | accanto allo schermo, per tutta la serata |
 | `01-REGIA-SERATA.md` | ⚠ DM | da leggere prima, da tenere aperto durante |
-| `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, Scene 11-13, §6-8, Appendici A.1-bis, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
-| `ARC07-DEF-5-RITORNO-HAMMERFIST.md`, §3, Scena 1 | ⚠ DM | l'ultimo box della serata |
+| `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, Scene 11-13-bis, §6-8, Appendici A.1-bis, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
+| il fascicolo `SALTO-DM` | ⚠ DM | il salto stampato: regia, testi, gemme e nani |
 | `PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md` | ⚠ DM | aperto durante il duello, per segnare le ferite |

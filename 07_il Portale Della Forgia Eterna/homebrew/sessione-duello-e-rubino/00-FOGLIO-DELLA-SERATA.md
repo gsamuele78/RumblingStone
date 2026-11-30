@@ -8,9 +8,9 @@ Una pagina sola, da tenere aperta accanto allo schermo. Non aggiunge niente al m
 
 - **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6; mappa M7-B in `../sessione-notte-e-alba/09-M7B-CORTILE.md`): Skullcrusher il Vecchio e due viverne, EL 17. Balvar è morto: il drago combatte a −2 e fugge a metà dei pf.
 - **Il Rituale della Forgia Eterna** (`DEF-4` Scena 12): il Rubino sull'incudine, Aegis Fang che parla, l'Aura, il torque del re.
-- **Il Rubino** (`DEF-4` Scena 13): tre box di fila, senza tiri.
-- **Lo strappo** (`DEF-5` §3, Scena 1): un box, la Volontà CD 15, la Tempra CD 20 di Artemis.
-- **Il salto verso l'ARC-08**: non ancora scritto. La serata si chiude sullo strappo (`01-REGIA-SERATA.md` §6).
+- **Il Rubino** (`DEF-4` Scena 13): tre box di fila, senza tiri; il terzo è la chiusa di Moradin.
+- **Il salto** (`DEF-4` Scena 13-bis; in stampa il fascicolo `SALTO-DM`): la Tempra CD 20 di Artemis alla partenza, i tre box della caduta, le sei gemme, i corpi nuovi. La serata si chiude qui `[CANONE — DM 2026-11-30]`.
+- **Lo strappo** (`DEF-5` Scena 1): non stasera. Si legge all'arrivo, dopo le tre serate coi nani delle gemme, con la Volontà CD 15.
 
 **Segreti e indizi**, da far uscire dove capita
 
