@@ -215,8 +215,8 @@ B1 (not yet written), not in this tracker.
 | PG sabotage Centaur/Loxo → revolt | −480 horde |
 | PG defeat Regiarix at Lhesper | −1 dragon, −2 Razorfiend |
 | PG defeat Ozyrrandion at Tower | −1 dragon |
-| PG kill Fauci di Palude at Hammerfist (D10 alternate branch, before he flees under 50 hp) | −1 dragon (removed from Rethmar pool entirely) |
-| Fauci di Palude flees under 50 hp (D10 **default** branch — Hammerfist Schede §1 Tattiche) | No change to horde total; he is simply absent from Rethmar unless a later narrative hook brings him back (piano ARC-08 C2/EVENT-DECK, not yet written) |
+| PG kill Fauci di Palude at Hammerfist (D10 alternate branch, before he flees under 112 hp) | −1 dragon (removed from Rethmar pool entirely) |
+| Fauci di Palude flees under 112 hp, one third of 337, after drinking his *cure serious wounds* potions under 150 hp (D10 **default** branch — `ARC08-02` §1, Fauci, Morale `[CANONE — DM 2026-11-15]`) | No change to horde total; he is simply absent from Rethmar unless a later narrative hook brings him back (piano ARC-08 C2/EVENT-DECK, not yet written) |
 
 **Worst-case horde at Rethmar:** ~12,700 | **Best-case (all PG
 sabotages):** ~7,200
