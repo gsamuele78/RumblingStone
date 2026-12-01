@@ -117,7 +117,7 @@ Con poco tempo per leggere: §0, §0-bis, Scene 2 e 3, Appendice A.
 | il tono del Rubino | §7 |
 | **la notte del barile** (`DEF-4` Scena 6, variante del barile): chi è morto nel fuoco fra Zog'tar, Balvar, il sacerdote e Grask, se il corno ha suonato, se Zog'tar è uscito dal fuoco davanti ai suoi | §7. Nel 1372 non cambia nessuna scena di questo master. Se Balvar è morto, la lastra col nome di Hald aspetta fra le ceneri fino all'ARC-09 |
 | se Re Thorek I ha dato il torque a Thorik, o se la Scena 12 è saltata e il torque è murato nell'incudine | Scena 2, la scheda di Re Thorek. Murato, lo tirano fuori i nani del 1372 quando riconoscono la Corona (`DEF-4` Scena 12): lo porta a Thorik uno dei dieci capi, dopo il passaggio di consegne |
-| se Thorik ha chiesto contro Zog'tar la **Benedizione della Forgia** (`DEF-4` Scena 8) | Scena 2 e 3: senza riposo è ancora **affaticato**, −2 a Forza e Destrezza, e non può correre né caricare (SRD). Al varco ci va a passo normale |
+| se Thorik ha chiesto contro Zog'tar la **Benedizione della Forgia** (`DEF-4` Scena 8) | Scena 2 e 3: senza riposo è ancora **affaticato**, −2 a Forza e Destrezza, e non può correre né caricare (SRD). Al varco ci va a passo normale. Il salto del Rubino vale come una notte di sonno (`ARC08-11` §3.2-bis): nell'ARC-08 arriva senza l'affaticato `[CANONE — DM 2026-12-01]` |
 | come Tordek ha usato la Cintura contro Zog'tar: tutte le cariche (la Cintura l'ha «assaggiata») o una o due (disciplinata) (`DEF-4` Scena 8) | §7 |
 | se i **Treant** chiamati all'alba sono ancora in campo, e quanti semi restano | Scena 2, il gesto di Hella (la riga dei Treant) |
 | quali incantesimi restano a Hella: *muro di pietra*, *muro di spine*, *ristorare inferiore* | Scena 3, «Se i PG…»: la porta e le cure del re |
@@ -882,12 +882,12 @@ e nella Guida DM.
 
 | Mossa | Risposta del modulo |
 |---|---|
-| **Vogliono riposare prima di combattere** | Impossibile: sono materializzati **in mezzo** all'ultima resistenza, le porte già cedute. Il riposo è dall'altra parte della battaglia (ARC-08) |
+| **Vogliono riposare prima di combattere** | Impossibile: sono materializzati **in mezzo** all'ultima resistenza, le porte già cedute. Il riposo è dall'altra parte della battaglia (ARC-08). Il salto ha già valso una notte (`ARC08-11` §3.2-bis); un'altra no |
 | **Vogliono curare o salvare Re Thorek subito** | Scena 3, «Se i PG…», la prima riga |
 | **Chiudono la porta, o inseguono gli orchi nel corridoio** | Scena 3, «Se i PG…». Sul lato ARC-07, dopo gli hobgoblin della Scena 3, la caverna resta sgombra: la prossima ondata, i bugbear, è dell'ARC-08 |
 | **Chiedono conto del viaggio a Dana o a Re Thorek** | Nessuno sa del viaggio temporale: è un segreto di Moradin. Dana lo legge come profezia compiuta. I PG possono rivelare o tacere: rivelare rafforza il mito (Custodi Eterni), tacere lo rende leggenda ancora più grande |
 | **Madre Dana cade, o non può aprire il portale** | La caverna ha un solo ingresso, e fuori c'è l'orda. Il portale lo apre allora una delle **Cantitrici della Pietra**, le chieriche-barde che Dana guida (chierica 8 / barda 4, GS 12; i loro incantesimi sono spesi sulle mura come quelli di Dana, Scena 3), in ginocchio fra i capi dello schieramento<!-- apparato --> (Guida DM dell'ARC-08, PNG Alleati; Appendice A.7)<!-- /apparato -->, più lente e con la voce che trema `[CANONE — DM 2026-10-15, D91]`. Dana a terra perde 1 pf a round finché un nano non la stabilizza con Guarire CD 15 (SRD), e il primo che ci prova è uno dei capi: Dana cade, non muore `[CANONE — DM 2026-10-18]`. L'ARC-08 comincia uguale, con un'ombra in più |
-| **Si fermano a curarsi dopo la pulizia** | Dana e le Cantitrici hanno speso tutto sulle mura (Scena 3): l'unica cura che resta è il *muro di pietra* di Dana convertito, se non l'ha già lanciato. Le cure sono quelle del gruppo, nel round che serve ad aprire il portale. Fermarsi di più costa: ogni 10 minuti Fauci abbatte una torre della Porta Ovest, e l'ARC-08 comincia con una torre in meno `[CANONE — DM 2026-10-12, D77]`. Dopo sei torri, cioè un'ora, la Porta Ovest cade: dormire nella caverna si può, ma l'ARC-08 si apre sulla riga «breccia aperta» del §0-bis, e quel sonno è il primo riposo, quindi il livello si prende lì (§8) `[CANONE — DM 2026-10-18]` |
+| **Si fermano a curarsi dopo la pulizia** | Dana e le Cantitrici hanno speso tutto sulle mura (Scena 3): l'unica cura che resta è il *muro di pietra* di Dana convertito, se non l'ha già lanciato. Le cure sono quelle del gruppo, nel round che serve ad aprire il portale. Fermarsi di più costa: ogni 10 minuti Fauci abbatte una torre della Porta Ovest, e l'ARC-08 comincia con una torre in meno `[CANONE — DM 2026-10-12, D77]`. Dopo sei torri, cioè un'ora, la Porta Ovest cade: dormire nella caverna si può, ma l'ARC-08 si apre sulla riga «breccia aperta» del §0-bis `[CANONE — DM 2026-10-18]`. Il livello non aspetta quel sonno: si è già preso nel salto (§8) `[CANONE — DM 2026-12-01]` |
 | **Vogliono inseguire subito Fauci, o saltare il passaggio di consegne** | Possono! Il portale di Dana è la via più rapida ai bastioni. Non c'è un cancello, c'è solo il ritmo: da qui in poi è ARC-08 |
 | **FALLIMENTO — e se arrivassero «troppo tardi»?** | Non possono: il Rubino li deposita **esattamente** all'istante giusto (il tempo è auto-consistente: è già accaduto così). Se il tavolo ha giocato malissimo il −1000, l'Apparizione è **meno luminosa**: il criterio e cosa cambia stanno nel §0-bis, «I due rami» `[CANONE — DM 2026-10-15, D90]`. Il resto della tabella degli effetti resta uguale, Re Thorek compreso. L'ARC-08 comincia con i nani più fragili. Mai un game-over: un ingresso più duro, non una sconfitta |
 
@@ -901,7 +901,7 @@ Ogni fallimento di questo master è un costo, non un blocco.
 | il duello di DEF-4 è finito male | il ramo «meno luminoso»: +4 invece di +6, sei orchi, hobgoblin un round prima | l'apparizione, il re salvo, il portale |
 | gli hobgoblin arrivano a tirare al re | Dana, che prende il colpo | il re non muore in DEF-5 |
 | Dana cade | il portale lo apre una Cantitrice; l'ARC-08 con un'ombra in più | il passaggio all'ARC-08 |
-| il gruppo si ferma nella caverna | una torre ogni 10 minuti; dopo un'ora la breccia | il livello, che si prende con quel sonno |
+| il gruppo si ferma nella caverna | una torre ogni 10 minuti; dopo un'ora la breccia | niente: il livello si è già preso nel salto (`ARC08-11` §3.2-bis) |
 
 ---
 

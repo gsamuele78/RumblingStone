@@ -161,15 +161,21 @@ salto del Rubino conta come **una notte di riposo** `[CANONE — DM 2026-12-01]`
 All'arrivo nel Cuore della Montagna:
 
 - tornano gli incantesimi, gli usi giornalieri e le cariche che si rinnovano
-  col riposo o all'alba, e passa l'affaticato;
+  col riposo, e chi era affaticato non lo è più, tranne Artemis col suo pegno
+  (sotto). Ciò che il canone lega all'alba del 1372 (i semi della Collana,
+  Durik, l'Aura della Forgia: `ARC07-DEF-5`, D17 e D91) aspetta l'alba vera;
 - i punti ferita **non** tornano al massimo: ciascuno parte dai pf con cui ha
   lasciato il −1000 e recupera quelli di una notte, 1 per livello, più 1
-  punto di ogni caratteristica danneggiata (SRD, *Natural Healing*);
-- si prende il livello che i PX hanno già pagato: per il gruppo di oggi il
-  14°, tutti e quattro. Il dado vita nuovo si somma ai pf massimi e a quelli
-  attuali. Vale la regola di un livello alla volta (`ARC07-DEF-5` §8): chi ha
-  i PX fermi a un passo dal livello successivo non lo prende qui, e i PX dei
-  beat giocati prima del salto non gli si sommano;
+  punto in ogni caratteristica danneggiata (SRD, *Natural Healing*);
+- si prende il livello che i PX hanno già pagato. Il dado vita nuovo si somma
+  ai pf massimi e a quelli attuali. Vale la regola di un livello alla volta
+  (`ARC07-DEF-5` §8; `campaign/REGISTRO-PX.md`, riga 108): si sale di un solo
+  livello, i PX si fermano un punto sotto la soglia del livello dopo e
+  l'eccedenza si perde. Il salto non dà PX. Per il gruppo di oggi Thorik,
+  Tordek e Artemis prendono il 14° e restano a 104.999, un punto sotto il 15°
+  (105.000), e i PX dei beat giocati prima del salto per loro sono persi.
+  Hella prende il 14° se il registro del ramo di gruppo le dà almeno 91.000
+  PX: le mancavano 4.646 PX, quelli della tenda, di Vatore e delle mura;
 - il pegno di Artemis **non** passa col salto: resta fino all'alba dopo
   l'arrivo (§3.2);
 - i bonus del §3.3 restano tutti: pagano il lavoro dei pregen, non il livello.

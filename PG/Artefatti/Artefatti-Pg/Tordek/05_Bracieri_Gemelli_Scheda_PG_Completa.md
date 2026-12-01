@@ -163,7 +163,7 @@ allargano, e tu sai già cosa fare.
 ##### Dettagli del Potere: Salto Fiammeggiante
 
 **1) Attivazione e Tiro**
-Ignora regole normali. Unico tiro: **1d20 + Mod. Forza + Gradi in Saltare**. Saggezza, velocità, sinergie e il +10 qui sotto non entrano nel tiro.
+Ignora le regole normali. Unico tiro: **1d20 + Mod. Forza + Gradi in Saltare**. Saggezza, velocità, sinergie e il +10 qui sotto non entrano nel tiro.
 
 **2) Calcolo della Distanza**
 Si contano i **punti**: le decine del tiro (`⌊tiro/10⌋`) + Mod. Sag + 1 punto ogni 3 m interi di velocità oltre i 12 m.
@@ -173,7 +173,7 @@ Si contano i **punti**: le decine del tiro (`⌊tiro/10⌋`) + Mod. Sag + 1 punt
 
 **3) Anello di Fuoco all’Arrivo**
 *   **Area:** Raggio di 3 m.
-*   **Danni:** **2d6 Fuoco** (Riflessi dimezza CD = 10 + 1/2 Livello + Mod. Sag).
+*   **Danni:** **2d6 Fuoco** (Riflessi dimezza, CD = 10 + 1/2 Livello + Mod. Sag).
 
 **4) Il +10 alle prove normali di Saltare**
 Finché resta almeno un uso del Salto Fiammeggiante, +10 di competenza alle prove **normali** di Saltare. Non vale nel Salto Fiammeggiante.
@@ -186,7 +186,7 @@ Finché resta almeno un uso del Salto Fiammeggiante, +10 di competenza alle prov
 *   **Salto Verticale:** 6 × 1,5 m = **9 m**
 *   **Salto Orizzontale:** 6 × 3 m = **18 m**
 *   **Salto in diagonale:** sale di (6 − 2) × 1,5 m = **6 m** e avanza di (6 + 3) × 1,5 m = **13,5 m**
-*   **Impatto:** Atterrando, infliggi 2d6 fuoco in un raggio di 3m **CD = 10 + (10 Livello)/2 + 3 Mod. Saggezza**.
+*   **Impatto:** Atterrando, infliggi 2d6 fuoco in un raggio di 3 m, **CD = 10 + metà del livello + Mod. Saggezza** (al 10° con Saggezza +3: CD 18).
 
 Il foglio con la tabella completa, i casi al tavolo e il confronto col salto normale: [`05b_Bracieri_Salto_Fiammeggiante.md`](05b_Bracieri_Salto_Fiammeggiante.md).
 
