@@ -34,7 +34,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 2 | Gorthak tira Volontà | 15 |
 | SCENA 2 | corda annodata contro il muro (Scalare | 0 |
 | SCENA 2 | pregen entro 90 m tirano Volontà | 25 |
-| SCENA 2 | 14d4 acido, Riflessi | 29 |
+| SCENA 2 | 16d4 acido, Riflessi | 29 |
 | SCENA 2 | colpo infuocato (12d6, Riflessi | 21 |
 | SCENA 2 | magie mirato (d20 + 10 contro | 18 |
 | SCENA 2 | Uscire senza provocare vuole Acrobazia | 15 |
@@ -48,7 +48,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Coro della Montagna (terremoto sulla roccia | 22 |
 | SCENA 6 | se è sulle Mura, tira Riflessi | 29 |
 | SCENA 6 | Volontà | 25 |
-| SCENA 6 | centrato sul Re, 14d4 acido, Riflessi | 29 |
+| SCENA 6 | centrato sul Re, 16d4 acido, Riflessi | 29 |
 | SCENA 6 | chi è colpito tira Tempra | 20 |
 | SCENA 6 | d20 + 10 contro | 18 |
 | SCENA 6 | L'invocazione a Moradin (Carisma | 22 |

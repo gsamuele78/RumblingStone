@@ -41,7 +41,7 @@
   posseduti. Il conto più vicino è quello dell'ARC-07
   (`07_.../ARC07-TESORO-WBL-AUDIT.md` §2): fino a ~53.350 mo di loot ordinario
   d'arco prima del rito; il rito A (changelog 2026-07-31) ne ha assorbiti
-  40.500 tra bottino e equipaggiamento personale. Il residuo contato è quindi
+  40.500 tra bottino ed equipaggiamento personale. Il residuo contato è quindi
   **sotto ~12.850 mo di party** (~3.200/PG), più l'equipaggiamento personale
   che nessun file conta.
 - **Ipotesi di lavoro dell'audit** (`[INFERRED]`, domanda e base): **60.000-80.000
@@ -77,15 +77,15 @@
 | **Bottino dell'avanguardia** | Campo della Mano Rossa dopo la rotta | Equipaggiamento recuperabile dai caduti (poco liquidabile, vendibile in blocco) | **~20.000** |
 | **Equipaggiamento dei comandanti** | Corpi/resa di Grimjaw, Gorthak, Cavaliere Hobgoblin (se uccisi) | Oggetti magici dai comandanti (*Anello di Protezione +1*, lancia/spada +1, armatura completa +1, `ARC08-02` §1) — condizionale a chi cade | **~15.000** `[condizionale ai rami]` |
 | **Plot item — runa dei Custodi Eterni** | Cerimonia (Atto 3) | Simbolo fisico, non commerciabile → **0 mo** (quantificazione meccanica in C2, non ancora scritta) | **0 (plot)** |
-| **Tesoro di Fauci di Palude** | Solo se il drago è **ucciso** (ramo D10): addosso subito, il covo solo se lo raggiungono | Tesoro triplo a GS 15, 66.000 mo `[CANONE — DM 2026-11-21, card]`. Addosso 25.000 + 6.200 in pozioni/pergamene che contano se non usate (`ARC08-02` §1); covo 34.800. Se fugge, non lascia niente (ARC-10) | **25.000-31.200** addosso, **+34.800** col covo: solo nel ramo «ucciso» |
+| **Tesoro di Fauci di Palude** | Solo se il drago è **ucciso** (ramo D10): addosso subito, il covo solo se lo raggiungono | Tesoro triplo a GS 16, 84.000 mo `[CANONE — DM 2026-12-01, versione A]`. Addosso 25.000-36.450 (il corredo, 36.450, più pozioni e pergamene che contano se non usate: `ARC08-02` §1); covo 47.550. Se fugge, non lascia niente (ARC-10) | **25.000-36.450** addosso, **+47.550** col covo: solo nel ramo «ucciso» |
 
 **Totale per ramo** (arco, mo eq.; ingresso ipotizzato 60-80k/PG aggiunto a parte):
 
 | Ramo | Arco per PG | Con ingresso 60-80k | Rispetto al corridoio 120-180k |
 |---|---|---|---|
 | Default (Fauci fugge) | 195.000 → **48.750** | 108.750-128.750 | Sotto il limite basso, a meno che l'ingresso sia ≥ 71.250 |
-| Fauci ucciso, senza covo | 220.000-226.200 → 55.000-56.550 | 115.000-136.550 | Dentro solo da ingresso ≈ 65.000 in su |
-| Fauci ucciso, col covo | 254.800-261.000 → 63.700-65.250 | 123.700-145.250 | Dentro su tutto l'intervallo |
+| Fauci ucciso, senza covo | 220.000-231.450 → 55.000-57.863 | 115.000-137.863 | Dentro solo da ingresso ≈ 65.000 in su |
+| Fauci ucciso, col covo | 267.550-279.000 → 66.888-69.750 | 126.888-149.750 | Dentro su tutto l'intervallo |
 
 **Opzioni per il DM** (sulla riga «Gratitudine»; la cifra non è cambiata
 dall'audit):
@@ -94,7 +94,7 @@ dall'audit):
   di default resta sotto il corridoio se l'ingresso è sotto ~71.000 per PG.
 - **B. Portare le gemme a 50.000 per PG** (+80.000, la promessa della Guida).
   Con l'ingresso ipotizzato sta dentro il corridoio su tutti i rami
-  (default 128.750-148.750; Fauci ucciso senza covo 135.000-156.550).
+  (default 128.750-148.750; Fauci ucciso senza covo 135.000-157.863).
   **Consigliata**, ma solo dopo la misura dell'ingresso reale (§2): se davvero
   è ~13.000/PG, né B né A bastano, e il delta va cercato altrove.
 - **C. Tenere 30.000 e alzare armeria o comandanti**: non calcolata qui; il
