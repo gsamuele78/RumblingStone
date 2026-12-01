@@ -2961,7 +2961,7 @@ repo scritto con altre parole.
 ### MS-0262 · 2026-12-01 · Il salto del Rubino vale come una notte e il Salto Fiammeggiante ha il suo foglio
 
 - **Data:** 2026-12-01
-- **PR:** —
+- **PR:** #558
 - **ADR:** ADR-0109 ADR-0146
 - **Temi:** arc07 arc08 salto rubino notte riposo livello 14 px bracieri salto-fiammeggiante diagonale tordek tre-quarti
 - **Origine:** riga del 2026-12-01 «Il salto del Rubino vale come una notte di sonno» in `plans/CHANGELOG.md`

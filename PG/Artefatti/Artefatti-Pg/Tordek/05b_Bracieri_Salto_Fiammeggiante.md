@@ -23,11 +23,11 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 | Diagonale, su | (punti − punti ÷ 4 arrotondato per eccesso) × 1,5 m | (7 − 2) × 1,5 = 7,5 m |
 | Diagonale, avanti | (punti + punti ÷ 2 arrotondato per difetto) × 1,5 m | (7 + 3) × 1,5 = 15 m |
 
-*Nota.* La diagonale è il salto in alto e il salto in lungo fatti insieme: si sale di tre quarti dell'alto e si avanza di tre quarti del lungo, arrotondando per difetto al quadretto. Le due formule fanno questo conto direttamente sui punti. «Meno di 1,5 m» vuol dire che il salto non sale di un quadretto intero.
+*Nota.* La diagonale è il salto in alto e il salto in lungo fatti insieme: si sale di tre quarti dell'alto e si avanza di tre quarti del lungo, arrotondando per difetto al quadretto. Le due formule fanno questo conto direttamente sui punti. Con 1 punto solo la diagonale non si fa: il punto va speso in alto o in lungo.
 
 | Punti | In lungo | In alto | Diagonale su | Diagonale avanti |
 |---|---|---|---|---|
-| 1 | 3 m | 1,5 m | meno di 1,5 m | 1,5 m |
+| 1 | 3 m | 1,5 m | non si muove | non si muove |
 | 2 | 6 m | 3 m | 1,5 m | 4,5 m |
 | 3 | 9 m | 4,5 m | 3 m | 6 m |
 | 4 | 12 m | 6 m | 4,5 m | 9 m |
@@ -90,7 +90,7 @@ NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 1. Gradi massimi: SRD, Skills Summary: abilità di classe livello + 3, fuori classe la metà. Saltare è di classe per il monaco (SRD, Monk). Al 13° il massimo è 16.
 2. Punto: 3 m in lungo e 1,5 m in alto (card di Jfs, 1/12 11:17Z: «3 m, come il PDF del giocatore»). L'esempio della scheda dei Bracieri chiamava «monaco 10» un personaggio da 15 m, che torna solo come nano (6 m) con il +9 m del monaco: corretto nel .md il 2026-12-01 (si corregge l'esempio, non la formula).
 3. Diagonale: tre quarti dell'alto e tre quarti del lungo (card di Jfs, 11:23Z), scritta in punti (Jfs, 12:23Z): su = (p − ⌈p/4⌉) × 1,5 m, avanti = (p + ⌊p/2⌋) × 1,5 m. Identica a ⌊3q/4⌋ quadretti per ogni p ≥ 1 (verificata da 1 a 20 e dimostrata dal regolista). L'SRD non ha diagonale: è regola della casa.
-4. Con 1 punto la diagonale sale meno di 1,5 m: formula alla lettera. Domanda aperta a Jfs: tenere un minimo di un quadretto?
+4. Con 1 punto la diagonale non si muove (Jfs, 1/12 14:14Z: «1 non si muove direi»). Alla lettera la formula darebbe meno di 1,5 m su e 1,5 m avanti; la regola della casa la toglie, e il punto si spende in alto o in lungo.
 5. Salto normale in quadretti: SRD Jump, lungo = tanti piedi quanto il tiro, alto = tiro ÷ 4 piedi (cioè ⌊tiro/5⌋ e ⌊tiro/20⌋ quadretti); rincorsa 6 m o CD doppia; la distanza conta contro il movimento del round.
 6. Passo di Brace (+3 m) e movimento veloce del monaco sono bonus di potenziamento alla velocità: non si sommano, vale il più alto (SRD, Monk, «Fast Movement»; Basics, bonus dello stesso tipo).
 7. +10 a Saltare: nelle schede HTML (r.762 e r.918 della Completa); aggiunto al .md il 2026-12-01. Vale solo nel salto normale.
