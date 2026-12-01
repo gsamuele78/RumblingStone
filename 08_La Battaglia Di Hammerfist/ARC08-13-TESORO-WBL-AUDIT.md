@@ -44,7 +44,7 @@
   40.500 tra bottino ed equipaggiamento personale. Il residuo contato è quindi
   **sotto ~12.850 mo di party** (~3.200/PG), più l'equipaggiamento personale
   che nessun file conta.
-- **Ipotesi di lavoro dell'audit** (`[INFERRED]`, domanda e base): **60.000-80.000
+- **Ipotesi di lavoro dell'audit** `[INFERRED — quanti mo ha oggi ogni PG?; base: il WBL di chi ha scalato l'Underdark e la Forgia]`: **60.000-80.000
   mo/PG**, come nella prima stesura. Base: il WBL dei PG che hanno scalato
   l'Underdark e la Forgia. Il conto dell'ARC-07 la contraddice in basso.
   **Domanda al DM**: quanti mo (monete, gemme, oggetti liquidabili) ha oggi

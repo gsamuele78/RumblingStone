@@ -4,7 +4,7 @@
 **Location**: avanguardia in marcia su Hammerfist → cieli sopra la fortezza
 **Motivation**: annientare Hammerfist come messaggio di terrore per la Mano Rossa; discendente di Skullcrusher (legame ancestrale, ARC-07).
 **CR**: 16 | **Race/Class**: Black Dragon Vecchio (Enorme)
-**Key stats**: → statblock completo in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §1 (NON duplicare qui; le due copie, in ARC08-02 e ARC08-01, sono allineate). Dal 2026-12-01 (versione A) CA 36 (40 con *armatura magica*; niente *scudo*), contatto 10, RI 22, soffio 16d4, TS +24/+19/+22, col corredo qui sotto. La colonna GS 15 di `07_il Portale Della Forgia Eterna/CORREZIONE-Boss-Fauci.md` è rimasta indietro (CA 29, morso +35, *volare* e *oscurità* fra gli incantesimi): vale ARC08-02. Verifica 3.5: `08_La Battaglia Di Hammerfist/ERRATA-ARC08-35-Verification.md` §2.
+**Key stats**: → statblock completo in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §1 (NON duplicare qui; le due copie, in ARC08-02 e ARC08-01, sono allineate). Dal 2026-12-01 (versione A) CA 36 (40 con *armatura magica*; niente *scudo*), contatto 10, RI 22, soffio di 16 dadi da 4, TS +24/+19/+22, col corredo qui sotto. La colonna GS 15 di `07_il Portale Della Forgia Eterna/CORREZIONE-Boss-Fauci.md` è rimasta indietro (CA 29, morso +35, *volare* e *oscurità* fra gli incantesimi): vale ARC08-02. Verifica 3.5: `08_La Battaglia Di Hammerfist/ERRATA-ARC08-35-Verification.md` §2.
 **Esiti possibili (D10)**:
 - *Default* — fugge gravemente ferito sotto i 112 pf `[CANONE — DM 2026-11-15]`; assente da Rethmar salvo ritorno narrativo (hook nemesi, ARC-10).
 - *Alternativo* — ucciso dai PG → −1 drago nel pool di Rethmar (`campaign/state.md` §2.3).
@@ -15,7 +15,7 @@
 
 Boost log: correzione dei conti sull'SRD (drago nero adulto maturo avanzato a 25 DV) — GS 15 → 15 — armatura naturale +21, Multiattacco, linea di 30 m, Odio della stirpe contro Thorik, sempre attivo (non SRD), tre talenti mancanti; i pf salgono a 337.
 Boost log: 2026-11-21 — corredo dal tesoro triplo (card «A · Signore dell'assedio») — GS 15 → 15 — 31.200 mo dei 66.000 del tesoro triplo addosso, tre oggetti permanenti e sei consumabili; escono dal suo tesoro, non si aggiungono, e il GS resta 15. CA 29 → 33, contatto 8 → 10, TS +21/+16/+19 → +24/+19/+22.
-Boost log: 2026-12-01 — versione A (card «versione A», DM Jfs) — GS 15 → 16 — capacità del Vecchio SRD (armatura naturale +24, RI 22, soffio 16d4, *oscurità* a 24 m, *crescita vegetale*), più bacchetta di *nube di nebbia* e pozione di *velocità*. EL 16 contro APL 14 (+2): tetto 18 rispettato. Dettaglio in `ARC08-02` §1 «Verifica 3.5». Benchmark SRD: drago nero Vecchio, GS 16.
+Boost log: 2026-12-01 — versione A (card «versione A», DM Jfs) — GS 15 → 16 — capacità del Vecchio SRD (armatura naturale +24, RI 22, soffio di 16 dadi da 4, *oscurità* a 24 m, *crescita vegetale*), più bacchetta di *nube di nebbia* e pozione di *velocità*. EL 16 contro APL 14 (+2): tetto 18 rispettato. Dettaglio in `ARC08-02` §1 «Verifica 3.5». Benchmark SRD: drago nero Vecchio, GS 16.
 Benchmark (versione precedente): PF T1-1 riga 15: CA 33 vs 30 (3 sopra; 41 con *Armatura Magica* e *Scudo*) / pf 337 vs 220 (sopra) / atk +34 vs +24 (sopra) / CD soffio 29 vs 23 (sopra) / TS buono +24 vs +18 (sopra).
 <!-- storico -->
 Prima della versione A (fino al 2026-11-30): GS 15, CA 33 (41 con *armatura magica* e *scudo*), RI 21, soffio 14d4 (CD 29), *oscurità* a 21 m, Presenza a 63 m; tesoro 31.200 mo, covo 34.800.
