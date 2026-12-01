@@ -1450,11 +1450,14 @@ CERIMONIA DELLE ASCE - TRAMONTO
 - **TOTALE:** 4.600 XP (1.150 per PG) (stessa riserva)
 
 ### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 7.200 XP (1.800 per PG)
-*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis). Thorik, Tordek e Artemis arrivano a 104.999 PX: con i PX di questo arco passano la soglia del 15° (105.000) e lo prendono al primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il 15°?»]`. Hella, entrata al 14° con poco più di 91.000 PX, resta al 14°. Prima:*
-*Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine
+*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis). Thorik, Tordek e Artemis arrivano a 104.999 PX: con i PX di questo arco passano la soglia del 15° (105.000) e lo prendono al primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il 15°?»]`. Hella, entrata al 14° con poco più di 91.000 PX, resta al 14°.*
+
+<!-- storico -->
+Prima: *Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine
 arco (D9: "Hammerfist consolida il 13°"). Il grosso dell'esperienza
 matura nelle quest personali di ARC-09, non qui. **Nessun passaggio
 13°→15°: il totale non deve far scattare il 14°.***
+<!-- /storico -->
 
 > **EL e PE** `[CANONE — DM 2026-10-19, D19]`: il 3B e la 4A non hanno
 > più un EL dichiarato (erano 17 e 20). Valgono i PE di questa appendice

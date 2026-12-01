@@ -70,7 +70,7 @@ Tempra +10 coerente con Guerriero 8/GN 2 + Cos.
   nota in place. Alternativa SRD: rimuovere e usare solo il soffio in
   linea.
 
-**Verifiche superate**: soffio in linea 24m, 14d4 acido, TS Riflessi CD
+**Verifiche superate**: soffio in linea <!-- storico -->24m, 14d4<!-- /storico --> acido, TS Riflessi CD
 29, 1/1d4 round ✅ (coerente con SRD dragon breath); <!-- storico -->CA 28<!-- /storico --> / contatto 8
 / colto 28 ✅; Lotta +43 (BAB +25 + For +10 + taglia Enorme +8) ✅.
 **Nota carry-over**: i numeri di partenza restano soggetti alla tabella
@@ -118,7 +118,7 @@ Regole in `ARC08-02-...` §4 (AU/DU/PFU, morale, danni strutturali).
   è un'astrazione d20 pulita, coerente con la matematica 3.5 dei tiri
   contrapposti.
 - **Interazione PG**: attacchi ad area = 1d4 PFU con TS; attacco singolo
-  ≥25 danni = 1 PFU → ragionevole per APL 13.
+  ≥25 danni = 1 PFU → ragionevole per APL <!-- storico -->13<!-- /storico --> (oggi 14).
 - **Morale** (-5..+5 su AU/DU): tabella eventi coerente; nessun termine
   5e.
 

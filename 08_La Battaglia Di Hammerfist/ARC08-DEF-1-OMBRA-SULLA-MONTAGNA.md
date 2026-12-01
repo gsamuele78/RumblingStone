@@ -1122,8 +1122,8 @@ coi fatti: le baliste lo colpiscono e non succede niente.
   **CD 25**, o è **scosso** per 4d6 round (Borin +8, +10 in Postura
   Difensiva; Dara +9; Nala +11; Harbek +16). La Presenza Comandante di Borin
   dà **+2** a chi gli sta entro 9 m sulle mura. Il raggio di 90 m è un
-  potenziamento della scheda di Fauci, non SRD: l'SRD dà 63 m all'adulto
-  maturo, la categoria di Fauci (9 m per categoria d'età).
+  potenziamento della scheda di Fauci, non SRD: l'SRD dà 72 m al Vecchio,
+  la categoria di Fauci (9 m per categoria d'età).
 - **Le baliste** non servono: i dardi non sono magici, e la RD 10/magia se
   li mangia tutti.
 - **Si può colpire.** Dara a 60 m è al secondo incremento (−2), con il nemico
@@ -1907,7 +1907,7 @@ Boost log: 2026-11-25 — archetipo semplice Avanzato di PF1e sul sergente, e du
 
 Gli scout col sergente: **EL** circa 9 (9,4). Pattuglia e scout insieme: **EL** circa 11 (11,2).
 
-**A.5 · Fauci di Palude, per la Scena 7** · non si ricopia: statblocco completo in `ARC08-01`, PNG nemici. Per la scena servono: CA **36** (con l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2* della scheda `[CANONE — DM 2026-11-21, card]`), pf **337**, RD 10/magia, RI **22**, volare 45 m (scarsa), soffio in linea di 30 m **16d4** acido (Riflessi **CD 29** dimezza), Presenza terrificante **90 m**, Volontà **CD 25** (⚠️ potenziamento non SRD: 72 m nell'SRD per il Vecchio maturo).
+**A.5 · Fauci di Palude, per la Scena 7** · non si ricopia: statblocco completo in `ARC08-01`, PNG nemici. Per la scena servono: CA **36** (con l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2* della scheda `[CANONE — DM 2026-11-21, card]`), pf **337**, RD 10/magia, RI **22**, volare 45 m (scarsa), soffio in linea di 30 m **16d4** acido (Riflessi **CD 29** dimezza), Presenza terrificante **90 m**, Volontà **CD 25** (⚠️ potenziamento non SRD: 72 m nell'SRD per il Vecchio).
 
 | Fauci nella Scena 7 | con il corredo | senza |
 |---|---|---|

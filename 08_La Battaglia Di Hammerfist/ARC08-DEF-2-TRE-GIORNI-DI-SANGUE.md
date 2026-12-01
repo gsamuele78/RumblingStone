@@ -1216,7 +1216,7 @@ drago, al posto del gesto del round.
 - **Harbek**: *colpo infuocato* (12d6, Riflessi CD 21 dimezza) contro RI 22:
   1d20+12 contro 22. Oppure *dissolvi magie* mirato (d20 + 10 contro CD 18,
   uno per incantesimo) sull'*armatura magica*: CA **36** col corredo, **32** senza. Il
-  drago non li rilancia in questo passaggio.
+  drago non la rilancia in questo passaggio.
 - **Nala**: *dissolvi magie* come Harbek, con d20 + 8; o Ispirare Coraggio,
   che dà +2 ai TS contro la paura a chi la sente, cioè contro la Presenza; o
   un'*immagine silenziosa* (216 m) di una balista che si alza sull'altra
@@ -2057,7 +2057,7 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   Se Harbek sa del drago (lo ha divinato, o se lo aspetta), è la cosa giusta
   da fare, e compra tempo. Il Re prende lo stesso la lancia del cavaliere.
 - ***Dissolvi magie*** mirato su Fauci, al round 2 o 3, a 66 m: d20 + 10
-  contro CD 18, uno per incantesimo, sull'*armatura magica*: CA **36** col corredo, **32** senza: Fauci non li rilancia prima del soffio.
+  contro CD 18, uno per incantesimo, sull'*armatura magica*: CA **36** col corredo, **32** senza: Fauci non la rilancia prima del soffio.
 - *Immunità agli incantesimi* **non serve**: il soffio è una capacità
   soprannaturale, non un incantesimo (SRD). La prima stesura la dava.
 - ***Guarigione*** sul Re dopo la lancia, al round 6: 120 pf. Lo tengono vivo

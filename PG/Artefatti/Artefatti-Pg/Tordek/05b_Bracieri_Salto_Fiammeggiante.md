@@ -87,7 +87,7 @@ Le differenze che contano:
 <!--
 NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 
-1. Gradi massimi: SRD, Skills Summary: abilità di classe livello + 3, fuori classe la metà. Saltare è di classe per il monaco (SRD, Monk). Al 13° il massimo è 16.
+1. Gradi massimi: SRD, Skills Summary: abilità di classe livello + 3, fuori classe la metà. Saltare è di classe per il monaco (SRD, Monk). Al 14° il massimo è 17.
 2. Punto: 3 m in lungo e 1,5 m in alto (card di Jfs, 1/12 11:17Z: «3 m, come il PDF del giocatore»). L'esempio della scheda dei Bracieri chiamava «monaco 10» un personaggio da 15 m, che torna solo come nano (6 m) con il +9 m del monaco: corretto nel .md il 2026-12-01 (si corregge l'esempio, non la formula).
 3. Diagonale: tre quarti dell'alto e tre quarti del lungo (card di Jfs, 11:23Z), scritta in punti (Jfs, 12:23Z): su = (p − ⌈p/4⌉) × 1,5 m, avanti = (p + ⌊p/2⌋) × 1,5 m. Identica a ⌊3q/4⌋ quadretti per ogni p ≥ 1 (verificata da 1 a 20 e dimostrata dal regolista). L'SRD non ha diagonale: è regola della casa.
 4. Con 1 punto la diagonale non si muove (Jfs, 1/12 14:14Z: «1 non si muove direi»). Alla lettera la formula darebbe meno di 1,5 m su e 1,5 m avanti; la regola della casa la toglie, e il punto si spende in alto o in lungo.
