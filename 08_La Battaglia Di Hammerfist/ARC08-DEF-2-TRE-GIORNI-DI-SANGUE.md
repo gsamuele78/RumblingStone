@@ -2375,7 +2375,9 @@ una velocità di 9 m, con l'anello chiuso in mezzo, e la carica vuole la via
 libera `[SRD: Charge]`. Gli orchi entrano solo a diversione caduta
 `[CANONE — DM 2026-11-25, card «orchi della Scena 8»]`: così l'EL è 15,8,
 mentre otto bugbear, la diversione e trenta orchi insieme farebbero 16,3,
-sopra il tetto di 16.
+sopra il tetto di 16. Se il DM fa entrare gli orchi prima, l'EL 16,3 è
+un'eccezione al tetto ammessa `[CANONE — DM 2026-12-01, card «Come riporto il
+Giorno 3 del DEF-2 sotto il tetto?»]`.
 
 | Round | Cosa succede | Il tiro |
 |---|---|---|
@@ -2534,7 +2536,8 @@ ordini dei pregen.*
 
 - **Gli orchi e il tetto.** Bugbear, diversione e trenta orchi tutti
   insieme fanno EL 16,3, sopra il tetto di 16: per questo gli orchi entrano
-  solo a diversione caduta (EL 15,8).
+  solo a diversione caduta (EL 15,8). Se entrano tutti insieme, l'EL 16,3 è
+  un'eccezione al tetto ammessa `[CANONE — DM 2026-12-01, card]`.
 - **Il tavolo è in ritardo**: niente orchi dal sud, e i bugbear svaniscono al
   terzo caduto invece che al quinto.
 - **Tre o cinque giocatori**: con tre, sei bugbear (tre per lato); con

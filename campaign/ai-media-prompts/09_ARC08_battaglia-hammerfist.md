@@ -302,7 +302,7 @@ leitmotiv è un drago che il tavolo impara ad aspettarsi.
 - **Lingue**: sillabe inventate senza semantica per l'orda; **nessuna lingua costruita di proprietà altrui cantata nelle tracce** — la scelta è di igiene IP ([ADR-0005](../../plans/adr/ADR-0005-confini-ip-uso-non-commerciale.md)) e regge anche artisticamente, perché il grido nanico deve venire dal tavolo, non dagli altoparlanti.
 - **Riferimenti di stile** (descritti, mai con titoli o autori; ADR-0015 §5): il mistero di un coro maschile basso in sillabe senza senso sotto archi gravi; la tensione di un ostinato che cresce per strati e non risolve; la minaccia di una marcia in minore per ottoni pieni, ritmo puntato, tempo lento e pesante.
 
-> **Sorgenti Lore:** `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md`. Unità nemiche: Fauci di Palude (drago nero GS 15), Generale Grimjaw, Gorthak il Trifronte. Alleati: Re Thorek, Madre Superiora Dana, Cantitrici della Pietra, Signore Ventolesto (Gufo Celestiale).
+> **Sorgenti Lore:** `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md`. Unità nemiche: Fauci di Palude (drago nero Vecchio, GS 16), Generale Grimjaw, Gorthak il Trifronte. Alleati: Re Thorek, Madre Superiora Dana, Cantitrici della Pietra, Signore Ventolesto (Gufo Celestiale).
 
 ## 5. PROMPT DELLE MAPPE PER I GIOCATORI
 
