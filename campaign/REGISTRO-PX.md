@@ -26,8 +26,9 @@ Le soglie sono quelle dell'SRD 3.5: 13° = 78.000, 14° = 91.000, 15° = 105.000
 | Livello dai PX | 14° | 14° | 14° | 13° | 8° |
 | Livello al tavolo | 13° | 13° | 13° | 13° | — |
 
-Il 14° si prende al primo riposo dopo la battaglia di Hammerfist
-(`ARC07-DEF-5` §8, D90). Thorik, Tordek e Artemis ci arrivano con i PX già
+Il 14° si prende nel salto del Rubino, che vale come una notte di sonno
+(`ARC07-DEF-5` §8, `ARC08-11` §3.2-bis, DM 2026-12-01; prima era il primo
+riposo dopo la battaglia, D90). Thorik, Tordek e Artemis ci arrivano con i PX già
 fermi al massimo (riga 108). Hella è al 64% della strada fra il 13° e il 14°:
 le mancano 4.646 PX, cioè la tenda di Zog'tar, Vatore e le mura di `ARC07-DEF-4`.
 

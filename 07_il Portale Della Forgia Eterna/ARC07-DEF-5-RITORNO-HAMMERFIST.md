@@ -249,8 +249,9 @@ drago sulle mura.
 
 > ⚠️ **Nessuno dei due rami probabili è una punizione.** La differenza è di
 > tono e di respiro, non di vittoria: chi ha dormito arriva riposato in un
-> assedio più avanti, chi non ha dormito arriva stanco in un assedio più
-> indietro. È lo scambio giusto, e vale la pena farglielo notare a cose fatte:
+> assedio più avanti, chi non ha dormito arriva in un assedio più indietro,
+> con gli incantesimi rinnovati dal salto ma con i pf di una notte sola
+> (`ARC08-11` §3.2-bis). È lo scambio giusto, e vale la pena farglielo notare a cose fatte:
 > dopo la battaglia, non prima.
 
 ### 🐾 Supporto Pathfinder 1e (dove il 3.5 è vago) — opzionale, dichiarato
@@ -945,8 +946,10 @@ Ogni fallimento di questo master è un costo, non un blocco.
 > **Per un gruppo che gioca** il conto vero è nel registro dei PX del suo ramo
 > di gruppo<!-- apparato --> (`campaign/REGISTRO-PX.md` sul ramo)<!-- /apparato -->. Vale la regola 3.5 di un livello
 > alla volta `[CANONE — DM 2026-11-27, serata-30-11 n. 14]`.<!-- storico --> Fino al 2026-11-27: «Per il gruppo di oggi il conto vero è nel registro dei PX `[CANONE — DM 2026-11-05, P16, PX]`: Thorik, Tordek e Artemis hanno i PX del 14° già all'arrivo e restano fermi a 104.999 (un livello alla volta). Hella li raggiunge durante la notte di DEF-4.»<!-- /storico -->
-> Il livello si prende al
-> primo riposo, cioè dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (§6) `[CANONE — DM 2026-10-18]`. Le parti giocate non si ritoccano.
+> Il salto del Rubino vale come una notte di sonno, e il livello si prende
+> lì, all'arrivo nel Cuore della Montagna: i pf però sono solo quelli di una
+> notte (`ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`. Le parti giocate non si ritoccano.
+> <!-- storico -->Fino al 2026-12-01: «Il livello si prende al primo riposo, cioè dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (§6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
 
 ### B. Tesoro pregenerato (in uscita — handoff agli audit a valle)
 > Questo beat **non genera loot ordinario nuovo** (è un arrivo in battaglia): il
