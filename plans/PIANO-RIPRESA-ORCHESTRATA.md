@@ -465,7 +465,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 - [ ] **R-069** Sourcery e Codex non revisionano dal 12/11: ogni PR dichiara com'è andata
   - Padre: F
   - Resp: ogni thread, nella sua PR · Dip: — · Dal: 2026-11-12 · Fonte: memoria
-  - Chiusura: la dichiarazione c'è in ogni PR; il punto resta aperto finché i due servizi non tornano a funzionare. Misurato il 2/12: Sourcery è tornato (rilievi sulla #571 del 2/12), resta da vedere Codex; quando anche Codex lascia un rilievo il punto si chiude con il Visto.
+  - Chiusura: la dichiarazione c'è in ogni PR; il punto resta aperto finché i due servizi non tornano a funzionare.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/559/comments --jq length` dice se Codex ha lasciato rilievi; non verificabile finché non tornano.
 
 - [!] **R-070** Thread falliti o bloccati da riprendere o chiudere: «Preparare la sessione del 30 novembre», «Completare le regole senza omissioni», «Valutare Serena e Headroom» (falliti); «Audit settimanale PR e decisioni», «Scrivere lo script FLUX per il 4050», «Riscrivere i prompt senza opere protette», «Ridurre il consumo di contesto» (bloccati)

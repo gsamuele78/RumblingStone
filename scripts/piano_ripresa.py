@@ -749,8 +749,8 @@ def chiude_mancante(testo: str) -> str | None:
 
 
 def _senza_ordine(campi: dict) -> dict:
-    """Il campo Ordine è la sequenza concordata (regola 19), non il contenuto del nodo: cambiarlo non tocca il nodo."""
-    return {k: v for k, v in campi.items() if k != "Ordine"}
+    """Ordine (regola 19) e Card (puntatore alla decisione di Jfs, regola 9) non sono il contenuto del nodo: cambiarli non lo tocca."""
+    return {k: v for k, v in campi.items() if k not in ("Ordine", "Card")}
 
 
 def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:

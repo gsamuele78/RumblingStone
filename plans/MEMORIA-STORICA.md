@@ -3093,7 +3093,7 @@ repo scritto con altre parole.
 ### MS-0272 · 2026-12-02 · Il piano non dà falsi allarmi e il riepilogo ha una casa
 
 - **Data:** 2026-12-02
-- **PR:** —
+- **PR:** #575
 - **ADR:** ADR-0161
 - **Nodo:** R-143
 - **Temi:** piani automazioni cron riepilogo issue client-id

@@ -455,6 +455,18 @@ class Automatismi(unittest.TestCase):
             h.append(f.name)
         self.assertEqual(esegui(dag(), "--diff-nodo", h[0], h[1], "nuovo").returncode, 0)
 
+    def test_diff_nodo_ignora_il_campo_card(self):
+        base = dag()
+        con_card = base.replace("  - Padre: A", "  - Padre: A · Card: cmsg_x", 1)
+        self.assertNotEqual(base, con_card)
+        h = []
+        for t in (base, con_card):
+            f = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            f.write(t)
+            f.close()
+            h.append(f.name)
+        self.assertEqual(esegui(dag(), "--diff-nodo", h[0], h[1], "nuovo").returncode, 0)
+
     def test_diff_nodo_boccia_ancora_il_contenuto_di_un_altro_nodo(self):
         """Allentato per `Ordine` (MS-0268): una modifica vera a un altro nodo, anche insieme a `Ordine`, resta bocciata."""
         base = dag()
