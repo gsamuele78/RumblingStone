@@ -455,6 +455,30 @@ class Automatismi(unittest.TestCase):
             h.append(f.name)
         self.assertEqual(esegui(dag(), "--diff-nodo", h[0], h[1], "nuovo").returncode, 0)
 
+    def test_diff_nodo_boccia_ancora_il_contenuto_di_un_altro_nodo(self):
+        """Allentato per `Ordine` (MS-0268): una modifica vera a un altro nodo, anche insieme a `Ordine`, resta bocciata."""
+        base = dag()
+        con_ordine = base.replace("  - Padre: A · Visto", "  - Padre: A · Ordine: 3 · Visto", 1)
+        varianti = {
+            "stato": con_ordine.replace("- [x] **R-001**", "- [ ] **R-001**"),
+            "Visto": con_ordine.replace("#12 · abcdef1", "#13 · 1234567"),
+            "Dip": con_ordine.replace("Dip: —", "Dip: R-002", 1),
+            "testo": con_ordine.replace("Fonte: prova", "Fonte: altra", 1),
+            "titolo": con_ordine.replace("**R-001** Fatto", "**R-001** Fatto e rifatto"),
+        }
+        for nome, testa in varianti.items():
+            with self.subTest(modifica=nome):
+                self.assertNotEqual(testa, con_ordine)
+                h = []
+                for x in (base, testa):
+                    f = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+                    f.write(x)
+                    f.close()
+                    h.append(f.name)
+                r = esegui(dag(), "--diff-nodo", h[0], h[1], "nuovo")
+                self.assertEqual(r.returncode, 1, r.stdout)
+                self.assertIn("R-001 cambiato", r.stdout)
+
     def test_visto_al_merge(self):
         r, piano, _ = esegui_file(dag(), "--visto", "R-002", "77", "abcdef0123456789", "action")
         self.assertEqual(r.returncode, 0, r.stderr)

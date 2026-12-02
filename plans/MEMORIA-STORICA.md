@@ -3050,6 +3050,7 @@ repo scritto con altre parole.
 - **Temi:** piani ordine sequenza earlragnar78 ritiro-ci colloca thread
 - **Origine:** Jfs ha chiesto se le tante aggiunte del 2/12 avessero fatto perdere passi e ordine, e un elenco completo con i test mai provati.
 - **Testo:** R-133 e R-134 erano citati ma non esistevano come nodi; R-125..R-127 dipendono da R-119, che dipende da R-100 e R-101 senza Visto (la misura di R-100 dice «oggi assente»: `instradamento_agenti.py` non conosce «Nodo:»). `ordine()` ordinava per `(Padre, id)` e non poteva rendere la sequenza A, B, C. Nuovo campo `Ordine:` con ordinamento e blocco «Sequenza concordata»; sette nodi nuovi (R-141: che cosa fa il grafo alla chiusura di un nodo, con card nei casi dubbi); ADR-0162 per EarlRagnar78.
-- **Verifica:** 61 test del piano; `--check` integro a 112 punti. La sequenza stampa R-090 pronto e il resto fermo dal bootstrap.
+- **Verifica:** 63 test del piano; `--check` integro a 112 punti. La sequenza stampa R-090 pronto e il resto fermo dal bootstrap.
 - **Questioni aperte:** R-128 dipende da R-120 (card di Jfs); la divergenza con EarlRagnar78 non si legge da qui; le Dip di A vanno chiuse con i Visti reali, non riscritte.
+- **Allentamento di un controllo (13:57, via il coordinatore):** il controllo «La PR tocca solo il proprio nodo» bocciò la PR perché `Ordine` cambiava su 40 nodi; `--diff-nodo` ora ignora solo `Ordine`. Test negativo (5 sottoprove): stato, Visto, Dip, testo e titolo di un altro nodo restano bocciati anche insieme a `Ordine`. R-120 sale a testing per scelta di Jfs su card.
 - **Trovato nel repo:** main `4a87947f`.
