@@ -2991,7 +2991,7 @@ repo scritto con altre parole.
 ### MS-0264 · 2026-12-02 · Il riscontro SRD sale a stable, bloccante, rete assente tollerata
 
 - **Data:** 2026-12-02
-- **PR:** da aprire (bozza), nodo R-128
+- **PR:** #561 (bozza), nodo R-128
 - **ADR:** ADR-0103 (stato: accettata, stable dal 2026-12-02)
 - **Temi:** piattaforma canali stable srd ci promozione
 - **Origine:** domanda di Jfs del 2026-12-02 («come ci perché c'è l'SRD in prova e mai definitivo?») e risposta su card, scelta «Sì, bloccante, rete assente tollerata».
