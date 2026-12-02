@@ -54,6 +54,7 @@ import datetime as dt
 import difflib
 import graphlib
 import json
+import os
 import re
 import shutil
 import statistics
@@ -68,11 +69,13 @@ WIP = 1
 SOGLIA_FERMO = 14
 SOGLIA_ETA = 30
 CAMPI = ("Resp", "Dip", "Dal", "Chiusura", "Misura")
+SCHEMA = 1  # versione del formato del registro; cambia solo con una migrazione scritta nel piano
+CANALI = ("unstable", "testing", "stable")
 STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_RIGA = re.compile(r"^  - (.+)$")
-RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo): ")
+RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale): ")
 RE_ONDATA = re.compile(r"^## .*Ondata ([A-Z])\b")
 RE_PROVA = re.compile(r"(?:#\d+|\b[0-9a-f]{7,40}\b)")
 RE_CHIUSURA = re.compile(r"^(Chiusura|Misura): (.*)$")
@@ -132,6 +135,16 @@ def controlla(punti: list[dict], ondate: set[str] | None = None) -> list[str]:
         mis = p["campi"].get("Misura", "")
         if mis and "`" not in mis and "non verificabile" not in mis:
             errori.append(f"{i}: Misura senza comando fra apici né «non verificabile»")
+        canale = p["campi"].get("Canale", "")
+        if canale:
+            if canale not in CANALI:
+                errori.append(f"{i}: Canale «{canale}» non è unstable, testing o stable (ADR-0099)")
+            elif canale == "stable":
+                # il canale è quello di arrivo: stable si raggiunge solo da un nodo testing
+                if not any(per_id[d]["campi"].get("Canale") == "testing" for d in dipendenze(p) if d in per_id):
+                    errori.append(f"{i}: Canale stable senza una dipendenza da un nodo testing (ADR-0099, si sale di uno)")
+                if "`" not in p["campi"].get("Misura", ""):
+                    errori.append(f"{i}: Canale stable senza una Misura con comando (ADR-0099)")
         padre = p["campi"].get("Padre", "").strip()
         if ondate is not None:
             if not padre:
@@ -507,8 +520,15 @@ def _corto(t: str, n: int = 26) -> str:
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
+def spento() -> bool:
+    """Interruttore di emergenza: `PIANO_RIPRESA_OFF=1` o il file `.piano-off` (ignorato da git) spengono l'hook."""
+    return os.environ.get("PIANO_RIPRESA_OFF") == "1" or (RADICE / ".piano-off").exists()
+
+
 def esegui_hook(grezzo: str, cwd: Path | None = None) -> int:
     """PreToolUse su Bash: un `git push` con commit senza «Nodo:» si ferma (regola 8). 0 passa, 2 blocca."""
+    if spento():
+        return 0
     try:
         cmd = json.loads(grezzo).get("tool_input", {}).get("command", "")
         if not re.search(r"(^|[;&|]\s*)git\s+push\b", cmd):
@@ -649,6 +669,11 @@ def main(argv: list[str] | None = None) -> int:
     punti = leggi(testo)
     ondate = ondate_del_testo(testo)
     errori = controlla(punti, ondate or None)
+    m_schema = re.search(r"^\*\*Schema\*\*: (\d+)", testo, re.M)
+    if not m_schema:
+        errori.append(f"manca la riga «**Schema**: {SCHEMA}» nell'intestazione del piano")
+    elif int(m_schema.group(1)) != SCHEMA:
+        errori.append(f"Schema {m_schema.group(1)} del piano, lo script conosce {SCHEMA}: serve la migrazione")
     titoli = None
     if a.thread:
         try:

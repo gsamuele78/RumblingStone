@@ -29,7 +29,9 @@ def punto(i, casella=" ", dip="—", dal="2026-12-01", misura="`true`", resp="Jf
     return "\n".join(righe) + "\n"
 
 
-def esegui(testo, *args):
+def esegui(testo, *args, schema=True):
+    if schema and "**Schema**" not in testo:
+        testo = "**Schema**: 1\n\n" + testo
     with tempfile.TemporaryDirectory() as d:
         radice = Path(d)
         (radice / "plans").mkdir()
@@ -125,7 +127,9 @@ class PianoVero(unittest.TestCase):
 
 
 
-PIANO_DAG = """## 3. Ondata A · prova
+PIANO_DAG = """**Schema**: 1
+
+## 3. Ondata A · prova
 
 - [x] **R-001** Fatto
   - Padre: A · Visto: {visto}
@@ -227,6 +231,37 @@ class Automatismi(unittest.TestCase):
         r = esegui(dag() + extra, "--check")
         self.assertEqual(r.returncode, 1)
         self.assertIn("ramo campagna", r.stdout)
+
+    def test_canali_si_sale_di_uno(self):
+        base = punto("R-003").replace("Resp: Jfs", "Padre: A · Canale: unstable · Resp: Jfs")
+        senza = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
+        self.assertIn("da un nodo testing", esegui(dag() + "\n" + base + "\n" + senza, "--check").stdout)
+        salto = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
+        r = esegui(dag() + "\n" + base + "\n" + salto, "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("si sale di uno", r.stdout)
+        giusto = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs")
+        self.assertEqual(esegui(dag() + "\n" + base + "\n" + giusto, "--check").returncode, 0)
+        strano = punto("R-005").replace("Resp: Jfs", "Padre: A · Canale: beta · Resp: Jfs")
+        self.assertIn("non è unstable", esegui(dag() + "\n" + strano, "--check").stdout)
+
+    def test_schema_versionato(self):
+        r = esegui(dag().replace("**Schema**: 1", "**Schema**: 9"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("serve la migrazione", r.stdout)
+        r = esegui(dag().replace("**Schema**: 1\n\n", ""), "--check", schema=False)
+        self.assertIn("manca la riga", r.stdout)
+
+    def test_interruttore_spegne_l_hook(self):
+        import importlib.util, os
+        spec = importlib.util.spec_from_file_location("pr", Path(__file__).resolve().parent.parent / "piano_ripresa.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        os.environ["PIANO_RIPRESA_OFF"] = "1"
+        try:
+            self.assertTrue(m.spento())
+            self.assertEqual(m.esegui_hook('{"tool_input": {"command": "git push"}}'), 0)
+        finally:
+            del os.environ["PIANO_RIPRESA_OFF"]
 
     def test_avviso_budget_solo_conteggio(self):
         r = esegui(dag(), "--check")

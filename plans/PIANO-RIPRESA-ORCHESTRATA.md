@@ -1,6 +1,7 @@
 # PIANO-RIPRESA-ORCHESTRATA: il registro unico del lavoro rimasto
 
 **Stato**: 🟡 in corso (aperto il 2026-12-02)
+**Schema**: 1
 **Decisione**: [ADR-0161](adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md)
 **Misura**: `python3 scripts/piano_ripresa.py` (tabella), `--check` (cancello), `--github` (deriva)
 **Chi lo tiene**: il coordinatore. Ogni thread spunta le sue caselle nello stesso commit del suo lavoro.
@@ -177,7 +178,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 - [ ] **R-014** P8: prova generale su Python 3.14
   - Padre: B
-  - Resp: stesso thread · Dip: R-012 · Dal: 2026-11-25 · Fonte: checklist P8 (parziale)
+  - Canale: testing · Resp: stesso thread · Dip: R-012 · Dal: 2026-11-25 · Fonte: checklist P8 (parziale)
   - Chiusura: la CI gira su 3.14 in un canale dichiarato, con l'esito registrato.
   - Misura: `grep -n "3.14" .github/workflows/ci.yml` trova il passo, e `grep -n "P8" plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` la casella spuntata.
 
@@ -671,6 +672,28 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: ogni mese la riconciliazione registra quanti pezzi persi (thread, PR o casi senza nodo) ha trovato e quanti blocchi le regole hanno causato; se i pezzi persi non scendono verso zero in tre mesi, o i blocchi crescono, il sistema si rivede con una card a Jfs.
   - Misura: una riga al mese in `plans/CHANGELOG.md` con i due numeri, a partire da gennaio 2027 (oggi nessuna misura).
 
+- [ ] **R-119** Gli automatismi del piano (`piano_ripresa.py`, hook, `piano.yml`) entrano in testing
+  - Padre: I · Canale: testing · Resp: coordinatore con `piattaforma` · Dip: R-101 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (09:26), ADR-0099
+  - Chiusura: dopo il merge della #560 il job `piano.yml` gira su `main` in un canale dichiarato (non bloccante), con una riga in `plans/CHANGELOG.md` che dice «unstable» e la data di partenza; i falsi allarmi si contano a mano.
+  - Misura: `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale, e `gh run list --workflow piano.yml --branch main --limit 10` elenca le corse.
+
+- [ ] **R-120** Gli automatismi del piano salgono a stable
+  - Padre: I · Canale: stable · Resp: coordinatore con `piattaforma`, ok di Jfs su card · Dip: R-119 · Dal: 2026-12-02 · Fonte: ADR-0099 (promozione)
+  - Chiusura: almeno 14 giorni e 10 corse di `piano.yml` su `main` in testing, zero falsi allarmi non spiegati, `--check` non più lento oltre il 5% e nessun test in meno; solo allora il controllo diventa obbligatorio.
+  - Misura: `gh run list --workflow piano.yml --branch main --limit 10 --json conclusion` conta dieci corse e nessuna rossa non spiegata; `python3 scripts/piano_ripresa.py --check` resta sotto i 100 ms.
+
+- [ ] **R-121** Python 3.14: da testing a stable
+  - Padre: I · Canale: stable · Resp: `piattaforma` · Dip: R-014 · Dal: 2026-12-02 · Fonte: ADR-0099, misura del 2/12
+  - Chiusura: dopo il 2026-12-09 e con almeno 10 corse su `main` il passo «Python 3.14 in prova» passa, senza falsi allarmi non spiegati, e la promozione è una PR con card a Jfs.
+  - Misura: `gh run list --workflow ci.yml --branch main --limit 10 --json jobs` mostra il passo 3.14 verde nelle ultime dieci; il motivo dell'ultimo rosso è nella voce di coda.
+
+- [ ] **R-122** Python 3.15 in unstable, solo se Jfs lo chiede
+  - Padre: I · Canale: unstable · Resp: `piattaforma` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 (09:00)
+  - Chiusura: o una prova in `plans/esperimenti/` misura 3.15 contro 3.13 con gli stessi tre script del 2/12, oppure il punto si chiude con la card di Jfs che dice di no.
+  - Misura: `ls plans/esperimenti/` contiene la prova, oppure `python3 scripts/piano_ripresa.py --ramo R-122` mostra la card chiusa.
+
+Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
+
 **Che cosa è codice e che cosa no** (2026-12-02, nella #560). Una riga `[ ]` resta tale finché il Visto non ha una prova di merge: il codice scritto non chiude il punto.
 
 | Punto | Costruito | Prova | Non costruito o non eseguito |
@@ -685,7 +708,19 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 | R-110 | `--ramo R-nnn` o `--ramo ONDATA` | `test_ramo_nodo_e_ondata` | |
 | R-111 | campo `Ramo: campagna` e controllo in `--check` | `test_campagna_non_blocca_la_piattaforma` | |
 | R-112, R-113, R-114 | `--potatura`, `--ricostruisci`, `--misura-mensile` | un test ciascuno | `--ricostruisci` non scrive: segnala soltanto |
+| R-119..R-122 | campo `Canale` e controllo in `--check` | `test_canali_si_sale_di_uno` | nessuna promozione è avvenuta: i nodi sono aperti, e non c'è un controllo che vieti un tag fuori da main oltre a quello già in `release.yml` |
 | R-106, R-108 | niente | | le deroghe come nodi e la coda di merge generata restano da fare |
+
+## 9-quinquies. Sei difese del sistema (approvate da Jfs il 2/12, perimetro chiuso)
+
+Dopo queste sei il perimetro non cresce: il resto lo decide la misura mensile (R-114).
+
+1. **Interruttore di emergenza.** `PIANO_RIPRESA_OFF=1` nell'ambiente, o un file `.piano-off` nella radice (ignorato da git), spengono l'hook senza una PR. Per la CI c'è la variabile del repository `PIANO_OFF=1`, che i job di `piano.yml` rispettano. Il rollback è: spegnere, aprire una PR che corregge, riaccendere. Un errore interno dell'hook lascia già passare il push.
+2. **Ordine di costruzione.** Gli automatismi nascono prima dei punti che controllano, e il primo giorno sono in sola segnalazione: nel piano l'ordine è lo script e i test (R-100), il workflow (R-101), poi il resto. Un controllo nuovo entra come avviso e diventa blocco solo dopo il periodo di testing di R-119 e R-120. È una regola di processo: nessun controllo la verifica.
+3. **Schema versionato.** L'intestazione dice `**Schema**: 1`; `--check` boccia un piano il cui schema non è quello dello script, e una modifica al formato porta nella stessa PR la migrazione scritta qui sotto. Oggi esiste solo lo schema 1, quindi nessuna migrazione.
+4. **Conflitti sul file unico.** Il file resta uno solo: la scelta contraria costerebbe novanta file e un indice da tenere allineato. La difesa è lo scrittore unico (il coordinatore) e `--diff-nodo`, che boccia una PR che tocca righe di altri nodi. Se la misura mensile mostra conflitti, il punto si riapre con una card.
+5. **Sicurezza della action.** `piano.yml` parte con `contents: read`; il solo job che scrive (`visto`) alza i permessi da sé; il token non viene stampato. **Le azioni non sono fissate per SHA**: il repo usa i tag (`@v7`) in tutti i workflow, e fissarne tre soltanto crea due standard; non è stato possibile leggere gli SHA in questa sessione. Resta da decidere con una card, per tutto il repo.
+6. **Il coordinatore non è un punto unico di guasto.** Lo stato sta nel registro, nelle voci di `plans/MEMORIA-STORICA.md` e nella coda dei thread, non nella memoria della sessione. `--stato` e `--rientro` lo ricostruiscono da questi file. Verificato solo che i comandi girano sul repo; non è stato provato con un coordinatore nuovo.
 
 ## 9-ter. Albero o grafo, consenso, e le falle logiche
 

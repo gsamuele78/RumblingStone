@@ -24,7 +24,7 @@ permissions:
 jobs:
   controlli:
     name: Registro, README e nodo della PR
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -57,7 +57,7 @@ jobs:
 
   visto:
     name: Visto al merge
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -103,7 +103,7 @@ jobs:
 
   lunedi:
     name: Riconciliazione del lunedì
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
