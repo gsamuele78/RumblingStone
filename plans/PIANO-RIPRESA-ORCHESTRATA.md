@@ -494,8 +494,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 ## 9. Ondata G · Questo piano e la sua misura
 
-- [~] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza
-  - Padre: G · Ordine: 1
+- [x] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza
+  - Padre: G · Ordine: 1 · Visto: #560 · 2975f898 · 2026-12-02 · thread piano
   - Resp: thread «Scrivere il piano di ripresa unificato» con `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: richiesta di Jfs del 2026-12-02
   - Chiusura: la PR è verde in CI, in bozza, con piano, ADR, script, test, INDEX, CHANGELOG e voce MS.
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0.
@@ -512,8 +512,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Chiusura: una voce in `MEMORIA-STORICA.md` con le metriche di partenza e di arrivo e cosa si cambia.
   - Misura: `python3 scripts/piano_ripresa.py` fra quattro settimane, confrontato con la riga di partenza del §10.
 
-- [ ] **R-093** Il piano come DAG: `Padre`, `Visto`, `Thread`, stato delle ondate calcolato e `--mermaid`
-  - Padre: G · Ordine: 2 · Resp: questo thread (`sviluppatore` poi `autore-documenti`) · Dip: R-090 · Dal: 2026-12-02 · Fonte: richiesta di Jfs del 2026-12-02, ADR-0161 regola 8
+- [x] **R-093** Il piano come DAG: `Padre`, `Visto`, `Thread`, stato delle ondate calcolato e `--mermaid`
+  - Padre: G · Ordine: 2 · Resp: questo thread (`sviluppatore` poi `autore-documenti`) · Dip: R-090 · Dal: 2026-12-02 · Fonte: richiesta di Jfs del 2026-12-02, ADR-0161 regola 8 · Visto: #560 · 2975f898 · 2026-12-02 · thread piano
   - Chiusura: `piano_ripresa.py` rifiuta orfani, cicli nei Padre e nelle Dip, `[x]` senza prova nel Visto e thread non agganciati; calcola lo stato delle ondate dai punti; stampa il grafo in Mermaid; i test lo coprono.
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e `python3 scripts/piano_ripresa.py --json` ha la chiave `ondate`.
 
@@ -612,8 +612,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: l'hook rifiuta push e PR di un thread senza la riga, come fa per «Catena:» (`instradamento_agenti.py --cancello`); il rifiuto stampa il messaggio di rientro con il comando di `--rientro`.
   - Misura: `python3 scripts/instradamento_agenti.py --cancello` esce 2 (il codice con cui un hook di Claude Code blocca; con 1 non fermerebbe nulla) su un thread di prova con la catena e senza la riga; `test_il_cancello_da_riga_di_comando_esce_2_senza_nodo` lo prova.
 
-- [ ] **R-101** La PR dichiara il nodo che chiude, e al merge una action scrive il Visto con lo SHA
-  - Padre: I · Ordine: 4 · Resp: `sviluppatore` · Dip: R-093 · Dal: 2026-12-02 · Fonte: proposta del coordinatore approvata da Jfs
+- [x] **R-101** La PR dichiara il nodo che chiude, e al merge una action scrive il Visto con lo SHA
+  - Padre: I · Ordine: 4 · Resp: `sviluppatore` · Dip: R-093 · Dal: 2026-12-02 · Fonte: proposta del coordinatore approvata da Jfs · Visto: #560 · 2975f898 · 2026-12-02 · thread piano
   - Chiusura: il corpo della PR ha «Nodo: R-nnn» (la CI lo esige e, se manca, scrive il messaggio di rientro); al merge un workflow mette `[x]` e `Visto: #PR · SHA · data · action` e apre una PR di sola riga, perché main non si scrive di nascosto. Se la action non può scrivere su main, resta il passo manuale con lo stesso comando.
   - Misura: `grep -n "Nodo:" .github/workflows/*.yml` trova il passo.
 
@@ -791,6 +791,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 21 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127, R-139 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:51) · Budget: 60
   - Chiusura: dopo il Visto di un nodo il job `visto` e la routine del lunedì fanno sei cose, tutte idempotenti e reversibili. (1) Propagazione: un padre si chiude da solo, con Visto proprio, quando tutti i figli sono `[x]` con prova, e la regola risale fino alla milestone. (2) Sblocco: i nodi che dipendevano dal chiuso risultano pronti in `--ordine`. (3) Avvio: `--ordine` indica il prossimo nodo e il coordinatore lo riceve dal riepilogo o dalle eccezioni. (4) Cruscotto e README si rigenerano. (5) Retrospettiva: per ogni nodo chiuso si scrivono token stimati (Budget) contro reali, durata e rientri in un file dati etichettato; quei dati ricalibrano i Budget e la soglia di `--colloca`, con un insieme di validazione tenuto separato, nessuna perdita fra addestramento e prova e la metrica tracciata nel tempo. (6) Dubbi: con prova debole (solo un commit, nessun comando di Misura eseguito), figli chiusi in parte o misura peggiorata non si chiude niente da soli, e si apre una card con la soluzione consigliata. Un nodo chiuso colpito da una regressione si riapre con il motivo scritto.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k chiusura_nodo` passa; la retrospettiva mensile (`--misura-mensile`) stampa errore medio del Budget e tasso di card aperte per dubbio.
+
+- [ ] **R-142** I Visti escono uno alla volta e in ordine di dipendenza, e il blocco del README lo scrive un solo job
+  - Padre: I · Ordine: 5 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 (15:19) e coordinatore (15:21) · Budget: 40
+  - Chiusura: (1) `--visto` esce 3 e non scrive niente se una dipendenza del nodo non è `[x]`; il job `visto` lo tratta come attesa, non come errore, e riparte al merge del Visto che sblocca. (2) Una sola PR `piano/visto-*` aperta alla volta (concurrency `piano-visto`). (3) Il blocco `piano:inizio`/`piano:fine` del README lo riscrive solo il job `readme` su push a main, con una PR a ramo fisso `piano/readme` e auto-merge, nel modo in cui il gestore degli ADR prenotati assegna il numero; `--check-readme` esce dalle PR e resta come misura dello stato di main. Il job `controlli` non lo chiede più. Limite dichiarato: il job `visto` guarda le ultime 30 PR unite, e una PR con «Chiude: sì» fuori da quella finestra va aperta a mano.
+  - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k fuori_ordine` passa; dopo il merge la prima corsa su main di `readme` e di `visto` è verde (da leggere con `gh api repos/gsamuele78/RumblingStone/actions/workflows/piano.yml/runs?event=push`).
 
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 
