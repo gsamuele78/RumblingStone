@@ -84,7 +84,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | apertura | Registro unico di 99 punti in nove ondate (A-I), come DAG con Padre e Visto con casella, responsabile, dipendenze, chiusura e misura; WIP 1; l'ondata H porta l… |
+| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | apertura | Registro unico di 100 punti in nove ondate (A-I), come DAG con Padre e Visto con casella, responsabile, dipendenze, chiusura e misura; WIP 1; l'ondata H porta l… |
 | 2026-12-01 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | coda post-piano | Il salto del Rubino vale come una notte di sonno e il 14° si prende lì (`ARC08-11` §3.2-bis, `ARC07-DEF-5` §8, `ARC07-DEF-4`, `REGISTRO-PX`); il foglio del Sal… |
 | 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Il salto del Rubino entra nei master: `ARC07-DEF-4` ha la Scena 13-bis (chiusa… | ✅ |
 | 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le schede dei sei pregen per la serata del 30/11: `ARC08-15` ha l'Handout 4a (R… | ✅ fatto |

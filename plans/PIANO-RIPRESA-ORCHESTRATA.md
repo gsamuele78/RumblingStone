@@ -717,6 +717,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: ogni `uses:` dei workflow è fissato a uno SHA con il tag in commento, e Dependabot li aggiorna; oggi lo è solo `piano.yml`.
   - Misura: `grep -rnE "uses: [^ ]+@v[0-9]" .github/workflows` non trova righe.
 
+- [ ] **R-128** I controlli della CI sui canali: un passo non bloccante ha il suo canale e la sua data
+  - Padre: I · Canale: testing · Resp: `piattaforma` con `sviluppatore` · Dip: R-119, R-120 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:00), ADR-0099 §2-3
+  - Chiusura: ogni passo con `continue-on-error: true` o «non bloccante» in `ci.yml` porta un commento `# canale: testing dal AAAA-MM-GG` (oggi ne hanno una data uno su quindici); `piano_ripresa.py --promozioni` li legge come gli altri componenti (età, corse verdi su `main`, nessun 🔴) e, quando sono pronti, la PR in bozza toglie `continue-on-error` e porta il commento a `stable`; un passo in testing oltre 30 giorni senza decisione compare nelle «excuses» del lunedì. Il passo che si promuove è bloccante solo dopo il merge, con la card a Jfs.
+  - Misura: `grep -c "continue-on-error: true" .github/workflows/ci.yml` (15 il 2/12) uguale al numero di commenti `# canale: testing`; `python3 scripts/piano_ripresa.py --promozioni` elenca i passi con età e motivo.
+
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 
 **Che cosa è codice e che cosa no** (2026-12-02, nella #560). Una riga `[ ]` resta tale finché il Visto non ha una prova di merge: il codice scritto non chiude il punto.
