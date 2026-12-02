@@ -443,6 +443,18 @@ class Automatismi(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("R-001 cambiato", r.stdout)
 
+    def test_diff_nodo_ignora_il_campo_ordine(self):
+        base = dag()
+        con_ordine = base.replace("  - Padre: A", "  - Padre: A · Ordine: 3", 1)
+        self.assertNotEqual(base, con_ordine)
+        h = []
+        for t in (base, con_ordine):
+            f = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            f.write(t)
+            f.close()
+            h.append(f.name)
+        self.assertEqual(esegui(dag(), "--diff-nodo", h[0], h[1], "nuovo").returncode, 0)
+
     def test_visto_al_merge(self):
         r, piano, _ = esegui_file(dag(), "--visto", "R-002", "77", "abcdef0123456789", "action")
         self.assertEqual(r.returncode, 0, r.stderr)

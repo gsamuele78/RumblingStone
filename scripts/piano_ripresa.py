@@ -703,6 +703,11 @@ def chiude_mancante(testo: str) -> str | None:
     return None
 
 
+def _senza_ordine(campi: dict) -> dict:
+    """Il campo Ordine è la sequenza concordata (regola 19), non il contenuto del nodo: cambiarlo non tocca il nodo."""
+    return {k: v for k, v in campi.items() if k != "Ordine"}
+
+
 def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:
     """La PR tocca solo il proprio nodo (regola 10): confronta i punti letti da base e testa."""
     a = {p["id"]: p for p in leggi(base)}
@@ -713,7 +718,7 @@ def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:
             continue
         if i in a and i not in b:
             out.append(f"{i} tolto dal piano ma la PR dichiara {nodo}")
-        elif i in a and (a[i]["stato"], a[i]["titolo"], a[i]["campi"]) != (b[i]["stato"], b[i]["titolo"], b[i]["campi"]):
+        elif i in a and (a[i]["stato"], a[i]["titolo"], _senza_ordine(a[i]["campi"])) != (b[i]["stato"], b[i]["titolo"], _senza_ordine(b[i]["campi"])):
             out.append(f"{i} cambiato ma la PR dichiara {nodo}")
     if nodo in ("nuovo", "nessuno") or nodo.startswith("nessuno"):
         out = [x for x in out if "cambiato" in x or "tolto" in x]
