@@ -194,6 +194,29 @@ class Grafo(unittest.TestCase):
         self.assertIn("Pronti a partire", r.stdout)
         self.assertIn("Bloccati da una dipendenza aperta", r.stdout)
 
+    def test_ordine_segue_il_campo_ordine(self):
+        a = punto("R-003").replace("Resp: Jfs", "Padre: A · Ordine: 20 · Resp: Jfs")
+        b = punto("R-004").replace("Resp: Jfs", "Padre: B · Ordine: 10 · Resp: Jfs")
+        c = punto("R-005").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        r = esegui(dag() + "\n" + a + "\n" + b + "\n" + c, "--ordine")
+        pronti = r.stdout.split("Sequenza concordata")[0]
+        self.assertLess(pronti.index("R-004"), pronti.index("R-003"))
+        self.assertLess(pronti.index("R-003"), pronti.index("R-005"))
+        seq = r.stdout.split("Sequenza concordata")[1].split("Attendono Jfs")[0]
+        self.assertIn("10. R-004", seq)
+        self.assertNotIn("R-005", seq)
+
+    def test_sequenza_dice_che_cosa_ferma(self):
+        a = punto("R-003").replace("Resp: Jfs", "Padre: A · Ordine: 1 · Resp: Jfs")
+        b = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Ordine: 2 · Resp: Jfs")
+        r = esegui(dag() + "\n" + a + "\n" + b, "--ordine")
+        self.assertIn("R-004", r.stdout)
+        self.assertIn("attende R-003", r.stdout)
+
+    def test_ordine_non_numerico_boccia_il_check(self):
+        a = punto("R-003").replace("Resp: Jfs", "Padre: A · Ordine: primo · Resp: Jfs")
+        self.assertEqual(esegui(dag() + "\n" + a, "--check").returncode, 1)
+
     def test_ordine_check_esce_1_se_rotto(self):
         self.assertEqual(esegui(dag(padre="Z"), "--ordine", "--check").returncode, 1)
 
