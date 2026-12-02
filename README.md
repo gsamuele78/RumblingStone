@@ -222,7 +222,7 @@ La situazione della proprietà intellettuale è in
 ## Il lavoro rimasto
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 94 punti, 3.2% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 96 punti, 3.1% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
@@ -234,7 +234,7 @@ graph LR
   F["F · Casi in sospeso e…<br/>0/24"]:::aperto
   G["G · Questo piano e la sua…<br/>0/7"]:::aperto
   H["H · Documentazione e README a…<br/>0/6"]:::aperto
-  I["I · Gli automatismi del grafo…<br/>0/19"]:::aperto
+  I["I · Gli automatismi del grafo…<br/>0/21"]:::aperto
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
@@ -250,7 +250,7 @@ graph LR
 | F · Casi in sospeso e disciplina | 0/24 | aperta |
 | G · Questo piano e la sua misura | 0/7 | aperta |
 | H · Documentazione e README a ogni rilascio di piattaforma | 0/6 | aperta |
-| I · Gli automatismi del grafo e i messaggi di rientro | 0/19 | aperta |
+| I · Gli automatismi del grafo e i messaggi di rientro | 0/21 | aperta |
 <!-- piano:fine -->
 
 ## Versioni e rilasci

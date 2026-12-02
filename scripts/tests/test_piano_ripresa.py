@@ -234,15 +234,18 @@ class Automatismi(unittest.TestCase):
 
     def test_canali_si_sale_di_uno(self):
         base = punto("R-003").replace("Resp: Jfs", "Padre: A · Canale: unstable · Resp: Jfs")
-        senza = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
-        self.assertIn("da un nodo testing", esegui(dag() + "\n" + base + "\n" + senza, "--check").stdout)
-        salto = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
-        r = esegui(dag() + "\n" + base + "\n" + salto, "--check")
+        testing = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs")
+        senza = punto("R-005", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
+        r = esegui(dag() + "\n" + base + "\n" + senza, "--check")
         self.assertEqual(r.returncode, 1)
-        self.assertIn("si sale di uno", r.stdout)
-        giusto = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs")
-        self.assertEqual(esegui(dag() + "\n" + base + "\n" + giusto, "--check").returncode, 0)
-        strano = punto("R-005").replace("Resp: Jfs", "Padre: A · Canale: beta · Resp: Jfs")
+        self.assertIn("da un nodo testing", r.stdout)
+        giusto = punto("R-005", dip="R-004").replace("Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
+        self.assertEqual(esegui(dag() + "\n" + base + "\n" + testing + "\n" + giusto, "--check").returncode, 0)
+        senza_misura = punto("R-005", dip="R-004", misura="non verificabile: a occhio").replace(
+            "Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
+        r = esegui(dag() + "\n" + base + "\n" + testing + "\n" + senza_misura, "--check")
+        self.assertIn("senza una Misura con comando", r.stdout)
+        strano = punto("R-006").replace("Resp: Jfs", "Padre: A · Canale: beta · Resp: Jfs")
         self.assertIn("non è unstable", esegui(dag() + "\n" + strano, "--check").stdout)
 
     def test_schema_versionato(self):
@@ -262,6 +265,24 @@ class Automatismi(unittest.TestCase):
             self.assertEqual(m.esegui_hook('{"tool_input": {"command": "git push"}}'), 0)
         finally:
             del os.environ["PIANO_RIPRESA_OFF"]
+        with tempfile.TemporaryDirectory() as d:
+            m.RADICE = Path(d)
+            self.assertFalse(m.spento())
+            (Path(d) / ".piano-off").write_text("")
+            self.assertTrue(m.spento())
+
+    def test_il_workflow_chiama_solo_modi_che_esistono(self):
+        """Ordine di costruzione: piano.yml non usa un'opzione che lo script non ha ancora; e le azioni sono fissate per SHA."""
+        import re as _re
+        wf = (SCRIPT.parent.parent / ".github" / "workflows" / "piano.yml").read_text(encoding="utf-8")
+        modi = set(_re.findall(r"piano_ripresa\.py((?:\s+--[a-z-]+)+)", wf))
+        usati = {o for m in modi for o in m.split()}
+        sorgente = SCRIPT.read_text(encoding="utf-8")
+        self.assertTrue(usati, "il workflow non chiama lo script")
+        for o in usati:
+            self.assertIn(f'"{o}"', sorgente, f"piano.yml usa {o}, che lo script non ha")
+        for riga in _re.findall(r"uses: (\S+)", wf):
+            self.assertRegex(riga, r"@[0-9a-f]{40}$", f"azione non fissata per SHA: {riga}")
 
     def test_avviso_budget_solo_conteggio(self):
         r = esegui(dag(), "--check")
