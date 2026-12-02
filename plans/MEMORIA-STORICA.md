@@ -3018,7 +3018,7 @@ repo scritto con altre parole.
 ### MS-0266 · 2026-12-02 · Il merge non passa in silenzio: «Chiude:» e auto-merge
 
 - **Data:** 2026-12-02
-- **PR:** —
+- **PR:** #564
 - **ADR:** ADR-0161, ADR-0099
 - **Nodo:** R-135
 - **Temi:** piani ci visto merge automatismi
