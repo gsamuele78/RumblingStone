@@ -207,6 +207,31 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: una misura sullo stesso compito con e senza Serena, con il numero nella PR.
   - Misura: `python3 scripts/misura_contesto.py --help` esiste; il numero della prova sta nella voce MS della PR. Non verificabile oggi: la misura non è stata fatta.
 
+**Ottimizzazione dei token** (Jfs 2/12, 09:05). Le pratiche della community sono già in parte nel repo: `.claudeignore` con ADR-0142, `scripts/misura_contesto.py`, `scripts/scala_modelli.py` con ADR-0158, regole per file con ADR-0141, memoria ad agganci con ADR-0159, tool differiti con `ENABLE_TOOL_SEARCH`. I punti sotto non le rifanno: ognuno misura che cosa manca e collega R-016, R-020 e R-021. Il costo sta nel testo stampato e letto, non nella versione di Python.
+
+- [ ] **R-115** Prefissi stabili per il prompt caching
+  - Padre: C · Resp: `sviluppatore` · Dip: R-020 · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 40
+  - Chiusura: le istruzioni fisse (CLAUDE.md, regole, memoria) stanno in testa e la parte che cambia in coda; nessun file di avvio contiene date, conteggi o stato che cambiano a ogni sessione. Il costo di cache dell'avvio è già misurato in ADR-0159: qui si misura solo il prefisso fisso.
+  - Misura: `python3 scripts/misura_contesto.py` sul prefisso fisso prima e dopo, con i byte che cambiano fra due avvii (oggi non misurato).
+
+- [ ] **R-116** Letture voluminose in un subagente che restituisce la sintesi
+  - Padre: C · Resp: `sviluppatore` · Dip: R-020 · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 30
+  - Chiusura: la regola «una lettura oltre una soglia si delega, e il subagente rende la sintesi» è nelle istruzioni dei thread, con soglia misurata; i subagenti di sola ricerca partono col modello più piccolo (già in `scala_modelli.py`, ADR-0158).
+  - Misura: `python3 scripts/misura_contesto.py --help` esiste; i token del contesto principale su un compito di lettura, con e senza delega, non sono ancora misurati.
+
+- [ ] **R-117** Uscita compatta degli script usati dai thread
+  - Padre: C · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 40
+  - Chiusura: gli script che i thread lanciano più spesso hanno `--json` o un riepilogo e un tetto di righe; l'elenco viene da `misura_contesto.py`, non a occhio.
+  - Misura: `python3 scripts/misura_contesto.py --help` esiste; i byte di uscita dei dieci script più stampati, prima e dopo, non sono ancora misurati.
+
+- [ ] **R-118** Misura dei token per nodo, a chiusura
+  - Padre: C · Resp: `sviluppatore` · Dip: R-109 · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 30
+  - Chiusura: la PR di un nodo dichiara i token spesi accanto al `Budget:`, e `--misura-mensile` somma stima e spesa.
+  - Misura: `python3 scripts/piano_ripresa.py --misura-mensile` stampa stima e spesa per ogni nodo chiuso da gennaio 2027 (oggi non misura la spesa).
+
+**Nodi nuovi per strumenti, agenti, skill e plugin.** Quando il piano o un thread vede che serve uno strumento, un agente, una skill o un plugin che non c'è, non lo crea di nascosto: aggiunge un nodo (`Padre: C` o `I`) con la misura del miglioramento atteso e il costo in token, e il coordinatore apre il thread corrispondente (regola 14 dell'ADR-0161). Se la misura non c'è, il nodo resta `[!]` con una card a Jfs.
+
+
 ## 6. Ondata D · Milestone e rilascio
 
 Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.0). Il 2026-12-02
@@ -257,61 +282,61 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 ## 7. Ondata E · ARC-08 e gioco
 
 - [ ] **R-040** #559 (ARC-08 al 14° e Fauci di Palude Vecchio da GS 15 a GS 16, proposta non ancora su main): revisione e merge
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: thread dell'arco con `regolista`, `custode-canone`, `autore-prosa-gioco`; merge del coordinatore · Dip: R-044 · Dal: 2026-12-01 · Fonte: #559, MS-0262
   - Chiusura: la PR è verde, dichiara com'è andata la revisione e le questioni aperte di MS-0262, ed è unita.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/559 --jq .merged` risponde true.
 
 - [ ] **R-041** La classe dei PG al 14° e al 15° nei master ARC-08
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: thread dell'arco con `regolista` · Dip: R-040 · Dal: 2026-12-01 · Fonte: istruzione del coordinatore
   - Chiusura: i quattro PG hanno la scheda al 14° (e al 15° dove il master la richiede) con fonte.
   - Misura: non verificabile: l'ho avuto dal coordinatore e non ho letto la #559.
 
 - [!] **R-042** Card Fauci: CA e pf
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: Jfs · Dip: R-040 · Dal: 2026-12-01 · Fonte: istruzione del coordinatore
   - Chiusura: Jfs sceglie su card, con la proposta consigliata del thread.
   - Misura: non verificabile: non ho trovato la card, e il coordinatore dice che manca.
 
 - [ ] **R-043** DEF-2, Giorno 3
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: thread dell'arco con `autore-master` · Dip: R-040 · Dal: 2026-12-01 · Fonte: istruzione del coordinatore
   - Chiusura: il Giorno 3 passa i sette passi del ciclo del master (ADR-0075).
   - Misura: non verificabile: lo stato di DEF-2 non l'ho letto.
 
 - [!] **R-044** Il libretto `ARC08-18` (r.154-156) e il §6 dicono ancora che il comandante non muore
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: Jfs per il canone, poi `autore-prosa-gioco` · Dip: — · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
   - Chiusura: le due righe dicono come stanno le cose dopo le scelte di Jfs (il PR #537 dice che un comandante può morire).
   - Misura: `grep -n "non muore" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO.md"` non trova più la frase.
 
 - [!] **R-045** Quattro riletture post-serata: box dello strappo in DEF-5, Mente Vuota di Thorik in ARC08-15, quattro nani in DEF-1 Scena 2, Dara nelle prove di gruppo
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: Jfs sceglie, poi `lettore-a-freddo`, `custode-canone`, `autore-prosa-gioco` · Dip: — · Dal: 2026-11-30 · Fonte: DIMENTICATI punto 9, `MEMORIA-STORICA.md:2946`
   - Chiusura: le quattro sono un lotto del piano ARC-08 con la scelta di Jfs registrata.
   - Misura: `grep -n "riletture post-serata" plans/PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA.md` trova il lotto.
 
 - [!] **R-046** Voto cieco sulla prosa del salto
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: Jfs · Dip: R-040 · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
   - Chiusura: il voto sta in `plans/` o nella coda con data.
   - Misura: non verificabile: la memoria dice «voti ciechi scelti il 30/11» e non so se sono stati letti.
 
 - [ ] **R-047** Questioni aperte di MS-0262: diagonale minima con 1 punto, WBL di ARC08-13 al 14° o al 13°, EL dell'ARC-08 con APL 14 (tetto APL+4), PX di Hella sul ramo di gruppo, «Salto Infuocato» contro «Fiammegiante» nelle copie deprecate
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: thread dell'arco con `regolista`; PX di Hella sul ramo di gruppo con `sincronizzatore-giocato` · Dip: R-040 · Dal: 2026-12-01 · Fonte: `plans/MEMORIA-STORICA.md` MS-0262
   - Chiusura: cinque risposte con fonte, o INFERRED con domanda e base (ADR-0109).
   - Misura: `python3 scripts/memoria_storica.py MS-0262` non elenca più le questioni aperte come tali.
 
 - [ ] **R-048** I 23 INFERRED restanti di altri archi e di Fauci
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: thread dell'arco con `regolista` · Dip: — · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
   - Chiusura: ogni INFERRED è risolto con fonte o ha domanda e base.
   - Misura: `python3 scripts/inventory_inferred.py` mostra il conteggio sceso.
 
 - [!] **R-049** D2 del Drappo: guardare i confronti FLUX di Kaggle (21/11) o lanciare `scripts/prove-4050/drappo-flux.sh`, poi scegliere A o B
-  - Padre: E
+  - Padre: E · Ramo: campagna
   - Resp: Jfs · Dip: — · Dal: 2026-11-21 · Fonte: memoria, drappo-flux-d2; `/mnt/project-files/drappo-flux-kaggle-2026-11-21/`
   - Chiusura: Jfs sceglie A o B su card e D2 è chiusa in `PIANO-RIPRESA-PR-ABBANDONATE.md`.
   - Misura: `python3 scripts/decisioni_dm.py --check` mostra zero decisioni aperte (oggi una, D2).
@@ -397,7 +422,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Misura: `grep -n "4000" scripts/derive_statblocks.py` non trova il troncamento, oppure trova un commento col motivo.
 
 - [!] **R-063** «Fuga di Fauci a 50 pf» in `campaign/state.md:219` del ramo di gruppo: qual è il valore giusto?
-  - Padre: F
+  - Padre: F · Ramo: campagna
   - Resp: Jfs; poi `sincronizzatore-giocato`, `custode-canone`, `autore-documenti` · Dip: R-042 · Dal: 2026-11-21 · Fonte: DIMENTICATI punto 4(c)
   - Chiusura: Jfs dice il valore e il ramo di gruppo lo riporta.
   - Misura: `git show origin/campaign-group-rumblingstone:campaign/state.md` alla riga 219 non dice 50 pf, se il valore è cambiato.
@@ -645,6 +670,22 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Resp: `sviluppatore` · Dip: R-104 · Dal: 2026-12-02 · Fonte: Jfs 2/12, punto 6
   - Chiusura: ogni mese la riconciliazione registra quanti pezzi persi (thread, PR o casi senza nodo) ha trovato e quanti blocchi le regole hanno causato; se i pezzi persi non scendono verso zero in tre mesi, o i blocchi crescono, il sistema si rivede con una card a Jfs.
   - Misura: una riga al mese in `plans/CHANGELOG.md` con i due numeri, a partire da gennaio 2027 (oggi nessuna misura).
+
+**Che cosa è codice e che cosa no** (2026-12-02, nella #560). Una riga `[ ]` resta tale finché il Visto non ha una prova di merge: il codice scritto non chiude il punto.
+
+| Punto | Costruito | Prova | Non costruito o non eseguito |
+|---|---|---|---|
+| R-100 | `piano_ripresa.py --hook` su `git push` (in `.claude/settings.json`), `--nodo-in` | `test_piano_ripresa.py::Hook` | l'avvio del thread senza «Nodo:» nelle istruzioni: dipende dal coordinatore, nessun hook lo vede |
+| R-101 | `.github/workflows/piano.yml` job `controlli` e `visto` | sintassi YAML letta da PyYAML | mai girato su GitHub; il job `visto` apre una PR e richiede il permesso «Allow GitHub Actions to create pull requests» |
+| R-102 | `--visto NODO PR SHA CHI` | `test_visto_al_merge` | |
+| R-103, R-104 | job `lunedi` (`--stato`, `--potatura`, `--ricostruisci`, `--rientro`, `--misura-mensile`) nel riepilogo | i singoli modi hanno test | il job non è mai girato; non confronta con thread e card, solo con git |
+| R-105 | blocchi `piano:inizio`/`piano:fine` nel README, `--cruscotto`, `--aggiorna-readme`, `--check-readme` | `test_cruscotto_readme` | |
+| R-107 | `--diff-nodo` nel job `controlli` | `test_diff_nodo` | |
+| R-109 | campo `Budget`, avviso in `--check` | `test_avviso_budget_solo_conteggio` | nessun punto ha ancora il Budget; il conteggio dei token letti non si misura |
+| R-110 | `--ramo R-nnn` o `--ramo ONDATA` | `test_ramo_nodo_e_ondata` | |
+| R-111 | campo `Ramo: campagna` e controllo in `--check` | `test_campagna_non_blocca_la_piattaforma` | |
+| R-112, R-113, R-114 | `--potatura`, `--ricostruisci`, `--misura-mensile` | un test ciascuno | `--ricostruisci` non scrive: segnala soltanto |
+| R-106, R-108 | niente | | le deroghe come nodi e la coda di merge generata restano da fare |
 
 ## 9-ter. Albero o grafo, consenso, e le falle logiche
 

@@ -51,6 +51,8 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import difflib
+import graphlib
 import json
 import re
 import shutil
@@ -70,7 +72,7 @@ STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_RIGA = re.compile(r"^  - (.+)$")
-RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card): ")
+RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo): ")
 RE_ONDATA = re.compile(r"^## .*Ondata ([A-Z])\b")
 RE_PROVA = re.compile(r"(?:#\d+|\b[0-9a-f]{7,40}\b)")
 RE_CHIUSURA = re.compile(r"^(Chiusura|Misura): (.*)$")
@@ -147,23 +149,19 @@ def controlla(punti: list[dict], ondate: set[str] | None = None) -> list[str]:
                 errori.append(f"{i}: dipende da se stesso")
             elif p["stato"] == "x" and per_id[d]["stato"] != "x":
                 errori.append(f"{i}: è fatto ma {d} non lo è")
-    # cicli
-    visitati: dict[str, int] = {}
-
-    def visita(i: str, via: list[str]) -> None:
-        if visitati.get(i) == 2:
-            return
-        if visitati.get(i) == 1:
-            errori.append("ciclo: " + " → ".join(via[via.index(i):] + [i]))
-            return
-        visitati[i] = 1
-        for d in dipendenze(per_id[i]):
-            if d in per_id and d != i:
-                visita(d, via + [i])
-        visitati[i] = 2
-
-    for i in per_id:
-        visita(i, [])
+    # cicli sulle dipendenze (graphlib della stdlib: lo standard, senza codice nostro)
+    try:
+        graphlib.TopologicalSorter(
+            {p["id"]: [d for d in dipendenze(p) if d in per_id and d != p["id"]] for p in punti}).prepare()
+    except graphlib.CycleError as e:
+        errori.append("ciclo: " + " → ".join(e.args[1]))
+    # il sottografo della campagna non blocca la piattaforma (regola 13)
+    campagna = {p["id"] for p in punti if p["campi"].get("Ramo", "") == "campagna"}
+    for p in punti:
+        if p["id"] not in campagna:
+            for d in dipendenze(p):
+                if d in campagna:
+                    errori.append(f"{p['id']}: dipende da {d}, del ramo campagna, ma non è del ramo campagna")
     # cicli nei Padre
     for p in punti:
         visto, c = set(), p["id"]
@@ -254,9 +252,14 @@ def ordine(punti: list[dict]) -> list[str]:
             righe.append(f"{p['id']} [{p['campi'].get('Padre', '?')}] {p['titolo'][:70]} · Resp: {p['campi'].get('Resp', '')[:40]}")
     attesa = [f"{p['id']} attende: {p['campi'].get('Card') or 'card da aprire'}" for p in punti if p["stato"] == "!"
               and "Jfs" in (p["campi"].get("Resp", "") + p["campi"].get("Chiusura", ""))]
-    bloccati = [p["id"] for p in punti if p["stato"] in (" ", "~") and not all(d_ok(punti, d) for d in dipendenze(p))]
-    return ["Pronti a partire (uno alla volta, WIP 1):"] + [f"  {r}" for r in righe] + \
-           ["Attendono Jfs:"] + [f"  {r}" for r in attesa] + [f"Bloccati da una dipendenza: {len(bloccati)}"]
+    sospesi = {p["id"] for p in punti if p["stato"] == "!"}
+    non_pronti = [p for p in punti if p["stato"] in (" ", "~") and not all(d_ok(punti, d) for d in dipendenze(p))]
+    in_sospeso = [p["id"] for p in non_pronti if any(d in sospesi for d in dipendenze(p))]
+    bloccati = [p["id"] for p in non_pronti if p["id"] not in in_sospeso]
+    # un nodo in sospeso (attende una scelta) ferma solo ciò che ne dipende: i rami indipendenti proseguono (regola 17)
+    return ["Pronti a partire (uno alla volta, WIP 1), indipendenti dai nodi in sospeso:"] + [f"  {r}" for r in righe] + \
+           ["Attendono Jfs (non bloccano gli altri rami):"] + [f"  {r}" for r in attesa] + \
+           [f"Fermi solo per un nodo in sospeso: {len(in_sospeso)}", f"Bloccati da una dipendenza aperta: {len(bloccati)}"]
 
 
 def mermaid(punti: list[dict], ondate: set[str]) -> str:
@@ -371,6 +374,238 @@ def tabella(m: dict, d: dict, errori: list[str]) -> str:
     return "\n".join(righe)
 
 
+def avvisi(punti: list[dict]) -> list[str]:
+    """Cose da sistemare che non rompono il registro: `--check` le conta e basta."""
+    out = []
+    senza = [p["id"] for p in punti if p["stato"] in (" ", "~")
+             and all(d_ok(punti, d) for d in dipendenze(p)) and not p["campi"].get("Budget")]
+    if senza:
+        out.append(f"{len(senza)} punti pronti senza Budget (regola 11): {', '.join(senza[:6])}{'…' if len(senza) > 6 else ''}")
+    return out
+
+
+def titoli_ondate(testo: str) -> dict[str, str]:
+    r = {}
+    for riga in testo.splitlines():
+        m = re.match(r"^## .*Ondata ([A-Z])\s*·\s*(.+)$", riga)
+        if m:
+            r[m.group(1)] = m.group(2).strip()
+    return r
+
+
+def ramo(punti: list[dict], chiave: str, ondate: set[str]) -> list[str]:
+    """Il nodo (o l'ondata) con i figli e le dipendenze dirette: ciò che un thread deve leggere (regola 12)."""
+    per_id = {p["id"]: p for p in punti}
+    per_ondata = chiave in ondate
+    if not per_ondata and chiave not in per_id:
+        return [f"«{chiave}» non è un punto né un'ondata"]
+
+    def riga(p: dict) -> str:
+        c = p["campi"]
+        extra = " · ".join(f"{k}: {c[k]}" for k in ("Padre", "Resp", "Dip", "Budget", "Visto", "Card") if c.get(k))
+        return f"[{p['stato']}] {p['id']} {p['titolo']}" + (f"  ({extra})" if extra else "")
+
+    if per_ondata:
+        sel = [p for p in punti if radice_ondata(p, per_id, ondate) == chiave]
+        return [f"Ondata {chiave}: {len(sel)} punti"] + [riga(p) for p in sel]
+    p = per_id[chiave]
+    out = [riga(p), "  Chiusura: " + p["campi"].get("Chiusura", ""), "  Misura: " + p["campi"].get("Misura", "")]
+    figli = [q for q in punti if q["campi"].get("Padre") == chiave]
+    dips = [per_id[d] for d in dipendenze(p) if d in per_id]
+    if dips:
+        out += ["Dipende da:"] + ["  " + riga(q) for q in dips]
+    if figli:
+        out += ["Figli:"] + ["  " + riga(q) for q in figli]
+    return out
+
+
+def potatura(punti: list[dict], oggi: dt.date) -> list[str]:
+    """Candidati alla potatura mensile: fermi da oltre 30 giorni e titoli quasi uguali (regola 14)."""
+    out = []
+    for p in punti:
+        if p["stato"] == "x":
+            continue
+        try:
+            eta = (oggi - dt.date.fromisoformat(p["campi"].get("Dal", ""))).days
+        except ValueError:
+            continue
+        if eta > SOGLIA_ETA:
+            out.append(f"{p['id']} aperto da {eta} giorni: prendilo, chiudilo come superato (con la riga Chiusura) o toglilo con card")
+    for i, a in enumerate(punti):
+        for b in punti[i + 1:]:
+            if difflib.SequenceMatcher(None, a["titolo"].lower(), b["titolo"].lower()).ratio() > 0.85:
+                out.append(f"{a['id']} e {b['id']} hanno titoli quasi uguali: duplicati?")
+    return out
+
+
+def ricostruisci(punti: list[dict]) -> list[str]:
+    """Rilegge git: i commit con «Nodo: R-nnn» nel messaggio dicono quali nodi hanno lavoro entrato (regola 15). Non scrive."""
+    try:
+        r = subprocess.run(["git", "log", "--format=%h%x1f%s%x1f%b%x1e", "-n", "2000"], capture_output=True,
+                           text=True, timeout=60, cwd=RADICE)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return [f"non misurato: {e}"]
+    if r.returncode != 0:
+        return [f"non misurato: git esce {r.returncode}"]
+    trovati: dict[str, str] = {}
+    for blocco in r.stdout.split("\x1e"):
+        parti = blocco.strip().split("\x1f")
+        if len(parti) < 3:
+            continue
+        for n in re.findall(r"^Nodo: (R-\d+)", parti[2], re.M):
+            trovati.setdefault(n, f"{parti[0]} {parti[1][:60]}")
+    per_id = {p["id"]: p for p in punti}
+    out = []
+    for n, dove in sorted(trovati.items()):
+        if n in per_id and per_id[n]["stato"] != "x":
+            out.append(f"{n} ha lavoro in git ({dove}) ma nel piano non è [x]: aggiungi il Visto se è chiuso")
+        elif n not in per_id:
+            out.append(f"{n} è citato in git ({dove}) e non esiste nel piano")
+    for p in punti:
+        if p["stato"] == "x":
+            m = re.search(r"\b([0-9a-f]{7,40})\b", p["campi"].get("Visto", ""))
+            if m:
+                rr = subprocess.run(["git", "cat-file", "-e", m.group(1) + "^{commit}"], capture_output=True, cwd=RADICE)
+                if rr.returncode != 0:
+                    out.append(f"{p['id']}: lo SHA del Visto ({m.group(1)}) non è nella storia di questo clone")
+    return out or [f"nessuna differenza fra il piano e la storia ({len(trovati)} nodi citati nei commit)"]
+
+
+def stato(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], titoli: list[str] | None, oggi: dt.date) -> str:
+    """Lo specchietto: formato stabile, generato, mai scritto a mano (richiesta di Jfs del 2/12)."""
+    per_id = {p["id"]: p for p in punti}
+    so = stato_ondate(punti, ondate)
+    m = metriche(punti, oggi)
+    righe = [f"## Stato del piano al {oggi.isoformat()}", "",
+             f"{m['punti']} punti · {m['chiusi_percento']}% chiusi · in corso {len(m['in_corso_id'])} · fermi {len(m['fermi_id'])}", "",
+             "| Ondata | Titolo | Fatti | % |", "|---|---|---|---|"]
+    for o, v in so.items():
+        pc = round(100 * v["fatti"] / v["totale"]) if v["totale"] else 0
+        righe.append(f"| {o} | {titoli_o.get(o, '')} | {v['fatti']}/{v['totale']} | {pc}% |")
+    righe += ["", "In corso:"]
+    for p in punti:
+        if p["stato"] == "~":
+            righe.append(f"- {p['id']} {p['titolo'][:80]} (ondata {radice_ondata(p, per_id, ondate)}, {p['campi'].get('Thread', 'senza thread')})")
+    if not m["in_corso_id"]:
+        righe.append("- nessuno")
+    if titoli is not None:
+        righe += ["", "Thread attivi:"]
+        for t in titoli:
+            nodo = next((p["id"] for p in punti if t.lower() in (p["campi"].get("Thread", "") + " " + p["titolo"]).lower()), "senza nodo")
+            righe.append(f"- {t} → {nodo}")
+    righe += ["", "Attendono Jfs:"]
+    att = [p for p in punti if p["stato"] == "!" and "Jfs" in (p["campi"].get("Resp", "") + p["campi"].get("Chiusura", ""))]
+    righe += [f"- {p['id']} {p['campi'].get('Card') or 'senza card'}" for p in att] or ["- nessuno"]
+    righe += ["", "Prossimi pronti: " + (", ".join(m["pronti_a_partire_id"][:6]) or "—")]
+    return "\n".join(righe)
+
+
+INIZIO, FINE = "<!-- piano:inizio -->", "<!-- piano:fine -->"
+
+
+def _corto(t: str, n: int = 26) -> str:
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+
+def esegui_hook(grezzo: str, cwd: Path | None = None) -> int:
+    """PreToolUse su Bash: un `git push` con commit senza «Nodo:» si ferma (regola 8). 0 passa, 2 blocca."""
+    try:
+        cmd = json.loads(grezzo).get("tool_input", {}).get("command", "")
+        if not re.search(r"(^|[;&|]\s*)git\s+push\b", cmd):
+            return 0
+        d = cwd or RADICE
+        ramo_ = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True, cwd=d,
+                               timeout=10).stdout.strip()
+        if ramo_ in ("main", "HEAD", "") or ramo_.startswith("campaign-group"):
+            return 0
+        log = subprocess.run(["git", "log", "origin/main..HEAD", "--format=%B%x1e"], capture_output=True, text=True,
+                             cwd=d, timeout=20)
+        if log.returncode != 0 or not log.stdout.strip():
+            return 0
+        senza = [b for b in log.stdout.split("\x1e") if b.strip() and not RE_NODO.search(b)]
+        if len(senza) == len([b for b in log.stdout.split("\x1e") if b.strip()]):
+            print("piano_ripresa: nessun commit di questo ramo ha la riga «Nodo: R-nnn». Aggiungila in fondo al messaggio "
+                  "(«Nodo: nuovo» se il lavoro non c'è nel piano, «Nodo: nessuno (motivo)» se non ne ha bisogno): "
+                  "`python3 scripts/piano_ripresa.py --ordine` dice dove agganciarti.", file=sys.stderr)
+            return 2
+    except Exception as e:  # noqa: BLE001 — un hook rotto non ferma il lavoro
+        print(f"piano_ripresa: errore interno dell'hook ({e}), push lasciato passare", file=sys.stderr)
+    return 0
+
+
+def cruscotto(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], oggi: dt.date) -> str:
+    """Il blocco del README: un diagramma Mermaid per ondata e la tabella, tutto dal registro."""
+    so = stato_ondate(punti, ondate)
+    m = metriche(punti, oggi)
+    cls = {"fatta": "fatto", "iniziata": "incorso", "aperta": "aperto"}
+    righe = [INIZIO, f"Registro del lavoro rimasto: {m['punti']} punti, {m['chiusi_percento']}% chiusi "
+             f"([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).", "",
+             "```mermaid", "graph LR"]
+    for o, v in so.items():
+        righe.append(f'  {o}["{o} · {_corto(titoli_o.get(o, ""))}<br/>{v["fatti"]}/{v["totale"]}"]:::{cls[v["stato"]]}')
+    righe += ["  classDef fatto fill:#2e7d32,color:#fff", "  classDef incorso fill:#f9a825", "  classDef aperto fill:#eceff1,color:#000",
+              "```", "", "| Ondata | Fatti | Stato |", "|---|---|---|"]
+    righe += [f"| {o} · {titoli_o.get(o, '')} | {v['fatti']}/{v['totale']} | {v['stato']} |" for o, v in so.items()]
+    righe.append(FINE)
+    return "\n".join(righe)
+
+
+def sostituisci_blocco(testo: str, blocco: str) -> str | None:
+    i, j = testo.find(INIZIO), testo.find(FINE)
+    if i < 0 or j < 0:
+        return None
+    return testo[:i] + blocco + testo[j + len(FINE):]
+
+
+RE_NODO = re.compile(r"^Nodo:\s*(R-\d+|nuovo|nessuno\b.*)\s*$", re.M)
+
+
+def nodo_dichiarato(testo: str) -> str | None:
+    m = RE_NODO.search(testo)
+    return m.group(1).strip() if m else None
+
+
+def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:
+    """La PR tocca solo il proprio nodo (regola 10): confronta i punti letti da base e testa."""
+    a = {p["id"]: p for p in leggi(base)}
+    b = {p["id"]: p for p in leggi(testa)}
+    out = []
+    for i in sorted(set(a) | set(b)):
+        if i == nodo:
+            continue
+        if i in a and i not in b:
+            out.append(f"{i} tolto dal piano ma la PR dichiara {nodo}")
+        elif i in a and (a[i]["stato"], a[i]["titolo"], a[i]["campi"]) != (b[i]["stato"], b[i]["titolo"], b[i]["campi"]):
+            out.append(f"{i} cambiato ma la PR dichiara {nodo}")
+    if nodo in ("nuovo", "nessuno") or nodo.startswith("nessuno"):
+        out = [x for x in out if "cambiato" in x or "tolto" in x]
+    return out
+
+
+def metti_visto(testo: str, nodo: str, pr: str, sha: str, oggi: dt.date, chi: str) -> str | None:
+    """Scrive la casella [x] e il Visto sul nodo. Chi la chiama (l'action al merge) è l'unico a scrivere il piano."""
+    righe = testo.split("\n")
+    for k, r in enumerate(righe):
+        m = RE_PUNTO.match(r)
+        if m and m.group(2) == nodo:
+            righe[k] = re.sub(r"^- \[.\]", "- [x]", r)
+            j = k + 1
+            while j < len(righe) and righe[j].startswith("  - "):
+                if righe[j].startswith("  - Padre:"):
+                    righe[j] = re.sub(r" · Visto: .*$", "", righe[j]) + f" · Visto: #{pr} · {sha[:8]} · {oggi.isoformat()} · {chi}"
+                    return "\n".join(righe)
+                j += 1
+            return None
+    return None
+
+
+def misura_mensile(punti: list[dict], oggi: dt.date, titoli: list[str] | None) -> str:
+    """La riga del mese per il CHANGELOG: pezzi persi e punti oltre soglia (regola 16)."""
+    persi = rientri(punti, oggi, {"misurata": False}, titoli)
+    scaduti = sum(1 for x in potatura(punti, oggi) if "giorni" in x)
+    return f"{oggi.strftime('%Y-%m')} · pezzi persi emersi dalla riconciliazione: {len(persi)} · punti oltre {SOGLIA_ETA} giorni: {scaduti} · punti: {len(punti)}"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--piano", default=str(PIANO))
@@ -379,11 +614,25 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--github", action="store_true")
     ap.add_argument("--mermaid", action="store_true", help="stampa il grafo in Mermaid")
     ap.add_argument("--ordine", action="store_true", help="l'ordine con cui riprendere i punti e le card che attendono Jfs")
+    ap.add_argument("--hook", action="store_true", help="evento PreToolUse su stdin: ferma un push senza «Nodo:»")
+    ap.add_argument("--ramo", default=None, help="legge solo un nodo (R-nnn) o un'ondata (lettera)")
+    ap.add_argument("--potatura", action="store_true", help="candidati alla potatura mensile")
+    ap.add_argument("--ricostruisci", action="store_true", help="confronta il piano con git (non scrive)")
+    ap.add_argument("--stato", action="store_true", help="lo specchietto di stato, in markdown")
+    ap.add_argument("--cruscotto", action="store_true", help="il blocco del README")
+    ap.add_argument("--aggiorna-readme", action="store_true", help="riscrive il blocco del README")
+    ap.add_argument("--check-readme", action="store_true", help="esce 1 se il blocco del README non è allineato")
+    ap.add_argument("--misura-mensile", action="store_true", help="la riga del mese per il CHANGELOG")
+    ap.add_argument("--nodo-in", default=None, metavar="FILE", help="controlla che il testo dichiari «Nodo:»")
+    ap.add_argument("--diff-nodo", nargs=3, metavar=("BASE", "TESTA", "NODO"), help="file base e testa del piano e nodo dichiarato")
+    ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge)")
     ap.add_argument("--rientro", action="store_true", help="elenca le deviazioni e come riportarle nel piano")
     ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
     ap.add_argument("--oggi", default=None, help="AAAA-MM-GG, per misure ripetibili")
     ap.add_argument("--radice", default=None, help="radice del repo (per i test)")
     a = ap.parse_args(argv)
+    if a.hook:
+        return esegui_hook(sys.stdin.read(), Path.cwd())
     global RADICE
     if a.radice:
         RADICE = Path(a.radice).resolve()
@@ -413,6 +662,66 @@ def main(argv: list[str] | None = None) -> int:
         errori += [f"thread non agganciato: «{t}»" for t in thread_non_agganciati(titoli, punti)]
     if not punti:
         errori.append("nessun punto letto")
+    if a.nodo_in:
+        n = nodo_dichiarato(Path(a.nodo_in).read_text(encoding="utf-8") if a.nodo_in != "-" else sys.stdin.read())
+        if not n:
+            print("manca la riga «Nodo: R-nnn» (o «Nodo: nuovo», o «Nodo: nessuno (motivo)»). Cerca il tuo nodo con "
+                  "`python3 scripts/piano_ripresa.py --ordine`; se il lavoro è nuovo, aggiungi il punto sotto il suo padre.")
+            return 1
+        if re.fullmatch(r"R-\d+", n) and n not in {p["id"] for p in punti}:
+            print(f"{n} non esiste nel piano")
+            return 1
+        print(f"nodo dichiarato: {n}")
+        return 0
+    if a.diff_nodo:
+        base, testa, nodo = a.diff_nodo
+        err = diff_nodo(Path(base).read_text(encoding="utf-8"), Path(testa).read_text(encoding="utf-8"), nodo)
+        print("\n".join(err) if err else f"la PR tocca solo {nodo}")
+        return 1 if err else 0
+    if a.visto:
+        nodo, pr, sha, chi = a.visto
+        nuovo = metti_visto(testo, nodo, pr, sha, oggi, chi)
+        if nuovo is None:
+            print(f"piano_ripresa: {nodo} non trovato", file=sys.stderr)
+            return 2
+        f.write_text(nuovo, encoding="utf-8")
+        print(f"{nodo} è [x] con Visto #{pr}")
+        return 0
+    if a.ramo:
+        print("\n".join(ramo(punti, a.ramo, ondate)))
+        return 0
+    if a.potatura:
+        r = potatura(punti, oggi)
+        print("\n".join(f"- {x}" for x in r) if r else "Nessun candidato alla potatura.")
+        return 0
+    if a.ricostruisci:
+        print("\n".join(ricostruisci(punti)))
+        return 0
+    if a.stato:
+        print(stato(punti, ondate, titoli_ondate(testo), titoli, oggi))
+        return 0
+    if a.misura_mensile:
+        print(misura_mensile(punti, oggi, titoli))
+        return 0
+    if a.cruscotto or a.aggiorna_readme or a.check_readme:
+        blocco = cruscotto(punti, ondate, titoli_ondate(testo), oggi)
+        if a.cruscotto:
+            print(blocco)
+            return 0
+        rf = RADICE / "README.md"
+        nuovo = sostituisci_blocco(rf.read_text(encoding="utf-8"), blocco)
+        if nuovo is None:
+            print(f"piano_ripresa: nel README mancano i marcatori {INIZIO} e {FINE}", file=sys.stderr)
+            return 2
+        if a.aggiorna_readme:
+            rf.write_text(nuovo, encoding="utf-8")
+            print("README aggiornato")
+            return 0
+        if nuovo != rf.read_text(encoding="utf-8"):
+            print("il blocco del piano nel README non è allineato: python3 scripts/piano_ripresa.py --aggiorna-readme")
+            return 1
+        print("README allineato")
+        return 0
     if a.ordine:
         print("\n".join(ordine(punti)))
         return 1 if (a.check and errori) else 0
@@ -426,7 +735,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.check:
         for e in errori:
             print(f"ERRORE {e}")
-        print("piano_ripresa: " + ("rotto" if errori else f"integro, {len(punti)} punti"))
+        av = avvisi(punti)
+        print("piano_ripresa: " + ("rotto" if errori else f"integro, {len(punti)} punti")
+              + (f" · avvisi: {len(av)}" if av else ""))
+        for x in av:
+            print(f"AVVISO {x}")
         return 1 if errori else 0
     m = metriche(punti, oggi)
     d = deriva(testo, a.github)

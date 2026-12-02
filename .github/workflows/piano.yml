@@ -1,0 +1,135 @@
+name: Piano
+
+# ADR-0161: il registro plans/PIANO-RIPRESA-ORCHESTRATA.md si controlla da solo.
+#  - su ogni PR: il registro è integro, il blocco del README è allineato, il corpo
+#    dichiara «Nodo:» e la PR tocca solo quel nodo (regole 8 e 10);
+#  - al merge su main: se il corpo dice «Chiude: sì» apre una PR che mette [x] e
+#    il Visto sul nodo (l'unico scrittore del piano sul visto è questa azione);
+#  - il lunedì: riconciliazione con git, nodi oltre soglia e misura del mese, nel
+#    riepilogo del job.
+# Solo `stdlib`: nessuna dipendenza da installare.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "47 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controlli:
+    name: Registro, README e nodo della PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Il registro è integro
+        run: python3 scripts/piano_ripresa.py --check
+      - name: Il blocco del README è allineato
+        run: python3 scripts/piano_ripresa.py --check-readme
+      - name: Il corpo dichiara il nodo
+        if: github.actor != 'dependabot[bot]'
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          python3 scripts/piano_ripresa.py --nodo-in "$RUNNER_TEMP/corpo.txt"
+      - name: La PR tocca solo il proprio nodo
+        if: github.actor != 'dependabot[bot]'
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          nodo=$(printf '%s\n' "$CORPO" | sed -n 's/^Nodo:[[:space:]]*\(R-[0-9]*\|nuovo\|nessuno.*\)[[:space:]]*$/\1/p' | head -1)
+          [ -n "$nodo" ] || exit 0
+          git show "$BASE:plans/PIANO-RIPRESA-ORCHESTRATA.md" > "$RUNNER_TEMP/base.md" 2>/dev/null || exit 0
+          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "$nodo"
+
+  visto:
+    name: Visto al merge
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Cerca la PR e il suo nodo
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty')
+          [ -n "$n" ] || { echo "nessuna PR per questo commit"; exit 0; }
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.body // ""' > "$RUNNER_TEMP/corpo.txt"
+          nodo=$(sed -n 's/^Nodo:[[:space:]]*\(R-[0-9]*\)[[:space:]]*$/\1/p' "$RUNNER_TEMP/corpo.txt" | head -1)
+          chiude=$(grep -ciE '^Chiude:[[:space:]]*s[iì]' "$RUNNER_TEMP/corpo.txt" || true)
+          echo "pr=$n" >> "$GITHUB_OUTPUT"
+          [ -n "$nodo" ] && [ "$chiude" != "0" ] && echo "nodo=$nodo" >> "$GITHUB_OUTPUT" || true
+      - name: Scrive il Visto e apre la PR
+        if: steps.pr.outputs.nodo != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODO: ${{ steps.pr.outputs.nodo }}
+          PR: ${{ steps.pr.outputs.pr }}
+        run: |
+          python3 scripts/piano_ripresa.py --visto "$NODO" "$PR" "$GITHUB_SHA" "azione piano"
+          python3 scripts/piano_ripresa.py --aggiorna-readme
+          python3 scripts/piano_ripresa.py --check
+          ramo="piano/visto-$NODO-$PR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$ramo"
+          git commit -am "Piano: Visto di $NODO dalla PR #$PR" -m "Nodo: $NODO"
+          git push origin "$ramo"
+          gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: Visto di $NODO (PR #$PR)" \
+            -f head="$ramo" -f base=main -F draft=true \
+            -f body="Generata dall'azione Piano al merge della #$PR. Mette [x] e il Visto su $NODO e riallinea il README.
+
+          Nodo: $NODO"
+
+  lunedi:
+    name: Riconciliazione del lunedì
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Riepilogo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "## Piano: riconciliazione del lunedì"
+            echo
+            python3 scripts/piano_ripresa.py --stato
+            echo
+            echo "### Nodi oltre soglia e duplicati"
+            python3 scripts/piano_ripresa.py --potatura
+            echo
+            echo "### Piano contro git"
+            python3 scripts/piano_ripresa.py --ricostruisci
+            echo
+            echo "### Riga del mese per il CHANGELOG"
+            python3 scripts/piano_ripresa.py --misura-mensile
+            echo
+            echo "### Messaggi di rientro"
+            python3 scripts/piano_ripresa.py --rientro
+          } >> "$GITHUB_STEP_SUMMARY"
