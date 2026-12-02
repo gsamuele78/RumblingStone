@@ -162,6 +162,8 @@ def controlla(punti: list[dict], ondate: set[str] | None = None) -> list[str]:
                 errori.append(f"{i}: dipende da se stesso")
             elif p["stato"] == "x" and per_id[d]["stato"] != "x":
                 errori.append(f"{i}: è fatto ma {d} non lo è")
+            elif p["stato"] == "~" and per_id[d]["stato"] != "x":
+                errori.append(f"{i}: è in corso ma {d} non è chiuso (ordine di costruzione, ADR-0161)")
     # cicli sulle dipendenze (graphlib della stdlib: lo standard, senza codice nostro)
     try:
         graphlib.TopologicalSorter(

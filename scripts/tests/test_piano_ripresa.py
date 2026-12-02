@@ -248,6 +248,26 @@ class Automatismi(unittest.TestCase):
         strano = punto("R-006").replace("Resp: Jfs", "Padre: A · Canale: beta · Resp: Jfs")
         self.assertIn("non è unstable", esegui(dag() + "\n" + strano, "--check").stdout)
 
+    def test_ordine_di_costruzione(self):
+        a = punto("R-003")
+        b = punto("R-004", casella="~", dip="R-003")
+        r = esegui(dag() + "\n" + a + "\n" + b, "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ordine di costruzione", r.stdout)
+        ok = punto("R-003", casella="x").replace("Fonte: prova", "Visto: #1 · abcdef01 · 2026-12-01 · a · Fonte: prova")
+        self.assertNotIn("ordine di costruzione", esegui(dag() + "\n" + ok + "\n" + b, "--check").stdout)
+
+    def test_diff_nodo_nessuno_e_nuovo(self):
+        base = dag()
+        def f(t):
+            h = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            h.write(t)
+            h.close()
+            return h.name
+        toccato = base.replace("Aperto", "Aperto modificato")
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(toccato), "nessuno (refuso)").returncode, 1)
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(base), "nuovo").returncode, 0)
+
     def test_schema_versionato(self):
         r = esegui(dag().replace("**Schema**: 1", "**Schema**: 9"), "--check")
         self.assertEqual(r.returncode, 1)
