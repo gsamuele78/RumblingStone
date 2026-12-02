@@ -2971,3 +2971,18 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-11-PONTE-ARRIVO.md` · `07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md` · `07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` · `campaign/REGISTRO-PX.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05_Bracieri_Gemelli_Scheda_PG_Completa.md` · `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
 - **Fuori dal repo:** `/mnt/project-files/fauci-ricalcolo-2026-11-30/CHIARIMENTO-SALTO-FIAMMEGGIANTE.md` · `/mnt/project-files/fauci-ricalcolo-2026-11-30/foglio-salto/Salto-Bracieri-Gemelli.pdf` · `/mnt/project-files/memoria-storica-coda/preparare-la-sessione-del-30-novembre.md`
 - **Solo qui:** il numero MS-0262 segue MS-0261, ultima di main `878ab3d8`; si rinumera al merge se un'altra PR prende prima lo stesso numero.
+
+### MS-0263 · 2026-12-02 · Il piano di ripresa unificato: registro unico con caselle e misura
+
+- **Data:** 2026-12-02
+- **PR:** —
+- **ADR:** ADR-0161
+- **Temi:** piani orchestrazione milestone piattaforma memoria documentazione readme mermaid rilascio
+- **Origine:** richiesta di Jfs del 2026-12-02 (piano da completare punto per punto) e aggiunta delle 08:37 (revisione di README e documentazione a ogni rilascio, con diagrammi Mermaid e misura)
+- **Testo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md` raccoglie in un registro con ID stabili R-nnn i punti rimasti di sette fonti. Ogni punto ha Resp, Dip, Dal, Chiusura e Misura; WIP 1; `scripts/piano_ripresa.py` valida e misura. L'ondata H (R-080..085) rende regola la revisione di documentazione e README a ogni rilascio: README come punto di partenza, forma Diátaxis, diagrammi Mermaid (C4 e flussi), misura prima e dopo.
+- **Verifica:** stato letto da `git log`, `gh api pulls/N`, `milestone_pronte.py`, `list_threads` il 2026-12-02; 15 test verdi; `--check` esce 0.
+- **Questioni aperte:** percentuali TRASVERSALE (~96) e BANCHI (~92); riprendere o chiudere #548 (titolo 0159, file 0160); #557 si sovrappone al §3-ter; stato del lotto A e di #559 non verificabile da qui; come si controlla la sintassi Mermaid in CI (R-081).
+- **Trovato nel repo:** main `286f408b` (#558); misura documentazione del 2/12: 31 file in `docs/`, 3 file con Mermaid, README di 274 righe.
+- **Fuori dal repo:** `/mnt/project-files/memoria-storica-coda/scrivere-il-piano-di-ripresa-unificato.md`
+- **Solo qui:** il numero segue MS-0262; si rinumera al merge se un'altra PR lo prende prima.
+
