@@ -268,6 +268,57 @@ class Automatismi(unittest.TestCase):
         self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(toccato), "nessuno (refuso)").returncode, 1)
         self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(base), "nuovo").returncode, 0)
 
+    def _catena(self, visto="2026-11-20", urgenza="", ok="", casella_sotto="x"):
+        sotto = punto("R-003", casella=casella_sotto).replace("Resp: Jfs", "Padre: A · Canale: unstable · Resp: Jfs")
+        if casella_sotto == "x":
+            sotto = sotto.replace("Fonte: prova", f"Visto: #1 · abcdef01 · {visto} · a · Fonte: prova")
+        extra = (f" · Urgenza: {urgenza}" if urgenza else "") + (f" · Ok: {ok}" if ok else "")
+        su = punto("R-004", dip="R-003").replace("Resp: Jfs", f"Padre: A · Canale: testing{extra} · Resp: Jfs")
+        return dag() + "\n" + sotto + "\n" + su
+
+    def test_promozione_unstable_testing_per_urgenza(self):
+        # entrato in unstable il 2026-11-20: a 12 giorni passano tutte le urgenze, a 3 solo «high» no
+        piano = self._catena()
+        r = esegui(piano, "--promozioni", "--oggi", "2026-12-02")
+        self.assertIn("R-004 unstable → testing: PRONTO", r.stdout)
+        r = esegui(piano, "--promozioni", "--oggi", "2026-11-23")
+        self.assertIn("età 3 giorni su 5 (urgenza medium)", r.stdout)
+        r = esegui(self._catena(urgenza="low"), "--promozioni", "--oggi", "2026-11-28")
+        self.assertIn("età 8 giorni su 10 (urgenza low)", r.stdout)
+        r = esegui(self._catena(urgenza="high"), "--promozioni", "--oggi", "2026-11-23")
+        self.assertIn("PRONTO", r.stdout)
+
+    def test_promozione_ferma_per_blocchi_e_sotto_aperto(self):
+        r = esegui(self._catena(), "--promozioni", "--oggi", "2026-12-02", "--blocchi", "R-004")
+        self.assertIn("🔴", r.stdout)
+        self.assertNotIn("PRONTO", r.stdout)
+        r = esegui(self._catena(casella_sotto=" "), "--promozioni", "--oggi", "2026-12-02")
+        self.assertIn("R-003 (unstable) non è chiuso", r.stdout)
+
+    def test_promozione_a_stable_vuole_corse_e_visto_di_jfs(self):
+        test = punto("R-003", casella="x").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs").replace(
+            "Fonte: prova", "Visto: #1 · abcdef01 · 2026-11-01 · a · Fonte: prova")
+        st = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: stable · Ok: Jfs · Resp: Jfs")
+        piano = dag() + "\n" + test + "\n" + st
+        r = esegui(piano, "--promozioni", "--oggi", "2026-12-02", "--corse", "10")
+        self.assertIn("R-004 testing → stable: PRONTO", r.stdout)
+        self.assertIn("corse su main 9 su 10", esegui(piano, "--promozioni", "--oggi", "2026-12-02", "--corse", "9").stdout)
+        self.assertIn("corse su main non misurate", esegui(piano, "--promozioni", "--oggi", "2026-12-02").stdout)
+        senza_ok = piano.replace(" · Ok: Jfs", "")
+        self.assertIn("manca il visto di Jfs", esegui(senza_ok, "--promozioni", "--oggi", "2026-12-02", "--corse", "10").stdout)
+        giovane = piano.replace("2026-11-01", "2026-11-25")
+        self.assertIn("età 7 giorni su 14", esegui(giovane, "--promozioni", "--oggi", "2026-12-02", "--corse", "10").stdout)
+
+    def test_proponi_scrive_solo_il_nodo_e_non_due_volte(self):
+        piano = self._catena()
+        r, nuovo, _ = esegui_file(piano, "--proponi", "R-004", "--oggi", "2026-12-02")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Promozione: 2026-12-02", nuovo)
+        self.assertEqual(esegui(nuovo, "--check").returncode, 0)
+        self.assertIn("promozione già proposta", esegui(nuovo, "--promozioni", "--oggi", "2026-12-03").stdout)
+        r, _, _ = esegui_file(self._catena(casella_sotto=" "), "--proponi", "R-004", "--oggi", "2026-12-02")
+        self.assertEqual(r.returncode, 1)
+
     def test_schema_versionato(self):
         r = esegui(dag().replace("**Schema**: 1", "**Schema**: 9"), "--check")
         self.assertEqual(r.returncode, 1)

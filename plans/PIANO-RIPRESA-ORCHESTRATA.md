@@ -719,7 +719,7 @@ Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del
 | R-111 | campo `Ramo: campagna` e controllo in `--check` | `test_campagna_non_blocca_la_piattaforma` | |
 | R-112, R-113, R-114 | `--potatura`, `--ricostruisci`, `--misura-mensile` | un test ciascuno | `--ricostruisci` non scrive: segnala soltanto |
 | R-123 | `piano.yml` fissato per SHA | `test_il_workflow_chiama_solo_modi_che_esistono` | gli altri workflow |
-| R-119..R-122 | campo `Canale` e controllo in `--check` | `test_canali_si_sale_di_uno` | nessuna promozione è avvenuta: i nodi sono aperti, e non c'è un controllo che vieti un tag fuori da main oltre a quello già in `release.yml` |
+| R-119..R-122 | campo `Canale` e controllo in `--check`, `--promozioni` e `--proponi`, job `promozioni` di `piano.yml` | `test_canali_si_sale_di_uno`, `test_promozione_unstable_testing_per_urgenza`, `test_promozione_ferma_per_blocchi_e_sotto_aperto`, `test_promozione_a_stable_vuole_corse_e_visto_di_jfs`, `test_proponi_scrive_solo_il_nodo_e_non_due_volte` | nessuna promozione è avvenuta: i nodi sono aperti, e non c'è un controllo che vieti un tag fuori da main oltre a quello già in `release.yml` |
 | R-106, R-108 | niente | | le deroghe come nodi e la coda di merge generata restano da fare |
 
 ## 9-quinquies. Sei difese del sistema (approvate da Jfs il 2/12, perimetro chiuso)
@@ -732,6 +732,22 @@ Dopo queste sei il perimetro non cresce: il resto lo decide la misura mensile (R
 4. **Conflitti sul file unico.** Il file resta uno solo: la scelta contraria costerebbe novanta file e un indice da tenere allineato. La difesa è lo scrittore unico (il coordinatore) e `--diff-nodo` nel job `controlli` di `piano.yml`, che boccia una PR che tocca righe di altri nodi (test `test_diff_nodo`). Se la misura mensile mostra conflitti, il punto si riapre con una card.
 5. **Sicurezza della action.** `piano.yml` parte con `contents: read`; il solo job che scrive (`visto`) alza i permessi da sé; il token non viene stampato. Le azioni di `piano.yml` sono fissate per SHA (con il tag in commento) e un test lo controlla; gli altri workflow usano ancora i tag, e il nodo R-123 li porta tutti allo stesso standard.
 6. **Il coordinatore non è un punto unico di guasto.** Lo stato sta nel registro, nelle voci di `plans/MEMORIA-STORICA.md` e nella coda dei thread, non nella memoria della sessione. `--stato` e `--rientro` lo ricostruiscono da questi file. Verificato solo che i comandi girano sul repo; non è stato provato con un coordinatore nuovo.
+
+## 9-sexies. La promozione dei canali è automatica fin dove si può
+
+Jfs (2/12, 09:44) chiede che il passaggio unstable → testing → stable segua il metodo di Debian o di Fedora, se è applicabile. È applicabile in parte, e il piano dice quale parte.
+
+| Debian e Fedora | Qui | Applicabile |
+|---|---|---|
+| britney: un pacchetto sale da unstable a testing dopo N giorni, N per urgenza (low 10, medium 5, high 2) | `Urgenza:` sul nodo (default medium) e gli stessi N, contati dal Visto del nodo del canale di sotto | sì, valori di Debian |
+| autopkgtest e bug critici: non sale se rompe qualcosa | il canale di sotto è chiuso, il nodo non è `[!]`, nessun 🔴 o bug con etichetta `bloccante` che citi il nodo, nessuna misura peggiore | in parte: 🔴, bug e misure si passano allo script (`--blocchi`), non li legge da solo |
+| Bodhi: l'aggiornamento va in stable con tempo in testing e karma positivo | stable vuole almeno 14 giorni, 10 corse su `main` (ADR-0099) e `Ok: Jfs` sul nodo | sì, con il karma ridotto al visto di Jfs: un solo manutentore |
+| «excuses»: perché un pacchetto non migra | `piano_ripresa.py --promozioni` stampa per ogni nodo PRONTO o il motivo del blocco; il job lo mette nel riepilogo del lunedì | sì |
+| migrazione automatica | lo script non cambia il canale e non unisce niente: scrive `Promozione: data` sul nodo in una PR in bozza, e la PR passa dalla coda di merge del coordinatore | in parte, di proposito: ADR-0099 vuole l'ok del DM |
+
+I valori di N vengono da Debian perché sono lo standard di fatto (regola 6 di AGENTS.md) e il repo non ha ancora una misura propria dei falsi allarmi: R-114 dirà se vanno cambiati. Per stable vale il maggiore fra l'età dell'urgenza e 14 giorni. Il job `promozioni` di `piano.yml` gira il lunedì e a richiesta; le corse su `main` sono quelle del workflow `piano.yml`, quindi per componenti che non toccano il piano il numero è un indizio, non una prova, e il bloccante vero resta `Ok: Jfs`.
+
+**Non fatto**: il job non è mai girato su GitHub, la lettura delle etichette `bloccante` non è provata, e la misura peggiore del canale di sotto non la calcola nessuno, la dichiara chi apre la PR. Il rilascio resta legato a stable (ADR-0100).
 
 ## 9-ter. Albero o grafo, consenso, e le falle logiche
 

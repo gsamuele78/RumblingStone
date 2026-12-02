@@ -71,11 +71,16 @@ SOGLIA_ETA = 30
 CAMPI = ("Resp", "Dip", "Dal", "Chiusura", "Misura")
 SCHEMA = 1  # versione del formato del registro; cambia solo con una migrazione scritta nel piano
 CANALI = ("unstable", "testing", "stable")
+# Promozione dei canali (ADR-0099, sul modello di Debian e Fedora): giorni di attesa nel canale
+# di sotto per urgenza (come le età di britney), più il minimo per stable e le corse su main.
+ETA_URGENZA = {"low": 10, "medium": 5, "high": 2}
+ETA_STABLE = 14
+CORSE_STABLE = 10
 STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_RIGA = re.compile(r"^  - (.+)$")
-RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale): ")
+RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Promozione): ")
 RE_ONDATA = re.compile(r"^## .*Ondata ([A-Z])\b")
 RE_PROVA = re.compile(r"(?:#\d+|\b[0-9a-f]{7,40}\b)")
 RE_CHIUSURA = re.compile(r"^(Chiusura|Misura): (.*)$")
@@ -257,6 +262,81 @@ def rientri(punti: list[dict], oggi: dt.date, d: dict, titoli: list[str] | None)
                 t.lower() in (c.get("Thread", "") + " " + p["titolo"]).lower() for t in titoli):
             out.append(f"{i} è [~] ma nessun thread aperto lo porta. Rimetti [ ] o [!], oppure scrivi «Thread: titolo».")
     return out
+
+
+def promozioni(punti: list[dict], oggi: dt.date, corse: int | None = None, blocchi: set[str] | None = None) -> list[dict]:
+    """Chi può salire di canale e perché no (le «excuses» di Debian).
+
+    Un nodo `testing` o `stable` ancora aperto sale quando il nodo del canale di sotto da cui
+    dipende è chiuso da abbastanza giorni (Visto), nessun 🔴, bug o misura peggiore lo blocca
+    (`blocchi`, passati da chi chiama), e per stable ci sono almeno CORSE_STABLE corse su main e
+    il visto di Jfs (`Ok: Jfs`, il karma di Bodhi). Non unisce niente: dice «pronto» o il motivo."""
+    per_id = {p["id"]: p for p in punti}
+    blocchi = blocchi or set()
+    out = []
+    for p in punti:
+        c = p["campi"]
+        a = c.get("Canale", "").strip()
+        if a not in ("testing", "stable") or p["stato"] == "x":
+            continue
+        da = CANALI[CANALI.index(a) - 1]
+        motivi = []
+        sotto = [per_id[d] for d in dipendenze(p) if d in per_id and per_id[d]["campi"].get("Canale", "").strip() == da]
+        giorni = None
+        if not sotto:
+            motivi.append(f"nessuna dipendenza dal canale {da}")
+        else:
+            aperti = [x["id"] for x in sotto if x["stato"] != "x"]
+            if aperti:
+                motivi.append(f"{', '.join(aperti)} ({da}) non è chiuso")
+            else:
+                date = [dt.date.fromisoformat(m.group(0)) for x in sotto
+                        if (m := re.search(r"\d{4}-\d{2}-\d{2}", x["campi"].get("Visto", "")))]
+                if date:
+                    giorni = (oggi - max(date)).days
+                else:
+                    motivi.append(f"il Visto di {sotto[0]['id']} non ha una data")
+        urg = c.get("Urgenza", "medium").strip()
+        if urg not in ETA_URGENZA:
+            motivi.append(f"urgenza «{urg}» sconosciuta")
+            urg = "medium"
+        minimo = max(ETA_URGENZA[urg], ETA_STABLE) if a == "stable" else ETA_URGENZA[urg]
+        if giorni is not None and giorni < minimo:
+            motivi.append(f"età {giorni} giorni su {minimo} (urgenza {urg})")
+        if p["stato"] == "!":
+            motivi.append("la casella è ! (fermo su una scelta o una prova esterna)")
+        if p["id"] in blocchi or any(x["id"] in blocchi for x in sotto):
+            motivi.append("c'è un 🔴, un bug bloccante o una misura peggiore del canale di sotto")
+        if a == "stable":
+            if corse is None:
+                motivi.append("corse su main non misurate")
+            elif corse < CORSE_STABLE:
+                motivi.append(f"corse su main {corse} su {CORSE_STABLE}")
+            if "jfs" not in c.get("Ok", "").lower():
+                motivi.append("manca il visto di Jfs (Ok: Jfs)")
+        if c.get("Promozione") and not motivi:
+            motivi.append(f"promozione già proposta il {c['Promozione']}")
+            gia = True
+        else:
+            gia = False
+        out.append({"nodo": p["id"], "da": da, "a": a, "pronto": not motivi, "gia": gia, "motivi": motivi})
+    return out
+
+
+def metti_promozione(testo: str, nodo: str, oggi: dt.date) -> str | None:
+    """Scrive `Promozione: data` sul nodo: l'unica modifica della PR di promozione."""
+    righe = testo.split("\n")
+    for k, r in enumerate(righe):
+        m = RE_PUNTO.match(r)
+        if m and m.group(2) == nodo:
+            j = k + 1
+            while j < len(righe) and righe[j].startswith("  - "):
+                if righe[j].startswith("  - Padre:"):
+                    righe[j] = re.sub(r" · Promozione: [^·]*", "", righe[j]) + f" · Promozione: {oggi.isoformat()}"
+                    return "\n".join(righe)
+                j += 1
+            return None
+    return None
 
 
 def ordine(punti: list[dict]) -> list[str]:
@@ -648,6 +728,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--nodo-in", default=None, metavar="FILE", help="controlla che il testo dichiari «Nodo:»")
     ap.add_argument("--diff-nodo", nargs=3, metavar=("BASE", "TESTA", "NODO"), help="file base e testa del piano e nodo dichiarato")
     ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge)")
+    ap.add_argument("--promozioni", action="store_true", help="chi può salire di canale e perché no (ADR-0099)")
+    ap.add_argument("--proponi", default=None, metavar="NODO", help="scrive Promozione: oggi sul nodo pronto (la PR di promozione)")
+    ap.add_argument("--corse", type=int, default=None, help="corse verdi su main, per la promozione a stable")
+    ap.add_argument("--blocchi", default="", help="nodi con un 🔴, un bug o una misura peggiore, separati da virgola")
     ap.add_argument("--rientro", action="store_true", help="elenca le deviazioni e come riportarle nel piano")
     ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
     ap.add_argument("--oggi", default=None, help="AAAA-MM-GG, per misure ripetibili")
@@ -713,6 +797,21 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         f.write_text(nuovo, encoding="utf-8")
         print(f"{nodo} è [x] con Visto #{pr}")
+        return 0
+    if a.promozioni or a.proponi:
+        r = promozioni(punti, oggi, a.corse, {x.strip() for x in a.blocchi.split(",") if x.strip()})
+        if a.proponi:
+            q = [x for x in r if x["nodo"] == a.proponi and x["pronto"]]
+            nuovo = metti_promozione(testo, a.proponi, oggi) if q else None
+            if nuovo is None:
+                print(f"piano_ripresa: {a.proponi} non è pronto a salire", file=sys.stderr)
+                return 1
+            f.write_text(nuovo, encoding="utf-8")
+            print(f"{a.proponi}: promozione {q[0]['da']} → {q[0]['a']} proposta")
+            return 0
+        for x in r:
+            esito = "PRONTO" if x["pronto"] else "fermo"
+            print(f"{x['nodo']} {x['da']} → {x['a']}: {esito}" + ("" if x["pronto"] else " · " + "; ".join(x["motivi"])))
         return 0
     if a.ramo:
         print("\n".join(ramo(punti, a.ramo, ondate)))
