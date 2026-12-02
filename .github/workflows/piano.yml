@@ -71,6 +71,9 @@ jobs:
     name: Visto al merge
     if: github.event_name == 'push' && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
+    # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
+    # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
+    environment: piano
     permissions:
       contents: write
       pull-requests: write
@@ -123,7 +126,11 @@ jobs:
           python3 scripts/piano_ripresa.py --check
           ramo="piano/visto-$NODO-$PR"
           if git ls-remote --exit-code --heads origin "$ramo" >/dev/null 2>&1; then
-            echo "il ramo $ramo esiste già: nessuna seconda PR"; exit 0
+            echo "il ramo $ramo esiste già: nessuna seconda PR"
+            if [ "$CON_APP" != "true" ] && [ "$(gh run list --workflow ci.yml --branch "$ramo" --limit 1 --json databaseId --jq length)" = "0" ]; then
+              gh workflow run ci.yml --ref "$ramo" </dev/null && echo "Ramo $ramo senza corse di CI: ho lanciato ci.yml." | tee -a "$GITHUB_STEP_SUMMARY" || true
+            fi
+            exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -178,6 +185,9 @@ jobs:
     name: Promozione dei canali
     if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
+    # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
+    # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
+    environment: piano
     permissions:
       contents: write
       pull-requests: write
@@ -225,7 +235,11 @@ jobs:
             while read -r nodo da a; do
               ramo="piano/promozione-$nodo"
               if git ls-remote --exit-code --heads origin "$ramo" >/dev/null 2>&1; then
-                echo "il ramo $ramo esiste già"; continue
+                echo "il ramo $ramo esiste già"
+                if [ "$CON_APP" != "true" ] && [ "$(gh run list --workflow ci.yml --branch "$ramo" --limit 1 --json databaseId --jq length)" = "0" ]; then
+                  gh workflow run ci.yml --ref "$ramo" </dev/null && echo "Ramo $ramo senza corse di CI: ho lanciato ci.yml." | tee -a "$GITHUB_STEP_SUMMARY" || true
+                fi
+                continue
               fi
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
