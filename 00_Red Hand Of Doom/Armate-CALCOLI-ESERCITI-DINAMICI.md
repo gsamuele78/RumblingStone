@@ -21,7 +21,7 @@
    la devastazione narrativa richiesta.
 2. **Defender ratio**: prendiamo come riferimento il rapporto canonico
    della **Battaglia di Hammerfist (900/300 = 3:1)**. A Rethmar, lo
-   spettro va da ~5.8:1 (disastro garantito, PG inattivi) a ~1.36:1
+   spettro va da ~5.1:1 (disastro garantito, PG inattivi) a ~1.7:1
    (leggendario, tutte le quest PG completate con successo).
 3. **PG-driven**: le scelte dei PG devono **materialmente** cambiare la
    bilancia delle forze. Senza di loro, Rethmar cade. Con loro al
@@ -200,7 +200,7 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 
 | Condizione | Modifica |
 |---|---|
-| **Ghostlord NON neutralizzato** (default AP) | +2.400 non-morti Fase 2 |
+| **Ghostlord NON neutralizzato** (default AP) | +1.000 non-morti Fase 2 (scelta di Jfs 2026-12-03, come ARMATE-SYNC) |
 | **Ghostlord neutralizzato dai PG** | solo +400 non-morti (piccolo distaccamento pre-inviato) |
 | **Ghostlord redento** (branch raro) | 0 non-morti ostili; +600 non-morti "buoni" fra i difensori |
 | **Xal'thor allea con Mano Rossa** | +400 Illithid thralls |
@@ -222,12 +222,12 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 | Rifugiati armati da villaggi caduti (Vraath/Drellin/Terrelton ecc.) | 600 |
 | Truppe Consiglio Rethmar (se Thorik/Brenna hook OK) | 400 |
 
-### 5.2 Condizionali (max +2.250)
+### 5.2 Condizionali (max +1.620, somma della tabella)
 
 | Alleanza | Contributo | Condizione (file Arc-09) |
 |---|---|---|
-| Elfi Starsong Hill | +500 | `Arco-Post-Hammerfist-P3-Starsong-Hill-ALLEANZA-ELFI-*.md` — quest completata |
-| Nani di Dauth | +400 | `Arco-Post-Hammerfist-P2B-Torneo-*.md` — Tordek vince |
+| Elfi Starsong Hill | +120 (100 ranger + 20 gufi, scelta di Jfs 2026-12-03) | `Arco-Post-Hammerfist-P3-Starsong-Hill-ALLEANZA-ELFI-*.md` — quest completata |
+| Nani di Dauth | +300 (scelta di Jfs 2026-12-03) | `Arco-Post-Hammerfist-P2B-Torneo-*.md` — Tordek vince |
 | Druidi Cerchio Sacro + Treant | +150 | `Arco-Post-Hammerfist-P1B-Cerchio-Treant-*.md` — Hella ritual OK |
 | Ghostlord alleato (branch raro) | +600 non-morti buoni | `Arco-Post-Hammerfist-P3-Ghostlord-LICH-ALLEANZA-*.md` — redenzione |
 | Mercenari Salvatore (rischio) | ±300 | Salvatore smascherato → ±0 (tradisce), non smascherato → +300 instabili |
@@ -239,11 +239,11 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 
 | Scenario | Orda | Difensori | Rapporto | Esito probabile |
 |---|---|---|---|---|
-| **Worst** (Ghostlord ostile, Xal'thor allea, 0 quest) | ~12.700 | 2.200 | **5.8:1** | Rethmar cade |
+| **Worst** (Ghostlord ostile, Xal'thor allea, 0 quest) | ~11.300 | 2.200 | **5.1:1** | Rethmar cade |
 | **Baseline** (Ghostlord morto/neutrale, 0 quest) | ~9.400 | 2.200 | **4.3:1** | Sconfitta quasi certa |
 | **Medio** (2-3 quest + sabotaggi parziali) | ~8.000 | 3.100 | **2.6:1** | Difficile ma vincibile con PG eroici |
-| **Ottimale** (tutte quest + Lhesper + Tower) | ~6.800 | 4.100 | **1.66:1** | Vittoria con perdite |
-| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~6.400 | 4.700 | **1.36:1** | Vittoria decisiva |
+| **Ottimale** (tutte quest + Lhesper + Tower) | ~6.800 | 3.220 | **2.1:1** | Vittoria con perdite |
+| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~6.400 | 3.820 | **1.7:1** | Vittoria decisiva |
 
 **Baseline narrativo**: Hammerfist = 900/300 = **3:1**, vinta con
 sacrifici (210 nani caduti su 300). Rethmar deve essere percepita come
