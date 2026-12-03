@@ -3303,7 +3303,19 @@ repo scritto con altre parole.
 - **Verifica:** banco 2026-11-29 con `prove_skill.py esegui --effort`, 3 casi per cella (5 per `sincronizzatore-giocato`). I cinque agenti a low: 1,00 come la baseline, 0,021-0,029 $ per 3 casi contro 0,031-0,112 $. `lettore-a-freddo` a low da 1,00 a 0,83. `max` su haiku: `autore-documenti` 0,63 per 0,76 $, `custode-canone` 0,00, `sviluppatore` 0,50, `autore-master` 0,67, da 10 a 20 volte il costo di medium. Pytest `test_agenti`, `test_agents_conf`, `test_scala_modelli` 23 passati; `gate_locale --pre-push` 57 passi, 0 rossi. Limite: n=3, rumore alto.
 - **Questioni aperte:** haiku a medium ha dato 1,00 su `autore-prosa-gioco` e 0,92 su `autore-master`, sotto il loro modello attuale. Serve un banco più grande prima di toccare i modelli (R-021 o un nodo successivo). Il nodo non è [x] finché manca il Visto della PR.
 
-### MS-0290 · 2026-12-03 · R-152: le finestre dell'abbonamento si leggono misurate e la sveglia propone senza eseguire
+### MS-0290 · 2026-12-03 · L'assedio di Rethmar comincia al Day 43 e dura tre giorni
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **Nodo:** R-151
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar cronologia march clock palio torneo cisterna orda loxo centauri
+- **Origine:** domande di Jfs del 3/12 e quattro card; thread R-151.
+- **Testo:** il 40 della Fase 1 veniva solo da DM-QUICKSTART-ARC09 e P3-ARMATE-SYNC §5; `state.yaml` dice 42. Jfs ha scelto arrivo al Day 42 e Fase 1 al Day 43, assedio in tre giorni locali, orda +190, cinque filoni più una missione breve, Palio Day 34-38 dopo il Torneo col gruppo unito, Cisterna nel Giorno d'assedio 2. Hella è viva sul ramo di gruppo: `state.yaml` di main (riga 188) è indietro rispetto a quel ramo.
+- **Verifica:** `python3 scripts/validate_docs.py`; dati con file e riga nella coda `/mnt/project-files/memoria-storica-coda/Ricalcolare la cronologia fino all'assedio di Rethmar.md`.
+- **Questioni aperte:** `state.yaml`, state.md, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC aspettano il merge della #591; le incoerenze elencate in ADR-0164 restano. Il numero MS-0290 è provvisorio fino al merge.
+
+### MS-0291 · 2026-12-03 · R-152: le finestre dell'abbonamento si leggono misurate e la sveglia propone senza eseguire
 
 - **Data:** 2026-12-03
 - **PR:** #606
@@ -3315,4 +3327,4 @@ repo scritto con altre parole.
 - **Verifica:** 118 test passati (contatore e sveglia), gate pre-push verde. `verdetto 4` sul registro reale: ATTENDI prima e dopo, perché l'istantanea è di 502 minuti; il dopo dichiara il ramo euristica. Sulla fixture il ramo finestre (settimana 0,11, 5 ore 0,31) dà AVVIA. Una lettura a freddo ha trovato 6 bloccanti e 13 problemi maggiori, corretti con un test ciascuno.
 - **Valori INFERRED:** costo per thread 0,03 della settimana e 0,20 delle 5 ore, da un banco a 4 corsie che ha preso 0,09 e 0,81 (il brief diceva 0,15 per le 5 ore, sotto la misura); margine del gradino b (0,05) e soglia del gradino c (0,90) da confermare con Jfs; comando e timeout della sonda.
 - **Decisioni:** la soglia si legge dalla finestra misurata e non dal budget stimato; la pausa è a gradini e solo il gradino c interrompe; la sveglia propone, il coordinatore esegue; il campo `avvio` fallisce chiuso. Il nodo resta `[ ]` e non `[~]` nel piano: R-144 è l'unico `[~]` ammesso (WIP 1) e R-152 ne dipende.
-- **Questioni aperte:** ricalibrare i costi per thread con letture vere (oggi un solo banco); verificare se lo stato `allowed_warning` esiste (il codice tratta come non permesso ogni stato diverso da `allowed`); decidere se la sveglia va lanciata a ogni sveglia oraria del coordinatore; la sonda non è stata provata con un vero `claude -p` e il registro reale non ha ancora righe `finestre`; le copie di `contatore_token.py` e `sveglia_coordinatore.py` in `/mnt/project-files/consumi/` si installano dopo il merge (oggi la copia del contatore è vecchia). I numeri ADR-0166 e MS-0290 possono collidere con altri rami (ADR-0165 e MS-0290 sono usati su `r020-effort`): chi unisce per secondo rinumera.
+- **Questioni aperte:** ricalibrare i costi per thread con letture vere (oggi un solo banco); verificare se lo stato `allowed_warning` esiste (il codice tratta come non permesso ogni stato diverso da `allowed`); decidere se la sveglia va lanciata a ogni sveglia oraria del coordinatore; la sonda non è stata provata con un vero `claude -p` e il registro reale non ha ancora righe `finestre`; le copie di `contatore_token.py` e `sveglia_coordinatore.py` in `/mnt/project-files/consumi/` si installano dopo il merge (oggi la copia del contatore è vecchia). I numeri ADR-0166 e MS-0291 possono collidere con altri rami (ADR-0165 e MS-0291 sono usati su `r020-effort`): chi unisce per secondo rinumera.
