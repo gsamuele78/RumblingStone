@@ -58,7 +58,8 @@ Adattamento AP RHoD → Channath Vale/Elsir Vale 1372 DR.
 | 35 | Last supply consolidation | Witchcross fall | Druidi caduti; bosco bruciato — resistenza druidica +1 giorno | ⏳ |
 | 35-37 | **SOSTA SONJAK — Aberrazioni + Logistica** | Rovine Witchcross | Esperimenti fungini (Servitori Spora, Sporeborn, Guardiani Neri); attesa convogli rifornimento dalle Wyrmbones (35-40 t/gg per 11.000 truppe) | ⏳ |
 | 40 | Advance scouts at Rethmar | Scout drow a Rethmar (Notte dei Drow) | Fase 0 inizia | ⏳ |
-| **42** | **Horde arrives Rethmar & encamps** | **Horde arriva Rethmar & encamps** | **Rethmar assault Fase 1** | ⏳ |
+| **42** | **Horde arrives Rethmar & encamps** | **Horde arriva Rethmar & encamps** | **Arrivo e accampamento (Fase 1 al Day 43)** | ⏳ |
+| **43** | **Giorno d'assedio 1** | **Giorno d'assedio 1** | **Rethmar assault Fase 1** | ⏳ |
 
 **Window PG per Arc-09**: **Day 20-41** (22 giorni per: Hella Sacred
 Forest, Tordek Dauth Tournament, Artemis Tower, Thorik Rethmar letter,

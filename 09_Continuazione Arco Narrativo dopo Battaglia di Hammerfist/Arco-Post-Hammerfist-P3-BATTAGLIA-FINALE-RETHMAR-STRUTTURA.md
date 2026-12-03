@@ -81,7 +81,7 @@ Se i PG falliscono:
 
 Basata sulla struttura di ondate di Brindol (Red Hand of Doom), ma potenziata.[web:86][web:92]
 
-> **Al tavolo (C7)**: queste ondate sono **sfondo**. Le scene giocate del Day 42
+> **Al tavolo (C7)**: queste ondate sono **sfondo**. Le scene giocate dei tre giorni d'assedio (Day 43 e seguenti)
 > sono le carte **7-14** dell'EVENT-DECK (Breccia Porta Ovest, Tyrgarun,
 > Combattimenti di strada, Leoni del Ghostlord, Difesa dell'Ospedale, Duello di
 > Karruk, Il Falso Segnale). Vedi `...EVENT-DECK.md` §2.

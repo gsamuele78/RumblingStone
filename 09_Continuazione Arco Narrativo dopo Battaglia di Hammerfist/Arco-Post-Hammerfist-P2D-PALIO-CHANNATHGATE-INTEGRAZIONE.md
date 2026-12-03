@@ -17,7 +17,7 @@ Tre vincoli di coerenza, risolti a monte:
 
 1. **TIMING — il Palio è PRIMA dell'assedio.** Se i PG fossero a Channathgate *durante*
    la battaglia, non potrebbero difendere Rethmar (Fasi 0–4). Quindi il Palio è
-   **P2D**, una quest della finestra PG **Giorni 27–36**. I PG lo vincono, mettono al
+   **P2D**, una quest della finestra PG **Giorni 34–38** (dopo il Torneo). I PG lo vincono, mettono al
    sicuro rinforzi + **Matrice del Mythal**, e **tornano a Rethmar in tempo per il Day
    42**. La struttura canonica dell'assedio **non cambia**.
 
@@ -125,15 +125,15 @@ leva che riapre il voto. Senza Palio il voto va a RESA e c'è il 35% di rottura 
                  2-3 gg)     Partiti, Corsa)    rinforzi)    dell'orda)  Fase 1)
 ```
 
-- **Split-party** lecito: metà gruppo al Palio, metà alle sedute (stile P2B Dauth).
+- Il gruppo resta unito (scelta di Jfs). Uno split-party è una variante del DM, non il caso base.
 
 > **Le staffette dal fronte (coerenti col March Clock)**: ogni giorno del Palio arriva un
-> messaggero sfinito lungo la Dawn Way — pressione senza falsi allarmi. Ai Giorni 27–31
+> messaggero sfinito lungo la Dawn Way — pressione senza falsi allarmi. Ai Giorni 34–38
 > l'orda **non è ancora a Rethmar** (arriva al Day 42): le notizie giuste sono l'avanzata,
 > non l'assedio. Esempi calibrati:
-> - **Day 27-28**: *"Terrelton è caduta da giorni — i suoi profughi intasano la Dawn Way."*
-> - **Day 29-30**: *"I casali del Channath centrale bruciano; i razziatori worg colpiscono i convogli."*
-> - **Day 30-31**: *"L'orda converge sul Crocevia del Channath — sarà lì entro due giorni."* (canone: Day 33)
+> - **Day 34-35**: *"Terrelton è caduta da giorni; i suoi profughi intasano la Dawn Way."*
+> - **Day 36-37**: *"I casali del Channath centrale bruciano; i razziatori worg colpiscono i convogli."*
+> - **Day 37-38**: *"L'orda ha passato il Crocevia del Channath e marcia su Rethmar."* (canone: Crocevia al Day 33)
 > - **Colore**: *"Dicono che a Witchcross i druidi preparino una resistenza disperata."* (cade ~Day 35)
 > **Non usare** "le mura cadono / Rethmar brucia": contraddice il clock. E il drago **verde**
 > è **Ozyrrandion** (impegnato alla Torre Invisibile, P2A); **Tyrgarun è blu e in riserva**
