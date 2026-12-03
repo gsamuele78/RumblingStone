@@ -3101,3 +3101,15 @@ repo scritto con altre parole.
 - **Testo:** i falsi positivi di «Piano contro git» (R-128, R-133, R-136, R-138, R-142) venivano da `^Nodo: R-nnn` cercato in tutto il corpo, compresi i corpi concatenati di uno squash (#566) e i commit con «Chiude: no». Ora conta il paragrafo che comincia con «Nodo:» e il suo «Chiude:». Due cron separati (lunedì 06:30, ogni giorno 05:00 UTC), i riepiloghi in due commenti della issue «Stato del piano» con `GITHUB_TOKEN` (permesso `issues: write`, non l'App), e un passo che fallisce se main è fermo da più di 45 giorni. R-120 e R-124 restano due nodi: sono i gradini testing e stable di ADR-0099 e il rilevatore dei duplicati li salta. Le anomalie della #573 (solo CodeQL sul push) non si sono ripetute: sul push della #571 i job `visto` e `readme` sono girati e il bot ha aperto la #574. `create-github-app-token` v3.3.0 ha `client-id` e dichiara `app-id` deprecato; il Client ID non si ricava da qui (le API `apps/...` rispondono 403), va letto dalla pagina dell'App. Non provato: se l'`iss` del JWT accetta l'ID numerico nel campo `client-id`.
 - **Verifica:** 68 test del file (3 senza il codice nuovo falliscono). Non eseguito: i due cron e lo script `piano_issue.sh` non sono mai girati su GitHub.
 - **Questioni aperte:** variabili `PIANO_APP_CLIENT_ID` e `DISTRIB_APP_CLIENT_ID` da impostare (Jfs); quattro card con i 21 nodi che attendono Jfs (consegnate dal coordinatore); R-069: Sourcery è tornato, resta Codex.
+
+### MS-0273 · 2026-12-03 · R-138: la prova a secco della distribuzione
+
+- **Data:** 2026-12-03
+- **PR:** #576
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione EarlRagnar78 app ruleset auto-merge dry-run
+- **Origine:** Jfs, 2/12 alle 14:39 e 15:06 (App, ruleset e auto-merge su EarlRagnar78); il coordinatore, 3/12, per la prova a vuoto.
+- **Testo:** il workflow `distribuzione.yml` parte solo a mano e rifiuta di girare se `dry_run` non è vero. Con il token della seconda App (variabili `DISTRIB_APP_CLIENT_ID` o, finché manca, `DISTRIB_APP_ID`; segreto `DISTRIB_APP_PRIVATE_KEY`, ambiente `piano`) `scripts/distribuzione_dry_run.py` legge `EarlRagnar78/Rumblingstone`, verifica auto-merge e squash attivi e, sul ramo main, la regola di PR obbligatoria e il divieto di force push, poi misura commit nostri, commit loro e file diversi. Esce 1 se una condizione manca. Il token viene mascherato negli errori.
+- **Verifica:** due test sulle verifiche pure. Non eseguito su GitHub: il workflow deve stare su main prima che Jfs lo lanci da Actions.
+- **Questioni aperte:** Jfs lancia «Distribuzione (prova a secco)» dopo il merge e legge il riepilogo; la prima PR vera resta di R-138 e non prima del 2026-12-16.
