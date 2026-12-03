@@ -3448,7 +3448,33 @@ repo scritto con altre parole.
 - **Verifica:** misure uguali prima e dopo: validate_prosa, validate_lingua (13 avvisi di virgolette dritte, già presenti), ciclo_prosa 0 segnalazioni su 5 pagine, validate_pg, controlla_marche, cricchetto_prosa, `test_versioni_artefatti.py` 5 passed. Il cricchetto non vede prosa nuova in questi HTML. Prosa passata da autore, lettore a freddo e custode del canone.
 - **Questioni aperte:** fuori perimetro, non toccate. `state.md` di main è indietro (Hella morta, E-07g assente); `state.md` del ramo di gruppo cita «DEF-4 §1-bis», che non esiste (le sezioni vere sono la Scena 5 e il §7). P1A §4 contro D17 (1d4 Treant, GS 8). P2B §4.1 contro §2-bis (il rito viene prima di Dauth). P3-MYTHAL-FOCUS, PG 1 e PG 4, contro il log 4 (dono di deflessione, −1 CA, slot pieni). P1B e P1C hanno ancora quattro semi, e «Damarath» è il vecchio nome di Rethmar. La sezione «Ramo C» di Durik è superata dal quarto ramo. Un riferimento a `P1B-COMPLETO.md`, che sta in `-maps.md`. HOOKS-Hella §2.5, giorno 25.
 
-### MS-0302 · 2026-12-03 · R-117, secondo lotto: la classifica delle uscite e due tetti in più
+### MS-0302 · 2026-12-03 · R-054 ondata 4: hook e collegamenti dei Bracieri, duplicati della scheda 05 in _ARCHIVIO
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** bracieri artefatti hook pagine-dm archivio duplicati tordek
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti); coordinatore, 3/12, per i duplicati.
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `Tordek/00_Bracieri_S0_Dormienti_DM.html`, `04_Bracieri_Gemelli_Scheda_PG_Fuoco_DM.html`, `05_Bracieri_Gemelli_Scheda_PG_Completa_DM.html` e `06_Bracieri_S3_Chiavi_della_Forgia_DM.html`. Solo aggiunte (+18, +16, +23, +19 righe nel diff finale; +18/+17/+25/+21 prima della revisione di lettura). Nessuna pagina giocatore toccata. 12 punti INFERRED con domanda e base: 5 in S0, 2 in 04, 2 in 05, 3 in 06.
+- **Decisioni:** (1) i due duplicati «05_..._Completa Final.html» e «copy 2.html» passano con `git mv` in `Tordek/_ARCHIVIO/duplicati-05-2026-12-03/`, scelta del coordinatore e reversibile; i rimandi sono corretti in `ARTEFATTI-MATRICE-VERSIONI.md` r.208, `05b_Bracieri_Salto_Fiammeggiante.md` r.98 e `ARTEFATTI-AUDIT-POTERI-2026-09-25.md` r.254. I rimandi dei piani storici ai duplicati restano com'erano. (2) Hook solo nelle pagine DM, come nelle ondate 1b-3. (3) Revisioni degli artefatti non alzate, come nella #583. (4) Fauci di Palude nel 1372 è il discendente di quello del viaggio a mille anni fa (ARC-08). (5) La tiefling salvata di `02_...` r.14 è Ysolde, poi Therysol: INFERRED, da confermare con Jfs.
+- **Verifica:** `validate_prosa --documenti` 0 oltre soglia sui cinque file; `ciclo_prosa` 0; `validate_lingua` 715 file, 0 refusi; `controlla_marche --base origin/main` ok; `test_versioni_artefatti.py` 5 passati; `cricchetto_prosa` 0 file peggiorati. La matrice delle versioni non registra i contenuti degli hook e cambia solo per i duplicati.
+- **Questioni aperte:** il dono versato (DEF-4 r.3797-3798 e log della sessione 4 dicono sì, `campaign/state.md` r.380 no); requisito di attacco dei Bracieri con BAB +10 (Guerriero 4/Monaco 9) contro +11; Rihan, ex githzerai o umano della cella Zhentarim di Dauth; l'offerta di Varis contro il requisito della fede (sigillo); chi ha letto Xal'thor; Clock dell'Orbe e orologio della Chiave, un contatore o due; chi prende l'orologio in ARC-10, che non ha ancora un file. Le incongruenze fuori perimetro sono nel file di coda `memoria-storica-coda/Allineare la scheda della Corona allo stadio 3.md`.
+- **Trovato nel repo:** `PG/Artefatti/Artefatti-Pg/Tordek/_ARCHIVIO/duplicati-05-2026-12-03/` · `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md`
+- **Solo qui:** il confronto dei duplicati con la «Completa» (58 righe diverse per «Final», 843 per «copy 2») è stato fatto nel thread; il numero MS è provvisorio fino al merge della #618, che usa MS-0295 già occupato su main.
+### MS-0303 · 2026-12-03 · R-154: `--stato` e `--ordine` nominano lo stesso prossimo nodo
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-154
+- **Temi:** piano_ripresa stato ordine pronti rientro visto
+- **Origine:** prova a freddo R-127 (3/12), lacune 2 e 3: `--stato` nominava R-005, `--ordine` R-142; R-142 e R-143 risultavano pronti con la PR già su main.
+- **Testo:** i «Prossimi pronti» di `--stato` erano la lista di `metriche()` in ordine di id e troncata a 6, con R-144 già `[~]`. Ora sono ordinati con `chiave_ordine` (il campo `Ordine`), senza i `[~]`, e i nodi con una PR entrata senza «Chiude: sì» stanno in una riga a parte. `--ordine` li marca nella sequenza concordata. `stato()` e `ordine()` prendono `lavoro` da `lavoro_in_git`; senza git (clone non leggibile) si comportano come prima.
+- **Verifica:** due test nuovi (classe `StatoEOrdine`); sul registro vero `--stato` dà R-125, R-126, R-127, R-081, R-005, R-006 e `--ordine` ha lo stesso inizio, con R-142 marcato «serve il Visto».
+- **Questioni aperte:** il numero MS-0303 è provvisorio (MS-0296 è di R-153, #602, su main): chi unisce per secondo rinumera. L'elenco di `--stato` mostra ancora R-081, R-005 e R-006 oltre R-127: seguono `Ordine`, non sono un errore.
+
+### MS-0304 · 2026-12-03 · R-117, secondo lotto: la classifica delle uscite e due tetti in più
 
 - **Data:** 2026-12-03
 - **PR:** #625
