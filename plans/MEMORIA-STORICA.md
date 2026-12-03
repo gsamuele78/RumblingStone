@@ -3162,25 +3162,37 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest scripts/tests/test_piano_ripresa.py -q`, con la classe `Paralleli` (verdetto simulato). Sul piano reale, senza istantanee nel registro dei consumi, `--paralleli 3` stampa «ATTENDI: nessuna istantanea della finestra di 5 ore» ed esce 3; con il verdetto simulato a AVVIA 3 propone R-119, R-142 e R-081 senza scarti.
 - **Questioni aperte:** il criterio delle dipendenze è vacuo sui pronti reali: un pronto ha per definizione tutte le dipendenze fatte, quindi due pronti non dipendono mai l'uno dall'altro; la verifica è stata fatta su candidati arbitrari. L'estrazione dei file è un'euristica sugli apici inversi e non vede un file che il nodo tocca senza nominarlo. Senza registro dei consumi risponde ATTENDI (euristica del contatore). Il numero MS-0277 e la PR #581 sono provvisori: la #578 e la #580 potrebbero prenderli, e chi unisce dopo rinumera. R-145 vive nella #580 e non è su main, per questo il nodo è R-146 con `Dip: R-144`.
 
-### MS-0278 · 2026-11-25 · Il prompt d'immagine si scrive per il modello che lo esegue
-
-- **Data:** 2026-11-25
-- **PR:** #519
-- **ADR:** ADR-0150
-- **Temi:** immagini prompt flux klein flux3 gemini kaggle drappo didascalia misura cieco decisione-dm hugging-face licenza
-- **Origine:** riga del 2026-11-25 «D2, collaudo dell'arte del Drappo: ADR-0150 (proposta)» in `plans/CHANGELOG.md`
-- **Testo:** Il 21/11 il collaudo D2 è girato su Kaggle (T4, FLUX.2 klein 4B, 6 immagini su 6, da 9 a 21 secondi l'una) con i prompt a etichette del repo. Giudizio di Jfs del 25/11: Vanna meglio col seme 1 ma con le mani pulite, Ruota e Drappo meglio Gemini; ha chiesto di trovare lo standard dei prompt usati per Gemini, fissarlo e rimisurare. Cercato in repo, memoria storica e thread: le diciotto immagini di Gemini vengono dagli stessi prompt di `PROMPT-RITRATTI-E-TAVOLE.md` (15/08), e per il Palio di Channathgate non c'è nessun prompt nel repo. La differenza la spiega la guida di Black Forest Labs: Gemini riscrive il prompt corto in una didascalia lunga, klein riceve il testo così com'è. Da qui le regole P1-P9 e il misuratore. Jfs ha poi chiesto una prova indipendente fra i due modelli che scrivono le didascalie (stesso incarico, scritture separate, sigle A e B a sorte, scelta alla cieca) e FLUX 3 Image Klein solo se gratuito e sulla Kaggle gratuita.
-- **Trovato nel repo:** `scripts/misura_prompt_immagine.py` · `scripts/tests/test_misura_prompt_immagine.py` · `scripts/comfyui_batch.py` · `plans/adr/ADR-0150-il-prompt-si-scrive-per-il-modello-che-lo-esegue.md` · `docs/how-to/GUIDA-IMMAGINI.md`
-- **Solo qui:** incarico, consegne e chiave della prova stanno in `/mnt/project-files/drappo-flux-kaggle-2026-11-25/gara/`; le immagini del 21/11 in `/mnt/project-files/drappo-flux-kaggle-2026-11-21/`. Kaggle tiene al massimo due sessioni GPU in coda e la riga di comando non ha un comando per annullarle: il 25/11 due versioni sono rimaste in coda più di venti minuti. I segreti di Kaggle non seguono un notebook lanciato con `kaggle kernels push`. FLUX 3 Image Klein: pesi dietro accettazione della FLUX Kommunity License, versioni a 8 bit date per 8 GB, mai provato; serve `HF_TOKEN` nell'ambiente, che mette Jfs. Aperto: il confronto delle immagini, la scelta alla cieca, e la D2 (A o B).
-
-### MS-0279 · 2026-12-03 · La D2 del Drappo si chiude con A: restano le Gemini
+### MS-0278 · 2026-12-03 · R-054: Corona allo stadio 3 e Aegis Fang allo stadio 1
 
 - **Data:** 2026-12-03
-- **PR:** #519
-- **ADR:** ADR-0150
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** corona aegis-fang artefatti matrice-versioni scheda-giocatore
+- **Origine:** Jfs, 2/12 e 3/12 (messaggi relayati dal coordinatore)
+- **Testo:** vale la scheda completa della Corona con il Rubino speso (2/12); Aegis Fang allo stadio 1 e il Rituale 4 è da considerare giocato (3/12). Le pagine per stadio, giocatore e DM, esistono già per tutti gli artefatti; mancano solo la sezione «Hook e collegamenti» nelle pagine DM e alcune pagine di Anello (S1 giocatore, S2) e Collana (S0 giocatore). Il metro per portare gli altri artefatti allo stesso livello è in `/mnt/project-files/r-054/METRO-ARTEFATTI.md`, in quattro ondate.
+- **Cosa cambia:** scheda «stato attuale» della Corona, matrice versioni e alcune pagine HTML. Corretti il dono a Hella (+3 base, +2 col dono), il futuro della Senzienza e l'Intuito di Moradin duplicato. Decisioni di Jfs del 3/12: la Corona non si toglie mai, nemmeno a tre gemme (la scena del Dono a Hella resta com'è, è passata); Aegis stadio 1 vale dal Rituale 4, già oggi. «Deviazione» uniforme nella serie Corona (traduzione 3.5 di deflection). Valore Aegis stadio 1: 128.330 mo (equivalente +8 con Dragondoom, base 330 compresa), 98.330 al conto completo a +7; Dragondoom (MIC p. 33) non verificato, prezzo di Condotto e Senzienza INFERRED.
+- **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_pg.py` 4 schede coerenti. Il contenuto delle pagine HTML non è stato riletto riga per riga.
+- **Questioni aperte (card a Jfs):** quando arriva il +4 CAR di Thorik (`campaign/state.md` r.93 dice al rito dello Smeraldo, le pagine «Quando l'hai indossata»); se la Corona si toglie a tre gemme; correzione di `state.yaml` sul ramo di gruppo con quattro domande INFERRED; conflitto di `campaign/REGISTRO-PX.md` nel merge di main sul ramo di gruppo. La matrice §2 di Aegis ha ancora righe stantie (lotto T10-e, «pre-risveglio pieno») e la nota T4-a.
+
+### MS-0279 · 2026-12-03 · R-054 ondata 1b: hook e collegamenti di Corona e Aegis
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** corona aegis-fang artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM nelle pagine `03_Corona_3_Gemme_DM.html` e `01_Aegis_Fang_Stadio1_DM.html`. Contro Fauci vale il Bane (+2 tiro, +3d6, ×4, Scosso) più il Taglio del Cacciatore; la Dragondoom vale contro gli altri draghi Enormi; il cumulo con il Bane è INFERRED. Fonti per percorso, state.md citato per sezione e chiave, mai per riga. Restano aperti: CONSEGUENZE-ECHI r.31 dà +1 alla Corona dopo il dono, D5 e DEF-5 +2; «deflessione» in state.md e in ARC07/ARC09; Aegis «+2» o «pre-risveglio» in ARC09 P2 e P3; DEF-5 §3 citato al posto di §4 nella parte DM già esistente della Corona (r.271, r.275).
+
+### MS-0280 · 2026-12-03 · La D2 del Drappo si chiude con A: restano le Gemini
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0019 §2
 - **Temi:** immagini drappo gemini flux klein flux3 kaggle decisione-dm d2 canone
 - **Origine:** riga del 2026-12-03 «D2 chiusa con A» in `plans/CHANGELOG.md`; card del DM del 3/12, chiesta dal coordinatore (nodo R-049)
-- **Testo:** Il 29/11 sono arrivati da Kaggle i semi 0-2 di tre modi di klein e sei immagini di FLUX 3 Image Klein. Il migliore dei FLUX è la didascalia v5 con l'immagine di Gemini come guida (cornice di Vanna e Ruota centrata su tre semi su tre), ma ricalca Gemini; il Drappo resta a 10-12 figure, e solo FLUX 3 su un seme dà le nove. Il riscrittore Qwen 9B di FLUX 3 fallisce sul T4 (bf16). Il 3/12 il DM sceglie A: le diciotto Gemini restano canone, Vanna compresa. Il dataset temporaneo col token HF su Kaggle è stato cancellato il 29/11.
-- **Trovato nel repo:** `plans/PIANO-RIPRESA-PR-ABBANDONATE.md` (riga D2) · `plans/adr/ADR-0150-il-prompt-si-scrive-per-il-modello-che-lo-esegue.md`
-- **Solo qui:** griglie e conto in `/mnt/project-files/drappo-flux-kaggle-2026-11-29/`
-- **Questioni aperte:** il modo con l'immagine guida non è in `comfyui_batch.py`; serve solo se un giorno si rifà un'immagine esistente.
+- **Testo:** Il collaudo D2 ha messo FLUX.2 klein 4B (Kaggle T4, dal 21/11) e FLUX 3 Image Klein (29/11) accanto alle diciotto immagini di Gemini del Drappo. FLUX si avvicina a Gemini solo quando gli si dà l'immagine di Gemini come guida, e allora la ricalca; il Drappo con FLUX resta a 10-12 figure invece delle nove contrade, e solo FLUX 3 su un seme le dà giuste. Il 3/12 il DM sceglie A: le diciotto Gemini restano canone, Vanna compresa. La PR #519 (ADR-0150, didascalie per klein) è stata chiusa senza merge lo stesso giorno dopo un cieco che ha smentito l'ADR; questa voce registra solo la scelta.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-PR-ABBANDONATE.md` (riga D2)
+- **Solo qui:** confronti e conto in `/mnt/project-files/drappo-flux-kaggle-2026-11-21/` e `/mnt/project-files/drappo-flux-kaggle-2026-11-29/`
+- **Questioni aperte:** nessuna sulla D2.

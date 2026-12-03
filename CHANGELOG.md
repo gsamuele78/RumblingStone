@@ -18,7 +18,6 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ## [Non rilasciato]
 
 ### Aggiunto
-- `scripts/misura_prompt_immagine.py` e i blocchi `<!-- didascalia id=… -->` nelle schede dei prompt: per un modello che non riscrive il prompt (FLUX.2 [klein]) `comfyui_batch.py` usa una didascalia in prosa al posto del prompt composto, e il misuratore la controlla contro la guida di Black Forest Labs (ADR-0150).
 - Il merge del piano non passa in silenzio (R-135). `scripts/piano_ripresa.py --chiude-in` e un passo di `piano.yml` (testing dal 2026-12-02, non bloccante) dicono quando una PR dichiara «Nodo: R-nnn» senza «Chiude:»; il job `visto` scrive nel riepilogo quando salta. Una PR del piano verde si unisce con l'auto-merge di GitHub.
 - Le PR del bot del piano partono con il token di una GitHub App (R-136). `piano.yml` usa `actions/create-github-app-token` per push e PR; senza App lancia `ci.yml` sul ramo e lo scrive nel riepilogo. Così i controlli richiesti da `main` non restano in `action_required`.
 - La guida al piano di ripresa (ADR-0161, accettata). `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` descrive il registro, ogni modo di `scripts/piano_ripresa.py`, i job di `.github/workflows/piano.yml`, le soglie dei canali e i limiti; `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` dice perché è fatto così. La classe `TestGuida` fa fallire i test se un modo o un job non è nella pagina.
