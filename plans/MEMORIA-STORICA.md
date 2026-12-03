@@ -3235,6 +3235,8 @@ repo scritto con altre parole.
 ### MS-0284 · 2026-12-03 · L'assedio di Rethmar comincia al Day 43 e dura tre giorni
 
 - **Data:** 2026-12-03
+- **PR:** —
+- **Nodo:** R-151
 - **ADR:** ADR-0164
 - **Temi:** arco 09 rethmar cronologia march clock palio torneo cisterna orda loxo centauri
 - **Origine:** domande di Jfs del 3/12 e quattro card; thread R-151.

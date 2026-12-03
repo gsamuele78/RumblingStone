@@ -105,12 +105,12 @@ diventano *patroni di contrada*. Mappatura definitiva:
 
 ### 3.1 Collocazione sul March Clock
 
-**Scelta di Jfs (3/12): Palio dopo il Torneo, gruppo unito.** Il Torneo di Dauth si gioca
-**Day 30-32**; il Palio **Day 34-38**. La distanza Dauth–Channathgate non è dichiarata in
+**Scelta del DM (3 dicembre): Palio dopo il Torneo, gruppo unito.** Il Torneo di Dauth si gioca
+**Day 30-32**; il Palio **Day 34-38** (apre il 34 se il viaggio dura 2 giorni, il 35 se ne dura 3). La distanza Dauth–Channathgate non è dichiarata in
 nessun file: si fissa a **2-3 giorni** di viaggio (INFERRED). **Deadline dura: Day 38.**
 I rinforzi sbloccati devono partire da Channathgate **entro Day 38** per coprire ~1,5 gg di
-marcia e schierarsi a Rethmar entro il **Day 43** (Giorno d'assedio 1, Fase 1; l'arrivo
-dell'orda è al Day 42). Se i PG vincono **dopo** il Day 38, i rinforzi **arrivano a
+marcia: arrivano a Rethmar al Day 40 e hanno tempo fino al **Day 43** (Giorno d'assedio 1,
+Fase 1; l'orda arriva al Day 42) per schierarsi. Se i PG vincono **dopo** il Day 38, i rinforzi **arrivano a
 Giorno 2-3** (metà effetto) invece che al Giorno 1.
 
 **⚠️ Costo del calendario.** Le sedute canoniche del Consiglio di Rethmar cadono
@@ -128,7 +128,7 @@ leva che riapre il voto. Senza Palio il voto va a RESA e c'è il 35% di rottura 
 - Il gruppo resta unito (scelta di Jfs). Uno split-party è una variante del DM, non il caso base.
 
 > **Le staffette dal fronte (coerenti col March Clock)**: ogni giorno del Palio arriva un
-> messaggero sfinito lungo la Dawn Way — pressione senza falsi allarmi. Ai Giorni 34–38
+> messaggero sfinito lungo la Dawn Way: pressione, senza falsi allarmi. Ai Giorni 34–38
 > l'orda **non è ancora a Rethmar** (arriva al Day 42): le notizie giuste sono l'avanzata,
 > non l'assedio. Esempi calibrati:
 > - **Day 34-35**: *"Terrelton è caduta da giorni; i suoi profughi intasano la Dawn Way."*
@@ -137,7 +137,7 @@ leva che riapre il voto. Senza Palio il voto va a RESA e c'è il 35% di rottura 
 > - **Colore**: *"Dicono che a Witchcross i druidi preparino una resistenza disperata."* (cade ~Day 35)
 > **Non usare** "le mura cadono / Rethmar brucia": contraddice il clock. E il drago **verde**
 > è **Ozyrrandion** (impegnato alla Torre Invisibile, P2A); **Tyrgarun è blu e in riserva**
-> fino alla Fase 3 — nessuno dei due bombarda granai durante il Palio.
+> fino alla Fase 3 : nessuno dei due bombarda granai durante il Palio.
 
 ### 3.2 Impatto sui Clock dei Villain
 
