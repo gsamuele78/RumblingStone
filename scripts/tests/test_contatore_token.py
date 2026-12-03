@@ -231,19 +231,19 @@ class TestContatoreToken(unittest.TestCase):
 
     def test_attendi_k_zero(self):
         tmp_path, capsys = self.tmp, self.cap  # noqa: F841
-        reg = registra(tmp_path, sessione("a", costo=200, creata="2026-12-02T09:00:00Z", rl=fresco()), ADESSO)
-        rc, v = verdetto(tmp_path, capsys, 4, reg=reg)  # 200 + 31,6 > 210
+        reg = registra(tmp_path, sessione("a", costo=220, creata="2026-12-02T09:00:00Z", rl=fresco()), ADESSO)
+        rc, v = verdetto(tmp_path, capsys, 4, reg=reg)  # 220 + 31,6 > 240
         assert rc == 3 and v["k"] == 0 and "soglia" in v["motivo"]
 
     def test_avvia_uno_alla_volta(self):
         tmp_path, capsys = self.tmp, self.cap  # noqa: F841
-        reg = registra(tmp_path, sessione("a", costo=160, creata="2026-12-02T09:00:00Z", rl=fresco()), ADESSO)
-        rc, v = verdetto(tmp_path, capsys, 4, reg=reg)  # 160 + 31,6 <= 210 < 160 + 63,2
+        reg = registra(tmp_path, sessione("a", costo=190, creata="2026-12-02T09:00:00Z", rl=fresco()), ADESSO)
+        rc, v = verdetto(tmp_path, capsys, 4, reg=reg)  # 190 + 31,6 <= 240 < 190 + 63,2
         assert rc == 0 and v["k"] == 1 and "uno alla volta" in v["riga"]
 
     def test_avvia_k_insieme_con_tetti(self):
         tmp_path, capsys = self.tmp, self.cap  # noqa: F841
-        for i, (spesa, n, k) in enumerate([(100, 4, 3), (100, 2, 2), (50, 4, 4), (0, 9, 4), (100, 1, 1)]):
+        for i, (spesa, n, k) in enumerate([(130, 4, 3), (130, 2, 2), (50, 4, 4), (0, 9, 4), (100, 1, 1)]):
             with self.subTest(spesa=spesa, n=n, k=k):
                 reg = registra(tmp_path, sessione("a", costo=spesa, creata="2026-12-02T09:00:00Z", rl=fresco()),
                                ADESSO, nome=f"r{i}.jsonl")
@@ -258,6 +258,16 @@ class TestContatoreToken(unittest.TestCase):
         assert ct.main(["verdetto", "3", "--registro", str(reg), "--ora", ADESSO]) == 0
         out = capsys.readouterr().out
         assert out.startswith("AVVIA 3 thread insieme") and "non una lettura della quota" in out
+
+    def test_soglia_80_dei_300_da_k4_a_k3(self):
+        tmp_path, capsys = self.tmp, self.cap  # noqa: F841
+        for i, (spesa, k) in enumerate([(0, 4), (120, 3)]):  # 120 + 3*31,6 = 214,8 <= 240 < 120 + 4*31,6 = 246,4
+            with self.subTest(spesa=spesa, k=k):
+                reg = registra(tmp_path, sessione("a", costo=spesa, creata="2026-12-02T09:00:00Z", rl=fresco()),
+                               ADESSO, nome=f"s{i}.jsonl")
+                rc, v = verdetto(tmp_path, capsys, 4, reg=reg)
+                self.assertEqual((rc, v["k"], v["soglia"]), (0, k, 0.80))
+                self.assertIn("100", v["soglia_fonte"])
 
     def test_verdetto_n_non_valido(self):
         tmp_path, capsys = self.tmp, self.cap  # noqa: F841
@@ -290,7 +300,7 @@ class TestContatoreToken(unittest.TestCase):
         tmp_path, capsys = self.tmp, self.cap  # noqa: F841
         cfg = json.loads((ROOT / "plans" / "contesto" / "consumi.json").read_text(encoding="utf-8"))
         assert cfg["budget_settimanale_usd"] == 300 and "INFERRED" in cfg["budget_fonte"]
-        assert cfg["soglia"] == 0.70 and cfg["max_thread"] == 4 and cfg["rate_limit_max_eta_minuti"] == 30
+        assert cfg["soglia"] == 0.80 and cfg["max_thread"] == 4 and cfg["rate_limit_max_eta_minuti"] == 30
         assert {k: v for k, v in cfg.items() if k in ct.DEFAULT and not k.endswith("fonte")} == \
             {k: v for k, v in ct.DEFAULT.items() if not k.endswith("fonte")}
 
