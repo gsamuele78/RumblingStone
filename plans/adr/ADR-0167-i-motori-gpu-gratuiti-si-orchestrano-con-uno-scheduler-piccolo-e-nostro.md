@@ -3,7 +3,7 @@
 **Stato**: proposta (2026-12-03): la scelta è di Jfs (3/12); il codice è nel canale unstable e nessun adattatore ha mai parlato con un servizio vero
 **Data**: 2026-12-03
 **Decisione-fonte**: Jfs, 3/12: un orchestratore dei motori GPU con la lista dei motori e i token per usarli, che provi le code con un algoritmo scelto sul compito e sulla quota, e un controllo periodico che cerchi soluzioni migliori
-**Rapporti**: nodo R-153 di `plans/PIANO-RIPRESA-ORCHESTRATA.md` (proposto come «R-050b», nome che il registro non sa leggere); dipende da R-050 e da ADR-0150 (sulla #519, non ancora su main); licenza dei pesi in [ADR-0019](ADR-0019-licenza-dei-pesi-non-del-software.md); prompt e immagini che passano da terzi in [ADR-0015](ADR-0015-standard-prompt-immagine.md) §5; canali di [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)
+**Rapporti**: nodo R-155 di `plans/PIANO-RIPRESA-ORCHESTRATA.md` (proposto come «R-050b», nome che il registro non sa leggere); dipende da R-050 e da ADR-0150 (sulla #519, non ancora su main); licenza dei pesi in [ADR-0019](ADR-0019-licenza-dei-pesi-non-del-software.md); prompt e immagini che passano da terzi in [ADR-0015](ADR-0015-standard-prompt-immagine.md) §5; canali di [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)
 
 ## Contesto
 
