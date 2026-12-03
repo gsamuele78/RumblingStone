@@ -34,8 +34,9 @@ merge «Merge pull request #N» che ha portato la voce su main (ADR-0137).
 Come `gh ... list --limit` e `git log -n`, l'uscita ha un tetto: si mostrano
 le 10 voci più recenti (50 con `--elenco`), in ordine crescente, e in coda una
 riga dice quante ce n'erano. `--pagina P` va alle voci prima, `--limite 0`
-toglie il tetto. Con `--json` l'uscita resta un array valido e l'avviso del
-taglio va su stderr.
+toglie il tetto. Con `--json` il tetto è 10 anche con `--elenco` e l'uscita è
+solo l'array, senza avviso (come `gh ... --json`): un array lungo quanto il
+limite vuol dire che ce ne sono altre, e `--pagina` le porta.
 
 I filtri si sommano (tutti devono valere). `--check` controlla la forma
 (numeri consecutivi, date valide, campi obbligatori) e che il CHANGELOG dei
@@ -345,7 +346,7 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true", help="Uscita per un agente: le voci coi loro campi.")
     ap.add_argument("--limite", type=int, metavar="N",
                     help=f"Quante voci mostrare, le più recenti (predefinito {LIMITE_TESTO}, "
-                         f"{LIMITE_ELENCO} con --elenco; 0 = tutte).")
+                         f"{LIMITE_ELENCO} con --elenco senza --json; 0 = tutte).")
     ap.add_argument("--pagina", type=int, default=1, metavar="P",
                     help="Pagina da mostrare: 1 = le più recenti, 2 = la pagina prima, più vecchia, e così via.")
     ap.add_argument("--check", action="store_true", help="Il cancello: esce 1 se il file è "
@@ -437,7 +438,7 @@ def main(argv=None) -> int:
             if not re.search(r"#\d", v.campi.get("PR", "")) and "CHANGELOG" in v.campi.get("Origine", ""):
                 v.pr_merge = mappa.get(v.id, set())
     trovate = filtra(voci, a.parole, a.pr, a.adr, a.tema, a.da, a.a, a.ident)
-    limite = a.limite if a.limite is not None else (LIMITE_ELENCO if a.elenco else LIMITE_TESTO)
+    limite = a.limite if a.limite is not None else (LIMITE_ELENCO if a.elenco and not a.json else LIMITE_TESTO)
     totale = len(trovate)
     trovate, pagine = pagina_di(trovate, limite, a.pagina)
     fuori = limite > 0 and totale > 0 and not trovate
@@ -461,8 +462,9 @@ def main(argv=None) -> int:
         print(json.dumps([{k: (sorted(v) if isinstance(v, set) else v)
                            for k, v in asdict(x).items() if k != "numero"} for x in trovate],
                          ensure_ascii=False, indent=1))
-        if coda:
-            print(coda, file=sys.stderr)
+        # Niente avviso, nemmeno su stderr: il server MCP lo accoderebbe allo
+        # stdout e il JSON non si leggerebbe più (come gh --json, il segnale del
+        # taglio è un array lungo quanto il limite).
     elif a.elenco:
         if testa:
             print(f"{testa}\n")
