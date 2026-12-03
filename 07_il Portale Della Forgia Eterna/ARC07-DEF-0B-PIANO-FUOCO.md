@@ -1437,7 +1437,7 @@ attributi: For 14 Des 21 Cos 16 Int 6 Sag 11 Car 11
 velocita: 15 m
 iniziativa: +9
 attacchi:
-  - 2 schianti +10 (2d6+2 più 2d6 fuoco)
+  - 2 schianti +7 (2d6+2 più 2d6 fuoco)
 tattica: Attaccano Artemis e chi canalizza; separano la prima linea.
 ```
 **Difesa** CA 18, contatto 14, colto 13 · **pf 60** (8d8+24) · RD 5/— ·
@@ -1467,7 +1467,7 @@ velocita: 6 m
 iniziativa: +1
 sensi: percezione del calore 18 m; Osservare +11, Ascoltare +8
 attacchi:
-  - Lancia d'adamantio +1 di fuoco +15/+10 (1d8+6 più 1d6 fuoco)
+  - Lancia d'adamantio +1 di fuoco +17/+12 (1d8+6 più 1d6 fuoco)
   - Coda +10 (2d6+2 più 1d6 fuoco, afferrare)
 tattica: R1 soffio; poi la lancia su Artemis; sotto 30 pf beve, sotto 15 fugge nel magma.
 ```
@@ -1475,7 +1475,7 @@ tattica: R1 soffio; poi la lancia su Artemis; sotto 30 pf beve, sotto 15 fugge n
 +11, Riflessi +8, Volontà +9 · **RD 10/magia e freddo** · **RI 17** · immune
 al fuoco
 
-**Attacco** **Mischia** lancia +15/+10 (1d8+6 più 1d6 fuoco) e coda +10 (2d6+2
+**Attacco** **Mischia** lancia +17/+12 (1d8+6 più 1d6 fuoco) e coda +10 (2d6+2
 più 1d6 fuoco, afferrare); stretta 2d6+4 · **Bruciare** Riflessi CD 18 ·
 **Soffio** ogni 1d4 round, cono di 6 m, 6d6 da fuoco, Riflessi CD 19 dimezza
 
@@ -1502,18 +1502,52 @@ la scheda di Therysol<!-- apparato --> (r.4-21)<!-- /apparato --> contro la schi
 
 ### Variante per un gruppo nuovo
 
-**Elementale del fuoco Piccolo avanzato (×4, la pattuglia)**, dalla fonte<!-- apparato --> (P3
-PARTE1 r.339-400)<!-- /apparato -->: 4d8+8 (26 pf), Iniziativa +7, CA 17, schianto +7 (1d4+1
-più 1d4 fuoco); Diplomazia CD 22. ⚠ **Non SRD**: l'SRD dà il Piccolo a 2d8+2;
+```statblocco
+nome: Elementale del fuoco Piccolo avanzato (×4, la pattuglia)
+gs: 3
+tipo: Elementale (Fuoco, Extraplanare) Piccolo
+taglia: Piccola
+spazio: 1,5 m
+portata: 1,5 m
+ca: 17
+ca-dettaglio: contatto 14, colto 14 (+1 taglia, +3 Des, +3 naturale)
+pf: 26
+pf-dado: 4d8+8
+ts: Temp +3, Rifl +7, Vol +1
+attributi: For 12 Des 17 Cos 14 Int 6 Sag 11 Car 11
+velocita: 15 m
+iniziativa: +7
+attacchi:
+  - Schianto +4 (1d4+1 più 1d4 fuoco)
+tattica: Pattugliano in quattro; chi parla loro con Diplomazia CD 22 li ferma.
+```
+Dalla fonte<!-- apparato --> (P3 PARTE1 r.339-400)<!-- /apparato -->. ⚠ **Non SRD**: l'SRD dà il Piccolo a 2d8+2;
 il GS del gruppo, 10 nella fonte, è troppo alto per quattro creature così.
 
-**Mephit del magma (×3, il Ponte)**, dalla fonte<!-- apparato --> (P3 PARTE1 r.588-680)<!-- /apparato -->: 3d8+6
-(19 pf), CA 17, soffio a cono di 3 m 1d4, Riflessi CD 13; *bruciare* 4d6;
-*scaldare il metallo*; RD 5/magia, RI 14, guarigione rapida 2; Tempra +5,
-Riflessi +6, Volontà +3. ⚠ **Non SRD**: il mephit del magma dell'SRD ha 3d8,
-CA 16, soffio 1d4 a cono di 3 m Riflessi CD 12, *pirotecnia* e *forma di
-lava*, RD 5/magia, guarigione rapida 2 solo a contatto con la lava, nessuna RI.
-Al regolista.
+```statblocco
+nome: Mephit del magma (×3, il Ponte)
+gs: 3
+tipo: Esterno (Extraplanare, Fuoco) Piccolo
+taglia: Piccola
+spazio: 1,5 m
+portata: 1,5 m
+ca: 17
+ca-dettaglio: contatto 14, colto 14 (+1 taglia, +3 Des, +3 naturale)
+pf: 19
+pf-dado: 3d8+6
+ts: Temp +5, Rifl +6, Vol +3
+attributi: For 10 Des 17 Cos 14 Int 6 Sag 11 Car 15
+velocita: 9 m, volare 15 m (media)
+iniziativa: +7
+attacchi:
+  - Soffio a cono di 3 m (1d4 fuoco, Riflessi CD 13)
+tattica: Soffio al primo round sul Ponte; poi tengono i PG sulle pietre che scottano.
+```
+**Speciali**: *bruciare* 4d6; *scaldare il metallo*; RD 5/magia, RI 14,
+guarigione rapida 2. Dalla fonte<!-- apparato --> (P3 PARTE1 r.588-680)<!-- /apparato -->. ⚠ **Non SRD**: il
+mephit del magma dell'SRD ha 3d8, CA 16, soffio 1d4 a cono di 3 m Riflessi CD 12,
+*pirotecnia* e *forma di lava*, RD 5/magia, guarigione rapida 2 solo a contatto
+con la lava, nessuna RI. Al regolista.
 
 <!-- /pagina -->
 

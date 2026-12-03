@@ -41,7 +41,7 @@ COLORE = {
     "t_sand": "#e8d8a6", "t_grass": "#c4cf94", "t_veg": "#b3c588", "t_forest": "#a9bd82",
     "t_lava": C["lava"], "t_lethal": "#c0392b", "t_water": C["acqua"], "t_deep": "#5f97c0",
     "t_shallow": "#a9cfe0", "t_sewer": "#93a88f", "t_void": "#221c14", "t_telo": "#e6d7b2",
-    "t_wall": C["roccia"], "t_struct": "#8a7a62", "t_mountain": "#8d7d63", "t_pillar": "#8a7a62",
+    "t_wall": C["roccia"], "t_struct": "#8a7a62", "t_mountain": "#8d7d63", "t_pillar": "#c3c9cf",
 }
 # la roccia: dove guarda queste superfici il bordo si rompe (pietra viva)
 NATURALI = {"t_cave", "t_earth", "t_sand", "t_grass", "t_veg", "t_forest", "t_lava", "t_water",

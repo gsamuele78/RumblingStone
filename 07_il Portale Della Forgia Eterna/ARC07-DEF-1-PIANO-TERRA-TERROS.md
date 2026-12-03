@@ -359,7 +359,7 @@ modalità sonica del Blast di Artemis in 8c-1.
 | Chi | Com'è | Come parla |
 |---|---|---|
 | Moradin | non si vede: parla attraverso la Corona e Aegis Fang, dopo la preghiera all'Altare | non con le orecchie, con le ossa. Chiama i PG «figli» |
-| Therysol | una tiefling mezzodrago: veglia il corpo di Hella accanto all'Altare da giorni. Non scende nel Piano (§0) | in silenzio: monta la guardia (`DEF-2` §8) |
+| Therysol | una tiefling mezzodrago: veglia il corpo di Hella accanto all'Altare da poco più di un giorno. Non scende nel Piano (§0) | in silenzio: monta la guardia (`DEF-2` §8) |
 
 **Nella Sala della Forgia Eterna, dopo la notte di sonno.** Il corpo di Hella
 riposa accanto all'Altare del Cuore di Moradin, vegliato da Therysol; la luce

@@ -32,6 +32,18 @@ def _griglia(righe=STANZA, tipo="@tipo tattica interni"):
     return R.extract_maps(_testo(righe, tipo))[0]
 
 
+class TestPilastriNonSonoMuri(unittest.TestCase):
+    """Il pilastro (🟪) nel tema pianta non prende il colore della muratura:
+    in stampa si leggeva come un muro (richiesta del DM su ARC-07 S-1)."""
+
+    def test_il_pilastro_ha_un_colore_suo(self):
+        self.assertNotEqual(P.COLORE["t_pillar"], P.COLORE["t_struct"])
+        self.assertNotEqual(P.COLORE["t_pillar"], P.COLORE["t_wall"])
+
+    def test_il_pilastro_resta_un_blocco_con_bordo_dritto(self):
+        self.assertIn("t_pillar", P.BLOCCHI)
+
+
 class TestRender(unittest.TestCase):
     def test_e_un_svg_ben_formato_e_deterministico(self):
         g = _griglia(CAVERNA, "@tipo tattica caverna")

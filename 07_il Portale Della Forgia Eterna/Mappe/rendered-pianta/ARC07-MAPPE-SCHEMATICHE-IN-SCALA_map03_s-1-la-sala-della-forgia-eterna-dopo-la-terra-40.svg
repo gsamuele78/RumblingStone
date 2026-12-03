@@ -321,6 +321,6 @@
 <text x="448" y="1153" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Fuoco (1d6 fuoco/round)</text>
 <use href="#pr_mural" x="422" y="1157" width="20" height="20"/>
 <text x="448" y="1172" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Affresco / quadro</text>
-<rect x="424" y="1180" width="16" height="13" fill="#8a7a62" stroke="#2e2316" stroke-width="0.8"/>
+<rect x="424" y="1180" width="16" height="13" fill="#c3c9cf" stroke="#2e2316" stroke-width="0.8"/>
 <text x="448" y="1191" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pilastro / mithral</text>
 </svg>

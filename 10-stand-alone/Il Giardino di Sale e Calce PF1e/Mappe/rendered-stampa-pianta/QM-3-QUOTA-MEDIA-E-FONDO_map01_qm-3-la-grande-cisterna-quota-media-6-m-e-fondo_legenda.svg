@@ -62,7 +62,7 @@
 <text x="342.4" y="230" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Acqua profonda</text>
 <rect x="318.4" y="238" width="16" height="13" fill="#e8d8a6" stroke="#2e2316" stroke-width="0.8"/>
 <text x="342.4" y="249" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Sabbia / area segnalata</text>
-<rect x="318.4" y="257" width="16" height="13" fill="#8a7a62" stroke="#2e2316" stroke-width="0.8"/>
+<rect x="318.4" y="257" width="16" height="13" fill="#c3c9cf" stroke="#2e2316" stroke-width="0.8"/>
 <text x="342.4" y="268" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pilastro / mithral</text>
 <use href="#pr_chest" x="316.4" y="272" width="20" height="20"/>
 <text x="342.4" y="287" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Baule o forziere</text>

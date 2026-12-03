@@ -17,11 +17,17 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Prova | CD |
 |---|---|---:|
+| SCENA 1 | ci posi la mano tira Cercare | 20 |
+| SCENA 1 | SRD 3.5, Cercare, porta segreta tipica | 20 |
+| SCENA 1 | Gli altri tirano Decifrare Scritture | 25 |
+| SCENA 1 | SRD 3.5, Decifrare Scritture | 20 |
 | SCENA 1 | Conoscenze (storia) | 12 |
 | SCENA 1 | conoscenze bardiche | 10 |
-| SCENA 1 | Tordek canta con lui. Intrattenere (canto) | 10 |
+| SCENA 1 | Thorik e Tordek tirano Intrattenere (canto) | 10 |
+| SCENA 1 | di fuoco a chi canta, Riflessi | 16 |
+| SCENA 1 | del rituale dà «2d6 fuoco, Riflessi | 16 |
 | SCENA 2 | Chi arriva tira Volontà | 15 |
-| SCENA 3 | Decifrare Scritture | 15 |
+| SCENA 3 | gli altri tirano Decifrare Scritture | 25 |
 | SCENA 4 | meditare 5 min, Concentrazione | 12 |
 | SCENA 4 | senza interruzioni, Concentrazione | 15 |
 | SCENA 5 | Thorgrim e la catarsi (TS Volontà | 17 |
@@ -33,19 +39,21 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Luogo o momento | Pilastro | Righe |
 |---|---|---|---:|
-| SCENA 1 | il Canto, l'apertura | LotR lead | 5 |
-| SCENA 1 | il Canto, Thorik | Salvatore lead | 4 |
-| SCENA 1 | il Canto, Tordek | Salvatore lead | 3 |
-| SCENA 1 | il Canto, la chiusura | LotR lead, Mercer support | 7 |
+| SCENA 1 | la Stanza della Corona, dopo la battaglia | Casa di Davide lead, LotR support | 5 |
+| SCENA 1 | la parete sud, la mano di Thorik | Salvatore lead, LotR support | 6 |
+| SCENA 1 | la parete sud, la voce di Thorik | Salvatore lead | 4 |
+| SCENA 1 | la parete sud, la voce di Tordek | Salvatore lead | 5 |
+| SCENA 1 | la parete sud, la voce alta | Mercer lead | 5 |
+| SCENA 1 | la parete sud, il crescendo | LotR lead, Mercer support | 8 |
 | SCENA 2 | il portale, il passaggio | Mercer lead, LotR support | 5 |
-| SCENA 2 | la Sala, il primo sguardo | LotR lead, Salvatore support | 8 |
+| SCENA 2 | la Sala della Forgia Eterna, il primo sguardo | LotR lead, Salvatore support | 8 |
 | SCENA 2 | la Sala, Aegis Fang | Casa di Davide lead | 4 |
 | SCENA 3 | l'Altare, da vicino | LotR lead | 5 |
-| SCENA 3 | l'Altare, la mano di Thorik | Casa di Davide lead | 8 |
+| SCENA 3 | l'Altare, la mano di Thorik | Casa di Davide lead | 7 |
 | SCENA 3 | l'Altare, la mano di Tordek | Salvatore lead | 3 |
 | SCENA 3 | l'Altare, la mano di Artemis | Mercer lead | 4 |
 | SCENA 3 | l'Altare, il corpo di Hella | Casa di Davide lead | 4 |
-| SCENA 4 | le colonne, il primo tocco | LotR lead | 4 |
+| SCENA 4 | le colonne intorno all'Altare, il primo tocco | LotR lead | 4 |
 | SCENA 4 | le colonne, la meditazione di Tordek | Salvatore lead | 6 |
 | SCENA 5 | gli affreschi, A1, al primo sguardo | LotR lead | 6 |
 | SCENA 5 | gli affreschi, A2, la nebbia | Casa di Davide lead | 4 |
@@ -55,7 +63,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 5 | gli affreschi, A6, il ritratto incompiuto | Mercer lead | 3 |
 | SCENA 5 | gli affreschi, A7, al primo sguardo | Andor lead | 6 |
 | SCENA 5 | gli affreschi, A8, la cornice bianca | Casa di Davide lead | 3 |
-| SCENA 6 | l'Altare, la voce | LotR lead, Casa di Davide support | 4 |
+| SCENA 6 | davanti all'Altare, la voce | LotR lead, Casa di Davide support | 4 |
+| SCENA 6 | davanti all'Altare, il bagliore | LotR lead | 5 |
 | SCENA 6 | l'Altare, il congedo | Andor lead | 4 |
 | SCENA 7 | l'Altare, la preghiera | LotR lead | 6 |
-| SCENA 8 | A4, il passaggio | Mercer lead, Andor support | 6 |
+| SCENA 8 | davanti ad A4, il passaggio | Mercer lead, Andor support | 6 |

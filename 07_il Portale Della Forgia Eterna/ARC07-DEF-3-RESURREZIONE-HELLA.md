@@ -372,11 +372,14 @@ dei tre officianti. Vedi le mappe dell'**Appendice B**. Zona **sacra e sicura** 
 «comoda»: chi partecipa al rito non può fare altro (nessuna azione esterna
 durante gli step).
 
+**Il corpo, in stasi:** la Sala lo tiene intatto dal primo arrivo, finché il
+ciclo non è compiuto (`DEF-0A` §4, Scena 3).
+
 **Scheda d'entrata — Therysol, la veglia**
 
 | | |
 |---|---|
-| **Vuole** | non vegliare un altro corpo. Ha perso il fratello nel Piano del Fuoco e ne porta il secondo respiro nel petto: sei giorni accanto a Hella le hanno riaperto quella notte |
+| **Vuole** | non vegliare un altro corpo. Ha perso il fratello nel Piano del Fuoco e ne porta il secondo respiro nel petto: una notte e un giorno accanto a Hella le hanno riaperto quella notte |
 | **Suona** | frasi corte e complete. Non chiede mai niente. Quando parla di Hella usa il presente |
 | **Sa** | ogni respiro che il corpo non ha fatto: ha contato fino a undicimila. Che il corpo **si gira verso sud**: l'ha rimesso dritto undici volte |
 | **Non sa** | cosa ha attraversato lo spirito di Hella. Niente del viaggio a −1000 |
@@ -404,7 +407,7 @@ niente, chi le tocca entra nel rito già dentro la scena.
 | **SAG** grezza — ascoltare il fondo basso | 14 | il ritmo è **sessanta al minuto**: un cuore a riposo. Non dice di chi |
 | **INT** grezza — leggere l'affresco A6 | 16 | la scena del portale ha **tre punti di luce**, non due: qualcuno, mille anni fa, aveva tutte e tre le gemme |
 | **COS** grezza — restare a mani nude sul mithral | 12 | il metallo **restituisce** calore invece di prenderlo: +1 al primo tiro del rito di chi l'ha superata, e la sensazione che la pietra sia d'accordo |
-| **CAR** grezza — parlare a Therysol mentre si scosta | 13 | dice a bassa voce la cosa che non ha detto in sei giorni: *«Sei giorni mi hanno riportato a quella notte, col fuoco. Non ditelo a lei, quando si sveglia.»* → eco, la notte del fratello |
+| **CAR** grezza — parlare a Therysol mentre si scosta | 13 | dice a bassa voce la cosa che non ha detto in un giorno e una notte: *«Un giorno accanto a lei mi ha riportato a quella notte, col fuoco. Non ditelo a lei, quando si sveglia.»* → eco, la notte del fratello |
 | **FOR** grezza — spostare l'Altare per allineare il Sud | 18 | non si muove di un dito. **Il fallimento è l'informazione**: l'Altare è ancorato alla montagna, non appoggiato |
 | **DES** grezza — posare i semi in un triangolo perfetto | 15 | il triangolo tiene: allo Step 4 le radici dei tre semi entrano nello stesso istante, e Therysol lo vede. Nessun bonus, perché lo Step 4 è automatico. ⚠️ **Thorik ha DES −4** per il prezzo delle gemme (Corona e Smeraldo), cioè **−2 alla prova**: se prova lui, è la statistica che ha venduto |
 
@@ -1255,13 +1258,13 @@ non promette. Dice quello che sa, e non di più.
 | **Mandare avanti uno solo** | Moradin rifiuta: *«Il varco conta quattro. Ne ha contati quattro anche mille anni fa.»* | niente — ma la battuta dice al tavolo **che di là li aspettano in quattro** |
 
 > 🎭 **Grigio politico.** Therysol non vuole che vadano. Il suo *Want* non
-> riguarda i PG: ha vegliato un corpo per sei giorni e non ha nessuna
+> riguarda i PG: ha vegliato un corpo per più di un giorno e non ha nessuna
 > intenzione di rifarlo. Se qualcuno glielo chiede, lo dice. Se nessuno glielo
 > chiede, **resta zitta e se ne ricorda**.
 
 Se glielo chiedono, ecco come lo dice:
 
-**THERYSOL (senza alzare la voce):** *«Ho vegliato un corpo per sei giorni. Non chiedetemi di vegliarne quattro.»*
+**THERYSOL (senza alzare la voce):** *«Ho vegliato un corpo per più di un giorno. Non chiedetemi di vegliarne quattro.»*
 
 La chiusura della scena, e dell'arco, si legge quando i giocatori hanno sentito
 Moradin e hanno davanti le tre scelte.
@@ -1327,7 +1330,7 @@ Quattro regole valgono per tutte le righe `[CANONE — DM 2026-10-12, D83]`:
 | **0 su 3** | Hella **non torna adesso** | 🔎 **Questo non è un game over.** Il Cuore regge per **un'ora**, e Moradin lo dice: *«Il canale è aperto. Non è lei a non voler tornare.»* La sala diventa un'indagine di un'ora — cosa manca al cerchio? Il Sud vuoto. Il seme dormiente, se qualcuno ha rifiutato. La gemma mancante. La risposta esiste ed è nei §2, §2-bis e §6, e il tavolo la ricompone da sé. **La risposta è il Sud** `[CANONE — DM 2026-10-12, D35]`: qualcuno che non officia occupa il punto vuoto del cerchio: Therysol, Durik o un quinto PG `[CANONE — DM 2026-10-18, G2-20]`. Fatto questo, lo Step 5 **si ritira una volta**, e servono **2 successi su 3**. Tirano i tre officianti, agli altri punti. Se il ritiro dà di nuovo 0, il rito riesce lo stesso e paga il prezzo della riga «1 su 3» `[CANONE — DM 2026-10-12, D67, D72]`. La **Custode delle Radici** entra lo stesso, una volta sola, dopo il ritiro riuscito, come nel rito che va bene (§6) `[CANONE — DM 2026-10-12, D73]` |
 
 ⚠️ **Il vicolo cieco ha una porta**: se l'ora scade senza che il tavolo trovi
-niente, **Therysol** parla — e dice la cosa che ha visto in sei giorni di
+niente, **Therysol** parla — e dice la cosa che ha visto in un giorno e una notte di
 veglia, non una soluzione ma un fatto: *«Il corpo si gira verso sud. L'ho
 rimesso dritto undici volte.»* Da lì si riparte: il rito non è perso, e il
 Cuore regge finché il tavolo lavora sul Sud. L'ora dice solo quando parla

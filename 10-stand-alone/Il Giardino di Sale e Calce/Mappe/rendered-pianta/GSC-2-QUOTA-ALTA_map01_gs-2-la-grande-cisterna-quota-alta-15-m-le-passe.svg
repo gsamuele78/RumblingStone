@@ -693,6 +693,6 @@
 <text x="443.3" y="1057" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Scala che scende</text>
 <use href="#pr_web" x="790.7" y="985" width="20" height="20"/>
 <text x="816.7" y="1000" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Ragnatele (terreno difficile)</text>
-<rect x="792.7" y="1008" width="16" height="13" fill="#8a7a62" stroke="#2e2316" stroke-width="0.8"/>
+<rect x="792.7" y="1008" width="16" height="13" fill="#c3c9cf" stroke="#2e2316" stroke-width="0.8"/>
 <text x="816.7" y="1019" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pilastro / mithral</text>
 </svg>

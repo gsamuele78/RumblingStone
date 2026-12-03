@@ -37,8 +37,10 @@
 > **Quando si gioca**: subito dopo la morte di Hella nella Stanza della Corona
 > (ARC-06), **prima** del Piano del Fuoco (0B). **Com'è il mondo a quel
 > punto**: la Corona è sulla fronte di Thorik senza gemme; Urialle e Belkram
-> sono morti; il corpo di Hella è con il party. **Therysol non c'è**: il party
-> la libera nel Piano del Fuoco `[CANONE — DM 2026-12-03]`. **Durik non
+> sono morti; il corpo di Hella è con il party. **Therysol non c'è**: i PG
+> arrivano nella Sala senza di lei, la liberano nel Piano del Fuoco, e lei
+> entra nella Sala solo dopo il Fuoco, per vegliare il corpo `[CANONE — DM
+> 2026-12-03]`. **Durik non
 > esiste ancora**: prende forma al rito dello Smeraldo (`DEF-1` §9).
 > Countdown Hammerfist all'arrivo: **4g 18h** `[INFERRED — è il numero di P2,
 > mai controllato contro il registro dei riposi; base: P2 PARTE1 A7<!-- apparato --> r.1104<!-- /apparato -->,
@@ -70,19 +72,19 @@
 
 ## §0 — QUICKSTART DM
 
-> 🧭 **La serata in tre frasi.** Hella è morta da un'ora e la Corona sussurra
-> a Thorik dove sta la porta: due voci naniche la aprono cantando. Di là c'è la
-> Sala della Forgia Eterna, dove l'Altare, le colonne e otto affreschi
-> insegnano ai PG che cosa devono fare e quanto tempo hanno. Moradin parla,
-> nomina il Cuore e le tre prove, e la serata si chiude davanti al vetro
-> liquido del portale del Fuoco.
+> 🧭 **La serata in tre frasi.** Hella è morta da un'ora e la Corona porta
+> Thorik alla parete dove sta la porta: la sua mano la rende visibile, e il
+> Canto la apre. Di là c'è la Sala della Forgia Eterna, dove l'Altare, le
+> colonne e otto affreschi insegnano ai PG che cosa devono fare e quanto tempo
+> hanno. Moradin parla, rivela il Cuore nell'Altare e nomina le tre prove, e la
+> serata si chiude davanti al vetro liquido del portale del Fuoco.
 
 ### In trenta secondi
 
 | Domanda | Risposta |
 |---|---|
-| **Cosa succede** | Il Canto apre il portale nella Stanza della Corona. I PG entrano nella Sala, posano il corpo di Hella accanto all'Altare, toccano le colonne, guardano gli affreschi, ascoltano Moradin, ricevono le Benedizioni e si preparano al Fuoco |
-| **Chi agisce, e cosa vuole** | **Moradin**, per bocca della Corona e di Aegis Fang, vuole che la Forgia torni a battere: il Cuore è fermo da prima dei nani. **Aegis Fang** vuole il sangue del drago e lo sente in A7. **La Sala** registra |
+| **Cosa succede** | Thorik rende visibile il portale nella Stanza della Corona e il Canto lo apre. I PG entrano nella Sala, posano il corpo di Hella accanto all'Altare, toccano le colonne, guardano gli affreschi, ascoltano Moradin, ricevono le Benedizioni e si preparano al Fuoco |
+| **Chi agisce, e cosa vuole** | **Moradin**, per bocca della Corona e di Aegis Fang, vuole che la Forgia torni a battere: il Cuore dorme da prima dei nani. **Aegis Fang** vuole il sangue del drago e lo sente in A7. **La Sala** registra |
 | **Chi si oppone** | Nessuno in carne. L'avversario è l'**orologio di A7**, e il caldo del Piano che li aspetta |
 | **Cosa decidono i PG** | se dormire prima di cantare, se portare il corpo, quali colonne e quali affreschi toccare, che cosa chiedere a Moradin, quanta acqua portare, chi tocca per primo il portale del Fuoco |
 | **Se fanno l'inatteso** | §8, una riga per mossa. Se interrogano la Sala con la magia: §5-bis, «Se lo divinano» |
@@ -126,7 +128,7 @@ Moradin**; le mappe **S-2** e **S-1**.
 
 | ✉ | Handout (§11) | Si consegna | Dove nel testo |
 |---|---|---|---|
-| **HP1** | Il Canto della Pietra e del Fuoco | dopo la prova di Conoscenze, a chi canta | §2, Scena 1 |
+| **HP1** | Il Motivetto di Moradin | dopo la prova di Conoscenze, a chi canta | §2, Scena 1 |
 | **HP2** | Le rune del portale | quando il cerchio si accende | §2, Scena 1 |
 | **HP3** | Le rune dell'Altare | quando qualcuno legge l'Altare | §4, Scena 3 |
 | **H2** | L'iscrizione del Fuoco | quando guardano A4 da vicino | §5, A4 |
@@ -136,8 +138,9 @@ H2 e H4 sono gli stessi handout del `DEF-2`: se escono qui, al ritorno dalla
 Terra non si consegnano di nuovo.
 
 **Come si chiude.** Il corpo di Hella è posato accanto all'Altare, sul lato
-sud; le Benedizioni sono attive; Moradin ha nominato il Cuore e le tre prove;
-la Corona e Aegis Fang hanno avvertito del caldo. I tre vivi stanno davanti ad
+sud; le Benedizioni sono attive; Moradin ha rivelato il Cuore e nominato le tre prove;
+la Corona e Aegis Fang hanno avvertito del caldo. Il corpo resta solo, in
+stasi, finché Therysol non arriva dopo il Fuoco. I tre vivi stanno davanti ad
 A4, che cede come gelatina calda. Countdown a fine beat: il valore che hai
 dichiarato al tavolo, scritto nel registro del `DEF-2` (§0-bis, «La regola del
 conto»). → **il Piano del Fuoco (0B).**
@@ -150,10 +153,14 @@ conto»). → **il Piano del Fuoco (0B).**
 
 | Interazione | CD | Dove |
 |---|---|---|
+| Trovare il punto della parete (Cercare; i nani +2 per Esperto minatore, e prova automatica entro 3 m) `[INFERRED]` | 20 | §2 |
+| Rendere visibile il portale (Thorik con la Corona posa la mano) | auto `[CANONE — DM 2026-12-03]` | §2 |
+| Leggere le rune del portale e dell'Altare: Thorik | auto `[CANONE — DM 2026-12-03]` | §2, §4 |
+| Leggere le rune del portale e dell'Altare: gli altri (Decifrare Scritture, +2 di circostanza se Thorik legge con loro) `[INFERRED]` | 25 | §2, §4 |
 | Ricordare il Canto (Conoscenze storia; conoscenze bardiche) | 12; 10 | §2 |
-| Cantare il portale (Intrattenere canto, entrambe le voci naniche) | 10 | §2 |
+| Cantare il portale (Intrattenere canto, le due voci naniche) | 10 | §2 |
+| Canto fallito: scintille, 2d6 di fuoco a chi canta (Riflessi dimezza) `[INFERRED]` | 16 | §2 |
 | Restare padroni di sé all'arrivo (TS Volontà) `[INFERRED]` | 15 | §3 |
-| Leggere le rune dell'Altare (Decifrare Scritture; nanico: automatico `[INFERRED — l'SRD non dà un bonus razziale a questa prova]`) | 25 `[SRD, Decifrare Scritture: CD base 20 testo semplice, 25 standard, 30+ antico o intricato; se le rune sono arcaiche, 30]` | §4 |
 | Colonna nord: meditare 5 minuti (Concentrazione) `[INFERRED]` | 12 | §4 |
 | Meditare al centro delle quattro colonne (Concentrazione, 10 minuti) `[INFERRED]` | 15 | §4 |
 | A1 — Benedizione dell'Osservatore (meditare 1 min) | auto | §5 |
@@ -228,22 +235,26 @@ contro lo 0B]`.
 ### 🛡️ THORIK — la Corona che sa la strada (Casa di Davide lead)
 
 - È lui che **sente** dove sta il portale: Moradin gli parla nella Corona
-  (Scena 1). È lui che guida il Canto con la mano sulla pietra.
-- All'Altare la Forgia gli mostra **le tre gemme e il Cuore sul petto di
-  Hella** (Scena 3): è la promessa che porta per tutto l'arco.
+  (Scena 1). La sua mano lo rende visibile, e solo lui legge bene le rune,
+  perché ha la Corona e Aegis Fang `[CANONE — DM 2026-12-03]`. Nel Canto è la
+  voce bassa.
+- All'Altare sente, sotto il palmo, **un battito dentro il metallo** (Scena 3):
+  è il Cuore, che Moradin rivela poco dopo (Scena 6).
 - Nella Scena 6 Moradin parla a tutti, ma **guarda** lui.
-- **Cosa sa che gli altri non sanno**: la visione dell'Altare. Gliela si dice
-  in privato, o a voce bassa, e la racconta lui se vuole.
+- **Cosa sa che gli altri non sanno**: il battito sotto l'Altare. Glielo si
+  dice in privato, o a voce bassa, e lo racconta lui se vuole.
 
 ### ⚒️ TORDEK — il canto e la cintura (Salvatore lead)
 
-- Seconda voce nanica: senza di lui il portale **non si apre** (Scena 1).
+- Seconda voce nanica, il tenore: senza di lui il portale **non si apre**
+  (Scena 1).
 - All'Altare la Cintura della Devastazione riconosce la Forgia, e Moradin gli
   parla da solo (Scena 3). **La attiva qui** `[CANONE GIOCATO, LOG R1<!-- apparato --> r.60<!-- /apparato -->]`.
 - Fra le colonne può meditare e leggere la Sala come un corpo (Scena 4).
 
 ### 🔮 ARTEMIS — l'unico che non è nano (Mercer lead)
 
+- Nel Canto può prendere la terza voce, la più alta (Scena 1).
 - La colonna nord, quella di mithral, risponde a chi non è nano (Scena 4).
 - Davanti ad A6 il suo anello pulsa per primo: il Tempo è la sua prova.
 - **Cosa non succede**: nessuna voce di Lathander o di Mask nella Sala. Il
@@ -268,8 +279,7 @@ contro lo 0B]`.
 
 ### SCENA 1 — La parete sud
 
-**In scena** — Dove: la Stanza della Corona, l'androne sud — Chi: Moradin
-attraverso la Corona · Aegis Fang
+**In scena** — Dove: la Stanza della Corona · la parete sud — Chi: Moradin · Aegis Fang
 
 **Comparse**
 
@@ -285,12 +295,11 @@ attraverso la Corona · Aegis Fang
 | **comando** | nessuno: Moradin indica, non ordina |
 | **culto** | il trono vuoto, le statue dei re deturpate dai drow |
 | **rimedi** | le cure di Aegis Fang, quelle della sua scheda; nessun altro |
-| **bottega** | nessuna |
+| **bottega** | nessuno |
 | **messaggi** | nessuno: il portale drow è sigillato, la Stanza non porta fuori |
 | **guardia** | nessuna: i drow sono morti o fuggiti |
 
-> **Read-aloud (Casa di Davide lead, LotR support) — la Stanza, dopo la
-> battaglia.** *Le torce dei drow bruciano ancora, viola e verdi, su una
+> **Read-aloud (Casa di Davide lead, LotR support) — la Stanza della Corona, dopo la battaglia.** *Le torce dei drow bruciano ancora, viola e verdi, su una
 > stanza che ha smesso di combattere. Odore di sangue, di pietra spaccata, di
 > resina bruciata. Il corpo della vostra compagna è a terra dove l'avete
 > composto, le mani sul petto. Nessuno ha ancora detto che cosa si fa adesso.
@@ -309,71 +318,36 @@ sud, J12-K13 della griglia vecchia; se in ARC-06 i PG erano entrati da sud,
 l'androne è il loro ingresso e il portale si apre nella parete laterale;
 domanda al DM]`
 
-**Ricordare il Canto.** Thorik o Tordek: **Conoscenze (storia) CD 12**, o
-conoscenze bardiche **CD 10**. Tutti e due possono prendere 10. È un canto
-corale dei nani, che si canta per fondare una fortezza, accendere una forgia
-sacra, sposare un re, seppellire un eroe; vuole almeno **due voci naniche**.
+**Trovare la porta.** La Corona porta Thorik davanti alla parete giusta, ma
+la porta non si vede. Chi cerca prima che Thorik ci posi la mano tira
+**Cercare CD 20**: trova una crepa troppo dritta per essere una crepa, e
+niente di più. I nani hanno **+2** per Esperto minatore, e la prova
+automatica quando passano entro **3 m**. La porta si mostra solo quando
+Thorik, con la Corona in fronte, posa il palmo sulla pietra `[CANONE — DM
+2026-12-03]`. `[INFERRED — quali prove furono tirate al tavolo prima della
+mano di Thorik, e con che CD? base: SRD 3.5, Cercare, porta segreta tipica
+CD 20; SRD 3.5, nano, Esperto minatore]`
 
-✉ **Si consegna qui: HP1**, il Canto, a chi canta.
-
-**Il Canto.** In nanico della campagna, non quello di Tolkien:
-
-*«Hald okh-varn, hald okh-torn,*
-*brann skarr, brann veth,*
-*Vorrak Moradin thrum, Vorrak Moradin hald,*
-*hragn tul-vesh: torn-vrath!»*
-
-(*Dalla pietra nasciamo, alla pietra torniamo; dal fuoco la forza, dal fuoco
-la vita; Padre Moradin forgia, Padre Moradin regge; ferro sotto la montagna:
-la strada non è finita!*)
-
-**Pronuncia**: **HALD okh-VARN, BRANN SKARR**, con la erre battuta e le vocali
-brevi, sul ritmo di un martello: due colpi forti, due deboli.
-`[INFERRED — testo nanico scritto per questa campagna, sul lessico del DEF-3<!-- apparato -->
-r.579-580<!-- /apparato --> (Vorrak, hragn, tul-vesh, hald, torn-vrath); da approvare. Le fonti
-usavano «Khazâd» e «Baruk Khazâd», di Tolkien: la skill dello stile lo vieta,
-come per la preghiera del DEF-3, che è già stata sostituita<!-- storico --> il 2026-09-24<!-- /storico -->]`
-
-**Eseguire il Canto.** Thorik guida e tiene la mano sinistra sulla parete;
-Tordek canta con lui. **Intrattenere (canto) CD 10**, una prova a testa;
-servono **tutte e due**. Artemis può battere il ritmo, ma la sua voce non
-conta. Chi non ha gradi tira la prova grezza di **Carisma**. Se una prova
-fallisce, la parete tace e si ricomincia dopo un minuto, senza costo.
-
-**La regia del Canto.**
-
-> **Read-aloud (LotR lead) — il Canto, l'apertura.** *Le vostre voci riempiono
-> la Stanza, basse, ruvide, sul passo di un martello. Il canto è più vecchio
-> delle vostre barbe e dei vostri nonni. A metà della prima strofa altre voci
-> salgono da sotto la pietra, basse, antiche, e tengono il tempo con le
-> vostre.*
-
-> **Read-aloud (Salvatore lead) — il Canto, Thorik.** *La pietra sotto la tua
-> mano si scalda. Le venature d'oro del muro si accendono a ogni colpo di voce,
-> poi si spengono, poi si accendono, come il battito di qualcosa di grande che
-> dorme.*
-
-> **Read-aloud (Salvatore lead) — il Canto, Tordek.** *La Cintura alla vita
-> vibra prima che il canto cominci: una nota bassa, ferma, che scende nella
-> pietra e aspetta la tua.*
-
-**Esito — riuscita (tutte e due).** Le rune appaiono intorno alla mano di
-Thorik e disegnano un cerchio perfetto.
-
-**Esito — fallimento.** Le venature si spengono a metà strofa; la pietra
-torna fredda. Si ricomincia.
-
-> **Read-aloud (LotR lead, Mercer support) — il Canto, la chiusura.** *Le rune
-> corrono sulla pietra come oro fuso e chiudono il cerchio. Dentro il cerchio
-> la pietra si scioglie, e al suo posto ondeggia una luce dorata, liquida, in
-> piedi come acqua che ha dimenticato di cadere. Ne esce un caldo che non
-> brucia: odore di metallo appena battuto e di pietra pulita. Al di là si
-> intuisce una sala immensa, a otto lati, e un fuoco d'oro al centro. La corona
-> pulsa. L'ascia canta più forte. Che fate?*
+> **Read-aloud (Salvatore lead, LotR support) — la parete sud, la mano di Thorik.** *Thorik, la corona ti tira verso la parete come un filo legato
+> alla fronte. Lì il muro è uguale al resto: basalto scuro, freddo, e una
+> crepa che lo taglia dal soffitto al pavimento. Appoggi il palmo. La corona
+> si scalda, e sotto il palmo la crepa si accende d'oro, poi un'altra, poi
+> cento, finché sulla pietra brilla un cerchio alto due volte un uomo, fitto di
+> rune. Il resto della stanza si fa più buio, e il cerchio resta acceso.*
 
 ✉ **Si consegna qui: HP2**, le rune del portale.
 
-**Le rune del cerchio** (nanico antico, chi conosce il nanico le legge da sé):
+**Leggere le rune.** Thorik le legge da sé: ha la Corona in fronte e Aegis
+Fang in pugno `[CANONE — DM 2026-12-03]`. Gli altri tirano **Decifrare
+Scritture CD 25**, la CD di un testo normale per l'SRD, con **+2** di
+circostanza se Thorik legge con loro, una riga alla volta. Chi non ha gradi
+non può tirare, perché è un'abilità solo con addestramento: sente le parole
+dalla voce di Thorik. `[INFERRED — l'aiuto di Thorik vale +2 di circostanza
+anche senza gradi in Decifrare Scritture? Se le rune sono arcaiche, la CD è
+30. base: SRD 3.5, Decifrare Scritture, CD 20 testo semplice, 25 normale, 30
+o più antico; SRD 3.5, prove di abilità, condizioni favorevoli +2]`
+
+**Le rune del cerchio:**
 
 *OLTRE GIACE LA FORGIA ETERNA*
 *DOVE TEMPO E SPAZIO SI FONDONO*
@@ -381,6 +355,86 @@ torna fredda. Si ricomincia.
 *DOVE VITA E MORTE DANZANO*
 *ENTRA, FIGLIO DELLA PIETRA*
 *E COMPLETA IL TUO DESTINO*
+
+**Ricordare il Canto.** Thorik o Tordek: **Conoscenze (storia) CD 12**, o
+conoscenze bardiche **CD 10**. Tutti e due possono prendere 10. È un canto
+corale dei nani, che si canta per fondare una fortezza, accendere una forgia
+sacra, sposare un re, seppellire un eroe; vuole almeno **due voci naniche**.
+
+✉ **Si consegna qui: HP1**, il Canto, a chi canta.
+
+**Il Canto: il Motivetto di Moradin** `[CANONE — DM 2026-12-03]`. Il testo è
+quello della fonte dell'ARC-06, quattro versi in nanico antico.<!-- apparato -->
+Fonte: `06_Stanza-corona-di-adamantio/StanzaCoronaDiAdamantio/Portale_della_Forgia_Eterna.md`
+r.40-61, scelto dal DM sulla card del 2026-12-03 al posto del testo «Hald
+okh-varn». I versi usano «Khazâd» e «Barûk Khazâd», che coincidono con il
+nanico di Tolkien; restano perché li ha scelti il DM, e i box qui sotto non li
+citano.<!-- /apparato -->
+
+*«Khazad-Forgûn! Baraz-Dûm!*
+*Tharumaz Kha-Dur, Moradin Khazâd!*
+*Barûk Khazâd, narûk kadûm!*
+*Duraz Baraz, Nar-Moradin!»*
+
+Traduzione: *Pietra dei Padri! Forgia del Destino! Fiamma che arde, Moradin
+possente! Armi dei Nani, luce di guerra! Dalla roccia nasce la fiamma divina!*
+
+**Eseguire il Canto.** Si canta lento e solenne, a **60 battiti al minuto**,
+il passo di un martello. Le voci entrano una alla volta:
+
+| Voce | Chi | Canta |
+|---|---|---|
+| Basso | **Thorik**, con la mano sulla porta | *«Khazad-Forgûn!»* |
+| Tenore, il fabbro | **Tordek** | *«Baraz-Dûm!»* |
+| Alto, la voce magica | di solito **Artemis** | *«Tharumaz Kha-Dur, Moradin Khazâd!»* |
+| Tutti, in crescendo | chi canta | gli ultimi due versi |
+
+Thorik e Tordek tirano **Intrattenere (canto) CD 10**, una prova a testa, e
+servono **tutte e due**. Chi non ha gradi tira la prova grezza di **Carisma**.
+La voce alta non tira: dà colore, e se manca il portale si apre lo stesso.
+`[INFERRED — la fonte dell'ARC-06 vuole una voce bassa, un tenore e una voce
+alta, ma non dice chi canta l'alto: è Artemis? base: le indicazioni musicali
+della fonte]`
+
+🎵 **Musica.** `LaCanzoneDellePietre.mp3` (43 secondi) parte al crescendo e
+copre l'apertura del portale (§11).
+
+**La regia del Canto.**
+
+> **Read-aloud (Salvatore lead) — la parete sud, la voce di Thorik.** *Cominci
+> tu, Thorik, con il primo grido, dal fondo del petto. La nota è così bassa
+> che trema nei denti prima di arrivare alle orecchie. Il cerchio risponde: le
+> rune vicine alla porta si accendono di rosso, come braci sotto il mantice.*
+
+> **Read-aloud (Salvatore lead) — la parete sud, la voce di Tordek.** *Tordek
+> risponde un battito dopo, più alto, secco come il martello che cade sul
+> ferro. Le due voci si incastrano. Sul bordo del cerchio le rune si accendono
+> a coppie, d'oro, e l'aria davanti alla parete si fa calda come davanti a un
+> forno.*
+
+> **Read-aloud (Mercer lead) — la parete sud, la voce alta.** *La terza voce
+> sale sopra le altre due e chiama il dio per nome, chiara, senza la ruvidità
+> della pietra. Il cerchio esita, un momento soltanto. Poi in cima, in mezzo
+> all'oro, le rune si accendono d'argento, e la luce comincia a pulsare con il
+> ritmo del canto.*
+
+**Esito — riuscita (tutte e due).** Il cerchio si accende tutto: si passa al
+crescendo.
+
+**Esito — fallimento.** A metà strofa le rune sputano scintille: **2d6** di
+fuoco a chi canta, **Riflessi CD 16** dimezza. La pietra torna fredda, e dopo
+un minuto si ricomincia. `[INFERRED — il costo viene dalla fonte dell'ARC-06,
+che per il fallimento del rituale dà «2d6 fuoco, Riflessi CD 16 dimezza»;
+tenerlo, o il fallimento resta senza costo come nella bozza di prima?]`
+
+> **Read-aloud (LotR lead, Mercer support) — la parete sud, il crescendo.** *Gli
+> ultimi due versi li cantate insieme, sempre più forte, e la stanza vi rimanda
+> il canto. A ogni battito il cerchio pulsa, rosso, oro, rosso. Dentro, la
+> pietra diventa bianca come ferro pronto per il colpo. Sull'ultima parola
+> dalla parete esce un ruggito di forgia, lungo, che vi spinge indietro di mezzo
+> passo. Quando tace, la pietra non c'è più: al suo posto sta in piedi una luce
+> dorata, liquida, che ondeggia come acqua e non cade. Ne esce un caldo che non
+> brucia, e odore di ferro appena battuto. Che fate?*
 
 **La decisione prima di attraversare.** Il portale resta aperto: non c'è
 fretta dichiarata. I PG scelgono:
@@ -411,8 +465,7 @@ nani; base: P1<!-- apparato --> r.879<!-- /apparato --> «almeno 2 voci naniche�
 
 ### SCENA 2 — L'attraversamento
 
-**In scena** — Dove: il portale, poi la Sala della Forgia Eterna — Chi: la
-Sala · Aegis Fang
+**In scena** — Dove: il portale · la Sala della Forgia Eterna — Chi: la Sala · Aegis Fang
 
 **Comparse**
 
@@ -421,11 +474,17 @@ Sala · Aegis Fang
 | Aegis Fang | l'ascia, che canta da quando hanno passato la luce. **Want**, che non riguarda i PG: il sangue del drago che le sfuggì mille anni fa | due parole, con voce di campana: «Casa. Siamo casa.» |
 | La Sala | un ottagono di basalto e oro, con un battito al centro. **Want**: ricordare tutto ciò che accade dentro di lei | non parla: registra, e lo mostra sulle pareti |
 
-> **Read-aloud (Mercer lead, LotR support) — il portale, il passaggio.** *Il
-> portale vi prende uno alla volta. Per un battito non avete corpo: siete luce,
-> e lontano battono martelli, e qualcuno canta in una lingua più vecchia del
-> nanico. Poi il peso torna, i piedi trovano un pavimento liscio come uno
-> specchio, tiepido sotto le suole. Siete arrivati.*
+> **Read-aloud (Mercer lead, LotR support) — il portale, il passaggio.** *La
+> luce dorata vi prende uno alla volta. Per un battito il corpo sparisce:
+> c'è solo luce, calda, e molto in basso un martello che batte piano.
+> Poi il peso torna tutto insieme. I piedi trovano un pavimento liscio e
+> tiepido, e l'aria sa di ferro caldo. Siete arrivati.*
+
+**La Cintura, al passaggio.** Durante la traversata non passa niente. Il
+passaggio dei poteri dei Bracciali della Devastazione alla Cintura si compie
+all'Altare (Scena 3), quando Tordek avvicina le mani alla Forgia di Moradin come
+gli altri tre. Da quel momento i poteri stanno sulla Cintura e i polsi restano
+liberi per i Bracieri `[CANONE GIOCATO, DM 2026-12-03; D17]`.
 
 **Restare padroni di sé.** Chi arriva tira **Volontà CD 15**: chi fallisce
 resta *affascinato* 1 round, fermo a guardare. Nella Sala non c'è niente che
@@ -433,7 +492,7 @@ lo minacci, e il primo rumore lo libera. `[INFERRED — homebrew di P2 PARTE1<!-
 r.63-97<!-- /apparato -->; tenerlo o toglierlo? base: è un effetto senza conseguenze, serve solo
 a far guardare]`
 
-> **Read-aloud (LotR lead, Salvatore support) — la Sala, il primo sguardo.** *Una sala a otto lati, così grande che la voce non arriva alla parete di
+> **Read-aloud (LotR lead, Salvatore support) — la Sala della Forgia Eterna, il primo sguardo.** *Una sala a otto lati, così grande che la voce non arriva alla parete di
 > fronte. Basalto nero, venato d'oro che pulsa piano, ogni tre respiri. Sulla
 > volta, alta come una torre, brillano costellazioni che nessun cielo di
 > Faerûn conosce: un martello, un'incudine, una corona, un focolare. Al
@@ -476,7 +535,7 @@ P2 PARTE1<!-- apparato --> r.182-225<!-- /apparato -->, DEF-2<!-- apparato --> r
 | **comando** | nessuno: Moradin parla dalla Corona e dall'Altare, ma non dà ordini |
 | **culto** | l'Altare del Cuore di Moradin: la preghiera dà le Benedizioni (§7) |
 | **rimedi** | le Benedizioni e il Vigore della Forgia (§7); le cure di Aegis Fang |
-| **bottega** | nessuna: niente da comprare né da vendere. La Forgia arde solo per i riti `[CANONE — DM 2026-10-18, G2-17]` |
+| **bottega** | nessuno: niente da comprare né da vendere. La Forgia arde solo per i riti `[CANONE — DM 2026-10-18, G2-17]` |
 | **messaggi** | nessuno: A7 mostra Hammerfist, ma nessuno porta una voce fin là |
 | **guardia** | nessuna: la Sala è sicura |
 
@@ -486,8 +545,7 @@ P2 PARTE1<!-- apparato --> r.182-225<!-- /apparato -->, DEF-2<!-- apparato --> r
 
 ### SCENA 3 — L'Altare del Cuore di Moradin
 
-**In scena** — Dove: l'Altare — Chi: Moradin attraverso la Forgia · il corpo
-di Hella
+**In scena** — Dove: l'Altare — Chi: Moradin · il corpo di Hella
 
 **Comparse**
 
@@ -502,8 +560,9 @@ di Hella
 > mangia niente e non fa fumo. Sui fianchi corrono rune naniche, fitte,
 > incise così a fondo che ci entra un dito.*
 
-**Leggere le rune.** **Decifrare Scritture CD 15**; chi legge il nanico le
-legge da sé.
+**Leggere le rune.** Come quelle del portale (Scena 1): Thorik le legge da
+sé; gli altri tirano **Decifrare Scritture CD 25**, con **+2** se Thorik legge
+con loro `[CANONE — DM 2026-12-03; la CD è INFERRED, vedi Scena 1]`.
 
 ✉ **Si consegna qui: HP3**, le rune dell'Altare.
 
@@ -529,12 +588,11 @@ DEF-3<!-- apparato --> r.268-271<!-- /apparato -->]`. La terza prova resta senza
 
 > **Read-aloud (Casa di Davide lead) — l'Altare, la mano di Thorik.** *La
 > corona batte sulla fronte così forte che il colpo arriva ai denti, e l'ascia
-> manda una nota sola, lunga, da campana. Nel fuoco non c'è dolore: c'è il
-> caldo di quando eri piccolo e tuo padre ti teneva vicino alla forgia. Per due
-> battiti tre gemme cadono nell'altare, oro, verde e rosso, e si fondono in
-> una cosa sola. Il cuore di cristallo batte nel palmo, caldo. Sul petto di
-> Hella c'è un posto vuoto che aspetta. Lei respira. Poi nel fuoco d'oro resta
-> solo una mano, intera, la tua.*
+> manda una nota sola, lunga, da campana. Nel fuoco non c'è dolore. C'è il
+> caldo di quando eri piccolo e tuo padre ti teneva vicino alla forgia, con la
+> mano sulla tua spalla. Sotto il palmo, giù in fondo al metallo, qualcosa
+> batte: lento, pesante, a lunghi intervalli, come un cuore che dorme. Togli la
+> mano dal fuoco, ed è intera.*
 
 > **Read-aloud (Salvatore lead) — l'Altare, la mano di Tordek.** *La Cintura
 > alla tua vita si scalda fino al rosso per tre respiri, come ferro che
@@ -548,7 +606,9 @@ uno strumento della forgia. Usala con saggezza.»*
 Devastazione** qui `[CANONE GIOCATO, LOG R1<!-- apparato --> r.60<!-- /apparato -->]`: **4 cariche al giorno**,
 **+2d6** al colpo, **azione gratuita**, ricarica all'alba `[CANONE — state.md<!-- apparato -->
 r.409<!-- /apparato -->]`. Le fonti aggiungevano una carica gratuita sui critici e uno
-*spezzare* gratuito: sono esclusi.
+*spezzare* gratuito: sono esclusi. Il passaggio dei poteri dai Bracciali alla Cintura si
+compie qui, con le mani alla Forgia come per gli altri tre: è il passaggio
+annunciato nella Scena 2 `[CANONE GIOCATO, DM 2026-12-03]`.
 
 > **Read-aloud (Mercer lead) — l'Altare, la mano di Artemis.** *L'anello
 > pulsa quando la mano si avvicina, e la fiamma si piega verso di lui, curiosa,
@@ -574,7 +634,11 @@ guasta, finché il ciclo non è compiuto. Le fonti allungavano un «tempo di
 conservazione» da 10 a 15 giorni e facilitavano una comunicazione di Tordek
 con lo spirito: sono esclusi, perché nessun DEF ha quel conto e lo spirito di
 Hella è altrove (`DEF-3` §6). Il respiro è il primo segno della rete (§5-bis,
-nodo B).
+nodo B). Il corpo resta qui da solo: Therysol non c'è ancora, la liberano nel
+Piano del Fuoco e lo veglia da quando arriva nella Sala, dopo il Fuoco
+`[CANONE — DM 2026-12-03]`.<!-- apparato --> Il LOG R1 (Summary, r.50-55) dice
+invece che il corpo fu «affidato a Therysol» già al primo arrivo: contraddice
+il canone del 3 dicembre, e la domanda è aperta al DM.<!-- /apparato -->
 
 **Sviluppi.** Se il corpo resta nella Stanza della Corona, non respira e non si
 volge a sud: il nodo B passa da A8, che si scalda appena qualcuno ne parla
@@ -583,7 +647,7 @@ la Forgia aspetta il rito.
 
 ### SCENA 4 — Le quattro colonne
 
-**In scena** — Dove: le colonne intorno all'Altare — Chi: Moradin, voce
+**In scena** — Dove: le colonne intorno all'Altare — Chi: Moradin
 
 **Comparse**
 
@@ -599,7 +663,7 @@ ai quattro punti cardinali. LOG R1 dice che i PG hanno fatto «le prove delle
 colonne»: che cosa ne hanno ricevuto non è scritto. Per questo gli effetti
 qui sotto sono quelli delle fonti, tutti marcati, e **vanno al regolista
 prima del tavolo** `[INFERRED — quali colonne furono toccate al tavolo, e con
-che effetto? base: LOG R1<!-- apparato --> r.52<!-- /apparato -->, P2 PARTE1<!-- apparato --> r.567-729<!-- /apparato -->]`.
+che effetto? base: LOG R1<!-- apparato --> r.50-55<!-- /apparato -->, P2 PARTE1<!-- apparato --> r.567-729<!-- /apparato -->]`.
 
 **Dati per il DM (non da leggere).** Le colonne sono indistruttibili e
 reggono la Sala: senza, crollerebbe. Quando le tre gemme saranno accese,
@@ -618,10 +682,10 @@ Montagna» e «Pelle di Pietra»: sono i nomi di due Benedizioni dell'Altare
 (`DEF-2` §7), con effetti diversi. Qui si chiamano **Dono della colonna est** e
 **Dono della colonna ovest**, per non confonderli.
 
-> **Read-aloud (LotR lead) — le colonne, il primo tocco.** *Il metallo è caldo
-> come pelle. Sotto le dita le incisioni si muovono appena, come se chi le ha
-> scolpite avesse appena tolto lo scalpello. Una voce, dal fondo della
-> colonna:*
+> **Read-aloud (LotR lead) — le colonne intorno all'Altare, il primo tocco.** *Il metallo è caldo come pelle. Sotto le dita le incisioni si
+> muovono appena, come se chi le ha scolpite avesse appena tolto lo scalpello.
+> Poi, dal fondo della colonna, sale una voce profonda, e dice una frase
+> sola.*
 
 | Colonna | La voce di Moradin |
 |---|---|
@@ -794,9 +858,10 @@ Terra; P2 PARTE1<!-- apparato --> r.852-901<!-- /apparato --> la metteva qui]`
   che cosa contano, la Corona glielo dice: il tempo che resta prima che le
   mura cedano.
 - **Aegis Fang.** Davanti ad A7 l'ascia vibra così forte che Thorik deve
-  stringerla. Non parla, e non dà nessun dono `[INFERRED — il Bane contro
-  Fauci di Palude è del DEF-2<!-- apparato --> r.119 e r.672<!-- /apparato -->; base: in che sessione cadde la
-  sera del 25 settembre? domanda al DM]`.
+  stringerla. Non parla, e qui non dà nessun dono. Il Bane contro Fauci di
+  Palude arriva al ritorno dalla Terra (`DEF-2` §4, A7): +1d6 per un gruppo
+  nuovo `[D82]`; il gruppo di oggi ha avuto la versione forte, la sera del 25
+  settembre.
 - **Sviluppi.** L'affresco cambia quando cambiano le ore del mondo di sopra.
   **Mostralo ogni volta**: è l'unico posto in cui i PG vedono il prezzo delle
   loro scelte (§0-bis).
@@ -848,8 +913,7 @@ rune, «Quando tre Gemme brilleranno come una».
 
 ### SCENA 6 — La Corona e l'ascia parlano insieme
 
-**In scena** — Dove: davanti all'Altare — Chi: Moradin attraverso Corona e
-Aegis Fang
+**In scena** — Dove: davanti all'Altare — Chi: Moradin · Aegis Fang
 
 **Comparse**
 
@@ -858,13 +922,14 @@ Aegis Fang
 | Moradin | due voci che sono una: profonda nella Corona, metallica nell'ascia. **Want**: che la Forgia batta di nuovo, e che i suoi figli non smettano di provarci | parla a tutti, guarda Thorik. Non dà date, non dà prezzi |
 
 **Quando.** Dopo che i PG hanno girato la Sala per una decina di minuti, o
-quando tornano all'Altare. Moradin non rivela il Cuore nell'Altare: lo
-**nomina** soltanto. Il reliquiario si apre per la prima volta nel `DEF-3`
-Scena 2 `[INFERRED — LOG R1<!-- apparato --> r.55<!-- /apparato --> dice che Moradin «rivela il Cuore
-nell'Altare-reliquiario»; il DEF-3<!-- apparato --> r.478-491<!-- /apparato --> lo apre per la prima volta;
-domanda al DM]`.
+quando tornano all'Altare. Moradin **rivela il Cuore** nell'Altare
+`[CANONE GIOCATO, LOG R1<!-- apparato --> r.55<!-- /apparato -->]`: il fuoco si apre e lo
+mostra, un bagliore che batte in fondo al metallo. Il reliquiario resta chiuso:
+si apre al rito, nel `DEF-3` §3, Scena 2.<!-- apparato --> Il DEF-3 descrive
+l'apertura come una prima vista («Dentro, da millenni, riposa il Cuore»):
+domanda al DM se quella frase va ritoccata.<!-- /apparato -->
 
-> **Read-aloud (LotR lead, Casa di Davide support) — l'Altare, la voce.** *La corona si scalda sulla fronte di Thorik e l'ascia vibra nella sua
+> **Read-aloud (LotR lead, Casa di Davide support) — davanti all'Altare, la voce.** *La corona si scalda sulla fronte di Thorik e l'ascia vibra nella sua
 > mano. Poi parlano tutte e due, una voce di pietra e una di campana, così
 > intrecciate che non si capisce dove finisce l'una. Arrivano a tutti, nel
 > petto più che nelle orecchie.*
@@ -877,6 +942,15 @@ Avete perso molto.»*
 
 **Moradin (più piano):** *«La figlia della pietra e della foglia è oltre la
 soglia. Non è perduta. La via esiste, ed è difficile.»*
+
+> **Read-aloud (LotR lead) — davanti all'Altare, il bagliore.** *Mentre le
+> voci parlano, il fuoco d'oro si abbassa e si apre in due, come una tenda
+> scostata. Sotto, in fondo al metallo, c'è una luce rossa che batte, lenta.
+> Ogni colpo sale dal pavimento e trema nei piedi. Poi il fuoco si
+> richiude, e il battito resta.*
+
+**Moradin (piano, verso il fuoco):** *«Questo è il mio Cuore. Dorme da prima
+che i nani avessero un nome.»*
 
 **Moradin (le tre prove):** *«Tre gemme, tre prove. Il Fuoco metterà alla
 prova la memoria. La Terra metterà alla prova la volontà. La terza la vedrete
@@ -918,7 +992,7 @@ volta che Thorik passa davanti ad A1.
 
 ### SCENA 7 — Prima del Fuoco
 
-**In scena** — Dove: l'Altare, poi A4 — Chi: Moradin, voce · Aegis Fang
+**In scena** — Dove: l'Altare — Chi: Moradin · Aegis Fang
 
 **Comparse**
 
@@ -979,8 +1053,9 @@ domanda:
 - *«Velocità prima della forza.»*
 
 **Il corpo di Hella.** Resta accanto all'Altare. Nel Piano del Fuoco non si
-porta: là brucerebbe. Il gruppo di oggi lo lascia solo, in stasi
-`[CANONE GIOCATO; Therysol lo veglia solo dopo il Fuoco, DM 2026-12-03]`. Chi
+porta: là brucerebbe. Il gruppo di oggi lo lascia solo, in stasi: Therysol
+non c'è ancora, la liberano nel Fuoco, e lo veglia da quando arriva nella Sala
+`[CANONE — DM 2026-12-03]`. Chi
 lo copre, chi gli lascia qualcosa in mano: è un gesto, e la Sala lo registra
 (`DEF-2` §8, «Inventano un gesto per la Cronaca»).
 
@@ -1021,9 +1096,9 @@ cieco: il portale del Fuoco è aperto e si vede da ogni punto della Sala.
 
 | Evento (qui) | Eco | Quando riemerge | Dove si gestisce |
 |---|---|---|---|
-| **Il Canto** | il canto torna, cantato da altri, nel rito della resurrezione: la preghiera usa le stesse parole naniche | `DEF-3` Step 1 | `DEF-3` §7 |
+| **Il Motivetto di Moradin** | il canto torna, cantato da altri, nel rito della resurrezione; la preghiera del rito ha un testo suo | `DEF-3` Step 1 | `DEF-3` §7 |
 | **Il respiro di Hella** | il primo segno che lo spirito è trattenuto, non perso; il corpo si volge a sud | `DEF-2` §4-bis N1 | `DEF-2` |
-| **La visione di Thorik all'Altare** | la promessa delle tre gemme e del Cuore sul petto di lei | `DEF-3` | `DEF-3` |
+| **Il battito sotto la mano di Thorik** | il Cuore che dorme nell'Altare: Moradin lo rivela nella Scena 6, il reliquiario si apre al rito | `DEF-3` §3 | `DEF-3` |
 | **La Cintura attivata** | 4 cariche al giorno per tutto l'arco | 0B, `DEF-1`, `DEF-4` | scheda di Tordek |
 | **Il gesto sul corpo** (un mantello, un oggetto in mano) | la Sala lo incide; chi lo ha fatto se lo ritrova davanti al rito | `DEF-2` §3, `DEF-3` | `DEF-2` |
 | **I numeri di A7** | il tavolo impara che il tempo costa | ogni sonno, fino all'ARC-08 | `DEF-2` §0-bis |
@@ -1038,15 +1113,16 @@ cieco: il portale del Fuoco è aperto e si vede da ogni punto della Sala.
 
 | Scena | Tipo | PX/PG |
 |---|---|---|
-| Il Canto e l'apertura del portale | storia | 300 |
-| L'Altare e il corpo posato | roleplay | 200 |
-| Le colonne e gli affreschi al primo sguardo | storia | 150 |
-| La voce di Moradin e le domande | roleplay | 150 |
-| **TOTALE beat** | | **~800/PG** |
+| La Sala della Forgia e le Benedizioni | storia | 200 |
+| Bonus del DM | interpretazione | 200 |
+| **TOTALE beat** | | **400/PG** |
 
-`[INFERRED — totale delle fonti, P2 PARTE2; la ripartizione per scena è
-nuova, sul modello del DEF-2 §10. Da verificare con verifica_px e col DM: i PX
-del LOG R1 non sono registrati]`
+I PX sono quelli del registro del gruppo: **400 a testa** a Thorik, Tordek e
+Artemis, 200 più 200 di bonus `[CANONE — DM 2026-11-05]`.<!-- apparato -->
+Fonte: `REGISTRO-PX.md` del ramo di gruppo, riga 100, «ARC-07 P1-P2 · La Sala
+della Forgia e le Benedizioni (200 + 200 di bonus a testa; Hella morta)». Le
+fonti davano ~800; il registro vince.<!-- /apparato --> Un gruppo nuovo riceve
+lo stesso.
 
 ### B. Tesoro pregenerato & benedizioni
 
@@ -1075,7 +1151,7 @@ questo master: nessun DEF li ha confermati.
 |---|---|---|
 | Aegis Fang | l'ascia, la lama puntata verso il cerchio. **Want**: il drago; ma oltre il vetro sente il Topazio | un ronzio basso, che sale verso il fondo |
 
-> **Read-aloud (Mercer lead, Andor support) — A4, il passaggio.** *Da vicino
+> **Read-aloud (Mercer lead, Andor support) — davanti ad A4, il passaggio.** *Da vicino
 > il caldo vi asciuga gli occhi. Il cerchio al centro dell'affresco ondeggia,
 > rosso e arancio. Chi lo tocca sente il vetro cedere sotto la mano come
 > gelatina calda, e dall'altra parte arriva un vento che sa di zolfo e di
@@ -1088,8 +1164,8 @@ pattuglia, il Ponte di Lava, la Salamandra Nobile e i suoi schiavi, fra cui
 
 ### Handout giocatore
 
-1. **HP1 · Il Canto della Pietra e del Fuoco**: le quattro righe in nanico
-   della campagna, con la traduzione e la pronuncia (§2).
+1. **HP1 · Il Motivetto di Moradin**: i quattro versi in nanico antico, la
+   traduzione e chi canta che cosa `[CANONE — DM 2026-12-03]` (§2).
 2. **HP2 · Le rune del portale**: le sei righe del cerchio (§2).
 3. **HP3 · Le rune dell'Altare**: le undici righe della Scena 3, senza
    prezzo e senza data.
@@ -1111,8 +1187,9 @@ pattuglia, il Ponte di Lava, la Salamandra Nobile e i suoi schiavi, fra cui
 
 ### Musica
 
-- **`Musica/LaCanzoneDellePietre.mp3`**: sotto il Canto, piano, e di nuovo
-  quando il corpo respira.
+- **`Musica/LaCanzoneDellePietre.mp3`** (43 secondi): parte al crescendo del
+  Canto e copre l'apertura del portale (Scena 1); di nuovo, piano, quando il
+  corpo respira (Scena 3).
 
 ---
 
@@ -1126,7 +1203,7 @@ Benedizioni, Moradin) · `PortaleForgia-P2-REVISED-Corretta-PARTE2.md` §10 e
 §12 (la preparazione, il passaggio in A4). Restano fuori, e non tornano: le
 visioni e le voci di Lathander e Mask, i sogni di P1 §8, Hella che parla nel
 sonno di Tordek, il prezzo della resurrezione, gli oggetti e i cambi di talento
-di P2 PARTE2 §11, gli extra della Cintura, le date assolute, il «Khazâd», i pf
+di P2 PARTE2 §11, gli extra della Cintura, le date assolute, i pf
 numerici di P1 r.981-983.
 <!-- /apparato -->
 

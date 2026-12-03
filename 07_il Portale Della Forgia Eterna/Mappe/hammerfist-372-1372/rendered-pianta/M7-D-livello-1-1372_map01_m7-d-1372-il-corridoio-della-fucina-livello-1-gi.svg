@@ -384,7 +384,7 @@
 <text x="406" y="989" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Giaciglio</text>
 <use href="#pr_barrel" x="716" y="860" width="20" height="20"/>
 <text x="742" y="875" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Barile</text>
-<rect x="718" y="883" width="16" height="13" fill="#8a7a62" stroke="#2e2316" stroke-width="0.8"/>
+<rect x="718" y="883" width="16" height="13" fill="#c3c9cf" stroke="#2e2316" stroke-width="0.8"/>
 <text x="742" y="894" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pilastro / mithral</text>
 <use href="#pr_lowwall" x="716" y="898" width="20" height="20"/>
 <text x="742" y="913" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Muretto / copertura bassa (+4 CA)</text>

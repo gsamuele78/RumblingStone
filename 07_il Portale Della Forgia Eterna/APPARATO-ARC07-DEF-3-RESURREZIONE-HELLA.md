@@ -8,7 +8,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Chi | Dove si incontra | Vuole | Come parla |
 |---|---|---|---|
-| **Therysol** | SCENA 1 | non vegliare un altro corpo. Ha perso il fratello nel Piano del Fuoco e ne porta il secondo respiro nel petto: sei giorni accanto a Hella le hanno riaperto quella notte | frasi corte e complete. Non chiede mai niente. Quando parla di Hella usa il presente |
+| **Therysol** | SCENA 1 | non vegliare un altro corpo. Ha perso il fratello nel Piano del Fuoco e ne porta il secondo respiro nel petto: una notte e un giorno accanto a Hella le hanno riaperto quella notte | frasi corte e complete. Non chiede mai niente. Quando parla di Hella usa il presente |
 | **Moradin** | SCENA 2 | che il focolare regga. Hella gli serve viva per la guerra che viene, e lo dice senza vergogna | tramite la Corona e l'ascia, sempre. Parla **una sola volta** con voce fisica, allo Step 6, e fa tremare la Sala. Non spiega, non consola, non ripete |
 | **La Custode delle Radici** | SCENA 5 | che il vuoto lasciato dalla radice strappata si colmi. Non odia nessuno e non ha fretta | come una faglia che si assesta: lenta, bassa, **senza pronomi di cortesia**. Il DM la gioca come un funzionario, cortese e inflessibile. Non guarda mai chi parla, guarda Hella |
 | **Durik** | SCENA 6 | stare fra Hella e il pericolo. Ha orbitato il corpo da quando è nato dalla polvere di Terros | **non parla, non abbaia.** Suoni di pietra: un click, uno strofinio, il rumore lontano di una faglia |

@@ -3174,3 +3174,16 @@ repo scritto con altre parole.
 - **Cosa cambia:** scheda «stato attuale» della Corona, matrice versioni e alcune pagine HTML. Corretti il dono a Hella (+3 base, +2 col dono), il futuro della Senzienza e l'Intuito di Moradin duplicato. Decisioni di Jfs del 3/12: la Corona non si toglie mai, nemmeno a tre gemme (la scena del Dono a Hella resta com'è, è passata); Aegis stadio 1 vale dal Rituale 4, già oggi. «Deviazione» uniforme nella serie Corona (traduzione 3.5 di deflection). Valore Aegis stadio 1: 128.330 mo (equivalente +8 con Dragondoom, base 330 compresa), 98.330 al conto completo a +7; Dragondoom (MIC p. 33) non verificato, prezzo di Condotto e Senzienza INFERRED.
 - **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_pg.py` 4 schede coerenti. Il contenuto delle pagine HTML non è stato riletto riga per riga.
 - **Questioni aperte (card a Jfs):** quando arriva il +4 CAR di Thorik (`campaign/state.md` r.93 dice al rito dello Smeraldo, le pagine «Quando l'hai indossata»); se la Corona si toglie a tre gemme; correzione di `state.yaml` sul ramo di gruppo con quattro domande INFERRED; conflitto di `campaign/REGISTRO-PX.md` nel merge di main sul ramo di gruppo. La matrice §2 di Aegis ha ancora righe stantie (lotto T10-e, «pre-risveglio pieno») e la nota T4-a.
+
+### MS-0279 · 2026-12-03 · R-147: bozze alfa di Portale e Sala e del Piano del Fuoco
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0070
+- **Nodo:** R-147
+- **Temi:** arco-07 portale-forgia-eterna piano-fuoco therysol pilastri altare
+- **Origine:** Jfs, 3/12 (messaggi relayati dal coordinatore)
+- **Testo:** il canto del portale è il «Motivetto di Moradin»; il passaggio dei poteri dei Bracciali sulla Cintura fu fatto quando Tordek e gli altri misero le mani sulla Forgia di Moradin (nel master: all'Altare, non nella traversata); la veglia di Therysol accanto al corpo di Hella vale solo per il Piano della Terra e dura circa un giorno (DEF-2 §0-bis e r.337); il «sei giorni» di DEF-3 non aveva fonte ed è stato corretto in DEF-1 e DEF-3.
+- **Cosa cambia:** bozze alfa di DEF-0A e DEF-0B (non DEF), colore dei pilastri nel tema pianta (#c3c9cf, prima uguale ai muri), due creature di 0B in blocco statblocco, attacchi del cancello dei numeri (pattuglia +4, Elementale Grande +7, Salamandra Nobile +17/+12).
+- **Verifica:** pianta S-1 e giocato hanno 8 pilastri, il testo di DEF-0A ne diceva 4 e un Altare 2×2 m (S-1: 3×3 quadretti). Le immagini del giocato non sono state riviste a occhio dopo il render.
+- **Questioni aperte (card a Jfs):** dimensione dell'Altare (2 m o 4,5 m) e materiale di ogni pilastro prima di toccare DEF-0A e prima di un simbolo per l'adamantio; differenze fra DEF-0A e DEF-2 su A2, pavimento e A1; rigenerazione in lava, RD, Vortice, Theron, anello di Kazimir, cisterna, Topazio; lettore e playtester a freddo ancora da fare.

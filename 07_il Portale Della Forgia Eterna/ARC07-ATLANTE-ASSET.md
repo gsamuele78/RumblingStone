@@ -12,7 +12,7 @@
 
 | File | Quando suonarla |
 |---|---|
-| `Musica/LaCanzoneDellePietre.mp3` | **Alla resurrezione di Hella** (P3B, momento del risveglio) e/o durante la **cantillazione** nanica nella Sala della Forgia. È il tema "pietra/forgia" dell'arco: usarla nei momenti sacri (Cuore di Moradin, radicamento di Hella). |
+| `Musica/LaCanzoneDellePietre.mp3` | **All'apertura del portale** (DEF-0A §Scena 1: parte al crescendo del Canto delle tre voci, 43 s, e copre l'apertura), **alla resurrezione di Hella** (P3B, momento del risveglio) e/o durante la **cantillazione** nanica nella Sala della Forgia. È il tema "pietra/forgia" dell'arco: usarla nei momenti sacri (Cuore di Moradin, radicamento di Hella). |
 
 ## 🖼️ IMMAGINI (`Immagini/`)
 
