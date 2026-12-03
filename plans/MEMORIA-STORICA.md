@@ -3439,7 +3439,7 @@ repo scritto con altre parole.
 ### MS-0301 · 2026-12-03 · R-117, secondo lotto: la classifica delle uscite e due tetti in più
 
 - **Data:** 2026-12-03
-- **PR:** —
+- **PR:** #625
 - **ADR:** ADR-0127
 - **Nodo:** R-117
 - **Temi:** uscita tetto limite token contesto thread misura_contesto memoria_custode coerenza_campagna trascrizioni
