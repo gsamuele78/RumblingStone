@@ -3280,7 +3280,30 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest scripts/tests/test_contatore_token.py -q`: 32 passati.
 - **Questioni aperte:** il budget da 300 $ resta INFERRED finché `calibra` non vede un limite o R-152 non porta l'utilizzo misurato. La soglia limita gli avvii, non i thread già partiti: un thread avviato sotto soglia può sforare, e R-152 valuta la pausa del lavoro non urgente. ADR-0163 resta proposta.
 
-### MS-0288 · 2026-12-03 · R-152: le finestre dell'abbonamento si leggono misurate e la sveglia propone senza eseguire
+### MS-0288 · 2026-12-03 · shapely sale a stable dopo 263 run su main senza un rosso del passo
+
+- **Data:** 2026-12-03
+- **PR:** #550
+- **ADR:** ADR-0099 ADR-0102
+- **Temi:** piattaforma canali testing stable promozione shapely piante citta ci geos decisione-dm misura converters
+- **Origine:** riga del 2026-12-03 «shapely sale da testing a stable» in `plans/CHANGELOG.md`
+- **Testo:** Jfs ha scelto il 27/11, su card, di promuovere shapely e correggere la riga di `converters/`. La misura è del 29/11 (`main` a 0ea6f358, run fino a bd353021 delle 08:26); la prova in locale è del 3/12. Letti i log del passo «Piante delle città allineate ai programmi» in 263 run di CI su `main` dal 23/10 al 29/11 (il passo non è mai stato rosso: il `continue-on-error` fa risultare `success` anche un passo fallito nell'API, quindi la misura è sulle righe `##[error]` e sulla riga «3 piante allineate»). Tre run di `main` rossi, tutti l'8/11 mattina, per l'installazione di typst e di mise, non per le piante. Togliere `continue-on-error` non cambia i tempi: mediana 11 s del passo, 751 s del job. Dal 29/11 al 3/12 i run non sono stati riletti. `converters/` nel §2 diceva ancora testing dal 23/10 mentre ADR-0099 e P9 dicono stable dall'8/11: corretto.
+- **Trovato nel repo:** `plans/esperimenti/promozioni-2026-11-27/MISURE.md` · `plans/esperimenti/promozioni-2026-11-27/passi-main.tsv` · `.github/workflows/ci.yml` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
+- **Solo qui:** i log di CI scaricati con `gh api` non stampano la versione di GEOS (il wheel 2.2.0 ne porta una sua; in locale 3.14.1), quindi «versioni di GEOS viste» non ha un numero di CI. Il merge e l'ok del DM sulla PR sono del coordinatore. Si torna indietro con un revert (ADR-0099 punto 4).
+
+### MS-0289 · 2026-12-03 · R-020: l'effort si fissa nel frontmatter solo dove il banco lo ha misurato
+
+- **Data:** 2026-12-03
+- **PR:** #604
+- **ADR:** ADR-0165, ADR-0158
+- **Nodo:** R-020
+- **Temi:** effort agenti banco haiku costo scala-modelli
+- **Origine:** lotto 3 del thread «Ridurre il consumo di contesto nei thread».
+- **Testo:** `effort: low` su `art-director`, `cartografo`, `impaginatore`, `piattaforma` e `regolista`. `max` è vietato dal test (valori ammessi: low, medium, high, xhigh), e frontmatter e `plans/contesto/effort.json` devono coincidere. Gli agenti sonnet e opus non cambiano: non sono stati misurati sul proprio modello a effort diversi. `lettore-a-freddo` resta senza effort.
+- **Verifica:** banco 2026-11-29 con `prove_skill.py esegui --effort`, 3 casi per cella (5 per `sincronizzatore-giocato`). I cinque agenti a low: 1,00 come la baseline, 0,021-0,029 $ per 3 casi contro 0,031-0,112 $. `lettore-a-freddo` a low da 1,00 a 0,83. `max` su haiku: `autore-documenti` 0,63 per 0,76 $, `custode-canone` 0,00, `sviluppatore` 0,50, `autore-master` 0,67, da 10 a 20 volte il costo di medium. Pytest `test_agenti`, `test_agents_conf`, `test_scala_modelli` 23 passati; `gate_locale --pre-push` 57 passi, 0 rossi. Limite: n=3, rumore alto.
+- **Questioni aperte:** haiku a medium ha dato 1,00 su `autore-prosa-gioco` e 0,92 su `autore-master`, sotto il loro modello attuale. Serve un banco più grande prima di toccare i modelli (R-021 o un nodo successivo). Il nodo non è [x] finché manca il Visto della PR.
+
+### MS-0290 · 2026-12-03 · R-152: le finestre dell'abbonamento si leggono misurate e la sveglia propone senza eseguire
 
 - **Data:** 2026-12-03
 - **PR:** —
@@ -3292,4 +3315,4 @@ repo scritto con altre parole.
 - **Verifica:** 118 test passati (contatore e sveglia), gate pre-push verde. `verdetto 4` sul registro reale: ATTENDI prima e dopo, perché l'istantanea è di 502 minuti; il dopo dichiara il ramo euristica. Sulla fixture il ramo finestre (settimana 0,11, 5 ore 0,31) dà AVVIA. Una lettura a freddo ha trovato 6 bloccanti e 13 problemi maggiori, corretti con un test ciascuno.
 - **Valori INFERRED:** costo per thread 0,03 della settimana e 0,20 delle 5 ore, da un banco a 4 corsie che ha preso 0,09 e 0,81 (il brief diceva 0,15 per le 5 ore, sotto la misura); margine del gradino b (0,05) e soglia del gradino c (0,90) da confermare con Jfs; comando e timeout della sonda.
 - **Decisioni:** la soglia si legge dalla finestra misurata e non dal budget stimato; la pausa è a gradini e solo il gradino c interrompe; la sveglia propone, il coordinatore esegue; il campo `avvio` fallisce chiuso. Il nodo resta `[ ]` e non `[~]` nel piano: R-144 è l'unico `[~]` ammesso (WIP 1) e R-152 ne dipende.
-- **Questioni aperte:** ricalibrare i costi per thread con letture vere (oggi un solo banco); verificare se lo stato `allowed_warning` esiste (il codice tratta come non permesso ogni stato diverso da `allowed`); decidere se la sveglia va lanciata a ogni sveglia oraria del coordinatore; la sonda non è stata provata con un vero `claude -p` e il registro reale non ha ancora righe `finestre`; le copie di `contatore_token.py` e `sveglia_coordinatore.py` in `/mnt/project-files/consumi/` si installano dopo il merge (oggi la copia del contatore è vecchia). I numeri ADR-0166 e MS-0288 possono collidere con altri rami (ADR-0165 e MS-0288 sono usati su `r020-effort`): chi unisce per secondo rinumera.
+- **Questioni aperte:** ricalibrare i costi per thread con letture vere (oggi un solo banco); verificare se lo stato `allowed_warning` esiste (il codice tratta come non permesso ogni stato diverso da `allowed`); decidere se la sveglia va lanciata a ogni sveglia oraria del coordinatore; la sonda non è stata provata con un vero `claude -p` e il registro reale non ha ancora righe `finestre`; le copie di `contatore_token.py` e `sveglia_coordinatore.py` in `/mnt/project-files/consumi/` si installano dopo il merge (oggi la copia del contatore è vecchia). I numeri ADR-0166 e MS-0290 possono collidere con altri rami (ADR-0165 e MS-0290 sono usati su `r020-effort`): chi unisce per secondo rinumera.
