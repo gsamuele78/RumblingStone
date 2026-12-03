@@ -213,7 +213,7 @@ class TestAttribuzione(unittest.TestCase):
                   "bash scripts/y.py", "cd /r && python3 scripts/y.py", "FOO=1 python3 scripts/y.py",
                   "cd /r && FOO=1 timeout 60 python3 scripts/y.py", "python3 scripts/y.py | head -50",
                   "python3 scripts/y.py 2>&1 | tail", "cat f | python3 scripts/y.py",
-                  "python3 /home/u/RumblingStone/scripts/y.py", "(cd r && python3 scripts/y.py)",
+                  "python3 /home/u/RumblingStone/scripts/y.py", "(cd r && python3 scripts/y.py)",  # <!-- validate-docs: ignore -->
                   "scripts/y.py --x", "./scripts/y.py"):
             self.assertEqual(self.attr(c), ("y", False), c)
 
