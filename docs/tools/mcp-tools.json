@@ -3695,6 +3695,91 @@
       "deterministic": true
     },
     {
+      "name": "contatore_token",
+      "description": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»\n\nTiene un registro delle istantanee di get_session e delle finestre d'uso misurate (rate_limit_event di claude -p), e dice al coordinatore quanti thread avviare (settimana < 0,70, cinque ore < 0,75) e a che gradino di pausa si è.",
+      "use_case": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»",
+      "invocation": "python3 scripts/contatore_token.py (registra FILE... | finestre FILE... | sonda [--comando CMD] | stato | verdetto N | gradino | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registra": {
+            "type": "string",
+            "description": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
+          },
+          "stato": {
+            "type": "string",
+            "description": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
+          },
+          "verdetto": {
+            "type": "string",
+            "description": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
+          },
+          "calibra": {
+            "type": "string",
+            "description": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
+          },
+          "finestre": {
+            "type": "string",
+            "description": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
+          },
+          "sonda": {
+            "type": "string",
+            "description": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
+          },
+          "gradino": {
+            "type": "string",
+            "description": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
+          },
+          "comando": {
+            "type": "string",
+            "description": "Con sonda, il comando al posto di quello in configurazione."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Registro JSONL."
+          },
+          "ora": {
+            "type": "string",
+            "description": "Istante ISO invece di adesso (test)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configurazione; default plans/contesto/consumi.json."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Con calibra, scrive il budget nella configurazione."
+          },
+          "installa": {
+            "type": "string",
+            "description": "Copia lo script in DIR con sha256 in testa (per il coordinatore, senza repo)."
+          },
+          "check-copia": {
+            "type": "string",
+            "description": "Esce 1 se la copia non corrisponde al sorgente."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "/mnt/project-files/consumi/registro.jsonl"
+      ],
+      "exit_codes": {
+        "0": "ok, verdetto AVVIA, gradino 0",
+        "1": "copia non corrispondente (--check-copia)",
+        "2": "input illeggibile, sonda fallita, gradino non valutabile",
+        "3": "verdetto ATTENDI, calibra senza segnali di limite, o gradino a",
+        "4": "gradino b",
+        "5": "gradino c"
+      },
+      "deterministic": true
+    },
+    {
       "name": "contenuti_nei_rami",
       "description": "«Si e' perso qualcosa nelle PR chiuse o nei commit spinti dopo un merge, che su main non e' mai arrivato?»\n\nI file che esistono in un ramo o in una PR, chiuse comprese, e mai su main ne' per nome ne' per contenuto. Ogni riga deve avere un posto nel registro plans/contenuti-nei-rami.json; quelle senza posto sono il lavoro perso che si cerca (lotto 4i-2). Con --righe confronta riga per riga i rami nominati: vede le correzioni a file che main ha gia', che il controllo sui file non vede (lotto 4j-5).",
       "use_case": "«Si e' perso qualcosa nelle PR chiuse o nei commit spinti dopo un merge, che su main non e' mai arrivato?»",
@@ -5079,7 +5164,7 @@
     },
     {
       "name": "piano_ripresa",
-      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "invocation": "python3 scripts/piano_ripresa.py --json",
       "inputSchema": {
@@ -5633,6 +5718,80 @@
         "0": "ok",
         "1": "--check: problemi nella configurazione, nei plugin o nel manifest",
         "2": "configurazione illeggibile"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "sveglia_coordinatore",
+      "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti) e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "threads": {
+            "type": "string",
+            "description": "Elenco dei thread (JSON: id, title, state, ultima attività)."
+          },
+          "sessioni": {
+            "type": "string",
+            "description": "Istantanee get_session per il limite d'uso."
+          },
+          "piano": {
+            "type": "string",
+            "description": "Registro a caselle con Thread e Visto per nodo."
+          },
+          "memoria-storica": {
+            "type": "string",
+            "description": "File con le voci MS (PR e Nodo)."
+          },
+          "coda": {
+            "type": "string",
+            "description": "Cartella dei file di coda, uno per thread."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Registro delle finestre di contatore_token.py, per il gradino."
+          },
+          "urgenti": {
+            "type": "string",
+            "description": "Id o titoli (o R-nnn) che non si fermano mai."
+          },
+          "non-urgenti": {
+            "type": "string",
+            "description": "Id o titoli (o R-nnn) che si possono fermare, anche senza nodo nel piano; --urgenti vince."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configurazione JSON (anche quella di contatore_token): soglie, nomi dei campi del piano, registro."
+          },
+          "ora": {
+            "type": "string",
+            "description": "Istante ISO invece di adesso (test)."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "installa": {
+            "type": "string",
+            "description": "Copia lo script in DIR con sha256 in testa."
+          },
+          "check-copia": {
+            "type": "string",
+            "description": "Esce 1 se la copia non corrisponde al sorgente."
+          }
+        },
+        "required": [
+          "threads"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "nessuna azione",
+        "1": "almeno un'azione (attendi e manca comprese), o copia vecchia o modificata",
+        "2": "input illeggibile, o copia non verificabile contro il sorgente"
       },
       "deterministic": true
     },
