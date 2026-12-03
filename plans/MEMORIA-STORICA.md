@@ -2944,3 +2944,196 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` (Scena 13-bis) · `07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md` · `08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md` · `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `08_La Battaglia Di Hammerfist/ARC08-11-PONTE-ARRIVO.md`
 - **Fuori dal repo:** `/mnt/project-files/sessione-2026-11-30/` · `/mnt/project-files/memoria-storica-coda/preparare-la-sessione-del-30-novembre.md`
 - **Solo qui:** Residui lasciati a Jfs perché toccano testo votato o canone: il box dello strappo «Il rosso vi stringe» in `ARC07-DEF-5` racconta ancora il viaggio; in `ARC08-15` la nota sulla Mente Vuota di Thorik parla della visione della Corona e «lo trovano nel finale» anticipa il ritorno; `ARC08-DEF-1` Scena 2 nomina ancora i quattro fissi; domanda INFERRED su Dara guida e prove di gruppo. `misura_ripetizioni_frasi --check` non girato: manca sentence-transformers nel container.
+
+### MS-0261 · 2026-11-29 · Gli hook di Claude Code partono anche con uno spazio nel percorso
+
+- **Data:** 2026-11-29
+- **PR:** —
+- **ADR:** ADR-0140
+- **Temi:** hook settings claude project dir virgolette spazio percorso claude-progetto shlex quote
+- **Origine:** riga del 2026-11-29 «E0» in `plans/CHANGELOG.md`
+- **Testo:** Lotto E0 del canale di miglioramento. In `.claude/settings.json` i comandi degli hook sono dieci (il censimento ne contava sette): con uno spazio nel percorso la shell li spezzava in due parole. Ora citano `"$CLAUDE_PROJECT_DIR/…"` fra virgolette. `scripts/claude-progetto.sh` sostituiva la variabile con `shlex.quote(repo)`; dentro le virgolette nuove il percorso finiva fra apici e si rompeva, quindi ora si scrive il percorso senza quote di shell, con l'escape di barra rovesciata, virgolette, dollaro e apice inverso (valeva per i due punti dello script, progetto e utente). Misure: test nuovo rosso sul vecchio file (20 subtest falliti, 3 test passati, errore `python3: can't open file '/tmp/…/Repo'`), verde dopo (3 test, 20 subtest); con i due test vicini 33 passati e 25 subtest; `gate_locale.py --pre-push` 57 passi, 0 rossi. Il test non prova il comportamento reale di Claude Code: esegue i comandi con `bash -c` e stub al posto degli script. Come Claude Code espande la variabile e lancia il comando non è misurato.
+- **Questioni aperte:** una prova con Claude Code vero, in una cartella con lo spazio, resta da fare. ADR-0140 dice solo che `$CLAUDE_PROJECT_DIR` è «sostituito dal percorso del repo» e non nomina `shlex.quote`: non toccato.
+- **Trovato nel repo:** `.claude/settings.json` · `scripts/claude-progetto.sh` · `scripts/tests/test_hook_settings_percorso_con_spazio.py` · `scripts/tests/test_claude_progetto.py` · `scripts/scala_modelli.py` · `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md`
+- **Fuori dal repo:** `/mnt/project-files/agenti-eval-2026-11-27/CANALE-MIGLIORAMENTO.md` (riga E0: «sono sette»; stato aggiornato a fatto)
+- **Solo qui:** il numero MS-0261 segue MS-0260, ultima di main `27a1b1b9`; si rinumera al merge se un'altra PR prende prima lo stesso numero.
+
+### MS-0262 · 2026-12-01 · Il salto del Rubino vale come una notte e il Salto Fiammeggiante ha il suo foglio
+
+- **Data:** 2026-12-01
+- **PR:** —
+- **ADR:** ADR-0109 ADR-0146
+- **Temi:** arc07 arc08 salto rubino notte riposo livello 14 px bracieri salto-fiammeggiante diagonale tordek tre-quarti
+- **Origine:** riga del 2026-12-01 «Il salto del Rubino vale come una notte di sonno» in `plans/CHANGELOG.md`
+- **Testo:** Scelte di Jfs del 1/12. Il salto del Rubino conta come una notte di sonno: i pf sono quelli di una notte sola (SRD Natural Healing, 1 per livello e 1 punto di caratteristica, non il massimo); tornano gli incantesimi e gli usi giornalieri legati al riposo; l'affaticato passa, tranne quello del pegno di Artemis; ciò che il canone lega all'alba del 1372 (semi della Collana, Durik, Aura della Forgia: DEF-5, D17, D91) aspetta l'alba vera. Il 14° si prende al salto (prima: al primo riposo dopo la battaglia, D90): Thorik, Tordek e Artemis erano fermi a 104.999 PX per la regola di un livello alla volta, e i PX di Skullcrusher presi prima del salto a loro non si sommano; Hella lo prende se il registro del ramo di gruppo le dà almeno 91.000 PX. I bonus D9 del §3.3 restano; il pegno di Artemis resta fino all'alba dopo l'arrivo. Il foglio del Salto Fiammeggiante entra nella cartella dei Bracieri come 05b. Salto Fiammeggiante: un punto vale 3 m in lungo e 1,5 m in alto (card: «3 m, come il PDF del giocatore»); diagonale tre quarti e tre quarti (card), scritta in punti da Jfs: su = (p − ⌈p/4⌉) × 1,5 m, avanti = (p + ⌊p/2⌋) × 1,5 m. Il foglio del giocatore entra come `05b_Bracieri_Salto_Fiammeggiante.md` accanto alla scheda 05. Nella scheda 05 la formula orizzontale scritta a 1,5 m era sbagliata (i numeri dell'esempio no) e l'esempio chiamava «monaco 10» un personaggio da 15 m, che torna solo come nano con il movimento veloce.
+- **Verifica:** la catena regolista, custode-canone, autore-prosa-gioco ha corretto la nota SRD *Jump* del foglio 05b, la CD della scheda 05, l'«o all'alba» di ARC08-11, le frasi D9 in ARC08-01, ARC08-10, ARC08-13 e nella Guida agli Scontri, ARC07-DEF-5 alle righe 120, 885 e 904, e `state.yaml`.
+- **Questioni aperte:** il minimo di un quadretto per la diagonale con 1 punto; il WBL di ARC08-13 al 14° o al 13°; l'EL dell'ARC-08 con APL 14 (tetto APL+4) da ricontrollare; i PX di Hella sul ramo di gruppo; «Salto Infuocato» resta nel file 01 e «Fiammegiante» nelle copie deprecate della 05; la scheda di Fauci versione A (GS 16, CA 40) e le sue copie allineate attendono il sì di Jfs e non sono in questa PR.
+- **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-11-PONTE-ARRIVO.md` · `07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md` · `07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` · `campaign/REGISTRO-PX.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05_Bracieri_Gemelli_Scheda_PG_Completa.md` · `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
+- **Fuori dal repo:** `/mnt/project-files/fauci-ricalcolo-2026-11-30/CHIARIMENTO-SALTO-FIAMMEGGIANTE.md` · `/mnt/project-files/fauci-ricalcolo-2026-11-30/foglio-salto/Salto-Bracieri-Gemelli.pdf` · `/mnt/project-files/memoria-storica-coda/preparare-la-sessione-del-30-novembre.md`
+- **Solo qui:** il numero MS-0262 segue MS-0261, ultima di main `878ab3d8`; si rinumera al merge se un'altra PR prende prima lo stesso numero.
+
+### MS-0263 · 2026-12-02 · Il piano di ripresa unificato: registro unico con caselle e misura
+
+- **Data:** 2026-12-02
+- **PR:** #560 (bozza)
+- **ADR:** ADR-0161
+- **Temi:** piani orchestrazione milestone piattaforma memoria documentazione readme mermaid rilascio
+- **Origine:** richiesta di Jfs del 2026-12-02 (piano da completare punto per punto) e aggiunta delle 08:37 (revisione di README e documentazione a ogni rilascio, con diagrammi Mermaid e misura)
+- **Testo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md` raccoglie in un registro con ID stabili R-nnn i punti rimasti di sette fonti. Ogni punto ha Resp, Dip, Dal, Chiusura e Misura; WIP 1; `scripts/piano_ripresa.py` valida e misura. L'ondata H (R-080..085) rende regola la revisione di documentazione e README a ogni rilascio: README come punto di partenza, forma Diátaxis, diagrammi Mermaid (C4 e flussi), misura prima e dopo.
+- **Verifica:** stato letto da `git log`, `gh api pulls/N`, `milestone_pronte.py`, `list_threads` il 2026-12-02; 53 test verdi; `--check` esce 0.
+- **Questioni aperte:** percentuali TRASVERSALE (~96) e BANCHI (~92); riprendere o chiudere #548 (titolo 0159, file 0160); #557 si sovrappone al §3-ter; stato del lotto A e di #559 non verificabile da qui; come si controlla la sintassi Mermaid in CI (R-081).
+- **Trovato nel repo:** main `286f408b` (#558); misura documentazione del 2/12: 31 file in `docs/`, 3 file con Mermaid, README di 274 righe.
+- **Aggiunta delle 09:00 (Jfs):** gli automatismi devono essere veri. Codice in `piano_ripresa.py` (`--hook`, `--nodo-in`, `--diff-nodo`, `--visto`, cruscotto nel README, `--ramo`, `--stato`, `--potatura`, `--ricostruisci`, `--misura-mensile`, `graphlib` per i cicli) e `.github/workflows/piano.yml`; ADR-0161 regola 12. Python misurato: 3.14 dentro il rumore su tre script, uscita identica, lo spreco di token non dipende dalla versione; resta 3.13, 3.15 non misurata (installazione bloccata). Non eseguito: il workflow mai girato su GitHub; il job `visto` vuole il permesso di aprire PR; nessun hook all'avvio del thread. Scelte per Jfs su card: specchio nel file o in GitHub Projects, canale di 3.14/3.15, frequenza dello specchietto.
+- **Fuori dal repo:** `/mnt/project-files/memoria-storica-coda/scrivere-il-piano-di-ripresa-unificato.md`
+- **Solo qui:** il numero segue MS-0262; si rinumera al merge se un'altra PR lo prende prima.
+
+
+### MS-0264 · 2026-12-02 · Il riscontro SRD sale a stable, bloccante, rete assente tollerata
+
+- **Data:** 2026-12-02
+- **PR:** #561 (bozza), nodo R-128
+- **ADR:** ADR-0103 (stato: accettata, stable dal 2026-12-02)
+- **Temi:** piattaforma canali stable srd ci promozione
+- **Origine:** domanda di Jfs del 2026-12-02 («come ci perché c'è l'SRD in prova e mai definitivo?») e risposta su card, scelta «Sì, bloccante, rete assente tollerata».
+- **Testo:** il job `riscontro-srd` di `ci.yml` perde `continue-on-error` e il «non bloccante» nel nome. Resta rosso per sha256 sbagliato (uscita 1) e file dei riscontri rotto (2); la rete assente (3) è un avviso e il passo di riscontro si salta, dicendolo nel riepilogo. Le discordanze restano al DM, senza `--strict`.
+- **Verifica:** 30 corse su `main` lette dal 27/11 (15, 6, 8 e 1 per il 27/11, il 29/11, il 30/11 e l'1/12), tutte `success`; job nato in `982395d3` (2026-10-23); 0 falsi allarmi. La promozione del 14° giorno e delle 10 corse di ADR-0099 era già maturata: mancava l'ok del DM.
+- **Questioni aperte:** il job «Riscontro SRD (ARC-08)» va aggiunto ai controlli richiesti del ruleset di `main`, lo fa Jfs dal web; il nome del job è cambiato.
+- **Trovato nel repo:** R-128 elencava il riscontro SRD come primo caso; `# canale: testing dal 2026-10-23` era l'unico commento di canale con data oltre a quello dei convertitori su 3.14.
+- **Fuori dal repo:** `/mnt/project-files/memoria-storica-coda/scrivere-il-piano-di-ripresa-unificato.md`
+- **Solo qui:** il numero segue MS-0263; si rinumera al merge se un'altra PR lo prende prima.
+### MS-0265 · 2026-12-02 · La guida di riferimento al piano di ripresa
+
+- **Data:** 2026-12-02
+- **PR:** #562
+- **ADR:** ADR-0161
+- **Nodo:** R-132
+- **Temi:** piani documentazione diataxis mermaid test rilascio
+- **Origine:** richiesta del coordinatore del 2/12: una guida che dica com'è fatto il piano di ripresa, che cosa fa ogni modo dello script e ogni job del workflow, e dove il sistema si ferma, scritta dopo la verifica di 17 richieste con file e riga.
+- **Testo:** due pagine nuove, `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` (formato del registro, modi di `piano_ripresa.py` con il test che li prova, controlli di `--check`, hook, job di `piano.yml`, soglie dei canali, limiti, stato per punto) e `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` (le ragioni delle scelte). Rimandi nel README e in `docs/INDEX.md`. ADR-0161 passa da proposta ad accettata: sì di Jfs sul piano e sul merge della #560, 2026-12-02 (via di Jfs in thread, rilanciato dal coordinatore alle 11:06Z). Nodo R-132 nell'ondata H, aperto: si chiude col Visto della PR.
+- **Verifica:** la classe `TestGuida` in `scripts/tests/test_piano_ripresa.py` (4 prove) porta i test del piano a 57. Il test dei diagrammi controlla la parola chiave e le parentesi, non la sintassi di Mermaid; la guida lo dichiara.
+- **Questioni aperte:** la sintassi Mermaid non è compilata da nessuno (R-081); le due pagine non hanno una misura prima e dopo (manca `misura_documentazione.py`); i job `lunedi` e `promozioni` non sono mai girati e la guida lo dice, ma non l'ha riletto su GitHub; `plans/INDEX.md` riga 100 dice ancora che ADR-0161 attende il merge della #560.
+- **Trovato nel repo:** main `2975f898`; registro a 104 punti col nodo nuovo, 2,9% chiusi.
+- **Solo qui:** la voce nasceva come MS-0264 e si è rinumerata in MS-0265 perché la #561 aveva preso 0264; il merge della #562 è del 2/12 (SHA 8d26e5a9) e ha aperto da solo la PR del Visto #563, la prima prova reale del job `visto` e del permesso Actions.
+
+### MS-0266 · 2026-12-02 · Il merge non passa in silenzio: «Chiude:» e auto-merge
+
+- **Data:** 2026-12-02
+- **PR:** #564
+- **ADR:** ADR-0161, ADR-0099
+- **Nodo:** R-135
+- **Temi:** piani ci visto merge automatismi
+- **Origine:** al merge della #560 il passo «Scrive il Visto e apre la PR» è risultato saltato (corsa 46867975890 su `2975f898`); Jfs e il coordinatore hanno chiesto di evitare il silenzio prima e dopo il merge e di far unire da sole le PR del piano verdi.
+- **Testo:** il passo salta per progetto, perché parte solo con «Nodo: R-nnn» e «Chiude: sì», e il corpo della #560 non aveva la seconda riga; non era un guasto del workflow. Nuovo modo `--chiude-in` e passo nel job `controlli` (canale testing dal 2026-12-02, non bloccante) che mostra la riga da aggiungere; il job `visto` scrive nel riepilogo quando c'è il nodo e manca «Chiude: sì». Regola 17 del piano e riga nella guida: messa pronta, una PR del piano verde si unisce con l'auto-merge di GitHub in squash.
+- **Verifica:** `test_chiude_in_testo` (5 casi) porta i test del piano a 58. Misura reale: sul merge della #562, con «Chiude: sì» nel corpo, il passo è partito e ha aperto la PR #563 come bozza, quindi il permesso «create pull requests» c'è.
+- **Questioni aperte:** il passo nuovo non è mai girato su una PR vera prima di questa; la promozione a stable va misurata con `--promozioni` (14 giorni, 10 corse); il merge della #562 è avvenuto con stato «unstable» sul via del coordinatore e non deve ripetersi: con l'auto-merge lo stato lo decide GitHub.
+- **Trovato nel repo:** main `8d26e5a9`; la riga del changelog della #562 portava ancora MS-0264, corretta qui.
+
+### MS-0267 · 2026-12-02 · Le PR del bot partono con il token di una GitHub App
+
+- **Data:** 2026-12-02
+- **PR:** #565
+- **ADR:** ADR-0161
+- **Nodo:** R-136
+- **Temi:** piani ci visto github-app action-required
+- **Origine:** la PR del Visto di R-132 (#563) è rimasta con i controlli richiesti fermi; Jfs ha scelto la GitHub App al posto del lancio di CI dal passo, del PAT e del bypass del ruleset.
+- **Testo:** le corse esistono, aperte da github-actions[bot] con evento pull_request, ma finiscono in `action_required` (CI 46877084207, Piano 46877084057); non è la regola anti-ricorsione. Il ruleset 23944256 richiede quattro controlli di `ci.yml`. `piano.yml` crea ora il token con `actions/create-github-app-token` v3.3.0 (SHA 64ab729a), da variabile `PIANO_APP_ID` e segreto `PIANO_APP_PRIVATE_KEY`; senza App il passo fallisce senza fermare il job e il ripiego lancia `ci.yml` sul ramo (`actions: write`). Regola 18 del piano.
+- **Verifica:** il workflow è YAML valido e i 58 test del piano passano; variabile, segreto e installazione dell'App non sono leggibili dal token di sessione (403), quindi la prova vera è la PR del Visto di R-135.
+- **Questioni aperte:** la prova reale; la v3.4.0 dell'azione (18 novembre) si valuta dopo l'anzianità; `release.yml` non apre PR e non cambia.
+- **Trovato nel repo:** main `9c39ea9b`.
+
+### MS-0268 · 2026-12-02 · Il piano ha la sequenza concordata e i nodi che mancavano
+
+- **Data:** 2026-12-02
+- **PR:** #566
+- **ADR:** ADR-0162, ADR-0161
+- **Nodo:** R-133, R-134, R-137, R-138, R-139, R-140, R-141
+- **Temi:** piani ordine sequenza earlragnar78 ritiro-ci colloca thread
+- **Origine:** Jfs ha chiesto se le tante aggiunte del 2/12 avessero fatto perdere passi e ordine, e un elenco completo con i test mai provati.
+- **Testo:** R-133 e R-134 erano citati ma non esistevano come nodi; R-125..R-127 dipendono da R-119, che dipende da R-100 e R-101 senza Visto (la misura di R-100 dice «oggi assente»: `instradamento_agenti.py` non conosce «Nodo:»). `ordine()` ordinava per `(Padre, id)` e non poteva rendere la sequenza A, B, C. Nuovo campo `Ordine:` con ordinamento e blocco «Sequenza concordata»; sette nodi nuovi (R-141: che cosa fa il grafo alla chiusura di un nodo, con card nei casi dubbi); ADR-0162 per EarlRagnar78.
+- **Verifica:** 63 test del piano; `--check` integro a 112 punti. La sequenza stampa R-090 pronto e il resto fermo dal bootstrap.
+- **Questioni aperte:** R-128 dipende da R-120 (card di Jfs); la divergenza con EarlRagnar78 non si legge da qui; le Dip di A vanno chiuse con i Visti reali, non riscritte.
+- **Allentamento di un controllo (13:57, via il coordinatore):** il controllo «La PR tocca solo il proprio nodo» bocciò la PR perché `Ordine` cambiava su 40 nodi; `--diff-nodo` ora ignora solo `Ordine`. Test negativo (5 sottoprove): stato, Visto, Dip, testo e titolo di un altro nodo restano bocciati anche insieme a `Ordine`. R-120 sale a testing per scelta di Jfs su card.
+- **Trovato nel repo:** main `4a87947f`.
+
+### MS-0269 · 2026-12-02 · Il ramo di archivio sta su EarlRagnar78, non sul fork
+
+- **Data:** 2026-12-02
+- **PR:** #567
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** earlragnar78 archivio divergenza
+- **Origine:** il coordinatore ha corretto la card a Jfs: avevo scritto che il ramo di archivio andava sul fork.
+- **Testo:** `git rev-list --count HEAD..FETCH_HEAD` dà 15 e `FETCH_HEAD..HEAD` dà 1.255 (1.254 commit più un merge). I commit in più sono di gsamuele78. La PR di allineamento mette l'albero del tag sopra il `main` di EarlRagnar78: quello che lassù si perde sono i suoi 15 commit e lo stato attuale. Il job crea quindi `archivio/pre-allineamento` su EarlRagnar78 prima della prima PR e si ferma se non ci riesce.
+- **Verifica:** i due conteggi rifatti oggi con `git fetch`.
+- **Questioni aperte:** la card a Jfs va riaperta con il testo giusto; la configurazione dell'App resta di Jfs.
+### MS-0270 · 2026-12-02 · Il cancello degli agenti chiede la riga «Nodo:»
+
+- **Data:** 2026-12-02
+- **PR:** #568
+- **ADR:** ADR-0161
+- **Nodo:** R-100
+- **Temi:** piani cancello nodo hook instradamento
+- **Origine:** bootstrap della fase A: R-119, R-120 e R-128 attendono R-100.
+- **Testo:** `decidi_cancello` ferma un thread con la catena scritta e senza la riga «Nodo:», con il rilevatore di CI `piano_ripresa.RE_NODO`. La Misura del nodo diceva «esce 1»: il protocollo degli hook blocca con 2, quindi la Misura è stata corretta, non il codice. Un thread senza catena scritta passa, per non fermare lavoro su un riconoscimento sbagliato. Le fixture dei test esistenti hanno ora una riga «Nodo: nuovo».
+- **Verifica:** 83 test del file (80 prima, 3 falliscono senza il codice nuovo); gate locale in PR.
+- **Questioni aperte:** il Visto di R-100 va scritto dopo il merge; un thread avviato prima di oggi, senza «Nodo:», dovrà usare `--deroga`.
+
+### MS-0271 · 2026-12-02 · I Visti escono in ordine e il README ha un solo scrittore
+
+- **Data:** 2026-12-02
+- **PR:** #573
+- **ADR:** ADR-0161
+- **Nodo:** R-142
+- **Temi:** piani visto readme automazioni conflitti
+- **Origine:** Jfs, 2/12 alle 15:12 e 15:19: molte PR del piano falliscono, il Visto di R-100 dice che R-093 non è fatto, il README dovrebbe prendere il numero dal gestore come gli ADR prenotati.
+- **Testo:** nessun deadlock. Le PR #569..#572 erano ferme sul controllo richiesto ancora in corso. I rossi di «Piano» (15 corse su 53 delle PR) venivano dal blocco del README, che cambia a ogni Visto. Il Visto di R-100 dichiara giusto che R-093 non è fatto: l'auto-merge non rispetta l'ordine delle dipendenze. `--visto` esce 3 senza scrivere se una dipendenza non è `[x]`; il job `visto` apre una PR di Visto alla volta e riparte al merge della precedente; il blocco del README lo scrive solo il job `readme` su main, con una PR a ramo fisso e auto-merge. `--check-readme` non gira più nelle PR.
+- **Verifica:** 65 test del file, uno nuovo (`test_visto_fuori_ordine_resta_in_attesa`). Non eseguito: i due job non sono mai girati su GitHub. Riconciliazione del lunedì e promozione dei canali non hanno nessuna corsa: serve un lancio manuale di Piano.
+- **Questioni aperte:** il job `visto` guarda le ultime 30 PR unite; «Piano» come controllo richiesto solo dopo la promozione a testing; le tre PR #570..#572 hanno l'auto-merge spento e vanno riaccese in ordine R-093, R-101, R-100.
+
+### MS-0272 · 2026-12-02 · Il piano non dà falsi allarmi e il riepilogo ha una casa
+
+- **Data:** 2026-12-02
+- **PR:** #575
+- **ADR:** ADR-0161
+- **Nodo:** R-143
+- **Temi:** piani automazioni cron riepilogo issue client-id
+- **Origine:** Jfs, 2/12 alle 15:28 e 15:59, dopo il primo lancio a mano di Piano; il coordinatore alle 15:29 con gli otto difetti.
+- **Testo:** i falsi positivi di «Piano contro git» (R-128, R-133, R-136, R-138, R-142) venivano da `^Nodo: R-nnn` cercato in tutto il corpo, compresi i corpi concatenati di uno squash (#566) e i commit con «Chiude: no». Ora conta il paragrafo che comincia con «Nodo:» e il suo «Chiude:». Due cron separati (lunedì 06:30, ogni giorno 05:00 UTC), i riepiloghi in due commenti della issue «Stato del piano» con `GITHUB_TOKEN` (permesso `issues: write`, non l'App), e un passo che fallisce se main è fermo da più di 45 giorni. R-120 e R-124 restano due nodi: sono i gradini testing e stable di ADR-0099 e il rilevatore dei duplicati li salta. Le anomalie della #573 (solo CodeQL sul push) non si sono ripetute: sul push della #571 i job `visto` e `readme` sono girati e il bot ha aperto la #574. `create-github-app-token` v3.3.0 ha `client-id` e dichiara `app-id` deprecato; il Client ID non si ricava da qui (le API `apps/...` rispondono 403), va letto dalla pagina dell'App. Non provato: se l'`iss` del JWT accetta l'ID numerico nel campo `client-id`.
+- **Verifica:** 68 test del file (3 senza il codice nuovo falliscono). Non eseguito: i due cron e lo script `piano_issue.sh` non sono mai girati su GitHub.
+- **Questioni aperte:** variabili `PIANO_APP_CLIENT_ID` e `DISTRIB_APP_CLIENT_ID` da impostare (Jfs); quattro card con i 21 nodi che attendono Jfs (consegnate dal coordinatore); R-069: Sourcery è tornato, resta Codex.
+
+### MS-0273 · 2026-12-03 · R-138: la prova a secco della distribuzione
+
+- **Data:** 2026-12-03
+- **PR:** #576
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione EarlRagnar78 app ruleset auto-merge dry-run
+- **Origine:** Jfs, 2/12 alle 14:39 e 15:06 (App, ruleset e auto-merge su EarlRagnar78); il coordinatore, 3/12, per la prova a vuoto.
+- **Testo:** il workflow `distribuzione.yml` parte solo a mano e rifiuta di girare se `dry_run` non è vero. Con il token della seconda App (variabili `DISTRIB_APP_CLIENT_ID` o, finché manca, `DISTRIB_APP_ID`; segreto `DISTRIB_APP_PRIVATE_KEY`, ambiente `piano`) `scripts/distribuzione_dry_run.py` legge `EarlRagnar78/Rumblingstone`, verifica auto-merge e squash attivi e, sul ramo main, la regola di PR obbligatoria e il divieto di force push, poi misura commit nostri, commit loro e file diversi. Esce 1 se una condizione manca. Il token arriva allo script dalla variabile `DISTRIB_TOKEN` (`--token` resta ma è sconsigliato: su argv si vede nei processi); a `git` va come intestazione `http.extraheader` fissata con `GIT_CONFIG_*`, non nell'URL, e a `gh` come `GH_TOKEN`. Senza token l'uscita è 2. Gli errori di `gh` riportano lo stderr con il token mascherato, e `rules/branches/main` si legge una sola volta. Nel workflow il checkout ha `persist-credentials: false`, e il passo `Misura` scrive l'esito su file, ne stampa il contenuto, lo aggiunge al riepilogo e solo allora esce con il codice dello script: con `tee` in pipe l'uscita 1 si sarebbe persa.
+- **Verifica:** sei test del file, quattro nuovi (token da ambiente e non su argv, uscita 2 senza token, stderr di `gh` senza token, regole di main lette una volta). Smoke del manifest: `--help`. Non eseguito su GitHub: il workflow deve stare su main prima che Jfs lo lanci da Actions.
+- **Questioni aperte:** Jfs lancia «Distribuzione (prova a secco)» dopo il merge e legge il riepilogo; la prima PR vera resta di R-138 e non prima del 2026-12-16. Limiti noti: i permessi dell'App non sono ristretti, e non lo saranno finché non c'è un primo run reale che dica quali servono. Se `allow_auto_merge` manca nella risposta, il messaggio dice «spento» ma il campo è ignoto (nel JSON è `null`). La divergenza è quella di main (checkout fissato su `ref: main`); una regola con attori di bypass passa comunque il controllo; il job ha `timeout-minutes: 10` e i comandi un timeout.
+
+### MS-0274 · 2026-12-03 · Il coordinatore conta i token prima di avviare thread in parallelo
+
+- **Data:** 2026-12-03
+- **PR:** #577
+- **ADR:** ADR-0163
+- **Nodo:** R-144
+- **Temi:** token consumi contatore thread parallelo coordinatore budget
+- **Origine:** Jfs, 3/12 alle 05:15: avviare da 2 a 4 thread insieme quando, sommati con il coordinatore, stanno dentro i token; un contatore totale richiamabile dal coordinatore; attivato in automatico sul piano e sull'avvio dei thread.
+- **Testo:** `get_session` dà per ogni sessione dell'account i token (ingresso, uscita, cache letta e scritta), il costo e il contesto usato; solo sulla sessione chiamante dà lo stato della finestra di 5 ore e il suo reset. Non si legge la quota residua: il costo è il prezzo equivalente dell'API e il limite settimanale si vede solo dopo che è scattato. `ccusage` e `/cost` leggono i transcript locali e ogni thread è un container a sé, quindi non bastano. `usage` è cumulativo: la spesa della settimana è la differenza dall'ultima istantanea prima del reset, dove manca la base conta per intero ed è «sovrastima». Regola, scritta come euristica: ATTENDI con finestra non «allowed», istantanea oltre 30 minuti o limite settimanale dopo il reset; altrimenti k thread sotto il 70% del budget a 31,6 $ l'uno (mediana degli 89 thread di `thread.tsv`), al più 4 e al più N. Budget 300 $ INFERRED; `calibra` lo ricava solo da un'istantanea presa mentre il limite è attivo. Il coordinatore non ha il repo: usa la copia di `--installa /mnt/project-files/consumi/`, verificata con `--check-copia`.
+- **Verifica:** 31 test unittest, 35 casi con i sottotest (`scripts/tests/test_contatore_token.py`), visti da pytest e da `unittest discover`. Prova su due record reali del 3/12: 76,98 $ su 300 $ (25,7%), entrambi sovrastimati, finestra «allowed», `verdetto 4` dà AVVIA 4.
+- **Questioni aperte:** mai girato nel flusso del coordinatore; il budget va ricalibrato al primo limite registrato; la mediana di 31,6 $ viene da un mese di thread; la copia in `/mnt` può restare indietro rispetto a `main`; il numero 0163 non è in `plans/adr-prenotati.json` perché questo ramo non scrive su main (lo dichiara la PR).
+
+### MS-0275 · 2026-12-03 · INDEX e piano LEVEL-DESIGN tornano a dire lo stesso stato
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-059
+- **Temi:** level-design index percentuali allineamento piani
+- **Origine:** audit del 30/11 (DIMENTICATI), nodo R-059 del piano di ripresa.
+- **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello `test_prompt_media_senza_ip.py`) ma non conta finché il DM non verifica a occhio.
+- **Verifica:** nessun lotto è avanzato dopo il 27/11 (`git log` su piano e `campaign/ai-media-prompts/` dal 27/11: solo allineamenti). Nessuna misura di codice.
+- **Questioni aperte:** la verifica a occhio di D4 (DM); C2 sul Torrione di Vedetta prima che si giochi ARC-08. Il numero MS va riverificato al merge.
