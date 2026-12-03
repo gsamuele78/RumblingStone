@@ -3231,8 +3231,32 @@ repo scritto con altre parole.
 - **Testo:** la #519 proponeva ADR-0150 (didascalie in prosa per FLUX.2 klein) e la norma P1-P9. L'ADR chiedeva, per diventare «accettata», che le immagini nuove battessero quelle del 21/11. Il cieco del 3/12 dice il contrario. Sei fogli, tre tavole del Drappo (ritratto di Vanna, la Ruota, il Drappo) a semi 0 e 1, tre immagini per foglio: il prompt composto del 21/11, la didascalia A e la didascalia B del 25/11, con lo stesso FLUX.2 klein 4B, lo stesso T4, gli stessi semi e dimensioni e nessun metadato di prompt nei fogli. Voto del DM, sciolto con la chiave: Vanna seme 0 preferito il composto, scartata A; Vanna seme 1 preferito il composto, scartata A; Ruota seme 0 preferito il composto, scartata B; Ruota seme 1, Drappo seme 0 e Drappo seme 1 scartate tutte e tre. Le didascalie non sono mai state preferite; il composto lo è stato in tre fogli su tre decisi. Decisione: la #519 si chiude, ADR-0150 e P1-P9 non entrano nel repo, entra solo il fix dei pesi. Il fix: `PESI_VIETATI` in `scripts/comfyui_batch.py` nomina anche `klein-base-9b` e `klein_base_9b`, perché il [klein] base 9B gira sotto la FLUX Non-Commercial License come il 9B e il cancello non lo fermava. Il test `test_klein_base_9b_e_nei_pesi_vietati` fallisce senza la riga e passa con.
 - **Verifica:** cieco su sei fogli, vedi sopra; `python3 -m pytest scripts/tests/test_comfyui_batch.py -q` per il fix. Fonte della voce: `/mnt/project-files/memoria-storica-coda/cieco-didascalie-contro-prompt-composti-adr-0150.md`. Chiave in `/mnt/project-files/chiave-cieco-prompt-adr0150-2026-12-03/` (`chiave.json`), fogli in `/mnt/project-files/cieco-prompt-adr0150-2026-12-03/`.
 - **Questioni aperte:** il cieco ha un giudice, due semi, tre tavole e un modello: smentisce la condizione di ADR-0150, non prova che le didascalie siano peggiori in generale. Sulla Ruota seme 1 e sul Drappo nessuna variante regge: il difetto non è nella forma del prompt ma nella composizione che klein non tiene, e lì l'immagine guida di Gemini (MISURA-DICHIARATA del 27/11) resta la sola tecnica che ha funzionato, a costo di ricalcare. Il numero MS-0279 è provvisorio: le PR aperte potrebbero prenderlo, e chi unisce dopo rinumera.
+### MS-0284 · 2026-12-03 · La D2 del Drappo si chiude con A: restano le Gemini
 
-### MS-0284 · 2026-12-03 · L'assedio di Rethmar comincia al Day 43 e dura tre giorni
+- **Data:** 2026-12-03
+- **PR:** #590
+- **ADR:** ADR-0019 §2
+- **Temi:** immagini drappo gemini flux klein flux3 kaggle decisione-dm d2 canone
+- **Origine:** riga del 2026-12-03 «D2 chiusa con A» in `plans/CHANGELOG.md`; card del DM del 3/12, chiesta dal coordinatore (nodo R-049)
+- **Testo:** Il collaudo D2 ha messo FLUX.2 klein 4B (Kaggle T4, dal 21/11) e FLUX 3 Image Klein (29/11) accanto alle diciotto immagini di Gemini del Drappo. FLUX si avvicina a Gemini solo quando gli si dà l'immagine di Gemini come guida, e allora la ricalca. Nel Drappo restano 10-12 figure invece di nove, e le nove contrade giuste le ha date solo FLUX 3, su un seme. Il 3/12 il DM sceglie A: le diciotto Gemini restano canone, Vanna compresa.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-PR-ABBANDONATE.md` (riga D2)
+- **Solo qui:** confronti e conto in `/mnt/project-files/drappo-flux-kaggle-2026-11-21/` e `/mnt/project-files/drappo-flux-kaggle-2026-11-29/`
+- **Questioni aperte:** nessuna sulla D2.
+
+### MS-0285 · 2026-12-03 · Il drago rosso dell'altare è Abithriax
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-150
+- **Temi:** abithriax arbitrax drago-rosso nomi canone
+- **Origine:** Jfs, 3/12, card «Abithriax ovunque, Arbitrax alias»
+- **Testo:** il nome del modulo Red Hand of Doom è Abithriax («Male Juvenile Red Dragon», 184 pf, scheda a pag. 115, Rampage a Brindol); «Arbitrax» non compare nel modulo né nelle pagine della community: è il nome del file PCGen storico.
+- **Cosa cambia:** `Bestiario/villain/arbitrax-drago-rosso-cr15.md` diventa `abithriax-drago-rosso-cr15.md`; aggiornati RC-002, censimento, Tyrgarun, catalogo, fixture e baseline. Restano «Arbitrax» il file PCGen (archivio di sola lettura), la tabella degli eserciti che ne cita il percorso, la lista alias di `build_monster_catalog.py` e le voci storiche. RC-002 riguarda i numeri (CA +24, GS 15), non il nome: invariata.
+- **Verifica:** catalogo rigenerato e `verifica_scheda` senza violazioni; test del catalogo e dell'impronta (vedi PR).
+- **Decisione di Jfs (card, 3/12):** la categoria resta «young adult» di RC-002; allineati `state.md`, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC (il modulo ha un «juvenile» da 184 pf). La card GGrz9 non l'ho trovata nel repo né nei thread letti; se esiste va allineata.
+
+### MS-0286 · 2026-12-03 · L'assedio di Rethmar comincia al Day 43 e dura tre giorni
 
 - **Data:** 2026-12-03
 - **PR:** —
@@ -3242,5 +3266,4 @@ repo scritto con altre parole.
 - **Origine:** domande di Jfs del 3/12 e quattro card; thread R-151.
 - **Testo:** il 40 della Fase 1 veniva solo da DM-QUICKSTART-ARC09 e P3-ARMATE-SYNC §5; `state.yaml` dice 42. Jfs ha scelto arrivo al Day 42 e Fase 1 al Day 43, assedio in tre giorni locali, orda +190, cinque filoni più una missione breve, Palio Day 34-38 dopo il Torneo col gruppo unito, Cisterna nel Giorno d'assedio 2. Hella è viva sul ramo di gruppo: `state.yaml` di main (riga 188) è indietro rispetto a quel ramo.
 - **Verifica:** `python3 scripts/validate_docs.py`; dati con file e riga nella coda `/mnt/project-files/memoria-storica-coda/Ricalcolare la cronologia fino all'assedio di Rethmar.md`.
-- **Questioni aperte:** `state.yaml`, state.md, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC aspettano il merge della #591; le incoerenze elencate in ADR-0164 restano. Il numero MS-0284 è provvisorio fino al merge.
-
+- **Questioni aperte:** `state.yaml`, state.md, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC aspettano il merge della #591; le incoerenze elencate in ADR-0164 restano. Il numero MS-0286 è provvisorio fino al merge.
