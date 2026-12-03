@@ -334,7 +334,7 @@ davanti a un pannello completato = **Benedizione della Cronaca** (§3).
 
 | Chi | Com'è | Come parla |
 |---|---|---|
-| Therysol | una tiefling mezzodrago: veglia il corpo di Hella accanto all'Altare, sul lato sud `[CANONE — DM 2026-10-18, G2-09]`, da giorni, e ora è presente (§0). **Want**, che non riguarda i PG: non vegliare un altro corpo. Ha perso il fratello nel Piano del Fuoco. La scheda intera è in `DEF-3` §2 | in silenzio, e quando parla usa frasi corte, non chiede mai niente e di Hella parla al presente. Sa di aver contato i respiri che il corpo non faceva, e che il corpo si gira verso sud: l'ha rimesso dritto più volte. Non sa niente di dove sia lo spirito. Se spostano il corpo non lo impedisce, cammina accanto. Se le chiedono di risvegliare Hella, spiega che serve il Cuore di Moradin e il dono di ognuno (§8) |
+| Therysol | una tiefling mezzodrago: veglia il corpo di Hella accanto all'Altare, sul lato sud `[CANONE — DM 2026-10-18, G2-09]`, da poco più di un giorno, e ora è presente (§0). **Want**, che non riguarda i PG: non vegliare un altro corpo. Ha perso il fratello nel Piano del Fuoco. La scheda intera è in `DEF-3` §2 | in silenzio, e quando parla usa frasi corte, non chiede mai niente e di Hella parla al presente. Sa di aver contato i respiri che il corpo non faceva, e che il corpo si gira verso sud: l'ha rimesso dritto più volte. Non sa niente di dove sia lo spirito. Se spostano il corpo non lo impedisce, cammina accanto. Se le chiedono di risvegliare Hella, spiega che serve il Cuore di Moradin e il dono di ognuno (§8) |
 | Durik | il cane di Hella, riforgiato nel Piano della Terra: mithral intrecciato a pietra scura, occhi di topazio. Gira attorno al corpo e si mette sempre fra il corpo e ciò che sente come pericolo (`DEF-1` §9) | non abbaia: fa un click di roccia. Non risponde ai PG, non è ancora di Hella: si lega a lei al rito (`DEF-3` §7). Lo muove la giocatrice di Hella (§1) `[CANONE — DM 2026-10-18]` |
 
 Se qualcuno le chiede del corpo, Therysol dice quello che sa e niente di più:
@@ -342,6 +342,9 @@ Se qualcuno le chiede del corpo, Therysol dice quello che sa e niente di più:
 **Therysol (piano, senza alzarsi):** *«L'ho rimessa dritta. Si gira ancora verso sud.»*
 
 È il primo indizio della rete (§4-bis, N1): a sud c'è A8.
+
+**Il corpo, in stasi.** Dal primo arrivo non si è guastato: la Sala lo tiene
+così finché il ciclo non è compiuto (`DEF-0A` §4, Scena 3).
 
 **Cosa sa fare Therysol** (Esperto 2 / Acolita 6)<!-- apparato --> (`Bestiario/png/Therysol`)<!-- /apparato -->.
 Lancia spontaneamente tre incantesimi di 1° livello e due di 2° al giorno,
@@ -533,7 +536,7 @@ tornare — presagio della resurrezione, non garanzia.*
 ### A3 — «La Visione del Risveglio» (NORD-EST · personale Thorik)
 
 > **Read-aloud (Salvatore lead, Casa di Davide support) — gli affreschi, A3.** *Questo
-> affresco mostra eventi di pochi giorni fa, e la figura dipinta sei tu,
+> affresco mostra eventi accaduti di recente, e la figura dipinta sei tu,
 > Thorik. Si avvicina esitante al trono della Stanza della Corona e tocca la
 > Corona. Poi il lampo di luce dorata, e il campo di battaglia dove hai
 > combattuto fianco a fianco con gli eroi che ti hanno preceduto. Fra loro c'è

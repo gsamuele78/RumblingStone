@@ -293,6 +293,7 @@ FIRME_APPARATO = (
      r"_ARCHIVIO/|\bscripts/|\bpython3\b|\bplans/|\bBestiario/"),
     ("A", "sigla di file", r"\bARC\d\d-[A-Z]{3,}"),
     ("A", "decisione del repo", r"\b(?:canone|Ordine) D\d{1,2}\b|\(D\d{1,2}(?:/D\d{1,2})?\)"),
+    ("A", "riga di una fonte", r"\br\. ?\d"),
     ("B", "storia delle scelte", r"Correzione canone|prima diceva|su decisione del DM"),
     ("D", "rimando a un master",
      r"\bmaster\s*#\s*\d|\bDEF-\d\b|(?<![\w#])#[1-9] (?=Scena|§|Appendice|Atto)"),

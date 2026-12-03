@@ -75,7 +75,9 @@ salvarsi. Il suo odio per il fuoco e la sua vendetta puntano allo stesso posto.
 
 ## Nella campagna
 
-[DA SCRIVERE — la scheda non dice dove e quando compare. Nei master dell'Arco 07 veglia il corpo di Hella accanto all'Altare (`ARC07-DEF-2`, `ARC07-DEF-3`; voce Therysol di `ARC07-CASSETTA-DEL-DM.md`).]
+`[CANONE — DM 2026-12-03]` **Arco 07.** I PG la liberano nel Piano del Fuoco, tra gli schiavi della Salamandra Nobile (nel P3 si chiama ancora Ysolde). I PG **non** la portano nel Piano della Terra: resta nella Sala della Forgia Eterna e veglia il corpo di Hella in stasi accanto all'Altare (`ARC07-DEF-2`, `ARC07-DEF-3`; voce Therysol di `ARC07-CASSETTA-DEL-DM.md`). Dopo la resurrezione di Hella **non** segue i PG a Hammerfist −1000: riparte per la sua strada, la caccia al Collezionista.
+
+**Dopo l'Arco 07.** Torna durante l'assedio di Rethmar (assalto notturno dei drow; `skills/rumblingstone-campaign/references/campaign-party.md`, riga Therysol, che oggi dice solo «may appear»).
 
 ## In combattimento
 

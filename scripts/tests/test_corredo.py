@@ -267,6 +267,14 @@ class TestLApparatoInStampa(unittest.TestCase):
         # positivi che il prompt del DM prevedeva, e che la firma non prende.
         self.assertEqual(vc.rilievi_apparato(["Il boccale #1. Si consegna alla guardia."]), [])
 
+    def test_la_riga_di_una_fonte_e_apparato(self):
+        # «P3 PARTE2 r.1085» e «r. 189-199»: la riga di un file di lavoro.
+        # «Str. 18», «car. 5» e «Forza 18» non lo sono.
+        for riga in ("800 (P3 PARTE2 r.1085)", "§0-bis r. 189-199"):
+            self.assertEqual([n for _, _, n, _ in vc.rilievi_apparato([riga])],
+                             ["riga di una fonte"], riga)
+        self.assertEqual(vc.rilievi_apparato(["For 18, Str. 18, car. 5, Forza 18"]), [])
+
     def test_la_parola_spezzata_si_riconosce(self):
         self.assertTrue(vc.rilievi_apparato(["FILE-FONTE ASSORBITI DA QUESTO MA\u00ad\nSTER"]))
         self.assertTrue(vc.rilievi_apparato(["in _\u200bARCHIVIO/\u200bP5.md"]))

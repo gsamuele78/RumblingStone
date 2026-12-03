@@ -16,6 +16,18 @@
     "10-stand-alone/Il-Drappo-di-Tarsilia/homebrew/DRAPPO-BOOKLET-DM.manifest.json": {
       "tetto": 43,
       "perche": "la mappa dei file del modulo nell'hub (un modulo autonomo la dà al DM che lo scarica), i comandi per rigenerare le mappe, lo STATO-DEL-MODULO da stampare a parte: cosa sia apparato in un modulo autonomo lo decide il DM, lotto successivo di CICLO-SESSIONE 2g"
+    },
+    "07_il Portale Della Forgia Eterna/homebrew/sessione-resurrezione-mille-anni/ARC07-SERATA-RESURREZIONE-BOOKLET.manifest.json": {
+      "tetto": 1,
+      "perche": "la riga di P1 nella tabella del riposo (§0-bis di DEF-2, «il rimettersi in marcia»), che la firma «riga di una fonte» prende dal 2026-12-03: si toglie avvolgendola in apparato in DEF-2 e rigenerando il booklet, nel lotto che rivede DEF-2"
+    },
+    "07_il Portale Della Forgia Eterna/homebrew/sessione-ritorno-forgia/ARC07-RITORNO-FORGIA-BOOKLET.manifest.json": {
+      "tetto": 1,
+      "perche": "la riga di P1 nella tabella del riposo (§0-bis di DEF-2, «il rimettersi in marcia»), che la firma «riga di una fonte» prende dal 2026-12-03: si toglie avvolgendola in apparato in DEF-2 e rigenerando il booklet, nel lotto che rivede DEF-2"
+    },
+    "07_il Portale Della Forgia Eterna/homebrew/volume-arco/ARC07-VOLUME-ARCO.manifest.json": {
+      "tetto": 2,
+      "perche": "la stessa riga di P1 nella tabella del riposo di DEF-2, e la riga di P6 accanto all'Uovo di Fauci di Palude negli echi dell'arco (ARC07-CONSEGUENZE-ECHI): la firma «riga di una fonte» le prende dal 2026-12-03, e si tolgono avvolgendole in apparato nei due file"
     }
   }
 }

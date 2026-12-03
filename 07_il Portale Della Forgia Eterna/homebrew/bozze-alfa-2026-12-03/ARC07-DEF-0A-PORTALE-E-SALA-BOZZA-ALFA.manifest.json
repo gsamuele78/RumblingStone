@@ -1,0 +1,124 @@
+{
+  "brand": "RUMBLING STONE · ARC-07 · BOZZA ALFA",
+  "title": "ARC-07 · DEF-0A · Il Portale e la Sala",
+  "subtitle": "Bozza alfa — il Canto, l'arrivo, l'Altare, le colonne, gli affreschi al primo sguardo",
+  "banner": "BOZZA ALFA — non DEF",
+  "meta": "BOZZA ALFA — non DEF · Avventura D&D 3.5 · Faerûn, 1372 DR · Campagna privata RumblingStone · stesura 2026-12-03, uso interno",
+  "header": "BOZZA ALFA — non DEF. Bozza di lettura per il DM (uso interno): il master è ancora in revisione e non è nel volume d'arco.",
+  "footer": "Bozza alfa · ARC-07",
+  "colophon": {
+    "edizione": "Bozza alfa — non DEF",
+    "versione": "alfa",
+    "data": "2026-12-03",
+    "autori": "Il DM di RumblingStone, con l'agente di scrittura del repo",
+    "basato_su": "D&D 3.5 SRD (OGL 1.0a); adattamento privato di Red Hand of Doom (Wizards of the Coast, 2006)",
+    "licenza": "materiale del DM, uso privato del tavolo, non diffondere",
+    "nota": "BOZZA ALFA — non DEF. Stampa di lettura per il DM, non sostituisce il master definitivo né il volume d'arco."
+  },
+  "cover_image": "../../Immagini/web/Sala Forgia Eterna - Camera Ottagono con 8 Affreschi Divini (Parte 2).jpg",
+  "out": "ARC07-DEF-0A-PORTALE-E-SALA-bozza-alfa.html",
+  "chapters": [
+    {
+      "title": "ARC-07 · DEF-0A · Il Portale e la Sala",
+      "file": "../../ARC07-DEF-0A-PORTALE-E-SALA.md",
+      "tag": "dm",
+      "quando": "prima del Piano del Fuoco: il Canto, il portale, la Sala",
+      "ruolo": "gioco",
+      "parte": true
+    }
+  ],
+  "fregio": "../../../docs/assets/fregi/fregio-arco-07-forgia.svg",
+  "schede": "entrambe",
+  "chi_si_incontra": true,
+  "indice_analitico": true,
+  "pagine_nei_rimandi": true,
+  "indice_profondita": 1,
+  "ruoli_sezioni": [
+    {
+      "titolo": "^Il quadro dell'arco|^L'arco in breve|^Come si usa questo volume",
+      "ruolo": "avvio"
+    },
+    {
+      "titolo": "^Il Portale della Forgia Eterna —",
+      "ruolo": "avvio"
+    },
+    {
+      "titolo": "^INDICE DEL MODULO",
+      "ruolo": "avvio"
+    },
+    {
+      "titolo": "^§0(-bis)? — Q",
+      "ruolo": "avvio"
+    },
+    {
+      "titolo": "^§0-ter",
+      "ruolo": "preparazione"
+    },
+    {
+      "titolo": "^§1 — HIGHLIGHT",
+      "ruolo": "preparazione"
+    },
+    {
+      "titolo": "ZONE",
+      "ruolo": "preparazione"
+    },
+    {
+      "titolo": "^Chi si incontra",
+      "ruolo": "preparazione"
+    },
+    {
+      "titolo": "HANDOUT",
+      "ruolo": "riferimento",
+      "nota": "gli AP Paizo stampano gli handout in fondo al volume o alla parte: in coda non è un difetto"
+    },
+    {
+      "titolo": "CONTINGENZE",
+      "ruolo": "gioco"
+    },
+    {
+      "titolo": "ECHO LEDGER|^§11 — ECHI|CONSEGUENZE NEGLI AFFRESCHI",
+      "ruolo": "fuori-serata"
+    },
+    {
+      "titolo": "AVANZAMENTO",
+      "ruolo": "fuori-serata"
+    },
+    {
+      "titolo": "^§12 — RITORNO|^§11 — PONTE|^§12 — PONTE|^§9 — PONTE",
+      "ruolo": "fuori-serata"
+    },
+    {
+      "titolo": "^10\\. Che cosa cambia|^12\\. Domande al DM|^13\\. Le trovate|^Fonti$",
+      "ruolo": "fuori-serata"
+    },
+    {
+      "titolo": "^7\\. Che cosa succede, in numeri",
+      "ruolo": "sintesi",
+      "riassume": "^[2-6](-bis)?\\. "
+    },
+    {
+      "titolo": "^C\\.1 ·",
+      "ruolo": "sintesi",
+      "riassume": "^SCENA [234] "
+    },
+    {
+      "titolo": "^C\\.2 ·",
+      "ruolo": "sintesi",
+      "riassume": "^SCENA [678] "
+    },
+    {
+      "titolo": "^C\\.3 ·",
+      "ruolo": "sintesi",
+      "riassume": "^SCENA 11 "
+    },
+    {
+      "titolo": "^APPENDICE C — LE VERSIONI VELOCI",
+      "ruolo": "sintesi",
+      "riassume": "^SCENA (7|8|11) "
+    },
+    {
+      "titolo": "^APPENDICE|^MAPPE|^11\\. Le mappe",
+      "ruolo": "riferimento"
+    }
+  ]
+}
