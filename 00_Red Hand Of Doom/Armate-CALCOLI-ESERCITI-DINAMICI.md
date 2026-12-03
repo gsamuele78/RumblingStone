@@ -21,7 +21,7 @@
    la devastazione narrativa richiesta.
 2. **Defender ratio**: prendiamo come riferimento il rapporto canonico
    della **Battaglia di Hammerfist (900/300 = 3:1)**. A Rethmar, lo
-   spettro va da ~5.1:1 (disastro garantito, PG inattivi) a ~1.7:1
+   spettro va da ~4.4:1 (disastro garantito, PG inattivi) a ~2.0:1
    (leggendario, tutte le quest PG completate con successo).
 3. **PG-driven**: le scelte dei PG devono **materialmente** cambiare la
    bilancia delle forze. Senza di loro, Rethmar cade. Con loro al
@@ -239,11 +239,13 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 
 | Scenario | Orda | Difensori | Rapporto | Esito probabile |
 |---|---|---|---|---|
-| **Worst** (Ghostlord ostile, Xal'thor allea, 0 quest) | ~11.300 | 2.200 | **5.1:1** | Rethmar cade |
-| **Baseline** (Ghostlord morto/neutrale, 0 quest) | ~9.400 | 2.200 | **4.3:1** | Sconfitta quasi certa |
-| **Medio** (2-3 quest + sabotaggi parziali) | ~8.000 | 3.100 | **2.6:1** | Difficile ma vincibile con PG eroici |
-| **Ottimale** (tutte quest + Lhesper + Tower) | ~6.800 | 3.220 | **2.1:1** | Vittoria con perdite |
-| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~6.400 | 3.820 | **1.7:1** | Vittoria decisiva |
+| **Worst** (Ghostlord ostile, Xal'thor allea, 0 quest) | ~9.790 | 2.200 | **4.4:1** | Rethmar cade |
+| **Baseline** (Ghostlord morto/neutrale, 0 quest) | ~8.790 | 2.200 | **4.0:1** | Sconfitta quasi certa |
+| **Medio** (2-3 quest + sabotaggi parziali) | ~8.140 | 3.100 | **2.6:1** | Difficile ma vincibile con PG eroici |
+| **Ottimale** (tutte quest + Lhesper + Tower) | ~7.990 | 3.220 | **2.5:1** | Vittoria con perdite |
+| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~7.590 | 3.820 | **2.0:1** |
+
+Derivazione (ADR-0118): base 8.390 = orda all'arrivo del Day 42 nel ledger di SINCRONIZZAZIONE §3, poi i trigger di §4: Worst +1.000 +400; Baseline +400 (Ghostlord neutralizzato); Medio +400 −200 −150 −300; Ottimale +400 −200 −150 −150 −300; Leggendario −200 −150 −150 −300 (Ghostlord redento, nessun additivo). Vittoria decisiva |
 
 **Baseline narrativo**: Hammerfist = 900/300 = **3:1**, vinta con
 sacrifici (210 nani caduti su 300). Rethmar deve essere percepita come
@@ -291,5 +293,5 @@ al **Day 43**, primo Giorno d'assedio (ADR-0164).
   `Armate-SINCRONIZZAZIONE-CAMPAGNA.md` con waypoint AP corretti.
 
 <!-- storico -->
-R-151, 3/12/2026 (ADR-0164): assalto spostato al Day 43 (arrivo Day 42), cifre di Starsong +120, Dauth +300 e Ghostlord +1.000 dalle scelte di Jfs; §6 ricalcolato (Worst ~11.300). Baseline ~9.400 in attesa di card.
+R-151, 3/12/2026 (ADR-0164): assalto spostato al Day 43 (arrivo Day 42), cifre di Starsong +120, Dauth +300 e Ghostlord +1.000 dalle scelte di Jfs; §6 ricalcolato (Worst ~9.790). Baseline e scenari ricalcolati da 8.390 (card di Jfs 3/12).
 <!-- /storico -->

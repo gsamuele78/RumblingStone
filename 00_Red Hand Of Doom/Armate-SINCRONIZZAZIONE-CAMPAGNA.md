@@ -98,7 +98,7 @@ Numeri baseline partendo da **9.940 iniziali** (vedi
 - Collezionista: +300
 - PG sabotaggi: −200 a −800
 
-**Range a Rethmar**: **6.800 (PG ottimali) ↔ 11.300 (worst case)**.
+**Range a Rethmar**: **7.990 (PG ottimali) ↔ 9.790 (worst case)**.
 
 ---
 
