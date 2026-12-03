@@ -1038,11 +1038,11 @@ davanti a un pannello completato = **Benedizione della Cronaca** (§3).
   Piccolo colore, grande personaggio.
 
 ### 🔮 ARTEMIS — il predone davanti alla porta del Tempo
-> A6 **non** gli mostra la partita a scacchi di
-> Lathander/Mask: **quella visione non è mai stata giocata e Artemis non la
-> conosce**. I poteri «Luce di Lathander / Ombra di Mask» che porta li ha già
-> **dall'Anello** (reforging alla Forgia — scheda Ring), non da un dono
-> divino. Qui A6 è tutt'altro (sotto).
+> La partita a scacchi di Lathander e Mask, in A6, Artemis l'ha già vista:
+> è la visione giocata nel `DEF-0A` (Concentrazione CD 18, dieci minuti, solo
+> visione). I poteri «Luce di
+> Lathander / Ombra di Mask» li porta dall'Anello e dalla Colonna di Mithral,
+> non da un dono dell'affresco. Qui A6 è la lettura del Tempo (sotto).
 - Davanti ad **A6 (il Tempo)** l'Anello vibra sul caos temporale: Artemis
   **legge** la sovrapposizione −1000/1372 e capisce, prima di tutti, che il
   Topazio+Smeraldo stanno **aprendo una porta** (Sapienza Magica CD 18). È

@@ -156,7 +156,7 @@ conto»). → **il Piano del Fuoco (0B).**
 | Trovare il punto della parete (Cercare; i nani +2 per Esperto minatore, e prova automatica entro 3 m) `[INFERRED]` | 20 | §2 |
 | Rendere visibile il portale (Thorik con la Corona posa la mano) | auto `[CANONE — DM 2026-12-03]` | §2 |
 | Leggere le rune del portale e dell'Altare: Thorik | auto `[CANONE — DM 2026-12-03]` | §2, §4 |
-| Leggere le rune del portale e dell'Altare: gli altri (Decifrare Scritture, +2 di circostanza se Thorik legge con loro) `[INFERRED]` | 25 | §2, §4 |
+| Leggere le rune del portale e dell'Altare: gli altri (Decifrare Scritture; Thorik aiuta e facilita la prova) `[CANONE GIOCATO; scelta di Jfs 2026-12-03]` | 25 | §2, §4 |
 | Ricordare il Canto (Conoscenze storia; conoscenze bardiche) | 12; 10 | §2 |
 | Cantare il portale (Intrattenere canto, le due voci naniche) | 10 | §2 |
 | Canto fallito: scintille, 2d6 di fuoco a chi canta (Riflessi dimezza) `[INFERRED]` | 16 | §2 |
@@ -251,16 +251,22 @@ contro lo 0B]`.
 - All'Altare la Cintura della Devastazione riconosce la Forgia, e Moradin gli
   parla da solo (Scena 3). **La attiva qui** `[CANONE GIOCATO, LOG R1<!-- apparato --> r.60<!-- /apparato -->]`.
 - Fra le colonne può meditare e leggere la Sala come un corpo (Scena 4).
+- All'Altare, la sua *Benedizione della Forgia Eterna* porta le cariche della
+  Cintura da 3 a 4 e gli dà una carica gratuita sul 18-20 naturale
+  `[CANONE DM 2026-07-04]`. Il *Castigo del Drago* dei Bracieri non è qui: è
+  del primo rituale (`DEF-0B`).
 
 ### 🔮 ARTEMIS — l'unico che non è nano (Mercer lead)
 
 - Nel Canto può prendere la terza voce, la più alta (Scena 1).
 - La colonna nord, quella di mithral, risponde a chi non è nano (Scena 4).
-- Davanti ad A6 il suo anello pulsa per primo: il Tempo è la sua prova.
-- **Cosa non succede**: nessuna voce di Lathander o di Mask nella Sala. Il
-  dialogo delle due divinità e la loro benedizione nelle fonti sono esclusi
-  dal canone dell'arco `[INFERRED — escluso su indicazione del coordinatore;
-  base: DEF-2 §4 A6, che non lo contiene]`.
+- Davanti ad A6 il suo anello pulsa per primo: il Tempo è la sua prova. Se
+  medita dieci minuti (Concentrazione **CD 18**) ha la visione di Lathander e
+  Mask che giocano a scacchi con i PG come pedine `[CANONE GIOCATO — scheda S1
+  Anello r.78, DM 2026-09-25; scelta di Jfs 2026-12-03]`.
+- **Solo visione.** Non porta una benedizione né un potere: le due divinità
+  parlano e basta, e la «benedizione duale» di P2 non entra nell'arco `[CANONE
+  — scelta di Jfs 2026-12-03]`.
 
 ### 🌙 HELLA — il corpo che respira una volta
 
@@ -588,7 +594,6 @@ c'è più: al rito lo paga il Cuore, e Hella non perde livelli `[CANONE — DM,
 DEF-3<!-- apparato --> r.268-271<!-- /apparato -->]`. La terza prova resta senza nome: è il viaggio nel Tempo del
 `DEF-4`, e qui nessuno lo sa.
 
-**Il tocco della Forgia.** Chi tende la mano nel fuoco non si scotta. `[INFERRED — nessuna regola SRD rende immune al fuoco il tocco dell'Altare: effetto di canone narrativo, non quantificato in nessuna scheda; da confermare al regolista]`
 
 > **Read-aloud (Casa di Davide lead) — l'Altare, la mano di Thorik.** *La
 > corona batte sulla fronte così forte che il colpo arriva ai denti, e l'ascia
@@ -619,11 +624,12 @@ annunciato nella Scena 2 `[CANONE GIOCATO, DM 2026-12-03]`.
 > come un gatto verso un estraneo. Poi torna dritta. Il fuoco non ha niente da
 > dirti, per ora.*
 
-`[INFERRED — le fonti davano a Thorik e ad Artemis una «benedizione della
-Forgia» fino alla fine del Fuoco (RF 10, Aegis Fang *esplosione di fiamme*;
-per Artemis +1d6 di fuoco e una tempesta di fuoco 1/giorno, con Lathander e
-Mask). Furono date al tavolo? base: P2 PARTE1<!-- apparato --> r.466-540<!-- /apparato -->; nessun DEF le cita.
-Se no, restano fuori; se sì, al regolista]`
+**Che cosa dà l'Altare.** Solo a Tordek una benedizione propria, la
+*Benedizione della Forgia Eterna* (cariche 3→4, carica gratuita su 18-20
+naturale, *Frantumare* 1/giorno su critico) `[CANONE DM 2026-07-04; scheda
+Tordek r.216-231]`. A Thorik e ad Artemis l'Altare non dà una «benedizione
+della Forgia» a parte: i loro doni vengono dagli affreschi e dalle colonne
+(§4, §5) `[CANONE GIOCATO; scelta di Jfs 2026-12-03]`.
 
 **Il corpo posato.** I PG posano il corpo di Hella sul pavimento, **accanto
 all'Altare, sul lato sud** `[CANONE — DM 2026-10-18, G2-09]`.
@@ -848,10 +854,21 @@ Terra; P2 PARTE1<!-- apparato --> r.852-901<!-- /apparato --> la metteva qui]`
 > l'acqua in un mulinello. Il resto è pietra grezza. Artemis, l'anello ti
 > pulsa al dito, una volta sola, davanti a quel mulinello.*
 
-- **Interazione.** Nessuna prova, per ora: la lettura del Tempo di Artemis
-  (Sapienza Magica **CD 18**) è del `DEF-2` §4, A6, quando l'affresco è
-  all'80%.
-- **Sviluppi.** La visione di Lathander e Mask delle fonti è esclusa (§1).
+- **Interazione.** Artemis medita dieci minuti davanti all'affresco:
+  Concentrazione **CD 18**. Se riesce, ha la visione qui sotto. Chi altro
+  guarda l'abbozzo vede pietra grezza e un mulinello d'oro.
+- **Visione (solo Artemis, un giocatore, seconda persona).**
+
+> **Read-aloud (Mercer lead) — la visione di A6, scacchi.** *Artemis, l'anello
+> si fa freddo e caldo insieme, e la Sala non c'è più. Un tavolo enorme, due
+> dei seduti ai lati. Sul piano le pedine sono voi. Il dio dell'alba muove
+> Thorik con un dito di luce, quello dalla maschera d'argento muove te senza
+> guardarti. «Il caos crea occasioni, vecchio amico.» «E la luce svela quello
+> che è nascosto.» Ridono piano, come giocatori che si rispettano. Poi il
+> tavolo svanisce, e l'anello resta caldo un minuto.*
+
+- **Sviluppi.** Nessun bonus e nessuna benedizione, per scelta di Jfs
+  2026-12-03. L'affresco resta al 10% e si completa nel `DEF-2` §4, A6.
 
 ### A7 — «La Battaglia di Hammerfist» (SUD-EST · in tempo reale)
 
@@ -1141,7 +1158,8 @@ lo stesso.
 |---|---|---|
 | Altare (§7) | **3 Benedizioni** per PG, rinnovabili; il Mantello di Fiamma nel solo Piano del Fuoco `[INFERRED]` | ricchezza speciale (non-WBL) |
 | Altare, Tordek (§4) | la Cintura della Devastazione attivata: 4/giorno, +2d6 | già contata nella scheda |
-| Colonne (§4) | i doni delle colonne `[INFERRED]` | da decidere col regolista |
+| Colonna di Mithral (§4), Artemis | *Doppia Fiamma* (+1d6 fuoco e +1d6 freddo), *Passo d'Ombra* (1 ogni 5 round, 18 m), *Luce di Lathander*, +8 Conoscenze arcane e religioni, +2 Diplomazia, vista superiore `[CANONE GIOCATO — scheda Artemis; `04_Anello_S3_Caos_Ultimo_DM.html` r.88-91]` | già contati nella scheda |
+| Affreschi (§5), Thorik | A1 Cronaca +1 sacro (+2 per lui), A3 catarsi con guarigione minore 2d8+13, A7 *Bane* contro Fauci di Palude: +2 TxC, +3d6, critico ×4, 1/scontro, Volontà CD 22 `[CANONE GIOCATO — scheda Aegis Fang; scelta di Jfs 2026-12-03]` | già contati nella scheda |
 
 Gli oggetti di P2 PARTE2 §11 e i cambi di talento proposti là non entrano in
 questo master: nessun DEF li ha confermati.

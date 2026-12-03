@@ -31,7 +31,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | meditare 5 min, Concentrazione | 12 |
 | SCENA 4 | senza interruzioni, Concentrazione | 15 |
 | SCENA 5 | Thorgrim e la catarsi (TS Volontà | 17 |
-| SCENA 5 | del Tempo di Artemis (Sapienza Magica | 18 |
+| SCENA 5 | Concentrazione | 18 |
 | SCENA 7 | le fonti davano Tempra | 12 |
 | SCENA 7 | ltre 110 °F, Tempra | 15 |
 
@@ -61,6 +61,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 5 | gli affreschi, A4, il vetro che brucia | Mercer lead | 6 |
 | SCENA 5 | gli affreschi, A5, la parete vuota | LotR lead | 4 |
 | SCENA 5 | gli affreschi, A6, il ritratto incompiuto | Mercer lead | 3 |
+| SCENA 5 | la visione di A6, scacchi | Mercer lead | 7 |
 | SCENA 5 | gli affreschi, A7, al primo sguardo | Andor lead | 6 |
 | SCENA 5 | gli affreschi, A8, la cornice bianca | Casa di Davide lead | 3 |
 | SCENA 6 | davanti all'Altare, la voce | LotR lead, Casa di Davide support | 4 |
