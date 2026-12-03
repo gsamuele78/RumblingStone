@@ -3102,7 +3102,31 @@ repo scritto con altre parole.
 - **Verifica:** 68 test del file (3 senza il codice nuovo falliscono). Non eseguito: i due cron e lo script `piano_issue.sh` non sono mai girati su GitHub.
 - **Questioni aperte:** variabili `PIANO_APP_CLIENT_ID` e `DISTRIB_APP_CLIENT_ID` da impostare (Jfs); quattro card con i 21 nodi che attendono Jfs (consegnate dal coordinatore); R-069: Sourcery è tornato, resta Codex.
 
-### MS-0273 · 2026-12-03 · INDEX e piano LEVEL-DESIGN tornano a dire lo stesso stato
+### MS-0273 · 2026-12-03 · R-138: la prova a secco della distribuzione
+
+- **Data:** 2026-12-03
+- **PR:** #576
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione EarlRagnar78 app ruleset auto-merge dry-run
+- **Origine:** Jfs, 2/12 alle 14:39 e 15:06 (App, ruleset e auto-merge su EarlRagnar78); il coordinatore, 3/12, per la prova a vuoto.
+- **Testo:** il workflow `distribuzione.yml` parte solo a mano e rifiuta di girare se `dry_run` non è vero. Con il token della seconda App (variabili `DISTRIB_APP_CLIENT_ID` o, finché manca, `DISTRIB_APP_ID`; segreto `DISTRIB_APP_PRIVATE_KEY`, ambiente `piano`) `scripts/distribuzione_dry_run.py` legge `EarlRagnar78/Rumblingstone`, verifica auto-merge e squash attivi e, sul ramo main, la regola di PR obbligatoria e il divieto di force push, poi misura commit nostri, commit loro e file diversi. Esce 1 se una condizione manca. Il token arriva allo script dalla variabile `DISTRIB_TOKEN` (`--token` resta ma è sconsigliato: su argv si vede nei processi); a `git` va come intestazione `http.extraheader` fissata con `GIT_CONFIG_*`, non nell'URL, e a `gh` come `GH_TOKEN`. Senza token l'uscita è 2. Gli errori di `gh` riportano lo stderr con il token mascherato, e `rules/branches/main` si legge una sola volta. Nel workflow il checkout ha `persist-credentials: false`, e il passo `Misura` scrive l'esito su file, ne stampa il contenuto, lo aggiunge al riepilogo e solo allora esce con il codice dello script: con `tee` in pipe l'uscita 1 si sarebbe persa.
+- **Verifica:** sei test del file, quattro nuovi (token da ambiente e non su argv, uscita 2 senza token, stderr di `gh` senza token, regole di main lette una volta). Smoke del manifest: `--help`. Non eseguito su GitHub: il workflow deve stare su main prima che Jfs lo lanci da Actions.
+- **Questioni aperte:** Jfs lancia «Distribuzione (prova a secco)» dopo il merge e legge il riepilogo; la prima PR vera resta di R-138 e non prima del 2026-12-16. Limiti noti: i permessi dell'App non sono ristretti, e non lo saranno finché non c'è un primo run reale che dica quali servono. Se `allow_auto_merge` manca nella risposta, il messaggio dice «spento» ma il campo è ignoto (nel JSON è `null`). La divergenza è quella di main (checkout fissato su `ref: main`); una regola con attori di bypass passa comunque il controllo; il job ha `timeout-minutes: 10` e i comandi un timeout.
+
+### MS-0274 · 2026-12-03 · Il coordinatore conta i token prima di avviare thread in parallelo
+
+- **Data:** 2026-12-03
+- **PR:** #577
+- **ADR:** ADR-0163
+- **Nodo:** R-144
+- **Temi:** token consumi contatore thread parallelo coordinatore budget
+- **Origine:** Jfs, 3/12 alle 05:15: avviare da 2 a 4 thread insieme quando, sommati con il coordinatore, stanno dentro i token; un contatore totale richiamabile dal coordinatore; attivato in automatico sul piano e sull'avvio dei thread.
+- **Testo:** `get_session` dà per ogni sessione dell'account i token (ingresso, uscita, cache letta e scritta), il costo e il contesto usato; solo sulla sessione chiamante dà lo stato della finestra di 5 ore e il suo reset. Non si legge la quota residua: il costo è il prezzo equivalente dell'API e il limite settimanale si vede solo dopo che è scattato. `ccusage` e `/cost` leggono i transcript locali e ogni thread è un container a sé, quindi non bastano. `usage` è cumulativo: la spesa della settimana è la differenza dall'ultima istantanea prima del reset, dove manca la base conta per intero ed è «sovrastima». Regola, scritta come euristica: ATTENDI con finestra non «allowed», istantanea oltre 30 minuti o limite settimanale dopo il reset; altrimenti k thread sotto il 70% del budget a 31,6 $ l'uno (mediana degli 89 thread di `thread.tsv`), al più 4 e al più N. Budget 300 $ INFERRED; `calibra` lo ricava solo da un'istantanea presa mentre il limite è attivo. Il coordinatore non ha il repo: usa la copia di `--installa /mnt/project-files/consumi/`, verificata con `--check-copia`.
+- **Verifica:** 31 test unittest, 35 casi con i sottotest (`scripts/tests/test_contatore_token.py`), visti da pytest e da `unittest discover`. Prova su due record reali del 3/12: 76,98 $ su 300 $ (25,7%), entrambi sovrastimati, finestra «allowed», `verdetto 4` dà AVVIA 4.
+- **Questioni aperte:** mai girato nel flusso del coordinatore; il budget va ricalibrato al primo limite registrato; la mediana di 31,6 $ viene da un mese di thread; la copia in `/mnt` può restare indietro rispetto a `main`; il numero 0163 non è in `plans/adr-prenotati.json` perché questo ramo non scrive su main (lo dichiara la PR).
+
+### MS-0275 · 2026-12-03 · INDEX e piano LEVEL-DESIGN tornano a dire lo stesso stato
 
 - **Data:** 2026-12-03
 - **PR:** —
