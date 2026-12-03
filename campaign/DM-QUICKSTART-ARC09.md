@@ -12,18 +12,22 @@ APL = 13.
 > **↩ Carry-over dall'ARC-07 — echi del rituale P3B di Hella (T9)**: prima di
 > giocare ARC-09 verifica in `campaign/state.md` **come è stato risolto il
 > rituale di resurrezione di Hella** (ARC-07 P3B). Se un dono è stato
-> **rifiutato**, tre echi si propagano in questo arco e sono già agganciati
-> ai file bersaglio:
-> - **Tordek rifiuta il respiro** → veleni drow, **Fase 0 Notte dei Drow**
->   (`...FASE0-NOTTE-DEI-DROW-TESTO.md`).
-> - **Thorik / Artemis rifiutano** → prima ferita critica / primo 0 pf di
->   Hella (`08_.../ARC08-03-REGISTRO-PERDITE.md`).
-> - **Rifiuto totale** → 3 slot-dono vuoti della Collana = 3 quest opzionali
+> **rifiutato**, il suo seme resta dormiente e gli echi si propagano in questo
+> arco, già agganciati ai file bersaglio *(Doni v4-bis, DM 2026-09-12)*:
+> - **Tordek rifiuta l'Ancoraggio** → Hella senza Pelle di Adamantio, quindi
+>   **senza nessuna RD**: i drow di lama della **Fase 0 Notte dei Drow**
+>   (`...FASE0-NOTTE-DEI-DROW-TESTO.md` §1).
+> - **Thorik rifiuta il +2 di deflessione** (donato, la Corona scende a +1) →
+>   niente **Scudo del Custode**, niente Eco, e Aegis Fang lo giudica finché non rischia qualcosa di suo per
+>   lei; **Artemis rifiuta 1d6 di Eldritch Blast** → niente **Rovo Eldritch**
+>   (`08_.../ARC08-03-REGISTRO-PERDITE.md`, già dalla battaglia di Hammerfist).
+> - **Ogni seme dormiente** → una quest personale opzionale per colmarlo, e
+>   il dono si attiva all'indietro; con il **rifiuto totale** sono tre
 >   (`Arco-Post-Hammerfist-HOOKS-INTEGRATION-MASTER.md` §2).
 >
 > Tabella completa e default: `07_il Portale Della Forgia
-> Eterna/PortaleForgia-P3B-ResurrezioneHella-COMPLETO.md` §2-BIS «Il ramo del
-> rifiuto». Se il rituale non è ancora stato giocato, gioca i doni pieni
+> Eterna/ARC07-DEF-3-RESURREZIONE-HELLA.md` §5, «Il rifiuto — e cosa succede
+> alla Collana». Se il rituale non è ancora stato giocato, gioca i doni pieni
 > (nessun eco attivo).
 
 ---
@@ -124,7 +128,7 @@ di tutte le fasi).
 | Fase | File master | Arco temporale |
 |---|---|---|
 | P1 Hella | `P1A-Timeline-Quest-Hellas-*` + `P1B-Cerchio-Treant-*` + `P1C-Rituale-*` | Day 20-30 (finestra PG; P1B Day 22-28, P1C Day 25-30) |
-| P2 Rhest | `P2-RHEST-OVERVIEW.md` + `FASE1-4` + `ENCOUNTER-*` | Day 25-32 |
+| P2 Lhesper | `P2-LHESPER-OVERVIEW.md` + `FASE1-4` + `ENCOUNTER-*` | Day 25-32 |
 | P2A Torre | `P2A-Torre-PARTE1-4` + `STATBLOCCHI` per livello | Day 28-35 |
 | P2B Torneo Dauth | `P2B-Torneo-PARTE1-3` + `OTTO-PORTE` + `BATTLE-STATS` | Day 25-34 (finestra); Torneo Day 30-32 (fixed) |
 | P2C Mercante | `P2C-Salvatore-Mercante-TESTO.md` | Day 28-36 (subplot) |
@@ -148,7 +152,7 @@ di tutte le fasi).
 |---|---|
 | 19 | Hammerfist end — Fauci di Palude: ramo condizionale (D10), non ancora deciso — default fugge ferito, alternativa ucciso |
 | 20-22 | Karruk CR 10 pubblico |
-| 25-32 | Saarvith finestra PG (Rhest) |
+| 25-32 | Saarvith finestra PG (Lhesper) |
 | 28-32 | Emissario Red Hand → Ghostlord parley |
 | 28-35 | Zalkatar finestra PG (Torre) |
 | 30-32 | **Dauth fixed**: Zarim CR 12 Day 2 del torneo (Day 31), Xal'thor CR 14 Day 3 (Day 32) |
@@ -174,7 +178,7 @@ Dal `Armate-CALCOLI-ESERCITI-DINAMICI.md` §6:
 | Ottimale | 6.800 | 4.100 | 1.66:1 | Vittoria con perdite |
 | Leggendario | 6.400 | 4.700 | 1.36:1 | Vittoria decisiva |
 
-Il DM controlla lo scenario dai **trigger PG** (Rhest, Torre, Ghostlord,
+Il DM controlla lo scenario dai **trigger PG** (Lhesper, Torre, Ghostlord,
 Loxo revolt, Collezionista stop, Starsong/Dauth/Druidi alleanze) —
 tutti tracciati in `Armate-CALCOLI-ESERCITI-DINAMICI.md` §4 e §5.2.
 
@@ -197,7 +201,7 @@ flaggala `[CANONE — DM data]` e cita fonte (MM/FRCS/AP).
 ## §8.5 — Risorse di resurrezione nel Vale (protocollo morte PG — C3)
 
 > **Lotto C3 (2026-07-02).** Nota unica citata da tutte le sidebar "SE FALLISCONO"
-> (P1C, P2A-PARTE4, P2B-PARTE3, RHEST-FASE4, Ghostlord). Ad APL 13-14 la morte di
+> (P1C, P2A-PARTE4, P2B-PARTE3, LHESPER-FASE4, Ghostlord). Ad APL 13-14 la morte di
 > un PG **non deve** chiudere la campagna: deve **costare**.
 
 **Precedente in-fiction (vincolante)**: Hella è **già** stata resuscitata con il
@@ -216,7 +220,7 @@ ripetibile: nessun agente/PG può "riusarlo" (violazione di coerenza da flaggare
 **Regole d'oro del protocollo:**
 1. **In battaglia non si resuscita** (3.5 non ha *revivify*): un PG che cade in
    Fase 0-4 è fuori per la scena; il recupero avviene **dopo**, se il corpo è
-   salvato (le sidebar RHEST/Ghostlord notano i casi in cui il corpo è difficile
+   salvato (le sidebar LHESPER/Ghostlord notano i casi in cui il corpo è difficile
    da recuperare — fondo del lago, tana del Lich).
 2. **Ogni raise lascia un debito**, mai gratis: politico (Consiglio), religioso
    (Ilmater), o identitario (*reincarnate*). È il "costo, non stop".

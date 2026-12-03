@@ -51,6 +51,13 @@ regenerate via `dm.py recap --hype` / `dm.py handout`, never edit by hand.
 > niente di utile resta nello scratchpad di una sessione: prima di chiudere
 > entra nel repo.
 >
+> **Il lavoro che non è ancora su main** (PR aperte, rami, cartelle dei thread)
+> sta in [`plans/LAVORO-IN-CORSO.md`](plans/LAVORO-IN-CORSO.md), che si
+> rigenera con `python3 scripts/lavoro_in_corso.py --fetch` dal registro curato
+> `plans/lavoro-in-corso.json`; in Claude Code e in OpenCode il comando è
+> `/lavoro-in-corso`
+> ([ADR-0157](plans/adr/ADR-0157-il-lavoro-fuori-da-main-ha-una-pagina-dal-vivo.md)).
+>
 > **La storia dietro una scelta** (regressione, soluzione già provata) sta in
 > [`plans/MEMORIA-STORICA.md`](plans/MEMORIA-STORICA.md): si cerca con
 > `python3 scripts/memoria_storica.py --pr N | --adr N | --tema T | parole`.
@@ -62,6 +69,11 @@ regenerate via `dm.py recap --hype` / `dm.py handout`, never edit by hand.
 > che si risolve) lascia la sua voce nella coda del thread, e
 > `python3 scripts/memoria_coda.py DIR --thread "Titolo"` dice se manca
 > ([ADR-0138](plans/adr/ADR-0138-la-coda-della-memoria-storica-ha-un-cancello.md)).
+> Prima di togliere righe dalla memoria del progetto e prima di un merge,
+> `python3 scripts/memoria_custode.py verifica` dice quali righe tolte non
+> sono archiviate (`archivia` le scrive in coda), e l'agente
+> `custode-memoria` risponde da memoria del progetto, file storico e coda
+> ([ADR-0151](plans/adr/ADR-0151-la-memoria-del-progetto-ha-uno-specchio-e-un-custode.md)).
 
 > **DMs: start with `campaign/DM-CAMPAIGN-PLAYBOOK.md`**: session workflow,
 > worked examples, the `§0` dashboard and the new-group reset
@@ -113,16 +125,7 @@ Perché esistono: [ADR-0056](plans/adr/ADR-0056-una-norma-senza-misura-non-esist
    domanda. Dove la domanda è misurabile, la risposta è un **comando**, non
    un'impressione.
 
-   | Domanda della self-check | Come si risponde |
-   |---|---|
-   | 1 · Quale pilastro guida la scena? *(se «tutti» → riscrivi)* | `misura_craft` → `PILASTRO dichiarato (lead/support)` |
-   | 2 · Almeno un PG agisce, sceglie o riceve un'eco? | `--spotlight` (indicatore) |
-   | 3 · Ho scritto o fatto riemergere un'eco? | congegno `eco / conseguenze a distanza` |
-   | 4 · Sopravvive senza i numeri di serie — niente nomi presi in prestito? | **giudizio**, nessuna misura |
-   | 5 · Ogni PNG nominato ha un *Want* che non riguarda i PG? | congegno `grigio politico` |
-   | 6 · La rete d'indizi è ridondante, e la risposta sbagliata porta comunque da qualche parte? | congegni `nodo d'indizio` + `modi di fallimento` |
-   | 7 · **Qualche box è oltre il tetto?** *(→ taglia; vince il tetto)* | `misura_craft --box`, colonna `>12 righe` |
-   | 8 · Ho corretto ciò che la misura segnala, e rimisurato? Su un file che c'era già, il DM approva le modifiche una per una? | `ciclo_prosa.py segnala` (o `lotto`) → `misura` a ogni giro → `revisione` → `applica [--auto]` ([ADR-0077](plans/adr/ADR-0077-revisione-a-due-giri.md)) |
+   La tabella delle otto domande è sotto «La self-check della prosa (G4)» ed entra coi file di gioco.
 
 5. **`G5` · Prima di caricare, applica l'algoritmo a cinque domande di
    [`skills/ORCHESTRAZIONE.md`](skills/ORCHESTRAZIONE.md)**: canone (L0, sempre),
@@ -144,6 +147,19 @@ Perché esistono: [ADR-0056](plans/adr/ADR-0056-una-norma-senza-misura-non-esist
    `plans/contenuti-nei-rami.json`; (4) da che numero parto? `misura_craft` sui
    bersagli veri, non su un campione. `fase1.py --check` **esce 1** se stai per
    modificare un archivio che il repo dichiara tale.
+
+### La self-check della prosa (G4)
+
+   | Domanda della self-check | Come si risponde |
+   |---|---|
+   | 1 · Quale pilastro guida la scena? *(se «tutti» → riscrivi)* | `misura_craft` → `PILASTRO dichiarato (lead/support)` |
+   | 2 · Almeno un PG agisce, sceglie o riceve un'eco? | `--spotlight` (indicatore) |
+   | 3 · Ho scritto o fatto riemergere un'eco? | congegno `eco / conseguenze a distanza` |
+   | 4 · Sopravvive senza i numeri di serie — niente nomi presi in prestito? | **giudizio**, nessuna misura |
+   | 5 · Ogni PNG nominato ha un *Want* che non riguarda i PG? | congegno `grigio politico` |
+   | 6 · La rete d'indizi è ridondante, e la risposta sbagliata porta comunque da qualche parte? | congegni `nodo d'indizio` + `modi di fallimento` |
+   | 7 · **Qualche box è oltre il tetto?** *(→ taglia; vince il tetto)* | `misura_craft --box`, colonna `>12 righe` |
+   | 8 · Ho corretto ciò che la misura segnala, e rimisurato? Su un file che c'era già, il DM approva le modifiche una per una? | `ciclo_prosa.py segnala` (o `lotto`) → `misura` a ogni giro → `revisione` → `applica [--auto]` ([ADR-0077](plans/adr/ADR-0077-revisione-a-due-giri.md)) |
 
 ### Cosa carico, in base a cosa sto per fare
 
@@ -202,6 +218,36 @@ queste skill da solo: è questa sezione a instradarli.
 | `skills/rumblingstone-plans/` | convenzioni dell'archivio dei piani: INDEX, gate, ADR |
 | `skills/rumblingstone-debugging/` | debugging per root cause, **solo infrastruttura**; vendorizzata da obra/superpowers (MIT), ADR-0010 |
 | `skills/dnd-35-rules/` | meta-router legacy: rimanda alle skill qui sopra |
+
+### Gli agenti di `.claude/agents/`
+
+Quattordici agenti ([ADR-0146](plans/adr/ADR-0146-le-skill-di-prosa-si-caricano-per-vincolo.md)),
+ognuno con le sue skill precaricate. Li lancia il thread con lo strumento Agent
+(`subagent_type: "<nome>"`); un agente non ne avvia altri, quindi la catena la
+guida il thread. Ogni catena che cambia file finisce con `autore-documenti`, e
+la riga «Catena: a → b» nelle istruzioni del thread ferma push e PR finché
+manca una chiamata (`scripts/instradamento_agenti.py --cancello`).
+
+| Agente | Classe | Quando |
+|---|---|---|
+| `autore-prosa-gioco` | Autori | box read-aloud, handout, recap, dialoghi, introduzioni e appendici dei volumi |
+| `autore-master` | Autori | master DEF di un arco: stanze, incontri, tattiche, bottega |
+| `autore-documenti` | Autori | ADR, piani, guide, corpi di PR; la documentazione dopo ogni lavoro |
+| `integratore-dm` | Tecnici | `dm.py`, `dmcore`, plugin di sistema, server MCP, manifest degli strumenti |
+| `sviluppatore` | Tecnici | il resto di `scripts/`, CI, test, hook |
+| `piattaforma` | Tecnici | canali, versioni fissate, promozioni, rilasci, roadmap |
+| `cartografo` | Tecnici | mappe tattiche, Watabou, UVTT |
+| `impaginatore` | Tecnici | booklet, PDF, typst, licenze e gate d'uscita |
+| `art-director` | Tecnici | immagini, prompt, set coerenti |
+| `regolista` | Tecnici | statblock, schede, potenziamenti, arbitrati 3.5 e PF1e |
+| `sincronizzatore-giocato` | Tecnici | il giocato sul ramo di gruppo e il merge di main in quel ramo ([ADR-0149](plans/adr/ADR-0149-il-giocato-arriva-sul-ramo-di-gruppo-con-un-agente-e-una-misura.md)) |
+| `custode-memoria` | Tecnici | che cosa sanno memoria del progetto, file storico e coda; righe tolte da `MEMORY.md`, tetto della memoria, merge fermato dal custode ([ADR-0151](plans/adr/ADR-0151-la-memoria-del-progetto-ha-uno-specchio-e-un-custode.md)) |
+| `lettore-a-freddo` | Verificatori, sola lettura | lettura a freddo di prosa o master appena scritti |
+| `custode-canone` | Verificatori, sola lettura | coerenza con il canone della campagna e del 1372 DR |
+
+Un agente nuovo entra in questa tabella nella stessa PR: la CI lo controlla
+con `scripts/documentazione_allineata.py`
+([ADR-0153](plans/adr/ADR-0153-la-documentazione-segue-la-struttura.md)).
 
 ### Quando un agente risponde
 
@@ -315,32 +361,32 @@ resto è spento o caricato su richiesta.
 
 **Caricati su richiesta, senza chiedere al DM.** I tool MCP sono differiti
 (`ENABLE_TOOL_SEARCH`): un agente che ne ha bisogno li carica con `ToolSearch`
-e li usa. Le skill generiche (`engineering:*`, `docs:*`, `reflexion:*`,
-`anthropic-skills:*`) compaiono solo per nome: si invocano con `Skill` quando
-il compito lo chiede, e le skill `rumblingstone-*` hanno sempre la precedenza.
+e li usa. Le skill generiche rimaste (`pdf-viewer:*`, `review:*`, `tdd:*`) compaiono solo
+per nome: si invocano con `Skill` quando il compito lo chiede, e le skill
+`rumblingstone-*` hanno sempre la precedenza.
 
 | Server MCP | Quando si usa |
 |---|---|
 | `rumblingstone-tools` | i tool di `scripts/tools.manifest.json` (quanti sono lo dice `python3 scripts/tools_manifest.py --check`) ([ADR-0030](plans/adr/ADR-0030-server-mcp-sui-tool.md)). Gira in sola lettura: i tool che scrivono canone restano bloccati (ADR-0007) |
 | Canva, Fonts | immagini e tipografia (`rumblingstone-art-direction`, `rumblingstone-editoria`) |
-| Context7 | documentazione di librerie e di Typst |
 | Firecrawl | ricerche di lore e regole sul web |
-| Unstructured Transform | conversione da PDF a markdown, in alternativa a `converters/` |
 | Hugging Face | modelli e licenze dei pesi per la hero map ([ADR-0019](plans/adr/ADR-0019-licenza-dei-pesi-non-del-software.md)) |
-| draw.io, tldraw | diagrammi |
+| tldraw | diagrammi |
 | Serena | navigazione del codice |
 
 **Spenti in questo progetto**: Gmail, Google Drive, Tavily, arxiv, bioRxiv,
 r-btw. Gmail, Google Drive, Channel3, Clipkit, Mobbin, Microsoft Learn, MDN,
-Shutterstock, bioRxiv e pg-aiguide sono negati da `permissions.deny` di
-`.claude/settings.json`, che toglie i loro tool dal contesto (scelta del DM del
-2026-11-19, ADR-0140). Se un compito ne richiede uno, l'agente lo dice al DM,
+Shutterstock, bioRxiv, pg-aiguide, Unstructured Transform, Mem0, draw.io e
+Context7 sono negati da `permissions.deny` di `.claude/settings.json`, che
+toglie i loro tool dal contesto (scelte del DM del 2026-11-19, ADR-0140, e del
+2026-11-27, ADR-0158). Se un compito ne richiede uno, l'agente lo dice al DM,
 che lo riaccende con `/mcp` o togliendo la regola. I plugin dell'account che il
 repo non ha mai usato sono spenti con `enabledPlugins: false`: restano accesi
-`pdf-viewer`, `review` e `tdd`, più i nove di metodo di sviluppo (`sdd`, `sadd`,
-`engineering`, `reflexion`, `docs`, `fpf`, `ddd`, `recursive-decomposition`,
-`mcp`) riaccesi su scelta del DM (ADR-0140, punto 5). Lo stesso vale per i plugin spenti a livello globale: un agente non
-può accenderli da solo.
+solo `pdf-viewer`, `review` e `tdd`. I nove plugin di metodo di sviluppo
+(`sdd`, `sadd`, `engineering`, `reflexion`, `docs`, `fpf`, `ddd`,
+`recursive-decomposition`, `mcp`), riaccesi il 19/11, sono tornati spenti il
+27/11 per scelta di Jfs, e le venti skill di `anthropic-skills` sono `off`. Un
+agente non può accendere nessuno di questi da solo.
 
 **File generati e vendorizzati**: `.claudeignore` elenca ciò che l'agente non
 deve leggere, ma Claude Code non lo legge da solo: `scripts/claudeignore_deny.py`

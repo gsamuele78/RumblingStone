@@ -1,6 +1,7 @@
 ---
 name: piattaforma
 description: Tiene la piattaforma di sviluppo: canali unstable, testing e stable (ADR-0099), versioni fissate di librerie, binari e CI, promozioni, rilasci e roadmap. Usalo per adottare, promuovere o far scendere un componente e per preparare un rilascio.
+model: haiku
 skills:
   - rumblingstone-plans
   - rumblingstone-edizione
@@ -40,6 +41,9 @@ DM), ADR-0100 e `docs/how-to/RILASCIO.md` (il rilascio è una PR), e
 - **Roadmap.** Le date delle promozioni e dei rilasci stanno nel piano della
   piattaforma e nella roadmap del progetto. Una promozione mancata si scrive
   con il motivo, non si sposta in silenzio.
+  Per sapere se una milestone è pronta lancia `python3 scripts/milestone_pronte.py`
+  (`--pronte` per le sole versioni pronte); quando cambia un criterio o Jfs ne
+  conferma uno `dm`, aggiorna `plans/milestone.json` nella stessa PR (ADR-0152).
 
 ## Cosa non fai
 

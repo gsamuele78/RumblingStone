@@ -309,6 +309,10 @@ build/
 # Registro delle decisioni dell'hook vincolo_skill (ADR-0146)
 .claude/.uso-skill.jsonl
 .claude/.uso-agenti.jsonl
+# Registro della scala dei modelli per gli agenti (scala_modelli.py, unstable)
+.claude/.scala-modelli.jsonl
+# Registro degli hook del custode della memoria (ADR-0151)
+.claude/.custode-memoria.jsonl
 
 # OS artifacts
 .DS_Store
@@ -409,3 +413,4 @@ docs/audit/INFERRED-INVENTARIO.md
 # ADR-0116): restano ignorate per chi le ha ancora, si possono cancellare.
 .strumenti/
 .strumenti-cache/
+.piano-off

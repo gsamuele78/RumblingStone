@@ -164,6 +164,24 @@ La lezione per P1-P9: klein prende alla lettera anche gli aggettivi
 forti, e il danno va descritto per causa e materia (calli, screpolature,
 resina), non per gravità.
 
+### Semi 0-2, FLUX 3 e la chiusura del D2 (29/11 e 3/12)
+
+Su Kaggle (T4) sono girati tre modi per tre semi: la sola didascalia v5, il
+prompt di Gemini con l'immagine di Gemini, la didascalia v5 con l'immagine di
+Gemini. L'ultimo è il migliore dei FLUX: su tre semi su tre Vanna tiene la
+cornice della porta, che il prompt di Gemini con l'immagine perdeva sempre, e
+la Ruota ha la struttura al centro. Tutti e due i modi con immagine ricalcano
+Gemini. Sul Drappo restano dieci-dodici figure invece di nove. FLUX 3 Image
+Klein (int8, 36-61 secondi a immagine) dà le nove figure su un seme solo,
+con una tela più antica ma una piazza povera; il suo riscrittore Qwen 9B sul
+T4 si ferma per un errore di tipo (bf16), sei immagini su sei. Il conto, mio
+e non cieco, è in `/mnt/project-files/drappo-flux-kaggle-2026-11-29/RISULTATI.md`.
+
+Il 3/12 il DM, sulla card, ha chiuso il D2 con A: le diciotto immagini di
+Gemini restano canone, Vanna compresa. Questo ADR resta la regola per le
+immagini nuove fatte con klein; l'immagine guida serve solo a rifare
+un'immagine che esiste già.
+
 ## Le conseguenze
 
 - Un prompt per klein costa di più da scrivere: 180-200 parole invece di 70,

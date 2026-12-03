@@ -11,6 +11,8 @@
 # Cosa scrive in <cartella> (default: la cartella che contiene il repo):
 #   CLAUDE.md               corto, rimanda al repo (progressive disclosure)
 #   .claude/settings.json   quello del repo, con l'hook a percorso assoluto
+#                           e, dopo una build delle skill riuscita, le copie
+#                           annidate «<repo>:<skill>» spente (skillOverrides)
 #   .mcp.json               rumblingstone-tools a percorso assoluto
 #   .claude/agents          collegamento agli agenti del repo (ADR-0146)
 # Non sovrascrive file che non ha scritto lui (marcatore in
@@ -48,7 +50,7 @@ if scrivibile "${DEST}/CLAUDE.md"; then
 - Lavora dentro \`${REL}/\`: i comandi del repo partono da lì.
 - Le regole di \`${REL}/AGENTS.md\` (instradamento delle skill, regole d'oro) arrivano da sole da \`${REL}/.claude/rules/\` quando apri un file del repo, ognuna sui file a cui serve (ADR-0141): non serve leggere AGENTS.md intero.
 - Prima di modificare qualunque file del repo: \`python3 scripts/fase1.py <bersagli>\` (regola G6), anche se le regole non sono ancora arrivate.
-- Per riprendere un lavoro: \`${REL}/MEMORIA.md\`. Per la storia di una scelta: \`python3 scripts/memoria_storica.py --tema T\` (dal repo).
+- Per riprendere un lavoro: \`${REL}/MEMORIA.md\`. Per il lavoro in corso fuori da main: \`${REL}/plans/LAVORO-IN-CORSO.md\` (\`python3 scripts/lavoro_in_corso.py --fetch\` o \`/lavoro-in-corso\`). Per la storia di una scelta: \`python3 scripts/memoria_storica.py --tema T\` (dal repo).
 - I tool del DM sono nel server MCP \`rumblingstone-tools\` (sola lettura, ADR-0030).
 - Prima di scrivere testo, chi lo legge? Un giocatore: skill \`rumblingstone-narrative-style\` e i suoi quattro references obbligatori, o l'agente \`autore-prosa-gioco\`; il repo: \`rumblingstone-prosa-documenti\`; codice: nessuna skill di prosa. Poi si sommano quelle del compito (albero: \`${REL}/skills/ORCHESTRAZIONE.md\`, agenti: \`${REL}/.claude/agents/\`). Un hook ferma la prosa di gioco scritta senza la sua skill (ADR-0146).
 - Le skill del repo si ricostruiscono all'avvio; lo stato è in \`${REL}/.claude/.skills-sync-status\`.
@@ -60,7 +62,7 @@ fi
 
 if scrivibile "${DEST}/.claude/settings.json"; then
   python3 - "${REPO}" "${DEST}/.claude/settings.json" << 'EOF'
-import json, os, shlex, sys
+import json, os, re, sys
 from pathlib import Path
 repo, out = Path(sys.argv[1]), Path(sys.argv[2])
 cfg = json.loads((repo / ".claude" / "settings.json").read_text(encoding="utf-8"))
@@ -68,7 +70,7 @@ for gruppi in cfg.get("hooks", {}).values():
     for gruppo in gruppi:
         for h in gruppo.get("hooks", []):
             if h.get("type") == "command":
-                h["command"] = h["command"].replace("$CLAUDE_PROJECT_DIR", shlex.quote(str(repo)))
+                h["command"] = h["command"].replace("$CLAUDE_PROJECT_DIR", re.sub(r'([\\"$`])', r"\\\1", str(repo)))
 # Le regole Read ancorate («/x») valgono dalla cartella del progetto: qui il
 # progetto è la cartella che contiene il repo, quindi si aggiunge il suo nome
 # (ADR-0142). Quelle «**/x» valgono a ogni livello e restano come sono.
@@ -108,7 +110,7 @@ MARCA_UTENTE="${CASA_CLAUDE}/.generato-da-rumblingstone"
 mkdir -p "${CASA_CLAUDE}"
 if [ ! -e "${CASA_CLAUDE}/settings.json" ] || { [ -f "${MARCA_UTENTE}" ] && grep -qxF settings.json "${MARCA_UTENTE}"; }; then
   python3 - "${REPO}" "${CASA_CLAUDE}/settings.json" << 'EOF'
-import json, shlex, sys
+import json, re, sys
 from pathlib import Path
 repo, out = Path(sys.argv[1]), Path(sys.argv[2])
 cfg = json.loads((repo / ".claude" / "settings.json").read_text(encoding="utf-8"))
@@ -116,7 +118,7 @@ for gruppi in cfg.get("hooks", {}).values():
     for gruppo in gruppi:
         for h in gruppo.get("hooks", []):
             if h.get("type") == "command":
-                h["command"] = h["command"].replace("$CLAUDE_PROJECT_DIR", shlex.quote(str(repo)))
+                h["command"] = h["command"].replace("$CLAUDE_PROJECT_DIR", re.sub(r'([\\"$`])', r"\\\1", str(repo)))
 # A livello utente «/x» varrebbe dalla cartella ~/.claude: le regole ancorate
 # diventano assolute, «//percorso/del/repo/x».
 perm = cfg.get("permissions", {})
@@ -149,6 +151,28 @@ utente+=("~/.claude.json")
 if [ -z "${RS_SALTA_SKILL:-}" ] && python3 -c "import yaml" 2>/dev/null; then
   if (cd "${REPO}" && ./scripts/build-skills.sh >/tmp/rumblingstone-skill-build.log 2>&1); then
     utente+=("skill")
+    # Con le copie in ~/.claude/skills le skill entrano due volte: anche le
+    # copie annidate «<repo>:<skill>» del clone (18.619 caratteri, -8.420
+    # token a chiamata con queste spente, misura del 27/11). Si spengono solo
+    # dopo una build riuscita, e solo nel settings.json che abbiamo scritto
+    # noi; gli skillOverrides che ci sono già restano come sono.
+    # Dal 22/11 i thread leggono il settings di ~/.claude, non quello di
+    # ${DEST}: le chiavi vanno in entrambi, se li abbiamo scritti noi.
+    bersagli=()
+    [[ " ${scritti[*]} " == *" settings.json "* ]] && bersagli+=("${DEST}/.claude/settings.json")
+    [[ " ${utente[*]} " == *" ~/.claude/settings.json "* ]] && bersagli+=("${CASA_CLAUDE}/settings.json")
+    for bersaglio in "${bersagli[@]}"; do
+      python3 - "${REPO}" "${bersaglio}" << 'EOF'
+import json, sys
+from pathlib import Path
+repo, out = Path(sys.argv[1]), Path(sys.argv[2])
+cfg = json.loads(out.read_text(encoding="utf-8"))
+sostituzioni = cfg.setdefault("skillOverrides", {})
+for cartella in sorted((repo / "skills").glob("*/SKILL.md")):
+    sostituzioni.setdefault(f"{repo.name}:{cartella.parent.name}", "off")
+out.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+EOF
+    done
   else
     echo "claude-progetto: skill non costruite, vedi /tmp/rumblingstone-skill-build.log"
   fi

@@ -115,6 +115,11 @@ OPZIONALI = (
          "  macOS          xcode-select --install",
          "senza git il repo non si clona: in pratica c'e' sempre, ed e' l'unico "
          "di questo gruppo che non ha un ripiego vero."),
+    _opz("claude", "eseguire i casi fissi degli agenti (`prove_skill.py esegui`, ADR-0148)",
+         "  npm install -g @anthropic-ai/claude-code\n"
+         "  (o l'installatore di https://claude.com/claude-code)",
+         "senza la CLI i casi non si eseguono, ma `prove_skill.py controlla --agenti`, "
+         "`esempi`, `valuta` e `cricchetto` girano lo stesso; la CI non la usa."),
     _opz("gh", "il workflow Release: allineare le note dei rilasci pubblicati al "
                "CHANGELOG (`release_notes.py sync`, ADR-0100)",
          "  sui runner di GitHub c'e' gia'\n"
@@ -258,6 +263,18 @@ LIBRERIE = (
         obbligatoria=True,
         ripiego="nessuno: `misura_resa.py` esce con 2 e la CI lo installa. Le mappe "
                 "si disegnano e si renderizzano senza.",
+    ),
+    # ADR-0154: le metriche dell'instradamento (F1, kappa, baseline) sono di
+    # scikit-learn, fissata in requirements-dev.txt (canale testing, ADR-0099).
+    Libreria(
+        nome="scikit-learn", modulo="sklearn",
+        a_cosa_serve="le metriche di `eval_metriche.py` per l'instradamento degli "
+                     "agenti e la raccolta dei casi (macro-F1, kappa di Cohen, "
+                     "DummyClassifier)",
+        installa="  pip install -r requirements-dev.txt",
+        obbligatoria=False,
+        ripiego="nessuno: `instradamento_agenti.py --eval` e `raccogli_casi_agenti.py` "
+                "non misurano senza; l'hook dei prompt gira lo stesso.",
     ),
     Libreria(
         nome="torch", modulo="torch",

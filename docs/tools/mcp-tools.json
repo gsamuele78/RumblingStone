@@ -2966,15 +2966,15 @@
     },
     {
       "name": "prove_skill",
-      "description": "«Questa skill ha le sue prove con trappola, e la versione nuova inventa meno della vecchia?»\n\nLe prove con trappola delle skill (ADR-0114): controlla la forma dei casi in skills/<nome>/evals/ (quella di claude plugin eval), prepara il piano alla cieca di una prova A/B vecchia/nuova e ne scrive l'esito con il test del segno. Non chiama modelli: le esecuzioni le fa un workflow o claude plugin eval.",
+      "description": "«Questa skill ha le sue prove con trappola, e la versione nuova inventa meno della vecchia?»\n\nLe prove con trappola delle skill (ADR-0114): controlla la forma dei casi in skills/<nome>/evals/ (quella di claude plugin eval), prepara il piano alla cieca di una prova A/B vecchia/nuova e ne scrive l'esito con il test del segno. Non chiama modelli: le esecuzioni le fa un workflow o claude plugin eval. Dal ADR-0148 anche gli agenti di .claude/agents/: casi in .claude/agent-evals/<agente>/<caso>/ con almeno un giudice deterministico (regex, tool_used, tool_order, file_exists) ed esempi fissi buona/cattiva; esempi controlla in CI che ogni giudice promuova la buona e bocci la cattiva; valuta giudica un'esecuzione registrata senza modelli; impronta lega agente, skill precaricate e casi; esegui lancia claude -p --agent (costa token, mai in CI); registra scrive l'esito in .claude/agent-evals/ESITI.jsonl; cricchetto chiede, per ogni agente toccato dal diff, un esito con l'impronta nuova non peggiore del precedente (testing: avvisa; --rigoroso: blocca).",
       "use_case": "«Questa skill ha le sue prove con trappola, e la versione nuova inventa meno della vecchia?»",
-      "invocation": "python3 scripts/prove_skill.py controlla",
+      "invocation": "python3 scripts/prove_skill.py controlla [--agenti] | esempi | valuta CASO ESECUZIONE | impronta | esegui | registra | cricchetto",
       "inputSchema": {
         "type": "object",
         "properties": {
           "comando": {
             "type": "string",
-            "description": "controlla · prepara · esito"
+            "description": "controlla · prepara · esito · valuta · esempi · impronta · esegui · registra · cricchetto"
           },
           "minimo": {
             "type": "integer",
@@ -2999,6 +2999,57 @@
           "giudizi": {
             "type": "string",
             "description": "File dei giudizi dentro --piano (esito)."
+          },
+          "agenti": {
+            "type": "boolean",
+            "description": "Con controlla: i casi degli agenti in .claude/agent-evals/."
+          },
+          "agente": {
+            "type": "string",
+            "description": "Agente su cui lavorare (esempi, impronta, esegui, registra, cricchetto)."
+          },
+          "caso": {
+            "type": "string",
+            "description": "Con esegui: solo questi casi; ripetibile."
+          },
+          "modello": {
+            "type": "string",
+            "description": "Con esegui e registra: il modello usato."
+          },
+          "effort": {
+            "type": "string",
+            "description": "Con esegui e registra: l'effort di claude -p; esegui lo scrive in effort.txt, registra nell'esito.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "cartella-lavoro": {
+            "type": "string",
+            "description": "Con esegui: il git worktree usa e getta dove l'agente lavora (obbligatorio)."
+          },
+          "esecuzioni": {
+            "type": "string",
+            "description": "Con registra: la cartella scritta da esegui."
+          },
+          "data": {
+            "type": "string",
+            "description": "Con registra: la data dell'esito."
+          },
+          "nota": {
+            "type": "string",
+            "description": "Con registra: una nota libera."
+          },
+          "base": {
+            "type": "string",
+            "description": "Con cricchetto: il ref di confronto (default origin/main)."
+          },
+          "rigoroso": {
+            "type": "boolean",
+            "description": "Con cricchetto: esce 1 invece di avvisare."
           }
         },
         "required": [
@@ -3008,12 +3059,14 @@
       },
       "outputs": [
         "<uscita>/piano.json",
-        "<piano>/ESITO.md"
+        "<piano>/ESITO.md",
+        ".claude/agent-evals/ESITI.jsonl",
+        "<uscita>/<caso>/ (risposta.md, trace.jsonl, files/, cli.txt)"
       ],
       "exit_codes": {
-        "0": "casi in forma, o la nuova non peggiora",
-        "1": "un caso malformato, o la nuova peggiora gli inventati senza marca",
-        "2": "errore d'uso"
+        "0": "casi in forma, giudici che discriminano, esito non peggiore",
+        "1": "un caso malformato, un giudice che non discrimina, un'esecuzione fallita, o (con --rigoroso) un agente toccato senza esito valido",
+        "2": "errore d'uso, git diff fallito o --cartella-lavoro uguale al repo"
       },
       "deterministic": true
     },
@@ -3642,6 +3695,73 @@
       "deterministic": true
     },
     {
+      "name": "contatore_token",
+      "description": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»\n\nTiene un registro delle istantanee di get_session, somma token e costo della settimana su tutti i thread e dice al coordinatore se può avviare da 2 a 4 thread insieme (euristica sul costo equivalente API).",
+      "use_case": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»",
+      "invocation": "python3 scripts/contatore_token.py (registra FILE... | stato | verdetto N | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registra": {
+            "type": "string",
+            "description": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
+          },
+          "stato": {
+            "type": "string",
+            "description": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
+          },
+          "verdetto": {
+            "type": "string",
+            "description": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
+          },
+          "calibra": {
+            "type": "string",
+            "description": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Registro JSONL."
+          },
+          "ora": {
+            "type": "string",
+            "description": "Istante ISO invece di adesso (test)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configurazione; default plans/contesto/consumi.json."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Con calibra, scrive il budget nella configurazione."
+          },
+          "installa": {
+            "type": "string",
+            "description": "Copia lo script in DIR con sha256 in testa (per il coordinatore, senza repo)."
+          },
+          "check-copia": {
+            "type": "string",
+            "description": "Esce 1 se la copia non corrisponde al sorgente."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "/mnt/project-files/consumi/registro.jsonl"
+      ],
+      "exit_codes": {
+        "0": "ok, o verdetto AVVIA",
+        "1": "copia non corrispondente (--check-copia)",
+        "2": "input illeggibile",
+        "3": "verdetto ATTENDI, o calibra senza segnali di limite"
+      },
+      "deterministic": true
+    },
+    {
       "name": "contenuti_nei_rami",
       "description": "«Si e' perso qualcosa nelle PR chiuse o nei commit spinti dopo un merge, che su main non e' mai arrivato?»\n\nI file che esistono in un ramo o in una PR, chiuse comprese, e mai su main ne' per nome ne' per contenuto. Ogni riga deve avere un posto nel registro plans/contenuti-nei-rami.json; quelle senza posto sono il lavoro perso che si cerca (lotto 4i-2). Con --righe confronta riga per riga i rami nominati: vede le correzioni a file che main ha gia', che il controllo sui file non vede (lotto 4j-5).",
       "use_case": "«Si e' perso qualcosa nelle PR chiuse o nei commit spinti dopo un merge, che su main non e' mai arrivato?»",
@@ -3798,6 +3918,34 @@
       "deterministic": true
     },
     {
+      "name": "distribuzione_dry_run",
+      "description": "«EarlRagnar78 è pronto a ricevere la PR di allineamento?»\n\nProva a secco della distribuzione su EarlRagnar78/Rumblingstone (R-138, ADR-0162): con il token della seconda App legge il repo, verifica auto-merge, squash e regole di main, misura commit e file che separano i due alberi. Non scrive niente; esce 1 se una condizione manca.",
+      "use_case": "«EarlRagnar78 è pronto a ricevere la PR di allineamento?»",
+      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_dry_run.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Token dell'App su EarlRagnar78; meglio la variabile DISTRIB_TOKEN (su argv si vede nei processi)."
+          },
+          "dest": {
+            "type": "string",
+            "description": "Repo di destinazione."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "condizioni di merge e regole di main a posto",
+        "1": "una condizione manca o la lettura è fallita",
+        "2": "token assente"
+      },
+      "deterministic": false
+    },
+    {
       "name": "dm",
       "description": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»\n\nEntrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
@@ -3844,6 +3992,48 @@
         "0": "ok",
         "1": "errore del sottocomando",
         "2": "errore uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "documentazione_allineata",
+      "description": "«Questa PR aggiunge struttura che nessun indice cita? Quanto debito di documentazione ha il repo? Questa settimana serve chiamare autore-documenti?»\n\nLa documentazione segue la struttura (ADR-0153): un agente, uno script, un workflow o un hook aggiunti rispetto a una revisione sono citati nel loro indice (AGENTS.md, docs/INDEX.md, GUIDA-CONFIGURAZIONE-CLAUDE.md), o esce 1; con --debito conta tutto il repo, gli ADR fuori indice di validate_docs e l'ultimo ADR citato in ARCHITETTURA.md, e con --check lo confronta con il tetto di plans/debito-documentazione.json. Con --attiva (la routine del lunedì) dice se serve chiamare autore-documenti, perché e con quale lista di lavoro, e stima il costo in token; esce sempre 0.",
+      "use_case": "«Questa PR aggiunge struttura che nessun indice cita? Quanto debito di documentazione ha il repo? Questa settimana serve chiamare autore-documenti?»",
+      "invocation": "python3 scripts/documentazione_allineata.py --rispetto-a origin/main",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rispetto-a": {
+            "type": "string",
+            "description": "Solo gli elementi aggiunti rispetto a questa revisione (CI sulle PR)."
+          },
+          "debito": {
+            "type": "boolean",
+            "description": "Tutto il repo."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Con --debito: uscita JSON."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Con --debito: esce 1 se il totale supera il tetto."
+          },
+          "attiva": {
+            "type": "boolean",
+            "description": "Se serve un'attivazione di autore-documenti: motivi, lista di lavoro e stima_token (esce 0; leggere il campo attiva)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "niente di nuovo scoperto, o debito entro il tetto; con --attiva sempre",
+        "1": "un elemento nuovo non citato, o debito oltre il tetto",
+        "2": "errore d'uso (revisione inesistente, git assente, tetto illeggibile)"
       },
       "deterministic": true
     },
@@ -3903,6 +4093,48 @@
         "0": "ok",
         "1": "eco mancante o incompleta (con --check)",
         "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "eval_componenti",
+      "description": "«Le misure di tutti i componenti sono ancora al loro tetto, e nessuno l'ha abbassato a mano?»\n\nLotto E1 (scelta di Jfs del 2026-11-27): il runner unico delle misure dei componenti sul registro plans/eval/componenti.json, sul modello del registro dei task di lm-eval-harness e OpenAI evals. Ogni voce dichiara componente, set, comando (argv senza shell), metriche (percorso nel JSON d'uscita e verso), tetto e canale di ADR-0099; il tetto che il set scrive già si punta con dal_set e non si copia. Esegue ogni voce, confronta interi e frazioni «a/b» esatte con fractions.Fraction e stampa la tabella componente, metrica, valore, tetto, esito. Cricchetto: un tetto peggiorato rispetto a REF (default origin/main, se esiste) esce 1, salvo la riga di rimessa di raccogli_casi_agenti.py applica nella nota del tetto. Prime voci: instradamento_agenti (giusti, indulgenti, macro-F1 sul test) e instradamento_skill (omissioni, violazioni, conflitti L1). Solo stdlib: scikit-learn lo importa il componente, nel suo processo.",
+      "use_case": "«Le misure di tutti i componenti sono ancora al loro tetto, e nessuno l'ha abbassato a mano?»",
+      "invocation": "python3 scripts/eval_componenti.py [--json] [--solo ID] [--check-registro] [--rispetto-a REF]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Il rapporto macchina."
+          },
+          "solo": {
+            "type": "string",
+            "description": "Esegue una voce sola, per id."
+          },
+          "check-registro": {
+            "type": "boolean",
+            "description": "Valida la forma del registro (campi, canali, file, tetti) senza eseguire niente."
+          },
+          "rispetto-a": {
+            "type": "string",
+            "description": "Il ref git dei tetti di confronto per il cricchetto; se non esiste il controllo si salta."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Il registro delle voci."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "tutte le metriche al tetto o sopra, nessun tetto peggiorato",
+        "1": "una metrica sotto il tetto, o un tetto peggiorato rispetto a REF",
+        "2": "comando fallito, uscita non JSON o senza il percorso, voce o registro malformati"
       },
       "deterministic": true
     },
@@ -4067,7 +4299,7 @@
     },
     {
       "name": "instradamento_agenti",
-      "description": "«Il thread chiama l'agente giusto per questo lavoro?»\n\nGli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; a fine turno registra se gli agenti sono stati chiamati (ADR-0146).",
+      "description": "«Il thread chiama l'agente giusto per questo lavoro?»\n\nGli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
       "use_case": "«Il thread chiama l'agente giusto per questo lavoro?»",
       "invocation": "python3 scripts/instradamento_agenti.py --riepilogo",
       "inputSchema": {
@@ -4096,6 +4328,22 @@
           "riepilogo": {
             "type": "boolean",
             "description": "Suggerimenti dati e quanti seguiti."
+          },
+          "eval": {
+            "type": "boolean",
+            "description": "Misura il primo agente suggerito contro il set d'oro, per split dev, test e tutto (accuracy con Wilson, indulgente, macro-F1, baseline maggioritaria, matrice, P/R/F1)."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Cricchetto sullo split test: esce 1 se giusti, giusti indulgenti o macro-F1 scendono sotto il tetto del set d'oro; avvisa se salgono."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Con --eval: l'uscita in JSON, identica byte per byte fra due esecuzioni."
+          },
+          "oro": {
+            "type": "string",
+            "description": "Il set d'oro da usare."
           }
         },
         "required": [],
@@ -4106,7 +4354,7 @@
       ],
       "exit_codes": {
         "0": "passa (con o senza suggerimento)",
-        "1": "deroga senza motivo",
+        "1": "deroga senza motivo; --check: regressione sotto il tetto o tetto mancante",
         "2": "push o PR bloccati (--cancello)"
       },
       "deterministic": true
@@ -4193,6 +4441,61 @@
         "2": "errore d'uso"
       },
       "deterministic": true
+    },
+    {
+      "name": "lavoro_in_corso",
+      "description": "«Che lavoro c'è in sviluppo, dove sta (PR, rami, cartelle dei thread) e che cosa aspetta me?»\n\nL'istantanea dal vivo del lavoro in sviluppo fuori da main, complementare a MEMORIA.md (che resta il cancello deterministico di ciò che è su main). Legge il registro curato plans/lavoro-in-corso.json (filoni con thread, PR, rami, cartelle condivise, che cosa aspettano, il passo dopo), le PR aperte dalla REST di GitHub o da --pr-json (formato REST o gh pr list --json), i rami di origin e le cartelle di primo livello di /mnt/project-files (solo nome, data e primo titolo del LEGGIMI). Attacca una PR a un filone per numero, ramo o thread=cmsg_… nel corpo; segnala PR, rami claude/* recenti e cartelle senza filone, PR del registro non più aperte, PR ferme da oltre 30 giorni e filoni non aggiornati da 14. Conta anche i canali di ADR-0099 (stable, testing, unstable…) dalle tabelle di §2 di plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md, scritte a mano fino al lotto P1, e il campo facoltativo canale dei filoni. Scrive plans/LAVORO-IN-CORSO.md. --check valida solo il registro, offline.",
+      "use_case": "«Che lavoro c'è in sviluppo, dove sta (PR, rami, cartelle dei thread) e che cosa aspetta me?»",
+      "invocation": "python3 scripts/lavoro_in_corso.py [--fetch] [--offline] [--stdout|--json] | --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "boolean",
+            "description": "Valida solo il registro, offline e deterministico; esce 1 sugli errori."
+          },
+          "pr-json": {
+            "type": "string",
+            "description": "PR aperte da file (REST /pulls o gh pr list --json number,title,headRefName,isDraft,updatedAt,url,body) invece della rete."
+          },
+          "offline": {
+            "type": "boolean",
+            "description": "Niente rete: le PR non si leggono e la pagina lo dice."
+          },
+          "fetch": {
+            "type": "boolean",
+            "description": "Prima scarica i rami di origin (rete)."
+          },
+          "mnt": {
+            "type": "string",
+            "description": "La cartella condivisa dei thread (default /mnt/project-files se esiste)."
+          },
+          "giorni": {
+            "type": "integer",
+            "description": "Finestra di rami e cartelle ed età massima di un filone."
+          },
+          "stdout": {
+            "type": "boolean",
+            "description": "La pagina a video, senza scrivere il file."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Il rapporto in JSON, senza scrivere il file."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "plans/LAVORO-IN-CORSO.md",
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "pagina scritta (anche con la rete giù: lo dice la pagina) o registro valido (--check)",
+        "1": "registro illeggibile o malformato",
+        "2": "uso errato"
+      },
+      "deterministic": false
     },
     {
       "name": "lessico_regole",
@@ -4395,6 +4698,58 @@
       "deterministic": true
     },
     {
+      "name": "memoria_custode",
+      "description": "«Sto per togliere righe dalla memoria del progetto o per fare il merge di un thread: ogni riga tolta è archiviata da qualche parte, e che cosa sanno insieme memoria, file storico e coda di questo tema?»\n\nADR-0151: la memoria del progetto dei thread (MEMORY.md e note, cartella fuori dal repo) ha uno specchio e un custode. specchia scrive un'istantanea completa con MANIFEST.json (sha256) in /mnt/project-files/memoria-progetto-specchio/ quando il contenuto cambia, in modo atomico e con un lucchetto. verifica confronta la memoria con l'ultima istantanea: ogni riga tolta deve avere i suoi gettoni nel repo, nel file storico o in coda, e le sue parole sparite (al più 2) in una voce MS o di coda (almeno il 70%); esce 1 se no, o se MEMORY.md supera 16 KB, e se passa fa avanzare l'istantanea; tetto di 12 KB e forma della coda sono avvisi. archivia scrive in coda la voce con le righe tolte (rifiuta le righe con termini riservati o email, che restano nello specchio) e fallisce chiuso, uscita 1 senza toccare la coda, se RISERVATI.txt manca, è vuoto o non si legge; verifica lo dice fra gli avvisi, insieme ai link [[nome]] rotti fra le note (leciti, non cambiano l'uscita). cerca risponde da memoria del progetto, file storico e coda con il campo fonte, e per ogni nota trovata aggiunge le note collegate a un passo con [[nome]], in uscita e in entrata (fonte memoria-link; --senza-link le toglie). redigi copia la memoria con le righe riservate sostituite da un'impronta. --hook-merge (PreToolUse sul merge di gsamuele78/RumblingStone, da mcp__github__merge_pull_request o da Bash con gh pr merge o gh api -X PUT .../pulls/N/merge; ogni altro Bash esce 0 senza leggere niente) esce 2 se la verifica fallisce; --hook-scrittura (Write/Edit/MultiEdit dentro la memoria) avvisa senza bloccare (canale testing). Gli esiti degli hook vanno in .claude/.custode-memoria.jsonl.",
+      "use_case": "«Sto per togliere righe dalla memoria del progetto o per fare il merge di un thread: ogni riga tolta è archiviata da qualche parte, e che cosa sanno insieme memoria, file storico e coda di questo tema?»",
+      "invocation": "python3 scripts/memoria_custode.py specchia | verifica [--json] | archivia [--thread TITOLO] | cerca PAROLE... [--tema T] [--senza-link] [--json] | redigi --uscita DIR | --hook-merge | --hook-scrittura | --hook-compattazione | --hook-dopo-compattazione | --riepilogo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "comando": {
+            "type": "string",
+            "description": "specchia · verifica · archivia · cerca · redigi (specchia, archivia e redigi non partono dal server MCP).",
+            "enum": [
+              "specchia",
+              "verifica",
+              "archivia",
+              "cerca",
+              "redigi"
+            ]
+          },
+          "parole": {
+            "type": "string",
+            "description": "Con cerca: le parole, tutte presenti (senza badare a maiuscole e accenti)."
+          },
+          "tema": {
+            "type": "string",
+            "description": "Con cerca: un tema (campo Temi nel file storico e in coda; una parola in più nella memoria)."
+          },
+          "senza-link": {
+            "type": "boolean",
+            "description": "Con cerca: non aggiungere le note collegate a un passo con [[nome]] (fonte memoria-link)."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per un agente."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>",
+        "/mnt/project-files/memoria-progetto-specchio/istantanee/<AAAAMMGGTHHMMSSZ>/",
+        "/mnt/project-files/memoria-storica-coda/<thread>.md",
+        ".claude/.custode-memoria.jsonl"
+      ],
+      "exit_codes": {
+        "0": "verifica passata, istantanea scritta o invariata, ricerca eseguita; nei modi hook anche cartella assente o errore interno",
+        "1": "verifica: righe tolte non archiviate o MEMORY.md oltre 16 KB; archivia e redigi: RISERVATI.txt manca, è vuoto o non si legge",
+        "2": "--hook-merge: merge fermato; errore d'uso (cartella della memoria assente fuori dai modi hook)"
+      },
+      "deterministic": true
+    },
+    {
       "name": "memoria_storica",
       "description": "«Sto rivedendo una soluzione già adottata o cercando la causa di una regressione: che cosa si sapeva allora di questa PR, di questo ADR, di questo tema?»\n\nADR-0127: la storia del lavoro che esce dalla memoria corta delle sessioni. Legge plans/MEMORIA-STORICA.md (una voce MS-NNNN per riga tolta dalla memoria del progetto, con data, PR, ADR, temi, testo intero, dove il fatto si ritrova nel repo e cosa c'è solo lì) e restituisce le voci che passano tutti i filtri: PR, ADR, tema, intervallo di date, id, parole (senza badare a maiuscole e accenti). --json è l'uscita per un agente. --check è il cancello della CI: numeri consecutivi, date valide, campi obbligatori, collegamento da plans/CHANGELOG.md. --pr trova anche le voci col campo PR «—», dal merge che le ha portate su main (git). --confronta-memoria DIR dice quali righe della memoria delle sessioni hanno numeri o percorsi che il repo non ha (ADR-0137). Sola lettura.",
       "use_case": "«Sto rivedendo una soluzione già adottata o cercando la causa di una regressione: che cosa si sapeva allora di questa PR, di questo ADR, di questo tema?»",
@@ -4507,6 +4862,115 @@
       ],
       "exit_codes": {
         "0": "ok"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "milestone_pronte",
+      "description": "«Quale milestone è pronta per il rilascio?»\n\nValuta i criteri d'uscita delle milestone della roadmap registrati in plans/milestone.json (comando che esce 0, regex che compaiono o mancano in un file, conferma del DM con data e luogo) e dice per ognuna pronta, non pronta (con gli id dei criteri falsi) o rilasciata; pronta vuol dire tutto vero tranne fatto-changelog, fatto-versione e fatto-tag. Esce 2 se il registro è rotto. Misura, non scrive niente (ADR-0099, canale testing).",
+      "use_case": "«Quale milestone è pronta per il rilascio?»",
+      "invocation": "python3 scripts/milestone_pronte.py --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Ogni milestone con stato, criteri ed esito, in JSON."
+          },
+          "pronte": {
+            "type": "boolean",
+            "description": "Solo le versioni pronte e non rilasciate, una per riga."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 2 se il registro è rotto, 0 altrimenti (anche se niente è pronto)."
+          },
+          "solo-integrita": {
+            "type": "boolean",
+            "description": "Controlla il registro senza eseguire i comandi dei criteri."
+          },
+          "github": {
+            "type": "boolean",
+            "description": "Confronta numero e titolo con le milestone di GitHub via gh; senza gh, non misurato."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Il registro delle milestone."
+          },
+          "radice": {
+            "type": "string",
+            "description": "La radice del repo da cui si lanciano i comandi e si leggono i file."
+          },
+          "timeout": {
+            "type": "number",
+            "description": "Secondi per ogni comando; oltre, il criterio è falso."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro (qualunque sia lo stato delle milestone)",
+        "2": "registro rotto o errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "misura_contesto",
+      "description": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»\n\nMisura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto.",
+      "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
+      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima) [--json] [--check] [--aggiorna-tetto [--forza]]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "avvio": {
+            "type": "boolean",
+            "description": "Lancia claude -p /context (timeout 300 s) e registra claude --version."
+          },
+          "da-file": {
+            "type": "string",
+            "description": "Legge una tabella di /context già salvata."
+          },
+          "trascrizione": {
+            "type": "string",
+            "description": "Legge una trascrizione .jsonl: chiamate, cache, allegati, skill doppie."
+          },
+          "ultima": {
+            "type": "boolean",
+            "description": "La trascrizione più recente in ~/.claude/projects."
+          },
+          "cartella": {
+            "type": "string",
+            "description": "Dove parte claude con --avvio; di default la cartella dei thread se c'è, se no il repo."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 oltre il tetto di plans/contesto/tetto.json (+5%) o con skill doppie."
+          },
+          "aggiorna-tetto": {
+            "type": "boolean",
+            "description": "Abbassa il tetto ai valori misurati."
+          },
+          "forza": {
+            "type": "boolean",
+            "description": "Con --aggiorna-tetto, permette di alzarlo."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "plans/contesto/tetto.json"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "oltre il tetto o skill doppie (--check)",
+        "2": "tabella di /context illeggibile, claude assente o nessuna trascrizione"
       },
       "deterministic": true
     },
@@ -4694,6 +5158,70 @@
       "deterministic": true
     },
     {
+      "name": "piano_issue",
+      "description": "«Dove leggo le excuses della promozione e la riconciliazione del lunedì, senza aprire il riepilogo del job?»\n\nScrive un riepilogo del piano in un commento della issue fissa «Stato del piano» (R-143), con il GITHUB_TOKEN del workflow.",
+      "use_case": "«Dove leggo le excuses della promozione e la riconciliazione del lunedì, senza aprire il riepilogo del job?»",
+      "invocation": "MARCA=piano:lunedi bash scripts/piano_issue.sh FILE.md",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        ".git/hooks/*"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "errore"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "piano_ripresa",
+      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
+      "invocation": "python3 scripts/piano_ripresa.py --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Metriche, deriva, errori e punti in JSON."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se il registro è rotto, 0 altrimenti."
+          },
+          "github": {
+            "type": "boolean",
+            "description": "Deriva dalle PR aperte via gh; senza gh, non misurata."
+          },
+          "oggi": {
+            "type": "string",
+            "description": "Data AAAA-MM-GG per misure ripetibili."
+          },
+          "piano": {
+            "type": "string",
+            "description": "Il registro dei punti."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Radice del repo (per i test)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro, o misura senza --check",
+        "1": "registro rotto sotto --check",
+        "2": "errore d'uso o file mancante"
+      },
+      "deterministic": true
+    },
+    {
       "name": "punteggio_mqm",
       "description": "«Questo documento e' sopra o sotto la soglia di qualita' dichiarata per la sua classe, e per quali errori pesati?»\n\nIl punteggio di qualita' editoriale, MQM adattato (ISO 5060): severita' pesate minore 1 / maggiore 5 / critico 25 col critico pass-fail assoluto, soglia per classe di documento, e specifiche in un YAML fuori dal codice. Non scrive rilevatori: riusa misura_craft e validate_prosa, e dichiara quante norme del registro restano fuori. --distribuzione stampa P10/P25/P50/P75 per classe, che e' da dove nascono le soglie.",
       "use_case": "«Questo documento e' sopra o sotto la soglia di qualita' dichiarata per la sua classe, e per quali errori pesati?»",
@@ -4783,6 +5311,66 @@
       "deterministic": true
     },
     {
+      "name": "raccogli_casi_agenti",
+      "description": "«È lunedì: quali messaggi dei thread nuovi entrano nel set d'oro degli agenti, con che etichetta da confermare, e com'è cambiata la misura dopo le mie scelte?»\n\nADR-0154, scelta di Jfs del 2026-11-27: ogni thread nuovo porta un caso al set d'oro degli agenti, e Jfs ne conferma l'etichetta una volta a settimana. «proponi» legge i messaggi esportati dalla routine del lunedì, scarta i duplicati (stesso id o stesso testo normalizzato, nel set o in coda) e i testi con segreti, email o percorsi con un nome utente, etichetta ogni caso con la predizione dell'hook (instradamento_agenti.predici) come proposta e scrive DIR/AAAA-Www.json e DIR/CARD.md, una card per caso con la consigliata, le alternative e la catena di ognuna. «applica» porta nel set i casi confermati in SCELTE.tsv, con lo split per hash sha256 dell'id (50/50 dev/test, stabile come in TFDS e Hugging Face), rimette il tetto con l'hook invariato e stampa la misura prima e dopo. --check valida la forma del set (campi, split, etichette, duplicati, testo non vuoto, nessun dato da non pubblicare). «cieco» e «annota» danno la consigliata da un annotatore che non vede la proposta dell'hook. La CI non legge i thread: lo lancia la routine dalla shell, perché la coda e i messaggi esportati stanno in /mnt/project-files/instradamento-coda/, fuori dal repo, e contengono prompt che nel repo non vanno. Il server MCP rifiuta i percorsi fuori dal repo e gli strumenti che scrivono: da lì la raccolta non si lancia.",
+      "use_case": "«È lunedì: quali messaggi dei thread nuovi entrano nel set d'oro degli agenti, con che etichetta da confermare, e com'è cambiata la misura dopo le mie scelte?»",
+      "invocation": "python3 scripts/raccogli_casi_agenti.py proponi IN.json --coda DIR | cieco DIR/AAAA-Www.json | annota DIR/AAAA-Www.json ANNOTAZIONI.tsv | applica DIR/AAAA-Www.json SCELTE.tsv | --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "comando": {
+            "type": "string",
+            "description": "proponi = le proposte della settimana dai messaggi esportati; cieco = id e testo per l'annotatore cieco, senza la proposta; annota = le sue etichette come consigliate; applica = i casi confermati nel set d'oro, con il tetto rimesso.",
+            "enum": [
+              "proponi",
+              "cieco",
+              "annota",
+              "applica"
+            ]
+          },
+          "ingresso": {
+            "type": "string",
+            "description": "Con proponi: IN.json, elenco di {data, fonte, tipo, testo, id_messaggio}."
+          },
+          "coda": {
+            "type": "string",
+            "description": "Con proponi: la cartella della coda, dove vanno AAAA-Www.json e CARD.md."
+          },
+          "settimana": {
+            "type": "string",
+            "description": "Con applica: il file DIR/AAAA-Www.json della settimana."
+          },
+          "scelte": {
+            "type": "string",
+            "description": "Con applica: SCELTE.tsv, colonne id_messaggio, atteso, accettabili (virgole), azione tieni|togli."
+          },
+          "oggi": {
+            "type": "string",
+            "description": "La data di oggi AAAA-MM-GG: sceglie la settimana e va nella nota del tetto."
+          },
+          "oro": {
+            "type": "string",
+            "description": "Il set d'oro."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "La forma del set d'oro: exit 1 se un caso è scritto male."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "plans/instradamento/agenti-oro.json"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "--check: set non in forma; applica: scelte che non tornano, niente scritto",
+        "2": "ingresso malformato o nessun sottocomando"
+      },
+      "deterministic": true
+    },
+    {
       "name": "registro_letture",
       "description": "«Questo master e' cambiato dopo l'ultima lettura a freddo? Ogni rilievo grave ha avuto una risposta?»\n\nIl registro delle letture a freddo dei master DEF (D26): impronta del testo letto e stato di ogni rilievo 🔴/🟠. Il cancello e' in avviso finche' un master non ha le letture con impronta di lettore e playtester, poi blocca da solo una lettura scaduta o un rilievo senza stato (D4). --confronta mette due letture affiancate, scena per scena.",
       "use_case": "«Questo master e' cambiato dopo l'ultima lettura a freddo? Ogni rilievo grave ha avuto una risposta?»",
@@ -4824,7 +5412,7 @@
       "name": "regole_claude",
       "description": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»\n\nRicava da AGENTS.md le regole .claude/rules/rs-*.md di Claude Code, ognuna caricata solo con i file a cui serve (ADR-0141).",
       "use_case": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»",
-      "invocation": "python3 scripts/regole_claude.py [--check | --misura]",
+      "invocation": "python3 scripts/regole_claude.py [--check | --misura | --check-tetto | --aggiorna-tetto [--forza]]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4835,6 +5423,18 @@
           "misura": {
             "type": "boolean",
             "description": "Caratteri caricati per compito tipo, contro AGENTS.md intero."
+          },
+          "check-tetto": {
+            "type": "boolean",
+            "description": "Esce 1 se i caratteri delle regole senza paths: superano il tetto in plans/contesto/tetto.json."
+          },
+          "aggiorna-tetto": {
+            "type": "boolean",
+            "description": "Abbassa il tetto delle regole sempre caricate alla misura di oggi."
+          },
+          "forza": {
+            "type": "boolean",
+            "description": "Con --aggiorna-tetto permette di alzare il tetto."
           }
         },
         "required": [],
@@ -4845,7 +5445,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "regole non allineate (--check)"
+        "1": "regole non allineate (--check) o oltre il tetto (--check-tetto)"
       },
       "deterministic": true
     },
@@ -4983,6 +5583,118 @@
         "2": "errore d'uso (file dei riscontri illeggibile, regex sbagliata, master inesistente)",
         "3": "fonti non disponibili: cache incompleta e rete assente, o --offline",
         "130": "interruzione utente"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "scala_modelli",
+      "description": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»\n\nHook PreToolUse sul tool Agent che registra quale gradino della scala haiku, sonnet, opus, fable avrebbe scelto per l'agente, senza mai cambiare il modello (unstable).",
+      "use_case": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»",
+      "invocation": "python3 scripts/scala_modelli.py (--hook | --riepilogo)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hook": {
+            "type": "boolean",
+            "description": "Legge da stdin il JSON dell'hook PreToolUse e scrive una riga nel registro; esce sempre 0."
+          },
+          "riepilogo": {
+            "type": "boolean",
+            "description": "Conti per agente: chiamate e salite."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        ".claude/.scala-modelli.jsonl"
+      ],
+      "exit_codes": {
+        "0": "sempre"
+      },
+      "deterministic": false
+    },
+    {
+      "name": "sincronia_giocato",
+      "description": "«Il ramo di gruppo ha tutto il giocato, e main è dentro?»\n\nMisura se il giocato è arrivato sul ramo di gruppo e se main ci è entrato, senza checkout né scritture: S1 rami campaign-group-* non registrati in plans/rami-di-gruppo.json, S2 commit di main mancanti e da quanti giorni (non misurabile su un clone shallow), S3 patch del canone ferme nelle cartelle scansionate (applicata per apply inverso o patch-id, in altra forma, da verificare, da applicare, in conflitto), S4 campi aperti al DM, S5 serata più recente dell'ultima sessione registrata, S6 campi chiusi senza decisione datata del DM (patch, o REF da spingere con --ref), S7 righe di main perse nel merge (--dopo-merge) (ADR-0007, ADR-0090).",
+      "use_case": "«Il ramo di gruppo ha tutto il giocato, e main è dentro?»",
+      "invocation": "python3 scripts/sincronia_giocato.py --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "Il clone da misurare (default: la radice del repo)."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Il registro dei rami di gruppo."
+          },
+          "remoto": {
+            "type": "string",
+            "description": "Il remoto dei rami."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 con un 🔴, 2 se qualcosa non è misurabile."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "L'esito in JSON."
+          },
+          "avviso": {
+            "type": "boolean",
+            "description": "Modalità hook: poche righe solo con rosso o giallo, esce sempre 0."
+          },
+          "aggiorna": {
+            "type": "boolean",
+            "description": "git fetch di main e dei rami vivi prima di misurare (rete)."
+          },
+          "scansiona": {
+            "type": "string",
+            "description": "Cartella dove cercare patch, fino a profondità 3; ripetibile."
+          },
+          "giorni-rosso": {
+            "type": "integer",
+            "description": "S2: giorni oltre i quali main fuori dal ramo è rosso."
+          },
+          "ore-patch": {
+            "type": "number",
+            "description": "S3: ore oltre le quali una patch da applicare è rossa."
+          },
+          "senza-campi-aperti": {
+            "type": "boolean",
+            "description": "Salta la regola S4."
+          },
+          "ora": {
+            "type": "string",
+            "description": "Istante della misura in ISO 8601, per le prove."
+          },
+          "ref": {
+            "type": "string",
+            "description": "Misura questo albero (es. HEAD prima del push) al posto del ramo remoto; S6 guarda il diff fra il remoto e REF."
+          },
+          "dopo-merge": {
+            "type": "boolean",
+            "description": "S7: ogni riga che main ha aggiunto ai file di partita c'è nel risultato del merge."
+          },
+          "prima": {
+            "type": "string",
+            "description": "Con --dopo-merge: il ramo prima del merge."
+          },
+          "main": {
+            "type": "string",
+            "description": "Con --dopo-merge: il main fuso (default <remoto>/main)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "nessun rosso (o --avviso, o senza --check)",
+        "1": "almeno un rilievo rosso (--check)",
+        "2": "non misurabile: clone shallow, ramo o main assenti (--check)"
       },
       "deterministic": true
     },
@@ -5298,6 +6010,74 @@
       "exit_codes": {
         "0": "nessun rilievo (o rilievi non bloccanti)",
         "1": "rilievi con --strict"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "verifica_px",
+      "description": "«I PX e i livelli del gruppo tornano con le righe del registro e con lo stato?»\n\nADR-0148. Il registro dei PX (campaign/REGISTRO-PX.md) torna con quattro regole deterministiche: R1 la somma delle righe per colonna è il totale PX; R2 il livello dai PX è quello della tabella dei PX (PHB 3.5, Table 3–2, non SRD); R3 un livello alla volta (PX sotto la soglia del livello al tavolo + 2); R3 anche il limite inferiore (PX non sotto la soglia del livello al tavolo); R4 il livello al tavolo è il livello effettivo di campaign/state.yaml (ECL se scritto, altrimenti livelli di classe più LA) e ogni PG dei totali ha la sua riga. Ogni violazione dice regola, PG, atteso, ha, fonte e file:riga. Sola lettura; esce 1 su una violazione. Cancello in CI.",
+      "use_case": "«I PX e i livelli del gruppo tornano con le righe del registro e con lo stato?»",
+      "invocation": "python3 scripts/verifica_px.py [REGISTRO] [--state STATE] [--json]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registro": {
+            "type": "string",
+            "description": "Il registro da verificare."
+          },
+          "state": {
+            "type": "string",
+            "description": "Lo stato da cui leggere i livelli di classe."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Violazioni in JSON: regola, colonna, atteso, ha, fonte, dove."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "il registro torna",
+        "1": "almeno una violazione di R1-R4 o di forma",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "verifica_rimandi",
+      "description": "«Questo §N esiste ancora nel file a cui rimanda?»\n\nADR-0148. I rimandi per sezione dei file di gioco («`ARC08-02` §1», «state.md §2», «vedi §4») puntano a un titolo che esiste nel bersaglio (titolo con «§N» o che inizia con il numero). Il bersaglio si risolve solo se il nome individua un solo .md del repo; un nome ambiguo, una riga che nomina un altro documento o un elenco di § finiscono fra i non verificabili, mai fra le violazioni. Le violazioni già portate al DM stanno in IN_ATTESA. Solo stdlib; --check esce 1 su una violazione nuova. Canale testing in CI (continue-on-error) fino al 2026-12-04.",
+      "use_case": "«Questo §N esiste ancora nel file a cui rimanda?»",
+      "invocation": "python3 scripts/verifica_rimandi.py [PERCORSI ...] [--json] [--check]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "percorsi": {
+            "type": "string",
+            "description": "File .md da leggere; senza, gli archi, campaign/ e Bestiario/."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Rimandi non verificati in JSON, con motivo."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 su una violazione nuova."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "misura eseguita (o nessuna violazione nuova con --check)",
+        "1": "violazione nuova, solo con --check",
+        "2": "errore d'uso"
       },
       "deterministic": true
     },

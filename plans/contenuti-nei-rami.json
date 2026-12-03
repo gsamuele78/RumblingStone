@@ -197,7 +197,14 @@
         "origin/claude/project-thread-4eo6nn"
       ],
       "stato": "in-volo",
-      "dove": "PR #519 in bozza del 2026-11-25 (ADR-0150, MS-0226): standard dei prompt d'immagine per i modelli senza riscrittura, scripts/misura_prompt_immagine.py, didascalie in §9 di PROMPT-RITRATTI-E-TAVOLE.md. Resta in volo fino al merge"
+      "dove": "PR #519 in bozza del 2026-11-25 (ADR-0150, MS-0278): standard dei prompt d'immagine per i modelli senza riscrittura, scripts/misura_prompt_immagine.py, didascalie in §9 di PROMPT-RITRATTI-E-TAVOLE.md. Resta in volo fino al merge"
+    },
+    {
+      "ref": [
+        "origin/claude/project-thread-o55i68"
+      ],
+      "stato": "in-volo",
+      "dove": "PR #512 del 2026-11-20, riallineata a main dopo la #510 (ADR-0148, MS-0229): scripts/verifica_px.py, scripts/verifica_rimandi.py e i loro test, .claude/agent-evals/ (36 casi ed ESITI.jsonl), plans/esperimenti/verificatori-2026-11-20/. Resta in volo fino al merge"
     }
   ],
   "file": [

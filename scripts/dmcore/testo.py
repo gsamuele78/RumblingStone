@@ -361,12 +361,12 @@ def togli_storico(md: str) -> str:
 
 _SEZIONE = r"(?:[ \t]+§[\w.]+(?:-[\w]+)*)?"
 _RIF = (r"(?:master(?:[ \t]*\n[ \t>]*|[ \t]+)#(?P<n1>\d)"
-        r"|`?(?:ARC\d\d-)?DEF-(?P<n2>\d)(?![\w-])`?)")
+        r"|`?(?:ARC(?P<arc>\d\d)-)?DEF-(?P<n2>\d)(?![\w-])`?)")
 _H1_DEF = re.compile(r"^#\s+[^\n—]*—\s*([^\n(]+)", re.M)
 #: Le parole che nel titolo restano minuscole (articoli, preposizioni, «e», «fa»).
 _MINUSCOLE = set("il lo la i gli le l un uno una e ed o a ad da di del dello della dei "
                  "degli delle al allo alla ai agli alle dal dallo dalla nel nello nella "
-                 "con su per fra tra fa".split())
+                 "con su sul sullo sulla sui sugli sulle per fra tra fa".split())
 
 
 def titolo_del_master(h1: str) -> str:
@@ -747,6 +747,41 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
     return "\n".join(pezzi)
 
 
+def con_apertura(md: str, apertura: str) -> str:
+    """Il capitolo con la sua introduzione (chiave `apertura`, ADR-0122, S1).
+
+    Va in testa, prima del riquadro «Chi si incontra», come negli AP;
+    se il master comincia con il suo titolo `# `, va subito dopo il titolo.
+
+    >>> con_apertura("## §5\\ntesto", "Intro.")
+    'Intro.\\n\\n## §5\\ntesto'
+    >>> con_apertura("\\n# Il barile\\n\\n### Chi si incontra", "Intro.")
+    '\\n# Il barile\\n\\nIntro.\\n\\n### Chi si incontra'
+
+    Come il testo del master, l'introduzione si stampa senza le etichette dei
+    pilastri (#504), che restano nel sorgente per chi scrive e per la misura:
+
+    >>> con_apertura("## §5", "> **Read-aloud (Salvatore lead) — ai giocatori.** *Il fumo.*")
+    '> **Read-aloud — ai giocatori.** *Il fumo.*\\n\\n## §5'
+    """
+    apertura = togli_etichette_pilastri(apertura.strip())
+    m = re.match(r"\s*# [^\n]*\n", md)
+    if m:
+        return md[:m.end()] + "\n" + apertura + "\n\n" + md[m.end():].lstrip("\n")
+    return apertura + "\n\n" + md
+
+
+def con_chiusura(md: str, chiusura: str) -> str:
+    """Il capitolo con la sua nota di chiusura (chiave `chiusura`): i PX del
+    capitolo e chi sale di livello, in fondo, come l'«Advancement Track» degli
+    AP Paizo (read-aloud-adulti §2-quater, punto 5).
+
+    >>> con_chiusura("## §5\\ntesto\\n\\n", " ## I PX\\nTabella. ")
+    '## §5\\ntesto\\n\\n## I PX\\nTabella.\\n'
+    """
+    return md.rstrip("\n") + "\n\n" + chiusura.strip() + "\n"
+
+
 def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
                         sezioni: "list[str] | None" = None) -> str:
     """Il sorgente di un capitolo con i rimandi già tradotti per questo volume.
@@ -926,6 +961,14 @@ def traduci_rimandi(md: str, sorgente: Path, capitoli: "dict[Path, str]") -> str
     >>> traduci_rimandi("| Terros | `DEF-1` §8 |, e DEF-3 §7, come nel master #1.", io, vol)
     '| Terros | «Il Piano della Terra» §8 |, e cap. IV §7, come nel master #1.'
 
+    Un rimando con la sigla di un altro arco va al master di quell'arco, non
+    a quello col suo numero nell'arco di chi scrive:
+
+    >>> altro = d.parent / (d.name + "-08"); altro.mkdir()
+    >>> _ = (altro / "ARC08-DEF-1-Y.md").write_text("# ARC-08 · DEFINITIVO #1 — L'OMBRA SULLA MONTAGNA (y)")
+    >>> traduci_rimandi("le serate di `ARC08-DEF-1` §0-bis", io, vol)
+    "le serate di «L'Ombra sulla Montagna» §0-bis"
+
     Un capitolo che sta fuori dall'arco, come la pagina di un artefatto,
     trova i master nella cartella dei capitoli del volume:
 
@@ -943,7 +986,12 @@ def traduci_rimandi(md: str, sorgente: Path, capitoli: "dict[Path, str]") -> str
 
     def bersaglio(m: "re.Match") -> "tuple[Path | None, str]":
         n = m.group("n1") or m.group("n2")
-        trovati = sorted(radice.glob(f"ARC*-DEF-{n}-*.md"))
+        arc = m.group("arc")
+        trovati = sorted(radice.glob(f"ARC{arc or '*'}-DEF-{n}-*.md"))
+        if not trovati and arc:
+            # `ARC08-DEF-1` scritto in un master dell'arco 7: il master sta
+            # nella cartella del suo arco, accanto a questa.
+            trovati = sorted(radice.parent.glob(f"*/ARC{arc}-DEF-{n}-*.md"))
         return (trovati[0].resolve() if trovati else None), (m.group("sez") or "").strip()
 
     def titolo(dove: "Path") -> "str | None":

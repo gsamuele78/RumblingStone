@@ -173,7 +173,7 @@ dichiara una, lo scrivo.
 | `ARC09-DEF-04-TORNEO-GIORNI-1-2` | P2B · Tordek | 2-3 in tutto | ~11 · ~2.400 | PARTE1, PARTE2, Otto Porte e Orbe, cheat sheet, `HOOKS-Tordek` |
 | `ARC09-DEF-05-TORNEO-FINALE-E-INVASIONE` | P2B · Tordek | *(stesse)* | ~10 · ~2.400 | PARTE3, DAY3-CITY-SIEGE, le tre subquest, conseguenze ed echi |
 | `ARC09-DEF-06-PALIO-DI-CHANNATHGATE` | P2D | 3-4 | 15 · 3.066 | P2D, allegati, booklet in `homebrew/` |
-| `ARC09-DEF-07-RHEST` | Rhest | 2-3 | 8 · 1.144 | P2-RHEST fasi 1-4, nido, esiti |
+| `ARC09-DEF-07-LHESPER` | Lhesper | 2-3 | 8 · 1.144 | P2-LHESPER fasi 1-4, nido, esiti |
 | `ARC09-DEF-08-STARSONG-HILL` | P3 · alleanza | 1-2 | 3 · 352 | Starsong testo, mappe, statblocchi |
 | `ARC09-DEF-09-GHOSTLORD` | P3 · alleanza | 2 | 3 · 412 | Ghostlord testo, mappe, statblocchi, `HOOKS-Ghostlord` |
 | `ARC09-DEF-10-SABOTAGGIO-E-MISSIONI` | P3 · secondarie | 1 per missione | 6 · 597 | Sabotaggio (con Upscale CR12), Missioni brevi |
@@ -525,6 +525,10 @@ nella forma.
 Fonti nella tabella A1. Un sotto-lotto per master (S2a-S2l). Qui confluiscono S5
 (la Torre) e S6 (la Battaglia Finale) di MESTIERE-BANCHI. I nomi di abilità
 della 5ª edizione trovati in A2 si correggono nel master che li contiene.
+Dal 2026-11-27 (card di Jfs del 27/11) qui si fanno anche gli SVG che i 16
+file narrativi di ARC-09 non hanno mai avuto (P2A, P2B, P3): la voce opzionale
+di T5c di [PIANO-REVISIONE-TRASVERSALE](PIANO-REVISIONE-TRASVERSALE-COERENZA-E-QUALITA.md)
+è chiusa là e passa a ogni master, dalla griglia che sceglie.
 
 **S3 · Il Drappo** `[engine: Opus · effort: alto · qualità: validate_standalone + ciclo del master, passi 1-2 e 4-7]` — PF1e
 È già vicino allo standard. Il lotto porta il contratto «In scena» (F5 di

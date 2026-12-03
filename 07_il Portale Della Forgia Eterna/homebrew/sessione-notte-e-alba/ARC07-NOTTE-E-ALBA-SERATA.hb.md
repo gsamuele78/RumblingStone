@@ -198,14 +198,14 @@ Benedizioni ci sono ancora.
   indietro sulla stessa linea. Il PG nominato lo morde al round dopo, a +54
   (+50), e l'occultamento non lo salva. Il nome non lo chiede: lo ha sentito
   di notte attraverso il corno, o usa un epiteto.
-  Fra un turno e l'altro sta a circa 15 m (Scena 11, «La passata, il nome,
+  Fra un turno e l'altro sta a più di 18 m da tutti i PG col Vecchio, a circa 15 m con l'Adulto (Scena 11, «La passata, il nome,
   la prima paura»).
-- ***Fluttuare*** **una volta sola**, a ⅓ dei pf: è la prima paura.
+- ***Fluttuare*** **una volta sola**, a ⅓ dei pf: è la prima paura. Se Balvar è morto, a metà dei pf.
   ***Oscurità*** **una volta sola**, per coprire la fuga verso le paludi.
 - **Dal round 2, due wyvern** (Appendice A.6) su chi tiene la corda e su chi
   vola. Fuggono quando il drago fugge o muore. Il duello è EL 17 col Vecchio,
   EL 14 con l'Adulto.
-- **La Catena**: la runa sotto la scaglia si colpisce contro **CA 44** (41), e il
+- **La Catena**: la runa sotto la scaglia si colpisce contro **CA 47** (in pratica il 20 naturale) (41), e il
   primo colpo a segno la spezza: il drago se ne va (Scena 11).
 - **Aegis Fang**: il Bane contro Fauci qui **non vale**; la *Dragondoom* sì.
 - **Presenza Terrificante** CD 26 (25) all'ingresso (Volontà o scossi), raggio 72 m (63).
@@ -1131,7 +1131,7 @@ Dipendono da come è andata con lui prima dello scontro: il viaggio a mille anni
 
 **STATISTICHE**
 ___
-For 12, Des 14, Cos 16, Int 16, **Sag 20**, Car 14 · BAB +9; Lotta +10 · **Abilità** Percepire Intenzioni +13, Concentrazione +19, Sapienza Magica +19, Conoscenze (storia) +19, Artigianato (incidere rune) +19 (il conto dei gradi è nella nota in testa) · **Talenti** Incidere Rune `[Private source — FRCS]`, Volontà di Ferro, Riflessi Fulminei, Incantare in Combattimento, Scrivere Pergamene · **Equipaggiamento** armatura completa di mithral +2, anello di protezione +2, martello da guerra runico +1, polvere di diamante per i glifi  
+For 12, Des 14, Cos 16, Int 16, **Sag 20**, Car 14 · BAB +9; Lotta +10 · **Abilità** Percepire Intenzioni +13, Concentrazione +19, Sapienza Magica +19, Conoscenze (storia) +19, Artigianato (incidere rune) +19 (il conto dei gradi è nella nota in testa) · **Talenti** Incidere Rune `[Private source — FRCS]`, Volontà di Ferro, Riflessi Fulminei, Incantare in Combattimento, Scrivere Pergamene · **Equipaggiamento** armatura completa di mithral +2, anello di protezione +2, martello da guerra runico +1, *cintura della forza del gigante +2*, *guanti della destrezza +2*, *fascia dell'intelletto +2*, *periapto della saggezza +2*, *mantello del carisma +2*, polvere di diamante per i glifi Equipaggiamento sopra la tabella: scelta del DM: almeno 44.812 mo contro i 35.000 della Tabella 4-23 del DMG 3.5 al livello effettivo 13; il GS resta 13.  
 
 **CAPACITÀ SPECIALI**
 ___
@@ -1283,6 +1283,20 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
 # ARC-07 · Il barile sulla tenda di Zog'tar
+
+Per mille anni gli affreschi di Hammerfist diranno che la fortezza resse. Nessuno dirà della notte prima, né degli stranieri appesi al buio sopra diecimila nemici, con una botte d'olio e di ferro fra le mani e la paura di lasciarla andare troppo presto. Il generale Zog'tar dorme sotto la sua tenda nera, e crede che il cielo sia vuoto.
+
+> **Read-aloud — da leggere ai giocatori.** *Il campo dell'orda dorme sotto un cielo senza luna. Mille fuochi, e intorno
+> diecimila corpi stretti come bestie nel recinto. Il fumo sale dritto fin
+> quassù, e sa di grasso bruciato e di cuoio bagnato.
+> Al centro, una tenda più nera della notte. Dentro, una voce grossa racconta
+> qualcosa, e altre voci ridono. Fuori, una sentinella tiene un corno di ferro
+> incatenato al polso, e guarda per terra.
+> Laggiù nessuno ha mai pensato di guardare in alto.
+> Le corde scricchiolano. Il legno della botte è freddo, e trasuda olio fra le doghe.
+> Si alza un filo di vento. Vicino al fuoco più grande, un lupo alza il muso, e annusa.*
+
+**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il 14° matura nel corso della notte e si prende al primo riposo dopo la battaglia; questo capitolo, da solo, non porta nessuno al livello successivo.
 
 > **Che cos'è.** Il supplemento alle Scene 7 e 8 di cap. VII
 > per quello che il tavolo ha fatto davvero: invece di entrare nella tenda del
@@ -2083,6 +2097,13 @@ Dove fanno più male, in ordine:
 Un consiglio da dire al tavolo solo se lo chiedono: i barilotti valgono di più
 **contro il corno** che contro Zog'tar.
 
+## I PX del capitolo
+
+A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX della DMG. Il segno «≈» vuol dire stimato: alcuni nemici hanno un GS molto sotto il livello del gruppo.
+
+- **Con tutte le quest, fino a 975 PX.** Il premio della trovata del barile (capitolo XIII): 487 se brucia la tenda del comando, 975 se in più Grask muore e il corno tace.
+- **Senza le quest facoltative, 0 PX.** Il barile è un'idea degli eroi, non una scena del modulo. I nemici che il fuoco uccide valgono quanto valgono nella tenda, e si contano una volta sola, in fondo al capitolo VII.
+
 
 \page
 
@@ -2094,6 +2115,21 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
 # Il Seme-Mercato — l'ora della pergamena
+
+Nello zaino di uno degli eroi c'è una gemma che pesa più di quanto dovrebbe, ed è tiepida come una cosa viva. Si è staccata da sola dalla parete ed è entrata nel pavimento come una punta di trapano; da allora nessuno l'ha più toccata a pelle nuda. Dentro, scritto fitto come in un libro mastro, c'è un contratto. E un contratto ha sempre due capi.
+
+Stanotte, se avanza un'ora, la pergamena del re può farla parlare. Ma qui, mille anni prima, all'altro capo del filo non c'è ancora nessuno, e la voce tace. Quello che il gruppo deciderà, tenerla, estirparla, darla via o firmarla, se lo porterà a casa.
+
+> **Read-aloud — da leggere ai giocatori.** *Le parole della pergamena del re si spengono una a una, mentre qualcuno le legge.
+> L'aria della bottega sa di zolfo. Sul tavolo la gemma non si muove. È poco più grande di un'unghia,
+> e pesa come un pugno di piombo. Chi avvicina la mano sente il tepore prima
+> di toccarla, come da una cosa che respira.
+> Poi, dentro la pietra, le righe. Fitte, minute, ordinate, d'inchiostro che
+> non c'è, una sotto l'altra come in un libro mastro.
+> In fondo, sotto l'ultima riga, uno spazio vuoto.
+> Lo spazio dove va un nome.*
+
+**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il capitolo non dà PX.
 
 > **Cos'è.** La scena del Seme come la scrive «Il Piano della Terra & Terros l'Antico» §6-bis, copiata
 > qui perché stasera è la prima cosa che il tavolo chiede. La fonte resta il
@@ -2400,6 +2436,19 @@ anni prima di lui, e per un mercante non c'è niente di più interessante.
 ##### ⚠ SOLO DM
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
+
+Il fuoco è caduto, e la notte non è finita. Fra gli eroi e le mura c'è un chilometro di nemici svegli, e ogni passo verso casa costa. Tornare non è la parte facile dell'impresa: è quella che le canzoni dimenticano, e che decide chi c'è all'alba.
+
+> **Read-aloud — da leggere ai giocatori.** *Alle spalle, la tenda nera è una torcia alta quanto una torre. Il calore
+> arriva fin qui, sulla nuca, e porta odore di pelle che brucia.
+> Il campo si sveglia a pezzi. Un grido, poi un altro più lontano; un tamburo
+> che comincia e si ferma, come se nessuno sapesse ancora chi deve suonarlo.
+> Ombre corrono verso il fuoco. Altre, più lente, ne vengono via.
+> Le mura di Hammerfist sono un filo bianco lontano, sotto le stelle.
+> Il cielo, che fino a un momento fa reggeva, comincia a pesare.
+> Fra due tende qualcuno si è fermato. Non guarda l'incendio.*
+
+**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. È il capitolo che dà più PX prima dell'alba: chi arriva vicino alla soglia può già avere quelli del 14°, che si prende comunque al primo riposo dopo la battaglia.
 
 ## §4 — ATTO II · LA NOTTE
 
@@ -3421,7 +3470,7 @@ Balvar è morto da mille anni comunque vada. Ma:
 | **Se va male** | Zog'tar vuole vivi i PG che cadono a 0 pf: incatenati fino all'alba, scompaiono dal palco e ricompaiono nel cortile quando il drago cala, feriti come sono |
 | **Sviluppo** | Due domande. Qualcuno esce a gridare, o Grask suona? Se no, è **in silenzio**. Se sì, è un **allarme**: un successo in meno sulle mura. Chi è uscito ha visto un colpo che si fa vedere? Allora è anche **spettacolare**, e all'alba il drago arriva in picchiata. L'esito va nell'Echo Ledger |
 | **Il ritorno** | A piedi: cinque blocchi a Nascondersi CD 22, e CD 26 se il corno ha suonato |
-| **Tesoro** | Zog'tar: armatura completa di mithral +2 Grande (16.000 mo), ascia a due mani +1 Grande (2.340), 2 pozioni di *cura ferite gravi* (750 l'una). Balvar, se è morto: armatura di mithral +2 (14.500), anello di protezione +2 (8.000), martello runico +1 (2.312), polvere di diamante (400). Con l'allarme si prende solo quello che si stacca con un'azione; senza, spogliare la tenda costa una tacca. L'Occhio resta nell'orbita |
+| **Tesoro** | Zog'tar: armatura completa di mithral +2 Grande (16.000 mo), ascia a due mani +1 Grande (2.340), 2 pozioni di *cura ferite gravi* (750 l'una). Balvar, se è morto: armatura di mithral +2 (14.500), anello di protezione +2 (8.000), martello runico +1 (2.312), polvere di diamante (400), e i cinque oggetti +2 che porta addosso: cintura, guanti, fascia, periapto e mantello (4.000 l'uno). Con l'allarme si prende solo quello che si stacca con un'azione; senza, spogliare la tenda costa una tacca. L'Occhio resta nell'orbita |
 | **Come finisce** | Zog'tar ucciso in silenzio, ucciso in modo spettacolare, catturato, o umiliato e vivo (Via A) |
 | **Dove guardare** | Le schede di Zog'tar, delle guardie, del sacerdote e di Balvar; «Tattiche di Zog'tar — round per round»; «Il bottino della tenda e il tempo»; la mappa M7-C |
 
@@ -3940,6 +3989,14 @@ L'artefatto che stringe al petto è in **Appendice B**.
 
 ---
 
+## I PX del capitolo
+
+A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX della DMG. Il segno «≈» vuol dire stimato: alcuni nemici hanno un GS molto sotto il livello del gruppo.
+
+- **Con tutte le quest, ≈ 4.750 PX.** La tenda del comando con Zog'tar, Balvar, le quattro guardie e il sacerdote (≈ 3.650, compresi quelli già caduti nel fuoco), Vatore, fra le tende (500), la pattuglia (≈ 350) e la squadra dei lupi (≈ 250).
+- **Senza le quest facoltative, ≈ 4.150 PX.** La tenda e Vatore; pattuglia e lupi sono scontri che gli eroi possono evitare.
+- Se Balvar è recuperato invece che sconfitto, la tenda vale ≈ 3.000.
+
 
 \page
 
@@ -3950,15 +4007,29 @@ L'artefatto che stringe al petto è in **Appendice B**.
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
+L'alba arriva dal crinale, grigia, e con lei arriva l'orda. Gli arieti salgono dalla spianata verso la porta. Sul tratto est, dove il fianco della montagna tocca il piede delle mura, si appoggiano le scale. Sul camminamento Re Thorek e il capitano Hrodgar tengono la linea con quello che hanno: ottocento nani, e fra loro ragazzi con la barba ancora corta e l'ascia troppo nuova. L'orda vuole la breccia prima che il sole superi il crinale.
+
+> **Read-aloud — da leggere ai giocatori.** *Sulle mura nessuno parla. Si sente il cuoio delle cinghie che tira, e
+> qualcuno che prega Moradin sottovoce, sempre la stessa riga.
+> La pietra è fredda di rugiada sotto i palmi. Laggiù la piana è ancora buia,
+> ma il buio si muove, come acqua che sale.
+> Poi i tamburi. Uno, poi dieci, poi tutti, finché il petto batte con loro.
+> Accanto, un nano con la barba ancora corta stringe l'ascia così forte che
+> le nocche sono bianche. Guarda la piana. Poi guarda gli stranieri.
+> Il sole tocca il crinale.
+> Di colpo, tutti insieme, i tamburi tacciono.*
+
+**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Le mura avvicinano tutti alla soglia del 14°.
+
 ## §5 — ATTO III · L'ALBA
 
 > **Il percorso dell'atto.** Dal primo ariete al ritorno. Le mura, il drago che
 > cala sul cortile, il rito all'incudine, la luce del Rubino.
 >
 > 🛑 **Dove si ferma una serata**: per chi gioca l'arco da capo, la prima serata si ferma al primo box della Scena 10,
-> e il resto dell'atto è della sessione dopo. Il gruppo di oggi si è fermato
-> prima, alla Scena 5 (§4, «Dove si riprende»), e la sua serata dopo si ferma
-> sull'esito del duello, prima della Scena 12.
+> e il resto dell'atto è della sessione dopo. Un gruppo che riprende a metà
+> si ferma dove dice la regia della sua serata, sul suo ramo di gruppo.
+> 
 
 | Scena | Dove | Chi entra | Prova | Se fanno l'inatteso | Al tavolo |
 |---|---|---|---|---|---:|
@@ -4160,6 +4231,10 @@ successo in più o in meno, si applica allo stesso modo.
   sei, tutte alla testa delle scale alle sue spalle.
   È la versione più forte, a EL 16, sotto il tetto.
 
+## I PX del capitolo
+
+- **Con tutte le quest, e senza le facoltative, 600 PX.** Le mura valgono lo stesso premio in qualunque modo reggano o cedano.
+
 
 \page
 
@@ -4172,7 +4247,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 # M7-B · Il cortile del duello
 
-La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda nella pagina dopo. Le piante della notte, M7-C e M7-H, sono in fondo a cap. IV, subito prima del barile.
+La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda nella pagina dopo.
 
 ![M7-B — Il cortile del duello](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m.svg)
 
@@ -4190,11 +4265,25 @@ La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
+Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora non ha mai perso. Stamattina vuole il secondo, e lo vuole davanti all'orda, perché per un drago il potere è quello che gli altri hanno visto. Con lui volano due viverne, veloci e velenose come vipere con le ali. Quello che succede nel cortile, la Forgia lo ricorderà.
+
+> **Read-aloud — da leggere ai giocatori.** *Per un respiro, sulle mura, nessuna scala sale più.
+> Poi gli orchi sotto le mura smettono di urlare. Non indietreggiano: aspettano.
+> Uno dopo l'altro alzano la faccia al cielo, e ridono.
+> Un vecchio nano di guardia lascia cadere la balestra. Non la raccoglie.
+> Ha cinquant'anni di più del ragazzo accanto a lui, e si ricorda.
+> Da lontano arriva un suono che non è vento, lento, pesante, regolare:
+> ali, così grandi che l'aria rimbomba come dentro una campana.
+> L'odore arriva prima di lui: palude, ferro, e qualcosa che corrode.
+> Nel cortile interno, Re Thorek stringe Frostcleaver con due mani, e alza gli occhi.*
+
+**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il duello è lo scontro che vale di più della notte: alla fine gli eroi dovrebbero avere i PX del 14°, e lo prendono al primo riposo.
+
 <!-- pagina: una-colonna -->
 ### C.3 · Il duello in tre scambi (Scena 11)
 
 > **🎚️ [FAST-PLAY] del duello** (se vuoi chiudere veloce): 3 scambi narrati a
-> prova di gruppo (un attacco contro **CA 40**, 37 con l'Adulto, o Saltare/Equilibrio **CD 22** per chi lo affronta dalle mura), poi si sceglie l'esito tra i tre
+> prova di gruppo (un attacco contro **CA 43**, 37 con l'Adulto, o Saltare/Equilibrio **CD 22** per chi lo affronta dalle mura), poi si sceglie l'esito tra i tre
 > della Scena 11 in base a quanti scambi i PG hanno «vinto» (0-1 = fuggito, 2 = ferito
 > grave, 3 = ucciso). Uno scambio è vinto se metà del gruppo supera la prova.
 > Registra comunque le ferite per B4: N = scambi vinti. **[COMBATTIMENTO
@@ -4215,19 +4304,19 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 |---|---|
 | **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena |
 | **Dove** | Il cortile |
-| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf, CA 36 (40 con *armatura magica*), contatto 10. Dal round 2 due wyvern, su chi tiene la corda e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek è nel cortile, alle spalle dei PG, a difendere la porta principale |
+| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf, CA 39 (43 con *armatura magica*), contatto 13. Dal round 2 due wyvern, su chi tiene la corda e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek è nel cortile, alle spalle dei PG, sulla porta principale |
 | **Chi vuole cosa** | Il drago vuole vincere davanti all'orda: per lui il potere è quello che gli altri hanno visto |
 | **Si comincia** | Dopo il barile il drago guarda in alto: chi lo aspetta in volo non ha la sorpresa. Dalle mura arrivano: −2 alla prima iniziativa se hanno tenuto la breccia; duello fuori dalle mura, senza fucina né campane, se hanno sabotato gli arieti |
 | **Round 1** | Cala dall'alto: Presenza, Volontà **CD 26** (Thorik non tira), poi il soffio aderente sul gruppo più fitto, 16d4, Riflessi **CD 31**. Non atterra. In picchiata, con un round di sorpresa, se Zog'tar è morto in modo spettacolare: Ascoltare CD 20 per agire, e le campane glielo tolgono |
-| **Dal round 2** | Una passata a round, a circa 15 m fra un turno e l'altro. A metà del movimento una cosa sola: **grida un nome**, **morde** chi ha nominato il turno prima (+54: il +34 del morso, più il nome), oppure **soffia**, se il soffio è tornato |
+| **Dal round 2** | Una passata a round; fra un turno e l'altro resta a più di 18 m da tutti i PG. A metà del movimento una cosa sola: **grida un nome**, **morde** chi ha nominato il turno prima (+54: il +34 del morso, più il nome), oppure **soffia**, se il soffio è tornato |
 | **Chi sceglie** | Nell'ordine: chi ha detto la Catena ad alta voce; chi colpisce l'orda o gli arieti dall'alto; chi tiene la corda dell'ala; chi lo ha ferito di più. Se in un round nessuno lo chiama, va sul re: due colpi lo mettono a terra, uno solo se è a 8 pf. Il re non muore |
-| **Le corde** | Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 10**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
-| **La Catena** | Leggerla: azione di movimento entro 9 m. Colpirla: **CA 44**; un attacco di contatto non la raggiunge. Il primo colpo a segno la spezza, e il drago se ne va |
+| **Le corde** | Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
+| **La Catena** | Leggerla: azione di movimento entro 9 m. Colpirla: **CA 47** (in pratica il 20 naturale); un attacco di contatto non la raggiunge. Il primo colpo a segno la spezza, e il drago se ne va |
 | **Il cortile** | La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
 | **Artefatti** | *Dragondoom* di Aegis Fang funziona, tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta di attivarsi |
-| **La soglia** | A un terzo dei pf (circa 112) si ferma in aria, una volta sola, ed esita: in quel round non attacca. Al suo turno fugge nell'oscurità, a meno che nel round prima abbia preso almeno due colpi: allora resta un round, e lì si può uccidere. Se Balvar è morto combatte a −2 e fugge a metà dei pf |
+| **La soglia** | A un terzo dei pf (circa 112) si ferma in aria, una volta sola, entro 15 m dai PG, e quel round non attacca. Al suo turno fugge, salvo due colpi presi nel round prima: allora resta un round, e lì si può uccidere. Con Balvar morto combatte a −2 e la soglia intera passa a metà dei pf, circa 168 |
 | **Se va male** | Due PG a terra nello stesso round, o il gruppo si ritira dal cortile: intervengono gli avi, ed è «vinto sporco» |
-| **Sviluppo** | **Conta i colpi a segno** (ferite ancestrali, al massimo 3) e segna se Aegis Fang ha colpito in volo. Esito: ucciso, ferito grave o fuggito. Il colpo finale lo racconta il giocatore. Poi la serata si ferma |
+| **Sviluppo** | **Conta i colpi a segno** (ferite ancestrali, al massimo 3) e segna se Aegis Fang ha colpito in volo. Esito: ucciso, ferito grave o fuggito. Il colpo finale lo racconta il giocatore |
 | **Tesoro** | La scaglia del Primo Nero (circa 1.500 mo), solo se il drago è ucciso |
 | **Come finisce** | Drago ucciso, ferito grave, fuggito, o vinto sporco |
 | **Dove guardare** | Le schede di Skullcrusher Vecchio e delle wyvern; la mappa M7-B; «Chi non vola — cosa fa nei round in quota»; «Esito del duello» |
@@ -4383,9 +4472,12 @@ quello che cambia davvero.
   soffio, se è tornato, lungo la linea più lunga che trova; il morso su chi
   ha nominato il turno prima; oppure il nome di un altro. Poi va oltre e
   risale. Punisce chi non ha gittata o volo. Bersaglio: «Chi sceglie», qui
-  sotto. Fra un turno e l'altro resta a circa 15 m sopra il cortile: Aegis Fang
-  scagliata, cinque incrementi da 3 m, ci arriva al limite, e il blast di
-  Artemis sempre. *Corrompere l'acqua* sulle
+  sotto. Fra un turno e l'altro resta a più di 18 m da tutti i PG col Vecchio,
+  a circa 15 m con l'Adulto: il blast di Artemis
+  ci arriva sempre, Aegis Fang
+  scagliata no. Cinque incrementi da 3 m fanno 15 m (SRD, armi da lancio), e
+  a fine passata il Vecchio è più lontano. Con l'Adulto, a circa 15 m, ci
+  arriva al limite. *Corrompere l'acqua* sulle
   pozioni: un uso prende le pozioni
   di un solo PG, perché l'SRD guasta 10 piedi cubi, poco più di un quarto di
   metro cubo, entro il raggio della Presenza. Ognuna tira a parte Volontà
@@ -4418,7 +4510,7 @@ quello che cambia davvero.
     bersaglio di legno, e il drago non lo porta.
   - ***Fluttuare*** (SRD, *Hover*), **una volta sola**: alla prima paura, a
     ⅓ dei pf (la soglia qui sotto). Con un'azione di movimento si ferma in
-    aria, e da fermo si sposta in ogni direzione, anche in verticale, a metà
+    aria entro 15 m dai PG, e da fermo si sposta in ogni direzione, anche in verticale, a metà
     velocità, nonostante la manovrabilità scarsa. La regola gli darebbe,
     se comincia il turno fermo in aria, un'azione di round completo (morso,
     artigli e coda); alla prima paura **non la usa**: esita, guarda, e in quel
@@ -4443,10 +4535,18 @@ quello che cambia davvero.
   un'arma da mischia lanciata, −4 al tiro e incremento 3 m, e torna in mano a
   Thorik prima del suo turno successivo (SRD, *da ritorno*). «Colpisce in
   volo» vuol dire un tiro a distanza a segno mentre il drago è in quota.
+  Col Vecchio, che chiude le passate a più di 18 m, l'ascia scagliata lo
+  raggiunge solo quando lui si avvicina: con un'azione preparata su «quando
+  picchia» entro 15 m, che è lo stesso innesco delle corde, o nel round
+  della prima paura: lì si ferma in aria entro 15 m, sopra i PG (sopra il
+  camminamento, se sono sulle mura), perché la sua paura la sentano, e l'ascia
+  ci arriva. Nel round in cui le
+  corde lo inchiodano è a terra, e il colpo non conta «in volo».
 - **La Catena, in ogni round.** Se i PG sanno della runa (Scena 7), leggerla
   sulla scaglia è un'azione di movimento entro 9 m, e colpirla è un attacco
-  contro **CA 44** col Vecchio e **41** con l'Adulto: la CA con l'armatura magica, 40 o 37, più 4 perché il bersaglio è piccolo; la runa è sotto la scaglia, e un attacco di contatto non la raggiunge: il primo colpo a segno la spezza, e il drago se ne va. Se
-  Balvar è morto prima dell'alba, il drago combatte a **−2** e fugge a metà pf.
+  contro **CA 47** col Vecchio (in pratica il 20 naturale) e **41** con l'Adulto: la CA con l'armatura magica, 43 o 37, più 4 perché il bersaglio è piccolo; la runa è sotto la scaglia, e un attacco di contatto non la raggiunge: il primo colpo a segno la spezza, e il drago se ne va. Se
+  Balvar è morto prima dell'alba, il drago combatte a **−2** e fugge a metà pf;
+  con la fuga si sposta tutta la soglia, prima paura e due colpi compresi.
 
 **Quando qualcuno la legge**, la prima volta:
 
@@ -4655,7 +4755,7 @@ Per tutti, tre cose SRD:
   il drago picchia sotto i 9 m»*, cioè ogni volta che scende a mordere qualcuno
   nel cortile. I ruoli:
   - **chi lancia il gancio** (sul camminamento, accanto alla gru): attacco di
-    contatto a distanza, incremento 3 m, contro la CA di contatto del drago (**10**).
+    contatto a distanza, incremento 3 m, contro la CA di contatto del drago (**13** col Vecchio, che ha l'anello di protezione; **10** con l'Adulto).
     È un'arma da lancio, quindi arriva a cinque incrementi, 15 m, con −2 al
     tiro per ogni incremento intero di distanza (SRD, gittata): dalle gru in
     B10 e W10 il gancio prende il drago quando picchia entro 15 m da una
@@ -4700,13 +4800,15 @@ aspetta. È il momento più grosso della campagna finora: non riempirlo tu.]`
    fragile (fugge sotto 75 pf invece di 50) (B4).
 **Le soglie**: a ⅓ dei pf fugge al suo turno, a meno che nel round
 prima abbia subito almeno due colpi (allora resta un round ancora). Se Balvar è
-morto e il drago fugge a **metà** pf, l'esito è **FERITO GRAVE**.
+morto si sposta tutta la soglia a **metà** pf, circa 168 col Vecchio e 149 con
+l'Adulto: la prima paura, il round fermo in aria e i due colpi. Se il
+drago fugge lì, l'esito è **FERITO GRAVE**.
 *Registra esito + N ferite + se Aegis Fang colpì in volo.*
 
 #### Sidebar — Scalare lo scontro (stile RHoD)
 | Situazione | Aggiustamento |
 |---|---|
-| Il gruppo di stasera, e ogni party **straripante** (4 PG di 13° con la fiducia piena del consiglio, tutti gli artefatti e il banco della fucina speso, o 4 PG di 14°) | Skullcrusher **Vecchio e Avanzato** (GS 17): **337 pf**, CA 36 (40 con *armatura magica*), soffio 16d4 CD 31, Presenza CD 26, morso +34; statistiche in Appendice A.1-bis. Con lui, dal round 2, le 2 **wyvern** (SRD, *Wyvern*: GS 6, 59 pf, CA 18, volare 18 m, pungiglione +10 con veleno Tempra CD 17, 2d6 COS, morso +8 2d8+4; Appendice A.6). Per un gruppo di 13° fanno EL 17, il tetto esatto di APL+4; per uno di 14°, APL+3. Le wyvern vanno su chi tiene la corda dell'ala e su chi vola; quando il drago fugge o muore, fuggono anche loro. Il gruppo di 13° straripante ha le wyvern |
+| Il gruppo di stasera, e ogni party **straripante** (4 PG di 13° con la fiducia piena del consiglio, tutti gli artefatti e il banco della fucina speso, o 4 PG di 14°) | Skullcrusher **Vecchio e Avanzato** (GS 17): **337 pf**, CA 39 (43 con *armatura magica*), contatto 13, soffio 16d4 CD 31, Presenza CD 26, morso +34; statistiche in Appendice A.1-bis. Con lui, dal round 2, le 2 **wyvern** (SRD, *Wyvern*: GS 6, 59 pf, CA 18, volare 18 m, pungiglione +10 con veleno Tempra CD 17, 2d6 COS, morso +8 2d8+4; Appendice A.6). Per un gruppo di 13° fanno EL 17, il tetto esatto di APL+4; per uno di 14°, APL+3. Le wyvern vanno su chi tiene la corda dell'ala e su chi vola; quando il drago fugge o muore, fuggono anche loro. Il gruppo di 13° straripante ha le wyvern |
 | Un gruppo di 13° che non è straripante, o il DM non conferma il Vecchio | l'**Adulto** dell'Appendice A.1, con le 2 wyvern: EL 14 sulla carta, 15 al tavolo |
 | Party **logorato** (il campo e le mura andati male, risorse spese, Hella ancora fragile) | Skullcrusher NON usa il soffio 2 volte di fila; quando gli restano ~100 pf **fugge subito**, senza il round in più (esito FERITO GRAVE garantito) |
 | **Hella appena risorta** — vuoi proteggerla | Riga da scegliere, non di base: il drago la ignora finché non lo ferisce (predatore: va per la minaccia, non per la novità). Senza questa scelta vale «Chi sceglie», che la mette fra i preferiti — dà alla giocatrice spazio per il suo primo scontro |
@@ -4725,9 +4827,18 @@ morto e il drago fugge a **metà** pf, l'esito è **FERITO GRAVE**.
 | **Vogliono reclutare Thorgrim / portarlo nel futuro** | Impossibile (non è «loro»): Thorgrim resta, e la sua eco è l'affresco A3 della Sala della Forgia. Commovente: si separano da un fratello che è già polvere da mille anni. |
 | **Vogliono attaccare il drago di notte, sulle colline** | Si può. Le colline sono a qualche chilometro, e il drago vede al buio e sente chi è invisibile entro 18 m. Di notte non combatte per l'orda: combatte due round per orgoglio, poi vola via, perché la Catena lo lega al campo e non alle colline. Il danno che ha preso **resta** all'alba, ma il duello comincia **senza sorpresa**: li conosce. Costa **2 tacche**, e la Scena 7 resta da fare |
 | **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il Rubino si accende comunque (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
-| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, il Rubino si accende col tono «misericordia/dovere», e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
+| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il Rubino si accende col tono «misericordia/dovere», e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
 
 ---
+
+## I PX del capitolo
+
+A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX della DMG. Il segno «≈» vuol dire stimato: alcuni nemici hanno un GS molto sotto il livello del gruppo.
+
+- **Con tutte le quest, e senza le facoltative, ≈ 4.060 PX.** Skullcrusher Vecchio e Avanzato (GS 17, 3.900) e le due viverne (GS 6, ≈ 160): un incontro di EL 17.
+- Per un gruppo più debole, con Skullcrusher Adulto (GS 14) e le viverne, il duello vale 1.625.
+
+Alla fine del duello gli eroi dovrebbero avere i PX del 14° livello.
 
 
 \page
@@ -4738,6 +4849,20 @@ morto e il drago fugge a **metà** pf, l'esito è **FERITO GRAVE**.
 ##### ⚠ SOLO DM
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
+
+La battaglia è finita, e Hammerfist conta. Conta i morti sulle mura e i vivi nelle miniere, le asce che non torneranno alla rastrelliera, il sangue del drago sul selciato del cortile o la sua ombra che se ne va. Niente di questo resta nel 372. Le ferite che gli eroi hanno dato attraversano mille anni e tornano ad aspettarli; i nomi che hanno salvato tornano scolpiti; e chi hanno lasciato andare, o umiliato, o risparmiato, se li ricorda.
+
+> **Read-aloud — da leggere ai giocatori, a fine serata.** *Il fumo della battaglia sale piano sopra le mura, e il sole lo attraversa.
+> Nel cortile qualcuno chiama un nome, e nessuno risponde. Poi un altro nome,
+> e qualcuno, da lontano, risponde.
+> I vecchi risalgono dalle miniere con i bambini per mano, e si fermano
+> sulla soglia, a contare con gli occhi.
+> Nella cappella l'incudine è ancora calda.
+> Sopra la porta la targa di bronzo prende il sole, e le parole della
+> profezia brillano come appena tagliate.
+> Mille anni sono tanti. La pietra, però, ha buona memoria.*
+
+**Il livello degli eroi.** Dopo il primo riposo gli eroi dovrebbero essere al 14° livello. Si sale un livello alla volta, come vuole la regola 3.5.
 
 <!-- pagina: una-colonna -->
 ## §7 — ECHO LEDGER (le conseguenze che attraversano gli archi)
@@ -4781,24 +4906,16 @@ della Corona.
 | **Scena 11: Skullcrusher Vecchio (GS 17), stasera** | boss | **3.900** (tabella DMG: 15.600 per un gruppo di 13°, diviso per 4) |
 | Scena 11: Skullcrusher Adulto (GS 14), se si usa A.1 | boss | **1.460** (tabella DMG: 5.850 per un gruppo di 13°, diviso per 4) |
 | Scena 11: le 2 wyvern (GS 6) | combattimento | **≈ 160** (tabella DMG: 325 l'una per un gruppo di 13°, 650 in tutto, diviso per 4). Il duello vale **≈ 4.060** a testa col Vecchio, EL 17; **1.625** con l'Adulto, EL 14 |
+| Scena 11, **vinto sporco** (§6): il drago lo ricacciano gli avi | boss | PX del drago **dimezzati**: **1.950** col Vecchio, **730** con l'Adulto; le wyvern valgono i loro ≈ 160 solo se le uccidono i PG |
 | Scene 12-13: il Rituale e il Rubino | premio di storia maggiore | 800 |
 | **TOTALE beat** (la tenda intera, senza pattuglia né lupi) | | **~10.210/PG** col Vecchio e le wyvern, stasera (duello a ≈ 4.060); **~7.775/PG** con l'Adulto e le wyvern (duello a 1.625); **~7.610/PG** con l'Adulto da solo |
 
-> **Il gruppo di oggi, dal registro dei PX**.
-> Il foglio dei PX del DM arriva al consiglio della Scena 4 con:
-> - **Thorik, Tordek e Artemis** oltre i 105.000 PX (Fuoco 7.700 con Therysol,
->   Terra 11.800, Sala 400, affreschi 1.900, rito 1.900, Scene 1-4 600, più il
->   finale dell'ARC-06 e la prova della Corona);
-> - **Hella** a **86.354**: è morta dalla Corona al rito, e ha preso il finale
->   dell'ARC-06, la prova della Corona, il viaggio dello spirito (800), i 300 di A8
->   e la serata del 25/09.
->
-> Vale la regola 3.5 di un livello alla volta: i tre salgono al **14°** e i loro
-> PX restano fermi a **104.999**, quindi i PX di questo beat per loro non contano
-> più. **Hella prende il 14° in questa notte**: le mancano 4.646 PX, e la tenda
-> intera (≈ 3.650), Vatore (500) e le mura (600) li coprono prima del duello.
-> Per tutti e quattro il livello si prende al primo riposo, dopo la battaglia
-> («Il Ritorno a Hammerfist» §8, D90). Le parti giocate non si ritoccano.
+> **I PX di un gruppo che gioca** stanno nel registro dei PX del suo ramo di
+> gruppo, non in questo
+> master. Vale la regola 3.5 di un livello alla volta: chi con i PX del beat
+> passerebbe due soglie si ferma a un PX sotto la seconda, e l'eccedenza è
+> persa. Il livello si prende nel salto del Rubino, che vale
+> come una notte di sonno («Il Ritorno a Hammerfist» §8, `ARC08-11` §3.2-bis). Le parti giocate non si ritoccano.
 >
 > 
 
@@ -4811,6 +4928,16 @@ duello e la tenda sono al conto della tabella; i GS
 molto sotto l'APL, come le guardie e il sacerdote, sono stimati, quindi i
 numeri portano «≈». Le scene senza scontro restano
 premi di storia, come sempre.
+
+## I PX della notte, in tutto
+
+A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX della DMG. Il segno «≈» vuol dire stimato: alcuni nemici hanno un GS molto sotto il livello del gruppo.
+
+- **Con tutte le quest, fino a ≈ 11.785 PX.**
+- **Senza le quest facoltative, ≈ 10.210 PX:** l'arrivo e il consiglio (600), la tenda (≈ 3.650), Vatore (500), le mura (600), il duello (≈ 4.060), il Rituale e il Rubino quando si giocano (800).
+- Le facoltative sono la pattuglia (≈ 350), la squadra dei lupi (≈ 250) e la trovata del barile (fino a 975).
+
+Fra il 13° e il 14° livello ci sono 13.000 PX, e la notte da sola ne dà circa diecimila: il resto viene dai capitoli precedenti dell'arco, che portano gli eroi alla notte già vicini alla soglia. Si sale un livello alla volta: chi supera anche la soglia del 15° si ferma a un PX sotto.
 
 
 \page
@@ -4901,6 +5028,19 @@ Indipendente dall'esito (si somma):
 ##### ⚠ SOLO DM
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
+
+Una tenda è bruciata in mezzo a diecimila nemici, e il mondo se n'è accorto. Le sentinelle l'hanno vista prendere fuoco a un chilometro dalle mura, e Re Thorek lo sa prima che gli eroi rientrino. Zog'tar Deatheye, se è vivo, ha imparato che i nani volano: da stanotte dorme al buio, ogni notte in un posto diverso, e due dei suoi sciamani guardano il cielo. E nessun generale perdona chi lo ha fatto uscire dal fuoco davanti ai suoi.
+
+> **Read-aloud — da leggere ai giocatori quando rientrano sulle mura.** *Dalle mura il campo dell'orda è un cielo rovesciato, pieno di stelle rosse.
+> In mezzo, dove c'era la tenda nera, brucia ancora una brace grande come una casa.
+> Il vento porta fin quassù l'odore della pelle bruciata.
+> Le sentinelle non dicono niente. Uno batte il pugno sulla corazza, una volta.
+> Poi un altro, e un altro ancora, finché il ferro risuona lungo tutto il camminamento.
+> Laggiù, attorno alla brace, i fuochi cominciano a spegnersi.
+> Uno alla volta, in cerchio, senza fretta.
+> Come occhi che si chiudono per vedere meglio al buio.*
+
+**Il livello degli eroi.** Gli eroi dovrebbero essere al 14° livello dopo il primo riposo. Il capitolo non dà PX nuovi: il premio della trovata del barile sta in fondo al capitolo V.
 
 ## 10. Che cosa cambia per la storia
 
@@ -5017,7 +5157,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 | Scena 12, Momento 5 (dono del re, di persona) | **Torque di Thorek I**, sempre, anche senza fiducia piena: è il dono del re a chi porta la Corona — monile nanico antico (+1 sacro ai TS vs paura; e nel 1372 è una **reliquia storica**: i nani si scoprono il capo davanti a chi lo porta) | ~2.000 mo + valore storico |
 | Scena 9 (se derubano Vatore) | **Sigillo di Ossidiana** — artefatto minore di Shar (Manto di Notte + Furto della Notte, divora anime; contrasta l'Anello di Artemis — Appendice B) | speciale (gancio ARC-09) |
 | Scena 10 (bottino dell'orda antica, se sabotano gli arieti) | armi orchesche primitive (poco valore). Il **corno da guerra di ferro nero** che chiama il drago è incatenato al polso di Grask, alla tenda: si prende solo lì (Scena 6, variante dall'alto; 300 mo, e nel 1372 una reliquia) | ~300 mo |
-| Scena 8 (la tenda, con Zog'tar e i suoi a terra) | **Zog'tar**: armatura completa di mithral +2 Grande (16.000: 1.500 × 2 per la taglia, 9.000 di mithral, 4.000 di +2; si vende, non si indossa) · ascia a due mani +1 Grande (2.340) · 2 pozioni di *cura ferite gravi* (750 l'una), che nella tenda non ha ancora bevuto: le beve solo la notte dopo il barile, e chi lo spoglia all'alba non le trova. **Balvar**, se è morto: armatura completa di mithral +2 Media, che a un nano va bene (14.500) · anello di protezione +2 (8.000) · martello da guerra runico +1 (2.312) · la polvere di diamante dei glifi di una sera (400). **Le quattro guardie**: armatura completa, spadone e giavellotti (≈ 1.550 l'una). L'Occhio di Ossidiana resta nell'orbita: è maledetto e non si vende | ≈ 49.750 mo di listino, ≈ 24.500 senza Balvar; alla vendita la metà (SRD). Quanto se ne porta via dipende dal campo: qui sotto |
+| Scena 8 (la tenda, con Zog'tar e i suoi a terra) | **Zog'tar**: armatura completa di mithral +2 Grande (16.000: 1.500 × 2 per la taglia, 9.000 di mithral, 4.000 di +2; si vende, non si indossa) · ascia a due mani +1 Grande (2.340) · 2 pozioni di *cura ferite gravi* (750 l'una), che nella tenda non ha ancora bevuto: le beve solo la notte dopo il barile, e chi lo spoglia all'alba non le trova. **Balvar**, se è morto: armatura completa di mithral +2 Media, che a un nano va bene (14.500) · anello di protezione +2 (8.000) · martello da guerra runico +1 (2.312) · la polvere di diamante dei glifi di una sera (400) · i cinque oggetti +2 che porta addosso: *cintura della forza del gigante*, *guanti della destrezza*, *fascia dell'intelletto*, *periapto della saggezza*, *mantello del carisma* (4.000 l'uno, 20.000 in tutto). **Le quattro guardie**: armatura completa, spadone e giavellotti (≈ 1.550 l'una). L'Occhio di Ossidiana resta nell'orbita: è maledetto e non si vende | ≈ 69.750 mo di listino, ≈ 24.500 senza Balvar; alla vendita la metà (SRD). Quanto se ne porta via dipende dal campo: qui sotto |
 | Scena 11 (resti di Skullcrusher, se UCCISO) | **scaglia del Primo Nero** — trofeo: materiale per **1 oggetto ad acido** (arma/armatura +1d6 acido, o focus per incantesimi acidi; a discrezione del fabbro), e prova che la profezia è compiuta | ~1.500 mo |
 
 **Il bottino della tenda e il tempo**. Il
@@ -5030,7 +5170,9 @@ gliela portano la riprende in cambio della sua parola, non di monete.
 - **Se qualcuno ha gridato o il corno ha suonato**, le ronde arrivano in
   **1d4+2 round**, gli squadroni in **2d4+2** e il drago in 70 (Scena 8). In
   quei round si prende solo quello che si stacca con un'azione: le armi,
-  l'anello, la borsa della polvere. Le armature restano addosso ai morti,
+  l'anello, la borsa della polvere e i cinque oggetti +2 di Balvar, uno per
+  azione come l'anello.
+  Le armature restano addosso ai morti,
   perché una completa si toglie in **1d4+1 minuti** (SRD), la metà con
   qualcuno che aiuta, e in un minuto il campo è già nella tenda.
 - **Se nessuno ha dato l'allarme** (Zog'tar ucciso in silenzio, D51), c'è il
@@ -5090,7 +5232,7 @@ gliela portano la riprende in cambio della sua parola, non di monete.
   (d20 + livello contro 21), quindi un incantesimo su tre circa si spegne. Col
   Vecchio servono 9 o 10, e se ne spengono quattro o cinque su dieci. Le
   invocazioni di Artemis la subiscono come gli incantesimi.
-- **RD 10/magia**: le armi dei PG sono magiche; le balestre delle mura, no.
+- **RD 10/magia**: le armi dei PG sono magiche; le balestre delle mura, no. L'arma con la runa di Zeth la supera, dardo compreso, per il suo colpo solo (Scena 5).
 - **Le gittate col Vecchio, che resta lontano.** Chiude ogni passata a più di
   18 m dai PG. Lo raggiungono le armi a distanza e gli incantesimi a gittata
   media o lunga; la deflagrazione di Artemis con *Eldritch Spear* arriva a
