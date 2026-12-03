@@ -510,12 +510,16 @@ a far guardare]`
 
 | Occhi | Orecchie | Pelle, naso | Cosa NON dire |
 |---|---|---|---|
-| oro che pulsa nelle venature; otto pitture vive; quattro colonne intorno all'altare, una d'argento chiaro; il fuoco d'oro; nessuna ombra netta | un battito lento sotto il pavimento; il crepitio del fuoco; nessun eco dei passi, come se la sala li assorbisse | tepore uniforme; metallo caldo, pietra pulita, un filo di ozono; il pavimento sempre tiepido | che il tempo vi scorre più lento: è lo sconto del sonno, e non si annuncia mai (§0-bis). Che le pareti incideranno ciò che fanno: lo scoprono al ritorno (`DEF-2` §3). Che il corpo si girerà verso sud: succede, non si racconta prima |
+| oro che pulsa nelle venature; otto pitture vive; otto pilastri intorno all'altare, quello a nord d'argento chiaro; il fuoco d'oro; nessuna ombra netta | un battito lento sotto il pavimento; il crepitio del fuoco; nessun eco dei passi, come se la sala li assorbisse | tepore uniforme; metallo caldo, pietra pulita, un filo di ozono; il pavimento sempre tiepido | che il tempo vi scorre più lento: è lo sconto del sonno, e non si annuncia mai (§0-bis). Che le pareti incideranno ciò che fanno: lo scoprono al ritorno (`DEF-2` §3). Che il corpo si girerà verso sud: succede, non si racconta prima |
 
 **Dati per il DM (non da leggere).** Ottagono di **Ø 40 m** (26 quadretti),
-soffitto **15 m**; muri di basalto e oro (Durezza 20); **4 colonne sacre**, una
-di mithral a nord e tre di adamantio; **Altare** centrale 2×2 m con la Forgia
-Eterna; il **Portale P1** a nord, sempre aperto verso la Stanza della Corona,
+soffitto **15 m**; muri di basalto e oro (Durezza 20); **8 pilastri** come sulla
+**S-1** `[CANONE — DM 2026-12-03, pianta S-1]`: le **4 colonne sacre** dei punti
+cardinali (una di mithral a nord, tre di adamantio) e **4 pilastri diagonali**
+fra l'una e l'altra `[INFERRED — materiale dei pilastri diagonali non scritto
+nelle fonti; base: S-1 e PF-2, nota «8 pilastri adamantini»]`; **Altare**
+centrale di **3×3 quadretti (4,5 m)** con la Forgia Eterna e il fuoco d'oro al
+centro; il **Portale P1** a nord, sempre aperto verso la Stanza della Corona,
 che si entra da sud (`DEF-2` §2). Il punto d'arrivo è **6 m** a nord
 dell'Altare. Zona **sicura**: nessun nemico. Vedi **MAPPA S-1**, che però è
 disegnata dopo la Terra: al primo arrivo gli affreschi stanno come scritto
@@ -658,8 +662,10 @@ la Forgia aspetta il rito.
 **Domanda:** i PG spendono minuti da svegli per i doni delle colonne?
 Ogni minuto costa all'orologio di A7.
 
-**Come si gioca la scena.** Le colonne stanno a **3 m** dal bordo dell'Altare,
-ai quattro punti cardinali. LOG R1 dice che i PG hanno fatto «le prove delle
+**Come si gioca la scena.** Le quattro colonne sacre stanno ai punti cardinali,
+a circa **8 m** dal bordo dell'Altare (10,5 m dal centro); i quattro pilastri
+diagonali stanno a 6 m dal centro per asse, e non danno doni: reggono la volta
+`[CANONE — DM 2026-12-03, pianta S-1]`. LOG R1 dice che i PG hanno fatto «le prove delle
 colonne»: che cosa ne hanno ricevuto non è scritto. Per questo gli effetti
 qui sotto sono quelli delle fonti, tutti marcati, e **vanno al regolista
 prima del tavolo** `[INFERRED — quali colonne furono toccate al tavolo, e con
@@ -668,7 +674,9 @@ che effetto? base: LOG R1<!-- apparato --> r.50-55<!-- /apparato -->, P2 PARTE1<
 **Dati per il DM (non da leggere).** Le colonne sono indistruttibili e
 reggono la Sala: senza, crollerebbe. Quando le tre gemme saranno accese,
 suoneranno in sequenza nord, est, ovest, sud. Sulla **S-1** stanno a nord, est,
-ovest e sud dell'Altare; la griglia di P2 le metteva in K11, P14, H14 e K17.
+ovest e sud dell'Altare, in N7, U14, G14 e N21; i pilastri diagonali sono in
+J10, R10, J18 e R18, e l'Altare occupa 3×3 quadretti attorno a N14, dove arde la
+fiamma. La griglia di P2, con colonne a 3 m dall'Altare, è superata.
 
 | Colonna | Chi la tocca | Prova | Effetto nelle fonti | Cosa ne resta qui |
 |---|---|---|---|---|
@@ -694,7 +702,8 @@ Montagna» e «Pelle di Pietra»: sono i nomi di due Benedizioni dell'Altare
 | Ovest | *«Sopravvivere è il primo passo della vittoria.»* |
 | Sud | *«L'eternità non è vivere per sempre. È essere ricordati.»* |
 
-**La meditazione di Tordek fra le quattro colonne.** Al centro esatto,
+**La meditazione di Tordek fra le quattro colonne.** Al centro, accanto
+all'Altare,
 **10 minuti** senza interruzioni, **Concentrazione CD 15**.
 
 > **Read-aloud (Salvatore lead) — le colonne, la meditazione di Tordek.** *Il
@@ -1245,10 +1254,10 @@ numerici di P1 r.981-983.
 
 <!-- nuova-pagina -->
 
-- **Al primo arrivo**: punto d'arrivo **6 m** a nord dell'Altare; colonne a
-  **3 m** dal bordo dell'Altare; A4 a ovest è il portale aperto; A5 a est è
+- **Al primo arrivo**: punto d'arrivo **6 m** a nord dell'Altare; colonne
+  cardinali a circa 8 m dal bordo dell'Altare, pilastri diagonali a 6 m per asse; A4 a ovest è il portale aperto; A5 a est è
   pietra nera; il corpo di Hella accanto all'Altare, lato sud.
-- **Distanze**: Ø **40 m**; dal bordo dell'Altare alla parete circa **19 m**;
+- **Distanze**: Ø **40 m**; dal bordo dell'Altare alla parete circa **18 m**;
   soffitto **15 m**.
 
 <!-- /pagina -->
