@@ -3498,3 +3498,15 @@ repo scritto con altre parole.
 - **Testo:** due bracci senza Serena, A di controllo e G con la frase «cerca con Grep il nome del simbolo e leggi solo l'intervallo di righe che serve». Quaranta run su quattro compiti di codice in `scripts/misura_contesto.py`, sonnet, stesso commit `6f038ac6`. Totale A 4.812.630, G 4.721.647 token (-1,9%), IC95 bootstrap da -10,1% a +5,6%: nessun effetto affidabile. Venti run su venti corretti per braccio. T1 e T2 pari (+0,1% e +0,2% di mediana), T3 -1,2% di mediana (la media -15,7% viene da un valore di A a 540.900), T4 +23,9% di mediana, peggio con G. La frase non si adotta come regola; non si conclude che `grep` sia peggio di altro.
 - **Verifica:** tabella, distribuzioni e comando di rilancio in `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`; grezzi (4,9 MB) in `/mnt/project-files/serena-ab-2026-12-03/grep/grezzi/`, fuori dal repo.
 - **Questioni aperte:** cinque ripetizioni, un solo modello, compiti sintetici su un file; la causa del +23,9% di T4 non è cercata (due run a campione non confermano l'ipotesi del `sed`). Il confronto con Serena è nell'esperimento della #620, non qui. Il numero MS-0305 è provvisorio fino al merge.
+
+### MS-0306 · 2026-12-03 · ADR-0160 è superata in parte da ADR-0168
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0160
+- **Nodo:** R-016
+- **Temi:** serena headroom contesto adr stato
+- **Origine:** richiesta di Jfs via coordinatore: segnare ADR-0160 come superata in parte dall'ADR-0168.
+- **Testo:** lo stato di ADR-0160 passa da «proposta» a «superata in parte da ADR-0168 (2026-12-03)». Restano validi il punto 3 (Headroom scartata per i thread, con le sue misure) e il punto 4 (la finestra di compattazione da verificare). Sono superati i punti 1 e 2, cioè il piano A/B di Serena, e la stima di 3,6k token fissi: il costo reale misurato è circa +53 token. La questione aperta di ADR-0168 sulla sola frase di istruzione è segnata chiusa dalla #622 (-1,9%, IC95 da -10,1% a +5,6%, nessun effetto affidabile). Le righe di `docs/INDEX.md` e `plans/INDEX.md` sono allineate.
+- **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md` · `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`
+- **Questioni aperte:** resta da guardare la finestra di compattazione effettiva (`misura_contesto.py --ultima`). Il numero MS-0306 è provvisorio: il coordinatore dà quello definitivo al via.
