@@ -119,7 +119,7 @@ guardie dei Wyrmlord upscaled.
 > laboratorio brucia — perdita di **75 unità aberranti** (45 Servitori +
 > 30 Sporeborn); gli **8 Guardiani Neri sopravvivono** (deployati con la
 > scorta di Sonjak) **e** +1 giorno di ritardo per Sonjak (morale blow).
-> L'assalto rimane a Day 42 ma la Fase 0 (Notte dei Drow) è indebolita.
+> L'assalto rimane al Day 43 (Fase 1) ma la Fase 0 (Notte dei Drow) è indebolita.
 
 ### 2.5 Totale Baseline
 
@@ -274,8 +274,8 @@ Wyrmbones. Questo ritardo è tattico oltre che logistico: il comandante
 supremo vuole presentarsi a Rethmar alla massima potenza.
 
 **Day 42**: orda arriva a Rethmar e si accampa. Fase 0 (Notte dei Drow)
-parte nella notte del Giorno 40-41, anticipo tattico. L'assalto
-principale inizia al **Giorno 42**.
+parte al Day 40, anticipo tattico. L'assalto principale (Fase 1) inizia
+al **Day 43**, primo Giorno d'assedio (ADR-0164).
 
 ---
 
