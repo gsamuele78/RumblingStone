@@ -3356,7 +3356,7 @@ repo scritto con altre parole.
 ### MS-0294 · 2026-12-03 · R-117, primo lotto: `memoria_storica.py` ha un tetto di default sull'uscita
 
 - **Data:** 2026-12-03
-- **PR:** —
+- **PR:** #617
 - **ADR:** ADR-0127
 - **Nodo:** R-117
 - **Temi:** memoria storica uscita tetto limite pagina token contesto thread mcp json
