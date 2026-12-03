@@ -84,6 +84,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 1b, «Hook e collegamenti» nelle pagine DM di Corona S3 e Aegis S1 | Due sezioni solo DM con agganci per avventure future e collegamenti agli archi, ognuno con file di fonte; 6 punti INFERRED dichiarati. Letta a freddo, rilievi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, la Corona allo stadio 3 e Aegis Fang allo stadio 1 nelle schede del gioc… | La scheda «stato attuale» della Corona passa allo stadio 3 con il Rubino speso e i poteri dei Rituali 3-4, ricavata da `03_Corona_3_Gemme.html`. La matrice seg… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-138, prova a secco della distribuzione su EarlRagnar78 | Workflow a mano con `dry_run` obbligatoriamente vero: legge il repo di destinazione con il token della seconda App, controlla auto-merge, squash e regole di ma… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-143, il piano senza falsi allarmi, cron separati e riepilogo nella issue | «Piano contro git» legge i trailer: 5 falsi positivi tolti. Riconciliazione lunedì 06:30 UTC e promozione ogni giorno 05:00 UTC, riepiloghi nella issue «Stato… |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-135, il merge non passa in silenzio | Nuovo modo `--chiude-in` e passo del job `controlli` (testing dal 2026-12-02, non bloccante): un corpo con «Nodo: R-nnn» senza «Chiude:» mostra la riga da aggi… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-132, guida di riferimento | Due pagine in forma Diátaxis: il riferimento descrive il formato del registro, ogni modo di `piano_ripresa.py`, i quattro job di `piano.yml`, le soglie dei can… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-128, primo caso | Il riscontro SRD di ARC-08 sale da testing a stable con l'ok di Jfs su card: il job perde `continue-on-error`, resta rosso per sha256 sbagliato e file dei risc… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | apertura | Registro unico di 103 punti in nove ondate (A-I), come DAG con Padre e Visto con casella, responsabile, dipendenze, chiusura e misura; WIP 1; l'ondata H porta… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 274 voci, l'ultima MS-0274 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 275 voci, l'ultima MS-0275 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
