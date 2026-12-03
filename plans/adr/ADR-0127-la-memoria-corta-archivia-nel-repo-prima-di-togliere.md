@@ -109,7 +109,7 @@ La misura del thread Serena, chiesta dal coordinatore, ha trovato che `python3 s
 
 1. **Un tetto di default sull'uscita.** Il testo e `--json` mostrano le 10 voci più recenti, `--elenco` le 50. Lo standard di fatto è quello di `gh ... list --limit`, `journalctl -n` e `git log -n`: un tetto di default, un'opzione per alzarlo.
 2. **`--limite N` e `--pagina P`.** `--limite 0` stampa tutte le voci; `--pagina 1` sono le più recenti, `--pagina 2` quelle prima. `--limite 0 --pagina 2` esce 2, perché senza tetto una seconda pagina non esiste.
-3. **Il taglio si dichiara.** Quando taglia, una riga in testa e una in coda dicono quante voci ci sono e come vedere le altre. In `--json` lo stdout resta un array valido e l'avviso va su stderr.
+3. **Il taglio si dichiara.** Quando taglia, una riga in testa e una in coda dicono quante voci ci sono e come vedere le altre. In `--json` l'uscita è solo l'array, con tetto 10 anche con `--elenco` e senza avviso nemmeno su stderr, che il server MCP accoderebbe allo stdout rompendo il JSON: come in `gh --json`, un array lungo quanto il limite vuol dire che c'è altro.
 4. **Il resto non cambia.** `--check`, `--confronta-memoria` e `--tetto-memoria` escono come prima, come le funzioni che altri moduli importano da `memoria_storica.py`. Il tetto del server MCP resta com'è.
 
 ### Conseguenze

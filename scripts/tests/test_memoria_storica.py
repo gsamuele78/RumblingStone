@@ -283,13 +283,20 @@ class TestTettoDiUscita(unittest.TestCase):
         self.assertTrue(righe[-1].startswith("MS-0060"))
         self.assertIn("mostrate 50 di 60 voci trovate (pagina 1 di 2", out)
 
-    def test_json_valido_tagliato_e_avviso_su_stderr(self):
+    def test_json_valido_tagliato_e_senza_avviso(self):
+        # Il server MCP accoda lo stderr allo stdout: un avviso lì romperebbe il
+        # JSON. Come gh --json, il segnale del taglio è la lunghezza dell'array.
         c, out, err = _lancia(*self.base, "--json")
         dati = json.loads(out)
         self.assertEqual(len(dati), 10)
         self.assertEqual(dati[0]["id"], "MS-0016")
         self.assertEqual(dati[-1]["id"], "MS-0025")
-        self.assertIn("mostrate 10 di 25", err)
+        self.assertEqual(err, "")
+
+    def test_json_con_elenco_ha_il_tetto_del_json(self):
+        c, out, err = _lancia(*self.base, "--json", "--elenco")
+        self.assertEqual(len(json.loads(out)), 10)
+        self.assertEqual(err, "")
 
     def test_json_senza_taglio_non_avvisa(self):
         c, out, err = _lancia(*self.base, "--json", "--limite", "0")
@@ -311,6 +318,9 @@ class TestTettoDiUscita(unittest.TestCase):
         self.assertNotIn("mostrate", out)
         c, out, _ = _lancia(*self.base, "rara", "--elenco")
         self.assertNotIn("mostrate", out)
+        righe = [r for r in out.splitlines() if r.startswith("MS-")]
+        self.assertEqual(len(righe), 1)
+        self.assertTrue(righe[0].startswith("MS-0003"))
 
     def test_il_limite_si_sceglie(self):
         c, out, _ = _lancia(*self.base, "--elenco", "--limite", "3")
@@ -369,11 +379,11 @@ class TestTettoDiUscita(unittest.TestCase):
         c, out, err = _lancia(*self.base, "--json", "--pagina", "9")
         self.assertEqual(c, 0)
         self.assertEqual(json.loads(out), [])
-        self.assertIn("oltre la fine", err)
+        self.assertEqual(err, "")
 
     def test_id_con_il_tetto(self):
         c, out, _ = _lancia(*self.base, "--id", "MS-0003", "--limite", "1")
-        self.assertEqual(len(re.findall(r"^### MS-", out, re.M)), 1)
+        self.assertEqual(re.findall(r"^### (MS-\d+)", out, re.M), ["MS-0003"])
         self.assertNotIn("ostrate", out)
 
     def test_elenco_con_zero_voci(self):
