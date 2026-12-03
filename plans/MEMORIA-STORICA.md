@@ -3175,7 +3175,75 @@ repo scritto con altre parole.
 - **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_pg.py` 4 schede coerenti. Il contenuto delle pagine HTML non è stato riletto riga per riga.
 - **Questioni aperte (card a Jfs):** quando arriva il +4 CAR di Thorik (`campaign/state.md` r.93 dice al rito dello Smeraldo, le pagine «Quando l'hai indossata»); se la Corona si toglie a tre gemme; correzione di `state.yaml` sul ramo di gruppo con quattro domande INFERRED; conflitto di `campaign/REGISTRO-PX.md` nel merge di main sul ramo di gruppo. La matrice §2 di Aegis ha ancora righe stantie (lotto T10-e, «pre-risveglio pieno») e la nota T4-a.
 
-### MS-0279 · 2026-12-03 · Il drago rosso dell'altare è Abithriax (nodo provvisorio, rinumerare al merge)
+### MS-0279 · 2026-12-03 · R-054 ondata 1b: hook e collegamenti di Corona e Aegis
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** corona aegis-fang artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM nelle pagine `03_Corona_3_Gemme_DM.html` e `01_Aegis_Fang_Stadio1_DM.html`. Contro Fauci vale il Bane (+2 tiro, +3d6, ×4, Scosso) più il Taglio del Cacciatore; la Dragondoom vale contro gli altri draghi Enormi; il cumulo con il Bane è INFERRED. Fonti per percorso, state.md citato per sezione e chiave, mai per riga. Restano aperti: CONSEGUENZE-ECHI r.31 dà +1 alla Corona dopo il dono, D5 e DEF-5 +2; «deflessione» in state.md e in ARC07/ARC09; Aegis «+2» o «pre-risveglio» in ARC09 P2 e P3; DEF-5 §3 citato al posto di §4 nella parte DM già esistente della Corona (r.271, r.275).
+
+### MS-0280 · 2026-12-03 · R-119: gli automatismi del piano sono dichiarati in unstable
+
+- **Data:** 2026-12-03
+- **PR:** #587
+- **ADR:** ADR-0099, ADR-0161
+- **Nodo:** R-119
+- **Temi:** unstable canali piano automatismi falsi allarmi piano.yml
+- **Origine:** coordinatore, 3/12: dopo la #581 viene R-119, e quando entra parte il thread fresco di R-127.
+- **Testo:** `piano_ripresa.py`, l'hook del Nodo e `piano.yml` stanno in unstable dal 2026-12-02, merge della #560. Il job `controlli` blocca già la PR: il periodo di prova conta i falsi allarmi e non tiene spento il controllo; l'interruttore è `PIANO_OFF`.
+- **Verifica:** `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale unstable. `gh run list --workflow piano.yml --branch main --limit 10` al 3/12 alle 07:35 UTC: nove corse verdi e una rossa, la manuale 47054628196 («Issues has been disabled in this repository», HTTP 410, in `piano_issue.sh`). Sulla #581 il controllo «Registro, README e nodo della PR» è rosso una volta, giustamente: la PR cambiava R-144 e dichiarava R-146.
+- **Questioni aperte:** la conta dei falsi allarmi parte oggi da zero e non ha ancora una misura mensile (R-114). Le issue disattivate rompono due passi di `piano.yml` finché Jfs non risponde alla card.
+### MS-0281 · 2026-11-30 · Il lavoro rimasto dopo E2 ha un elenco solo
+
+- **Data:** 2026-11-30
+- **PR:** #557
+- **ADR:** ADR-0155 ADR-0154 ADR-0148
+- **Temi:** misura agenti eval componenti piano e2 e3 e4 limiti audit
+- **Origine:** riga del 2026-11-30 «Un elenco unico del lavoro rimasto dopo E2» in `plans/CHANGELOG.md`
+- **Testo:** Jfs ha chiesto un piano con tutto ciò che resta dopo E2, perché non si perdesse nulla. Il §3-ter di `PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` raccoglie i lotti E2-E11 con la misura di uscita, i limiti 1, 2 e 4 di ADR-0155, i difetti P1 (#533) e P2 (#510) dell'audit, le date fisse (2/12 per le prove con `claude -p`, che è un'assunzione del thread sulle catene e il 3/12 è già passata, e 2026-12-04 per `verifica_rimandi`) e i rimandi ai thread degli altri. La riga di CHANGELOG della #552 (af914cbe), e quella della #553 (878ab3d8, unita il 30/11), entrano nella PR del fix P1, per ordine del coordinatore: non si spinge sui rami di Dependabot.
+- **Questioni aperte:** le card a Jfs di E3, E6 ed E10 non sono ancora fatte; E2 non è iniziato.
+- **Trovato nel repo:** `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` · `plans/adr/ADR-0155-un-registro-e-un-runner-per-le-misure-dei-componenti.md`
+- **Fuori dal repo:** `/mnt/project-files/agenti-eval-2026-11-27/CANALE-MIGLIORAMENTO.md` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` · `/mnt/project-files/agenti-pipeline-2026-11-30/PIANO-PIPELINE-AGENTI.md`
+- **Solo qui:** il coordinatore aveva scritto che questa PR non serviva; Jfs l'ha chiesta il 30/11 alle 15:53 e prevale. Il 3/12 il §3-ter è stato riletto contro main f2cbc0b7 (nessun commit sul piano da allora): corretti il «14 file» di E3 (sono 15, misurati con `git ls-files`), la #553 ormai unita, il lotto 3 di ADR-0158 già su main dal 29/11, la #548 (la riprende Jfs) e le tappe di PIATTAFORMA (P5 e P8 oltre a P1, P2, P6); la data del 2/12 è passata senza conferma che le prove con `claude -p` siano tornate.
+
+### MS-0282 · 2026-12-03 · R-033: volume dell'arco 07 rigenerato da main, colophon a v1.4
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-033
+- **Temi:** volume arco07 stampa colophon v1.3.0 milestone lettura
+- **Origine:** Jfs, 3/12 alle 07:32: per chiudere `volume-letto-dm` e `serata-letta-dm` della v1.3.0 doveva avere i PDF aggiornati; quelli del 19/11 erano superati.
+- **Testo:** il volume d'arco 07 è rigenerato da main 75e54218 con `dm.py volume --stampa` (293 pagine, 25 segnalibri). Il colophon del manifest passa da v1 del 19/11 a v1.4 del 3/12; il PDF del 19/11 si chiamava v1.3 ma il manifest non era mai stato aggiornato. Il booklet della serata «Resurrezione dei mille anni», scelto da Jfs su card il 3/12, è rigenerato senza modificare il manifest (182 pagine, colophon v3 del 25/09). I PDF stanno in `/mnt/project-files/booklet-arc07-2026-12-03/`. La lettura di Jfs non è ancora confermata: `plans/milestone.json` resta con `confermato: null`.
+- **Verifica:** prosa, lingua, manifest, schermo e stampa passano per entrambi. Il gate d'uscita non scatta: lettura privata del DM.
+- **Questioni aperte:** cinque misure sotto le soglie degli AP (ADR-0122, canale testing) in entrambi i volumi: introduzioni di capitolo 1/12 e 1/6, chiavi testo-mappa 0/8, descrizioni a una pagina dalla mappa 12% e 8%, appendice regione assente. Il numero MS-0282 è provvisorio fino al merge.
+
+### MS-0283 · 2026-12-03 · #519 chiusa: entra il solo fix dei pesi vietati, ADR-0150 no
+
+- **Data:** 2026-12-03
+- **PR:** #519
+- **ADR:** ADR-0150 (non entra)
+- **Temi:** immagini prompt didascalie flux klein cieco drappo pesi licenza
+- **Origine:** card di Jfs del 3/12 («fare il cieco A/B per la #519»), voto dato lo stesso giorno nel thread del coordinatore; thread R-050. Dopo il voto, sulla card «Chiudere, salvare il solo fix» Jfs ha scelto di chiudere la PR.
+- **Testo:** la #519 proponeva ADR-0150 (didascalie in prosa per FLUX.2 klein) e la norma P1-P9. L'ADR chiedeva, per diventare «accettata», che le immagini nuove battessero quelle del 21/11. Il cieco del 3/12 dice il contrario. Sei fogli, tre tavole del Drappo (ritratto di Vanna, la Ruota, il Drappo) a semi 0 e 1, tre immagini per foglio: il prompt composto del 21/11, la didascalia A e la didascalia B del 25/11, con lo stesso FLUX.2 klein 4B, lo stesso T4, gli stessi semi e dimensioni e nessun metadato di prompt nei fogli. Voto del DM, sciolto con la chiave: Vanna seme 0 preferito il composto, scartata A; Vanna seme 1 preferito il composto, scartata A; Ruota seme 0 preferito il composto, scartata B; Ruota seme 1, Drappo seme 0 e Drappo seme 1 scartate tutte e tre. Le didascalie non sono mai state preferite; il composto lo è stato in tre fogli su tre decisi. Decisione: la #519 si chiude, ADR-0150 e P1-P9 non entrano nel repo, entra solo il fix dei pesi. Il fix: `PESI_VIETATI` in `scripts/comfyui_batch.py` nomina anche `klein-base-9b` e `klein_base_9b`, perché il [klein] base 9B gira sotto la FLUX Non-Commercial License come il 9B e il cancello non lo fermava. Il test `test_klein_base_9b_e_nei_pesi_vietati` fallisce senza la riga e passa con.
+- **Verifica:** cieco su sei fogli, vedi sopra; `python3 -m pytest scripts/tests/test_comfyui_batch.py -q` per il fix. Fonte della voce: `/mnt/project-files/memoria-storica-coda/cieco-didascalie-contro-prompt-composti-adr-0150.md`. Chiave in `/mnt/project-files/chiave-cieco-prompt-adr0150-2026-12-03/` (`chiave.json`), fogli in `/mnt/project-files/cieco-prompt-adr0150-2026-12-03/`.
+- **Questioni aperte:** il cieco ha un giudice, due semi, tre tavole e un modello: smentisce la condizione di ADR-0150, non prova che le didascalie siano peggiori in generale. Sulla Ruota seme 1 e sul Drappo nessuna variante regge: il difetto non è nella forma del prompt ma nella composizione che klein non tiene, e lì l'immagine guida di Gemini (MISURA-DICHIARATA del 27/11) resta la sola tecnica che ha funzionato, a costo di ricalcare. Il numero MS-0279 è provvisorio: le PR aperte potrebbero prenderlo, e chi unisce dopo rinumera.
+### MS-0284 · 2026-12-03 · La D2 del Drappo si chiude con A: restano le Gemini
+
+- **Data:** 2026-12-03
+- **PR:** #590
+- **ADR:** ADR-0019 §2
+- **Temi:** immagini drappo gemini flux klein flux3 kaggle decisione-dm d2 canone
+- **Origine:** riga del 2026-12-03 «D2 chiusa con A» in `plans/CHANGELOG.md`; card del DM del 3/12, chiesta dal coordinatore (nodo R-049)
+- **Testo:** Il collaudo D2 ha messo FLUX.2 klein 4B (Kaggle T4, dal 21/11) e FLUX 3 Image Klein (29/11) accanto alle diciotto immagini di Gemini del Drappo. FLUX si avvicina a Gemini solo quando gli si dà l'immagine di Gemini come guida, e allora la ricalca. Nel Drappo restano 10-12 figure invece di nove, e le nove contrade giuste le ha date solo FLUX 3, su un seme. Il 3/12 il DM sceglie A: le diciotto Gemini restano canone, Vanna compresa.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-PR-ABBANDONATE.md` (riga D2)
+- **Solo qui:** confronti e conto in `/mnt/project-files/drappo-flux-kaggle-2026-11-21/` e `/mnt/project-files/drappo-flux-kaggle-2026-11-29/`
+- **Questioni aperte:** nessuna sulla D2.
+
+### MS-0285 · 2026-12-03 · Il drago rosso dell'altare è Abithriax
 
 - **Data:** 2026-12-03
 - **PR:** —
@@ -3187,4 +3255,3 @@ repo scritto con altre parole.
 - **Cosa cambia:** `Bestiario/villain/arbitrax-drago-rosso-cr15.md` diventa `abithriax-drago-rosso-cr15.md`; aggiornati RC-002, censimento, Tyrgarun, catalogo, fixture e baseline. Restano «Arbitrax» il file PCGen (archivio di sola lettura), la tabella degli eserciti che ne cita il percorso, la lista alias di `build_monster_catalog.py` e le voci storiche. RC-002 riguarda i numeri (CA +24, GS 15), non il nome: invariata.
 - **Verifica:** catalogo rigenerato e `verifica_scheda` senza violazioni; test del catalogo e dell'impronta (vedi PR).
 - **Decisione di Jfs (card, 3/12):** la categoria resta «young adult» di RC-002; allineati `state.md`, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC (il modulo ha un «juvenile» da 184 pf). La card GGrz9 non l'ho trovata nel repo né nei thread letti; se esiste va allineata.
-
