@@ -3399,3 +3399,15 @@ repo scritto con altre parole.
 - **Testo:** Jfs ha scelto, per ognuna, il valore di ARMATE-SYNC: Starsong +120 (100 ranger e 20 gufi, dal TESTO dell'alleanza), Dauth +300 (tre file), Ghostlord +1.000. Armate-CALCOLI e COMPOSIZIONE si allineano. Derivati: Worst ~11.300 (5,1:1), difensori Ottimale 3.220 e Leggendario 3.820, massimo dei condizionali 1.620. La rivolta dei loxo non era un conflitto: −480 è la taglia del contingente, l'effetto è −150.
 - **Verifica:** `python3 scripts/gate_locale.py --pre-push`, 58 passi verdi.
 - **Questioni aperte:** il 9.940 contro 9.400 è risolto con il ricalcolo degli scenari di CALCOLI §6 dalla base 8.390 del ledger (la card diceva 8.490: da dire a Jfs); `state.yaml`, state.md e il dossier hanno ancora le cifre vecchie, in attesa della card; Fase 0 «T-1» in ARMATE-SYNC; convoglio Dauth Day 33/36 e Torre Day 30/35. Il numero MS-0297 è provvisorio fino al merge.
+
+### MS-0298 · 2026-12-03 · «Parti da grep» non fa risparmiare token: nessun effetto misurabile, la frase non si adotta
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0160
+- **Nodo:** R-016
+- **Temi:** serena grep contesto token prova ab prompt-di-sistema misura
+- **Origine:** richiesta del coordinatore, come controllo senza Serena al confronto di ADR-0160.
+- **Testo:** due bracci senza Serena, A di controllo e G con la frase «cerca con Grep il nome del simbolo e leggi solo l'intervallo di righe che serve». Quaranta run su quattro compiti di codice in `scripts/misura_contesto.py`, sonnet, stesso commit `6f038ac6`. Totale A 4.812.630, G 4.721.647 token (-1,9%), IC95 bootstrap da -10,1% a +5,6%: nessun effetto affidabile. Venti run su venti corretti per braccio. T1 e T2 pari (+0,1% e +0,2% di mediana), T3 -1,2% di mediana (la media -15,7% viene da un valore di A a 540.900), T4 +23,9% di mediana, peggio con G. La frase non si adotta come regola; non si conclude che `grep` sia peggio di altro.
+- **Verifica:** tabella, distribuzioni e comando di rilancio in `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`; grezzi (4,9 MB) in `/mnt/project-files/serena-ab-2026-12-03/grep/grezzi/`, fuori dal repo.
+- **Questioni aperte:** cinque ripetizioni, un solo modello, compiti sintetici su un file; la causa del +23,9% di T4 non è cercata (due run a campione non confermano l'ipotesi del `sed`). Il confronto con Serena è nell'esperimento della #620, non qui. Il numero MS-0298 è provvisorio fino al merge.
