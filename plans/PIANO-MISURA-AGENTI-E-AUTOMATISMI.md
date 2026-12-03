@@ -272,20 +272,21 @@ in quattro posti diversi. Chi chiude una riga la segna qui, nello
 stesso commit della sua PR. Fonti fuori dal repo: `CANALE-MIGLIORAMENTO.md` (§3
 e §4) in `/mnt/project-files/agenti-eval-2026-11-27/` e
 `DIMENTICATI-2026-11-30.md` in `/mnt/project-files/audit-settimanale/`.
+Riletto il 2026-12-03 contro main f2cbc0b7: dei fatti qui sotto sono cambiati quelli segnati nelle singole righe.
 
 ### I lotti E2-E11
 
 | Lotto | Che cosa | Misura di uscita | Nota |
 |---|---|---|---|
 | E2 | Il server MCP provato col client ufficiale: il passo «Server MCP» di `ci.yml:600` (il suo heredoc) diventa un test con `mcp.client.stdio`; il rifiuto S-5 esce come errore JSON-RPC | p95 di `tools/list` registrato nel test, su più run | `mcp==2.3.0` entra in `requirements-dev.txt`; testing, stable non prima di 14 giorni dopo il merge |
-| E3 | `vincolo_skill` M5: `HINT-*` ed `ECHI-*` (14 file) non sono in `PROSA_PURA` (`scripts/vincolo_skill.py:68-74`) e cadono in «misto» | precision e recall del blocco sul set da `git log` più i 14 file, split per data | Card a Jfs: farli prosa pura è un blocco nuovo, i thread che li toccano si fermano finché non caricano `narrative-style`. Si misura prima, poi la card |
+| E3 | `vincolo_skill` M5: `HINT-*` ed `ECHI-*` (15 file con HINT o ECHI nel nome, misurati il 3/12: nessuno è preso da `_PROSA`) non sono in `PROSA_PURA` (`scripts/vincolo_skill.py:68-74`) e cadono in «misto» | precision e recall del blocco sul set da `git log` più i 14 file, split per data | Card a Jfs: farli prosa pura è un blocco nuovo, i thread che li toccano si fermano finché non caricano `narrative-style`. Si misura prima, poi la card |
 | E4 | Cricchetto della prosa e MQM per norma (M6): il file temporaneo perde il contesto del modulo PF1e (`scripts/cricchetto_prosa.py:44-50`) | un caso PF1e rosso prima e verde dopo; precision per norma | Il fix ricrea il percorso relativo dentro la cartella temporanea (`cricchetto_prosa.py:46-47`, `validate_prosa.py:1106`). Il difetto è letto nel codice, non ancora provato su un file PF1e |
 | E5 | I messaggi di sistema nell'instradamento (M2): le buste che non chiedono lavoro | set di prompt grezzi con le buste, nella raccolta settimanale | Oggi il set conserva il testo nudo e la tecnica 1 di M2 non ha cricchetto |
 | E6 | I registri degli hook diventano persistenti: `.uso-agenti.jsonl` e `.uso-skill.jsonl` | i registri sopravvivono alla sessione e il runner li legge | Card a Jfs sul dove: la proposta è `/mnt/project-files/registri-hook/`, fuori dal repo, perché sono dati delle sue sessioni. È il lotto da cui viene un risparmio vero di token |
 | E7 | Riconoscimento del push (M6-bis) | recall su un set di 144 comandi | I 144 comandi stanno nel resoconto di MS-0221, non nel repo; la misura del 20/11 era su un thread solo |
 | E8 | Instradamento delle skill con split (M4) | recall e leakage fra i due insiemi | `instradamento_skill.py` resta stable |
 | E9 | Registrare nel runner le misure che hanno già un tetto | una voce di registro per ciascuna | `verifica_px`, `verifica_rimandi`, `misura_stampa`, `misura_resa`, `inventory_inferred`, MQM |
-| E10 | pass^k fuori CI delle prove degli agenti | oscillazione fra due esecuzioni | Costa token. Card a Jfs: due esecuzioni per caso, una volta a settimana con la raccolta. Le prove con `claude -p` sono ferme fino al 2/12 alle 07:00 UTC |
+| E10 | pass^k fuori CI delle prove degli agenti | oscillazione fra due esecuzioni | Costa token. Card a Jfs: due esecuzioni per caso, una volta a settimana con la raccolta. Le prove con `claude -p` erano ferme fino al 2/12 alle 07:00 UTC (stima non confermata): la data è passata, vedi «Date fisse» |
 | E11 | La scelta dello strumento MCP | set di 30 domande | Unstable, fuori CI: serve un modello che scelga, quindi costa token |
 
 M3, M3-bis e M4-M7 del §3 restano come sono. E8 è M4, E3 è M5, E4 è M6, E7 è M6-bis,
@@ -306,22 +307,22 @@ vuole uno, con un test rosso prima e l'ADR-0155 aggiornato nella stessa PR.
 
 | Difetto | Dove | Correzione |
 |---|---|---|
-| P1, #533 | `scripts/memoria_custode.py:743-746`: `export GH_REPO=…; gh pr merge N` aggira l'hook del custode, perché `export` non è nel ciclo delle assegnazioni | una PR, test rosso prima. Porta anche la riga di CHANGELOG della #552 (af914cbe), che non l'aveva, e quella della #553 se nel frattempo è unita |
+| P1, #533 | `scripts/memoria_custode.py:743-746`: `export GH_REPO=…; gh pr merge N` aggira l'hook del custode, perché `export` non è nel ciclo delle assegnazioni | una PR, test rosso prima. Porta anche la riga di CHANGELOG della #552 (af914cbe), che non l'aveva, e quella della #553 (878ab3d8), unita il 30/11 e anch'essa senza riga in `plans/CHANGELOG.md` al 3/12 |
 | P2, #510 | `scripts/vincolo_skill.py:68-74`: `HINT` ed `ECHI` non sono in `PROSA_PURA` | è la parte di E3; una PR con la card di Jfs |
 | P2, #510 | `scripts/cricchetto_prosa.py:44-50`: il file temporaneo perde il contesto PF1e | è la parte di E4; una PR a sé |
 
 ### Date fisse
 
-- Fino al 2/12 alle 07:00 UTC: le prove con `claude -p` sono ferme per il limite d'uso. La data è un'assunzione del thread sulle catene, non una conferma del coordinatore.
+- Fino al 2/12 alle 07:00 UTC: le prove con `claude -p` erano ferme per il limite d'uso. La data era un'assunzione del thread sulle catene, non una conferma del coordinatore, ed è passata: al 3/12 alle 07:16 UTC nessuna fonte del repo dice che le prove siano tornate. Chi lancia la prima lo verifica, e se risponde con limite d'uso la data si sposta.
 - Non prima del 2026-12-04: `verifica_rimandi.py` da testing a stable (ADR-0148).
 - Non prima di 14 giorni e 10 run su main dal merge di E1: il runner a stable.
 
 ### Lavoro di altri thread, qui solo come rimando
 
 - «Comporre le catene degli agenti», lotto A: `/mnt/project-files/agenti-pipeline-2026-11-30/PIANO-PIPELINE-AGENTI.md`. Il suo lotto B usa il registro di E1 e il lotto C vale dopo E0, già su main.
-- Il lotto 3 di ADR-0158 (`prove_skill.py --effort`), nel thread sul contesto fisso.
-- La misura di Serena e Headroom (#548), che riprende il coordinatore.
-- «Chiudere il piano PIATTAFORMA-DI-SVILUPPO», fermo su P1, P2 e P6 di quel piano.
+- Il lotto 3 di ADR-0158 (`prove_skill.py --effort`) è già su main (4c67b6d3, 29/11): non resta da fare.
+- La misura di Serena e Headroom (#548): il thread è fallito e la PR è in bozza e in conflitto; la riprende o la chiude Jfs (R-016 di `PIANO-RIPRESA-ORCHESTRATA.md`).
+- «Chiudere il piano PIATTAFORMA-DI-SVILUPPO», fermo su P1, P2, P6, P5 e P8 di quel piano (R-010-R-015 di `PIANO-RIPRESA-ORCHESTRATA.md`).
 
 Fuori da questo piano: #548, #424 e #519.
 
