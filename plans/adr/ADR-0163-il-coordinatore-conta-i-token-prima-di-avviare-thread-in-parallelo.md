@@ -25,7 +25,7 @@ Non si legge in nessun modo la quota residua del piano. Il costo è il prezzo eq
 
 - Il coordinatore può avviare più thread insieme con un numero davanti, e rifiuta quando la finestra è chiusa o i dati sono vecchi.
 - Prova su dati veri (3/12, due record reali): 76,98 $ su 300 $ (25,7%), entrambe le sessioni sovrastimate perché alla prima istantanea, finestra «allowed», `verdetto 4` dà AVVIA 4.
-- 35 test coprono estrazione, reset settimanale, sovrastima, calibrazione e copia.
+- 31 test unittest (35 casi con i sottotest) coprono estrazione, reset settimanale, sovrastima, calibrazione e copia.
 - Si paga un passo in più a ogni avvio (due o tre chiamate a `get_session` e due comandi) e un registro da tenere sul volume dei progetti.
 
 ## I limiti, detti chiaramente
