@@ -146,15 +146,15 @@ logistico, +rischio igiene/cibo).
 | **Day 30-35** | Il Collezionista (CR 18) — prime tracce | Rethmar shadow / nobiltà | **Conditional shadow branch**: se Valerius hook attivo, Collezionista muove pedine via socialità |
 | **Day 35-38** | Warpriest élite di Tiamat (CR 11, ~6) radunati | Fane di Tiamat | Ritual Clock: **+1 → `10/18`** se sacrificio di massa riuscito |
 | **Day 38-39** | Hobgoblin Captains (CR 8, ~24) coordinano assalto | Avanguardia Rethmar | Promozione visibile: "ogni compagnia ha un capitano draconico" |
-| **Day 42 (Fase 1)** | Abithriax (CR 15) + Wyrmlord Karruk (CR 10) + Ondata Giganti (EL 15, wave ×1) | Rethmar mura | Assalto inaugurale Fase 1 |
-| **Day 42 (Fase 2)** | Warpriest élite CR 11 (×6) + non-morti Ghostlord (se ostile) | Circolo Mythal / statue | Ritualisti tentano di rompere il Mythal |
-| **Day 42 (Fase 3)** | Azarr Kul (CR 15) + Tyrgarun (drago molto vecchio CR 19, inchiodato a terra dal Mythal) + Ondata Giganti wave ×2 | Rethmar breccia | Boss-fight principale |
+| **Day 43 (Giorno d'assedio 1, Fase 1)** | Abithriax (CR 15) + Wyrmlord Karruk (CR 10) + Ondata Giganti (EL 15, wave ×1) | Rethmar mura | Assalto inaugurale Fase 1 |
+| **Giorno d'assedio 2 (Fase 2)** | Warpriest élite CR 11 (×6) + non-morti Ghostlord (se ostile) | Circolo Mythal / statue | Ritualisti tentano di rompere il Mythal |
+| **Giorno d'assedio 3 (Fasi 3-4)** | Azarr Kul (CR 15) + Tyrgarun (drago molto vecchio CR 19, inchiodato a terra dal Mythal) + Ondata Giganti wave ×2 | Rethmar breccia | Boss-fight principale |
 | **Ritual Clock `/18 = 18`** | **Avatar di Tiamat (CR 17)** evocato | Sopra Rethmar | **Climax conditional**: solo se Ritual Clock completa |
 | **Ritual Clock `/18 ≥ 15` + Collezionista alleato** | Il Collezionista (CR 18) interviene | Rethmar interno (politica) | **Climax shadow**: non encounter ordinario — social/stealth |
 
 **Regola di scheduling**: il DM può anticipare/ritardare di ±2 giorni
-per ragioni di pacing, ma i *fixed* (Day 30-32 Dauth, Day 42 Abithriax,
-Day 42 Azarr Kul) sono sync-canon e non vanno spostati senza
+per ragioni di pacing, ma i *fixed* (Day 30-32 Dauth, arrivo a Rethmar Day 42, Abithriax Giorno d'assedio 1,
+Azarr Kul Giorno d'assedio 3) sono sync-canon e non vanno spostati senza
 aggiornare anche `campaign/state.md` §2.
 
 **Interazione con Ritual Clock (`/18`, attualmente 9)**:
