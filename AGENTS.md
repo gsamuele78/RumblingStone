@@ -60,8 +60,7 @@ regenerate via `dm.py recap --hype` / `dm.py handout`, never edit by hand.
 >
 > **La storia dietro una scelta** (regressione, soluzione già provata) sta in
 > [`plans/MEMORIA-STORICA.md`](plans/MEMORIA-STORICA.md): si cerca con
-> `python3 scripts/memoria_storica.py --pr N | --adr N | --tema T | parole`
-> (per default le 10 voci più recenti: `--pagina P` per le precedenti, `--limite 0` per tutte).
+> `python3 scripts/memoria_storica.py --pr N | --adr N | --tema T | parole`.
 > Ogni PR che aggiunge una riga a `plans/CHANGELOG.md` aggiunge anche una
 > voce lì (decisioni, misure, questioni aperte: la CI la esige), e chi
 > toglie una riga dalla memoria delle sessioni la archivia lì prima
