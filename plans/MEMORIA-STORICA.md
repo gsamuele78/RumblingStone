@@ -3339,3 +3339,13 @@ repo scritto con altre parole.
 - **Testo:** Codex, cinque minuti dopo il merge della #533, aveva trovato che `export GH_REPO=…; gh pr merge N` sfuggiva alla verifica di `memoria_custode.py` perché `GH_REPO` si leggeva solo dentro il segmento di `gh`. La correzione promessa non era stata aperta e l'audit del 30/11 la contava fra i dimenticati. Ora un segmento che esporta `GH_REPO` (o lo assegna da solo) lo lascia ai segmenti dopo, e tre casi nuovi nel test lo coprono. La stessa PR scrive le due righe di CHANGELOG che il 30/11 mancavano, le #552 e #553, bump di Dependabot senza altro dentro.
 - **Trovato nel repo:** `scripts/memoria_custode.py` · `scripts/tests/test_memoria_custode.py` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` riga 22
 - **Solo qui:** `GH_REPO=x; gh …` con il punto e virgola vale ora per i segmenti seguenti, come in bash dove l'assegnazione senza `export` non passa ai figli: la scelta è prudente (l'hook segnala un merge in più, mai uno in meno).
+
+### MS-0293 · 2026-12-03 · Gli indizi e gli echi per PG entrano nella prosa pura dell'hook (R-006, prima metà)
+
+- **Data:** 2026-12-03
+- **PR:** #510
+- **ADR:** ADR-0146 ADR-0158
+- **Temi:** vincolo skill hook prosa pura HINT ECHI schede PG indizi echi
+- **Origine:** card cmsg_019sykApdKEBBe8D8NJyiFEG8p46Es2vSw8cEZTqs8mFiY, risposta di Jfs del 3/12
+- **Testo:** Il P2 che Codex aveva trovato sulla #510: l'hook `vincolo_skill.py` non fermava la scrittura di file di indizi ed echi senza la skill di stile, perché `PROSA_PURA` non li nominava. Su card Jfs ha scelto «Solo le schede per PG», la consigliata: il modello copre `homebrew/sessione-*/NN-HINT-*.md` e `NN-ECHI-*.md`, cioè i 12 file letti dal giocatore. Le tre tabelle DM `CONSEGUENZE-ECHI` restano file misti, dove l'hook guarda solo se il testo nuovo ha un box. Misura: `git ls-files | grep -E "HINT|ECHI"` dà 15 file.
+- **Questioni aperte:** la seconda metà di R-006, il file temporaneo di `cricchetto_prosa.py` che perde il contesto del modulo PF1e.
