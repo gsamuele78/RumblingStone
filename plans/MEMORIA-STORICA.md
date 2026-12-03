@@ -3388,7 +3388,19 @@ repo scritto con altre parole.
 - **Verifica:** `test_piano_ripresa.py::Ingresso`; `memoria.py --check` e `regole_claude.py --check` verdi.
 - **Questioni aperte:** il tetto delle regole sempre caricate è salito da 13.713 a 13.940 caratteri con `--forza`: è una scelta da confermare, la alternativa è togliere altrettanto dal nucleo. «In corso» di `MEMORIA.md` è fermo a ottobre e spetta al thread dell'audit.
 
-### MS-0297 · 2026-12-03 · R-054 ondata 4: hook e collegamenti dei Bracieri, duplicati della scheda 05 in _ARCHIVIO
+### MS-0297 · 2026-12-03 · Le cifre delle armate seguono ARMATE-SYNC: Starsong +120, Dauth +300, Ghostlord +1.000
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **Nodo:** R-151
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar armate starsong dauth ghostlord scenari
+- **Origine:** tre card di Jfs del 3/12; thread R-151.
+- **Testo:** Jfs ha scelto, per ognuna, il valore di ARMATE-SYNC: Starsong +120 (100 ranger e 20 gufi, dal TESTO dell'alleanza), Dauth +300 (tre file), Ghostlord +1.000. Armate-CALCOLI e COMPOSIZIONE si allineano. Derivati: Worst ~11.300 (5,1:1), difensori Ottimale 3.220 e Leggendario 3.820, massimo dei condizionali 1.620. La rivolta dei loxo non era un conflitto: −480 è la taglia del contingente, l'effetto è −150.
+- **Verifica:** `python3 scripts/gate_locale.py --pre-push`, 58 passi verdi.
+- **Questioni aperte:** il 9.940 contro 9.400 è risolto con il ricalcolo degli scenari di CALCOLI §6 dalla base 8.390 del ledger (la card diceva 8.490: da dire a Jfs); `state.yaml`, state.md e il dossier hanno ancora le cifre vecchie, in attesa della card; Fase 0 «T-1» in ARMATE-SYNC; convoglio Dauth Day 33/36 e Torre Day 30/35. Il numero MS-0297 è provvisorio fino al merge.
+
+### MS-0298 · 2026-12-03 · R-054 ondata 4: hook e collegamenti dei Bracieri, duplicati della scheda 05 in _ARCHIVIO
 
 - **Data:** 2026-12-03
 - **PR:** —
