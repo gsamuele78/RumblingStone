@@ -3340,7 +3340,67 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `scripts/memoria_custode.py` · `scripts/tests/test_memoria_custode.py` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` riga 22
 - **Solo qui:** `GH_REPO=x; gh …` con il punto e virgola vale ora per i segmenti seguenti, come in bash dove l'assegnazione senza `export` non passa ai figli: la scelta è prudente (l'hook segnala un merge in più, mai uno in meno).
 
-### MS-0293 · 2026-12-03 · Gli indizi e gli echi per PG entrano nella prosa pura dell'hook (R-006, prima metà)
+### MS-0293 · 2026-12-03 · R-152, seguito: la sveglia legge le PR e chi aspetta il via non resta invisibile
+
+- **Data:** 2026-12-03
+- **PR:** #612
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** sveglia coordinatore list_prs via merge riavvia controllo programmato cambio coordinatore
+- **Origine:** Jfs, 3/12, due messaggi al coordinatore: «quelli in attesa del tuo risveglio non si svegliano da soli» e «come mai li hai persi, non c'erano automatismi?». Il controllo orario aveva un elenco fisso di PR ormai superato e non eseguiva niente; al cambio di coordinatore delle 14:29 nessuno ha ricostruito la coda.
+- **Testo:** `sveglia_coordinatore.py` ha l'ingresso `--prs FILE` (il JSON di `list_prs`) e l'azione `via`, con i campi gesto (merge o riavvia), consuma, posizione, pr, url, ci, nodo, attesa_min e messaggio. Config nuova: `attesa_via_min` (20) e `messaggio_via`. Le PR si abbinano ai thread sul suffisso del `session_id`. Nuovi `manca`: PR del piano senza `session_id`, thread bloccato con PR verde, PR non visibile perché `list_prs` è troncato. `leggi_thread` legge il formato vero di `list_threads` (`thread_id`, `sessions`, `status_bucket`, `status_category`). Il manifest e `docs/tools/` sono rigenerati con `--prs`. L'aggiornamento è nell'ADR-0166, senza ADR nuovo.
+- **Verifica:** 149 test passati fra sveglia e contatore, erano 118. `tools_manifest.py --check` verde.
+- **Decisioni:** la sveglia legge anche le PR; il controllo programmato del coordinatore lancia la sveglia al posto di un elenco fisso; al cambio di coordinatore la coda si ricostruisce dalla sveglia; la sveglia continua a proporre senza eseguire, e il merge resta del coordinatore, uno alla volta nell'ordine di `posizione`.
+- **Questioni aperte:** `list_prs` troncato lascia PR fuori vista (la sveglia lo avvisa, non lo risolve); una PR senza `session_id` non si abbina a nessun thread; la sveglia propone e non esegue; la copia in `/mnt/project-files/consumi/` non conosce `--prs` finché non è reinstallata col merge (`--installa`); MS-0293 è prenotato da un'altra PR in coda, chi unisce per secondo rinumera.
+
+### MS-0294 · 2026-12-03 · R-054 ondata 2: hook e collegamenti delle quattro pagine DM dell'Anello
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** anello artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `01_Anello_S0_Originale_DM.html`, `02_Anello_S1_Due_Divinita_DM.html`, `00_Ring_Riforgiato_DM.html` (S2) e `04_Anello_S3_Caos_Ultimo_DM.html`. Le pagine dicono lo stato del gruppo dai log delle sessioni 4-6 (dono versato, Seme dissolto, Vatore non incontrato) e il caso di un gruppo nuovo, senza citare rami. 15 punti INFERRED dichiarati, fra cui il caso Armonia (D13) al Mythal, che nessuna variante di MYTHAL-FOCUS §8 copre. Nessuna pagina giocatore creata per S1 (D11).
+- **Verifica:** validate_prosa, validate_lingua, ciclo_prosa, validate_pg, controlla_marche e cricchetto_prosa senza peggioramenti. Letta a freddo e controllata dal custode del canone, rilievi applicati.
+- **Questioni aperte:** `PG/schede/artemis.yaml` non ha la Fortezza Mentale; `campaign/state.md` del ramo di gruppo ha ancora le voci §7 su Vatore/Sal, Sigillo e Marchio di Varis in contrasto con i log; provenienza dell'anello, Sfida dell'Alba contro il Seme, Zalkatar in fuga e il dono sul piè di pagina di S2 aspettano il DM. I piè di pagina e la matrice non cambiano.
+
+### MS-0295 · 2026-11-29 · Serena si prova prima di adottarla, Headroom si scarta per i thread
+
+- **Data:** 2026-11-29
+- **PR:** #548
+- **ADR:** ADR-0160 ADR-0158 ADR-0099 ADR-0019 ADR-0151
+- **Temi:** contesto serena headroom mcp licenza gpl compressione proxy compattazione thread piattaforma
+- **Origine:** riga del 2026-11-29 «Serena e Headroom valutate per ridurre il contesto dei thread» in `plans/CHANGELOG.md`
+- **Testo:** Seguito di ADR-0158. Serena 2.1.0: applicazione GPL-3.0-or-later dalla v2 (commit del 14/9/2026, prima MIT fino alla v1.7.0), SolidLSP MIT, CLA per i contributori; usarla come strumento esterno non attiva la GPL, vendorizzarla in `scripts/` sì. Già nel repo dal 2/10 (#201-203) con `.serena/project.yml` e la riga in `AGENTS.md`, attiva in OpenCode e non in Claude Code. Costo misurato avviando `serena start-mcp-server --context claude-code`: due tool da 4.406 caratteri (circa 1,1k token) più 10.018 caratteri di `initial_instructions` (circa 2,5k token, una volta per sessione), fisso circa 3,6k token. `get_symbols_overview` di `scripts/misura_contesto.py` (13.203 caratteri) ne restituisce 414, `find_symbol(main, dm.py)` 211, `find_referencing_symbols` 6,4 s al primo uso. Il repo ha 2.313 file `.md` e 632 `.py`; i 32 thread di classe C su 89 hanno 4,45 miliardi dei 13,84 di lettura dalla cache. Stima: 3,6k token per circa 23.800 chiamate dei C fanno 0,086 miliardi, +1,9% sui C e +0,6% sul totale; pareggio con una lettura intera evitata da circa 13k caratteri (circa 3,2k token a chiamata). Rischio vero: l'agente usa `Read` e `Grep`. Al primo uso scarica Pyright 1.1.403, bash-language-server con ShellCheck e marksman, quindi nei thread cloud servono domini aperti; telemetria anonima di default (`SERENA_USAGE_REPORTING=false`). Headroom 0.45.0: Apache-2.0 (pesi Kompress-v2-base compresi), ma la scheda dei pesi ammette due fonti non commerciali nel 4,78% del corpus senza nominarle; pre-1.0, telemetria beacon di default (`HEADROOM_BEACON=off`), versione Enterprise a pagamento. Funziona come proxy (`headroom wrap claude` imposta `ANTHROPIC_BASE_URL`), ma nei thread cloud il processo `claude` lo lancia l'harness con `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST=1`, quindi non si può avvolgere dall'interno. Prova offline con `compress()` senza il modello di testo: grep 8.787 → 6.558 token (-25%), JSON 9.796 → 7.067 (-28%), file Python, ADR markdown, `git log --stat`, `ls -la` e `pytest --collect-only` (14.288 token) 0%. Decisione proposta: Serena non scartata né adottata, A/B dopo il 2/12 alle 07:00 UTC (`claude -p` al limite fino ad allora) con soglia di costo fisso 4k token, tre compiti su codice, due ripetizioni per braccio, somma di `cache_read`, `cache_write` e output, adozione con almeno -5% sul codice e nessun peggioramento sui contenuti, canale unstable; Headroom scartata per i thread, da riaprire solo con un `ANTHROPIC_BASE_URL` proprio per il processo principale. Misura del 3/12 sugli output di `rumblingstone-tools`: 90 tool Python eseguiti senza argomenti, 29 sopra i 500 caratteri, `compress()` 171.637 → 170.896 token (-0,4%), variante scartata; questione aperta (non decisa): `memoria_storica` senza argomenti stampa 538.649 caratteri e il tetto di 256 KiB del server MCP lo taglia ma lascia passare un output grande. Segnalato come da verificare: `CLAUDE_CODE_AUTO_COMPACT_WINDOW` vale 500000 nell'ambiente di processo di questo thread e 250000 in `.claude/settings.json` (MS-0250 aveva misurato che il settings vince con `claude -p /context --settings`).
+- **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` · `.serena/project.yml` · `AGENTS.md` · `scripts/misura_contesto.py`
+- **Solo qui:** le misure di Serena e Headroom sono state fatte nel thread, fuori dal repo; la prova di Headroom non ha usato il modello di testo e non ha misurato l'effetto sui prefissi di cache; `LICENSES.md` dell'addestramento dei pesi di Headroom non è stato letto (ADR-0019); la discussione #969 di Headroom (token non compressi con abbonamento Pro) è riportata, non verificata; i 23.800 chiamate dei thread C sono una stima.
+
+### MS-0296 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-153
+- **Temi:** ingresso piano ripresa a freddo AGENTS MEMORIA claude-progetto tetto regole
+- **Origine:** prova a freddo R-127 (3/12), lacuna 1; via del coordinatore 3/12 12:58.
+- **Testo:** un coordinatore nuovo che seguiva le istruzioni del repo non arrivava al piano: `AGENTS.md` non lo nominava, `MEMORIA.md` solo nelle righe di cronologia, il CLAUDE.md dei thread nemmeno. Le tre porte nominano ora il registro e i comandi `--rientro`, `--ordine`, `--stato`.
+- **Verifica:** `test_piano_ripresa.py::Ingresso`; `memoria.py --check` e `regole_claude.py --check` verdi.
+- **Questioni aperte:** il tetto delle regole sempre caricate è salito da 13.713 a 13.940 caratteri con `--forza`: è una scelta da confermare, la alternativa è togliere altrettanto dal nucleo. «In corso» di `MEMORIA.md` è fermo a ottobre e spetta al thread dell'audit.
+
+### MS-0297 · 2026-12-03 · Le cifre delle armate seguono ARMATE-SYNC: Starsong +120, Dauth +300, Ghostlord +1.000
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **Nodo:** R-151
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar armate starsong dauth ghostlord scenari
+- **Origine:** tre card di Jfs del 3/12; thread R-151.
+- **Testo:** Jfs ha scelto, per ognuna, il valore di ARMATE-SYNC: Starsong +120 (100 ranger e 20 gufi, dal TESTO dell'alleanza), Dauth +300 (tre file), Ghostlord +1.000. Armate-CALCOLI e COMPOSIZIONE si allineano. Derivati: Worst ~11.300 (5,1:1), difensori Ottimale 3.220 e Leggendario 3.820, massimo dei condizionali 1.620. La rivolta dei loxo non era un conflitto: −480 è la taglia del contingente, l'effetto è −150.
+- **Verifica:** `python3 scripts/gate_locale.py --pre-push`, 58 passi verdi.
+- **Questioni aperte:** il 9.940 contro 9.400 è risolto con il ricalcolo degli scenari di CALCOLI §6 dalla base 8.390 del ledger (la card diceva 8.490: da dire a Jfs); `state.yaml`, state.md e il dossier hanno ancora le cifre vecchie, in attesa della card; Fase 0 «T-1» in ARMATE-SYNC; convoglio Dauth Day 33/36 e Torre Day 30/35. Il numero MS-0297 è provvisorio fino al merge.
+
+### MS-0298 · 2026-12-03 · Gli indizi e gli echi per PG entrano nella prosa pura dell'hook (R-006, prima metà)
 
 - **Data:** 2026-12-03
 - **PR:** #510
