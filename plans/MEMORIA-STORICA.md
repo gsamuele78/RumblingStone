@@ -3365,7 +3365,65 @@ repo scritto con altre parole.
 - **Verifica:** validate_prosa, validate_lingua, ciclo_prosa, validate_pg, controlla_marche e cricchetto_prosa senza peggioramenti. Letta a freddo e controllata dal custode del canone, rilievi applicati.
 - **Questioni aperte:** `PG/schede/artemis.yaml` non ha la Fortezza Mentale; `campaign/state.md` del ramo di gruppo ha ancora le voci §7 su Vatore/Sal, Sigillo e Marchio di Varis in contrasto con i log; provenienza dell'anello, Sfida dell'Alba contro il Seme, Zalkatar in fuga e il dono sul piè di pagina di S2 aspettano il DM. I piè di pagina e la matrice non cambiano.
 
-### MS-0295 · 2026-12-03 · R-117, primo lotto: `memoria_storica.py` ha un tetto di default sull'uscita
+### MS-0295 · 2026-11-29 · Serena si prova prima di adottarla, Headroom si scarta per i thread
+
+- **Data:** 2026-11-29
+- **PR:** #548
+- **ADR:** ADR-0160 ADR-0158 ADR-0099 ADR-0019 ADR-0151
+- **Temi:** contesto serena headroom mcp licenza gpl compressione proxy compattazione thread piattaforma
+- **Origine:** riga del 2026-11-29 «Serena e Headroom valutate per ridurre il contesto dei thread» in `plans/CHANGELOG.md`
+- **Testo:** Seguito di ADR-0158. Serena 2.1.0: applicazione GPL-3.0-or-later dalla v2 (commit del 14/9/2026, prima MIT fino alla v1.7.0), SolidLSP MIT, CLA per i contributori; usarla come strumento esterno non attiva la GPL, vendorizzarla in `scripts/` sì. Già nel repo dal 2/10 (#201-203) con `.serena/project.yml` e la riga in `AGENTS.md`, attiva in OpenCode e non in Claude Code. Costo misurato avviando `serena start-mcp-server --context claude-code`: due tool da 4.406 caratteri (circa 1,1k token) più 10.018 caratteri di `initial_instructions` (circa 2,5k token, una volta per sessione), fisso circa 3,6k token. `get_symbols_overview` di `scripts/misura_contesto.py` (13.203 caratteri) ne restituisce 414, `find_symbol(main, dm.py)` 211, `find_referencing_symbols` 6,4 s al primo uso. Il repo ha 2.313 file `.md` e 632 `.py`; i 32 thread di classe C su 89 hanno 4,45 miliardi dei 13,84 di lettura dalla cache. Stima: 3,6k token per circa 23.800 chiamate dei C fanno 0,086 miliardi, +1,9% sui C e +0,6% sul totale; pareggio con una lettura intera evitata da circa 13k caratteri (circa 3,2k token a chiamata). Rischio vero: l'agente usa `Read` e `Grep`. Al primo uso scarica Pyright 1.1.403, bash-language-server con ShellCheck e marksman, quindi nei thread cloud servono domini aperti; telemetria anonima di default (`SERENA_USAGE_REPORTING=false`). Headroom 0.45.0: Apache-2.0 (pesi Kompress-v2-base compresi), ma la scheda dei pesi ammette due fonti non commerciali nel 4,78% del corpus senza nominarle; pre-1.0, telemetria beacon di default (`HEADROOM_BEACON=off`), versione Enterprise a pagamento. Funziona come proxy (`headroom wrap claude` imposta `ANTHROPIC_BASE_URL`), ma nei thread cloud il processo `claude` lo lancia l'harness con `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST=1`, quindi non si può avvolgere dall'interno. Prova offline con `compress()` senza il modello di testo: grep 8.787 → 6.558 token (-25%), JSON 9.796 → 7.067 (-28%), file Python, ADR markdown, `git log --stat`, `ls -la` e `pytest --collect-only` (14.288 token) 0%. Decisione proposta: Serena non scartata né adottata, A/B dopo il 2/12 alle 07:00 UTC (`claude -p` al limite fino ad allora) con soglia di costo fisso 4k token, tre compiti su codice, due ripetizioni per braccio, somma di `cache_read`, `cache_write` e output, adozione con almeno -5% sul codice e nessun peggioramento sui contenuti, canale unstable; Headroom scartata per i thread, da riaprire solo con un `ANTHROPIC_BASE_URL` proprio per il processo principale. Misura del 3/12 sugli output di `rumblingstone-tools`: 90 tool Python eseguiti senza argomenti, 29 sopra i 500 caratteri, `compress()` 171.637 → 170.896 token (-0,4%), variante scartata; questione aperta (non decisa): `memoria_storica` senza argomenti stampa 538.649 caratteri e il tetto di 256 KiB del server MCP lo taglia ma lascia passare un output grande. Segnalato come da verificare: `CLAUDE_CODE_AUTO_COMPACT_WINDOW` vale 500000 nell'ambiente di processo di questo thread e 250000 in `.claude/settings.json` (MS-0250 aveva misurato che il settings vince con `claude -p /context --settings`).
+- **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` · `.serena/project.yml` · `AGENTS.md` · `scripts/misura_contesto.py`
+- **Solo qui:** le misure di Serena e Headroom sono state fatte nel thread, fuori dal repo; la prova di Headroom non ha usato il modello di testo e non ha misurato l'effetto sui prefissi di cache; `LICENSES.md` dell'addestramento dei pesi di Headroom non è stato letto (ADR-0019); la discussione #969 di Headroom (token non compressi con abbonamento Pro) è riportata, non verificata; i 23.800 chiamate dei thread C sono una stima.
+
+### MS-0296 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-153
+- **Temi:** ingresso piano ripresa a freddo AGENTS MEMORIA claude-progetto tetto regole
+- **Origine:** prova a freddo R-127 (3/12), lacuna 1; via del coordinatore 3/12 12:58.
+- **Testo:** un coordinatore nuovo che seguiva le istruzioni del repo non arrivava al piano: `AGENTS.md` non lo nominava, `MEMORIA.md` solo nelle righe di cronologia, il CLAUDE.md dei thread nemmeno. Le tre porte nominano ora il registro e i comandi `--rientro`, `--ordine`, `--stato`.
+- **Verifica:** `test_piano_ripresa.py::Ingresso`; `memoria.py --check` e `regole_claude.py --check` verdi.
+- **Questioni aperte:** il tetto delle regole sempre caricate è salito da 13.713 a 13.940 caratteri con `--forza`: è una scelta da confermare, la alternativa è togliere altrettanto dal nucleo. «In corso» di `MEMORIA.md` è fermo a ottobre e spetta al thread dell'audit.
+
+### MS-0297 · 2026-12-03 · Le cifre delle armate seguono ARMATE-SYNC: Starsong +120, Dauth +300, Ghostlord +1.000
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **Nodo:** R-151
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar armate starsong dauth ghostlord scenari
+- **Origine:** tre card di Jfs del 3/12; thread R-151.
+- **Testo:** Jfs ha scelto, per ognuna, il valore di ARMATE-SYNC: Starsong +120 (100 ranger e 20 gufi, dal TESTO dell'alleanza), Dauth +300 (tre file), Ghostlord +1.000. Armate-CALCOLI e COMPOSIZIONE si allineano. Derivati: Worst ~11.300 (5,1:1), difensori Ottimale 3.220 e Leggendario 3.820, massimo dei condizionali 1.620. La rivolta dei loxo non era un conflitto: −480 è la taglia del contingente, l'effetto è −150.
+- **Verifica:** `python3 scripts/gate_locale.py --pre-push`, 58 passi verdi.
+- **Questioni aperte:** il 9.940 contro 9.400 è risolto con il ricalcolo degli scenari di CALCOLI §6 dalla base 8.390 del ledger (la card diceva 8.490: da dire a Jfs); `state.yaml`, state.md e il dossier hanno ancora le cifre vecchie, in attesa della card; Fase 0 «T-1» in ARMATE-SYNC; convoglio Dauth Day 33/36 e Torre Day 30/35. Il numero MS-0297 è provvisorio fino al merge.
+
+### MS-0298 · 2026-12-03 · Gli indizi e gli echi per PG entrano nella prosa pura dell'hook (R-006, prima metà)
+
+- **Data:** 2026-12-03
+- **PR:** #510
+- **ADR:** ADR-0146 ADR-0158
+- **Temi:** vincolo skill hook prosa pura HINT ECHI schede PG indizi echi
+- **Origine:** card cmsg_019sykApdKEBBe8D8NJyiFEG8p46Es2vSw8cEZTqs8mFiY, risposta di Jfs del 3/12
+- **Testo:** Il P2 che Codex aveva trovato sulla #510: l'hook `vincolo_skill.py` non fermava la scrittura di file di indizi ed echi senza la skill di stile, perché `PROSA_PURA` non li nominava. Su card Jfs ha scelto «Solo le schede per PG», la consigliata: il modello copre `homebrew/sessione-*/NN-HINT-*.md` e `NN-ECHI-*.md`, cioè i 12 file letti dal giocatore. Le tre tabelle DM `CONSEGUENZE-ECHI` restano file misti, dove l'hook guarda solo se il testo nuovo ha un box. Misura: `git ls-files | grep -E "HINT|ECHI"` dà 15 file.
+- **Questioni aperte:** la seconda metà di R-006, il file temporaneo di `cricchetto_prosa.py` che perde il contesto del modulo PF1e.
+
+### MS-0299 · 2026-12-03 · R-155: i motori GPU gratuiti si orchestrano con uno scheduler piccolo e nostro
+
+- **Data:** 2026-12-03
+- **PR:** #614
+- **ADR:** ADR-0167
+- **Temi:** gpu orchestratore kaggle modal lightning zerogpu scheduler failover token skypilot dstack controllo settimanale
+- **Origine:** riga del 2026-12-03 «R-155 (proposto come «R-050b»)» in `plans/CHANGELOG.md`
+- **Testo:** Il confronto cieco di R-050 ha bisogno di una GPU e i motori gratuiti hanno regole diverse (Kaggle 30 ore a settimana, Modal 30 $ al mese con carta, Lightning 5 crediti, ZeroGPU 5 minuti al giorno). Jfs ha scelto un orchestratore con adattatori dietro una sola interfaccia e uno scheduler piccolo nostro, non SkyPilot né dstack: SkyPilot non ha Kaggle né Lightning e lavora su VM, dstack chiede un server con stato. Lo scheduler filtra per VRAM, durata e quota, ordina per costo e coda e ripiega sul motore successivo; un confronto cieco ha il motore fisso e non ripiega mai. I token stanno in un file di Jfs fuori dal repo. Il controllo settimanale rilegge poche pagine di quote e propone su card, senza cambiare niente.
+- **Trovato nel repo:** `scripts/gpu_orchestra.py` · `scripts/tests/test_gpu_orchestra.py` · `plans/adr/ADR-0167-i-motori-gpu-gratuiti-si-orchestrano-con-uno-scheduler-piccolo-e-nostro.md`
+- **Solo qui:** il nome «R-050b» non è leggibile dal registro del piano (`RE_NODO` vuole `R-\d+`), quindi il nodo è R-155 con `Dip: R-050`. Le quote nei profili sono stime scritte nel codice: Modal 2.430 minuti dal listino (30 $ a 0,74 $ l'ora) e Lightning 380 minuti con un credito a un dollaro, non verificato.
+- **Verifica:** `python3 -m pytest scripts/tests/test_gpu_orchestra.py -q` passa (42 test, senza rete, con adattatori finti e un guardiano sul socket).
+- **Questioni aperte:** nessun adattatore è mai stato eseguito su un servizio vero; Kaggle è letto dall'aiuto della CLI 2.2.5; Modal è scritto dalla conoscenza dell'SDK; Lightning è scheletro e ZeroGPU bozza; nessun tempo GPU misurato; il controllo settimanale non è agganciato a un job pianificato (comando pronto: `python3 scripts/gpu_orchestra.py controllo-settimanale --salva`).
+
+### MS-0300 · 2026-12-03 · R-117, primo lotto: `memoria_storica.py` ha un tetto di default sull'uscita
 
 - **Data:** 2026-12-03
 - **PR:** #617
@@ -3376,4 +3434,4 @@ repo scritto con altre parole.
 - **Testo:** `--limite N` mostra le N voci più recenti (10 per il testo e per `--json`, 50 per `--elenco`, 0 = tutte); `--pagina P` va alle voci prima (1 = le più recenti). Quando taglia, una riga in testa e una in coda dicono quante voci ci sono; in `--json` lo stdout resta un array valido e l'avviso va su stderr. `--limite 0 --pagina 2` esce 2. `--check`, `--confronta-memoria`, `--tetto-memoria` e le funzioni importate da altri moduli non cambiano. Lo standard seguito è quello di `gh ... list --limit`, `journalctl -n`, `git log -n`. L'aggiornamento è nell'ADR-0127, senza ADR nuovo perché i numeri da 0167 sono presi da PR aperte.
 - **Verifica:** caratteri d'uscita prima e dopo: nessun argomento 548.662 → 16.341, `--json` 1.131.465 → 33.477, parola `memoria` 154.407 → 23.888, `--elenco` 23.481 → 4.495, `--tema memoria` 25.570 invariato (non taglia). 40 test in `test_memoria_storica.py` (erano 18), 110 con custode e coda, 42 su manifest e MCP.
 - **Decisioni:** il tetto è di default e si alza con `--limite 0`; il tetto del server MCP (`TETTO_OUTPUT`, 256 KiB) non si tocca in questo lotto.
-- **Questioni aperte:** il tetto MCP: un `--limite 0 --json` oltre 256 KiB arriva ancora troncato e non valido. Il nodo R-117 resta `[ ]`: gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti. MS-0295 può essere prenotato da un'altra PR in coda: chi unisce per secondo rinumera.
+- **Questioni aperte:** il tetto MCP: un `--limite 0 --json` oltre 256 KiB arriva ancora troncato e non valido. Il nodo R-117 resta `[ ]`: gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti.
