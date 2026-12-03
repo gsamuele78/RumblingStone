@@ -3435,3 +3435,16 @@ repo scritto con altre parole.
 - **Verifica:** caratteri d'uscita prima e dopo: nessun argomento 548.662 → 16.341, `--json` 1.131.465 → 33.477, parola `memoria` 154.407 → 23.888, `--elenco` 23.481 → 4.495, `--tema memoria` 25.570 invariato (non taglia). 40 test in `test_memoria_storica.py` (erano 18), 110 con custode e coda, 42 su manifest e MCP.
 - **Decisioni:** il tetto è di default e si alza con `--limite 0`; il tetto del server MCP (`TETTO_OUTPUT`, 256 KiB) non si tocca in questo lotto.
 - **Questioni aperte:** il tetto MCP: un `--limite 0 --json` oltre 256 KiB arriva ancora troncato e non valido. Il nodo R-117 resta `[ ]`: gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti.
+
+### MS-0301 · 2026-12-03 · R-117, secondo lotto: la classifica delle uscite e due tetti in più
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** uscita tetto limite token contesto thread misura_contesto memoria_custode coerenza_campagna trascrizioni
+- **Origine:** il primo lotto (MS-0300, PR #617) lasciava aperto quali altri script pesassero sul contesto; la chiusura di R-117 chiede che l'elenco venga da `misura_contesto.py`, non a occhio.
+- **Testo:** `misura_contesto.py --uscite` legge le trascrizioni locali e ordina gli script per caratteri di uscita. Attribuisce l'uscita solo ai segmenti di comando che eseguono lo script, ha la colonna `in_catena`, avvisa se una trascrizione è tagliata e conta i file e le righe scartati. `memoria_custode.py cerca` in testo mostra 5 risultati per fonte; `--json` resta intero, perché l'agente `custode-memoria` lo legge. `coerenza_campagna.py fatti` mostra 10 blocchi e mette sempre `contraddizioni_totali` nel JSON. Codici d'uscita invariati; `--limite` negativo esce 2. `sveglia_coordinatore` e `contatore_token` restano fuori di proposito: la loro uscita la consuma il coordinatore.
+- **Verifica:** 438 trascrizioni locali di questa sandbox. Prima della correzione dell'attribuzione la classifica era sovrastimata: `sveglia_coordinatore` 266.000 caratteri, tutti da `cat` del sorgente (ora fuori dai primi quindici), `verifica_px` da 162.000 a 58.000. Primi dieci corretti: `memoria_custode` 195.898, `fase1` 151.005, `coerenza_campagna` 123.482, `validate_docs` 77.002, `memoria_storica` 76.897, `sincronia_giocato` 66.695, `misura_craft` 60.571, `verifica_px` 58.150, `tools_manifest` 43.796, `gate_locale` 33.169. `memoria_custode cerca tetto` 14.069 → 3.344 caratteri; `coerenza_campagna fatti` 10.990 → 4.683. 153 test passati nei tre file di test; `tools_manifest.py --check` verde.
+- **Decisioni:** il tetto riguarda l'uscita in testo; dove un agente legge il JSON, il JSON resta intero. Nessun ADR nuovo: l'aggiornamento resta nell'ADR-0127.
+- **Questioni aperte:** lo split dei comandi è testuale e non un parser di shell; `xargs`, `find -exec` e `-m` non sono riconosciuti; una catena è attribuita intera al primo script. La misura viene da una sola sandbox, non da trascrizioni di tavolo. Senza tetto restano `fase1`, `validate_docs`, `sincronia_giocato` e `misura_craft` (lotto 3); R-117 resta `[ ]`. Il primo lotto è MS-0300 (PR #617, su main).
