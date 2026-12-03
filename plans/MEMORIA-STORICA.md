@@ -3314,3 +3314,41 @@ repo scritto con altre parole.
 - **Testo:** il 40 della Fase 1 veniva solo da DM-QUICKSTART-ARC09 e P3-ARMATE-SYNC §5; `state.yaml` dice 42. Jfs ha scelto arrivo al Day 42 e Fase 1 al Day 43, assedio in tre giorni locali, orda +190, cinque filoni più una missione breve, Palio Day 34-38 dopo il Torneo col gruppo unito, Cisterna nel Giorno d'assedio 2. Hella è viva sul ramo di gruppo: `state.yaml` di main (riga 188) è indietro rispetto a quel ramo.
 - **Verifica:** `python3 scripts/validate_docs.py`; dati con file e riga nella coda `/mnt/project-files/memoria-storica-coda/Ricalcolare la cronologia fino all'assedio di Rethmar.md`.
 - **Questioni aperte:** `state.yaml`, state.md, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC aspettano il merge della #591; le incoerenze elencate in ADR-0164 restano. Il numero MS-0290 è provvisorio fino al merge.
+
+### MS-0291 · 2026-12-03 · R-152: le finestre dell'abbonamento si leggono misurate e la sveglia propone senza eseguire
+
+- **Data:** 2026-12-03
+- **PR:** #606
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** contatore token finestre rate-limit gradino pausa sveglia coordinatore sonda
+- **Origine:** Jfs, 3/12: soglie alle 10:58 (Roma), richiesta della sveglia riusabile alle 10:22Z, passata dal coordinatore; i tre gradini di pausa sono stati stabiliti col coordinatore.
+- **Testo:** `contatore_token.py` ha `finestre` e `sonda`: leggono l'utilizzo della settimana (`seven_day`) e delle 5 ore (`five_hour`) dal `rate_limit_event` di `claude -p` in stream-json. `verdetto` non avvia se la settimana è a 0,70 o più o le 5 ore a 0,75 o più; senza una lettura di meno di 30 minuti ricade sull'euristica di ADR-0163 e lo dice. `gradino` dà a (sopra soglia, niente avvii), b (soglia più 0,05: pausa ai non urgenti fino al reset), c (5 ore a 0,90: `interrupt_session`, solo freno d'emergenza). `scripts/sveglia_coordinatore.py` è nuovo, un file solo e senza dipendenze dal repo: dai JSON di `list_threads` e `get_session`, dal piano, dalla memoria storica, dalla coda e dal registro stampa `risolvi` (solo con le prove), `manca`, `riprendi` o `programma` dopo `resetsAt`, `attendi`, `pausa`, `emergenza` e il campo `avvio`. Non esegue nulla.
+- **Verifica:** 118 test passati (contatore e sveglia), gate pre-push verde. `verdetto 4` sul registro reale: ATTENDI prima e dopo, perché l'istantanea è di 502 minuti; il dopo dichiara il ramo euristica. Sulla fixture il ramo finestre (settimana 0,11, 5 ore 0,31) dà AVVIA. Una lettura a freddo ha trovato 6 bloccanti e 13 problemi maggiori, corretti con un test ciascuno.
+- **Valori INFERRED:** costo per thread 0,03 della settimana e 0,20 delle 5 ore, da un banco a 4 corsie che ha preso 0,09 e 0,81 (il brief diceva 0,15 per le 5 ore, sotto la misura); margine del gradino b (0,05) e soglia del gradino c (0,90) da confermare con Jfs; comando e timeout della sonda.
+- **Decisioni:** la soglia si legge dalla finestra misurata e non dal budget stimato; la pausa è a gradini e solo il gradino c interrompe; la sveglia propone, il coordinatore esegue; il campo `avvio` fallisce chiuso. Il nodo resta `[ ]` e non `[~]` nel piano: R-144 è l'unico `[~]` ammesso (WIP 1) e R-152 ne dipende.
+- **Questioni aperte:** ricalibrare i costi per thread con letture vere (oggi un solo banco); verificare se lo stato `allowed_warning` esiste (il codice tratta come non permesso ogni stato diverso da `allowed`); decidere se la sveglia va lanciata a ogni sveglia oraria del coordinatore; la sonda non è stata provata con un vero `claude -p` e il registro reale non ha ancora righe `finestre`; le copie di `contatore_token.py` e `sveglia_coordinatore.py` in `/mnt/project-files/consumi/` si installano dopo il merge (oggi la copia del contatore è vecchia). I numeri ADR-0166 e MS-0291 possono collidere con altri rami (ADR-0165 e MS-0291 sono usati su `r020-effort`): chi unisce per secondo rinumera.
+
+### MS-0292 · 2026-12-03 · «export GH_REPO=…» non aggira più l'hook del merge (P1 della #533)
+
+- **Data:** 2026-12-03
+- **PR:** #533
+- **ADR:** ADR-0151
+- **Temi:** memoria custode hook merge gh GH_REPO aggira test correzione dependabot
+- **Origine:** riga del 2026-12-03 «`export GH_REPO=…; gh pr merge N` non aggira più l'hook» in `plans/CHANGELOG.md`
+- **Testo:** Codex, cinque minuti dopo il merge della #533, aveva trovato che `export GH_REPO=…; gh pr merge N` sfuggiva alla verifica di `memoria_custode.py` perché `GH_REPO` si leggeva solo dentro il segmento di `gh`. La correzione promessa non era stata aperta e l'audit del 30/11 la contava fra i dimenticati. Ora un segmento che esporta `GH_REPO` (o lo assegna da solo) lo lascia ai segmenti dopo, e tre casi nuovi nel test lo coprono. La stessa PR scrive le due righe di CHANGELOG che il 30/11 mancavano, le #552 e #553, bump di Dependabot senza altro dentro.
+- **Trovato nel repo:** `scripts/memoria_custode.py` · `scripts/tests/test_memoria_custode.py` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` riga 22
+- **Solo qui:** `GH_REPO=x; gh …` con il punto e virgola vale ora per i segmenti seguenti, come in bash dove l'assegnazione senza `export` non passa ai figli: la scelta è prudente (l'hook segnala un merge in più, mai uno in meno).
+
+### MS-0293 · 2026-12-03 · R-152, seguito: la sveglia legge le PR e chi aspetta il via non resta invisibile
+
+- **Data:** 2026-12-03
+- **PR:** #612
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** sveglia coordinatore list_prs via merge riavvia controllo programmato cambio coordinatore
+- **Origine:** Jfs, 3/12, due messaggi al coordinatore: «quelli in attesa del tuo risveglio non si svegliano da soli» e «come mai li hai persi, non c'erano automatismi?». Il controllo orario aveva un elenco fisso di PR ormai superato e non eseguiva niente; al cambio di coordinatore delle 14:29 nessuno ha ricostruito la coda.
+- **Testo:** `sveglia_coordinatore.py` ha l'ingresso `--prs FILE` (il JSON di `list_prs`) e l'azione `via`, con i campi gesto (merge o riavvia), consuma, posizione, pr, url, ci, nodo, attesa_min e messaggio. Config nuova: `attesa_via_min` (20) e `messaggio_via`. Le PR si abbinano ai thread sul suffisso del `session_id`. Nuovi `manca`: PR del piano senza `session_id`, thread bloccato con PR verde, PR non visibile perché `list_prs` è troncato. `leggi_thread` legge il formato vero di `list_threads` (`thread_id`, `sessions`, `status_bucket`, `status_category`). Il manifest e `docs/tools/` sono rigenerati con `--prs`. L'aggiornamento è nell'ADR-0166, senza ADR nuovo.
+- **Verifica:** 149 test passati fra sveglia e contatore, erano 118. `tools_manifest.py --check` verde.
+- **Decisioni:** la sveglia legge anche le PR; il controllo programmato del coordinatore lancia la sveglia al posto di un elenco fisso; al cambio di coordinatore la coda si ricostruisce dalla sveglia; la sveglia continua a proporre senza eseguire, e il merge resta del coordinatore, uno alla volta nell'ordine di `posizione`.
+- **Questioni aperte:** `list_prs` troncato lascia PR fuori vista (la sveglia lo avvisa, non lo risolve); una PR senza `session_id` non si abbina a nessun thread; la sveglia propone e non esegue; la copia in `/mnt/project-files/consumi/` non conosce `--prs` finché non è reinstallata col merge (`--installa`); MS-0293 è prenotato da un'altra PR in coda, chi unisce per secondo rinumera.
