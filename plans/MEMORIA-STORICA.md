@@ -3387,3 +3387,15 @@ repo scritto con altre parole.
 - **Testo:** un coordinatore nuovo che seguiva le istruzioni del repo non arrivava al piano: `AGENTS.md` non lo nominava, `MEMORIA.md` solo nelle righe di cronologia, il CLAUDE.md dei thread nemmeno. Le tre porte nominano ora il registro e i comandi `--rientro`, `--ordine`, `--stato`.
 - **Verifica:** `test_piano_ripresa.py::Ingresso`; `memoria.py --check` e `regole_claude.py --check` verdi.
 - **Questioni aperte:** il tetto delle regole sempre caricate è salito da 13.713 a 13.940 caratteri con `--forza`: è una scelta da confermare, la alternativa è togliere altrettanto dal nucleo. «In corso» di `MEMORIA.md` è fermo a ottobre e spetta al thread dell'audit.
+
+### MS-0297 · 2026-12-03 · R-154: `--stato` e `--ordine` nominano lo stesso prossimo nodo
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-154
+- **Temi:** piano_ripresa stato ordine pronti rientro visto
+- **Origine:** prova a freddo R-127 (3/12), lacune 2 e 3: `--stato` nominava R-005, `--ordine` R-142; R-142 e R-143 risultavano pronti con la PR già su main.
+- **Testo:** i «Prossimi pronti» di `--stato` erano la lista di `metriche()` in ordine di id e troncata a 6, con R-144 già `[~]`. Ora sono ordinati con `chiave_ordine` (il campo `Ordine`), senza i `[~]`, e i nodi con una PR entrata senza «Chiude: sì» stanno in una riga a parte. `--ordine` li marca nella sequenza concordata. `stato()` e `ordine()` prendono `lavoro` da `lavoro_in_git`; senza git (clone non leggibile) si comportano come prima.
+- **Verifica:** due test nuovi (classe `StatoEOrdine`); sul registro vero `--stato` dà R-125, R-126, R-127, R-081, R-005, R-006 e `--ordine` ha lo stesso inizio, con R-142 marcato «serve il Visto».
+- **Questioni aperte:** il numero MS-0297 è provvisorio (MS-0296 è di R-153, #602, su main): chi unisce per secondo rinumera. L'elenco di `--stato` mostra ancora R-081, R-005 e R-006 oltre R-127: seguono `Ordine`, non sono un errore.
