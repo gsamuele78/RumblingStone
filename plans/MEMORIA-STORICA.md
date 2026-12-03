@@ -3165,7 +3165,7 @@ repo scritto con altre parole.
 ### MS-0278 · 2026-12-03 · R-119: gli automatismi del piano sono dichiarati in unstable
 
 - **Data:** 2026-12-03
-- **PR:** #586
+- **PR:** #587
 - **ADR:** ADR-0099, ADR-0161
 - **Nodo:** R-119
 - **Temi:** unstable canali piano automatismi falsi allarmi piano.yml
