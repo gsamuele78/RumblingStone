@@ -83,10 +83,10 @@ archi:
   stato: '**in corso**'
   march_clock: null
   pg_livello: 13 (14 dai PX, al primo riposo dopo Hammerfist)
-  note: 'Giocati: Forgia (P1-P2), Piano del Fuoco/Topazio (P3), viaggio spirituale Hella+Durik (P3B-spirito), Piano della Terra (P4), **resurrezione di Hella (P3B, 2026-09-25)**; **in corso: viaggio a −1.000 (P5)**, ripreso dalla notte'
+  note: 'Giocati: Forgia (P1-P2), Piano del Fuoco/Topazio (P3), viaggio spirituale Hella+Durik (P3B-spirito), Piano della Terra (P4), **resurrezione di Hella (P3B, 2026-09-25)**; **in corso: viaggio a −1.000 (P5)**, ripreso dalla notte; **Rituale 4 «Siege of the Eternal Forge» giocato** [CANONE — DM 2026-12-03, R-054]'
 - arco: 07 P3B Resurrezione di Hella + P5 Viaggio 1.000 anni
   tempo: in_corso
-  stato: '**in corso** — P3B giocato il 2026-09-25, P5 alla notte (3 tacche su 8)'
+  stato: '**in corso** — P3B giocato il 2026-09-25, P5 alla notte (3 tacche su 8); **Rituale 4 GIOCATO** [CANONE — DM 2026-12-03, R-054]: Rubino speso, Corona allo stadio 3, Aegis Fang allo stadio 1 [INFERRED — con il Rituale 4 si chiude anche P5 (duello, ritorno al 1372) e la riga passa a ✅, o resta in corso fino a un log di sessione?; base: il Rubino è il motore del ritorno (D16), ma l''ultimo log è la sessione 6 del 2026-11-20, all''alba prima del duello]'
   march_clock: null
   pg_livello: '13'
   note: Si gioca DOPO la Terra (ARC-07 D2); raccordo D16 (Rubino) riporta i PG al 1372, Cuore della Montagna → ARC-08
@@ -200,11 +200,11 @@ party:
 artefatti:
 - artefatto: Aegis Fang
   portatore: Thorik
-  oggi: 'Pre-full-awakening: +2 Returning **Dragondoom** Dwarven Waraxe (Dragondoom, MIC: 3/day smite vs Large+ dragons, +1d6 per size above Medium; DM 2026-09-25, D14); **Bane vs Fauci di Palude** from fresco A7, taken at the table 2026-09-25: +2 attack, +3d6, ×4 crit, 1/encounter *shaken* 1d4 rounds (Will DC 22), only vs Fauci `[CANONE — DM 2026-10-15]`; bonded'
-  preparato: Unchanged until the Siege (P5) is won → then Stage 1 full awakening (see Aegis master); Stage 1 keeps Dragondoom and the lesser powers (DM 2026-09-25, D15)
+  oggi: '✅ **Stadio 1, risveglio pieno**, al Rituale 4 (`ARC07-DEF-4` Scena 12, Momento 3) [CANONE — DM 2026-12-03, R-054]: +4 Holy Returning Dwarven Waraxe; Int 16, Wis 17, Cha 18, **Ego 20**; +2d6 sacri contro i malvagi e contro aberrazioni, non morti e draghi; *Divine Channeling of Moradin* 1/giorno (*heal* CL 15 sui nani alleati entro 9 m); telepatia con i nani (90 m), i nani entro 18 m da Thorik immuni alla paura (`campaign-artifacts.md`, «Full Awakening»). Lo stadio aggiunge e non toglie (DM 2026-09-25, D15): restano **Dragondoom** (MIC: 3/day smite vs Large+ dragons, +1d6 per size above Medium; D14) e i poteri minori dello stadio 0, e contro un drago Hunter''s Cut e lo smite si sommano. **Bane vs Fauci di Palude** dal fresco A7 (2026-09-25; +2 attack, +3d6, ×4 crit, 1/encounter *shaken* 1d4 rounds, Will DC 22, only vs Fauci `[CANONE — DM 2026-10-15]`) [INFERRED — il bane del fresco resta allo stadio 1 come i poteri minori?; base: D15, «uno stadio aggiunge, non toglie», nomina solo Dragondoom e i poteri minori]. Schede: `PG/Artefatti/Artefatti-Pg/Aegis Fang/01_Aegis_Fang_Stadio1{,_DM}.html`; bonded'
+  preparato: 'Stadio 1 dal Rituale 4 (vedi la colonna di oggi)'
 - artefatto: Corona di Adamantio
   portatore: Thorik
-  oggi: '✅ **Topazio + SMERALDO accesi** e **Rituale Legacy 3 «Incudine del Mondo» COMPLETATO** (giocato 2026-07-31). Poteri attivi: Stone''s Awareness (incl. traps + comprehend languages), +2 deflection AC, Moradin''s Insight, Topazio 1/mese (attivazione 1 ora), **Smeraldo/Terra 1/settimana**, e i due sbloccati dal Rituale 3 — **Adamantine Will** (immune charme/compulsione + 4 razziale vs mentale su pietra) e **Mantle of Stone and Spirit** (**Mind Blank permanente**, **RD 5/epico e male** (DM 2026-09-25, D7), Comunione 1/mese da un Nodo). ✅ Il pegno del Rituale 3 l''ha versato **Thorik**, il portatore (−2 DES / +2 COS permanenti) — correzione DM 2026-08-06: fino a quella data era attribuito a Tordek per errore. ⚠️ Si somma al **−2 DES** che la Corona gli aveva già preso quando l''ha indossata (`PortaleForgia-P1-REVISED-Corretta.md`, «Limitazioni»). **Totale: −4 al punteggio** (DES 10 → 8 → 6), che sono **−2 al modificatore** (da +0 a −2): −2 a CA, Riflessi, iniziativa e prove di DES. In cambio **+4 CAR** (8 → 12) e **+2 COS**. 🔒 **Non rimovibile volontariamente** finché mancano gemme (DM 2026-09-04): l''unica volta che è uscita dalla testa è stato **per incastonare lo Smeraldo**. Mancano Corona +3, Senzienza e il Rubino: si sbloccano col **Rituale 4** = viaggio a −1.000'
+  oggi: '✅ **Stadio 3, tre gemme**: Topazio, Smeraldo e **Rubino speso**, al **Rituale 4 «Siege of the Eternal Forge» GIOCATO** [CANONE — DM 2026-12-03, R-054]. Il Rubino resta nel castone come terza gemma e la Corona si completa dopo l''uso (D16; DEF-4 D6). Sbloccati dal Rituale 4 (`campaign-artifacts.md`, «Powers To Awaken» 3 e 4): **Aura of the Eternal Forge** (dopo il duello; dura fino all''alba la prima volta, poi 1/settimana; DM 2026-09-20); **Senzienza** (Int 16, Wis 17, Cha 18, Ego 20, non contesta mai l''Ego a Thorik) [INFERRED — calda, perché Thorik ha donato al rito P3B?; base: regola dei Tre Doni, «la Corona si scalda o resta fredda al Rituale 4»]; **Crown of Protection +3** [INFERRED — vale +2 perché Thorik ha donato la deflessione (D5), e come si somma al −1 CA permanente del dono?; base: `campaign-artifacts.md`, «Powers To Awaken» 4, e la riga di Thorik in §1]. Schede: `PG/Artefatti/Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme{,_DM}.html`. Fino al Rituale 4: ✅ **Topazio + SMERALDO accesi** e **Rituale Legacy 3 «Incudine del Mondo» COMPLETATO** (giocato 2026-07-31). Poteri attivi: Stone''s Awareness (incl. traps + comprehend languages), +2 deflection AC, Moradin''s Insight, Topazio 1/mese (attivazione 1 ora), **Smeraldo/Terra 1/settimana**, e i due sbloccati dal Rituale 3 — **Adamantine Will** (immune charme/compulsione + 4 razziale vs mentale su pietra) e **Mantle of Stone and Spirit** (**Mind Blank permanente**, **RD 5/epico e male** (DM 2026-09-25, D7), Comunione 1/mese da un Nodo). ✅ Il pegno del Rituale 3 l''ha versato **Thorik**, il portatore (−2 DES / +2 COS permanenti) — correzione DM 2026-08-06: fino a quella data era attribuito a Tordek per errore. ⚠️ Si somma al **−2 DES** che la Corona gli aveva già preso quando l''ha indossata (`PortaleForgia-P1-REVISED-Corretta.md`, «Limitazioni»). **Totale: −4 al punteggio** (DES 10 → 8 → 6), che sono **−2 al modificatore** (da +0 a −2): −2 a CA, Riflessi, iniziativa e prove di DES. In cambio **+4 CAR** (8 → 12) e **+2 COS**. 🔒 **Non rimovibile volontariamente** finché mancano gemme (DM 2026-09-04): l''unica volta che è uscita dalla testa è stato **per incastonare lo Smeraldo**. Corona +3, Senzienza e Rubino sono arrivati col **Rituale 4** (in testa a questa cella)'
   preparato: 'All 3 gems lit: + Emerald earthquake 1/week; Ruby single-use SPENT at the ancient battle (≈372 DR)'
 - artefatto: Ring of Chaotic Illumination
   portatore: Artemis
@@ -817,3 +817,28 @@ png:
   tipo: divinita
   scheda: null
   perche_senza_scheda: 'due divinita'', non una creatura: una scheda del Bestiario non sarebbe la cosa giusta'
+inferred:
+- id: INF-001
+  dove: archi[07 P3B Resurrezione di Hella + P5 Viaggio 1.000 anni]
+  domanda: Con il Rituale 4 giocato si chiudono anche P5 (duello con Skullcrusher) e il ritorno al 1372, e la riga passa a ✅, o resta in corso fino a un log di sessione?
+  a_chi: DM
+  aperto_dal: '2026-12-03'
+  fonte: 'Decisione DM 2026-12-03 (R-054); ultimo log: campaign/sessions/2026-11-20_session-6.md'
+- id: INF-002
+  dove: artefatti[Aegis Fang]
+  domanda: Il bane contro le Fauci di Palude preso al fresco A7 resta allo stadio 1, come Dragondoom e i poteri minori?
+  a_chi: DM
+  aperto_dal: '2026-12-03'
+  fonte: D15 (DM 2026-09-25), campaign-artifacts.md «Full Awakening»
+- id: INF-003
+  dove: artefatti[Corona di Adamantio]
+  domanda: La Senzienza della Corona è calda, visto che Thorik ha donato la deflessione al rito P3B?
+  a_chi: DM
+  aperto_dal: '2026-12-03'
+  fonte: regola dei Tre Doni (state.md §5, «I TRE DONI»), campaign-artifacts.md «Powers To Awaken» 4
+- id: INF-004
+  dove: artefatti[Corona di Adamantio]
+  domanda: Crown of Protection allo stadio 3 vale +2 per il dono della deflessione (D5), e come si somma al −1 CA permanente di Thorik?
+  a_chi: DM
+  aperto_dal: '2026-12-03'
+  fonte: campaign-artifacts.md «Powers To Awaken» 4; party[Thorik]
