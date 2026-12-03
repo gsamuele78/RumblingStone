@@ -3114,7 +3114,55 @@ repo scritto con altre parole.
 - **Verifica:** sei test del file, quattro nuovi (token da ambiente e non su argv, uscita 2 senza token, stderr di `gh` senza token, regole di main lette una volta). Smoke del manifest: `--help`. Non eseguito su GitHub: il workflow deve stare su main prima che Jfs lo lanci da Actions.
 - **Questioni aperte:** Jfs lancia «Distribuzione (prova a secco)» dopo il merge e legge il riepilogo; la prima PR vera resta di R-138 e non prima del 2026-12-16. Limiti noti: i permessi dell'App non sono ristretti, e non lo saranno finché non c'è un primo run reale che dica quali servono. Se `allow_auto_merge` manca nella risposta, il messaggio dice «spento» ma il campo è ignoto (nel JSON è `null`). La divergenza è quella di main (checkout fissato su `ref: main`); una regola con attori di bypass passa comunque il controllo; il job ha `timeout-minutes: 10` e i comandi un timeout.
 
-### MS-0274 · 2026-12-03 · R-054: Corona allo stadio 3 e Aegis Fang allo stadio 1
+### MS-0274 · 2026-12-03 · Il coordinatore conta i token prima di avviare thread in parallelo
+
+- **Data:** 2026-12-03
+- **PR:** #577
+- **ADR:** ADR-0163
+- **Nodo:** R-144
+- **Temi:** token consumi contatore thread parallelo coordinatore budget
+- **Origine:** Jfs, 3/12 alle 05:15: avviare da 2 a 4 thread insieme quando, sommati con il coordinatore, stanno dentro i token; un contatore totale richiamabile dal coordinatore; attivato in automatico sul piano e sull'avvio dei thread.
+- **Testo:** `get_session` dà per ogni sessione dell'account i token (ingresso, uscita, cache letta e scritta), il costo e il contesto usato; solo sulla sessione chiamante dà lo stato della finestra di 5 ore e il suo reset. Non si legge la quota residua: il costo è il prezzo equivalente dell'API e il limite settimanale si vede solo dopo che è scattato. `ccusage` e `/cost` leggono i transcript locali e ogni thread è un container a sé, quindi non bastano. `usage` è cumulativo: la spesa della settimana è la differenza dall'ultima istantanea prima del reset, dove manca la base conta per intero ed è «sovrastima». Regola, scritta come euristica: ATTENDI con finestra non «allowed», istantanea oltre 30 minuti o limite settimanale dopo il reset; altrimenti k thread sotto il 70% del budget a 31,6 $ l'uno (mediana degli 89 thread di `thread.tsv`), al più 4 e al più N. Budget 300 $ INFERRED; `calibra` lo ricava solo da un'istantanea presa mentre il limite è attivo. Il coordinatore non ha il repo: usa la copia di `--installa /mnt/project-files/consumi/`, verificata con `--check-copia`.
+- **Verifica:** 31 test unittest, 35 casi con i sottotest (`scripts/tests/test_contatore_token.py`), visti da pytest e da `unittest discover`. Prova su due record reali del 3/12: 76,98 $ su 300 $ (25,7%), entrambi sovrastimati, finestra «allowed», `verdetto 4` dà AVVIA 4.
+- **Questioni aperte:** mai girato nel flusso del coordinatore; il budget va ricalibrato al primo limite registrato; la mediana di 31,6 $ viene da un mese di thread; la copia in `/mnt` può restare indietro rispetto a `main`; il numero 0163 non è in `plans/adr-prenotati.json` perché questo ramo non scrive su main (lo dichiara la PR).
+
+### MS-0275 · 2026-12-03 · INDEX e piano LEVEL-DESIGN tornano a dire lo stesso stato
+
+- **Data:** 2026-12-03
+- **PR:** #578
+- **ADR:** —
+- **Nodo:** R-059
+- **Temi:** level-design index percentuali allineamento piani
+- **Origine:** audit del 30/11 (DIMENTICATI), nodo R-059 del piano di ripresa.
+- **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello `test_prompt_media_senza_ip.py`) ma non conta finché il DM non verifica a occhio.
+- **Verifica:** nessun lotto è avanzato dopo il 27/11 (`git log` su piano e `campaign/ai-media-prompts/` dal 27/11: solo allineamenti). Nessuna misura di codice.
+- **Questioni aperte:** la verifica a occhio di D4 (DM); C2 sul Torrione di Vedetta prima che si giochi ARC-08. Il numero MS va riverificato al merge.
+
+### MS-0276 · 2026-12-03 · R-145: l'hook del Nodo legge anche la riga indentata
+
+- **Data:** 2026-12-03
+- **PR:** #580
+- **ADR:** —
+- **Nodo:** R-145
+- **Temi:** piani hook nodo relay rientro regex
+- **Origine:** il coordinatore, 3/12 alle 05:46: un messaggio relay con la riga «Nodo: R-059» rientrata dentro `<note>` non veniva riconosciuto dall'hook di R-100.
+- **Testo:** `RE_NODO` in `scripts/piano_ripresa.py` cercava «Nodo:» a inizio riga e basta; ora ammette spazi e tabulazioni prima (`^[ \t]*Nodo:`). Il difetto era di R-100, che ha introdotto il cancello sulle istruzioni. Il rilevatore è unico, quindi la stessa regex serve anche alla CI sul corpo della PR: una riga «Nodo:» rientrata vale lì come dichiarazione, e un esempio rientrato in un blocco di codice conterebbe come tale. Si è scelto di non tenere due regex, perché il cancello e la CI devono dare la stessa risposta sullo stesso testo.
+- **Verifica:** i due file di test passano (`test_piano_ripresa.py`, `test_instradamento_agenti.py`), con un caso nuovo sul messaggio relay con «<note>\n      Nodo: R-059\n</note>». Il nodo resta `[ ]` finché il job `visto` non scrive il Visto al merge.
+- **Questioni aperte:** il numero MS-0276 viene dall'ordine di arrivo dopo la #578. Esempi rientrati in blocchi di codice dei corpi di PR: nessuna misura di quanti ce ne siano.
+
+### MS-0277 · 2026-12-03 · Il coordinatore sceglie i nodi da avviare insieme
+
+- **Data:** 2026-12-03
+- **PR:** #581
+- **ADR:** —
+- **Nodo:** R-146
+- **Temi:** paralleli thread coordinatore file in comune dipendenze token contatore
+- **Origine:** coordinatore, 3/12 alle 05:46, e Jfs, 3/12 alle 05:42: dopo il contatore dei token (R-144) il coordinatore aveva il tetto ma non la scelta dei nodi da avviare insieme.
+- **Testo:** `piano_ripresa.py --paralleli N` parte dai pronti di `--ordine`, nello stesso ordine. Scarta il nodo `[~]` o con `Thread:`, quello che dipende da un nodo scelto o da cui un nodo scelto dipende (anche indirettamente) e quello che dichiara un file in comune con un nodo scelto o con un filone non fermo di `plans/lavoro-in-corso.json` (campo `repo`). I file di un nodo sono i percorsi fra apici inversi in titolo, `Fonte`, `Chiusura` e `Misura`; piano, CHANGELOG, INDEX, memoria storica, README e MEMORIA non contano, perché li tocca ogni PR e le PR le serializza il coordinatore (ADR-0161, regola 10). Il tetto viene dal verdetto di `contatore_token.decidi` (ADR-0163), importato e non copiato: con ATTENDI l'uscita è 3, con AVVIA k se ne propongono al più min(N, k); qualunque errore nel calcolo vale ATTENDI. Esce 0 con almeno un nodo, 3 con ATTENDI o senza nodi, 2 se N è minore di 1.
+- **Verifica:** `python3 -m pytest scripts/tests/test_piano_ripresa.py -q`, con la classe `Paralleli` (verdetto simulato). Sul piano reale, senza istantanee nel registro dei consumi, `--paralleli 3` stampa «ATTENDI: nessuna istantanea della finestra di 5 ore» ed esce 3; con il verdetto simulato a AVVIA 3 propone R-119, R-142 e R-081 senza scarti.
+- **Questioni aperte:** il criterio delle dipendenze è vacuo sui pronti reali: un pronto ha per definizione tutte le dipendenze fatte, quindi due pronti non dipendono mai l'uno dall'altro; la verifica è stata fatta su candidati arbitrari. L'estrazione dei file è un'euristica sugli apici inversi e non vede un file che il nodo tocca senza nominarlo. Senza registro dei consumi risponde ATTENDI (euristica del contatore). Il numero MS-0277 e la PR #581 sono provvisori: la #578 e la #580 potrebbero prenderli, e chi unisce dopo rinumera. R-145 vive nella #580 e non è su main, per questo il nodo è R-146 con `Dip: R-144`.
+
+### MS-0278 · 2026-12-03 · R-054: Corona allo stadio 3 e Aegis Fang allo stadio 1
 
 - **Data:** 2026-12-03
 - **PR:** —
