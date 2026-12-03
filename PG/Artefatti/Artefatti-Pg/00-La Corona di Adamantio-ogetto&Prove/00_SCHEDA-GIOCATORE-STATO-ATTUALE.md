@@ -41,7 +41,7 @@ la Pietra e il Sangue. La Corona è intera, e parla.*
 **Quello che ti ha dato dal primo giorno** *(insieme al +4 CAR, da quando l'hai
 indossata)*: immunità alla paura, magica e naturale · Scurovisione 36 m ·
 **Aura di Comando** 1/giorno (Comando CD 15, Sop, LI 13°) · **Guida di Moradin**
-1/giorno: senti da che parte sta ciò che la Corona cerca *(fonte: pagina
+1/giorno: senti da che parte sta ciò che la Corona cerca; finché manca una gemma, è quella *(fonte: pagina
 `03_Corona_3_Gemme.html`)*.
 
 **Poteri da attivare:**

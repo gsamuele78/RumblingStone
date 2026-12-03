@@ -97,7 +97,7 @@ delle regole, con un banner sui quattro punti superati; il confronto potere
 per potere è in `ARTEFATTI-AUDIT-POTERI-2026-09-25.md` §1.
 **HANDOUT giocatore — stato attuale**: `Artefatti-Pg/00-La Corona di
 Adamantio-ogetto&Prove/00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` (creata in T4:
-una pagina, solo i poteri sbloccati, due snapshot etichettati).
+scheda di stato con i poteri sbloccati, gli snapshot etichettati e le note DM; aggiornata allo stadio 3 il 2026-12-03).
 
 Cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`:
 
