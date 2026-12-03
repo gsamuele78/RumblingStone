@@ -3149,7 +3149,54 @@ repo scritto con altre parole.
 - **Testo:** `RE_NODO` in `scripts/piano_ripresa.py` cercava «Nodo:» a inizio riga e basta; ora ammette spazi e tabulazioni prima (`^[ \t]*Nodo:`). Il difetto era di R-100, che ha introdotto il cancello sulle istruzioni. Il rilevatore è unico, quindi la stessa regex serve anche alla CI sul corpo della PR: una riga «Nodo:» rientrata vale lì come dichiarazione, e un esempio rientrato in un blocco di codice conterebbe come tale. Si è scelto di non tenere due regex, perché il cancello e la CI devono dare la stessa risposta sullo stesso testo.
 - **Verifica:** i due file di test passano (`test_piano_ripresa.py`, `test_instradamento_agenti.py`), con un caso nuovo sul messaggio relay con «<note>\n      Nodo: R-059\n</note>». Il nodo resta `[ ]` finché il job `visto` non scrive il Visto al merge.
 - **Questioni aperte:** il numero MS-0276 viene dall'ordine di arrivo dopo la #578. Esempi rientrati in blocchi di codice dei corpi di PR: nessuna misura di quanti ce ne siano.
-### MS-0277 · 2026-11-30 · Il lavoro rimasto dopo E2 ha un elenco solo
+
+### MS-0277 · 2026-12-03 · Il coordinatore sceglie i nodi da avviare insieme
+
+- **Data:** 2026-12-03
+- **PR:** #581
+- **ADR:** —
+- **Nodo:** R-146
+- **Temi:** paralleli thread coordinatore file in comune dipendenze token contatore
+- **Origine:** coordinatore, 3/12 alle 05:46, e Jfs, 3/12 alle 05:42: dopo il contatore dei token (R-144) il coordinatore aveva il tetto ma non la scelta dei nodi da avviare insieme.
+- **Testo:** `piano_ripresa.py --paralleli N` parte dai pronti di `--ordine`, nello stesso ordine. Scarta il nodo `[~]` o con `Thread:`, quello che dipende da un nodo scelto o da cui un nodo scelto dipende (anche indirettamente) e quello che dichiara un file in comune con un nodo scelto o con un filone non fermo di `plans/lavoro-in-corso.json` (campo `repo`). I file di un nodo sono i percorsi fra apici inversi in titolo, `Fonte`, `Chiusura` e `Misura`; piano, CHANGELOG, INDEX, memoria storica, README e MEMORIA non contano, perché li tocca ogni PR e le PR le serializza il coordinatore (ADR-0161, regola 10). Il tetto viene dal verdetto di `contatore_token.decidi` (ADR-0163), importato e non copiato: con ATTENDI l'uscita è 3, con AVVIA k se ne propongono al più min(N, k); qualunque errore nel calcolo vale ATTENDI. Esce 0 con almeno un nodo, 3 con ATTENDI o senza nodi, 2 se N è minore di 1.
+- **Verifica:** `python3 -m pytest scripts/tests/test_piano_ripresa.py -q`, con la classe `Paralleli` (verdetto simulato). Sul piano reale, senza istantanee nel registro dei consumi, `--paralleli 3` stampa «ATTENDI: nessuna istantanea della finestra di 5 ore» ed esce 3; con il verdetto simulato a AVVIA 3 propone R-119, R-142 e R-081 senza scarti.
+- **Questioni aperte:** il criterio delle dipendenze è vacuo sui pronti reali: un pronto ha per definizione tutte le dipendenze fatte, quindi due pronti non dipendono mai l'uno dall'altro; la verifica è stata fatta su candidati arbitrari. L'estrazione dei file è un'euristica sugli apici inversi e non vede un file che il nodo tocca senza nominarlo. Senza registro dei consumi risponde ATTENDI (euristica del contatore). Il numero MS-0277 e la PR #581 sono provvisori: la #578 e la #580 potrebbero prenderli, e chi unisce dopo rinumera. R-145 vive nella #580 e non è su main, per questo il nodo è R-146 con `Dip: R-144`.
+
+### MS-0278 · 2026-12-03 · R-054: Corona allo stadio 3 e Aegis Fang allo stadio 1
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** corona aegis-fang artefatti matrice-versioni scheda-giocatore
+- **Origine:** Jfs, 2/12 e 3/12 (messaggi relayati dal coordinatore)
+- **Testo:** vale la scheda completa della Corona con il Rubino speso (2/12); Aegis Fang allo stadio 1 e il Rituale 4 è da considerare giocato (3/12). Le pagine per stadio, giocatore e DM, esistono già per tutti gli artefatti; mancano solo la sezione «Hook e collegamenti» nelle pagine DM e alcune pagine di Anello (S1 giocatore, S2) e Collana (S0 giocatore). Il metro per portare gli altri artefatti allo stesso livello è in `/mnt/project-files/r-054/METRO-ARTEFATTI.md`, in quattro ondate.
+- **Cosa cambia:** scheda «stato attuale» della Corona, matrice versioni e alcune pagine HTML. Corretti il dono a Hella (+3 base, +2 col dono), il futuro della Senzienza e l'Intuito di Moradin duplicato. Decisioni di Jfs del 3/12: la Corona non si toglie mai, nemmeno a tre gemme (la scena del Dono a Hella resta com'è, è passata); Aegis stadio 1 vale dal Rituale 4, già oggi. «Deviazione» uniforme nella serie Corona (traduzione 3.5 di deflection). Valore Aegis stadio 1: 128.330 mo (equivalente +8 con Dragondoom, base 330 compresa), 98.330 al conto completo a +7; Dragondoom (MIC p. 33) non verificato, prezzo di Condotto e Senzienza INFERRED.
+- **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_pg.py` 4 schede coerenti. Il contenuto delle pagine HTML non è stato riletto riga per riga.
+- **Questioni aperte (card a Jfs):** quando arriva il +4 CAR di Thorik (`campaign/state.md` r.93 dice al rito dello Smeraldo, le pagine «Quando l'hai indossata»); se la Corona si toglie a tre gemme; correzione di `state.yaml` sul ramo di gruppo con quattro domande INFERRED; conflitto di `campaign/REGISTRO-PX.md` nel merge di main sul ramo di gruppo. La matrice §2 di Aegis ha ancora righe stantie (lotto T10-e, «pre-risveglio pieno») e la nota T4-a.
+
+### MS-0279 · 2026-12-03 · R-054 ondata 1b: hook e collegamenti di Corona e Aegis
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** corona aegis-fang artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM nelle pagine `03_Corona_3_Gemme_DM.html` e `01_Aegis_Fang_Stadio1_DM.html`. Contro Fauci vale il Bane (+2 tiro, +3d6, ×4, Scosso) più il Taglio del Cacciatore; la Dragondoom vale contro gli altri draghi Enormi; il cumulo con il Bane è INFERRED. Fonti per percorso, state.md citato per sezione e chiave, mai per riga. Restano aperti: CONSEGUENZE-ECHI r.31 dà +1 alla Corona dopo il dono, D5 e DEF-5 +2; «deflessione» in state.md e in ARC07/ARC09; Aegis «+2» o «pre-risveglio» in ARC09 P2 e P3; DEF-5 §3 citato al posto di §4 nella parte DM già esistente della Corona (r.271, r.275).
+
+### MS-0280 · 2026-12-03 · R-119: gli automatismi del piano sono dichiarati in unstable
+
+- **Data:** 2026-12-03
+- **PR:** #587
+- **ADR:** ADR-0099, ADR-0161
+- **Nodo:** R-119
+- **Temi:** unstable canali piano automatismi falsi allarmi piano.yml
+- **Origine:** coordinatore, 3/12: dopo la #581 viene R-119, e quando entra parte il thread fresco di R-127.
+- **Testo:** `piano_ripresa.py`, l'hook del Nodo e `piano.yml` stanno in unstable dal 2026-12-02, merge della #560. Il job `controlli` blocca già la PR: il periodo di prova conta i falsi allarmi e non tiene spento il controllo; l'interruttore è `PIANO_OFF`.
+- **Verifica:** `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale unstable. `gh run list --workflow piano.yml --branch main --limit 10` al 3/12 alle 07:35 UTC: nove corse verdi e una rossa, la manuale 47054628196 («Issues has been disabled in this repository», HTTP 410, in `piano_issue.sh`). Sulla #581 il controllo «Registro, README e nodo della PR» è rosso una volta, giustamente: la PR cambiava R-144 e dichiarava R-146.
+- **Questioni aperte:** la conta dei falsi allarmi parte oggi da zero e non ha ancora una misura mensile (R-114). Le issue disattivate rompono due passi di `piano.yml` finché Jfs non risponde alla card.
+### MS-0281 · 2026-11-30 · Il lavoro rimasto dopo E2 ha un elenco solo
 
 - **Data:** 2026-11-30
 - **PR:** #557

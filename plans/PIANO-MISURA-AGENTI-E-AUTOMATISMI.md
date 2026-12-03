@@ -313,7 +313,7 @@ vuole uno, con un test rosso prima e l'ADR-0155 aggiornato nella stessa PR.
 
 ### Date fisse
 
-- Fino al 2/12 alle 07:00 UTC: le prove con `claude -p` erano ferme per il limite d'uso. La data era un'assunzione del thread sulle catene, non una conferma del coordinatore, ed è passata: al 3/12 alle 07:16 UTC nessuna fonte del repo dice che le prove siano tornate. Chi lancia la prima lo verifica, e se risponde con limite d'uso la data si sposta.
+- Fino al 2/12 alle 07:00 UTC: le prove con `claude -p` erano ferme per il limite d'uso. La data era un'assunzione del thread sulle catene, non una conferma del coordinatore, ed è passata: al 3/12 alle 07:16 UTC nessuna fonte del repo dice che le prove siano tornate. Verificato il 3/12 alle 08:35 UTC: una prova breve (`claude -p`, una riga) risponde, senza limite d'uso. Le prove sono tornate.
 - Non prima del 2026-12-04: `verifica_rimandi.py` da testing a stable (ADR-0148).
 - Non prima di 14 giorni e 10 run su main dal merge di E1: il runner a stable.
 
