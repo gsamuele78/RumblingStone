@@ -3387,3 +3387,18 @@ repo scritto con altre parole.
 - **Testo:** un coordinatore nuovo che seguiva le istruzioni del repo non arrivava al piano: `AGENTS.md` non lo nominava, `MEMORIA.md` solo nelle righe di cronologia, il CLAUDE.md dei thread nemmeno. Le tre porte nominano ora il registro e i comandi `--rientro`, `--ordine`, `--stato`.
 - **Verifica:** `test_piano_ripresa.py::Ingresso`; `memoria.py --check` e `regole_claude.py --check` verdi.
 - **Questioni aperte:** il tetto delle regole sempre caricate è salito da 13.713 a 13.940 caratteri con `--forza`: è una scelta da confermare, la alternativa è togliere altrettanto dal nucleo. «In corso» di `MEMORIA.md` è fermo a ottobre e spetta al thread dell'audit.
+
+### MS-0297 · 2026-12-03 · R-054 ondata 4: hook e collegamenti dei Bracieri, duplicati della scheda 05 in _ARCHIVIO
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** bracieri artefatti hook pagine-dm archivio duplicati tordek
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti); coordinatore, 3/12, per i duplicati.
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `Tordek/00_Bracieri_S0_Dormienti_DM.html`, `04_Bracieri_Gemelli_Scheda_PG_Fuoco_DM.html`, `05_Bracieri_Gemelli_Scheda_PG_Completa_DM.html` e `06_Bracieri_S3_Chiavi_della_Forgia_DM.html`. Solo aggiunte (+18, +16, +23, +19 righe nel diff finale; +18/+17/+25/+21 prima della revisione di lettura). Nessuna pagina giocatore toccata. 12 punti INFERRED con domanda e base: 5 in S0, 2 in 04, 2 in 05, 3 in 06.
+- **Decisioni:** (1) i due duplicati «05_..._Completa Final.html» e «copy 2.html» passano con `git mv` in `Tordek/_ARCHIVIO/duplicati-05-2026-12-03/`, scelta del coordinatore e reversibile; i rimandi sono corretti in `ARTEFATTI-MATRICE-VERSIONI.md` r.208, `05b_Bracieri_Salto_Fiammeggiante.md` r.98 e `ARTEFATTI-AUDIT-POTERI-2026-09-25.md` r.254. I rimandi dei piani storici ai duplicati restano com'erano. (2) Hook solo nelle pagine DM, come nelle ondate 1b-3. (3) Revisioni degli artefatti non alzate, come nella #583. (4) Fauci di Palude nel 1372 è il discendente di quello del viaggio a mille anni fa (ARC-08). (5) La tiefling salvata di `02_...` r.14 è Ysolde, poi Therysol: INFERRED, da confermare con Jfs.
+- **Verifica:** `validate_prosa --documenti` 0 oltre soglia sui cinque file; `ciclo_prosa` 0; `validate_lingua` 715 file, 0 refusi; `controlla_marche --base origin/main` ok; `test_versioni_artefatti.py` 5 passati; `cricchetto_prosa` 0 file peggiorati. La matrice delle versioni non registra i contenuti degli hook e cambia solo per i duplicati.
+- **Questioni aperte:** il dono versato (DEF-4 r.3797-3798 e log della sessione 4 dicono sì, `campaign/state.md` r.380 no); requisito di attacco dei Bracieri con BAB +10 (Guerriero 4/Monaco 9) contro +11; Rihan, ex githzerai o umano della cella Zhentarim di Dauth; l'offerta di Varis contro il requisito della fede (sigillo); chi ha letto Xal'thor; Clock dell'Orbe e orologio della Chiave, un contatore o due; chi prende l'orologio in ARC-10, che non ha ancora un file. Le incongruenze fuori perimetro sono nel file di coda `memoria-storica-coda/Allineare la scheda della Corona allo stadio 3.md`.
+- **Trovato nel repo:** `PG/Artefatti/Artefatti-Pg/Tordek/_ARCHIVIO/duplicati-05-2026-12-03/` · `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md`
+- **Solo qui:** il confronto dei duplicati con la «Completa» (58 righe diverse per «Final», 843 per «copy 2») è stato fatto nel thread; il numero MS è provvisorio fino al merge della #618, che usa MS-0295 già occupato su main.
