@@ -3256,7 +3256,54 @@ repo scritto con altre parole.
 - **Verifica:** catalogo rigenerato e `verifica_scheda` senza violazioni; test del catalogo e dell'impronta (vedi PR).
 - **Decisione di Jfs (card, 3/12):** la categoria resta «young adult» di RC-002; allineati `state.md`, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC (il modulo ha un «juvenile» da 184 pf). La card GGrz9 non l'ho trovata nel repo né nei thread letti; se esiste va allineata.
 
-### MS-0286 · 2026-12-03 · L'assedio di Rethmar comincia al Day 43 e dura tre giorni
+### MS-0286 · 2026-12-03 · R-149: un solo job alla volta scrive nella issue «Stato del piano»
+
+- **Data:** 2026-12-03
+- **PR:** #592
+- **ADR:** ADR-0161
+- **Nodo:** R-149
+- **Temi:** issue stato del piano concurrency piano.yml doppione
+- **Origine:** coordinatore, 3/12 08:29: due issue «Stato del piano», la #584 (promozioni) e la #585 (lunedì), nate dallo stesso lancio a mano.
+- **Testo:** i job `lunedi` e `promozioni` hanno lo stesso gruppo `concurrency: piano-issue`, senza annullare la corsa in coda. `piano_issue.sh` cerca la issue per titolo e la crea se manca: con i due job in parallelo nessuno la trovava e ne nascevano due. Messi in fila, il secondo trova quella del primo.
+- **Verifica:** un test legge `piano.yml` e boccia due job che chiamano `piano_issue.sh` con gruppi diversi o senza gruppo (fallisce sul workflow di prima, passa sul nuovo); 90 test di `test_piano_ripresa.py` verdi.
+- **Questioni aperte:** le due issue già nate erano la #584 e la #585: Jfs ha dato il sì scritto il 3/12 e la #585 è stata chiusa come doppione, col commento del lunedì copiato nella #584. Con tre corse in coda per lo stesso gruppo GitHub ne annulla una; qui i job sono due. La verifica vera è la prossima corsa a mano di Piano.
+
+### MS-0287 · 2026-12-03 · R-144: la soglia del contatore dei token è quella di Jfs, 70% della settimana
+
+- **Data:** 2026-12-03
+- **PR:** #594
+- **ADR:** ADR-0163
+- **Nodo:** R-144
+- **Temi:** contatore token soglia budget quota abbonamento finestra
+- **Origine:** Jfs, 3/12: l'abbonamento costa 100 € al mese e una parte va lasciata ad altri progetti. Prima ha indicato l'80%, poi alle 10:58 ha fissato le soglie: la settimana sotto il 70%, la finestra di 5 ore sotto il 75%.
+- **Testo:** la soglia del verdetto di `contatore_token.py` resta 0,70 e prende il campo `soglia_fonte`, in `DEFAULT` e in `plans/contesto/consumi.json`, che il verdetto stampa. Un passaggio intermedio della PR l'aveva portata a 0,80, con le spese di quattro test riallineate; con le soglie nuove di Jfs i test sono tornati alle spese di main e il test nuovo controlla il passaggio da 4 a 3 thread al 70% di 300 $. La finestra di 5 ore al 75% non entra qui: `get_session` dà solo lo stato della finestra, non l'utilizzo, che si legge nel `rate_limit_event` delle tracce di `claude -p` (R-152).
+- **Verifica:** `python3 -m pytest scripts/tests/test_contatore_token.py -q`: 32 passati.
+- **Questioni aperte:** il budget da 300 $ resta INFERRED finché `calibra` non vede un limite o R-152 non porta l'utilizzo misurato. La soglia limita gli avvii, non i thread già partiti: un thread avviato sotto soglia può sforare, e R-152 valuta la pausa del lavoro non urgente. ADR-0163 resta proposta.
+
+### MS-0288 · 2026-12-03 · shapely sale a stable dopo 263 run su main senza un rosso del passo
+
+- **Data:** 2026-12-03
+- **PR:** #550
+- **ADR:** ADR-0099 ADR-0102
+- **Temi:** piattaforma canali testing stable promozione shapely piante citta ci geos decisione-dm misura converters
+- **Origine:** riga del 2026-12-03 «shapely sale da testing a stable» in `plans/CHANGELOG.md`
+- **Testo:** Jfs ha scelto il 27/11, su card, di promuovere shapely e correggere la riga di `converters/`. La misura è del 29/11 (`main` a 0ea6f358, run fino a bd353021 delle 08:26); la prova in locale è del 3/12. Letti i log del passo «Piante delle città allineate ai programmi» in 263 run di CI su `main` dal 23/10 al 29/11 (il passo non è mai stato rosso: il `continue-on-error` fa risultare `success` anche un passo fallito nell'API, quindi la misura è sulle righe `##[error]` e sulla riga «3 piante allineate»). Tre run di `main` rossi, tutti l'8/11 mattina, per l'installazione di typst e di mise, non per le piante. Togliere `continue-on-error` non cambia i tempi: mediana 11 s del passo, 751 s del job. Dal 29/11 al 3/12 i run non sono stati riletti. `converters/` nel §2 diceva ancora testing dal 23/10 mentre ADR-0099 e P9 dicono stable dall'8/11: corretto.
+- **Trovato nel repo:** `plans/esperimenti/promozioni-2026-11-27/MISURE.md` · `plans/esperimenti/promozioni-2026-11-27/passi-main.tsv` · `.github/workflows/ci.yml` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
+- **Solo qui:** i log di CI scaricati con `gh api` non stampano la versione di GEOS (il wheel 2.2.0 ne porta una sua; in locale 3.14.1), quindi «versioni di GEOS viste» non ha un numero di CI. Il merge e l'ok del DM sulla PR sono del coordinatore. Si torna indietro con un revert (ADR-0099 punto 4).
+
+### MS-0289 · 2026-12-03 · R-020: l'effort si fissa nel frontmatter solo dove il banco lo ha misurato
+
+- **Data:** 2026-12-03
+- **PR:** #604
+- **ADR:** ADR-0165, ADR-0158
+- **Nodo:** R-020
+- **Temi:** effort agenti banco haiku costo scala-modelli
+- **Origine:** lotto 3 del thread «Ridurre il consumo di contesto nei thread».
+- **Testo:** `effort: low` su `art-director`, `cartografo`, `impaginatore`, `piattaforma` e `regolista`. `max` è vietato dal test (valori ammessi: low, medium, high, xhigh), e frontmatter e `plans/contesto/effort.json` devono coincidere. Gli agenti sonnet e opus non cambiano: non sono stati misurati sul proprio modello a effort diversi. `lettore-a-freddo` resta senza effort.
+- **Verifica:** banco 2026-11-29 con `prove_skill.py esegui --effort`, 3 casi per cella (5 per `sincronizzatore-giocato`). I cinque agenti a low: 1,00 come la baseline, 0,021-0,029 $ per 3 casi contro 0,031-0,112 $. `lettore-a-freddo` a low da 1,00 a 0,83. `max` su haiku: `autore-documenti` 0,63 per 0,76 $, `custode-canone` 0,00, `sviluppatore` 0,50, `autore-master` 0,67, da 10 a 20 volte il costo di medium. Pytest `test_agenti`, `test_agents_conf`, `test_scala_modelli` 23 passati; `gate_locale --pre-push` 57 passi, 0 rossi. Limite: n=3, rumore alto.
+- **Questioni aperte:** haiku a medium ha dato 1,00 su `autore-prosa-gioco` e 0,92 su `autore-master`, sotto il loro modello attuale. Serve un banco più grande prima di toccare i modelli (R-021 o un nodo successivo). Il nodo non è [x] finché manca il Visto della PR.
+
+### MS-0290 · 2026-12-03 · L'assedio di Rethmar comincia al Day 43 e dura tre giorni
 
 - **Data:** 2026-12-03
 - **PR:** —
@@ -3266,4 +3313,4 @@ repo scritto con altre parole.
 - **Origine:** domande di Jfs del 3/12 e quattro card; thread R-151.
 - **Testo:** il 40 della Fase 1 veniva solo da DM-QUICKSTART-ARC09 e P3-ARMATE-SYNC §5; `state.yaml` dice 42. Jfs ha scelto arrivo al Day 42 e Fase 1 al Day 43, assedio in tre giorni locali, orda +190, cinque filoni più una missione breve, Palio Day 34-38 dopo il Torneo col gruppo unito, Cisterna nel Giorno d'assedio 2. Hella è viva sul ramo di gruppo: `state.yaml` di main (riga 188) è indietro rispetto a quel ramo.
 - **Verifica:** `python3 scripts/validate_docs.py`; dati con file e riga nella coda `/mnt/project-files/memoria-storica-coda/Ricalcolare la cronologia fino all'assedio di Rethmar.md`.
-- **Questioni aperte:** `state.yaml`, state.md, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC aspettano il merge della #591; le incoerenze elencate in ADR-0164 restano. Il numero MS-0286 è provvisorio fino al merge.
+- **Questioni aperte:** `state.yaml`, state.md, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC aspettano il merge della #591; le incoerenze elencate in ADR-0164 restano. Il numero MS-0290 è provvisorio fino al merge.

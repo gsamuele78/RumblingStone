@@ -200,11 +200,11 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 ## 5. Ondata C · Contesto
 
-- [!] **R-020** Lotto 3 effort del thread «Ridurre il consumo di contesto nei thread»
+- [ ] **R-020** Lotto 3 effort del thread «Ridurre il consumo di contesto nei thread»
   - Padre: C · Ordine: 38
   - Resp: thread omonimo · Dip: — · Dal: 2026-11-27 · Fonte: memoria del progetto, stato-aperto
-  - Chiusura: il lotto è in una PR con la misura del consumo contro main (ADR-0158).
-  - Misura: non verificabile: il thread è «blocked, need_input» dal 2026-12-02 07:31 e non ho letto cosa gli manca.
+  - Chiusura: soddisfatta nel codice: `effort: low` nel frontmatter dei cinque agenti haiku misurati pari alla baseline (ADR-0165), con il test e la misura in `plans/contesto/effort.json`. Manca solo la PR, e con lei il Visto per il [x].
+  - Misura: banco 2026-11-29 con `prove_skill.py esegui --effort`, 3 casi per cella (5 per `sincronizzatore-giocato`; tabella in `plans/contesto/effort-banco-2026-11-29.tsv`). I cinque agenti a low (`art-director`, `cartografo`, `impaginatore`, `piattaforma`, `regolista`) fanno 1,00 come la baseline a effort di default, a 0,021-0,029 $ per 3 casi contro 0,031-0,112 $. `lettore-a-freddo` a low scende da 1,00 a 0,83 e resta senza effort. `max` non ha mai migliorato su haiku e costa da 10 a 20 volte medium: `autore-documenti` 0,63 per 0,76 $, `custode-canone` 0,00, `sviluppatore` 0,50, `autore-master` 0,67. Gli agenti sonnet e opus non sono stati misurati sul proprio modello a effort diversi e non cambiano. `python3 -m pytest scripts/tests/test_agenti.py scripts/tests/test_agents_conf.py scripts/tests/test_scala_modelli.py -q` passa (23); `gate_locale.py --pre-push` 57 passi, 0 rossi. Limite: n=3, rumore alto. Questione aperta: haiku a medium ha dato 1,00 su `autore-prosa-gioco` e 0,92 su `autore-master`, sotto il loro modello attuale; serve un banco più grande prima di toccare i modelli (R-021 o un nodo successivo).
 
 - [ ] **R-021** Misura di Serena contro il lavoro senza Serena, prima di adottarla (ADR-0160)
   - Padre: C · Ordine: 41
@@ -237,14 +237,14 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 - [~] **R-144** Il contatore dei token prima di avviare thread in parallelo
   - Padre: C · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 (05:15) e coordinatore · Budget: 40 · Thread: Ridurre il consumo di contesto nei thread
   - Chiusura: il coordinatore, prima di avviare da 2 a 4 thread insieme, somma il consumo suo e dei thread aperti con `scripts/contatore_token.py` e segue il verdetto (ADR-0163); la copia installata in `/mnt/project-files/consumi/` combacia con il sorgente.
-  - Misura: `python3 -m pytest scripts/tests/test_contatore_token.py -q` passa (35 test); `python3 scripts/contatore_token.py verdetto 4 --registro <registro>` stampa AVVIA k o ATTENDI con il motivo; `--check-copia` esce 0. Il budget settimanale è INFERRED finché `calibra` non vede un limite vero.
+  - Misura: `python3 -m pytest scripts/tests/test_contatore_token.py -q` passa (32 test); `python3 scripts/contatore_token.py verdetto 4 --registro <registro>` stampa AVVIA k o ATTENDI con il motivo; `--check-copia` esce 0. Il verdetto usa il 70% del budget settimanale (Jfs, 3/12 10:58; la finestra di 5 ore al 75% entra con R-152), e il budget è INFERRED finché `calibra` non vede un limite vero.
 
 - [ ] **R-146** Il coordinatore sceglie i nodi da avviare insieme: `piano_ripresa.py --paralleli N`
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-144 · Dal: 2026-12-03 · Fonte: coordinatore 3/12 05:46 e Jfs 3/12 05:42 · Budget: 40
   - Chiusura: `piano_ripresa.py --paralleli N [--json]` sceglie fino a N nodi pronti, nell'ordine di `--ordine`, senza i nodi già presi (`[~]` o `Thread:`), senza dipendenze fra loro, anche indirette, e senza file in comune fra loro né con un filone non fermo di `plans/lavoro-in-corso.json` (campo `repo`). Il tetto è il verdetto di `contatore_token.py` (ADR-0163): ATTENDI esce 3, e qualunque errore nel calcolo vale ATTENDI. Piano, CHANGELOG, INDEX, memoria storica, README e MEMORIA non contano come file in comune.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` esce 0; `python3 scripts/piano_ripresa.py --paralleli 3` con un registro dei consumi leggibile nomina almeno un nodo (oggi il registro non ha istantanee e il comando risponde ATTENDI, uscita 3; con il verdetto simulato a AVVIA 3 nomina R-119, R-142 e R-081). Limiti: sui pronti reali il criterio delle dipendenze non scarta mai nulla (provato su candidati scelti a mano); i file si ricavano con un'euristica sugli apici inversi; senza registro dei consumi risponde ATTENDI.
-- [ ] **R-150** Il drago rosso dell'altare si chiama Abithriax, non Arbitrax
-  - Padre: F · Resp: `custode-canone`, `regolista` con `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12, card «Abithriax ovunque, Arbitrax alias» · Budget: 20 · Thread: Correggere il nome del drago dell'altare
+- [x] **R-150** Il drago rosso dell'altare si chiama Abithriax, non Arbitrax
+  - Padre: F · Resp: `custode-canone`, `regolista` con `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12, card «Abithriax ovunque, Arbitrax alias» · Budget: 20 · Thread: Correggere il nome del drago dell'altare · Visto: #591 · f9dcb8d0 · 2026-12-03 · thread piano
   - Chiusura: il nome del modulo (Abithriax, RHoD pag. 115) vale in scheda, censimento, RC-002, catalogo e fixture; «Arbitrax» resta solo come alias dichiarato (nome del file PCGen, archivio di sola lettura) e nei file storici di `plans/`.
   - Misura: `grep -rIli arbitrax . --exclude-dir=.git --exclude-dir=plans --exclude-dir=pregen-pcgen` trova solo alias dichiarati e `build_monster_catalog.py`; `python3 scripts/build_monster_catalog.py --check`, `verifica_scheda.py` e i test del catalogo e dell'impronta passano.
 
@@ -697,8 +697,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: ogni mese la riconciliazione registra quanti pezzi persi (thread, PR o casi senza nodo) ha trovato e quanti blocchi le regole hanno causato; se i pezzi persi non scendono verso zero in tre mesi, o i blocchi crescono, il sistema si rivede con una card a Jfs.
   - Misura: una riga al mese in `plans/CHANGELOG.md` con i due numeri, a partire da gennaio 2027 (oggi nessuna misura).
 
-- [ ] **R-119** Gli automatismi del piano (`piano_ripresa.py`, hook, `piano.yml`) entrano in unstable con la #560
-  - Padre: I · Ordine: 5 · Canale: unstable · Resp: coordinatore con `piattaforma` · Dip: R-100, R-101 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (09:26), ADR-0099
+- [x] **R-119** Gli automatismi del piano (`piano_ripresa.py`, hook, `piano.yml`) entrano in unstable con la #560
+  - Padre: I · Ordine: 5 · Canale: unstable · Resp: coordinatore con `piattaforma` · Dip: R-100, R-101 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (09:26), ADR-0099 · Visto: #587 · a5a2ec6b · 2026-12-03 · thread piano
   - Chiusura: dopo il merge della #560 una riga in `plans/CHANGELOG.md` dichiara gli automatismi in unstable con la data di partenza; il job `controlli` blocca già la PR, quindi il periodo di prova serve a contare i falsi allarmi, non a tenerlo spento (l'interruttore `PIANO_OFF` c'è per questo).
   - Misura: `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale, e `gh run list --workflow piano.yml --branch main --limit 10` elenca le corse di `visto` e `lunedi`.
 
@@ -822,6 +822,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: correzione del difetto di R-100. `RE_NODO` in `scripts/piano_ripresa.py` accetta spazi e tabulazioni prima di «Nodo:» (`^[ \t]*Nodo:`), e così l'hook delle istruzioni riconosce la riga quando il coordinatore la manda dentro un messaggio relay, rientrata sotto un tag `<note>`. Prima la riga rientrata non contava e il cancello rifiutava un thread che la riga ce l'aveva. Limite: il rilevatore è uno solo, quindi anche la CI sul corpo della PR accetta una riga «Nodo:» rientrata; un esempio rientrato dentro un blocco di codice conterebbe come dichiarazione.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py scripts/tests/test_instradamento_agenti.py -q` passa, e un messaggio relay con «<note>\n      Nodo: R-059\n</note>» è riconosciuto.
 
+- [ ] **R-149** Un solo job alla volta scrive nella issue «Stato del piano»: niente doppione
+  - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-143 · Dal: 2026-12-03 · Fonte: coordinatore 3/12 08:29 · Budget: 20
+  - Chiusura: i job `lunedi` e `promozioni` di `piano.yml` hanno lo stesso gruppo `concurrency: piano-issue` (senza annullare la corsa in coda), così `scripts/piano_issue.sh` li vede uno dopo l'altro: il secondo trova la issue che ha creato il primo. Prima, se partivano insieme (lancio a mano, o le due scadenze che coincidono il lunedì), nessuno la trovava e ne nascevano due: le #584 e #585. Limite: le due issue già nate non le tocca; chiuderne una resta a Jfs. Il gruppo mette in fila anche corse di workflow diversi, e GitHub tiene in coda una sola corsa in attesa per gruppo: con tre corse insieme la più vecchia in attesa viene annullata; qui i job sono due e il costo è un riepilogo che salta, non un doppione.
+  - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` passa, compreso il test che i due job che chiamano `piano_issue.sh` hanno lo stesso gruppo; alla prossima corsa a mano di Piano la issue «Stato del piano» resta una.
 - [ ] **R-151** La cronologia dell'ARC-09 fino all'assedio di Rethmar è una sola, con i cinque filoni e la Cisterna dentro l'assedio
   - Padre: B · Canale: unstable · Resp: `sincronizzatore-giocato`, `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 (08:27, 08:35, 08:37 e le quattro card) · Budget: 60 · Thread: Ricalcolare la cronologia fino all'assedio di Rethmar
   - Chiusura: (1) l'arrivo a Rethmar è al Day 42 e la Fase 1 al Day 43, con l'assedio in tre giorni locali, in tutti i file dell'arco 09 e in `campaign/state.yaml` (finestra PG 20-42), `state.md` rigenerato, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC; (2) Torneo Day 30-32, Palio Day 34-38 col gruppo unito, rinforzi pieni se si parte entro il Day 38; (3) cinque filoni più una missione breve prima dell'assedio; (4) la Cisterna si gioca come fronte del Giorno d'assedio 2, con Hella viva; (5) l'orda ha +190 di loxo e centauri, con la rivolta ancora possibile; (6) le incoerenze elencate in ADR-0164 sono risolte o dichiarate. Questa PR fa i punti 1 (file senza #591), 2 e i rimandi; il resto segue dopo il merge della #591.
