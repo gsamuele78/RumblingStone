@@ -3306,7 +3306,7 @@ repo scritto con altre parole.
 ### MS-0290 · 2026-12-03 · R-152: le finestre dell'abbonamento si leggono misurate e la sveglia propone senza eseguire
 
 - **Data:** 2026-12-03
-- **PR:** —
+- **PR:** #606
 - **ADR:** ADR-0166
 - **Nodo:** R-152
 - **Temi:** contatore token finestre rate-limit gradino pausa sveglia coordinatore sonda
