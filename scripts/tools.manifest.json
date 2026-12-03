@@ -4634,8 +4634,8 @@
       "path": "scripts/misura_contesto.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima) [--json] [--check] [--aggiorna-tetto [--forza]]",
-      "summary": "Misura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto.",
+      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima | --uscite [DIR|F.jsonl] [--limite N]) [--json] [--check] [--aggiorna-tetto [--forza]]",
+      "summary": "Misura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto; con --uscite classifica gli script per caratteri di uscita entrati nel contesto (limite inferiore: Claude Code tronca Bash).",
       "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -4678,6 +4678,24 @@
           "choices": null,
           "repeatable": false,
           "desc": "La trascrizione più recente in ~/.claude/projects."
+        },
+        {
+          "name": "--uscite",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Classifica degli script per caratteri di uscita (tool_result) nelle trascrizioni; senza argomento ~/.claude/projects ricorsivo, o una cartella o un .jsonl."
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": 10,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --uscite: quante righe (0 = tutte)."
         },
         {
           "name": "--cartella",

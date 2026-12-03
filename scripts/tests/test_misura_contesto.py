@@ -119,6 +119,82 @@ class TestTrascrizione(unittest.TestCase):
         self.assertEqual(json.loads(uscita.stdout)["chiamate"], 2)
 
 
+def _uso(uid: str, nome: str, **input_: str) -> dict:
+    return {"type": "assistant", "message": {"id": "m" + uid, "content": [
+        {"type": "tool_use", "id": uid, "name": nome, "input": input_}]}}
+
+
+def _esito(uid: str, contenuto) -> dict:
+    return {"type": "user", "message": {"content": [
+        {"type": "tool_result", "tool_use_id": uid, "content": contenuto}]}}
+
+
+def _scrivi(percorso: Path, righe: list[dict]) -> Path:
+    percorso.parent.mkdir(parents=True, exist_ok=True)
+    percorso.write_text("\n".join(json.dumps(r) for r in righe) + "\n", encoding="utf-8")
+    return percorso
+
+
+class TestUscite(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.traccia = _scrivi(self.tmp / "p" / "a.jsonl", [
+            _uso("t1", "Bash", command="python3 scripts/fase1.py x && python3 scripts/memoria_custode.py verifica"),
+            _esito("t1", "a" * 100),
+            _uso("t2", "Bash", command="cd /r && python3 scripts/memoria_custode.py verifica"),
+            _esito("t2", [{"type": "text", "text": "b" * 300}]),
+            _uso("t3", "Bash", command="python3 scripts/fase1.py scripts/x.py"),
+            _esito("t3", "c" * 50),
+            _uso("t4", "mcp__rumblingstone-tools__memoria_storica", query="x"),
+            _esito("t4", "d" * 40),
+            _uso("t5", "Bash", command="ls -la"),
+            _esito("t5", "e" * 999),
+            _uso("t6", "Read", file_path="/x"),
+        ])
+        _scrivi(self.tmp / "p" / "sub" / "b.jsonl", [
+            _uso("t7", "Bash", command="python3 scripts/memoria_storica.py --tema T"),
+            _esito("t7", "f" * 60),
+        ])
+
+    def test_associa_script_e_somma_i_caratteri(self) -> None:
+        r = {x["script"]: x for x in mc.leggi_uscite([self.traccia])}
+        self.assertEqual(set(r), {"memoria_custode", "fase1", "memoria_storica"})
+        c = r["memoria_custode"]
+        self.assertEqual((c["caratteri"], c["chiamate"], c["massimo"], c["media"]), (400, 2, 300, 200))
+        self.assertEqual(c["token"], 100)
+        self.assertEqual(r["fase1"]["caratteri"], 50, "fase1 conta solo quando e' solo")
+
+    def test_tool_mcp_e_ordine(self) -> None:
+        r = mc.leggi_uscite([self.traccia])
+        self.assertEqual([x["caratteri"] for x in r], sorted((x["caratteri"] for x in r), reverse=True))
+        self.assertEqual(r[0]["script"], "memoria_custode")
+        self.assertEqual({x["script"]: x["caratteri"] for x in r}["memoria_storica"], 40)
+
+    def test_cartella_ricorsiva(self) -> None:
+        r = {x["script"]: x for x in mc.leggi_uscite(mc.trascrizioni_sotto(self.tmp))}
+        self.assertEqual(r["memoria_storica"]["caratteri"], 100)
+        self.assertEqual(r["memoria_storica"]["chiamate"], 2)
+
+    def test_cli_testo_json_e_limite(self) -> None:
+        u = lancia("--uscite", str(self.tmp), "--limite", "1")
+        self.assertEqual(u.returncode, 0, u.stderr)
+        self.assertIn("limite inferiore", u.stdout.splitlines()[0])
+        self.assertIn("memoria_custode", u.stdout)
+        self.assertNotIn("fase1", u.stdout)
+        u = lancia("--uscite", str(self.tmp), "--limite", "0", "--json")
+        dati = json.loads(u.stdout)
+        self.assertIn("limite inferiore", dati["avvertenza"])
+        self.assertEqual(len(dati["uscite"]), 3)
+        u = lancia("--uscite", str(self.traccia), "--json")
+        self.assertEqual(json.loads(u.stdout)["uscite"][0]["script"], "memoria_custode")
+
+    def test_senza_trascrizioni_esce_2(self) -> None:
+        vuota = self.tmp / "vuota"
+        vuota.mkdir()
+        self.assertEqual(lancia("--uscite", str(vuota)).returncode, 2)
+
+
 class TestTetto(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())

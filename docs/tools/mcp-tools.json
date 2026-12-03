@@ -4936,9 +4936,9 @@
     },
     {
       "name": "misura_contesto",
-      "description": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»\n\nMisura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto.",
+      "description": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»\n\nMisura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto; con --uscite classifica gli script per caratteri di uscita entrati nel contesto (limite inferiore: Claude Code tronca Bash).",
       "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
-      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima) [--json] [--check] [--aggiorna-tetto [--forza]]",
+      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima | --uscite [DIR|F.jsonl] [--limite N]) [--json] [--check] [--aggiorna-tetto [--forza]]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4957,6 +4957,14 @@
           "ultima": {
             "type": "boolean",
             "description": "La trascrizione più recente in ~/.claude/projects."
+          },
+          "uscite": {
+            "type": "string",
+            "description": "Classifica degli script per caratteri di uscita (tool_result) nelle trascrizioni; senza argomento ~/.claude/projects ricorsivo, o una cartella o un .jsonl."
+          },
+          "limite": {
+            "type": "integer",
+            "description": "Con --uscite: quante righe (0 = tutte)."
           },
           "cartella": {
             "type": "string",
