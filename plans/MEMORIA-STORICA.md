@@ -3105,7 +3105,7 @@ repo scritto con altre parole.
 ### MS-0273 · 2026-12-03 · Il coordinatore conta i token prima di avviare thread in parallelo
 
 - **Data:** 2026-12-03
-- **PR:** —
+- **PR:** #577
 - **ADR:** ADR-0163
 - **Nodo:** R-144
 - **Temi:** token consumi contatore thread parallelo coordinatore budget
