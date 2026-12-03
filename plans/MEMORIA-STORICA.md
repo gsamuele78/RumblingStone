@@ -3376,10 +3376,23 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` · `.serena/project.yml` · `AGENTS.md` · `scripts/misura_contesto.py`
 - **Solo qui:** le misure di Serena e Headroom sono state fatte nel thread, fuori dal repo; la prova di Headroom non ha usato il modello di testo e non ha misurato l'effetto sui prefissi di cache; `LICENSES.md` dell'addestramento dei pesi di Headroom non è stato letto (ADR-0019); la discussione #969 di Headroom (token non compressi con abbonamento Pro) è riportata, non verificata; i 23.800 chiamate dei thread C sono una stima.
 
-### MS-0296 · 2026-12-03 · Serena non si adotta in Claude Code, resta in OpenCode
+
+### MS-0296 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
 
 - **Data:** 2026-12-03
 - **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-153
+- **Temi:** ingresso piano ripresa a freddo AGENTS MEMORIA claude-progetto tetto regole
+- **Origine:** prova a freddo R-127 (3/12), lacuna 1; via del coordinatore 3/12 12:58.
+- **Testo:** un coordinatore nuovo che seguiva le istruzioni del repo non arrivava al piano: `AGENTS.md` non lo nominava, `MEMORIA.md` solo nelle righe di cronologia, il CLAUDE.md dei thread nemmeno. Le tre porte nominano ora il registro e i comandi `--rientro`, `--ordine`, `--stato`.
+- **Verifica:** `test_piano_ripresa.py::Ingresso`; `memoria.py --check` e `regole_claude.py --check` verdi.
+- **Questioni aperte:** il tetto delle regole sempre caricate è salito da 13.713 a 13.940 caratteri con `--forza`: è una scelta da confermare, la alternativa è togliere altrettanto dal nucleo. «In corso» di `MEMORIA.md` è fermo a ottobre e spetta al thread dell'audit.
+
+### MS-0297 · 2026-12-03 · Serena non si adotta in Claude Code, resta in OpenCode
+
+- **Data:** 2026-12-03
+- **PR:** #620
 - **ADR:** ADR-0167 ADR-0160 ADR-0158 ADR-0099
 - **Temi:** contesto serena mcp piattaforma prova misura thread
 - **Origine:** riga del 2026-12-03 «Prova A/B di Serena in Claude Code» in `plans/CHANGELOG.md`
