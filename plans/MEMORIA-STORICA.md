@@ -3188,11 +3188,11 @@ repo scritto con altre parole.
 ### MS-0280 · 2026-12-03 · La D2 del Drappo si chiude con A: restano le Gemini
 
 - **Data:** 2026-12-03
-- **PR:** —
+- **PR:** #590
 - **ADR:** ADR-0019 §2
 - **Temi:** immagini drappo gemini flux klein flux3 kaggle decisione-dm d2 canone
 - **Origine:** riga del 2026-12-03 «D2 chiusa con A» in `plans/CHANGELOG.md`; card del DM del 3/12, chiesta dal coordinatore (nodo R-049)
-- **Testo:** Il collaudo D2 ha messo FLUX.2 klein 4B (Kaggle T4, dal 21/11) e FLUX 3 Image Klein (29/11) accanto alle diciotto immagini di Gemini del Drappo. FLUX si avvicina a Gemini solo quando gli si dà l'immagine di Gemini come guida, e allora la ricalca; il Drappo con FLUX resta a 10-12 figure invece delle nove contrade, e solo FLUX 3 su un seme le dà giuste. Il 3/12 il DM sceglie A: le diciotto Gemini restano canone, Vanna compresa. La PR #519 (ADR-0150, didascalie per klein) è stata chiusa senza merge lo stesso giorno dopo un cieco che ha smentito l'ADR; questa voce registra solo la scelta.
+- **Testo:** Il collaudo D2 ha messo FLUX.2 klein 4B (Kaggle T4, dal 21/11) e FLUX 3 Image Klein (29/11) accanto alle diciotto immagini di Gemini del Drappo. FLUX si avvicina a Gemini solo quando gli si dà l'immagine di Gemini come guida, e allora la ricalca. Nel Drappo restano 10-12 figure invece di nove, e le nove contrade giuste le ha date solo FLUX 3, su un seme. Il 3/12 il DM sceglie A: le diciotto Gemini restano canone, Vanna compresa.
 - **Trovato nel repo:** `plans/PIANO-RIPRESA-PR-ABBANDONATE.md` (riga D2)
 - **Solo qui:** confronti e conto in `/mnt/project-files/drappo-flux-kaggle-2026-11-21/` e `/mnt/project-files/drappo-flux-kaggle-2026-11-29/`
 - **Questioni aperte:** nessuna sulla D2.
