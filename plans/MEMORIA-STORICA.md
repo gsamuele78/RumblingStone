@@ -3137,3 +3137,15 @@ repo scritto con altre parole.
 - **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
 - **Testo:** sezioni «Hook e collegamenti» solo DM nelle pagine `03_Corona_3_Gemme_DM.html` e `01_Aegis_Fang_Stadio1_DM.html`. Contro Fauci vale il Bane (+2 tiro, +3d6, ×4, Scosso) più il Taglio del Cacciatore; la Dragondoom vale contro gli altri draghi Enormi; il cumulo con il Bane è INFERRED. Fonti per percorso, state.md citato per sezione e chiave, mai per riga. Restano aperti: CONSEGUENZE-ECHI r.31 dà +1 alla Corona dopo il dono, D5 e DEF-5 +2; «deflessione» in state.md e in ARC07/ARC09; Aegis «+2» o «pre-risveglio» in ARC09 P2 e P3; DEF-5 §3 citato al posto di §4 nella parte DM già esistente della Corona (r.271, r.275).
 
+
+### MS-0276 · 2026-12-03 · R-054 ondata 2: hook e collegamenti delle quattro pagine DM dell'Anello
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** anello artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `01_Anello_S0_Originale_DM.html`, `02_Anello_S1_Due_Divinita_DM.html`, `00_Ring_Riforgiato_DM.html` (S2) e `04_Anello_S3_Caos_Ultimo_DM.html`. Le pagine dicono lo stato del gruppo dai log delle sessioni 4-6 (dono versato, Seme dissolto, Vatore non incontrato) e il caso di un gruppo nuovo, senza citare rami. 15 punti INFERRED dichiarati, fra cui il caso Armonia (D13) al Mythal, che nessuna variante di MYTHAL-FOCUS §8 copre. Nessuna pagina giocatore creata per S1 (D11).
+- **Verifica:** validate_prosa, validate_lingua, ciclo_prosa, validate_pg, controlla_marche e cricchetto_prosa senza peggioramenti. Letta a freddo e controllata dal custode del canone, rilievi applicati.
+- **Questioni aperte:** `PG/schede/artemis.yaml` non ha la Fortezza Mentale; `campaign/state.md` del ramo di gruppo ha ancora le voci §7 su Vatore/Sal, Sigillo e Marchio di Varis in contrasto con i log; provenienza dell'anello, Sfida dell'Alba contro il Seme, Zalkatar in fuga e il dono sul piè di pagina di S2 aspettano il DM. I piè di pagina e la matrice non cambiano.
