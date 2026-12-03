@@ -418,11 +418,11 @@ copre l'apertura del portale (§11).
 > a coppie, d'oro, e l'aria davanti alla parete si fa calda come davanti a un
 > forno.*
 
-> **Read-aloud (Mercer lead) — la parete sud, la voce alta.** *La terza voce
-> sale sopra le altre due e chiama il dio per nome, chiara, senza la ruvidità
-> della pietra. Il cerchio esita, un momento soltanto. Poi in cima, in mezzo
-> all'oro, le rune si accendono d'argento, e la luce comincia a pulsare con il
-> ritmo del canto.*
+> **Read-aloud (Mercer lead) — la parete sud, la voce alta.** *Artemis, la tua
+> voce sale sopra il canto dei nani e chiama il dio per nome, chiara, senza la
+> ruvidità della pietra. Il cerchio esita, un momento soltanto. Poi in cima,
+> in mezzo all'oro, le rune si accendono d'argento, e la luce pulsa con il
+> ritmo di quello che canti.*
 
 **Esito — riuscita (tutte e due).** Il cerchio si accende tutto: si passa al
 crescendo.
@@ -696,7 +696,7 @@ Montagna» e «Pelle di Pietra»: sono i nomi di due Benedizioni dell'Altare
 (`DEF-2` §7), con effetti diversi. Qui si chiamano **Dono della colonna est** e
 **Dono della colonna ovest**, per non confonderli.
 
-> **Read-aloud (LotR lead) — le colonne intorno all'Altare, il primo tocco.** *Il metallo è caldo come pelle. Sotto le dita le incisioni si
+> **Read-aloud (LotR lead) — le colonne intorno all'Altare, il primo tocco.** *Tordek, il metallo sotto il palmo è caldo come pelle. Le incisioni si
 > muovono appena, come se chi le ha scolpite avesse appena tolto lo scalpello.
 > Poi, dal fondo della colonna, sale una voce profonda, e dice una frase
 > sola.*
@@ -712,8 +712,8 @@ Montagna» e «Pelle di Pietra»: sono i nomi di due Benedizioni dell'Altare
 all'Altare,
 **10 minuti** senza interruzioni, **Concentrazione CD 15**.
 
-> **Read-aloud (Salvatore lead) — le colonne, la meditazione di Tordek.** *Il
-> respiro rallenta fino a sparire. Allora il ki compare, e corre fra le
+> **Read-aloud (Salvatore lead) — le colonne, la meditazione di Tordek.** *Tordek,
+> il respiro rallenta fino a sparire. Allora il ki compare, e corre fra le
 > colonne, da nord a est, a sud, a ovest, e di nuovo a nord, senza fine. La
 > sala è un corpo: l'altare è il cuore, le colonne le ossa, l'oro nei muri il
 > sangue. Per il tempo di un respiro la sala ti tiene come un pezzo di quel
