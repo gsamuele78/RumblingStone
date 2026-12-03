@@ -42,6 +42,7 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 - [La campagna](#la-campagna)
 - [Il modulo autonomo](#il-modulo-autonomo)
 - [Documentazione](#documentazione)
+- [Il lavoro rimasto](#il-lavoro-rimasto)
 - [Versioni e rilasci](#versioni-e-rilasci)
 - [Contribuire](#contribuire)
 - [Licenze e proprietà intellettuale](#licenze-e-proprietà-intellettuale)
@@ -217,6 +218,42 @@ La situazione della proprietà intellettuale è in
 | i container locali (Homebrewery, PDF, ComfyUI) | [homebrew-local](scripts/homebrew-local/README.md), [booklet-container](scripts/booklet-container/README.md), [comfyui-local](scripts/comfyui-local/README.md) |
 | condividere il materiale | [GUIDA-CONDIVISIONE-IP](docs/how-to/GUIDA-CONDIVISIONE-IP.md) |
 | le regole per gli agenti | [AGENTS.md](AGENTS.md), [skills/ORCHESTRAZIONE.md](skills/ORCHESTRAZIONE.md) |
+
+## Il lavoro rimasto
+
+Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
+
+<!-- piano:inizio -->
+Registro del lavoro rimasto: 121 punti, 9.1% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+
+```mermaid
+graph LR
+  A["A · Debito di infrastruttura<br/>3/8"]:::incorso
+  B["B · Piattaforma<br/>0/8"]:::aperto
+  C["C · Contesto<br/>0/7"]:::aperto
+  D["D · Milestone e rilascio<br/>0/7"]:::aperto
+  E["E · ARC-08 e gioco<br/>0/10"]:::aperto
+  F["F · Casi in sospeso e…<br/>2/25"]:::incorso
+  G["G · Questo piano e la sua…<br/>2/7"]:::incorso
+  H["H · Documentazione e README a…<br/>1/7"]:::incorso
+  I["I · Gli automatismi del grafo…<br/>3/42"]:::incorso
+  classDef fatto fill:#2e7d32,color:#fff
+  classDef incorso fill:#f9a825
+  classDef aperto fill:#eceff1,color:#000
+```
+
+| Ondata | Fatti | Stato |
+|---|---|---|
+| A · Debito di infrastruttura | 3/8 | iniziata |
+| B · Piattaforma | 0/8 | aperta |
+| C · Contesto | 0/7 | aperta |
+| D · Milestone e rilascio | 0/7 | aperta |
+| E · ARC-08 e gioco | 0/10 | aperta |
+| F · Casi in sospeso e disciplina | 2/25 | iniziata |
+| G · Questo piano e la sua misura | 2/7 | iniziata |
+| H · Documentazione e README a ogni rilascio di piattaforma | 1/7 | iniziata |
+| I · Gli automatismi del grafo e i messaggi di rientro | 3/42 | iniziata |
+<!-- piano:fine -->
 
 ## Versioni e rilasci
 

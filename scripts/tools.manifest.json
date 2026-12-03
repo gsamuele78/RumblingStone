@@ -4508,6 +4508,54 @@
       ]
     },
     {
+      "id": "piano-issue",
+      "path": "scripts/piano_issue.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "MARCA=piano:lunedi bash scripts/piano_issue.sh FILE.md",
+      "summary": "Scrive un riepilogo del piano in un commento della issue fissa «Stato del piano» (R-143), con il GITHUB_TOKEN del workflow.",
+      "use_case": "«Dove leggo le excuses della promozione e la riconciliazione del lunedì, senza aprire il riepilogo del job?»",
+      "stability": "stable",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "gh"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": ".git/hooks/*",
+          "kind": "directory",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "errore"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": ""
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
       "id": "claude-progetto",
       "path": "scripts/claude-progetto.sh",
       "category": "G-orchestration-governance",
@@ -4719,6 +4767,354 @@
       "docs": []
     },
     {
+      "id": "contatore_token",
+      "path": "scripts/contatore_token.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/contatore_token.py (registra FILE... | finestre FILE... | sonda [--comando CMD] | stato | verdetto N | gradino | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
+      "summary": "Tiene un registro delle istantanee di get_session e delle finestre d'uso misurate (rate_limit_event di claude -p), e dice al coordinatore quanti thread avviare (settimana < 0,70, cinque ore < 0,75) e a che gradino di pausa si è.",
+      "use_case": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "registra",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
+        },
+        {
+          "name": "stato",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
+        },
+        {
+          "name": "verdetto",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
+        },
+        {
+          "name": "calibra",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
+        },
+        {
+          "name": "finestre",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
+        },
+        {
+          "name": "sonda",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
+        },
+        {
+          "name": "gradino",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
+        },
+        {
+          "name": "--comando",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con sonda, il comando al posto di quello in configurazione."
+        },
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": "/mnt/project-files/consumi/registro.jsonl",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro JSONL."
+        },
+        {
+          "name": "--ora",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Istante ISO invece di adesso (test)."
+        },
+        {
+          "name": "--config",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Configurazione; default plans/contesto/consumi.json."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita per le macchine."
+        },
+        {
+          "name": "--scrivi",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con calibra, scrive il budget nella configurazione."
+        },
+        {
+          "name": "--installa",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Copia lo script in DIR con sha256 in testa (per il coordinatore, senza repo)."
+        },
+        {
+          "name": "--check-copia",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se la copia non corrisponde al sorgente."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/contesto/consumi.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/mnt/project-files/consumi/registro.jsonl",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok, verdetto AVVIA, gradino 0",
+        "1": "copia non corrispondente (--check-copia)",
+        "2": "input illeggibile, sonda fallita, gradino non valutabile",
+        "3": "verdetto ATTENDI, calibra senza segnali di limite, o gradino a",
+        "4": "gradino b",
+        "5": "gradino c"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "senza --ora dipende dall'orologio"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_contatore_token.py"
+      ],
+      "docs": []
+    },
+    {
+      "id": "sveglia_coordinatore",
+      "path": "scripts/sveglia_coordinatore.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
+      "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti) e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--threads",
+          "type": "path",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Elenco dei thread (JSON: id, title, state, ultima attività)."
+        },
+        {
+          "name": "--sessioni",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Istantanee get_session per il limite d'uso."
+        },
+        {
+          "name": "--piano",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro a caselle con Thread e Visto per nodo."
+        },
+        {
+          "name": "--memoria-storica",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "File con le voci MS (PR e Nodo)."
+        },
+        {
+          "name": "--coda",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartella dei file di coda, uno per thread."
+        },
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro delle finestre di contatore_token.py, per il gradino."
+        },
+        {
+          "name": "--urgenti",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Id o titoli (o R-nnn) che non si fermano mai."
+        },
+        {
+          "name": "--non-urgenti",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Id o titoli (o R-nnn) che si possono fermare, anche senza nodo nel piano; --urgenti vince."
+        },
+        {
+          "name": "--config",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Configurazione JSON (anche quella di contatore_token): soglie, nomi dei campi del piano, registro."
+        },
+        {
+          "name": "--ora",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Istante ISO invece di adesso (test)."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita per le macchine."
+        },
+        {
+          "name": "--installa",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Copia lo script in DIR con sha256 in testa."
+        },
+        {
+          "name": "--check-copia",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se la copia non corrisponde al sorgente."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "nessuna azione",
+        "1": "almeno un'azione (attendi e manca comprese), o copia vecchia o modificata",
+        "2": "input illeggibile, o copia non verificabile contro il sorgente"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "senza --ora dipende dall'orologio"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_sveglia_coordinatore.py"
+      ],
+      "docs": []
+    },
+    {
       "id": "scala_modelli",
       "path": "scripts/scala_modelli.py",
       "category": "G-orchestration-governance",
@@ -4786,7 +5182,7 @@
       "path": "scripts/regole_claude.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/regole_claude.py [--check | --misura]",
+      "invocation": "python3 scripts/regole_claude.py [--check | --misura | --check-tetto | --aggiorna-tetto [--forza]]",
       "summary": "Ricava da AGENTS.md le regole .claude/rules/rs-*.md di Claude Code, ognuna caricata solo con i file a cui serve (ADR-0141).",
       "use_case": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»",
       "stability": "beta",
@@ -4810,6 +5206,33 @@
           "choices": null,
           "repeatable": false,
           "desc": "Caratteri caricati per compito tipo, contro AGENTS.md intero."
+        },
+        {
+          "name": "--check-tetto",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se i caratteri delle regole senza paths: superano il tetto in plans/contesto/tetto.json."
+        },
+        {
+          "name": "--aggiorna-tetto",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Abbassa il tetto delle regole sempre caricate alla misura di oggi."
+        },
+        {
+          "name": "--forza",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --aggiorna-tetto permette di alzare il tetto."
         }
       ],
       "inputs": [],
@@ -4824,7 +5247,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "regole non allineate (--check)"
+        "1": "regole non allineate (--check) o oltre il tetto (--check-tetto)"
       },
       "determinism": {
         "deterministic": true,
@@ -10310,6 +10733,125 @@
       ]
     },
     {
+      "id": "eval_componenti",
+      "path": "scripts/eval_componenti.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/eval_componenti.py [--json] [--solo ID] [--check-registro] [--rispetto-a REF]",
+      "summary": "Lotto E1 (scelta di Jfs del 2026-11-27): il runner unico delle misure dei componenti sul registro plans/eval/componenti.json, sul modello del registro dei task di lm-eval-harness e OpenAI evals. Ogni voce dichiara componente, set, comando (argv senza shell), metriche (percorso nel JSON d'uscita e verso), tetto e canale di ADR-0099; il tetto che il set scrive già si punta con dal_set e non si copia. Esegue ogni voce, confronta interi e frazioni «a/b» esatte con fractions.Fraction e stampa la tabella componente, metrica, valore, tetto, esito. Cricchetto: un tetto peggiorato rispetto a REF (default origin/main, se esiste) esce 1, salvo la riga di rimessa di raccogli_casi_agenti.py applica nella nota del tetto. Prime voci: instradamento_agenti (giusti, indulgenti, macro-F1 sul test) e instradamento_skill (omissioni, violazioni, conflitti L1). Solo stdlib: scikit-learn lo importa il componente, nel suo processo.",
+      "use_case": "«Le misure di tutti i componenti sono ancora al loro tetto, e nessuno l'ha abbassato a mano?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "git"
+      ],
+      "external_deps": [
+        "scikit-learn"
+      ],
+      "args": [
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il rapporto macchina."
+        },
+        {
+          "name": "--solo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esegue una voce sola, per id."
+        },
+        {
+          "name": "--check-registro",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Valida la forma del registro (campi, canali, file, tetti) senza eseguire niente."
+        },
+        {
+          "name": "--rispetto-a",
+          "type": "str",
+          "required": false,
+          "default": "origin/main",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il ref git dei tetti di confronto per il cricchetto; se non esiste il controllo si salta."
+        },
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": "plans/eval/componenti.json",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il registro delle voci."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/eval/componenti.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "plans/instradamento/agenti-oro.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "plans/instradamento/casi.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "tutte le metriche al tetto o sopra, nessun tetto peggiorato",
+        "1": "una metrica sotto il tetto, o un tetto peggiorato rispetto a REF",
+        "2": "comando fallito, uscita non JSON o senza il percorso, voce o registro malformati"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "le voci di oggi sono deterministiche (interi e frazioni, niente bootstrap); il tempo per voce nel JSON no"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/eval_componenti.py --check-registro",
+      "tests": [
+        "scripts/tests/test_eval_componenti.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md",
+        "plans/adr/ADR-0154-l-instradamento-degli-agenti-si-misura-su-messaggi-veri.md"
+      ]
+    },
+    {
       "id": "eco_decisioni",
       "path": "scripts/eco_decisioni.py",
       "category": "G-orchestration-governance",
@@ -14585,6 +15127,21 @@
           "desc": "Con esegui e registra: il modello usato."
         },
         {
+          "name": "--effort",
+          "type": "choice",
+          "required": false,
+          "default": null,
+          "choices": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "repeatable": false,
+          "desc": "Con esegui e registra: l'effort di claude -p; esegui lo scrive in effort.txt, registra nell'esito."
+        },
+        {
           "name": "--cartella-lavoro",
           "type": "path",
           "required": false,
@@ -15874,6 +16431,168 @@
       "docs": [
         "plans/milestone.json",
         ".github/workflows/milestone.yml"
+      ]
+    },
+    {
+      "id": "piano_ripresa",
+      "path": "scripts/piano_ripresa.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/piano_ripresa.py --json",
+      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Metriche, deriva, errori e punti in JSON."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se il registro è rotto, 0 altrimenti."
+        },
+        {
+          "name": "--github",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Deriva dalle PR aperte via gh; senza gh, non misurata."
+        },
+        {
+          "name": "--oggi",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Data AAAA-MM-GG per misure ripetibili."
+        },
+        {
+          "name": "--piano",
+          "type": "path",
+          "required": false,
+          "default": "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il registro dei punti."
+        },
+        {
+          "name": "--radice",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Radice del repo (per i test)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+          "kind": "markdown",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro, o misura senza --check",
+        "1": "registro rotto sotto --check",
+        "2": "errore d'uso o file mancante"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "con --oggi; --github dipende dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/piano_ripresa.py --check",
+      "tests": [
+        "scripts/tests/test_piano_ripresa.py"
+      ],
+      "docs": [
+        "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+        "plans/adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md"
+      ]
+    },
+    {
+      "id": "distribuzione_dry_run",
+      "path": "scripts/distribuzione_dry_run.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_dry_run.py",
+      "summary": "Prova a secco della distribuzione su EarlRagnar78/Rumblingstone (R-138, ADR-0162): con il token della seconda App legge il repo, verifica auto-merge, squash e regole di main, misura commit e file che separano i due alberi. Non scrive niente; esce 1 se una condizione manca.",
+      "use_case": "«EarlRagnar78 è pronto a ricevere la PR di allineamento?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--token",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Token dell'App su EarlRagnar78; meglio la variabile DISTRIB_TOKEN (su argv si vede nei processi)."
+        },
+        {
+          "name": "--dest",
+          "type": "str",
+          "required": false,
+          "default": "EarlRagnar78/Rumblingstone",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Repo di destinazione."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "condizioni di merge e regole di main a posto",
+        "1": "una condizione manca o la lettura è fallita",
+        "2": "token assente"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "legge lo stato del repo di destinazione dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/distribuzione_dry_run.py --help",
+      "tests": [
+        "scripts/tests/test_distribuzione_dry_run.py"
+      ],
+      "docs": [
+        ".github/workflows/distribuzione.yml"
       ]
     }
   ]

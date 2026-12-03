@@ -117,7 +117,7 @@ Con poco tempo per leggere: §0, §0-bis, Scene 2 e 3, Appendice A.
 | il tono del Rubino | §7 |
 | **la notte del barile** (`DEF-4` Scena 6, variante del barile): chi è morto nel fuoco fra Zog'tar, Balvar, il sacerdote e Grask, se il corno ha suonato, se Zog'tar è uscito dal fuoco davanti ai suoi | §7. Nel 1372 non cambia nessuna scena di questo master. Se Balvar è morto, la lastra col nome di Hald aspetta fra le ceneri fino all'ARC-09 |
 | se Re Thorek I ha dato il torque a Thorik, o se la Scena 12 è saltata e il torque è murato nell'incudine | Scena 2, la scheda di Re Thorek. Murato, lo tirano fuori i nani del 1372 quando riconoscono la Corona (`DEF-4` Scena 12): lo porta a Thorik uno dei dieci capi, dopo il passaggio di consegne |
-| se Thorik ha chiesto contro Zog'tar la **Benedizione della Forgia** (`DEF-4` Scena 8) | Scena 2 e 3: senza riposo è ancora **affaticato**, −2 a Forza e Destrezza, e non può correre né caricare (SRD). Al varco ci va a passo normale |
+| se Thorik ha chiesto contro Zog'tar la **Benedizione della Forgia** (`DEF-4` Scena 8) | Scena 2 e 3: senza riposo è ancora **affaticato**, −2 a Forza e Destrezza, e non può correre né caricare (SRD). Al varco ci va a passo normale. Il salto del Rubino vale come una notte di sonno (`ARC08-11` §3.2-bis): nell'ARC-08 arriva senza l'affaticato `[CANONE — DM 2026-12-01]` |
 | come Tordek ha usato la Cintura contro Zog'tar: tutte le cariche (la Cintura l'ha «assaggiata») o una o due (disciplinata) (`DEF-4` Scena 8) | §7 |
 | se i **Treant** chiamati all'alba sono ancora in campo, e quanti semi restano | Scena 2, il gesto di Hella (la riga dei Treant) |
 | quali incantesimi restano a Hella: *muro di pietra*, *muro di spine*, *ristorare inferiore* | Scena 3, «Se i PG…»: la porta e le cure del re |
@@ -195,7 +195,7 @@ del duello). **VINTO SPORCO**: il drago l'hanno ricacciato gli avi, non i PG
 | Cosa | Prova | Dove |
 |---|---|---|
 | lo strappo fra le ere | Volontà **CD 15** o frastornati 1 round | Scena 1 |
-| il pegno di carne, solo per Artemis | Tempra **CD 20**: fallita, un livello negativo fino all'alba successiva; affaticato in ogni caso | Scena 1 |
+| il pegno di carne, solo per Artemis | Tempra **CD 20**, tirata alla partenza: fallita, un livello negativo fino all'alba successiva all'arrivo; affaticato in ogni caso. Si segna sulla scheda di Artemis | `DEF-4` Scena 13-bis; pesa dalla Scena 1 |
 | l'aura, per ogni orco | Volontà **CD 25**: passa solo col 20, e resta scosso | Scena 2 |
 | salire sull'altare | Scalare **CD 15**, un round | Scena 2 |
 | scendere dall'altare | salto di 3 m: 1d6, o niente con Saltare o Acrobazia **CD 15** | Scena 2 |
@@ -249,14 +249,16 @@ drago sulle mura.
 
 > ⚠️ **Nessuno dei due rami probabili è una punizione.** La differenza è di
 > tono e di respiro, non di vittoria: chi ha dormito arriva riposato in un
-> assedio più avanti, chi non ha dormito arriva stanco in un assedio più
-> indietro. È lo scambio giusto, e vale la pena farglielo notare a cose fatte:
+> assedio più avanti, chi non ha dormito arriva in un assedio più indietro,
+> con gli incantesimi rinnovati dal salto ma con i pf di una notte sola
+> (`ARC08-11` §3.2-bis). È lo scambio giusto, e vale la pena farglielo notare a cose fatte:
 > dopo la battaglia, non prima.
 
 ### 🐾 Supporto Pathfinder 1e (dove il 3.5 è vago) — opzionale, dichiarato
 > - **Il ritorno nel tempo**: nessun costo meccanico a Thorik, Tordek e Hella
 >   (il Rubino paga, ed è speso). Artemis, l'unico che non è un nano, paga il
->   pegno di carne della Scena 1: Tempra CD 20 `[CANONE — DM 2026-11-25, card «pegno di Artemis»]`.
+>   pegno di carne: Tempra CD 20 alla partenza (`DEF-4` Scena 13-bis), e lo porta
+>   addosso dall'arrivo (Scena 1) `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM 2026-11-30]`.
 >   Torna tutto quello che portano addosso, comprato al banco della
 >   fucina compreso: pozioni, pergamene, bacchette, rune (Scena 1)
 >   `[CANONE — DM 2026-10-18, G2-14]`. Il Sigillo di Ossidiana, se l'hanno
@@ -328,7 +330,8 @@ riga e vai avanti.
   lo ha segnato o derubato, la **sincronizzazione** lo aspetta in ARC-09 (Sal).
 - L'Anello, all'arrivo, pulsa fra luce e ombra. Non è un dono divino: è la sua
   natura riforgiata che riconosce di essere **tornata a casa** nel tempo giusto.
-- All'arrivo paga il pegno di carne, lui solo: Tempra CD 20 (Scena 1).
+- Paga il pegno di carne, lui solo: la Tempra CD 20 si tira alla partenza
+  (`DEF-4` Scena 13-bis), e il pegno pesa dall'arrivo (Scena 1).
 
 ---
 
@@ -342,7 +345,7 @@ Il box è nella **Scena 1**.
 scuote la mente, e si resiste con la Volontà; frastornato e non stordito, così
 nessuno lascia cadere quello che ha in mano `[CANONE — DM 2026-10-15, D90]`.
 Il beat chiede ai PG Volontà (lo strappo) e Riflessi (le stalattiti), e la
-Tempra solo ad Artemis, per il pegno di carne (Scena 1): è voluto, perché è una transizione e non uno scontro pieno.
+Tempra solo ad Artemis, per il pegno di carne (tirata alla partenza, `DEF-4` Scena 13-bis): è voluto, perché è una transizione e non uno scontro pieno.
 
 ### ZONA 2 — Il Cuore della Montagna (la caverna sacra sotto Hammerfist, 1372)
 I box sono nella **Scena 2**.
@@ -385,9 +388,11 @@ della Forgia deserta** <!-- apparato -->(correzione D16 su P5-DEF §4.3)<!-- /ap
 
 **In scena** — Dove: lo strappo — Chi: nessuno
 
-Si legge subito dopo l'ultimo box di `DEF-4`, quello in cui la luce comincia a
-tirare: l'accensione del Rubino e la voce di Moradin stanno là, nelle tre
-battute della Scena 13. Qui c'è solo il filo, e nessuna azione.
+Si legge all'arrivo, in apertura della serata che segue le tre coi pregen
+(da `ARC08-DEF-1` in poi): i giocatori lasciano i sei eroi di
+Hammerfist e tornano nei loro personaggi. L'accensione del Rubino, la voce di
+Moradin, la caduta e le sei gemme stanno in `DEF-4`, Scene 13 e 13-bis. Qui
+c'è solo il filo, e nessuna azione `[CANONE — DM 2026-11-30]`.
 
 > **Read-aloud (Salvatore lead) — lo strappo, il filo.** *Il rosso vi stringe in
 > un filo tirato attraverso mille anni, e non fa male: è una vertigine calda, in
@@ -404,13 +409,15 @@ rende immune agli effetti mentali, e la pagina a tre gemme che il giocatore ha
 in mano lo dice. Il suo primo ordine da portatore della Corona arriva sempre
 col primo gesto della Scena 2, nel giro dei gesti `[CANONE — DM 2026-10-19, giro 4 DEF-5 n. 2]`.
 
-**Il pegno di carne** `[CANONE — DM 2026-11-25, card «pegno di Artemis»]`. All'arrivo
-Artemis, l'unico dei quattro che non è un nano, tira anche **Tempra CD 20**.
-Se la fallisce prende **un livello negativo** fino all'alba successiva, ed è
-**affaticato**; se la supera è solo affaticato. L'alba successiva è la prima
-dopo l'arrivo: i quattro arrivano il Giorno 3 dell'assedio (`ARC08-11`), ed è
-quella del giorno dopo. Tutto quello che si gioca il giorno dell'arrivo,
-Artemis lo gioca col pegno addosso.
+**Il pegno di carne** `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM
+2026-11-30]`. Artemis, l'unico dei quattro che non è un nano, ha tirato
+**Tempra CD 20** alla partenza, la sera del duello (`DEF-4` Scena 13-bis). Il
+pegno si è segnato sulla sua scheda, rimasta coperta per le tre serate coi
+pregen, e pesa da adesso: è **affaticato** in ogni caso, e se la Tempra è
+fallita ha anche **un livello negativo** fino all'alba successiva. L'alba
+successiva è la prima dopo l'arrivo: i quattro arrivano il Giorno 3
+dell'assedio (`ARC08-11`), ed è quella del giorno dopo. Tutto quello che si
+gioca il giorno dell'arrivo, Artemis lo gioca col pegno addosso.
 
 - *Il livello negativo* `[SRD: Energy Drained]`: −1 ai tiri per colpire, ai
   tiri salvezza, alle prove di abilità e alle prove di caratteristica; 5
@@ -875,12 +882,12 @@ e nella Guida DM.
 
 | Mossa | Risposta del modulo |
 |---|---|
-| **Vogliono riposare prima di combattere** | Impossibile: sono materializzati **in mezzo** all'ultima resistenza, le porte già cedute. Il riposo è dall'altra parte della battaglia (ARC-08) |
+| **Vogliono riposare prima di combattere** | Impossibile: sono materializzati **in mezzo** all'ultima resistenza, le porte già cedute. Il riposo è dall'altra parte della battaglia (ARC-08). Il salto ha già valso una notte (`ARC08-11` §3.2-bis); un'altra no |
 | **Vogliono curare o salvare Re Thorek subito** | Scena 3, «Se i PG…», la prima riga |
 | **Chiudono la porta, o inseguono gli orchi nel corridoio** | Scena 3, «Se i PG…». Sul lato ARC-07, dopo gli hobgoblin della Scena 3, la caverna resta sgombra: la prossima ondata, i bugbear, è dell'ARC-08 |
 | **Chiedono conto del viaggio a Dana o a Re Thorek** | Nessuno sa del viaggio temporale: è un segreto di Moradin. Dana lo legge come profezia compiuta. I PG possono rivelare o tacere: rivelare rafforza il mito (Custodi Eterni), tacere lo rende leggenda ancora più grande |
 | **Madre Dana cade, o non può aprire il portale** | La caverna ha un solo ingresso, e fuori c'è l'orda. Il portale lo apre allora una delle **Cantitrici della Pietra**, le chieriche-barde che Dana guida (chierica 8 / barda 4, GS 12; i loro incantesimi sono spesi sulle mura come quelli di Dana, Scena 3), in ginocchio fra i capi dello schieramento<!-- apparato --> (Guida DM dell'ARC-08, PNG Alleati; Appendice A.7)<!-- /apparato -->, più lente e con la voce che trema `[CANONE — DM 2026-10-15, D91]`. Dana a terra perde 1 pf a round finché un nano non la stabilizza con Guarire CD 15 (SRD), e il primo che ci prova è uno dei capi: Dana cade, non muore `[CANONE — DM 2026-10-18]`. L'ARC-08 comincia uguale, con un'ombra in più |
-| **Si fermano a curarsi dopo la pulizia** | Dana e le Cantitrici hanno speso tutto sulle mura (Scena 3): l'unica cura che resta è il *muro di pietra* di Dana convertito, se non l'ha già lanciato. Le cure sono quelle del gruppo, nel round che serve ad aprire il portale. Fermarsi di più costa: ogni 10 minuti Fauci abbatte una torre della Porta Ovest, e l'ARC-08 comincia con una torre in meno `[CANONE — DM 2026-10-12, D77]`. Dopo sei torri, cioè un'ora, la Porta Ovest cade: dormire nella caverna si può, ma l'ARC-08 si apre sulla riga «breccia aperta» del §0-bis, e quel sonno è il primo riposo, quindi il livello si prende lì (§8) `[CANONE — DM 2026-10-18]` |
+| **Si fermano a curarsi dopo la pulizia** | Dana e le Cantitrici hanno speso tutto sulle mura (Scena 3): l'unica cura che resta è il *muro di pietra* di Dana convertito, se non l'ha già lanciato. Le cure sono quelle del gruppo, nel round che serve ad aprire il portale. Fermarsi di più costa: ogni 10 minuti Fauci abbatte una torre della Porta Ovest, e l'ARC-08 comincia con una torre in meno `[CANONE — DM 2026-10-12, D77]`. Dopo sei torri, cioè un'ora, la Porta Ovest cade: dormire nella caverna si può, ma l'ARC-08 si apre sulla riga «breccia aperta» del §0-bis `[CANONE — DM 2026-10-18]`. Il livello non aspetta quel sonno: si è già preso nel salto (§8) `[CANONE — DM 2026-12-01]` |
 | **Vogliono inseguire subito Fauci, o saltare il passaggio di consegne** | Possono! Il portale di Dana è la via più rapida ai bastioni. Non c'è un cancello, c'è solo il ritmo: da qui in poi è ARC-08 |
 | **FALLIMENTO — e se arrivassero «troppo tardi»?** | Non possono: il Rubino li deposita **esattamente** all'istante giusto (il tempo è auto-consistente: è già accaduto così). Se il tavolo ha giocato malissimo il −1000, l'Apparizione è **meno luminosa**: il criterio e cosa cambia stanno nel §0-bis, «I due rami» `[CANONE — DM 2026-10-15, D90]`. Il resto della tabella degli effetti resta uguale, Re Thorek compreso. L'ARC-08 comincia con i nani più fragili. Mai un game-over: un ingresso più duro, non una sconfitta |
 
@@ -894,7 +901,7 @@ Ogni fallimento di questo master è un costo, non un blocco.
 | il duello di DEF-4 è finito male | il ramo «meno luminoso»: +4 invece di +6, sei orchi, hobgoblin un round prima | l'apparizione, il re salvo, il portale |
 | gli hobgoblin arrivano a tirare al re | Dana, che prende il colpo | il re non muore in DEF-5 |
 | Dana cade | il portale lo apre una Cantitrice; l'ARC-08 con un'ombra in più | il passaggio all'ARC-08 |
-| il gruppo si ferma nella caverna | una torre ogni 10 minuti; dopo un'ora la breccia | il livello, che si prende con quel sonno |
+| il gruppo si ferma nella caverna | una torre ogni 10 minuti; dopo un'ora la breccia | niente: il livello si è già preso nel salto (`ARC08-11` §3.2-bis) |
 
 ---
 
@@ -916,7 +923,7 @@ Ogni fallimento di questo master è un costo, non un blocco.
 | **La notte del barile** (`DEF-4` Scena 6, supplemento «Il barile sulla tenda» §10) | chi è morto nel fuoco; il corno suonato o no; Zog'tar vivo, umiliato o morto. Balvar morto: la lastra col nome di Hald resta fra le ceneri | ARC-08, se Zog'tar è vivo (`DEF-4` §7) · ARC-09 (la lastra) |
 | **Il segno della cera nera** (`DEF-4` Scena 5, la boccetta n. 4) | chi l'ha bevuta, PG o Re Thorek, porta il riflesso violaceo sotto il polso, finché non lo toglie *rimuovi maledizione*. Lo vedono gli agenti della gilda del Collezionista, e in ARC-09 Sal lo cerca su quel polso | ARC-08/09 |
 | **Seme-Mercato di Varis** (`DEF-1` §6-bis) | Marchio di Varis / rispetto | ARC-09 |
-| **Doni mancati alla resurrezione** (`DEF-3` §5) | Hella senza RD 3 / Timeless / Rinascita, se rifiutati | ARC-08/09 |
+| **Doni mancati alla resurrezione** (`DEF-3` §5) | per ogni dono rifiutato, il seme resta dormiente: senza Scudo del Custode (Thorik), senza Pelle di Adamantio e senza nessuna RD (Tordek), senza Rovo Eldritch (Artemis) | ARC-08/09 |
 | **Tono del Rubino** (`DEF-4`) | «nessuna pietà / dovere / vigile» | ARC-08 (colore Corona) |
 | **Cronache dei Quattro Eroi compiute** | fama presso i nani → **Custodi Eterni** | ARC-08 E5 / Cerimonia 100 Asce |
 | **La Cronaca Vivente** (`DEF-2`) | A8 verso il 100% (il finale che i PG dipingono) | ARC-08/09 |
@@ -939,8 +946,10 @@ Ogni fallimento di questo master è un costo, non un blocco.
 > **Per un gruppo che gioca** il conto vero è nel registro dei PX del suo ramo
 > di gruppo<!-- apparato --> (`campaign/REGISTRO-PX.md` sul ramo)<!-- /apparato -->. Vale la regola 3.5 di un livello
 > alla volta `[CANONE — DM 2026-11-27, serata-30-11 n. 14]`.<!-- storico --> Fino al 2026-11-27: «Per il gruppo di oggi il conto vero è nel registro dei PX `[CANONE — DM 2026-11-05, P16, PX]`: Thorik, Tordek e Artemis hanno i PX del 14° già all'arrivo e restano fermi a 104.999 (un livello alla volta). Hella li raggiunge durante la notte di DEF-4.»<!-- /storico -->
-> Il livello si prende al
-> primo riposo, cioè dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (§6) `[CANONE — DM 2026-10-18]`. Le parti giocate non si ritoccano.
+> Il salto del Rubino vale come una notte di sonno, e il livello si prende
+> lì, all'arrivo nel Cuore della Montagna: i pf però sono solo quelli di una
+> notte (`ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`. Le parti giocate non si ritoccano.
+> <!-- storico -->Fino al 2026-12-01: «Il livello si prende al primo riposo, cioè dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (§6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
 
 ### B. Tesoro pregenerato (in uscita — handoff agli audit a valle)
 > Questo beat **non genera loot ordinario nuovo** (è un arrivo in battaglia): il

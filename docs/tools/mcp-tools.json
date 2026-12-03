@@ -3016,6 +3016,17 @@
             "type": "string",
             "description": "Con esegui e registra: il modello usato."
           },
+          "effort": {
+            "type": "string",
+            "description": "Con esegui e registra: l'effort di claude -p; esegui lo scrive in effort.txt, registra nell'esito.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
           "cartella-lavoro": {
             "type": "string",
             "description": "Con esegui: il git worktree usa e getta dove l'agente lavora (obbligatorio)."
@@ -3684,6 +3695,91 @@
       "deterministic": true
     },
     {
+      "name": "contatore_token",
+      "description": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»\n\nTiene un registro delle istantanee di get_session e delle finestre d'uso misurate (rate_limit_event di claude -p), e dice al coordinatore quanti thread avviare (settimana < 0,70, cinque ore < 0,75) e a che gradino di pausa si è.",
+      "use_case": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»",
+      "invocation": "python3 scripts/contatore_token.py (registra FILE... | finestre FILE... | sonda [--comando CMD] | stato | verdetto N | gradino | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registra": {
+            "type": "string",
+            "description": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
+          },
+          "stato": {
+            "type": "string",
+            "description": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
+          },
+          "verdetto": {
+            "type": "string",
+            "description": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
+          },
+          "calibra": {
+            "type": "string",
+            "description": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
+          },
+          "finestre": {
+            "type": "string",
+            "description": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
+          },
+          "sonda": {
+            "type": "string",
+            "description": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
+          },
+          "gradino": {
+            "type": "string",
+            "description": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
+          },
+          "comando": {
+            "type": "string",
+            "description": "Con sonda, il comando al posto di quello in configurazione."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Registro JSONL."
+          },
+          "ora": {
+            "type": "string",
+            "description": "Istante ISO invece di adesso (test)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configurazione; default plans/contesto/consumi.json."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Con calibra, scrive il budget nella configurazione."
+          },
+          "installa": {
+            "type": "string",
+            "description": "Copia lo script in DIR con sha256 in testa (per il coordinatore, senza repo)."
+          },
+          "check-copia": {
+            "type": "string",
+            "description": "Esce 1 se la copia non corrisponde al sorgente."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "/mnt/project-files/consumi/registro.jsonl"
+      ],
+      "exit_codes": {
+        "0": "ok, verdetto AVVIA, gradino 0",
+        "1": "copia non corrispondente (--check-copia)",
+        "2": "input illeggibile, sonda fallita, gradino non valutabile",
+        "3": "verdetto ATTENDI, calibra senza segnali di limite, o gradino a",
+        "4": "gradino b",
+        "5": "gradino c"
+      },
+      "deterministic": true
+    },
+    {
       "name": "contenuti_nei_rami",
       "description": "«Si e' perso qualcosa nelle PR chiuse o nei commit spinti dopo un merge, che su main non e' mai arrivato?»\n\nI file che esistono in un ramo o in una PR, chiuse comprese, e mai su main ne' per nome ne' per contenuto. Ogni riga deve avere un posto nel registro plans/contenuti-nei-rami.json; quelle senza posto sono il lavoro perso che si cerca (lotto 4i-2). Con --righe confronta riga per riga i rami nominati: vede le correzioni a file che main ha gia', che il controllo sui file non vede (lotto 4j-5).",
       "use_case": "«Si e' perso qualcosa nelle PR chiuse o nei commit spinti dopo un merge, che su main non e' mai arrivato?»",
@@ -3840,6 +3936,34 @@
       "deterministic": true
     },
     {
+      "name": "distribuzione_dry_run",
+      "description": "«EarlRagnar78 è pronto a ricevere la PR di allineamento?»\n\nProva a secco della distribuzione su EarlRagnar78/Rumblingstone (R-138, ADR-0162): con il token della seconda App legge il repo, verifica auto-merge, squash e regole di main, misura commit e file che separano i due alberi. Non scrive niente; esce 1 se una condizione manca.",
+      "use_case": "«EarlRagnar78 è pronto a ricevere la PR di allineamento?»",
+      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_dry_run.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Token dell'App su EarlRagnar78; meglio la variabile DISTRIB_TOKEN (su argv si vede nei processi)."
+          },
+          "dest": {
+            "type": "string",
+            "description": "Repo di destinazione."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "condizioni di merge e regole di main a posto",
+        "1": "una condizione manca o la lettura è fallita",
+        "2": "token assente"
+      },
+      "deterministic": false
+    },
+    {
       "name": "dm",
       "description": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»\n\nEntrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
@@ -3987,6 +4111,48 @@
         "0": "ok",
         "1": "eco mancante o incompleta (con --check)",
         "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "eval_componenti",
+      "description": "«Le misure di tutti i componenti sono ancora al loro tetto, e nessuno l'ha abbassato a mano?»\n\nLotto E1 (scelta di Jfs del 2026-11-27): il runner unico delle misure dei componenti sul registro plans/eval/componenti.json, sul modello del registro dei task di lm-eval-harness e OpenAI evals. Ogni voce dichiara componente, set, comando (argv senza shell), metriche (percorso nel JSON d'uscita e verso), tetto e canale di ADR-0099; il tetto che il set scrive già si punta con dal_set e non si copia. Esegue ogni voce, confronta interi e frazioni «a/b» esatte con fractions.Fraction e stampa la tabella componente, metrica, valore, tetto, esito. Cricchetto: un tetto peggiorato rispetto a REF (default origin/main, se esiste) esce 1, salvo la riga di rimessa di raccogli_casi_agenti.py applica nella nota del tetto. Prime voci: instradamento_agenti (giusti, indulgenti, macro-F1 sul test) e instradamento_skill (omissioni, violazioni, conflitti L1). Solo stdlib: scikit-learn lo importa il componente, nel suo processo.",
+      "use_case": "«Le misure di tutti i componenti sono ancora al loro tetto, e nessuno l'ha abbassato a mano?»",
+      "invocation": "python3 scripts/eval_componenti.py [--json] [--solo ID] [--check-registro] [--rispetto-a REF]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Il rapporto macchina."
+          },
+          "solo": {
+            "type": "string",
+            "description": "Esegue una voce sola, per id."
+          },
+          "check-registro": {
+            "type": "boolean",
+            "description": "Valida la forma del registro (campi, canali, file, tetti) senza eseguire niente."
+          },
+          "rispetto-a": {
+            "type": "string",
+            "description": "Il ref git dei tetti di confronto per il cricchetto; se non esiste il controllo si salta."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Il registro delle voci."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "tutte le metriche al tetto o sopra, nessun tetto peggiorato",
+        "1": "una metrica sotto il tetto, o un tetto peggiorato rispetto a REF",
+        "2": "comando fallito, uscita non JSON o senza il percorso, voce o registro malformati"
       },
       "deterministic": true
     },
@@ -4977,6 +5143,70 @@
       "deterministic": true
     },
     {
+      "name": "piano_issue",
+      "description": "«Dove leggo le excuses della promozione e la riconciliazione del lunedì, senza aprire il riepilogo del job?»\n\nScrive un riepilogo del piano in un commento della issue fissa «Stato del piano» (R-143), con il GITHUB_TOKEN del workflow.",
+      "use_case": "«Dove leggo le excuses della promozione e la riconciliazione del lunedì, senza aprire il riepilogo del job?»",
+      "invocation": "MARCA=piano:lunedi bash scripts/piano_issue.sh FILE.md",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        ".git/hooks/*"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "errore"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "piano_ripresa",
+      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
+      "invocation": "python3 scripts/piano_ripresa.py --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Metriche, deriva, errori e punti in JSON."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se il registro è rotto, 0 altrimenti."
+          },
+          "github": {
+            "type": "boolean",
+            "description": "Deriva dalle PR aperte via gh; senza gh, non misurata."
+          },
+          "oggi": {
+            "type": "string",
+            "description": "Data AAAA-MM-GG per misure ripetibili."
+          },
+          "piano": {
+            "type": "string",
+            "description": "Il registro dei punti."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Radice del repo (per i test)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro, o misura senza --check",
+        "1": "registro rotto sotto --check",
+        "2": "errore d'uso o file mancante"
+      },
+      "deterministic": true
+    },
+    {
       "name": "punteggio_mqm",
       "description": "«Questo documento e' sopra o sotto la soglia di qualita' dichiarata per la sua classe, e per quali errori pesati?»\n\nIl punteggio di qualita' editoriale, MQM adattato (ISO 5060): severita' pesate minore 1 / maggiore 5 / critico 25 col critico pass-fail assoluto, soglia per classe di documento, e specifiche in un YAML fuori dal codice. Non scrive rilevatori: riusa misura_craft e validate_prosa, e dichiara quante norme del registro restano fuori. --distribuzione stampa P10/P25/P50/P75 per classe, che e' da dove nascono le soglie.",
       "use_case": "«Questo documento e' sopra o sotto la soglia di qualita' dichiarata per la sua classe, e per quali errori pesati?»",
@@ -5167,7 +5397,7 @@
       "name": "regole_claude",
       "description": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»\n\nRicava da AGENTS.md le regole .claude/rules/rs-*.md di Claude Code, ognuna caricata solo con i file a cui serve (ADR-0141).",
       "use_case": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»",
-      "invocation": "python3 scripts/regole_claude.py [--check | --misura]",
+      "invocation": "python3 scripts/regole_claude.py [--check | --misura | --check-tetto | --aggiorna-tetto [--forza]]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5178,6 +5408,18 @@
           "misura": {
             "type": "boolean",
             "description": "Caratteri caricati per compito tipo, contro AGENTS.md intero."
+          },
+          "check-tetto": {
+            "type": "boolean",
+            "description": "Esce 1 se i caratteri delle regole senza paths: superano il tetto in plans/contesto/tetto.json."
+          },
+          "aggiorna-tetto": {
+            "type": "boolean",
+            "description": "Abbassa il tetto delle regole sempre caricate alla misura di oggi."
+          },
+          "forza": {
+            "type": "boolean",
+            "description": "Con --aggiorna-tetto permette di alzare il tetto."
           }
         },
         "required": [],
@@ -5188,7 +5430,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "regole non allineate (--check)"
+        "1": "regole non allineate (--check) o oltre il tetto (--check-tetto)"
       },
       "deterministic": true
     },
@@ -5476,6 +5718,80 @@
         "0": "ok",
         "1": "--check: problemi nella configurazione, nei plugin o nel manifest",
         "2": "configurazione illeggibile"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "sveglia_coordinatore",
+      "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti) e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "threads": {
+            "type": "string",
+            "description": "Elenco dei thread (JSON: id, title, state, ultima attività)."
+          },
+          "sessioni": {
+            "type": "string",
+            "description": "Istantanee get_session per il limite d'uso."
+          },
+          "piano": {
+            "type": "string",
+            "description": "Registro a caselle con Thread e Visto per nodo."
+          },
+          "memoria-storica": {
+            "type": "string",
+            "description": "File con le voci MS (PR e Nodo)."
+          },
+          "coda": {
+            "type": "string",
+            "description": "Cartella dei file di coda, uno per thread."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Registro delle finestre di contatore_token.py, per il gradino."
+          },
+          "urgenti": {
+            "type": "string",
+            "description": "Id o titoli (o R-nnn) che non si fermano mai."
+          },
+          "non-urgenti": {
+            "type": "string",
+            "description": "Id o titoli (o R-nnn) che si possono fermare, anche senza nodo nel piano; --urgenti vince."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configurazione JSON (anche quella di contatore_token): soglie, nomi dei campi del piano, registro."
+          },
+          "ora": {
+            "type": "string",
+            "description": "Istante ISO invece di adesso (test)."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "installa": {
+            "type": "string",
+            "description": "Copia lo script in DIR con sha256 in testa."
+          },
+          "check-copia": {
+            "type": "string",
+            "description": "Esce 1 se la copia non corrisponde al sorgente."
+          }
+        },
+        "required": [
+          "threads"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "nessuna azione",
+        "1": "almeno un'azione (attendi e manca comprese), o copia vecchia o modificata",
+        "2": "input illeggibile, o copia non verificabile contro il sorgente"
       },
       "deterministic": true
     },

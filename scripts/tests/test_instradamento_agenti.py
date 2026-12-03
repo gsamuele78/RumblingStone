@@ -326,7 +326,9 @@ class _BaseCancello(unittest.TestCase):
         return out.getvalue()
 
     def _push(self, righe: "list[dict]", comando: str = "git push -u origin ramo",
-              strumento: str = "Bash") -> "tuple[int, str]":
+              strumento: str = "Bash", nodo: bool = True) -> "tuple[int, str]":
+        if nodo:  # il thread di questi test ha la riga «Nodo:», salvo che il test la tolga (R-100)
+            righe = [{"type": "user", "message": {"role": "user", "content": "Nodo: nuovo\n"}}] + righe
         t = self.tmp / "t.jsonl"
         t.write_text("".join(json.dumps(r) + "\n" for r in righe), encoding="utf-8")
         ev = {"tool_name": strumento, "tool_input": {"command": comando},
@@ -393,6 +395,58 @@ class TestCancello(_BaseCancello):
         self.assertEqual(self._push([deroga])[0], 0)
         self.assertEqual(ia.riepilogo(ia.REGISTRO)["push in deroga"], 1)
 
+    def test_senza_la_riga_nodo_il_push_si_blocca_col_rientro(self) -> None:
+        # R-100: il thread ha la catena ma nessuno ha scritto «Nodo:».
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        codice, err = self._push(righe, nodo=False)
+        self.assertEqual(codice, 2)
+        self.assertIn("Nodo: R-nnn", err)
+        self.assertIn("piano_ripresa.py --rientro", err)
+        self.assertIn("--deroga", err)
+
+    def test_con_la_riga_nodo_il_push_passa(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        for riga in ("Nodo: R-100", "Nodo: nuovo", "Nodo: nessuno, solo una risposta"):
+            with self.subTest(riga=riga):
+                self.assertEqual(self._push([_avvio(riga + "\n")] + righe, nodo=False)[0], 0)
+
+    def test_la_riga_nodo_dentro_un_tool_result_non_conta(self) -> None:
+        self._istruzioni()
+        righe = [_risultato("Esempio:\nNodo: R-100\n")] + [
+            _uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        self.assertEqual(self._push(righe, nodo=False)[0], 2)
+
+    def test_un_nodo_scritto_male_non_conta(self) -> None:
+        self._istruzioni()
+        for riga in ("Nodo: R-100, R-101", "Nodo: boh", "il Nodo: R-100 è il mio"):
+            with self.subTest(riga=riga):
+                self.assertEqual(self._push([_avvio(riga + "\n")], nodo=False)[0], 2)
+
+    def test_la_deroga_vale_anche_senza_nodo(self) -> None:
+        self._istruzioni()
+        deroga = _bash('python3 scripts/instradamento_agenti.py --deroga '
+                       '"solo una risposta, nessun file cambiato"')
+        self.assertEqual(self._push([deroga], nodo=False)[0], 0)
+
+    def test_senza_catena_scritta_anche_il_nodo_non_blocca(self) -> None:
+        self._istruzioni("aggiungi un sottocomando a dm.py")
+        self.assertEqual(self._push([], nodo=False)[0], 0)
+
+    def test_il_cancello_da_riga_di_comando_esce_2_senza_nodo(self) -> None:
+        # La misura di R-100, provata sul comando vero: il protocollo degli hook di
+        # Claude Code blocca con l'uscita 2 (l'uscita 1 non ferma nulla).
+        t = self.tmp / "t.jsonl"
+        t.write_text(json.dumps(_avvio()) + "\n", encoding="utf-8")
+        ev = json.dumps({"tool_name": "Bash", "tool_input": {"command": "git push"},
+                         "session_id": "prova", "transcript_path": str(t)})
+        err = io.StringIO()
+        with mock.patch.object(sys, "stdin", io.StringIO(ev)), contextlib.redirect_stderr(err):
+            codice = ia.main(["--cancello"])
+        self.assertEqual(codice, 2, err.getvalue())
+        self.assertIn("Nodo: R-nnn", err.getvalue())
+
     def test_una_deroga_senza_motivo_non_vale(self) -> None:
         self._istruzioni()
         self.assertEqual(self._push([_bash('python3 scripts/instradamento_agenti.py --deroga "no"')])[0], 2)
@@ -417,6 +471,40 @@ def _avvio(testo: str = ISTRUZIONI) -> dict:
 def _risultato(testo: str) -> dict:
     return {"type": "user", "message": {"role": "user", "content": [
         {"type": "tool_result", "tool_use_id": "t1", "content": testo}]}}
+
+
+class TestNodoDallaTrascrizione(unittest.TestCase):
+    """«Nodo: R-nnn» indentato dentro la nota di un relay (thread del coordinatore)."""
+
+    def _trascr(self, *righe: dict) -> str:
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        f = Path(d) / "t.jsonl"
+        f.write_text("\n".join(json.dumps(r) for r in righe), encoding="utf-8")
+        return str(f)
+
+    @staticmethod
+    def _user(contenuto, **extra) -> dict:
+        return dict({"type": "user", "message": {"role": "user", "content": contenuto}}, **extra)
+
+    NOTA = ('<relay from="coordinator">\n  <note>\n      Tipo di lavoro: hook.\n'
+            "      Nodo: R-059\n  </note>\n</relay>")
+
+    def test_nodo_indentato_nella_nota_isMeta_stringa(self) -> None:
+        self.assertTrue(ia.nodo_dalla_trascrizione(self._trascr(self._user(self.NOTA, isMeta=True))))
+
+    def test_nodo_indentato_in_blocchi_text(self) -> None:
+        riga = self._user([{"type": "text", "text": self.NOTA}])
+        self.assertTrue(ia.nodo_dalla_trascrizione(self._trascr(riga)))
+
+    def test_senza_nodo_o_con_nodo_citato_nel_testo_no(self) -> None:
+        for testo in ("niente", "il Nodo: R-100 è il mio", "  Nodo: R-100, R-101", "  Nodo: boh"):
+            self.assertFalse(ia.nodo_dalla_trascrizione(self._trascr(self._user(testo))), testo)
+
+    def test_tool_result_e_sottoagente_non_contano(self) -> None:
+        tr = self._user([{"type": "tool_result", "content": "  Nodo: R-059"}])
+        self.assertFalse(ia.nodo_dalla_trascrizione(self._trascr(tr)))
+        self.assertFalse(ia.nodo_dalla_trascrizione(self._trascr(self._user(self.NOTA, isSidechain=True))))
 
 
 class TestCatenaDallaTrascrizione(_BaseCancello):

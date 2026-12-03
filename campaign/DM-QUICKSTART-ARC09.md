@@ -1,7 +1,7 @@
 # DM Quickstart — Arco-09 Post-Hammerfist → Finale Rethmar
 
 > **🎯 Scopo**: punto di ingresso unico per il DM che continua la
-> campagna da Day 19 (fine Hammerfist) fino al climax Rethmar (Day 40+).
+> campagna da Day 19 (fine Hammerfist) fino al climax Rethmar (arrivo Day 42, Fase 1 al Day 43, assedio in tre giorni locali).
 > Questo file **indicizza** tutti gli strumenti già pronti: workflow,
 > script, atlas unità, scheduling, scenari, checklist.
 
@@ -12,18 +12,22 @@ APL = 13.
 > **↩ Carry-over dall'ARC-07 — echi del rituale P3B di Hella (T9)**: prima di
 > giocare ARC-09 verifica in `campaign/state.md` **come è stato risolto il
 > rituale di resurrezione di Hella** (ARC-07 P3B). Se un dono è stato
-> **rifiutato**, tre echi si propagano in questo arco e sono già agganciati
-> ai file bersaglio:
-> - **Tordek rifiuta il respiro** → veleni drow, **Fase 0 Notte dei Drow**
->   (`...FASE0-NOTTE-DEI-DROW-TESTO.md`).
-> - **Thorik / Artemis rifiutano** → prima ferita critica / primo 0 pf di
->   Hella (`08_.../ARC08-03-REGISTRO-PERDITE.md`).
-> - **Rifiuto totale** → 3 slot-dono vuoti della Collana = 3 quest opzionali
+> **rifiutato**, il suo seme resta dormiente e gli echi si propagano in questo
+> arco, già agganciati ai file bersaglio *(Doni v4-bis, DM 2026-09-12)*:
+> - **Tordek rifiuta l'Ancoraggio** → Hella senza Pelle di Adamantio, quindi
+>   **senza nessuna RD**: i drow di lama della **Fase 0 Notte dei Drow**
+>   (`...FASE0-NOTTE-DEI-DROW-TESTO.md` §1).
+> - **Thorik rifiuta il +2 di deflessione** (donato, la Corona scende a +1) →
+>   niente **Scudo del Custode**, niente Eco, e Aegis Fang lo giudica finché non rischia qualcosa di suo per
+>   lei; **Artemis rifiuta 1d6 di Eldritch Blast** → niente **Rovo Eldritch**
+>   (`08_.../ARC08-03-REGISTRO-PERDITE.md`, già dalla battaglia di Hammerfist).
+> - **Ogni seme dormiente** → una quest personale opzionale per colmarlo, e
+>   il dono si attiva all'indietro; con il **rifiuto totale** sono tre
 >   (`Arco-Post-Hammerfist-HOOKS-INTEGRATION-MASTER.md` §2).
 >
 > Tabella completa e default: `07_il Portale Della Forgia
-> Eterna/PortaleForgia-P3B-ResurrezioneHella-COMPLETO.md` §2-BIS «Il ramo del
-> rifiuto». Se il rituale non è ancora stato giocato, gioca i doni pieni
+> Eterna/ARC07-DEF-3-RESURREZIONE-HELLA.md` §5, «Il rifiuto — e cosa succede
+> alla Collana». Se il rituale non è ancora stato giocato, gioca i doni pieni
 > (nessun eco attivo).
 
 ---
@@ -128,11 +132,11 @@ di tutte le fasi).
 | P2A Torre | `P2A-Torre-PARTE1-4` + `STATBLOCCHI` per livello | Day 28-35 |
 | P2B Torneo Dauth | `P2B-Torneo-PARTE1-3` + `OTTO-PORTE` + `BATTLE-STATS` | Day 25-34 (finestra); Torneo Day 30-32 (fixed) |
 | P2C Mercante | `P2C-Salvatore-Mercante-TESTO.md` | Day 28-36 (subplot) |
-| P2D Palio di Channathgate | `P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md` (HUB) + `P2D-PALIO-DM-MASTER-REFERENCE.md` + `P2D-PALIO-GIORNO1..3-4` | Day 27-36 (**parallela**, opzionale; deadline rinforzi Day 37-38 → Rethmar Day 42). Vince il **Drappellone = Matrice del Mythal** (Fase 4) e muove il voto del Consiglio |
+| P2D Palio di Channathgate | `P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md` (HUB) + `P2D-PALIO-DM-MASTER-REFERENCE.md` + `P2D-PALIO-GIORNO1..3-4` | Day 34-38 dopo il Torneo, gruppo unito (**parallela**, opzionale; deadline rinforzi Day 38 → Rethmar Day 43; distanza Dauth–Channathgate 2-3 giorni, INFERRED; i PG saltano la Seduta 2 del Consiglio, Day 33). Vince il **Drappellone = Matrice del Mythal** (Fase 4) e muove il voto del Consiglio |
 | P3 Ghostlord | `P3-Ghostlord-LICH-ALLEANZA-TESTO.md` + `STATBLOCCHI` + `MAPPE` | Day 28-35 |
 | P3 Starsong | `P3-Starsong-Hill-ALLEANZA-ELFI-*` | Day 30-38 |
 | P3 Sabotaggi | `P3-Sabotaggio-Campi-Drow-*` + `P3-MISSIONI-BREVI-CR12-*` | Day 30-38 |
-| **P3 Finale Rethmar** | `P3-BATTAGLIA-FINALE-FASE0..4-*` + `STATBLOCCHI-EPICI.md` + `ARMATE-SYNC.md` | Day 40 (Fase 0) → Day 42 (Fasi 1-4, climax) |
+| **P3 Finale Rethmar** | `P3-BATTAGLIA-FINALE-FASE0..4-*` + `STATBLOCCHI-EPICI.md` + `ARMATE-SYNC.md` | Day 40 (Fase 0) → arrivo Day 42 → Giorno d'assedio 1 = Day 43 (Fase 1), Giorno 2 (Fase 2), Giorno 3 (Fasi 3-4, climax) |
 
 **Hooks integration master**: `Arco-Post-Hammerfist-HOOKS-INTEGRATION-MASTER.md`.
 
@@ -146,7 +150,7 @@ di tutte le fasi).
 
 | Day | Epic Event |
 |---|---|
-| 19 | Hammerfist end — Fauci di Palude: ramo condizionale (D10), non ancora deciso — default fugge ferito, alternativa ucciso |
+| 19 | Hammerfist end. Fauci di Palude: ramo condizionale (D10), non ancora deciso — default fugge ferito, alternativa ucciso |
 | 20-22 | Karruk CR 10 pubblico |
 | 25-32 | Saarvith finestra PG (Lhesper) |
 | 28-32 | Emissario Red Hand → Ghostlord parley |
@@ -155,9 +159,9 @@ di tutte le fasi).
 | 30-35 | Il Collezionista CR 18 muove shadow |
 | 35-38 | Warpriest élite CR 11 sacrificio → Ritual +1 |
 | 38-39 | Hobgoblin Captains CR 8 visibili |
-| **40** | **Rethmar Fase 1**: Abithriax CR 15 + Karruk + Ondata Giganti EL 15 |
-| 40+1 | Fase 2 — Warpriest ritualisti + Ghostlord non-morti |
-| 40+2 | **Fase 3** — Azarr Kul CR 15 + Tyrgarun + Ondata ×2 |
+| **43** (Giorno d'assedio 1) | **Rethmar Fase 1**: Abithriax CR 15 + Karruk + Ondata Giganti EL 15 |
+| Giorno d'assedio 2 | Fase 2: Warpriest ritualisti + Ghostlord non-morti |
+| Giorno d'assedio 3 | **Fase 3**: Azarr Kul CR 15 + Tyrgarun + Ondata ×2 |
 | Ritual 18/18 | **Avatar Tiamat CR 17** evocato (Fase 4 climax) |
 
 ---
