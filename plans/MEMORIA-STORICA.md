@@ -3352,3 +3352,16 @@ repo scritto con altre parole.
 - **Verifica:** 149 test passati fra sveglia e contatore, erano 118. `tools_manifest.py --check` verde.
 - **Decisioni:** la sveglia legge anche le PR; il controllo programmato del coordinatore lancia la sveglia al posto di un elenco fisso; al cambio di coordinatore la coda si ricostruisce dalla sveglia; la sveglia continua a proporre senza eseguire, e il merge resta del coordinatore, uno alla volta nell'ordine di `posizione`.
 - **Questioni aperte:** `list_prs` troncato lascia PR fuori vista (la sveglia lo avvisa, non lo risolve); una PR senza `session_id` non si abbina a nessun thread; la sveglia propone e non esegue; la copia in `/mnt/project-files/consumi/` non conosce `--prs` finché non è reinstallata col merge (`--installa`); MS-0293 è prenotato da un'altra PR in coda, chi unisce per secondo rinumera.
+
+### MS-0294 · 2026-12-03 · R-117, primo lotto: `memoria_storica.py` ha un tetto di default sull'uscita
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** memoria storica uscita tetto limite pagina token contesto thread mcp json
+- **Origine:** richiesta del coordinatore del 3/12, dopo la misura del thread Serena: lanciare `memoria_storica.py` senza argomenti costava circa 135.000 token di contesto.
+- **Testo:** `--limite N` mostra le N voci più recenti (10 per il testo e per `--json`, 50 per `--elenco`, 0 = tutte); `--pagina P` va alle voci prima (1 = le più recenti). Quando taglia, una riga in testa e una in coda dicono quante voci ci sono; in `--json` lo stdout resta un array valido e l'avviso va su stderr. `--limite 0 --pagina 2` esce 2. `--check`, `--confronta-memoria`, `--tetto-memoria` e le funzioni importate da altri moduli non cambiano. Lo standard seguito è quello di `gh ... list --limit`, `journalctl -n`, `git log -n`. L'aggiornamento è nell'ADR-0127, senza ADR nuovo perché i numeri da 0167 sono presi da PR aperte.
+- **Verifica:** caratteri d'uscita prima e dopo: nessun argomento 548.662 → 16.341, `--json` 1.131.465 → 33.477, parola `memoria` 154.407 → 23.888, `--elenco` 23.481 → 4.495, `--tema memoria` 25.570 invariato (non taglia). 40 test in `test_memoria_storica.py` (erano 18), 110 con custode e coda, 42 su manifest e MCP.
+- **Decisioni:** il tetto è di default e si alza con `--limite 0`; il tetto del server MCP (`TETTO_OUTPUT`, 256 KiB) non si tocca in questo lotto.
+- **Questioni aperte:** il tetto MCP: un `--limite 0 --json` oltre 256 KiB arriva ancora troncato e non valido. Il nodo R-117 resta `[ ]`: gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti. MS-0294 può essere prenotato da un'altra PR in coda: chi unisce per secondo rinumera.
