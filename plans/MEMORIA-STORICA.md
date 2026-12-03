@@ -3268,7 +3268,68 @@ repo scritto con altre parole.
 - **Verifica:** un test legge `piano.yml` e boccia due job che chiamano `piano_issue.sh` con gruppi diversi o senza gruppo (fallisce sul workflow di prima, passa sul nuovo); 90 test di `test_piano_ripresa.py` verdi.
 - **Questioni aperte:** le due issue già nate erano la #584 e la #585: Jfs ha dato il sì scritto il 3/12 e la #585 è stata chiusa come doppione, col commento del lunedì copiato nella #584. Con tre corse in coda per lo stesso gruppo GitHub ne annulla una; qui i job sono due. La verifica vera è la prossima corsa a mano di Piano.
 
-### MS-0287 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
+### MS-0287 · 2026-12-03 · R-144: la soglia del contatore dei token è quella di Jfs, 70% della settimana
+
+- **Data:** 2026-12-03
+- **PR:** #594
+- **ADR:** ADR-0163
+- **Nodo:** R-144
+- **Temi:** contatore token soglia budget quota abbonamento finestra
+- **Origine:** Jfs, 3/12: l'abbonamento costa 100 € al mese e una parte va lasciata ad altri progetti. Prima ha indicato l'80%, poi alle 10:58 ha fissato le soglie: la settimana sotto il 70%, la finestra di 5 ore sotto il 75%.
+- **Testo:** la soglia del verdetto di `contatore_token.py` resta 0,70 e prende il campo `soglia_fonte`, in `DEFAULT` e in `plans/contesto/consumi.json`, che il verdetto stampa. Un passaggio intermedio della PR l'aveva portata a 0,80, con le spese di quattro test riallineate; con le soglie nuove di Jfs i test sono tornati alle spese di main e il test nuovo controlla il passaggio da 4 a 3 thread al 70% di 300 $. La finestra di 5 ore al 75% non entra qui: `get_session` dà solo lo stato della finestra, non l'utilizzo, che si legge nel `rate_limit_event` delle tracce di `claude -p` (R-152).
+- **Verifica:** `python3 -m pytest scripts/tests/test_contatore_token.py -q`: 32 passati.
+- **Questioni aperte:** il budget da 300 $ resta INFERRED finché `calibra` non vede un limite o R-152 non porta l'utilizzo misurato. La soglia limita gli avvii, non i thread già partiti: un thread avviato sotto soglia può sforare, e R-152 valuta la pausa del lavoro non urgente. ADR-0163 resta proposta.
+
+### MS-0288 · 2026-12-03 · shapely sale a stable dopo 263 run su main senza un rosso del passo
+
+- **Data:** 2026-12-03
+- **PR:** #550
+- **ADR:** ADR-0099 ADR-0102
+- **Temi:** piattaforma canali testing stable promozione shapely piante citta ci geos decisione-dm misura converters
+- **Origine:** riga del 2026-12-03 «shapely sale da testing a stable» in `plans/CHANGELOG.md`
+- **Testo:** Jfs ha scelto il 27/11, su card, di promuovere shapely e correggere la riga di `converters/`. La misura è del 29/11 (`main` a 0ea6f358, run fino a bd353021 delle 08:26); la prova in locale è del 3/12. Letti i log del passo «Piante delle città allineate ai programmi» in 263 run di CI su `main` dal 23/10 al 29/11 (il passo non è mai stato rosso: il `continue-on-error` fa risultare `success` anche un passo fallito nell'API, quindi la misura è sulle righe `##[error]` e sulla riga «3 piante allineate»). Tre run di `main` rossi, tutti l'8/11 mattina, per l'installazione di typst e di mise, non per le piante. Togliere `continue-on-error` non cambia i tempi: mediana 11 s del passo, 751 s del job. Dal 29/11 al 3/12 i run non sono stati riletti. `converters/` nel §2 diceva ancora testing dal 23/10 mentre ADR-0099 e P9 dicono stable dall'8/11: corretto.
+- **Trovato nel repo:** `plans/esperimenti/promozioni-2026-11-27/MISURE.md` · `plans/esperimenti/promozioni-2026-11-27/passi-main.tsv` · `.github/workflows/ci.yml` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
+- **Solo qui:** i log di CI scaricati con `gh api` non stampano la versione di GEOS (il wheel 2.2.0 ne porta una sua; in locale 3.14.1), quindi «versioni di GEOS viste» non ha un numero di CI. Il merge e l'ok del DM sulla PR sono del coordinatore. Si torna indietro con un revert (ADR-0099 punto 4).
+
+### MS-0289 · 2026-12-03 · R-020: l'effort si fissa nel frontmatter solo dove il banco lo ha misurato
+
+- **Data:** 2026-12-03
+- **PR:** #604
+- **ADR:** ADR-0165, ADR-0158
+- **Nodo:** R-020
+- **Temi:** effort agenti banco haiku costo scala-modelli
+- **Origine:** lotto 3 del thread «Ridurre il consumo di contesto nei thread».
+- **Testo:** `effort: low` su `art-director`, `cartografo`, `impaginatore`, `piattaforma` e `regolista`. `max` è vietato dal test (valori ammessi: low, medium, high, xhigh), e frontmatter e `plans/contesto/effort.json` devono coincidere. Gli agenti sonnet e opus non cambiano: non sono stati misurati sul proprio modello a effort diversi. `lettore-a-freddo` resta senza effort.
+- **Verifica:** banco 2026-11-29 con `prove_skill.py esegui --effort`, 3 casi per cella (5 per `sincronizzatore-giocato`). I cinque agenti a low: 1,00 come la baseline, 0,021-0,029 $ per 3 casi contro 0,031-0,112 $. `lettore-a-freddo` a low da 1,00 a 0,83. `max` su haiku: `autore-documenti` 0,63 per 0,76 $, `custode-canone` 0,00, `sviluppatore` 0,50, `autore-master` 0,67, da 10 a 20 volte il costo di medium. Pytest `test_agenti`, `test_agents_conf`, `test_scala_modelli` 23 passati; `gate_locale --pre-push` 57 passi, 0 rossi. Limite: n=3, rumore alto.
+- **Questioni aperte:** haiku a medium ha dato 1,00 su `autore-prosa-gioco` e 0,92 su `autore-master`, sotto il loro modello attuale. Serve un banco più grande prima di toccare i modelli (R-021 o un nodo successivo). Il nodo non è [x] finché manca il Visto della PR.
+
+### MS-0290 · 2026-12-03 · L'assedio di Rethmar comincia al Day 43 e dura tre giorni
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **Nodo:** R-151
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar cronologia march clock palio torneo cisterna orda loxo centauri
+- **Origine:** domande di Jfs del 3/12 e quattro card; thread R-151.
+- **Testo:** il 40 della Fase 1 veniva solo da DM-QUICKSTART-ARC09 e P3-ARMATE-SYNC §5; `state.yaml` dice 42. Jfs ha scelto arrivo al Day 42 e Fase 1 al Day 43, assedio in tre giorni locali, orda +190, cinque filoni più una missione breve, Palio Day 34-38 dopo il Torneo col gruppo unito, Cisterna nel Giorno d'assedio 2. Hella è viva sul ramo di gruppo: `state.yaml` di main (riga 188) è indietro rispetto a quel ramo.
+- **Verifica:** `python3 scripts/validate_docs.py`; dati con file e riga nella coda `/mnt/project-files/memoria-storica-coda/Ricalcolare la cronologia fino all'assedio di Rethmar.md`.
+- **Questioni aperte:** `state.yaml`, state.md, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC aspettano il merge della #591; le incoerenze elencate in ADR-0164 restano. Il numero MS-0290 è provvisorio fino al merge.
+
+### MS-0291 · 2026-12-03 · R-152: le finestre dell'abbonamento si leggono misurate e la sveglia propone senza eseguire
+
+- **Data:** 2026-12-03
+- **PR:** #606
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** contatore token finestre rate-limit gradino pausa sveglia coordinatore sonda
+- **Origine:** Jfs, 3/12: soglie alle 10:58 (Roma), richiesta della sveglia riusabile alle 10:22Z, passata dal coordinatore; i tre gradini di pausa sono stati stabiliti col coordinatore.
+- **Testo:** `contatore_token.py` ha `finestre` e `sonda`: leggono l'utilizzo della settimana (`seven_day`) e delle 5 ore (`five_hour`) dal `rate_limit_event` di `claude -p` in stream-json. `verdetto` non avvia se la settimana è a 0,70 o più o le 5 ore a 0,75 o più; senza una lettura di meno di 30 minuti ricade sull'euristica di ADR-0163 e lo dice. `gradino` dà a (sopra soglia, niente avvii), b (soglia più 0,05: pausa ai non urgenti fino al reset), c (5 ore a 0,90: `interrupt_session`, solo freno d'emergenza). `scripts/sveglia_coordinatore.py` è nuovo, un file solo e senza dipendenze dal repo: dai JSON di `list_threads` e `get_session`, dal piano, dalla memoria storica, dalla coda e dal registro stampa `risolvi` (solo con le prove), `manca`, `riprendi` o `programma` dopo `resetsAt`, `attendi`, `pausa`, `emergenza` e il campo `avvio`. Non esegue nulla.
+- **Verifica:** 118 test passati (contatore e sveglia), gate pre-push verde. `verdetto 4` sul registro reale: ATTENDI prima e dopo, perché l'istantanea è di 502 minuti; il dopo dichiara il ramo euristica. Sulla fixture il ramo finestre (settimana 0,11, 5 ore 0,31) dà AVVIA. Una lettura a freddo ha trovato 6 bloccanti e 13 problemi maggiori, corretti con un test ciascuno.
+- **Valori INFERRED:** costo per thread 0,03 della settimana e 0,20 delle 5 ore, da un banco a 4 corsie che ha preso 0,09 e 0,81 (il brief diceva 0,15 per le 5 ore, sotto la misura); margine del gradino b (0,05) e soglia del gradino c (0,90) da confermare con Jfs; comando e timeout della sonda.
+- **Decisioni:** la soglia si legge dalla finestra misurata e non dal budget stimato; la pausa è a gradini e solo il gradino c interrompe; la sveglia propone, il coordinatore esegue; il campo `avvio` fallisce chiuso. Il nodo resta `[ ]` e non `[~]` nel piano: R-144 è l'unico `[~]` ammesso (WIP 1) e R-152 ne dipende.
+- **Questioni aperte:** ricalibrare i costi per thread con letture vere (oggi un solo banco); verificare se lo stato `allowed_warning` esiste (il codice tratta come non permesso ogni stato diverso da `allowed`); decidere se la sveglia va lanciata a ogni sveglia oraria del coordinatore; la sonda non è stata provata con un vero `claude -p` e il registro reale non ha ancora righe `finestre`; le copie di `contatore_token.py` e `sveglia_coordinatore.py` in `/mnt/project-files/consumi/` si installano dopo il merge (oggi la copia del contatore è vecchia). I numeri ADR-0166 e MS-0291 possono collidere con altri rami (ADR-0165 e MS-0291 sono usati su `r020-effort`): chi unisce per secondo rinumera.
+
+### MS-0292 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
 
 - **Data:** 2026-12-03
 - **PR:** —
