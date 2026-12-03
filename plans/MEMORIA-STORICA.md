@@ -3473,3 +3473,15 @@ repo scritto con altre parole.
 - **Testo:** i «Prossimi pronti» di `--stato` erano la lista di `metriche()` in ordine di id e troncata a 6, con R-144 già `[~]`. Ora sono ordinati con `chiave_ordine` (il campo `Ordine`), senza i `[~]`, e i nodi con una PR entrata senza «Chiude: sì» stanno in una riga a parte. `--ordine` li marca nella sequenza concordata. `stato()` e `ordine()` prendono `lavoro` da `lavoro_in_git`; senza git (clone non leggibile) si comportano come prima.
 - **Verifica:** due test nuovi (classe `StatoEOrdine`); sul registro vero `--stato` dà R-125, R-126, R-127, R-081, R-005, R-006 e `--ordine` ha lo stesso inizio, con R-142 marcato «serve il Visto».
 - **Questioni aperte:** il numero MS-0303 è provvisorio (MS-0296 è di R-153, #602, su main): chi unisce per secondo rinumera. L'elenco di `--stato` mostra ancora R-081, R-005 e R-006 oltre R-127: seguono `Ordine`, non sono un errore.
+
+### MS-0304 · 2026-12-03 · R-155: il controllo settimanale dei motori GPU entra nel job del lunedì
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** gpu orchestra controllo settimanale piano lunedi workflow
+- **Origine:** card a Jfs (3/12 22:36), scelta «Sì, nel job del lunedì» (consigliata); le altre erano «Solo a comando» e «Ogni due settimane».
+- **Testo:** il job `lunedi` di `piano.yml` lancia `python3 scripts/gpu_orchestra.py controllo-settimanale` dopo il riepilogo di inattività e ne aggiunge rapporto e proposte a `riepilogo.md`, che finisce nella issue «Stato del piano». Senza `--salva`: nel runner non scrive nel repo. L'uscita 1 (ci sono proposte) non fa fallire il job.
+- **Verifica:** `test_piano_ripresa.py` verde (95); YAML valido. Il passo non è provato su un runner vero: gira al primo lunedì dopo il merge.
+- **Questioni aperte:** il controllo usa un euristico a righe sulle pagine di quote e sul feed di SkyPilot; GPU Finder e computeprices non sono ancora fonti verificate. R-155 resta aperto fino alla prova su Kaggle.
