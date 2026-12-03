@@ -32,7 +32,7 @@ la Pietra e il Sangue. La Corona è intera, e parla.*
 
 | Potere | Effetto (D&D 3.5) | Da |
 |---|---|---|
-| **Corona di Protezione** (Str) | ⭐ **+3 deflessione alla CA**, cresciuta dopo il Rubino — ⚠️ **+2 se Thorik ha donato al rito di Hella**: uno in meno per sempre (vedi in fondo) | Rit. 1 · Rit. 4 |
+| **Corona di Protezione** (Str) | ⭐ **+3 deviazione alla CA**, cresciuta dopo il Rubino — ⚠️ **+2 se Thorik ha donato al rito di Hella**: uno in meno per sempre (vedi in fondo) | Rit. 1 · Rit. 4 |
 | **Consapevolezza della Pietra** (Sop) | su terra/pietra naturale **+1 morale** att./danni e **+2 intuizione CA**; **porte segrete**, **trappole** e **Comprendere Linguaggi** a volontà *(DM 2026-07-04)* | Rit. 1 |
 | ⭐ **Volontà Adamantina** (Sop) | su terra/pietra: **immune a charme e compulsione**, **+4 razziale ai TS** vs altri effetti mentali | **Rit. 3** |
 | ⭐ **Manto di Pietra e Spirito** (Sop) | **Mente Vuota** permanente (immune al mentale **e** alla divinazione, **ovunque, anche staccato da terra**); **RD 5/epico e male**: la supera solo un'arma insieme epica e malvagia; in un Nodo Terrestre **1/mese Comunione** (LI 20°, 1 round) | **Rit. 3** |
@@ -144,7 +144,7 @@ rito celebrato** dopo la Prova della Sala Profonda; il modulo lo numera
 **3-ter. Nessun −2 COS.** Oggi Thorik ha **+2 COS** da questo rito e nessun
 malus di Costituzione. Il «Sangue della Stirpe» (−2 COS) era un Dono della
 prima stesura, **superato il 2026-09-12**: al rito di Hella Thorik dona il **+2
-di deflessione** della Corona (sezione in fondo a questa scheda). *(Corretto
+di deviazione** della Corona (sezione in fondo a questa scheda). *(Corretto
 nell'audit del 2026-09-25: questa nota era rimasta alla stesura v1.)*
 
 **3-quater. Il −2 DES «di quando l'ha indossata» esiste, e s'era perso.**
@@ -192,16 +192,16 @@ Protezione +3**, la **Senzienza** e l'**Aura della Forgia Eterna**.
 
 ## ⚒️ Il dono al rito di Hella (`ARC07-DEF-3` §5) — **DM 2026-09-12**
 
-Al rito di resurrezione, **Thorik può donare un punto della deflessione della Corona**.
+Al rito di resurrezione, **Thorik può donare un punto della deviazione della Corona**.
 Non le regala un potere: **le passa il suo mestiere**, quello di stare davanti.
 
 | | Effetto |
 |---|---|
-| **Se dona** | 🔴 **La Corona protegge di 1 in meno, per sempre**: la deflessione scende di uno, da **+3 a +2**. 🌱 Hella riceve **Lo Scudo del Custode** (1/g, immediata: prende su di sé il danno di un alleato entro 9 m, **dimezzato**) |
+| **Se dona** | 🔴 **La Corona protegge di 1 in meno, per sempre**: la deviazione scende di uno, da **+3 a +2**. 🌱 Hella riceve **Lo Scudo del Custode** (1/g, immediata: prende su di sé il danno di un alleato entro 9 m, **dimezzato**) |
 | 🔄 **L'Eco del Custode** | ogni volta che Hella usa lo Scudo, **Thorik è accelerato 3 round** e **si muove verso chi lei ha appena protetto** (almeno un'azione di movimento per round che riduca la distanza, o l'accelerazione si spegne). 🟢 E **la Corona si scalda**: è l'unico segno che dà |
 | 🟢 **Reazione della Corona al dono** | non protesta — la pietra accetta di essere spesa, è quello che fa la pietra. Al **Rituale 4** la Senzienza si è svegliata avendo **già una cosa da dire su di lui** (riga Senzienza sopra) |
 | 🔴 **Reazione al rifiuto** | la Corona **tace**, e il **−2 DES** che gli ha preso resta: si è pagata la gemma e non si è pagata lei. Al Rituale 4 la Senzienza è arrivata **fredda** — i poteri sì, il tono no |
-| 🌱 **La restituzione** | **una volta sola, per sempre** (Collana, potere #6): nel momento del bisogno Hella può **rendergli la deflessione per una scena intera**. Poi mai più |
+| 🌱 **La restituzione** | **una volta sola, per sempre** (Collana, potere #6): nel momento del bisogno Hella può **rendergli la deviazione per una scena intera**. Poi mai più |
 
 ⚠️ **Se Thorik non dona, questa sezione non si applica**: la Corona resta a **+3**.
 

@@ -122,7 +122,7 @@ Cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`:
 
 | Stadio | Trigger (rituale/gemma) | Sblocca | Stato al tavolo |
 |---|---|---|---|
-| Base | indossare da degno | Stone's Awareness; +2 CA deflessione | ✅ |
+| Base | indossare da degno | Stone's Awareness; +2 CA deviazione | ✅ |
 | Rituale 1 — Forge's Defense | visione della battaglia | legame + visioni | ✅ |
 | Rituale 2 — Trial of the Deep Hall | tempio profano Underdark | Moradin's Insight (True Seeing 1/giorno; +4 Artigianato-fabbro) | ✅ giocato |
 | Gemma TOPAZIO (Tempo Immutabile) | rituale Piano del Fuoco (P3) | viaggio temporale 1/mese (costo: invecchia 1d10 anni) | ✅ accesa |
@@ -149,7 +149,7 @@ Cartella `Artefatti-Pg/Aegis Fang/`:
 | `~$gis Fang.docx`, `~WRL0191.tmp` | file temporanei Word | ✅ **RIMOSSI (conferma DM 2026-07-04)** — `git rm`, erano lock/autosave Word senza contenuto utile |
 
 > **↩ Eco del rituale P3B (v4-bis, DM 2026-09-12)**: Aegis Fang **non viene
-> donata** al rituale di Hella — il dono di Thorik è **un punto della deflessione
+> donata** al rituale di Hella — il dono di Thorik è **un punto della deviazione
 > della Corona**. L'arma però è **senziente (Ego 14)** e reagisce alla scelta
 > del portatore: 🟢 se dona, **smette di dubitare di lui** (nessuna prova di
 > opposizione per un arco); 🔴 se rifiuta, **lo giudica** nelle scene che
