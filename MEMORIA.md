@@ -87,7 +87,6 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-117, secondo lotto: la classifica delle uscite e il tetto di… | `misura_contesto.py --uscite` ordina gli script per caratteri di uscita nelle trascrizioni, contando solo i segmenti che li eseguono.… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 3, «Hook e collegamenti» nelle cinque pagine DM di Collana e Durik | Cinque sezioni solo DM con agganci e fonti; 10 punti INFERRED dichiarati come domande per il DM. La S0 resta solo DM (la Collana allo stadio 0 non esisteva). R… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-154, `--stato` allineato a `--ordine`, con i pronti già su main esclusi | «Prossimi pronti» di `--stato` segue l'ordine di `--ordine`, salta i nodi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 4, «Hook e collegamenti» nelle quattro pagine DM dei Bracieri e i… | Quattro sezioni solo DM con agganci e fonti, 12 punti INFERRED dichiarati. «Final» e «copy 2» spostati con `git mv`, rimandi corretti in matrice, 05b e audit p… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 3, «Hook e collegamenti» nelle cinque pagine DM di Collana e Durik | Cinque sezioni solo DM con agganci e fonti; 10 punti INFERRED dichiarati come domande per il DM. La S0 resta solo DM (la Collana allo stadio 0 non esisteva). R… |
@@ -98,6 +97,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 2, «Hook e collegamenti» nelle quattro pagine DM dell'Anello | Quattro sezioni solo DM con agganci e fonti, stato del gruppo dai log; 15 punti INFERRED dichiarati. Letta a freddo e dal custode del canone, rilievi applicati… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, seguito: la sveglia legge le PR e propone «dai il via / riavvia» | Ingresso `--prs` (JSON di `list_prs`) e azione `via` con gesto merge o riavvia; `manca` per PR senza `session_id`, thread bloccato con PR verde e `list_prs` tr… |
 | 2026-12-03 | MISURA-AGENTI-E-AUTOMATISMI | `export GH_REPO=…; gh pr merge N` non aggira più l'hook di verifica del merge (… | Il P1 che Codex trovò sulla #533 il 27/11: l'hook leggeva `GH_REPO` solo nello stesso segmento di `gh`, quindi… |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155 (proposto come «R-050b»), l'orchestratore dei motori GPU gratuiti: adatta… | Quattro adattatori (Kaggle, Modal, Lightning, ZeroGPU) con la stessa interfaccia; lo scheduler filtra per VRAM, durata e quota, ordina per costo e coda e ripie… |
 
 ## Le misure che si portano dietro
 
