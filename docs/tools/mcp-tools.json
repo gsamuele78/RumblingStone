@@ -4230,6 +4230,54 @@
       "deterministic": true
     },
     {
+      "name": "gpu_orchestra",
+      "description": "«Su quale motore gratuito lancio questo lavoro GPU, e le quote dei motori sono cambiate?»\n\nSceglie il motore GPU gratuito (Kaggle, Modal, Lightning, ZeroGPU) per VRAM, durata e quota, lancia sul primo adatto e ripiega sul successivo; il controllo settimanale rilegge le pagine di quote e propone su card, senza cambiare niente.",
+      "use_case": "«Su quale motore gratuito lancio questo lavoro GPU, e le quote dei motori sono cambiate?»",
+      "invocation": "python3 scripts/gpu_orchestra.py [--dir DIR] [--motori LISTA] stato [--senza-rete] | scegli [--nome N] [--vram GB] [--durata-min M] [--motore M] [--cieco] | lancia --kernel F [--attesa-coda-minuti N] [--intervallo-secondi S] [--ricomincia] | scarica [--dest D] [--attendi-minuti N] | controllo-settimanale [--salva] [--con-cautela]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "type": "string",
+            "description": "Cartella di stato, fuori dal repo (default RS_GPU_DIR)."
+          },
+          "motori": {
+            "type": "string",
+            "description": "Ordine di preferenza dei motori, separati da virgola (default RS_GPU_MOTORI)."
+          },
+          "motore": {
+            "type": "string",
+            "description": "Motore fisso: nessun ripiego sugli altri."
+          },
+          "cieco": {
+            "type": "boolean",
+            "description": "Confronto cieco: richiede --motore."
+          },
+          "kernel": {
+            "type": "string",
+            "description": "Script da eseguire sul motore (lancia)."
+          },
+          "salva": {
+            "type": "boolean",
+            "description": "Salva le osservazioni come base della prossima lettura (controllo-settimanale)."
+          },
+          "con-cautela": {
+            "type": "boolean",
+            "description": "Legge anche le fonti da verificare (GPU Finder)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "fatto",
+        "1": "controllo-settimanale: ci sono proposte per una card; scarica: non completo o scarico fallito",
+        "2": "nessun motore adatto, o errore d'uso o di configurazione"
+      },
+      "deterministic": false
+    },
+    {
       "name": "gruppo_nuovo",
       "description": "«Un altro gruppo rigioca la campagna: come parto dal materiale che c'e' senza aprire un file YAML?»\n\nIl gruppo nuovo da un modulo a domande, senza YAML a mano (D19, lotto 4f-4): deriva lo stato dal prodotto di oggi, chiede gruppo, arco, PG e le righe con tracce del primo tavolo una alla volta (tieni/svuota/rivedi), valida prima di scrivere, crea il ramo campaign-group-<nome>, azzera la partita e committa.",
       "use_case": "«Un altro gruppo rigioca la campagna: come parto dal materiale che c'e' senza aprire un file YAML?»",
@@ -4769,9 +4817,9 @@
     },
     {
       "name": "memoria_storica",
-      "description": "«Sto rivedendo una soluzione già adottata o cercando la causa di una regressione: che cosa si sapeva allora di questa PR, di questo ADR, di questo tema?»\n\nADR-0127: la storia del lavoro che esce dalla memoria corta delle sessioni. Legge plans/MEMORIA-STORICA.md (una voce MS-NNNN per riga tolta dalla memoria del progetto, con data, PR, ADR, temi, testo intero, dove il fatto si ritrova nel repo e cosa c'è solo lì) e restituisce le voci che passano tutti i filtri: PR, ADR, tema, intervallo di date, id, parole (senza badare a maiuscole e accenti). --json è l'uscita per un agente. --check è il cancello della CI: numeri consecutivi, date valide, campi obbligatori, collegamento da plans/CHANGELOG.md. --pr trova anche le voci col campo PR «—», dal merge che le ha portate su main (git). --confronta-memoria DIR dice quali righe della memoria delle sessioni hanno numeri o percorsi che il repo non ha (ADR-0137). Sola lettura.",
+      "description": "«Sto rivedendo una soluzione già adottata o cercando la causa di una regressione: che cosa si sapeva allora di questa PR, di questo ADR, di questo tema?»\n\nADR-0127: la storia del lavoro che esce dalla memoria corta delle sessioni. Legge plans/MEMORIA-STORICA.md (una voce MS-NNNN per riga tolta dalla memoria del progetto, con data, PR, ADR, temi, testo intero, dove il fatto si ritrova nel repo e cosa c'è solo lì) e restituisce le voci che passano tutti i filtri: PR, ADR, tema, intervallo di date, id, parole (senza badare a maiuscole e accenti). Per default l'uscita mostra le 10 voci più recenti (50 con --elenco), con una riga in testa e in coda che dice quante ce n'erano; --pagina P va alle precedenti e --limite 0 toglie il tetto (--limite negativo o --pagina sotto 1 escono 2). --json è l'uscita per un agente: solo l'array, tetto 10 anche con --elenco e nessun avviso (come gh --json): un array lungo quanto il limite vuol dire che ce ne sono altre. --check è il cancello della CI: numeri consecutivi, date valide, campi obbligatori, collegamento da plans/CHANGELOG.md. --pr trova anche le voci col campo PR «—», dal merge che le ha portate su main (git). --confronta-memoria DIR dice quali righe della memoria delle sessioni hanno numeri o percorsi che il repo non ha (ADR-0137). Sola lettura.",
       "use_case": "«Sto rivedendo una soluzione già adottata o cercando la causa di una regressione: che cosa si sapeva allora di questa PR, di questo ADR, di questo tema?»",
-      "invocation": "python3 scripts/memoria_storica.py [PAROLE ...] [--pr N] [--adr N] [--tema T] [--da DATA] [--a DATA] [--id MS-NNNN] [--elenco] [--json] [--check] [--confronta-memoria DIR]",
+      "invocation": "python3 scripts/memoria_storica.py [PAROLE ...] [--pr N] [--adr N] [--tema T] [--da DATA] [--a DATA] [--id MS-NNNN] [--elenco] [--json] [--limite N] [--pagina P] [--check] [--confronta-memoria DIR]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4806,6 +4854,14 @@
           "elenco": {
             "type": "boolean",
             "description": "Solo id, data e titolo delle voci trovate."
+          },
+          "limite": {
+            "type": "integer",
+            "description": "Quante voci mostrare, le più recenti (10, 50 con --elenco senza --json; 0 = tutte)."
+          },
+          "pagina": {
+            "type": "integer",
+            "description": "Pagina da mostrare: 1 = le più recenti, 2 = la pagina prima, e così via."
           },
           "json": {
             "type": "boolean",
