@@ -38,7 +38,7 @@ K-A) e dall'header di `plans/INDEX.md`.
 | Decisioni architetturali (il "perché") | `plans/adr/` |
 | Vista d'insieme: stato, %, lotti rimanenti, gate | `plans/INDEX.md` |
 | Storia: una riga per lotto chiuso | `plans/CHANGELOG.md` |
-| Memoria storica: decisioni, misure, questioni aperte dietro le righe (ADR-0127) | `plans/MEMORIA-STORICA.md`, si cerca con `scripts/memoria_storica.py` |
+| Memoria storica: decisioni, misure, questioni aperte dietro le righe (ADR-0127) | `plans/MEMORIA-STORICA.md`, si cerca con `scripts/memoria_storica.py` (10 voci più recenti per default; `--pagina P`, `--limite 0` per tutte) |
 | Classe prevista e usata di ogni lotto chiuso | [`plans/REGISTRO-LOTTI.md`](../../plans/REGISTRO-LOTTI.md) |
 
 ## Procedura
