@@ -3339,3 +3339,16 @@ repo scritto con altre parole.
 - **Testo:** Codex, cinque minuti dopo il merge della #533, aveva trovato che `export GH_REPO=…; gh pr merge N` sfuggiva alla verifica di `memoria_custode.py` perché `GH_REPO` si leggeva solo dentro il segmento di `gh`. La correzione promessa non era stata aperta e l'audit del 30/11 la contava fra i dimenticati. Ora un segmento che esporta `GH_REPO` (o lo assegna da solo) lo lascia ai segmenti dopo, e tre casi nuovi nel test lo coprono. La stessa PR scrive le due righe di CHANGELOG che il 30/11 mancavano, le #552 e #553, bump di Dependabot senza altro dentro.
 - **Trovato nel repo:** `scripts/memoria_custode.py` · `scripts/tests/test_memoria_custode.py` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` riga 22
 - **Solo qui:** `GH_REPO=x; gh …` con il punto e virgola vale ora per i segmenti seguenti, come in bash dove l'assegnazione senza `export` non passa ai figli: la scelta è prudente (l'hook segnala un merge in più, mai uno in meno).
+
+### MS-0293 · 2026-12-03 · R-153: i motori GPU gratuiti si orchestrano con uno scheduler piccolo e nostro
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0167
+- **Temi:** gpu orchestratore kaggle modal lightning zerogpu scheduler failover token skypilot dstack controllo settimanale
+- **Origine:** riga del 2026-12-03 «R-153 (proposto come «R-050b»)» in `plans/CHANGELOG.md`
+- **Testo:** Il confronto cieco di R-050 ha bisogno di una GPU e i motori gratuiti hanno regole diverse (Kaggle 30 ore a settimana, Modal 30 $ al mese con carta, Lightning 5 crediti, ZeroGPU 5 minuti al giorno). Jfs ha scelto un orchestratore con adattatori dietro una sola interfaccia e uno scheduler piccolo nostro, non SkyPilot né dstack: SkyPilot non ha Kaggle né Lightning e lavora su VM, dstack chiede un server con stato. Lo scheduler filtra per VRAM, durata e quota, ordina per costo e coda e ripiega sul motore successivo; un confronto cieco ha il motore fisso e non ripiega mai. I token stanno in un file di Jfs fuori dal repo. Il controllo settimanale rilegge poche pagine di quote e propone su card, senza cambiare niente.
+- **Trovato nel repo:** `scripts/gpu_orchestra.py` · `scripts/tests/test_gpu_orchestra.py` · `plans/adr/ADR-0167-i-motori-gpu-gratuiti-si-orchestrano-con-uno-scheduler-piccolo-e-nostro.md`
+- **Solo qui:** il nome «R-050b» non è leggibile dal registro del piano (`RE_NODO` vuole `R-\d+`), quindi il nodo è R-153 con `Dip: R-050`. Le quote nei profili sono stime scritte nel codice: Modal 2.430 minuti dal listino (30 $ a 0,74 $ l'ora) e Lightning 380 minuti con un credito a un dollaro, non verificato.
+- **Verifica:** `python3 -m pytest scripts/tests/test_gpu_orchestra.py -q` passa (42 test, senza rete, con adattatori finti e un guardiano sul socket).
+- **Questioni aperte:** nessun adattatore è mai stato eseguito su un servizio vero; Kaggle è letto dall'aiuto della CLI 2.2.5; Modal è scritto dalla conoscenza dell'SDK; Lightning è scheletro e ZeroGPU bozza; nessun tempo GPU misurato; il controllo settimanale non è agganciato a un job pianificato (comando pronto: `python3 scripts/gpu_orchestra.py controllo-settimanale --salva`).
