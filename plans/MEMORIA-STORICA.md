@@ -3126,7 +3126,19 @@ repo scritto con altre parole.
 - **Verifica:** 31 test unittest, 35 casi con i sottotest (`scripts/tests/test_contatore_token.py`), visti da pytest e da `unittest discover`. Prova su due record reali del 3/12: 76,98 $ su 300 $ (25,7%), entrambi sovrastimati, finestra «allowed», `verdetto 4` dà AVVIA 4.
 - **Questioni aperte:** mai girato nel flusso del coordinatore; il budget va ricalibrato al primo limite registrato; la mediana di 31,6 $ viene da un mese di thread; la copia in `/mnt` può restare indietro rispetto a `main`; il numero 0163 non è in `plans/adr-prenotati.json` perché questo ramo non scrive su main (lo dichiara la PR).
 
-### MS-0275 · 2026-12-03 · R-145: l'hook del Nodo legge anche la riga indentata
+### MS-0275 · 2026-12-03 · INDEX e piano LEVEL-DESIGN tornano a dire lo stesso stato
+
+- **Data:** 2026-12-03
+- **PR:** #578
+- **ADR:** —
+- **Nodo:** R-059
+- **Temi:** level-design index percentuali allineamento piani
+- **Origine:** audit del 30/11 (DIMENTICATI), nodo R-059 del piano di ripresa.
+- **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello `test_prompt_media_senza_ip.py`) ma non conta finché il DM non verifica a occhio.
+- **Verifica:** nessun lotto è avanzato dopo il 27/11 (`git log` su piano e `campaign/ai-media-prompts/` dal 27/11: solo allineamenti). Nessuna misura di codice.
+- **Questioni aperte:** la verifica a occhio di D4 (DM); C2 sul Torrione di Vedetta prima che si giochi ARC-08. Il numero MS va riverificato al merge.
+
+### MS-0276 · 2026-12-03 · R-145: l'hook del Nodo legge anche la riga indentata
 
 - **Data:** 2026-12-03
 - **PR:** #580
@@ -3136,4 +3148,4 @@ repo scritto con altre parole.
 - **Origine:** il coordinatore, 3/12 alle 05:46: un messaggio relay con la riga «Nodo: R-059» rientrata dentro `<note>` non veniva riconosciuto dall'hook di R-100.
 - **Testo:** `RE_NODO` in `scripts/piano_ripresa.py` cercava «Nodo:» a inizio riga e basta; ora ammette spazi e tabulazioni prima (`^[ \t]*Nodo:`). Il difetto era di R-100, che ha introdotto il cancello sulle istruzioni. Il rilevatore è unico, quindi la stessa regex serve anche alla CI sul corpo della PR: una riga «Nodo:» rientrata vale lì come dichiarazione, e un esempio rientrato in un blocco di codice conterebbe come tale. Si è scelto di non tenere due regex, perché il cancello e la CI devono dare la stessa risposta sullo stesso testo.
 - **Verifica:** i due file di test passano (`test_piano_ripresa.py`, `test_instradamento_agenti.py`), con un caso nuovo sul messaggio relay con «<note>\n      Nodo: R-059\n</note>». Il nodo resta `[ ]` finché il job `visto` non scrive il Visto al merge.
-- **Questioni aperte:** il numero MS-0275 e la PR #580 possono cambiare al merge, perché altre PR aperte (#577, #578, #579) usano MS-0275 e l'ordine di arrivo decide. Esempi rientrati in blocchi di codice dei corpi di PR: nessuna misura di quanti ce ne siano.
+- **Questioni aperte:** il numero MS-0276 viene dall'ordine di arrivo dopo la #578. Esempi rientrati in blocchi di codice dei corpi di PR: nessuna misura di quanti ce ne siano.
