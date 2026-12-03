@@ -10,9 +10,12 @@ python3 scripts/memoria.py --check      # questa pagina è allineata?
 python3 scripts/decisioni_dm.py --check # le decisioni aperte
 python3 scripts/fase1.py <file>         # sempre, prima di toccare
 python3 scripts/memoria_storica.py --pr N  # la storia di una PR, di un ADR, di un tema
+python3 scripts/piano_ripresa.py --rientro # dove il lavoro ha deviato dal piano
+python3 scripts/piano_ripresa.py --ordine  # il prossimo nodo pronto (l'ordine di Jfs)
+python3 scripts/piano_ripresa.py --stato   # lo specchietto: ondate, in corso, fermi
 ```
 
-Poi si legge questa pagina dall'alto: prima cosa aspetta il DM, poi da dove riparte l'agente. Le regole di lavoro stanno in [`AGENTS.md`](AGENTS.md).
+Poi si legge questa pagina dall'alto: prima cosa aspetta il DM, poi da dove riparte l'agente. Le regole di lavoro stanno in [`AGENTS.md`](AGENTS.md). Lo stato dei nodi di ripresa sta nel registro [`PIANO-RIPRESA-ORCHESTRATA.md`](plans/PIANO-RIPRESA-ORCHESTRATA.md) ([ADR-0161](plans/adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md)), non nelle sezioni qui sotto.
 
 ## Aspetta il DM: 0 decisioni aperte
 
@@ -83,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-153, l'ingresso al piano da `AGENTS.md`, `MEMORIA.md` e il CLAUDE.md dei thre… | La prova a freddo di R-127 non trovava il piano da nessuna delle tre porte (0 occorrenze di `piano_ripresa` in `AGENTS.md`). Ora le tre nominano il registro e… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-149, un solo job alla volta scrive nella issue «Stato del piano» | I job `lunedi` e `promozioni` hanno lo stesso gruppo `concurrency: piano-issue`, così `piano_issue.sh` li vede uno dopo l'altro e non crea due issue (le #584 e… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-150, il drago rosso dell'altare si chiama Abithriax | Il modulo (pag. 115) dice Abithriax; «Arbitrax» era il nome del file PCGen. Scheda rinominata, catalogo rigenerato, «Arbitrax» resta alias dichiarato e nei fil… |
 | 2026-12-03 | RIPRESA-PR-ABBANDONATE | D2 chiusa con A: le diciotto Gemini restano canone del Drappo (card del DM del… | Confronti FLUX contro Gemini dal 21/11 al 29/11: FLUX si avvicina solo ricalcando l'immagine di Gemini. Il DM sceglie A, Vanna compresa; la D2 era l'ultima ape… |
@@ -94,7 +98,6 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-145, l'hook del Nodo legge anche la riga rientrata | Correzione di R-100: `RE_NODO` diventa… |
 | 2026-12-03 | LEVEL-DESIGN-E-INQUADRATURA | R-059, INDEX e piano dicono lo stesso stato | La riga di INDEX diceva «pianificato 0%», il piano «in corso» in testa e «0%» nella riga di stato: ora tutti e tre dicono 🟡 in corso, 43% (3 lotti su 7 chiusi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-144, il contatore dei token prima di avviare thread in parallelo | Il coordinatore registra le istantanee di `get_session`, ricava la spesa della settimana (reset mercoledì 07:00 UTC) e ha il verdetto `AVVIA k` o `ATTENDI` per… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, la Corona allo stadio 3 e Aegis Fang allo stadio 1 nelle schede del gioc… | La scheda «stato attuale» della Corona passa allo stadio 3 con il Rubino speso e i poteri dei Rituali 3-4, ricavata da `03_Corona_3_Gemme.html`. La matrice seg… |
 
 ## Le misure che si portano dietro
 

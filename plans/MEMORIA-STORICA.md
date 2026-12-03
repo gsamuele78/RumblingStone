@@ -3267,3 +3267,15 @@ repo scritto con altre parole.
 - **Testo:** i job `lunedi` e `promozioni` hanno lo stesso gruppo `concurrency: piano-issue`, senza annullare la corsa in coda. `piano_issue.sh` cerca la issue per titolo e la crea se manca: con i due job in parallelo nessuno la trovava e ne nascevano due. Messi in fila, il secondo trova quella del primo.
 - **Verifica:** un test legge `piano.yml` e boccia due job che chiamano `piano_issue.sh` con gruppi diversi o senza gruppo (fallisce sul workflow di prima, passa sul nuovo); 90 test di `test_piano_ripresa.py` verdi.
 - **Questioni aperte:** le due issue già nate erano la #584 e la #585: Jfs ha dato il sì scritto il 3/12 e la #585 è stata chiusa come doppione, col commento del lunedì copiato nella #584. Con tre corse in coda per lo stesso gruppo GitHub ne annulla una; qui i job sono due. La verifica vera è la prossima corsa a mano di Piano.
+
+### MS-???? · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-153
+- **Temi:** ingresso piano ripresa a freddo AGENTS MEMORIA claude-progetto tetto regole
+- **Origine:** prova a freddo R-127 (3/12), lacuna 1; via del coordinatore 3/12 12:58.
+- **Testo:** un coordinatore nuovo che seguiva le istruzioni del repo non arrivava al piano: `AGENTS.md` non lo nominava, `MEMORIA.md` solo nelle righe di cronologia, il CLAUDE.md dei thread nemmeno. Le tre porte nominano ora il registro e i comandi `--rientro`, `--ordine`, `--stato`.
+- **Verifica:** `test_piano_ripresa.py::Ingresso`; `memoria.py --check` e `regole_claude.py --check` verdi.
+- **Questioni aperte:** il tetto delle regole sempre caricate è salito da 13.713 a 13.940 caratteri con `--forza`: è una scelta da confermare, la alternativa è togliere altrettanto dal nucleo. «In corso» di `MEMORIA.md` è fermo a ottobre e spetta al thread dell'audit.
