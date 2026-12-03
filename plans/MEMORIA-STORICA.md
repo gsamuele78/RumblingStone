@@ -3129,7 +3129,7 @@ repo scritto con altre parole.
 ### MS-0275 · 2026-12-03 · INDEX e piano LEVEL-DESIGN tornano a dire lo stesso stato
 
 - **Data:** 2026-12-03
-- **PR:** —
+- **PR:** #578
 - **ADR:** —
 - **Nodo:** R-059
 - **Temi:** level-design index percentuali allineamento piani
@@ -3137,3 +3137,180 @@ repo scritto con altre parole.
 - **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello `test_prompt_media_senza_ip.py`) ma non conta finché il DM non verifica a occhio.
 - **Verifica:** nessun lotto è avanzato dopo il 27/11 (`git log` su piano e `campaign/ai-media-prompts/` dal 27/11: solo allineamenti). Nessuna misura di codice.
 - **Questioni aperte:** la verifica a occhio di D4 (DM); C2 sul Torrione di Vedetta prima che si giochi ARC-08. Il numero MS va riverificato al merge.
+
+### MS-0276 · 2026-12-03 · R-145: l'hook del Nodo legge anche la riga indentata
+
+- **Data:** 2026-12-03
+- **PR:** #580
+- **ADR:** —
+- **Nodo:** R-145
+- **Temi:** piani hook nodo relay rientro regex
+- **Origine:** il coordinatore, 3/12 alle 05:46: un messaggio relay con la riga «Nodo: R-059» rientrata dentro `<note>` non veniva riconosciuto dall'hook di R-100.
+- **Testo:** `RE_NODO` in `scripts/piano_ripresa.py` cercava «Nodo:» a inizio riga e basta; ora ammette spazi e tabulazioni prima (`^[ \t]*Nodo:`). Il difetto era di R-100, che ha introdotto il cancello sulle istruzioni. Il rilevatore è unico, quindi la stessa regex serve anche alla CI sul corpo della PR: una riga «Nodo:» rientrata vale lì come dichiarazione, e un esempio rientrato in un blocco di codice conterebbe come tale. Si è scelto di non tenere due regex, perché il cancello e la CI devono dare la stessa risposta sullo stesso testo.
+- **Verifica:** i due file di test passano (`test_piano_ripresa.py`, `test_instradamento_agenti.py`), con un caso nuovo sul messaggio relay con «<note>\n      Nodo: R-059\n</note>». Il nodo resta `[ ]` finché il job `visto` non scrive il Visto al merge.
+- **Questioni aperte:** il numero MS-0276 viene dall'ordine di arrivo dopo la #578. Esempi rientrati in blocchi di codice dei corpi di PR: nessuna misura di quanti ce ne siano.
+
+### MS-0277 · 2026-12-03 · Il coordinatore sceglie i nodi da avviare insieme
+
+- **Data:** 2026-12-03
+- **PR:** #581
+- **ADR:** —
+- **Nodo:** R-146
+- **Temi:** paralleli thread coordinatore file in comune dipendenze token contatore
+- **Origine:** coordinatore, 3/12 alle 05:46, e Jfs, 3/12 alle 05:42: dopo il contatore dei token (R-144) il coordinatore aveva il tetto ma non la scelta dei nodi da avviare insieme.
+- **Testo:** `piano_ripresa.py --paralleli N` parte dai pronti di `--ordine`, nello stesso ordine. Scarta il nodo `[~]` o con `Thread:`, quello che dipende da un nodo scelto o da cui un nodo scelto dipende (anche indirettamente) e quello che dichiara un file in comune con un nodo scelto o con un filone non fermo di `plans/lavoro-in-corso.json` (campo `repo`). I file di un nodo sono i percorsi fra apici inversi in titolo, `Fonte`, `Chiusura` e `Misura`; piano, CHANGELOG, INDEX, memoria storica, README e MEMORIA non contano, perché li tocca ogni PR e le PR le serializza il coordinatore (ADR-0161, regola 10). Il tetto viene dal verdetto di `contatore_token.decidi` (ADR-0163), importato e non copiato: con ATTENDI l'uscita è 3, con AVVIA k se ne propongono al più min(N, k); qualunque errore nel calcolo vale ATTENDI. Esce 0 con almeno un nodo, 3 con ATTENDI o senza nodi, 2 se N è minore di 1.
+- **Verifica:** `python3 -m pytest scripts/tests/test_piano_ripresa.py -q`, con la classe `Paralleli` (verdetto simulato). Sul piano reale, senza istantanee nel registro dei consumi, `--paralleli 3` stampa «ATTENDI: nessuna istantanea della finestra di 5 ore» ed esce 3; con il verdetto simulato a AVVIA 3 propone R-119, R-142 e R-081 senza scarti.
+- **Questioni aperte:** il criterio delle dipendenze è vacuo sui pronti reali: un pronto ha per definizione tutte le dipendenze fatte, quindi due pronti non dipendono mai l'uno dall'altro; la verifica è stata fatta su candidati arbitrari. L'estrazione dei file è un'euristica sugli apici inversi e non vede un file che il nodo tocca senza nominarlo. Senza registro dei consumi risponde ATTENDI (euristica del contatore). Il numero MS-0277 e la PR #581 sono provvisori: la #578 e la #580 potrebbero prenderli, e chi unisce dopo rinumera. R-145 vive nella #580 e non è su main, per questo il nodo è R-146 con `Dip: R-144`.
+
+### MS-0278 · 2026-12-03 · R-054: Corona allo stadio 3 e Aegis Fang allo stadio 1
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** corona aegis-fang artefatti matrice-versioni scheda-giocatore
+- **Origine:** Jfs, 2/12 e 3/12 (messaggi relayati dal coordinatore)
+- **Testo:** vale la scheda completa della Corona con il Rubino speso (2/12); Aegis Fang allo stadio 1 e il Rituale 4 è da considerare giocato (3/12). Le pagine per stadio, giocatore e DM, esistono già per tutti gli artefatti; mancano solo la sezione «Hook e collegamenti» nelle pagine DM e alcune pagine di Anello (S1 giocatore, S2) e Collana (S0 giocatore). Il metro per portare gli altri artefatti allo stesso livello è in `/mnt/project-files/r-054/METRO-ARTEFATTI.md`, in quattro ondate.
+- **Cosa cambia:** scheda «stato attuale» della Corona, matrice versioni e alcune pagine HTML. Corretti il dono a Hella (+3 base, +2 col dono), il futuro della Senzienza e l'Intuito di Moradin duplicato. Decisioni di Jfs del 3/12: la Corona non si toglie mai, nemmeno a tre gemme (la scena del Dono a Hella resta com'è, è passata); Aegis stadio 1 vale dal Rituale 4, già oggi. «Deviazione» uniforme nella serie Corona (traduzione 3.5 di deflection). Valore Aegis stadio 1: 128.330 mo (equivalente +8 con Dragondoom, base 330 compresa), 98.330 al conto completo a +7; Dragondoom (MIC p. 33) non verificato, prezzo di Condotto e Senzienza INFERRED.
+- **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_pg.py` 4 schede coerenti. Il contenuto delle pagine HTML non è stato riletto riga per riga.
+- **Questioni aperte (card a Jfs):** quando arriva il +4 CAR di Thorik (`campaign/state.md` r.93 dice al rito dello Smeraldo, le pagine «Quando l'hai indossata»); se la Corona si toglie a tre gemme; correzione di `state.yaml` sul ramo di gruppo con quattro domande INFERRED; conflitto di `campaign/REGISTRO-PX.md` nel merge di main sul ramo di gruppo. La matrice §2 di Aegis ha ancora righe stantie (lotto T10-e, «pre-risveglio pieno») e la nota T4-a.
+
+### MS-0279 · 2026-12-03 · R-054 ondata 1b: hook e collegamenti di Corona e Aegis
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** corona aegis-fang artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM nelle pagine `03_Corona_3_Gemme_DM.html` e `01_Aegis_Fang_Stadio1_DM.html`. Contro Fauci vale il Bane (+2 tiro, +3d6, ×4, Scosso) più il Taglio del Cacciatore; la Dragondoom vale contro gli altri draghi Enormi; il cumulo con il Bane è INFERRED. Fonti per percorso, state.md citato per sezione e chiave, mai per riga. Restano aperti: CONSEGUENZE-ECHI r.31 dà +1 alla Corona dopo il dono, D5 e DEF-5 +2; «deflessione» in state.md e in ARC07/ARC09; Aegis «+2» o «pre-risveglio» in ARC09 P2 e P3; DEF-5 §3 citato al posto di §4 nella parte DM già esistente della Corona (r.271, r.275).
+
+### MS-0280 · 2026-12-03 · R-119: gli automatismi del piano sono dichiarati in unstable
+
+- **Data:** 2026-12-03
+- **PR:** #587
+- **ADR:** ADR-0099, ADR-0161
+- **Nodo:** R-119
+- **Temi:** unstable canali piano automatismi falsi allarmi piano.yml
+- **Origine:** coordinatore, 3/12: dopo la #581 viene R-119, e quando entra parte il thread fresco di R-127.
+- **Testo:** `piano_ripresa.py`, l'hook del Nodo e `piano.yml` stanno in unstable dal 2026-12-02, merge della #560. Il job `controlli` blocca già la PR: il periodo di prova conta i falsi allarmi e non tiene spento il controllo; l'interruttore è `PIANO_OFF`.
+- **Verifica:** `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale unstable. `gh run list --workflow piano.yml --branch main --limit 10` al 3/12 alle 07:35 UTC: nove corse verdi e una rossa, la manuale 47054628196 («Issues has been disabled in this repository», HTTP 410, in `piano_issue.sh`). Sulla #581 il controllo «Registro, README e nodo della PR» è rosso una volta, giustamente: la PR cambiava R-144 e dichiarava R-146.
+- **Questioni aperte:** la conta dei falsi allarmi parte oggi da zero e non ha ancora una misura mensile (R-114). Le issue disattivate rompono due passi di `piano.yml` finché Jfs non risponde alla card.
+### MS-0281 · 2026-11-30 · Il lavoro rimasto dopo E2 ha un elenco solo
+
+- **Data:** 2026-11-30
+- **PR:** #557
+- **ADR:** ADR-0155 ADR-0154 ADR-0148
+- **Temi:** misura agenti eval componenti piano e2 e3 e4 limiti audit
+- **Origine:** riga del 2026-11-30 «Un elenco unico del lavoro rimasto dopo E2» in `plans/CHANGELOG.md`
+- **Testo:** Jfs ha chiesto un piano con tutto ciò che resta dopo E2, perché non si perdesse nulla. Il §3-ter di `PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` raccoglie i lotti E2-E11 con la misura di uscita, i limiti 1, 2 e 4 di ADR-0155, i difetti P1 (#533) e P2 (#510) dell'audit, le date fisse (2/12 per le prove con `claude -p`, che è un'assunzione del thread sulle catene e il 3/12 è già passata, e 2026-12-04 per `verifica_rimandi`) e i rimandi ai thread degli altri. La riga di CHANGELOG della #552 (af914cbe), e quella della #553 (878ab3d8, unita il 30/11), entrano nella PR del fix P1, per ordine del coordinatore: non si spinge sui rami di Dependabot.
+- **Questioni aperte:** le card a Jfs di E3, E6 ed E10 non sono ancora fatte; E2 non è iniziato.
+- **Trovato nel repo:** `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` · `plans/adr/ADR-0155-un-registro-e-un-runner-per-le-misure-dei-componenti.md`
+- **Fuori dal repo:** `/mnt/project-files/agenti-eval-2026-11-27/CANALE-MIGLIORAMENTO.md` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` · `/mnt/project-files/agenti-pipeline-2026-11-30/PIANO-PIPELINE-AGENTI.md`
+- **Solo qui:** il coordinatore aveva scritto che questa PR non serviva; Jfs l'ha chiesta il 30/11 alle 15:53 e prevale. Il 3/12 il §3-ter è stato riletto contro main f2cbc0b7 (nessun commit sul piano da allora): corretti il «14 file» di E3 (sono 15, misurati con `git ls-files`), la #553 ormai unita, il lotto 3 di ADR-0158 già su main dal 29/11, la #548 (la riprende Jfs) e le tappe di PIATTAFORMA (P5 e P8 oltre a P1, P2, P6); la data del 2/12 è passata senza conferma che le prove con `claude -p` siano tornate.
+
+### MS-0282 · 2026-12-03 · R-033: volume dell'arco 07 rigenerato da main, colophon a v1.4
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-033
+- **Temi:** volume arco07 stampa colophon v1.3.0 milestone lettura
+- **Origine:** Jfs, 3/12 alle 07:32: per chiudere `volume-letto-dm` e `serata-letta-dm` della v1.3.0 doveva avere i PDF aggiornati; quelli del 19/11 erano superati.
+- **Testo:** il volume d'arco 07 è rigenerato da main 75e54218 con `dm.py volume --stampa` (293 pagine, 25 segnalibri). Il colophon del manifest passa da v1 del 19/11 a v1.4 del 3/12; il PDF del 19/11 si chiamava v1.3 ma il manifest non era mai stato aggiornato. Il booklet della serata «Resurrezione dei mille anni», scelto da Jfs su card il 3/12, è rigenerato senza modificare il manifest (182 pagine, colophon v3 del 25/09). I PDF stanno in `/mnt/project-files/booklet-arc07-2026-12-03/`. La lettura di Jfs non è ancora confermata: `plans/milestone.json` resta con `confermato: null`.
+- **Verifica:** prosa, lingua, manifest, schermo e stampa passano per entrambi. Il gate d'uscita non scatta: lettura privata del DM.
+- **Questioni aperte:** cinque misure sotto le soglie degli AP (ADR-0122, canale testing) in entrambi i volumi: introduzioni di capitolo 1/12 e 1/6, chiavi testo-mappa 0/8, descrizioni a una pagina dalla mappa 12% e 8%, appendice regione assente. Il numero MS-0282 è provvisorio fino al merge.
+
+### MS-0283 · 2026-12-03 · #519 chiusa: entra il solo fix dei pesi vietati, ADR-0150 no
+
+- **Data:** 2026-12-03
+- **PR:** #519
+- **ADR:** ADR-0150 (non entra)
+- **Temi:** immagini prompt didascalie flux klein cieco drappo pesi licenza
+- **Origine:** card di Jfs del 3/12 («fare il cieco A/B per la #519»), voto dato lo stesso giorno nel thread del coordinatore; thread R-050. Dopo il voto, sulla card «Chiudere, salvare il solo fix» Jfs ha scelto di chiudere la PR.
+- **Testo:** la #519 proponeva ADR-0150 (didascalie in prosa per FLUX.2 klein) e la norma P1-P9. L'ADR chiedeva, per diventare «accettata», che le immagini nuove battessero quelle del 21/11. Il cieco del 3/12 dice il contrario. Sei fogli, tre tavole del Drappo (ritratto di Vanna, la Ruota, il Drappo) a semi 0 e 1, tre immagini per foglio: il prompt composto del 21/11, la didascalia A e la didascalia B del 25/11, con lo stesso FLUX.2 klein 4B, lo stesso T4, gli stessi semi e dimensioni e nessun metadato di prompt nei fogli. Voto del DM, sciolto con la chiave: Vanna seme 0 preferito il composto, scartata A; Vanna seme 1 preferito il composto, scartata A; Ruota seme 0 preferito il composto, scartata B; Ruota seme 1, Drappo seme 0 e Drappo seme 1 scartate tutte e tre. Le didascalie non sono mai state preferite; il composto lo è stato in tre fogli su tre decisi. Decisione: la #519 si chiude, ADR-0150 e P1-P9 non entrano nel repo, entra solo il fix dei pesi. Il fix: `PESI_VIETATI` in `scripts/comfyui_batch.py` nomina anche `klein-base-9b` e `klein_base_9b`, perché il [klein] base 9B gira sotto la FLUX Non-Commercial License come il 9B e il cancello non lo fermava. Il test `test_klein_base_9b_e_nei_pesi_vietati` fallisce senza la riga e passa con.
+- **Verifica:** cieco su sei fogli, vedi sopra; `python3 -m pytest scripts/tests/test_comfyui_batch.py -q` per il fix. Fonte della voce: `/mnt/project-files/memoria-storica-coda/cieco-didascalie-contro-prompt-composti-adr-0150.md`. Chiave in `/mnt/project-files/chiave-cieco-prompt-adr0150-2026-12-03/` (`chiave.json`), fogli in `/mnt/project-files/cieco-prompt-adr0150-2026-12-03/`.
+- **Questioni aperte:** il cieco ha un giudice, due semi, tre tavole e un modello: smentisce la condizione di ADR-0150, non prova che le didascalie siano peggiori in generale. Sulla Ruota seme 1 e sul Drappo nessuna variante regge: il difetto non è nella forma del prompt ma nella composizione che klein non tiene, e lì l'immagine guida di Gemini (MISURA-DICHIARATA del 27/11) resta la sola tecnica che ha funzionato, a costo di ricalcare. Il numero MS-0279 è provvisorio: le PR aperte potrebbero prenderlo, e chi unisce dopo rinumera.
+### MS-0284 · 2026-12-03 · La D2 del Drappo si chiude con A: restano le Gemini
+
+- **Data:** 2026-12-03
+- **PR:** #590
+- **ADR:** ADR-0019 §2
+- **Temi:** immagini drappo gemini flux klein flux3 kaggle decisione-dm d2 canone
+- **Origine:** riga del 2026-12-03 «D2 chiusa con A» in `plans/CHANGELOG.md`; card del DM del 3/12, chiesta dal coordinatore (nodo R-049)
+- **Testo:** Il collaudo D2 ha messo FLUX.2 klein 4B (Kaggle T4, dal 21/11) e FLUX 3 Image Klein (29/11) accanto alle diciotto immagini di Gemini del Drappo. FLUX si avvicina a Gemini solo quando gli si dà l'immagine di Gemini come guida, e allora la ricalca. Nel Drappo restano 10-12 figure invece di nove, e le nove contrade giuste le ha date solo FLUX 3, su un seme. Il 3/12 il DM sceglie A: le diciotto Gemini restano canone, Vanna compresa.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-PR-ABBANDONATE.md` (riga D2)
+- **Solo qui:** confronti e conto in `/mnt/project-files/drappo-flux-kaggle-2026-11-21/` e `/mnt/project-files/drappo-flux-kaggle-2026-11-29/`
+- **Questioni aperte:** nessuna sulla D2.
+
+### MS-0285 · 2026-12-03 · Il drago rosso dell'altare è Abithriax
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-150
+- **Temi:** abithriax arbitrax drago-rosso nomi canone
+- **Origine:** Jfs, 3/12, card «Abithriax ovunque, Arbitrax alias»
+- **Testo:** il nome del modulo Red Hand of Doom è Abithriax («Male Juvenile Red Dragon», 184 pf, scheda a pag. 115, Rampage a Brindol); «Arbitrax» non compare nel modulo né nelle pagine della community: è il nome del file PCGen storico.
+- **Cosa cambia:** `Bestiario/villain/arbitrax-drago-rosso-cr15.md` diventa `abithriax-drago-rosso-cr15.md`; aggiornati RC-002, censimento, Tyrgarun, catalogo, fixture e baseline. Restano «Arbitrax» il file PCGen (archivio di sola lettura), la tabella degli eserciti che ne cita il percorso, la lista alias di `build_monster_catalog.py` e le voci storiche. RC-002 riguarda i numeri (CA +24, GS 15), non il nome: invariata.
+- **Verifica:** catalogo rigenerato e `verifica_scheda` senza violazioni; test del catalogo e dell'impronta (vedi PR).
+- **Decisione di Jfs (card, 3/12):** la categoria resta «young adult» di RC-002; allineati `state.md`, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC (il modulo ha un «juvenile» da 184 pf). La card GGrz9 non l'ho trovata nel repo né nei thread letti; se esiste va allineata.
+
+### MS-0286 · 2026-12-03 · R-149: un solo job alla volta scrive nella issue «Stato del piano»
+
+- **Data:** 2026-12-03
+- **PR:** #592
+- **ADR:** ADR-0161
+- **Nodo:** R-149
+- **Temi:** issue stato del piano concurrency piano.yml doppione
+- **Origine:** coordinatore, 3/12 08:29: due issue «Stato del piano», la #584 (promozioni) e la #585 (lunedì), nate dallo stesso lancio a mano.
+- **Testo:** i job `lunedi` e `promozioni` hanno lo stesso gruppo `concurrency: piano-issue`, senza annullare la corsa in coda. `piano_issue.sh` cerca la issue per titolo e la crea se manca: con i due job in parallelo nessuno la trovava e ne nascevano due. Messi in fila, il secondo trova quella del primo.
+- **Verifica:** un test legge `piano.yml` e boccia due job che chiamano `piano_issue.sh` con gruppi diversi o senza gruppo (fallisce sul workflow di prima, passa sul nuovo); 90 test di `test_piano_ripresa.py` verdi.
+- **Questioni aperte:** le due issue già nate erano la #584 e la #585: Jfs ha dato il sì scritto il 3/12 e la #585 è stata chiusa come doppione, col commento del lunedì copiato nella #584. Con tre corse in coda per lo stesso gruppo GitHub ne annulla una; qui i job sono due. La verifica vera è la prossima corsa a mano di Piano.
+
+### MS-0287 · 2026-12-03 · R-144: la soglia del contatore dei token è quella di Jfs, 70% della settimana
+
+- **Data:** 2026-12-03
+- **PR:** #594
+- **ADR:** ADR-0163
+- **Nodo:** R-144
+- **Temi:** contatore token soglia budget quota abbonamento finestra
+- **Origine:** Jfs, 3/12: l'abbonamento costa 100 € al mese e una parte va lasciata ad altri progetti. Prima ha indicato l'80%, poi alle 10:58 ha fissato le soglie: la settimana sotto il 70%, la finestra di 5 ore sotto il 75%.
+- **Testo:** la soglia del verdetto di `contatore_token.py` resta 0,70 e prende il campo `soglia_fonte`, in `DEFAULT` e in `plans/contesto/consumi.json`, che il verdetto stampa. Un passaggio intermedio della PR l'aveva portata a 0,80, con le spese di quattro test riallineate; con le soglie nuove di Jfs i test sono tornati alle spese di main e il test nuovo controlla il passaggio da 4 a 3 thread al 70% di 300 $. La finestra di 5 ore al 75% non entra qui: `get_session` dà solo lo stato della finestra, non l'utilizzo, che si legge nel `rate_limit_event` delle tracce di `claude -p` (R-152).
+- **Verifica:** `python3 -m pytest scripts/tests/test_contatore_token.py -q`: 32 passati.
+- **Questioni aperte:** il budget da 300 $ resta INFERRED finché `calibra` non vede un limite o R-152 non porta l'utilizzo misurato. La soglia limita gli avvii, non i thread già partiti: un thread avviato sotto soglia può sforare, e R-152 valuta la pausa del lavoro non urgente. ADR-0163 resta proposta.
+
+### MS-0288 · 2026-12-03 · shapely sale a stable dopo 263 run su main senza un rosso del passo
+
+- **Data:** 2026-12-03
+- **PR:** #550
+- **ADR:** ADR-0099 ADR-0102
+- **Temi:** piattaforma canali testing stable promozione shapely piante citta ci geos decisione-dm misura converters
+- **Origine:** riga del 2026-12-03 «shapely sale da testing a stable» in `plans/CHANGELOG.md`
+- **Testo:** Jfs ha scelto il 27/11, su card, di promuovere shapely e correggere la riga di `converters/`. La misura è del 29/11 (`main` a 0ea6f358, run fino a bd353021 delle 08:26); la prova in locale è del 3/12. Letti i log del passo «Piante delle città allineate ai programmi» in 263 run di CI su `main` dal 23/10 al 29/11 (il passo non è mai stato rosso: il `continue-on-error` fa risultare `success` anche un passo fallito nell'API, quindi la misura è sulle righe `##[error]` e sulla riga «3 piante allineate»). Tre run di `main` rossi, tutti l'8/11 mattina, per l'installazione di typst e di mise, non per le piante. Togliere `continue-on-error` non cambia i tempi: mediana 11 s del passo, 751 s del job. Dal 29/11 al 3/12 i run non sono stati riletti. `converters/` nel §2 diceva ancora testing dal 23/10 mentre ADR-0099 e P9 dicono stable dall'8/11: corretto.
+- **Trovato nel repo:** `plans/esperimenti/promozioni-2026-11-27/MISURE.md` · `plans/esperimenti/promozioni-2026-11-27/passi-main.tsv` · `.github/workflows/ci.yml` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
+- **Solo qui:** i log di CI scaricati con `gh api` non stampano la versione di GEOS (il wheel 2.2.0 ne porta una sua; in locale 3.14.1), quindi «versioni di GEOS viste» non ha un numero di CI. Il merge e l'ok del DM sulla PR sono del coordinatore. Si torna indietro con un revert (ADR-0099 punto 4).
+
+### MS-0289 · 2026-12-03 · R-020: l'effort si fissa nel frontmatter solo dove il banco lo ha misurato
+
+- **Data:** 2026-12-03
+- **PR:** #604
+- **ADR:** ADR-0165, ADR-0158
+- **Nodo:** R-020
+- **Temi:** effort agenti banco haiku costo scala-modelli
+- **Origine:** lotto 3 del thread «Ridurre il consumo di contesto nei thread».
+- **Testo:** `effort: low` su `art-director`, `cartografo`, `impaginatore`, `piattaforma` e `regolista`. `max` è vietato dal test (valori ammessi: low, medium, high, xhigh), e frontmatter e `plans/contesto/effort.json` devono coincidere. Gli agenti sonnet e opus non cambiano: non sono stati misurati sul proprio modello a effort diversi. `lettore-a-freddo` resta senza effort.
+- **Verifica:** banco 2026-11-29 con `prove_skill.py esegui --effort`, 3 casi per cella (5 per `sincronizzatore-giocato`). I cinque agenti a low: 1,00 come la baseline, 0,021-0,029 $ per 3 casi contro 0,031-0,112 $. `lettore-a-freddo` a low da 1,00 a 0,83. `max` su haiku: `autore-documenti` 0,63 per 0,76 $, `custode-canone` 0,00, `sviluppatore` 0,50, `autore-master` 0,67, da 10 a 20 volte il costo di medium. Pytest `test_agenti`, `test_agents_conf`, `test_scala_modelli` 23 passati; `gate_locale --pre-push` 57 passi, 0 rossi. Limite: n=3, rumore alto.
+- **Questioni aperte:** haiku a medium ha dato 1,00 su `autore-prosa-gioco` e 0,92 su `autore-master`, sotto il loro modello attuale. Serve un banco più grande prima di toccare i modelli (R-021 o un nodo successivo). Il nodo non è [x] finché manca il Visto della PR.
+
+### MS-0290 · 2026-12-03 · L'assedio di Rethmar comincia al Day 43 e dura tre giorni
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **Nodo:** R-151
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar cronologia march clock palio torneo cisterna orda loxo centauri
+- **Origine:** domande di Jfs del 3/12 e quattro card; thread R-151.
+- **Testo:** il 40 della Fase 1 veniva solo da DM-QUICKSTART-ARC09 e P3-ARMATE-SYNC §5; `state.yaml` dice 42. Jfs ha scelto arrivo al Day 42 e Fase 1 al Day 43, assedio in tre giorni locali, orda +190, cinque filoni più una missione breve, Palio Day 34-38 dopo il Torneo col gruppo unito, Cisterna nel Giorno d'assedio 2. Hella è viva sul ramo di gruppo: `state.yaml` di main (riga 188) è indietro rispetto a quel ramo.
+- **Verifica:** `python3 scripts/validate_docs.py`; dati con file e riga nella coda `/mnt/project-files/memoria-storica-coda/Ricalcolare la cronologia fino all'assedio di Rethmar.md`.
+- **Questioni aperte:** `state.yaml`, state.md, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC aspettano il merge della #591; le incoerenze elencate in ADR-0164 restano. Il numero MS-0290 è provvisorio fino al merge.
