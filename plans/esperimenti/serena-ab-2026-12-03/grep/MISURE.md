@@ -100,7 +100,7 @@ Distribuzioni dove la media inganna:
 - La verifica di T1 è lasca: controlla che la risposta nomini il file e dia un
   numero di due o tre cifre, non che le righe siano giuste.
 - Un solo giorno e un solo commit; nessun confronto con Serena nello stesso
-  giro. Il confronto con Serena sta nell'esperimento della #620.
+  giro. Il confronto con Serena sta nell'esperimento della #620 e nella sua decisione, [ADR-0168](../../../adr/ADR-0168-serena-non-si-adotta-in-claude-code.md).
 
 ## Come si rilancia
 

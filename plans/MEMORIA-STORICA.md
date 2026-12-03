@@ -3376,6 +3376,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` · `.serena/project.yml` · `AGENTS.md` · `scripts/misura_contesto.py`
 - **Solo qui:** le misure di Serena e Headroom sono state fatte nel thread, fuori dal repo; la prova di Headroom non ha usato il modello di testo e non ha misurato l'effetto sui prefissi di cache; `LICENSES.md` dell'addestramento dei pesi di Headroom non è stato letto (ADR-0019); la discussione #969 di Headroom (token non compressi con abbonamento Pro) è riportata, non verificata; i 23.800 chiamate dei thread C sono una stima.
 
+
 ### MS-0296 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
 
 - **Data:** 2026-12-03
@@ -3400,7 +3401,93 @@ repo scritto con altre parole.
 - **Verifica:** `python3 scripts/gate_locale.py --pre-push`, 58 passi verdi.
 - **Questioni aperte:** il 9.940 contro 9.400 è risolto con il ricalcolo degli scenari di CALCOLI §6 dalla base 8.390 del ledger (la card diceva 8.490: da dire a Jfs); `state.yaml`, state.md e il dossier hanno ancora le cifre vecchie, in attesa della card; Fase 0 «T-1» in ARMATE-SYNC; convoglio Dauth Day 33/36 e Torre Day 30/35. Il numero MS-0297 è provvisorio fino al merge.
 
-### MS-0298 · 2026-12-03 · «Parti da grep» non fa risparmiare token: nessun effetto misurabile, la frase non si adotta
+### MS-0298 · 2026-12-03 · Gli indizi e gli echi per PG entrano nella prosa pura dell'hook (R-006, prima metà)
+
+- **Data:** 2026-12-03
+- **PR:** #510
+- **ADR:** ADR-0146 ADR-0158
+- **Temi:** vincolo skill hook prosa pura HINT ECHI schede PG indizi echi
+- **Origine:** card cmsg_019sykApdKEBBe8D8NJyiFEG8p46Es2vSw8cEZTqs8mFiY, risposta di Jfs del 3/12
+- **Testo:** Il P2 che Codex aveva trovato sulla #510: l'hook `vincolo_skill.py` non fermava la scrittura di file di indizi ed echi senza la skill di stile, perché `PROSA_PURA` non li nominava. Su card Jfs ha scelto «Solo le schede per PG», la consigliata: il modello copre `homebrew/sessione-*/NN-HINT-*.md` e `NN-ECHI-*.md`, cioè i 12 file letti dal giocatore. Le tre tabelle DM `CONSEGUENZE-ECHI` restano file misti, dove l'hook guarda solo se il testo nuovo ha un box. Misura: `git ls-files | grep -E "HINT|ECHI"` dà 15 file.
+- **Questioni aperte:** la seconda metà di R-006, il file temporaneo di `cricchetto_prosa.py` che perde il contesto del modulo PF1e.
+
+### MS-0299 · 2026-12-03 · R-155: i motori GPU gratuiti si orchestrano con uno scheduler piccolo e nostro
+
+- **Data:** 2026-12-03
+- **PR:** #614
+- **ADR:** ADR-0167
+- **Temi:** gpu orchestratore kaggle modal lightning zerogpu scheduler failover token skypilot dstack controllo settimanale
+- **Origine:** riga del 2026-12-03 «R-155 (proposto come «R-050b»)» in `plans/CHANGELOG.md`
+- **Testo:** Il confronto cieco di R-050 ha bisogno di una GPU e i motori gratuiti hanno regole diverse (Kaggle 30 ore a settimana, Modal 30 $ al mese con carta, Lightning 5 crediti, ZeroGPU 5 minuti al giorno). Jfs ha scelto un orchestratore con adattatori dietro una sola interfaccia e uno scheduler piccolo nostro, non SkyPilot né dstack: SkyPilot non ha Kaggle né Lightning e lavora su VM, dstack chiede un server con stato. Lo scheduler filtra per VRAM, durata e quota, ordina per costo e coda e ripiega sul motore successivo; un confronto cieco ha il motore fisso e non ripiega mai. I token stanno in un file di Jfs fuori dal repo. Il controllo settimanale rilegge poche pagine di quote e propone su card, senza cambiare niente.
+- **Trovato nel repo:** `scripts/gpu_orchestra.py` · `scripts/tests/test_gpu_orchestra.py` · `plans/adr/ADR-0167-i-motori-gpu-gratuiti-si-orchestrano-con-uno-scheduler-piccolo-e-nostro.md`
+- **Solo qui:** il nome «R-050b» non è leggibile dal registro del piano (`RE_NODO` vuole `R-\d+`), quindi il nodo è R-155 con `Dip: R-050`. Le quote nei profili sono stime scritte nel codice: Modal 2.430 minuti dal listino (30 $ a 0,74 $ l'ora) e Lightning 380 minuti con un credito a un dollaro, non verificato.
+- **Verifica:** `python3 -m pytest scripts/tests/test_gpu_orchestra.py -q` passa (42 test, senza rete, con adattatori finti e un guardiano sul socket).
+- **Questioni aperte:** nessun adattatore è mai stato eseguito su un servizio vero; Kaggle è letto dall'aiuto della CLI 2.2.5; Modal è scritto dalla conoscenza dell'SDK; Lightning è scheletro e ZeroGPU bozza; nessun tempo GPU misurato; il controllo settimanale non è agganciato a un job pianificato (comando pronto: `python3 scripts/gpu_orchestra.py controllo-settimanale --salva`).
+
+### MS-0300 · 2026-12-03 · R-117, primo lotto: `memoria_storica.py` ha un tetto di default sull'uscita
+
+- **Data:** 2026-12-03
+- **PR:** #617
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** memoria storica uscita tetto limite pagina token contesto thread mcp json
+- **Origine:** richiesta del coordinatore del 3/12, dopo la misura del thread Serena: lanciare `memoria_storica.py` senza argomenti costava circa 135.000 token di contesto.
+- **Testo:** `--limite N` mostra le N voci più recenti (10 per il testo e per `--json`, 50 per `--elenco`, 0 = tutte); `--pagina P` va alle voci prima (1 = le più recenti). Quando taglia, una riga in testa e una in coda dicono quante voci ci sono; in `--json` l'uscita è solo l'array, tetto 10 anche con `--elenco`, senza avviso nemmeno su stderr perché il server MCP accoda lo stderr allo stdout e il JSON non si leggerebbe più (trovato dalla revisione di Sourcery); `--limite` e `--pagina` entrano negli argomenti del manifest, così anche il server MCP può sfogliare. `--limite 0 --pagina 2` esce 2. `--check`, `--confronta-memoria`, `--tetto-memoria` e le funzioni importate da altri moduli non cambiano. Lo standard seguito è quello di `gh ... list --limit`, `journalctl -n`, `git log -n`. L'aggiornamento è nell'ADR-0127, senza ADR nuovo perché i numeri da 0167 sono presi da PR aperte.
+- **Verifica:** caratteri d'uscita prima e dopo: nessun argomento 548.662 → 16.341, `--json` 1.131.465 → 33.477, parola `memoria` 154.407 → 23.888, `--elenco` 23.481 → 4.495, `--tema memoria` 25.570 invariato (non taglia). 40 test in `test_memoria_storica.py` (erano 18), 110 con custode e coda, 42 su manifest e MCP.
+- **Decisioni:** il tetto è di default e si alza con `--limite 0`; il tetto del server MCP (`TETTO_OUTPUT`, 256 KiB) non si tocca in questo lotto.
+- **Questioni aperte:** il tetto MCP: un `--limite 0 --json` oltre 256 KiB arriva ancora troncato e non valido. Il nodo R-117 resta `[ ]`: gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti.
+
+### MS-0301 · 2026-12-03 · R-054 ondata 3: hook e collegamenti di Collana e Durik
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** collana durik artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `00_Collana_S0_I_Semi_DM.html`, `01_Collana_Radicata_DM.html`, `02_Durik_Guardiano_di_Pietra_DM.html`, `03_Collana_S2_Fiorita_DM.html` e `04_Collana_S3_Foresta_che_Cammina_DM.html` (cartella `PG/Artefatti/Artefatti-Pg/Hella/`). La S0 resta solo DM per scelta: la matrice dice che allo stadio 0 la Collana non esisteva (r.77-78), quindi niente pagina giocatore. Le revisioni dei piè di pagina (r3, r6, r3, r4, r4) non sono alzate, come nella #583; se alzarle è una decisione aperta con il coordinatore. 10 punti INFERRED, due per pagina, scritti come domande per il DM. Fonti: i log delle sessioni 4-6 e `state.md` stanno solo sul ramo di gruppo, la scheda del prezzo del debito sta fuori dal repo (`/mnt/project-files`). Deroga R-100 dichiarata come nelle PR precedenti.
+- **Verifica:** misure uguali prima e dopo: validate_prosa, validate_lingua (13 avvisi di virgolette dritte, già presenti), ciclo_prosa 0 segnalazioni su 5 pagine, validate_pg, controlla_marche, cricchetto_prosa, `test_versioni_artefatti.py` 5 passed. Il cricchetto non vede prosa nuova in questi HTML. Prosa passata da autore, lettore a freddo e custode del canone.
+- **Questioni aperte:** fuori perimetro, non toccate. `state.md` di main è indietro (Hella morta, E-07g assente); `state.md` del ramo di gruppo cita «DEF-4 §1-bis», che non esiste (le sezioni vere sono la Scena 5 e il §7). P1A §4 contro D17 (1d4 Treant, GS 8). P2B §4.1 contro §2-bis (il rito viene prima di Dauth). P3-MYTHAL-FOCUS, PG 1 e PG 4, contro il log 4 (dono di deflessione, −1 CA, slot pieni). P1B e P1C hanno ancora quattro semi, e «Damarath» è il vecchio nome di Rethmar. La sezione «Ramo C» di Durik è superata dal quarto ramo. Un riferimento a `P1B-COMPLETO.md`, che sta in `-maps.md`. HOOKS-Hella §2.5, giorno 25.
+
+### MS-0302 · 2026-12-03 · R-054 ondata 4: hook e collegamenti dei Bracieri, duplicati della scheda 05 in _ARCHIVIO
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** bracieri artefatti hook pagine-dm archivio duplicati tordek
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti); coordinatore, 3/12, per i duplicati.
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `Tordek/00_Bracieri_S0_Dormienti_DM.html`, `04_Bracieri_Gemelli_Scheda_PG_Fuoco_DM.html`, `05_Bracieri_Gemelli_Scheda_PG_Completa_DM.html` e `06_Bracieri_S3_Chiavi_della_Forgia_DM.html`. Solo aggiunte (+18, +16, +23, +19 righe nel diff finale; +18/+17/+25/+21 prima della revisione di lettura). Nessuna pagina giocatore toccata. 12 punti INFERRED con domanda e base: 5 in S0, 2 in 04, 2 in 05, 3 in 06.
+- **Decisioni:** (1) i due duplicati «05_..._Completa Final.html» e «copy 2.html» passano con `git mv` in `Tordek/_ARCHIVIO/duplicati-05-2026-12-03/`, scelta del coordinatore e reversibile; i rimandi sono corretti in `ARTEFATTI-MATRICE-VERSIONI.md` r.208, `05b_Bracieri_Salto_Fiammeggiante.md` r.98 e `ARTEFATTI-AUDIT-POTERI-2026-09-25.md` r.254. I rimandi dei piani storici ai duplicati restano com'erano. (2) Hook solo nelle pagine DM, come nelle ondate 1b-3. (3) Revisioni degli artefatti non alzate, come nella #583. (4) Fauci di Palude nel 1372 è il discendente di quello del viaggio a mille anni fa (ARC-08). (5) La tiefling salvata di `02_...` r.14 è Ysolde, poi Therysol: INFERRED, da confermare con Jfs.
+- **Verifica:** `validate_prosa --documenti` 0 oltre soglia sui cinque file; `ciclo_prosa` 0; `validate_lingua` 715 file, 0 refusi; `controlla_marche --base origin/main` ok; `test_versioni_artefatti.py` 5 passati; `cricchetto_prosa` 0 file peggiorati. La matrice delle versioni non registra i contenuti degli hook e cambia solo per i duplicati.
+- **Questioni aperte:** il dono versato (DEF-4 r.3797-3798 e log della sessione 4 dicono sì, `campaign/state.md` r.380 no); requisito di attacco dei Bracieri con BAB +10 (Guerriero 4/Monaco 9) contro +11; Rihan, ex githzerai o umano della cella Zhentarim di Dauth; l'offerta di Varis contro il requisito della fede (sigillo); chi ha letto Xal'thor; Clock dell'Orbe e orologio della Chiave, un contatore o due; chi prende l'orologio in ARC-10, che non ha ancora un file. Le incongruenze fuori perimetro sono nel file di coda `memoria-storica-coda/Allineare la scheda della Corona allo stadio 3.md`.
+- **Trovato nel repo:** `PG/Artefatti/Artefatti-Pg/Tordek/_ARCHIVIO/duplicati-05-2026-12-03/` · `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md`
+- **Solo qui:** il confronto dei duplicati con la «Completa» (58 righe diverse per «Final», 843 per «copy 2») è stato fatto nel thread; il numero MS è provvisorio fino al merge della #618, che usa MS-0295 già occupato su main.
+### MS-0303 · 2026-12-03 · R-154: `--stato` e `--ordine` nominano lo stesso prossimo nodo
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-154
+- **Temi:** piano_ripresa stato ordine pronti rientro visto
+- **Origine:** prova a freddo R-127 (3/12), lacune 2 e 3: `--stato` nominava R-005, `--ordine` R-142; R-142 e R-143 risultavano pronti con la PR già su main.
+- **Testo:** i «Prossimi pronti» di `--stato` erano la lista di `metriche()` in ordine di id e troncata a 6, con R-144 già `[~]`. Ora sono ordinati con `chiave_ordine` (il campo `Ordine`), senza i `[~]`, e i nodi con una PR entrata senza «Chiude: sì» stanno in una riga a parte. `--ordine` li marca nella sequenza concordata. `stato()` e `ordine()` prendono `lavoro` da `lavoro_in_git`; senza git (clone non leggibile) si comportano come prima.
+- **Verifica:** due test nuovi (classe `StatoEOrdine`); sul registro vero `--stato` dà R-125, R-126, R-127, R-081, R-005, R-006 e `--ordine` ha lo stesso inizio, con R-142 marcato «serve il Visto».
+- **Questioni aperte:** il numero MS-0303 è provvisorio (MS-0296 è di R-153, #602, su main): chi unisce per secondo rinumera. L'elenco di `--stato` mostra ancora R-081, R-005 e R-006 oltre R-127: seguono `Ordine`, non sono un errore.
+
+### MS-0304 · 2026-12-03 · Serena non si adotta in Claude Code, resta in OpenCode
+
+- **Data:** 2026-12-03
+- **PR:** #620
+- **ADR:** ADR-0168 ADR-0160 ADR-0158 ADR-0099
+- **Temi:** contesto serena mcp piattaforma prova misura thread
+- **Origine:** riga del 2026-12-03 «Prova A/B di Serena in Claude Code» in `plans/CHANGELOG.md`
+- **Testo:** Prova prevista dal punto 2 di ADR-0160, eseguita il 3/12 con Claude Code 2.1.335, sonnet, `claude -p` in stream-json, tre bracci su worktree di main (A senza Serena, B con Serena 2.1.0, C con Serena e un'istruzione a usarla, `ToolSearch` consentito) e quattro compiti sul codice. Esecuzioni 28, jsonl conservati 22 (A 8, B 6, C 8); i 6 del braccio C mancanti sono stati sovrascritti. Medie in token sui conservati, T1 A 113.996, B 114.182, C 114.296; T2 229.438, 229.688, 172.085; T3 357.681, 355.031, 360.080; T4 A 268.580, C 204.786. B contro A tra -0,7% e +0,2%; C contro A +0,3%, -25,0%, +0,7%, -23,8%. Nessun tool di Serena chiamato, quindi i cali del C sono variazione di percorso (T2 quattro turni invece di cinque, T4 scarto doppio dentro A). Costo di avvio identico (36.400 token), istruzioni MCP da 87 a 140 token, tool differiti: +53 token fissi, non 3,6k. Serena riscrive `.serena/project.yml` a ogni avvio. Costo della prova 2,95 dollari sui 22 jsonl. Verdetto: regola di ADR-0160 non soddisfatta, Serena resta in OpenCode. Il titolo della squash di #548 dice ADR-0159 ma il file è ADR-0160.
+- **Trovato nel repo:** `plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md` · `plans/esperimenti/serena-ab-2026-12-03/MISURE.md` · `AGENTS.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
+- **Solo qui:** i jsonl grezzi (2,7 MB) stanno in `/mnt/project-files/serena-ab-2026-12-03/grezzi/`, non nel repo; i 6 run del C sovrascritti non hanno traccia oltre il conteggio degli strumenti; le soglie del contatore durante la prova (settimana 0,36-0,37, cinque ore 0,39-0,46).
+- **Questioni aperte:** l'effetto della sola frase «non leggere file interi» sul consumo, senza Serena, con almeno 5 ripetizioni per braccio; qualità dei risultati non confrontata; file piccoli e un solo modello.
+
+### MS-0305 · 2026-12-03 · «Parti da grep» non fa risparmiare token: nessun effetto misurabile, la frase non si adotta
 
 - **Data:** 2026-12-03
 - **PR:** —
@@ -3410,4 +3497,4 @@ repo scritto con altre parole.
 - **Origine:** richiesta del coordinatore, come controllo senza Serena al confronto di ADR-0160.
 - **Testo:** due bracci senza Serena, A di controllo e G con la frase «cerca con Grep il nome del simbolo e leggi solo l'intervallo di righe che serve». Quaranta run su quattro compiti di codice in `scripts/misura_contesto.py`, sonnet, stesso commit `6f038ac6`. Totale A 4.812.630, G 4.721.647 token (-1,9%), IC95 bootstrap da -10,1% a +5,6%: nessun effetto affidabile. Venti run su venti corretti per braccio. T1 e T2 pari (+0,1% e +0,2% di mediana), T3 -1,2% di mediana (la media -15,7% viene da un valore di A a 540.900), T4 +23,9% di mediana, peggio con G. La frase non si adotta come regola; non si conclude che `grep` sia peggio di altro.
 - **Verifica:** tabella, distribuzioni e comando di rilancio in `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`; grezzi (4,9 MB) in `/mnt/project-files/serena-ab-2026-12-03/grep/grezzi/`, fuori dal repo.
-- **Questioni aperte:** cinque ripetizioni, un solo modello, compiti sintetici su un file; la causa del +23,9% di T4 non è cercata (due run a campione non confermano l'ipotesi del `sed`). Il confronto con Serena è nell'esperimento della #620, non qui. Il numero MS-0298 è provvisorio fino al merge.
+- **Questioni aperte:** cinque ripetizioni, un solo modello, compiti sintetici su un file; la causa del +23,9% di T4 non è cercata (due run a campione non confermano l'ipotesi del `sed`). Il confronto con Serena è nell'esperimento della #620, non qui. Il numero MS-0305 è provvisorio fino al merge.
