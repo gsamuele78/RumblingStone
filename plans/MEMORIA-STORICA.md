@@ -3356,7 +3356,7 @@ repo scritto con altre parole.
 ### MS-0294 · 2026-12-03 · R-153: i motori GPU gratuiti si orchestrano con uno scheduler piccolo e nostro
 
 - **Data:** 2026-12-03
-- **PR:** —
+- **PR:** #614
 - **ADR:** ADR-0167
 - **Temi:** gpu orchestratore kaggle modal lightning zerogpu scheduler failover token skypilot dstack controllo settimanale
 - **Origine:** riga del 2026-12-03 «R-153 (proposto come «R-050b»)» in `plans/CHANGELOG.md`
