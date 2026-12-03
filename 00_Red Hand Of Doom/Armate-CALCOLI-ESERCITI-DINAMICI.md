@@ -289,3 +289,7 @@ al **Day 43**, primo Giorno d'assedio (ADR-0164).
   manuale o script a parte).
 - La refugee flow table in v1 è integrata qui (§5.1) e in
   `Armate-SINCRONIZZAZIONE-CAMPAGNA.md` con waypoint AP corretti.
+
+<!-- storico -->
+R-151, 3/12/2026 (ADR-0164): assalto spostato al Day 43 (arrivo Day 42), cifre di Starsong +120, Dauth +300 e Ghostlord +1.000 dalle scelte di Jfs; §6 ricalcolato (Worst ~11.300). Baseline ~9.400 in attesa di card.
+<!-- /storico -->
