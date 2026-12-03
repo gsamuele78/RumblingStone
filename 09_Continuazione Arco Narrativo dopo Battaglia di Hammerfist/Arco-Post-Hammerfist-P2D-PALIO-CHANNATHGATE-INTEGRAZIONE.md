@@ -113,11 +113,7 @@ marcia: arrivano a Rethmar al Day 40 e hanno tempo fino al **Day 43** (Giorno d'
 Fase 1; l'orda arriva al Day 42) per schierarsi. Se i PG vincono **dopo** il Day 38, i rinforzi **arrivano a
 Giorno 2-3** (metà effetto) invece che al Giorno 1.
 
-**⚠️ Costo del calendario.** Le sedute canoniche del Consiglio di Rethmar cadono
-**Day 30 / 33 / 35** (`Consiglio_Rethmar.md`). Col gruppo al Torneo (Day 30-32) e poi al
-Palio (Day 34-38) i PG **saltano la Seduta 2 (Day 33)**, quella del voto difesa/resa: si
-tiene senza di loro (delegati: Lorana/Thorik via lettera) e **l'esito del Palio** è la
-leva che riapre il voto. Senza Palio il voto va a RESA e c'è il 35% di rottura del Mythal.
+**⚠️ Costo del calendario.** Le sedute del Consiglio di Rethmar cadono ai **Day 29 / 33 / 39** (`Consiglio_Rethmar.md`, scelta di Jfs del 3/12). Il Torneo (Day 30-32) e il Palio (Day 34-38) stanno in mezzo: i PG giocano la Seduta 1 (Day 29) e la Seduta 3 (Day 39) e **saltano solo la Seduta 2 (Day 33)**, quella del voto difesa/resa. La Seduta 2 **si risolve da sola** da ciò che i PG hanno già toccato (azioni della Tabella Impatti, reputazione, favori, esiti di Dauth; regola in `Consiglio_Rethmar.md`). Al ritorno **Maester Pyriel** li cerca e li informa. L'**esito del Palio** resta la leva che riapre il voto. Senza Palio il voto va a RESA e c'è il 35% di rottura del Mythal.
 
 | Giorni | Che cosa succede |
 |---|---|
@@ -212,11 +208,7 @@ L'esito del Palio entra nella **matrice VP canonica** delle Fasi 0–4 così:
 
 ### 4.4 Nota di allineamento canone (Day-42 shift)
 
-`Consiglio_Rethmar.md` chiama ancora la **Seduta 3 "Day 35 (Notte dei Drow)"** — è un
-residuo pre-shift: col March Clock aggiornato la **Notte dei Drow è al Day 40**,
-l'arrivo dell'orda al **Day 42** e il primo assalto al **Day 43**. Leggi la Seduta 3 come **"Day 35 — emergenza pre-assedio"**
-(razionamenti, evacuazioni, riserve) e sposta la risposta alla Notte dei Drow alla sera
-del **Day 40**. Il veto di Halveth e il bonus Lorana (+4 guardie) si applicano lì.
+`Consiglio_Rethmar.md` ora mette la **Seduta 3 al Day 39** (rientro dei PG, vigilia della Notte dei Drow), la Seduta 1 al **Day 29** e la Seduta 2 al Day 33 senza i PG. La **Notte dei Drow è al Day 40**, l'arrivo dell'orda al **Day 42** e il primo assalto al **Day 43**. La risposta alla Notte dei Drow si gioca la sera del **Day 40**. Il veto di Halveth e il bonus Lorana (+4 guardie) si applicano lì.
 
 ---
 
