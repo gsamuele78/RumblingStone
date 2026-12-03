@@ -85,6 +85,9 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-03 | IMMAGINI-PROMPT | #519 chiusa: entra solo il fix dei pesi vietati, ADR-0150 e la norma P1-P9 no | `PESI_VIETATI` nomina anche `klein-base-9b` e `klein_base_9b`, che il cancello sui pesi non vedeva: il… |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-033, volume dell'arco 07 rigenerato per la lettura | Colophon del volume da v1 (19/11) a v1.4 (3/12), HTML rigenerato da main; PDF di volume (293 pp) e serata «Resurrezione» (182 pp) in… |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-119, gli automatismi del piano dichiarati in unstable | Gli automatismi del piano (`piano_ripresa.py`, l'hook del Nodo, `piano.yml`) sono in unstable dal 2026-12-02, data del merge della #560. Sulle ultime dieci cor… |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 1b, «Hook e collegamenti» nelle pagine DM di Corona S3 e Aegis S1 | Due sezioni solo DM con agganci per avventure future e collegamenti agli archi, ognuno con file di fonte; 6 punti INFERRED dichiarati. Letta a freddo, rilievi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-146, i nodi da avviare insieme con `--paralleli N` | `--paralleli N` sceglie fino a N nodi pronti nell'ordine di `--ordine`, senza nodi già presi, dipendenze reciproche o file in comune, col tetto del verdetto di… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-145, l'hook del Nodo legge anche la riga rientrata | Correzione di R-100: `RE_NODO` diventa… |
 | 2026-12-03 | LEVEL-DESIGN-E-INQUADRATURA | R-059, INDEX e piano dicono lo stesso stato | La riga di INDEX diceva «pianificato 0%», il piano «in corso» in testa e «0%» nella riga di stato: ora tutti e tre dicono 🟡 in corso, 43% (3 lotti su 7 chiusi… |
@@ -93,14 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-138, prova a secco della distribuzione su EarlRagnar78 | Workflow a mano con `dry_run` obbligatoriamente vero: legge il repo di destinazione con il token della seconda App, controlla auto-merge, squash e regole di ma… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-143, il piano senza falsi allarmi, cron separati e riepilogo nella issue | «Piano contro git» legge i trailer: 5 falsi positivi tolti. Riconciliazione lunedì 06:30 UTC e promozione ogni giorno 05:00 UTC, riepiloghi nella issue «Stato… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-142, Visti in ordine e README con un solo scrittore | `--visto` esce 3 se una dipendenza è aperta; una PR di Visto alla volta; il blocco del README lo riscrive il job `readme` su main e non si controlla più nelle… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-100, il cancello degli agenti chiede il nodo | Push e PR di un thread con la catena scritta si fermano (uscita 2) se nessun messaggio ha la riga «Nodo:», con il messaggio di rientro e `--rientro`; rilevator… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-138, il ramo di archivio sta su EarlRagnar78 | Correzione di un'attribuzione: i 1.254 commit sono di gsamuele78 e non si spostano; ciò che la prima PR toglie dall'albero di EarlRagnar78 sono i suoi 15 commi… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-133, R-134, R-137..R-141 e campo Ordine | Sette nodi nuovi (riscontro SRD e PF1e per tutti i sistemi, ritiro dei passi CI, allineamento con EarlRagnar78, `--colloca`, thread e piano, chiusura di un nod… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 279 voci, l'ultima MS-0279 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 283 voci, l'ultima MS-0283 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
