@@ -3494,6 +3494,6 @@ repo scritto con altre parole.
 - **Nodo:** R-155
 - **Temi:** gpu orchestra kaggle modal lightning carta di credito
 - **Origine:** Jfs, 3/12 22:52: «non voglio motori che vogliono la mia carta di credito». Il kernel R-050 non era in coda: era completo (6 immagini su 6, 1.220 s su due T4 da 15 GB; 25-50 s a 1536x864 e 42-47 s a 2304x1296 con il distillato, 358-376 s con il base; picco 9,4-13,3 GB).
-- **Testo:** tolti dall'orchestratore le classi `Modal` e `Lightning` e `scripts/gpu_orchestra_apps/modal_app.py`; restano Kaggle e ZeroGPU (bozza). Un test esige `costo=0` per ogni motore predefinito. ADR-0167 emendata (regola 8), piano, indici e manifest aggiornati.
+- **Testo:** tolti dall'orchestratore le classi `Modal` e `Lightning` e la cartella delle app Modal; restano Kaggle e ZeroGPU (bozza). Un test esige `costo=0` per ogni motore predefinito. ADR-0167 emendata (regola 8), piano, indici e manifest aggiornati.
 - **Verifica:** 43 test verdi. `lancia`, `stato`, `scarica` su Kaggle con un kernel minimo e il token di Jfs: esito completo, `prova.txt` scaricato, stato `scaricato`. Il kernel R-050 grande era stato inviato a mano con la CLI, non da `lancia`.
 - **Questioni aperte:** `usato_min` nello stato è la durata stimata, non misurata; ZeroGPU non provato; il numero MS-0305 è provvisorio, chi unisce per secondo rinumera.

@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, Modal e Lightning escono dall'orchestratore (chiedono la carta), Kaggle… | Restano Kaggle e ZeroGPU; cancellato `gpu_orchestra_apps/modal_app.py`; 43 test verdi; prova vera su Kaggle con un kernel minimo, esito completo |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, Modal e Lightning escono dall'orchestratore (chiedono la carta), Kaggle… | Restano Kaggle e ZeroGPU; cancellata la cartella delle app Modal; 43 test verdi; prova vera su Kaggle con un kernel minimo, esito completo |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, il controllo settimanale dei motori GPU entra nel job del lunedì | Jfs ha scelto su card «Sì, nel job del lunedì»: `gpu_orchestra.py controllo-settimanale` gira nel job `lunedi`, mette rapporto e proposte nel riepilogo della i… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-154, `--stato` allineato a `--ordine`, con i pronti già su main esclusi | «Prossimi pronti» di `--stato` segue l'ordine di `--ordine`, salta i nodi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 4, «Hook e collegamenti» nelle quattro pagine DM dei Bracieri e i… | Quattro sezioni solo DM con agganci e fonti, 12 punti INFERRED dichiarati. «Final» e «copy 2» spostati con `git mv`, rimandi corretti in matrice, 05b e audit p… |
