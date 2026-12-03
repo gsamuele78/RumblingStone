@@ -3197,14 +3197,14 @@ repo scritto con altre parole.
 - **Verifica:** `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale unstable. `gh run list --workflow piano.yml --branch main --limit 10` al 3/12 alle 07:35 UTC: nove corse verdi e una rossa, la manuale 47054628196 («Issues has been disabled in this repository», HTTP 410, in `piano_issue.sh`). Sulla #581 il controllo «Registro, README e nodo della PR» è rosso una volta, giustamente: la PR cambiava R-144 e dichiarava R-146.
 - **Questioni aperte:** la conta dei falsi allarmi parte oggi da zero e non ha ancora una misura mensile (R-114). Le issue disattivate rompono due passi di `piano.yml` finché Jfs non risponde alla card.
 
-### MS-0281 · 2026-12-03 · R-144: la soglia del contatore dei token sale all'80%
+### MS-0281 · 2026-12-03 · R-144: la soglia del contatore dei token è quella di Jfs, 70% della settimana
 
 - **Data:** 2026-12-03
 - **PR:** —
 - **ADR:** ADR-0163
 - **Nodo:** R-144
-- **Temi:** contatore token soglia budget quota abbonamento
-- **Origine:** Jfs, 3/12: l'abbonamento costa 100 € al mese e questo progetto deve stare all'80% di quel valore, per lasciare spazio ad altri progetti.
-- **Testo:** la soglia del verdetto di `contatore_token.py` passa da 0,70 a 0,80, scritta in `DEFAULT` e in `plans/contesto/consumi.json` con il campo `soglia_fonte`, che il verdetto stampa. Si è letta come l'80% della quota del piano, cioè del limite settimanale. L'altra lettura, 80 € di costo equivalente API, darebbe circa 21 $ a settimana, meno di un thread medio da 31,6 $: il contatore direbbe sempre ATTENDI. La lettura scelta è quella consigliata nella card a Jfs. Quattro test avevano la soglia 210 implicita (70% di 300 $) e hanno avuto le spese di input riallineate: 200 a 220, 160 a 190, 100 a 130 due volte. ADR-0163, scheda di R-144 e `scripts/README-automation.md` seguono (32 test, 80%).
-- **Verifica:** `python3 -m pytest scripts/tests/test_contatore_token.py -q`: 32 passati, 7 sottotest. Pytest su `test_contatore_token` e `test_piano_ripresa`: 121 passati.
-- **Questioni aperte:** il budget da 300 $ resta INFERRED finché `calibra` non vede un limite: l'80% si applica a una stima. Il margine di sicurezza che dava il 70% non c'è più, perché la soglia coincide con la quota del progetto. Se un limite scatta con un verdetto AVVIA, va ricalibrato il budget o abbassata la soglia. La risposta di Jfs alla card sulla lettura della quota non è ancora arrivata; ADR-0163 resta proposta.
+- **Temi:** contatore token soglia budget quota abbonamento finestra
+- **Origine:** Jfs, 3/12: l'abbonamento costa 100 € al mese e una parte va lasciata ad altri progetti. Prima ha indicato l'80%, poi alle 10:58 ha fissato le soglie: la settimana sotto il 70%, la finestra di 5 ore sotto il 75%.
+- **Testo:** la soglia del verdetto di `contatore_token.py` resta 0,70 e prende il campo `soglia_fonte`, in `DEFAULT` e in `plans/contesto/consumi.json`, che il verdetto stampa. Un passaggio intermedio della PR l'aveva portata a 0,80, con le spese di quattro test riallineate; con le soglie nuove di Jfs i test sono tornati alle spese di main e il test nuovo controlla il passaggio da 4 a 3 thread al 70% di 300 $. La finestra di 5 ore al 75% non entra qui: `get_session` dà solo lo stato della finestra, non l'utilizzo, che si legge nel `rate_limit_event` delle tracce di `claude -p` (R-152).
+- **Verifica:** `python3 -m pytest scripts/tests/test_contatore_token.py -q`: 32 passati.
+- **Questioni aperte:** il budget da 300 $ resta INFERRED finché `calibra` non vede un limite o R-152 non porta l'utilizzo misurato. La soglia limita gli avvii, non i thread già partiti: un thread avviato sotto soglia può sforare, e R-152 valuta la pausa del lavoro non urgente. ADR-0163 resta proposta.

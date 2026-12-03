@@ -84,7 +84,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-144, la soglia del contatore dei token sale dal 70% all'80% | Jfs ha detto il 3/12 che l'abbonamento costa 100 € al mese e che a questo progetto spetta l'80%: la soglia del verdetto passa da 0,70 a 0,80, con il campo… |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-144, la soglia del contatore dei token ha la sua fonte: Jfs, 70% della settim… | Jfs ha fissato il 3/12 le soglie: la settimana sotto il 70%, la finestra di 5 ore sotto il 75%, il resto della quota ad altri progetti. La soglia del verdetto… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-119, gli automatismi del piano dichiarati in unstable | Gli automatismi del piano (`piano_ripresa.py`, l'hook del Nodo, `piano.yml`) sono in unstable dal 2026-12-02, data del merge della #560. Sulle ultime dieci cor… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 1b, «Hook e collegamenti» nelle pagine DM di Corona S3 e Aegis S1 | Due sezioni solo DM con agganci per avventure future e collegamenti agli archi, ognuno con file di fonte; 6 punti INFERRED dichiarati. Letta a freddo, rilievi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-146, i nodi da avviare insieme con `--paralleli N` | `--paralleli N` sceglie fino a N nodi pronti nell'ordine di `--ordine`, senza nodi già presi, dipendenze reciproche o file in comune, col tetto del verdetto di… |

@@ -56,8 +56,8 @@ WEDNESDAY = 2
 DEFAULT = {
     "budget_settimanale_usd": 300,
     "budget_fonte": "INFERRED: stima, da ricalibrare con `calibra` al primo limite registrato",
-    "soglia": 0.80,
-    "soglia_fonte": "Jfs 3/12: abbonamento 100 €/mese, a questo progetto l'80% della quota del piano; il resto ad altri progetti",
+    "soglia": 0.70,
+    "soglia_fonte": "Jfs 3/12 10:58: la settimana sotto il 70% e la finestra di 5 ore sotto il 75% (questa con R-152); il resto della quota ad altri progetti",
     "max_thread": 4,
     "costo_medio_thread_usd": 31.6,
     "reset_settimanale": "mercoledì 07:00 UTC",
