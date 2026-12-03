@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-03 | PIATTAFORMA-DI-SVILUPPO | Prova A/B di Serena in Claude Code (ADR-0167, chiude il punto 2 di ADR-0160): t… | ✅ chiusa la prova; aperta la sola frase di istruzione, senza Serena, da provare con 5 ripetizioni |
+| 2026-12-03 | PIATTAFORMA-DI-SVILUPPO | Prova A/B di Serena in Claude Code (ADR-0168, chiude il punto 2 di ADR-0160): t… | ✅ chiusa la prova; aperta la sola frase di istruzione, senza Serena, da provare con 5 ripetizioni |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-153, l'ingresso al piano da `AGENTS.md`, `MEMORIA.md` e il CLAUDE.md dei thre… | La prova a freddo di R-127 non trovava il piano da nessuna delle tre porte (0 occorrenze di `piano_ripresa` in `AGENTS.md`). Ora le tre nominano il registro e… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 2, «Hook e collegamenti» nelle quattro pagine DM dell'Anello | Quattro sezioni solo DM con agganci e fonti, stato del gruppo dai log; 15 punti INFERRED dichiarati. Letta a freddo e dal custode del canone, rilievi applicati… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, seguito: la sveglia legge le PR e propone «dai il via / riavvia» | Ingresso `--prs` (JSON di `list_prs`) e azione `via` con gesto merge o riavvia; `manca` per PR senza `session_id`, thread bloccato con PR verde e `list_prs` tr… |

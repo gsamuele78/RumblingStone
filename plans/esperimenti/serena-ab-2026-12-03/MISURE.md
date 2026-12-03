@@ -1,6 +1,6 @@
 # Prova A/B di Serena in Claude Code, 3 dicembre 2026
 
-Chiude il punto 2 di [ADR-0160](../../adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md). L'esito e la decisione sono in [ADR-0167](../../adr/ADR-0167-serena-non-si-adotta-in-claude-code.md); qui stanno il metodo e i numeri.
+Chiude il punto 2 di [ADR-0160](../../adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md). L'esito e la decisione sono in [ADR-0168](../../adr/ADR-0168-serena-non-si-adotta-in-claude-code.md); qui stanno il metodo e i numeri.
 
 ## Metodo
 
@@ -52,3 +52,7 @@ Soglie del contatore durante la prova: settimana 0,36 a 0,37, cinque ore 0,39 a 
 ## Limiti
 
 File piccoli (13 KB), un solo modello, nessuna prova sul repo intero, due ripetizioni per cella, qualità dei risultati non confrontata.
+
+## Il file di progetto di Serena
+
+Serena 2.1.0 riscriveva `.serena/project.yml` a ogni avvio (58 righe aggiunte, 44 tolte). Il file tracciato è ora la sua uscita in formato v2, con le impostazioni del repo intatte; in un clone pulito due avvii di seguito lasciano `git diff` vuoto.

@@ -1,4 +1,4 @@
-# ADR-0167 — Serena non si adotta in Claude Code, resta in OpenCode
+# ADR-0168 — Serena non si adotta in Claude Code, resta in OpenCode
 
 **Stato**: accettata (2026-12-03)
 **Data**: 2026-12-03
@@ -45,6 +45,7 @@ Quello che si paga:
 - **Sei run del braccio C sono persi** (sovrascritti dalla ripetizione con `ToolSearch`); di quelli resta solo il conteggio degli strumenti.
 - **I dati grezzi stanno fuori dal repo**, in `/mnt/project-files/serena-ab-2026-12-03/grezzi/` (2,7 MB): chi vuole ricontare parte da lì.
 - **Il costo della prova**: 2,95 dollari equivalenti sui 22 jsonl conservati.
+- **`.serena/project.yml` è rigenerato in formato v2.** Serena 2.1.0 lo riscriveva a ogni avvio (58 righe aggiunte, 44 tolte); il file tracciato è ora quello che Serena produce, con le stesse impostazioni (`project_name`, `language_servers`, `ignored_paths`, `initial_prompt` in italiano), e un secondo avvio in un clone pulito non lo cambia più.
 
 ## Come si torna indietro
 
