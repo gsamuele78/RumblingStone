@@ -234,8 +234,8 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: la PR di un nodo dichiara i token spesi accanto al `Budget:`, e `--misura-mensile` somma stima e spesa.
   - Misura: `python3 scripts/piano_ripresa.py --misura-mensile` stampa stima e spesa per ogni nodo chiuso da gennaio 2027 (oggi non misura la spesa).
 
-- [x] **R-144** Il contatore dei token prima di avviare thread in parallelo
-  - Padre: C · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 (05:15) e coordinatore · Budget: 40 · Thread: Ridurre il consumo di contesto nei thread · Visto: #577 · fff5f39b · 2026-12-03 · coordinatore
+- [~] **R-144** Il contatore dei token prima di avviare thread in parallelo
+  - Padre: C · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 (05:15) e coordinatore · Budget: 40 · Thread: Ridurre il consumo di contesto nei thread
   - Chiusura: il coordinatore, prima di avviare da 2 a 4 thread insieme, somma il consumo suo e dei thread aperti con `scripts/contatore_token.py` e segue il verdetto (ADR-0163); la copia installata in `/mnt/project-files/consumi/` combacia con il sorgente.
   - Misura: `python3 -m pytest scripts/tests/test_contatore_token.py -q` passa (35 test); `python3 scripts/contatore_token.py verdetto 4 --registro <registro>` stampa AVVIA k o ATTENDI con il motivo; `--check-copia` esce 0. Il budget settimanale è INFERRED finché `calibra` non vede un limite vero.
 
