@@ -119,11 +119,14 @@ Palio (Day 34-38) i PG **saltano la Seduta 2 (Day 33)**, quella del voto difesa/
 tiene senza di loro (delegati: Lorana/Thorik via lettera) e **l'esito del Palio** è la
 leva che riapre il voto. Senza Palio il voto va a RESA e c'è il 35% di rottura del Mythal.
 
-```
- Day 30-32 ──── Day 33 ──── Day 34-38 ─────── Day 38 ──── Day 42 ──── Day 43
- (Torneo Dauth) (viaggio    (Palio: Tratta,    (partenza    (arrivo     (Giorno d'assedio 1,
-                 2-3 gg)     Partiti, Corsa)    rinforzi)    dell'orda)  Fase 1)
-```
+| Giorni | Che cosa succede |
+|---|---|
+| Day 30-32 | Torneo di Dauth |
+| Day 33 | Viaggio (2-3 giorni); Seduta 2 del Consiglio, senza i PG |
+| Day 34-38 | Palio: Tratta, Partiti, Corsa |
+| Day 38 | Partenza dei rinforzi |
+| Day 42 | Arrivo dell'orda a Rethmar |
+| Day 43 | Giorno d'assedio 1, Fase 1 |
 
 - Il gruppo resta unito (scelta di Jfs). Uno split-party è una variante del DM, non il caso base.
 
@@ -137,7 +140,7 @@ leva che riapre il voto. Senza Palio il voto va a RESA e c'è il 35% di rottura 
 > - **Colore**: *"Dicono che a Witchcross i druidi preparino una resistenza disperata."* (cade ~Day 35)
 > **Non usare** "le mura cadono / Rethmar brucia": contraddice il clock. E il drago **verde**
 > è **Ozyrrandion** (impegnato alla Torre Invisibile, P2A); **Tyrgarun è blu e in riserva**
-> fino alla Fase 3 : nessuno dei due bombarda granai durante il Palio.
+> fino alla Fase 3: nessuno dei due bombarda granai durante il Palio.
 
 ### 3.2 Impatto sui Clock dei Villain
 
