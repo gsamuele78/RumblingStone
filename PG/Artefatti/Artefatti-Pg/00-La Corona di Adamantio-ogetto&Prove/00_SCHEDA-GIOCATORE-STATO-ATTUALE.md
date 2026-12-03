@@ -69,7 +69,7 @@ si era perso in tutte le schede successive)*
 
 | Quando | Effetto permanente | Fonte |
 |---|---|---|
-| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **+4 CAR** · **non è più rimovibile volontariamente** finché non ha tutte e tre le gemme (salvo *Rimuovere Maledizione* CD 25) — ✅ confermato DM 2026-09-04; si è aperta **solo** per incastonare lo Smeraldo | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
+| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **+4 CAR** · **non è più rimovibile volontariamente**, nemmeno con tutte e tre le gemme (salvo *Rimuovere Maledizione* CD 25) — ✅ confermato DM 2026-09-04 e 2026-12-03; si è aperta **solo** per incastonare lo Smeraldo | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
 | **Al rito dello Smeraldo** (2026-07-31) | **−2 DES** e **+2 COS** — il Peso del Mondo accettato nel corpo | `ARC07-DEF-1` §9, Opzione B |
 
 **Il conto, in chiaro — e attenzione a non leggerlo come un malus solo.**
