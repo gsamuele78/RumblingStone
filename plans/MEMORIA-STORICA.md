@@ -3473,3 +3473,16 @@ repo scritto con altre parole.
 - **Testo:** i «Prossimi pronti» di `--stato` erano la lista di `metriche()` in ordine di id e troncata a 6, con R-144 già `[~]`. Ora sono ordinati con `chiave_ordine` (il campo `Ordine`), senza i `[~]`, e i nodi con una PR entrata senza «Chiude: sì» stanno in una riga a parte. `--ordine` li marca nella sequenza concordata. `stato()` e `ordine()` prendono `lavoro` da `lavoro_in_git`; senza git (clone non leggibile) si comportano come prima.
 - **Verifica:** due test nuovi (classe `StatoEOrdine`); sul registro vero `--stato` dà R-125, R-126, R-127, R-081, R-005, R-006 e `--ordine` ha lo stesso inizio, con R-142 marcato «serve il Visto».
 - **Questioni aperte:** il numero MS-0303 è provvisorio (MS-0296 è di R-153, #602, su main): chi unisce per secondo rinumera. L'elenco di `--stato` mostra ancora R-081, R-005 e R-006 oltre R-127: seguono `Ordine`, non sono un errore.
+
+### MS-0304 · 2026-12-03 · R-054: DES di Thorik, base 14 → 12 con la Corona → 10 dopo il rito
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** thorik des corona smeraldo artefatti schede
+- **Origine:** Jfs, 3/12 22:39 UTC, scelta A sulla card «Quale DES ha Thorik dopo Corona e rito dello Smeraldo?».
+- **Testo:** le pagine Corona a due e tre gemme (giocatore e DM) dicevano «DES 10 di partenza, 8 con la Corona, 6 dopo il rito»; sulla carta del DM la base è 14 e `PG/schede/thorik.yaml` r.16 ha già base 14, attuale 10. Corrette le quattro righe in `02_Corona_2_Gemme*.html` e `03_Corona_3_Gemme*.html` («14 di partenza, 12 con la Corona, 10 dopo il rito»); i −4 al punteggio e i −2 al modificatore restano. In `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` r.153 il «10 → 8» citato da P1 resta come storia, con una nota sui numeri della carta.
+- **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_lingua` 0 refusi.
+- **Questioni aperte:** la +4 CAR resta su card; `_ARCHIVIO/pagine-v1-2026-09-25/02_Corona_2_Gemme_DM.html` dice ancora 10 di partenza, non toccato (archivio).
+- **Trovato nel repo:** `PG/schede/thorik.yaml` r.13-16 · `plans/esperimenti/p16-inferred-2026-11-04/SCHEDE-PG-CARTA.md`
