@@ -1462,8 +1462,8 @@ Ogni truffa/rischio alza il **Sospetto** della contrada dei PG. Effetti:
 ## 4. Ganci di fine Giorno 1
 - La **prima staffetta** da Rethmar arriva sfinita: *"Terrelton è caduta da giorni — i
   profughi intasano la Dawn Way. E il Consiglio… litiga ancora."* → parte il **timer**
-  (INTEGRAZIONE §3.1; usa **solo** notizie coerenti col March Clock: al Day 27-31 l'orda
-  marcia nel Channath centrale, l'assedio è al Day 42).
+  (INTEGRAZIONE §3.1; usa **solo** notizie coerenti col March Clock: al Day 34-35 l'orda
+  marcia nel Channath centrale, l'arrivo a Rethmar è al Day 42, la Fase 1 al Day 43).
 - Un **barcaiolo dell'Onda** riconosce nei PG (o in Lorana) i volti di Hammerfist → aggancio
   all'alleanza segreta Onda~Istrice.
 - **Sal** (se P2C attivo) compare come **bookmaker** delle scommesse: offre "una pozione
@@ -1929,7 +1929,7 @@ la piazza impazzire per un cavallo senza cavaliere che taglia il traguardo.
 Se il DM vuole massima tensione: mentre i cavalli corrono, una **staffetta** irrompe —
 *"I casali del Channath centrale bruciano! L'orda sarà al Crocevia in due giorni!"* — e a
 ovest, oltre il fiume, si indovina il fumo dei razziatori worg. **Coerenza col March Clock**:
-al giorno della corsa (Day 30-31) l'orda NON è a Rethmar (arriva al Day 42) — il fumo è
+al giorno della corsa (Day 36-37) l'orda NON è a Rethmar (arriva al Day 42) — il fumo è
 delle fattorie del Channath, non della città. Non cambia le regole, ma ogni tiro pesa il
 doppio: i PG corrono **letteralmente** per decidere chi difenderà il fronte.
 
@@ -2210,7 +2210,7 @@ grigie**: nessuna contrada è del tutto pulita, nemmeno quella dei PG.
 4. Aggiorna le **quote delle scommesse** (GIORNO2 §1.3) — il libro di Sal *anticipa* i
    sabotaggi.
 5. Verifica il **timer** (staffette coerenti col March Clock, INTEGRAZIONE §3.1), il
-   **calendario consigliato Day 27-31** (rientro per la Seduta 2 del Day 33) e la
+   **calendario Day 34-38** (gruppo unito, Seduta 2 del Consiglio saltata) e la
    **deadline Day 38** per i rinforzi.
 6. In corsa: traccia le **Lunghezze** (GIORNO3-4 §4.1), un **evento di giro** (d10, §8) e
    **un'azione da bordo pista per PG per giro** (§7).
@@ -2737,7 +2737,7 @@ politiche** post-assedio. Meraviglia: quella della contrada che **ha effettivame
 
 ## 5. Patch a `campaign/state.md` (proposta)
 ```
-| 09 P2D Palio di Channathgate | ⬜ | non iniziato | Day 27-36 | 13 | esito → voto Consiglio + Meraviglia + Matrice Mythal; contrada vincente decide i rinforzi |
+| 09 P2D Palio di Channathgate | ⬜ | non iniziato | Day 34-38 | 13 | esito → voto Consiglio + Meraviglia + Matrice Mythal; contrada vincente decide i rinforzi |
 
 # §2 clock
 | Palio di Channathgate | 0/3 | vinto entro Day 38 = rinforzi/Meraviglia pieni; Day 39-40 = metà; Oca vince = RESA |
