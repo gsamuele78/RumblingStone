@@ -641,6 +641,27 @@ class TestLimiteFatti(unittest.TestCase):
     def test_limite_negativo_esce_2(self):
         self.assertEqual(self.lancia("--limite", "-1")[0], 2)
 
+    def test_limite_negativo_esce_prima_di_ogni_verifica(self):
+        orig = cc.verifica_storia
+        cc.verifica_storia = lambda *a, **k: self.fail("verifica_storia non doveva partire")
+        try:
+            self.assertEqual(self.lancia("--state", "--limite", "-1")[0], 2)
+        finally:
+            cc.verifica_storia = orig
+
+    def test_json_ha_sempre_contraddizioni_totali(self):
+        import json
+        for argv in (["--json"], ["--json", "--limite", "0"], ["--json", "--limite", "50"],
+                     ["--json", "--limite", "4"]):
+            dati = json.loads(self.lancia(*argv)[1])
+            self.assertEqual(dati["contraddizioni_totali"], 14, argv)
+
+    def test_tutto_resta_invariato(self):
+        r = _fatti_finti(14)
+        self.assertEqual(cc.testo_fatti(r, 0), cc.testo_fatti(r))
+        self.assertNotIn("Mostrate", cc.testo_fatti(r, 0))
+        self.assertEqual(cc.testo_fatti(r, 0).count("-- C"), 14)
+
 
 if __name__ == "__main__":
     unittest.main()

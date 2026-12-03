@@ -195,6 +195,97 @@ class TestUscite(unittest.TestCase):
         self.assertEqual(lancia("--uscite", str(vuota)).returncode, 2)
 
 
+class TestAttribuzione(unittest.TestCase):
+    """Un script è attribuito solo se il comando lo ESEGUE, non se lo nomina."""
+
+    def attr(self, comando: str):
+        return mc._script_di({"name": "Bash", "input": {"command": comando}})
+
+    def test_lettura_non_e_esecuzione(self) -> None:
+        for c in ("sed -n 1,40p scripts/verifica_px.py", "cat -n scripts/sveglia_coordinatore.py",
+                  "git add scripts/x.py && git commit -m y", "grep -n foo scripts/x.py | head",
+                  "python3 -m pytest scripts/tests/test_x.py", "pytest scripts/tests/test_misura_contesto.py",
+                  "python3 -c 'print(1)'", "ls scripts/"):
+            self.assertEqual(self.attr(c), (None, False), c)
+
+    def test_esecuzioni_riconosciute(self) -> None:
+        for c in ("python3 scripts/y.py a b", "python3 -I -u ./scripts/y.py", "python scripts/y.py",
+                  "bash scripts/y.py", "cd /r && python3 scripts/y.py", "FOO=1 python3 scripts/y.py",
+                  "cd /r && FOO=1 timeout 60 python3 scripts/y.py", "python3 scripts/y.py | head -50",
+                  "python3 scripts/y.py 2>&1 | tail", "cat f | python3 scripts/y.py",
+                  "python3 /home/u/RumblingStone/scripts/y.py", "(cd r && python3 scripts/y.py)",
+                  "scripts/y.py --x", "./scripts/y.py"):
+            self.assertEqual(self.attr(c), ("y", False), c)
+
+    def test_catena_va_al_primo_e_si_dichiara(self) -> None:
+        self.assertEqual(self.attr("python3 scripts/a.py && python3 scripts/b.py"), ("a", True))
+        self.assertEqual(self.attr("python3 scripts/a.py; python3 scripts/b.py || true"), ("a", True))
+        self.assertEqual(self.attr("python3 scripts/a.py | python3 scripts/b.py"), ("a", True))
+
+    def test_fase1_conta_solo_da_sola(self) -> None:
+        self.assertEqual(self.attr("python3 scripts/fase1.py scripts/x.py"), ("fase1", False))
+        self.assertEqual(self.attr("python3 scripts/fase1.py x && python3 scripts/y.py"), ("y", False))
+
+    def test_in_catena_nella_classifica_e_nell_avvertenza(self) -> None:
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        t = _scrivi(tmp / "a.jsonl", [
+            _uso("1", "Bash", command="python3 scripts/a.py && python3 scripts/b.py"), _esito("1", "x" * 10),
+            _uso("2", "Bash", command="python3 scripts/a.py"), _esito("2", "x" * 10),
+            _uso("3", "Bash", command="sed -n 1,3p scripts/a.py"), _esito("3", "x" * 500)])
+        r = {x["script"]: x for x in mc.leggi_uscite([t])}
+        self.assertEqual(set(r), {"a"})
+        self.assertEqual((r["a"]["chiamate"], r["a"]["in_catena"], r["a"]["caratteri"]), (2, 1, 20))
+        self.assertIn("catena", mc.AVVERTENZA_USCITE)
+
+
+class TestUsciteLimiteEScarti(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        righe = []
+        for i in range(12):
+            righe += [_uso(f"u{i}", "Bash", command=f"python3 scripts/s{i:02d}.py"), _esito(f"u{i}", "x" * (100 - i))]
+        self.traccia = _scrivi(self.tmp / "a.jsonl", righe)
+
+    def test_testo_di_default_taglia_e_avvisa_in_testa_e_in_coda(self) -> None:
+        u = lancia("--uscite", str(self.traccia))
+        righe = u.stdout.splitlines()
+        self.assertEqual(u.returncode, 0, u.stderr)
+        avviso = "Mostrati 10 di 12 script (--limite 0 per tutti)"
+        self.assertIn(avviso, righe[:4])
+        self.assertEqual(righe[-1], avviso)
+
+    def test_nessun_avviso_se_tutto_e_mostrato(self) -> None:
+        self.assertNotIn("Mostrati", lancia("--uscite", str(self.traccia), "--limite", "0").stdout)
+        self.assertNotIn("Mostrati", lancia("--uscite", str(self.traccia), "--limite", "12").stdout)
+
+    def test_json_default_senza_tetto_e_json_valido_con_avviso_su_stderr(self) -> None:
+        u = lancia("--uscite", str(self.traccia), "--json")
+        self.assertEqual(len(json.loads(u.stdout)["uscite"]), 12)
+        self.assertNotIn("Mostrati", u.stderr)
+        u = lancia("--uscite", str(self.traccia), "--json", "--limite", "3")
+        dati = json.loads(u.stdout)
+        self.assertEqual((len(dati["uscite"]), dati["script_totali"], dati["mostrati"]), (3, 12, 3))
+        self.assertIn("Mostrati 3 di 12 script", u.stderr)
+
+    def test_limite_negativo_esce_2(self) -> None:
+        u = lancia("--uscite", str(self.traccia), "--limite", "-1")
+        self.assertEqual(u.returncode, 2)
+        self.assertIn("--limite", u.stderr)
+
+    def test_scarti_contati_nel_testo_e_nel_json(self) -> None:
+        cattiva = self.tmp / "b.jsonl"
+        cattiva.write_text('{"tool_use": rotto\n[1, "tool_"]\n"tool_x"\n', encoding="utf-8")
+        stato: dict = {}
+        mc.leggi_uscite([self.traccia, cattiva, self.tmp / "manca.jsonl"], stato)
+        self.assertEqual(stato, {"file_letti": 2, "file_scartati": 1, "righe_scartate": 3})
+        u = lancia("--uscite", str(self.tmp), "--json", "--limite", "0")
+        dati = json.loads(u.stdout)
+        self.assertEqual((dati["file_letti"], dati["file_scartati"], dati["righe_scartate"]), (2, 0, 3))
+        self.assertIn("3 righe scartate", lancia("--uscite", str(self.tmp)).stdout)
+
+
 class TestTetto(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())

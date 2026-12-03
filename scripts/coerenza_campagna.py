@@ -1365,20 +1365,19 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if any(e["violazioni"] for e in esiti) else 0
 
     if args.cmd == "fatti":
+        if args.limite is not None and args.limite < 0:
+            print(f"✗ --limite deve essere 0 o più (hai scritto {args.limite})", file=sys.stderr)
+            return 2
         r = rileva_contraddizioni(args.archi, args.bestiario, args.tutti)
         if args.state:
             r["storia"] = verifica_storia(file_degli_archi(args.archi, args.tutti), ancore_state())
         if args.tattiche:
             r["tattiche"] = verifica_tattiche(schede_con_tattiche())
-        if args.limite is not None and args.limite < 0:
-            print(f"✗ --limite deve essere 0 o più (hai scritto {args.limite})", file=sys.stderr)
-            return 2
         limite = args.limite if args.limite is not None else (0 if args.json else LIMITE_FATTI)
         if args.json:
-            visibile = r
+            visibile = {**r, "contraddizioni_totali": len(r["contraddizioni"])}
             if 0 < limite < len(r["contraddizioni"]):
-                visibile = {**r, "contraddizioni": r["contraddizioni"][:limite],
-                            "contraddizioni_totali": len(r["contraddizioni"])}
+                visibile["contraddizioni"] = r["contraddizioni"][:limite]
                 print(f"Mostrate {limite} di {len(r['contraddizioni'])} contraddizioni: "
                       "--limite 0 per tutte", file=sys.stderr)
             print(json.dumps(visibile, ensure_ascii=False, indent=2))

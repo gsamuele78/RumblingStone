@@ -4944,7 +4944,7 @@
     },
     {
       "name": "misura_contesto",
-      "description": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»\n\nMisura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto; con --uscite classifica gli script per caratteri di uscita entrati nel contesto (limite inferiore: Claude Code tronca Bash).",
+      "description": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»\n\nMisura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto; con --uscite classifica gli script per caratteri di uscita entrati nel contesto (limite inferiore: Claude Code tronca Bash; conta solo gli script eseguiti, in catena va al primo; avvisa se taglia o scarta righe).",
       "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
       "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima | --uscite [DIR|F.jsonl] [--limite N]) [--json] [--check] [--aggiorna-tetto [--forza]]",
       "inputSchema": {
@@ -4972,7 +4972,7 @@
           },
           "limite": {
             "type": "integer",
-            "description": "Con --uscite: quante righe (0 = tutte)."
+            "description": "Con --uscite: al più N script (default 10 in testo, tutti con --json; 0 = tutti). Se taglia, l'avviso «Mostrati N di M script» è in testa e in coda al testo e su stderr con --json."
           },
           "cartella": {
             "type": "string",
