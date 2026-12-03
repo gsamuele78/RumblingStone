@@ -3283,7 +3283,7 @@ repo scritto con altre parole.
 ### MS-0288 · 2026-12-03 · R-020: l'effort si fissa nel frontmatter solo dove il banco lo ha misurato
 
 - **Data:** 2026-12-03
-- **PR:** —
+- **PR:** #604
 - **ADR:** ADR-0165, ADR-0158
 - **Nodo:** R-020
 - **Temi:** effort agenti banco haiku costo scala-modelli
