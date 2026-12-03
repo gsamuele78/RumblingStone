@@ -3196,3 +3196,15 @@ repo scritto con altre parole.
 - **Testo:** `piano_ripresa.py`, l'hook del Nodo e `piano.yml` stanno in unstable dal 2026-12-02, merge della #560. Il job `controlli` blocca già la PR: il periodo di prova conta i falsi allarmi e non tiene spento il controllo; l'interruttore è `PIANO_OFF`.
 - **Verifica:** `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale unstable. `gh run list --workflow piano.yml --branch main --limit 10` al 3/12 alle 07:35 UTC: nove corse verdi e una rossa, la manuale 47054628196 («Issues has been disabled in this repository», HTTP 410, in `piano_issue.sh`). Sulla #581 il controllo «Registro, README e nodo della PR» è rosso una volta, giustamente: la PR cambiava R-144 e dichiarava R-146.
 - **Questioni aperte:** la conta dei falsi allarmi parte oggi da zero e non ha ancora una misura mensile (R-114). Le issue disattivate rompono due passi di `piano.yml` finché Jfs non risponde alla card.
+
+### MS-0281 · 2026-12-03 · R-149: un solo job alla volta scrive nella issue «Stato del piano»
+
+- **Data:** 2026-12-03
+- **PR:** #592
+- **ADR:** ADR-0161
+- **Nodo:** R-149
+- **Temi:** issue stato del piano concurrency piano.yml doppione
+- **Origine:** coordinatore, 3/12 08:29: due issue «Stato del piano», la #584 (promozioni) e la #585 (lunedì), nate dallo stesso lancio a mano.
+- **Testo:** i job `lunedi` e `promozioni` hanno lo stesso gruppo `concurrency: piano-issue`, senza annullare la corsa in coda. `piano_issue.sh` cerca la issue per titolo e la crea se manca: con i due job in parallelo nessuno la trovava e ne nascevano due. Messi in fila, il secondo trova quella del primo.
+- **Verifica:** un test legge `piano.yml` e boccia due job che chiamano `piano_issue.sh` con gruppi diversi o senza gruppo (fallisce sul workflow di prima, passa sul nuovo); 90 test di `test_piano_ripresa.py` verdi.
+- **Questioni aperte:** le due issue già nate non si toccano da qui: chiuderne una è di Jfs (il classificatore nega le scritture sulle issue relayate). Con tre corse in coda per lo stesso gruppo GitHub ne annulla una; qui i job sono due. La verifica vera è la prossima corsa a mano di Piano.
