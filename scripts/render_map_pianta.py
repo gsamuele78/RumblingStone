@@ -42,12 +42,14 @@ COLORE = {
     "t_lava": C["lava"], "t_lethal": "#c0392b", "t_water": C["acqua"], "t_deep": "#5f97c0",
     "t_shallow": "#a9cfe0", "t_sewer": "#93a88f", "t_void": "#221c14", "t_telo": "#e6d7b2",
     "t_wall": C["roccia"], "t_struct": "#8a7a62", "t_mountain": "#8d7d63", "t_pillar": "#c3c9cf",
+    "t_pillar_adam": "#9aa7b0",   # R-147: adamantio, più scuro del mithral (pattern a parte)
 }
 # la roccia: dove guarda queste superfici il bordo si rompe (pietra viva)
 NATURALI = {"t_cave", "t_earth", "t_sand", "t_grass", "t_veg", "t_forest", "t_lava", "t_water",
             "t_deep", "t_shallow", "t_void", "t_lethal"}
 ROCCIA = {"t_wall", "t_mountain"}          # massa di roccia o muratura a tratteggio
-BLOCCHI = {"t_struct", "t_pillar"}          # muratura a blocchi, bordo sempre dritto
+BLOCCHI = {"t_struct", "t_pillar", "t_pillar_adam"}  # muratura a blocchi, bordo sempre dritto
+PILASTRI = {"t_pillar", "t_pillar_adam"}   # ogni materiale di pilastro: isolato, ha il pavimento sotto
 ACQUE = {"t_water", "t_deep", "t_shallow", "t_sewer"}
 AMPIEZZA = 0.24                             # spostamento massimo del bordo, in quadretti
 
@@ -161,7 +163,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             if p is None or diretto(r, c):
                 continue
             piani = [q for rr, cc in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1))
-                     if (q := diretto(rr, cc)) and q not in ROCCIA and q not in BLOCCHI and q != "t_pillar"]
+                     if (q := diretto(rr, cc)) and q not in ROCCIA and q not in BLOCCHI and q not in PILASTRI]
             if piani:
                 # a parità resta il terreno di prima, poi l'ordine alfabetico
                 base[row_nums[r]][c] = max(sorted(set(piani)), key=lambda q: (piani.count(q), q == p))
@@ -176,7 +178,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             if p is None:
                 continue
             per_pat.setdefault(p, set()).add((r, c))
-            if p == "t_pillar":
+            if p in PILASTRI:
                 pilastri.add((r, c))
     roccia = set().union(*(per_pat.get(p, set()) for p in ROCCIA))
     blocchi = set().union(*(per_pat.get(p, set()) for p in BLOCCHI))

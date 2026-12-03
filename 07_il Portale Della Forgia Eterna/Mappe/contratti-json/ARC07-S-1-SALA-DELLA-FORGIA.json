@@ -801,74 +801,74 @@
       "label": "Pilastro / mithral"
     },
     {
-      "terrain": "🟪",
+      "terrain": "🔶",
       "rect": [
         9,
         9,
         1,
         1
       ],
-      "label": "Pilastro / mithral"
+      "label": "Pilastro / adamantio"
     },
     {
-      "terrain": "🟪",
+      "terrain": "🔶",
       "rect": [
         17,
         9,
         1,
         1
       ],
-      "label": "Pilastro / mithral"
+      "label": "Pilastro / adamantio"
     },
     {
-      "terrain": "🟪",
+      "terrain": "🔶",
       "rect": [
         6,
         13,
         1,
         1
       ],
-      "label": "Pilastro / mithral"
+      "label": "Pilastro / adamantio"
     },
     {
-      "terrain": "🟪",
+      "terrain": "🔶",
       "rect": [
         20,
         13,
         1,
         1
       ],
-      "label": "Pilastro / mithral"
+      "label": "Pilastro / adamantio"
     },
     {
-      "terrain": "🟪",
+      "terrain": "🔶",
       "rect": [
         9,
         17,
         1,
         1
       ],
-      "label": "Pilastro / mithral"
+      "label": "Pilastro / adamantio"
     },
     {
-      "terrain": "🟪",
+      "terrain": "🔶",
       "rect": [
         17,
         17,
         1,
         1
       ],
-      "label": "Pilastro / mithral"
+      "label": "Pilastro / adamantio"
     },
     {
-      "terrain": "🟪",
+      "terrain": "🔶",
       "rect": [
         13,
         20,
         1,
         1
       ],
-      "label": "Pilastro / mithral"
+      "label": "Pilastro / adamantio"
     }
   ],
   "structures": [

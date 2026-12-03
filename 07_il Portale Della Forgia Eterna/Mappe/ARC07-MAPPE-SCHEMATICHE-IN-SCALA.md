@@ -86,8 +86,8 @@ La pianta è quella di PF-2 (ridisegnata il 2026-10-23), per scelta di Jfs del
 gente come li mette DEF-2, assegnati per punto cardinale. Le differenze con lo
 schema di DEF-2, per il DM:
 
-- PF-2 ha 8 pilastri adamantini; lo schema di DEF-2 ne aveva 4 (uno di mithral
-  a nord e tre di adamantio). Vale la pianta.
+- PF-2 ha 8 pilastri: uno di mithral a nord e sette di adamantio; lo schema di
+  DEF-2 ne aveva 4 (uno di mithral a nord e tre di adamantio). Vale la pianta.
 - In PF-2 il portale a est (X-Y16-17) è detto del Fuoco e a sud c'era un
   portale della Terra. In DEF-2 il Fuoco è a ovest (A4, chiuso), la Terra a
   est (A5, si chiude) e a sud c'è l'affresco A8, senza portale: qui il
@@ -109,18 +109,18 @@ COL →   A  B  C  D  E  F  G  H  I  J  K  L  M  N  O  P  Q  R  S  T  U  V  W  X
 07     🏰 🏰 🏰 ⬛ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🖼 ⬛ ⬛ 🏰 🏰 🏰
 08     🏰 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰
 09     🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰
-10     ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛
+10     ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛
 11     ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
 12     ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
 13     ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⭐ ⭐ ⭐ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
-14     ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⭐ 🔥 ⭐ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
+14     ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⭐ 🔥 ⭐ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
 15     ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⭐ ⭐ ⭐ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
 16     ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🌀 🌀 🖼 ⬛
 17     ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🌀 🌀 🖼 ⬛
-18     ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛
+18     ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛
 19     🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰
 20     🏰 🏰 ⬛ ⬛ ⬛ 🌀 🌀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰
-21     🏰 🏰 🏰 ⬛ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🖼 ⬛ ⬛ 🏰 🏰 🏰
+21     🏰 🏰 🏰 ⬛ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🖼 ⬛ ⬛ 🏰 🏰 🏰
 22     🏰 🏰 🏰 🏰 ⬛ ⬛ 🖼 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🖼 🖼 ⬛ ⬛ 🏰 🏰 🏰 🏰
 23     🏰 🏰 🏰 🏰 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰 🏰 🏰 🏰
 24     🏰 🏰 🏰 🏰 🏰 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰 🏰 🏰 🏰 🏰

@@ -246,6 +246,19 @@ symbols:
       cover: total
       obscurement: none
       nameable: true
+  # R-147 (PR #601, decisione DM 3/12): il pilastro d'adamantio. Stesso ingombro
+  # e stessa funzione del mithral (🟪); si distingue col PATTERN, non solo col
+  # colore: tratteggio incrociato a diagonali, leggibile anche stampato in
+  # bianco e nero (misurato in test_pilastri_materiali.py).
+  "🔶":
+    label: "Pilastro / adamantio"
+    render: {mode: fill, pat: t_pillar_adam, fill: "#c4ccd2", heavy: true, altezza_m: 4.5, texture: pietra-chiara}
+    function:
+      blocks_movement: true
+      blocks_sight: true
+      cover: total
+      obscurement: none
+      nameable: true
   # ADR-0043 — le montagne sono muri. Il renderer la disegnava solida e
   # l'export non ci metteva un muro: in Foundry si attraversava la catena
   # montuosa e ci si vedeva attraverso. 2.423 celle in 21 file.

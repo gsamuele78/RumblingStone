@@ -265,6 +265,24 @@
         "nameable": true
       }
     },
+    "🔶": {
+      "label": "Pilastro / adamantio",
+      "render": {
+        "mode": "fill",
+        "pat": "t_pillar_adam",
+        "fill": "#c4ccd2",
+        "heavy": true,
+        "altezza_m": 4.5,
+        "texture": "pietra-chiara"
+      },
+      "function": {
+        "blocks_movement": true,
+        "blocks_sight": true,
+        "cover": "total",
+        "obscurement": "none",
+        "nameable": true
+      }
+    },
     "⛰": {
       "label": "Montagne / creste rocciose",
       "render": {

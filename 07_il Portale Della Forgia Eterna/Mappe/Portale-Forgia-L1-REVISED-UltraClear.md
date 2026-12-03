@@ -307,7 +307,7 @@ RIGHE ↓    │  │  │  │  │  │  │  │  │  │  │  │  │  �
 03    │ 🏰 🏰 🏰 🏰 🏰 🏰 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰 🏰 🏰 🏰 🏰 🏰
       │                      └───────────── Interior Octagon Starts ─────────────┘
 04    │ 🏰 🏰 🏰 🏰 🏰 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰 🏰 🏰 🏰 🏰
-      │                         8 PILASTRI adamantini 🟪: N07 · R10 · U14 · R18 · N21 · J18 · G14 · J10
+      │                         8 PILASTRI: N07 mithral 🟪 · 7 adamantio 🔶 (R10 · U14 · R18 · N21 · J18 · G14 · J10)
 
 --- RIGA 06-12: ANGOLO NE + AFFRESCO A2 + A3 FUOCO ---
 05    │ 🏰 🏰 🏰 🏰 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰 🏰 🏰 🏰
@@ -316,14 +316,14 @@ RIGHE ↓    │  │  │  │  │  │  │  │  │  │  │  │  │  �
 07    │ 🏰 🏰 🏰 ⬛ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🖼 ⬛ ⬛ 🏰 🏰 🏰
 08    │ 🏰 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰
 09    │ 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰
-10    │ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛
+10    │ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛
 
 --- RIGA 11-16: LATO EST + AFFRESCO A3 🔥 FIRE PORTAL (ACTIVE!) ---
 11    │ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
 12    │ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
 13    │ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⭐ ⭐ ⭐ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
       │                                  └────────┘ ALTARE MORADIN (M13-O15, +3m elevato)
-14    │ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⭐ 🔥 ⭐ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
+14    │ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⭐ 🔥 ⭐ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
       │                                      └─┘ Centro: Col N, Riga 14 (Focal Point)
 15    │ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⭐ ⭐ ⭐ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛
 16    │ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🌀 🌀 🖼 ⬛
@@ -333,11 +333,11 @@ RIGHE ↓    │  │  │  │  │  │  │  │  │  │  │  │  │  �
       │                                                                              ACTIVE! Swirling Fire
 
 --- RIGA 18-27: ANGOLO SE + SUD + ALTRIAFFRESCHI ---
-18    │ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛
+18    │ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛
       │                                                                               A4: "Ancestral Battle" → lato sud-est, T22-U22-V21
 19    │ 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰
 20    │ 🏰 🏰 ⬛ ⬛ ⬛ 🌀 🌀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰
-21    │ 🏰 🏰 🏰 ⬛ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🖼 ⬛ ⬛ 🏰 🏰 🏰
+21    │ 🏰 🏰 🏰 ⬛ ⬛ 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔶 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🖼 ⬛ ⬛ 🏰 🏰 🏰
 22    │ 🏰 🏰 🏰 🏰 ⬛ ⬛ 🖼 🖼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🖼 🖼 ⬛ ⬛ 🏰 🏰 🏰 🏰
 23    │ 🏰 🏰 🏰 🏰 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰 🏰 🏰 🏰
 24    │ 🏰 🏰 🏰 🏰 🏰 🏰 ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ 🏰 🏰 🏰 🏰 🏰 🏰
@@ -349,7 +349,7 @@ RIGHE ↓    │  │  │  │  │  │  │  │  │  │  │  │  │  �
 
 ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
-LEGENDA · 🏰 roccia viva · ⬛ muro di basalto e oro, spesso 3 m · ⬜ pavimento d'adamantio · 🟪 pilastro adamantino · ⭐ altare di Moradin (+3 m) · 🔥 la Forgia Eterna · 🖼 affresco · 🌀 portale attivo
+LEGENDA · 🏰 roccia viva · ⬛ muro di basalto e oro, spesso 3 m · ⬜ pavimento d'adamantio · 🟪 pilastro di mithral · 🔶 pilastro d'adamantio · ⭐ altare di Moradin (+3 m) · 🔥 la Forgia Eterna · 🖼 affresco · 🌀 portale attivo
 ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 NOTA: gli otto affreschi e i tre portali sono tutti disegnati, uno per lato dell'ottagono: vedi la nota sopra la griglia
 @north N
@@ -369,15 +369,15 @@ NOTA: gli otto affreschi e i tre portali sono tutti disegnati, uno per lato dell
 - Material: Gold-inlaid black basalt stone
 - Rune: Glowing divine script (bright light 18m radius)
 
-**8 PILASTRI ADAMANTINI 🟪 (anello interno, a 4-5 quadretti dalle pareti):**
-1. Pilastro 1 (N): Col N, Riga 07
-2. Pilastro 2 (NE): Col R, Riga 10
-3. Pilastro 3 (E): Col U, Riga 14
-4. Pilastro 4 (SE): Col R, Riga 18
-5. Pilastro 5 (S): Col N, Riga 21
-6. Pilastro 6 (SW): Col J, Riga 18
-7. Pilastro 7 (W): Col G, Riga 14
-8. Pilastro 8 (NW): Col J, Riga 10
+**8 PILASTRI: 7 ADAMANTINI 🔶 e 1 DI MITHRAL 🟪 (anello interno, a 4-5 quadretti dalle pareti):**
+1. Pilastro 1 (N, mithral 🟪): Col N, Riga 07
+2. Pilastro 2 (NE, adamantio 🔶): Col R, Riga 10
+3. Pilastro 3 (E, adamantio 🔶): Col U, Riga 14
+4. Pilastro 4 (SE, adamantio 🔶): Col R, Riga 18
+5. Pilastro 5 (S, adamantio 🔶): Col N, Riga 21
+6. Pilastro 6 (SW, adamantio 🔶): Col J, Riga 18
+7. Pilastro 7 (W, adamantio 🔶): Col G, Riga 14
+8. Pilastro 8 (NW, adamantio 🔶): Col J, Riga 10
 - Dal 2026-10-22 la griglia disegna gli otto pilastri come un anello regolare
   attorno all'altare; prima erano sparsi come macerie 🪨 lungo le pareti e le
   coordinate dell'elenco non coincidevano col disegno.
@@ -413,7 +413,7 @@ NOTA: gli otto affreschi e i tre portali sono tutti disegnati, uno per lato dell
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
 | Altare di Moradin ⭐ | M-O/13-15, **+3 m elevato**, 8 scale radiali (1,5 m) | rune divine = **luce intensa 18 m**; centro focale dei rituali; +3 m = vantaggio di quota se scoppia mischia |
-| 8 Pilastri adamantini 🟪 | anello attorno all'altare (N07, R10, U14, R18, N21, J18, G14, J10) | **indistruttibili**; bloccano il passaggio e danno copertura a chi vi si ripara |
+| 7 Pilastri adamantini 🔶 e 1 di mithral 🟪 | anello attorno all'altare (N07, R10, U14, R18, N21, J18, G14, J10) | **indistruttibili**; bloccano il passaggio e danno copertura a chi vi si ripara |
 | Portali attivi 🌀 | A3 X-Y/16-17, A5 N-O/25-26, A6 F-G/20 | si attraversano: sono le tre uscite della Sala verso i Piani |
 | Affresco/Portale **A3 🔥 Fuoco** | X-Z/16-17 | **ATTIVO** — soglia al Piano del Fuoco (P3) |
 | Affresco/Portale **A5 🌿 Terra** | M-O/25-26 | **ATTIVO** — soglia al Piano della Terra (P4) |

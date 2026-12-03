@@ -179,8 +179,9 @@ class TestLaFonteEUnaSola(unittest.TestCase):
         # +20 il 2026-10-08: il corredo di V2-bis di COLLAUDO-MAPPE (D8), ogni
         # simbolo nuovo con la sua funzione dal primo giorno; +2 la sera, 🔺 e 🔷
         # di RESA-ASSET R2 (ADR-0085); +1 il 2026-10-21, 🎪 il telo di tenda
-        # (mappe del campo di ARC-07), con la funzione di ⛺
-        self.assertEqual(len(con), 80)
+        # (mappe del campo di ARC-07), con la funzione di ⛺; +1 il 2026-12-03 (R-147),
+        # 🔶 il pilastro d'adamantio, con la funzione di 🟪
+        self.assertEqual(len(con), 81)
         unita = [s for s, v in legenda.simboli().items() if v["mode"] == "unit"]
         self.assertEqual(len(unita), 6)
         for u in unita:
@@ -298,6 +299,9 @@ class TestLaMigrazioneNonHaCambiatoNiente(unittest.TestCase):
     # E il 2026-10-21 (mappe del campo di ARC-07): 🎪, il telo di tenda come
     # riempimento, e' un muro come ⛺, con un pattern pesante suo.
     NUOVI_TELO = {"muri": {"🎪"}, "pesanti": {"t_telo"}}
+    # E il 2026-12-03 (R-147, PR #601): 🔶, il pilastro d'adamantio. Un muro
+    # come 🟪, con un pattern pesante suo che lo distingue dal mithral.
+    NUOVI_ADAMANTIO = {"muri": {"🔶"}, "pesanti": {"t_pillar_adam"}}
     NUOVI_V2BIS = {
         "muri": {"🗄", "📚"},
         "porte": {"🔒", "❔", "🥅"},
@@ -306,10 +310,10 @@ class TestLaMigrazioneNonHaCambiatoNiente(unittest.TestCase):
     }
     CONGELATI = {
         "muri": {"🏰", "⬛", "⛺", "⛰", "🟪", "🗼", "🏛", "🗿", "📦"} | {"🗄", "📚"} | {"🔷"}
-                | {"🎪"},
+                | {"🎪"} | {"🔶"},
         "porte": {"🚪"} | {"🔒", "❔", "🥅"},
         "pericoli": {"🔥", "💥", "💀", "🕳", "⚡", "❄", "🕸", "🌋", "🟧", "🟥"} | {"🫧"},
-        "pesanti": {"t_wall", "t_struct", "t_pillar", "t_mountain"} | {"t_telo"},
+        "pesanti": {"t_wall", "t_struct", "t_pillar", "t_mountain"} | {"t_telo"} | {"t_pillar_adam"},
         "piatti": {"🚪", "⬇", "🎯", "⭐", "✨", "⚔", "🖼"} | {"🔒", "❔", "🔻", "🪟"},
     }
 
@@ -330,9 +334,10 @@ class TestLaMigrazioneNonHaCambiatoNiente(unittest.TestCase):
         """
         self.assertEqual(set(legenda.piatti()), self.CONGELATI["piatti"])
         # 31 + 14 del corredo di V2-bis (2026-10-08) + 2 di RESA-ASSET R2 (🔺 1,5 m,
-        # 🔷 3 m) + 🎪 il telo di tenda (2026-10-21, 3 m), tutte sul modulo di griglia
-        self.assertEqual(len(legenda.altezze()), 48)
-        self.assertEqual(len(legenda.texture()), 15)
+        # 🔷 3 m) + 🎪 il telo di tenda (2026-10-21, 3 m) + 🔶 il pilastro d'adamantio
+        # (2026-12-03, 4,5 m come 🟪), tutte sul modulo di griglia
+        self.assertEqual(len(legenda.altezze()), 49)
+        self.assertEqual(len(legenda.texture()), 16)  # +1 🔶 (R-147), pietra-chiara come 🟪
         self.assertEqual(legenda.altezze()["🗼"], 9.0, "la torre: 6 quadretti")
         self.assertLess(legenda.altezze()["🕳"], 0, "la voragine resta uno scavo")
 
@@ -367,8 +372,8 @@ class TestLaMigrazioneNonHaCambiatoNiente(unittest.TestCase):
         con RIPRESA-PR 4j-4 (2026-09-24, dal ramo della PR #42); i 20 del
         corredo di V2-bis il 2026-10-08 (COLLAUDO-MAPPE, D8); 86 la sera, con 🔺 e
         🔷 di RESA-ASSET R2 (ADR-0085); 87 il 2026-10-21 con 🎪, il telo di
-        tenda delle mappe del campo di ARC-07."""
-        self.assertEqual(len(legenda.simboli()), 87)
+        tenda delle mappe del campo di ARC-07; 88 con 🔶, l'adamantio di R-147."""
+        self.assertEqual(len(legenda.simboli()), 88)
 
     def test_i_consumatori_vedono_gli_stessi_valori(self):
         import export_uvtt as eu

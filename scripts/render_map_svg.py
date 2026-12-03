@@ -336,7 +336,7 @@ HEAVY_PATS = set(legenda.pattern_pesanti())
 # paint order: backgrounds first, solids last (small overlaps hide seams)
 Z_ORDER = ["t_void", "t_grass", "t_veg", "t_sand", "t_earth", "t_cave", "t_floor", "t_lava",
            "t_lethal", "t_deep", "t_water", "t_shallow", "t_sewer", "t_forest", "t_mountain",
-           "t_telo", "t_struct", "t_pillar", "t_wall"]
+           "t_telo", "t_struct", "t_pillar", "t_pillar_adam", "t_wall"]
 
 # ---------------------------------------------------------------------------
 # Procedural texture patterns (pure SVG, deterministic — no external assets)
@@ -440,6 +440,16 @@ PATTERNS: dict[str, str] = {
         '<rect width="28" height="28" fill="#8a67b5"/>'
         '<path d="M9 0v28" stroke="#b697dd" stroke-width="3" stroke-opacity="0.7"/>'
         '<path d="M20 0v28" stroke="#6d4c96" stroke-width="3" stroke-opacity="0.5"/>'),
+    # R-147: il pilastro d'adamantio (🔶). Tratteggio incrociato a diagonali,
+    # non righe verticali: il pattern lo distingue dal mithral anche in bianco
+    # e nero, dove il colore di base non si vede piu'.
+    "t_pillar_adam": _pattern("t_pillar_adam", 28,
+        '<rect width="28" height="28" fill="#c4ccd2"/>'
+        '<path d="M0 14L14 0M0 28L28 0M14 28L28 14" stroke="#3d4a52" '
+        'stroke-width="1.4" stroke-opacity="0.75"/>'
+        '<path d="M0 0L28 28M0 14L14 28M14 0L28 14" stroke="#7d8b94" stroke-width="1.2"/>'
+        '<circle cx="7" cy="7" r="1.3" fill="#3d4a52"/>'
+        '<circle cx="21" cy="21" r="1.3" fill="#3d4a52"/>'),
     # 🌫 l'aria dove non c'e' pavimento (RIPRESA-PR 4j-4, dal ramo della PR #42):
     # grigio-verde chiaro, due correnti e due punti di luce. Si dipinge per primo.
     "t_void": _pattern("t_void", 42,
