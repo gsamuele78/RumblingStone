@@ -530,6 +530,28 @@ class Automatismi(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
 
 
+class NodoConRientro(unittest.TestCase):
+    """RE_NODO accetta il rientro: la nota del coordinatore arriva indentata dentro un relay."""
+
+    def test_rientro_di_spazi_e_tab(self):
+        m = Trailer._mod()
+        for testo, atteso in (("Nodo: R-059", "R-059"), ("      Nodo: R-059", "R-059"),
+                              ("<note>\n      Nodo: R-059\n</note>", "R-059"), ("\tNodo: nuovo", "nuovo"),
+                              ("  Nodo: nessuno (refuso)", "nessuno (refuso)")):
+            self.assertEqual(m.nodo_dichiarato(testo), atteso, testo)
+
+    def test_i_rifiuti_restano(self):
+        m = Trailer._mod()
+        for testo in ("il Nodo: R-100 è il mio", "  Nodo: R-100, R-101", "Nodo: boh", "  Nodo: boh",
+                      "x Nodo: R-100", "Nodo: R-100 e altro"):
+            self.assertIsNone(m.nodo_dichiarato(testo), testo)
+
+    def test_trailer_nodi_invariato(self):
+        m = Trailer._mod()
+        t = m.trailer_nodi(Trailer._log(("a1", "uno", "Corpo\n\n  Nodo: R-010\nChiude: sì")))
+        self.assertEqual(t["R-010"][1], "sì")
+
+
 class Trailer(unittest.TestCase):
     """`trailer_nodi` e il motivo di promozione di un nodo senza dipendenza (R-143, misurato il 2/12)."""
 
@@ -657,6 +679,23 @@ class TestGuida(unittest.TestCase):
         mancanti = [j for j in jobs if j not in testo]
         self.assertEqual(mancanti, [], f"job non citati nel riferimento: {mancanti}")
 
+    def test_job_che_scrivono_nella_issue_hanno_lo_stesso_gruppo(self):
+        """R-149: due job che chiamano piano_issue.sh non corrono insieme, o creano due issue."""
+        import re
+        flusso = self.WORKFLOW.read_text(encoding="utf-8")
+        blocco = flusso.split("\njobs:", 1)[1]
+        pezzi = re.split(r"^  (?=[A-Za-z0-9_-]+:\s*$)", blocco, flags=re.M)
+        gruppi = {}
+        for pezzo in pezzi:
+            if "piano_issue.sh" not in pezzo:
+                continue
+            nome = pezzo.split(":", 1)[0]
+            m = re.search(r"concurrency:\s*\n\s+group:\s*(\S+)", pezzo)
+            gruppi[nome] = m.group(1) if m else None
+        self.assertGreaterEqual(len(gruppi), 2, f"job che scrivono nella issue: {gruppi}")
+        self.assertNotIn(None, gruppi.values(), f"job senza concurrency: {gruppi}")
+        self.assertEqual(len(set(gruppi.values())), 1, f"gruppi diversi: {gruppi}")
+
     def test_mermaid_valido(self):
         trovati = 0
         for pagina in (self.RIF, self.PERCHE):
@@ -692,6 +731,251 @@ class TestGuida(unittest.TestCase):
         indice = self.INDICE.read_text(encoding="utf-8")
         for pagina in (self.RIF, self.PERCHE):
             self.assertIn(pagina.name, indice, f"{pagina.name} non e' in docs/INDEX.md")
+
+
+def _carica_modulo():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("piano_ripresa_paralleli", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(SCRIPT.parent))
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.path.remove(str(SCRIPT.parent))
+    return mod
+
+
+def verdetto_finto(k, motivo=None):
+    """Quello che restituisce contatore_token.decidi, senza leggere nessun registro."""
+    if k:
+        riga = f"AVVIA {k} thread insieme" if k > 1 else "AVVIA 1 thread, uno alla volta"
+        return {"decisione": "AVVIA", "k": k, "motivo": None, "riga": riga}
+    return {"decisione": "ATTENDI", "k": 0, "motivo": motivo or "finestra chiusa",
+            "riga": f"ATTENDI: {motivo or 'finestra chiusa'}"}
+
+
+def nodo(i, casella=" ", dip="—", file="", thread="", ordine=None):
+    """Un punto sintetico: `file` finisce in Chiusura, in backtick come nel piano vero."""
+    campi = ["Padre: A", f"Resp: Jfs", f"Dip: {dip}", "Dal: 2026-12-01", "Fonte: prova"]
+    if thread:
+        campi.append(f"Thread: {thread}")
+    if ordine is not None:
+        campi.append(f"Ordine: {ordine}")
+    chiusura = "fatto" + "".join(f" `{f}`" for f in file.split()) + "."
+    return (f"- [{casella}] **{i}** Titolo {i}\n  - " + " · ".join(campi) + "\n"
+            f"  - Chiusura: {chiusura}\n  - Misura: `true`\n")
+
+
+class Paralleli(unittest.TestCase):
+    """`--paralleli N`: fino a N nodi da avviare insieme (R-146). Il verdetto è simulato."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.mod = _carica_modulo()
+
+    def esegui(self, nodi, n=3, verdetto=None, lavoro=None, extra=()):
+        import contextlib
+        import io
+        from unittest import mock
+        testo = "**Schema**: 1\n\n## Ondata A · prova\n\n" + "\n".join(nodi)
+        verdetto = verdetto if verdetto is not None else verdetto_finto(5)
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "plans").mkdir()
+            (Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testo, encoding="utf-8")
+            if lavoro is not None:
+                (Path(d) / "plans" / "lavoro-in-corso.json").write_text(json.dumps(lavoro), encoding="utf-8")
+            chiamate = []
+
+            def finto(richiesti):
+                chiamate.append(richiesti)
+                return verdetto
+
+            out = io.StringIO()
+            vecchia = self.mod.RADICE
+            try:
+                with mock.patch.object(self.mod, "verdetto_token", finto), contextlib.redirect_stdout(out):
+                    rc = self.mod.main(["--radice", d, "--oggi", "2026-12-02", "--paralleli", str(n), *extra])
+            finally:
+                self.mod.RADICE = vecchia
+        self.chiamate = chiamate
+        return rc, out.getvalue()
+
+    def test_sceglie_fino_a_n_indipendenti(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py"), nodo("R-002", file="scripts/b.py"),
+                               nodo("R-003", file="scripts/c.py")], n=2)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("R-001", out)
+        self.assertIn("R-002", out)
+        self.assertNotIn("R-003", out.split("Scartati")[0])
+        self.assertEqual(self.chiamate, [2])
+
+    def test_conflitto_di_file(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py"), nodo("R-002", file="scripts/a.py scripts/b.py"),
+                               nodo("R-003", file="scripts/c.py")])
+        self.assertEqual(rc, 0)
+        scelti, scartati = out.split("Scartati")
+        self.assertIn("R-001", scelti)
+        self.assertIn("R-003", scelti)
+        self.assertNotIn("R-002", scelti)
+        self.assertIn("R-002", scartati)
+        self.assertIn("scripts/a.py", scartati)
+
+    def test_una_cartella_confligge_con_i_suoi_file(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/"), nodo("R-002", file="scripts/b.py")])
+        self.assertIn("conflitto di file con R-001", out)
+
+    def test_i_file_del_registro_non_sono_conflitti(self):
+        piano = "plans/PIANO-RIPRESA-ORCHESTRATA.md plans/CHANGELOG.md"
+        rc, out = self.esegui([nodo("R-001", file=piano + " scripts/a.py"), nodo("R-002", file=piano + " scripts/b.py")])
+        self.assertEqual(rc, 0)
+        self.assertNotIn("conflitto", out)
+
+    def test_file_dei_rami_aperti(self):
+        lavoro = {"filoni": [{"id": "x", "stato": "in-corso", "rami": ["claude/x"], "repo": ["scripts/a.py"]},
+                             {"id": "y", "stato": "fermo", "rami": [], "repo": ["scripts/b.py"]}]}
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py"), nodo("R-002", file="scripts/b.py")], lavoro=lavoro)
+        scelti, scartati = out.split("Scartati")
+        self.assertNotIn("R-001", scelti)
+        self.assertIn("R-001", scartati)
+        self.assertIn("ramo aperto", scartati)
+        self.assertIn("R-002", scelti, "un filone fermo non tiene i suoi file")
+
+    def test_senza_lavoro_in_corso_lo_dice(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py")])
+        self.assertEqual(rc, 0)
+        self.assertIn("rami aperti non misurati", out)
+
+    def test_thread_attivo_esclude_il_nodo(self):
+        rc, out = self.esegui([nodo("R-001", thread="Un thread vivo"), nodo("R-002"),
+                               nodo("R-003", casella="~")])
+        scelti, scartati = out.split("Scartati")
+        self.assertIn("R-002", scelti)
+        self.assertNotIn("R-001", scelti)
+        self.assertIn("già preso", scartati)
+        self.assertIn("Un thread vivo", scartati)
+        self.assertIn("R-003", scartati)
+
+    def test_dipendenza_non_fatta_non_e_pronta(self):
+        rc, out = self.esegui([nodo("R-001"), nodo("R-002", dip="R-001")])
+        self.assertIn("R-001", out.split("Scartati")[0])
+        self.assertNotIn("R-002", out.split("Scartati")[0])
+
+    def test_dipendenza_reciproca_anche_transitiva(self):
+        punti = self.mod.leggi("**Schema**: 1\n\n" + "\n".join(
+            [nodo("R-001"), nodo("R-002", dip="R-001"), nodo("R-003", dip="R-002"), nodo("R-004")]))
+        scelti, scartati = self.mod.scegli_paralleli(punti, ["R-003", "R-001", "R-004"], 3, {})
+        self.assertEqual([p["id"] for p in scelti], ["R-003", "R-004"])
+        self.assertEqual(scartati, [("R-001", "R-003 dipende da lui, anche indirettamente")])
+
+    def test_tetto_k_minore_di_n(self):
+        rc, out = self.esegui([nodo("R-001"), nodo("R-002"), nodo("R-003")], n=3, verdetto=verdetto_finto(1))
+        self.assertEqual(rc, 0)
+        self.assertIn("R-001", out)
+        self.assertNotIn("R-002", out.split("Scartati")[0])
+        self.assertIn("AVVIA 1 thread", out)
+
+    def test_n_minore_di_k(self):
+        rc, out = self.esegui([nodo("R-001"), nodo("R-002"), nodo("R-003")], n=1, verdetto=verdetto_finto(4))
+        self.assertNotIn("R-002", out.split("Scartati")[0])
+
+    def test_attendi_esce_3(self):
+        rc, out = self.esegui([nodo("R-001")], verdetto=verdetto_finto(0, "limite settimanale segnalato"))
+        self.assertEqual(rc, 3)
+        self.assertIn("ATTENDI: limite settimanale segnalato", out)
+        self.assertNotIn("R-001", out)
+
+    def test_nessun_nodo_esce_3(self):
+        rc, out = self.esegui([nodo("R-001", casella="x")])
+        self.assertEqual(rc, 3)
+        self.assertIn("nessun nodo", out)
+
+    def test_json(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py"), nodo("R-002", file="scripts/a.py")],
+                              extra=("--json",))
+        d = json.loads(out)
+        self.assertEqual([x["id"] for x in d["scelti"]], ["R-001"])
+        self.assertEqual(d["scartati"][0]["id"], "R-002")
+        self.assertEqual(d["verdetto"]["decisione"], "AVVIA")
+        self.assertIn("rami", d)
+
+    def test_senza_registro_il_verdetto_e_attendi(self):
+        """Il verdetto vero, con un registro che non c'è: ATTENDI, mai un azzardo."""
+        from unittest import mock
+        ct = self.mod._contatore()
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(ct, "REGISTRO", Path(d) / "manca.jsonl"):
+            v = self.mod.verdetto_token(3)
+        self.assertEqual(v["decisione"], "ATTENDI")
+        self.assertTrue(v["riga"].startswith("ATTENDI: "))
+
+    def test_verdetto_illeggibile_e_attendi(self):
+        from unittest import mock
+        ct = self.mod._contatore()
+        with tempfile.TemporaryDirectory() as d:
+            reg = Path(d) / "r.jsonl"
+            reg.write_text("non json\n", encoding="utf-8")
+            with mock.patch.object(ct, "REGISTRO", reg):
+                v = self.mod.verdetto_token(3)
+        self.assertEqual(v["decisione"], "ATTENDI")
+
+    def test_estrae_i_percorsi_dal_testo(self):
+        punti = self.mod.leggi("**Schema**: 1\n\n" + nodo("R-001", file="scripts/a.py:12-20 docs/x.md"))
+        self.assertEqual(self.mod.file_del_nodo(punti[0]), {"scripts/a.py", "docs/x.md"})
+
+
+class Ingresso(unittest.TestCase):
+    """R-153: chi riparte con solo il repo arriva al piano da tre porte."""
+
+    def test_le_tre_porte_nominano_il_piano(self):
+        for f in ("AGENTS.md", "MEMORIA.md", "scripts/claude-progetto.sh"):
+            testo = (REPO / f).read_text(encoding="utf-8")
+            self.assertIn("piano_ripresa.py", testo, f)
+            self.assertIn("--rientro", testo, f)
+            self.assertIn("--ordine", testo, f)
+
+
+class StatoEOrdine(unittest.TestCase):
+    """`--stato` e `--ordine` danno lo stesso prossimo punto, e non mandano a rifare ciò che è già su main (R-154)."""
+
+    @staticmethod
+    def _mod():
+        return Trailer._mod()
+
+    def _registro(self):
+        m = self._mod()
+        testo = (punto("R-001", "~") + punto("R-002") + punto("R-003") + punto("R-004", dip="R-002")).replace(
+            "- [ ] **R-002** Titolo R-002\n  - Resp: Jfs", "- [ ] **R-002** Titolo R-002\n  - Resp: Jfs · Ordine: 9").replace(
+            "- [ ] **R-003** Titolo R-003\n  - Resp: Jfs", "- [ ] **R-003** Titolo R-003\n  - Resp: Jfs · Ordine: 2")
+        return m, m.leggi("**Schema**: 1\n\n" + testo)
+
+    def test_i_pronti_di_stato_seguono_l_ordine(self):
+        m, punti = self._registro()
+        out = m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2))
+        riga = next(r for r in out.splitlines() if r.startswith("Prossimi pronti"))
+        self.assertLess(riga.index("R-003"), riga.index("R-002"))
+        self.assertNotIn("R-001", riga)  # già [~]: è in corso, non parte
+
+    def test_una_pr_entrata_toglie_il_nodo_dai_pronti_e_chiede_il_visto(self):
+        m, punti = self._registro()
+        lavoro = {"R-003": ("abc1234 PR", ""), "R-002": ("def5678 PR", "sì")}
+        out = m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2), lavoro)
+        riga = next(r for r in out.splitlines() if r.startswith("Prossimi pronti"))
+        self.assertNotIn("R-003", riga)
+        self.assertIn("R-002", riga)  # «Chiude: sì» non è questo caso: qui lo decide il Visto
+        self.assertIn("serve il Visto", out)
+        sequenza = "\n".join(m.ordine(punti, lavoro))
+        self.assertIn("R-003", sequenza)
+        self.assertRegex(sequenza, r"R-003.*già una PR su main")
+        self.assertRegex("\n".join(m.ordine(punti, lavoro)), r"R-003 .*PR già su main")
+
+    def test_la_riga_del_visto_elenca_solo_i_pronti(self):
+        m, punti = self._registro()
+        lavoro = {"R-001": ("abc1234 PR", ""), "R-004": ("def5678 PR", "")}  # [~] e con Dip aperta
+        out = m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2), lavoro)
+        self.assertNotIn("serve il Visto", out)
+
+    def test_senza_git_lo_dice(self):
+        m, punti = self._registro()
+        self.assertIn("Git non letto", m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2)))
 
 
 if __name__ == "__main__":

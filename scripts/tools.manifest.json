@@ -2324,8 +2324,8 @@
       "path": "scripts/memoria_storica.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/memoria_storica.py [PAROLE ...] [--pr N] [--adr N] [--tema T] [--da DATA] [--a DATA] [--id MS-NNNN] [--elenco] [--json] [--check] [--confronta-memoria DIR]",
-      "summary": "ADR-0127: la storia del lavoro che esce dalla memoria corta delle sessioni. Legge plans/MEMORIA-STORICA.md (una voce MS-NNNN per riga tolta dalla memoria del progetto, con data, PR, ADR, temi, testo intero, dove il fatto si ritrova nel repo e cosa c'è solo lì) e restituisce le voci che passano tutti i filtri: PR, ADR, tema, intervallo di date, id, parole (senza badare a maiuscole e accenti). --json è l'uscita per un agente. --check è il cancello della CI: numeri consecutivi, date valide, campi obbligatori, collegamento da plans/CHANGELOG.md. --pr trova anche le voci col campo PR «—», dal merge che le ha portate su main (git). --confronta-memoria DIR dice quali righe della memoria delle sessioni hanno numeri o percorsi che il repo non ha (ADR-0137). Sola lettura.",
+      "invocation": "python3 scripts/memoria_storica.py [PAROLE ...] [--pr N] [--adr N] [--tema T] [--da DATA] [--a DATA] [--id MS-NNNN] [--elenco] [--json] [--limite N] [--pagina P] [--check] [--confronta-memoria DIR]",
+      "summary": "ADR-0127: la storia del lavoro che esce dalla memoria corta delle sessioni. Legge plans/MEMORIA-STORICA.md (una voce MS-NNNN per riga tolta dalla memoria del progetto, con data, PR, ADR, temi, testo intero, dove il fatto si ritrova nel repo e cosa c'è solo lì) e restituisce le voci che passano tutti i filtri: PR, ADR, tema, intervallo di date, id, parole (senza badare a maiuscole e accenti). Per default l'uscita mostra le 10 voci più recenti (50 con --elenco), con una riga in testa e in coda che dice quante ce n'erano; --pagina P va alle precedenti e --limite 0 toglie il tetto (--limite negativo o --pagina sotto 1 escono 2). --json è l'uscita per un agente: solo l'array, tetto 10 anche con --elenco e nessun avviso (come gh --json): un array lungo quanto il limite vuol dire che ce ne sono altre. --check è il cancello della CI: numeri consecutivi, date valide, campi obbligatori, collegamento da plans/CHANGELOG.md. --pr trova anche le voci col campo PR «—», dal merge che le ha portate su main (git). --confronta-memoria DIR dice quali righe della memoria delle sessioni hanno numeri o percorsi che il repo non ha (ADR-0137). Sola lettura.",
       "use_case": "«Sto rivedendo una soluzione già adottata o cercando la causa di una regressione: che cosa si sapeva allora di questa PR, di questo ADR, di questo tema?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -2405,6 +2405,24 @@
           "choices": null,
           "repeatable": false,
           "desc": "Solo id, data e titolo delle voci trovate."
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Quante voci mostrare, le più recenti (10, 50 con --elenco senza --json; 0 = tutte)."
+        },
+        {
+          "name": "--pagina",
+          "type": "int",
+          "required": false,
+          "default": 1,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Pagina da mostrare: 1 = le più recenti, 2 = la pagina prima, e così via."
         },
         {
           "name": "--json",
@@ -2628,7 +2646,7 @@
       "path": "scripts/memoria_custode.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/memoria_custode.py specchia | verifica [--json] | archivia [--thread TITOLO] | cerca PAROLE... [--tema T] [--senza-link] [--json] | redigi --uscita DIR | --hook-merge | --hook-scrittura | --hook-compattazione | --hook-dopo-compattazione | --riepilogo",
+      "invocation": "python3 scripts/memoria_custode.py specchia | verifica [--json] | archivia [--thread TITOLO] | cerca PAROLE... [--tema T] [--senza-link] [--limite N] [--json] | redigi --uscita DIR | --hook-merge | --hook-scrittura | --hook-compattazione | --hook-dopo-compattazione | --riepilogo",
       "summary": "ADR-0151: la memoria del progetto dei thread (MEMORY.md e note, cartella fuori dal repo) ha uno specchio e un custode. specchia scrive un'istantanea completa con MANIFEST.json (sha256) in /mnt/project-files/memoria-progetto-specchio/ quando il contenuto cambia, in modo atomico e con un lucchetto. verifica confronta la memoria con l'ultima istantanea: ogni riga tolta deve avere i suoi gettoni nel repo, nel file storico o in coda, e le sue parole sparite (al più 2) in una voce MS o di coda (almeno il 70%); esce 1 se no, o se MEMORY.md supera 16 KB, e se passa fa avanzare l'istantanea; tetto di 12 KB e forma della coda sono avvisi. archivia scrive in coda la voce con le righe tolte (rifiuta le righe con termini riservati o email, che restano nello specchio) e fallisce chiuso, uscita 1 senza toccare la coda, se RISERVATI.txt manca, è vuoto o non si legge; verifica lo dice fra gli avvisi, insieme ai link [[nome]] rotti fra le note (leciti, non cambiano l'uscita). cerca risponde da memoria del progetto, file storico e coda con il campo fonte, e per ogni nota trovata aggiunge le note collegate a un passo con [[nome]], in uscita e in entrata (fonte memoria-link; --senza-link le toglie). redigi copia la memoria con le righe riservate sostituite da un'impronta. --hook-merge (PreToolUse sul merge di gsamuele78/RumblingStone, da mcp__github__merge_pull_request o da Bash con gh pr merge o gh api -X PUT .../pulls/N/merge; ogni altro Bash esce 0 senza leggere niente) esce 2 se la verifica fallisce; --hook-scrittura (Write/Edit/MultiEdit dentro la memoria) avvisa senza bloccare (canale testing). Gli esiti degli hook vanno in .claude/.custode-memoria.jsonl.",
       "use_case": "«Sto per togliere righe dalla memoria del progetto o per fare il merge di un thread: ogni riga tolta è archiviata da qualche parte, e che cosa sanno insieme memoria, file storico e coda di questo tema?»",
       "stability": "beta",
@@ -2689,6 +2707,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Uscita per un agente."
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con cerca: al più N voci per fonte (default 5 in testo, nessun tetto con --json; 0 = tutte). L'avviso «Mostrate X di Y» è in testa al testo, su stderr con --json; i conti per fonte restano veri."
         }
       ],
       "inputs": [
@@ -4634,8 +4661,8 @@
       "path": "scripts/misura_contesto.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima) [--json] [--check] [--aggiorna-tetto [--forza]]",
-      "summary": "Misura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto.",
+      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima | --uscite [DIR|F.jsonl] [--limite N]) [--json] [--check] [--aggiorna-tetto [--forza]]",
+      "summary": "Misura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto; con --uscite classifica gli script per caratteri di uscita entrati nel contesto (limite inferiore: Claude Code tronca Bash; conta solo gli script eseguiti, in catena va al primo; avvisa se taglia o scarta righe).",
       "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -4678,6 +4705,24 @@
           "choices": null,
           "repeatable": false,
           "desc": "La trascrizione più recente in ~/.claude/projects."
+        },
+        {
+          "name": "--uscite",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Classifica degli script per caratteri di uscita (tool_result) nelle trascrizioni; senza argomento ~/.claude/projects ricorsivo, o una cartella o un .jsonl."
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --uscite: al più N script (default 10 in testo, tutti con --json; 0 = tutti). Se taglia, l'avviso «Mostrati N di M script» è in testa e in coda al testo e su stderr con --json."
         },
         {
           "name": "--cartella",
@@ -4771,8 +4816,8 @@
       "path": "scripts/contatore_token.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/contatore_token.py (registra FILE... | stato | verdetto N | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
-      "summary": "Tiene un registro delle istantanee di get_session, somma token e costo della settimana su tutti i thread e dice al coordinatore se può avviare da 2 a 4 thread insieme (euristica sul costo equivalente API).",
+      "invocation": "python3 scripts/contatore_token.py (registra FILE... | finestre FILE... | sonda [--comando CMD] | stato | verdetto N | gradino | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
+      "summary": "Tiene un registro delle istantanee di get_session e delle finestre d'uso misurate (rate_limit_event di claude -p), e dice al coordinatore quanti thread avviare (settimana < 0,70, cinque ore < 0,75) e a che gradino di pausa si è.",
       "use_case": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -4813,6 +4858,42 @@
           "choices": null,
           "repeatable": false,
           "desc": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
+        },
+        {
+          "name": "finestre",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
+        },
+        {
+          "name": "sonda",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
+        },
+        {
+          "name": "gradino",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
+        },
+        {
+          "name": "--comando",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con sonda, il comando al posto di quello in configurazione."
         },
         {
           "name": "--registro",
@@ -4896,10 +4977,12 @@
         }
       ],
       "exit_codes": {
-        "0": "ok, o verdetto AVVIA",
+        "0": "ok, verdetto AVVIA, gradino 0",
         "1": "copia non corrispondente (--check-copia)",
-        "2": "input illeggibile",
-        "3": "verdetto ATTENDI, o calibra senza segnali di limite"
+        "2": "input illeggibile, sonda fallita, gradino non valutabile",
+        "3": "verdetto ATTENDI, calibra senza segnali di limite, o gradino a",
+        "4": "gradino b",
+        "5": "gradino c"
       },
       "determinism": {
         "deterministic": true,
@@ -4917,6 +5000,171 @@
       "ci_smoke": null,
       "tests": [
         "scripts/tests/test_contatore_token.py"
+      ],
+      "docs": []
+    },
+    {
+      "id": "sveglia_coordinatore",
+      "path": "scripts/sveglia_coordinatore.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
+      "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--threads",
+          "type": "path",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Elenco dei thread (JSON: id, title, state, ultima attività)."
+        },
+        {
+          "name": "--sessioni",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Istantanee get_session per il limite d'uso."
+        },
+        {
+          "name": "--piano",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro a caselle con Thread e Visto per nodo."
+        },
+        {
+          "name": "--memoria-storica",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "File con le voci MS (PR e Nodo)."
+        },
+        {
+          "name": "--coda",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartella dei file di coda, uno per thread."
+        },
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro delle finestre di contatore_token.py, per il gradino."
+        },
+        {
+          "name": "--urgenti",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Id o titoli (o R-nnn) che non si fermano mai."
+        },
+        {
+          "name": "--non-urgenti",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Id o titoli (o R-nnn) che si possono fermare, anche senza nodo nel piano; --urgenti vince."
+        },
+        {
+          "name": "--prs",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Elenco delle PR (list_prs con limit 100): abilita l'azione via (dai il via / riavvia)."
+        },
+        {
+          "name": "--config",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Configurazione JSON (anche quella di contatore_token): soglie, nomi dei campi del piano, registro."
+        },
+        {
+          "name": "--ora",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Istante ISO invece di adesso (test)."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita per le macchine."
+        },
+        {
+          "name": "--installa",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Copia lo script in DIR con sha256 in testa."
+        },
+        {
+          "name": "--check-copia",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se la copia non corrisponde al sorgente."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "nessuna azione",
+        "1": "almeno un'azione (attendi e manca comprese), o copia vecchia o modificata",
+        "2": "input illeggibile, o copia non verificabile contro il sorgente"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "senza --ora dipende dall'orologio"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_sveglia_coordinatore.py"
       ],
       "docs": []
     },
@@ -13287,7 +13535,7 @@
       "path": "scripts/coerenza_campagna.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/coerenza_campagna.py {fronti FILE.yaml... [--state] | fatti DIR... [--bestiario] [--tutti] [--state] | tutto --fronti F... --archi D... --out DIR}",
+      "invocation": "python3 scripts/coerenza_campagna.py {fronti FILE.yaml... [--state] | fatti DIR... [--bestiario] [--tutti] [--state] [--limite N] | tutto --fronti F... --archi D... --out DIR}",
       "summary": "Lotto 7c, coerenza. `fronti`: un file di fronti e orologi contro scripts/schemas/fronti_orologi.schema.json e le regole del mestiere (2-3 pericoli, presagi 1-3 o 3-5 scritti in un master, 1-3 domande, segmenti 4/6/8, riempiti <= totale, quando si riempie), e conta i campi che il master scrive contro quelli dedotti; con --state misura gli orologi dei villain di state.yaml. `fatti`: il rilevatore prudente di contraddizioni fra scene e archi (GS, pf, CA, TS, CD, classi, titolo, eta', anni DR, vivo/morto, portatore d'artefatto, giorno del March Clock), con file:riga di ogni valore. Con `fatti --state` (ADR-0125, canale testing) aggiunge le regole con l'atteso in campaign/state.yaml: S1 giorno d'arrivo dell'orda a Rethmar, S5 chi porta quale artefatto, S6 modifiche permanenti di un PG, S7 echi armati senza un file che li cita; ogni violazione dice regola, atteso, ha e file:riga, e \"chi sa cosa\" senza tempo esce fra i non verificabili. Misura, non cancello.",
       "use_case": "«Lo stesso PNG ha due GS in due file dell'arco? Gli orologi di questo arco hanno 4, 6 o 8 segmenti e un presagio scritto? Questo master contraddice state.yaml sul giorno d'arrivo dell'orda o su chi porta l'ascia?»",
       "stability": "beta",
@@ -13383,6 +13631,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "(fronti, fatti) Uscita machine-readable."
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "(fatti) Quante contraddizioni mostrare (default 10 in testo, nessun tetto con --json; 0 = tutte). Taglia solo i blocchi di dettaglio: intestazione coi conti, violazioni di --state e --tattiche, --check e codice d'uscita restano interi."
         }
       ],
       "inputs": [
@@ -16245,7 +16502,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/piano_ripresa.py --json",
-      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -16400,6 +16657,108 @@
       "docs": [
         ".github/workflows/distribuzione.yml"
       ]
+    },
+    {
+      "id": "gpu_orchestra",
+      "path": "scripts/gpu_orchestra.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/gpu_orchestra.py [--dir DIR] [--motori LISTA] stato [--senza-rete] | scegli [--nome N] [--vram GB] [--durata-min M] [--motore M] [--cieco] | lancia --kernel F [--attesa-coda-minuti N] [--intervallo-secondi S] [--ricomincia] | scarica [--dest D] [--attendi-minuti N] | controllo-settimanale [--salva] [--con-cautela]",
+      "summary": "Sceglie il motore GPU gratuito (Kaggle, ZeroGPU) per VRAM, durata e quota, lancia sul primo adatto e ripiega sul successivo; il controllo settimanale rilegge le pagine di quote e propone su card, senza cambiare niente.",
+      "use_case": "«Su quale motore gratuito lancio questo lavoro GPU, e le quote dei motori sono cambiate?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--dir",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartella di stato, fuori dal repo (default RS_GPU_DIR)."
+        },
+        {
+          "name": "--motori",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Ordine di preferenza dei motori, separati da virgola (default RS_GPU_MOTORI)."
+        },
+        {
+          "name": "--motore",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Motore fisso: nessun ripiego sugli altri."
+        },
+        {
+          "name": "--cieco",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Confronto cieco: richiede --motore."
+        },
+        {
+          "name": "--kernel",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Script da eseguire sul motore (lancia)."
+        },
+        {
+          "name": "--salva",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Salva le osservazioni come base della prossima lettura (controllo-settimanale)."
+        },
+        {
+          "name": "--con-cautela",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Legge anche le fonti da verificare (GPU Finder)."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "fatto",
+        "1": "controllo-settimanale: ci sono proposte per una card; scarica: non completo o scarico fallito",
+        "2": "nessun motore adatto, o errore d'uso o di configurazione"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "dipende dall'orologio, dallo stato locale e dai motori"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_gpu_orchestra.py"
+      ],
+      "docs": []
     }
   ]
 }
