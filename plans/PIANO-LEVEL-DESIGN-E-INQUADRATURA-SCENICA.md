@@ -5,7 +5,7 @@
 > `PIANO-RIPRESA-PR-ABBANDONATE`. ADR-0048 lo nominava come fonte del proprio
 > lotto A1, e il file non c'era.
 >
-> **Stato oggi**: 🟡 **in corso**, rami C e D: C1 e D2 superati, C3 spostato, D4 ⛔ annullato il 2026-12-04 per scelta di Jfs (MS-0306), C2 ⬜, D1 e D3 ⏸ (tabella e checklist più sotto). Rimisurati il 2026-09-24:
+> **Stato oggi**: 🟡 **in corso**, rami C e D: C1 e D2 superati, C3 spostato, D4 ⛔ annullato il 2026-12-04 per scelta di Jfs (MS-0312), C2 ⬜, D1 e D3 ⏸ (tabella e checklist più sotto). Rimisurati il 2026-09-24:
 >
 > | Lotto | Oggi | Cosa cambia |
 > |---|---|---|
@@ -33,7 +33,7 @@
 > | D1 | ⏸ in attesa | diventa un campo facoltativo `Inquadratura` nella scheda di ADR-0015 (`<arco>/Immagini/PROMPT-IMMAGINI-*.md`), non un template; pilota su 3 scene solo se il DM vuole immagini nuove |
 > | D2 | 🔀 superato | `read-aloud-adulti.md` §2-bis (F2.10, `ca33d7d9`, 2026-10-01): l'ordine di rivelazione di *Dungeon*/Paizo. La regola 2 di D2 andrebbe contro ADR-0014 e `misura_craft --metrature` |
 > | D3 | ⏸ in attesa | fino al collaudo della hero map; `render_map_blender.py --profondita` dà già il passo depth |
-> | D4 | ⛔ annullato il 2026-12-04 per scelta di Jfs (MS-0306): i prompt tornano come prima del 27/11 | 31 righe con titoli o autori protetti in 12 file di `campaign/ai-media-prompts/` (il piano ne contava 10 in 7); il DM ha scelto di riscriverli in linguaggio descrittivo (27/11, 11:51 UTC) |
+> | D4 | ⛔ annullato il 2026-12-04 per scelta di Jfs (MS-0312): i prompt tornano come prima del 27/11 | 31 righe con titoli o autori protetti in 12 file di `campaign/ai-media-prompts/` (il piano ne contava 10 in 7); il DM ha scelto di riscriverli in linguaggio descrittivo (27/11, 11:51 UTC) |
 > | §2-bis | 🔀 superato | la regola vigente è ADR-0084 (STATO-E-ORDINE §2-bis), non ADR-0037 |
 >
 > Il rimando di §3 ai check `framing/*` di P2.6 non porta a niente: né
@@ -369,7 +369,7 @@ fuori da `validate_maps.py`; script a manifest se committato.
 **Gate**: GPU e Blender sulla macchina del DM. ⚠️ I nomi dei modelli ControlNet
 cambiano rapidamente: verificare licenza e nome **al momento del download**.
 
-#### ⛔ D4 — Igiene IP dei prompt versionati (annullato il 2026-12-04 per scelta di Jfs: i riferimenti di stile alle opere sono tornati nei prompt; MS-0306)
+#### ⛔ D4 — Igiene IP dei prompt versionati (annullato il 2026-12-04 per scelta di Jfs: i riferimenti di stile alle opere sono tornati nei prompt; MS-0312)
 
 *Rimedia*: audit §4.4. I prompt contengono riferimenti in chiaro a IP protette
 («visual style of Doctor Strange», «Lord of the Rings dwarven aesthetics»,
