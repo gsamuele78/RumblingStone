@@ -1037,6 +1037,16 @@ I guanti sono ora i **Bracieri Gemelli di Moradin**, Stato Fuoco: Int 10, Sag
 nella scheda<!-- apparato --> (r.33-45)<!-- /apparato --> e fra gli artefatti della campagna<!-- apparato --> (`campaign-artifacts.md`)<!-- /apparato -->. Nell'altro guanto resta
 un incavo vuoto.
 
+**Cosa cambia in mano a Tordek** (scheda dello Stato Fuoco<!-- apparato --> (04_Bracieri r.30-60)<!-- /apparato -->). Il *Castigo del Drago*
+dà **+2 al tiro per colpire e +2d6 ai danni** contro draghi e creature col sottotipo drago, e
+Tordek lo sa già dalla chiamata. Con lui arrivano la *Maestria dell'Attacco
+Poderoso* (la penalità si riduce di 1), le tre **cariche di devastazione**
+(a ogni critico confermato, +2d6, +3d6 o +4d6 da forza; dopo averle spese
+il guanto «chiede altro sangue»: un d20, e con 18-20 naturale una carica
+torna), il *Cuore di Brace* (RF 10) e il *Passo di Brace* (+3 m). Nessuno di
+questi poteri funziona contro il fuoco degli elementali, che li cura: vale
+l'avviso di §3.
+
 ### SCENA 8 — Il Salto della Fede
 
 **In scena** — Dove: i detriti sospesi · il portale di ritorno — Chi: Aegis Fang
@@ -1172,6 +1182,14 @@ poco più delle pozioni. Cosa sacrifichi davvero il gruppo lo decide il DM al ta
 non va nella Terra, non va a −1000 `[CANONE — DM 2026-12-03]`<!-- apparato -->, Therysol.md
 r.78<!-- /apparato -->. Se al tavolo il DM la fa scendere lo stesso, la riga di `DEF-1` in
 «Scalare lo scontro» dice come contarla. Kazimir, se vivo, resta con lei.
+
+**Il primo dei due ritorni alla Forgia.** Qui la Sala è com'era, con una
+differenza che i PG notano subito: Therysol è appena nata e porta ancora l'odore del
+piano, il corpo di Hella non è cambiato, Durik non c'è (nasce nella Terra,
+`DEF-1` §9) e l'affresco ovest, il Fuoco, si chiude<!-- apparato --> (`DEF-2` A4, r.586)<!-- /apparato -->. Tordek
+ha il primo guanto in Stato Fuoco e Thorik il Topazio del Tempo nella Corona: il
+secondo ritorno, dopo la Terra, trova Therysol con più di un giorno di
+veglia, Durik di mithral e A5 che si chiude (`DEF-2` Scena 1).
 Moradin consiglia **otto ore di sonno**: nella Sala costano **4 ore** al
 registro del `DEF-2` §0-bis, non 12<!-- apparato --> (`DEF-1` r.2247-2250)<!-- /apparato -->, e il DM non lo
 annuncia: i giocatori non sanno che la Sala rallenta il tempo. P3 PARTE2<!-- apparato -->
