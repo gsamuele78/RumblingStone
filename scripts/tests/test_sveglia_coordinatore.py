@@ -1120,6 +1120,23 @@ class TestGiri(Base):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "via:#1"]), 2)
 
+    def test_una_pendente_si_segna_eseguita_e_il_check_torna_0(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri)
+        self.giro(giri, "2026-12-03T12:20:00Z")
+        self.assertEqual(self.righe(giri)[-1]["pendenti"], ["risolvi:cmsg_T"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T", "--ora", "2026-12-03T12:21:00Z"]), 0)
+            self.assertEqual(sv.main(["--check-giri", str(giri), "--ora", "2026-12-03T12:25:00Z"]), 0)
+
+    def test_eseguite_fuori_da_trovate_e_pendenti_resta_rifiutata(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri)
+        self.giro(giri, "2026-12-03T12:20:00Z")
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T,via:#1"]), 2)
+        self.assertEqual(self.righe(giri)[-1]["tipo"], "giro")
+
     def test_oltre_40_minuti_fra_due_giri_e_allarme(self):
         giri = self.d / "giri.jsonl"
         self.giro(giri)

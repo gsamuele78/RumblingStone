@@ -112,11 +112,12 @@ Il coordinatore ha approvato le due correzioni il 4/12 alle 00:41.
 
 1. **Un elenco di PR in bozza per scelta**, `bozze_per_scelta` nella configurazione, che per ora vale `[424, 559, 601]`. Una PR dell'elenco che è ancora in bozza non riceve il `via`, né il merge né il riavvio per controllare la CI, e compare fra i saltati con il motivo. `chiudi` (PR già su main) e `riavvia` (thread working senza commit da 90 minuti) valgono lo stesso. Quando la PR esce dalla bozza, il `via` torna da solo.
 2. **La CI del ramo vince su quella di `list_prs`.** Se `--git` porta una CI per la PR e non coincide, vale quella del ramo, e le prove dell'azione lo dicono («git: CI FAILURE (list_prs diceva SUCCESS): vale quella del ramo»). Un ramo senza CI lascia quella di `list_prs`.
+3. **Le pendenti si chiudono come le trovate.** Il coordinatore l'ha approvato alle 01:23, dopo il giro delle 01:21: `--eseguite` rifiutava `via:#629` perché stava fra le `pendenti` dell'ultimo giro e non fra le sue `trovate`, e con una chiave rifiutata non segnava niente. Ora `--eseguite` accetta le chiavi dell'una e dell'altra lista, e `--check-giri` non conta le pendenti già segnate. Una chiave che non sta in nessuna delle due resta un errore, e il rifiuto resta tutto o niente.
 
 ### Conseguenze
 
 - Le tre bozze di Jfs non tornano più a ogni giro, e il registro non le conta come gesti mancati.
 - Una PR verde solo in `list_prs` non va più in merge; una PR verde solo nel ramo ci va prima.
 - L'elenco è un dato da tenere a mano: quando Jfs decide che una bozza è pronta, o ne mette in bozza una nuova, si cambia il default o la configurazione. Se nessuno lo fa, una PR uscita dalla bozza riprende il `via` lo stesso, una nuova bozza di Jfs invece torna a ogni giro finché non entra nell'elenco.
-- Prova: 180 test fra sveglia e contatore, erano 170; la classe `TestBozzePerScelta` tiene ferme le due correzioni.
+- Prova: 182 test fra sveglia e contatore, erano 170; la classe `TestBozzePerScelta` tiene ferme le prime due correzioni, due test nuovi di `TestGiri` la terza.
 
