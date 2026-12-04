@@ -2783,8 +2783,8 @@ repo scritto con altre parole.
 - **ADR:** ADR-0015, ADR-0005
 - **Temi:** prompt media immagini audio ip opere protette artisti compositori franchise stile descrittivo etichetta ia ai-media-prompts cancello
 - **Origine:** riga del 2026-11-27 «D4, igiene IP dei prompt versionati» in `plans/CHANGELOG.md`
-- **Testo:** Lotto D4 di PIANO-LEVEL-DESIGN-E-INQUADRATURA. Jfs, sulla card dell'audit settimanale del 27/11 (D-L2), ha scelto «Riscriverli» invece di archiviare i prompt. Prima: 57 righe con titoli di opere, franchise, compositori o artisti protetti in 12 file di `campaign/ai-media-prompts/`; l'audit ne contava 31 e il piano 10 in 7 file, perché non contavano artisti e compositori. Dopo: 0. Oltre all'elenco della regex, a lettura sono usciti Lovecraftian, Khazad-dûm, Escher, Sistine Chapel, Dante's Inferno, Delacroix, Weta, «D&D» come etichetta di stile, Misty Mountains, Night Watch, Carmina Burana, Moriarty, Bram Stoker. 12 file, 128 righe aggiunte e 91 tolte, struttura, titoli e nomi dei file invariati. Nell'indice la riga che consigliava «in the style of Alan Lee» e «Frazetta lighting» è diventata la regola contraria, con le scuole pittoriche in pubblico dominio ammesse come ancora e il rimando ad ADR-0015 §5; in testata il promemoria sull'etichetta di contenuto generato da IA per ciò che esce dal repo. Il cancello è `scripts/tests/test_prompt_media_senza_ip.py`, 6 prove nella suite pytest della CI: elenco chiuso e sensibile alle maiuscole, prova che scatta sui casi veri e non sulle parole comuni («alien biology», il «warhammer» arma, «Avatar of Tiamat»), l'indice cita file che esistono, la copertina di `hype_homebrew.py` rimanda alla cartella. Il piano chiedeva anche la policy in ADR-0005: non aggiunta, perché ADR-0015 §5 («Confini IP, eredita ADR-0005») la contiene già e due fonti della stessa regola divergerebbero.
-- **Trovato nel repo:** `campaign/ai-media-prompts/` (12 file) · `scripts/tests/test_prompt_media_senza_ip.py` · `plans/PIANO-LEVEL-DESIGN-E-INQUADRATURA-SCENICA.md` D4 · `skills/REGISTRO-NORME-EDITORIALI.md` §3 · `plans/adr/ADR-0015-standard-prompt-immagine.md` §5
+- **Testo:** Lotto D4 di PIANO-LEVEL-DESIGN-E-INQUADRATURA. Jfs, sulla card dell'audit settimanale del 27/11 (D-L2), ha scelto «Riscriverli» invece di archiviare i prompt. Prima: 57 righe con titoli di opere, franchise, compositori o artisti protetti in 12 file di `campaign/ai-media-prompts/`; l'audit ne contava 31 e il piano 10 in 7 file, perché non contavano artisti e compositori. Dopo: 0. Oltre all'elenco della regex, a lettura sono usciti Lovecraftian, Khazad-dûm, Escher, Sistine Chapel, Dante's Inferno, Delacroix, Weta, «D&D» come etichetta di stile, Misty Mountains, Night Watch, Carmina Burana, Moriarty, Bram Stoker. 12 file, 128 righe aggiunte e 91 tolte, struttura, titoli e nomi dei file invariati. Nell'indice la riga che consigliava «in the style of Alan Lee» e «Frazetta lighting» è diventata la regola contraria, con le scuole pittoriche in pubblico dominio ammesse come ancora e il rimando ad ADR-0015 §5; in testata il promemoria sull'etichetta di contenuto generato da IA per ciò che esce dal repo. Il cancello è il test test_prompt_media_senza_ip.py (tolto il 4/12), 6 prove nella suite pytest della CI: elenco chiuso e sensibile alle maiuscole, prova che scatta sui casi veri e non sulle parole comuni («alien biology», il «warhammer» arma, «Avatar of Tiamat»), l'indice cita file che esistono, la copertina di `hype_homebrew.py` rimanda alla cartella. Il piano chiedeva anche la policy in ADR-0005: non aggiunta, perché ADR-0015 §5 («Confini IP, eredita ADR-0005») la contiene già e due fonti della stessa regola divergerebbero.
+- **Trovato nel repo:** `campaign/ai-media-prompts/` (12 file) · il test test_prompt_media_senza_ip.py (tolto il 4/12) · `plans/PIANO-LEVEL-DESIGN-E-INQUADRATURA-SCENICA.md` D4 · `skills/REGISTRO-NORME-EDITORIALI.md` §3 · `plans/adr/ADR-0015-standard-prompt-immagine.md` §5
 - **Fuori dal repo:** `/mnt/project-files/audit-settimanale/piani-fermi-2026-11-27/C-LEVELDESIGN-CICLO.md` (D-L2)
 - **Solo qui:** L'elenco del test è chiuso: un titolo nuovo che non c'è passa, anche se i nomi tolti a lettura (Delacroix, Sistine Chapel, Moriarty, Bram Stoker, Lovecraft, Night Watch, Escher, Weta…) sono stati aggiunti all'elenco; per questo la riga del registro è 🟡. D4 resta 🟡 nel piano e nell'INDEX finché il DM non fa la verifica a occhio (rilievo di Codex sulla #540, scelta del coordinatore). La verifica a occhio del senso visivo, seconda metà dell'accettazione, è del DM e non è fatta. Lasciati, da portare al DM senza card: «Rembrandt lighting», nome tecnico di uno schema di luce con il pittore in pubblico dominio; i nomi del canone d'origine altrui (Aegis Fang, Baruk Khazâd!, Oakenshield, Durinheart), che contano solo per un'uscita pubblica e li decide il gate d'uscita di `rumblingstone-edizione`; i nomi degli strumenti di generazione.
 
@@ -3134,7 +3134,7 @@ repo scritto con altre parole.
 - **Nodo:** R-059
 - **Temi:** level-design index percentuali allineamento piani
 - **Origine:** audit del 30/11 (DIMENTICATI), nodo R-059 del piano di ripresa.
-- **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello `test_prompt_media_senza_ip.py`) ma non conta finché il DM non verifica a occhio.
+- **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello test_prompt_media_senza_ip.py (tolto il 4/12)) ma non conta finché il DM non verifica a occhio.
 - **Verifica:** nessun lotto è avanzato dopo il 27/11 (`git log` su piano e `campaign/ai-media-prompts/` dal 27/11: solo allineamenti). Nessuna misura di codice.
 - **Questioni aperte:** la verifica a occhio di D4 (DM); C2 sul Torrione di Vedetta prima che si giochi ARC-08. Il numero MS va riverificato al merge.
 
@@ -3550,8 +3550,54 @@ repo scritto con altre parole.
 - **Questioni aperte:** la +4 CAR resta su card; `_ARCHIVIO/pagine-v1-2026-09-25/02_Corona_2_Gemme_DM.html` dice ancora 10 di partenza, non toccato (archivio).
 - **Trovato nel repo:** `PG/schede/thorik.yaml` r.13-16 · `plans/esperimenti/p16-inferred-2026-11-04/SCHEDE-PG-CARTA.md`
 
+### MS-0310 · 2026-12-03 · R-155: il controllo settimanale dei motori GPU entra nel job del lunedì
 
-### MS-0310 · 2026-12-04 · R-152, terzo seguito: bozze per scelta e CI del ramo nella sveglia
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** gpu orchestra controllo settimanale piano lunedi workflow
+- **Origine:** card a Jfs (3/12 22:36), scelta «Sì, nel job del lunedì» (consigliata); le altre erano «Solo a comando» e «Ogni due settimane».
+- **Testo:** il job `lunedi` di `piano.yml` lancia `python3 scripts/gpu_orchestra.py controllo-settimanale` dopo il riepilogo di inattività e ne aggiunge rapporto e proposte a `riepilogo.md`, che finisce nella issue «Stato del piano». Senza `--salva`: nel runner non scrive nel repo. L'uscita 1 (ci sono proposte) non fa fallire il job.
+- **Verifica:** `test_piano_ripresa.py` verde (95); YAML valido. Il passo non è provato su un runner vero: gira al primo lunedì dopo il merge.
+- **Questioni aperte:** il controllo usa un euristico a righe sulle pagine di quote e sul feed di SkyPilot; GPU Finder e computeprices non sono ancora fonti verificate. R-155 resta aperto fino alla prova su Kaggle.
+
+### MS-0311 · 2026-12-03 · R-155: Modal e Lightning escono dall'orchestratore, Kaggle provato
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** gpu orchestra kaggle modal lightning carta di credito
+- **Origine:** Jfs, 3/12 22:52: «non voglio motori che vogliono la mia carta di credito». Il kernel R-050 non era in coda: era completo (6 immagini su 6, 1.220 s su due T4 da 15 GB; 25-50 s a 1536x864 e 42-47 s a 2304x1296 con il distillato, 358-376 s con il base; picco 9,4-13,3 GB).
+- **Testo:** tolti dall'orchestratore le classi `Modal` e `Lightning` e la cartella delle app Modal; restano Kaggle e ZeroGPU (bozza). Un test esige `costo=0` per ogni motore predefinito. ADR-0167 emendata (regola 8), piano, indici e manifest aggiornati.
+- **Verifica:** 43 test verdi. `lancia`, `stato`, `scarica` su Kaggle con un kernel minimo e il token di Jfs: esito completo, `prova.txt` scaricato, stato `scaricato`. Il kernel R-050 grande era stato inviato a mano con la CLI, non da `lancia`.
+- **Questioni aperte:** `usato_min` nello stato è la durata stimata, non misurata; ZeroGPU non provato; il numero MS-0311 è provvisorio, chi unisce per secondo rinumera.
+
+### MS-0312 · 2026-12-04 · D4 annullato: i prompt media tornano con i riferimenti di stile alle opere
+
+- **Data:** 2026-12-04
+- **PR:** —
+- **ADR:** ADR-0015
+- **Temi:** prompt media immagini ip opere protette stile ripristino ai-media-prompts d4
+- **Origine:** messaggio di Jfs del 2026-12-04 (cmsg_019sykApdKEBBe8D8NJyiFEGSKLd6xdsLwKsTdNv55xGcN)
+- **Testo:** Jfs ha chiesto di ripristinare lo stile con le opere protette, perché con prompt solo descrittivi il motore «allucina di più». Revert del commit 76d76b8b (MS-0247, entrato con la #540): 12 file di `campaign/ai-media-prompts/` come prima del 27/11; tolti il test test_prompt_media_senza_ip.py (tolto il 4/12) e la sua norma. MS-0247 resta come storia di una scelta superata.
+- **Trovato nel repo:** `campaign/ai-media-prompts/` · `skills/REGISTRO-NORME-EDITORIALI.md` · `plans/PIANO-LEVEL-DESIGN-E-INQUADRATURA-SCENICA.md` D4
+- **Solo qui:** restano in vigore ADR-0015 §5 riga 93 («mai `by <nome>` né in the style of <artista vivente>»), `skills/rumblingstone-art-direction/SKILL.md` riga 70 e `skills/rumblingstone-mapmaking/references/stile-illustrazione-handout.md` riga 71, preesistenti a D4: non toccate, da decidere con Jfs se vanno allentate.
+- **Questioni aperte:** la prova a occhio che motivava D4 (resa dei prompt riscritti) cade con l'annullamento. Il numero MS è definitivo dopo il riallineo a main.
+### MS-0313 · 2026-12-03 · ADR-0160 è superata in parte da ADR-0168
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0160
+- **Nodo:** R-016
+- **Temi:** serena headroom contesto adr stato
+- **Origine:** richiesta di Jfs via coordinatore: segnare ADR-0160 come superata in parte dall'ADR-0168.
+- **Testo:** lo stato di ADR-0160 passa da «proposta» a «superata in parte da ADR-0168 (2026-12-03)». Restano validi il punto 3 (Headroom scartata per i thread, con le sue misure) e il punto 4 (la finestra di compattazione da verificare). Sono superati i punti 1 e 2, cioè il piano A/B di Serena, e la stima di 3,6k token fissi: il costo reale misurato è circa +53 token. La questione aperta di ADR-0168 sulla sola frase di istruzione è segnata chiusa dalla #622 (-1,9%, IC95 da -10,1% a +5,6%, nessun effetto affidabile). Le righe di `docs/INDEX.md` e `plans/INDEX.md` sono allineate.
+- **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md` · `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`
+- **Questioni aperte:** resta da guardare la finestra di compattazione effettiva (`misura_contesto.py --ultima`).
+
+### MS-0314 · 2026-12-04 · R-152, terzo seguito: bozze per scelta e CI del ramo nella sveglia
 
 - **Data:** 2026-12-04
 - **PR:** —
@@ -3562,5 +3608,5 @@ repo scritto con altre parole.
 - **Testo:** il giro delle 00:41, il primo con la copia reinstallata dopo la #630, ha dato cinque `via`; tre erano per bozze che Jfs tiene di proposito (#424 aspetta una serata trascritta, #559 le classi di ARC-08, #601 il DEF-0A dell'arco 07), e la #629 era verde in `list_prs` ma rossa nel ramo. `bozze_per_scelta` (default `[424, 559, 601]`) salta il `via` per quelle PR finché restano bozze, e le mette fra i saltati; il controllo sta dopo `chiudi` e `riavvia`, che valgono lo stesso (messo prima, toglieva il riavvio della #601 sulla fixture del 3/12). La CI di `--git` sostituisce quella di `list_prs` quando differisce, con una riga nelle prove. Poi, approvato dal coordinatore alle 01:23 dopo il giro delle 01:21: `--eseguite` rifiutava `via:#629`, pendente e non trovata, e per quella chiave non segnava nemmeno le altre tre; ora accetta trovate e pendenti, e `--check-giri` ignora le pendenti segnate.
 - **Verifica:** 182 test fra sveglia e contatore, erano 170; `TestBozzePerScelta` (10 test), due test nuovi in `TestGiri`, `TestDatiVeri3Dicembre` invariata.
 - **Decisioni:** l'elenco è un dato di configurazione, non una lettura delle card: una PR uscita dalla bozza riprende il `via` da sola, una bozza nuova va aggiunta a mano.
-- **Questioni aperte:** il numero MS-0310 è provvisorio, chi unisce dopo altre PR rinumera; la copia in `/mnt/project-files/consumi/` va reinstallata con `--installa` dopo il merge.
+- **Questioni aperte:** il numero MS-0314 è provvisorio, chi unisce dopo altre PR rinumera; la copia in `/mnt/project-files/consumi/` va reinstallata con `--installa` dopo il merge.
 
