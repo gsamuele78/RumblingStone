@@ -24,3 +24,5 @@ tavola-hammerfist-giovane · seed — · reroll 0 · Canva MAHWL9hrJvc: i fuochi
 tavola-hammerfist-giovane · seed — · reroll 1 · Canva MAHWL7ajay0: render 3D fotografico, fuori dall'ancora a olio del set. (Il motivo scritto prima, «citta' moderna», era un errore di lettura della miniatura: a piena risoluzione e' una fortezza medievale)
 ritratto-zogtar-deatheye · seed — · reroll 1 · Canva MAHWL_YsfgQ: sostituita dalla terza versione del DM (occhio destro senza specchiare, 1033×1523)
 tavola-durik-e-hella · seed — · reroll 1 · Canva MAHWLxqQ-Ns a piena vista (DM, 2026-09-25): Durik sdraiato e massiccio; vince la seconda, levriero in piedi come durik2
+tavola-mare-di-magma · seed 771302507 · reroll 0 · Kaggle rs-mare-magma v2: ali ad Artemis (canone: non ne ha)
+tavola-mare-di-magma · seed 11111111 · reroll 0 · Kaggle rs-mare-magma v2: ali ad Artemis, in volo sopra il magma

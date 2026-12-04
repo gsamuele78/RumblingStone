@@ -1301,7 +1301,7 @@ Piano della Terra.
 | La Forgia Adamantina e l'Altare (Scena 6) | `Immagini/web/Camera-Forgia-Adamantina-piano-del-fuoco.jpg` |
 | Il Guardiano (Scena 6) | `Immagini/web/ElderFireElemental.jpg` |
 | Schema in inglese «Fire Plane Map» (piattaforme, fiumi di lava, altare, tunnel d'uscita): non è la mappa del piano, né una mappa di gioco | `Immagini/web/Map of Piano Elementale del Fuoco with platforms, lava rivers, fire elementals, altar, and exit tunnel.jpg` |
-| Il Mare di Magma, la traversata | manca: il prompt 3.3 è in `campaign/ai-media-prompts/08_ARC07_portale-forgia-eterna.md`, l'immagine non è ancora generata |
+| Il Mare di Magma, la traversata (Scena 2) | `Immagini/web/tavola-mare-di-magma.jpg` |
 | Ysolde in gabbia | il ritratto di Ysolde, nel Bestiario con la scheda di Therysol<!-- apparato --> (`Bestiario/png/Therysol/Therysol/Ysolde.png`)<!-- /apparato --> |
 | Therysol | il ritratto di Therysol, nel Bestiario con la sua scheda<!-- apparato --> (`Bestiario/png/Therysol/Therysol/Therysol.png`)<!-- /apparato --> |
 
