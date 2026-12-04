@@ -742,10 +742,12 @@ guanti<!-- apparato --> (02_Risveglio r.19-21)<!-- /apparato -->. Se Tordek si r
 piombo e una voce di pietra dice *«Non si rifiuta il dono della forgia.»*<!-- apparato -->
 (r.33)<!-- /apparato -->. Se la tocca, la gemma non brucia: le rune dei guanti si accendono
 come vene di lava, e il piano intero sembra trattenere il fiato<!-- apparato --> (r.36-38)<!-- /apparato -->.
-Qui ci si ferma: la gemma resta stretta nel pugno sinistro, i guanti caldi,
-e la Fusione aspetta l'Altare (§7). `[INFERRED — la gemma entra nel guanto
-sinistro o nel destro? Il racconto del risveglio scrive prima «destro»<!-- apparato --> (02_Risveglio r.47)<!-- /apparato -->, poi «sinistro»<!-- apparato --> (r.80)<!-- /apparato -->;
-base: due passi dello stesso racconto]`
+Qui ci si ferma: la gemma resta stretta nel pugno, i guanti caldi,
+e la Fusione aspetta l'Altare (§7). **Non è il Topazio del Tempo**: quella è la
+gemma della Corona e si guadagna nel rito. Questa è la gemma del Piano del Fuoco,
+un *Topazio-Fuoco* che resta nei guanti. Entra nel **guanto sinistro**; il destro
+conserva l'incavo vuoto per il Geode di Smeraldo della Terra
+`[Private source — 04_Bracieri_Scheda_PG_Fuoco r.18-19 e le immagini bracieri_fuoco_v2 e bracieri_completi_v2: Topazio-Fuoco a sinistra, incavo vuoto a destra, Geode a destra; 03_Risveglio_Terra r.150-151 dice lo stesso. Il testo del risveglio 02 r.47 scrive «destro»: vince la scheda con le immagini]`
 
 **Sviluppi.**
 - Therysol non torna indietro: va avanti con il gruppo fino all'Altare, e
@@ -1022,7 +1024,7 @@ a parte?; base: due rituali scritti in due file, nessuno dei due cita
 l'altro]`
 
 Tordek apre il pugno sulla gemma della chiamata (§5). La gemma preme sul
-guanto, il metallo si apre come roccia resa docile, e arriva la visione<!-- apparato -->
+guanto sinistro, il metallo si apre come roccia resa docile, e arriva la visione<!-- apparato -->
 (02_Risveglio r.47-61)<!-- /apparato -->.
 
 - **La Fusione**: Volontà **CD 18**. Fallisce: frastornato per 1 minuto dopo
@@ -1187,7 +1189,7 @@ r.78<!-- /apparato -->. Se al tavolo il DM la fa scendere lo stesso, la riga di 
 
 **Il primo dei due ritorni alla Forgia.** Qui la Sala è com'era. Therysol è appena liberata, il corpo di Hella non è cambiato, Durik non c'è (nasce nella Terra,
 `DEF-1` §9) e l'affresco ovest, il Fuoco, si chiude<!-- apparato --> (`DEF-2` A4, r.586)<!-- /apparato -->. Tordek
-ha il guanto della chiamata in Stato Fuoco e Thorik il Topazio del Tempo nella Corona. Al
+ha il guanto sinistro in Stato Fuoco con il Topazio-Fuoco, e Thorik il Topazio del Tempo nella Corona. Al
 secondo ritorno, dopo la Terra, si trova Therysol con più di un giorno di
 veglia, Durik di mithral e A5 che si chiude (`DEF-2` Scena 1).
 Moradin consiglia **otto ore di sonno**: nella Sala costano **4 ore** al
