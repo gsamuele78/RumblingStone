@@ -3549,3 +3549,18 @@ repo scritto con altre parole.
 - **Scorciatoia di Tempestas (22:46 UTC, seconda card):** Hella più tre compagni, come HOOKS-Hella-SacredForest r.106 e `01_Collana_Radicata_DM.html`; `Bestiario/png/Tempestas/Tempestas.md` r.85 dice «fino a 4 alleati» come limite dell'incantesimo: resta come tetto tecnico, non come offerta.
 - **Questioni aperte:** la +4 CAR resta su card; `_ARCHIVIO/pagine-v1-2026-09-25/02_Corona_2_Gemme_DM.html` dice ancora 10 di partenza, non toccato (archivio).
 - **Trovato nel repo:** `PG/schede/thorik.yaml` r.13-16 · `plans/esperimenti/p16-inferred-2026-11-04/SCHEDE-PG-CARTA.md`
+
+
+### MS-0310 · 2026-12-04 · R-152, terzo seguito: bozze per scelta e CI del ramo nella sveglia
+
+- **Data:** 2026-12-04
+- **PR:** —
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** sveglia coordinatore bozze_per_scelta bozza via ci git list_prs registro giri
+- **Origine:** coordinatore, 4/12 00:41 UTC, dopo il giro delle 00:40: «Approvo le due correzioni: un elenco di PR in bozza per scelta, che per ora contiene #424, #559 e #601, e la CI presa prima da --git. Fai una PR piccola che emenda ADR-0166, e mettila in coda dopo la #615.»
+- **Testo:** il giro delle 00:41, il primo con la copia reinstallata dopo la #630, ha dato cinque `via`; tre erano per bozze che Jfs tiene di proposito (#424 aspetta una serata trascritta, #559 le classi di ARC-08, #601 il DEF-0A dell'arco 07), e la #629 era verde in `list_prs` ma rossa nel ramo. `bozze_per_scelta` (default `[424, 559, 601]`) salta il `via` per quelle PR finché restano bozze, e le mette fra i saltati; il controllo sta dopo `chiudi` e `riavvia`, che valgono lo stesso (messo prima, toglieva il riavvio della #601 sulla fixture del 3/12). La CI di `--git` sostituisce quella di `list_prs` quando differisce, con una riga nelle prove.
+- **Verifica:** 180 test fra sveglia e contatore, erano 170; `TestBozzePerScelta` (10 test) e `TestDatiVeri3Dicembre` invariata.
+- **Decisioni:** l'elenco è un dato di configurazione, non una lettura delle card: una PR uscita dalla bozza riprende il `via` da sola, una bozza nuova va aggiunta a mano.
+- **Questioni aperte:** il numero MS-0310 è provvisorio, chi unisce dopo altre PR rinumera; la copia in `/mnt/project-files/consumi/` va reinstallata con `--installa` dopo il merge.
+
