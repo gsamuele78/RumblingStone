@@ -3625,12 +3625,12 @@ repo scritto con altre parole.
 ### MS-0316 · 2026-12-04 · R-152, quarto seguito: la scala dei modelli sale per errori e torna al minimo
 
 - **Data:** 2026-12-04
-- **PR:** —
+- **PR:** #635
 - **ADR:** ADR-0158
 - **Nodo:** R-152
 - **Temi:** scala modelli sforzo effort registro condiviso coordinamento giri errori updatedInput
 - **Origine:** Jfs, 4/12 09:04: «se non c'è miglioramento misurato ritorna al livello più basso, magari usa lo script che dovrebbe calcolare lo sforzo minimo, e se ci sono errori salire di livello»; 09:07: «si sale se ci sono errori, finita la parte del task si ritorna al livello minimo disponibile per il task». Via del coordinatore alle 09:05 per i punti a, b e c; il punto d (far scegliere l'hook) resta a Jfs.
 - **Testo:** `scala_modelli.py` era su main dal 27/11 ma registrava solo il modello, un gradino dopo l'ultima esecuzione fallita, su un registro locale che muore col container. Ora lo sforzo sale prima del modello, un gradino per esecuzione fallita di fila, e una riuscita riporta al minimo del task; il registro va in `/mnt/project-files/consumi/scala-modelli.jsonl`; il riepilogo conta, dopo un fallimento, se l'esecuzione seguente allo stesso gradino è riuscita o fallita; `--coordinamento` misura gli errori del coordinatore dal registro dei giri.
-- **Verifica:** 32 test, erano 12; registro locale 48 chiamate, 0 salite; giri reali fino alle 09:04, 0,385 errori per giro.
+- **Verifica:** 38 test, erano 12; verificatore `sviluppatore` con due 🔴 chiusi (un mount che solleva fuori dal try, «🔴 aperti: 0» contato come fallimento); registro locale 48 chiamate, 0 salite; giri reali fino alle 09:04, 0,417 errori per giro, poi 0.
 - **Decisioni:** sforzo prima del modello perché costa meno; `max` fuori dalla scala, sul banco R-020 non ha mai migliorato; finché l'hook non sceglie, l'esecuzione dopo un fallimento gira allo stesso gradino, ed è proprio questo che misura se la salita servirebbe.
-- **Questioni aperte:** il numero MS-0316 è provvisorio; card sbagliate e rimandi entrano solo scritti a mano in `--errori`; la card per il punto d va a Jfs quando il registro condiviso avrà coppie fallimento-esecuzione.
+- **Questioni aperte:** card sbagliate e rimandi entrano solo scritti a mano in `--errori`; la card per il punto d va a Jfs quando il registro condiviso avrà coppie fallimento-esecuzione.

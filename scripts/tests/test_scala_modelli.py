@@ -247,5 +247,47 @@ class TestCoordinamento(unittest.TestCase):
             self.assertEqual(out.returncode, 0, out.stderr)
             self.assertEqual(json.loads(out.stdout)["tutto"]["giri"], 1)
 
+
+class TestCorrezioniVerificatore(unittest.TestCase):
+    def test_rosso_a_zero_non_e_fallimento(self) -> None:
+        self.assertFalse(sm.ha_rosso("tutto bene\n🔴 aperti: 0"))
+        self.assertTrue(sm.ha_rosso("🔴 rotto\n🔴 aperti: 1"))
+        self.assertTrue(sm.ha_rosso("🔴 aperti: 10"))
+
+    def test_mount_che_solleva_ripiega_sul_locale(self) -> None:
+        class Rotto(type(Path())):
+            def is_dir(self) -> bool:  # type: ignore[override]
+                raise PermissionError("EACCES")
+        self.assertEqual(sm.registro_predefinito({}, Rotto("/x")), sm.REGISTRO_LOCALE)
+
+    def test_hook_con_registro_non_scrivibile_esce_zero(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            muro = Path(d) / "file"
+            muro.write_text("", encoding="utf-8")
+            out = subprocess.run([sys.executable, str(SCRIPT), "--hook", "--registro",
+                                  str(muro / "sotto" / "r.jsonl")],
+                                 input='{"tool_input": {"subagent_type": "x"}}',
+                                 capture_output=True, text=True, timeout=30)
+            self.assertEqual(out.returncode, 0)
+            self.assertEqual(out.stdout, "")
+
+    def test_saltati_coerenti(self) -> None:
+        def giri(minuti: int) -> list[dict]:
+            return [{"tipo": "giro", "ora": "2026-12-04T00:00:00+00:00", "trovate": [], "pendenti": []},
+                    {"tipo": "giro", "ora": f"2026-12-04T{minuti // 60:02d}:{minuti % 60:02d}:00+00:00",
+                     "trovate": [], "pendenti": []}]
+        self.assertEqual(sm.coordinamento(giri(25), [])["giri_saltati"], 0)
+        self.assertEqual(sm.coordinamento(giri(50), [])["giri_saltati"], 1)
+        self.assertEqual(sm.coordinamento(giri(70), [])["giri_saltati"], 2)
+
+    def test_ultimo_giro_non_ancora_dovuto(self) -> None:
+        g = [{"tipo": "giro", "ora": "2026-12-04T00:00:00+00:00", "trovate": ["k"], "pendenti": []}]
+        self.assertEqual(sm.coordinamento(g, [])["giri_non_segnati"], 0)
+
+    def test_opzioni_senza_coordinamento(self) -> None:
+        out = subprocess.run([sys.executable, str(SCRIPT), "--riepilogo", "--json"],
+                             capture_output=True, text=True, timeout=30)
+        self.assertEqual(out.returncode, 2)
+
 if __name__ == "__main__":
     unittest.main()

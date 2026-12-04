@@ -83,9 +83,20 @@ def registro_predefinito(ambiente: dict | None = None, condiviso: Path = CONDIVI
     ambiente = os.environ if ambiente is None else ambiente
     if ambiente.get("SCALA_MODELLI_REGISTRO"):
         return Path(ambiente["SCALA_MODELLI_REGISTRO"])
-    if condiviso.is_dir():
-        return condiviso / "scala-modelli.jsonl"
+    try:
+        if condiviso.is_dir():  # su un mount di rete può sollevare EACCES, EIO, ESTALE
+            return condiviso / "scala-modelli.jsonl"
+    except OSError:
+        pass
     return REGISTRO_LOCALE
+
+
+# «🔴 aperti: 0» è il conto di chiusura di un verificatore che non ha trovato nulla
+_ROSSO_A_ZERO = re.compile(r"🔴\s*aperti\s*:\s*0(?!\d)")
+
+
+def ha_rosso(testo: str) -> bool:
+    return "🔴" in _ROSSO_A_ZERO.sub("", testo)
 CODA_MAX = 4_000_000  # della trascrizione si legge solo la coda: l'hook deve essere rapido
 
 
@@ -191,12 +202,12 @@ def esecuzioni(trascrizione: Path | None, agente: str) -> list[tuple[bool, str]]
             if not isinstance(c, dict):
                 continue
             if c.get("type") == "tool_use" and c.get("name") == "Agent":
-                usi[c.get("id")] = (c.get("input") or {}).get("subagent_type")
+                usi[c.get("id")] = (c.get("input") or {}).get("subagent_type") or "general-purpose"
             elif c.get("type") == "tool_result" and usi.get(c.get("tool_use_id")) == agente:
                 testo = _testo(c.get("content")) + "\n" + str(extra.get("handbackReport") or "")
                 if c.get("is_error") or str(extra.get("status", "")).lower() in ("error", "failed"):
                     tutte.append((True, "ultima esecuzione in errore"))
-                elif "🔴" in testo:
+                elif ha_rosso(testo):
                     tutte.append((True, "ultima esecuzione con 🔴 nel resoconto"))
                 else:
                     tutte.append((False, "ultima esecuzione riuscita"))
@@ -330,8 +341,11 @@ def coordinamento(giri: list[dict], errori: list[dict], giro_min: int = GIRO_ATT
             segnate[g] = min(segnate.get(g, _quando(r["ora"])), _quando(r["ora"]))
     saltati = 0
     for a, b in zip(soli_giri, soli_giri[1:]):
-        saltati += max(0, round(_minuti(_quando(a["ora"]), _quando(b["ora"])) / giro_min) - 1)
-    con_azioni = [g for g in soli_giri if g.get("trovate")]
+        # tolleranza di un quarto di passo: a 20 minuti, 25 non salta, 50 ne salta uno, 70 due
+        saltati += max(0, int((_minuti(_quando(a["ora"]), _quando(b["ora"])) + giro_min / 4)
+                              // giro_min) - 1)
+    # l'ultimo giro non ha ancora avuto il tempo di essere segnato
+    con_azioni = [g for g in soli_giri[:-1] if g.get("trovate")]
     ritardi = [_minuti(_quando(g["ora"]), segnate[_quando(g["ora"])])
                for g in con_azioni if _quando(g["ora"]) in segnate]
     per_tipo: dict[str, int] = {}
@@ -367,6 +381,7 @@ def coordinamento_tagliato(giri: list[dict], errori: list[dict], taglio: datetim
     return {
         "prima": coordinamento([r for r in giri if prima(r, campo(r))],
                                [e for e in errori if prima(e, "ora")]),
+        # gli errori senza ora valida restano nel «dopo», per non perderli
         "dopo": coordinamento([r for r in giri if not prima(r, campo(r))],
                               [e for e in errori if not prima(e, "ora")]),
     }
@@ -385,6 +400,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--registro", type=Path, default=None, help=argparse.SUPPRESS)
     ap.add_argument("--agenti", type=Path, default=AGENTI, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if (a.errori or a.taglio or a.json) and not a.coordinamento:
+        print("scala_modelli: --errori, --taglio e --json valgono solo con --coordinamento",
+              file=sys.stderr)
+        return 2
     registro = a.registro or registro_predefinito()
 
     if a.coordinamento:
@@ -420,10 +439,15 @@ def main(argv: list[str] | None = None) -> int:
     try:
         dato = json.loads(sys.stdin.read() or "{}")
         if isinstance(dato, dict):
-            riga = decidi(dato, a.agenti)
-            registro.parent.mkdir(parents=True, exist_ok=True)
-            with registro.open("a", encoding="utf-8") as f:
-                f.write(json.dumps(riga, ensure_ascii=False) + "\n")
+            testo = json.dumps(decidi(dato, a.agenti), ensure_ascii=False) + "\n"
+            for dove in dict.fromkeys([registro, REGISTRO_LOCALE]):  # ripiego se il condiviso cade
+                try:
+                    dove.parent.mkdir(parents=True, exist_ok=True)
+                    with dove.open("a", encoding="utf-8") as f:
+                        f.write(testo)
+                    break
+                except OSError as e:
+                    print(f"scala_modelli: {dove}: {e}", file=sys.stderr)
     except Exception as e:  # noqa: BLE001 — un registro non deve mai fermare un agente
         print(f"scala_modelli: {e}", file=sys.stderr)
     return 0
