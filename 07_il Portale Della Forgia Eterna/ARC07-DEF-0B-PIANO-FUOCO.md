@@ -213,9 +213,7 @@ HP1-HP3 di `DEF-0A`.
   piano a **dominanza di fuoco** fa **3d10 danni da fuoco per round** a chi non
   è immune, e la resistenza riduce il danno, non lo cancella (SRD 3.5, Piani,
   tratto *Fire-Dominant*; la stessa
-  citazione di `DEF-0A`). `[INFERRED — al tavolo vale la regola delle fonti,
-  che il gruppo di oggi ha giocato, o il 3d10 dell'SRD meno la resistenza?;
-  base: P3 PARTE1<!-- apparato --> r.86-96<!-- /apparato --> contro l'SRD, tratti dei piani]`
+  citazione di `DEF-0A`). `[CANONE GIOCATO, LOG R2: giocato con i valori delle ricalibrazioni del Fuoco]` Al tavolo vale la regola delle fonti. Chi vuole il Piano più duro applica il 3d10 dell'SRD meno la resistenza: è una variante del DM, non il canone del gruppo.
 - **Le Benedizioni scadono.** Durano **24 ore vissute** dai PG, contate dalla
   preghiera nella Sala, e si rinnovano solo tornando alla Sala (`DEF-0A` §7<!-- apparato -->
   r.930-933, `[CANONE — DM 2026-10-18]`<!-- /apparato -->). La serata ne usa circa due; un
@@ -247,15 +245,15 @@ HP1-HP3 di `DEF-0A`.
 4. **R6**: Vortice Infernale; Tordek può entrarci.
 5. **R7-8 sotto 108 pf** si immerge e torna dal lato opposto; **sotto 60**
    ascolta la Diplomazia; **sotto 24** Eruzione; **R10+** la piattaforma si
-   spacca in isole. `[INFERRED — soglie scalate in proporzione ai pf, 180/100/40 su 380 diventano 108/60/24 su 228: le tiene il DM o il regolista ne dà altre?; base: pf ricalcolati dal regolista, soglie della Ricalibrazione]`
+   spacca in isole. `[GENERATO — soglie della Ricalibrazione 180/100/40 su 380 pf, scalate ai 228 pf dell'Avatar]`
 
 ### I nemici in una riga
 
 | Chi | GS | CA | pf | Soglia | Dove |
 |---|---|---|---|---|---|
 | Salamandra Nobile | 12 come incontro | 20 | 90 | sotto 30 beve, sotto 15 fugge nel magma | §4, App. A |
-| Elementale del fuoco Enorme avanzato (×4) | 10 `[INFERRED]` | 21 | 152 | sotto 80 si immerge | §5, App. A |
-| Guardiano della Forgia, l'Avatar | 14 | 28 | 228 | 108, 60, 24 `[INFERRED]` | §6, App. A |
+| Elementale del fuoco Enorme avanzato (×4) | 9<!-- apparato --> (Ricalibrazione r.28)<!-- /apparato --> | 21 | 152 | sotto 80 si immerge | §5, App. A |
+| Guardiano della Forgia, l'Avatar | 14 | 28 | 228 | 108, 60, 24 | §6, App. A |
 | Rinforzi del R5 (×2) | vedi App. A | | | | §6 |
 
 ### 🐾 Supporto Pathfinder 1e (dove il 3.5 è vago) — opzionale, dichiarato
@@ -491,8 +489,7 @@ scelgono per accorciare o allungare la serata.
 mephit in più; con tre PG, la pattuglia com'è; se manca un PG, un mephit in
 meno. **Se sono invisibili o silenziosi**, la pattuglia non li trova e passa
 oltre: gli elementali Piccoli hanno solo la scurovisione, e il crepitio
-della lava copre i passi. `[INFERRED — base: SRD, Elemental, Fire; la fonte
-non lo dice]`
+della lava copre i passi. `[SRD — Elemental, Fire: solo scurovisione]` Il DM lo decide come ostacolo, non come regola.
 
 ---
 
