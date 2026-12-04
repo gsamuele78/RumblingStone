@@ -3376,6 +3376,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` · `.serena/project.yml` · `AGENTS.md` · `scripts/misura_contesto.py`
 - **Solo qui:** le misure di Serena e Headroom sono state fatte nel thread, fuori dal repo; la prova di Headroom non ha usato il modello di testo e non ha misurato l'effetto sui prefissi di cache; `LICENSES.md` dell'addestramento dei pesi di Headroom non è stato letto (ADR-0019); la discussione #969 di Headroom (token non compressi con abbonamento Pro) è riportata, non verificata; i 23.800 chiamate dei thread C sono una stima.
 
+
 ### MS-0296 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
 
 - **Data:** 2026-12-03
@@ -3474,7 +3475,82 @@ repo scritto con altre parole.
 - **Verifica:** due test nuovi (classe `StatoEOrdine`); sul registro vero `--stato` dà R-125, R-126, R-127, R-081, R-005, R-006 e `--ordine` ha lo stesso inizio, con R-142 marcato «serve il Visto».
 - **Questioni aperte:** il numero MS-0303 è provvisorio (MS-0296 è di R-153, #602, su main): chi unisce per secondo rinumera. L'elenco di `--stato` mostra ancora R-081, R-005 e R-006 oltre R-127: seguono `Ordine`, non sono un errore.
 
-### MS-0304 · 2026-12-03 · R-155: il controllo settimanale dei motori GPU entra nel job del lunedì
+### MS-0304 · 2026-12-03 · Serena non si adotta in Claude Code, resta in OpenCode
+
+- **Data:** 2026-12-03
+- **PR:** #620
+- **ADR:** ADR-0168 ADR-0160 ADR-0158 ADR-0099
+- **Temi:** contesto serena mcp piattaforma prova misura thread
+- **Origine:** riga del 2026-12-03 «Prova A/B di Serena in Claude Code» in `plans/CHANGELOG.md`
+- **Testo:** Prova prevista dal punto 2 di ADR-0160, eseguita il 3/12 con Claude Code 2.1.335, sonnet, `claude -p` in stream-json, tre bracci su worktree di main (A senza Serena, B con Serena 2.1.0, C con Serena e un'istruzione a usarla, `ToolSearch` consentito) e quattro compiti sul codice. Esecuzioni 28, jsonl conservati 22 (A 8, B 6, C 8); i 6 del braccio C mancanti sono stati sovrascritti. Medie in token sui conservati, T1 A 113.996, B 114.182, C 114.296; T2 229.438, 229.688, 172.085; T3 357.681, 355.031, 360.080; T4 A 268.580, C 204.786. B contro A tra -0,7% e +0,2%; C contro A +0,3%, -25,0%, +0,7%, -23,8%. Nessun tool di Serena chiamato, quindi i cali del C sono variazione di percorso (T2 quattro turni invece di cinque, T4 scarto doppio dentro A). Costo di avvio identico (36.400 token), istruzioni MCP da 87 a 140 token, tool differiti: +53 token fissi, non 3,6k. Serena riscrive `.serena/project.yml` a ogni avvio. Costo della prova 2,95 dollari sui 22 jsonl. Verdetto: regola di ADR-0160 non soddisfatta, Serena resta in OpenCode. Il titolo della squash di #548 dice ADR-0159 ma il file è ADR-0160.
+- **Trovato nel repo:** `plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md` · `plans/esperimenti/serena-ab-2026-12-03/MISURE.md` · `AGENTS.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
+- **Solo qui:** i jsonl grezzi (2,7 MB) stanno in `/mnt/project-files/serena-ab-2026-12-03/grezzi/`, non nel repo; i 6 run del C sovrascritti non hanno traccia oltre il conteggio degli strumenti; le soglie del contatore durante la prova (settimana 0,36-0,37, cinque ore 0,39-0,46).
+- **Questioni aperte:** l'effetto della sola frase «non leggere file interi» sul consumo, senza Serena, con almeno 5 ripetizioni per braccio; qualità dei risultati non confrontata; file piccoli e un solo modello.
+
+### MS-0305 · 2026-12-03 · «Parti da grep» non fa risparmiare token: nessun effetto misurabile, la frase non si adotta
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0160
+- **Nodo:** R-016
+- **Temi:** serena grep contesto token prova ab prompt-di-sistema misura
+- **Origine:** richiesta del coordinatore, come controllo senza Serena al confronto di ADR-0160.
+- **Testo:** due bracci senza Serena, A di controllo e G con la frase «cerca con Grep il nome del simbolo e leggi solo l'intervallo di righe che serve». Quaranta run su quattro compiti di codice in `scripts/misura_contesto.py`, sonnet, stesso commit `6f038ac6`. Totale A 4.812.630, G 4.721.647 token (-1,9%), IC95 bootstrap da -10,1% a +5,6%: nessun effetto affidabile. Venti run su venti corretti per braccio. T1 e T2 pari (+0,1% e +0,2% di mediana), T3 -1,2% di mediana (la media -15,7% viene da un valore di A a 540.900), T4 +23,9% di mediana, peggio con G. La frase non si adotta come regola; non si conclude che `grep` sia peggio di altro.
+- **Verifica:** tabella, distribuzioni e comando di rilancio in `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`; grezzi (4,9 MB) in `/mnt/project-files/serena-ab-2026-12-03/grep/grezzi/`, fuori dal repo.
+- **Questioni aperte:** cinque ripetizioni, un solo modello, compiti sintetici su un file; la causa del +23,9% di T4 non è cercata (due run a campione non confermano l'ipotesi del `sed`). Il confronto con Serena è nell'esperimento della #620, non qui. Il numero MS-0305 è provvisorio fino al merge.
+
+### MS-0306 · 2026-12-03 · Il cricchetto della prosa legge il file nel suo sistema, anche PF1e (R-006, seconda metà)
+
+- **Data:** 2026-12-03
+- **PR:** #510
+- **ADR:** ADR-0146 ADR-0155
+- **Temi:** cricchetto prosa PF1e contesto file temporaneo rilevatori sistema
+- **Origine:** secondo P2 trovato da Codex sulla #510, riga 44-50 di `scripts/cricchetto_prosa.py`
+- **Testo:** `conteggi(rel, testo)` scriveva il testo in una cartella temporanea fuori dal repo. I rilevatori di `punteggio_mqm.RILEVATORI` leggono il percorso, e `validate_prosa.controlla_caratteristiche` usa `sistema_di(rel)` solo se la radice del repo è fra i genitori del file: per il Drappo di Tarsilia (PF1e) le abilità come «Percezione» venivano contate contro il 3.5, e il cricchetto poteva dare un falso rosso o un falso verde. Ora il file temporaneo sta nella cartella di `rel`, con prefisso `.cricchetto-`, e si toglie in ogni caso; se la cartella non esiste (file nuovo in cartella nuova) resta la cartella temporanea. Misura: `test_il_contesto_pf1e_arriva_al_rilevatore` rosso prima (0 contro 1), verde dopo.
+- **Questioni aperte:** nessuna per R-006.
+
+### MS-0307 · 2026-12-03 · R-117, secondo lotto: la classifica delle uscite e due tetti in più
+
+- **Data:** 2026-12-03
+- **PR:** #625
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** uscita tetto limite token contesto thread misura_contesto memoria_custode coerenza_campagna trascrizioni
+- **Origine:** il primo lotto (MS-0300, PR #617) lasciava aperto quali altri script pesassero sul contesto; la chiusura di R-117 chiede che l'elenco venga da `misura_contesto.py`, non a occhio.
+- **Testo:** `misura_contesto.py --uscite` legge le trascrizioni locali e ordina gli script per caratteri di uscita. Attribuisce l'uscita solo ai segmenti di comando che eseguono lo script, ha la colonna `in_catena`, avvisa se una trascrizione è tagliata e conta i file e le righe scartati. `memoria_custode.py cerca` in testo mostra 5 risultati per fonte; `--json` resta intero, perché l'agente `custode-memoria` lo legge. `coerenza_campagna.py fatti` mostra 10 blocchi e mette sempre `contraddizioni_totali` nel JSON. Codici d'uscita invariati; `--limite` negativo esce 2. `sveglia_coordinatore` e `contatore_token` restano fuori di proposito: la loro uscita la consuma il coordinatore.
+- **Verifica:** 438 trascrizioni locali di questa sandbox. Prima della correzione dell'attribuzione la classifica era sovrastimata: `sveglia_coordinatore` 266.000 caratteri, tutti da `cat` del sorgente (ora fuori dai primi quindici), `verifica_px` da 162.000 a 58.000. Primi dieci corretti: `memoria_custode` 195.898, `fase1` 151.005, `coerenza_campagna` 123.482, `validate_docs` 77.002, `memoria_storica` 76.897, `sincronia_giocato` 66.695, `misura_craft` 60.571, `verifica_px` 58.150, `tools_manifest` 43.796, `gate_locale` 33.169. `memoria_custode cerca tetto` 14.069 → 3.344 caratteri; `coerenza_campagna fatti` 10.990 → 4.683. 153 test passati nei tre file di test; `tools_manifest.py --check` verde.
+- **Decisioni:** il tetto riguarda l'uscita in testo; dove un agente legge il JSON, il JSON resta intero. Nessun ADR nuovo: l'aggiornamento resta nell'ADR-0127.
+- **Questioni aperte:** lo split dei comandi è testuale e non un parser di shell; `xargs`, `find -exec` e `-m` non sono riconosciuti; una catena è attribuita intera al primo script. La misura viene da una sola sandbox, non da trascrizioni di tavolo. Senza tetto restano `fase1`, `validate_docs`, `sincronia_giocato` e `misura_craft` (lotto 3); R-117 resta `[ ]`. Il primo lotto è MS-0300 (PR #617, su main).
+### MS-0308 · 2026-12-03 · R-152, secondo seguito: rami, card e registro dei giri, con una Action che controlla la sveglia
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** sveglia coordinatore rami commit card inoltra riproponi registro giri allarme repository_dispatch issue arco07
+- **Origine:** Jfs, 3/12 22:53-22:59, al coordinatore: l'arco 07 non si completa mai, «metti a posto lo script della sveglia», «quando rispondo comunica le risposte a chi le aspetta», «sono solo parole o ci sono davvero controlli?»; card delle 22:59: Action oraria che apre una issue nella stessa PR, routine ogni 20 minuti dopo il merge.
+- **Testo:** sui dati della sera (fixture `scripts/tests/fixtures/sveglia-2026-12-03/`) la sveglia saltava l'arco 07 perché il thread scriveva messaggi, anche se il ramo della #601 era fermo da 573 minuti; la #623, verde da 145 minuti, mancava da `list_prs` troncato; le quattro scelte di Jfs sull'arco 07 non erano mai arrivate al thread. Ora `--git` legge i rami con `gh api` (anche le PR fuori da `list_prs`), `--letture` le card da `read_thread`; azioni nuove `riavvia`, `chiudi`, `inoltra`, `riproponi`, etichetta «via o rispondi». Il registro dei giri tiene solo chiavi e orari; `--eseguite` segna i gesti fatti, il giro dopo dà `non_eseguita` e `allarme` oltre 40 minuti. `sveglia-giro.yml` (repository_dispatch, artefatto di 7 giorni) e `sveglia-controllo.yml` (ogni ora, issue «Sveglia del coordinatore ferma»).
+- **Verifica:** 170 test fra sveglia e contatore, erano 149; la classe `TestDatiVeri3Dicembre` trova i tre casi sulla fixture.
+- **Decisioni:** il registro della routine sta in `/mnt/project-files/consumi/giri.jsonl`; verso GitHub va solo la coda, come artefatto, mai un commit su main; il controllo orario fallisce chiuso (senza artefatto apre la issue).
+- **Questioni aperte:** permesso di `repository_dispatch` verificato con il token di questo thread (POST di prova, 204), non ancora dalla routine; card della chat di progetto non coperte da `inoltra`; routine ogni 20 minuti da creare dopo il merge, con `--installa` della sveglia.
+
+
+### MS-0309 · 2026-12-03 · R-054: DES di Thorik, base 14 → 12 con la Corona → 10 dopo il rito
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** thorik des corona smeraldo artefatti schede
+- **Origine:** Jfs, 3/12 22:39 UTC, scelta A sulla card «Quale DES ha Thorik dopo Corona e rito dello Smeraldo?».
+- **Testo:** le pagine Corona a due e tre gemme (giocatore e DM) dicevano «DES 10 di partenza, 8 con la Corona, 6 dopo il rito»; sulla carta del DM la base è 14 e `PG/schede/thorik.yaml` r.16 ha già base 14, attuale 10. Corrette le quattro righe in `02_Corona_2_Gemme*.html` e `03_Corona_3_Gemme*.html` («14 di partenza, 12 con la Corona, 10 dopo il rito»); i −4 al punteggio e i −2 al modificatore restano. In `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` r.153 il «10 → 8» citato da P1 resta come storia, con una nota sui numeri della carta.
+- **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_lingua` 0 refusi.
+- **Altre scelte di Jfs, 3/12 22:41-22:42 UTC:** Lythiel e due ranger a Rethmar con rituale completato e ringraziamento diretto, senza amicizia (`04_Collana_S3_Foresta_che_Cammina_DM.html`); divinazione di Saraah la mattina dopo l'arrivo, Giorno 23 con Tempestas e 26 a piedi (già nella pagina 03).
+- **Scorciatoia di Tempestas (22:46 UTC, seconda card):** Hella più tre compagni, come HOOKS-Hella-SacredForest r.106 e `01_Collana_Radicata_DM.html`; `Bestiario/png/Tempestas/Tempestas.md` r.85 dice «fino a 4 alleati» come limite dell'incantesimo: resta come tetto tecnico, non come offerta.
+- **Questioni aperte:** la +4 CAR resta su card; `_ARCHIVIO/pagine-v1-2026-09-25/02_Corona_2_Gemme_DM.html` dice ancora 10 di partenza, non toccato (archivio).
+- **Trovato nel repo:** `PG/schede/thorik.yaml` r.13-16 · `plans/esperimenti/p16-inferred-2026-11-04/SCHEDE-PG-CARTA.md`
+
+### MS-0310 · 2026-12-03 · R-155: il controllo settimanale dei motori GPU entra nel job del lunedì
 
 - **Data:** 2026-12-03
 - **PR:** —
@@ -3486,7 +3562,7 @@ repo scritto con altre parole.
 - **Verifica:** `test_piano_ripresa.py` verde (95); YAML valido. Il passo non è provato su un runner vero: gira al primo lunedì dopo il merge.
 - **Questioni aperte:** il controllo usa un euristico a righe sulle pagine di quote e sul feed di SkyPilot; GPU Finder e computeprices non sono ancora fonti verificate. R-155 resta aperto fino alla prova su Kaggle.
 
-### MS-0305 · 2026-12-03 · R-155: Modal e Lightning escono dall'orchestratore, Kaggle provato
+### MS-0311 · 2026-12-03 · R-155: Modal e Lightning escono dall'orchestratore, Kaggle provato
 
 - **Data:** 2026-12-03
 - **PR:** —
@@ -3496,4 +3572,4 @@ repo scritto con altre parole.
 - **Origine:** Jfs, 3/12 22:52: «non voglio motori che vogliono la mia carta di credito». Il kernel R-050 non era in coda: era completo (6 immagini su 6, 1.220 s su due T4 da 15 GB; 25-50 s a 1536x864 e 42-47 s a 2304x1296 con il distillato, 358-376 s con il base; picco 9,4-13,3 GB).
 - **Testo:** tolti dall'orchestratore le classi `Modal` e `Lightning` e la cartella delle app Modal; restano Kaggle e ZeroGPU (bozza). Un test esige `costo=0` per ogni motore predefinito. ADR-0167 emendata (regola 8), piano, indici e manifest aggiornati.
 - **Verifica:** 43 test verdi. `lancia`, `stato`, `scarica` su Kaggle con un kernel minimo e il token di Jfs: esito completo, `prova.txt` scaricato, stato `scaricato`. Il kernel R-050 grande era stato inviato a mano con la CLI, non da `lancia`.
-- **Questioni aperte:** `usato_min` nello stato è la durata stimata, non misurata; ZeroGPU non provato; il numero MS-0305 è provvisorio, chi unisce per secondo rinumera.
+- **Questioni aperte:** `usato_min` nello stato è la durata stimata, non misurata; ZeroGPU non provato; il numero MS-0311 è provvisorio, chi unisce per secondo rinumera.
