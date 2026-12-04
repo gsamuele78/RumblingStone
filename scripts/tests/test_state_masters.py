@@ -276,7 +276,7 @@ class TestLoStatoDiUnaPersonaEUnDato(unittest.TestCase):
                       "anche un morto che non torna deve vedersi")
         vero = rs.rendi("party", self.dati)
         riga = next(r for r in vero.splitlines() if r.startswith("| Hella |"))
-        self.assertIn("attivo", riga)
+        self.assertIn("attivo", riga.split("|")[3])
         self.assertIn("risorta", riga)
         self.assertNotIn("reversibile", riga)
 
