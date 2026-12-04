@@ -25,14 +25,13 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 1 | conoscenze bardiche | 10 |
 | SCENA 1 | Thorik e Tordek tirano Intrattenere (canto) | 10 |
 | SCENA 1 | di fuoco a chi canta, Riflessi | 16 |
-| SCENA 1 | del rituale dà «2d6 fuoco, Riflessi | 16 |
+| SCENA 1 | «2d6 fuoco, Riflessi | 16 |
 | SCENA 2 | Chi arriva tira Volontà | 15 |
 | SCENA 3 | gli altri tirano Decifrare Scritture | 25 |
 | SCENA 4 | meditare 5 min, Concentrazione | 12 |
 | SCENA 4 | senza interruzioni, Concentrazione | 15 |
 | SCENA 5 | Thorgrim e la catarsi (TS Volontà | 17 |
 | SCENA 5 | Concentrazione | 18 |
-| SCENA 7 | le fonti davano Tempra | 12 |
 | SCENA 7 | ltre 110 °F, Tempra | 15 |
 
 ## L'indice dei read-aloud, in ordine di gioco

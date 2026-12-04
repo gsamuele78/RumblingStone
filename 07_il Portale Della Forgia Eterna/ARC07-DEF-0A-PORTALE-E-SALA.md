@@ -429,9 +429,7 @@ crescendo.
 
 **Esito — fallimento.** A metà strofa le rune sputano scintille: **2d6** di
 fuoco a chi canta, **Riflessi CD 16** dimezza. La pietra torna fredda, e dopo
-un minuto si ricomincia. `[INFERRED — il costo viene dalla fonte dell'ARC-06,
-che per il fallimento del rituale dà «2d6 fuoco, Riflessi CD 16 dimezza»;
-tenerlo, o il fallimento resta senza costo come nella bozza di prima?]`
+un minuto si ricomincia. `[Private source — ARC-06, fallimento del rituale: «2d6 fuoco, Riflessi CD 16 dimezza»]`
 
 > **Read-aloud (LotR lead, Mercer support) — la parete sud, il crescendo.** *Gli
 > ultimi due versi li cantate insieme, sempre più forte, e la stanza vi rimanda
@@ -447,7 +445,7 @@ fretta dichiarata. I PG scelgono:
 
 - **Il corpo di Hella.** Portarlo o lasciarlo. Il gruppo di oggi lo porta
   `[CANONE GIOCATO, LOG R0<!-- apparato --> r.30<!-- /apparato -->]`, e Thorik lo carica sulle spalle avvolto in
-  un mantello `[INFERRED — chi lo portò al tavolo? base: P1<!-- apparato --> r.1019<!-- /apparato -->]`. Chi lo
+  un mantello `[Private source — PortaleForgia-P1, Thorik carica il corpo]`. Chi lo
   porta ne conta il peso nel carico (SRD, Capacità di trasporto). Lasciarlo
   nella Stanza: §8.
 - **Dormire prima.** La Stanza è sicura; otto ore di sonno costano **−12 h**
@@ -455,15 +453,13 @@ fretta dichiarata. I PG scelgono:
   **4g 06h**. Non lo sanno ancora: lo scoprono davanti ad A7.
 - **Andare subito.** Se attraversano senza dormire, **+1 morale ai tiri per
   colpire per 1 ora**: è la determinazione di chi non si ferma
-  `[INFERRED — premio del DM da P1<!-- apparato --> r.1003-1005<!-- /apparato -->; si spende quasi tutto nella
-  Sala, dove non si combatte: tenerlo?]`.
+  `[Private source — PortaleForgia-P1, premio del DM per chi non dorme]`.
 
 **Sviluppi.** Se nessuno ricorda il Canto (due fallimenti di Conoscenze), la
 Corona lo canta da sola nella testa di Thorik, una strofa per volta: la prova
 di Intrattenere resta. Se Tordek non c'è, una seconda voce nanica non esiste
 nel gruppo, e la Corona accetta quella di Thorik e il colpo di Aegis Fang sulla
-pietra come secondo tempo `[INFERRED — ramo per un gruppo nuovo senza due
-nani; base: P1<!-- apparato --> r.879<!-- /apparato --> «almeno 2 voci naniche»]`.
+pietra come secondo tempo `[Private source — PortaleForgia-P1, «almeno 2 voci naniche»; ramo per un gruppo nuovo]`.
 
 ---
 
@@ -494,9 +490,7 @@ liberi per i Bracieri `[CANONE GIOCATO, DM 2026-12-03; D17]`.
 
 **Restare padroni di sé.** Chi arriva tira **Volontà CD 15**: chi fallisce
 resta *affascinato* 1 round, fermo a guardare. Nella Sala non c'è niente che
-lo minacci, e il primo rumore lo libera. `[INFERRED — homebrew di P2 PARTE1<!-- apparato -->
-r.63-97<!-- /apparato -->; tenerlo o toglierlo? base: è un effetto senza conseguenze, serve solo
-a far guardare]`
+lo minacci, e il primo rumore lo libera. `[Private source — PortaleForgia-P2 PARTE1, effetto della Sala]`
 
 > **Read-aloud (LotR lead, Salvatore support) — la Sala della Forgia Eterna, il primo sguardo.** *Una sala a otto lati, così grande che la voce non arriva alla parete di
 > fronte. Basalto nero, venato d'oro che pulsa piano, ogni tre respiri. Sulla
@@ -522,8 +516,7 @@ a far guardare]`
 soffitto **15 m**; muri di basalto e oro (Durezza 20); **8 pilastri** come sulla
 **S-1** `[CANONE — DM 2026-12-03, pianta S-1]`: le **4 colonne sacre** dei punti
 cardinali (una di mithral a nord, tre di adamantio) e **4 pilastri diagonali**
-fra l'una e l'altra `[INFERRED — materiale dei pilastri diagonali non scritto
-nelle fonti; base: S-1 e PF-2, nota «8 pilastri adamantini»]`; **Altare**
+fra l'una e l'altra `[Private source — PF-2, nota «8 pilastri adamantini»]`; **Altare**
 centrale di **3×3 quadretti (4,5 m)** con la Forgia Eterna e il fuoco d'oro al
 centro; il **Portale P1** a nord, sempre aperto verso la Stanza della Corona,
 che si entra da sud (`DEF-2` §2). Il punto d'arrivo è **6 m** a nord
@@ -535,8 +528,7 @@ nella Scena 5.
 sonno vi dà la guarigione naturale dell'SRD e ricarica il Vigore della Forgia.
 Le fonti davano alla Sala una rigenerazione di 1 pf all'ora per dado, ferite
 che non guariscono da sole e una «chiarezza telepatica»: sono escluse, perché
-contraddicono il `DEF-2` §7-bis `[INFERRED — esclusione da confermare; base:
-P2 PARTE1<!-- apparato --> r.182-225<!-- /apparato -->, DEF-2<!-- apparato --> r.120<!-- /apparato -->]`.
+contraddicono il `DEF-2` §7-bis `[GENERATO — esclusione per coerenza con DEF-2 §7-bis]`.
 
 **Chi si trova qui**
 
@@ -686,10 +678,10 @@ fiamma. La griglia di P2, con colonne a 3 m dall'Altare, è superata.
 
 | Colonna | Chi la tocca | Prova | Effetto nelle fonti | Cosa ne resta qui |
 |---|---|---|---|---|
-| **Nord**, mithral, incisa a viti e foglie | Artemis, o chi non è nano | meditare 5 min, **Concentrazione CD 12** | visione di Moradin e Corellon che costruiscono la Sala; +2 di circostanza a Diplomazia con elfi, nani e mezzosangue; 1/giorno un'azione di movimento extra a un alleato entro 9 m | la visione e il bonus a Diplomazia `[INFERRED]`. Il cambio gratuito fra Lathander e Mask è escluso |
-| **Est**, adamantio grezzo, nani che sollevano montagne | Thorik | tocco, nessuna prova | +2 potenziamento alla Forza per 24 h, rinnovabile | il +2 alla Forza `[INFERRED]`; la modifica ad Attacco Poderoso è esclusa |
+| **Nord**, mithral, incisa a viti e foglie | Artemis, o chi non è nano | meditare 5 min, **Concentrazione CD 12** | visione di Moradin e Corellon che costruiscono la Sala; +2 di circostanza a Diplomazia con elfi, nani e mezzosangue; 1/giorno un'azione di movimento extra a un alleato entro 9 m | la visione e il bonus a Diplomazia `[Private source — PortaleForgia-P2 PARTE1 r.567-729]`. Il cambio gratuito fra Lathander e Mask è escluso |
+| **Est**, adamantio grezzo, nani che sollevano montagne | Thorik | tocco, nessuna prova | +2 potenziamento alla Forza per 24 h, rinnovabile | il +2 alla Forza `[Private source — PortaleForgia-P2 PARTE1 r.567-729]`; la modifica ad Attacco Poderoso è esclusa |
 | **Ovest**, adamantio, nani che resistono al fuoco e al veleno | Tordek | tocco, nessuna prova | +2 armatura naturale e riduzione del danno 2/adamantio per 24 h | Il +2 è bonus di armatura naturale. Un amuleto di armatura naturale dà un bonus di potenziamento: tipi diversi si sommano (SRD 3.5, Magia, tipi di bonus, «Different Bonus Names»). Nel canone Tordek non ha amuleti: la Cintura della Devastazione sta nello slot cintura (stato della campagna, riga Tordek). `[INFERRED — la regola vale solo se Tordek ottiene un amuleto; da chiudere con il regolista]` |
-| **Sud**, adamantio, anziani che insegnano ai giovani | chiunque | tocco, nessuna prova | 8 h: immunità alla paura, +2 morale ai TS contro gli effetti di morte, 1/giorno ritirare un TS fallito | tutto `[INFERRED]` |
+| **Sud**, adamantio, anziani che insegnano ai giovani | chiunque | tocco, nessuna prova | 8 h: immunità alla paura, +2 morale ai TS contro gli effetti di morte, 1/giorno ritirare un TS fallito | tutto `[Private source — PortaleForgia-P2 PARTE1 r.567-729]` |
 
 Le fonti chiamavano gli effetti delle colonne est e ovest «Forza della
 Montagna» e «Pelle di Pietra»: sono i nomi di due Benedizioni dell'Altare
@@ -739,7 +731,7 @@ corpo di Hella
 | Chi | Com'è | Come parla |
 |---|---|---|
 | Moradin | la figura dipinta di A1, alta dieci metri, che batte sull'incudine | una frase sola, per Thorik, se Thorik tocca il vetro con la Corona (`DEF-2` §4, A1) |
-| Aegis Fang | l'ascia, che vibra davanti ad A7. **Want**: il drago | vibra; qui non parla `[INFERRED]` |
+| Aegis Fang | l'ascia, che vibra davanti ad A7. **Want**: il drago | vibra; qui non parla `[GENERATO — nessuna battuta: l'ascia vibra e basta]` |
 | Il corpo di Hella | accanto all'Altare. **Want**: nessuno | si volge a sud, una volta |
 
 > **Proprietà comuni.** 8×5 m; cornice d'oro e adamantio, irremovibile
@@ -765,8 +757,7 @@ regola del conto»).
 | A7 Sud-est | **4g 18h** meno le ore da svegli | il conto scende | 3g 20h |
 | A8 Sud | bianco, 0% | 20%, ombre vaghe | 60% |
 
-`[INFERRED — le percentuali di A2 e A8 dopo il Fuoco vengono da P2 PARTE1<!-- apparato -->
-r.798-806<!-- /apparato --> e da A8; quelle di A6 non hanno una fonte fra 10% e 80%]`
+`[Private source — PortaleForgia-P2 PARTE1 r.798-806, per A2 e A8]` `[INFERRED — percentuale di A6 dopo il Fuoco: nessuna fonte fra 10% e 80%; base: A2 e A8]`
 
 ### A1 — «L'Alba del Mondo» (NORD · statico)
 
@@ -1065,10 +1056,8 @@ dello stesso caldo:
 tanta quanta ne reggete.»*
 
 **Dati per il DM (non da leggere).** Moradin consiglia **4 litri a testa**. La
-regola del caldo e della sete nel Piano sta nello 0B `[INFERRED — le fonti
-davano Tempra CD 12 +1 a ogni ora e 1d6 danni non letali. SRD 3.5, Ambiente, pericoli del calore: oltre 110 °F, Tempra CD 15 +1 per ogni prova precedente, ogni 10 minuti, 1d4 danni non letali; armatura o abiti pesanti danno −4 alle prove. Il calore del Piano è un'altra cosa: al regolista]`. Nella Sala c'è acqua? Le fonti non
-lo dicono: `[INFERRED — da dove viene l'acqua? base: la Sala non ha fonte
-scritta; la Corona potrebbe indicarne una vena nel basalto]`.
+regola del caldo e della sete nel Piano sta nello 0B `[SRD: Ambiente, pericoli del calore — oltre 110 °F, Tempra CD 15 +1 per ogni prova precedente, ogni 10 minuti, 1d4 non letali; il calore del Piano sta in DEF-0B]`. Nella Sala c'è acqua? Le fonti non
+lo dicono: `[GENERATO — le fonti non danno acqua nella Sala: si parte con le scorte]`.
 
 **I consigli tattici.** Se qualcuno chiede, la Corona risponde una riga per
 domanda:
