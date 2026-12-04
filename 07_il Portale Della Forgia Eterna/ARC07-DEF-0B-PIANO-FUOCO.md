@@ -208,8 +208,8 @@ HP1-HP3 di `DEF-0A`.
 - **Il caldo.** Con il **Cuore Incrollabile** i PG sono immuni al caldo
   ambientale non letale (`DEF-0A` §7; P3 PARTE1<!-- apparato --> r.93<!-- /apparato -->): niente TS per l'aria.
   Il fuoco diretto (lava, geyser, attacchi) passa dalla resistenza: **RF 10**
-  della Pelle di Pietra, e il Mantello di Fiamma, che le fonti danno a **RF 20**
-  ed è ancora `[INFERRED]` in `DEF-0A` §7. ⚠ L'SRD dice un'altra cosa: un
+  della Pelle di Pietra; il Mantello di Fiamma delle fonti (RF 20) non fu dato
+  al tavolo ed è escluso `[CANONE — DM 2026-12-04]` (`DEF-0A` §7). ⚠ L'SRD dice un'altra cosa: un
   piano a **dominanza di fuoco** fa **3d10 danni da fuoco per round** a chi non
   è immune, e la resistenza riduce il danno, non lo cancella (SRD 3.5, Piani,
   tratto *Fire-Dominant*; la stessa

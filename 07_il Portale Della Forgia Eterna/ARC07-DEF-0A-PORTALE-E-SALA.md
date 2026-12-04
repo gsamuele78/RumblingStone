@@ -42,9 +42,7 @@
 > entra nella Sala solo dopo il Fuoco, per vegliare il corpo `[CANONE — DM
 > 2026-12-03]`. **Durik non
 > esiste ancora**: prende forma al rito dello Smeraldo (`DEF-1` §9).
-> Countdown Hammerfist all'arrivo: **4g 18h** `[INFERRED — è il numero di P2,
-> mai controllato contro il registro dei riposi; base: P2 PARTE1 A7<!-- apparato --> r.1104<!-- /apparato -->,
-> DEF-2 §0-bis]`.
+> Countdown Hammerfist all'arrivo: **4g 18h** `[CANONE — DM 2026-12-04, 4g 18h alla porta; P2 A7 e DEF-2 §0-bis]`.
 
 ---
 
@@ -61,7 +59,7 @@
 | §5 | **Gli otto affreschi al primo sguardo** | Scena 5: A1-A8 come stanno all'arrivo, interazione, Sviluppi |
 | §5-bis | **La rete della soglia** | cosa si può capire e da dove; cosa non dire; se lo divinano |
 | §6 | **La voce di Moradin** | Scena 6: Corona e Aegis Fang parlano insieme; le domande |
-| §7 | **Benedizioni e preparazione** | Scena 7: le Benedizioni, il Mantello di Fiamma, l'acqua, il corpo, la sosta |
+| §7 | **Benedizioni e preparazione** | Scena 7: le Benedizioni, l'acqua, il corpo, la sosta |
 | §8 | **Contingenze & fallimento** | «Se i PG fanno X» |
 | §9 | **Echo Ledger** | ciò che da qui riemerge nei DEF dopo |
 | §10 | **Avanzamento** | budget PX del beat, tesoro e benedizioni |
@@ -117,7 +115,7 @@ parla. Moradin solo come voce. Nessun PNG in carne.
 | La Corona | sulla fronte di Thorik, fusa, senza gemme; la visione del risveglio è già avvenuta | lo stesso, se Thorik l'ha indossata; altrimenti la Scena 1 aspetta che la indossi |
 | Il corpo di Hella | lo portano nella Sala `[CANONE GIOCATO, LOG R0<!-- apparato --> r.30<!-- /apparato -->]` | è la prima scelta della serata (Scena 1) |
 | Belkram | morto redento: «sono in pace», un cenno a Thorik `[CANONE — DM 2026-10-18]` | come si è chiuso l'ARC-06 |
-| Hanno dormito nella Stanza prima del Canto? | no `[INFERRED — il registro di DEF-2 non conta un sonno qui; base: DEF-2 §0-bis]` | se sì, **−12 h**: A7 segna **4g 06h** all'arrivo |
+| Hanno dormito nella Stanza prima del Canto? | no `[CANONE — DM 2026-12-04, subito, senza dormire]` | se sì, **−12 h**: A7 segna **4g 06h** all'arrivo |
 | pf e cure | come a fine scontro con Urialle; le cure di Aegis Fang stanno sulla sua scheda | lo stesso |
 
 **Cosa stampare.** La **Quick-Reference §0-bis**; gli **handout §11** (il
@@ -196,10 +194,7 @@ il secondo nella Sala **dopo** il Fuoco (R2).
 **Il conto fino all'ancora del `DEF-2`.** **4g 18h** alla porta − **12 h** (R1,
 Fuoco) − **6 h** (R2, Sala, alla tariffa vecchia) − **~6 h** da svegli in tutto,
 dalla porta al rientro dalla Terra = **3g 18h**, l'ancora pubblicata.
-`[INFERRED — bastano ~6 ore da svegli per la Sala, il Fuoco e la Terra
-insieme? Se il tavolo ne ha spese di più, quale numero si corregge, il 4g 18h
-della porta o l'ancora 3g 18h? base: DEF-2 §0-bis<!-- apparato --> r.189-199<!-- /apparato -->, P2 PARTE1 A7<!-- apparato -->
-r.1104<!-- /apparato -->]`
+`[CANONE — DM 2026-12-04, 4g 18h alla porta; l'ancora 3g 18h al rientro dalla Terra resta la pubblicata, con circa 6 ore spese in Sala, Fuoco e Terra]`
 
 | Orologio | Cosa si vede sull'affresco |
 |---|---|
@@ -210,16 +205,14 @@ r.1104<!-- /apparato -->]`
 
 Lo scrive lo 0B. Qui serve sapere che **l'SRD** vi infligge **3d10 danni da
 fuoco per round** a chiunque vi si trovi, protetto o no (SRD 3.5, Piani, tratto *Fire-Dominant*; la resistenza riduce il danno, non lo cancella), e che
-le Benedizioni dell'Altare non bastano da sole: per questo esistono l'acqua e
-il Mantello di Fiamma della Scena 7 `[INFERRED — da verificare col regolista
-contro lo 0B]`.
+le Benedizioni dell'Altare non bastano da sole: per questo esiste l'acqua
+della Scena 7. Il Mantello di Fiamma delle fonti non fu dato al tavolo ed è escluso `[CANONE — DM 2026-12-04]`.
 
 ### 🐾 Supporto Pathfinder 1e (dove il 3.5 è vago) — opzionale, dichiarato
 
 > - **Resistenze dello stesso tipo**: due resistenze al fuoco non si sommano,
->   vale la più alta (PF1e; l'SRD non lo scrive in questa forma `[INFERRED]`). Pelle di Pietra dà RF 10, il
->   Mantello di Fiamma `[INFERRED]` RF 20: nel Piano del Fuoco conta il 20,
->   fuori il 10.
+>   vale la più alta (PF1e; l'SRD non lo scrive in questa forma `[INFERRED]`). Pelle di Pietra dà RF 10, e nessun'altra
+>   resistenza al fuoco è in gioco: il Mantello di Fiamma è escluso.
 > - **Bonus delle colonne**: in PF1e i bonus di potenziamento alla Forza e
 >   all'armatura naturale non si sommano a quelli di un oggetto dello stesso
 >   tipo. Se il regolista tiene le colonne est e ovest, usa questa regola per
@@ -275,9 +268,7 @@ contro lo 0B]`.
   (Scena 3). Quando qualcuno si ferma davanti ad A8, il corpo **si volge a
   sud** (Scena 5). Sono i semi del nodo N1 del `DEF-2` §4-bis.
 - Da' alla giocatrice i due momenti, detti a lei per prima, come echi.
-  `[INFERRED — che cosa ha fatto la giocatrice di Hella al tavolo, in R1?
-  base: DEF-1 §1 la tratta come portatrice di echi; DEF-2 §1 le fa muovere
-  Durik, che qui non c'è]`
+  `[CANONE — DM 2026-12-04, la giocatrice di Hella riceve solo echi, nessuna azione nella Sala]`
 
 ---
 
@@ -392,15 +383,13 @@ il passo di un martello. Le voci entrano una alla volta:
 |---|---|---|
 | Basso | **Thorik**, con la mano sulla porta | *«Khazad-Forgûn!»* |
 | Tenore, il fabbro | **Tordek** | *«Baraz-Dûm!»* |
-| Alto, la voce magica | di solito **Artemis** | *«Tharumaz Kha-Dur, Moradin Khazâd!»* |
+| Alto, la voce magica | **Thorik e Tordek** insieme, i due nani; Artemis non canta | *«Tharumaz Kha-Dur, Moradin Khazâd!»* |
 | Tutti, in crescendo | chi canta | gli ultimi due versi |
 
 Thorik e Tordek tirano **Intrattenere (canto) CD 10**, una prova a testa, e
 servono **tutte e due**. Chi non ha gradi tira la prova grezza di **Carisma**.
 La voce alta non tira: dà colore, e se manca il portale si apre lo stesso.
-`[INFERRED — la fonte dell'ARC-06 vuole una voce bassa, un tenore e una voce
-alta, ma non dice chi canta l'alto: è Artemis? base: le indicazioni musicali
-della fonte]`
+`[CANONE — DM 2026-12-04, la voce alta la cantarono i due nani]`
 
 🎵 **Musica.** `LaCanzoneDellePietre.mp3` (43 secondi) parte al crescendo e
 copre l'apertura del portale (§11).
@@ -418,11 +407,11 @@ copre l'apertura del portale (§11).
 > a coppie, d'oro, e l'aria davanti alla parete si fa calda come davanti a un
 > forno.*
 
-> **Read-aloud (Mercer lead) — la parete sud, la voce alta.** *Artemis, la tua
-> voce sale sopra il canto dei nani e chiama il dio per nome, chiara, senza la
-> ruvidità della pietra. Il cerchio esita, un momento soltanto. Poi in cima,
-> in mezzo all'oro, le rune si accendono d'argento, e la luce pulsa con il
-> ritmo di quello che canti.*
+> **Read-aloud (Mercer lead) — la parete sud, la voce alta.** *Thorik e Tordek, la terza
+> voce la dovete cantare voi due, insieme, più in alto di dove un nano canta
+> di solito, fino a farla sottile come filo di forgia. Il cerchio esita, un
+> momento soltanto. Poi in cima, in mezzo all'oro, le rune si accendono
+> d'argento, e la luce pulsa con il ritmo del vostro canto.*
 
 **Esito — riuscita (tutte e due).** Il cerchio si accende tutto: si passa al
 crescendo.
@@ -666,8 +655,7 @@ diagonali stanno a 6 m dal centro per asse, e non danno doni: reggono la volta
 `[CANONE — DM 2026-12-03, pianta S-1]`. LOG R1 dice che i PG hanno fatto «le prove delle
 colonne»: che cosa ne hanno ricevuto non è scritto. Per questo gli effetti
 qui sotto sono quelli delle fonti, tutti marcati, e **vanno al regolista
-prima del tavolo** `[INFERRED — quali colonne furono toccate al tavolo, e con
-che effetto? base: LOG R1<!-- apparato --> r.50-55<!-- /apparato -->, P2 PARTE1<!-- apparato --> r.567-729<!-- /apparato -->]`.
+prima del tavolo**. Al tavolo furono toccate **tutte e quattro** `[CANONE — DM 2026-12-04]`; gli effetti sono quelli delle fonti `[Private source — PortaleForgia-P2 PARTE1 r.567-729]`.
 
 **Dati per il DM (non da leggere).** Le colonne sono indistruttibili e
 reggono la Sala: senza, crollerebbe. Quando le tre gemme saranno accese,
@@ -711,8 +699,7 @@ all'Altare,
 > sangue. Per il tempo di un respiro la sala ti tiene come un pezzo di quel
 > corpo.*
 
-`[INFERRED — le fonti davano a Tordek un talento permanente, «Still Mind
-Superiore», che porta il bonus da +2 a +4. Nell'SRD Still Mind non è un talento: è il privilegio di classe del monaco dal 3° livello, +2 ai TS contro incantesimi ed effetti della scuola di ammaliamento (SRD 3.5, Classi, monaco, «Still Mind»). Tordek, monaco 9, lo ha già: il +4 non è SRD. Fu dato al tavolo? base: P2 PARTE1<!-- apparato --> r.698-729<!-- /apparato -->; al regolista]`
+`[CANONE — DM 2026-12-04, il +4 di «Still Mind Superiore» non fu dato: a Tordek vale lo Still Mind del monaco, +2 (SRD 3.5, Classi, monaco, «Still Mind»)]`
 
 **Sviluppi.** Se nessuno tocca le colonne, la Sala non lo nota. Se qualcuno
 prova a scalfirle, la lama scivola e torna fredda: §8.
@@ -801,9 +788,7 @@ la testa e basta.
 
 **Dati per il DM (non da leggere).** Il box intero, la visione di Thorgrim e la
 catarsi (TS Volontà **CD 17**, il fallimento è il dono) sono nel `DEF-2` §4,
-A3, e si giocano **una volta sola** nell'arco. `[INFERRED — la catarsi fu
-giocata al primo arrivo o al ritorno dalla Terra? base: DEF-2 la scrive dopo la
-Terra; P2 PARTE1<!-- apparato --> r.852-901<!-- /apparato --> la metteva qui]`
+A3, e si giocano **una volta sola** nell'arco. `[CANONE — DM 2026-12-04, la catarsi si gioca al ritorno dalla Terra, come scrive DEF-2]`
 
 - **Sviluppi.** Se Thorik la gioca ora, al ritorno dalla Terra A3 gli mostra
   solo il pannello nuovo.
@@ -1027,18 +1012,11 @@ una volta ogni 24 ore vissute `[CANONE — DM 2026-10-18]`.
 | **Pelle di Pietra** | passiva, 24 h: resistenza al fuoco 10 e al freddo 5 | *Resist Energy* (1.000 mo) |
 | **Cuore Incrollabile** | passiva, 24 h: immunità al caldo e al freddo ambientali non letali, +2 ai TS su Tempra contro gli effetti ambientali | *Endure Elements* (~500 mo) |
 | **Vigore della Forgia** | 3 cariche **per PG**, che tornano dopo ogni sonno di otto ore. Azione standard: cura 3d8+5 a sé; a contatto, 2d8+2 a un alleato | pozioni di cura |
-| **Mantello di Fiamma** *(solo nel Piano del Fuoco)* | resistenza al fuoco 20; immunità al calore ambientale del Piano; 1/giorno, azione immediata, annulla un attacco di fuoco | — (specifica dell'arco) |
 
-`[INFERRED — il Mantello di Fiamma: fu dato al tavolo, e con quali numeri?
-base: P2 PARTE1<!-- apparato --> r.1287-1305<!-- /apparato -->; nessun DEF lo cita; il precedente di una
-Benedizione valida in un solo Piano è la Forza della Montagna, DEF-2<!-- apparato --> r.885<!-- /apparato -->.
-Al regolista: l'SRD (Piani, tratto *Fire-Dominant*) dà 3d10 di fuoco per round;
-la resistenza si sottrae da ogni colpo (SRD 3.5, incantesimo *resistere all'energia*).
-RF 20 riduce quindi ogni round a 0-10, non lo annulla. «Immunità al calore del
-Piano» non è nell'SRD: se la vogliamo, è un effetto nuovo da scrivere]`
+Il Mantello di Fiamma di P2 (RF 20, immunità al calore del Piano, annulla un attacco di fuoco) non fu dato al tavolo: escluso `[CANONE — DM 2026-12-04]`. Per il fuoco del Piano vale la Pelle di Pietra, RF 10; l'SRD (Piani, tratto *Fire-Dominant*) dà 3d10 di fuoco per round.
 
 > Le carte sono il PDF `BenedizioniDiMoradin.pdf` (§11): tre benedizioni, e
-> ogni PG le ha tutte e tre. Il Mantello di Fiamma non ha una carta.
+> ogni PG le ha tutte e tre.
 
 ✉ **Si consegna qui: H4**, le carte delle Benedizioni, a preghiera finita.
 
@@ -1145,7 +1123,7 @@ lo stesso.
 
 | Dove | Oggetto o dono | Valore |
 |---|---|---|
-| Altare (§7) | **3 Benedizioni** per PG, rinnovabili; il Mantello di Fiamma nel solo Piano del Fuoco `[INFERRED]` | ricchezza speciale (non-WBL) |
+| Altare (§7) | **3 Benedizioni** per PG, rinnovabili | ricchezza speciale (non-WBL) |
 | Altare, Tordek (§4) | la Cintura della Devastazione attivata: 4/giorno, +2d6 | già contata nella scheda |
 | Colonna di Mithral (§4), Artemis | *Doppia Fiamma* (+1d6 fuoco e +1d6 freddo), *Passo d'Ombra* (1 ogni 5 round, 18 m), *Luce di Lathander*, +8 Conoscenze arcane e religioni, +2 Diplomazia, vista superiore `[CANONE GIOCATO — scheda Artemis; `04_Anello_S3_Caos_Ultimo_DM.html` r.88-91]` | già contati nella scheda |
 | Affreschi (§5), Thorik | A1 Cronaca +1 sacro (+2 per lui), A3 catarsi con guarigione minore 2d8+13, A7 *Bane* contro Fauci di Palude: +2 TxC, +3d6, critico ×4, 1/scontro, Volontà CD 22 `[CANONE GIOCATO — scheda Aegis Fang; scelta di Jfs 2026-12-03]` | già contati nella scheda |
