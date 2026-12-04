@@ -1041,11 +1041,13 @@ un incavo vuoto.
 dà **+2 al tiro per colpire e +2d6 ai danni** contro draghi e creature col sottotipo drago, e
 Tordek lo sa già dalla chiamata. Con lui arrivano la *Maestria dell'Attacco
 Poderoso* (la penalità si riduce di 1), le tre **cariche di devastazione**
-(a ogni critico confermato, +2d6, +3d6 o +4d6 da forza; dopo averle spese
+(tre al giorno, rinnovabili al tramonto o dopo otto ore di preghiera a Moradin; a ogni critico confermato, +2d6, +3d6 o +4d6 da forza; dopo averle spese
 il guanto «chiede altro sangue»: un d20, e con 18-20 naturale una carica
-torna), il *Cuore di Brace* (RF 10) e il *Passo di Brace* (+3 m). Nessuno di
-questi poteri funziona contro il fuoco degli elementali, che li cura: vale
-l'avviso di §3.
+torna), il *Cuore di Brace* (RF 10, e ignora il calore ambientale finché il danno per round
+non supera 10) e il *Passo di Brace* (+3 m finché resta un uso di Salto
+Fiammeggiante). Le cariche fanno danni da forza e non curano nessuno: a guarire
+gli elementali del fuoco sono solo Pugni di Magma, Colpi del Fuoco e Salto
+Fiammeggiante, come dice l'avviso di §1 (Tordek).
 
 ### SCENA 8 — Il Salto della Fede
 
@@ -1105,7 +1107,7 @@ vicolo cieco: la Piramide si vede da ogni punto del piano.
 | **La Salamandra fuggita** | sa le facce dei PG e lo dice ai compratori | quando la gilda compare | qui, §4 |
 | **Il Topazio** | Thorik sente le ore; l'affresco A6 si potrà aprire | ogni sonno; il viaggio a −1000 | state, scheda della Corona |
 | **I Bracieri, Stato Fuoco** | l'incavo vuoto nell'altro guanto aspetta la Terra | `DEF-1` | scheda dei Bracieri |
-| **Il fuoco che cura gli elementali** | Tordek impara che il suo fuoco non vale contro tutto | ogni scontro con creature del fuoco | scheda dei Bracieri |
+| **Il fuoco che cura gli elementali** | Tordek impara che il suo fuoco non vale contro tutto | ogni scontro con creature del fuoco | §1, Tordek, avviso |
 | **Kazimir** | se torna vivo, il suo anello di famiglia; e la casa da rivedere | quando il gruppo esce dalla Forgia | §11 |
 
 ---
@@ -1183,12 +1185,10 @@ non va nella Terra, non va a −1000 `[CANONE — DM 2026-12-03]`<!-- apparato -
 r.78<!-- /apparato -->. Se al tavolo il DM la fa scendere lo stesso, la riga di `DEF-1` in
 «Scalare lo scontro» dice come contarla. Kazimir, se vivo, resta con lei.
 
-**Il primo dei due ritorni alla Forgia.** Qui la Sala è com'era, con una
-differenza che i PG notano subito: Therysol è appena nata e porta ancora l'odore del
-piano, il corpo di Hella non è cambiato, Durik non c'è (nasce nella Terra,
+**Il primo dei due ritorni alla Forgia.** Qui la Sala è com'era. Therysol è appena liberata, il corpo di Hella non è cambiato, Durik non c'è (nasce nella Terra,
 `DEF-1` §9) e l'affresco ovest, il Fuoco, si chiude<!-- apparato --> (`DEF-2` A4, r.586)<!-- /apparato -->. Tordek
-ha il primo guanto in Stato Fuoco e Thorik il Topazio del Tempo nella Corona: il
-secondo ritorno, dopo la Terra, trova Therysol con più di un giorno di
+ha il guanto della chiamata in Stato Fuoco e Thorik il Topazio del Tempo nella Corona. Al
+secondo ritorno, dopo la Terra, si trova Therysol con più di un giorno di
 veglia, Durik di mithral e A5 che si chiude (`DEF-2` Scena 1).
 Moradin consiglia **otto ore di sonno**: nella Sala costano **4 ore** al
 registro del `DEF-2` §0-bis, non 12<!-- apparato --> (`DEF-1` r.2247-2250)<!-- /apparato -->, e il DM non lo
@@ -1200,7 +1200,8 @@ Hella qui non parla.
 
 **Se gli schiavi sono rimasti sull'isola.** Si torna a prenderli: un'ora di
 riposo, il portale, trenta minuti di cammino con l'ascia che guida, e il
-ritorno; **+2 ore** in tutto<!-- apparato --> (P3 PARTE2 r.973-985)<!-- /apparato -->. Ma l'affresco ovest si
+ritorno; **+2 ore** in tutto<!-- apparato --> (P3 PARTE2 r.973-985)<!-- /apparato -->. Questo giro conta dentro il primo ritorno, non è un terzo passaggio: il
+read-aloud di sopra si legge solo dopo il rientro con gli schiavi. L'affresco ovest si
 chiude al ritorno: `[GENERATO — il portale del Fuoco si chiude dopo il recupero degli schiavi: P3 PARTE2 r.973 lo vuole aperto per il ritorno, r.1006 lo chiude «per sempre» alla fine]`
 
 **I doni degli schiavi**<!-- apparato --> (P3 PARTE2 r.986-989)<!-- /apparato -->. Kazimir dà il suo **anello di
