@@ -3137,3 +3137,15 @@ repo scritto con altre parole.
 - **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello `test_prompt_media_senza_ip.py`) ma non conta finché il DM non verifica a occhio.
 - **Verifica:** nessun lotto è avanzato dopo il 27/11 (`git log` su piano e `campaign/ai-media-prompts/` dal 27/11: solo allineamenti). Nessuna misura di codice.
 - **Questioni aperte:** la verifica a occhio di D4 (DM); C2 sul Torrione di Vedetta prima che si giochi ARC-08. Il numero MS va riverificato al merge.
+
+### MS-0276 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
+
+- **Data:** 2026-12-04
+- **PR:** —
+- **ADR:** ADR-0050
+- **Nodo:** R-054
+- **Temi:** state test hella resurrezione abithriax età drago ramo-di-gruppo
+- **Origine:** canone del DM del 3/12 passato dal coordinatore: Hella è viva, risorta al rito del 2026-09-25; Abithriax è un drago rosso giovane adulto.
+- **Testo:** sul ramo `campaign-group-rumblingstone` (20ebb7c25) quattro test di `pytest -k state` erano rossi perché codificavano ancora Hella morta. Si è corretto il test, non il canone. `test_hella_e_morta_e_il_canone_dice_che_torna` diventa `test_hella_e_tornata_e_il_dato_lo_dice`: Hella `attivo`, senza `reversibile` (R9 lo chiede solo fuori da `attivo`), «risorta» e «Ibrido Treant» nella prosa. La reversibilità nella vista si prova su una copia dei dati con un PG morto reversibile e uno definitivo, perché il file vero non ha più un morto che torna. Le ancore della regione party cercano «risorta» e «Ibrido Treant» invece di «morta». I conteggi di `ATTESI` vengono da `state.yaml`: echi 8 (E-08a) e villain 15 (Zog'tar e Balvar), non solo gli echi. L'etichetta di Abithriax passa da adulto a giovane adulto in `state.md` (riga fuori dalle regioni `gen:state`: non è in `state.yaml`), nelle due tabelle delle Armate e nella proposta dei doni; GS 15, Enorme e la scheda `arbitrax-drago-rosso-cr15.md` (19 DV, 237 pf) restano com'erano, coerenti con RC-002.
+- **Verifica:** `pytest -q -k state --ignore=converters` da 4 falliti e 84 passati a 0 falliti e 88 passati; `render_state.py --check` e `validate_state.py` verdi.
+- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Il numero MS va riverificato al merge.

@@ -79,8 +79,10 @@ class TestIlFileSiRigeneraIdentico(unittest.TestCase):
 class TestNessunaPerditaDiCanone(unittest.TestCase):
     """Contato nei DUE sensi: nessuna riga sparisce, nessuna compare dal nulla."""
 
-    ATTESI = {"archi": 22, "party": 4, "artefatti": 8, "echi": 7,
-              "villain": 13, "conoscenze": 32,
+    # Contati su campaign/state.yaml del ramo il 2026-12-04 (R-054): l'eco
+    # E-08a e i villain Zog'tar e Balvar sono entrati col giocato.
+    ATTESI = {"archi": 22, "party": 4, "artefatti": 8, "echi": 8,
+              "villain": 15, "conoscenze": 32,
               "difensori_rethmar": 9, "scenari_rethmar": 5}
 
     def test_ogni_sezione_ha_i_record_che_aveva_la_tabella(self):
@@ -112,11 +114,15 @@ class TestNessunaPerditaDiCanone(unittest.TestCase):
         maiuscolo, e il canone di oggi scrive «🔴 **morta**». Un'ancora e' una
         citazione del canone, quindi invecchia col canone: queste vengono da
         `state.md` del 2026-09-16 e vanno riviste quando quelle righe cambiano.
+
+        Riviste il 2026-12-04 (R-054): Hella e' **risorta** al rito del
+        2026-09-25 (canone del DM del 3/12), quindi «morta» e' diventata
+        «risorta» e l'ancora del template Ibrido Treant.
         """
         import render_state as rs
         d = _dati()
         ancore = {
-            "party": ["morta", "Nessun −2 COS", "Ancoraggio della Montagna",
+            "party": ["risorta", "Ibrido Treant", "Nessun −2 COS", "Ancoraggio della Montagna",
                       "Rovo Eldritch"],
             "archi": ["Portale della Forgia Eterna", "NON giocato"],
             "artefatti": ["Aegis Fang"],
