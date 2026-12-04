@@ -63,6 +63,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 6 | canta avvicinandosi all'Altare fa Intrattenere (canto) | 25 |
 | SCENA 7 | Riflessi | 20 |
 | SCENA 7 | per tornare all'Altare, Saltare | 25 |
+| SCENA 7 | una via di scampo concede Riflessi | 25 |
 | SCENA 7 | Conoscenze (religioni) | 15 |
 | SCENA 7 | Concentrazione | 20 |
 | SCENA 7 | Saggezza o Concentrazione | 18 |

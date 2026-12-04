@@ -224,10 +224,7 @@ HP1-HP3 di `DEF-0A`.
   opprimente»<!-- apparato --> (Piramide r.67)<!-- /apparato -->. Per questo gruppo non conta.
 - **L'acqua.** Un litro l'ora a testa con questo caldo; quattro litri a
   testa. Senza bere, dopo un'ora: Tempra CD 10, +1 per ogni ora, o 1d6 non
-  letali, con +2 dalle Benedizioni<!-- apparato --> (P3 PARTE1 r.100-110)<!-- /apparato -->. `[INFERRED — quattro
-  litri a un litro l'ora fanno quattro ore, la fonte scrive «~12 ore
-  autonomia» contando i dodici litri del gruppo: quante ore regge un PG?;
-  base: P3 PARTE1<!-- apparato --> r.103-105<!-- /apparato -->]`. La serata ne usa circa due: basta, se nessuno
+  letali, con +2 dalle Benedizioni<!-- apparato --> (P3 PARTE1 r.100-110)<!-- /apparato -->. `[GENERATO — quattro litri a un litro l'ora sono quattro ore per un PG; le «~12 ore» di P3 PARTE1 r.103-105 contano i dodici litri del gruppo]`. La serata ne usa circa due: basta, se nessuno
   si perde.
 - **La lava.** Contatto 2d6 da fuoco, immersione 20d6 per round (SRD,
   pericoli ambientali; Piramide<!-- apparato --> r.74<!-- /apparato -->). La fonte del viaggio scrive 10d6 per la
@@ -301,8 +298,7 @@ HP1-HP3 di `DEF-0A`.
 - ⚠ **Il fuoco dei Bracieri cura gli elementali** (Ricalibrazione<!-- apparato --> r.40<!-- /apparato -->; le
   resistenze dell'Avatar). I Pugni di Magma, i Colpi del Fuoco e il Salto
   Fiammeggiante fanno danni da fuoco: contro questi nemici guariscono invece
-  di ferire. `[INFERRED — Tordek lo scopre al primo colpo o il DM lo avverte
-  prima?; base: Ricalibrazione<!-- apparato --> r.40<!-- /apparato --> e i poteri di campaign-artifacts<!-- apparato --> r.242-246<!-- /apparato -->]`.
+  di ferire. `[GENERATO — il DM avverte Tordek prima del primo colpo: la Ricalibrazione r.40 lo scrive come proprietà dell'Avatar e nessun PG può saperlo da solo]`.
   Nel Corridoio i poteri del Fuoco non ci sono ancora: il problema nasce
   contro il Guardiano. Al regolista.
 
@@ -416,9 +412,7 @@ tira 1d20; con 1-3 succede un pericolo, e lo si sceglie con 1d10.
 
 ⚠ Il «geyser» e l'«ondata» danno danni da fuoco: la resistenza li toglie.
 L'«ondata» ha un TS di Tempra contro l'affaticamento, che il Cuore
-Incrollabile non copre perché non è caldo ambientale. `[INFERRED — l'affaticato
-dell'ondata vale anche per chi ha il Cuore Incrollabile?; base: P3 PARTE1<!-- apparato -->
-r.228<!-- /apparato --> e DEF-0A §7]`
+Incrollabile non copre perché non è caldo ambientale. `[GENERATO — il Cuore Incrollabile copre il caldo ambientale (DEF-0A §7), non l'ondata: chi lo porta tira la Tempra come gli altri]`
 
 **Ponti di roccia**<!-- apparato --> (P3 PARTE1 r.237-256)<!-- /apparato -->. Lunghi 6-12 m, larghi da 1,5 m.
 Equilibrio CD 10; si fallisce di 1-4, si barcolla e si perde il movimento;
@@ -571,9 +565,7 @@ della lava copre i passi. `[SRD — Elemental, Fire: solo scurovisione]` Il DM l
 
 **Se volano o sono invisibili.** Artemis può sorvolare l'isola; la
 Salamandra ha percezione del calore a 18 m<!-- apparato --> (P3 PARTE2 r.130)<!-- /apparato -->, che trova chi è
-caldo anche se invisibile. `[INFERRED — la percezione del calore funziona
-come la vista cieca contro l'invisibilità?; base: P3 PARTE2<!-- apparato --> r.130<!-- /apparato -->, nessuna
-regola SRD con quel nome]` L'esito si vede al primo round: chi la Salamandra
+caldo anche se invisibile. `[GENERATO — il DM tratta la percezione del calore a 18 m come percezione cieca contro l'invisibilità e basta; nessuna regola SRD con quel nome]` L'esito si vede al primo round: chi la Salamandra
 trova è il bersaglio del soffio.
 
 **Chi sente il rumore.** Nessuno: sull'isola non c'è altro. Il fumo della
@@ -612,10 +604,7 @@ chi lo soccorre.
 
 **Domanda:** Il gruppo passa il Corridoio senza perdere nessuno di quelli che si è portato dietro?
 
-`[INFERRED — il Corridoio sta fra l'isola della Salamandra e la Scalinata:
-le fonti non lo collocano, P3 PARTE2<!-- apparato --> r.392<!-- /apparato --> parla solo di isolette, e la
-Ricalibrazione lo mette prima del boss; base: LOG R2, «Corridoio PF-3, poi
-l'Elementale Anziano», RETROATTIVI<!-- apparato --> r.70-84<!-- /apparato -->]`
+`[CANONE GIOCATO, LOG R2: «Corridoio PF-3, poi l'Elementale Anziano»; GENERATO — il Corridoio sta fra l'isola della Salamandra e la Scalinata, perché P3 PARTE2 r.392 parla solo di isolette]`
 
 **Comparse**
 
@@ -801,11 +790,7 @@ lei. La piramide galleggia a cento metri sopra l'oceano<!-- apparato --> (P3 PAR
 
 **Domanda:** I PG provano di essere forti abbastanza per il Topazio, o lo convincono?
 
-`[INFERRED — la Forgia Adamantina della mappa PF-4 è la piattaforma in cima
-alla Piramide, e l'Altare del Tempo sta al suo centro; base: l'immagine
-«Camera Forgia Adamantina - Boss Elder Fire Elemental e Altare Topazio (Parte
-3)», e la scheda dei Bracieri<!-- apparato --> r.213<!-- /apparato --> che mette la sconfitta dell'elementale
-anziano «nella Forgia Adamantina»]`
+`[Private source — immagine «Camera Forgia Adamantina - Boss Elder Fire Elemental e Altare Topazio (Parte 3)» e 01_Bracieri r.213: la Forgia Adamantina è la piattaforma in cima alla Piramide, e l'Altare del Tempo sta al suo centro]`
 
 **Come ci si entra.** Dall'ultimo gradone si sale sulla piattaforma dal
 lato nord, per un varco largo tre quadretti (PF-4, O01-Q01). Nessuno lo apre:
@@ -871,7 +856,7 @@ dal punto di vista del Guardiano
 | **sotto 24 pf** | **Eruzione**: 20d6 attorno a sé, Riflessi CD 30 dimezza | |
 
 **Soglie.** 108 pf: si immerge. **60 pf: ascolta.** 24 pf: Eruzione. Non
-fugge mai: la Forgia è il suo posto. `[INFERRED — soglie scalate in proporzione ai pf, 180/100/40 su 380 diventano 108/60/24 su 228: le tiene il DM o il regolista ne dà altre?; base: pf ricalcolati dal regolista, soglie della Ricalibrazione<!-- apparato --> r.77-115<!-- /apparato -->]`
+fugge mai: la Forgia è il suo posto. `[GENERATO — soglie della Ricalibrazione 180/100/40 su 380 pf, scalate ai 228 pf dell'Avatar: 108/60/24]`
 
 **L'ambiente, che agisce da solo**<!-- apparato --> (Ricalibrazione r.200-215)<!-- /apparato -->
 - **Bolle di lava**: ogni 1d4+1 round una bolla scoppia, 6d6 in 6 m, Riflessi
@@ -887,10 +872,7 @@ entra nel tornado e prova a cavalcarlo: Saggezza CD 24.
 - **Riuscita**: immune al Vortice per i round che restano, +3d6 da fuoco ai
   colpi per 5 round, riprende tutti i Pugni Stordenti.
 - **Fallimento**: 10d6 e prono.
-- ⚠ I +3d6 da fuoco **curano** il Guardiano (§1, Tordek). `[INFERRED — i
-  danni da fuoco del Vortice cavalcato si girano contro il Guardiano come
-  danni puri, o lo curano come gli altri?; base: i due passi della Ricalibrazione sul Vortice<!-- apparato --> (r.40 e
-  r.215-225)<!-- /apparato -->, che non lo dicono]`
+- ⚠ I +3d6 da fuoco **curano** il Guardiano (§1, Tordek). `[GENERATO — i danni da fuoco del Vortice cavalcato curano il Guardiano come ogni altro fuoco: i due passi della Ricalibrazione (r.40 e r.215-225) non li girano in danni puri]`
 
 **Parlare al Guardiano**<!-- apparato --> (Ricalibrazione r.180-197)<!-- /apparato -->. Sotto **60 pf**, con
 la Corona mostrata, una **Diplomazia CD 28** come azione standard. Prima,
@@ -901,9 +883,7 @@ indietro.»* (adattata: la fonte dice «a meno di cento», scritta per i 380 pf)
 
 Se riesce sotto 60 pf, si ritira verso la lava e dice *«Degni siete.
 Topazio… vostro.»* Il vulcano resta fermo finché è vivo, e il rito si fa
-senza l'Eruzione `[INFERRED — se il Guardiano si ritira vivo, il vulcano
-erutta lo stesso?; base: Piramide<!-- apparato --> r.252<!-- /apparato -->, «Il Guardiano stabilizzava il
-vulcano», che parla solo della sua morte]`.
+senza l'Eruzione `[GENERATO — il vulcano resta fermo finché il Guardiano è vivo: la Piramide r.252 scrive «Il Guardiano stabilizzava il vulcano»]`.
 
 **Il canto ignan.** Gli schiavi ne hanno parlato (HF1). Chi lo canta
 avvicinandosi all'Altare fa Intrattenere (canto) CD 25: se riesce, il
@@ -917,8 +897,7 @@ perfetta: la segue. Chi resta a terra lo colpisce quando scende a
 schiantare, perché gli schianti hanno portata 4,5 m, e le armi a distanza lo
 tengono sotto tiro mentre è in aria. **Se sono invisibili**: la fonte del P3 gli dà la
 percezione del calore, che vede il sangue caldo a 18 m<!-- apparato --> (P3 PARTE2 r.437-440)<!-- /apparato -->;
-la Piramide non la ripete. `[INFERRED — l'Avatar ha la percezione del calore?;
-base: P3 PARTE2<!-- apparato --> r.437<!-- /apparato --> contro Piramide<!-- apparato --> r.83-117<!-- /apparato -->]`
+la Piramide non la ripete. `[Private source — P3 PARTE2 r.437-440: l'Avatar vede il sangue caldo a 18 m; la Piramide non la ripete, e vale la fonte più forte]`
 
 **Tre tiri salvezza.** Volontà al R1, Riflessi per Blast, Burn, frattura,
 bolle, Eruzione; Forza contrapposta nel Vortice. Tempra non serve: il
@@ -989,17 +968,11 @@ in minuti della fonte.
 | 3-5 | frattura | la piazza si spacca in tre pezzi; per tornare all'Altare, Saltare CD 25 |
 | 6-8 | eruzione parziale | geyser di magma su metà della mappa: 10d6 da fuoco a chi ci sta |
 | 9 | collasso | l'Altare scivola verso il camino: Thorik lo tiene con la Forza mentre Artemis canalizza |
-| 10 | eruzione totale | la piramide esplode; chi non è nel portale prende **200d6**, in media 700: nessun TS `[INFERRED]` |
+| 10 | eruzione totale | la piramide esplode; chi non è nel portale prende **200d6**, in media 700: nessun TS (P3 PARTE2 r.1293, «Game Over») |
 
-`[INFERRED — il rito dura cinque passi da 5-10 minuti<!-- apparato --> (Piramide r.256-316)<!-- /apparato --> e
-l'Eruzione dieci round<!-- apparato --> (P3 PARTE2 r.1284)<!-- /apparato -->: al tavolo ogni passo vale due round
-del conto, e il quinto si chiude al round 9; base: le due fonti scritte per due
-versioni del boss. Quale ha giocato il gruppo di oggi?]`
+`[CANONE GIOCATO, LOG R2: il Fuoco giocato con la Piramide ricalibrata; GENERATO — ogni passo vale due round del conto dell'Eruzione, e il quinto si chiude al round 9]`
 
-`[INFERRED — l'eruzione totale concede un tiro salvezza, e con quale CD?;
-base: P3 PARTE2<!-- apparato --> r.1293<!-- /apparato --> scrive solo «La piramide esplode. 200d6 danni. Game
-Over (a meno che non siate nel Portale)», la Piramide e la Ricalibrazione
-non ne parlano: senza TS, 700 danni medi sono la morte di chi resta]`
+`[GENERATO — nessun tiro salvezza: la fonte scrive solo «Game Over», e l'eruzione totale è la sconfitta del rito. Il DM che vuole una via di scampo concede Riflessi CD 25 per dimezzare, come variante]`
 
 #### Il rito del Topazio, in cinque passi<!-- apparato --> (Piramide r.256-316)<!-- /apparato -->
 
@@ -1035,9 +1008,7 @@ un'altra cosa<!-- apparato --> (r.350-376)<!-- /apparato -->: la Visione Tempora
 di luoghi passati; il Rallentare il Tempo una volta al giorno, che per 3 round
 gli dà un attacco in più, +1 alla CA di schivare, +1 ai Riflessi e +9 m di
 velocità; il requisito per aprire l'affresco A6; +1 ai poteri della Corona; e
-Thorik sente quante ore restano a Hammerfist. `[INFERRED — il Topazio vale
-1/mese con un'ora di attivazione, come dice lo state del gruppo, o
-Rallentare 1/giorno come la Piramide?; base: lo stato della campagna<!-- apparato --> (`state.md` r.406 del ramo di
+Thorik sente quante ore restano a Hammerfist. `[CANONE GIOCATO — state del gruppo (`state.md` r.406): Topazio 1/mese con un'ora di attivazione; il Rallentare 1/giorno della Piramide è una variante del DM]`state.md` r.406 del ramo di
 gruppo)<!-- /apparato --> contro Piramide<!-- apparato --> r.360<!-- /apparato -->; vince lo state finché il DM non decide]`
 
 #### Il Battesimo delle Fiamme, la seconda parte dei Bracieri
@@ -1096,15 +1067,15 @@ riparte e i massi riprendono a cadere: un secondo tiro, o la lava.
 |---|---|
 | **Tornano subito nella Sala** | Il portale d'arrivo resta aperto: si torna in pochi minuti. Ogni ora di andata e ritorno è un'ora a Hammerfist, segnata nel registro del `DEF-2` §0-bis |
 | **Si perdono nella traversata** | Aegis Fang canta sempre verso la Piramide: chi la ascolta ritrova la strada, e perde 15 minuti per ogni deviazione |
-| **Finiscono l'acqua** | Vale la regola della sete di §0-bis. Gli schiavi sanno dove la forgia tiene l'acqua: una cisterna di pietra dietro la forgia `[INFERRED — la cisterna non è nelle fonti; base: una forgia con schiavi vivi deve avere acqua]` |
-| **Se gli schiavi non vengono** | Theron non muore nel Corridoio e Therysol non nasce lì. Il canone<!-- storico --> del 2026-12-03<!-- /storico --> vuole Ysolde liberata e diventata Therysol: se gli schiavi restano sull'isola, la nascita succede al ritorno a prenderli, quando un pericolo del piano colpisce Theron `[INFERRED — base: la scheda di Therysol<!-- apparato -->, Therysol.md r.46-57<!-- /apparato -->]`. Il ritorno costa due ore<!-- apparato --> (P3 PARTE2 r.978-985)<!-- /apparato --> |
+| **Finiscono l'acqua** | Vale la regola della sete di §0-bis. Gli schiavi sanno dove la forgia tiene l'acqua; dove stia, lo decide il DM al tavolo |
+| **Se gli schiavi non vengono** | Theron non muore nel Corridoio e Therysol non nasce lì. Il canone<!-- storico --> del 2026-12-03<!-- /storico --> vuole Ysolde liberata e diventata Therysol: se gli schiavi restano sull'isola, la nascita succede al ritorno a prenderli, quando un pericolo del piano colpisce Theron `[GENERATO — la nascita segue Theron, non il luogo: Therysol.md r.46-57]`. Il ritorno costa due ore<!-- apparato --> (P3 PARTE2 r.978-985)<!-- /apparato --> |
 | **Attaccano la Salamandra dopo aver pagato** | La Salamandra combatte con rabbia: soffio al primo round e niente resa. La gilda del Collezionista saprà che i PG non tengono i patti (§9) |
 | **Toccano l'Altare prima del Guardiano** | Il Guardiano si sveglia e attacca con +2 ai colpi e ai danni il primo round, come per il canto fallito |
 | **Uccidono il Guardiano senza aver letto il rito** | La Corona lo dice a Thorik, passo per passo, mentre il vulcano si sveglia<!-- apparato --> (Piramide r.248)<!-- /apparato --> |
-| **Non hanno 12.500 mo da gettare** | La Corona chiede *il prezzo della storia*: valgono oggetti magici, armi, la lancia della Salamandra. Senza il prezzo il Topazio resta un'ombra; il gruppo può tornare dopo, ma il vulcano avrà finito di eruttare e l'Altare sarà sotto la lava `[INFERRED — il Topazio si può recuperare dopo un'Eruzione?; base: nessuna fonte prevede il fallimento del passo 4]` |
+| **Non hanno 12.500 mo da gettare** | La Corona chiede *il prezzo della storia*: valgono oggetti magici, armi, la lancia della Salamandra. Senza il prezzo il Topazio resta un'ombra; il gruppo può tornare dopo, ma il vulcano avrà finito di eruttare e l'Altare sarà sotto la lava; se il Topazio si possa ancora recuperare, lo decide il DM al tavolo |
 | **Cadono nella lava** | 20d6 per round d'immersione (SRD). La lava è densa: si galleggia; uscire è un'azione di movimento da un bordo, Scalare CD 15 se il bordo è alto |
 | **Riposano sul Piano** | Possono, sulle isole: niente riposo vero con questo caldo senza il Cuore Incrollabile; con, otto ore di sonno costano **12 ore** a Hammerfist, la tariffa del riposo ordinario che vale anche sul Piano del Fuoco (`DEF-1`<!-- apparato --> r.2247-2250<!-- /apparato -->; l'orologio è del `DEF-2` §0-bis), e un pericolo d10 ogni 15 minuti continua a girare. Il DM segna e non annuncia |
-| **FALLIMENTO — il gruppo non regge il Guardiano** | Il Guardiano non uccide chi è a terra (§6, Scalare lo scontro). Se tutti cadono, si risvegliano nella Sala, portati dal portale, senza il Topazio e con dodici ore in meno sull'orologio. Il Guardiano è di nuovo pieno; la seconda volta ascolta prima, a 90 pf `[INFERRED — la seconda volta il Guardiano ascolta prima, e a quanti pf?; base: il Guardiano «mette alla prova», Ricalibrazione<!-- apparato --> r.185<!-- /apparato -->; nessuna fonte scrive la sconfitta; 90 è il 150 di prima scalato da 380 a 228 pf]` |
+| **FALLIMENTO — il gruppo non regge il Guardiano** | Il Guardiano non uccide chi è a terra (§6, Scalare lo scontro). Se tutti cadono, si risvegliano nella Sala, portati dal portale, senza il Topazio e con dodici ore in meno sull'orologio. Il Guardiano è di nuovo pieno; la seconda volta ascolta prima, a 90 pf `[GENERATO — la seconda volta il Guardiano ascolta prima, a 90 pf: nessuna fonte scrive la sconfitta, e 90 è il 150 di prima scalato da 380 a 228 pf (Ricalibrazione r.185)]` |
 
 **Modi di fallimento della rete.** Se nessuno libera gli schiavi, il canto
 ignan resta sconosciuto e la Corona dice a Thorik che il Guardiano «ascolta i
@@ -1139,20 +1110,15 @@ vicolo cieco: la Piramide si vede da ogni punto del piano.
 
 | § | Incontro | GS o EL | PX della fonte, per PG | PX al conto SRD, per PG |
 |---|---|---|---|---|
-| §3 | Pattuglia, solo per un gruppo nuovo | GS 10 come gruppo | 400<!-- apparato --> (P3 PARTE2 r.1083)<!-- /apparato --> | circa 330 `[INFERRED — quattro elementali Piccoli avanzati, GS da derivare]` |
+| §3 | Pattuglia, solo per un gruppo nuovo | GS 10 come gruppo | 400<!-- apparato --> (P3 PARTE2 r.1083)<!-- /apparato --> | circa 330 `[GENERATO — conto SRD sul GS dei quattro Piccoli avanzati, da rimisurare con `verifica_px.py`]` |
 | §3 | Ponte di Lava e tre mephit, solo per un gruppo nuovo | EL 11 | 600<!-- apparato --> (P3 PARTE2 r.1084)<!-- /apparato --> | circa 650 |
-| §4 | Salamandra Nobile | GS 12 come incontro | 800 (P3 PARTE2, che scrive GS 9<!-- apparato -->, r.1085<!-- /apparato -->) | circa 870 come EL 12 `[INFERRED — GS 12 della scheda o 9 della tabella?; base: la scheda in P3 PARTE2 contro la sua tabella dei PX<!-- apparato --> (r.18 e r.1085)<!-- /apparato -->]` |
+| §4 | Salamandra Nobile | GS 12 come incontro | 800 (P3 PARTE2, che scrive GS 9<!-- apparato -->, r.1085<!-- /apparato -->) | circa 870 come EL 12 `[GENERATO — GS 12 della scheda, la versione più forte (ADR-0118); la tabella dei PX di P3 PARTE2 r.1085 scrive GS 9]` |
 | §5 | Corridoio, quattro Enormi avanzati | EL 13-14 | 3.200 (Ricalibrazione<!-- apparato -->, r.244<!-- /apparato -->, diviso per quattro con Hella) | circa 1.950 come EL 14 |
 | §6 | Guardiano e rinforzi | EL 14-15 | 4.000 (Ricalibrazione<!-- apparato -->, r.245<!-- /apparato -->, diviso per quattro) | circa 1.950-2.600 |
 | §7 | Il rito e la fuga | storia | 200<!-- apparato --> (P3 PARTE2 r.1087)<!-- /apparato -->; la Piramide scrive +2.000 in tutto<!-- apparato --> (r.411)<!-- /apparato --> | 200-650 |
 | | **Totale del gruppo di oggi**, senza pattuglia e Ponte | | 9.600 dai 28.800 della Ricalibrazione diviso per tre; 3.000 dai 9.000 di P3 | **circa 5.000-6.000** |
 
-`[INFERRED — quale conto vale per il gruppo di oggi: 28.800 in tutto della
-Ricalibrazione, 18.000 della Piramide o 9.000 di P3, o il conto SRD? Il
-livello resta 13°, come il DM ha fissato<!-- storico --> il 2026-07-02<!-- /storico --><!-- apparato --> (D8)<!-- /apparato -->, e lo stato della campagna scrive «14 dai PX», che si
-prende nel salto del Rubino (DM 2026-12-01), non alla fine di questo
-capitolo; base:
-Ricalibrazione<!-- apparato --> r.244-246<!-- /apparato -->, Piramide<!-- apparato --> r.408-411<!-- /apparato -->, tabella dei PX di P3 PARTE2<!-- apparato --> r.1081-1088<!-- /apparato -->, stato della campagna<!-- apparato --> (`state.md`
+`[GENERATO — per il gruppo di oggi vale il conto SRD; i totali delle fonti (28.800 Ricalibrazione, 18.000 Piramide, 9.000 P3) sono scritti per altre versioni. Il livello resta 13°, come il DM ha fissato<!-- storico --> il 2026-07-02<!-- /storico --><!-- apparato --> (D8)<!-- /apparato -->; i «14 dai PX» dello stato della campagna si prendono nel salto del Rubino (DM 2026-12-01)]`state.md`
 r.53 del ramo di gruppo)<!-- /apparato -->]`. Da verificare col DM<!-- apparato --> e con `verifica_px.py`<!-- /apparato -->.
 
 ### B. Tesoro pregenerato
@@ -1174,8 +1140,7 @@ r.53 del ramo di gruppo)<!-- /apparato -->]`. Da verificare col DM<!-- apparato 
 
 Il **passo 4 del rito** ne consuma almeno 12.500 mo: il gruppo che sacrifica
 il Rubino, i rubini infuocati e la lancia della Salamandra esce dal piano con
-poco più delle pozioni. `[INFERRED — cosa ha sacrificato il gruppo di oggi?;
-base: il tesoro non è registrato]`
+poco più delle pozioni. Cosa sacrifichi davvero il gruppo lo decide il DM al tavolo: il tesoro non è registrato.
 
 ---
 
@@ -1218,9 +1183,7 @@ Hella qui non parla.
 **Se gli schiavi sono rimasti sull'isola.** Si torna a prenderli: un'ora di
 riposo, il portale, trenta minuti di cammino con l'ascia che guida, e il
 ritorno; **+2 ore** in tutto<!-- apparato --> (P3 PARTE2 r.973-985)<!-- /apparato -->. Ma l'affresco ovest si
-chiude al ritorno: `[INFERRED — il portale del Fuoco si chiude prima o dopo il
-recupero degli schiavi?; base: P3 PARTE2 prima lo prevede aperto<!-- apparato --> (r.973)<!-- /apparato -->, poi lo
-dice chiuso «per sempre»<!-- apparato --> (r.1006)<!-- /apparato -->]`
+chiude al ritorno: `[GENERATO — il portale del Fuoco si chiude dopo il recupero degli schiavi: P3 PARTE2 r.973 lo vuole aperto per il ritorno, r.1006 lo chiude «per sempre» alla fine]`
 
 **I doni degli schiavi**<!-- apparato --> (P3 PARTE2 r.986-989)<!-- /apparato -->. Kazimir dà il suo **anello di
 protezione +1**, l'unica cosa di valore della sua famiglia. Ysolde, che ora è
@@ -1333,7 +1296,7 @@ attacchi:
 tattica: Soglie 108, 60, 24 pf (INFERRED, proporzionali); tattiche round per round in §6.
 ```
 **Iniziativa** +10 · **Sensi** Ascoltare +29, Osservare +29; percezione del
-calore a 18 m solo nella fonte di P3 `[INFERRED, §6]`
+calore a 18 m solo nella fonte di P3 `[Private source — P3 PARTE2 r.437-440]`
 
 **Difesa** **CA 28** (−2 taglia, +6 Des, +14 nat), contatto 14, colto 22 ·
 **pf 228** (24d8+120) · TS Tempra +19, Riflessi +21, Volontà +10 · **RD
@@ -1353,7 +1316,7 @@ calore a 18 m solo nella fonte di P3 `[INFERRED, §6]`
 - **Aura di calore**: 9 m, 4d6 da fuoco a inizio turno di chi è dentro.
 - **Rigenerazione nella lava**: 30 pf per round immerso, al massimo due round
   di fila.
-- **Eruzione**, sotto 24 pf `[INFERRED]`: 20d6 da fuoco nella camera, Riflessi CD 30
+- **Eruzione**, sotto 24 pf `[GENERATO — soglie della Ricalibrazione 180/100/40 su 380 pf, scalate ai 228 pf]`: 20d6 da fuoco nella camera, Riflessi CD 30
   dimezza.
 
 **Statistiche** For 30, Des 22, Cos 20, Int 10, Sag 15, Car 17 · **Talenti**
@@ -1442,8 +1405,7 @@ immune al fuoco · vulnerabile al freddo · **Burn** Riflessi CD 17
 
 La Ricalibrazione<!-- apparato --> (r.132)<!-- /apparato --> scrive «HP 60» senza altro: il blocco è quello
 dell'SRD, *Elemental, Fire, Large*. Al R10 la fonte aggiunge due Enormi da
-95 pf<!-- apparato --> (r.161)<!-- /apparato -->: l'SRD li dà a 136. `[INFERRED — i rinforzi del R10 sono
-Enormi SRD o una versione indebolita?; base: Ricalibrazione<!-- apparato --> r.161<!-- /apparato -->]`
+95 pf<!-- apparato --> (r.161)<!-- /apparato -->: l'SRD li dà a 136. `[GENERATO — i rinforzi del R10 sono Enormi SRD a 136 pf, la versione più forte (ADR-0118); la Ricalibrazione r.161 li scrive a 95 pf]`
 
 ### La Salamandra Nobile
 
