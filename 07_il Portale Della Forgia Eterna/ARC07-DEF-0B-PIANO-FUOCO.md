@@ -778,7 +778,9 @@ conserva l'incavo vuoto per il Geode di Smeraldo della Terra
 **Dati per il DM (non da leggere).** Dall'isola della Salamandra alla Piramide
 ci sono circa **500 m** d'oceano di lava: **20 minuti**, saltando da un'isola
 piccola e instabile all'altra<!-- apparato --> (P3 PARTE2 r.392-393)<!-- /apparato -->. Salti e volo come
-nella traversata di §3: Artemis vola, gli altri saltano. Chi cade nell'oceano
+nella traversata di §3: Artemis vola, gli altri saltano, ogni isola con
+Saltare **CD 15** `[GENERATO — scelta di Jfs, 2026-12-04; la fonte dà solo 500 m e 20 minuti]`;
+chi fallisce cade nell'oceano. Chi cade nell'oceano
 galleggia, perché la lava è densa, e prende l'immersione, **20d6 per round**,
 finché non esce (§0-bis; §8, «Cadono nella lava»). I venti minuti si segnano
 nel registro del tempo (§0-bis) e non si annunciano. La Piramide è d'ossidiana
@@ -793,7 +795,8 @@ il box di Scena 6. Che la Piramide sia il tappo del vulcano lo si scopre in
 cima alla Scalinata<!-- apparato --> (Piramide r.48)<!-- /apparato -->: qui il mare che spinge contro la punta
 lo lascia intuire, senza dirlo.
 
-**Sviluppi.** Dall'ultima isola si attacca la Scalinata (Scena 5).
+**Sviluppi.** L'ultima isola sta sotto la punta, quasi a contatto con il magma, e di
+lì parte la Scalinata (Scena 5) `[GENERATO — scelta di Jfs, 2026-12-04; la fonte dice solo «dall'ultima isola»]`.
 
 ---
 

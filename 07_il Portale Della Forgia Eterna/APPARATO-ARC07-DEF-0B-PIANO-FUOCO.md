@@ -50,6 +50,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | un cono di 9 m, Riflessi | 16 |
 | SCENA 4 | Osservare | 15 |
 | SCENA 4 | Osservare | 25 |
+| SCENA 4 | altri saltano, ogni isola con Saltare | 15 |
 | SCENA 5 | Scalare | 15 |
 | SCENA 6 | su tutti, Volontà | 26 |
 | SCENA 6 | 16d6, Riflessi | 28 |
