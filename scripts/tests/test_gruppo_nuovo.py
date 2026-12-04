@@ -57,7 +57,10 @@ def _nuovo(risposte: "dict | None" = None) -> "tuple[dict, list]":
 
 class TestDerivazione(unittest.TestCase):
     def test_le_domande_una_alla_volta_sono_quelle_misurate(self):
-        """Misurate il 2026-09-24: 5 villain, 4 difensori, 1 waypoint.
+        """Misurate il 2026-09-24: 5 villain, 4 difensori, 1 waypoint; il 4/12
+        i villain sono 6: dopo le sessioni 5-7 il trigger di Zog'tar nomina
+        Tordek («Ucciso nella notte alla sua tenda da una carica di Tordek»),
+        e un gruppo nuovo deve poterlo tenere, svuotare o rivedere.
 
         «party» nelle agende NON conta: «Profile party's artifacts» vale per
         qualunque gruppo. Nelle conoscenze si', ma quelle si tolgono da sole.
@@ -66,7 +69,7 @@ class TestDerivazione(unittest.TestCase):
         per_sezione = {}
         for d in domande:
             per_sezione[d.sezione] = per_sezione.get(d.sezione, 0) + 1
-        self.assertEqual(per_sezione, {"villain": 5, "difensori_rethmar": 4, "waypoints": 1})
+        self.assertEqual(per_sezione, {"villain": 6, "difensori_rethmar": 4, "waypoints": 1})
 
     def test_ogni_domanda_ha_tre_scelte_e_mostra_il_testo(self):
         _, domande = G.deriva(copy.deepcopy(STATO))
