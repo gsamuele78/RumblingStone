@@ -587,9 +587,7 @@ chi lo soccorre.
 - **La scelta dei PG**: portarli con sé, lasciarli sull'isola libera e
   tornare dopo (§11), o riportarli subito alla Sala, che costa un'ora e
   mezza. Il gruppo di oggi li ha portati con sé nel Corridoio
-  `[INFERRED — è l'unico modo in cui Theron muore nel Corridoio e Therysol
-  nasce lì, come vuole il canone<!-- storico --> del 2026-12-03<!-- /storico -->; base: la scheda di Therysol<!-- apparato -->, `Therysol.md` r.46-57<!-- /apparato -->, e
-  P3 PARTE2<!-- apparato --> r.978-989<!-- /apparato --> che li dà vivi al ritorno]`.
+  `[CANONE — DM data, 2026-12-03: i PG li portano con sé nel Corridoio, Theron muore lì e Therysol nasce lì; Therysol.md r.46-57, P3 PARTE2 r.978-989]`.
 - **La Salamandra fuggita** nel magma torna: è una nemica che conosce le
   loro facce, e la gilda saprà (§9).
 - **Il bottino**, se cade: §10.
@@ -688,10 +686,7 @@ lascia e va su chi lo soccorre.
 
 La morte è attestata: la scheda di Therysol<!-- apparato --> (`Therysol.md` r.46-57)<!-- /apparato --> fa morire Theron sul Piano del
 Fuoco e ne scrive la trasformazione della sorella. Il luogo no.
-`[INFERRED — Theron muore nel Corridoio o in un altro punto del Piano del
-Fuoco?; base: la scheda di Therysol<!-- apparato --> (`Therysol.md` r.46-57)<!-- /apparato --> dice solo «il Piano del Fuoco»;
-il racconto del risveglio dei Bracieri<!-- apparato --> (02_Risveglio r.51)<!-- /apparato --> mette insieme «il tiefling, la passerella, il dolore delle
-ferite», e più avanti<!-- apparato --> (r.83)<!-- /apparato --> la passerella sul magma del Corridoio del Fuoco]`
+Muore nel Corridoio del Fuoco `[CANONE — DM data, 2026-12-04]`
 
 Quando un geyser o un'aura prende gli schiavi, uno dei colpi è per Theron: è
 un uomo con 10 pf in mezzo a creature che ne fanno 6d6 per round. Non si tira
@@ -1210,11 +1205,7 @@ chiude al ritorno: `[GENERATO — il portale del Fuoco si chiude dopo il recuper
 protezione +1**, l'unica cosa di valore della sua famiglia. Ysolde, che ora è
 Therysol, disegna a memoria una **mappa grezza del Piano della Terra**: +2
 alle prove per orientarsi là. ✉ **Si consegna qui: HF2.** Il terzo dono della
-fonte, i servigi futuri di Theron, non c'è più. `[INFERRED — l'anello di
-Kazimir è lo stesso anello di protezione +1 che Therysol porta nella sua
-scheda<!-- apparato --> (Therysol.md r.24)<!-- /apparato -->? Se sì, Kazimir non può darlo ai PG; base: P3
-PARTE2<!-- apparato --> r.987 e r.1062<!-- /apparato --> lo danno ai PG, la scheda di Therysol<!-- apparato --> (r.24)<!-- /apparato --> lo mette
-nell'equipaggiamento di Therysol, e nessuna fonte dice se è lo stesso]`
+fonte, i servigi futuri di Theron, non c'è più. L'anello di Kazimir e quello che Therysol porta nella sua scheda sono due anelli distinti `[CANONE — DM data, 2026-12-04]`.
 
 **Ponte.** Riposati, i PG passano l'affresco est: comincia il `DEF-1`, il
 Piano della Terra.
@@ -1477,8 +1468,7 @@ Inverso**: aura di 6 m, RF 20 agli alleati, tre volte al giorno per dieci
 minuti, azione standard. **Soffio**: cono di 9 m, 6d8 da freddo, Riflessi CD
 16 dimezza, una volta al giorno. Sotto 15 pf si ritira. Prima di diventare
 Therysol, Ysolde è una schiava: **CA 10, 10 pf**<!-- apparato --> (P3 PARTE2 r.369)<!-- /apparato -->.
-`[INFERRED — Therysol nasce con la scheda piena di GS 9, o cresce dopo?; base:
-la scheda di Therysol<!-- apparato --> (r.4-21)<!-- /apparato --> contro la schiava di P3 PARTE2<!-- apparato --> r.369<!-- /apparato -->]`
+Nasce nel Corridoio con la scheda piena, GS 9 `[CANONE — DM data, 2026-12-04]`.
 
 ### Variante per un gruppo nuovo
 
