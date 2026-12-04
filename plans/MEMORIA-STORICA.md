@@ -3573,3 +3573,15 @@ repo scritto con altre parole.
 - **Testo:** tolti dall'orchestratore le classi `Modal` e `Lightning` e la cartella delle app Modal; restano Kaggle e ZeroGPU (bozza). Un test esige `costo=0` per ogni motore predefinito. ADR-0167 emendata (regola 8), piano, indici e manifest aggiornati.
 - **Verifica:** 43 test verdi. `lancia`, `stato`, `scarica` su Kaggle con un kernel minimo e il token di Jfs: esito completo, `prova.txt` scaricato, stato `scaricato`. Il kernel R-050 grande era stato inviato a mano con la CLI, non da `lancia`.
 - **Questioni aperte:** `usato_min` nello stato è la durata stimata, non misurata; ZeroGPU non provato; il numero MS-0311 è provvisorio, chi unisce per secondo rinumera.
+
+### MS-0312 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
+
+- **Data:** 2026-12-04
+- **PR:** —
+- **ADR:** ADR-0050
+- **Nodo:** R-054
+- **Temi:** state test hella resurrezione abithriax età drago ramo-di-gruppo
+- **Origine:** canone del DM del 3/12 passato dal coordinatore: Hella è viva, risorta al rito del 2026-09-25; Abithriax è un drago rosso giovane adulto.
+- **Testo:** sul ramo `campaign-group-rumblingstone` (20ebb7c25) quattro test di `pytest -k state` erano rossi perché codificavano ancora Hella morta. Si è corretto il test, non il canone. `test_hella_e_morta_e_il_canone_dice_che_torna` diventa `test_hella_e_tornata_e_il_dato_lo_dice`: Hella `attivo`, senza `reversibile` (R9 lo chiede solo fuori da `attivo`), «risorta» e «Ibrido Treant» nella prosa. La reversibilità nella vista si prova su una copia dei dati con un PG morto reversibile e uno definitivo, perché il file vero non ha più un morto che torna. Le ancore della regione party cercano «risorta» e «Ibrido Treant» invece di «morta». I conteggi di `ATTESI` vengono da `state.yaml`: echi 8 (E-08a) e villain 15 (Zog'tar e Balvar), non solo gli echi. L'etichetta di Abithriax passa da adulto a giovane adulto in `state.md` (riga fuori dalle regioni `gen:state`: non è in `state.yaml`), nelle due tabelle delle Armate e nella proposta dei doni; GS 15, Enorme e la scheda `arbitrax-drago-rosso-cr15.md` (19 DV, 237 pf) restano com'erano, coerenti con RC-002.
+- **Verifica:** `pytest -q -k state --ignore=converters` da 4 falliti e 84 passati a 0 falliti e 88 passati; `render_state.py --check` e `validate_state.py` verdi.
+- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Il numero MS va riverificato al merge.

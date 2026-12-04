@@ -262,7 +262,7 @@ cose cambiano:
    taglia l'adamantio**, che è anche la ragione per cui si chiama così.
 2. 🔴 **Hella ha VULNERABILITÀ AL FUOCO ×1,5** (tipo Vegetale). È la sua
    debolezza più grande, e con Artemis che dona il Dono dell'Unità **nessuno dei
-   tre doni la copre**. Nell'ARC-08 c'è Abithriax (drago rosso adulto) e una
+   tre doni la copre**. Nell'ARC-08 c'è Abithriax (drago rosso giovane adulto) e una
    battaglia campale piena di fuoco. **Non lo decido io** — vedi la domanda 6 di
    §6.
 

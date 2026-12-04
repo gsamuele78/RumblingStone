@@ -208,17 +208,23 @@ class TestLoStatoDiUnaPersonaEUnDato(unittest.TestCase):
                     self.assertIn(r.get("stato"), VALORI_STATO,
                                   f"{sez}[{i}] non dichiara uno stato valido")
 
-    def test_hella_e_morta_e_il_canone_dice_che_torna(self):
-        """Il caso che fa guadagnare il campo il suo posto.
+    def test_hella_e_tornata_e_il_dato_lo_dice(self):
+        """Il caso che ha fatto guadagnare il campo il suo posto.
 
-        Fino a oggi la morte di Hella viveva dentro `hp`, come prosa
-        («n/d finche' non torna»): nessuno script poteva accorgersene, e §1 e §6
-        si erano gia' contraddetti una volta proprio su questo (lotto 4c).
+        Fino al lotto 4c la morte di Hella viveva dentro `hp`, come prosa
+        («n/d finche' non torna»): nessuno script poteva accorgersene. Dal
+        2026-09-16 era `morto` con `reversibile: true`; il rito del 2026-09-25
+        l'ha riportata (canone del DM del 3/12, R-054), quindi oggi e' `attivo`,
+        il campo `reversibile` non serve piu' (R9 lo chiede solo fuori da
+        `attivo`) e la prosa dice risorta, con il template Ibrido Treant.
         """
         hella = next(p for p in self.dati["party"] if p["pg"] == "Hella")
-        self.assertEqual(hella["stato"], "morto")
-        self.assertIs(hella["reversibile"], True,
-                      "il rito di resurrezione e' canone preparato: non e' definitiva")
+        self.assertEqual(hella["stato"], "attivo")
+        self.assertNotIn("reversibile", hella,
+                         "un PG attivo non porta `reversibile`: R9 lo chiede solo fuori da attivo")
+        self.assertIn("risorta", hella["oggi"])
+        self.assertIn("Ibrido Treant", hella["oggi"])
+        self.assertIn("Ibrido Treant", hella["hp"])
 
     def test_uscire_di_scena_senza_dire_se_e_definitivo_e_bocciato(self):
         """R9 provata all'indietro: il cancello deve mordere."""
@@ -249,10 +255,30 @@ class TestLoStatoDiUnaPersonaEUnDato(unittest.TestCase):
         self.assertIn("attivo", reso)
 
     def test_la_reversibilita_si_legge_nella_vista(self):
+        """Oggi nessun PG e' fuori scena, quindi si prova su una copia.
+
+        Il file vero non ha piu' un morto che torna (Hella e' risorta il
+        2026-09-25): la vista si verifica su una copia dei dati con un PG
+        `morto` reversibile e uno definitivo, e sul file vero si controlla che
+        Hella si legga attiva e risorta.
+        """
+        import copy
         import render_state as rs
-        reso = rs.rendi("party", self.dati)
+        finto = copy.deepcopy(self.dati)
+        finto["party"][0]["stato"] = "morto"
+        finto["party"][0]["reversibile"] = True
+        finto["party"][1]["stato"] = "morto"
+        finto["party"][1]["reversibile"] = False
+        reso = rs.rendi("party", finto)
         self.assertIn("reversibile", reso,
                       "un morto che torna deve vedersi anche nel markdown")
+        self.assertIn("definitivo", reso,
+                      "anche un morto che non torna deve vedersi")
+        vero = rs.rendi("party", self.dati)
+        riga = next(r for r in vero.splitlines() if r.startswith("| Hella |"))
+        self.assertIn("attivo", riga)
+        self.assertIn("risorta", riga)
+        self.assertNotIn("reversibile", riga)
 
     def test_conoscenze_NON_ha_lo_stato_ed_e_una_scelta_misurata(self):
         """🔴 §4 e' stata esclusa dopo averla guardata, non per dimenticanza.
