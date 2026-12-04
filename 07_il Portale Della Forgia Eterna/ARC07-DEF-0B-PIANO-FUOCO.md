@@ -80,7 +80,7 @@ dell'arco e si prende più avanti, nel salto del Rubino (lo ha deciso il DM<!-- 
 | §2 | Scena 1 — L'arrivo | la piattaforma oltre il portale, la bussola di Aegis Fang |
 | §3 | Scena 2 — La traversata | le quattro zone, i pericoli d10, gli eventi, la variante per un gruppo nuovo |
 | §4 | Scena 3 — L'isola della Salamandra | la forgia, il tributo, i tre schiavi, Ysolde |
-| §5 | Scena 4 — Il Corridoio del Fuoco | PF-3: quattro Enormi, i geyser, la morte di Theron, Therysol, la chiamata dei Bracieri |
+| §5 | Scena 4 — Il Corridoio del Fuoco | PF-3: quattro Enormi, i geyser, la morte di Theron, Therysol, la chiamata dei Bracieri; poi la Scena 4-bis, la seconda traversata |
 | §6 | Scena 5 — La Scalinata · Scena 6 — Il Guardiano | i dodici gradoni, PF-4, l'Avatar round per round, la Diplomazia, Scalare lo scontro |
 | §7 | Scena 7 — Il Battesimo e il rito · Scena 8 — Il Salto della Fede | i Bracieri, il Topazio in cinque passi sotto eruzione, la fuga |
 | §8 | Contingenze e fallimento | «Se i PG fanno X…» |
@@ -378,7 +378,7 @@ Benedizioni si sentono subito: il caldo pesa ma non ferisce (§0-bis).
 | 1 · Piattaforme | 0-300 m | 15 min | basalto vetrificato, ponti di roccia stretti | i ponti (Equilibrio CD 10); per un gruppo nuovo, la pattuglia |
 | 2 · Lava solidificata | 300 m-1 km | 30 min | crosta nera che si spacca, fiumi di magma da 3-6 m | croste sottili; per un gruppo nuovo, il Ponte di Lava |
 | 3 · Oceano e isole | 1-2,5 km | 45 min più la traversata | isole galleggianti da 15-30 m, ponti di roccia che galleggiano | si salta o si vola; l'isola della Salamandra (§4) |
-| 4 · Piramide | 2,5-3 km | 20 min dall'isola | il Corridoio del Fuoco (§5), poi la Scalinata (§6) | il Guardiano |
+| 4 · Piramide | 2,5-3 km | 20 min dall'isola | il Corridoio del Fuoco (§5), la seconda traversata (Scena 4-bis), poi la Scalinata (§6) | il Guardiano |
 
 > **Read-aloud (LotR lead, Salvatore support) — il campo di lava solidificata.** *La roccia qui è una crosta nera, rotta in mille piastre
 > come fango seccato al sole. Dalle fessure sale una luce rossa, e dove la
@@ -602,6 +602,8 @@ chi lo soccorre.
 
 **Domanda:** Il gruppo passa il Corridoio senza perdere nessuno di quelli che si è portato dietro?
 
+![Il Corridoio del Fuoco: i ponti d'ossidiana sopra il magma](Immagini/web/Piano-Fuoco-Corridoio-Lava-e-Ponti-Ossidiana.jpg)
+
 `[CANONE GIOCATO, LOG R2: «Corridoio PF-3, poi l'Elementale Anziano»; GENERATO — il Corridoio sta fra l'isola della Salamandra e la Scalinata, perché P3 PARTE2 r.392 parla solo di isolette]`
 
 **Comparse**
@@ -755,6 +757,46 @@ conserva l'incavo vuoto per il Geode di Smeraldo della Terra
 
 ---
 
+### SCENA 4-bis — La seconda traversata e il Tappo del Vulcano
+
+**In scena** — Dove: il Tappo del Vulcano — Chi: Thorik, con Aegis Fang
+
+**Domanda:** Il gruppo arriva sotto la Piramide con tutti quelli che si è portato dietro, e con l'acqua che basta?
+
+> **Read-aloud (LotR lead, Salvatore support) — il Tappo del Vulcano.** *L'ultima
+> isola è poco più di una zattera, e si piega dal lato di chi ci salta sopra.
+> Davanti, sospesa sul mare di fuoco, c'è la piramide, d'ossidiana nera, a testa
+> in giù. La base sta in alto, piatta e levigata a specchio, e rimanda il
+> rosso delle onde come brace sotto la cenere. Niente la regge. Le rune sui
+> fianchi sono migliaia, fitte come i colpi di martello su una lamiera battuta a
+> freddo. Aegis Fang, nella mano di Thorik, ci canta sopra piano; su certe si
+> blocca a metà frase, e riprende dopo un silenzio. Un pezzo di pomice gira
+> nel risucchio e non affonda. La punta scende fin quasi a toccare il magma, e
+> lì sotto il mare non ha onde: spinge verso l'alto, senza fretta, contro la
+> pietra.*
+
+**Dati per il DM (non da leggere).** Dall'isola della Salamandra alla Piramide
+ci sono circa **500 m** d'oceano di lava: **20 minuti**, saltando da un'isola
+piccola e instabile all'altra<!-- apparato --> (P3 PARTE2 r.392-393)<!-- /apparato -->. Salti e volo come
+nella traversata di §3: Artemis vola, gli altri saltano. Chi cade nell'oceano
+galleggia, perché la lava è densa, e prende l'immersione, **20d6 per round**,
+finché non esce (§0-bis; §8, «Cadono nella lava»). I venti minuti si segnano
+nel registro del tempo (§0-bis) e non si annunciano. La Piramide è d'ossidiana
+nera, capovolta, sospesa a **100 m** sopra l'oceano senza appoggi: la punta
+quasi tocca il magma, la base in alto è una piattaforma levigata di **60 × 60 m**
+che riflette le fiamme<!-- apparato --> (P3 PARTE2 r.404; Piramide r.54)<!-- /apparato -->. Le rune sono
+migliaia, in Ignan Primordiale, così antiche che Aegis Fang non le riconosce
+tutte<!-- apparato --> (P3 PARTE2 r.406; Piramide r.56)<!-- /apparato -->: il box lo dice con la nota che si
+ferma, e se un giocatore chiede che lingua sia, la risposta è questa. Il box
+si chiude prima dell'Altare, del piedistallo e del Guardiano, che entrano con
+il box di Scena 6. Che la Piramide sia il tappo del vulcano lo si scopre in
+cima alla Scalinata<!-- apparato --> (Piramide r.48)<!-- /apparato -->: qui il mare che spinge contro la punta
+lo lascia intuire, senza dirlo.
+
+**Sviluppi.** Dall'ultima isola si attacca la Scalinata (Scena 5).
+
+---
+
 ## §6 — LA PIRAMIDE ROVESCIATA
 
 ### SCENA 5 — La Scalinata
@@ -765,11 +807,10 @@ conserva l'incavo vuoto per il Geode di Smeraldo della Terra
 
 > **Read-aloud (LotR lead, Salvatore support) — la Scalinata.** *Non sono
 > gradini: sono blocchi d'ossidiana alti quanto due uomini, neri, lisci come
-> vetro bagnato. Ne avete dietro dodici. Davanti ne restano dodici. A ogni
+> vetro bagnato. Ne contate dodici, uno sopra l'altro. A ogni
 > blocco il caldo non viene più da sotto, viene dalla pietra, e sulla pietra
 > affiorano rune che si accendono di viola sotto ogni stivale e si spengono
-> subito dopo. Sotto di voi la piramide è vuota: i gradoni sono il bordo di un
-> camino. Chi sale per primo?*
+> subito dopo. Sotto di voi la piramide è vuota. Chi sale per primo?*
 
 **Dati per il DM (non da leggere).** Dodici gradoni da 3 m, 36 m di
 dislivello: Scalare CD 15 per ognuno, o il Salto Fiammeggiante di Tordek
@@ -786,6 +827,8 @@ lei. La piramide galleggia a cento metri sopra l'oceano<!-- apparato --> (P3 PAR
 **In scena** — Dove: la Forgia Adamantina, in cima alla Piramide · l'Altare del Tempo — Chi: il Guardiano della Forgia
 
 **Domanda:** I PG provano di essere forti abbastanza per il Topazio, o lo convincono?
+
+![La Forgia Adamantina, in cima alla Piramide: il Guardiano e il Topazio sull'Altare](Immagini/web/Camera-Forgia-Adamantina-piano-del-fuoco.jpg)
 
 `[Private source — immagine «Camera Forgia Adamantina - Boss Elder Fire Elemental e Altare Topazio (Parte 3)» e 01_Bracieri r.213: la Forgia Adamantina è la piattaforma in cima alla Piramide, e l'Altare del Tempo sta al suo centro]`
 
@@ -822,6 +865,8 @@ mettono con i segnalini.
 > aprono due fornaci. Il caldo arriva come un muro e morde nei denti, nelle
 > unghie, nelle ossa della faccia. E la voce, che è un ruggito e
 > un crollo insieme: «Intrusi! La Forgia non si tocca!» Che fate?*
+
+![Il Guardiano della Forgia si leva dalla lava](Immagini/web/ElderFireElemental.jpg)
 
 **Scheda d'entrata — il Guardiano della Forgia, elementale anziano del fuoco** *(statistiche: Appendice A)*
 
@@ -1092,6 +1137,30 @@ forti» sotto 60 pf: la Diplomazia resta aperta. Se nessuno parla al
 Guardiano, lo scontro finisce a 0 pf e il rito si fa sotto l'Eruzione. Nessun
 vicolo cieco: la Piramide si vede da ogni punto del piano.
 
+**I tempi della serata.** Il Piano del Fuoco è una serata da tre ore e mezza
+circa<!-- apparato --> (P3 PARTE2 r.1105-1123)<!-- /apparato -->. Il gruppo del 2026-12-03 non lo ha giocato, quindi i tempi sono della fonte e non misurati.
+
+| Segmento | Minuti | Scena |
+|---|---|---|
+| Arrivo e descrizione del piano | 15 | 1 |
+| Il campo di lava e gli elementali | 30 | 2 |
+| Il Corridoio, ponti e scontro | 45 | 4 |
+| L'oceano e la Salamandra | 45 | 2-3 |
+| La Piramide e il Guardiano | 60 | 4-bis, 5, 6 |
+| Il rito del Topazio | 20 | 7 |
+| Ritorno e riposo | 15 | 9 |
+
+`[Private source — P3 PARTE2 r.1107-1123; i minuti della fonte sommano 230, il totale scritto là è «circa 3,5 ore»; la colonna Scena è GENERATO, la fonte non numera le scene]`
+
+**Semi per il Piano della Terra.** Tre segni da lasciare cadere prima del
+ritorno, senza spiegarli<!-- apparato --> (P3 PARTE2 r.1159-1167)<!-- /apparato -->: gli schiavi liberati dicono che il piano sotto la
+Sala è peggiore, perché lì la gravità schiaccia; Aegis Fang, a rito finito,
+nomina la gemma che viene dopo, lo Smeraldo, e dice che metterà alla prova il
+corpo; e nella visione del Topazio Thorik vede per un attimo cristalli vivi e
+sente un peso addosso. Nessuno dei tre dà un numero: il piano si scopre in
+`DEF-1`. L'incavo vuoto nel guanto destro (Scena 4) è il quarto segno, già
+in scena.
+
 ---
 
 ## §9 — ECHO LEDGER (conseguenze a lungo termine)
@@ -1227,17 +1296,17 @@ Piano della Terra.
 
 | Momento | Immagine |
 |---|---|
-| La traversata, la mappa del piano | `Immagini/Map of Piano Elementale del Fuoco with platforms, lava rivers, fire elementals, altar, and exit tunnel.webp` |
-| Il Corridoio del Fuoco | `Immagini/Piano-Fuoco-Corridoio-Lava-e-Ponti-Ossidiana.webp` |
-| Il Corridoio, la tavola della Parte 3 | `Immagini/Piano Fuoco - Corridoio Lava e Ponti Ossidiana (Parte 3).webp` |
-| La Forgia Adamantina | `Immagini/Camera-Forgia-Adamantina-piano-del-fuoco.webp` |
-| Il Guardiano e l'Altare | `Immagini/Camera Forgia Adamantina - Boss Elder Fire Elemental e Altare Topazio (Parte 3).webp` |
-| Il risveglio del Guardiano | `Immagini/ElderFireElemental.webp` |
+| Il Corridoio del Fuoco (Scena 4) | `Immagini/web/Piano-Fuoco-Corridoio-Lava-e-Ponti-Ossidiana.jpg` |
+| La Forgia Adamantina e l'Altare (Scena 6) | `Immagini/web/Camera-Forgia-Adamantina-piano-del-fuoco.jpg` |
+| Il Guardiano (Scena 6) | `Immagini/web/ElderFireElemental.jpg` |
+| Schema in inglese «Fire Plane Map» (piattaforme, fiumi di lava, altare, tunnel d'uscita): non è la mappa del piano, né una mappa di gioco | `Immagini/web/Map of Piano Elementale del Fuoco with platforms, lava rivers, fire elementals, altar, and exit tunnel.jpg` |
+| Il Mare di Magma, la traversata | manca: il prompt 3.3 è in `campaign/ai-media-prompts/08_ARC07_portale-forgia-eterna.md`, l'immagine non è ancora generata |
 | Ysolde in gabbia | il ritratto di Ysolde, nel Bestiario con la scheda di Therysol<!-- apparato --> (`Bestiario/png/Therysol/Therysol/Ysolde.png`)<!-- /apparato --> |
 | Therysol | il ritratto di Therysol, nel Bestiario con la sua scheda<!-- apparato --> (`Bestiario/png/Therysol/Therysol/Therysol.png`)<!-- /apparato --> |
 
-Le versioni leggere per lo schermo sono in `Immagini/web/`, con lo stesso nome
-in `.jpg`.
+Le tavole del Corridoio e della Forgia Adamantina esistono anche con altri due
+nomi, identiche byte per byte: qui se ne cita uno solo. I file `.webp` a piena
+risoluzione stanno in `Immagini/`, con lo stesso nome.
 
 ### Musica
 

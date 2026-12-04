@@ -87,7 +87,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | il Corridoio del Fuoco, i ponti d'ossidiana e le cenge di basalto | Salvatore lead, LotR support | 7 |
 | SCENA 4 | Ysolde | Casa di Davide lead, Salvatore support | 7 |
 | SCENA 4 | la gemma, Tordek | Salvatore lead | 6 |
-| SCENA 5 | la Scalinata | LotR lead, Salvatore support | 7 |
+| SCENA 4 | il Tappo del Vulcano | LotR lead, Salvatore support | 11 |
+| SCENA 5 | la Scalinata | LotR lead, Salvatore support | 6 |
 | SCENA 6 | la Forgia Adamantina, in cima alla Piramide, e l'Altare del Tempo | LotR lead, Salvatore support | 7 |
 | SCENA 6 | il risveglio | Salvatore lead, Casa di Davide support | 5 |
 | SCENA 7 | l'Altare del Tempo e la piattaforma che affonda | Salvatore lead, LotR support | 5 |
