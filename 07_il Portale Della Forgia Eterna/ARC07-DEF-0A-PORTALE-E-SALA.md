@@ -274,9 +274,9 @@ della Scena 7. Il Mantello di Fiamma delle fonti non fu dato al tavolo ed è esc
 
 ## §2 — LA STANZA DELLA CORONA E IL CANTO
 
-### SCENA 1 — La parete sud
+### SCENA 1 — La parete di fondo
 
-**In scena** — Dove: la Stanza della Corona · la parete sud — Chi: Moradin · Aegis Fang
+**In scena** — Dove: la Stanza della Corona · la parete di fondo — Chi: Moradin · Aegis Fang
 
 **Comparse**
 
@@ -302,18 +302,11 @@ della Scena 7. Il Mantello di Fiamma delle fonti non fu dato al tavolo ed è esc
 > composto, le mani sul petto. Nessuno ha ancora detto che cosa si fa adesso.
 > Poi la corona si scalda sulla fronte di Thorik, piano, come una mano posata da dietro.*
 
-**Moradin (nella Corona, solo a Thorik):** *«La porta è nascosta. Parete sud,
-al centro. Si apre solo col Canto della Pietra e del Fuoco. Lo conosci già.
+**Moradin (nella Corona, solo a Thorik):** *«La porta è nascosta. Dietro il
+trono, nella parete di fondo, al centro. Si apre solo col Canto della Pietra e del Fuoco. Lo conosci già.
 Ricorda.»*
 
-**Dati per il DM (non da leggere).** Sulla **S-2** l'ingresso sud **D-F02** dà
-sull'androne **D-F01**: il portale nasce nella parete di fondo dell'androne,
-al centro. Nella S-2 quell'androne è già segnato «verso la Sala della Forgia»,
-perché la pianta mostra la Stanza nello stato dell'ARC-07. Il cerchio di rune
-misura **3 m** di diametro. `[INFERRED — P1<!-- apparato --> r.926<!-- /apparato --> mette il portale nella parete
-sud, J12-K13 della griglia vecchia; se in ARC-06 i PG erano entrati da sud,
-l'androne è il loro ingresso e il portale si apre nella parete laterale;
-domanda al DM]`
+**Dati per il DM (non da leggere).** Sulla **S-2** il portale drow è in **E13**, al centro della parete di fondo, dietro il trono **E-F12**, nascosto dalla parete della Cronaca; si entra dal sud, **D-F02**. Il cerchio di rune misura **3 m** di diametro. `[Private source — ARC-06, descrizioni finali, «Dietro il trono»]` `[CANONE — DM 2026-12-04, il portale è dietro il trono, come sulla S-2; la collocazione di P1 (parete sud, J12-K13 della griglia vecchia) è superata]`
 
 **Trovare la porta.** La Corona porta Thorik davanti alla parete giusta, ma
 la porta non si vede. Chi cerca prima che Thorik ci posi la mano tira
@@ -325,7 +318,7 @@ Thorik, con la Corona in fronte, posa il palmo sulla pietra `[CANONE — DM
 mano di Thorik, e con che CD? base: SRD 3.5, Cercare, porta segreta tipica
 CD 20; SRD 3.5, nano, Esperto minatore]`
 
-> **Read-aloud (Salvatore lead, LotR support) — la parete sud, la mano di Thorik.** *Thorik, la corona ti tira verso la parete come un filo legato
+> **Read-aloud (Salvatore lead, LotR support) — la parete di fondo, la mano di Thorik.** *Thorik, la corona ti tira verso la parete come un filo legato
 > alla fronte. Lì il muro è uguale al resto: basalto scuro, freddo, e una
 > crepa che lo taglia dal soffitto al pavimento. Appoggi il palmo. La corona
 > si scalda, e sotto il palmo la crepa si accende d'oro, poi un'altra, poi
@@ -339,10 +332,7 @@ Fang in pugno `[CANONE — DM 2026-12-03]`. Gli altri tirano **Decifrare
 Scritture CD 25**, la CD di un testo normale per l'SRD, con **+2** di
 circostanza se Thorik legge con loro, una riga alla volta. Chi non ha gradi
 non può tirare, perché è un'abilità solo con addestramento: sente le parole
-dalla voce di Thorik. `[INFERRED — l'aiuto di Thorik vale +2 di circostanza
-anche senza gradi in Decifrare Scritture? Se le rune sono arcaiche, la CD è
-30. base: SRD 3.5, Decifrare Scritture, CD 20 testo semplice, 25 normale, 30
-o più antico; SRD 3.5, prove di abilità, condizioni favorevoli +2]`
+dalla voce di Thorik. `[CANONE — DM 2026-12-04, CD 25, con +2 per l'aiuto di Thorik; SRD 3.5, Decifrare Scritture e condizioni favorevoli]`
 
 **Le rune del cerchio:**
 
@@ -396,18 +386,18 @@ copre l'apertura del portale (§11).
 
 **La regia del Canto.**
 
-> **Read-aloud (Salvatore lead) — la parete sud, la voce di Thorik.** *Cominci
+> **Read-aloud (Salvatore lead) — la parete di fondo, la voce di Thorik.** *Cominci
 > tu, Thorik, con il primo grido, dal fondo del petto. La nota è così bassa
 > che trema nei denti prima di arrivare alle orecchie. Il cerchio risponde: le
 > rune vicine alla porta si accendono di rosso, come braci sotto il mantice.*
 
-> **Read-aloud (Salvatore lead) — la parete sud, la voce di Tordek.** *Tordek
+> **Read-aloud (Salvatore lead) — la parete di fondo, la voce di Tordek.** *Tordek
 > risponde un battito dopo, più alto, secco come il martello che cade sul
 > ferro. Le due voci si incastrano. Sul bordo del cerchio le rune si accendono
 > a coppie, d'oro, e l'aria davanti alla parete si fa calda come davanti a un
 > forno.*
 
-> **Read-aloud (Mercer lead) — la parete sud, la voce alta.** *Thorik e Tordek, la terza
+> **Read-aloud (Mercer lead) — la parete di fondo, la voce alta.** *Thorik e Tordek, la terza
 > voce la dovete cantare voi due, insieme, più in alto di dove un nano canta
 > di solito, fino a farla sottile come filo di forgia. Il cerchio esita, un
 > momento soltanto. Poi in cima, in mezzo all'oro, le rune si accendono
@@ -420,7 +410,7 @@ crescendo.
 fuoco a chi canta, **Riflessi CD 16** dimezza. La pietra torna fredda, e dopo
 un minuto si ricomincia. `[Private source — ARC-06, fallimento del rituale: «2d6 fuoco, Riflessi CD 16 dimezza»]`
 
-> **Read-aloud (LotR lead, Mercer support) — la parete sud, il crescendo.** *Gli
+> **Read-aloud (LotR lead, Mercer support) — la parete di fondo, il crescendo.** *Gli
 > ultimi due versi li cantate insieme, sempre più forte, e la stanza vi rimanda
 > il canto. A ogni battito il cerchio pulsa, rosso, oro, rosso. Dentro, la
 > pietra diventa bianca come ferro pronto per il colpo. Sull'ultima parola
@@ -740,11 +730,11 @@ regola del conto»).
 | A3 Nord-est | dipinto fino al risveglio della Corona | uguale | uguale; la catarsi |
 | A4 Ovest | portale liquido del Fuoco | chiuso, statico | chiuso |
 | A5 Est | parete nera, vuota | portale della Terra | si chiude |
-| A6 Sud-ovest | 10% | in crescita | 80% |
+| A6 Sud-ovest | 10% | 40% | 80% |
 | A7 Sud-est | **4g 18h** meno le ore da svegli | il conto scende | 3g 20h |
 | A8 Sud | bianco, 0% | 20%, ombre vaghe | 60% |
 
-`[Private source — PortaleForgia-P2 PARTE1 r.798-806, per A2 e A8]` `[INFERRED — percentuale di A6 dopo il Fuoco: nessuna fonte fra 10% e 80%; base: A2 e A8]`
+`[Private source — PortaleForgia-P2 PARTE1 r.798-806, per A2 e A8]` `[CANONE — DM 2026-12-04, A6 al 40% dopo il Fuoco, a metà fra A2 e A8]`
 
 ### A1 — «L'Alba del Mondo» (NORD · statico)
 
@@ -844,7 +834,7 @@ A3, e si giocano **una volta sola** nell'arco. `[CANONE — DM 2026-12-04, la ca
 > tavolo svanisce, e l'anello resta caldo un minuto.*
 
 - **Sviluppi.** Nessun bonus e nessuna benedizione, per scelta di Jfs
-  2026-12-03. L'affresco resta al 10% e si completa nel `DEF-2` §4, A6.
+  2026-12-03. L'affresco resta al 10% finché non si esce dal Fuoco (40%) e si completa nel `DEF-2` §4, A6.
 
 ### A7 — «La Battaglia di Hammerfist» (SUD-EST · in tempo reale)
 
@@ -1223,8 +1213,8 @@ numerici di P1 r.981-983.
 
 <!-- nuova-pagina -->
 
-- **Dove si canta**: in fondo all'androne **D-F01**, al centro, oltre la
-  porta sud **D-F02**. Il trono è **E-F12**, il portale drow **E13** è
+- **Dove si canta**: in fondo alla navata, dietro il trono, al centro, a
+  nord della porta sud **D-F02**. Il trono è **E-F12**, il portale drow **E13** è
   sigillato, i Dipinti Invisibili sono in **J11-J12**.
 - **Al momento del Canto**: luce viola-verde delle torce drow, macerie in
   B07, H07 e I11 (terreno difficile), il corpo di Hella dove è caduto.

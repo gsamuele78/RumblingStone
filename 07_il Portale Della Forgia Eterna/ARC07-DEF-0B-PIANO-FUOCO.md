@@ -1062,9 +1062,7 @@ Il Battesimo si chiude qui, sull'Altare<!-- apparato --> (01_Bracieri r.212-216)
 la sconfitta del Guardiano nella Forgia Adamantina; **requisito**, che il
 colpo di grazia non venga da un altro artefatto maggiore; **sacrificio**,
 5.000 mo di metallo prezioso nella forgia; **premio**, lo Stato Fuoco, Ego 12.
-`[INFERRED — i 5.000 mo del Battesimo si contano dentro i 12.500 del passo 4 o
-a parte?; base: due rituali scritti in due file, nessuno dei due cita
-l'altro]`
+`[CANONE — DM 2026-12-04, i 5.000 mo del Battesimo contano dentro i 12.500 del passo 4]`
 
 Tordek apre il pugno sulla gemma della chiamata (§5). La gemma preme sul
 guanto sinistro, il metallo si apre come roccia resa docile, e arriva la visione<!-- apparato -->

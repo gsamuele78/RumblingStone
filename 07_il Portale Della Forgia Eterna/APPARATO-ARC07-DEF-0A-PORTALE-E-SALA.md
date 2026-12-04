@@ -20,7 +20,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 1 | ci posi la mano tira Cercare | 20 |
 | SCENA 1 | SRD 3.5, Cercare, porta segreta tipica | 20 |
 | SCENA 1 | Gli altri tirano Decifrare Scritture | 25 |
-| SCENA 1 | SRD 3.5, Decifrare Scritture | 20 |
+| SCENA 1 | DM 2026-12-04 | 25 |
 | SCENA 1 | Conoscenze (storia) | 12 |
 | SCENA 1 | conoscenze bardiche | 10 |
 | SCENA 1 | Thorik e Tordek tirano Intrattenere (canto) | 10 |
@@ -39,11 +39,11 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | Scena | Luogo o momento | Pilastro | Righe |
 |---|---|---|---:|
 | SCENA 1 | la Stanza della Corona, dopo la battaglia | Casa di Davide lead, LotR support | 5 |
-| SCENA 1 | la parete sud, la mano di Thorik | Salvatore lead, LotR support | 6 |
-| SCENA 1 | la parete sud, la voce di Thorik | Salvatore lead | 4 |
-| SCENA 1 | la parete sud, la voce di Tordek | Salvatore lead | 5 |
-| SCENA 1 | la parete sud, la voce alta | Mercer lead | 5 |
-| SCENA 1 | la parete sud, il crescendo | LotR lead, Mercer support | 8 |
+| SCENA 1 | la parete di fondo, la mano di Thorik | Salvatore lead, LotR support | 6 |
+| SCENA 1 | la parete di fondo, la voce di Thorik | Salvatore lead | 4 |
+| SCENA 1 | la parete di fondo, la voce di Tordek | Salvatore lead | 5 |
+| SCENA 1 | la parete di fondo, la voce alta | Mercer lead | 5 |
+| SCENA 1 | la parete di fondo, il crescendo | LotR lead, Mercer support | 8 |
 | SCENA 2 | il portale, il passaggio | Mercer lead, LotR support | 5 |
 | SCENA 2 | la Sala della Forgia Eterna, il primo sguardo | LotR lead, Salvatore support | 8 |
 | SCENA 2 | la Sala, Aegis Fang | Casa di Davide lead | 4 |
