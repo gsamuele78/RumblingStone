@@ -26,3 +26,9 @@ Il job «Registro, README e nodo della PR» di `piano.yml` confronta il piano de
 Quello che si guadagna: i riallinei passano il controllo senza deroghe a mano, e il controllo resta pieno verso main.
 
 Quello che si paga: un secondo `git show` nel job, e una dipendenza da `origin/main` nel checkout (il job fa già `fetch-depth: 0`). Se una PR verso il ramo di gruppo cambia un nodo esattamente come l'ha cambiato main, il controllo non la distingue da un riallineo: è il caso voluto. Una PR `pull_request` gira sulla merge ref, quindi la #633 vede l'eccezione solo dopo aver ripreso main con questo workflow.
+
+## Il riallineo entra con un merge commit
+
+Un riallineo si unisce al ramo di gruppo con un merge commit, mai con uno squash. La #633 è entrata in squash e il merge-base è rimasto alla #578: il riallineo successivo ha ritrovato 17 conflitti già risolti e ha perso, in `campaign/state.md` §3, una riga di main (S7 di `sincronia_giocato --dopo-merge`, causa: «Black young adult» contro «Black young» per Regiarix). Con il merge commit il merge-base avanza e la sincronia si può misurare dopo l'unione.
+
+Ordine di lavoro: prima si portano su main le correzioni che il ramo di gruppo ha già (nella #656 i due «young adult»), poi si rifà il riallineo, si rinumera la voce MS del ramo al primo numero libero dopo l'ultima di main e si lancia `sincronia_giocato.py --dopo-merge`, che deve uscire senza rossi.
