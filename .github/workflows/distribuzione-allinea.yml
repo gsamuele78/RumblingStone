@@ -1,0 +1,102 @@
+name: Distribuzione (allineamento a EarlRagnar78)
+
+# R-138, ADR-0162. A ogni release stable apre su EarlRagnar78/Rumblingstone una PR con
+# l'albero del tag e accende l'auto-merge. VINCOLO (Jfs, 5/12): scrive SOLO su
+# EarlRagnar78/Rumblingstone; su gsamuele78 niente rami, tag o file (permissions: contents: read,
+# e scripts/distribuzione_allinea.py rifiuta ogni scrittura fuori dalla destinazione).
+# Il workflow Release crea la release con GITHUB_TOKEN, e gli eventi di quel token non avviano altri
+# workflow: per questo l'innesco è workflow_run sul completamento di «Release», non release: published.
+# Dopo una Release riuscita la scrittura parte solo se la variabile DISTRIB_ABILITATA vale «true»;
+# altrimenti è una prova a secco.
+
+on:
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release stable da distribuire (vX.Y.Z)"
+        required: true
+        type: string
+      dry_run:
+        description: "true = solo misura, niente scrittura"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: distribuzione
+  cancel-in-progress: false
+
+jobs:
+  allinea:
+    name: Allinea EarlRagnar78 alla release
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04
+    environment: piano
+    timeout-minutes: 20
+    steps:
+      - name: Decisione
+        id: d
+        env:
+          EVENTO: ${{ github.event_name }}
+          TAG_INPUT: ${{ inputs.tag }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          ABILITATA: ${{ vars.DISTRIB_ABILITATA }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            TAG="$TAG_INPUT"
+            [ "$DRY_RUN" = "false" ] && APPLICA=true || APPLICA=false
+          else
+            git init -q . && git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+            git fetch -q --depth=1 --tags origin
+            TAG="$(git tag --points-at "$HEAD_SHA" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)"
+            [ "$ABILITATA" = "true" ] && APPLICA=true || APPLICA=false
+          fi
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "nessun tag stable su questa esecuzione: niente da distribuire"
+            echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "applica=$APPLICA" >> "$GITHUB_OUTPUT"
+      - name: Token della seconda App
+        if: steps.d.outputs.tag != ''
+        id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.DISTRIB_APP_CLIENT_ID || vars.DISTRIB_APP_ID }}
+          private-key: ${{ secrets.DISTRIB_APP_PRIVATE_KEY }}
+          owner: EarlRagnar78
+          repositories: Rumblingstone
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: steps.d.outputs.tag != ''
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        if: steps.d.outputs.tag != ''
+        with:
+          python-version: "3.13"
+      - name: Allinea
+        if: steps.d.outputs.tag != ''
+        shell: bash
+        env:
+          DISTRIB_TOKEN: ${{ steps.app.outputs.token }}
+          TAG: ${{ steps.d.outputs.tag }}
+          APPLICA: ${{ steps.d.outputs.applica }}
+        run: |
+          rc=0
+          # APPLICA vale «true» o «false»: solo «true» aggiunge --applica
+          args=(--tag "$TAG")
+          [ "$APPLICA" = "true" ] && args+=(--applica)
+          python3 scripts/distribuzione_allinea.py "${args[@]}" > "$RUNNER_TEMP/esito.json" || rc=$?
+          cat "$RUNNER_TEMP/esito.json"
+          { echo "### Allineamento di EarlRagnar78 a $TAG"; echo '```json'; cat "$RUNNER_TEMP/esito.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"

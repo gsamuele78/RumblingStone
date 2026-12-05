@@ -24,3 +24,30 @@
 - Si perde dall'albero di EarlRagnar78 il suo stato attuale, salvato nel ramo `archivio/pre-allineamento`; si perde la storia comune con il fork originale: è la scelta, ma chi guardasse il confronto fra i due repository vedrebbe una storia diversa.
 - Finché Jfs non installa l'App e non attiva l'auto-merge sull'altro repository, il nodo non si può provare; la misura della divergenza richiede il token dell'App o l'accesso del thread a quel repository.
 - Un errore nel job può sovrascrivere il contenuto di distribuzione: per questo la PR dichiara in anticipo cosa cambia e l'interruttore `PIANO_OFF` la ferma.
+
+### Addendum 2026-12-05: il vincolo di scrittura, l'innesco e il guardiano dei dati personali
+
+Fonte: richiesta di Jfs del 5/12, con il sì all'esecuzione del nodo R-138. Il codice è `scripts/distribuzione_allinea.py`, il workflow `.github/workflows/distribuzione-allinea.yml`, i test `scripts/tests/test_distribuzione_allinea.py`.
+
+**Perché dopo la v1.1.0 il riallineamento non c'è stato.** Il job di scrittura non era mai esistito. `distribuzione.yml` ha solo il ramo `dry_run`, e la riga R-138 del piano era `[ ]`: la decisione del 2/12 era scritta, il codice no.
+
+**Il vincolo di Jfs.** Si scrive solo su `EarlRagnar78/Rumblingstone`. Su `gsamuele78` il job non crea rami, tag né file. Il vincolo è applicato in tre punti indipendenti:
+
+1. il workflow ha `permissions: contents: read`, quindi il `GITHUB_TOKEN` non scrive su gsamuele78;
+2. il token dell'App è emesso per il solo repo `EarlRagnar78/Rumblingstone`;
+3. nel codice, `vincolo_sola_destinazione` rifiuta ogni destinazione diversa e `_scrivi` rifiuta ogni percorso API che non stia sotto `repos/<destinazione>/`. Le scritture passano tutte da lì; i test provano il rifiuto.
+
+**`.github/` resta quello di destinazione.** L'albero del commit è quello del tag, tranne `.github/`, che si prende dal `main` di EarlRagnar78. I workflow di sviluppo e i riferimenti ai segreti `DISTRIB_*` non vanno lassù, e il push non tocca file di workflow, quindi l'App non ha bisogno del permesso `workflows`. Servono Contents e Pull requests in scrittura, come già deciso al punto 4. Questo precisa il punto 2 della decisione («stesso albero del tag»): l'albero è lo stesso salvo `.github/`.
+
+**L'innesco è `workflow_run` su «Release».** `release: published` non parte quando la release è creata con `GITHUB_TOKEN` (`release.yml:238-244`): gli eventi di quel token non avviano altri workflow. Il job parte quindi al completamento riuscito di «Release» su push, ricava il tag stable dallo SHA e, se non ne trova, esce senza fare nulla. Dopo una release la scrittura richiede la variabile `DISTRIB_ABILITATA=true`; senza, il job fa la prova a secco. A mano (`workflow_dispatch`) si sceglie il tag e `dry_run`, che per difetto è vero.
+
+**Il guardiano dei dati personali.** Prima di scrivere, `git grep -I` cerca nell'albero del tag gli indirizzi e-mail. Passano i `noreply` di GitHub, i domini di esempio e gli indirizzi rivisti in `plans/distribuzione-email-ammesse.txt`, letto dal `main` che lancia il job. Sono esclusi dalla ricerca i percorsi di terzi salvati come fonte (`Bestiario/pregen-pcgen`, `00_Red Hand Of Doom`, i file di licenza). Un indirizzo non anonimo ferma il job; il log dice quanti sono, non quali, perché il log è pubblico.
+
+**Cosa succede dopo la PR.** Se l'albero di destinazione è già quello del tag, non si scrive. Altrimenti: ramo d'archivio se manca, commit su `allineamento/<tag>`, PR, auto-merge in squash. Se la PR risulta già «clean» (nessun controllo obbligatorio) l'auto-merge non si accende e la PR si unisce subito in squash, sempre solo su EarlRagnar78.
+
+**Limiti dichiarati**
+
+- I file binari non sono controllati (`git grep -I` li salta), e non si leggono EXIF né metadati dei PDF: un dato personale lì dentro passerebbe.
+- I conteggi dei commit avanti e indietro, su storie non imparentate, non sono significativi: la PR li riporta, ma la misura che conta è il numero di file che cambiano.
+- L'auto-merge può essere bloccato da controlli o approvazioni obbligatorie su EarlRagnar78. Lo script riporta quante approvazioni chiede la regola e in quel caso non parte.
+- L'elenco degli indirizzi ammessi è rivisto a mano da chi lo modifica; il guardiano non sa se un indirizzo sia di una persona.

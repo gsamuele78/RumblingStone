@@ -3883,3 +3883,17 @@ repo scritto con altre parole.
 - **Decisioni:** la coverage è un dato del livello B e non un cancello, perché si alza con test che chiamano `main()` a vuoto; esenzioni per file o glob stretto con la ragione verificata sul file, non in blocco; `--help` non conta come esecuzione. `misura_resa_appresa` (torch e piq, circa 700 MB di pesi) e `prove-4050` (GPU) sono esenti; Blender, distrobox e installatori idem. `varianti_stampa.py` corretto: «cannot save with zero pages» con un booklet senza coppie da mettere alla cieca.
 - **Questioni aperte:** I tre test del motore PDF passano a vuoto senza PDF in `data/input`. I 39 `.sh` del livello T partono con comandi finti: non è la prova che lavorino con GPU, distrobox o rete veri. I 4 esenti (`avvia_languagetool`, `activate`, `one_click_setup`, `setup_ai`) hanno solo shellcheck e `bash -n`. La soglia del 40% e `plans/copertura-ci-misura.json` si rigenerano a mano con `--misura-da`. Il nodo R-161 non esisteva nel piano e l'ho aggiunto qui; i numeri R-158..R-160 non sono su main e potrebbero essere di altri rami.
 - **Solo qui:** la docstring di `misura_resa_appresa.py` è la fonte dei 700 MB di pesi.
+
+### MS-0336 · 2026-12-05 · R-138: il job che allinea EarlRagnar78 esiste, scrive solo lassù e si innesca da workflow_run
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione allineamento earlragnar78 release stable auto-merge workflow_run dati personali vincolo scrittura app
+- **Origine:** Jfs, 5/12: dopo la v1.1.0 l'altro repository non risultava allineato; stesso giorno, vincolo di scrivere solo su EarlRagnar78/Rumblingstone, e sì all'esecuzione del nodo.
+- **Testo:** la causa era l'assenza del job: `distribuzione.yml` ha solo `dry_run` e la riga R-138 era `[ ]`. `scripts/distribuzione_allinea.py` controlla tag stable e dati personali, costruisce un commit sopra il `main` di destinazione con l'albero del tag tranne `.github/`, lo spinge su `allineamento/<tag>`, apre la PR e accende l'auto-merge in squash (se la PR è già «clean», la unisce subito). Il vincolo di scrittura sta in `permissions: contents: read`, nel token dell'App limitato a un repo e in `vincolo_sola_destinazione` e `_scrivi`. L'innesco è `workflow_run` su «Release», perché `release: published` non parte per le release create con `GITHUB_TOKEN`; dopo una release la scrittura richiede `DISTRIB_ABILITATA=true`.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (13 test al momento della stesura). Non è girato su GitHub.
+- **Decisioni:** `.github/` resta quello di destinazione, così i workflow di sviluppo e i segreti `DISTRIB_*` non vanno lassù e all'App non serve il permesso `workflows`; gli indirizzi non anonimi nel tag fermano il job, con elenco rivisto in `plans/distribuzione-email-ammesse.txt`; il log dice quanti sono, non quali.
+- **Questioni aperte:** i file binari non sono controllati e non si leggono EXIF né metadati dei PDF; i conteggi dei commit su storie non imparentate non sono significativi; l'auto-merge può essere bloccato da controlli o approvazioni obbligatorie su EarlRagnar78. L'esecuzione sulla v1.1.0 aspetta il merge e il via del coordinatore; il nodo si chiude dopo il primo allineamento con `behind_by` 0.
+
