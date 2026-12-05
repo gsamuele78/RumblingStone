@@ -74,8 +74,8 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🎲 | Stato della campagna, sessioni, recap per PG, ledger dei PE | [`campaign/`](campaign/) |
 | 🧠 | 18 skill per agenti: regole 3.5 e PF1e, lore 1372 DR, stile, mappe, editoria; ognuna dichiara i suoi cancelli deterministici | [`skills/`](skills/) |
 | 🛠️ | `dm.py` e gli script, ognuno con il suo contratto nel manifest | [`scripts/`](scripts/), [registro](docs/tools/README.md) |
-| 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due moduli; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md) |
-| 🧭 | Piani, 123 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due moduli; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md), [cancelli delle regole](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
+| 🧭 | Piani, 165 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona
@@ -212,6 +212,7 @@ La situazione della proprietà intellettuale è in
 | il perché delle scelte | [plans/adr/](plans/adr/) |
 | preparare una macchina | [GUIDA-SETUP-MACCHINA](docs/tutorials/GUIDA-SETUP-MACCHINA.md) |
 | stampare booklet e PDF | [GUIDA-BOOKLET-E-PDF](docs/how-to/GUIDA-BOOKLET-E-PDF.md) |
+| controllare che le schede e le regole tornino | [GUIDA-CANCELLI-DELLE-REGOLE](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
 | fare una mappa | [GUIDA-MAPPE](docs/how-to/GUIDA-MAPPE.md) |
 | aggiungere un mostro, un PNG, un villain | [GUIDA-BESTIARIO](docs/how-to/GUIDA-BESTIARIO.md) |
 | generare le immagini | [GUIDA-IMMAGINI](docs/how-to/GUIDA-IMMAGINI.md) |
@@ -224,7 +225,7 @@ La situazione della proprietà intellettuale è in
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 128 punti, 10.2% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 130 punti, 10.0% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
@@ -236,7 +237,7 @@ graph LR
   F["F · Casi in sospeso e…<br/>2/25"]:::incorso
   G["G · Questo piano e la sua…<br/>2/7"]:::incorso
   H["H · Documentazione e README a…<br/>1/7"]:::incorso
-  I["I · Gli automatismi del grafo…<br/>4/46"]:::incorso
+  I["I · Gli automatismi del grafo…<br/>4/48"]:::incorso
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
@@ -252,7 +253,7 @@ graph LR
 | F · Casi in sospeso e disciplina | 2/25 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 1/7 | iniziata |
-| I · Gli automatismi del grafo e i messaggi di rientro | 4/46 | iniziata |
+| I · Gli automatismi del grafo e i messaggi di rientro | 4/48 | iniziata |
 <!-- piano:fine -->
 
 ## Versioni e rilasci
@@ -271,8 +272,10 @@ Debian ([ADR-0099](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.m
 ## Contribuire
 
 Il lavoro passa da un ramo e da una PR, con il modello in
-[`.github/pull_request_template.md`](.github/pull_request_template.md). Prima di
-aprirla:
+[`.github/pull_request_template.md`](.github/pull_request_template.md): in testa
+un riassunto leggibile da chi non apre il diff (che cosa fa, perché, in quale
+parte del progetto, come si verifica, rischi e limiti), sotto le righe tecniche.
+Prima di aprirla:
 
 - la CI deve essere verde: `python3 -m pytest scripts/tests -q` e i cancelli
   `validate_*` in locale danno lo stesso esito;
