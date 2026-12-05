@@ -85,6 +85,20 @@ riscrivono l'HTML intero, e `test_immagini_artefatti.py` diventa rosso.
 Mancano un'immagine di Aegis Fang e una dei Bracieri dormienti: da
 commissionare (`rumblingstone-art-direction`).
 
+**Specchietti per il giocatore (2026-12-05, R-172).** Ogni artefatto ha un
+foglio che dice, potere per potere, cosa fa e cosa **non** fa, che azione
+costa e cosa chiedere al DM. Non sono pagine di stadio e non entrano nella
+tabella delle versioni: seguono lo stadio che indicano in testa. Li controlla
+`python3 scripts/validate_specchietti.py --richiedi-tutti`, in CI.
+
+| Artefatto | Specchietto | Stadio che descrive |
+|---|---|---|
+| corona | `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/00_Corona_SPECCHIETTO-GIOCATORE.md` | S3 |
+| aegis | `Artefatti-Pg/Aegis Fang/00_Aegis_Fang_SPECCHIETTO-GIOCATORE.md` | S0 |
+| anello | `Artefatti-Pg/ringOfChaoticIllumination/00_Ring_SPECCHIETTO-GIOCATORE.md` | S2 |
+| bracieri | `Artefatti-Pg/Tordek/05c_Bracieri_SPECCHIETTO-GIOCATORE.md` | S2 |
+| collana | `Artefatti-Pg/Hella/01_Collana_SPECCHIETTO-GIOCATORE.md` | S1 |
+
 ---
 
 ## 1. CORONA DI ADAMANTIO (Thorik) — l'artefatto più complesso

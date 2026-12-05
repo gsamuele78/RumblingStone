@@ -3818,3 +3818,16 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` passa (105 test); partenza misurata: 0 corpi su 34 fra le ultime PR umane passano `--sezioni-in`. Dopo la revisione di Sourcery sulla PR si sono corretti tre difetti veri prima del merge: l'hook bloccava un corpo valido passato come `--body "$BODY"` (ora un valore con `$` non si legge e passa), i titoli dentro un blocco di codice recintato contavano come sezioni, e le cinque sezioni non dovevano stare in testa né in ordine.
 - **Decisioni:** la correzione la fa la catena di chi apre la PR, fermata dal hook, e non un bot che riscrive i corpi (un bot scriverebbe un riassunto che nessuno ha pensato); controllo in CI in testing e non stable, perché le PR già aperte non hanno il riassunto e un cancello bloccante le fermerebbe tutte; nodo nuovo R-158 dopo R-157 (scelta del coordinatore).
 - **Questioni aperte:** il hook vale solo dopo il merge su main, perché gira da `$CLAUDE_PROJECT_DIR`; il hook non vede le PR aperte dal sito di GitHub o da altri strumenti, né i corpi che non legge senza eseguire niente (`--fill`, `gh api --input`, `gh -R … pr`, file relativo dopo un `cd`, valori con `$`): lì resta la CI; le PR aperte prima del merge non si correggono da sole: chi le riprende aggiorna il corpo; la promozione a stable aspetta una settimana di PR nuove tutte con il riassunto.
+
+### MS-0331 · 2026-12-05 · R-172: uno specchietto per il giocatore di ogni artefatto, e un validatore che lo esige
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietto artefatti giocatore Salto della Fiamma Bracieri Aegis Fang Corona Ring Collana validate_specchietti poteri non fa
+- **Origine:** richiesta di Jfs del 3-5/12 dopo la serata del 30/11, in cui il giocatore di Tordek ha usato il Salto della Fiamma a metà salto per colpire un drago, cosa che il potere non permette.
+- **Testo:** ogni artefatto ha un foglio in `PG/Artefatti/Artefatti-Pg/` con, per potere, cinque righe: Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM. Il foglio dice ciò che il potere NON fa, perché la svista nasce da lì. `scripts/validate_specchietti.py` controlla le cinque righe in ordine e non vuote; con `--richiedi-tutti` esige lo specchietto per ogni artefatto (CI, passo bloccante). Il regolista ha corretto i fogli dopo il custode del canone.
+- **Verifica:** `validate_specchietti.py --richiedi-tutti` esce 0: 5/5 artefatti, 0 errori, 7 avvisi (poteri della scheda di Tordek e della Corona senza un blocco `##` proprio); `pytest scripts/tests/test_validate_specchietti.py -q`: 45 passati.
+- **Decisioni:** le schede, `campaign/state.md` e i file di stato non si toccano da questo nodo: lo specchietto riporta lo stato della scheda e dichiara dove diverge.
+- **Questioni aperte:** cinque conflitti di stato vanno a Jfs su card: `campaign/state.md` r.405 (DES 10, 8, 6); la Collana (rito non giocato); Mente Vuota (scheda contro HTML); la ricarica delle Cariche (scheda 05 r.66 contro r.223-225); la resistenza del Cuore di Brace (10 contro 20). I sette avvisi di copertura restano finché le schede non hanno un blocco per potere.
