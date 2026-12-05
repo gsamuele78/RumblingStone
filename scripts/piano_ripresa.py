@@ -1054,7 +1054,8 @@ def bozza_corpo(d: Path, base: str = "origin/main") -> str:
     cosa = [x.lstrip("-* ").strip() for x in aggiunte("plans/CHANGELOG.md") if x.startswith(("-", "*", "|"))]
     ms = aggiunte("plans/MEMORIA-STORICA.md")
     ms_id = next((m.group(0) for x in ms for m in [re.search(r"MS-\d{4}", x)] if m), "MS-NNNN")
-    perche = next((x for x in ms if not x.startswith("#") and len(x) > 40), "")
+    origine = [re.sub(r"^-\s*\*\*Origine:\*\*\s*", "", x) for x in ms if x.startswith("- **Origine:**")]
+    perche = origine[0] if origine else next((x for x in ms if not x.startswith(("#", "- **")) and len(x) > 40), "")
     log = git("log", f"{base}..HEAD", "--format=%B%x1e")
     nodo = nodo_dichiarato(log) or "R-nnn"
     m_ch = RE_CHIUDE.search(log)

@@ -712,6 +712,14 @@ class Hook(unittest.TestCase):
         self.assertIn("Nodo: R-042\nChiude: sì\nMS: MS-0412", b)
         m = sezioni_di(b)
         self.assertEqual(m, ["«## Come si verifica» è vuota", "«## Rischi e limiti» è vuota"])
+        # con il campo Origine, il Perché viene da lì e non da Temi
+        (Path(d) / "plans" / "MEMORIA-STORICA.md").write_text(
+            "### MS-0412 · R-042\n\n- **Temi:** corpo-pr, template, hook, ci, testing, leggibilita\n"
+            "- **Origine:** Jfs chiede un riassunto in testa che una persona capisca.\n")
+        g("add", "."); g("commit", "-qm", "origine\n\nNodo: R-042")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--bozza-corpo", "--radice", str(REPO)], capture_output=True, text=True, cwd=d, timeout=60)
+        self.assertIn("Jfs chiede un riassunto in testa", r.stdout)
+        self.assertNotIn("corpo-pr, template", r.stdout)
 
     def test_altri_comandi_passano(self):
         d = self._repo("modifica")
