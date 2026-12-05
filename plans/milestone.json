@@ -63,10 +63,10 @@
         },
         {
           "id": "readme-adr",
-          "tipo": "dm",
-          "confermato": null,
+          "tipo": "comando",
           "testo": "README col numero di ADR vero",
-          "misura_mancante": "nessuno script confronta il «N ADR» del README con plans/adr/. Oggi il README dice 123, sul disco ce ne sono 145 (template escluso): il criterio è falso. Un controllo in validate_docs lo renderebbe un comando (da chiedere a sviluppatore)"
+          "comando": "python3 scripts/validate_docs.py --readme-adr",
+          "nota": "confronta il «N ADR» del README con i file plans/adr/ADR-NNNN-*.md, template ADR-0000 escluso; se il README non scrive il numero, è falso"
         },
         {
           "id": "fatto-link",

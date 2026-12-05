@@ -3661,3 +3661,16 @@ repo scritto con altre parole.
 - **Verifica:** `conformita_statblocchi --cancello-moduli` esce 0; `sistemi --check` dà 0 problemi; `validate_lingua` senza refusi; `pytest` sui test di conformità, sistemi e lingua dà 198 passati e 1 saltato (il thread ne aveva indicati 114 sull'insieme mirato, qui il controllo è più largo). Misura della milestone prima e dopo: vedere la voce in CHANGELOG.
 - **Decisioni:** l'accettazione dice «proposta del 2026-11-09» e non cancella la data di proposta, così la storia resta leggibile. La data di accettazione è quella del passaggio, 2026-12-05.
 - **Questioni aperte:** README e `plans/milestone.json` non sono toccati: attendono la scelta di Jfs sulla milestone. Il ramo non è ancora una PR, quindi `contenuti-nei-rami` lo registrerà quando la PR sarà aperta.
+
+### MS-0319 · 2026-12-05 · R-030: il «N ADR» del README ha una misura e un numero vero
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0045
+- **Nodo:** R-030
+- **Temi:** milestone v1.1.0 readme-adr README numero ADR validate_docs cancello CI criterio comando
+- **Origine:** (PR non ancora aperta, dal ramo `claude/project-thread-10i2tr`.) Il criterio `readme-adr` della milestone 1 era di tipo `dm` perché nessuno script confrontava il «N ADR» del README con `plans/adr/`. Il README diceva 123, sul disco ce n'erano 164. Jfs, sulla card del 5/12, ha scelto «Numero vero più controllo in CI».
+- **Testo:** `validate_docs.py` ha `conta_adr()` e `adr_nel_readme()`: contano i file `plans/adr/ADR-NNNN-*.md` escludendo il template ADR-0000, e li confrontano col primo «N ADR» del README. Se il numero non torna o il README non lo scrive, segnalano. Il controllo gira da solo con `--readme-adr` e dentro la corsa di default e `--sorgenti`, che la CI già lancia. Il README passa a 164 ADR. Il criterio `readme-adr` diventa `comando` con `python3 scripts/validate_docs.py --readme-adr`.
+- **Verifica:** sei test nuovi in `test_validate_docs.py`, visti rossi prima del codice (caso verde, rosso per numero diverso, rosso per numero assente, conteggio che esclude template e file non ADR, README vero, comando da solo); 82 test di validate_docs e milestone verdi. `milestone_pronte.py` prima: M1 con `readme-adr` e `fatto-guide` falsi; dopo: solo `fatto-guide`. `milestone_pronte.py --check --solo-integrita`: 5 milestone, 61 criteri.
+- **Decisioni:** il conto è sui file e non sui numeri distinti, che oggi coincidono perché `adr_duplicati` boccia le collisioni; il vuoto di ADR-0115 (mai scritta) non conta. Solo stdlib.
+- **Questioni aperte:** ogni ADR nuovo cambia il numero: la PR che lo aggiunge deve aggiornare il README, e il controllo la ferma se non lo fa. `fatto-guide` resta l'unico criterio falso di M1.
