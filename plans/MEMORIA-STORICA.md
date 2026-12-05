@@ -3887,7 +3887,7 @@ repo scritto con altre parole.
 ### MS-0336 · 2026-12-05 · R-172: il README e l'indice citano ogni cartella e ogni modulo autonomo
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #669
 - **ADR:** ADR-0172
 - **Nodo:** R-172
 - **Temi:** documentazione readme stand-alone primo-livello documentazione_allineata cricchetto rilascio 1.1.0
