@@ -130,11 +130,13 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: la PR è verde, mergeable clean, dichiara com'è andata la revisione di Sourcery e Codex, ed è unita.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/550 --jq .merged` risponde true.
 
-- [ ] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
-  - Padre: A · Ordine: 31
+- [x] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
+  - Padre: A · Ordine: 31 · Visto: #605 · c63ea117 · 2026-12-05 · claude
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti` · Dip: R-003 · Dal: 2026-11-27 · Fonte: DIMENTICATI punto 1, `scripts/memoria_custode.py:743`
   - Chiusura: `export` entra fra le assegnazioni che l'hook legge, con un test che prova il caso e uno che prova che un `export` innocuo non blocca.
   - Misura: `python3 -m pytest scripts/tests/test_memoria_custode.py -q` esce 0 con il test nuovo.
+  - Criteri:
+    - [x] l'hook di merge legge `export` e i test del custode passano · `python3 -m pytest scripts/tests/test_memoria_custode.py -q`
 
 - [x] **R-006** P2 (#510): `PROSA_PURA` non contiene HINT, ECHI, INDIZI, e il cricchetto perde il contesto PF1e
   - Padre: A · Ordine: 32 · Visto: #623 · 83ed34e9 · 2026-12-05 · claude
@@ -296,8 +298,12 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 - [ ] **R-032** Milestone v1.2.0: criterio `misura-plugin-100` falso
   - Padre: D
   - Resp: thread di rilascio con `regolista` · Dip: R-030 · Dal: 2026-11-27 · Fonte: audit 30/11 §5
-  - Chiusura: la misura dei plugin di sistema arriva al 100% o il criterio è corretto con un ADR.
+  - Chiusura: fatta nel ramo, da spuntare al merge con la PR e lo SHA (R-030 non è ancora `[x]`). `misura_plugin_regole.py --check [--soglia N]` esce 1 sotto N% (100 di default, conto esatto) e se mancano le fonti in cache; le tre scelte dichiarate (umanoide, «seguire tracce», «utilizzare congegni magici») stanno in `SCELTE_DICHIARATE` e non contano come errori. Il criterio passa da `dm` a `comando` ed è vero: 791/791 giuste per il 3.5 e 217/217 per PF1e. Nessun dato dei plugin è cambiato. Limite: il passo di `ci.yml` è non bloccante (testing) e il criterio vuole la cache SRD e PRD (`riscontro_srd.py scarica`); il doppione «utilizzare congegni magici» e «utilizzare oggetti magici» in `abilita.toml` del 3.5 resta.
   - Misura: `python3 scripts/milestone_pronte.py --pronte` elenca v1.2.0.
+  - Criteri:
+    - [x] la misura ha un `--check` con soglia · `grep -q "\-\-check" plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py`
+    - [x] le prove del `--check` passano · `python3 -m pytest -q scripts/tests/test_misura_plugin_regole.py`
+    - [x] il criterio `misura-plugin-100` di v1.2.0 è un comando · `grep -A6 '"misura-plugin-100"' plans/milestone.json | grep -q '"tipo": "comando"'`
 
 - [!] **R-033** Milestone v1.3.0: criteri `volume-letto-dm` e `serata-letta-dm` falsi
   - Padre: D
@@ -834,7 +840,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 11 · Canale: unstable · Resp: `piattaforma` con `sviluppatore`, ok di Jfs su card per l'installazione dell'App · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:16, 13:26, 13:30) · Budget: 60
   - Chiusura: EarlRagnar78/Rumblingstone, account di Jfs, tiene solo l'ultima release stable; gsamuele78 tiene tutto lo sviluppo e tutte le release, e in caso di conflitto vince gsamuele78. A ogni release stable un job apre su EarlRagnar78 una PR il cui albero è quello del tag, costruito come un commit sopra il main di EarlRagnar78 (fast-forward, senza conflitti), con merge automatico. Prima della prima PR il job crea su EarlRagnar78 il ramo `archivio/pre-allineamento` dal suo `main`, se non esiste già (i suoi 15 commit e il suo stato restano lì; i 1.254 commit di gsamuele78 non si spostano), poi si misura la divergenza (commit avanti e indietro, storia in comune) e la PR dichiara in anticipo i file che sovrascrive; il job rifiuta di partire se il tag contiene dati personali (stesso controllo del repo pubblico). Servono: l'App installata su EarlRagnar78/Rumblingstone con Contents e Pull requests in scrittura, un ruleset con i controlli minimi e l'auto-merge acceso in Settings, General; i passi stanno in una card di Jfs con l'opzione consigliata. ADR-0162 scrive la regola e la nota `fork-e-upstream` della memoria si aggiorna.
   - Misura: `gh api repos/EarlRagnar78/Rumblingstone/compare/main...<tag>` (con il token dell'App) dà `behind_by` 0 dopo l'allineamento; `grep -c "EarlRagnar78" .github/workflows/*.yml` trova il job.
-  - Stato 2026-12-05: aperto. Il codice (`scripts/distribuzione_allinea.py`), i test e il workflow `distribuzione-allinea.yml` sono nella PR; l'esecuzione sulla v1.1.0 aspetta il merge e il via del coordinatore. Il sì di Jfs del 5/12 c'è, con il vincolo di scrivere solo su EarlRagnar78 (addendum di ADR-0162). Dopo la revisione di Sourcery e quella di correttezza e sicurezza i test sono 47; restano da verificare su GitHub l'installazione della seconda App e i rami dell'environment `piano` (addendum di ADR-0162). Il nodo si chiude con il `Visto` dopo il primo allineamento riuscito, quando `behind_by` vale 0.
+  - Stato 2026-12-05: aperto. Il codice (`scripts/distribuzione_allinea.py`), i test e il workflow `distribuzione-allinea.yml` sono nella PR; la #668 è su main; il primo run a secco sulla v1.1.0 si è fermato su `git rm --cached` e la correzione è nella PR seguente (MS-0338). Il sì di Jfs del 5/12 c'è, con il vincolo di scrivere solo su EarlRagnar78 (addendum di ADR-0162). Dopo la revisione di Sourcery e quella di correttezza e sicurezza i test sono 47; restano da verificare su GitHub l'installazione della seconda App e i rami dell'environment `piano` (addendum di ADR-0162). Il nodo si chiude con il `Visto` dopo il primo allineamento riuscito, quando `behind_by` vale 0.
   - Criteri:
     - [x] lo script di allineamento e i suoi test passano · `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py`
     - [x] il workflow nomina la destinazione e non scrive su gsamuele78 · `grep -c "contents: read" .github/workflows/distribuzione-allinea.yml`
