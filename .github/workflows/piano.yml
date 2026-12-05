@@ -69,6 +69,18 @@ jobs:
         run: |
           printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
           python3 scripts/piano_ripresa.py --chiude-in "$RUNNER_TEMP/corpo.txt"
+      - name: Il corpo porta lo stato del compito, con la percentuale calcolata (R-160)
+        # Regola di Jfs del 5/12: percentuale calcolata dai «Criteri:» del nodo, cosa è fatto,
+        # cosa è in lavorazione, cosa resta. Vale per le PR aperte dal 2026-12-05 09:00 UTC;
+        # le PR dei bot (Visto, README, promozioni) non hanno un compito da dichiarare.
+        # La percentuale qui si legge dalle caselle; i comandi dei criteri li esegue
+        # `stato_compito.py calcola --esegui` in locale e la CI generale con i test.
+        if: github.actor != 'dependabot[bot]' && !endsWith(github.event.pull_request.user.login, '[bot]') && github.event.pull_request.created_at >= '2026-12-05T09:00:00Z'
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          python3 scripts/stato_compito.py verifica "$RUNNER_TEMP/corpo.txt"
       - name: La PR tocca solo il proprio nodo
         if: github.actor != 'dependabot[bot]'
         env:

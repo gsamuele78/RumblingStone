@@ -95,6 +95,46 @@ Due scritture dipendono dalla posizione: `--visto` e `--proponi` aggiungono il l
 - Un'ondata è un titolo `## … Ondata X · Titolo`. Lo stato di un'ondata si calcola dai punti che stanno sotto di lei (fatti su totale): `fatta` se sono tutti fatti, `iniziata` se almeno uno, `aperta` altrimenti. Non si scrive.
 - L'id `R-nnn` non cambia e non si riusa. Un punto superato resta, spuntato, con la `Chiusura` che dice da che cosa è superato.
 
+### 2.5 I criteri e lo Stato del compito (R-160)
+
+Un nodo può portare, sotto i suoi campi, una riga `  - Criteri:` seguita da un elenco di caselle rientrate di quattro spazi, ognuna con il comando che la verifica dopo un `·`:
+
+```
+  - Criteri:
+    - [x] i test del calcolo passano · `python3 -m pytest -q scripts/tests/test_stato_compito.py -k Calcolo`
+    - [ ] tre thread hanno dichiarato uno Stato dopo il merge
+```
+
+`piano_ripresa.py` ignora queste righe; le legge `scripts/stato_compito.py`. La percentuale del compito è `fatti / totale`, arrotondata: con `--esegui` un criterio con comando conta solo se il comando esce 0, senza `--esegui` conta la sua casella. Un criterio spuntato senza comando vale come dichiarato, e il conteggio lo dice. Un nodo senza criteri dà «non calcolabile»: lo Stato si può dichiarare lo stesso, ma la CI lo boccia sul corpo di una PR (salvo `--senza-criteri`).
+
+La regola (Jfs, 5/12): ogni thread aperto dichiara lo Stato del compito alla fine di ogni sotto-compito e prima di ogni sospensione. Il blocco lo scrive lo script, mai a mano:
+
+```
+python3 scripts/stato_compito.py dichiara R-160 --fatto "…" --in-corso "…" --resta "…" [--bloccato "…"] [--esegui]
+```
+
+che stampa
+
+```
+Stato: R-160 · 86% (6/7 criteri)
+- Fatto: …
+- In lavorazione: …
+- Resta: …
+- Bloccato su: niente
+```
+
+`dichiara` rifiuta un campo vuoto o segnaposto, «Resta: niente» sotto il 100%, un nodo che non esiste e una `--percento` diversa da quella calcolata; ogni rifiuto e ogni Stato finiscono nel registro `stato-compito.jsonl` (in `/mnt/project-files/consumi/` se scrivibile, altrimenti `.claude/.stato-compito.jsonl`, fuori dal repo).
+
+I tre livelli che impediscono di aggirarla:
+
+| Livello | Dove | Che cosa fa |
+|---|---|---|
+| Hook | `Stop` e `SubagentStop` in `.claude/settings.json` | Un turno che ha modificato file, fatto commit o push, o scritto a una persona o a un altro thread non si chiude senza un `stato_compito.py dichiara` riuscito nello stesso turno. Blocca fino a tre volte di fila, poi lascia passare e scrive «eluso» nel registro. Su un errore suo lascia passare e scrive «errore». |
+| CI | job del piano in `piano.yml` | `stato_compito.py verifica` sul corpo di ogni PR aperta dal 5/12 alle 09:00 UTC: il blocco deve esserci, completo, sul nodo della PR, con la percentuale che torna con le caselle del piano. |
+| Giro | `sveglia_coordinatore.py --stato-compito FILE` | Un thread working senza Stato da più di `stato_max_min` (120) minuti, o che ha eluso il hook, riceve l'azione `stato`. |
+
+**I limiti.** In CI i comandi dei criteri non si eseguono: la percentuale torna con le caselle, non con i comandi. Il hook riconosce il lavoro dagli strumenti usati; un turno che lavora solo con comandi Bash che non sono commit, push o scritture con `gh api` non viene fermato. Il tetto di tre blocchi esiste perché un hook che non lascia mai uscire ferma il thread: l'elusione resta, ma è registrata e il giro la segnala.
+
 ## 3. I modi di `piano_ripresa.py`
 
 Un solo modo agisce per chiamata, ed è il primo che trova nell'ordine in cui `main()` li controlla: `--hook`, `--chiude-in`, `--nodo-in`, `--diff-nodo`, `--visto`, `--promozioni` e `--proponi`, `--ramo`, `--potatura`, `--ricostruisci`, `--stato`, `--misura-mensile`, la famiglia del README, `--paralleli`, `--ordine`, `--rientro`, `--mermaid`, `--check`, e infine la tabella. Conseguenza pratica: `--stato --check` stampa lo stato e non controlla niente. Solo `--ordine`, `--rientro` e `--mermaid` si comportano diversamente con `--check` (vedi la tabella).

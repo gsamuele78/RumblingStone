@@ -1165,3 +1165,55 @@ class TestGiri(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestStatoCompito(Base):
+    """R-160: un thread working senza Stato del compito recente, o che ha eluso il hook, riceve `stato`."""
+
+    def lancia_stato(self, threads, voci):
+        reg = self.scrivi("stato.jsonl", "".join(json.dumps(v) + "\n" for v in voci))
+        _, esito, _ = self.lancia(threads, extra=["--stato-compito", str(reg), "--non-urgenti", "a,b"])
+        return [x for x in esito["azioni"] if x["tipo"] == "stato"], esito
+
+    def test_senza_stato_si_segnala(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")], [])
+        self.assertEqual(len(az), 1)
+        self.assertIn("nessuno Stato", az[0]["motivo"])
+        self.assertEqual(az[0]["chiave"], "stato:a")
+
+    def test_stato_recente_non_si_segnala(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "s1", "evento": "stato"}])
+        self.assertEqual(az, [])
+
+    def test_stato_vecchio_si_segnala(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T08:00:00Z", "sessione": "s1", "evento": "stato"}])
+        self.assertEqual(len(az), 1)
+        self.assertIn("più vecchio", az[0]["motivo"])
+
+    def test_eluso_dopo_lo_stato_si_segnala(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "s1", "evento": "stato"},
+                                   {"ora": "2026-12-03T11:40:00Z", "sessione": "s1", "evento": "eluso"}])
+        self.assertEqual(az[0]["elusi"], 1)
+
+    def test_lo_stato_di_un_altra_sessione_non_conta(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "s2", "evento": "stato"}])
+        self.assertEqual(len(az), 1)
+
+    def test_senza_session_id_va_in_saltati(self):
+        az, esito = self.lancia_stato([thread("a", "A", "working")], [])
+        self.assertEqual(az, [])
+        self.assertTrue(any("session_id" in s["motivo"] for s in esito["saltati"]))
+
+    def test_thread_non_working_si_lascia(self):
+        az, _ = self.lancia_stato([thread("b", "B", "blocked", session_id="s1")], [])
+        self.assertEqual(az, [])
+
+    def test_riga_illeggibile_e_un_avviso(self):
+        reg = self.scrivi("stato.jsonl", "non json\n")
+        _, esito, _ = self.lancia([thread("a", "A", "working", session_id="s1")],
+                                  extra=["--stato-compito", str(reg)])
+        self.assertTrue(any("stato-compito" in x for x in esito["avvisi"]))

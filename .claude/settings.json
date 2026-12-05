@@ -90,6 +90,11 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/instradamento_agenti.py\" --stop",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/stato_compito.py\" hook-stop",
+            "timeout": 15
           }
         ]
       }
@@ -102,6 +107,17 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/memoria_custode.py\" --hook-compattazione",
             "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/stato_compito.py\" hook-subagent",
+            "timeout": 15
           }
         ]
       }
