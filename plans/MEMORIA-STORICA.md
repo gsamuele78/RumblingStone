@@ -3635,7 +3635,32 @@ repo scritto con altre parole.
 - **Decisioni:** sforzo prima del modello perché costa meno; `max` fuori dalla scala, sul banco R-020 non ha mai migliorato; finché l'hook non sceglie, l'esecuzione dopo un fallimento gira allo stesso gradino, ed è proprio questo che misura se la salita servirebbe.
 - **Questioni aperte:** card sbagliate e rimandi entrano solo scritti a mano in `--errori`; la card per il punto d va a Jfs quando il registro condiviso avrà coppie fallimento-esecuzione.
 
-### MS-0317 · 2026-12-05 · R-155, primo seguito: ogni quanto guardare un kernel Kaggle
+### MS-0317 · 2026-12-05 · R-156: il riallineo del ramo di gruppo non risponde dei nodi di main
+
+- **Data:** 2026-12-05
+- **PR:** #638
+- **ADR:** ADR-0169
+- **Nodo:** R-156
+- **Temi:** controllo nodo diff-nodo riallineo ramo di gruppo campaign-group piano.yml eccezione
+- **Origine:** la #633 (riallineo di `campaign-group-rumblingstone` su main) era verde tranne il controllo «la PR tocca solo il proprio nodo», che segnalava R-020, R-059, R-119 e R-144 arrivati da main. Jfs ha scelto su card «Sì, eccezione per i riallinei»; via del coordinatore il 5/12 alle 05:55.
+- **Testo:** `piano_ripresa.py --diff-nodo` accetta `--main FILE`; un nodo uguale nella testa alla sua copia su main, o assente da entrambi, non conta. `piano.yml` passa `--main` solo se la base è `campaign-group-*`.
+- **Verifica:** `test_piano_ripresa.py` 96 test, un test nuovo che prova i tre casi (senza `--main` esce 1, con `--main` esce 0, un cambio che main non ha esce ancora 1).
+- **Decisioni:** l'eccezione è nel comando e non nel workflow, così si prova in pytest; verso main nulla cambia perché base e main coincidono.
+- **Questioni aperte:** la #633 gira sulla merge ref, quindi vede l'eccezione solo dopo aver ripreso main con questa PR.
+
+### MS-0318 · 2026-12-05 · R-157: le corse programmate del piano escono dal minuto 0 e si ritentano
+
+- **Data:** 2026-12-05
+- **PR:** #645
+- **ADR:** ADR-0161
+- **Nodo:** R-157
+- **Temi:** cron schedule piano.yml promozioni lunedi issue Stato del piano minuto zero corse scartate tentativi turno idempotente piano_corse
+- **Origine:** Jfs ha chiesto perché la issue «Stato del piano» (#584) sembrasse in errore. L'unica corsa fallita che la tocca è la 47054628196 del 3/12 («Issues has been disabled», HTTP 410), già superata dalla riprova delle 07:33. Il difetto vivo era un altro: la promozione del cron `0 5 * * *` il 5/12 non è partita, il 4/12 era partita con 43 minuti di ritardo.
+- **Testo:** prima versione: i cron diventano `23 6 * * 1` e `17 5 * * *`. Poi Jfs (5/12 07:23) ha chiesto tentativi ripetuti, controlli e misura. Una corsa scartata non dà nessun errore a cui reagire, quindi i tentativi sono quattro cron fissi (05:17, 06:43, 08:11, 10:29 UTC). Un job `turno` aspetta da 0 a 5 minuti a caso e chiede a `scripts/piano_corse.py --turno` se oggi `promozioni` e `lunedi` hanno già una corsa riuscita su main (API REST, corsa corrente esclusa): i job dipendono dalle sue uscite e le condizioni sulla stringa del cron spariscono. La promozione aggiunge al commento della issue la tabella `--misura --giorni 7` (attese, riuscite, giorni saltati), così un buco si vede il giorno dopo. `sincronia-giocato.yml` passa da `30 6 * * 1` a `23 6 * * 1`; non ha condizioni sul cron.
+- **Verifica:** `python3 -m pytest scripts/tests/test_piano_corse.py -q` (12 test: già riuscita, riuscita solo nella corsa corrente, fallita, riuscita ieri, lancio a mano, lunedì in un altro giorno, conteggio della misura, oggi escluso, uscite per `$GITHUB_OUTPUT`, API muta). La prova vera è zero giorni saltati nella misura dopo il merge.
+- **Decisioni:** nodo nuovo invece di riaprire R-119, chiuso in testing (scelta del coordinatore); quattro cron e non un ciclo di riprova dentro il job, perché il job scartato non parte affatto (nota del coordinatore 07:23); con l'API muta il turno fa girare i job: meglio una corsa in più che una saltata.
+- **Questioni aperte:** ADR-0149 dice ancora 06:30 per la sincronia: è il testo della decisione e non si riscrive. Due tentativi che si sovrappongono (uno in ritardo che parte mentre l'altro gira) passano entrambi il turno: la promozione gira due volte, senza danno, e la misura conta le doppie. Il lunedì la riconciliazione può partire alle 05:17. Se anche i quattro tentativi saltano, la segnalazione arriva il giorno dopo e il rilancio resta a mano. `sincronia-giocato.yml` ha un solo cron e nessun turno. Dopo la revisione di Sourcery: `turno` e l'apertura delle PR di promozione girano con `pipefail` (un errore non passa per riuscita, e il turno salterebbe i tentativi seguenti); un ramo di promozione già spinto senza PR aperta si vede assegnare la PR; `promozioni` parte dopo `lunedi` nella stessa corsa, così il gruppo comune `piano-issue` non scarta un `lunedi` in coda con una promozione; le corse si leggono a pagine; la sincronia va a `23 6 * * 1`, prima di `milestone.yml` (06:35).
+### MS-0319 · 2026-12-05 · R-155, primo seguito: ogni quanto guardare un kernel Kaggle
 
 - **Data:** 2026-12-05
 - **PR:** #640
