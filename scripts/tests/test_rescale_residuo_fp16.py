@@ -3,15 +3,17 @@ import importlib.util
 import pathlib
 import unittest
 
-import pytest
-
-# torch non c'è nella prova su Python 3.14 (non bloccante): lì il modulo si salta, non fallisce.
-torch = pytest.importorskip("torch")
+try:
+    import torch
+except ImportError:  # la prova su Python 3.14 (non bloccante) non ha torch: lì le prove si saltano
+    torch = None
 
 P = pathlib.Path(__file__).resolve().parents[2] / "plans/esperimenti/fp16-flux3-2026-12-05/rescale_residuo.py"
-spec = importlib.util.spec_from_file_location("rescale_residuo", P)
-m = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m)
+m = None
+if torch is not None:
+    spec = importlib.util.spec_from_file_location("rescale_residuo", P)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
 
 
 def _modello():
@@ -22,6 +24,7 @@ def _modello():
     return mod
 
 
+@unittest.skipIf(torch is None, "torch non installato")
 class RescaleResiduo(unittest.TestCase):
     def setUp(self):
         torch.manual_seed(3)
