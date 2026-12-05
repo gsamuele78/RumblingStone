@@ -744,6 +744,26 @@ _SENZA_NODO = (
     "resoconto.")
 
 
+def percorsi_del_diff(cwd: "str | None" = None) -> "list[str]":
+    """I file che il ramo cambia rispetto a origin/main (vuoto se git non risponde)."""
+    for rif in ("origin/main...HEAD", "main...HEAD"):
+        try:
+            r = subprocess.run(["git", "diff", "--name-only", rif], cwd=cwd or ROOT,
+                               capture_output=True, text=True, timeout=20)
+        except (OSError, subprocess.SubprocessError):
+            return []
+        if r.returncode == 0:
+            return [x for x in r.stdout.splitlines() if x]
+    return []
+
+
+def dal_diff(cwd: "str | None", chiamati: "list[str]") -> "list[str]":
+    """D4 (ADR-0175): gli agenti che il diff chiede e la sessione non ha chiamato. È un
+    avviso, non un blocco (D5): i segnali sono parole e prefissi."""
+    composta = ca.componi(ca.segnali("", percorsi_del_diff(cwd)))
+    return [a for a in composta if a not in chiamati]
+
+
 def decidi_cancello(ev: dict) -> dict:
     """Passa, o blocca con il motivo, un push o una PR (ADR-0146, punto 7)."""
     strumento = ev.get("tool_name", "")
@@ -766,14 +786,17 @@ def decidi_cancello(ev: dict) -> dict:
     catena = (_ultima_catena(ev.get("session_id"))
               or catena_dalla_trascrizione(ev.get("transcript_path")))
     if not catena:
-        return {"esito": "passa", "motivo": "nessuna catena scritta nelle istruzioni"}
+        return {"esito": "passa", "motivo": "nessuna catena scritta nelle istruzioni",
+                "dal_diff": dal_diff(ev.get("cwd"), storia_sessione(
+                    ev.get("transcript_path"))[0])}
     richiesti = catena + ([] if "autore-documenti" in catena else ["autore-documenti"])
     chiamati, deroghe = storia_sessione(ev.get("transcript_path"))
     if not deroghe and not nodo_dalla_trascrizione(ev.get("transcript_path")):
         return {"esito": "blocca", "catena": catena, "motivo": _SENZA_NODO}
     mancanti = [a for a in richiesti if a not in chiamati]
     if not mancanti:
-        return {"esito": "passa", "catena": catena}
+        return {"esito": "passa", "catena": catena,
+                "dal_diff": [a for a in dal_diff(ev.get("cwd"), chiamati) if a not in catena]}
     if deroghe:
         return {"esito": "deroga", "catena": catena, "mancanti": mancanti, "motivo": deroghe[-1]}
     return {"esito": "blocca", "catena": catena, "mancanti": mancanti, "motivo": (
@@ -795,10 +818,15 @@ def hook_cancello(dati: str) -> int:
     if d["esito"] == "fuori":
         return 0
     _registra({"evento": f"push {d['esito']}", "sessione": ev.get("session_id"),
-               **{k: d[k] for k in ("catena", "mancanti", "motivo") if k in d}})
+               **{k: d[k] for k in ("catena", "mancanti", "motivo", "dal_diff") if k in d}})
     if d["esito"] == "blocca":
         print(d["motivo"], file=sys.stderr)
         return 2
+    if d.get("dal_diff"):  # avviso (D5): il diff chiede agenti che la catena non ha
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
+              "additionalContext": "Dal diff (ADR-0175) la catena composta chiede anche: "
+              + ", ".join(d["dal_diff"]) + ". È un suggerimento, non un blocco."}},
+              ensure_ascii=False))
     return 0
 
 

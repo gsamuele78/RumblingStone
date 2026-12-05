@@ -19,7 +19,7 @@ ULTIMO = "autore-documenti"
 
 # Segnale -> (parole del prompt, prefissi dei percorsi del diff).
 SEGNALI: "dict[str, tuple[str, tuple[str, ...]]]" = {
-    "codice": (r"\b(script|ci rossa|test|hook|pytest|workflow|validator|bug)\b",
+    "codice": (r"\b(script|ci rossa|test|hook|pytest|workflow|validator|bug|cache|token|context\w*|\w+\.py)\b",
                ("scripts/", ".github/", "converters/", ".claude/hooks")),
     "motore": (r"\b(dm\.py|dmcore|sottocomando|server mcp)\b", ("scripts/dmcore/",)),
     "piattaforma": (r"\b(promuovi|stable|testing|unstable|rilascio|release|libreria)\b",
@@ -33,7 +33,7 @@ SEGNALI: "dict[str, tuple[str, tuple[str, ...]]]" = {
     "mappa": (r"\b(mappa|mappe|battle map|uvtt)\b", ("maps/",)),
     "impaginazione": (r"\b(impagin\w*|booklet|pdf|stampa)\b", ("booklets/",)),
     "giocato": (r"\b(giocato|serata|ramo di gruppo|patch ferme)\b", ("campaign/sessions/",)),
-    "memoria": (r"\b(memoria storica|memory\.md|archivia\w*)\b", ("MEMORIA.md",)),
+    "memoria": (r"\b(memoria|memory\.md|archivia\w*)\b", ("MEMORIA.md",)),
     "documento": (r"\b(adr|guida|piano|readme|documento)\b", ("docs/", "plans/")),
 }
 # Segnale -> agenti produttori che chiama (le regole come dati).
@@ -81,12 +81,36 @@ def componi(sig: "list[str]") -> "list[str]":
     return out + [ULTIMO]
 
 
+def misura(casi: "list[dict]") -> "tuple[int, int, float]":
+    """Sui casi con ``catena_attesa``: (esatte, totali, Jaccard medio fra attesa e composta).
+    La catena attesa è il bersaglio, non una regola: la misura dice quanto ci si avvicina."""
+    esatte = tot = 0
+    somma = 0.0
+    for c in casi:
+        att = c.get("catena_attesa")
+        if att is None:
+            continue
+        got = componi(segnali(c["testo"]))
+        tot += 1
+        esatte += att == got
+        u = set(att) | set(got)
+        somma += len(set(att) & set(got)) / len(u) if u else 1.0
+    return esatte, tot, (somma / tot if tot else 0.0)
+
+
 def main(argv: "list[str] | None" = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="La catena composta per una richiesta (ADR-0175).")
-    ap.add_argument("--prova", required=True, help="il testo della richiesta")
+    ap.add_argument("--misura", action="store_true", help="misura sul set d'oro")
+    ap.add_argument("--prova", default="", help="il testo della richiesta")
     ap.add_argument("--percorso", action="append", default=[], help="un percorso del diff")
     a = ap.parse_args(argv)
+    if a.misura:
+        import json
+        oro = Path(__file__).resolve().parents[1] / "plans" / "instradamento" / "agenti-oro.json"
+        e, t, j = misura(json.loads(oro.read_text(encoding="utf-8"))["casi"])
+        print(f"catena_attesa: {e}/{t} esatte, Jaccard medio {j:.2f}")
+        return 0
     catena = componi(segnali(a.prova, a.percorso))
     print(" → ".join(catena) if catena else "nessuna catena: il messaggio non chiede lavoro")
     return 0

@@ -60,5 +60,25 @@ class TestComponi(unittest.TestCase):
         self.assertIn("catena composta", ia.contesto(ia.scegli(t), t))
 
 
+class TestMisuraOro(unittest.TestCase):
+    def test_catena_attesa_valida_e_misura_non_peggiora(self) -> None:
+        import json
+        oro = json.loads((ia.ROOT / "plans" / "instradamento" / "agenti-oro.json").read_text("utf-8"))
+        for c in oro["casi"]:
+            for a in c.get("catena_attesa", []):
+                self.assertIn(a, AGENTI)
+        esatte, tot, jac = ca.misura(oro["casi"])
+        self.assertEqual(tot, 6)
+        self.assertGreaterEqual(esatte, 2)
+        self.assertGreaterEqual(jac, 0.60)
+
+    def test_il_caso_misto_della_sessione_di_novembre(self) -> None:
+        import json
+        oro = json.loads((ia.ROOT / "plans" / "instradamento" / "agenti-oro.json").read_text("utf-8"))
+        caso = next(c for c in oro["casi"] if c.get("catena_attesa") and len(c["catena_attesa"]) > 5)
+        got = ca.componi(ca.segnali(caso["testo"]))
+        self.assertTrue({"art-director", "impaginatore", "lettore-a-freddo"} <= set(got))
+
+
 if __name__ == "__main__":
     unittest.main()
