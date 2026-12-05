@@ -28,6 +28,7 @@ Chi cerca **perché** una cosa è fatta così trova la decisione negli ADR
 13. [La catena delle skill](#13-la-catena-delle-skill)
 14. [Il giro di una modifica: dal thread al merge](#14-il-giro-di-una-modifica-dal-thread-al-merge)
     - 14.1 [Agenti, hook e cancelli del thread](#141-agenti-hook-e-cancelli-del-thread)
+    - 14.2 [Il registro dei nodi, il consumo e la sveglia del coordinatore](#142-il-registro-dei-nodi-il-consumo-e-la-sveglia-del-coordinatore)
 15. [Le decisioni del DM](#15-le-decisioni-del-dm)
 16. [La piattaforma e i suoi tre canali](#16-la-piattaforma-e-i-suoi-tre-canali)
 17. [Il rilascio](#17-il-rilascio)
@@ -707,6 +708,15 @@ sequenceDiagram
     J->>BA: esito (Wilson, κ col giudice automatico)
 ```
 
+Il confronto cieco di R-050 chiede una GPU che il repo non ha.
+`scripts/gpu_orchestra.py`, in sola libreria standard, dà a ogni motore
+gratuito (oggi Kaggle e ZeroGPU) un adattatore con la stessa interfaccia, e
+uno scheduler filtra per VRAM, durata e quota residua, ordina per costo e passa
+al motore successivo se uno dà errore o resta in coda. Il confronto cieco vuole
+un motore fisso e non ripiega mai. I token stanno in un file di Jfs fuori dal
+repo, e il controllo settimanale delle quote propone senza cambiare niente
+(ADR-0167).
+
 ### 10.5 Come dipendono fra loro
 
 Chi importa chi, e le tre dipendenze di fuori. Le frecce vanno da chi usa a
@@ -962,7 +972,7 @@ flowchart LR
 | `instradamento_agenti.py --cancello` | push e PR finché manca un agente della riga «Catena:», letta dal registro o, per il messaggio di avvio del thread, dalla trascrizione; il canone fuori dal ramo di gruppo | ADR-0146, ADR-0149, ADR-0153 |
 | `cricchetto_prosa.py` in CI | una norma di prosa che peggiora sui file di gioco cambiati | ADR-0146 |
 | `verifica_px.py`, `verifica_rimandi.py`, `.claude/agent-evals/` in CI | somme di PX e rimandi sbagliati; un agente che non passa i suoi tre casi | ADR-0148 |
-| `documentazione_allineata.py` in CI | un agente, uno script, un workflow o un hook aggiunto senza la riga nel suo indice; il debito vecchio sta sotto un tetto che scende | ADR-0153 |
+| `documentazione_allineata.py` in CI | un agente, uno script, un workflow, un hook, una cartella di primo livello o un modulo di `10-stand-alone/` aggiunto senza la riga nel suo indice (le cartelle, nel README); il debito vecchio sta sotto un tetto che scende | ADR-0153, ADR-0173 |
 | `documentazione_allineata.py --attiva` nella routine del lunedì | niente: se una delle quattro regole scatta (debito oltre il tetto; agente, workflow o hook scoperto; ARCHITETTURA indietro di 3 ADR o di uno con più di 14 giorni; un indice fermo da 30 giorni) chiede al coordinatore un thread con `autore-documenti` e la lista del lavoro | ADR-0153 |
 
 I registri degli hook (`.claude/.uso-*.jsonl`) restano nel container del
@@ -977,6 +987,49 @@ condivise di `/mnt/project-files`) non passa da nessuno di questi anelli.
 Lo raccoglie `scripts/lavoro_in_corso.py` in `plans/LAVORO-IN-CORSO.md`, dal
 registro curato `plans/lavoro-in-corso.json`; la pagina dipende da rete e
 macchina, e in CI entra solo la validazione del registro (ADR-0157).
+
+### 14.2 Il registro dei nodi, il consumo e la sveglia del coordinatore
+
+Il lavoro che resta da fare sta in un registro solo,
+`plans/PIANO-RIPRESA-ORCHESTRATA.md`, e lo legge `scripts/piano_ripresa.py`
+(ADR-0161). Ogni punto ha un id `R-nnn` che non si riusa, una casella, un
+padre e le dipendenze: il piano è un grafo senza cicli, e `--check` esce 1 se
+un id è doppio, una dipendenza non esiste o c'è più di un punto in corso. Dove
+lo stato non si può verificare, la Misura del punto lo dice, e non lo
+inventa. `--ordine` separa i punti pronti da quelli che aspettano Jfs o una
+dipendenza, `--rientro` dice come riportare nel piano un thread o una PR senza
+nodo, `--paralleli N` sceglie quanti nodi avviare insieme. Un hook sul
+`git push` ferma i commit senza la riga «Nodo:», e il job `controlli` di
+`.github/workflows/piano.yml` esegue `--check` e `--diff-nodo`, che confronta
+il piano della base con quello della testa e boccia una PR che cambia un nodo
+diverso dal suo. Verso un ramo `campaign-group-*` quel confronto riceve anche
+il piano di main (`--main`): un nodo identico alla copia di main è arrivato dal
+riallineo e non conta (ADR-0169).
+
+Il costo del lavoro si fissa su modello, effort e contesto. Il modello di ogni agente sta
+nel frontmatter `model:` di `.claude/agents/`, al minimo che la misura non
+boccia, e il modello di partenza di un thread segue la classe di ADR-0045
+(ADR-0158); `scripts/scala_modelli.py`, hook sul lancio degli agenti, per ora
+registra soltanto. L'`effort:` si scrive solo dove il banco lo ha misurato pari
+alla baseline: oggi cinque agenti haiku a `low`, con le misure in
+`plans/contesto/effort.json`, e `scripts/tests/test_agenti.py` rifiuta `max` e
+ogni valore senza riga misurata (ADR-0165). Il contesto fisso tiene una riga di
+aggancio per regola, e le regole per compito vanno in `.claude/rules/`, che
+`scripts/regole_claude.py` genera da `AGENTS.md`; le decisioni definitive
+stanno negli ADR (ADR-0159). `scripts/misura_contesto.py` misura il costo di
+avvio, e con quella misura Serena è rimasta fuori da Claude Code, dove nessun
+suo strumento è stato chiamato nella prova, e dentro OpenCode (ADR-0160,
+ADR-0168).
+
+Prima di avviare più thread insieme il coordinatore interroga
+`scripts/contatore_token.py`, che legge dalle tracce di `claude -p` l'utilizzo
+misurato delle due finestre dell'abbonamento: `verdetto N` non avvia con la
+settimana a 0,70 o più o le cinque ore a 0,75 o più, e `gradino` indica quando
+mettere in pausa i thread non urgenti (ADR-0163, rivisto da ADR-0166).
+`scripts/sveglia_coordinatore.py` legge i thread, il piano e la memoria storica
+e stampa le azioni da compiere (risolvere, riprendere dopo il reset, attendere,
+fermare); propone e non esegue. Entrambi sono file unici in sola libreria
+standard, che il coordinatore, senza il repo, installa con `--installa`.
 
 ## 15. Le decisioni del DM
 
@@ -1013,10 +1066,10 @@ stateDiagram-v2
     oldstable --> [*]: dopo tre mesi
 ```
 
-| Componente | Canale al 2026-11-25 |
+| Componente | Canale al 2026-12-03 |
 |---|---|
-| Python 3.13 (Debian 13), pytest, pip-audit, Dependabot, typst e pdfimpose da PyPI (ADR-0116); ruff, uv e il job dei convertitori dal 2026-11-08 (#353, misure in `plans/esperimenti/promozioni-2026-11-08/`); dal 2026-11-25 pytest-xdist nel passo pytest del job principale e i cancelli delle marche sulle righe cambiate (`controlla_marche.py`, ADR-0109), della scheda in `validate_skills` (ADR-0114), dei numeri (`--cancello-numeri`, ADR-0118), dei 14 conti PF1e ora `fatti` (ADR-0119) e della *d* eufonica (ADR-0120), scelta del DM D8 (misure in `plans/esperimenti/promozioni-2026-11-25/`) | stable |
-| workflow Release, riscontro SRD (ADR-0103), shapely e i generatori delle città (ADR-0102), il job della suite su Python 3.14 (non bloccante) | testing |
+| Python 3.13 (Debian 13), pytest, pip-audit, Dependabot, typst e pdfimpose da PyPI (ADR-0116); ruff, uv e il job dei convertitori dal 2026-11-08 (#353, misure in `plans/esperimenti/promozioni-2026-11-08/`); dal 2026-11-25 pytest-xdist nel passo pytest del job principale e i cancelli delle marche sulle righe cambiate (`controlla_marche.py`, ADR-0109), della scheda in `validate_skills` (ADR-0114), dei numeri (`--cancello-numeri`, ADR-0118), dei 14 conti PF1e ora `fatti` (ADR-0119) e della *d* eufonica (ADR-0120), scelta del DM D8 (misure in `plans/esperimenti/promozioni-2026-11-25/`); dal 2026-12-03 shapely e il passo delle piante delle città (ADR-0102, misure in `plans/esperimenti/promozioni-2026-11-27/`) | stable |
+| workflow Release, riscontro SRD (ADR-0103), il job della suite su Python 3.14 (non bloccante) | testing |
 | `misura_plugin_regole.py` (ADR-0121), ancora in `plans/esperimenti/plugin-regole-2026-11-09/` | prova, fuori dalla CI |
 | spaCy, Stanza, LLM locale, mypy, sentence-transformers (`misura_ripetizioni_frasi`), transformers con un NLI multilingue (`misura_fedelta_nli`), tutti solo in locale | unstable |
 | NLI per le contraddizioni fra file, varianti dei nomi, numeri incrociati (provati due volte per ADR-0108) | non adottati: nessun guadagno misurato |
@@ -1053,6 +1106,14 @@ sequenceDiagram
     note over REL,GHR: a ogni push che tocca il CHANGELOG<br/>le note pubblicate si riallineano
 ```
 
+A ogni release stable il workflow `.github/workflows/distribuzione.yml` apre
+una PR su EarlRagnar78/Rumblingstone, con auto-merge in squash, che porta
+l'albero del tag sopra il `main` di quel repository: un fast-forward, in un
+senso solo. Alla prima PR misura la divergenza e rifiuta di partire se
+l'albero contiene dati personali; lo stato precedente dell'altro repository
+resta nel ramo `archivio/pre-allineamento`. Gira nel canale unstable e con
+permessi minimi, e `PIANO_OFF` lo ferma (ADR-0162).
+
 ## 18. Il flusso della qualità: mappe, moduli, regole, stampa
 
 Gli strumenti che misurano la qualità sono nati uno per volta, ognuno con il
@@ -1076,7 +1137,7 @@ il DM ha davanti al tavolo.
 | CI, a ogni PR | si gioca? volo, rumore, TS, soglie del boss | `python3 scripts/domande_developer.py --check` | rilievi con la ragione delle deroghe | bloccante |
 | agenti del giro (ADR-0095) | una lettura a freddo, una scena alla volta | `python3 scripts/lettura_a_scene.py servi …` | rapporti di lettore, playtester, developer, DM | a mano, agenti |
 | CI, a ogni PR | nessuna lettura scaduta, nessun 🔴 senza stato | `python3 scripts/registro_letture.py --check` | registro delle letture | bloccante (avviso finché vuoto) |
-| chi fa il triage | una regola «a memoria» del giro è davvero nell'SRD | `python3 scripts/riscontro_srd.py riscontra FILE.yaml` | concorda, discorda, non trovata, con la citazione | testing (job `riscontro-srd`) |
+| chi fa il triage | una regola «a memoria» del giro è davvero nell'SRD | `python3 scripts/riscontro_srd.py riscontra FILE.yaml` | concorda, discorda, non trovata, con la citazione | stable (job `riscontro-srd`, bloccante dal 2026-12-02) |
 | CI, a ogni PR | i conti degli statblocchi, anche dei boss recintati di ADR-0091 | `python3 scripts/conformita_statblocchi.py --master` | pf, CA, CD, scurovisione che non tornano | cricchetto nei test (ADR-0108) |
 | CI, a ogni PR | le schede dei moduli PF1e con le regole del PRD: BAB, TS, BMC, DMC, contatto, sensi, incantesimi, incanalare (ADR-0119) | `python3 scripts/conformita_statblocchi.py --cancello-moduli` | ✗ sui conti `fatti`, ⚠ su un conto `in_prova` (oggi nessuno); `--severo` fa bloccare anche quelli | bloccante: i 14 conti sono `fatti` dal 2026-11-25 |
 | CI, a ogni PR | la *d* eufonica fuori norma nei testi di contenuto (ADR-0120) | `python3 scripts/validate_lingua.py` | ✗ con file, riga e forma corretta | bloccante dal 2026-11-25, nel passo della lingua |
@@ -1084,6 +1145,7 @@ il DM ha davanti al tavolo.
 | chi prepara la serata | quante pagine sfoglia il DM per i numeri | `python3 scripts/misura_distanza_pagine.py PDF` | mediana delle distanze per persona | indicatore, a mano |
 | CI, a ogni PR | il volume ha la struttura degli AP: introduzioni, chiavi d'area, mappe vicine, appendici, ritratti (ADR-0122) | `python3 scripts/misura_distanza_pagine.py --volume --tutti --check` | ✗ per booklet e misura sotto la soglia dei riferimenti | testing, non bloccante (job `stampa-misurata`) |
 | CI, a ogni PR | il volume regge la prestampa | `python3 scripts/misura_stampa.py --tutti --check` | corpo, gabbia, dpi, riquadri spezzati | job `stampa-misurata`, tetti |
+| CI, a ogni PR | ogni script e ogni test del repo gira davvero in CI, non solo è nominato (ADR-0171) | `python3 scripts/copertura_ci.py --check`, `--sintassi-sh` | ✗ con il percorso di ogni file fuori da CI (livello X); un `.sh` con la sintassi rotta | testing, non bloccante fino al 2026-12-19 (job `copertura-script`); gli `.sh` partono nel test con i comandi finti (livello T) e `--sintassi-sh` ne prova la sintassi |
 | CI, a ogni PR | un box non dice al gruppo cosa capisce o sa («capite che…») | `python3 scripts/misura_box_telecomando.py --check` | colpi fuori da `ACCETTATI` | cancello nei test (`test_misure_rigorose`) |
 | chi riscrive la prosa | un'immagine già usata in un altro box, anche con altre parole | `python3 scripts/misura_ripetizioni_frasi.py --check` | coppie sopra 0,80 (embedding MiniLM) fuori da `plans/scrittura/ripetizioni-accettate.json` | cancello locale |
 | chi riscrive la prosa | il riscritto non contraddice l'originale | `python3 scripts/misura_fedelta_nli.py --ripara ORIGINALE RISCRITTO`, e da sé in `ciclo_prosa revisione` e `misura` | la riga che contraddice torna com'era | correzione automatica, solo in locale |

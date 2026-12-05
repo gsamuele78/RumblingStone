@@ -40,8 +40,9 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 - [Come funziona](#come-funziona)
 - [Per iniziare](#per-iniziare)
 - [La campagna](#la-campagna)
-- [Il modulo autonomo](#il-modulo-autonomo)
+- [I moduli autonomi](#i-moduli-autonomi)
 - [Documentazione](#documentazione)
+- [Il lavoro rimasto](#il-lavoro-rimasto)
 - [Versioni e rilasci](#versioni-e-rilasci)
 - [Contribuire](#contribuire)
 - [Licenze e proprietà intellettuale](#licenze-e-proprietà-intellettuale)
@@ -73,13 +74,16 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🎲 | Stato della campagna, sessioni, recap per PG, ledger dei PE | [`campaign/`](campaign/) |
 | 🧠 | 18 skill per agenti: regole 3.5 e PF1e, lore 1372 DR, stile, mappe, editoria; ognuna dichiara i suoi cancelli deterministici | [`skills/`](skills/) |
 | 🛠️ | `dm.py` e gli script, ognuno con il suo contratto nel manifest | [`scripts/`](scripts/), [registro](docs/tools/README.md) |
-| 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due moduli; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md) |
-| 🧭 | Piani, 123 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due dei moduli autonomi; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md), [cancelli delle regole](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
+| 🧩 | Quattro moduli autonomi, fuori dalla campagna o agganciati a un solo punto | [`10-stand-alone/`](10-stand-alone/), [sotto](#i-moduli-autonomi) |
+| 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM | [`converters/`](converters/) |
+| 📦 | Materiale esterno al repo, con la sua provenienza e licenza | [`asset-esterni/`](asset-esterni/) |
+| 🧭 | Piani, 167 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona
 
-Il disegno completo, con ventinove diagrammi (infrastruttura, integrazione fra
+Il disegno completo, con trenta diagrammi (infrastruttura, integrazione fra
 strumenti e fonti, casi d'uso, la catena della prosa, la serata, il giro
 delle letture, le mappe e i booklet in stampa, i rilasci, il motore delle
 regole e i suoi plugin, da dove viene un numero),
@@ -191,14 +195,26 @@ Lo stile del tavolo: conseguenze che durano archi interi, intrigo politico,
 ambienti distruttibili e un momento di gloria scritto per ogni PG, senza
 binari.
 
-## Il modulo autonomo
+## I moduli autonomi
 
-[*Il Drappo di Tarsilia*](10-stand-alone/Il-Drappo-di-Tarsilia/00-HUB-E-QUICKSTART-DM.md)
-non condivide nulla con la campagna: **Pathfinder 1e** (solo il Manuale di
-gioco), Golarion, tre serate da 3-4 ore per sei giocatori con sei PG
-pregenerati di 3° livello, in una città fluviale originale dei Regni Fluviali.
-La situazione della proprietà intellettuale è in
-[IP-E-LICENZE](10-stand-alone/Il-Drappo-di-Tarsilia/IP-E-LICENZE.md).
+In `10-stand-alone/` stanno quattro avventure che si giocano in una o due sessioni lunghe (il Drappo in tre),
+ognuna con il suo apparato d'uso. Il sistema di ciascuna lo dice
+[`sistemi.toml`](sistemi.toml), e dove non c'è una riga vale D&D 3.5.
+
+| Modulo | Sistema e luogo | Da dove partire |
+|---|---|---|
+| *Il Giardino di Sale e Calce* | D&D 3.5, Rethmar prima dell'assedio; quattro PG di 13° della campagna, EL 12-17, una sessione lunga | [`giardino_sale_calce.md`](<10-stand-alone/Il Giardino di Sale e Calce/giardino_sale_calce.md>) |
+| *Il Giardino di Sale e Calce PF1e* | Pathfinder 1e, Qasr al-Milah (città inventata); quattro PG di 13° di qualunque classe, con righe di scala per l'11° e il 15° | [`giardino_sale_calce_pf1e.md`](<10-stand-alone/Il Giardino di Sale e Calce PF1e/giardino_sale_calce_pf1e.md>) |
+| [*Il Drappo di Tarsilia*](10-stand-alone/Il-Drappo-di-Tarsilia/00-HUB-E-QUICKSTART-DM.md) | Pathfinder 1e (solo il Manuale di gioco), Golarion; tre serate da 3-4 ore per sei giocatori con sei PG pregenerati di 3° livello, in una città fluviale originale dei Regno dei Fiumi | [`00-HUB-E-QUICKSTART-DM.md`](10-stand-alone/Il-Drappo-di-Tarsilia/00-HUB-E-QUICKSTART-DM.md) |
+| *L'abbazia Della Rotta Sicura* | D&D 3.5, Vènere Bassa; quattro PG di 7°-8°, indagine e incursione, una sessione lunga | [`abbazia_rotta_sicura.md`](<10-stand-alone/L'abbazia Della Rotta Sicura/abbazia_rotta_sicura.md>) |
+
+Le due versioni del Giardino sono moduli distinti: la 3.5 è canonica e sta sotto
+Rethmar, la PF1e non ha legami con la campagna. Il Drappo non condivide nulla con
+la campagna. L'abbazia ha un tono duro (un culto che uccide ragazzi, mai in
+scena): la nota in testa al modulo va letta prima. La situazione della proprietà
+intellettuale del Drappo è in
+[IP-E-LICENZE](10-stand-alone/Il-Drappo-di-Tarsilia/IP-E-LICENZE.md). Perché i
+moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-classe-di-artefatto.md).
 
 ## Documentazione
 
@@ -211,12 +227,49 @@ La situazione della proprietà intellettuale è in
 | il perché delle scelte | [plans/adr/](plans/adr/) |
 | preparare una macchina | [GUIDA-SETUP-MACCHINA](docs/tutorials/GUIDA-SETUP-MACCHINA.md) |
 | stampare booklet e PDF | [GUIDA-BOOKLET-E-PDF](docs/how-to/GUIDA-BOOKLET-E-PDF.md) |
+| controllare che le schede e le regole tornino | [GUIDA-CANCELLI-DELLE-REGOLE](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
 | fare una mappa | [GUIDA-MAPPE](docs/how-to/GUIDA-MAPPE.md) |
 | aggiungere un mostro, un PNG, un villain | [GUIDA-BESTIARIO](docs/how-to/GUIDA-BESTIARIO.md) |
 | generare le immagini | [GUIDA-IMMAGINI](docs/how-to/GUIDA-IMMAGINI.md) |
 | i container locali (Homebrewery, PDF, ComfyUI) | [homebrew-local](scripts/homebrew-local/README.md), [booklet-container](scripts/booklet-container/README.md), [comfyui-local](scripts/comfyui-local/README.md) |
 | condividere il materiale | [GUIDA-CONDIVISIONE-IP](docs/how-to/GUIDA-CONDIVISIONE-IP.md) |
 | le regole per gli agenti | [AGENTS.md](AGENTS.md), [skills/ORCHESTRAZIONE.md](skills/ORCHESTRAZIONE.md) |
+
+## Il lavoro rimasto
+
+Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
+
+<!-- piano:inizio -->
+Registro del lavoro rimasto: 140 punti, 9.3% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+
+```mermaid
+graph LR
+  A["A · Debito di infrastruttura<br/>3/8"]:::incorso
+  B["B · Piattaforma<br/>0/8"]:::aperto
+  C["C · Contesto<br/>0/8"]:::aperto
+  D["D · Milestone e rilascio<br/>0/7"]:::aperto
+  E["E · ARC-08 e gioco<br/>1/12"]:::incorso
+  F["F · Casi in sospeso e…<br/>2/25"]:::incorso
+  G["G · Questo piano e la sua…<br/>2/7"]:::incorso
+  H["H · Documentazione e README a…<br/>1/8"]:::incorso
+  I["I · Gli automatismi del grafo…<br/>4/57"]:::incorso
+  classDef fatto fill:#2e7d32,color:#fff
+  classDef incorso fill:#f9a825
+  classDef aperto fill:#eceff1,color:#000
+```
+
+| Ondata | Fatti | Stato |
+|---|---|---|
+| A · Debito di infrastruttura | 3/8 | iniziata |
+| B · Piattaforma | 0/8 | aperta |
+| C · Contesto | 0/8 | aperta |
+| D · Milestone e rilascio | 0/7 | aperta |
+| E · ARC-08 e gioco | 1/12 | iniziata |
+| F · Casi in sospeso e disciplina | 2/25 | iniziata |
+| G · Questo piano e la sua misura | 2/7 | iniziata |
+| H · Documentazione e README a ogni rilascio di piattaforma | 1/8 | iniziata |
+| I · Gli automatismi del grafo e i messaggi di rientro | 4/57 | iniziata |
+<!-- piano:fine -->
 
 ## Versioni e rilasci
 
@@ -234,8 +287,10 @@ Debian ([ADR-0099](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.m
 ## Contribuire
 
 Il lavoro passa da un ramo e da una PR, con il modello in
-[`.github/pull_request_template.md`](.github/pull_request_template.md). Prima di
-aprirla:
+[`.github/pull_request_template.md`](.github/pull_request_template.md): in testa
+un riassunto leggibile da chi non apre il diff (che cosa fa, perché, in quale
+parte del progetto, come si verifica, rischi e limiti), sotto le righe tecniche.
+Prima di aprirla:
 
 - la CI deve essere verde: `python3 -m pytest scripts/tests -q` e i cancelli
   `validate_*` in locale danno lo stesso esito;

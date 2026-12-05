@@ -50,7 +50,7 @@ if scrivibile "${DEST}/CLAUDE.md"; then
 - Lavora dentro \`${REL}/\`: i comandi del repo partono da lì.
 - Le regole di \`${REL}/AGENTS.md\` (instradamento delle skill, regole d'oro) arrivano da sole da \`${REL}/.claude/rules/\` quando apri un file del repo, ognuna sui file a cui serve (ADR-0141): non serve leggere AGENTS.md intero.
 - Prima di modificare qualunque file del repo: \`python3 scripts/fase1.py <bersagli>\` (regola G6), anche se le regole non sono ancora arrivate.
-- Per riprendere un lavoro: \`${REL}/MEMORIA.md\`. Per il lavoro in corso fuori da main: \`${REL}/plans/LAVORO-IN-CORSO.md\` (\`python3 scripts/lavoro_in_corso.py --fetch\` o \`/lavoro-in-corso\`). Per la storia di una scelta: \`python3 scripts/memoria_storica.py --tema T\` (dal repo).
+- Per riprendere un lavoro: \`${REL}/MEMORIA.md\`. Per il lavoro in corso fuori da main: \`${REL}/plans/LAVORO-IN-CORSO.md\` (\`python3 scripts/lavoro_in_corso.py --fetch\` o \`/lavoro-in-corso\`). Per la storia di una scelta: \`python3 scripts/memoria_storica.py --tema T\` (dal repo). Per il piano di ripresa (nodi R-nnn): \`python3 scripts/piano_ripresa.py --rientro\`, \`--ordine\`, \`--stato\` (dal repo).
 - I tool del DM sono nel server MCP \`rumblingstone-tools\` (sola lettura, ADR-0030).
 - Prima di scrivere testo, chi lo legge? Un giocatore: skill \`rumblingstone-narrative-style\` e i suoi quattro references obbligatori, o l'agente \`autore-prosa-gioco\`; il repo: \`rumblingstone-prosa-documenti\`; codice: nessuna skill di prosa. Poi si sommano quelle del compito (albero: \`${REL}/skills/ORCHESTRAZIONE.md\`, agenti: \`${REL}/.claude/agents/\`). Un hook ferma la prosa di gioco scritta senza la sua skill (ADR-0146).
 - Le skill del repo si ricostruiscono all'avvio; lo stato è in \`${REL}/.claude/.skills-sync-status\`.
@@ -128,6 +128,7 @@ perm["deny"] = [r.replace("Read(/", f"Read(/{repo}/", 1)
 out.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 EOF
   printf 'settings.json\n' > "${MARCA_UTENTE}"
+  # shellcheck disable=SC2088  # etichetta per il messaggio, non un percorso
   utente+=("~/.claude/settings.json")
 else
   echo "claude-progetto: ${CASA_CLAUDE}/settings.json esiste e le impostazioni non sono nostre, le lascio"
@@ -144,6 +145,7 @@ for nome, srv in cfg.get("mcpServers", {}).items():
     dati.setdefault("mcpServers", {})[nome] = srv
 stato.write_text(json.dumps(dati, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 EOF
+# shellcheck disable=SC2088  # etichetta per il messaggio, non un percorso
 utente+=("~/.claude.json")
 
 # Le skill del repo in ~/.claude/skills prima che parta la sessione: l'hook

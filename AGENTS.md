@@ -32,9 +32,9 @@ campaign/
 
 skills/    # le diciotto skill: vedi «Inventario completo» più sotto
 
-10-stand-alone/Il-Drappo-di-Tarsilia/  # self-contained PF1e module set in Golarion —
-           # shares the race SYSTEM with arc 09's Palio and nothing else
-           # (no Faerûn, no RHoD, no campaign PCs). Start at 00-HUB-E-QUICKSTART-DM.md
+10-stand-alone/  # 4 self-contained modules (3.5: Giardino, Abbazia; PF1e: Giardino PF1e,
+           # Drappo di Tarsilia); sistemi.toml. Entry giardino_sale_calce[_pf1e].md,
+           # abbazia_rotta_sicura.md, Drappo 00-HUB-E-QUICKSTART-DM.md
 
 plans/     # work-plan archive: INDEX.md (status + % + gates), CHANGELOG.md, adr/
 scripts/   # DM automation — single entrypoint: python3 scripts/dm.py
@@ -74,6 +74,10 @@ regenerate via `dm.py recap --hype` / `dm.py handout`, never edit by hand.
 > sono archiviate (`archivia` le scrive in coda), e l'agente
 > `custode-memoria` risponde da memoria del progetto, file storico e coda
 > ([ADR-0151](plans/adr/ADR-0151-la-memoria-del-progetto-ha-uno-specchio-e-un-custode.md)).
+
+> **Il piano di ripresa** (nodi R-nnn, fonte unica, ADR-0161):
+> [`plans/PIANO-RIPRESA-ORCHESTRATA.md`](plans/PIANO-RIPRESA-ORCHESTRATA.md).
+> Si riparte da `python3 scripts/piano_ripresa.py --rientro`, `--ordine`, `--stato`.
 
 > **DMs: start with `campaign/DM-CAMPAIGN-PLAYBOOK.md`**: session workflow,
 > worked examples, the `§0` dashboard and the new-group reset
@@ -372,7 +376,7 @@ per nome: si invocano con `Skill` quando il compito lo chiede, e le skill
 | Firecrawl | ricerche di lore e regole sul web |
 | Hugging Face | modelli e licenze dei pesi per la hero map ([ADR-0019](plans/adr/ADR-0019-licenza-dei-pesi-non-del-software.md)) |
 | tldraw | diagrammi |
-| Serena | navigazione del codice |
+| Serena | navigazione del codice, solo in OpenCode; in Claude Code non è attiva ([ADR-0168](plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md)) |
 
 **Spenti in questo progetto**: Gmail, Google Drive, Tavily, arxiv, bioRxiv,
 r-btw. Gmail, Google Drive, Channel3, Clipkit, Mobbin, Microsoft Learn, MDN,

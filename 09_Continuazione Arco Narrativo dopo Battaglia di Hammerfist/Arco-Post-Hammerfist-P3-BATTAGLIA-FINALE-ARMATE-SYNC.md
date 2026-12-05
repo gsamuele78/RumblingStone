@@ -47,7 +47,7 @@ Riferimento dettagliato: `00_Red Hand Of Doom/Armate-CALCOLI-ESERCITI-DINAMICI.m
 
 ### 2.1 Composizione qualitativa fissa
 
-- **5 draghi**: **Abithriax** (red adult — Skull Gorge guardian → riserva Rethmar), **Regiarix** (black young adult — Lhesper/Saarvith, *morto se Arc-09/P2 completato*), **Ozyrrandion** (green adult, CR 14 — Torre Invisibile/Zalkatar, *morto se P2A completato*), **Tyrgarun** (**blue Very Old, CR 19** — D11 v2, il terrore dei cieli della battaglia: hazard di bombardamento Fase 1, minaccia aerea a orologeria Fase 2-3, inchiodato a terra dal Mythal in Fase 4 — NON cavalcatura di Azarr Kul), **Fauci di Palude** (black adult — Vanguard Hammerfist; **ramo condizionale D10, non ancora deciso**: default = fugge gravemente ferito sotto i 112 PF `[CANONE — DM 2026-11-15]` e resta assente da Rethmar salvo un ritorno narrativo non garantito; alternativa = ucciso dai PG ad Hammerfist. In **entrambi** i rami non è nel pool draghi a Rethmar il Day 42 — per il conteggio worst/best-case sotto si contano **4 vivi** presenti su 5 nominati, il quinto (Fauci) resta un'incognita narrativa, non un fatto).
+- **5 draghi**: **Abithriax** (red young adult — Skull Gorge guardian → riserva Rethmar), **Regiarix** (black young adult — Lhesper/Saarvith, *morto se Arc-09/P2 completato*), **Ozyrrandion** (green adult, CR 14 — Torre Invisibile/Zalkatar, *morto se P2A completato*), **Tyrgarun** (**blue Very Old, CR 19** — D11 v2, il terrore dei cieli della battaglia: hazard di bombardamento Fase 1, minaccia aerea a orologeria Fase 2-3, inchiodato a terra dal Mythal in Fase 4 — NON cavalcatura di Azarr Kul), **Fauci di Palude** (black adult — Vanguard Hammerfist; **ramo condizionale D10, non ancora deciso**: default = fugge gravemente ferito sotto i 112 PF `[CANONE — DM 2026-11-15]` e resta assente da Rethmar salvo un ritorno narrativo non garantito; alternativa = ucciso dai PG ad Hammerfist. In **entrambi** i rami non è nel pool draghi a Rethmar il Day 42 — per il conteggio worst/best-case sotto si contano **4 vivi** presenti su 5 nominati, il quinto (Fauci) resta un'incognita narrativa, non un fatto).
 - **8 Razorfiend Draconic Spawn** (colori Tiamat: 2 black/2 red/1 blue/1 white/2 green) assegnati ai Wyrmlord upscalati (Koth, Ulwai Stormcaller, Saarvith se vivo, Karruk, Zalkatar se vivo, riserva Azarr Kul).
 - **Compagnia del Teschio Nero** (mercenari umani Thay/Mulhorand) — composizione canonica AP, riserva élite di Azarr Kul, **NON modificata**.
 - **Esperimenti Fungini** (fotofobia): Aberrazioni Fungine e Fungal Minions subiscono **-2 attacco, -4 Will in luce solare diretta**. Svantaggio annullato in Fase 0 (notturna), Fase 2-4 se la battaglia si prolunga oltre il crepuscolo, o in interni (tempio/cripte). Dispiego ottimale: Ondata 4 al tramonto, Fase 0 cripte.
@@ -81,12 +81,12 @@ Riferimento dettagliato: `00_Red Hand Of Doom/Armate-CALCOLI-ESERCITI-DINAMICI.m
 
 Riferimento struttura: `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA.md` §2-§7.
 
-### Fase 0 — Notte dei Drow (pre-assedio, T-1)
+### Fase 0 — Notte dei Drow (pre-assedio, Day 40)
 
 - **Non conteggiata** nell'Orda principale: commando drow (~15-25 unità) + 1 Aberrazione Fungina Alfa + 4 Drow Fungal Minions + 1 High Priestess.
 - **Se Sabotaggio Drow Arc-09/P3 eseguito**: ridurre a 5-8 drow, rimuovere Alfa.
 
-### Fase 1 — Assedio Esterno (Day 42, alba → tramonto)
+### Fase 1 — Assedio Esterno (Day 43, alba → tramonto)
 
 Compie **~60%** dell'Orda presente. Distribuzione tipica (scenario C):
 
@@ -148,8 +148,10 @@ Compie **~60%** dell'Orda presente. Distribuzione tipica (scenario C):
 | 28 | Checkpoint logistico | **Kormul** (Dwarfroad) | -200 attrito | Rethmar chiude porte |
 | 32 | Avanguardia a 2 giorni | Dawn Way, 40mi da Rethmar | -400 imboscate Lions of Rethmar | Ultimo convoglio civile |
 | 35 | Witchcross cade | **Witchcross** (east Shaarcah) | -150 (difensori elfici se Tiri-Kitor alleati) | — |
-| 36 | Accampamento assedio | Pianura N-O di Rethmar | -150 malattie | Fase 0 Notte dei Drow (se innescata) |
-| **40** | **Arrivo a Rethmar = Fase 1 Assedio** | **Rethmar** (Dawn Way) | Totale in §3 | Battaglia finale |
+| 36 | Accampamento assedio | Pianura N-O di Rethmar | -150 malattie | — |
+| 40 | Avanguardia drow | **Rethmar** (cripte) | — | Fase 0 Notte dei Drow (se innescata) |
+| 42 | Arrivo a Rethmar, accampamento | **Rethmar** (Dawn Way) | Totale in §3 | Orda in vista |
+| **43** | **Fase 1 Assedio (Giorno d'assedio 1)** | **Rethmar** | — | Battaglia finale |
 
 ---
 
