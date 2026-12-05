@@ -99,6 +99,7 @@
 ### PIANO-RIPRESA-ORCHESTRATA
 - ⬜ _(ADR-0161 accettata il 2026-12-02 (#560 unita); canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
 - ⬜ _(2026-12-03, R-155, l'orchestratore dei motori GPU gratuiti, ADR-0167: codice e 42 test sul canale unstable; manca la prova su un servizio vero con un token di Jfs, la misura del tempo GPU e il job pianificato del controllo settimanale)_
+- ⬜ _(2026-12-05, R-167, i prompt media in un albero per arco con indice generato, ADR-0172: PR aperta; `indice_prompt.py` in testing, promozione dopo 14 giorni e 10 esecuzioni su main; nessun prompt è stato eseguito su Gemini, quindi nessuno è «provato»; il lettore audio e video per il tavolo è solo una direzione scritta nel nodo)_
 
 ### PIANO-PIATTAFORMA-DI-SVILUPPO
 - ✅ _(ADR-0168, 3/12: A/B di Serena fatto, non adottata in Claude Code.)_
