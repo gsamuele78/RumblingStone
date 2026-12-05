@@ -329,6 +329,18 @@ def fonti_mancanti(base: Path) -> "list[str]":
     return [str(p) for p in attese if not p.is_file()]
 
 
+def file_alterati(base: Path) -> "list[str]":
+    """I file in cache con lo sha256 diverso da quello fissato (riscontro_srd.verifica).
+    `scarica` salta i file che esistono: uno alterato resterebbe lì senza che nessuno se ne accorga."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import riscontro_srd
+    finally:
+        sys.path.pop(0)
+    return [f"{f.cartella(base).name}/{rel}" for f in (riscontro_srd.SRD35, riscontro_srd.PF1)
+            for rel in riscontro_srd.verifica(f, base)]
+
+
 def _db(base: Path, libro: str) -> sqlite3.Connection:
     """Sola lettura: un db assente è un errore, non un file vuoto creato dalla misura."""
     return sqlite3.connect(f"{(base / PRD / f'book-{libro}.db').resolve().as_uri()}?mode=ro", uri=True)
@@ -749,9 +761,10 @@ def separa_dichiarate(m: dict) -> None:
             t["sbagliate"] = resto
             # nelle abilità `giuste` è già «tutte le coperte» e le voci dichiarate sono
             # nomi del plugin fuori dalla fonte: non stanno nel conto. Altrove la riga
-            # sbagliata era stata tolta dalle giuste e ora ci rientra.
+            # sbagliata era stata tolta dalle giuste e ora ci rientra, ma solo se non le
+            # resta un altro campo sbagliato e non dichiarato.
             if not t["tabella"].startswith("abilità"):
-                t["giuste"] += len({r["riga"] for r in t["dichiarate"]})
+                t["giuste"] += len({r["riga"] for r in t["dichiarate"]} - {r["riga"] for r in resto})
 
 
 def sotto_soglia(m: dict, soglia: int) -> "list[str]":
@@ -852,6 +865,12 @@ def main(argv=None) -> int:
         if a.check:
             return 1
         return 2
+    alterati = file_alterati(base)
+    if alterati:
+        print("misura_plugin_regole: file in cache con lo sha256 diverso da quello fissato: "
+              + ", ".join(alterati) + " (rimuovili e rilancia scarica: "
+              "python3 scripts/riscontro_srd.py scarica)", file=sys.stderr)
+        return 1 if a.check else 2
     m = misura(base)
     separa_dichiarate(m)
     testo = "\n".join(riepilogo(m))

@@ -166,6 +166,22 @@ assenti e nessuna riga coperta vale come non misurata; il limite dei mismatch
 conta righe distinte. La misura non cambia: 791/791 per il 3.5 e 217/217 per
 PF1e con la cache, e senza cache `--check` esce 1.
 
+Altri tre rilievi di Sourcery, sulla #680. Una riga con un campo dichiarato e
+un altro sbagliato non rientra più fra le `giuste`: ci rientra solo se tutti
+i suoi campi sbagliati sono dichiarati. Il test del workflow cerca una vera
+invocazione di `riscontro_srd.py scarica` su una riga non commentata, prima di
+`milestone_pronte.py --json`; un commento che nomina lo script non basta. Con
+`--check` la misura verifica lo sha256 dei file in cache con
+`riscontro_srd.verifica` (0,1 s) ed esce 1 se uno è alterato; senza `--check`
+esce 2, come per le fonti mancanti. Serve perché `scarica` salta i file che
+esistono e un file alterato resterebbe lì senza che nessuno se ne accorga.
+Due rilievi sono esaminati e non corretti: le cache di download e misura
+sono la stessa (stessa precedenza, provato con `XDG_CACHE_HOME` su una cartella
+temporanea) e la soglia conta righe distinte, come `coperte`. Misura invariata,
+55 test passano.
+
 Limiti: un campo assente su una tabella misurata resta un limite dichiarato e
 non fa fallire il criterio, quindi il quinto rilievo è accolto solo in parte. Il
-passo di download del workflow non è stato provato su un runner reale.
+passo di download in `milestone.yml` non è stato provato su un runner reale: lo
+si vede al primo giro del workflow dopo il merge. Il download non sta solo in
+`ci.yml`: lo fanno anche le milestone.
