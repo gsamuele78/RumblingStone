@@ -3651,7 +3651,7 @@ repo scritto con altre parole.
 ### MS-0318 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
 
 - **Data:** 2026-12-04
-- **PR:** —
+- **PR:** #633
 - **ADR:** ADR-0050
 - **Nodo:** R-054
 - **Temi:** state test hella resurrezione abithriax età drago ramo-di-gruppo
