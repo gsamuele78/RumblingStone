@@ -38,6 +38,15 @@ dei thread) rifiuta i thread non agganciati.
     python3 scripts/piano_ripresa.py --thread titoli.json --check
     python3 scripts/piano_ripresa.py --rientro [--thread titoli.json]   # dove il lavoro ha deviato e come riportarlo
     python3 scripts/piano_ripresa.py --ordine       # i punti pronti, le card che attendono Jfs, i bloccati (per il coordinatore)
+    python3 scripts/piano_ripresa.py --paralleli N [--json]   # fino a N nodi da avviare insieme, col tetto di contatore_token
+
+`--paralleli N` sceglie fra i pronti di `--ordine`, nell'ordine di `--ordine`, fino a N nodi da avviare insieme (R-146).
+Scarta il nodo `[~]` o con `Thread:` (già preso), quello che dipende, anche da lontano, da un nodo già scelto, e quello che
+dichiara un file (percorsi fra apici inversi in titolo, Fonte, Chiusura e Misura) in comune con un nodo scelto o con un filone
+non fermo di `plans/lavoro-in-corso.json` (campo `repo`; senza il file lo dice: «rami aperti non misurati»). Il piano, il CHANGELOG,
+l'INDEX e la memoria storica non contano: li tocca ogni PR, e le PR le serializza il coordinatore. Il tetto lo dà `contatore_token`
+(`decidi`): con ATTENDI stampa «ATTENDI: motivo» ed esce 3, con AVVIA k ne propone min(N, k); senza registro leggibile è ATTENDI.
+Esce 0 con almeno un nodo, 3 con ATTENDI o senza nodi; `--json` stampa verdetto, scelti, scartati e rami.
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
@@ -362,7 +371,17 @@ def chiave_ordine(p: dict) -> tuple:
     return (int(o) if o.isdigit() else 10**6, p["campi"].get("Padre", "~"), p["id"])
 
 
-def sequenza(punti: list[dict]) -> list[str]:
+def con_pr_entrata(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None) -> dict[str, str]:
+    """I nodi non [x] con una PR già entrata senza «Chiude: sì» (serve il Visto, non una partenza): id → dove."""
+    out = {}
+    for n, (dove, chiude) in (lavoro or {}).items():
+        p = next((x for x in punti if x["id"] == n), None)
+        if p and p["stato"] != "x" and chiude != "sì":
+            out[n] = dove
+    return out
+
+
+def sequenza(punti: list[dict], entrati: dict[str, str] | None = None) -> list[str]:
     """La sequenza concordata: ogni punto non chiuso con `Ordine:`, in ordine, e che cosa lo ferma."""
     per_id = {p["id"]: p for p in punti}
     righe = []
@@ -372,16 +391,20 @@ def sequenza(punti: list[dict]) -> list[str]:
             esito = "attende una scelta di Jfs"
         else:
             esito = "pronto" if not aperte else "attende " + ", ".join(aperte)
+            if not aperte and p["id"] in (entrati or {}):
+                esito = "pronto, ma ha già una PR su main: serve il Visto (--rientro)"
         righe.append(f"  {p['campi']['Ordine'].strip():>3}. {p['id']} {p['titolo'][:60]} · {esito}")
     return ["Sequenza concordata (campo Ordine; il primo pronto è il prossimo):"] + (righe or ["  nessun punto con Ordine"])
 
 
-def ordine(punti: list[dict]) -> list[str]:
+def ordine(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None = None) -> list[str]:
     """Ordine di ripresa: i punti non chiusi i cui Dip sono tutti [x], per ondata e numero; poi i fermi con la loro card."""
     righe = []
+    entrati = con_pr_entrata(punti, lavoro)
     for p in sorted(punti, key=chiave_ordine):
         if p["stato"] in (" ", "~") and all(d_ok(punti, d) for d in dipendenze(p)):
-            righe.append(f"{p['id']} [{p['campi'].get('Padre', '?')}] {p['titolo'][:70]} · Resp: {p['campi'].get('Resp', '')[:40]}")
+            nota = " · PR già su main: serve il Visto" if p["id"] in entrati else ""
+            righe.append(f"{p['id']} [{p['campi'].get('Padre', '?')}] {p['titolo'][:70]} · Resp: {p['campi'].get('Resp', '')[:40]}{nota}")
     attesa = [f"{p['id']} attende: {p['campi'].get('Card') or 'card da aprire'}" for p in punti if p["stato"] == "!"
               and "Jfs" in (p["campi"].get("Resp", "") + p["campi"].get("Chiusura", ""))]
     sospesi = {p["id"] for p in punti if p["stato"] == "!"}
@@ -390,9 +413,190 @@ def ordine(punti: list[dict]) -> list[str]:
     bloccati = [p["id"] for p in non_pronti if p["id"] not in in_sospeso]
     # un nodo in sospeso (attende una scelta) ferma solo ciò che ne dipende: i rami indipendenti proseguono (regola 17)
     return ["Pronti a partire (uno alla volta, WIP 1), indipendenti dai nodi in sospeso:"] + [f"  {r}" for r in righe] + \
-           sequenza(punti) + \
+           sequenza(punti, entrati) + \
            ["Attendono Jfs (non bloccano gli altri rami):"] + [f"  {r}" for r in attesa] + \
            [f"Fermi solo per un nodo in sospeso: {len(in_sospeso)}", f"Bloccati da una dipendenza aperta: {len(bloccati)}"]
+
+
+# ---------------------------------------------------------------- paralleli (R-146)
+
+# Condivisi per costruzione: ogni PR li tocca, e il coordinatore serializza le PR (ADR-0161, regola 10).
+FILE_COMUNI = {"plans/PIANO-RIPRESA-ORCHESTRATA.md", "plans/CHANGELOG.md", "plans/INDEX.md",
+               "plans/MEMORIA-STORICA.md", "README.md", "MEMORIA.md"}
+RE_APICI = re.compile(r"`([^`\s]+)`")
+RE_LINEE = re.compile(r":\d+(?:-\d+)?$")
+RE_ESTENSIONE = re.compile(r"\.(py|md|json|yml|yaml|typ|toml|txt|sh|html|css|svg)$")
+
+
+def _contatore():
+    """Importa `contatore_token` dalla cartella dello script, ovunque si lanci."""
+    aqui = str(Path(__file__).resolve().parent)
+    messo = aqui not in sys.path
+    if messo:
+        sys.path.insert(0, aqui)
+    try:
+        import contatore_token
+        return contatore_token
+    finally:
+        if messo:
+            sys.path.remove(aqui)
+
+
+def verdetto_token(n: int) -> dict:
+    """Il verdetto di `contatore_token` per N thread (la sua `_stato` e la sua `decidi`, non una copia).
+
+    Qualunque cosa vada storta (modulo, registro o configurazione illeggibili) è ATTENDI: non si azzarda."""
+    try:
+        ct = _contatore()
+        sp, cfg, _, _ = ct._stato(argparse.Namespace(ora=None, config=None, registro=ct.REGISTRO))
+        return ct.decidi(sp, cfg, n)
+    except Exception as e:  # noqa: BLE001 - il verdetto non deve mai far cadere il coordinatore
+        motivo = f"verdetto non calcolabile ({type(e).__name__}: {str(e)[:120]})"
+        return {"decisione": "ATTENDI", "k": 0, "richiesti": n, "motivo": motivo, "riga": f"ATTENDI: {motivo}"}
+
+
+def file_del_nodo(p: dict) -> set[str]:
+    """I percorsi che un nodo dichiara: i token fra apici inversi, senza spazi, che sembrano file o cartelle.
+
+    Si leggono titolo, Fonte, Chiusura e Misura; un comando con spazi (`python3 …`) non è un percorso."""
+    testo = " ".join([p["titolo"]] + [p["campi"].get(c, "") for c in ("Fonte", "Chiusura", "Misura")])
+    trovati = set()
+    for t in RE_APICI.findall(testo):
+        t = RE_LINEE.sub("", t).rstrip(",.;")
+        if t.startswith(("-", "http", "~", "/")) or any(c in t for c in "*<>…=$|"):
+            continue
+        if ("/" in t or RE_ESTENSIONE.search(t)) and t not in FILE_COMUNI:
+            trovati.add(t)
+    return trovati
+
+
+def _si_toccano(a: str, b: str) -> bool:
+    """Due percorsi coincidono, o uno è una cartella che contiene l'altro."""
+    a, b = a.rstrip("/"), b.rstrip("/")
+    return a == b or a.startswith(b + "/") or b.startswith(a + "/")
+
+
+def _antenati(punti: list[dict], i: str) -> set[str]:
+    per_id = {p["id"]: p for p in punti}
+    visti: set[str] = set()
+    pila = list(dipendenze(per_id[i])) if i in per_id else []
+    while pila:
+        d = pila.pop()
+        if d not in visti:
+            visti.add(d)
+            if d in per_id:
+                pila.extend(dipendenze(per_id[d]))
+    return visti
+
+
+def file_dei_rami(radice: Path) -> tuple[dict[str, set[str]] | None, str]:
+    """I file (campo `repo`) dei filoni non fermi di `plans/lavoro-in-corso.json`, per filone; None se non si legge."""
+    f = radice / LAVORO
+    if not f.is_file():
+        return None, f"rami aperti non misurati: {LAVORO.as_posix()} assente"
+    try:
+        dati = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return None, f"rami aperti non misurati: {LAVORO.as_posix()} illeggibile ({e})"
+    out = {fi.get("id", "?"): {x for x in fi.get("repo", []) if isinstance(x, str)}
+           for fi in dati.get("filoni", []) if fi.get("stato") != "fermo"}
+    return out, f"rami aperti: {sum(1 for v in out.values() if v)} filoni non fermi con file dichiarati in {LAVORO.as_posix()}"
+
+
+def pronti_per_paralleli(punti: list[dict]) -> tuple[list[dict], list[tuple[str, str]]]:
+    """I pronti di `--ordine` (stesso criterio e stesso ordine) divisi in liberi e già presi (nodo `[~]` o con `Thread:`)."""
+    liberi, presi = [], []
+    for p in sorted(punti, key=chiave_ordine):
+        if p["stato"] in (" ", "~") and all(d_ok(punti, d) for d in dipendenze(p)):
+            thread = p["campi"].get("Thread", "").strip()
+            if p["stato"] == "~" or thread:
+                presi.append((p["id"], "già preso" + (f" dal thread «{thread}»" if thread else " (è in corso)")))
+            else:
+                liberi.append(p)
+    return liberi, presi
+
+
+def scegli_paralleli(punti: list[dict], candidati: list[str], tetto: int,
+                     rami: dict[str, set[str]] | None) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Dai candidati, nell'ordine dato, sceglie fino a `tetto` nodi senza dipendenze fra loro né file in comune.
+
+    Ritorna (scelti, scartati con il motivo). Si ferma quando il tetto è pieno: i candidati dopo non sono giudicati."""
+    per_id = {p["id"]: p for p in punti}
+    scelti: list[dict] = []
+    scartati: list[tuple[str, str]] = []
+    occupati: dict[str, str] = {}  # file -> chi lo tiene
+    for filone, files in (rami or {}).items():
+        for x in files:
+            occupati.setdefault(x, f"ramo aperto «{filone}»")
+    for i in candidati:
+        if len(scelti) >= tetto:
+            break
+        p = per_id[i]
+        motivo = None
+        for s in scelti:
+            if s["id"] in _antenati(punti, i):
+                motivo = f"dipende da {s['id']}"
+            elif i in _antenati(punti, s["id"]):
+                motivo = f"{s['id']} dipende da lui, anche indirettamente"
+            if motivo:
+                break
+        if motivo is None:
+            for x in sorted(file_del_nodo(p)):
+                chi = next((c for f, c in occupati.items() if _si_toccano(x, f)), None)
+                if chi:
+                    motivo = f"conflitto di file con {chi}: {x}"
+                    break
+        if motivo:
+            scartati.append((i, motivo))
+            continue
+        scelti.append(p)
+        for x in file_del_nodo(p):
+            occupati.setdefault(x, p["id"])
+    return scelti, scartati
+
+
+def paralleli(punti: list[dict], n: int, radice: Path, come_json: bool = False) -> int:
+    """`--paralleli N`: il verdetto prima, poi la scelta. 0 con almeno un nodo, 3 con ATTENDI o nessun nodo."""
+    v = verdetto_token(n)
+    rami, nota_rami = file_dei_rami(radice)
+    scelti: list[dict] = []
+    scartati: list[tuple[str, str]] = []
+    esito_vuoto = None
+    if v["decisione"] != "AVVIA":
+        esito_vuoto = v["riga"] if v["riga"].startswith("ATTENDI") else f"ATTENDI: {v.get('motivo')}"
+    else:
+        liberi, presi = pronti_per_paralleli(punti)
+        scelti, scartati = scegli_paralleli(punti, [p["id"] for p in liberi], min(n, int(v["k"])), rami)
+        # i già presi stanno fra i pronti: a tetto pieno si citano quelli che precedono l'ultimo scelto, altrimenti tutti
+        pieno = len(scelti) >= min(n, int(v["k"]))
+        ultimo = max((chiave_ordine(p) for p in scelti), default=None) if pieno else None
+        per_id = {p["id"]: p for p in punti}
+        scartati = [(i, m) for i, m in presi if ultimo is None or chiave_ordine(per_id[i]) <= ultimo] + scartati
+        if not scelti:
+            esito_vuoto = "nessun nodo da avviare insieme: i pronti sono presi, in conflitto o finiti"
+    if come_json:
+        print(json.dumps({"richiesti": n, "verdetto": {k: v.get(k) for k in ("decisione", "k", "motivo", "riga")},
+                          "scelti": [{"id": p["id"], "titolo": p["titolo"]} for p in scelti],
+                          "scartati": [{"id": i, "motivo": m} for i, m in scartati],
+                          "rami": nota_rami, "esito": esito_vuoto}, ensure_ascii=False, indent=2))
+        return 3 if esito_vuoto else 0
+    if v["decisione"] != "AVVIA":
+        print(esito_vuoto)
+        return 3
+    print(f"Nodi da avviare insieme (chiesti {n}, tetto {v['k']}):")
+    for p in scelti:
+        print(f"  {p['id']} [{p['campi'].get('Padre', '?')}] {p['titolo'][:70]}")
+    if not scelti:
+        print("  nessuno")
+    print("Scartati:")
+    for i, m in scartati or [("—", "nessuno")]:
+        print(f"  {i}: {m}")
+    print(nota_rami)
+    print(f"File dei nodi: percorsi in apici inversi nel testo; non contano {', '.join(sorted(FILE_COMUNI))}.")
+    print(f"Verdetto: {v['riga']}")
+    if esito_vuoto:
+        print(esito_vuoto)
+    return 3 if esito_vuoto else 0
 
 
 def mermaid(punti: list[dict], ondate: set[str]) -> str:
@@ -635,7 +839,8 @@ def ricostruisci(punti: list[dict]) -> list[str]:
     return out or [f"nessuna differenza fra il piano e la storia ({len(trovati)} nodi con un trailer)"]
 
 
-def stato(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], titoli: list[str] | None, oggi: dt.date) -> str:
+def stato(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], titoli: list[str] | None, oggi: dt.date,
+          lavoro: dict[str, tuple[str, str]] | None = None) -> str:
     """Lo specchietto: formato stabile, generato, mai scritto a mano (richiesta di Jfs del 2/12)."""
     per_id = {p["id"]: p for p in punti}
     so = stato_ondate(punti, ondate)
@@ -660,7 +865,14 @@ def stato(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], titoli:
     righe += ["", "Attendono Jfs:"]
     att = [p for p in punti if p["stato"] == "!" and "Jfs" in (p["campi"].get("Resp", "") + p["campi"].get("Chiusura", ""))]
     righe += [f"- {p['id']} {p['campi'].get('Card') or 'senza card'}" for p in att] or ["- nessuno"]
-    righe += ["", "Prossimi pronti: " + (", ".join(m["pronti_a_partire_id"][:6]) or "—")]
+    entrati = con_pr_entrata(punti, lavoro)
+    pronti = sorted((per_id[i] for i in m["pronti_a_partire_id"] if per_id[i]["stato"] == " " and i not in entrati), key=chiave_ordine)
+    righe += ["", "Prossimi pronti: " + (", ".join(p["id"] for p in pronti[:6]) or "—")]
+    visto = sorted(i for i in entrati if i in m["pronti_a_partire_id"] and per_id[i]["stato"] == " ")
+    if visto:
+        righe.append("Pronti ma con una PR già su main, serve il Visto (`--rientro`): " + ", ".join(visto))
+    if lavoro is None:
+        righe.append("Git non letto: i nodi con una PR già su main non sono esclusi dai pronti.")
     return "\n".join(righe)
 
 
@@ -728,7 +940,7 @@ def sostituisci_blocco(testo: str, blocco: str) -> str | None:
     return testo[:i] + blocco + testo[j + len(FINE):]
 
 
-RE_NODO = re.compile(r"^Nodo:\s*(R-\d+|nuovo|nessuno\b.*)\s*$", re.M)
+RE_NODO = re.compile(r"^[ \t]*Nodo:\s*(R-\d+|nuovo|nessuno\b.*)\s*$", re.M)
 
 
 def nodo_dichiarato(testo: str) -> str | None:
@@ -753,17 +965,27 @@ def _senza_ordine(campi: dict) -> dict:
     return {k: v for k, v in campi.items() if k not in ("Ordine", "Card")}
 
 
-def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:
-    """La PR tocca solo il proprio nodo (regola 10): confronta i punti letti da base e testa."""
+def _contenuto(p: dict) -> tuple:
+    return (p["stato"], p["titolo"], _senza_ordine(p["campi"]))
+
+
+def diff_nodo(base: str, testa: str, nodo: str, main: str | None = None) -> list[str]:
+    """La PR tocca solo il proprio nodo (regola 10): confronta i punti letti da base e testa.
+
+    Con `main` (il piano di main, ADR-0169) un nodo che nella testa è uguale alla sua copia su main
+    è arrivato da main e non è della PR: è il caso del riallineo del ramo di gruppo."""
     a = {p["id"]: p for p in leggi(base)}
     b = {p["id"]: p for p in leggi(testa)}
+    m = {p["id"]: p for p in leggi(main)} if main is not None else None
     out = []
     for i in sorted(set(a) | set(b)):
         if i == nodo:
             continue
+        if m is not None and ((i in b and i in m and _contenuto(b[i]) == _contenuto(m[i])) or (i not in b and i not in m)):
+            continue
         if i in a and i not in b:
             out.append(f"{i} tolto dal piano ma la PR dichiara {nodo}")
-        elif i in a and (a[i]["stato"], a[i]["titolo"], _senza_ordine(a[i]["campi"])) != (b[i]["stato"], b[i]["titolo"], _senza_ordine(b[i]["campi"])):
+        elif i in a and _contenuto(a[i]) != _contenuto(b[i]):
             out.append(f"{i} cambiato ma la PR dichiara {nodo}")
     if nodo in ("nuovo", "nessuno") or nodo.startswith("nessuno"):
         out = [x for x in out if "cambiato" in x or "tolto" in x]
@@ -802,6 +1024,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--github", action="store_true")
     ap.add_argument("--mermaid", action="store_true", help="stampa il grafo in Mermaid")
     ap.add_argument("--ordine", action="store_true", help="l'ordine con cui riprendere i punti e le card che attendono Jfs")
+    ap.add_argument("--paralleli", type=int, default=None, metavar="N", help="fino a N nodi da avviare insieme, col tetto di contatore_token")
     ap.add_argument("--hook", action="store_true", help="evento PreToolUse su stdin: ferma un push senza «Nodo:»")
     ap.add_argument("--ramo", default=None, help="legge solo un nodo (R-nnn) o un'ondata (lettera)")
     ap.add_argument("--potatura", action="store_true", help="candidati alla potatura mensile")
@@ -814,6 +1037,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--chiude-in", default=None, metavar="FILE", help="controlla che un «Nodo: R-nnn» abbia «Chiude: sì|no»")
     ap.add_argument("--nodo-in", default=None, metavar="FILE", help="controlla che il testo dichiari «Nodo:»")
     ap.add_argument("--diff-nodo", nargs=3, metavar=("BASE", "TESTA", "NODO"), help="file base e testa del piano e nodo dichiarato")
+    ap.add_argument("--main", default=None, metavar="FILE",
+                    help="con --diff-nodo: il piano di main; i nodi uguali a main sono arrivati da lì (riallineo, ADR-0169)")
     ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge)")
     ap.add_argument("--promozioni", action="store_true", help="chi può salire di canale e perché no (ADR-0099)")
     ap.add_argument("--proponi", default=None, metavar="NODO", help="scrive Promozione: oggi sul nodo pronto (la PR di promozione)")
@@ -877,7 +1102,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.diff_nodo:
         base, testa, nodo = a.diff_nodo
-        err = diff_nodo(Path(base).read_text(encoding="utf-8"), Path(testa).read_text(encoding="utf-8"), nodo)
+        su_main = Path(a.main).read_text(encoding="utf-8") if a.main else None
+        err = diff_nodo(Path(base).read_text(encoding="utf-8"), Path(testa).read_text(encoding="utf-8"), nodo, su_main)
         print("\n".join(err) if err else f"la PR tocca solo {nodo}")
         return 1 if err else 0
     if a.visto:
@@ -922,7 +1148,8 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(ricostruisci(punti)))
         return 0
     if a.stato:
-        print(stato(punti, ondate, titoli_ondate(testo), titoli, oggi))
+        lav = lavoro_in_git()
+        print(stato(punti, ondate, titoli_ondate(testo), titoli, oggi, lav if isinstance(lav, dict) else None))
         return 0
     if a.misura_mensile:
         print(misura_mensile(punti, oggi, titoli))
@@ -946,8 +1173,17 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print("README allineato")
         return 0
+    if a.paralleli is not None:
+        if a.paralleli < 1:
+            print("piano_ripresa: --paralleli vuole N almeno 1", file=sys.stderr)
+            return 2
+        if a.check and errori:
+            print("piano_ripresa: registro rotto, niente da avviare (python3 scripts/piano_ripresa.py --check)")
+            return 1
+        return paralleli(punti, a.paralleli, RADICE, a.json)
     if a.ordine:
-        print("\n".join(ordine(punti)))
+        lav = lavoro_in_git()
+        print("\n".join(ordine(punti, lav if isinstance(lav, dict) else None)))
         return 1 if (a.check and errori) else 0
     if a.rientro:
         lav = lavoro_in_git()

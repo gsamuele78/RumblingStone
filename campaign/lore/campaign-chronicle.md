@@ -8,9 +8,9 @@
 > `campaign/state.yaml` per i fatti e `campaign/state.md` per la prosa, e dove
 > questo file dice altro vince lo stato. Qui si racconta *come ci si è arrivati*.
 > Molti paragrafi descrivono in avanti archi **preparati e non ancora giocati**
-> (il confine è in `state.md` §0): la tabella del party qui sotto, per esempio,
-> dà Hella «Alive» come sarà **dopo** il rito, mentre al tavolo è morta dall'Arco
-> 06 (`state.md` §1).
+> (il confine è in `state.md` §0): per Hella, morta
+> nell'Arco 06, il rito del 2026-09-25 è già avvenuto e la dà risorta
+> (`state.md` §1).
 >
 > **Da dove viene**: da `campaign-history.md`, diviso il 2026-09-24 (lotto 4f-2,
 > decisione D20): le righe sono quelle di allora, spostate e non riscritte.
