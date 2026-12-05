@@ -3836,7 +3836,7 @@ repo scritto con altre parole.
 ### MS-0332 · 2026-12-05 · R-170: le citazioni rientrate sotto un elenco non stampano più il segno `>`
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #663
 - **ADR:** —
 - **Nodo:** R-170
 - **Temi:** booklet typst citazione blockquote elenco enumerazione md_to_typ pdf
