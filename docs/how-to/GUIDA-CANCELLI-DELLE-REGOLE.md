@@ -224,8 +224,13 @@ abilità e oggetto magico) è nella tabella, nelle fonti o porta una marca.
 | `controlla` | i nomi delle schede | vedi sotto |
 
 `indice` scrive nella cache, non nel repo. `casi` vuole un JSON con la chiave
-`casi`: dato un file di altro tipo muore con un `JSONDecodeError`, ed è un
-errore di chi chiama, non del repo.
+`casi`. Dato un file di altro tipo, un JSON senza quella chiave o un file che non
+c'è, non stampa un traceback: dice che cosa non va ed esce con codice 2, prima
+di caricare l'indice. Provato il 2026-12-05 su un file di testo:
+
+```
+lessico: x.txt non è un JSON leggibile (Expecting value: line 1 column 1 (char 0)); `casi` vuole un file JSON con la chiave «casi»
+```
 
 ```bash
 python3 scripts/lessico_regole.py controlla --tutto --check --massimo-sconosciuti 0
@@ -268,8 +273,10 @@ python3 scripts/derive_statblocks.py
         1× la scheda descrive la build in due modi
 ```
 
-Prende file, non cartelle (`derive_statblocks.py Bestiario/png` dà un
-`IsADirectoryError`). L'unica scrittura è `--apply-ts`, che scrive i TS
+Prende file, non cartelle. Se gli si dà una cartella, o un file che non c'è,
+lo dice e esce con codice 2 senza leggere niente (provato il 2026-12-05:
+`derive_statblocks: …/scripts è una cartella; dare uno o più file di scheda
+(senza argomenti legge tutte le schede del Bestiario)`). L'unica scrittura è `--apply-ts`, che scrive i TS
 **insieme** alle caratteristiche da cui vengono, e solo dove tutto il resto
 si legge dalla prosa. Non l'ho lanciata. Le 88 schede «non si deriva» non sono
 un rosso: è l'elenco di dove un numero sarebbe inventato, ed è il motivo per
