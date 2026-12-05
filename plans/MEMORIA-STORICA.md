@@ -3833,8 +3833,18 @@ repo scritto con altre parole.
 - **Decisioni:** nodo nuovo R-171 invece di dentro R-160, perché R-160 misura l'avanzamento e questo è un difetto del cancello di R-100.
 - **Questioni aperte:** un allegato `queued_command` con `prompt` in forma diversa da stringa o blocchi `text` non si legge e il cancello resta chiuso; la deroga resta l'uscita, se il classificatore la concede.
 
+### MS-0332 · 2026-12-05 · R-050: la deroga di FLUX 3 copre personaggi e ambienti, e i motori nuovi entrano in prova ogni mese
 
-### MS-0332 · 2026-12-05 · R-160: lo Stato del compito si calcola, si dichiara a ogni sotto-compito e non si aggira
+- **Data:** 2026-12-05
+- **PR:** #649
+- **ADR:** ADR-0019, ADR-0170
+- **Temi:** flux 3 klein deroga ricette standard personaggi ambienti motori mensile testing stable card
+- **Origine:** messaggi di Jfs del 5/12: 06:38 (cmsg_019sykApdKEBBe8D8NJyiFEGGxkuPyDjjEm15kaoMUoyn8, ricette standard con FLUX 3 «in deroga alla limitazione sotto i 5 milioni») e 06:44 (cmsg_019sykApdKEBBe8D8NJyiFEGNJXne2fLG68VMcAKGum1dC, ricerca mensile di motori migliori).
+- **Testo:** ADR-0019 §1-ter estende la deroga del §1-bis a ogni immagine fatta con FLUX 3 Image Klein per il progetto, personaggi compresi; i personaggi della campagna restano soggetti al sì di Jfs sul singolo soggetto. ADR-0170: ricerca il primo lunedì del mese dentro il controllo settimanale, candidati con licenza ammessa e T4 o ZeroGPU, ingresso in testing se la mediana della distanza da Gemini sale oltre lo spread fra semi (0,01-0,02) su ambienti e ritratti, stable dopo 14 giorni e tre corse del banco senza errori del motore, solo con card a Jfs.
+- **Solo qui:** riallineata a main (019793622) con l'ultima MS su main a MS-0331: la voce prende la prima libera, MS-0332.
+- **Questioni aperte:** la ricerca mensile non è ancora scritta nel job del lunedì; le ricette (workflow JSON, banco in CI) aspettano il kernel F3K5 e la corsa F3K4 ferma in coda.
+
+### MS-0333 · 2026-12-05 · R-160: lo Stato del compito si calcola, si dichiara a ogni sotto-compito e non si aggira
 
 - **Data:** 2026-12-05
 - **PR:** #652
