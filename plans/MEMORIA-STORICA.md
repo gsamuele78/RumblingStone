@@ -3634,3 +3634,16 @@ repo scritto con altre parole.
 - **Verifica:** 38 test, erano 12; verificatore `sviluppatore` con due 🔴 chiusi (un mount che solleva fuori dal try, «🔴 aperti: 0» contato come fallimento); registro locale 48 chiamate, 0 salite; giri reali fino alle 09:04, 0,417 errori per giro, poi 0.
 - **Decisioni:** sforzo prima del modello perché costa meno; `max` fuori dalla scala, sul banco R-020 non ha mai migliorato; finché l'hook non sceglie, l'esecuzione dopo un fallimento gira allo stesso gradino, ed è proprio questo che misura se la salita servirebbe.
 - **Questioni aperte:** card sbagliate e rimandi entrano solo scritti a mano in `--errori`; la card per il punto d va a Jfs quando il registro condiviso avrà coppie fallimento-esecuzione.
+
+### MS-0317 · 2026-12-05 · R-155, primo seguito: ogni quanto guardare un kernel Kaggle
+
+- **Data:** 2026-12-05
+- **PR:** da assegnare alla creazione
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** kaggle coda attesa polling backoff jitter percentili registro condiviso controllo adattivo
+- **Origine:** Jfs, 5/12 06:13: se il lavoro su Kaggle viene eseguito mediamente ogni tre ore non ha senso controllarlo ogni ora; uno script adattivo ai tempi reali dei job, automatizzato e con controlli.
+- **Testo:** `kaggle_attesa.py` registra lanci e stati in `/mnt/project-files/consumi/kaggle-attesa.jsonl`, ricava coda e durata, e dà il prossimo controllo come il 30% della fine stimata (coda che resta più durata mediana), fra 2 e 60 minuti, con jitter del 10%. Con meno di 3 campioni resta il fisso di 20 minuti; con la quota esaurita si ferma. `attendi` lo fa da solo.
+- **Verifica:** 30 test senza rete. `simula --sintetico 200`: controlli 8,5 contro 9,8 del fisso a 20 minuti, ritardo medio 6,3 contro 10,2 minuti, p95 15,9 contro 18,9; fisso a 60: 3,6 controlli e 30,3 minuti di ritardo. Frazioni provate: 0,15 (16,5 controlli, 2,7 min), 0,25 (10,1, 5,4), 0,3 (8,5, 6,3), 0,4 (6,4, 8,2, p95 22,6), 0,5 (5,5, 11,5).
+- **Decisioni:** si guarda la fine, non l'inizio, perché in coda non c'è niente da fare finché il kernel non finisce; stima condizionata a quanto è già passato, e se è già oltre tutti i campioni si assume altrettanto; frazione 0,3 perché è la più alta che non peggiora nessuna delle tre misure rispetto al fisso a 20.
+- **Questioni aperte:** dati veri solo 5 durate (4-130 minuti, mediana 15,8) e nessuna coda: l'API di Kaggle non la dà. Il registro parte con F3K4 v2 (lanciato 05/12 06:10Z, in coda alle 06:19Z). La F3K4 v1 è rimasta in coda oltre 3,5 ore ma l'inizio non è registrato, quindi non è un campione. Il confronto sui dati veri si rifà con `simula --corse` a 10 corse con coda misurata. Non guarda la fascia oraria.
