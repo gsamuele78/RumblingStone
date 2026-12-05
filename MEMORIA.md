@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-007 lotto A, bozza: `scripts/catena_agenti.py` con `segnali()` e `componi()`… | bozza: D4, `catena_attesa` e le righe negli agenti restano nel lotto |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-007 lotto A: `scripts/catena_agenti.py` con `segnali()` e `componi()` (regole… | 🟡 la PR #677 è aperta; MS-0339 provvisorio, si rinumera al via dopo #673 e #670 |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, correzione del primo run su GitHub: `git rm --cached` rifiutava il… | Il primo run (workflow_dispatch su v1.1.0, a secco) si è fermato in `albero_allineato`: nel checkout di main l'indice temporaneo conteneva un `.github/` divers… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, il job che scrive su EarlRagnar78 a ogni release stable | Dopo la v1.1.0 non c'era stato alcun riallineamento perché il job di scrittura non esisteva: c'era solo la prova a secco. Ora il job costruisce il commit con l… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-174: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |

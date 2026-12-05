@@ -3926,7 +3926,7 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (48 test). Il nuovo run a secco su GitHub è ancora da fare.
 - **Questioni aperte:** dopo la correzione restano da vedere sul run vero i passi successivi (fetch della destinazione, PR, auto-merge); il nodo R-138 resta aperto fino a `behind_by` 0.
 
-### MS-0339 · 2026-12-05 · R-007 lotto A in bozza: la catena composta a strati
+### MS-0339 · 2026-12-05 · R-007 lotto A: la catena composta a strati e il cancello che legge il diff
 
 - **Data:** 2026-12-05
 - **PR:** —
@@ -3934,6 +3934,6 @@ repo scritto con altre parole.
 - **Nodo:** R-007
 - **Temi:** agenti catene instradamento richieste miste lotto-a catena_agenti
 - **Origine:** Jfs, 5/12: perché comporre la catena degli agenti per richieste miste non era mai andato avanti.
-- **Testo:** il lotto era fermo dal 30/11: aspettava la #551 (unita il 30/11) e i Visti di R-004, R-005 (#605) e R-006 (#613, #623), già soddisfatti nel codice; R-004 è sostituito dalla #595 (merge 30475565) e il suo Visto attende R-125, R-126, R-127, quindi è tolto dalle Dip di R-007. `catena_agenti.py` ha `segnali` e `componi` a strati, il master prima della prosa; il suggerimento non cambia.
-- **Verifica:** set d'oro invariato, 4 su 22 giusti e macro-F1 358/2145; 109 test passano.
-- **Questioni aperte:** D4 (il cancello legge il diff), `catena_attesa` nel set d'oro, le righe negli agenti e le guide. Le regole sono parole e prefissi, con falsi positivi non misurati su messaggi veri.
+- **Testo:** il lotto era fermo dal 30/11: aspettava la #551 (unita il 30/11) e i Visti di R-004, R-005 (#605) e R-006 (#613, #623), già soddisfatti nel codice; R-004 è sostituito dalla #595 (merge 30475565) e il suo Visto attende R-125, R-126, R-127, quindi è tolto dalle Dip di R-007. `catena_agenti.py` ha `segnali` e `componi` a strati, il master prima della prosa; il suggerimento non cambia. D4: `percorsi_del_diff` e `dal_diff` avvisano degli agenti che il diff chiede e la sessione non ha chiamato; i percorsi sono quelli veri (`NN_*/ARCnn-DEF`, `/Mappe/`) e MEMORIA.md, generata (ADR-0087), non è un segnale. `catena_attesa` è nei sei casi della W49. Il numero è provvisorio: si rinumera al via, dopo #673 e #670.
+- **Verifica:** set d'oro invariato, 4 su 22 giusti e macro-F1 358/2145; `catena_agenti.py --misura`: 2 esatte su 6, Jaccard medio 0,62; 109 test passano.
+- **Questioni aperte:** le due guide in /mnt con la tabella dei segnali; la rinumerazione al merge. Le regole sono parole e prefissi, con falsi positivi non misurati su messaggi veri.
