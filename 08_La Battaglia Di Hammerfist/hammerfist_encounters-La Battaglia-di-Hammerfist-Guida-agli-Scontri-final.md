@@ -526,7 +526,7 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 
 **BORIN GIURAFERRO - "Il Sacrificio del Comandante"**
 - **Opzione A:** Interporsi tra drago e Re Thorek
-  - Subisce il soffio al posto del Re (TS Riflessi CD 29, 14d4 acido)
+  - Subisce il soffio al posto del Re (TS Riflessi CD 29, 16d4 acido)
   - Re Thorek subisce solo danni dimezzati da splash
   - Borin ottiene +4 TS per atto eroico
 
@@ -572,7 +572,7 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 **ROUND 4 - IL SOFFIO DEVASTANTE:**
 **Risoluzione dell'Attacco:**
 - **Area:** Cono 60ft centrato su Re Thorek
-- **Danni:** 14d4 acido (media 35 danni)
+- **Danni:** 16d4 acido (media 40 danni)
 - **Tiro Salvezza:** Riflessi CD 29 per dimezzare
 - **Bersagli nell'Area:** Re Thorek + Borin + 15 Guardie Reali
 
@@ -821,10 +821,12 @@ TERZA ONDATA - INFILTRAZIONE (Round 7-8)
 ## **INCONTRO 3B: I RUMBLING STONES ENTRANO IN AZIONE**
 *PE: Appendice C della guida, 2.600 al gruppo (650 a testa). È una rotta, e i PE sono quelli di una rotta: nessun EL dichiarato `[CANONE — DM 2026-10-19, D19]`*
 
+> **Controllo EL (solo verifica, non dichiarato):** GS più alto 15 (Grimjaw), con le guardie orog GS 7. Tetto APL 14: 18. Sotto il tetto.
+
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: Grimjaw entra con cinque guardie invece di dieci; le altre cinque restano nel tunnel a coprire i bugbear in fuga, e il corno del round 11 è l'unico segnale.
 > - **Con 5 PG**: Grimjaw entra con tutte e dieci le guardie, e il sergente hobgoblin della seconda ondata, se è vivo, raduna i suoi quindici in ritirata e li riporta dentro al round 12.
-> - **Stasera**: il gruppo è di 4 PG di 13° (`campaign/state.md` del ramo di gruppo). Non vale nessuna delle due righe: si gioca com'è scritto.
+> - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 ### **OBIETTIVO:**
 I giocatori prendono controllo dei loro veri PG (Rumbling Stones) e ribaltano immediatamente la situazione, trasformando una sconfitta certa in contrattacco vittorioso.
@@ -974,10 +976,12 @@ RESA DEI CONTI FINALE (Round 12-15)
 ## **INCONTRO 4A: LA BATTAGLIA AEREA SUPREMA**
 *PE: Appendice C della guida, 4.600 al gruppo per la Sessione 4 (1.150 a testa). Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
 
+> **Controllo EL (solo verifica, non dichiarato):** Fauci GS 16, cavaliere GS 10, Gorthak GS 12. Tetto APL 14: 18. Fauci sta sotto il tetto da solo (+2 sull'APL).
+
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: il cavaliere non è in sella. È a terra, con Gorthak, a tenere insieme la prima linea; Fauci scende ai round 18-20 da solo, e il duello resta quello dei round 21-23.
 > - **Con 5 PG**: il cavaliere resta in sella per tutto il duello, e i due ettin del Registro stanno accanto a Gorthak invece che nelle retrovie.
-> - **Stasera**: il gruppo è di 4 PG di 13° (`campaign/state.md` del ramo di gruppo). Non vale nessuna delle due righe: si gioca com'è scritto.
+> - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
 > - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
@@ -1292,7 +1296,7 @@ Fauci resta in aria e logora fino al round 17, e scende quando lo decide lui.
 
 **Se i PG volano** (lo zaino ha 5 pozioni di *volare*: 18 m, 12 m in armatura media o pesante, manovrabilità buona, 5 minuti a LI 5, SRD) — **Fauci combatte in aria, non fugge**:
 - **Fluttuare** (SRD): resta sospeso e fa l'attacco completo senza le ali, morso +34 (2d8+10), 2 artigli +31 (2d6+5), coda +31 (2d6+15); contro Thorik +4 al colpire e ai danni. Oppure soffia.
-- **Il soffio in linea** (30 m, 14d4, Riflessi CD 29) sui PG in volo che si allineano.
+- **Il soffio in linea** (30 m, 16d4, Riflessi CD 29) sui PG in volo che si allineano.
 - **Ghermire** (SRD) solo su Thorik: è la presa della scheda, e gli altri PG in volo non li prende. Se Thorik vola, prima gli toglie il volo con *dissolvi magie* (LI 7°: d20+7 contro CD 16 per una pozione di LI 5°, SRD), poi lo prende; se il volo regge, alla fine non lo lascia ma lo scaglia (azione standard: 1d6×3 m, 1d6 ogni 3 m, SRD). Chi tiene in bocca non ha il TS contro il soffio.
 - **Attacco in Volo** per staccarsi dal più lento: vola a 45 m, un PG in armatura pesante a 12 m.
 - **Il cavaliere** carica in sella e copre il fianco del drago.
@@ -1446,11 +1450,14 @@ CERIMONIA DELLE ASCE - TRAMONTO
 - **TOTALE:** 4.600 XP (1.150 per PG) (stessa riserva)
 
 ### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 7.200 XP (1.800 per PG)
-*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis), e i PX dell'arco non fanno scattare il 15°. Prima:*
-*Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine
+*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis). Thorik, Tordek e Artemis arrivano a 104.999 PX: con i PX di questo arco passano la soglia del 15° (105.000) e lo prendono al primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il 15°?»]`. Hella, entrata al 14° con poco più di 91.000 PX, resta al 14°.*
+
+<!-- storico -->
+Prima: *Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine
 arco (D9: "Hammerfist consolida il 13°"). Il grosso dell'esperienza
 matura nelle quest personali di ARC-09, non qui. **Nessun passaggio
 13°→15°: il totale non deve far scattare il 14°.***
+<!-- /storico -->
 
 > **EL e PE** `[CANONE — DM 2026-10-19, D19]`: il 3B e la 4A non hanno
 > più un EL dichiarato (erano 17 e 20). Valgono i PE di questa appendice

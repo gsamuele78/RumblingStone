@@ -57,7 +57,7 @@ annientata/dispersa.
 | Orda avanguardia in campo | 900 | E8 |
 | Perdite orda | **−900 effettivi** (~500 morti + ~400 dispersi in rotta, non si ricongiungono) | D11; state.md §2.2 |
 | Fine battaglia | **Day 19** del March Clock (= caduta di Terrelton, sync ARC-09) | E3 |
-| Livello party | 13 alla partenza, **14 dall'arrivo** (salto del Rubino, `ARC08-11` §3.2-bis); i PX dell'arco non fanno scattare il 15° (un livello alla volta) | E4/D9; DM 2026-12-01 |
+| Livello party | 13 alla partenza, **14 dall'arrivo** (salto del Rubino, `ARC08-11` §3.2-bis); Thorik, Tordek e Artemis prendono il 15° al primo riposo dopo la battaglia, Hella resta al 14° | E4/D9; DM 2026-12-01 (card «prendono il 15°?») |
 
 **Conseguenze immediate**:
 
@@ -271,7 +271,7 @@ maturati e si applicano al finale.
   **caduta** (§3) — ma i Rumbling Stones al finale possono ancora
   ribaltarla: è il loro momento (E6).
 - **In nessun caso** questi bonus diventano PX (D9). Il finale assegna
-  PX da APL 13 dosati a parte (`ARC08-01-GUIDA-DM.md` Appendice C /
+  PX dosati a parte (proposta tarata sul vecchio ingresso al 13°, che il DM ritocca al tavolo) (`ARC08-01-GUIDA-DM.md` Appendice C /
   `hammerfist_encounters-...-final.md` §RIASSUNTO XP).
 
 
