@@ -3696,5 +3696,5 @@ repo scritto con altre parole.
 - **Temi:** canone draghi regiarix abithriax young-adult state sincronia s7
 - **Origine:** richiesta del coordinatore del 2026-12-05 dopo il rosso di `sincronia_giocato --dopo-merge` (S7) sul riallineo #655; il canone era già deciso, nessuna card.
 - **Testo:** Regiarix è giovane adulto (scelta del DM del 15/11, `saarvith-regiarix-cr13.md`, allineato dal custode il 3/12 sul ramo di gruppo) e Abithriax è young adult (canone del 3/12); Jfs l'ha confermato il 5/12. Su main la riga dei draghi di `campaign/state.md` §3 diceva ancora «Black young» e il Benchmark di `abithriax-drago-rosso-cr15.md` «Red adult»: tenere le due righe nel riallineo dava l'errore opposto. Corrette le due righe.
-- **Verifica:** `render_state --check` e `validate_state` verdi; il riallineo si rilancia dopo il merge.
+- **Verifica:** `render_state --check` e `validate_state` verdi; l'impronta delle creature rigenerata (`senza_note` di Abithriax 6096 → 6109); il riallineo si rilancia dopo il merge.
 - **Questioni aperte:** il numero MS si assegna in ordine di merge (la #650 prende la 0321): va riverificato al merge.
