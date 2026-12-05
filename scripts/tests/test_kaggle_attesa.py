@@ -2,6 +2,8 @@
 import json
 import random
 import sys
+import tempfile
+import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -9,6 +11,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import kaggle_attesa as ka  # noqa: E402
 
 T0 = datetime(2026, 12, 5, 6, 0, tzinfo=timezone.utc)
+
+
+def con_tmp(f):
+    """Dà alla prova una cartella temporanea come `tmp_path`, senza pytest."""
+    def corpo(self):
+        with tempfile.TemporaryDirectory() as d:
+            return f(self, Path(d))
+    corpo.__name__ = f.__name__
+    corpo.__doc__ = f.__doc__
+    return corpo
 
 
 def ev(minuti, slug, ev_, **kw):
@@ -25,7 +37,7 @@ def storia(code, durate, slug="k"):
     return out
 
 
-class TestCorse:
+class TestCorse(unittest.TestCase):
     def test_coda_e_durata_dagli_stati(self):
         cs = ka.corse(storia([120], [30]))
         assert cs[0]["coda_min"] == 120 and cs[0]["durata_min"] == 30
@@ -49,7 +61,7 @@ class TestCorse:
         assert sorted(c["coda_min"] for c in ka.corse(sorted(e, key=lambda x: x["t"]))) == [10, 200]
 
 
-class TestQuantile:
+class TestQuantile(unittest.TestCase):
     def test_vuoto_e_singolo(self):
         assert ka.quantile([], 0.5) is None and ka.quantile([7], 0.9) == 7
 
@@ -57,7 +69,7 @@ class TestQuantile:
         assert ka.quantile([0, 10], 0.5) == 5 and ka.quantile([1, 2, 3, 4, 5], 0.5) == 3
 
 
-class TestProssimo:
+class TestProssimo(unittest.TestCase):
     def sd(self, code):
         return [{"coda_min": c} for c in code]
 
@@ -101,20 +113,24 @@ class TestProssimo:
         assert len(v) > 5 and all(27 <= x <= 33 for x in v)
 
 
-class TestRegistro:
+class TestRegistro(unittest.TestCase):
+    @con_tmp
     def test_riga_rotta_non_ferma(self, tmp_path):
         p = tmp_path / "r.jsonl"
         p.write_text('{non json\n' + json.dumps(ev(0, "k", "lancio")) + "\n[1,2]\n")
         assert len(ka.leggi(p)) == 1
 
+    @con_tmp
     def test_manca_il_file(self, tmp_path):
         assert ka.leggi(tmp_path / "no.jsonl") == []
 
+    @con_tmp
     def test_percorso_predefinito(self, tmp_path):
         assert ka.registro_predefinito({"KAGGLE_ATTESA_REGISTRO": "/x/y"}) == Path("/x/y")
         assert ka.registro_predefinito({}, condiviso=tmp_path) == tmp_path / "kaggle-attesa.jsonl"
         assert ka.registro_predefinito({}, condiviso=tmp_path / "no") == ka.REGISTRO_LOCALE
 
+    @con_tmp
     def test_semina_da_riepilogo(self, tmp_path):
         r = tmp_path / "riepilogo.json"
         r.write_text(json.dumps([{"inizio": "2026-12-04T05:25:15Z", "fine": "2026-12-04T05:51:35Z"}, {"x": 1}]))
@@ -123,7 +139,7 @@ class TestRegistro:
         assert round(ka.corse(ka.leggi(reg))[0]["durata_min"]) == 26
 
 
-class TestKaggle:
+class TestKaggle(unittest.TestCase):
     def finto(self, *risposte):
         it = iter(risposte)
         return lambda cmd: next(it)
@@ -135,11 +151,13 @@ class TestKaggle:
     def test_errore_del_cli_e_ignoto(self):
         assert ka.stato_kaggle("k", self.finto((1, "boom")))[0] == "ignoto"
 
+    @con_tmp
     def test_osserva_scrive_lo_stato(self, tmp_path):
         reg = tmp_path / "r.jsonl"
         ka.osserva("k", reg, self.finto((0, "RUNNING")), T0)
         assert ka.leggi(reg)[0]["stato"] == "in_corso"
 
+    @con_tmp
     def test_consiglia_dopo_un_lancio(self, tmp_path):
         reg = tmp_path / "r.jsonl"
         for e in storia([240, 250, 260], [20, 20, 20]) + [ev(1000, "k2", "lancio")]:
@@ -148,7 +166,8 @@ class TestKaggle:
         assert c["stato"] == "coda" and c["trascorso_min"] == 10 and c["minuti"] > 40
 
 
-class TestAttendi:
+class TestAttendi(unittest.TestCase):
+    @con_tmp
     def test_ciclo_completo_e_intervalli_dal_registro(self, tmp_path):
         reg = tmp_path / "r.jsonl"
         for e in storia([240, 250, 260], [20, 20, 20]):
@@ -167,6 +186,7 @@ class TestAttendi:
         assert r["stato"] == "completo" and len(dormite) == 4
         assert dormite[0] > 40 and dormite[-1] < 10  # coda lunga: rado; in corso con durata corta: fitto
 
+    @con_tmp
     def test_si_ferma_al_limite_e_riferisce(self, tmp_path):
         reg = tmp_path / "r.jsonl"
         ka.scrivi(reg, ev(0, "n", "lancio"))
@@ -174,6 +194,7 @@ class TestAttendi:
                        ora=lambda: T0, rng=random.Random(1), scrivi_riga=lambda *_: None)
         assert "riferire" in r["motivo"]
 
+    @con_tmp
     def test_quota_si_ferma_subito(self, tmp_path):
         reg = tmp_path / "r.jsonl"
         ka.scrivi(reg, ev(0, "n", "lancio"))
@@ -182,7 +203,7 @@ class TestAttendi:
         assert r["stato"] == "quota"
 
 
-class TestSimula:
+class TestSimula(unittest.TestCase):
     def test_adattivo_batte_il_fisso_sui_controlli_senza_perdere_in_ritardo(self):
         r = ka.simula(ka.corse_sintetiche(60))["politiche"]
         assert r["adattivo"]["controlli_medi"] < r["fisso_20"]["controlli_medi"]
@@ -193,3 +214,7 @@ class TestSimula:
 
     def test_riepilogo_vuoto(self):
         assert ka.riepilogo([]) == {"corse": 0, "coda": {"n": 0}, "durata": {"n": 0}}
+
+
+if __name__ == "__main__":
+    unittest.main()
