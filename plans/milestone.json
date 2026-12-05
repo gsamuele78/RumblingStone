@@ -226,7 +226,7 @@
           "file": "plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md",
           "regex": "^\\| ~~D8~~ \\| .*Decisa il 2026-11-25",
           "deve": "comparire",
-          "nota": "i controlli nati in v1.2.0 fuori da D8 (verifica_scheda di ADR-0126, coerenza di ADR-0125) girano già bloccanti in ci.yml; il registro dei canali di P1 non c'è ancora, quindi nessuno misura che siano passati da testing"
+          "nota": "i controlli nati in v1.2.0 fuori da D8 (verifica_scheda di ADR-0126, coerenza di ADR-0125): la coerenza gira bloccante in ci.yml, ma verifica_scheda non vi girava affatto fino al 2026-12-05 (ora nel job verificatori-regole, testing, non bloccante, ADR-0124); il cancello bloccante delle schede è conformita_statblocchi --cancello-numeri; il registro dei canali di P1 non c'è ancora, quindi nessuno misura che siano passati da testing"
         },
         {
           "id": "fatto-changelog",

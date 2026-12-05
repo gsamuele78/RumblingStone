@@ -201,6 +201,63 @@ def coverage(manifest: dict) -> list[str]:
     return problems
 
 
+WORKFLOWS = REPO / ".github" / "workflows"
+REGISTRO_MISURE = REPO / "plans" / "eval" / "componenti.json"
+
+#: Verificatori che restano fuori da ogni workflow e dal registro delle misure,
+#: con la ragione. Una riga qui è una scelta: si scrive il perché, o lo strumento
+#: entra in CI. Oggi è vuota: ogni verificatore in coda è un lavoro aperto, non
+#: un'eccezione (ADR-0124, ADR-0099).
+ESENTI_CI: dict[str, str] = {}
+
+
+def e_verificatore(t: dict) -> bool:
+    """Un verificatore è uno script che dà un esito (`--check`) o che dichiara
+    il suo canale testing o stable: è una misura, e una misura che nessun
+    passo esegue non misura niente."""
+    if t.get("language") != "python" or not str(t.get("path", "")).endswith(".py"):
+        return False
+    summ = (t.get("summary") or "").lower()
+    return "--check" in (t.get("invocation") or "") or "canale testing" in summ or "canale stable" in summ
+
+
+def _nel_testo(path: str, testo: str) -> bool:
+    """Il percorso o il nome del file, come parola intera: `verifica_scheda.py`
+    conta, `xverifica_scheda.py` no."""
+    nome = path.split("/")[-1]
+    if re.search(r"(?<![\w/])" + re.escape(path) + r"(?!\w)", testo):
+        return True
+    return re.search(r"(?<![\w/.])" + re.escape(nome) + r"(?!\w)", testo) is not None
+
+
+def verificatori_fuori_ci(manifest: dict, workflows_text: str, registro_text: str,
+                          esenti: dict[str, str] | None = None) -> tuple[list[str], list[str]]:
+    """Restituisce (orfani, eccezioni superflue). Orfano: un verificatore che né
+    un workflow né il registro delle misure nominano, e che non ha un'eccezione
+    motivata. Superflua: un'eccezione per uno che non è verificatore, per uno
+    già coperto, o senza una ragione di almeno trenta caratteri."""
+    esenti = ESENTI_CI if esenti is None else esenti
+    richiesti = {t["path"] for t in manifest["tools"] if e_verificatore(t)}
+
+    def coperto(p: str) -> bool:
+        return _nel_testo(p, workflows_text) or _nel_testo(p, registro_text)
+
+    orfani = [p for p in sorted(richiesti) if not coperto(p) and p not in esenti]
+    superflue = []
+    for p, ragione in esenti.items():
+        if p not in richiesti:
+            superflue.append(f"{p}: non è un verificatore del manifest")
+        elif coperto(p):
+            superflue.append(f"{p}: già in CI o nel registro, l'eccezione non serve")
+        elif len((ragione or "").strip()) < 30:
+            superflue.append(f"{p}: ragione troppo corta (meno di 30 caratteri)")
+    return orfani, superflue
+
+
+def _workflows_text() -> str:
+    return "\n".join(p.read_text(encoding="utf-8") for p in sorted(WORKFLOWS.glob("*.yml")))
+
+
 def check_help_flags(manifest: dict) -> list[str]:
     """Cross-check morbido: per i tool Python 'stable', verifica che i flag
     dichiarati compaiano nel testo di --help (rileva doc che mente)."""
@@ -430,10 +487,28 @@ def main(argv=None) -> int:
     ap.add_argument("--emit-mcp", action="store_true", help="rigenera solo docs/tools/mcp-tools.json")
     ap.add_argument("--strict-help", action="store_true",
                     help="con --check, il cross-check flag/--help diventa fatale")
+    ap.add_argument("--ci", action="store_true",
+                    help="verificatori fuori da ogni workflow e dal registro delle misure "
+                         "(ESENTI_CI con la ragione); esce 1 se ce ne sono")
     args = ap.parse_args(argv)
 
     manifest = load_manifest()
     schema = _load_json(SCHEMA)
+
+    if args.ci:
+        orfani, superflue = verificatori_fuori_ci(
+            manifest, _workflows_text(), REGISTRO_MISURE.read_text(encoding="utf-8"))
+        richiesti = [t for t in manifest["tools"] if e_verificatore(t)]
+        for p in orfani:
+            print(f"  ✗ fuori da CI e dal registro: {p}", file=sys.stderr)
+        for s in superflue:
+            print(f"  ✗ eccezione superflua: {s}", file=sys.stderr)
+        if orfani or superflue:
+            print(f"✗ verificatori: {len(orfani)} fuori da CI e dal registro su {len(richiesti)}, "
+                  f"{len(superflue)} eccezioni superflue", file=sys.stderr)
+            return 1
+        print(f"✓ verificatori: tutti i {len(richiesti)} in CI o nel registro, o con una ragione")
+        return 0
 
     if args.check:
         errors = validate(manifest, schema)

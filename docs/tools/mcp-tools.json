@@ -5942,7 +5942,7 @@
     },
     {
       "name": "tools_manifest",
-      "description": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»\n\nFonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json.",
+      "description": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»\n\nFonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json. Con --ci dice quali verificatori non girano in CI né nel registro delle misure.",
       "use_case": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»",
       "invocation": "python3 scripts/tools_manifest.py",
       "inputSchema": {
@@ -5963,6 +5963,10 @@
           "emit-mcp": {
             "type": "boolean",
             "description": "Rigenera docs/tools/mcp-tools.json."
+          },
+          "ci": {
+            "type": "boolean",
+            "description": "Verificatori (--check o canale testing/stable) fuori da ogni workflow e dal registro delle misure, con le eccezioni motivate di ESENTI_CI; esce 1 se ce ne sono."
           }
         },
         "required": [],
