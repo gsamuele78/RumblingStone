@@ -3638,7 +3638,7 @@ repo scritto con altre parole.
 ### MS-0317 · 2026-12-05 · R-156: il riallineo del ramo di gruppo non risponde dei nodi di main
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #638
 - **ADR:** ADR-0169
 - **Nodo:** R-156
 - **Temi:** controllo nodo diff-nodo riallineo ramo di gruppo campaign-group piano.yml eccezione
