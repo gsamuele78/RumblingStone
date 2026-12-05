@@ -40,10 +40,10 @@ Questo foglio dice, potere per potere, cosa fa l'Anello e cosa NON fa. Se una co
 ## Ali d'Ombra
 
 - **Fa:** volo 18 m, manovrabilità buona. Mentre le ali sono attive hai il talento **Attacco in Volo** (*Flyby Attack*). Il talento dice: durante il volo puoi fare un'azione di movimento e un'altra azione standard in qualsiasi punto del movimento. Non puoi fare due azioni di movimento nel round in cui usi Attacco in Volo.
-- **Non fa:** non ti dà **Carica** (la carica è un'azione round completo: si muove prima, si attacca dopo, e dev'essere un percorso libero). Non ti dà Attacco Rapido (*Spring Attack*): il movimento prima e dopo un attacco non c'è. La scheda non dice altro.
+- **Non fa:** in volo non puoi caricare (scelta di Jfs, 5/12): vola, ma non carica. Non ti dà **Carica** (la carica è un'azione round completo: si muove prima, si attacca dopo, e dev'essere un percorso libero). Non ti dà Attacco Rapido (*Spring Attack*): il movimento prima e dopo un attacco non c'è. La scheda non dice altro.
 - **Tipo di azione e usi:** Gratuita · a volontà (con il comando «Umbra Volum» per aprire, «Umbra Cessum» per chiudere).
 - **Dopo l'uso:** le ali restano finché non le chiudi. Attivarle non costa niente.
-- **Chiedi al DM:** se a mezz'aria puoi fare Carica; se chiudere le ali a metà round fa cadere a terra.
+- **Chiedi al DM:** se chiudere le ali a metà round fa cadere a terra.
 
 ## Passo d'Ombra
 
@@ -114,7 +114,7 @@ CARD per Jfs (casi dubbi, non decisi):
 2. CARD per Jfs: Doppia Fiamma e critico. Opzioni: (a) i +1d6 non si moltiplicano; (b) si moltiplicano nel critico. Consigliata: (a), perché la fonte non lo dice e non si inventa un moltiplicatore. Riga: fonte, Combat Synergies.
 3. CARD per Jfs: Doppia Fiamma con il dono di un dado al rito di Hella. Il dado donato (7d6→6d6) e il +1d6 fuoco/freddo dell'Anello restano separati? Opzioni: (a) sì; (b) il dono riduce anche il +1d6. Consigliata: (a), perché sono fonti diverse. Riga: scheda 00 §Dono al rito di Hella (DM 2026-09-12).
 4. CARD per Jfs: Dono dell'Unità, due doni nello stesso round. Opzioni: (a) no; (b) sì, ciascuno un'azione extra. Consigliata: (a), come il foglio. Riga: fonte, Unity's Gift.
-5. CARD per Jfs: Ali d'Ombra e Carica a mezz'aria. Opzioni: (a) no, la Carica è round completo; (b) sì, come Attacco in Volo. Consigliata: (a), perché la Carica dell'SRD è round completo e l'Attacco in Volo non la concede. Riga: SRD Charge, combat-ii-movement-modifiers-and-special-actions.md:209.
+5. Ali d'Ombra e Carica a mezz'aria: decisa da Jfs il 5/12, in volo non si carica (la Carica è round completo e Attacco in Volo non la concede). Nessuna card aperta.
 6. CARD per Jfs: Ombra di Mask e alleato invisibile che attacca. Il foglio dice «Invisibilità Superiore»: non tace sull'attacco. Consigliata: lasciare all'SRD dell'incantesimo, da confermare. Riga: fonte, Shadow of Mask.
 7. Dono al rito di Hella: ora è una sezione dello specchietto («Dono al rito di Hella»), con 7d6→6d6 e lo spegnimento di 24 ore al rifiuto, come nella scheda 00 (righe 57-69). Nessuna questione aperta.
 
