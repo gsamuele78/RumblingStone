@@ -151,3 +151,21 @@ vuole la cache: `python3 scripts/riscontro_srd.py scarica` prima del comando.
 Resta aperto un doppione nei dati del 3.5: «utilizzare congegni magici» e
 «utilizzare oggetti magici» sono entrambe in
 `sistemi/dnd35/dati/abilita.toml`.
+
+### Addendum 2026-12-05 (2): correzioni dopo il merge della #670
+
+Sourcery ha segnalato sei rilievi veri sulla #670, corretti in un secondo
+passo sempre di R-032. Il workflow delle milestone scarica la cache con
+`riscontro_srd.py scarica` prima di `milestone_pronte.py`; se la rete manca
+avvisa e il criterio resta falso, senza fingere una misura. In
+`misura_plugin_regole.py`: la chiave di `SCELTE_DICHIARATE` è (tabella, riga,
+campo); `--soglia` accetta solo da 0 a 100; le fonti attese (sei `book-*.db`
+del PRD, dieci file dell'SRD) si controllano prima di misurare e `--check`
+esce 1 se ne manca una, con i db aperti in sola lettura; una tabella con campi
+assenti e nessuna riga coperta vale come non misurata; il limite dei mismatch
+conta righe distinte. La misura non cambia: 791/791 per il 3.5 e 217/217 per
+PF1e con la cache, e senza cache `--check` esce 1.
+
+Limiti: un campo assente su una tabella misurata resta un limite dichiarato e
+non fa fallire il criterio, quindi il quinto rilievo è accolto solo in parte. Il
+passo di download del workflow non è stato provato su un runner reale.

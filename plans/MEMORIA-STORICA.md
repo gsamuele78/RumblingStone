@@ -3937,3 +3937,16 @@ repo scritto con altre parole.
 - **Verifica:** prima su main il «100%» del 3.5 era 790/791 giuste arrotondate, tre voci in elenco, nessun cancello; dopo 791/791 giuste e 217/217 PF1e, `--check` esce 0 con la cache e 1 senza. Nessun dato di plugin è cambiato.
 - **Decisioni:** le tre voci sono scelte scritte e non errori, per non alzare la misura toccando i dati; il passo in CI resta in testing come il resto del riscontro SRD.
 - **Questioni aperte:** «utilizzare congegni magici» e «utilizzare oggetti magici» sono entrambe in `sistemi/dnd35/dati/abilita.toml` (righe 17 e 24), lasciate così per non toccare `validate_prosa`. Dove il criterio si misura serve la cache: senza `riscontro_srd.py scarica` esce 1.
+
+### MS-0340 · 2026-12-05 · R-032: sei rilievi veri di Sourcery sulla #670, corretti dopo il merge
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0152 (addendum)
+- **Nodo:** R-032
+- **Temi:** misura plugin regole check soglia milestone workflow cache srd scelte dichiarate sourcery
+- **Origine:** i rilievi di Sourcery sulla #670 (unita, 93badea8, MS-0339); lo sviluppatore ne ha corretti sei su sette.
+- **Testo:** il workflow `milestone.yml` scarica la cache con `riscontro_srd.py scarica` prima di `milestone_pronte.py`; con la rete assente (uscita 3) avvisa e il criterio resta falso. In `misura_plugin_regole.py`: la chiave di `SCELTE_DICHIARATE` è (tabella, riga, campo); `--soglia` si valida da 0 a 100 (uscita 2); le fonti attese (sei `book-*.db` del PRD, dieci file dell'SRD) si controllano prima di misurare, `--check` esce 1 se ne manca una e i db si aprono in sola lettura; una tabella con campi assenti e nessuna riga coperta vale come non misurata; il limite dei mismatch conta righe distinte.
+- **Verifica:** misura invariata, 791/791 per il 3.5 e 217/217 per PF1e con la cache; senza cache `--check` esce 1.
+- **Decisioni:** il rilievo 7 era già coperto dagli altri e non ha prodotto codice. Il 5 è accolto in parte: un campo assente su una tabella misurata resta un limite dichiarato e non fa fallire il criterio.
+- **Questioni aperte:** il passo di download del workflow non è stato provato su un runner reale; si vede al primo giro di `milestone.yml` dopo il merge. Resta il doppione «utilizzare congegni magici» e «utilizzare oggetti magici» in `abilita.toml` (MS-0339).

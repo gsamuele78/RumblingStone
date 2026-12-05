@@ -374,9 +374,15 @@ python3 plans/esperimenti/regole-complete-2026-11-10/misura_regole_complete.py -
 
 Le colonne sono Fonte, Coperte, Giuste, Sbagliate, Non verificabili e Campi
 assenti. Sulla riga rossa si legge il nome della tabella e la voce che non
-torna. `--check` esce 1 sotto il 100% (`--soglia N` cambia il limite) e se le fonti
-non sono in cache. Tre voci non contano come sbagliate e restano elencate, con
-il motivo, in `SCELTE_DICHIARATE`: il tiro salvezza buono dell'umanoide
+torna. `--check` esce 1 sotto il 100% (`--soglia N`, da 0 a 100, cambia il
+limite; un valore fuori intervallo esce 2) e se manca una fonte: la misura
+controlla prima i sei `book-*.db` del PRD e i dieci file dell'SRD, e apre i
+db in sola lettura. Una tabella con campi assenti e nessuna riga coperta vale
+come non misurata; un campo assente su una tabella misurata resta un limite
+dichiarato. Il tetto dei mismatch conta righe distinte. Tre voci non contano
+come sbagliate e restano elencate, con il motivo, in `SCELTE_DICHIARATE`, la
+cui chiave è (tabella, riga, campo): un altro campo sbagliato sulla stessa riga
+non è coperto. il tiro salvezza buono dell'umanoide
 (nell'SRD è «uno a scelta», il plugin ne scrive uno), «seguire tracce» (il
 talento Track) e «utilizzare congegni magici» (alias di Utilizzare Oggetti
 Magici). Prima di `--check` la riga dell'umanoide era l'unica sbagliata e il
