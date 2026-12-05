@@ -3925,3 +3925,16 @@ repo scritto con altre parole.
 - **Testo:** il run ha superato Decisione, token della seconda App e checkout, poi `albero_allineato` è fallito: `git rm -r --cached .github` sull'indice temporaneo letto dal tag diceva che `.github/pull_request_template.md`, `ci.yml` e `piano.yml` avevano contenuto in indice diverso dal file e da HEAD, perché il working tree del runner è main e non il tag. Con `--force` la rimozione riesce; il test nuovo ricrea un checkout di main diverso dal tag e fallisce senza la correzione. `scrive` era false: nessuna scrittura su EarlRagnar78.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (48 test). Il nuovo run a secco su GitHub è ancora da fare.
 - **Questioni aperte:** dopo la correzione restano da vedere sul run vero i passi successivi (fetch della destinazione, PR, auto-merge); il nodo R-138 resta aperto fino a `behind_by` 0.
+
+### MS-0339 · 2026-12-05 · R-140: nessun thread resta fermo per sempre, e chi aspetta una PR non si risolve
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** sveglia thread fermi riprendi prosegui sbloccato fermo_da letture risolvi censimento
+- **Origine:** Jfs, 5/12 19:01: «non ti scordare dei thread lasciati lì ad attendere in eterno che qualcosa li risvegli»; il coordinatore ha chiesto i sei punti del censimento su R-140, con R-070, in una PR.
+- **Testo:** la sveglia unisce più istantanee dei thread, legge l'ultimo messaggio dell'agente (`--letture`) e collega ogni thread fermo al suo nodo. Failed e stopped ricevono `riprendi` a qualunque età; chi dichiara lavoro nel blocco «Stato:» o un impegno («continuo a», «ti mando») riceve `prosegui`; chi aspetta una PR che risulta unita riceve `sbloccato`; oltre 24 ore senza via d'uscita arriva `fermo_da` al coordinatore. `risolvi` arriva solo dopo questi controlli: un thread che aspetta una PR non ancora unita resta aperto, e con le letture date un thread senza la sua dà `manca`.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa (155 test, 92 subtest). Sul giro delle 18:50: main 5 risolvi, 0 riprendi, 0 fermo_da; versione nuova con letture 2 risolvi, 2 prosegui, 2 riprendi, 4 fermo_da.
+- **Decisioni:** Jfs, 5/12 19:01; per «Dare una tattica al re» niente risolvi (coordinatore, 19:01).
+- **Questioni aperte:** senza `--letture` la sveglia vede solo il registro e può ancora proporre risolvi; `CONTROLLO-PROGRAMMATO.md` va aggiornato dopo il merge. `RE_IMPEGNO` è un'euristica: un falso positivo dà prosegui invece di risolvi, la direzione sicura. `prosegui` e `sbloccato` si ripetono a ogni giro finché la condizione resta, frenati solo dalla quiete di 20 minuti.
