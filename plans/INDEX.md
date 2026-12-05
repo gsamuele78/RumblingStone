@@ -100,6 +100,7 @@
 - ⬜ _(ADR-0161 accettata il 2026-12-02 (#560 unita); canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
 - ⬜ _(2026-12-03, R-155, l'orchestratore dei motori GPU gratuiti, ADR-0167: codice e 42 test sul canale unstable; manca la prova su un servizio vero con un token di Jfs, la misura del tempo GPU e il job pianificato del controllo settimanale)_
 - ⬜ _(2026-12-05, R-161, ADR-0171: il job `copertura-script` è in testing e non ha ancora girato su un runner; da leggere il riepilogo della prima corsa su main. Promozione a stabile dal 2026-12-19, con 14 giorni di verde. Gli `.sh` partono nel test con i comandi finti (livello T); restano esenti 4, con ragione misurata)_
+- ⬜ _(2026-12-05, R-168, il giudice automatico della prosa, ADR-0174: il 4B è scartato (migliore 0,644 contro 0,661 di spaCy); manca la misura del Qwen3-14B su Kaggle, in coda GPU dalle 11:35 UTC, che decide se si riapre; l'integrazione in `dm.py` è annotata e non costruita)_
 
 ### PIANO-PIATTAFORMA-DI-SVILUPPO
 - ✅ _(ADR-0168, 3/12: A/B di Serena fatto, non adottata in Claude Code.)_
