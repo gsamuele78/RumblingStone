@@ -3883,3 +3883,16 @@ repo scritto con altre parole.
 - **Decisioni:** la coverage è un dato del livello B e non un cancello, perché si alza con test che chiamano `main()` a vuoto; esenzioni per file o glob stretto con la ragione verificata sul file, non in blocco; `--help` non conta come esecuzione. `misura_resa_appresa` (torch e piq, circa 700 MB di pesi) e `prove-4050` (GPU) sono esenti; Blender, distrobox e installatori idem. `varianti_stampa.py` corretto: «cannot save with zero pages» con un booklet senza coppie da mettere alla cieca.
 - **Questioni aperte:** I tre test del motore PDF passano a vuoto senza PDF in `data/input`. I 39 `.sh` del livello T partono con comandi finti: non è la prova che lavorino con GPU, distrobox o rete veri. I 4 esenti (`avvia_languagetool`, `activate`, `one_click_setup`, `setup_ai`) hanno solo shellcheck e `bash -n`. La soglia del 40% e `plans/copertura-ci-misura.json` si rigenerano a mano con `--misura-da`. Il nodo R-161 non esisteva nel piano e l'ho aggiunto qui; i numeri R-158..R-160 non sono su main e potrebbero essere di altri rami.
 - **Solo qui:** la docstring di `misura_resa_appresa.py` è la fonte dei 700 MB di pesi.
+
+### MS-0336 · 2026-12-05 · R-032: la misura dei plugin ha un `--check` e il criterio della v1.2.0 è vero
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0152 (addendum)
+- **Nodo:** R-032
+- **Temi:** misura plugin regole check soglia milestone v1.2.0 scelte dichiarate riscontro srd
+- **Origine:** audit del 30/11 §5: il criterio `misura-plugin-100` era `dm` con la misura mancante, perché lo script usciva 0 sempre. Richiesta del coordinatore con la soluzione consigliata dalla card di Jfs.
+- **Testo:** `misura_plugin_regole.py` ha `--check [--soglia N]`: esce 1 sotto N% (100 di default, conto esatto) e se mancano le fonti in cache. Le percentuali sono a pavimento, non arrotondate. `SCELTE_DICHIARATE` tiene tre voci che non contano come sbagliate ma restano elencate: `ts_buoni` dell'umanoide («Varies (any one)»), «seguire tracce» come talento Track, «utilizzare congegni magici» come alias di Utilizzare Oggetti Magici. Passo non bloccante nel job `riscontro-srd` di `ci.yml`; il criterio di `plans/milestone.json` passa a `comando`.
+- **Verifica:** prima su main il «100%» del 3.5 era 790/791 giuste arrotondate, tre voci in elenco, nessun cancello; dopo 791/791 giuste e 217/217 PF1e, `--check` esce 0 con la cache e 1 senza. Nessun dato di plugin è cambiato.
+- **Decisioni:** le tre voci sono scelte scritte e non errori, per non alzare la misura toccando i dati; il passo in CI resta in testing come il resto del riscontro SRD.
+- **Questioni aperte:** «utilizzare congegni magici» e «utilizzare oggetti magici» sono entrambe in `sistemi/dnd35/dati/abilita.toml` (righe 17 e 24), lasciate così per non toccare `validate_prosa`. Dove il criterio si misura serve la cache: senza `riscontro_srd.py scarica` esce 1.
