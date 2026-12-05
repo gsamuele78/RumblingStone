@@ -3664,7 +3664,7 @@ repo scritto con altre parole.
 ### MS-0319 · 2026-12-05 · R-050: la deroga di FLUX 3 copre personaggi e ambienti, e i motori nuovi entrano in prova ogni mese
 
 - **Data:** 2026-12-05
-- **PR:** #648
+- **PR:** #649
 - **ADR:** ADR-0019, ADR-0170
 - **Temi:** flux 3 klein deroga ricette standard personaggi ambienti motori mensile testing stable card
 - **Origine:** messaggi di Jfs del 5/12: 06:38 (cmsg_019sykApdKEBBe8D8NJyiFEGGxkuPyDjjEm15kaoMUoyn8, ricette standard con FLUX 3 «in deroga alla limitazione sotto i 5 milioni») e 06:44 (cmsg_019sykApdKEBBe8D8NJyiFEGNJXne2fLG68VMcAKGum1dC, ricerca mensile di motori migliori).
