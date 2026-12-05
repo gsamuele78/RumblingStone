@@ -129,6 +129,8 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Resp: thread «Comporre le catene…» con `piattaforma`; merge del coordinatore · Dip: R-003, R-125, R-126, R-127 · Dal: 2026-11-27 · Fonte: audit 30/11 §1; prove dei job, del permesso e della ripresa a freddo prima di ogni altro lavoro (coordinatore 2/12)
   - Chiusura: la PR è verde, mergeable clean, dichiara com'è andata la revisione di Sourcery e Codex, ed è unita.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged` risponde true.
+  - Criteri:
+    - [ ] la #595 è unita su main · `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged`
 
 - [ ] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
   - Padre: A · Ordine: 31
