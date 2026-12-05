@@ -2783,8 +2783,8 @@ repo scritto con altre parole.
 - **ADR:** ADR-0015, ADR-0005
 - **Temi:** prompt media immagini audio ip opere protette artisti compositori franchise stile descrittivo etichetta ia ai-media-prompts cancello
 - **Origine:** riga del 2026-11-27 «D4, igiene IP dei prompt versionati» in `plans/CHANGELOG.md`
-- **Testo:** Lotto D4 di PIANO-LEVEL-DESIGN-E-INQUADRATURA. Jfs, sulla card dell'audit settimanale del 27/11 (D-L2), ha scelto «Riscriverli» invece di archiviare i prompt. Prima: 57 righe con titoli di opere, franchise, compositori o artisti protetti in 12 file di `campaign/ai-media-prompts/`; l'audit ne contava 31 e il piano 10 in 7 file, perché non contavano artisti e compositori. Dopo: 0. Oltre all'elenco della regex, a lettura sono usciti Lovecraftian, Khazad-dûm, Escher, Sistine Chapel, Dante's Inferno, Delacroix, Weta, «D&D» come etichetta di stile, Misty Mountains, Night Watch, Carmina Burana, Moriarty, Bram Stoker. 12 file, 128 righe aggiunte e 91 tolte, struttura, titoli e nomi dei file invariati. Nell'indice la riga che consigliava «in the style of Alan Lee» e «Frazetta lighting» è diventata la regola contraria, con le scuole pittoriche in pubblico dominio ammesse come ancora e il rimando ad ADR-0015 §5; in testata il promemoria sull'etichetta di contenuto generato da IA per ciò che esce dal repo. Il cancello è `scripts/tests/test_prompt_media_senza_ip.py`, 6 prove nella suite pytest della CI: elenco chiuso e sensibile alle maiuscole, prova che scatta sui casi veri e non sulle parole comuni («alien biology», il «warhammer» arma, «Avatar of Tiamat»), l'indice cita file che esistono, la copertina di `hype_homebrew.py` rimanda alla cartella. Il piano chiedeva anche la policy in ADR-0005: non aggiunta, perché ADR-0015 §5 («Confini IP, eredita ADR-0005») la contiene già e due fonti della stessa regola divergerebbero.
-- **Trovato nel repo:** `campaign/ai-media-prompts/` (12 file) · `scripts/tests/test_prompt_media_senza_ip.py` · `plans/PIANO-LEVEL-DESIGN-E-INQUADRATURA-SCENICA.md` D4 · `skills/REGISTRO-NORME-EDITORIALI.md` §3 · `plans/adr/ADR-0015-standard-prompt-immagine.md` §5
+- **Testo:** Lotto D4 di PIANO-LEVEL-DESIGN-E-INQUADRATURA. Jfs, sulla card dell'audit settimanale del 27/11 (D-L2), ha scelto «Riscriverli» invece di archiviare i prompt. Prima: 57 righe con titoli di opere, franchise, compositori o artisti protetti in 12 file di `campaign/ai-media-prompts/`; l'audit ne contava 31 e il piano 10 in 7 file, perché non contavano artisti e compositori. Dopo: 0. Oltre all'elenco della regex, a lettura sono usciti Lovecraftian, Khazad-dûm, Escher, Sistine Chapel, Dante's Inferno, Delacroix, Weta, «D&D» come etichetta di stile, Misty Mountains, Night Watch, Carmina Burana, Moriarty, Bram Stoker. 12 file, 128 righe aggiunte e 91 tolte, struttura, titoli e nomi dei file invariati. Nell'indice la riga che consigliava «in the style of Alan Lee» e «Frazetta lighting» è diventata la regola contraria, con le scuole pittoriche in pubblico dominio ammesse come ancora e il rimando ad ADR-0015 §5; in testata il promemoria sull'etichetta di contenuto generato da IA per ciò che esce dal repo. Il cancello è il test test_prompt_media_senza_ip.py (tolto il 4/12), 6 prove nella suite pytest della CI: elenco chiuso e sensibile alle maiuscole, prova che scatta sui casi veri e non sulle parole comuni («alien biology», il «warhammer» arma, «Avatar of Tiamat»), l'indice cita file che esistono, la copertina di `hype_homebrew.py` rimanda alla cartella. Il piano chiedeva anche la policy in ADR-0005: non aggiunta, perché ADR-0015 §5 («Confini IP, eredita ADR-0005») la contiene già e due fonti della stessa regola divergerebbero.
+- **Trovato nel repo:** `campaign/ai-media-prompts/` (12 file) · il test test_prompt_media_senza_ip.py (tolto il 4/12) · `plans/PIANO-LEVEL-DESIGN-E-INQUADRATURA-SCENICA.md` D4 · `skills/REGISTRO-NORME-EDITORIALI.md` §3 · `plans/adr/ADR-0015-standard-prompt-immagine.md` §5
 - **Fuori dal repo:** `/mnt/project-files/audit-settimanale/piani-fermi-2026-11-27/C-LEVELDESIGN-CICLO.md` (D-L2)
 - **Solo qui:** L'elenco del test è chiuso: un titolo nuovo che non c'è passa, anche se i nomi tolti a lettura (Delacroix, Sistine Chapel, Moriarty, Bram Stoker, Lovecraft, Night Watch, Escher, Weta…) sono stati aggiunti all'elenco; per questo la riga del registro è 🟡. D4 resta 🟡 nel piano e nell'INDEX finché il DM non fa la verifica a occhio (rilievo di Codex sulla #540, scelta del coordinatore). La verifica a occhio del senso visivo, seconda metà dell'accettazione, è del DM e non è fatta. Lasciati, da portare al DM senza card: «Rembrandt lighting», nome tecnico di uno schema di luce con il pittore in pubblico dominio; i nomi del canone d'origine altrui (Aegis Fang, Baruk Khazâd!, Oakenshield, Durinheart), che contano solo per un'uscita pubblica e li decide il gate d'uscita di `rumblingstone-edizione`; i nomi degli strumenti di generazione.
 
@@ -3134,7 +3134,7 @@ repo scritto con altre parole.
 - **Nodo:** R-059
 - **Temi:** level-design index percentuali allineamento piani
 - **Origine:** audit del 30/11 (DIMENTICATI), nodo R-059 del piano di ripresa.
-- **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello `test_prompt_media_senza_ip.py`) ma non conta finché il DM non verifica a occhio.
+- **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello test_prompt_media_senza_ip.py (tolto il 4/12)) ma non conta finché il DM non verifica a occhio.
 - **Verifica:** nessun lotto è avanzato dopo il 27/11 (`git log` su piano e `campaign/ai-media-prompts/` dal 27/11: solo allineamenti). Nessuna misura di codice.
 - **Questioni aperte:** la verifica a occhio di D4 (DM); C2 sul Torrione di Vedetta prima che si giochi ARC-08. Il numero MS va riverificato al merge.
 
@@ -3352,3 +3352,285 @@ repo scritto con altre parole.
 - **Verifica:** 149 test passati fra sveglia e contatore, erano 118. `tools_manifest.py --check` verde.
 - **Decisioni:** la sveglia legge anche le PR; il controllo programmato del coordinatore lancia la sveglia al posto di un elenco fisso; al cambio di coordinatore la coda si ricostruisce dalla sveglia; la sveglia continua a proporre senza eseguire, e il merge resta del coordinatore, uno alla volta nell'ordine di `posizione`.
 - **Questioni aperte:** `list_prs` troncato lascia PR fuori vista (la sveglia lo avvisa, non lo risolve); una PR senza `session_id` non si abbina a nessun thread; la sveglia propone e non esegue; la copia in `/mnt/project-files/consumi/` non conosce `--prs` finché non è reinstallata col merge (`--installa`); MS-0293 è prenotato da un'altra PR in coda, chi unisce per secondo rinumera.
+
+### MS-0294 · 2026-12-03 · R-054 ondata 2: hook e collegamenti delle quattro pagine DM dell'Anello
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** anello artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `01_Anello_S0_Originale_DM.html`, `02_Anello_S1_Due_Divinita_DM.html`, `00_Ring_Riforgiato_DM.html` (S2) e `04_Anello_S3_Caos_Ultimo_DM.html`. Le pagine dicono lo stato del gruppo dai log delle sessioni 4-6 (dono versato, Seme dissolto, Vatore non incontrato) e il caso di un gruppo nuovo, senza citare rami. 15 punti INFERRED dichiarati, fra cui il caso Armonia (D13) al Mythal, che nessuna variante di MYTHAL-FOCUS §8 copre. Nessuna pagina giocatore creata per S1 (D11).
+- **Verifica:** validate_prosa, validate_lingua, ciclo_prosa, validate_pg, controlla_marche e cricchetto_prosa senza peggioramenti. Letta a freddo e controllata dal custode del canone, rilievi applicati.
+- **Questioni aperte:** `PG/schede/artemis.yaml` non ha la Fortezza Mentale; `campaign/state.md` del ramo di gruppo ha ancora le voci §7 su Vatore/Sal, Sigillo e Marchio di Varis in contrasto con i log; provenienza dell'anello, Sfida dell'Alba contro il Seme, Zalkatar in fuga e il dono sul piè di pagina di S2 aspettano il DM. I piè di pagina e la matrice non cambiano.
+
+### MS-0295 · 2026-11-29 · Serena si prova prima di adottarla, Headroom si scarta per i thread
+
+- **Data:** 2026-11-29
+- **PR:** #548
+- **ADR:** ADR-0160 ADR-0158 ADR-0099 ADR-0019 ADR-0151
+- **Temi:** contesto serena headroom mcp licenza gpl compressione proxy compattazione thread piattaforma
+- **Origine:** riga del 2026-11-29 «Serena e Headroom valutate per ridurre il contesto dei thread» in `plans/CHANGELOG.md`
+- **Testo:** Seguito di ADR-0158. Serena 2.1.0: applicazione GPL-3.0-or-later dalla v2 (commit del 14/9/2026, prima MIT fino alla v1.7.0), SolidLSP MIT, CLA per i contributori; usarla come strumento esterno non attiva la GPL, vendorizzarla in `scripts/` sì. Già nel repo dal 2/10 (#201-203) con `.serena/project.yml` e la riga in `AGENTS.md`, attiva in OpenCode e non in Claude Code. Costo misurato avviando `serena start-mcp-server --context claude-code`: due tool da 4.406 caratteri (circa 1,1k token) più 10.018 caratteri di `initial_instructions` (circa 2,5k token, una volta per sessione), fisso circa 3,6k token. `get_symbols_overview` di `scripts/misura_contesto.py` (13.203 caratteri) ne restituisce 414, `find_symbol(main, dm.py)` 211, `find_referencing_symbols` 6,4 s al primo uso. Il repo ha 2.313 file `.md` e 632 `.py`; i 32 thread di classe C su 89 hanno 4,45 miliardi dei 13,84 di lettura dalla cache. Stima: 3,6k token per circa 23.800 chiamate dei C fanno 0,086 miliardi, +1,9% sui C e +0,6% sul totale; pareggio con una lettura intera evitata da circa 13k caratteri (circa 3,2k token a chiamata). Rischio vero: l'agente usa `Read` e `Grep`. Al primo uso scarica Pyright 1.1.403, bash-language-server con ShellCheck e marksman, quindi nei thread cloud servono domini aperti; telemetria anonima di default (`SERENA_USAGE_REPORTING=false`). Headroom 0.45.0: Apache-2.0 (pesi Kompress-v2-base compresi), ma la scheda dei pesi ammette due fonti non commerciali nel 4,78% del corpus senza nominarle; pre-1.0, telemetria beacon di default (`HEADROOM_BEACON=off`), versione Enterprise a pagamento. Funziona come proxy (`headroom wrap claude` imposta `ANTHROPIC_BASE_URL`), ma nei thread cloud il processo `claude` lo lancia l'harness con `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST=1`, quindi non si può avvolgere dall'interno. Prova offline con `compress()` senza il modello di testo: grep 8.787 → 6.558 token (-25%), JSON 9.796 → 7.067 (-28%), file Python, ADR markdown, `git log --stat`, `ls -la` e `pytest --collect-only` (14.288 token) 0%. Decisione proposta: Serena non scartata né adottata, A/B dopo il 2/12 alle 07:00 UTC (`claude -p` al limite fino ad allora) con soglia di costo fisso 4k token, tre compiti su codice, due ripetizioni per braccio, somma di `cache_read`, `cache_write` e output, adozione con almeno -5% sul codice e nessun peggioramento sui contenuti, canale unstable; Headroom scartata per i thread, da riaprire solo con un `ANTHROPIC_BASE_URL` proprio per il processo principale. Misura del 3/12 sugli output di `rumblingstone-tools`: 90 tool Python eseguiti senza argomenti, 29 sopra i 500 caratteri, `compress()` 171.637 → 170.896 token (-0,4%), variante scartata; questione aperta (non decisa): `memoria_storica` senza argomenti stampa 538.649 caratteri e il tetto di 256 KiB del server MCP lo taglia ma lascia passare un output grande. Segnalato come da verificare: `CLAUDE_CODE_AUTO_COMPACT_WINDOW` vale 500000 nell'ambiente di processo di questo thread e 250000 in `.claude/settings.json` (MS-0250 aveva misurato che il settings vince con `claude -p /context --settings`).
+- **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` · `.serena/project.yml` · `AGENTS.md` · `scripts/misura_contesto.py`
+- **Solo qui:** le misure di Serena e Headroom sono state fatte nel thread, fuori dal repo; la prova di Headroom non ha usato il modello di testo e non ha misurato l'effetto sui prefissi di cache; `LICENSES.md` dell'addestramento dei pesi di Headroom non è stato letto (ADR-0019); la discussione #969 di Headroom (token non compressi con abbonamento Pro) è riportata, non verificata; i 23.800 chiamate dei thread C sono una stima.
+
+
+### MS-0296 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-153
+- **Temi:** ingresso piano ripresa a freddo AGENTS MEMORIA claude-progetto tetto regole
+- **Origine:** prova a freddo R-127 (3/12), lacuna 1; via del coordinatore 3/12 12:58.
+- **Testo:** un coordinatore nuovo che seguiva le istruzioni del repo non arrivava al piano: `AGENTS.md` non lo nominava, `MEMORIA.md` solo nelle righe di cronologia, il CLAUDE.md dei thread nemmeno. Le tre porte nominano ora il registro e i comandi `--rientro`, `--ordine`, `--stato`.
+- **Verifica:** `test_piano_ripresa.py::Ingresso`; `memoria.py --check` e `regole_claude.py --check` verdi.
+- **Questioni aperte:** il tetto delle regole sempre caricate è salito da 13.713 a 13.940 caratteri con `--forza`: è una scelta da confermare, la alternativa è togliere altrettanto dal nucleo. «In corso» di `MEMORIA.md` è fermo a ottobre e spetta al thread dell'audit.
+
+### MS-0297 · 2026-12-03 · Le cifre delle armate seguono ARMATE-SYNC: Starsong +120, Dauth +300, Ghostlord +1.000
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **Nodo:** R-151
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar armate starsong dauth ghostlord scenari
+- **Origine:** tre card di Jfs del 3/12; thread R-151.
+- **Testo:** Jfs ha scelto, per ognuna, il valore di ARMATE-SYNC: Starsong +120 (100 ranger e 20 gufi, dal TESTO dell'alleanza), Dauth +300 (tre file), Ghostlord +1.000. Armate-CALCOLI e COMPOSIZIONE si allineano. Derivati: Worst ~11.300 (5,1:1), difensori Ottimale 3.220 e Leggendario 3.820, massimo dei condizionali 1.620. La rivolta dei loxo non era un conflitto: −480 è la taglia del contingente, l'effetto è −150.
+- **Verifica:** `python3 scripts/gate_locale.py --pre-push`, 58 passi verdi.
+- **Questioni aperte:** il 9.940 contro 9.400 è risolto con il ricalcolo degli scenari di CALCOLI §6 dalla base 8.390 del ledger (la card diceva 8.490: da dire a Jfs); `state.yaml`, state.md e il dossier hanno ancora le cifre vecchie, in attesa della card; Fase 0 «T-1» in ARMATE-SYNC; convoglio Dauth Day 33/36 e Torre Day 30/35. Il numero MS-0297 è provvisorio fino al merge.
+
+### MS-0298 · 2026-12-03 · Gli indizi e gli echi per PG entrano nella prosa pura dell'hook (R-006, prima metà)
+
+- **Data:** 2026-12-03
+- **PR:** #510
+- **ADR:** ADR-0146 ADR-0158
+- **Temi:** vincolo skill hook prosa pura HINT ECHI schede PG indizi echi
+- **Origine:** card cmsg_019sykApdKEBBe8D8NJyiFEG8p46Es2vSw8cEZTqs8mFiY, risposta di Jfs del 3/12
+- **Testo:** Il P2 che Codex aveva trovato sulla #510: l'hook `vincolo_skill.py` non fermava la scrittura di file di indizi ed echi senza la skill di stile, perché `PROSA_PURA` non li nominava. Su card Jfs ha scelto «Solo le schede per PG», la consigliata: il modello copre `homebrew/sessione-*/NN-HINT-*.md` e `NN-ECHI-*.md`, cioè i 12 file letti dal giocatore. Le tre tabelle DM `CONSEGUENZE-ECHI` restano file misti, dove l'hook guarda solo se il testo nuovo ha un box. Misura: `git ls-files | grep -E "HINT|ECHI"` dà 15 file.
+- **Questioni aperte:** la seconda metà di R-006, il file temporaneo di `cricchetto_prosa.py` che perde il contesto del modulo PF1e.
+
+### MS-0299 · 2026-12-03 · R-155: i motori GPU gratuiti si orchestrano con uno scheduler piccolo e nostro
+
+- **Data:** 2026-12-03
+- **PR:** #614
+- **ADR:** ADR-0167
+- **Temi:** gpu orchestratore kaggle modal lightning zerogpu scheduler failover token skypilot dstack controllo settimanale
+- **Origine:** riga del 2026-12-03 «R-155 (proposto come «R-050b»)» in `plans/CHANGELOG.md`
+- **Testo:** Il confronto cieco di R-050 ha bisogno di una GPU e i motori gratuiti hanno regole diverse (Kaggle 30 ore a settimana, Modal 30 $ al mese con carta, Lightning 5 crediti, ZeroGPU 5 minuti al giorno). Jfs ha scelto un orchestratore con adattatori dietro una sola interfaccia e uno scheduler piccolo nostro, non SkyPilot né dstack: SkyPilot non ha Kaggle né Lightning e lavora su VM, dstack chiede un server con stato. Lo scheduler filtra per VRAM, durata e quota, ordina per costo e coda e ripiega sul motore successivo; un confronto cieco ha il motore fisso e non ripiega mai. I token stanno in un file di Jfs fuori dal repo. Il controllo settimanale rilegge poche pagine di quote e propone su card, senza cambiare niente.
+- **Trovato nel repo:** `scripts/gpu_orchestra.py` · `scripts/tests/test_gpu_orchestra.py` · `plans/adr/ADR-0167-i-motori-gpu-gratuiti-si-orchestrano-con-uno-scheduler-piccolo-e-nostro.md`
+- **Solo qui:** il nome «R-050b» non è leggibile dal registro del piano (`RE_NODO` vuole `R-\d+`), quindi il nodo è R-155 con `Dip: R-050`. Le quote nei profili sono stime scritte nel codice: Modal 2.430 minuti dal listino (30 $ a 0,74 $ l'ora) e Lightning 380 minuti con un credito a un dollaro, non verificato.
+- **Verifica:** `python3 -m pytest scripts/tests/test_gpu_orchestra.py -q` passa (42 test, senza rete, con adattatori finti e un guardiano sul socket).
+- **Questioni aperte:** nessun adattatore è mai stato eseguito su un servizio vero; Kaggle è letto dall'aiuto della CLI 2.2.5; Modal è scritto dalla conoscenza dell'SDK; Lightning è scheletro e ZeroGPU bozza; nessun tempo GPU misurato; il controllo settimanale non è agganciato a un job pianificato (comando pronto: `python3 scripts/gpu_orchestra.py controllo-settimanale --salva`).
+
+### MS-0300 · 2026-12-03 · R-117, primo lotto: `memoria_storica.py` ha un tetto di default sull'uscita
+
+- **Data:** 2026-12-03
+- **PR:** #617
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** memoria storica uscita tetto limite pagina token contesto thread mcp json
+- **Origine:** richiesta del coordinatore del 3/12, dopo la misura del thread Serena: lanciare `memoria_storica.py` senza argomenti costava circa 135.000 token di contesto.
+- **Testo:** `--limite N` mostra le N voci più recenti (10 per il testo e per `--json`, 50 per `--elenco`, 0 = tutte); `--pagina P` va alle voci prima (1 = le più recenti). Quando taglia, una riga in testa e una in coda dicono quante voci ci sono; in `--json` l'uscita è solo l'array, tetto 10 anche con `--elenco`, senza avviso nemmeno su stderr perché il server MCP accoda lo stderr allo stdout e il JSON non si leggerebbe più (trovato dalla revisione di Sourcery); `--limite` e `--pagina` entrano negli argomenti del manifest, così anche il server MCP può sfogliare. `--limite 0 --pagina 2` esce 2. `--check`, `--confronta-memoria`, `--tetto-memoria` e le funzioni importate da altri moduli non cambiano. Lo standard seguito è quello di `gh ... list --limit`, `journalctl -n`, `git log -n`. L'aggiornamento è nell'ADR-0127, senza ADR nuovo perché i numeri da 0167 sono presi da PR aperte.
+- **Verifica:** caratteri d'uscita prima e dopo: nessun argomento 548.662 → 16.341, `--json` 1.131.465 → 33.477, parola `memoria` 154.407 → 23.888, `--elenco` 23.481 → 4.495, `--tema memoria` 25.570 invariato (non taglia). 40 test in `test_memoria_storica.py` (erano 18), 110 con custode e coda, 42 su manifest e MCP.
+- **Decisioni:** il tetto è di default e si alza con `--limite 0`; il tetto del server MCP (`TETTO_OUTPUT`, 256 KiB) non si tocca in questo lotto.
+- **Questioni aperte:** il tetto MCP: un `--limite 0 --json` oltre 256 KiB arriva ancora troncato e non valido. Il nodo R-117 resta `[ ]`: gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti.
+
+### MS-0301 · 2026-12-03 · R-054 ondata 3: hook e collegamenti di Collana e Durik
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** collana durik artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `00_Collana_S0_I_Semi_DM.html`, `01_Collana_Radicata_DM.html`, `02_Durik_Guardiano_di_Pietra_DM.html`, `03_Collana_S2_Fiorita_DM.html` e `04_Collana_S3_Foresta_che_Cammina_DM.html` (cartella `PG/Artefatti/Artefatti-Pg/Hella/`). La S0 resta solo DM per scelta: la matrice dice che allo stadio 0 la Collana non esisteva (r.77-78), quindi niente pagina giocatore. Le revisioni dei piè di pagina (r3, r6, r3, r4, r4) non sono alzate, come nella #583; se alzarle è una decisione aperta con il coordinatore. 10 punti INFERRED, due per pagina, scritti come domande per il DM. Fonti: i log delle sessioni 4-6 e `state.md` stanno solo sul ramo di gruppo, la scheda del prezzo del debito sta fuori dal repo (`/mnt/project-files`). Deroga R-100 dichiarata come nelle PR precedenti.
+- **Verifica:** misure uguali prima e dopo: validate_prosa, validate_lingua (13 avvisi di virgolette dritte, già presenti), ciclo_prosa 0 segnalazioni su 5 pagine, validate_pg, controlla_marche, cricchetto_prosa, `test_versioni_artefatti.py` 5 passed. Il cricchetto non vede prosa nuova in questi HTML. Prosa passata da autore, lettore a freddo e custode del canone.
+- **Questioni aperte:** fuori perimetro, non toccate. `state.md` di main è indietro (Hella morta, E-07g assente); `state.md` del ramo di gruppo cita «DEF-4 §1-bis», che non esiste (le sezioni vere sono la Scena 5 e il §7). P1A §4 contro D17 (1d4 Treant, GS 8). P2B §4.1 contro §2-bis (il rito viene prima di Dauth). P3-MYTHAL-FOCUS, PG 1 e PG 4, contro il log 4 (dono di deflessione, −1 CA, slot pieni). P1B e P1C hanno ancora quattro semi, e «Damarath» è il vecchio nome di Rethmar. La sezione «Ramo C» di Durik è superata dal quarto ramo. Un riferimento a `P1B-COMPLETO.md`, che sta in `-maps.md`. HOOKS-Hella §2.5, giorno 25.
+
+### MS-0302 · 2026-12-03 · R-054 ondata 4: hook e collegamenti dei Bracieri, duplicati della scheda 05 in _ARCHIVIO
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** bracieri artefatti hook pagine-dm archivio duplicati tordek
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti); coordinatore, 3/12, per i duplicati.
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `Tordek/00_Bracieri_S0_Dormienti_DM.html`, `04_Bracieri_Gemelli_Scheda_PG_Fuoco_DM.html`, `05_Bracieri_Gemelli_Scheda_PG_Completa_DM.html` e `06_Bracieri_S3_Chiavi_della_Forgia_DM.html`. Solo aggiunte (+18, +16, +23, +19 righe nel diff finale; +18/+17/+25/+21 prima della revisione di lettura). Nessuna pagina giocatore toccata. 12 punti INFERRED con domanda e base: 5 in S0, 2 in 04, 2 in 05, 3 in 06.
+- **Decisioni:** (1) i due duplicati «05_..._Completa Final.html» e «copy 2.html» passano con `git mv` in `Tordek/_ARCHIVIO/duplicati-05-2026-12-03/`, scelta del coordinatore e reversibile; i rimandi sono corretti in `ARTEFATTI-MATRICE-VERSIONI.md` r.208, `05b_Bracieri_Salto_Fiammeggiante.md` r.98 e `ARTEFATTI-AUDIT-POTERI-2026-09-25.md` r.254. I rimandi dei piani storici ai duplicati restano com'erano. (2) Hook solo nelle pagine DM, come nelle ondate 1b-3. (3) Revisioni degli artefatti non alzate, come nella #583. (4) Fauci di Palude nel 1372 è il discendente di quello del viaggio a mille anni fa (ARC-08). (5) La tiefling salvata di `02_...` r.14 è Ysolde, poi Therysol: INFERRED, da confermare con Jfs.
+- **Verifica:** `validate_prosa --documenti` 0 oltre soglia sui cinque file; `ciclo_prosa` 0; `validate_lingua` 715 file, 0 refusi; `controlla_marche --base origin/main` ok; `test_versioni_artefatti.py` 5 passati; `cricchetto_prosa` 0 file peggiorati. La matrice delle versioni non registra i contenuti degli hook e cambia solo per i duplicati.
+- **Questioni aperte:** il dono versato (DEF-4 r.3797-3798 e log della sessione 4 dicono sì, `campaign/state.md` r.380 no); requisito di attacco dei Bracieri con BAB +10 (Guerriero 4/Monaco 9) contro +11; Rihan, ex githzerai o umano della cella Zhentarim di Dauth; l'offerta di Varis contro il requisito della fede (sigillo); chi ha letto Xal'thor; Clock dell'Orbe e orologio della Chiave, un contatore o due; chi prende l'orologio in ARC-10, che non ha ancora un file. Le incongruenze fuori perimetro sono nel file di coda `memoria-storica-coda/Allineare la scheda della Corona allo stadio 3.md`.
+- **Trovato nel repo:** `PG/Artefatti/Artefatti-Pg/Tordek/_ARCHIVIO/duplicati-05-2026-12-03/` · `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md`
+- **Solo qui:** il confronto dei duplicati con la «Completa» (58 righe diverse per «Final», 843 per «copy 2») è stato fatto nel thread; il numero MS è provvisorio fino al merge della #618, che usa MS-0295 già occupato su main.
+### MS-0303 · 2026-12-03 · R-154: `--stato` e `--ordine` nominano lo stesso prossimo nodo
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-154
+- **Temi:** piano_ripresa stato ordine pronti rientro visto
+- **Origine:** prova a freddo R-127 (3/12), lacune 2 e 3: `--stato` nominava R-005, `--ordine` R-142; R-142 e R-143 risultavano pronti con la PR già su main.
+- **Testo:** i «Prossimi pronti» di `--stato` erano la lista di `metriche()` in ordine di id e troncata a 6, con R-144 già `[~]`. Ora sono ordinati con `chiave_ordine` (il campo `Ordine`), senza i `[~]`, e i nodi con una PR entrata senza «Chiude: sì» stanno in una riga a parte. `--ordine` li marca nella sequenza concordata. `stato()` e `ordine()` prendono `lavoro` da `lavoro_in_git`; senza git (clone non leggibile) si comportano come prima.
+- **Verifica:** due test nuovi (classe `StatoEOrdine`); sul registro vero `--stato` dà R-125, R-126, R-127, R-081, R-005, R-006 e `--ordine` ha lo stesso inizio, con R-142 marcato «serve il Visto».
+- **Questioni aperte:** il numero MS-0303 è provvisorio (MS-0296 è di R-153, #602, su main): chi unisce per secondo rinumera. L'elenco di `--stato` mostra ancora R-081, R-005 e R-006 oltre R-127: seguono `Ordine`, non sono un errore.
+
+### MS-0304 · 2026-12-03 · Serena non si adotta in Claude Code, resta in OpenCode
+
+- **Data:** 2026-12-03
+- **PR:** #620
+- **ADR:** ADR-0168 ADR-0160 ADR-0158 ADR-0099
+- **Temi:** contesto serena mcp piattaforma prova misura thread
+- **Origine:** riga del 2026-12-03 «Prova A/B di Serena in Claude Code» in `plans/CHANGELOG.md`
+- **Testo:** Prova prevista dal punto 2 di ADR-0160, eseguita il 3/12 con Claude Code 2.1.335, sonnet, `claude -p` in stream-json, tre bracci su worktree di main (A senza Serena, B con Serena 2.1.0, C con Serena e un'istruzione a usarla, `ToolSearch` consentito) e quattro compiti sul codice. Esecuzioni 28, jsonl conservati 22 (A 8, B 6, C 8); i 6 del braccio C mancanti sono stati sovrascritti. Medie in token sui conservati, T1 A 113.996, B 114.182, C 114.296; T2 229.438, 229.688, 172.085; T3 357.681, 355.031, 360.080; T4 A 268.580, C 204.786. B contro A tra -0,7% e +0,2%; C contro A +0,3%, -25,0%, +0,7%, -23,8%. Nessun tool di Serena chiamato, quindi i cali del C sono variazione di percorso (T2 quattro turni invece di cinque, T4 scarto doppio dentro A). Costo di avvio identico (36.400 token), istruzioni MCP da 87 a 140 token, tool differiti: +53 token fissi, non 3,6k. Serena riscrive `.serena/project.yml` a ogni avvio. Costo della prova 2,95 dollari sui 22 jsonl. Verdetto: regola di ADR-0160 non soddisfatta, Serena resta in OpenCode. Il titolo della squash di #548 dice ADR-0159 ma il file è ADR-0160.
+- **Trovato nel repo:** `plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md` · `plans/esperimenti/serena-ab-2026-12-03/MISURE.md` · `AGENTS.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
+- **Solo qui:** i jsonl grezzi (2,7 MB) stanno in `/mnt/project-files/serena-ab-2026-12-03/grezzi/`, non nel repo; i 6 run del C sovrascritti non hanno traccia oltre il conteggio degli strumenti; le soglie del contatore durante la prova (settimana 0,36-0,37, cinque ore 0,39-0,46).
+- **Questioni aperte:** l'effetto della sola frase «non leggere file interi» sul consumo, senza Serena, con almeno 5 ripetizioni per braccio; qualità dei risultati non confrontata; file piccoli e un solo modello.
+
+### MS-0305 · 2026-12-03 · «Parti da grep» non fa risparmiare token: nessun effetto misurabile, la frase non si adotta
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0160
+- **Nodo:** R-016
+- **Temi:** serena grep contesto token prova ab prompt-di-sistema misura
+- **Origine:** richiesta del coordinatore, come controllo senza Serena al confronto di ADR-0160.
+- **Testo:** due bracci senza Serena, A di controllo e G con la frase «cerca con Grep il nome del simbolo e leggi solo l'intervallo di righe che serve». Quaranta run su quattro compiti di codice in `scripts/misura_contesto.py`, sonnet, stesso commit `6f038ac6`. Totale A 4.812.630, G 4.721.647 token (-1,9%), IC95 bootstrap da -10,1% a +5,6%: nessun effetto affidabile. Venti run su venti corretti per braccio. T1 e T2 pari (+0,1% e +0,2% di mediana), T3 -1,2% di mediana (la media -15,7% viene da un valore di A a 540.900), T4 +23,9% di mediana, peggio con G. La frase non si adotta come regola; non si conclude che `grep` sia peggio di altro.
+- **Verifica:** tabella, distribuzioni e comando di rilancio in `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`; grezzi (4,9 MB) in `/mnt/project-files/serena-ab-2026-12-03/grep/grezzi/`, fuori dal repo.
+- **Questioni aperte:** cinque ripetizioni, un solo modello, compiti sintetici su un file; la causa del +23,9% di T4 non è cercata (due run a campione non confermano l'ipotesi del `sed`). Il confronto con Serena è nell'esperimento della #620, non qui. Il numero MS-0305 è provvisorio fino al merge.
+
+### MS-0306 · 2026-12-03 · Il cricchetto della prosa legge il file nel suo sistema, anche PF1e (R-006, seconda metà)
+
+- **Data:** 2026-12-03
+- **PR:** #510
+- **ADR:** ADR-0146 ADR-0155
+- **Temi:** cricchetto prosa PF1e contesto file temporaneo rilevatori sistema
+- **Origine:** secondo P2 trovato da Codex sulla #510, riga 44-50 di `scripts/cricchetto_prosa.py`
+- **Testo:** `conteggi(rel, testo)` scriveva il testo in una cartella temporanea fuori dal repo. I rilevatori di `punteggio_mqm.RILEVATORI` leggono il percorso, e `validate_prosa.controlla_caratteristiche` usa `sistema_di(rel)` solo se la radice del repo è fra i genitori del file: per il Drappo di Tarsilia (PF1e) le abilità come «Percezione» venivano contate contro il 3.5, e il cricchetto poteva dare un falso rosso o un falso verde. Ora il file temporaneo sta nella cartella di `rel`, con prefisso `.cricchetto-`, e si toglie in ogni caso; se la cartella non esiste (file nuovo in cartella nuova) resta la cartella temporanea. Misura: `test_il_contesto_pf1e_arriva_al_rilevatore` rosso prima (0 contro 1), verde dopo.
+- **Questioni aperte:** nessuna per R-006.
+
+### MS-0307 · 2026-12-03 · R-117, secondo lotto: la classifica delle uscite e due tetti in più
+
+- **Data:** 2026-12-03
+- **PR:** #625
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** uscita tetto limite token contesto thread misura_contesto memoria_custode coerenza_campagna trascrizioni
+- **Origine:** il primo lotto (MS-0300, PR #617) lasciava aperto quali altri script pesassero sul contesto; la chiusura di R-117 chiede che l'elenco venga da `misura_contesto.py`, non a occhio.
+- **Testo:** `misura_contesto.py --uscite` legge le trascrizioni locali e ordina gli script per caratteri di uscita. Attribuisce l'uscita solo ai segmenti di comando che eseguono lo script, ha la colonna `in_catena`, avvisa se una trascrizione è tagliata e conta i file e le righe scartati. `memoria_custode.py cerca` in testo mostra 5 risultati per fonte; `--json` resta intero, perché l'agente `custode-memoria` lo legge. `coerenza_campagna.py fatti` mostra 10 blocchi e mette sempre `contraddizioni_totali` nel JSON. Codici d'uscita invariati; `--limite` negativo esce 2. `sveglia_coordinatore` e `contatore_token` restano fuori di proposito: la loro uscita la consuma il coordinatore.
+- **Verifica:** 438 trascrizioni locali di questa sandbox. Prima della correzione dell'attribuzione la classifica era sovrastimata: `sveglia_coordinatore` 266.000 caratteri, tutti da `cat` del sorgente (ora fuori dai primi quindici), `verifica_px` da 162.000 a 58.000. Primi dieci corretti: `memoria_custode` 195.898, `fase1` 151.005, `coerenza_campagna` 123.482, `validate_docs` 77.002, `memoria_storica` 76.897, `sincronia_giocato` 66.695, `misura_craft` 60.571, `verifica_px` 58.150, `tools_manifest` 43.796, `gate_locale` 33.169. `memoria_custode cerca tetto` 14.069 → 3.344 caratteri; `coerenza_campagna fatti` 10.990 → 4.683. 153 test passati nei tre file di test; `tools_manifest.py --check` verde.
+- **Decisioni:** il tetto riguarda l'uscita in testo; dove un agente legge il JSON, il JSON resta intero. Nessun ADR nuovo: l'aggiornamento resta nell'ADR-0127.
+- **Questioni aperte:** lo split dei comandi è testuale e non un parser di shell; `xargs`, `find -exec` e `-m` non sono riconosciuti; una catena è attribuita intera al primo script. La misura viene da una sola sandbox, non da trascrizioni di tavolo. Senza tetto restano `fase1`, `validate_docs`, `sincronia_giocato` e `misura_craft` (lotto 3); R-117 resta `[ ]`. Il primo lotto è MS-0300 (PR #617, su main).
+### MS-0308 · 2026-12-03 · R-152, secondo seguito: rami, card e registro dei giri, con una Action che controlla la sveglia
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** sveglia coordinatore rami commit card inoltra riproponi registro giri allarme repository_dispatch issue arco07
+- **Origine:** Jfs, 3/12 22:53-22:59, al coordinatore: l'arco 07 non si completa mai, «metti a posto lo script della sveglia», «quando rispondo comunica le risposte a chi le aspetta», «sono solo parole o ci sono davvero controlli?»; card delle 22:59: Action oraria che apre una issue nella stessa PR, routine ogni 20 minuti dopo il merge.
+- **Testo:** sui dati della sera (fixture `scripts/tests/fixtures/sveglia-2026-12-03/`) la sveglia saltava l'arco 07 perché il thread scriveva messaggi, anche se il ramo della #601 era fermo da 573 minuti; la #623, verde da 145 minuti, mancava da `list_prs` troncato; le quattro scelte di Jfs sull'arco 07 non erano mai arrivate al thread. Ora `--git` legge i rami con `gh api` (anche le PR fuori da `list_prs`), `--letture` le card da `read_thread`; azioni nuove `riavvia`, `chiudi`, `inoltra`, `riproponi`, etichetta «via o rispondi». Il registro dei giri tiene solo chiavi e orari; `--eseguite` segna i gesti fatti, il giro dopo dà `non_eseguita` e `allarme` oltre 40 minuti. `sveglia-giro.yml` (repository_dispatch, artefatto di 7 giorni) e `sveglia-controllo.yml` (ogni ora, issue «Sveglia del coordinatore ferma»).
+- **Verifica:** 170 test fra sveglia e contatore, erano 149; la classe `TestDatiVeri3Dicembre` trova i tre casi sulla fixture.
+- **Decisioni:** il registro della routine sta in `/mnt/project-files/consumi/giri.jsonl`; verso GitHub va solo la coda, come artefatto, mai un commit su main; il controllo orario fallisce chiuso (senza artefatto apre la issue).
+- **Questioni aperte:** permesso di `repository_dispatch` verificato con il token di questo thread (POST di prova, 204), non ancora dalla routine; card della chat di progetto non coperte da `inoltra`; routine ogni 20 minuti da creare dopo il merge, con `--installa` della sveglia.
+
+
+### MS-0309 · 2026-12-03 · R-054: DES di Thorik, base 14 → 12 con la Corona → 10 dopo il rito
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** thorik des corona smeraldo artefatti schede
+- **Origine:** Jfs, 3/12 22:39 UTC, scelta A sulla card «Quale DES ha Thorik dopo Corona e rito dello Smeraldo?».
+- **Testo:** le pagine Corona a due e tre gemme (giocatore e DM) dicevano «DES 10 di partenza, 8 con la Corona, 6 dopo il rito»; sulla carta del DM la base è 14 e `PG/schede/thorik.yaml` r.16 ha già base 14, attuale 10. Corrette le quattro righe in `02_Corona_2_Gemme*.html` e `03_Corona_3_Gemme*.html` («14 di partenza, 12 con la Corona, 10 dopo il rito»); i −4 al punteggio e i −2 al modificatore restano. In `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` r.153 il «10 → 8» citato da P1 resta come storia, con una nota sui numeri della carta.
+- **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_lingua` 0 refusi.
+- **Altre scelte di Jfs, 3/12 22:41-22:42 UTC:** Lythiel e due ranger a Rethmar con rituale completato e ringraziamento diretto, senza amicizia (`04_Collana_S3_Foresta_che_Cammina_DM.html`); divinazione di Saraah la mattina dopo l'arrivo, Giorno 23 con Tempestas e 26 a piedi (già nella pagina 03).
+- **Scorciatoia di Tempestas (22:46 UTC, seconda card):** Hella più tre compagni, come HOOKS-Hella-SacredForest r.106 e `01_Collana_Radicata_DM.html`; `Bestiario/png/Tempestas/Tempestas.md` r.85 dice «fino a 4 alleati» come limite dell'incantesimo: resta come tetto tecnico, non come offerta.
+- **Questioni aperte:** la +4 CAR resta su card; `_ARCHIVIO/pagine-v1-2026-09-25/02_Corona_2_Gemme_DM.html` dice ancora 10 di partenza, non toccato (archivio).
+- **Trovato nel repo:** `PG/schede/thorik.yaml` r.13-16 · `plans/esperimenti/p16-inferred-2026-11-04/SCHEDE-PG-CARTA.md`
+
+### MS-0310 · 2026-12-03 · R-155: il controllo settimanale dei motori GPU entra nel job del lunedì
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** gpu orchestra controllo settimanale piano lunedi workflow
+- **Origine:** card a Jfs (3/12 22:36), scelta «Sì, nel job del lunedì» (consigliata); le altre erano «Solo a comando» e «Ogni due settimane».
+- **Testo:** il job `lunedi` di `piano.yml` lancia `python3 scripts/gpu_orchestra.py controllo-settimanale` dopo il riepilogo di inattività e ne aggiunge rapporto e proposte a `riepilogo.md`, che finisce nella issue «Stato del piano». Senza `--salva`: nel runner non scrive nel repo. L'uscita 1 (ci sono proposte) non fa fallire il job.
+- **Verifica:** `test_piano_ripresa.py` verde (95); YAML valido. Il passo non è provato su un runner vero: gira al primo lunedì dopo il merge.
+- **Questioni aperte:** il controllo usa un euristico a righe sulle pagine di quote e sul feed di SkyPilot; GPU Finder e computeprices non sono ancora fonti verificate. R-155 resta aperto fino alla prova su Kaggle.
+
+### MS-0311 · 2026-12-03 · R-155: Modal e Lightning escono dall'orchestratore, Kaggle provato
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** gpu orchestra kaggle modal lightning carta di credito
+- **Origine:** Jfs, 3/12 22:52: «non voglio motori che vogliono la mia carta di credito». Il kernel R-050 non era in coda: era completo (6 immagini su 6, 1.220 s su due T4 da 15 GB; 25-50 s a 1536x864 e 42-47 s a 2304x1296 con il distillato, 358-376 s con il base; picco 9,4-13,3 GB).
+- **Testo:** tolti dall'orchestratore le classi `Modal` e `Lightning` e la cartella delle app Modal; restano Kaggle e ZeroGPU (bozza). Un test esige `costo=0` per ogni motore predefinito. ADR-0167 emendata (regola 8), piano, indici e manifest aggiornati.
+- **Verifica:** 43 test verdi. `lancia`, `stato`, `scarica` su Kaggle con un kernel minimo e il token di Jfs: esito completo, `prova.txt` scaricato, stato `scaricato`. Il kernel R-050 grande era stato inviato a mano con la CLI, non da `lancia`.
+- **Questioni aperte:** `usato_min` nello stato è la durata stimata, non misurata; ZeroGPU non provato; il numero MS-0311 è provvisorio, chi unisce per secondo rinumera.
+
+### MS-0312 · 2026-12-04 · D4 annullato: i prompt media tornano con i riferimenti di stile alle opere
+
+- **Data:** 2026-12-04
+- **PR:** —
+- **ADR:** ADR-0015
+- **Temi:** prompt media immagini ip opere protette stile ripristino ai-media-prompts d4
+- **Origine:** messaggio di Jfs del 2026-12-04 (cmsg_019sykApdKEBBe8D8NJyiFEGSKLd6xdsLwKsTdNv55xGcN)
+- **Testo:** Jfs ha chiesto di ripristinare lo stile con le opere protette, perché con prompt solo descrittivi il motore «allucina di più». Revert del commit 76d76b8b (MS-0247, entrato con la #540): 12 file di `campaign/ai-media-prompts/` come prima del 27/11; tolti il test test_prompt_media_senza_ip.py (tolto il 4/12) e la sua norma. MS-0247 resta come storia di una scelta superata.
+- **Trovato nel repo:** `campaign/ai-media-prompts/` · `skills/REGISTRO-NORME-EDITORIALI.md` · `plans/PIANO-LEVEL-DESIGN-E-INQUADRATURA-SCENICA.md` D4
+- **Solo qui:** restano in vigore ADR-0015 §5 riga 93 («mai `by <nome>` né in the style of <artista vivente>»), `skills/rumblingstone-art-direction/SKILL.md` riga 70 e `skills/rumblingstone-mapmaking/references/stile-illustrazione-handout.md` riga 71, preesistenti a D4: non toccate, da decidere con Jfs se vanno allentate.
+- **Questioni aperte:** la prova a occhio che motivava D4 (resa dei prompt riscritti) cade con l'annullamento. Il numero MS è definitivo dopo il riallineo a main.
+### MS-0313 · 2026-12-03 · ADR-0160 è superata in parte da ADR-0168
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0160
+- **Nodo:** R-016
+- **Temi:** serena headroom contesto adr stato
+- **Origine:** richiesta di Jfs via coordinatore: segnare ADR-0160 come superata in parte dall'ADR-0168.
+- **Testo:** lo stato di ADR-0160 passa da «proposta» a «superata in parte da ADR-0168 (2026-12-03)». Restano validi il punto 3 (Headroom scartata per i thread, con le sue misure) e il punto 4 (la finestra di compattazione da verificare). Sono superati i punti 1 e 2, cioè il piano A/B di Serena, e la stima di 3,6k token fissi: il costo reale misurato è circa +53 token. La questione aperta di ADR-0168 sulla sola frase di istruzione è segnata chiusa dalla #622 (-1,9%, IC95 da -10,1% a +5,6%, nessun effetto affidabile). Le righe di `docs/INDEX.md` e `plans/INDEX.md` sono allineate.
+- **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md` · `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`
+- **Questioni aperte:** resta da guardare la finestra di compattazione effettiva (`misura_contesto.py --ultima`).
+
+### MS-0314 · 2026-12-04 · R-152, terzo seguito: bozze per scelta e CI del ramo nella sveglia
+
+- **Data:** 2026-12-04
+- **PR:** —
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** sveglia coordinatore bozze_per_scelta bozza via ci git list_prs registro giri
+- **Origine:** coordinatore, 4/12 00:41 UTC, dopo il giro delle 00:40: «Approvo le due correzioni: un elenco di PR in bozza per scelta, che per ora contiene #424, #559 e #601, e la CI presa prima da --git. Fai una PR piccola che emenda ADR-0166, e mettila in coda dopo la #615.»
+- **Testo:** il giro delle 00:41, il primo con la copia reinstallata dopo la #630, ha dato cinque `via`; tre erano per bozze che Jfs tiene di proposito (#424 aspetta una serata trascritta, #559 le classi di ARC-08, #601 il DEF-0A dell'arco 07), e la #629 era verde in `list_prs` ma rossa nel ramo. `bozze_per_scelta` (default `[424, 559, 601]`) salta il `via` per quelle PR finché restano bozze, e le mette fra i saltati; il controllo sta dopo `chiudi` e `riavvia`, che valgono lo stesso (messo prima, toglieva il riavvio della #601 sulla fixture del 3/12). La CI di `--git` sostituisce quella di `list_prs` quando differisce, con una riga nelle prove. Poi, approvato dal coordinatore alle 01:23 dopo il giro delle 01:21: `--eseguite` rifiutava `via:#629`, pendente e non trovata, e per quella chiave non segnava nemmeno le altre tre; ora accetta trovate e pendenti, e `--check-giri` ignora le pendenti segnate.
+- **Verifica:** 182 test fra sveglia e contatore, erano 170; `TestBozzePerScelta` (10 test), due test nuovi in `TestGiri`, `TestDatiVeri3Dicembre` invariata.
+- **Decisioni:** l'elenco è un dato di configurazione, non una lettura delle card: una PR uscita dalla bozza riprende il `via` da sola, una bozza nuova va aggiunta a mano.
+- **Questioni aperte:** il numero MS-0314 è provvisorio, chi unisce dopo altre PR rinumera; la copia in `/mnt/project-files/consumi/` va reinstallata con `--installa` dopo il merge.
+
+### MS-0315 · 2026-12-04 · Deroga ad ADR-0019 per FLUX 3 Image Klein, provata con i riquadri
+
+- **Data:** 2026-12-04
+- **PR:** —
+- **ADR:** ADR-0019
+- **Temi:** flux 3 klein riquadri bbox posizionamento licenza deroga kaggle fogli ciechi
+- **Origine:** messaggio di Jfs del 2026-12-04 05:21 UTC (cmsg_019sykApdKEBBe8D8NJyiFEG53xpguZFPrTAYgrfd5ffwK): «provalo tanto non faremo mai 5 milioni di ricavi quindi vai in deroga alla adr in questo caso grazie»
+- **Testo:** FLUX 3 Image Klein accetta nel prompt una tabella di elementi con `bbox` `[y_min, x_min, y_max, x_max]` su griglia 0-1000 (nodo `Flux3LayoutPrompt` di ComfyUI: didascalia con `<id>` più array JSON, scrivibile a mano senza upsampler). Licenza FLUX Kommunity v1.0, in conflitto con ADR-0019 §1: deroga scritta come §1-bis, solo per questo modello, con gli obblighi della licenza. Prova su Kaggle T4 (kernel rs-r050-f3k, ComfyUI master, pesi int8-convrot dal mirror aperto `ml-resources/flux-3-image-klein-comfy`, sha256 verificati): 12 su 12, 45-55 s a immagine a 1536x864, picco 11,4 GB; bf16 gira ma 330-390 s.
+- **Trovato nel repo:** `plans/adr/ADR-0019-licenza-dei-pesi-non-del-software.md` §1-bis
+- **Solo qui:** il repo ufficiale dei pesi chiede l'accettazione con account (HF_TOKEN non usato); lettura non cieca: mercato centrato, anello, fiume a destra e otto cavalieri in tutte le 12, anche nei due testi senza riquadri; script e fogli in `/mnt/project-files/ambienti-flux-r050-2026-12-03/f3k/`.
+- **Questioni aperte:** il giudizio dei fogli ciechi è di Jfs; resta da vedere se i riquadri aggiungono qualcosa a FLUX 3 nudo. Il numero MS è provvisorio fino al riallineo.
+
+### MS-0316 · 2026-12-04 · R-152, quarto seguito: la scala dei modelli sale per errori e torna al minimo
+
+- **Data:** 2026-12-04
+- **PR:** #635
+- **ADR:** ADR-0158
+- **Nodo:** R-152
+- **Temi:** scala modelli sforzo effort registro condiviso coordinamento giri errori updatedInput
+- **Origine:** Jfs, 4/12 09:04: «se non c'è miglioramento misurato ritorna al livello più basso, magari usa lo script che dovrebbe calcolare lo sforzo minimo, e se ci sono errori salire di livello»; 09:07: «si sale se ci sono errori, finita la parte del task si ritorna al livello minimo disponibile per il task». Via del coordinatore alle 09:05 per i punti a, b e c; il punto d (far scegliere l'hook) resta a Jfs.
+- **Testo:** `scala_modelli.py` era su main dal 27/11 ma registrava solo il modello, un gradino dopo l'ultima esecuzione fallita, su un registro locale che muore col container. Ora lo sforzo sale prima del modello, un gradino per esecuzione fallita di fila, e una riuscita riporta al minimo del task; il registro va in `/mnt/project-files/consumi/scala-modelli.jsonl`; il riepilogo conta, dopo un fallimento, se l'esecuzione seguente allo stesso gradino è riuscita o fallita; `--coordinamento` misura gli errori del coordinatore dal registro dei giri.
+- **Verifica:** 38 test, erano 12; verificatore `sviluppatore` con due 🔴 chiusi (un mount che solleva fuori dal try, «🔴 aperti: 0» contato come fallimento); registro locale 48 chiamate, 0 salite; giri reali fino alle 09:04, 0,417 errori per giro, poi 0.
+- **Decisioni:** sforzo prima del modello perché costa meno; `max` fuori dalla scala, sul banco R-020 non ha mai migliorato; finché l'hook non sceglie, l'esecuzione dopo un fallimento gira allo stesso gradino, ed è proprio questo che misura se la salita servirebbe.
+- **Questioni aperte:** card sbagliate e rimandi entrano solo scritti a mano in `--errori`; la card per il punto d va a Jfs quando il registro condiviso avrà coppie fallimento-esecuzione.
