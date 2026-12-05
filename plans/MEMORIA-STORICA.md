@@ -3884,10 +3884,39 @@ repo scritto con altre parole.
 - **Questioni aperte:** I tre test del motore PDF passano a vuoto senza PDF in `data/input`. I 39 `.sh` del livello T partono con comandi finti: non è la prova che lavorino con GPU, distrobox o rete veri. I 4 esenti (`avvia_languagetool`, `activate`, `one_click_setup`, `setup_ai`) hanno solo shellcheck e `bash -n`. La soglia del 40% e `plans/copertura-ci-misura.json` si rigenerano a mano con `--misura-da`. Il nodo R-161 non esisteva nel piano e l'ho aggiunto qui; i numeri R-158..R-160 non sono su main e potrebbero essere di altri rami.
 - **Solo qui:** la docstring di `misura_resa_appresa.py` è la fonte dei 700 MB di pesi.
 
-### MS-0336 · 2026-12-05 · R-032: la misura dei plugin ha un `--check` e il criterio della v1.2.0 è vero
+### MS-0336 · 2026-12-05 · R-174: il README e l'indice citano ogni cartella e ogni modulo autonomo
+
+- **Data:** 2026-12-05
+- **PR:** #669
+- **ADR:** ADR-0173
+- **Nodo:** R-174
+- **Temi:** documentazione readme stand-alone primo-livello documentazione_allineata cricchetto rilascio 1.1.0
+- **Origine:** Jfs, 5/12: il README è vecchio, non cita le tre stand-alone e dopo la 1.1.0 si aspettava tutta la documentazione aggiornata.
+- **Testo:** `documentazione_allineata.py` (ADR-0153) riconosce la cartella di primo livello e il modulo di `10-stand-alone/` e li cerca nel README, con la barra finale o fra apici inversi; un nome in prosa non conta, corto o lungo, e «Calce» non cita «Calce PF1e». Rilievi di Sourcery: fratelli da tutte le cartelle, errori di git propagati, submodule anche in `10-stand-alone/`, `--attiva` attento a cartelle e moduli nuovi. README, `docs/INDEX.md`, AGENTS.md e `RILASCIO.md` aggiornati; il blocco del bot (#666, #667) intatto.
+- **Verifica:** `--debito` 111 con l'estensione e il README fermo, 106 dopo (tetto invariato); regole sempre caricate 13940, al tetto (una prima versione del blocco in AGENTS.md arrivava a 14248); `piano_ripresa.py --check` integro, 140 punti (la riga di `plans/INDEX.md` diceva 135).
+- **Decisioni:** estendere lo script esistente invece di scriverne uno (una norma, un rilevatore); niente criterio nuovo in `plans/milestone.json` per ora.
+- **Questioni aperte:** il controllo non guarda i file di primo livello (MEMORIA.md, CENSIMENTO-*, PIANO-*.md, sistemi.toml). Citare una cartella non prova che la sua descrizione sia ancora vera.
+- **Solo qui:** causa: i controlli guardavano agenti, script, workflow, hook e ADR, mai cartelle né stand-alone.
+
+### MS-0337 · 2026-12-05 · R-138: il job che allinea EarlRagnar78 esiste, scrive solo lassù e si innesca da workflow_run
 
 - **Data:** 2026-12-05
 - **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione allineamento earlragnar78 release stable auto-merge workflow_run dati personali vincolo scrittura app
+- **Origine:** Jfs, 5/12: dopo la v1.1.0 l'altro repository non risultava allineato; stesso giorno, vincolo di scrivere solo su EarlRagnar78/Rumblingstone, e sì all'esecuzione del nodo.
+- **Testo:** la causa era l'assenza del job: `distribuzione.yml` ha solo `dry_run` e la riga R-138 era `[ ]`. `scripts/distribuzione_allinea.py` controlla tag stable e dati personali, costruisce un commit sopra il `main` di destinazione con l'albero del tag tranne `.github/`, lo spinge su `allineamento/<tag>`, apre la PR e accende l'auto-merge in squash (se la PR è già «clean», la unisce subito). Il vincolo di scrittura sta in `permissions: contents: read`, nel token dell'App limitato a un repo e in `vincolo_sola_destinazione` e `_scrivi`. L'innesco è `workflow_run` su «Release», perché `release: published` non parte per le release create con `GITHUB_TOKEN`; dopo una release la scrittura richiede `DISTRIB_ABILITATA=true`.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (13 test al momento della stesura; 30 dopo le correzioni di Sourcery, 47 dopo la seconda revisione di correttezza e sicurezza, ADR-0162 addendum). Non è girato su GitHub.
+- **Decisioni:** `.github/` resta quello di destinazione, così i workflow di sviluppo e i segreti `DISTRIB_*` non vanno lassù e all'App non serve il permesso `workflows`; gli indirizzi non anonimi nel tag fermano il job, con elenco rivisto in `plans/distribuzione-email-ammesse.txt`; il log dice quanti sono, non quali.
+- **Correzioni dopo Sourcery:** `@anthropic.com` esente solo come `noreply@`; dispatch solo da main e tag = release pubblicata; innesco anche se fallisce il solo job `notes`; 404 su `releases/latest` = niente da distribuire; strumento marcato scrittore nel manifest; `main` ricontrollato prima di scrivere e archivio accettato se antenato di `main`; PR riusata solo se unica su `main` della destinazione; chiusura delle PR `allineamento/*` superate; `gia_allineato` sull'albero voluto; `scrive` dall'esito reale.
+- **Seconda revisione (correttezza e sicurezza):** tag più vecchio dell'ultima stable rifiutato (workflow con `releases/latest` e `sort -V`, script con i tag locali) salvo `consenti_vecchio`/`--consenti-vecchio`, e tag che deve stare sulla storia di main; `chiudi_altre` solo per tag strettamente minori e anche se già allineato; `_sha_ramo` e `main` convertono KeyError/TypeError e stampano sempre il JSON con l'esito parziale; `main` ricontrollato dopo il push e prima del merge di ripiego, che passa `sha`; push con `--force-with-lease`; PR senza `base.repo` ferma il job; bozza (404 su `releases/tags`) esce pulita con `exit 0`; `^noreply@` senza voce ridondante; job solo se `github.repository == 'gsamuele78/RumblingStone'`; l'ADR scrive come precondizioni da verificare su GitHub che la seconda App non sia installata su gsamuele78 e che l'environment `piano` limiti i rami a main.
+- **Questioni aperte:** i file binari non sono controllati e non si leggono EXIF né metadati dei PDF; i conteggi dei commit su storie non imparentate non sono significativi; l'auto-merge può essere bloccato da controlli o approvazioni obbligatorie su EarlRagnar78. Restano fuori, per scelta, la concorrenza `distribuzione` e il filtro `ESCLUSI`/`*license*` del guardiano; il ripiego sul merge dipende ancora dalla parola «clean» nell'errore GraphQL (coperto da test). L'esecuzione sulla v1.1.0 aspetta il merge e il via del coordinatore; il nodo si chiude dopo il primo allineamento con `behind_by` 0.
+
+### MS-0338 · 2026-12-05 · R-032: la misura dei plugin ha un `--check` e il criterio della v1.2.0 è vero
+
+- **Data:** 2026-12-05
+- **PR:** #670
 - **ADR:** ADR-0152 (addendum)
 - **Nodo:** R-032
 - **Temi:** misura plugin regole check soglia milestone v1.2.0 scelte dichiarate riscontro srd

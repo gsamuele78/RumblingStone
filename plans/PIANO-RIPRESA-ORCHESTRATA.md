@@ -635,6 +635,15 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Chiusura: `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` e `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` sono su `main`, rimandate dal README e da `docs/INDEX.md`; ogni modo di `piano_ripresa.py` e ogni job di `piano.yml` vi è nominato (lo prova la classe `TestGuida`). La guida dichiara che il test dei diagrammi Mermaid controlla parola chiave e parentesi e non la sintassi: finché R-081 non compila i diagrammi, il limite resta scritto. Si chiude con il Visto della PR che la porta su `main`.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k TestGuida` passa (4 prove).
 
+- [ ] **R-174** Il README e l'indice della documentazione citano ogni cartella di primo livello e ogni modulo di `10-stand-alone/`, e la CI boccia una cartella nuova che nessuno cita
+  - Padre: H · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 16:36 (il README non cita le tre stand-alone e dal rilascio 1.1.0 si aspettava la documentazione completa); coordinatore 5/12; ADR-0153 · Budget: 15
+  - Chiusura: `scripts/documentazione_allineata.py` (ADR-0153) riconosce due tipi nuovi, la cartella di primo livello e il modulo di `10-stand-alone/`, e li cerca nel `README.md` (con `--rispetto-a` per le cartelle aggiunte da una PR, con `--debito` per quelle già scoperte); una cartella si conta citata solo con la barra finale se il nome è corto, e «Calce» non vale per «Calce PF1e». Il README ha la tabella delle cartelle con `10-stand-alone/`, `converters/` e `asset-esterni/`, la sezione «I moduli autonomi» con i quattro moduli, e `docs/INDEX.md` la sezione «Moduli autonomi»; AGENTS.md descrive le stand-alone com'è oggi; `docs/how-to/RILASCIO.md` ha il passo che lancia il controllo prima del tag. Il blocco del README scritto dal bot (#666, #667) non si tocca. Limite dichiarato: il controllo non guarda i file di primo livello (MEMORIA.md, CENSIMENTO-*, PIANO-*.md, sistemi.toml).
+  - Misura: prima `--debito` dava 111 con l'estensione e il README fermo (5 lacune: `asset-esterni/`, `converters/` e tre stand-alone), dopo 106 come il tetto di `plans/debito-documentazione.json`; `python3 -m pytest scripts/tests/test_documentazione_allineata.py -q` passa; `python3 scripts/documentazione_allineata.py --debito --check` esce 0.
+  - Criteri:
+    - [ ] il controllo trova cartelle e stand-alone non citate e passa quando sono citate · `python3 -m pytest -q scripts/tests/test_documentazione_allineata.py`
+    - [ ] il debito resta al tetto dopo l'aggiornamento del README · `python3 scripts/documentazione_allineata.py --debito --check`
+    - [ ] le regole sempre caricate restano sotto il tetto · `python3 scripts/regole_claude.py --check-tetto`
+
 ## 9-quater. Ondata I · Gli automatismi del grafo e i messaggi di rientro
 
 Richiesta di Jfs del 2026-12-02: il piano si regge da solo, e dove il lavoro può deviare l'automatismo manda un
@@ -827,6 +836,12 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 11 · Canale: unstable · Resp: `piattaforma` con `sviluppatore`, ok di Jfs su card per l'installazione dell'App · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:16, 13:26, 13:30) · Budget: 60
   - Chiusura: EarlRagnar78/Rumblingstone, account di Jfs, tiene solo l'ultima release stable; gsamuele78 tiene tutto lo sviluppo e tutte le release, e in caso di conflitto vince gsamuele78. A ogni release stable un job apre su EarlRagnar78 una PR il cui albero è quello del tag, costruito come un commit sopra il main di EarlRagnar78 (fast-forward, senza conflitti), con merge automatico. Prima della prima PR il job crea su EarlRagnar78 il ramo `archivio/pre-allineamento` dal suo `main`, se non esiste già (i suoi 15 commit e il suo stato restano lì; i 1.254 commit di gsamuele78 non si spostano), poi si misura la divergenza (commit avanti e indietro, storia in comune) e la PR dichiara in anticipo i file che sovrascrive; il job rifiuta di partire se il tag contiene dati personali (stesso controllo del repo pubblico). Servono: l'App installata su EarlRagnar78/Rumblingstone con Contents e Pull requests in scrittura, un ruleset con i controlli minimi e l'auto-merge acceso in Settings, General; i passi stanno in una card di Jfs con l'opzione consigliata. ADR-0162 scrive la regola e la nota `fork-e-upstream` della memoria si aggiorna.
   - Misura: `gh api repos/EarlRagnar78/Rumblingstone/compare/main...<tag>` (con il token dell'App) dà `behind_by` 0 dopo l'allineamento; `grep -c "EarlRagnar78" .github/workflows/*.yml` trova il job.
+  - Stato 2026-12-05: aperto. Il codice (`scripts/distribuzione_allinea.py`), i test e il workflow `distribuzione-allinea.yml` sono nella PR; l'esecuzione sulla v1.1.0 aspetta il merge e il via del coordinatore. Il sì di Jfs del 5/12 c'è, con il vincolo di scrivere solo su EarlRagnar78 (addendum di ADR-0162). Dopo la revisione di Sourcery e quella di correttezza e sicurezza i test sono 47; restano da verificare su GitHub l'installazione della seconda App e i rami dell'environment `piano` (addendum di ADR-0162). Il nodo si chiude con il `Visto` dopo il primo allineamento riuscito, quando `behind_by` vale 0.
+  - Criteri:
+    - [x] lo script di allineamento e i suoi test passano · `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py`
+    - [x] il workflow nomina la destinazione e non scrive su gsamuele78 · `grep -c "contents: read" .github/workflows/distribuzione-allinea.yml`
+    - [x] lo strumento è nel manifest · `python3 scripts/tools_manifest.py --check`
+    - [ ] la v1.1.0 è allineata su EarlRagnar78 (`behind_by` 0, dopo il merge e il via del coordinatore)
 
 - [ ] **R-139** Ogni richiesta nuova entra nel piano da sola: `piano_ripresa.py --colloca`
   - Padre: I · Ordine: 13 · Canale: unstable · Resp: `sviluppatore` · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:42) · Budget: 50
@@ -929,6 +944,38 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] i 39 `.sh` del livello T partono con i comandi finti e arrivano al loro errore · `python3 -m pytest -q scripts/tests/test_sh_con_finti.py`
     - [x] il job `copertura-script` è nel workflow · `grep -q "copertura-script:" .github/workflows/ci.yml`
     - [ ] il job `copertura-script` perde `continue-on-error` dopo 14 giorni di verde su main (2026-12-19) · `! awk '/^  copertura-script:/{f=1} f&&/continue-on-error/{print;exit}' .github/workflows/ci.yml | grep -q .`
+
+- [ ] **R-162** Secondo asse delle immagini: video e audio generati, misurati come le immagini
+  - Padre: I · Canale: unstable · Resp: `art-director` con `sviluppatore`, poi `autore-documenti` · Dip: R-050 · Dal: 2026-12-05 · Fonte: verifica del PDF «Confronto AI multimodale Kaggle vs Gemini» (RAPPORTO.md in `/mnt/project-files/multimodale-kaggle-gemini-2026-12-05/`), seconda verifica chiesta da Jfs il 5/12, via del coordinatore 5/12 10:19 · Budget: 15 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: R-163, R-164, R-165 e R-166 sono chiusi o fermati con il motivo scritto; un ADR dice quali motori video e audio restano, con licenza dei pesi (ADR-0019), misura e voto cieco di Jfs (ADR-0093). Vincoli di tutto il ramo: solo Kaggle e ZeroGPU, mai servizi che chiedono la carta; nessuna opera protetta nei prompt; le immagini dei PG non vanno su Kaggle senza il sì di Jfs; le uscite restano in `/mnt/project-files/` e non entrano nel canone.
+  - Misura: non verificabile: il nodo raccoglie i quattro figli e si chiude con loro; lo script di misura comune non esiste ancora.
+  - Criteri:
+    - [x] i nodi R-162…R-166 sono nel piano e il registro è integro · `python3 scripts/piano_ripresa.py --check`
+    - [ ] R-163 chiuso: la baseline Gemini di Jfs è arrivata · `grep -q '^- \[x\] \*\*R-163\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] R-164 chiuso, anche con il fallimento misurato · `grep -q '^- \[x\] \*\*R-164\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] R-165 chiuso · `grep -q '^- \[x\] \*\*R-165\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] R-166 chiuso o fermato con il motivo · `grep -q '^- \[x\] \*\*R-166\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] un ADR dice quali motori video e audio restano · `grep -lq 'R-162' plans/adr/*.md`
+
+- [!] **R-163** Baseline Gemini per video e musica: 6 clip Omni e 6 brani Lyria generati a mano da Jfs
+  - Padre: I · Resp: Jfs per la generazione, poi `art-director` · Dip: — · Dal: 2026-12-05 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJd64R3gYzA9PVxRd9s4Z1z · Fonte: scelta di Jfs sulla card («Sì, video e audio»), via del coordinatore 5/12 10:19 · Budget: 10 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: lo zip `baseline-gemini-r163.zip` e il registro compilato sono in `/mnt/project-files/baseline-gemini-r163/`, generati con la scheda `SCHEDA-BASELINE-GEMINI-R163.md` (sei scene del Drappo di Tarsilia, nessun personaggio giocante, una generazione per prompt). Le uscite portano SynthID e non entrano nel repo.
+  - Misura: non verificabile: la generazione è manuale nell'app Gemini e il numero di clip Omni al giorno del piano Plus non ha una fonte; il nodo si chiude quando lo zip c'è.
+
+- [ ] **R-164** Video su Kaggle T4: prima Wan, poi Kandinsky, da provare con rischio alto
+  - Padre: I · Canale: unstable · Resp: `sviluppatore` con `art-director` · Dip: — · Dal: 2026-12-05 · Fonte: via del coordinatore 5/12 10:19 («da provare, rischio alto su T4»); README di Wan 2.2 (almeno 24 GB anche con l'offload), Kandinsky 6 Lite in bf16 con encoder Qwen2.5-VL, che la T4 non esegue in modo nativo · Budget: 25 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: la prima prova è di fattibilità. Per ogni motore, un kernel Kaggle carica i pesi e prova a generare V1 della scheda R-163; l'esito atteso è un fallimento (memoria esaurita o bf16 non supportato), e si scrive misurato: VRAM di picco, RAM, secondi, errore letterale. Solo se un motore genera una clip si passa alla qualità (VBench sulle dimensioni che girano su T4, distanza DINOv2 dalla tavola) e al confronto con R-163. Se falliscono entrambi, il nodo si chiude con il fallimento misurato e il video resta a Gemini.
+  - Misura: non verificabile: lo script della prova di fattibilità non esiste ancora; il kernel passa da `scripts/gpu_orchestra.py` (R-155) quando l'adattatore Kaggle regge.
+
+- [ ] **R-165** Musica su Kaggle T4 con ACE-Step 1.5, primo candidato per l'audio
+  - Padre: I · Canale: unstable · Resp: `sviluppatore` con `art-director` · Dip: — · Dal: 2026-12-05 · Fonte: via del coordinatore 5/12 10:19 («ACE-Step resta il primo candidato»); pesi `ACE-Music/Ace-Step1.5` su Hugging Face · Budget: 20 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: i sei prompt M1-M6 della scheda R-163 generati su Kaggle, un brano da 30 secondi ciascuno, con seme, tempo e VRAM annotati; licenza dei pesi letta all'origine e registrata (ADR-0019); misura CLAP sull'aderenza al prompt e FAD fra il gruppo ACE-Step e il gruppo Lyria, dichiarato indicativo con sei campioni; voto cieco di Jfs.
+  - Misura: non verificabile: lo script di generazione e misura non esiste ancora, e il confronto aspetta lo zip di R-163.
+
+- [ ] **R-166** Effetti sonori con Stable Audio 3 Small SFX, dopo la licenza
+  - Padre: I · Canale: unstable · Resp: `sviluppatore` con `art-director` · Dip: R-165 · Dal: 2026-12-05 · Fonte: verifica del 5/12 (567.573.761 parametri; Stability Community License con soglia di 1 M$ di ricavi) · Budget: 15 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: quando il nodo parte si apre una card a Jfs sulla licenza (soglia di 1 M$, obblighi di attribuzione); con il suo sì, gli effetti d'ambiente delle sei clip di R-163 generati su Kaggle e confrontati con l'audio delle clip Gemini (CLAP, ascolto cieco). Con il no, il nodo si chiude e gli effetti restano a Stable Audio Open o a nessun motore.
+  - Misura: non verificabile: la scelta sulla licenza non è ancora fatta e lo script non esiste.
 
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 
