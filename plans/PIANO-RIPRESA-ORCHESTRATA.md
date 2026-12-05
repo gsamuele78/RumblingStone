@@ -299,7 +299,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [ ] **R-172** Regole complete, lotto 11: parametro `motore`, variante `rumblingstone` e registro delle ibride
   - Padre: D · Resp: thread di rilascio con `regolista` e `sviluppatore` · Dip: R-030 · Dal: 2026-12-05 · Fonte: ADR-0126 (D-B, D-B-bis, D-B-ter), addendum del 2026-12-05; scelta di Jfs del 5/12 («completa i lotti che mancano»)
-  - Chiusura: `verifica_scheda.py` e il server MCP accettano `motore` = srd35 | dnd35 | pf1e | rumblingstone; con il motore vincolato un elemento di un altro sistema è una violazione; la variante `rumblingstone` sceglie il più forte per elemento intero e scrive il sistema sulla scheda; le forme ibride stanno in `sistemi/rumblingstone/dati/ibride.toml` e una non registrata è una violazione anche nella variante. Misura prima e dopo sul Bestiario.
+  - Chiusura: `verifica_scheda.py` e il server MCP accettano `motore` = srd35 | dnd35 | pf1e | rumblingstone; con il motore vincolato un elemento di un altro sistema è una violazione; la variante `rumblingstone` sceglie il più forte per elemento intero e scrive il sistema sulla scheda; le forme ibride stanno in il file `ibride.toml` della variante (da creare) e una non registrata è una violazione anche nella variante. Misura prima e dopo sul Bestiario.
   - Misura: `python3 scripts/verifica_scheda.py --motore pf1e Bestiario/mostri/ --json` e il confronto con main dichiarati nella PR; `python3 -m pytest -q scripts/tests/test_verifica_scheda.py` passa con i test nuovi.
 
 - [ ] **R-173** Regole complete, lotto 9: psionici, invocazioni, manovre e gli altri sottosistemi
