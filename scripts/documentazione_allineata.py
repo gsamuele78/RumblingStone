@@ -167,16 +167,17 @@ def citato(nome: str, testo: str) -> bool:
 def citata_cartella(nome: str, testo: str, fratelli: "tuple[str, ...]" = ()) -> bool:
     """La cartella è nominata intera, anche con %20 al posto degli spazi.
 
-    Un nome corto (PG, docs) vale solo con la barra finale: «PG» da solo è una
-    parola di gioco. Un nome che è l'inizio di un altro («Il Giardino di Sale e
-    Calce» e «… PF1e») non vale dove quel testo è il nome del fratello più
-    lungo (`fratelli`: i nomi delle cartelle dello stesso livello): ognuno va
-    nominato per sé. Una frase che prosegue («Calce è un modulo») vale.
+    Serve una citazione esplicita: il nome con la barra finale (`PG/`, un
+    link) o scritto da solo fra apici inversi (`00_Red Hand Of Doom`).
+    «PG» o «Calcestruzzo» in una frase o in un titolo sono prosa, non una
+    cartella. Un nome che è l'inizio di un altro
+    («Il Giardino di Sale e Calce» e «… PF1e») non vale dove quel testo è il
+    nome del fratello più lungo (`fratelli`: tutte le cartelle dello stesso
+    livello): ognuno va nominato per sé.
     """
-    coda = r"/" if len(nome) < 8 else r"(?![\w-])"
     lunghi = [f for f in fratelli if f != nome and f.startswith(nome)]
     for forma in {nome, nome.replace(" ", "%20")}:
-        for m in re.finditer(rf"(?<![\w-]){re.escape(forma)}{coda}", testo):
+        for m in re.finditer(rf"(?<![\w-]){re.escape(forma)}/|`{re.escape(forma)}`", testo):
             if not any(testo.startswith(v, m.start())
                        for f in lunghi for v in (f, f.replace(" ", "%20"))):
                 return True
@@ -194,7 +195,10 @@ def scoperti(radice: Path, elementi: "list[tuple[str, str, str, str]]") -> "list
     """Gli elementi (tipo, percorso, nome, indice) che il loro indice non cita."""
     testi: "dict[str, str]" = {}
     out = []
-    fratelli = {t: tuple(n for tt, _, n, _ in elementi if tt == t) for t in TIPI_CARTELLA}
+    primo, moduli = cartelle_di_oggi(radice) if any(e[0] in TIPI_CARTELLA for e in elementi) else ([], [])
+    tutte = {"cartella": primo, "standalone": moduli}
+    fratelli = {t: tuple(dict.fromkeys([*tutte[t], *(n for tt, _, n, _ in elementi if tt == t)]))
+                for t in TIPI_CARTELLA}
     for tipo, percorso, nome, indice in elementi:
         if indice not in testi:
             testi[indice] = _leggi(radice, indice)
@@ -205,27 +209,36 @@ def scoperti(radice: Path, elementi: "list[tuple[str, str, str, str]]") -> "list
     return out
 
 
+def _modulo(modo: str, percorso: str) -> "str | None":
+    """Il nome del modulo se `percorso` sta o è sotto `10-stand-alone/`: una cartella, o un gitlink."""
+    parti = percorso.split("/")
+    if parti[0] != STANDALONE or len(parti) < 2 or parti[1].startswith("."):
+        return None
+    return parti[1] if len(parti) >= 3 or modo == "160000" else None
+
+
 def cartelle_di_oggi(radice: Path) -> "tuple[list[str], list[str]]":
-    """(cartelle di primo livello, moduli di 10-stand-alone) tracciati in git."""
-    try:
-        righe = _git(radice, "ls-files", "-z", "--stage").split("\0")
-    except ErroreUso:
-        return [], []
+    """(cartelle di primo livello, moduli di 10-stand-alone) tracciati in git.
+
+    Un errore di git sale come `ErroreUso`: una lista vuota direbbe «nessuna cartella».
+    """
+    righe = _git(radice, "ls-files", "-z", "--stage").split("\0")
     # «modo sha stadio<TAB>percorso»; un submodule (modo 160000) è una cartella senza file sotto
     voci = [r.split("\t", 1) for r in righe if "\t" in r]
     nomi = [(info.split()[0], p) for info, p in voci]
     primo = {p.split("/", 1)[0] for modo, p in nomi
              if ("/" in p or modo == "160000") and not p.startswith(".")}
-    moduli = {p.split("/")[1] for _, p in nomi
-              if p.startswith(STANDALONE + "/") and p.count("/") >= 2 and not p.split("/")[1].startswith(".")}
+    moduli = {m for modo, p in nomi if (m := _modulo(modo, p))}
     return sorted(primo), sorted(moduli)
 
 
 def cartelle_a(radice: Path, ref: str) -> "tuple[set[str], set[str]]":
-    """Lo stesso di `cartelle_di_oggi`, com'era in `ref`."""
+    """Lo stesso di `cartelle_di_oggi`, com'era in `ref` (alberi e gitlink)."""
     def elenco(albero: str) -> "set[str]":
-        return {n for n in _git(radice, "ls-tree", "-d", "--name-only", "-z", albero).split("\0")
-                if n and not n.startswith(".")}
+        righe = _git(radice, "ls-tree", "-z", albero).split("\0")
+        # «modo tipo sha<TAB>nome»: `tree` è una cartella, `commit` un gitlink; `blob` è un file
+        return {n for info, _, n in (r.partition("\t") for r in righe if "\t" in r)
+                if info.split()[1] in ("tree", "commit") and not n.startswith(".")}
     try:  # senza 10-stand-alone/ in `ref` ogni modulo è nuovo; ogni altro errore si dice
         moduli = elenco(f"{ref}:{STANDALONE}")
     except ErroreUso:
@@ -324,7 +337,7 @@ ADR_INDIETRO = 3
 TIPI_ATTIVANO = ("agente", "workflow", "hook", "cartella", "standalone")
 # Quale indice raccoglie quali tipi, per la regola (d).
 TIPI_DELL_INDICE = {INDICE_AGENTI: ("agente",), INDICE_SCRIPT: ("script", "workflow"),
-                    INDICE_HOOK: ("hook",), ARCHITETTURA: ("adr",)}
+                    INDICE_HOOK: ("hook",), INDICE_CARTELLE: TIPI_CARTELLA, ARCHITETTURA: ("adr",)}
 _DATA = re.compile(r"\*\*Data\*\*:\s*(\d{4}-\d{2}-\d{2})")
 
 
@@ -354,7 +367,7 @@ def _data_adr(radice: Path, f: Path) -> "dt.date | None":
 
 
 def _aggiunti_dal(radice: Path, dal: dt.date) -> "dict[str, list[str]]":
-    """Per tipo, gli elementi entrati da `dal` in poi (file aggiunti e hook nuovi)."""
+    """Per tipo, gli elementi entrati da `dal` in poi (file aggiunti, hook, cartelle e moduli nuovi)."""
     out: "dict[str, list[str]]" = {}
     nomi = _git_o_niente(radice, "log", f"--since={dal.isoformat()}T00:00:00", "--diff-filter=A",
                          "--no-renames", "--name-only", "--format=", "HEAD").split()
@@ -365,7 +378,12 @@ def _aggiunti_dal(radice: Path, dal: dt.date) -> "dict[str, list[str]]":
         elif re.match(rf"^{vd.CARTELLA_ADR}/ADR-\d{{4}}[^/]*\.md$", p):
             out.setdefault("adr", []).append(p)
     prima = _git_o_niente(radice, "rev-list", "-1", f"--before={dal.isoformat()}T00:00:00", "HEAD").strip()
-    if prima:  # senza un commit prima del periodo (clone shallow) gli hook non si giudicano
+    if prima:  # senza un commit prima del periodo (clone shallow) hook e cartelle non si giudicano
+        primo, moduli = cartelle_di_oggi(radice)
+        primo_prima, moduli_prima = cartelle_a(radice, prima)
+        for tipo, _, nome, _ in elementi_cartelle([n for n in primo if n not in primo_prima],
+                                                  [n for n in moduli if n not in moduli_prima]):
+            out.setdefault(tipo, []).append(f"{nome}/" if tipo == "cartella" else f"{STANDALONE}/{nome}/")
         vecchi = set(script_degli_hook(_git_o_niente(radice, "show", f"{prima}:{SETTINGS}") or "{}"))
         nuovi = [n for n in script_degli_hook(_leggi(radice, SETTINGS)) if n not in vecchi]
         if nuovi:
@@ -408,7 +426,8 @@ def attivazione(radice: Path, oggi: dt.date) -> dict:
     # (b) agenti, workflow e hook scoperti
     b = [s for s in d["scoperti"] if s["tipo"] in TIPI_ATTIVANO]
     if b:
-        motivi.append(f"(b) {len(b)} elementi scoperti di tipo agente, workflow o hook")
+        motivi.append(f"(b) {len(b)} elementi scoperti di tipo agente, workflow, hook, "
+                      "cartella o modulo autonomo")
         lavoro += [{"file": s["indice"], "cosa": f"citare `{_nome(s)}` ({s['percorso']})"} for s in b]
     # (c) ARCHITETTURA indietro
     citato_fino = d["architettura"]["ultimo_adr_citato"] or "0000"

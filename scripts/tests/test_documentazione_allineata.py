@@ -312,15 +312,46 @@ class TestCartelle(_ConCartella):
         assert "10-stand-alone/Calcestruzzo/" in out
         assert "10-stand-alone/Calcestruzzo PF1e/" not in out
 
-    def test_un_nome_citato_in_una_frase_vale(self) -> None:
-        """Il nome seguito da una parola vale, se nessun fratello più lungo lo contiene."""
-        assert da.citata_cartella("Calcestruzzo", "Calcestruzzo è un modulo.")
+    def test_un_nome_lungo_vale_solo_con_la_barra(self) -> None:
+        """Un nome da 8 caratteri citato come prosa o titolo non è una citazione."""
         assert da.citata_cartella("Calcestruzzo", "[x](10-stand-alone/Calcestruzzo/a.md)")
-        assert not da.citata_cartella("Calcestruzzo", "Calcestruzzo PF1e è un modulo.",
-                                      ("Calcestruzzo", "Calcestruzzo PF1e"))
+        assert da.citata_cartella("Calcestruzzo", "`Calcestruzzo/`")
+        assert da.citata_cartella("Calcestruzzo", "| 01 | `Calcestruzzo` |")
+        assert not da.citata_cartella("Calcestruzzo", "`Calcestruzzo PF1e`", ("Calcestruzzo PF1e",))
+        assert da.citata_cartella("Calcestruzzo", "10-stand-alone/Calcestruzzo%20x/ e Calcestruzzo/")
+        assert not da.citata_cartella("Calcestruzzo", "Calcestruzzo è un modulo.")
+        assert not da.citata_cartella("Calcestruzzo", "## Calcestruzzo\n*Calcestruzzo*")
+        assert not da.citata_cartella("Calcestruzzo", "Calcestruzzo PF1e/", ("Calcestruzzo PF1e",))
         assert not da.citata_cartella("Calcestruzzo", "Calcestruzzo%20PF1e/", ("Calcestruzzo PF1e",))
-        assert da.citata_cartella("Calcestruzzo", "Calcestruzzo PF1e e Calcestruzzo.",
-                                  ("Calcestruzzo PF1e",))
+
+    def test_i_fratelli_sono_tutte_le_cartelle_del_livello(self) -> None:
+        """Una cartella nuova, prefisso di una sorella già citata in prosa, non passa."""
+        r, _ = self.repo
+        _scrivi(r, "10-stand-alone/Calcestruzzo PF1e/a.md", "x\n")
+        self._readme(r, "*Calcestruzzo PF1e* è un modulo.\n")
+        base = _commit(r, "sorella in prosa")
+        _scrivi(r, "10-stand-alone/Calcestruzzo/a.md", "x\n")
+        _commit(r, "nuova, prefisso della sorella")
+        codice, out = _esegui("--rispetto-a", base, "--radice", str(r))
+        assert codice == 1 and "10-stand-alone/Calcestruzzo/" in out
+
+    def test_un_errore_di_git_non_diventa_una_lista_vuota(self) -> None:
+        """Fuori da un repo git `cartelle_di_oggi` dice l'errore, non «nessuna cartella»."""
+        fuori = self.tmp / "non-un-repo"
+        fuori.mkdir()
+        with self.assertRaises(da.ErroreUso):
+            da.cartelle_di_oggi(fuori)
+        assert _esegui("--debito", "--radice", str(fuori))[0] == 2
+
+    def test_un_submodule_dentro_stand_alone_e_un_modulo(self) -> None:
+        r, base = self.repo
+        _git(r, "update-index", "--add", "--cacheinfo", f"160000,{base},10-stand-alone/Modulo-Git")
+        _git(r, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "gitlink")
+        assert da.cartelle_di_oggi(r)[1] == ["Modulo-Git"]
+        assert da.cartelle_a(r, "HEAD")[1] == {"Modulo-Git"}
+        assert da.cartelle_a(r, base)[1] == set()
+        codice, out = _esegui("--rispetto-a", base, "--radice", str(r))
+        assert codice == 1 and "10-stand-alone/Modulo-Git/" in out
 
     def test_un_file_dentro_stand_alone_non_e_un_modulo(self) -> None:
         r, _ = self.repo
@@ -421,6 +452,36 @@ class TestAttiva(_ConCartella):
         d = _attiva(r)
         assert d["attiva"] is True
         assert {"file": "README.md", "cosa": "citare `nuova-parte` (nuova-parte/)"} in d["lavoro"]
+
+    def test_attiva_una_cartella_nuova_con_il_readme_fermo(self) -> None:
+        """Il README (indice delle cartelle) fermo da 30 giorni mentre entra una cartella."""
+        r = self.allineato
+        _scrivi(r, "plans/debito-documentazione.json", json.dumps(
+            {"tetto": 1, "misurato": "t", "token_per_attivazione": 174239, "token_fonte": "misura"}))
+        _scrivi(r, "nuova-parte/x.md", "x\n")
+        _commit_il(r, "2026-11-17")
+        d = _attiva(r)
+        assert any("README.md" in m and "30 giorni" in m for m in d["motivi"])
+        assert any(x["file"] == "README.md" and "nuova-parte/" in x["cosa"]
+                   and "rivedere" in x["cosa"] for x in d["lavoro"])
+
+    def test_attiva_un_modulo_autonomo_nuovo_con_il_readme_fermo(self) -> None:
+        r = self.allineato
+        _scrivi(r, "plans/debito-documentazione.json", json.dumps(
+            {"tetto": 1, "misurato": "t", "token_per_attivazione": 174239, "token_fonte": "misura"}))
+        _scrivi(r, "10-stand-alone/Nuovo-Modulo/x.md", "x\n")
+        _commit_il(r, "2026-11-17")
+        d = _attiva(r)
+        assert any("README.md" in m and "30 giorni" in m for m in d["motivi"])
+        assert any("10-stand-alone/Nuovo-Modulo/" in x["cosa"] for x in d["lavoro"]
+                   if x["file"] == "README.md")
+
+    def test_attiva_dice_cartelle_e_moduli_tra_i_motivi(self) -> None:
+        r = self.allineato
+        _scrivi(r, "nuova-parte/x.md", "x\n")
+        _commit_il(r, "2026-11-26")
+        motivo = next(m for m in _attiva(r)["motivi"] if m.startswith("(b)"))
+        assert "cartell" in motivo and "modul" in motivo
 
     def test_attiva_architettura_indietro_di_tre(self) -> None:
         allineato = self.allineato

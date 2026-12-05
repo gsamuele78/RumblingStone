@@ -33,7 +33,8 @@ campaign/
 skills/    # le diciotto skill: vedi «Inventario completo» più sotto
 
 10-stand-alone/  # 4 self-contained modules (3.5: Giardino, Abbazia; PF1e: Giardino PF1e,
-           # Drappo di Tarsilia, Golarion, start at 00-HUB-E-QUICKSTART-DM.md); sistemi.toml
+           # Drappo di Tarsilia); sistemi.toml. Entry giardino_sale_calce[_pf1e].md,
+           # abbazia_rotta_sicura.md, Drappo 00-HUB-E-QUICKSTART-DM.md
 
 plans/     # work-plan archive: INDEX.md (status + % + gates), CHANGELOG.md, adr/
 scripts/   # DM automation — single entrypoint: python3 scripts/dm.py
