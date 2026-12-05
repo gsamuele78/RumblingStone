@@ -382,7 +382,11 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     fatti, fermi, saltate, scrivibili = [], {}, 0, []
     for f in elenco:
-        t = f.read_text(encoding="utf-8")
+        try:
+            t = f.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as e:
+            print(f"derive_statblocks: {f} non si legge ({e})", file=sys.stderr)
+            return 2
         if APERTURA in t or e_non_creatura(t):
             saltate += 1
             continue

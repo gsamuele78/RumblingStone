@@ -104,6 +104,30 @@ class TestRepoReale(unittest.TestCase):
         self.assertIn("scripts/verifica_talenti.py", richiesti)
         self.assertIn("scripts/verifica_scheda.py", richiesti)
 
+class TestRilieviDellaRevisione(unittest.TestCase):
+    def test_check_negli_argomenti_dichiarati_basta(self):
+        t = _tool("scripts/e_args.py", "python3 e", "riassunto")
+        t["args"] = [{"name": "--check"}]
+        self.assertTrue(TM.e_verificatore(t))
+
+    def test_uno_script_shell_non_e_classificato(self):
+        t = _tool("scripts/f.sh")
+        t["language"] = "bash"
+        self.assertFalse(TM.e_verificatore(t))
+
+    def test_una_riga_di_commento_non_copre(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            wf = Path(d)
+            (wf / "a.yaml").write_text("# scripts/a_verifica.py\n- run: python scripts/b_misura.py\n")
+            old, TM.WORKFLOWS = TM.WORKFLOWS, wf
+            try:
+                testo = TM._workflows_text()
+            finally:
+                TM.WORKFLOWS = old
+        self.assertIn("b_misura.py", testo)
+        self.assertNotIn("a_verifica.py", testo)
+
 
 if __name__ == "__main__":
     unittest.main()

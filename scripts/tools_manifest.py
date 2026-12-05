@@ -214,11 +214,15 @@ ESENTI_CI: dict[str, str] = {}
 def e_verificatore(t: dict) -> bool:
     """Un verificatore è uno script che dà un esito (`--check`) o che dichiara
     il suo canale testing o stable: è una misura, e una misura che nessun
-    passo esegue non misura niente."""
+    passo esegue non misura niente. Il perimetro è Python: un `.sh` non è
+    classificato qui (limite dichiarato, nessun verificatore shell nel manifest).
+    `--check` si cerca nell'invocazione e negli argomenti dichiarati."""
     if t.get("language") != "python" or not str(t.get("path", "")).endswith(".py"):
         return False
     summ = (t.get("summary") or "").lower()
-    return "--check" in (t.get("invocation") or "") or "canale testing" in summ or "canale stable" in summ
+    args_dichiarati = {str(a.get("name", "")) for a in t.get("args") or [] if isinstance(a, dict)}
+    return ("--check" in (t.get("invocation") or "") or "--check" in args_dichiarati
+            or "canale testing" in summ or "canale stable" in summ)
 
 
 def _nel_testo(path: str, testo: str) -> bool:
@@ -255,7 +259,12 @@ def verificatori_fuori_ci(manifest: dict, workflows_text: str, registro_text: st
 
 
 def _workflows_text() -> str:
-    return "\n".join(p.read_text(encoding="utf-8") for p in sorted(WORKFLOWS.glob("*.yml")))
+    """Il testo dei workflow `.yml` e `.yaml`, senza le righe di commento: una
+    menzione in un commento non è un'esecuzione."""
+    file = sorted([*WORKFLOWS.glob("*.yml"), *WORKFLOWS.glob("*.yaml")])
+    righe = (r for p in file for r in p.read_text(encoding="utf-8").splitlines()
+             if not r.lstrip().startswith("#"))
+    return "\n".join(righe)
 
 
 def check_help_flags(manifest: dict) -> list[str]:

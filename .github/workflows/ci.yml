@@ -914,6 +914,7 @@ jobs:
         run: python scripts/verifica_talenti.py Bestiario --check
 
       - name: Regole di ogni scheda (verifica_scheda)
+        if: always()
         run: python scripts/verifica_scheda.py Bestiario --check
 
   build:

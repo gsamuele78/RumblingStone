@@ -692,6 +692,10 @@ def main(argv=None) -> int:
         if args.doc or args.sorgenti:
             ap.error("--readme-adr gira da solo")
         problems = adr_nel_readme()
+        if args.json:
+            print(json.dumps({"report_version": 1, "docs": ["README.md"], "problems": problems},
+                             indent=2, ensure_ascii=False, sort_keys=False))
+            return 1 if problems else 0
         for p in problems:
             print(f"  {p['doc']}:{p['line']}  [{p['source']}]  {p['reason']}", file=sys.stderr)
         if not problems:

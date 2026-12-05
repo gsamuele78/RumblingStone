@@ -564,6 +564,9 @@ def carica_casi(file: Path) -> list[dict] | None:
         return None
     try:
         dati = json.loads(file.read_text(encoding="utf-8"))
+    except OSError as e:
+        print(f"lessico: {file} non si legge ({e})", file=sys.stderr)
+        return None
     except (json.JSONDecodeError, UnicodeDecodeError) as e:
         print(f"lessico: {file} non è un JSON leggibile ({e}); `casi` vuole un file JSON "
               f"con la chiave «casi»", file=sys.stderr)
@@ -581,6 +584,11 @@ def carica_casi(file: Path) -> list[dict] | None:
             print(f"lessico: {file}, caso {i}: manca «termine» o non è una stringa",
                   file=sys.stderr)
             return None
+        for chiave in ("srd35", "pf1"):
+            if c.get(chiave) is not None and not isinstance(c[chiave], str):
+                print(f"lessico: {file}, caso {i}: «{chiave}» deve essere una stringa o null",
+                      file=sys.stderr)
+                return None
     return dati["casi"]
 
 

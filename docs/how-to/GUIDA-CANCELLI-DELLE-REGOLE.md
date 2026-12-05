@@ -20,8 +20,8 @@
 | i dadi vita di `pf-dado` tornano | `python3 scripts/conformita_statblocchi.py --check` | 0065 | bloccante |
 | le schede dei moduli PF1e tornano col PRD | `python3 scripts/conformita_statblocchi.py --cancello-moduli` | 0119 | bloccante |
 | nessun numero di combattimento è inventato | `python3 scripts/conformita_statblocchi.py --cancello-numeri` | 0118 | bloccante |
-| una scheda rispetta tutte le regole in una chiamata | `python3 scripts/verifica_scheda.py FILE` | 0124 | no, tool MCP |
-| i talenti di una scheda hanno i prerequisiti | `python3 scripts/verifica_talenti.py FILE` | 0124 | no, tool MCP |
+| una scheda rispetta tutte le regole in una chiamata | `python3 scripts/verifica_scheda.py FILE` | 0124 | job `verificatori-regole`, non bloccante (testing) |
+| i talenti di una scheda hanno i prerequisiti | `python3 scripts/verifica_talenti.py FILE` | 0124 | job `verificatori-regole`, non bloccante (testing) |
 | i nomi dei talenti sono quelli ufficiali | `python3 scripts/lessico_regole.py controlla --tutto --check` | 0110 | bloccante |
 | un master dice quello che dice l'SRD | `python3 scripts/riscontro_srd.py riscontra FILE.yaml` | 0103 | rapporto |
 | la lingua non ha refusi, *ad* e *ed* compresi | `python3 scripts/validate_lingua.py` | 0079, 0120 | bloccante |
@@ -456,9 +456,10 @@ decisione 1).
 - Gli attacchi secondari con Multiattacco, le iterazioni, i danni e le CA delle
   unità non hanno un conto (ADR-0118, «quello che non è misurato»).
 - I 73 file del cancello dei numeri sono ricordati, non letti.
-- `verifica_scheda` e `verifica_talenti` non girano in CI: chi li usa è un
-  agente o chi li lancia a mano. L'ADR-0124 è ancora una proposta, con i punti
-  3-5 scelti dal DM.
+- `verifica_scheda` e `verifica_talenti` girano in CI nel job
+  `verificatori-regole`, canale testing (ADR-0099): non bloccante, misura il
+  numero di violazioni. Non sono ancora promossi a stable. L'ADR-0124 è
+  accettata (2026-12-05).
 - Gli incantesimi, le abilità e gli oggetti magici delle schede sono contati ma
   non bloccati (§3, 17 + 28 + 29 sconosciuti).
 - Le due misure del §7 sono in prova: se un plugin cambia, nessuna CI avvisa.
