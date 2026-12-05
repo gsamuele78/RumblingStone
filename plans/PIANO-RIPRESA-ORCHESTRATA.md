@@ -88,7 +88,7 @@ salvo le dipendenze. Un thread alla volta, con il via del coordinatore.
 
 | Ondata | Cosa | Thread che la porta | Catena di agenti |
 |---|---|---|---|
-| A | Debito di infrastruttura: #550, P1, P2, lotto A delle catene | «Comporre le catene degli agenti per richieste miste» | `sviluppatore` poi `autore-documenti` (`custode-canone` in sola lettura se si toccano testi di agenti sulla prosa) |
+| A | Debito di infrastruttura: #595 (al posto della #550), P1, P2, lotto A delle catene | «Comporre le catene degli agenti per richieste miste» | `sviluppatore` poi `autore-documenti` (`custode-canone` in sola lettura se si toccano testi di agenti sulla prosa) |
 | B | Piattaforma: P1, P2, P6, P5, P8 e chiusura del piano | «Chiudere il piano PIATTAFORMA-DI-SVILUPPO» | `piattaforma`, `sviluppatore`, `autore-documenti` |
 | C | Contesto: lotto 3 effort e misura Serena/Headroom | «Ridurre il consumo di contesto nei thread» | `sviluppatore`, `autore-documenti` |
 | D | Milestone 1.1.0 a 1.5.0 e rilascio | un thread di rilascio, aperto quando i criteri sono veri | `piattaforma`, `autore-documenti` |
@@ -124,23 +124,29 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: le tre PR sono unite, quindi i primi tre passi dell'ordine di merge sono fatti.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/551 --jq .merged` risponde true, e lo stesso per 544 e 556 (verificato il 2026-12-02).
 
-- [ ] **R-004** #550 (shapely a stable, riga di `converters/` corretta, ADR-0099): riallineare a main e unire
+- [ ] **R-004** #595 (sostituisce la #550; shapely a stable, riga di `converters/` corretta, ADR-0099): riallineare a main e unire
   - Padre: A · Ordine: 30
   - Resp: thread «Comporre le catene…» con `piattaforma`; merge del coordinatore · Dip: R-003, R-125, R-126, R-127 · Dal: 2026-11-27 · Fonte: audit 30/11 §1; prove dei job, del permesso e della ripresa a freddo prima di ogni altro lavoro (coordinatore 2/12)
   - Chiusura: la PR è verde, mergeable clean, dichiara com'è andata la revisione di Sourcery e Codex, ed è unita.
-  - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/550 --jq .merged` risponde true.
+  - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged` risponde true.
+  - Criteri:
+    - [x] la #595 è unita su main · `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged`
 
-- [ ] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
-  - Padre: A · Ordine: 31
+- [x] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
+  - Padre: A · Ordine: 31 · Visto: #605 · c63ea117 · 2026-12-05 · claude
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti` · Dip: R-003 · Dal: 2026-11-27 · Fonte: DIMENTICATI punto 1, `scripts/memoria_custode.py:743`
   - Chiusura: `export` entra fra le assegnazioni che l'hook legge, con un test che prova il caso e uno che prova che un `export` innocuo non blocca.
   - Misura: `python3 -m pytest scripts/tests/test_memoria_custode.py -q` esce 0 con il test nuovo.
+  - Criteri:
+    - [x] l'hook di merge legge `export` e i test del custode passano · `python3 -m pytest scripts/tests/test_memoria_custode.py -q`
 
-- [ ] **R-006** P2 (#510): `PROSA_PURA` non contiene HINT, ECHI, INDIZI, e il cricchetto perde il contesto PF1e
-  - Padre: A · Ordine: 32
+- [x] **R-006** P2 (#510): `PROSA_PURA` non contiene HINT, ECHI, INDIZI, e il cricchetto perde il contesto PF1e
+  - Padre: A · Ordine: 32 · Visto: #623 · 83ed34e9 (prima metà #613 · 6c2ba3af) · 2026-12-05 · claude
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti`; `custode-canone` in sola lettura · Dip: R-003 · Dal: 2026-11-21 · Fonte: DIMENTICATI punto 2, `scripts/vincolo_skill.py:68-74`, `scripts/cricchetto_prosa.py:44-50`
   - Chiusura: i file di indizi, echi e hint cadono nel blocco della prosa pura e il file temporaneo del cricchetto porta il contesto del modulo PF1e, ognuno con un test.
   - Misura: `python3 -m pytest scripts/tests/test_vincolo_skill.py scripts/tests/test_cricchetto_prosa.py -q` esce 0.
+  - Criteri:
+    - [x] prosa pura e cricchetto portano i file e il contesto PF1e, con i test · `python3 -m pytest scripts/tests/test_vincolo_skill.py scripts/tests/test_cricchetto_prosa.py -q`
 
 - [ ] **R-007** Lotto A delle catene: lo script delle catene (da creare) con `segnali()` e `componi()`, regole D1 e D2 come dati
   - Padre: A · Ordine: 37
@@ -852,6 +858,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 12 · Resp: coordinatore con `sviluppatore` · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (12:51) · Budget: 40
   - Chiusura: ognuno dei dodici thread aperti ha un nodo e il campo `Thread:`: «Ridurre il consumo di contesto nei thread», «Preparare la sessione del 30 novembre», «Misurare e migliorare agenti, skill e automatismi», «Chiudere il piano PIATTAFORMA-DI-SVILUPPO», «Comporre le catene degli agenti per richieste miste», «Audit settimanale PR e decisioni», «Completare le regole senza omissioni», «Valutare Serena e Headroom per il contesto», «Rendere visibile il lavoro in corso», «Provare la trascrizione locale della serata», «Scrivere lo script FLUX per il 4050», «Riscrivere i prompt senza opere protette». Il coordinatore esporta `thread.tsv` (titolo, stato, ultimo movimento) in `/mnt/project-files/`; il lunedì `--thread` lo confronta con il piano e scrive nelle eccezioni i thread senza nodo, i nodi `[~]` senza thread aperto, le sovrapposizioni e il messaggio di rientro. Il thread non scrive agli altri thread: la proposta di chiudere, fondere o riprendere va al coordinatore, che decide l'ordine. Sovrapposizioni note da verificare: contesto, Serena e Headroom; piattaforma, canali e catene.
   - Misura: `python3 scripts/piano_ripresa.py --thread /mnt/project-files/thread.tsv --check` esce 0 e non elenca thread senza nodo.
+  - Misura del primo seguito: i thread fermi di qualunque età (Jfs 5/12 19:00, con R-070). `scripts/sveglia_coordinatore.py` accetta più file `--threads` e li unisce; un thread chiudibile che dichiara lavoro («Resta:» non vuota, «Stato:» che prosegue, un impegno detto o il registro stato-compito) riceve `prosegui` e non `risolvi`; una card senza risposta o una PR attesa e non unita fermano la chiusura; una PR attesa e unita, o un nodo con tutte le Dip chiuse, dà `sbloccato`; un thread failed o stopped senza limite d'uso, fermo da più di `ripresa_senza_limite_ore`, riceve `riprendi`; ogni thread fermo da più di `fermo_da_ore` senza un gesto dà `fermo_da`, e l'esito ha il censimento `fermi` con il nodo e da dove viene (campo Thread, riga «Nodo:», titolo della PR). Date le letture, un thread chiudibile senza la sua dà `manca`. `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa; sul giro delle 18:50 del 5/12 main dà 5 `risolvi`, 0 `riprendi`, 0 `fermo_da`; la versione nuova con le letture dei cinque chiudibili dà 2 `risolvi`, 2 `prosegui`, 2 `riprendi`, 4 `fermo_da` e un censimento di 19 thread. Limite: senza `--letture` il lavoro dichiarato si vede solo dal registro, e il giro oggi non le passa.
+  - Criteri:
+    - [x] la sveglia riprende i thread fermi di qualunque età e non risolve chi dichiara lavoro · `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py`
+    - [ ] ogni thread aperto ha un nodo · `python3 scripts/piano_ripresa.py --thread /mnt/project-files/thread.tsv --check`
 
 - [ ] **R-141** Che cosa succede al grafo quando un nodo si chiude: propagazione, sblocco, avvio, retrospettiva, e card nei casi dubbi
   - Padre: I · Ordine: 21 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127, R-139 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:51) · Budget: 60
