@@ -3700,3 +3700,16 @@ repo scritto con altre parole.
 - **Verifica:** cinque test nuovi (tre in `test_lessico_regole.py`, due in `test_derive_scrive_le_caratteristiche.py`), visti rossi prima del codice; 235 test dei due strumenti e di quelli che li nominano verdi; `casi` sul file vero dà ancora 40 su 40. Il comando vero riprodotto prima (traceback) e dopo (messaggio, exit 2).
 - **Decisioni:** per `derive_statblocks` si è scelto l'errore chiaro e non l'espansione delle cartelle: lo strumento ha `--apply-ts`, che scrive, e una cartella letta in silenzio allargherebbe la scrittura oltre ciò che il DM ha nominato.
 - **Questioni aperte:** nessuna per questi due; restano quelle di MS-0320 sugli altri limiti.
+
+### MS-0322 · 2026-12-05 · R-030: ARCHITETTURA.md arriva all'ultimo ADR su disco
+
+- **Data:** 2026-12-05
+- **PR:** #650
+- **ADR:** ADR-0153, ADR-0157, ADR-0158, ADR-0159, ADR-0160, ADR-0161, ADR-0162, ADR-0163, ADR-0165, ADR-0166, ADR-0167, ADR-0168, ADR-0169
+- **Nodo:** R-030
+- **Temi:** ARCHITETTURA documentazione_allineata ultimo ADR citato piano_ripresa contatore_token sveglia_coordinatore gpu_orchestra distribuzione effort
+- **Origine:** `documentazione_allineata.py --debito` diceva «ultimo ADR citato 0157, ultimo su disco 0169»: la regola (c) dell'ADR-0153 scatta con tre ADR di ritardo.
+- **Testo:** nuova §14.2 «Il registro dei nodi, il consumo e la sveglia del coordinatore» (ADR-0158, 0159, 0160, 0161, 0163, 0165, 0166, 0168, 0169, con `piano_ripresa.py`, `contatore_token.py`, `sveglia_coordinatore.py`, `scala_modelli.py`, `plans/contesto/effort.json`); un capoverso in §10.4 su `gpu_orchestra.py` (ADR-0167); uno in §17 su `distribuzione.yml` (ADR-0162). Indice aggiornato. Ogni riga è letta dall'ADR, senza aggiunte.
+- **Verifica:** prima, citato 0157 e su disco 0169, tre ADR non citati su dodici; dopo, citato 0169. `validate_docs.py --sorgenti` verde. `validate_prosa.py --documenti`: un rilievo, il numero annunciato, 4 occorrenze come prima (una mia, «tre punti», tolta).
+- **Decisioni:** ADR-0164 (assedio di Rethmar, Day 43) è canone dell'arco 09 e non tocca il disegno del repo: non citato. L'indicatore conta il numero più alto citato, quindi citare 0169 basta; le altre righe sono comunque lette dagli ADR.
+- **Questioni aperte:** ADR-0165, 0166, 0167 sono ancora «proposta»: la sezione li descrive come sono nel codice, e va riletta quando cambiano stato. Il cancello controlla che un ADR sia citato, non che la descrizione sia giusta.
