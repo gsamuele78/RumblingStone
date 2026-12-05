@@ -44,7 +44,8 @@ jobs:
         env:
           EVENTO: ${{ github.event_name }}
           TAG_INPUT: ${{ inputs.tag }}
-          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_START: ${{ github.event.workflow_run.run_started_at }}
+          GH_TOKEN: ${{ github.token }}
           ABILITATA: ${{ vars.DISTRIB_ABILITATA }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -53,9 +54,12 @@ jobs:
             TAG="$TAG_INPUT"
             [ "$DRY_RUN" = "false" ] && APPLICA=true || APPLICA=false
           else
-            git init -q . && git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-            git fetch -q --depth=1 --tags origin
-            TAG="$(git tag --points-at "$HEAD_SHA" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)"
+            # Il tag non sta sempre su head_sha: release_plan.py lo mette sul commit dell'unione di
+            # rilascio, che può essere più vecchio della testa di main. Si prende l'ultima release
+            # stable pubblicata dopo l'avvio del run di Release (concurrency: i rilasci vanno in fila).
+            RILASCIO="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name + " " + .published_at' || true)"
+            TAG="${RILASCIO% *}"; PUBBLICATA="${RILASCIO#* }"
+            if [ -z "$RILASCIO" ] || [[ "$PUBBLICATA" < "$RUN_START" ]]; then TAG=""; fi
             [ "$ABILITATA" = "true" ] && APPLICA=true || APPLICA=false
           fi
           if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
