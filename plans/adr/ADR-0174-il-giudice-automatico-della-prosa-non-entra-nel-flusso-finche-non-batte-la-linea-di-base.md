@@ -1,4 +1,4 @@
-# ADR-0173 — Il giudice automatico della prosa non entra nel flusso finché non batte la linea di base
+# ADR-0174 — Il giudice automatico della prosa non entra nel flusso finché non batte la linea di base
 
 **Stato**: accettata (2026-12-05)
 **Data**: 2026-12-05
