@@ -88,7 +88,7 @@ salvo le dipendenze. Un thread alla volta, con il via del coordinatore.
 
 | Ondata | Cosa | Thread che la porta | Catena di agenti |
 |---|---|---|---|
-| A | Debito di infrastruttura: #550, P1, P2, lotto A delle catene | «Comporre le catene degli agenti per richieste miste» | `sviluppatore` poi `autore-documenti` (`custode-canone` in sola lettura se si toccano testi di agenti sulla prosa) |
+| A | Debito di infrastruttura: #595 (al posto della #550), P1, P2, lotto A delle catene | «Comporre le catene degli agenti per richieste miste» | `sviluppatore` poi `autore-documenti` (`custode-canone` in sola lettura se si toccano testi di agenti sulla prosa) |
 | B | Piattaforma: P1, P2, P6, P5, P8 e chiusura del piano | «Chiudere il piano PIATTAFORMA-DI-SVILUPPO» | `piattaforma`, `sviluppatore`, `autore-documenti` |
 | C | Contesto: lotto 3 effort e misura Serena/Headroom | «Ridurre il consumo di contesto nei thread» | `sviluppatore`, `autore-documenti` |
 | D | Milestone 1.1.0 a 1.5.0 e rilascio | un thread di rilascio, aperto quando i criteri sono veri | `piattaforma`, `autore-documenti` |
@@ -124,23 +124,29 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: le tre PR sono unite, quindi i primi tre passi dell'ordine di merge sono fatti.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/551 --jq .merged` risponde true, e lo stesso per 544 e 556 (verificato il 2026-12-02).
 
-- [ ] **R-004** #550 (shapely a stable, riga di `converters/` corretta, ADR-0099): riallineare a main e unire
+- [ ] **R-004** #595 (sostituisce la #550; shapely a stable, riga di `converters/` corretta, ADR-0099): riallineare a main e unire
   - Padre: A · Ordine: 30
   - Resp: thread «Comporre le catene…» con `piattaforma`; merge del coordinatore · Dip: R-003, R-125, R-126, R-127 · Dal: 2026-11-27 · Fonte: audit 30/11 §1; prove dei job, del permesso e della ripresa a freddo prima di ogni altro lavoro (coordinatore 2/12)
   - Chiusura: la PR è verde, mergeable clean, dichiara com'è andata la revisione di Sourcery e Codex, ed è unita.
-  - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/550 --jq .merged` risponde true.
+  - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged` risponde true.
+  - Criteri:
+    - [x] la #595 è unita su main · `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged`
 
-- [ ] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
-  - Padre: A · Ordine: 31
+- [x] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
+  - Padre: A · Ordine: 31 · Visto: #605 · c63ea117 · 2026-12-05 · claude
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti` · Dip: R-003 · Dal: 2026-11-27 · Fonte: DIMENTICATI punto 1, `scripts/memoria_custode.py:743`
   - Chiusura: `export` entra fra le assegnazioni che l'hook legge, con un test che prova il caso e uno che prova che un `export` innocuo non blocca.
   - Misura: `python3 -m pytest scripts/tests/test_memoria_custode.py -q` esce 0 con il test nuovo.
+  - Criteri:
+    - [x] l'hook di merge legge `export` e i test del custode passano · `python3 -m pytest scripts/tests/test_memoria_custode.py -q`
 
-- [ ] **R-006** P2 (#510): `PROSA_PURA` non contiene HINT, ECHI, INDIZI, e il cricchetto perde il contesto PF1e
-  - Padre: A · Ordine: 32
+- [x] **R-006** P2 (#510): `PROSA_PURA` non contiene HINT, ECHI, INDIZI, e il cricchetto perde il contesto PF1e
+  - Padre: A · Ordine: 32 · Visto: #623 · 83ed34e9 (prima metà #613 · 6c2ba3af) · 2026-12-05 · claude
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti`; `custode-canone` in sola lettura · Dip: R-003 · Dal: 2026-11-21 · Fonte: DIMENTICATI punto 2, `scripts/vincolo_skill.py:68-74`, `scripts/cricchetto_prosa.py:44-50`
   - Chiusura: i file di indizi, echi e hint cadono nel blocco della prosa pura e il file temporaneo del cricchetto porta il contesto del modulo PF1e, ognuno con un test.
   - Misura: `python3 -m pytest scripts/tests/test_vincolo_skill.py scripts/tests/test_cricchetto_prosa.py -q` esce 0.
+  - Criteri:
+    - [x] prosa pura e cricchetto portano i file e il contesto PF1e, con i test · `python3 -m pytest scripts/tests/test_vincolo_skill.py scripts/tests/test_cricchetto_prosa.py -q`
 
 - [ ] **R-007** Lotto A delle catene: lo script delle catene (da creare) con `segnali()` e `componi()`, regole D1 e D2 come dati
   - Padre: A · Ordine: 37
@@ -294,8 +300,12 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 - [ ] **R-032** Milestone v1.2.0: criterio `misura-plugin-100` falso
   - Padre: D
   - Resp: thread di rilascio con `regolista` · Dip: R-030 · Dal: 2026-11-27 · Fonte: audit 30/11 §5
-  - Chiusura: la misura dei plugin di sistema arriva al 100% o il criterio è corretto con un ADR.
+  - Chiusura: fatta nel ramo, da spuntare al merge con la PR e lo SHA (R-030 non è ancora `[x]`). `misura_plugin_regole.py --check [--soglia N]` esce 1 sotto N% (100 di default, conto esatto) e se mancano le fonti in cache; le tre scelte dichiarate (umanoide, «seguire tracce», «utilizzare congegni magici») stanno in `SCELTE_DICHIARATE` e non contano come errori. Il criterio passa da `dm` a `comando` ed è vero: 791/791 giuste per il 3.5 e 217/217 per PF1e. Nessun dato dei plugin è cambiato. Limite: il passo di `ci.yml` è non bloccante (testing) e il criterio vuole la cache SRD e PRD (`riscontro_srd.py scarica`); il doppione «utilizzare congegni magici» e «utilizzare oggetti magici» in `abilita.toml` del 3.5 resta.
   - Misura: `python3 scripts/milestone_pronte.py --pronte` elenca v1.2.0.
+  - Criteri:
+    - [x] la misura ha un `--check` con soglia · `grep -q "\-\-check" plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py`
+    - [x] le prove del `--check` passano · `python3 -m pytest -q scripts/tests/test_misura_plugin_regole.py`
+    - [x] il criterio `misura-plugin-100` di v1.2.0 è un comando · `grep -A6 '"misura-plugin-100"' plans/milestone.json | grep -q '"tipo": "comando"'`
 
 - [!] **R-033** Milestone v1.3.0: criteri `volume-letto-dm` e `serata-letta-dm` falsi
   - Padre: D
