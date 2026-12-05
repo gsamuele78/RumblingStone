@@ -3913,3 +3913,27 @@ repo scritto con altre parole.
 - **Seconda revisione (correttezza e sicurezza):** tag più vecchio dell'ultima stable rifiutato (workflow con `releases/latest` e `sort -V`, script con i tag locali) salvo `consenti_vecchio`/`--consenti-vecchio`, e tag che deve stare sulla storia di main; `chiudi_altre` solo per tag strettamente minori e anche se già allineato; `_sha_ramo` e `main` convertono KeyError/TypeError e stampano sempre il JSON con l'esito parziale; `main` ricontrollato dopo il push e prima del merge di ripiego, che passa `sha`; push con `--force-with-lease`; PR senza `base.repo` ferma il job; bozza (404 su `releases/tags`) esce pulita con `exit 0`; `^noreply@` senza voce ridondante; job solo se `github.repository == 'gsamuele78/RumblingStone'`; l'ADR scrive come precondizioni da verificare su GitHub che la seconda App non sia installata su gsamuele78 e che l'environment `piano` limiti i rami a main.
 - **Questioni aperte:** i file binari non sono controllati e non si leggono EXIF né metadati dei PDF; i conteggi dei commit su storie non imparentate non sono significativi; l'auto-merge può essere bloccato da controlli o approvazioni obbligatorie su EarlRagnar78. Restano fuori, per scelta, la concorrenza `distribuzione` e il filtro `ESCLUSI`/`*license*` del guardiano; il ripiego sul merge dipende ancora dalla parola «clean» nell'errore GraphQL (coperto da test). L'esecuzione sulla v1.1.0 aspetta il merge e il via del coordinatore; il nodo si chiude dopo il primo allineamento con `behind_by` 0.
 
+
+### MS-0338 · 2026-12-05 · R-138: il primo run su GitHub si ferma su `git rm --cached` e si corregge con --force
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione allineamento earlragnar78 workflow_dispatch git rm cached primo run
+- **Origine:** Jfs ha lanciato a mano il workflow sulla v1.1.0 a secco dopo il merge della #668 (508971fe); il coordinatore ha chiesto l'esito.
+- **Testo:** il run ha superato Decisione, token della seconda App e checkout, poi `albero_allineato` è fallito: `git rm -r --cached .github` sull'indice temporaneo letto dal tag diceva che `.github/pull_request_template.md`, `ci.yml` e `piano.yml` avevano contenuto in indice diverso dal file e da HEAD, perché il working tree del runner è main e non il tag. Con `--force` la rimozione riesce; il test nuovo ricrea un checkout di main diverso dal tag e fallisce senza la correzione. `scrive` era false: nessuna scrittura su EarlRagnar78.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (48 test). Il nuovo run a secco su GitHub è ancora da fare.
+- **Questioni aperte:** dopo la correzione restano da vedere sul run vero i passi successivi (fetch della destinazione, PR, auto-merge); il nodo R-138 resta aperto fino a `behind_by` 0.
+### MS-0339 · 2026-12-05 · R-032: la misura dei plugin ha un `--check` e il criterio della v1.2.0 è vero
+
+- **Data:** 2026-12-05
+- **PR:** #670
+- **ADR:** ADR-0152 (addendum)
+- **Nodo:** R-032
+- **Temi:** misura plugin regole check soglia milestone v1.2.0 scelte dichiarate riscontro srd
+- **Origine:** audit del 30/11 §5: il criterio `misura-plugin-100` era `dm` con la misura mancante, perché lo script usciva 0 sempre. Richiesta del coordinatore con la soluzione consigliata dalla card di Jfs.
+- **Testo:** `misura_plugin_regole.py` ha `--check [--soglia N]`: esce 1 sotto N% (100 di default, conto esatto) e se mancano le fonti in cache. Le percentuali sono a pavimento, non arrotondate. `SCELTE_DICHIARATE` tiene tre voci che non contano come sbagliate ma restano elencate: `ts_buoni` dell'umanoide («Varies (any one)»), «seguire tracce» come talento Track, «utilizzare congegni magici» come alias di Utilizzare Oggetti Magici. Passo non bloccante nel job `riscontro-srd` di `ci.yml`; il criterio di `plans/milestone.json` passa a `comando`.
+- **Verifica:** prima su main il «100%» del 3.5 era 790/791 giuste arrotondate, tre voci in elenco, nessun cancello; dopo 791/791 giuste e 217/217 PF1e, `--check` esce 0 con la cache e 1 senza. Nessun dato di plugin è cambiato.
+- **Decisioni:** le tre voci sono scelte scritte e non errori, per non alzare la misura toccando i dati; il passo in CI resta in testing come il resto del riscontro SRD.
+- **Questioni aperte:** «utilizzare congegni magici» e «utilizzare oggetti magici» sono entrambe in `sistemi/dnd35/dati/abilita.toml` (righe 17 e 24), lasciate così per non toccare `validate_prosa`. Dove il criterio si misura serve la cache: senza `riscontro_srd.py scarica` esce 1.
