@@ -7,14 +7,19 @@ name: Piano
 #    il Visto sul nodo, una alla volta e dopo i nodi da cui dipende (R-142);
 #  - al merge su main, il job «readme» riallinea il blocco del README con una sola
 #    PR a ramo fisso (R-142);
-#  - il lunedì alle 06:30 UTC: riconciliazione con git, nodi oltre soglia e misura del
+#  - il lunedì: riconciliazione con git, nodi oltre soglia e misura del
 #    mese, nel riepilogo del job e in un commento della issue «Stato del piano»;
-#  - ogni giorno alle 05:00 UTC, la promozione dei canali (ADR-0099): chi è pronto a
+#  - ogni giorno, la promozione dei canali (ADR-0099): chi è pronto a
 #    salire di canale ottiene una PR in bozza, chi non lo è ha il motivo nel riepilogo
 #    e nella stessa issue (le «excuses»);
 #  - la riconciliazione fallisce se l'ultimo commit su main ha più di 45 giorni: GitHub
 #    spegne i cron di un repo pubblico dopo 60 giorni senza attività (R-143).
-# Solo `stdlib`: nessuna dipendenza da installare.
+#  - R-157: quattro tentativi al giorno (05:17, 06:43, 08:11, 10:29 UTC). Il job «turno»
+#    aspetta da 0 a 5 minuti a caso e chiede a scripts/piano_corse.py se la corsa di
+#    oggi è già riuscita: se sì i due job si saltano, così ne riesce al più una al giorno.
+#    La promozione stampa nella issue le corse attese, riuscite e saltate dei 7 giorni prima.
+# Solo `stdlib`, tranne il job «controlli» sulle PR del piano dal 2026-12-05: per eseguire i comandi
+# dei criteri di R-160 installa requirements-dev.txt come ci.yml.
 
 on:
   pull_request:
@@ -22,9 +27,13 @@ on:
   push:
     branches: [main]
   schedule:
-    # UTC. Riconciliazione: lunedì 06:30 (07:30 in Italia d'inverno). Promozione: ogni giorno 05:00.
-    - cron: "30 6 * * 1"
-    - cron: "0 5 * * *"
+    # UTC (in Italia +1 d'inverno, +2 d'estate). Quattro tentativi, mai al minuto 0: a inizio
+    # ora GitHub può ritardare o scartare le corse programmate, e una corsa scartata non dà
+    # nessun errore (R-157). Il job «turno» decide se la corsa di oggi serve ancora.
+    - cron: "17 5 * * *"
+    - cron: "43 6 * * *"
+    - cron: "11 8 * * *"
+    - cron: "29 10 * * *"
   workflow_dispatch:
 
 permissions:
@@ -61,6 +70,43 @@ jobs:
         run: |
           printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
           python3 scripts/piano_ripresa.py --chiude-in "$RUNNER_TEMP/corpo.txt"
+      - name: Nessun «eluso» del hook dello Stato senza sanatoria (R-160)
+        # Il hook Stop lascia chiudere un turno senza Stato dopo tre richiami (valvola contro i blocchi
+        # senza uscita) ma scrive plans/stato-compito/elusi/<id>.json, che il hook sul push fa committare.
+        # Qui fallisce ogni PR il cui ramo ha aggiunto un eluso, anche se poi l'ha cancellato, finché in
+        # HEAD non c'è <id>.sanato.json con un motivo (`stato_compito.py sana`): la sanatoria resta nel diff.
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/stato_compito.py elusi --base "$BASE"
+      - name: Dipendenze per eseguire i comandi dei criteri (R-160)
+        if: github.actor != 'dependabot[bot]' && !endsWith(github.event.pull_request.user.login, '[bot]') && github.event.pull_request.created_at >= '2026-12-05T09:00:00Z'
+        # Come in ci.yml: i criteri lanciano pytest e gli script del repo.
+        run: |
+          pip install "uv==0.11.32"
+          uv pip install --system -r requirements-dev.txt
+      - name: Il corpo porta lo stato del compito, con la percentuale calcolata (R-160)
+        # Regola di Jfs del 5/12: percentuale calcolata dai «Criteri:» del nodo, cosa è fatto,
+        # cosa è in lavorazione, cosa resta. Vale per le PR aperte dal 2026-12-05 09:00 UTC;
+        # le PR dei bot (Visto, README, promozioni) non hanno un compito da dichiarare.
+        # Con --esegui un criterio che porta un comando vale fatto solo se il comando esce 0 sul
+        # codice della PR: la casella spuntata da sola non basta.
+        if: github.actor != 'dependabot[bot]' && !endsWith(github.event.pull_request.user.login, '[bot]') && github.event.pull_request.created_at >= '2026-12-05T09:00:00Z'
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          python3 scripts/stato_compito.py verifica --esegui "$RUNNER_TEMP/corpo.txt"
+      - name: Il corpo ha il riassunto leggibile (testing dal 2026-12-05)
+        # canale: testing dal 2026-12-05 (R-158). Le cinque sezioni di .github/pull_request_template.md
+        # (Cosa fa, Perché, Parte del progetto, Come si verifica, Rischi e limiti), piene: chi non legge
+        # il diff capisce la PR. Le PR dei bot hanno corpi fissi e restano fuori. Si promuove con --promozioni.
+        if: github.actor != 'dependabot[bot]' && github.event.pull_request.user.type != 'Bot'
+        continue-on-error: true
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          python3 scripts/piano_ripresa.py --sezioni-in "$RUNNER_TEMP/corpo.txt"
       - name: La PR tocca solo il proprio nodo
         if: github.actor != 'dependabot[bot]'
         env:
@@ -223,12 +269,45 @@ jobs:
           gh pr merge "$n" --auto --squash --repo "$GITHUB_REPOSITORY" \
             || echo "Auto-merge non attivato sulla PR #$n: la unisce il coordinatore." | tee -a "$GITHUB_STEP_SUMMARY"
 
+  turno:
+    name: Turno delle corse programmate
+    # R-157: con un lancio a mano entrambi i job passano; con il cron passa solo
+    # quello che oggi non ha ancora una corsa riuscita su main (e «lunedi» solo di lunedì).
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      promozioni: ${{ steps.turno.outputs.promozioni }}
+      lunedi: ${{ steps.turno.outputs.lunedi }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Ritardo casuale
+        if: github.event_name == 'schedule'
+        run: sleep $((RANDOM % 300))
+      - name: La corsa di oggi serve ancora?
+        id: turno
+        # pipefail: se piano_corse.py fallisce, tee non deve nasconderlo.
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/piano_corse.py --turno | tee -a "$GITHUB_STEP_SUMMARY"
+
   lunedi:
     name: Riconciliazione del lunedì
-    if: (github.event.schedule == '30 6 * * 1' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    needs: turno
+    if: needs.turno.outputs.lunedi == 'true' && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
     # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
+    # R-157: GitHub tiene un solo job in attesa per gruppo. Dato che in ogni
+    # corsa «promozioni» entra nel gruppo solo dopo «lunedi», un job in attesa
+    # che ne scarta un altro è il «lunedi» di una corsa più nuova, o una
+    # promozione di una corsa il cui turno ha già visto il «lunedi» riuscito.
     concurrency:
       group: piano-issue
       cancel-in-progress: false
@@ -297,13 +376,20 @@ jobs:
 
   promozioni:
     name: Promozione dei canali
-    if: (github.event.schedule == '0 5 * * *' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    # Dopo «lunedi» nella stessa corsa (R-149: i due job non scrivono insieme
+    # nella issue); !cancelled() perché un «lunedi» saltato o fallito non la fermi.
+    needs: [turno, lunedi]
+    if: ${{ !cancelled() && needs.turno.outputs.promozioni == 'true' && vars.PIANO_OFF != '1' }}
     runs-on: ubuntu-24.04
     # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
     # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
     environment: piano
     # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
     # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
+    # R-157: GitHub tiene un solo job in attesa per gruppo. Dato che in ogni
+    # corsa «promozioni» entra nel gruppo solo dopo «lunedi», un job in attesa
+    # che ne scarta un altro è il «lunedi» di una corsa più nuova, o una
+    # promozione di una corsa il cui turno ha già visto il «lunedi» riuscito.
     concurrency:
       group: piano-issue
       cancel-in-progress: false
@@ -345,12 +431,23 @@ jobs:
             echo
             python3 scripts/piano_ripresa.py --promozioni ${corse:+--corse "$corse"} --blocchi "$blocchi"
           } | tee -a "$GITHUB_STEP_SUMMARY" > promozioni.md
+      - name: Corse programmate saltate nei 7 giorni prima (R-157)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo
+            python3 scripts/piano_corse.py --misura --giorni 7 || echo "(misura delle corse non disponibile: l'API non ha risposto)"
+          } | tee -a "$GITHUB_STEP_SUMMARY" >> promozioni.md
       - name: Le «excuses» nella issue «Stato del piano»
         env:
           GH_TOKEN: ${{ github.token }}
           MARCA: piano:promozioni
         run: bash scripts/piano_issue.sh promozioni.md
       - name: Apre una PR in bozza per ogni nodo pronto
+        # R-157: il turno salta i tentativi seguenti se questo job riesce, quindi
+        # un errore di piano_ripresa.py non deve sparire dentro la pipeline.
+        shell: bash
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
           CON_APP: ${{ steps.app.outputs.token != '' }}
@@ -361,6 +458,16 @@ jobs:
               ramo="piano/promozione-$nodo"
               if git ls-remote --exit-code --heads origin "$ramo" >/dev/null 2>&1; then
                 echo "il ramo $ramo esiste già"
+                # R-157: un tentativo fallito dopo il push lascia il ramo senza PR;
+                # il tentativo seguente la apre invece di saltare il nodo.
+                if [ -z "$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:${ramo}" --jq '.[0].number // empty' </dev/null)" ]; then
+                  gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: promozione di $nodo da $da a $a" \
+                    -f head="$ramo" -f base=main -F draft=true \
+                    -f body="Le condizioni di ADR-0099 sono soddisfatte (età, canale di sotto chiuso, nessun blocco). La PR scrive solo la data della proposta; passa dalla coda di merge del coordinatore e il lavoro vero resta nella Chiusura del nodo. Aperta da un tentativo seguente: il ramo era già stato spinto senza PR.
+
+          Nodo: $nodo" </dev/null >/dev/null
+                  echo "Il ramo $ramo non aveva una PR aperta: l'ho aperta." | tee -a "$GITHUB_STEP_SUMMARY"
+                fi
                 if [ "$CON_APP" != "true" ] && [ "$(gh run list --workflow ci.yml --branch "$ramo" --limit 1 --json databaseId --jq length)" = "0" ]; then
                   gh workflow run ci.yml --ref "$ramo" </dev/null && echo "Ramo $ramo senza corse di CI: ho lanciato ci.yml." | tee -a "$GITHUB_STEP_SUMMARY" || true
                 fi
