@@ -86,6 +86,9 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-05 | AUTOMAZIONE-STATO-SESSIONI | R-147, S6 di `sincronia_giocato`: una cella con più INFERRED che ne chiude uno… | Prima `chiusure()` cercava la marca solo nelle righe nuove senza più campi aperti, e la cella della Corona (due INFERRED, uno chiuso con la marca del 3/12 e de… |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-155, primo seguito: un kernel Kaggle si riguarda dai tempi veri di coda e di… | Jfs, 5/12: se Kaggle esegue ogni tre ore non ha senso guardarlo ogni ora. Registro condiviso, intervallo al 30% della fine stimata fra 2 e 60 minuti con jitter… |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-157: `piano.yml` tenta quattro volte al giorno fuori dal minuto 0 (05:17, 06:… | Una corsa scartata da GitHub non dà errore: si ritenta con altri cron e il controllo idempotente legge le corse riuscite di oggi dall'API. 12 test passano. La… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-156: `--diff-nodo --main` non conta i nodi arrivati da main, e `piano.yml` lo… | 96 test di `test_piano_ripresa.py`, uno nuovo per i tre casi; verso main il controllo non cambia. La #633 vede l'eccezione dopo aver ripreso main. |
 | 2026-12-04 | PIANO-RIPRESA-ORCHESTRATA | R-054, i test di state al canone del 3/12 sul ramo di gruppo | I test verificano Hella attiva, risorta, Ibrido Treant; la reversibilità nella vista si prova su una copia; echi 8 e villain 15 contati su `state.yaml`. Abithr… |
 | 2026-12-04 | LEVEL-DESIGN-E-INQUADRATURA | ADR-0019 §1-bis: deroga per FLUX 3 Image Klein (licenza FLUX Kommunity, commerc… | Obblighi accettati: provenienza, filtri, dichiarazione AI, niente ridistribuzione dei pesi, soglia da riaprire. Giudizio dei fogli ciechi a Jfs. |
@@ -95,14 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-016, ADR-0160 segnata «superata in parte» da ADR-0168 e questione aperta di A… | Restano validi Headroom scartata e la finestra di compattazione; superati il piano A/B di Serena e la stima di 3,6k token fissi (costo reale circa +53). Solo d… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, Modal e Lightning escono dall'orchestratore (chiedono la carta), Kaggle… | Restano Kaggle e ZeroGPU; cancellata la cartella delle app Modal; 43 test verdi; prova vera su Kaggle con un kernel minimo, esito completo |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, il controllo settimanale dei motori GPU entra nel job del lunedì | Jfs ha scelto su card «Sì, nel job del lunedì»: `gpu_orchestra.py controllo-settimanale` gira nel job `lunedi`, mette rapporto e proposte nel riepilogo della i… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, DES di Thorik 14 → 12 → 10 nelle pagine Corona a due e tre gemme | Scelta di Jfs del 3/12: base 14, ora 10; corrette quattro righe e una nota. |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, secondo seguito: la sveglia legge rami e card, tiene il registro dei gir… | Azioni `riavvia` (ramo senza commit da 90 minuti), `chiudi` (mai un merge), `inoltra`, `riproponi`, etichetta «via o rispondi»; registro dei giri con… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-117, secondo lotto: la classifica delle uscite e il tetto di… | `misura_contesto.py --uscite` ordina gli script per caratteri di uscita nelle trascrizioni, contando solo i segmenti che li eseguono.… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 318 voci, l'ultima MS-0318 del 2026-12-04 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 321 voci, l'ultima MS-0321 del 2026-12-04 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

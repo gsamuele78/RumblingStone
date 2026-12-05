@@ -3648,7 +3648,46 @@ repo scritto con altre parole.
 - **Decisioni:** l'eccezione è nel comando e non nel workflow, così si prova in pytest; verso main nulla cambia perché base e main coincidono.
 - **Questioni aperte:** la #633 gira sulla merge ref, quindi vede l'eccezione solo dopo aver ripreso main con questa PR.
 
-### MS-0318 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
+### MS-0318 · 2026-12-05 · R-157: le corse programmate del piano escono dal minuto 0 e si ritentano
+
+- **Data:** 2026-12-05
+- **PR:** #645
+- **ADR:** ADR-0161
+- **Nodo:** R-157
+- **Temi:** cron schedule piano.yml promozioni lunedi issue Stato del piano minuto zero corse scartate tentativi turno idempotente piano_corse
+- **Origine:** Jfs ha chiesto perché la issue «Stato del piano» (#584) sembrasse in errore. L'unica corsa fallita che la tocca è la 47054628196 del 3/12 («Issues has been disabled», HTTP 410), già superata dalla riprova delle 07:33. Il difetto vivo era un altro: la promozione del cron `0 5 * * *` il 5/12 non è partita, il 4/12 era partita con 43 minuti di ritardo.
+- **Testo:** prima versione: i cron diventano `23 6 * * 1` e `17 5 * * *`. Poi Jfs (5/12 07:23) ha chiesto tentativi ripetuti, controlli e misura. Una corsa scartata non dà nessun errore a cui reagire, quindi i tentativi sono quattro cron fissi (05:17, 06:43, 08:11, 10:29 UTC). Un job `turno` aspetta da 0 a 5 minuti a caso e chiede a `scripts/piano_corse.py --turno` se oggi `promozioni` e `lunedi` hanno già una corsa riuscita su main (API REST, corsa corrente esclusa): i job dipendono dalle sue uscite e le condizioni sulla stringa del cron spariscono. La promozione aggiunge al commento della issue la tabella `--misura --giorni 7` (attese, riuscite, giorni saltati), così un buco si vede il giorno dopo. `sincronia-giocato.yml` passa da `30 6 * * 1` a `23 6 * * 1`; non ha condizioni sul cron.
+- **Verifica:** `python3 -m pytest scripts/tests/test_piano_corse.py -q` (12 test: già riuscita, riuscita solo nella corsa corrente, fallita, riuscita ieri, lancio a mano, lunedì in un altro giorno, conteggio della misura, oggi escluso, uscite per `$GITHUB_OUTPUT`, API muta). La prova vera è zero giorni saltati nella misura dopo il merge.
+- **Decisioni:** nodo nuovo invece di riaprire R-119, chiuso in testing (scelta del coordinatore); quattro cron e non un ciclo di riprova dentro il job, perché il job scartato non parte affatto (nota del coordinatore 07:23); con l'API muta il turno fa girare i job: meglio una corsa in più che una saltata.
+- **Questioni aperte:** ADR-0149 dice ancora 06:30 per la sincronia: è il testo della decisione e non si riscrive. Due tentativi che si sovrappongono (uno in ritardo che parte mentre l'altro gira) passano entrambi il turno: la promozione gira due volte, senza danno, e la misura conta le doppie. Il lunedì la riconciliazione può partire alle 05:17. Se anche i quattro tentativi saltano, la segnalazione arriva il giorno dopo e il rilancio resta a mano. `sincronia-giocato.yml` ha un solo cron e nessun turno. Dopo la revisione di Sourcery: `turno` e l'apertura delle PR di promozione girano con `pipefail` (un errore non passa per riuscita, e il turno salterebbe i tentativi seguenti); un ramo di promozione già spinto senza PR aperta si vede assegnare la PR; `promozioni` parte dopo `lunedi` nella stessa corsa, così il gruppo comune `piano-issue` non scarta un `lunedi` in coda con una promozione; le corse si leggono a pagine; la sincronia va a `23 6 * * 1`, prima di `milestone.yml` (06:35).
+### MS-0319 · 2026-12-05 · R-155, primo seguito: ogni quanto guardare un kernel Kaggle
+
+- **Data:** 2026-12-05
+- **PR:** #640
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** kaggle coda attesa polling backoff jitter percentili registro condiviso controllo adattivo
+- **Origine:** Jfs, 5/12 06:13: se il lavoro su Kaggle viene eseguito mediamente ogni tre ore non ha senso controllarlo ogni ora; uno script adattivo ai tempi reali dei job, automatizzato e con controlli.
+- **Testo:** `kaggle_attesa.py` registra lanci e stati in `/mnt/project-files/consumi/kaggle-attesa.jsonl`, ricava coda e durata, e dà il prossimo controllo come il 30% della fine stimata (coda che resta più durata mediana), fra 2 e 60 minuti, con jitter del 10%. Con meno di 3 campioni resta il fisso di 20 minuti; con la quota esaurita si ferma. `attendi` lo fa da solo.
+- **Verifica:** 30 test senza rete. `simula --sintetico 200`: controlli 8,5 contro 9,8 del fisso a 20 minuti, ritardo medio 6,3 contro 10,2 minuti, p95 15,9 contro 18,9; fisso a 60: 3,6 controlli e 30,3 minuti di ritardo. Frazioni provate: 0,15 (16,5 controlli, 2,7 min), 0,25 (10,1, 5,4), 0,3 (8,5, 6,3), 0,4 (6,4, 8,2, p95 22,6), 0,5 (5,5, 11,5).
+- **Decisioni:** si guarda la fine, non l'inizio, perché in coda non c'è niente da fare finché il kernel non finisce; stima condizionata a quanto è già passato, e se è già oltre tutti i campioni si assume altrettanto; frazione 0,3 perché è la più alta che non peggiora nessuna delle tre misure rispetto al fisso a 20.
+- **Questioni aperte:** dati veri solo 5 durate (4-130 minuti, mediana 15,8) e nessuna coda: l'API di Kaggle non la dà. Il registro parte con F3K4 v2 (lanciato 05/12 06:10Z, in coda alle 06:19Z). La F3K4 v1 è rimasta in coda oltre 3,5 ore ma l'inizio non è registrato, quindi non è un campione. Il confronto sui dati veri si rifà con `simula --corse` a 10 corse con coda misurata. Non guarda la fascia oraria.
+
+### MS-0320 · 2026-12-05 · R-147: S6 non scambia per chiusura senza decisione una cella che ha ancora un altro INFERRED
+
+- **Data:** 2026-12-05
+- **PR:** #639
+- **ADR:** ADR-0149
+- **Nodo:** R-147
+- **Temi:** sincronia giocato s6 chiusure inferred canone marca falso-positivo
+- **Origine:** richiesta del coordinatore del 2026-12-05 dopo il rosso di `python3 scripts/sincronia_giocato.py --ref HEAD --check` sulla #639 (testa 23503d30): «HEAD chiude 1 campi aperti senza una decisione datata».
+- **Testo:** causa radice in `chiusure()` di `scripts/sincronia_giocato.py`: un blocco di diff che fa scendere i campi aperti cercava la marca `[CANONE — DM data]` solo nelle righe nuove con zero campi aperti; se non ce n'erano, contava tutti i campi chiusi come senza decisione. La cella della Corona in `campaign/state.yaml` (una riga YAML) aveva due INFERRED, ne ha chiuso uno con la marca e ne tiene uno aperto (uscita della Corona al rito P3B), quindi il blocco non aveva righe senza campi e la marca non veniva guardata. Ora, in quel caso, le chiusure datate sono le marche CANONE datate nuove nel blocco meno quelle già presenti prima; ne mancano tante quanti i campi chiusi oltre le marche. Le altre regole non dipendono da quella logica: S3 usa la stessa `chiusure()` e ne beneficia, S4 e S5 non la chiamano.
+- **Verifica:** sul diff 20ebb7c2..23503d30 la funzione dava `senza_decisione` 1 e ora 0 (chiusi 2: INF-005 e la DES). Sei casi nel test `test_chiusura_con_marca_in_una_riga_che_ha_altri_campi_aperti`: con marca, senza marca, marca già presente prima, marca senza data del DM, due campi chiusi con una sola marca. I test della sincronia restano verdi (29).
+- **Decisioni:** il fix tocca solo il ramo «nessuna riga nuova senza campi»; il ramo con righe senza campi resta com'era, per non allargare la tolleranza. Non si è lanciato `--ref HEAD --check` sul clone della #639, perché è shallow e S2 risulta non misurabile.
+- **Questioni aperte:** una riga che chiude due campi con una sola marca nel ramo «righe senza campi» passa ancora, come prima (un solo colpo per riga); da stringere solo se compare un caso reale.
+- **Limite noto (Sourcery sulla #642):** nel ramo «ogni riga nuova ha ancora campi aperti» la marca CANONE datata si conta nel blocco, senza abbinarla al campo chiuso: una chiusura senza data accanto a una marca datata per un altro campo passa. Abbinarle chiede un parsing per cella, fuori da questa PR. Le date impossibili (`2026-99-99`) invece non contano più come decisione (helper `marche_dm`, test dedicato).
+
+### MS-0321 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
 
 - **Data:** 2026-12-04
 - **PR:** #633
@@ -3658,4 +3697,4 @@ repo scritto con altre parole.
 - **Origine:** canone del DM del 3/12 passato dal coordinatore: Hella è viva, risorta al rito del 2026-09-25; Abithriax è un drago rosso giovane adulto.
 - **Testo:** sul ramo `campaign-group-rumblingstone` (20ebb7c25) quattro test di `pytest -k state` erano rossi perché codificavano ancora Hella morta. Si è corretto il test, non il canone. `test_hella_e_morta_e_il_canone_dice_che_torna` diventa `test_hella_e_tornata_e_il_dato_lo_dice`: Hella `attivo`, senza `reversibile` (R9 lo chiede solo fuori da `attivo`), «risorta» e «Ibrido Treant» nella prosa. La reversibilità nella vista si prova su una copia dei dati con un PG morto reversibile e uno definitivo, perché il file vero non ha più un morto che torna. Le ancore della regione party cercano «risorta» e «Ibrido Treant» invece di «morta». I conteggi di `ATTESI` vengono da `state.yaml`: echi 8 (E-08a) e villain 15 (Zog'tar e Balvar), non solo gli echi. L'etichetta di Abithriax passa da adulto a giovane adulto in `state.md` (riga fuori dalle regioni `gen:state`: non è in `state.yaml`), nelle due tabelle delle Armate e nella proposta dei doni; GS 15, Enorme, 19 DV e 237 pf restano com'erano, coerenti con RC-002; nella scheda `arbitrax-drago-rosso-cr15.md` cambia solo la r.57, che citava l'etichetta «Red adult». Il verificatore ha trovato anche `campaign/lore/campaign-chronicle.md` che dava Hella morta al presente: corretta. Il test di reversibilità ora controlla la sola cella dello stato di Hella.
 - **Verifica:** `pytest -q -k state --ignore=converters` da 4 falliti e 84 passati a 0 falliti e 88 passati; `render_state.py --check` e `validate_state.py` verdi.
-- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Il numero MS va riverificato al merge.
+- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Numero MS riverificato al riallineo del 2026-12-05: MS-0318 era già preso su main, la voce diventa MS-0321.
