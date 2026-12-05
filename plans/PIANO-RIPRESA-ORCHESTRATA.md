@@ -139,7 +139,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [x] l'hook di merge legge `export` e i test del custode passano · `python3 -m pytest scripts/tests/test_memoria_custode.py -q`
 
 - [x] **R-006** P2 (#510): `PROSA_PURA` non contiene HINT, ECHI, INDIZI, e il cricchetto perde il contesto PF1e
-  - Padre: A · Ordine: 32 · Visto: #623 · 83ed34e9 · 2026-12-05 · claude
+  - Padre: A · Ordine: 32 · Visto: #623 · 83ed34e9 (prima metà #613 · 6c2ba3af) · 2026-12-05 · claude
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti`; `custode-canone` in sola lettura · Dip: R-003 · Dal: 2026-11-21 · Fonte: DIMENTICATI punto 2, `scripts/vincolo_skill.py:68-74`, `scripts/cricchetto_prosa.py:44-50`
   - Chiusura: i file di indizi, echi e hint cadono nel blocco della prosa pura e il file temporaneo del cricchetto porta il contesto del modulo PF1e, ognuno con un test.
   - Misura: `python3 -m pytest scripts/tests/test_vincolo_skill.py scripts/tests/test_cricchetto_prosa.py -q` esce 0.
