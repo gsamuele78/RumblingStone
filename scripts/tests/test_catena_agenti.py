@@ -80,5 +80,16 @@ class TestMisuraOro(unittest.TestCase):
         self.assertTrue({"art-director", "impaginatore", "lettore-a-freddo"} <= set(got))
 
 
+class TestPercorsiVeri(unittest.TestCase):
+    def test_master_e_mappe_dai_percorsi_del_repo(self):
+        sig = ca.segnali("", ["07_il Portale Della Forgia Eterna/ARC07-DEF-1-X.md",
+                                         "07_il Portale Della Forgia Eterna/Mappe/a.json"])
+        self.assertIn("master", sig)
+        self.assertIn("mappa", sig)
+
+    def test_memoria_generata_non_e_un_segnale(self):
+        self.assertNotIn("memoria", ca.segnali("", ["MEMORIA.md"]))
+
+
 if __name__ == "__main__":
     unittest.main()

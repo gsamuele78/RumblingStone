@@ -25,15 +25,15 @@ SEGNALI: "dict[str, tuple[str, tuple[str, ...]]]" = {
     "piattaforma": (r"\b(promuovi|stable|testing|unstable|rilascio|release|libreria)\b",
                     ("plans/piattaforma", "requirements")),
     "numeri": (r"\b(statblock|scheda|schede|potenzia\w*|gs|cr|boost)\b", ("Bestiario/",)),
-    "master": (r"\b(master|stanze|incontri|arc\d+-def|bottega)\b", ("ARC",)),
+    "master": (r"\b(master|stanze|incontri|arc\d+-def|bottega)\b", (r"re:^\d\d_[^/]*/(APPARATO-)?ARC\d+-DEF",)),
     "prosa_gioco": (r"\b(read-aloud|handout|recap|dialoghi?|echi|teaser)\b",
                     ("campaign/recaps/", "campaign/lore/")),
     "immagine": (r"\b(immagini?|ritratt\w*|copertina|prompt immagine)\b",
                  ("campaign/ai-media-prompts/", "Bestiario/tokens/")),
-    "mappa": (r"\b(mappa|mappe|battle map|uvtt)\b", ("maps/",)),
-    "impaginazione": (r"\b(impagin\w*|booklet|pdf|stampa)\b", ("booklets/",)),
+    "mappa": (r"\b(mappa|mappe|battle map|uvtt)\b", (r"re:/Mappe/",)),
+    "impaginazione": (r"\b(impagin\w*|booklet|pdf|stampa)\b", (r"re:^booklets?/|/booklets?/",)),
     "giocato": (r"\b(giocato|serata|ramo di gruppo|patch ferme)\b", ("campaign/sessions/",)),
-    "memoria": (r"\b(memoria|memory\.md|archivia\w*)\b", ("MEMORIA.md",)),
+    "memoria": (r"\b(memoria|memory\.md|archivia\w*)\b", ()),  # MEMORIA.md è generata (ADR-0087): non è un segnale
     "documento": (r"\b(adr|guida|piano|readme|documento)\b", ("docs/", "plans/")),
 }
 # Segnale -> agenti produttori che chiama (le regole come dati).
@@ -56,12 +56,18 @@ VERIFICA = {
 SOLO_DOCUMENTI = {"documento"}
 
 
+def _percorso_combacia(percorso: str, prefissi: "tuple[str, ...]") -> bool:
+    """Un prefisso semplice o, con ``re:``, un'espressione regolare sul percorso."""
+    return any(re.search(x[3:], percorso) if x.startswith("re:") else percorso.startswith(x)
+               for x in prefissi)
+
+
 def segnali(prompt: str, percorsi: "list[str] | tuple[str, ...]" = ()) -> "list[str]":
     """I segnali del lavoro, nell'ordine di ``SEGNALI``: parole del prompt o percorsi del diff."""
     out = []
     for nome, (rx, prefissi) in SEGNALI.items():
         if re.search(rx, prompt or "", re.I) or any(
-                str(Path(p).as_posix()).startswith(prefissi) for p in percorsi):
+                _percorso_combacia(Path(p).as_posix(), prefissi) for p in percorsi):
             out.append(nome)
     return out
 

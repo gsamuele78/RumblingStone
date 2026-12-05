@@ -746,10 +746,10 @@ _SENZA_NODO = (
 
 def percorsi_del_diff(cwd: "str | None" = None) -> "list[str]":
     """I file che il ramo cambia rispetto a origin/main (vuoto se git non risponde)."""
-    for rif in ("origin/main...HEAD", "main...HEAD"):
+    for rif in ("origin/main...HEAD",):
         try:
             r = subprocess.run(["git", "diff", "--name-only", rif], cwd=cwd or ROOT,
-                               capture_output=True, text=True, timeout=20)
+                               capture_output=True, text=True, timeout=4)
         except (OSError, subprocess.SubprocessError):
             return []
         if r.returncode == 0:
