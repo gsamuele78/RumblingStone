@@ -97,6 +97,7 @@ tabella delle versioni: seguono lo stadio che indicano in testa. Li controlla
 | aegis | `Artefatti-Pg/Aegis Fang/00_Aegis_Fang_SPECCHIETTO-GIOCATORE.md` | S0 |
 | anello | `Artefatti-Pg/ringOfChaoticIllumination/00_Ring_SPECCHIETTO-GIOCATORE.md` | S2 |
 | bracieri | `Artefatti-Pg/Tordek/05c_Bracieri_SPECCHIETTO-GIOCATORE.md` | S2 |
+| cintura | `Artefatti-Pg/Tordek/00d_Cintura_SPECCHIETTO-GIOCATORE.md` | master (4 cariche al giorno) |
 | collana | `Artefatti-Pg/Hella/01_Collana_SPECCHIETTO-GIOCATORE.md` | S1 |
 
 ---

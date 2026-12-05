@@ -292,7 +292,7 @@ def main(argv=None) -> int:
         print(f"{tipo} mancano {len(e.mancanti)} specchietti: {', '.join(e.mancanti)}")
     for rel in e.esclusi:
         print(f"escluso {rel}: {next(v for k, v in ESCLUSI.items() if rel == k or rel.startswith(k + '/'))}")
-    print(f"specchietti: {e.specchietti}/{e.artefatti} artefatti, "
+    print(f"specchietti: {e.specchietti} file, {e.artefatti - len(e.mancanti)}/{e.artefatti} artefatti coperti, "
           f"{len(e.errori)} errori, {len(e.avvisi)} avvisi, {len(e.mancanti)} mancanti")
     return codice
 
