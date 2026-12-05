@@ -3687,7 +3687,190 @@ repo scritto con altre parole.
 - **Questioni aperte:** una riga che chiude due campi con una sola marca nel ramo «righe senza campi» passa ancora, come prima (un solo colpo per riga); da stringere solo se compare un caso reale.
 - **Limite noto (Sourcery sulla #642):** nel ramo «ogni riga nuova ha ancora campi aperti» la marca CANONE datata si conta nel blocco, senza abbinarla al campo chiuso: una chiusura senza data accanto a una marca datata per un altro campo passa. Abbinarle chiede un parsing per cella, fuori da questa PR. Le date impossibili (`2026-99-99`) invece non contano più come decisione (helper `marche_dm`, test dedicato).
 
-### MS-0321 · 2026-12-05 · R-161: ogni script e ogni test ha una prova di esecuzione in CI
+
+### MS-0321 · 2026-12-05 · ADR-0119, 0120, 0121 accettati: l'attuazione su main diventa stato
+
+- **Data:** 2026-12-05
+- **PR:** da aprire dal ramo `claude/project-thread-10i2tr`; l'attuazione è nelle PR #363 e #365
+- **ADR:** ADR-0119, ADR-0120, ADR-0121
+- **Nodo:** R-030
+- **Temi:** milestone v1.1.0 stato ADR accettata fatto-adr-stato cancello PF1e PRD d eufonica LanguageTool plugin regole
+- **Origine:** la milestone 1 (v1.1.0) aveva il criterio `fatto-adr-stato` che chiedeva lo stato «accettata» per i tre ADR, ma erano ancora «proposta» dal 2026-11-09 anche se il codice era già su main. Il thread del nodo R-030 ha verificato l'attuazione e chiede il passaggio di stato.
+- **Testo:** ADR-0119 (cancello delle schede PF1e sul PRD, conti nuovi in prova), ADR-0120 (d eufonica misurata con una regex tarata su LanguageTool) e ADR-0121 (un plugin di regole si misura contro la fonte) passano a `accettata (2026-12-05; proposta del 2026-11-09)`. In ciascuno è stata aggiunta una riga «Verifica» con comandi ed esiti. La riga «Stato» di ADR-0120 a riga 84, che riguarda l'emendamento del parser accettato il 2026-11-12, resta com'era.
+- **Verifica:** `conformita_statblocchi --cancello-moduli` esce 0; `sistemi --check` dà 0 problemi; `validate_lingua` senza refusi; `pytest` sui test di conformità, sistemi e lingua dà 198 passati e 1 saltato (il thread ne aveva indicati 114 sull'insieme mirato, qui il controllo è più largo). Misura della milestone prima e dopo: vedere la voce in CHANGELOG.
+- **Decisioni:** l'accettazione dice «proposta del 2026-11-09» e non cancella la data di proposta, così la storia resta leggibile. La data di accettazione è quella del passaggio, 2026-12-05.
+- **Questioni aperte:** README e `plans/milestone.json` non sono toccati: attendono la scelta di Jfs sulla milestone. Il ramo non è ancora una PR, quindi `contenuti-nei-rami` lo registrerà quando la PR sarà aperta.
+
+### MS-0322 · 2026-12-05 · R-030: il «N ADR» del README ha una misura e un numero vero
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0045
+- **Nodo:** R-030
+- **Temi:** milestone v1.1.0 readme-adr README numero ADR validate_docs cancello CI criterio comando
+- **Origine:** (PR non ancora aperta, dal ramo `claude/project-thread-10i2tr`.) Il criterio `readme-adr` della milestone 1 era di tipo `dm` perché nessuno script confrontava il «N ADR» del README con `plans/adr/`. Il README diceva 123, sul disco ce n'erano 164. Jfs, sulla card del 5/12, ha scelto «Numero vero più controllo in CI».
+- **Testo:** `validate_docs.py` ha `conta_adr()` e `adr_nel_readme()`: contano i file `plans/adr/ADR-NNNN-*.md` escludendo il template ADR-0000, e li confrontano col primo «N ADR» del README. Se il numero non torna o il README non lo scrive, segnalano. Il controllo gira da solo con `--readme-adr` e dentro la corsa di default e `--sorgenti`, che la CI già lancia. Il README passa a 164 ADR. Il criterio `readme-adr` diventa `comando` con `python3 scripts/validate_docs.py --readme-adr`.
+- **Verifica:** sei test nuovi in `test_validate_docs.py`, visti rossi prima del codice (caso verde, rosso per numero diverso, rosso per numero assente, conteggio che esclude template e file non ADR, README vero, comando da solo); 82 test di validate_docs e milestone verdi. `milestone_pronte.py` prima: M1 con `readme-adr` e `fatto-guide` falsi; dopo: solo `fatto-guide`. `milestone_pronte.py --check --solo-integrita`: 5 milestone, 61 criteri.
+- **Decisioni:** il conto è sui file e non sui numeri distinti, che oggi coincidono perché `adr_duplicati` boccia le collisioni; il vuoto di ADR-0115 (mai scritta) non conta. Solo stdlib.
+- **Questioni aperte:** ogni ADR nuovo cambia il numero: la PR che lo aggiunge deve aggiornare il README, e il controllo la ferma se non lo fa. `fatto-guide` resta l'unico criterio falso di M1.
+
+### MS-0323 · 2026-12-05 · R-030: la guida ai cancelli delle regole colma i vuoti misurati nelle guide dei plugin
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0110, ADR-0118, ADR-0119, ADR-0120, ADR-0121, ADR-0124
+- **Nodo:** R-030
+- **Temi:** guida cancelli regole conformita_statblocchi verifica_scheda verifica_talenti lessico_regole derive_statblocks validate_lingua riscontro_srd misura_plugin_regole misura_regole_complete Diátaxis
+- **Origine:** Jfs ha chiesto di verificare davvero cosa dicono le guide dei plugin e in che dettaglio, di misurare, e di confermarle se complete o completarle. La misura le ha trovate incomplete: i cancelli delle schede e delle regole, nati dopo le guide, erano quasi tutti fuori.
+- **Testo:** nuova guida pratica `docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md` (sezioni 0-10: tabella in breve, cache SRD, i tre controlli delle schede, lessico, derive, lingua, riscontro, misure dei plugin, `genera_creatura` PF1e, tabella del rosso, limiti). `GUIDA-SISTEMI-DI-GIOCO` e `RIFERIMENTO-PLUGIN-DI-SISTEMA` rimandano a lei e citano le ADR 0110, 0118, 0119, 0120, 0121; il riferimento (§9) ha ora sei righe di cancello invece di due. `docs/INDEX.md` ha la riga nuova e le righe di ADR-0119/0120/0121 portate ad «accettata»; la riga di ADR-0118 non dice più «+ 2». README: riga nella tabella e rimando. `plans/milestone.json`: la guida entra nel criterio `guida-plugin`.
+- **Verifica:** eseguiti il 2026-12-05 sul ramo, HEAD 1c66b113: `conformita --riepilogo` 121 statblocchi, 120 verificabili, 118 tornano, 2 uguali alla fonte; `--check`, `--cancello-moduli`, `--severo`, `--cancello-numeri` (0 scarti, 73 non coperti) exit 0; `verifica_scheda` sul Bestiario intero 133 schede, 0 violazioni, 226 non verificabili (3 min 52 s); `verifica_talenti` su `Bestiario/mostri` 46 schede, 0 violazioni; lessico 11.677 termini, casi 40/40, `controlla --tutto` 1.637 talenti con 0 sconosciuti; `validate_lingua` 715 file senza refusi; riscontro ARC-08 48 concordi, 4 discordi, 1 non trovata; `misura_plugin_regole` dnd35 791/791 con 790 giuste, pf1e 217/217; `misura_regole_complete` dnd35 243/243, pf1e 1.882/1.882 con 1.881 giuste. Il rosso è provato su una copia in scratchpad (Des 10 con Mobilità: 4 violazioni, exit 1). `validate_docs --sorgenti`, `validate_prosa --documenti` sui tre file, 83 test di `validate_docs` e milestone verdi.
+- **Decisioni:** non lanciati gli strumenti che scrivono (`--correggi-pf-dado`, `--aggiorna-numeri`, `derive --apply-ts`): documentati, non eseguiti. Le opzioni di `genera_creatura` e `conformita_statblocchi` non citate nelle guide dei plugin restano nel `--help` e nei registri di `docs/tools/`, e la guida nuova lo dice.
+- **Questioni aperte:** `verifica_scheda` e `verifica_talenti` non girano in CI e ADR-0124 è ancora «proposta»; `fatto-guide` della milestone 1 resta al DM; `derive_statblocks` accetta file e non cartelle (documentato, non corretto); `lessico_regole casi` su un file non JSON dà un traceback (documentato). Il riscontro di ARC-08 ha quattro voci discordi dalla fonte, da decidere.
+
+### MS-0324 · 2026-12-05 · R-030: due strumenti dei cancelli delle regole non muoiono più con un traceback
+
+- **Data:** 2026-12-05
+- **PR:** #650
+- **ADR:** ADR-0033
+- **Nodo:** R-030
+- **Temi:** derive_statblocks lessico_regole casi IsADirectoryError JSONDecodeError messaggio errore codice uscita guida cancelli
+- **Origine:** documentando i cancelli (MS-0323) erano usciti due limiti: `derive_statblocks.py` su una cartella dava `IsADirectoryError`, `lessico_regole.py casi` su un file non JSON dava `JSONDecodeError`, tutti e due con traceback e (il primo) senza codice d'uscita utile.
+- **Testo:** `derive_statblocks.main` controlla gli argomenti prima di leggere: una cartella o un file che non c'è stampano un messaggio in italiano su stderr ed escono con 2. `lessico_regole.carica_casi` legge il file dei casi prima di caricare l'indice (niente rete per un file sbagliato) e dice se il file non esiste, non è JSON o non ha la chiave «casi»; esce con 2. Il comando senza argomenti di `derive_statblocks` non cambia.
+- **Verifica:** cinque test nuovi (tre in `test_lessico_regole.py`, due in `test_derive_scrive_le_caratteristiche.py`), visti rossi prima del codice; 235 test dei due strumenti e di quelli che li nominano verdi; `casi` sul file vero dà ancora 40 su 40. Il comando vero riprodotto prima (traceback) e dopo (messaggio, exit 2).
+- **Decisioni:** per `derive_statblocks` si è scelto l'errore chiaro e non l'espansione delle cartelle: lo strumento ha `--apply-ts`, che scrive, e una cartella letta in silenzio allargherebbe la scrittura oltre ciò che il DM ha nominato.
+- **Questioni aperte:** nessuna per questi due; restano quelle di MS-0323 sugli altri limiti.
+
+### MS-0325 · 2026-12-05 · R-030: ARCHITETTURA.md arriva all'ultimo ADR su disco
+
+- **Data:** 2026-12-05
+- **PR:** #650
+- **ADR:** ADR-0153, ADR-0157, ADR-0158, ADR-0159, ADR-0160, ADR-0161, ADR-0162, ADR-0163, ADR-0165, ADR-0166, ADR-0167, ADR-0168, ADR-0169
+- **Nodo:** R-030
+- **Temi:** ARCHITETTURA documentazione_allineata ultimo ADR citato piano_ripresa contatore_token sveglia_coordinatore gpu_orchestra distribuzione effort
+- **Origine:** `documentazione_allineata.py --debito` diceva «ultimo ADR citato 0157, ultimo su disco 0169»: la regola (c) dell'ADR-0153 scatta con tre ADR di ritardo.
+- **Testo:** nuova §14.2 «Il registro dei nodi, il consumo e la sveglia del coordinatore» (ADR-0158, 0159, 0160, 0161, 0163, 0165, 0166, 0168, 0169, con `piano_ripresa.py`, `contatore_token.py`, `sveglia_coordinatore.py`, `scala_modelli.py`, `plans/contesto/effort.json`); un capoverso in §10.4 su `gpu_orchestra.py` (ADR-0167); uno in §17 su `distribuzione.yml` (ADR-0162). Indice aggiornato. Ogni riga è letta dall'ADR, senza aggiunte.
+- **Verifica:** prima, citato 0157 e su disco 0169, tre ADR non citati su dodici; dopo, citato 0169. `validate_docs.py --sorgenti` verde. `validate_prosa.py --documenti`: un rilievo, il numero annunciato, 4 occorrenze come prima (una mia, «tre punti», tolta).
+- **Decisioni:** ADR-0164 (assedio di Rethmar, Day 43) è canone dell'arco 09 e non tocca il disegno del repo: non citato. L'indicatore conta il numero più alto citato, quindi citare 0169 basta; le altre righe sono comunque lette dagli ADR.
+- **Questioni aperte:** ADR-0165, 0166, 0167 sono ancora «proposta»: la sezione li descrive come sono nel codice, e va riletta quando cambiano stato. Il cancello controlla che un ADR sia citato, non che la descrizione sia giusta.
+
+### MS-0326 · 2026-12-05 · R-030: i casi del lessico e il conteggio degli ADR non cadono su dati storti
+
+- **Data:** 2026-12-05
+- **PR:** #650
+- **ADR:** —
+- **Nodo:** R-030
+- **Temi:** lessico_regole casi validate_docs conta_adr traceback CHANGELOG colonne
+- **Origine:** il verificatore ha trovato tre difetti piccoli. `lessico_regole.py casi` con `{"casi":[1,"a",null]}` dava `TypeError` e con `{"casi":[{}]}` dava `KeyError`, perché `carica_casi` controllava solo che `casi` fosse una lista. `conta_adr` contava anche una cartella chiamata `ADR-0003-x.md`. La riga di CHANGELOG di MS-0324 aveva 4 colonne invece di 5, senza l'esito.
+- **Testo:** `carica_casi` valida ogni elemento (oggetto con `termine` stringa non vuota), dice l'indice del caso ed esce con 2; `conta_adr` conta solo i file; la riga di MS-0324 ha la colonna dell'esito. Quattro test nuovi, scritti prima e visti rossi.
+- **Verifica:** test dei due file verdi; `check_plans_discipline.py` verde.
+- **Decisioni:** la riga a 4 colonne era di questo ramo (introdotta dopo bdc31dd6), quindi corretta qui. `--readme-adr --json` non toccato, non richiesto.
+- **Questioni aperte:** nessuna.
+
+### MS-0327 · 2026-12-05 · R-030: i verificatori delle schede non giravano in CI, e ora un controllo dice quali strumenti restano fuori
+
+- **Data:** 2026-12-05
+- **PR:** #650
+- **ADR:** ADR-0124 (proposta → accettata) · ADR-0099
+- **Nodo:** R-030
+- **Temi:** ci verificatori canale testing manifest registro esenzioni verifica_talenti verifica_scheda tools_manifest ci
+- **Origine:** Jfs ha chiesto perché `verifica_scheda` e `verifica_talenti` non giravano in CI, se esisteva un meccanismo automatico per aggiungerli e aggiornarli, e se i due bug documentati (MS-0323) erano stati aggirati.
+- **Testo:** la risposta, con i fatti. Il manifest (`scripts/tools.manifest.json`, 170 strumenti) controlla che ogni script sia dichiarato (`tools_manifest --check`), non che giri: non c'è nessun campo che dica «gira in CI». L'elenco dei passi di `.github/workflows/ci.yml` è scritto a mano. Il solo controllo automatico su un elenco di CI riguarda `--help` (`test_help_di_ogni_tool.py`, da `ci_smoke` del manifest, dentro la suite pytest che gira in CI). I due verificatori erano nel manifest in canale testing e non in nessun passo: nessun controllo lo vedeva. ADR-0124 era ancora «proposta» pur avendo i suoi punti 3-11 già nel codice. La nota di `plans/milestone.json` diceva che `verifica_scheda` «gira già bloccante in ci.yml»: falso, e corretto. I due bug (`derive_statblocks` su una cartella, `lessico_regole casi` su un file non JSON) non sono stati aggirati: sono stati corretti in R-030 (MS-0324, MS-0326) e i loro test girano nel job principale, `python -m pytest scripts/tests -q -n auto -m "not scrive_nel_repo"` di `ci.yml`. Il controllo nuovo `tools_manifest.py --ci` chiede che ogni verificatore (un `--check`, o un canale testing o stable) stia in un workflow o in `plans/eval/componenti.json`, o abbia in `ESENTI_CI` una ragione di almeno trenta caratteri; un'eccezione superflua fa rosso. Il job `verificatori-regole` esegue `verifica_talenti Bestiario --check` e `verifica_scheda Bestiario --check`, non bloccante. ADR-0124 accettata con la riga di verifica.
+- **Trovato nel repo:** `scripts/tools_manifest.py` · `scripts/tests/test_verificatori_in_ci.py` · `scripts/tests/test_help_di_ogni_tool.py` · `.github/workflows/ci.yml` · `plans/adr/ADR-0124-le-regole-si-verificano-in-python-e-l-llm-riceve-regola-e-controesempio.md` · `plans/milestone.json`
+- **Verifica:** prima, `tools_manifest --ci` su main: 13 verificatori su 43 fuori da CI e dal registro (con la ricerca per nome intero nei workflow e in `componenti.json`). Dopo: 11 su 43 (i due ADR-0124 entrano in CI), 0 eccezioni superflue. `verifica_talenti Bestiario --check` esce 0 (74 schede, 0 violazioni, 3 s); `verifica_scheda Bestiario --check` esce 0 (133 schede, 0 violazioni, circa 4 minuti, 226 voci non verificabili). 12 test nuovi visti rossi prima del codice, poi verdi. `test_lessico_regole`, `test_derive_scrive_le_caratteristiche`, `test_verifica_talenti`, `test_verifica_scheda`: 110 passati. Dopo la revisione di Sourcery (il commento non conta più come copertura, `--check` si legge anche dagli argomenti, `.yaml` incluso) la misura onesta è 19 su 68: `fase1` e `state_apply` erano coperti solo da una menzione in un commento o in una prova MCP, e otto verificatori (`azzera_partita`, `build_emoji_noto`, `build_font_mappe`, `build_oggetti_cc0`, `build_texture_cc0`, `contenuti_nei_rami`, `fase1`, `state_apply`) non erano visti. Nessuna eccezione scritta: sono lavoro aperto di R-161.
+- **Decisioni:** il controllo guarda i verificatori, non tutti i 156 script: uno script senza `--check` né canale è una libreria o un generatore, e l'elenco di tutti darebbe 68 voci senza un esito da misurare. `ESENTI_CI` è vuota: le 11 voci restanti non hanno una ragione scritta, e una ragione inventata non si mette. Il job `verificatori-regole` è a parte perché `verifica_scheda` pesa 4 minuti, e nel job `validate` sarebbe andato sul percorso critico.
+- **Questioni aperte:** le 11 voci fuori da CI e dal registro (`claudeignore_deny`, `contatore_token`, `incorpora_immagini_artefatti`, `memoria_coda`, `misura_box_telecomando`, `misura_contesto`, `misura_ripetizioni_frasi`, `provenienza_immagini`, `raccogli_casi_agenti`, `regole_claude`, `voto_scrittura`) stanno a DM e coordinatore: ciascuna entra in CI, va nel registro, o ha la sua ragione in `ESENTI_CI`. Il passo `tools_manifest --ci` è non bloccante e lo resta finché la lista non è vuota. ADR-0124 ora è accettata: la sua misura per la parte di autocorrezione col messaggio libero non è ancora fatta. Il job `verificatori-regole` è in canale testing: la sua promozione a stable richiede 14 giorni e 10 esecuzioni su `main`, e non è ancora misurata.
+
+### MS-0328 · 2026-12-05 · R-147: Regiarix «Black young adult» e Abithriax «Red young adult» anche su main
+
+- **Data:** 2026-12-05
+- **PR:** #656
+- **ADR:** ADR-0149
+- **Nodo:** R-147
+- **Temi:** canone draghi regiarix abithriax young-adult state sincronia s7
+- **Origine:** richiesta del coordinatore del 2026-12-05 dopo il rosso di `sincronia_giocato --dopo-merge` (S7) sul riallineo #655; il canone era già deciso, nessuna card.
+- **Testo:** Regiarix è giovane adulto (scelta del DM del 15/11, `saarvith-regiarix-cr13.md`, allineato dal custode il 3/12 sul ramo di gruppo) e Abithriax è young adult (canone del 3/12); Jfs l'ha confermato il 5/12. Su main la riga dei draghi di `campaign/state.md` §3 diceva ancora «Black young» e il Benchmark di `abithriax-drago-rosso-cr15.md` «Red adult»: tenere le due righe nel riallineo dava l'errore opposto. Corrette le due righe.
+- **Verifica:** `render_state --check` e `validate_state` verdi; l'impronta delle creature rigenerata (`senza_note` di Abithriax 6096 → 6109); il riallineo si rilancia dopo il merge.
+- **Questioni aperte:** nessuna.
+
+### MS-0329 · 2026-12-05 · R-036: la PR di rilascio 1.1.0, e il confronto con la 1.0.0
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0100 · ADR-0152
+- **Nodo:** R-036
+- **Temi:** rilascio 1.1.0 changelog versione superficie pubblica milestone
+- **Origine:** il coordinatore ha dato il via alla PR di rilascio in bozza, con il controllo di #651 e #652.
+- **Testo:** la sezione `## [1.1.0] - 2026-12-05` sposta «Non rilasciato» sotto il numero e apre con un riassunto di cosa porta e di cosa non promette. `__version__` passa a 1.1.0. Sei ADR che il CHANGELOG diceva «proposta» sono «accettata» sul disco (0111, 0114, 0119, 0120, 0124, 0151) e il testo è allineato; restano «proposta» la 0122, 0128, 0148 e 0149, dette nel riassunto.
+- **Trovato nel repo:** `CHANGELOG.md` · `scripts/dmcore/__init__.py` · `scripts/release_plan.py` · `docs/how-to/RILASCIO.md` · `plans/milestone.json`
+- **Verifica:** `milestone_pronte.py`: M1 pronta. Confronto con `v1.0.0`: `dm.py` guadagna `prosa`, `sistemi` e l'azione `maps pianta`, non perde comandi; gli schemi in `scripts/schemas/` hanno 714 righe aggiunte e 2 tolte, e le due tolte sono una riga di enum che si riscrive (`schede` più `carte`); nessuna rottura della superficie pubblica. Il server MCP (`scripts/mcp_server.py`) dichiarava ancora `1.0.0` in `serverInfo`: ora legge `dmcore.__version__`, una sola fonte (rilievo di Sourcery sulla #657). `release_plan.py` dice «non dice mai 1.1.0 sulla linea principale» finché la PR non è unita, come previsto. #651 e #652 non toccano `CHANGELOG.md` della radice: non entrano nella 1.1.0 se non per la data e vanno sotto «Non rilasciato».
+- **Decisioni:** nessuna rottura, quindi 1.1.0 e non 2.0.0 (R-036). Il tag lo crea il workflow Release all'unione; la card a Jfs viene prima (MS-0171).
+- **Questioni aperte:** la card a Jfs; la data se l'unione slitta; 19 verificatori su 68 fuori da CI (R-161).
+
+### MS-0330 · 2026-12-05 · R-158: il corpo delle PR apre con un riassunto leggibile, e si corregge prima di partire
+
+- **Data:** 2026-12-05
+- **PR:** #651
+- **ADR:** ADR-0161
+- **Nodo:** R-158
+- **Temi:** corpo PR riassunto template pull_request_template sezioni Cosa fa Perché Parte del progetto hook bozza-corpo sezioni-in CL descriptions
+- **Origine:** Jfs (5/12 07:58) ha chiesto che in testa a ogni PR ci sia un riassunto leggibile da una persona: cosa fa, cosa risolve o migliora, in quale parte del progetto lavora, secondo lo standard della community; alle 08:04 ha aggiunto che i corpi mancanti vanno corretti, non solo segnalati.
+- **Testo:** il template di GitHub (`.github/pull_request_template.md`) ha cinque sezioni in testa (Cosa fa, Perché, Parte del progetto, Come si verifica, Rischi e limiti), modellate sulle «CL descriptions» di Google eng-practices, e sotto le righe tecniche del repo (Nodo, Chiude, MS) con una lista di controllo chiusa in `<details>`. `piano_ripresa.py --sezioni-in FILE` elenca le sezioni mancanti o vuote; `--bozza-corpo [BASE]` scrive la bozza dal diff contro la base (aree toccate dai percorsi, nodo dal ramo); il `--hook` PreToolUse su Bash ferma con uscita 2 `gh pr create`, `gh pr edit` e `gh api …/pulls` con un corpo incompleto. `piano.yml` ripete il controllo nel job `controlli` in canale testing, senza bloccare, e salta i bot.
+- **Verifica:** `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` passa (105 test); partenza misurata: 0 corpi su 34 fra le ultime PR umane passano `--sezioni-in`. Dopo la revisione di Sourcery sulla PR si sono corretti tre difetti veri prima del merge: l'hook bloccava un corpo valido passato come `--body "$BODY"` (ora un valore con `$` non si legge e passa), i titoli dentro un blocco di codice recintato contavano come sezioni, e le cinque sezioni non dovevano stare in testa né in ordine.
+- **Decisioni:** la correzione la fa la catena di chi apre la PR, fermata dal hook, e non un bot che riscrive i corpi (un bot scriverebbe un riassunto che nessuno ha pensato); controllo in CI in testing e non stable, perché le PR già aperte non hanno il riassunto e un cancello bloccante le fermerebbe tutte; nodo nuovo R-158 dopo R-157 (scelta del coordinatore).
+- **Questioni aperte:** il hook vale solo dopo il merge su main, perché gira da `$CLAUDE_PROJECT_DIR`; il hook non vede le PR aperte dal sito di GitHub o da altri strumenti, né i corpi che non legge senza eseguire niente (`--fill`, `gh api --input`, `gh -R … pr`, file relativo dopo un `cd`, valori con `$`): lì resta la CI; le PR aperte prima del merge non si correggono da sole: chi le riprende aggiorna il corpo; la promozione a stable aspetta una settimana di PR nuove tutte con il riassunto.
+
+### MS-0331 · 2026-12-05 · R-171: il cancello degli agenti legge «Nodo:» nei relay arrivati dopo l'avvio
+
+- **Data:** 2026-12-05
+- **PR:** #660
+- **ADR:** —
+- **Nodo:** R-171
+- **Temi:** hook cancello agenti nodo relay trascrizione queued_command
+- **Origine:** il thread di R-169 non poteva fare push: la riga «Nodo:» gli era arrivata con un relay del coordinatore a thread già avviato, il cancello non la vedeva e il classificatore negava la deroga.
+- **Testo:** un messaggio che arriva mentre il thread lavora (relay del coordinatore o riga della persona) la trascrizione lo scrive come `type: "attachment"` con `attachment.type` uguale a `queued_command` e il testo in `prompt`, non come riga `type: "user"`. `_testo_del_prompt` ora legge anche quella forma, con lo stesso filtro di prima per sottoagenti e `tool_result`; il filtro veloce prima di `json.loads` accetta anche `"queued_command"`. Vale per «Nodo:» e per «Catena:».
+- **Trovato nel repo:** `scripts/instradamento_agenti.py` · `scripts/tests/test_instradamento_agenti.py` · `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`
+- **Verifica:** `test_instradamento_agenti.py`: 90 test verdi (87 prima); i due test sul relay accodato falliscono sul codice di main. Forma letta in una trascrizione vera del 5/12: 37 relay come `queued_command`, 162 come riga `user` con `isMeta`, il primo come riga `user`.
+- **Decisioni:** nodo nuovo R-171 invece di dentro R-160, perché R-160 misura l'avanzamento e questo è un difetto del cancello di R-100.
+- **Questioni aperte:** un allegato `queued_command` con `prompt` in forma diversa da stringa o blocchi `text` non si legge e il cancello resta chiuso; la deroga resta l'uscita, se il classificatore la concede.
+
+### MS-0332 · 2026-12-05 · R-050: la deroga di FLUX 3 copre personaggi e ambienti, e i motori nuovi entrano in prova ogni mese
+
+- **Data:** 2026-12-05
+- **PR:** #649
+- **ADR:** ADR-0019, ADR-0170
+- **Temi:** flux 3 klein deroga ricette standard personaggi ambienti motori mensile testing stable card
+- **Origine:** messaggi di Jfs del 5/12: 06:38 (cmsg_019sykApdKEBBe8D8NJyiFEGGxkuPyDjjEm15kaoMUoyn8, ricette standard con FLUX 3 «in deroga alla limitazione sotto i 5 milioni») e 06:44 (cmsg_019sykApdKEBBe8D8NJyiFEGNJXne2fLG68VMcAKGum1dC, ricerca mensile di motori migliori).
+- **Testo:** ADR-0019 §1-ter estende la deroga del §1-bis a ogni immagine fatta con FLUX 3 Image Klein per il progetto, personaggi compresi; i personaggi della campagna restano soggetti al sì di Jfs sul singolo soggetto. ADR-0170: ricerca il primo lunedì del mese dentro il controllo settimanale, candidati con licenza ammessa e T4 o ZeroGPU, ingresso in testing se la mediana della distanza da Gemini sale oltre lo spread fra semi (0,01-0,02) su ambienti e ritratti, stable dopo 14 giorni e tre corse del banco senza errori del motore, solo con card a Jfs.
+- **Solo qui:** riallineata a main (019793622) con l'ultima MS su main a MS-0331: la voce prende la prima libera, MS-0332.
+- **Questioni aperte:** la ricerca mensile non è ancora scritta nel job del lunedì; le ricette (workflow JSON, banco in CI) aspettano il kernel F3K5 e la corsa F3K4 ferma in coda.
+
+### MS-0333 · 2026-12-05 · R-160: lo Stato del compito si calcola, si dichiara a ogni sotto-compito e non si aggira
+
+- **Data:** 2026-12-05
+- **PR:** #652
+- **ADR:** ADR-0161
+- **Nodo:** R-160
+- **Temi:** percentuale di completamento stato del compito criteri definition of done hook Stop SubagentStop CI corpo PR giro sveglia registro eluso
+- **Origine:** Jfs (5/12 08:29) ha chiesto che ogni thread aperto riporti percentuale, cosa resta e cosa è in lavorazione prima di ogni sospensione e alla fine di ogni sotto-compito, in modo automatizzabile e misurato; alle 08:31 ha aggiunto che la regola deve avere controlli, automatismi e hook che non si aggirano.
+- **Testo:** lo standard di fatto da cui si parte è la Definition of Done con criteri verificabili e le task list di GitHub (caselle che danno la percentuale): i criteri stanno sotto il nodo del piano come caselle rientrate, ognuna con il comando che la verifica. `scripts/stato_compito.py` calcola la percentuale (con `--esegui` contano solo i comandi che escono 0), `dichiara` stampa il blocco «Stato: R-xxx · N% (k/n criteri)» con Fatto, In lavorazione, Resta, Bloccato su e lo scrive nel registro `stato-compito.jsonl`; `verifica` controlla un testo. Tre livelli: hook `Stop` e `SubagentStop`, passo bloccante di `piano.yml` sulle PR aperte dal 5/12 alle 09:00 UTC (con `verifica --esegui`: i comandi dei criteri girano sul codice della PR), azione `stato` del giro. Dopo la richiesta del coordinatore delle 08:57 l'uscita dopo tre blocchi resta come valvola, ma lascia traccia che non si perde: un id nel registro e il file `plans/stato-compito/elusi/<id>.json`; `stato_compito.py hook-push` (PreToolUse su Bash) scrive i file mancanti di questa sessione e ferma il `git push` finché non sono committati; il passo `stato_compito.py elusi --base SHA` di `piano.yml`, su ogni PR, boccia un ramo che ha aggiunto un eluso, anche poi cancellato, senza `<id>.sanato.json` (lo scrive `sana ID --motivo`, almeno 20 caratteri, niente segnaposto); il giro dà l'azione `eluso`, che entra fra le trovate, a ogni thread non risolto con un eluso nelle ultime 24 ore.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_stato_compito.py scripts/tests/test_sveglia_coordinatore.py scripts/tests/test_piano_ripresa.py` (40 + 135 test nei primi due file; la classe `Elusi` prova file scritto, push fermato e poi libero, file cancellato ma visto nella storia, sanatoria con motivo corto o segnaposto, id senza file). Mutazioni provate: blocco assente, campo vuoto o segnaposto, percentuale inventata, percentuale che non torna con i comandi eseguiti, nodo sbagliato, «Resta: niente» sotto il 100%, dichiarazione di un turno precedente, dichiarazione fallita, trascrizione illeggibile.
+- **Decisioni:** il nome è `stato_compito` perché `test_avanzamento.py` esiste già (progressione degli incantatori, ADR-0126); il nodo è `[ ]` e non `[~]` perché il limite WIP è uno ed è di R-144; il hook lascia passare dopo tre blocchi di fila (un hook che non lascia mai uscire ferma il thread) e su un errore suo, scrivendo «eluso» o «errore» nel registro che il giro legge; l'eluso non si vieta (resta una valvola) ma costa una sanatoria firmata e visibile, perché un divieto senza uscita ferma il lavoro; un nodo senza criteri dà «non calcolabile», ammesso nei thread e bocciato in CI.
+- **Questioni aperte:** la sanatoria la può scrivere anche il thread che ha eluso: è visibile nel diff, nell'avviso della CI e nel giro, non impedita; il file dell'eluso entra nel prossimo ramo che la stessa sessione spinge, che può non essere quello del nodo (il campo `nodo` lo dice); un push da fuori il Bash di Claude Code non porta il file; un criterio il cui comando legge `/mnt` o la rete fallisce in CI; gli elusi del registro senza id (scritti prima di questa PR) non hanno file e compaiono solo nel giro; sulla #652 stessa il passo dello Stato non gira (aperta prima delle 09:00), quello degli elusi sì. Il hook riconosce il lavoro dagli strumenti, e un turno che lavora solo con Bash senza commit, push o scritture `gh api` non è fermato; i nodi già aperti non hanno criteri e i loro thread daranno «non calcolabile» finché qualcuno non li scrive; gli hook valgono solo dopo il merge, perché si leggono da `$CLAUDE_PROJECT_DIR`. Il criterio dei tre thread con uno Stato si misura dopo il merge con `stato_compito.py registro`. Sourcery ha lasciato 23 rilievi sulla #652: 11 corretti con una prova ciascuna (sanatoria con id e motivo validi, nessun symlink in `sana`, eluso cercato nel ramo che si pusha, `git push` dopo un a capo, hook Stop che esce senza registro, «Bloccato su» senza segnaposto, solo nodi R-nnn/«nuovo»/«nessuno», conteggio k/n verificato, id d'eluso unici, MultiEdit e `git -C … commit|push` fra i mutanti, manifest MCP con posizionali e `sana`/`elusi`), 12 respinti con il motivo in risposta (shell dei Criteri, confronto di stringhe ISO in `piano.yml` che è lessicale per il sorgente del runner, dichiarazione, stato non mostrato o superato, subagenti, id di sessione, variabili di shell, push concorrenti).
+
+### MS-0334 · 2026-12-05 · Set d'oro degli agenti: entrano i casi della W49
+
+- **Data:** 2026-12-05
+- **PR:** #646
+- **ADR:** ADR-0154
+- **Nodo:** R-159
+- **Temi:** set d'oro instradamento agenti W49 casi etichette cricchetto
+- **Origine:** Jfs, 5/12, scelte sulle card dei casi 1-6 della W49 (1 autore-master, 2, 3 e 6 sviluppatore, 4 piattaforma, 5 nessuno); il 6 prima in attesa, poi corretto da Jfs («scegli sviluppatore e non autore master»). Via del coordinatore.
+- **Testo:** `raccogli_casi_agenti.py applica` ha aggiunto 6 casi (5 + 1) e ne ha tolti 0; il tetto è stato rimesso con l'hook invariato. Cambia il set, non l'hook.
+- **Verifica:** dev prima 4/11 giusti, dopo 4/12; test prima 4/17 giusti e macro-F1 58/315, dopo 4/22 e 358/2145; tutto prima 8/28, dopo 8/34. Nuovo nodo R-159 (Chiude: no). `--check` di raccogli_casi_agenti e instradamento_agenti verdi, `test_instradamento_agenti` 87 test.
+- **Decisioni:** il set cresce ogni settimana, quindi un nodo ricorrente R-159 con «Chiude: no».
+- **Questioni aperte:** `memoria_coda --check` sulla cartella intera dà ancora errori in file di altri thread (vecchi formati); corrette solo le due voci richieste.
+
+### MS-0335 · 2026-12-05 · R-161: ogni script e ogni test ha una prova di esecuzione in CI
 
 - **Data:** 2026-12-05
 - **PR:** #654
@@ -3696,7 +3879,7 @@ repo scritto con altre parole.
 - **Temi:** ci copertura script test esecuzione bash-n shellcheck esenzioni coverage promozione testing varianti_stampa
 - **Origine:** Jfs, 5/12: portare in CI tutti gli script e i test. Misura di partenza su main 0fa6acf7: 4032 test passati, 18 saltati, 920 s con coverage nei sottoprocessi, e 66 file fuori da CI (17 `.py`, 44 `.sh`, 5 test).
 - **Testo:** `scripts/copertura_ci.py` classifica ogni file in A (lo lancia un workflow, non solo `--help`), B (coperto dai test almeno al 40%), T (uno .sh che `test_sh_con_finti.py` lancia davvero con `distrobox`, `docker`, `sudo`, `curl` finti), E (esente con la ragione misurata) o X (fuori da CI). Il job `copertura-script` di `ci.yml`, testing e `continue-on-error`, fa `bash -n` su ogni `.sh`, `shellcheck -S warning` non bloccante (34 avvisi trovati e corretti in 11 file), lancia sei script con argomenti veri e il test degli scontri epici; `varianti_stampa` entra in `stampa-misurata`, il pytest dei tre test del motore PDF in `convertitori`. Dal 2026-12-19, con 14 giorni di verde su main, il job e `--check` diventano bloccanti.
-- **Verifica:** prima py A=82 B=104 X=17, sh A=1 X=44, test X=5; dopo py A=93 B=106 E=4 X=0, sh A=2 E=43, test A=4 E=1. 12 test nuovi. Script sotto il 40% e senza passo: `compress_skills` 18, `migliora_prosa` 21, `misura_resa_appresa` 22, `varianti_stampa` 24, `incorpora_immagini_artefatti` 28, `misura_sintassi` 33, `prove-4050/drappo_flux` 39, `build_font_mappe` 45.
+- **Verifica:** prima py A=82 B=104 X=17, sh A=1 X=44, test X=5; dopo py A=94 B=106 E=4 X=0, sh A=3 T=38 E=4, test A=4 T=1. In CI sul ramo il job ha girato con shellcheck e le prove con i finti; i due test nuovi sono unittest.TestCase perché unittest e pytest contino lo stesso numero (4354 contro 4402 sulla prima corsa). Script sotto il 40% e senza passo: `compress_skills` 18, `migliora_prosa` 21, `misura_resa_appresa` 22, `varianti_stampa` 24, `incorpora_immagini_artefatti` 28, `misura_sintassi` 33, `prove-4050/drappo_flux` 39, `build_font_mappe` 45.
 - **Decisioni:** la coverage è un dato del livello B e non un cancello, perché si alza con test che chiamano `main()` a vuoto; esenzioni per file o glob stretto con la ragione verificata sul file, non in blocco; `--help` non conta come esecuzione. `misura_resa_appresa` (torch e piq, circa 700 MB di pesi) e `prove-4050` (GPU) sono esenti; Blender, distrobox e installatori idem. `varianti_stampa.py` corretto: «cannot save with zero pages» con un booklet senza coppie da mettere alla cieca.
-- **Questioni aperte:** il job non ha ancora girato su un runner, quindi tempi e `shellcheck` sono da vedere alla prima corsa. I tre test del motore PDF passano a vuoto senza PDF in `data/input`. I 39 `.sh` del livello T partono con comandi finti: non è la prova che lavorino con GPU, distrobox o rete veri. I 4 esenti (`avvia_languagetool`, `activate`, `one_click_setup`, `setup_ai`) hanno solo shellcheck e `bash -n`. La soglia del 40% e `plans/copertura-ci-misura.json` si rigenerano a mano con `--misura-da`. Il nodo R-161 non esisteva nel piano e l'ho aggiunto qui; i numeri R-158..R-160 non sono su main e potrebbero essere di altri rami.
+- **Questioni aperte:** I tre test del motore PDF passano a vuoto senza PDF in `data/input`. I 39 `.sh` del livello T partono con comandi finti: non è la prova che lavorino con GPU, distrobox o rete veri. I 4 esenti (`avvia_languagetool`, `activate`, `one_click_setup`, `setup_ai`) hanno solo shellcheck e `bash -n`. La soglia del 40% e `plans/copertura-ci-misura.json` si rigenerano a mano con `--misura-da`. Il nodo R-161 non esisteva nel piano e l'ho aggiunto qui; i numeri R-158..R-160 non sono su main e potrebbero essere di altri rami.
 - **Solo qui:** la docstring di `misura_resa_appresa.py` è la fonte dei 700 MB di pesi.
