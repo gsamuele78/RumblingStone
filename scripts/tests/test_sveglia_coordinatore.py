@@ -1464,6 +1464,75 @@ class TestThreadFermi(Base):
         _, e, _ = self.lancia_fermi([t], extra=["--prs", str(self.scrivi("p.json", prs))])
         self.assertEqual((e["fermi"][0]["nodi"], e["fermi"][0]["fonte_nodo"]), (["R-111"], "titolo della PR #9"))
 
+    # i rilievi di Sourcery sulla #678
+
+    def test_in_lavorazione_non_vuoto_prosegue(self):
+        t = thread("il", "Finito", "done", last_activity="2026-12-03T09:00:00Z")
+        lett = {"il": [msg_f("il", "2026-12-03T09:00:00Z", "Stato:\n- Fatto: a\n- In lavorazione: la CI")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["finito"])
+        self.assertEqual(self.tipi(e, "il"), ["prosegui"])
+
+    def test_resta_vuoto_recente_batte_il_registro(self):
+        t = thread("rv", "Finito", "done", session_id="session_RV", last_activity="2026-12-03T09:00:00Z")
+        reg = self.scrivi("stato.jsonl", json.dumps({"ora": "2026-12-03T08:00:00Z", "sessione": "session_RV",
+                                                     "evento": "stato", "resta": ["box"]}) + "\n")
+        lett = {"rv": [msg_f("rv", "2026-12-03T09:00:00Z", "Stato:\n- Resta: niente")]}
+        _, e, _ = self.lancia_fermi([t], lett, extra=["--stato-compito", str(reg)], coda=["finito"])
+        self.assertEqual(self.tipi(e, "rv"), ["risolvi"])
+
+    def test_risolvi_senza_letture_lo_dice(self):
+        t = thread("ok", "Finito", "done", last_activity="2026-12-03T09:00:00Z")
+        _, e, _ = self.lancia_fermi([t], coda=["finito"])
+        a = next(a for a in e["azioni"] if a["tipo"] == "risolvi")
+        self.assertTrue(any("senza --letture" in p for p in a["prove"]))
+
+    def test_attesa_in_un_messaggio_precedente_non_si_risolve(self):
+        t = thread("ms", "Chiudere le regole", "review_ready", last_activity="2026-12-03T09:00:00Z")
+        lett = {"ms": [msg_f("ms", "2026-12-03T08:00:00Z", "Aspetto il merge della #673.", mid="m1"),
+                       msg_f("ms", "2026-12-03T09:00:00Z", "Corretto un refuso.", mid="m2")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["chiudere-le-regole"])
+        self.assertNotIn("risolvi", self.tipi(e, "ms"))
+
+    def test_blocked_che_aspetta_una_pr_non_unita_non_si_sblocca_per_le_dip(self):
+        p = PIANO_FERMI.replace("  - Dip: R-101, R-107", "  - Thread: Aspetta le dipendenze · Dip: R-101, R-107")
+        t = thread("bl", "Aspetta le dipendenze", "blocked", last_activity="2026-12-03T08:00:00Z")
+        lett = {"bl": [msg_f("bl", "2026-12-03T08:00:00Z", "Aspetto il merge della #999.")]}
+        _, e, _ = self.lancia_fermi([t], lett, piano=p)
+        self.assertNotIn("sbloccato", self.tipi(e, "bl"))
+
+    def test_piu_nodi_non_si_sblocca_per_le_dip(self):
+        p = PIANO_FERMI.replace("  - Dip: R-101, R-107", "  - Thread: Due nodi · Dip: R-101, R-107")
+        p = p.replace("- [ ] **R-111** Dal messaggio", "- [ ] **R-111** Dal messaggio\n  - Thread: Due nodi")
+        t = thread("dn", "Due nodi", "blocked", last_activity="2026-12-03T08:00:00Z")
+        _, e, _ = self.lancia_fermi([t], piano=p)
+        self.assertNotIn("sbloccato", self.tipi(e, "dn"))
+
+    def test_censimento_contiene_il_fermo_da(self):
+        t = thread("bx", "Serve Jfs", "blocked", last_activity="2026-12-02T06:00:00Z")
+        _, e, _ = self.lancia_fermi([t])
+        self.assertEqual(e["fermi"][0]["azioni"], ["fermo_da"])
+
+    def test_vince_la_riga_nodo_piu_recente(self):
+        t = thread("nm", "Senza campo Thread", "blocked", last_activity="2026-12-01T10:00:00Z")
+        lett = {"nm": [msg_f("nm", "2026-12-01T09:00:00Z", "Nodo: R-110", mid="m1"),
+                       msg_f("nm", "2026-12-01T10:00:00Z", "Nodo: R-111", mid="m2")]}
+        _, e, _ = self.lancia_fermi([t], lett)
+        self.assertEqual(e["fermi"][0]["nodi"], ["R-111"])
+
+    def test_istantanea_vuota_si_unisce(self):
+        vuota = self.scrivi("t-vuota.json", {"sessions": []})
+        piena = self.scrivi("t-piena.json", [thread("f1", "Preparare", "stopped", last_activity="2026-12-01T10:00:00Z")])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            sv.main(["--threads", str(piena), str(vuota), "--ora", ORA, "--json"])
+        self.assertEqual({f["id"] for f in json.loads(out.getvalue())["fermi"]}, {"f1"})
+
+    def test_ora_illeggibile_non_scalza_una_leggibile(self):
+        buono = thread("w1", "Lavora", "stopped", last_activity="2026-12-03T08:00:00Z")
+        rotto = thread("w1", "Lavora", "working", last_activity="non-una-data")
+        uniti = sv.unisci_thread([sv.leggi_thread(json.dumps([buono])), sv.leggi_thread(json.dumps([rotto]))])
+        self.assertEqual(uniti[0]["state"], "stopped")
+
     def test_azioni_nuove_nell_aiuto(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), self.assertRaises(SystemExit):
