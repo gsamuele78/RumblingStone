@@ -1203,6 +1203,33 @@ class TestStatoCompito(Base):
                                   [{"ora": "2026-12-03T11:30:00Z", "sessione": "s2", "evento": "stato"}])
         self.assertEqual(len(az), 1)
 
+    def test_stato_con_sessione_remota_si_abbina(self):
+        # il registro scrive l'uuid locale in «sessione» e il cse_ in «sessione_remota»
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="cse_X1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "1b62d190-uuid", "evento": "stato",
+                                    "sessione_remota": "cse_X1"}])
+        self.assertEqual(az, [])
+
+    def test_sessione_remota_si_abbina_sul_suffisso(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="session_X1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "u", "evento": "stato",
+                                    "sessione_remota": "cse_X1"}])
+        self.assertEqual(az, [])
+
+    def test_sessione_remota_di_un_altro_thread_non_conta(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="cse_X1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "u", "evento": "stato",
+                                    "sessione_remota": "cse_X2"}])
+        self.assertEqual(len(az), 1)
+
+    def test_eluso_con_sessione_remota_si_abbina(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="cse_X1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "u", "evento": "stato",
+                                    "sessione_remota": "cse_X1"},
+                                   {"ora": "2026-12-03T11:40:00Z", "sessione": "u", "evento": "eluso",
+                                    "sessione_remota": "cse_X1"}])
+        self.assertEqual(az[0]["elusi"], 1)
+
     def test_senza_session_id_va_in_saltati(self):
         az, esito = self.lancia_stato([thread("a", "A", "working")], [])
         self.assertEqual(az, [])
@@ -1303,6 +1330,14 @@ class TestThreadFermi(Base):
         t = thread("rg", "Finito", "done", session_id="session_RG", last_activity="2026-12-03T09:00:00Z")
         reg = self.scrivi("stato.jsonl", json.dumps({"ora": "2026-12-03T09:00:00Z", "sessione": "session_RG",
                                                      "evento": "stato", "resta": ["box", "§13"]}) + "\n")
+        _, e, _ = self.lancia_fermi([t], extra=["--stato-compito", str(reg)], coda=["finito"])
+        self.assertEqual(self.tipi(e, "rg"), ["prosegui"])
+
+    def test_resta_dal_registro_con_sessione_remota(self):
+        t = thread("rg", "Finito", "done", session_id="cse_RG", last_activity="2026-12-03T09:00:00Z")
+        reg = self.scrivi("stato.jsonl", json.dumps({"ora": "2026-12-03T09:00:00Z", "sessione": "uuid-locale",
+                                                     "sessione_remota": "cse_RG", "evento": "stato",
+                                                     "resta": ["box"]}) + "\n")
         _, e, _ = self.lancia_fermi([t], extra=["--stato-compito", str(reg)], coda=["finito"])
         self.assertEqual(self.tipi(e, "rg"), ["prosegui"])
 

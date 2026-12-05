@@ -441,6 +441,20 @@ def suffisso_sessione(sid) -> str | None:
     return s.split("_", 1)[1] if "_" in s else s
 
 
+def della_sessione(v: dict, sid) -> bool:
+    """Una voce del registro stato-compito appartiene al thread di session_id ``sid``?
+
+    Il registro scrive in «sessione» l'uuid locale di Claude Code e in «sessione_remota» il cse_ della
+    sessione remota; la lista dei thread porta il cse_ (o session_). Si abbina sull'uguaglianza esatta
+    o sul suffisso comune, come per le PR."""
+    if not sid:
+        return False
+    if v.get("sessione") == sid:
+        return True
+    suf = suffisso_sessione(sid)
+    return any(suffisso_sessione(v.get(k)) == suf for k in ("sessione_remota", "sessione") if v.get(k))
+
+
 def leggi_sessioni(testi: list[str]) -> list[dict]:
     """Istantanee di sessione: {id, title, status, rl, dettaglio}. Quelle senza `ccr` si ignorano."""
     trovate: list[dict] = []
@@ -1079,7 +1093,7 @@ def lavoro_dichiarato(t: dict, messaggi: list[dict], voci_stato: list[dict], ora
             return f"read_thread del {_iso(quando)}: impegno «{testo[max(0, m.start() - 20):m.end() + 60].strip()}»"
     sid = t.get("session_id")
     if sid:
-        sue = sorted((v for v in voci_stato if v.get("sessione") == sid and v.get("evento") == "stato"),
+        sue = sorted((v for v in voci_stato if della_sessione(v, sid) and v.get("evento") == "stato"),
                      key=lambda v: v["_ora"])
         if sue:
             resta = sue[-1].get("resta")
@@ -1379,7 +1393,7 @@ def azioni_stato(a_thread: list[dict], voci: list[dict], ora: datetime, cfg: dic
         if t.get("resolved"):
             continue
         if t.get("session_id"):
-            recenti = [v for v in voci if v.get("sessione") == t["session_id"] and v["evento"] == "eluso"
+            recenti = [v for v in voci if della_sessione(v, t["session_id"]) and v["evento"] == "eluso"
                        and v["_ora"] >= finestra_elusi]
             if recenti:
                 ids = [v.get("id") or "senza id" for v in recenti]
@@ -1392,7 +1406,7 @@ def azioni_stato(a_thread: list[dict], voci: list[dict], ora: datetime, cfg: dic
         if not t.get("session_id"):
             saltati.append({"thread": t["title"], "motivo": "stato del compito non verificabile: manca session_id"})
             continue
-        sue = [v for v in voci if v.get("sessione") == t["session_id"]]
+        sue = [v for v in voci if della_sessione(v, t["session_id"])]
         stati = [v["_ora"] for v in sue if v["evento"] == "stato"]
         ultimo = max(stati) if stati else None
         elusi = sum(1 for v in sue if v["evento"] == "eluso" and (ultimo is None or v["_ora"] > ultimo))
