@@ -17,8 +17,6 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Prova | CD |
 |---|---|---:|
-| SCENA 1 | ci posi la mano tira Cercare | 20 |
-| SCENA 1 | SRD 3.5, Cercare, porta segreta tipica | 20 |
 | SCENA 1 | Gli altri tirano Decifrare Scritture | 25 |
 | SCENA 1 | DM 2026-12-04 | 25 |
 | SCENA 1 | Conoscenze (storia) | 12 |

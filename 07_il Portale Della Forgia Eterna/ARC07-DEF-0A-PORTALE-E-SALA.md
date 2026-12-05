@@ -151,7 +151,6 @@ conto»). → **il Piano del Fuoco (0B).**
 
 | Interazione | CD | Dove |
 |---|---|---|
-| Trovare il punto della parete (Cercare; i nani +2 per Esperto minatore, e prova automatica entro 3 m) `[INFERRED]` | 20 | §2 |
 | Rendere visibile il portale (Thorik con la Corona posa la mano) | auto `[CANONE — DM 2026-12-03]` | §2 |
 | Leggere le rune del portale e dell'Altare: Thorik | auto `[CANONE — DM 2026-12-03]` | §2, §4 |
 | Leggere le rune del portale e dell'Altare: gli altri (Decifrare Scritture; Thorik aiuta e facilita la prova) `[CANONE GIOCATO; scelta di Jfs 2026-12-03]` | 25 | §2, §4 |
@@ -309,14 +308,10 @@ Ricorda.»*
 **Dati per il DM (non da leggere).** Sulla **S-2** il portale drow è in **E13**, al centro della parete di fondo, dietro il trono **E-F12**, nascosto dalla parete della Cronaca; si entra dal sud, **D-F02**. Il cerchio di rune misura **3 m** di diametro. `[Private source — ARC-06, descrizioni finali, «Dietro il trono»]` `[CANONE — DM 2026-12-04, il portale è dietro il trono, come sulla S-2; la collocazione di P1 (parete sud, J12-K13 della griglia vecchia) è superata]`
 
 **Trovare la porta.** La Corona porta Thorik davanti alla parete giusta, ma
-la porta non si vede. Chi cerca prima che Thorik ci posi la mano tira
-**Cercare CD 20**: trova una crepa troppo dritta per essere una crepa, e
-niente di più. I nani hanno **+2** per Esperto minatore, e la prova
-automatica quando passano entro **3 m**. La porta si mostra solo quando
-Thorik, con la Corona in fronte, posa il palmo sulla pietra `[CANONE — DM
-2026-12-03]`. `[INFERRED — quali prove furono tirate al tavolo prima della
-mano di Thorik, e con che CD? base: SRD 3.5, Cercare, porta segreta tipica
-CD 20; SRD 3.5, nano, Esperto minatore]`
+la porta non si vede. **Non si tira nessuna prova di Cercare**: la porta si
+mostra quando Thorik, con la Corona in fronte, posa il palmo sulla pietra, e
+si apre come dice il box `[CANONE — DM 2026-12-03]` `[CANONE — DM 2026-12-05,
+scelta «Nessuna prova» sulla mano di Thorik]`.
 
 > **Read-aloud (Salvatore lead, LotR support) — la parete di fondo, la mano di Thorik.** *Thorik, la corona ti tira verso la parete come un filo legato
 > alla fronte. Lì il muro è uguale al resto: basalto scuro, freddo, e una
