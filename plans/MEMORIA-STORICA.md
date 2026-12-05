@@ -3638,7 +3638,7 @@ repo scritto con altre parole.
 ### MS-0317 · 2026-12-05 · R-155, primo seguito: ogni quanto guardare un kernel Kaggle
 
 - **Data:** 2026-12-05
-- **PR:** da assegnare alla creazione
+- **PR:** —
 - **ADR:** ADR-0167
 - **Nodo:** R-155
 - **Temi:** kaggle coda attesa polling backoff jitter percentili registro condiviso controllo adattivo

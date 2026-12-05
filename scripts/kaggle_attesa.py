@@ -326,7 +326,6 @@ def simula(corse_prova: list[tuple[float, float]], rng: random.Random | None = N
 
 
 def _regola_adattiva(altre: list[tuple[float, float]], rng, frazione: float = FRAZIONE):
-    code, durate = [c for c, _ in altre], [d for _, d in altre]
     storia = [{"coda_min": c, "durata_min": d} for c, d in altre]
 
     def regola(t: float, c: float) -> float:
