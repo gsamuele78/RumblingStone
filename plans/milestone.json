@@ -89,7 +89,7 @@
           "tipo": "dm",
           "confermato": {
             "data": "2026-12-05",
-            "dove": "messaggio di Jfs cmsg_019sykApdKEBBe8D8NJyiFEG1hzTKxHKthJMA4Lu8emmht (5/12 08:24) e MS-0320: guide misurate e completate"
+            "dove": "messaggio di Jfs cmsg_019sykApdKEBBe8D8NJyiFEG1hzTKxHKthJMA4Lu8emmht (5/12 08:24) e MS-0321: guide misurate e completate"
           },
           "testo": "Documentazione dell'area completa: diagrammi Mermaid di docs/explanation/ARCHITETTURA.md, guida d'uso e guida di sviluppo, comando dm.py per gli strumenti nuovi della milestone",
           "misura_mancante": "nessun comando dice se una guida copre l'area: validate_docs controlla solo che i percorsi esistano. Lo dice chi rilegge (thread padre), poi Jfs sulla PR di rilascio"

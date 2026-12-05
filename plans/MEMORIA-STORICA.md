@@ -3648,8 +3648,21 @@ repo scritto con altre parole.
 - **Decisioni:** l'eccezione è nel comando e non nel workflow, così si prova in pytest; verso main nulla cambia perché base e main coincidono.
 - **Questioni aperte:** la #633 gira sulla merge ref, quindi vede l'eccezione solo dopo aver ripreso main con questa PR.
 
+### MS-0318 · 2026-12-05 · R-157: le corse programmate del piano escono dal minuto 0 e si ritentano
 
-### MS-0318 · 2026-12-05 · ADR-0119, 0120, 0121 accettati: l'attuazione su main diventa stato
+- **Data:** 2026-12-05
+- **PR:** #645
+- **ADR:** ADR-0161
+- **Nodo:** R-157
+- **Temi:** cron schedule piano.yml promozioni lunedi issue Stato del piano minuto zero corse scartate tentativi turno idempotente piano_corse
+- **Origine:** Jfs ha chiesto perché la issue «Stato del piano» (#584) sembrasse in errore. L'unica corsa fallita che la tocca è la 47054628196 del 3/12 («Issues has been disabled», HTTP 410), già superata dalla riprova delle 07:33. Il difetto vivo era un altro: la promozione del cron `0 5 * * *` il 5/12 non è partita, il 4/12 era partita con 43 minuti di ritardo.
+- **Testo:** prima versione: i cron diventano `23 6 * * 1` e `17 5 * * *`. Poi Jfs (5/12 07:23) ha chiesto tentativi ripetuti, controlli e misura. Una corsa scartata non dà nessun errore a cui reagire, quindi i tentativi sono quattro cron fissi (05:17, 06:43, 08:11, 10:29 UTC). Un job `turno` aspetta da 0 a 5 minuti a caso e chiede a `scripts/piano_corse.py --turno` se oggi `promozioni` e `lunedi` hanno già una corsa riuscita su main (API REST, corsa corrente esclusa): i job dipendono dalle sue uscite e le condizioni sulla stringa del cron spariscono. La promozione aggiunge al commento della issue la tabella `--misura --giorni 7` (attese, riuscite, giorni saltati), così un buco si vede il giorno dopo. `sincronia-giocato.yml` passa da `30 6 * * 1` a `23 6 * * 1`; non ha condizioni sul cron.
+- **Verifica:** `python3 -m pytest scripts/tests/test_piano_corse.py -q` (12 test: già riuscita, riuscita solo nella corsa corrente, fallita, riuscita ieri, lancio a mano, lunedì in un altro giorno, conteggio della misura, oggi escluso, uscite per `$GITHUB_OUTPUT`, API muta). La prova vera è zero giorni saltati nella misura dopo il merge.
+- **Decisioni:** nodo nuovo invece di riaprire R-119, chiuso in testing (scelta del coordinatore); quattro cron e non un ciclo di riprova dentro il job, perché il job scartato non parte affatto (nota del coordinatore 07:23); con l'API muta il turno fa girare i job: meglio una corsa in più che una saltata.
+- **Questioni aperte:** ADR-0149 dice ancora 06:30 per la sincronia: è il testo della decisione e non si riscrive. Due tentativi che si sovrappongono (uno in ritardo che parte mentre l'altro gira) passano entrambi il turno: la promozione gira due volte, senza danno, e la misura conta le doppie. Il lunedì la riconciliazione può partire alle 05:17. Se anche i quattro tentativi saltano, la segnalazione arriva il giorno dopo e il rilancio resta a mano. `sincronia-giocato.yml` ha un solo cron e nessun turno. Dopo la revisione di Sourcery: `turno` e l'apertura delle PR di promozione girano con `pipefail` (un errore non passa per riuscita, e il turno salterebbe i tentativi seguenti); un ramo di promozione già spinto senza PR aperta si vede assegnare la PR; `promozioni` parte dopo `lunedi` nella stessa corsa, così il gruppo comune `piano-issue` non scarta un `lunedi` in coda con una promozione; le corse si leggono a pagine; la sincronia va a `23 6 * * 1`, prima di `milestone.yml` (06:35).
+
+
+### MS-0319 · 2026-12-05 · ADR-0119, 0120, 0121 accettati: l'attuazione su main diventa stato
 
 - **Data:** 2026-12-05
 - **PR:** da aprire dal ramo `claude/project-thread-10i2tr`; l'attuazione è nelle PR #363 e #365
@@ -3662,7 +3675,7 @@ repo scritto con altre parole.
 - **Decisioni:** l'accettazione dice «proposta del 2026-11-09» e non cancella la data di proposta, così la storia resta leggibile. La data di accettazione è quella del passaggio, 2026-12-05.
 - **Questioni aperte:** README e `plans/milestone.json` non sono toccati: attendono la scelta di Jfs sulla milestone. Il ramo non è ancora una PR, quindi `contenuti-nei-rami` lo registrerà quando la PR sarà aperta.
 
-### MS-0319 · 2026-12-05 · R-030: il «N ADR» del README ha una misura e un numero vero
+### MS-0320 · 2026-12-05 · R-030: il «N ADR» del README ha una misura e un numero vero
 
 - **Data:** 2026-12-05
 - **PR:** —
@@ -3675,7 +3688,7 @@ repo scritto con altre parole.
 - **Decisioni:** il conto è sui file e non sui numeri distinti, che oggi coincidono perché `adr_duplicati` boccia le collisioni; il vuoto di ADR-0115 (mai scritta) non conta. Solo stdlib.
 - **Questioni aperte:** ogni ADR nuovo cambia il numero: la PR che lo aggiunge deve aggiornare il README, e il controllo la ferma se non lo fa. `fatto-guide` resta l'unico criterio falso di M1.
 
-### MS-0320 · 2026-12-05 · R-030: la guida ai cancelli delle regole colma i vuoti misurati nelle guide dei plugin
+### MS-0321 · 2026-12-05 · R-030: la guida ai cancelli delle regole colma i vuoti misurati nelle guide dei plugin
 
 - **Data:** 2026-12-05
 - **PR:** —
@@ -3688,20 +3701,20 @@ repo scritto con altre parole.
 - **Decisioni:** non lanciati gli strumenti che scrivono (`--correggi-pf-dado`, `--aggiorna-numeri`, `derive --apply-ts`): documentati, non eseguiti. Le opzioni di `genera_creatura` e `conformita_statblocchi` non citate nelle guide dei plugin restano nel `--help` e nei registri di `docs/tools/`, e la guida nuova lo dice.
 - **Questioni aperte:** `verifica_scheda` e `verifica_talenti` non girano in CI e ADR-0124 è ancora «proposta»; `fatto-guide` della milestone 1 resta al DM; `derive_statblocks` accetta file e non cartelle (documentato, non corretto); `lessico_regole casi` su un file non JSON dà un traceback (documentato). Il riscontro di ARC-08 ha quattro voci discordi dalla fonte, da decidere.
 
-### MS-0321 · 2026-12-05 · R-030: due strumenti dei cancelli delle regole non muoiono più con un traceback
+### MS-0322 · 2026-12-05 · R-030: due strumenti dei cancelli delle regole non muoiono più con un traceback
 
 - **Data:** 2026-12-05
 - **PR:** #650
 - **ADR:** ADR-0033
 - **Nodo:** R-030
 - **Temi:** derive_statblocks lessico_regole casi IsADirectoryError JSONDecodeError messaggio errore codice uscita guida cancelli
-- **Origine:** documentando i cancelli (MS-0320) erano usciti due limiti: `derive_statblocks.py` su una cartella dava `IsADirectoryError`, `lessico_regole.py casi` su un file non JSON dava `JSONDecodeError`, tutti e due con traceback e (il primo) senza codice d'uscita utile.
+- **Origine:** documentando i cancelli (MS-0321) erano usciti due limiti: `derive_statblocks.py` su una cartella dava `IsADirectoryError`, `lessico_regole.py casi` su un file non JSON dava `JSONDecodeError`, tutti e due con traceback e (il primo) senza codice d'uscita utile.
 - **Testo:** `derive_statblocks.main` controlla gli argomenti prima di leggere: una cartella o un file che non c'è stampano un messaggio in italiano su stderr ed escono con 2. `lessico_regole.carica_casi` legge il file dei casi prima di caricare l'indice (niente rete per un file sbagliato) e dice se il file non esiste, non è JSON o non ha la chiave «casi»; esce con 2. Il comando senza argomenti di `derive_statblocks` non cambia.
 - **Verifica:** cinque test nuovi (tre in `test_lessico_regole.py`, due in `test_derive_scrive_le_caratteristiche.py`), visti rossi prima del codice; 235 test dei due strumenti e di quelli che li nominano verdi; `casi` sul file vero dà ancora 40 su 40. Il comando vero riprodotto prima (traceback) e dopo (messaggio, exit 2).
 - **Decisioni:** per `derive_statblocks` si è scelto l'errore chiaro e non l'espansione delle cartelle: lo strumento ha `--apply-ts`, che scrive, e una cartella letta in silenzio allargherebbe la scrittura oltre ciò che il DM ha nominato.
-- **Questioni aperte:** nessuna per questi due; restano quelle di MS-0320 sugli altri limiti.
+- **Questioni aperte:** nessuna per questi due; restano quelle di MS-0321 sugli altri limiti.
 
-### MS-0322 · 2026-12-05 · R-030: ARCHITETTURA.md arriva all'ultimo ADR su disco
+### MS-0323 · 2026-12-05 · R-030: ARCHITETTURA.md arriva all'ultimo ADR su disco
 
 - **Data:** 2026-12-05
 - **PR:** #650
@@ -3714,15 +3727,15 @@ repo scritto con altre parole.
 - **Decisioni:** ADR-0164 (assedio di Rethmar, Day 43) è canone dell'arco 09 e non tocca il disegno del repo: non citato. L'indicatore conta il numero più alto citato, quindi citare 0169 basta; le altre righe sono comunque lette dagli ADR.
 - **Questioni aperte:** ADR-0165, 0166, 0167 sono ancora «proposta»: la sezione li descrive come sono nel codice, e va riletta quando cambiano stato. Il cancello controlla che un ADR sia citato, non che la descrizione sia giusta.
 
-### MS-0323 · 2026-12-05 · R-030: i casi del lessico e il conteggio degli ADR non cadono su dati storti
+### MS-0324 · 2026-12-05 · R-030: i casi del lessico e il conteggio degli ADR non cadono su dati storti
 
 - **Data:** 2026-12-05
 - **PR:** #650
 - **ADR:** —
 - **Nodo:** R-030
 - **Temi:** lessico_regole casi validate_docs conta_adr traceback CHANGELOG colonne
-- **Origine:** il verificatore ha trovato tre difetti piccoli. `lessico_regole.py casi` con `{"casi":[1,"a",null]}` dava `TypeError` e con `{"casi":[{}]}` dava `KeyError`, perché `carica_casi` controllava solo che `casi` fosse una lista. `conta_adr` contava anche una cartella chiamata `ADR-0003-x.md`. La riga di CHANGELOG di MS-0321 aveva 4 colonne invece di 5, senza l'esito.
-- **Testo:** `carica_casi` valida ogni elemento (oggetto con `termine` stringa non vuota), dice l'indice del caso ed esce con 2; `conta_adr` conta solo i file; la riga di MS-0321 ha la colonna dell'esito. Quattro test nuovi, scritti prima e visti rossi.
+- **Origine:** il verificatore ha trovato tre difetti piccoli. `lessico_regole.py casi` con `{"casi":[1,"a",null]}` dava `TypeError` e con `{"casi":[{}]}` dava `KeyError`, perché `carica_casi` controllava solo che `casi` fosse una lista. `conta_adr` contava anche una cartella chiamata `ADR-0003-x.md`. La riga di CHANGELOG di MS-0322 aveva 4 colonne invece di 5, senza l'esito.
+- **Testo:** `carica_casi` valida ogni elemento (oggetto con `termine` stringa non vuota), dice l'indice del caso ed esce con 2; `conta_adr` conta solo i file; la riga di MS-0322 ha la colonna dell'esito. Quattro test nuovi, scritti prima e visti rossi.
 - **Verifica:** test dei due file verdi; `check_plans_discipline.py` verde.
 - **Decisioni:** la riga a 4 colonne era di questo ramo (introdotta dopo bdc31dd6), quindi corretta qui. `--readme-adr --json` non toccato, non richiesto.
 - **Questioni aperte:** nessuna.
