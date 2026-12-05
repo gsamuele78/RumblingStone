@@ -3963,3 +3963,16 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa e `scripts/tests/test_stato_compito.py` passano (215 test insieme, 92 subtest). Sul giro delle 20:14 la sveglia dava `stato` a 4 thread che lo avevano dichiarato, per l'abbinamento uuid/cse_. Sul giro delle 18:50: main 5 risolvi, 0 riprendi, 0 fermo_da; versione nuova con letture 2 risolvi, 2 prosegui, 2 riprendi, 4 fermo_da.
 - **Decisioni:** Jfs, 5/12 19:01; per «Dare una tattica al re» niente risolvi (coordinatore, 19:01).
 - **Questioni aperte:** senza `--letture` la sveglia vede solo il registro e può ancora proporre risolvi; `CONTROLLO-PROGRAMMATO.md` va aggiornato dopo il merge. `RE_IMPEGNO` è un'euristica: un falso positivo dà prosegui invece di risolvi, la direzione sicura. `prosegui` e `sbloccato` si ripetono a ogni giro finché la condizione resta, frenati solo dalla quiete di 20 minuti. Le voci scritte prima di questa PR non hanno `sessione_remota`: i falsi `stato` spariscono solo quando ogni thread dichiara di nuovo.
+
+### MS-0342 · 2026-12-05 · R-125: i job di piano.yml hanno già girato su GitHub, e il permesso Actions non serve alla App
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-125
+- **Temi:** r-125 piano.yml workflow_dispatch lunedi promozioni visto issues disabled permesso actions app r-126
+- **Origine:** il token dei thread riceve 403 sul `workflow_dispatch` («Resource not accessible by integration»); decisione del coordinatore del 5/12: le prove già avvenute bastano, niente nodo finto e niente lancio di Jfs.
+- **Testo:** `lunedi` e `promozioni` sono verdi con `workflow_dispatch` (corse 46914503997 del 2/12 e 47058910066 del 3/12 07:33Z) e col cron del 4/12 e del 5/12; `visto` è verde a ogni push su main e ha aperto PR vere con la App. La corsa 47054628196 (3/12 07:01Z) fallì nel passo «Riepilogo nella issue» con `Issues has been disabled in this repository (HTTP 410)`: la funzione Issues era spenta nel repository. Nessuna PR di promozione è nata dalla prova (`--promozioni` senza PRONTO, nessun ramo `piano/promozione-*`). La #636, Visto di R-006 in conflitto, è superata dalla #675 che ha scritto lo stesso Visto.
+- **Verifica:** `stato_compito.py calcola R-125 --esegui` dà 100% (4/4).
+- **Decisioni:** per R-126 il permesso «Allow GitHub Actions to create and approve pull requests» non serve finché le PR le apre la App (autore `rumblingstone-piano[bot]`); resta ripiego se la App si rompe. Nessuna card, perché il piano non la chiede.
+- **Questioni aperte:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`); la nota va nel nodo R-126 con una PR di quel nodo. Il numero MS si riallinea al merge.
