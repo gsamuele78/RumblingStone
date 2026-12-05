@@ -938,9 +938,9 @@ jobs:
       - name: sync-skills.sh in prova (--dry-run, non scrive niente)
         run: ./scripts/sync-skills.sh --dry-run --no-build
 
-      - name: shellcheck sugli .sh (solo errori; non bloccante)
+      - name: shellcheck sugli .sh (avvisi e errori; non bloccante nel canale testing)
         continue-on-error: true
-        run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S error
+        run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
 
       # Script che i test lasciavano sotto il 40% e nessun workflow lanciava.
       - name: Script eseguiti con argomenti veri

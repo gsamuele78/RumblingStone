@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import copertura_ci as C  # noqa: E402
 import pytest  # noqa: E402
 
-#: canale testing (ADR-0170): il cancello sul repo scatta dal 2026-12-19
+#: canale testing (ADR-0171): il cancello sul repo scatta dal 2026-12-19
 PROMOZIONE = datetime.date(2026, 12, 19)
 
 

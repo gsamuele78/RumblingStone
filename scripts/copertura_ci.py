@@ -8,10 +8,13 @@ con una prova per livello e segnala quelli senza prova:
   A  un workflow lo lancia (riga con il suo percorso, diversa da ``--help``);
   B  i test lo esercitano: la copertura misurata con coverage (anche nei
      sottoprocessi) è almeno la soglia, in ``plans/copertura-ci-misura.json``;
-  S  solo sintassi (``bash -n``): vale per gli ``.sh`` e non basta da sola;
+  T  uno ``.sh`` che il test ``scripts/tests/test_sh_con_finti.py`` lancia davvero,
+     con ``distrobox``, ``docker``, ``sudo``, ``curl`` e simili sostituiti da finti
+     (elenco in ``plans/copertura-ci-sh-provati.json``); in più shellcheck su tutti;
   E  esente, con la ragione misurata in ``plans/copertura-ci-esenzioni.json``;
-  X  fuori da CI: nessuna prova. Un file nuovo che non entra in A, B, S+E o E
-     finisce qui e il controllo lo dice.
+  X  fuori da CI: nessuna prova. Un file nuovo che non entra in A, B, T o E
+     finisce qui e il controllo lo dice (per un .sh nuovo: lo si aggiunge al JSON
+     dei provati, o gli si dà un'esenzione con la ragione misurata).
 
 Uso:
     python3 scripts/copertura_ci.py                 # rapporto
@@ -35,6 +38,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 ESENZIONI = RADICE / "plans" / "copertura-ci-esenzioni.json"
 MISURA = RADICE / "plans" / "copertura-ci-misura.json"
+SH_PROVATI = RADICE / "plans" / "copertura-ci-sh-provati.json"
 SOGLIA_DEFAULT = 40.0
 
 
@@ -124,6 +128,7 @@ def classifica() -> dict:
     esenzioni = carica(ESENZIONI, {})
     misura = carica(MISURA, {"soglia": SOGLIA_DEFAULT, "script": {}})
     soglia = float(misura.get("soglia", SOGLIA_DEFAULT))
+    provati = carica(SH_PROVATI, {}).get("script", {})
     pct = misura.get("script", {})
     esito: dict[str, dict] = {}
     delegati = list(esenzioni.get("delegati", {}))
@@ -137,10 +142,13 @@ def classifica() -> dict:
                 livello, nota = "B", f"coperto {pct[f]:.0f}% dai test"
             elif (via := delegato(f, esenzioni, esito, righe)):
                 livello, nota = "A", f"lanciato da {via}, che un workflow esegue"
+            elif f in provati:
+                livello, nota = "T", "lanciato da test_sh_con_finti.py con i comandi di sistema finti"
             elif (r := esente(f, esenzioni)):
                 livello, nota = "E", r
             elif genere == "sh":
-                livello, nota = "X", "solo sintassi (bash -n): nessuna esecuzione, nessuna esenzione"
+                livello, nota = "X", ("nessuna esecuzione: aggiungilo a plans/copertura-ci-sh-provati.json "
+                                      "o dagli un'esenzione con ragione misurata")
             else:
                 extra = f"; {solo_help} menzione/i solo --help" if solo_help else ""
                 if genere == "py" and f in pct:

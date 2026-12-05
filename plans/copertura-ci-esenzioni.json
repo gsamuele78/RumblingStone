@@ -19,19 +19,9 @@
   },
   {
    "file": [
-    "scripts/prove-4050/*.py",
-    "scripts/prove-4050/*.sh"
+    "scripts/prove-4050/*.py"
    ],
-   "ragione": "Prove sulla scheda grafica del DM (RTX 4050) dentro il box distrobox «comfyui»: scaricano pesi FLUX e usano la GPU. Il runner di GitHub non ha né la GPU né il box."
-  },
-  {
-   "file": [
-    "scripts/comfyui-local/*.sh",
-    "scripts/llm-locale/*.sh",
-    "scripts/homebrew-local/*.sh",
-    "scripts/booklet-container/*.sh"
-   ],
-   "ragione": "Creano o fermano contenitori distrobox o docker sulla macchina del DM e scaricano pesi o immagini; sul runner il bash -n è l'unica prova sensata, e lo fa il job copertura-script."
+   "ragione": "Prove sulla scheda grafica del DM (RTX 4050) dentro il box distrobox «comfyui»: scaricano pesi FLUX e usano la GPU, che il runner di GitHub non ha. Gli .sh della stessa cartella girano invece nel test con i comandi finti (livello T)."
   },
   {
    "file": [
@@ -41,31 +31,28 @@
   },
   {
    "file": [
-    "scripts/install-git-hooks.sh",
-    "scripts/claude-progetto.sh",
-    "scripts/new-campaign-group.sh",
-    ".claude/hooks/session-start.sh"
-   ],
-   "ragione": "Scrivono nella cartella dell'utente (hook di git, ~/.claude, ramo di gruppo) o richiedono la sua sessione: installare gli hook cambierebbe .git/hooks del checkout che il job sta provando, e session-start.sh avvia in background la ricostruzione dei mirror. Prova: bash -n. sync-skills.sh non è qui: il job lo lancia con --dry-run."
-  },
-  {
-   "file": [
-    "converters/*/setup.sh",
-    "converters/*/one_click_setup.sh",
-    "converters/*/quick_install.sh",
-    "converters/*/setup_ai.sh",
-    "converters/*/activate.sh",
-    "converters/Image-to-webp/conver_webp_new.sh",
-    "converters/pdf-to-md-engine/tools/md2pdf.sh",
-    "converters/pdf-to-md-engine/test_enhanced_engine.sh"
-   ],
-   "ragione": "Installazioni e avvii dell'ambiente dei convertitori sulla macchina dell'utente (venv, torch, pesi): il job convertitori li sostituisce con `uv pip install` e importa i moduli. test_enhanced_engine.sh richiede un PDF in ingresso che il repo non ha."
-  },
-  {
-   "file": [
     "skills/rumblingstone-debugging/references/find-polluter.sh"
    ],
    "ragione": "Esempio vendorizzato da obra/superpowers (MIT, ADR-0010): bisezione di test su un progetto altrui, con argomenti che qui non esistono. Prova: bash -n."
+  },
+  {
+   "file": [
+    "scripts/avvia_languagetool.sh"
+   ],
+   "ragione": "Avvia un server LanguageTool in primo piano e non esce: nel test con i finti supera il timeout di 25 s (misurato), un passo di CI resterebbe appeso. shellcheck lo controlla; il suo uso (ciclo_prosa --languagetool) è coperto dai test con un server finto."
+  },
+  {
+   "file": [
+    "converters/pdf-to-md-engine/activate.sh"
+   ],
+   "ragione": "Si lancia con `source` per cambiare l'ambiente della shell chiamante: eseguito con bash esce subito senza provare nulla. shellcheck lo controlla."
+  },
+  {
+   "file": [
+    "converters/pdf-to-md-engine/one_click_setup.sh",
+    "converters/pdf-to-md-engine/setup_ai.sh"
+   ],
+   "ragione": "Installano venv, torch e pesi sulla macchina dell'utente: con i comandi finti non escono in 25 s (misurato, aspettano l'installazione). shellcheck li controlla; il job convertitori li sostituisce con `uv pip install`."
   }
  ],
  "promozione": {
