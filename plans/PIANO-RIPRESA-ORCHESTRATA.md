@@ -930,6 +930,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Canale: unstable · Resp: `art-director` con `sviluppatore`, poi `autore-documenti` · Dip: R-050 · Dal: 2026-12-05 · Fonte: verifica del PDF «Confronto AI multimodale Kaggle vs Gemini» (RAPPORTO.md in `/mnt/project-files/multimodale-kaggle-gemini-2026-12-05/`), seconda verifica chiesta da Jfs il 5/12, via del coordinatore 5/12 10:19 · Budget: 15 · Thread: Verificare il documento sulla generazione multimodale
   - Chiusura: R-163, R-164, R-165 e R-166 sono chiusi o fermati con il motivo scritto; un ADR dice quali motori video e audio restano, con licenza dei pesi (ADR-0019), misura e voto cieco di Jfs (ADR-0093). Vincoli di tutto il ramo: solo Kaggle e ZeroGPU, mai servizi che chiedono la carta; nessuna opera protetta nei prompt; le immagini dei PG non vanno su Kaggle senza il sì di Jfs; le uscite restano in `/mnt/project-files/` e non entrano nel canone.
   - Misura: non verificabile: il nodo raccoglie i quattro figli e si chiude con loro; lo script di misura comune non esiste ancora.
+  - Criteri:
+    - [x] i nodi R-162…R-166 sono nel piano e il registro è integro · `python3 scripts/piano_ripresa.py --check`
+    - [ ] R-163 chiuso: la baseline Gemini di Jfs è arrivata · `grep -q '^- \[x\] \*\*R-163\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] R-164 chiuso, anche con il fallimento misurato · `grep -q '^- \[x\] \*\*R-164\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] R-165 chiuso · `grep -q '^- \[x\] \*\*R-165\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] R-166 chiuso o fermato con il motivo · `grep -q '^- \[x\] \*\*R-166\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] un ADR dice quali motori video e audio restano · `grep -lq 'R-162' plans/adr/*.md`
 
 - [!] **R-163** Baseline Gemini per video e musica: 6 clip Omni e 6 brani Lyria generati a mano da Jfs
   - Padre: I · Resp: Jfs per la generazione, poi `art-director` · Dip: — · Dal: 2026-12-05 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJd64R3gYzA9PVxRd9s4Z1z · Fonte: scelta di Jfs sulla card («Sì, video e audio»), via del coordinatore 5/12 10:19 · Budget: 10 · Thread: Verificare il documento sulla generazione multimodale
