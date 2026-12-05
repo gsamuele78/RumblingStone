@@ -3942,6 +3942,7 @@ repo scritto con altre parole.
 
 - **Data:** 2026-12-05
 - **PR:** #676
+- **ADR:** ADR-0161
 - **Nodo:** R-004
 - **Temi:** r-004 595 550 criterio visto gh token stato compito esegui
 - **Origine:** la #550 non fu mai unita; la #595 («shapely sale a stable») la sostituì ed è su main dal 3/12 (merge 30475565). Decisione del coordinatore del 5/12: il nodo vale 100% (1/1), il Visto non si forza a mano.
