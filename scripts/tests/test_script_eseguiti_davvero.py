@@ -60,6 +60,50 @@ class TestVariantiStampa(unittest.TestCase):
             self.assertEqual(V.fascicolo_cieco([], out, 1), {})
             self.assertFalse(out.exists())  # niente PDF a zero pagine
 
+    def test_un_cieco_di_prima_non_sopravvive_a_un_fascicolo_vuoto(self):
+        import varianti_stampa as V
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "CIECO.pdf"
+            out.write_bytes(b"%PDF-vecchio")
+            V.fascicolo_cieco([], out, 1)
+            self.assertFalse(out.exists())
+
+    def _main_con(self, coppie, chiave, vecchio=False):
+        """main() con la compilazione e il campione finti: prova solo l'esito."""
+        import varianti_stampa as V
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out"
+            misura = {"pagine": 10, "interlinea": 1.3, "testi_sotto_minimo": 0, "fuori_margine": 0,
+                      "schede_spezzate": 0, "font_non_incorporati": 0, "rimandi_sbagliati": 0,
+                      "pagine_leggi": [1]}
+
+            def finta(mp, nome, valori, cartella):
+                (cartella / f"{nome}.json").write_text(json.dumps(misura), encoding="utf-8")
+                return cartella / f"{nome}.pdf"
+            if vecchio:
+                out.mkdir()
+                (out / "CIECO.pdf").write_bytes(b"%PDF-vecchio")
+            with mock.patch.object(V, "compila_variante", finta), \
+                    mock.patch.object(V, "pagine_campione", return_value=coppie), \
+                    mock.patch.object(V, "fascicolo_cieco", return_value=chiave) as fc:
+                fc.side_effect = lambda c, o, s: (o.unlink(missing_ok=True), chiave)[1]
+                rc = V.main([str(Path(d) / "x.manifest.json"), "--out", str(out)])
+            return rc, (out / "CIECO.pdf").exists()
+
+    def test_nessuna_coppia_in_ingresso_non_e_un_errore(self):
+        rc, esiste = self._main_con([], {})
+        self.assertEqual(rc, 0)
+
+    def test_coppie_fornite_e_nessuna_ritrovata_e_un_errore_e_toglie_il_vecchio(self):
+        rc, esiste = self._main_con(["ancora di testo"], {}, vecchio=True)
+        self.assertEqual(rc, 1)
+        self.assertFalse(esiste)
+
+    def test_coppie_ritrovate_esce_zero(self):
+        rc, _ = self._main_con(["ancora"], {"1": {"sinistra": "base", "destra": "x", "ancora": "a"}})
+        self.assertEqual(rc, 0)
+
 
 @pytest.mark.scrive_nel_repo
 class TestHypeHomebrew(unittest.TestCase):

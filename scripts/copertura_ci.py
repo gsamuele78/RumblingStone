@@ -22,6 +22,10 @@ Uso:
     python3 scripts/copertura_ci.py --json
     python3 scripts/copertura_ci.py --sintassi-sh   # bash -n su ogni .sh tracciato
     python3 scripts/copertura_ci.py --misura-da cov.json   # aggiorna la misura
+Fuori dall'inventario, per scelta (misurata in ADR-0171): ``scripts/Old/`` e i
+.py che stanno fuori da ``scripts/``. Un passo di workflow conta (A) solo con le
+righe dei suoi ``run:``. Il livello B si fida dell'ultima ``--misura-da``: se lo
+script cambia dopo, la percentuale salvata non si invalida.
 Il controllo è non bloccante in CI finché non passa il piano di promozione in
 ``plans/copertura-ci-esenzioni.json`` («promozione»).
 """
@@ -34,6 +38,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+import yaml
 
 RADICE = Path(__file__).resolve().parent.parent
 ESENZIONI = RADICE / "plans" / "copertura-ci-esenzioni.json"
@@ -69,10 +75,29 @@ def inventario(files: list[str]) -> dict[str, list[str]]:
     return {"py": sorted(py), "sh": sorted(sh), "test": sorted(test)}
 
 
+def righe_di_comando(testo: str) -> list[str]:
+    """Le righe dei soli ``run:`` di un workflow, non i suoi metadati.
+
+    Un percorso nel ``name:`` di un passo, in un ``paths:`` di trigger o in un
+    ``with:`` non lancia niente: leggendo il YAML si tengono solo i comandi.
+    """
+    try:
+        doc = yaml.safe_load(testo) or {}
+    except yaml.YAMLError:
+        return testo.splitlines()  # un file illeggibile non deve nascondere le righe: meglio contarle
+    righe: list[str] = []
+    for job in (doc.get("jobs") or {}).values():
+        for passo in (job or {}).get("steps") or []:
+            run = passo.get("run") if isinstance(passo, dict) else None
+            if isinstance(run, str):
+                righe += run.splitlines()
+    return righe
+
+
 def testo_workflow() -> list[str]:
     righe: list[str] = []
     for p in sorted((RADICE / ".github" / "workflows").glob("*.yml")):
-        righe += p.read_text(encoding="utf-8").splitlines()
+        righe += righe_di_comando(p.read_text(encoding="utf-8"))
     return righe
 
 
@@ -174,10 +199,9 @@ def aggiorna_misura(cov_json: Path) -> None:
     script = {str(Path(k).resolve().relative_to(RADICE)): round(v["summary"]["percent_covered"], 1)
               for k, v in dati.items() if "/tests/" not in k}
     vecchia = carica(MISURA, {})
-    # Più misure si fondono prendendo il massimo: ogni file di test può portare
-    # la sua e nessuna cancella quella di un altro.
-    for nome, valore in vecchia.get("script", {}).items():
-        script[nome] = max(script.get(nome, 0), valore)
+    # Vale la misura nuova, anche se più bassa: con il massimo una copertura
+    # scesa restava alta nel file e il livello B diceva il falso. Va lanciata
+    # sull'intera suite (la riga ``come`` del file dice con quale comando).
     MISURA.write_text(json.dumps({
         "soglia": vecchia.get("soglia", SOGLIA_DEFAULT),
         "come": "coverage run in parallelo con sottoprocessi (COVERAGE_PROCESS_START) su "
@@ -192,7 +216,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true", help="exit 1 se un file è fuori da CI")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--sintassi-sh", action="store_true")
-    ap.add_argument("--misura-da", type=Path, metavar="COV.JSON")
+    ap.add_argument("--misura-da", type=Path, metavar="COV.JSON",
+                    help="riscrive plans/copertura-ci-misura.json con questa misura (intera suite)")
     a = ap.parse_args(argv)
     if a.sintassi_sh:
         return sintassi_sh()

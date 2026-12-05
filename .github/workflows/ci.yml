@@ -717,6 +717,9 @@ jobs:
       - name: "Test del motore PDF (senza PDF in ingresso, solo import)"
         run: |
           pip install pytest
+          if [ ! -d data/input ]; then
+            echo "::notice::data/input assente: i tre test provano import e dipendenze, non l'estrazione da un PDF"
+          fi
           python -m pytest -q -o addopts="" \
             converters/pdf-to-md-engine/test_enhanced_extraction.py \
             converters/pdf-to-md-engine/test_layout_extraction.py \

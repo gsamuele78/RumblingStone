@@ -90,5 +90,46 @@ class TestCoperturaCi(unittest.TestCase):
         assert all("/" in k for k in m), "chiavi della misura: percorsi, non nomi"
 
 
+    def test_del_workflow_contano_solo_le_righe_di_run(self):
+        wf = """
+name: prova scripts/uno.py
+on:
+  push:
+    paths: ["scripts/uno.py"]
+jobs:
+  j:
+    steps:
+      - name: passo che cita scripts/uno.py nel nome
+        uses: x/y@v1
+        with:
+          file: scripts/uno.py
+      - name: lancia
+        run: |
+          python scripts/due.py --check
+"""
+        righe = C.righe_di_comando(wf)
+        assert C.menzioni("scripts/uno.py", righe) == (0, 0)
+        assert C.menzioni("scripts/due.py", righe) == (1, 0)
+
+
+    def test_la_misura_nuova_sostituisce_la_vecchia_anche_se_piu_bassa(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            (tmp / "scripts").mkdir()
+            misura = tmp / "misura.json"
+            misura.write_text(json.dumps({"soglia": 40.0, "script": {"scripts/a.py": 90.0,
+                                                                     "scripts/b.py": 80.0}}),
+                              encoding="utf-8")
+            cov = tmp / "cov.json"
+            cov.write_text(json.dumps({"files": {str(tmp / "scripts" / "a.py"):
+                                                 {"summary": {"percent_covered": 55.5}}}}),
+                           encoding="utf-8")
+            with mock.patch.object(C, "RADICE", tmp), mock.patch.object(C, "MISURA", misura):
+                C.aggiorna_misura(cov)
+            dopo = json.loads(misura.read_text(encoding="utf-8"))
+            assert dopo["script"] == {"scripts/a.py": 55.5}
+            assert dopo["soglia"] == 40.0
+
+
 if __name__ == "__main__":
     unittest.main()
