@@ -3687,11 +3687,14 @@ repo scritto con altre parole.
 - **Questioni aperte:** una riga che chiude due campi con una sola marca nel ramo «righe senza campi» passa ancora, come prima (un solo colpo per riga); da stringere solo se compare un caso reale.
 - **Limite noto (Sourcery sulla #642):** nel ramo «ogni riga nuova ha ancora campi aperti» la marca CANONE datata si conta nel blocco, senza abbinarla al campo chiuso: una chiusura senza data accanto a una marca datata per un altro campo passa. Abbinarle chiede un parsing per cella, fuori da questa PR. Le date impossibili (`2026-99-99`) invece non contano più come decisione (helper `marche_dm`, test dedicato).
 
-### MS-0322 · 2026-12-05 · R-147: Regiarix «Black young adult» e Abithriax «Red young adult» anche su main
+### MS-0321 · 2026-12-05 · R-147: Regiarix «Black young adult» e Abithriax «Red young adult» anche su main
 
 - **Data:** 2026-12-05
-- **PR:** da assegnare
+- **PR:** #656
 - **ADR:** ADR-0149
-- **Decisione:** il canone era già deciso: Regiarix è giovane adulto (scelta del DM del 15/11, `saarvith-regiarix-cr13.md`), allineato dal custode il 3/12 sul ramo di gruppo; Abithriax è young adult (canone del 3/12). Jfs l'ha confermato il 5/12 come già coerente, quindi nessuna card.
-- **Perché:** `sincronia_giocato --dopo-merge` (S7) era rosso sul riallineo #655: il ramo aveva «Black young adult» in `campaign/state.md` §3, main ancora «Black young», e tenere le due righe dava l'errore opposto.
-- **Cosa cambia:** la riga dei draghi di `state.md` §3 e il Benchmark di `abithriax-drago-rosso-cr15.md` («Red young adult»). Il numero MS va riverificato al merge (la #650 prende la 0321).
+- **Nodo:** R-147
+- **Temi:** canone draghi regiarix abithriax young-adult state sincronia s7
+- **Origine:** richiesta del coordinatore del 2026-12-05 dopo il rosso di `sincronia_giocato --dopo-merge` (S7) sul riallineo #655; il canone era già deciso, nessuna card.
+- **Testo:** Regiarix è giovane adulto (scelta del DM del 15/11, `saarvith-regiarix-cr13.md`, allineato dal custode il 3/12 sul ramo di gruppo) e Abithriax è young adult (canone del 3/12); Jfs l'ha confermato il 5/12. Su main la riga dei draghi di `campaign/state.md` §3 diceva ancora «Black young» e il Benchmark di `abithriax-drago-rosso-cr15.md` «Red adult»: tenere le due righe nel riallineo dava l'errore opposto. Corrette le due righe.
+- **Verifica:** `render_state --check` e `validate_state` verdi; il riallineo si rilancia dopo il merge.
+- **Questioni aperte:** il numero MS si assegna in ordine di merge (la #650 prende la 0321): va riverificato al merge.
