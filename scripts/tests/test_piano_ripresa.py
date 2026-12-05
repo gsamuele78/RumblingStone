@@ -144,6 +144,13 @@ PIANO_DAG = """**Schema**: 1
 """
 
 
+def sezioni_di(testo):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("piano_ripresa_sezioni", SCRIPT)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.sezioni_mancanti(testo)
+
+
 def dag(visto="#12 · abcdef1", padre="A", extra=""):
     return PIANO_DAG.format(visto=visto, padre=padre, extra=extra)
 
@@ -666,6 +673,45 @@ class Hook(unittest.TestCase):
     def test_push_con_nodo_passa(self):
         d = self._repo("modifica\n\nNodo: R-042")
         self.assertEqual(self._hook(d, "git push -u origin lavoro").returncode, 0)
+
+    PIENO = ("## Cosa fa\nUna cosa.\n\n## Perché\nUn motivo.\n\n## Parte del progetto\nCI.\n\n"
+             "## Come si verifica\n`pytest`.\n\n## Rischi e limiti\nNessuno.\n\n---\nNodo: R-002\nChiude: no\n")
+
+    def test_pr_senza_riassunto_si_ferma_prima_di_partire(self):
+        """R-158: la correzione sta nella catena di chi apre la PR, non in un bot che scrive dopo."""
+        d = self._repo("modifica\n\nNodo: R-042")
+        (Path(d) / "corpo.md").write_text("Nodo: R-042\nChiude: no\n")
+        (Path(d) / "pieno.md").write_text(self.PIENO)
+        casi = (("gh api -X POST repos/o/r/pulls -f title=t -F body=@corpo.md", 2),
+                ("gh api -X POST repos/o/r/pulls -f title=t -F body=@pieno.md", 0),
+                ("gh api -X PATCH repos/o/r/pulls/12 -F body=@corpo.md", 2),
+                ("gh pr create --title t --body-file corpo.md", 2),
+                ("gh pr create --title t -b 'solo una riga'", 2),
+                ("gh api -X POST repos/o/r/pulls/12/reviews -f body=ok", 0),
+                ("gh api -X POST repos/o/r/pulls -f title=t -f body=\"$(cat corpo.md)\"", 0))
+        for comando, rc in casi:
+            r = self._hook(d, comando)
+            self.assertEqual(r.returncode, rc, comando + r.stderr)
+            if rc:
+                self.assertIn("--bozza-corpo", r.stderr)
+
+    def test_bozza_corpo_dal_ramo(self):
+        d = self._repo("modifica\n\nNodo: R-042\nChiude: sì")
+        def g(*a):
+            return subprocess.run(["git", "-c", "user.email=a@b", "-c", "user.name=t", *a], cwd=d, capture_output=True, text=True)
+        (Path(d) / "plans").mkdir()
+        (Path(d) / "plans" / "CHANGELOG.md").write_text("- 2026-12-05 · Il corpo delle PR ha il riassunto.\n")
+        (Path(d) / "plans" / "MEMORIA-STORICA.md").write_text("### MS-0412 · R-042\n\nJfs vuole corpi leggibili da chi non apre il diff, con le sezioni.\n")
+        g("add", "."); g("commit", "-qm", "piano\n\nNodo: R-042")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--bozza-corpo", "--radice", str(REPO)], capture_output=True, text=True, cwd=d, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        b = r.stdout
+        self.assertIn("Il corpo delle PR ha il riassunto.", b)
+        self.assertIn("Jfs vuole corpi leggibili", b)
+        self.assertIn("- piano e archivio dei piani: 2 file", b)
+        self.assertIn("Nodo: R-042\nChiude: sì\nMS: MS-0412", b)
+        m = sezioni_di(b)
+        self.assertEqual(m, ["«## Come si verifica» è vuota", "«## Rischi e limiti» è vuota"])
 
     def test_altri_comandi_passano(self):
         d = self._repo("modifica")
