@@ -3664,7 +3664,7 @@ repo scritto con altre parole.
 ### MS-0319 · 2026-12-05 · R-160: lo Stato del compito si calcola, si dichiara a ogni sotto-compito e non si aggira
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #652
 - **ADR:** ADR-0161
 - **Nodo:** R-160
 - **Temi:** percentuale di completamento stato del compito criteri definition of done hook Stop SubagentStop CI corpo PR giro sveglia registro eluso
