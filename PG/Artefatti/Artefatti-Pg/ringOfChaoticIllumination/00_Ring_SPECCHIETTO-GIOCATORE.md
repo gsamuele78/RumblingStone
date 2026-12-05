@@ -87,11 +87,11 @@ Questo foglio dice, potere per potere, cosa fa l'Anello e cosa NON fa. Se una co
 
 ## Tempesta di Fuoco
 
-- **Fa:** 8d6 di fuoco in un raggio di 9 m. Il punto dello scoppio è a gittata media da te. Riflessi CD 19 dimezza. Gli alleati nel raggio sono immuni a questo scoppio.
+- **Fa:** 8d6 di fuoco in un raggio di 9 m. Il punto dello scoppio è a gittata media da te. Riflessi CD 20 dimezza (la più alta fra 19 e 10 + metà del livello da warlock + Carisma; oggi 20). Gli alleati nel raggio sono immuni a questo scoppio.
 - **Non fa:** non colpisce gli alleati. Non si ripete più di una volta al giorno. Non fa niente se il bersaglio non è nel raggio.
 - **Tipo di azione e usi:** Standard · 1/giorno.
 - **Dopo l'uso:** l'azione standard si usa per intero.
-- **Chiedi al DM:** se la CD della Tempesta è 19 fissa (scheda) o 10 + metà del livello da warlock + Carisma (fonte: il file completo dell'Anello, che dice «il più alto»). Per ora vale 19.
+- **Chiedi al DM:** nulla sulla CD: scelta di Jfs, 5/12, vale la più alta fra 19 e 10 + metà del livello da warlock + Carisma, oggi 20. Se Carisma o livello cambiano, ricalcola.
 
 <!-- NOTE PER IL DM (non per i giocatori)
 
@@ -105,12 +105,12 @@ Fonti di ogni numero e regola.
 - Luce di Lathander: Light of Lathander, rapida (la fonte dice «swift»), Daylight CL 15, raggio 18 m, 10 minuti; Hope +2 morale 3 round; Scourge of the Swamp −2.
 - Ombra di Mask: Shadow of Mask, Greater Invisibility CL 15, 5 round, senza concentrazione. La durata «5 round» è scritta dalla fonte dell'Anello, non dall'incantesimo SRD: vince la scheda.
 - Dono dell'Unità: Unity's Gift, azione standard extra, anche fuori turno, iniziativa invariata.
-- Tempesta di Fuoco: Firestorm Invocation, 8d6 fuoco, raggio 9 m, gittata media (la fonte dà 30 m + 3 m a livello, `Medium range`; la scheda dice solo «gittata media»), Riflessi CD 19 o 10 + 1/2 livello warlock + Cha, il più alto; alleati immuni. Artemis è Warlock 13 (`campaign-party.md` §Artemis): con Cha non noto a questo foglio, la CD 19 della scheda vale solo se il Cha è ≤ 3. CARD per Jfs, riga sotto.
+- Tempesta di Fuoco: Firestorm Invocation, 8d6 fuoco, raggio 9 m, gittata media (la fonte dà 30 m + 3 m a livello, `Medium range`; la scheda dice solo «gittata media»), Riflessi CD 19 o 10 + 1/2 livello warlock + Cha, il più alto; alleati immuni. Artemis è Warlock 13 (`campaign-party.md` §Artemis): con Cha non noto a questo foglio, con Car 18 (+4) la CD è 20. Scelta di Jfs 5/12: vale la più alta, oggi 20 (10 + 6 + Car 4).
 - Crisi: escluse, vedi la scheda DM (Jfs 3/12, i giocatori non le sanno).
 - Dono al rito di Hella: scheda 00 §«Il dono al rito di Hella» (DM 2026-09-12), righe 57-69; la sezione dice 7d6→6d6 e lo spegnimento di 24 ore al rifiuto.
 
 CARD per Jfs (casi dubbi, non decisi):
-1. CARD per Jfs: Tempesta di Fuoco, CD. Opzioni: (a) CD 19 fissa come nella scheda; (b) il più alto fra 19 e 10 + 6 + Cha, come dice la fonte. Consigliata: (a) fino a conferma del Cha, perché la scheda è la fonte di gioco. Riga: `00_Ring-SCHEDA-GIOCATORE-STATO-ATTUALE.md`, tabella «Poteri attivati», riga Tempesta; fonte `00_Ring_of_Chaotic_Illumination_Revised.md`, Firestorm.
+1. Tempesta di Fuoco, CD: scelta di Jfs, 5/12, nessuna card aperta. Vale la più alta fra 19 e 10 + metà del livello da warlock + Carisma, oggi 20.
 2. CARD per Jfs: Doppia Fiamma e critico. Opzioni: (a) i +1d6 non si moltiplicano; (b) si moltiplicano nel critico. Consigliata: (a), perché la fonte non lo dice e non si inventa un moltiplicatore. Riga: fonte, Combat Synergies.
 3. CARD per Jfs: Doppia Fiamma con il dono di un dado al rito di Hella. Il dado donato (7d6→6d6) e il +1d6 fuoco/freddo dell'Anello restano separati? Opzioni: (a) sì; (b) il dono riduce anche il +1d6. Consigliata: (a), perché sono fonti diverse. Riga: scheda 00 §Dono al rito di Hella (DM 2026-09-12).
 4. CARD per Jfs: Dono dell'Unità, due doni nello stesso round. Opzioni: (a) no; (b) sì, ciascuno un'azione extra. Consigliata: (a), come il foglio. Riga: fonte, Unity's Gift.
