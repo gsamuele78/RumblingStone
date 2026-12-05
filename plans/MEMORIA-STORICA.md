@@ -3661,7 +3661,7 @@ repo scritto con altre parole.
 - **Decisioni:** nodo nuovo invece di riaprire R-119, chiuso in testing (scelta del coordinatore); quattro cron e non un ciclo di riprova dentro il job, perché il job scartato non parte affatto (nota del coordinatore 07:23); con l'API muta il turno fa girare i job: meglio una corsa in più che una saltata.
 - **Questioni aperte:** ADR-0149 dice ancora 06:30 per la sincronia: è il testo della decisione e non si riscrive. Due tentativi che si sovrappongono (uno in ritardo che parte mentre l'altro gira) passano entrambi il turno: la promozione gira due volte, senza danno, e la misura conta le doppie. Il lunedì la riconciliazione può partire alle 05:17. Se anche i quattro tentativi saltano, la segnalazione arriva il giorno dopo e il rilancio resta a mano. `sincronia-giocato.yml` ha un solo cron e nessun turno. Dopo la revisione di Sourcery: `turno` e l'apertura delle PR di promozione girano con `pipefail` (un errore non passa per riuscita, e il turno salterebbe i tentativi seguenti); un ramo di promozione già spinto senza PR aperta si vede assegnare la PR; `promozioni` parte dopo `lunedi` nella stessa corsa, così il gruppo comune `piano-issue` non scarta un `lunedi` in coda con una promozione; le corse si leggono a pagine; la sincronia va a `23 6 * * 1`, prima di `milestone.yml` (06:35).
 
-### MS-0320 · 2026-12-05 · R-050: la deroga di FLUX 3 copre personaggi e ambienti, e i motori nuovi entrano in prova ogni mese
+### MS-0319 · 2026-12-05 · R-050: la deroga di FLUX 3 copre personaggi e ambienti, e i motori nuovi entrano in prova ogni mese
 
 - **Data:** 2026-12-05
 - **PR:** #648
@@ -3669,5 +3669,5 @@ repo scritto con altre parole.
 - **Temi:** flux 3 klein deroga ricette standard personaggi ambienti motori mensile testing stable card
 - **Origine:** messaggi di Jfs del 5/12: 06:38 (cmsg_019sykApdKEBBe8D8NJyiFEGGxkuPyDjjEm15kaoMUoyn8, ricette standard con FLUX 3 «in deroga alla limitazione sotto i 5 milioni») e 06:44 (cmsg_019sykApdKEBBe8D8NJyiFEGNJXne2fLG68VMcAKGum1dC, ricerca mensile di motori migliori).
 - **Testo:** ADR-0019 §1-ter estende la deroga del §1-bis a ogni immagine fatta con FLUX 3 Image Klein per il progetto, personaggi compresi; i personaggi della campagna restano soggetti al sì di Jfs sul singolo soggetto. ADR-0170: ricerca il primo lunedì del mese dentro il controllo settimanale, candidati con licenza ammessa e T4 o ZeroGPU, ingresso in testing se la mediana della distanza da Gemini sale oltre lo spread fra semi (0,01-0,02) su ambienti e ritratti, stable dopo 14 giorni e tre corse del banco senza errori del motore, solo con card a Jfs.
-- **Solo qui:** il numero della PR e MS-0320 sono provvisori fino al riallineo (la #640 prende MS-0319).
+- **Solo qui:** il numero della PR e MS-0319 sono provvisori fino al riallineo (la #640 ha già MS-0319: rinumerare al riallineo).
 - **Questioni aperte:** la ricerca mensile non è ancora scritta nel job del lunedì; le ricette (workflow JSON, banco in CI) aspettano il kernel F3K5 e la corsa F3K4 ferma in coda.
