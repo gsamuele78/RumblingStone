@@ -43,6 +43,13 @@ Per ogni file cambiato, controlla dove deve arrivare:
 | qualunque cosa l'utente noti | `CHANGELOG.md`, «Non rilasciato» |
 | un lotto di piano | piano, `plans/INDEX.md` e `plans/CHANGELOG.md` nello stesso commit, voce in `plans/MEMORIA-STORICA.md`, poi `python3 scripts/memoria.py` |
 
+Il corpo di una PR segue `.github/pull_request_template.md` (R-158): in testa
+le cinque sezioni per chi non leggerà il diff (Cosa fa, Perché, Parte del
+progetto, Come si verifica con la misura prima e dopo, Rischi e limiti), in
+parole chiare e senza nomi di funzioni dove basta dire che cosa cambia; sotto
+la riga `---` le righe Nodo, Chiude e MS. Prova: `python3 scripts/piano_ripresa.py
+--sezioni-in FILE`.
+
 Una guida nuova va nella sua forma Diátaxis (tutorial, guida pratica,
 riferimento, spiegazione: ADR-0123), con la riga «Forma:» in testa.
 

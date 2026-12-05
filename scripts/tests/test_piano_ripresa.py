@@ -429,6 +429,28 @@ class Automatismi(unittest.TestCase):
                 f.write(testo)
             self.assertEqual(esegui(dag(), "--chiude-in", f.name).returncode, rc, testo)
 
+    def test_sezioni_in_testo(self):
+        pieno = ("<!-- attribuzione -->\n## Cosa fa\nUna cosa.\n\n## Perché\nUn motivo.\n\n## Parte del progetto\nCI.\n\n"
+                 "## Come si verifica\n`pytest`: 3 su 3.\n\n## Rischi e limiti\nNessuno noto.\n\n---\nNodo: R-002\nChiude: no\n")
+        vuota = pieno.replace("Nessuno noto.", "<!-- cosa può rompersi -->")
+        senza = pieno.replace("## Parte del progetto\nCI.\n\n", "")
+        accenti = pieno.replace("## Perché", "### Perche:")
+        sotto_nodo = pieno.replace("## Rischi e limiti\nNessuno noto.\n\n", "") + "\n## Rischi e limiti\n"
+        for testo, rc in ((pieno, 0), (vuota, 1), (senza, 1), (accenti, 0), (sotto_nodo, 1), ("Nodo: R-002\n", 1)):
+            with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+                f.write(testo)
+            self.assertEqual(esegui(dag(), "--sezioni-in", f.name).returncode, rc, testo)
+
+    def test_il_modello_delle_pr_ha_le_sezioni_vuote(self):
+        """Il modello passa la forma ma non il controllo: le sezioni sono solo commenti finché chi apre la PR non le scrive."""
+        modello = (REPO / ".github" / "pull_request_template.md").read_text(encoding="utf-8")
+        for s in ("Cosa fa", "Perché", "Parte del progetto", "Come si verifica", "Rischi e limiti"):
+            self.assertIn(f"## {s}", modello)
+        self.assertRegex(modello, r"(?m)^Nodo: R-nnn$")
+        r = esegui(dag(), "--sezioni-in", str(REPO / ".github" / "pull_request_template.md"))
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(r.stdout.count("è vuota"), 5, r.stdout)
+
     def test_diff_nodo(self):
         base = dag()
         testa_ok = base.replace("Aperto", "Aperto modificato")

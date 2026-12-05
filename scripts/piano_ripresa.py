@@ -960,6 +960,46 @@ def chiude_mancante(testo: str) -> str | None:
     return None
 
 
+# R-158 (Jfs, 5/12): in testa al corpo il riassunto per chi non legge il diff, con le sezioni del
+# modello .github/pull_request_template.md. Fonti: il modello delle PR di GitHub e Google
+# eng-practices, «Writing good CL descriptions» (che cosa cambia, perché, contesto, limiti).
+SEZIONI_PR = ("Cosa fa", "Perché", "Parte del progetto", "Come si verifica", "Rischi e limiti")
+RE_TITOLO_PR = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
+RE_COMMENTO_HTML = re.compile(r"<!--.*?-->", re.S)
+
+
+def _chiave_sezione(titolo: str) -> str:
+    return titolo.strip().rstrip(":").lower().replace("perche", "perché")
+
+
+def sezioni_mancanti(testo: str) -> list[str]:
+    """Le sezioni del riassunto che il corpo non ha, o che ha vuote (solo il commento del modello).
+
+    Una sezione finisce al titolo seguente, a una riga «---» o alla prima riga tecnica (Nodo:, Chiude:, MS:)."""
+    testo = RE_COMMENTO_HTML.sub("", testo or "")
+    corpi: dict[str, list[str]] = {}
+    attuale = None
+    for riga in testo.splitlines():
+        m = RE_TITOLO_PR.match(riga)
+        if m:
+            attuale = _chiave_sezione(m.group(1))
+            corpi.setdefault(attuale, [])
+            continue
+        if riga.strip() == "---" or re.match(r"^(Nodo|Chiude|MS):", riga):
+            attuale = None
+            continue
+        if attuale is not None and riga.strip():
+            corpi[attuale].append(riga)
+    out = []
+    for s in SEZIONI_PR:
+        k = _chiave_sezione(s)
+        if k not in corpi:
+            out.append(f"manca «## {s}»")
+        elif not corpi[k]:
+            out.append(f"«## {s}» è vuota")
+    return out
+
+
 def _senza_ordine(campi: dict) -> dict:
     """Ordine (regola 19) e Card (puntatore alla decisione di Jfs, regola 9) non sono il contenuto del nodo: cambiarli non lo tocca."""
     return {k: v for k, v in campi.items() if k not in ("Ordine", "Card")}
@@ -1035,6 +1075,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check-readme", action="store_true", help="esce 1 se il blocco del README non è allineato")
     ap.add_argument("--misura-mensile", action="store_true", help="la riga del mese per il CHANGELOG")
     ap.add_argument("--chiude-in", default=None, metavar="FILE", help="controlla che un «Nodo: R-nnn» abbia «Chiude: sì|no»")
+    ap.add_argument("--sezioni-in", default=None, metavar="FILE",
+                    help="controlla che il corpo della PR abbia il riassunto leggibile (Cosa fa, Perché, Parte del progetto, Come si verifica, Rischi e limiti)")
     ap.add_argument("--nodo-in", default=None, metavar="FILE", help="controlla che il testo dichiari «Nodo:»")
     ap.add_argument("--diff-nodo", nargs=3, metavar=("BASE", "TESTA", "NODO"), help="file base e testa del piano e nodo dichiarato")
     ap.add_argument("--main", default=None, metavar="FILE",
@@ -1088,6 +1130,15 @@ def main(argv: list[str] | None = None) -> int:
     if a.chiude_in:
         m = chiude_mancante(Path(a.chiude_in).read_text(encoding="utf-8") if a.chiude_in != "-" else sys.stdin.read())
         print(m or "la riga «Chiude:» c'è, o il nodo non è un R-nnn")
+        return 1 if m else 0
+    if a.sezioni_in:
+        m = sezioni_mancanti(Path(a.sezioni_in).read_text(encoding="utf-8") if a.sezioni_in != "-" else sys.stdin.read())
+        for x in m:
+            print(x)
+        if m:
+            print("Il modello è .github/pull_request_template.md: in testa il riassunto per una persona, sotto Nodo, Chiude e MS.")
+        else:
+            print("il riassunto c'è: le cinque sezioni sono piene")
         return 1 if m else 0
     if a.nodo_in:
         n = nodo_dichiarato(Path(a.nodo_in).read_text(encoding="utf-8") if a.nodo_in != "-" else sys.stdin.read())
