@@ -3648,3 +3648,16 @@ repo scritto con altre parole.
 - **Decisioni:** l'eccezione è nel comando e non nel workflow, così si prova in pytest; verso main nulla cambia perché base e main coincidono.
 - **Questioni aperte:** la #633 gira sulla merge ref, quindi vede l'eccezione solo dopo aver ripreso main con questa PR.
 
+
+### MS-0318 · 2026-12-05 · ADR-0119, 0120, 0121 accettati: l'attuazione su main diventa stato
+
+- **Data:** 2026-12-05
+- **PR:** da aprire dal ramo `claude/project-thread-10i2tr`; l'attuazione è nelle PR #363 e #365
+- **ADR:** ADR-0119, ADR-0120, ADR-0121
+- **Nodo:** R-030
+- **Temi:** milestone v1.1.0 stato ADR accettata fatto-adr-stato cancello PF1e PRD d eufonica LanguageTool plugin regole
+- **Origine:** la milestone 1 (v1.1.0) aveva il criterio `fatto-adr-stato` che chiedeva lo stato «accettata» per i tre ADR, ma erano ancora «proposta» dal 2026-11-09 anche se il codice era già su main. Il thread del nodo R-030 ha verificato l'attuazione e chiede il passaggio di stato.
+- **Testo:** ADR-0119 (cancello delle schede PF1e sul PRD, conti nuovi in prova), ADR-0120 (d eufonica misurata con una regex tarata su LanguageTool) e ADR-0121 (un plugin di regole si misura contro la fonte) passano a `accettata (2026-12-05; proposta del 2026-11-09)`. In ciascuno è stata aggiunta una riga «Verifica» con comandi ed esiti. La riga «Stato» di ADR-0120 a riga 84, che riguarda l'emendamento del parser accettato il 2026-11-12, resta com'era.
+- **Verifica:** `conformita_statblocchi --cancello-moduli` esce 0; `sistemi --check` dà 0 problemi; `validate_lingua` senza refusi; `pytest` sui test di conformità, sistemi e lingua dà 198 passati e 1 saltato (il thread ne aveva indicati 114 sull'insieme mirato, qui il controllo è più largo). Misura della milestone prima e dopo: vedere la voce in CHANGELOG.
+- **Decisioni:** l'accettazione dice «proposta del 2026-11-09» e non cancella la data di proposta, così la storia resta leggibile. La data di accettazione è quella del passaggio, 2026-12-05.
+- **Questioni aperte:** README e `plans/milestone.json` non sono toccati: attendono la scelta di Jfs sulla milestone. Il ramo non è ancora una PR, quindi `contenuti-nei-rami` lo registrerà quando la PR sarà aperta.
