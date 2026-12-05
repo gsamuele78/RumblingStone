@@ -32,9 +32,8 @@ campaign/
 
 skills/    # le diciotto skill: vedi «Inventario completo» più sotto
 
-10-stand-alone/Il-Drappo-di-Tarsilia/  # self-contained PF1e module set in Golarion —
-           # shares the race SYSTEM with arc 09's Palio and nothing else
-           # (no Faerûn, no RHoD, no campaign PCs). Start at 00-HUB-E-QUICKSTART-DM.md
+10-stand-alone/  # 4 self-contained modules (3.5: Giardino, Abbazia; PF1e: Giardino PF1e,
+           # Drappo di Tarsilia, Golarion, start at 00-HUB-E-QUICKSTART-DM.md); sistemi.toml
 
 plans/     # work-plan archive: INDEX.md (status + % + gates), CHANGELOG.md, adr/
 scripts/   # DM automation — single entrypoint: python3 scripts/dm.py

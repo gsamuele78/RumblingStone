@@ -40,7 +40,7 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 - [Come funziona](#come-funziona)
 - [Per iniziare](#per-iniziare)
 - [La campagna](#la-campagna)
-- [Il modulo autonomo](#il-modulo-autonomo)
+- [I moduli autonomi](#i-moduli-autonomi)
 - [Documentazione](#documentazione)
 - [Il lavoro rimasto](#il-lavoro-rimasto)
 - [Versioni e rilasci](#versioni-e-rilasci)
@@ -74,13 +74,16 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🎲 | Stato della campagna, sessioni, recap per PG, ledger dei PE | [`campaign/`](campaign/) |
 | 🧠 | 18 skill per agenti: regole 3.5 e PF1e, lore 1372 DR, stile, mappe, editoria; ognuna dichiara i suoi cancelli deterministici | [`skills/`](skills/) |
 | 🛠️ | `dm.py` e gli script, ognuno con il suo contratto nel manifest | [`scripts/`](scripts/), [registro](docs/tools/README.md) |
-| 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due moduli; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md), [cancelli delle regole](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
-| 🧭 | Piani, 166 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due dei moduli autonomi; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md), [cancelli delle regole](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
+| 🧩 | Quattro moduli autonomi, fuori dalla campagna o agganciati a un solo punto | [`10-stand-alone/`](10-stand-alone/), [sotto](#i-moduli-autonomi) |
+| 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM | [`converters/`](converters/) |
+| 📦 | Materiale esterno al repo, con la sua provenienza e licenza | [`asset-esterni/`](asset-esterni/) |
+| 🧭 | Piani, 167 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona
 
-Il disegno completo, con ventinove diagrammi (infrastruttura, integrazione fra
+Il disegno completo, con trenta diagrammi (infrastruttura, integrazione fra
 strumenti e fonti, casi d'uso, la catena della prosa, la serata, il giro
 delle letture, le mappe e i booklet in stampa, i rilasci, il motore delle
 regole e i suoi plugin, da dove viene un numero),
@@ -192,14 +195,26 @@ Lo stile del tavolo: conseguenze che durano archi interi, intrigo politico,
 ambienti distruttibili e un momento di gloria scritto per ogni PG, senza
 binari.
 
-## Il modulo autonomo
+## I moduli autonomi
 
-[*Il Drappo di Tarsilia*](10-stand-alone/Il-Drappo-di-Tarsilia/00-HUB-E-QUICKSTART-DM.md)
-non condivide nulla con la campagna: **Pathfinder 1e** (solo il Manuale di
-gioco), Golarion, tre serate da 3-4 ore per sei giocatori con sei PG
-pregenerati di 3° livello, in una città fluviale originale dei Regni Fluviali.
-La situazione della proprietà intellettuale è in
-[IP-E-LICENZE](10-stand-alone/Il-Drappo-di-Tarsilia/IP-E-LICENZE.md).
+In `10-stand-alone/` stanno quattro avventure che si giocano in una o due sessioni lunghe (il Drappo in tre),
+ognuna con il suo apparato d'uso. Il sistema di ciascuna lo dice
+[`sistemi.toml`](sistemi.toml), e dove non c'è una riga vale D&D 3.5.
+
+| Modulo | Sistema e luogo | Da dove partire |
+|---|---|---|
+| *Il Giardino di Sale e Calce* | D&D 3.5, Rethmar prima dell'assedio; quattro PG di 13° della campagna, EL 12-17, una sessione lunga | [`giardino_sale_calce.md`](<10-stand-alone/Il Giardino di Sale e Calce/giardino_sale_calce.md>) |
+| *Il Giardino di Sale e Calce PF1e* | Pathfinder 1e, Qasr al-Milah (città inventata); quattro PG di 13° di qualunque classe, con righe di scala per l'11° e il 15° | [`giardino_sale_calce_pf1e.md`](<10-stand-alone/Il Giardino di Sale e Calce PF1e/giardino_sale_calce_pf1e.md>) |
+| [*Il Drappo di Tarsilia*](10-stand-alone/Il-Drappo-di-Tarsilia/00-HUB-E-QUICKSTART-DM.md) | Pathfinder 1e (solo il Manuale di gioco), Golarion; tre serate da 3-4 ore per sei giocatori con sei PG pregenerati di 3° livello, in una città fluviale originale dei Regno dei Fiumi | [`00-HUB-E-QUICKSTART-DM.md`](10-stand-alone/Il-Drappo-di-Tarsilia/00-HUB-E-QUICKSTART-DM.md) |
+| *L'abbazia Della Rotta Sicura* | D&D 3.5, Vènere Bassa; quattro PG di 7°-8°, indagine e incursione, una sessione lunga | [`abbazia_rotta_sicura.md`](<10-stand-alone/L'abbazia Della Rotta Sicura/abbazia_rotta_sicura.md>) |
+
+Le due versioni del Giardino sono moduli distinti: la 3.5 è canonica e sta sotto
+Rethmar, la PF1e non ha legami con la campagna. Il Drappo non condivide nulla con
+la campagna. L'abbazia ha un tono duro (un culto che uccide ragazzi, mai in
+scena): la nota in testa al modulo va letta prima. La situazione della proprietà
+intellettuale del Drappo è in
+[IP-E-LICENZE](10-stand-alone/Il-Drappo-di-Tarsilia/IP-E-LICENZE.md). Perché i
+moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-classe-di-artefatto.md).
 
 ## Documentazione
 
