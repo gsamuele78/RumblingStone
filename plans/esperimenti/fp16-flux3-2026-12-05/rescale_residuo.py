@@ -10,8 +10,8 @@ Idea. Il flusso residuo del testo supera 65504 (primo overflow: uscita di
 esatta se:
   - le proiezioni non hanno bias (la scala passa attraverso);
   - le norme RMS sono invarianti di scala, con eps divisa per S**2;
-  - ogni ramo (attenzione, MLP) restituisce il suo contributo diviso per S.
-Il sopraelevato interno ai rami resta nell'intervallo fp16 perché l'ingresso
+  - ogni ramo (attenzione, MLP) restituisce il suo contributo diviso per S: il 1/S si piega nei pesi di ingresso e di uscita, così nemmeno il prodotto della proiezione esce da fp16.
+Il prodotto interno ai rami resta nell'intervallo fp16 perché l'ingresso
 dei rami è già normalizzato.
 """
 from __future__ import annotations
@@ -51,7 +51,7 @@ class Blocco(nn.Module):
         self.norma.scala = self.scala
         h = self.norma(x)
         ramo = self.giu(torch.nn.functional.silu(self.porta(h)) * self.su(h))
-        return x + ramo / self.scala
+        return x + ramo
 
 
 class Pila(nn.Module):
@@ -63,7 +63,7 @@ class Pila(nn.Module):
         self.scala = 1.0
 
     def forward(self, x):
-        x = self.ingresso(x) / self.scala
+        x = self.ingresso(x)
         for b in self.blocchi:
             b.scala = self.scala
             x = b(x)
@@ -72,5 +72,14 @@ class Pila(nn.Module):
 
 
 def imposta_scala(modello: Pila, s: float) -> Pila:
+    """Porta il flusso residuo a x/s. Il 1/s si piega nei pesi dell'ingresso e
+    di ogni proiezione d'uscita di ramo (senza bias, quindi esatto), così
+    nemmeno il prodotto della proiezione supera l'intervallo di fp16. Si
+    applica una volta sola, su un modello a scala 1."""
+    assert modello.scala == 1.0, "scala già impostata"
     modello.scala = s
+    with torch.no_grad():
+        modello.ingresso.weight.div_(s)
+        for b in modello.blocchi:
+            b.giu.weight.div_(s)
     return modello

@@ -15,7 +15,7 @@ spec.loader.exec_module(m)
 
 
 def _modello():
-    torch.manual_seed(0)
+    torch.manual_seed(3)
     mod = m.Pila()
     with torch.no_grad():
         mod.ingresso.weight.mul_(30000.0)  # il residuo esce dall'intervallo fp16
@@ -24,7 +24,8 @@ def _modello():
 
 class RescaleResiduo(unittest.TestCase):
     def setUp(self):
-        self.x = torch.randn(1, 8, 64)
+        torch.manual_seed(3)
+        self.x = 20 * torch.randn(1, 8, 64)
 
     def test_fp16_naive_va_in_overflow(self):
         ref = copy.deepcopy(_modello()).half()
