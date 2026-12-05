@@ -3941,7 +3941,7 @@ repo scritto con altre parole.
 ### MS-0340 · 2026-12-05 · R-032: sei rilievi veri di Sourcery sulla #670, corretti dopo il merge
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #680
 - **ADR:** ADR-0152 (addendum)
 - **Nodo:** R-032
 - **Temi:** misura plugin regole check soglia milestone workflow cache srd scelte dichiarate sourcery
