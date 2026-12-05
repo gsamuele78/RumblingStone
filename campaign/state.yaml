@@ -817,10 +817,4 @@ png:
   tipo: divinita
   scheda: null
   perche_senza_scheda: 'due divinita'', non una creatura: una scheda del Bestiario non sarebbe la cosa giusta'
-inferred:
-- id: INF-005
-  dove: party[Thorik]
-  domanda: Il +4 CAR di Thorik è del rito dello Smeraldo (D84) o dell'indossare la Corona, contato una volta sola, e la DES è 6 o 10 (base 10 o 14)? La CAR è decisa, 13 con base 9 e il +4 già dentro [CANONE — DM 2026-12-03, R-054 INF-005].
-  a_chi: DM
-  aperto_dal: '2026-12-03'
-  fonte: 'artefatti[Corona di Adamantio] (DES 10 → 6); PG/schede/thorik.yaml r.13-16 (DES 14 → 10); ARC07-DEF-1 r.2362 (D84); campaign-artifacts.md r.93 e scheda giocatore della Corona r.52 (+4 CAR all''indossarla)'
+inferred: []
