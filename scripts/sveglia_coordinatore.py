@@ -92,6 +92,10 @@ Azioni (testo e --json), ognuna con tipo, thread, motivo e prove:
              che nelle ultime `stato_max_min` (120) ore-minuti non ha dichiarato il proprio Stato (evento
              «stato» della sua sessione), o che dall'ultimo Stato ha eluso il hook (evento «eluso»):
              `messaggio` (`messaggio_stato`), `elusi`, `ultimo_stato`. Regola di R-160.
+  eluso      (con --stato-compito) un thread non risolto la cui sessione ha eluso il hook dello Stato
+             (evento «eluso») nelle ultime `eluso_ore` (24) ore: `elusi`, `ids` (i file in
+             plans/stato-compito/elusi/), `messaggio` (`messaggio_eluso`). È l'allarme di R-160 ed entra
+             fra le azioni trovate del giro.
   allarme    (con --giri) l'ultimo giro è più vecchio di `giri_max_min` (40) minuti.
   non_eseguita (con --giri) un'azione dell'ultimo giro che nessuno ha segnato con --eseguite.
   manca      una prova o un dato non c'è o non torna (reset di testo e JSON discordi, reset senza fuso,
@@ -118,7 +122,7 @@ voci `MS-nnnn`): un altro progetto li cambia con id_nodo_regex, campo_thread, ca
 campo_urgenza, campo_ordine, prefisso_ms, campi_piano. Altre chiavi: soglia_settimana, soglia_cinque_ore,
 gradino_b_margine, gradino_c_cinque_ore, finestre_eta_max_min, stati_risolvibili, messaggio_ripresa,
 attesa_via_min (20), messaggio_via, attesa_commit_min (90), messaggio_commit, messaggio_inoltra,
-giri_max_min (40), stato_max_min (120), messaggio_stato, bozze_per_scelta (PR in bozza per scelta: niente `via` finché restano bozze),
+giri_max_min (40), stato_max_min (120), messaggio_stato, eluso_ore (24), messaggio_eluso, bozze_per_scelta (PR in bozza per scelta: niente `via` finché restano bozze),
 margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
 contatore_token.py va bene com'è.
 
@@ -168,6 +172,10 @@ DEFAULT = {
     "messaggio_stato": ("Non trovo il tuo Stato del compito nel registro: dichiaralo con "
                         "`python3 scripts/stato_compito.py dichiara NODO --fatto ... --in-corso ... --resta ...` "
                         "(percentuale calcolata dai criteri del nodo) e riportalo nella tua prossima risposta."),
+    "eluso_ore": 24,  # ore in cui un «eluso» del hook dello Stato resta un allarme nel giro (`eluso`)
+    "messaggio_eluso": ("Hai chiuso un turno senza Stato del compito dopo tre richiami: il file in "
+                        "plans/stato-compito/elusi/ va committato col prossimo push e la CI della PR resta rossa "
+                        "finché non lo saneremo con `stato_compito.py sana ID --motivo ...`. Dichiara ora il tuo Stato."),
     "bozze_per_scelta": [424, 559, 601],  # PR in bozza per scelta del DM: nessun `via` finché restano bozze
     "tolleranza_testo_s": 300,  # testo e JSON dello stesso reset: il testo arriva all'ora o al minuto
     # i default di questo repo (RumblingStone): un altro progetto li cambia in --config
@@ -1102,9 +1110,21 @@ def azioni_stato(a_thread: list[dict], voci: list[dict], ora: datetime, cfg: dic
     """`stato` per ogni thread working (non risolto) con session_id che non ha uno Stato entro
     `stato_max_min` minuti o che ha eluso il hook dopo l'ultimo Stato. Senza session_id: in `saltati`."""
     limite = ora - timedelta(minutes=float(cfg["stato_max_min"]))
+    finestra_elusi = ora - timedelta(hours=float(cfg["eluso_ore"]))
     azioni, saltati = [], []
     for t in a_thread:
-        if t["state"] != "working" or t.get("resolved"):
+        if t.get("resolved"):
+            continue
+        if t.get("session_id"):
+            recenti = [v for v in voci if v.get("sessione") == t["session_id"] and v["evento"] == "eluso"
+                       and v["_ora"] >= finestra_elusi]
+            if recenti:
+                ids = [v.get("id") or "senza id" for v in recenti]
+                azioni.append(_azione("eluso", t, f"hook dello Stato eluso {len(recenti)} volte nelle ultime "
+                                      f"{cfg['eluso_ore']} ore: la PR che porta il file eluso non passa la CI "
+                                      "finché non è sanato", [f"registro stato-compito: {', '.join(ids)}"],
+                                      elusi=len(recenti), ids=ids, messaggio=cfg["messaggio_eluso"]))
+        if t["state"] != "working":
             continue
         if not t.get("session_id"):
             saltati.append({"thread": t["title"], "motivo": "stato del compito non verificabile: manca session_id"})

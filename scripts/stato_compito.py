@@ -23,6 +23,9 @@ fra i «dichiarati»: la misura li tiene separati.
     python3 scripts/stato_compito.py hook-stop       # evento Stop su stdin
     python3 scripts/stato_compito.py hook-subagent   # evento SubagentStop su stdin
     python3 scripts/stato_compito.py registro [--ore 2] [--json]     # chi non ha uno Stato recente, chi l'ha eluso
+    python3 scripts/stato_compito.py hook-push       # PreToolUse su Bash: gli «eluso» entrano nel ramo prima del push
+    python3 scripts/stato_compito.py elusi [--base origin/main]      # CI: esce 1 se il ramo porta un eluso non sanato
+    python3 scripts/stato_compito.py sana ID --motivo "…"            # la sanatoria, visibile nel diff
 
 `dichiara` è l'unico modo di scrivere il blocco: rifiuta campi vuoti o segnaposto, un
 nodo che non esiste, «Resta: niente» sotto il 100% e una `--percento` diversa da quella
@@ -40,9 +43,13 @@ Il blocco:
 
 L'hook Stop ferma la fine di un turno che ha lavorato (commit, push, modifiche, messaggi
 alla persona o al coordinatore) senza un `stato_compito.py dichiara` riuscito nello stesso
-turno. Ferma fino a tre volte di fila; alla quarta lascia passare e scrive «eluso» nel
-registro, che il giro dei 20 minuti segnala. Exit: 0 passa o integro, 1 rifiutato,
-2 hook che blocca o errore d'uso. Solo stdlib.
+turno. Ferma fino a tre volte di fila; alla quarta lascia passare (valvola contro i blocchi
+senza uscita) ma l'uscita non è gratis: scrive «eluso» nel registro, con un id, e un file
+`plans/stato-compito/elusi/<id>.json` nel repo. L'hook sul push (`hook-push`) scrive il file
+se manca e ferma il `git push` finché il file non è committato; nella PR il passo CI
+`elusi` fallisce finché il file non ha la sua sanatoria (`sana`, con un motivo vero), che resta
+nel diff; il giro dei 20 minuti lo mostra come azione `eluso`. Exit: 0 passa o integro,
+1 rifiutato, 2 hook che blocca o errore d'uso. Solo stdlib.
 """
 from __future__ import annotations
 
@@ -61,6 +68,9 @@ CONDIVISO = Path("/mnt/project-files/consumi")
 LOCALE = Path(".claude") / ".stato-compito.jsonl"
 TETTO_BLOCCHI = 3
 TIMEOUT_CRITERIO = 120
+ELUSI = Path("plans") / "stato-compito" / "elusi"
+MOTIVO_MIN = 20
+RE_ID = re.compile(r"^\d{8}T\d{6}-[A-Za-z0-9]{1,8}$")
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_CRITERI = re.compile(r"^  - Criteri:\s*$")
@@ -343,6 +353,54 @@ def blocchi_di_fila(voci: list[dict], sessione: str) -> int:
     return n
 
 
+# --- gli «eluso» come file nel ramo -----------------------------------------------------
+
+def _git(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=60)
+
+
+def radice_git(cwd: str | Path | None) -> Path | None:
+    """La radice del repo git che contiene `cwd`, se è questo progetto (ha scripts/stato_compito.py)."""
+    if not cwd or not Path(cwd).is_dir():
+        return None
+    try:
+        r = _git(["rev-parse", "--show-toplevel"], Path(cwd))
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode != 0:
+        return None
+    top = Path(r.stdout.strip())
+    return top if (top / "scripts" / "stato_compito.py").is_file() else None
+
+
+def nuovo_id(sessione: str, ora: dt.datetime) -> str:
+    coda = re.sub(r"[^A-Za-z0-9]", "", sessione)[-8:] or "anonimo"
+    return f"{ora.strftime('%Y%m%dT%H%M%S')}-{coda[:8]}"
+
+
+def ultimo_nodo(voci: list[dict], sessione: str) -> str | None:
+    nodi = [v.get("nodo") for v in voci if v.get("sessione") == sessione and v.get("evento") == "stato" and v.get("nodo")]
+    return nodi[-1] if nodi else None
+
+
+def nodo_del_ramo(top: Path) -> str | None:
+    """Il «Nodo: R-nnn» dei commit del ramo fuori da origin/main, il più recente."""
+    try:
+        r = _git(["log", "origin/main..HEAD", "--format=%B"], top)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    m = RE_NODO.search(r.stdout) if r.returncode == 0 else None
+    return m.group(1).strip().split()[0] if m else None
+
+
+def scrivi_file_eluso(top: Path, voce: dict) -> Path:
+    f = top / ELUSI / f"{voce['id']}.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    dati = {k: voce.get(k) for k in ("evento", "id", "nodo", "ora", "sessione")}
+    f.write_text(json.dumps(dati, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return f
+
+
 def esegui_hook_stop(grezzo: str) -> int:
     try:
         ev = json.loads(grezzo or "{}")
@@ -353,9 +411,19 @@ def esegui_hook_stop(grezzo: str) -> int:
         usi, esiti = turno(Path(t))
         if not ha_lavorato(usi) or ha_dichiarato(usi, esiti):
             return 0
-        if blocchi_di_fila(leggi_registro(), sessione) >= TETTO_BLOCCHI:
-            scrivi_registro({"evento": "eluso", "sessione": sessione})
-            print("stato_compito: turno chiuso senza Stato dopo tre richiami, segnato «eluso» nel registro", file=sys.stderr)
+        voci = leggi_registro()
+        if blocchi_di_fila(voci, sessione) >= TETTO_BLOCCHI:
+            # La valvola resta (un blocco senza uscita non deve fermare la sessione), ma l'uscita lascia
+            # una traccia che non si toglie da soli: il file va nel ramo, e la CI lo boccia finché non è sanato.
+            ora = dt.datetime.now(dt.timezone.utc)
+            voce = {"evento": "eluso", "sessione": sessione, "id": nuovo_id(sessione, ora),
+                    "nodo": ultimo_nodo(voci, sessione), "ora": ora.strftime("%Y-%m-%dT%H:%M:%SZ")}
+            scrivi_registro(voce)
+            top = radice_git(ev.get("cwd"))
+            if top:
+                scrivi_file_eluso(top, voce)
+            print(f"stato_compito: turno chiuso senza Stato dopo tre richiami, «eluso» {voce['id']}: il file in "
+                  f"{ELUSI}/ entra col prossimo push e la CI della PR resta rossa finché non è sanato", file=sys.stderr)
             return 0
         scrivi_registro({"evento": "blocco", "sessione": sessione})
         print("stato_compito (R-160): questo turno ha lavorato e si chiude senza lo stato del compito. Prima di fermarti "
@@ -366,6 +434,99 @@ def esegui_hook_stop(grezzo: str) -> int:
     except Exception as e:  # noqa: BLE001 — un hook rotto non ferma il lavoro, ma resta scritto
         scrivi_registro({"evento": "errore", "dove": "hook-stop", "errore": str(e)[:200]})
         return 0
+
+
+RE_PUSH = re.compile(r"(^|[;&|(]\s*)git\s+(-C\s+\S+\s+)?push\b")
+
+
+def repo_del_comando(cmd: str, cwd: str | None) -> Path | None:
+    """La cartella su cui agisce il `git push` del comando: `git -C X push`, poi l'ultimo `cd X` prima del push."""
+    base = Path(cwd) if cwd else Path.cwd()
+    m = re.search(r"git\s+-C\s+(\S+)\s+push\b", cmd)
+    cartella = m.group(1) if m else None
+    if not cartella:
+        pos = RE_PUSH.search(cmd)
+        cds = re.findall(r"(?:^|[;&|(]\s*)cd\s+(\S+)", cmd[:pos.start() if pos else len(cmd)])
+        cartella = cds[-1] if cds else None
+    if not cartella:
+        return base
+    p = Path(os.path.expanduser(cartella.strip("'\"")))
+    return p if p.is_absolute() else base / p
+
+
+def esegui_hook_push(grezzo: str) -> int:
+    """PreToolUse su Bash: prima di un `git push`, gli «eluso» di questa sessione entrano nel ramo.
+
+    Scrive i file che mancano (né nel working tree né nella storia di un ramo) e ferma il push
+    finché un file in plans/stato-compito/elusi/ non è committato."""
+    try:
+        ev = json.loads(grezzo or "{}")
+        if ev.get("tool_name") != "Bash":
+            return 0
+        cmd = (ev.get("tool_input") or {}).get("command", "")
+        if not RE_PUSH.search(cmd):
+            return 0
+        top = radice_git(repo_del_comando(cmd, ev.get("cwd")))
+        if not top:
+            return 0
+        sessione = ev.get("session_id") or os.environ.get("CLAUDE_CODE_SESSION_ID", "")
+        for v in leggi_registro():
+            if v.get("evento") != "eluso" or v.get("sessione") != sessione or not RE_ID.match(str(v.get("id", ""))):
+                continue
+            rel = ELUSI / f"{v['id']}.json"
+            if (top / rel).exists() or _git(["log", "--all", "--format=%H", "-1", "--", str(rel)], top).stdout.strip():
+                continue
+            scrivi_file_eluso(top, {**v, "nodo": v.get("nodo") or nodo_del_ramo(top)})
+        sporchi = _git(["status", "--porcelain", "--untracked-files=all", "--", str(ELUSI)], top).stdout.strip()
+        if not sporchi:
+            return 0
+        scrivi_registro({"evento": "blocco", "dove": "push", "sessione": sessione})
+        print(f"stato_compito (R-160): prima del push committa i file «eluso» di questa sessione:\n{sporchi}\n"
+              f"`git -C {top} add {ELUSI} && git -C {top} commit -m \"R-160: eluso del hook dello Stato\"`. "
+              "La CI della PR resterà rossa finché non è sanato (`stato_compito.py sana ID --motivo ...`).",
+              file=sys.stderr)
+        return 2
+    except Exception as e:  # noqa: BLE001 — un hook rotto non ferma il lavoro, ma resta scritto
+        scrivi_registro({"evento": "errore", "dove": "hook-push", "errore": str(e)[:200]})
+        return 0
+
+
+def elusi_aperti(top: Path, base: str) -> tuple[list[str], list[dict]]:
+    """Gli «eluso» aggiunti dai commit di BASE..HEAD (anche se poi cancellati) senza sanatoria in HEAD,
+    e le sanatorie che li chiudono."""
+    r = _git(["log", f"{base}..HEAD", "--diff-filter=A", "--name-only", "--format=", "--", str(ELUSI)], top)
+    if r.returncode != 0:
+        raise RuntimeError(f"git log {base}..HEAD: {r.stderr.strip()[:200]}")
+    ids = sorted({Path(x).name[:-5] for x in r.stdout.split() if x.endswith(".json") and not x.endswith(".sanato.json")})
+    aperti, sanati = [], []
+    for i in ids:
+        f = top / ELUSI / f"{i}.sanato.json"
+        if f.is_file():
+            try:
+                sanati.append({"id": i, **json.loads(f.read_text(encoding="utf-8"))})
+            except ValueError:
+                aperti.append(i)
+        else:
+            aperti.append(i)
+    return aperti, sanati
+
+
+def sana(top: Path, ident: str, motivo: str) -> list[str]:
+    err = []
+    if not RE_ID.match(ident):
+        err.append(f"«{ident}» non è un id di eluso (AAAAMMGGTHHMMSS-sessione)")
+    elif not (top / ELUSI / f"{ident}.json").is_file():
+        err.append(f"{ELUSI / (ident + '.json')} non c'è nel ramo: si sana solo un eluso committato")
+    m = (motivo or "").strip()
+    if _vuoto(m) or len(m) < MOTIVO_MIN:
+        err.append(f"il motivo è vuoto o troppo corto (almeno {MOTIVO_MIN} caratteri): scrivi perché il turno "
+                   "non poteva dichiarare lo Stato")
+    if err:
+        return err
+    f = top / ELUSI / f"{ident}.sanato.json"
+    f.write_text(json.dumps({"id": ident, "motivo": m, "ora": dt.datetime.now(dt.timezone.utc)
+                             .strftime("%Y-%m-%dT%H:%M:%SZ")}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return []
 
 
 def esegui_hook_subagente(grezzo: str) -> int:
@@ -421,6 +582,12 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--senza-criteri", action="store_true", help="accetta un nodo che non ha ancora «Criteri:»")
     sub.add_parser("hook-stop")
     sub.add_parser("hook-subagent")
+    sub.add_parser("hook-push")
+    sa = sub.add_parser("sana")
+    sa.add_argument("id")
+    sa.add_argument("--motivo", required=True)
+    el = sub.add_parser("elusi")
+    el.add_argument("--base", default="origin/main")
     r = sub.add_parser("registro")
     r.add_argument("--ore", type=float, default=2.0)
     r.add_argument("--json", action="store_true")
@@ -430,6 +597,29 @@ def main(argv: list[str] | None = None) -> int:
         return esegui_hook_stop(sys.stdin.read())
     if a.cmd == "hook-subagent":
         return esegui_hook_subagente(sys.stdin.read())
+    if a.cmd == "hook-push":
+        return esegui_hook_push(sys.stdin.read())
+    if a.cmd == "sana":
+        err = sana(RADICE, a.id, a.motivo)
+        if err:
+            print("stato_compito: sanatoria rifiutata\n" + "\n".join(f"- {e}" for e in err), file=sys.stderr)
+            return 1
+        print(f"{ELUSI / (a.id + '.sanato.json')} scritto: committalo; resta visibile nel diff e nella CI")
+        return 0
+    if a.cmd == "elusi":
+        try:
+            aperti, sanati = elusi_aperti(RADICE, a.base)
+        except RuntimeError as e:
+            print(f"stato_compito: {e}", file=sys.stderr)
+            return 2
+        for x in sanati:
+            print(f"::warning title=R-160 eluso sanato::{x['id']}: {x.get('motivo', '')}")
+        for i in aperti:
+            print(f"::error title=R-160 eluso senza sanatoria::{ELUSI / (i + '.json')}: un turno si è chiuso senza "
+                  "Stato del compito dopo tre richiami. Si sana con `stato_compito.py sana ID --motivo ...`")
+        if not aperti:
+            print(f"nessun eluso aperto fra {a.base} e HEAD ({len(sanati)} sanati)")
+        return 1 if aperti else 0
     if a.cmd == "registro":
         per = riassunto_registro(leggi_registro(), dt.datetime.now(dt.timezone.utc), a.ore)
         if a.json:

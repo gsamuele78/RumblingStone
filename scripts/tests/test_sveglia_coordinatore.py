@@ -1217,3 +1217,38 @@ class TestStatoCompito(Base):
         _, esito, _ = self.lancia([thread("a", "A", "working", session_id="s1")],
                                   extra=["--stato-compito", str(reg)])
         self.assertTrue(any("stato-compito" in x for x in esito["avvisi"]))
+
+
+class TestEluso(Base):
+    """R-160: un «eluso» del hook dello Stato è un allarme che entra fra le azioni trovate del giro."""
+
+    def lancia_eluso(self, threads, voci):
+        reg = self.scrivi("stato.jsonl", "".join(json.dumps(v) + "\n" for v in voci))
+        _, esito, _ = self.lancia(threads, extra=["--stato-compito", str(reg), "--non-urgenti", "a,b"])
+        return [x for x in esito["azioni"] if x["tipo"] == "eluso"], esito
+
+    def test_eluso_recente_e_un_azione_con_chiave(self):
+        az, _ = self.lancia_eluso([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "s1", "evento": "stato"},
+                                   {"ora": "2026-12-03T11:40:00Z", "sessione": "s1", "evento": "eluso",
+                                    "id": "20261203T114000-s1"}])
+        self.assertEqual(len(az), 1)
+        self.assertEqual(az[0]["chiave"], "eluso:a")
+        self.assertEqual(az[0]["ids"], ["20261203T114000-s1"])
+        self.assertNotIn("eluso", sv.NON_GESTI)
+
+    def test_eluso_resta_allarme_anche_dopo_uno_stato(self):
+        az, _ = self.lancia_eluso([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:00:00Z", "sessione": "s1", "evento": "eluso"},
+                                   {"ora": "2026-12-03T11:30:00Z", "sessione": "s1", "evento": "stato"}])
+        self.assertEqual(len(az), 1)
+
+    def test_eluso_vale_anche_per_un_thread_bloccato(self):
+        az, _ = self.lancia_eluso([thread("b", "B", "blocked", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:40:00Z", "sessione": "s1", "evento": "eluso"}])
+        self.assertEqual(len(az), 1)
+
+    def test_eluso_vecchio_non_e_piu_allarme(self):
+        az, _ = self.lancia_eluso([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-01T08:00:00Z", "sessione": "s1", "evento": "eluso"}])
+        self.assertEqual(az, [])

@@ -116,7 +116,7 @@ python3 scripts/stato_compito.py dichiara R-160 --fatto "…" --in-corso "…" -
 che stampa
 
 ```
-Stato: R-160 · 86% (6/7 criteri)
+Stato: R-160 · 90% (9/10 criteri)
 - Fatto: …
 - In lavorazione: …
 - Resta: …
@@ -129,11 +129,14 @@ I tre livelli che impediscono di aggirarla:
 
 | Livello | Dove | Che cosa fa |
 |---|---|---|
-| Hook | `Stop` e `SubagentStop` in `.claude/settings.json` | Un turno che ha modificato file, fatto commit o push, o scritto a una persona o a un altro thread non si chiude senza un `stato_compito.py dichiara` riuscito nello stesso turno. Blocca fino a tre volte di fila, poi lascia passare e scrive «eluso» nel registro. Su un errore suo lascia passare e scrive «errore». |
-| CI | job del piano in `piano.yml` | `stato_compito.py verifica` sul corpo di ogni PR aperta dal 5/12 alle 09:00 UTC: il blocco deve esserci, completo, sul nodo della PR, con la percentuale che torna con le caselle del piano. |
-| Giro | `sveglia_coordinatore.py --stato-compito FILE` | Un thread working senza Stato da più di `stato_max_min` (120) minuti, o che ha eluso il hook, riceve l'azione `stato`. |
+| Hook | `Stop` e `SubagentStop` in `.claude/settings.json` | Un turno che ha modificato file, fatto commit o push, o scritto a una persona o a un altro thread non si chiude senza un `stato_compito.py dichiara` riuscito nello stesso turno. Blocca fino a tre volte di fila, poi lascia passare (valvola contro i blocchi senza uscita) e scrive «eluso» nel registro, con un id, e il file `plans/stato-compito/elusi/<id>.json` nel repo della cartella di lavoro. Su un errore suo lascia passare e scrive «errore». |
+| Push | `PreToolUse` su Bash in `.claude/settings.json` (`stato_compito.py hook-push`) | Prima di un `git push` scrive i file degli elusi di questa sessione che non sono né nel working tree né nella storia di un ramo (nodo dall'ultimo Stato o dal «Nodo:» dei commit del ramo) e ferma il push finché un file in `plans/stato-compito/elusi/` non è committato. |
+| CI | job del piano in `piano.yml` | `stato_compito.py verifica --esegui` sul corpo di ogni PR aperta dal 5/12 alle 09:00 UTC: il blocco deve esserci, completo, sul nodo della PR, con la percentuale che torna eseguendo i comandi dei criteri sul codice della PR (il job installa `requirements-dev.txt` come `ci.yml`). Su ogni PR, `stato_compito.py elusi --base SHA` fallisce se un commit del ramo ha aggiunto un file eluso, anche poi cancellato, che in HEAD non ha `<id>.sanato.json`. |
+| Giro | `sveglia_coordinatore.py --stato-compito FILE` | Un thread working senza Stato da più di `stato_max_min` (120) minuti, o che ha eluso il hook, riceve l'azione `stato`. Un thread non risolto con un eluso nelle ultime `eluso_ore` (24) riceve l'azione `eluso`, che entra fra le trovate del giro. |
 
-**I limiti.** In CI i comandi dei criteri non si eseguono: la percentuale torna con le caselle, non con i comandi. Il hook riconosce il lavoro dagli strumenti usati; un turno che lavora solo con comandi Bash che non sono commit, push o scritture con `gh api` non viene fermato. Il tetto di tre blocchi esiste perché un hook che non lascia mai uscire ferma il thread: l'elusione resta, ma è registrata e il giro la segnala.
+La sanatoria: `python3 scripts/stato_compito.py sana ID --motivo "…"` scrive `<id>.sanato.json` accanto all'eluso, rifiuta un motivo vuoto, segnaposto o sotto i 20 caratteri e un id che non ha il suo file nel ramo. Chi dichiara lo Stato in un thread usa `dichiara --esegui`, così la percentuale è quella che la CI ricalcola.
+
+**I limiti.** La sanatoria la può scrivere chiunque abbia il ramo, anche il thread che ha eluso: non è impedita, è resa visibile (nel diff, nell'avviso della CI e nel giro). L'hook sul push vede solo i push fatti con il Bash di Claude Code: un push da un'altra shell o dall'API non porta il file, e il giro resta l'unico segnale. Un criterio il cui comando ha bisogno di file fuori dal repo (per esempio `/mnt/project-files`) in CI fallisce: va scritto senza comando o con un comando che giri nel checkout. Il hook riconosce il lavoro dagli strumenti usati; un turno che lavora solo con comandi Bash che non sono commit, push o scritture con `gh api` non viene fermato. Il tetto di tre blocchi esiste perché un hook che non lascia mai uscire ferma il thread: l'elusione resta possibile, ma lascia un file che blocca la PR finché qualcuno non firma una sanatoria.
 
 ## 3. I modi di `piano_ripresa.py`
 

@@ -224,6 +224,106 @@ class HookStop(Base):
         self.assertEqual(self.hook(self.d / "manca.jsonl").returncode, 0)
 
 
+def git(d: Path, *args) -> str:
+    return subprocess.run(["git", *args], cwd=d, capture_output=True, text=True, check=True).stdout
+
+
+def repo_di_prova(d: Path) -> Path:
+    """Un repo che si fa riconoscere come questo progetto (ha scripts/stato_compito.py), con origin/main."""
+    r = d / "repo"
+    (r / "scripts").mkdir(parents=True)
+    (r / "scripts" / "stato_compito.py").write_text("# segnaposto\n", encoding="utf-8")
+    git(r, "init", "-q", "-b", "main")
+    git(r, "-c", "user.name=p", "-c", "user.email=p@p", "add", ".")
+    git(r, "-c", "user.name=p", "-c", "user.email=p@p", "commit", "-qm", "inizio")
+    git(r, "update-ref", "refs/remotes/origin/main", "HEAD")
+    return r
+
+
+def commit(r: Path, msg: str) -> None:
+    git(r, "-c", "user.name=p", "-c", "user.email=p@p", "add", "-A")
+    git(r, "-c", "user.name=p", "-c", "user.email=p@p", "commit", "-qm", msg)
+
+
+class Elusi(Base):
+    """La valvola resta, ma l'eluso diventa un file nel ramo che la CI boccia finché non è sanato."""
+
+    def setUp(self):
+        super().setUp()
+        self.r = repo_di_prova(self.d)
+
+    def eluso(self, cwd):
+        t = trascrizione(self.d, [("Write", {}, True)])
+        ev = json.dumps({"transcript_path": str(t), "session_id": "sess-prova", "cwd": str(cwd)})
+        return [self.run_("hook-stop", stdin=ev).returncode for _ in range(4)]
+
+    def push(self, comando, sessione="sess-prova", cwd=None):
+        ev = {"tool_name": "Bash", "tool_input": {"command": comando}, "session_id": sessione,
+              "cwd": str(cwd or self.d)}
+        return self.run_("hook-push", stdin=json.dumps(ev))
+
+    def test_eluso_scrive_il_file_nel_repo_con_id_e_nodo(self):
+        self.assertEqual(self.dichiara().returncode, 0)
+        self.assertEqual(self.eluso(self.r), [2, 2, 2, 0])
+        voce = json.loads(self.reg.read_text().splitlines()[-1])
+        self.assertRegex(voce["id"], sc.RE_ID)
+        self.assertEqual(voce["nodo"], "R-900")
+        f = self.r / sc.ELUSI / f"{voce['id']}.json"
+        self.assertEqual(json.loads(f.read_text())["nodo"], "R-900")
+
+    def test_push_scrive_il_file_mancante_e_si_ferma_finche_non_e_committato(self):
+        self.assertEqual(self.eluso(self.d), [2, 2, 2, 0])  # cwd fuori dal repo: nessun file
+        self.assertFalse((self.r / sc.ELUSI).exists())
+        r = self.push(f"cd {self.r} && git push -u origin ramo")
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("committa", r.stderr)
+        self.assertEqual(len(list((self.r / sc.ELUSI).glob("*.json"))), 1)
+        commit(self.r, "R-160: eluso")
+        self.assertEqual(self.push(f"git -C {self.r} push").returncode, 0)
+
+    def test_file_cancellato_non_si_riscrive_ma_resta_nella_storia(self):
+        self.eluso(self.r)
+        commit(self.r, "eluso")
+        for f in (self.r / sc.ELUSI).glob("*.json"):
+            f.unlink()
+        commit(self.r, "via il file")
+        self.assertEqual(self.push(f"cd {self.r} && git push").returncode, 0)
+        aperti, _ = sc.elusi_aperti(self.r, "origin/main")
+        self.assertEqual(len(aperti), 1)
+
+    def test_eluso_di_un_altra_sessione_non_ferma(self):
+        self.eluso(self.d)
+        self.assertEqual(self.push(f"cd {self.r} && git push", sessione="altra").returncode, 0)
+
+    def test_comando_senza_push_passa(self):
+        self.eluso(self.d)
+        self.assertEqual(self.push(f"cd {self.r} && git status").returncode, 0)
+
+    def test_repo_del_comando(self):
+        self.assertEqual(sc.repo_del_comando("git -C /a/b push", "/x"), Path("/a/b"))
+        self.assertEqual(sc.repo_del_comando("cd /a && make && cd /c && git push", "/x"), Path("/c"))
+        self.assertEqual(sc.repo_del_comando("cd b && git push", "/x"), Path("/x/b"))
+        self.assertEqual(sc.repo_del_comando("git push", "/x"), Path("/x"))
+
+    def test_sanatoria(self):
+        self.eluso(self.r)
+        commit(self.r, "eluso")
+        i = json.loads(self.reg.read_text().splitlines()[-1])["id"]
+        self.assertEqual(sc.elusi_aperti(self.r, "origin/main")[0], [i])
+        self.assertTrue(sc.sana(self.r, i, "boh"))
+        self.assertTrue(sc.sana(self.r, "20261205T000000-nonce", "un motivo abbastanza lungo da valere"))
+        self.assertEqual(sc.sana(self.r, i, "il thread era fermo su una card di Jfs senza uscita"), [])
+        commit(self.r, "sanato")
+        aperti, sanati = sc.elusi_aperti(self.r, "origin/main")
+        self.assertEqual(aperti, [])
+        self.assertEqual(sanati[0]["id"], i)
+
+    def test_cli_elusi_su_un_intervallo_vuoto(self):
+        r = subprocess.run([sys.executable, str(SCRIPT), "elusi", "--base", "HEAD"], capture_output=True, text=True,
+                           cwd=REPO)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
 class HookSubagente(Base):
     def hook(self, t):
         return subprocess.run([sys.executable, str(SCRIPT), "hook-subagent"], capture_output=True, text=True,
