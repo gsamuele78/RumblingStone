@@ -10,17 +10,19 @@ python3 scripts/memoria.py --check      # questa pagina è allineata?
 python3 scripts/decisioni_dm.py --check # le decisioni aperte
 python3 scripts/fase1.py <file>         # sempre, prima di toccare
 python3 scripts/memoria_storica.py --pr N  # la storia di una PR, di un ADR, di un tema
+python3 scripts/piano_ripresa.py --rientro # dove il lavoro ha deviato dal piano
+python3 scripts/piano_ripresa.py --ordine  # il prossimo nodo pronto (l'ordine di Jfs)
+python3 scripts/piano_ripresa.py --stato   # lo specchietto: ondate, in corso, fermi
 ```
 
-Poi si legge questa pagina dall'alto: prima cosa aspetta il DM, poi da dove riparte l'agente. Le regole di lavoro stanno in [`AGENTS.md`](AGENTS.md).
+Poi si legge questa pagina dall'alto: prima cosa aspetta il DM, poi da dove riparte l'agente. Le regole di lavoro stanno in [`AGENTS.md`](AGENTS.md). Lo stato dei nodi di ripresa sta nel registro [`PIANO-RIPRESA-ORCHESTRATA.md`](plans/PIANO-RIPRESA-ORCHESTRATA.md) ([ADR-0161](plans/adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md)), non nelle sezioni qui sotto.
 
-## Aspetta il DM: 1 decisioni aperte
+## Aspetta il DM: 0 decisioni aperte
 
 Fonte: le tabelle `decisioni-dm` dei piani, aggregate in [STATO-E-ORDINE §4](plans/STATO-E-ORDINE-DEI-PIANI.md). Si risponde col numero e il piano: *«CODA-SECONDO-LETTORE D2 sì»*.
 
 | Piano | # | Ambito | Domanda |
 |---|---|---|---|
-| `RIPRESA-PR` | D2 | F3 · 3d | **Riformulata il 2026-09-11: la domanda di prima partiva da un fatto falso.** Diceva *«i diciotto raster si generano sulla tua macchina — quando?»*, ma **esistono tutti e diciotto** (più le due extra), generati dal DM *… |
 
 ### Revisioni della prosa da approvare: 0
 
@@ -70,7 +72,7 @@ Fonte: [STATO-E-ORDINE §0](plans/STATO-E-ORDINE-DEI-PIANI.md), la lista viva.
 | **P25 · Il Drappo L9, la lettura a freddo**: lettore e playtester che non vedono il piano sul §2-bis, e un dry-run cronometrato | [DRAPPO](plans/PIANO-DRAPPO-DI-TARSILIA-STANDALONE-PF1E.md) Lotto 9 | due agenti a freddo, poi P11 |
 | **P27 · I nomi dell'Elsir Vale rimasti nel testo di gioco**: il triage delle chat dice «sostituiti da Cannath», ma «Elsir» compare ancora in ~30 file di contenuto. Molte righe sono note d'adattamento e vanno tenute (REA… | triage chat 2026-10-23, chat 15 | censire le righe, separare note d'adattamento e finzione, correggere solo la finzione |
 | **P30 · Gli altri archi senza testo, e cosa si è perso nell'import**: 06, 07, 10 senza perdite. D7-D12 decise dal DM il 2026-10-23 e la cronaca corretta (P30-b: partenza all'8° livello, appunti d'apertura giocati, chier… | [ARCHI-SENZA-TESTO](plans/RICERCA-ARCHI-SENZA-TESTO-2026-10.md) §5 | P30-a, le schede che mancano nel Bestiario |
-| **P31 · I lotti ripresi dei sette piani fermi** (revisione del 27/11, uno alla volta): T9-bis (in corso nella #539) · D4 l'igiene dei prompt, riscritto il 27/11, verifica a occhio del DM aperta · M2.1 i 7 master marcati… | INDEX, righe dei sette piani · `/mnt/project-files/audit-settimanale/piani-fermi-2026-11-27/SINTESI.md` | T9-bis, poi M2.1 |
+| **P31 · I lotti ripresi dei sette piani fermi** (revisione del 27/11, uno alla volta): T9-bis (in corso nella #539) · D4 l'igiene dei prompt, annullato il 4/12 per scelta di Jfs (MS-0312) · M2.1 i 7 master marcati e il… | INDEX, righe dei sette piani · `/mnt/project-files/audit-settimanale/piani-fermi-2026-11-27/SINTESI.md` | T9-bis, poi M2.1 |
 
 ## 🟡 Fatto a metà: 0
 
@@ -84,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-03 | LEVEL-DESIGN-E-INQUADRATURA | R-059, INDEX e piano dicono lo stesso stato | La riga di INDEX diceva «pianificato 0%», il piano «in corso» in testa e «0%» nella riga di stato: ora tutti e tre dicono 🟡 in corso, 43% (3 lotti su 7 chiusi… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-144, il contatore dei token prima di avviare thread in parallelo | Il coordinatore registra le istantanee di `get_session`, ricava la spesa della settimana (reset mercoledì 07:00 UTC) e ha il verdetto `AVVIA k` o `ATTENDI` per… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-138, prova a secco della distribuzione su EarlRagnar78 | Workflow a mano con `dry_run` obbligatoriamente vero: legge il repo di destinazione con il token della seconda App, controlla auto-merge, squash e regole di ma… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-143, il piano senza falsi allarmi, cron separati e riepilogo nella issue | «Piano contro git» legge i trailer: 5 falsi positivi tolti. Riconciliazione lunedì 06:30 UTC e promozione ogni giorno 05:00 UTC, riepiloghi nella issue «Stato… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-142, Visti in ordine e README con un solo scrittore | `--visto` esce 3 se una dipendenza è aperta; una PR di Visto alla volta; il blocco del README lo riscrive il job `readme` su main e non si controlla più nelle… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-100, il cancello degli agenti chiede il nodo | Push e PR di un thread con la catena scritta si fermano (uscita 2) se nessun messaggio ha la riga «Nodo:», con il messaggio di rientro e `--rientro`; rilevator… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-138, il ramo di archivio sta su EarlRagnar78 | Correzione di un'attribuzione: i 1.254 commit sono di gsamuele78 e non si spostano; ciò che la prima PR toglie dall'albero di EarlRagnar78 sono i suoi 15 commi… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-133, R-134, R-137..R-141 e campo Ordine | Sette nodi nuovi (riscontro SRD e PF1e per tutti i sistemi, ritiro dei passi CI, allineamento con EarlRagnar78, `--colloca`, thread e piano, chiusura di un nod… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-136, le PR del bot partono con il token di una GitHub App | I job `visto` e `promozioni` ottengono il token con `actions/create-github-app-token` (v3.3.0, per SHA) e lo usano per checkout, push e PR; senza App il ripieg… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-135, il merge non passa in silenzio | Nuovo modo `--chiude-in` e passo del job `controlli` (testing dal 2026-12-02, non bloccante): un corpo con «Nodo: R-nnn» senza «Chiude:» mostra la riga da aggi… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-132, guida di riferimento | Due pagine in forma Diátaxis: il riferimento descrive il formato del registro, ogni modo di `piano_ripresa.py`, i quattro job di `piano.yml`, le soglie dei can… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-128, primo caso | Il riscontro SRD di ARC-08 sale da testing a stable con l'ok di Jfs su card: il job perde `continue-on-error`, resta rosso per sha256 sbagliato e file dei risc… |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-156: `--diff-nodo --main` non conta i nodi arrivati da main, e `piano.yml` lo… | 96 test di `test_piano_ripresa.py`, uno nuovo per i tre casi; verso main il controllo non cambia. La #633 vede l'eccezione dopo aver ripreso main. |
+| 2026-12-04 | PIANO-RIPRESA-ORCHESTRATA | R-054, i test di state al canone del 3/12 sul ramo di gruppo | I test verificano Hella attiva, risorta, Ibrido Treant; la reversibilità nella vista si prova su una copia; echi 8 e villain 15 contati su `state.yaml`. Abithr… |
+| 2026-12-04 | LEVEL-DESIGN-E-INQUADRATURA | ADR-0019 §1-bis: deroga per FLUX 3 Image Klein (licenza FLUX Kommunity, commerc… | Obblighi accettati: provenienza, filtri, dichiarazione AI, niente ridistribuzione dei pesi, soglia da riaprire. Giudizio dei fogli ciechi a Jfs. |
+| 2026-12-04 | PIANO-RIPRESA-ORCHESTRATA | R-152, quarto seguito: la scala dei modelli ha anche lo sforzo, torna al minimo… | Jfs, 4/12: salire solo con errori, tornare al minimo finita la parte del task. Un gradino per errore di fila, prima sforzo poi modello; `--riepilogo` conta se… |
+| 2026-12-04 | PIANO-RIPRESA-ORCHESTRATA | R-152, terzo seguito: le bozze per scelta non ricevono il via e la CI del ramo… | Al primo giro dopo la #630 la sveglia proponeva il via per #424, #559 e #601, tenute in bozza da Jfs, e credeva alla CI verde di `list_prs` per la #629, rossa… |
+| 2026-12-04 | LEVEL-DESIGN-E-INQUADRATURA | D4 annullato per scelta di Jfs: i 12 file di `campaign/ai-media-prompts/` torna… | Jfs, 4/12: «ripristina tutto altrimenti allucini di più». Revert del solo commit 76d76b8b. Restano com'erano ADR-0015 §5 (divieto di `by <nome>` e artisti vive… |
+| 2026-12-03 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-016, ADR-0160 segnata «superata in parte» da ADR-0168 e questione aperta di A… | Restano validi Headroom scartata e la finestra di compattazione; superati il piano A/B di Serena e la stima di 3,6k token fissi (costo reale circa +53). Solo d… |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, Modal e Lightning escono dall'orchestratore (chiedono la carta), Kaggle… | Restano Kaggle e ZeroGPU; cancellata la cartella delle app Modal; 43 test verdi; prova vera su Kaggle con un kernel minimo, esito completo |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, il controllo settimanale dei motori GPU entra nel job del lunedì | Jfs ha scelto su card «Sì, nel job del lunedì»: `gpu_orchestra.py controllo-settimanale` gira nel job `lunedi`, mette rapporto e proposte nel riepilogo della i… |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, DES di Thorik 14 → 12 → 10 nelle pagine Corona a due e tre gemme | Scelta di Jfs del 3/12: base 14, ora 10; corrette quattro righe e una nota. |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, secondo seguito: la sveglia legge rami e card, tiene il registro dei gir… | Azioni `riavvia` (ramo senza commit da 90 minuti), `chiudi` (mai un merge), `inoltra`, `riproponi`, etichetta «via o rispondi»; registro dei giri con… |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-117, secondo lotto: la classifica delle uscite e il tetto di… | `misura_contesto.py --uscite` ordina gli script per caratteri di uscita nelle trascrizioni, contando solo i segmenti che li eseguono.… |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 275 voci, l'ultima MS-0275 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 318 voci, l'ultima MS-0318 del 2026-12-04 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

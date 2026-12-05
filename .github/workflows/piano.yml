@@ -66,11 +66,22 @@ jobs:
         env:
           CORPO: ${{ github.event.pull_request.body }}
           BASE: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: |
           nodo=$(printf '%s\n' "$CORPO" | sed -n 's/^Nodo:[[:space:]]*\(R-[0-9]*\|nuovo\|nessuno.*\)[[:space:]]*$/\1/p' | head -1)
           [ -n "$nodo" ] || exit 0
           git show "$BASE:plans/PIANO-RIPRESA-ORCHESTRATA.md" > "$RUNNER_TEMP/base.md" 2>/dev/null || exit 0
-          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "$nodo"
+          # ADR-0169: verso un ramo di gruppo, i nodi uguali al piano di main sono arrivati da main.
+          # Si confronta con il main che la PR ha portato dentro (merge-base), non con la punta di oggi.
+          extra=()
+          case "$BASE_REF" in
+            campaign-group-*)
+              mb=$(git merge-base HEAD origin/main 2>/dev/null || true)
+              if [ -n "$mb" ] && git show "$mb:plans/PIANO-RIPRESA-ORCHESTRATA.md" > "$RUNNER_TEMP/main.md" 2>/dev/null; then
+                extra=(--main "$RUNNER_TEMP/main.md")
+              fi ;;
+          esac
+          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "$nodo" "${extra[@]}"
 
   visto:
     name: Visto al merge
@@ -216,6 +227,11 @@ jobs:
     name: Riconciliazione del lunedì
     if: (github.event.schedule == '30 6 * * 1' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
+    # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
+    # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
+    concurrency:
+      group: piano-issue
+      cancel-in-progress: false
     permissions:
       contents: read
       issues: write
@@ -260,6 +276,15 @@ jobs:
               echo "**Rischio:** GitHub spegne i cron di un repo pubblico dopo 60 giorni senza attività. Un commit su main, anche piccolo, li tiene accesi."
             fi
           } | tee -a riepilogo.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Motori GPU, controllo settimanale (R-155)
+        # Stampa rapporto e proposte, non scrive nel repo (senza --salva) e non
+        # blocca: esce 1 quando ci sono proposte, e le proposte sono un avviso.
+        run: |
+          {
+            echo
+            echo "### Motori GPU: controllo settimanale"
+            python3 scripts/gpu_orchestra.py controllo-settimanale || echo "(il controllo ha segnalato proposte o non ha raggiunto le fonti)"
+          } 2>&1 | tee -a riepilogo.md >> "$GITHUB_STEP_SUMMARY"
       - name: Riepilogo nella issue «Stato del piano»
         env:
           GH_TOKEN: ${{ github.token }}
@@ -277,6 +302,11 @@ jobs:
     # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
     # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
     environment: piano
+    # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
+    # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
+    concurrency:
+      group: piano-issue
+      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write

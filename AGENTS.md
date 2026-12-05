@@ -75,6 +75,10 @@ regenerate via `dm.py recap --hype` / `dm.py handout`, never edit by hand.
 > `custode-memoria` risponde da memoria del progetto, file storico e coda
 > ([ADR-0151](plans/adr/ADR-0151-la-memoria-del-progetto-ha-uno-specchio-e-un-custode.md)).
 
+> **Il piano di ripresa** (nodi R-nnn, fonte unica, ADR-0161):
+> [`plans/PIANO-RIPRESA-ORCHESTRATA.md`](plans/PIANO-RIPRESA-ORCHESTRATA.md).
+> Si riparte da `python3 scripts/piano_ripresa.py --rientro`, `--ordine`, `--stato`.
+
 > **DMs: start with `campaign/DM-CAMPAIGN-PLAYBOOK.md`**: session workflow,
 > worked examples, the `§0` dashboard and the new-group reset
 > (`python3 scripts/dm.py gruppo nuovo`).
@@ -372,7 +376,7 @@ per nome: si invocano con `Skill` quando il compito lo chiede, e le skill
 | Firecrawl | ricerche di lore e regole sul web |
 | Hugging Face | modelli e licenze dei pesi per la hero map ([ADR-0019](plans/adr/ADR-0019-licenza-dei-pesi-non-del-software.md)) |
 | tldraw | diagrammi |
-| Serena | navigazione del codice |
+| Serena | navigazione del codice, solo in OpenCode; in Claude Code non è attiva ([ADR-0168](plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md)) |
 
 **Spenti in questo progetto**: Gmail, Google Drive, Tavily, arxiv, bioRxiv,
 r-btw. Gmail, Google Drive, Channel3, Clipkit, Mobbin, Microsoft Learn, MDN,
