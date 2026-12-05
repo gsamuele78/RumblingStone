@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | INSTRADAMENTO-AGENTI | Set d'oro, casi della settimana 2026-W49 (5 casi: autore-master, sviluppatore ×… | ✅ set da 28 a 33 casi; test 4/17 → 4/21 giusti, macro-F1 58/315 → 329/1950 |
+| 2026-12-05 | INSTRADAMENTO-AGENTI | Set d'oro, casi della settimana 2026-W49 (6 casi: autore-master, sviluppatore ×… | ✅ set da 28 a 34 casi; test 4/17 → 4/22 giusti, macro-F1 58/315 → 358/2145 |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-156: `--diff-nodo --main` non conta i nodi arrivati da main, e `piano.yml` lo… | 96 test di `test_piano_ripresa.py`, uno nuovo per i tre casi; verso main il controllo non cambia. La #633 vede l'eccezione dopo aver ripreso main. |
 | 2026-12-04 | LEVEL-DESIGN-E-INQUADRATURA | ADR-0019 §1-bis: deroga per FLUX 3 Image Klein (licenza FLUX Kommunity, commerc… | Obblighi accettati: provenienza, filtri, dichiarazione AI, niente ridistribuzione dei pesi, soglia da riaprire. Giudizio dei fogli ciechi a Jfs. |
 | 2026-12-04 | PIANO-RIPRESA-ORCHESTRATA | R-152, quarto seguito: la scala dei modelli ha anche lo sforzo, torna al minimo… | Jfs, 4/12: salire solo con errori, tornare al minimo finita la parte del task. Un gradino per errore di fila, prima sforzo poi modello; `--riepilogo` conta se… |

@@ -3654,10 +3654,10 @@ repo scritto con altre parole.
 - **Data:** 2026-12-05
 - **PR:** #646
 - **ADR:** ADR-0154
-- **Nodo:** —
+- **Nodo:** R-157
 - **Temi:** set d'oro instradamento agenti W49 casi etichette cricchetto
-- **Origine:** Jfs, 5/12, scelte sulle card dei casi 1-5 della W49 (1 autore-master, 2 e 3 sviluppatore, 4 piattaforma, 5 nessuno); il caso 6 resta in coda in attesa di conferma. Via del coordinatore.
-- **Testo:** `raccogli_casi_agenti.py applica` ha aggiunto 5 casi e ne ha tolti 0; il tetto è stato rimesso con l'hook invariato. Cambia il set, non l'hook.
-- **Verifica:** dev prima 4/11 giusti, dopo 4/12; test prima 4/17 giusti e macro-F1 58/315, dopo 4/21 e 329/1950; tutto prima 8/28, dopo 8/33. `--check` di raccogli_casi_agenti e instradamento_agenti verdi, `test_instradamento_agenti` 87 test.
-- **Decisioni:** il caso 6 non entra finché Jfs non conferma.
+- **Origine:** Jfs, 5/12, scelte sulle card dei casi 1-6 della W49 (1 autore-master, 2, 3 e 6 sviluppatore, 4 piattaforma, 5 nessuno); il 6 prima in attesa, poi corretto da Jfs («scegli sviluppatore e non autore master»). Via del coordinatore.
+- **Testo:** `raccogli_casi_agenti.py applica` ha aggiunto 6 casi (5 + 1) e ne ha tolti 0; il tetto è stato rimesso con l'hook invariato. Cambia il set, non l'hook.
+- **Verifica:** dev prima 4/11 giusti, dopo 4/12; test prima 4/17 giusti e macro-F1 58/315, dopo 4/22 e 358/2145; tutto prima 8/28, dopo 8/34. Nuovo nodo R-157 (Chiude: no). `--check` di raccogli_casi_agenti e instradamento_agenti verdi, `test_instradamento_agenti` 87 test.
+- **Decisioni:** il set cresce ogni settimana, quindi un nodo ricorrente R-157 con «Chiude: no».
 - **Questioni aperte:** `memoria_coda --check` sulla cartella intera dà ancora errori in file di altri thread (vecchi formati); corrette solo le due voci richieste.

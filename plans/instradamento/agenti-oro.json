@@ -1,10 +1,10 @@
 {
  "nota": "Set d'oro dell'instradamento degli agenti (ADR-0154). Messaggi veri: le radici dei thread del progetto scritte da Jfs (dal 10/10 al 27/11), più gli avvisi del coordinatore e i resoconti dei sottoagenti che l'hook UserPromptSubmit riceve come se fossero messaggi. «atteso» è il primo agente che il lavoro chiede, o «nessuno» se il messaggio non chiede lavoro a uno specialista; etichetta del thread «Misurare e migliorare agenti, skill e automatismi», poi una seconda etichettatura alla cieca (annotatore_b, un sottoagente che non vedeva le prime: kappa di Cohen 0,78 sui primi 28, accordo 23 su 28). Dove le due etichette differiscono, quella di B è fra le «accettabili». Split temporale: «dev» prima del 2026-11-19, «test» dal 2026-11-19; le regole si tarano solo sul dev. I testi lunghi con un articolo incollato tengono solo la parte scritta da Jfs. Etichette confermate dal DM caso per caso su card il 2026-11-27 (scelte in /mnt/project-files/agenti-eval-2026-11-27/SCELTE-JFS.tsv): cambiati i casi «stack MCP» (→ piattaforma), «ricerca accanto al changelog» (→ autore-documenti), «Skullcrusher nel cortile» (→ autore-master), «best practice di Claude Code» (→ sviluppatore), «uso reale di connettori» (→ piattaforma); tolto «Sì grazie» perché senza contesto non si etichetta. Dopo l'arrivo di custode-memoria (#529, ADR-0151), Jfs ha rietichettato «memoria del progetto oltre il limite» da sviluppatore a custode-memoria (card del 2026-11-27). Il kappa sopra è quello misurato prima della conferma. Dal 2026-11-27 i casi raccolti ogni settimana dai thread nuovi (raccogli_casi_agenti.py, etichetta confermata da Jfs su card) portano id_messaggio e hanno lo split per hash: sha256 dell'id, pari dev e dispari test, come gli split stabili di TFDS e Hugging Face, che non si rimescolano quando il set cresce.",
  "tetto": {
-  "nota": "Cricchetto di instradamento_agenti.py --check sullo split test (ADR-0154): conteggi interi minimi e macro-F1 esatta. Rimesso il 2026-11-27 dopo la conferma delle etichette da parte del DM: è cambiato il set, non l'hook (prima 4/18, 107/1155 sulle etichette non confermate), poi alzato dopo il riallineo a main 77748c5b con la rietichettatura di custode-memoria. Alzato il 2026-11-27 dalla macro-F1 41/252 a 58/315 con gli omonimi dei trigger (M2, tecnica 2; giusti invariati). Si alza a mano quando --check avvisa che la misura è salita; non si abbassa. Ultima rimessa (raccogli_casi_agenti.py applica): 2026-12-05, entrati 5 casi confermati da Jfs; è cambiato il set, non l'hook (prima sul test giusti 4/17, indulgenti 4/17, macro-F1 58/315). Il tetto si rimette solo con applica, che misura l'hook invariato sul set nuovo: a mano non si abbassa.",
+  "nota": "Cricchetto di instradamento_agenti.py --check sullo split test (ADR-0154): conteggi interi minimi e macro-F1 esatta. Rimesso il 2026-11-27 dopo la conferma delle etichette da parte del DM: è cambiato il set, non l'hook (prima 4/18, 107/1155 sulle etichette non confermate), poi alzato dopo il riallineo a main 77748c5b con la rietichettatura di custode-memoria. Alzato il 2026-11-27 dalla macro-F1 41/252 a 58/315 con gli omonimi dei trigger (M2, tecnica 2; giusti invariati). Si alza a mano quando --check avvisa che la misura è salita; non si abbassa. Ultima rimessa (raccogli_casi_agenti.py applica): 2026-12-05, entrati 1 casi confermati da Jfs; è cambiato il set, non l'hook (prima sul test giusti 4/21, indulgenti 4/21, macro-F1 329/1950). Il tetto si rimette solo con applica, che misura l'hook invariato sul set nuovo: a mano non si abbassa.",
   "giusti": 4,
   "giusti_indulgenti": 4,
-  "macro_f1": "329/1950"
+  "macro_f1": "358/2145"
  },
  "casi": [
   {
@@ -378,6 +378,17 @@
    "annotatore_b": null,
    "split": "test",
    "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGBHCd8CWc4inMPSrPv9mEJ7"
+  },
+  {
+   "data": "2026-11-27",
+   "fonte": "resoconto del thread «Vincolare gli agenti all'uso delle skill» rientrato nel thread «Misurare e migliorare agenti, skill e automatismi»",
+   "tipo": "sottoagente",
+   "testo": "Codex ha lasciato tre rilievi P2 sulla #510 (già unita), ancora aperti e mai corretti: virgolette mancanti negli hook di .claude/settings.json, i file HINT ed ECHI non classificati come prosa pura in vincolo_skill.py, la copia temporanea del cricchetto che perde il percorso del modulo. Ho misurato i primi cinque thread partiti dopo la #518: agenti del repo 12 chiamate, «Catena:» seguita in 4 thread su 4, skill invocate 2, letture di skills/ 5, suggerimenti dell'hook visibili 0.",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG1SCZ5Z4A435egC6q1netyR"
   }
  ]
 }
