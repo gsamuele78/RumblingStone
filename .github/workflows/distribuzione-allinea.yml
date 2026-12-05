@@ -23,6 +23,10 @@ on:
         description: "true = solo misura, niente scrittura"
         type: boolean
         default: true
+      consenti_vecchio:
+        description: "true = distribuisce anche un tag più vecchio dell'ultima stable (porta indietro la destinazione)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,7 +38,9 @@ concurrency:
 jobs:
   allinea:
     name: Allinea EarlRagnar78 alla release
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    # dispatch solo da main (prima che l'environment esponga segreti e token); workflow_run anche se fallisce
+    # il solo job «notes» di Release: la Decisione legge releases/latest e decide da sola. cancelled/skipped no.
+    if: github.repository == 'gsamuele78/RumblingStone' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion) && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-24.04
     environment: piano
     timeout-minutes: 20
@@ -48,16 +54,52 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ABILITATA: ${{ vars.DISTRIB_ABILITATA }}
           DRY_RUN: ${{ inputs.dry_run }}
+          CONSENTI_VECCHIO: ${{ inputs.consenti_vecchio }}
         run: |
           set -euo pipefail
           if [ "$EVENTO" = "workflow_dispatch" ]; then
             TAG="$TAG_INPUT"
+            # a mano si distribuisce solo una release pubblicata: né bozza né prerelease
+            if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              # una bozza non è raggiungibile da releases/tags: 404, da dire con parole chiare
+              if STATO="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '(.draft | tostring) + " " + (.prerelease | tostring)' 2>"$RUNNER_TEMP/gh.err")"; then
+                :
+              elif grep -q "HTTP 404" "$RUNNER_TEMP/gh.err"; then
+                echo "«$TAG» non è una release pubblicata (bozza o inesistente): niente da distribuire"
+                echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+              else
+                cat "$RUNNER_TEMP/gh.err" >&2; exit 1
+              fi
+              if [ "$STATO" != "false false" ]; then
+                echo "«$TAG» è una bozza o una prerelease: niente da distribuire"
+                echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+              # un tag più vecchio dell'ultima stable porterebbe indietro la destinazione: solo con l'input esplicito
+              if ULTIMA="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name' 2>"$RUNNER_TEMP/gh.err")"; then
+                :
+              elif grep -q "HTTP 404" "$RUNNER_TEMP/gh.err"; then
+                ULTIMA=""
+              else
+                cat "$RUNNER_TEMP/gh.err" >&2; exit 1
+              fi
+              if [ -n "$ULTIMA" ] && [ "$TAG" != "$ULTIMA" ] && [ "$(printf '%s\n%s\n' "$TAG" "$ULTIMA" | sort -V | head -n1)" = "$TAG" ] && [ "$CONSENTI_VECCHIO" != "true" ]; then
+                echo "«$TAG» è più vecchio dell'ultima stable $ULTIMA: niente da distribuire (serve consenti_vecchio)"
+                echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+            fi
             [ "$DRY_RUN" = "false" ] && APPLICA=true || APPLICA=false
           else
             # Il tag non sta sempre su head_sha: release_plan.py lo mette sul commit dell'unione di
             # rilascio, che può essere più vecchio della testa di main. Si prende l'ultima release
             # stable pubblicata dopo l'avvio del run di Release (concurrency: i rilasci vanno in fila).
-            RILASCIO="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name + " " + .published_at' || true)"
+            # 404 = nessuna release pubblicata: niente da distribuire; ogni altro errore fa fallire il passo
+            if RILASCIO="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name + " " + .published_at' 2>"$RUNNER_TEMP/gh.err")"; then
+              :
+            elif grep -q "HTTP 404" "$RUNNER_TEMP/gh.err"; then
+              RILASCIO=""
+            else
+              cat "$RUNNER_TEMP/gh.err" >&2; exit 1
+            fi
             TAG="${RILASCIO% *}"; PUBBLICATA="${RILASCIO#* }"
             if [ -z "$RILASCIO" ] || [[ "$PUBBLICATA" < "$RUN_START" ]]; then TAG=""; fi
             [ "$ABILITATA" = "true" ] && APPLICA=true || APPLICA=false
@@ -68,6 +110,8 @@ jobs:
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "applica=$APPLICA" >> "$GITHUB_OUTPUT"
+          if [ "$EVENTO" = "workflow_dispatch" ] && [ "$CONSENTI_VECCHIO" = "true" ]; then VECCHIO=true; else VECCHIO=false; fi
+          echo "vecchio=$VECCHIO" >> "$GITHUB_OUTPUT"
       - name: Token della seconda App
         if: steps.d.outputs.tag != ''
         id: app
@@ -95,11 +139,13 @@ jobs:
           DISTRIB_TOKEN: ${{ steps.app.outputs.token }}
           TAG: ${{ steps.d.outputs.tag }}
           APPLICA: ${{ steps.d.outputs.applica }}
+          VECCHIO: ${{ steps.d.outputs.vecchio }}
         run: |
           rc=0
           # APPLICA vale «true» o «false»: solo «true» aggiunge --applica
           args=(--tag "$TAG")
           [ "$APPLICA" = "true" ] && args+=(--applica)
+          [ "$VECCHIO" = "true" ] && args+=(--consenti-vecchio)
           python3 scripts/distribuzione_allinea.py "${args[@]}" > "$RUNNER_TEMP/esito.json" || rc=$?
           cat "$RUNNER_TEMP/esito.json"
           { echo "### Allineamento di EarlRagnar78 a $TAG"; echo '```json'; cat "$RUNNER_TEMP/esito.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

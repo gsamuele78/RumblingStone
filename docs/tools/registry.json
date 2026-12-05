@@ -10053,7 +10053,7 @@
       "path": "scripts/distribuzione_allinea.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_allinea.py --tag vX.Y.Z [--applica]",
+      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_allinea.py --tag vX.Y.Z [--applica] [--consenti-vecchio]",
       "summary": "Allinea EarlRagnar78/Rumblingstone alla release stable (R-138, ADR-0162): controlla tag stable e dati personali, costruisce un commit con l'albero del tag (`.github/` resta quello di destinazione), lo spinge su allineamento/<tag>, apre la PR e accende l'auto-merge. Scrive solo su EarlRagnar78 (vincolo di Jfs, 5/12); senza --applica non scrive niente.",
       "use_case": "«Come porto l'ultima stable su EarlRagnar78?»",
       "stability": "beta",
@@ -10086,6 +10086,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Senza questo flag non scrive nulla."
+        },
+        {
+          "name": "--consenti-vecchio",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Distribuisce anche un tag più vecchio dell'ultima stable (altrimenti rifiutato)."
         }
       ],
       "inputs": [],
@@ -10101,9 +10110,10 @@
         "notes": "legge lo stato del repo di destinazione dalla rete"
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": true
+        "network": true,
+        "notes": "Con --applica scrive su EarlRagnar78/Rumblingstone (rami, PR, merge), mai nel repo locale né su gsamuele78. Marcato scrittore perché il server MCP in sola lettura non lo lanci senza --allow-write."
       },
       "idempotent": true,
       "consumes_schema": null,

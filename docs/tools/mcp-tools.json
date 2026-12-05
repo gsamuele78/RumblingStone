@@ -3980,7 +3980,7 @@
       "name": "distribuzione_allinea",
       "description": "«Come porto l'ultima stable su EarlRagnar78?»\n\nAllinea EarlRagnar78/Rumblingstone alla release stable (R-138, ADR-0162): controlla tag stable e dati personali, costruisce un commit con l'albero del tag (`.github/` resta quello di destinazione), lo spinge su allineamento/<tag>, apre la PR e accende l'auto-merge. Scrive solo su EarlRagnar78 (vincolo di Jfs, 5/12); senza --applica non scrive niente.",
       "use_case": "«Come porto l'ultima stable su EarlRagnar78?»",
-      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_allinea.py --tag vX.Y.Z [--applica]",
+      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_allinea.py --tag vX.Y.Z [--applica] [--consenti-vecchio]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3995,6 +3995,10 @@
           "applica": {
             "type": "boolean",
             "description": "Senza questo flag non scrive nulla."
+          },
+          "consenti-vecchio": {
+            "type": "boolean",
+            "description": "Distribuisce anche un tag più vecchio dell'ultima stable (altrimenti rifiutato)."
           }
         },
         "required": [

@@ -45,6 +45,36 @@ Fonte: richiesta di Jfs del 5/12, con il sì all'esecuzione del nodo R-138. Il c
 
 **Cosa succede dopo la PR.** Se l'albero di destinazione è già quello del tag, non si scrive. Altrimenti: ramo d'archivio se manca, commit su `allineamento/<tag>`, PR, auto-merge in squash. Se la PR risulta già «clean» (nessun controllo obbligatorio) l'auto-merge non si accende e la PR si unisce subito in squash, sempre solo su EarlRagnar78.
 
+**Correzioni dopo la revisione di Sourcery (stesso giorno)**
+
+- Il guardiano accetta `noreply@` su qualsiasi dominio (una sola regola, `^noreply@`); ogni altro indirizzo di `@anthropic.com`, per esempio `claude@anthropic.com`, è un indirizzo personale.
+- Il job da `workflow_dispatch` gira solo da `refs/heads/main`, prima che l'environment esponga segreti e token, e il tag scelto deve essere una release pubblicata (né bozza né prerelease, `releases/tags/<tag>`). Dopo «Release» il job parte anche se è fallito il solo job `notes` (`conclusion` `success` o `failure`, mai `cancelled` o `skipped`): il passo «Decisione» legge `releases/latest` e `published_at` e decide da solo. Un 404 su `releases/latest` vuol dire «niente da distribuire»; ogni altro errore fa fallire il passo.
+- Lo strumento è marcato scrittore nel manifest (`writes_canon: true`): il server MCP in sola lettura rifiuta `distribuzione_allinea` e, senza `--allow-write`, nemmeno `--applica` ci arriva.
+- `applica` ricontrolla che `main` di destinazione sia ancora la `base_destinazione` del piano, altrimenti si ferma e chiede di ripianificare. Il ramo `archivio/pre-allineamento`, se esiste, deve essere la base o un suo antenato (confronto `ahead`): alle release successive `main` è avanzato sull'archivio, e pretendere l'uguaglianza fermerebbe ogni allineamento dopo il primo. Un archivio fuori dalla storia di `main` ferma tutto.
+- Una PR `allineamento/<tag>` già aperta si riusa solo se è una sola, con base `main` della destinazione e testa nello stesso repo; due candidate fermano il job.
+- Dopo aver aperto o aggiornato la PR del tag corrente, `chiudi_altre` chiude (solo sulla destinazione, con un commento) le altre PR aperte con testa `allineamento/*` e base `main`, per non lasciare conflitti. Chi rilancia a mano un tag più vecchio chiude quindi la PR del più nuovo, che il rilancio del tag nuovo riapre.
+- `piano` misura i file che cambiano e `gia_allineato` contro l'albero voluto (tag con `.github/` di destinazione), non contro il tag grezzo: una destinazione già allineata non apre PR vuote.
+- `scrive` nell'esito viene da `scritto`, cioè da quello che `applica` ha davvero scritto; se una scrittura cade a metà, l'esito parziale resta nel JSON.
+- Permessi dell'App: Contents e Pull requests in scrittura. La lettura di `rules/branches/main` e di `repos/<destinazione>` richiede Metadata in lettura (sempre incluso); se l'endpoint delle regole rispondesse 403 serve Administration in sola lettura. Questo non è verificabile dal codice: si vede alla prima prova a secco.
+
+**Addendum della seconda revisione (correttezza e sicurezza, stesso giorno)**
+
+- Un tag più vecchio dell'ultima stable non si distribuisce: il passo «Decisione» lo confronta con `releases/latest` (`sort -V`) e `piano` con i tag stable locali, salvo l'input `consenti_vecchio` del dispatch (default `false`), che passa `--consenti-vecchio`. `piano` verifica anche che il tag sia un antenato di `main` (`git merge-base --is-ancestor`); questo non si scavalca.
+- `chiudi_altre` chiude solo le PR `allineamento/<tag>` con tag strettamente minore del corrente, e gira anche quando l'albero è già allineato.
+- `main` di destinazione si ricontrolla dopo il push e prima del merge di ripiego; il merge passa `sha` del commit dell'esito, e il push usa `--force-with-lease` con lo sha atteso del ramo (vuoto se non deve esistere). Il ripiego sul merge resta legato alla parola «clean» nel messaggio dell'errore GraphQL, ed è coperto da test sia col «clean» sia con un errore diverso.
+- Una PR senza `base.repo` fa fermare il job. Una bozza (404 su `releases/tags`) esce con un messaggio chiaro e `exit 0`, senza distribuire.
+
+**Precondizioni da verificare sul sito di GitHub (non dimostrabili dal codice)**
+
+- La seconda App (`DISTRIB_APP_*`) NON è installata su `gsamuele78/RumblingStone`: Settings, Integrations, GitHub Apps, deve comparire solo su EarlRagnar78/Rumblingstone. Il token è limitato a un repo, ma l'installazione sul repo di sviluppo ridarebbe al segreto un canale di scrittura lì.
+- L'environment `piano` limita i rami di distribuzione a `main` (Settings, Environments, Deployment branches and tags), così nessun altro ramo legge `DISTRIB_APP_PRIVATE_KEY`.
+- Il job gira solo se `github.repository == 'gsamuele78/RumblingStone'`: un fork non lo esegue, anche se eredita il file.
+
+**Residuo noto, non toccato qui**
+
+- La concorrenza `distribuzione` (`cancel-in-progress: false`) resta com'è.
+- Il filtro `ESCLUSI` e l'esenzione per `*license*` del guardiano dei dati personali restano com'erano: le pagine di terzi salvate come fonte non sono controllate.
+
 **Limiti dichiarati**
 
 - I file binari non sono controllati (`git grep -I` li salta), e non si leggono EXIF né metadati dei PDF: un dato personale lì dentro passerebbe.
