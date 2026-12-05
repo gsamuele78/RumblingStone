@@ -151,11 +151,11 @@ Fonti di ogni numero e regola.
 
 Conflitti di scheda (da portare al custode del canone):
 1. **Punteggio di partenza di Destrezza.** Risolto dalla decisione di Jfs (MS-0309): 14 → 12 → 10. La tabella markdown della scheda 00 (10 → 8 → 6) è il dato vecchio e va allineato; lo stato di `campaign/state.md` (riga 405) dice ancora 10 → 8 → 6 e va allineato dal custode.
-2. **Mente Vuota, ampiezza.** Lo specchietto segue la scheda 00 (STATO-ATTUALE, riga 38): Mente Vuota permanente, immune al mentale e alla divinazione. La HTML 03 dice «immune a tutti gli effetti mentali»: va allineata alla scheda. La regola SRD di Mind Blank (magia mentale ed emotiva e scrutare) è un riferimento, non la definizione del potere.
+2. **Mente Vuota, ampiezza (scelta di Jfs, 5/12).** Vale la scheda consegnata al giocatore (00, STATO-ATTUALE r.38): immune al mentale e alla divinazione. Le pagine HTML 02 e 03 (giocatore e DM) sono state allineate alla stessa formula. La regola SRD di Mind Blank è un riferimento, non la definizione del potere.
 3. **Protezione +2 dopo il dono.** Coerente fra le due schede (+2 con il dono, +3 senza).
 
 Casi dubbi, da portare a Jfs (CARD per Jfs):
-1. CARD per Jfs: ampiezza della Mente Vuota. Opzioni: (a) come la scheda 00 (mentale e divinazione); (b) tutti gli effetti mentali, come la HTML 03. Consigliata: (a), perché la scheda 00 è la fonte di stato e la HTML va allineata. Riga: scheda 00, Manto di Pietra e Spirito; 03 HTML stessa voce.
+1. Ampiezza della Mente Vuota: decisa da Jfs il 5/12 (vale la scheda 00: mentale e divinazione). Nessuna card aperta.
 2. CARD per Jfs: raggio del Giudizio della Montagna, 15 m (dal centro o dal bordo?). Opzioni: (a) dal centro; (b) dal bordo. Consigliata: (a), la lettura più semplice. Riga: scheda 00, Smeraldo.
 3. CARD per Jfs: Richiamo Ancestrale a più di 30 m di linea (una stanza di distanza). Opzioni: (a) solo entro 30 m; (b) anche fuori linea di vista. Consigliata: (a), perché la scheda dice 30 m senza altro.
 
