@@ -1011,18 +1011,18 @@ def corpo_del_comando(cmd: str, cwd: Path) -> str | None:
     for i, t in enumerate(tok):
         nxt = tok[i + 1] if i + 1 < len(tok) else None
         if pr and t in ("--body", "-b") and nxt is not None:
-            return None if "$(" in nxt else nxt
+            return None if "$" in nxt else nxt
         if pr and t in ("--body-file", "-F") and nxt:
             return leggi(nxt)
         if pr and t.startswith("--body="):
-            return t[7:]
+            return None if "$" in t else t[7:]
         if pr and t.startswith("--body-file="):
             return leggi(t[12:])
         if not pr and t in ("-f", "-F", "--field", "--raw-field") and nxt and nxt.startswith("body="):
             v = nxt[5:]
             if t in ("-F", "--field") and v.startswith("@"):
                 return leggi(v[1:])
-            return None if "$(" in v else v
+            return None if "$" in v else v
     return None
 
 
@@ -1075,24 +1075,56 @@ def bozza_corpo(d: Path, base: str = "origin/main") -> str:
     return "\n".join(righe) + "\n"
 
 
-def sezioni_mancanti(testo: str) -> list[str]:
-    """Le sezioni del riassunto che il corpo non ha, o che ha vuote (solo il commento del modello).
+RE_RECINTO = re.compile(r"^ {0,3}(`{3,}(?=[^`]*$)|~{3,})")  # CommonMark: l'info string di un recinto a backtick non ha backtick
 
-    Una sezione finisce al titolo seguente, a una riga «---» o alla prima riga tecnica (Nodo:, Chiude:, MS:)."""
-    testo = RE_COMMENTO_HTML.sub("", testo or "")
+
+def _senza_codice(testo: str) -> str:
+    """Toglie i blocchi di codice recintati (``` o ~~~): un titolo o un testo lì dentro non è del riassunto."""
+    out, aperto = [], None
+    for riga in testo.splitlines():
+        m = RE_RECINTO.match(riga)
+        if aperto is None:
+            if m:
+                aperto = m.group(1)
+                continue
+            out.append(riga)
+        elif m and m.group(1)[0] == aperto[0] and len(m.group(1)) >= len(aperto) and riga.strip() == m.group(1):
+            aperto = None
+    return "\n".join(out)
+
+
+def sezioni_mancanti(testo: str) -> list[str]:
+    """Le sezioni del riassunto che il corpo non ha, o che ha vuote (solo il commento del modello), o che non stanno in testa.
+
+    Una sezione finisce al titolo seguente, a una riga «---» o alla prima riga tecnica (Nodo:, Chiude:, MS:).
+    Le cinque sezioni vengono per prime, nell'ordine del modello: prima ammettono solo righe vuote, commenti
+    HTML e la riga in corsivo d'attribuzione dei thread (`_Requested by ..._`). Il codice recintato non conta."""
+    testo = RE_COMMENTO_HTML.sub("", _senza_codice(testo or ""))
     corpi: dict[str, list[str]] = {}
     attuale = None
+    eventi: list[tuple[str, str]] = []  # (tipo, chiave o riga) di ciò che precede il riassunto completo
     for riga in testo.splitlines():
         m = RE_TITOLO_PR.match(riga)
+        if (m and riga.lstrip().startswith("###") and attuale is not None
+                and _chiave_sezione(m.group(1)) not in {_chiave_sezione(s) for s in SEZIONI_PR}):
+            corpi[attuale].append(riga)  # un sottotitolo dentro una sezione ne è il contenuto
+            continue
         if m:
             attuale = _chiave_sezione(m.group(1))
             corpi.setdefault(attuale, [])
+            eventi.append(("titolo", m.group(1).strip()))
             continue
-        if riga.strip() == "---" or re.match(r"^(Nodo|Chiude|MS):", riga):
+        tecnica = riga.strip() == "---" or re.match(r"^(Nodo|Chiude|MS):", riga)
+        if tecnica:
             attuale = None
+            eventi.append(("riga", riga.strip()))
             continue
         if attuale is not None and riga.strip():
             corpi[attuale].append(riga)
+        elif attuale is None and riga.strip() and not eventi:
+            s = riga.strip()
+            if not (len(s) > 1 and s.startswith("_") and s.endswith("_")):
+                eventi.append(("riga", s))
     out = []
     for s in SEZIONI_PR:
         k = _chiave_sezione(s)
@@ -1100,6 +1132,24 @@ def sezioni_mancanti(testo: str) -> list[str]:
             out.append(f"manca «## {s}»")
         elif not corpi[k]:
             out.append(f"«## {s}» è vuota")
+    attese = [s for s in SEZIONI_PR if _chiave_sezione(s) in corpi]
+    for tipo, val in eventi:
+        if not attese:
+            break
+        if tipo == "titolo" and _chiave_sezione(val) == _chiave_sezione(attese[0]):
+            attese.pop(0)
+            continue
+        if tipo == "titolo" and _chiave_sezione(val) in {_chiave_sezione(x) for x in SEZIONI_PR}:
+            nome = next(x for x in SEZIONI_PR if _chiave_sezione(x) == _chiave_sezione(val))
+            if nome in attese:
+                out.append(f"«## {nome}» viene prima di «## {attese[0]}»: l'ordine è quello del modello")
+            break
+        prima = f"## {val}" if tipo == "titolo" else val
+        if len(attese) < len([s for s in SEZIONI_PR if _chiave_sezione(s) in corpi]):
+            out.append(f"fra le sezioni del riassunto c'è «{prima}», prima di «## {attese[0]}»: vanno di seguito")
+        else:
+            out.append(f"le sezioni del riassunto non sono in testa: prima c'è «{prima}»")
+        break
     return out
 
 

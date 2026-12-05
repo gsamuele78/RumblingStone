@@ -151,6 +151,17 @@ def sezioni_di(testo):
     return m.sezioni_mancanti(testo)
 
 
+def corpo_di(cmd):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("piano_ripresa_corpo", SCRIPT)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.corpo_del_comando(cmd, Path("/nonexistent"))
+
+
+PIENO_PR = ("## Cosa fa\nUna cosa.\n\n## Perché\nUn motivo.\n\n## Parte del progetto\nCI.\n\n"
+            "## Come si verifica\n`pytest`.\n\n## Rischi e limiti\nNessuno.\n\n---\nNodo: R-002\nChiude: no\n")
+
+
 def dag(visto="#12 · abcdef1", padre="A", extra=""):
     return PIANO_DAG.format(visto=visto, padre=padre, extra=extra)
 
@@ -447,6 +458,64 @@ class Automatismi(unittest.TestCase):
             with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
                 f.write(testo)
             self.assertEqual(esegui(dag(), "--sezioni-in", f.name).returncode, rc, testo)
+
+    def test_corpo_con_espansione_di_shell_non_si_legge(self):
+        """`--body "$BODY"`: dopo shlex il token è il letterale «$BODY», non il corpo. Illeggibile: passa, e la CI controlla il pubblicato."""
+        for cmd in ('gh pr create --title t --body "$BODY"', 'gh pr create --body="$BODY"', 'gh pr create -b "$BODY"',
+                    'gh pr create --body "${B}"', 'gh api -X POST repos/o/r/pulls -f body="$X"',
+                    'gh api -X POST repos/o/r/pulls --raw-field body="$X"', 'gh api -X POST repos/o/r/pulls -F body="$X"'):
+            self.assertIsNone(corpo_di(cmd), cmd)
+        self.assertEqual(corpo_di("gh pr create --body 'solo una riga'"), "solo una riga")
+
+    def test_sezioni_nel_codice_recintato_non_contano(self):
+        for rec in ("```", "~~~"):
+            tutto = f"{rec}\n{PIENO_PR}{rec}\n"
+            self.assertEqual(sezioni_di(tutto), [f"manca «## {s}»" for s in
+                             ("Cosa fa", "Perché", "Parte del progetto", "Come si verifica", "Rischi e limiti")], rec)
+        solo_testo = ("## Cosa fa\n```\ntesto\n```\n\n## Perché\n~~~\ntesto\n~~~\n\n## Parte del progetto\nCI.\n\n"
+                      "## Come si verifica\nx\n\n## Rischi e limiti\ny\n")
+        self.assertEqual(sezioni_di(solo_testo), ["«## Cosa fa» è vuota", "«## Perché» è vuota"])
+        non_chiuso = "## Cosa fa\nUna cosa.\n\n```\n## Perché\nmotivo\n"
+        self.assertIn("manca «## Perché»", sezioni_di(non_chiuso))
+
+    def test_il_riassunto_sta_in_testa_e_nell_ordine_del_modello(self):
+        sez = ["Cosa fa", "Perché", "Parte del progetto", "Come si verifica", "Rischi e limiti"]
+        def corpo(ordine, prima="", dopo="---\nNodo: R-002\nChiude: no\n"):
+            return prima + "".join(f"## {s}\ntesto\n\n" for s in ordine) + dopo
+        self.assertEqual(sezioni_di(corpo(sez)), [])
+        self.assertEqual(sezioni_di(corpo(sez, prima="<!-- claude-projects-attribution x -->\n_Requested by Jfs_\n\n")), [])
+        self.assertEqual(sezioni_di(corpo(sez, prima="_Requested by Jfs_\n_Session: x_\n")), [])
+        scambiate = [sez[1], sez[0], *sez[2:]]
+        self.assertEqual(sezioni_di(corpo(scambiate)), ["«## Perché» viene prima di «## Cosa fa»: l'ordine è quello del modello"])
+        r = sezioni_di(corpo(sez, prima="## Note\nciao\n\n"))
+        self.assertEqual(r, ["le sezioni del riassunto non sono in testa: prima c'è «## Note»"])
+        r = sezioni_di(corpo(sez, prima="Nodo: R-1\n\n"))
+        self.assertEqual(r, ["le sezioni del riassunto non sono in testa: prima c'è «Nodo: R-1»"])
+        r = sezioni_di(corpo(sez, prima="---\n"))
+        self.assertEqual(r, ["le sezioni del riassunto non sono in testa: prima c'è «---»"])
+        r = sezioni_di(corpo(sez, prima="Un preambolo.\n"))
+        self.assertEqual(len(r), 1)
+        self.assertIn("non sono in testa", r[0])
+        # una riga «---» fra le sezioni le spezza
+        r = sezioni_di(corpo(sez[:2], dopo="---\n") + corpo(sez[2:], dopo=""))
+        self.assertEqual(r, ["fra le sezioni del riassunto c'è «---», prima di «## Parte del progetto»: vanno di seguito"])
+        r = sezioni_di(corpo(sez[:2], dopo="## Esempio\nx\n\n") + corpo(sez[2:]))
+        self.assertEqual(r, ["fra le sezioni del riassunto c'è «## Esempio», prima di «## Parte del progetto»: vanno di seguito"])
+
+    def test_sottotitoli_e_recinti_dentro_le_sezioni(self):
+        """Rilievi del verificatore: un ### dentro una sezione ne è il contenuto; un <!-- nel codice non mangia il corpo;
+        una riga ```x``` non apre un recinto (CommonMark: niente backtick nell'info string)."""
+        self.assertEqual(sezioni_di(PIENO_PR.replace("Una cosa.\n", "Una cosa.\n### Dettaglio\nx\n")), [])
+        codice = PIENO_PR.replace("Una cosa.\n", "Una cosa.\n```\nRE = \"<!--\"\n```\n") + "<!-- nota -->\n"
+        self.assertEqual(sezioni_di(codice), [])
+        self.assertEqual(sezioni_di(PIENO_PR.replace("Una cosa.\n", "```bash -c x```\n")), [])
+        self.assertIn("non sono in testa", sezioni_di("# Titolo\n\n" + PIENO_PR)[0])
+
+    def test_il_modello_compilato_passa(self):
+        import re
+        modello = (REPO / ".github" / "pull_request_template.md").read_text(encoding="utf-8")
+        compilato = re.sub(r"(?m)^(## [^\n]+)\n\n<!--.*?-->", r"\1\n\ntesto", modello, flags=re.S)
+        self.assertEqual(sezioni_di(compilato), [])
 
     def test_il_modello_delle_pr_ha_le_sezioni_vuote(self):
         """Il modello passa la forma ma non il controllo: le sezioni sono solo commenti finché chi apre la PR non le scrive."""
