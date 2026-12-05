@@ -53,6 +53,7 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 - L'altezza si conta da dove si parte. L'arma arriva più su dei piedi: 3 m da Medio, 4,5 m da Grande.
 - Dopo il salto resta l'azione standard: un attacco solo, non tutti gli attacchi del round.
 - All'atterraggio, anello di fuoco: 2d6 in un raggio di 3 m, Riflessi dimezza, CD 10 + metà livello + Saggezza.
+- Dopo il salto non prendi danno da caduta (Jfs, 5/12). L'attacco si fa dopo l'atterraggio, non in cima al salto (Jfs, 5/12).
 - **Passo di Brace.** Finché resta un uso del salto, +3 m di potenziamento alla velocità. Non si somma al movimento veloce del monaco: vale il più alto.
 
 ## Il salto normale, a confronto
@@ -63,18 +64,18 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 |---|---|
 | In lungo | 1 quadretto ogni 5 punti del tiro, mai oltre la propria velocità |
 | In alto | 1 quadretto ogni 20 punti del tiro |
-| Obliquo | tre quarti dei quadretti dell'alto e tre quarti di quelli del lungo, per difetto (la metà vale solo per il Fiammeggiante) |
+| Obliquo | avanti quanto il lungo, su la metà dell'avanti, per difetto al quadretto (scelta di Jfs, 5/12: la stessa regola del Fiammeggiante) |
 
 Il confronto, a parità di tiro, per un portatore con Saggezza +3 e velocità 15 m. Il salto normale si ferma a 15 m in lungo.
 
 | Tiro | Normale: lungo | Normale: alto | Normale: diagonale su / avanti | Fiammeggiante: punti | Fiammeggiante: lungo | Fiammeggiante: alto | Fiammeggiante: obliquo su / avanti |
 |---|---|---|---|---|---|---|---|
-| 15 | 4,5 m | meno di 1,5 m | meno di 1,5 m / 3 m | 5 | 15 m | 7,5 m | 7,5 m / 15 m |
-| 20 | 6 m | 1,5 m | meno di 1,5 m / 4,5 m | 6 | 18 m | 9 m | 9 m / 18 m |
-| 25 | 7,5 m | 1,5 m | meno di 1,5 m / 4,5 m | 6 | 18 m | 9 m | 9 m / 18 m |
-| 30 | 9 m | 1,5 m | meno di 1,5 m / 6 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
-| 35 | 10,5 m | 1,5 m | meno di 1,5 m / 7,5 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
-| 40 | 12 m | 3 m | 1,5 m / 9 m | 8 | 24 m | 12 m | 12 m / 24 m |
+| 15 | 4,5 m | meno di 1,5 m | 1,5 m / 4,5 m | 5 | 15 m | 7,5 m | 7,5 m / 15 m |
+| 20 | 6 m | 1,5 m | 3 m / 6 m | 6 | 18 m | 9 m | 9 m / 18 m |
+| 25 | 7,5 m | 1,5 m | 3 m / 7,5 m | 6 | 18 m | 9 m | 9 m / 18 m |
+| 30 | 9 m | 1,5 m | 4,5 m / 9 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
+| 35 | 10,5 m | 1,5 m | 4,5 m / 10,5 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
+| 40 | 12 m | 3 m | 6 m / 12 m | 8 | 24 m | 12 m | 12 m / 24 m |
 
 Le differenze che contano:
 
@@ -89,7 +90,7 @@ NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 
 1. Gradi massimi: SRD, Skills Summary: abilità di classe livello + 3, fuori classe la metà. Saltare è di classe per il monaco (SRD, Monk). Al 13° il massimo è 16.
 2. Punto: 3 m in lungo e 1,5 m in alto (card di Jfs, 1/12 11:17Z: «3 m, come il PDF del giocatore»). L'esempio della scheda dei Bracieri chiamava «monaco 10» un personaggio da 15 m, che torna solo come nano (6 m) con il +9 m del monaco: corretto nel .md il 2026-12-01 (si corregge l'esempio, non la formula).
-3. Obliquo (Jfs, 5/12, per semplificare il gioco): avanti = punti × 3 m, su = metà dell'avanti, per difetto al quadretto. Sostituisce i tre quarti della card del 1/12 (11:23Z) e le formule in punti delle 12:23Z, che restano nella storia. Con 1 punto: 3 m avanti e 1,5 m su, quindi la domanda sul minimo di un quadretto cade. Il salto normale resta ai tre quarti: da chiedere a Jfs se vuole la metà anche lì.
+3. Obliquo (Jfs, 5/12, per semplificare il gioco): avanti = punti × 3 m, su = metà dell'avanti, per difetto al quadretto. Sostituisce i tre quarti della card del 1/12 (11:23Z) e le formule in punti delle 12:23Z, che restano nella storia. Con 1 punto: 3 m avanti e 1,5 m su, quindi la domanda sul minimo di un quadretto cade. Anche il salto normale obliquo segue la metà (Jfs, 5/12): su = metà dell'avanti.
 5. Salto normale in quadretti: SRD Jump, lungo = tanti piedi quanto il tiro, alto = tiro ÷ 4 piedi (cioè ⌊tiro/5⌋ e ⌊tiro/20⌋ quadretti); rincorsa 6 m o CD doppia; la distanza conta contro il movimento del round.
 6. Passo di Brace (+3 m) e movimento veloce del monaco sono bonus di potenziamento alla velocità: non si sommano, vale il più alto (SRD, Monk, «Fast Movement»; Basics, bonus dello stesso tipo).
 7. +10 a Saltare: nelle schede HTML (r.762 e r.918 della Completa); aggiunto al .md il 2026-12-01. Vale solo nel salto normale.
