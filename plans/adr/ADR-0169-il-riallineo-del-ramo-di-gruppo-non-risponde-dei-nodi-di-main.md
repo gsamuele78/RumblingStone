@@ -12,7 +12,7 @@ Il job «Registro, README e nodo della PR» di `piano.yml` confronta il piano de
 ## Decisione
 
 1. `piano_ripresa.py --diff-nodo BASE TESTA NODO` accetta `--main FILE`, il piano di main. Un nodo uguale nella testa alla sua copia su main (stato, titolo e campi, senza `Ordine`) è arrivato da main e non conta; nemmeno un nodo che manca sia dalla testa sia da main.
-2. `piano.yml` passa `--main` solo quando la base della PR è un ramo `campaign-group-*`. Verso main la base è main, e il comportamento resta quello di prima.
+2. `piano.yml` passa `--main` solo quando la base della PR è un ramo `campaign-group-*`, con il piano del main che la PR ha portato dentro (`git merge-base HEAD origin/main`), non quello della punta di oggi: se main va avanti durante la revisione, un nodo importato non diventa una modifica della PR. Verso main la base è main, e il comportamento resta quello di prima.
 3. Un nodo che la PR cambia in modo diverso da main resta segnalato: il riallineo non diventa una porta per modifiche di piano non dichiarate.
 
 ## Alternative considerate
