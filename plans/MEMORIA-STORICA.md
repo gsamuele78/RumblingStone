@@ -3634,3 +3634,16 @@ repo scritto con altre parole.
 - **Verifica:** 38 test, erano 12; verificatore `sviluppatore` con due 🔴 chiusi (un mount che solleva fuori dal try, «🔴 aperti: 0» contato come fallimento); registro locale 48 chiamate, 0 salite; giri reali fino alle 09:04, 0,417 errori per giro, poi 0.
 - **Decisioni:** sforzo prima del modello perché costa meno; `max` fuori dalla scala, sul banco R-020 non ha mai migliorato; finché l'hook non sceglie, l'esecuzione dopo un fallimento gira allo stesso gradino, ed è proprio questo che misura se la salita servirebbe.
 - **Questioni aperte:** card sbagliate e rimandi entrano solo scritti a mano in `--errori`; la card per il punto d va a Jfs quando il registro condiviso avrà coppie fallimento-esecuzione.
+
+### MS-0317 · 2026-12-05 · R-147: S6 non scambia per chiusura senza decisione una cella che ha ancora un altro INFERRED
+
+- **Data:** 2026-12-05
+- **PR:** #639
+- **ADR:** ADR-0149
+- **Nodo:** R-147
+- **Temi:** sincronia giocato s6 chiusure inferred canone marca falso-positivo
+- **Origine:** richiesta del coordinatore del 2026-12-05 dopo il rosso di `python3 scripts/sincronia_giocato.py --ref HEAD --check` sulla #639 (testa 23503d30): «HEAD chiude 1 campi aperti senza una decisione datata».
+- **Testo:** causa radice in `chiusure()` di `scripts/sincronia_giocato.py`: un blocco di diff che fa scendere i campi aperti cercava la marca `[CANONE — DM data]` solo nelle righe nuove con zero campi aperti; se non ce n'erano, contava tutti i campi chiusi come senza decisione. La cella della Corona in `campaign/state.yaml` (una riga YAML) aveva due INFERRED, ne ha chiuso uno con la marca e ne tiene uno aperto (uscita della Corona al rito P3B), quindi il blocco non aveva righe senza campi e la marca non veniva guardata. Ora, in quel caso, le chiusure datate sono le marche CANONE datate nuove nel blocco meno quelle già presenti prima; ne mancano tante quanti i campi chiusi oltre le marche. Le altre regole non dipendono da quella logica: S3 usa la stessa `chiusure()` e ne beneficia, S4 e S5 non la chiamano.
+- **Verifica:** sul diff 20ebb7c2..23503d30 la funzione dava `senza_decisione` 1 e ora 0 (chiusi 2: INF-005 e la DES). Sei casi nel test `test_chiusura_con_marca_in_una_riga_che_ha_altri_campi_aperti`: con marca, senza marca, marca già presente prima, marca senza data del DM, due campi chiusi con una sola marca. I test della sincronia restano verdi (29).
+- **Decisioni:** il fix tocca solo il ramo «nessuna riga nuova senza campi»; il ramo con righe senza campi resta com'era, per non allargare la tolleranza. Non si è lanciato `--ref HEAD --check` sul clone della #639, perché è shallow e S2 risulta non misurabile.
+- **Questioni aperte:** una riga che chiude due campi con una sola marca nel ramo «righe senza campi» passa ancora, come prima (un solo colpo per riga); da stringere solo se compare un caso reale.

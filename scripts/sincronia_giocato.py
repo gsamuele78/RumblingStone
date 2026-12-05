@@ -196,8 +196,14 @@ def chiusure(testo: str) -> dict:
                 continue
             chiusi += prima - dopo
             nuove_righe = [r for r in nuove[j1:j2] if r.strip() and not campi_riga(r)]
-            mancano = (min(prima - dopo, sum(1 for r in nuove_righe if not _DECISIONE_DM.search(r)))
-                       if nuove_righe else prima - dopo)
+            if nuove_righe:
+                mancano = min(prima - dopo, sum(1 for r in nuove_righe if not _DECISIONE_DM.search(r)))
+            else:
+                # Ogni riga nuova ha ancora campi aperti (una cella con più INFERRED, uno chiuso):
+                # contano le marche CANONE datate comparse nel blocco, non l'assenza di campi.
+                marche = (sum(len(_DECISIONE_DM.findall(r)) for r in nuove[j1:j2])
+                          - sum(len(_DECISIONE_DM.findall(r)) for r in vecchie[i1:i2]))
+                mancano = max(0, prima - dopo - max(0, marche))
             senza += mancano
             if mancano:
                 per_file[file_] = per_file.get(file_, 0) + mancano
