@@ -3660,9 +3660,35 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest scripts/tests/test_piano_corse.py -q` (12 test: già riuscita, riuscita solo nella corsa corrente, fallita, riuscita ieri, lancio a mano, lunedì in un altro giorno, conteggio della misura, oggi escluso, uscite per `$GITHUB_OUTPUT`, API muta). La prova vera è zero giorni saltati nella misura dopo il merge.
 - **Decisioni:** nodo nuovo invece di riaprire R-119, chiuso in testing (scelta del coordinatore); quattro cron e non un ciclo di riprova dentro il job, perché il job scartato non parte affatto (nota del coordinatore 07:23); con l'API muta il turno fa girare i job: meglio una corsa in più che una saltata.
 - **Questioni aperte:** ADR-0149 dice ancora 06:30 per la sincronia: è il testo della decisione e non si riscrive. Due tentativi che si sovrappongono (uno in ritardo che parte mentre l'altro gira) passano entrambi il turno: la promozione gira due volte, senza danno, e la misura conta le doppie. Il lunedì la riconciliazione può partire alle 05:17. Se anche i quattro tentativi saltano, la segnalazione arriva il giorno dopo e il rilancio resta a mano. `sincronia-giocato.yml` ha un solo cron e nessun turno. Dopo la revisione di Sourcery: `turno` e l'apertura delle PR di promozione girano con `pipefail` (un errore non passa per riuscita, e il turno salterebbe i tentativi seguenti); un ramo di promozione già spinto senza PR aperta si vede assegnare la PR; `promozioni` parte dopo `lunedi` nella stessa corsa, così il gruppo comune `piano-issue` non scarta un `lunedi` in coda con una promozione; le corse si leggono a pagine; la sincronia va a `23 6 * * 1`, prima di `milestone.yml` (06:35).
+### MS-0319 · 2026-12-05 · R-155, primo seguito: ogni quanto guardare un kernel Kaggle
+
+- **Data:** 2026-12-05
+- **PR:** #640
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** kaggle coda attesa polling backoff jitter percentili registro condiviso controllo adattivo
+- **Origine:** Jfs, 5/12 06:13: se il lavoro su Kaggle viene eseguito mediamente ogni tre ore non ha senso controllarlo ogni ora; uno script adattivo ai tempi reali dei job, automatizzato e con controlli.
+- **Testo:** `kaggle_attesa.py` registra lanci e stati in `/mnt/project-files/consumi/kaggle-attesa.jsonl`, ricava coda e durata, e dà il prossimo controllo come il 30% della fine stimata (coda che resta più durata mediana), fra 2 e 60 minuti, con jitter del 10%. Con meno di 3 campioni resta il fisso di 20 minuti; con la quota esaurita si ferma. `attendi` lo fa da solo.
+- **Verifica:** 30 test senza rete. `simula --sintetico 200`: controlli 8,5 contro 9,8 del fisso a 20 minuti, ritardo medio 6,3 contro 10,2 minuti, p95 15,9 contro 18,9; fisso a 60: 3,6 controlli e 30,3 minuti di ritardo. Frazioni provate: 0,15 (16,5 controlli, 2,7 min), 0,25 (10,1, 5,4), 0,3 (8,5, 6,3), 0,4 (6,4, 8,2, p95 22,6), 0,5 (5,5, 11,5).
+- **Decisioni:** si guarda la fine, non l'inizio, perché in coda non c'è niente da fare finché il kernel non finisce; stima condizionata a quanto è già passato, e se è già oltre tutti i campioni si assume altrettanto; frazione 0,3 perché è la più alta che non peggiora nessuna delle tre misure rispetto al fisso a 20.
+- **Questioni aperte:** dati veri solo 5 durate (4-130 minuti, mediana 15,8) e nessuna coda: l'API di Kaggle non la dà. Il registro parte con F3K4 v2 (lanciato 05/12 06:10Z, in coda alle 06:19Z). La F3K4 v1 è rimasta in coda oltre 3,5 ore ma l'inizio non è registrato, quindi non è un campione. Il confronto sui dati veri si rifà con `simula --corse` a 10 corse con coda misurata. Non guarda la fascia oraria.
+
+### MS-0320 · 2026-12-05 · R-147: S6 non scambia per chiusura senza decisione una cella che ha ancora un altro INFERRED
+
+- **Data:** 2026-12-05
+- **PR:** #639
+- **ADR:** ADR-0149
+- **Nodo:** R-147
+- **Temi:** sincronia giocato s6 chiusure inferred canone marca falso-positivo
+- **Origine:** richiesta del coordinatore del 2026-12-05 dopo il rosso di `python3 scripts/sincronia_giocato.py --ref HEAD --check` sulla #639 (testa 23503d30): «HEAD chiude 1 campi aperti senza una decisione datata».
+- **Testo:** causa radice in `chiusure()` di `scripts/sincronia_giocato.py`: un blocco di diff che fa scendere i campi aperti cercava la marca `[CANONE — DM data]` solo nelle righe nuove con zero campi aperti; se non ce n'erano, contava tutti i campi chiusi come senza decisione. La cella della Corona in `campaign/state.yaml` (una riga YAML) aveva due INFERRED, ne ha chiuso uno con la marca e ne tiene uno aperto (uscita della Corona al rito P3B), quindi il blocco non aveva righe senza campi e la marca non veniva guardata. Ora, in quel caso, le chiusure datate sono le marche CANONE datate nuove nel blocco meno quelle già presenti prima; ne mancano tante quanti i campi chiusi oltre le marche. Le altre regole non dipendono da quella logica: S3 usa la stessa `chiusure()` e ne beneficia, S4 e S5 non la chiamano.
+- **Verifica:** sul diff 20ebb7c2..23503d30 la funzione dava `senza_decisione` 1 e ora 0 (chiusi 2: INF-005 e la DES). Sei casi nel test `test_chiusura_con_marca_in_una_riga_che_ha_altri_campi_aperti`: con marca, senza marca, marca già presente prima, marca senza data del DM, due campi chiusi con una sola marca. I test della sincronia restano verdi (29).
+- **Decisioni:** il fix tocca solo il ramo «nessuna riga nuova senza campi»; il ramo con righe senza campi resta com'era, per non allargare la tolleranza. Non si è lanciato `--ref HEAD --check` sul clone della #639, perché è shallow e S2 risulta non misurabile.
+- **Questioni aperte:** una riga che chiude due campi con una sola marca nel ramo «righe senza campi» passa ancora, come prima (un solo colpo per riga); da stringere solo se compare un caso reale.
+- **Limite noto (Sourcery sulla #642):** nel ramo «ogni riga nuova ha ancora campi aperti» la marca CANONE datata si conta nel blocco, senza abbinarla al campo chiuso: una chiusura senza data accanto a una marca datata per un altro campo passa. Abbinarle chiede un parsing per cella, fuori da questa PR. Le date impossibili (`2026-99-99`) invece non contano più come decisione (helper `marche_dm`, test dedicato).
 
 
-### MS-0319 · 2026-12-05 · ADR-0119, 0120, 0121 accettati: l'attuazione su main diventa stato
+### MS-0321 · 2026-12-05 · ADR-0119, 0120, 0121 accettati: l'attuazione su main diventa stato
 
 - **Data:** 2026-12-05
 - **PR:** da aprire dal ramo `claude/project-thread-10i2tr`; l'attuazione è nelle PR #363 e #365
@@ -3675,7 +3701,7 @@ repo scritto con altre parole.
 - **Decisioni:** l'accettazione dice «proposta del 2026-11-09» e non cancella la data di proposta, così la storia resta leggibile. La data di accettazione è quella del passaggio, 2026-12-05.
 - **Questioni aperte:** README e `plans/milestone.json` non sono toccati: attendono la scelta di Jfs sulla milestone. Il ramo non è ancora una PR, quindi `contenuti-nei-rami` lo registrerà quando la PR sarà aperta.
 
-### MS-0320 · 2026-12-05 · R-030: il «N ADR» del README ha una misura e un numero vero
+### MS-0322 · 2026-12-05 · R-030: il «N ADR» del README ha una misura e un numero vero
 
 - **Data:** 2026-12-05
 - **PR:** —
@@ -3688,7 +3714,7 @@ repo scritto con altre parole.
 - **Decisioni:** il conto è sui file e non sui numeri distinti, che oggi coincidono perché `adr_duplicati` boccia le collisioni; il vuoto di ADR-0115 (mai scritta) non conta. Solo stdlib.
 - **Questioni aperte:** ogni ADR nuovo cambia il numero: la PR che lo aggiunge deve aggiornare il README, e il controllo la ferma se non lo fa. `fatto-guide` resta l'unico criterio falso di M1.
 
-### MS-0321 · 2026-12-05 · R-030: la guida ai cancelli delle regole colma i vuoti misurati nelle guide dei plugin
+### MS-0323 · 2026-12-05 · R-030: la guida ai cancelli delle regole colma i vuoti misurati nelle guide dei plugin
 
 - **Data:** 2026-12-05
 - **PR:** —
@@ -3701,20 +3727,20 @@ repo scritto con altre parole.
 - **Decisioni:** non lanciati gli strumenti che scrivono (`--correggi-pf-dado`, `--aggiorna-numeri`, `derive --apply-ts`): documentati, non eseguiti. Le opzioni di `genera_creatura` e `conformita_statblocchi` non citate nelle guide dei plugin restano nel `--help` e nei registri di `docs/tools/`, e la guida nuova lo dice.
 - **Questioni aperte:** `verifica_scheda` e `verifica_talenti` non girano in CI e ADR-0124 è ancora «proposta»; `fatto-guide` della milestone 1 resta al DM; `derive_statblocks` accetta file e non cartelle (documentato, non corretto); `lessico_regole casi` su un file non JSON dà un traceback (documentato). Il riscontro di ARC-08 ha quattro voci discordi dalla fonte, da decidere.
 
-### MS-0322 · 2026-12-05 · R-030: due strumenti dei cancelli delle regole non muoiono più con un traceback
+### MS-0324 · 2026-12-05 · R-030: due strumenti dei cancelli delle regole non muoiono più con un traceback
 
 - **Data:** 2026-12-05
 - **PR:** #650
 - **ADR:** ADR-0033
 - **Nodo:** R-030
 - **Temi:** derive_statblocks lessico_regole casi IsADirectoryError JSONDecodeError messaggio errore codice uscita guida cancelli
-- **Origine:** documentando i cancelli (MS-0321) erano usciti due limiti: `derive_statblocks.py` su una cartella dava `IsADirectoryError`, `lessico_regole.py casi` su un file non JSON dava `JSONDecodeError`, tutti e due con traceback e (il primo) senza codice d'uscita utile.
+- **Origine:** documentando i cancelli (MS-0323) erano usciti due limiti: `derive_statblocks.py` su una cartella dava `IsADirectoryError`, `lessico_regole.py casi` su un file non JSON dava `JSONDecodeError`, tutti e due con traceback e (il primo) senza codice d'uscita utile.
 - **Testo:** `derive_statblocks.main` controlla gli argomenti prima di leggere: una cartella o un file che non c'è stampano un messaggio in italiano su stderr ed escono con 2. `lessico_regole.carica_casi` legge il file dei casi prima di caricare l'indice (niente rete per un file sbagliato) e dice se il file non esiste, non è JSON o non ha la chiave «casi»; esce con 2. Il comando senza argomenti di `derive_statblocks` non cambia.
 - **Verifica:** cinque test nuovi (tre in `test_lessico_regole.py`, due in `test_derive_scrive_le_caratteristiche.py`), visti rossi prima del codice; 235 test dei due strumenti e di quelli che li nominano verdi; `casi` sul file vero dà ancora 40 su 40. Il comando vero riprodotto prima (traceback) e dopo (messaggio, exit 2).
 - **Decisioni:** per `derive_statblocks` si è scelto l'errore chiaro e non l'espansione delle cartelle: lo strumento ha `--apply-ts`, che scrive, e una cartella letta in silenzio allargherebbe la scrittura oltre ciò che il DM ha nominato.
-- **Questioni aperte:** nessuna per questi due; restano quelle di MS-0321 sugli altri limiti.
+- **Questioni aperte:** nessuna per questi due; restano quelle di MS-0323 sugli altri limiti.
 
-### MS-0323 · 2026-12-05 · R-030: ARCHITETTURA.md arriva all'ultimo ADR su disco
+### MS-0325 · 2026-12-05 · R-030: ARCHITETTURA.md arriva all'ultimo ADR su disco
 
 - **Data:** 2026-12-05
 - **PR:** #650
@@ -3727,28 +3753,28 @@ repo scritto con altre parole.
 - **Decisioni:** ADR-0164 (assedio di Rethmar, Day 43) è canone dell'arco 09 e non tocca il disegno del repo: non citato. L'indicatore conta il numero più alto citato, quindi citare 0169 basta; le altre righe sono comunque lette dagli ADR.
 - **Questioni aperte:** ADR-0165, 0166, 0167 sono ancora «proposta»: la sezione li descrive come sono nel codice, e va riletta quando cambiano stato. Il cancello controlla che un ADR sia citato, non che la descrizione sia giusta.
 
-### MS-0324 · 2026-12-05 · R-030: i casi del lessico e il conteggio degli ADR non cadono su dati storti
+### MS-0326 · 2026-12-05 · R-030: i casi del lessico e il conteggio degli ADR non cadono su dati storti
 
 - **Data:** 2026-12-05
 - **PR:** #650
 - **ADR:** —
 - **Nodo:** R-030
 - **Temi:** lessico_regole casi validate_docs conta_adr traceback CHANGELOG colonne
-- **Origine:** il verificatore ha trovato tre difetti piccoli. `lessico_regole.py casi` con `{"casi":[1,"a",null]}` dava `TypeError` e con `{"casi":[{}]}` dava `KeyError`, perché `carica_casi` controllava solo che `casi` fosse una lista. `conta_adr` contava anche una cartella chiamata `ADR-0003-x.md`. La riga di CHANGELOG di MS-0322 aveva 4 colonne invece di 5, senza l'esito.
-- **Testo:** `carica_casi` valida ogni elemento (oggetto con `termine` stringa non vuota), dice l'indice del caso ed esce con 2; `conta_adr` conta solo i file; la riga di MS-0322 ha la colonna dell'esito. Quattro test nuovi, scritti prima e visti rossi.
+- **Origine:** il verificatore ha trovato tre difetti piccoli. `lessico_regole.py casi` con `{"casi":[1,"a",null]}` dava `TypeError` e con `{"casi":[{}]}` dava `KeyError`, perché `carica_casi` controllava solo che `casi` fosse una lista. `conta_adr` contava anche una cartella chiamata `ADR-0003-x.md`. La riga di CHANGELOG di MS-0324 aveva 4 colonne invece di 5, senza l'esito.
+- **Testo:** `carica_casi` valida ogni elemento (oggetto con `termine` stringa non vuota), dice l'indice del caso ed esce con 2; `conta_adr` conta solo i file; la riga di MS-0324 ha la colonna dell'esito. Quattro test nuovi, scritti prima e visti rossi.
 - **Verifica:** test dei due file verdi; `check_plans_discipline.py` verde.
 - **Decisioni:** la riga a 4 colonne era di questo ramo (introdotta dopo bdc31dd6), quindi corretta qui. `--readme-adr --json` non toccato, non richiesto.
 - **Questioni aperte:** nessuna.
 
-### MS-0325 · 2026-12-05 · R-030: i verificatori delle schede non giravano in CI, e ora un controllo dice quali strumenti restano fuori
+### MS-0327 · 2026-12-05 · R-030: i verificatori delle schede non giravano in CI, e ora un controllo dice quali strumenti restano fuori
 
 - **Data:** 2026-12-05
 - **PR:** #650
 - **ADR:** ADR-0124 (proposta → accettata) · ADR-0099
 - **Nodo:** R-030
 - **Temi:** ci verificatori canale testing manifest registro esenzioni verifica_talenti verifica_scheda tools_manifest ci
-- **Origine:** Jfs ha chiesto perché `verifica_scheda` e `verifica_talenti` non giravano in CI, se esisteva un meccanismo automatico per aggiungerli e aggiornarli, e se i due bug documentati (MS-0321) erano stati aggirati.
-- **Testo:** la risposta, con i fatti. Il manifest (`scripts/tools.manifest.json`, 170 strumenti) controlla che ogni script sia dichiarato (`tools_manifest --check`), non che giri: non c'è nessun campo che dica «gira in CI». L'elenco dei passi di `.github/workflows/ci.yml` è scritto a mano. Il solo controllo automatico su un elenco di CI riguarda `--help` (`test_help_di_ogni_tool.py`, da `ci_smoke` del manifest, dentro la suite pytest che gira in CI). I due verificatori erano nel manifest in canale testing e non in nessun passo: nessun controllo lo vedeva. ADR-0124 era ancora «proposta» pur avendo i suoi punti 3-11 già nel codice. La nota di `plans/milestone.json` diceva che `verifica_scheda` «gira già bloccante in ci.yml»: falso, e corretto. I due bug (`derive_statblocks` su una cartella, `lessico_regole casi` su un file non JSON) non sono stati aggirati: sono stati corretti in R-030 (MS-0322, MS-0324) e i loro test girano nel job principale, `python -m pytest scripts/tests -q -n auto -m "not scrive_nel_repo"` di `ci.yml`. Il controllo nuovo `tools_manifest.py --ci` chiede che ogni verificatore (un `--check`, o un canale testing o stable) stia in un workflow o in `plans/eval/componenti.json`, o abbia in `ESENTI_CI` una ragione di almeno trenta caratteri; un'eccezione superflua fa rosso. Il job `verificatori-regole` esegue `verifica_talenti Bestiario --check` e `verifica_scheda Bestiario --check`, non bloccante. ADR-0124 accettata con la riga di verifica.
+- **Origine:** Jfs ha chiesto perché `verifica_scheda` e `verifica_talenti` non giravano in CI, se esisteva un meccanismo automatico per aggiungerli e aggiornarli, e se i due bug documentati (MS-0323) erano stati aggirati.
+- **Testo:** la risposta, con i fatti. Il manifest (`scripts/tools.manifest.json`, 170 strumenti) controlla che ogni script sia dichiarato (`tools_manifest --check`), non che giri: non c'è nessun campo che dica «gira in CI». L'elenco dei passi di `.github/workflows/ci.yml` è scritto a mano. Il solo controllo automatico su un elenco di CI riguarda `--help` (`test_help_di_ogni_tool.py`, da `ci_smoke` del manifest, dentro la suite pytest che gira in CI). I due verificatori erano nel manifest in canale testing e non in nessun passo: nessun controllo lo vedeva. ADR-0124 era ancora «proposta» pur avendo i suoi punti 3-11 già nel codice. La nota di `plans/milestone.json` diceva che `verifica_scheda` «gira già bloccante in ci.yml»: falso, e corretto. I due bug (`derive_statblocks` su una cartella, `lessico_regole casi` su un file non JSON) non sono stati aggirati: sono stati corretti in R-030 (MS-0324, MS-0326) e i loro test girano nel job principale, `python -m pytest scripts/tests -q -n auto -m "not scrive_nel_repo"` di `ci.yml`. Il controllo nuovo `tools_manifest.py --ci` chiede che ogni verificatore (un `--check`, o un canale testing o stable) stia in un workflow o in `plans/eval/componenti.json`, o abbia in `ESENTI_CI` una ragione di almeno trenta caratteri; un'eccezione superflua fa rosso. Il job `verificatori-regole` esegue `verifica_talenti Bestiario --check` e `verifica_scheda Bestiario --check`, non bloccante. ADR-0124 accettata con la riga di verifica.
 - **Trovato nel repo:** `scripts/tools_manifest.py` · `scripts/tests/test_verificatori_in_ci.py` · `scripts/tests/test_help_di_ogni_tool.py` · `.github/workflows/ci.yml` · `plans/adr/ADR-0124-le-regole-si-verificano-in-python-e-l-llm-riceve-regola-e-controesempio.md` · `plans/milestone.json`
 - **Verifica:** prima, `tools_manifest --ci` su main: 13 verificatori su 43 fuori da CI e dal registro (con la ricerca per nome intero nei workflow e in `componenti.json`). Dopo: 11 su 43 (i due ADR-0124 entrano in CI), 0 eccezioni superflue. `verifica_talenti Bestiario --check` esce 0 (74 schede, 0 violazioni, 3 s); `verifica_scheda Bestiario --check` esce 0 (133 schede, 0 violazioni, circa 4 minuti, 226 voci non verificabili). 12 test nuovi visti rossi prima del codice, poi verdi. `test_lessico_regole`, `test_derive_scrive_le_caratteristiche`, `test_verifica_talenti`, `test_verifica_scheda`: 110 passati.
 - **Decisioni:** il controllo guarda i verificatori, non tutti i 156 script: uno script senza `--check` né canale è una libreria o un generatore, e l'elenco di tutti darebbe 68 voci senza un esito da misurare. `ESENTI_CI` è vuota: le 11 voci restanti non hanno una ragione scritta, e una ragione inventata non si mette. Il job `verificatori-regole` è a parte perché `verifica_scheda` pesa 4 minuti, e nel job `validate` sarebbe andato sul percorso critico.
