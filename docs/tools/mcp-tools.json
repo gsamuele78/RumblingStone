@@ -5907,10 +5907,14 @@
       "name": "stato_compito",
       "description": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»\n\nStato del compito di un thread (R-160): percentuale calcolata dai Criteri del nodo nel piano, blocco Fatto/In lavorazione/Resta/Bloccato su stampato da `dichiara`, `verifica` di un testo, hook Stop e SubagentStop, registro jsonl.",
       "use_case": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»",
-      "invocation": "python3 scripts/stato_compito.py calcola R-160 --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro",
+      "invocation": "python3 scripts/stato_compito.py calcola NODO --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro | elusi --base SHA | sana ID --motivo T",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "piano": {
+            "type": "string",
+            "description": "Piano da leggere"
+          },
           "comando": {
             "type": "string",
             "description": "Sottocomando",
@@ -5920,12 +5924,23 @@
               "verifica",
               "hook-stop",
               "hook-subagent",
-              "registro"
+              "hook-push",
+              "registro",
+              "elusi",
+              "sana"
             ]
           },
-          "piano": {
+          "nodo": {
             "type": "string",
-            "description": "Piano da leggere"
+            "description": "calcola, dichiara: il nodo del piano (R-nnn, «nuovo» o «nessuno»)"
+          },
+          "file": {
+            "type": "string",
+            "description": "verifica: file col blocco Stato (il corpo di una PR)"
+          },
+          "id": {
+            "type": "string",
+            "description": "sana: l'id dell'eluso da sanare"
           },
           "esegui": {
             "type": "boolean",
@@ -5963,6 +5978,14 @@
           "senza-criteri": {
             "type": "boolean",
             "description": "verifica: ammette un nodo senza criteri"
+          },
+          "motivo": {
+            "type": "string",
+            "description": "sana: perché il turno non poteva dichiarare lo Stato (almeno 20 caratteri)"
+          },
+          "base": {
+            "type": "string",
+            "description": "elusi: il commit di base dell'intervallo da controllare"
           },
           "ore": {
             "type": "number",

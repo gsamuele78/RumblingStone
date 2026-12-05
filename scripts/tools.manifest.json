@@ -16672,29 +16672,13 @@
       "path": "scripts/stato_compito.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/stato_compito.py calcola R-160 --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro",
+      "invocation": "python3 scripts/stato_compito.py calcola NODO --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro | elusi --base SHA | sana ID --motivo T",
       "summary": "Stato del compito di un thread (R-160): percentuale calcolata dai Criteri del nodo nel piano, blocco Fatto/In lavorazione/Resta/Bloccato su stampato da `dichiara`, `verifica` di un testo, hook Stop e SubagentStop, registro jsonl.",
       "use_case": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»",
       "stability": "beta",
       "stdlib_only": true,
       "external_bins": [],
       "args": [
-        {
-          "name": "comando",
-          "type": "str",
-          "required": true,
-          "default": null,
-          "choices": [
-            "calcola",
-            "dichiara",
-            "verifica",
-            "hook-stop",
-            "hook-subagent",
-            "registro"
-          ],
-          "repeatable": false,
-          "desc": "Sottocomando"
-        },
         {
           "name": "--piano",
           "type": "path",
@@ -16703,6 +16687,52 @@
           "choices": null,
           "repeatable": false,
           "desc": "Piano da leggere"
+        },
+        {
+          "name": "calcola|dichiara|verifica|hook-stop|hook-subagent|hook-push|registro|elusi|sana",
+          "type": "subcommand",
+          "required": true,
+          "default": null,
+          "choices": [
+            "calcola",
+            "dichiara",
+            "verifica",
+            "hook-stop",
+            "hook-subagent",
+            "hook-push",
+            "registro",
+            "elusi",
+            "sana"
+          ],
+          "repeatable": false,
+          "desc": "Sottocomando"
+        },
+        {
+          "name": "nodo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "calcola, dichiara: il nodo del piano (R-nnn, «nuovo» o «nessuno»)"
+        },
+        {
+          "name": "file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "verifica: file col blocco Stato (il corpo di una PR)"
+        },
+        {
+          "name": "id",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "sana: l'id dell'eluso da sanare"
         },
         {
           "name": "--esegui",
@@ -16781,6 +16811,24 @@
           "desc": "verifica: ammette un nodo senza criteri"
         },
         {
+          "name": "--motivo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "sana: perché il turno non poteva dichiarare lo Stato (almeno 20 caratteri)"
+        },
+        {
+          "name": "--base",
+          "type": "str",
+          "required": false,
+          "default": "origin/main",
+          "choices": null,
+          "repeatable": false,
+          "desc": "elusi: il commit di base dell'intervallo da controllare"
+        },
+        {
           "name": "--ore",
           "type": "float",
           "required": false,
@@ -16814,7 +16862,11 @@
       "side_effects": {
         "writes_canon": false,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "`sana` scrive un file nel repo (plans/stato-compito/elusi/): dal server MCP in sola lettura non parte (mcp_vietati). `elusi` e `calcola` sono lettura; `dichiara` aggiunge una riga al registro in .claude/ (ignorato da git).",
+        "mcp_vietati": [
+          "sana"
+        ]
       },
       "idempotent": false,
       "consumes_schema": null,

@@ -324,6 +324,148 @@ class Elusi(Base):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
+class Sourcery(Base):
+    """I rilievi di Sourcery sulla #652, verificati sul codice: ognuno una prova che prima falliva."""
+
+    def eluso_committato(self):
+        r = repo_di_prova(self.d)
+        i = "20261205T000000-sess-0a1b2c"
+        f = r / sc.ELUSI / f"{i}.json"
+        f.parent.mkdir(parents=True)
+        f.write_text("{}", encoding="utf-8")
+        commit(r, "eluso")
+        return r, i
+
+    # A. la sanatoria deve dire il suo id e un motivo vero
+    def test_sanatoria_incompleta_non_chiude(self):
+        r, i = self.eluso_committato()
+        s = r / sc.ELUSI / f"{i}.sanato.json"
+        for contenuto in ("{}", json.dumps({"id": "altro", "motivo": "un motivo abbastanza lungo da valere"}),
+                          json.dumps({"id": i, "motivo": "boh"}), json.dumps({"id": i, "motivo": 12345678901234567890}),
+                          "[]"):
+            s.write_text(contenuto, encoding="utf-8")
+            self.assertEqual(sc.elusi_aperti(r, "origin/main")[0], [i], contenuto)
+        s.write_text(json.dumps({"id": i, "motivo": "il thread era fermo su una card di Jfs"}), encoding="utf-8")
+        self.assertEqual(sc.elusi_aperti(r, "origin/main")[0], [])
+
+    # B. sana non scrive seguendo un symlink
+    def test_sana_rifiuta_symlink(self):
+        r, i = self.eluso_committato()
+        bersaglio = self.d / "bersaglio.txt"
+        bersaglio.write_text("intatto", encoding="utf-8")
+        (r / sc.ELUSI / f"{i}.sanato.json").symlink_to(bersaglio)
+        e = sc.sana(r, i, "il thread era fermo su una card di Jfs")
+        self.assertTrue(e)
+        self.assertEqual(bersaglio.read_text(), "intatto")
+
+    def test_sana_rifiuta_cartella_symlink_fuori_dal_repo(self):
+        r, i = self.eluso_committato()
+        fuori = self.d / "fuori"
+        fuori.mkdir()
+        (fuori / f"{i}.json").write_text("{}", encoding="utf-8")
+        import shutil
+        shutil.rmtree(r / sc.ELUSI)
+        (r / sc.ELUSI).symlink_to(fuori)
+        self.assertTrue(sc.sana(r, i, "il thread era fermo su una card di Jfs"))
+        self.assertFalse((fuori / f"{i}.sanato.json").exists())
+
+    def test_sanatoria_symlink_non_chiude(self):
+        r, i = self.eluso_committato()
+        vera = self.d / "vera.json"
+        vera.write_text(json.dumps({"id": i, "motivo": "il thread era fermo su una card di Jfs"}), encoding="utf-8")
+        (r / sc.ELUSI / f"{i}.sanato.json").symlink_to(vera)
+        self.assertEqual(sc.elusi_aperti(r, "origin/main")[0], [i])
+
+    # C. l'eluso si cerca nel ramo che si pusha, non in tutti i rami
+    def test_push_riscrive_l_eluso_che_sta_solo_in_un_altro_ramo(self):
+        r = repo_di_prova(self.d)
+        git(r, "checkout", "-qb", "altro")
+        self.eluso(r)
+        commit(r, "eluso su altro")
+        git(r, "checkout", "-q", "main")
+        for f in (r / sc.ELUSI).glob("*.json"):
+            f.unlink()
+        self.assertFalse((r / sc.ELUSI).exists() and list((r / sc.ELUSI).glob("*.json")))
+        p = self.push(f"cd {r} && git push")
+        self.assertEqual(p.returncode, 2, p.stderr)
+        self.assertEqual(len(list((r / sc.ELUSI).glob("*.json"))), 1)
+
+    def eluso(self, cwd):
+        t = trascrizione(self.d, [("Write", {}, True)])
+        ev = json.dumps({"transcript_path": str(t), "session_id": "sess-prova", "cwd": str(cwd)})
+        return [self.run_("hook-stop", stdin=ev).returncode for _ in range(4)]
+
+    def push(self, comando):
+        ev = {"tool_name": "Bash", "tool_input": {"command": comando}, "session_id": "sess-prova", "cwd": str(self.d)}
+        return self.run_("hook-push", stdin=json.dumps(ev))
+
+    # D. git push dopo un a capo
+    def test_push_dopo_un_a_capo(self):
+        self.assertTrue(sc.RE_PUSH.search("cd repo\ngit push origin x"))
+        self.assertEqual(sc.repo_del_comando("cd /a\ngit push", "/x"), Path("/a"))
+        self.assertTrue(sc.MUTANTI_BASH.search("make\ngit commit -m x"))
+
+    # E. registro non scrivibile: il hook Stop deve poter uscire
+    def test_registro_non_scrivibile_non_blocca_per_sempre(self):
+        self.env["STATO_COMPITO_REGISTRO"] = "/dev/null/non/si/scrive.jsonl"
+        r = repo_di_prova(self.d)
+        t = trascrizione(self.d, [("Write", {}, True)])
+        ev = json.dumps({"transcript_path": str(t), "session_id": "sess-prova", "cwd": str(r)})
+        codici = [self.run_("hook-stop", stdin=ev).returncode for _ in range(4)]
+        self.assertEqual(codici[-1], 0, codici)
+        self.assertNotIn(2, codici[1:], codici)
+
+    # F. «Bloccato su» non accetta segnaposto
+    def test_bloccato_segnaposto_rifiutato(self):
+        for b in ("tbd", "...", "ecc", "boh", "-", "x"):
+            self.assertEqual(self.dichiara(bloccato=b).returncode, 1, b)
+        for b in ("niente", "Niente.", "in attesa della card di Jfs sul piano"):
+            self.assertEqual(self.dichiara(bloccato=b).returncode, 0, b)
+
+    # G. nodi: R-nnn esistente, «nuovo», «nessuno»
+    def test_nodo_inventato_rifiutato(self):
+        for n in ("foo", "R-abc", "tutto"):
+            self.assertEqual(self.dichiara(nodo=n).returncode, 1, n)
+        for n in ("nuovo", "nessuno"):
+            self.assertEqual(self.dichiara(nodo=n, resta="la verifica del padre").returncode, 0, n)
+
+    # H. fatti/totale devono tornare
+    def test_conteggio_dei_criteri_falso_rifiutato(self):
+        b = "Stato: R-900 · 75% (1/2 criteri)\n- Fatto: {fatto}\n- In lavorazione: {in_corso}\n- Resta: {resta}\n- Bloccato su: niente"
+        e = sc.verifica_testo("Nodo: R-900\n\n" + b.format(**BUONO), PIANO)
+        self.assertTrue(any("3/4" in x for x in e), e)
+        senza = b.replace(" (1/2 criteri)", "").format(**BUONO)
+        self.assertTrue(sc.verifica_testo("Nodo: R-900\n\n" + senza, PIANO))
+
+    # I. id unici nello stesso secondo
+    def test_nuovo_id_non_collide(self):
+        ora = sc.dt.datetime(2026, 12, 5, 10, 0, 0, tzinfo=sc.dt.timezone.utc)
+        a, b = sc.nuovo_id("sess-prova", ora), sc.nuovo_id("sess-prova", ora)
+        self.assertNotEqual(a, b)
+        self.assertRegex(a, sc.RE_ID)
+        self.assertRegex("20261205T000000-nonce", sc.RE_ID)
+
+    # J. strumenti e comandi che scrivono
+    def test_mutanti(self):
+        self.assertTrue(sc.MUTANTI_STRUMENTI.search("MultiEdit"))
+        self.assertTrue(sc.MUTANTI_STRUMENTI.search("NotebookEdit"))
+        for c in ("git -C /r commit -m x", "git -c user.name=a commit -m x", "cd x && git -C y push", "git merge x"):
+            self.assertTrue(sc.MUTANTI_BASH.search(c), c)
+        self.assertFalse(sc.MUTANTI_BASH.search("git status"))
+        self.assertTrue(sc.RE_PUSH.search("git -C /r push"))
+
+    # K. il manifest espone i posizionali e i comandi
+    def test_manifest_mcp(self):
+        m = json.loads((REPO / "scripts" / "tools.manifest.json").read_text(encoding="utf-8"))
+        t = next(x for x in (m if isinstance(m, list) else m["tools"]) if x["id"] == "stato_compito")
+        nomi = {a["name"]: a for a in t["args"]}
+        sotto = next(a for a in t["args"] if a["type"] == "subcommand")
+        self.assertTrue({"sana", "elusi", "calcola", "dichiara", "verifica"} <= set(sotto["choices"]))
+        for n in ("nodo", "file", "id"):
+            self.assertIn(n, nomi)
+        self.assertIn("sana", t["side_effects"]["mcp_vietati"])
+
+
 class HookSubagente(Base):
     def hook(self, t):
         return subprocess.run([sys.executable, str(SCRIPT), "hook-subagent"], capture_output=True, text=True,

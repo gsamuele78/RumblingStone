@@ -27,8 +27,8 @@ fra i «dichiarati»: la misura li tiene separati.
     python3 scripts/stato_compito.py elusi [--base origin/main]      # CI: esce 1 se il ramo porta un eluso non sanato
     python3 scripts/stato_compito.py sana ID --motivo "…"            # la sanatoria, visibile nel diff
 
-`dichiara` è l'unico modo di scrivere il blocco: rifiuta campi vuoti o segnaposto, un
-nodo che non esiste, «Resta: niente» sotto il 100% e una `--percento` diversa da quella
+`dichiara` è l'unico modo di scrivere il blocco: rifiuta campi vuoti o segnaposto (anche «Bloccato su»), un
+nodo che non esiste (ammessi R-nnn del piano, «nuovo», «nessuno»), «Resta: niente» sotto il 100% e una `--percento` diversa da quella
 calcolata; stampa il blocco e aggiunge una riga al registro condiviso (variabile
 `STATO_COMPITO_REGISTRO`, poi `/mnt/project-files/consumi/stato-compito.jsonl` se la cartella
 c'è, poi `.claude/.stato-compito.jsonl`, ignorato da git).
@@ -60,6 +60,7 @@ import os
 import re
 import subprocess
 import sys
+import uuid
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
@@ -70,7 +71,7 @@ TETTO_BLOCCHI = 3
 TIMEOUT_CRITERIO = 120
 ELUSI = Path("plans") / "stato-compito" / "elusi"
 MOTIVO_MIN = 20
-RE_ID = re.compile(r"^\d{8}T\d{6}-[A-Za-z0-9]{1,8}$")
+RE_ID = re.compile(r"^\d{8}T\d{6}-[A-Za-z0-9]{1,8}(?:-[0-9a-f]{6})?$")  # il suffisso esadecimale rende unico l'id
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_CRITERI = re.compile(r"^  - Criteri:\s*$")
@@ -82,6 +83,8 @@ CAMPI = (("Fatto", "fatto"), ("In lavorazione", "in_corso"), ("Resta", "resta"),
 SEGNAPOSTO = {"", "-", "—", "...", "…", "tbd", "todo", "n/a", "na", "boh", "vari", "varie", "lavoro", "cose", "da fare",
               "x", "?", "nessuno", "niente"}
 NIENTE = {"niente", "nulla", "nessuno", "nessuna", "-", "—"}
+SENZA_BLOCCO = {"niente", "nulla", "nessuno", "nessuna"}  # le sole risposte valide a «Bloccato su» quando non c'è
+NODI_FUORI_PIANO = re.compile(r"nuovo|nessuno\b[^·]*")
 MOMENTI = ("subtask", "sospensione", "fine")
 RE_NODO = re.compile(r"^[ \t]*Nodo:\s*(R-\d+|nuovo|nessuno\b.*)\s*$", re.M)
 
@@ -173,6 +176,8 @@ def problemi_campi(c: dict, percento: int | None) -> list[str]:
     b = c.get("bloccato")
     if b is None or not b.strip():
         out.append("«Bloccato su» manca: scrivi su che cosa, o «niente»")
+    elif b.strip().lower().strip(".!") not in SENZA_BLOCCO and _vuoto(b):
+        out.append("«Bloccato su» è un segnaposto: scrivi su che cosa, o «niente»")
     return out
 
 
@@ -215,6 +220,8 @@ def verifica_testo(testo: str, piano: str, esegui: bool = False, cwd: Path | Non
     if m and m.group(1).strip().split()[0] != b["nodo"].split()[0]:
         err.append(f"il blocco parla di {b['nodo']}, il testo dichiara «Nodo: {m.group(1).strip()}»")
     calc = calcola(piano, b["nodo"], esegui, cwd)
+    if not re.fullmatch(r"R-\d+", b["nodo"]) and not NODI_FUORI_PIANO.fullmatch(b["nodo"]):
+        err.append(f"il nodo «{b['nodo']}» non è R-nnn, «nuovo» o «nessuno»")
     if re.fullmatch(r"R-\d+", b["nodo"]):
         if not calc["esiste"]:
             err.append(calc["motivo"])
@@ -224,6 +231,10 @@ def verifica_testo(testo: str, piano: str, esegui: bool = False, cwd: Path | Non
         elif b["percento"] != calc["percento"]:
             err.append(f"percentuale dichiarata {b['percento']}%, calcolata {calc['percento']}% "
                        f"({calc['fatti']}/{calc['totale']} criteri): la percentuale non si scrive a mano")
+        elif (b["fatti"], b["totale"]) != (calc["fatti"], calc["totale"]):
+            letti = f"{b['fatti']}/{b['totale']}" if b["fatti"] is not None else "nessun conteggio"
+            err.append(f"criteri dichiarati: {letti}; calcolati {calc['fatti']}/{calc['totale']}: il conteggio "
+                       "«(k/n criteri)» non si scrive a mano")
     err += problemi_campi(b["campi"], b["percento"])
     return err
 
@@ -239,7 +250,7 @@ def percorso_registro() -> Path:
     return RADICE / LOCALE
 
 
-def scrivi_registro(voce: dict) -> None:
+def scrivi_registro(voce: dict) -> bool:
     voce = {"ora": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "sessione": os.environ.get("CLAUDE_CODE_SESSION_ID", ""), **voce}
     p = percorso_registro()
@@ -247,8 +258,10 @@ def scrivi_registro(voce: dict) -> None:
         p.parent.mkdir(parents=True, exist_ok=True)
         with p.open("a", encoding="utf-8") as f:
             f.write(json.dumps(voce, ensure_ascii=False) + "\n")
+        return True
     except OSError as e:
         print(f"stato_compito: registro non scritto ({e})", file=sys.stderr)
+        return False
 
 
 def leggi_registro(p: Path | None = None) -> list[dict]:
@@ -288,9 +301,10 @@ def riassunto_registro(voci: list[dict], ora: dt.datetime, ore: float) -> dict:
 
 # --- hook ---------------------------------------------------------------------------------
 
-MUTANTI_STRUMENTI = re.compile(r"(^Edit$|^Write$|^NotebookEdit$|post_message$|request_decision$|update_progress_checklist$"
+MUTANTI_STRUMENTI = re.compile(r"(^Edit$|^MultiEdit$|^Write$|^NotebookEdit$|post_message$|request_decision$|update_progress_checklist$"
                                r"|message_coordinator$|message_thread$)")
-MUTANTI_BASH = re.compile(r"(^|[;&|(]\s*)(git\s+(commit|push|merge)\b|gh\s+api\b[^\n]*-X\s*(POST|PUT|PATCH|DELETE))")
+MUTANTI_BASH = re.compile(r"(^|[;&|(\n]\s*)(git(\s+-[cC]\s+\S+)*\s+(commit|push|merge)\b"
+                          r"|gh\s+api\b[^\n]*(-X|--method)[\s=]*(POST|PUT|PATCH|DELETE))")
 RE_DICHIARA = re.compile(r"stato_compito\.py[\"']?\s+dichiara\b")
 
 
@@ -375,7 +389,7 @@ def radice_git(cwd: str | Path | None) -> Path | None:
 
 def nuovo_id(sessione: str, ora: dt.datetime) -> str:
     coda = re.sub(r"[^A-Za-z0-9]", "", sessione)[-8:] or "anonimo"
-    return f"{ora.strftime('%Y%m%dT%H%M%S')}-{coda[:8]}"
+    return f"{ora.strftime('%Y%m%dT%H%M%S')}-{coda[:8]}-{uuid.uuid4().hex[:6]}"
 
 
 def ultimo_nodo(voci: list[dict], sessione: str) -> str | None:
@@ -425,7 +439,18 @@ def esegui_hook_stop(grezzo: str) -> int:
             print(f"stato_compito: turno chiuso senza Stato dopo tre richiami, «eluso» {voce['id']}: il file in "
                   f"{ELUSI}/ entra col prossimo push e la CI della PR resta rossa finché non è sanato", file=sys.stderr)
             return 0
-        scrivi_registro({"evento": "blocco", "sessione": sessione})
+        if not scrivi_registro({"evento": "blocco", "sessione": sessione}):
+            # Senza registro i richiami non si contano e il hook non arriverebbe mai alla valvola: si esce
+            # subito, e l'uscita lascia comunque il suo file «eluso» nel ramo.
+            ora = dt.datetime.now(dt.timezone.utc)
+            voce = {"evento": "eluso", "sessione": sessione, "id": nuovo_id(sessione, ora),
+                    "nodo": ultimo_nodo(voci, sessione), "ora": ora.strftime("%Y-%m-%dT%H:%M:%SZ")}
+            top = radice_git(ev.get("cwd"))
+            if top:
+                scrivi_file_eluso(top, voce)
+            print(f"stato_compito: registro non scrivibile, i richiami non si possono contare: turno chiuso senza "
+                  f"Stato, «eluso» {voce['id']}", file=sys.stderr)
+            return 0
         print("stato_compito (R-160): questo turno ha lavorato e si chiude senza lo stato del compito. Prima di fermarti "
               "esegui `python3 scripts/stato_compito.py dichiara R-nnn --fatto \"…\" --in-corso \"…\" --resta \"…\" "
               "--bloccato \"…\" --momento sospensione` e riporta il blocco nel messaggio alla persona o al "
@@ -436,7 +461,7 @@ def esegui_hook_stop(grezzo: str) -> int:
         return 0
 
 
-RE_PUSH = re.compile(r"(^|[;&|(]\s*)git\s+(-C\s+\S+\s+)?push\b")
+RE_PUSH = re.compile(r"(^|[;&|(\n]\s*)git\s+(-C\s+\S+\s+)?push\b")
 
 
 def repo_del_comando(cmd: str, cwd: str | None) -> Path | None:
@@ -446,7 +471,7 @@ def repo_del_comando(cmd: str, cwd: str | None) -> Path | None:
     cartella = m.group(1) if m else None
     if not cartella:
         pos = RE_PUSH.search(cmd)
-        cds = re.findall(r"(?:^|[;&|(]\s*)cd\s+(\S+)", cmd[:pos.start() if pos else len(cmd)])
+        cds = re.findall(r"(?:^|[;&|(\n]\s*)cd\s+(\S+)", cmd[:pos.start() if pos else len(cmd)])
         cartella = cds[-1] if cds else None
     if not cartella:
         return base
@@ -457,7 +482,7 @@ def repo_del_comando(cmd: str, cwd: str | None) -> Path | None:
 def esegui_hook_push(grezzo: str) -> int:
     """PreToolUse su Bash: prima di un `git push`, gli «eluso» di questa sessione entrano nel ramo.
 
-    Scrive i file che mancano (né nel working tree né nella storia di un ramo) e ferma il push
+    Scrive i file che mancano (né nel working tree né nella storia del ramo che si pusha, HEAD) e ferma il push
     finché un file in plans/stato-compito/elusi/ non è committato."""
     try:
         ev = json.loads(grezzo or "{}")
@@ -474,7 +499,7 @@ def esegui_hook_push(grezzo: str) -> int:
             if v.get("evento") != "eluso" or v.get("sessione") != sessione or not RE_ID.match(str(v.get("id", ""))):
                 continue
             rel = ELUSI / f"{v['id']}.json"
-            if (top / rel).exists() or _git(["log", "--all", "--format=%H", "-1", "--", str(rel)], top).stdout.strip():
+            if (top / rel).exists() or _git(["log", "HEAD", "--format=%H", "-1", "--", str(rel)], top).stdout.strip():
                 continue
             scrivi_file_eluso(top, {**v, "nodo": v.get("nodo") or nodo_del_ramo(top)})
         sporchi = _git(["status", "--porcelain", "--untracked-files=all", "--", str(ELUSI)], top).stdout.strip()
@@ -501,14 +526,23 @@ def elusi_aperti(top: Path, base: str) -> tuple[list[str], list[dict]]:
     aperti, sanati = [], []
     for i in ids:
         f = top / ELUSI / f"{i}.sanato.json"
-        if f.is_file():
+        d = None
+        if f.is_file() and not f.is_symlink():
             try:
-                sanati.append({"id": i, **json.loads(f.read_text(encoding="utf-8"))})
+                d = json.loads(f.read_text(encoding="utf-8"))
             except ValueError:
-                aperti.append(i)
+                d = None
+        if isinstance(d, dict) and d.get("id") == i and motivo_valido(d.get("motivo")):
+            sanati.append({**d, "id": i})
         else:
             aperti.append(i)
     return aperti, sanati
+
+
+def motivo_valido(motivo: object) -> bool:
+    """Il motivo di una sanatoria: lo stesso requisito per scriverla (`sana`) e per accettarla (`elusi`)."""
+    m = motivo.strip() if isinstance(motivo, str) else ""
+    return not _vuoto(m) and len(m) >= MOTIVO_MIN
 
 
 def sana(top: Path, ident: str, motivo: str) -> list[str]:
@@ -518,12 +552,18 @@ def sana(top: Path, ident: str, motivo: str) -> list[str]:
     elif not (top / ELUSI / f"{ident}.json").is_file():
         err.append(f"{ELUSI / (ident + '.json')} non c'è nel ramo: si sana solo un eluso committato")
     m = (motivo or "").strip()
-    if _vuoto(m) or len(m) < MOTIVO_MIN:
+    if not motivo_valido(m):
         err.append(f"il motivo è vuoto o troppo corto (almeno {MOTIVO_MIN} caratteri): scrivi perché il turno "
                    "non poteva dichiarare lo Stato")
     if err:
         return err
     f = top / ELUSI / f"{ident}.sanato.json"
+    try:
+        dentro = f.parent.resolve().is_relative_to(top.resolve())
+    except OSError:
+        dentro = False
+    if f.is_symlink() or f.parent.is_symlink() or not dentro or f.parent.resolve() != (top.resolve() / ELUSI):
+        return [f"{ELUSI / (ident + '.sanato.json')} è un collegamento simbolico o esce dal repo: non si scrive"]
     f.write_text(json.dumps({"id": ident, "motivo": m, "ora": dt.datetime.now(dt.timezone.utc)
                              .strftime("%Y-%m-%dT%H:%M:%SZ")}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return []
@@ -652,8 +692,11 @@ def main(argv: list[str] | None = None) -> int:
         x = calcola(piano, a.nodo, a.esegui)
         campi = {"fatto": a.fatto, "in_corso": a.in_corso, "resta": a.resta, "bloccato": a.bloccato}
         err = []
-        if re.fullmatch(r"R-\d+", a.nodo) and not x["esiste"]:
-            err.append(x["motivo"])
+        if re.fullmatch(r"R-\d+", a.nodo):
+            if not x["esiste"]:
+                err.append(x["motivo"])
+        elif not NODI_FUORI_PIANO.fullmatch(a.nodo):
+            err.append(f"nodo «{a.nodo}» sconosciuto: usa un R-nnn del piano, «nuovo» o «nessuno»")
         if a.percento is not None and a.percento != x["percento"]:
             err.append(f"--percento {a.percento} ma il calcolo dà {x['percento']}%: la percentuale non si scrive a mano")
         err += problemi_campi(campi, x["percento"])
