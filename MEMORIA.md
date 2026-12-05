@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: guida nuova ai cancelli delle regole (conformità delle schede,… | Jfs: verificare cosa c'è nelle guide, in che dettaglio, e completarle. Prima, nelle due guide dei plugin, `--fatti` di `verifica_scheda`, `lessico_regole.py` e… |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: il «N ADR» del README si misura (`validate_docs.py --readme-adr`, anche… | Scelta di Jfs sulla card del 5/12: «Numero vero più controllo in CI». Conto: file `plans/adr/ADR-NNNN-*.md` senza il template ADR-0000. `milestone_pronte.py`:… |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | ADR-0119, ADR-0120, ADR-0121 da proposta ad accettata: le regole PF1e del cance… | Attuate su main con le PR #363 e #365. Verifica: `conformita_statblocchi --cancello-moduli` 0, `sistemi --check` 0 problemi, `validate_lingua` senza refusi,… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-156: `--diff-nodo --main` non conta i nodi arrivati da main, e `piano.yml` lo… | 96 test di `test_piano_ripresa.py`, uno nuovo per i tre casi; verso main il controllo non cambia. La #633 vede l'eccezione dopo aver ripreso main. |
@@ -97,7 +98,6 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, Modal e Lightning escono dall'orchestratore (chiedono la carta), Kaggle… | Restano Kaggle e ZeroGPU; cancellata la cartella delle app Modal; 43 test verdi; prova vera su Kaggle con un kernel minimo, esito completo |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, il controllo settimanale dei motori GPU entra nel job del lunedì | Jfs ha scelto su card «Sì, nel job del lunedì»: `gpu_orchestra.py controllo-settimanale` gira nel job `lunedi`, mette rapporto e proposte nel riepilogo della i… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, DES di Thorik 14 → 12 → 10 nelle pagine Corona a due e tre gemme | Scelta di Jfs del 3/12: base 14, ora 10; corrette quattro righe e una nota. |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, secondo seguito: la sveglia legge rami e card, tiene il registro dei gir… | Azioni `riavvia` (ramo senza commit da 90 minuti), `chiudi` (mai un merge), `inoltra`, `riproponi`, etichetta «via o rispondi»; registro dei giri con… |
 
 ## Le misure che si portano dietro
 

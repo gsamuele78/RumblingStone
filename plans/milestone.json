@@ -50,6 +50,7 @@
           "testo": "Guida d'uso e riferimento per chi scrive un plugin di sistema",
           "file": [
             "docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md",
+            "docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md",
             "docs/reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md"
           ],
           "regex": "^# ",
