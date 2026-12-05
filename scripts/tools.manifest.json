@@ -7689,7 +7689,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/tools_manifest.py",
-      "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json.",
+      "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json. Con --ci dice quali verificatori non girano in CI né nel registro delle misure.",
       "use_case": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»",
       "stability": "stable",
       "stdlib_only": true,
@@ -7730,6 +7730,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Rigenera docs/tools/mcp-tools.json."
+        },
+        {
+          "name": "--ci",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Verificatori (--check o canale testing/stable) fuori da ogni workflow e dal registro delle misure, con le eccezioni motivate di ESENTI_CI; esce 1 se ce ne sono."
         }
       ],
       "inputs": [
@@ -8381,6 +8390,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Stampa l'ultimo ADR sul disco e il primo numero libero. Da eseguire PRIMA di scrivere un ADR nuovo: quinta voce della regola d'oro (ADR-0009). Esce 1 se una collisione esiste gia'."
+        },
+        {
+          "name": "--readme-adr",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Controlla che il README dica il numero vero di ADR (ADR-0121). Gira da solo; con --json dà il rapporto."
         }
       ],
       "inputs": [
@@ -16534,6 +16552,122 @@
       ]
     },
     {
+      "id": "piano_corse",
+      "path": "scripts/piano_corse.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/piano_corse.py --misura --giorni 7",
+      "summary": "Turno idempotente delle corse programmate di piano.yml (salta i tentativi quando la corsa di oggi è già riuscita) e misura delle corse attese, riuscite e saltate negli ultimi N giorni (R-157).",
+      "use_case": "«La promozione di ieri è partita? Quante corse programmate ha scartato GitHub questa settimana?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "gh"
+      ],
+      "args": [
+        {
+          "name": "--turno",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Dice per promozioni e lunedi se la corsa di oggi serve ancora; scrive le uscite in $GITHUB_OUTPUT"
+        },
+        {
+          "name": "--misura",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Corse attese, riuscite e giorni saltati negli ultimi N giorni finiti"
+        },
+        {
+          "name": "--giorni",
+          "type": "int",
+          "required": false,
+          "default": "7",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Finestra della misura"
+        },
+        {
+          "name": "--repo",
+          "type": "str",
+          "required": false,
+          "default": "$GITHUB_REPOSITORY",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Repository owner/nome"
+        },
+        {
+          "name": "--evento",
+          "type": "str",
+          "required": false,
+          "default": "$GITHUB_EVENT_NAME",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Evento della corsa corrente"
+        },
+        {
+          "name": "--oggi",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Data UTC al posto di oggi"
+        },
+        {
+          "name": "--da-file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "JSON dei job già scaricato, al posto dell'API"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita in JSON"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok (il turno esce sempre 0)",
+        "2": "errore d'uso",
+        "3": "misura: API non raggiungibile"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "con --oggi e --da-file; senza, dipende dall'API di GitHub"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_piano_corse.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md",
+        "docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md"
+      ]
+    },
+    {
       "id": "piano_ripresa",
       "path": "scripts/piano_ripresa.py",
       "category": "G-orchestration-governance",
@@ -16796,6 +16930,101 @@
         "scripts/tests/test_gpu_orchestra.py"
       ],
       "docs": []
+    },
+    {
+      "id": "kaggle_attesa",
+      "path": "scripts/kaggle_attesa.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/kaggle_attesa.py [--registro F] (lancio SLUG | osserva SLUG | prossimo SLUG | attendi SLUG [--max-ore H] | semina RIEPILOGO SLUG | stima | simula [--sintetico N | --corse F] [--frazione X])",
+      "summary": "Ogni quanto guardare un kernel Kaggle, dai tempi veri: registro condiviso di lanci e stati, tempo in coda e durata per percentili, intervallo pari al 30% della fine stimata fra 2 e 60 minuti con jitter, 20 minuti fissi finché mancano 3 campioni; `attendi` guarda da sé fino alla fine, `simula` mette a confronto l'adattivo e il controllo fisso (unstable).",
+      "use_case": "«Quando riguardo il kernel su Kaggle, senza svegliare il thread ogni 20 minuti per niente e senza scoprire la fine in ritardo?»",
+      "stability": "internal",
+      "stdlib_only": true,
+      "external_bins": [
+        "kaggle"
+      ],
+      "args": [
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro JSONL (default KAGGLE_ATTESA_REGISTRO, poi /mnt/project-files/consumi/kaggle-attesa.jsonl)."
+        },
+        {
+          "name": "--max-ore",
+          "type": "float",
+          "required": false,
+          "default": 8,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con attendi: dopo quante ore smettere e riferire."
+        },
+        {
+          "name": "--sintetico",
+          "type": "int",
+          "required": false,
+          "default": 0,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con simula: numero di corse sintetiche (dichiarate tali)."
+        },
+        {
+          "name": "--corse",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con simula: JSON con liste [coda_min, durata_min] veri."
+        },
+        {
+          "name": "--frazione",
+          "type": "float",
+          "required": false,
+          "default": 0.3,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con simula: frazione della fine stimata usata come intervallo."
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": "/mnt/project-files/consumi/kaggle-attesa.jsonl",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "riuscito",
+        "2": "argomenti non validi"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "le righe portano l'ora e l'intervallo ha jitter; simula è deterministica"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_kaggle_attesa.py"
+      ],
+      "docs": [
+        "plans/PIANO-RIPRESA-ORCHESTRATA.md"
+      ]
     }
   ]
 }
