@@ -3976,3 +3976,16 @@ repo scritto con altre parole.
 - **Verifica:** misura invariata, 791/791 per il 3.5 e 217/217 per PF1e con la cache; senza cache `--check` esce 1; 55 test passano.
 - **Decisioni:** il rilievo 7 era già coperto dagli altri e non ha prodotto codice. Il 5 è accolto in parte: un campo assente su una tabella misurata resta un limite dichiarato e non fa fallire il criterio. Sulla #680 due rilievi non corretti: cache diverse tra download e misura (stessa precedenza, provato con `XDG_CACHE_HOME` su una cartella temporanea) e unità della soglia (righe distinte, come `coperte`).
 - **Questioni aperte:** il passo di download in `milestone.yml` non è stato provato su un runner reale; si vede al primo giro del workflow dopo il merge. Resta il doppione «utilizzare congegni magici» e «utilizzare oggetti magici» in `abilita.toml` (MS-0339).
+
+### MS-0343 · 2026-12-05 · R-126: il permesso Actions sulle PR non serve, perché le PR le apre la App
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-126
+- **Temi:** permesso actions pull request github app visto promozioni readme token
+- **Origine:** il coordinatore, 5/12 22:51Z, dopo la prova dei job di R-125: la card sul permesso serve un esito misurato.
+- **Testo:** i job `visto`, `promozioni` e `readme` di `piano.yml` ottengono il token dalla GitHub App `rumblingstone-piano` e aprono le PR con quello. Il permesso «Allow GitHub Actions to create and approve pull requests» riguarda solo `GITHUB_TOKEN`, quindi acceso o spento non cambia l'apertura delle PR. Si propone a Jfs di lasciarlo spento: meno superficie, nessun effetto sui job.
+- **Verifica:** autore `rumblingstone-piano[bot]` sulle PR #582, #609, #615 e #636; passo «Token della GitHub App» verde nelle corse del 3/12 e del 5/12. `stato_compito.py calcola R-126 --esegui`: 2 criteri su 3, manca la risposta di Jfs.
+- **Decisioni:** nessuna ancora; la scelta è di Jfs, su card.
+- **Questioni aperte:** il valore reale del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`). Un nodo di prova con «Chiude: sì» non è stato fatto, perché avrebbe richiesto un merge su main.
