@@ -3652,7 +3652,7 @@ repo scritto con altre parole.
 ### MS-0318 · 2026-12-05 · Set d'oro degli agenti: entrano i casi della W49
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #646
 - **ADR:** ADR-0154
 - **Nodo:** —
 - **Temi:** set d'oro instradamento agenti W49 casi etichette cricchetto
