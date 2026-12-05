@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC08
+  cartella: "08_La Battaglia Di Hammerfist/"
+  rimando: "08_La Battaglia Di Hammerfist/ARC08-00-INDICE.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 5
+  video: 1
+---
 # ARC 08 — LA BATTAGLIA DI HAMMERFIST: LA MANO ROSSA DEL DESTINO
+
+> **Dove si usa**: [cartella dell'arco](../../../../08_La%20Battaglia%20Di%20Hammerfist/). **Pronte per il motore**: [ARC08-schede-video-musica.md](ARC08-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 
