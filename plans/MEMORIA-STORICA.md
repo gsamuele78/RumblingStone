@@ -3792,7 +3792,21 @@ repo scritto con altre parole.
 - **Verifica:** `render_state --check` e `validate_state` verdi; l'impronta delle creature rigenerata (`senza_note` di Abithriax 6096 → 6109); il riallineo si rilancia dopo il merge.
 - **Questioni aperte:** nessuna.
 
-### MS-0329 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
+### MS-0329 · 2026-12-05 · R-036: la PR di rilascio 1.1.0, e il confronto con la 1.0.0
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0100 · ADR-0152
+- **Nodo:** R-036
+- **Temi:** rilascio 1.1.0 changelog versione superficie pubblica milestone
+- **Origine:** il coordinatore ha dato il via alla PR di rilascio in bozza, con il controllo di #651 e #652.
+- **Testo:** la sezione `## [1.1.0] - 2026-12-05` sposta «Non rilasciato» sotto il numero e apre con un riassunto di cosa porta e di cosa non promette. `__version__` passa a 1.1.0. Sei ADR che il CHANGELOG diceva «proposta» sono «accettata» sul disco (0111, 0114, 0119, 0120, 0124, 0151) e il testo è allineato; restano «proposta» la 0122, 0128, 0148 e 0149, dette nel riassunto.
+- **Trovato nel repo:** `CHANGELOG.md` · `scripts/dmcore/__init__.py` · `scripts/release_plan.py` · `docs/how-to/RILASCIO.md` · `plans/milestone.json`
+- **Verifica:** `milestone_pronte.py`: M1 pronta. Confronto con `v1.0.0`: `dm.py` guadagna `prosa`, `sistemi` e l'azione `maps pianta`, non perde comandi; gli schemi in `scripts/schemas/` hanno 714 righe aggiunte e 2 tolte, e le due tolte sono una riga di enum che si riscrive (`schede` più `carte`); nessuna rottura della superficie pubblica. Il server MCP (`scripts/mcp_server.py`) dichiarava ancora `1.0.0` in `serverInfo`: ora legge `dmcore.__version__`, una sola fonte (rilievo di Sourcery sulla #657). `release_plan.py` dice «non dice mai 1.1.0 sulla linea principale» finché la PR non è unita, come previsto. #651 e #652 non toccano `CHANGELOG.md` della radice: non entrano nella 1.1.0 se non per la data e vanno sotto «Non rilasciato».
+- **Decisioni:** nessuna rottura, quindi 1.1.0 e non 2.0.0 (R-036). Il tag lo crea il workflow Release all'unione; la card a Jfs viene prima (MS-0171).
+- **Questioni aperte:** la card a Jfs; la data se l'unione slitta; 19 verificatori su 68 fuori da CI (R-161).
+
+### MS-0330 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
 
 - **Data:** 2026-12-04
 - **PR:** #633
@@ -3802,4 +3816,4 @@ repo scritto con altre parole.
 - **Origine:** canone del DM del 3/12 passato dal coordinatore: Hella è viva, risorta al rito del 2026-09-25; Abithriax è un drago rosso giovane adulto.
 - **Testo:** sul ramo `campaign-group-rumblingstone` (20ebb7c25) quattro test di `pytest -k state` erano rossi perché codificavano ancora Hella morta. Si è corretto il test, non il canone. `test_hella_e_morta_e_il_canone_dice_che_torna` diventa `test_hella_e_tornata_e_il_dato_lo_dice`: Hella `attivo`, senza `reversibile` (R9 lo chiede solo fuori da `attivo`), «risorta» e «Ibrido Treant» nella prosa. La reversibilità nella vista si prova su una copia dei dati con un PG morto reversibile e uno definitivo, perché il file vero non ha più un morto che torna. Le ancore della regione party cercano «risorta» e «Ibrido Treant» invece di «morta». I conteggi di `ATTESI` vengono da `state.yaml`: echi 8 (E-08a) e villain 15 (Zog'tar e Balvar), non solo gli echi. L'etichetta di Abithriax passa da adulto a giovane adulto in `state.md` (riga fuori dalle regioni `gen:state`: non è in `state.yaml`), nelle due tabelle delle Armate e nella proposta dei doni; GS 15, Enorme, 19 DV e 237 pf restano com'erano, coerenti con RC-002; nella scheda `arbitrax-drago-rosso-cr15.md` cambia solo la r.57, che citava l'etichetta «Red adult». Il verificatore ha trovato anche `campaign/lore/campaign-chronicle.md` che dava Hella morta al presente: corretta. Il test di reversibilità ora controlla la sola cella dello stato di Hella.
 - **Verifica:** `pytest -q -k state --ignore=converters` da 4 falliti e 84 passati a 0 falliti e 88 passati; `render_state.py --check` e `validate_state.py` verdi.
-- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Numero MS riverificato al riallineo del 2026-12-05: MS-0318 era già preso su main, la voce diventa MS-0329.
+- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Numero MS riverificato al riallineo del 2026-12-05: MS-0318 era già preso su main, la voce diventa MS-0330.
