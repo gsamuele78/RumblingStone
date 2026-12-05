@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-172: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-173: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-161: ogni script e ogni test ha una prova di esecuzione in CI;… | 🟡 testing: il job non ha ancora girato su un runner e non blocca; stabile dal 2026-12-19 |
 | 2026-12-05 | INSTRADAMENTO-AGENTI | Set d'oro, casi della settimana 2026-W49 (6 casi: autore-master, sviluppatore ×… | ✅ set da 28 a 34 casi; test 4/17 → 4/22 giusti, macro-F1 58/315 → 358/2145 |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-160: lo Stato del compito (percentuale calcolata dai `Criteri:` del nodo, fat… | In CI i comandi dei criteri si eseguono (`verifica --esegui`); l'hook lascia passare dopo tre blocchi, ma l'«eluso» diventa un file che `hook-push` fa committa… |
