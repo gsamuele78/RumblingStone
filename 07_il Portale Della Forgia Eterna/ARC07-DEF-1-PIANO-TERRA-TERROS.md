@@ -2377,8 +2377,8 @@ non lo accetta: è legata a Thorik.
 >   Per la giocatrice di Hella è un eco. Non spiegarlo fino al #3. È l'eco
 >   **E-07f** nel registro degli echi, ed è la più forte che esca da questa scena.
 > - **Che cosa cambia davvero per Thorik.** La DES era già la sua statistica
->   povera — **10 di base**, e la Corona gliene aveva già tolti 2 quando se
->   l'è messa in testa (le «Limitazioni» della Corona: *DES 10 → 8*). Questi altri due lo portano a **6**: **un punto solo** di CA,
+>   povera — **14 di base**, e la Corona gliene aveva già tolti 2 quando se
+>   l'è messa in testa (DES 14 → 12) `[CANONE — DM 2026-12-03, base 14]`. Questi altri due lo portano a **10**: **un punto solo** di CA,
 >   Riflessi e iniziativa in più. Il tavolo non lo vedrà. Il +2 COS invece lo
 >   rende *migliore* nell'unica cosa per cui lo misurano. **Ha pagato dove non
 >   si vede e lo elogeranno per la metà che si vede** — è l'eco **E-07c**.

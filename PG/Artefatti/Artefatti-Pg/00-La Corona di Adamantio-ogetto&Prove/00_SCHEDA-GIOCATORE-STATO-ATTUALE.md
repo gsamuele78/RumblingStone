@@ -75,13 +75,13 @@ si era perso in tutte le schede successive)*
 
 | | Punteggio DES | Modificatore |
 |---|---|---|
-| Scheda di partenza | **10** | **+0** |
-| −2 quando hai indossato la Corona | 8 | −1 |
-| −2 al rito dello Smeraldo | **6** | **−2** |
+| Scheda di partenza | **14** | **+2** |
+| −2 quando hai indossato la Corona | 12 | +1 |
+| −2 al rito dello Smeraldo | **10** | **+0** |
 | **Totale pagato** | **−4 al punteggio** | **−2 al modificatore** |
 
 Quindi **−2** a CA, Riflessi, iniziativa e prove di DES rispetto alla scheda di
-partenza — **non −6**: quel 6 è il *punteggio* che ti resta, non il malus.
+partenza — **non −6**: quel 10 è il *punteggio* che ti resta, non il malus.
 In cambio: **+4 CAR** (9 → 13, al rito) e **+2 COS** (pf massimi **+1/DV**, Tempra **+1**).
 
 **La terza incastonatura** non è più fredda: il Rubino si è acceso, vi ha

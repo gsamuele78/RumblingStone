@@ -678,7 +678,7 @@ Possibili risposte e reazioni Moradin:
 **Aggiornamento Statistiche Thorik:**
 
 - **CAR:** 9, invariato (il +4 arriva al rito dello Smeraldo, 9 → 13) `[CANONE — DM 2026-12-05]`
-- **DES:** 10 → 8 (-2 Corona)
+- **DES:** 14 → 12 (-2 Corona) `[CANONE — DM 2026-12-03, base 14]`
 - **Nuova CA:** 22 → 21 (-1 per DES ridotta)
 
 ---
