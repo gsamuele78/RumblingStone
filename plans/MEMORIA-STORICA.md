@@ -3832,3 +3832,17 @@ repo scritto con altre parole.
 - **Verifica:** `test_instradamento_agenti.py`: 90 test verdi (87 prima); i due test sul relay accodato falliscono sul codice di main. Forma letta in una trascrizione vera del 5/12: 37 relay come `queued_command`, 162 come riga `user` con `isMeta`, il primo come riga `user`.
 - **Decisioni:** nodo nuovo R-171 invece di dentro R-160, perché R-160 misura l'avanzamento e questo è un difetto del cancello di R-100.
 - **Questioni aperte:** un allegato `queued_command` con `prompt` in forma diversa da stringa o blocchi `text` non si legge e il cancello resta chiuso; la deroga resta l'uscita, se il classificatore la concede.
+
+### MS-0332 · 2026-12-05 · R-170: le citazioni rientrate sotto un elenco non stampano più il segno `>`
+
+- **Data:** 2026-12-05
+- **PR:** #663
+- **ADR:** —
+- **Nodo:** R-170
+- **Temi:** booklet typst citazione blockquote elenco enumerazione md_to_typ pdf
+- **Origine:** la ricerca R-169 (PR #658) ha trovato di passaggio 38 righe con il `>` di citazione stampato letterale nei PDF dell'arco 07 del 3/12 (SERATA p. 12, VOLUME pp. 37, 38 e 264). Il coordinatore ha aperto il nodo il 5/12.
+- **Testo:** `md_to_typ` riconosceva la citazione solo a inizio riga. Quelle rientrate sotto una voce d'elenco (`  > …`) venivano assorbite dalla voce o dal paragrafo, e il segno restava nel testo. Ora il ramo blockquote e la regex `_BLOCCO` le riconoscono anche rientrate. Dopo un riquadro la voce numerata porta il numero del sorgente: in Typst un blocco a colonna 0 chiude l'enumerazione, e la voce successiva ripartirebbe da 1.
+- **Trovato nel repo:** `scripts/export_booklet_typst.py` · `scripts/tests/test_citazioni_rientrate.py` · `08_La Battaglia Di Hammerfist/ERRATA-ARC08-DESCRIZIONE-EPICA.md` (caso reale della numerazione, fuori dai manifest)
+- **Verifica:** sul sorgente Typst dei 23 manifest (`--all`), vecchio contro nuovo: segni `>` stampati da 77 a 0; cambiano tre booklet (ARC07 SERATA-RESURREZIONE da 5 a 0, SESSIONE-TERROS da 29 a 0, VOLUME-ARCO da 43 a 0). PDF ricompilati con typst: 0 segni, pagine invariate (VOLUME 293, SERATA 182, TERROS 66), in `/mnt/project-files/r170-citazioni-2026-12-05/`. Il verificatore (`review:bug-hunter`) ha contato 221 righe rientrate con `>` nel corpus: l'uscita cambia in 16 file, 3 dei quali nei manifest, e sono tutte citazioni vere. I 7 test nuovi passano; la numerazione dopo il riquadro l'ha trovata il verificatore, non il primo giro di test.
+- **Decisioni:** si corregge nel motore (`md_to_typ`) e non nei sorgenti markdown, perché il rientro sotto una voce d'elenco è markdown valido e lo scrivono gli autori; nessuna modifica al tema.
+- **Questioni aperte:** divergenza nota da CommonMark: una riga rientrata di quattro o più spazi dentro un paragrafo semplice ora diventa riquadro, mentre CommonMark la tratta come continuazione; nessun caso in un file da stampare. `PG/Artefatti/Ring of Chaotic Illumination.md` (fuori dai manifest) era sbagliato prima e resta sbagliato in modo diverso. Il numero MS-0332 è provvisorio se #658 o altre PR in volo prendono prima il successivo: si rinumera al merge.
