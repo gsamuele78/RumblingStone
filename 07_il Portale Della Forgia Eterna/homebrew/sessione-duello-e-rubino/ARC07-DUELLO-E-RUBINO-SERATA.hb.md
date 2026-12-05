@@ -93,7 +93,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 # Il foglio della serata
 
-Una pagina sola, da tenere aperta accanto allo schermo. Non aggiunge niente al master: dice dove guardare. cap. IV è cap. IV, «Il Ritorno a Hammerfist» è `ARC07-DEF-5-RITORNO-HAMMERFIST.md`.
+Una pagina sola, da tenere aperta accanto allo schermo. Non aggiunge niente al master: dice dove guardare. cap. IV è il master del viaggio di mille anni, «Il Ritorno a Hammerfist» quello del ritorno a Hammerfist.
 
 **Si comincia così.** Leggi il box di «Dove siamo», in testa al volume. Poi tira i danni della deflagrazione di Artemis su Skullcrusher: prima la resistenza agli incantesimi, 22, se al tavolo non è stata tirata; niente immagini, perché *immagine speculare* non c'è ancora (cap. I §2). Descrivi il colpo, poi fissa con il tavolo dove sta ognuno: i PG sul camminamento est vicino al torrione di sinistra, la torre est di M7-B; la torre nord, con la balestra runica, a circa 20 m; il drago e le due viverne a circa 50 m d'altezza, gli hobgoblin sulle scale e sul camminamento, l'ariete al portone, il re nel cortile. Poi iniziativa. Il drago non ha ancora agito: al suo primo turno la Presenza (Volontà CD 26, Thorik non tira), che si tira prima di risolvere l'attacco, poi il soffio.
 
@@ -219,8 +219,8 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > master: dice **quale paragrafo aprire, quando, per quanto**, e cosa
 > annotare. Per l'ordine della serata vale questa regia; per le regole vince il
 > master, e prima ancora vince lo stato della campagna. cap. IV è
-> cap. IV, «Il Ritorno a Hammerfist» è
-> `ARC07-DEF-5-RITORNO-HAMMERFIST.md`.
+> il master del viaggio di mille anni, «Il Ritorno a Hammerfist» quello del ritorno a
+> Hammerfist.
 >
 > **Stasera**. Si riparte nel mezzo
 > dell'assedio, dal colpo di Artemis che ha preso il drago a 72 m. Si gioca il

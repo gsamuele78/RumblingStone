@@ -4,8 +4,8 @@
 > master: dice **quale paragrafo aprire, quando, per quanto**, e cosa
 > annotare. Per l'ordine della serata vale questa regia; per le regole vince il
 > master, e prima ancora vince lo stato della campagna. `DEF-4` è
-> `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, `DEF-5` è
-> `ARC07-DEF-5-RITORNO-HAMMERFIST.md`.
+> il master del viaggio di mille anni, `DEF-5` quello del ritorno a
+> Hammerfist.
 >
 > **Stasera** `[CANONE GIOCATO 2026-11-20]`. Si riparte nel mezzo
 > dell'assedio, dal colpo di Artemis che ha preso il drago a 72 m. Si gioca il
