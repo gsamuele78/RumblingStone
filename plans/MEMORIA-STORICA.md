@@ -3780,7 +3780,19 @@ repo scritto con altre parole.
 - **Decisioni:** il controllo guarda i verificatori, non tutti i 156 script: uno script senza `--check` né canale è una libreria o un generatore, e l'elenco di tutti darebbe 68 voci senza un esito da misurare. `ESENTI_CI` è vuota: le 11 voci restanti non hanno una ragione scritta, e una ragione inventata non si mette. Il job `verificatori-regole` è a parte perché `verifica_scheda` pesa 4 minuti, e nel job `validate` sarebbe andato sul percorso critico.
 - **Questioni aperte:** le 11 voci fuori da CI e dal registro (`claudeignore_deny`, `contatore_token`, `incorpora_immagini_artefatti`, `memoria_coda`, `misura_box_telecomando`, `misura_contesto`, `misura_ripetizioni_frasi`, `provenienza_immagini`, `raccogli_casi_agenti`, `regole_claude`, `voto_scrittura`) stanno a DM e coordinatore: ciascuna entra in CI, va nel registro, o ha la sua ragione in `ESENTI_CI`. Il passo `tools_manifest --ci` è non bloccante e lo resta finché la lista non è vuota. ADR-0124 ora è accettata: la sua misura per la parte di autocorrezione col messaggio libero non è ancora fatta. Il job `verificatori-regole` è in canale testing: la sua promozione a stable richiede 14 giorni e 10 esecuzioni su `main`, e non è ancora misurata.
 
-### MS-0328 · 2026-12-05 · R-036: la PR di rilascio 1.1.0, e il confronto con la 1.0.0
+### MS-0328 · 2026-12-05 · R-147: Regiarix «Black young adult» e Abithriax «Red young adult» anche su main
+
+- **Data:** 2026-12-05
+- **PR:** #656
+- **ADR:** ADR-0149
+- **Nodo:** R-147
+- **Temi:** canone draghi regiarix abithriax young-adult state sincronia s7
+- **Origine:** richiesta del coordinatore del 2026-12-05 dopo il rosso di `sincronia_giocato --dopo-merge` (S7) sul riallineo #655; il canone era già deciso, nessuna card.
+- **Testo:** Regiarix è giovane adulto (scelta del DM del 15/11, `saarvith-regiarix-cr13.md`, allineato dal custode il 3/12 sul ramo di gruppo) e Abithriax è young adult (canone del 3/12); Jfs l'ha confermato il 5/12. Su main la riga dei draghi di `campaign/state.md` §3 diceva ancora «Black young» e il Benchmark di `abithriax-drago-rosso-cr15.md` «Red adult»: tenere le due righe nel riallineo dava l'errore opposto. Corrette le due righe.
+- **Verifica:** `render_state --check` e `validate_state` verdi; l'impronta delle creature rigenerata (`senza_note` di Abithriax 6096 → 6109); il riallineo si rilancia dopo il merge.
+- **Questioni aperte:** nessuna.
+
+### MS-0329 · 2026-12-05 · R-036: la PR di rilascio 1.1.0, e il confronto con la 1.0.0
 
 - **Data:** 2026-12-05
 - **PR:** —
