@@ -3805,3 +3805,17 @@ repo scritto con altre parole.
 - **Verifica:** `milestone_pronte.py`: M1 pronta. Confronto con `v1.0.0`: `dm.py` guadagna `prosa`, `sistemi` e l'azione `maps pianta`, non perde comandi; gli schemi in `scripts/schemas/` hanno 714 righe aggiunte e 2 tolte, e le due tolte sono una riga di enum che si riscrive (`schede` più `carte`); nessuna rottura della superficie pubblica. Il server MCP (`scripts/mcp_server.py`) dichiarava ancora `1.0.0` in `serverInfo`: ora legge `dmcore.__version__`, una sola fonte (rilievo di Sourcery sulla #657). `release_plan.py` dice «non dice mai 1.1.0 sulla linea principale» finché la PR non è unita, come previsto. #651 e #652 non toccano `CHANGELOG.md` della radice: non entrano nella 1.1.0 se non per la data e vanno sotto «Non rilasciato».
 - **Decisioni:** nessuna rottura, quindi 1.1.0 e non 2.0.0 (R-036). Il tag lo crea il workflow Release all'unione; la card a Jfs viene prima (MS-0171).
 - **Questioni aperte:** la card a Jfs; la data se l'unione slitta; 19 verificatori su 68 fuori da CI (R-161).
+
+### MS-0330 · 2026-12-05 · R-171: il cancello degli agenti legge «Nodo:» nei relay arrivati dopo l'avvio
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-171
+- **Temi:** hook cancello agenti nodo relay trascrizione queued_command
+- **Origine:** il thread di R-169 non poteva fare push: la riga «Nodo:» gli era arrivata con un relay del coordinatore a thread già avviato, il cancello non la vedeva e il classificatore negava la deroga.
+- **Testo:** un messaggio che arriva mentre il thread lavora (relay del coordinatore o riga della persona) la trascrizione lo scrive come `type: "attachment"` con `attachment.type` uguale a `queued_command` e il testo in `prompt`, non come riga `type: "user"`. `_testo_del_prompt` ora legge anche quella forma, con lo stesso filtro di prima per sottoagenti e `tool_result`; il filtro veloce prima di `json.loads` accetta anche `"queued_command"`. Vale per «Nodo:» e per «Catena:».
+- **Trovato nel repo:** `scripts/instradamento_agenti.py` · `scripts/tests/test_instradamento_agenti.py` · `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`
+- **Verifica:** `test_instradamento_agenti.py`: 90 test verdi (87 prima); i due test sul relay accodato falliscono sul codice di main. Forma letta in una trascrizione vera del 5/12: 37 relay come `queued_command`, 162 come riga `user` con `isMeta`, il primo come riga `user`.
+- **Decisioni:** nodo nuovo R-171 invece di dentro R-160, perché R-160 misura l'avanzamento e questo è un difetto del cancello di R-100.
+- **Questioni aperte:** un allegato `queued_command` con `prompt` in forma diversa da stringa o blocchi `text` non si legge e il cancello resta chiuso; la deroga resta l'uscita, se il classificatore la concede.
