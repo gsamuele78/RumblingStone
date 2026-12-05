@@ -720,6 +720,12 @@ class Hook(unittest.TestCase):
         r = subprocess.run([sys.executable, str(SCRIPT), "--bozza-corpo", "--radice", str(REPO)], capture_output=True, text=True, cwd=d, timeout=60)
         self.assertIn("Jfs chiede un riassunto in testa", r.stdout)
         self.assertNotIn("corpo-pr, template", r.stdout)
+        # una riga di tabella del CHANGELOG dà solo la colonna «cosa»
+        (Path(d) / "plans" / "CHANGELOG.md").write_text("| 2026-12-05 | PIANO-X | Il riassunto in testa. | `a.py` | nota |\n")
+        g("add", "."); g("commit", "-qm", "tabella\n\nNodo: R-042")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--bozza-corpo", "HEAD~1", "--radice", str(REPO)], capture_output=True, text=True, cwd=d, timeout=60)
+        self.assertIn("\nIl riassunto in testa.\n", r.stdout)
+        self.assertNotIn("PIANO-X", r.stdout)
 
     def test_altri_comandi_passano(self):
         d = self._repo("modifica")

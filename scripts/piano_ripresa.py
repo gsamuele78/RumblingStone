@@ -1051,7 +1051,11 @@ def bozza_corpo(d: Path, base: str = "origin/main") -> str:
         if area is None:
             area = "arco o modulo " + f.split("/")[0] if "/" in f and f[:2].isdigit() else ("radice del repo" if "/" not in f else f.split("/")[0])
         conta[area] = conta.get(area, 0) + 1
-    cosa = [x.lstrip("-* ").strip() for x in aggiunte("plans/CHANGELOG.md") if x.startswith(("-", "*", "|"))]
+    def _testo(x):
+        # una riga di tabella del CHANGELOG (| data | piano | cosa | file | note |) dà solo la colonna «cosa»
+        celle = [c.strip() for c in x.strip().strip("|").split("|")]
+        return celle[2] if x.startswith("|") and len(celle) >= 3 else x.lstrip("-* ").strip()
+    cosa = [_testo(x) for x in aggiunte("plans/CHANGELOG.md") if x.startswith(("-", "*", "|"))]
     ms = aggiunte("plans/MEMORIA-STORICA.md")
     ms_id = next((m.group(0) for x in ms for m in [re.search(r"MS-\d{4}", x)] if m), "MS-NNNN")
     origine = [re.sub(r"^-\s*\*\*Origine:\*\*\s*", "", x) for x in ms if x.startswith("- **Origine:**")]
