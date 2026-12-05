@@ -481,7 +481,7 @@ def conta_adr(root: "Path | None" = None) -> int:
     if not cartella.is_dir():
         return 0
     return sum(1 for f in cartella.iterdir()
-               if (m := FILE_ADR.match(f.name)) and m.group(1) != "0000")
+               if f.is_file() and (m := FILE_ADR.match(f.name)) and m.group(1) != "0000")
 
 
 def adr_nel_readme(root: "Path | None" = None) -> list[dict]:

@@ -86,8 +86,9 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `lessico_regole.py casi` valida ogni caso (oggetto con `termine`) e dice… | ✅ |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `ARCHITETTURA.md` portata da «ultimo ADR citato 0157» a 0169 (ultimo su… | ✅ |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `derive_statblocks.py` su una cartella o su un file che non c'è e… |  |
+| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `derive_statblocks.py` su una cartella o su un file che non c'è e… | ✅ |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: guida nuova ai cancelli delle regole (conformità delle schede,… | Jfs: verificare cosa c'è nelle guide, in che dettaglio, e completarle. Prima, nelle due guide dei plugin, `--fatti` di `verifica_scheda`, `lessico_regole.py` e… |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: il «N ADR» del README si misura (`validate_docs.py --readme-adr`, anche… | Scelta di Jfs sulla card del 5/12: «Numero vero più controllo in CI». Conto: file `plans/adr/ADR-NNNN-*.md` senza il template ADR-0000. `milestone_pronte.py`:… |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | ADR-0119, ADR-0120, ADR-0121 da proposta ad accettata: le regole PF1e del cance… | Attuate su main con le PR #363 e #365. Verifica: `conformita_statblocchi --cancello-moduli` 0, `sistemi --check` 0 problemi, `validate_lingua` senza refusi,… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-04 | PIANO-RIPRESA-ORCHESTRATA | R-152, terzo seguito: le bozze per scelta non ricevono il via e la CI del ramo… | Al primo giro dopo la #630 la sveglia proponeva il via per #424, #559 e #601, tenute in bozza da Jfs, e credeva alla CI verde di `list_prs` per la #629, rossa… |
 | 2026-12-04 | LEVEL-DESIGN-E-INQUADRATURA | D4 annullato per scelta di Jfs: i 12 file di `campaign/ai-media-prompts/` torna… | Jfs, 4/12: «ripristina tutto altrimenti allucini di più». Revert del solo commit 76d76b8b. Restano com'erano ADR-0015 §5 (divieto di `by <nome>` e artisti vive… |
 | 2026-12-03 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-016, ADR-0160 segnata «superata in parte» da ADR-0168 e questione aperta di A… | Restano validi Headroom scartata e la finestra di compattazione; superati il piano A/B di Serena e la stima di 3,6k token fissi (costo reale circa +53). Solo d… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, Modal e Lightning escono dall'orchestratore (chiedono la carta), Kaggle… | Restano Kaggle e ZeroGPU; cancellata la cartella delle app Modal; 43 test verdi; prova vera su Kaggle con un kernel minimo, esito completo |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 322 voci, l'ultima MS-0322 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 323 voci, l'ultima MS-0323 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

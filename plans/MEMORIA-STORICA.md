@@ -3713,3 +3713,16 @@ repo scritto con altre parole.
 - **Verifica:** prima, citato 0157 e su disco 0169, tre ADR non citati su dodici; dopo, citato 0169. `validate_docs.py --sorgenti` verde. `validate_prosa.py --documenti`: un rilievo, il numero annunciato, 4 occorrenze come prima (una mia, «tre punti», tolta).
 - **Decisioni:** ADR-0164 (assedio di Rethmar, Day 43) è canone dell'arco 09 e non tocca il disegno del repo: non citato. L'indicatore conta il numero più alto citato, quindi citare 0169 basta; le altre righe sono comunque lette dagli ADR.
 - **Questioni aperte:** ADR-0165, 0166, 0167 sono ancora «proposta»: la sezione li descrive come sono nel codice, e va riletta quando cambiano stato. Il cancello controlla che un ADR sia citato, non che la descrizione sia giusta.
+
+### MS-0323 · 2026-12-05 · R-030: i casi del lessico e il conteggio degli ADR non cadono su dati storti
+
+- **Data:** 2026-12-05
+- **PR:** #650
+- **ADR:** —
+- **Nodo:** R-030
+- **Temi:** lessico_regole casi validate_docs conta_adr traceback CHANGELOG colonne
+- **Origine:** il verificatore ha trovato tre difetti piccoli. `lessico_regole.py casi` con `{"casi":[1,"a",null]}` dava `TypeError` e con `{"casi":[{}]}` dava `KeyError`, perché `carica_casi` controllava solo che `casi` fosse una lista. `conta_adr` contava anche una cartella chiamata `ADR-0003-x.md`. La riga di CHANGELOG di MS-0321 aveva 4 colonne invece di 5, senza l'esito.
+- **Testo:** `carica_casi` valida ogni elemento (oggetto con `termine` stringa non vuota), dice l'indice del caso ed esce con 2; `conta_adr` conta solo i file; la riga di MS-0321 ha la colonna dell'esito. Quattro test nuovi, scritti prima e visti rossi.
+- **Verifica:** test dei due file verdi; `check_plans_discipline.py` verde.
+- **Decisioni:** la riga a 4 colonne era di questo ramo (introdotta dopo bdc31dd6), quindi corretta qui. `--readme-adr --json` non toccato, non richiesto.
+- **Questioni aperte:** nessuna.

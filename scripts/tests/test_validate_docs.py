@@ -529,6 +529,13 @@ class TestNumeroAdrNelReadme(unittest.TestCase):
             r = self._radice(tmp, 3, "x\n", extra=("README.md", "ADR-12-corto.md"))
             self.assertEqual(vd.conta_adr(r), 3)
 
+    def test_una_cartella_con_nome_da_adr_non_conta(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, 3, "x\n")
+            (r / "plans" / "adr" / "ADR-0099-cartella.md").mkdir()
+            self.assertEqual(vd.conta_adr(r), 3)
+
     def test_verde_quando_il_numero_torna(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:

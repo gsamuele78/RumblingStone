@@ -572,6 +572,15 @@ def carica_casi(file: Path) -> list[dict] | None:
         print(f"lessico: {file} è un JSON ma manca la chiave «casi» (una lista di casi)",
               file=sys.stderr)
         return None
+    for i, c in enumerate(dati["casi"]):
+        if not isinstance(c, dict):
+            print(f"lessico: {file}, caso {i}: non è un oggetto (ogni caso è un oggetto JSON "
+                  f"con almeno «termine»)", file=sys.stderr)
+            return None
+        if not isinstance(c.get("termine"), str) or not c["termine"].strip():
+            print(f"lessico: {file}, caso {i}: manca «termine» o non è una stringa",
+                  file=sys.stderr)
+            return None
     return dati["casi"]
 
 

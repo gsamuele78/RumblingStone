@@ -275,6 +275,24 @@ class TestCasiConFileSbagliato(unittest.TestCase):
         self.assertEqual(codice, 2)
         self.assertIn("«casi»", testo)
 
+    def test_un_caso_che_non_e_un_oggetto_dice_quale(self):
+        codice, testo = self.lancia('{"casi": [1, "a", null]}')
+        self.assertEqual(codice, 2)
+        self.assertIn("caso 0", testo)
+        self.assertNotIn("Traceback", testo)
+
+    def test_un_caso_senza_termine_dice_quale(self):
+        codice, testo = self.lancia('{"casi": [{"termine": "ok"}, {}]}')
+        self.assertEqual(codice, 2)
+        self.assertIn("caso 1", testo)
+        self.assertIn("termine", testo)
+        self.assertNotIn("Traceback", testo)
+
+    def test_un_termine_non_stringa_si_dice(self):
+        codice, testo = self.lancia('{"casi": [{"termine": 5}]}')
+        self.assertEqual(codice, 2)
+        self.assertIn("caso 0", testo)
+
     def test_un_file_che_non_esiste_si_dice(self):
         codice, testo = self.lancia(None)
         self.assertEqual(codice, 2)
