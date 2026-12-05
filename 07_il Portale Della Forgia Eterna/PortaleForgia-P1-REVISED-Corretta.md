@@ -662,7 +662,7 @@ Possibili risposte e reazioni Moradin:
 
 **Bonus Immediati:**
 
-- **+4 Carisma** (potenziamento)
+- **Carisma: nessun bonus all'indossare.** Il **+4 Carisma** arriva al rito dello Smeraldo, nel Piano della Terra (`ARC07-DEF-1`, scelta B) `[CANONE — DM 2026-12-05, scelta di Jfs]`; fino ad allora Thorik ha CAR 9
 - **Immunità Paura** (magica e naturale)
 - **Scurovisione Migliorata:** 36 metri (anche se già 18m per nano)
 - **Aura di Comando:** 1/giorno, *Command* (CD 15) come capacità soprannaturale (CL 13)
@@ -677,7 +677,7 @@ Possibili risposte e reazioni Moradin:
 
 **Aggiornamento Statistiche Thorik:**
 
-- **CAR:** 8 → 12 (+4 Corona)
+- **CAR:** 9, invariato (il +4 arriva al rito dello Smeraldo, 9 → 13) `[CANONE — DM 2026-12-05]`
 - **DES:** 10 → 8 (-2 Corona)
 - **Nuova CA:** 22 → 21 (-1 per DES ridotta)
 

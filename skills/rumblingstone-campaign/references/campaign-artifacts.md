@@ -90,7 +90,7 @@ Forged by Moradin from a shard of creation — not merely a crown of power but "
 - **Material:** Adamantine and deep crystal
 - **Alignment:** Lawful Good
 - **Prerequisites:** Dwarf or Half-Dwarf, BAB +5, True Faith in Moradin OR bonded with Aegis Fang
-- **Costs paid by the bearer:** −2 DEX and +4 CHA on wearing it, and it cannot be removed voluntarily (opened only to set the Emerald) — DM 2026-09-04; −2 DEX / +2 CON from the Ritual 3 pledge. DEX 10 → 8 → 6
+- **Costs paid by the bearer:** −2 DEX on wearing it, and it cannot be removed voluntarily (opened only to set the Emerald) — DM 2026-09-04; −2 DEX / +2 CON / +4 CHA from the Emerald rite (Ritual 3 pledge; CHA 9 → 13, DM 2026-12-05). DEX 10 → 8 → 6
 - **Four stages** (player + DM page each): S0 worn · S1 Topaz · S2 Emerald (**today**) · S3 Ruby (enters at Ritual 4; the Crown completes after its single use, on arrival in 1372)
 
 ### Active Powers (Currently Available)

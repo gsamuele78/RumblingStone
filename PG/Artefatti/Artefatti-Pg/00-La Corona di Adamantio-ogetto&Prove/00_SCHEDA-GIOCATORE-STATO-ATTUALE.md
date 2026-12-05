@@ -38,8 +38,7 @@ la Pietra e il Sangue. La Corona è intera, e parla.*
 | ⭐ **Manto di Pietra e Spirito** (Sop) | **Mente Vuota** permanente (immune al mentale **e** alla divinazione, **ovunque, anche staccato da terra**); **RD 5/epico e male**: la supera solo un'arma insieme epica e malvagia; in un Nodo Terrestre **1/mese Comunione** (LI 20°, 1 round) | **Rit. 3** |
 | ⭐ **Senzienza** | **Int 16 · Sag 17 · Car 18 · Ego 20**. La Corona è sveglia: vuole la montagna, non te. Consiglia, commenta, tace; non ti comanda. Se Thorik ha donato a Hella, è **calda** e ha già una cosa da dire su di lui; se ha rifiutato, è **fredda** (informazioni e non commenti) finché non rischierà qualcosa di suo | Rit. 4 |
 
-**Quello che ti ha dato dal primo giorno** *(insieme al +4 CAR, da quando l'hai
-indossata)*: immunità alla paura, magica e naturale · Scurovisione 36 m ·
+**Quello che ti ha dato dal primo giorno** *(il +4 CAR non è di questa fase: arriva al rito dello Smeraldo)*: immunità alla paura, magica e naturale · Scurovisione 36 m ·
 **Aura di Comando** 1/giorno (Comando CD 15, Sop, LI 13°) · **Guida di Moradin**
 1/giorno: senti da che parte sta ciò che la Corona cerca; finché manca una gemma, è quella *(fonte: pagina
 `03_Corona_3_Gemme.html`)*.
@@ -69,8 +68,8 @@ si era perso in tutte le schede successive)*
 
 | Quando | Effetto permanente | Fonte |
 |---|---|---|
-| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **+4 CAR** · **non è più rimovibile volontariamente**, nemmeno con tutte e tre le gemme (salvo *Rimuovere Maledizione* CD 25) — ✅ confermato DM 2026-09-04 e 2026-12-03; si è aperta **solo** per incastonare lo Smeraldo | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
-| **Al rito dello Smeraldo** (2026-07-31) | **−2 DES** e **+2 COS** — il Peso del Mondo accettato nel corpo | `ARC07-DEF-1` §9, Opzione B |
+| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **non è più rimovibile volontariamente**, nemmeno con tutte e tre le gemme (salvo *Rimuovere Maledizione* CD 25) — ✅ confermato DM 2026-09-04 e 2026-12-03; si è aperta **solo** per incastonare lo Smeraldo | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
+| **Al rito dello Smeraldo** (2026-07-31) | **−2 DES**, **+2 COS** e **+4 CAR** — il Peso del Mondo accettato nel corpo; prima di questo rito il CAR è 9 `[CANONE — DM 2026-12-05]` | `ARC07-DEF-1` §9, Opzione B |
 
 **Il conto, in chiaro — e attenzione a non leggerlo come un malus solo.**
 
@@ -83,7 +82,7 @@ si era perso in tutte le schede successive)*
 
 Quindi **−2** a CA, Riflessi, iniziativa e prove di DES rispetto alla scheda di
 partenza — **non −6**: quel 6 è il *punteggio* che ti resta, non il malus.
-In cambio: **+4 CAR** (8 → 12) e **+2 COS** (pf massimi **+1/DV**, Tempra **+1**).
+In cambio: **+4 CAR** (9 → 13, al rito) e **+2 COS** (pf massimi **+1/DV**, Tempra **+1**).
 
 **La terza incastonatura** non è più fredda: il Rubino si è acceso, vi ha
 riportati a casa ed è stato speso. Il suo posto non è vuoto e la Corona è intera.
@@ -151,12 +150,11 @@ nell'audit del 2026-09-25: questa nota era rimasta alla stesura v1.)*
 `PortaleForgia-P1-REVISED-Corretta.md` — il beat in cui Thorik prende la Corona
 dal trono — elenca fra le **Limitazioni**: *«−2 Destrezza (peso e restrizione
 movimenti testa)»*, e sotto scrive perfino il ricalcolo: **DES 10 → 8**,
-**CA 22 → 21**, **CAR 8 → 12**. Quel blocco **non è mai stato riportato** in
+**CA 22 → 21**, **CAR 8 → 12** (il +4 CAR, poi spostato al rito dello Smeraldo, CAR 9 → 13, `[CANONE — DM 2026-12-05]`). Quel blocco **non è mai stato riportato** in
 nessuna delle schede successive (né qui, né nella `02_Corona_2_Gemme*.html`, né
 nella matrice delle versioni), che elencano solo i bonus. Reintegrato nella
 tabella «Quello che la Corona ti è costato» qui sopra.
-✅ **Decise dal DM il 2026-09-04.** Valgono entrambe, come stanno scritte in P1:
-il **+4 CAR** e la **non-rimovibilità**. Con una precisazione che il modulo non
+✅ **Decise dal DM il 2026-09-04.** Vale la **non-rimovibilità**, come sta scritta in P1; il **+4 CAR** invece non è di questa fase e arriva al rito dello Smeraldo (2026-12-05). Con una precisazione che il modulo non
 aveva: *«la Corona non è rimovibile **volontariamente**; si è rimossa solo per
 incastonare la gemma di Smeraldo»*. Non è una maledizione che resiste a tutto —
 è che **Thorik non se la toglie**, e l'unica volta che è uscita dalla testa è

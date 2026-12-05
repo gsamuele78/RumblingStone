@@ -28,8 +28,8 @@ ignorati:
 # Il confronto per *tipo* non basta: Thorik ha DUE −2 DES, dalla Corona indossata
 # e dal rito, e cancellandone uno il tipo resterebbe coperto dall'altro.
 #
-# P1 scrive anche «CAR: 8 → 12 (+4 Corona)», e qui NON è attestato: è lo stesso
-# +4 CAR che DEF-1 (D84) mette sul rito. Il canone giocato ne conta uno solo
+# P1 scriveva «CAR: 8 → 12 (+4 Corona)»; dal 2026-12-05 (scelta di Jfs) il +4
+# CAR è solo del rito dello Smeraldo (DEF-1, D84), e P1 non lo dà più. Il canone giocato ne conta uno solo
 # (state.yaml del ramo di gruppo: «+4 CAR» in tutto; scheda giocatore della
 # Corona: «8 → 12»), e la scheda lo tiene col rito come state.yaml.
 fonti_primarie:
