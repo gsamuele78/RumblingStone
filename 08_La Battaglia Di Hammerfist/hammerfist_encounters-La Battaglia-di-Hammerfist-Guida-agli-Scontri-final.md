@@ -871,22 +871,22 @@ DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
 
 **AZIONI INIZIALI RUMBLING STONES** *(proposte: decide il giocatore, e valgono i numeri della sua scheda)*:
 
-**THORIK (guerriero 13, Corona di Adamantio, Aegis Fang):**
+**THORIK (guerriero 14, Corona di Adamantio, Aegis Fang)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
 - **Aura della Forgia Eterna** (Corona, Rituale 4): 1/settimana, +4 di morale ai nani entro 30 m. Se l'ha già spesa nella battaglia antica, dove la prima volta dura fino all'alba, questa settimana non c'è: conta il tempo di Thorik, per cui sono passati pochi giorni, non i mille anni del mondo `[CANONE — DM 2026-11-04, P16]`. La «Presenza Regale +6 a 18 m» della prima stesura non è un potere della Corona.
 - **Aegis Fang** (+2 Ritornante *Dragondoom*, 1d10): un bersaglio per attacco. Lanciata vale come arma da lancio improvvisata (−4, incremento 3 m, gittata massima 15 m: SRD) e torna in mano.
 - **Movimento:** si mette davanti a Re Thorek.
 
-**HELLA (ranger 1 / druida 12, Ibrido Treant):**
+**HELLA (ranger 1 / druida 13, Ibrido Treant)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
 - **Evocare alleato naturale V:** 1d4+1 lupi crudeli (dalla lista di 3°: SRD), oppure un solo alleato della lista di 5°.
-- **Pelle coriacea:** +5 all'armatura naturale (LI 12: SRD).
+- **Pelle coriacea:** +5 all'armatura naturale (LI 13: SRD; il tetto di *Pelle coriacea* è +5 dal 12°).
 - **Movimento:** controllo del campo. *Intralciare* qui non prende: nella caverna non ci sono piante (SRD).
 
-**TORDEK (guerriero 4 / monaco 9):**
-- **Raffica di colpi** sul bugbear più vicino; **Pugno stordente** con TS su Tempra, CD 16 + mod. di Sag della sua scheda (SRD).
+**TORDEK (guerriero 4 / monaco 10)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
+- **Raffica di colpi** sul bugbear più vicino; **Pugno stordente** con TS su Tempra, CD 17 + mod. di Sag della sua scheda (SRD: 10 + ½ del livello del personaggio, 14 → +7; con Sag 18, CD 21).
 - **Movimento:** attraversa il campo con Acrobazia.
 
-**ARTEMIS (warlock 13, Anello dell'Illuminazione Caotica):**
-- **Deflagrazione occulta 6d6** (dal dono del 2026-09-25, `campaign/state.md` §1) `[Private source — Complete Arcane]`.
+**ARTEMIS (warlock 14, Anello dell'Illuminazione Caotica)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
+- **Deflagrazione occulta 7d6**: 6d6 al 13° dopo il Dono del 2026-09-25 (`campaign/state.md` §1 del ramo di gruppo, ARC08-11 r.33), +1d6 al 14°; 8d6 se il Dono non è stato versato `[Private source — Complete Arcane]`.
 - **Oscurità:** dentro la *luce del giorno* permanente dell'Apparizione si annulla dove le due aree si toccano (SRD *Daylight*). Artemis è umano: se la scheda non ha *Vista del Diavolo*, nel buio che crea non vede.
 - **Movimento:** vola con le Ali d'Ombra (18 m).
 
@@ -912,7 +912,7 @@ CONTRATTACCO COORDINATO (Round 12-13)
          VELOCITÀ SUPERIORE
 
 🟠🟠 HOBGOBLIN 🟠🟠 → RITIRATA
-    ↗️ [ARTEMIS] DEFLAGRAZIONE 6d6
+    ↗️ [ARTEMIS] DEFLAGRAZIONE 7d6
        SUI FUGGITIVI
 
 🟡🟡 ORCHI 🟡🟡 → ULTIMA CARICA
@@ -927,7 +927,7 @@ CONTRATTACCO COORDINATO (Round 12-13)
 - **Thorik:** guida la carica nanica; Aegis Fang colpisce un bersaglio per attacco
 - **Monaco:** Intercetta fuggitivi, Stunning Fist in serie
 - **Hella:** *muro di pietra* sulla porta di mithral, l'unico varco (MAPPA 5), per tagliare la fuga; gli animali evocati a finire
-- **Artemis:** Deflagrazione occulta 6d6 sui fuggitivi; ad area solo con l'invocazione di forma che la sua scheda abbia
+- **Artemis:** Deflagrazione occulta 7d6 sui fuggitivi; ad area solo con l'invocazione di forma che la sua scheda abbia
 
 ### **ROUND 12-15: L'ARRIVO DI GRIMJAW** *(corno al round 11, ingresso al round 12)*
 
@@ -1106,7 +1106,7 @@ BATTAGLIA AEREA (Altitudine 30-60m)
 - **Thorik:** Aegis Fang lanciata arriva al massimo a 15 m (arma da lancio improvvisata, SRD): contro un drago a 30-45 m non arriva. Serve volare (una pozione di *volare*) o aspettare che scenda. Quando lo raggiunge, il castigo *Dragondoom* è suo: 3/giorno contro draghi Grandi o più, +2d6 contro Fauci, che è Enorme (`campaign/state.md` del ramo di gruppo, artefatti: «3/day smite vs Large+ dragons, +1d6 per size above Medium», D14) [Private source — Magic Item Compendium]
 - **Hella:** *invocare il fulmine*, 3d10 a fulmine nella tempesta (3d6 fuori), gittata media (SRD)
 - **Monaco:** Readied action per colpire drago se scende troppo
-- **Artemis:** Deflagrazione occulta 6d6 sul cavaliere, gittata 18 m `[Private source — Complete Arcane]`
+- **Artemis:** Deflagrazione occulta 7d6 sul cavaliere, gittata 18 m `[Private source — Complete Arcane]`
 
 **L'INVIATA DELLA FORESTA (Round 1-2)** `[CANONE — DM 2026-10-19, D16]`: Lythiel Alar-Wen (`Bestiario/png/Lythiel/Lythiel.md`) cavalca coi gufi, ma non è dei ranger di Lunapiena: è l'inviata della Foresta Sacra. In Sessione 4 riconosce Hella, canone del ramo di gruppo (`campaign/state.md`, tabella dei PNG: «Direct recognition during Hammerfist Battle Sessione 4»). La Ghianda la consegna dopo, alla Cerimonia (`Cerimonia-delle-100-Asce.md` §3.2). Il suo gufo, Inathiel (`Lythiel.md`), si gioca con `Bestiario/mostri/gufo-gigante-celestiale-cr6.md` `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`. La sua scheda dice che atterra vicino a Hella: il box la fa posare sul bastione.
 
