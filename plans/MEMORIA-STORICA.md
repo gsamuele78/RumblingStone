@@ -3926,7 +3926,7 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (48 test). Il nuovo run a secco su GitHub è ancora da fare.
 - **Questioni aperte:** dopo la correzione restano da vedere sul run vero i passi successivi (fetch della destinazione, PR, auto-merge); il nodo R-138 resta aperto fino a `behind_by` 0.
 
-### MS-0340 · 2026-12-05 · R-007 lotto A in bozza: la catena composta a strati
+### MS-0339 · 2026-12-05 · R-007 lotto A in bozza: la catena composta a strati
 
 - **Data:** 2026-12-05
 - **PR:** —
