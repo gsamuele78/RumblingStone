@@ -3690,7 +3690,7 @@ repo scritto con altre parole.
 ### MS-0321 · 2026-12-05 · R-161: ogni script e ogni test ha una prova di esecuzione in CI
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #654
 - **ADR:** ADR-0170
 - **Nodo:** R-161
 - **Temi:** ci copertura script test esecuzione bash-n shellcheck esenzioni coverage promozione testing varianti_stampa
