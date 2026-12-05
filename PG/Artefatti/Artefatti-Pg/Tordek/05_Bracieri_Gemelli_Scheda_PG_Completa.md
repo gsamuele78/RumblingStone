@@ -63,7 +63,7 @@ La presenza della Terra stabilizza la furia del Fuoco, mentre il Fuoco infonde e
         *   1 carica: **+2d6 danni da forza**.
         *   2 cariche: **+3d6 danni da forza**.
         *   3 cariche: **+4d6 danni da forza**.
-    *   **Ricarica:** Se ottieni un **18-20 naturale** al TxC (dopo aver speso cariche), tira un d20. Se il risultato conferma la minaccia, recuperi 1 carica (max 3, o 4 se benedetto).
+    *   **Ricarica (Jfs, 5/12):** vale solo se il critico è confermato e il tiro per colpire era un **18-20 naturale**: allora, dopo aver speso le cariche, recuperi 1 carica (max 3, o 4 se benedetto). Senza critico confermato non succede nulla. [CANONE — Jfs 2026-12-05]
 *   **Benedizione della Forgia — Frantumare (Su):**
     *   1/giorno, dopo un **critico confermato** puoi lanciare *Shatter* (CL 13, CD 16) sul nemico colpito — **azione gratuita**. Devastante contro strutture e oggetti fragili (danno doppio al cristallo); 1d6 sonoro/CL contro creature con parti cristalline.
     *   *(potere presente nella scheda HTML della Forgia, assente dalla vecchia bozza `.md` — aggiunto in riconciliazione 2026-07-04.)*
@@ -221,15 +221,15 @@ Eterna (evento ARC-07), i guanti hanno ricevuto un **potenziamento** che vale
 **da quel momento**:
 
 - **Cariche di Devastazione**: 3/giorno → **4/giorno**.
-- **Bonus critico**: quando confermi un critico, prima di spendere Cariche
-  tira 1d20 — su **18-20 naturale** 1 Carica è **gratuita** (ottieni il danno
-  bonus senza consumarla).
+- **Bonus critico**: se il tiro per colpire era un **18-20 naturale** e il
+  critico è confermato, dopo aver speso le Cariche recuperi 1 Carica (max 4).
+  Senza critico confermato non succede nulla [CANONE — Jfs 2026-12-05].
 - **Frantumare (Shatter)** 1/giorno su critico confermato (vedi Poteri
   Costanti sopra).
 
 > ✅ **Decisione DM (2026-07-04) — durata della Benedizione**: vale per la
 > **campagna intera**. «Fino al completamento dell'avventura» = fino alla
-> fine della campagna: 4 cariche/giorno, carica gratuita su 18-20 naturale
+> fine della campagna: 4 cariche/giorno, recupero di 1 carica su 18-20 naturale con critico confermato
 > e Frantumare restano attivi in modo permanente. Nessun ritorno a 3
 > cariche/giorno.
 
@@ -253,7 +253,7 @@ Se soddisfatto, i guanti possono occasionalmente agire di propria volontà per p
 | **Ancoraggio** | (Su) | Imm | 2/gg | Nega movimento forzato, +4 TS vs effetto. |
 | **Salto Fiammeggiante** | (Su) | Mov | 3/gg | Super Salto (Tiro Unico) + AoE 3m Fuoco all'arrivo. |
 | **Martello (Sinergia)** | (Su) | Free | 1/rnd | Su **Critico**: attiva *Colpi del Fuoco* o *Pugno Frana* gratis. |
-| **Cariche Devastazione**| (Su) | Free | 3/gg (**4** benedetto) | Su **Critico**: 1C→+2d6F / 2C→+3d6F / 3C→+4d6F. Su 18-20 nat: 1 carica gratis. |
+| **Cariche Devastazione**| (Su) | Free | 3/gg (**4** benedetto) | Su **Critico**: 1C→+2d6F / 2C→+3d6F / 3C→+4d6F. Su 18-20 nat con critico confermato: recuperi 1 carica. |
 | **Frantumare (Shatter)**| (Su) | Free | 1/gg | Dopo critico: *Shatter* CL 13 CD 16 sul nemico. Devastante vs strutture/cristallo. |
 | **Diventare una Collina** | (Su) | Mov (1ª volta: **auto**) | 1/gg | Taglia **Grande**: FOR +2, DES −2, portata ×2, **+4 spinta/lotta**, danno senz'armi +1 dado. Solo in condizioni di pericolo (vedi §7). |
 
