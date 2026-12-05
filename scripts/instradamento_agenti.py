@@ -75,6 +75,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eval_metriche as em  # noqa: E402
 import instradamento_skill as isk  # noqa: E402
+import catena_agenti as ca  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRO = ROOT / ".claude" / ".uso-agenti.jsonl"
@@ -267,12 +268,15 @@ def scegli(testo: str) -> "list[str]":
     return [primo] + altri[:1]
 
 
-def contesto(agenti: "list[str]") -> str:
+def contesto(agenti: "list[str]", testo: str = "") -> str:
     righe = ["Instradamento degli agenti (ADR-0146): il lavoro di questo messaggio "
              "sembra di questo tipo. Usa lo strumento Agent con questi `subagent_type`, "
              "nell'ordine; un agente non ne lancia altri, la catena la guidi tu."]
     for a in agenti:
         righe.append(f"- catena: {' → '.join(CATENE[a])}")
+    composta = ca.componi(ca.segnali(testo)) if testo else []
+    if len(composta) > 2:  # richiesta mista: la catena a strati (ADR-0175), suggerimento
+        righe.append(f"- richiesta mista, catena composta: {' → '.join(composta)}")
     righe.append("Ogni resoconto chiude con «Documentazione da aggiornare:»; passala ad "
                  "`autore-documenti` insieme al diff. Se il riconoscimento sbaglia, "
                  "ignoralo e scrivi nel resoconto perché.")
@@ -851,7 +855,7 @@ def hook_prompt(dati: str) -> int:
         _registra({"evento": "suggerito", "sessione": ev.get("session_id"), "agenti": agenti})
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
                                                  "additionalContext": _con_sincronia(
-                                                     testo, agenti, contesto(agenti))}},
+                                                     testo, agenti, contesto(agenti, testo))}},
                          ensure_ascii=False))
     except Exception:  # un hook rotto non ferma mai il lavoro
         return 0
@@ -1051,7 +1055,7 @@ def main(argv: "list[str] | None" = None) -> int:
         print(json.dumps(riepilogo(), ensure_ascii=False))
         return 0
     agenti = scegli(a.prova)
-    print(contesto(agenti) if agenti else "nessun agente riconosciuto")
+    print(contesto(agenti, a.prova) if agenti else "nessun agente riconosciuto")
     return 0
 
 

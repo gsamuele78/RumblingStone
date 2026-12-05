@@ -1,0 +1,23 @@
+# ADR-0175 — La catena per una richiesta mista si compone a strati
+
+**Stato**: proposta (2026-12-05)
+**Data**: 2026-12-05
+**Decisione-fonte**: Jfs, 30/11 (D3, il master contro la prosa); piano `PIANO-PIPELINE-AGENTI.md`, lotto A.
+**Rapporti**: nodo R-007 di [ADR-0161](ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md); estende [ADR-0146](ADR-0146-le-skill-di-prosa-si-caricano-per-vincolo.md) e [ADR-0154](ADR-0154-l-instradamento-degli-agenti-si-misura-su-messaggi-veri.md).
+
+## Contesto
+
+`instradamento_agenti.py` sceglie al più due agenti e per ognuno stampa la sua catena fissa (`CATENE`). Una richiesta mista, per esempio «riscrivi il read-aloud e correggi lo script», riceve due catene che non si parlano: nessuno dice chi precede chi, e `autore-documenti` compare due volte. Il lotto A di R-007 era fermo dal 30/11: aspettava la #551 (unita il 30/11) e poi i Visti di R-004, R-005, R-006, già soddisfatti nel codice ma non scritti nel piano.
+
+## Decisione
+
+1. **D1, i segnali sono dati.** `scripts/catena_agenti.py` ha `segnali(prompt, percorsi)`: per ogni segnale una regex sul prompt e i prefissi dei percorsi del diff.
+2. **D2, ordine a strati.** `componi(segnali)` mette prima i produttori (il master prima della prosa, D3), poi i verificatori (`custode-canone`, `lettore-a-freddo`), poi `autore-documenti`, una volta. Senza lavoro la catena è vuota. Le regole sono tabelle (`PRODUCE`, `VERIFICA`), non `if`.
+3. **D5, il suggerimento resta un suggerimento.** `scegli()` e la misura di ADR-0154 non cambiano; il contesto dell'hook aggiunge «richiesta mista, catena composta» solo quando la catena ha più di due agenti.
+4. **Fuori da questo lotto**: `--cancello` che legge il diff (D4), `catena_attesa` nel set d'oro e le righe nei file degli agenti restano da fare nel lotto stesso e non sono ancora in questa bozza.
+
+## Conseguenze
+
+- Il set d'oro non cambia: 4 su 22 giusti sul test prima e dopo, macro-F1 358/2145.
+- Le regole sono parole e prefissi: producono falsi positivi («test», «piano») e il lotto non li ha misurati su messaggi veri.
+- `CATENE` resta com'è; renderla derivata richiede la misura sui casi misti.
