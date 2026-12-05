@@ -3675,10 +3675,10 @@ repo scritto con altre parole.
 - **Decisioni:** il conto è sui file e non sui numeri distinti, che oggi coincidono perché `adr_duplicati` boccia le collisioni; il vuoto di ADR-0115 (mai scritta) non conta. Solo stdlib.
 - **Questioni aperte:** ogni ADR nuovo cambia il numero: la PR che lo aggiunge deve aggiornare il README, e il controllo la ferma se non lo fa. `fatto-guide` resta l'unico criterio falso di M1.
 
-- **PR:** — (da aprire dal ramo `claude/project-thread-10i2tr`)
+### MS-0320 · 2026-12-05 · R-030: la guida ai cancelli delle regole colma i vuoti misurati nelle guide dei plugin
 
 - **Data:** 2026-12-05
-- **PR:** da aprire dal ramo `claude/project-thread-10i2tr`
+- **PR:** —
 - **ADR:** ADR-0110, ADR-0118, ADR-0119, ADR-0120, ADR-0121, ADR-0124
 - **Nodo:** R-030
 - **Temi:** guida cancelli regole conformita_statblocchi verifica_scheda verifica_talenti lessico_regole derive_statblocks validate_lingua riscontro_srd misura_plugin_regole misura_regole_complete Diátaxis
