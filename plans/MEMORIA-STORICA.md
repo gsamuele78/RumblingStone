@@ -3664,7 +3664,7 @@ repo scritto con altre parole.
 ### MS-0319 · 2026-12-05 · R-158: il corpo delle PR apre con un riassunto leggibile, e si corregge prima di partire
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #651
 - **ADR:** ADR-0161
 - **Nodo:** R-158
 - **Temi:** corpo PR riassunto template pull_request_template sezioni Cosa fa Perché Parte del progetto hook bozza-corpo sezioni-in CL descriptions
