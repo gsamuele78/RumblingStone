@@ -3,7 +3,10 @@ import importlib.util
 import pathlib
 import unittest
 
-import torch
+import pytest
+
+# torch non c'è nella prova su Python 3.14 (non bloccante): lì il modulo si salta, non fallisce.
+torch = pytest.importorskip("torch")
 
 P = pathlib.Path(__file__).resolve().parents[2] / "plans/esperimenti/fp16-flux3-2026-12-05/rescale_residuo.py"
 spec = importlib.util.spec_from_file_location("rescale_residuo", P)
