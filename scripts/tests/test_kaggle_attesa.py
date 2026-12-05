@@ -195,6 +195,22 @@ class TestAttendi(unittest.TestCase):
         assert "riferire" in r["motivo"]
 
     @con_tmp
+    def test_finito_senza_lancio_registrato_si_ferma(self, tmp_path):
+        reg = tmp_path / "r.jsonl"
+        r = ka.attendi("n", reg, 1, esegui=lambda c: (0, "COMPLETE"), dormi=lambda s: None,
+                       ora=lambda: T0, rng=random.Random(1), scrivi_riga=lambda *_: None)
+        assert r["stato"] == "completo"
+
+    @con_tmp
+    def test_errore_del_cli_si_riferisce_senza_continuare(self, tmp_path):
+        reg = tmp_path / "r.jsonl"
+        ka.scrivi(reg, ev(0, "n", "lancio"))
+        dormite = []
+        r = ka.attendi("n", reg, 1, esegui=lambda c: (1, "boom"), dormi=dormite.append,
+                       ora=lambda: T0, rng=random.Random(1), scrivi_riga=lambda *_: None)
+        assert r["stato"] == "ignoto" and "boom" in r["motivo"] and not dormite
+
+    @con_tmp
     def test_quota_si_ferma_subito(self, tmp_path):
         reg = tmp_path / "r.jsonl"
         ka.scrivi(reg, ev(0, "n", "lancio"))

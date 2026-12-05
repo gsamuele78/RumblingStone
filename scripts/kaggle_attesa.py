@@ -229,9 +229,12 @@ def _stato_aperto(eventi: list[dict], slug: str) -> tuple[str, datetime | None, 
             continue
         if e["ev"] == "lancio":
             lancio, inizio, stato = _ora(e["t"]), None, "coda"
-        elif e["ev"] == "stato" and lancio:
-            stato = e.get("stato", stato)
-            if stato == "in_corso" and inizio is None:
+        elif e["ev"] == "stato":
+            nuovo = e.get("stato", stato)
+            if not lancio and nuovo not in TERMINALI and nuovo != "quota":
+                continue  # senza lancio registrato conta solo ciò che chiude l'attesa
+            stato = nuovo
+            if stato == "in_corso" and inizio is None and lancio:
                 inizio = _ora(e["t"])
     return stato, lancio, inizio
 
@@ -262,6 +265,8 @@ def attendi(slug: str, registro: Path, max_ore: float = 8, esegui=None, dormi=ti
         o = osserva(slug, registro, esegui, ora())
         c = consiglia(slug, registro, ora(), rng)
         scrivi_riga(f"{_iso(ora())} {slug} {o['stato']} (trascorsi {c['trascorso_min']} min) → {c['minuti']} min: {c['motivo']}")
+        if o["stato"] == "ignoto":
+            return {"slug": slug, "stato": "ignoto", "motivo": f"stato non leggibile: {o['nota']}"}
         if c["minuti"] is None:
             return {"slug": slug, "stato": o["stato"], "motivo": c["motivo"]}
         if ora() + timedelta(minutes=c["minuti"]) > limite:
