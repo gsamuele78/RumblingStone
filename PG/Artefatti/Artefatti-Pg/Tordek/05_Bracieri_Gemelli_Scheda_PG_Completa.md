@@ -181,12 +181,13 @@ Finché resta almeno un uso del Salto Fiammeggiante, +10 di competenza alle prov
 ---
 
 **Esempio Pratico:**
-*   **Livello:** Monaco nano di 10°: velocità 6 m + 9 m di movimento veloce = 15 m (il Passo di Brace non si somma al movimento veloce).
-*   **Dati:** Tiro Totale (1d20+For+Saltare) = **27**, quindi 2 punti dalle decine. Mod. Saggezza = **+3**, 3 punti. Velocità 15 m, 1 punto. Totale **6 punti**.
-*   **Salto Verticale:** 6 × 1,5 m = **9 m**
-*   **Salto Orizzontale:** 6 × 3 m = **18 m**
-*   **Salto in diagonale:** sale di (6 − 2) × 1,5 m = **6 m** e avanza di (6 + 3) × 1,5 m = **13,5 m**
-*   **Impatto:** Atterrando, infliggi 2d6 fuoco in un raggio di 3 m, **CD = 10 + metà del livello + Mod. Saggezza** (al 10° con Saggezza +3: CD 18).
+*   **Livello:** Tordek, Guerriero 4 / Monaco 9 (13° livello): velocità 6 m + 9 m di movimento veloce = 15 m (il Passo di Brace non si somma al movimento veloce).
+*   **Dati:** Tiro Totale (1d20+For+Saltare) = 11 + 5 + 12 = **28**, quindi 2 punti dalle decine. Mod. Saggezza = **+4** (con la Fascia), 4 punti. Velocità 15 m, 1 punto. Totale **7 punti**.
+*   **Salto Verticale:** 7 × 1,5 m = **10,5 m**
+*   **Salto Orizzontale:** 7 × 3 m = **21 m**
+*   **Salto in diagonale:** sale di (7 − 2) × 1,5 m = **7,5 m** e avanza di (7 + 3) × 1,5 m = **15 m**
+*   **Impatto:** Atterrando, infliggi 2d6 fuoco in un raggio di 3 m, **CD = 10 + metà del livello + Mod. Saggezza** (al 13° con Saggezza +4: 10 + 6 + 4 = **CD 20**).
+*   **Fonti dei dati:** esportazione PCGen al 12° (Guerriero 4 / Monaco 8, Forza 20, Saggezza 18, Saltare 12 gradi) e `campaign/state.md` r.94 (Monaco 9, velocità 15 m). I gradi di Saltare al 13° non sono attestati: si usa 12.
 
 Il foglio con la tabella completa, i casi al tavolo e il confronto col salto normale: [`05b_Bracieri_Salto_Fiammeggiante.md`](05b_Bracieri_Salto_Fiammeggiante.md).
 
