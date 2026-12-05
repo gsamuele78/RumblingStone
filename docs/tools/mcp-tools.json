@@ -3854,6 +3854,43 @@
       "deterministic": true
     },
     {
+      "name": "copertura_ci",
+      "description": "«Questo script nuovo gira davvero in CI, o è solo dichiarato?»\n\nClassifica ogni script (.py di scripts/, .sh tracciati, test fuori da scripts/tests) in A (un workflow lo lancia), B (i test lo coprono almeno al 40%), E (esente, con la ragione in plans/copertura-ci-esenzioni.json) o X (fuori da CI), e con --sintassi-sh fa bash -n su ogni .sh (R-161).",
+      "use_case": "«Questo script nuovo gira davvero in CI, o è solo dichiarato?»",
+      "invocation": "python3 scripts/copertura_ci.py --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se un file è in X (fuori da CI)"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita in JSON"
+          },
+          "sintassi-sh": {
+            "type": "boolean",
+            "description": "bash -n su ogni .sh tracciato (esclusi scripts/Old/)"
+          },
+          "misura-da": {
+            "type": "string",
+            "description": "Aggiorna plans/copertura-ci-misura.json da un rapporto coverage JSON"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "plans/copertura-ci-misura.json"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "un file fuori da CI (con --check) o un .sh con sintassi rotta"
+      },
+      "deterministic": true
+    },
+    {
       "name": "copertura_scene",
       "description": "«Stasera porto questo modulo al tavolo: c'è scritto com'è ogni posto in cui i PG entrano e chi ci trovano, o dovrò inventarlo?»\n\nMetà deterministica dello strumento lettore e playtester (ADR-0073): in ogni master DEF e stand-alone controlla che ogni scena abbia un box read-aloud (C1) e che chi ha un'etichetta di battuta abbia una scheda d'entrata o una riga nel foglio del cast (C2). Nei moduli che adottano il contratto «In scena — Dove: … — Chi: …» controlla che ogni luogo abbia un box con quel luogo nell'etichetta e ogni persona una scheda o una riga fra le Comparse (C3), e che nessuna scheda o battuta stia fuori dall'elenco (C4). Profili e residui dichiarati in plans/copertura-scene.json; un master DEF non dichiarato prende il profilo severo.",
       "use_case": "«Stasera porto questo modulo al tavolo: c'è scritto com'è ogni posto in cui i PG entrano e chi ci trovano, o dovrò inventarlo?»",
@@ -5904,6 +5941,112 @@
       "deterministic": true
     },
     {
+      "name": "stato_compito",
+      "description": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»\n\nStato del compito di un thread (R-160): percentuale calcolata dai Criteri del nodo nel piano, blocco Fatto/In lavorazione/Resta/Bloccato su stampato da `dichiara`, `verifica` di un testo, hook Stop e SubagentStop, registro jsonl.",
+      "use_case": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»",
+      "invocation": "python3 scripts/stato_compito.py calcola NODO --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro | elusi --base SHA | sana ID --motivo T",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "piano": {
+            "type": "string",
+            "description": "Piano da leggere"
+          },
+          "comando": {
+            "type": "string",
+            "description": "Sottocomando",
+            "enum": [
+              "calcola",
+              "dichiara",
+              "verifica",
+              "hook-stop",
+              "hook-subagent",
+              "hook-push",
+              "registro",
+              "elusi",
+              "sana"
+            ]
+          },
+          "nodo": {
+            "type": "string",
+            "description": "calcola, dichiara: il nodo del piano (R-nnn, «nuovo» o «nessuno»)"
+          },
+          "file": {
+            "type": "string",
+            "description": "verifica: file col blocco Stato (il corpo di una PR)"
+          },
+          "id": {
+            "type": "string",
+            "description": "sana: l'id dell'eluso da sanare"
+          },
+          "esegui": {
+            "type": "boolean",
+            "description": "Esegue i comandi dei criteri: conta solo quelli che escono 0"
+          },
+          "fatto": {
+            "type": "string",
+            "description": "dichiara: che cosa è fatto"
+          },
+          "in-corso": {
+            "type": "string",
+            "description": "dichiara: che cosa è in lavorazione"
+          },
+          "resta": {
+            "type": "string",
+            "description": "dichiara: che cosa resta"
+          },
+          "bloccato": {
+            "type": "string",
+            "description": "dichiara: su che cosa è bloccato"
+          },
+          "momento": {
+            "type": "string",
+            "description": "dichiara: quando si dichiara",
+            "enum": [
+              "subtask",
+              "sospensione",
+              "fine"
+            ]
+          },
+          "percento": {
+            "type": "integer",
+            "description": "dichiara: percentuale attesa, rifiutata se diversa da quella calcolata"
+          },
+          "senza-criteri": {
+            "type": "boolean",
+            "description": "verifica: ammette un nodo senza criteri"
+          },
+          "motivo": {
+            "type": "string",
+            "description": "sana: perché il turno non poteva dichiarare lo Stato (almeno 20 caratteri)"
+          },
+          "base": {
+            "type": "string",
+            "description": "elusi: il commit di base dell'intervallo da controllare"
+          },
+          "ore": {
+            "type": "number",
+            "description": "registro: finestra in ore"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita in JSON"
+          }
+        },
+        "required": [
+          "comando"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok (gli hook escono 0 anche quando falliscono, e lo registrano)",
+        "1": "verifica o dichiara rifiutata",
+        "2": "hook: turno bloccato, o errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "sveglia_coordinatore",
       "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
       "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
@@ -5983,7 +6126,7 @@
     },
     {
       "name": "tools_manifest",
-      "description": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»\n\nFonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json.",
+      "description": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»\n\nFonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json. Con --ci dice quali verificatori non girano in CI né nel registro delle misure.",
       "use_case": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»",
       "invocation": "python3 scripts/tools_manifest.py",
       "inputSchema": {
@@ -6004,6 +6147,10 @@
           "emit-mcp": {
             "type": "boolean",
             "description": "Rigenera docs/tools/mcp-tools.json."
+          },
+          "ci": {
+            "type": "boolean",
+            "description": "Verificatori (--check o canale testing/stable) fuori da ogni workflow e dal registro delle misure, con le eccezioni motivate di ESENTI_CI; esce 1 se ce ne sono."
           }
         },
         "required": [],
@@ -6044,6 +6191,10 @@
           "prossimo-adr": {
             "type": "boolean",
             "description": "Stampa l'ultimo ADR sul disco e il primo numero libero. Da eseguire PRIMA di scrivere un ADR nuovo: quinta voce della regola d'oro (ADR-0009). Esce 1 se una collisione esiste gia'."
+          },
+          "readme-adr": {
+            "type": "boolean",
+            "description": "Controlla che il README dica il numero vero di ADR (ADR-0121). Gira da solo; con --json dà il rapporto."
           }
         },
         "required": [],

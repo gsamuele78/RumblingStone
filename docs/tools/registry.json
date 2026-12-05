@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 171,
+  "tool_count": 173,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -9730,6 +9730,108 @@
       "optional_deps": []
     },
     {
+      "id": "copertura_ci",
+      "path": "scripts/copertura_ci.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/copertura_ci.py --check",
+      "summary": "Classifica ogni script (.py di scripts/, .sh tracciati, test fuori da scripts/tests) in A (un workflow lo lancia), B (i test lo coprono almeno al 40%), E (esente, con la ragione in plans/copertura-ci-esenzioni.json) o X (fuori da CI), e con --sintassi-sh fa bash -n su ogni .sh (R-161).",
+      "use_case": "«Questo script nuovo gira davvero in CI, o è solo dichiarato?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "git",
+        "bash"
+      ],
+      "args": [
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se un file è in X (fuori da CI)"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita in JSON"
+        },
+        {
+          "name": "--sintassi-sh",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "bash -n su ogni .sh tracciato (esclusi scripts/Old/)"
+        },
+        {
+          "name": "--misura-da",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Aggiorna plans/copertura-ci-misura.json da un rapporto coverage JSON"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/copertura-ci-misura.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "plans/copertura-ci-esenzioni.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "plans/copertura-ci-misura.json",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "un file fuori da CI (con --check) o un .sh con sintassi rotta"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "legge git ls-files, i workflow e i due JSON"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_copertura_ci.py",
+        "scripts/tests/test_script_eseguiti_davvero.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md",
+        "docs/explanation/ARCHITETTURA.md"
+      ]
+    },
+    {
       "id": "copertura_scene",
       "path": "scripts/copertura_scene.py",
       "category": "G-orchestration-governance",
@@ -14808,6 +14910,218 @@
       ]
     },
     {
+      "id": "stato_compito",
+      "path": "scripts/stato_compito.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/stato_compito.py calcola NODO --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro | elusi --base SHA | sana ID --motivo T",
+      "summary": "Stato del compito di un thread (R-160): percentuale calcolata dai Criteri del nodo nel piano, blocco Fatto/In lavorazione/Resta/Bloccato su stampato da `dichiara`, `verifica` di un testo, hook Stop e SubagentStop, registro jsonl.",
+      "use_case": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--piano",
+          "type": "path",
+          "required": false,
+          "default": "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Piano da leggere"
+        },
+        {
+          "name": "calcola|dichiara|verifica|hook-stop|hook-subagent|hook-push|registro|elusi|sana",
+          "type": "subcommand",
+          "required": true,
+          "default": null,
+          "choices": [
+            "calcola",
+            "dichiara",
+            "verifica",
+            "hook-stop",
+            "hook-subagent",
+            "hook-push",
+            "registro",
+            "elusi",
+            "sana"
+          ],
+          "repeatable": false,
+          "desc": "Sottocomando"
+        },
+        {
+          "name": "nodo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "calcola, dichiara: il nodo del piano (R-nnn, «nuovo» o «nessuno»)"
+        },
+        {
+          "name": "file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "verifica: file col blocco Stato (il corpo di una PR)"
+        },
+        {
+          "name": "id",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "sana: l'id dell'eluso da sanare"
+        },
+        {
+          "name": "--esegui",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esegue i comandi dei criteri: conta solo quelli che escono 0"
+        },
+        {
+          "name": "--fatto",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: che cosa è fatto"
+        },
+        {
+          "name": "--in-corso",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: che cosa è in lavorazione"
+        },
+        {
+          "name": "--resta",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: che cosa resta"
+        },
+        {
+          "name": "--bloccato",
+          "type": "str",
+          "required": false,
+          "default": "niente",
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: su che cosa è bloccato"
+        },
+        {
+          "name": "--momento",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": [
+            "subtask",
+            "sospensione",
+            "fine"
+          ],
+          "repeatable": false,
+          "desc": "dichiara: quando si dichiara"
+        },
+        {
+          "name": "--percento",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: percentuale attesa, rifiutata se diversa da quella calcolata"
+        },
+        {
+          "name": "--senza-criteri",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "verifica: ammette un nodo senza criteri"
+        },
+        {
+          "name": "--motivo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "sana: perché il turno non poteva dichiarare lo Stato (almeno 20 caratteri)"
+        },
+        {
+          "name": "--base",
+          "type": "str",
+          "required": false,
+          "default": "origin/main",
+          "choices": null,
+          "repeatable": false,
+          "desc": "elusi: il commit di base dell'intervallo da controllare"
+        },
+        {
+          "name": "--ore",
+          "type": "float",
+          "required": false,
+          "default": "2",
+          "choices": null,
+          "repeatable": false,
+          "desc": "registro: finestra in ore"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita in JSON"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok (gli hook escono 0 anche quando falliscono, e lo registrano)",
+        "1": "verifica o dichiara rifiutata",
+        "2": "hook: turno bloccato, o errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "senza --esegui; con --esegui dipende dai comandi dei criteri"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "`sana` scrive un file nel repo (plans/stato-compito/elusi/): dal server MCP in sola lettura non parte (mcp_vietati). `elusi` e `calcola` sono lettura; `dichiara` aggiunge una riga al registro in .claude/ (ignorato da git).",
+        "mcp_vietati": [
+          "sana"
+        ]
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_stato_compito.py"
+      ],
+      "docs": [
+        "docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md"
+      ]
+    },
+    {
       "id": "sveglia_coordinatore",
       "path": "scripts/sveglia_coordinatore.py",
       "category": "G-orchestration-governance",
@@ -14978,7 +15292,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/tools_manifest.py",
-      "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json.",
+      "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json. Con --ci dice quali verificatori non girano in CI né nel registro delle misure.",
       "use_case": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»",
       "stability": "stable",
       "stdlib_only": true,
@@ -15019,6 +15333,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Rigenera docs/tools/mcp-tools.json."
+        },
+        {
+          "name": "--ci",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Verificatori (--check o canale testing/stable) fuori da ogni workflow e dal registro delle misure, con le eccezioni motivate di ESENTI_CI; esce 1 se ce ne sono."
         }
       ],
       "inputs": [
@@ -15125,6 +15448,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Stampa l'ultimo ADR sul disco e il primo numero libero. Da eseguire PRIMA di scrivere un ADR nuovo: quinta voce della regola d'oro (ADR-0009). Esce 1 se una collisione esiste gia'."
+        },
+        {
+          "name": "--readme-adr",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Controlla che il README dica il numero vero di ADR (ADR-0121). Gira da solo; con --json dà il rapporto."
         }
       ],
       "inputs": [
