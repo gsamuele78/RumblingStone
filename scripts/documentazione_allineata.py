@@ -19,7 +19,7 @@ Cosa controlla
                                                   → il suo nome in `README.md`
     standalone ogni cartella di `10-stand-alone/`  → il suo nome in `README.md`
   Il README è il punto di partenza: una parte nuova del repo, o un modulo
-  autonomo nuovo, non c'è per chi legge finché non è nominata lì (R-173, dopo
+  autonomo nuovo, non c'è per chi legge finché non è nominata lì (R-174, dopo
   il rilascio 1.1.0 in cui il README non nominava tre moduli su quattro).
   Un nome corto (`PG`, `docs`) vale solo con la barra finale; un nome che è
   l'inizio di un altro non cita l'altro. I file di primo livello non si contano.

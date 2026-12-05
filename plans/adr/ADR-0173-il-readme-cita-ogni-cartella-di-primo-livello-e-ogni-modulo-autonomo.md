@@ -3,7 +3,7 @@
 **Stato**: accettata (2026-12-05)
 **Data**: 2026-12-05
 **Decisione-fonte**: Jfs, 5/12: il README è vecchio, non cita le tre stand-alone, e dal rilascio 1.1.0 si aspettava la documentazione aggiornata.
-**Rapporti**: nodo R-173 di [ADR-0161](ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md); estende [ADR-0153](ADR-0153-la-documentazione-segue-la-struttura.md) senza uno script nuovo (una norma, un rilevatore).
+**Rapporti**: nodo R-174 di [ADR-0161](ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md); estende [ADR-0153](ADR-0153-la-documentazione-segue-la-struttura.md) senza uno script nuovo (una norma, un rilevatore).
 
 ## Contesto
 

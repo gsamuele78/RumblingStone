@@ -3884,12 +3884,12 @@ repo scritto con altre parole.
 - **Questioni aperte:** I tre test del motore PDF passano a vuoto senza PDF in `data/input`. I 39 `.sh` del livello T partono con comandi finti: non è la prova che lavorino con GPU, distrobox o rete veri. I 4 esenti (`avvia_languagetool`, `activate`, `one_click_setup`, `setup_ai`) hanno solo shellcheck e `bash -n`. La soglia del 40% e `plans/copertura-ci-misura.json` si rigenerano a mano con `--misura-da`. Il nodo R-161 non esisteva nel piano e l'ho aggiunto qui; i numeri R-158..R-160 non sono su main e potrebbero essere di altri rami.
 - **Solo qui:** la docstring di `misura_resa_appresa.py` è la fonte dei 700 MB di pesi.
 
-### MS-0336 · 2026-12-05 · R-173: il README e l'indice citano ogni cartella e ogni modulo autonomo
+### MS-0336 · 2026-12-05 · R-174: il README e l'indice citano ogni cartella e ogni modulo autonomo
 
 - **Data:** 2026-12-05
 - **PR:** #669
 - **ADR:** ADR-0173
-- **Nodo:** R-173
+- **Nodo:** R-174
 - **Temi:** documentazione readme stand-alone primo-livello documentazione_allineata cricchetto rilascio 1.1.0
 - **Origine:** Jfs, 5/12: il README è vecchio, non cita le tre stand-alone e dopo la 1.1.0 si aspettava tutta la documentazione aggiornata.
 - **Testo:** `documentazione_allineata.py` (ADR-0153) riconosce la cartella di primo livello e il modulo di `10-stand-alone/` e li cerca nel README, con la barra finale; il nome corto senza barra non conta e «Calce» non cita «Calce PF1e». README, `docs/INDEX.md`, AGENTS.md e `RILASCIO.md` aggiornati; il blocco del bot (#666, #667) intatto.

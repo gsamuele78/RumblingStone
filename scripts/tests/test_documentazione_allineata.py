@@ -252,7 +252,7 @@ def _attiva(r: Path) -> dict:
 
 
 class TestCartelle(_ConCartella):
-    """Cartelle di primo livello e moduli di 10-stand-alone/ (R-173)."""
+    """Cartelle di primo livello e moduli di 10-stand-alone/ (R-174)."""
 
     def setUp(self) -> None:
         super().setUp()
