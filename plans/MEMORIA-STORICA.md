@@ -4002,7 +4002,48 @@ repo scritto con altre parole.
 - **Verifica:** `stato_compito.py calcola R-125 --esegui` dà 100% (4/4).
 - **Decisioni:** per R-126 il permesso «Allow GitHub Actions to create and approve pull requests» non serve finché le PR le apre la App (autore `rumblingstone-piano[bot]`); resta ripiego se la App si rompe. Nessuna card, perché il piano non la chiede.
 - **Questioni aperte:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`); la nota va nel nodo R-126 con una PR di quel nodo. Il numero MS si riallinea al merge.
-### MS-0345 · 2026-12-05 · R-167: i prompt media in un albero per arco, con un indice generato
+
+### MS-0345 · 2026-12-05 · R-030: ADR-0126 accettata con i lotti 9-12 come limite scritto, e i quattro nodi dei lotti
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-030
+- **Temi:** regole adr-0126 lotti motore ibride psionici pf1e aonprd milestone v1.2.0 fatto-adr-stato
+- **Origine:** Jfs, 5/12, «perché non si finisce le regole complete e che vuole la ADR-0126, perché è ancora una proposta». Sulla card «Accetto ADR-0126 ora, con i lotti 9-12 dichiarati aperti?» aveva premuto «Spezza», poi ha chiesto di riproporre le soluzioni e ha scelto A: «Vai di A, ma poi completa i lotti che mancano».
+- **Testo:** l'ADR-0126 passa da proposta ad accettata (2026-12-05), con un addendum che dichiara aperti i lotti 9-12 e promette i residui (prezzi, mostri dei manuali, dadi degli attacchi naturali, verificatore cieco a razza e ira, derivati e copie in prosa). Nessun ADR nuovo per i lotti 9-12. Il piano prenota i nodi R-175 (lotto 11: motore, variante `rumblingstone`, registro delle ibride), R-176 (lotto 9: psionici, invocazioni, manovre, sottosistemi), R-177 (lotto 10: PF1e completo da aonprd) e R-178 (lotto 12: MCP, documentazione, chiusura), in questo ordine, una PR per lotto con la misura prima e dopo.
+- **Verifica:** su main 2cde761e la cartella dei sistemi per la variante, ancora da creare,, `ibride.toml` e il parametro `motore` in `verifica_scheda.py` non esistono; 8 lotti su 12 fatti. `milestone_pronte.py --json`: `fatto-adr-stato` di v1.2.0 diventa vero. `piano_ripresa.py --check` integro.
+- **Decisioni:** l'ADR accetta la decisione, non il lavoro finito; i lotti aperti stanno scritti nell'addendum e nel piano, non in un secondo ADR. Stime a occhio: lotto 11 una o due sessioni, lotto 9 due o tre, lotto 10 tre o più, lotto 12 una.
+- **Questioni aperte:** il criterio `fatto-guide` di v1.2.0 è di tipo `dm` e non è confermato: serve la conferma di Jfs su card. Il numero MS è stato rinumerato da MS-0336 a MS-0345 al merge, perché MS-0336 è di R-174.
+- **Solo qui:** la card ha il tap su «Spezza» (indice 2) e `close_decision` l'ha rifiutata («already_decided»): fa fede il messaggio di Jfs (16:56 UTC).
+
+### MS-0346 · 2026-12-06 · R-138: il tag digitato a mano nel dispatch si normalizza, e un formato sbagliato fa fallire il passo
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea dispatch tag maiuscola decisione exit verde
+- **Origine:** il run a secco di Jfs delle 21:25Z del 5/12 (47571137610) è uscito verde senza provare nulla: il campo `tag` conteneva «V1.1.0», il passo Decisione lo scartava per la V maiuscola, scriveva «niente da distribuire» ed usciva 0, e Token, checkout e Allinea sono saltati.
+- **Testo:** nel ramo `workflow_dispatch` il tag perde gli spazi e passa in minuscolo; se non combacia con `^v[0-9]+\.[0-9]+\.[0-9]+$` il passo scrive `::error::` ed esce 1. Il ramo `workflow_run` non cambia (il tag viene da `releases/latest`).
+- **Verifica:** 51 test passano; i nuovi eseguono con bash le righe del workflow (tag normalizzati, sei formati sbagliati escono 1 con `::error::`) e il test diventa rosso senza la normalizzazione; il YAML si legge. Sourcery aveva chiesto di non fermarsi a cercare stringhe nel sorgente.
+- **Decisioni:** per l'input a mano un errore è meglio di un verde vuoto; le uscite pulite per bozza, prerelease e tag vecchio restano.
+- **Questioni aperte:** la correzione della #673 (`--force`) non è ancora stata vista girare su GitHub: serve il rilancio a secco di Jfs con `v1.1.0`. Il numero MS si riallinea al merge.
+
+### MS-0347 · 2026-12-06 · R-152: la CI di una PR si legge dall'ultimo run di ogni check
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** r-152 rami_git sveglia controllo-programmato check-runs ultimo-run ci rollup giro dirty mergeable-state skipped
+- **Origine:** il coordinatore, 6/12 00:51 UTC: il giro delle 00:48 ha dato rossa la #687 leggendo i run vecchi (00:24:57 e 00:25:29) di «Registro, README e nodo della PR», mentre il run sulla stessa testa 4a5d1be3 era verde dalle 00:26:36.
+- **Testo:** `scripts/rami_git.py` (prima solo in `/mnt/project-files/consumi/`) entra nel repo; `ultimi_per_nome` tiene per ogni coppia app e nome il run più recente per `started_at`, e `ci` decide su quelli. La copia in `/mnt` e lo script dei PR del giro sono già corretti allo stesso modo.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_rami_git.py` passa (12 test; lo script di prima ne fallisce 3). Sulle 15 PR aperte alle 01:00 del 6/12, 12 hanno run doppi sulla testa (la #687 33 run per 21 check); nessun esito cambia in quel momento.
+- **Decisioni:** si segue il riepilogo di GitHub sulla PR, che conta l'ultimo run per check; la chiave include l'app perché due app possono avere un check con lo stesso nome. Seguito delle 01:32 (coordinatore): una PR `dirty` non riceve mai il via (`mergeable_state` letto da `pulls/N`) e una CI di soli check `skipped` o `neutral` vale `SALTATI`, non verde; prima la sveglia proponeva il via alla #559, dirty.
+- **Seguito dei rilievi di Sourcery (02:42):** corretti quattro difetti, ciascuno con il suo test: un rilancio in coda senza `started_at` vince sui run finiti; elenchi di PR e check letti con `--paginate --slurp` (oltre 100 voci); la distanza si misura da `main` anche per una PR su un altro ramo; la sveglia accetta `{"rami": []}`. Non corretti, con il motivo: gli stati legacy dei commit (il repo usa solo check run di Actions); il via solo su `clean` (le PR `behind` si allineano al via, `blocked` qui è CI in corso); il cambio di testa durante il giro (la fotografia è un consiglio, il merge rilegge la testa); `--repo` esposto via MCP (il server è in sola lettura e usa le credenziali di chi lo lancia); `riavvia` su una PR dirty (il thread deve comunque unire main).
+- **Questioni aperte:** un rilancio che salta il job dopo un rosso conta come verde, come su GitHub.
+### MS-0348 · 2026-12-05 · R-167: i prompt media in un albero per arco, con un indice generato
 
 - **Data:** 2026-12-05
 - **PR:** —
@@ -4014,4 +4055,4 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `campaign/ai-media-prompts/` · `scripts/indice_prompt.py` · `scripts/tests/test_indice_prompt.py` · `scripts/tools.manifest.json` · `plans/adr/ADR-0172-i-prompt-media-hanno-un-albero-e-un-indice.md`
 - **Verifica:** prima, su main 0a10f40f: 11 video tutti da 15-30 secondi contro i 3-10 di Omni, 0 note di musica con tempo, durata e «no vocals», ARC07 con 5 immagini mentre l'indice vecchio ne diceva 6. Dopo: `indice_prompt.py --check` esce 0 (24 file), `verifica_rimandi.py --check` 0 (649 file, 1811 rimandi, 0 violazioni), `tools_manifest` 172 conformi, debito di `documentazione_allineata.py` entro il tetto 106.
 - **Decisioni:** il registro invece di spostare i file letti dagli script; il front matter invece di un database; canale testing per lo strumento (promozione a stable dopo 14 giorni e 10 esecuzioni su main, con l'ok del DM).
-- **Questioni aperte:** nessun prompt di video o musica è stato eseguito su Gemini o sui motori aperti, quindi nessuno è `provato`. Il numero MS-0345 è provvisorio: si rinumera al merge. `07_…/homebrew/ARC07-BOOKLET-FASCICOLO-1-P1-P2.hb.md` r.32 cita ancora il vecchio percorso `08_ARC07…`: è un file generato, si rigenera.
+- **Questioni aperte:** nessun prompt di video o musica è stato eseguito su Gemini o sui motori aperti, quindi nessuno è `provato`. `07_…/homebrew/ARC07-BOOKLET-FASCICOLO-1-P1-P2.hb.md` r.32 cita ancora il vecchio percorso `08_ARC07…`: è un file generato, si rigenera.
