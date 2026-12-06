@@ -4016,3 +4016,16 @@ repo scritto con altre parole.
 - **Decisioni:** l'ADR accetta la decisione, non il lavoro finito; i lotti aperti stanno scritti nell'addendum e nel piano, non in un secondo ADR. Stime a occhio: lotto 11 una o due sessioni, lotto 9 due o tre, lotto 10 tre o più, lotto 12 una.
 - **Questioni aperte:** il criterio `fatto-guide` di v1.2.0 è di tipo `dm` e non è confermato: serve la conferma di Jfs su card. Il numero MS è stato rinumerato da MS-0336 a MS-0345 al merge, perché MS-0336 è di R-174.
 - **Solo qui:** la card ha il tap su «Spezza» (indice 2) e `close_decision` l'ha rifiutata («already_decided»): fa fede il messaggio di Jfs (16:56 UTC).
+
+### MS-0346 · 2026-12-06 · R-152: la CI di una PR si legge dall'ultimo run di ogni check
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** r-152 rami_git sveglia controllo-programmato check-runs ultimo-run ci rollup giro
+- **Origine:** il coordinatore, 6/12 00:51 UTC: il giro delle 00:48 ha dato rossa la #687 leggendo i run vecchi (00:24:57 e 00:25:29) di «Registro, README e nodo della PR», mentre il run sulla stessa testa 4a5d1be3 era verde dalle 00:26:36.
+- **Testo:** `scripts/rami_git.py` (prima solo in `/mnt/project-files/consumi/`) entra nel repo; `ultimi_per_nome` tiene per ogni coppia app e nome il run più recente per `started_at`, e `ci` decide su quelli. La copia in `/mnt` e lo script dei PR del giro sono già corretti allo stesso modo.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_rami_git.py` passa (6 test; lo script di prima ne fallisce 3). Sulle 15 PR aperte alle 01:00 del 6/12, 12 hanno run doppi sulla testa (la #687 33 run per 21 check); nessun esito cambia in quel momento.
+- **Decisioni:** si segue il riepilogo di GitHub sulla PR, che conta l'ultimo run per check; la chiave include l'app perché due app possono avere un check con lo stesso nome.
+- **Questioni aperte:** un rilancio che salta il job dopo un rosso conta come verde, come su GitHub.
