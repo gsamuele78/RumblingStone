@@ -198,7 +198,7 @@ e dove l'SRD direbbe altro c'è scritto.
 | il morale delle truppe (Nala) | Diplomazia **CD 16** | Scena 6 |
 | far paura all'orda (Borin) | Intimidire **CD 20** | Scena 6 |
 | la Presenza terrificante del drago | Volontà **CD 25**, o scossi 4d6 round (+2 entro 9 m da Borin) | Scena 7 |
-| il soffio del drago | Riflessi **CD 29** dimezza 14d4 acido | Scena 7 |
+| il soffio del drago | Riflessi **CD 29** dimezza 16d4 acido | Scena 7 |
 | i presagi | Conoscenze (religione) **CD 15** (Harbek); Sopravvivenza **CD 15** (Dara); Ascoltare **CD 18** (Nala) | Scena 9 |
 
 ### I nemici in una riga (numeri completi in Appendice A)
@@ -209,9 +209,9 @@ e dove l'SRD direbbe altro c'è scritto.
 | worg | 3 | 14 | 51 | +7 / +7, **fiuto** | col cavaliere a terra, scappa |
 | hobgoblin regolare | 9 (6 con tre pregen) | 19 | 23 | +2 / +3 | quando cade il sergente, chi può corre al campo |
 | il sergente | 1 | 21 (23 con Borin o Yrsa fra gli eroi: §0-bis) | 50 (62) | +1 / +1 (+3 / +3) | sotto i **25 pf** (31) fugge, e suona il corno se può |
-| Fauci di Palude | 1 | 33 | 337 | — | non scende: risponde una volta, poi se ne va |
+| Fauci di Palude | 1 | 36 | 337 | — | non scende: risponde una volta, poi se ne va |
 
-La CA 33 di Fauci conta l'anello e l'amuleto del suo corredo; senza, 29 (A.5).
+La CA 36 di Fauci conta l'anello e l'amuleto del suo corredo; senza, 32 (A.5).
 
 **EL**: la pattuglia **9**, gli scout col sergente **9** circa, tutti e due
 insieme **11** circa; il conto è in A.2 e A.4-bis. Il gruppo è di quattro eroi su sei, di
@@ -1122,27 +1122,27 @@ coi fatti: le baliste lo colpiscono e non succede niente.
   **CD 25**, o è **scosso** per 4d6 round (Borin +8, +10 in Postura
   Difensiva; Dara +9; Nala +11; Harbek +16). La Presenza Comandante di Borin
   dà **+2** a chi gli sta entro 9 m sulle mura. Il raggio di 90 m è un
-  potenziamento della scheda di Fauci, non SRD: l'SRD dà 63 m all'adulto
-  maturo, la categoria di Fauci (9 m per categoria d'età).
+  potenziamento della scheda di Fauci, non SRD: l'SRD dà 72 m al Vecchio,
+  la categoria di Fauci (9 m per categoria d'età).
 - **Le baliste** non servono: i dardi non sono magici, e la RD 10/magia se
   li mangia tutti.
 - **Si può colpire.** Dara a 60 m è al secondo incremento (−2), con il nemico
-  prescelto contro i draghi (+2): tira a **+19** contro **CA 33**, e colpisce
-  con 14 (col corredo, qui sotto «Il corredo»). *Colpo
-  infuocato* di Harbek (66 m) lo raggiunge, e la RI 21 si supera con d20 +12.
+  prescelto contro i draghi (+2): tira a **+19** contro **CA 36**, e colpisce
+  con 17 (col corredo, qui sotto «Il corredo»). *Colpo
+  infuocato* di Harbek (66 m) lo raggiunge, e la RI 22 si supera con d20 +12.
 - **La risposta.** Se qualcuno lo colpisce, Fauci risponde **una volta**:
   scende a 30 m e soffia in linea sulla postazione da cui è partito il colpo,
-    **14d4 acido**, Riflessi **CD 29** dimezza. Poi se ne va, in due round.
+    **16d4 acido**, Riflessi **CD 29** dimezza. Poi se ne va, in due round.
 - **Il fumo.** Sulla postazione colpita l'acido scioglie la pietra e alza un
   fumo che morde la gola: chi resta entro 3 m tira Tempra **CD 15**, o è
   nauseato per 1 round `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`.
-- **Il corredo.** La CA 33 conta l'anello e l'amuleto della scheda. Le pergamene
+- **Il corredo.** La CA 36 conta l'anello e l'amuleto della scheda. Le pergamene
   e le pozioni le porta, ma qui non le usa: è una dimostrazione di forza, risponde
   una volta e se ne va, e le schede in `ARC08-02` §1 mettono *invisibilità
   superiore* e *nebbia acida* contro le mura e contro Thorik (con o senza corredo: A.5).
 - **Per chi non vola.** Di Borin, Dara, Harbek e Nala nessuno vola, e non
   serve: il drago non si combatte. Ragnhild ha *volare*, e in aria è sola
-  davanti al soffio (Riflessi +9 contro CD 29, 14d4 d'acido, e 84 pf): il
+  davanti al soffio (Riflessi +9 contro CD 29, 16d4 d'acido, e 84 pf): il
   DM lo dice prima che salga. Da terra arriva a Fauci solo se supera la RI
   21. Yrsa non ha armi che lo raggiungano: il suo posto è coi nani, e lo
   stendardo dà +3 ai TS contro la paura entro 18 m. Chi resta a terra ha le armi a distanza e gli incantesimi
@@ -1907,14 +1907,14 @@ Boost log: 2026-11-25 — archetipo semplice Avanzato di PF1e sul sergente, e du
 
 Gli scout col sergente: **EL** circa 9 (9,4). Pattuglia e scout insieme: **EL** circa 11 (11,2).
 
-**A.5 · Fauci di Palude, per la Scena 7** · non si ricopia: statblocco completo in `ARC08-01`, PNG nemici. Per la scena servono: CA **33** (con l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2* della scheda `[CANONE — DM 2026-11-21, card]`), pf **337**, RD 10/magia, RI **21**, volare 45 m (scarsa), soffio in linea di 30 m **14d4** acido (Riflessi **CD 29** dimezza), Presenza terrificante **90 m**, Volontà **CD 25** (⚠️ potenziamento non SRD: 63 m nell'SRD per l'adulto maturo).
+**A.5 · Fauci di Palude, per la Scena 7** · non si ricopia: statblocco completo in `ARC08-01`, PNG nemici. Per la scena servono: CA **36** (con l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2* della scheda `[CANONE — DM 2026-11-21, card]`), pf **337**, RD 10/magia, RI **22**, volare 45 m (scarsa), soffio in linea di 30 m **16d4** acido (Riflessi **CD 29** dimezza), Presenza terrificante **90 m**, Volontà **CD 25** (⚠️ potenziamento non SRD: 72 m nell'SRD per il Vecchio).
 
 | Fauci nella Scena 7 | con il corredo | senza |
 |---|---|---|
-| CA | 33 | 29 |
+| CA | 36 | 32 |
 | contatto | 10 | 8 |
 | Tempra · Riflessi · Volontà | +24 · +19 · +22 | +21 · +16 · +19 |
-| Dara (arco +19 a 60 m) | 14 | 10 |
+| Dara (arco +19 a 60 m) | 17 | 13 |
 | baliste | non servono: la RD 10/magia si mangia i dardi | non servono |
 | pergamene e pozioni | le porta, qui non le usa | nessuna |
 
