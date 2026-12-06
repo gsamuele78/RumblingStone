@@ -4151,3 +4151,17 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa (225 test). Sul giro delle 05:53 del 6/12: 16 thread senza nodo dichiarati, 2 con un nodo suggerito (R-015, R-051) e 14 da proporre come nodi nuovi. `--check-nodi` sul registro reale esce 0, perché nessuna riga dei giri ha ancora il campo.
 - **Decisioni:** la sveglia suggerisce e non scrive nel piano: collegare un thread a un nodo, o aprirne uno, resta una PR sul piano. La soglia 0,45 è tarata sul giro di oggi e non su una storia. Il controllo morde dal secondo giro scritto con la versione nuova; fino ad allora esce 0.
 - **Questioni aperte:** il passo `--check-nodi $C/giri.jsonl` va aggiunto a `CONTROLLO-PROGRAMMATO.md` dopo la sveglia (testo preparato, non scritto). I 14 nodi nuovi da proporre aspettano la scelta di Jfs su quali thread meritano un nodo. La misura delle 05:30 (13 senza nodo, 4 proposte) è di prima della verifica: tre collegamenti venivano da righe Origine che citavano un altro thread, e la correzione li toglie; quella delle 05:53 (16, 2 proposte) è la versione unita, e il piano le riporta tutte e due.
+
+### MS-0356 · 2026-12-06 · R-138: la 1.1.1 si ferma sul cancello degli indirizzi, i test non li scrivono più
+
+- **Data:** 2026-12-06
+- **PR:** da assegnare (alternativa alla #705)
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione earlragnar78 cancello indirizzi email release 1.1.2
+- **Origine:** Release ha creato il tag v1.1.1 sul commit ffe5860a e la distribuzione (run 47629100274) è fallita al controllo con «4 indirizzi e-mail non anonimi nell'albero del tag».
+- **Testo:** gli indirizzi sono dati di prova inventati, scritti nei test del cancello e in un esempio di ADR-0162. Qui i test li costruiscono a runtime (`ind(locale, dominio)`), quindi `git grep` non li vede, e l'esempio dell'ADR è in parole. Il cancello è anche un test (`TestCancelloEmailSuMain`) che lo lancia su HEAD: `controllo_dati_personali` accetta `HEAD`.
+- **Trovato nel repo:** `scripts/distribuzione_allinea.py` · `scripts/tests/test_distribuzione_allinea.py`. `EMAIL_OK` esenta già `@example.`: cambiare il solo dominio dei fixture li farebbe passare per anonimi e romperebbe i test che si aspettano un indirizzo personale.
+- **Verifica:** 55 test del file verdi. Il test nuovo ha fallito finché l'albero committato aveva gli indirizzi scritti. Gli indirizzi non sono riportati: il repo è pubblico.
+- **Decisioni:** pulire i dati invece di allargare la lista degli ammessi. Il tag v1.1.1 non si rifà e contiene ancora gli indirizzi, quindi la distribuzione parte da una 1.1.2.
+- **Questioni aperte:** release 1.1.2 e distribuzione su EarlRagnar78.
