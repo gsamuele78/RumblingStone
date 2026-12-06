@@ -4069,3 +4069,98 @@ repo scritto con altre parole.
 - **Verifica:** sul sorgente Typst dei 23 manifest (`--all`), vecchio contro nuovo: segni `>` stampati da 77 a 0; cambiano tre booklet (ARC07 SERATA-RESURREZIONE da 5 a 0, SESSIONE-TERROS da 29 a 0, VOLUME-ARCO da 43 a 0). PDF ricompilati con typst: 0 segni, pagine invariate (VOLUME 293, SERATA 182, TERROS 66), in `/mnt/project-files/r170-citazioni-2026-12-05/`. Il verificatore (`review:bug-hunter`) ha contato 221 righe rientrate con `>` nel corpus: l'uscita cambia in 16 file, 3 dei quali nei manifest, e sono tutte citazioni vere. I 7 test nuovi passano; la numerazione dopo il riquadro l'ha trovata il verificatore, non il primo giro di test.
 - **Decisioni:** si corregge nel motore (`md_to_typ`) e non nei sorgenti markdown, perché il rientro sotto una voce d'elenco è markdown valido e lo scrivono gli autori; nessuna modifica al tema.
 - **Questioni aperte:** divergenza nota da CommonMark: una riga rientrata di quattro o più spazi dentro un paragrafo semplice ora diventa riquadro, mentre CommonMark la tratta come continuazione; nessun caso in un file da stampare. `PG/Artefatti/Ring of Chaotic Illumination.md` (fuori dai manifest) era sbagliato prima e resta sbagliato in modo diverso. Rilievi di Sourcery al via (6/12): la numerazione si estende a ogni blocco che non è una voce (anche un paragrafo o un punto elenco in mezzo fanno ripartire l'elenco di Typst), con un test in più e il testo citato verificato nei test; sui sorgenti cambiano 130 righe in 42 file, tutte voci numerate dopo un blocco che ora portano il numero giusto, e i tre PDF di ARC07 restano a 293, 182 e 66 pagine con 0 segni. Restano come limite dichiarato il rientro di quattro spazi (5 righe nel repo, tutte read-aloud sotto elenchi annidati) e la prosa di continuazione dopo il riquadro, che esce come paragrafo fuori dalla voce.
+
+
+### MS-0350 · 2026-12-06 · R-138: la v1.1.0 è su EarlRagnar78 e il criterio si chiude, il Visto aspetta R-127
+
+- **Data:** 2026-12-06
+- **PR:** #690
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea earlragnar78 allineamento visto run-vero
+- **Origine:** Jfs ha confermato sul sito le due verifiche (seconda App solo su EarlRagnar78, environment `piano` limitato a main) e ha chiesto la release su EarlRagnar78. Il rilancio a secco con `v1.1.0` (47610536518) era verde e aveva misurato 1342 commit nostri, 15 loro, 2262 file diversi.
+- **Testo:** il run vero 47611221533 (lanciato da Jfs, perché l'integrazione del thread non può avviare workflow: 403) ha creato `archivio/pre-allineamento` su 59ff922, scritto `allineamento/v1.1.0` (8acca953), aperto la PR 38 su EarlRagnar78/Rumblingstone con auto-merge, e la PR è entrata alle 05:08 UTC come 370e7774. Su gsamuele78 niente scritto.
+- **Verifica:** l'albero del main di EarlRagnar78 (591541d5) è uguale a quello del ramo; rispetto al tag v1.1.0 differiscono 10 file, tutti in `.github/`, che per ADR-0162 lassù restano suoi. Con il token dell'App `behind_by` non si è potuto leggere dal thread (l'API di EarlRagnar78 non è raggiungibile), la prova è sull'albero.
+- **Decisioni:** il criterio si segna fatto con questa prova. Il Visto non si scrive: `--visto` esce «in attesa di R-127», e lo scrive il job quando R-127 si chiude.
+- **Questioni aperte:** il ramo automatico `workflow_run` non è mai girato su una release vera; perché parta da solo servono la variabile `DISTRIB_ABILITATA` uguale a «true» e l'environment `piano` senza approvatore richiesto (Jfs li controlla sul sito: l'API lo vieta al thread). La prova sarà la prima release stable dopo la v1.1.0.
+
+### MS-0351 · 2026-12-06 · R-138: il job crea tag e Release lassù dopo l'unione
+
+- **Data:** 2026-12-06
+- **PR:** #698
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea earlragnar78 tag release
+- **Origine:** il run vero della v1.1.0 ha unito la PR 38 su EarlRagnar78 ma lassù mancavano tag e Release, e il coordinatore ha chiesto se fosse voluto.
+- **Testo:** il run vero della v1.1.0 ha unito la PR 38 (370e7774) ma su EarlRagnar78 mancavano tag e Release, che Jfs si aspettava. L'ADR-0162 non li prevedeva: era un buco. `pubblica` in `scripts/distribuzione_allinea.py` crea il tag leggero sul `main` di destinazione e la Release (testo copiato da quella di gsamuele78) solo se l'albero di `main` è quello voluto per il tag; attende l'auto-merge fino a 600 s; tag e Release esistenti non si toccano; un rilancio completa. Trovato nel repo: `scripts/distribuzione_allinea.py` · `scripts/tests/test_distribuzione_allinea.py` · `plans/adr/ADR-0162-la-distribuzione-su-earlragnar78-e-un-allineamento-automatico-a-ogni-stable.md` (addendum 6/12)
+- **Verifica:** `python3 -m pytest scripts/tests/test_distribuzione_allinea.py -q` 54 passati, di cui 3 nuovi su `pubblica` (crea solo lassù, non tagga un main non allineato, non tocca ciò che c'è).
+- **Decisioni:** tag sul commit di squash lassù, non sullo SHA di gsamuele78 (storie non imparentate); nessun permesso nuovo all'App.
+- **Questioni aperte:** il rilancio a mano sulla v1.1.0 (dry_run false, lo lancia Jfs, io non posso: 403) deve creare tag e Release; fino ad allora il criterio nuovo di R-138 resta aperto. La #697 prese lo stesso numero: si riallinea al via.
+
+### MS-0352 · 2026-12-06 · R-182: il rilascio non si tagga con i fatti del README sbagliati
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0176, ADR-0173, ADR-0153
+- **Nodo:** R-182
+- **Temi:** r-182 readme fatti diagrammi skill rilascio revisione-documentazione cancello validate_docs
+- **Origine:** Jfs, 6/12 05:31: «il README è ancora vecchio e non c'era un trigger». La 1.1.0 (tag `cedbb979`, 5/12) è uscita con «Pathfinder 1e per due moduli», «164 ADR», «ventinove diagrammi», un solo modulo autonomo su quattro e senza `10-stand-alone/`, `converters/` e `asset-esterni/`; R-174 (#669) l'ha corretto dopo il tag.
+- **Testo:** `fatti_nel_readme()` in `scripts/validate_docs.py`, opzione `--readme-fatti`, confronta con il disco diagrammi (blocchi mermaid di `ARCHITETTURA.md`, dichiarati da README e `docs/INDEX.md`) e skill (cartelle di `skills/` con `SKILL.md`, dichiarate dal README), in cifre o lettere da 1 a 99. Gira nel controllo predefinito e in `--sorgenti`, quindi in `ci.yml` e nella verifica di `release.yml`. `docs/how-to/RILASCIO.md` ha il passo «revisione della documentazione» prima del tag; il README passa da 168 a 169 ADR per la 0176.
+- **Trovato nel repo:** `scripts/validate_docs.py` · `scripts/tests/test_validate_docs.py` · `scripts/tools.manifest.json` · `docs/how-to/RILASCIO.md` · `scripts/README-automation.md` · `plans/adr/ADR-0176-la-release-non-si-tagga-con-i-fatti-del-readme-sbagliati.md`
+- **Verifica:** prima, sul README del tag v1.1.0 messo in una radice finta, `--readme-fatti` dà 1 problema («dice 29 diagrammi, il disco ne ha 30», riga 83); dopo, su `main`, 0 (30 diagrammi, 18 skill). `--readme-adr` dava 168 contro 169 ADR appena scritta la 0176 e torna a 0 con il README corretto.
+- **Decisioni:** nessuno strumento nuovo (una norma, un rilevatore: il controllo sta in `validate_docs.py` accanto a `--readme-adr`); docs-as-code per ciò che si conta, lista di controllo di rilascio per il resto. R-080 resta aperto: il passo c'è, ma la misura prima/dopo di R-081 no.
+- **Questioni aperte:** il controllo non legge frasi né descrizioni (tabella delle cartelle, moduli autonomi, roadmap, blocco del piano): restano un passo umano nella guida. ADR-0176 è in stato proposta, attende il sì di Jfs. Numero MS e della riga di CHANGELOG da riverificare al merge se un'altra PR ha preso lo stesso.
+
+### MS-0353 · 2026-12-06 · R-140, passo (b): i criteri dei nodi che non li avevano
+
+- **Data:** 2026-12-06
+- **PR:** #700
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** r-140 criteri stato-compito percentuale nodi-senza-criteri r-148 r-054 r-155 r-157 r-158 r-171 sveglia thread-fermi
+- **Origine:** il coordinatore, 6/12 05:42, con le parole di Jfs del 5/12 19:00 e del 6/12 05:39: ogni thread va collegato a un nodo, e ogni nodo senza «Criteri:» li riceve dal thread che lo tiene o, se nessuno lo tiene, da chi tiene R-140. Il coordinatore alle 05:45: i criteri di R-147 sono già nella #696; quelli di R-148 li scrive questo passo, dal piano e dalla #601.
+- **Testo:** sotto dieci nodi entra il blocco «Criteri:», con un comando per riga che `stato_compito.py --esegui` lancia. Le caselle segnate sono quelle il cui comando passa oggi su main; le vuote dicono che cosa manca. R-148: chiusura di R-054, Corona allo stadio 3, Aegis Fang allo stadio 1 e 14° livello scritti in DEF-4, volumi validi. La #601 non tocca DEF-4, quindi non è fra i criteri di R-148.
+- **Verifica:** `python3 scripts/stato_compito.py calcola R-nnn --esegui` sugli undici nodi: R-036, R-049, R-050, R-156, R-157 al 100%; R-151 al 75%, perché `memoria_coda.py` controlla tutta la cartella e cade su un altro file; R-155, R-158, R-171 al 67%; R-148 al 20%; R-054 allo 0%. `piano_ripresa.py --diff-nodo` contro main: «la PR tocca solo R-140», perché i blocchi dei criteri non entrano nel contenuto confrontato.
+- **Decisioni:** la casella di R-050 è segnata perché la #519 è chiusa (senza merge) dal 3/12, ma lo stato `[!]` del nodo resta: lo cambia il thread che lo tiene o il Visto al merge. I criteri «promosso a stable» di R-158 e R-171 leggono la riga del nodo, non il testo dei criteri, che li avrebbe fatti passare da soli (trovato alla prima prova).
+- **Questioni aperte:** R-054 si misura su una voce di coda in `/mnt/project-files/memoria-storica-coda/`, che in CI non c'è: lì il criterio resta vuoto finché qualcuno non lo segna a mano. R-157 non ha un criterio sulla misura dei giorni saltati, perché `piano_corse.py --misura` esce 0 anche quando ne trova. R-151 aspetta la risposta del suo thread.
+
+### MS-0354 · 2026-12-06 · R-138: preparata la PR di rilascio 1.1.1 (non unita, nessun tag)
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0100, ADR-0176
+- **Nodo:** R-138
+- **Temi:** rilascio 1.1.1 patch changelog version revisione-documentazione r-080 r-138
+- **Origine:** richiesta di Jfs del 2026-12-06 di preparare la 1.1.1 dopo #699 (R-182), senza unirla né creare il tag.
+- **Testo:** `CHANGELOG.md` ha `## [1.1.1] - 2026-12-06` con i due cambi di «Non rilasciato» sotto `### Corretto`; «Non rilasciato» resta in cima vuota. `scripts/dmcore/__init__.py` passa da 1.1.0 a 1.1.1. Il numero di commit dopo v1.1.0 è 47 (`git rev-list --count v1.1.0..origin/main`, il tag c'è); la voce non riesamina i 47 commit uno per uno.
+- **Trovato nel repo:** `CHANGELOG.md` · `scripts/dmcore/__init__.py` · `plans/CHANGELOG.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md` (R-138, `Stato` aggiornato con `stato_compito.py dichiara --esegui`, 80%)
+- **Verifica:** `validate_docs.py` (default, `--sorgenti`, `--readme-adr`, `--readme-fatti`) verdi: 169 ADR, 30 diagrammi, 18 skill. `documentazione_allineata.py --debito --check` verde, debito entro il tetto 106. `dm.py --version` dice 1.1.1; i test di versione e CHANGELOG passano (91 passati, 1 saltato). Per la misura prima/dopo di R-080 si riprende quella di MS-0352: sul README del tag v1.1.0 `--readme-fatti` dava 1 lacuna, su main 0. Non è stata rifatta in questa PR.
+- **Decisioni:** nodo R-138 e non un nodo nuovo, perché il rilascio stable è il punto che il nodo descrive. Nessun tag: lo crea il merge (ADR-0100).
+- **Questioni aperte:** la PR non è ancora unita; il clone risulta shallow, il conteggio 47 viene da una storia che contiene il tag v1.1.0. ADR-0176 resta in stato proposta, in attesa del sì di Jfs. Il passo «revisione della documentazione» legge i numeri, non le frasi: le frasi restano un controllo a mano.
+
+### MS-0355 · 2026-12-06 · R-140: i thread senza nodo si dichiarano a ogni giro, e due giri di fila sono un errore
+
+- **Data:** 2026-12-06
+- **PR:** #702
+- **ADR:** ADR-0166
+- **Nodo:** R-140
+- **Temi:** r-140 sveglia thread senza-nodo coda check-nodi giri proposta-nodo somiglianza
+- **Origine:** il coordinatore, giro delle 05:53 del 6/12: tra i thread non risolti 16 non avevano nodo, e nessun controllo li distingueva da quelli che il piano non conosce ancora.
+- **Testo:** in `scripts/sveglia_coordinatore.py` `file_di_coda` restituisce `{slug: {file, nodi}}` e la voce di coda del thread è l'ultima fonte del nodo (`FONTE_CODA`), dopo il campo Thread, la riga «Nodo:» e il titolo della PR. Vale il file che porta il nome del thread o una riga «Origine:» che comincia con `thread «Titolo»`, senza distinzione di maiuscole e con un titolo per riga; il file con il nome esatto vince sempre. L'esito e la riga `giro` scritta con `--scrivi-giro` hanno l'elenco `senza_nodo`, con il nodo più somigliante per parole (coseno, soglia `soglia_proposta_nodo` 0,45) oppure «proporre un nodo nuovo». Nuovo `--check-nodi FILE_GIRI`: esce 1 se lo stesso thread è senza nodo negli ultimi due giri che hanno il campo. Una `ora` vuota o illeggibile è rifiutata nella validazione delle righe.
+- **Trovato nel repo:** `scripts/sveglia_coordinatore.py` · `scripts/tests/test_sveglia_coordinatore.py` · `scripts/tools.manifest.json` · `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa (225 test). Sul giro delle 05:53 del 6/12: 16 thread senza nodo dichiarati, 2 con un nodo suggerito (R-015, R-051) e 14 da proporre come nodi nuovi. `--check-nodi` sul registro reale esce 0, perché nessuna riga dei giri ha ancora il campo.
+- **Decisioni:** la sveglia suggerisce e non scrive nel piano: collegare un thread a un nodo, o aprirne uno, resta una PR sul piano. La soglia 0,45 è tarata sul giro di oggi e non su una storia. Il controllo morde dal secondo giro scritto con la versione nuova; fino ad allora esce 0.
+- **Questioni aperte:** il passo `--check-nodi $C/giri.jsonl` va aggiunto a `CONTROLLO-PROGRAMMATO.md` dopo la sveglia (testo preparato, non scritto). I 14 nodi nuovi da proporre aspettano la scelta di Jfs su quali thread meritano un nodo. La misura delle 05:30 (13 senza nodo, 4 proposte) è di prima della verifica: tre collegamenti venivano da righe Origine che citavano un altro thread, e la correzione li toglie; quella delle 05:53 (16, 2 proposte) è la versione unita, e il piano le riporta tutte e due.
+### MS-0356 · 2026-12-06 · R-010: il canale di ogni pacchetto Python sta nel registro, e un cancello lo confronta col piano
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-010
+- **Temi:** piattaforma canali registro binari requirements p1 pdfimpose pre-commit
+- **Origine:** il coordinatore, 6/12: far partire subito la parte di R-010 che non dipende dalla card di R-126.
+- **Testo:** `binari.CANALI` dà a ognuno dei 24 pacchetti di `requirements*.txt` canale, data (dove un documento la porta) e nota; `python3 scripts/binari.py --canali` stampa la tabella. `scripts/tests/test_canali.py` boccia un pacchetto senza voce, una voce orfana, uno stable senza versione né pavimento, una discordanza con le tabelle di §2 e un passo bloccante di `ci.yml` che nomina un pacchetto non stable.
+- **Trovato nel repo:** il passo «typst e pdfimpose» di `validate` (bloccante) lancia `python -m pdfimpose --version`, ma la pipeline del libretto è testing in §2: il coordinatore (6/12) ha proposto e Jfs ha confermato sulla card (6/12, 07:57 UTC) di promuovere pdfimpose a stable con la regola di ADR-0099: fissato `==2.10.0`, passo bloccante dal 2026-11-19, 190 run conclusi su `main` da allora (189 verdi, l'unico rosso nel job dei termini SRD, misurati via API il 6/12; la prima stesura riportava 100 e 99, un limite di lista), `--version` è tutto ciò che la CI esercita. Nel registro è già stable, ma l'ok del DM è ancora pendente su card. `pre-commit` è in `requirements-dev.txt` ma §2 dice «non si adotta». Mancavano in §2 markdown-it-py, typst, pdfimpose e il modello di spaCy: aggiunti.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_canali.py scripts/tests/test_binari.py scripts/tests/test_i_test_girano_in_ci.py` passa; `ruff check scripts` pulito.
+- **Decisioni:** il registro sta in `binari.py` (ADR-0081: una dichiarazione sola), niente file nuovo; «fissata» vale `==` o `>=` come in §2 («pavimento»). Le date di ingresso nel canale si scrivono solo dove un documento le porta, per le altre `—`.
+- **Questioni aperte:** restano di P1 i binari di `OPZIONALI` e `converters/*/requirements.txt` (torch, pydantic-settings), senza canale nel registro; R-010 è al 67% (2/3 criteri). L'ok del DM che ADR-0099 chiede per la promozione di pdfimpose c'è: Jfs ha scelto «pdfimpose a stable» sulla card il 6/12 alle 07:57 UTC. Il cancello vede solo i nomi scritti nel comando di un passo, non ciò che un passo installa con `-r`. In CI il libretto imposto non è esercitato oltre `--version`; la prova dell'imposizione è `test_dm_volume.py`.
