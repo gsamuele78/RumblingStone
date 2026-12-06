@@ -922,6 +922,9 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Resp: `custode-memoria` con `sviluppatore` · Dip: — · Dal: 2026-12-06 · Fonte: seconda prova a freddo R-127, custode-memoria 6/12, coordinatore 6/12 00:19 · Budget: 20
   - Chiusura: `specchia` esce 2 e non scrive niente se la memoria letta ha zero file o se la sua cartella coincide con quella dello specchio (o ne è dentro); `verifica` esce 2 se l'ultima istantanea ha `"file": {}`. Prima l'istantanea `20261205T075203Z` fu scritta con `"file": {}` e `sorgente` uguale allo specchio: una `verifica` lanciata con la memoria vera confrontava con una base vuota e passava senza controllare niente. L'ultima istantanea buona è `20261204T043157Z` (71 file). L'istantanea vuota non si cancella da qui: la rifà il coordinatore da una sessione con la memoria montata. Limite: il guasto è nato da un `--memoria` sbagliato o assente; il controllo ferma il guasto; la causa resta da cercare.
   - Misura: `python3 -m pytest scripts/tests/test_memoria_custode.py -q -k specchia_vuoto` passa; `python3 scripts/memoria_custode.py specchia --memoria /mnt/project-files/memoria-progetto-specchio` esce 2.
+  - Criteri:
+    - [ ] `specchia` esce 2 con memoria vuota o sorgente dentro lo specchio · `python3 -m pytest scripts/tests/test_memoria_custode.py -q -k specchia_vuoto`
+    - [ ] `verifica` esce 2 su una base con `"file": {}` · `python3 -m pytest scripts/tests/test_memoria_custode.py -q -k verifica_base_vuota`
 
 - [ ] **R-156** Il controllo «la PR tocca solo il proprio nodo» non conta i nodi arrivati da main nei riallinei del ramo di gruppo
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: #633 bloccata dal controllo per R-020, R-059, R-119 e R-144 arrivati da main; scelta di Jfs su card («Sì, eccezione per i riallinei»), via del coordinatore 5/12 05:55 · Budget: 15
