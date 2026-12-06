@@ -4151,3 +4151,18 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa (225 test). Sul giro delle 05:53 del 6/12: 16 thread senza nodo dichiarati, 2 con un nodo suggerito (R-015, R-051) e 14 da proporre come nodi nuovi. `--check-nodi` sul registro reale esce 0, perché nessuna riga dei giri ha ancora il campo.
 - **Decisioni:** la sveglia suggerisce e non scrive nel piano: collegare un thread a un nodo, o aprirne uno, resta una PR sul piano. La soglia 0,45 è tarata sul giro di oggi e non su una storia. Il controllo morde dal secondo giro scritto con la versione nuova; fino ad allora esce 0.
 - **Questioni aperte:** il passo `--check-nodi $C/giri.jsonl` va aggiunto a `CONTROLLO-PROGRAMMATO.md` dopo la sveglia (testo preparato, non scritto). I 14 nodi nuovi da proporre aspettano la scelta di Jfs su quali thread meritano un nodo. La misura delle 05:30 (13 senza nodo, 4 proposte) è di prima della verifica: tre collegamenti venivano da righe Origine che citavano un altro thread, e la correzione li toglie; quella delle 05:53 (16, 2 proposte) è la versione unita, e il piano le riporta tutte e due.
+
+### MS-0356 · 2026-12-06 · R-138: la 1.1.1 si ferma sul cancello degli indirizzi, che ora gira anche in CI
+
+- **Data:** 2026-12-06
+- **PR:** da assegnare (dopo la #704, unita come ffe5860a)
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione earlragnar78 cancello indirizzi email ammesse release 1.1.1
+- **Origine:** il coordinatore ha dato il via alla #704; Release ha creato il tag v1.1.1 sul commit di unione e la distribuzione (run 47629100274, evento workflow_run) è fallita al passo di controllo con «4 indirizzi e-mail non anonimi nell'albero del tag».
+- **Testo:** i quattro indirizzi sono dati di prova inventati nei test del cancello stesso (`scripts/tests/test_distribuzione_allinea.py`) e in un esempio di ADR-0162, non dati di persone. Il cancello li rifiutava perché non stavano in `plans/distribuzione-email-ammesse.txt`. Aggiunti lì, con il motivo. Il tag non si rifà: la lista si legge dal main che lancia il job, quindi la distribuzione della v1.1.1 si rilancia con workflow_dispatch dopo l'unione.
+- **Trovato nel repo:** `plans/distribuzione-email-ammesse.txt` · `scripts/distribuzione_allinea.py` (`controllo_dati_personali` accetta `HEAD`) · `scripts/tests/test_distribuzione_allinea.py` (`TestCancelloEmailSuMain`).
+- **Verifica:** sul tag v1.1.1 il cancello trovava 4 indirizzi. Il test nuovo lancia lo stesso cancello sull'albero di HEAD: senza la correzione fallisce, con la correzione passa (55 test del file verdi). Gli indirizzi non sono riportati qui perché il file finisce nel repo pubblico e nel log.
+- **Decisioni:** si usa la lista degli ammessi, che è la via prevista dal messaggio del cancello e già contiene altri esempi dei test, e non un tag rifatto o fixture con dominio example.com (cambierebbe i test che provano proprio i domini reali). Il cancello ora si vede in CI prima del tag, non solo dopo.
+- **Questioni aperte:** la distribuzione della v1.1.1 su EarlRagnar78 (tag, Release, README) resta da fare finché questa correzione non è su main e il job non è rilanciato.
+
