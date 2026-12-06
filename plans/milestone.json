@@ -50,6 +50,7 @@
           "testo": "Guida d'uso e riferimento per chi scrive un plugin di sistema",
           "file": [
             "docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md",
+            "docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md",
             "docs/reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md"
           ],
           "regex": "^# ",
@@ -63,10 +64,10 @@
         },
         {
           "id": "readme-adr",
-          "tipo": "dm",
-          "confermato": null,
+          "tipo": "comando",
           "testo": "README col numero di ADR vero",
-          "misura_mancante": "nessuno script confronta il «N ADR» del README con plans/adr/. Oggi il README dice 123, sul disco ce ne sono 145 (template escluso): il criterio è falso. Un controllo in validate_docs lo renderebbe un comando (da chiedere a sviluppatore)"
+          "comando": "python3 scripts/validate_docs.py --readme-adr",
+          "nota": "confronta il «N ADR» del README con i file plans/adr/ADR-NNNN-*.md, template ADR-0000 escluso; se il README non scrive il numero, è falso"
         },
         {
           "id": "fatto-link",
@@ -86,7 +87,10 @@
           "id": "fatto-guide",
           "comune": true,
           "tipo": "dm",
-          "confermato": null,
+          "confermato": {
+            "data": "2026-12-05",
+            "dove": "messaggio di Jfs cmsg_019sykApdKEBBe8D8NJyiFEG1hzTKxHKthJMA4Lu8emmht (5/12 08:24) e MS-0323: guide misurate e completate"
+          },
           "testo": "Documentazione dell'area completa: diagrammi Mermaid di docs/explanation/ARCHITETTURA.md, guida d'uso e guida di sviluppo, comando dm.py per gli strumenti nuovi della milestone",
           "misura_mancante": "nessun comando dice se una guida copre l'area: validate_docs controlla solo che i percorsi esistano. Lo dice chi rilegge (thread padre), poi Jfs sulla PR di rilascio"
         },
@@ -165,10 +169,10 @@
         },
         {
           "id": "misura-plugin-100",
-          "tipo": "dm",
-          "confermato": null,
+          "tipo": "comando",
           "testo": "misura_plugin_regole.py al 100% sulle aree dichiarate per 3.5 e PF1e, o il limite scritto nell'ADR (ADR-0121)",
-          "misura_mancante": "plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py esce 0 anche senza le fonti in cache e non ha un --check con soglia. Il thread delle regole lo dà fatto il 2026-11-10 (specchio della roadmap), ma è una misura riferita, non una conferma di Jfs. Servirebbe un --check che esca 1 sotto il 100% delle aree dichiarate fuori dai limiti di ADR-0121, con la cache dell'SRD in CI (riscontro_srd.py)"
+          "comando": "python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check",
+          "nota": "esce 1 sotto il 100% (conto esatto, senza arrotondare) e anche se mancano le fonti in cache: dove il criterio si misura servono prima `python3 scripts/riscontro_srd.py scarica` (il workflow delle milestone lo fa; se la rete manca il criterio resta falso, non si finge una misura). Le tre scelte dichiarate (humanoid, seguire tracce, utilizzare congegni magici) stanno in SCELTE_DICHIARATE dello script, con il motivo"
         },
         {
           "id": "promozioni",
@@ -222,7 +226,7 @@
           "file": "plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md",
           "regex": "^\\| ~~D8~~ \\| .*Decisa il 2026-11-25",
           "deve": "comparire",
-          "nota": "i controlli nati in v1.2.0 fuori da D8 (verifica_scheda di ADR-0126, coerenza di ADR-0125) girano già bloccanti in ci.yml; il registro dei canali di P1 non c'è ancora, quindi nessuno misura che siano passati da testing"
+          "nota": "i controlli nati in v1.2.0 fuori da D8 (verifica_scheda di ADR-0126, coerenza di ADR-0125): la coerenza gira bloccante in ci.yml, ma verifica_scheda non vi girava affatto fino al 2026-12-05 (ora nel job verificatori-regole, testing, non bloccante, ADR-0124); il cancello bloccante delle schede è conformita_statblocchi --cancello-numeri; il registro dei canali di P1 non c'è ancora, quindi nessuno misura che siano passati da testing"
         },
         {
           "id": "fatto-changelog",

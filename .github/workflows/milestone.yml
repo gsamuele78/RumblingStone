@@ -5,7 +5,7 @@ name: Milestone pronte
 # una era finita bisognava rileggerle tutte. Dal 2026-11-27 stanno in
 # plans/milestone.json in forma che una macchina legge, e questo workflow li
 # valuta a ogni push su main e ogni lunedì alle 06:35 UTC, dopo la sincronia
-# del giocato (06:30) e prima della routine del lunedì (08:47 di Roma, 07:47 UTC in ora solare): una milestone è
+# del giocato (06:23) e prima della routine del lunedì (08:47 di Roma, 07:47 UTC in ora solare): una milestone è
 # pronta quando tutti i criteri sono veri tranne i tre del rilascio
 # (fatto-changelog, fatto-versione, fatto-tag).
 #
@@ -50,6 +50,21 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+
+      # Il criterio misura-plugin-100 legge le fonti SRD 3.5 e PRD PF1e dalla cache
+      # (~/.cache/rumblingstone/srd): su un runner pulito non c'è. Si scarica qui, a commit
+      # fissato e con sha256 (stdlib). Con la rete assente (uscita 3) il passo non ferma la
+      # corsa: il criterio resta falso, con «mancano nella cache» nel dettaglio. Mai un 100%
+      # senza misura.
+      - name: Scarica le fonti SRD per misura-plugin-100
+        run: |
+          rc=0
+          python3 scripts/riscontro_srd.py scarica || rc=$?
+          if [ "$rc" -eq 3 ]; then
+            echo "::warning title=Milestone::fonti SRD non raggiungibili, misura-plugin-100 resterà falso"
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
 
       - name: milestone_pronte.py (solo stdlib e git)
         run: |
