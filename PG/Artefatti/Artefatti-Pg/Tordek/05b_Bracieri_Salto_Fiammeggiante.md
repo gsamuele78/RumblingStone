@@ -51,7 +51,8 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 - Si dichiara prima di tirare: in alto, in lungo o in diagonale, e verso dove.
 - La tabella dà il massimo: si può saltare meno. Se il bersaglio è più lontano, si atterra dove arriva il salto.
 - L'altezza si conta da dove si parte. L'arma arriva più su dei piedi: 3 m da Medio, 4,5 m da Grande.
-- Dopo il salto resta l'azione standard: un attacco solo, non tutti gli attacchi del round.
+- Dopo il salto resta l'azione standard: un attacco solo, non tutti gli attacchi del round. L'attacco è **dopo l'atterraggio**, non in cima al salto.
+- Il Salto Fiammeggiante non fa danni da caduta: né a chi salta né per la discesa dal punto più alto. Le cadute per altre cause seguono le regole normali.
 - All'atterraggio, anello di fuoco: 2d6 in un raggio di 3 m, Riflessi dimezza, CD 10 + metà livello + Saggezza.
 - **Passo di Brace.** Finché resta un uso del salto, +3 m di potenziamento alla velocità. Non si somma al movimento veloce del monaco: vale il più alto.
 
