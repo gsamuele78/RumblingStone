@@ -158,7 +158,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [x] `catena_attesa` è nel set d'oro e si misura · `python3 scripts/catena_agenti.py --misura`
     - [x] nessun tetto di ADR-0155 peggiora · `python3 scripts/instradamento_agenti.py --check`
     - [ ] D4 e le righe negli agenti sono su main (la PR è unita)
-    - [x] le due guide in /mnt sono aggiornate con la tabella dei segnali · `grep -q catena_agenti /mnt/project-files/agenti-2026-11-20/GUIDA-COORDINATORE.md /mnt/project-files/agenti-eval-2026-11-27/GUIDA-AGENTI-E-CASCATE.md`
+    - [x] le due guide in /mnt sono aggiornate con la tabella dei segnali (fatto il 5/12, file fuori dal repo: `grep catena_agenti` sulle due guide)
 
 - [ ] **R-008** Lotti E2-E11 del piano di misura e limiti 1, 2 e 4 di ADR-0155, raccolti nel §3-ter della #557
   - Padre: A
