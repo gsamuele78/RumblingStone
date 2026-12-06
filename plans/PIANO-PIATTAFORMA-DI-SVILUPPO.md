@@ -108,7 +108,7 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | Componente | Versione | Fissata? | Pipeline | Canale |
 |---|---|---|---|---|
 | typst | 0.15.1 | in `ci.yml`, non nel registro | edizione da stampa | **stable**; nel registro con A1 |
-| pdfcpu | 0.11.0 in locale | no, e non in CI | libretto imposto | **testing** (non provato in CI) |
+| pdfcpu | 0.11.0 in locale | no, e non in CI | ripiego del libretto imposto, sostituito da pdfimpose (ADR-0116) | **testing** (non provato in CI) |
 | Chromium | del sistema | no | PDF dei booklet, PNG delle mappe | **testing** finché non c'è Chrome for Testing fissato (D10 di AMBIENTE) |
 | pandoc, xelatex | — | no | recap in PDF | **unstable** (catena non pronta) |
 | LanguageTool, java, mvn | — | no | secondo lettore della prosa | **unstable** (facoltativo) |
@@ -176,7 +176,7 @@ passo bloccante di `ci.yml` che nomina un pacchetto non stable. Il primo
 risultato è stato un'eccezione vera: il passo «typst e pdfimpose» di `validate` lancia
 `python -m pdfimpose --version`, e pdfimpose era testing. Il coordinatore l'ha
 promosso a stable il 2026-12-06 con la regola di ADR-0099 (versione fissata, passo
-bloccante da 17 giorni, 100 run su `main`, 99 verdi): la lista delle eccezioni è vuota.
+bloccante da 17 giorni, 100 run su `main`, 99 verdi): la lista delle eccezioni è vuota, ma il cancello vede solo i nomi scritti nel comando di un passo, non ciò che un passo installa con `-r` (`requirements-dev.txt` porta pre-commit, pip-audit e scikit-learn, e `convertitori` installa torch da `converters/`): coprire anche le installazioni è un criterio di R-010 ancora aperto.
 `pre-commit` risulta in `requirements-dev.txt` ma §2 dice «non si adotta»:
 residuo da togliere, non toccato qui.
 

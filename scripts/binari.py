@@ -499,7 +499,7 @@ CANALI = {
     "pyyaml": ("stable", None, "stato di campagna e skill"),
     "pillow": ("stable", None, "immagini dei booklet"),
     "tiktoken": ("stable", None, "conteggio dei token delle skill"),
-    "markdown-it-py": ("stable", None, "non nel censimento di §2 del piano; ADR-0037"),
+    "markdown-it-py": ("stable", None, "lettura del markdown nei validatori (ADR-0037)"),
     "typst": ("stable", None, "edizione da stampa, fissata (ADR-0116)"),
     "pdfimpose": ("stable", "2026-12-06", "libretto imposto, ==2.10.0, passo bloccante di validate dal 2026-11-19 (ADR-0116)"),
     "pytest": ("stable", None, "corridore dei test"),
@@ -515,9 +515,9 @@ CANALI = {
     "scikit-image": ("stable", None, "resa delle mappe"),
     "ruff": ("stable", "2026-11-08", "P3"),
     "pytest-xdist": ("stable", "2026-11-25", "P4, D8"),
-    "bpy": ("testing", None, "locale, fuori CI (ADR-0084)"),
-    "torch": ("testing", None, "locale, fuori CI (ADR-0084)"),
-    "piq": ("testing", None, "locale, fuori CI (ADR-0084)"),
+    "bpy": ("testing", None, "requirements-completo.txt, fuori CI (ADR-0084)"),
+    "torch": ("testing", None, "requirements-completo.txt, fuori CI (ADR-0084); `convertitori` installa torch da converters/, ancora fuori dal registro"),
+    "piq": ("testing", None, "requirements-completo.txt, fuori CI (ADR-0084)"),
     "spacy": ("unstable", None, "misura_sintassi, PR #264 e #270"),
     "it-core-news-md": ("unstable", None, "modello di spaCy"),
 }
@@ -539,12 +539,17 @@ def requisiti(radice: Path | None = None) -> dict[str, str]:
             riga = riga.split("#", 1)[0].strip()
             if not riga or riga.startswith("-"):
                 continue
-            m = re.match(r"([A-Za-z0-9_.-]+)(\[[^\]]*\])?\s*(==|>=|@|~=|<=|>|<)?", riga)
-            if not m:
+            m = re.match(r"([A-Za-z][A-Za-z0-9_.-]*)(\[[^\]]*\])?\s*([^;]*)", riga)
+            if not m or riga.startswith(("http:", "https:")):
                 continue
-            op = m.group(3)
-            out[_norma(m.group(1))] = ("esatta" if op in ("==", "@") else
-                                       "pavimento" if op in (">=", "~=") else "libera")
+            spec = m.group(3)
+            classe = ("esatta" if re.search(r"==|@", spec) else
+                      "pavimento" if re.search(r">=|~=", spec) else "libera")
+            nome = _norma(m.group(1))
+            ordine = ("libera", "pavimento", "esatta")
+            # lo stesso pacchetto in piu' file: vale la dichiarazione piu' stretta
+            if nome not in out or ordine.index(classe) > ordine.index(out[nome]):
+                out[nome] = classe
     return out
 
 

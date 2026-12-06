@@ -77,8 +77,11 @@ class TestRegistroCanali(unittest.TestCase):
         self.assertEqual(sorted(set(binari.CANALI) - visti), [], "pacchetti del registro che il piano non nomina")
 
     def test_nessun_passo_bloccante_usa_un_componente_non_stable(self):
-        """Il terzo punto di P1: un passo senza `continue-on-error` (nel passo e nel job)
-        non nomina un pacchetto che il registro dice testing o unstable."""
+        """Il terzo punto di P1, nei limiti dichiarati: un passo senza `continue-on-error`
+        (nel passo e nel job) non NOMINA, nel suo comando, un pacchetto testing o unstable.
+        Non vede cio' che un passo installa con `-r file` (requirements-dev.txt porta
+        pre-commit, pip-audit e scikit-learn) ne' cio' che i test importano: per questo
+        «nessuna eccezione» vale per i nomi scritti, non per l'installazione."""
         wf = yaml.safe_load(CI.read_text(encoding="utf-8"))
         non_stable = {n: c for n, (c, _, _) in binari.CANALI.items() if c != "stable"}
         # alias con cui il pacchetto compare nei comandi
