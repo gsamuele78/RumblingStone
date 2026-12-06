@@ -819,7 +819,7 @@ TERZA ONDATA - INFILTRAZIONE (Round 7-8)
 ---
 
 ## **INCONTRO 3B: I RUMBLING STONES ENTRANO IN AZIONE**
-*PE: Appendice C della guida, 2.600 al gruppo (650 a testa). È una rotta, e i PE sono quelli di una rotta: nessun EL dichiarato `[CANONE — DM 2026-10-19, D19]`*
+*PE: Appendice C della guida, 1.980 al gruppo (495 a testa), ricalcolati per il 14° dai PE tarati sul 13°, a GS costante: ×14/13×2^(−1/2) ≈ 0,7615 (DMG tabella 2-6, che a pari GS dà 300 × livello e dimezza ogni due livelli di scarto) `[Private source — DMG 3.5 p. 38]`. È una rotta, e i PE sono quelli di una rotta: nessun EL dichiarato `[CANONE — DM 2026-10-19, D19]` `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`*
 
 > **Controllo EL (solo verifica, non dichiarato):** GS più alto 15 (Grimjaw), con le guardie orog GS 7. Tetto APL 14: 18. Sotto il tetto.
 
@@ -974,7 +974,7 @@ RESA DEI CONTI FINALE (Round 12-15)
 ## *Quando i Cieli si Aprono*
 
 ## **INCONTRO 4A: LA BATTAGLIA AEREA SUPREMA**
-*PE: Appendice C della guida, 4.600 al gruppo per la Sessione 4 (1.150 a testa). Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
+*PE: Appendice C della guida, 3.504 al gruppo per la Sessione 4 (876 a testa), ricalcolati per il 14° come nel 3B `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`. Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
 
 > **Controllo EL (solo verifica, non dichiarato):** Fauci GS 16, cavaliere GS 10, Gorthak GS 12. Tetto APL 14: 18. Fauci sta sotto il tetto da solo (+2 sull'APL).
 
@@ -1443,13 +1443,14 @@ CERIMONIA DELLE ASCE - TRAMONTO
 - **Bonus per il finale** (da quantificare in B1): posizioni difensive tenute, Re Thorek stabilizzato
 
 ### **SESSIONE 3b — Rumbling Stones (da qui i PG reali giocano, D6/E6):**
-- **TOTALE:** 2.600 XP (650 per PG) (proposta dosata: il DM la
-  ritocca al tavolo contro la XP reale del gruppo a inizio Arco 08)
+- **TOTALE:** 1.980 XP (495 per PG), ricalcolati per il 14° dai PE tarati sul 13°, a GS costante: ×14/13×2^(−1/2) ≈ 0,7615 (DMG tabella 2-6, che a pari GS dà 300 × livello e dimezza ogni due livelli di scarto) `[Private source — DMG 3.5 p. 38]` (proposta dosata: il DM la
+  ritocca al tavolo contro la XP reale del gruppo)
 
 ### **SESSIONE 4 (Rumbling Stones — Battaglia Finale + Bonus Narrativo):**
-- **TOTALE:** 4.600 XP (1.150 per PG) (stessa riserva)
+- **TOTALE:** 3.504 XP (876 per PG), ricalcolati per il 14° come la 3b (stessa riserva)
 
-### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 7.200 XP (1.800 per PG)
+### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 5.484 XP (1.371 per PG), al 14° `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`
+<!-- storico: 7.200 XP (1.800 per PG), tarati sull'ingresso al 13° -->
 *Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis). Thorik, Tordek e Artemis arrivano a 104.999 PX: con i PX di questo arco passano la soglia del 15° (105.000) e lo prendono al primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il 15°?»]`. Hella, entrata al 14° con poco più di 91.000 PX, resta al 14°.*
 
 <!-- storico -->
@@ -1461,8 +1462,8 @@ matura nelle quest personali di ARC-09, non qui. **Nessun passaggio
 
 > **EL e PE** `[CANONE — DM 2026-10-19, D19]`: il 3B e la 4A non hanno
 > più un EL dichiarato (erano 17 e 20). Valgono i PE di questa appendice
-> e dell'Appendice C della guida: 2.600 al gruppo per il 3B, 4.600 per la
-> Sessione 4. Le righe di scala per 3 e 5 PG stanno in testa ai due
+> e dell'Appendice C della guida: 1.980 al gruppo per il 3B, 3.504 per la
+> Sessione 4, al 14° `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`. Le righe di scala per 3 e 5 PG stanno in testa ai due
 > incontri.
 
 ---
