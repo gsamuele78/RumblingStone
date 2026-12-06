@@ -4056,8 +4056,35 @@ repo scritto con altre parole.
 - **Verifica:** prima, su main 0a10f40f: 11 video tutti da 15-30 secondi contro i 3-10 di Omni, 0 note di musica con tempo, durata e «no vocals», ARC07 con 5 immagini mentre l'indice vecchio ne diceva 6. Dopo: `indice_prompt.py --check` esce 0 (24 file), `verifica_rimandi.py --check` 0 (649 file, 1811 rimandi, 0 violazioni), `tools_manifest` 172 conformi, debito di `documentazione_allineata.py` entro il tetto 106.
 - **Decisioni:** il registro invece di spostare i file letti dagli script; il front matter invece di un database; canale testing per lo strumento (promozione a stable dopo 14 giorni e 10 esecuzioni su main, con l'ok del DM).
 - **Questioni aperte:** nessun prompt di video o musica è stato eseguito su Gemini o sui motori aperti, quindi nessuno è `provato`. `07_…/homebrew/ARC07-BOOKLET-FASCICOLO-1-P1-P2.hb.md` r.32 cita ancora il vecchio percorso `08_ARC07…`: è un file generato, si rigenera.
+### MS-0349 · 2026-12-05 · R-170: le citazioni rientrate sotto un elenco non stampano più il segno `>`
 
-### MS-0349 · 2026-12-06 · R-138: il job crea tag e Release lassù dopo l'unione
+- **Data:** 2026-12-05
+- **PR:** #663
+- **ADR:** —
+- **Nodo:** R-170
+- **Temi:** booklet typst citazione blockquote elenco enumerazione md_to_typ pdf
+- **Origine:** la ricerca R-169 (PR #658) ha trovato di passaggio 38 righe con il `>` di citazione stampato letterale nei PDF dell'arco 07 del 3/12 (SERATA p. 12, VOLUME pp. 37, 38 e 264). Il coordinatore ha aperto il nodo il 5/12.
+- **Testo:** `md_to_typ` riconosceva la citazione solo a inizio riga. Quelle rientrate sotto una voce d'elenco (`  > …`) venivano assorbite dalla voce o dal paragrafo, e il segno restava nel testo. Ora il ramo blockquote e la regex `_BLOCCO` le riconoscono anche rientrate. Dopo un riquadro la voce numerata porta il numero del sorgente: in Typst un blocco a colonna 0 chiude l'enumerazione, e la voce successiva ripartirebbe da 1.
+- **Trovato nel repo:** `scripts/export_booklet_typst.py` · `scripts/tests/test_citazioni_rientrate.py` · `08_La Battaglia Di Hammerfist/ERRATA-ARC08-DESCRIZIONE-EPICA.md` (caso reale della numerazione, fuori dai manifest)
+- **Verifica:** sul sorgente Typst dei 23 manifest (`--all`), vecchio contro nuovo: segni `>` stampati da 77 a 0; cambiano tre booklet (ARC07 SERATA-RESURREZIONE da 5 a 0, SESSIONE-TERROS da 29 a 0, VOLUME-ARCO da 43 a 0). PDF ricompilati con typst: 0 segni, pagine invariate (VOLUME 293, SERATA 182, TERROS 66), in `/mnt/project-files/r170-citazioni-2026-12-05/`. Il verificatore (`review:bug-hunter`) ha contato 221 righe rientrate con `>` nel corpus: l'uscita cambia in 16 file, 3 dei quali nei manifest, e sono tutte citazioni vere. I 7 test nuovi passano; la numerazione dopo il riquadro l'ha trovata il verificatore, non il primo giro di test.
+- **Decisioni:** si corregge nel motore (`md_to_typ`) e non nei sorgenti markdown, perché il rientro sotto una voce d'elenco è markdown valido e lo scrivono gli autori; nessuna modifica al tema.
+- **Questioni aperte:** divergenza nota da CommonMark: una riga rientrata di quattro o più spazi dentro un paragrafo semplice ora diventa riquadro, mentre CommonMark la tratta come continuazione; nessun caso in un file da stampare. `PG/Artefatti/Ring of Chaotic Illumination.md` (fuori dai manifest) era sbagliato prima e resta sbagliato in modo diverso. Rilievi di Sourcery al via (6/12): la numerazione si estende a ogni blocco che non è una voce (anche un paragrafo o un punto elenco in mezzo fanno ripartire l'elenco di Typst), con un test in più e il testo citato verificato nei test; sui sorgenti cambiano 130 righe in 42 file, tutte voci numerate dopo un blocco che ora portano il numero giusto, e i tre PDF di ARC07 restano a 293, 182 e 66 pagine con 0 segni. Restano come limite dichiarato il rientro di quattro spazi (5 righe nel repo, tutte read-aloud sotto elenchi annidati) e la prosa di continuazione dopo il riquadro, che esce come paragrafo fuori dalla voce.
+
+
+### MS-0350 · 2026-12-06 · R-138: la v1.1.0 è su EarlRagnar78 e il criterio si chiude, il Visto aspetta R-127
+
+- **Data:** 2026-12-06
+- **PR:** #690
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea earlragnar78 allineamento visto run-vero
+- **Origine:** Jfs ha confermato sul sito le due verifiche (seconda App solo su EarlRagnar78, environment `piano` limitato a main) e ha chiesto la release su EarlRagnar78. Il rilancio a secco con `v1.1.0` (47610536518) era verde e aveva misurato 1342 commit nostri, 15 loro, 2262 file diversi.
+- **Testo:** il run vero 47611221533 (lanciato da Jfs, perché l'integrazione del thread non può avviare workflow: 403) ha creato `archivio/pre-allineamento` su 59ff922, scritto `allineamento/v1.1.0` (8acca953), aperto la PR 38 su EarlRagnar78/Rumblingstone con auto-merge, e la PR è entrata alle 05:08 UTC come 370e7774. Su gsamuele78 niente scritto.
+- **Verifica:** l'albero del main di EarlRagnar78 (591541d5) è uguale a quello del ramo; rispetto al tag v1.1.0 differiscono 10 file, tutti in `.github/`, che per ADR-0162 lassù restano suoi. Con il token dell'App `behind_by` non si è potuto leggere dal thread (l'API di EarlRagnar78 non è raggiungibile), la prova è sull'albero.
+- **Decisioni:** il criterio si segna fatto con questa prova. Il Visto non si scrive: `--visto` esce «in attesa di R-127», e lo scrive il job quando R-127 si chiude.
+- **Questioni aperte:** il ramo automatico `workflow_run` non è mai girato su una release vera; perché parta da solo servono la variabile `DISTRIB_ABILITATA` uguale a «true» e l'environment `piano` senza approvatore richiesto (Jfs li controlla sul sito: l'API lo vieta al thread). La prova sarà la prima release stable dopo la v1.1.0.
+
+### MS-0351 · 2026-12-06 · R-138: il job crea tag e Release lassù dopo l'unione
 
 - **Data:** 2026-12-06
 - **PR:** #698
