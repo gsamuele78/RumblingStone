@@ -445,6 +445,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Padre: E · Ramo: campagna · Resp: thread dell'arco (file: `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, `ARC07-VOLUME-ARCO.manifest.json`) con `sincronizzatore-giocato`, `custode-canone`, `autore-prosa-gioco`, `regolista`, `lettore-a-freddo`, `impaginatore`, `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 07:57 · Budget: 120
   - Chiusura: ogni tappa dal salto nel portale (sala, affreschi, colonne; Piano del Fuoco; Piano della Terra; forgiatura della gemma col rito; viaggio spirituale di Hella e Doni; resurrezione; salto a −1000) ha un DEF o un testo già DEF nel volume d'arco, aggiornato al giocato sul ramo di gruppo; Jfs rilegge Fuoco e Terra.
   - Misura: `python3 scripts/dm.py volume "07_il Portale Della Forgia Eterna/homebrew/volume-arco/ARC07-VOLUME-ARCO.manifest.json" --solo manifest` elenca i capitoli di ogni tappa; oggi mancano portale e sala (P1/P2) e Piano del Fuoco (P3), fermi ai file `PortaleForgia-P*` non consolidati (`ARC07-00-INDICE.md`).
+  - Criteri:
+    - [ ] il manifest del volume d'arco elenca DEF-0A e DEF-0B · `grep -q "ARC07-DEF-0A" "07_il Portale Della Forgia Eterna/homebrew/volume-arco/ARC07-VOLUME-ARCO.manifest.json" && grep -q "ARC07-DEF-0B" "07_il Portale Della Forgia Eterna/homebrew/volume-arco/ARC07-VOLUME-ARCO.manifest.json"`
+    - [ ] DEF-0A non ha INFERRED aperte · `test -f "07_il Portale Della Forgia Eterna/ARC07-DEF-0A-PORTALE-E-SALA.md" && ! grep -q "\[INFERRED" "07_il Portale Della Forgia Eterna/ARC07-DEF-0A-PORTALE-E-SALA.md"`
+    - [ ] DEF-0B non ha INFERRED aperte · `test -f "07_il Portale Della Forgia Eterna/ARC07-DEF-0B-PIANO-FUOCO.md" && ! grep -q "\[INFERRED" "07_il Portale Della Forgia Eterna/ARC07-DEF-0B-PIANO-FUOCO.md"`
+    - [ ] DEF-0A e DEF-0B sono fra i bersagli di `misura_craft.py` · `grep -q "ARC07-DEF-0A" scripts/misura_craft.py && grep -q "ARC07-DEF-0B" scripts/misura_craft.py`
+    - [ ] DEF-0A e DEF-0B hanno la lettura a freddo registrata · `grep -q "ARC07-DEF-0A" plans/letture-a-freddo.json && grep -q "ARC07-DEF-0B" plans/letture-a-freddo.json`
+    - [ ] il debito INFERRED del repo non sale · `python3 scripts/inventory_inferred.py --check`
 
 - [ ] **R-148** Allineamento di ARC07-DEF-4 al giocato (Rituale 4, Corona allo stadio 3, 14° livello)
   - Padre: E · Ramo: campagna · Resp: thread dell'arco (file: `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, `ARC07-VOLUME-ARCO.manifest.json`) con `custode-canone`, `regolista` · Dip: R-054 · Dal: 2026-12-03 · Fonte: Jfs 3/12 07:57, state.md del ramo di gruppo · Budget: 40
@@ -1071,6 +1078,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Canale: unstable · Resp: `sviluppatore` con `art-director` · Dip: R-165 · Dal: 2026-12-05 · Fonte: verifica del 5/12 (567.573.761 parametri; Stability Community License con soglia di 1 M$ di ricavi) · Budget: 15 · Thread: Verificare il documento sulla generazione multimodale
   - Chiusura: quando il nodo parte si apre una card a Jfs sulla licenza (soglia di 1 M$, obblighi di attribuzione); con il suo sì, gli effetti d'ambiente delle sei clip di R-163 generati su Kaggle e confrontati con l'audio delle clip Gemini (CLAP, ascolto cieco). Con il no, il nodo si chiude e gli effetti restano a Stable Audio Open o a nessun motore.
   - Misura: non verificabile: la scelta sulla licenza non è ancora fatta e lo script non esiste.
+
+- [ ] **R-170** Nei PDF dei booklet le citazioni rientrate sotto una voce d'elenco non stampano più il segno `>`
+  - Padre: B · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: coordinatore 5/12, dalla ricerca R-169 (PR #658), che ha trovato di passaggio 38 righe con il `>` stampato nei PDF del 3/12 (SERATA p. 12, VOLUME pp. 37, 38 e 264) · Budget: 10
+  - Chiusura: `md_to_typ` in `scripts/export_booklet_typst.py` riconosce la citazione anche rientrata (ramo blockquote e regex `_BLOCCO`) e dopo il riquadro la voce numerata porta il numero del sorgente, perché in Typst un blocco a colonna 0 chiude l'enumerazione e la voce dopo ripartirebbe da 1; sui 23 manifest (`--all`) i segni `>` stampati passano da 77 a 0 e cambiano tre booklet dell'arco 07; otto test in `scripts/tests/test_citazioni_rientrate.py`.
+  - Misura: `python3 -m pytest -q scripts/tests/test_citazioni_rientrate.py` passa (7 test); sul sorgente Typst dei 23 manifest i segni `>` stampati sono 0 (erano 77), e i PDF ricompilati di ARC07 (VOLUME 293 pagine, SERATA 182, TERROS 66) ne hanno 0 con le pagine invariate.
+  - Criteri:
+    - [x] `md_to_typ` riconosce la citazione rientrata e la voce dopo il riquadro porta il numero del sorgente, con gli otto test · `python3 -m pytest -q scripts/tests/test_citazioni_rientrate.py`
+    - [x] sul sorgente Typst dei 23 manifest i segni `>` stampati passano da 77 a 0, con le pagine dei PDF di ARC07 invariate
 
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 
