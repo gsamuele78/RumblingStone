@@ -1,0 +1,92 @@
+# Un misuratore automatico della qualità editoriale dei booklet
+
+> **Nodo**: R-169 · **Data**: 2026-12-05 · **Stato**: ricerca chiusa; Jfs (card del 5/12) voterà il fascicolo cieco dopo la prova a verità nota
+> **Domanda di Jfs (5/12)**: esiste un misuratore automatico dello standard editoriale dei booklet di stampa, come il giudice della prosa (R-168, in lavoro fuori da main: `/mnt/project-files/giudice-prosa-2026-12-05/`), applicabile a questo repo?
+
+## La risposta breve
+
+Per la parte che si può contare, il repo ne ha già uno, e più completo di quello che offre la community libera. Per la parte di giudizio (gerarchia, equilibrio della pagina, densità, uso al tavolo) uno strumento pronto non esiste: esiste un metodo, il giudice visione-linguaggio a coppie, con studi che lo danno vicino ai giudizi umani su allineamento e spazio bianco e lontano sui dettagli piccoli. Applicarlo qui è possibile, ma oggi non si può calibrare: i voti ciechi di Jfs sull'impaginazione sono 8 coppie, e solo 4 hanno un esito netto (le altre 4 sull'interlinea sono finite 2 a 2). Prima del giudice serve un fascicolo cieco nuovo.
+
+## 1 · Che cosa il repo misura già
+
+| Area | Strumento | Che cosa dice | Che cosa non dice |
+|---|---|---|---|
+| Correttezza tecnica del PDF | `misura_stampa.py` (registro `docs/audit/stampa-booklet.json`, convergenza di typst, ADR-0144) | font non incorporati, testo sotto 7 pt, corpo mediano, fuori margine, dpi delle immagini, immagini tagliate, schede spezzate, rimandi sbagliati, pagine con immagine, parole ripetute | vedove e orfane, rapporto fra titoli e testo, bellezza (lo dichiara il suo docstring) |
+| Conformità di formato | veraPDF PDF/UA-1 e PDF/A-2a (ADR-0129, ADR-0131), `test_pdfua.py` | accessibilità e archiviazione | PDF/X per la tipografia commerciale: nessuno strumento libero completo (§3.1) |
+| Tipografia | `validate_tipografia.py` | gerarchia dei titoli, caratteri per riga con le metriche vere, colori per daltonici | equilibrio della pagina |
+| Struttura del volume | `misura_distanza_pagine.py --volume` (ADR-0122, soglie in `docs/audit/volume-booklet.json`) | S1-S5: introduzione di capitolo, chiavi testo-mappa, mappa entro una pagina, appendice, ritratto | come appare la pagina |
+| Schede e tavolo | `misura_statblocchi_booklet.py` (ADR-0105), `misura_standard_tavolo.py` (ADR-0107), taglia e portata (ADR-0128) | schede intere e complete, ciò che serve al DM al tavolo | |
+| Ordine della serata | `misura_ordine.py` (ADR-0145, ruoli nel manifest) | regole d'ordine prese da RHoD e dalle AP | |
+| Corredo | `validate_corredo.py --stampa --rigoroso`, `validate_booklets.py` | il pacchetto della serata è completo | |
+| Mappe | `misura_resa.py` (WCAG, SSIM, ΔE2000), `misura_resa_appresa.py` (CLIP-IQA, LPIPS, DISTS, ADR-0086), ADR-0106 | leggibilità e resa delle mappe | |
+| Confronto con gli AP | `standard-stampa/CONFRONTO-PAIZO-AP-2026-10-29.md` in /mnt (raster), confronto delle strutture | distanza dai riferimenti Paizo e WotC | è un confronto fatto una volta, che nessuna CI rifà |
+
+Il precedente più vicino al giudice cercato è `misura_resa_appresa`: metriche apprese come secondo parere, accanto al cieco del DM, mai al suo posto (ADR-0086). Il giudizio sulle varianti di impaginazione, oggi, lo dà la decisione D3 del piano dello standard di stampa (ADR-0105): le varianti con errori misurabili si scartano con `varianti_stampa.py`, fra quelle senza errori sceglie il DM alla cieca.
+
+## 2 · I ciechi di Jfs sull'impaginazione
+
+| Cieco | Fonte in /mnt/project-files | Coppie | Esito |
+|---|---|---|---|
+| Varianti di stampa, 29/10 | `standard-stampa/cieco-2026-10-29/` (VOTO.json, CHIAVE.json) | 8 | leggi-colore: base 4, variante 0; interlinea stretta 0,42em: base 2, variante 2 |
+| Mappe M7-H, 30/10 | `standard-stampa/cieco-mappe-2026-10-30/` | 1 terna | vince la pianta (ADR-0106) |
+
+Gli altri ciechi in /mnt (`anteprima-volume-2026-11-19`, `cieco-a-ritmo-2026-11-19`) giudicano prosa, non impaginazione.
+
+Con 8 coppie anche un giudice che le indovinasse tutte avrebbe un intervallo di Wilson al 95% fra circa 0,68 e 1: non si distingue da un giudice mediocre fortunato. Jfs ha votato tutte e 8 le coppie; sull'interlinea ha scelto 2 volte la base e 2 la variante. Quelle 4 non servono a misurare l'accordo: un giudice che desse sempre «base» farebbe 2 su 4 come uno che desse sempre «variante», e non c'è un lato peggiore noto contro cui contare. Il giudice della prosa (R-168) parte da un set più grande, e per questo lì la calibrazione ha senso.
+
+## 3 · Che cosa offre la community
+
+### 3.1 · Il preflight
+
+Il preflight di stampa (font, risoluzione, spazio colore, abbondanze, copertura d'inchiostro) è l'unica parte con standard ISO e strumenti maturi, e il repo ne copre già la parte che serve a una stampa domestica o in copisteria.
+
+- **veraPDF** valida PDF/A e PDF/UA, non PDF/X. Per PDF/X esistono solo progetti parziali o non liberi (un preflight su PDFBox per X-1a e X-3 ancora in sviluppo, jPDFPreflight commerciale).
+- **Ghostscript, device `ink_cov`/`inkcov`** ([sorgente](https://sources.debian.org/src/ghostscript/10.06.0~dfsg-3/devices/gdevicov.c), [documentazione dei device](https://ghostscript.readthedocs.io/en/latest/Devices.html)): copertura CMYK per pagina, calcolata sul raster di Ghostscript e non sull'inchiostro vero della stampante. Utile solo se un giorno si stampa in tipografia con un tetto di copertura; oggi Ghostscript non è nel container e i booklet si stampano in RGB.
+
+### 3.2 · Le metriche di layout
+
+- **AIM, Aalto Interface Metrics** (Oulasvirta et al., UIST 2018): codice aperto, 17 metriche (affollamento, equilibrio, simmetria, contrasto) validate contro le percezioni degli utenti. Sono pensate per interfacce grafiche, non per pagine a due colonne con riquadri e schede: andrebbero provate sulle nostre pagine prima di crederci.
+- **Vedove, orfane, righe corte** sono la regola tipografica più antica e condivisa (Chicago Manual of Style, Bringhurst). Typst le governa con i costi `widow`, `orphan`, `hyphenation` e `runt` di `text.costs`, che in 0.15 valgono tutti 100% di default. Per `widow` e `orphan` il valore è un interruttore: «`0%` allows widows/orphans; anything else, including the default of `100%`, prevents them» ([riferimento di `text`](https://typst.app/docs/reference/text/text/), letto il 2026-12-05). Il tema del repo non li cambia (`grep -n costs scripts/typst/tema-rumblingstone.typ` non trova niente). Misurate sui due booklet dell'arco 07 sono 0 e 0 (§5): misura_stampa non le conta, ma typst le evita già.
+
+### 3.3 · I giudici visione-linguaggio
+
+- **Haraguchi et al. 2024** (SIGGRAPH Asia, [arXiv 2410.08885](https://arxiv.org/abs/2410.08885)): su banner perturbati di proposito, GPT-4o segue le annotazioni di 60 persone su allineamento, sovrapposizione e spazio bianco meglio delle metriche euristiche, ma non vede le differenze piccole. È il risultato più vicino al nostro caso: due versioni dello stesso contenuto, una peggiorata.
+- **MLLM-as-a-Judge** (Chen et al., ICML 2024, [arXiv 2402.04788](https://arxiv.org/abs/2402.04788)): i modelli multimodali vanno d'accordo con gli umani nel confronto a coppie, poco nei voti assoluti e nella classifica; preferiscono le risposte più lunghe. Da qui la scelta delle coppie e del doppio ordine.
+- **UICrit** (Duan et al., UIST 2024, [arXiv 2407.08850](https://arxiv.org/abs/2407.08850)): 3.059 critiche di sette designer su 983 schermate; gli esempi few-shot scelti per somiglianza alzano la qualità delle critiche generate. Dice che gli esempi calibrati contano, e che il set di riferimento lo scrivono i designer, non il modello.
+
+Titoli e numeri di questi tre studi vengono dagli abstract arXiv, letti il 2026-12-05; i testi interi no. Nessuno di questi studi riguarda pagine di manuali di gioco, né l'italiano, né modelli liberi di piccola taglia. Il trasferimento al nostro caso va misurato.
+
+### 3.4 · Modelli liberi
+
+Qwen3-VL esiste in 2B, 4B, 8B e 32B densi, con licenza Apache 2.0 sulle schede che ho visto ([rapporto tecnico](https://arxiv.org/abs/2511.21631), [scheda 2B](https://huggingface.co/Qwen/Qwen3-VL-2B-Thinking)); la licenza di ogni taglia va verificata sulla sua scheda prima dell'adozione (skill `rumblingstone-edizione`). Che un 8B quantizzato a 4 bit entri nei 16 GB di una T4 di Kaggle è un'ipotesi da contare (pesi più cache delle immagini), non una misura. Gemma ha termini propri e non è una licenza OSI.
+
+## 4 · Decisione proposta (forma ADR)
+
+**Contesto.** Il repo misura la correttezza tecnica e la struttura dei booklet, e lascia il giudizio estetico al cieco del DM (piano dello standard di stampa, D3). La community non offre un misuratore pronto del giudizio editoriale; offre un metodo, il giudice VLM a coppie, con accordo dimostrato sulle perturbazioni grossolane e non sui dettagli. I voti ciechi di Jfs sull'impaginazione sono troppo pochi per calibrarlo.
+
+**Decisione.**
+1. Le vedove e le orfane non diventano una misura nuova: typst le impedisce di default e sui booklet reali sono zero. Basta una guardia che fallisca se il tema o il motore portano `text.costs` di `widow` o `orphan` a `0%`, l'unico valore che le permette; il rilevatore geometrico resta in `strumenti/` di questa cartella come prova, non entra in `scripts/`.
+2. Il giudice VLM a coppie si costruisce in canale **unstable** sullo stesso telaio del giudice della prosa (R-168, `giudice.py` in `/mnt/project-files/giudice-prosa-2026-12-05/`): almeno due configurazioni, rubrica con verdetto secco e rubrica con ragionamento prima del verdetto; ogni coppia in tutti e due gli ordini; voto a maggioranza su 3 corse; un Qwen3-VL di taglia scelta dopo averne verificato la licenza sulla scheda, su Kaggle T4.
+3. Prima di misurarlo su Jfs, il giudice passa una prova di sensibilità a verità nota: almeno 20 coppie in cui una versione è peggiorata di proposito (margini, interlinea, gerarchia dei titoli, riquadro spezzato). `varianti_stampa.py` oggi non le sa fare: ha tre varianti, nessuna peggiorata, e scarta quelle che peggiorano le misure con tetto. Serve una variante di prova marcata, che lo scarto lasci passare solo in questa prova. Si va avanti solo se il giudice riconosce la versione peggiorata in almeno 16 coppie su 20 (con 20 coppie il limite basso di Wilson di 16/20 è circa 0,58); se no, non vale la pena chiedere tempo a Jfs.
+4. La calibrazione vera usa un fascicolo cieco nuovo di almeno 40 coppie di varianti plausibili, votato da Jfs. Il giudice sale a **testing** solo se l'accordo con Jfs, contate solo le coppie con una preferenza, ha il limite basso di Wilson sopra 0,6 e il verdetto cambia invertendo l'ordine in non più del 10% delle coppie. Si usa Wilson sull'accordo e non il κ ≥ 0,6 di ADR-0086 perché qui una coppia ha un esito binario e una risposta di riferimento sola, quella di Jfs; il κ si riporta accanto, come in `misura_resa_appresa`; a **stable** mai da solo: resta un secondo parere accanto al cieco di Jfs, come `misura_resa_appresa`.
+5. Il metro sono le AP pubblicate di Wizards e Paizo, non i nostri booklet migliori (Jfs, 5/12: DEF-4 e DEF-5 sono il minimo da cui partire, e devono poter migliorare anche loro). Prova e fascicolo hanno quindi tre poli: pagine di AP come polo alto (Burnt Offerings ed estratti di RHoD già caricati da Jfs, i confronti di `standard-stampa/` in /mnt), le pagine dei booklet di DEF-4 e DEF-5 come polo di partenza, le nostre varianti in mezzo. Dai confronti a coppie si ricava una scala unica (modello di Bradley-Terry), e il giudice risponde a «quanto distiamo dalle AP», non solo a «battiamo DEF-4/5». Le coppie AP contro nostro non hanno lo stesso testo: il giudice lì confronta anche immagini, lingua e contenuto, quindi su quelle si misura solo la distanza complessiva, e l'accordo con Jfs si calcola a parte sulle coppie a testo uguale. Gli originali Wizards e Paizo restano in /mnt/project-files: nel repo entrano solo misure, ricette e citazioni brevi.
+6. L'integrazione in `dm.py` è futura: un passo `dm.py volume --giudice` che stampa il parere accanto alle misure, senza bloccare.
+
+**Le conseguenze.** Si paga un fascicolo di circa 40 coppie da votare (stima non misurata: circa un'ora di Jfs, a un minuto e mezzo per coppia) e qualche ora di GPU Kaggle, da contare nella prova a verità nota. Si guadagna, se il giudice regge, un filtro che scarta le varianti peggiori prima che arrivino a Jfs. Se non regge, si scarta con la misura in mano e resta la parte deterministica, che migliora comunque. Rischio dichiarato: un giudice tarato su un solo valutatore impara i gusti di Jfs, non uno standard; con un solo DM questo è anche ciò che serve, ma va scritto.
+
+## 5 · Le misure di partenza
+
+Misurate il 2026-12-05 sui PDF di `/mnt/project-files/booklet-arc07-2026-12-03/` (SERATA v3, 182 pagine; VOLUME v1.4, 293 pagine) con PyMuPDF. Gli script e il comando per rifarla sono in [`strumenti/`](strumenti/LEGGIMI.md).
+
+**Vedove e orfane.** Rilevatore geometrico a due colonne, provato prima su 8 PDF sintetici compilati con typst 0.15.2: con i costi di default 0 casi veri e 0 trovati; con `widow: 0%, orphan: 0%` 5 orfane e 12 vedove vere, trovate tutte, nessun falso positivo. Sui booklet reali: 0 orfane e 0 vedove in tutti e due; i 3 casi dubbi, guardati a vista, erano falsi allarmi (la colonna destra comincia con un riquadro o un paragrafo nuovo). Limite: la recall è provata solo sul sintetico; il rilevatore non vede i paragrafi spezzati attraverso un riquadro o una tabella.
+
+**Riempimento della pagina** (area coperta da testo, immagini e campiture vettoriali dentro la gabbia, escluse prima e ultima pagina):
+
+| Booklet | Mediana | 10° percentile | 90° percentile | Pagine sotto il 40% |
+|---|---|---|---|---|
+| SERATA | 0,75 | 0,39 | 0,85 | 20 su 180 |
+| VOLUME | 0,75 | 0,24 | 0,85 | 45 su 291 |
+
+Le pagine quasi vuote guardate a vista sono legende di mappa o elenchi di zone con il resto della pagina bianco, e pagine di sola mappa. La soglia del 40% è soltanto il punto in cui un giudice, umano o automatico, dovrebbe guardare. Questa è la parte del giudizio («la pagina è equilibrata?») che un conteggio non chiude.
+
+**Difetto trovato di passaggio.** Nel testo dei PDF restano segni `>` di citazione markdown non convertiti: SERATA a pagina 12, VOLUME alle pagine 37, 38 e 264 (37 occorrenze in tutto dalla ricerca sul testo, una sola pagina controllata a vista). Va a un nodo a parte: è un controllo di testo, non di impaginazione.
