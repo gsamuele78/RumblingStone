@@ -119,9 +119,9 @@ Attacco in Salto: *Complete Adventurer*, pag. 110 secondo dndtools (pagina da co
 |---|---|---|
 | Attacco in Salto | Attacco Poderoso, Saltare 8 gradi | Sì, ce l'ha |
 | Calcio Volante (*Flying Kick*, *Complete Warrior*) | Forza 13, Saltare 4, Colpo Senz'armi Migliorato, Attacco Poderoso | Sì: in carica, con l'attacco senz'armi, +1d12 |
-| Attacco Rapido (*Spring Attack*, SRD) | Destrezza 13, Schivare, Mobilità, BAB +4 | No, manca Mobilità. Vale per l'azione di attacco, non per la carica |
+| Attacco Rapido (*Spring Attack*, SRD) | Destrezza 13, Schivare, Mobilità, bonus base di attacco +4 | No, manca Mobilità. Vale per l'azione di attacco, non per la carica |
 | Carica in Sella (*Spirited Charge*, SRD) | Cavalcare 1 grado, Combattimento in Sella, Attacco in Cavalcata (*Ride-By Attack*) | No, non è in sella |
-| *Shock Trooper* (*Complete Warrior*) | Spinta Potente Migliorata, Attacco Poderoso, BAB +6 | No, manca Spinta Potente Migliorata |
+| *Shock Trooper* (*Complete Warrior*) | Spinta Potente Migliorata, Attacco Poderoso, bonus base di attacco +6 | No, manca Spinta Potente Migliorata |
 | *Flyby Attack* (*Monster Manual*) | Velocità di volo | No |
 | *Pounce* | Capacità di creatura, non talento | No |
 
@@ -129,7 +129,7 @@ Calcio Volante e *Shock Trooper* sono stati letti da estratti, non dalla pagina 
 
 ### Gli esempi di Tordek
 
-**I dati.** Forza 20 (+5), Saggezza 18 (+4), velocità 15 m, 12 gradi in Saltare (scheda PCGen del 12°), ascia con +16 al primo attacco e 1d8+5, BAB +10, livello 13. Il tiro di Saltare normale è 1d20 + 5 + 12 + 8 (velocità: +4 ogni 3 m oltre i 9 m) + 10 (Bracieri) = **1d20 + 35**, da 36 a 55. La scheda PCGen mostra un +6 «vario» che non so spiegare: se è reale, i tiri salgono. Tutto il calcolo qui sotto è fatto senza.
+**I dati.** Forza 20 (+5), Saggezza 18 (+4), velocità 15 m, 12 gradi in Saltare (scheda PCGen del 12°), ascia con +16 al primo attacco e 1d8+5, bonus base di attacco +10, livello 13. Il tiro di Saltare normale è 1d20 + 5 + 12 + 8 (velocità: +4 ogni 3 m oltre i 9 m) + 10 (Bracieri) = **1d20 + 35**, da 36 a 55. La scheda PCGen mostra un +6 «vario» che non so spiegare: se è reale, i tiri salgono. Tutto il calcolo qui sotto è fatto senza.
 
 **A. Carica a terra, 12 m di piano libero.** Si muove di 12 m (tra 3 e 30), un attacco a +16 + 2 = **+18**, CA −2. Con Attacco Poderoso −10: +8 per colpire, danno 1d8 + 5 + 10 = **1d8+15**.
 
