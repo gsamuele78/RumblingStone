@@ -86,6 +86,9 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-030: ADR-0126 accettata con i lotti 9-12 dichiarati aperti nell'addendum (sce… | ✅ ADR-0126 accettata; lotti 9-12 prenotati, `fatto-guide` attende la conferma di Jfs |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-125: prova dei job di `piano.yml` letta dalle corse già avvenute (dispatch de… | ✅ |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ restano i rami di gruppo e i file di MS-0255 |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032, correzione dei rilievi post-merge della #670 (PR #680): il workflow dell… | 🟡 il passo di download del workflow non è provato su un runner reale |
@@ -95,14 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, correzione del primo run su GitHub: `git rm --cached` rifiutava il… | Il primo run (workflow_dispatch su v1.1.0, a secco) si è fermato in `albero_allineato`: nel checkout di main l'indice temporaneo conteneva un `.github/` divers… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, il job che scrive su EarlRagnar78 a ogni release stable | Dopo la v1.1.0 non c'era stato alcun riallineamento perché il job di scrittura non esisteva: c'era solo la prova a secco. Ora il job costruisce il commit con l… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-174: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-161: ogni script e ogni test ha una prova di esecuzione in CI;… | 🟡 testing: il job non ha ancora girato su un runner e non blocca; stabile dal 2026-12-19 |
-| 2026-12-05 | INSTRADAMENTO-AGENTI | Set d'oro, casi della settimana 2026-W49 (6 casi: autore-master, sviluppatore ×… | ✅ set da 28 a 34 casi; test 4/17 → 4/22 giusti, macro-F1 58/315 → 358/2145 |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-160: lo Stato del compito (percentuale calcolata dai `Criteri:` del nodo, fat… | In CI i comandi dei criteri si eseguono (`verifica --esegui`); l'hook lascia passare dopo tre blocchi, ma l'«eluso» diventa un file che `hook-push` fa committa… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 344 voci, l'ultima MS-0344 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 347 voci, l'ultima MS-0347 del 2026-12-06 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
