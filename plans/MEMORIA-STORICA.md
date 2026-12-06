@@ -4056,3 +4056,16 @@ repo scritto con altre parole.
 - **Verifica:** prima, su main 0a10f40f: 11 video tutti da 15-30 secondi contro i 3-10 di Omni, 0 note di musica con tempo, durata e «no vocals», ARC07 con 5 immagini mentre l'indice vecchio ne diceva 6. Dopo: `indice_prompt.py --check` esce 0 (24 file), `verifica_rimandi.py --check` 0 (649 file, 1811 rimandi, 0 violazioni), `tools_manifest` 172 conformi, debito di `documentazione_allineata.py` entro il tetto 106.
 - **Decisioni:** il registro invece di spostare i file letti dagli script; il front matter invece di un database; canale testing per lo strumento (promozione a stable dopo 14 giorni e 10 esecuzioni su main, con l'ok del DM).
 - **Questioni aperte:** nessun prompt di video o musica è stato eseguito su Gemini o sui motori aperti, quindi nessuno è `provato`. `07_…/homebrew/ARC07-BOOKLET-FASCICOLO-1-P1-P2.hb.md` r.32 cita ancora il vecchio percorso `08_ARC07…`: è un file generato, si rigenera.
+
+### MS-0349 · 2026-12-06 · R-138: il job crea tag e Release lassù dopo l'unione
+
+- **Data:** 2026-12-06
+- **PR:** #698
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea earlragnar78 tag release
+- **Origine:** il run vero della v1.1.0 ha unito la PR 38 su EarlRagnar78 ma lassù mancavano tag e Release, e il coordinatore ha chiesto se fosse voluto.
+- **Testo:** il run vero della v1.1.0 ha unito la PR 38 (370e7774) ma su EarlRagnar78 mancavano tag e Release, che Jfs si aspettava. L'ADR-0162 non li prevedeva: era un buco. `pubblica` in `scripts/distribuzione_allinea.py` crea il tag leggero sul `main` di destinazione e la Release (testo copiato da quella di gsamuele78) solo se l'albero di `main` è quello voluto per il tag; attende l'auto-merge fino a 600 s; tag e Release esistenti non si toccano; un rilancio completa. Trovato nel repo: `scripts/distribuzione_allinea.py` · `scripts/tests/test_distribuzione_allinea.py` · `plans/adr/ADR-0162-la-distribuzione-su-earlragnar78-e-un-allineamento-automatico-a-ogni-stable.md` (addendum 6/12)
+- **Verifica:** `python3 -m pytest scripts/tests/test_distribuzione_allinea.py -q` 54 passati, di cui 3 nuovi su `pubblica` (crea solo lassù, non tagga un main non allineato, non tocca ciò che c'è).
+- **Decisioni:** tag sul commit di squash lassù, non sullo SHA di gsamuele78 (storie non imparentate); nessun permesso nuovo all'App.
+- **Questioni aperte:** il rilancio a mano sulla v1.1.0 (dry_run false, lo lancia Jfs, io non posso: 403) deve creare tag e Release; fino ad allora il criterio nuovo di R-138 resta aperto. La #697 prese lo stesso numero: si riallinea al via.

@@ -917,6 +917,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il workflow nomina la destinazione e non scrive su gsamuele78 · `grep -c "contents: read" .github/workflows/distribuzione-allinea.yml`
     - [x] lo strumento è nel manifest · `python3 scripts/tools_manifest.py --check`
     - [ ] la v1.1.0 è allineata su EarlRagnar78 (`behind_by` 0, dopo il merge e il via del coordinatore)
+    - [ ] su EarlRagnar78 ci sono il tag e la Release della v1.1.0, creati dopo l'unione · `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py -k Pubblica`
 
 - [ ] **R-139** Ogni richiesta nuova entra nel piano da sola: `piano_ripresa.py --colloca`
   - Padre: I · Ordine: 13 · Canale: unstable · Resp: `sviluppatore` · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:42) · Budget: 50
