@@ -871,7 +871,7 @@ DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
 
 **AZIONI INIZIALI RUMBLING STONES** *(proposte: decide il giocatore, e valgono i numeri della sua scheda)*:
 
-**THORIK (guerriero 14, Corona di Adamantio, Aegis Fang)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
+**THORIK (guerriero 14, Corona di Adamantio, Aegis Fang)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]` `[INFERRED — talenti del 14° e 15° non registrati in PG/schede/thorik.yaml; base: talento bonus del guerriero ai livelli pari, SRD. Domanda al DM: quale talento, con la versione più forte coerente col build (Aegis Fang, ascia da guerra nanica 1d10)]`:
 - **Aura della Forgia Eterna** (Corona, Rituale 4): 1/settimana, +4 di morale ai nani entro 30 m. Se l'ha già spesa nella battaglia antica, dove la prima volta dura fino all'alba, questa settimana non c'è: conta il tempo di Thorik, per cui sono passati pochi giorni, non i mille anni del mondo `[CANONE — DM 2026-11-04, P16]`. La «Presenza Regale +6 a 18 m» della prima stesura non è un potere della Corona.
 - **Aegis Fang** (+2 Ritornante *Dragondoom*, 1d10): un bersaglio per attacco. Lanciata vale come arma da lancio improvvisata (−4, incremento 3 m, gittata massima 15 m: SRD) e torna in mano.
 - **Movimento:** si mette davanti a Re Thorek.

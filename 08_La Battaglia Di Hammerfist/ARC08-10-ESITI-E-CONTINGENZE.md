@@ -271,7 +271,7 @@ maturati e si applicano al finale.
   **caduta** (§3) — ma i Rumbling Stones al finale possono ancora
   ribaltarla: è il loro momento (E6).
 - **In nessun caso** questi bonus diventano PX (D9). Il finale assegna
-  PX dosati a parte (proposta tarata sul vecchio ingresso al 13°, che il DM ritocca al tavolo) (`ARC08-01-GUIDA-DM.md` Appendice C /
+  PX dosati a parte (proposta tarata sul vecchio ingresso al 13°, che il DM ritocca al tavolo; `[INFERRED — PX al 14° da ricalcolare: il riscontro SRD non trova la regola PX per EL in cache; domanda al DM: confermare 2.600/4.600 o ricalcolare]`) (`ARC08-01-GUIDA-DM.md` Appendice C /
   `hammerfist_encounters-...-final.md` §RIASSUNTO XP).
 
 
