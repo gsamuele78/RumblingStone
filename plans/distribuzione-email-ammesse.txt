@@ -6,3 +6,8 @@ ced@b2ck.com
 decorator-factory@protonmail.com
 qualcuno@esempio.it
 uno@esempio.it
+# Dati di prova dei test del cancello stesso (scripts/tests/test_distribuzione_allinea.py) e del suo ADR-0162: indirizzi inventati.
+mario.rossi@gmail.com
+claude@anthropic.com
+mario@anthropic.com
+no-reply-x@gmail.com
