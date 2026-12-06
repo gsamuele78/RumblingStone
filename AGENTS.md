@@ -22,7 +22,7 @@ campaign/
 ├── state.md                 # Living world state (§0 dashboard first)
 ├── sessions/                # Session logs (YYYY-MM-DD_session-N.md)
 ├── recaps/                  # Generated recaps (group and per-PC)
-├── ai-media-prompts/        # Prompts per arco (archi/ARCnn-*), INDICE.md generato, LEGGIMI.md (ADR-0172)
+├── ai-media-prompts/        # Prompt media per arco (ADR-0172)
 ├── templates/               # Blank state + session templates for new groups
 └── lore/                    # House rules, premise (shared) + chronicle (per group), DM/player strategy
 
