@@ -759,12 +759,13 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 i += 1
                 voce.append(righe[i].strip())
             if segno == "+":
-                # Un riquadro a colonna 0 chiude l'elenco numerato di Typst, e
-                # la voce dopo ripartirebbe da 1: dopo una citazione la voce
-                # porta il numero del sorgente (R-170, ERRATA-ARC08).
+                # Ogni blocco che non è una voce (un riquadro, un paragrafo)
+                # chiude l'elenco numerato di Typst, e la voce dopo ripartirebbe
+                # da 1: allora porta il numero del sorgente (R-170, ERRATA-ARC08).
                 prima = next((r for r in reversed(out) if r.strip()), "")
-                if prima.startswith(("#leggi[", "#nota[")):
-                    segno = re.match(r"^\s*(\d+)\.", ln).group(1) + "."
+                numero = re.match(r"^\s*(\d+)\.", ln).group(1)
+                if int(numero) > 1 and not re.match(r"^(?:\+|\d+\.) ", prima):
+                    segno = numero + "."
             out.append(f"{segno} " + inline(" ".join(voce)))
         elif ln.strip() == "":
             out.append("")

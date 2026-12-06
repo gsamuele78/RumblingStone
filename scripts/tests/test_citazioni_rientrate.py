@@ -36,6 +36,7 @@ class CitazioniRientrate(unittest.TestCase):
         out = md_to_typ(md)
         self.assertEqual(_segni(out), [])
         self.assertIn("#leggi[", out)
+        self.assertIn("stringere il fianco di una montagna", out)
         self.assertIn("- #strong[① Thorik — la presa.]", out)
 
     def test_citazione_rientrata_dopo_riga_vuota(self):
@@ -48,6 +49,7 @@ class CitazioniRientrate(unittest.TestCase):
         out = md_to_typ(md)
         self.assertEqual(_segni(out), [])
         self.assertIn("#nota[", out)
+        self.assertIn("senza i primi due i giocatori scelgono al buio", out)
 
     def test_citazione_rientrata_con_righe_vuote_interne(self):
         # DEF-5 §9, la copertina «Lo Stato dei Custodi».
@@ -57,6 +59,7 @@ class CitazioniRientrate(unittest.TestCase):
         out = md_to_typ(md)
         self.assertEqual(_segni(out), [])
         self.assertEqual(out.count("#nota["), 1)
+        self.assertIn("Siete partiti in quattro.", out)
 
     def test_paragrafo_non_assorbe_la_citazione_che_segue(self):
         md = ("Un paragrafo che va\n"
@@ -65,6 +68,7 @@ class CitazioniRientrate(unittest.TestCase):
         out = md_to_typ(md)
         self.assertEqual(_segni(out), [])
         self.assertIn("#leggi[", out)
+        self.assertIn("Il read-aloud subito sotto.", out)
 
     def test_la_citazione_non_fa_ripartire_la_numerazione(self):
         # Il riquadro a colonna 0 chiude l'elenco di Typst: la voce dopo
@@ -78,6 +82,17 @@ class CitazioniRientrate(unittest.TestCase):
         out = md_to_typ(md).splitlines()
         voci = [r for r in out if r.startswith(("+ ", "2. ", "3. "))]
         self.assertEqual([v.split(" ", 1)[0] for v in voci], ["+", "2.", "3."])
+
+    def test_un_paragrafo_in_mezzo_non_fa_ripartire_la_numerazione(self):
+        # Anche un blocco che non è un riquadro chiude l'elenco di Typst: la
+        # voce dopo porta il numero del sorgente (rilievo di Sourcery, #663).
+        md = ("1. uno\n"
+              "\n"
+              "Un paragrafo fra le voci.\n"
+              "\n"
+              "2. due\n")
+        out = md_to_typ(md).splitlines()
+        self.assertIn("2. due", out)
 
     def test_elenco_senza_citazioni_resta_automatico(self):
         out = md_to_typ("1. uno\n1. due\n1. tre\n")
