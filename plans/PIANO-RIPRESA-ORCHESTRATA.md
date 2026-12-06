@@ -564,6 +564,10 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Resp: `regolista` con `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: richiesta di Jfs del 3-5/12 sugli specchietti degli artefatti (il Salto della Fiamma usato a metà salto il 30/11)
   - Chiusura: i cinque artefatti hanno il loro specchietto in `PG/Artefatti/Artefatti-Pg/` e il validatore, in CI con `--richiedi-tutti`, ne esige il formato e la presenza. I conflitti fra scheda e `state.md` restano su card a Jfs.
   - Misura: `python3 scripts/validate_specchietti.py --richiedi-tutti` esce 0 (5/5 artefatti, 0 errori); `python3 -m pytest scripts/tests/test_validate_specchietti.py -q` passa.
+  - Criteri:
+    - [x] i cinque artefatti hanno lo specchietto e il validatore esce 0 · `python3 scripts/validate_specchietti.py --richiedi-tutti`
+    - [x] i test del validatore passano · `python3 -m pytest scripts/tests/test_validate_specchietti.py -q`
+    - [ ] la #664 è unita su main · `gh api repos/gsamuele78/RumblingStone/pulls/664 --jq '.merged or error("non unita")'`
 
 ## 9. Ondata G · Questo piano e la sua misura
 
