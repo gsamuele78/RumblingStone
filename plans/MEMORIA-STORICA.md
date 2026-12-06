@@ -4002,3 +4002,16 @@ repo scritto con altre parole.
 - **Verifica:** `stato_compito.py calcola R-125 --esegui` dà 100% (4/4).
 - **Decisioni:** per R-126 il permesso «Allow GitHub Actions to create and approve pull requests» non serve finché le PR le apre la App (autore `rumblingstone-piano[bot]`); resta ripiego se la App si rompe. Nessuna card, perché il piano non la chiede.
 - **Questioni aperte:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`); la nota va nel nodo R-126 con una PR di quel nodo. Il numero MS si riallinea al merge.
+
+### MS-0345 · 2026-12-06 · R-138: il tag digitato a mano nel dispatch si normalizza, e un formato sbagliato fa fallire il passo
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea dispatch tag maiuscola decisione exit verde
+- **Origine:** il run a secco di Jfs delle 21:25Z del 5/12 (47571137610) è uscito verde senza provare nulla: il campo `tag` conteneva «V1.1.0», il passo Decisione lo scartava per la V maiuscola, scriveva «niente da distribuire» ed usciva 0, e Token, checkout e Allinea sono saltati.
+- **Testo:** nel ramo `workflow_dispatch` il tag perde gli spazi e passa in minuscolo; se non combacia con `^v[0-9]+\.[0-9]+\.[0-9]+$` il passo scrive `::error::` ed esce 1. Il ramo `workflow_run` non cambia (il tag viene da `releases/latest`).
+- **Verifica:** 49 test passano (uno nuovo sul blocco di normalizzazione, che sta prima dei controlli sulla release); il YAML si legge.
+- **Decisioni:** per l'input a mano un errore è meglio di un verde vuoto; le uscite pulite per bozza, prerelease e tag vecchio restano.
+- **Questioni aperte:** la correzione della #673 (`--force`) non è ancora stata vista girare su GitHub: serve il rilancio a secco di Jfs con `v1.1.0`. Il numero MS si riallinea al merge.

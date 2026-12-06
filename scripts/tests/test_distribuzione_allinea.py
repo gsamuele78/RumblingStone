@@ -510,6 +510,15 @@ class TestWorkflow(unittest.TestCase):
         self.assertIn("exit 0", blocco)
         self.assertIn("2>\"$RUNNER_TEMP/gh.err\"", blocco)
 
+    def test_il_tag_digitato_a_mano_si_normalizza_e_un_formato_sbagliato_fallisce(self):
+        i = self.WF.index('TAG="$(printf \'%s\' "$TAG_INPUT"')
+        blocco = self.WF[i:i + 500]
+        self.assertIn("tr '[:upper:]' '[:lower:]'", blocco)
+        self.assertIn("::error::", blocco)
+        self.assertIn("exit 1", blocco)
+        # il formato si controlla prima delle uscite pulite sulla release
+        self.assertLess(i, self.WF.index("releases/tags/${TAG}"))
+
     def test_7_il_job_gira_solo_sul_repo_di_sviluppo(self):
         m = re.search(r"^    if: (.+)$", self.WF, re.M).group(1)
         self.assertTrue(m.startswith("github.repository == 'gsamuele78/RumblingStone' && ("), m)
