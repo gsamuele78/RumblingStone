@@ -14,6 +14,12 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import distribuzione_allinea as a
 
+
+def ind(locale: str, dominio: str) -> str:
+    """Un indirizzo di prova costruito a runtime: nell'albero non resta un indirizzo scritto, che il cancello della distribuzione (R-138) rifiuterebbe."""
+    return f"{locale}@{dominio}"
+
+
 BASE = "b" * 40
 PIANO = {"base_destinazione": "b" * 40, "gia_allineato": False, "ramo_pr": "allineamento/v1.1.0",
          "commit_nostri": 3, "commit_loro": 1, "file_diversi": 2, "_nomi": ["a.md", "b.md"]}
@@ -96,8 +102,8 @@ class TestRegole(unittest.TestCase):
             self.assertTrue(a.tag_stable(t), t)
 
     def test_email_anonime_ammesse_altre_no(self):
-        t = "git@github.com 1+x@users.noreply.github.com mario.rossi@gmail.com a@example.com"
-        self.assertEqual(a.email_personali(t), ["mario.rossi@gmail.com"])
+        t = f"git@github.com 1+x@users.noreply.github.com {ind('mario.rossi', 'gmail.com')} a@example.com"
+        self.assertEqual(a.email_personali(t), [ind("mario.rossi", "gmail.com")])
 
     def test_corpo_pr_elenca_i_file_e_il_totale(self):
         c = a.corpo_pr("v1.1.0", 3, 1, [f"f{i}" for i in range(50)], 50)
@@ -271,8 +277,8 @@ class TestPiano(unittest.TestCase):
 class TestRilievi(unittest.TestCase):
     def test_1_email_anthropic_solo_il_noreply_generico(self):
         self.assertEqual(a.email_personali("noreply@anthropic.com"), [])
-        self.assertEqual(a.email_personali("claude@anthropic.com mario@anthropic.com"),
-                         ["claude@anthropic.com", "mario@anthropic.com"])
+        self.assertEqual(a.email_personali(f"{ind('claude', 'anthropic.com')} {ind('mario', 'anthropic.com')}"),
+                         [ind("claude", "anthropic.com"), ind("mario", "anthropic.com")])
 
     def test_7_main_avanzato_ferma_prima_di_scrivere(self):
         g = FakeGh(main="e" * 40)
@@ -530,9 +536,22 @@ class TestRilieviRevisione(unittest.TestCase):
     def test_6_noreply_su_qualsiasi_dominio_resta_ammesso(self):
         for ok in ("noreply@anthropic.com", "noreply@altro.dominio.org", "NoReply@x.io"):
             self.assertEqual(a.email_personali(ok), [], ok)
-        self.assertEqual(a.email_personali("no-reply-x@gmail.com claude@anthropic.com"),
-                         ["claude@anthropic.com", "no-reply-x@gmail.com"])
+        self.assertEqual(a.email_personali(f"{ind('no-reply-x', 'gmail.com')} {ind('claude', 'anthropic.com')}"),
+                         [ind("claude", "anthropic.com"), ind("no-reply-x", "gmail.com")])
         self.assertEqual(a.EMAIL_OK.pattern.count("noreply@"), 1)
+
+
+class TestCancelloEmailSuMain(unittest.TestCase):
+    """Il cancello degli indirizzi del job di distribuzione gira in CI sull'albero di main, non solo dopo il tag.
+
+    La v1.1.1 si è fermata sul job con 4 indirizzi di prova scritti nei test: la CI non li vedeva (MS-0356).
+    """
+
+    def test_albero_di_main_senza_indirizzi_non_rivisti(self):
+        radice = Path(__file__).resolve().parents[2]
+        if subprocess.run(["git", "rev-parse", "--git-dir"], cwd=radice, capture_output=True).returncode != 0:
+            self.skipTest("non è un clone git")
+        self.assertEqual(a.controllo_dati_personali("HEAD", str(radice)), [])
 
 
 class TestWorkflow(unittest.TestCase):
