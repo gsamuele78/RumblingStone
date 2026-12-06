@@ -90,7 +90,7 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | tiktoken | ≥ 0.14.0 | conteggio dei token delle skill | **stable** |
 | markdown-it-py | ≥ 4.2.0 | lettura del markdown nei validatori (ADR-0037) | **stable** |
 | typst | `==` 0.15.2 | edizione da stampa, da PyPI (ADR-0116) | **stable** |
-| pdfimpose | `==` 2.10.0 | libretto imposto, da PyPI (ADR-0116) | **stable** dal 2026-12-06: fissato, 100 run su `main` dal 2026-11-19 (17 giorni) con 99 verdi e l'unico rosso in un altro job, passo bloccante di `validate` (`--version`); la promozione l'ha decisa il coordinatore seguendo la regola di ADR-0099, il DM la può rovesciare dalla PR |
+| pdfimpose | `==` 2.10.0 | libretto imposto, da PyPI (ADR-0116) | **stable** nel registro dal 2026-12-06, **in attesa dell'ok del DM** (card aperta, non decisa): fissato, passo bloccante di `validate` (`--version`) dal 2026-11-19 (17 giorni); al 6/12, 190 run conclusi su `main` da allora, 189 verdi e l'unico rosso nel job dei termini SRD. La proposta è del coordinatore, che ha applicato la regola di ADR-0099; l'ok che l'ADR chiede per ogni promozione manca |
 | pymupdf (AGPL, solo verifica) | ≥ 1.28.2 | misura dei PDF stampati | **stable** |
 | tcod, numpy | ≥ 21.2.1, ≥ 2.5.3 | collaudo delle mappe | **stable** |
 | scipy | ≥ 1.18.1 | collaudo delle mappe | **stable** |
@@ -127,7 +127,7 @@ tutti i componenti che la fanno passare in CI.
 | sessione (`dm.py`, stato, recap) | Python, pyyaml | stable |
 | booklet HTML e PDF | Python, Pillow, Chromium | stable in HTML, testing in PDF |
 | edizione da stampa e corredo | typst, pymupdf | stable |
-| libretto imposto | typst, pdfimpose | stable (pdfimpose dal 2026-12-06) |
+| libretto imposto | typst, pdfimpose | stable (pdfimpose proposto il 2026-12-06, ok del DM pendente) |
 | mappe: SVG, contratto JSON, UVTT | Python | stable |
 | mappe: collaudo, qualità, resa | tcod, numpy, scipy, scikit-image | stable |
 | mappe: piante delle città | shapely, numpy, scipy | stable |
@@ -174,9 +174,11 @@ fra il registro e le tabelle di §2 (la prima prova ha fatto aggiungere a §2
 markdown-it-py, typst, pdfimpose e il modello di spaCy, che mancavano); un
 passo bloccante di `ci.yml` che nomina un pacchetto non stable. Il primo
 risultato è stato un'eccezione vera: il passo «typst e pdfimpose» di `validate` lancia
-`python -m pdfimpose --version`, e pdfimpose era testing. Il coordinatore l'ha
-promosso a stable il 2026-12-06 con la regola di ADR-0099 (versione fissata, passo
-bloccante da 17 giorni, 100 run su `main`, 99 verdi): la lista delle eccezioni è vuota, ma il cancello vede solo i nomi scritti nel comando di un passo, non ciò che un passo installa con `-r` (`requirements-dev.txt` porta pre-commit, pip-audit e scikit-learn, e `convertitori` installa torch da `converters/`): coprire anche le installazioni è un criterio di R-010 ancora aperto.
+`python -m pdfimpose --version`, e pdfimpose era testing. Il coordinatore
+ha proposto di promuoverlo a stable il 2026-12-06 con la regola di ADR-0099 (versione
+fissata, passo bloccante da 17 giorni, 190 run conclusi su `main`, 189 verdi) e il
+registro lo porta già stable; l'ok del DM, che l'ADR chiede, è su una card
+ancora senza risposta. Con questa voce la lista delle eccezioni è vuota, ma il cancello vede solo i nomi scritti nel comando di un passo, non ciò che un passo installa con `-r` (`requirements-dev.txt` porta pre-commit, pip-audit e scikit-learn, e `convertitori` installa torch da `converters/`): coprire anche le installazioni è un criterio di R-010 ancora aperto.
 `pre-commit` risulta in `requirements-dev.txt` ma §2 dice «non si adotta»:
 residuo da togliere, non toccato qui.
 
