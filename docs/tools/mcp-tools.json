@@ -3854,6 +3854,43 @@
       "deterministic": true
     },
     {
+      "name": "copertura_ci",
+      "description": "«Questo script nuovo gira davvero in CI, o è solo dichiarato?»\n\nClassifica ogni script (.py di scripts/, .sh tracciati, test fuori da scripts/tests) in A (un workflow lo lancia), B (i test lo coprono almeno al 40%), E (esente, con la ragione in plans/copertura-ci-esenzioni.json) o X (fuori da CI), e con --sintassi-sh fa bash -n su ogni .sh (R-161).",
+      "use_case": "«Questo script nuovo gira davvero in CI, o è solo dichiarato?»",
+      "invocation": "python3 scripts/copertura_ci.py --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se un file è in X (fuori da CI)"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita in JSON"
+          },
+          "sintassi-sh": {
+            "type": "boolean",
+            "description": "bash -n su ogni .sh tracciato (esclusi scripts/Old/)"
+          },
+          "misura-da": {
+            "type": "string",
+            "description": "Aggiorna plans/copertura-ci-misura.json da un rapporto coverage JSON"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "plans/copertura-ci-misura.json"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "un file fuori da CI (con --check) o un .sh con sintassi rotta"
+      },
+      "deterministic": true
+    },
+    {
       "name": "copertura_scene",
       "description": "«Stasera porto questo modulo al tavolo: c'è scritto com'è ogni posto in cui i PG entrano e chi ci trovano, o dovrò inventarlo?»\n\nMetà deterministica dello strumento lettore e playtester (ADR-0073): in ogni master DEF e stand-alone controlla che ogni scena abbia un box read-aloud (C1) e che chi ha un'etichetta di battuta abbia una scheda d'entrata o una riga nel foglio del cast (C2). Nei moduli che adottano il contratto «In scena — Dove: … — Chi: …» controlla che ogni luogo abbia un box con quel luogo nell'etichetta e ogni persona una scheda o una riga fra le Comparse (C3), e che nessuna scheda o battuta stia fuori dall'elenco (C4). Profili e residui dichiarati in plans/copertura-scene.json; un master DEF non dichiarato prende il profilo severo.",
       "use_case": "«Stasera porto questo modulo al tavolo: c'è scritto com'è ogni posto in cui i PG entrano e chi ci trovano, o dovrò inventarlo?»",
@@ -3938,6 +3975,44 @@
         "2": "uso errato (nessuna opzione)"
       },
       "deterministic": true
+    },
+    {
+      "name": "distribuzione_allinea",
+      "description": "«Come porto l'ultima stable su EarlRagnar78?»\n\nAllinea EarlRagnar78/Rumblingstone alla release stable (R-138, ADR-0162): controlla tag stable e dati personali, costruisce un commit con l'albero del tag (`.github/` resta quello di destinazione), lo spinge su allineamento/<tag>, apre la PR e accende l'auto-merge. Scrive solo su EarlRagnar78 (vincolo di Jfs, 5/12); senza --applica non scrive niente.",
+      "use_case": "«Come porto l'ultima stable su EarlRagnar78?»",
+      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_allinea.py --tag vX.Y.Z [--applica] [--consenti-vecchio]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": "string",
+            "description": "Release stable da distribuire, per esempio v1.1.0."
+          },
+          "dest": {
+            "type": "string",
+            "description": "Repo di destinazione; ogni altro valore è rifiutato in scrittura."
+          },
+          "applica": {
+            "type": "boolean",
+            "description": "Senza questo flag non scrive nulla."
+          },
+          "consenti-vecchio": {
+            "type": "boolean",
+            "description": "Distribuisce anche un tag più vecchio dell'ultima stable (altrimenti rifiutato)."
+          }
+        },
+        "required": [
+          "tag"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "piano senza problemi (e applicato con --applica)",
+        "1": "un controllo è fallito o la scrittura è fallita",
+        "2": "token assente"
+      },
+      "deterministic": false
     },
     {
       "name": "distribuzione_dry_run",
@@ -5900,6 +5975,112 @@
         "0": "ok",
         "1": "--check: problemi nella configurazione, nei plugin o nel manifest",
         "2": "configurazione illeggibile"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "stato_compito",
+      "description": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»\n\nStato del compito di un thread (R-160): percentuale calcolata dai Criteri del nodo nel piano, blocco Fatto/In lavorazione/Resta/Bloccato su stampato da `dichiara`, `verifica` di un testo, hook Stop e SubagentStop, registro jsonl.",
+      "use_case": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»",
+      "invocation": "python3 scripts/stato_compito.py calcola NODO --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro | elusi --base SHA | sana ID --motivo T",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "piano": {
+            "type": "string",
+            "description": "Piano da leggere"
+          },
+          "comando": {
+            "type": "string",
+            "description": "Sottocomando",
+            "enum": [
+              "calcola",
+              "dichiara",
+              "verifica",
+              "hook-stop",
+              "hook-subagent",
+              "hook-push",
+              "registro",
+              "elusi",
+              "sana"
+            ]
+          },
+          "nodo": {
+            "type": "string",
+            "description": "calcola, dichiara: il nodo del piano (R-nnn, «nuovo» o «nessuno»)"
+          },
+          "file": {
+            "type": "string",
+            "description": "verifica: file col blocco Stato (il corpo di una PR)"
+          },
+          "id": {
+            "type": "string",
+            "description": "sana: l'id dell'eluso da sanare"
+          },
+          "esegui": {
+            "type": "boolean",
+            "description": "Esegue i comandi dei criteri: conta solo quelli che escono 0"
+          },
+          "fatto": {
+            "type": "string",
+            "description": "dichiara: che cosa è fatto"
+          },
+          "in-corso": {
+            "type": "string",
+            "description": "dichiara: che cosa è in lavorazione"
+          },
+          "resta": {
+            "type": "string",
+            "description": "dichiara: che cosa resta"
+          },
+          "bloccato": {
+            "type": "string",
+            "description": "dichiara: su che cosa è bloccato"
+          },
+          "momento": {
+            "type": "string",
+            "description": "dichiara: quando si dichiara",
+            "enum": [
+              "subtask",
+              "sospensione",
+              "fine"
+            ]
+          },
+          "percento": {
+            "type": "integer",
+            "description": "dichiara: percentuale attesa, rifiutata se diversa da quella calcolata"
+          },
+          "senza-criteri": {
+            "type": "boolean",
+            "description": "verifica: ammette un nodo senza criteri"
+          },
+          "motivo": {
+            "type": "string",
+            "description": "sana: perché il turno non poteva dichiarare lo Stato (almeno 20 caratteri)"
+          },
+          "base": {
+            "type": "string",
+            "description": "elusi: il commit di base dell'intervallo da controllare"
+          },
+          "ore": {
+            "type": "number",
+            "description": "registro: finestra in ore"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita in JSON"
+          }
+        },
+        "required": [
+          "comando"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok (gli hook escono 0 anche quando falliscono, e lo registrano)",
+        "1": "verifica o dichiara rifiutata",
+        "2": "hook: turno bloccato, o errore d'uso"
       },
       "deterministic": true
     },
