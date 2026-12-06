@@ -287,13 +287,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [ ] **R-030** Criteri comuni falsi in quasi tutte le milestone: `fatto-guide`, `fatto-adr-stato`, `fatto-canali`
   - Padre: D · Ordine: 33
-  - Resp: thread di rilascio con `autore-documenti` · Dip: — · Dal: 2026-11-27 · Fonte: `plans/milestone.json`
+  - Resp: thread di rilascio con `autore-documenti` · Dip: R-178 · Dal: 2026-11-27 · Fonte: `plans/milestone.json`
   - Chiusura: i tre criteri sono veri con la documentazione allineata, non perché si è cambiata la regex.
   - Misura: `python3 scripts/milestone_pronte.py --json` non elenca più questi tre id fra i falsi.
   - Criteri:
     - [x] l'ADR-0126 è accettata, con i lotti 9-12 dichiarati aperti · `grep -q "accettata (2026-12-05)" plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
     - [x] i lotti 9-12 sono nodi del piano, R-175..R-178 · `grep -q "R-178" plans/PIANO-RIPRESA-ORCHESTRATA.md`
-    - [ ] Jfs conferma il criterio `fatto-guide` di v1.2.0, che è di tipo `dm` · `python3 -c "import json,sys; m=json.load(open('plans/milestone.json')); v=[x for x in m['milestone'] if x.get('versione')=='1.2.0'] if isinstance(m.get('milestone'),list) else []; sys.exit(0 if v and all(c.get('confermato') for c in v[0]['criteri'] if c['id']=='fatto-guide') else 1)"`
+    - [ ] Jfs conferma il criterio `fatto-guide` di v1.2.0, che è di tipo `dm` · `python3 -c "import json,sys; m=json.load(open('plans/milestone.json')); v=[x for x in m['milestone'] if x.get('versione')=='1.2.0'] if isinstance(m.get('milestone'),list) else []; g=[c for c in v[0]['criteri'] if c['id']=='fatto-guide'] if v else []; sys.exit(0 if len(g)==1 and g[0].get('confermato') is True else 1)"`
 
 - [ ] **R-031** Milestone v1.1.0: criterio `readme-adr` falso
   - Padre: D
@@ -322,7 +322,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [ ] la carta di Harbek ha la RD SRD di *giusto potere* · `! grep -q "6/male" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md" && grep -q "riduzione del danno 10/male" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
 
 - [ ] **R-175** Regole complete, lotto 11: parametro `motore`, variante `rumblingstone` e registro delle ibride
-  - Padre: D · Resp: thread di rilascio con `regolista` e `sviluppatore` · Dip: R-030 · Dal: 2026-12-05 · Fonte: ADR-0126 (D-B, D-B-bis, D-B-ter), addendum del 2026-12-05; scelta di Jfs del 5/12 («completa i lotti che mancano»)
+  - Padre: D · Resp: thread di rilascio con `regolista` e `sviluppatore` · Dip: — · Dal: 2026-12-05 · Fonte: ADR-0126 (D-B, D-B-bis, D-B-ter), addendum del 2026-12-05; scelta di Jfs del 5/12 («completa i lotti che mancano»)
   - Chiusura: `verifica_scheda.py` e il server MCP accettano `motore` = srd35 | dnd35 | pf1e | rumblingstone; con il motore vincolato un elemento di un altro sistema è una violazione; la variante `rumblingstone` sceglie il più forte per elemento intero e scrive il sistema sulla scheda; le forme ibride stanno in il file `ibride.toml` della variante (da creare) e una non registrata è una violazione anche nella variante. Misura prima e dopo sul Bestiario.
   - Misura: `python3 scripts/verifica_scheda.py --motore pf1e Bestiario/mostri/ --json` e il confronto con main dichiarati nella PR; `python3 -m pytest -q scripts/tests/test_verifica_scheda.py` passa con i test nuovi.
   - Criteri:
