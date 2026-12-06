@@ -908,6 +908,9 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-06 · Fonte: seconda prova a freddo R-127 (lacuna 10), coordinatore 6/12 00:19 · Budget: 20
   - Chiusura: la prima riga di `piano_ripresa.py --rientro` è «Si riparte da: R-nnn», il primo nodo di `--ordine`; se ha già una PR su main, la riga dice che serve il Visto e nomina il successivo. Poi vengono gli scostamenti, come oggi. Prima `--rientro` elencava solo scostamenti (il 6/12 18 righe di «Visto?») e un thread che lo leggeva da solo non sapeva da dove partire. Limite: i falsi allarmi dell'elenco restano a R-143.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k rientro_riparte` passa, e `python3 scripts/piano_ripresa.py --rientro | head -1` stampa «Si riparte da: R-» seguito da un id.
+  - Criteri:
+    - [ ] `--rientro` apre con «Si riparte da: R-nnn» · `python3 scripts/piano_ripresa.py --rientro | head -1 | grep -q 'Si riparte da: R-'`
+    - [ ] il test del punto di ripartenza passa · `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k rientro_riparte`
 
 - [ ] **R-149** Un solo job alla volta scrive nella issue «Stato del piano»: niente doppione
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-143 · Dal: 2026-12-03 · Fonte: coordinatore 3/12 08:29 · Budget: 20
