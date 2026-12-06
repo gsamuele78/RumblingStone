@@ -4124,7 +4124,34 @@ repo scritto con altre parole.
 - **Decisioni:** la casella di R-050 è segnata perché la #519 è chiusa (senza merge) dal 3/12, ma lo stato `[!]` del nodo resta: lo cambia il thread che lo tiene o il Visto al merge. I criteri «promosso a stable» di R-158 e R-171 leggono la riga del nodo, non il testo dei criteri, che li avrebbe fatti passare da soli (trovato alla prima prova).
 - **Questioni aperte:** R-054 si misura su una voce di coda in `/mnt/project-files/memoria-storica-coda/`, che in CI non c'è: lì il criterio resta vuoto finché qualcuno non lo segna a mano. R-157 non ha un criterio sulla misura dei giorni saltati, perché `piano_corse.py --misura` esce 0 anche quando ne trova. R-151 aspetta la risposta del suo thread.
 
-### MS-0354 · 2026-12-06 · R-010: il canale di ogni pacchetto Python sta nel registro, e un cancello lo confronta col piano
+### MS-0354 · 2026-12-06 · R-138: preparata la PR di rilascio 1.1.1 (non unita, nessun tag)
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0100, ADR-0176
+- **Nodo:** R-138
+- **Temi:** rilascio 1.1.1 patch changelog version revisione-documentazione r-080 r-138
+- **Origine:** richiesta di Jfs del 2026-12-06 di preparare la 1.1.1 dopo #699 (R-182), senza unirla né creare il tag.
+- **Testo:** `CHANGELOG.md` ha `## [1.1.1] - 2026-12-06` con i due cambi di «Non rilasciato» sotto `### Corretto`; «Non rilasciato» resta in cima vuota. `scripts/dmcore/__init__.py` passa da 1.1.0 a 1.1.1. Il numero di commit dopo v1.1.0 è 47 (`git rev-list --count v1.1.0..origin/main`, il tag c'è); la voce non riesamina i 47 commit uno per uno.
+- **Trovato nel repo:** `CHANGELOG.md` · `scripts/dmcore/__init__.py` · `plans/CHANGELOG.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md` (R-138, `Stato` aggiornato con `stato_compito.py dichiara --esegui`, 80%)
+- **Verifica:** `validate_docs.py` (default, `--sorgenti`, `--readme-adr`, `--readme-fatti`) verdi: 169 ADR, 30 diagrammi, 18 skill. `documentazione_allineata.py --debito --check` verde, debito entro il tetto 106. `dm.py --version` dice 1.1.1; i test di versione e CHANGELOG passano (91 passati, 1 saltato). Per la misura prima/dopo di R-080 si riprende quella di MS-0352: sul README del tag v1.1.0 `--readme-fatti` dava 1 lacuna, su main 0. Non è stata rifatta in questa PR.
+- **Decisioni:** nodo R-138 e non un nodo nuovo, perché il rilascio stable è il punto che il nodo descrive. Nessun tag: lo crea il merge (ADR-0100).
+- **Questioni aperte:** la PR non è ancora unita; il clone risulta shallow, il conteggio 47 viene da una storia che contiene il tag v1.1.0. ADR-0176 resta in stato proposta, in attesa del sì di Jfs. Il passo «revisione della documentazione» legge i numeri, non le frasi: le frasi restano un controllo a mano.
+
+### MS-0355 · 2026-12-06 · R-140: i thread senza nodo si dichiarano a ogni giro, e due giri di fila sono un errore
+
+- **Data:** 2026-12-06
+- **PR:** #702
+- **ADR:** ADR-0166
+- **Nodo:** R-140
+- **Temi:** r-140 sveglia thread senza-nodo coda check-nodi giri proposta-nodo somiglianza
+- **Origine:** il coordinatore, giro delle 05:53 del 6/12: tra i thread non risolti 16 non avevano nodo, e nessun controllo li distingueva da quelli che il piano non conosce ancora.
+- **Testo:** in `scripts/sveglia_coordinatore.py` `file_di_coda` restituisce `{slug: {file, nodi}}` e la voce di coda del thread è l'ultima fonte del nodo (`FONTE_CODA`), dopo il campo Thread, la riga «Nodo:» e il titolo della PR. Vale il file che porta il nome del thread o una riga «Origine:» che comincia con `thread «Titolo»`, senza distinzione di maiuscole e con un titolo per riga; il file con il nome esatto vince sempre. L'esito e la riga `giro` scritta con `--scrivi-giro` hanno l'elenco `senza_nodo`, con il nodo più somigliante per parole (coseno, soglia `soglia_proposta_nodo` 0,45) oppure «proporre un nodo nuovo». Nuovo `--check-nodi FILE_GIRI`: esce 1 se lo stesso thread è senza nodo negli ultimi due giri che hanno il campo. Una `ora` vuota o illeggibile è rifiutata nella validazione delle righe.
+- **Trovato nel repo:** `scripts/sveglia_coordinatore.py` · `scripts/tests/test_sveglia_coordinatore.py` · `scripts/tools.manifest.json` · `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa (225 test). Sul giro delle 05:53 del 6/12: 16 thread senza nodo dichiarati, 2 con un nodo suggerito (R-015, R-051) e 14 da proporre come nodi nuovi. `--check-nodi` sul registro reale esce 0, perché nessuna riga dei giri ha ancora il campo.
+- **Decisioni:** la sveglia suggerisce e non scrive nel piano: collegare un thread a un nodo, o aprirne uno, resta una PR sul piano. La soglia 0,45 è tarata sul giro di oggi e non su una storia. Il controllo morde dal secondo giro scritto con la versione nuova; fino ad allora esce 0.
+- **Questioni aperte:** il passo `--check-nodi $C/giri.jsonl` va aggiunto a `CONTROLLO-PROGRAMMATO.md` dopo la sveglia (testo preparato, non scritto). I 14 nodi nuovi da proporre aspettano la scelta di Jfs su quali thread meritano un nodo. La misura delle 05:30 (13 senza nodo, 4 proposte) è di prima della verifica: tre collegamenti venivano da righe Origine che citavano un altro thread, e la correzione li toglie; quella delle 05:53 (16, 2 proposte) è la versione unita, e il piano le riporta tutte e due.
+### MS-0356 · 2026-12-06 · R-010: il canale di ogni pacchetto Python sta nel registro, e un cancello lo confronta col piano
 
 - **Data:** 2026-12-06
 - **PR:** —
