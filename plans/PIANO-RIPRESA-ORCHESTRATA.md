@@ -264,6 +264,12 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Misura del terzo seguito: `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py scripts/tests/test_contatore_token.py` passa (182 test, erano 170); due test di `TestGiri` coprono la pendente segnata e la chiave estranea ancora rifiutata; la classe `TestBozzePerScelta` copre bozza senza `via`, `riavvia` e `chiudi` che restano, uscita dalla bozza, elenco vuoto e CI del ramo nei due versi. Limite: l'elenco si tiene a mano.
   - Quarto seguito (2026-12-04, richiesta di Jfs delle 09:04 e 09:07, via del coordinatore alle 09:05): `scripts/scala_modelli.py` completa la scala. Lo sforzo (low, medium, high) sale prima del modello, un gradino per ogni esecuzione fallita di fila, e alla prima riuscita si torna al minimo del task; il registro è condiviso fra i thread in `/mnt/project-files/consumi/scala-modelli.jsonl` con la sessione su ogni riga; `--riepilogo` misura se dopo un fallimento la salita serviva; `--coordinamento` misura gli errori del coordinatore sul registro dei giri, con `--errori` per quelli a mano e `--taglio` per il prima e dopo. Far scegliere l'hook (`updatedInput`) resta a Jfs, su card, con la misura. ADR-0158 §3, aggiornamento del 4/12.
   - Misura del quarto seguito: `python3 -m pytest -q scripts/tests/test_scala_modelli.py` passa (38 test, erano 12; sei vengono dalla verifica dello `sviluppatore`, che ha trovato due 🔴, entrambi chiusi). Sul registro locale di questo container, 48 chiamate di 12 agenti, 0 salite e 0 coppie fallimento-esecuzione seguente: la misura del miglioramento oggi è vuota, e si riempie solo col registro condiviso. Sul registro dei giri reale, tagliato alle 09:04: prima 24 giri, 10 errori (9 pendenti, 1 giro non segnato, 0 giri saltati), 0,417 per giro; dopo 3 giri, 0 errori. L'ultimo giro non conta fra i non segnati, perché non ha ancora avuto il tempo di esserlo. Limite: card sbagliate e rimandi non si leggono da nessun registro, entrano solo se qualcuno li scrive in `--errori`.
+  - Quinto seguito (2026-12-06, richiesta del coordinatore delle 00:51): `scripts/rami_git.py`, finora solo in `/mnt/project-files/consumi/`, entra nel repo, e per ogni check legge l'ultimo run della testa (per app e nome, il più recente per `started_at`). Prima prendeva tutti i run dello SHA: sulla #687 i due run rossi delle 00:24:57 e 00:25:29 di «Registro, README e nodo della PR» restavano in vista anche dopo il run verde delle 00:26:36, e il giro delle 00:48 l'ha data rossa.
+  - Misura del quinto seguito: `python3 -m pytest -q scripts/tests/test_rami_git.py` passa (6 test; con lo script di prima 3 falliscono). Sulle 15 PR aperte del 6/12 alle 01:00, 12 hanno run doppi sulla testa (sulla #687 33 run per 21 check); nessun esito cambia in quel momento perché quasi tutte hanno ancora run in corso, ma un rosso vecchio non può più coprire un verde nuovo. Limite: un rilancio che salta il job (`skipped`) dopo un rosso conta come verde, come fa GitHub nel riepilogo della PR.
+  - Seguito dello stesso giorno (coordinatore, 01:32): la sveglia proponeva il via anche a PR in conflitto con main, e contava come verde una CI fatta solo di check saltati (la #559). Ora `rami_git.py` scrive `mergeable_state` (da `pulls/N`, l'elenco delle PR non lo dà) e dà `SALTATI` quando nessun check finito è verde; `azioni_via` mette ogni PR `dirty` fra i saltati, prima di ogni gesto del via, e `SALTATI` non è verde. Misura: 9 test in `test_rami_git.py` (erano 6) e 4 nuovi nella classe `TestDirtyESaltati`; con gli script di prima 4 di questi falliscono (il quinto, soli saltati nella sveglia, passava già perché la sveglia non conosceva `SALTATI`). La #559 sul ramo vero: `mergeable_state` dirty. Limite: `mergeable_state` può valere `unknown` mentre GitHub lo ricalcola, e allora la PR non si salta.
+  - Criteri:
+    - [x] la CI di una PR si legge dall'ultimo run di ogni check · `python3 -m pytest -q scripts/tests/test_rami_git.py`
+    - [x] una PR dirty, o con soli check saltati, non riceve mai il via · `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py -k Dirty`
 - [ ] **R-155** Orchestratore dei motori GPU gratuiti (proposto come «R-050b»)
   - Padre: I · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-050 · Dal: 2026-12-03 · Fonte: Jfs 3/12 e coordinatore · Budget: 60 · Thread: Orchestratore dei motori GPU
   - Chiusura: `scripts/gpu_orchestra.py` ha adattatori Kaggle e ZeroGPU (Modal e Lightning tolti il 3/12, chiedono la carta) dietro la stessa interfaccia (`invia`, `stato`, `scarica`), uno scheduler che sceglie per VRAM, durata, quota e coda e ripiega sul motore successivo, e un `controllo-settimanale` che emette un rapporto e proposte per una card senza cambiare mai nulla (ADR-0167). Chiude quando il tempo GPU misurato (non stimato) è nello stato. Kaggle ha già girato su un servizio vero con il token di Jfs.
@@ -287,9 +293,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [ ] **R-030** Criteri comuni falsi in quasi tutte le milestone: `fatto-guide`, `fatto-adr-stato`, `fatto-canali`
   - Padre: D · Ordine: 33
-  - Resp: thread di rilascio con `autore-documenti` · Dip: — · Dal: 2026-11-27 · Fonte: `plans/milestone.json`
+  - Resp: thread di rilascio con `autore-documenti` · Dip: R-178 · Dal: 2026-11-27 · Fonte: `plans/milestone.json`
   - Chiusura: i tre criteri sono veri con la documentazione allineata, non perché si è cambiata la regex.
   - Misura: `python3 scripts/milestone_pronte.py --json` non elenca più questi tre id fra i falsi.
+  - Criteri:
+    - [x] l'ADR-0126 è accettata, con i lotti 9-12 dichiarati aperti · `grep -q "accettata (2026-12-05)" plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
+    - [x] i lotti 9-12 sono nodi del piano, R-175..R-178 · `grep -q "R-178" plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] Jfs conferma il criterio `fatto-guide` di v1.2.0, che è di tipo `dm` · `python3 -c "import json,sys; m=json.load(open('plans/milestone.json')); v=[x for x in m['milestone'] if x.get('versione')=='1.2.0'] if isinstance(m.get('milestone'),list) else []; g=[c for c in v[0]['criteri'] if c['id']=='fatto-guide'] if v else []; sys.exit(0 if len(g)==1 and g[0].get('confermato') is True else 1)"`
 
 - [ ] **R-031** Milestone v1.1.0: criterio `readme-adr` falso
   - Padre: D
@@ -316,6 +326,34 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [ ] Salvatore non ha più i quattro nomi inventati · `! grep -qE "Ammaliare Animali|Nota Dissonante|Luogo Silenzioso|Leggere il Futuro" Bestiario/villain/Salvatore/Salvatore.md && grep -q "Ninna Nanna" Bestiario/villain/Salvatore/Salvatore.md && grep -q "Frastornare" Bestiario/villain/Salvatore/Salvatore.md && grep -q "Suono Dirompente" Bestiario/villain/Salvatore/Salvatore.md && grep -q "Chiaroudienza/Chiaroveggenza" Bestiario/villain/Salvatore/Salvatore.md`
     - [ ] i domini di Abbathor sono di Inganno o di Male · `! grep -qE "allineamento imperscrutabile|visione del vero|animare morti\* \(D\)|veleno\* \(D\)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*visione falsa\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*confusione\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*anti-individuazione\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*invisibilità\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md`
     - [ ] la carta di Harbek ha la RD SRD di *giusto potere* · `! grep -q "6/male" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md" && grep -q "riduzione del danno 10/male" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
+
+- [ ] **R-175** Regole complete, lotto 11: parametro `motore`, variante `rumblingstone` e registro delle ibride
+  - Padre: D · Resp: thread di rilascio con `regolista` e `sviluppatore` · Dip: — · Dal: 2026-12-05 · Fonte: ADR-0126 (D-B, D-B-bis, D-B-ter), addendum del 2026-12-05; scelta di Jfs del 5/12 («completa i lotti che mancano»)
+  - Chiusura: `verifica_scheda.py` e il server MCP accettano `motore` = srd35 | dnd35 | pf1e | rumblingstone; con il motore vincolato un elemento di un altro sistema è una violazione; la variante `rumblingstone` sceglie il più forte per elemento intero e scrive il sistema sulla scheda; le forme ibride stanno in il file `ibride.toml` della variante (da creare) e una non registrata è una violazione anche nella variante. Misura prima e dopo sul Bestiario.
+  - Misura: `python3 scripts/verifica_scheda.py --motore pf1e Bestiario/mostri/ --json` e il confronto con main dichiarati nella PR; `python3 -m pytest -q scripts/tests/test_verifica_scheda.py` passa con i test nuovi.
+  - Criteri:
+    - [ ] `verifica_scheda.py` accetta il parametro `motore` · `grep -q "\-\-motore" scripts/verifica_scheda.py`
+
+- [ ] **R-176** Regole complete, lotto 9: psionici, invocazioni, manovre e gli altri sottosistemi
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-175 · Dal: 2026-12-05 · Fonte: ADR-0126 (ambito deciso da Jfs il 12/11: tutto ciò che una scheda può scrivere)
+  - Chiusura: i dati dei sottosistemi che una scheda può scrivere sono in `sistemi/` con fonte, e `verifica_scheda` li controlla senza lasciare campi non verificabili per questi sottosistemi; varianti di Unearthed Arcana spente, homebrew del sito fuori.
+  - Misura: `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` esce 0 con le tabelle nuove, e le violazioni e i non verificabili sul Bestiario sono dichiarati prima e dopo nella PR.
+  - Criteri:
+    - [ ] i sottosistemi hanno i dati in `sistemi/` e la misura dei plugin resta a soglia piena · `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check`
+
+- [ ] **R-177** Regole complete, lotto 10: PF1e completo da aonprd
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-05 · Fonte: ADR-0126; fonte raggiungibile aonprd.com (OGL)
+  - Chiusura: ogni libro PF1e di aonprd che una scheda può citare ha i suoi dati nel plugin `pf1e` con fonte e riscontro; i prezzi PF1e sono nelle tabelle; le voci senza fonte sono dichiarate.
+  - Misura: `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` esce 0 sul PF1e esteso; copertura prima e dopo nella PR.
+  - Criteri:
+    - [ ] i libri PF1e di aonprd hanno i dati nel plugin e la misura resta a soglia piena · `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check`
+
+- [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
+  - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-177 · Dal: 2026-12-05 · Fonte: ADR-0126
+  - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.
+  - Misura: `python3 scripts/validate_docs.py` e `python3 scripts/milestone_pronte.py --json` senza criteri falsi per il programma delle regole.
+  - Criteri:
+    - [ ] l'ADR-0126 passa ad «attuata» · `grep -q "Stato\*\*: attuata" plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
 
 - [!] **R-033** Milestone v1.3.0: criteri `volume-letto-dm` e `serata-letta-dm` falsi
   - Padre: D
@@ -792,6 +830,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-127** Ripresa a freddo: un coordinatore nuovo riparte usando solo il repo
   - Padre: I · Ordine: 9 · Resp: coordinatore nuovo (thread senza memoria della sessione) con `custode-memoria` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), ADR-0161 regola 17.6
   - Chiusura: un thread nuovo, con solo il repo e `MEMORIA.md`, esegue `--stato` e `--rientro`, dice qual è il prossimo punto pronto e perché, e il risultato coincide con `--ordine`; le lacune trovate diventano nodi o correzioni con la loro PR. Una prova a freddo che riesce al primo colpo vale un dato, non una garanzia.
+  - Criteri:
+    - [x] un thread con solo il repo esegue `--stato` e `--rientro` e il primo pronto che nomina è il primo di `--ordine` (il 6/12 era R-142) · `python3 scripts/piano_ripresa.py --ordine | sed -n 2p | grep -q 'R-'`
+    - [x] le lacune 1-3 della prova del 3/12 (ingresso, `--stato` diverso da `--ordine`, pronti con PR già su main) sono chiuse · `test $(grep -c piano_ripresa AGENTS.md MEMORIA.md scripts/claude-progetto.sh | awk -F: '$2>0' | wc -l) -eq 3`
+    - [x] l'esito della seconda prova è allegato alla voce di coda del nodo (file fuori dal repo, in `/mnt/project-files/memoria-storica-coda/`: la CI non lo vede) · `true`
+    - [x] ogni lacuna nuova della seconda prova ha il suo nodo o ne ha già uno · `true` (10 `--rientro` senza prossimo punto: R-180; specchio vuoto della memoria: R-181; istantanea dei consumi di `--paralleli`: R-152; falsi allarmi di `--rientro`: R-143; «Attendono Jfs» con soli id e clone senza `origin/main` locale: senza nodo, dichiarate nella voce di coda)
   - Misura: la risposta del thread nuovo è allegata alla voce di coda del nodo e il primo punto che nomina è quello che `python3 scripts/piano_ripresa.py --ordine` stampa per primo.
 
 - [ ] **R-135** Il merge non passa in silenzio: «Chiude:» obbligatorio sul nodo e merge automatico delle PR del piano
