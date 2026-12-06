@@ -4023,9 +4023,9 @@ repo scritto con altre parole.
 - **PR:** —
 - **ADR:** ADR-0166
 - **Nodo:** R-152
-- **Temi:** r-152 rami_git sveglia controllo-programmato check-runs ultimo-run ci rollup giro
+- **Temi:** r-152 rami_git sveglia controllo-programmato check-runs ultimo-run ci rollup giro dirty mergeable-state skipped
 - **Origine:** il coordinatore, 6/12 00:51 UTC: il giro delle 00:48 ha dato rossa la #687 leggendo i run vecchi (00:24:57 e 00:25:29) di «Registro, README e nodo della PR», mentre il run sulla stessa testa 4a5d1be3 era verde dalle 00:26:36.
 - **Testo:** `scripts/rami_git.py` (prima solo in `/mnt/project-files/consumi/`) entra nel repo; `ultimi_per_nome` tiene per ogni coppia app e nome il run più recente per `started_at`, e `ci` decide su quelli. La copia in `/mnt` e lo script dei PR del giro sono già corretti allo stesso modo.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_rami_git.py` passa (6 test; lo script di prima ne fallisce 3). Sulle 15 PR aperte alle 01:00 del 6/12, 12 hanno run doppi sulla testa (la #687 33 run per 21 check); nessun esito cambia in quel momento.
-- **Decisioni:** si segue il riepilogo di GitHub sulla PR, che conta l'ultimo run per check; la chiave include l'app perché due app possono avere un check con lo stesso nome.
+- **Decisioni:** si segue il riepilogo di GitHub sulla PR, che conta l'ultimo run per check; la chiave include l'app perché due app possono avere un check con lo stesso nome. Seguito delle 01:32 (coordinatore): una PR `dirty` non riceve mai il via (`mergeable_state` letto da `pulls/N`) e una CI di soli check `skipped` o `neutral` vale `SALTATI`, non verde; prima la sveglia proponeva il via alla #559, dirty.
 - **Questioni aperte:** un rilancio che salta il job dopo un rosso conta come verde, come su GitHub.

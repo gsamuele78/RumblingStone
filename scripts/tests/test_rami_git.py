@@ -59,3 +59,36 @@ def test_stesso_nome_di_app_diverse_restano_due_check():
 def test_nessun_run_e_in_corso(monkeypatch):
     monkeypatch.setattr(rami_git, "gh", finto_gh([]))
     assert rami_git.ci("o/r", "abc") == "PENDING"
+
+
+def test_solo_check_saltati_non_e_verde(monkeypatch):
+    # Una PR dirty non fa partire la CI: restano solo check skipped, che non provano niente.
+    runs = [run(1, "pytest", "skipped", "2026-12-06T00:00:00Z"),
+            run(2, "lint", "neutral", "2026-12-06T00:00:00Z")]
+    monkeypatch.setattr(rami_git, "gh", finto_gh(runs))
+    assert rami_git.ci("o/r", "521624d6") == "SALTATI"
+
+
+def test_saltati_accanto_a_verdi_resta_verde(monkeypatch):
+    runs = [run(1, "pytest", "success", "2026-12-06T00:00:00Z"),
+            run(2, "distribuzione", "skipped", "2026-12-06T00:00:00Z")]
+    monkeypatch.setattr(rami_git, "gh", finto_gh(runs))
+    assert rami_git.ci("o/r", "abc") == "SUCCESS"
+
+
+def test_main_scrive_mergeable_state(monkeypatch, capsys):
+    import json
+    risposte = {
+        "repos/o/r/pulls?state=open&per_page=100": [{"number": 559, "draft": True, "title": "ARC-08",
+                                                     "html_url": "u", "head": {"sha": "s", "ref": "r"},
+                                                     "base": {"ref": "main"}}],
+        "repos/o/r/compare/main...s": {"status": "diverged", "ahead_by": 3, "behind_by": 40},
+        "repos/o/r/commits/s": {"commit": {"committer": {"date": "2026-12-01T00:00:00Z"}}},
+        "repos/o/r/pulls/559": {"mergeable_state": "dirty"},
+        "repos/o/r/commits/s/check-runs?per_page=100": {"check_runs": [run(1, "pytest", "skipped", "x")]},
+    }
+    monkeypatch.setattr(rami_git, "gh", lambda percorso: risposte[percorso])
+    monkeypatch.setattr(sys, "argv", ["rami_git.py", "--repo", "o/r"])
+    rami_git.main()
+    r = json.loads(capsys.readouterr().out)["rami"][0]
+    assert r["mergeable_state"] == "dirty" and r["ci"] == "SALTATI"
