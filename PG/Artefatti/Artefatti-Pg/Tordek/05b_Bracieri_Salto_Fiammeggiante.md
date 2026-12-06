@@ -86,6 +86,83 @@ Le differenze che contano:
 - Il +10 dei Bracieri vale solo nel normale.
 
 
+## Il Salto Fiammeggiante e la carica
+
+**In una riga:** il Salto Fiammeggiante non si usa in carica. Chi vuole caricare saltando usa il salto normale con il talento Attacco in Salto (*Leap Attack*). `[CANONE — DM 2026-12-06]`
+
+**Perché.** Sono due azioni diverse, e la regola della casa le tiene separate.
+
+- La carica è un'azione a round completo (SRD, *Combat*, «Charge»): si muove di almeno 3 m e fino al doppio della velocità, in linea retta e su percorso libero, poi un solo attacco con +2 al tiro e −2 alla CA fino al turno successivo.
+- Il Salto Fiammeggiante è un'azione di movimento, tre volte al giorno, con le sue regole: nessuna prova di Saltare normale, nessun tetto, nessuna rincorsa.
+- L'SRD non vieta di saltare durante una carica: ogni movimento può contenere una prova di Saltare (SRD, *Jump*). Quello che non prevede è un potere che sostituisce la prova. Per la carica il 3.5 offre Attacco in Salto, e il Salto Fiammeggiante non ne fa parte. Il divieto è quindi una scelta del DM, non una regola dell'SRD.
+
+### I tre modi, a confronto
+
+| | Carica a terra | Carica con Attacco in Salto | Salto Fiammeggiante, poi un attacco |
+|---|---|---|---|
+| Azione | Round completo | Round completo | Movimento, poi azione standard |
+| Movimento | Almeno 3 m, al massimo 2 × velocità (30 m per Tordek), linea retta | Come la carica; il salto conta come movimento | Salto da tabella, senza tetto |
+| Prova | Nessuna | Saltare: 1d20 + Forza + gradi + velocità + 10 dei Bracieri contro la CD del salto | 1d20 + Forza + gradi, solo per i punti |
+| CD | Nessuna | In lungo, i piedi da superare (convenzione del foglio: 1 quadretto = 1,5 m = 5 piedi, anche se 1,5 m sono 4,9 piedi); alto, 4 × i piedi; il doppio senza 6 m di rincorsa | Nessuna: i punti fissano la distanza |
+| Tiro per colpire | +2 | +2 | Normale |
+| CA fino al turno dopo | −2 | −2 | Normale |
+| Attacchi | Uno | Uno | Uno, dopo l'atterraggio |
+| Attacco Poderoso | Normale: +1 ai danni per −1 al tiro, +2 a due mani | Il danno extra del Poderoso raddoppia: +2 per −1 a una mano, triplo di quello normale a due mani (+6 per −1) | Normale |
+| Anello di fuoco | No | No | 2d6, raggio 3 m, Riflessi CD 10 + metà livello + Saggezza |
+| Usi al giorno | Illimitati | Illimitati | 3 |
+
+Attacco in Salto: *Complete Adventurer*, pag. 110 secondo dndtools (pagina da confermare sul libro). Requisiti: Attacco Poderoso, Saltare 8 gradi. La fine del salto deve stare a portata del bersaglio.
+
+### Gli altri talenti
+
+| Talento | Requisiti | Tordek |
+|---|---|---|
+| Attacco in Salto | Attacco Poderoso, Saltare 8 gradi | Sì, ce l'ha |
+| Calcio Volante (*Flying Kick*, *Complete Warrior*) | Forza 13, Saltare 4, Colpo Senz'armi Migliorato, Attacco Poderoso | Sì: in carica, con l'attacco senz'armi, +1d12 |
+| Attacco Rapido (*Spring Attack*, SRD) | Destrezza 13, Schivare, Mobilità, BAB +4 | No, manca Mobilità. Vale per l'azione di attacco, non per la carica |
+| Carica in Sella (*Spirited Charge*, SRD) | Cavalcare 1 grado, Combattimento in Sella, Attacco in Cavalcata (*Ride-By Attack*) | No, non è in sella |
+| *Shock Trooper* (*Complete Warrior*) | Spinta Potente Migliorata, Attacco Poderoso, BAB +6 | No, manca Spinta Potente Migliorata |
+| *Flyby Attack* (*Monster Manual*) | Velocità di volo | No |
+| *Pounce* | Capacità di creatura, non talento | No |
+
+Calcio Volante e *Shock Trooper* sono stati letti da estratti, non dalla pagina intera.
+
+### Gli esempi di Tordek
+
+**I dati.** Forza 20 (+5), Saggezza 18 (+4), velocità 15 m, 12 gradi in Saltare (scheda PCGen del 12°), ascia con +16 al primo attacco e 1d8+5, BAB +10, livello 13. Il tiro di Saltare normale è 1d20 + 5 + 12 + 8 (velocità: +4 ogni 3 m oltre i 9 m) + 10 (Bracieri) = **1d20 + 35**, da 36 a 55. La scheda PCGen mostra un +6 «vario» che non so spiegare: se è reale, i tiri salgono. Tutto il calcolo qui sotto è fatto senza.
+
+**A. Carica a terra, 12 m di piano libero.** Si muove di 12 m (tra 3 e 30), un attacco a +16 + 2 = **+18**, CA −2. Con Attacco Poderoso −10: +8 per colpire, danno 1d8 + 5 + 10 = **1d8+15**.
+
+**B. Carica con Attacco in Salto su un fosso largo 9 m.** Il fosso è 6 quadretti, quindi 30 piedi.
+
+- Con 6 m di rincorsa la CD è **30**: il tiro minimo è 36, quindi il salto riesce sempre.
+- Senza rincorsa la CD è **60**: il tiro massimo è 55, quindi non riesce mai. La rincorsa è la differenza tra sempre e mai.
+- Il movimento totale è 6 m di rincorsa + 9 m di salto: 15 m, dentro i 30 m della carica.
+- Attacco Poderoso −10: +8 per colpire. A una mano il bonus ai danni è 2 × 10 = +20, quindi **1d8 + 5 + 20 = 1d8+25**. A due mani la Forza vale ×1,5, cioè +7, e il danno extra del Poderoso, che a due mani è già 2 × 10 = +20, si triplica: +60, quindi **1d8+67**. È la lettura alla lettera del talento («triplo del danno extra»), e il DM può preferire una lettura più bassa. Se Roberto usa l'ascia a una o due mani non è scritto in nessuna scheda che ho letto.
+
+**C. Salto Fiammeggiante, poi un attacco.** Il tiro è 1d20 + 5 + 12 = 1d20 + 17, da 18 a 37. I punti sono decine del tiro + 4 (Saggezza) + 1 (velocità 15 m):
+
+| Dado | Tiro | Punti |
+|---|---|---|
+| 1-2 | 18-19 | 6 |
+| 3-12 | 20-29 | 7 |
+| 13-20 | 30-37 | 8 |
+
+Con 7 punti: lungo **21 m**, alto **10,5 m**, diagonale su **7,5 m**, diagonale avanti **15 m**. Poi un attacco a +16, con CA normale. Con Attacco Poderoso −10: +6 per colpire, **1d8+15**. L'anello di fuoco ha CD 10 + 6 + 4 = **20**.
+
+**Il confronto.** Contro un bersaglio a terra a 9 m, la carica con Attacco in Salto dà +8 e 1d8+25 con −2 alla CA. Il Salto Fiammeggiante dà +6 e 1d8+15 con CA normale, più l'anello di fuoco, e arriva fino a 21 m. Il primo colpisce più forte, il secondo arriva più lontano e non scopre la guardia.
+
+**D. Il drago a 19,5 m di quota.** L'attacco parte dopo l'atterraggio, a terra, e l'arma arriva a 3 m da un Medio.
+
+- Per toccare 19,5 m con 3 m di braccio servono 16,5 m di salto in alto, cioè **11 punti**. Tordek ne ha al massimo 8: 12 m, che con il braccio fanno 15 m. Non arriva.
+- Il salto normale in alto dà 1 quadretto ogni 20 punti del tiro: al massimo 55 ÷ 20 = 2 quadretti, 3 m. Non arriva.
+- In entrambi i casi il drago resta fuori portata: serve il volo di Hella o un altro modo di salire.
+
+### Il tetto di movimento: dove il foglio e l'SRD divergono
+
+L'SRD (*Jump*) conta la distanza saltata contro il movimento massimo del round: per Tordek 15 m in un'azione di movimento, 30 m in una carica. Il Salto Fiammeggiante a 7 punti fa 21 m in un'azione di movimento e supera il tetto. Il canone del foglio dice che il Salto Fiammeggiante non ha tetto, e qui resta com'è: è una differenza dichiarata, non una svista. Lo stesso vale per la caduta: l'SRD (*Jump*, discesa) la riduce con una prova, il Salto Fiammeggiante la annulla.
+
+
 <!--
 NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 
@@ -99,5 +176,8 @@ NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 8. Altezza del colpo: 3 m da Medio, 4,5 m da Grande, regola della casa presa dalla scheda; è quanto arriva in alto il braccio armato, non la portata SRD (Reach). Vale anche nel Fiammeggiante. Altezze misurate dal punto di partenza.
 9. Nome del potere: «Salto Fiammeggiante», unificato il 2026-12-01 nelle schede 04, 05 e 06 (.md e .html). Restano «Salto Infuocato» nel file 01, Versione 1 superata, e le copie della 05 («Final», «copy 2»), archiviate il 2026-12-03 in `_ARCHIVIO/duplicati-05-2026-12-03/`.
 10. Il Fiammeggiante non ha tetto di distanza: ignora le regole normali di Saltare. Il PDF del giocatore è la verità; questo foglio lo spiega (Jfs, 11:21Z).
+11. Carica (Jfs, card del 6/12 05:07Z): il Salto Fiammeggiante non entra nella carica; chi carica saltando usa Attacco in Salto. L'SRD non lo vieta alla lettera: è regola della casa. Attacco in Salto [CAd p.110] letto da dndtools, non dal libro; Calcio Volante e Shock Trooper da estratti. I dati di Tordek sono quelli del PCGen al 12° (Saltare 23 = 5 + 12 + 6 «vario»), non la scheda del 13°.
+12. Attacco Poderoso con Attacco in Salto: il danno extra raddoppia (a due mani «triplo del danno extra»). A una mano +2 per −1; a due mani, lettura alla lettera, +6 per −1 (2 × 3), ma c'è chi legge 3 per −1: testo da dndtools e marksworld, non dal libro, da confermare. L'arma a una o due mani non è nelle schede.
+13. Divergenza dall'SRD sulla caduta: l'SRD (Jump, «Jumping Down») permette di ridurre la caduta con una prova di Saltare; qui il Salto Fiammeggiante non fa caduta per scelta di Jfs del 6/12.
 -->
 
