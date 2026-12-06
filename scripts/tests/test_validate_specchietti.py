@@ -216,14 +216,6 @@ class TestSpecchietti(unittest.TestCase):
             assert e.errori == [] and e.mancanti == []
 
 
-        SCHEDA = """# Scheda
-
-        | Potere | Effetto |
-        |---|---|
-        | **Salto fiammeggiante** | salta |
-        | **Scudo di brace** (1/giorno) | protegge |
-        """
-
     def test_potere_della_scheda_senza_blocco_e_avviso(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
