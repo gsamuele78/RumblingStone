@@ -4056,3 +4056,16 @@ repo scritto con altre parole.
 - **Verifica:** prima, su main 0a10f40f: 11 video tutti da 15-30 secondi contro i 3-10 di Omni, 0 note di musica con tempo, durata e «no vocals», ARC07 con 5 immagini mentre l'indice vecchio ne diceva 6. Dopo: `indice_prompt.py --check` esce 0 (24 file), `verifica_rimandi.py --check` 0 (649 file, 1811 rimandi, 0 violazioni), `tools_manifest` 172 conformi, debito di `documentazione_allineata.py` entro il tetto 106.
 - **Decisioni:** il registro invece di spostare i file letti dagli script; il front matter invece di un database; canale testing per lo strumento (promozione a stable dopo 14 giorni e 10 esecuzioni su main, con l'ok del DM).
 - **Questioni aperte:** nessun prompt di video o musica è stato eseguito su Gemini o sui motori aperti, quindi nessuno è `provato`. `07_…/homebrew/ARC07-BOOKLET-FASCICOLO-1-P1-P2.hb.md` r.32 cita ancora il vecchio percorso `08_ARC07…`: è un file generato, si rigenera.
+
+### MS-0349 · 2026-12-06 · R-138: la v1.1.0 è su EarlRagnar78 e il criterio si chiude, il Visto aspetta R-127
+
+- **Data:** 2026-12-06
+- **PR:** #690
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea earlragnar78 allineamento visto run-vero
+- **Origine:** Jfs ha confermato sul sito le due verifiche (seconda App solo su EarlRagnar78, environment `piano` limitato a main) e ha chiesto la release su EarlRagnar78. Il rilancio a secco con `v1.1.0` (47610536518) era verde e aveva misurato 1342 commit nostri, 15 loro, 2262 file diversi.
+- **Testo:** il run vero 47611221533 (lanciato da Jfs, perché l'integrazione del thread non può avviare workflow: 403) ha creato `archivio/pre-allineamento` su 59ff922, scritto `allineamento/v1.1.0` (8acca953), aperto la PR 38 su EarlRagnar78/Rumblingstone con auto-merge, e la PR è entrata alle 05:08 UTC come 370e7774. Su gsamuele78 niente scritto.
+- **Verifica:** l'albero del main di EarlRagnar78 (591541d5) è uguale a quello del ramo; rispetto al tag v1.1.0 differiscono 10 file, tutti in `.github/`, che per ADR-0162 lassù restano suoi. Con il token dell'App `behind_by` non si è potuto leggere dal thread (l'API di EarlRagnar78 non è raggiungibile), la prova è sull'albero.
+- **Decisioni:** il criterio si segna fatto con questa prova. Il Visto non si scrive: `--visto` esce «in attesa di R-127», e lo scrive il job quando R-127 si chiude.
+- **Questioni aperte:** il ramo automatico `workflow_run` non è mai girato su una release vera; perché parta da solo servono la variabile `DISTRIB_ABILITATA` uguale a «true» e l'environment `piano` senza approvatore richiesto (Jfs li controlla sul sito: l'API lo vieta al thread). La prova sarà la prima release stable dopo la v1.1.0.
