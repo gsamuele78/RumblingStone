@@ -35,12 +35,10 @@ cupo, come brace sotto la cenere.
   vale 20 (18 di base +2).
 - **Cariche di Devastazione**: **3/giorno** (ricaricano all'alba). Le cariche si
   spendono alla **conferma del critico**, come nella scheda `05`: 1 carica
-  +2d6, 2 cariche +3d6, 3 cariche +4d6. La riga del canone 2026-10-18 qui sotto
-  (+2d6 per carica, senza crescendo) la contraddice: da chiarire con il DM. Nella
-  stesura precedente: come azione gratuita prima di un colpo in mischia, Tordek spende 1 carica per aggiungere
-  **+2d6 danni** al colpo (danno "da devastazione", non tipizzato elementale).
-  Valori fissati dal DM: dall'ARC-07 **4 cariche al giorno, +2d6 ciascuna**,
-  senza crescendo `[CANONE — DM 2026-10-18]`. ⚠ Non SRD: oggetto custom sul
+  +2d6, 2 cariche +3d6, 3 cariche +4d6 `[CANONE — Jfs 2026-12-06]`. Sostituisce
+  la stesura del 2026-10-18 (azione gratuita prima del colpo, +2d6 per carica,
+  senza crescendo) e la PCGen (cariche prima del tiro). Il danno è "da
+  devastazione", non tipizzato elementale. ⚠ Non SRD: oggetto custom sul
   modello dei *Devastation Gauntlets* `[Private source — Magic Item Compendium]`.
 - **Sinergia forgia (P2, resa permanente)**: dall'ARC-07, dopo il rito della
   Sala della Forgia, le cariche salgono a **4/giorno**, **per sempre** [CANONE — DM 2026-07-04: la Benedizione della Forgia è permanente; «fino a fine avventura» era la stesura precedente]
