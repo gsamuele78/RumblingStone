@@ -17,6 +17,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+- `python3 scripts/binari.py --canali` stampa il canale (unstable, testing, stable) di ogni pacchetto dei `requirements*.txt` (R-010, ADR-0099); un test boccia i pacchetti senza canale e le discordanze col piano. Solo aggiunte.
 - I segni `>` di citazione non escono più nei PDF (R-170). `scripts/export_booklet_typst.py` riconosce anche la citazione rientrata sotto una voce d'elenco, che prima finiva dentro la voce o il paragrafo e stampava `\>`; dopo un riquadro la voce numerata tiene il suo numero. Sui 23 manifest i segni nel sorgente Typst scendono da 77 a 0, tutti nei tre booklet dell'arco 07, a pagine invariate. Test in `scripts/tests/test_citazioni_rientrate.py`.
 
 ## [1.1.0] - 2026-12-05
