@@ -4096,7 +4096,35 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest scripts/tests/test_distribuzione_allinea.py -q` 54 passati, di cui 3 nuovi su `pubblica` (crea solo lassù, non tagga un main non allineato, non tocca ciò che c'è).
 - **Decisioni:** tag sul commit di squash lassù, non sullo SHA di gsamuele78 (storie non imparentate); nessun permesso nuovo all'App.
 - **Questioni aperte:** il rilancio a mano sulla v1.1.0 (dry_run false, lo lancia Jfs, io non posso: 403) deve creare tag e Release; fino ad allora il criterio nuovo di R-138 resta aperto. La #697 prese lo stesso numero: si riallinea al via.
-### MS-0352 · 2026-12-06 · R-010: il canale di ogni pacchetto Python sta nel registro, e un cancello lo confronta col piano
+
+### MS-0352 · 2026-12-06 · R-182: il rilascio non si tagga con i fatti del README sbagliati
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0176, ADR-0173, ADR-0153
+- **Nodo:** R-182
+- **Temi:** r-182 readme fatti diagrammi skill rilascio revisione-documentazione cancello validate_docs
+- **Origine:** Jfs, 6/12 05:31: «il README è ancora vecchio e non c'era un trigger». La 1.1.0 (tag `cedbb979`, 5/12) è uscita con «Pathfinder 1e per due moduli», «164 ADR», «ventinove diagrammi», un solo modulo autonomo su quattro e senza `10-stand-alone/`, `converters/` e `asset-esterni/`; R-174 (#669) l'ha corretto dopo il tag.
+- **Testo:** `fatti_nel_readme()` in `scripts/validate_docs.py`, opzione `--readme-fatti`, confronta con il disco diagrammi (blocchi mermaid di `ARCHITETTURA.md`, dichiarati da README e `docs/INDEX.md`) e skill (cartelle di `skills/` con `SKILL.md`, dichiarate dal README), in cifre o lettere da 1 a 99. Gira nel controllo predefinito e in `--sorgenti`, quindi in `ci.yml` e nella verifica di `release.yml`. `docs/how-to/RILASCIO.md` ha il passo «revisione della documentazione» prima del tag; il README passa da 168 a 169 ADR per la 0176.
+- **Trovato nel repo:** `scripts/validate_docs.py` · `scripts/tests/test_validate_docs.py` · `scripts/tools.manifest.json` · `docs/how-to/RILASCIO.md` · `scripts/README-automation.md` · `plans/adr/ADR-0176-la-release-non-si-tagga-con-i-fatti-del-readme-sbagliati.md`
+- **Verifica:** prima, sul README del tag v1.1.0 messo in una radice finta, `--readme-fatti` dà 1 problema («dice 29 diagrammi, il disco ne ha 30», riga 83); dopo, su `main`, 0 (30 diagrammi, 18 skill). `--readme-adr` dava 168 contro 169 ADR appena scritta la 0176 e torna a 0 con il README corretto.
+- **Decisioni:** nessuno strumento nuovo (una norma, un rilevatore: il controllo sta in `validate_docs.py` accanto a `--readme-adr`); docs-as-code per ciò che si conta, lista di controllo di rilascio per il resto. R-080 resta aperto: il passo c'è, ma la misura prima/dopo di R-081 no.
+- **Questioni aperte:** il controllo non legge frasi né descrizioni (tabella delle cartelle, moduli autonomi, roadmap, blocco del piano): restano un passo umano nella guida. ADR-0176 è in stato proposta, attende il sì di Jfs. Numero MS e della riga di CHANGELOG da riverificare al merge se un'altra PR ha preso lo stesso.
+
+### MS-0353 · 2026-12-06 · R-140, passo (b): i criteri dei nodi che non li avevano
+
+- **Data:** 2026-12-06
+- **PR:** #700
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** r-140 criteri stato-compito percentuale nodi-senza-criteri r-148 r-054 r-155 r-157 r-158 r-171 sveglia thread-fermi
+- **Origine:** il coordinatore, 6/12 05:42, con le parole di Jfs del 5/12 19:00 e del 6/12 05:39: ogni thread va collegato a un nodo, e ogni nodo senza «Criteri:» li riceve dal thread che lo tiene o, se nessuno lo tiene, da chi tiene R-140. Il coordinatore alle 05:45: i criteri di R-147 sono già nella #696; quelli di R-148 li scrive questo passo, dal piano e dalla #601.
+- **Testo:** sotto dieci nodi entra il blocco «Criteri:», con un comando per riga che `stato_compito.py --esegui` lancia. Le caselle segnate sono quelle il cui comando passa oggi su main; le vuote dicono che cosa manca. R-148: chiusura di R-054, Corona allo stadio 3, Aegis Fang allo stadio 1 e 14° livello scritti in DEF-4, volumi validi. La #601 non tocca DEF-4, quindi non è fra i criteri di R-148.
+- **Verifica:** `python3 scripts/stato_compito.py calcola R-nnn --esegui` sugli undici nodi: R-036, R-049, R-050, R-156, R-157 al 100%; R-151 al 75%, perché `memoria_coda.py` controlla tutta la cartella e cade su un altro file; R-155, R-158, R-171 al 67%; R-148 al 20%; R-054 allo 0%. `piano_ripresa.py --diff-nodo` contro main: «la PR tocca solo R-140», perché i blocchi dei criteri non entrano nel contenuto confrontato.
+- **Decisioni:** la casella di R-050 è segnata perché la #519 è chiusa (senza merge) dal 3/12, ma lo stato `[!]` del nodo resta: lo cambia il thread che lo tiene o il Visto al merge. I criteri «promosso a stable» di R-158 e R-171 leggono la riga del nodo, non il testo dei criteri, che li avrebbe fatti passare da soli (trovato alla prima prova).
+- **Questioni aperte:** R-054 si misura su una voce di coda in `/mnt/project-files/memoria-storica-coda/`, che in CI non c'è: lì il criterio resta vuoto finché qualcuno non lo segna a mano. R-157 non ha un criterio sulla misura dei giorni saltati, perché `piano_corse.py --misura` esce 0 anche quando ne trova. R-151 aspetta la risposta del suo thread.
+
+### MS-0354 · 2026-12-06 · R-010: il canale di ogni pacchetto Python sta nel registro, e un cancello lo confronta col piano
 
 - **Data:** 2026-12-06
 - **PR:** —
@@ -4105,7 +4133,7 @@ repo scritto con altre parole.
 - **Temi:** piattaforma canali registro binari requirements p1 pdfimpose pre-commit
 - **Origine:** il coordinatore, 6/12: far partire subito la parte di R-010 che non dipende dalla card di R-126.
 - **Testo:** `binari.CANALI` dà a ognuno dei 24 pacchetti di `requirements*.txt` canale, data (dove un documento la porta) e nota; `python3 scripts/binari.py --canali` stampa la tabella. `scripts/tests/test_canali.py` boccia un pacchetto senza voce, una voce orfana, uno stable senza versione né pavimento, una discordanza con le tabelle di §2 e un passo bloccante di `ci.yml` che nomina un pacchetto non stable.
-- **Trovato nel repo:** il passo «typst e pdfimpose» di `validate` (bloccante) lancia `python -m pdfimpose --version`, ma la pipeline del libretto è testing in §2: il coordinatore (6/12) ha proposto di promuovere pdfimpose a stable con la regola di ADR-0099: fissato `==2.10.0`, passo bloccante dal 2026-11-19, 190 run conclusi su `main` da allora (189 verdi, l'unico rosso nel job dei termini SRD, misurati via API il 6/12; la prima stesura riportava 100 e 99, un limite di lista), `--version` è tutto ciò che la CI esercita. Nel registro è già stable, ma l'ok del DM è ancora pendente su card. `pre-commit` è in `requirements-dev.txt` ma §2 dice «non si adotta». Mancavano in §2 markdown-it-py, typst, pdfimpose e il modello di spaCy: aggiunti.
+- **Trovato nel repo:** il passo «typst e pdfimpose» di `validate` (bloccante) lancia `python -m pdfimpose --version`, ma la pipeline del libretto è testing in §2: il coordinatore (6/12) ha proposto e Jfs ha confermato sulla card (6/12, 07:57 UTC) di promuovere pdfimpose a stable con la regola di ADR-0099: fissato `==2.10.0`, passo bloccante dal 2026-11-19, 190 run conclusi su `main` da allora (189 verdi, l'unico rosso nel job dei termini SRD, misurati via API il 6/12; la prima stesura riportava 100 e 99, un limite di lista), `--version` è tutto ciò che la CI esercita. Nel registro è già stable, ma l'ok del DM è ancora pendente su card. `pre-commit` è in `requirements-dev.txt` ma §2 dice «non si adotta». Mancavano in §2 markdown-it-py, typst, pdfimpose e il modello di spaCy: aggiunti.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_canali.py scripts/tests/test_binari.py scripts/tests/test_i_test_girano_in_ci.py` passa; `ruff check scripts` pulito.
 - **Decisioni:** il registro sta in `binari.py` (ADR-0081: una dichiarazione sola), niente file nuovo; «fissata» vale `==` o `>=` come in §2 («pavimento»). Le date di ingresso nel canale si scrivono solo dove un documento le porta, per le altre `—`.
-- **Questioni aperte:** restano di P1 i binari di `OPZIONALI` e `converters/*/requirements.txt` (torch, pydantic-settings), senza canale nel registro; R-010 è al 67% (2/3 criteri). L'ok del DM che ADR-0099 chiede per ogni promozione non c'è: la promozione di pdfimpose è una proposta del coordinatore, da confermare o rovesciare sulla card, e finché non risponde il registro e §2 la portano come stable per non lasciare il passo bloccante senza copertura. Il cancello vede solo i nomi scritti nel comando di un passo, non ciò che un passo installa con `-r`. In CI il libretto imposto non è esercitato oltre `--version`; la prova dell'imposizione è `test_dm_volume.py`.
+- **Questioni aperte:** restano di P1 i binari di `OPZIONALI` e `converters/*/requirements.txt` (torch, pydantic-settings), senza canale nel registro; R-010 è al 67% (2/3 criteri). L'ok del DM che ADR-0099 chiede per la promozione di pdfimpose c'è: Jfs ha scelto «pdfimpose a stable» sulla card il 6/12 alle 07:57 UTC. Il cancello vede solo i nomi scritti nel comando di un passo, non ciò che un passo installa con `-r`. In CI il libretto imposto non è esercitato oltre `--version`; la prova dell'imposizione è `test_dm_volume.py`.
