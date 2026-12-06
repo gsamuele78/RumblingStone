@@ -88,7 +88,7 @@ salvo le dipendenze. Un thread alla volta, con il via del coordinatore.
 
 | Ondata | Cosa | Thread che la porta | Catena di agenti |
 |---|---|---|---|
-| A | Debito di infrastruttura: #550, P1, P2, lotto A delle catene | «Comporre le catene degli agenti per richieste miste» | `sviluppatore` poi `autore-documenti` (`custode-canone` in sola lettura se si toccano testi di agenti sulla prosa) |
+| A | Debito di infrastruttura: #595 (al posto della #550), P1, P2, lotto A delle catene | «Comporre le catene degli agenti per richieste miste» | `sviluppatore` poi `autore-documenti` (`custode-canone` in sola lettura se si toccano testi di agenti sulla prosa) |
 | B | Piattaforma: P1, P2, P6, P5, P8 e chiusura del piano | «Chiudere il piano PIATTAFORMA-DI-SVILUPPO» | `piattaforma`, `sviluppatore`, `autore-documenti` |
 | C | Contesto: lotto 3 effort e misura Serena/Headroom | «Ridurre il consumo di contesto nei thread» | `sviluppatore`, `autore-documenti` |
 | D | Milestone 1.1.0 a 1.5.0 e rilascio | un thread di rilascio, aperto quando i criteri sono veri | `piattaforma`, `autore-documenti` |
@@ -124,23 +124,29 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: le tre PR sono unite, quindi i primi tre passi dell'ordine di merge sono fatti.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/551 --jq .merged` risponde true, e lo stesso per 544 e 556 (verificato il 2026-12-02).
 
-- [ ] **R-004** #550 (shapely a stable, riga di `converters/` corretta, ADR-0099): riallineare a main e unire
+- [ ] **R-004** #595 (sostituisce la #550; shapely a stable, riga di `converters/` corretta, ADR-0099): riallineare a main e unire
   - Padre: A · Ordine: 30
   - Resp: thread «Comporre le catene…» con `piattaforma`; merge del coordinatore · Dip: R-003, R-125, R-126, R-127 · Dal: 2026-11-27 · Fonte: audit 30/11 §1; prove dei job, del permesso e della ripresa a freddo prima di ogni altro lavoro (coordinatore 2/12)
   - Chiusura: la PR è verde, mergeable clean, dichiara com'è andata la revisione di Sourcery e Codex, ed è unita.
-  - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/550 --jq .merged` risponde true.
+  - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged` risponde true.
+  - Criteri:
+    - [x] la #595 è unita su main · `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged`
 
-- [ ] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
-  - Padre: A · Ordine: 31
+- [x] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
+  - Padre: A · Ordine: 31 · Visto: #605 · c63ea117 · 2026-12-05 · claude
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti` · Dip: R-003 · Dal: 2026-11-27 · Fonte: DIMENTICATI punto 1, `scripts/memoria_custode.py:743`
   - Chiusura: `export` entra fra le assegnazioni che l'hook legge, con un test che prova il caso e uno che prova che un `export` innocuo non blocca.
   - Misura: `python3 -m pytest scripts/tests/test_memoria_custode.py -q` esce 0 con il test nuovo.
+  - Criteri:
+    - [x] l'hook di merge legge `export` e i test del custode passano · `python3 -m pytest scripts/tests/test_memoria_custode.py -q`
 
-- [ ] **R-006** P2 (#510): `PROSA_PURA` non contiene HINT, ECHI, INDIZI, e il cricchetto perde il contesto PF1e
-  - Padre: A · Ordine: 32
+- [x] **R-006** P2 (#510): `PROSA_PURA` non contiene HINT, ECHI, INDIZI, e il cricchetto perde il contesto PF1e
+  - Padre: A · Ordine: 32 · Visto: #623 · 83ed34e9 (prima metà #613 · 6c2ba3af) · 2026-12-05 · claude
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti`; `custode-canone` in sola lettura · Dip: R-003 · Dal: 2026-11-21 · Fonte: DIMENTICATI punto 2, `scripts/vincolo_skill.py:68-74`, `scripts/cricchetto_prosa.py:44-50`
   - Chiusura: i file di indizi, echi e hint cadono nel blocco della prosa pura e il file temporaneo del cricchetto porta il contesto del modulo PF1e, ognuno con un test.
   - Misura: `python3 -m pytest scripts/tests/test_vincolo_skill.py scripts/tests/test_cricchetto_prosa.py -q` esce 0.
+  - Criteri:
+    - [x] prosa pura e cricchetto portano i file e il contesto PF1e, con i test · `python3 -m pytest scripts/tests/test_vincolo_skill.py scripts/tests/test_cricchetto_prosa.py -q`
 
 - [ ] **R-007** Lotto A delle catene: lo script delle catene (da creare) con `segnali()` e `componi()`, regole D1 e D2 come dati
   - Padre: A · Ordine: 37
@@ -300,6 +306,16 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [x] la misura ha un `--check` con soglia · `grep -q "\-\-check" plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py`
     - [x] le prove del `--check` passano · `python3 -m pytest -q scripts/tests/test_misura_plugin_regole.py`
     - [x] il criterio `misura-plugin-100` di v1.2.0 è un comando · `grep -A6 '"misura-plugin-100"' plans/milestone.json | grep -q '"tipo": "comando"'`
+
+- [ ] **R-179** Nomi ufficiali degli incantesimi: le tre scelte di Jfs del 29/11 su ARC-08, Salvatore e Abbathor
+  - Padre: D · Canale: testing · Resp: `regolista` con `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: card di Jfs del 29/11 (ARC-08 «Sì, ovunque in ARC-08»; Salvatore «Sì, con lo stesso livello»; Abbathor «Invisibilità e visione falsa»), seguito della PR #543 e di MS-0255; ADR-0126 · Budget: 10
+  - Chiusura: in ARC-08 *Potere della Giustizia* diventa *giusto potere* e *Urlo Superiore* diventa *grido superiore* in guida, schede, handout e libretto; Salvatore ha *ninna nanna* e *frastornare* al livello 0, *suono dirompente* al 2°, *chiaroudienza/chiaroveggenza* al 3°; Abbathor ha *invisibilità* (2°, D), *anti-individuazione* (3°, D), *confusione* (4°, D) e *visione falsa* (5°, D), dominio Inganno (card di Jfs del 5/12 per il 3° e il 4°). Con fonte SRD (ADR-0118) si correggono anche la carta di Harbek con *giusto potere*, il tiro salvezza di *grido superiore*, il Collezionista e il glossario §6. Restano fuori, dichiarati: i file di MS-0255.
+  - Misura: `python3 scripts/verifica_scheda.py Bestiario 0*/ --json`, `incantesimo.nome` e `incantesimo.lista` prima e dopo nella PR.
+  - Criteri:
+    - [ ] in ARC-08 non resta nessun *Potere della Giustizia* né *Urlo Superiore* · `! grep -rqiE "potere della giustizia|urlo superiore" "08_La Battaglia Di Hammerfist/" && grep -q "Giusto Potere" "08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md" && grep -q "Grido Superiore" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md"`
+    - [ ] Salvatore non ha più i quattro nomi inventati · `! grep -qE "Ammaliare Animali|Nota Dissonante|Luogo Silenzioso|Leggere il Futuro" Bestiario/villain/Salvatore/Salvatore.md && grep -q "Ninna Nanna" Bestiario/villain/Salvatore/Salvatore.md && grep -q "Frastornare" Bestiario/villain/Salvatore/Salvatore.md && grep -q "Suono Dirompente" Bestiario/villain/Salvatore/Salvatore.md && grep -q "Chiaroudienza/Chiaroveggenza" Bestiario/villain/Salvatore/Salvatore.md`
+    - [ ] i domini di Abbathor sono di Inganno o di Male · `! grep -qE "allineamento imperscrutabile|visione del vero|animare morti\* \(D\)|veleno\* \(D\)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*visione falsa\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*confusione\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*anti-individuazione\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*invisibilità\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md`
+    - [ ] la carta di Harbek ha la RD SRD di *giusto potere* · `! grep -q "6/male" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md" && grep -q "riduzione del danno 10/male" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
 
 - [!] **R-033** Milestone v1.3.0: criteri `volume-letto-dm` e `serata-letta-dm` falsi
   - Padre: D
@@ -759,8 +775,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 
 - [ ] **R-125** Prova dei job `visto`, `lunedi` e `promozioni` lanciati una volta su GitHub
   - Padre: I · Ordine: 7 · Resp: coordinatore con `sviluppatore` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), difetto dichiarato in ADR-0161 regole 17 e 18
-  - Chiusura: dopo il merge della #560 il workflow `piano.yml` gira a mano con `workflow_dispatch` (`lunedi` e `promozioni`) e il job `visto` si prova su una PR di prova che dichiara `Chiude: sì` su un nodo di prova; ogni job termina verde, o il difetto è corretto in una PR con il suo nodo. Nessuna PR di promozione vera deve nascere dalla prova: se `--promozioni` dice PRONTO per un nodo reale, lo si registra e non si lascia aperta la bozza.
+  - Chiusura: dopo il merge della #560 il workflow `piano.yml` gira a mano con `workflow_dispatch` (`lunedi` e `promozioni`) e il job `visto` si prova su una PR di prova che dichiara `Chiude: sì` su un nodo di prova, oppure con i Visti reali già avvenuti su main (PR della App `rumblingstone-piano[bot]`), che coprono lo stesso percorso; ogni job termina verde, o il difetto è corretto in una PR con il suo nodo. Nessuna PR di promozione vera deve nascere dalla prova: se `--promozioni` dice PRONTO per un nodo reale, lo si registra e non si lascia aperta la bozza.
   - Misura: `gh run list --workflow piano.yml --event workflow_dispatch --limit 5 --json conclusion` mostra le corse a mano tutte `success`; la prova di `visto` è una corsa su main con la sua PR chiusa.
+  - Esito (5/12, thread «Provare i job del piano (fase A)»): il lancio a mano da una sessione dei thread dà 403 («Resource not accessible by integration»); non serve, perché le prove esistono già. `lunedi` e `promozioni` con `workflow_dispatch` su main: corsa 46914503997 (2/12) e 47058910066 (3/12 07:33Z) verdi; la 47054628196 (3/12 07:01Z) fallì nel passo «Riepilogo nella issue» con `gh: Issues has been disabled in this repository (HTTP 410)`: la causa era la funzione Issues spenta nel repository, e il rilancio delle 07:33Z con Issues riaccesa è verde. Corse da cron verdi con `turno` e `promozioni`: 4/12 e 5/12. `visto` è verde a ogni push su main e ha aperto PR vere con la App `rumblingstone-piano[bot]` (#582, #609, #615, #636). `--promozioni` non dà nessun PRONTO e non esiste nessun ramo `piano/promozione-*`: dalla prova non è nata nessuna PR di promozione. Il nodo di prova con «Chiude: sì» non è stato fatto: avrebbe richiesto un merge su main, e i Visti reali coprono lo stesso percorso. Per R-126: le PR del Visto e del README le apre la App (autore `rumblingstone-piano[bot]`, passo «Token della GitHub App» verde), quindi il permesso «Allow GitHub Actions to create and approve pull requests» non serve; il suo valore non si legge da qui (il proxy nega il percorso) e resta da annotare nel nodo R-126 con una PR di quel nodo. La #636 (Visto di R-006) è superata dalla #675, che l'ha scritto a mano ed è unita.
+  - Criteri:
+    - [x] almeno due corse `workflow_dispatch` su main sono riuscite · `gh run list --workflow piano.yml --event workflow_dispatch --branch main --created '>=2026-12-02' --limit 100 --json conclusion --jq '[.[]|select(.conclusion=="success")]|length|select(.>=2)' | grep -q .`
+    - [x] il job `visto` è riuscito su un push reale di main · `gh run list --workflow piano.yml --event push --branch main --created '>=2026-12-02' --limit 100 --json conclusion --jq '[.[]|select(.conclusion=="success")]|length|select(.>=1)' | grep -q .`
+    - [x] nessun ramo di promozione vero è rimasto aperto dalla prova · `! git ls-remote --heads origin 'piano/promozione-*' | grep -q . && ! gh api 'repos/gsamuele78/RumblingStone/pulls?state=open&per_page=100' --jq '.[].head.ref' | grep -q '^piano/promozione-'`
+    - [x] la causa dell'unica corsa rossa è nominata nell'esito · `grep -q "^  - Esito (5/12, thread «Provare i job del piano (fase A)»).*Issues has been disabled" plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
 - [ ] **R-126** Il permesso «Allow GitHub Actions to create and approve pull requests» è acceso
   - Padre: I · Ordine: 8 · Resp: Jfs su card (opzione consigliata: accenderlo solo se R-125 mostra che serve) · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47)
@@ -852,6 +874,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 12 · Resp: coordinatore con `sviluppatore` · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (12:51) · Budget: 40
   - Chiusura: ognuno dei dodici thread aperti ha un nodo e il campo `Thread:`: «Ridurre il consumo di contesto nei thread», «Preparare la sessione del 30 novembre», «Misurare e migliorare agenti, skill e automatismi», «Chiudere il piano PIATTAFORMA-DI-SVILUPPO», «Comporre le catene degli agenti per richieste miste», «Audit settimanale PR e decisioni», «Completare le regole senza omissioni», «Valutare Serena e Headroom per il contesto», «Rendere visibile il lavoro in corso», «Provare la trascrizione locale della serata», «Scrivere lo script FLUX per il 4050», «Riscrivere i prompt senza opere protette». Il coordinatore esporta `thread.tsv` (titolo, stato, ultimo movimento) in `/mnt/project-files/`; il lunedì `--thread` lo confronta con il piano e scrive nelle eccezioni i thread senza nodo, i nodi `[~]` senza thread aperto, le sovrapposizioni e il messaggio di rientro. Il thread non scrive agli altri thread: la proposta di chiudere, fondere o riprendere va al coordinatore, che decide l'ordine. Sovrapposizioni note da verificare: contesto, Serena e Headroom; piattaforma, canali e catene.
   - Misura: `python3 scripts/piano_ripresa.py --thread /mnt/project-files/thread.tsv --check` esce 0 e non elenca thread senza nodo.
+  - Misura del primo seguito: i thread fermi di qualunque età (Jfs 5/12 19:00, con R-070). `scripts/sveglia_coordinatore.py` accetta più file `--threads` e li unisce; un thread chiudibile che dichiara lavoro («Resta:» non vuota, «Stato:» che prosegue, un impegno detto o il registro stato-compito) riceve `prosegui` e non `risolvi`; una card senza risposta o una PR attesa e non unita fermano la chiusura; una PR attesa e unita, o un nodo con tutte le Dip chiuse, dà `sbloccato`; un thread failed o stopped senza limite d'uso, fermo da più di `ripresa_senza_limite_ore`, riceve `riprendi`; ogni thread fermo da più di `fermo_da_ore` senza un gesto dà `fermo_da`, e l'esito ha il censimento `fermi` con il nodo e da dove viene (campo Thread, riga «Nodo:», titolo della PR). Date le letture, un thread chiudibile senza la sua dà `manca`. `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa; sul giro delle 18:50 del 5/12 main dà 5 `risolvi`, 0 `riprendi`, 0 `fermo_da`; la versione nuova con le letture dei cinque chiudibili dà 2 `risolvi`, 2 `prosegui`, 2 `riprendi`, 4 `fermo_da` e un censimento di 19 thread. Limite: senza `--letture` il lavoro dichiarato si vede solo dal registro, e il giro oggi non le passa.
+  - Criteri:
+    - [x] la sveglia riprende i thread fermi di qualunque età e non risolve chi dichiara lavoro · `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py`
+    - [ ] ogni thread aperto ha un nodo · `python3 scripts/piano_ripresa.py --thread /mnt/project-files/thread.tsv --check`
 
 - [ ] **R-141** Che cosa succede al grafo quando un nodo si chiude: propagazione, sblocco, avvio, retrospettiva, e card nei casi dubbi
   - Padre: I · Ordine: 21 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127, R-139 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:51) · Budget: 60
