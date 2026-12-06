@@ -136,7 +136,7 @@ Dati di Tordek, livello 12 (scheda PCGen; i numeri sono quelli che la scheda rip
 | Talento | Requisiti | Tordek | Fonte |
 |---|---|---|---|
 | Attacco in Salto (*Leap Attack*, *Complete Adventurer*) | Attacco Poderoso, Saltare 8 gradi | Sì | Requisiti da `dndtools`, non verificati sul libro. Testo da PCGen |
-| Calcio Volante (*Flying Kick*, *Complete Warrior*) | Forza 13, Saltare 4, Colpo Senz'armi Migliorato, Attacco Poderoso (da estratti, non verificati sul libro). Effetto: +1d12 sui colpi senz'armi in carica, senza scelta | Sì | PCGen e estratti. Non letto sul libro |
+| Calcio Volante (*Flying Kick*, *Complete Warrior*) | Forza 13, Saltare 4, Colpo Senz'armi Migliorato, Attacco Poderoso (da estratti, non verificati sul libro). Effetto: +1d12 sui colpi senz'armi in carica, senza scelta | Sì | PCGen ed estratti. Non letto sul libro |
 | Calcio Rotante (*Roundabout Kick*, *Complete Warrior*) | Dopo un critico a segno, un attacco in più contro lo stesso bersaglio, con lo stesso bonus. Requisiti da verificare | Sì | PCGen. Non letto sul libro |
 | Attacco Rapido (*Spring Attack*, SRD) | Destrezza 13, Schivare, Mobilità, bonus base di attacco +4 | No: manca Mobilità. Tordek ha Destrezza 16, Schivare e il bonus base di attacco | SRD, *Feats*: prerequisiti letti. PCGen non elenca Mobilità |
 | Mobilità (*Mobility*, SRD) | Destrezza 13, Schivare | No: PCGen non la elenca | SRD, *Feats* |
