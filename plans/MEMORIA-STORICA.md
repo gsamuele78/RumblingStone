@@ -4017,7 +4017,20 @@ repo scritto con altre parole.
 - **Questioni aperte:** il criterio `fatto-guide` di v1.2.0 è di tipo `dm` e non è confermato: serve la conferma di Jfs su card. Il numero MS è stato rinumerato da MS-0336 a MS-0345 al merge, perché MS-0336 è di R-174.
 - **Solo qui:** la card ha il tap su «Spezza» (indice 2) e `close_decision` l'ha rifiutata («already_decided»): fa fede il messaggio di Jfs (16:56 UTC).
 
-### MS-0346 · 2026-12-06 · R-152: la CI di una PR si legge dall'ultimo run di ogni check
+### MS-0346 · 2026-12-06 · R-138: il tag digitato a mano nel dispatch si normalizza, e un formato sbagliato fa fallire il passo
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea dispatch tag maiuscola decisione exit verde
+- **Origine:** il run a secco di Jfs delle 21:25Z del 5/12 (47571137610) è uscito verde senza provare nulla: il campo `tag` conteneva «V1.1.0», il passo Decisione lo scartava per la V maiuscola, scriveva «niente da distribuire» ed usciva 0, e Token, checkout e Allinea sono saltati.
+- **Testo:** nel ramo `workflow_dispatch` il tag perde gli spazi e passa in minuscolo; se non combacia con `^v[0-9]+\.[0-9]+\.[0-9]+$` il passo scrive `::error::` ed esce 1. Il ramo `workflow_run` non cambia (il tag viene da `releases/latest`).
+- **Verifica:** 51 test passano; i nuovi eseguono con bash le righe del workflow (tag normalizzati, sei formati sbagliati escono 1 con `::error::`) e il test diventa rosso senza la normalizzazione; il YAML si legge. Sourcery aveva chiesto di non fermarsi a cercare stringhe nel sorgente.
+- **Decisioni:** per l'input a mano un errore è meglio di un verde vuoto; le uscite pulite per bozza, prerelease e tag vecchio restano.
+- **Questioni aperte:** la correzione della #673 (`--force`) non è ancora stata vista girare su GitHub: serve il rilancio a secco di Jfs con `v1.1.0`. Il numero MS si riallinea al merge.
+
+### MS-0347 · 2026-12-06 · R-152: la CI di una PR si legge dall'ultimo run di ogni check
 
 - **Data:** 2026-12-06
 - **PR:** —
@@ -4026,6 +4039,6 @@ repo scritto con altre parole.
 - **Temi:** r-152 rami_git sveglia controllo-programmato check-runs ultimo-run ci rollup giro dirty mergeable-state skipped
 - **Origine:** il coordinatore, 6/12 00:51 UTC: il giro delle 00:48 ha dato rossa la #687 leggendo i run vecchi (00:24:57 e 00:25:29) di «Registro, README e nodo della PR», mentre il run sulla stessa testa 4a5d1be3 era verde dalle 00:26:36.
 - **Testo:** `scripts/rami_git.py` (prima solo in `/mnt/project-files/consumi/`) entra nel repo; `ultimi_per_nome` tiene per ogni coppia app e nome il run più recente per `started_at`, e `ci` decide su quelli. La copia in `/mnt` e lo script dei PR del giro sono già corretti allo stesso modo.
-- **Verifica:** `python3 -m pytest -q scripts/tests/test_rami_git.py` passa (6 test; lo script di prima ne fallisce 3). Sulle 15 PR aperte alle 01:00 del 6/12, 12 hanno run doppi sulla testa (la #687 33 run per 21 check); nessun esito cambia in quel momento.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_rami_git.py` passa (9 test; lo script di prima ne fallisce 3). Sulle 15 PR aperte alle 01:00 del 6/12, 12 hanno run doppi sulla testa (la #687 33 run per 21 check); nessun esito cambia in quel momento.
 - **Decisioni:** si segue il riepilogo di GitHub sulla PR, che conta l'ultimo run per check; la chiave include l'app perché due app possono avere un check con lo stesso nome. Seguito delle 01:32 (coordinatore): una PR `dirty` non riceve mai il via (`mergeable_state` letto da `pulls/N`) e una CI di soli check `skipped` o `neutral` vale `SALTATI`, non verde; prima la sveglia proponeva il via alla #559, dirty.
 - **Questioni aperte:** un rilancio che salta il job dopo un rosso conta come verde, come su GitHub.
