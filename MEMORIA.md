@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.2 preparato (CHANGELOG `## [1.1.2]`, `__version__` 1.1.2):… |  |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.2 preparato (CHANGELOG `## [1.1.2]`, `__version__` 1.1.2):… | in corso: PR di rilascio non unita, nessun tag |
 | 2026-12-06 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-010 (P1 per i pacchetti Python): `binari.CANALI` dà il canale a ognuno dei 24… | 🟡 R-010 al 67%: restano i binari e `converters/*/requirements.txt` |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.1 preparato come PR in bozza (CHANGELOG… | in corso: PR di rilascio non unita, nessun tag |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: dopo l'unione il job crea su EarlRagnar78 il tag e la Release del tag (… | ✅ lotto chiuso |
