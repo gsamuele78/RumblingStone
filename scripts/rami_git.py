@@ -17,20 +17,31 @@ def gh(percorso):
     return json.loads(r.stdout)
 
 
+def gh_pagine(percorso):
+    """Tutte le pagine di un elenco (`--paginate --slurp`): oltre i 100 elementi
+    una PR o un check rosso non deve sparire dal giro."""
+    r = subprocess.run(["gh", "api", "--paginate", "--slurp", percorso], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"gh api {percorso}: {r.stderr.strip()}")
+    return json.loads(r.stdout)
+
+
 def ultimi_per_nome(runs):
     """Per ogni check tiene solo l'ultimo run della testa: un job rilanciato
     (evento edited, nuovo workflow run sullo stesso SHA) lascia i run vecchi."""
     ultimi = {}
     for x in runs:
         k = (x.get("app", {}).get("id"), x["name"])
-        chiave = (x.get("started_at") or "", x["id"])
+        # un rilancio in coda non ha ancora started_at ed è il più recente
+        chiave = (x.get("started_at") or "\uffff", x["id"])
         if k not in ultimi or chiave > ultimi[k][0]:
             ultimi[k] = (chiave, x)
     return [v[1] for v in ultimi.values()]
 
 
 def ci(repo, sha):
-    runs = ultimi_per_nome(gh(f"repos/{repo}/commits/{sha}/check-runs?per_page=100").get("check_runs", []))
+    pagine = gh_pagine(f"repos/{repo}/commits/{sha}/check-runs?per_page=100")
+    runs = ultimi_per_nome([x for pg in pagine for x in pg.get("check_runs", [])])
     if not runs:
         return "PENDING"
     if any(x["status"] != "completed" for x in runs):
@@ -47,9 +58,11 @@ def main():
     a.add_argument("--repo", default="gsamuele78/RumblingStone")
     repo = a.parse_args().repo
     rami = []
-    for p in gh(f"repos/{repo}/pulls?state=open&per_page=100"):
+    for p in [x for pg in gh_pagine(f"repos/{repo}/pulls?state=open&per_page=100") for x in pg]:
         sha = p["head"]["sha"]
-        cmp_ = gh(f"repos/{repo}/compare/{p['base']['ref']}...{sha}")
+        # la distanza si misura da main anche per una PR su un altro ramo: la sveglia
+        # legge avanti_di 0 come «già tutto su main»
+        cmp_ = gh(f"repos/{repo}/compare/main...{sha}")
         commit = gh(f"repos/{repo}/commits/{sha}")
         dettaglio = gh(f"repos/{repo}/pulls/{p['number']}")  # mergeable_state c'è solo qui, non nell'elenco
         rami.append({"pr": p["number"], "head_ref": p["head"]["ref"], "draft": p["draft"],

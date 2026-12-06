@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 9 test di `rami_git`, 4 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-030: ADR-0126 accettata con i lotti 9-12 dichiarati aperti nell'addendum (sce… | ✅ ADR-0126 accettata; lotti 9-12 prenotati, `fatto-guide` attende la conferma di Jfs |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-125: prova dei job di `piano.yml` letta dalle corse già avvenute (dispatch de… | ✅ |

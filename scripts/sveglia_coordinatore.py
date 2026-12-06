@@ -397,14 +397,16 @@ def leggi_prs(testo: str) -> tuple[list[dict], bool]:
 def leggi_git(testo: str) -> dict[int, dict]:
     """I rami delle PR, letti con gh api: {rami: [{pr, head_ref, draft, ci, ultimo_commit, avanti_di, ...}]}."""
     rami: dict[int, dict] = {}
+    elenco_trovato = False  # {"rami": []} è valido: nessuna PR aperta
     for v in estrai_json(testo):
         voci = v.get("rami") if isinstance(v, dict) else v
         if not isinstance(voci, list):
             continue
+        elenco_trovato = elenco_trovato or isinstance(v, dict)
         for r in voci:
             if isinstance(r, dict) and str(r.get("pr", "")).isdigit():
                 rami[int(r["pr"])] = r
-    if not rami:
+    if not rami and not elenco_trovato:
         raise ErroreInput("nessun ramo riconoscibile in --git (serve {rami: [{pr, ultimo_commit, avanti_di}]})")
     return rami
 

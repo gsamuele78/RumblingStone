@@ -26,13 +26,9 @@ RUN_687 = [
 ]
 
 
-def finto_gh(runs):
-    return lambda percorso: {"check_runs": runs}
-
-
 class TestUltimoRun(unittest.TestCase):
     def ci(self, runs, sha="4a5d1be3"):
-        with mock.patch.object(rami_git, "gh", finto_gh(runs)):
+        with mock.patch.object(rami_git, "gh_pagine", lambda p: [{"check_runs": runs}]):
             return rami_git.ci("o/r", sha)
 
     def test_tiene_solo_l_ultimo_run_per_nome(self):
@@ -86,10 +82,48 @@ class TestMain(unittest.TestCase):
         }
         out = io.StringIO()
         with mock.patch.object(rami_git, "gh", lambda percorso: risposte[percorso]), \
+                mock.patch.object(rami_git, "gh_pagine", lambda percorso: [risposte[percorso]]), \
                 mock.patch.object(sys, "argv", ["rami_git.py", "--repo", "o/r"]), redirect_stdout(out):
             rami_git.main()
         r = json.loads(out.getvalue())["rami"][0]
         self.assertEqual((r["mergeable_state"], r["ci"]), ("dirty", "SALTATI"))
+
+
+class TestRilieviSourcery(unittest.TestCase):
+    """Seguito dei rilievi di Sourcery sulla #692 (6/12)."""
+
+    def test_un_rilancio_in_coda_senza_started_at_conta_come_ultimo(self):
+        runs = [run(10, "pytest", "success", "2026-12-06T00:24:57Z"),
+                run(11, "pytest", None, None, status="queued")]
+        with mock.patch.object(rami_git, "gh_pagine", lambda p: [{"check_runs": runs}]):
+            self.assertEqual(rami_git.ci("o/r", "abc"), "PENDING")
+
+    def test_i_check_della_seconda_pagina_contano(self):
+        pagine = [{"check_runs": [run(1, "pytest", "success", "2026-12-06T00:24:57Z")]},
+                  {"check_runs": [run(2, "lint", "failure", "2026-12-06T00:25:00Z")]}]
+        with mock.patch.object(rami_git, "gh_pagine", lambda p: pagine):
+            self.assertEqual(rami_git.ci("o/r", "abc"), "FAILURE")
+
+    def test_la_distanza_si_misura_da_main_anche_se_la_base_e_un_altro_ramo(self):
+        chiamate = []
+        pr_ = {"number": 7, "head": {"sha": "abc", "ref": "x"}, "base": {"ref": "altro"},
+               "draft": False, "title": "t", "html_url": "u"}
+
+        def finto(percorso):
+            chiamate.append(percorso)
+            if "/compare/" in percorso:
+                return {"status": "ahead", "ahead_by": 1, "behind_by": 0}
+            if "/commits/" in percorso:
+                return {"commit": {"committer": {"date": "2026-12-06T00:00:00Z"}}}
+            return {"mergeable_state": "clean"}
+
+        pagine = {"pulls?": [[pr_]], "check-runs": [{"check_runs": []}]}
+        with mock.patch.object(rami_git, "gh", finto), \
+             mock.patch.object(rami_git, "gh_pagine",
+                               lambda p: next(v for k, v in pagine.items() if k in p)), \
+             mock.patch.object(sys, "argv", ["rami_git.py"]), redirect_stdout(io.StringIO()):
+            rami_git.main()
+        self.assertTrue(any(c.endswith("/compare/main...abc") for c in chiamate), chiamate)
 
 
 if __name__ == "__main__":

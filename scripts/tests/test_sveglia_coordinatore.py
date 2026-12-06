@@ -1564,3 +1564,14 @@ class TestDirtyESaltati(TestBozzePerScelta):
         p = [pr(5, "R-120: x", stato="open", ci="SUCCESS", sid="session_AAA")]
         e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="SUCCESS", mergeable_state="clean")])
         self.assertEqual([(a["pr"], a["gesto"]) for a in e["azioni"] if a["tipo"] == "via"], [(5, "merge")])
+
+
+class TestGitVuoto(unittest.TestCase):
+    """Rilievo di Sourcery sulla #692: senza PR aperte rami_git scrive {"rami": []} e la sveglia lo accetta."""
+
+    def test_elenco_vuoto_e_valido(self):
+        self.assertEqual(sv.leggi_git('{"rami": []}'), {})
+
+    def test_testo_senza_rami_resta_un_errore(self):
+        with self.assertRaises(sv.ErroreInput):
+            sv.leggi_git('{"altro": 1}')
