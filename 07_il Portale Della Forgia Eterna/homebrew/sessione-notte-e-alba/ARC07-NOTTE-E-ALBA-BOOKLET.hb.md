@@ -7049,6 +7049,10 @@ a 6,5 m con due e a terra con tre. Finché i cavi tengono può mordere,
 soffiare e muoversi dentro il tetto, ma non salire oltre. Gli argani lo tirano giù. Con il re in campo questo congegno prende il posto delle corde
 delle gru.
 
+**Le quote dei luoghi**. Dalla lavagna del 5/12: le
+torri agli angoli sono alte **15 m**, la balista dentro la montagna sta a **12 m**,
+le mura a **10,5 m** `[INFERRED — Le mura sono alte 10,5 m?; base: Jfs, 9/12 18:41: «mi sembra»; le sole quote lette sulla lavagna sono 10, 12, 15 e 30]`. `[INFERRED — La balista a 12 m è una delle tre B1-B3 o una quarta?; base: il master mette B1-B3 nelle fosse accanto agli argani, la lavagna ne disegna tre in posti diversi]`
+
 | Pezzo | Numeri | Base |
 |---|---|---|
 | Cavo | durezza 15, 30 pf; rompere: Forza **CD 31** | mithral dell'SRD, 30 pf per pollice, con una catena spessa un pollice; CD 26 della catena dell'SRD, più 5 del trattamento alchemico, che è una scelta del DM e non è SRD |
