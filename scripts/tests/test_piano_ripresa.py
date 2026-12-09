@@ -637,6 +637,21 @@ class Automatismi(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("R-001 cambiato", r.stdout)
 
+    def test_diff_nodo_ignora_la_milestone_degli_altri_nodi(self):
+        """ADR-0177: la milestone è la collocazione del nodo, come Ordine: una migrazione non tocca il contenuto."""
+        def f(t):
+            h = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            h.write(t)
+            h.close()
+            return h.name
+        base = dag()
+        con = base.replace("  - Resp:", "  - Milestone: v1.2.0 · Resp:")
+        self.assertNotEqual(base, con)
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(con), "R-002").returncode, 0)
+        # il contenuto resta protetto: cambiare un altro campo con la Milestone continua a fallire
+        male = con.replace("Fatto", "Fatto toccato")
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(male), "R-002").returncode, 1)
+
     def test_diff_nodo_con_main_ignora_i_nodi_arrivati_da_main(self):
         """ADR-0169: nel riallineo del ramo di gruppo, un nodo uguale alla sua copia su main non è della PR."""
         def f(t):

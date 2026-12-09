@@ -44,6 +44,8 @@ Il tratto comune: l'elemento di lavoro dichiara a quale rilascio punta, e la pro
 5. **Le PR non si assegnano alle milestone.** Il legame PR→nodo c'è già (`Nodo:` e `Chiude:` nel corpo, controllati da hook), e il nodo porta la milestone. L'assegnazione manuale su GitHub si era fermata il 25/11, e le 145 PR unite senza milestone sono storia, non scopo.
 6. **Il lavoro nuovo scivola alla milestone dopo.** Un nodo aperto su una milestone rilasciata è un'eccezione da sistemare, e si sposta alla successiva. Una milestone nuova su GitHub si apre con una card a Jfs, quando serve un nodo che nessuna delle esistenti può contenere.
 
+7. Il controllo «la PR tocca solo il proprio nodo» (`--diff-nodo`) non conta `Milestone:`, come già non conta `Ordine` e `Card`: è la collocazione del nodo nel piano, non il suo contenuto, e la migrazione dei 150 nodi la tocca tutta insieme. Il resto del nodo resta protetto. La CI della #720 l'ha mostrato: senza questa regola la PR sarebbe stata bocciata su ogni nodo.
+
 ### Scelte di Jfs del 9/12
 
 Ondata H (R-080..R-085) in v1.5.0; ondate C e F `continuo`; A e B in v1.5.0; ondata D e lotti di regole per titolo (v1.1.0…v1.5.0, le regole in v1.2.0); E (campagna) `continuo`. Ondate G e I `continuo`: è l'opzione consigliata, e la card non ha ancora risposta, quindi se cambia si cambia una riga per nodo.

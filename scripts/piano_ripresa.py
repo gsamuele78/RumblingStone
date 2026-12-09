@@ -1232,8 +1232,10 @@ def sezioni_mancanti(testo: str) -> list[str]:
 
 
 def _senza_ordine(campi: dict) -> dict:
-    """Ordine (regola 19) e Card (puntatore alla decisione di Jfs, regola 9) non sono il contenuto del nodo: cambiarli non lo tocca."""
-    return {k: v for k, v in campi.items() if k not in ("Ordine", "Card")}
+    """Ordine (regola 19), Card (puntatore alla decisione di Jfs, regola 9) e Milestone (a quale rilascio punta
+    il nodo, ADR-0177) non sono il contenuto del nodo: cambiarli non lo tocca. Sono la collocazione del nodo
+    nel piano, decisa da chi lo ordina, e una migrazione di collocazione tocca tutti i nodi insieme."""
+    return {k: v for k, v in campi.items() if k not in ("Ordine", "Card", "Milestone")}
 
 
 def _contenuto(p: dict) -> tuple:
