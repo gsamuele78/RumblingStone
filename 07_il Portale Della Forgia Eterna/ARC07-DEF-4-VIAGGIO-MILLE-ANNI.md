@@ -5018,7 +5018,7 @@ ca: 13
 ca-dettaglio: contatto 10, impreparato 13 (+3 cuoio borchiato)
 pf: 49
 pf-dado: 9d8+9
-ts: Temp +7, Rifl +4, Vol +9
+ts: Temp +7, Rifl +3, Vol +9
 attributi: Sag 16
 velocita: 6 m
 sensi: scurovisione 18 m
@@ -5090,7 +5090,7 @@ delle gru.
 | Il drago rompe un cavo | Forza d20+11 contro CD 31: solo con il 20, 5% per cavo, un'azione standard | For 33 del Vecchio |
 | Il drago lo morde o lo frusta | morso 20 − 15 = 5 danni, coda 23 − 15 = 8; un cavo regge circa 4 code | durezza 15 |
 | Balista con rampino | contatto +10 contro **CA 13**: aggancia con 3, il 90% | contatto del Vecchio in A.1-bis |
-| Argano | 4 nani con FOR 16: d20+3, +4 dai tre che aiutano = **d20+7** contro la Forza del drago **d20+11**; a parità vince il drago: i nani vincono il **30%** | SRD, *Aiutare un altro*, +2 per aiutante |
+| Argano | 4 nani con FOR 16: d20+3, +4 dai tre che aiutano (tetto del DM) = **d20+7** contro la Forza del drago **d20+11**; a parità vince il drago: i nani vincono il **30%** | SRD, *Aiutare un altro*, +2 per aiutante; senza il tetto del DM, tre aiutanti danno +6: d20+9, il 38% |
 | Discesa | 3 m per argano vinto, quota = 6 − 3 × vittorie | regola del DM |
 | Trovare i cavi | Cercare CD 25; la percezione cieca sente i cavi stesi, non gli argani nelle fosse coperte | — |
 
@@ -5111,11 +5111,42 @@ Quattro punti del congegno sono card aperte (n. 10-13 in «Le card aperte di A.5
   argani
   `[INFERRED — card aperta: si tiene «Drakh gorûn»?; base: nessuna fonte, nome inventato nella bozza]`.
 
+**Le guardie reali** `[INFERRED — la scheda numerica non è nel repo; base: `_ARCHIVIO/PortaleForgia-P5-DEFINITIVO-PARTE1.md` r.292 («15 guerrieri Elite (Nano Grr 10-12)») e r.368 («15 Guardia Reale (Grr 10-12)»); la forbice si legge come Guerriero 11, il punto medio]`. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. Equipaggiamento e talenti sono INFERRED, come sotto.
+
+<!-- blocco: guardia-reale-scheda -->
+```statblocco
+nome: Guardia reale nanica (una delle 15)
+gs: 11
+tipo: Umanoide (nano), legale · Guerriero 11
+taglia: Media
+spazio: 1,5 m
+portata: 1,5 m
+ca: 21
+ca-dettaglio: contatto 11, impreparato 20 (+8 armatura completa, +2 scudo pesante, +1 DES)
+pf: 98
+pf-dado: 11d10+33 (primo livello al massimo; Cos 16 con il +2 nanico)
+ts: Temp +10, Rifl +4, Vol +4 (+2 contro veleni e incantesimi, nano)
+attributi: For 16 Des 12 Cos 16 Int 10 Sag 12 Car 8
+velocita: 6 m
+iniziativa: +1
+sensi: scurovisione 18 m
+attacchi:
+  - Mischia ascia da guerra nanica +15/+10/+5 (1d10+5, 20/×3; Arma Focalizzata +1, Arma Specializzata +2)
+```
+**Iniziativa** +1 · **Sensi** scurovisione 18 m
+
+**Difesa** **CA 21** (armatura completa +8, scudo pesante +2, DES +1), contatto 11, impreparato 20 · **pf 98** (11d10+33 in media) · TS Tempra +10, Riflessi +4, Volontà +4 (+2 contro veleni e incantesimi)
+
+**Attacco** Vel 6 m · **Mischia** ascia da guerra nanica +15/+10/+5 (1d10+5, critico 20/×3) · BAB +11, FOR +3, Arma Focalizzata +1, con Arma Specializzata +2 ai danni
+
+**Statistiche** For 16, Des 12, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Attacco Poderoso, Robustezza, Tempra Possente, Volontà di Ferro, Schivare, Riflessi in Combattimento, Iniziativa Migliorata, Combattere alla Cieca `[INFERRED — talenti: scelta di un guerriero di 11° livello]` · **Oggetti** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri) `[INFERRED — equipaggiamento: nessuna fonte]` · **Linguaggi** Comune, Nanico
+<!-- /blocco -->
+
 **Il drago contro il re.** In passata il drago fa un attacco solo. Il morso
 (+34 contro CA 27, colpisce con 2) fa 2d8+11, in media 20. A terra e
 agganciato può fare l'attacco completo: morso, due artigli, due ali e coda,
 che contro CA 27 entrano quasi tutti, circa 86 danni. Il soffio è 16d4, in
-media 40, Riflessi CD 31: il re si salva solo con il 20. La protezione di
+media 40, Riflessi CD 31: il re si salva solo con il 20 (5%). La protezione di
 Brynja assorbe 108 danni: due soffi medi (80) e 28 del terzo, che ne passa 12
 `[INFERRED — Il regolista conferma questi danni medi?; base: attacchi e soffio di A.1-bis contro la CA del re]`.
 
@@ -5163,17 +5194,17 @@ attuale». Ogni card ha la sua marca nel punto indicato.
 | n. | Domanda | Regola attuale | Dove |
 |---|---|---|---|
 | 1 | ~~Chi c'è prima di Thorek I?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:13 e 13:14]`: il re del 372 è l'antenato, non il re del 1372 | Thorek I è il capostipite | A.5, inizio |
-| 2 | I numeri del re vanno bene? | la scheda di A.5 | A.5, dopo la scheda |
+| 2 | I numeri del re vanno bene? **Verificata dal regolista**: BAB, TS, CA, attacchi, danni e pf ricontati a mano sull'SRD in cache (`verifica_scheda` non legge il formato a dossier) | la scheda di A.5 | A.5, dopo la scheda |
 | 3 | Al momento del re il drago ha ancora l'*armatura magica*? | sì, CA 43 | A.5, «Contro Skullcrusher» |
-| 4 | Brynja ha questi numeri? | la scheda di A.5 | A.5, dopo la scheda di Brynja |
+| 4 | Brynja ha questi numeri? **Verificata dal regolista** con una correzione: Riflessi +3 (Des 10, come dice la CA 13); slot di 0°-5° uguali alla tabella SRD con lo slot di dominio; i bonus di Saggezza 16 non sono in tabella | la scheda di A.5 | A.5, dopo la scheda di Brynja |
 | 5 | Lo slot di 4° di dominio va su *immunità agli incantesimi*? Gli slot di Brynja vanno al re (**chiusa** su card, DM 2026-12-05); resta solo la scelta dell'incantesimo | sì, come proposta | A.5, «Due incantesimi della bozza» |
 | 6 | Il secondo slot di 5° va su *resistenza agli incantesimi*? | da scegliere | A.5, «Il 5° livello» |
 | 7 | ~~Argani, baliste e re stanno dove li mette la mappa?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:34 e 13:43]`: li piazza il DM sulla mappa reale | sì | A.5, «Il congegno» |
-| 8 | I numeri del congegno vanno bene? | la tabella del congegno | A.5, dopo la tabella |
-| 9 | Il regolista conferma i danni medi del drago contro il re? | quelli di «Il drago contro il re» | A.5, «Il drago contro il re» |
+| 8 | I numeri del congegno vanno bene? **Verificata dal regolista** con una correzione: il +4 è un tetto del DM, non SRD | la tabella del congegno | A.5, dopo la tabella |
+| 9 | Il regolista conferma i danni medi del drago contro il re? **Verificata dal regolista**: CD del soffio del Vecchio 31 (10 + ½ × 25 HD + Cos 25 = +7, più 2 di Capacità Focalizzata, già nel blocco) | quelli di «Il drago contro il re» | A.5, «Il drago contro il re» |
 | 10 | Si tiene il tetto di +4 per argano? | sì, detto al tavolo | A.5, elenco del congegno |
 | 11 | A terra con due argani vinti o con tre? | quota = 6 − 3 × vittorie | A.5, elenco del congegno |
-| 12 | Che scheda usano le guardie reali? Fonte trovata: `_ARCHIVIO/PortaleForgia-P5-DEFINITIVO-PARTE1.md` r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); la scheda numerica manca ancora | Grr 10-12, scheda da costruire | A.5, elenco del congegno |
+| 12 | Che scheda usano le guardie reali? Fonte trovata: `_ARCHIVIO/PortaleForgia-P5-DEFINITIVO-PARTE1.md` r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); scheda numerica costruita in A.5, numeri INFERRED dove la fonte tace (equipaggiamento, talenti) | Grr 10-12, scheda costruita | A.5, elenco del congegno |
 | 13 | ~~Si tiene «Drakh gorûn»?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`: comando in nanico, segnale solo alla picchiata | sì | A.5, elenco del congegno |
 | 14 | G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano? | G2-08 vale (consigliata) | A.5, «G2-08, card aperta» |
 | 15 | Quando avanza il re? | al corno, come nella tabella | Scena 11, «Ordine di scena col re» |
