@@ -253,7 +253,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Misura: `python3 -m pytest scripts/tests/test_contatore_token.py -q` passa (32 test); `python3 scripts/contatore_token.py verdetto 4 --registro <registro>` stampa AVVIA k o ATTENDI con il motivo; `--check-copia` esce 0. Il verdetto usa il 70% del budget settimanale (Jfs, 3/12 10:58; la finestra di 5 ore al 75% entra con R-152), e il budget è INFERRED finché `calibra` non vede un limite vero.
   - Criteri:
     - [x] il contatore dà AVVIA k o ATTENDI col motivo e la soglia del 70% della settimana · `python3 -m pytest -q scripts/tests/test_contatore_token.py`
-    - [x] la copia installata combacia con il sorgente · `python3 scripts/contatore_token.py --check-copia /mnt/project-files/consumi/contatore_token.py`
+    - [x] `--installa` scrive una copia che `--check-copia` riconosce, e una copia vecchia esce 1 (la copia in /mnt/project-files/consumi/ si verifica a mano, in CI non c'è) · `python3 -m pytest -q scripts/tests/test_contatore_token.py -k check_copia`
 
 - [ ] **R-146** Il coordinatore sceglie i nodi da avviare insieme: `piano_ripresa.py --paralleli N`
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-144 · Dal: 2026-12-03 · Fonte: coordinatore 3/12 05:46 e Jfs 3/12 05:42 · Budget: 40
