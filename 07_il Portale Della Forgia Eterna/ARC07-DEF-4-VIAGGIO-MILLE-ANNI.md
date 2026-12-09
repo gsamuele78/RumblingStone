@@ -5162,19 +5162,19 @@ attuale». Ogni card ha la sua marca nel punto indicato.
 
 | n. | Domanda | Regola attuale | Dove |
 |---|---|---|---|
-| 1 | Chi c'è prima di Thorek I? `98-APPENDICE` e `ARC08-DEF-1` dicono altro | Thorek I è il capostipite | A.5, inizio |
+| 1 | ~~Chi c'è prima di Thorek I?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:13 e 13:14]`: il re del 372 è l'antenato, non il re del 1372 | Thorek I è il capostipite | A.5, inizio |
 | 2 | I numeri del re vanno bene? | la scheda di A.5 | A.5, dopo la scheda |
 | 3 | Al momento del re il drago ha ancora l'*armatura magica*? | sì, CA 43 | A.5, «Contro Skullcrusher» |
 | 4 | Brynja ha questi numeri? | la scheda di A.5 | A.5, dopo la scheda di Brynja |
-| 5 | Lo slot di 4° di dominio va su *immunità agli incantesimi*? | sì, come proposta | A.5, «Due incantesimi della bozza» |
+| 5 | Lo slot di 4° di dominio va su *immunità agli incantesimi*? Gli slot di Brynja vanno al re (**chiusa** su card, DM 2026-12-05); resta solo la scelta dell'incantesimo | sì, come proposta | A.5, «Due incantesimi della bozza» |
 | 6 | Il secondo slot di 5° va su *resistenza agli incantesimi*? | da scegliere | A.5, «Il 5° livello» |
-| 7 | Argani, baliste e re stanno dove li mette la mappa? | sì | A.5, «Il congegno» |
+| 7 | ~~Argani, baliste e re stanno dove li mette la mappa?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:34 e 13:43]`: li piazza il DM sulla mappa reale | sì | A.5, «Il congegno» |
 | 8 | I numeri del congegno vanno bene? | la tabella del congegno | A.5, dopo la tabella |
 | 9 | Il regolista conferma i danni medi del drago contro il re? | quelli di «Il drago contro il re» | A.5, «Il drago contro il re» |
 | 10 | Si tiene il tetto di +4 per argano? | sì, detto al tavolo | A.5, elenco del congegno |
 | 11 | A terra con due argani vinti o con tre? | quota = 6 − 3 × vittorie | A.5, elenco del congegno |
-| 12 | Che scheda usano le guardie reali? | nessuna nel repo | A.5, elenco del congegno |
-| 13 | Si tiene «Drakh gorûn»? | sì, provvisorio | A.5, elenco del congegno |
+| 12 | Che scheda usano le guardie reali? Fonte trovata: `_ARCHIVIO/PortaleForgia-P5-DEFINITIVO-PARTE1.md` r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); la scheda numerica manca ancora | Grr 10-12, scheda da costruire | A.5, elenco del congegno |
+| 13 | ~~Si tiene «Drakh gorûn»?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`: comando in nanico, segnale solo alla picchiata | sì | A.5, elenco del congegno |
 | 14 | G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano? | G2-08 vale (consigliata) | A.5, «G2-08, card aperta» |
 | 15 | Quando avanza il re? | al corno, come nella tabella | Scena 11, «Ordine di scena col re» |
 
