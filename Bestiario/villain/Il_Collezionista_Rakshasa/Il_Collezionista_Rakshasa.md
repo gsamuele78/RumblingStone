@@ -137,7 +137,7 @@ Il Collezionista indossa l'**Amuleto dell'Eclissi Planare** (Artefatto Minore):
 
 ## Esiti possibili
 
-Un ramo per patto (§Con i PG) e uno per l'attacco (§In combattimento). Nella colonna «Che cosa gli resta» ciò che ottiene da ogni patto lo tiene e lo usa senza pietà, da rakshasa diabolico e spietato `[CANONE — DM 2026-12-09, card]`.
+Un ramo per patto (§Con i PG) e uno per l'attacco (§In combattimento). Nella colonna «Che cosa gli resta» ciò che ottiene da ogni patto lo tiene e lo usa da mastermind manipolatore e rakshasa: diabolico, spietato e mai frontale. Colleziona ciò che gli allieta il piano e chi lo serve (anime, talenti, persone rare) e le sue tattiche restano subdole `[CANONE — DM 2026-12-09, parole di Jfs]`.
 
 | Scelta dei PG | Conseguenza scritta nella scheda | Che cosa gli resta |
 |:---|:---|:---|
