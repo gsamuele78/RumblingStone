@@ -5075,20 +5075,22 @@ un incantesimo dei domini. La proposta è *immunità agli incantesimi*
 meno, per 90 minuti. Contro il drago copre la *paura* della bacchetta (4°);
 *dominare persone* (5°) e *suggestione di massa* (6°) restano fuori, e la
 *lentezza* la ferma già *libertà di movimento*
-`[INFERRED — card aperta: lo slot di 4° di dominio va su immunità agli incantesimi?; base: SRD, Spell Immunity (Clr 4, Protection 4), bacchetta e pergamene di A.1-bis]`.
+`[CANONE — DM 2026-12-09, 17:44]`. Brynja non sa dei poteri del Vecchio: sceglie
+quello che un chierico saprebbe dagli scout, cioè che c'è un drago nero e che
+i draghi spaventano. Quali due incantesimi nomina, lo decide il master al
+tavolo, senza cucirli sul drago.
 
-⚠ **Il 5° livello resta una card aperta.** *Cura ferite leggere di massa* nell'SRD
+**Il 5° livello** `[CANONE — DM 2026-12-09, 17:44]`. *Cura ferite leggere di massa* nell'SRD
 è un incantesimo da chierico di 5° per tutti i chierici, non solo per il
 dominio della Guarigione: il primo slot di 5° la lancia comunque. Il secondo
 slot di 5° è quello di dominio, e deve contenere un incantesimo del dominio.
 Nei Reami, Moradin dà i domini della Terra, del Bene, della Legge, della
 Protezione e dei Nani, non la Guarigione. Con la Protezione lo slot vale
 *resistenza agli incantesimi*, che nell'SRD è un incantesimo, non solo una
-capacità: dura 9 minuti e dà RI 21 al re. Contro la bacchetta del drago, che
-lancia al 7° livello, ne spegne circa due su tre; contro le pergamene, di 9° e
-11°, circa la metà. Ferma però anche le cure di Brynja (*harmless*, ma
+capacità: dura 9 minuti e dà RI 21 al re. Ferma anche le cure di Brynja (*harmless*, ma
 soggette alla RI), se il re non la abbassa con un'azione standard
-`[INFERRED — card aperta: il secondo slot di 5° di Brynja va su resistenza agli incantesimi o su un altro incantesimo di dominio?; base: SRD, Cure Light Wounds Mass (Clr 5) e Spell Resistance (Clr 5, Protection 5); domini di Moradin dal FRCS]`.
+`[CANONE — DM 2026-12-09, 17:44]`: lo slot va su *resistenza agli incantesimi*, una
+scelta generica di chierico, non legata al drago.
 
 **Il congegno** `[CANONE — DM 2026-12-05, scelta A: esca, tre cavi, drago a terra ma libero]`.
 Il re fa da esca nel cortile (dove sta e quando avanza: Scena 11, «Ordine di
@@ -5220,8 +5222,8 @@ attuale». Ogni card ha la sua marca nel punto indicato.
 | 2 | I numeri del re vanno bene? **Verificata dal regolista**: BAB, TS, CA, attacchi, danni e pf ricontati a mano sull'SRD in cache (`verifica_scheda` non legge il formato a dossier) | la scheda di A.5 | A.5, dopo la scheda |
 | 3 | ~~Al momento del re il drago ha ancora l'*armatura magica*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:33]`: nessuno l'ha dissolta | sì, CA 43 | A.5, «Contro Skullcrusher» |
 | 4 | Brynja ha questi numeri? **Verificata dal regolista** con una correzione: Riflessi +3 (Des 10, come dice la CA 13); slot di 0°-5° uguali alla tabella SRD con lo slot di dominio; i bonus di Saggezza 16 non sono in tabella | la scheda di A.5 | A.5, dopo la scheda di Brynja |
-| 5 | Lo slot di 4° di dominio va su *immunità agli incantesimi*? Gli slot di Brynja vanno al re (**chiusa** su card, DM 2026-12-05); resta solo la scelta dell'incantesimo | sì, come proposta | A.5, «Due incantesimi della bozza» |
-| 6 | Il secondo slot di 5° va su *resistenza agli incantesimi*? | da scegliere | A.5, «Il 5° livello» |
+| 5 | ~~Lo slot di 4° di dominio va su *immunità agli incantesimi*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:44]`: sì; i due incantesimi li sceglie il master | sì | A.5, «Due incantesimi della bozza» |
+| 6 | ~~Il secondo slot di 5° va su *resistenza agli incantesimi*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:44]` | sì | A.5, «Il 5° livello» |
 | 7 | ~~Argani, baliste e re stanno dove li mette la mappa?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:34 e 13:43]`: li piazza il DM sulla mappa reale | sì | A.5, «Il congegno» |
 | 8 | I numeri del congegno vanno bene? **Verificata dal regolista** con una correzione: il +4 è un tetto del DM, non SRD | la tabella del congegno | A.5, dopo la tabella |
 | 9 | Il regolista conferma i danni medi del drago contro il re? **Verificata dal regolista**: CD del soffio del Vecchio 31 (10 + ½ × 25 HD + Cos 25 = +7, più 2 di Capacità Focalizzata, già nel blocco) | quelli di «Il drago contro il re» | A.5, «Il drago contro il re» |
