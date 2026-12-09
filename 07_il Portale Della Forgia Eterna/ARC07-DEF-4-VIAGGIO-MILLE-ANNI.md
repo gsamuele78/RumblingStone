@@ -4994,6 +4994,21 @@ con 12 (45%), 17 (20%), e il terzo, +17, solo con il 20 naturale (5%)
 `[INFERRED — Al momento del re il drago ha ancora l'armatura magica?; base: CA del Vecchio in A.1-bis]`. Il gelo e
 l'anatema passano la RD 10/magia del drago.
 
+**Che cosa vede Artemis dell'*armatura magica*** `[CANONE — DM 2026-12-09,
+17:31]`. Artemis ha *individuazione del magico* a volontà: è una capacità di
+classe del Warlock dal 2° livello, con livello dell'incantatore 13 (SRD,
+*Warlock*, Complete Arcane). Non è sempre attiva: l'incantesimo ha durata a
+concentrazione, un cono di 18 m, e mantenerlo è un'azione standard per round
+(SRD, *Detect Magic* e *Concentration*), quindi nei round in cui lo fa non
+spara. Finora Artemis ha sempre attaccato il drago e non si è mai concentrata,
+perciò **non ha visto niente**, e finché non si concentra non vede niente.
+Se lo fa, per tre round e con il drago entro 18 m: round 1, c'è magia; round 2,
+una sola aura, debole; round 3, dove sta, e con una prova di Sapienza Magica
+CD 16 (15 + il 1° livello dell'incantesimo) che è un'*armatura magica* (SRD).
+Alla quota del re il drago passa a 19,5 m, appena fuori dal cono: serve che
+scenda sotto i 18 m. La Vista del Diavolo e l'Anello non mostrano le aure.
+Chi dice ad Artemis di guardare, e quando, lo decide il tavolo.
+
 **Frostcleaver** `[CANONE — DM 2026-12-05]`. Ascia da guerra nanica +2 del
 gelo, anatema contro i draghi. Equivale a un'arma +4, e costa **32.330 mo**
 (SRD: 32.000 più l'arma perfetta). Non ha poteri oltre a questi. Il gelo dà
@@ -5208,6 +5223,7 @@ attuale». Ogni card ha la sua marca nel punto indicato.
 | 13 | ~~Si tiene «Drakh gorûn»?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`: comando in nanico, segnale solo alla picchiata | sì | A.5, elenco del congegno |
 | 14 | G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano? | G2-08 vale (consigliata) | A.5, «G2-08, card aperta» |
 | 15 | Quando avanza il re? | al corno, come nella tabella | Scena 11, «Ordine di scena col re» |
+| 16 | ~~Artemis vede l'aura dell'*armatura magica*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:31]`: da regola, solo se si concentra (tre round); finora non l'ha mai fatto | non la vede | A.5, «Che cosa vede Artemis» |
 
 ### A.6 · Le creature del campo (Scena 6)
 
