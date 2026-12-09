@@ -4195,7 +4195,7 @@ repo scritto con altre parole.
 ### MS-0359 · 2026-12-09 · R-183: gli .sh con i finti si provano con bats-core
 
 - **Data:** 2026-12-09
-- **PR:** —
+- **PR:** #719
 - **ADR:** ADR-0171 (addendum)
 - **Nodo:** R-183
 - **Temi:** bats bats-core sh finti copertura_ci livello-T ci testing npm cricchetto
