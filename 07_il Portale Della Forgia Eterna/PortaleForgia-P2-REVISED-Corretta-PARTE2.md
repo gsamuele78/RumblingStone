@@ -358,7 +358,7 @@ Dopo interazioni con Moradin, affreschi, e benedizioni:
 **Artemis (Ranged DPS/Support):**
 - **Ruolo:** DPS distanza, support con invocazioni
 - **Armatura:** Cuoio borchiato +2, CA 16-18
-- **Arma:** Eldritch Blast 7d6 (+1d6 fuoco in Piano Fuoco da Benedizione = 8d6)
+- **Arma:** Eldritch Blast 6d6 (+1d6 fuoco in Piano Fuoco da Benedizione = 7d6)
 - **Tattica:**
   - Restare distanza (30m range Eldritch Spear)
   - Usare invocazioni controllo (*Chilling Tentacles*, *Flee the Scene*)
@@ -1026,10 +1026,10 @@ Dopo tragedia Parte 1, Sala deve dare SPERANZA TANGIBILE:
 **Attacco (Eldritch Blast):**
 - **Range:** 75m (Eldritch Spear)
 - **Attacco Ranged Touch:** +16/+11/+6 (BAB +13, DES +3)
-- **Danno Base:** 7d6 (Warlock 13)
-- **Con Benedizione Fiamma:** +1d6 fuoco = **8d6**
+- **Danno Base:** 6d6 (Warlock 13)
+- **Con Benedizione Fiamma:** +1d6 fuoco = **7d6**
 - **Invocazioni Modificano:** 
-  - Frigid Blast (se retrain): +6d6 freddo, rallenta = **13d6 totale** (7d6 base +6d6 freddo)
+  - Frigid Blast (se retrain): +6d6 freddo, rallenta = **12d6 totale** (6d6 base +6d6 freddo)
   - Eldritch Chain: Rimbalza 3 target
 
 **Invocazioni Conosciute (7):**

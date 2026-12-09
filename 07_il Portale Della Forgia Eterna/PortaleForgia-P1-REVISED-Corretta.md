@@ -242,7 +242,7 @@ Durante la battaglia nella Stanza della Corona contro half-illithid yochlol e al
 
 **PF:** 13d6+26 = ~70 HP (ridotti da cerebromorphosis)
 
-**Eldritch Blast:** 7d6 (livello 13)
+**Eldritch Blast:** 6d6 (livello 13)
 
 **Invocations Known (livello 13):** 7 invocazioni totali
 
