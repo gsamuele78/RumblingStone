@@ -5446,7 +5446,7 @@
     },
     {
       "name": "piano_ripresa",
-      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro (con --ordine, al più --limite N righe per elenco, default 10, 0 = tutte), --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "invocation": "python3 scripts/piano_ripresa.py --json",
       "inputSchema": {
@@ -5459,6 +5459,10 @@
           "check": {
             "type": "boolean",
             "description": "Esce 1 se il registro è rotto, 0 altrimenti."
+          },
+          "limite": {
+            "type": "integer",
+            "description": "Righe per elenco di --ordine e --rientro; 0 = tutte, negativo esce 2."
           },
           "github": {
             "type": "boolean",

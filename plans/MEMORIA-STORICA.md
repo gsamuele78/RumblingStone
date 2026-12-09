@@ -4204,3 +4204,16 @@ repo scritto con altre parole.
 - **Decisioni:** il tetto taglia la stampa, mai il conteggio: `--check` di `fase1` esce 1 anche se l'archivio è oltre il tetto. Senza `--sorgenti` il JSON di `validate_docs` tiene `docs` (tre file). Scartati con la misura `sincronia_giocato` (7 righe, 601 byte, media 1.906 caratteri a chiamata) e `misura_craft` (20-98 righe, ogni riga è un arco o una norma che la G2 chiede; il massimo di 12.261 viene da catene). Le tre PR del Visto (#715, #717, #718) usano anch'esse MS-0359: si rinumera al via.
 - **Verifica:** 13 test di `test_fase1.py` e 77 di `test_validate_docs.py` passati; i tre test nuovi del tetto e due dei tre del JSON erano rossi prima della modifica. `fase1.py "07_*/*.md"` 7.130 → 4.910 byte, `plans/INDEX.md` 2.945 invariato; `validate_docs.py --sorgenti --json` 125.579 → 67 byte, 125.602 con `--verbose`; `tools_manifest.py --check` verde.
 - **Questioni aperte:** la classifica è di una sola sandbox (454 trascrizioni) e il numero di `fase1` è di prima del tetto. Restano senza tetto `piano_ripresa` (102.306), `verifica_px` (58.150) e `stato_compito` (52.693): quarto lotto.
+
+### MS-0360 · 2026-12-09 · R-117, quarto lotto: piano_ripresa con un tetto su --ordine e --rientro
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** contesto uscita script tetto piano_ripresa verifica_px stato_compito
+- **Origine:** coordinatore, 9/12 15:19, «parti con il lotto 4 di R-117».
+- **Testo:** `piano_ripresa.py` era il primo dei candidati rimasti (104.927 caratteri in 62 chiamate su 454 trascrizioni, media 1.692, massimo 15.999): `--ordine` stampava ogni nodo pronto, ogni passo della sequenza e ogni attesa di Jfs, `--rientro` ogni riga del rientro. Ora `--limite N` (default 10) taglia ognuno di quegli elenchi con «… e altri K (`--limite 0` per tutti)».
+- **Decisioni:** il tetto taglia la stampa, non i conti né il JSON, che leggono le macchine. Nella sequenza il primo nodo «pronto» resta visibile anche oltre il tetto, perché è la riga che chi legge cerca. Il riepilogo settimanale di `piano.yml` passa `--limite 0` e resta intero. Scartati con la misura `verifica_px` (85 byte, 3 con `--json`) e `stato_compito` (88 con `calcola`, 1.128 con `verifica`): i massimi in classifica (26.688 e 17.915) venivano da `sed` e `cat` nella stessa chiamata Bash, che `misura_contesto.py` attribuisce al primo script. Il nodo chiude: nessuno script sopra i 50.000 caratteri resta senza tetto, salvo `sveglia_coordinatore`, escluso di proposito. Le PR #715, #717, #718 e #722 usano MS-0359: si rinumera al via.
+- **Verifica:** 108 test di `test_piano_ripresa.py` passati, tre nuovi (tetto di `--ordine` col primo pronto, tetto di `--rientro`, limite negativo che esce 2). `--ordine` 109 → 38 righe (11.232 → 3.513 byte), `--rientro` 37 → 11 righe (10.174 → 2.847); con `--limite 0` l'uscita è identica a prima. `tools_manifest.py --check` verde (176 strumenti).
+- **Questioni aperte:** l'attribuzione di `misura_contesto.py` alla prima chiamata della catena gonfia script innocenti; correggerla è lavoro a parte, non di questo nodo.

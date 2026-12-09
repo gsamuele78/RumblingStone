@@ -341,7 +341,7 @@ jobs:
             python3 scripts/piano_ripresa.py --misura-mensile
             echo
             echo "### Messaggi di rientro"
-            python3 scripts/piano_ripresa.py --rientro
+            python3 scripts/piano_ripresa.py --rientro --limite 0
           } > riepilogo.md
           cat riepilogo.md >> "$GITHUB_STEP_SUMMARY"
       - name: Inattività di main

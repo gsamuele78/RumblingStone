@@ -238,6 +238,35 @@ class Grafo(unittest.TestCase):
     def test_ordine_check_esce_1_se_rotto(self):
         self.assertEqual(esegui(dag(padre="Z"), "--ordine", "--check").returncode, 1)
 
+    def test_ordine_ha_un_tetto_e_tiene_il_primo_pronto(self):
+        # R-117, quarto lotto: dodici nodi in sequenza, il primo pronto è l'ultimo
+        nodi = [punto(f"R-{n:03d}", dip="R-099").replace("Resp: Jfs", f"Padre: A · Ordine: {n} · Resp: Jfs")
+                for n in range(10, 22)]
+        pronto = punto("R-030").replace("Resp: Jfs", "Padre: A · Ordine: 30 · Resp: Jfs")
+        testo = dag() + "\n" + "\n".join(nodi) + "\n" + pronto + "\n" + punto("R-099", casella="!").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        r = esegui(testo, "--ordine", "--limite", "3")
+        seq = r.stdout.split("Sequenza concordata")[1].split("Attendono Jfs")[0]
+        self.assertIn("R-030", seq)
+        self.assertIn("… e altri 9 (`--limite 0` per tutti)", seq)
+        self.assertNotIn("R-013", seq)
+        tutte = esegui(testo, "--ordine", "--limite", "0").stdout
+        self.assertIn("R-021", tutte)
+        self.assertNotIn("e altri", tutte)
+
+    def test_rientro_ha_un_tetto(self):
+        sospesi = "\n".join(punto(f"R-{n:03d}", casella="!", resp="Jfs").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+                             for n in range(10, 15))
+        r = esegui(dag(extra="\n" + sospesi), "--rientro", "--limite", "2")
+        self.assertEqual(r.stdout.count("attende Jfs e non ha una card"), 2)
+        self.assertIn("… e altri 3 (`--limite 0` per tutti)", r.stdout)
+        r = esegui(dag(extra="\n" + sospesi), "--rientro", "--limite", "0")
+        self.assertEqual(r.stdout.count("attende Jfs e non ha una card"), 5)
+
+    def test_limite_negativo_esce_2(self):
+        r = esegui(dag(), "--ordine", "--limite", "-1")
+        self.assertEqual(r.returncode, 2)
+        self.assertNotIn("Traceback", r.stderr)
+
     def test_rientro_card_mancante(self):
         r = esegui(dag(extra="\n" + punto("R-004", casella="!", resp="Jfs").replace("Resp: Jfs", "Padre: A · Resp: Jfs")), "--rientro")
         self.assertIn("R-004 attende Jfs e non ha una card", r.stdout)
