@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-171: il cancello degli agenti (R-100) legge «Nodo:» e «Catena:» anche nei mes… | 🟡 testing |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-158: il corpo delle PR apre con un riassunto leggibile (cosa fa, perché, part… | Richiesta di Jfs del 5/12: segnalare e correggere. Partenza: 0 corpi su 34 hanno il riassunto. La correzione la fa chi apre la PR, fermato dal hook; la CI segn… |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-036: PR di rilascio 1.1.0 (bozza): sezione… | 🟡 il tag lo crea il workflow Release alla fusione, dopo la card a Jfs (MS-0171) |
-| 2026-12-05 | AUTOMAZIONE-STATO-SESSIONI | R-147, canone: Regiarix è «Black young adult» e Abithriax «Red young adult» anc… | Sul ramo di gruppo la tabella dei draghi di `state.md` §3 diceva già «Black young adult»; su main restava «Black young», e il riallineo (#655) perdeva una riga… |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: un verificatore del manifest (un `--check`, o un canale testing o stable… | 🟡 11 verificatori su 43 restano fuori da CI e dal registro, da decidere: `ESENTI_CI` è vuota |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `lessico_regole.py casi` valida ogni caso (oggetto con `termine`) e dice… | ✅ |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `ARCHITETTURA.md` portata da «ultimo ADR citato 0157» a 0169 (ultimo su… | ✅ |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `derive_statblocks.py` su una cartella o su un file che non c'è e… | ✅ |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: guida nuova ai cancelli delle regole (conformità delle schede,… | Jfs: verificare cosa c'è nelle guide, in che dettaglio, e completarle. Prima, nelle due guide dei plugin, `--fatti` di `verifica_scheda`, `lessico_regole.py` e… |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: il «N ADR» del README si misura (`validate_docs.py --readme-adr`, anche… | Scelta di Jfs sulla card del 5/12: «Numero vero più controllo in CI». Conto: file `plans/adr/ADR-NNNN-*.md` senza il template ADR-0000. `milestone_pronte.py`:… |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | ADR-0119, ADR-0120, ADR-0121 da proposta ad accettata: le regole PF1e del cance… | Attuate su main con le PR #363 e #365. Verifica: `conformita_statblocchi --cancello-moduli` 0, `sistemi --check` 0 problemi, `validate_lingua` senza refusi,… |
-| 2026-12-05 | AUTOMAZIONE-STATO-SESSIONI | R-147, S6 di `sincronia_giocato`: una cella con più INFERRED che ne chiude uno… | Prima `chiusure()` cercava la marca solo nelle righe nuove senza più campi aperti, e la cella della Corona (due INFERRED, uno chiuso con la marca del 3/12 e de… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: il cancello degli indirizzi della distribuzione gira in CI sull'albero c… | in corso: PR non unita |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.2 preparato (CHANGELOG `## [1.1.2]`, `__version__` 1.1.2):… | in corso: PR di rilascio non unita, nessun tag |
+| 2026-12-06 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-010 (P1 per i pacchetti Python): `binari.CANALI` dà il canale a ognuno dei 24… | 🟡 R-010 al 67%: restano i binari e `converters/*/requirements.txt` |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.1 preparato come PR in bozza (CHANGELOG… | in corso: PR di rilascio non unita, nessun tag |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: dopo l'unione il job crea su EarlRagnar78 il tag e la Release del tag (… | ✅ lotto chiuso |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il criterio «v1.1.0 allineata su EarlRagnar78» è chiuso: il run vero (47… | Misura: albero di EarlRagnar78 main 591541d5 uguale a quello del ramo `allineamento/v1.1.0`; `git diff --name-only v1.1.0 370e7774` elenca 10 file, tutti in… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, secondo seguito: la sveglia dichiara i thread senza nodo (`senza_nodo`,… | ✅ 225 test della sveglia; sul giro delle 05:53 del 6/12 16 thread senza nodo, 2 con proposta (R-015, R-051) e 14 da proporre; `--check-nodi` sul registro reale… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo (b): undici nodi senza «Criteri:» ricevono i loro criteri eseguibi… | ✅ nodi con criteri da 25 a 36; cinque nodi al 100%, R-151 al 75% (la coda del thread non passa per difetti di un altro file della cartella), R-155 al 67%, R-15… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-182: i fatti del README sono un cancello. `validate_docs.py --readme-fatti` c… | in corso: nodo aperto fino al Visto della PR, R-080 resta aperto |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-170: nei PDF dei booklet le citazioni rientrate sotto una voce d'elenco non s… | ✅ |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 332 voci, l'ultima MS-0332 del 2026-12-04 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 359 voci, l'ultima MS-0359 del 2026-12-04 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
