@@ -461,6 +461,10 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Resp: thread dell'arco con `regolista` · Dip: — · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
   - Chiusura: ogni INFERRED è risolto con fonte o ha domanda e base.
   - Misura: `python3 scripts/inventory_inferred.py` mostra il conteggio sceso.
+  - Criteri:
+    - [x] nessun INFERRED aperto su Fauci e sul Signore della Guerra (ARC08-01, ARC08-02, ARC08-DEF-2, Generale_Grimjaw) · `python3 scripts/inventory_inferred.py --path Bestiario/villain/Generale_Grimjaw.md`
+    - [ ] nessun INFERRED aperto nelle schede di Bestiario/villain · `python3 scripts/inventory_inferred.py --path Bestiario/villain`
+    - [ ] nessun INFERRED aperto in 09_Continuazione e in campaign/OGGETTI-DELLA-CAMPAGNA.md · `python3 scripts/inventory_inferred.py --path campaign`
 
 - [x] **R-049** D2 del Drappo: guardare i confronti FLUX di Kaggle (21/11) o lanciare `scripts/prove-4050/drappo-flux.sh`, poi scegliere A o B
   - Padre: E · Ramo: campagna · Visto: #590 · 352c2178 · 2026-12-03 · azione piano · Milestone: continuo
