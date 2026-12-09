@@ -4191,3 +4191,16 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
+### MS-???? · 2026-12-09 · R-082: audit del README contro gli standard e regola delle fonti lette
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0177, ADR-0123
+- **Nodo:** R-082
+- **Temi:** readme documentazione standard diataxis community-health fonti
+- **Origine:** Jfs, 2026-12-09 15:10 UTC: il README segue lo standard dei progetti grandi o va riorganizzato, e ogni decisione su uno standard ha nella documentazione le fonti verificate. Il coordinatore aveva dato R-085; il nodo giusto è R-082.
+- **Testo:** nuovo `docs/audit/AUDIT-README-STANDARD.md` (fonti lette con indirizzo e data, misure, proposta in tre passi) e ADR-0177 (indirizzo, data di lettura e riga ricavata in ogni scelta su uno standard). README: «170 ADR» al posto di 169, per il cancello `readme-adr`. Nessun taglio di testo.
+- **Verifica:** README 329 righe, 17.923 byte, 12 badge; Kubernetes 100 righe e 1 badge, Rust 79 e 0, Home Assistant 33 e 2, FastAPI 534 e 6. Nel repo mancano CONTRIBUTING, SECURITY, SUPPORT, CODE_OF_CONDUCT, CITATION.cff e i modelli di issue. 78 link relativi, 0 rotti. `validate_prosa --documenti` sui due file e `validate_docs` verdi.
+- **Decisioni:** due card a Jfs (file di comunità; taglio del README a circa 150 righe), esito non ancora noto alla scrittura. R-082 non si chiude: dipende da R-081 (`misura_documentazione.py` assente).
+- **Questioni aperte:** la sonda dei file di comunità non vede i predefiniti d'organizzazione; non letta la lista «community standards» di GitHub; ADR-0123 cita Canonical, Cloudflare e NumPy senza data di lettura.
