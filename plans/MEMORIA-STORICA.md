@@ -4258,6 +4258,8 @@ repo scritto con altre parole.
 ### MS-0364 · 2026-12-09 · R-057: TRASVERSALE al ~96% e T9-bis non più «resta»
 
 - **Data:** 2026-12-09
+- **PR:** bozza del nodo R-057 (numero al via)
+- **ADR:** nessuno
 - **Nodo:** R-057
 - **Temi:** trasversale percentuale t9-bis intestazione index stato-e-ordine
 - **Origine:** coordinatore, 9/12: la percentuale giusta è ~96, non ~98 (questione aperta di MS-0263), e l'intestazione contraddiceva la riga 429.
