@@ -32,7 +32,7 @@ fonte: ricostruzione del repo su SRD 3.5 e archetipo Avanzato PF1e, 2026-11-09
 **Attacco** Vel 9 m · **Mischia** pugnale +1 +14 (1d4+6/19-20) · **Attacco completo** pugnale +1 +12/+7 (1d4+6/19-20) e pugnale +1 +12/+7 (1d4+3/19-20) · **Attacco furtivo** +5d6 · **Attacco mortale** Tempra CD 15 (10 + 2 livelli da assassino + 3 Int) · **Veleno** di viverna, 3 dosi · **Incantesimi da assassino** (LI 2°; 2 al giorno di 1° livello, CD 14): *colpo accurato*, *foschia occultante*, *sonno*
 
 **Tattiche**
-- *Prima del combattimento*: unge i due pugnali (2 dosi), lancia *foschia occultante* in un incrocio di gallerie e si nasconde con gli Assassini Spettrali `[INFERRED — In quale scena di ARC-08 entra Vreek?; base: chat Gemini, gli Assassini Spettrali cacciano i nani nei tunnel durante la ritirata della Sessione 3, da decidere nel lotto S1 di PIANO-MASTER-DEF]`. Studia per 3 round il bersaglio più debole: un chierico ferito, un comandante, Dana o re Thorek.
+- *Prima del combattimento*: unge i due pugnali (2 dosi), lancia *foschia occultante* in un incrocio di gallerie e si nasconde con gli Assassini Spettrali `[CANONE — DM 2026-12-09, card]`. Studia per 3 round il bersaglio più debole: un chierico ferito, un comandante, Dana o re Thorek.
 - *Durante il combattimento*: colpo mortale sul bersaglio studiato con *colpo accurato*, poi attacco completo coi due pugnali sui fianchi. Non resta mai in mezzo a più di due nemici: Acrobazia per uscire, poi di nuovo nelle ombre.
 - *Morale*: sotto i 25 pf fugge per un cunicolo laterale e lascia dietro due Assassini a coprirlo. Non si arrende, perché un orco che serve Tiamat sa cosa fanno i nani ai sicari.
 
