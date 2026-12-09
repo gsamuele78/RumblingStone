@@ -719,6 +719,7 @@ For 33 Des 14 Cos 25 Int 18 Sag 19 Car 18
 
 **Capacità speciali**
 - **Presenza Terrificante**: raggio 72 m, Volontà CD 26 (meno di 25 DV).
+- **Chi spaventa la Presenza**. Per l'SRD la Presenza Terrificante colpisce solo gli «avversari». Fauci di Palude distingue gli alleati dai nemici. Skullcrusher no: la Catena lo costringe e non considera alleati gli orchi e gli hobgoblin, per cui spaventa orchi, hobgoblin e nani allo stesso modo. Conti: le truppe di 1-4 DV hanno Volontà da +0 a +2 e contro CD 26 passano solo con il 20 naturale, il 5%. Su un gruppo di 20 ne cedono 19 (panico per 4d6 round), su uno di 100 ne cedono 95. Chi ha 5 DV o più è scosso e non in panico, e passa solo con il 20 anche con Volontà +5. Un gruppo intero che «resiste» non lo fa con il tiro: lo fa per un capo, un incantesimo o una ragione di scena. Chi supera il tiro è immune per 24 ore.
 - **Soffio impregnante**, quando lo sceglie: chi ne prende danno ne riprende metà al round dopo; toglierselo è un'azione di round completo con Riflessi CD 31 (+2 rotolando a terra, e si resta proni); la ricarica sale di 1 round.
 - **Respirare sott'acqua** (Str).
 <!-- /include -->
@@ -6640,6 +6641,7 @@ For 33 Des 14 Cos 25 Int 18 Sag 19 Car 18
 
 **Capacità speciali**
 - **Presenza Terrificante**: raggio 72 m, Volontà CD 26 (meno di 25 DV).
+- **Chi spaventa la Presenza**. Per l'SRD la Presenza Terrificante colpisce solo gli «avversari». Fauci di Palude distingue gli alleati dai nemici. Skullcrusher no: la Catena lo costringe e non considera alleati gli orchi e gli hobgoblin, per cui spaventa orchi, hobgoblin e nani allo stesso modo. Conti: le truppe di 1-4 DV hanno Volontà da +0 a +2 e contro CD 26 passano solo con il 20 naturale, il 5%. Su un gruppo di 20 ne cedono 19 (panico per 4d6 round), su uno di 100 ne cedono 95. Chi ha 5 DV o più è scosso e non in panico, e passa solo con il 20 anche con Volontà +5. Un gruppo intero che «resiste» non lo fa con il tiro: lo fa per un capo, un incantesimo o una ragione di scena. Chi supera il tiro è immune per 24 ore.
 - **Soffio impregnante**, quando lo sceglie: chi ne prende danno ne riprende metà al round dopo; toglierselo è un'azione di round completo con Riflessi CD 31 (+2 rotolando a terra, e si resta proni); la ricarica sale di 1 round.
 - **Respirare sott'acqua** (Str).
 <!-- /blocco -->
