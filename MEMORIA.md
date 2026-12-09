@@ -86,7 +86,9 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: il cancello degli indirizzi della distribuzione gira in CI sull'albero c… | in corso: PR non unita |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-138: `milestone_pronte.py` non dà più «pronta» a un clone senza tag: se la ra… | ✅ 28 test di `test_milestone_pronte.py` passati (2 nuovi: repo git senza tag → nessuna «pronta», con un tag torna «pronta»); su questo clone, con i tag,… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-147: la #695 (Salto Fiammeggiante in `05b`, attacco dopo l'atterraggio senza… | ✅ #695 unita il 2026-12-06 (4f0b0998); la riga e la voce sono la correzione tardiva |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: il cancello degli indirizzi della distribuzione gira in CI sull'albero c… | ✅ unita: #708 (13a494e8); #705 e #706 chiuse con rimando alla #707 e alla #708 |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.2 preparato (CHANGELOG `## [1.1.2]`, `__version__` 1.1.2):… | in corso: PR di rilascio non unita, nessun tag |
 | 2026-12-06 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-010 (P1 per i pacchetti Python): `binari.CANALI` dà il canale a ognuno dei 24… | 🟡 R-010 al 67%: restano i binari e `converters/*/requirements.txt` |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.1 preparato come PR in bozza (CHANGELOG… | in corso: PR di rilascio non unita, nessun tag |
@@ -96,13 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo (b): undici nodi senza «Criteri:» ricevono i loro criteri eseguibi… | ✅ nodi con criteri da 25 a 36; cinque nodi al 100%, R-151 al 75% (la coda del thread non passa per difetti di un altro file della cartella), R-155 al 67%, R-15… |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-182: i fatti del README sono un cancello. `validate_docs.py --readme-fatti` c… | in corso: nodo aperto fino al Visto della PR, R-080 resta aperto |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-170: nei PDF dei booklet le citazioni rientrate sotto una voce d'elenco non s… | ✅ |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 358 voci, l'ultima MS-0358 del 2026-12-06 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 360 voci, l'ultima MS-0360 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
