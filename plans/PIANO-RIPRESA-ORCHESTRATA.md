@@ -547,7 +547,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Chiusura: intestazione, riga di INDEX e audit dicono lo stesso numero, e la cifra l'ha scelta Jfs.
   - Misura: `grep -n "T9-bis" plans/PIANO-REVISIONE-TRASVERSALE-COERENZA-E-QUALITA.md` non dà più «restano».
   - Criteri:
-    - [x] l'intestazione non dice più «restano» · `grep -n "restano due voci" plans/PIANO-REVISIONE-TRASVERSALE-COERENZA-E-QUALITA.md`
+    - [x] l'intestazione non dice più «restano» · `! grep -q "restano due voci" plans/PIANO-REVISIONE-TRASVERSALE-COERENZA-E-QUALITA.md`
     - [x] intestazione, riga di INDEX e STATO-E-ORDINE dicono ~98% · `grep -c "~98" plans/INDEX.md`
     - [x] la cifra è misurata e il conto sta nella voce MS-0364 · `grep -n "98,5%" plans/MEMORIA-STORICA.md`
 
