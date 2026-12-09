@@ -857,7 +857,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura: `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale, e `gh run list --workflow piano.yml --branch main --limit 10` elenca le corse di `visto` e `lunedi`.
 
 - [ ] **R-120** Gli automatismi del piano salgono a testing
-  - Padre: I · Canale: testing · Resp: coordinatore con `piattaforma`, ok di Jfs su card · Dip: R-119 · Dal: 2026-12-02 · Fonte: ADR-0099 (entrata in testing)
+  - Padre: I · Canale: testing · Resp: coordinatore con `piattaforma`, ok di Jfs su card · Dip: R-119 · Dal: 2026-12-02 · Fonte: ADR-0099 (entrata in testing) · Promozione: 2026-12-08
   - Chiusura: misura prima e dopo (token letti da un thread e tempo di `--check` con e senza il piano), guadagno nominato, licenza libera (stdlib) e ok del DM sulla PR, come chiede ADR-0099.
   - Misura: `python3 scripts/piano_ripresa.py --check` resta sotto i 100 ms e `python3 scripts/piano_ripresa.py --misura-mensile` dà i pezzi persi; il guadagno in token non è ancora misurato.
 
