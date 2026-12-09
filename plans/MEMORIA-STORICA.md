@@ -4228,3 +4228,16 @@ repo scritto con altre parole.
 - **Decisioni:** opzione D (campo sul nodo, criterio derivato) contro lo stato di prima, l'assegnazione di PR e issue, un campo di GitHub Projects sincronizzato dal piano e la generazione di `milestone.json` dal piano. Ondata H in v1.5.0; A e B in v1.5.0; C, F ed E (campagna) `continuo`; G e I `continuo`, che è la consigliata e la card non ha risposta; ondata D e lotti di regole per titolo, le regole in v1.2.0. Le PR non si assegnano alle milestone: il legame PR→nodo resta «Nodo:» e «Chiude:». Il criterio non è su v1.1.0, rilasciata.
 - **Verifica:** 151 nodi tutti col campo: 113 `continuo`, 2 su v1.1.0, 7 su v1.2.0, 1 su v1.3.0, 1 su v1.4.0, 27 su v1.5.0. `--milestone --stati`: avanzamento 0/2, 0/7, 0/1, 0/1, 6/27 (22,2%); criteri veri 13/13, 6/12, 5/14, 3/11, 3/15. Criteri falsi su v1.2.0..v1.5.0 da 2, 5, 4, 8 a 3, 6, 5, 9 (ognuno guadagna `nodi-fatti`). `piano_ripresa.py --check` esce 0; `--milestone --stati --check` esce 1 per due eccezioni.
 - **Questioni aperte:** la card su G e I `continuo` non ha risposta (se cambia, una riga per nodo). R-031 e R-036 restano aperti su v1.1.0, già rilasciata: vanno spostati alla milestone dopo o chiusi, finché `--milestone --check` esce 1. Fuori da questo lavoro: il cruscotto del README con le percentuali per milestone (R-105) e la lettura di `--milestone` nel giro della sveglia (thread «Far avanzare il piano in automatico»); `--colloca` di R-139 non propone ancora la milestone ai nodi nuovi. La mappa nodo→milestone è un'ipotesi su lavoro che cambierà: si rivede dopo tre rilasci.
+
+### MS-0362 · 2026-12-09 · R-048 lotto 1: Fauci e il Signore della Guerra di Grimjaw, sei scelte chiuse
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0109
+- **Nodo:** R-048
+- **Temi:** inferred Fauci invisibilità sasso nebbia Grimjaw Signore della Guerra tiri salvezza punti abilità
+- **Origine:** sei card di Jfs del 9/12 (18:02-18:03 UTC), portate dal coordinatore nel thread «Chiudere gli INFERRED di altri archi e Fauci».
+- **Testo:** nessuno dei 23 INFERRED aperti aveva una risposta già data (cercato in memoria, memoria storica, coda, decisioni-schede, canone-tavolo). Jfs ha scelto la consigliata su tutte e sei: Fauci tiene la seconda invisibilità per dove Artemis non vede, come Tyrgarun; copre il sasso con l'Oscurità finché è invisibile e lo scopre dopo; coi PG protetti dall'acido tiene la nebbia e sposta il soffio su chi non lo è; in Sessione 2 non usa pergamene né pozioni; il Signore della Guerra dà 2 + Int punti abilità per livello (minimo 1, abilità del guerriero) e Tempra buona +3/+1/+1. I 13 marcatori diventano CANONE in ARC08-01, ARC08-02, ARC08-DEF-2 e Generale_Grimjaw.
+- **Verifica:** `inventory_inferred.py --check`: 17 aperti, baseline da 30 a 17. Grimjaw: 14 punti dal Guerriero 11 con Int 8 più 3 della classe, 17 gradi, quanti ne spende la scheda (Intimidire 14, Cavalcare 3); nessun numero di scheda cambia.
+- **Fuori dal repo:** `/mnt/project-files/r048-inferred-2026-12-09/SCELTE-DA-PORTARE-A-JFS.md`
+- **Questioni aperte:** 17 domande su card (lotto 2): Dara, Sonjak, chierica, tesori di Regiarix e Lhesper, Azarr Kul, Ghostlord, Collezionista, Zarim, Krusk, Ur-Vrax (scena e gemma), Vreek, Xilthra, Re Thorek, Martello, Annientatore. Numero MS provvisorio, si rinumera al merge.
