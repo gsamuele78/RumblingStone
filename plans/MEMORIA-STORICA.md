@@ -4202,3 +4202,15 @@ repo scritto con altre parole.
 - **Testo:** il lotto era fermo dal 30/11: aspettava la #551 (unita il 30/11) e i Visti di R-004, R-005 (#605) e R-006 (#613, #623), già soddisfatti nel codice; R-004 è sostituito dalla #595 (merge 30475565) e il suo Visto attende R-125, R-126, R-127, quindi è tolto dalle Dip di R-007. `catena_agenti.py` ha `segnali` e `componi` a strati, il master prima della prosa; il suggerimento non cambia. D4: `percorsi_del_diff` e `dal_diff` avvisano degli agenti che il diff chiede e la sessione non ha chiamato; i percorsi sono quelli veri (`NN_*/ARCnn-DEF`, `/Mappe/`) e MEMORIA.md, generata (ADR-0087), non è un segnale. `catena_attesa` è nei sei casi della W49. Il numero è provvisorio: si rinumera al via, dopo #673 e #670.
 - **Verifica:** set d'oro invariato, 4 su 22 giusti e macro-F1 358/2145; `catena_agenti.py --misura`: 2 esatte su 6, Jaccard medio 0,62; 109 test passano.
 - **Questioni aperte:** le due guide in /mnt hanno la tabella dei segnali dal 5/12 (fatto); il criterio sul merge si chiude con la #677. Le regole sono parole e prefissi, con falsi positivi non misurati su messaggi veri.
+
+### MS-0360 · 2026-12-09 · R-186: il compositore della catena dichiara la confidenza
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0175
+- **Nodo:** R-186
+- **Temi:** agenti catene instradamento confidenza richiamo precisione catena_agenti
+- **Origine:** Jfs, 9/12: tecniche per diminuire l'incertezza e far scegliere meglio al compositore invece di suggerire.
+- **Testo:** la misura separata mostra che gli errori sono omissioni (richiamo 0,72, precisione 0,90; agenti mancanti in 3 casi su 6, agenti in più in 1), quindi la prima leva è far dichiarare l'incertezza dove l'omissione è probabile. `confidenza()` usa regole fisse e il contesto dell'hook la scrive quando non è alta. Il classificatore appreso, i segnali dai percorsi per ogni strato e il modello su menu chiuso restano fuori: servono circa cento casi veri.
+- **Verifica:** `catena_agenti.py --misura`: 2 esatte su 6, Jaccard 0,62 (invariati), esatte per confidenza alta 1/1, media 0/2, bassa 1/3; set d'oro 4 su 22 e macro-F1 358/2145 invariati; test della catena e dell'instradamento passano.
+- **Questioni aperte:** sei casi non dimostrano nulla; il falso allarme (catena esatta con confidenza bassa) è il messaggio del coordinatore senza lavoro. Lotti 3 e 4 sono nodi a parte; il modello su menu chiuso chiede card a Jfs dopo la misura.
