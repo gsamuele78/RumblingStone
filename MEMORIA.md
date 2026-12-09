@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): badge del README da 12 a 4 (tre dinamici e la… | in corso: PR non unita |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): `CONTRIBUTING.md` (la sezione del README spost… | in corso: PR non unita |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): audit del README contro GitHub Docs, standard-… | in corso: PR non unita |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: il cancello degli indirizzi della distribuzione gira in CI sull'albero c… | in corso: PR non unita |
@@ -97,7 +98,6 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, secondo seguito: la sveglia dichiara i thread senza nodo (`senza_nodo`,… | ✅ 225 test della sveglia; sul giro delle 05:53 del 6/12 16 thread senza nodo, 2 con proposta (R-015, R-051) e 14 da proporre; `--check-nodi` sul registro reale… |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo (b): undici nodi senza «Criteri:» ricevono i loro criteri eseguibi… | ✅ nodi con criteri da 25 a 36; cinque nodi al 100%, R-151 al 75% (la coda del thread non passa per difetti di un altro file della cartella), R-155 al 67%, R-15… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
 
 ## Le misure che si portano dietro
 

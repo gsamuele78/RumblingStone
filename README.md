@@ -11,16 +11,7 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 [![CI](https://github.com/gsamuele78/RumblingStone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gsamuele78/RumblingStone/actions/workflows/ci.yml)
 [![Release](https://github.com/gsamuele78/RumblingStone/actions/workflows/release.yml/badge.svg)](https://github.com/gsamuele78/RumblingStone/actions/workflows/release.yml)
 [![Ultimo rilascio](https://img.shields.io/github/v/release/gsamuele78/RumblingStone?label=rilascio&sort=semver)](https://github.com/gsamuele78/RumblingStone/releases)
-[![Keep a Changelog](https://img.shields.io/badge/changelog-Keep%20a%20Changelog-E05735)](CHANGELOG.md)
-[![SemVer](https://img.shields.io/badge/versioni-SemVer%202.0-blue)](https://semver.org/lang/it/)
-
-[![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)
 [![Testo: CC BY-NC-SA 4.0](https://img.shields.io/badge/testo-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
-[![Strumenti: MIT](https://img.shields.io/badge/strumenti-MIT-yellow)](LICENSES.md)
-[![OGL 1.0a](https://img.shields.io/badge/regole-OGL%201.0a-8B0000)](OGL.txt)
-[![D&D 3.5](https://img.shields.io/badge/sistema-D%26D%203.5-red)](skills/dnd-35-srd/SKILL.md)
-[![Dependabot](https://img.shields.io/badge/Dependabot-attivo-025E8C?logo=dependabot)](.github/dependabot.yml)
-[![Sigstore](https://img.shields.io/badge/rilasci-attestati%20Sigstore-6E40C9)](docs/how-to/RILASCIO.md)
 
 [Architettura](docs/explanation/ARCHITETTURA.md) ·
 [Indice dei documenti](docs/INDEX.md) ·

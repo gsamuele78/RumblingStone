@@ -58,6 +58,32 @@ dentro 19, Come funziona 19, Per iniziare 34, La campagna 61, I moduli
 autonomi 21, Documentazione 19, Il lavoro rimasto 36, Versioni e rilasci 13,
 Contribuire 23, Licenze 21.
 
+## I dodici badge
+
+Scelta di Jfs (2026-12-09): restano i badge che si aggiornano da soli, gli
+altri escono. «Dinamico» vuol dire che l'immagine la calcola GitHub o
+shields.io dallo stato vero del repo; «statico» che il testo è scritto a mano
+nell'indirizzo e può invecchiare senza che nessuno se ne accorga.
+
+| # | Badge | Tipo | Esito |
+|---|---|---|---|
+| 1 | CI | dinamico (stato del workflow `ci.yml` su main) | resta |
+| 2 | Release | dinamico (stato del workflow `release.yml`) | resta |
+| 3 | Ultimo rilascio | dinamico (shields.io, ultima release) | resta |
+| 4 | Keep a Changelog | statico | tolto; il changelog è nella barra dei link |
+| 5 | SemVer | statico | tolto |
+| 6 | Python 3.13 | statico, scritto a mano: non legge `requirements*.txt` | tolto; 3.13 è nel testo di «Per iniziare» |
+| 7 | Testo CC BY-NC-SA 4.0 | statico | **resta** come unico badge di licenza, perché Jfs ha chiesto la licenza fra i badge; è scritto a mano (GitHub non riconosce questa licenza da `LICENSE`), quindi va rivisto se la licenza cambia |
+| 8 | Strumenti MIT | statico | tolto; è nella tabella «Licenze» |
+| 9 | OGL 1.0a | statico | tolto; è nella tabella «Licenze» |
+| 10 | D&D 3.5 | statico | tolto; il sistema è già nel titolo |
+| 11 | Dependabot «attivo» | statico: dice «attivo» anche se il file smette di funzionare | tolto; il file è in `.github/dependabot.yml` |
+| 12 | Sigstore | statico | tolto; è nel paragrafo «Versioni e rilasci» |
+
+Dopo il taglio: 4 badge (tre dinamici e una licenza statica) invece di 12.
+Dependabot, Keep a Changelog e SemVer non sono più nominati nel testo del
+README; restano nei file che li provano.
+
 ## Che cosa regge
 
 - L'ordine segue a grandi linee standard-readme: che cos'è, come si parte,
@@ -101,8 +127,7 @@ In quest'ordine, ognuno come PR a parte, dopo il via di Jfs:
    (card posta). Prima serve la misura di R-081, che oggi non esiste
    (`misura_documentazione.py` assente): senza, il prima e il dopo sono solo
    conti a mano come quelli di questo file.
-3. Badge da 12 a circa 5: CI, rilascio, Python, licenza del testo, licenza
-   degli strumenti.
+3. Badge da 12 a 4 (fatto, per scelta di Jfs; vedi «I dodici badge»).
 
 Limiti dichiarati: i quattro README di confronto sono di prodotto o libreria,
 non di campagna; nessun repo di campagna D&D è stato letto.
