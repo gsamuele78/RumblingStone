@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-048, lotti 1 e 2 (parte): sei INFERRED di Fauci e del Signore della Guerra di… | in corso: PR non aperta |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-048, lotti 1 e 2: sei INFERRED di Fauci e del Signore della Guerra di Grimjaw… | in corso: PR non aperta |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-140, quarto seguito: `collega` non propone più numeri di nodo già presi;… | in corso: PR non unita; dopo il merge `--installa` della copia in /mnt e `--copia` nel giro |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-187: il cancello del push ritrova agenti chiamati e deroghe dal registro… | 🟡 in PR; MS-0362 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-184: ogni nodo dichiara la sua milestone (`Milestone:` su 151 nodi, 38 su una… | in corso: PR non aperta |
