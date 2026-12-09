@@ -8,6 +8,7 @@ quelli che ne difendono la credibilità.
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import unittest
@@ -737,3 +738,30 @@ class TestFattiNelReadmeFalsiPositivi(unittest.TestCase):
             for p in fuori:
                 self.assertIn("assente", p["reason"])
                 self.assertNotIn("ne ha 0", p["reason"])
+
+
+class TestJsonCompatto(unittest.TestCase):
+    """R-117, terzo lotto: `--sorgenti --json` elencava 1.708 percorsi
+    controllati, 125.579 byte che finivano nel contesto del thread."""
+
+    def corri(self, *extra):
+        return subprocess.run(
+            [sys.executable, "scripts/validate_docs.py", "--sorgenti", "--json", *extra],
+            cwd=ROOT, capture_output=True, text=True)
+
+    def test_sorgenti_json_conta_i_documenti_senza_elencarli(self):
+        esito = self.corri()
+        dati = json.loads(esito.stdout)
+        self.assertNotIn("docs", dati)
+        self.assertGreater(dati["docs_totali"], 1000)
+        self.assertIn("problems", dati)
+        self.assertLess(len(esito.stdout), 20_000)
+
+    def test_verbose_rimette_l_elenco(self):
+        dati = json.loads(self.corri("--verbose").stdout)
+        self.assertEqual(len(dati["docs"]), dati["docs_totali"])
+
+    def test_il_codice_d_uscita_non_cambia(self):
+        senza = subprocess.run([sys.executable, "scripts/validate_docs.py", "--sorgenti"],
+                               cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(self.corri().returncode, senza.returncode)

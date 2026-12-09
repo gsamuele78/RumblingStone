@@ -10687,6 +10687,13 @@
           "required": false,
           "default": false,
           "desc": "esce 1 se un bersaglio e' un archivio dichiarato"
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": 8,
+          "desc": "righe per elenco (norme, bersagli, rami); 0 = tutte. --check conta comunque ogni bersaglio"
         }
       ],
       "inputs": [
@@ -15670,7 +15677,7 @@
           "default": false,
           "choices": null,
           "repeatable": false,
-          "desc": "Rapporto machine-readable invece del testo."
+          "desc": "Rapporto machine-readable invece del testo. Con --sorgenti conta i documenti in docs_totali e li elenca solo con --verbose."
         },
         {
           "name": "--prossimo-adr",

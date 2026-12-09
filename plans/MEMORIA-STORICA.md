@@ -4191,3 +4191,16 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
+### MS-0359 · 2026-12-09 · R-117, terzo lotto: fase1 con un tetto, validate_docs --sorgenti --json senza l'elenco dei documenti
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** contesto uscita script tetto fase1 validate_docs json
+- **Origine:** coordinatore, 9/12 14:54, dopo la domanda di Jfs «ridurre il consumo di contesto è finito?».
+- **Testo:** `fase1.py` era il primo script per caratteri di uscita nelle trascrizioni (329.392 in 97 chiamate, massimo 19.339): ogni bersaglio con una riga in una matrice delle versioni stampava due righe, e su un glob d'arco erano 23. Ora `--limite N` (default 8) taglia l'elenco delle norme misurate, le voci ⛔/📜 dei bersagli e i file 🌿 dei rami, con «… e altri K (`--limite 0` per tutti)». `validate_docs.py --sorgenti --json` metteva in `docs` i 1.708 documenti controllati, 125.579 byte che nessun consumatore legge (nessun test né workflow usa quel campo): ora `docs_totali` e l'elenco solo con `--verbose`.
+- **Decisioni:** il tetto taglia la stampa, mai il conteggio: `--check` di `fase1` esce 1 anche se l'archivio è oltre il tetto. Senza `--sorgenti` il JSON di `validate_docs` tiene `docs` (tre file). Scartati con la misura `sincronia_giocato` (7 righe, 601 byte, media 1.906 caratteri a chiamata) e `misura_craft` (20-98 righe, ogni riga è un arco o una norma che la G2 chiede; il massimo di 12.261 viene da catene). Le tre PR del Visto (#715, #717, #718) usano anch'esse MS-0359: si rinumera al via.
+- **Verifica:** 13 test di `test_fase1.py` e 77 di `test_validate_docs.py` passati; i tre test nuovi del tetto e due dei tre del JSON erano rossi prima della modifica. `fase1.py "07_*/*.md"` 7.130 → 4.910 byte, `plans/INDEX.md` 2.945 invariato; `validate_docs.py --sorgenti --json` 125.579 → 67 byte, 125.602 con `--verbose`; `tools_manifest.py --check` verde.
+- **Questioni aperte:** la classifica è di una sola sandbox (454 trascrizioni) e il numero di `fase1` è di prima del tetto. Restano senza tetto `piano_ripresa` (102.306), `verifica_px` (58.150) e `stato_compito` (52.693): quarto lotto.

@@ -4250,6 +4250,10 @@
           "check": {
             "type": "boolean",
             "description": "esce 1 se un bersaglio e' un archivio dichiarato"
+          },
+          "limite": {
+            "type": "integer",
+            "description": "righe per elenco (norme, bersagli, rami); 0 = tutte. --check conta comunque ogni bersaglio"
           }
         },
         "required": [
@@ -6289,7 +6293,7 @@
           },
           "json": {
             "type": "boolean",
-            "description": "Rapporto machine-readable invece del testo."
+            "description": "Rapporto machine-readable invece del testo. Con --sorgenti conta i documenti in docs_totali e li elenca solo con --verbose."
           },
           "prossimo-adr": {
             "type": "boolean",
