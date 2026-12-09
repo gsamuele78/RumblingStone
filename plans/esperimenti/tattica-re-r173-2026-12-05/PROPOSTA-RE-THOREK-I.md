@@ -1,5 +1,7 @@
 # Re Thorek I contro Skullcrusher: scheda, Brynja, congegni, tattica (proposta per le card)
 
+> **SUPERATO da ARC07-DEF-4, A.5** (2026-12-09). Bozza di lavoro: il master ha le scelte di Jfs, qui i numeri non vanno riusati.
+
 Nodo R-173. Bozza di lavoro, non canone: nel master non è entrato niente. Marche: [SRD] letto su
 fonte; [CANONE] dal master o da Jfs; [INFERRED] calcolo mio, con la base; [CARD] aspetta la scelta di Jfs.
 Il re è l'antenato del 372, distinto da Re Thorek Hammerfist del 1372 (Jfs, 5/12, 13:13).
