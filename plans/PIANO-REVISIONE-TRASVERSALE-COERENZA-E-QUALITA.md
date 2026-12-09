@@ -1,15 +1,16 @@
 # PIANO DI REVISIONE TRASVERSALE — Rituale P3B · Mappe · Artefatti
 
-> **Stato (2026-12-09)**: 🟡 **~96%**. T1-T10 chiusi; T8 e T9 chiusi come
+> **Stato (2026-12-09)**: 🟡 **~98%**. T1-T10 chiusi; T8 e T9 chiusi come
 > superati con la card di Jfs del 27/11, l'SVG dei 16 narrativi di ARC-09
 > passa ai master ARC09-DEF (§5). **T9-bis** è fatto (#539, riga 429): i Doni di
 > Hella v1 sono usciti dai file vivi. Aperti: i tre rimandi al master P3B
 > archiviato (pagina della Collana, `campaign-premise.md`, `campaign-artifacts.md`)
 > e il residuo di **T10-h**, le immagini di Aegis Fang (stadi 0 e 1) e dei
 > Bracieri dormienti, che aspettano la commissione del DM insieme a P12 di
-> STATO-E-ORDINE §0. Il ~98% del 27/11 contava T9-bis come aperto e gli altri
-> due residui come chiusi; il ~96 è la cifra dell'audit del 30/11, in attesa
-> della conferma di Jfs (R-057). Verifica su `main` `21906369`. Le regole di §0 parlano del tavolo del 03/07
+> STATO-E-ORDINE §0. Il conto (R-057): 22 voci, 20 chiuse, T9-bis 7
+> sotto-voci su 8, T10-h 29 pagine su 36, quindi (20 + 7/8 + 29/36) / 22 =
+> 98,5%; con T8 e la chiusura di T9, superati, contati come aperti sarebbe
+> 94,0%. Il ~96 dell'audit del 30/11 non esce da nessun conto. Verifica su `main` `21906369`. Le regole di §0 parlano del tavolo del 03/07
 > («OGGI: ARC-07 P4 in corso»): da allora il P3B è stato giocato il 25/09, e
 > il giocato sta sul ramo di gruppo `campaign-group-rumblingstone` (ADR-0007,
 > ADR-0090).

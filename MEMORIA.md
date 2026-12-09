@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-057: l'intestazione di TRASVERSALE diceva ~98% e «restano due voci: T9-bis» m… | ✅ `grep -n "T9-bis"` sul piano non dà più «restano»; il ~98 non compare più nei tre file |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-057: l'intestazione di TRASVERSALE diceva ~98% e «restano due voci: T9-bis» m… | ✅ `grep -n "T9-bis"` sul piano non dà più «restano»; l'intestazione non dice più «restano due voci» |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-140, quarto seguito: `collega` non propone più numeri di nodo già presi;… | in corso: PR non unita; dopo il merge `--installa` della copia in /mnt e `--copia` nel giro |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-187: il cancello del push ritrova agenti chiamati e deroghe dal registro… | 🟡 in PR; MS-0362 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-184: ogni nodo dichiara la sua milestone (`Milestone:` su 151 nodi, 38 su una… | in corso: PR non aperta |

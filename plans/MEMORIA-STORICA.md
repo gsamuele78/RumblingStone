@@ -4255,7 +4255,7 @@ repo scritto con altre parole.
 - **Questioni aperte:** il giro di CONTROLLO-PROGRAMMATO.md deve passare `--copia /mnt/project-files/consumi/repo` a `rami_git.py` dopo il merge, e la copia della sveglia va reinstallata. Un numero preso da un ramo senza PR non si vede. La riga «Nodo:» ha oggi quattro regex (`piano_ripresa.py:1031`, `stato_compito.py:89`, `sveglia_coordinatore.py:1169`, `rami_git.py`): candidato a un rilevatore unico, fuori da questa PR. Il numero di questa voce è provvisorio: si rinumera al via, dopo la #732.
 
 
-### MS-0364 · 2026-12-09 · R-057: TRASVERSALE al ~96% e T9-bis non più «resta»
+### MS-0364 · 2026-12-09 · R-057: TRASVERSALE al ~98% misurato e T9-bis non più «resta»
 
 - **Data:** 2026-12-09
 - **PR:** —
@@ -4263,7 +4263,7 @@ repo scritto con altre parole.
 - **Nodo:** R-057
 - **Temi:** trasversale percentuale t9-bis intestazione index stato-e-ordine
 - **Origine:** coordinatore, 9/12: la percentuale giusta è ~96, non ~98 (questione aperta di MS-0263), e l'intestazione contraddiceva la riga 429.
-- **Testo:** l'intestazione del piano, la riga di `plans/INDEX.md` e la riga di `STATO-E-ORDINE-DEI-PIANI.md` dicono ~96%. T9-bis è fatto (#539); restano i 3 rimandi al master P3B archiviato (pagina della Collana, `campaign-premise.md`, `campaign-artifacts.md`) e le immagini di T10-h con P12.
-- **Decisioni:** il ~96 viene dall'audit del 30/11, non da una scelta registrata di Jfs; il criterio di chiusura del nodo la vuole di Jfs, quindi la conferma è chiesta al coordinatore.
-- **Verifica:** `grep -n "T9-bis"` sul piano non dà più «restano»; `~98` non compare più in piano, INDEX e STATO.
-- **Questioni aperte:** conferma della cifra da Jfs. Numero provvisorio, rinumerare al via.
+- **Testo:** l'intestazione del piano, la riga di `plans/INDEX.md` e la riga di `STATO-E-ORDINE-DEI-PIANI.md` dicono ~98%, misurato: 22 voci (T1..T10-h), 20 chiuse, T9-bis 7 su 8 sotto-voci, T10-h 29 pagine su 36, (20 + 7/8 + 29/36) / 22 = 98,5%. Con T8 e la chiusura di T9 (superati) contati come aperti: 94,0%. T9-bis è fatto (#539); restano i 3 rimandi al master P3B archiviato (pagina della Collana, `campaign-premise.md`, `campaign-artifacts.md`) e le immagini di T10-h con P12.
+- **Decisioni:** Jfs (9/12, cmsg_019sykApdKEBBe8D8NJyiFEGAFcFttFQv2XCTCMvRigcEA): «96% se è misurato e corretto ok». Il conto non dà 96, dà 98,5: vale la sua regola, la misura. Il ~96 dell'audit del 30/11 non si riproduce.
+- **Verifica:** `grep -n "T9-bis"` sul piano non dà più «restano»; l'intestazione non dice più «restano due voci».
+- **Questioni aperte:** nessuna sulla cifra. Numero provvisorio, rinumerare al via.
