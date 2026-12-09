@@ -4194,13 +4194,13 @@ repo scritto con altre parole.
 
 ### MS-0359 · 2026-12-09 · #695 entrata senza riga in changelog: Salto Fiammeggiante dopo l'atterraggio, poteri dei guanti sulla Cintura
 
-- **Data:** 2026-12-06
+- **Data:** 2026-12-09
 - **PR:** #695
 - **ADR:** —
 - **Nodo:** R-147
 - **Temi:** tordek artefatti salto-fiammeggiante bracieri cintura guanti canone
 - **Origine:** audit del 7/12 del coordinatore: la #695 non aveva né riga in `plans/CHANGELOG.md` né voce qui (il corpo diceva `MS: MS-NNNN`).
-- **Testo:** Il foglio `05b` riscrive la sezione sul Salto Fiammeggiante e la carica, calcolata sul monaco di Tordek (Guerriero 4 / Monaco 8, Forza 20). Due scelte di Jfs: l'attacco viene dopo l'atterraggio, senza caduta; il Salto Fiammeggiante non entra in una carica (si carica con Attacco in Salto). Canone di Jfs del 6/12: i poteri dei Guanti dell'Ogre (+2 Forza) e le cariche dei Guanti della Devastazione stanno sulla Cintura, lo slot Mani resta ai Bracieri. Allineate le schede `05`, `00` e `02`.
+- **Testo:** La #695 è entrata il 6/12. Il foglio `05b` riscrive la sezione sul Salto Fiammeggiante e la carica, calcolata sul monaco di Tordek (Guerriero 4 / Monaco 8, Forza 20). Due scelte di Jfs: l'attacco viene dopo l'atterraggio, senza caduta; il Salto Fiammeggiante non entra in una carica (si carica con Attacco in Salto). Canone di Jfs del 6/12: i poteri dei Guanti dell'Ogre (+2 Forza) e le cariche dei Guanti della Devastazione stanno sulla Cintura, lo slot Mani resta ai Bracieri. Allineate le schede `05`, `00` e `02`.
 - **Verifica:** `conformita_statblocchi.py --cancello-numeri` senza scarti nuovi; calcoli riletti da un verificatore indipendente. Non verificati sul libro: testi di Attacco in Salto, Calcio Volante e Calcio Rotante; bonus di potenziamento dei Bracieri sui colpi; colonna del 13°.
 - **Questioni aperte:** le cariche si spendono alla conferma del critico (scheda `05`), la PCGen le dichiara prima del tiro; restano le conferme di Roberto e il ramo di gruppo con il sincronizzatore.
 
