@@ -4192,7 +4192,7 @@ repo scritto con altre parole.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
 
-### MS-???? · 2026-12-09 · R-082: audit del README contro gli standard e regola delle fonti lette
+### MS-0359 · 2026-12-09 · R-082: audit del README contro gli standard e regola delle fonti lette
 
 - **Data:** 2026-12-09
 - **PR:** —
