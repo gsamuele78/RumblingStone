@@ -2949,6 +2949,109 @@ def psionici(p: Path) -> "tuple[list[dict], list[dict]]":
     return viol, nv
 
 
+#: Warlock e Swordsage (ADR-0126, lotto 9, seconda parte). Il livello si legge solo se è scritto accanto al nome della classe.
+_WARLOCK_LIV = re.compile(r"\bWarlock\b\s*\(?\s*(\d{1,2})\b(?!\s*(?:d\d|\*|°\s*(?:di|del)\s*\w+\s+livello\b))", re.I)
+_SWORDSAGE_LIV = re.compile(r"\bSwordsage\b\s*\(?\s*(\d{1,2})\b(?!\s*d\d)", re.I)
+_BLAST = re.compile(r"Eldritch Blast\b[^0-9+\n]{0,12}?(\d{1,2})d6", re.I)
+_BLAST_BASE = re.compile(r"Danno Base\W{0,6}(\d{1,2})d6", re.I)
+_INVOCAZIONI = re.compile(r"Invocazioni Known\s*\((\d{1,2})\s+totali|Invocazioni (?:Known|conosciute)\s*:\**\s*(\d{1,2})\b(?!\s*d)|\b(\d{1,2})\s+invocazioni\s+conosciute", re.I)
+#: ciò che cambia i dadi o le invocazioni oltre alla tabella (classi di prestigio del Warlock): la scheda non si giudica
+_INVOCAZIONI_IN_PIU = re.compile(r"Eldritch (?:Disciple|Master|Knight)|Hellfire|Dragonfire Adept|Mortal Hunter", re.I)
+#: i talenti che danno invocazioni in più: il conto delle invocazioni non si chiude, i dadi sì
+_INVOCAZIONI_TALENTO = re.compile(r"Extra Invocation|Invocazione Extra|Invocazione Aggiuntiva", re.I)
+
+
+def invocazioni(p: Path) -> "tuple[list[dict], list[dict]]":
+    """Dadi di eldritch blast e invocazioni conosciute del Warlock, manovre dello Swordsage (ADR-0126, lotto 9).
+
+    Regola `numero.invocazioni.warlock`: i dadi di eldritch blast e le invocazioni conosciute scritti
+    sono quelli della tabella del Warlock al livello della scheda (Complete Arcane; due fonti concordi,
+    dndtools e realmshelps). Senza tolleranza (D-A). Non si giudicano, e vanno fra i non verificabili:
+    più livelli di Warlock diversi nel file, un talento o una classe di prestigio che cambiano i dadi o
+    le invocazioni (Extra Invocation, Eldritch Disciple…), i numeri «era:» e le note. Lo Swordsage ha una
+    sola fonte per manovre e stanze: ogni livello scritto è un non verificabile dichiarato, mai giudicato."""
+    from dmcore import sistemi as S
+    testo = p.read_text(encoding="utf-8", errors="replace")
+    try:
+        dati = S.dati(VT.sistema_di(p, testo), "creature.invocazioni")
+    except S.ErroreSistemi:
+        return [], []
+    righe = testo.splitlines()
+    viol, nv = [], []
+
+    def nota(i: int, perche: str, regola: str = "numero.invocazioni.warlock", fonte: str = "srd-3.5-complete-arcane") -> None:
+        nv.append({"file": VT_rel(p), "riga": i + 1, "verifica": "invocazioni", "regola": regola, "fonte": fonte,
+                   "testo": perche})
+
+    for i, riga in enumerate(righe):
+        m = _SWORDSAGE_LIV.search(riga)
+        if m and not _in_blocco_era(righe, i) and not riga.lstrip().startswith(">"):
+            nota(i, f"Swordsage {m.group(1)}: manovre conosciute, pronte e stanze hanno una sola fonte (dndtools), non si giudicano",
+                 "numero.invocazioni.swordsage", "srd-3.5-tome-of-battle")
+    livelli = {}
+    for i, riga in enumerate(righe):
+        if _in_blocco_era(righe, i) or riga.lstrip().startswith(">") or riga.lstrip().startswith("#"):
+            continue
+        for m in _WARLOCK_LIV.finditer(riga):
+            livelli.setdefault(int(m.group(1)), i)
+    d = dati["warlock"]
+    letture, in_codice = [], False
+    for i, riga in enumerate(righe):
+        if riga.lstrip().startswith("```"):
+            in_codice = not in_codice
+            continue
+        if not re.search(r"Eldritch Blast|Invocazioni Known|invocazioni\s+conosciute|Danno Base", riga, re.I):
+            continue
+        if in_codice or _in_blocco_era(righe, i):
+            continue
+        if riga.lstrip().startswith(">") or re.search(r"\b(?:gp|mo)\b", riga):
+            if re.search(r"Eldritch Blast\W{0,12}\d+d6|Invocazioni Known\s*\(\d", riga, re.I):
+                nota(i, "dadi o invocazioni del Warlock in una nota o in una riga di tesoro: non si leggono")
+            continue
+        if re.search(r"per \d+ livell|ogni \d+ livell|\+\s*\d+d6(?!\s*(?:di\s+)?(?:fuoco|freddo|elettric|acido|sonic|energia|fire|cold|acid|electric))|\(CL|\bRing\b|\bAnello\b|Bastone|\bStaff\b|Essence|Danno Base.*\b(?:arma|spad|ascia)",
+                     riga, re.I) and not _BLAST_BASE.search(riga):
+            if re.search(r"Eldritch Blast", riga, re.I) and re.search(r"\d+d6", riga):
+                nota(i, "eldritch blast con un oggetto, una formula o più termini nella riga: non è la sola tabella del Warlock")
+            continue
+        trovato = False
+        for rx, cosa in ((_BLAST, "blast"), (_BLAST_BASE, "blast")):
+            for m in rx.finditer(riga):
+                if rx is _BLAST_BASE and not re.search(r"Warlock|Eldritch", riga, re.I):
+                    continue
+                letture.append((i, cosa, int(m.group(1)))); trovato = True
+        for m in _INVOCAZIONI.finditer(riga):
+            letture.append((i, "invocazioni", int(next(g for g in m.groups() if g)))); trovato = True
+        if not trovato and re.search(r"Eldritch Blast.*\d+d6|Invocazioni\s+(?:Known|conosciute)\W*\d", riga, re.I):
+            nota(i, "dadi o invocazioni del Warlock scritti in una forma che la lettura non conosce")
+    if not letture:
+        return viol, nv
+    if not livelli:
+        for i, cosa, n in letture:
+            nota(i, f"{cosa} {n}: il livello di Warlock non si legge")
+        return viol, nv
+    if len(livelli) > 1 or _INVOCAZIONI_IN_PIU.search(testo):
+        for i, cosa, n in letture:
+            nota(i, f"{cosa} {n}: nel file i livelli di Warlock sono {sorted(livelli)} o c'è una classe o un talento che cambia i "
+                    f"dadi o le invocazioni: il livello non è uno solo")
+        return viol, nv
+    (liv,) = livelli
+    if not 1 <= liv <= 20:
+        for i, cosa, n in letture:
+            nota(i, f"{cosa} {n}: livello di Warlock {liv} fuori dalla tabella")
+        return viol, nv
+    attesi = {"blast": d["blast"][liv - 1], "invocazioni": d["invocazioni_conosciute"][liv - 1]}
+    for i, cosa, n in letture:
+        if cosa == "invocazioni" and _INVOCAZIONI_TALENTO.search(testo):
+            nota(i, f"invocazioni conosciute {n}: il file ha un talento che dà invocazioni in più, il conto non si chiude")
+            continue
+        if n != attesi[cosa]:
+            nome = "dadi di eldritch blast" if cosa == "blast" else "invocazioni conosciute"
+            viol.append({"file": VT_rel(p), "riga": i + 1, "verifica": "invocazioni", "fonte": "srd-3.5-complete-arcane",
+                         "regola": "numero.invocazioni.warlock", "atteso": attesi[cosa], "ha": n,
+                         "testo": f"{nome} {n}, la tabella del Warlock {liv} dà {attesi[cosa]}"})
+    return viol, nv
+
+
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -2994,10 +3097,11 @@ def main(argv: "list[str] | None" = None) -> int:
         lv, ln = linguaggi(p)
         rv, rn = ricchezza(p)
         sv, sn = psionici(p)
+        wv, wn = invocazioni(p)
         lette += bool(tv or tn or ti or nvv or nn or av or an or iv or inn or cv or cn or dv or dn or mv or mn
                       or pv or pn or L.leggi(p))
-        viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv
-        nv += tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn
+        viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv + wv
+        nv += tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn
     if a.json:
         json.dump({"schede": lette, "violazioni": viol, "non_verificabili": nv}, sys.stdout,
                   ensure_ascii=False, indent=1)

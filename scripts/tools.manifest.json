@@ -14017,6 +14017,11 @@
           "path": "sistemi/dnd35/dati/psionici.toml",
           "kind": "text",
           "required": true
+        },
+        {
+          "path": "sistemi/dnd35/dati/invocazioni.toml",
+          "kind": "text",
+          "required": true
         }
       ],
       "outputs": [
@@ -14053,6 +14058,7 @@
           "creature.costruzione",
           "creature.gradi",
           "creature.incantatori",
+          "creature.invocazioni",
           "creature.liste_incantesimi",
           "creature.prestigio",
           "creature.psionici",
@@ -14068,7 +14074,8 @@
       "ci_smoke": "python3 scripts/verifica_talenti.py --help",
       "tests": [
         "scripts/tests/test_verifica_talenti.py",
-        "scripts/tests/test_psionici.py"
+        "scripts/tests/test_psionici.py",
+        "scripts/tests/test_invocazioni.py"
       ],
       "docs": [
         "plans/adr/ADR-0124-le-regole-si-verificano-in-python-e-l-llm-riceve-regola-e-controesempio.md"
