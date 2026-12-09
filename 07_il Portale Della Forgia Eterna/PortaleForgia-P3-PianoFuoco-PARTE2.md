@@ -1,6 +1,8 @@
 <!-- revisione-testo: r1 · 2026-10-03 -->
 # IL PORTALE DELLA FORGIA ETERNA
 
+> ⚠️ **Turni simulati con l'Eldritch Blast di Artemis a 8d6** (7d6 base). Dal 9/12 la base di Artemis è 6d6 (7d6 con la Benedizione, ~25 danni): i punti ferita dei bersagli e gli esiti «UCCISO» qui sotto non sono stati ricalcolati. Sono un esempio di svolgimento, non una regola; a tavolo valgono i numeri della scheda.
+
 ## PARTE 3 - Piano Elementale del Fuoco (PARTE 2/2 - COMPLETAMENTO)
 
 ### Avventura D&D 3.5 - Livello 13 - Forgotten Realms
@@ -271,8 +273,8 @@ Aggirare isola senza farsi vedere:
 
 - Azione: Eldritch Blast vs Salamandra (distanza 18m)
 - Attacco: +16 ranged touch vs Touch AC 11 = HIT automatico
-- Danno: 7d6 (6d6 base +1d6 fuoco Benedizione) = ~25 danni
-- Salamandra HP: 90 -25 = **65 HP**
+- Danno: 8d6 (7d6 base +1d6 fuoco Benedizione) = ~28 danni
+- Salamandra HP: 90 -28 = **62 HP**
 - **Salamandra RI 17:** Artemis CL 13, check 1d20+13 vs 17 = serve 4+, ~85% successo
   - Assumendo supera RI
 
@@ -287,7 +289,7 @@ Aggirare isola senza farsi vedere:
     - Terzo +7: Serve 13+, ~40% = possibile
     - Quarto +2: Serve 18+, ~15% = improbabile
   - **Totale danni:** ~18-27 HP
-  - Salamandra HP: 65 -20 (media) = **45 HP**
+  - Salamandra HP: 62 -20 (media) = **42 HP**
 
 **Thorik:**
 
@@ -315,8 +317,8 @@ Aggirare isola senza farsi vedere:
 **Artemis:**
 
 - Eldritch Blast vs Salamandra
-- HIT, 7d6 = ~25 danni
-- Salamandra HP: 45 -25 = **20 HP** (GRAVEMENTE FERITA)
+- HIT, 8d6 = ~28 danni
+- Salamandra HP: 42 -28 = **14 HP** (GRAVEMENTE FERITA)
 
 **Tordek:**
 
@@ -642,7 +644,7 @@ Schiavi menzionarono "Canto Ignan Primordiale calma guardiano?"
 - **Azione Standard:** Eldritch Blast vs Elementale
   - Attacco: +16 ranged touch vs Touch AC 13 = HIT facile
   - **RI 10:** Elementale NO RI (errore mio sopra, Anziano no RI)
-  - Danno: 7d6 = ~25 danni
+  - Danno: 8d6 = ~28 danni
   - Elementale HP: 228 -28 = **200 HP**
 
 **Tordek:**
@@ -694,7 +696,7 @@ Schiavi menzionarono "Canto Ignan Primordiale calma guardiano?"
 **Artemis:**
 
 - Eldritch Blast
-- Danno: 7d6 = ~25
+- Danno: 8d6 = ~28
 - Elementale: 148 -28 = **120 HP**
 
 **Tordek:**
@@ -735,7 +737,7 @@ Schiavi menzionarono "Canto Ignan Primordiale calma guardiano?"
 
 - **Movimento:** Avvicina (entro 30m Altare)
 - **Azione:** Eldritch Blast
-- Danno: 7d6 = ~25
+- Danno: 8d6 = ~28
 - Elementale: 122 -28 = **94 HP**
 
 **Tordek:**
@@ -773,8 +775,8 @@ Schiavi menzionarono "Canto Ignan Primordiale calma guardiano?"
 **Artemis:**
 
 - Eldritch Blast
-- Danno: 7d6 = ~25
-- Elementale: 42 -25 = **17 HP** (QUASI MORTO!)
+- Danno: 8d6 = ~28
+- Elementale: 42 -28 = **14 HP** (QUASI MORTO!)
 
 **Tordek (76 HP):**
 

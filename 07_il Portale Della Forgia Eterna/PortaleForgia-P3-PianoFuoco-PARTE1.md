@@ -1,5 +1,7 @@
 <!-- revisione-testo: r1 · 2026-10-03 -->
 # IL PORTALE DELLA FORGIA ETERNA
+
+> ⚠️ **Turni simulati con l'Eldritch Blast di Artemis a 8d6** (7d6 base). Dal 9/12 la base di Artemis è 6d6 (7d6 con la Benedizione, ~25 danni): i punti ferita dei bersagli e gli esiti «UCCISO» qui sotto non sono stati ricalcolati. Sono un esempio di svolgimento, non una regola; a tavolo valgono i numeri della scheda.
 ## PARTE 3 - Piano Elementale del Fuoco
 ### Avventura D&D 3.5 - Livello 13 - Forgotten Realms
 
@@ -494,8 +496,8 @@ Elementali sono territoriali ma non malvagi. Attaccano intrusi per proteggere re
 **Artemis:**
 - Azione: Eldritch Blast vs E1 (più vicino)
 - Attacco: +16 ranged touch
-- Danno: 7d6 (6d6 base +1d6 fuoco Benedizione) = ~25 danni
-- Risultato: E1 UCCISO (26 HP: tiro nella media alta, 7d6 fa in media 24,5)
+- Danno: 8d6 (7d6 base +1d6 fuoco Benedizione) = ~28 danni
+- Risultato: E1 UCCISO istantaneamente (26 HP)
 
 **Elementali (3 rimasti):**
 - E2: Muove + attacca Thorik
@@ -544,7 +546,7 @@ Elementali sono territoriali ma non malvagi. Attaccano intrusi per proteggere re
 **Artemis:**
 - Eldritch Blast vs E4 (ancora in mischia con lui)
 - Attacco: +16 touch, hit facile
-- Danno: 7d6 = E4 UCCISO
+- Danno: 8d6 = E4 UCCISO
 
 **E3 (Fugge):**
 - Azione: Corsa x4 (60m) verso geyser
@@ -765,7 +767,7 @@ Tre **Mephit Magma** (Small Outsiders) vivono nel fiume. Vedono party come intru
 - **Assumendo SUCCESSO:** Mantiene equilibrio
 - **Azione:** Eldritch Blast vs M3 (vicino)
   - Attacco: +16 ranged touch, hit facile
-  - Danno: 7d6 = ~25 danni
+  - Danno: 8d6 = ~28 danni
   - M3 HP: 19 → M3 **UCCISO**
 
 **Tordek:**
@@ -805,7 +807,7 @@ Tre **Mephit Magma** (Small Outsiders) vivono nel fiume. Vedono party come intru
   - CD 15: Artemis ha +3, serve 12+ = ~50%
   - **Assumendo SUCCESSO**
 - Azione: Eldritch Blast vs M1
-  - Hit, 7d6 = M1 **UCCISO**
+  - Hit, 8d6 = M1 **UCCISO**
 
 **Tordek:**
 - Automatico attraversa resto ponte (Monaco veloce)
