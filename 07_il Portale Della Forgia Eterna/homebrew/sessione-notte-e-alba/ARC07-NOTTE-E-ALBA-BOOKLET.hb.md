@@ -5865,7 +5865,7 @@ duello. Le wyvern no: non vedono gli invisibili, li fiutano entro 9 m.
 | **In volo, visibili** | dove sono loro, se lo intercettano prima della fortezza; altrimenti la porta | **La quota è sua.** Vola a 45 m, loro a 18 (12 in armatura media o pesante): decide lui quando ingaggiare, e sta sempre più in alto. **Il soffio** in linea sui volanti allineati. ***Dissolvi magie* ad area**, solo su chi in aria lo minaccia: chi lancia incantesimi o deflagra, chi porta un barile. I nani in volo che non lo raggiungono li lascia stare, perché a terra tornerebbero utili. Raggio 6 m, gittata 51 m, prova d20+7: contro il *volare* della pozione (CD 16) riesce 6 volte su 10, contro l'invisibilità comprata (CD 14) 7 su 10, contro quella del re (incantatore di 12°, CD 23) 1 su 4. La forma selvatica di Hella è soprannaturale e non si dissolve; per le Ali d'Ombra dell'Anello di Artemis decide il DM, perché la scheda dell'Anello non lo dice. **Chi perde il volo** scende di 18 m a round per 1d6 round e atterra illeso se tocca terra in tempo; altrimenti cade per il resto, 1d6 ogni 3 m (SRD, *volare*). Sopra la piana scende in mezzo all'orda. ***Lentezza*** (Volontà CD 17, gittata 12 m) su chi lo insegue. ***Virare*** per tornare sulla stessa linea. Le **wyvern** su chi vola, come scritto. Non si ferma in aria: *Fluttuare* resta per la prima paura |
 | **In volo, invisibili** | come sopra | con *vedere invisibilità* già addosso li vede come visibili, e vale la riga sopra. Il nome gridato li trova comunque: *colpo accurato* ignora l'occultamento |
 | **Con il corno rubato** | dov'è il corno | come «Se suonano loro il corno rubato» (Scena 6): va prima su chi lo tiene |
-| **Non ci sono**: ancora nel campo, dispersi, colti fuori dall'alba | dietro la porta | fa il suo lavoro. Due colpi mettono a terra il re, stabile (il re non muore; ⚠ card aperta su G2-08, «Il re» e A.5). La porta cede: su M7-B vale la riga «0 successi» della Scena 10, sei quadretti di terreno difficile e due nani a terra. Quando i PG arrivano il duello comincia dove sono, e il drago non è sorpreso |
+| **Non ci sono**: ancora nel campo, dispersi, colti fuori dall'alba | dietro la porta | fa il suo lavoro. Due colpi mettono a terra il re, stabile (il re non muore; G2-08 vale come regola di scena, A.5). La porta cede: su M7-B vale la riga «0 successi» della Scena 10, sei quadretti di terreno difficile e due nani a terra. Quando i PG arrivano il duello comincia dove sono, e il drago non è sorpreso |
 
 #### 🧠 Quando il tavolo fa una cosa che qui non è scritta — come ragiona il drago
 
@@ -7060,11 +7060,10 @@ delle gru.
 | Trovare i cavi | Cercare CD 25; la percezione cieca sente i cavi stesi, non gli argani nelle fosse coperte | — |
 
 I numeri della tabella sono `[INFERRED — I numeri del congegno vanno bene così?; base: SRD come scritto nella colonna, bozza R-173]`.
-Punti del congegno ancora in card (n. 10-13 in «Le card aperte di A.5»):
+Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di A.5»):
 
-- ⚠ **Il tetto di +4 all'aiuto** non è nell'SRD, che non mette un tetto per le
-  prove di caratteristica. È una regola del DM, e va detta al tavolo
-  `[INFERRED — card aperta: si tiene il tetto di +4 per argano?; base: SRD, Aiutare un altro]`.
+- **Il tetto di +4 all'aiuto** non è nell'SRD, che non mette un tetto per le
+  prove di caratteristica. È una regola del DM, e va detta al tavolo.
 - **La scala di discesa**. Il drago
   agganciato parte da 19,5 m e perde 6,5 m di tetto per argano vinto: 13 m, 6,5 m,
   a terra al terzo. Servono tutti e tre gli argani, e a parità di d20 vince il
@@ -7109,16 +7108,13 @@ media 40, Riflessi CD 31: il re si salva solo con il 20 (5%). La protezione di
 Brynja assorbe 108 danni: due soffi medi (80) e 28 del terzo, che ne passa 12
 `[INFERRED — Il regolista conferma questi danni medi?; base: attacchi e soffio di A.1-bis contro la CA del re]`.
 
-⚠ **G2-08, card aperta.** Il canone resta questo: due colpi del drago mettono
+**G2-08 vale come regola di scena**. Due colpi del drago mettono
 a terra il re, stabile, e uno solo se è già a 8 pf (Scena 10)
-. Con la scheda di A.5 i numeri non tornano
-con nessuna lettura: con 143 pf due morsi (circa 40) non lo fermano; con 173
-pf nemmeno due attacchi completi (circa 172, e non entrano tutti) lo mettono
-a terra con certezza, e la protezione di Brynja assorbe i soffi. Le strade
-sono tre, e la scelta è del DM: tenere G2-08 come regola di scena, sopra i pf
-della scheda (consigliata: è il canone e non chiede conti al tavolo); contare
-i pf veri e lasciare G2-08 al re senza Brynja; oppure abbassare i pf del re
-`[INFERRED — card aperta: G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano i pf del re?; base: pf del re qui sopra e danni di A.1-bis]`.
+. Vale sopra i pf della scheda di A.5, che
+altrimenti non tornano: con 143 pf due morsi (circa 40) non lo fermano, e la
+protezione di Brynja assorbe i soffi. Il re e il gruppo feriscono Skullcrusher
+normalmente, con pf veri; solo le ferite inferte con Aegis Fang contano come
+ferite ancestrali.
 
 **La tattica, round per round.** Nella serata del 2026-12-05 il drago entra
 nella scena del re a **230 pf**: 337 meno i tre colpi di Artemis (21, 52 e
@@ -7161,11 +7157,11 @@ attuale». Ogni card ha la sua marca nel punto indicato.
 | 7 | ~~Argani, baliste e re stanno dove li mette la mappa?~~ **Chiusa**: li piazza il DM sulla mappa reale | sì | A.5, «Il congegno» |
 | 8 | I numeri del congegno vanno bene? **Verificata dal regolista** con una correzione: il +4 è un tetto del DM, non SRD | la tabella del congegno | A.5, dopo la tabella |
 | 9 | Il regolista conferma i danni medi del drago contro il re? **Verificata dal regolista**: CD del soffio del Vecchio 31 (10 + ½ × 25 HD + Cos 25 = +7, più 2 di Capacità Focalizzata, già nel blocco) | quelli di «Il drago contro il re» | A.5, «Il drago contro il re» |
-| 10 | Si tiene il tetto di +4 per argano? | sì, detto al tavolo | A.5, elenco del congegno |
+| 10 | ~~Si tiene il tetto di +4 per argano?~~ **Chiusa**: sì, detto al tavolo | sì | A.5, elenco del congegno |
 | 11 | ~~A terra con due argani vinti o con tre?~~ **Chiusa**: 6,5 m per argano, a terra con tre | tetto = 19,5 − 6,5 × vittorie | A.5, elenco del congegno |
 | 12 | Che scheda usano le guardie reali? Fonte trovata: `_ARCHIVIO/PortaleForgia-P5-DEFINITIVO-PARTE1.md` r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); scheda numerica costruita in A.5, numeri INFERRED dove la fonte tace (equipaggiamento, talenti) | Grr 10-12, scheda costruita | A.5, elenco del congegno |
 | 13 | ~~Si tiene «Drakh gorûn»?~~ **Chiusa**: comando in nanico, segnale solo alla picchiata | sì | A.5, elenco del congegno |
-| 14 | G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano? | G2-08 vale (consigliata) | A.5, «G2-08, card aperta» |
+| 14 | ~~G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano?~~ **Chiusa**: G2-08 vale come regola di scena | G2-08 vale | A.5, «G2-08, card aperta» |
 | 15 | Quando avanza il re? | **Chiusa**: al corno | Scena 11, «Ordine di scena col re» |
 | 16 | ~~Artemis vede l'aura dell'*armatura magica*?~~ **Chiusa**: da regola, solo se si concentra (tre round); finora non l'ha mai fatto | non la vede | A.5, «Che cosa vede Artemis» |
 
