@@ -3704,7 +3704,7 @@ quello che cambia davvero.
   La scheda del re, quella di Brynja, il congegno e i numeri round per round
   sono in A.5. Che cosa possono i PG che volano o saltano: «PG che volano o
   saltano», più sotto. I due box qui sotto sono la versione 3, scelta dal DM
-  `[CANONE — DM 2026-12-09]`<!-- apparato --> (bozza in
+  `[CANONE — DM 2026-12-05, 13:42]`<!-- apparato --> (bozza in
   `plans/esperimenti/tattica-re-r173-2026-12-05/BOX-SFIDA-DEL-RE-V3.md`)<!-- /apparato -->.
 
 > **Read-aloud (Mercer lead, Casa di Davide support) — la sfida del re.** *Il re
@@ -3730,7 +3730,7 @@ quello che cambia davvero.
   passata verso il cortile e prima che tiri. Se il drago resta in quota e soffia
   da lontano, la riga non si legge: il grido aspetta la picchiata vera.
 - **Azione immediata: parlare e posizionarsi.** Con un'azione immediata il re grida
-  e si mette in posizione (L13), nel turno del drago `[CANONE — DM 2026-12-09]`.
+  e si mette in posizione (L13), nel turno del drago `[CANONE — DM 2026-12-05, 13:42]`.
   ⚠ **Non SRD**: nell'SRD l'azione immediata vale una per round, consuma l'azione
   veloce del round dopo e serve a incantesimi e capacità che la prevedono;
   parlare è un'azione gratuita `[SRD: Action Types]`.
@@ -3744,7 +3744,7 @@ quello che cambia davvero.
   un'informazione di gioco. Se il tavolo o il DM non lo vogliono, il re grida in
   italiano: *«Agli argani!»*
   `[INFERRED — il grido di ripiego è «Agli argani!»?; base: il grido è il segnale degli argani, A.5]`.
-- **Il re sa dell'acido** `[CANONE — DM 2026-12-09]`. Gli scout gli hanno detto
+- **Il re sa dell'acido** `[CANONE — DM 2026-12-05, 13:42]`. Gli scout gli hanno detto
   del soffio, e per questo lo chiama «sputa-acido» e «fiato di palude»; è il
   motivo della protezione dall'acido che Brynja gli lancia prima dell'alba (A.5).
 - I due box non hanno numeri né regole: protezioni, assorbimento e prove stanno
