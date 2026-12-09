@@ -4266,3 +4266,15 @@ repo scritto con altre parole.
 - **Decisioni:** una pagina fuori sitemap si aggiunge a mano e con il motivo; non si scandisce l'indice a tappeto, perché l'indice ha anche collegamenti rotti (il Lord of Tides, R-213).
 - **Aperte:** la tabella dei livelli e i privilegi del Ninja non sono nei dati (solo numeri di classe). Il numero MS è provvisorio: si rinumera al via.
 
+### MS-0365 · 2026-12-09 · R-213: il Lord of Tides entra nelle classi dei manuali, l'indice di dndtools ha un collegamento rotto
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-213
+- **Temi:** lord-of-tides classi-manuali dndtools estrai_classi sandstorm collegamento-rotto fuori-sitemap
+- **Origine:** coordinatore, richiesta di Jfs del 9/12 («la classe di prestigio Lord of Tides … un'altra PR»).
+- **Testo:** il Lord of Tides mancava (281 classi di prestigio su 282) perché né la sitemap né il collegamento dell'indice portano alla pagina: l'indice punta a `prestigeSand/lordofTides.html` (404), la pagina vera è `lordOfTides.html` (200, trovata cambiando la maiuscola). Ora `FUORI_SITEMAP` la elenca e `classi_manuali.toml` ha la voce (d8, BAB 3/4, Tempra e Volontà, 4 punti, 10 livelli); le altre 659 voci sono identiche.
+- **Decisioni:** solo i numeri di classe, come per tutte le classi dei manuali (ADR-0124 §8). I requisiti di ingresso stanno nella pagina (Sopravvivenza 8, Scorpion's Resolve, incantesimi divini di 2° grado) ma `prestigio.toml` viene da PCGen, che non ha la classe: non si leggono dalla pagina in questa PR.
+- **Aperte:** requisiti di ingresso, tabella dei livelli, privilegi. Altri collegamenti rotti dell'indice non sono stati cercati. Il numero MS è provvisorio: si rinumera al via.
+
