@@ -4191,3 +4191,17 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
+
+### MS-0359 · 2026-12-09 · R-072: tre piani di mappe e script chiusi con la prova, AUTOMAZIONE-STATO-SESSIONI resta aperto
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0117
+- **Nodo:** R-072
+- **Temi:** chiusura piani render-mappe import-ultraclear audit-scripts automazione-stato-sessioni milestone-1.5.0
+- **Origine:** il coordinatore, 9/12, sul nodo R-072 dell'audit del 30/11.
+- **Testo:** PIANO-RENDER-MAPPE-FEDELTA-DETTAGLI, PIANO-IMPORT-ULTRACLEAR-ASCII-TO-JSON e PIANO-AUDIT-SCRIPTS-QUALITA-E-CONTRATTI passano a «✅ completo» in testa al piano, in INDEX (100%) e in CHANGELOG. I residui sono condizioni scritte, non lavoro aperto: i callout ancorati di RENDER aspettano «un caso vero» (Jfs, 13/11); il gancio `--json-report` di IMPORT è dell'editor visuale (PIANO-EDITOR-VISUALE-MAPPE, §8 ed E5); shellcheck bloccante e convertitori con i test di AUDIT sono criteri della milestone v1.5.0 (`shellcheck-bloccante`, `convertitori-test` in `plans/milestone.json`).
+- **Decisioni:** PIANO-AUTOMAZIONE-STATO-SESSIONI non si chiude: manca il collaudo di `dm.py session end` su una sessione vera, e l'ultima sessione sul ramo di gruppo è la 6 del 20/11, niente del 30/11. Il nodo R-072 resta `[ ]` con la nota «3 piani su 4». Le voci ⬜ del gancio e della migrazione in INDEX (IMPORT) sono passate a ✅ con la data, non cancellate.
+- **Verifica:** il 9/12 `render_map_svg.py --strict --tutti-i-master` esce 0; `validate_maps.py` dà 73 SVG in 10 cartelle e 47 master, tutti allineati; `tools_manifest.py --check` dà 176 tool conformi, 0 warning; pytest su `test_import_ultraclear.py`, `test_contratti_mappe.py` e `test_tools_manifest.py` 32 passati; `test_tools_manifest.py` e `test_determinism.py` 11 passati. Il «70/70 test» del 24/7 non si è potuto riprodurre come cifra e non è stato ripetuto come misura attuale.
+- **Questioni aperte:** AUTOMAZIONE-STATO-SESSIONI aspetta la card di Jfs per il collaudo di `session end`. In CI shellcheck resta non bloccante (`.github/workflows/ci.yml`, righe 79-81 e 970-972) fino alla 1.5.0. `validate_maps.py` non ha `--strict`: il controllo rigido sta in `render_map_svg.py`.
