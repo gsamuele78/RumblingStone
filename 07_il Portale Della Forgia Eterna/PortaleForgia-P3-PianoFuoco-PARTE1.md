@@ -494,8 +494,8 @@ Elementali sono territoriali ma non malvagi. Attaccano intrusi per proteggere re
 **Artemis:**
 - Azione: Eldritch Blast vs E1 (più vicino)
 - Attacco: +16 ranged touch
-- Danno: 8d6 (7d6 base +1d6 fuoco Benedizione) = ~28 danni
-- Risultato: E1 UCCISO istantaneamente (26 HP)
+- Danno: 7d6 (6d6 base +1d6 fuoco Benedizione) = ~25 danni
+- Risultato: E1 UCCISO (26 HP: tiro nella media alta, 7d6 fa in media 24,5)
 
 **Elementali (3 rimasti):**
 - E2: Muove + attacca Thorik
@@ -544,7 +544,7 @@ Elementali sono territoriali ma non malvagi. Attaccano intrusi per proteggere re
 **Artemis:**
 - Eldritch Blast vs E4 (ancora in mischia con lui)
 - Attacco: +16 touch, hit facile
-- Danno: 8d6 = E4 UCCISO
+- Danno: 7d6 = E4 UCCISO
 
 **E3 (Fugge):**
 - Azione: Corsa x4 (60m) verso geyser
@@ -765,7 +765,7 @@ Tre **Mephit Magma** (Small Outsiders) vivono nel fiume. Vedono party come intru
 - **Assumendo SUCCESSO:** Mantiene equilibrio
 - **Azione:** Eldritch Blast vs M3 (vicino)
   - Attacco: +16 ranged touch, hit facile
-  - Danno: 8d6 = ~28 danni
+  - Danno: 7d6 = ~25 danni
   - M3 HP: 19 → M3 **UCCISO**
 
 **Tordek:**
@@ -805,7 +805,7 @@ Tre **Mephit Magma** (Small Outsiders) vivono nel fiume. Vedono party come intru
   - CD 15: Artemis ha +3, serve 12+ = ~50%
   - **Assumendo SUCCESSO**
 - Azione: Eldritch Blast vs M1
-  - Hit, 8d6 = M1 **UCCISO**
+  - Hit, 7d6 = M1 **UCCISO**
 
 **Tordek:**
 - Automatico attraversa resto ponte (Monaco veloce)

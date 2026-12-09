@@ -45,3 +45,20 @@ nome che il menu dà: i loro incantesimi **non sono misurati** da questa fonte. 
 - Mostri e oggetti magici restano fuori dai plugin: non si propongono lotti senza una misura che dica che servono.
 
 Limiti dichiarati: misura per nome, non per cifra; una sola fonte (il sito); le pagine dei manuali che dànno 404 non sono contate.
+
+## Seconda misura (9/12, richiesta di Jfs): equipaggiamento, combattimento, ambiente, magia generale
+
+Stesso metodo (nomi letti da srd.dndtools.org, confronto normalizzato con `sistemi/dnd35/dati/`).
+
+| Categoria | Nel sito | Nei nostri dati | Buco misurato | Serve al verificatore e alle schede? |
+|---|---|---|---|---|
+| Armi | 78 righe (tabella armi) | `armi.toml`: 72 armi con nomi italiani e alias | 19 righe senza nome uguale, ma sono note a piè di tabella attaccate al nome (Glaive4…) e munizioni | Sì, già usate (dadi e minaccia). Nessun lotto. |
+| Armature e scudi | 14 righe | `creature.toml`: 30 armature e 11 scudi (nomi e alias) | 1: Gauntlet, locked | Sì, già usate (CA). Nessun lotto. |
+| Oggetti magici (nomi) | circa 471 voci nelle cinque pagine (AW 101, ICA 29, PRR 22, SSW 21, WI 298) | `oggetti.toml`: 9 tabelle di prezzo per livello, nessun nome di oggetto | nomi, slot, tipi di bonus, prezzi | In parte. I bonus dello stesso tipo sono già giudicati (`bonus.toml`). Servirebbero slot (due oggetti nello stesso slot) e prezzo per oggetto. Prima va misurato quante schede nominano un oggetto con bonus. **Lotto E, condizionato alla misura.** |
+| Beni, servizi, materiali speciali | 3 pagine | prezzi solo nelle tabelle di tesoro | prezzi singoli | Poco: le schede non scrivono prezzi di beni comuni. Nessun lotto. |
+| Combattimento (azioni, modificatori, danni e morte, movimento) | 7 pagine, 13 attacchi speciali | movimento, DMC, lotta e attacco già giudicati | non misurabile per nome: sono regole, non liste | Già coperte dove una scheda scrive un numero. Il resto è testo di regole e non serve come dato. |
+| Condizioni | 18 voci | nessun elenco (solo `termini-vietati.toml`) | elenco delle condizioni | Poco: servirebbe solo a riconoscere una condizione scritta male. Nessun lotto. |
+| Ambiente e pericoli (trappole, terreni, natura) | trappole 1 pagina, natura 4 voci | niente | tutto | Solo per i moduli, non per il Bestiario: le trappole hanno GS e CD da riscontrare. **Lotto F, se Jfs lo vuole**, dopo A-E. |
+| Magia generale (panoramica, scuole) | 2 pagine | scuola di 600 incantesimi in `liste_incantesimi.toml` | regole generali | No: sono regole di testo. La scuola dei 176 incantesimi mancanti entra con il lotto A. |
+
+Esito: armi e armature sono coperte. Condizioni, combattimento e magia generale non servono come dati. Restano due candidati, gli oggetti magici (lotto E) e le trappole (lotto F), e per entrambi manca ancora la misura di quante schede li usano.

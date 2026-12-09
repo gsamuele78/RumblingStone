@@ -17,6 +17,7 @@ from __future__ import annotations
 import html
 import re
 import subprocess
+from html.parser import HTMLParser
 import sys
 
 DNDTOOLS_W = "https://srd.dndtools.org/srd/classes/baseCarc/warlock.html"
@@ -24,10 +25,31 @@ DNDTOOLS_S = "https://srd.dndtools.org/srd/classes/baseTob/swordsage.html"
 REALMSHELPS_W = "https://www.realmshelps.net/charbuild/classes/alternate/warlock.shtml"
 
 
+class _Testo(HTMLParser):
+    """Il testo visibile di una pagina: salta script e stile, senza regex sull'HTML."""
+
+    def __init__(self):
+        super().__init__()
+        self.parti, self._salta = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self._salta += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self._salta:
+            self._salta -= 1
+
+    def handle_data(self, data):
+        if not self._salta:
+            self.parti.append(data)
+
+
 def testo(url: str) -> str:
     t = subprocess.run(["curl", "-s", "-m", "40", url], capture_output=True, check=True).stdout.decode("utf-8", "replace")
-    t = re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S)
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+    p = _Testo()
+    p.feed(t)
+    return re.sub(r"\s+", " ", html.unescape(" ".join(p.parti)))
 
 
 def warlock(s: str) -> list[dict]:
