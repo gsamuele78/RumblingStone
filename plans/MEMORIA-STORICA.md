@@ -4254,3 +4254,15 @@ repo scritto con altre parole.
 - **Verifica:** il test `test_collega_non_propone_un_numero_preso_da_una_pr_aperta` sul codice di prima dava `{c2: R-208, 41: R-209}`, dopo `{c2: R-210}`. `test_collega_tiene_il_numero_che_il_thread_ha_gia_prenotato` sul commit di prima dava `{c2: R-209}`, ora R-208; `test_collega_conta_il_numero_del_corpo_anche_se_e_il_piu_alto` vuole R-231 con il corpo a R-230, e prova che il corpo da solo riserva. `test_rami_git.py` prova la riga «Nodo:» (anche indentata e CRLF) e `--copia`; 274 test passano su sveglia e rami_git, ruff è pulito.
 - **Questioni aperte:** il giro di CONTROLLO-PROGRAMMATO.md deve passare `--copia /mnt/project-files/consumi/repo` a `rami_git.py` dopo il merge, e la copia della sveglia va reinstallata. Un numero preso da un ramo senza PR non si vede. La riga «Nodo:» ha oggi quattro regex (`piano_ripresa.py:1031`, `stato_compito.py:89`, `sveglia_coordinatore.py:1169`, `rami_git.py`): candidato a un rilevatore unico, fuori da questa PR. Il numero di questa voce è provvisorio: si rinumera al via, dopo la #732.
 
+### MS-0364 · 2026-12-09 · R-214: 152 incantesimi che PCGen non ha entrano dai dati di dndtools, e il conto di 176 non si riproduce
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-214
+- **Temi:** incantesimi liste dndtools pcgen scuole estrai_liste_dndtools una-fonte copertura
+- **Origine:** coordinatore, richiesta di Jfs del 9/12 («176 incantesimi … un'altra PR»).
+- **Testo:** la misura di copertura per nome ne trovava 176 sul sito e non nei dati. Letta ogni pagina per intero e tenute solo le voci con scuola e livello, ne escono 152; la differenza di 24 non è scomposta voce per voce (la misura contava anche intestazioni dell'SRD come «Evil», «Good», «Law» e raggruppava i nomi in modo diverso). `estrai_liste_dndtools.py` legge 24 pagine, salta `AllCore` (l'SRD, già nei dati) e scrive per ogni incantesimo nuovo nome, scuola e livello. `verifica_scheda` li legge come `liste_manuali` e `genera_creatura` ne prende la scuola.
+- **Decisioni:** una sola fonte, dichiarata (PCGen non li ha, manca il riscontro di ADR-0126 D-D). Le classi e i domini che i dati non nominavano restano come chiavi proprie (`sanctified`, e i domini Blackwater, Seafolk, Sky, Oneiromancy, Corrupt in `domini_dndtools`). Non si ripete ciò che i dati hanno già.
+- **Aperte:** nove pagine di manuali (`spellsca`, `cadv`, `cc`, `cdiv`, `cmage`, `cscou`, `cwar`, `fc1`, `fc2`) rispondono 404 e i loro incantesimi non sono misurati; «Celestial Aspect» ha il livello «Sanctified» senza numero e resta senza livello; il numero MS è provvisorio.
+
