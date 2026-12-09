@@ -4191,3 +4191,16 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
+### MS-0359 · 2026-12-09 · R-020: il Visto e i criteri del lotto 3 effort, già su main
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-020
+- **Temi:** piano-ripresa visto criteri contesto effort agenti
+- **Origine:** Jfs ha chiesto se il lavoro «Ridurre il consumo di contesto nei thread» fosse finito; il coordinatore ha chiesto il Visto con rimando per i nodi già su main e i criteri dove mancavano.
+- **Testo:** il frontmatter `effort: low` dei cinque agenti haiku misurati e la sua voce in `plans/contesto/effort.json` sono su main dalla #604, ma nel piano R-020 restava `[ ]` senza «Criteri:». Ora è `[x]` con il Visto e due criteri, verificati prima di segnarli.
+- **Decisioni:** il Visto va sulla riga «Padre:», come negli altri nodi, perché `piano_ripresa.py` legge i campi solo lì. Una PR per nodo, perché il controllo «La PR tocca solo il proprio nodo» boccia una PR che ne cambia tre.
+- **Verifica:** `stato_compito.py calcola R-020` dà 100% (2/2), prima «non calcolabile»; `piano_ripresa.py --check` integro, 150 punti; `pytest scripts/tests/test_agenti.py` passa; la #604 risulta unita.
+- **Questioni aperte:** R-020 era l'unico nodo pronto senza `Budget:` del ramo C: ora è chiuso e l'avviso della regola 11 scende da 30 a 29 punti. Restano aperti nel ramo C R-117 (terzo lotto), R-115, R-116, R-118 e R-021.
