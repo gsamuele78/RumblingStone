@@ -4191,3 +4191,17 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
+### MS-0359 · 2026-12-09 · R-183: gli .sh con i finti si provano con bats-core
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0171 (addendum)
+- **Nodo:** R-183
+- **Temi:** bats bats-core sh finti copertura_ci livello-T ci testing npm cricchetto
+- **Origine:** Jfs 5/12 e coordinatore 9/12: le prove degli script shell passano allo standard di fatto, bats-core, invece di un test Python che lancia bash.
+- **Testo:** `scripts/tests/bats/sh_con_finti.bats` e `aiuto.bash` sostituiscono il test Python `test_sh_con_finti`. L'elenco `plans/copertura-ci-sh-provati.json` resta l'unica fonte e porta anche `senza_finti`, il cricchetto. Il job `copertura-script` installa bats-core 1.13.0 con npm in `$RUNNER_TEMP`. `copertura_ci.py` dà T se l'elenco nomina lo script e la prova bats esiste.
+- **Verifica:** prima 3 test e 39 sotto-prove in 12,5 s, 126 righe; dopo 41 prove in 13,4-14,2 s, 106 righe. `copertura_ci.py --check` esce 0 con gli stessi conteggi. La prova morde: un comando inesistente in uno script e un `senza_finti` tolto la fanno fallire.
+- **Decisioni:** bats-core con `run` e controlli di `[`, senza bats-support né bats-assert; installazione con npm fuori dall'albero (la regola del repo nega la lettura di `node_modules` dentro l'albero); prove registrate con `bats_test_function`, una per script.
+- **Questioni aperte:** nessun guadagno di tempo. La prova non gira più nel giro pytest bloccante ma solo nel job in testing, finché R-161 non è promosso (dal 2026-12-19). In locale servono bats e `jq`.
+- **Solo qui:** `bats_test_function` richiede bats 1.8 o più; l'elenco si legge alla registrazione, quindi un JSON rotto fa fallire l'intero file.
