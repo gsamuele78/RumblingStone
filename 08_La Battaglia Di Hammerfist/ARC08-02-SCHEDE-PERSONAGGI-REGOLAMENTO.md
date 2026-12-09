@@ -376,8 +376,8 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 
 **Velocità:** 6m
 **Attacco Base:** +16; **Lotta:** +21
-**Attacco:** *Martello da Guerra degli Antenati +3* +26 in mischia (1d8+12/19-20/x3)
-**Attacco Completo:** *Martello da Guerra degli Antenati +3* +26/+21/+16/+11 in mischia (1d8+12/19-20/x3)
+**Attacco:** *Martello da Guerra degli Antenati +2* +25 in mischia (1d8+11/19-20/x3)
+**Attacco Completo:** *Martello da Guerra degli Antenati +2* +25/+20/+15/+10 in mischia (1d8+11/19-20/x3)
 
 **Caratteristiche:** For 20, Des 13, Cos 22, Int 14, Sag 16, Car 18
 
@@ -386,7 +386,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 *   **Chiamata alle Armi (Str):** 3/giorno, come azione standard, tutti i nani entro 60m ottengono un bonus morale di +5 ai tiri per colpire e ai TS contro paura per 5 round.
 
 **Talenti:** Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Attacco Poderoso, Incalzare, Incalzare Potenziato, Robustezza, Volontà di Ferro, Arma Focalizzata Superiore (Martello da Guerra), Arma Specializzata Superiore (Martello da Guerra), Critico Migliorato (Martello da Guerra), Tempra Possente, Riflessi Fulminei, Autorità, Spezzare Migliorato (gli ultimi sette confermati dal DM, 2026-10-18: 15 livelli di guerriero e 2 di aristocratico danno 14 talenti).
-**Equipaggiamento:** *Corona dei Re Hammerfist* (+4 Car, *Comando* 3/giorno), *Armatura Completa Ancestrale +4*, *Scudo Pesante Runico +3* (RI 19; le rune danno +2 ai TS contro incantesimi), *Martello da Guerra degli Antenati +3* (*Ritornante*, *Annientatore*), *Anello di Protezione +2* (è la fonte della deflessione).
+**Equipaggiamento:** *Corona dei Re Hammerfist* (+4 Car, *Comando* 3/giorno), *Armatura Completa Ancestrale +4*, *Scudo Pesante Runico +3* (RI 19; le rune danno +2 ai TS contro incantesimi), *Martello da Guerra degli Antenati +2* (*Ritornante*, *Annientatore*; +5 equivalenti), *Anello di Protezione +2* (è la fonte della deflessione).
 
 **Tattiche:** *Prima del combattimento*: resta al centro della linea, dove la Presenza Regale (18 m) copre più nani possibile; se vede arrivare l'assalto, spende la prima Chiamata alle Armi sul primo urto. *Durante il combattimento*: round 1 Chiamata alle Armi (+5 ai nani entro 60 m); poi attacco completo sul nemico più grosso a portata, con Attacco Poderoso contro i giganti e senza contro i bersagli corazzati; usa *Comando* della Corona («In ginocchio!») su chi minaccia un ferito, e tiene la seconda e la terza Chiamata per quando una breccia cede o il drago passa basso. *Morale*: non lascia il campo finché un nano è in piedi; sotto i 50 pf lo trascinano via le Guardie Reali o Borin, ed è l'unico modo in cui ripiega.
 > Tattiche scritte da un agente sui poteri della scheda.

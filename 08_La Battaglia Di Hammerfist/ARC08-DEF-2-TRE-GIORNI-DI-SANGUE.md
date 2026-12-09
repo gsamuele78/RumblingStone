@@ -1159,7 +1159,7 @@ l'unico modo in cui il cancello cade il Giorno 1, e da quel momento il Cancello
 ha preso una tacca a round finché non lo si ricaccia fuori `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]`.
 
 **Se il Re è al Cancello** (Borin non l'ha convinto nella Sessione 1): il Re
-esce con chi sfida. Combatte sul ponte col suo martello (+26, 1d8+12) e la
+esce con chi sfida. Combatte sul ponte col suo martello (+25, 1d8+11) e la
 Presenza Regale dà +3 a colpire e ai danni ai nani entro 18 m. Il duello
 diventa facile, e il Re prende i colpi dei troll: segnare i suoi pf, che
 contano il Giorno 3.
@@ -2795,7 +2795,7 @@ Fauci con e senza il corredo, per le scene 2 e 6. La CA si legge così: con *arm
 
 **A.9 · Gli orchi inseguitori** (30, se arrivano) · `Bestiario/mostri/orco-berserk-barbaro2-cr2.md` · GS 2 · CA 15 · pf **23** · grande ascia +7 (1d12+6, ×3) · Ira 1/giorno: CA 13, pf 27, +9 (1d12+9). <!-- storico -->fino al 2026-11-20 CA 13, pf 27, grande ascia +9 (1d12+9): i numeri in ira dell'export PCGen<!-- /storico -->
 
-**A.10 · Gli alleati, in una riga.** **Re Thorek**: CA 30, 196 pf, Riflessi **+8**, Tempra +17, martello +26/+21/+16/+11 (1d8+12, 19-20/×3); Presenza Regale (+3 a colpire e danni ai nani entro 18 m); Chiamata alle Armi 3/giorno (+5 a colpire e ai TS contro la paura entro 60 m, 5 round); *comando* 3/giorno dalla Corona. **La Madre Superiora**: CA 29, 142 pf; *guarigione* ×2, *muro di pietra*, *barriera di lame*, *terremoto*; Canto di Battaglia (+2 entro 18 m per 10 round). **Le Cantitrici** (×5): CA 20, 98 pf; Ispirare Coraggio +2; il Coro della Montagna con tre voci.
+**A.10 · Gli alleati, in una riga.** **Re Thorek**: CA 30, 196 pf, Riflessi **+8**, Tempra +17, martello +25/+20/+15/+10 (1d8+11, 19-20/×3); Presenza Regale (+3 a colpire e danni ai nani entro 18 m); Chiamata alle Armi 3/giorno (+5 a colpire e ai TS contro la paura entro 60 m, 5 round); *comando* 3/giorno dalla Corona. **La Madre Superiora**: CA 29, 142 pf; *guarigione* ×2, *muro di pietra*, *barriera di lame*, *terremoto*; Canto di Battaglia (+2 entro 18 m per 10 round). **Le Cantitrici** (×5): CA 20, 98 pf; Ispirare Coraggio +2; il Coro della Montagna con tre voci.
 
 ### A.11 · I pregen: quello che si tira stasera
 
