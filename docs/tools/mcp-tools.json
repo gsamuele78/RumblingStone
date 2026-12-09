@@ -3402,6 +3402,35 @@
       "deterministic": true
     },
     {
+      "name": "catena_agenti",
+      "description": "«Per questa richiesta mista, in che ordine chiamo gli agenti?»\n\nLa catena degli agenti per una richiesta mista (ADR-0175, lotto A di R-007): segnali() legge parole del prompt e percorsi del diff, componi() mette produttori, verificatori e autore-documenti a strati, il master prima della prosa; catena vuota se il messaggio non chiede lavoro. Il suggerimento resta tale: la scelta del primo agente è di instradamento_agenti.",
+      "use_case": "«Per questa richiesta mista, in che ordine chiamo gli agenti?»",
+      "invocation": "python3 scripts/catena_agenti.py --prova \"<richiesta>\" [--percorso <file>]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prova": {
+            "type": "string",
+            "description": "Il testo della richiesta."
+          },
+          "percorso": {
+            "type": "string",
+            "description": "Un percorso del diff (ripetibile)."
+          }
+        },
+        "required": [
+          "prova"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "catena stampata, anche vuota",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "check_plans_discipline",
       "description": "«Ho toccato scripts/ o un ADR: ho lasciato la riga di tracciatura che la regola d'oro chiede?»\n\nGate ADR-0009: modifiche strutturali (scripts/, skills/, converters/, .github/, plans/adr/) senza riga in plans/CHANGELOG.md -> exit 1. Passa se i commit strutturali sono tutti di Dependabot (PI-3b).",
       "use_case": "«Ho toccato scripts/ o un ADR: ho lasciato la riga di tracciatura che la regola d'oro chiede?»",
@@ -4393,6 +4422,44 @@
       "deterministic": true
     },
     {
+      "name": "indice_prompt",
+      "description": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»\n\nADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Canale testing in CI (continue-on-error) fino a 14 giorni e 10 run su main.",
+      "use_case": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»",
+      "invocation": "python3 scripts/indice_prompt.py [--scrivi | --check | --cerca TERMINE] [--radice DIR]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scrivi": {
+            "type": "boolean",
+            "description": "Scrive campaign/ai-media-prompts/INDICE.md (è il comportamento di default)."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se INDICE.md non è aggiornato o se un front matter, un rimando o il registro non vanno."
+          },
+          "cerca": {
+            "type": "string",
+            "description": "Cerca il termine (senza distinguere le maiuscole) in id, titoli e testo dei file dell'albero e del registro; stampa file:riga: testo."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Radice del repo da leggere (per le prove); di default quella vera."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "campaign/ai-media-prompts/INDICE.md"
+      ],
+      "exit_codes": {
+        "0": "fatto (o nessun problema con --check; trovato qualcosa con --cerca)",
+        "1": "problema trovato con --check, front matter non valido con --scrivi, nessuna corrispondenza con --cerca",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "indice_references",
       "description": "«Un agente che legge le prime righe di un reference sa cosa contiene il resto?»\n\nL12 (ADR-0077 §9): l'indice in testa a ogni reference delle skill oltre le 100 righe, generato dai titoli fra due marcatori, come chiede la guida di Anthropic sulle skill. Un agente che legge solo l'inizio vede cosa c'è e apre la sezione che serve. Esclusa la skill vendorizzata rumblingstone-debugging.",
       "use_case": "«Un agente che legge le prime righe di un reference sa cosa contiene il resto?»",
@@ -4444,7 +4511,7 @@
     },
     {
       "name": "instradamento_agenti",
-      "description": "«Il thread chiama l'agente giusto per questo lavoro?»\n\nGli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
+      "description": "«Il thread chiama l'agente giusto per questo lavoro?»\n\nGli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; agenti chiamati e deroghe, se la trascrizione non c'è più, si ritrovano dal registro per sessione (R-187); ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
       "use_case": "«Il thread chiama l'agente giusto per questo lavoro?»",
       "invocation": "python3 scripts/instradamento_agenti.py --riepilogo",
       "inputSchema": {
@@ -5596,6 +5663,33 @@
       "deterministic": true
     },
     {
+      "name": "rami_git",
+      "description": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»\n\nScrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit, distanza da main e i «Nodo: R-nnn» del corpo, letti con gh api REST.",
+      "use_case": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»",
+      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] [--copia DIR] > git-HHMM.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "Repository da leggere."
+          },
+          "copia": {
+            "type": "string",
+            "description": "Cartella dove ricopiare piano master e memoria storica del checkout così com'è, senza fetch (si lancia da un main aggiornato) e scrivendo su stderr ramo e commit; la sveglia li legge con --piano e --memoria-storica."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "JSON scritto su stdout",
+        "1": "gh api fallito"
+      },
+      "deterministic": false
+    },
+    {
       "name": "registro_letture",
       "description": "«Questo master e' cambiato dopo l'ultima lettura a freddo? Ogni rilievo grave ha avuto una risposta?»\n\nIl registro delle letture a freddo dei master DEF (D26): impronta del testo letto e stato di ogni rilievo 🔴/🟠. Il cancello e' in avviso finche' un master non ha le letture con impronta di lettore e playtester, poi blocca da solo una lettura scaduta o un rilievo senza stato (D4). --confronta mette due letture affiancate, scena per scena.",
       "use_case": "«Questo master e' cambiato dopo l'ultima lettura a freddo? Ogni rilievo grave ha avuto una risposta?»",
@@ -6086,9 +6180,9 @@
     },
     {
       "name": "sveglia_coordinatore",
-      "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), con i thread senza nodo e il nodo più somigliante, senza eseguire nulla.",
       "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
-      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--giri FILE [--scrivi-giro | --eseguite CHIAVE=PROVA,...]] [--milestone FILE] [--config F] [--ora ISO] [--json] | --misura FILE | --installa DIR | --check-copia FILE | --check-nodi FILE",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6147,6 +6241,10 @@
           "check-copia": {
             "type": "string",
             "description": "Esce 1 se la copia non corrisponde al sorgente."
+          },
+          "check-nodi": {
+            "type": "string",
+            "description": "Esce 1 se lo stesso thread è senza nodo negli ultimi due giri del registro che hanno il campo (R-140); esce 0 senza storia."
           }
         },
         "required": [
@@ -6233,6 +6331,10 @@
           "readme-adr": {
             "type": "boolean",
             "description": "Controlla che il README dica il numero vero di ADR (ADR-0121). Gira da solo; con --json dà il rapporto."
+          },
+          "readme-fatti": {
+            "type": "boolean",
+            "description": "Controlla che il README e docs/INDEX.md dicano il numero vero di diagrammi (blocchi mermaid di ARCHITETTURA.md) e il README quello di skill (skills/*/SKILL.md). Gira da solo; con --json dà il rapporto."
           }
         },
         "required": [],
