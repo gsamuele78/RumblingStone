@@ -4191,3 +4191,16 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
+### MS-0359 · 2026-12-09 · R-144: il Visto e i criteri del contatore dei token, già su main
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-144
+- **Temi:** piano-ripresa visto criteri contesto contatore
+- **Origine:** Jfs ha chiesto se il lavoro «Ridurre il consumo di contesto nei thread» fosse finito; il coordinatore ha chiesto il Visto con rimando per i nodi già su main e i criteri dove mancavano.
+- **Testo:** `scripts/contatore_token.py` e la sua copia installata sono su main dalla #577 e dalla #594, ma nel piano R-144 restava `[~]` senza «Criteri:». Ora è `[x]` con il Visto e due criteri, verificati prima di segnarli.
+- **Decisioni:** il Visto va sulla riga «Padre:» e nomina le due PR con i loro SHA. Una PR per nodo, perché il controllo «La PR tocca solo il proprio nodo» boccia una PR che ne cambia tre.
+- **Verifica:** `stato_compito.py calcola R-144` dà 100% (2/2), prima «non calcolabile»; `piano_ripresa.py --check` integro, 150 punti; `pytest scripts/tests/test_contatore_token.py` passa; `contatore_token.py --check-copia` sulla copia installata esce 0.
+- **Questioni aperte:** il budget del contatore resta INFERRED finché `calibra` non vede un limite vero. Restano aperti nel ramo C R-117 (terzo lotto), R-115, R-116, R-118 e R-021.
