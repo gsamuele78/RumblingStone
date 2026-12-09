@@ -1,4 +1,4 @@
-# ADR-0177 — La sveglia chiude un'azione con la prova dell'effetto, non con il «fatto»
+# ADR-0178 — La sveglia chiude un'azione con la prova dell'effetto, non con il «fatto»
 
 **Stato**: proposta (2026-12-09)
 **Data**: 2026-12-09

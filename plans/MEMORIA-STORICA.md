@@ -4196,7 +4196,7 @@ repo scritto con altre parole.
 
 - **Data:** 2026-12-09
 - **PR:** —
-- **ADR:** ADR-0177, ADR-0166
+- **ADR:** ADR-0178, ADR-0166
 - **Nodo:** R-140
 - **Temi:** sveglia coordinatore prove avvia visto collega milestone giri idempotenza non_provata aspetta_jfs
 - **Origine:** Jfs, 9/12: thread e PR senza nodo vanno sistemati in modo coerente, e l'avanzata delle milestone si aggiorna man mano che le PR si fanno e i thread si chiudono.
