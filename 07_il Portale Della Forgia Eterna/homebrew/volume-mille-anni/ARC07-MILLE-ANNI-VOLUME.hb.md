@@ -4685,8 +4685,10 @@ Rispetto alla bozza cambiano due numeri:
 Contro Skullcrusher, con **CA 43** (*armatura magica*, come al duello),
 il +27 colpisce con **16** (25%), il secondo attacco, +22, solo con il 20
 naturale (5%). Se l'*armatura magica* è stata dissolta, contro CA 39 colpisce
-con 12 (45%), 17 (20%), e il terzo, +17, solo con il 20 naturale (5%)
-`[INFERRED — Al momento del re il drago ha ancora l'armatura magica?; base: CA del Vecchio in A.1-bis]`. Il gelo e
+con 12 (45%), 17 (20%), e il terzo, +17, solo con il 20 naturale (5%).
+Nessuno l'ha dissolta né ci ha pensato, quindi al momento del re è ancora
+addosso. Dura 7 ore (1 ora per livello,
+incantatore di 7°, SRD): copre il volo e il duello. Il gelo e
 l'anatema passano la RD 10/magia del drago.
 
 **Che cosa vede Artemis dell'*armatura magica***. Artemis ha *individuazione del magico* a volontà: è una capacità di
@@ -4903,7 +4905,7 @@ attuale». Ogni card ha la sua marca nel punto indicato.
 |---|---|---|---|
 | 1 | ~~Chi c'è prima di Thorek I?~~ **Chiusa**: il re del 372 è l'antenato, non il re del 1372 | Thorek I è il capostipite | A.5, inizio |
 | 2 | I numeri del re vanno bene? **Verificata dal regolista**: BAB, TS, CA, attacchi, danni e pf ricontati a mano sull'SRD in cache (`verifica_scheda` non legge il formato a dossier) | la scheda di A.5 | A.5, dopo la scheda |
-| 3 | Al momento del re il drago ha ancora l'*armatura magica*? | sì, CA 43 | A.5, «Contro Skullcrusher» |
+| 3 | ~~Al momento del re il drago ha ancora l'*armatura magica*?~~ **Chiusa**: nessuno l'ha dissolta | sì, CA 43 | A.5, «Contro Skullcrusher» |
 | 4 | Brynja ha questi numeri? **Verificata dal regolista** con una correzione: Riflessi +3 (Des 10, come dice la CA 13); slot di 0°-5° uguali alla tabella SRD con lo slot di dominio; i bonus di Saggezza 16 non sono in tabella | la scheda di A.5 | A.5, dopo la scheda di Brynja |
 | 5 | Lo slot di 4° di dominio va su *immunità agli incantesimi*? Gli slot di Brynja vanno al re (**chiusa** su card); resta solo la scelta dell'incantesimo | sì, come proposta | A.5, «Due incantesimi della bozza» |
 | 6 | Il secondo slot di 5° va su *resistenza agli incantesimi*? | da scegliere | A.5, «Il 5° livello» |
