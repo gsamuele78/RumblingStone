@@ -3,7 +3,7 @@
 **Stato**: accettata (2026-12-09, card di Jfs: «Legare le milestone al piano master», opzione D)
 **Data**: 2026-12-09
 **Decisione-fonte**: Jfs, 9/12, thread «Legare le milestone al piano master»: come tenere le milestone coerenti con il completamento del piano e con la sua espansione. Jfs ha scelto l'opzione D della proposta, e le assegnazioni per ondata sulla stessa card (sotto, nelle «Scelte di Jfs»).
-**Rapporti**: nodo R-183 di [ADR-0161](ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md); estende [ADR-0152](ADR-0152-la-milestone-pronta-si-misura-su-main.md) (la milestone pronta si misura su main) con un tipo di criterio che legge il piano; applica [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md) (il nodo è in `unstable`).
+**Rapporti**: nodo R-184 di [ADR-0161](ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md); estende [ADR-0152](ADR-0152-la-milestone-pronta-si-misura-su-main.md) (la milestone pronta si misura su main) con un tipo di criterio che legge il piano; applica [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md) (il nodo è in `unstable`).
 
 ## Contesto
 
@@ -58,7 +58,7 @@ Ondata H (R-080..R-085) in v1.5.0; ondate C e F `continuo`; A e B in v1.5.0; ond
 
 ## Le conseguenze
 
-Misura del 9/12 dopo il lavoro: 151 nodi (i 150 di prima e R-183), tutti con il campo; 113 `continuo`, 2 su v1.1.0, 7 su v1.2.0, 1 su v1.3.0, 1 su v1.4.0, 27 su v1.5.0. Con `--stati`, l'avanzamento è 0/2 su v1.1.0, 0/7, 0/1, 0/1 e 6/27 (22,2%) su v1.5.0; i criteri veri sono 13/13, 6/12, 5/14, 3/11 e 3/15. I criteri falsi su v1.2.0…v1.5.0 passano da 2, 5, 4, 8 a 3, 6, 5, 9: ognuno guadagna `nodi-fatti` e nessuno ne perde. Nessuna milestone è diventata pronta né meno pronta per questa decisione, ed è il punto: lega i due elenchi, non accelera niente. `--check` sul piano esce 0; `--milestone --stati --check` esce 1 per le due eccezioni sotto.
+Misura del 9/12 dopo il lavoro: 151 nodi (i 150 di prima e R-184), tutti con il campo; 113 `continuo`, 2 su v1.1.0, 7 su v1.2.0, 1 su v1.3.0, 1 su v1.4.0, 27 su v1.5.0. Con `--stati`, l'avanzamento è 0/2 su v1.1.0, 0/7, 0/1, 0/1 e 6/27 (22,2%) su v1.5.0; i criteri veri sono 13/13, 6/12, 5/14, 3/11 e 3/15. I criteri falsi su v1.2.0…v1.5.0 passano da 2, 5, 4, 8 a 3, 6, 5, 9: ognuno guadagna `nodi-fatti` e nessuno ne perde. Nessuna milestone è diventata pronta né meno pronta per questa decisione, ed è il punto: lega i due elenchi, non accelera niente. `--check` sul piano esce 0; `--milestone --stati --check` esce 1 per le due eccezioni sotto.
 
 **Quello che si paga**:
 

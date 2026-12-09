@@ -4193,12 +4193,12 @@ repo scritto con altre parole.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
 
 
-### MS-0359 · 2026-12-09 · R-183: ogni nodo del piano dichiara la sua milestone, e la milestone si calcola dai nodi
+### MS-0359 · 2026-12-09 · R-184: ogni nodo del piano dichiara la sua milestone, e la milestone si calcola dai nodi
 
 - **Data:** 2026-12-09
 - **PR:** —
 - **ADR:** ADR-0177, ADR-0152, ADR-0161
-- **Nodo:** R-183
+- **Nodo:** R-184
 - **Temi:** milestone piano nodi criterio-piano avanzamento prontezza Milestone continuo da-collocare
 - **Origine:** card di Jfs del 9/12 nel thread «Legare le milestone al piano master» (opzione D della proposta), portata dal coordinatore.
 - **Testo:** il piano master e le milestone avevano due elenchi che non si parlavano: 150 nodi, nessuno con un campo milestone, nessun criterio di `milestone.json` che citasse un nodo, e contatori GitHub che davano 100% su v1.2.0 e v1.4.0 non pronte. Ora ogni nodo ha `Milestone:` (versione, `continuo` o `da-collocare`), `milestone.json` ha il criterio `piano` `nodi-fatti` per v1.2.0..v1.5.0, `piano_ripresa.py --check` boccia il campo mancante, il valore fuori registro e la campagna su un rilascio, e `--milestone [--json] [--stati FILE]` stampa avanzamento e prontezza separati più le eccezioni. L'ADR-0177 è accettata, ADR-0152 ha l'addendum, il campo è nel §1 del piano, in RIFERIMENTO-PIANO-DI-RIPRESA e in RILASCIO.
