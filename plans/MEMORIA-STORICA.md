@@ -4191,3 +4191,16 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
+### MS-0359 · 2026-12-09 · R-152: il Visto e i criteri delle finestre e della sveglia, già su main
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-152
+- **Temi:** piano-ripresa visto criteri contesto finestre sveglia
+- **Origine:** Jfs ha chiesto se il lavoro «Ridurre il consumo di contesto nei thread» fosse finito; il coordinatore ha chiesto il Visto con rimando per i nodi già su main e i criteri dove mancavano.
+- **Testo:** finestre misurate, gradini di pausa e sveglia del coordinatore sono su main dalla #606 alla #692, ma nel piano R-152 restava `[ ]`. Ora è `[x]` con il Visto e due criteri in più (i test di contatore, sveglia e scala; la copia installata della sveglia), verificati prima di segnarli.
+- **Decisioni:** il Visto va sulla riga «Padre:» ed elenca tutte le PR dei seguiti, con lo SHA della prima e dell'ultima. Una PR per nodo, perché il controllo «La PR tocca solo il proprio nodo» boccia una PR che ne cambia tre.
+- **Verifica:** `stato_compito.py calcola R-152` dà 100% (4/4); `piano_ripresa.py --check` integro, 150 punti; i test di contatore, sveglia, scala e rami passano; `sveglia_coordinatore.py --check-copia` sulla copia installata esce 0.
+- **Questioni aperte:** la copia di `rami_git.py` in `/mnt/project-files/consumi/` era quella del 6/12, senza la paginazione dei check e senza la correzione dei rilanci in coda; è stata sostituita con quella di main, ma `rami_git.py` non ha `--check-copia` e può tornare indietro senza che nessuno lo veda. Soglie dei gradini b e c ancora da confermare con Jfs.
