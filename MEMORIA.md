@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-178, avvio: il nodo dichiara la dipendenza vera da R-175, perché gli strument… | 🟡 in PR; MS-0373 |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-178, avvio: il nodo dichiara la dipendenza vera da R-175, perché gli strument… | 🟡 in PR; MS-0371 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-176, seguito: Artemis (Warlock 13) prende Arcane Mastery al posto di Improved… | 🟡 in PR; MS-0370 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-214: 152 incantesimi 3.5 che né l'SRD né PCGen hanno entrano nei dati da srd.… | 🟡 in PR; MS-0369 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-213: la classe di prestigio Lord of Tides (Sandstorm) entra in… | 🟡 in PR; MS-0368 |
@@ -102,7 +102,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 371 voci, l'ultima MS-0373 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 371 voci, l'ultima MS-0371 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

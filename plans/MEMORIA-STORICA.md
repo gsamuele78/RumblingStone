@@ -4351,7 +4351,7 @@ repo scritto con altre parole.
 - **Decisioni:** talenti di P1 r.253: Ability Focus (Eldritch Blast), Point Blank Shot, Precise Shot, Quicken Spell-Like Ability (Eldritch Blast), Extra Invocation, Arcane Mastery.
 - **Verifica:** `verifica_scheda.py "07_il Portale Della Forgia Eterna" --json`: 5 schede, 0 violazioni, 102 non verificabili.
 
-### MS-0373 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
+### MS-0371 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
 
 - **Data:** 2026-12-09
 - **PR:** —
