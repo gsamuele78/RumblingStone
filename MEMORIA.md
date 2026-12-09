@@ -86,6 +86,9 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-176, seguito: Artemis (Warlock 13) prende Arcane Mastery al posto di Improved… | 🟡 in PR; MS-0370 |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-214: 152 incantesimi 3.5 che né l'SRD né PCGen hanno entrano nei dati da srd.… | 🟡 in PR; MS-0369 |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-213: la classe di prestigio Lord of Tides (Sandstorm) entra in… | 🟡 in PR; MS-0368 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-212: la classe base Ninja (Complete Adventurer) entra in… | 🟡 in PR; MS-0367 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-140, quarto seguito: `collega` non propone più numeri di nodo già presi;… | in corso: PR non unita; dopo il merge `--installa` della copia in /mnt e `--copia` nel giro |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-187: il cancello del push ritrova agenti chiamati e deroghe dal registro… | 🟡 in PR; MS-0362 |
@@ -95,14 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-176, seconda fetta (lotto 9 di ADR-0126): `verifica_scheda` giudica i dadi di… | in corso: PR non unita Inventario di copertura (COPERTURA-DNDTOOLS): seconda misura su equipaggiamento, combattimento, ambiente e magia; candidati lotto E (ogg… |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-215, `verifica_scheda` e il danno PF1e | R-215: `verifica_scheda` giudica anche il danno delle armi del Core nei moduli PF1e (era saltato con un guard sul sistema). Nuova chiave `sorgenti_aggiunte` e… |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-177, lotto 10 | R-177, regole complete lotto 10 (PF1e da aonprd, senza R-176, che tocca altri file): `sistemi/pf1e/dati/prezzi.toml` (2.544 prezzi di tutti i libri del PRD, 74… |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-183: gli .sh con i comandi di sistema finti si provano con bats-core 1.13.0 (… | in corso: nodo aperto fino al Visto della PR; il job resta in testing fino al 2026-12-19 |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: il cancello degli indirizzi della distribuzione gira in CI sull'albero c… | in corso: PR non unita |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.2 preparato (CHANGELOG `## [1.1.2]`, `__version__` 1.1.2):… | in corso: PR di rilascio non unita, nessun tag |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 368 voci, l'ultima MS-0368 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 371 voci, l'ultima MS-0371 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
