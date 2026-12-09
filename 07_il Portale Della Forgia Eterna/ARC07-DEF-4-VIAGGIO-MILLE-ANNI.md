@@ -223,7 +223,7 @@ Benedizioni ci sono ancora `[CANONE — DM 2026-10-19, giro 4 n. 3]`.
   soffio resta per i PG.
 - **Danno massiccio** (regola SRD, attiva nelle regole della casa): un
   colpo o un soffio da 50 danni o più, Tempra CD 15 o si muore.
-- **«La Forgia ricorda»**: CONTA i colpi a segno (ferite ancestrali, N≤3) e
+- **«La Forgia ricorda»**: CONTA i soli colpi a segno di Aegis Fang (ferite ancestrali, N≤3) `[CANONE — DM 2026-12-09, 17:49]` e
   l'esito → tabella B4 (§7). La Cintura di Tordek **rifiuta** di attivarsi qui.
 
 ### 🐾 Supporto Pathfinder 1e (dove il 3.5 è vago) — opzionale, dichiarato
@@ -3353,7 +3353,7 @@ successo in più o in meno, si applica allo stesso modo.
 | **Artefatti** | *Dragondoom* di Aegis Fang funziona, tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta di attivarsi |
 | **La soglia** | A un terzo dei pf (circa 112) si ferma in aria, una volta sola, entro 15 m dai PG `[CANONE — DM 2026-11-27, serata-30-11 n. 16]`, e quel round non attacca. Al suo turno fugge, salvo due colpi presi nel round prima: allora resta un round, e lì si può uccidere. Con Balvar morto combatte a −2 e la soglia intera passa a metà dei pf, circa 168 `[CANONE — DM 2026-11-27, serata-30-11 n. 7]` |
 | **Se va male** | Due PG a terra nello stesso round, o il gruppo si ritira dal cortile: intervengono gli avi, ed è «vinto sporco» |
-| **Sviluppo** | **Conta i colpi a segno** (ferite ancestrali, al massimo 3) e segna se Aegis Fang ha colpito in volo. Esito: ucciso, ferito grave o fuggito. Il colpo finale lo racconta il giocatore |
+| **Sviluppo** | **Conta solo i colpi a segno di Aegis Fang** (ferite ancestrali, al massimo 3; quelli del re e del gruppo non contano) `[CANONE — DM 2026-12-09, 17:49]` e segna se Aegis Fang ha colpito in volo. Esito: ucciso, ferito grave o fuggito. Il colpo finale lo racconta il giocatore |
 | **Tesoro** | La scaglia del Primo Nero (circa 1.500 mo), solo se il drago è ucciso |
 | **Come finisce** | Drago ucciso, ferito grave, fuggito, o vinto sporco |
 | **Dove guardare** | Le schede di Skullcrusher Vecchio e delle wyvern; la mappa M7-B; «Chi non vola — cosa fa nei round in quota»; «Esito del duello» |
@@ -3757,9 +3757,9 @@ quello che cambia davvero.
   colpi**: allora resta fermo lì un round ancora, e lì si può uccidere (le soglie,
   più sotto). *«Qualcosa in lui — nel
   sangue — capisce che questi quattro non sarebbero dovuti esistere.»*
-- **«La Forgia ricorda» (meccanica cardine).** **CONTA i colpi a segno** su
-  Skullcrusher (ferite ancestrali, N≤3) — è il dato per il carry-over B4 (§7).
-  Moradin, nella mente di Thorik: *«Ogni ferita che infliggi ora all'antenato,
+- **«La Forgia ricorda» (meccanica cardine).** **CONTA i soli colpi a segno di Aegis Fang** su
+  Skullcrusher (ferite ancestrali, N≤3; i colpi del re e del gruppo non contano) `[CANONE — DM 2026-12-09, 17:49]` — è il dato per il carry-over B4 (§7).
+  Moradin, nella mente di Thorik: *«Ogni ferita che infliggi ora all'antenato con Aegis Fang,
   la mia Forgia la ricorderà quando affronterai il discendente.»*
 - ***Dragondoom* di Aegis Fang funziona** `[CANONE — DM 2026-10-12, D61]`:
   3 volte al giorno, come contro ogni drago Grande o più (+1d6 per
@@ -4364,7 +4364,7 @@ due»), e la pietra entra solo al Rituale della Scena 12.*
 | Evento (qui) | Eco | Quando riemerge | Dove si gestisce |
 |---|---|---|---|
 | **Esito del duello con Skullcrusher** (Scena 11) | UCCISO/FERITO/FUGGITO → effetto quantificato su Fauci di Palude | ARC-08 (boss di Hammerfist) | **«La Forgia ricorda le ferite»** + statblock Fauci ARC-08 |
-| **Ferite ancestrali segnate** (N≤3) | +N TxC **o** +Nd6 ai portatori vs Fauci; Aegis Fang in volo → cicatrice d'ala (−2 Volare Fauci) | ARC-08 | «La Forgia ricorda le ferite» §3 |
+| **Ferite ancestrali segnate** (N≤3, solo colpi di Aegis Fang) | +N TxC **o** +Nd6 ai portatori vs Fauci; Aegis Fang in volo → cicatrice d'ala (−2 Volare Fauci) | ARC-08 | «La Forgia ricorda le ferite» §3 |
 | **Aegis Fang «sente» Fauci** (gancio inverso) | +2 circostanza a Thorik vs Fauci + preavviso del soffio | ARC-08 | «La Forgia ricorda le ferite» §4 |
 | **Vatore segnato/derubato/ferito** (Scena 9) | sincronizzazione su Sal nel 1372 (sanguina / manca un asso / vi teme) | ARC-09 (Sal mercante-spia) | registro di fine serata + scheda di Sal |
 | **Seme del Ghostlord** (Scena 5, incontro con Zeth) | i PG assistono all'inizio della Lichificazione di Zeth (i componenti li porta Vatore, per il Collezionista: Q4-bis) | ARC-09 (dilemma etico di Hella su Zeth il Murato) | registro di fine serata + scheda del Ghostlord |
