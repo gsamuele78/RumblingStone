@@ -118,6 +118,11 @@ Azioni (testo e --json), ognuna con tipo, thread, motivo e prove:
              nodo: `modo` esistente (il nodo più somigliante), nuovo (`nodo_proposto`, il prossimo id libero) o
              superato (finito o fermo da `superato_ore` senza nodo né PR). `messaggio` per il thread. Al più
              `collega_per_giro` (4) per giro, i più vecchi prima.
+  riproponi  (R-140) ciò che aspetta Jfs non si salta: una card senza risposta, o una PR in `aspetta_jfs` senza card, dà
+             `riproponi` verso il coordinatore con `domanda`, `opzioni`, `consigliata` e `motivo_consigliata` (la scheda
+             della card, o una generata con `generata` true), da portare a Jfs su card (ADR-0158); poi la coda passa
+             alla PR successiva. Una scheda già portata (--eseguite riproponi:ID=msg:...) torna ogni `riproponi_ore` (6) e
+             compare sempre nel riepilogo `attesa_jfs` dell'esito.
   non_provata (R-140) un'azione segnata eseguita con una prova (--eseguite CHIAVE=PROVA) che nei due giri dopo non ha
              lasciato effetto: thread ancora aperto, PR ancora aperta, nessun movimento nel thread, nodo senza thread
              o senza Visto. Resta aperta (chiave `np_tipo:id`). «Eseguita» da sola non chiude niente.
@@ -243,6 +248,7 @@ DEFAULT = {
     "messaggio_sbloccato": ("Quello che aspettavi è arrivato: riprendi il lavoro da dove ti eri fermato, senza "
                             "rifare i passi già fatti."),
     # R-140, passo e: il giro avvia i nodi pronti, chiude con prova, salta chi aspetta Jfs
+    "riproponi_ore": 6,  # una card o una PR che aspetta Jfs si riporta al coordinatore una volta ogni tante ore
     "passo_e": True,  # avvia, visto e collega: false li spegne (le prove e la coda saltata restano)
     "avvia_max_paralleli": 4,  # thread working insieme (da 2 a 4, Jfs 3/12); sopra, nessun `avvia`
     "avvia_per_giro": 2,  # nodi avviati al più per giro: si sale piano
@@ -1076,6 +1082,16 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
     return trovate + altre + manca, saltati
 
 
+def _scheda_card(dec: dict) -> dict:
+    """La scheda da portare a Jfs: domanda, opzioni e la consigliata della card (ADR-0158)."""
+    opzioni = [{"label": o.get("label"), "consequence": o.get("consequence")} for o in (dec.get("options") or [])
+               if isinstance(o, dict)]
+    i = dec.get("recommended")
+    consigliata = opzioni[i]["label"] if isinstance(i, int) and 0 <= i < len(opzioni) else None
+    return {"opzioni": opzioni, "consigliata": consigliata, "motivo_consigliata": dec.get("reason"),
+            "destinatario": "coordinatore"}
+
+
 def azioni_carte(a_thread: list[dict], letture: dict[str, list[dict]], ora: datetime,
                  cfg: dict) -> tuple[list[dict], list[dict]]:
     """Le card dei thread letti (read_thread): `riproponi` per una domanda senza risposta da più di
@@ -1115,7 +1131,8 @@ def azioni_carte(a_thread: list[dict], letture: dict[str, list[dict]], ora: date
             if d["id"] not in decise and eta > attesa:
                 azioni.append(_azione("riproponi", t, f"card senza risposta da {eta} minuti: riproponila a Jfs",
                                       [f"read_thread: ask_decision {d['id']} del {_iso(d['quando'])}"],
-                                      card=d["id"], domanda=d["decisione"].get("question")))
+                                      card=d["id"], domanda=d["decisione"].get("question"),
+                                      **_scheda_card(d["decisione"])))
         utente = [(q, m, c) for q, m, c in risposte if c.get("chosen_by") and not c.get("closed_by")
                   and (ultimo_agente is None or q > ultimo_agente)]
         if not utente:
@@ -1904,6 +1921,9 @@ def stampa(esito: dict) -> None:
             print(f"  PR #{az['pr']}: {az.get('url')}")
         if az.get("domanda"):
             print(f"  domanda: {az['domanda']}")
+            if az.get("opzioni"):
+                print("  opzioni: " + " | ".join(str(o["label"]) for o in az["opzioni"])
+                      + f"  (consigliata: {az.get('consigliata')}, destinatario: {az.get('destinatario')})")
         if az.get("chiave_giro"):
             print(f"  chiave: {az['chiave_giro']}")
         if az.get("messaggio"):
@@ -1925,6 +1945,9 @@ def stampa(esito: dict) -> None:
               + (f", criteri {d['criteri_veri']}/{d['criteri_totali']}" if "criteri_veri" in d and "criteri_totali" in d else ""))
     for e in esito.get("milestone_eccezioni") or []:
         print(f"  ECCEZIONE milestone: {e['nodo']}: {e['motivo']}")
+    if esito.get("attesa_jfs"):
+        print(f"In attesa di Jfs ({len(esito['attesa_jfs'])}): " + "; ".join(
+            f"{x['domanda']} → consigliata: {x['consigliata'] or 'nessuna'}" for x in esito["attesa_jfs"]))
     if esito.get("sospese"):
         print("Sospese (aspettano Jfs): " + ", ".join(esito["sospese"]))
     senza = esito.get("senza_nodo") or []
@@ -2002,6 +2025,29 @@ def esegui(a) -> int:
         saltati.extend(saltati_avvio)
     for az in azioni:
         az["chiave"] = az.get("chiave_giro") or chiave(az)
+    # R-140: ciò che aspetta Jfs si riporta al coordinatore su card, con la consigliata, una volta ogni `riproponi_ore`
+    if a.piano or a.prs:
+        for az in azioni_pr_jfs(prs_tutte, thread, cfg, letture):
+            az["chiave"] = az["chiave_giro"]
+            azioni.append(az)
+    attesa_jfs = [{"chiave": az["chiave"], "domanda": az.get("domanda"), "consigliata": az.get("consigliata"),
+                   "thread": az["thread"]["title"], "pr": az.get("pr")} for az in azioni if az["tipo"] == "riproponi"]
+    finestra = float(cfg["riproponi_ore"]) * 60
+    ultime = {}
+    for r in righe_giri:
+        if r["tipo"] == "eseguite":
+            for c in r["chiavi"]:
+                if c.startswith("riproponi:"):
+                    ultime[c] = max(ultime.get(c, _ora(r["ora"])), _ora(r["ora"]))
+    tenute = []
+    for az in azioni:
+        u = ultime.get(az["chiave"]) if az["tipo"] == "riproponi" else None
+        if u is not None and (ora - u).total_seconds() / 60 < finestra:
+            saltati.append({"thread": az["thread"]["title"], "motivo": f"scheda già portata a Jfs alle {_iso(u)}: "
+                            f"si ripropone nel riepilogo ogni {cfg['riproponi_ore']} ore"})
+        else:
+            tenute.append(az)
+    azioni = tenute
     conteggi_prove: dict = {}
     if a.giri:
         fallite, conteggi_prove = verifica_prove(righe_giri, thread, prs_tutte, piano, letture,
@@ -2036,7 +2082,7 @@ def esegui(a) -> int:
         avvisi.append("list_prs è troncato: ci sono PR non viste, e per quelle nessun «via» è possibile")
     esito = {"ora": _iso(ora), "gradino": gradino, "avvio": avvio, "avvio_motivo": avvio_motivo,
              "avvisi": avvisi, "azioni": azioni, "saltati": saltati, "fermi": fermi, "senza_nodo": nodi_mancanti,
-             "prove": conteggi_prove, "sospese": sospese, "piano": {"nodi": len(piano), "fatti": sum(1 for n in piano if n["stato"] == "x"),
+             "prove": conteggi_prove, "sospese": sospese, "attesa_jfs": attesa_jfs, "piano": {"nodi": len(piano), "fatti": sum(1 for n in piano if n["stato"] == "x"),
                                                                       **misure_piano},
              "milestone": avanzamento, "milestone_eccezioni": eccezioni_milestone}
     if a.json:
@@ -2364,6 +2410,32 @@ def azioni_collega(senza: list[dict], a_thread: list[dict], prs: list[dict] | No
                               f"senza nodo ({modo}): {testo}", [f"proposta: {prop['tipo']}"] +
                               ([f"PR #{p['number']} senza id di nodo nel titolo"] if p is not None else []),
                               modo=modo, messaggio=msg, chiave_giro=chiave_az, **({"pr": p["number"]} if p else {}), **extra))
+    return azioni
+
+
+def azioni_pr_jfs(prs: list[dict] | None, a_thread: list[dict], cfg: dict,
+                  letture: dict[str, list[dict]] | None = None) -> list[dict]:
+    """`riproponi` per una PR che aspetta Jfs senza una card aperta nel suo thread (la lista `aspetta_jfs` di
+    --config): la scheda è generata, con la consigliata «dare il via al merge» da confermare (ADR-0158), e va al
+    coordinatore perché la porti subito a Jfs su card. La sveglia non decide per lui."""
+    registro = {"id": None, "state": "-", "ultima_attivita": None}
+    azioni = []
+    for p in prs or []:
+        n = p.get("number")
+        if n not in {int(x) for x in cfg["aspetta_jfs"]} or str(p.get("state") or "").strip().lower() not in ("draft", "open"):
+            continue
+        t = _thread_della_pr(p, a_thread)
+        if t is not None and card_aperte((letture or {}).get(t["id"], [])):
+            continue  # la card del thread c'è già: la riporta la sua `riproponi`
+        azioni.append(_azione("riproponi", t or {**registro, "title": f"PR #{n}"},
+                              f"la PR #{n} aspetta una scelta di Jfs: portala al coordinatore su card, poi si passa alla successiva",
+                              [f"config aspetta_jfs: #{n}"], pr=n, url=p.get("url"), generata=True,
+                              domanda=f"Dai il via al merge della PR #{n} ({p.get('title')})?",
+                              opzioni=[{"label": "Sì, merge", "consequence": "La PR entra in main quando la CI è verde, dal coordinatore."},
+                                       {"label": "No, la tengo ferma", "consequence": "La PR resta aperta e la coda passa alla successiva."}],
+                              consigliata="Sì, merge",
+                              motivo_consigliata="scheda generata: se la PR ha una scelta più precisa da fare, il thread la scrive nella sua card",
+                              destinatario="coordinatore", chiave_giro=f"riproponi:#{n}"))
     return azioni
 
 

@@ -2175,3 +2175,57 @@ class TestRilieviDellaRevisione(Base):
         brutto = self.scrivi("m.json", "[1]")
         c, e, err = self.lancia([thread("c1", "A", "done")], piano=None, ms=None, coda=["a"], extra=["--milestone", str(brutto)])
         self.assertEqual(c, 2)
+
+
+class TestSchedaPerJfs(Base):
+    """Jfs 9/12: ciò che aspetta lui si riporta al coordinatore su card, con la consigliata, non si salta in silenzio."""
+
+    def lancia_pr(self, extra_cfg=None, messaggi=None, giri=None, ora=ORA):
+        t = [thread("c1", "Uno", "blocked", session_id="cse_AAA", last_activity="2026-12-03T10:00:00Z"),
+             thread("c2", "Due", "done", session_id="cse_BBB")]
+        prs = {"pull_requests": [pr(713, "R-202: uno", sid="session_AAA", stato="open"),
+                                 pr(714, "R-203: due", sid="session_BBB", stato="open")]}
+        extra = ["--prs", str(self.scrivi("p.json", prs)),
+                 "--config", str(self.scrivi("c.json", {"passo_e": False, **(extra_cfg or {})}))]
+        if messaggi:
+            cart = self.d / "let"
+            cart.mkdir(exist_ok=True)
+            (cart / "c1.json").write_text(json.dumps({"thread_id": "c1", "messages": messaggi}))
+            extra += ["--letture", str(cart)]
+        if giri:
+            extra += ["--giri", str(giri)]
+        # ora diversa da ORA: vale lancia() che fissa ORA, quindi la si passa dopo (l'ultimo --ora vince)
+        extra += ["--ora", ora]
+        c, e, err = self.lancia(t, piano=None, ms=None, coda=["due"], extra=extra)
+        self.assertNotIsInstance(e, str, err)
+        return e
+
+    def test_card_senza_risposta_porta_opzioni_e_consigliata_al_coordinatore(self):
+        dec = {"question": "Quale?", "options": [{"label": "Uno", "consequence": "a"}, {"label": "Due", "consequence": "b"}],
+               "recommended": 1, "reason": "perché sì"}
+        m = msg("cmsg_A", "2026-12-03T09:00:00Z", {"kind": "activity", "tool": "ask_decision", "decision": dec}, "c1")
+        e = self.lancia_pr(messaggi=[m])
+        rip = [a for a in e["azioni"] if a["tipo"] == "riproponi"]
+        self.assertEqual(len(rip), 1)
+        self.assertEqual((rip[0]["consigliata"], rip[0]["destinatario"], rip[0]["motivo_consigliata"]),
+                         ("Due", "coordinatore", "perché sì"))
+        self.assertEqual([o["label"] for o in rip[0]["opzioni"]], ["Uno", "Due"])
+        self.assertEqual(e["attesa_jfs"][0]["consigliata"], "Due")
+
+    def test_pr_in_aspetta_jfs_senza_card_genera_la_scheda_e_la_coda_passa_oltre(self):
+        e = self.lancia_pr({"aspetta_jfs": [713]})
+        rip = [a for a in e["azioni"] if a["tipo"] == "riproponi"]
+        self.assertEqual([(a["chiave"], a["generata"], a["consigliata"]) for a in rip], [("riproponi:#713", True, "Sì, merge")])
+        self.assertEqual([(a["pr"], a["posizione"]) for a in e["azioni"] if a["tipo"] == "via"], [(714, 1)])
+
+    def test_la_stessa_scheda_non_si_riporta_a_ogni_giro_ma_nel_riepilogo(self):
+        giri = self.d / "g.jsonl"
+        giri.write_text(json.dumps({"tipo": "giro", "ora": "2026-12-03T11:40:00Z", "trovate": ["riproponi:#713"], "pendenti": []}) + "\n"
+                        + json.dumps({"tipo": "eseguite", "giro": "2026-12-03T11:40:00Z", "ora": "2026-12-03T11:45:00Z",
+                                      "chiavi": ["riproponi:#713"], "prove": {"riproponi:#713": "msg:cmsg_card"}}) + "\n")
+        e = self.lancia_pr({"aspetta_jfs": [713]}, giri=giri)
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] == "riproponi"], [])
+        self.assertTrue(any("già portata a Jfs" in s["motivo"] for s in e["saltati"]))
+        self.assertEqual([x["chiave"] for x in e["attesa_jfs"]], ["riproponi:#713"])  # il riepilogo la elenca sempre
+        e = self.lancia_pr({"aspetta_jfs": [713]}, giri=giri, ora="2026-12-03T18:00:00Z")  # oltre le 6 ore
+        self.assertEqual([a["chiave"] for a in e["azioni"] if a["tipo"] == "riproponi"], ["riproponi:#713"])

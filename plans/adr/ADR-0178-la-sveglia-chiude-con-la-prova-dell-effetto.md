@@ -91,6 +91,15 @@ Quello che si paga:
 - il registro dei giri cresce di tre campi facoltativi, e i vecchi giri senza
   `prove` restano validi.
 
+Ciò che aspetta Jfs (scelta di Jfs, 9/12) non si salta in silenzio: la coda dei
+merge passa alla PR successiva, e la sveglia produce un `riproponi` verso il
+coordinatore con la domanda, le opzioni e la consigliata (la scheda della card, o
+una generata per una PR in `aspetta_jfs`), che il coordinatore porta subito a Jfs
+su card (ADR-0158). Una scheda già portata non torna a ogni giro: ritorna ogni
+`riproponi_ore` (6) e il riepilogo `attesa_jfs` dell'esito la elenca sempre. La
+scheda generata è un'ipotesi («Sì, merge»): se la PR ha una scelta più precisa la
+scrive il suo thread in una card.
+
 Limite dichiarato: la sveglia vede solo ciò che sta nei file che le si danno
 (thread, PR, piano, memoria storica). Un effetto che non lascia traccia lì, per
 esempio una decisione presa a voce, si segna con `salto:` e non si può provare.
