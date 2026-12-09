@@ -8321,7 +8321,7 @@ delle gru.
 
 **Le quote dei luoghi**. Dalla lavagna del 5/12: le
 torri agli angoli sono alte **15 m**, la balista dentro la montagna sta a **12 m**,
-le mura a **10,5 m** `[INFERRED — Le mura sono alte 10,5 m?; base: Jfs, 9/12 18:41: «mi sembra»; le sole quote lette sulla lavagna sono 10, 12, 15 e 30]`. La balista a 12 m è una delle tre, non una quarta: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest `[INFERRED — La balista a sinistra della lavagna è la B1?; base: la lavagna numera le baliste in un altro ordine del master]`.
+le mura a **10 m**: Jfs aveva detto 10,5 «mi sembra» e poi ha rimandato alla foto della lavagna, dove accanto al tratto di mura c'è scritto «H 10», senza mezzo metro (il «10.5» scritto è solo quello di Artemis e delle viverne). La balista a 12 m è una delle tre, non una quarta: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest `[INFERRED — La balista a sinistra della lavagna è la B1?; base: la lavagna numera le baliste in un altro ordine del master]`.
 
 | Pezzo | Numeri | Base |
 |---|---|---|
