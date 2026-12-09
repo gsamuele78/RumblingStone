@@ -4191,3 +4191,16 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
+### MS-0359 · 2026-12-09 · R-140, passo e: la sveglia chiude un'azione con la prova dell'effetto e avvia i nodi pronti
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0177, ADR-0166
+- **Nodo:** R-140
+- **Temi:** sveglia coordinatore prove avvia visto collega milestone giri idempotenza non_provata aspetta_jfs
+- **Origine:** Jfs, 9/12: thread e PR senza nodo vanno sistemati in modo coerente, e l'avanzata delle milestone si aggiorna man mano che le PR si fanno e i thread si chiudono.
+- **Testo:** la sveglia ha le azioni `avvia` (nodi pronti, con il limite di thread working e l'interruttore `avvio`), `visto` (nodi con la PR già su main) e `collega` (thread e PR senza nodo: esistente, nuovo, superato), più `non_provata` per l'azione segnata eseguita che non ha lasciato effetto. `--eseguite` vuole `CHIAVE=PROVA` (`msg:`, `stato:`, `pr:`, `nodo:`, `visto:`, `salto:`) e rifiuta una chiave senza prova; il giro dopo `verifica_prove` cerca l'effetto. La coda dei merge salta le PR che aspettano Jfs. Il registro dei giri ha i campi facoltativi `sospese`, `non_provate`, `avanzamento`, e le righe `eseguite` hanno `prove`. `--misura FILE` e `--milestone FILE` sono nuovi; i nodi hanno il campo `Milestone`.
+- **Decisioni:** lo standard di fatto è l'idempotenza con verifica dell'effetto, come nei controller di riconciliazione; la dichiarazione dell'esecutore non conta. Scartate: deduplicare per chiave senza guardare l'effetto, far eseguire le azioni alla sveglia (contro ADR-0166), una macchina a stati per azione, e la coda dei merge che aspetta la PR di Jfs. L'avvio resta spento finché `avvio` non è acceso a mano.
+- **Verifica:** misura prima sul registro reale `/mnt/project-files/consumi/giri.jsonl`, 248 giri dal 4 al 9/12: 1.082 azioni `risolvi` trovate con la stessa chiave fino a 143 volte; il 96% delle azioni trovate è ripetuta dal giro prima (97 su 107 il 4/12, 668 su 697 il 6/12, 331 su 345 il 9/12); 0 segnate con prova; 0 nodi avviati; 264 thread senza nodo per giro il 9/12. Il «dopo» si misura con `python3 scripts/sveglia_coordinatore.py --misura /mnt/project-files/consumi/giri.jsonl`.
+- **Questioni aperte:** il «dopo» manca finché non ci sono giri con prove. Il criterio nuovo di R-140 («la sveglia avvia i nodi pronti e non accetta un'azione senza prova») resta non spuntato, e così «ogni thread aperto ha un nodo». I `Milestone:` dei nodi vanno scritti nel piano: finché non ci sono, l'avanzamento per milestone è vuoto.
