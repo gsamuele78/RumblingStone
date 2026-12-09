@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-007 lotto A: `scripts/catena_agenti.py` con `segnali()` e `componi()` (regole… | 🟡 la PR #677 è aperta; MS-0345 |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-125: prova dei job di `piano.yml` letta dalle corse già avvenute (dispatch de… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ restano i rami di gruppo e i file di MS-0255 |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032, correzione dei rilievi post-merge della #670 (PR #680): il workflow dell… | 🟡 il passo di download del workflow non è provato su un runner reale |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-140 (con R-070): la sveglia riprende i thread fermi di qualunque età:… | Sul giro delle 18:50, main dava 5 risolvi, 0 riprendi e 0 fermo_da; la versione nuova con le letture dà 2 risolvi, 2 prosegui, 2 riprendi e 4 fermo_da, sui 19… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-004: il criterio punta alla #595 (al posto della #550, unita il 3/12) ed è so… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032:… | 🟡 testing: il passo in CI non blocca; il criterio vuole la cache SRD, e a scaricarla non è solo `ci.yml`: lo fa anche `milestone.yml` (addendum 2 di ADR-0152,… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, correzione del primo run su GitHub: `git rm --cached` rifiutava il… | Il primo run (workflow_dispatch su v1.1.0, a secco) si è fermato in `albero_allineato`: nel checkout di main l'indice temporaneo conteneva un `.github/` divers… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, il job che scrive su EarlRagnar78 a ogni release stable | Dopo la v1.1.0 non c'era stato alcun riallineamento perché il job di scrittura non esisteva: c'era solo la prova a secco. Ora il job costruisce il commit con l… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-174: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-161: ogni script e ogni test ha una prova di esecuzione in CI;… | 🟡 testing: il job non ha ancora girato su un runner e non blocca; stabile dal 2026-12-19 |
-| 2026-12-05 | INSTRADAMENTO-AGENTI | Set d'oro, casi della settimana 2026-W49 (6 casi: autore-master, sviluppatore ×… | ✅ set da 28 a 34 casi; test 4/17 → 4/22 giusti, macro-F1 58/315 → 358/2145 |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: il cancello degli indirizzi della distribuzione gira in CI sull'albero c… | in corso: PR non unita |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.2 preparato (CHANGELOG `## [1.1.2]`, `__version__` 1.1.2):… | in corso: PR di rilascio non unita, nessun tag |
+| 2026-12-06 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-010 (P1 per i pacchetti Python): `binari.CANALI` dà il canale a ognuno dei 24… | 🟡 R-010 al 67%: restano i binari e `converters/*/requirements.txt` |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.1 preparato come PR in bozza (CHANGELOG… | in corso: PR di rilascio non unita, nessun tag |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: dopo l'unione il job crea su EarlRagnar78 il tag e la Release del tag (… | ✅ lotto chiuso |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il criterio «v1.1.0 allineata su EarlRagnar78» è chiuso: il run vero (47… | Misura: albero di EarlRagnar78 main 591541d5 uguale a quello del ramo `allineamento/v1.1.0`; `git diff --name-only v1.1.0 370e7774` elenca 10 file, tutti in… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, secondo seguito: la sveglia dichiara i thread senza nodo (`senza_nodo`,… | ✅ 225 test della sveglia; sul giro delle 05:53 del 6/12 16 thread senza nodo, 2 con proposta (R-015, R-051) e 14 da proporre; `--check-nodi` sul registro reale… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo (b): undici nodi senza «Criteri:» ricevono i loro criteri eseguibi… | ✅ nodi con criteri da 25 a 36; cinque nodi al 100%, R-151 al 75% (la coda del thread non passa per difetti di un altro file della cartella), R-155 al 67%, R-15… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-182: i fatti del README sono un cancello. `validate_docs.py --readme-fatti` c… | in corso: nodo aperto fino al Visto della PR, R-080 resta aperto |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-007 lotto A: `scripts/catena_agenti.py` con `segnali()` e `componi()` (regole… | 🟡 la PR #677 è aperta; MS-0361 |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 345 voci, l'ultima MS-0345 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 359 voci, l'ultima MS-0361 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

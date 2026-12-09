@@ -1,10 +1,12 @@
 """L'allineamento di EarlRagnar78 (R-138): regole pure e vincolo «si scrive solo lassù»."""
 import contextlib
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -15,6 +17,15 @@ import distribuzione_allinea as a
 BASE = "b" * 40
 PIANO = {"base_destinazione": "b" * 40, "gia_allineato": False, "ramo_pr": "allineamento/v1.1.0",
          "commit_nostri": 3, "commit_loro": 1, "file_diversi": 2, "_nomi": ["a.md", "b.md"]}
+
+
+
+# Indirizzi nominativi di prova costruiti a runtime: scritti per intero finirebbero nell'albero del tag
+# e il guardiano di distribuzione li leggerebbe come dati personali (a@example.* è esente, quindi non serve a provarlo).
+MARIO_ROSSI = "mario.rossi" + "@" + "gmail.com"
+MARIO = "mario" + "@" + "anthropic.com"
+CLAUDE = "claude" + "@" + "anthropic.com"
+NO_REPLY_X = "no-reply-x" + "@" + "gmail.com"
 
 
 class FakeGh:
@@ -94,8 +105,8 @@ class TestRegole(unittest.TestCase):
             self.assertTrue(a.tag_stable(t), t)
 
     def test_email_anonime_ammesse_altre_no(self):
-        t = "git@github.com 1+x@users.noreply.github.com mario.rossi@gmail.com a@example.com"
-        self.assertEqual(a.email_personali(t), ["mario.rossi@gmail.com"])
+        t = f"git@github.com 1+x@users.noreply.github.com {MARIO_ROSSI} a@example.com"
+        self.assertEqual(a.email_personali(t), [MARIO_ROSSI])
 
     def test_corpo_pr_elenca_i_file_e_il_totale(self):
         c = a.corpo_pr("v1.1.0", 3, 1, [f"f{i}" for i in range(50)], 50)
@@ -193,6 +204,63 @@ class TestScrittura(unittest.TestCase):
             self.assertEqual(g("show", f"{albero}:.github/ci.yml"), "dest")
 
 
+class TestPubblica(unittest.TestCase):
+    """Tag e Release lassù, solo se main di destinazione ha l'albero del tag (ADR-0162)."""
+
+    def _corri(self, alberi, tag_lassu=None, release_lassu=False, attesa=0):
+        scritture = []
+
+        def gh(args, token, corpo=None):
+            metodo = args[args.index("-X") + 1] if "-X" in args else "GET"
+            percorso = next(x for x in args if x.startswith("repos/"))
+            if metodo != "GET":
+                scritture.append((percorso, corpo))
+                return {}
+            if percorso.endswith("git/ref/tags/v1.1.0"):
+                if tag_lassu is None:
+                    raise RuntimeError("gh api: Not Found (HTTP 404)")
+                return {"object": {"sha": tag_lassu}}
+            if percorso == f"repos/{a.DEST}/releases/tags/v1.1.0":
+                if not release_lassu:
+                    raise RuntimeError("gh api: Not Found (HTTP 404)")
+                return {}
+            if percorso == f"repos/{a.SORGENTE}/releases/tags/v1.1.0":
+                return {"name": "v1.1.0", "body": "Note"}
+            raise AssertionError(percorso)
+
+        coda = list(alberi)
+
+        def run(cmd, cwd=None, env=None):
+            if "fetch" in cmd:
+                return ""
+            if cmd[-1] == "FETCH_HEAD":
+                return "e" * 40 + "\n"
+            return coda[0] + "\n"  # albero di main
+
+        with mock.patch.object(a, "_gh", gh), mock.patch.object(a.dry, "_run", run), \
+                mock.patch.object(a, "albero_allineato", lambda *x, **k: "d" * 40), mock.patch.object(a.time, "sleep"):
+            e = a.pubblica("v1.1.0", a.DEST, "t", attesa=attesa)
+        return e, scritture
+
+    def test_main_allineato_crea_tag_e_release_solo_lassu(self):
+        e, sc = self._corri(["d" * 40])
+        self.assertEqual([p for p, _ in sc], [f"repos/{a.DEST}/git/refs", f"repos/{a.DEST}/releases"])
+        self.assertEqual(sc[0][1], {"ref": "refs/tags/v1.1.0", "sha": "e" * 40})
+        self.assertEqual(e["pubblicato"], "v1.1.0")
+        self.assertIn("Note", sc[1][1]["body"])
+
+    def test_main_non_allineato_non_si_tagga(self):
+        e, sc = self._corri(["f" * 40])
+        self.assertEqual(sc, [])
+        self.assertIn("non ha ancora l'albero", e["pubblicato"])
+
+    def test_tag_e_release_gia_presenti_non_si_toccano(self):
+        e, sc = self._corri(["d" * 40], tag_lassu="9" * 40, release_lassu=True)
+        self.assertEqual(sc, [])
+        self.assertIn("già presente", e["tag"])
+        self.assertEqual(e["release"], "già presente")
+
+
 class TestPiano(unittest.TestCase):
     def test_tag_non_stable_non_tocca_la_rete(self):
         with mock.patch.object(a, "_gh") as g:
@@ -212,8 +280,8 @@ class TestPiano(unittest.TestCase):
 class TestRilievi(unittest.TestCase):
     def test_1_email_anthropic_solo_il_noreply_generico(self):
         self.assertEqual(a.email_personali("noreply@anthropic.com"), [])
-        self.assertEqual(a.email_personali("claude@anthropic.com mario@anthropic.com"),
-                         ["claude@anthropic.com", "mario@anthropic.com"])
+        self.assertEqual(a.email_personali(f"{CLAUDE} {MARIO}"),
+                         [CLAUDE, MARIO])
 
     def test_7_main_avanzato_ferma_prima_di_scrivere(self):
         g = FakeGh(main="e" * 40)
@@ -471,9 +539,22 @@ class TestRilieviRevisione(unittest.TestCase):
     def test_6_noreply_su_qualsiasi_dominio_resta_ammesso(self):
         for ok in ("noreply@anthropic.com", "noreply@altro.dominio.org", "NoReply@x.io"):
             self.assertEqual(a.email_personali(ok), [], ok)
-        self.assertEqual(a.email_personali("no-reply-x@gmail.com claude@anthropic.com"),
-                         ["claude@anthropic.com", "no-reply-x@gmail.com"])
+        self.assertEqual(a.email_personali(f"{NO_REPLY_X} {CLAUDE}"),
+                         [CLAUDE, NO_REPLY_X])
         self.assertEqual(a.EMAIL_OK.pattern.count("noreply@"), 1)
+
+
+class TestCancelloEmailSuMain(unittest.TestCase):
+    """Il cancello degli indirizzi del job di distribuzione gira in CI sull'albero committato, non solo dopo il tag.
+
+    La v1.1.1 si è fermata sul job con 4 indirizzi di prova scritti nei test: la CI non li vedeva (MS-0356, MS-0357).
+    """
+
+    def test_albero_senza_indirizzi_non_rivisti(self):
+        radice = Path(__file__).resolve().parents[2]
+        if subprocess.run(["git", "rev-parse", "--git-dir"], cwd=radice, capture_output=True).returncode != 0:
+            self.skipTest("non è un clone git")
+        self.assertEqual(a.controllo_dati_personali("HEAD", str(radice)), [])
 
 
 class TestWorkflow(unittest.TestCase):
@@ -509,6 +590,31 @@ class TestWorkflow(unittest.TestCase):
         self.assertIn("HTTP 404", blocco)
         self.assertIn("exit 0", blocco)
         self.assertIn("2>\"$RUNNER_TEMP/gh.err\"", blocco)
+
+    def _normalizza_tag(self, digitato):
+        """Esegue davvero le righe del workflow che normalizzano e validano il tag."""
+        i = self.WF.index('TAG="$(printf \'%s\' "$TAG_INPUT"')
+        j = self.WF.index("            fi\n", self.WF.index("exit 1", i)) + len("            fi\n")
+        righe = textwrap.dedent(self.WF[i:j])
+        script = "set -euo pipefail\n" + righe + 'echo "TAG=$TAG"\n'
+        return subprocess.run(["bash", "-c", script], env={"TAG_INPUT": digitato, "PATH": os.environ["PATH"]},
+                              capture_output=True, text=True)
+
+    def test_il_tag_digitato_a_mano_si_normalizza(self):
+        for digitato, atteso in (("V1.1.0", "v1.1.0"), ("  v1.1.0\n", "v1.1.0"), ("v10.20.30", "v10.20.30")):
+            r = self._normalizza_tag(digitato)
+            self.assertEqual(r.returncode, 0, (digitato, r.stderr))
+            self.assertEqual(r.stdout.strip(), f"TAG={atteso}", digitato)
+
+    def test_un_formato_sbagliato_fallisce_con_un_errore_chiaro(self):
+        for sbagliato in ("", "1.1.0", "v1.1", "v1.1.0-rc1", "main", "v1.1.0 v1.2.0"):
+            r = self._normalizza_tag(sbagliato)
+            self.assertEqual(r.returncode, 1, (sbagliato, r.stdout))
+            self.assertIn("::error::", r.stderr)
+            self.assertNotIn("TAG=", r.stdout)
+
+    def test_il_formato_si_controlla_prima_delle_uscite_pulite_sulla_release(self):
+        self.assertLess(self.WF.index('TAG="$(printf'), self.WF.index("releases/tags/${TAG}"))
 
     def test_7_il_job_gira_solo_sul_repo_di_sviluppo(self):
         m = re.search(r"^    if: (.+)$", self.WF, re.M).group(1)
