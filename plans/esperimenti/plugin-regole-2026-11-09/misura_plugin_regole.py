@@ -843,7 +843,7 @@ def misura_prezzi_pf1e(base: Path) -> "list[dict]":
     # oggetti magici: la voce può stare con o senza «ring of …», o con il prezzo di una variante
     prezzi = pl.get("prezzi", {})
     senza = pl.get("senza_prezzo", {})
-    fonte, plug, nv = {}, {}, []
+    fonte, plug = {}, {}
     for (nome, tab), v in f["magici"].items():
         fonte[nome] = {"mo": v}
         alt = nome.split(" of ", 1)[-1] if nome.split(" ", 1)[0] in ("ring", "rod", "staff") else nome
