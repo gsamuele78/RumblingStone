@@ -4191,3 +4191,17 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
+
+### MS-0359 · 2026-12-09 · R-183: ogni nodo del piano dichiara la sua milestone, e la milestone si calcola dai nodi
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0177, ADR-0152, ADR-0161
+- **Nodo:** R-183
+- **Temi:** milestone piano nodi criterio-piano avanzamento prontezza Milestone continuo da-collocare
+- **Origine:** card di Jfs del 9/12 nel thread «Legare le milestone al piano master» (opzione D della proposta), portata dal coordinatore.
+- **Testo:** il piano master e le milestone avevano due elenchi che non si parlavano: 150 nodi, nessuno con un campo milestone, nessun criterio di `milestone.json` che citasse un nodo, e contatori GitHub che davano 100% su v1.2.0 e v1.4.0 non pronte. Ora ogni nodo ha `Milestone:` (versione, `continuo` o `da-collocare`), `milestone.json` ha il criterio `piano` `nodi-fatti` per v1.2.0..v1.5.0, `piano_ripresa.py --check` boccia il campo mancante, il valore fuori registro e la campagna su un rilascio, e `--milestone [--json] [--stati FILE]` stampa avanzamento e prontezza separati più le eccezioni. L'ADR-0177 è accettata, ADR-0152 ha l'addendum, il campo è nel §1 del piano, in RIFERIMENTO-PIANO-DI-RIPRESA e in RILASCIO.
+- **Decisioni:** opzione D (campo sul nodo, criterio derivato) contro lo stato di prima, l'assegnazione di PR e issue, un campo di GitHub Projects sincronizzato dal piano e la generazione di `milestone.json` dal piano. Ondata H in v1.5.0; A e B in v1.5.0; C, F ed E (campagna) `continuo`; G e I `continuo`, che è la consigliata e la card non ha risposta; ondata D e lotti di regole per titolo, le regole in v1.2.0. Le PR non si assegnano alle milestone: il legame PR→nodo resta «Nodo:» e «Chiude:». Il criterio non è su v1.1.0, rilasciata.
+- **Verifica:** 151 nodi tutti col campo: 113 `continuo`, 2 su v1.1.0, 7 su v1.2.0, 1 su v1.3.0, 1 su v1.4.0, 27 su v1.5.0. `--milestone --stati`: avanzamento 0/2, 0/7, 0/1, 0/1, 6/27 (22,2%); criteri veri 13/13, 6/12, 5/14, 3/11, 3/15. Criteri falsi su v1.2.0..v1.5.0 da 2, 5, 4, 8 a 3, 6, 5, 9 (ognuno guadagna `nodi-fatti`). `piano_ripresa.py --check` esce 0; `--milestone --stati --check` esce 1 per due eccezioni.
+- **Questioni aperte:** la card su G e I `continuo` non ha risposta (se cambia, una riga per nodo). R-031 e R-036 restano aperti su v1.1.0, già rilasciata: vanno spostati alla milestone dopo o chiusi, finché `--milestone --check` esce 1. Fuori da questo lavoro: il cruscotto del README con le percentuali per milestone (R-105) e la lettura di `--milestone` nel giro della sveglia (thread «Far avanzare il piano in automatico»); `--colloca` di R-139 non propone ancora la milestone ai nodi nuovi. La mappa nodo→milestone è un'ipotesi su lavoro che cambierà: si rivede dopo tre rilasci.
