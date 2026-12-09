@@ -4350,3 +4350,15 @@ repo scritto con altre parole.
 - **Testo:** Jfs ha confermato che Artemis ha Arcane Mastery (prende 10 sulle prove di livello dell'incantatore). Al 13° un umano ha 6 talenti: scelta di Jfs, Improved Initiative via, Arcane Mastery dentro. Con prendere 10 la prova è 23: passa sempre contro RI 21 e 22 di Skullcrusher, non contro RI 24 o più.
 - **Decisioni:** talenti di P1 r.253: Ability Focus (Eldritch Blast), Point Blank Shot, Precise Shot, Quicken Spell-Like Ability (Eldritch Blast), Extra Invocation, Arcane Mastery.
 - **Verifica:** `verifica_scheda.py "07_il Portale Della Forgia Eterna" --json`: 5 schede, 0 violazioni, 102 non verificabili.
+
+### MS-0373 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-178
+- **Temi:** lotto-12 mcp motore attuata residui dipendenze
+- **Origine:** coordinatore, via al lotto 12 dopo il merge di R-176, R-177, R-212, R-213 e R-214.
+- **Testo:** a main 6160e94d `verifica_scheda.py` non ha il parametro `motore` (0 occorrenze): lo porta R-175, la #724, ancora in bozza e in conflitto con main. Il criterio di R-178 chiede che gli strumenti MCP lo espongano, quindi il nodo dipende anche da R-175 e il piano lo dichiara.
+- **Decisioni:** il passaggio dell'ADR-0126 ad «attuata» non è automatico: restano di R-176 manovre, poteri per nome, truename, patto, ombra e incarnum, e i residui promessi (mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa). Si chiudono o si dichiarano, e la scelta dello stato è di Jfs su card con la consigliata, quando R-175 è unita.
+- **Aperte:** guide con lo stato reale, elenco dei residui da `misura_plugin_regole`, `motore` nei tool MCP.
