@@ -11271,9 +11271,10 @@ Il pozzo T8 è sul lato est, accanto all'argano 2, e sopra la cisterna
 
 `[INFERRED — Gli argani, le baliste e il re stanno dove li mette la mappa?; base: griglia M7-B e lavagna del 30/11, che ha un altro sistema di coordinate]`.
 Tre baliste con il rampino agganciano il drago quando picchia
-sul re. Agganciato, il drago non sale oltre 6 m finché i cavi tengono: può
-mordere, muoversi a terra e soffiare, ma non può fare le passate. Gli argani
-lo tirano giù. Con il re in campo questo congegno prende il posto delle corde
+sul re. Agganciato, il drago non sale oltre il tetto dei cavi: parte dai 19,5 m
+della lavagna e scende di 6,5 m per ogni argano vinto, quindi a 13 m con uno,
+a 6,5 m con due e a terra con tre. Finché i cavi tengono può mordere,
+soffiare e muoversi dentro il tetto, ma non salire oltre. Gli argani lo tirano giù. Con il re in campo questo congegno prende il posto delle corde
 delle gru.
 
 | Pezzo | Numeri | Base |
@@ -11283,18 +11284,19 @@ delle gru.
 | Il drago lo morde o lo frusta | morso 20 − 15 = 5 danni, coda 23 − 15 = 8; un cavo regge circa 4 code | durezza 15 |
 | Balista con rampino | contatto +10 contro **CA 13**: aggancia con 3, il 90% | contatto del Vecchio in A.1-bis |
 | Argano | 4 nani con FOR 16: d20+3, +4 dai tre che aiutano (tetto del DM) = **d20+7** contro la Forza del drago **d20+11**; a parità vince il drago: i nani vincono il **30%** | SRD, *Aiutare un altro*, +2 per aiutante; senza il tetto del DM, tre aiutanti danno +6: d20+9, il 38% |
-| Discesa | 3 m per argano vinto, quota = 6 − 3 × vittorie | regola del DM |
+| Discesa | 6,5 m per argano vinto, tetto = 19,5 − 6,5 × vittorie; a terra con tre | quota del drago 19,5 m dalla lavagna; scala scelta dal DM |
 | Trovare i cavi | Cercare CD 25; la percezione cieca sente i cavi stesi, non gli argani nelle fosse coperte | — |
 
 I numeri della tabella sono `[INFERRED — I numeri del congegno vanno bene così?; base: SRD come scritto nella colonna, bozza R-173]`.
-Quattro punti del congegno sono card aperte (n. 10-13 in «Le card aperte di A.5»):
+Punti del congegno ancora in card (n. 10-13 in «Le card aperte di A.5»):
 
 - ⚠ **Il tetto di +4 all'aiuto** non è nell'SRD, che non mette un tetto per le
   prove di caratteristica. È una regola del DM, e va detta al tavolo
   `[INFERRED — card aperta: si tiene il tetto di +4 per argano?; base: SRD, Aiutare un altro]`.
-- ⚠ **La scala di discesa.** Con due argani vinti la quota è già 0, e il
-  terzo argano non cambia niente. La bozza diceva invece «tre cavi tesi, è a
-  terra» `[INFERRED — card aperta: a terra con due vittorie o con tre?; base: quota = 6 − 3 × vittorie, bozza R-173 §5 e §6]`.
+- **La scala di discesa**. Il drago
+  agganciato parte da 19,5 m e perde 6,5 m di tetto per argano vinto: 13 m, 6,5 m,
+  a terra al terzo. Servono tutti e tre gli argani, e a parità di d20 vince il
+  drago, per cui ogni round se ne può vincere uno o più (30% ciascuno).
 - ⚠ **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. Nel
   repo non c'è la scheda di una guardia reale. L'ascia da guerra nanica +1 del
   gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno») `[INFERRED — card aperta: che scheda usano le guardie reali?; base: nessuna nel repo]`.
@@ -11388,7 +11390,7 @@ attuale». Ogni card ha la sua marca nel punto indicato.
 | 8 | I numeri del congegno vanno bene? **Verificata dal regolista** con una correzione: il +4 è un tetto del DM, non SRD | la tabella del congegno | A.5, dopo la tabella |
 | 9 | Il regolista conferma i danni medi del drago contro il re? **Verificata dal regolista**: CD del soffio del Vecchio 31 (10 + ½ × 25 HD + Cos 25 = +7, più 2 di Capacità Focalizzata, già nel blocco) | quelli di «Il drago contro il re» | A.5, «Il drago contro il re» |
 | 10 | Si tiene il tetto di +4 per argano? | sì, detto al tavolo | A.5, elenco del congegno |
-| 11 | A terra con due argani vinti o con tre? | quota = 6 − 3 × vittorie | A.5, elenco del congegno |
+| 11 | ~~A terra con due argani vinti o con tre?~~ **Chiusa**: 6,5 m per argano, a terra con tre | tetto = 19,5 − 6,5 × vittorie | A.5, elenco del congegno |
 | 12 | Che scheda usano le guardie reali? Fonte trovata: `_ARCHIVIO/PortaleForgia-P5-DEFINITIVO-PARTE1.md` r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); scheda numerica costruita in A.5, numeri INFERRED dove la fonte tace (equipaggiamento, talenti) | Grr 10-12, scheda costruita | A.5, elenco del congegno |
 | 13 | ~~Si tiene «Drakh gorûn»?~~ **Chiusa**: comando in nanico, segnale solo alla picchiata | sì | A.5, elenco del congegno |
 | 14 | G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano? | G2-08 vale (consigliata) | A.5, «G2-08, card aperta» |
