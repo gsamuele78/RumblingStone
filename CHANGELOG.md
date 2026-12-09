@@ -17,6 +17,9 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+### Aggiunto
+- `verifica_scheda.py` giudica i punti potere dei psionici (R-176, prima parte del lotto 9): per Psion, Wilder e Psychic Warrior la scheda deve scrivere i punti della tabella dell'SRD più i punti in più della caratteristica chiave, senza tolleranza. Se la scheda ha un talento, una razza o un oggetto che danno punti in più, o una seconda classe psionica, la voce resta fra i non verificabili. Sul Bestiario (152 schede) le violazioni restano 3 e i non verificabili passano da 337 a 338 (Sethrax, che ha Psionic Talent). Il PF1e non ha la capacità: la magia psichica è un altro sistema. Invocazioni, manovre e gli altri sottosistemi non sono ancora coperti.
+
 ## [1.1.2] - 2026-12-06
 
 Correzione di un controllo di distribuzione. Il guardiano di distribuzione avrebbe fermato la 1.1.1 verso EarlRagnar78/Rumblingstone: quattro indirizzi e-mail di prova scritti per intero nei test e in un'ADR risultano ai suoi controlli dati personali (misura sull'albero del tag). La 1.1.2 porta i 3 commit di `main` dopo il tag `v1.1.1` (`git rev-list --count v1.1.1..origin/main` al 2026-12-06, testa 4f0b0998) più questa correzione.
