@@ -4286,3 +4286,15 @@ repo scritto con altre parole.
 - **Inventario:** `COPERTURA-DNDTOOLS-2026-12-09.md` confronta per nome il sito con i dati: classi base 67 su 68 (manca Ninja), prestigio 281 su 282 (manca Lord of Tides), incantesimi 1.415 su 1.591 (176 mancanti, 9 pagine di manuali danno 404), invocazioni, manovre, truename, patto e ombra a zero. Misura per nome, non per cifra; gli script stanno in `/tmp`.
 - **Conti di PianoFuoco (Artemis):** per scelta di Jfs Artemis passa a 6d6 di Eldritch Blast (5d6 dopo il dono). `PortaleForgia-P3-PianoFuoco-PARTE1.md` e `PARTE2.md` hanno turni simulati con 8d6 e a cascata i PF dei bersagli: il regolista ha trovato che ricalcolarli cambia gli esiti (bersagli che non muoiono), quindi restano come sono, con una nota in testa; il rifacimento è una scelta di Jfs; il regolista conferma 12d6 per il Frigid Blast. `estrai_invocazioni.py` non usa più regex sull'HTML (CodeQL), con lo stesso output.
 - **Questioni aperte (seconda fetta):** la card di Jfs per Artemis (Warlock 13) prima di toccare i master; poi i lotti A-D della copertura (incantesimi mancanti, nomi di invocazioni, manovre e poteri, talenti per manuale, Ninja e Lord of Tides). Il criterio del nodo R-176 resta non spuntato: mancano manovre e poteri per nome, truename, patto, ombra, incarnum.
+
+### MS-0366 · 2026-12-09 · R-176, seguito: Artemis prende Arcane Mastery e lascia Improved Initiative
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-176
+- **Temi:** artemis warlock talenti arcane-mastery resistenza-incantesimi
+- **Origine:** card di Jfs sui talenti di Artemis, 9/12 20:47 UTC.
+- **Testo:** Jfs ha confermato che Artemis ha Arcane Mastery (prende 10 sulle prove di livello dell'incantatore). Al 13° un umano ha 6 talenti: scelta di Jfs, Improved Initiative via, Arcane Mastery dentro. Con prendere 10 la prova è 23: passa sempre contro RI 21 e 22 di Skullcrusher, non contro RI 24 o più.
+- **Decisioni:** talenti di P1 r.253: Ability Focus (Eldritch Blast), Point Blank Shot, Precise Shot, Quicken Spell-Like Ability (Eldritch Blast), Extra Invocation, Arcane Mastery.
+- **Verifica:** `verifica_scheda.py "07_il Portale Della Forgia Eterna" --json`: 5 schede, 0 violazioni, 102 non verificabili.
