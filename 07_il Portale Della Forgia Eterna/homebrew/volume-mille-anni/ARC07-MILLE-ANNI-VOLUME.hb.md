@@ -3546,8 +3546,8 @@ quello che cambia davvero.
   Il re aspetta in L13 della griglia M7-B, non sopra il pozzo.
 - **Il grido è in una lingua inventata.** «Drakh gorûn» è nanico inventato per
   questa scena, ed è provvisorio (A.5, card 13). La prima volta che il re lo
-  grida, il DM dice al tavolo che è il segnale per gli argani, perché è anche
-  un'informazione di gioco. Se il tavolo o il DM non lo vogliono, il re grida in
+  grida, il DM non dice che cos'è: i giocatori lo capiscono da quello che
+  vedono, gli argani che tirano. Se il tavolo o il DM non lo vogliono, il re grida in
   italiano: *«Agli argani!»*
   `[INFERRED — il grido di ripiego è «Agli argani!»?; base: il grido è il segnale degli argani, A.5]`.
 - **Il re sa dell'acido**. Gli scout gli hanno detto
@@ -4703,7 +4703,13 @@ una sola aura, debole; round 3, dove sta, e con una prova di Sapienza Magica
 CD 16 (15 + il 1° livello dell'incantesimo) che è un'*armatura magica* (SRD).
 Alla quota del re il drago passa a 19,5 m, appena fuori dal cono: serve che
 scenda sotto i 18 m. La Vista del Diavolo e l'Anello non mostrano le aure.
-Chi dice ad Artemis di guardare, e quando, lo decide il tavolo.
+Il DM non le suggerisce di guardare: se il giocatore non lo dichiara, non
+vede niente.
+
+**Il DM non suggerisce come combattere**.
+Né il drago né i mostri: niente consigli ai giocatori su armatura da
+dissolvere, punti deboli o mosse da fare. Il re e Brynja agiscono, ma non
+consigliano i PG.
 
 **Frostcleaver**. Ascia da guerra nanica +2 del
 gelo, anatema contro i draghi. Equivale a un'arma +4, e costa **32.330 mo**
