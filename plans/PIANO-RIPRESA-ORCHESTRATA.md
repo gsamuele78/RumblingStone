@@ -361,7 +361,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Chiusura: ogni libro PF1e di aonprd che una scheda può citare ha i suoi dati nel plugin `pf1e` con fonte e riscontro; i prezzi PF1e sono nelle tabelle; le voci senza fonte sono dichiarate.
   - Misura: `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` esce 0 sul PF1e esteso; copertura prima e dopo nella PR.
   - Criteri:
-    - [x] i libri PF1e di aonprd hanno i dati nel plugin e la misura resta a soglia piena · `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check`
+    - [x] i prezzi e le armi PF1e dei libri di aonprd sono nel plugin, generati e provati (la misura a soglia piena con la cache, `misura_plugin_regole.py --check`, la lancia il job di ci.yml che scarica le fonti) · `python3 -m pytest -q scripts/tests/test_estrai_prezzi_pf1e.py scripts/tests/test_misura_plugin_regole.py`
   - Residui dichiarati (9/12, MS-0360): la ricchezza di una scheda PF1e e le armi dei manuali non sono ancora lette da `verifica_scheda`; RI/RD, velocità, linguaggi e modificatore di livello delle razze PF1e non hanno ancora un file come nel 3.5; 514 nomi di oggetti non hanno un prezzo fisso nel PRD.
 
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
