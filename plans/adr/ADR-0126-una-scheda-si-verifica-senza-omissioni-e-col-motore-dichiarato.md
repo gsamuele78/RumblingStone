@@ -1466,3 +1466,30 @@ Il verificatore è cieco su tiri salvezza, attacchi, CD, abilità con penalità 
 **Decisione.** Il DM (Jfs, 2026-12-05) accetta l'ADR ora, con i lotti 9-12 dichiarati aperti nello stesso documento. Sulla card aveva premuto prima «Spezza» e poi ha chiesto di aspettare e ha scelto di tenere un solo ADR: non nasce nessun ADR per i lotti 9-12. I lotti 9-12 (psionici, invocazioni, manovre e sottosistemi; PF1e completo da aonprd; parametro `motore`, variante e registro delle ibride; MCP, documentazione e chiusura) si fanno in quest'ordine: 11, 9, 10, 12, ciascuno come nodo del piano con una PR e la misura prima e dopo.
 
 **Conseguenze.** Un ADR accetta la decisione, non il lavoro finito: D-A, D-B, D-B-bis, D-B-ter e D-C valgono da oggi come regole del repo, e i lotti 1-8 le applicano già. Restano aperti, e quindi dichiarati come limite: il parametro `motore` non esiste ancora in `verifica_scheda.py`, `sistemi/rumblingstone/` e il registro `ibride.toml` non esistono, e i sottosistemi dei lotti 9 e 10 non sono coperti. Finché non sono fatti, una scheda non si può dichiarare verificata «senza omissioni» su quei sottosistemi. Restano anche i residui già promessi: prezzi, mostri dei manuali, dadi degli attacchi naturali, verificatore cieco a razza e ira, derivati e copie in prosa.
+
+### Lotto 11 — il parametro `motore`, la variante `rumblingstone` e il registro delle ibride (2026-12-09)
+
+**Contesto.** D-B, D-B-bis e D-B-ter dichiaravano un motore per scheda, ma `verifica_scheda.py` giudicava ogni elemento sul sistema in cui lo trovava e non sapeva dire «questo talento non è del 3.5». Il lotto 11 è il primo dei quattro aperti (ordine 11, 9, 10, 12).
+
+**Decisione.** `scripts/motore_scheda.py` è il modulo e ha una piccola CLI che elenca il registro (esce 1 se illeggibile). `verifica_scheda.py --motore srd35|dnd35|pf1e|rumblingstone` lo usa:
+
+- Con un motore vincolato, un talento o un incantesimo di un altro sistema è una violazione `motore.fuori`.
+- La variante `rumblingstone` accetta ciò che sta in uno dei tre sistemi e sceglie il sistema per elemento intero, nell'ordine SRD, poi 3.5, poi PF1e. La forza di un talento non si calcola: vale l'ordine dell'ADR, dichiarato.
+- Un elemento che il sistema della scheda non ha è ibrido e passa solo se sta in `sistemi/rumblingstone/ibride.toml` (chiave: tipo, nome inglese, origine, sistema della scheda). Altrimenti la violazione è `ibrida.non_dichiarata`. Il registro cerca col nome inglese canonico, non con quello italiano della scheda.
+- «Scrive il sistema sulla scheda» è l'uscita JSON `motore.scelte`, che dà per ogni elemento il sistema che lo decide. Il file della scheda non viene modificato.
+- Un registro malformato dà uscita 2 con `--motore`.
+
+`sistemi/rumblingstone/` non è un plugin: niente `sistema.toml`. Il registro è vuoto al 2026-12-09; le voci le accetta il DM. Il server MCP espone `motore` perché legge il manifest (argomento con `choices`): non c'è codice MCP a parte.
+
+**Misura** sul Bestiario (`verifica_scheda.py Bestiario 0*/ --json`, 152 schede, main 13a494e8). Senza il flag, prima e dopo: identico, 3 violazioni e 337 voci non verificabili. Con `--motore`: 1145 elementi giudicati e 40 sconosciuti.
+
+| Motore | `motore.fuori` | Schede |
+|---|---|---|
+| srd35 | 30 | 23 |
+| dnd35 | 0 | 0 |
+| pf1e | 41 | 33 |
+| rumblingstone | 0 | 0 |
+
+Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua scheda. Le altre violazioni restano le stesse in tutti i motori. Prove: 19 test in `test_motore_scheda.py`; `test_mcp_server`, `test_capacita_verifica_scheda` e `test_sistemi` passano; `tools_manifest.py --check` conforme. Una verifica indipendente ha trovato un bug (il registro non riconosceva i nomi italiani), corretto con test, e ha fatto dare l'uscita 2 al registro malformato e simmetrici i plurali.
+
+**Limiti dichiarati.** Sono coperti solo talenti e incantesimi scritti per livello; classi, oggetti e capacità speciali no, perché nei dati non hanno il sistema d'origine. `fatti()` legge la prima riga «Talenti» del file, quindi un file con più schede (PREGEN) ne copre una. Gli elementi di cui nessuna fonte dice il sistema sono contati come `sconosciuti`, non giudicati. srd-epici e srd-psionici contano come SRD 3.5. Il passo della CI non cambia: `verifica_scheda` resta in testing e non è un cancello. Restano aperti i lotti 9, 10 e 12.

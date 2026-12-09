@@ -337,10 +337,10 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [ ] **R-175** Regole complete, lotto 11: parametro `motore`, variante `rumblingstone` e registro delle ibride
   - Padre: D · Resp: thread di rilascio con `regolista` e `sviluppatore` · Dip: — · Dal: 2026-12-05 · Fonte: ADR-0126 (D-B, D-B-bis, D-B-ter), addendum del 2026-12-05; scelta di Jfs del 5/12 («completa i lotti che mancano»)
-  - Chiusura: `verifica_scheda.py` e il server MCP accettano `motore` = srd35 | dnd35 | pf1e | rumblingstone; con il motore vincolato un elemento di un altro sistema è una violazione; la variante `rumblingstone` sceglie il più forte per elemento intero e scrive il sistema sulla scheda; le forme ibride stanno in il file `ibride.toml` della variante (da creare) e una non registrata è una violazione anche nella variante. Misura prima e dopo sul Bestiario.
   - Misura: `python3 scripts/verifica_scheda.py --motore pf1e Bestiario/mostri/ --json` e il confronto con main dichiarati nella PR; `python3 -m pytest -q scripts/tests/test_verifica_scheda.py` passa con i test nuovi.
+  - Chiusura: fatta nel ramo, da spuntare al merge con la PR e lo SHA. `scripts/motore_scheda.py` e `verifica_scheda.py --motore srd35|dnd35|pf1e|rumblingstone`: con il motore vincolato un talento o un incantesimo di un altro sistema è `motore.fuori`; la variante sceglie il sistema per elemento intero (SRD, 3.5, PF1e) e lo dà in `motore.scelte` senza toccare il file; un elemento ibrido passa solo se sta in `sistemi/rumblingstone/ibride.toml`, altrimenti `ibrida.non_dichiarata`. Il registro è vuoto: le voci le accetta il DM. Misura sul Bestiario (152 schede, main 13a494e8): senza flag identico (3 violazioni, 337 non verificabili); con `--motore` 1145 elementi giudicati e 40 sconosciuti, `motore.fuori` 30 in 23 schede per srd35, 41 in 33 per pf1e, 0 per dnd35 e rumblingstone; 19 test nuovi. Limiti: solo talenti e incantesimi per livello, un file con più schede ne copre una, il passo CI non è un cancello.
   - Criteri:
-    - [ ] `verifica_scheda.py` accetta il parametro `motore` · `grep -q "\-\-motore" scripts/verifica_scheda.py`
+    - [x] `verifica_scheda.py` accetta il parametro `motore` · `grep -q "\-\-motore" scripts/verifica_scheda.py`
 
 - [ ] **R-176** Regole complete, lotto 9: psionici, invocazioni, manovre e gli altri sottosistemi
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-175 · Dal: 2026-12-05 · Fonte: ADR-0126 (ambito deciso da Jfs il 12/11: tutto ciò che una scheda può scrivere)

@@ -17,6 +17,10 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+### Aggiunto
+
+- `verifica_scheda.py --motore srd35|dnd35|pf1e|rumblingstone` (ADR-0126, lotto 11): con un motore vincolato un talento o un incantesimo di un altro sistema è una violazione `motore.fuori`; la variante `rumblingstone` accetta ciò che sta in uno dei tre sistemi e ammette un elemento ibrido solo se registrato in `sistemi/rumblingstone/ibride.toml`, oggi vuoto. Senza il flag il risultato non cambia. Copre talenti e incantesimi scritti per livello.
+
 ## [1.1.2] - 2026-12-06
 
 Correzione di un controllo di distribuzione. Il guardiano di distribuzione avrebbe fermato la 1.1.1 verso EarlRagnar78/Rumblingstone: quattro indirizzi e-mail di prova scritti per intero nei test e in un'ADR risultano ai suoi controlli dati personali (misura sull'albero del tag). La 1.1.2 porta i 3 commit di `main` dopo il tag `v1.1.1` (`git rev-list --count v1.1.1..origin/main` al 2026-12-06, testa 4f0b0998) più questa correzione.
