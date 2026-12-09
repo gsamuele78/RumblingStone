@@ -4215,3 +4215,17 @@ repo scritto con altre parole.
 - **Decisioni:** lo standard di fatto è l'idempotenza con verifica dell'effetto, come nei controller di riconciliazione; la dichiarazione dell'esecutore non conta. Scartate: deduplicare per chiave senza guardare l'effetto, far eseguire le azioni alla sveglia (contro ADR-0166), una macchina a stati per azione, e la coda dei merge che aspetta la PR di Jfs. L'avvio resta spento finché `avvio` non è acceso a mano.
 - **Verifica:** misura prima sul registro reale `/mnt/project-files/consumi/giri.jsonl`, 248 giri dal 4 al 9/12: 1.082 azioni `risolvi` trovate con la stessa chiave fino a 143 volte; il 96% delle azioni trovate è ripetuta dal giro prima (97 su 107 il 4/12, 668 su 697 il 6/12, 331 su 345 il 9/12); 0 segnate con prova; 0 nodi avviati; 264 thread senza nodo per giro il 9/12. Il «dopo» si misura con `python3 scripts/sveglia_coordinatore.py --misura /mnt/project-files/consumi/giri.jsonl`.
 - **Questioni aperte:** il «dopo» manca finché non ci sono giri con prove. Il criterio nuovo di R-140 («la sveglia avvia i nodi pronti e non accetta un'azione senza prova») resta non spuntato, e così «ogni thread aperto ha un nodo». I `Milestone:` dei nodi vanno scritti nel piano: finché non ci sono, l'avanzamento per milestone è vuoto.
+
+### MS-0361 · 2026-12-09 · R-187: il cancello del push ritrova la storia dal registro quando la trascrizione manca
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0146
+- **Nodo:** R-187
+- **Temi:** cancello push trascrizione registro uso-agenti deroga riavvio sessione fallire chiuso
+- **Origine:** il thread delle regole v1.2.0 trovò che `storia_sessione` leggeva solo `transcript_path`: dopo un riavvio il file manca, `except OSError` dava insiemi vuoti e il push era bloccato sempre, anche con catena rifatta e deroga registrata; il coordinatore (9/12 16:39) lo chiese come PR piccola e separata, perché bloccava la #728.
+- **Testo:** `storia_sessione(trascrizione, sessione)` scrive nel registro l'evento `storia` ogni volta che legge la trascrizione e, se non la legge, ricostruisce agenti e deroghe dal registro per `session_id`; `--deroga` registra anche la sessione.
+- **Decisioni:** il registro come seconda fonte, perché c'era già e il cancello lo usa per la catena. Scartato: aprire il cancello quando la trascrizione manca (un hook che passa da solo non è un cancello); si fallisce chiusi se mancano trascrizione e registro.
+- **Verifica:** 11 test nuovi in `TestTrascrizioneAssente`, 9 falliscono su main; 115 passati con `test_catena_agenti.py`; `instradamento_agenti.py --check` invariato (giusti 4/22, macro-F1 358/2145).
+- **Questioni aperte:** il registro è locale al container: su un'altra macchina senza registro né trascrizione il cancello blocca e serve una deroga nuova. La #729 ha provvisoriamente MS-0360 e va rinumerata.
+
