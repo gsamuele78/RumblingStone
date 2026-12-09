@@ -10,6 +10,8 @@ Gli script con cui sono state prese le misure del §5 di [`../RICERCA.md`](../RI
 | `verita_sint.py` | conta vedove e orfane vere nei PDF sintetici, dalle parole marcate `pNwK` |
 | `prova_sint.py` | confronta il rilevatore con la verità dei sintetici |
 | `riempimento.py` | quota della gabbia coperta da testo, immagini e campiture per pagina (varianti B, L e D) |
+| `kaggle_giudice_vlm.py` | il giudice VLM della prova a verità nota, da lanciare come kernel Kaggle privato: segnaposto `@@MODELLO@@`, `@@REVISIONE@@`, `@@CFG@@` (`diretto,cot`), `@@LATO@@` |
+| `misura_vlm.py` | il conto in locale: coppie giuste su 20 contro `CHIAVE-PROVA.json`, limite basso di Wilson, inversioni d'ordine, esito per tipo di peggioramento |
 
 Per rifare la misura, da questa cartella:
 
@@ -21,3 +23,7 @@ python3 riempimento.py BOOKLET.pdf riempimento.json
 ```
 
 I PDF dei booklet misurati il 2026-12-05 sono in `/mnt/project-files/booklet-arc07-2026-12-03/`, fuori dal repo; le uscite JSON di quella corsa sono in `/mnt/project-files/giudice-impaginazione-2026-12-05/`.
+
+## La prova a verità nota
+
+Le coppie si fanno con `scripts/varianti_stampa.py MANIFEST --prova --coppie 5`: il tema compila la base e quattro versioni peggiorate (input typst `prova` per margini, titoli e riquadro; interlinea a 0.15em), e per ogni coppia scrive due PNG in ordine casuale, con le immagini coperte da un rettangolo grigio. La chiave (`CHIAVE-PROVA.json`) resta in locale: su Kaggle salgono solo le PNG, come dataset privato. Il kernel scrive un jsonl per configurazione in `/kaggle/working/giudice/`, che `misura_vlm.py CHIAVE-PROVA.json USCITE/` confronta con la chiave. La soglia del piano è 16 coppie su 20.

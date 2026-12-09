@@ -39,6 +39,19 @@ VARIANTI: dict[str, tuple[dict[str, str], str, str]] = {
                      "box da leggere senza riquadro, in corsivo colorato", "leggi"),
 }
 
+#: Solo per la prova a verità nota del giudice d'impaginazione (R-169): pagine
+#: peggiorate di proposito, che lo scarto di `peggiora` non deve fermare e che
+#: nessun fascicolo per il DM contiene. Stessa forma di ``VARIANTI``; la terza
+#: voce dice quali pagine mostrare: «titoli» quelle con un titolo, «leggi»
+#: quelle con un box da leggere, «testo» le pagine piene di testo.
+PROVE: dict[str, tuple[dict[str, str], str, str]] = {
+    "prova-margini": ({"prova": "margini"}, "gabbia quasi al bordo del foglio", "testo"),
+    "prova-titoli": ({"prova": "titoli"}, "titoli al corpo del testo, senza peso né colore",
+                     "titoli"),
+    "prova-riquadro": ({"prova": "riquadro"}, "box da leggere senza fondo né filetto", "leggi"),
+    "prova-interlinea": ({"interlinea": "0.15em"}, "interlinea quasi a zero", "testo"),
+}
+
 #: Le misure che una variante non può peggiorare (le stesse con tetto in CI).
 MISURE_CON_TETTO = ("testi_sotto_minimo", "fuori_margine", "schede_spezzate", "font_non_incorporati",
                     "rimandi_sbagliati")
@@ -57,11 +70,14 @@ def compila_variante(mp: Path, nome: str, valori: dict[str, str], cartella: Path
             raise RuntimeError(f"{nome}: typst non compila\n{esito.errore[-1500:]}")
         schede = schede_con(typ, ingressi)
         pagine_leggi = interroga(typ, ingressi, "query(<leggi>).map(m => m.location().page())")
+        pagine_titoli = interroga(typ, ingressi,
+                                  "query(heading).map(h => h.location().page())")
     finally:
         typ.unlink(missing_ok=True)
     misura = ms.misura_pdf(pdf, schede, man.get("formato", "a4"))
     misura["interlinea"] = interlinea(pdf)
     misura["pagine_leggi"] = sorted(set(pagine_leggi))
+    misura["pagine_titoli"] = sorted(set(pagine_titoli))
     (cartella / f"{nome}.json").write_text(
         json.dumps({k: v for k, v in misura.items() if k != "dettaglio"}, indent=1,
                    ensure_ascii=False), encoding="utf-8")
@@ -108,19 +124,23 @@ def peggiora(base: dict, variante: dict) -> list[str]:
             if ms.valore(variante, m) > ms.valore(base, m)]
 
 
-def pagine_campione(pdf: Path, pagine: list[int] | None, quante: int, seme: int) -> list[str]:
+def pagine_campione(pdf: Path, pagine: list[int] | None, quante: int, seme: int,
+                    minimo: int = 20) -> list[str]:
     """Una riga di testo di alcune pagine: l'ancora con cui ritrovare la stessa
-    pagina nelle altre versioni. ``pagine``: solo fra queste (i box da leggere)."""
+    pagina nelle altre versioni. ``pagine``: solo fra queste (i box da leggere).
+    ``minimo``: le righe lunghe che una pagina deve avere per entrare."""
     import pymupdf
     doc = pymupdf.open(pdf)
     candidate = []
     for n, pagina in enumerate(doc, 1):
-        if n < 4 or n > len(doc) - 3 or (pagine is not None and n not in pagine):
+        # Le pagine della query typst coincidono con l'indice da 0 del PDF
+        # (misurato: il box da leggere della pagina 75 sta all'indice 75).
+        if n < 4 or n > len(doc) - 3 or (pagine is not None and n - 1 not in pagine):
             continue
         testo = [s["text"].strip() for b in pagina.get_text("dict")["blocks"]
                  for r in b.get("lines", []) for s in r["spans"]
                  if len(s["text"].strip()) > 50 and ". . ." not in s["text"]]
-        if len(testo) > 20:
+        if len(testo) > minimo:
             candidate.append(testo[len(testo) // 2][:45])
     random.Random(seme).shuffle(candidate)
     return candidate[:quante]
@@ -165,15 +185,87 @@ def fascicolo_cieco(coppie: list[tuple[str, Path, Path, str]], out: Path, seme: 
     return chiave
 
 
+def coppie_di_prova(pdf: dict[str, Path], misure: dict[str, dict], quante: int,
+                    seme: int) -> list[tuple[str, str, int, int]]:
+    """Per ogni prova, ``quante`` pagine ritrovate nella base e nella versione
+    peggiorata: (prova, ancora, pagina base, pagina peggiorata), da 0."""
+    coppie = []
+    for nome, (_, _, mostra) in PROVE.items():
+        pagine = {"leggi": misure["base"].get("pagine_leggi"),
+                  "titoli": misure["base"].get("pagine_titoli")}.get(mostra)
+        trovate = 0
+        # Più candidate del necessario: una riga che nella versione peggiorata
+        # va a capo in un altro punto non si ritrova, e quella pagina si salta.
+        # Le pagine con un box da leggere hanno meno righe lunghe: il box le spezza.
+        minimo = 8 if mostra == "leggi" else 20
+        for ancora in pagine_campione(pdf["base"], pagine, quante * 6, seme, minimo):
+            nb, np_ = pagina_con(pdf["base"], ancora), pagina_con(pdf[nome], ancora)
+            if nb is None or np_ is None:
+                continue
+            coppie.append((nome, ancora, nb, np_))
+            trovate += 1
+            if trovate == quante:
+                break
+    return coppie
+
+
+def rendi_pagina(pdf: Path, n: int, uscita: Path, dpi: int = 110) -> None:
+    """La pagina ``n`` (da 0) come PNG, con ogni immagine coperta da un
+    rettangolo grigio: le coppie della prova escono dal repo verso il giudice,
+    e i ritratti dei PG non escono senza il sì del DM. I peggiorati della prova
+    toccano testo, margini, titoli e box, che restano visibili."""
+    import pymupdf
+    pagina = pymupdf.open(pdf)[n]
+    for info in pagina.get_image_info():
+        pagina.draw_rect(pymupdf.Rect(info["bbox"]), color=None, fill=(0.78, 0.78, 0.78),
+                         overlay=True)
+    pagina.get_pixmap(dpi=dpi).save(uscita)
+
+
+def prova_verita_nota(mp: Path, out: Path, quante: int, seme: int, dpi: int = 110) -> dict:
+    """Le coppie della prova a verità nota: per ognuna due immagini, 1 e 2 in
+    ordine casuale, e nella chiave quale delle due è peggiorata."""
+    pdf, misure = {}, {}
+    for nome, valori in [("base", {})] + [(n, v[0]) for n, v in PROVE.items()]:
+        pdf[nome] = compila_variante(mp, nome, valori, out)
+        misure[nome] = json.loads((out / f"{nome}.json").read_text(encoding="utf-8"))
+    rnd = random.Random(seme)
+    cartella = out / "coppie"
+    cartella.mkdir(exist_ok=True)
+    chiave = {}
+    coppie = coppie_di_prova(pdf, misure, quante, seme)
+    rnd.shuffle(coppie)
+    for i, (nome, ancora, nb, np_) in enumerate(coppie, 1):
+        lati = [("base", nb), (nome, np_)]
+        rnd.shuffle(lati)
+        for lato, (versione, n) in enumerate(lati, 1):
+            rendi_pagina(pdf[versione], n, cartella / f"{i:02d}-{lato}.png", dpi)
+        chiave[f"{i:02d}"] = {"prova": nome, "peggiorata": 1 if lati[0][0] == nome else 2,
+                              "ancora": ancora, "pagine": [lati[0][1] + 1, lati[1][1] + 1]}
+    (out / "CHIAVE-PROVA.json").write_text(json.dumps(
+        {"prove": {n: PROVE[n][1] for n in PROVE}, "coppie": chiave, "misure": misure},
+        indent=1, ensure_ascii=False), encoding="utf-8")
+    return chiave
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("manifest")
     ap.add_argument("--out", required=True, help="cartella del fascicolo cieco (fuori dal repo)")
     ap.add_argument("--seme", type=int, default=20261029)
     ap.add_argument("--coppie", type=int, default=4, help="coppie per variante")
+    ap.add_argument("--prova", action="store_true",
+                    help="prova a verità nota del giudice (R-169): base contro pagine peggiorate "
+                         "di proposito, coppie come immagini e CHIAVE-PROVA.json")
     args = ap.parse_args(argv)
     mp, out = Path(args.manifest), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.prova:
+        chiave = prova_verita_nota(mp, out, args.coppie, args.seme)
+        attese = args.coppie * len(PROVE)
+        print(f"{'✓' if len(chiave) == attese else '✗'} {len(chiave)} coppie su {attese} in "
+              f"{out / 'coppie'}; la chiave in CHIAVE-PROVA.json")
+        return 0 if len(chiave) == attese else 1
     pdf, misure = {}, {}
     for nome, (valori, _, _) in VARIANTI.items():
         pdf[nome] = compila_variante(mp, nome, valori, out)

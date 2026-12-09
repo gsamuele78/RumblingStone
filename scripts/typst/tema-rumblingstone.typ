@@ -165,12 +165,20 @@
   // «riquadro»: il box sul fondo colorato; «colore»: corsivo colorato nel testo,
   // senza riquadro, come fanno WotC e Paizo
   leggi: sys.inputs.at("leggi", default: "riquadro"),
+  // Solo per la prova a verità nota del giudice d'impaginazione (R-169): una
+  // pagina peggiorata di proposito, che nessun libro vero usa. «margini»: gabbia
+  // quasi al bordo; «titoli»: titoli al corpo del testo, senza colore né peso;
+  // «riquadro»: il box da leggere senza fondo né filetto, confuso col testo.
+  // `varianti_stampa.py --prova` è l'unico che la passa.
+  prova: sys.inputs.at("prova", default: "nessuna"),
 )
 #let inchiostroLeggi = rgb("#5b3417")
 
 // Read-aloud: il testo che si legge ad alta voce al tavolo.
 // Il segnaposto <leggi> dice in che pagine stanno i box (scripts/varianti_stampa.py).
-#let leggi(body) = [#metadata("leggi") <leggi>] + if VARIANTE.leggi == "colore" {
+#let leggi(body) = [#metadata("leggi") <leggi>] + if VARIANTE.prova == "riquadro" {
+  block(width: 100%, breakable: true, text(size: 10.2pt)[#body])
+} else if VARIANTE.leggi == "colore" {
   block(width: 100%, inset: (left: 0.6em), above: 0.9em, below: 0.9em, breakable: true,
     text(style: "italic", size: 9.8pt, fill: inchiostroLeggi)[#body])
 } else {
@@ -901,7 +909,8 @@
     paper: if a5 { "a5" } else { "a4" },
     // Margini SPECULARI: rilegato o pinzato, il margine interno finisce nella
     // piega. `inside`/`outside` è ciò che distingue un libro da una risma.
-    margin: if a5 { (inside: 1.5cm, outside: 1.1cm, top: 1.5cm, bottom: 1.4cm) }
+    margin: if VARIANTE.prova == "margini" { (inside: 0.45cm, outside: 0.4cm, top: 1.1cm, bottom: 0.9cm) }
+            else if a5 { (inside: 1.5cm, outside: 1.1cm, top: 1.5cm, bottom: 1.4cm) }
             else { (inside: 2.0cm, outside: 1.5cm, top: 2.1cm, bottom: 2.0cm) },
     binding: left,
     fill: fondo,
@@ -951,6 +960,7 @@
     // export_booklet_typst.titoli_annidati, ADR-0145) e la pagina resta uguale.
     // I titoli con `level` esplicito (capitolo, carta, scheda) portano già la
     // loro forma nel corpo.
+    if VARIANTE.prova == "titoli" { return text(size: 10.2pt)[#it.body] }
     let livello = if etichetta == <come-2> { 2 } else if etichetta == <come-3> { 3 } else if etichetta == <come-4> { 4 } else { it.depth }
     set text(font: TITOLI, fill: if livello == 1 { rosso } else { seppia })
     if livello == 1 { text(size: 15pt, weight: 600)[#it.body] }
