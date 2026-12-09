@@ -5523,11 +5523,11 @@ Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
   principale che gli arieti battono, alle spalle dei PG.
   Se è in campo avanza da L17 a L13, davanti al punto dove il drago atterra
   (K-M 9-11), e chiama il drago per nome. Brynja gli sta 3 m dietro.
-- **Quando avanza: scelta del DM.** Il canone non fissa il momento. La regola
-  attuale è quella della tabella di A.5: avanza al corno. La sera del
-  2026-12-05 è avanzato dopo i tre colpi di Artemis. Se avanza a duello
-  iniziato, il «round 1» della tabella qui sotto è il round in cui avanza
-  `[INFERRED — card aperta: il re avanza al corno, dopo un numero di colpi, o quando lo decide il DM?; base: tabella di A.5 e serata del 2026-12-05]`.
+- **Quando avanza: al corno**. Il re avanza
+  da L17 a L13 quando il corno suona, come nella tabella di A.5, e il
+  «round 1» della tabella qui sotto è il round dell'avanzata. La sera del
+  2026-12-05 è avanzato dopo i tre colpi di Artemis: è una scelta di quella
+  serata, non la regola.
 - **Le guardie.** 15 guardie reali e 2 sergenti stanno in fila ai lati del re
   da prima dell'alba, e avanzano con lui: il segnale è il re che avanza. Nel
   round 1 tirano con le balestre; dal round 2 attaccano in fila. Il re non le
@@ -7162,7 +7162,7 @@ attuale». Ogni card ha la sua marca nel punto indicato.
 | 12 | Che scheda usano le guardie reali? Fonte trovata: `_ARCHIVIO/PortaleForgia-P5-DEFINITIVO-PARTE1.md` r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); scheda numerica costruita in A.5, numeri INFERRED dove la fonte tace (equipaggiamento, talenti) | Grr 10-12, scheda costruita | A.5, elenco del congegno |
 | 13 | ~~Si tiene «Drakh gorûn»?~~ **Chiusa**: comando in nanico, segnale solo alla picchiata | sì | A.5, elenco del congegno |
 | 14 | G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano? | G2-08 vale (consigliata) | A.5, «G2-08, card aperta» |
-| 15 | Quando avanza il re? | al corno, come nella tabella | Scena 11, «Ordine di scena col re» |
+| 15 | Quando avanza il re? | **Chiusa**: al corno | Scena 11, «Ordine di scena col re» |
 | 16 | ~~Artemis vede l'aura dell'*armatura magica*?~~ **Chiusa**: da regola, solo se si concentra (tre round); finora non l'ha mai fatto | non la vede | A.5, «Che cosa vede Artemis» |
 
 ### A.6 · Le creature del campo (Scena 6)

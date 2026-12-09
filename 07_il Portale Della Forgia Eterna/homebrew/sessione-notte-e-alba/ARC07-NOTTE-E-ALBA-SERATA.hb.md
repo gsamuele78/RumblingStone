@@ -4423,11 +4423,11 @@ Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
   principale che gli arieti battono, alle spalle dei PG.
   Se è in campo avanza da L17 a L13, davanti al punto dove il drago atterra
   (K-M 9-11), e chiama il drago per nome. Brynja gli sta 3 m dietro.
-- **Quando avanza: scelta del DM.** Il canone non fissa il momento. La regola
-  attuale è quella della tabella di A.5: avanza al corno. La sera del
-  2026-12-05 è avanzato dopo i tre colpi di Artemis. Se avanza a duello
-  iniziato, il «round 1» della tabella qui sotto è il round in cui avanza
-  `[INFERRED — card aperta: il re avanza al corno, dopo un numero di colpi, o quando lo decide il DM?; base: tabella di A.5 e serata del 2026-12-05]`.
+- **Quando avanza: al corno**. Il re avanza
+  da L17 a L13 quando il corno suona, come nella tabella di A.5, e il
+  «round 1» della tabella qui sotto è il round dell'avanzata. La sera del
+  2026-12-05 è avanzato dopo i tre colpi di Artemis: è una scelta di quella
+  serata, non la regola.
 - **Le guardie.** 15 guardie reali e 2 sergenti stanno in fila ai lati del re
   da prima dell'alba, e avanzano con lui: il segnale è il re che avanza. Nel
   round 1 tirano con le balestre; dal round 2 attaccano in fila. Il re non le
@@ -4685,8 +4685,8 @@ quello che cambia davvero.
   Il re aspetta in L13 della griglia M7-B, non sopra il pozzo.
 - **Il grido è in una lingua inventata.** «Drakh gorûn» è nanico inventato per
   questa scena, ed è provvisorio (A.5, card 13). La prima volta che il re lo
-  grida, il DM dice al tavolo che è il segnale per gli argani, perché è anche
-  un'informazione di gioco. Se il tavolo o il DM non lo vogliono, il re grida in
+  grida, il DM non dice che cos'è: i giocatori lo capiscono da quello che
+  vedono, gli argani che tirano. Se il tavolo o il DM non lo vogliono, il re grida in
   italiano: *«Agli argani!»*
   `[INFERRED — il grido di ripiego è «Agli argani!»?; base: il grido è il segnale degli argani, A.5]`.
 - **Il re sa dell'acido**. Gli scout gli hanno detto
