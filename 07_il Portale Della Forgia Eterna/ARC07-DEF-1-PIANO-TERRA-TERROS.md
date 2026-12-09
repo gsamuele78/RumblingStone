@@ -2125,9 +2125,10 @@ lo sono guadagnati.
 
 | Invocazione | Contro Terros |
 |---|---|
-| *Word of Changing* (**Baleful Polymorph**) | **morta**: Terros è immune agli **effetti di forma**. Dillo al giocatore **prima** che la bruci — non è un gotcha, è informazione che il personaggio ha |
-| *Dark Foresight* | funziona: +2 intuizione a CA e Riflessi, mai colto alla sprovvista. È il TS Riflessi contro Onda e Stalattiti |
 | *Flee the Scene* | la sua uscita di sicurezza: azione di movimento, rompe la presa, attraversa lo zero-G. Il doppio illusorio **inganna davvero** Terros in volo (la percezione tremorica legge solo la pietra) |
+| *Noxious Blast* | Tempra o nauseato (solo azioni di movimento): vale solo se Terros fallisce, e la sua Tempra la decide la scheda |
+| *Voracious Dispelling* | *dissolvi magie* che fa 1 danno per livello dell'effetto dissolto: serve contro gli incantesimi attivi su Terros |
+| *Fell Flight* | volo a volontà, manovrabilità buona: Artemis può lasciare il terreno |
 | *See the Unseen* · *Voidsense* | inerti qui |
 
 #### 8c-2. Tordek — l'Ancoraggio contro la Spinta, e perché non può lottare

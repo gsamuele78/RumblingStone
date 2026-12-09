@@ -386,40 +386,24 @@ Piano Fuoco - Formazione Tatttica
 
 **4. INVOCAZIONI ARTEMIS OTTIMALI PER PIANO FUOCO**
 
-**Invocazioni Known (7 totali, livello 13):**
+**Invocazioni Known (9 totali, livello 13: 8 di tabella + talento Extra Invocation):**
 
-**Least (Level 1-2):**
+**Least:**
 1. **Eldritch Spear** - CRITICA (range 250 ft = ~75m)
-2. **See the Unseen** - Utile (scurovisione, invisibilità, etereo)
+2. **See the Unseen** - Utile (vede l'invisibile, scurovisione)
 
-**Lesser (Level 3-5):**
+**Lesser:**
 3. **Flee the Scene** - Buona (teleport 10ft azione swift, evita AoO)
 4. **Voidsense** - Opzionale (blindsense 30ft)
+5. **Voracious Dispelling** - *Dispel magic* a volontà, 1 danno per livello dell'effetto dissolto (nessun TS)
+6. **Fell Flight** - Volo a volontà, manovrabilità buona
+7. **Eldritch Chain** - AoE: il Blast rimbalza su più bersagli
 
-**Greater (Level 6-10):**
-5. **Chilling Tentacles** - OTTIMA vs Fuoco (tentacoli gelo, rallentano nemici)
-6. **Word of Changing** - Situazionale (*Baleful Polymorph* 1/giorno)
+**Greater:**
+8. **Chilling Tentacles** - OTTIMA vs Fuoco (tentacoli gelo, rallentano nemici)
+9. **Noxious Blast** - Essenza: Tempra o nauseato
 
-**Dark (Level 11+):**
-7. **Dark Foresight** - Eccellente (*Foresight* personale, +2 AC/Riflessi, non colto sorpresa)
-
-**CONSIGLI SOSTITUZIONE (Se Possibile Retrain Prima Piano Fuoco):**
-
-Sostituire **Voidsense** (poco utile) con:
-- **Eldritch Chain** (attacco rimbalza 3 target) - AoE contro gruppi elementali piccoli
-- **Frigid Blast** (Eldritch Blast +6d6 freddo, rallenta) - DEVASTANTE vs elementali fuoco
-
-Sostituire **Word of Changing** (richiede touch, pericoloso) con:
-- **Tenacious Plague** (*Insect Plague* 1/giorno) - AoE control (anche se insetti fuoco strani)
-
-**Invocazioni IDEALI Piano Fuoco (Post-Retrain):**
-1. Eldritch Spear
-2. See the Unseen
-3. Flee the Scene  
-4. **Eldritch Chain** (nuovo)
-5. Chilling Tentacles
-6. **Frigid Blast** (nuovo)
-7. Dark Foresight
+Le Dark (*Dark Foresight*, *Word of Changing*) non sono nella tabella del Warlock al 13°: Artemis non le ha.
 
 ---
 
@@ -1029,17 +1013,19 @@ Dopo tragedia Parte 1, Sala deve dare SPERANZA TANGIBILE:
 - **Danno Base:** 6d6 (Warlock 13)
 - **Con Benedizione Fiamma:** +1d6 fuoco = **7d6**
 - **Invocazioni Modificano:** 
-  - Frigid Blast (se retrain): +6d6 freddo, rallenta = **12d6 totale** (6d6 base +6d6 freddo)
-  - Eldritch Chain: Rimbalza 3 target
+  - Eldritch Chain: il Blast rimbalza su più bersagli
+  - Noxious Blast: Tempra o nauseato
 
-**Invocazioni Conosciute (7):**
+**Invocazioni Conosciute (9):**
 1. Eldritch Spear (range 75m)
 2. See the Unseen (scurovisione, vedi invisibili)
 3. Flee the Scene (teleport 3m swift, evita AoO)
-4. Voidsense (blindsense 30ft) [o Eldritch Chain se retrain]
-5. Chilling Tentacles (gelo, rallenta nemici)
-6. Word of Changing (*Baleful Polymorph*) [o Frigid Blast se retrain]
-7. Dark Foresight (*Foresight* personale)
+4. Voidsense (blindsense 30ft)
+5. Voracious Dispelling (*Dispel Magic*, danno al dissolto)
+6. Fell Flight (volo a volontà)
+7. Eldritch Chain (il Blast rimbalza)
+8. Chilling Tentacles (gelo, rallenta nemici)
+9. Noxious Blast (Tempra o nauseato)
 
 **Tiri Salvezza:**
 - **Tempra:** +8 base +2 Cuore Incrollabile = **+10** (+4 Trinità = +14)
