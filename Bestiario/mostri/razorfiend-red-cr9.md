@@ -24,7 +24,7 @@ voci:
 fonte: ricetta in coda alla scheda: blocco del libro, modello mezzo-drago, SRD 3.5
 ```
 
-**Ricetta (R-228, ADR-0180).** Base: Greenspawn Razorfiend `[Private — Red Hand of Doom, p.119]`, bestia magica Grande di 10 DV e GS 7. Avanzamento per dadi vita dell'SRD 3.5 (Improving Monsters): +2 DV, che da soli non cambiano il GS (+1 ogni 3 DV aggiunti), così i punti ferita non scendono. Modello mezzo-drago rosso dell'SRD 3.5 (+2 GS): tipo drago, dadi vita d12, armatura naturale +4, For +8, Cos +2, Int +2, Car +2, volo al doppio della velocità a terra (30 m, manovrabilità media), due artigli e un morso, soffio di fuoco (cono di 9 m, 6d8) e immunità a sonno, paralisi e fuoco: GS 7 + 2 = 9. Aumento di caratteristica al DV 12: +1 Costituzione. 5 talenti (1 + 1 ogni 3 DV). Oggetto: amuleto dell'armatura naturale +1, che porta la CA a 24.
+**Ricetta (R-228, ADR-0182).** Base: Greenspawn Razorfiend `[Private — Red Hand of Doom, p.119]`, bestia magica Grande di 10 DV e GS 7. Avanzamento per dadi vita dell'SRD 3.5 (Improving Monsters): +2 DV, che da soli non cambiano il GS (+1 ogni 3 DV aggiunti), così i punti ferita non scendono. Modello mezzo-drago rosso dell'SRD 3.5 (+2 GS): tipo drago, dadi vita d12, armatura naturale +4, For +8, Cos +2, Int +2, Car +2, volo al doppio della velocità a terra (30 m, manovrabilità media), due artigli e un morso, soffio di fuoco (cono di 9 m, 6d8) e immunità a sonno, paralisi e fuoco: GS 7 + 2 = 9. Aumento di caratteristica al DV 12: +1 Costituzione. 5 talenti (1 + 1 ogni 3 DV). Oggetto: amuleto dell'armatura naturale +1, che porta la CA a 24.
 
 **Iniziativa** +7 · **Sensi** scurovisione 18 m, visione crepuscolare · **Linguaggi** Comune, Draconico, Infernale
 

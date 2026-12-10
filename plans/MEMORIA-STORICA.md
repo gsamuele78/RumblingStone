@@ -4690,11 +4690,59 @@ repo scritto con altre parole.
 - **Misura:** prima, centauri con 3 e 2 violazioni sui TS e GS non ricostruibile; mago rosso GS non ricostruibile; dopo, 0 violazioni e 0 non verificabili sui tre; Zin'thara 0 violazioni e GS ricostruito (restano non verificabili abilità e talenti di classe).
 - **Non fatto:** loxo DV e abishai/miconidi mancanti nel toml.
 
-### MS-0398 · 2026-12-10 · R-228: le schede RHoD si confrontano col libro letto in memoria, e nel repo resta solo l'esito
+### MS-0398 · 2026-12-10 · R-126: Visto a mano, il permesso Actions sulle PR resta spento
+
+- **Data:** 2026-12-10
+- **PR:** #685
+- **ADR:** ADR-0161
+- **Nodo:** R-126
+- **Temi:** piano-ripresa visto permesso-actions github-app
+- **Origine:** card di Jfs del 9/12 19:06 UTC («Lascialo spento», cmsg_019sykApdKEBBe8D8NJyiFEG7HgBpZ2iHMMLMp7SWed45n) e richiesta del coordinatore del 10/12.
+- **Testo:** i criteri del nodo sono 3/3 su main 3855eff7. Il Visto è scritto con `piano_ripresa.py --visto R-126 685 79091bad`, a mano: la #685 è unita (79091bad, 10/12) ma il suo nodo era ancora aperto per la card, quindi il job `visto` non aveva niente da chiudere. Il permesso resta spento; le PR del piano le apre la App `rumblingstone-piano[bot]`.
+- **Misura:** `stato_compito.py calcola R-126 --esegui` 100% (3/3); `piano_ripresa.py --check` integro.
+- **Documentazione allineata (`autore-documenti`):** cruscotto del README (7/62 nel gruppo I), riga dell'Esito del nodo, `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` e `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`, che davano R-126 come aperto.
+- **Limite dichiarato:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`): la misura del nodo è soddisfatta dalla seconda alternativa, la card di Jfs. Numero MS provvisorio, il coordinatore rinumera al via.
+
+### MS-0399 · 2026-12-10 · R-140: i thread col nodo in una PR aperta o nella coda non sono «senza nodo»
+
+- **Data:** 2026-12-10
+- **PR:** #793
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** thread fermi, collegamento ai nodi, censimento, sveglia, regola 10
+- **Origine:** richiesta di Jfs del 10/12 17:09 («ci sono altri thread senza nodi assegnati inattivi?») e via del coordinatore delle 17:15.
+- **Testo:** Dei 22 thread non risolti tutti hanno un nodo: 18 su main (4 col campo `Thread:`), 4 solo in una PR aperta. `piano_ripresa --thread --check` ne dava 18 senza nodo e la sveglia senza `--git` 11. Una PR sul piano non può scrivere `Thread:` su più nodi (`diff_nodo`, regola 10): ogni thread lo scrive nella PR del suo nodo. Aggiunto `--thread-fonti`, che legge l'uscita della sveglia. Nessun nodo nuovo.
+- **Non fatto:** il criterio 3 di R-140 resta aperto; il comando del criterio parla di /mnt/project-files/thread.tsv, che non esiste.
+
+### MS-0400 · 2026-12-10 · R-242: gli scenari di Rethmar in state.yaml e state.md seguono CALCOLI §6
 
 - **Data:** 2026-12-10
 - **PR:** —
-- **ADR:** ADR-0180
+- **Nodo:** R-242
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar scenari state.yaml armate
+- **Origine:** card «Allineo state.yaml agli scenari ricalcolati di Rethmar?», tocco di Jfs del 10/12 su «Sì, orda e difensori dal CALCOLI»; relay del coordinatore del 10/12 17:21.
+- **Testo:** `scenari_rethmar` di `state.yaml` ha le cifre di CALCOLI §6 dalla base 8.390: Worst 9.790 contro 2.200 (4,4:1), Baseline 8.790 contro 2.200 (4,0:1), Medio 8.140 contro 3.100 (2,6:1), Ottimale 7.990 contro 3.220 (2,5:1), Leggendario 7.590 contro 3.820 (2,0:1). `state.md` è rigenerato da `render_state.py`; a mano solo le due frasi di prosa del §2.3-2.4 (orda Worst ~9.790, Best ~7.590 con Ghostlord redento, Baseline 4,0:1).
+- **Verifica:** `python3 scripts/render_state.py --check` esce 0; `python3 scripts/piano_ripresa.py --check` esce 0.
+- **Questioni aperte:** il dossier è rigenerato con `python3 scripts/dm.py dossier` (15 righe cambiate, nessuna cifra vecchia rimasta); la card Baseline diceva 8.490, qui si è usato 8.390 del ledger, da dire a Jfs. Il numero MS-0397 è provvisorio fino al merge.
+
+### MS-0401 · 2026-12-10 · R-234, il motore del DM ha una porta sola e le interfacce sono adattatori (ADR-0181)
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-234
+- **Temi:** api rest openapi plugin pluggy foundry interfaccia menu
+- **Origine:** richiesta di Jfs del 10/12 («non un menu ma una UX per il DM, con il motore diviso dall'interfaccia»); le sue risposte: Foundry VTT principale al tavolo con l'interfaccia locale di ripiego, e «esattamente questa è la direzione che vorrei».
+- **Testo:** il menu testuale 3a/3b del piano del ciclo è superato. Decisi: porta sola (l'esecutore del manifest estratto da `mcp_server.py`), API REST con contratto OpenAPI 3.1 generato dal manifest e server a libreria standard, integrazioni di `dm.py` con `integrazioni.toml` e pluggy copiato in `_vendor` (caricamento da elenco con importlib, mai entry point), interfaccia locale di ripiego con htmx, modulo di Foundry nostro. Nodi R-234..R-241.
+- **Misura:** fonti lette il 10/12 e citate nell'ADR. FastAPI scartato: oltre 8,5 MB installati con pydantic-core, binario compilato per piattaforma. pluggy: 64 KB, nessuna dipendenza, import 47,5 ms, 1,29 µs per hook. Il sistema D35E per Foundry è archiviato dal 2022-01-17; il PF1e è attivo (GPLv3, contenuto OGL).
+- **Limite dichiarato:** numero MS e numero ADR provvisori: ADR-0180 è preso da due rami diversi (collisione già presente), questa PR usa 0181; il numero MS va rinumerato al via. Non letto: se l'attivazione della chiave di Foundry richiede rete; la compatibilità del sistema PF1e con la versione corrente di Foundry; un eventuale sistema 3.5 più recente.
+
+### MS-0402 · 2026-12-10 · R-228: le schede RHoD si confrontano col libro letto in memoria, e nel repo resta solo l'esito
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0182
 - **Nodo:** R-228
 - **Temi:** libro rhod riscontro pdf ocr filigrana bestiario velocita
 - **Origine:** richiesta di Jfs del 10/12: usare la copia pagata di Red Hand of Doom per riscontrare le schede, con il vincolo che il libro non entri mai nel repo (né file, testo, immagini, estratti, né log CI).

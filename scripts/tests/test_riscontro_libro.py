@@ -112,7 +112,7 @@ class ChiusuraSulLibro(unittest.TestCase):
 
 
 class DannoEGsDallaRicetta(unittest.TestCase):
-    """Una creatura del libro avanzata di DV, taglia e modello (R-228, ADR-0180)."""
+    """Una creatura del libro avanzata di DV, taglia e modello (R-228, ADR-0182)."""
 
     def _bestia(self, **campi):
         base = {"categoria": "magical beast", "taglia": "Large", "dv": "10", "dadi": ["2d6", "1d8"]}

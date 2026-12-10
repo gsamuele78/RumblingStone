@@ -1,4 +1,4 @@
-# ADR-0180: Il libro si legge in memoria, nel repo restano l'esito e la pagina
+# ADR-0182: Il libro si legge in memoria, nel repo restano l'esito e la pagina
 
 **Stato**: proposta (2026-12-10)
 **Data**: 2026-12-10

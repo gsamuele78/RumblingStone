@@ -24,7 +24,7 @@ voci:
 fonte: ricetta in coda alla scheda: blocco del libro, modello mezzo-drago, SRD 3.5
 ```
 
-**Ricetta (R-228, ADR-0180).** Base: Greenspawn Razorfiend `[Private — Red Hand of Doom, p.119]`, bestia magica Grande di 10 DV e GS 7. Modello mezzo-drago bianco dell'SRD 3.5 (+2 GS): tipo drago, dadi vita d12, armatura naturale +4, For +8, Cos +2, Int +2, Car +2, volo al doppio della velocità a terra (30 m, manovrabilità media), due artigli e un morso, soffio di freddo (cono di 9 m, 6d8) e immunità a sonno, paralisi e freddo: GS 7 + 2 = 9. 4 talenti (1 + 1 ogni 3 DV).
+**Ricetta (R-228, ADR-0182).** Base: Greenspawn Razorfiend `[Private — Red Hand of Doom, p.119]`, bestia magica Grande di 10 DV e GS 7. Modello mezzo-drago bianco dell'SRD 3.5 (+2 GS): tipo drago, dadi vita d12, armatura naturale +4, For +8, Cos +2, Int +2, Car +2, volo al doppio della velocità a terra (30 m, manovrabilità media), due artigli e un morso, soffio di freddo (cono di 9 m, 6d8) e immunità a sonno, paralisi e freddo: GS 7 + 2 = 9. 4 talenti (1 + 1 ogni 3 DV).
 
 **Iniziativa** +7 · **Sensi** scurovisione 18 m, visione crepuscolare · **Linguaggi** Comune, Draconico, Infernale
 

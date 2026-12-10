@@ -134,7 +134,7 @@ RHoD, il blocco del libro da cui derivano, la pagina stampata, la ricetta e
 l'esito del confronto per campo (`torna`, `potenziato`, `scarto`). Il libro non
 è nel repo e nel file non c'è nessun suo numero. Lo scrive
 `scripts/riscontro_libro.py --scrivi` da chi ha il PDF; chiude solo le voci
-sulla velocità (ADR-0180).
+sulla velocità (ADR-0182).
 
 Il formato interno di ogni file di dati è quello dei file esistenti, con la
 fonte in testa (`fonte = "…"`). **Non c'è ancora uno schema per capacità**:
