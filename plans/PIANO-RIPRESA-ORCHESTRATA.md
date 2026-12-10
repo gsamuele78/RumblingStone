@@ -1028,7 +1028,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] almeno due corse `workflow_dispatch` su main sono riuscite · `gh run list --workflow piano.yml --event workflow_dispatch --branch main --created '>=2026-12-02' --limit 100 --json conclusion --jq '[.[]|select(.conclusion=="success")]|length|select(.>=2)' | grep -q .`
     - [x] il job `visto` è riuscito su un push reale di main · `gh run list --workflow piano.yml --event push --branch main --created '>=2026-12-02' --limit 100 --json conclusion --jq '[.[]|select(.conclusion=="success")]|length|select(.>=1)' | grep -q .`
-    - [x] nessun ramo di promozione vero è rimasto aperto dalla prova · `! git ls-remote --heads origin 'piano/promozione-*' | grep -q . && ! gh api 'repos/gsamuele78/RumblingStone/pulls?state=open&per_page=100' --jq '.[].head.ref' | grep -q '^piano/promozione-'`
+    - [x] nessuna PR di promozione è nata dalla prova (chiusa il 5/12; le #711 e #712 dell'8/12 vengono dal cron) · `! gh api --paginate 'repos/gsamuele78/RumblingStone/pulls?state=all&per_page=100' --jq '.[]|select(.head.ref|startswith("piano/promozione-"))|select(.created_at<"2026-12-06")|.number' | grep -q .`
     - [x] la causa dell'unica corsa rossa è nominata nell'esito · `grep -q "^  - Esito (5/12, thread «Provare i job del piano (fase A)»).*Issues has been disabled" plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
 - [ ] **R-126** Il permesso «Allow GitHub Actions to create and approve pull requests» è acceso
