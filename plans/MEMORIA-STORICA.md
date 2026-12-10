@@ -4537,3 +4537,16 @@ repo scritto con altre parole.
 - **Decisioni:** (1) il gnomo PF1e parla Comune, Gnomesco e Silvano: il Silvano è una differenza dal 3.5 scritta nei dati. (2) I linguaggi a scelta per Intelligenza alta non sono automatici e non si giudicano. (3) I nomi con cui una scheda scrive i linguaggi sono quelli del 3.5 più Silvano, dichiarati «non dal PRD».
 - **Verifica:** 6 test in `test_linguaggi_pf1e.py`, `test_linguaggi.py`, `test_riferimento_plugin.py` e `test_sistemi.py` verdi; 0 violazioni su tutto il repo; `estrai_linguaggi_pf1e.py --check` verde.
 - **Questioni aperte:** il guadagno misurato è nullo: nel repo nessuna scheda PF1e di una razza del Core ha oggi una riga dei linguaggi (2 schede PF1e arrivano al controllo della razza, nessuna del Core). Le razze fuori dal Core aspettano R-225 (modificatori di livello).
+
+### MS-0386 · 2026-12-10 · R-230: le 29 razze dell'Advanced Race Guide entrano nei dati PF1e
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-230
+- **Temi:** pf1e razze mdl velocità linguaggi verifica_scheda
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», terzo dei residui di R-177 (numero R-225 ceduto alla #765, preso R-230).
+- **Testo:** il PRD PF1e non ha il modificatore di livello; le razze dell'ARG sono opzioni di 1° livello senza dadi vita razziali, quindi `mdl = 0`. `mdl.toml` dà tipo e nomi; velocità e linguaggi vengono dal «Racial Traits» di `book-arg.db` tramite `razze_arg_pf1e.py`.
+- **Decisioni:** (1) `mdl = 0` per tutte, scritto come scelta di lettura del PRD, non come regola. (2) Le razze con linguaggi a scelta o assenti nel file non hanno linguaggi nei dati (dubbio, non violazione). (3) Nomi delle razze: 3.5 dove esistono, inglese altrove, «non dal PRD».
+- **Verifica:** test in `test_mdl_pf1e.py`, `test_velocita_pf1e.py`, `test_linguaggi_pf1e.py`, `test_riferimento_plugin.py` verdi; `estrai_*_pf1e.py --check` verdi; 5 violazioni su tutto il repo, identiche a main.
+- **Questioni aperte:** RI e RD razziali (R-231); svirfneblin senza velocità nel file; guadagno di schede giudicate da misurare dopo il merge.

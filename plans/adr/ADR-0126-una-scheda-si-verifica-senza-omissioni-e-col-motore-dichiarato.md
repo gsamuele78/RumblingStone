@@ -1564,4 +1564,12 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 
 **Decisione.** `sistemi/pf1e/dati/linguaggi.toml` è scritto dal PRD da `estrai_linguaggi_pf1e.py`: la voce «Languages» delle sette razze del Core e «Bonus Languages» del druido. `verifica_scheda` usa lo stesso conto del 3.5; per riconoscere la razza prende da quello i nomi delle sette razze del Core (`_con_le_razze_del_core`). Il gnomo PF1e parla anche Silvano. I linguaggi a scelta per l'Intelligenza non si giudicano.
 
-**Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione, e nessuna scheda in più giudicata: oggi nessuna scheda PF1e di una razza del Core ha la riga dei linguaggi. Le razze fuori dal Core restano non verificabili fino ai modificatori di livello (R-225).
+**Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione, e nessuna scheda in più giudicata: oggi nessuna scheda PF1e di una razza del Core ha la riga dei linguaggi. Le razze fuori dal Core restano non verificabili fino alle razze dell'Advanced Race Guide (R-230).
+
+### Addendum 2026-12-10: le 29 razze dell'Advanced Race Guide entrano nei dati del PF1e (nodo R-230)
+
+**Contesto.** Fuori dal Core, `verifica_scheda` non riconosceva la razza di una scheda PF1e, e velocità e linguaggi restavano non verificabili. Il PRD PF1e non ha il modificatore di livello: l'unico «level adjustment» dei libri letti è in una metamagia.
+
+**Decisione.** Le razze giocabili dell'Advanced Race Guide sono per un personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0`. `estrai_mdl_pf1e.py` scrive `sistemi/pf1e/dati/mdl.toml` (tipo dal PRD; nomi con cui una scheda scrive la razza: quelli del 3.5 dove esistono, il nome inglese altrove, dichiarati «non dal PRD»), e gli estrattori di movimento e linguaggi leggono le stesse 29 razze da `razze_arg_pf1e.py`. Il duergar non rallenta in armatura. Le razze con linguaggi a scelta o senza linguaggi nel file non entrano in `linguaggi.toml`.
+
+**Conseguenze.** 35 razze con velocità (le sette del Core più 28 dell'ARG), 20 con linguaggi (le sette del Core più 13 dell'ARG), 29 ARG riconosciute. Su tutto il repo le violazioni restano le 5 di main (3.5, abbazia). Residui: RI e RD razziali (R-231).
