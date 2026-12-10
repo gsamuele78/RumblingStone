@@ -4,7 +4,7 @@
 
 ## Gli archi
 
-| Arco | Cartella |
+| Arco | Cartella (alla radice del repo) |
 |---|---|
 | 00 · L'adattamento di *Red Hand of Doom* | `00_Red Hand Of Doom` |
 | 01 · La miniera | `01_LaMiniera` |

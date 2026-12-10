@@ -1012,7 +1012,7 @@ def cruscotto(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], ogg
     m = metriche(punti, oggi)
     cls = {"fatta": "fatto", "iniziata": "incorso", "aperta": "aperto"}
     righe = [INIZIO, f"Registro del lavoro rimasto: {m['punti']} punti, {m['chiusi_percento']}% chiusi "
-             f"([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).", "",
+             f"([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).", "",
              "```mermaid", "graph LR"]
     for o, v in so.items():
         righe.append(f'  {o}["{o} · {_corto(titoli_o.get(o, ""))}<br/>{v["fatti"]}/{v["totale"]}"]:::{cls[v["stato"]]}')

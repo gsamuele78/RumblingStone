@@ -57,7 +57,7 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 
 | | Cosa | Dove |
 |---|---|---|
-| 📜 | Archi della campagna, master **DEF** al livello di un Adventure Path | `00_…` → `09_…` |
+| 📜 | Archi della campagna, master **DEF** al livello di un Adventure Path | `00_…` → `09_…`, elenco in [La campagna in breve](docs/reference/LA-CAMPAGNA.md) |
 | 👹 | Bestiario: mostri, PNG, villain con statblocco e dossier a sezioni fisse | [`Bestiario/`](Bestiario/) |
 | 🧝 | Schede dei quattro PG | [`PG/`](PG/) |
 | 🗺️ | Mappe a scala reale: griglia, JSON, SVG pergamena, PNG, UVTT per Foundry e Roll20 | [GUIDA-MAPPE](docs/how-to/GUIDA-MAPPE.md) |
@@ -133,7 +133,7 @@ tre livelli, il prima, durante e dopo della serata, gli orologi, e come
 ripartire con un gruppo nuovo (`python3 scripts/dm.py gruppo nuovo`, un
 questionario, nessun YAML a mano). Ogni gruppo gioca sul suo ramo
 `campaign-group-<nome>` ([ADR-0007](plans/adr/ADR-0007-scritture-canone-triplo-vincolo.md)).
-Per una serata: `python3 scripts/dm.py session next` e la checklist del Playbook (§2); l'installazione serve una volta per macchina.
+Per una serata: `python3 scripts/dm.py session next` (brief e teaser in `campaign/next/`), poi la [checklist del Playbook](campaign/DM-CAMPAIGN-PLAYBOOK.md#2--pre-session-checklist-15-min-prima-del-tavolo). L'installazione serve una volta per macchina: [GUIDA-SETUP-MACCHINA](docs/tutorials/GUIDA-SETUP-MACCHINA.md).
 
 Gli archi con la cartella di ciascuno, i personaggi giocanti, i PNG e i villain principali stanno in
 [La campagna in breve](docs/reference/LA-CAMPAGNA.md).
@@ -184,7 +184,7 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 
 ## Il lavoro rimasto
 
-Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Una milestone è un gruppo di punti del piano che chiude un rilascio; `python3 scripts/milestone_pronte.py` dice quali sono pronte, e l'elenco sta in [plans/milestone.json](plans/milestone.json).
+Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Una milestone è una versione con criteri misurabili, in [plans/milestone.json](plans/milestone.json); ogni punto del piano dichiara a quale appartiene ([ADR-0177](plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)), e `python3 scripts/milestone_pronte.py` dice quali sono pronte.
 
 ## Versioni e rilasci
 
