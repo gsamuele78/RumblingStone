@@ -117,6 +117,7 @@ un compito a chi sa già, un **riferimento** descrive com'è fatta una cosa, una
 | [`docs/reference/TOOL-AUTHORING-STANDARD.md`](reference/TOOL-AUTHORING-STANDARD.md) | **Standard obbligatorio** per ogni nuovo tool (checklist + verifica CI) |
 | [`docs/reference/LEGENDA-FUNZIONALE-SPEC.md`](reference/LEGENDA-FUNZIONALE-SPEC.md) | **Legenda funzionale**: lo schema neutro di `function`, i profili 3.5, PF1e e 5e, la tabella dei simboli, i confini di licenza, i limiti dichiarati (ADR-0048, ADR-0039) |
 | [`docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`](reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) | **Piano di ripresa** (riferimento): il formato del registro, ogni modo di `piano_ripresa.py` con il suo test, i cinque job di `piano.yml`, l'hook, l'interruttore, le soglie dei canali, i limiti e che cosa è codice e che cosa no |
+| [`scripts/colloca_ml.py`](../scripts/colloca_ml.py) | **Il modo completo di `--colloca`** (R-139, *unstable*): dieci voti con scikit-learn, bm25s e due embedding in cache locale, MAPIE per il conformale; import pigri, ripiego sul modo base. Misure in `plans/esperimenti/colloca-adozione-2026-12-10/MISURE-modo-completo.md` |
 | [`docs/tools/README.md`](tools/README.md) | **Registro dei tool**, generato dal manifest (§2) |
 
 ### 3.4 Spiegazioni (`docs/explanation/`)
