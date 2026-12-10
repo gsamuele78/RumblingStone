@@ -4690,7 +4690,85 @@ repo scritto con altre parole.
 - **Misura:** prima, centauri con 3 e 2 violazioni sui TS e GS non ricostruibile; mago rosso GS non ricostruibile; dopo, 0 violazioni e 0 non verificabili sui tre; Zin'thara 0 violazioni e GS ricostruito (restano non verificabili abilità e talenti di classe).
 - **Non fatto:** loxo DV e abishai/miconidi mancanti nel toml.
 
-### MS-0398 · 2026-12-10 · R-218, lotto «CA con oggetti senza bonus»
+### MS-0398 · 2026-12-10 · R-126: Visto a mano, il permesso Actions sulle PR resta spento
+
+- **Data:** 2026-12-10
+- **PR:** #685
+- **ADR:** ADR-0161
+- **Nodo:** R-126
+- **Temi:** piano-ripresa visto permesso-actions github-app
+- **Origine:** card di Jfs del 9/12 19:06 UTC («Lascialo spento», cmsg_019sykApdKEBBe8D8NJyiFEG7HgBpZ2iHMMLMp7SWed45n) e richiesta del coordinatore del 10/12.
+- **Testo:** i criteri del nodo sono 3/3 su main 3855eff7. Il Visto è scritto con `piano_ripresa.py --visto R-126 685 79091bad`, a mano: la #685 è unita (79091bad, 10/12) ma il suo nodo era ancora aperto per la card, quindi il job `visto` non aveva niente da chiudere. Il permesso resta spento; le PR del piano le apre la App `rumblingstone-piano[bot]`.
+- **Misura:** `stato_compito.py calcola R-126 --esegui` 100% (3/3); `piano_ripresa.py --check` integro.
+- **Documentazione allineata (`autore-documenti`):** cruscotto del README (7/62 nel gruppo I), riga dell'Esito del nodo, `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` e `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`, che davano R-126 come aperto.
+- **Limite dichiarato:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`): la misura del nodo è soddisfatta dalla seconda alternativa, la card di Jfs. Numero MS provvisorio, il coordinatore rinumera al via.
+
+### MS-0399 · 2026-12-10 · R-140: i thread col nodo in una PR aperta o nella coda non sono «senza nodo»
+
+- **Data:** 2026-12-10
+- **PR:** #793
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** thread fermi, collegamento ai nodi, censimento, sveglia, regola 10
+- **Origine:** richiesta di Jfs del 10/12 17:09 («ci sono altri thread senza nodi assegnati inattivi?») e via del coordinatore delle 17:15.
+- **Testo:** Dei 22 thread non risolti tutti hanno un nodo: 18 su main (4 col campo `Thread:`), 4 solo in una PR aperta. `piano_ripresa --thread --check` ne dava 18 senza nodo e la sveglia senza `--git` 11. Una PR sul piano non può scrivere `Thread:` su più nodi (`diff_nodo`, regola 10): ogni thread lo scrive nella PR del suo nodo. Aggiunto `--thread-fonti`, che legge l'uscita della sveglia. Nessun nodo nuovo.
+- **Non fatto:** il criterio 3 di R-140 resta aperto; il comando del criterio parla di /mnt/project-files/thread.tsv, che non esiste.
+
+### MS-0400 · 2026-12-10 · R-242: gli scenari di Rethmar in state.yaml e state.md seguono CALCOLI §6
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **Nodo:** R-242
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar scenari state.yaml armate
+- **Origine:** card «Allineo state.yaml agli scenari ricalcolati di Rethmar?», tocco di Jfs del 10/12 su «Sì, orda e difensori dal CALCOLI»; relay del coordinatore del 10/12 17:21.
+- **Testo:** `scenari_rethmar` di `state.yaml` ha le cifre di CALCOLI §6 dalla base 8.390: Worst 9.790 contro 2.200 (4,4:1), Baseline 8.790 contro 2.200 (4,0:1), Medio 8.140 contro 3.100 (2,6:1), Ottimale 7.990 contro 3.220 (2,5:1), Leggendario 7.590 contro 3.820 (2,0:1). `state.md` è rigenerato da `render_state.py`; a mano solo le due frasi di prosa del §2.3-2.4 (orda Worst ~9.790, Best ~7.590 con Ghostlord redento, Baseline 4,0:1).
+- **Verifica:** `python3 scripts/render_state.py --check` esce 0; `python3 scripts/piano_ripresa.py --check` esce 0.
+- **Questioni aperte:** il dossier è rigenerato con `python3 scripts/dm.py dossier` (15 righe cambiate, nessuna cifra vecchia rimasta); la card Baseline diceva 8.490, qui si è usato 8.390 del ledger, da dire a Jfs. Il numero MS-0397 è provvisorio fino al merge.
+
+### MS-0401 · 2026-12-10 · R-234, il motore del DM ha una porta sola e le interfacce sono adattatori (ADR-0181)
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-234
+- **Temi:** api rest openapi plugin pluggy foundry interfaccia menu
+- **Origine:** richiesta di Jfs del 10/12 («non un menu ma una UX per il DM, con il motore diviso dall'interfaccia»); le sue risposte: Foundry VTT principale al tavolo con l'interfaccia locale di ripiego, e «esattamente questa è la direzione che vorrei».
+- **Testo:** il menu testuale 3a/3b del piano del ciclo è superato. Decisi: porta sola (l'esecutore del manifest estratto da `mcp_server.py`), API REST con contratto OpenAPI 3.1 generato dal manifest e server a libreria standard, integrazioni di `dm.py` con `integrazioni.toml` e pluggy copiato in `_vendor` (caricamento da elenco con importlib, mai entry point), interfaccia locale di ripiego con htmx, modulo di Foundry nostro. Nodi R-234..R-241.
+- **Misura:** fonti lette il 10/12 e citate nell'ADR. FastAPI scartato: oltre 8,5 MB installati con pydantic-core, binario compilato per piattaforma. pluggy: 64 KB, nessuna dipendenza, import 47,5 ms, 1,29 µs per hook. Il sistema D35E per Foundry è archiviato dal 2022-01-17; il PF1e è attivo (GPLv3, contenuto OGL).
+- **Limite dichiarato:** numero MS e numero ADR provvisori: ADR-0180 è preso da due rami diversi (collisione già presente), questa PR usa 0181; il numero MS va rinumerato al via. Non letto: se l'attivazione della chiave di Foundry richiede rete; la compatibilità del sistema PF1e con la versione corrente di Foundry; un eventuale sistema 3.5 più recente.
+
+### MS-0402 · 2026-12-10 · R-228: le schede RHoD si confrontano col libro letto in memoria, e nel repo resta solo l'esito
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0182
+- **Nodo:** R-228
+- **Temi:** libro rhod riscontro pdf ocr filigrana bestiario velocita
+- **Origine:** richiesta di Jfs del 10/12: usare la copia pagata di Red Hand of Doom per riscontrare le schede, con il vincolo che il libro non entri mai nel repo (né file, testo, immagini, estratti, né log CI).
+- **Testo:** nuovo `scripts/riscontro_libro.py` (local-only nel manifest): apre il PDF in memoria, legge i blocchi delle appendici (pp. 112-125 stampate, pagina PDF meno 5) e li confronta con 16 schede mappate in `sistemi/dnd35/dati/libro_rhod.toml`. Il registro tiene esito per campo (`torna`, `potenziato`, `scarto`, `non_letto`), pagina e ricetta («libro: warrior 2 → scheda: warrior 3 (+1 livelli)»). Senza PDF esce 0; senza `--mostra` non stampa i numeri del libro. In `verifica_scheda.py`, `dal_libro()` chiude la voce della sola velocità quando il registro dice `torna`.
+- **Misura:** `verifica_scheda.py Bestiario --json`: non verificabili 206 → 203, violazioni 0, tre voci in `verificate_sul_libro` (hobgoblin regular p.119, veteran p.120, bladebearer p.119). Non chiudono CA (le schede non elencano le voci), DV razziali, danni naturali e GS: servono modifiche alle schede.
+- **OCR:** dei 51 PDF del repo tutti hanno il livello di testo (`pdftotext` sulle prime 5 pagine). OCRmyPDF (MPL-2.0) non serve ora; tesseract non è installato. Si rivaluta se arriva una fonte scansionata.
+- **Potenziato, non scarto:** le schede del Bestiario sono versioni potenziate dei blocchi (più livelli o DV); il confronto lo dice con `potenziato`.
+- **Scarti veri:** razorfiend-green-cr9 (stessi 10 DV del libro, caratteristiche e CA diverse) e rethmar-militia-cr05 (stesso 1 DV, caratteristiche diverse). Non toccati.
+- **Regola del bestiario (Jfs 10/12):** un GS sopra la regola non è un'eccezione dichiarata; si parte dalla base e si potenzia con le regole.
+- **Aperte:** card a Jfs sui due scarti; le voci CA, DV razziali, danni e GS passano per modifiche di scheda. Il registro non si aggiorna da solo: la CI non ha il PDF.
+- **Razorfiend (card di Jfs, 10/12):** «Sì, base del libro avanzata a GS 9». Il primo tentativo (bestia magica avanzata a 16 DV) abbassava CA, volo e scavo e il coordinatore lo ha rifiutato (schede più deboli). Ricetta tenuta: Greenspawn Razorfiend (GS 7, 10 DV) più modello mezzo-drago dell'SRD (+2 GS), cioè la stessa creatura delle vecchie schede, ora spiegata dalle regole: verde, blu e rosso a 12 DV, CA 24, 126 pf, soffio di colore, volo 30 m; blackspawn alfa a 19 DV Enorme, GS 13, CA 25, 237 pf. Il bianco col modello va a GS 9 invece di 8: Jfs ha scelto «Sì, GS 9» sulla card del 10/12, file rinominato razorfiend-white-cr9.md. Il custode-canone ha trovato la ritirata di Karruk «in sella (scavare)» e la guida del bestiario («Huge 16 DV»): corrette; Jfs li vuole come truppa d'élite distinta per colore e ha scelto sulla card i tratti del drago dello stesso colore (scelta della casa, GS invariato): blu scavo 6 m e +1 Des (CA 25), bianco camminata sul ghiaccio, verde +1 Sag, rosso senza tratto extra. Resta da decidere la base/avanzato del nido di Lhesper (09_…P2-LHESPER-ENCOUNTER-RAZORFIEND-NIDO.md). Lo scavo di blu e alfa non ha un modello legale. Il verificatore trattava il colore di un mezzo-drago come drago vero (falsi `numero.danno.dado`): `_MEZZO_DRAGO` in `creature_base.py`.
+
+### MS-0403 · 2026-12-10 · R-243: il riallineo del README cede alle PR in auto-merge
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0183
+- **Nodo:** R-243
+- **Temi:** readme riallineo auto-merge coda behind dirty workflow piano ci
+- **Origine:** coordinatore 10/12 20:54 (dopo i colpi #798, #799, #801: trovare chi apre i riallinei e proporre una modifica misurata) e 20:56 (via alla proposta consigliata, nodo dipendente da R-142).
+- **Testo:** il job «readme» di `piano.yml` scatta a ogni push su main e apre la PR `piano/readme` con l'auto-merge; con `strict` nella regola di main il suo merge rende behind (o dirty, se tocca il README) la PR in coda. Ora il job aspetta con `piano_corse.py --coda-readme` (uscita 3 con una PR non bozza in auto-merge) e rilegge la coda dopo aver acceso l'auto-merge; il nuovo `piano-readme-cede.yml` su `pull_request: auto_merge_enabled` spegne l'auto-merge del riallineo aperto.
+- **Misura:** `piano_corse.py --misura-readme --ore 30` al 10/12 sera: 20 riallinei uniti, 424 minuti dall'apertura al merge (mediana 17), 16 PR colpite. Tutte e 16 entrate in coda dopo l'apertura del riallineo: il controllo solo all'apertura (la proposta consigliata delle 20:54) ne avrebbe evitate 0, per questo c'è il workflow che cede. Il 10/12 su main 14 riallinei, circa 297 minuti di CI.
+- **Scartate:** merge queue (non disponibile per un repo di utente, fino a dove so); togliere `strict` (allenta un cancello: serve il sì di Jfs).
+- **Aperte:** i tre criteri a 24 ore dopo il merge (0 PR colpite, meno di 14 riallinei, nessun diff a coda vuota). Il blocco resta indietro mentre la coda si muove; una PR in coda chiusa senza merge lascia il blocco al merge seguente; la CI del riallineo riparte a ogni riforzo del ramo.
+
+### MS-0404 · 2026-12-10 · R-218, lotto «CA con oggetti senza bonus»
 
 - **Data:** 2026-12-10
 - **PR:** —
