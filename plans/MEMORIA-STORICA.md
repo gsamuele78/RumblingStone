@@ -4754,3 +4754,15 @@ repo scritto con altre parole.
 - **Regola del bestiario (Jfs 10/12):** un GS sopra la regola non è un'eccezione dichiarata; si parte dalla base e si potenzia con le regole.
 - **Aperte:** card a Jfs sui due scarti; le voci CA, DV razziali, danni e GS passano per modifiche di scheda. Il registro non si aggiorna da solo: la CI non ha il PDF.
 - **Razorfiend (card di Jfs, 10/12):** «Sì, base del libro avanzata a GS 9». Il primo tentativo (bestia magica avanzata a 16 DV) abbassava CA, volo e scavo e il coordinatore lo ha rifiutato (schede più deboli). Ricetta tenuta: Greenspawn Razorfiend (GS 7, 10 DV) più modello mezzo-drago dell'SRD (+2 GS), cioè la stessa creatura delle vecchie schede, ora spiegata dalle regole: verde, blu e rosso a 12 DV, CA 24, 126 pf, soffio di colore, volo 30 m; blackspawn alfa a 19 DV Enorme, GS 13, CA 25, 237 pf. Il bianco col modello va a GS 9 invece di 8: Jfs ha scelto «Sì, GS 9» sulla card del 10/12, file rinominato razorfiend-white-cr9.md. Il custode-canone ha trovato la ritirata di Karruk «in sella (scavare)» e la guida del bestiario («Huge 16 DV»): corrette; Jfs li vuole come truppa d'élite distinta per colore e ha scelto sulla card i tratti del drago dello stesso colore (scelta della casa, GS invariato): blu scavo 6 m e +1 Des (CA 25), bianco camminata sul ghiaccio, verde +1 Sag, rosso senza tratto extra. Resta da decidere la base/avanzato del nido di Lhesper (09_…P2-LHESPER-ENCOUNTER-RAZORFIEND-NIDO.md). Lo scavo di blu e alfa non ha un modello legale. Il verificatore trattava il colore di un mezzo-drago come drago vero (falsi `numero.danno.dado`): `_MEZZO_DRAGO` in `creature_base.py`.
+
+### MS-0403 · 2026-12-10 · R-218, incantesimi non SRD: il nome è quello ufficiale o quello inglese
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** incantesimi non-srd nomi-italiani lessico non-verificabili
+- **Origine:** card di Jfs del 10/12 21:08 UTC, «Insegno la lista (consigliata)».
+- **Testo:** le liste dei manuali (PCGen) avevano già i nove incantesimi; mancava il nome. Il lessico ufficiale (5° Clone) ha *Reticolo di Rovi* (Briar Web) e *Bava del Babau* (Babau Slime), mentre la scheda diceva «ragnatela di rovi» e «melma del babau», traduzioni del repo. Gli altri sette non hanno un nome italiano ufficiale: la scheda usa il nome inglese del supplemento (Energy Vortex, Hypothermia, Desiccate, Animalistic Power, Claws of the Bear, Detect Crossroads, Summon Holy Symbol), senza inventare traduzioni. Il verificatore li giudica per lista e livello: 0 violazioni.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 153 (main 162).
+- **Non fatto:** «Iniziato della Natura» e «Anima Forte» (Initiate of Nature e Strong Soul): scritti in inglese chiudono il nome ma aprono quattro requisiti del talento che il verificatore non sa leggere (PRECLASS, PREDEITY, PREMULT), quindi restano com'erano.
