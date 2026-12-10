@@ -303,7 +303,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 ## 6. Ondata D · Milestone e rilascio
 
-Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.0). Il 2026-12-02
+Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.0); il 2026-12-10 Jfs ha scelto di aggiungere la sesta, v1.6.0 «Interfaccia del DM» (ADR-0181), che è nel registro `plans/milestone.json` e da creare su GitHub. Il 2026-12-02
 `milestone_pronte.py` le dà tutte «non pronte»; i criteri falsi sono quelli sotto.
 
 - [ ] **R-030** Criteri comuni falsi in quasi tutte le milestone: `fatto-guide`, `fatto-adr-stato`, `fatto-canali`
@@ -415,11 +415,53 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Residui dichiarati (10/12): la velocità dello svirfneblin e i linguaggi di 16 razze (a scelta o non scritti nel file) non entrano; la resistenza agli incantesimi e la riduzione del danno razziali sono di R-231; il tiefling e le altre razze con tratti a scelta non si giudicano nei tratti.
 
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
-  - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
+  - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-175, R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.
   - Misura: `python3 scripts/validate_docs.py` e `python3 scripts/milestone_pronte.py --json` senza criteri falsi per il programma delle regole.
   - Criteri:
     - [ ] l'ADR-0126 passa ad «attuata» · `grep -q "Stato\*\*: attuata" plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
+
+- [ ] **R-218** Regole complete: il grado di sfida delle razze e dei modelli fuori dalla fonte si ricostruisce
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: entrano nei dati della razza il dado vita e il grado di partenza di abishai, flind, naga d'ossa, githyanki, orog, myconid e razorfiend, con una sola fonte dichiarata se non c'è la seconda; le schede senza composizione dei dadi vita restano non verificabili e si elencano a Jfs, che decide se si correggono. Contesto: 65 schede del Bestiario hanno il grado di sfida non verificabile: razza senza dado vita noto (githyanki, orog, myconid, razorfiend, cultisti), composizione dei dadi vita non scritta, modello o avanzamento.
+  - Misura: `verifica_scheda.py Bestiario --json`: i non verificabili `numero.gs` scendono da 65 e il numero nuovo è scritto nella PR; violazioni dichiarate prima e dopo.
+  - Criteri:
+    - [ ] i dati delle razze nominate esistono e un test li legge · `python3 -m pytest -q scripts/tests/test_gs_razze.py`
+
+- [ ] **R-219** Regole complete: il dado degli attacchi naturali coi modelli
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: il dado degli attacchi naturali si ricostruisce dalla base della creatura anche coi modelli. Le armi fuori tabella (scudo, balista, raffica di colpi) restano fuori da questo nodo: le 198 armi dei manuali sono di R-217 nel thread PF1e. Contesto: 51 righe di danno sono non verificabili: la maggior parte è attacco naturale col dado che viene dalla creatura, il resto armi fuori tabella.
+  - Misura: `verifica_scheda.py Bestiario --json`: i non verificabili `numero.danno` per attacco naturale scendono dal conto di oggi, da contare nella PR; numero nuovo nella PR; violazioni prima e dopo.
+  - Criteri:
+    - [ ] il dado degli attacchi naturali coi modelli è giudicato · `python3 -m pytest -q scripts/tests/test_danno_naturale.py`
+
+- [ ] **R-220** Regole complete: la CA, la velocità e i prestigi che il verificatore non legge
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: la CA con voci non riconosciute e la velocità ridotta dall'armatura si giudicano o si dichiarano non verificabili con il motivo; i requisiti di prestigio non numerici restano a Jfs. Contesto: 26 righe di CA senza voci elencate, 10 velocità con armatura e più righe di CA, 10 requisiti di prestigio che non si riducono a un numero (speciali, gradi, allineamento).
+  - Misura: `verifica_scheda.py Bestiario --json`: `numero.CA`, `numero.velocita` e `prestigio.*` non verificabili scendono da 26, 10 e 10; numeri nuovi nella PR.
+  - Criteri:
+    - [ ] la CA e la velocità con armatura sono giudicate · `python3 -m pytest -q scripts/tests/test_ca_velocita.py`
+
+- [ ] **R-221** Regole complete: manovre e poteri per nome, truename, patto, ombra e incarnum
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: per ciascun sottosistema entrano solo nomi e numeri, con due fonti per dato (ADR-0126 D-D) o una sola dichiarata; l'inventario `COPERTURA-DNDTOOLS-2026-12-09.md` dice da quale pagina. Contesto: R-176 ha chiuso psionici, Warlock e Swordsage; restano le manovre dei Tome of Battle oltre la Swordsage, i poteri per nome, il truenaming, il patto, la magia delle ombre e l'incarnum, tutti fuori SRD.
+  - Misura: `misura_plugin_regole.py --check` esce 0; violazioni e non verificabili sul Bestiario dichiarati prima e dopo.
+  - Criteri:
+    - [ ] ogni sottosistema ha i suoi dati e un test · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py`
+
+- [ ] **R-222** Regole complete: le nove pagine di manuali di dndtools che rispondono 404
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: si riprovano gli indirizzi, si cerca una seconda fonte per gli incantesimi e le classi di quei nove manuali, e si dichiara ciò che resta non coperto. Contesto: spellsca, cadv, cc, cdiv, cmage, cscou, cwar, fc1 e fc2 non sono raggiungibili: i loro incantesimi e le loro classi non sono misurati.
+  - Misura: `estrai_liste_dndtools.py PAGINE --check` esce 0 con le pagine nuove; il conto dei non coperti è nella PR.
+  - Criteri:
+    - [ ] l'elenco dei manuali non raggiungibili è aggiornato · `python3 -m pytest -q scripts/tests/test_liste_dndtools.py`
+
+- [ ] **R-228** Regole complete: le schede RHoD si verificano contro il libro e si riscrivono con la ricetta
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: richiesta di Jfs del 10/12 (copia acquistata di Red Hand of Doom, mai nel repo); ADR-0182 · Milestone: v1.3.0 · Thread: Verificare le schede con il libro RHoD
+  - Chiusura: ogni scheda del Bestiario con un blocco nel libro ha la ricetta di potenziamento (base del libro più DV, livelli e modelli fino al GS della scheda) e le voci di CA, così DV e CA si verificano dalla ricetta anche senza il PDF in CI; razorfiend-green-cr9 e rethmar-militia-cr05 si correggono con la regola del bestiario (la base della regola, poi le regole fino al GS voluto). Il libro resta fuori dal repo: solo esito, pagina e ricetta.
+  - Misura: `verifica_scheda.py Bestiario --json`: non verificabili 206 prima, 203 con la sola velocità (#791), numero nuovo nella PR; violazioni prima e dopo; `riscontro_libro.py` senza `scarto`.
+  - Criteri:
+    - [ ] il riscontro col libro e la chiusura della velocità sono provati · `python3 -m pytest -q scripts/tests/test_riscontro_libro.py`
 
 - [!] **R-033** Milestone v1.3.0: criteri `volume-letto-dm` e `serata-letta-dm` falsi
   - Padre: D · Milestone: v1.3.0
@@ -456,6 +498,88 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [ ] ogni nodo non fatto ha il campo · `python3 scripts/piano_ripresa.py --check`
     - [ ] il criterio `piano` è nel registro e lo script lo valuta · `python3 scripts/milestone_pronte.py --check --solo-integrita`
     - [ ] le prove del campo, del riepilogo e del criterio passano · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py scripts/tests/test_milestone_pronte.py`
+
+### Interfaccia del DM separata dal motore (ADR-0181)
+
+- [x] **R-234** Il motore del DM ha una porta sola e le interfacce sono adattatori: l'ADR e i nodi
+  - Padre: D · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-10 · Fonte: Jfs 10/12 («non un menu ma una UX per il DM, con il motore diviso dall'interfaccia»), ADR-0181 · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: continuo · Visto: #792 · 59a9a319 · 2026-12-10 · thread UX del DM
+  - Chiusura: ADR-0181 è accettata con le fonti lette e le alternative scartate; i nodi R-235..R-241 sono nel piano con dipendenze e criteri; `PIANO-CICLO-DI-SESSIONE-E-MENU.md` dichiara superata la pausa del menu e rimanda ad ADR-0181. Nessuna implementazione in questa PR. I nodi R-235..R-241 sono sulla milestone v1.6.0 «Interfaccia del DM», scelta da Jfs sulla card del 10/12 (nuova, per non ritardare v1.5.0 Piattaforma).
+  - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e `python3 scripts/validate_docs.py` passa.
+  - Criteri:
+    - [x] ADR-0181 esiste ed è accettata · `grep -q "Stato\*\*: accettata" plans/adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md`
+    - [x] i sette nodi figli sono nel piano · `test "$(grep -c '^- \[.\] \*\*R-23[5-9]\*\*\|^- \[.\] \*\*R-24[01]\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md)" = 7`
+    - [x] il piano del ciclo cita ADR-0181 · `grep -q "superata" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md && grep -q "ADR-0181" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md`
+
+- [ ] **R-235** La porta del motore: l'esecutore del manifest esce dal server MCP e la busta JSON ha una versione
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0181 §1, §8; bozza di ADR-0068 nel §7 di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `dmcore/esecutore.py` applica le sei difese S-1..S-6 e restituisce una busta JSON con versione; `mcp_server.py` lo usa e non ha più una sua copia; l'uscita dei 179 tool (o quanti il manifest ne conta allora) è identica a prima; `dm.py` ha `--json` su almeno `sistemi`, `doctor` e `bestiario` con stdout di soli dati; i codici di uscita sono nel manifest. Misura prima e dopo dichiarata nella PR. Parte dopo R-178, che tocca lo stesso `mcp_server.py`, e solo quando quel nodo ha davvero esposto `motore` nel server MCP (`grep -q motore scripts/mcp_server.py`). Prima del refactoring il thread salva la foto delle uscite dei tool in `scripts/tests/dati/uscite-tool-prima.json`: è la baseline del banco. <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/mcp_server.py --self-check` esce 0 e `python3 -m pytest -q scripts/tests/test_esecutore.py` passa con il banco prima/dopo.
+  - Criteri:
+    - [ ] la baseline delle uscite dei tool è nel repo, presa prima del refactoring · `test -s scripts/tests/dati/uscite-tool-prima.json`
+    - [ ] l'esecutore è in dmcore e il server MCP non ne ha una copia · `test -f scripts/dmcore/esecutore.py && grep -q "^def esegui" scripts/dmcore/esecutore.py && ! grep -q "^def esegui" scripts/mcp_server.py && grep -q "dmcore.esecutore" scripts/mcp_server.py`
+    - [ ] le uscite dei tool sono identiche alla baseline · `python3 -m pytest -q scripts/tests/test_esecutore.py -k invarianza`
+    - [ ] `dm.py sistemi --json`, `doctor --json` e `bestiario --json` scrivono solo JSON su stdout · `python3 -m pytest -q scripts/tests/test_esecutore.py -k json_dm`
+    - [ ] i codici di uscita sono nel manifest · `python3 scripts/tools_manifest.py --check`
+
+- [ ] **R-236** Le integrazioni di `dm.py` si accendono e si spengono: `integrazioni.toml` e pluggy dentro il pacchetto
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §4; ADR-0112 I3 (entry point bocciati) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: prima il confronto fra un registro minimo e pluggy sulle due integrazioni pilota (errori di firma presi alla registrazione, righe di codice, ordine degli hook), scritto in `docs/audit/integrazioni-pluggy.md`; se pluggy vince su almeno uno, è in `scripts/dmcore/_vendor/` con versione e sha256 in `LIBRERIE.toml`, controllati da un test, altrimenti resta il registro nel formato di ADR-0111. `integrazioni.toml` dichiara per ogni integrazione modulo, stato e capacità (rete, scrittura di canone, GPU); `dm.py integrazioni elenca|abilita|disabilita|--check` funzionano; il caricamento è da elenco con `importlib`, e un modulo non in elenco o fuori dalle cartelle del repo non si carica (prova ostile); due integrazioni pilota (ComfyUI e la pubblicazione Homebrewery) passano dal nuovo meccanismo con uscite identiche.  <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py integrazioni --check` esce 0 e `python3 -m pytest -q scripts/tests/test_integrazioni.py` passa, compresa la prova ostile.
+  - Criteri:
+    - [ ] il confronto fra registro e pluggy ha le misure e la decisione · `grep -q "^Decisione:" docs/audit/integrazioni-pluggy.md`
+    - [ ] se pluggy entra, è fissato con sha256 e il test lo ricontrolla · `python3 -m pytest -q scripts/tests -k librerie`
+    - [ ] il cancello delle integrazioni esce 0 · `python3 scripts/dm.py integrazioni --check`
+    - [ ] un modulo non in elenco non si carica · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k ostile`
+    - [ ] disabilitare ComfyUI toglie i suoi comandi e riabilitarlo li rimette · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k abilita`
+
+- [ ] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal manifest e server a libreria standard
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `dm.py api` serve su `127.0.0.1` con token, in sola lettura per difetto; il file OpenAPI 3.1 è generato dal manifest e committato, e un cancello in CI boccia il disallineamento; un lavoro lungo risponde 202 con un identificativo e si interroga; un tool che scrive canone è rifiutato; il contratto sta in `interfacce/api/openapi.json`; le soglie di ADR-0181 (`wc -l` di `scripts/api_rotte.py` entro 400, lo script `scripts/tests/carico_api.py` a 20 richieste al secondo per 10 secondi con mediana sotto 200 ms, nessun caso vero che chieda WebSocket) sono misurate e riportate nella PR. Se una fallisce, il nodo propone Starlette con uvicorn con una card. <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py api --check` esce 0 e `python3 -m pytest -q scripts/tests/test_api.py` passa.
+  - Criteri:
+    - [ ] il contratto è generato e allineato al manifest · `python3 scripts/dm.py api --check`
+    - [ ] un tool che scrive canone è rifiutato in sola lettura · `python3 -m pytest -q scripts/tests/test_api.py -k canone`
+    - [ ] un lavoro lungo risponde 202 e si interroga · `python3 -m pytest -q scripts/tests/test_api.py -k lavoro`
+    - [ ] una richiesta senza token è rifiutata · `python3 -m pytest -q scripts/tests/test_api.py -k senza_token`
+    - [ ] il server si lega solo a 127.0.0.1 · `python3 -m pytest -q scripts/tests/test_api.py -k solo_loopback`
+    - [ ] le rotte restano entro 400 righe · `test "$(wc -l < scripts/api_rotte.py)" -le 400`
+    - [ ] il carico regge: 20 richieste al secondo, mediana sotto 200 ms · `python3 scripts/tests/carico_api.py --check`
+
+- [ ] **R-238** L'interfaccia locale, ripiego senza Foundry: schermate dalle funzioni essenziali, solo via API
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `piattaforma`, poi `lettore-a-freddo` e `autore-documenti` · Dip: R-237 · Dal: 2026-12-10 · Fonte: ADR-0181 §6; lotti 0c e 1a/1b di PIANO-CICLO-DI-SESSIONE-E-MENU (schemi `--domande` e `--answers`) · Budget: 80 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un adattatore separato (`interfacce/locale/`) che non importa `dmcore` e parla solo con l'API; htmx fissato con sha256 in `LIBRERIE.toml`; un'interfaccia generica disegna i moduli dagli schemi del contratto, e un tool nuovo del manifest compare senza codice di interfaccia (prova con un tool finto); schermate curate per le funzioni essenziali: preparare la serata, cercare una scheda, leggere lo stato e il cruscotto §0, chiudere la sessione a domande, produrre recap, handout e booklet, rendere una mappa (sei gruppi). I flag `--domande` e `--answers` esistono già in `dm.py`; i lotti 0c e 1b del piano del ciclo, che ne fissano lo schema, non sono nodi del piano master: se non sono fatti, questo nodo scrive lo schema solo per la chiusura a domande e lo dice nella PR. Gira con Foundry spento e senza rete. Il tracker di combattimento è fuori ambito, dichiarato in ADR-0181.
+  - Misura: `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py` passa; la ricerca di `import dmcore` nel pacchetto dell'interfaccia non trova nulla.
+  - Criteri:
+    - [ ] l'interfaccia non importa il motore · `! grep -rq "dmcore" interfacce/locale/`
+    - [ ] un tool finto del manifest compare nell'interfaccia senza codice nuovo · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tool_finto`
+    - [ ] i sei gruppi di funzioni essenziali hanno ciascuno una schermata provata con risposte registrate · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k essenziali`
+    - [ ] funziona senza rete · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k senza_rete`
+
+- [ ] **R-239** Il motore di regole si sceglie dall'interfaccia: `motore` nell'API e il selettore
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-175, R-178, R-237, R-238 · Dal: 2026-12-10 · Fonte: ADR-0181 §7; richiesta di Jfs del 10/12 (gestione di più motori di regole) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: l'API espone l'elenco dei sistemi attivi di `sistemi.py` e il parametro `motore` (srd35, dnd35, pf1e, rumblingstone) come enumerazione del contratto; l'interfaccia mostra un selettore e lo passa ai tool; un valore fuori elenco è rifiutato con un errore del contratto. Parte dopo R-175 e R-178, che definiscono il parametro e lo espongono nel server MCP.
+  - Misura: `python3 -m pytest -q scripts/tests/test_api.py -k motore` e `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k motore` passano.
+  - Criteri:
+    - [ ] il contratto ha l'enumerazione dei motori · `python3 scripts/dm.py api --check && grep -q '"pf1e"' interfacce/api/openapi.json`
+    - [ ] un motore fuori elenco è rifiutato · `python3 -m pytest -q scripts/tests/test_api.py -k motore_sconosciuto`
+
+- [ ] **R-240** Il modulo di Foundry VTT: scene da UVTT e handout dall'API, attori per il PF1e
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: R-237 · Dal: 2026-12-10 · Fonte: ADR-0181 §5; scelta di Jfs del 10/12 (Foundry principale al tavolo); roadmap «Foundry al tavolo, aperta» · Budget: 80 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: prima un esperimento misurato su come il modulo raggiunge l'API da Foundry installato in locale (desktop o Node.js, `127.0.0.1:30000`): CORS, contenuto misto se Foundry va in HTTPS, token. Se non si può, il modulo è un esportatore di file e lo dice. Poi il modulo, in licenza aperta e senza Product Identity, importa le scene dai `.uvtt` e consegna gli handout; per il PF1e popola gli attori; per il 3.5 dichiara che il solo sistema verificato è archiviato dal 2022 e non fa attori. La versione di Foundry supportata è fissata e scritta. Il collaudo richiede che Jfs abbia Foundry con licenza attiva.
+  - Misura: `non verificabile:` il modulo gira dentro Foundry, che non sta in CI; restano verificabili le prove del lato API e il confronto fra la scena importata e il `.uvtt` di origine, descritto nel rapporto dell'esperimento.
+  - Criteri:
+    - [ ] l'esperimento ha un rapporto con la tabella delle prove (CORS, contenuto misto, token) e l'esito · `grep -c "^| " docs/audit/foundry-api-esperimento.md | awk '$1>=5{ok=1} END{exit !ok}'`
+    - [ ] il modulo ha licenza aperta e non contiene nomi di Product Identity del repo · `test -f interfacce/foundry/LICENSE && python3 scripts/controlla_marche.py interfacce/foundry`
+    - [ ] il limite sul 3.5 è scritto nel modulo · `grep -q "3.5" interfacce/foundry/README.md`
+
+- [ ] **R-241** Collaudo al tavolo con le due interfacce: una serata con Foundry e una senza
+  - Padre: R-234 · Canale: unstable · Resp: Jfs con `rumblingstone-playtest` · Dip: R-238, R-239, R-240 · Dal: 2026-12-10 · Fonte: ADR-0181; lotto 4a di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un ciclo intero (prepara, tavolo, chiudi) con Foundry e uno col ripiego locale, cronometrati contro i 10 e 15 minuti del Playbook, con la scheda di feedback compilata e le correzioni aperte come nodi nuovi.
+  - Misura: `non verificabile:` è una serata di gioco; la prova è la scheda di feedback del DM.
+  - Criteri:
+    - [ ] la scheda ha i tempi con Foundry e col ripiego, in due colonne · `grep -c "^| .* | .* | .* |" docs/audit/collaudo-interfacce.md | awk '$1>=4{ok=1} END{exit !ok}'`
+    - [ ] ogni correzione trovata è un nodo aperto · `grep -q "Nodi aperti:" docs/audit/collaudo-interfacce.md`
+
 
 ## 7. Ondata E · ARC-08 e gioco
 
@@ -993,22 +1117,22 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: almeno 14 giorni e 10 corse su `main` in testing, zero falsi allarmi non spiegati, nessuna misura oltre +5% e nessun test in meno; solo allora il controllo diventa obbligatorio. Le corse su `main` sono quelle di `visto` e `lunedi`: il `--check` della PR si conta dalle PR, non da `main`. Prima data utile: 2026-12-16.
   - Misura: `gh run list --workflow piano.yml --branch main --limit 10 --json conclusion` conta dieci corse e nessuna rossa non spiegata.
 
-- [ ] **R-125** Prova dei job `visto`, `lunedi` e `promozioni` lanciati una volta su GitHub
-  - Padre: I · Ordine: 7 · Resp: coordinatore con `sviluppatore` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), difetto dichiarato in ADR-0161 regole 17 e 18 · Milestone: continuo
+- [x] **R-125** Prova dei job `visto`, `lunedi` e `promozioni` lanciati una volta su GitHub
+  - Padre: I · Ordine: 7 · Resp: coordinatore con `sviluppatore` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), difetto dichiarato in ADR-0161 regole 17 e 18 · Milestone: continuo · Visto: #684 · 9b450110 · 2026-12-10 · a mano, via del coordinatore
   - Chiusura: dopo il merge della #560 il workflow `piano.yml` gira a mano con `workflow_dispatch` (`lunedi` e `promozioni`) e il job `visto` si prova su una PR di prova che dichiara `Chiude: sì` su un nodo di prova, oppure con i Visti reali già avvenuti su main (PR della App `rumblingstone-piano[bot]`), che coprono lo stesso percorso; ogni job termina verde, o il difetto è corretto in una PR con il suo nodo. Nessuna PR di promozione vera deve nascere dalla prova: se `--promozioni` dice PRONTO per un nodo reale, lo si registra e non si lascia aperta la bozza.
   - Misura: `gh run list --workflow piano.yml --event workflow_dispatch --limit 5 --json conclusion` mostra le corse a mano tutte `success`; la prova di `visto` è una corsa su main con la sua PR chiusa.
   - Esito (5/12, thread «Provare i job del piano (fase A)»): il lancio a mano da una sessione dei thread dà 403 («Resource not accessible by integration»); non serve, perché le prove esistono già. `lunedi` e `promozioni` con `workflow_dispatch` su main: corsa 46914503997 (2/12) e 47058910066 (3/12 07:33Z) verdi; la 47054628196 (3/12 07:01Z) fallì nel passo «Riepilogo nella issue» con `gh: Issues has been disabled in this repository (HTTP 410)`: la causa era la funzione Issues spenta nel repository, e il rilancio delle 07:33Z con Issues riaccesa è verde. Corse da cron verdi con `turno` e `promozioni`: 4/12 e 5/12. `visto` è verde a ogni push su main e ha aperto PR vere con la App `rumblingstone-piano[bot]` (#582, #609, #615, #636). `--promozioni` non dà nessun PRONTO e non esiste nessun ramo `piano/promozione-*`: dalla prova non è nata nessuna PR di promozione. Il nodo di prova con «Chiude: sì» non è stato fatto: avrebbe richiesto un merge su main, e i Visti reali coprono lo stesso percorso. Per R-126: le PR del Visto e del README le apre la App (autore `rumblingstone-piano[bot]`, passo «Token della GitHub App» verde), quindi il permesso «Allow GitHub Actions to create and approve pull requests» non serve; il suo valore non si legge da qui (il proxy nega il percorso) e resta da annotare nel nodo R-126 con una PR di quel nodo. La #636 (Visto di R-006) è superata dalla #675, che l'ha scritto a mano ed è unita.
   - Criteri:
     - [x] almeno due corse `workflow_dispatch` su main sono riuscite · `gh run list --workflow piano.yml --event workflow_dispatch --branch main --created '>=2026-12-02' --limit 100 --json conclusion --jq '[.[]|select(.conclusion=="success")]|length|select(.>=2)' | grep -q .`
     - [x] il job `visto` è riuscito su un push reale di main · `gh run list --workflow piano.yml --event push --branch main --created '>=2026-12-02' --limit 100 --json conclusion --jq '[.[]|select(.conclusion=="success")]|length|select(.>=1)' | grep -q .`
-    - [x] nessun ramo di promozione vero è rimasto aperto dalla prova · `! git ls-remote --heads origin 'piano/promozione-*' | grep -q . && ! gh api 'repos/gsamuele78/RumblingStone/pulls?state=open&per_page=100' --jq '.[].head.ref' | grep -q '^piano/promozione-'`
+    - [x] nessuna PR di promozione è nata dalla prova (chiusa il 5/12; le #711 e #712 dell'8/12 vengono dal cron) · `! gh api --paginate 'repos/gsamuele78/RumblingStone/pulls?state=all&per_page=100' --jq '.[]|select(.head.ref|startswith("piano/promozione-"))|select(.created_at<"2026-12-06")|.number' | grep -q .`
     - [x] la causa dell'unica corsa rossa è nominata nell'esito · `grep -q "^  - Esito (5/12, thread «Provare i job del piano (fase A)»).*Issues has been disabled" plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
-- [ ] **R-126** Il permesso «Allow GitHub Actions to create and approve pull requests» è acceso
-  - Padre: I · Ordine: 8 · Resp: Jfs su card (opzione consigliata: accenderlo solo se R-125 mostra che serve) · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47) · Milestone: continuo
+- [x] **R-126** Il permesso «Allow GitHub Actions to create and approve pull requests» è acceso
+  - Padre: I · Ordine: 8 · Resp: Jfs su card (opzione consigliata: accenderlo solo se R-125 mostra che serve) · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47) · Milestone: continuo · Visto: #685 · 79091bad · 2026-12-10 · a mano, via del coordinatore; scelta di Jfs 9/12 su card
   - Chiusura: il permesso è letto dalle impostazioni del repository e il suo stato è scritto qui; se è spento, i job `visto` e `promozioni` non possono aprire PR e Jfs sceglie su card se accenderlo o lasciare quei due passi a mano. Da questa sessione non si può leggere: l'accesso a quel percorso passa da un proxy che lo nega.
   - Misura: `gh api repos/gsamuele78/RumblingStone/actions/permissions/workflow --jq .can_approve_pull_request_reviews` risponde `true`, o la card di Jfs dice di lasciarlo spento.
-  - Esito (5/12, thread «Provare i job del piano (fase A)», prova di R-125): il permesso non serve ai job `visto`, `promozioni` e `readme`. Le PR le apre la GitHub App `rumblingstone-piano[bot]` col token del passo «Token della GitHub App», e `GITHUB_TOKEN` non entra. Lo mostrano l'autore delle PR #582, #609, #615 e #636 e il passo verde nelle corse. Da questa sessione il valore del permesso non si legge (il proxy nega `actions/permissions/workflow`), ma acceso o spento non cambia i job. Il nodo resta aperto: la misura vuole la risposta della card di Jfs, e qui si propone di lasciarlo spento.
+  - Esito (5/12, thread «Provare i job del piano (fase A)», prova di R-125): il permesso non serve ai job `visto`, `promozioni` e `readme`. Le PR le apre la GitHub App `rumblingstone-piano[bot]` col token del passo «Token della GitHub App», e `GITHUB_TOKEN` non entra. Lo mostrano l'autore delle PR #582, #609, #615 e #636 e il passo verde nelle corse. Da questa sessione il valore del permesso non si legge (il proxy nega `actions/permissions/workflow`), ma acceso o spento non cambia i job. La misura voleva la risposta della card di Jfs, arrivata il 9/12 (riga sotto): lasciarlo spento.
   - Decisione di Jfs: 9/12 19:06 UTC, su card (cmsg_019sykApdKEBBe8D8NJyiFEG7HgBpZ2iHMMLMp7SWed45n), «Lascialo spento». Nessun cambio alle impostazioni: i job `visto`, `promozioni` e `readme` aprono le PR con la App `rumblingstone-piano[bot]`.
   - Criteri:
     - [x] le PR del Visto sono aperte dalla App, non da `github-actions` · `gh api repos/gsamuele78/RumblingStone/pulls/615 --jq .user.login | grep -q "rumblingstone-piano"`
@@ -1111,10 +1235,12 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura del secondo seguito: i thread senza nodo e le voci di coda (giro delle 05:30 del 6/12). La coda si legge per forma slug anche quando il file porta il titolo per esteso, dalla riga «Origine: thread «Titolo»» (solo un titolo esatto fra « ») e dai nodi dichiarati nel file («Nodo: R-nnn», «(nodo R-nnn)»); è l'ultima fonte di nodo dopo il campo Thread, la riga «Nodo:» e il titolo della PR, e non cambia la prova di `risolvi`. Con `--piano` l'esito ha `senza_nodo`: ogni thread non risolto senza nodo con il nodo più somigliante e il punteggio (coseno sulle parole, soglia `soglia_proposta_nodo` 0,45), o «proporre un nodo nuovo con una PR sul piano»; non scrive nel piano. `--check-nodi FILE` esce 1 se un thread è senza nodo negli ultimi due giri del registro (esce 0 senza storia); il codice d'uscita della sveglia resta 0/1/2. Sul giro delle 05:30 del 6/12, con copie dei dati: thread non risolti senza nodo 16 prima, 13 dopo; `manca` 8 prima, 5 dopo; `risolvi` 4 prima, 7 dopo; 4 proposte di nodo esistente da verificare (R-147, R-177, R-015, R-051) e 9 «nodo nuovo»; test 186 prima, 216 dopo. Dopo la verifica (Origine valida solo se comincia con `thread «…»`, file col nome esatto che vince, `ora` vuota rifiutata, giri senza il campo saltati), sul giro delle 05:53: 16 thread senza nodo, 2 proposte di nodo esistente (R-015, R-051) e 14 «nodo nuovo»; i tre thread in meno della misura delle 05:30 venivano da righe Origine che citavano un altro thread; test 225. I 16 restano da collegare a mano: la sveglia non inventa nodi.
   - Misura del terzo seguito: la sveglia segnava «eseguita» senza provarla. Sul registro reale `/mnt/project-files/consumi/giri.jsonl`, 248 giri dal 4 al 9/12, 1.082 azioni `risolvi` sono state trovate con la stessa chiave fino a 143 volte; `python3 scripts/sveglia_coordinatore.py --misura /mnt/project-files/consumi/giri.jsonl` dà il 96% delle azioni trovate ripetuta dal giro prima (97 su 107 il 4/12, 668 su 697 il 6/12, 331 su 345 il 9/12), 0 segnate con prova, 0 nodi avviati e 264 thread senza nodo per giro il 9/12. Il passo e (ADR-0178) aggiunge `avvia`, `visto`, `collega` e `non_provata`, e `--eseguite` vuole `CHIAVE=PROVA`; il «dopo» si misura dai giri futuri con lo stesso comando.
   - Misura del quarto seguito: i numeri di nodo già presi (coordinatore, 9/12 17:37). `collega` proponeva come «nodo nuovo» numeri già usati: la copia del piano in `/mnt/project-files/consumi/repo/` arrivava a R-182 mentre main era a R-184, e i numeri dichiarati nei corpi delle PR aperte («Nodo: R-nnn» da solo su una riga) non contavano. Ora `rami_git.py` legge quella riga nel corpo (campo `nodi`) e con `--copia DIR` ricopia piano master e memoria storica del checkout a ogni giro; `azioni_collega` esclude i numeri del piano, dei titoli e dei corpi delle PR aperte, e non propone un nodo a una PR che lo dichiara già nel corpo. Sul caso di prova (piano fino a R-207, PR 40 «R-209: piano», PR 41 con «Nodo: R-208» nel corpo) prima dava `{c2: R-208, 41: R-209}`, due numeri presi, dopo `{c2: R-210}`. Una verifica indipendente ha trovato che il thread con la PR già aperta su un numero si vedeva proporre il successivo: ora quel numero resta prenotato finché la PR non è unita (R-208 resta R-208, prima diventava R-209).
+  - Misura del quinto seguito: il controllo vedeva solo il campo `Thread:` su main. Il 10/12, su 22 thread non risolti, il censimento (/mnt/project-files/consumi/CENSIMENTO-THREAD-FERMI.md) trova 18 nodi su main (4 con `Thread:`) e 4 nodi solo in PR aperte (R-228, R-232, R-234..R-241, R-172): `--thread --check` ne dava 18 senza nodo, la sveglia senza `--git` 11. Un solo PR non può scrivere `Thread:` su nodi diversi dal proprio (`diff_nodo`, regola 10): il campo lo scrive ogni thread nella PR del suo nodo. `--thread-fonti FILE` (uscita JSON della sveglia con `--git`, o `{titolo: fonte}`) conta come agganciato un thread con il nodo nel corpo di una PR aperta o nella coda; senza il file il comportamento non cambia. `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k thread_fonti` passa.
   - Criteri:
     - [x] la sveglia riprende i thread fermi di qualunque età e non risolve chi dichiara lavoro · `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py`
     - [x] un thread senza nodo in due giri di fila è un errore, uno che trova il nodo o è risolto no · `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py -k "SenzaNodo or CodaDelThread"`
     - [ ] ogni thread aperto ha un nodo · `python3 scripts/piano_ripresa.py --thread /mnt/project-files/thread.tsv --check`
+    - [x] il controllo conta anche i nodi dichiarati nelle PR aperte e nella coda · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k thread_fonti`
     - [ ] la sveglia avvia i nodi pronti e non accetta un'azione senza prova · `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py -k "PassoE or ProveDelleAzioni"`
     - [x] la sveglia non propone un numero di nodo già preso da una PR aperta · `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py -k numero_preso`
 
@@ -1127,6 +1253,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 5 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 (15:19) e coordinatore (15:21) · Budget: 40 · Milestone: continuo
   - Chiusura: (1) `--visto` esce 3 e non scrive niente se una dipendenza del nodo non è `[x]`; il job `visto` lo tratta come attesa, non come errore, e riparte al merge del Visto che sblocca. (2) Una sola PR `piano/visto-*` aperta alla volta (concurrency `piano-visto`). (3) Il blocco `piano:inizio`/`piano:fine` del README lo riscrive solo il job `readme` su push a main, con una PR a ramo fisso `piano/readme` e auto-merge, nel modo in cui il gestore degli ADR prenotati assegna il numero; `--check-readme` esce dalle PR e resta come misura dello stato di main. Il job `controlli` non lo chiede più. Limite dichiarato: il job `visto` guarda le ultime 30 PR unite, e una PR con «Chiude: sì» fuori da quella finestra va aperta a mano.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k fuori_ordine` passa; dopo il merge la prima corsa su main di `readme` e di `visto` è verde (da leggere con `gh api repos/gsamuele78/RumblingStone/actions/workflows/piano.yml/runs?event=push`).
+  - Criteri:
+    - [x] `--visto` esce 3 e non scrive se una dipendenza non è `[x]` · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k fuori_ordine`
+    - [x] il job `visto` tratta l'uscita 3 come attesa, non come errore · `grep -q 'in attesa di una dipendenza' .github/workflows/piano.yml`
+    - [x] una sola PR `piano/visto-*` alla volta (concurrency `piano-visto`) · `grep -q 'group: piano-visto' .github/workflows/piano.yml`
+    - [x] il blocco del README lo scrive solo il job `readme`, con PR a ramo fisso `piano/readme` · `grep -q 'ramo="piano/readme"' .github/workflows/piano.yml`
+    - [x] nessun job di CI chiede più `--check-readme` · `! grep -rq -e '--check-readme' .github/workflows`
+    - [x] la PR del README entra con auto-merge · `grep -q 'gh pr merge .* --auto' .github/workflows/piano.yml`
 
 - [ ] **R-143** Il piano non dà falsi allarmi, i cron sono due, il riepilogo ha una casa e le scelte di Jfs sono su card
   - Padre: I · Ordine: 6 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: R-142 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (15:28, 15:59) e coordinatore (15:29) · Budget: 50 · Milestone: continuo
@@ -1164,6 +1297,26 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] Gli scenari di CALCOLI §6 ricalcolati sono nel QUICKSTART dell'arco 09 · `git grep -nE "7\.990|3\.220" -- campaign/DM-QUICKSTART-ARC09.md`
     - [x] La voce di memoria storica delle cifre delle armate c'è · `git grep -n "^### MS-0297" -- plans/MEMORIA-STORICA.md`
     - [ ] La coda del thread è valida · `python3 scripts/memoria_coda.py /mnt/project-files/memoria-storica-coda --thread "Ricalcolare la cronologia fino all'assedio di Rethmar"`
+
+- [ ] **R-242** Gli scenari di Rethmar in `campaign/state.yaml` e `state.md` sono quelli ricalcolati di CALCOLI §6
+  - Padre: B · Canale: unstable · Resp: `sincronizzatore-giocato`, `custode-canone`, `autore-documenti` · Dip: R-151 · Dal: 2026-12-10 · Fonte: Jfs 10/12 (card state.yaml, «Sì, orda e difensori dal CALCOLI»), coordinatore 10/12 17:21 · Budget: 20 · Milestone: continuo
+  - Chiusura: `scenari_rethmar` di `state.yaml` ha le cinque righe con orda, difensori e rapporto di CALCOLI §6 (base 8.390, ADR-0118); `state.md` è rigenerato da `render_state.py` e le due frasi di prosa del §2.3-2.4 dicono gli stessi numeri. `campaign/DM-DOSSIER.hb.md` è generato e non si tocca a mano: va rigenerato, e se non è stato rigenerato lo dice la PR.
+  - Misura: `python3 scripts/render_state.py --check` esce 0; `git grep -nE "12,700|4\.5:1" -- campaign/state.md campaign/state.yaml` non trova nulla; `python3 scripts/piano_ripresa.py --check` esce 0.
+  - Criteri:
+    - [x] Le cinque righe di `scenari_rethmar` hanno le cifre ricalcolate · `git grep -nE "9,790|7,590" -- campaign/state.yaml`
+    - [x] La prosa di `state.md` non cita più 12,700 né 4.5:1 · `! git grep -qE "12,700|4\.5:1" -- campaign/state.md`
+    - [x] Il dossier del DM è rigenerato · `! git grep -qE "12,700|12\.700" -- campaign/DM-DOSSIER.hb.md`
+
+- [ ] **R-243** Il riallineo del README non scavalca le PR del piano in auto-merge
+  - Padre: I · Canale: unstable · Resp: `piattaforma`, `sviluppatore`, `verificatore`, `autore-documenti` · Dip: R-142 · Dal: 2026-12-10 · Fonte: coordinatore 10/12 20:54 e 20:56 (via alla proposta consigliata, tipo CI/workflow), ADR-0183 · Budget: 20 · Milestone: continuo
+  - Chiusura: il job «readme» di `piano.yml` non apre né rimette in auto-merge la PR `piano/readme` mentre una PR non bozza è in auto-merge (`piano_corse.py --coda-readme` esce 3), e `piano-readme-cede.yml` toglie l'auto-merge al riallineo aperto quando un'altra PR lo attiva. Misura di partenza (`--misura-readme --ore 30`, 9-10/12): 20 riallinei uniti, 424 minuti dall'apertura al merge (mediana 17), 16 PR in coda rese behind o dirty, tutte entrate in coda dopo l'apertura del riallineo. Limite: con PR che entrano in coda di continuo il blocco resta indietro finché la coda non si ferma per una ventina di minuti; se una PR in coda si chiude senza merge il blocco aspetta il merge seguente.
+  - Misura: `python3 scripts/piano_corse.py --misura-readme --ore 24`, letta 24 ore dopo il merge.
+  - Criteri:
+    - [x] Il job «readme» aspetta la coda e il workflow `piano-readme-cede.yml` esiste · `grep -q -- "--coda-readme" .github/workflows/piano.yml && test -f .github/workflows/piano-readme-cede.yml`
+    - [x] I test della coda e della misura passano · `python3 -m pytest -q scripts/tests/test_piano_corse.py -k Readme`
+    - [ ] Nelle 24 ore dopo il merge nessuna PR in auto-merge è resa behind o dirty da un riallineo: `--misura-readme --ore 24` dà 0 PR colpite
+    - [ ] Nelle 24 ore dopo il merge i riallinei uniti sono meno dei 14 del 10/12, a parità di merge del piano
+    - [ ] A coda vuota, dopo un ciclo del job, `piano_ripresa.py --aggiorna-readme` su main non lascia diff
 
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo

@@ -4538,7 +4538,285 @@ repo scritto con altre parole.
 - **Verifica:** 6 test in `test_linguaggi_pf1e.py`, `test_linguaggi.py`, `test_riferimento_plugin.py` e `test_sistemi.py` verdi; 0 violazioni su tutto il repo; `estrai_linguaggi_pf1e.py --check` verde.
 - **Questioni aperte:** il guadagno misurato è nullo: nel repo nessuna scheda PF1e di una razza del Core ha oggi una riga dei linguaggi (2 schede PF1e arrivano al controllo della razza, nessuna del Core). Le razze fuori dal Core aspettano R-225 (modificatori di livello).
 
-### MS-0386 · 2026-12-10 · R-230: le 29 razze dell'Advanced Race Guide entrano nei dati PF1e
+### MS-0386 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-178
+- **Temi:** lotto-12 mcp motore attuata residui dipendenze
+- **Origine:** coordinatore, via al lotto 12 dopo il merge di R-176, R-177, R-212, R-213 e R-214.
+- **Testo:** a main 6160e94d `verifica_scheda.py` non ha il parametro `motore` (0 occorrenze): lo porta R-175, la #724, ancora in bozza e in conflitto con main. Il criterio di R-178 chiede che gli strumenti MCP lo espongano, quindi il nodo dipende anche da R-175 e il piano lo dichiara.
+- **Decisioni:** il passaggio dell'ADR-0126 ad «attuata» non è automatico: restano di R-176 manovre, poteri per nome, truename, patto, ombra e incarnum, e i residui promessi (mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa). Si chiudono o si dichiarano, e la scelta dello stato è di Jfs su card con la consigliata, quando R-175 è unita.
+- **Verifica:** dopo la #724 gli strumenti MCP espongono già `motore` (`verifica_scheda`) e `motore_scheda`, dal manifest. `verifica_scheda.py Bestiario --json` su main 60a0eb32: 133 schede, 0 violazioni, 223 non verificabili (grado di sfida 65, danno 51, CA 26, prestigio 10, altri 71).
+- **Nodi dei residui:** R-218..R-222 (grado di sfida, danno, CA e prestigi, sottosistemi fuori SRD, pagine 404), v1.3.0 da confermare.
+- **Decisione di Jfs (card del 10/12):** «Attuata, residui dichiarati». L'ADR-0126 passa ad attuata con l'addendum dei residui come limite scritto e i nodi R-218..R-222 (v1.3.0) a tracciarli; R-219 resta solo sul dado degli attacchi naturali, le armi dei manuali sono di R-217. ARCHITETTURA e docs/INDEX.md allineati.
+- **Aperte:** i cinque nodi dei residui.
+
+
+### MS-0387 · 2026-12-10 · R-219: il titolo che è il nome di una creatura dà la base per il dado degli attacchi naturali
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-219
+- **Temi:** attacchi-naturali creatura-base titolo non-verificabili residui
+- **Origine:** richiesta di Jfs del 10/12 («completare il più possibile») e classificazione dei 223 non verificabili.
+- **Testo:** il dado di un attacco naturale si giudicava solo se la scheda dichiarava la base nella riga «Fonte». `_base_del_blocco` ora, solo per il danno, prende anche il titolo quando è esattamente il nome di una creatura base (prima di «(», «[» o «—»): «Bebilith (guardiano) [SRD]» sì, «Ogre Skullcrusher» no. Il tipo e la taglia della base devono coincidere con la scheda, come prima.
+- **Misura:** `verifica_scheda.py Bestiario --json`, 133 schede: 0 violazioni prima e dopo; non verificabili 223 → 218 (sei righe chiuse: worg, bebilith ×2, phantom fungus, retriever ×2; una riga nuova, la velocità di Maewen, viene da R-223 su main e non da questa modifica).
+- **Limite dichiarato:** restano 37 righe di danno naturale. Sono creature fuori dall'SRD (miconidi, beholder tiranno della morte, Skullcrusher, abishai, hell hound mezzo-immondo), uniche (Tiamat, Therysol, Collezionista) o già avanzate da una base che non è il titolo. Per le non-SRD servono dati da dndtools in due fonti; per le altre un giudizio del DM. Nessuna scheda toccata.
+
+### MS-0388 · 2026-12-10 · R-220: più righe della CA con la stessa armatura valgono una sola, e l'allineamento si legge anche fra due virgole
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-220
+- **Temi:** velocita ca allineamento prestigio non-verificabili residui
+- **Origine:** richiesta di Jfs del 10/12 («completare il più possibile») e classificazione dei 223 non verificabili.
+- **Testo:** la velocità si rifiutava di giudicare ogni scheda con più righe della CA (il blocco e la prosa che lo ripete). Ora le righe valgono una sola se danno la stessa categoria d'armatura e lo stesso scudo; con armature diverse resta un dubbio, con un testo che lo dice. L'allineamento del tipo si legge anche quando sta fra due virgole («(elf), NE, Ladro 5 / Assassino 4»), non solo in coda.
+- **Misura:** `verifica_scheda.py Bestiario --json`, 133 schede: 0 violazioni prima e dopo; non verificabili 218 → 212 (cinque velocità e un requisito d'allineamento di prestigio chiusi; una riga della velocità cambia testo, hobgoblin bladebearer: due armature diverse).
+
+### MS-0389 · 2026-12-10 · R-218: il mind flayer di dndtools chiude Zarim; il resto del gruppo E non ha dati, o ne ha che danno violazioni
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** creature-base dndtools mind-flayer githyanki gruppo-e residui
+- **Origine:** richiesta di Jfs del 10/12 («cerca meglio» su srd.dndtools.org, new.dndtools.org e il wiki italiano) e classificazione dei 223 non verificabili.
+- **Testo:** nuovo `sistemi/dnd35/dati/creature_base_dndtools.toml`, a una fonte sola (srd.dndtools.org, pagina dei mostri M-N), con il mind flayer: Medium aberration, 8d8, +3 naturale, 4 tentacoli 1d4, LA +7, GS 8. `tabella()` lo fonde dopo le creature dell'SRD del repo, che vincono. «illithid» è un nome del mind flayer. Zarim ha il grado di sfida giudicato (illithid 8 + Psion 4 = 12).
+- **Misura:** `verifica_scheda.py Bestiario --json`, 133 schede: 0 violazioni; non verificabili 223 → 223 su main 60a0eb32 (una riga chiusa, Zarim; una nuova, la velocità di Maewen, viene da R-223 su main). Una riga sola: il resto del gruppo E non si chiude con questi dati.
+- **Cercato e non trovato:** nelle pagine dei mostri di srd.dndtools.org (core A-Z, Libris Mortis, Sandstorm, Planar, Psionic, Epic, libri MM III-V, Monsters of Faerûn) zero occorrenze di abishai, miconidi, loxo, orog, razorfiend, tiranno della morte, ariete, Tiamat, Karruk, Krusk. new.dndtools.org: dominio negato dalla rete (403 del proxy). dungeonsanddragons.fandom.com/it: pagina Cloudflare «Just a moment», non aggirata.
+- **Nel repo:** tiranno della morte (PDF Realms Helps dal FRCS, 11d12, +11 naturale, GS 13; la scheda ha +13 e GS 14) e miconidi (documento homebrew che la scheda trascrive). Dati non aggiunti: darebbero violazioni da decidere.
+- **Githyanki e drow:** srd.dndtools ha il githyanki (1d8+2, GS 1, LA +2) e il drow come razza; non entrano perché la scheda githyanki-warrior3 darebbe una violazione vera (3d10+3d10 contro 1d8 razziale). Card a Jfs.
+- **Aperte:** card di Jfs sui gruppi A-D, tiranno della morte, githyanki e deathlock.
+- **Aggiunta del 10/12 (card di Jfs):** abishai-azzurro-mano dichiarato avanzato a 14 DV dall'abishai blu (conto: 14d8+84, BAB +14, TS +15/+13/+12, GS 11 contro 10 variante del DM). Miconidi, «GS alla regola»: guardia 4 → 5, sovrano 7 → 9, guardia d'élite 5 → 7 (+1 ogni 4 DV in più sulla base di new.dndtools); i nomi dei file restano (`GS_COL_NOME_VECCHIO`). L'operaio resta a 2 contro 1 della regola, più forte, senza modifiche. Da riallineare a mano: XP dell'incontro di ARC-02.
+- **Dopo il riallineo a #766 (R-219):** myconid-sovereign-cr7, schianto 2d6+8 contro l'1d8 della base: ora due schianti 1d8+8 (la base ne ha due), più danno in totale; 0 violazioni sulla scheda.
+
+### MS-0390 · 2026-12-10 · R-218, gruppo A: la razza human scritta nel tipo di tre schede, dove il repo la dice
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** razza tipo gruppo-a schede gs
+- **Origine:** card di Jfs del 10/12, «Sì, le 5 schede» (tap diretto, 09:20 UTC), gruppo A: la scheda non scrive la razza e il grado di sfida non si ricostruisce.
+- **Testo:** scritto «(human)» nel tipo di thayan-heavy-infantry-cr3 e teschio-nero-commander-cr10 (`00_Red Hand Of Doom/Armate-COMPOSIZIONE-DETTAGLIATA.md`, «Human Fighter 3»; `Armate-CALCOLI-ESERCITI-DINAMICI.md`, Compagnia del Teschio Nero «umani»), di cultista-rakshasa-cr3 («human Rog 3» nella stessa composizione). Nessun numero cambia. druid-bear-ally-cr12 non si tocca: in forma d'orso la velocità è quella dell'animale (12 m più 3 m di movimento veloce), e con «razza human» il verificatore la giudicava a 9 m, una violazione falsa.
+- **Misura:** le tre schede, giudicate una per una: 0 violazioni e nessun grado di sfida non verificabile.
+- **Non fatta:** thayan-red-wizard7-cr9. Con la razza il grado di sfida si può giudicare e dà una violazione: la scheda ha GS 9, la regola dà 7 (7 livelli da PG, +0). Il numero 9 viene da «FRCS Red Wizard PrC». La razza non è stata scritta per non lasciare una violazione nel Bestiario: serve la scelta di Jfs (consigliata: dichiarare «Grado di sfida diverso dalla regola: 9» come variante del DM con la sua ragione).
+- **Restano senza razza scritta:** rethmar-city-guard-cr2, rethmar-militia-cr05, cerchio-druid7-cr7, arci-druido-circolo-cr17 e arcimago-circolo-otto-cr17: il repo non ne dice la razza (le ultime due scrivono «la razza la scheda non la dice»).
+
+### MS-0391 · 2026-12-10 · R-218, gruppo B: la composizione dei DV scritta in una scheda su venti, perché le altre dieci mostrano scarti veri
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** composizione dadi-vita gruppo-b schede violazioni
+- **Origine:** card di Jfs del 10/12, «Sì, se i pf la confermano» (tap diretto, 09:21 UTC).
+- **Testo:** scritto «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontro-cr18 (la scheda dice già «Stregone 10» e 5d8+10d4+90; il totale dei pf torna). Prima e dopo: nessuna violazione, e il grado di sfida si giudica.
+- **Misura:** provata una scheda alla volta con `verifica_scheda.py`: scrivere la composizione, tenerla solo se non nascono violazioni.
+- **Non fatte, con la ragione:** scrivere la composizione fa nascere scarti veri, che Jfs deve decidere (consigliata: dichiararli come varianti del DM, ADR-0118). centaur-chieftain (TS +2, −2, −4), centaur-ranger4 (pf 60 contro 20-48, BAB 8 contro 4), gnoll-chieftain, gnoll-cleric e gnoll-ranger (scurovisione mancante, +2 naturale contro +1, GS 10 contro 8-9), loxo-shaman (TS e base non riconosciuta), drow-warrior (Vol 2 contro 1), ghaurush-cenerevento-cr16 (5 DV razziali contro 4), zin-thara (GS 12 contro 11). Le altre nove non hanno una composizione scritta nella scheda stessa (bone naga, githyanki knight, hobgoblin captain, blue psion, thayan knight, Therysol, Tiamat, dovil, tiranno della morte, Karkilan) o dipendono da una scelta aperta.
+
+### MS-0392 · 2026-12-10 · R-142: i criteri del nodo dei Visti ordinati hanno un comando e il nodo arriva al 100%
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-142
+- **Temi:** piano-ripresa visto readme criteri
+- **Origine:** richiesta di Jfs del 10/12 («c'è altro che puoi fare in automatico»), nodo con contenuto già su main 3855eff7 e senza «Criteri:».
+- **Testo:** al nodo R-142 di `plans/PIANO-RIPRESA-ORCHESTRATA.md` si aggiungono sei criteri `[x]` con comando: il test `-k fuori_ordine` (`--visto` esce 3 e non scrive), la frase di attesa del job `visto`, `group: piano-visto`, il ramo fisso `piano/readme` del job `readme`, l'assenza di `--check-readme` in `.github/workflows` e l'auto-merge della PR del README. Nessun codice cambia.
+- **Misura:** `stato_compito.py calcola R-142` dà 100% (6/6); il test `fuori_ordine` passa; le ultime 6 corse di `piano.yml` su push (fino a 3855eff7) sono tutte `success`.
+- **Limite dichiarato:** il job `visto` guarda le ultime 30 PR unite, residuo di R-140: non toccato qui.
+
+### MS-0393 · 2026-12-10 · R-218, gruppo C: le voci della CA in dieci schede su venti, dove la somma torna
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** ca-dettaglio gruppo-c schede violazioni
+- **Origine:** card di Jfs del 10/12, «Sì, se la somma torna» (tap diretto, 09:21 UTC).
+- **Testo:** scritte le voci della CA (taglia, Des, naturale, armatura, scudo, protezione) nel `ca-dettaglio` di duergar-guerriero2, duergar-ladro1, duergar-mago-ladro8, duergar-mago3, goblin-worg-raider-ftr5, hobgoblin-portalame-ftr7, hobgoblin-regular-warrior3, hobgoblin-veterans-warrior6, kulkorzhul-war-adept e worg-cavalcatura. Il numero della CA, il tocco e il colto alla sprovvista non cambiano: la somma delle voci tornava già. Misura: 133 schede, 0 violazioni, non verificabili 223 → 207.
+- **Non fatte, con la ragione:** monaco-pugno-del-destino (la somma dà 18 contro 19, manca un +1 che la scheda non spiega), razorfiend ×3 (creatura non SRD, la naturale verrebbe ricavata dal totale), Lirien, Azarr Kul, Conte Valerius, Salvatore, Sonjak e Xal'thor (equipaggiamento o modelli da leggere, schede grandi).
+- **Solo qui:** nella mezza armatura il limite di Des è +0: il duergar guerriero ha touch 10 e CA 19 senza il bonus Des. I bracciali dell'armatura e lo scudo non contano nel contatto.
+
+### MS-0394 · 2026-12-10 · R-218, gruppo D: la prosa fuori dalle righe di talenti e incantesimi, in nota
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** talenti incantesimi prosa gruppo-d schede
+- **Origine:** card di Jfs del 10/12, «Sì, prosa in nota» (tap diretto, 09:21 UTC), taglio di testo approvato solo per queste righe.
+- **Testo:** la prosa e i tag `[Private source …]` tolti dalle righe dei talenti e degli incantesimi di githyanki-captain-gish (la nota diventa «Scelta dei talenti»), Varis Seta Argento, Avarthel e Morlin e portati in una nota sotto la riga; il testo è lo stesso, nessun talento o incantesimo cambia. Misura sulle quattro schede: 0 violazioni, le righe «non è un talento di nessuna fonte» spariscono.
+- **Non fatte, con la ragione:** «Critico Potente» (hobgoblin veterani) e «Specializzazione nello Scudo» (Bothor) sono talenti non SRD senza nome italiano con due fonti; i nove nomi italiani di incantesimi di Avarthel e Morlin restano fuori dalle liste. Vanno a R-227.
+
+### MS-0395 · 2026-12-10 · R-218, scarti del gruppo B: i TS dello sciamano loxo alla regola
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** tiri-salvezza loxo gruppo-b schede violazioni
+- **Origine:** card di Jfs del 10/12, «Alzo al valore della regola» (tap diretto, 11:24 UTC).
+- **Testo:** loxo-shaman6-cr7: scritta la composizione «Large monstrous humanoid, Druid 6» e alzati i TS da +8/+3/+9 a +9/+6/+12 (tipo mostruoso umanoide + druido 6, Cos 16, Sag 18), anche nella riga in inglese. Prima e dopo: nessuna violazione; il GS resta non verificabile perché la scheda scrive 3d10 razziali contro i 5d8 del loxo di new.dndtools (fonte unica).
+- **Non fatto:** drow-warrior-cr1, Vol +2 contro +1: nessun bonus dichiarato che lo spieghi, serve la scelta di Jfs sulla sorgente.
+- **Build legale (regola di Jfs del 10/12, via coordinatore):** il loxo non resta con 3d10 razziali: scheda ricostruita su 5d8 (base new.dndtools) + Druid 6, 82 pf, BAB +9/+18, TS +9/+7/+13, bastone +13; il verificatore non dà più né violazioni né il GS non verificabile, senza eccezioni dichiarate.
+
+### MS-0396 · 2026-12-10 · R-218, build legali al GS: gnoll e drow warrior
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** build-legale gnoll drow-warrior gs schede
+- **Origine:** card di Jfs del 10/12, «Sì, build legali» (11:50 UTC) per i gnoll e «Sag 14 al drow, loxo già in regola» (11:50 UTC); regola «scarti = build legale fino al GS, mai eccezioni».
+- **Testo:** gnoll-chieftain-cr10 ricostruito come Gnoll con Barbarian 9 (2d8+9d12+33, 97 pf, BAB +10, TS +11/+5/+6, +1 greataxe +17/+12); gnoll-cleric-yeenoghu-cr7 con BAB +5 (flail +11/+6, lotta +9); gnoll-ranger4-cr5 con Vol +2; le tre con amuleto dell'armatura naturale +1 (naturale +1 del gnoll più +1 di potenziamento, CA invariata) e scurovisione 18 m, e con `tipo:` scritto così il GS si ricostruisce senza messaggio. drow-warrior-cr1: Sag 13→14, Vol +2 spiegato dalla caratteristica.
+- **Misura:** prima, il verificatore dava GS non ricostruibile per le tre schede gnoll e Vol +2 contro +1 per il drow; dopo, 0 violazioni e 0 non verificabili sulle tre gnoll; il drow resta con il GS non verificabile (composizione dei DV non scritta, invariato).
+- **Non fatto:** Zin'thara, mago rosso, centauri (PR seguenti); drow warrior: composizione DV.
+
+### MS-0397 · 2026-12-10 · R-218, build legali al GS: Zin'thara, mago rosso, centauri
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** build-legale zinthara mago-rosso centauri gs tiri-salvezza
+- **Origine:** card di Jfs del 10/12, «Sì, build legali» (11:50 UTC); regola «scarti = build legale fino al GS, mai eccezioni».
+- **Testo:** Zin'thara passa a Mago (Illusionista) 10 / Danzatrice delle Ombre 2 (10d4+2d8+12, 47 pf, Vol +10, BAB +6/lotta +5, pugnale +8, balestra +11, Int 23 al 12° livello, talento Spell Penetration, `tipo:` con le classi, slot 4+1 al 4° e 3+1 al 5°). Mago rosso: Wizard 9 (9d4+18, 41 pf, TS +7/+8/+9, BAB +4, pugnale +5, cono di freddo e muro di forza fra i tipici, Spell Penetration e Improved Initiative). Centauri: `tipo:` scritto (Fighter 6 e Ranger 4 su 4d8 mostruoso), TS alla regola; il capo tiene Temp +12 con Great Fortitude (ottavo talento, nessun oggetto).
+- **Misura:** prima, centauri con 3 e 2 violazioni sui TS e GS non ricostruibile; mago rosso GS non ricostruibile; dopo, 0 violazioni e 0 non verificabili sui tre; Zin'thara 0 violazioni e GS ricostruito (restano non verificabili abilità e talenti di classe).
+- **Non fatto:** loxo DV e abishai/miconidi mancanti nel toml.
+
+### MS-0398 · 2026-12-10 · R-126: Visto a mano, il permesso Actions sulle PR resta spento
+
+- **Data:** 2026-12-10
+- **PR:** #685
+- **ADR:** ADR-0161
+- **Nodo:** R-126
+- **Temi:** piano-ripresa visto permesso-actions github-app
+- **Origine:** card di Jfs del 9/12 19:06 UTC («Lascialo spento», cmsg_019sykApdKEBBe8D8NJyiFEG7HgBpZ2iHMMLMp7SWed45n) e richiesta del coordinatore del 10/12.
+- **Testo:** i criteri del nodo sono 3/3 su main 3855eff7. Il Visto è scritto con `piano_ripresa.py --visto R-126 685 79091bad`, a mano: la #685 è unita (79091bad, 10/12) ma il suo nodo era ancora aperto per la card, quindi il job `visto` non aveva niente da chiudere. Il permesso resta spento; le PR del piano le apre la App `rumblingstone-piano[bot]`.
+- **Misura:** `stato_compito.py calcola R-126 --esegui` 100% (3/3); `piano_ripresa.py --check` integro.
+- **Documentazione allineata (`autore-documenti`):** cruscotto del README (7/62 nel gruppo I), riga dell'Esito del nodo, `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` e `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`, che davano R-126 come aperto.
+- **Limite dichiarato:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`): la misura del nodo è soddisfatta dalla seconda alternativa, la card di Jfs. Numero MS provvisorio, il coordinatore rinumera al via.
+
+### MS-0399 · 2026-12-10 · R-140: i thread col nodo in una PR aperta o nella coda non sono «senza nodo»
+
+- **Data:** 2026-12-10
+- **PR:** #793
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** thread fermi, collegamento ai nodi, censimento, sveglia, regola 10
+- **Origine:** richiesta di Jfs del 10/12 17:09 («ci sono altri thread senza nodi assegnati inattivi?») e via del coordinatore delle 17:15.
+- **Testo:** Dei 22 thread non risolti tutti hanno un nodo: 18 su main (4 col campo `Thread:`), 4 solo in una PR aperta. `piano_ripresa --thread --check` ne dava 18 senza nodo e la sveglia senza `--git` 11. Una PR sul piano non può scrivere `Thread:` su più nodi (`diff_nodo`, regola 10): ogni thread lo scrive nella PR del suo nodo. Aggiunto `--thread-fonti`, che legge l'uscita della sveglia. Nessun nodo nuovo.
+- **Non fatto:** il criterio 3 di R-140 resta aperto; il comando del criterio parla di /mnt/project-files/thread.tsv, che non esiste.
+
+### MS-0400 · 2026-12-10 · R-242: gli scenari di Rethmar in state.yaml e state.md seguono CALCOLI §6
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **Nodo:** R-242
+- **ADR:** ADR-0164
+- **Temi:** arco 09 rethmar scenari state.yaml armate
+- **Origine:** card «Allineo state.yaml agli scenari ricalcolati di Rethmar?», tocco di Jfs del 10/12 su «Sì, orda e difensori dal CALCOLI»; relay del coordinatore del 10/12 17:21.
+- **Testo:** `scenari_rethmar` di `state.yaml` ha le cifre di CALCOLI §6 dalla base 8.390: Worst 9.790 contro 2.200 (4,4:1), Baseline 8.790 contro 2.200 (4,0:1), Medio 8.140 contro 3.100 (2,6:1), Ottimale 7.990 contro 3.220 (2,5:1), Leggendario 7.590 contro 3.820 (2,0:1). `state.md` è rigenerato da `render_state.py`; a mano solo le due frasi di prosa del §2.3-2.4 (orda Worst ~9.790, Best ~7.590 con Ghostlord redento, Baseline 4,0:1).
+- **Verifica:** `python3 scripts/render_state.py --check` esce 0; `python3 scripts/piano_ripresa.py --check` esce 0.
+- **Questioni aperte:** il dossier è rigenerato con `python3 scripts/dm.py dossier` (15 righe cambiate, nessuna cifra vecchia rimasta); la card Baseline diceva 8.490, qui si è usato 8.390 del ledger, da dire a Jfs. Il numero MS-0397 è provvisorio fino al merge.
+
+### MS-0401 · 2026-12-10 · R-234, il motore del DM ha una porta sola e le interfacce sono adattatori (ADR-0181)
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-234
+- **Temi:** api rest openapi plugin pluggy foundry interfaccia menu
+- **Origine:** richiesta di Jfs del 10/12 («non un menu ma una UX per il DM, con il motore diviso dall'interfaccia»); le sue risposte: Foundry VTT principale al tavolo con l'interfaccia locale di ripiego, e «esattamente questa è la direzione che vorrei».
+- **Testo:** il menu testuale 3a/3b del piano del ciclo è superato. Decisi: porta sola (l'esecutore del manifest estratto da `mcp_server.py`), API REST con contratto OpenAPI 3.1 generato dal manifest e server a libreria standard, integrazioni di `dm.py` con `integrazioni.toml` e pluggy copiato in `_vendor` (caricamento da elenco con importlib, mai entry point), interfaccia locale di ripiego con htmx, modulo di Foundry nostro. Nodi R-234..R-241.
+- **Misura:** fonti lette il 10/12 e citate nell'ADR. FastAPI scartato: oltre 8,5 MB installati con pydantic-core, binario compilato per piattaforma. pluggy: 64 KB, nessuna dipendenza, import 47,5 ms, 1,29 µs per hook. Il sistema D35E per Foundry è archiviato dal 2022-01-17; il PF1e è attivo (GPLv3, contenuto OGL).
+- **Limite dichiarato:** numero MS e numero ADR provvisori: ADR-0180 è preso da due rami diversi (collisione già presente), questa PR usa 0181; il numero MS va rinumerato al via. Non letto: se l'attivazione della chiave di Foundry richiede rete; la compatibilità del sistema PF1e con la versione corrente di Foundry; un eventuale sistema 3.5 più recente.
+
+### MS-0402 · 2026-12-10 · R-228: le schede RHoD si confrontano col libro letto in memoria, e nel repo resta solo l'esito
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0182
+- **Nodo:** R-228
+- **Temi:** libro rhod riscontro pdf ocr filigrana bestiario velocita
+- **Origine:** richiesta di Jfs del 10/12: usare la copia pagata di Red Hand of Doom per riscontrare le schede, con il vincolo che il libro non entri mai nel repo (né file, testo, immagini, estratti, né log CI).
+- **Testo:** nuovo `scripts/riscontro_libro.py` (local-only nel manifest): apre il PDF in memoria, legge i blocchi delle appendici (pp. 112-125 stampate, pagina PDF meno 5) e li confronta con 16 schede mappate in `sistemi/dnd35/dati/libro_rhod.toml`. Il registro tiene esito per campo (`torna`, `potenziato`, `scarto`, `non_letto`), pagina e ricetta («libro: warrior 2 → scheda: warrior 3 (+1 livelli)»). Senza PDF esce 0; senza `--mostra` non stampa i numeri del libro. In `verifica_scheda.py`, `dal_libro()` chiude la voce della sola velocità quando il registro dice `torna`.
+- **Misura:** `verifica_scheda.py Bestiario --json`: non verificabili 206 → 203, violazioni 0, tre voci in `verificate_sul_libro` (hobgoblin regular p.119, veteran p.120, bladebearer p.119). Non chiudono CA (le schede non elencano le voci), DV razziali, danni naturali e GS: servono modifiche alle schede.
+- **OCR:** dei 51 PDF del repo tutti hanno il livello di testo (`pdftotext` sulle prime 5 pagine). OCRmyPDF (MPL-2.0) non serve ora; tesseract non è installato. Si rivaluta se arriva una fonte scansionata.
+- **Potenziato, non scarto:** le schede del Bestiario sono versioni potenziate dei blocchi (più livelli o DV); il confronto lo dice con `potenziato`.
+- **Scarti veri:** razorfiend-green-cr9 (stessi 10 DV del libro, caratteristiche e CA diverse) e rethmar-militia-cr05 (stesso 1 DV, caratteristiche diverse). Non toccati.
+- **Regola del bestiario (Jfs 10/12):** un GS sopra la regola non è un'eccezione dichiarata; si parte dalla base e si potenzia con le regole.
+- **Aperte:** card a Jfs sui due scarti; le voci CA, DV razziali, danni e GS passano per modifiche di scheda. Il registro non si aggiorna da solo: la CI non ha il PDF.
+- **Razorfiend (card di Jfs, 10/12):** «Sì, base del libro avanzata a GS 9». Il primo tentativo (bestia magica avanzata a 16 DV) abbassava CA, volo e scavo e il coordinatore lo ha rifiutato (schede più deboli). Ricetta tenuta: Greenspawn Razorfiend (GS 7, 10 DV) più modello mezzo-drago dell'SRD (+2 GS), cioè la stessa creatura delle vecchie schede, ora spiegata dalle regole: verde, blu e rosso a 12 DV, CA 24, 126 pf, soffio di colore, volo 30 m; blackspawn alfa a 19 DV Enorme, GS 13, CA 25, 237 pf. Il bianco col modello va a GS 9 invece di 8: Jfs ha scelto «Sì, GS 9» sulla card del 10/12, file rinominato razorfiend-white-cr9.md. Il custode-canone ha trovato la ritirata di Karruk «in sella (scavare)» e la guida del bestiario («Huge 16 DV»): corrette; Jfs li vuole come truppa d'élite distinta per colore e ha scelto sulla card i tratti del drago dello stesso colore (scelta della casa, GS invariato): blu scavo 6 m e +1 Des (CA 25), bianco camminata sul ghiaccio, verde +1 Sag, rosso senza tratto extra. Resta da decidere la base/avanzato del nido di Lhesper (09_…P2-LHESPER-ENCOUNTER-RAZORFIEND-NIDO.md). Lo scavo di blu e alfa non ha un modello legale. Il verificatore trattava il colore di un mezzo-drago come drago vero (falsi `numero.danno.dado`): `_MEZZO_DRAGO` in `creature_base.py`.
+
+### MS-0403 · 2026-12-10 · R-243: il riallineo del README cede alle PR in auto-merge
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0183
+- **Nodo:** R-243
+- **Temi:** readme riallineo auto-merge coda behind dirty workflow piano ci
+- **Origine:** coordinatore 10/12 20:54 (dopo i colpi #798, #799, #801: trovare chi apre i riallinei e proporre una modifica misurata) e 20:56 (via alla proposta consigliata, nodo dipendente da R-142).
+- **Testo:** il job «readme» di `piano.yml` scatta a ogni push su main e apre la PR `piano/readme` con l'auto-merge; con `strict` nella regola di main il suo merge rende behind (o dirty, se tocca il README) la PR in coda. Ora il job aspetta con `piano_corse.py --coda-readme` (uscita 3 con una PR non bozza in auto-merge) e rilegge la coda dopo aver acceso l'auto-merge; il nuovo `piano-readme-cede.yml` su `pull_request: auto_merge_enabled` spegne l'auto-merge del riallineo aperto.
+- **Misura:** `piano_corse.py --misura-readme --ore 30` al 10/12 sera: 20 riallinei uniti, 424 minuti dall'apertura al merge (mediana 17), 16 PR colpite. Tutte e 16 entrate in coda dopo l'apertura del riallineo: il controllo solo all'apertura (la proposta consigliata delle 20:54) ne avrebbe evitate 0, per questo c'è il workflow che cede. Il 10/12 su main 14 riallinei, circa 297 minuti di CI.
+- **Scartate:** merge queue (non disponibile per un repo di utente, fino a dove so); togliere `strict` (allenta un cancello: serve il sì di Jfs).
+- **Aperte:** i tre criteri a 24 ore dopo il merge (0 PR colpite, meno di 14 riallinei, nessun diff a coda vuota). Il blocco resta indietro mentre la coda si muove; una PR in coda chiusa senza merge lascia il blocco al merge seguente; la CI del riallineo riparte a ogni riforzo del ramo.
+
+### MS-0404 · 2026-12-10 · R-218, lotto «CA con oggetti senza bonus»
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** ca oggetti armatura scudo non-verificabili
+- **Origine:** ordine del coordinatore del 10/12 (lotti di sola scheda dalla tabella dei non verificabili).
+- **Testo:** quattro schede con la CA scritta voce per voce: duergar chierico (piastre +8, scudo pesante +2, amuleto +1, Des −1; touch 9 al posto di 10), Ainin (piastre +8, scudo pesante +1 per +3), orco warrior (cotta di maglia +5, Des +1), capitana Lorana (cuoio borchiato al posto di «cuoio rinforzato», che è fuori tabella).
+- **Misura:** su tutto il Bestiario 0 violazioni e 170 non verificabili, contro 174 su main.
+- **Non fatto:** dovil runecaster: Des 14 fissata dall'iniziativa (+4 Iniziativa Migliorata, +2 Des), ma la CA con piastre complete la limita a +1 e il generatore degli attributi la ricava da quella voce (darebbe Des 12): la scheda resta com'è. Xilthra: la CA 30 si ricostruisce, ma la pietra di Ioun (+1 intuizione) non è un tipo che il lettore della CA riconosce; toccare `classe_armatura.py` è di R-228. Villain senza voci della CA (Lirien, Azarr Kul, Conte Valerius, Salvatore, Sonjak, Xal'thor) e razorfiend: schede da ricostruire una a una.
+
+### MS-0405 · 2026-12-10 · R-218, lotto minori di sola scheda e che cosa resta fuori
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** non-verificabili lotta velocita incantesimi prestigio
+- **Origine:** ordine del coordinatore del 10/12 (lotti di sola scheda).
+- **Testo:** Maewen: la riga «Niente armatura. Niente scudo.» faceva leggere uno scudo al verificatore, che toglieva la velocità del monaco; ora «Niente armatura e niente da imbracciare». Monaco del Pugno del Destino: lotta +12 (BAB +5, For +3, Lottare Migliorato +4), era +9, alzata alla regola. Lythiel: «BAB: +8; Lotta: +9» su due voci, perché la riga unita veniva letta come lotta 8.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 171 (main 174).
+- **Non fatto, e perché non è di sola scheda:** gli otto incantesimi di Avarthel e quello di Morlin sono non SRD (supplementi WotC, fonte privata): chiuderli vuol dire sostituire incantesimi o insegnare la lista al motore (R-227); i requisiti speciali dei prestigi (6) sono letti sul manuale dal motore; le velocità di Emissario e Ushgar dipendono dagli stivali della falcata e dei salti, che il motore non conosce; la dovil runecaster ha Des 14 fissata dall'iniziativa, e la CA con la corazza completa la limita a +1.
+
+### MS-0406 · 2026-12-10 · R-218, deathlock: la variante del DM scritta come variante, senza abbassare il GS
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** deathlock variante gs schede
+- **Origine:** card di Jfs del 10/12, «Githyanki ok, deathlock variante» (09:30 UTC); regola «scarti = build legale, mai eccezioni» con le due eccezioni già decise (deathlock e abishai azzurro).
+- **Testo:** deathlock-cr8 tiene 8d12 e GS 8 e dichiara la riga «Grado di sfida diverso dalla regola: 8 contro il 3 del deathlock di Libris Mortis (3d12, avanzamento per classe)»: la fonte non ha una versione più forte, il canone del DM del 5/5 (commit 3260ff9d) è la variante.
+- **Misura:** prima e dopo 0 violazioni e 1 non verificabile (nessuna base nei dati): la nota non fa scendere il conto, registra la scelta.
+- **Non fatto:** il GS del deathlock resta non verificabile finché non c'è una base nei dati (R-228).
+
+### MS-0407 · 2026-12-10 · R-218, lotto «base e composizione dichiarate»
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** non-verificabili grado-di-sfida base composizione razza-segnaposto
+- **Origine:** Jfs, 10/12 20:32 UTC («perché non le finiamo prima»): le schede si chiudono dichiarando la base e la composizione, non aspettando i nodi del motore.
+- **Testo:** il verificatore legge la composizione dei dadi vita dal `tipo:` e la base dalla riga della fonte. Minotauro di Karkilan: fonte «SRD *Minotaur* (CR 4) + Barbarian 1» e `tipo: Large monstrous humanoid, Barbarian 1, CE` (il vecchio «7 HD (Minotauro 6 / Barbarian 1)» nel `tipo:` confondeva la lettura; il conto resta nella prosa). Rethmar city guard, militia, Druid 7 del Cerchio e arcimago del Circolo non scrivevano né razza né `tipo:`: ora `tipo:` con la classe e una razza segnaposto (umano; elfo per l'arcimago, che è della fazione degli elfi di Starsong), con nota INFERRED («Di che razza è?»), perché nessuna razza senza modificatore di livello cambia il grado di sfida. Drow warrior: `tipo: Medium humanoid (elf), Warrior 1`.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 154 (main 162).
+- **Non fatto:** provati e rimessi com'erano perché chiudere il grado faceva uscire violazioni vere: drow priestess 9 (3 talenti contro 4), drow trickster arcano (RI 21 contro 19), Thayan knight (TS e talenti), arci-druido (velocità 9 m contro 6 m con armatura di pelle), blue psion (TS). Sono schede da correggere con una build, non con una dichiarazione.
+
+### MS-0408 · 2026-12-10 · R-230: le 29 razze dell'Advanced Race Guide entrano nei dati PF1e
 
 - **Data:** 2026-12-10
 - **PR:** —

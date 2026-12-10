@@ -87,22 +87,22 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-230, le razze dell'Advanced Race Guide PF1e | R-230: il plugin `pf1e` riconosce le 29 razze dell'Advanced Race Guide con tipo, `mdl = 0` (il PRD non ha modificatore di livello), velocità e, dove il testo l… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-224, i linguaggi automatici PF1e | R-224: il plugin `pf1e` ha i linguaggi automatici delle sette razze del Core e il Druidico del druido, dal PRD; `verifica_scheda` li giudica come nel 3.5. Diff… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-223, la velocità a terra PF1e | R-223: il plugin `pf1e` ha la velocità dal PRD (sette razze del Core, armature con categoria, tabella «Base Speed», barbaro, monaco) e `creature_base.toml` por… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: `state_apply.py --check` nel passo dei verificatori salta la guardia del… | in corso: PR non unita |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: i 17 verificatori fuori da CI e dal registro girano nel job… | in corso: PR non unita |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-217, le armi dei manuali PF1e | R-217: `verifica_scheda` giudica dado e critico delle 198 armi di `armi_manuali.toml` (nome inglese del PRD; il Core vince sui nomi uguali). L'estrattore scriv… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-216, la ricchezza PF1e | R-216: `verifica_scheda` giudica la ricchezza di una scheda PF1e contro la Tabella 14-9 del PRD, con la colonna «PNG base» per chi ha solo classi da PNG e «ero… |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-057: l'intestazione di TRASVERSALE diceva ~98% e «restano due voci: T9-bis» m… | ✅ `grep -n "T9-bis"` sul piano non dà più «restano»; l'intestazione non dice più «restano due voci» |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-173: nodo aperto per la tattica del re Thorek I contro Skullcrusher (ARC07-DE… | in corso: PR non aperta, master non toccato da questo lotto |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-186: `catena_agenti.py --misura` separa richiamo (0,72) e precisione (0,90) e… | 🟡 in PR; MS-0376 |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-081: `scripts/misura_documentazione.py` misura la documentazione con un coman… | in corso: PR non unita |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): badge del README da 12 a 4 (tre dinamici e la… | in corso: PR non unita |
+| 2026-12-10 | Bestiario/ (6 schede: minotauro di Kark… | R-218, lotto «base e composizione dichiarate»: il minotauro dichiara la base SR… | ✅ 6 schede; restano GS 44 e danno naturale 43 (dati e modelli) |
+| 2026-12-10 | Bestiario/mostri/deathlock-cr8.md (1 sc… | R-218, deathlock: scritta la variante del DM già decisa (8d12, GS 8 contro il 3… | ✅ 1 scheda; i non verificabili non scendono (1 prima, 1 dopo), la nota registra la scelta |
+| 2026-12-10 | Bestiario/ (3 schede: Maewen, monaco de… | R-218, lotto minori di sola scheda: Maewen senza la frase «niente scudo» che il… | ✅ 3 schede; restano i nomi dei talenti (R-227), gli incantesimi non SRD e i prestigi (requisiti speciali, motore) |
+| 2026-12-10 | Bestiario/ (4 schede: duergar chierico,… | R-218, lotto «CA con oggetti senza bonus»: le voci della CA scritte con i bonus… | ✅ 4 schede; dovil runecaster resta (la Des 14 dell'iniziativa non regge il tetto della corazza), Xilthra resta (la pietra di Ioun +1 intuizione non è nel letto… |
+| 2026-12-10 | .github/workflows/piano.yml, .github/wo… | R-243, ADR-0183: il riallineo del README non scavalca le PR del piano in auto-m… | ⏳ partenza 9-10/12: 20 riallinei, 424 min (mediana 17), 16 PR colpite, tutte entrate in coda dopo l'apertura; criteri a 24 ore dopo il merge |
+| 2026-12-10 | Bestiario/mostri/razorfiend-green-cr9.m… | R-228: i razorfiend verde, blu, rosso e blackspawn alfa ripartono dal blocco de… | ✅ 0 violazioni; 3 voci di CA e velocità chiuse |
+| 2026-12-10 | scripts/riscontro_libro.py, sistemi/dnd… | R-228, ADR-0182: danno dei colpi e GS si chiudono dalla ricetta (dado del libro… | ✅ 206 → 203 non verificabili; 16 schede nel registro; 2 scarti veri da decidere (razorfiend-green-cr9, rethmar-militia-cr05) |
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-242, scenari di Rethmar: `state.yaml` e `state.md` alle cifre ricalcolate di… | Scelta di Jfs su card del 10/12. Dossier del DM rigenerato con `dm.py dossier`. ✅ |
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-126: Visto di R-126 (PR #685, 79091bad) a mano; Jfs ha scelto il 9/12 su card… | Nessun codice toccato: `stato_compito.py calcola R-126 --esegui` dà 100% (3/3) su main 3855eff7; il job `visto` non l'aveva scritto perché la #685 aveva il nod… |
+| 2026-12-10 | Bestiario/ (4 schede: Zin'thara, mago r… | R-218, build legali al GS: Zin'thara Mago 10/Danzatrice delle Ombre 2 (47 pf, V… | ✅ 4 schede; GS di Zin'thara ricostruito (restano non verificabili le abilità del Danzatore delle Ombre) |
+| 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 386 voci, l'ultima MS-0386 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 408 voci, l'ultima MS-0408 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

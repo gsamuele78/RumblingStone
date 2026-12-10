@@ -1298,7 +1298,14 @@ _TIPI_IT = {"gigante": "giant", "umanoide mostruoso": "monstrous humanoid", "uma
             "parassita": "vermin"}
 
 
-def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str) -> "tuple[str, dict, bool] | None":
+def _nome_del_titolo(testo: str) -> str:
+    """Il nome della creatura nel titolo della scheda: quello che sta prima di «(», «[» o «—»."""
+    primo = testo.split("\n", 1)[0].lstrip("# ").strip()
+    return re.split(r"\s*(?:[(\[]|\s[—–-]\s)", primo, maxsplit=1)[0].strip().lower()
+
+
+def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str,
+                     dal_titolo: bool = False) -> "tuple[str, dict, bool] | None":
     """(nome, voce, stessa taglia) della creatura base che la scheda dichiara, o None.
 
     La dichiara la riga della fonte («SRD *Ogre* + …», solo se il file ha un
@@ -1317,6 +1324,11 @@ def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str) -> "tuple[st
     if un_blocco:
         m = _FONTE_SCHEDA.search(testo)
         trovata = CB.dichiarata(m.group(1), sistema) if m else None
+    if trovata is None and un_blocco and dal_titolo:
+        # il titolo è il nome della creatura e basta («Bebilith (guardiano) [SRD]»): vale solo se
+        # è proprio il nome di una creatura base, mai se la contiene («Ogre Skullcrusher»)
+        nome = _nome_del_titolo(testo)
+        trovata = next(((k, CB.tabella(sistema)[k]) for c, k in CB._nomi(sistema) if nome in (c, c + "s")), None)
     if trovata is None and ("dragon" in tipo_ or (not tipo_ and un_blocco)):
         # un drago vero: il colore sta nel tipo o, con un blocco solo, nel titolo della scheda
         trovata = CB.drago((sb.tipo or "") + (" " + testo.split("\n", 1)[0] if un_blocco else ""), taglia, sistema)
@@ -1537,7 +1549,12 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
         from dmcore import gs as GS
         from dmcore import sistemi as S
         dichiarato = voce.get("drago") and GS.modello(sb.tipo or "", S.dati(sis, "creature.costruzione").get("gs") or {})
-        if nat and dichiarato:
+        if "naturale" not in voce:
+            # la fonte della base (new.dndtools) non dà l'armatura naturale: un dato mancante non è uno zero
+            if nat:
+                nv.append(dict(base, regola="numero.CA.naturale",
+                               testo=f"armatura naturale {nat.group(1)}: la base {nome} non ha l'armatura naturale nei dati"))
+        elif nat and dichiarato:
             # un modello dichiarato nel tipo («Avanzato») cambia l'armatura naturale del drago
             nv.append(dict(base, regola="numero.CA.naturale",
                            testo=f"«{dichiarato}» nel tipo: l'armatura naturale di {nome} ({voce['naturale']:+d}) "
@@ -1780,7 +1797,7 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
             riga = next((n + 1 for n in range(b["riga"] - 1, min(len(righe), b["riga"] + 60))
                          if att.strip()[:40] in righe[n]), b["riga"])
             base = {"file": VT_rel(p), "riga": riga, "verifica": "numeri", "fonte": "srd"}
-            trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis)
+            trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis, dal_titolo=True)
             scarti, non = D.giudica(att, mod_for, sb.tipo or "", intorno, scudo, sb.ca_dettaglio or "", sis,
                                     creatura=trovata[:2] if trovata and trovata[2] else None)
             for x in scarti:
@@ -2032,22 +2049,30 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
         return [], [{**base, "regola": "numero.velocita",
                      "testo": "velocità non ricostruibile: " + ", ".join(ignote) + " fuori dalle regole del plugin"}]
     oggetti = _oggetti_della_ca(s.testo, sistema)
-    if len(oggetti) > 1:
-        return [], [{**base, "regola": "numero.velocita",
-                     "testo": "velocità non ricostruibile: più di una riga della CA con un'armatura"}]
     per_armatura = {(a["ca"], a["des_max"]): a["categoria"] for a in mv["armature"].values()}
     ordine = ["leggera", "media", "pesante"]
-    categoria, scudo, nome_armatura = None, False, ""
-    for tipo, nome, ca, des_max, voce in (oggetti[0] if oggetti else []):
-        if tipo == "scudo":
-            scudo = True
-            continue
-        c = (mv["armature"].get(nome) or {}).get("categoria") or per_armatura.get((ca, des_max))
-        if c is None:
-            continue
-        if _MATERIALI[0][1].search(voce):               # mithral: una categoria più leggera
-            c = ordine[max(0, ordine.index(c) - 1)]
-        categoria, nome_armatura = c, nome
+
+    def _riga_della_ca(voci) -> "tuple[str | None, bool, str]":
+        categoria, scudo, nome_armatura = None, False, ""
+        for tipo, nome, ca, des_max, voce in voci:
+            if tipo == "scudo":
+                scudo = True
+                continue
+            c = (mv["armature"].get(nome) or {}).get("categoria") or per_armatura.get((ca, des_max))
+            if c is None:
+                continue
+            if _MATERIALI[0][1].search(voce):               # mithral: una categoria più leggera
+                c = ordine[max(0, ordine.index(c) - 1)]
+            categoria, nome_armatura = c, nome
+        return categoria, scudo, nome_armatura
+
+    # più righe della CA (il blocco e la prosa che lo ripete) valgono come una sola se dicono la stessa
+    # cosa per la velocità: stessa categoria d'armatura e stesso scudo
+    giudizi = [_riga_della_ca(voci) for voci in oggetti]
+    if len({g[:2] for g in giudizi}) > 1:
+        return [], [{**base, "regola": "numero.velocita",
+                     "testo": "velocità non ricostruibile: più righe della CA con un'armatura diversa"}]
+    categoria, scudo, nome_armatura = giudizi[0] if giudizi else (None, False, "")
     atteso, perche = velocita_razze[razza], [f"{razza} {velocita_razze[razza]}"]
     barbaro = mv["classi"].get("barbarian") or {}
     if livelli.get("barbarian") and barbaro and categoria not in barbaro.get("non_in", []):
@@ -3153,6 +3178,39 @@ def motore(p: Path, scelto: str) -> "tuple[list[dict], dict]":
     return viol, esito
 
 
+#: i campi del riscontro col libro che chiudono una voce non verificabile, e la regola che chiudono.
+#: La velocità non cambia con i livelli: se la scheda dice quanto il libro il numero stampato è la fonte.
+#: Il danno dei colpi e il grado di sfida si chiudono solo quando `riscontro_libro.py` li ha rifatti dalla
+#: ricetta (dado del libro portato alla taglia, GS del libro più DV, taglia e modello) e ha trovato `torna`.
+#: Gli altri campi cambiano con i livelli e restano al verificatore (R-228; registro `libro_rhod.toml`).
+_CAMPI_DAL_LIBRO = {"velocita": "numero.velocita", "danno": "numero.danno", "gs": "numero.gs"}
+
+
+@lru_cache(maxsize=1)
+def _registro_libro() -> dict:
+    """Esiti, pagina e ricetta del riscontro col libro (sistemi/dnd35/dati/libro_rhod.toml); mai testo del libro."""
+    import tomllib
+    f = ROOT / "sistemi" / "dnd35" / "dati" / "libro_rhod.toml"
+    if not f.exists():
+        return {}
+    with f.open("rb") as fh:
+        return tomllib.load(fh).get("scheda", {})
+
+
+def dal_libro(voci: "list[dict]") -> "tuple[list[dict], list[dict]]":
+    """(voci ancora non verificabili, voci chiuse dal libro con la sua pagina)."""
+    reg = _registro_libro()
+    restano, chiuse = [], []
+    for v in voci:
+        r = reg.get(v["file"])
+        campo = next((c for c, regola in _CAMPI_DAL_LIBRO.items() if regola == v["regola"]), None)
+        if r and campo and r.get("esito", {}).get(campo) == "torna":
+            chiuse.append({**v, "fonte": f"libro RHoD p.{r['pagina']}", "libro": r["libro"]})
+        else:
+            restano.append(v)
+    return restano, chiuse
+
+
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -3183,7 +3241,7 @@ def main(argv: "list[str] | None" = None) -> int:
                   ensure_ascii=False, indent=1)
         print()
         return 0
-    viol, nv, lette = [], [], 0
+    viol, nv, lette, dal_libro_chiuse = [], [], 0, []
     if a.motore:
         import motore_scheda as MS
         try:
@@ -3221,9 +3279,11 @@ def main(argv: "list[str] | None" = None) -> int:
         lette += bool(tv or tn or ti or nvv or nn or av or an or iv or inn or cv or cn or dv or dn or mv or mn
                       or pv or pn or L.leggi(p))
         viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv + wv
-        nv += tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn
+        restano, chiuse = dal_libro(tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn)
+        dal_libro_chiuse += chiuse
+        nv += restano
     if a.json:
-        uscita = {"schede": lette, "violazioni": viol, "non_verificabili": nv}
+        uscita = {"schede": lette, "violazioni": viol, "non_verificabili": nv, "verificate_sul_libro": dal_libro_chiuse}
         if a.motore:
             uscita["motore"] = dal_motore
         json.dump(uscita, sys.stdout, ensure_ascii=False, indent=1)
@@ -3234,7 +3294,8 @@ def main(argv: "list[str] | None" = None) -> int:
             nome = f"{v['talento_it']} — manca " if v["verifica"] == "talenti" else ""
             print(f"{dove}: [{v['verifica']}] {nome}{v['testo']}  [regola {v['regola']}, fonte {v['fonte']}]")
         print(f"{'✗' if viol else '✓'} verifica_scheda: {lette} schede, {len(viol)} violazioni in "
-              f"{len({v['file'] for v in viol})} schede, {len(nv)} voci non verificabili")
+              f"{len({v['file'] for v in viol})} schede, {len(nv)} voci non verificabili"
+              + (f", {len(dal_libro_chiuse)} chiuse sul libro" if dal_libro_chiuse else ""))
         if a.motore:
             print(f"  motore {a.motore}: {dal_motore['giudicati']} elementi giudicati, "
                   f"{dal_motore['sconosciuti']} senza sistema noto (non giudicati)")

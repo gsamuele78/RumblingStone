@@ -5488,6 +5488,18 @@
             "type": "boolean",
             "description": "Corse attese, riuscite e giorni saltati negli ultimi N giorni finiti"
           },
+          "coda-readme": {
+            "type": "boolean",
+            "description": "Esce 3 se una PR aperta e non in bozza ha l'auto-merge attivo: il riallineo del README aspetta (R-243)"
+          },
+          "misura-readme": {
+            "type": "boolean",
+            "description": "Riallinei del README nelle ultime --ore ore e PR in coda che hanno colpito (R-243)"
+          },
+          "ore": {
+            "type": "integer",
+            "description": "Finestra di --misura-readme in ore"
+          },
           "giorni": {
             "type": "integer",
             "description": "Finestra della misura"
@@ -5910,6 +5922,44 @@
         "0": "ok",
         "1": "lettura non chiusa, o master senza intenzione dichiarata",
         "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "riscontro_libro",
+      "description": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»\n\nR-228. Confronta le schede RHoD del Bestiario col libro acquistato di Jfs (PDF con livello di testo, letto in memoria con PyMuPDF, mai copiato nel repo). Per ogni scheda del registro sistemi/dnd35/dati/libro_rhod.toml dice, campo per campo, torna, potenziato (la scheda ha piu' livelli o dadi vita del blocco del libro) o scarto, con la pagina stampata e la ricetta (libro: classi e livelli, scheda: classi e livelli). I numeri del libro non si stampano senza --mostra e non si scrivono mai su disco; --scrivi aggiorna solo esito, pagina e ricetta nel registro. Senza il PDF esce 0: la CI legge solo il registro, e verifica_scheda.py chiude con quello le voci di velocita' che tornano al libro.",
+      "use_case": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»",
+      "invocation": "python3 scripts/riscontro_libro.py [--pdf PDF] [--mostra] [--scrivi] [--elenco]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pdf": {
+            "type": "string",
+            "description": "Il PDF del libro (anche con la variabile RHOD_PDF)."
+          },
+          "mostra": {
+            "type": "boolean",
+            "description": "Stampa anche i numeri del libro: solo in locale, mai in un log di CI."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Aggiorna esito, pagina e ricetta nel registro libro_rhod.toml."
+          },
+          "elenco": {
+            "type": "boolean",
+            "description": "Elenca i blocchi del libro (nome, GS, pagina) senza altri numeri."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "sistemi/dnd35/dati/libro_rhod.toml",
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "confronto fatto, oppure PDF assente",
+        "1": "un blocco o una scheda del registro non si trova"
       },
       "deterministic": true
     },
