@@ -297,7 +297,7 @@
 - ⬜ _(PI-6, PI-2, PI-5 in PR separate; PI-4 dopo la D6 di CICLO-SESSIONE)_
 
 ### PIANO-AUTOMAZIONE-STATO-SESSIONI
-- ⬜ _(collaudo al tavolo: primo `dm.py session end` (wizard incluso) su una sessione reale del gruppo, sul ramo `campaign-group-rumblingstone`; il vecchio `-dm-gianfranco` è morto dal 2026-10-11, ADR-0090 e `plans/rami-di-gruppo.json`)_
+- ⬜ _(2026-12-10, Jfs: il collaudo si fa alla fine della prossima sessione giocata; è l'unica condizione per chiudere ✅. Collaudo al tavolo: primo `dm.py session end` (wizard incluso) su una sessione reale del gruppo, sul ramo `campaign-group-rumblingstone`; il vecchio `-dm-gianfranco` è morto dal 2026-10-11, ADR-0090 e `plans/rami-di-gruppo.json`)_
 - ⬜ _(opzionale, decisione DM futura: lotto E-bis LLM per evoluzioni narrative, oggi escluso)_
 
 ### PIANO-IMPORT-ULTRACLEAR
