@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-10 | Bestiario/ (4 schede: Zin'thara, mago r… | R-218, build legali al GS: Zin'thara Mago 10/Danzatrice delle Ombre 2 (47 pf, V… | ✅ 4 schede; GS di Zin'thara resta non verificabile (composizione non leggibile dal formato) |
 | 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
 | 2026-12-10 | Bestiario/mostri/loxo-shaman6-cr7.md (1… | R-218, scarti del gruppo B: i TS dello sciamano loxo alzati al valore della reg… | ✅ 1 scheda; drow warrior (Vol +2 contro +1) e le altre card del gruppo B restano aperte |
 | 2026-12-10 | Bestiario/ (4 schede) | R-218, gruppo D: la prosa tolta dalle righe di talenti e incantesimi e portata… | ✅ 4 schede su 8; restano i nomi italiani senza due fonti (R-227) |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: `state_apply.py --check` nel passo dei verificatori salta la guardia del… | in corso: PR non unita |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: i 17 verificatori fuori da CI e dal registro girano nel job… | in corso: PR non unita |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-217, le armi dei manuali PF1e | R-217: `verifica_scheda` giudica dado e critico delle 198 armi di `armi_manuali.toml` (nome inglese del PRD; il Core vince sui nomi uguali). L'estrattore scriv… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-216, la ricchezza PF1e | R-216: `verifica_scheda` giudica la ricchezza di una scheda PF1e contro la Tabella 14-9 del PRD, con la colonna «PNG base» per chi ha solo classi da PNG e «ero… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 392 voci, l'ultima MS-0392 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 393 voci, l'ultima MS-0393 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
