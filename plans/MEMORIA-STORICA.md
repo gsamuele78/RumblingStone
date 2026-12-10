@@ -4689,3 +4689,15 @@ repo scritto con altre parole.
 - **Testo:** Zin'thara passa a Mago (Illusionista) 10 / Danzatrice delle Ombre 2 (10d4+2d8+12, 47 pf, Vol +10, BAB +6/lotta +5, pugnale +8, balestra +11, Int 23 al 12° livello, talento Spell Penetration, `tipo:` con le classi, slot 4+1 al 4° e 3+1 al 5°). Mago rosso: Wizard 9 (9d4+18, 41 pf, TS +7/+8/+9, BAB +4, pugnale +5, cono di freddo e muro di forza fra i tipici, Spell Penetration e Improved Initiative). Centauri: `tipo:` scritto (Fighter 6 e Ranger 4 su 4d8 mostruoso), TS alla regola; il capo tiene Temp +12 con Great Fortitude (ottavo talento, nessun oggetto).
 - **Misura:** prima, centauri con 3 e 2 violazioni sui TS e GS non ricostruibile; mago rosso GS non ricostruibile; dopo, 0 violazioni e 0 non verificabili sui tre; Zin'thara 0 violazioni e GS ricostruito (restano non verificabili abilità e talenti di classe).
 - **Non fatto:** loxo DV e abishai/miconidi mancanti nel toml.
+
+### MS-0398 · 2026-12-10 · R-218, lotto «CA con oggetti senza bonus»
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** ca oggetti armatura scudo non-verificabili
+- **Origine:** ordine del coordinatore del 10/12 (lotti di sola scheda dalla tabella dei non verificabili).
+- **Testo:** cinque schede con la CA scritta voce per voce: duergar chierico (piastre +8, scudo pesante +2, amuleto +1, Des −1; touch 9 al posto di 10), dovil runecaster (piastre +8, Des +1 al massimo della corazza, anello di protezione +1), Ainin (piastre +8, scudo pesante +1 per +3), orco warrior (cotta di maglia +5, Des +1), capitana Lorana (cuoio borchiato al posto di «cuoio rinforzato», che è fuori tabella).
+- **Misura:** su tutto il Bestiario 0 violazioni e 169 non verificabili, contro 174 su main.
+- **Non fatto:** Xilthra: la CA 30 si ricostruisce, ma la pietra di Ioun (+1 intuizione) non è un tipo che il lettore della CA riconosce; toccare `classe_armatura.py` è di R-228. Villain senza voci della CA (Lirien, Azarr Kul, Conte Valerius, Salvatore, Sonjak, Xal'thor) e razorfiend: schede da ricostruire una a una.

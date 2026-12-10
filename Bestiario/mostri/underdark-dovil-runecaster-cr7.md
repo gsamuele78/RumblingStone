@@ -14,7 +14,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 20
-ca-dettaglio: touch 12, flat-footed 19 (piastre complete)
+ca-dettaglio: touch 12, flat-footed 19 (+8 piastre complete, +1 Des, +1 anello di protezione)
 pf: 37
 ts: Temp +5, Rifl +3, Vol +6
 attributi: For 12 Des 14 Cos 15 Int 16 Sag 10 Car 6
