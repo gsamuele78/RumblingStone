@@ -34,7 +34,7 @@
 - **Conte Valerius**, che finanzia l'orda con prestiti «patriottici»: non si batte con la spada.
 - **Salvatore «Sal» della Luna d'Argento**, spia temporale e mercante del deserto.
 - **Maestro Varis «Seta-Argento»**, mediatore di Rethmar che vende statue che erano vive.
-- **Zeth il Murato**, il lich druido del Thornwaste, alleato o nemico secondo le scelte del gruppo.
+- **Zeth il Murato**, il Ghostlord: lich druido del Thornwaste, alleato o nemico secondo le scelte del gruppo. Il gruppo lo incrocia prima come Mastro Costruttore Zeth, a Hammerfist mille anni indietro (ARC-07), all'origine della sua lichificazione; scheda in [`Bestiario/villain/Ghostlord/`](../../Bestiario/villain/Ghostlord/).
 - **Xal'thor**, comandante githyanki illithid sulle tracce dei Bracieri.
 - **Therysol**, **Capitana Lorana**, il **Consiglio di Rethmar**.
 
