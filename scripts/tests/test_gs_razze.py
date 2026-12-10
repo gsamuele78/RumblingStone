@@ -27,7 +27,7 @@ class TestCreatureDiDndtools(unittest.TestCase):
 
     def test_ogni_voce_di_dndtools_dichiara_la_sua_pagina(self):
         for nome, v in CB.tabella("dnd35").items():
-            if v["fonte"].startswith("srd.dndtools.org"):
+            if v["fonte"].split(" ")[0] == "srd.dndtools.org":
                 self.assertRegex(v["fonte"], r"\.html$", nome)
 
 
