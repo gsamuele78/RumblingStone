@@ -129,7 +129,7 @@ aggiorna anche questa tabella.
 Per rifare la tabella: `python3 scripts/dm.py sistemi --json`.
 
 `sistemi/dnd35/dati/libro_rhod.toml` non è una capacità del catalogo: è un
-registro che solo `verifica_scheda` legge, di passaggio. Dice, per 16 schede
+registro che solo `verifica_scheda` legge, di passaggio. Dice, per 20 schede
 RHoD, il blocco del libro da cui derivano, la pagina stampata, la ricetta e
 l'esito del confronto per campo (`torna`, `potenziato`, `scarto`). Il libro non
 è nel repo e nel file non c'è nessun suo numero. Lo scrive

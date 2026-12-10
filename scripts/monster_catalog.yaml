@@ -2058,6 +2058,7 @@ monsters:
     role: elite-brute
     environment: any
     source_file: "Bestiario/mostri/razorfiend-blackspawn-alfa-cr13.md"
+    notes: "Blackspawn = spawn della testa nera di Tiamat; 8 assegnati ai Wyrmlord upscalati (`campaign/state.md` §2.2)."
   - id: saarvith-regiarix-boss-di-lhesper-8b67b0
     name: "Saarvith & Regiarix — Boss di Lhesper"
     cr: 13.0

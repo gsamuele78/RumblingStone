@@ -107,3 +107,27 @@ libro = "High Wyrmlord Azarr Kul"
 pagina = 112
 ricetta = "libro: cleric 11 → scheda: cleric 12, fighter 4 (+5 livelli)"
 esito = { for = "torna", des = "potenziato", cos = "potenziato", int = "torna", sag = "potenziato", car = "torna", velocita = "potenziato", ca = "potenziato", livelli = "potenziato", gs = "potenziato" }
+
+[scheda."Bestiario/mostri/razorfiend-blue-cr9.md"]
+libro = "Greenspawn Razorfiend"
+pagina = 119
+ricetta = "libro: 10 DV → scheda: 16 DV (+6 DV)"
+esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "torna", livelli = "potenziato", gs = "potenziato" }
+
+[scheda."Bestiario/mostri/razorfiend-red-cr9.md"]
+libro = "Greenspawn Razorfiend"
+pagina = 119
+ricetta = "libro: 10 DV → scheda: 16 DV (+6 DV)"
+esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "torna", livelli = "potenziato", gs = "potenziato" }
+
+[scheda."Bestiario/mostri/razorfiend-white-cr8.md"]
+libro = "Greenspawn Razorfiend"
+pagina = 119
+ricetta = "libro: 10 DV → scheda: 13 DV (+3 DV)"
+esito = { for = "potenziato", des = "torna", cos = "torna", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "torna", livelli = "potenziato", gs = "potenziato" }
+
+[scheda."Bestiario/mostri/razorfiend-blackspawn-alfa-cr13.md"]
+libro = "Greenspawn Razorfiend"
+pagina = 119
+ricetta = "libro: 10 DV → scheda: 28 DV (+18 DV)"
+esito = { for = "potenziato", des = "potenziato", cos = "potenziato", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "potenziato", livelli = "potenziato", gs = "potenziato" }

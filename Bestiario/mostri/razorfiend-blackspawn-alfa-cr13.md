@@ -1,61 +1,43 @@
-# Razorfiend «Blackspawn Alfa» — spawn draconico d'élite [CANONE — DM 2026-07-20]
+# Razorfiend «Blackspawn Alfa» — spawn draconico d'élite [CANONE — Jfs 2026-12-10, R-228: avanzato a 28 DV]
 
-**Faction**: red-hand | **Role**: elite-brute | **Environment**: any | **CR**: 13 | **Source**: boost della base **Razorfiend (Draconic Spawn)** del repo (`razorfiend-red/blue/green/white-cr8-9.md`) via `skills/npc-villain-boosting/` (advancement HD + taglia) | **Status**: ACCEPTED — DM-canon 2026-07-20 (tier élite per l'orda ingrandita)
-
+**Faction**: red-hand | **Role**: elite-brute | **Environment**: any | **CR**: 13 | **Source**: `[Private — Red Hand of Doom, p.119]` Greenspawn Razorfiend, avanzato con SRD 3.5 «Improving Monsters» (DV e taglia) via `skills/npc-villain-boosting/`, soffio d'acido | **Status**: ricostruito
 
 ```statblocco
 gs: 13
-tipo: Huge dragon (earth), 16 DV, LE
+tipo: Huge magical beast (dragonblood), Razorfiend 28 DV, LE
 taglia: Enorme
 spazio: 4,5 m
 portata: 4,5 m
-ca: 25
-ca-dettaglio: (−2 taglia, +0 Des, +17 naturale)
-pf: 215
-ts: Temp +17, Rifl +10, Vol +11
-attributi: For 30 Des 10 Cos 24 Int 8 Sag 13 Car 12
-velocita: 12 m, scavare 6 m, volare 18 m (mediocre)
-iniziativa: +4
+ca: 20
+ca-dettaglio: (−2 taglia, +2 Des, +10 naturale), contatto 10, colto alla sprovvista 18
+pf: 322
+pf-dado: 28d10+168
+ts: Temp +22, Rifl +18, Vol +11
+attributi: For 33 Des 15 Cos 22 Int 12 Sag 15 Car 12
+velocita: 15 m, nuotare 15 m
+iniziativa: +6
 attacchi:
-  - Mischia morso +24 (3d6+10 + 1d6 acido)
+  - Mischia 2 lame d'ala +38 (3d6+11/18-20/×3)
+  - Mischia morso +32 (2d6+5)
 voci:
-  - Talenti: Iniziativa Migliorata, Attacco Poderoso, Multiattacco, Armatura Naturale Migliorata, Sventrare (Rend), Fluttuare
-fonte: valori approssimati nella prosa d'origine (scritti con «~»)
+  - Talenti: Schivare, Iniziativa migliorata, Mobilità, Spring Attack, Arma focalizzata (lama d'ala), Riflessi in combattimento, Attacco poderoso, Incalzare, Incalzare potenziato, Volontà di ferro
+fonte: ricetta in coda alla scheda: blocco del libro più dadi vita e taglia, SRD 3.5
 ```
 
-> [GENERATO] `attributi` copiati dalla riga delle caratteristiche di questa stessa scheda da `scripts/genera_attributi.py`.
 
-> **Perché esiste (DM 2026-07-20):** l'orda di RumblingStone è **molto più
-> grande** dell'AP originale (~10.000 vs ~6.000), quindi servono **elementi
-> speciali** all'altezza di un party APL 13. I razorfiend "truppa" (CR 8-9)
-> restano per le ondate; questo è il **tier Alfa** — gli **8 spawn draconici
-> assegnati ai Wyrmlord upscalati** (`campaign/state.md` §2.2) usano questa
-> scheda, non quella da CR 9. Variante qui = **Nera** (acido, il ceppo
-> originale di Tiamat); per le altre "teste" cambiare tipo di soffio/energia
-> come nelle varianti colore CR 9 (delta identico).
 
-Huge dragon (earth), 16 DV, LE. **Blackspawn** = spawn della testa nera di Tiamat.
+**Ricetta (R-228, ADR-0180).** Base: Greenspawn Razorfiend `[Private — Red Hand of Doom, p.119]`, bestia magica Grande di 10 DV e GS 7. Avanzamento per dadi vita dell'SRD 3.5 (Improving Monsters): +18 DV, e una bestia magica sale di +1 GS ogni 3 DV aggiunti, quindi +6 e GS 13. Taglia Enorme (tabella «Changes to Statistics by Size», Grande → Enorme: For +8, Des −2, Cos +4, armatura naturale +3, CA e attacco −1; danni 2d6 → 3d6 e 1d8 → 2d6). Con 28 DV: 10 talenti (1 + 1 ogni 3 DV) e cinque aumenti di caratteristica ai DV 12, 16, 20, 24 e 28: +3 Forza e +2 Costituzione. I DV nuovi sono d10, BAB pieno, TS buoni Tempra e Riflessi. La scheda precedente (un drago Enorme di 16 DV) è superata dalla scelta di Jfs del 2026-12-10: la CA scende e i punti ferita salgono, e gli attacchi diventano molto più forti.
 
-**hp ~215** (16d12 + Cos 24 → +112); **CA 25** (−2 taglia, +0 Des, +17 naturale),
-contatto 8, colto alla sprovvista 25. Init +4 (Migliorata); Vel 12 m, scavare
-6 m, volare 18 m (mediocre). Percezione: scurovisione 36 m, sensi cieca 18 m.
-TS **Temp +17, Rifl +10, Vol +11**. BAB +16; Lotta **+34**.
+**Iniziativa** +6 · **Sensi** scurovisione 18 m, visione crepuscolare · **Linguaggi** Comune, Draconico, Infernale
 
-**Mischia** morso +24 (3d6+10 + 1d6 acido). **Attacco completo**: morso +24
-(3d6+10 + 1d6 acido), 2 artigli +19 (2d6+5), coda +19 (2d6+15).
-**Soffio**: linea 18 m di acido, **12d8**, Rifl **CD 25** dimezza, 1/1d4 round.
+**Difesa** CA 20 (−2 taglia, +2 Des, +10 naturale), contatto 10, colto alla sprovvista 18 · **pf 322** (28d10+168) · **RD** 5/magia · **Immune** acido, paralisi · **TS** Temp +22, Rifl +18, Vol +11
 
-Str 30, Des 10, Cos 24, Int 8, Sag 13, Car 12.
-**SR** 22 | **RD** 10/magico | **Immune**: acido, paralisi, sonno | **Vulnerabile**: freddo (come base).
-Talenti: Iniziativa Migliorata, Attacco Poderoso, Multiattacco, Armatura
-Naturale Migliorata, Sventrare (Rend; con 2 artigli a segno: +2d6+15), Fluttuare (Hover). «Volare» non è un talento ma il movimento (volare 18 m, mediocre): il sesto talento dei 16 DV è Fluttuare, che gli lascia usare gli artigli in volo (DM 2026-11-07).
+**Attacco** Vel 15 m, nuotare 15 m · Spazio 4,5 m, portata 4,5 m · **Mischia** 2 lame d'ala +38 (3d6+11/18-20/×3) e morso +32 (2d6+5) · BAB +28; Lotta +47
 
-**Tattiche**: apre col soffio a linea sui gruppi, poi carica il bersaglio
-più fragile (Lotta +34 = grapple devastante su incantatori); usa Attacco
-Poderoso quando il TxC avanza. Come cavalcatura di un Wyrmlord: il Wyrmlord
-lancia dal suo dorso mentre l'Alfa tiene la mischia. In branco (2-3) è un
-incontro da climax anche su APL 13-14.
+**Soffio** (Sop) cono di 6 m, una volta ogni 1d4 round, 5d6 acido, Riflessi CD 30 dimezza (10 + 14 + Cos 6)
 
-Boost log: 2026-07-20 — advancement (10 DV Grande → 16 DV Enorme, tipo drago) + taglia (Grande→Enorme) — CR 9 → 13 — tier élite per l'orda ingrandita (DM). Base = Razorfiend del repo (OGL/RHoD-derived), non rigenerata: solo scalata.
-Conversion notes: nessun materiale PF; advancement 3.5 standard (taglia +Str/+Cos/−Des/+naturale, dadi danno +1 categoria, soffio scalato a ½ DV+Cos).
-Benchmark: PF T1-1 riga CR 13 (CA ~28 / hp ~155 / att ~+21 / CD ~21): **hp/att/CD sopra**, **CA leggermente sotto** (bruto: la difesa è hp+RD+SR, non la CA) → CR 13 pieno, sfiora 14 in branco. Verificare col DM secondo il ruolo (singolo tank vs branco da climax).
+**Qualità speciali** respirare sott'acqua (Str).
+
+**Statistiche** For 33, Des 15, Cos 22, Int 12, Sag 15, Car 12 · **Talenti** Schivare, Iniziativa migliorata, Mobilità, Spring Attack, Arma focalizzata (lama d'ala), Riflessi in combattimento, Attacco poderoso, Incalzare, Incalzare potenziato, Volontà di ferro
+
+**Notes**: Blackspawn = spawn della testa nera di Tiamat; 8 assegnati ai Wyrmlord upscalati (`campaign/state.md` §2.2).

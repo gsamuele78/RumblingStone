@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-10 | Bestiario/mostri/razorfiend-green-cr9.m… | R-228: il Razorfiend verde riparte dal blocco del libro (bestia magica, 10 DV,… | ✅ 0 violazioni; 3 voci di CA e velocità chiuse |
+| 2026-12-10 | Bestiario/mostri/razorfiend-green-cr9.m… | R-228: i cinque razorfiend (verde, blu, rosso, bianco, blackspawn alfa) riparto… | ✅ 0 violazioni; 3 voci di CA e velocità chiuse |
 | 2026-12-10 | scripts/riscontro_libro.py, sistemi/dnd… | R-228, ADR-0180: le schede RHoD si confrontano col libro letto in memoria; nel… | ✅ 206 → 203 non verificabili; 16 schede nel registro; 2 scarti veri da decidere (razorfiend-green-cr9, rethmar-militia-cr05) |
 | 2026-12-10 | Bestiario/mostri/ (10 schede) | R-218, gruppo C: le voci della CA scritte in dieci schede su venti dove la somm… | ✅ 10 schede su 20; 10 senza somma che torni o con fonte non SRD |
 | 2026-12-10 | Bestiario/villain/Ghaurush_Cenerevento/… | R-218, gruppo B: «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontr… | ✅ 1 scheda su 20; 9 con scarti da decidere, 10 senza composizione scritta |
