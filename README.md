@@ -134,8 +134,7 @@ ripartire con un gruppo nuovo (`python3 scripts/dm.py gruppo nuovo`, un
 questionario, nessun YAML a mano). Ogni gruppo gioca sul suo ramo
 `campaign-group-<nome>` ([ADR-0007](plans/adr/ADR-0007-scritture-canone-triplo-vincolo.md)).
 
-<details>
-<summary><b>Gli archi</b></summary>
+Gli archi, con la cartella di ciascuno:
 
 | Arco | Cartella |
 |---|---|
@@ -150,37 +149,8 @@ questionario, nessun YAML a mano). Ogni gruppo gioca sul suo ramo
 | 08 · La battaglia di Hammerfist | `08_La Battaglia Di Hammerfist` |
 | 09 · Dopo Hammerfist: Rethmar, Dauth, Channathgate | `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist` |
 
-</details>
-
-<details>
-<summary><b>I personaggi giocanti</b></summary>
-
-| PG | Classe | Al tavolo |
-|---|---|---|
-| **Thorik** | Guerriero 13 | lo stratega, l'erede della Corona di Adamantio |
-| **Tordek** | Guerriero 4 / Monaco 9 | l'ingegnere del campo di battaglia, i Bracieri Gemelli |
-| **Hella** | Ranger / Druido | la bussola morale, con il compagno rinoceronte di pietra |
-| **Artemis** | Warlock 13 | l'analista: furtività, commercio planare |
-
-</details>
-
-<details>
-<summary><b>PNG e villain principali</b></summary>
-
-- **Azarr Kul**, Gran Signore dei Wyrm di Tiamat, il comandante dell'orda della Mano Rossa.
-- **Il Collezionista**, rakshasa collezionista di artefatti e segreti, la mente nell'ombra.
-- **Sonjak**, matrona drow che muove le forze del Sottosuolo nella Valle.
-- **Conte Valerius**, che finanzia l'orda con prestiti «patriottici»: non si batte con la spada.
-- **Salvatore «Sal» della Luna d'Argento**, spia temporale e mercante del deserto.
-- **Maestro Varis «Seta-Argento»**, mediatore di Rethmar che vende statue che erano vive.
-- **Zeth il Murato**, il lich druido del Thornwaste, alleato o nemico secondo le scelte del gruppo.
-- **Xal'thor**, comandante githyanki illithid sulle tracce dei Bracieri.
-- **Therysol**, **Capitana Lorana**, il **Consiglio di Rethmar**.
-
-Schede e dossier in [`Bestiario/villain/`](Bestiario/villain/) e
-[`Bestiario/png/`](Bestiario/png/), costruiti con lo standard di ADR-0091.
-
-</details>
+I personaggi giocanti, i PNG e i villain principali stanno in
+[La campagna in breve](docs/reference/LA-CAMPAGNA.md).
 
 Lo stile del tavolo: conseguenze che durano archi interi, intrigo politico,
 ambienti distruttibili e un momento di gloria scritto per ogni PG, senza
