@@ -4665,3 +4665,14 @@ repo scritto con altre parole.
 - **Testo:** loxo-shaman6-cr7: scritta la composizione «Large monstrous humanoid, Druid 6» e alzati i TS da +8/+3/+9 a +9/+6/+12 (tipo mostruoso umanoide + druido 6, Cos 16, Sag 18), anche nella riga in inglese. Prima e dopo: nessuna violazione; il GS resta non verificabile perché la scheda scrive 3d10 razziali contro i 5d8 del loxo di new.dndtools (fonte unica).
 - **Non fatto:** drow-warrior-cr1, Vol +2 contro +1: nessun bonus dichiarato che lo spieghi, serve la scelta di Jfs sulla sorgente.
 - **Build legale (regola di Jfs del 10/12, via coordinatore):** il loxo non resta con 3d10 razziali: scheda ricostruita su 5d8 (base new.dndtools) + Druid 6, 82 pf, BAB +9/+18, TS +9/+7/+13, bastone +13; il verificatore non dà più né violazioni né il GS non verificabile, senza eccezioni dichiarate.
+
+### MS-0396 · 2026-12-10 · R-140: i thread col nodo in una PR aperta o nella coda non sono «senza nodo»
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** thread fermi, collegamento ai nodi, censimento, sveglia, regola 10
+- **Origine:** richiesta di Jfs del 10/12 17:09 («ci sono altri thread senza nodi assegnati inattivi?») e via del coordinatore delle 17:15.
+- **Testo:** Dei 22 thread non risolti tutti hanno un nodo: 18 su main (4 col campo `Thread:`), 4 solo in una PR aperta. `piano_ripresa --thread --check` ne dava 18 senza nodo e la sveglia senza `--git` 11. Una PR sul piano non può scrivere `Thread:` su più nodi (`diff_nodo`, regola 10): ogni thread lo scrive nella PR del suo nodo. Aggiunto `--thread-fonti`, che legge l'uscita della sveglia. Nessun nodo nuovo.
+- **Non fatto:** il criterio 3 di R-140 resta aperto; il comando del criterio parla di /mnt/project-files/thread.tsv, che non esiste.

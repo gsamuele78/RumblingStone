@@ -290,6 +290,28 @@ class Grafo(unittest.TestCase):
         r = esegui(dag(), "--rientro", "--thread", f.name)
         self.assertIn("Thread: Un thread che non c'è", r.stdout)
 
+    def test_thread_fonti_aggancia_il_nodo_di_una_pr_o_della_coda(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(["Thread con PR", "Thread senza nodo"], f)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as g:
+            json.dump({"fermi": [{"title": "Thread con PR", "nodi": ["R-900"], "fonte_nodo": "corpo di una PR"},
+                                 {"title": "Thread senza nodo", "nodi": [], "fonte_nodo": None}]}, g)
+        r = esegui(dag(), "--check", "--thread", f.name, "--thread-fonti", g.name)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Thread senza nodo", r.stdout + r.stderr)
+        self.assertNotIn("«Thread con PR»", r.stdout + r.stderr)
+        r = esegui(dag(), "--check", "--thread", f.name)
+        self.assertIn("«Thread con PR»", r.stdout + r.stderr)
+
+    def test_thread_fonti_illeggibile_esce_2(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(["a"], f)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as g:
+            json.dump([1, 2], g)
+        r = esegui(dag(), "--check", "--thread", f.name, "--thread-fonti", g.name)
+        self.assertEqual(r.returncode, 2)
+        self.assertNotIn("Traceback", r.stderr)
+
     def test_thread_non_elenco_di_stringhe_esce_2(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
             json.dump([{"titolo": "a"}], f)
