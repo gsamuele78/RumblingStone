@@ -334,11 +334,12 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [ ] **R-226** Chiudere i due marcatori INFERRED del ramo di gruppo: il seme di Hella contro Zog'tar e la Corona di Thorik al rito P3B
   - Padre: E · Ramo: campagna · Resp: thread di Tordek con `custode-canone` e `autore-documenti` · Dip: — (le due scelte di Jfs sono già prese su card, 10/12) · Dal: 2026-12-10 · Fonte: Jfs 10/12 10:46 e 10:48, card sui due marcatori · Budget: 15 · Milestone: continuo
-  - Chiusura: sul ramo di gruppo `2026-11-20_session-6.md`, `state.yaml` e `state.md` portano le due scelte come canone (Hella usò un seme che chiamò un Treant; la Corona uscì al rito P3B, la seconda volta) e la baseline dei marcatori scende da 50 a 47. Su main resta da correggere il conto in `ARC07-DEF-4` (r.721: «già tolta una volta» diventa «due volte», perché DEF-3 §5 dice «la seconda volta»), ed è una correzione di master a parte.
+  - Chiusura: sul ramo di gruppo `2026-11-20_session-6.md`, `state.yaml` e `state.md` portano le due scelte come canone (Hella usò un seme che chiamò un Treant; la Corona uscì al rito P3B, la seconda volta) e la baseline dei marcatori scende da 50 a 47. Su main il conto in `ARC07-DEF-4` (r.721) passa da «già tolta una volta» a «due volte», perché DEF-3 §5 dice «la seconda volta»; i quattro booklet che lo riportano si rigenerano dai manifest.
   - Misura: `python3 scripts/inventory_inferred.py --check` sul ramo di gruppo: 50 aperti prima, 47 dopo le due scelte.
   - Criteri:
     - [ ] lo stato non si contraddice · `python3 scripts/validate_state.py`
     - [ ] il conto dei marcatori torna · `python3 scripts/inventory_inferred.py --check`
+    - [ ] ARC07-DEF-4 non dice più «già tolta una volta» · `! grep -q "già tolta una volta" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
 
 - [ ] **R-179** Nomi ufficiali degli incantesimi: le tre scelte di Jfs del 29/11 su ARC-08, Salvatore e Abbathor
   - Padre: D · Canale: testing · Resp: `regolista` con `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: card di Jfs del 29/11 (ARC-08 «Sì, ovunque in ARC-08»; Salvatore «Sì, con lo stesso livello»; Abbathor «Invisibilità e visione falsa»), seguito della PR #543 e di MS-0255; ADR-0126 · Budget: 10 · Milestone: v1.2.0
