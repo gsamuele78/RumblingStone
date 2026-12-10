@@ -34,7 +34,7 @@ esito = { for = "torna", des = "potenziato", cos = "torna", int = "torna", sag =
 libro = "Greenspawn Razorfiend"
 pagina = 119
 ricetta = "libro: 10 DV → scheda: 12 DV (+2 DV)"
-esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "potenziato", sag = "torna", car = "potenziato", velocita = "torna", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
+esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "potenziato", sag = "potenziato", car = "potenziato", velocita = "torna", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
 
 [scheda."Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md"]
 libro = "Hobgoblin Bladebearer"
@@ -112,7 +112,7 @@ esito = { for = "torna", des = "potenziato", cos = "potenziato", int = "torna", 
 libro = "Greenspawn Razorfiend"
 pagina = 119
 ricetta = "libro: 10 DV → scheda: 12 DV (+2 DV)"
-esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "potenziato", sag = "torna", car = "potenziato", velocita = "torna", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
+esito = { for = "potenziato", des = "potenziato", cos = "potenziato", int = "potenziato", sag = "torna", car = "potenziato", velocita = "torna", ca = "potenziato", livelli = "potenziato", gs = "potenziato" }
 
 [scheda."Bestiario/mostri/razorfiend-red-cr9.md"]
 libro = "Greenspawn Razorfiend"

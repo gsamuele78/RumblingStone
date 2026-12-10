@@ -14526,8 +14526,8 @@
    "genera": [
     {
      "Car": 14,
-     "Cos": 19,
-     "Des": 17,
+     "Cos": 18,
+     "Des": 18,
      "For": 30,
      "Int": 14,
      "Sag": 15
@@ -14540,7 +14540,7 @@
     {
      "Car": 9,
      "Cos": 18,
-     "Des": 16,
+     "Des": 18,
      "For": 30,
      "Int": 10,
      "Sag": 11
@@ -14550,8 +14550,8 @@
      "variazione a seme fisso: Car +1, Sag −1",
      "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 9) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
-     "Des 16 **letta da ca-dettaglio** — il vincolo batte l'array",
-     "Des 16 **ricavata dall'iniziativa** — il vincolo batte l'array",
+     "Des 18 **letta da ca-dettaglio** — il vincolo batte l'array",
+     "Des 18 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 18 **ricavata da pf 126 su 12 DV** — il vincolo batte l'array",
      "For 30 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
@@ -14566,8 +14566,8 @@
       0
      ],
      "iniziativa": [
-      7,
-      7,
+      8,
+      8,
       0
      ],
      "lotta": [
@@ -14608,8 +14608,8 @@
     "dalla_scheda": [
      {
       "Car": 14,
-      "Cos": 19,
-      "Des": 17,
+      "Cos": 18,
+      "Des": 18,
       "For": 30,
       "Int": 14,
       "Sag": 15
@@ -14622,7 +14622,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 2667,
+    "senza_note": 2795,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {
@@ -14636,11 +14636,11 @@
       "ricavata da pf 126 su 12 DV"
      ],
      "des_da_iniziativa": [
-      16,
+      18,
       "ricavata dall'iniziativa"
      ],
      "des_vincolata": [
-      16,
+      18,
       "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
@@ -14654,8 +14654,8 @@
    "scheda": {
     "attributi": {
      "Car": 14,
-     "Cos": 19,
-     "Des": 17,
+     "Cos": 18,
+     "Des": 18,
      "For": 30,
      "Int": 14,
      "Sag": 15
@@ -14671,7 +14671,7 @@
     "tipo": "Large dragon (half-dragon), Razorfiend 12 DV, LE",
     "ts": [
      12,
-     11,
+     12,
      6
     ]
    }
@@ -14681,11 +14681,11 @@
    "genera": [
     {
      "Car": 14,
-     "Cos": 19,
+     "Cos": 18,
      "Des": 17,
      "For": 30,
      "Int": 14,
-     "Sag": 15
+     "Sag": 16
     },
     [
      "letta dalla riga delle caratteristiche della scheda stessa"
@@ -14763,11 +14763,11 @@
     "dalla_scheda": [
      {
       "Car": 14,
-      "Cos": 19,
+      "Cos": 18,
       "Des": 17,
       "For": 30,
       "Int": 14,
-      "Sag": 15
+      "Sag": 16
      },
      "letta dalla riga delle caratteristiche della scheda stessa"
     ],
@@ -14777,7 +14777,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 2640,
+    "senza_note": 2636,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {
@@ -14809,11 +14809,11 @@
    "scheda": {
     "attributi": {
      "Car": 14,
-     "Cos": 19,
+     "Cos": 18,
      "Des": 17,
      "For": 30,
      "Int": 14,
-     "Sag": 15
+     "Sag": 16
     },
     "bab": 12,
     "composizione_nota": false,
@@ -14827,7 +14827,7 @@
     "ts": [
      12,
      11,
-     6
+     7
     ]
    }
   },
@@ -15087,7 +15087,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 2333,
+    "senza_note": 2508,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {

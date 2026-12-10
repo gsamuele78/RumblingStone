@@ -7,14 +7,14 @@ tipo: Large dragon (half-dragon), Razorfiend 12 DV, LE
 taglia: Grande
 spazio: 3 m
 portata: 3 m
-ca: 24
-ca-dettaglio: (−1 taglia, +3 Des, +12 naturale), contatto 12, colto alla sprovvista 21
+ca: 25
+ca-dettaglio: (−1 taglia, +4 Des, +12 naturale), contatto 13, colto alla sprovvista 21
 pf: 126
 pf-dado: 12d12+48
-ts: Temp +12, Rifl +11, Vol +6
-attributi: For 30 Des 17 Cos 19 Int 14 Sag 15 Car 14
-velocita: 15 m, volare 30 m (media), nuotare 15 m
-iniziativa: +7
+ts: Temp +12, Rifl +12, Vol +6
+attributi: For 30 Des 18 Cos 18 Int 14 Sag 15 Car 14
+velocita: 15 m, scavare 6 m, volare 30 m (media), nuotare 15 m
+iniziativa: +8
 attacchi:
   - Mischia 2 lame d'ala +22 (2d6+10/18-20/×3)
   - Mischia morso +16 (1d8+5)
@@ -24,18 +24,18 @@ voci:
 fonte: ricetta in coda alla scheda: blocco del libro, modello mezzo-drago, SRD 3.5
 ```
 
-**Ricetta (R-228, ADR-0180).** Base: Greenspawn Razorfiend `[Private — Red Hand of Doom, p.119]`, bestia magica Grande di 10 DV e GS 7. Avanzamento per dadi vita dell'SRD 3.5 (Improving Monsters): +2 DV, che da soli non cambiano il GS (+1 ogni 3 DV aggiunti), così i punti ferita non scendono. Modello mezzo-drago blu dell'SRD 3.5 (+2 GS): tipo drago, dadi vita d12, armatura naturale +4, For +8, Cos +2, Int +2, Car +2, volo al doppio della velocità a terra (30 m, manovrabilità media), due artigli e un morso, soffio di elettricità (linea di 18 m, 6d8) e immunità a sonno, paralisi ed elettricità: GS 7 + 2 = 9. Aumento di caratteristica al DV 12: +1 Costituzione. 5 talenti (1 + 1 ogni 3 DV). Oggetto: amuleto dell'armatura naturale +1, che porta la CA a 24.
+**Ricetta (R-228, ADR-0180).** Base: Greenspawn Razorfiend `[Private — Red Hand of Doom, p.119]`, bestia magica Grande di 10 DV e GS 7. Avanzamento per dadi vita dell'SRD 3.5 (Improving Monsters): +2 DV, che da soli non cambiano il GS (+1 ogni 3 DV aggiunti), così i punti ferita non scendono. Modello mezzo-drago blu dell'SRD 3.5 (+2 GS): tipo drago, dadi vita d12, armatura naturale +4, For +8, Cos +2, Int +2, Car +2, volo al doppio della velocità a terra (30 m, manovrabilità media), due artigli e un morso, soffio di elettricità (linea di 18 m, 6d8) e immunità a sonno, paralisi ed elettricità: GS 7 + 2 = 9. Aumento di caratteristica al DV 12: +1 Destrezza. 5 talenti (1 + 1 ogni 3 DV). Oggetto: amuleto dell'armatura naturale +1, che porta la CA a 25.
 
-**Iniziativa** +7 · **Sensi** scurovisione 18 m, visione crepuscolare · **Linguaggi** Comune, Draconico, Infernale
+**Iniziativa** +8 · **Sensi** scurovisione 18 m, visione crepuscolare · **Linguaggi** Comune, Draconico, Infernale
 
-**Difesa** CA 24 (con amuleto dell'armatura naturale +1) (−1 taglia, +3 Des, +12 naturale), contatto 12, colto alla sprovvista 21 · **pf 126** (12d12+48) · **RD** 5/magia · **Immune** sonno, paralisi, elettricità · **TS** Temp +12, Rifl +11, Vol +6
+**Difesa** CA 25 (con amuleto dell'armatura naturale +1) (−1 taglia, +4 Des, +12 naturale), contatto 13, colto alla sprovvista 21 · **pf 126** (12d12+48) · **RD** 5/magia · **Immune** sonno, paralisi, elettricità · **TS** Temp +12, Rifl +12, Vol +6
 
-**Attacco** Vel 15 m, volare 30 m (media), nuotare 15 m · Spazio 3 m, portata 3 m · **Mischia** 2 lame d'ala +22 (2d6+10/18-20/×3), morso +16 (1d8+5) e 2 artigli +16 (1d6+5) · BAB +12; Lotta +26
+**Attacco** Vel 15 m, scavare 6 m, volare 30 m (media), nuotare 15 m · Spazio 3 m, portata 3 m · **Mischia** 2 lame d'ala +22 (2d6+10/18-20/×3), morso +16 (1d8+5) e 2 artigli +16 (1d6+5) · BAB +12; Lotta +26
 
 **Soffio** (Sop) linea di 18 m, una volta al giorno, 6d8 elettricità, Riflessi CD 20 dimezza (10 + 6 + Cos 4)
 
-**Qualità speciali** respirare sott'acqua (Str).
+**Qualità speciali** respirare sott'acqua (Str); scavare 6 m, tratto del drago blu dell'SRD, scelta della casa (Jfs, 10/12, non del modello mezzo-drago).
 
-**Statistiche** For 30 Des 17 Cos 19 Int 14 Sag 15 Car 14 · **Talenti** Schivare, Iniziativa migliorata, Mobilità, Spring Attack, Arma focalizzata (lama d'ala)
+**Statistiche** For 30 Des 18 Cos 18 Int 14 Sag 15 Car 14 · **Talenti** Schivare, Iniziativa migliorata, Mobilità, Spring Attack, Arma focalizzata (lama d'ala)
 
 **Notes**: 1 assegnato a Ozyrrandion/Tower; rimosso se Zalkatar cade (P2A).

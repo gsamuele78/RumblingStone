@@ -34,7 +34,7 @@ fonte: ricetta in coda alla scheda: blocco del libro, modello mezzo-drago, SRD 3
 
 **Soffio** (Sop) cono di 9 m, una volta al giorno, 6d8 freddo, Riflessi CD 19 dimezza (10 + 5 + Cos 4)
 
-**Qualità speciali** respirare sott'acqua (Str).
+**Qualità speciali** respirare sott'acqua (Str); camminare sul ghiaccio (Str, come l'icewalking del drago bianco dell'SRD: arrampicarsi sulle superfici ghiacciate; scelta della casa, Jfs 10/12, non del modello mezzo-drago).
 
 **Statistiche** For 30 Des 17 Cos 18 Int 14 Sag 15 Car 14 · **Talenti** Schivare, Iniziativa migliorata, Mobilità, Spring Attack
 
