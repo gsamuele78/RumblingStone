@@ -1561,3 +1561,252 @@ class CollocaCompleto(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---- R-139, seguito: hook all'avvio, card sotto soglia, registro degli esiti ----
+
+def _modulo():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pr_colloca", SCRIPT)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+class _RadiceColloca:
+    """Una radice finta col piano sintetico, per gli hook e il registro."""
+
+    def setUp(self):
+        self._d = tempfile.TemporaryDirectory()
+        self.addCleanup(self._d.cleanup)
+        self.radice = Path(self._d.name)
+        (self.radice / "plans").mkdir()
+        (self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(piano_colloca(), encoding="utf-8")
+        self.marcatori = self.radice / "marcatori"
+        self.m = _modulo()
+        self.m.RADICE = self.radice
+
+    def registro(self):
+        f = self.radice / "plans" / "colloca-esiti.jsonl"
+        return [json.loads(r) for r in f.read_text(encoding="utf-8").splitlines()] if f.exists() else []
+
+    def hook(self, prompt, sessione="s1", **kw):
+        import contextlib
+        import io
+        ev = json.dumps({"prompt": prompt, "session_id": sessione})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = self.m.esegui_hook_prompt(ev, self.radice, marcatori=self.marcatori, **kw)
+        return rc, out.getvalue()
+
+
+class CollocaCard(unittest.TestCase):
+    """La card sotto soglia: testo e JSON per il coordinatore, senza postare niente."""
+
+    def test_card_nel_json_solo_sotto_soglia(self):
+        dubbia = json.loads(esegui_colloca(piano_colloca(), "--colloca", "PDF città", "--json").stdout)
+        self.assertEqual(dubbia["azione"], "card")
+        c = dubbia["card"]
+        self.assertEqual(c["consigliata"]["ondata"], dubbia["padre"]["ondata"])
+        self.assertGreaterEqual(len(c["opzioni"]), 2)
+        self.assertEqual([o["consigliata"] for o in c["opzioni"]].count(True), 1)
+        self.assertTrue(all(0 <= o["probabilita"] <= 1 for o in c["opzioni"] if o.get("ondata")))
+        self.assertIn(c["consigliata"]["nodo_padre"], {"R-001", "R-002", "R-003", "R-004", "R-005", "R-006"})
+        sicura = json.loads(esegui_colloca(piano_colloca(), "--colloca", "esportare la mappa in render SVG dal contratto JSON", "--json").stdout)
+        self.assertNotIn("card", sicura)
+
+    def test_colloca_card_testo(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "PDF città", "--colloca-card")
+        self.assertEqual(r.returncode, 3, r.stdout)
+        self.assertIn("Consigliata:", r.stdout)
+        self.assertIn("CONSIGLIATA", r.stdout)
+        self.assertIn("ondata A", r.stdout)
+        self.assertIn("ondata B", r.stdout)
+        sopra = esegui_colloca(piano_colloca(), "--colloca", "esportare la mappa in render SVG dal contratto JSON", "--colloca-card")
+        self.assertEqual(sopra.returncode, 0)
+        self.assertIn("nessuna card", sopra.stdout)
+
+    def test_card_senza_parole_note(self):
+        e = json.loads(esegui_colloca(piano_colloca(), "--colloca", "zzzz qqqq", "--json").stdout)
+        self.assertEqual(e["card"]["opzioni"][0]["ondata"], None)
+        self.assertIsNone(e["card"]["consigliata"])
+
+
+class CollocaRegistro(_RadiceColloca, unittest.TestCase):
+    def test_richiesta_breve_toglie_i_dati_personali(self):
+        b = self.m.richiesta_breve("scrivi a mario.rossi@example.com e guarda https://x.it/a?b=1 @jfs card cmsg_019sykApdKEBBe8D "
+                                   "chiama 3331234567 per aggiungere il render della mappa in modo che la cosa sia fatta bene ok")
+        for x in ("@", "http", "cmsg_", "3331234567"):
+            self.assertNotIn(x, b)
+        self.assertLessEqual(len(b.split()), 12)
+        self.assertLessEqual(len(b), 100)
+
+    def test_registra_accoda_e_non_duplica(self):
+        e = self.m.colloca("render SVG della mappa tattica", *self._piano())
+        a = self.m.registra_colloca(e, self.radice, "2026-12-10")
+        b = self.m.registra_colloca(e, self.radice, "2026-12-10")
+        self.assertEqual(a, b)
+        righe = self.registro()
+        self.assertEqual(len(righe), 1)
+        r = righe[0]
+        self.assertEqual((r["modo"], r["proposta"], r["azione"], r["esito_reale"]), ("base", "A", "suggerito", None))
+        self.assertEqual(set(r), {"id", "data", "richiesta", "modo", "proposta", "probabilita", "fiducia", "azione", "esito_reale"})
+
+    def _piano(self):
+        t = (self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8")
+        punti = self.m.leggi(t)
+        ond = self.m.ondate_del_testo(t)
+        return punti, ond, self.m.titoli_ondate(t)
+
+    def _scrivi(self, righe):
+        (self.radice / "plans" / "colloca-esiti.jsonl").write_text("\n".join(json.dumps(r) for r in righe) + "\n", encoding="utf-8")
+
+    def test_esiti_percentuale(self):
+        def rec(i, prop, az, es=None):
+            return {"id": i, "data": "2026-12-10", "richiesta": "x", "modo": "base", "proposta": prop,
+                    "probabilita": 0.7, "fiducia": 0.5, "azione": az, "esito_reale": es}
+        self._scrivi([rec("C-1", "A", "suggerito", "A"), rec("C-2", "B", "suggerito"), rec("C-3", "C", "suggerito"),
+                      rec("C-4", "A", "card", "B"), rec("C-5", "B", "card"),
+                      {"id": "C-2", "esito_reale": "A", "data": "2026-12-11"}, {"id": "C-3", "esito_reale": "C", "data": "2026-12-11"}])
+        s = self.m.esiti_colloca(self.radice)
+        self.assertEqual((s["automatiche"], s["automatiche_con_esito"], s["automatiche_giuste"]), (3, 3, 2))
+        self.assertAlmostEqual(s["percentuale"], 2 / 3)
+        self.assertEqual((s["card"], s["card_con_esito"], s["card_consigliata_giusta"]), (2, 1, 0))
+        self.assertEqual(s["senza_esito"], 1)
+
+    def test_esiti_senza_registro_o_senza_esiti(self):
+        s = self.m.esiti_colloca(self.radice)
+        self.assertEqual((s["automatiche"], s["percentuale"]), (0, None))
+        self.assertIn("nessuna collocazione registrata", self.m.testo_esiti_colloca(s))
+        self._scrivi([{"id": "C-1", "data": "d", "richiesta": "x", "modo": "base", "proposta": "A", "probabilita": 0.5,
+                       "fiducia": 0.5, "azione": "suggerito", "esito_reale": None}])
+        t = self.m.testo_esiti_colloca(self.m.esiti_colloca(self.radice))
+        self.assertIn("nessun esito ancora", t)
+
+    def test_righe_rotte_si_saltano(self):
+        f = self.radice / "plans" / "colloca-esiti.jsonl"
+        f.write_text("non json\n" + json.dumps({"id": "C-1", "data": "d", "richiesta": "x", "modo": "base", "proposta": "A",
+                     "probabilita": 0.5, "fiducia": 0.5, "azione": "suggerito", "esito_reale": "A"}) + "\n\n", encoding="utf-8")
+        self.assertEqual(self.m.esiti_colloca(self.radice)["automatiche_giuste"], 1)
+
+    def test_cli_esito_e_esiti(self):
+        piano = self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
+        def cli(*args):
+            return subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--oggi", "2026-12-10", *args],
+                                  capture_output=True, text=True, timeout=60)
+        e = self.m.colloca("render SVG della mappa tattica", *self._piano())
+        i = self.m.registra_colloca(e, self.radice, "2026-12-10")
+        r = cli("--colloca-esito", "C-nonesiste", "A")
+        self.assertEqual(r.returncode, 2)
+        self.assertEqual(cli("--colloca-esito", i, "Z").returncode, 2)
+        before = piano.read_text(encoding="utf-8")
+        self.assertEqual(cli("--colloca-esito", i, "R-004").returncode, 0)  # un nodo si risolve nella sua ondata (B)
+        self.assertEqual(piano.read_text(encoding="utf-8"), before)  # il piano non si tocca
+        j = json.loads(cli("--colloca-esiti", "--json").stdout)
+        self.assertEqual((j["automatiche_con_esito"], j["automatiche_giuste"], j["percentuale"]), (1, 0, 0.0))
+        self.assertEqual(cli("--colloca-esito", i, "A").returncode, 0)  # l'ultimo esito vince
+        r = cli("--colloca-esiti")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("100%", r.stdout)
+
+
+class CollocaHook(_RadiceColloca, unittest.TestCase):
+    RICHIESTA = "vorrei esportare la mappa in render SVG dal contratto JSON per il tavolo"
+
+    def test_sopra_soglia_suggerisce_e_registra(self):
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(rc, 0)
+        d = json.loads(out)["hookSpecificOutput"]
+        self.assertEqual(d["hookEventName"], "UserPromptSubmit")
+        c = d["additionalContext"]
+        self.assertIn("ondata A", c)
+        self.assertIn("R-011", c)
+        self.assertIn("non scrive", c.lower())
+        self.assertIn("--colloca-esito", c)
+        r = self.registro()
+        self.assertEqual((len(r), r[0]["azione"], r[0]["proposta"], r[0]["modo"]), (1, "suggerito", "A", "base"))
+
+    def test_non_scrive_il_piano(self):
+        piano = self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
+        prima = piano.read_text(encoding="utf-8")
+        self.hook(self.RICHIESTA)
+        self.assertEqual(piano.read_text(encoding="utf-8"), prima)
+
+    def test_una_volta_per_thread(self):
+        self.assertNotEqual(self.hook(self.RICHIESTA)[1], "")
+        self.assertEqual(self.hook(self.RICHIESTA, "s1"), (0, ""))
+        self.assertEqual(len(self.registro()), 1)
+        self.assertNotEqual(self.hook("il PDF del booklet con la copertina e i font", "s2")[1], "")
+
+    def test_sotto_soglia_dice_che_serve_una_card(self):
+        rc, out = self.hook("vorrei un PDF della città da stampare")
+        self.assertEqual(rc, 0)
+        c = json.loads(out)["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("dubbia", c)
+        self.assertIn("--colloca-card", c)
+        self.assertEqual(self.registro()[0]["azione"], "card")
+
+    def test_non_disturba(self):
+        for p in ("ok", "sì procedi pure", "/lavoro-in-corso", "continua con il nodo R-003 come detto prima sul piano",
+                  "zzzz qqqq wwww eeee rrrr tttt"):
+            self.assertEqual(self.hook(p, "x" + p[:3]), (0, ""), p)
+
+    def test_errori_non_bloccano(self):
+        self.assertEqual(self.m.esegui_hook_prompt("non json", self.radice, marcatori=self.marcatori), 0)
+        self.assertEqual(self.m.esegui_hook_prompt('{"prompt": 5}', self.radice, marcatori=self.marcatori), 0)
+        with tempfile.TemporaryDirectory() as d:  # senza piano
+            self.assertEqual(self.m.esegui_hook_prompt(json.dumps({"prompt": self.RICHIESTA}), Path(d), marcatori=Path(d) / "m"), 0)
+
+    def test_timeout_esce_zero_e_non_marca(self):
+        import time as _t
+        vero = self.m.colloca
+        self.m.colloca = lambda *a, **k: _t.sleep(5)
+        try:
+            t0 = _t.perf_counter()
+            rc, out = self.hook(self.RICHIESTA, "lento", timeout=0.2)
+            self.assertLess(_t.perf_counter() - t0, 3)
+        finally:
+            self.m.colloca = vero
+        self.assertEqual((rc, out), (0, ""))
+        self.assertEqual(self.registro(), [])
+
+    def test_interruttori(self):
+        self.m.HOOK_COLLOCA_AZIONE = "spento"
+        self.assertEqual(self.hook(self.RICHIESTA, "a"), (0, ""))
+        self.m.HOOK_COLLOCA_AZIONE = "suggerisce"
+        os.environ["PIANO_RIPRESA_OFF"] = "1"
+        try:
+            self.assertEqual(self.hook(self.RICHIESTA, "b"), (0, ""))
+        finally:
+            del os.environ["PIANO_RIPRESA_OFF"]
+        os.environ["COLLOCA_HOOK"] = "spento"
+        try:
+            self.assertEqual(self.hook(self.RICHIESTA, "c"), (0, ""))
+        finally:
+            del os.environ["COLLOCA_HOOK"]
+        self.assertEqual(self.registro(), [])
+
+    def test_valore_sconosciuto_della_costante_non_scrive(self):
+        self.m.HOOK_COLLOCA_AZIONE = "scrive"  # riservato: oggi non esiste, e non deve scrivere nel piano
+        self.assertEqual(self.hook(self.RICHIESTA, "d"), (0, ""))
+
+    def test_cli_hook_prompt(self):
+        ev = json.dumps({"prompt": self.RICHIESTA, "session_id": "cli"})
+        r = subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--hook-prompt"], input=ev,
+                           capture_output=True, text=True, timeout=60, env={**os.environ, "TMPDIR": str(self.radice)})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("ondata A", json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"])
+        r = subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--hook-prompt"], input="rotto",
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual((r.returncode, r.stdout), (0, ""))
+
+    def test_il_registro_non_ha_dati_personali(self):
+        self.hook("scrivi a mario.rossi@example.com sul render SVG della mappa tattica https://x.it/q @jfs card cmsg_019sykApdKEBBe8D")
+        riga = json.dumps(self.registro())
+        for x in ("@", "http", "cmsg_"):
+            self.assertNotIn(x, riga)
+
+    def test_settings_registra_l_hook(self):
+        s = json.loads((REPO / ".claude" / "settings.json").read_text(encoding="utf-8"))
+        cmds = [h["command"] for g in s["hooks"]["UserPromptSubmit"] for h in g["hooks"]]
+        self.assertTrue(any("piano_ripresa.py" in c and "--hook-prompt" in c for c in cmds), cmds)

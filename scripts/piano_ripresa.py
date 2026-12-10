@@ -79,6 +79,24 @@ precisione 0,80) che `--colloca-misura` stampa, con i coefficienti di Platt e il
 anche il confronto a paia col base (AURC, IC95 bootstrap, test del segno). I confini del tipo non sono misurati.
 Perché è fatto così: ADR-0180 e docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md.
 
+Il seguito di R-139 (tre pezzi, nessuno scrive nel piano):
+  --hook-prompt            evento UserPromptSubmit (`.claude/settings.json`): alla prima richiesta di un thread chiama `colloca` in
+                           modo base e, se il piano dice dove entra, SUGGERISCE ondata, tipo e prossimo id (additionalContext);
+                           sotto soglia dice che serve una card. Una volta per thread (marcatore per session_id in /tmp), muto su
+                           «ok», «/comando» e testi che citano già un nodo, timeout `HOOK_COLLOCA_TIMEOUT`, esce SEMPRE 0. La
+                           costante `HOOK_COLLOCA_AZIONE` («suggerisce», o «spento») è l'interruttore per cambiare in futuro:
+                           «scrive» è riservato e oggi vale spento; `COLLOCA_HOOK=spento`, `PIANO_RIPRESA_OFF=1` o `.piano-off` lo
+                           spengono senza toccare il codice. La scelta di Jfs sulla card resta aperta: oggi solo suggerisce.
+  --colloca "T" --colloca-card   la card di scelta per l'esito dubbio (uscita 3): le prime ondate possibili con la probabilità
+                           stimata, il nodo padre più vicino come consigliata; con --json la card (campo `card` anche nel --json
+                           di --colloca). Non posta niente: lo fa il coordinatore.
+  --colloca-registra       con --colloca: accoda la collocazione a `plans/colloca-esiti.jsonl` (l'hook lo fa sempre). Una riga
+                           per richiesta, forma breve senza indirizzi, link, @nome, id di card e numeri lunghi (repo pubblico).
+  --colloca-esito ID ONDATA   registra l'ondata davvero scelta (lettera, o R-nnn) quando il nodo nasce; l'ultima vince; esce 2 se
+                           l'id o l'ondata non esistono. Il registro è solo in coda (jsonl).
+  --colloca-esiti [--json] la percentuale di collocazioni automatiche giuste (proposta contro ondata scelta, solo con esito noto),
+                           le card e i senza esito; la riga per il riepilogo del lunedì (job `lunedi` di piano.yml).
+
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
 `--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile
@@ -94,12 +112,14 @@ import argparse
 import datetime as dt
 import difflib
 import graphlib
+import hashlib
 import json
 import math
 import os
 import random
 import re
 import shutil
+import signal
 import statistics
 import time
 from collections import Counter
@@ -1794,6 +1814,232 @@ def misura_mensile(punti: list[dict], oggi: dt.date, titoli: list[str] | None) -
     return f"{oggi.strftime('%Y-%m')} · pezzi persi emersi dalla riconciliazione: {len(persi)} · punti oltre {SOGLIA_ETA} giorni: {scaduti} · punti: {len(punti)}"
 
 
+# ---- R-139, seguito: hook all'avvio del thread, card sotto soglia, registro degli esiti ----
+# L'hook (`--hook-prompt`, UserPromptSubmit) SUGGERISCE soltanto: non scrive mai nel piano. Per cambiare in futuro si cambia
+# questa costante (o, per spegnerlo senza toccare il codice, `COLLOCA_HOOK=spento`, `PIANO_RIPRESA_OFF=1` o il file `.piano-off`).
+# Valori: «suggerisce» (oggi, la versione consigliata nella card di Jfs, ancora senza risposta) e «spento». Un terzo valore,
+# «scrive» (aggiungere il nodo da sé), è RISERVATO: non esiste, e un valore sconosciuto vale «spento», mai «scrive».
+HOOK_COLLOCA_AZIONE = "suggerisce"
+HOOK_COLLOCA_MODO = "base"      # il completo costa ~30 s: nell'hook solo il base (0,13 s); cambiarlo vuole un timeout più alto
+HOOK_COLLOCA_TIMEOUT = 5.0      # secondi: scaduti, l'hook esce 0 in silenzio e non marca il thread
+HOOK_COLLOCA_MIN_PAROLE = 5     # sotto, il testo non è una richiesta («ok», «procedi»): niente suggerimento
+REGISTRO_COLLOCA = Path("plans") / "colloca-esiti.jsonl"
+RE_DATI_PERSONALI = re.compile(r"https?://\S+|\S+@\S+|@\w+|cmsg_\w+|\b\d{6,}\b")
+
+
+def richiesta_breve(testo: str, parole: int = 12, massimo: int = 100) -> str:
+    """La richiesta in forma breve per il registro, che sta in un repo pubblico: via indirizzi, link, @nome, id di card e
+    numeri lunghi; al più 12 parole e 100 caratteri. I nomi propri scritti in chiaro non si riconoscono: restano."""
+    pulito = RE_DATI_PERSONALI.sub(" ", testo)
+    return " ".join(pulito.split()[:parole])[:massimo].strip()
+
+
+def _leggi_registro_colloca(radice: Path) -> list[dict]:
+    f = radice / REGISTRO_COLLOCA
+    if not f.is_file():
+        return []
+    righe = []
+    for r in f.read_text(encoding="utf-8").splitlines():
+        try:
+            d = json.loads(r)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get("id"):
+            righe.append(d)
+    return righe
+
+
+def registra_colloca(e: dict, radice: Path, oggi: str) -> str:
+    """Accoda la collocazione al registro (jsonl, solo in coda) e dà l'id; la stessa richiesta breve nello stesso giorno
+    non si ripete. `esito_reale` resta vuoto finché il nodo non nasce (`--colloca-esito`). Non tocca il piano."""
+    breve = richiesta_breve(e["richiesta"])
+    i = "C-" + hashlib.sha1(f"{oggi}|{breve}".encode("utf-8")).hexdigest()[:8]
+    if any(r["id"] == i and "richiesta" in r for r in _leggi_registro_colloca(radice)):
+        return i
+    f = radice / REGISTRO_COLLOCA
+    f.parent.mkdir(parents=True, exist_ok=True)
+    riga = {"id": i, "data": oggi, "richiesta": breve, "modo": e["modo"], "proposta": (e.get("padre") or {}).get("ondata"),
+            "probabilita": e["probabilita"], "fiducia": e["fiducia"],
+            "azione": "suggerito" if e["azione"] == "aggiungi" else "card", "esito_reale": None}
+    with f.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(riga, ensure_ascii=False) + "\n")
+    return i
+
+
+def registra_esito_colloca(radice: Path, i: str, ondata: str, oggi: str) -> bool:
+    """Accoda l'ondata davvero scelta per la collocazione `i`; l'ultima vince. False se l'id non c'è."""
+    if not any(r["id"] == i and "richiesta" in r for r in _leggi_registro_colloca(radice)):
+        return False
+    with (radice / REGISTRO_COLLOCA).open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"id": i, "esito_reale": ondata, "data": oggi}, ensure_ascii=False) + "\n")
+    return True
+
+
+def esiti_colloca(radice: Path) -> dict:
+    """La percentuale di collocazioni automatiche giuste: la proposta contro l'ondata davvero scelta (ultimo esito per id).
+    Conta solo quelle con l'esito noto; le card sono a parte (la consigliata coincide con la scelta?)."""
+    voci: dict[str, dict] = {}
+    for r in _leggi_registro_colloca(radice):
+        if "richiesta" in r:
+            voci.setdefault(r["id"], dict(r))
+        elif r["id"] in voci:
+            voci[r["id"]]["esito_reale"] = r.get("esito_reale")
+    auto = [v for v in voci.values() if v.get("azione") == "suggerito"]
+    card = [v for v in voci.values() if v.get("azione") == "card"]
+    a_noti = [v for v in auto if v.get("esito_reale")]
+    c_noti = [v for v in card if v.get("esito_reale")]
+    giuste = sum(1 for v in a_noti if v["proposta"] == v["esito_reale"])
+    return {"automatiche": len(auto), "automatiche_con_esito": len(a_noti), "automatiche_giuste": giuste,
+            "percentuale": (giuste / len(a_noti)) if a_noti else None,
+            "card": len(card), "card_con_esito": len(c_noti),
+            "card_consigliata_giusta": sum(1 for v in c_noti if v["proposta"] == v["esito_reale"]),
+            "senza_esito": len(voci) - len(a_noti) - len(c_noti)}
+
+
+def testo_esiti_colloca(s: dict) -> str:
+    if not s["automatiche"] and not s["card"]:
+        return "colloca: nessuna collocazione registrata"
+    if s["percentuale"] is None:
+        riga = f"collocate in automatico giuste: nessun esito ancora ({s['automatiche']} collocazioni automatiche)"
+    else:
+        riga = (f"collocate in automatico giuste: {s['percentuale']:.0%} ({s['automatiche_giuste']} su "
+                f"{s['automatiche_con_esito']} con esito noto, {s['automatiche']} automatiche in tutto)")
+    riga += f" · card {s['card']} (esito noto {s['card_con_esito']}, consigliata giusta {s['card_consigliata_giusta']})"
+    return riga + f" · senza esito ancora {s['senza_esito']}"
+
+
+def card_colloca(e: dict) -> dict | None:
+    """Il testo di una card di scelta per una collocazione dubbia (uscita 3): una scelta, spiegata in parole chiare, con le
+    ondate possibili (l'insieme conformale, almeno due) e le loro probabilità stimate, e come consigliata il nodo padre più
+    vicino. Non posta niente: lo usa il coordinatore. Sopra la soglia non c'è card (None)."""
+    if e["azione"] != "card":
+        return None
+    breve = richiesta_breve(e["richiesta"])
+    if not e["padre"]:
+        testo = (f"Dove va la richiesta «{breve}»? Nessuna parola della richiesta compare nel piano, quindi non c'è una posizione "
+                 "da proporre. Serve che tu la collochi a parole.")
+        return {"titolo": "Dove entra questa richiesta nel piano", "domanda": testo, "opzioni": [
+                {"ondata": None, "etichetta": "la colloco io a parole", "consigliata": False}], "consigliata": None, "testo": testo}
+    cost = COSTANTI_COLLOCA[e["modo"]]
+    pos = {x["ondata"]: x for x in e["posizioni"]}
+    prime = [x["ondata"] for x in e["posizioni"]]  # le prime tre posizioni, per punteggio
+    ordine = [o for o in prime if o in e["ondate_possibili"]]
+    for o in prime:
+        if len(ordine) >= 2:
+            break
+        if o not in ordine:
+            ordine.append(o)
+    altre = [o for o in e["ondate_possibili"] if o not in prime]  # possibili ma oltre la terza: dette, non proposte
+    opzioni = []
+    for k, o in enumerate(ordine):
+        x = pos.get(o, {"titolo_ondata": "", "nodo_piu_vicino": None})
+        opzioni.append({"ondata": o, "titolo_ondata": x["titolo_ondata"], "nodo_padre": x["nodo_piu_vicino"],
+                        "probabilita": round(_platt(e["punteggi"].get(o, 0.0), cost["platt_a"], cost["platt_b"]), 2),
+                        "quota": round(e["punteggi"].get(o, 0.0), 2), "consigliata": k == 0})
+    opzioni.append({"ondata": None, "etichetta": "nessuna di queste: la colloco io a parole", "consigliata": False})
+    c = opzioni[0]
+    consigliata = {"ondata": c["ondata"], "nodo_padre": c["nodo_padre"],
+                   "etichetta": f"sotto {c['nodo_padre']}, ondata {c['ondata']} {c['titolo_ondata']}".strip()}
+    r = [f"Dove entra nel piano la richiesta «{breve}»?",
+         f"Il calcolo non è abbastanza sicuro (fiducia {e['fiducia']:.2f}, soglia {e['soglia']:.2f}, modo {e['modo']}): due o più "
+         "ondate sono plausibili. Scegli una posizione; la probabilità è una stima, non una garanzia."]
+    for n, o in enumerate(opzioni, 1):
+        if o["ondata"] is None:
+            r.append(f"  {n}. {o['etichetta']}")
+        else:
+            r.append(f"  {n}. ondata {o['ondata']} {o['titolo_ondata']} · probabilità stimata {o['probabilita']:.0%} · "
+                     f"accanto a {o['nodo_padre']}" + (" · CONSIGLIATA" if o["consigliata"] else ""))
+    if altre:
+        r.append(f"Anche possibili, ma meno vicine: {', '.join(altre)}.")
+    r.append(f"Consigliata: {consigliata['etichetta']}. Il numero libero nel piano è {e['prossimo_id']} (controllare le PR aperte).")
+    return {"titolo": "Dove entra questa richiesta nel piano", "domanda": r[0], "opzioni": opzioni,
+            "consigliata": consigliata, "altre_ondate": altre, "testo": "\n".join(r)}
+
+
+class _Scaduto(Exception):
+    pass
+
+
+def _con_timeout(secondi: float, f, *a):
+    """Esegue f(*a) con un timer di sistema (solo Unix, solo thread principale); senza il timer lo esegue e basta."""
+    def scatta(_s, _f):
+        raise _Scaduto()
+    try:
+        vecchio = signal.signal(signal.SIGALRM, scatta)
+        signal.setitimer(signal.ITIMER_REAL, secondi)
+    except (ValueError, AttributeError, OSError):
+        return f(*a)
+    try:
+        return f(*a)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, vecchio)
+
+
+def _marcatori_default() -> Path:
+    import tempfile
+    return Path(tempfile.gettempdir()) / "piano-colloca"
+
+
+def esegui_hook_prompt(grezzo: str, radice: Path | None = None, marcatori: Path | None = None,
+                       timeout: float | None = None) -> int:
+    """UserPromptSubmit (R-139): alla prima richiesta di un thread chiama `colloca` (modo base) e, se il piano dice dove
+    entra, SUGGERISCE all'agente ondata e prossimo id (additionalContext). Mai scrive nel piano; accoda solo la riga del
+    registro degli esiti. Una volta per thread (marcatore per session_id), silenzioso su «ok», comandi «/x» e testi che
+    citano già un nodo. Esce 0 sempre: un errore, un timeout o un piano illeggibile lasciano il thread libero."""
+    radice = radice or RADICE
+    try:
+        azione = os.environ.get("COLLOCA_HOOK") or HOOK_COLLOCA_AZIONE
+        if azione != "suggerisce" or spento():
+            return 0
+        ev = json.loads(grezzo)
+        prompt = ev.get("prompt") if isinstance(ev, dict) else None
+        if not isinstance(prompt, str):
+            return 0
+        prompt = re.sub(r"<system-reminder[^>]*>.*?</system-reminder[^>]*>", " ", prompt, flags=re.S).strip()
+        if prompt.startswith("/") or len(prompt.split()) < HOOK_COLLOCA_MIN_PAROLE or RE_ID.search(prompt):
+            return 0
+        sessione = re.sub(r"[^\w.-]", "_", str(ev.get("session_id") or "senza-sessione"))[:80]
+        marcatori = marcatori or _marcatori_default()
+        marcatore = marcatori / sessione
+        if marcatore.exists():
+            return 0
+        testo = (radice / PIANO).read_text(encoding="utf-8")
+        punti, ondate = leggi(testo), ondate_del_testo(testo)
+        if not punti:
+            return 0
+        t = prompt[:1200]
+        e = _con_timeout(HOOK_COLLOCA_TIMEOUT if timeout is None else timeout, colloca, t, punti, ondate,
+                         titoli_ondate(testo), None, HOOK_COLLOCA_MODO)
+        try:
+            marcatori.mkdir(parents=True, exist_ok=True)
+            marcatore.write_text("", encoding="utf-8")
+        except OSError:
+            pass
+        if not e["padre"]:
+            return 0
+        i = registra_colloca(e, radice, dt.date.today().isoformat())
+        comando = f"python3 scripts/piano_ripresa.py --colloca-esito {i} <ondata o R-nnn>"
+        if e["azione"] == "aggiungi":
+            msg = (f"Collocazione automatica (R-139, modo {e['modo']}): la richiesta somiglia all'ondata {e['padre']['ondata']} "
+                   f"«{e['padre']['titolo']}» ({e['tipo']}), probabilità stimata {e['probabilita']:.0%}, sopra la soglia "
+                   f"{e['soglia']:.2f}. Se il lavoro è nuovo, il punto entra sotto quell'ondata; numero libero nel piano: "
+                   f"{e['prossimo_id']} (controlla le PR aperte, che prenotano numeri non ancora nel piano). È un suggerimento: "
+                   f"non scrive il piano. Quando il nodo nasce, registra l'ondata scelta: `{comando}`.")
+        else:
+            msg = (f"Collocazione dubbia (R-139, modo {e['modo']}): fiducia {e['fiducia']:.2f} sotto la soglia {e['soglia']:.2f}; "
+                   f"ondate possibili {', '.join(e['ondate_possibili']) or e['padre']['ondata']}. Non aggiungere il nodo da te: "
+                   "chiedi al coordinatore una card (il testo lo dà `python3 scripts/piano_ripresa.py --colloca \"<richiesta>\" "
+                   f"--colloca-card`). Quando la scelta c'è, registrala: `{comando}`.")
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": msg}},
+                         ensure_ascii=False))
+    except _Scaduto:
+        print("piano_ripresa: colloca troppo lento, hook saltato", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001 — un hook rotto non ferma il thread
+        print(f"piano_ripresa: errore interno dell'hook colloca ({type(exc).__name__}: {exc})", file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--piano", default=str(PIANO))
@@ -1834,6 +2080,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
     ap.add_argument("--colloca", default=None, metavar="TESTO",
                     help="dove entra una richiesta nuova: ondata, tipo, fiducia (modo base o completo, soglia misurata; R-139). Esce 0 sopra la soglia, 3 sotto")
+    ap.add_argument("--colloca-card", action="store_true",
+                    help="con --colloca: il testo della card di scelta se l'esito è dubbio (uscita 3), altrimenti «nessuna card» (uscita 0); "
+                         "con --json la card in JSON. Non posta niente")
+    ap.add_argument("--colloca-registra", action="store_true",
+                    help="con --colloca: accoda la collocazione a plans/colloca-esiti.jsonl (l'hook lo fa da sé); scrive solo lì")
+    ap.add_argument("--colloca-esito", nargs=2, metavar=("ID", "ONDATA"),
+                    help="registra l'ondata davvero scelta (lettera, o un R-nnn che si risolve nella sua ondata) per la collocazione ID")
+    ap.add_argument("--colloca-esiti", action="store_true",
+                    help="la percentuale di collocazioni automatiche giuste (proposta contro ondata scelta), per il riepilogo del lunedì")
+    ap.add_argument("--hook-prompt", action="store_true",
+                    help="evento UserPromptSubmit su stdin: alla prima richiesta del thread suggerisce ondata e prossimo id (modo base, "
+                         "timeout, esce sempre 0, mai scrive nel piano; costante HOOK_COLLOCA_AZIONE)")
     ap.add_argument("--colloca-misura", action="store_true",
                     help="misura --colloca sul piano (leave-one-out) col modo scelto; con il completo aggiunge il confronto col base")
     ap.add_argument("--colloca-modo", default="auto", choices=MODI_COLLOCA,
@@ -1851,6 +2109,8 @@ def main(argv: list[str] | None = None) -> int:
     global RADICE
     if a.radice:
         RADICE = Path(a.radice).resolve()
+    if a.hook_prompt:
+        return esegui_hook_prompt(sys.stdin.read(), RADICE)
     f = RADICE / a.piano
     if not f.is_file():
         print(f"piano_ripresa: {a.piano} non esiste", file=sys.stderr)
@@ -1947,6 +2207,25 @@ def main(argv: list[str] | None = None) -> int:
             esito = "PRONTO" if x["pronto"] else "fermo"
             print(f"{x['nodo']} {x['da']} → {x['a']}: {esito}" + ("" if x["pronto"] else " · " + "; ".join(x["motivi"])))
         return 0
+    if a.colloca_esiti:
+        r = esiti_colloca(RADICE)
+        print(json.dumps(r, ensure_ascii=False, indent=2) if a.json else testo_esiti_colloca(r))
+        return 0
+    if a.colloca_esito:
+        i, o = a.colloca_esito
+        ond = radice_ondata(next(p for p in punti if p["id"] == o), {p["id"]: p for p in punti}, ondate) \
+            if o in {p["id"] for p in punti} else o
+        if ond not in ondate:
+            print(f"piano_ripresa: «{o}» non è un'ondata né un nodo del piano (ondate: {', '.join(sorted(ondate))})", file=sys.stderr)
+            return 2
+        if not registra_esito_colloca(RADICE, i, ond, oggi.isoformat()):
+            print(f"piano_ripresa: la collocazione {i} non è nel registro ({REGISTRO_COLLOCA})", file=sys.stderr)
+            return 2
+        print(f"{i}: ondata scelta {ond}")
+        return 0
+    if (a.colloca_card or a.colloca_registra) and a.colloca is None:
+        print("piano_ripresa: --colloca-card e --colloca-registra vogliono --colloca \"testo\"", file=sys.stderr)
+        return 2
     if a.colloca is not None or a.colloca_misura:
         modo, motivo = scegli_modo_colloca(a.colloca_modo)
         if not modo:
@@ -1965,7 +2244,16 @@ def main(argv: list[str] | None = None) -> int:
         e["modo_richiesto"] = a.colloca_modo
         if motivo:
             e["ripiego"] = motivo
-        print(json.dumps(e, ensure_ascii=False, indent=2) if a.json else testo_colloca(e))
+        card = card_colloca(e)
+        if card:
+            e["card"] = card
+        if a.colloca_registra:
+            e["id_registro"] = registra_colloca(e, RADICE, oggi.isoformat())
+        if a.colloca_card:
+            print((json.dumps(card, ensure_ascii=False, indent=2) if a.json else card["testo"]) if card
+                  else ("null" if a.json else "nessuna card: la collocazione è sopra la soglia"))
+        else:
+            print(json.dumps(e, ensure_ascii=False, indent=2) if a.json else testo_colloca(e))
         print(f"colloca: {time.perf_counter() - t0:.1f} s", file=sys.stderr)
         return 0 if e["azione"] == "aggiungi" else 3
     if a.colloca_misura:
