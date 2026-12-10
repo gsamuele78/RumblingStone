@@ -129,6 +129,24 @@ In quest'ordine, ognuno come PR a parte, dopo il via di Jfs:
    conti a mano come quelli di questo file.
 3. Badge da 12 a 4 (fatto, per scelta di Jfs; vedi «I dodici badge»).
 
+## Dopo il taglio (2026-12-10)
+
+Misurato con `python3 scripts/misura_documentazione.py` prima e dopo:
+
+| | Prima (main f1ca5601) | Dopo |
+|---|---|---|
+| Righe del README | 304 | 243 |
+| Link rotti nei tre documenti d'ingresso | 0 | 0 |
+| Debito di struttura | 105 (tetto 106) | 105 (tetto 106) |
+| Pagine di `docs/` | 35 | 36 |
+
+Passo 1: il cruscotto del lavoro rimasto è in `docs/reference/LAVORO-RIMASTO.md`.
+Passo 2: personaggi e PNG sono in `docs/reference/LA-CAMPAGNA.md`. La tabella
+degli archi è rimasta nel README: spostata, faceva salire il debito da 105 a
+115, perché `documentazione_allineata.py` vuole nel README il nome di ogni
+cartella d'arco. Il README non arriva alle circa 150 righe della card; il resto
+è una scelta di norma da portare a Jfs.
+
 Limiti dichiarati: i quattro README di confronto sono di prodotto o libreria,
 non di campagna; nessun repo di campagna D&D è stato letto.
 
