@@ -4604,4 +4604,5 @@ repo scritto con altre parole.
 - **Origine:** card di Jfs del 9/12 19:06 UTC («Lascialo spento», cmsg_019sykApdKEBBe8D8NJyiFEG7HgBpZ2iHMMLMp7SWed45n) e richiesta del coordinatore del 10/12.
 - **Testo:** i criteri del nodo sono 3/3 su main 3855eff7. Il Visto è scritto con `piano_ripresa.py --visto R-126 685 79091bad`, a mano: la #685 è unita (79091bad, 10/12) ma il suo nodo era ancora aperto per la card, quindi il job `visto` non aveva niente da chiudere. Il permesso resta spento; le PR del piano le apre la App `rumblingstone-piano[bot]`.
 - **Misura:** `stato_compito.py calcola R-126 --esegui` 100% (3/3); `piano_ripresa.py --check` integro.
+- **Documentazione allineata (`autore-documenti`):** cruscotto del README (7/62 nel gruppo I), riga dell'Esito del nodo, `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` e `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`, che davano R-126 come aperto.
 - **Limite dichiarato:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`): la misura del nodo è soddisfatta dalla seconda alternativa, la card di Jfs. Numero MS provvisorio, il coordinatore rinumera al via.
