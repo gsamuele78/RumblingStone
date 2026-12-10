@@ -1306,7 +1306,7 @@ def metti_visto(testo: str, nodo: str, pr: str, sha: str, oggi: dt.date, chi: st
 # Le parole si riducono ai primi 6 caratteri (singolare e plurale si incontrano).
 # I due voti si mediano (peso uguale): l'ondata è il massimo della media e la fiducia è quel massimo. Poi la calibrazione di
 # Platt dà la probabilità stimata e l'insieme conformale le ondate possibili (ADR-0180).
-# Il banco con le altre tecniche provate è in MS-0394, ADR-0180 e docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md.
+# Il banco con le altre tecniche provate è in MS-0395, ADR-0180 e docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md.
 BM25_K1, BM25_B, COLLOCA_PREFISSO, NB_ALPHA = 1.5, 0.75, 6, 1.0
 # Soglia: la mediana delle soglie scelte da una validazione incrociata (10 pieghe × 20 semi, bersaglio di precisione 0,80,
 # scelta sul training e applicata al test): 0,44 sui titoli e 0,43 sulle prime quindici parole della Chiusura.
