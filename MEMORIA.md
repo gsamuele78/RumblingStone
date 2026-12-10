@@ -88,6 +88,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-12-10 | Bestiario/mostri/razorfiend-green-cr9.m… | R-228: i razorfiend verde, blu, rosso e blackspawn alfa ripartono dal blocco de… | ✅ 0 violazioni; 3 voci di CA e velocità chiuse |
 | 2026-12-10 | scripts/riscontro_libro.py, sistemi/dnd… | R-228, ADR-0180: danno dei colpi e GS si chiudono dalla ricetta (dado del libro… | ✅ 206 → 203 non verificabili; 16 schede nel registro; 2 scarti veri da decidere (razorfiend-green-cr9, rethmar-militia-cr05) |
+| 2026-12-10 | Bestiario/ (4 schede: Zin'thara, mago r… | R-218, build legali al GS: Zin'thara Mago 10/Danzatrice delle Ombre 2 (47 pf, V… | ✅ 4 schede; GS di Zin'thara ricostruito (restano non verificabili le abilità del Danzatore delle Ombre) |
 | 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
 | 2026-12-10 | Bestiario/mostri/loxo-shaman6-cr7.md (1… | R-218, scarti del gruppo B: i TS dello sciamano loxo alzati al valore della reg… | ✅ 1 scheda; il GS si ricostruisce |
 | 2026-12-10 | Bestiario/ (4 schede) | R-218, gruppo D: la prosa tolta dalle righe di talenti e incantesimi e portata… | ✅ 4 schede su 8; restano i nomi italiani senza due fonti (R-227) |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | sistemi/dnd35/dati/creature_base_dndtoo… | R-218: creature base di srd.dndtools.org a una fonte sola (mind flayer); Zarim… | ✅ 1 riga chiusa su 24 del gruppo E; il resto senza dati o con violazioni da decidere |
 | 2026-12-10 | scripts/verifica_scheda.py | R-220: più righe della CA con la stessa armatura valgono una per la velocità; l… | ✅ 218 → 212 non verificabili; restano scudi non riconosciuti, CA con oggetti senza bonus, talenti bonus, prezzi |
 | 2026-12-10 | scripts/verifica_scheda.py | R-219: il titolo che è il nome di una creatura base dà la base per il dado degl… | ✅ 223 → 218 non verificabili; restano 37 righe di creature non SRD, uniche o avanzate |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-224, i linguaggi automatici PF1e | R-224: il plugin `pf1e` ha i linguaggi automatici delle sette razze del Core e il Druidico del druido, dal PRD; `verifica_scheda` li giudica come nel 3.5. Diff… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 397 voci, l'ultima MS-0397 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 398 voci, l'ultima MS-0398 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
