@@ -48,6 +48,15 @@ l'INDEX e la memoria storica non contano: li tocca ogni PR, e le PR le serializz
 (`decidi`): con ATTENDI stampa «ATTENDI: motivo» ed esce 3, con AVVIA k ne propone min(N, k); senza registro leggibile è ATTENDI.
 Esce 0 con almeno un nodo, 3 con ATTENDI o senza nodi; `--json` stampa verdetto, scelti, scartati e rami.
 
+    python3 scripts/piano_ripresa.py --colloca "testo della richiesta" [--json]   # dove entra una richiesta nuova (R-139)
+    python3 scripts/piano_ripresa.py --colloca-misura [--solo-dal AAAA-MM-GG]    # quanto ci azzecca, sul piano stesso
+
+`--colloca` confronta la richiesta con titolo e Chiusura di ogni nodo (Okapi BM25, solo stdlib) e risponde con l'ondata
+consigliata, il tipo (espansione di un nodo, foglia nuova, ramo nuovo), le prime tre posizioni e la fiducia: la quota del
+punteggio dei tre nodi più vicini che va alla stessa ondata. Da 0,80 (`SOGLIA_COLLOCA`) il punto si può aggiungere da solo
+e `--colloca` esce 0; sotto serve una card con le tre posizioni e esce 3. Non scrive nel piano. La soglia viene da
+`--colloca-misura` (leave-one-out sui nodi del piano), non dall'occhio; i confini del tipo non sono misurati.
+
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
 `--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile
@@ -63,10 +72,12 @@ import datetime as dt
 import difflib
 import graphlib
 import json
+import math
 import os
 import re
 import shutil
 import statistics
+from collections import Counter
 import subprocess
 import sys
 from pathlib import Path
@@ -1282,6 +1293,127 @@ def metti_visto(testo: str, nodo: str, pr: str, sha: str, oggi: dt.date, chi: st
     return None
 
 
+# --- R-139: dove sta una richiesta nuova (BM25, soglia misurata) -----------------------------------------------
+# Okapi BM25 (k1 1,5 · b 0,75, i valori di Robertson e Zaragoza) sul titolo e la Chiusura di ogni nodo; le parole sono
+# ridotte ai primi 6 caratteri, come nella sveglia, così il singolare e il plurale si incontrano. Solo stdlib: il modulo
+# gira nell'hook e nella CI senza `requirements-dev.txt` (scikit-learn è lì), e sul corpus del piano il TF-IDF di
+# scikit-learn non batte il BM25 (`--colloca-misura`).
+BM25_K1, BM25_B, COLLOCA_PREFISSO = 1.5, 0.75, 6
+# Fiducia = quota del punteggio dei tre nodi più vicini che va alla stessa ondata (0..1). La soglia è fissata dalla
+# misura leave-one-out sui 170 nodi del piano al 10/12: da 0,80 in su l'ondata giusta è il 83% dei casi (59 su 170).
+SOGLIA_COLLOCA = 0.80
+# Fra punteggio normalizzato del primo nodo e tipo: NON misurati (il piano non dice se un nodo è nato come espansione).
+SOGLIA_ESPANSIONE, SOGLIA_RAMO_NUOVO = 0.30, 0.10
+PAROLE_VUOTE_COLLOCA = frozenset("il lo la le gli un una uno i di del dello della dei degli delle da dal dalla dai dalle in "
+                                 "nel nella nei nelle sul sulla per con su tra fra che chi come e ed o ma non si al alla "
+                                 "alle agli ai a se".split())
+
+
+def _parole_colloca(testo: str) -> list[str]:
+    return [w[:COLLOCA_PREFISSO] for w in re.findall(r"[a-zàèéìòù0-9]+", testo.lower())
+            if len(w) > 2 and w not in PAROLE_VUOTE_COLLOCA]
+
+
+def _bm25(docs: list[list[str]], query: list[str]) -> tuple[list[float], float]:
+    """(punteggio di ogni documento, massimo teorico della query: serve a normalizzare)."""
+    n = len(docs)
+    medio = sum(len(d) for d in docs) / n if n else 0
+    df = Counter(w for d in docs for w in set(d))
+    idf = {w: math.log(1 + (n - df.get(w, 0) + 0.5) / (df.get(w, 0) + 0.5)) for w in set(query)}
+    punteggi = []
+    for d in docs:
+        tf, sc = Counter(d), 0.0
+        for w, i in idf.items():
+            f = tf.get(w, 0)
+            if f:
+                sc += i * f * (BM25_K1 + 1) / (f + BM25_K1 * (1 - BM25_B + BM25_B * len(d) / medio))
+        punteggi.append(sc)
+    return punteggi, sum(idf.values()) * (BM25_K1 + 1)
+
+
+def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dict[str, str] | None = None,
+            escludi: str | None = None) -> dict:
+    """Dove entra una richiesta nuova: l'ondata consigliata, i nodi vicini, il tipo e la fiducia. Non scrive.
+    `escludi` toglie un nodo dal corpus (la misura leave-one-out)."""
+    corpus = [p for p in punti if p["id"] != escludi]
+    per_id = {p["id"]: p for p in punti}
+    q = _parole_colloca(richiesta)
+    esito = {"richiesta": richiesta, "soglia": SOGLIA_COLLOCA, "fiducia": 0.0, "azione": "card", "tipo": None,
+             "padre": None, "vicini": [], "posizioni": [], "prossimo_id": None}
+    ids = [int(m.group(1)) for p in punti if (m := re.fullmatch(r"R-(\d+)", p["id"]))]
+    esito["prossimo_id"] = f"R-{max(ids) + 1:03d}" if ids else None
+    if not q or not corpus:
+        return esito
+    sc, massimo = _bm25([_parole_colloca(p["titolo"] + " " + p["campi"].get("Chiusura", "")) for p in corpus], q)
+    ordine_ = sorted(range(len(corpus)), key=lambda k: (-sc[k], corpus[k]["id"]))
+    vicini = [k for k in ordine_[:3] if sc[k] > 0]
+    if not vicini:
+        return esito
+    onda = {p["id"]: radice_ondata(p, per_id, ondate) for p in corpus}
+    voti: dict[str, float] = {}
+    for k in vicini:
+        voti[onda[corpus[k]["id"]]] = voti.get(onda[corpus[k]["id"]], 0) + sc[k]
+    totale = sum(voti.values())
+    graduatoria = sorted(voti.items(), key=lambda x: (-x[1], x[0]))
+    esito["fiducia"] = round(graduatoria[0][1] / totale, 2)
+    norm = sc[vicini[0]] / massimo if massimo else 0.0
+    esito["vicini"] = [{"nodo": corpus[k]["id"], "titolo": corpus[k]["titolo"], "ondata": onda[corpus[k]["id"]],
+                        "punteggio": round(sc[k], 2)} for k in vicini]
+    for o, v in graduatoria:
+        primo = next(x for x in esito["vicini"] if x["ondata"] == o)
+        esito["posizioni"].append({"ondata": o, "titolo_ondata": (titoli_ond or {}).get(o, ""),
+                                   "quota": round(v / totale, 2), "nodo_piu_vicino": primo["nodo"]})
+    top = graduatoria[0][0]
+    esito["padre"] = {"ondata": top, "titolo": (titoli_ond or {}).get(top, "")}
+    if norm >= SOGLIA_ESPANSIONE:
+        esito["tipo"] = f"espansione di {esito['vicini'][0]['nodo']}"
+    elif norm >= SOGLIA_RAMO_NUOVO:
+        esito["tipo"] = f"foglia nuova sotto l'ondata {top}"
+    else:
+        esito["tipo"] = f"ramo nuovo sotto l'ondata {top}"
+    esito["azione"] = "aggiungi" if esito["fiducia"] >= SOGLIA_COLLOCA else "card"
+    return esito
+
+
+def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = None) -> dict:
+    """Leave-one-out: ogni nodo (il suo titolo come richiesta) è collocato senza se stesso, e si confronta l'ondata
+    consigliata con la sua. Dà esattezza, copertura e precisione sopra soglia e la base (l'ondata più grande)."""
+    per_id = {p["id"]: p for p in punti}
+    prove = [p for p in punti if not solo_dal or p["campi"].get("Dal") == solo_dal]
+    giuste = auto = auto_giuste = 0
+    for p in prove:
+        e = colloca(p["titolo"], punti, ondate, None, escludi=p["id"])
+        ok = bool(e["padre"]) and e["padre"]["ondata"] == radice_ondata(p, per_id, ondate)
+        giuste += ok
+        if e["azione"] == "aggiungi":
+            auto += 1
+            auto_giuste += ok
+    tutte = Counter(radice_ondata(p, per_id, ondate) for p in prove)
+    n = len(prove)
+    return {"nodi": n, "esatti": giuste, "esattezza": round(giuste / n, 2) if n else 0.0,
+            "automatici": auto, "automatici_giusti": auto_giuste,
+            "precisione_automatici": round(auto_giuste / auto, 2) if auto else 0.0,
+            "copertura": round(auto / n, 2) if n else 0.0,
+            "base": round(max(tutte.values()) / n, 2) if n else 0.0, "soglia": SOGLIA_COLLOCA}
+
+
+def testo_colloca(e: dict) -> str:
+    if not e["padre"]:
+        return "colloca: nessuna parola della richiesta compare nel piano: serve una card, nessuna posizione da proporre."
+    r = [f"colloca: ondata {e['padre']['ondata']} {e['padre']['titolo']} · {e['tipo']} · fiducia {e['fiducia']:.2f} "
+         f"(soglia {e['soglia']:.2f})"]
+    if e["azione"] == "aggiungi":
+        r.append(f"sopra la soglia: aggiungere il punto sotto {e['padre']['ondata']} (numero libero nel piano: {e['prossimo_id']}; "
+                 "controllare le PR aperte, che prenotano numeri non ancora nel piano)")
+    else:
+        r.append("sotto la soglia: card con le prime posizioni, la prima è la consigliata")
+    for i, x in enumerate(e["posizioni"][:3], 1):
+        r.append(f"  {i}. ondata {x['ondata']} {x['titolo_ondata']} · quota {x['quota']:.2f} · nodo più vicino {x['nodo_piu_vicino']}")
+    for x in e["vicini"]:
+        r.append(f"  vicino {x['nodo']} ({x['ondata']}) {x['punteggio']}: {x['titolo'][:90]}")
+    return "\n".join(r)
+
+
 def misura_mensile(punti: list[dict], oggi: dt.date, titoli: list[str] | None) -> str:
     """La riga del mese per il CHANGELOG: pezzi persi e punti oltre soglia (regola 16)."""
     persi = rientri(punti, oggi, {"misurata": False}, titoli)
@@ -1327,6 +1459,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--blocchi", default="", help="nodi con un 🔴, un bug o una misura peggiore, separati da virgola")
     ap.add_argument("--rientro", action="store_true", help="elenca le deviazioni e come riportarle nel piano")
     ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
+    ap.add_argument("--colloca", default=None, metavar="TESTO",
+                    help="dove entra una richiesta nuova: ondata, tipo, fiducia (BM25, soglia misurata; R-139). Esce 0 sopra la soglia, 3 sotto")
+    ap.add_argument("--colloca-misura", action="store_true",
+                    help="misura --colloca sul piano (leave-one-out); con --oggi-solo restringe ai nodi di una data")
+    ap.add_argument("--solo-dal", default=None, metavar="AAAA-MM-GG", help="con --colloca-misura: solo i nodi con quel Dal")
     ap.add_argument("--oggi", default=None, help="AAAA-MM-GG, per misure ripetibili")
     ap.add_argument("--radice", default=None, help="radice del repo (per i test)")
     a = ap.parse_args(argv)
@@ -1430,6 +1567,16 @@ def main(argv: list[str] | None = None) -> int:
         for x in r:
             esito = "PRONTO" if x["pronto"] else "fermo"
             print(f"{x['nodo']} {x['da']} → {x['a']}: {esito}" + ("" if x["pronto"] else " · " + "; ".join(x["motivi"])))
+        return 0
+    if a.colloca is not None:
+        e = colloca(a.colloca, punti, ondate, titoli_ondate(testo))
+        print(json.dumps(e, ensure_ascii=False, indent=2) if a.json else testo_colloca(e))
+        return 0 if e["azione"] == "aggiungi" else 3
+    if a.colloca_misura:
+        m = misura_colloca(punti, ondate, a.solo_dal)
+        print(json.dumps(m, ensure_ascii=False, indent=2) if a.json else
+              f"colloca: {m['nodi']} nodi provati, ondata giusta {m['esatti']} ({m['esattezza']:.0%}); base (sempre l'ondata più grande) {m['base']:.0%}; "
+              f"sopra la soglia {m['soglia']:.2f}: {m['automatici']} automatici ({m['copertura']:.0%}), giusti {m['automatici_giusti']} ({m['precisione_automatici']:.0%})")
         return 0
     if a.ramo:
         print("\n".join(ramo(punti, a.ramo, ondate)))

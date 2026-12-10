@@ -1259,5 +1259,78 @@ class StatoEOrdine(unittest.TestCase):
         self.assertIn("Git non letto", m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2)))
 
 
+def piano_colloca():
+    def n(i, ondata, titolo, chiusura):
+        return (f"- [ ] **{i}** {titolo}\n  - Padre: {ondata} · Resp: Jfs · Dip: — · Dal: 2026-12-02 · Fonte: prova\n"
+                f"  - Chiusura: {chiusura}.\n  - Misura: `true`\n")
+    return ("**Schema**: 1\n\n## 1. Ondata A · Mappe\n\n"
+            + n("R-001", "A", "Render SVG delle mappe tattiche", "il renderer disegna la mappa dal contratto JSON")
+            + n("R-002", "A", "Export UVTT di una mappa", "la mappa esce per Foundry con muri e luci")
+            + n("R-003", "A", "Watabou importa la mappa della città", "la mappa della città entra nel contratto JSON")
+            + "\n## 2. Ondata B · Stampa\n\n"
+            + n("R-004", "B", "Impaginare il booklet in typst", "il booklet esce in PDF con il tema")
+            + n("R-005", "B", "Font e copertina del booklet", "il PDF del booklet ha la copertina e i font fissati")
+            + n("R-006", "B", "Segnalibri del PDF", "il PDF ha i segnalibri dei capitoli"))
+
+
+def esegui_colloca(testo, *args):
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "plans").mkdir()
+        (Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testo, encoding="utf-8")
+        return subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-10", *args],
+                              capture_output=True, text=True, timeout=60)
+
+
+class Colloca(unittest.TestCase):
+    """R-139: `--colloca` (BM25, soglia misurata) e `--colloca-misura`."""
+
+    def test_colloca_sopra_la_soglia_aggiunge(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "esportare la mappa in render SVG dal contratto JSON", "--json")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        e = json.loads(r.stdout)
+        self.assertEqual((e["azione"], e["padre"]["ondata"], e["fiducia"]), ("aggiungi", "A", 1.0))
+        self.assertEqual(e["prossimo_id"], "R-007")
+        self.assertEqual(len(e["vicini"]), 3)
+
+    def test_colloca_altra_ondata(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "il PDF del booklet con i segnalibri", "--json")
+        self.assertEqual(json.loads(r.stdout)["padre"]["ondata"], "B")
+
+    def test_colloca_sotto_la_soglia_chiede_la_card(self):
+        # una parola per ondata: i voti si dividono, la fiducia scende sotto 0,80 e l'uscita è 3
+        r = esegui_colloca(piano_colloca(), "--colloca", "mappa booklet", "--json")
+        self.assertEqual(r.returncode, 3, r.stdout)
+        e = json.loads(r.stdout)
+        self.assertEqual(e["azione"], "card")
+        self.assertLess(e["fiducia"], e["soglia"])
+        self.assertEqual({x["ondata"] for x in e["posizioni"]}, {"A", "B"})
+
+    def test_colloca_senza_parole_note(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "zzzz qqqq")
+        self.assertEqual(r.returncode, 3)
+        self.assertIn("nessuna parola", r.stdout)
+
+    def test_colloca_non_scrive_nel_piano(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
+            f.parent.mkdir()
+            f.write_text(piano_colloca(), encoding="utf-8")
+            subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--colloca", "render SVG della mappa"],
+                           capture_output=True, text=True, timeout=60)
+            self.assertEqual(f.read_text(encoding="utf-8"), piano_colloca())
+
+    def test_colloca_misura_sul_piano_vero(self):
+        """Il corpus è il piano del repo (170 nodi al 10/12; la richiesta è il titolo del nodo, provata senza il nodo).
+        La soglia 0,80 tiene, sopra, almeno l'80% di ondate giuste, e l'ondata scelta batte la base."""
+        r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--json"], capture_output=True, text=True,
+                           timeout=120, cwd=REPO)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        m = json.loads(r.stdout)
+        self.assertGreaterEqual(m["nodi"], 100)
+        self.assertGreaterEqual(m["precisione_automatici"], 0.80, m)
+        self.assertGreaterEqual(m["copertura"], 0.25, m)
+        self.assertGreater(m["esattezza"], m["base"], m)
+
+
 if __name__ == "__main__":
     unittest.main()

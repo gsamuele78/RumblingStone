@@ -4593,3 +4593,16 @@ repo scritto con altre parole.
 - **Aperte:** card di Jfs sui gruppi A-D, tiranno della morte, githyanki e deathlock.
 - **Aggiunta del 10/12 (card di Jfs):** abishai-azzurro-mano dichiarato avanzato a 14 DV dall'abishai blu (conto: 14d8+84, BAB +14, TS +15/+13/+12, GS 11 contro 10 variante del DM). Miconidi, «GS alla regola»: guardia 4 → 5, sovrano 7 → 9, guardia d'élite 5 → 7 (+1 ogni 4 DV in più sulla base di new.dndtools); i nomi dei file restano (`GS_COL_NOME_VECCHIO`). L'operaio resta a 2 contro 1 della regola, più forte, senza modifiche. Da riallineare a mano: XP dell'incontro di ARC-02.
 - **Dopo il riallineo a #766 (R-219):** myconid-sovereign-cr7, schianto 2d6+8 contro l'1d8 della base: ora due schianti 1d8+8 (la base ne ha due), più danno in totale; 0 violazioni sulla scheda.
+
+### MS-0390 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, con BM25 e una soglia misurata sul piano stesso
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-139
+- **Temi:** colloca bm25 soglia leave-one-out piano-ripresa
+- **Origine:** nodo R-139 (Jfs, 2/12, 13:42), catena sviluppatore e autore-documenti. Il numero MS è provvisorio: lo rinumera il coordinatore al via.
+- **Testo:** `piano_ripresa.py --colloca "<testo>"` confronta la richiesta con titolo e Chiusura di ogni nodo (Okapi BM25, k1 1,5, b 0,75, parole ridotte a 6 caratteri) e dà l'ondata consigliata, il tipo, i tre vicini e la fiducia (quota del punteggio dei tre vicini che va alla stessa ondata). Da 0,80 esce 0 con azione `aggiungi`, sotto esce 3 con azione `card`. `--colloca-misura` fa il leave-one-out sui nodi del piano, `--solo-dal` lo restringe a una data. Non scrive nel piano. BM25 in stdlib perché il modulo è «solo stdlib» e scikit-learn sta in `requirements-dev.txt`.
+- **Misura:** 170 nodi, richiesta = titolo, corpus = titolo e Chiusura degli altri (il campo Fonte è escluso: porta l'ora della richiesta e anticiperebbe la risposta). Ondata giusta 99 (58%) contro la base del 36% (sempre l'ondata I). Sopra 0,80: 59 collocazioni automatiche (35%), 49 giuste (83%). Sui 58 nodi del 2/12: giuste 36 (62%) contro la base del 67% (l'ondata I ne ha 39), quindi qui il modo non batte «sempre I»; automatiche 20 (34%), giuste 17 (85%). Confronto sullo stesso corpus, ondata giusta sul primo vicino: coseno della sveglia sui titoli 49%, TF-IDF di scikit-learn 54%, BM25 56%. Prima di main `--colloca` dava «error: unrecognized arguments».
+- **Limiti:** il corpus è il piano e non ci sono richieste vere con l'ondata decisa a mano; i confini del tipo (espansione da 0,30, ramo nuovo sotto 0,10 sul punteggio normalizzato) non sono misurati; la soglia è scelta sulla stessa misura che la valuta, senza un insieme di verifica a parte; il 17% delle collocazioni automatiche sbaglia ondata.
+- **Aperte:** l'hook all'avvio del thread che aggiunge il nodo sopra soglia, la card con le tre posizioni sotto soglia, la percentuale di collocazioni accettate nel riepilogo del lunedì. Il nodo resta `[ ]` e senza Visto.
