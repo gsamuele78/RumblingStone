@@ -1,10 +1,12 @@
 # Il lavoro rimasto: il cruscotto del piano di ripresa
 
-> Pagina di riferimento. Il blocco qui sotto è il cruscotto del piano di ripresa: lo genera `scripts/piano_ripresa.py --aggiorna-readme` e lo riscrive solo il job «Blocco del README» di `piano.yml` su `main`, nome rimasto dal tempo in cui il blocco stava nel README. Non si modifica a mano. Forma e motivi: [ADR-0123](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md).
+> Pagina di riferimento: lo stato del piano di ripresa, punto per punto, calcolato dal registro. Forma e motivi: [ADR-0123](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md).
 
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](../explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 Tre parole del blocco: un **punto** è un nodo `R-nnn` del [piano di ripresa](../../plans/PIANO-RIPRESA-ORCHESTRATA.md); un'**ondata** è un gruppo di punti, indicato da una lettera (A-I); una **milestone** è una versione con criteri misurabili, in [plans/milestone.json](../../plans/milestone.json).
+
+Nel diagramma, il verde è un'ondata chiusa, l'ambra un'ondata iniziata e il grigio un'ondata ancora aperta; la colonna «Stato» della tabella dice lo stesso a parole.
 
 <!-- piano:inizio -->
 Registro del lavoro rimasto: 158 punti, 10.1% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
@@ -37,3 +39,7 @@ graph LR
 | H · Documentazione e README a ogni rilascio di piattaforma | 1/9 | iniziata |
 | I · Gli automatismi del grafo e i messaggi di rientro | 5/60 | iniziata |
 <!-- piano:fine -->
+
+## Come si rigenera
+
+Il blocco fra i due marcatori non si modifica a mano: lo scrive `scripts/piano_ripresa.py --aggiorna-readme` e lo riallinea solo il job «Blocco del README» di `piano.yml` su `main` (il nome viene dal tempo in cui il blocco stava nel README). `--check-readme` dice se è allineato.

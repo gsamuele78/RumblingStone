@@ -19,6 +19,8 @@
 
 ## I personaggi giocanti
 
+Le schede dei quattro PG stanno in [`PG/`](../../PG/).
+
 | PG | Classe | Al tavolo |
 |---|---|---|
 | **Thorik** | Guerriero 13 | lo stratega, l'erede della Corona di Adamantio |

@@ -133,7 +133,7 @@ tre livelli, il prima, durante e dopo della serata, gli orologi, e come
 ripartire con un gruppo nuovo (`python3 scripts/dm.py gruppo nuovo`, un
 questionario, nessun YAML a mano). Ogni gruppo gioca sul suo ramo
 `campaign-group-<nome>` ([ADR-0007](plans/adr/ADR-0007-scritture-canone-triplo-vincolo.md)).
-Per una serata: `python3 scripts/dm.py session next` (prepara brief e teaser per il DM), poi la [checklist del Playbook](campaign/DM-CAMPAIGN-PLAYBOOK.md#2--pre-session-checklist-15-min-prima-del-tavolo). L'installazione serve una volta per macchina: [GUIDA-SETUP-MACCHINA](docs/tutorials/GUIDA-SETUP-MACCHINA.md).
+Per una serata: `python3 scripts/dm.py session next` (prepara il brief per il DM e il teaser per i giocatori, senza spoiler), poi la [checklist del Playbook](campaign/DM-CAMPAIGN-PLAYBOOK.md#2--pre-session-checklist-15-min-prima-del-tavolo). L'installazione serve una volta per macchina: [GUIDA-SETUP-MACCHINA](docs/tutorials/GUIDA-SETUP-MACCHINA.md).
 
 Gli archi con la cartella di ciascuno, i personaggi giocanti, i PNG e i villain principali stanno in
 [La campagna in breve](docs/reference/LA-CAMPAGNA.md).
@@ -184,7 +184,7 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 
 ## Il lavoro rimasto
 
-Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Una milestone è una versione con criteri misurabili, in [plans/milestone.json](plans/milestone.json); ogni punto del piano dichiara a quale appartiene ([ADR-0177](plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)), e `python3 scripts/milestone_pronte.py --pronte` dice quali sono pronte; il campo del punto è `Milestone:`, e i valori `continuo` e `da-collocare` esistono per i punti che non ne hanno una.
+Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Una milestone è una versione con criteri misurabili, in [plans/milestone.json](plans/milestone.json); ogni punto del piano dichiara a quale appartiene ([ADR-0177](plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)), e `python3 scripts/milestone_pronte.py --pronte` stampa le versioni pronte (tutti i criteri veri, salvo changelog, versione e tag), una per riga; se non stampa niente, nessuna è pronta. Nel campo `Milestone:` del punto, `continuo` vuol dire lavoro che non blocca un rilascio e `da-collocare` un punto appena nato, in attesa di una versione.
 
 ## Versioni e rilasci
 
