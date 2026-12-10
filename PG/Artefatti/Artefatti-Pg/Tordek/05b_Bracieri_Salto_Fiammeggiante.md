@@ -137,7 +137,7 @@ Dati di Tordek, livello 12 (scheda PCGen; i numeri sono quelli che la scheda rip
 |---|---|---|---|
 | Attacco in Salto (*Leap Attack*, *Complete Adventurer*, p. 110) | Attacco Poderoso, Saltare 8 gradi | Sì | Requisiti da `dndtools`, non verificati sul libro. Testo da PCGen |
 | Calcio Volante (*Flying Kick*, *Complete Warrior*, p. 99) | Forza 13, Saltare 4 gradi, Colpo Senz'armi Migliorato, Attacco Poderoso. Effetto: +1d12 sui colpi senz'armi in carica, senza scelta | Sì | PCGen e `dndtools.org` (R-225, 10/12). Non letto sul libro |
-| Calcio Rotante (*Roundabout Kick*, *Complete Warrior*, p. 105) | Colpo Senz'armi Migliorato, Attacco Poderoso, Forza 15 (Tordek ha 20). Dopo un critico senz'armi a segno, un attacco senz'armi in più contro lo stesso bersaglio, con lo stesso bonus d'attacco del critico. Nella raffica, «stesso bonus» e «stesso BAB» di PCGen possono differire: non verificato | Sì | PCGen e `dndtools.org` (R-225, 10/12). Non letto sul libro |
+| Calcio Rotante (*Roundabout Kick*, *Complete Warrior*, p. 105) | Colpo Senz'armi Migliorato, Attacco Poderoso, Forza 15 (Tordek ha 20). Dopo un critico senz'armi a segno, un attacco senz'armi in più contro lo stesso bersaglio, con lo stesso bonus d'attacco del critico. Nella raffica, «stesso bonus» e «stesso bonus base» di PCGen possono differire: non verificato | Sì | PCGen e `dndtools.org` (R-225, 10/12). Non letto sul libro |
 | Attacco Rapido (*Spring Attack*, SRD) | Destrezza 13, Schivare, Mobilità, bonus base di attacco +4 | No: manca Mobilità. Tordek ha Destrezza 16, Schivare e il bonus base di attacco | SRD, *Feats*: prerequisiti letti. PCGen non elenca Mobilità |
 | Mobilità (*Mobility*, SRD) | Destrezza 13, Schivare | No: PCGen non la elenca | SRD, *Feats* |
 
