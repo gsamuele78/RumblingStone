@@ -33,8 +33,8 @@ esito = { for = "torna", des = "potenziato", cos = "torna", int = "torna", sag =
 [scheda."Bestiario/mostri/razorfiend-green-cr9.md"]
 libro = "Greenspawn Razorfiend"
 pagina = 119
-ricetta = "libro: 10 DV → scheda: 10 DV"
-esito = { for = "scarto", des = "scarto", cos = "scarto", int = "scarto", sag = "scarto", car = "scarto", velocita = "non_letto", ca = "scarto", livelli = "torna", gs = "scarto" }
+ricetta = "libro: 10 DV → scheda: 16 DV (+6 DV)"
+esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "torna", livelli = "potenziato", gs = "potenziato" }
 
 [scheda."Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md"]
 libro = "Hobgoblin Bladebearer"
