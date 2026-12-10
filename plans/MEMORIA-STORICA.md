@@ -4449,3 +4449,13 @@ repo scritto con altre parole.
 - **Temi:** ci copertura verificatori tools_manifest esenzioni
 - **Origine:** coordinatore, 9/12 e 10/12: i 17 verificatori fuori da CI e dal registro si portano in una PR piccola a parte, senza allentare il cancello.
 - **Testo:** `tools_manifest.py --ci` dava 17 verificatori fuori da CI e dal registro su 71 (fase1, azzera_partita, state_apply, voto_scrittura e altri). Un passo del job `copertura-script` ne lancia 14 con `--check` (`contatore_token.py stato`, `memoria_coda.py --check` su una cartella vuota); quattro vanno in `ESENTI_CI` con la ragione: `misura_contesto.py` (serve un thread vero), `misura_ripetizioni_frasi.py` (sentence-transformers, canale unstable di ADR-0099), `build_oggetti_cc0.py` (tessere non fatte, `--check` esce 0 senza misurare), `contenuti_nei_rami.py` (giudica i rami vivi di origin; con la storia intera oggi esce 1). La soglia del cancello non cambia. Misura: da 17 su 71 fuori a tutti in CI, nel registro o con una ragione; `test_tools_manifest.py` 9 passati. Limite: il passo gira nel job in testing, non bloccante, e le quattro eccezioni non girano in nessuna CI. Il numero MS si rinumera al via.
+
+### MS-0379 · 2026-12-10 · R-185: state_apply.py --check usciva 1 su main per la guardia del ramo
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0007
+- **Nodo:** R-185
+- **Temi:** ci copertura state_apply guardia-ramo regressione
+- **Origine:** coordinatore, 10/12 05:08: il job «Script e test eseguiti davvero (R-161, testing)» rosso su main dopo la #756.
+- **Testo:** il passo dei 14 verificatori passava sulle PR (ramo non protetto) e falliva su `main`, perché `state_apply.py` controlla la guardia del ramo (ADR-0007) prima ancora del `--check`, che non scrive nulla. Misura su un ramo locale chiamato `main`: `state_apply.py --check` esce 1 («sei su 'main'»); con `--no-guard` esce 0. Gli altri 13 comandi del passo escono 0 anche su `main`. Lezione: un passo di CI che passa sulle PR va provato anche su un ramo chiamato `main`. Limite: `--no-guard` è dichiarato «SOLO test» nell'help; qui è lecito perché `--check` esce prima di ogni scrittura.

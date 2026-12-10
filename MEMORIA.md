@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: `state_apply.py --check` nel passo dei verificatori salta la guardia del… | in corso: PR non unita |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: i 17 verificatori fuori da CI e dal registro girano nel job… | in corso: PR non unita |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-216, la ricchezza PF1e | R-216: `verifica_scheda` giudica la ricchezza di una scheda PF1e contro la Tabella 14-9 del PRD, con la colonna «PNG base» per chi ha solo classi da PNG e «ero… |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-186: `catena_agenti.py --misura` separa richiamo (0,72) e precisione (0,90) e… | 🟡 in PR; MS-0376 |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-176, seguito: Artemis (Warlock 13) prende Arcane Mastery al posto di Improved… | 🟡 in PR; MS-0370 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-214: 152 incantesimi 3.5 che né l'SRD né PCGen hanno entrano nei dati da srd.… | 🟡 in PR; MS-0369 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-213: la classe di prestigio Lord of Tides (Sandstorm) entra in… | 🟡 in PR; MS-0368 |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-212: la classe base Ninja (Complete Adventurer) entra in… | 🟡 in PR; MS-0367 |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 378 voci, l'ultima MS-0378 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 379 voci, l'ultima MS-0379 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
