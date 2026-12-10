@@ -4702,3 +4702,15 @@ repo scritto con altre parole.
 - **Misura:** `stato_compito.py calcola R-126 --esegui` 100% (3/3); `piano_ripresa.py --check` integro.
 - **Documentazione allineata (`autore-documenti`):** cruscotto del README (7/62 nel gruppo I), riga dell'Esito del nodo, `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` e `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`, che davano R-126 come aperto.
 - **Limite dichiarato:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`): la misura del nodo è soddisfatta dalla seconda alternativa, la card di Jfs. Numero MS provvisorio, il coordinatore rinumera al via.
+
+### MS-0399 · 2026-12-10 · R-218, lotto minori di sola scheda e che cosa resta fuori
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** non-verificabili lotta velocita incantesimi prestigio
+- **Origine:** ordine del coordinatore del 10/12 (lotti di sola scheda).
+- **Testo:** Maewen: la riga «Niente armatura. Niente scudo.» faceva leggere uno scudo al verificatore, che toglieva la velocità del monaco; ora «Niente armatura e niente da imbracciare». Monaco del Pugno del Destino: lotta +12 (BAB +5, For +3, Lottare Migliorato +4), era +9, alzata alla regola. Lythiel: «BAB: +8; Lotta: +9» su due voci, perché la riga unita veniva letta come lotta 8.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 171 (main 174).
+- **Non fatto, e perché non è di sola scheda:** gli otto incantesimi di Avarthel e quello di Morlin sono non SRD (supplementi WotC, fonte privata): chiuderli vuol dire sostituire incantesimi o insegnare la lista al motore (R-227); i requisiti speciali dei prestigi (6) sono letti sul manuale dal motore; le velocità di Emissario e Ushgar dipendono dagli stivali della falcata e dei salti, che il motore non conosce; la dovil runecaster ha Des 14 fissata dall'iniziativa, e la CA con la corazza completa la limita a +1.
