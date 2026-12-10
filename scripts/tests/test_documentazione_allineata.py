@@ -422,9 +422,10 @@ class TestCartelle(_ConCartella):
         assert _esegui("--debito", "--check", "--radice", str(r))[0] == 1
 
     def test_il_repo_vero_ha_il_readme_con_le_stand_alone(self) -> None:
-        """Il README del repo cita ogni cartella di primo livello e ogni modulo."""
+        """Il README (e la pagina che rimanda per gli archi) cita ogni cartella di primo livello e ogni modulo."""
         radice = Path(__file__).resolve().parents[2]
-        testo = (radice / "README.md").read_text(encoding="utf-8")
+        testo = "\n".join((radice / p).read_text(encoding="utf-8")
+                          for p in (da.INDICE_CARTELLE, *da.INDICE_CARTELLE_EXTRA))
         cartelle, moduli = da.cartelle_di_oggi(radice)
         mancanti = [c for c in [*cartelle, *moduli] if not da.citata_cartella(
             c, testo, tuple(cartelle if c in cartelle else moduli))]
