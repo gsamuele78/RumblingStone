@@ -382,6 +382,22 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [x] la ricchezza PF1e si giudica con la Tabella 14-9 e i prezzi del PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_ricchezza_pf1e.py`
   - Residui dichiarati (10/12): scudi, materiali (adamantio, mithral), pergamene e archi compositi non entrano nel conto PF1e; il modificatore di livello vale 0 solo per le sette razze del Core, le altre restano non verificabili; i moduli PF1e del repo hanno più schede per file e la ricchezza non le giudica (come nel 3.5); le 198 armi dei manuali sono il nodo seguente.
 
+- [ ] **R-217** `verifica_scheda` legge le 198 armi dei manuali PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-215 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (tabelle di armi di apg, uc, ue, arg, tech) · Milestone: v1.2.0
+  - Chiusura: dado, critico e impugnatura delle armi di `armi_manuali.toml` stanno nella tabella del danno PF1e, col nome inglese del PRD; il Core vince su un nome uguale; un dado «Special» e la Forza nel danno delle armi a distanza dei libri non si giudicano e restano dichiarati non verificabili.
+  - Misura: `python3 -m pytest -q scripts/tests/test_danno_pf1e.py`; i due moduli PF1e danno lo stesso risultato di prima (0 violazioni).
+  - Criteri:
+    - [x] le armi dei manuali PF1e si giudicano per dado e critico, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_danno_pf1e.py`
+  - Residui dichiarati (10/12): nessun nome italiano per le armi dei libri (il lessico PF1e non ha le armi: una scheda in italiano con «katana» o «kusarigama» fuori da questi nomi resta «arma che la tabella non ha»); 4 armi con dado «Special» (id rifle, mindrender, nuclear resonator, stun baton); la Forza nel danno di un'arma a distanza dei libri; 17 armi senza sezione nella tabella del PRD, quindi senza impugnatura.
+
+- [ ] **R-223** `verifica_scheda` giudica la velocità a terra delle schede PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-217 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (book-cr: razze del Core, «Armor and Shields», «Base Speed», «Fast Movement», «Table: Monk»; book-b1…b4: velocità delle creature) · Milestone: v1.2.0
+  - Chiusura: il plugin `pf1e` ha `movimento.toml` (sette razze del Core, 12 armature con categoria, tabella della velocità ridotta, barbaro e monaco) scritto da un estrattore con `--check`, `creature_base.toml` porta `vel` a 1068 creature su 1138, e `verifica_scheda` giudica la velocità PF1e come quella del 3.5: il nano non rallenta, il monaco la perde con armatura o scudo, una «+N armatura» senza nome è un dubbio e non una violazione.
+  - Misura: `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py scripts/tests/test_velocita.py`; `estrai_movimento_pf1e.py --check`; Giardino e Drappo PF1e senza violazioni (10 righe di velocità, 1 dubbio).
+  - Criteri:
+    - [x] la velocità PF1e si giudica con razze, armature, barbaro e monaco del PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py`
+  - Residui dichiarati (10/12): le razze fuori dal Core hanno velocità solo se la scheda dichiara la creatura base (campo `vel`); il carico (medio o pesante) non si conta; uno scudo scritto con un nome che la tabella PF1e non legge rende dubbia la velocità del monaco; le velocità di scavare, nuotare, scalare e volare non si giudicano (come nel 3.5).
+
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
   - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.
@@ -512,6 +528,19 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [ ] DEF-4 dice il 14° livello del gruppo · `grep -qE '14° livello' "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
     - [x] i volumi passano il validatore · `python3 scripts/validate_booklets.py`
 
+- [ ] **R-173** La tattica del re Thorek I contro Skullcrusher: scheda, congegno degli argani e card aperte in ARC07-DEF-4 (Scena 11, A.5)
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread dell'arco (file: `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`) con `regolista`, `autore-master`, `custode-canone`, `lettore-a-freddo`, `autore-prosa-gioco`, `autore-documenti` (catena in quest'ordine) · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12, serata del 2026-12-05 (il DM porta il re in campo come esca); bozza `plans/esperimenti/tattica-re-r173-2026-12-05/`; condivide il file con R-148 · Budget: 60
+  - Chiusura: A.5 dà la scheda del re (143 pf, 173 con Brynja; Frostcleaver +2 del gelo con anatema contro i draghi) e quella di Brynja, il congegno degli argani con la mappa M7-B, la tabella dei PG che volano o saltano e il round per round contro Skullcrusher a 230 pf; il box della sfida (versione 3) e quello della picchiata stanno nella Scena 11; le 14 card di «Le card aperte di A.5» hanno risposta di Jfs e il master le registra come `[CANONE — DM data]`; la voce `Bestiario/png/re-thorek-i-cr16.md` rimanda ad A.5.
+  - Misura: `grep -c "card aperta" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"` conta le card ancora aperte (oggi 13, a zero alla chiusura); `python3 scripts/validate_bestiario.py` e `python3 scripts/validate_modules.py` restano verdi. Lettura a freddo e playtester su A.5 non ancora fatti. Il thread lavora adesso (stato in corso), ma il piano ha già R-144 a `[~]` e la regola WIP = 1 lo vieta: il nodo resta `[ ]`.
+  - Criteri:
+    - [x] la voce del Bestiario rimanda alla scheda di A.5 e non dice più che il re è senza statblocco · `! grep -q "senza statblocco completo —" Bestiario/png/re-thorek-i-cr16.md && grep -q "A.5" Bestiario/png/re-thorek-i-cr16.md`
+    - [x] il catalogo del Bestiario è in sync · `python3 scripts/validate_bestiario.py`
+    - [x] la mappa degli argani ha la sua riga di provenienza · `grep -q "mappa-argani-m7b" "07_il Portale Della Forgia Eterna/Immagini/PROVENIENZA.txt"`
+    - [ ] le card di A.5 hanno risposta di Jfs · `! grep -q "card aperta" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
+    - [ ] il regolista ha riconfermato i numeri di A.5 prima del tavolo · `non verificabile: il giudizio del regolista non lascia un file`
+    - [ ] la lettura a freddo di A.5 è registrata · `grep -q "R-173" plans/letture-a-freddo.json`
+
 ## 8. Ondata F · Casi in sospeso e disciplina
 
 - [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): attende il cieco A/B
@@ -560,11 +589,15 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Chiusura: intestazione, `INDEX.md` e `CHANGELOG.md` dicono ✅ nello stesso commit, o il piano dichiara cosa resta.
   - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (oggi ~40% e fermo dal 13/11).
 
-- [ ] **R-057** TRASVERSALE: la percentuale giusta è ~96, non ~98, e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
+- [ ] **R-057** TRASVERSALE: la percentuale misurata è ~98 (98,5%, non ~96; conto del 9/12) e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
   - Padre: F · Ordine: 35 · Milestone: continuo
   - Resp: `custode-memoria` alla piega, `autore-documenti` · Dip: — · Dal: 2026-11-30 · Fonte: DIMENTICATI punto 8, memoria
   - Chiusura: intestazione, riga di INDEX e audit dicono lo stesso numero, e la cifra l'ha scelta Jfs.
   - Misura: `grep -n "T9-bis" plans/PIANO-REVISIONE-TRASVERSALE-COERENZA-E-QUALITA.md` non dà più «restano».
+  - Criteri:
+    - [x] l'intestazione non dice più «restano» · `! grep -q "restano due voci" plans/PIANO-REVISIONE-TRASVERSALE-COERENZA-E-QUALITA.md`
+    - [x] intestazione, riga di INDEX e STATO-E-ORDINE dicono ~98% · `grep -c "~98" plans/INDEX.md`
+    - [x] la cifra è misurata e il conto sta nella voce MS-0381 · `grep -n "98,5%" plans/MEMORIA-STORICA.md`
 
 - [!] **R-058** BANCHI: la cifra ~92% è una scelta di Jfs
   - Padre: F · Milestone: continuo
@@ -662,8 +695,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Chiusura: ogni piano è chiuso o dichiara cosa lo tiene fermo.
   - Misura: `python3 scripts/check_plans_discipline.py` esce 0 e INDEX mostra i cinque con stato aggiornato.
 
-- [ ] **R-167** I prompt media (immagini, video, musica) in un albero per arco, con indice generato, schede pronte per Gemini e mappa delle lacune
-  - Padre: F · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: richiesta di Jfs del 5/12 (trovare tutti i prompt media, consegnarli pronti per Gemini, mappare le lacune, riordinarli in un albero ricercabile e collegato agli archi); scelta di Jfs su card del 5/12 (ARC06 con due clip); MS-0312 · Budget: 60 · Milestone: continuo
+- [x] **R-167** I prompt media (immagini, video, musica) in un albero per arco, con indice generato, schede pronte per Gemini e mappa delle lacune
+  - Padre: F · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: richiesta di Jfs del 5/12 (trovare tutti i prompt media, consegnarli pronti per Gemini, mappare le lacune, riordinarli in un albero ricercabile e collegato agli archi); scelta di Jfs su card del 5/12 (ARC06 con due clip); MS-0312 · Budget: 60 · Milestone: continuo · Visto: #661 · 0325dd8e · 2026-12-09 · azione piano
   - Chiusura: PR aperta. `campaign/ai-media-prompts/` è un albero `archi/ARCnn-<slug>/` (ARC00-ARC09, scena più schede di video e musica) con `personaggi/`, `LEGGIMI.md` come guida e `registro-esterni.json` per i tre file che gli script leggono dal loro percorso; ogni file ha il front matter `prompt_media`; `scripts/indice_prompt.py` genera `INDICE.md` e con `--check` e `--cerca` lo controlla e lo interroga (ADR-0172, passo non bloccante in CI); ogni cartella d'arco ha un `PROMPT-MEDIA.md` che rimanda all'albero. Chiude con il Visto dopo il merge. La promozione a stable vuole 14 giorni e 10 esecuzioni su main senza falsi allarmi, e l'ok del DM.
   - Direzione futura, fuori da questo nodo e da implementare: dopo lo stable, un lettore audio e video dentro `dm.py` che legge gli id `v-` e `m-` dall'indice. Riproduzione locale con mpv. Per i giocatori, una pagina web sulla rete locale (la strada consigliata); in alternativa un bot Telegram o Discord. WhatsApp è scartato: le API gratuite per i gruppi mancano e le librerie non ufficiali vanno contro i termini del servizio. Vincoli: nessun media nel repo pubblico e niente streaming a chi non è presente (ADR-0005). Quando si apre, prende un nodo suo e una card con la soluzione consigliata (regola 9).
   - Misura: `python3 scripts/indice_prompt.py --check` esce 0 (24 file); `python3 -m pytest scripts/tests/test_indice_prompt.py -q` passa (15 test, uno con 9 sottocasi); `python3 scripts/verifica_rimandi.py --check` esce 0. Prima, su main 0a10f40f: 11 video tutti da 15-30 secondi contro i 3-10 di Omni, 0 note di musica con tempo, durata e «no vocals», ARC07 con 5 immagini contro le 6 dell'indice vecchio. Nessun prompt è stato eseguito su Gemini, quindi nessuno è `provato`.
@@ -733,12 +766,23 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Resp: `sviluppatore` poi `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: richiesta di Jfs; riusa `validate_docs.py --sorgenti`, `documentazione_allineata.py --debito`, `misura_craft.py --stile` (una norma, un rilevatore)
   - Chiusura: uno script di misura della documentazione (da creare) (solo stdlib, `--json`, `--check`) richiama i tre rilevatori esistenti, aggiunge solo ciò che manca (conteggio dei diagrammi, età dalla data dell'ultimo commit, rimandi del README a roadmap e milestone) e scrive la riga di misura; ha test, voce nel manifest e la norma nel registro delle norme (G3).
   - Misura: `python3 scripts/misura_documentazione.py --check` esce 0 (script oggi assente).
+  - Criteri:
+    - [x] lo script esiste ed esce 0 sul repo · `python3 scripts/misura_documentazione.py --check`
+    - [x] i suoi test passano · `python3 -m pytest scripts/tests/test_misura_documentazione.py -q`
+    - [x] il manifest lo copre · `python3 scripts/tools_manifest.py --check`
+    - [ ] la PR è unita su main
 
 - [ ] **R-082** README riscritto come punto di partenza: che cosa è il progetto, come si parte, mappa della documentazione in forma Diátaxis, roadmap e milestone con stato misurato, dove si decide (ADR), come si contribuisce
   - Padre: H · Milestone: v1.5.0
   - Resp: `autore-documenti` con `lettore-a-freddo`; Jfs approva il taglio · Dip: R-081 · Dal: 2026-12-02 · Fonte: richiesta di Jfs
   - Chiusura: il README rimanda ai documenti e non li ripete, le decisioni nuove non lo allungano (stanno in ADR e CHANGELOG), la tabella delle milestone si rigenera da `milestone_pronte.py --json` invece di scriversi a mano, e un lettore a freddo trova in due minuti come si avvia una sessione e dove sta la roadmap. I tagli di testo vecchio sono di Jfs: si propongono su card, non si fanno.
   - Misura: `python3 scripts/misura_documentazione.py --json` dà il README sotto la soglia di righe fissata in R-081 e con i rimandi a roadmap e milestone presenti.
+  - Criteri:
+    - [x] audit del README con le fonti lette · `python3 scripts/validate_docs.py --sorgenti`
+    - [x] CONTRIBUTING.md e SECURITY.md alla radice, scelta di Jfs
+    - [x] badge del README solo dinamici, scelta di Jfs
+    - [ ] primo passo del taglio: «Il lavoro rimasto» fuori dal README
+    - [ ] secondo passo del taglio: «La campagna» fuori dal README, tetto di righe abbassato
 
 - [ ] **R-083** Diagrammi Mermaid che spiegano il funzionamento: contesto e contenitori del repo (C4 livelli 1 e 2), flusso di una sessione (`dm.py`, stato, ramo di gruppo), catena degli agenti e dei cancelli, canali della piattaforma (unstable, testing, stable)
   - Padre: H · Milestone: v1.5.0
@@ -794,6 +838,16 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
     - [x] il job installa bats con versione fissata e lo lancia · `grep -q 'bats@1.13.0' .github/workflows/ci.yml`
     - [ ] il job `copertura-script` è promosso a stable (resta R-161) · `! awk '/^  copertura-script:/{f=1} f&&/continue-on-error/{print;exit}' .github/workflows/ci.yml | grep -q .`
 
+- [ ] **R-185** I 17 verificatori fuori da CI e dal registro girano davvero in CI, senza allentare il cancello di `tools_manifest.py --ci`
+  - Padre: I · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: R-161 · Dal: 2026-12-10 · Fonte: coordinatore 9/12 (17 verificatori da portare in CI, in una PR piccola a parte) e 10/12 04:20 (il job «Validate skills & scripts» è rosso su main e blocca la coda dei merge) · Budget: 5 · Thread: Portare in CI gli script e i test · Milestone: continuo
+  - Chiusura: il job `copertura-script` di `ci.yml` ha il passo «Verificatori con --check lanciati davvero (R-185)», che lancia 14 verificatori con `--check` (o `stato` per `contatore_token.py`, o la cartella vuota per `memoria_coda.py`); `ESENTI_CI` di `scripts/tools_manifest.py` passa da zero a quattro voci, ognuna con la sua ragione: `misura_contesto.py` (serve la tabella /context di un thread vero), `misura_ripetizioni_frasi.py` (serve sentence-transformers, canale unstable di ADR-0099, non è in requirements-dev), `build_oggetti_cc0.py` (le tessere non sono ancora fatte e `--check` esce 0 senza misurare), `contenuti_nei_rami.py` (giudica i rami vivi di origin, che cambiano ogni ora). La soglia del cancello non cambia: cambiano le eccezioni, da 0 a 4, dichiarate qui.
+  - Misura: su `main` `python3 scripts/tools_manifest.py --ci` esce 1 («verificatori: 17 fuori da CI e dal registro su 71»); con il nodo esce 0 («tutti i 71 in CI o nel registro, o con una ragione»). Limiti: il passo gira nel job in testing e non bloccante, quindi un verificatore che si rompe lo mostra il riepilogo e non ferma il merge; le quattro eccezioni non girano in nessuna CI.
+  - Criteri:
+    - [x] ogni verificatore è in CI, nel registro o con una ragione · `python3 scripts/tools_manifest.py --ci`
+    - [x] il manifest ha le sue prove · `python3 -m pytest -q scripts/tests/test_tools_manifest.py`
+    - [x] il passo dei verificatori è nel job · `grep -q 'Verificatori con --check lanciati davvero (R-185)' .github/workflows/ci.yml`
+    - [x] il passo non dipende dal ramo: `state_apply.py --check` salta la guardia di ADR-0007, che su `main` lo faceva uscire 1 · `grep -q 'state_apply.py --check --no-guard' .github/workflows/ci.yml`
+
 - [ ] **R-187** Il cancello del push ritrova la storia della sessione dal registro quando la trascrizione non c'è
   - Padre: A · Resp: `sviluppatore`, `verificatore` poi `autore-documenti` · Dip: R-007 · Dal: 2026-12-09 · Fonte: thread regole v1.2.0 via coordinatore 9/12 16:39 (difetto bloccante dell'hook, ADR-0146); blocca la #728 · Budget: 5 · Milestone: v1.5.0
   - Chiusura: `storia_sessione(trascrizione, sessione)` legge la trascrizione e, quando la legge, scrive nel registro `.claude/.uso-agenti.jsonl` l'evento `storia` (agenti chiamati e deroghe) per sessione; se la trascrizione manca, dopo un riavvio, la storia si rilegge dal registro filtrando per `session_id`; `--deroga` scrive anche la sessione (`CLAUDE_CODE_SESSION_ID`). Se manca anche il registro il cancello fallisce chiuso, come prima. Limite: il registro è locale al container, quindi una sessione che riparte su un'altra macchina senza registro né trascrizione resta bloccata e si sblocca solo con una nuova deroga.
@@ -801,6 +855,14 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Criteri:
     - [x] trascrizione assente, catena rifatta o deroga nel registro: il push passa; né l'una né l'altro: blocca · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py -k TrascrizioneAssente`
     - [x] il set d'oro non peggiora · `python3 scripts/instradamento_agenti.py --check`
+- [ ] **R-186** Il compositore della catena dice quanto è sicuro: la misura separa richiamo e precisione e la confidenza è un dato del suggerimento
+  - Padre: A · Resp: `sviluppatore` poi `autore-documenti` · Dip: R-007 · Dal: 2026-12-09 · Fonte: Jfs 9/12 15:41 e 15:44 (come far scegliere meglio al compositore invece di suggerire); coordinatore 9/12; ADR-0175 · Budget: 10 · Milestone: v1.5.0
+  - Chiusura: `catena_agenti.py --misura` stampa richiamo medio, precisione media, casi con agenti mancanti e con agenti in più, e quante catene esatte per ogni confidenza; `confidenza(prompt, percorsi)` dà alta, media o bassa con regole fisse (messaggio lungo senza prova dal diff, silenzio in un messaggio non breve, segnale solo debole); il contesto dell'hook lo dice quando non è alta. I lotti 3 (segnali dai percorsi per ogni strato) e 4 (circa cento casi veri con `raccogli_casi_agenti.py` prima di qualsiasi classificatore) sono nodi a parte; il modello su menu chiuso (5) solo dopo misura e card a Jfs. Limite dichiarato: 6 casi con `catena_attesa`, quindi la misura dice dove guardare e non dimostra. Si chiude con il Visto della PR che porta tutto su `main`.
+  - Misura: su `main` (R-007 lotto A) non c'è confidenza e `--misura` dà solo 2 esatte su 6 e Jaccard 0,62; con il nodo: richiamo 0,72, precisione 0,90, 3 casi su 6 con agenti mancanti e 1 con agenti in più (gli errori sono omissioni), e le catene sbagliate (4 su 6) escono tutte con confidenza media o bassa; 1 caso esatto con confidenza bassa è un falso allarme.
+  - Criteri:
+    - [x] la misura separa richiamo e precisione e la confidenza ha regole fisse · `python3 -m pytest -q scripts/tests/test_catena_agenti.py`
+    - [x] il set d'oro non peggiora · `python3 scripts/instradamento_agenti.py --check`
+    - [x] la misura sul set d'oro gira · `python3 scripts/catena_agenti.py --misura`
 
 ## 9-quater. Ondata I · Gli automatismi del grafo e i messaggi di rientro
 
@@ -930,6 +992,12 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 8 · Resp: Jfs su card (opzione consigliata: accenderlo solo se R-125 mostra che serve) · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47) · Milestone: continuo
   - Chiusura: il permesso è letto dalle impostazioni del repository e il suo stato è scritto qui; se è spento, i job `visto` e `promozioni` non possono aprire PR e Jfs sceglie su card se accenderlo o lasciare quei due passi a mano. Da questa sessione non si può leggere: l'accesso a quel percorso passa da un proxy che lo nega.
   - Misura: `gh api repos/gsamuele78/RumblingStone/actions/permissions/workflow --jq .can_approve_pull_request_reviews` risponde `true`, o la card di Jfs dice di lasciarlo spento.
+  - Esito (5/12, thread «Provare i job del piano (fase A)», prova di R-125): il permesso non serve ai job `visto`, `promozioni` e `readme`. Le PR le apre la GitHub App `rumblingstone-piano[bot]` col token del passo «Token della GitHub App», e `GITHUB_TOKEN` non entra. Lo mostrano l'autore delle PR #582, #609, #615 e #636 e il passo verde nelle corse. Da questa sessione il valore del permesso non si legge (il proxy nega `actions/permissions/workflow`), ma acceso o spento non cambia i job. Il nodo resta aperto: la misura vuole la risposta della card di Jfs, e qui si propone di lasciarlo spento.
+  - Decisione di Jfs: 9/12 19:06 UTC, su card (cmsg_019sykApdKEBBe8D8NJyiFEG7HgBpZ2iHMMLMp7SWed45n), «Lascialo spento». Nessun cambio alle impostazioni: i job `visto`, `promozioni` e `readme` aprono le PR con la App `rumblingstone-piano[bot]`.
+  - Criteri:
+    - [x] le PR del Visto sono aperte dalla App, non da `github-actions` · `gh api repos/gsamuele78/RumblingStone/pulls/615 --jq .user.login | grep -q "rumblingstone-piano"`
+    - [x] l'esito della prova è scritto in questo nodo · `grep -q "il permesso non serve ai job" plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [x] Jfs ha risposto alla card sul permesso (accenderlo o lasciarlo spento) · `grep -q "^  - Decisione di Jfs:" plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
 - [x] **R-127** Ripresa a freddo: un coordinatore nuovo riparte usando solo il repo
   - Padre: I · Ordine: 9 · Resp: coordinatore nuovo (thread senza memoria della sessione) con `custode-memoria` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), ADR-0161 regola 17.6 · Milestone: continuo · Visto: #687 · 1e8660bc · 2026-12-09 · coordinatore
@@ -1143,6 +1211,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il cancello degli agenti passa i suoi test · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
     - [x] il cancello legge i messaggi accodati · `grep -q queued_command scripts/instradamento_agenti.py`
     - [ ] il cancello è promosso a stable · `grep -A1 -E '^- \[.\] \*\*R-171\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md | grep -q 'Canale: stable'`
+- [ ] **R-168** Un giudice automatico della prosa si misura sui voti ciechi del DM e entra nel flusso solo se batte la linea di base
+  - Padre: I · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 (provare un giudice automatico della qualità della prosa, con licenze compatibili e la «prova di testi» prima di bocciare) e coordinatore 5/12 (ogni pratica si misura da sola, il giudice affianca il voto cieco di ADR-0093) · Budget: 40 · Milestone: continuo
+  - Chiusura: `plans/esperimenti/giudice-prosa-2026-12-05/` ha gli strumenti (`costruisci_set.py`, `giudice.py`, `misura.py`, `tabella.py`, la variante Kaggle), i risultati del 4B su 83 coppie votate dal DM e la prova dei verdetti; ADR-0174 scarta il 4B con la misura (nessuna configurazione batte 0,661 [0,534; 0,769] di spaCy), dice che il giudice non entra in `scripts/` né in `dm.py` finché un giudice non supera la soglia, e annota `dm.py giudice` in unstable come integrazione futura. Il nodo si chiude quando il 14B su Kaggle è misurato e `tabella.py` dice se la soglia è passata. Il padre è I perché il nodo non ha un'ondata sua di misura della prosa (R-046 è di campagna); lo dico qui e non l'ho scelto per coerenza di tema.
+  - Misura: `python3 scripts/stato_compito.py calcola R-168 --esegui` dà la percentuale; la misura vera è la colonna Accordo di `plans/esperimenti/giudice-prosa-2026-12-05/risultati/RISULTATI.md` contro 0,661, con il limite basso di Wilson sopra 0,5.
+  - Criteri:
+    - [x] ADR-0174 esiste e scarta il 4B con la misura · `ls plans/adr/ADR-0174-*.md && grep -q "Il 4B è scartato" plans/adr/ADR-0174-*.md`
+    - [x] gli strumenti dell'esperimento ci sono · `test -f plans/esperimenti/giudice-prosa-2026-12-05/strumenti/giudice.py && test -f plans/esperimenti/giudice-prosa-2026-12-05/strumenti/misura.py && test -f plans/esperimenti/giudice-prosa-2026-12-05/strumenti/costruisci_set.py && test -f plans/esperimenti/giudice-prosa-2026-12-05/strumenti/tabella.py`
+    - [x] la tabella dei risultati porta la linea di base spaCy e le cinque configurazioni del 4B · `grep -q "0,661" plans/esperimenti/giudice-prosa-2026-12-05/risultati/RISULTATI.md && grep -q "| fewshot | qualità" plans/esperimenti/giudice-prosa-2026-12-05/risultati/RISULTATI.md`
+    - [x] la prova dei verdetti con il ragionamento del giudice è nel repo · `test -s plans/esperimenti/giudice-prosa-2026-12-05/PROVA-DEI-VERDETTI.md`
+    - [x] nessun giudice è entrato in `scripts/` né nei sotto-comandi di `dm.py` · `! ls scripts/giudice*.py scripts/giudice_prosa*.py 2>/dev/null | grep -q . && ! grep -q "\"giudice\"" scripts/dm.py`
+    - [ ] il 14B è misurato e i suoi jsonl stanno in `risultati/qwen3-14b/` (rimandato il 9/12 a dopo R-169, che ha la precedenza sul posto GPU di Kaggle) · `test -f plans/esperimenti/giudice-prosa-2026-12-05/risultati/qwen3-14b/diretto.jsonl`
 - [ ] **R-159** Il set d'oro dell'instradamento degli agenti cresce ogni settimana coi casi confermati da Jfs
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: ADR-0154; scelte di Jfs del 5/12 sui casi della W49; coordinatore 5/12 · Budget: 20 · Chiude: no (lavoro ricorrente, una PR a settimana) · Milestone: continuo
   - Chiusura: ogni lunedì `raccogli_casi_agenti.py applica` porta nel set `plans/instradamento/agenti-oro.json` i casi confermati su card, rimette il tetto con l'hook invariato e aggiorna `test_oro_del_repo_numeri_di_oggi`, CHANGELOG e voce MS. La PR dichiara la misura prima e dopo e che cambia il set, non l'hook.

@@ -4388,7 +4388,142 @@ repo scritto con altre parole.
 - **Verifica:** 5 test nuovi (`test_ricchezza_pf1e.py`) e quelli del 3.5 verdi; Giardino e Drappo PF1e 0 violazioni e gli stessi non verificabili di prima; nessuna scheda PF1e del repo ha una statistica sola, quindi il Bestiario e i moduli non cambiano.
 - **Questioni aperte:** prezzi di scudi, mithral, adamantio e pergamene PF1e; RI/RD, velocità, linguaggi e modificatori di livello delle altre razze PF1e; le 198 armi dei manuali (nodo seguente).
 
-### MS-0374 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
+### MS-0374 · 2026-12-09 · R-082: audit del README contro gli standard e regola delle fonti lette
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0179, ADR-0123
+- **Nodo:** R-082
+- **Temi:** readme documentazione standard diataxis community-health fonti
+- **Origine:** Jfs, 2026-12-09 15:10 UTC: il README segue lo standard dei progetti grandi o va riorganizzato, e ogni decisione su uno standard ha nella documentazione le fonti verificate. Il coordinatore aveva dato R-085; il nodo giusto è R-082.
+- **Testo:** nuovo `docs/audit/AUDIT-README-STANDARD.md` (fonti lette con indirizzo e data, misure, proposta in tre passi) e ADR-0179 (indirizzo, data di lettura e riga ricavata in ogni scelta su uno standard). README: «170 ADR» al posto di 169, per il cancello `readme-adr`. Nessun taglio di testo. Poi, per scelta di Jfs su card (2026-12-09), `CONTRIBUTING.md` con la sezione «Contribuire» spostata dal README (329 → 313 righe) e `SECURITY.md` breve; il «Report a vulnerability» di GitHub non è verificato come attivo. Badge del README da 12 a 4 (CI, Release, Ultimo rilascio, licenza del testo): Jfs, 2026-12-09, tieni quelli che si aggiornano da soli.
+- **Verifica:** README 329 righe, 17.923 byte, 12 badge; Kubernetes 100 righe e 1 badge, Rust 79 e 0, Home Assistant 33 e 2, FastAPI 534 e 6. Nel repo mancano CONTRIBUTING, SECURITY, SUPPORT, CODE_OF_CONDUCT, CITATION.cff e i modelli di issue. 78 link relativi, 0 rotti. `validate_prosa --documenti` sui due file e `validate_docs` verdi.
+- **Decisioni:** due card a Jfs (file di comunità; taglio del README a circa 150 righe), Jfs ha scelto «solo questi due» file e il taglio in due passi. R-082 non si chiude: dipende da R-081 (`misura_documentazione.py` assente).
+- **Questioni aperte:** la sonda dei file di comunità non vede i predefiniti d'organizzazione; non letta la lista «community standards» di GitHub; ADR-0123 cita Canonical, Cloudflare e NumPy senza data di lettura.
+
+### MS-0375 · 2026-12-09 · R-081: un comando misura la documentazione
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0123, ADR-0153
+- **Nodo:** R-081
+- **Temi:** documentazione misura readme diagrammi mermaid gulpease età pagine
+- **Origine:** richiesta del coordinatore del 2026-12-09, dopo l'audit del README (R-082): il taglio del README ha bisogno di una misura prima e dopo, e lo script non esisteva. Jfs ha dato il permesso di un ramo e di una PR separati.
+- **Testo:** `scripts/misura_documentazione.py` richiama `validate_docs` (link, «N ADR», numeri del README), `documentazione_allineata` (debito di struttura) e `misura_craft.gulpease`, e aggiunge pagine di `docs/` non nominate dagli indici, età dall'ultimo commit, diagrammi Mermaid per cartella, righe e badge del README e rimandi a roadmap e milestone. `--check` esce 1 su link rotti, README sopra il tetto di `plans/misura-documentazione.json` (329 righe, cricchetto), rimandi mancanti, «N ADR» sbagliato, debito sopra il tetto. Voce nel manifest, riga in `docs/INDEX.md`, norma nel registro (G3).
+- **Verifica:** 12 test passano; sul repo, 329 righe di README, 12 badge, diagrammi Mermaid docs 35 e README 2, 34 pagine di `docs/` tutte nominate, età mediana 25 giorni e massima 138 (2 pagine oltre 90), Gulpease mediana 73,0 su 30 pagine, debito 106 su tetto 106; `--check` esce 0.
+- **Questioni aperte:** le pagine non nominate, l'età e Gulpease si riportano e non bloccano, perché nessuna soglia è misurata; l'età in un clone superficiale è sbagliata; il nome di una pagina citato con altro nome non si vede; R-082 deve abbassare il tetto dopo il taglio del README.
+
+### MS-0376 · 2026-12-09 · R-186: il compositore della catena dichiara la confidenza
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0175
+- **Nodo:** R-186
+- **Temi:** agenti catene instradamento confidenza richiamo precisione catena_agenti
+- **Origine:** Jfs, 9/12: tecniche per diminuire l'incertezza e far scegliere meglio al compositore invece di suggerire.
+- **Testo:** la misura separata mostra che gli errori sono omissioni (richiamo 0,72, precisione 0,90; agenti mancanti in 3 casi su 6, agenti in più in 1), quindi la prima leva è far dichiarare l'incertezza dove l'omissione è probabile. `confidenza()` usa regole fisse e il contesto dell'hook la scrive quando non è alta. Il classificatore appreso, i segnali dai percorsi per ogni strato e il modello su menu chiuso restano fuori: servono circa cento casi veri.
+- **Verifica:** `catena_agenti.py --misura`: 2 esatte su 6, Jaccard 0,62 (invariati), esatte per confidenza alta 1/1, media 0/2, bassa 1/3; set d'oro 4 su 22 e macro-F1 358/2145 invariati; test della catena e dell'instradamento passano.
+- **Questioni aperte:** sei casi non dimostrano nulla; il falso allarme (catena esatta con confidenza bassa) è il messaggio del coordinatore senza lavoro. Lotti 3 e 4 sono nodi a parte; il modello su menu chiuso chiede card a Jfs dopo la misura.
+
+### MS-0377 · 2026-12-05 · R-168: il giudice automatico della prosa non batte la linea di base e non entra nel flusso
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0174
+- **Nodo:** R-168
+- **Temi:** giudice automatico prosa LLM locale voto cieco kappa Wilson Qwen3 Kaggle LitBench MT-Bench linea di base spaCy
+- **Origine:** Jfs (5/12): provare un giudice automatico della qualità della prosa, misurare se migliora e se si applica al repo, con licenze compatibili, e fargli una prova di testi prima di bocciare; coordinatore: ogni pratica si misura da sola, il giudice affianca il voto cieco di ADR-0093 e non lo sostituisce, con accordo basso si scarta col motivo scritto.
+- **Testo:** ADR-0174 decide che il giudice LLM locale non entra in `scripts/` né in `dm.py` finché un giudice non supera 0,661 (spaCy) sul sottoinsieme qualità con il limite basso di Wilson sopra 0,5 e κ col DM di almeno 0,60 (soglia di ADR-0089). Il 4B è scartato; il 14B resta da misurare; se mai passa, `dm.py giudice` in unstable, testing dopo una seconda misura su coppie nuove, stable con card.
+- **Verifica:** 83 coppie del DM (59 qualità, 24 ritmo), set ricostruito da `costruisci_set.py` con sha256 d97003cd…2dc4ca. Qwen3-4B-Instruct-2507 Q4_K_M su CPU, qualità: diretto 0,644 [0,517; 0,754] κ 0,286; rubrica 0,458 κ −0,124; assoluto 0,576 κ 0,150; fewshot 0,492 κ −0,040; cot (36 coppie) 0,542 con 11 pari, κ 0,192. Ritmo, diretto: 0,708 [0,508; 0,851]. Coerenza fra i due ordini 0,25-0,46: bias di posizione. Base spaCy 39/59 = 0,661 [0,534; 0,769]. Licenze tutte Apache 2.0, MIT o BSD-3, nessuna deroga.
+- **Decisioni:** ogni pratica (rubrica, esempi, voto assoluto, ragionamento) si è provata da sola sul diretto e quattro su cinque l'hanno peggiorato, quindi non si tiene nessuna; con 83 coppie un reward model non si addestra (LitBench ne usa migliaia); il giudice Claude via API resta una strada dichiarata, con costo e auto-preferenza.
+- **Questioni aperte:** il 14B nf4 su Kaggle (kernel privato `rs-r168-giudice`) è in coda dalle 11:35 UTC del 5/12, ancora fermo alle 17:17 per la quota di due sessioni GPU; il suo cot ha 400 token e un verdetto non letto vale 0,5, da rifare forse con più spazio; il cot del 4B è parziale per il limite di 2 ore; il set è rumoroso (un solo votante); ADR-0174 è dichiarato nel corpo della PR perché 0171 e 0172 sono nelle PR #654 e #661 e `adr-prenotati.json` si cambia solo su main; il numero MS si rinumera al merge.
+
+### MS-0378 · 2026-12-10 · R-185: i 17 verificatori fuori da CI girano nel job, con quattro eccezioni dichiarate
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0171
+- **Nodo:** R-185
+- **Temi:** ci copertura verificatori tools_manifest esenzioni
+- **Origine:** coordinatore, 9/12 e 10/12: i 17 verificatori fuori da CI e dal registro si portano in una PR piccola a parte, senza allentare il cancello.
+- **Testo:** `tools_manifest.py --ci` dava 17 verificatori fuori da CI e dal registro su 71 (fase1, azzera_partita, state_apply, voto_scrittura e altri). Un passo del job `copertura-script` ne lancia 14 con `--check` (`contatore_token.py stato`, `memoria_coda.py --check` su una cartella vuota); quattro vanno in `ESENTI_CI` con la ragione: `misura_contesto.py` (serve un thread vero), `misura_ripetizioni_frasi.py` (sentence-transformers, canale unstable di ADR-0099), `build_oggetti_cc0.py` (tessere non fatte, `--check` esce 0 senza misurare), `contenuti_nei_rami.py` (giudica i rami vivi di origin; con la storia intera oggi esce 1). La soglia del cancello non cambia. Misura: da 17 su 71 fuori a tutti in CI, nel registro o con una ragione; `test_tools_manifest.py` 9 passati. Limite: il passo gira nel job in testing, non bloccante, e le quattro eccezioni non girano in nessuna CI. Il numero MS si rinumera al via.
+
+### MS-0379 · 2026-12-09 · R-173: il re Thorek I ha una scheda e una tattica contro Skullcrusher, con le card che restano aperte
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-173
+- **Temi:** re Thorek Brynja Skullcrusher Frostcleaver argani cavi M7-B ARC07-DEF-4 A.5 SRD
+- **Origine:** Jfs, serata del 2026-12-05 (il DM porta il re in campo come esca), via coordinatore; richiesta di aggiornare la documentazione del 2026-12-09. Bozza in `plans/esperimenti/tattica-re-r173-2026-12-05/`.
+- **Testo:** `ARC07-DEF-4` A.5 e Scena 11 danno ora la scheda del re e di Sorella Brynja, il congegno degli argani con la mappa M7-B, l'Ordine di scena col re, la tabella dei PG che volano o saltano e i box della sfida e della picchiata. La voce `Bestiario/png/re-thorek-i-cr16.md` non dice più «senza statblocco» e rimanda ad A.5. Il master e la prosa di gioco non sono stati toccati da questo lotto di documentazione.
+- **Decisioni:** (1) Frostcleaver è un'ascia da guerra nanica +2 del gelo con anatema contro i draghi, equivalente a +4, 32.330 mo (SRD 32.000 più l'arma perfetta); il +1d10 sul critico è dello *scoppio gelido* e l'ascia non lo ha, il gelo dà +1d6. (2) Il congegno è «esca, tre cavi, drago a terra ma libero»: tre baliste con rampino agganciano il drago, tre argani lo tirano giù, quota = 6 − 3 × vittorie. (3) I tiranti sono catena di mithral da un pollice con trattamento alchemico, Forza CD 31 (CD 26 della catena SRD più 5, scelta del DM, non SRD). (4) Il drago entra nella scena a 230 pf, cioè 337 − 107 (21, 52 e 34 di Artemis; i tre colpi di Tordek si ridanno). (5) Brynja spende i suoi slot di 4° e 5° per il re; le pergamene restano alla cappella e non consumano slot. (6) Il box della sfida è alla versione 3: il filo dell'ascia al posto del nonno, e «Drakh gorûn» alla picchiata.
+- **Misure:** argano 30% per prova (d20+7 contro d20+11, pari al drago: 120 combinazioni su 400; la bozza diceva 38,25% con un capo a d20+9); il re colpisce con +27 contro CA 43 al 25% (16 sul dado, il secondo attacco +22 solo con il 20); pf 143 con Robustezza +3, 173 con Brynja; *benedizione* e *aiuto* sono entrambi bonus morale e non si sommano (+1); *resistenza dell'orso* e amuleto della salute sono entrambi di potenziamento (+2 COS netti, +16 pf, non +32); *resistere all'energia* dà 10, 20 dal 7° livello e 30 dall'11°, quindi 20 ai sergenti; *protezione dall'energia* 12 per livello, 108 al 9°. `validate_bestiario` 194 statblock, catalogo in sync; `piano_ripresa --check` integro, 151 punti.
+- **Questioni aperte:** le 14 card di «Le card aperte di A.5» (capostipite: `98-APPENDICE` r.46-48 e `ARC08-DEF-1` r.432 dicono altro; i numeri del re e di Brynja; l'*armatura magica* del drago al momento del re; *immunità agli incantesimi* e *resistenza agli incantesimi* sui due slot; posizioni degli argani; tetto di +4 all'aiuto; a terra con due vittorie o tre; scheda delle guardie reali; «Drakh gorûn»; G2-08 sopra i pf della scheda, perché con 143 o 173 pf due morsi non bastano). Tordek 12° o 13° nello specchietto del salto. Il nonno è tolto dal box. Il regolista deve riconfermare i numeri prima del tavolo, e la lettura a freddo di A.5 non è stata fatta. Il nodo R-173 resta `[ ]` perché R-144 tiene il `[~]` (WIP = 1). Il numero MS-0379 è provvisorio fino al merge.
+
+### MS-0380 · 2026-12-10 · R-185: state_apply.py --check usciva 1 su main per la guardia del ramo
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0007
+- **Nodo:** R-185
+- **Temi:** ci copertura state_apply guardia-ramo regressione
+- **Origine:** coordinatore, 10/12 05:08: il job «Script e test eseguiti davvero (R-161, testing)» rosso su main dopo la #756.
+- **Testo:** il passo dei 14 verificatori passava sulle PR (ramo non protetto) e falliva su `main`, perché `state_apply.py` controlla la guardia del ramo (ADR-0007) prima ancora del `--check`, che non scrive nulla. Misura su un ramo locale chiamato `main`: `state_apply.py --check` esce 1 («sei su 'main'»); con `--no-guard` esce 0. Gli altri 13 comandi del passo escono 0 anche su `main`. Lezione: un passo di CI che passa sulle PR va provato anche su un ramo chiamato `main`. Limite: `--no-guard` è dichiarato «SOLO test» nell'help; qui è lecito perché `--check` esce prima di ogni scrittura.
+
+### MS-0381 · 2026-12-09 · R-057: TRASVERSALE al ~98% misurato e T9-bis non più «resta»
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-057
+- **Temi:** trasversale percentuale t9-bis intestazione index stato-e-ordine
+- **Origine:** coordinatore, 9/12: la percentuale giusta è ~96, non ~98 (questione aperta di MS-0263), e l'intestazione contraddiceva la riga 429.
+- **Testo:** l'intestazione del piano, la riga di `plans/INDEX.md` e la riga di `STATO-E-ORDINE-DEI-PIANI.md` dicono ~98%, misurato: 22 voci (T1..T10-h), 20 chiuse, T9-bis 7 su 8 sotto-voci, T10-h 29 pagine su 36, (20 + 7/8 + 29/36) / 22 = 98,5%. Con T8 e la chiusura di T9 (superati) contati come aperti: 94,0%. T9-bis è fatto (#539); restano i 3 rimandi al master P3B archiviato (pagina della Collana, `campaign-premise.md`, `campaign-artifacts.md`) e le immagini di T10-h con P12.
+- **Decisioni:** Jfs (9/12, cmsg_019sykApdKEBBe8D8NJyiFEGAFcFttFQv2XCTCMvRigcEA): «96% se è misurato e corretto ok». Il conto non dà 96, dà 98,5: vale la sua regola, la misura. Il ~96 dell'audit del 30/11 non si riproduce.
+- **Verifica:** `grep -n "T9-bis"` sul piano non dà più «restano»; l'intestazione non dice più «restano due voci».
+- **Questioni aperte:** nessuna sulla cifra. Numero provvisorio, rinumerare al via.
+
+### MS-0382 · 2026-12-10 · R-217: le 198 armi dei manuali PF1e entrano nel giudizio del danno, col nome inglese del PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-217
+- **Temi:** pf1e armi armi_manuali danno verifica_scheda impugnatura
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», seguito di R-215 e R-216; richiesta di Jfs del 9/12 di prendere dal sito i dati che mancano ai controlli.
+- **Testo:** `armi_manuali.toml` (R-177) non era letto da nessun controllo. Ora `dmcore/danno.py` ne ricava le voci della tabella (dado Medio, critico, impugnatura) e `verifica_scheda` le giudica per dado e critico. L'estrattore ha un campo in più, `impugnatura`, preso dalla riga di sezione della tabella del PRD («Light Melee Weapons», «One-Handed…», «Two-Handed…», armi a distanza e da fuoco): 181 armi su 198 la hanno.
+- **Decisioni:** (1) il nome è l'inglese del PRD: il lessico italiano del PF1e non ha le armi e inventare nomi italiani non è lecito; una scheda in italiano resta non verificabile. (2) Il Core vince su un nome uguale. (3) Un dado «Special» non si giudica; la Forza nel danno delle armi a distanza e delle armi senza sezione non si giudica, perché non c'è una regola scritta in repo: nota dichiarata, non violazione.
+- **Verifica:** 9 test in `test_danno_pf1e.py`, 140 test dei moduli toccati e `misura_plugin_regole.py --check` verdi; Giardino e Drappo 0 violazioni.
+- **Questioni aperte:** nomi italiani delle armi dei libri (fonte da trovare: il sito Golarion Insider non li ha nelle tabelle già lette); la Forza nel danno delle armi a distanza dei libri; 17 armi senza impugnatura.
+
+### MS-0383 · 2026-12-05 · R-126: il permesso Actions sulle PR non serve, perché le PR le apre la App
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-126
+- **Temi:** permesso actions pull request github app visto promozioni readme token
+- **Origine:** il coordinatore, 5/12 22:51Z, dopo la prova dei job di R-125: la card sul permesso serve un esito misurato.
+- **Testo:** i job `visto`, `promozioni` e `readme` di `piano.yml` ottengono il token dalla GitHub App `rumblingstone-piano` e aprono le PR con quello. Il permesso «Allow GitHub Actions to create and approve pull requests» riguarda solo `GITHUB_TOKEN`, quindi acceso o spento non cambia l'apertura delle PR. Si propone a Jfs di lasciarlo spento: meno superficie, nessun effetto sui job.
+- **Verifica:** autore `rumblingstone-piano[bot]` sulle PR #582, #609, #615 e #636; passo «Token della GitHub App» verde nelle corse del 3/12 e del 5/12. `stato_compito.py calcola R-126 --esegui`: 2 criteri su 3, manca la risposta di Jfs.
+- **Decisioni:** nessuna ancora; la scelta è di Jfs, su card.
+- **Questioni aperte:** il valore reale del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`). Un nodo di prova con «Chiude: sì» non è stato fatto, perché avrebbe richiesto un merge su main.
+
+### MS-0384 · 2026-12-10 · R-223: la velocità a terra delle schede PF1e si giudica, dal PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-223
+- **Temi:** pf1e velocita movimento armature monaco barbaro verifica_scheda creature_base
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», primo dei residui di R-177 aperti come nodi nuovi su indicazione del coordinatore (Jfs vuole le regole complete).
+- **Testo:** il plugin `pf1e` non aveva `movimento`, e `velocita()` tornava in silenzio per ogni scheda PF1e. Ora `movimento.toml` viene dal PRD (`estrai_movimento_pf1e.py`, con `--check`): razze del Core, 12 armature con categoria, tabella «Base Speed», «Fast Movement» di barbaro e monaco. `creature_base.toml` ha il campo `vel` (1068 creature su 1138) per le razze con dadi vita razziali. `verifica_scheda` legge la categoria dell'armatura dal nome, perché in PF1e pelle e giaco di maglia hanno gli stessi numeri (+4, Des 4) e categorie diverse.
+- **Decisioni:** (1) il nano non rallenta («Slow and Steady»), differenza dal 3.5 scritta nei dati (`non_rallenta`); il monaco perde la velocità anche con lo scudo («Weapon and Armor Proficiency»: «wearing armor, using a shield…»), come nel 3.5. Il regolista a freddo ha trovato l'errore: avevo letto il silenzio di «Fast Movement» sullo scudo come permesso. Lo scudo scritto con un nome che la tabella PF1e non legge (solo i nomi inglesi, con la virgola) rende dubbia la velocità del monaco. (1-bis) `vel` prende la velocità senza armatura quando la riga la dà («30 ft. (40 ft. without armor)»: Ogre, Giant Rune e Taiga, Oni Kuwa e Void Yai). (2) I nomi con cui una scheda scrive le sette razze non vengono da nessun SRD: per il PF1e si usano quelli del 3.5, che ha le stesse sette razze. (3) Una voce «+11 armatura» senza nome, con velocità ridotta, è un dubbio e non una violazione: la misura sul Giardino PF1e aveva mostrato una violazione falsa su Mastro Tariq (armatura completa +2 scritta solo nell'equipaggiamento). La correzione vale anche per il 3.5.
+- **Verifica:** 10 test in `test_velocita_pf1e.py`, `test_velocita.py` verde; su tutto il repo 0 violazioni, 12 dubbi (1 PF1e); `estrai_movimento_pf1e.py --check` verde.
+- **Questioni aperte:** le razze fuori dal Core hanno velocità solo con la creatura base dichiarata; il carico non si conta; solo 10 righe di velocità PF1e nel repo, quindi il guadagno misurato è piccolo: serve soprattutto alle schede future.
+
+### MS-0385 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
 
 - **Data:** 2026-12-04
 - **PR:** #633

@@ -1541,3 +1541,19 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** `_oggetti_pf1e`, in `scripts/verifica_scheda.py`, porta il PF1e nella forma dei dati del 3.5, e la ricchezza si giudica con lo stesso conto. Il tetto è la Tabella 14-9 del PRD: colonna «PNG base» se tutte le classi della scheda sono da PNG, «eroico» altrimenti. I prezzi vengono da `prezzi.toml`. Test in `scripts/tests/test_ricchezza_pf1e.py`; i moduli PF1e e il Bestiario non cambiano.
 
 **Conseguenze.** Le righe del lotto 8 e dell'addendum R-177 che dicono il contrario valgono fino a questa data. Restano fuori dal conto, che somma come minimo, scudi, materiali, pergamene e archi compositi, e hanno modificatore di livello 0 solo le sette razze del Core. Le 198 armi dei manuali restano non lette: il danno non cambia rispetto all'addendum R-215.
+
+### Addendum 2026-12-10: le armi dei manuali PF1e si giudicano (nodo R-217)
+
+**Contesto.** L'addendum R-177 lasciava fuori le 198 armi di `armi_manuali.toml`, e quello di R-215 le ripeteva fra i residui: un'arma che la tabella non aveva restava non verificabile.
+
+**Decisione.** `creature.armi` del pf1e legge anche `sistemi/pf1e/dati/armi_manuali.toml`, e `_armi_dei_manuali` in `scripts/dmcore/danno.py` ne porta le voci nella forma della tabella del Core. Il nome è quello inglese del PRD. Sui nomi uguali vince il Core. L'estrattore scrive anche `impugnatura`, ricavata dalla sezione della tabella del PRD (181 armi su 198). Il dado «Special» di 4 armi e il bonus di Forza delle armi a distanza non si giudicano.
+
+**Conseguenze.** Dado e critico delle armi dei libri si verificano nei moduli PF1e. Una scheda in italiano che usa un nome senza equivalente inglese nel lessico resta «arma che la tabella non ha». Le righe di R-177 e R-215 che dicono il contrario valgono fino a questa data.
+
+### Addendum 2026-12-10: la velocità a terra delle schede PF1e si giudica (nodo R-223)
+
+**Contesto.** Il plugin `pf1e` non aveva la voce `movimento` di `creature.costruzione`: `velocita()` usciva senza dire nulla per ogni scheda PF1e, e l'addendum R-177 lo elencava fra i residui.
+
+**Decisione.** `sistemi/pf1e/dati/movimento.toml` è scritto dal PRD da `estrai_movimento_pf1e.py` (razze del Core, armature con categoria, tabella «Base Speed», barbaro, monaco). `creature_base.toml` porta `vel`. `verifica_scheda` usa lo stesso conto del 3.5, con la differenza scritta nei dati: `non_rallenta` (il nano). Il monaco perde la velocità con armatura o scudo, come nel 3.5 (`scudo_toglie = true`); uno scudo che la tabella non legge rende dubbia la sua velocità. La categoria dell'armatura si legge dal nome, non dai numeri, perché in PF1e la pelle e il giaco di maglia hanno gli stessi (+4, Des 4). Una CA che scrive «+N armatura» senza dire quale è un dubbio, anche nel 3.5.
+
+**Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione nuova (10 righe di velocità PF1e, 1 dubbio). Le righe di R-177 che dicono il contrario valgono fino a questa data. Restano fuori il carico e le velocità di scavare, nuotare, scalare e volare.
