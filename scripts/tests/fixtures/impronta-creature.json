@@ -12300,7 +12300,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1543,
+    "senza_note": 1578,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt",
@@ -12445,7 +12445,7 @@
     ],
     "gs": 9.0,
     "lotta": 22,
-    "mischia": "schianto +17 (2d6+8)",
+    "mischia": "schianto +17 (1d8+8)",
     "pf": 119,
     "provenienza": "trascritte",
     "tipo": "Large plant, 14d8+56",
