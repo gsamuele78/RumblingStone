@@ -4473,7 +4473,59 @@ repo scritto con altre parole.
 - **Origine:** coordinatore, 10/12 05:08: il job «Script e test eseguiti davvero (R-161, testing)» rosso su main dopo la #756.
 - **Testo:** il passo dei 14 verificatori passava sulle PR (ramo non protetto) e falliva su `main`, perché `state_apply.py` controlla la guardia del ramo (ADR-0007) prima ancora del `--check`, che non scrive nulla. Misura su un ramo locale chiamato `main`: `state_apply.py --check` esce 1 («sei su 'main'»); con `--no-guard` esce 0. Gli altri 13 comandi del passo escono 0 anche su `main`. Lezione: un passo di CI che passa sulle PR va provato anche su un ramo chiamato `main`. Limite: `--no-guard` è dichiarato «SOLO test» nell'help; qui è lecito perché `--check` esce prima di ogni scrittura.
 
-### MS-0381 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
+### MS-0381 · 2026-12-09 · R-057: TRASVERSALE al ~98% misurato e T9-bis non più «resta»
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-057
+- **Temi:** trasversale percentuale t9-bis intestazione index stato-e-ordine
+- **Origine:** coordinatore, 9/12: la percentuale giusta è ~96, non ~98 (questione aperta di MS-0263), e l'intestazione contraddiceva la riga 429.
+- **Testo:** l'intestazione del piano, la riga di `plans/INDEX.md` e la riga di `STATO-E-ORDINE-DEI-PIANI.md` dicono ~98%, misurato: 22 voci (T1..T10-h), 20 chiuse, T9-bis 7 su 8 sotto-voci, T10-h 29 pagine su 36, (20 + 7/8 + 29/36) / 22 = 98,5%. Con T8 e la chiusura di T9 (superati) contati come aperti: 94,0%. T9-bis è fatto (#539); restano i 3 rimandi al master P3B archiviato (pagina della Collana, `campaign-premise.md`, `campaign-artifacts.md`) e le immagini di T10-h con P12.
+- **Decisioni:** Jfs (9/12, cmsg_019sykApdKEBBe8D8NJyiFEGAFcFttFQv2XCTCMvRigcEA): «96% se è misurato e corretto ok». Il conto non dà 96, dà 98,5: vale la sua regola, la misura. Il ~96 dell'audit del 30/11 non si riproduce.
+- **Verifica:** `grep -n "T9-bis"` sul piano non dà più «restano»; l'intestazione non dice più «restano due voci».
+- **Questioni aperte:** nessuna sulla cifra. Numero provvisorio, rinumerare al via.
+
+### MS-0382 · 2026-12-10 · R-217: le 198 armi dei manuali PF1e entrano nel giudizio del danno, col nome inglese del PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-217
+- **Temi:** pf1e armi armi_manuali danno verifica_scheda impugnatura
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», seguito di R-215 e R-216; richiesta di Jfs del 9/12 di prendere dal sito i dati che mancano ai controlli.
+- **Testo:** `armi_manuali.toml` (R-177) non era letto da nessun controllo. Ora `dmcore/danno.py` ne ricava le voci della tabella (dado Medio, critico, impugnatura) e `verifica_scheda` le giudica per dado e critico. L'estrattore ha un campo in più, `impugnatura`, preso dalla riga di sezione della tabella del PRD («Light Melee Weapons», «One-Handed…», «Two-Handed…», armi a distanza e da fuoco): 181 armi su 198 la hanno.
+- **Decisioni:** (1) il nome è l'inglese del PRD: il lessico italiano del PF1e non ha le armi e inventare nomi italiani non è lecito; una scheda in italiano resta non verificabile. (2) Il Core vince su un nome uguale. (3) Un dado «Special» non si giudica; la Forza nel danno delle armi a distanza e delle armi senza sezione non si giudica, perché non c'è una regola scritta in repo: nota dichiarata, non violazione.
+- **Verifica:** 9 test in `test_danno_pf1e.py`, 140 test dei moduli toccati e `misura_plugin_regole.py --check` verdi; Giardino e Drappo 0 violazioni.
+- **Questioni aperte:** nomi italiani delle armi dei libri (fonte da trovare: il sito Golarion Insider non li ha nelle tabelle già lette); la Forza nel danno delle armi a distanza dei libri; 17 armi senza impugnatura.
+
+### MS-0383 · 2026-12-05 · R-126: il permesso Actions sulle PR non serve, perché le PR le apre la App
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-126
+- **Temi:** permesso actions pull request github app visto promozioni readme token
+- **Origine:** il coordinatore, 5/12 22:51Z, dopo la prova dei job di R-125: la card sul permesso serve un esito misurato.
+- **Testo:** i job `visto`, `promozioni` e `readme` di `piano.yml` ottengono il token dalla GitHub App `rumblingstone-piano` e aprono le PR con quello. Il permesso «Allow GitHub Actions to create and approve pull requests» riguarda solo `GITHUB_TOKEN`, quindi acceso o spento non cambia l'apertura delle PR. Si propone a Jfs di lasciarlo spento: meno superficie, nessun effetto sui job.
+- **Verifica:** autore `rumblingstone-piano[bot]` sulle PR #582, #609, #615 e #636; passo «Token della GitHub App» verde nelle corse del 3/12 e del 5/12. `stato_compito.py calcola R-126 --esegui`: 2 criteri su 3, manca la risposta di Jfs.
+- **Decisioni:** nessuna ancora; la scelta è di Jfs, su card.
+- **Questioni aperte:** il valore reale del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`). Un nodo di prova con «Chiude: sì» non è stato fatto, perché avrebbe richiesto un merge su main.
+
+### MS-0384 · 2026-12-10 · R-223: la velocità a terra delle schede PF1e si giudica, dal PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-223
+- **Temi:** pf1e velocita movimento armature monaco barbaro verifica_scheda creature_base
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», primo dei residui di R-177 aperti come nodi nuovi su indicazione del coordinatore (Jfs vuole le regole complete).
+- **Testo:** il plugin `pf1e` non aveva `movimento`, e `velocita()` tornava in silenzio per ogni scheda PF1e. Ora `movimento.toml` viene dal PRD (`estrai_movimento_pf1e.py`, con `--check`): razze del Core, 12 armature con categoria, tabella «Base Speed», «Fast Movement» di barbaro e monaco. `creature_base.toml` ha il campo `vel` (1068 creature su 1138) per le razze con dadi vita razziali. `verifica_scheda` legge la categoria dell'armatura dal nome, perché in PF1e pelle e giaco di maglia hanno gli stessi numeri (+4, Des 4) e categorie diverse.
+- **Decisioni:** (1) il nano non rallenta («Slow and Steady»), differenza dal 3.5 scritta nei dati (`non_rallenta`); il monaco perde la velocità anche con lo scudo («Weapon and Armor Proficiency»: «wearing armor, using a shield…»), come nel 3.5. Il regolista a freddo ha trovato l'errore: avevo letto il silenzio di «Fast Movement» sullo scudo come permesso. Lo scudo scritto con un nome che la tabella PF1e non legge (solo i nomi inglesi, con la virgola) rende dubbia la velocità del monaco. (1-bis) `vel` prende la velocità senza armatura quando la riga la dà («30 ft. (40 ft. without armor)»: Ogre, Giant Rune e Taiga, Oni Kuwa e Void Yai). (2) I nomi con cui una scheda scrive le sette razze non vengono da nessun SRD: per il PF1e si usano quelli del 3.5, che ha le stesse sette razze. (3) Una voce «+11 armatura» senza nome, con velocità ridotta, è un dubbio e non una violazione: la misura sul Giardino PF1e aveva mostrato una violazione falsa su Mastro Tariq (armatura completa +2 scritta solo nell'equipaggiamento). La correzione vale anche per il 3.5.
+- **Verifica:** 10 test in `test_velocita_pf1e.py`, `test_velocita.py` verde; su tutto il repo 0 violazioni, 12 dubbi (1 PF1e); `estrai_movimento_pf1e.py --check` verde.
+- **Questioni aperte:** le razze fuori dal Core hanno velocità solo con la creatura base dichiarata; il carico non si conta; solo 10 righe di velocità PF1e nel repo, quindi il guadagno misurato è piccolo: serve soprattutto alle schede future.
+
+### MS-0385 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
 
 - **Data:** 2026-12-09
 - **PR:** —
@@ -4485,4 +4537,5 @@ repo scritto con altre parole.
 - **Decisioni:** il passaggio dell'ADR-0126 ad «attuata» non è automatico: restano di R-176 manovre, poteri per nome, truename, patto, ombra e incarnum, e i residui promessi (mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa). Si chiudono o si dichiarano, e la scelta dello stato è di Jfs su card con la consigliata, quando R-175 è unita.
 - **Verifica:** dopo la #724 gli strumenti MCP espongono già `motore` (`verifica_scheda`) e `motore_scheda`, dal manifest. `verifica_scheda.py Bestiario --json` su main 60a0eb32: 133 schede, 0 violazioni, 223 non verificabili (grado di sfida 65, danno 51, CA 26, prestigio 10, altri 71).
 - **Nodi dei residui:** R-218..R-222 (grado di sfida, danno, CA e prestigi, sottosistemi fuori SRD, pagine 404), v1.3.0 da confermare.
-- **Aperte:** il passaggio dell'ADR-0126 ad «attuata» aspetta la card a Jfs, con la consigliata «attuata con i residui dichiarati». L'ADR ha un addendum con l'elenco dei residui; l'ARCHITETTURA dice «lotti 9-11 fatti, 12 in corso».
+- **Decisione di Jfs (card del 10/12):** «Attuata, residui dichiarati». L'ADR-0126 passa ad attuata con l'addendum dei residui come limite scritto e i nodi R-218..R-222 (v1.3.0) a tracciarli; R-219 resta solo sul dado degli attacchi naturali, le armi dei manuali sono di R-217. ARCHITETTURA e docs/INDEX.md allineati.
+- **Aperte:** i cinque nodi dei residui.

@@ -1,6 +1,6 @@
 # ADR-0126 — Una scheda si verifica senza omissioni, senza tolleranza e col motore di gioco dichiarato
 
-**Stato**: accettata (2026-12-05), con i lotti 9-12 ancora da fare; D-B, D-B-bis, D-B-ter e D-C scelte dal DM il 2026-11-12
+**Stato**: attuata (2026-12-10), con i residui dichiarati nell'addendum del 2026-12-10 e tracciati dai nodi R-218..R-222; D-B, D-B-bis, D-B-ter e D-C scelte dal DM il 2026-11-12
 **Data**: 2026-11-12
 **Decisione-fonte**: il DM (Jfs), 2026-11-12: completare le regole di SRD d20, D&D 3.5 e PF1e «senza omettere nulla», stringere la tolleranza sui bonus («un +4 è un bonus davvero importante»), aggiungere la variante della campagna (il risultato più forte fra SRD → 3.5 → PF1e) con una logica deterministica, poter vincolare il motore di gioco, accettare le forme ibride solo nella variante.
 **Rapporti**: prosegue [ADR-0124](ADR-0124-le-regole-si-verificano-in-python-e-l-llm-riceve-regola-e-controesempio.md) (verifica via MCP); applica [ADR-0118](ADR-0118-un-numero-entra-solo-se-la-regola-lo-calcola.md) (il numero più forte vale solo se si ricostruisce) e [ADR-0121](ADR-0121-un-plugin-di-regole-si-misura-contro-la-fonte.md) (un plugin si misura contro la fonte). È un ADR di programma: una sezione per lotto, aggiunta quando il lotto arriva.
@@ -1542,6 +1542,22 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 
 **Conseguenze.** Le righe del lotto 8 e dell'addendum R-177 che dicono il contrario valgono fino a questa data. Restano fuori dal conto, che somma come minimo, scudi, materiali, pergamene e archi compositi, e hanno modificatore di livello 0 solo le sette razze del Core. Le 198 armi dei manuali restano non lette: il danno non cambia rispetto all'addendum R-215.
 
+### Addendum 2026-12-10: le armi dei manuali PF1e si giudicano (nodo R-217)
+
+**Contesto.** L'addendum R-177 lasciava fuori le 198 armi di `armi_manuali.toml`, e quello di R-215 le ripeteva fra i residui: un'arma che la tabella non aveva restava non verificabile.
+
+**Decisione.** `creature.armi` del pf1e legge anche `sistemi/pf1e/dati/armi_manuali.toml`, e `_armi_dei_manuali` in `scripts/dmcore/danno.py` ne porta le voci nella forma della tabella del Core. Il nome è quello inglese del PRD. Sui nomi uguali vince il Core. L'estrattore scrive anche `impugnatura`, ricavata dalla sezione della tabella del PRD (181 armi su 198). Il dado «Special» di 4 armi e il bonus di Forza delle armi a distanza non si giudicano.
+
+**Conseguenze.** Dado e critico delle armi dei libri si verificano nei moduli PF1e. Una scheda in italiano che usa un nome senza equivalente inglese nel lessico resta «arma che la tabella non ha». Le righe di R-177 e R-215 che dicono il contrario valgono fino a questa data.
+
+### Addendum 2026-12-10: la velocità a terra delle schede PF1e si giudica (nodo R-223)
+
+**Contesto.** Il plugin `pf1e` non aveva la voce `movimento` di `creature.costruzione`: `velocita()` usciva senza dire nulla per ogni scheda PF1e, e l'addendum R-177 lo elencava fra i residui.
+
+**Decisione.** `sistemi/pf1e/dati/movimento.toml` è scritto dal PRD da `estrai_movimento_pf1e.py` (razze del Core, armature con categoria, tabella «Base Speed», barbaro, monaco). `creature_base.toml` porta `vel`. `verifica_scheda` usa lo stesso conto del 3.5, con la differenza scritta nei dati: `non_rallenta` (il nano). Il monaco perde la velocità con armatura o scudo, come nel 3.5 (`scudo_toglie = true`); uno scudo che la tabella non legge rende dubbia la sua velocità. La categoria dell'armatura si legge dal nome, non dai numeri, perché in PF1e la pelle e il giaco di maglia hanno gli stessi (+4, Des 4). Una CA che scrive «+N armatura» senza dire quale è un dubbio, anche nel 3.5.
+
+**Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione nuova (10 righe di velocità PF1e, 1 dubbio). Le righe di R-177 che dicono il contrario valgono fino a questa data. Restano fuori il carico e le velocità di scavare, nuotare, scalare e volare.
+
 ### Addendum 2026-12-10: lotto 12, i residui dichiarati e la proposta di chiusura (nodo R-178)
 
 **Contesto.** I lotti 9, 10 e 11 sono su main: psionici, invocazioni e le classi e gli incantesimi dei manuali da dndtools (R-176, R-212, R-213, R-214), i dati PF1e di aonprd con i prezzi e il danno delle armi del Core (R-177, R-215), il parametro `motore` con la variante `rumblingstone` e il registro delle ibride (R-175). Il lotto 12 chiede che gli strumenti MCP espongano `motore` e la verifica completa, che le guide dicano lo stato vero e che i residui promessi siano chiusi o dichiarati.
@@ -1555,6 +1571,6 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 4. Di R-176: manovre e poteri per nome, truename, patto, ombra e incarnum. I dati di Warlock, Swordsage e psionici ci sono, questi cinque no.
 5. Le nove pagine di manuali di dndtools che danno 404 (spellsca, cadv, cc, cdiv, cmage, cscou, cwar, fc1, fc2) e le 198 armi PF1e oltre il Core.
 
-**Decisione proposta, non presa.** L'ADR resta «accettata» e non passa ad «attuata» da sola: con questi residui «attuata» direbbe più di quanto è vero. La scelta spetta al DM, su card, con tre strade: lasciare «accettata» e aprire un nodo per ogni residuo; passare ad «attuata» con questo elenco come limite dichiarato (consigliata, perché i residui sono dichiarati e misurati e il programma di dodici lotti è finito); oppure tenere aperto il lotto 12 finché non ne è chiuso almeno uno.
+**Decisione.** Il DM (Jfs, 2026-12-10, card) sceglie «attuata, residui dichiarati»: l'ADR passa ad attuata con l'elenco misurato qui sopra come limite scritto. Il programma dei dodici lotti è finito; i residui non sono lavoro nascosto ma nodi del piano. Le altre due strade, lasciare «accettata» con un nodo per residuo o tenere aperto il lotto 12, non sono state scelte.
 
-**I residui come nodi.** Con la prima o la seconda strada i residui diventano nodi del piano master, con una PR e la misura prima e dopo ciascuno: R-218 (grado di sfida delle razze e dei modelli), R-219 (dado degli attacchi naturali coi modelli), R-220 (CA, velocità, prestigi), R-221 (manovre, poteri, truename, patto, ombra, incarnum), R-222 (le nove pagine di dndtools in 404). Le 198 armi dei manuali, e con esse le armi fuori tabella, sono di R-217 nel thread PF1e; il danno degli attacchi naturali PF1e non ha nodo qui. I nodi sono nel piano da subito, in v1.3.0 (la milestone la conferma Jfs), perché vanno bene in entrambi i casi.
+**I residui come nodi.** I residui diventano nodi del piano master, con una PR e la misura prima e dopo ciascuno: R-218 (grado di sfida delle razze e dei modelli), R-219 (dado degli attacchi naturali coi modelli), R-220 (CA, velocità, prestigi), R-221 (manovre, poteri, truename, patto, ombra, incarnum), R-222 (le nove pagine di dndtools in 404). Le 198 armi dei manuali, e con esse le armi fuori tabella, sono di R-217 nel thread PF1e; il danno degli attacchi naturali PF1e non ha nodo qui. I nodi sono nel piano in v1.3.0, milestone confermata dal coordinatore.
