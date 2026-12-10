@@ -11,16 +11,7 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 [![CI](https://github.com/gsamuele78/RumblingStone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gsamuele78/RumblingStone/actions/workflows/ci.yml)
 [![Release](https://github.com/gsamuele78/RumblingStone/actions/workflows/release.yml/badge.svg)](https://github.com/gsamuele78/RumblingStone/actions/workflows/release.yml)
 [![Ultimo rilascio](https://img.shields.io/github/v/release/gsamuele78/RumblingStone?label=rilascio&sort=semver)](https://github.com/gsamuele78/RumblingStone/releases)
-[![Keep a Changelog](https://img.shields.io/badge/changelog-Keep%20a%20Changelog-E05735)](CHANGELOG.md)
-[![SemVer](https://img.shields.io/badge/versioni-SemVer%202.0-blue)](https://semver.org/lang/it/)
-
-[![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)
 [![Testo: CC BY-NC-SA 4.0](https://img.shields.io/badge/testo-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
-[![Strumenti: MIT](https://img.shields.io/badge/strumenti-MIT-yellow)](LICENSES.md)
-[![OGL 1.0a](https://img.shields.io/badge/regole-OGL%201.0a-8B0000)](OGL.txt)
-[![D&D 3.5](https://img.shields.io/badge/sistema-D%26D%203.5-red)](skills/dnd-35-srd/SKILL.md)
-[![Dependabot](https://img.shields.io/badge/Dependabot-attivo-025E8C?logo=dependabot)](.github/dependabot.yml)
-[![Sigstore](https://img.shields.io/badge/rilasci-attestati%20Sigstore-6E40C9)](docs/how-to/RILASCIO.md)
 
 [Architettura](docs/explanation/ARCHITETTURA.md) ·
 [Indice dei documenti](docs/INDEX.md) ·
@@ -40,7 +31,7 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 - [Come funziona](#come-funziona)
 - [Per iniziare](#per-iniziare)
 - [La campagna](#la-campagna)
-- [Il modulo autonomo](#il-modulo-autonomo)
+- [I moduli autonomi](#i-moduli-autonomi)
 - [Documentazione](#documentazione)
 - [Il lavoro rimasto](#il-lavoro-rimasto)
 - [Versioni e rilasci](#versioni-e-rilasci)
@@ -74,13 +65,16 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🎲 | Stato della campagna, sessioni, recap per PG, ledger dei PE | [`campaign/`](campaign/) |
 | 🧠 | 18 skill per agenti: regole 3.5 e PF1e, lore 1372 DR, stile, mappe, editoria; ognuna dichiara i suoi cancelli deterministici | [`skills/`](skills/) |
 | 🛠️ | `dm.py` e gli script, ognuno con il suo contratto nel manifest | [`scripts/`](scripts/), [registro](docs/tools/README.md) |
-| 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due moduli; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md), [cancelli delle regole](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
-| 🧭 | Piani, 164 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due dei moduli autonomi; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md), [cancelli delle regole](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
+| 🧩 | Quattro moduli autonomi, fuori dalla campagna o agganciati a un solo punto | [`10-stand-alone/`](10-stand-alone/), [sotto](#i-moduli-autonomi) |
+| 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM | [`converters/`](converters/) |
+| 📦 | Materiale esterno al repo, con la sua provenienza e licenza | [`asset-esterni/`](asset-esterni/) |
+| 🧭 | Piani, 174 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona
 
-Il disegno completo, con ventinove diagrammi (infrastruttura, integrazione fra
+Il disegno completo, con trenta diagrammi (infrastruttura, integrazione fra
 strumenti e fonti, casi d'uso, la catena della prosa, la serata, il giro
 delle letture, le mappe e i booklet in stampa, i rilasci, il motore delle
 regole e i suoi plugin, da dove viene un numero),
@@ -192,14 +186,26 @@ Lo stile del tavolo: conseguenze che durano archi interi, intrigo politico,
 ambienti distruttibili e un momento di gloria scritto per ogni PG, senza
 binari.
 
-## Il modulo autonomo
+## I moduli autonomi
 
-[*Il Drappo di Tarsilia*](10-stand-alone/Il-Drappo-di-Tarsilia/00-HUB-E-QUICKSTART-DM.md)
-non condivide nulla con la campagna: **Pathfinder 1e** (solo il Manuale di
-gioco), Golarion, tre serate da 3-4 ore per sei giocatori con sei PG
-pregenerati di 3° livello, in una città fluviale originale dei Regni Fluviali.
-La situazione della proprietà intellettuale è in
-[IP-E-LICENZE](10-stand-alone/Il-Drappo-di-Tarsilia/IP-E-LICENZE.md).
+In `10-stand-alone/` stanno quattro avventure che si giocano in una o due sessioni lunghe (il Drappo in tre),
+ognuna con il suo apparato d'uso. Il sistema di ciascuna lo dice
+[`sistemi.toml`](sistemi.toml), e dove non c'è una riga vale D&D 3.5.
+
+| Modulo | Sistema e luogo | Da dove partire |
+|---|---|---|
+| *Il Giardino di Sale e Calce* | D&D 3.5, Rethmar prima dell'assedio; quattro PG di 13° della campagna, EL 12-17, una sessione lunga | [`giardino_sale_calce.md`](<10-stand-alone/Il Giardino di Sale e Calce/giardino_sale_calce.md>) |
+| *Il Giardino di Sale e Calce PF1e* | Pathfinder 1e, Qasr al-Milah (città inventata); quattro PG di 13° di qualunque classe, con righe di scala per l'11° e il 15° | [`giardino_sale_calce_pf1e.md`](<10-stand-alone/Il Giardino di Sale e Calce PF1e/giardino_sale_calce_pf1e.md>) |
+| [*Il Drappo di Tarsilia*](10-stand-alone/Il-Drappo-di-Tarsilia/00-HUB-E-QUICKSTART-DM.md) | Pathfinder 1e (solo il Manuale di gioco), Golarion; tre serate da 3-4 ore per sei giocatori con sei PG pregenerati di 3° livello, in una città fluviale originale dei Regno dei Fiumi | [`00-HUB-E-QUICKSTART-DM.md`](10-stand-alone/Il-Drappo-di-Tarsilia/00-HUB-E-QUICKSTART-DM.md) |
+| *L'abbazia Della Rotta Sicura* | D&D 3.5, Vènere Bassa; quattro PG di 7°-8°, indagine e incursione, una sessione lunga | [`abbazia_rotta_sicura.md`](<10-stand-alone/L'abbazia Della Rotta Sicura/abbazia_rotta_sicura.md>) |
+
+Le due versioni del Giardino sono moduli distinti: la 3.5 è canonica e sta sotto
+Rethmar, la PF1e non ha legami con la campagna. Il Drappo non condivide nulla con
+la campagna. L'abbazia ha un tono duro (un culto che uccide ragazzi, mai in
+scena): la nota in testa al modulo va letta prima. La situazione della proprietà
+intellettuale del Drappo è in
+[IP-E-LICENZE](10-stand-alone/Il-Drappo-di-Tarsilia/IP-E-LICENZE.md). Perché i
+moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-classe-di-artefatto.md).
 
 ## Documentazione
 
@@ -225,19 +231,19 @@ La situazione della proprietà intellettuale è in
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 130 punti, 10.0% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 164 punti, 9.8% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
-  A["A · Debito di infrastruttura<br/>3/8"]:::incorso
-  B["B · Piattaforma<br/>0/8"]:::aperto
+  A["A · Debito di infrastruttura<br/>5/10"]:::incorso
+  B["B · Piattaforma<br/>0/9"]:::aperto
   C["C · Contesto<br/>0/8"]:::aperto
-  D["D · Milestone e rilascio<br/>0/7"]:::aperto
-  E["E · ARC-08 e gioco<br/>1/12"]:::incorso
-  F["F · Casi in sospeso e…<br/>2/25"]:::incorso
+  D["D · Milestone e rilascio<br/>0/20"]:::aperto
+  E["E · ARC-08 e gioco<br/>1/13"]:::incorso
+  F["F · Casi in sospeso e…<br/>2/26"]:::incorso
   G["G · Questo piano e la sua…<br/>2/7"]:::incorso
-  H["H · Documentazione e README a…<br/>1/7"]:::incorso
-  I["I · Gli automatismi del grafo…<br/>4/48"]:::incorso
+  H["H · Documentazione e README a…<br/>1/9"]:::incorso
+  I["I · Gli automatismi del grafo…<br/>5/62"]:::incorso
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
@@ -245,15 +251,15 @@ graph LR
 
 | Ondata | Fatti | Stato |
 |---|---|---|
-| A · Debito di infrastruttura | 3/8 | iniziata |
-| B · Piattaforma | 0/8 | aperta |
+| A · Debito di infrastruttura | 5/10 | iniziata |
+| B · Piattaforma | 0/9 | aperta |
 | C · Contesto | 0/8 | aperta |
-| D · Milestone e rilascio | 0/7 | aperta |
-| E · ARC-08 e gioco | 1/12 | iniziata |
-| F · Casi in sospeso e disciplina | 2/25 | iniziata |
+| D · Milestone e rilascio | 0/20 | aperta |
+| E · ARC-08 e gioco | 1/13 | iniziata |
+| F · Casi in sospeso e disciplina | 2/26 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |
-| H · Documentazione e README a ogni rilascio di piattaforma | 1/7 | iniziata |
-| I · Gli automatismi del grafo e i messaggi di rientro | 4/48 | iniziata |
+| H · Documentazione e README a ogni rilascio di piattaforma | 1/9 | iniziata |
+| I · Gli automatismi del grafo e i messaggi di rientro | 5/62 | iniziata |
 <!-- piano:fine -->
 
 ## Versioni e rilasci
@@ -271,26 +277,10 @@ Debian ([ADR-0099](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.m
 
 ## Contribuire
 
-Il lavoro passa da un ramo e da una PR, con il modello in
-[`.github/pull_request_template.md`](.github/pull_request_template.md): in testa
-un riassunto leggibile da chi non apre il diff (che cosa fa, perché, in quale
-parte del progetto, come si verifica, rischi e limiti), sotto le righe tecniche.
-Prima di aprirla:
-
-- la CI deve essere verde: `python3 -m pytest scripts/tests -q` e i cancelli
-  `validate_*` in locale danno lo stesso esito;
-- un lotto chiuso aggiorna nello stesso commit il piano, `plans/INDEX.md` e
-  `plans/CHANGELOG.md` (skill [rumblingstone-plans](skills/rumblingstone-plans/SKILL.md));
-- un cambiamento per chi usa gli strumenti va sotto «Non rilasciato» in
-  [CHANGELOG.md](CHANGELOG.md);
-- una scelta strutturale diventa un ADR, con il numero prenotato in
-  `plans/adr-prenotati.json`;
-- una skill nuova chiude con la sezione «Cancelli deterministici», i comandi
-  che la verificano ([ADR-0108](plans/adr/ADR-0108-i-cancelli-deterministici-stanno-in-ogni-skill.md));
-  una tecnica nuova diventa standard solo se una prova ne misura il guadagno
-  sul repo;
-- i documenti seguono [rumblingstone-prosa-documenti](skills/rumblingstone-prosa-documenti/SKILL.md),
-  la prosa di gioco [rumblingstone-narrative-style](skills/rumblingstone-narrative-style/SKILL.md).
+Il lavoro passa da un ramo e da una PR, con la CI verde e il piano, l'indice e
+il changelog aggiornati nello stesso commit. Le regole intere sono in
+[CONTRIBUTING.md](CONTRIBUTING.md); le segnalazioni di sicurezza in
+[SECURITY.md](SECURITY.md).
 
 ## Licenze e proprietà intellettuale
 

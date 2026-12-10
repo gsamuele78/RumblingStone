@@ -37,7 +37,7 @@ flowchart LR
 | Parte | File | Che cosa fa |
 |---|---|---|
 | Registro | `plans/PIANO-RIPRESA-ORCHESTRATA.md` | I punti `R-nnn` con casella e campi, divisi in ondate A-I. È la sola fonte di stato. Ci si arriva da `AGENTS.md`, da `MEMORIA.md` e dal `CLAUDE.md` dei thread (`claude-progetto.sh`). |
-| Misura e cancelli | `scripts/piano_ripresa.py` (883 righe, stdlib) | Legge il registro, lo controlla, calcola metriche e scrive solo quattro cose: la casella e il Visto (`--visto`), la data di promozione (`--proponi`), il blocco del README (`--aggiorna-readme`). |
+| Misura e cancelli | `scripts/piano_ripresa.py` (1427 righe, stdlib) | Legge il registro, lo controlla, calcola metriche e scrive solo quattro cose: la casella e il Visto (`--visto`), la data di promozione (`--proponi`), il blocco del README (`--aggiorna-readme`). |
 | Prove | `scripts/tests/test_piano_ripresa.py` | 105 test, tutti verdi il 5/12 (`python3 -m pytest scripts/tests/test_piano_ripresa.py`): 100 sul registro e sullo script, 5 nella classe `TestGuida` sulle due pagine di questa guida (sezione 8). |
 | Hook | `.claude/settings.json`, `PreToolUse`, blocco con matcher `Bash\|mcp__github__merge_pull_request` | Esegue `piano_ripresa.py --hook` su ogni comando Bash. |
 | Workflow | `.github/workflows/piano.yml` | Quattro job: `controlli`, `visto`, `lunedi`, `promozioni`. |
@@ -88,6 +88,7 @@ Due scritture dipendono dalla posizione: `--visto` e `--proponi` aggiungono il l
 | `Ok` | no | Se contiene «Jfs» (maiuscole indifferenti), vale come visto di Jfs per la promozione a `stable`. |
 | `Promozione` | no | Data scritta da `--proponi` quando la promozione è stata proposta. |
 | `Ordine` | no | Numero intero: la posizione del nodo nella sequenza concordata con Jfs (A, bootstrap, da 1; B, da 10; C, da 30). `--ordine` ordina i pronti per `Ordine`, poi per padre e id; `--check` boccia un valore non numerico. |
+| `Milestone` | sì, sui punti non `[x]` | Una versione del registro `plans/milestone.json` (`v1.2.0`), oppure `continuo` (non blocca nessun rilascio), oppure `da-collocare` (transitorio, un avviso di `--check`). Un valore fuori dal registro, un punto aperto senza campo e un punto `Ramo: campagna` su una versione sono errori (ADR-0177). |
 
 ### 2.4 Schema, ondate e id
 
@@ -95,9 +96,66 @@ Due scritture dipendono dalla posizione: `--visto` e `--proponi` aggiungono il l
 - Un'ondata è un titolo `## … Ondata X · Titolo`. Lo stato di un'ondata si calcola dai punti che stanno sotto di lei (fatti su totale): `fatta` se sono tutti fatti, `iniziata` se almeno uno, `aperta` altrimenti. Non si scrive.
 - L'id `R-nnn` non cambia e non si riusa. Un punto superato resta, spuntato, con la `Chiusura` che dice da che cosa è superato.
 
+### 2.5 I criteri e lo Stato del compito (R-160)
+
+Un nodo può portare, sotto i suoi campi, una riga `  - Criteri:` seguita da un elenco di caselle rientrate di quattro spazi, ognuna con il comando che la verifica dopo un `·`:
+
+```
+  - Criteri:
+    - [x] i test del calcolo passano · `python3 -m pytest -q scripts/tests/test_stato_compito.py -k Calcolo`
+    - [ ] tre thread hanno dichiarato uno Stato dopo il merge
+```
+
+`piano_ripresa.py` ignora queste righe; le legge `scripts/stato_compito.py`. La percentuale del compito è `fatti / totale`, arrotondata: con `--esegui` un criterio con comando conta solo se il comando esce 0, senza `--esegui` conta la sua casella. Un criterio spuntato senza comando vale come dichiarato, e il conteggio lo dice. Un nodo senza criteri dà «non calcolabile»: lo Stato si può dichiarare lo stesso, ma la CI lo boccia sul corpo di una PR (salvo `--senza-criteri`).
+
+La regola (Jfs, 5/12): ogni thread aperto dichiara lo Stato del compito alla fine di ogni sotto-compito e prima di ogni sospensione. Il blocco lo scrive lo script, mai a mano:
+
+```
+python3 scripts/stato_compito.py dichiara R-160 --fatto "…" --in-corso "…" --resta "…" [--bloccato "…"] [--esegui]
+```
+
+che stampa
+
+```
+Stato: R-160 · 90% (9/10 criteri)
+- Fatto: …
+- In lavorazione: …
+- Resta: …
+- Bloccato su: niente
+```
+
+Il nodo di `dichiara` è un `R-nnn` del piano, `nuovo` o `nessuno` seguito da un motivo (`nessuno (solo una domanda)`); qualunque altro testo è rifiutato. Per `nuovo` e `nessuno …` non c'è un nodo da cui calcolare: il blocco esce con «Stato: nuovo · non calcolabile», senza conteggio, e `verifica` non ne chiede i criteri. Un `R-nnn` che non è nel piano è rifiutato. Un `R-nnn` che c'è ma non ha «Criteri:» è accettato e dà «non calcolabile», con una nota su stderr; a bocciarlo è `verifica` (la CI), salvo `--senza-criteri`.
+
+Nel blocco, `(k/n criteri)` dice quanti criteri sono fatti sul totale e la percentuale è `k/n` arrotondata. Il blocco di un nodo non calcolabile non porta il conteggio. `verifica` ricalcola entrambi e rifiuta una percentuale o un conteggio diversi da quelli calcolati, e un blocco che parla di un nodo diverso dalla riga `Nodo:` del testo.
+
+I campi, dal codice di `problemi_campi`:
+
+| Campo | Regola |
+|---|---|
+| `--fatto`, `--resta` | Obbligatori. Rifiutati se vuoti, sotto i quattro caratteri o segnaposto (`tbd`, `todo`, `n/a`, `boh`, `vari`, `lavoro`, `…`, `niente`, `nessuno` e simili). |
+| `--resta` | «niente» (o «nulla», «nessuno», «nessuna») è ammesso solo con il nodo al 100%; sotto, o con un nodo non calcolabile, è rifiutato. |
+| `--in-corso` | Obbligatorio come opzione. «niente» è ammesso a qualunque percentuale; il resto segue la regola di `--fatto`. |
+| `--bloccato` | Facoltativo: se manca vale «niente». Vuoto è rifiutato. Le sole risposte che dicono «non sono bloccato» sono `niente`, `nulla`, `nessuno`, `nessuna`; qualunque altra deve dire su che cosa, con almeno quattro caratteri e non un segnaposto. |
+
+`--momento` (`subtask`, `sospensione`, `fine`; predefinito `sospensione`) finisce solo nel registro. `--percento N`, se la scrivi, deve essere quella calcolata. Ogni rifiuto (con i primi problemi trovati, al massimo 3) e ogni Stato finiscono nel registro `stato-compito.jsonl` (in `/mnt/project-files/consumi/` se scrivibile, altrimenti `.claude/.stato-compito.jsonl`, fuori dal repo; la variabile `STATO_COMPITO_REGISTRO` lo sposta). Sul server MCP `dichiara`, `calcola`, `verifica`, `registro` ed `elusi` partono perché il manifest non li dichiara scriventi; `dichiara` aggiunge comunque una riga al registro.
+
+I tre livelli che impediscono di aggirarla:
+
+| Livello | Dove | Che cosa fa |
+|---|---|---|
+| Hook | `Stop` e `SubagentStop` in `.claude/settings.json` | Un turno che ha modificato file, fatto commit o push, o scritto a una persona o a un altro thread non si chiude senza un `stato_compito.py dichiara` riuscito nello stesso turno. Blocca fino a tre volte di fila, poi lascia passare (valvola contro i blocchi senza uscita) e scrive «eluso» nel registro, con un id, e il file `plans/stato-compito/elusi/<id>.json` nel repo della cartella di lavoro. Su un errore suo lascia passare e scrive «errore». |
+| Push | `PreToolUse` su Bash in `.claude/settings.json` (`stato_compito.py hook-push`) | Prima di un `git push` scrive i file degli elusi di questa sessione che non sono né nel working tree né nella storia del ramo che si pusha (nodo dall'ultimo Stato o dal «Nodo:» dei commit del ramo) e ferma il push finché un file in `plans/stato-compito/elusi/` non è committato. |
+| CI | job del piano in `piano.yml` | `stato_compito.py verifica --esegui` sul corpo di ogni PR aperta dal 5/12 alle 09:00 UTC: il blocco deve esserci, completo, sul nodo della PR, con la percentuale che torna eseguendo i comandi dei criteri sul codice della PR (il job installa `requirements-dev.txt` come `ci.yml`). Su ogni PR, `stato_compito.py elusi --base SHA` fallisce se un commit del ramo ha aggiunto un file eluso, anche poi cancellato, che in HEAD non ha `<id>.sanato.json`. |
+| Giro | `sveglia_coordinatore.py --stato-compito FILE` | Un thread working senza Stato da più di `stato_max_min` (120) minuti, o che ha eluso il hook, riceve l'azione `stato`. Un thread non risolto con un eluso nelle ultime `eluso_ore` (24) riceve l'azione `eluso`, che entra fra le trovate del giro. |
+| Giro | `sveglia_coordinatore.py` (R-140, passo e) | Con `--piano` la sveglia propone `avvia` per i nodi pronti (Dip tutte `[x]`, senza thread né PR, al più 2 per giro e 4 thread working), `visto` per i nodi con la PR già su main e `collega` per i thread e le PR senza nodo (nodo esistente, nodo nuovo con il prossimo id, o thread superato). `--eseguite CHIAVE=PROVA` rifiuta una chiave senza prova (`msg:`, `stato:`, `pr:`, `nodo:`, `visto:`, `salto:motivo`); il giro dopo cerca l'effetto e, se manca, l'azione torna come `non_provata`. La coda dei merge salta le PR che aspettano Jfs (`aspetta_jfs` o una card aperta). Il registro dei giri ricorda `sospese`, `non_provate` e `avanzamento`; `--misura FILE` conta per giorno azioni ripetute, con e senza prova, avvii e Visti. Il campo `Milestone` dei nodi, quando c'è, dà l'avanzamento per milestone. |
+
+La sanatoria (dal server MCP non parte: il manifest la vieta con `mcp_vietati`, anche con `--allow-write`): `python3 scripts/stato_compito.py sana ID --motivo "…"` scrive `<id>.sanato.json` accanto all'eluso, rifiuta un motivo vuoto, segnaposto o sotto i 20 caratteri e un id che non ha il suo file nel ramo. Chi dichiara lo Stato in un thread usa `dichiara --esegui`, così la percentuale è quella che la CI ricalcola.
+
+**I limiti.** La sanatoria la può scrivere chiunque abbia il ramo, anche il thread che ha eluso: non è impedita, è resa visibile (nel diff, nell'avviso della CI e nel giro). L'hook sul push vede solo i push fatti con il Bash di Claude Code: un push da un'altra shell o dall'API non porta il file, e il giro resta l'unico segnale. Un criterio il cui comando ha bisogno di file fuori dal repo (per esempio `/mnt/project-files`) in CI fallisce: va scritto senza comando o con un comando che giri nel checkout. Il hook riconosce il lavoro dagli strumenti usati; un turno che lavora solo con comandi Bash che non sono commit, push o scritture con `gh api` non viene fermato. Il tetto di tre blocchi esiste perché un hook che non lascia mai uscire ferma il thread: l'elusione resta possibile, ma lascia un file che blocca la PR finché qualcuno non firma una sanatoria.
+
 ## 3. I modi di `piano_ripresa.py`
 
-Un solo modo agisce per chiamata, ed è il primo che trova nell'ordine in cui `main()` li controlla: `--hook`, `--chiude-in`, `--bozza-corpo`, `--sezioni-in`, `--nodo-in`, `--diff-nodo`, `--visto`, `--promozioni` e `--proponi`, `--ramo`, `--potatura`, `--ricostruisci`, `--stato`, `--misura-mensile`, la famiglia del README, `--paralleli`, `--ordine`, `--rientro`, `--mermaid`, `--check`, e infine la tabella. Conseguenza pratica: `--stato --check` stampa lo stato e non controlla niente. Solo `--ordine`, `--rientro` e `--mermaid` si comportano diversamente con `--check` (vedi la tabella).
+Un solo modo agisce per chiamata, ed è il primo che trova nell'ordine in cui `main()` li controlla: `--hook`, `--chiude-in`, `--bozza-corpo`, `--sezioni-in`, `--nodo-in`, `--diff-nodo`, `--visto`, `--promozioni` e `--proponi`, `--ramo`, `--potatura`, `--ricostruisci`, `--stato`, `--misura-mensile`, la famiglia del README, `--paralleli`, `--ordine`, `--rientro`, `--milestone`, `--mermaid`, `--check`, e infine la tabella. Conseguenza pratica: `--stato --check` stampa lo stato e non controlla niente. Solo `--ordine`, `--rientro` e `--mermaid` si comportano diversamente con `--check` (vedi la tabella).
 
 Opzioni generali: `--piano FILE` (predefinito il piano di `plans/`), `--oggi AAAA-MM-GG` per misure ripetibili, `--radice DIR` per i test, `--thread FILE.json` (elenco JSON di titoli). Uscite comuni: 0 integro o solo misura, 1 registro rotto o controllo fallito, 2 errore d'uso (file mancante, data o JSON illeggibili, `--visto` su nodo inesistente, marcatori del README assenti).
 
@@ -105,7 +163,7 @@ Opzioni generali: `--piano FILE` (predefinito il piano di `plans/`), `--oggi AAA
 |---|---|---|---|
 | `piano_ripresa.py` | Tabella: punti, % chiusi, caselle, età (mediana, massima, oltre 30 giorni), non verificabili, fermi, pronti, in corso, deriva. | 0 anche se il registro è rotto (è una misura) | `Metriche::test_misura_senza_check_esce_0_anche_se_rotto` |
 | `--json` | Stesso contenuto in JSON: chiavi `metriche`, `ondate`, `deriva`, `errori`, `punti`. | 0 | `Metriche::test_json` |
-| `--check` | Il cancello di forma (sezione 4). Stampa `ERRORE …`, poi `integro` o `rotto` e gli avvisi. | 1 se c'è un errore, altrimenti 0 | `Forma` (dieci test), `PianoVero::test_il_piano_del_repo_e_integro`, `test_schema_versionato`, `test_ordine_di_costruzione`, `test_canali_si_sale_di_uno`, `test_campagna_non_blocca_la_piattaforma`, `test_ciclo_con_graphlib`, `test_avviso_budget_solo_conteggio` |
+| `--check` | Il cancello di forma (sezione 4). Stampa `ERRORE …`, poi `integro` o `rotto` e gli avvisi. | 1 se c'è un errore, altrimenti 0 | `Forma` (undici test), `PianoVero::test_il_piano_del_repo_e_integro`, `test_schema_versionato`, `test_ordine_di_costruzione`, `test_canali_si_sale_di_uno`, `test_campagna_non_blocca_la_piattaforma`, `test_ciclo_con_graphlib`, `test_avviso_budget_solo_conteggio` |
 | `--github` | Con la tabella, `--json` o `--rientro`: legge le PR aperte con `gh api` e dice quali non sono citate nel piano. Senza `--github` la deriva si legge da `plans/lavoro-in-corso.json`. Con `gh` assente o in errore scrive «non misurata». | non cambia l'uscita | nessun test lo esercita (verificato cercando `github` nel file di test: compare solo nel percorso di `piano.yml`) |
 | `--mermaid` | Stampa il grafo dei punti per ondata, con le dipendenze come archi e le caselle come classi di colore. | 0; con `--check` esce 1 se rotto | `Grafo::test_mermaid`, `test_check_con_mermaid_o_rientro_esce_1_se_rotto` |
 | `--ordine` | Cinque blocchi: pronti a partire (aperti o in corso con tutte le `Dip` fatte, per `Ordine`), la sequenza concordata (ogni nodo con `Ordine` non chiuso, pronto o con le dipendenze che lo fermano), punti che attendono Jfs con la loro card, conteggio dei fermi solo per un nodo in sospeso, conteggio dei bloccati da una dipendenza aperta. Un pronto con una PR già su main senza «Chiude: sì» (letta da `git log`) è marcato «serve il Visto». | 0; con `--check` 1 se rotto | `test_ordine_elenca_pronti_e_bloccati`, `test_ordine_check_esce_1_se_rotto`, `test_sospeso_non_blocca_gli_altri`, `test_ordine_segue_il_campo_ordine`, `test_sequenza_dice_che_cosa_ferma`, `test_ordine_non_numerico_boccia_il_check` |
@@ -114,6 +172,7 @@ Opzioni generali: `--piano FILE` (predefinito il piano di `plans/`), `--oggi AAA
 | `--thread FILE.json` | Insieme a un altro modo: ogni titolo che non compare in `Thread` né nel titolo di un punto diventa un errore. | 2 se il file non è un elenco di stringhe | `test_thread_non_elenco_di_stringhe_esce_2`, `test_stato_con_thread` |
 | `--ramo R-nnn` o `--ramo X` | Stampa un nodo con `Chiusura`, `Misura`, dipendenze dirette e figli, oppure tutti i punti di un'ondata. Serve a un thread per leggere solo il proprio ramo. | 0, anche per un nome sconosciuto (lo dice in una riga) | `test_ramo_nodo_e_ondata` |
 | `--stato` | Lo specchietto in markdown con formato fisso: punti e %, tabella per ondata, punti in corso, thread attivi (con `--thread`), punti che attendono Jfs, prossimi pronti (nell'ordine del campo `Ordine`, senza i `[~]`), con una riga a parte per i pronti che hanno già una PR su main e aspettano il Visto. | 0 | `test_stato_formato_stabile`, `test_stato_con_thread`, la classe `StatoEOrdine` |
+| `--milestone` | Per ogni milestone del registro, due numeri separati: l'avanzamento (punti `[x]` su punti con quel `Milestone`) e la prontezza (criteri veri su criteri). Poi i punti `continuo` e le eccezioni: punti aperti su una milestone già rilasciata, `da-collocare`, senza campo. Con `--json` stampa le stesse chiavi in JSON. La prontezza e il riconoscimento delle milestone rilasciate vengono da `--stati FILE`, l'uscita di `milestone_pronte.py --json`; senza, restano «non misurati». | 0; 2 se `--stati` è illeggibile o manca `plans/milestone.json`; con `--check` 1 se il registro è rotto o c'è almeno un'eccezione (il 9/12: R-031 e R-036, aperti su v1.1.0) | `CampoMilestone` e `RiepilogoMilestone` in `test_piano_ripresa.py` (ADR-0177) |
 | `--potatura` | Candidati: punti non chiusi da oltre 30 giorni, e coppie di titoli con somiglianza superiore a 0,85. | 0 | `test_potatura` |
 | `--ricostruisci` | Rilegge gli ultimi 2000 commit di `git log`, cerca righe `Nodo: R-nnn` nel corpo, segnala i nodi con lavoro in git ma non `[x]`, i nodi citati e inesistenti, gli SHA del Visto assenti dal clone. Non scrive. | 0 | `test_ricostruisci_non_scrive` |
 | `--misura-mensile` | Una riga per il CHANGELOG: mese, «pezzi persi» (il numero di righe di `--rientro` calcolato senza deriva da PR), punti oltre 30 giorni, punti. | 0 | `test_misura_mensile` |
@@ -149,6 +208,7 @@ Ogni voce è un errore e fa uscire 1. Gli errori che dipendono dalle ondate valg
 | Albero | `Padre` mancante (orfano), che non è un'ondata né un punto, o uguale al punto stesso; ciclo nei `Padre` |
 | Visto | un punto `[x]` il cui `Visto` non ha una prova |
 | Dipendenze | id inesistente; dipendenza da se stesso; punto `[x]` con una dipendenza non `[x]`; punto `[~]` con una dipendenza non `[x]` (ordine di costruzione); ciclo, cercato con `graphlib.TopologicalSorter` della stdlib |
+| Milestone | un punto non `[x]` senza `Milestone`; un valore che non è né una versione di `plans/milestone.json` né `continuo` né `da-collocare`; un punto `Ramo: campagna` su una versione |
 | Campagna | un punto senza `Ramo: campagna` che dipende da uno con `Ramo: campagna` |
 | WIP | più di un punto `[~]` |
 | Schema | riga `**Schema**: 1` assente o diversa |
@@ -174,7 +234,7 @@ Un solo commit con la riga basta a far passare il push. Il messaggio dice quale 
 
 Quello che l'hook non vede, per come è scritto: un push fatto con gli strumenti `mcp__github__push_files` o `mcp__github__create_or_update_file`, che non hanno un campo `command`; il thread che parte senza «Nodo:» nelle istruzioni sfugge a questo hook, ma lo ferma il cancello degli agenti descritto sotto; un ramo senza `origin/main` (passa). Un errore interno lascia passare il push e lo scrive su stderr.
 
-**Il cancello degli agenti (R-100).** `instradamento_agenti.py --cancello`, registrato come `PreToolUse` su `git push`, `gh pr create|ready` e la creazione di una PR via MCP, ferma con l'uscita 2 un thread che ha una catena scritta (una riga «Catena:») e in cui nessun messaggio a Claude ha la riga «Nodo: R-nnn», «Nodo: nuovo» o «Nodo: nessuno …». Il rilevatore è `piano_ripresa.RE_NODO`, lo stesso della CI. Contano solo i messaggi scritti a Claude: la riga dentro un `tool_result` o in un sottoagente non vale, e un elenco di id («R-100, R-101») nemmeno. Un messaggio arrivato a thread avviato (un relay del coordinatore, una riga della persona) la trascrizione lo scrive come allegato `queued_command` e non come riga `user`: conta anche quello (R-171, `test_nodo_in_un_relay_arrivato_dopo_l_avvio_conta`). Il messaggio dice di chiedere la riga al coordinatore, rimanda a `python3 scripts/piano_ripresa.py --rientro` e alla via d'uscita `--deroga "motivo"`, che resta nella trascrizione. Un thread senza catena scritta passa, come per la catena: un riconoscimento che sbaglia non ferma mai il lavoro. Provato da sette test in `test_instradamento_agenti.py`, fra cui `test_senza_la_riga_nodo_il_push_si_blocca_col_rientro` e `test_il_cancello_da_riga_di_comando_esce_2_senza_nodo`. Limite: la riga si cerca nella trascrizione, quindi un thread la cui trascrizione non si legge passa.
+**Il cancello degli agenti (R-100).** `instradamento_agenti.py --cancello`, registrato come `PreToolUse` su `git push`, `gh pr create|ready` e la creazione di una PR via MCP, ferma con l'uscita 2 un thread che ha una catena scritta (una riga «Catena:») e in cui nessun messaggio a Claude ha la riga «Nodo: R-nnn», «Nodo: nuovo» o «Nodo: nessuno …». Il rilevatore è `piano_ripresa.RE_NODO`, lo stesso della CI. Contano solo i messaggi scritti a Claude: la riga dentro un `tool_result` o in un sottoagente non vale, e un elenco di id («R-100, R-101») nemmeno. Un messaggio arrivato a thread avviato (un relay del coordinatore, una riga della persona) la trascrizione lo scrive come allegato `queued_command` e non come riga `user`: conta anche quello (R-171, `test_nodo_in_un_relay_arrivato_dopo_l_avvio_conta`). Il messaggio dice di chiedere la riga al coordinatore, rimanda a `python3 scripts/piano_ripresa.py --rientro` e alla via d'uscita `--deroga "motivo"`, che resta nella trascrizione e, con la sessione, nel registro `.claude/.uso-agenti.jsonl`. Un thread senza catena scritta passa, come per la catena: un riconoscimento che sbaglia non ferma mai il lavoro. Provato da test in `test_instradamento_agenti.py`, fra cui `test_senza_la_riga_nodo_il_push_si_blocca_col_rientro` e `test_il_cancello_da_riga_di_comando_esce_2_senza_nodo`. Dopo un riavvio la trascrizione può mancare (R-187): a ogni lettura il cancello scrive nel registro l'evento `storia` della sessione (agenti chiamati, deroghe, e se la riga «Nodo:» c'era), e se il file manca o è parziale rilegge da lì per `session_id`. Senza trascrizione né registro blocca, anche se non si sa che catena chiedeva il thread. Limite: il registro è locale al container.
 
 **Interruttore di emergenza.** Tre modi, indipendenti:
 
@@ -273,6 +333,7 @@ I sei limiti dell'automatismo approvati da Jfs il 2/12 (nodi R-109..R-114) e la 
 Altri limiti, dichiarati dal piano o trovati leggendo il codice:
 
 - `--thread` confronta titoli: un thread rinominato risulta non agganciato finché il campo non si aggiorna.
+- La sveglia del coordinatore (`sveglia_coordinatore.py`, R-140) cerca il nodo di ogni thread non risolto nel campo `Thread:`, nella riga «Nodo:», nel titolo della PR e, per ultima, nella voce di coda con il nome del thread o una riga «Origine:» che comincia con `thread «Titolo»`. Quelli che restano senza nodo vanno in `senza_nodo`, con il nodo più somigliante per parole (soglia 0,45) o «proporre un nodo nuovo»; la sveglia non scrive nel piano. `--check-nodi FILE_GIRI` esce 1 se lo stesso thread è senza nodo negli ultimi due giri che portano il campo, ed esce 0 finché i giri scritti sono meno di due. Sul giro delle 05:53 del 6/12 i thread senza nodo erano 16: 2 con un nodo suggerito (R-015, R-051) e 14 da proporre.
 - L'età di un punto parte da `Dal`: un punto toccato ieri e aperto da venti giorni risulta scaduto.
 - Le PR e i thread non sono confrontati: la riconciliazione legge git e `lavoro-in-corso.json`; le card e i thread vivono fuori dal repo.
 - Il registro è un solo file con scrittore unico (il coordinatore). Se la misura mensile mostrasse conflitti, il punto si riapre con una card; non è mai successo perché il sistema non ha ancora un mese di vita.

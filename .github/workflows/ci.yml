@@ -129,6 +129,12 @@ jobs:
           BASE: ${{ github.base_ref || 'main' }}
         run: python scripts/eval_componenti.py --rispetto-a "origin/${BASE:-main}"
 
+      # ADR-0175: la catena composta per le richieste miste, misurata sulle
+      # catene attese del set d'oro. Informativo: stampa le catene esatte e il
+      # Jaccard medio, il tetto lo tiene scripts/tests/test_catena_agenti.py.
+      - name: Catena composta (catena_agenti.py --misura)
+        run: python scripts/catena_agenti.py --misura
+
       # Due o piu' decisioni chiuse nella stessa data vogliono l'eco nel piano (L9)
       - name: Decision echo (eco_decisioni.py --check)
         run: python scripts/eco_decisioni.py --check
@@ -167,6 +173,13 @@ jobs:
       - name: Documentazione — il debito non cresce (cricchetto, ADR-0153)
         run: python scripts/documentazione_allineata.py --debito --check
 
+      # R-081: la misura della documentazione. Il README sta sotto il tetto di
+      # righe di plans/misura-documentazione.json (cricchetto) e rimanda a
+      # roadmap e milestone; link rotti e «N ADR» sono i rilevatori di sopra,
+      # richiamati, non rifatti. Il resto si riporta e non blocca.
+      - name: Documentazione — la misura (R-081)
+        run: python scripts/misura_documentazione.py --check
+
       # ADR-0148, canale testing fino al 2026-12-04 (14 giorni e 10 run su main):
       # i rimandi «FILE §N» e «vedi §N» puntano a un titolo che esiste. La regola
       # sul «§N» senza nome è tarata sul repo del 20/11; sullo storico (tre
@@ -175,6 +188,14 @@ jobs:
       - name: Rimandi per sezione — non bloccante fino al 2026-12-04 (ADR-0148, testing)
         continue-on-error: true
         run: python scripts/verifica_rimandi.py --check
+
+      # ADR-0172, canale testing (ADR-0099): l'albero dei prompt media ha
+      # front matter validi, rimandi che esistono, un registro dei file esterni
+      # completo e un INDICE.md generato che non resta indietro. Non bloccante
+      # finché non passano 14 giorni e 10 run su main dal merge.
+      - name: Indice dei prompt media — non bloccante (ADR-0172, testing)
+        continue-on-error: true
+        run: python scripts/indice_prompt.py --check
 
       - name: Decisioni aperte al DM — l'aggregato combacia coi piani
         run: python scripts/decisioni_dm.py --check
@@ -711,6 +732,20 @@ jobs:
       - name: Il convertitore HTML parte
         run: python converters/Html_to_markdown/html_to_markdown_converter.py --help > /dev/null
 
+      # R-161: i tre test del motore PDF stavano fuori da ogni passo. Senza PDF
+      # in data/input escono in verde senza provare l'estrazione: provano che
+      # dipendenze e import reggono. Un PDF di prova nel repo e' lavoro a parte.
+      - name: "Test del motore PDF (senza PDF in ingresso, solo import)"
+        run: |
+          pip install pytest
+          if [ ! -d data/input ]; then
+            echo "::notice::data/input assente: i tre test provano import e dipendenze, non l'estrazione da un PDF"
+          fi
+          python -m pytest -q -o addopts="" \
+            converters/pdf-to-md-engine/test_enhanced_extraction.py \
+            converters/pdf-to-md-engine/test_layout_extraction.py \
+            converters/pdf-to-md-engine/test_pdf_analyzer.py
+
   # Gli stessi import dei convertitori su Python 3.14, canale TESTING dal
   # 2026-12-02 (ADR-0099). Il 3.13 del job sopra non dipende dalle librerie:
   # `pip install --dry-run --python-version 3.14 --only-binary=:all:` risolve
@@ -808,6 +843,15 @@ jobs:
           python scripts/misura_distanza_pagine.py --volume --tutti --check | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      # R-161: varianti_stampa compila il booklet tre volte e le misura. Lo
+      # girano qui, dove typst e pymupdf ci sono, con un booklet vero.
+      - name: Varianti di stampa compilate e misurate (testing, non bloccante)
+        continue-on-error: true
+        run: |
+          python scripts/varianti_stampa.py \
+            "07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/ARC07-NOTTE-E-ALBA-GIOCATORI.manifest.json" \
+            --out "$RUNNER_TEMP/varianti" --coppie 1
+
       # Giro di lettura del 2026-11-10, canale TESTING: le pedine delle mappe
       # dichiarano la loro scheda; avvisa se i collegamenti calano o le taglie
       # della pianta non sono più quelle delle schede. Non ferma.
@@ -864,6 +908,16 @@ jobs:
             --md "$RUNNER_TEMP/riscontro.md"
           { echo "## Riscontro SRD di ARC-08 (ADR-0103, stable)"; echo; cat "$RUNNER_TEMP/riscontro.md"; } >> "$GITHUB_STEP_SUMMARY"
 
+      # R-032, ADR-0152: la misura dei plugin di sistema contro le stesse fonti. Esce 1
+      # sotto il 100% delle righe coperte e giuste (conto esatto), e senza fonti in cache.
+      # canale: testing dal 2026-12-05, non bloccante finché non ha 30 corse verdi su main.
+      - name: Misura dei plugin 3.5 e PF1e (--check)
+        if: env.SRD_RETE_ASSENTE != '1'
+        continue-on-error: true
+        env:
+          RUMBLINGSTONE_SRD_CACHE: ${{ runner.temp }}/srd
+        run: python plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check
+
   # ADR-0110, canale STABLE (bloccante da subito, su richiesta del DM dopo la
   # misura 13/40 → 40/40): i nomi dei talenti nelle schede sono quelli della
   # tabella o delle fonti, o portano una marca. Varianti e nomi 3.5 nei moduli
@@ -895,6 +949,93 @@ jobs:
           $L controlla --tutto --volumi --campi | grep '^lessico campi' | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+  # R-161 (Jfs, 2026-12-05): ogni script e ogni test del repo gira davvero in CI,
+  # non e' solo dichiarato. Misura del 2026-12-05 su main (0fa6acf7): 4032
+  # prove passano, ma 8 script avevano meno del 40% di righe eseguite e nessun
+  # passo di workflow, 44 .sh non avevano nemmeno un controllo di sintassi e 5
+  # file di test stavano fuori da ogni passo. Il job li esegue con argomenti
+  # veri; cio' che qui non si puo' eseguire (GPU, docker, distrobox, Blender,
+  # pesi dalla rete) ha la sua esenzione con la ragione in
+  # plans/copertura-ci-esenzioni.json. `copertura_ci.py --check` segnala ogni
+  # file nuovo senza prova.
+  # canale: testing dal 2026-12-05 (ADR-0099); promozione a stable dopo 14 giorni
+  # di verde su main (2026-12-19), quando il job perde continue-on-error.
+  copertura-script:
+    name: Script e test eseguiti davvero (R-161, testing)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Ogni .sh tracciato ha la sintassi valida (bash -n)
+        run: python scripts/copertura_ci.py --sintassi-sh
+
+      - name: sync-skills.sh in prova (--dry-run, non scrive niente)
+        run: ./scripts/sync-skills.sh --dry-run --no-build
+
+      - name: shellcheck sugli .sh (avvisi e errori; non bloccante nel canale testing)
+        continue-on-error: true
+        run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
+
+      # R-183 (testing, ADR-0171): gli .sh con i comandi di sistema finti si provano
+      # con bats-core, standard di fatto per gli script shell. Versione fissata,
+      # installata con npm fuori dall'albero (nessuna dipendenza nuova a runtime).
+      - name: bats-core 1.13.0 (versione fissata)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bats" bats@1.13.0
+          echo "$RUNNER_TEMP/bats/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Gli .sh del livello T partono con i comandi finti (bats)
+        run: bats --print-output-on-failure scripts/tests/bats/sh_con_finti.bats
+
+      # Script che i test lasciavano sotto il 40% e nessun workflow lanciava.
+      - name: Script eseguiti con argomenti veri
+        run: |
+          python scripts/incorpora_immagini_artefatti.py --check > /dev/null
+          python scripts/build_font_mappe.py --check > /dev/null
+          python scripts/misura_sintassi.py --json > /dev/null
+          python scripts/compress_skills.py -i skills/rumblingstone-narrative-style \
+            -o "$RUNNER_TEMP/skills-compresse" --measure > /dev/null
+          python scripts/migliora_prosa.py dataset > /dev/null
+          python scripts/migliora_prosa.py modello > /dev/null
+
+      # R-185: i verificatori che nessun workflow lanciava (tools_manifest --ci).
+      # Ognuno è lanciato col suo --check vero; una misura che esce 0 senza
+      # misurare niente (clone shallow, tessere non ancora fatte) non conta.
+      - name: Verificatori con --check lanciati davvero (R-185)
+        run: |
+          python scripts/azzera_partita.py --check > /dev/null
+          python scripts/build_emoji_noto.py --check
+          python scripts/build_texture_cc0.py --check
+          python scripts/claudeignore_deny.py --check
+          python scripts/misura_box_telecomando.py --check > /dev/null
+          python scripts/provenienza_immagini.py --check
+          python scripts/regole_claude.py --check
+          python scripts/state_apply.py --check --no-guard > /dev/null
+          python scripts/voto_scrittura.py --check
+          python scripts/raccogli_casi_agenti.py --check
+          python scripts/fase1.py --check scripts/tools_manifest.py > /dev/null
+          python scripts/contatore_token.py stato > /dev/null
+          mkdir -p "$RUNNER_TEMP/coda-vuota"
+          python scripts/memoria_coda.py --check "$RUNNER_TEMP/coda-vuota"
+
+      - name: Test fuori da scripts/tests (esperimento degli scontri epici)
+        run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
+
+      - name: Nessun file nuovo senza prova di esecuzione (copertura_ci --check)
+        run: |
+          set -o pipefail
+          { echo "## Copertura CI di script e test (R-161)"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python scripts/copertura_ci.py --check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
   # ADR-0124 (accettata il 2026-12-05): i due verificatori delle schede, nel
   # canale TESTING di ADR-0099. Misura, non cancello: il job non blocca e dice
   # quante violazioni ci sono. Sul Bestiario: talenti 0 violazioni in 74 schede
@@ -916,6 +1057,10 @@ jobs:
       - name: Regole di ogni scheda (verifica_scheda)
         if: always()
         run: python scripts/verifica_scheda.py Bestiario --check
+
+      - name: Registro delle forme ibride (motore_scheda, ADR-0126 D-B-ter)
+        if: always()
+        run: python scripts/motore_scheda.py
 
   build:
     name: Build skill packages

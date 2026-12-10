@@ -57,6 +57,24 @@ class Attacco:
     seconda: bool = False  # viene dopo «e» nella stessa riga: con due armi è la mano secondaria
 
 
+def _armi_dei_manuali(d: dict) -> "list[dict]":
+    """Le armi di `armi_manuali` (PF1e, R-177) nella forma della tabella del Core.
+
+    Hanno il nome inglese del PRD e nessun nome italiano. Un'arma con il dado «Special» non si giudica
+    (`speciale`: il dado non c'è). L'impugnatura viene dalla sezione della tabella del PRD; a distanza o
+    ignota vale «ignota», e il bonus di Forza non si giudica (nessuna regola scritta qui)."""
+    out = []
+    for a in d.get("armi_manuali", []):
+        if a.get("speciale"):
+            continue
+        imp = a.get("impugnatura")
+        out.append({"nome": a["nome"].title(), "nomi": [a["nome"].lower()], "dado": a["dado"],
+                    "minaccia": a["minaccia"], "moltiplicatore": a["moltiplicatore"],
+                    "impugnatura": imp if imp in ("leggera", "una mano", "due mani") else "ignota",
+                    "manuale": True})
+    return out
+
+
 @functools.lru_cache(maxsize=None)
 def tabella(sistema: str = "dnd35") -> dict:
     d = S.dati(sistema, "creature.armi")
@@ -64,12 +82,17 @@ def tabella(sistema: str = "dnd35") -> dict:
     for a in d["armi"]:
         for n in a["nomi"]:
             nomi[n.lower()] = a
+    for a in _armi_dei_manuali(d):
+        # il Core vince: un'arma dei libri col nome di una del Core ha gli stessi numeri
+        for n in a["nomi"]:
+            nomi.setdefault(n.lower(), a)
     schema = re.compile(r"(?<!\w)(" + "|".join(sorted((re.escape(n) for n in nomi), key=len, reverse=True))
                         + r")(?!\w)", re.I)
     taglie = re.compile(r"(?<!\w)(" + "|".join(sorted(map(re.escape, d["taglie"]), key=len, reverse=True))
                         + r")(?!\w)", re.I)
-    sorgenti = [dict(s, _re=re.compile(s["schema"] + r"(?:\s*[(:]\s*([^),;·\n]+))?", re.I))
-                for s in d.get("sorgenti", [])]
+    sorgenti = [dict(s, _re=re.compile(s["schema"] if s.get("variabile") else
+                                       s["schema"] + r"(?:\s*[(:]\s*([^),;·\n]+))?", re.I))
+                for s in d.get("sorgenti", []) + d.get("sorgenti_aggiunte", [])]
     return {"nomi": nomi, "schema": schema, "scala": d["scala"], "taglie": d["taglie"],
             "taglie_re": taglie, "sorgenti": sorgenti}
 
@@ -212,13 +235,22 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
                            "atteso": forma(doppia if minacce == {doppia} else base, arma["moltiplicatore"]),
                            "nota": f"«{chi}»: {arma['nome']}"})
         # bonus
+        if arma.get("impugnatura") == "ignota":
+            nv.append({"campo": "danno", "nota": f"«{chi}»: arma dei manuali PF1e, la Forza nel danno non si giudica"})
+            continue
         if mod_for is None:
             nv.append({"campo": "danno", "nota": f"«{chi}»: Forza non leggibile, il bonus non si giudica"})
             continue
         pot = _POTENZIAMENTO.search(chi)
         pot = int(pot.group(1)) if pot and not arma["nome"].startswith(("Shield", "Spiked shield")) else 0
-        esiti = [(s["valore"], ("si" if arma["nome"] in s["armi"] and s["_re"].search(talenti) else "no")
-                  if "armi" in s else _talento_su(s["_re"], arma, talenti)) for s in t["sorgenti"]]
+        esiti = []
+        for s in t["sorgenti"]:
+            if s.get("variabile"):        # il valore sta nel testo e l'arma non si lega al gruppo: «forse»
+                m = s["_re"].search(talenti)
+                esiti.append((int(m.group(m.lastindex)) if m else 0, "forse" if m else "no"))
+            else:
+                esiti.append((s["valore"], ("si" if arma["nome"] in s["armi"] and s["_re"].search(talenti) else "no")
+                              if "armi" in s else _talento_su(s["_re"], arma, talenti)))
         spec = sum(v for v, e in esiti if e == "si")
         forse = sum(v for v, e in esiti if e == "forse")
         distanza = arma["impugnatura"] == "distanza" and not arma["nome"] in ("Javelin", "Dart", "Sling", "Bolas", "Shuriken (5)")

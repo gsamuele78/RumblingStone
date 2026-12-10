@@ -169,10 +169,10 @@
         },
         {
           "id": "misura-plugin-100",
-          "tipo": "dm",
-          "confermato": null,
+          "tipo": "comando",
           "testo": "misura_plugin_regole.py al 100% sulle aree dichiarate per 3.5 e PF1e, o il limite scritto nell'ADR (ADR-0121)",
-          "misura_mancante": "plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py esce 0 anche senza le fonti in cache e non ha un --check con soglia. Il thread delle regole lo dà fatto il 2026-11-10 (specchio della roadmap), ma è una misura riferita, non una conferma di Jfs. Servirebbe un --check che esca 1 sotto il 100% delle aree dichiarate fuori dai limiti di ADR-0121, con la cache dell'SRD in CI (riscontro_srd.py)"
+          "comando": "python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check",
+          "nota": "esce 1 sotto il 100% (conto esatto, senza arrotondare) e anche se mancano le fonti in cache: dove il criterio si misura servono prima `python3 scripts/riscontro_srd.py scarica` (il workflow delle milestone lo fa; se la rete manca il criterio resta falso, non si finge una misura). Le tre scelte dichiarate (humanoid, seguire tracce, utilizzare congegni magici) stanno in SCELTE_DICHIARATE dello script, con il motivo"
         },
         {
           "id": "promozioni",
@@ -181,6 +181,13 @@
           "file": "plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md",
           "regex": "^\\| ~~D8~~ \\| .*Decisa il 2026-11-25",
           "deve": "comparire"
+        },
+        {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.2.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.2.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
         },
         {
           "id": "fatto-link",
@@ -303,6 +310,13 @@
           "nota": "il booklet di serata c'è (per esempio 07_il Portale Della Forgia Eterna/homebrew/sessione-resurrezione-mille-anni/ARC07-SERATA-RESURREZIONE-BOOKLET.manifest.json); la casella VOL-4 di PIANO-STANDARD-STAMPA è ancora vuota"
         },
         {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.3.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.3.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
+        },
+        {
           "id": "fatto-link",
           "comune": true,
           "tipo": "comando",
@@ -407,6 +421,13 @@
           "confermato": null,
           "testo": "Nessuna decisione aperta al DM che non sia del tavolo",
           "misura_mancante": "--check dice solo che l'aggregato è allineato; il numero delle aperte sta in STATO-E-ORDINE §4 («**N aperte**»), ma «del tavolo» non è un campo delle tabelle. Oggi 1 aperta: RIPRESA-PR#D2, che aspetta il collaudo con FLUX.2 klein 4B e non è del tavolo"
+        },
+        {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.4.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.4.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
         },
         {
           "id": "fatto-link",
@@ -522,6 +543,13 @@
           "confermato": null,
           "testo": "--strict predefinito per render_map_svg (se rompe la superficie pubblica il rilascio diventa 2.0.0)",
           "misura_mancante": "nessun test rende una mappa con le dimensioni dell'intestazione sbagliate senza --strict e si aspetta l'uscita 1. Una regex sulla riga argparse sarebbe una finta misura. Va misurato anche prima (roadmap del 2026-11-09)"
+        },
+        {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.5.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.5.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
         },
         {
           "id": "fatto-link",

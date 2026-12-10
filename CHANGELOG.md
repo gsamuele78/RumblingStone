@@ -17,6 +17,32 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+### Aggiunto
+- `verifica_scheda.py --motore srd35|dnd35|pf1e|rumblingstone` (ADR-0126, lotto 11): con un motore vincolato un talento o un incantesimo di un altro sistema è una violazione `motore.fuori`; la variante `rumblingstone` accetta ciò che sta in uno dei tre sistemi e ammette un elemento ibrido solo se registrato in `sistemi/rumblingstone/ibride.toml`, oggi vuoto. Senza il flag il risultato non cambia. Copre talenti e incantesimi scritti per livello.
+- `verifica_scheda.py` giudica i punti potere dei psionici (R-176, prima parte del lotto 9): per Psion, Wilder e Psychic Warrior la scheda deve scrivere i punti della tabella dell'SRD più i punti in più della caratteristica chiave, senza tolleranza. Se la scheda ha un talento, una razza o un oggetto che danno punti in più, o una seconda classe psionica, la voce resta fra i non verificabili. Sul Bestiario (152 schede) le violazioni restano 3 e i non verificabili passano da 337 a 338 (Sethrax, che ha Psionic Talent). Il PF1e non ha la capacità: la magia psichica è un altro sistema. Manovre, incarnum e gli altri sottosistemi non sono ancora coperti.
+- `verifica_scheda.py` giudica i dadi di eldritch blast e le invocazioni conosciute del Warlock (R-176, seconda parte del lotto 9): devono essere quelli della tabella al livello scritto, senza tolleranza; i dati vengono da due fonti che concordano. Una scheda con un talento o una classe di prestigio che cambiano il conto resta fra i non verificabili. Lo Swordsage ha una fonte sola, quindi ogni livello scritto è un non verificabile dichiarato e non si giudica. Misura su `Bestiario 0*/` (152 schede): violazioni 3 → 9 (le 6 nuove sono di Artemis, nei master di ARC07), non verificabili 338 → 377 (39 sono del Warlock e dello Swordsage); su `Bestiario` solo, il cancello in CI: 0 violazioni, 223 non verificabili, nessuna voce nuova. Nei master `07_…` e `09_…` la regola ha trovato 6 violazioni, tutte di Artemis (Warlock 13: 7d6 contro 6d6 e 7 invocazioni contro 8). I dadi sono stati corretti dopo la scelta di Jfs (6d6, dono a 5d6); resta la riga delle invocazioni. Il PF1e non ha la capacità.
+
+## [1.1.2] - 2026-12-06
+
+Correzione di un controllo di distribuzione. Il guardiano di distribuzione avrebbe fermato la 1.1.1 verso EarlRagnar78/Rumblingstone: quattro indirizzi e-mail di prova scritti per intero nei test e in un'ADR risultano ai suoi controlli dati personali (misura sull'albero del tag). La 1.1.2 porta i 3 commit di `main` dopo il tag `v1.1.1` (`git rev-list --count v1.1.1..origin/main` al 2026-12-06, testa 4f0b0998) più questa correzione.
+
+### Corretto
+- La classe base Ninja (Complete Adventurer) è nei dati delle classi dei manuali 3.5 (R-212): `verifica_scheda` ne conosce il dado vita, il BAB e il tiro salvezza buono. Ha una sola fonte, srd.dndtools.org.
+- La classe di prestigio Lord of Tides (Sandstorm) è nei dati delle classi dei manuali 3.5 (R-213): dado vita, BAB e tiri salvezza buoni per `verifica_scheda`. Una sola fonte, srd.dndtools.org; i requisiti di ingresso non sono ancora nei dati.
+- `verifica_scheda` e il generatore conoscono 152 incantesimi 3.5 in più (R-214): nome, scuola e livello per classe o dominio, da srd.dndtools.org, a una sola fonte (PCGen non li ha). Nove pagine di manuali del sito rispondono 404 e restano non coperte.
+- `scripts/tests/test_distribuzione_allinea.py` costruisce a runtime gli indirizzi nominativi di prova (un `@` unisce le due metà) e l'ADR-0162 non ne scrive più nessuno per intero: l'albero del tag non ha indirizzi non anonimi che il guardiano debba fermare, e i 54 test provano lo stesso comportamento di prima. Un indirizzo `@example.invalid` (RFC 2606) non serviva per i test, perché il guardiano lo esenta per regola e non proverebbe più nulla.
+
+### Aggiunto
+- `python3 scripts/binari.py --canali` stampa il canale (unstable, testing, stable) di ogni pacchetto dei `requirements*.txt` (R-010, ADR-0099); un test boccia i pacchetti senza canale e le discordanze col piano. Solo aggiunte.
+
+## [1.1.1] - 2026-12-06
+
+Correzione di documentazione e di un controllo di lettura. La 1.1.1 porta i commit di `main` dopo il tag `v1.1.0` (47, da `git rev-list --count v1.1.0..origin/main` al 2026-12-06, testa f6e2e7f3): la lista qui sotto registra solo i cambi con una ricaduta per chi usa il repo, e non è un riesame di ciascun commit.
+
+### Corretto
+- Il README non può più dire un numero di diagrammi o di skill diverso dal disco (R-182). `scripts/validate_docs.py --readme-fatti` confronta con `ARCHITETTURA.md` e con `skills/` i numeri che README e `docs/INDEX.md` dichiarano, e gira in CI e quindi nella verifica del rilascio; sul README del tag 1.1.0 dava 1 problema, su `main` 0. `docs/how-to/RILASCIO.md` ha il passo «revisione della documentazione» da fare prima del tag. Il controllo non legge frasi e descrizioni: quelle si rivedono a mano.
+- I segni `>` di citazione non escono più nei PDF (R-170). `scripts/export_booklet_typst.py` riconosce anche la citazione rientrata sotto una voce d'elenco, che prima finiva dentro la voce o il paragrafo e stampava `\>`; dopo un riquadro la voce numerata tiene il suo numero. Sui 23 manifest i segni nel sorgente Typst scendono da 77 a 0, tutti nei tre booklet dell'arco 07, a pagine invariate. Test in `scripts/tests/test_citazioni_rientrate.py`.
+
 ## [1.1.0] - 2026-12-05
 
 Il rilascio del motore delle regole: i sistemi di gioco diventano plugin di dati, le schede si giudicano con cancelli che stanno in Python e in CI, e la documentazione segue una forma sola. Raccoglie il lavoro dal 2026-10-23 a oggi (64 unioni su `main` dopo la 1.0.0).
