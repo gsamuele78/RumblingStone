@@ -26,8 +26,24 @@ bpy>=5.2; python_version == "3.13"
 # CPU hanno la versione locale «+cpu», che per PEP 440 viene prima della stessa
 # versione senza etichetta.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch>=2.5
+# 2026-12-10 (R-139): fissata a 2.15.0+cpu, la wheel verificata sull'indice CPU
+# (sha256 0f6f6970…, 209 MB). Era un pavimento >=2.5.
+torch==2.15.0+cpu
 piq>=0.8
+
+# R-139 (ADR-0180), canale UNSTABLE (ADR-0099). Il modo completo di `--colloca`.
+# Ogni versione è fissata e la sua licenza è stata letta nel file LICENSE della
+# wheel: plans/esperimenti/colloca-adozione-2026-12-10/MISURE.md. Nessuna entra
+# in CI né nel percorso del DM, che resta stdlib.
+# BM25 (MIT).
+bm25s==0.3.17
+# Insieme conformale delle ondate possibili (BSD-3-Clause).
+mapie==1.6.0
+# Embedding per il terzo strato. ⚠️ ADR-0180 li ha scartati: su richieste vere
+# l'IC95 della differenza deve stare sopra zero su entrambe le serie, e oggi non
+# ci sta. Restano per la misura, non per il comando di produzione.
+# Apache-2.0. Porta transformers 5.x e torch.
+sentence-transformers==6.3.0
 
 # ADR-0101 (catena della prosa): la sintassi dei box con spaCy, facoltativa
 # (`misura_sintassi.py`, `dm.py prosa sintassi`). spaCy e' MIT; il modello

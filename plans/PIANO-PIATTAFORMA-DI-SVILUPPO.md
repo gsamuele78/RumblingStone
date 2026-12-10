@@ -101,6 +101,11 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | bpy, torch, piq | `requirements-completo.txt` | 3D e seconda misura della resa, fuori CI | **testing** locale (non girano in CI: ADR-0084) |
 | spaCy, Stanza | — | `misura_sintassi` (PR #264, #270) | **unstable** |
 | it_core_news_md | `==` 3.8.0 (URL) | modello italiano di spaCy | **unstable** |
+| bm25s | `==` 0.3.17 | modo completo di `--colloca` (R-139, ADR-0180); licenza MIT, LICENSE letta nella wheel | **unstable** · promozione a testing con la misura di `--colloca-misura` rifatta col BM25 di bm25s, identica a quella in stdlib, e con un guadagno nominato; ok del DM |
+| mapie | `==` 1.6.0 | insieme conformale delle ondate possibili (R-139, ADR-0180); licenza BSD-3-Clause, LICENSE letta nella wheel | **unstable** · promozione come bm25s, con la copertura conforme misurata da `misura` e non da una copia in stdlib |
+| sentence-transformers | `==` 6.3.0 (porta transformers 5.x e torch) | terzo strato di `--colloca` (R-139); licenza Apache-2.0, LICENSE letta nella wheel | **unstable** · ADR-0180 lo scarta: serve un IC95 della differenza di AURC sopra zero su entrambe le serie su richieste vere, e oggi non c'è |
+| multilingual-e5-small (`intfloat/multilingual-e5-small`) | revisione HF `614241f6`, pesi `safetensors` sha256 `1a55775f…` (470,6 MB) | embedding del terzo strato, con i prefissi `query: ` e `passage: ` | **unstable** · licenza MIT dalla card; stessa promozione di sentence-transformers |
+| paraphrase-multilingual-MiniLM-L12-v2 | revisione HF `e8f8c211`, pesi `safetensors` sha256 `eaa086f0…` (470,6 MB) | embedding di `misura_ripetizioni_frasi` e del terzo strato | **unstable** · licenza Apache-2.0 dalla card; ADR-0180 misura 45,9% sui titoli, peggio del BM25 (p=0,01): non entra nel comando di produzione |
 | `import fitz` di pymupdf | — | deprecato: pymupdf avvisa che sparirà | da migrare a `import pymupdf` prima che salga la versione maggiore |
 
 ### Binari e servizi locali

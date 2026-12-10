@@ -364,7 +364,7 @@ LIBRERIE = (
         nome="sentence-transformers", modulo="sentence_transformers",
         a_cosa_serve="le ripetizioni fra box frase per frase "
                      "(`misura_ripetizioni_frasi.py`, modello MiniLM multilingue)",
-        installa="  pip install sentence-transformers   (porta torch; solo in locale)",
+        installa="  pip install -r requirements-completo.txt   (porta torch; solo in locale)",
         obbligatoria=False,
         ripiego="`misura_ripetizioni_frasi.py` esce con 2 e dice come installarla. "
                 "Nessun cancello della CI ne dipende.",
@@ -520,6 +520,9 @@ CANALI = {
     "piq": ("testing", None, "requirements-completo.txt, fuori CI (ADR-0084)"),
     "spacy": ("unstable", None, "misura_sintassi, PR #264 e #270"),
     "it-core-news-md": ("unstable", None, "modello di spaCy"),
+    "bm25s": ("unstable", None, "modo completo di --colloca, R-139 (ADR-0180), ==0.3.17"),
+    "mapie": ("unstable", None, "modo completo di --colloca, R-139 (ADR-0180), ==1.6.0"),
+    "sentence-transformers": ("unstable", None, "terzo strato di --colloca, R-139; ADR-0180 lo scarta sulle serie misurate, ==6.3.0"),
 }
 
 CANALI_VALIDI = ("unstable", "testing", "stable")

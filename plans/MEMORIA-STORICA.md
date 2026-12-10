@@ -4690,3 +4690,15 @@ repo scritto con altre parole.
 - **Incertezza** (ora nel codice, richiesta di Jfs): calibrazione di Platt della fiducia (a 6,7, b −2,5): errore di calibrazione atteso su cinque classi 0,150 → 0,039 fuori campione (10 pieghe per 5 semi), Brier 0,231 → 0,211; senza calibrazione la fiducia è troppo bassa (media 0,44 contro il 59% di ondate giuste). Insieme conformale LAC (alpha 0,2, q 0,94): copertura fuori campione 81% contro l'80% attesa, 2,11 ondate in media, 29% di insiemi con una sola ondata. Collocazioni dubbie (sotto soglia, in card): 58% dei 170 nodi; di quelle sopra soglia sbaglia ondata il 18%. Sui 58 nodi del 2/12: ondata giusta 66% contro base 67%, automatici 27 (47%), giusti 23 (85%), calibrazione 0,222 → 0,158 (campione piccolo), dubbie 53%. Le costanti si ricalcolano da `--colloca-misura` e il test fallisce se si allontanano.
 - **Documentazione:** [ADR-0180](adr/ADR-0180-la-collocazione-delle-richieste-e-una-media-di-due-voti-con-una-probabilita-dichiarata.md), `docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md` (perché e limiti), `docs/how-to/GUIDA-MISURA-COLLOCA.md` (come si rifà la misura, anche con il banco).
 - **Aperte:** l'hook all'avvio del thread che aggiunge il nodo sopra soglia, la card con le tre posizioni sotto soglia, e il registro degli esiti da cui ricavare la percentuale di collocazioni accettate per il riepilogo del lunedì (la card di Jfs cmsg_019sykApdKEBBe8D8NJyiFEG7YYzJN7ekx8fcfW16EZ9gw è senza risposta). Il nodo resta `[ ]` e senza Visto.
+
+### MS-0396 · 2026-12-10 · R-139: adozione in unstable delle dipendenze di `--colloca` modo completo, con licenze lette e embedding sospesi
+
+- **Data:** 2026-12-10
+- **PR:** #789
+- **ADR:** ADR-0180 (rapporto), ADR-0099 (canale), ADR-0037 (eccezioni)
+- **Nodo:** R-139
+- **Temi:** colloca dipendenze licenze sha256 unstable bm25s mapie sentence-transformers e5 minilm
+- **Origine:** nodo R-139, richiesta di Jfs di usare gli standard della community per il modo completo di `--colloca`. Dopo il banco, la richiesta chiede di adottare in unstable le librerie già provate.
+- **Testo:** licenze lette nei file LICENSE delle wheel (MIT per bm25s; BSD-3-Clause per mapie e scikit-learn; Apache-2.0 per sentence-transformers; BSD in stile PyTorch per torch) e nelle card dei modelli (MIT per e5-small, Apache-2.0 per MiniLM): tutte compatibili, nessuna da fermare. Versioni fissate: scikit-learn resta 1.9.1 (CI, ADR-0154); torch passa da `>=2.5` a `==2.15.0+cpu`; bm25s e mapie entrano in `requirements-completo.txt` come unstable, come spaCy; sentence-transformers entra come unstable, senza promozione.
+- **Misura:** sha256 delle wheel e dei pesi (e5 1a55775f…, MiniLM eaa086f0…), verificati scaricando i pesi: 470,6 MB ciascuno in circa 6 s. Dettagli in `plans/esperimenti/colloca-adozione-2026-12-10/MISURE.md`.
+- **Aperte:** embedding sospesi (ADR-0180 non li promuove); hash dei transitivi da bloccare (A3 di AMBIENTE); misura di `--colloca-misura` da rifare con scikit-learn 1.9.1; codice di `--colloca` allo sviluppatore.
