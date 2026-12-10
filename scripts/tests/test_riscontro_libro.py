@@ -111,5 +111,48 @@ class ChiusuraSulLibro(unittest.TestCase):
         self.assertEqual(V.dal_libro([voce]), ([voce], []))
 
 
+class DannoEGsDallaRicetta(unittest.TestCase):
+    """Una creatura del libro avanzata di DV, taglia e modello (R-228, ADR-0180)."""
+
+    def _bestia(self, **campi):
+        base = {"categoria": "magical beast", "taglia": "Large", "dv": "10", "dadi": ["2d6", "1d8"]}
+        base.update(campi)
+        return {"pagina": 1, "gs": "7", "campi": base}
+
+    def test_gs_dai_dv_dalla_taglia_e_dal_modello(self):
+        lib = self._bestia()
+        # +2 DV non cambiano il GS (1 ogni 3), il mezzo-drago dà +2
+        self.assertEqual(RL.gs_da_ricetta(lib, {"dv": "12", "taglia": "Grande", "tipo": "Large dragon (half-dragon), LE"}), 9)
+        # +9 DV (+3), taglia Enorme (+1), mezzo-drago (+2)
+        self.assertEqual(RL.gs_da_ricetta(lib, {"dv": "19", "taglia": "Enorme", "tipo": "Huge dragon (half-dragon), LE"}), 13)
+        # senza modello e senza DV in più il GS è quello del libro
+        self.assertEqual(RL.gs_da_ricetta(lib, {"dv": "10", "taglia": "Grande", "tipo": "Large magical beast"}), 7)
+
+    def test_gs_non_si_dice_se_la_base_non_e_una_bestia_magica(self):
+        lib = self._bestia(categoria="humanoid")
+        self.assertIsNone(RL.gs_da_ricetta(lib, {"dv": "12", "taglia": "Grande", "tipo": "x"}))
+
+    def test_danno_del_libro_alla_taglia_della_scheda_e_artigli_del_modello(self):
+        lib = self._bestia()
+        grande = {"taglia": "Grande", "tipo": "Large dragon (half-dragon)", "dadi": ["2d6", "1d8", "1d6"]}
+        self.assertEqual(RL.danno_da_ricetta(lib, grande), "torna")
+        enorme = {"taglia": "Enorme", "tipo": "Huge dragon (half-dragon)", "dadi": ["3d6", "2d6", "1d8"]}
+        self.assertEqual(RL.danno_da_ricetta(lib, enorme), "torna")
+
+    def test_un_dado_diverso_e_uno_scarto(self):
+        lib = self._bestia()
+        strano = {"taglia": "Grande", "tipo": "Large dragon (half-dragon)", "dadi": ["2d8", "1d8", "1d6"]}
+        self.assertEqual(RL.danno_da_ricetta(lib, strano), "scarto")
+
+    def test_il_registro_chiude_danno_e_gs_solo_se_tornano(self):
+        f = "Bestiario/mostri/razorfiend-green-cr9.md"
+        voci = [{"file": f, "riga": 3, "verifica": "grado_di_sfida", "fonte": "srd", "regola": "numero.gs", "testo": "a"},
+                {"file": f, "riga": 18, "verifica": "numeri", "fonte": "srd", "regola": "numero.danno", "testo": "b"},
+                {"file": f, "riga": 11, "verifica": "numeri", "fonte": "srd", "regola": "numero.CA", "testo": "c"}]
+        restano, chiuse = V.dal_libro(voci)
+        self.assertEqual(sorted(v["regola"] for v in chiuse), ["numero.danno", "numero.gs"])
+        self.assertEqual([v["regola"] for v in restano], ["numero.CA"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3179,10 +3179,11 @@ def motore(p: Path, scelto: str) -> "tuple[list[dict], dict]":
 
 
 #: i campi del riscontro col libro che chiudono una voce non verificabile, e la regola che chiudono.
-#: Solo la velocità: non cambia con i livelli, quindi se la scheda dice quanto il libro (stesso blocco,
-#: stessa armatura) il numero stampato è la fonte. Gli altri campi cambiano con i livelli e restano
-#: al verificatore (R-228; `riscontro_libro.py`, registro `libro_rhod.toml`).
-_CAMPI_DAL_LIBRO = {"velocita": "numero.velocita"}
+#: La velocità non cambia con i livelli: se la scheda dice quanto il libro il numero stampato è la fonte.
+#: Il danno dei colpi e il grado di sfida si chiudono solo quando `riscontro_libro.py` li ha rifatti dalla
+#: ricetta (dado del libro portato alla taglia, GS del libro più DV, taglia e modello) e ha trovato `torna`.
+#: Gli altri campi cambiano con i livelli e restano al verificatore (R-228; registro `libro_rhod.toml`).
+_CAMPI_DAL_LIBRO = {"velocita": "numero.velocita", "danno": "numero.danno", "gs": "numero.gs"}
 
 
 @lru_cache(maxsize=1)
@@ -3270,8 +3271,6 @@ def main(argv: "list[str] | None" = None) -> int:
         bv, bn = bv + xv, bn + xn
         gv, gn = grado_di_sfida(p)
         ev, en_ = velocita(p)
-        en_, chiuse = dal_libro(en_)
-        dal_libro_chiuse += chiuse
         fv, fn = difese(p)
         lv, ln = linguaggi(p)
         rv, rn = ricchezza(p)
@@ -3280,7 +3279,9 @@ def main(argv: "list[str] | None" = None) -> int:
         lette += bool(tv or tn or ti or nvv or nn or av or an or iv or inn or cv or cn or dv or dn or mv or mn
                       or pv or pn or L.leggi(p))
         viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv + wv
-        nv += tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn
+        restano, chiuse = dal_libro(tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn)
+        dal_libro_chiuse += chiuse
+        nv += restano
     if a.json:
         uscita = {"schede": lette, "violazioni": viol, "non_verificabili": nv, "verificate_sul_libro": dal_libro_chiuse}
         if a.motore:
