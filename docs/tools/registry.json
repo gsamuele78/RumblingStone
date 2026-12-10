@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 178,
+  "tool_count": 179,
   "tools": [
     {
       "id": "suggest_encounter",
