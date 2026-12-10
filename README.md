@@ -184,7 +184,7 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 
 ## Il lavoro rimasto
 
-Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Una milestone è una versione con criteri misurabili, in [plans/milestone.json](plans/milestone.json); ogni punto del piano dichiara a quale appartiene ([ADR-0177](plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)), e `python3 scripts/milestone_pronte.py` dice quali sono pronte.
+Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Una milestone è una versione con criteri misurabili, in [plans/milestone.json](plans/milestone.json); ogni punto del piano dichiara a quale appartiene ([ADR-0177](plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)), e `python3 scripts/milestone_pronte.py --pronte` dice quali sono pronte; il campo del punto è `Milestone:`, e i valori `continuo` e `da-collocare` esistono per i punti che non ne hanno una.
 
 ## Versioni e rilasci
 
