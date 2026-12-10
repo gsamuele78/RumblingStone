@@ -117,7 +117,7 @@ Apri i file in questo ordine:
 | 2 | `campaign/state.md` §2-§3 | Clock attuali + villain clock | 2 min |
 | 3 | `campaign/state.md` §1 | Posizione party + risorse + hook personali | 2 min |
 | 4 | `campaign/state.md` §7 | Open narrative threads attivi | 1 min |
-| 5 | l'ultimo file di `campaign/sessions/` del ramo di gruppo (`dm.py session next` lo legge e prepara brief e teaser in `campaign/next/`) | Sezione **Next session hooks** | 2 min |
+| 5 | l'ultimo file di `campaign/sessions/` del ramo di gruppo (`dm.py session next` lo legge e prepara brief e teaser per il DM) | Sezione **Next session hooks** | 2 min |
 | 6 | File dell'arco corrente (es. `09_.../Arco-Post-Hammerfist-P1B-...`) | Fase attiva, encounter previsti | 3 min |
 | 6b | (opz.) `python3 scripts/dm.py prep --el <N> --env <X>` | Encounter+mappa+loot proposti in un colpo solo (orchestra suggest_encounter/map/loot; `dm.py doctor` se qualcosa non torna) | 3 min |
 | 7 | `Bestiario/{villain,png}/<nome>/<nome>.md` (PNG in scena previsti) | Motivazione + segreti + stato | 2 min |
