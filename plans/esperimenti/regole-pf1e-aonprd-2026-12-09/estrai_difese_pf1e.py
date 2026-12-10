@@ -91,6 +91,10 @@ def testo(cartella: Path) -> str:
            "# dal PRD PF1e (PSRD-Data@76ea4784, OGL; stesso testo di aonprd.com). Non si corregge a mano.",
            "# Stessa forma di sistemi/dnd35/dati/difese.toml. La resistenza di razza e le immunità del tipo dei",
            "# mostri non entrano: il PRD le dà una per una nelle schede, non come regola di razza.",
+           "# Delle immunità dei tipi entrano solo quelle che una parola della scheda esprime: restano fuori l'immunità",
+           "# a ciò che chiede un tiro salvezza sulla Tempra (costrutti, non morti), ai danni alle caratteristiche fisiche",
+           "# e a fatica ed esaurimento (non morti), a sguardi e illusioni (melme). «Sonno» del drago è «magic sleep",
+           "# effects» nel PRD.",
            "",
            "[difese.ri.razze]",
            "# PRD, Advanced Race Guide, «<Razza> Racial Traits», «Spell Resistance»: N + livelli di classe"]
@@ -101,6 +105,10 @@ def testo(cartella: Path) -> str:
             f"monk = {{ dal = {dal}, piu = {piu} }}", "", "[difese.rd.classi]",
             "# barbaro, «Damage Reduction»: N/— per livello (dal 1° al 20°)",
             "barbarian = { per_livello = [%s] }" % ", ".join(map(str, per_livello)), "",
+            "[difese.immunita]",
+            "# i tipi «mindless» che perdono l'immunità all'influenza mentale se hanno Intelligenza: nel PRD melme e",
+            "# parassiti («Mindless:»), non i costrutti (immunità senza condizione, book-b1.db «Construct» Traits)",
+            'senza_mente = ["ooze", "vermin"]', "",
             "[difese.immunita.tipi]", "# PRD, Bestiary, «Traits» dei tipi: le righe «Immunity to …»"]
     out += ["\"%s\" = [%s]" % (k, ", ".join('"%s"' % x for x in v)) for k, v in sorted(tipi.items())]
     out += ["", "[difese.immunita.nomi]",

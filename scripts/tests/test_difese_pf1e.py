@@ -63,6 +63,12 @@ class TestDifesePf1e(unittest.TestCase):
         self.assertEqual(v, [("numero.RI", 9)])
         self.assertEqual(giudica("**RI** 9", razza="drow", classe="Fighter 3", dadi="3d10+6"), ([], []))
 
+    def test_il_costrutto_con_intelligenza_resta_immune_alla_mente(self):
+        coda = "Immune: veleno, sonno, paralisi, stordimento, malattia, effetti di morte, necromanzia, sanguinamento"
+        v, _ = giudica(coda, classe="Fighter 3", dadi="3d10+6", tipo="Medium construct")
+        self.assertEqual(len(v), 1)
+        self.assertIn("influenza mentale", v[0][1])
+
     def test_i_non_morti_sono_immuni_al_sanguinamento(self):
         v, _ = giudica("Immune: influenza mentale, veleno, sonno, paralisi, stordimento, malattia, effetti di morte",
                        classe="Fighter 3", dadi="3d10+6", tipo="Medium undead")
