@@ -87,6 +87,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-10 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-139: adozione in unstable delle dipendenze del modo completo di `--colloca` (… | 🟡 licenze lette nei file LICENSE, tutte compatibili; librerie e modelli in unstable, adottati nel modo completo di `--colloca` (embedding compresi), con promoz… |
+| 2026-12-10 | scripts/piano_ripresa.py · .claude/sett… | R-139, seguito: l'hook `--hook-prompt` (UserPromptSubmit) suggerisce ondata, ti… | 🟡 la card di Jfs sull'hook è senza risposta: oggi solo suggerisce, non è una decisione presa; hook non provato in un thread Claude Code vero; nell'hook solo il… |
 | 2026-12-10 | scripts/piano_ripresa.py | R-139: `--colloca`, `--colloca-misura`, `--colloca-modo`, `--serie` e… | 🟡 sulle prime 15 parole della Chiusura il completo non è distinguibile dal base (+0,009, IC95 [−0,026; +0,044]) e la soglia non si trasferisce (0,36 contro 0,4… |
 | 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
 | 2026-12-10 | Bestiario/mostri/loxo-shaman6-cr7.md (1… | R-218, scarti del gruppo B: i TS dello sciamano loxo alzati al valore della reg… | ✅ 1 scheda; il GS si ricostruisce |
@@ -97,7 +98,6 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | sistemi/dnd35/dati/creature_base_dndtoo… | R-218: creature base di srd.dndtools.org a una fonte sola (mind flayer); Zarim… | ✅ 1 riga chiusa su 24 del gruppo E; il resto senza dati o con violazioni da decidere |
 | 2026-12-10 | scripts/verifica_scheda.py | R-220: più righe della CA con la stessa armatura valgono una per la velocità; l… | ✅ 218 → 212 non verificabili; restano scudi non riconosciuti, CA con oggetti senza bonus, talenti bonus, prezzi |
 | 2026-12-10 | scripts/verifica_scheda.py | R-219: il titolo che è il nome di una creatura base dà la base per il dado degl… | ✅ 223 → 218 non verificabili; restano 37 righe di creature non SRD, uniche o avanzate |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-224, i linguaggi automatici PF1e | R-224: il plugin `pf1e` ha i linguaggi automatici delle sette razze del Core e il Druidico del druido, dal PRD; `verifica_scheda` li giudica come nel 3.5. Diff… |
 
 ## Le misure che si portano dietro
 

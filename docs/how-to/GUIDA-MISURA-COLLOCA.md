@@ -101,6 +101,23 @@ Per ricalcolare, per un modo alla volta:
 
 Cambiare la fiducia (i pesi, i voti) sposta tutte e tre le costanti: Platt e il quantile sono calcolati sulla fiducia e non sono indipendenti da essa.
 
+## Registrare l'esito e leggere la percentuale
+
+Il registro `plans/colloca-esiti.jsonl` dice quante collocazioni automatiche erano giuste su richieste vere. Si riempie in due tempi: la collocazione quando arriva la richiesta, l'esito quando il nodo nasce. Oggi il secondo tempo è a mano.
+
+1. **La collocazione.** La scrive l'hook alla prima richiesta di un thread (e solo se la richiesta è lunga cinque parole o più, e non cita già un nodo). A mano: `python3 scripts/piano_ripresa.py --colloca "testo" --colloca-registra`; l'uscita JSON porta l'id nel campo `id_registro`. L'id è `C-` più otto caratteri, e l'hook lo scrive nella riga che passa all'agente, dentro il comando da lanciare.
+2. **L'esito.** Quando il nodo è nato, si dice sotto quale ondata:
+
+   ```bash
+   python3 scripts/piano_ripresa.py --colloca-esito C-1a2b3c4d F        # una lettera di ondata
+   python3 scripts/piano_ripresa.py --colloca-esito C-1a2b3c4d R-139    # o il nodo: si risolve nella sua ondata
+   ```
+
+   Esce 2 se l'id non è nel registro o se l'ondata non esiste. Un esito sbagliato si corregge ripetendo il comando: vince l'ultimo.
+3. **La lettura.** `python3 scripts/piano_ripresa.py --colloca-esiti` (con `--json` i numeri separati) stampa le collocazioni automatiche giuste (la proposta uguale all'ondata scelta, contate solo con l'esito noto), le card (quante, e in quante la consigliata coincideva con la scelta) e i senza esito. Con il registro vuoto dice «nessuna collocazione registrata»; con collocazioni ma senza esiti dice «nessun esito ancora» e non una percentuale. La stessa riga esce nel riepilogo del lunedì (job `lunedi` di `piano.yml`, sezione «Collocazioni automatiche (R-139)»).
+
+La percentuale vale quanto il numero di esiti: con pochi casi un solo errore la sposta di molti punti, e il livello di confronto è quello del test (72% fuori campione, 81-82% sopra soglia nella misura sul piano). Il file si scrive solo in coda; non si riordina e non si cancella una riga. Nel checkout di un thread resta non committato: finché non si decide chi lo porta su main, la percentuale vale per quel checkout.
+
 ## Provare un'altra tecnica con il banco
 
 Il banco con le altre tecniche non è nel repo. Sta in `/mnt/project-files/colloca-banco-2026-12-10/`: `LEGGIMI.md` lo descrive, e i risultati sono `RISULTATI-selezione-annidata.txt`, `RISULTATI-strati-ablazione-calibrazione.txt` e `RISULTATI-strati-su-S10.txt`. Non si copia negli script del repo.
@@ -115,4 +132,4 @@ Per rifarlo:
 
 ## Quando si riconsidera una scelta
 
-Il modo completo passa a testing se, misurato su richieste vere (non sui titoli dei nodi), l'IC95 della differenza di AURC dal base sta sopra zero su **entrambe** le serie con le costanti calibrate per ciascuna, e Jfs dà l'ok (ADR-0099). Una tecnica scartata entra con la stessa regola, e se il guadagno vale il costo. Il passaggio utile è il registro degli esiti, ancora da fare: ogni collocazione proposta con la sua correzione, da cui si rifanno le tabelle con richieste vere. Fino ad allora la differenza resta fra titoli, e i titoli sono la forma più favorevole.
+Il modo completo passa a testing se, misurato su richieste vere (non sui titoli dei nodi), l'IC95 della differenza di AURC dal base sta sopra zero su **entrambe** le serie con le costanti calibrate per ciascuna, e Jfs dà l'ok (ADR-0099). Una tecnica scartata entra con la stessa regola, e se il guadagno vale il costo. Il passaggio utile è il registro degli esiti (sezione sopra): ogni collocazione proposta con la sua ondata davvero scelta, da cui si rifanno le tabelle con richieste vere. Il registro c'è ma è vuoto, e fino a che non ha esiti la differenza resta fra titoli, e i titoli sono la forma più favorevole.

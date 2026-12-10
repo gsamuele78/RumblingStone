@@ -78,6 +78,14 @@ Platt e conformale non cambiano l'ordine delle proposte (in tutte le 50 pieghe l
 
 La selezione in avanti e all'indietro dentro la validazione annidata (10 pieghe per 5 semi) è instabile: ogni piega sceglie voti diversi (sui titoli LinearSVC sui caratteri in 44 pieghe su 50, MiniLM in 37, e5 in 27), e sulle Chiusure peggiora, con differenza di AURC [−0,181; −0,043] dalla combinazione base. Il completo è una combinazione fissa a pesi uguali, scelta una volta sola. Lo stacking con regressione logistica, dal canto suo, non batte la media semplice (AURC 0,785 titoli e 0,748 Chiusure sui quindici voti, [−0,014; +0,076] e [−0,038; +0,047]).
 
+### Il seguito: l'hook suggerisce, la card propone, il registro conta
+
+Il 10/12 si è aggiunto quello che portava il giudizio alle richieste vere (commit ddc73778). Tre pezzi, nessuno scrive nel piano.
+
+- **L'hook** `--hook-prompt` (`UserPromptSubmit`, `.claude/settings.json`). Alla prima richiesta di un thread chiama `colloca` e passa all'agente ondata, tipo, prossimo id e il comando `--colloca-esito`; sotto soglia dice «dubbio» e rimanda a `--colloca-card`. Solo il modo base (il completo, circa 30 s, supera il timeout di 5 s), una volta per thread, esce sempre 0. La costante `HOOK_COLLOCA_AZIONE` vale `suggerisce`; `spento` lo disattiva; `scrive` è riservato e vale spento. **Questo è lo stato, non una decisione**: la card di Jfs sull'hook (cmsg_019sykApdKEBBe8D8NJyiFEG7YYzJN7ekx8fcfW16EZ9gw) è senza risposta e si è implementata la sola versione consigliata. Se Jfs sceglie che l'hook aggiunga il nodo da sé, serve una modifica a parte, con la sua misura (ondata sbagliata sopra soglia: 18%).
+- **La card** `--colloca "T" --colloca-card`: le prime tre posizioni dell'insieme conformale con la probabilità stimata, la consigliata (la prima) e l'opzione «la colloco io a parole». Non posta niente. Le probabilità dopo la prima sono stime non validate.
+- **Il registro** `plans/colloca-esiti.jsonl`, solo in coda, con la richiesta in forma breve e senza dati personali (repo pubblico), `--colloca-esito ID ONDATA` per l'esito e `--colloca-esiti` per la percentuale di automatiche giuste, che il job `lunedi` di `piano.yml` stampa.
+
 ## Alternative considerate
 
 | Opzione | A favore | Contro, e che cosa costa |
@@ -96,7 +104,7 @@ Le ultime tre righe dicono che cosa non è stato misurato, non che cosa è stato
 
 ## Come si riconsidera la decisione
 
-Il modo completo passa a testing se, su **richieste vere** e non sui titoli dei nodi, la differenza di AURC dal base ha l'IC95 sopra zero su **entrambe** le serie (titolo e prime quindici parole della Chiusura), con costanti calibrate per ciascuna, e se Jfs dà l'ok. Il banco dice come rifare la misura: `docs/how-to/GUIDA-MISURA-COLLOCA.md`. Il passaggio che manca è il registro degli esiti, uno dei punti rimasti di R-139: da lì si ricavano le richieste vere e quante collocazioni sono state accettate senza correzioni.
+Il modo completo passa a testing se, su **richieste vere** e non sui titoli dei nodi, la differenza di AURC dal base ha l'IC95 sopra zero su **entrambe** le serie (titolo e prime quindici parole della Chiusura), con costanti calibrate per ciascuna, e se Jfs dà l'ok. Il banco dice come rifare la misura: `docs/how-to/GUIDA-MISURA-COLLOCA.md`. Il registro degli esiti c'è (sezione sul seguito) ma è vuoto e non ha chi lo alimenti da sé: da lì si ricavano le richieste vere e quante collocazioni automatiche erano giuste, e la misura parte quando ha esiti.
 
 ## Le conseguenze
 
@@ -108,7 +116,7 @@ Quello che si paga:
 - **Le scelte sono fatte sul corpus su cui si misura.** Il corpus è il piano stesso, non richieste vere con l'ondata decisa a mano: i nodi di una stessa ondata si somigliano e il leave-one-out ne risente. La soglia e la combinazione sono scelte sulla stessa misura che le valuta. L'ondata `Padre` è un'etichetta tematica rumorosa, e il massimo ottenibile è basso.
 - **I confini del tipo non sono misurati**: espansione da 0,30 sul punteggio normalizzato del primo vicino, ramo nuovo sotto 0,10. Non è misurato nemmeno quanto il modo completo li sposti.
 - **Il canale è unstable** e le librerie non hanno un lock degli hash dei pacchetti transitivi (A3 di AMBIENTE). La misura non è identica fra versioni delle librerie: le versioni sono fissate in `requirements-completo.txt`.
-- **Il nodo R-139 resta aperto**: mancano l'hook all'avvio del thread che aggiunge il nodo sopra soglia, la card con le tre posizioni sotto soglia e il registro degli esiti. Una card di Jfs sulla questione è senza risposta (cmsg_019sykApdKEBBe8D8NJyiFEG7YYzJN7ekx8fcfW16EZ9gw).
+- **Il nodo R-139 resta aperto.** L'hook non è provato dentro un thread Claude Code vero (`additionalContext` e `session_id` non verificati; senza `session_id` il marcatore è unico per tutti i thread). Nell'hook c'è solo il modo base. Il registro si sporca nel checkout del thread e arriva su main solo se qualcuno lo committa (chi, da decidere); nessuno chiama `--colloca-esito` da sé alla nascita del nodo (l'aggancio in `--visto` o nella sveglia è un lavoro separato), quindi la percentuale del lunedì per ora dice «nessun esito ancora». I nomi propri scritti in chiaro nella richiesta breve restano nel registro pubblico. La card di Jfs sull'hook è senza risposta (cmsg_019sykApdKEBBe8D8NJyiFEG7YYzJN7ekx8fcfW16EZ9gw).
 
 Quello che si guadagna: sulla stessa precisione sopra soglia (81% contro 82%), il completo piazza da solo 101 collocazioni su 170 contro 71, con sei punti di ondata giusta in più. La probabilità dichiarata resta calibrata fuori campione (errore 0,033) e le ondate possibili hanno copertura dichiarata (80%). Il ripiego sul base fa sì che il comando risponda sempre, anche senza librerie. Tutto si rifà con `python3 scripts/piano_ripresa.py --colloca-misura --colloca-modo completo`. Il rollback è un revert della PR: il modo base non dipende dal completo.
 

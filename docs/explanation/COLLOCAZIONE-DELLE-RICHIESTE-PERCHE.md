@@ -2,7 +2,7 @@
 
 > Forma: **spiegazione** ([Diátaxis](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md)). Racconta di che cosa è fatto `piano_ripresa.py --colloca` nei suoi due modi, perché ogni pezzo c'è e quanto ci si può fidare. La decisione è in [ADR-0180](../../plans/adr/ADR-0180-la-collocazione-delle-richieste-e-la-media-di-dieci-voti-standard-con-il-modo-base-come-ripiego.md); i comandi, le costanti e le righe del modo stanno in [RIFERIMENTO-PIANO-DI-RIPRESA](../reference/RIFERIMENTO-PIANO-DI-RIPRESA.md); come si installa, si rifà la misura e si ricalcolano le costanti è in [GUIDA-MISURA-COLLOCA](../how-to/GUIDA-MISURA-COLLOCA.md). Nodo R-139, scritta il 2026-12-10.
 
-Il nodo R-139 non è chiuso: restano l'hook all'avvio del thread, la card sotto soglia e il registro degli esiti. Quello che segue riguarda la parte già nel codice, il giudizio su dove va una richiesta.
+Il nodo R-139 non è chiuso. Il giudizio su dove va una richiesta è nel codice e misurato; l'hook che lo usa all'avvio del thread, la card sotto soglia e il registro degli esiti ci sono dal seguito del 10/12 (sezione «L'hook, la card e il registro»), ma l'hook non è provato in un thread vero, il registro è vuoto e la scelta di Jfs su che cosa l'hook deve fare resta aperta.
 
 ## Il problema
 
@@ -86,6 +86,20 @@ Gli strati cumulativi sulla combinazione base (AURC titoli e Chiusure della base
 
 Il banco e i suoi risultati stanno in `/mnt/project-files/colloca-banco-2026-12-10/`, fuori dal repo; la misura del modo completo, riproducibile con un comando del repo, è in `plans/esperimenti/colloca-adozione-2026-12-10/MISURE-modo-completo.md`.
 
+## L'hook, la card e il registro
+
+Il giudizio da solo non serve se nessuno lo chiede. Tre pezzi lo portano dove nascono le richieste, e tutti e tre rinunciano a scrivere nel piano.
+
+**L'hook solo suggerisce.** `--hook-prompt` è agganciato a `UserPromptSubmit` e, alla prima richiesta di un thread, chiama `colloca` e passa all'agente una riga: l'ondata, il tipo, il prossimo numero libero e il comando per registrare la scelta. Non aggiunge il nodo. La ragione è nella misura: sopra la soglia il base sbaglia ondata il 18% delle volte, circa una richiesta su cinque o sei, e un nodo scritto con l'ondata sbagliata si corregge a mano, mentre i numeri liberi li prenotano anche le PR aperte, che l'hook non vede. Un suggerimento che l'agente può ignorare costa una riga di contesto; una scrittura sbagliata costa una correzione. Jfs ha ricevuto una card con le alternative (suggerire, o scrivere il nodo da sé) e non ha ancora risposto: la costante `HOOK_COLLOCA_AZIONE` vale `suggerisce`, la versione consigliata nella card, e «scrive» è un valore riservato che il codice non conosce. Va letto come uno stato, non come una decisione presa.
+
+**Nell'hook c'è solo il modo base.** Il completo impiega circa 30 s a freddo e l'hook ha 5 s: oltre, esce in silenzio e il thread parte come se l'hook non ci fosse. Per questo l'hook usa i due voti in stdlib (0,13 s), con le costanti e la soglia del base. Chi vuole il completo lancia `--colloca` a mano. L'hook esce sempre 0, parla una volta sola per thread, tace sulle richieste brevi, sui comandi e sui testi che citano già un nodo, e lo spengono la costante, `COLLOCA_HOOK=spento`, `PIANO_RIPRESA_OFF=1` o il file `.piano-off`.
+
+**La card sotto soglia.** Quando la fiducia è sotto la soglia l'hook non propone una posizione: dice «dubbio» e rimanda a `--colloca-card`, che compone la card (le prime tre posizioni, la probabilità stimata di ciascuna, la consigliata, e l'opzione «la colloco io a parole»). Non la posta: lo fa il coordinatore. Le probabilità delle opzioni dopo la prima sono stime non validate: la calibrazione di Platt è misurata sull'ondata consigliata, non sulla seconda e la terza.
+
+**Il registro è pubblico, e per questo è breve.** `plans/colloca-esiti.jsonl` sta nel repo e il repo è condiviso: ogni riga porta la richiesta ridotta a dodici parole al più, senza indirizzi, link, `@nome`, id di card e numeri lunghi. È una cautela, non una garanzia: un nome proprio scritto in chiaro nella richiesta passa. Si scrive solo in coda, perché due thread che registrano insieme non devono riscriversi, e l'esito è una riga a parte che si collega all'id.
+
+Il registro ha due limiti che stanno fuori dal codice. Si riempie nel checkout del thread e arriva su main solo se qualcuno lo committa: chi lo fa è da decidere. E l'esito, cioè l'ondata davvero scelta, oggi lo scrive solo chi lancia `--colloca-esito` a mano; l'aggancio automatico alla nascita del nodo (in `--visto` o nella sveglia) è un lavoro separato. Finché non c'è, la percentuale di collocazioni giuste nel riepilogo del lunedì dice «nessun esito ancora», e dirlo è meglio di un numero.
+
 ## Che cosa non si sa
 
 Una collocazione giusta qui è «la stessa ondata del nodo vero», e le ondate non sono classi pulite: `Padre` è un'etichetta tematica e un nodo di documentazione di un'ondata di piattaforma ha un'altra ondata, con ragione. Il massimo ottenibile è basso: l'ondata giusta è il 59% dei casi sul piano intero nel base e il 65% nel completo, contro il 36% di chi risponde sempre «I».
@@ -94,4 +108,4 @@ Sul sottoinsieme dei 58 nodi del 2/12 (`--solo-dal 2026-12-02`) il modo base non
 
 Il corpus è il piano stesso: i nodi di una stessa ondata si somigliano, e il leave-one-out ne risente. Le scelte (alpha, soglie, costanti di Platt e dei quantili, la composizione dei dieci voti) sono fatte sullo stesso piano su cui si misura, senza un secondo piano di verifica. I confini del tipo (espansione di un nodo da 0,30 sul punteggio normalizzato del primo vicino, ramo nuovo sotto 0,10) non sono misurati, né per il base né per il completo: il piano non dice se un nodo è nato come espansione.
 
-La prima volta che il comando incontrerà richieste vere, la misura giusta è registrare ogni collocazione con l'esito (accettata o corretta) e rifare le tabelle su quei dati. Il registro non c'è ancora: è uno dei punti rimasti di R-139. Da lì si decide anche se il modo completo passa a testing.
+La misura giusta, quando il comando incontrerà richieste vere, è il registro degli esiti: ogni collocazione con la sua ondata davvero scelta, da cui rifare le tabelle. Il registro c'è, ma è vuoto e nessuno lo alimenta ancora da sé (sezione precedente). Da lì si decide anche se il modo completo passa a testing. L'hook non è mai girato dentro un thread Claude Code vero: `additionalContext` e `session_id` sono letti dalla documentazione e dai test, non verificati.
