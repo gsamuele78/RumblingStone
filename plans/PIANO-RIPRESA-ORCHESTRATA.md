@@ -396,10 +396,10 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Criteri:
     - [ ] i dati delle razze nominate esistono e un test li legge · `python3 -m pytest -q scripts/tests/test_gs_razze.py`
 
-- [ ] **R-219** Regole complete: il dado degli attacchi naturali coi modelli e le armi fuori tabella
+- [ ] **R-219** Regole complete: il dado degli attacchi naturali coi modelli
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
-  - Chiusura: il dado degli attacchi naturali si ricostruisce dalla base della creatura anche coi modelli; le armi fuori tabella entrano nei dati o restano dichiarate non verificabili con il motivo. Contesto: 51 righe di danno sono non verificabili: attacco naturale col dado che viene dalla creatura, armi fuori tabella (scudo, balista, raffica di colpi).
-  - Misura: `verifica_scheda.py Bestiario --json`: i non verificabili `numero.danno` scendono da 51; numero nuovo nella PR; violazioni prima e dopo.
+  - Chiusura: il dado degli attacchi naturali si ricostruisce dalla base della creatura anche coi modelli. Le armi fuori tabella (scudo, balista, raffica di colpi) restano fuori da questo nodo: le 198 armi dei manuali sono di R-217 nel thread PF1e. Contesto: 51 righe di danno sono non verificabili: la maggior parte è attacco naturale col dado che viene dalla creatura, il resto armi fuori tabella.
+  - Misura: `verifica_scheda.py Bestiario --json`: i non verificabili `numero.danno` per attacco naturale scendono dal conto di oggi, da contare nella PR; numero nuovo nella PR; violazioni prima e dopo.
   - Criteri:
     - [ ] il dado degli attacchi naturali coi modelli è giudicato · `python3 -m pytest -q scripts/tests/test_danno_naturale.py`
 
