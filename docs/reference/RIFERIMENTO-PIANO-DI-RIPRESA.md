@@ -247,7 +247,7 @@ Quello che l'hook non vede, per come è scritto: un push fatto con gli strumenti
 
 Il rollback previsto è: spegnere, aprire una PR che corregge, riaccendere.
 
-## 6. I cinque job di `piano.yml`
+## 6. I sei job di `piano.yml` e il workflow che cede
 
 Tutte le azioni sono fissate per SHA con il tag in commento, e `test_il_workflow_chiama_solo_modi_che_esistono` fa fallire la CI se il workflow chiama un'opzione che lo script non ha o un'azione non fissata. Gli altri workflow del repo usano ancora i tag (nodo R-123, aperto). Il workflow parte con `permissions: contents: read`; i due job che scrivono alzano i permessi da sé. Python 3.13, nessuna dipendenza da installare.
 

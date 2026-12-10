@@ -32,7 +32,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          n=$(gh api "repos/$GH_REPO/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:piano/readme" --jq '.[0] | select(.auto_merge != null) | .number')
+          n=$(gh api "repos/$GH_REPO/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:piano/readme" --jq '.[0] | select(.auto_merge != null) | .number' || true)
           if [ -z "$n" ]; then
             echo "Nessun riallineo del README in auto-merge: niente da fare per la #$PR." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0

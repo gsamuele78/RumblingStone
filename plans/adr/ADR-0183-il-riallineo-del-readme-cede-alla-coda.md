@@ -38,5 +38,8 @@ Quello che si paga:
 - se una PR in coda viene chiusa senza merge non c'è push, e il blocco aspetta il merge seguente;
 - con l'API muta il job torna al comportamento di prima e il colpo può ripetersi;
 - il workflow nuovo spegne l'auto-merge con il token del job: se il permesso manca lo scrive nel riassunto e la PR in coda può finire behind come oggi.
+- una PR in auto-merge con i controlli rossi resta in coda finché qualcuno non la sblocca, e per tutto quel tempo il blocco non si riallinea;
+- dopo una cessione la PR `piano/readme` resta aperta senza auto-merge: se il blocco torna allineato per un'altra via resta lì, superata, finché non ricapita un diff;
+- l'interruttore `PIANO_OFF` è letto nell'`if` del job, come negli altri job di `piano.yml`: vale se la variabile è del repository, non se sta solo nell'environment `piano`.
 
 I criteri a 24 ore (0 PR colpite, meno dei 14 riallinei del 10/12, nessun diff a coda vuota) si leggono dopo il merge con `--misura-readme --ore 24`.

@@ -264,7 +264,13 @@ jobs:
           rc=0
           python3 scripts/piano_corse.py --coda-readme > "$RUNNER_TEMP/coda-readme.txt" || rc=$?
           cat "$RUNNER_TEMP/coda-readme.txt" | tee -a "$GITHUB_STEP_SUMMARY"
-          [ "$rc" = "3" ] && exit 0
+          if [ "$rc" = "3" ]; then
+            # Il riallineo già aperto perde l'auto-merge anche qui: il workflow cede non parte
+            # se la PR in coda è in conflitto o ha attivato l'auto-merge con GITHUB_TOKEN.
+            v=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:piano/readme" --jq '.[0] | select(.auto_merge != null) | .number' || true)
+            [ -n "$v" ] && { gh pr merge "$v" --disable-auto --repo "$GITHUB_REPOSITORY" || true; }
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           ramo="piano/readme"
