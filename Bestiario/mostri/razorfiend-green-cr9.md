@@ -23,7 +23,7 @@ voci:
 fonte: ricetta in coda alla scheda: blocco del libro più dadi vita, SRD 3.5
 ```
 
-**Ricetta (R-228, ADR-0180).** Base: Greenspawn Razorfiend `[Private — Red Hand of Doom, p.119]`, bestia magica Grande di 10 DV e GS 7. Avanzamento per dadi vita dell'SRD 3.5 (Improving Monsters): +6 DV, e una bestia magica sale di +1 GS ogni 3 DV aggiunti, quindi +2 e GS 9. I DV nuovi sono d10 (bestia magica), BAB pieno, TS buoni Tempra e Riflessi. Con 16 DV la creatura ha 6 talenti (1 + 1 ogni 3 DV) e due aumenti di caratteristica, ai DV 12 e 16: +1 Forza e +1 Costituzione. Il drago verde che questa scheda descriveva fino al 2026-12-09 (Large dragon, 10d12+50, CA 24, volo, fiato 6d6) è superato dalla scelta di Jfs del 2026-12-10: la base è il blocco del libro.
+**Ricetta (R-228, ADR-0180).** Base: Greenspawn Razorfiend `[Private — Red Hand of Doom, p.119]`, bestia magica Grande di 10 DV e GS 7. Avanzamento per dadi vita dell'SRD 3.5 (Improving Monsters): +6 DV, e una bestia magica sale di +1 GS ogni 3 DV aggiunti, quindi +2 e GS 9. I DV nuovi sono d10 (bestia magica), BAB pieno, TS buoni Tempra e Riflessi. Con 16 DV la creatura ha 6 talenti (1 + 1 ogni 3 DV) e due aumenti di caratteristica, ai DV 12 e 16: +1 Forza e +1 Costituzione. Il drago verde che questa scheda descriveva fino al 2026-12-09 (un drago Grande di 10 DV, con volo e un fiato più forte) è superato dalla scelta di Jfs del 2026-12-10: la base è il blocco del libro.
 
 **Iniziativa** +7 · **Sensi** scurovisione 18 m, visione crepuscolare; Ascoltare e Osservare come il blocco del libro più i gradi dei DV nuovi · **Linguaggi** Comune, Draconico, Infernale
 
