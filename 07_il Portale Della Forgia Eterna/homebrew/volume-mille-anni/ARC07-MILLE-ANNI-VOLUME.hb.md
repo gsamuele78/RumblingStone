@@ -4667,7 +4667,7 @@ Vel 6 m · **Mischia** Frostcleaver +2 +24/+19/+14/+9 (1d10+10 più 1d6 freddo, 
 
 **STATISTICHE**
 ___
-For 18, Des 13, Cos 16, Int 9, Sag 11, Car 13, con i guanti e l'amuleto · BAB +16 · **Talenti** (15: 9 da guerriero e 6 per livello) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Arma Focalizzata Superiore, Arma Specializzata Superiore, Critico Migliorato (ascia), Attacco Poderoso, Schivare, Mobilità, Riflessi in Combattimento, Volontà di Ferro, Riflessi Fulminei, Tempra Possente, Iniziativa Migliorata, Robustezza, Combattere alla Cieca · **Oggetti** (circa 44.300 mo a prezzo SRD, Frostcleaver a parte) armatura completa di mithral +2 (14.500), scudo pesante d'acciaio +1 (1.170), anello di protezione +2 (8.000), mantello della resistenza +3 (9.000), guanti di forza orchesca (4.000), amuleto della salute +2 (4.000), 3 pozioni di *cura ferite gravi* (2.250), 2 pozioni di *resistere all'energia* (acido, 20) (1.400)  
+For 18, Des 13, Cos 16, Int 9, Sag 11, Car 13, con i guanti e l'amuleto · BAB +16 · **Talenti** (15: 9 da guerriero e 6 per livello) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Arma Focalizzata Superiore, Arma Specializzata Superiore, Critico Migliorato (ascia), Attacco Poderoso, Schivare, Mobilità, Riflessi in Combattimento, Volontà di Ferro, Riflessi Fulminei, Tempra Possente, Iniziativa Migliorata, Robustezza, Combattere alla Cieca · **Equipaggiamento** (circa 44.300 mo a prezzo SRD, Frostcleaver a parte) armatura completa di mithral +2 (14.500), scudo pesante d'acciaio +1 (1.170), anello di protezione +2 (8.000), mantello della resistenza +3 (9.000), guanti di forza orchesca (4.000), amuleto della salute +2 (4.000), 3 pozioni di *cura ferite gravi* (2.250), 2 pozioni di *resistere all'energia* (acido, 20) (1.400)  
 }}
 <!-- /blocco -->
 
@@ -4862,7 +4862,7 @@ Vel 6 m · **Mischia** ascia da guerra nanica +15/+10/+5 (1d10+5, critico 20/×3
 
 **STATISTICHE**
 ___
-For 16, Des 12, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Attacco Poderoso, Robustezza, Tempra Possente, Volontà di Ferro, Schivare, Riflessi in Combattimento, Iniziativa Migliorata, Combattere alla Cieca `[INFERRED — talenti: scelta di un guerriero di 11° livello]` · **Oggetti** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri) `[INFERRED — equipaggiamento: nessuna fonte]` · **Linguaggi** Comune, Nanico  
+For 16, Des 12, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Attacco Poderoso, Robustezza, Tempra Possente, Volontà di Ferro, Schivare, Riflessi in Combattimento, Iniziativa Migliorata, Combattere alla Cieca · **Equipaggiamento** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri) `[INFERRED — equipaggiamento: nessuna fonte]` · **Linguaggi** Comune, Nanico `[INFERRED — Quali talenti ha scelto la guardia reale di 11° livello?; base: 6 da guerriero e 4 generali, scelti fra i talenti da combattimento SRD]`  
 }}
 <!-- /blocco -->
 
