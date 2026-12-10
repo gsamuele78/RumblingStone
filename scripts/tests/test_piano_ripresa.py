@@ -1353,6 +1353,11 @@ class Colloca(unittest.TestCase):
         self.assertLess(inc["platt"]["ece_dopo"], inc["platt"]["ece_prima"], inc)  # la calibrazione migliora fuori campione
         self.assertGreaterEqual(inc["conformale"]["copertura"], 0.75, inc)  # copertura attesa 0,80
         self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)  # bersaglio 0,80, fuori campione scende di qualche punto
+        s = m["scrittura"]  # la soglia di scrittura dell'hook (0,60): fuori campione almeno l'80% giusto (misura del 10/12: 85%)
+        self.assertEqual(s["soglia"], pr.SOGLIA_COLLOCA_SCRIVI["base"])
+        self.assertGreaterEqual(s["cv"]["precisione"], 0.80, s)
+        self.assertGreaterEqual(s["hook"]["precisione"], 0.80, s)
+        self.assertGreaterEqual(s["hook"]["copertura"], 0.05, s)  # se scende sotto, l'hook non scrive quasi mai
         r2 = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "base", "--json"],
                             capture_output=True, text=True, timeout=120, cwd=REPO)
         self.assertEqual(r.stdout, r2.stdout, "la misura deve essere deterministica")
@@ -1585,6 +1590,7 @@ class _RadiceColloca:
         self.marcatori = self.radice / "marcatori"
         self.m = _modulo()
         self.m.RADICE = self.radice
+        self.m.HOOK_COLLOCA_AZIONE = "suggerisce"  # le classi dei suggerimenti provano questo valore; la modalità a soglia ha la sua classe
 
     def registro(self):
         f = self.radice / "plans" / "colloca-esiti.jsonl"
@@ -1810,3 +1816,266 @@ class CollocaHook(_RadiceColloca, unittest.TestCase):
         s = json.loads((REPO / ".claude" / "settings.json").read_text(encoding="utf-8"))
         cmds = [h["command"] for g in s["hooks"]["UserPromptSubmit"] for h in g["hooks"]]
         self.assertTrue(any("piano_ripresa.py" in c and "--hook-prompt" in c for c in cmds), cmds)
+
+
+def _git(radice, *args):
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-C", str(radice), *args],
+                          capture_output=True, text=True, timeout=30)
+
+
+class CollocaHookSoglia(_RadiceColloca, unittest.TestCase):
+    """R-139, modalità a soglia: sopra la soglia di SCRITTURA l'hook aggiunge il nodo al piano; sotto resta il suggerimento.
+    Piano sintetico in una cartella git temporanea (l'hook scrive solo su un piano pulito in git)."""
+    RICHIESTA = "vorrei esportare la mappa in render SVG dal contratto JSON per il tavolo"
+    PIANO = Path("plans") / "PIANO-RIPRESA-ORCHESTRATA.md"
+
+    def setUp(self):
+        super().setUp()
+        self.m.HOOK_COLLOCA_AZIONE = "soglia"
+        _git(self.radice, "init", "-q")
+        _git(self.radice, "add", "-A")
+        self.assertEqual(_git(self.radice, "commit", "-qm", "piano").returncode, 0)
+
+    def piano(self):
+        return (self.radice / self.PIANO).read_text(encoding="utf-8")
+
+    def contesto(self, out):
+        return json.loads(out)["hookSpecificOutput"]["additionalContext"]
+
+    def test_scrive_sopra_la_soglia(self):
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(rc, 0)
+        nuovo = self.piano()
+        self.assertNotEqual(nuovo, prima)
+        punti = self.m.leggi(nuovo)
+        self.assertEqual(len(punti), 11)
+        n = punti[-1] if punti[-1]["id"] == "R-011" else next(p for p in punti if p["id"] == "R-011")
+        self.assertEqual((n["stato"], n["campi"]["Padre"], n["campi"]["Dip"], n["campi"]["Milestone"]), (" ", "A", "—", "da-collocare"))
+        self.assertNotIn("Visto", n["campi"])
+        self.assertNotIn("Budget", n["campi"])
+        self.assertTrue(n["campi"]["Collocato-da"].startswith("hook C-"))
+        # sta nell'ondata A, dopo l'ultimo nodo di A e prima dell'intestazione di B
+        righe = nuovo.splitlines()
+        a = next(i for i, r in enumerate(righe) if "Ondata A" in r)
+        b = next(i for i, r in enumerate(righe) if "Ondata B" in r)
+        i = next(i for i, r in enumerate(righe) if "**R-011**" in r)
+        self.assertTrue(a < i < b)
+        self.assertEqual(righe[i - 1], "")
+        # ogni altra riga è com'era: la differenza è solo il blocco aggiunto (una riga vuota più il nodo di quattro righe)
+        self.assertEqual(len(righe) - len(prima.splitlines()), 5)
+        self.assertEqual(sum(1 for r in righe if r not in prima.splitlines()), 4)
+        self.assertEqual(self.m.controlla(punti, self.m.ondate_del_testo(nuovo), None), [])
+        r = subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--check"], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        c = self.contesto(out)
+        self.assertIn("R-011", c)
+        self.assertIn("AGGIUNTO", c)
+        self.assertIn("git checkout -- plans/PIANO-RIPRESA-ORCHESTRATA.md", c)
+        self.assertIn("Nodo: R-011", c)
+        reg = self.registro()
+        self.assertEqual((len(reg), reg[0]["azione"], reg[0]["proposta"]), (1, "scritto", "A"))
+        self.assertIn(reg[0]["id"], n["campi"]["Collocato-da"])
+
+    def test_si_annulla_con_git_checkout(self):
+        prima = self.piano()
+        self.hook(self.RICHIESTA)
+        self.assertEqual(_git(self.radice, "checkout", "--", str(self.PIANO)).returncode, 0)
+        self.assertEqual(self.piano(), prima)
+
+    def test_non_scrive_sotto_la_soglia_di_scrittura(self):
+        self.m.SOGLIA_COLLOCA_SCRIVI = {"base": 0.99, "completo": None}
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+        c = self.contesto(out)
+        self.assertIn("non scrive", c.lower())
+        self.assertIn("soglia di scrittura", c)
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_non_scrive_un_doppione_di_un_nodo_che_c_e(self):
+        prima = self.piano()
+        rc, out = self.hook("Render SVG delle mappe tattiche, dal contratto JSON del renderer")
+        self.assertEqual(self.piano(), prima)
+        c = self.contesto(out)
+        self.assertIn("doppione", c)
+        self.assertIn("R-001", c)
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_il_modo_senza_soglia_non_scrive(self):
+        self.m.SOGLIA_COLLOCA_SCRIVI = {"base": None, "completo": None}
+        prima = self.piano()
+        self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+
+    def test_sotto_la_soglia_del_suggerimento_resta_la_card(self):
+        prima = self.piano()
+        rc, out = self.hook("vorrei un PDF della città da stampare")
+        self.assertEqual(self.piano(), prima)
+        self.assertIn("--colloca-card", self.contesto(out))
+        self.assertEqual(self.registro()[0]["azione"], "card")
+
+    def test_ripristina_se_il_controllo_fallisce(self):
+        prima = self.piano()
+        vero = self.m.controlla
+
+        def guasto(punti, *a, **k):
+            return vero(punti, *a, **k) + (["R-011: guasto finto"] if any(p["id"] == "R-011" for p in punti) else [])
+        self.m.controlla = guasto
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.piano(), prima)  # ripristinato byte per byte
+        self.assertEqual(_git(self.radice, "status", "--porcelain", "--", str(self.PIANO)).stdout, "")
+        self.assertIn("non scrive", self.contesto(out).lower())  # ripiega sul suggerimento
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_ripristina_se_la_scrittura_si_rompe(self):
+        prima = self.piano()
+        self.m._inserisci_nodo = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("rotto"))
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.piano(), prima)
+
+    def test_non_scrive_due_volte_nello_stesso_thread(self):
+        self.hook(self.RICHIESTA, "uno")
+        dopo = self.piano()
+        self.assertEqual(self.hook("vorrei il PDF del booklet con i segnalibri dei capitoli", "uno"), (0, ""))
+        self.assertEqual(self.piano(), dopo)
+        self.assertEqual(len(self.m.leggi(dopo)), 11)
+
+    def test_non_scrive_la_stessa_richiesta_in_un_altro_thread(self):
+        self.hook(self.RICHIESTA, "uno")
+        _git(self.radice, "add", "-A")
+        _git(self.radice, "commit", "-qm", "il thread uno ha committato")
+        dopo = self.piano()
+        rc, out = self.hook(self.RICHIESTA, "due")
+        self.assertEqual(self.piano(), dopo)  # già scritta oggi: non si raddoppia
+        self.assertEqual(len(self.m.leggi(dopo)), 11)
+
+    def test_non_scrive_con_il_piano_sporco(self):
+        f = self.radice / self.PIANO
+        f.write_text(self.piano() + "\n<!-- modifica di un altro nodo, non committata -->\n", encoding="utf-8")
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+        self.assertIn("non scrive", self.contesto(out).lower())
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_non_scrive_fuori_da_git(self):
+        import shutil
+        shutil.rmtree(self.radice / ".git")
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+        self.assertIn("non scrive", self.contesto(out).lower())
+
+    def test_senza_session_id_non_fa_niente(self):
+        import contextlib
+        import io
+        prima = self.piano()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = self.m.esegui_hook_prompt(json.dumps({"prompt": self.RICHIESTA}), self.radice, marcatori=self.marcatori)
+        self.assertEqual((rc, out.getvalue()), (0, ""))
+        self.assertEqual(self.piano(), prima)
+        self.assertEqual(self.registro(), [])
+        self.assertFalse(self.marcatori.exists())
+
+    def test_il_thread_che_dichiara_il_nodo_non_scrive(self):
+        prima = self.piano()
+        for p in ("vorrei esportare la mappa in render SVG dal contratto JSON\nNodo: nuovo",
+                  "vorrei esportare la mappa in render SVG dal contratto JSON\nNodo: nessuno (domanda)"):
+            self.assertEqual(self.hook(p, "d" + str(len(p))), (0, ""))
+        self.assertEqual(self.piano(), prima)
+
+    def test_interruttori(self):
+        prima = self.piano()
+        os.environ["COLLOCA_HOOK"] = "spento"
+        try:
+            self.assertEqual(self.hook(self.RICHIESTA, "a"), (0, ""))
+        finally:
+            del os.environ["COLLOCA_HOOK"]
+        os.environ["PIANO_RIPRESA_OFF"] = "1"
+        try:
+            self.assertEqual(self.hook(self.RICHIESTA, "b"), (0, ""))
+        finally:
+            del os.environ["PIANO_RIPRESA_OFF"]
+        os.environ["COLLOCA_HOOK"] = "suggerisce"  # l'ambiente batte la costante: suggerisce e basta
+        try:
+            rc, out = self.hook(self.RICHIESTA, "c")
+        finally:
+            del os.environ["COLLOCA_HOOK"]
+        self.assertEqual(self.piano(), prima)
+        self.assertIn("non scrive", self.contesto(out).lower())
+
+    def test_il_valore_suggerisce_resta_quello_di_prima(self):
+        self.m.HOOK_COLLOCA_AZIONE = "suggerisce"
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+        c = self.contesto(out)
+        self.assertIn("non scrive il piano", c)
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_il_titolo_viene_dalla_richiesta(self):
+        t = self.m.titolo_nodo("Vorrei esportare la mappa in SVG.\nPoi scrivi a mario@example.com e guarda https://x.it/a, grazie " + "molto " * 40)
+        self.assertEqual(t, "Vorrei esportare la mappa in SVG")
+        lungo = self.m.titolo_nodo("esportare " * 30)
+        self.assertLessEqual(len(lungo), 90)
+        self.assertNotIn("\n", lungo)
+        self.assertEqual(self.m.titolo_nodo("scrivi **molto** `forte` per R-5 qui ora"), "Scrivi molto forte per qui ora")
+
+    def test_ogni_ondata_ha_la_sua_posizione(self):
+        rc, out = self.hook("vorrei impaginare il booklet in PDF con il tema e la copertina dei font", "b")
+        righe = self.piano().splitlines()
+        b = next(i for i, r in enumerate(righe) if "Ondata B" in r)
+        c = next(i for i, r in enumerate(righe) if "Ondata C" in r)
+        i = next(i for i, r in enumerate(righe) if "**R-011**" in r)
+        self.assertTrue(b < i < c)
+
+    def test_il_predefinito_e_la_soglia_misurata(self):
+        m = _modulo()
+        self.assertEqual(m.HOOK_COLLOCA_AZIONE, "soglia")
+        self.assertEqual(m.SOGLIA_COLLOCA_SCRIVI["base"], 0.60)
+        self.assertIsNone(m.SOGLIA_COLLOCA_SCRIVI["completo"])  # non misurato: il completo non scrive
+        self.assertGreater(m.SOGLIA_COLLOCA_SCRIVI["base"], m.COSTANTI_COLLOCA["base"]["soglia"])
+
+    def test_scritto_e_nei_conteggi_degli_esiti(self):
+        self.hook(self.RICHIESTA)
+        s = self.m.esiti_colloca(self.radice)
+        self.assertEqual((s["automatiche"], s["scritte"]), (1, 1))
+        self.assertIn("scritte", self.m.testo_esiti_colloca(s))
+
+
+class CollocaMisuraScrittura(unittest.TestCase):
+    def test_wilson(self):
+        m = _modulo()
+        lo, hi = m.wilson(26, 28)
+        self.assertAlmostEqual(lo, 0.77, places=2)
+        self.assertAlmostEqual(hi, 0.98, places=2)
+        self.assertEqual(m.wilson(0, 0), (0.0, 0.0))
+
+    def test_cv_annidata_deterministica_e_onesta(self):
+        m = _modulo()
+        # fiducia alta quasi sempre giusta, bassa 50-50: la soglia sale e la precisione fuori campione segue
+        righe = [(0.9 - 0.01 * (i % 30), (i % 30) < 25 or i % 7 == 0) for i in range(120)]
+        a, b = m.cv_annidata(righe, 0.80, semi=3, boot=200), m.cv_annidata(righe, 0.80, semi=3, boot=200)
+        self.assertEqual(a, b)
+        self.assertGreaterEqual(a["precisione"], 0.75)
+        self.assertLessEqual(a["ic95"][0], a["precisione"])
+        self.assertLessEqual(a["precisione"], a["ic95"][1])
+        self.assertEqual(m.cv_annidata([(0.5, False)] * 40, 0.9)["soglia_mediana"], None)
+
+    def test_misura_scrittura_conta_senza_le_espansioni(self):
+        m = _modulo()
+        righe = [(0.7, True), (0.7, True), (0.65, False), (0.5, True), (0.3, False)]
+        s = m.misura_scrittura(righe, ["espansione di R-1", "foglia nuova", "foglia nuova", "foglia nuova", "ramo nuovo"], 0.6, 0.44)
+        self.assertEqual((s["sopra"]["automatici"], s["sopra"]["giusti"], s["sopra"]["sbagliati"]), (3, 2, 1))
+        self.assertEqual((s["hook"]["automatici"], s["hook"]["giusti"]), (2, 1))
+        self.assertEqual((s["suggerimento"]["automatici"], s["suggerimento"]["giusti"]), (4, 3))
+        self.assertIsNone(m.misura_scrittura(righe, [""] * 5, None))
+
+    def test_la_serie_fonte_prova_la_richiesta_com_e_scritta(self):
+        r = esegui_colloca(piano_colloca(), "--colloca-misura", "--serie", "fonte", "--json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout)["serie"], "fonte")

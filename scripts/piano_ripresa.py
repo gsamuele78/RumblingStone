@@ -74,19 +74,24 @@ Per entrambi: l'ondata consigliata è il massimo della media e la fiducia è que
 stimata (calibrazione di Platt), le ondate possibili (insieme conformale, alpha 0,2), il tipo (espansione di un nodo, foglia
 nuova, ramo nuovo) e le prime tre posizioni. Sopra la soglia del modo (`SOGLIA_COLLOCA` 0,44 il base, 0,36 il completo) il punto
 si può aggiungere da solo e `--colloca` esce 0; sotto la collocazione è dubbia, serve una card con le tre posizioni e esce 3.
-Non scrive nel piano. La soglia è la mediana delle soglie di una validazione incrociata (10 pieghe per 20 semi, bersaglio di
+Non scrive nel piano (lo fa solo l'hook, più sotto). La soglia è la mediana delle soglie di una validazione incrociata (10 pieghe per 20 semi, bersaglio di
 precisione 0,80) che `--colloca-misura` stampa, con i coefficienti di Platt e il quantile conforme; col modo completo stampa
 anche il confronto a paia col base (AURC, IC95 bootstrap, test del segno). I confini del tipo non sono misurati.
 Perché è fatto così: ADR-0180 e docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md.
 
-Il seguito di R-139 (tre pezzi, nessuno scrive nel piano):
-  --hook-prompt            evento UserPromptSubmit (`.claude/settings.json`): alla prima richiesta di un thread chiama `colloca` in
-                           modo base e, se il piano dice dove entra, SUGGERISCE ondata, tipo e prossimo id (additionalContext);
-                           sotto soglia dice che serve una card. Una volta per thread (marcatore per session_id in /tmp), muto su
-                           «ok», «/comando» e testi che citano già un nodo, timeout `HOOK_COLLOCA_TIMEOUT`, esce SEMPRE 0. La
-                           costante `HOOK_COLLOCA_AZIONE` («suggerisce», o «spento») è l'interruttore per cambiare in futuro:
-                           «scrive» è riservato e oggi vale spento; `COLLOCA_HOOK=spento`, `PIANO_RIPRESA_OFF=1` o `.piano-off` lo
-                           spengono senza toccare il codice. La scelta di Jfs sulla card resta aperta: oggi solo suggerisce.
+Il seguito di R-139 (tre pezzi; solo l'hook, e solo in modalità «soglia», scrive nel piano):
+  --hook-prompt            evento UserPromptSubmit: alla prima richiesta di un thread chiama `colloca` in modo base. Modalità
+                           «soglia» (costante `HOOK_COLLOCA_AZIONE`, predefinita): sopra la soglia di scrittura
+                           `SOGLIA_COLLOCA_SCRIVI` (0,60 nel modo base, più alta di 0,44 perché 0,44 non arriva all'80% fuori
+                           campione) AGGIUNGE il nodo al piano (`[ ]`, Padre l'ondata, id libero, `Collocato-da: hook C-…`, Resp,
+                           Chiusura e Misura da completare, nessun Visto né Budget), senza committarlo; solo se il piano è in git e
+                           senza modifiche non committate, la richiesta non somiglia a un nodo che c'è, non cita né dichiara un
+                           nodo, e dopo la scrittura `controlla` non dà errori nuovi (se no ripristina il piano). Si annulla con
+                           `git checkout -- plans/PIANO-RIPRESA-ORCHESTRATA.md`. Sotto soglia, o se non può scrivere, SUGGERISCE
+                           (ondata, tipo, prossimo id) o dice che serve una card. «suggerisce» non scrive mai. Una volta per
+                           thread (marcatore per session_id in /tmp; senza session_id non fa niente), muto su «ok», «/comando»,
+                           testi che citano o dichiarano un nodo; timeout `HOOK_COLLOCA_TIMEOUT`, esce SEMPRE 0.
+                           `COLLOCA_HOOK=suggerisce|spento`, `PIANO_RIPRESA_OFF=1` o `.piano-off` lo cambiano o lo spengono.
   --colloca "T" --colloca-card   la card di scelta per l'esito dubbio (uscita 3): le prime ondate possibili con la probabilità
                            stimata, il nodo padre più vicino come consigliata; con --json la card (campo `card` anche nel --json
                            di --colloca). Non posta niente: lo fa il coordinatore.
@@ -145,7 +150,7 @@ STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_RIGA = re.compile(r"^  - (.+)$")
-RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Promozione|Ordine|Milestone): ")
+RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Promozione|Ordine|Milestone|Collocato-da): ")
 RE_ONDATA = re.compile(r"^## .*Ondata ([A-Z])\b")
 RE_PROVA = re.compile(r"(?:#\d+|\b[0-9a-f]{7,40}\b)")
 RE_CHIUSURA = re.compile(r"^(Chiusura|Misura): (.*)$")
@@ -1351,6 +1356,11 @@ BM25_K1, BM25_B, COLLOCA_PREFISSO, NB_ALPHA = 1.5, 0.75, 6, 1.0
 # Soglia: la mediana delle soglie scelte da una validazione incrociata (10 pieghe × 20 semi, bersaglio di precisione 0,80,
 # scelta sul training e applicata al test): 0,44 sui titoli e 0,43 sulle prime quindici parole della Chiusura.
 SOGLIA_COLLOCA = 0.44
+# Soglia di SCRITTURA dell'hook (modalità «soglia»), più alta di quella del suggerimento perché 0,44 non arriva all'80% fuori
+# campione (78%): la validazione incrociata con bersaglio 0,90 sul training sceglie 0,60 (mediana), e applicata al test dà
+# precisione 85% (serie titolo) e 87% (serie Chiusura 15) con copertura 20% e 22%. Misura del 2026-12-10 sui 170 nodi
+# (`--colloca-misura`, chiave `scrittura`). Il completo non è misurato in questo ambiente: None = non scrive.
+SOGLIA_COLLOCA_SCRIVI = {"base": 0.60, "completo": None}
 # Calibrazione di Platt (regressione logistica sulla sola fiducia) e insieme conformale (LAC, alpha 0,2), calcolati da
 # `--colloca-misura` sul leave-one-out del piano; il test li ricontrolla e `--colloca-misura` li ristampa se il piano cambia.
 PLATT_A, PLATT_B = 6.7, -2.5
@@ -1478,7 +1488,7 @@ def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dic
     q = _parole_colloca(richiesta)
     esito = {"richiesta": richiesta, "modo": modo, "soglia": cost["soglia"], "fiducia": 0.0, "probabilita": 0.0,
              "azione": "card", "tipo": None, "padre": None, "vicini": [], "posizioni": [], "ondate_possibili": [],
-             "punteggi": {}, "prossimo_id": None}
+             "punteggi": {}, "prossimo_id": None, "soglia_scrivi": SOGLIA_COLLOCA_SCRIVI.get(modo), "scrivibile": False}
     ids = [int(m.group(1)) for p in punti if (m := re.fullmatch(r"R-(\d+)", p["id"]))]
     esito["prossimo_id"] = f"R-{max(ids) + 1:03d}" if ids else None
     if not q or not corpus:
@@ -1532,6 +1542,8 @@ def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dic
     else:
         esito["tipo"] = f"ramo nuovo sotto l'ondata {top}"
     esito["azione"] = "aggiungi" if p_top >= cost["soglia"] else "card"
+    esito["soglia_scrivi"] = SOGLIA_COLLOCA_SCRIVI.get(modo)
+    esito["scrivibile"] = esito["soglia_scrivi"] is not None and round(p_top, 4) >= esito["soglia_scrivi"]
     return esito
 
 
@@ -1563,6 +1575,56 @@ def soglia_cv(righe: list[tuple[float, bool]], bersaglio: float = 0.80, pieghe: 
     soglie.sort()
     return {"bersaglio": bersaglio, "soglia_mediana": round(soglie[len(soglie) // 2], 2) if soglie else None,
             "copertura": round(auto / tot, 2) if tot else 0.0, "precisione": round(giusti / auto, 2) if auto else 0.0}
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Intervallo di Wilson al 95% di una proporzione k su n (nessuna libreria: la formula è di una riga)."""
+    if n == 0:
+        return 0.0, 0.0
+    p, d = k / n, 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+
+def cv_annidata(righe: list[tuple[float, bool]], bersaglio: float = 0.90, pieghe: int = 10, semi: int = 20,
+                boot: int = 2000) -> dict:
+    """La soglia di scrittura misurata fuori campione: in ogni piega la soglia è la più bassa che sul training (almeno 10
+    collocazioni) dà precisione >= `bersaglio`, applicata alla piega di test. Dà la soglia mediana, la precisione e la copertura
+    fuori campione, e l'IC95 della precisione (bootstrap sui nodi, `random.Random(1)`, deterministico)."""
+    n = len(righe)
+    auto, giusti, soglie = [0] * n, [0] * n, []
+    for seme in range(semi):
+        ordine_ = list(range(n))
+        random.Random(seme).shuffle(ordine_)
+        for k in range(pieghe):
+            test = set(ordine_[k::pieghe])
+            training = [righe[i] for i in ordine_ if i not in test]
+            scelta = None
+            for c in sorted({r[0] for r in training}):
+                sopra = [r for r in training if r[0] >= c]
+                if len(sopra) >= 10 and sum(r[1] for r in sopra) / len(sopra) >= bersaglio:
+                    scelta = c
+                    break
+            if scelta is None:
+                continue
+            soglie.append(scelta)
+            for i in test:
+                if righe[i][0] >= scelta:
+                    auto[i] += 1
+                    giusti[i] += righe[i][1]
+    if not sum(auto):
+        return {"bersaglio": bersaglio, "soglia_mediana": None, "copertura": 0.0, "precisione": 0.0, "ic95": [0.0, 0.0]}
+    rnd, ps = random.Random(1), []
+    for _ in range(boot):
+        ix = [rnd.randrange(n) for _ in range(n)]
+        a = sum(auto[i] for i in ix)
+        if a:
+            ps.append(sum(giusti[i] for i in ix) / a)
+    ps.sort()
+    soglie.sort()
+    return {"bersaglio": bersaglio, "soglia_mediana": round(soglie[len(soglie) // 2], 2),
+            "copertura": round(sum(auto) / (semi * n), 2), "precisione": round(sum(giusti) / sum(auto), 2),
+            "ic95": [round(ps[int(0.025 * len(ps))], 2), round(ps[int(0.975 * len(ps)) - 1], 2)]}
 
 
 def _adatta_platt(righe: list[tuple[float, bool]]) -> tuple[float, float]:
@@ -1672,6 +1734,8 @@ def _richiesta_serie(p: dict, serie: str) -> str:
     """La richiesta provata per un nodo: «titolo», o le prime quindici parole della Chiusura («chiusura15»)."""
     if serie == "chiusura15":
         return " ".join(p["campi"].get("Chiusura", "").split()[:15])
+    if serie == "fonte":  # il testo della richiesta com'è stata scritta: il campo Fonte, che non entra nel corpus
+        return p["campi"].get("Fonte", "")
     return p["titolo"]
 
 
@@ -1680,10 +1744,12 @@ def _prove_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None, mo
     punteggio dell'ondata vera, i punteggi di ogni ondata e l'ondata vera."""
     per_id = {p["id"]: p for p in punti}
     prove = [p for p in punti if not solo_dal or p["campi"].get("Dal") == solo_dal]
+    if serie == "fonte":
+        prove = [p for p in prove if len(p["campi"].get("Fonte", "").split()) >= HOOK_COLLOCA_MIN_PAROLE]
     if modo == "completo":
         modello = modello or _modello_completo(punti, ondate)
         modello.precarica([_richiesta_serie(p, serie) for p in prove])
-    out = {"prove": prove, "righe": [], "veri": [], "esiti": [], "vere": []}
+    out = {"prove": prove, "righe": [], "veri": [], "esiti": [], "vere": [], "tipi": []}
     for p in prove:
         e = colloca(_richiesta_serie(p, serie), punti, ondate, None, escludi=p["id"], modo=modo, modello=modello)
         vera = radice_ondata(p, per_id, ondate)
@@ -1691,7 +1757,29 @@ def _prove_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None, mo
         out["veri"].append(e["punteggi"].get(vera, 0.0))
         out["esiti"].append(e["punteggi"])
         out["vere"].append(vera)
+        out["tipi"].append(e["tipo"] or "")
     return out
+
+
+def misura_scrittura(righe: list[tuple[float, bool]], tipi: list[str], soglia: float | None,
+                     soglia_suggerimento: float = SOGLIA_COLLOCA) -> dict | None:
+    """Quanti nodi l'hook scriverebbe da sé nel leave-one-out e quanti nell'ondata giusta, con IC95 di Wilson: sopra la soglia di
+    scrittura (`sopra`) e togliendo le richieste che somigliano a un nodo che c'è (`hook`, come fa l'hook), contro il solo
+    suggerimento sopra la soglia del suggerimento (`suggerimento`); più la validazione incrociata della soglia (`cv`)."""
+    if soglia is None or not righe:
+        return None
+    n = len(righe)
+
+    def conta(scelte):
+        k = sum(1 for _, g in scelte if g)
+        lo, hi = wilson(k, len(scelte))
+        return {"automatici": len(scelte), "giusti": k, "sbagliati": len(scelte) - k, "copertura": round(len(scelte) / n, 2),
+                "precisione": round(k / len(scelte), 2) if scelte else 0.0, "ic95": [round(lo, 2), round(hi, 2)]}
+    sopra = [(r[0], r[1]) for r in righe if r[0] >= soglia]
+    hook = [(r[0], r[1]) for r, tp in zip(righe, tipi) if r[0] >= soglia and not tp.startswith("espansione")]
+    sugg = [(r[0], r[1]) for r in righe if r[0] >= soglia_suggerimento]
+    return {"soglia": soglia, "sopra": conta(sopra), "hook": conta(hook), "suggerimento": conta(sugg),
+            "cv": cv_annidata(righe) if n >= 30 else None}
 
 
 def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = None, modo: str = "base",
@@ -1710,6 +1798,7 @@ def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = N
     sopra = [r for r in righe if r[0] >= cost["soglia"]]
     auto, auto_giuste = len(sopra), sum(r[1] for r in sopra)
     tutte = Counter(vere)
+    scrittura = misura_scrittura(righe, pv["tipi"], SOGLIA_COLLOCA_SCRIVI.get(modo), cost["soglia"]) if n >= 30 else None
     matrice = y = None
     if modo == "completo" and n >= 30:
         # MAPIE vuole righe che sommano 1 (tolleranza stretta): i punteggi arrotondati a 4 cifre si rinormalizzano, e il
@@ -1727,7 +1816,7 @@ def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = N
             "precisione_automatici": round(auto_giuste / auto, 2) if auto else 0.0,
             "copertura": round(auto / n, 2) if n else 0.0,
             "base": round(max(tutte.values()) / n, 2) if n else 0.0, "soglia": cost["soglia"],
-            "cv": soglia_cv(righe) if n >= 30 else None,
+            "cv": soglia_cv(righe) if n >= 30 else None, "scrittura": scrittura,
             "incertezza": (incertezza_colloca(righe, veri, matrice=matrice, y=y)
                            | {"dubbie": round(1 - len(sopra) / n, 2),
                               "insieme_medio": round(sum(dimensioni) / n, 2),
@@ -1788,6 +1877,18 @@ def testo_misura_colloca(m: dict) -> str:
     if m["cv"]:
         r += (f"; validazione incrociata (bersaglio {m['cv']['bersaglio']:.2f}): soglia mediana {m['cv']['soglia_mediana']}, "
               f"fuori campione copertura {m['cv']['copertura']:.0%}, precisione {m['cv']['precisione']:.0%}")
+    if m.get("scrittura"):
+        s = m["scrittura"]
+        r += (f"\nscrittura dell'hook (soglia {s['soglia']:.2f}): sopra soglia {s['sopra']['automatici']} nodi ({s['sopra']['copertura']:.0%}), "
+              f"giusti {s['sopra']['giusti']} ({s['sopra']['precisione']:.0%}, IC95 [{s['sopra']['ic95'][0]:.2f}; {s['sopra']['ic95'][1]:.2f}]); "
+              f"senza le richieste che somigliano a un nodo che c'è: {s['hook']['automatici']} ({s['hook']['copertura']:.0%}), giusti "
+              f"{s['hook']['giusti']} ({s['hook']['precisione']:.0%}, IC95 [{s['hook']['ic95'][0]:.2f}; {s['hook']['ic95'][1]:.2f}]); "
+              f"il solo suggerimento (soglia {m['soglia']:.2f}): {s['suggerimento']['automatici']} ({s['suggerimento']['copertura']:.0%}), "
+              f"giusti {s['suggerimento']['giusti']} ({s['suggerimento']['precisione']:.0%})")
+        if s["cv"]:
+            c = s["cv"]
+            r += (f"; validazione incrociata (bersaglio {c['bersaglio']:.2f}): soglia mediana {c['soglia_mediana']}, fuori campione "
+                  f"copertura {c['copertura']:.0%}, precisione {c['precisione']:.0%} (IC95 [{c['ic95'][0]:.2f}; {c['ic95'][1]:.2f}])")
     if m["incertezza"]:
         i = m["incertezza"]
         r += (f"; incertezza: errore di calibrazione {i['platt']['ece_prima']} → {i['platt']['ece_dopo']} con Platt "
@@ -1815,11 +1916,20 @@ def misura_mensile(punti: list[dict], oggi: dt.date, titoli: list[str] | None) -
 
 
 # ---- R-139, seguito: hook all'avvio del thread, card sotto soglia, registro degli esiti ----
-# L'hook (`--hook-prompt`, UserPromptSubmit) SUGGERISCE soltanto: non scrive mai nel piano. Per cambiare in futuro si cambia
-# questa costante (o, per spegnerlo senza toccare il codice, `COLLOCA_HOOK=spento`, `PIANO_RIPRESA_OFF=1` o il file `.piano-off`).
-# Valori: «suggerisce» (oggi, la versione consigliata nella card di Jfs, ancora senza risposta) e «spento». Un terzo valore,
-# «scrive» (aggiungere il nodo da sé), è RISERVATO: non esiste, e un valore sconosciuto vale «spento», mai «scrive».
-HOOK_COLLOCA_AZIONE = "suggerisce"
+# L'hook (`--hook-prompt`, UserPromptSubmit) ha tre valori, nella costante `HOOK_COLLOCA_AZIONE` o nella variabile
+# `COLLOCA_HOOK` (che vince); per spegnerlo senza toccare il codice anche `PIANO_RIPRESA_OFF=1` o il file `.piano-off`:
+#  - «suggerisce»: dice ondata, tipo e prossimo id, e non scrive mai nel piano;
+#  - «soglia» (predefinito, decisione di Jfs del 10/12 «modifica se riesce a individuare decentemente invece di suggerire»):
+#    se la fiducia è sopra `SOGLIA_COLLOCA_SCRIVI` (0,60 nel modo base: precisione fuori campione 85-87%, copertura 20-22%) AGGIUNGE
+#    il nodo al piano (non lo committa); sotto quella soglia, e in ogni caso in cui non può scrivere, ripiega su «suggerisce»;
+#  - «spento»: niente. Un valore sconosciuto vale «spento», mai una scrittura.
+# QUANDO SCRIVE (tutte insieme): la richiesta è la prima del thread (marcatore per `session_id`, che deve esserci), non cita un
+# nodo né dichiara «Nodo:», la fiducia è sopra la soglia di scrittura, la richiesta NON somiglia a un nodo che c'è (tipo
+# «espansione»: lì il thread prende quel nodo, un nodo nuovo sarebbe un doppione), il piano è in git e SENZA modifiche non committate, la
+# stessa richiesta non è già stata scritta oggi, e dopo la scrittura `controlla` non trova errori nuovi.
+# COME SI ANNULLA: `git checkout -- plans/PIANO-RIPRESA-ORCHESTRATA.md` (il nodo non è committato), o `git revert` se il thread
+# l'ha già committato; l'hook ripristina da sé il piano se la scrittura o il controllo falliscono.
+HOOK_COLLOCA_AZIONE = "soglia"
 HOOK_COLLOCA_MODO = "base"      # il completo costa ~30 s: nell'hook solo il base (0,13 s); cambiarlo vuole un timeout più alto
 HOOK_COLLOCA_TIMEOUT = 5.0      # secondi: scaduti, l'hook esce 0 in silenzio e non marca il thread
 HOOK_COLLOCA_MIN_PAROLE = 5     # sotto, il testo non è una richiesta («ok», «procedi»): niente suggerimento
@@ -1849,18 +1959,24 @@ def _leggi_registro_colloca(radice: Path) -> list[dict]:
     return righe
 
 
-def registra_colloca(e: dict, radice: Path, oggi: str) -> str:
+def id_colloca(richiesta: str, oggi: str) -> str:
+    """L'id della collocazione: dipende dal giorno e dalla richiesta breve, così la stessa richiesta non si registra due volte."""
+    return "C-" + hashlib.sha1(f"{oggi}|{richiesta_breve(richiesta)}".encode("utf-8")).hexdigest()[:8]
+
+
+def registra_colloca(e: dict, radice: Path, oggi: str, azione: str | None = None) -> str:
     """Accoda la collocazione al registro (jsonl, solo in coda) e dà l'id; la stessa richiesta breve nello stesso giorno
-    non si ripete. `esito_reale` resta vuoto finché il nodo non nasce (`--colloca-esito`). Non tocca il piano."""
+    non si ripete. `esito_reale` resta vuoto finché il nodo non nasce (`--colloca-esito`). Non tocca il piano.
+    `azione`: «suggerito», «card» o «scritto» (l'hook ha aggiunto il nodo); senza, la ricava dall'esito."""
     breve = richiesta_breve(e["richiesta"])
-    i = "C-" + hashlib.sha1(f"{oggi}|{breve}".encode("utf-8")).hexdigest()[:8]
+    i = id_colloca(e["richiesta"], oggi)
     if any(r["id"] == i and "richiesta" in r for r in _leggi_registro_colloca(radice)):
         return i
     f = radice / REGISTRO_COLLOCA
     f.parent.mkdir(parents=True, exist_ok=True)
     riga = {"id": i, "data": oggi, "richiesta": breve, "modo": e["modo"], "proposta": (e.get("padre") or {}).get("ondata"),
             "probabilita": e["probabilita"], "fiducia": e["fiducia"],
-            "azione": "suggerito" if e["azione"] == "aggiungi" else "card", "esito_reale": None}
+            "azione": azione or ("suggerito" if e["azione"] == "aggiungi" else "card"), "esito_reale": None}
     with f.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(riga, ensure_ascii=False) + "\n")
     return i
@@ -1884,12 +2000,12 @@ def esiti_colloca(radice: Path) -> dict:
             voci.setdefault(r["id"], dict(r))
         elif r["id"] in voci:
             voci[r["id"]]["esito_reale"] = r.get("esito_reale")
-    auto = [v for v in voci.values() if v.get("azione") == "suggerito"]
+    auto = [v for v in voci.values() if v.get("azione") in ("suggerito", "scritto")]
     card = [v for v in voci.values() if v.get("azione") == "card"]
     a_noti = [v for v in auto if v.get("esito_reale")]
     c_noti = [v for v in card if v.get("esito_reale")]
     giuste = sum(1 for v in a_noti if v["proposta"] == v["esito_reale"])
-    return {"automatiche": len(auto), "automatiche_con_esito": len(a_noti), "automatiche_giuste": giuste,
+    return {"automatiche": len(auto), "scritte": sum(1 for v in auto if v.get("azione") == "scritto"), "automatiche_con_esito": len(a_noti), "automatiche_giuste": giuste,
             "percentuale": (giuste / len(a_noti)) if a_noti else None,
             "card": len(card), "card_con_esito": len(c_noti),
             "card_consigliata_giusta": sum(1 for v in c_noti if v["proposta"] == v["esito_reale"]),
@@ -1904,6 +2020,8 @@ def testo_esiti_colloca(s: dict) -> str:
     else:
         riga = (f"collocate in automatico giuste: {s['percentuale']:.0%} ({s['automatiche_giuste']} su "
                 f"{s['automatiche_con_esito']} con esito noto, {s['automatiche']} automatiche in tutto)")
+    if s.get("scritte"):
+        riga += f" · di cui scritte nel piano dall'hook {s['scritte']}"
     riga += f" · card {s['card']} (esito noto {s['card_con_esito']}, consigliata giusta {s['card_consigliata_giusta']})"
     return riga + f" · senza esito ancora {s['senza_esito']}"
 
@@ -1976,6 +2094,104 @@ def _con_timeout(secondi: float, f, *a):
         signal.signal(signal.SIGALRM, vecchio)
 
 
+def titolo_nodo(richiesta: str, massimo: int = 90) -> str:
+    """Il titolo breve di un nodo preso dalla richiesta: la prima frase, senza indirizzi, @nome, id di card, R-nnn, grassetti
+    e apici, a capo e con la maiuscola, al più `massimo` caratteri tagliati a una parola intera. Deterministico."""
+    t = RE_DATI_PERSONALI.sub(" ", richiesta)
+    t = RE_ID.sub(" ", t).replace("*", " ").replace("`", " ")
+    frase = next((x for x in re.split(r"(?<=[.!?])\s+|\n", t) if x.strip()), "")
+    frase = " ".join(frase.split()).strip(" .:;,-")
+    if len(frase) > massimo:
+        frase = frase[:massimo].rsplit(" ", 1)[0].rstrip(" .:;,-")
+    return frase[:1].upper() + frase[1:]
+
+
+def _costruisci_nodo(i: str, titolo: str, ondata: str, cid: str, oggi: str) -> list[str]:
+    """Il nodo minimo che l'hook aggiunge, nella forma del piano: `[ ]`, nessun Visto, nessun Budget, nessun Thread, e i campi
+    da completare dichiarati come tali (Chiusura, Misura «non verificabile»). Milestone `da-collocare` (transitorio, ADR-0177)."""
+    return [f"- [ ] **{i}** {titolo}",
+            f"  - Padre: {ondata} · Resp: thread (da assegnare) · Dip: — · Dal: {oggi} · Fonte: richiesta del thread, collocata "
+            f"dall'hook di collocazione (ADR-0180) · Collocato-da: hook {cid} · Milestone: {MILESTONE_DA_COLLOCARE}",
+            "  - Chiusura: da scrivere dal thread: il punto è stato aggiunto dall'hook alla prima richiesta e non ha ancora un criterio.",
+            "  - Misura: non verificabile: da scrivere dal thread, il punto è appena collocato e non ha ancora un comando."]
+
+
+def _inserisci_nodo(testo: str, ondata: str, nodo: list[str]) -> str | None:
+    """Mette il nodo (con una riga vuota prima, come nel piano) dopo l'ultimo punto della sezione dell'ondata, riga dei
+    sottopunti compresa; None se la sezione non ha punti. Non tocca nessun'altra riga."""
+    righe = testo.split("\n")
+    inizio = next((k for k, r in enumerate(righe) if (m := RE_ONDATA.match(r)) and m.group(1) == ondata), None)
+    if inizio is None:
+        return None
+    fine, dentro, ultimo = len(righe), False, None
+    for k in range(inizio + 1, len(righe)):
+        r = righe[k]
+        if r.startswith("## "):
+            fine = k
+            break
+        if RE_PUNTO.match(r):
+            dentro, ultimo = True, k
+        elif dentro and r.strip() and r.startswith("  "):
+            ultimo = k
+        elif r.strip():
+            dentro = False
+    if ultimo is None:
+        return None
+    return "\n".join(righe[:ultimo + 1] + [""] + nodo + righe[ultimo + 1:fine] + righe[fine:])
+
+
+class _ControlloFallito(Exception):
+    pass
+
+
+def _piano_pulito_in_git(radice: Path) -> bool:
+    """Il piano è tracciato da git e non ha modifiche non committate (l'hook non scrive sul lavoro di un altro nodo)."""
+    import subprocess
+    r = subprocess.run(["git", "-C", str(radice), "status", "--porcelain", "--", str(PIANO)], capture_output=True, text=True,
+                       timeout=3)
+    return r.returncode == 0 and r.stdout.strip() == ""
+
+
+def scrivi_nodo_piano(e: dict, prompt: str, radice: Path, cid: str, oggi: str) -> tuple[str | None, str]:
+    """Aggiunge al piano il nodo della richiesta collocata (non committa). Dà (id del nodo, "") o (None, motivo per cui non
+    ha scritto). Se la scrittura o il controllo falliscono ripristina il piano byte per byte. Mai su un piano con modifiche non
+    committate. Il controllo è `controlla` (lo stesso di `--check`) e conta solo gli errori NUOVI."""
+    f = radice / PIANO
+    try:
+        if not _piano_pulito_in_git(radice):
+            return None, "il piano ha modifiche non committate, o non è in git"
+    except Exception as exc:  # noqa: BLE001 — git assente o lento: non si scrive
+        return None, f"git non risponde ({type(exc).__name__})"
+    originale = f.read_bytes()
+    try:
+        testo = originale.decode("utf-8")
+        ondata = e["padre"]["ondata"]
+        i = e["prossimo_id"]
+        titolo = titolo_nodo(prompt)
+        if not i or not titolo:
+            return None, "nessun id libero o nessun titolo ricavabile"
+        versioni = versioni_milestone(radice)
+        prima = set(controlla(leggi(testo), ondate_del_testo(testo) or None, versioni))
+        nuovo = _inserisci_nodo(testo, ondata, _costruisci_nodo(i, titolo, ondata, cid, oggi))
+        if nuovo is None:
+            return None, f"l'ondata {ondata} non ha punti dove accodare"
+    except Exception as exc:  # noqa: BLE001 — niente è stato scritto
+        return None, f"preparazione fallita ({type(exc).__name__}: {exc})"
+    try:
+        f.write_text(nuovo, encoding="utf-8")
+        punti = leggi(nuovo)
+        nodo = next((p for p in punti if p["id"] == i), None)
+        if nodo is None or nodo["campi"].get("Padre") != ondata:
+            raise _ControlloFallito("il nodo scritto non si rilegge")
+        dopo = set(controlla(punti, ondate_del_testo(nuovo) or None, versioni)) - prima
+        if dopo:
+            raise _ControlloFallito("; ".join(sorted(dopo))[:200])
+    except BaseException as exc:  # noqa: BLE001 — anche il timeout: il piano torna com'era
+        f.write_bytes(originale)
+        return None, f"ripristinato: {exc}" if isinstance(exc, _ControlloFallito) else f"ripristinato ({type(exc).__name__})"
+    return i, ""
+
+
 def _marcatori_default() -> Path:
     import tempfile
     return Path(tempfile.gettempdir()) / "piano-colloca"
@@ -1983,23 +2199,27 @@ def _marcatori_default() -> Path:
 
 def esegui_hook_prompt(grezzo: str, radice: Path | None = None, marcatori: Path | None = None,
                        timeout: float | None = None) -> int:
-    """UserPromptSubmit (R-139): alla prima richiesta di un thread chiama `colloca` (modo base) e, se il piano dice dove
-    entra, SUGGERISCE all'agente ondata e prossimo id (additionalContext). Mai scrive nel piano; accoda solo la riga del
-    registro degli esiti. Una volta per thread (marcatore per session_id), silenzioso su «ok», comandi «/x» e testi che
-    citano già un nodo. Esce 0 sempre: un errore, un timeout o un piano illeggibile lasciano il thread libero."""
+    """UserPromptSubmit (R-139): alla prima richiesta di un thread chiama `colloca` (modo base). Con «suggerisce» dice
+    all'agente ondata e prossimo id (additionalContext) e non scrive. Con «soglia» (predefinito), se la fiducia è sopra
+    `SOGLIA_COLLOCA_SCRIVI`, AGGIUNGE il nodo al piano (`scrivi_nodo_piano`; condizioni e modo di annullare in testa alla
+    sezione) e lo dice; se non può, ripiega sul suggerimento. Una volta per thread (marcatore per session_id: senza
+    session_id l'hook non fa niente, perché non può sapere se il thread è lo stesso), silenzioso su «ok», comandi «/x»,
+    testi che citano già un nodo o dichiarano «Nodo:». Accoda la riga del registro. Esce 0 sempre: un errore, un timeout o un
+    piano illeggibile lasciano il thread libero."""
     radice = radice or RADICE
     try:
         azione = os.environ.get("COLLOCA_HOOK") or HOOK_COLLOCA_AZIONE
-        if azione != "suggerisce" or spento():
+        if azione not in ("suggerisce", "soglia") or spento():
             return 0
         ev = json.loads(grezzo)
         prompt = ev.get("prompt") if isinstance(ev, dict) else None
-        if not isinstance(prompt, str):
+        if not isinstance(prompt, str) or not ev.get("session_id"):
             return 0
         prompt = re.sub(r"<system-reminder[^>]*>.*?</system-reminder[^>]*>", " ", prompt, flags=re.S).strip()
-        if prompt.startswith("/") or len(prompt.split()) < HOOK_COLLOCA_MIN_PAROLE or RE_ID.search(prompt):
+        if (prompt.startswith("/") or len(prompt.split()) < HOOK_COLLOCA_MIN_PAROLE or RE_ID.search(prompt)
+                or RE_NODO.search(prompt)):
             return 0
-        sessione = re.sub(r"[^\w.-]", "_", str(ev.get("session_id") or "senza-sessione"))[:80]
+        sessione = re.sub(r"[^\w.-]", "_", str(ev["session_id"]))[:80]
         marcatori = marcatori or _marcatori_default()
         marcatore = marcatori / sessione
         if marcatore.exists():
@@ -2018,14 +2238,40 @@ def esegui_hook_prompt(grezzo: str, radice: Path | None = None, marcatori: Path 
             pass
         if not e["padre"]:
             return 0
-        i = registra_colloca(e, radice, dt.date.today().isoformat())
+        oggi = dt.date.today().isoformat()
+        cid = id_colloca(e["richiesta"], oggi)
+        scritto, perche_no = None, ""
+        if azione == "soglia" and e["azione"] == "aggiungi":
+            if not e["scrivibile"]:
+                perche_no = (f"fiducia {e['fiducia']:.2f} sotto la soglia di scrittura "
+                             f"{e['soglia_scrivi']:.2f}" if e["soglia_scrivi"] is not None else "il modo non ha una soglia di scrittura misurata")
+            elif (e["tipo"] or "").startswith("espansione"):
+                perche_no = (f"la richiesta somiglia al nodo {e['vicini'][0]['nodo']}: se è lo stesso lavoro si prende quello "
+                             "(campo Thread), non si aggiunge un doppione")
+            elif any(r["id"] == cid and "richiesta" in r for r in _leggi_registro_colloca(radice)):
+                perche_no = "la stessa richiesta è già stata collocata oggi"
+            else:
+                scritto, perche_no = scrivi_nodo_piano(e, t, radice, cid, oggi)
+        i = registra_colloca(e, radice, oggi, "scritto" if scritto else None)
         comando = f"python3 scripts/piano_ripresa.py --colloca-esito {i} <ondata o R-nnn>"
-        if e["azione"] == "aggiungi":
+        if scritto:
+            msg = (f"Collocazione automatica (R-139, modo {e['modo']}): la richiesta somiglia all'ondata {e['padre']['ondata']} "
+                   f"«{e['padre']['titolo']}» ({e['tipo']}), probabilità stimata {e['probabilita']:.0%}, fiducia "
+                   f"{e['fiducia']:.2f} sopra la soglia di scrittura {e['soglia_scrivi']:.2f}. L'hook ha AGGIUNTO al piano, non "
+                   f"committato, il punto {scritto} «{titolo_nodo(t)}» sotto l'ondata {e['padre']['ondata']}, con Resp, Chiusura "
+                   f"e Misura da completare e Milestone {MILESTONE_DA_COLLOCARE}. Tocca a te: scrivi Chiusura e Misura, controlla "
+                   f"l'ondata (se è sbagliata cambia Padre e registra `{comando}`), dichiara «Nodo: {scritto}» nel commit e nella "
+                   f"PR (un'altra PR potrebbe aver preso lo stesso numero: guarda le PR aperte) e aggiungi le righe di "
+                   f"CHANGELOG, INDEX e memoria storica come per ogni nodo. Se il punto non ti serve: "
+                   f"`git checkout -- plans/PIANO-RIPRESA-ORCHESTRATA.md`.")
+        elif e["azione"] == "aggiungi":
             msg = (f"Collocazione automatica (R-139, modo {e['modo']}): la richiesta somiglia all'ondata {e['padre']['ondata']} "
                    f"«{e['padre']['titolo']}» ({e['tipo']}), probabilità stimata {e['probabilita']:.0%}, sopra la soglia "
                    f"{e['soglia']:.2f}. Se il lavoro è nuovo, il punto entra sotto quell'ondata; numero libero nel piano: "
                    f"{e['prossimo_id']} (controlla le PR aperte, che prenotano numeri non ancora nel piano). È un suggerimento: "
-                   f"non scrive il piano. Quando il nodo nasce, registra l'ondata scelta: `{comando}`.")
+                   f"non scrive il piano"
+                   + (f" (non l'ho scritto: {perche_no})" if perche_no else "")
+                   + f". Quando il nodo nasce, registra l'ondata scelta: `{comando}`.")
         else:
             msg = (f"Collocazione dubbia (R-139, modo {e['modo']}): fiducia {e['fiducia']:.2f} sotto la soglia {e['soglia']:.2f}; "
                    f"ondate possibili {', '.join(e['ondate_possibili']) or e['padre']['ondata']}. Non aggiungere il nodo da te: "
@@ -2090,16 +2336,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--colloca-esiti", action="store_true",
                     help="la percentuale di collocazioni automatiche giuste (proposta contro ondata scelta), per il riepilogo del lunedì")
     ap.add_argument("--hook-prompt", action="store_true",
-                    help="evento UserPromptSubmit su stdin: alla prima richiesta del thread suggerisce ondata e prossimo id (modo base, "
-                         "timeout, esce sempre 0, mai scrive nel piano; costante HOOK_COLLOCA_AZIONE)")
+                    help="evento UserPromptSubmit su stdin: alla prima richiesta del thread, sopra la soglia di scrittura aggiunge il nodo al piano "
+                         "(non lo committa; solo su un piano pulito in git; si annulla con git checkout), altrimenti suggerisce ondata e "
+                         "prossimo id (modo base, timeout, esce sempre 0; costante HOOK_COLLOCA_AZIONE: soglia|suggerisce|spento)")
     ap.add_argument("--colloca-misura", action="store_true",
                     help="misura --colloca sul piano (leave-one-out) col modo scelto; con il completo aggiunge il confronto col base")
     ap.add_argument("--colloca-modo", default="auto", choices=MODI_COLLOCA,
                     help="motore di --colloca e --colloca-misura: «completo» (S10: dieci voti con scikit-learn, bm25s, MAPIE e due "
                          "embedding in cache locale), «base» (stdlib) o «auto» (default: completo se ci sono librerie e modelli, "
                          "altrimenti base). Forzare «completo» senza il necessario esce 2")
-    ap.add_argument("--serie", default="titolo", choices=("titolo", "chiusura15"),
-                    help="con --colloca-misura: la richiesta provata è il titolo del nodo o le prime 15 parole della Chiusura")
+    ap.add_argument("--serie", default="titolo", choices=("titolo", "chiusura15", "fonte"),
+                    help="con --colloca-misura: la richiesta provata è il titolo del nodo, le prime 15 parole della Chiusura, o il campo "
+                         "Fonte (la richiesta com'è stata scritta, solo i nodi con almeno 5 parole di Fonte)")
     ap.add_argument("--solo-dal", default=None, metavar="AAAA-MM-GG", help="con --colloca-misura: solo i nodi con quel Dal")
     ap.add_argument("--oggi", default=None, help="AAAA-MM-GG, per misure ripetibili")
     ap.add_argument("--radice", default=None, help="radice del repo (per i test)")
