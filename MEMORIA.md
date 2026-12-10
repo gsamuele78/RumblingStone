@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-168: giudice automatico della prosa provato sui 83 voti ciechi del DM (Qwen3-… | 🟡 4B scartato con la misura; 14B in coda GPU, nodo aperto |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-161: ogni script e ogni test ha una prova di esecuzione in CI;… | 🟡 testing: il job non ha ancora girato su un runner e non blocca; stabile dal 2026-12-19 |
-| 2026-12-05 | INSTRADAMENTO-AGENTI | Set d'oro, casi della settimana 2026-W49 (6 casi: autore-master, sviluppatore ×… | ✅ set da 28 a 34 casi; test 4/17 → 4/22 giusti, macro-F1 58/315 → 358/2145 |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-160: lo Stato del compito (percentuale calcolata dai `Criteri:` del nodo, fat… | In CI i comandi dei criteri si eseguono (`verifica --esegui`); l'hook lascia passare dopo tre blocchi, ma l'«eluso» diventa un file che `hook-push` fa committa… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-171: il cancello degli agenti (R-100) legge «Nodo:» e «Catena:» anche nei mes… | 🟡 testing |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-158: il corpo delle PR apre con un riassunto leggibile (cosa fa, perché, part… | Richiesta di Jfs del 5/12: segnalare e correggere. Partenza: 0 corpi su 34 hanno il riassunto. La correzione la fa chi apre la PR, fermato dal hook; la CI segn… |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-036: PR di rilascio 1.1.0 (bozza): sezione… | 🟡 il tag lo crea il workflow Release alla fusione, dopo la card a Jfs (MS-0171) |
-| 2026-12-05 | AUTOMAZIONE-STATO-SESSIONI | R-147, canone: Regiarix è «Black young adult» e Abithriax «Red young adult» anc… | Sul ramo di gruppo la tabella dei draghi di `state.md` §3 diceva già «Black young adult»; su main restava «Black young», e il riallineo (#655) perdeva una riga… |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: un verificatore del manifest (un `--check`, o un canale testing o stable… | 🟡 11 verificatori su 43 restano fuori da CI e dal registro, da decidere: `ESENTI_CI` è vuota |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `lessico_regole.py casi` valida ogni caso (oggetto con `termine`) e dice… | ✅ |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `ARCHITETTURA.md` portata da «ultimo ADR citato 0157» a 0169 (ultimo su… | ✅ |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `derive_statblocks.py` su una cartella o su un file che non c'è e… | ✅ |
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-216, la ricchezza PF1e | R-216: `verifica_scheda` giudica la ricchezza di una scheda PF1e contro la Tabella 14-9 del PRD, con la colonna «PNG base» per chi ha solo classi da PNG e «ero… |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-081: `scripts/misura_documentazione.py` misura la documentazione con un coman… | in corso: PR non unita |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): badge del README da 12 a 4 (tre dinamici e la… | in corso: PR non unita |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): `CONTRIBUTING.md` (la sezione del README spost… | in corso: PR non unita |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): audit del README contro GitHub Docs, standard-… | in corso: PR non unita |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-175 (lotto 11 di ADR-0126):… | fatta nel ramo: PR non unita, nodo da spuntare al merge |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-176, seguito: Artemis (Warlock 13) prende Arcane Mastery al posto di Improved… | 🟡 in PR; MS-0370 |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-214: 152 incantesimi 3.5 che né l'SRD né PCGen hanno entrano nei dati da srd.… | 🟡 in PR; MS-0369 |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-213: la classe di prestigio Lord of Tides (Sandstorm) entra in… | 🟡 in PR; MS-0368 |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-212: la classe base Ninja (Complete Adventurer) entra in… | 🟡 in PR; MS-0367 |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-140, quarto seguito: `collega` non propone più numeri di nodo già presi;… | in corso: PR non unita; dopo il merge `--installa` della copia in /mnt e `--copia` nel giro |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-187: il cancello del push ritrova agenti chiamati e deroghe dal registro… | 🟡 in PR; MS-0362 |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 336 voci, l'ultima MS-0336 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 376 voci, l'ultima MS-0376 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
