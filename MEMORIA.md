@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-10 | Bestiario/ (5 schede: duergar chierico,… | R-218, lotto «CA con oggetti senza bonus»: le voci della CA scritte con i bonus… | ✅ 5 schede; Xilthra resta (la pietra di Ioun +1 intuizione non è nel lettore della CA) |
+| 2026-12-10 | Bestiario/ (4 schede: duergar chierico,… | R-218, lotto «CA con oggetti senza bonus»: le voci della CA scritte con i bonus… | ✅ 4 schede; dovil runecaster resta (la Des 14 dell'iniziativa non regge il tetto della corazza), Xilthra resta (la pietra di Ioun +1 intuizione non è nel letto… |
 | 2026-12-10 | Bestiario/ (4 schede: Zin'thara, mago r… | R-218, build legali al GS: Zin'thara Mago 10/Danzatrice delle Ombre 2 (47 pf, V… | ✅ 4 schede; GS di Zin'thara ricostruito (restano non verificabili le abilità del Danzatore delle Ombre) |
 | 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
 | 2026-12-10 | Bestiario/mostri/loxo-shaman6-cr7.md (1… | R-218, scarti del gruppo B: i TS dello sciamano loxo alzati al valore della reg… | ✅ 1 scheda; il GS si ricostruisce |
