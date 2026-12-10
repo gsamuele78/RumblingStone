@@ -63,7 +63,7 @@ sui caratteri, kNN a n-grammi), bm25s (kNN BM25), due embedding in cache locale 
 kNN; paraphrase-multilingual-MiniLM-L12-v2: kNN) e MAPIE per il conformale delle misure. Si importa tutto dentro le funzioni:
 senza le librerie `--hook` e il modo base restano stdlib. Nessun download a runtime, semi e thread fissi: due esecuzioni danno
 lo stesso esito. Un `--colloca` richiede, a freddo, qualche decina di secondi (si caricano i modelli e si calcolano gli
-embedding del piano); `--colloca-misura` circa quattro minuti per serie.
+embedding del piano); `--colloca-misura` circa 76 secondi per serie, confronto col base compreso.
 
 `--colloca-modo auto` (default) usa il completo se librerie (`requirements-completo.txt`) e modelli (revisioni fissate in
 `colloca_ml.MODELLI`) ci sono, altrimenti ripiega sul base e scrive il motivo («ripiego: mancano: ...»). `completo` forzato senza

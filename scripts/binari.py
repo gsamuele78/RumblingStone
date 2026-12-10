@@ -543,7 +543,7 @@ CANALI = {
     "it-core-news-md": ("unstable", None, "modello di spaCy"),
     "bm25s": ("unstable", None, "modo completo di --colloca, R-139 (ADR-0180), ==0.3.17"),
     "mapie": ("unstable", None, "modo completo di --colloca, R-139 (ADR-0180), ==1.6.0"),
-    "sentence-transformers": ("unstable", None, "terzo strato di --colloca, R-139; ADR-0180 lo scarta sulle serie misurate, ==6.3.0"),
+    "sentence-transformers": ("unstable", None, "embedding del modo completo di --colloca, R-139 (ADR-0180), ==6.3.0"),
 }
 
 CANALI_VALIDI = ("unstable", "testing", "stable")
