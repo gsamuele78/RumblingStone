@@ -4377,7 +4377,20 @@ repo scritto con altre parole.
 - **Verifica:** `verifica_scheda.py Bestiario 0*/ --json`, 152 schede, main 13a494e8: senza flag prima e dopo identico (3 violazioni, 337 non verificabili). Con `--motore`: 1145 elementi giudicati, 40 sconosciuti; srd35 30 `motore.fuori` in 23 schede, dnd35 0, pf1e 41 in 33 schede, rumblingstone 0. 19 test nuovi passano; `test_mcp_server`, `test_capacita_verifica_scheda`, `test_sistemi` e `tools_manifest.py --check` verdi. La verifica indipendente ha trovato un bug (nomi italiani non riconosciuti), corretto con test.
 - **Questioni aperte:** coperti solo talenti e incantesimi per livello; classi, oggetti e capacità speciali no, perché nei dati non hanno il sistema d'origine. `fatti()` legge la prima riga «Talenti» del file, quindi un file con più schede (PREGEN) ne copre una. Gli elementi di cui nessuna fonte dice il sistema restano `sconosciuti`. Il passo della CI non è un cancello. Restano aperti i lotti 9, 10 e 12; il DM deve ancora accettare le prime voci del registro delle ibride.
 
-### MS-0373 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
+### MS-0373 · 2026-12-10 · R-216: la ricchezza di una scheda PF1e si giudica con la Tabella 14-9 e i prezzi del PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-216
+- **Temi:** pf1e ricchezza tabella-14-9 prezzi verifica_scheda adapter
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», seguito di R-177 (MS-0366) e R-215; richiesta di Jfs del 9/12 di prendere dal sito i dati che mancano ai controlli.
+- **Testo:** `_ricchezza_di_una_scheda` usciva per il PF1e perché `oggetti.png` non ha `per_livello` (la Tabella 14-9 ha due colonne). Ora un adapter (`_oggetti_pf1e`) porta il PF1e nella forma dei dati 3.5: la colonna è «PNG base» se tutte le classi sono da PNG (adept, aristocrat, commoner, expert, warrior), altrimenti «eroico»; i prezzi vengono da `prezzi_prd` (R-177). Nomi e tabelle delle armi e delle armature del Core restano quelli dell'SRD 3.5, uguali nel PRD.
+- **Decisioni:** (1) la somma è un minimo: scudi, materiali, pergamene e archi compositi non entrano nel conto PF1e, perché il PRD non li prezza in una tabella sola; meglio un falso verde che un falso rosso. (2) Il modificatore di livello vale 0 solo per le sette razze del Core; le altre restano non verificabili. (3) Nel dubbio sulla colonna vale la più alta.
+- **Verifica:** 5 test nuovi (`test_ricchezza_pf1e.py`) e quelli del 3.5 verdi; Giardino e Drappo PF1e 0 violazioni e gli stessi non verificabili di prima; nessuna scheda PF1e del repo ha una statistica sola, quindi il Bestiario e i moduli non cambiano.
+- **Questioni aperte:** prezzi di scudi, mithral, adamantio e pergamene PF1e; RI/RD, velocità, linguaggi e modificatori di livello delle altre razze PF1e; le 198 armi dei manuali (nodo seguente).
+
+### MS-0374 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
 
 - **Data:** 2026-12-09
 - **PR:** —
