@@ -113,17 +113,17 @@ Apri i file in questo ordine:
 
 | # | File | Cosa cerchi | Tempo |
 |---|---|---|---|
-| 1 | `campaign/state.md` §0 | Cruscotto: arco attivo, fase, March Clock, PG Lv | 1 min |
-| 2 | `campaign/state.md` §2-§3 | Clock attuali + villain clock | 2 min |
-| 3 | `campaign/state.md` §1 | Posizione party + risorse + hook personali | 2 min |
-| 4 | `campaign/state.md` §7 | Open narrative threads attivi | 1 min |
-| 5 | l'ultimo file di `campaign/sessions/` del ramo di gruppo (`dm.py session next` lo legge e prepara brief e teaser per il DM) | Sezione **Next session hooks** | 2 min |
-| 6 | File dell'arco corrente (es. `09_.../Arco-Post-Hammerfist-P1B-...`) | Fase attiva, encounter previsti | 3 min |
+| 1 | [`campaign/state.md`](state.md) §0 | Cruscotto: arco attivo, fase, March Clock, PG Lv | 1 min |
+| 2 | [`campaign/state.md`](state.md) §2-§3 | Clock attuali + villain clock | 2 min |
+| 3 | [`campaign/state.md`](state.md) §1 | Posizione party + risorse + hook personali | 2 min |
+| 4 | [`campaign/state.md`](state.md) §7 | Open narrative threads attivi | 1 min |
+| 5 | l'ultimo file di [`campaign/sessions/`](sessions/) del ramo di gruppo (`dm.py session next` lo legge e prepara brief e teaser per il DM) | Sezione **Next session hooks** | 2 min |
+| 6 | File dell'arco corrente (es. in [`09_Continuazione…`](../09_Continuazione%20Arco%20Narrativo%20dopo%20Battaglia%20di%20Hammerfist/)) | Fase attiva, encounter previsti | 3 min |
 | 6b | (opz.) `python3 scripts/dm.py prep --el <N> --env <X>` | Encounter+mappa+loot proposti in un colpo solo (orchestra suggest_encounter/map/loot; `dm.py doctor` se qualcosa non torna) | 3 min |
-| 7 | la scheda del PNG in `Bestiario/villain/` o `Bestiario/png/` (cartella o file col nome della creatura) | Motivazione + segreti + stato | 2 min |
-| 8 | `skills/rumblingstone-campaign/references/campaign-coherence.md` | Solo se vuoi rivedere regole coerenza | 2 min |
+| 7 | la scheda del PNG in [`Bestiario/villain/`](../Bestiario/villain/) o [`Bestiario/png/`](../Bestiario/png/) (cartella o file col nome della creatura) | Motivazione + segreti + stato | 2 min |
+| 8 | [`skills/rumblingstone-campaign/references/campaign-coherence.md`](../skills/rumblingstone-campaign/references/campaign-coherence.md) | Solo se vuoi rivedere regole coerenza | 2 min |
 
-**Optional ma utile**: apri `campaign/lore/house-rules.md` se prevedi ruling ambigui.
+**Optional ma utile**: apri [`campaign/lore/house-rules.md`](lore/house-rules.md) se prevedi ruling ambigui.
 
 ### §2.1 — Regola d'oro anti-rigenerazione (Bestiario)
 

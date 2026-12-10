@@ -6,16 +6,16 @@
 
 | Arco | Cartella (alla radice del repo) |
 |---|---|
-| 00 · L'adattamento di *Red Hand of Doom* | `00_Red Hand Of Doom` |
-| 01 · La miniera | `01_LaMiniera` |
-| 02 · La Scala d'Ossa e l'Abbattor dei funghi | `02_scaladossa-abbattor-funghi` |
-| 03 · La Cittadella | `03_la Cittadella` |
-| 04 · La tomba di Belkram | `04_tomba_di_Belkram` |
-| 05 · La stanza runica | `05_aa-stanza-runica` |
-| 06 · La stanza della Corona di Adamantio | `06_Stanza-corona-di-adamantio` |
-| 07 · Il Portale della Forgia Eterna | `07_il Portale Della Forgia Eterna` |
-| 08 · La battaglia di Hammerfist | `08_La Battaglia Di Hammerfist` |
-| 09 · Dopo Hammerfist: Rethmar, Dauth, Channathgate | `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist` |
+| 00 · L'adattamento di *Red Hand of Doom* | [`00_Red Hand Of Doom`](../../00_Red%20Hand%20Of%20Doom/) |
+| 01 · La miniera | [`01_LaMiniera`](../../01_LaMiniera/) |
+| 02 · La Scala d'Ossa e l'Abbattor dei funghi | [`02_scaladossa-abbattor-funghi`](../../02_scaladossa-abbattor-funghi/) |
+| 03 · La Cittadella | [`03_la Cittadella`](../../03_la%20Cittadella/) |
+| 04 · La tomba di Belkram | [`04_tomba_di_Belkram`](../../04_tomba_di_Belkram/) |
+| 05 · La stanza runica | [`05_aa-stanza-runica`](../../05_aa-stanza-runica/) |
+| 06 · La stanza della Corona di Adamantio | [`06_Stanza-corona-di-adamantio`](../../06_Stanza-corona-di-adamantio/) |
+| 07 · Il Portale della Forgia Eterna | [`07_il Portale Della Forgia Eterna`](../../07_il%20Portale%20Della%20Forgia%20Eterna/) |
+| 08 · La battaglia di Hammerfist | [`08_La Battaglia Di Hammerfist`](../../08_La%20Battaglia%20Di%20Hammerfist/) |
+| 09 · Dopo Hammerfist: Rethmar, Dauth, Channathgate | [`09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist`](../../09_Continuazione%20Arco%20Narrativo%20dopo%20Battaglia%20di%20Hammerfist/) |
 
 ## I personaggi giocanti
 

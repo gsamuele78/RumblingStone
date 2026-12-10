@@ -959,7 +959,7 @@ INIZIO, FINE = "<!-- piano:inizio -->", "<!-- piano:fine -->"
 CRUSCOTTO = "docs/reference/LAVORO-RIMASTO.md"
 
 
-def _corto(t: str, n: int = 26) -> str:
+def _corto(t: str, n: int = 60) -> str:
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 

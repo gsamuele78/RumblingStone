@@ -16,10 +16,10 @@ graph LR
   C["C · Contesto<br/>0/8"]:::aperto
   D["D · Milestone e rilascio<br/>0/18"]:::aperto
   E["E · ARC-08 e gioco<br/>1/12"]:::incorso
-  F["F · Casi in sospeso e…<br/>2/26"]:::incorso
-  G["G · Questo piano e la sua…<br/>2/7"]:::incorso
-  H["H · Documentazione e README a…<br/>1/9"]:::incorso
-  I["I · Gli automatismi del grafo…<br/>5/60"]:::incorso
+  F["F · Casi in sospeso e disciplina<br/>2/26"]:::incorso
+  G["G · Questo piano e la sua misura<br/>2/7"]:::incorso
+  H["H · Documentazione e README a ogni rilascio di piattaforma<br/>1/9"]:::incorso
+  I["I · Gli automatismi del grafo e i messaggi di rientro<br/>5/60"]:::incorso
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
