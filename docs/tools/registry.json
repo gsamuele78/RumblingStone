@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 177,
+  "tool_count": 178,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -8638,6 +8638,65 @@
       ]
     },
     {
+      "id": "catena_agenti",
+      "path": "scripts/catena_agenti.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/catena_agenti.py --prova \"<richiesta>\" [--percorso <file>]",
+      "summary": "La catena degli agenti per una richiesta mista (ADR-0175, lotto A di R-007): segnali() legge parole del prompt e percorsi del diff, componi() mette produttori, verificatori e autore-documenti a strati, il master prima della prosa; catena vuota se il messaggio non chiede lavoro. Il suggerimento resta tale: la scelta del primo agente è di instradamento_agenti.",
+      "use_case": "«Per questa richiesta mista, in che ordine chiamo gli agenti?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "external_deps": [],
+      "args": [
+        {
+          "name": "--prova",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il testo della richiesta."
+        },
+        {
+          "name": "--percorso",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Un percorso del diff (ripetibile)."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "catena stampata, anche vuota",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Puramente lessicale."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/catena_agenti.py --prova \"riscrivi il box read-aloud e correggi lo script\"",
+      "tests": [
+        "scripts/tests/test_catena_agenti.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0175-la-catena-per-una-richiesta-mista-si-compone-a-strati.md"
+      ]
+    },
+    {
       "id": "check_plans_discipline",
       "path": "scripts/check_plans_discipline.py",
       "category": "G-orchestration-governance",
@@ -11276,7 +11335,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/instradamento_agenti.py --riepilogo",
-      "summary": "Gli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
+      "summary": "Gli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; agenti chiamati e deroghe, se la trascrizione non c'è più, si ritrovano dal registro per sessione (R-187); ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
       "use_case": "«Il thread chiama l'agente giusto per questo lavoro?»",
       "stability": "beta",
       "stdlib_only": false,
@@ -14216,8 +14275,8 @@
       "path": "scripts/rami_git.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] > git-HHMM.json",
-      "summary": "Scrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit e distanza da main, letti con gh api REST.",
+      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] [--copia DIR] > git-HHMM.json",
+      "summary": "Scrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit, distanza da main e i «Nodo: R-nnn» del corpo, letti con gh api REST.",
       "use_case": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -14233,6 +14292,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Repository da leggere."
+        },
+        {
+          "name": "--copia",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartella dove ricopiare piano master e memoria storica del checkout così com'è, senza fetch (si lancia da un main aggiornato) e scrivendo su stderr ramo e commit; la sveglia li legge con --piano e --memoria-storica."
         }
       ],
       "inputs": [],
@@ -15421,7 +15489,7 @@
       "path": "scripts/sveglia_coordinatore.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--giri FILE [--scrivi-giro]] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE | --check-nodi FILE",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--giri FILE [--scrivi-giro | --eseguite CHIAVE=PROVA,...]] [--milestone FILE] [--config F] [--ora ISO] [--json] | --misura FILE | --installa DIR | --check-copia FILE | --check-nodi FILE",
       "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), con i thread senza nodo e il nodo più somigliante, senza eseguire nulla.",
       "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
       "stability": "beta",
@@ -16484,7 +16552,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/verifica_scheda.py SCHEDA|CARTELLA ... [--json] [--check] [--tolleranza] [--fatti] [--motore srd35|dnd35|pf1e|rumblingstone]",
-      "summary": "ADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Canale testing (ADR-0099): misura, non cancello. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione). Dal lotto 11 il motore di gioco (--motore srd35|dnd35|pf1e|rumblingstone, ADR-0126 D-B-bis e D-B-ter): un talento o un incantesimo di un altro sistema e' motore.fuori, nella variante una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata e ogni elemento giudicato dichiara il sistema che lo decide (ordine SRD, 3.5, PF1e); classi, oggetti e capacita' speciali non sono ancora coperti.",
+      "summary": "ADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Canale testing (ADR-0099): misura, non cancello. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione). Dal lotto 9 i punti potere al giorno di Psion, Wilder e Psychic Warrior (capacita' creature.psionici, SRD 3.5 psionico): tabella della classe piu' punti in piu' della caratteristica chiave, senza tolleranza (regola numero.psionici.punti); classi di prestigio che manifestano, due classi psioniche o una caratteristica che non si legge vanno in non_verificabili; poteri conosciuti e livello massimo sono nei dati ma non ancora giudicati; lotto 11 il motore di gioco (--motore srd35|dnd35|pf1e|rumblingstone, ADR-0126 D-B-bis e D-B-ter): un talento o un incantesimo di un altro sistema e' motore.fuori, nella variante una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata e ogni elemento giudicato dichiara il sistema che lo decide (ordine SRD, 3.5, PF1e); classi, oggetti e capacita' speciali non sono ancora coperti.",
       "use_case": "«Che cosa non torna in questa scheda, con quale regola e quale valore dovrebbe avere?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -16576,6 +16644,16 @@
           "required": true
         },
         {
+          "path": "sistemi/dnd35/dati/psionici.toml",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "path": "sistemi/dnd35/dati/invocazioni.toml",
+          "kind": "text",
+          "required": true
+        },
+        {
           "path": "sistemi/rumblingstone/ibride.toml",
           "kind": "text",
           "required": false
@@ -16615,8 +16693,10 @@
           "creature.costruzione",
           "creature.gradi",
           "creature.incantatori",
+          "creature.invocazioni",
           "creature.liste_incantesimi",
           "creature.prestigio",
+          "creature.psionici",
           "creature.regole_di_tipo",
           "creature.talenti",
           "fonti.regole",
@@ -16629,6 +16709,8 @@
       "ci_smoke": "python3 scripts/verifica_talenti.py --help",
       "tests": [
         "scripts/tests/test_verifica_talenti.py",
+        "scripts/tests/test_psionici.py",
+        "scripts/tests/test_invocazioni.py",
         "scripts/tests/test_motore_scheda.py"
       ],
       "docs": [

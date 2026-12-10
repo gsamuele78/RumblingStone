@@ -167,6 +167,8 @@ Le voci **non verificabili** non sono errori: sono i casi in cui la regola non
 può decidere, per esempio «Mischia coda: attacco naturale, il dado viene dalla
 creatura». Il conto va letto, non azzerato.
 
+I punti potere di Psion, Wilder e Psychic Warrior si giudicano con la regola `numero.psionici.punti`: punti scritti uguali alla tabella dell'SRD più i punti in più della caratteristica chiave, senza tolleranza. Un talento, una razza o un oggetto che danno punti in più (Psionic Talent, Elan, Duergar, Half-giant, Maenad, Skin of the Psion), un prestigio che manifesta o una seconda classe psionica mandano la voce fra i non verificabili. Nel PF1e la regola non c'è.
+
 Per vedere un rosso ho copiato la scheda dell'abishai in una cartella di
 lavoro e ho tolto Destrezza (18 → 10) e aggiunto *Mobilità*:
 
@@ -371,7 +373,7 @@ python3 plans/esperimenti/regole-complete-2026-11-10/misura_regole_complete.py -
 
 | Misura | Tempo | dnd35 | pf1e |
 |---|---|---|---|
-| `misura_plugin_regole`: classi, armature, abilità, incantesimi al giorno, tipi, soglie PE | 29 s | 791/791 coperte, 791 giuste | 217/217 coperte, 217 giuste |
+| `misura_plugin_regole`: classi, armature, abilità, incantesimi al giorno, tipi, soglie PE, e in pf1e i prezzi degli oggetti e le armi dei libri oltre il Core | 27 s | 791/791 coperte, 791 giuste | 1063/1063 coperte, 1059 giuste, 4 non verificabili |
 | `misura_regole_complete`: tesoro, PE, talenti dei PNG, nomi italiani di talenti, condizioni, incantesimi | 35 s | 243/243 coperte, 243 giuste | 1882/1882 coperte, 1881 giuste, 1 non verificabile |
 
 Le colonne sono Fonte, Coperte, Giuste, Sbagliate, Non verificabili e Campi
