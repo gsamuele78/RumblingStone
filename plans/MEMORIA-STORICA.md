@@ -4666,7 +4666,19 @@ repo scritto con altre parole.
 - **Non fatto:** drow-warrior-cr1, Vol +2 contro +1: nessun bonus dichiarato che lo spieghi, serve la scelta di Jfs sulla sorgente.
 - **Build legale (regola di Jfs del 10/12, via coordinatore):** il loxo non resta con 3d10 razziali: scheda ricostruita su 5d8 (base new.dndtools) + Druid 6, 82 pf, BAB +9/+18, TS +9/+7/+13, bastone +13; il verificatore non dà più né violazioni né il GS non verificabile, senza eccezioni dichiarate.
 
-### MS-0396 · 2026-12-10 · R-242: gli scenari di Rethmar in state.yaml e state.md seguono CALCOLI §6
+### MS-0396 · 2026-12-10 · R-218, build legali al GS: gnoll e drow warrior
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** build-legale gnoll drow-warrior gs schede
+- **Origine:** card di Jfs del 10/12, «Sì, build legali» (11:50 UTC) per i gnoll e «Sag 14 al drow, loxo già in regola» (11:50 UTC); regola «scarti = build legale fino al GS, mai eccezioni».
+- **Testo:** gnoll-chieftain-cr10 ricostruito come Gnoll con Barbarian 9 (2d8+9d12+33, 97 pf, BAB +10, TS +11/+5/+6, +1 greataxe +17/+12); gnoll-cleric-yeenoghu-cr7 con BAB +5 (flail +11/+6, lotta +9); gnoll-ranger4-cr5 con Vol +2; le tre con amuleto dell'armatura naturale +1 (naturale +1 del gnoll più +1 di potenziamento, CA invariata) e scurovisione 18 m, e con `tipo:` scritto così il GS si ricostruisce senza messaggio. drow-warrior-cr1: Sag 13→14, Vol +2 spiegato dalla caratteristica.
+- **Misura:** prima, il verificatore dava GS non ricostruibile per le tre schede gnoll e Vol +2 contro +1 per il drow; dopo, 0 violazioni e 0 non verificabili sulle tre gnoll; il drow resta con il GS non verificabile (composizione dei DV non scritta, invariato).
+- **Non fatto:** Zin'thara, mago rosso, centauri (PR seguenti); drow warrior: composizione DV.
+
+### MS-0397 · 2026-12-10 · R-242: gli scenari di Rethmar in state.yaml e state.md seguono CALCOLI §6
 
 - **Data:** 2026-12-10
 - **PR:** —
@@ -4676,4 +4688,4 @@ repo scritto con altre parole.
 - **Origine:** card «Allineo state.yaml agli scenari ricalcolati di Rethmar?», tocco di Jfs del 10/12 su «Sì, orda e difensori dal CALCOLI»; relay del coordinatore del 10/12 17:21.
 - **Testo:** `scenari_rethmar` di `state.yaml` ha le cifre di CALCOLI §6 dalla base 8.390: Worst 9.790 contro 2.200 (4,4:1), Baseline 8.790 contro 2.200 (4,0:1), Medio 8.140 contro 3.100 (2,6:1), Ottimale 7.990 contro 3.220 (2,5:1), Leggendario 7.590 contro 3.820 (2,0:1). `state.md` è rigenerato da `render_state.py`; a mano solo le due frasi di prosa del §2.3-2.4 (orda Worst ~9.790, Best ~7.590 con Ghostlord redento, Baseline 4,0:1).
 - **Verifica:** `python3 scripts/render_state.py --check` esce 0; `python3 scripts/piano_ripresa.py --check` esce 0.
-- **Questioni aperte:** il dossier è rigenerato con `python3 scripts/dm.py dossier` (15 righe cambiate, nessuna cifra vecchia rimasta); la card Baseline diceva 8.490, qui si è usato 8.390 del ledger, da dire a Jfs. Il numero MS-0396 è provvisorio fino al merge.
+- **Questioni aperte:** il dossier è rigenerato con `python3 scripts/dm.py dossier` (15 righe cambiate, nessuna cifra vecchia rimasta); la card Baseline diceva 8.490, qui si è usato 8.390 del ledger, da dire a Jfs. Il numero MS-0397 è provvisorio fino al merge.
