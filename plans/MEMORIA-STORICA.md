@@ -4618,3 +4618,19 @@ repo scritto con altre parole.
 - **Testo:** scritto «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontro-cr18 (la scheda dice già «Stregone 10» e 5d8+10d4+90; il totale dei pf torna). Prima e dopo: nessuna violazione, e il grado di sfida si giudica.
 - **Misura:** provata una scheda alla volta con `verifica_scheda.py`: scrivere la composizione, tenerla solo se non nascono violazioni.
 - **Non fatte, con la ragione:** scrivere la composizione fa nascere scarti veri, che Jfs deve decidere (consigliata: dichiararli come varianti del DM, ADR-0118). centaur-chieftain (TS +2, −2, −4), centaur-ranger4 (pf 60 contro 20-48, BAB 8 contro 4), gnoll-chieftain, gnoll-cleric e gnoll-ranger (scurovisione mancante, +2 naturale contro +1, GS 10 contro 8-9), loxo-shaman (TS e base non riconosciuta), drow-warrior (Vol 2 contro 1), ghaurush-cenerevento-cr16 (5 DV razziali contro 4), zin-thara (GS 12 contro 11). Le altre nove non hanno una composizione scritta nella scheda stessa (bone naga, githyanki knight, hobgoblin captain, blue psion, thayan knight, Therysol, Tiamat, dovil, tiranno della morte, Karkilan) o dipendono da una scelta aperta.
+
+### MS-0392 · 2026-12-10 · R-228: le schede RHoD si confrontano col libro letto in memoria, e nel repo resta solo l'esito
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0180
+- **Nodo:** R-228
+- **Temi:** libro rhod riscontro pdf ocr filigrana bestiario velocita
+- **Origine:** richiesta di Jfs del 10/12: usare la copia pagata di Red Hand of Doom per riscontrare le schede, con il vincolo che il libro non entri mai nel repo (né file, testo, immagini, estratti, né log CI).
+- **Testo:** nuovo `scripts/riscontro_libro.py` (local-only nel manifest): apre il PDF in memoria, legge i blocchi delle appendici (pp. 112-125 stampate, pagina PDF meno 5) e li confronta con 16 schede mappate in `sistemi/dnd35/dati/libro_rhod.toml`. Il registro tiene esito per campo (`torna`, `potenziato`, `scarto`, `non_letto`), pagina e ricetta («libro: warrior 2 → scheda: warrior 3 (+1 livelli)»). Senza PDF esce 0; senza `--mostra` non stampa i numeri del libro. In `verifica_scheda.py`, `dal_libro()` chiude la voce della sola velocità quando il registro dice `torna`.
+- **Misura:** `verifica_scheda.py Bestiario --json`: non verificabili 206 → 203, violazioni 0, tre voci in `verificate_sul_libro` (hobgoblin regular p.119, veteran p.120, bladebearer p.119). Non chiudono CA (le schede non elencano le voci), DV razziali, danni naturali e GS: servono modifiche alle schede.
+- **OCR:** dei 51 PDF del repo tutti hanno il livello di testo (`pdftotext` sulle prime 5 pagine). OCRmyPDF (MPL-2.0) non serve ora; tesseract non è installato. Si rivaluta se arriva una fonte scansionata.
+- **Potenziato, non scarto:** le schede del Bestiario sono versioni potenziate dei blocchi (più livelli o DV); il confronto lo dice con `potenziato`.
+- **Scarti veri:** razorfiend-green-cr9 (stessi 10 DV del libro, caratteristiche e CA diverse) e rethmar-militia-cr05 (stesso 1 DV, caratteristiche diverse). Non toccati.
+- **Regola del bestiario (Jfs 10/12):** un GS sopra la regola non è un'eccezione dichiarata; si parte dalla base e si potenzia con le regole.
+- **Aperte:** card a Jfs sui due scarti; le voci CA, DV razziali, danni e GS passano per modifiche di scheda. Il registro non si aggiorna da solo: la CI non ha il PDF.

@@ -3178,6 +3178,38 @@ def motore(p: Path, scelto: str) -> "tuple[list[dict], dict]":
     return viol, esito
 
 
+#: i campi del riscontro col libro che chiudono una voce non verificabile, e la regola che chiudono.
+#: Solo la velocità: non cambia con i livelli, quindi se la scheda dice quanto il libro (stesso blocco,
+#: stessa armatura) il numero stampato è la fonte. Gli altri campi cambiano con i livelli e restano
+#: al verificatore (R-228; `riscontro_libro.py`, registro `libro_rhod.toml`).
+_CAMPI_DAL_LIBRO = {"velocita": "numero.velocita"}
+
+
+@lru_cache(maxsize=1)
+def _registro_libro() -> dict:
+    """Esiti, pagina e ricetta del riscontro col libro (sistemi/dnd35/dati/libro_rhod.toml); mai testo del libro."""
+    import tomllib
+    f = ROOT / "sistemi" / "dnd35" / "dati" / "libro_rhod.toml"
+    if not f.exists():
+        return {}
+    with f.open("rb") as fh:
+        return tomllib.load(fh).get("scheda", {})
+
+
+def dal_libro(voci: "list[dict]") -> "tuple[list[dict], list[dict]]":
+    """(voci ancora non verificabili, voci chiuse dal libro con la sua pagina)."""
+    reg = _registro_libro()
+    restano, chiuse = [], []
+    for v in voci:
+        r = reg.get(v["file"])
+        campo = next((c for c, regola in _CAMPI_DAL_LIBRO.items() if regola == v["regola"]), None)
+        if r and campo and r.get("esito", {}).get(campo) == "torna":
+            chiuse.append({**v, "fonte": f"libro RHoD p.{r['pagina']}", "libro": r["libro"]})
+        else:
+            restano.append(v)
+    return restano, chiuse
+
+
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -3208,7 +3240,7 @@ def main(argv: "list[str] | None" = None) -> int:
                   ensure_ascii=False, indent=1)
         print()
         return 0
-    viol, nv, lette = [], [], 0
+    viol, nv, lette, dal_libro_chiuse = [], [], 0, []
     if a.motore:
         import motore_scheda as MS
         try:
@@ -3238,6 +3270,8 @@ def main(argv: "list[str] | None" = None) -> int:
         bv, bn = bv + xv, bn + xn
         gv, gn = grado_di_sfida(p)
         ev, en_ = velocita(p)
+        en_, chiuse = dal_libro(en_)
+        dal_libro_chiuse += chiuse
         fv, fn = difese(p)
         lv, ln = linguaggi(p)
         rv, rn = ricchezza(p)
@@ -3248,7 +3282,7 @@ def main(argv: "list[str] | None" = None) -> int:
         viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv + wv
         nv += tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn
     if a.json:
-        uscita = {"schede": lette, "violazioni": viol, "non_verificabili": nv}
+        uscita = {"schede": lette, "violazioni": viol, "non_verificabili": nv, "verificate_sul_libro": dal_libro_chiuse}
         if a.motore:
             uscita["motore"] = dal_motore
         json.dump(uscita, sys.stdout, ensure_ascii=False, indent=1)
@@ -3259,7 +3293,8 @@ def main(argv: "list[str] | None" = None) -> int:
             nome = f"{v['talento_it']} — manca " if v["verifica"] == "talenti" else ""
             print(f"{dove}: [{v['verifica']}] {nome}{v['testo']}  [regola {v['regola']}, fonte {v['fonte']}]")
         print(f"{'✗' if viol else '✓'} verifica_scheda: {lette} schede, {len(viol)} violazioni in "
-              f"{len({v['file'] for v in viol})} schede, {len(nv)} voci non verificabili")
+              f"{len({v['file'] for v in viol})} schede, {len(nv)} voci non verificabili"
+              + (f", {len(dal_libro_chiuse)} chiuse sul libro" if dal_libro_chiuse else ""))
         if a.motore:
             print(f"  motore {a.motore}: {dal_motore['giudicati']} elementi giudicati, "
                   f"{dal_motore['sconosciuti']} senza sistema noto (non giudicati)")
