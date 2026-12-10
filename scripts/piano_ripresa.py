@@ -52,12 +52,14 @@ Esce 0 con almeno un nodo, 3 con ATTENDI o senza nodi; `--json` stampa verdetto,
     python3 scripts/piano_ripresa.py --colloca-misura [--solo-dal AAAA-MM-GG]    # quanto ci azzecca, sul piano stesso
 
 `--colloca` confronta la richiesta con titolo e Chiusura di ogni nodo con due voti, solo stdlib: Okapi BM25 (i tre nodi più
-vicini votano l'ondata) e Complement Naive Bayes (alpha 1, TF-IDF sublineare) addestrato sulle ondate dei nodi. L'ondata
-consigliata è quella del Naive Bayes; la fiducia è metà probabilità del Naive Bayes e metà quota BM25 dei tre vicini, se il
-BM25 vota la stessa ondata, altrimenti 0. Risponde anche con il tipo (espansione di un nodo, foglia nuova, ramo nuovo) e le
-prime tre posizioni. Da 0,44 (`SOGLIA_COLLOCA`) il punto si può aggiungere da solo e `--colloca` esce 0; sotto serve una
-card con le tre posizioni e esce 3. Non scrive nel piano. La soglia è la mediana delle soglie di una validazione incrociata
-(10 pieghe per 20 semi, bersaglio di precisione 0,80) che `--colloca-misura` stampa; i confini del tipo non sono misurati.
+vicini votano l'ondata) e Complement Naive Bayes (alpha 1, TF-IDF sublineare) addestrato sulle ondate dei nodi. Il punteggio
+di ogni ondata è la media dei due; l'ondata consigliata è il massimo e la fiducia è quel massimo. Risponde anche con la
+probabilità stimata (calibrazione di Platt), le ondate possibili (insieme conformale, alpha 0,2), il tipo (espansione di un
+nodo, foglia nuova, ramo nuovo) e le prime tre posizioni. Da 0,44 (`SOGLIA_COLLOCA`) il punto si può aggiungere da solo e
+`--colloca` esce 0; sotto la collocazione è dubbia, serve una card con le tre posizioni e esce 3. Non scrive nel piano. La
+soglia è la mediana delle soglie di una validazione incrociata (10 pieghe per 20 semi, bersaglio di precisione 0,80) che
+`--colloca-misura` stampa, con i coefficienti di Platt e il quantile conforme; i confini del tipo non sono misurati.
+Perché è fatto così: ADR-0180 e docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md.
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
@@ -1301,13 +1303,18 @@ def metti_visto(testo: str, nodo: str, pr: str, sha: str, oggi: dt.date, chi: st
 #  1. Okapi BM25 (k1 1,5 · b 0,75) sul titolo e la Chiusura di ogni nodo: i tre nodi più vicini votano l'ondata;
 #  2. Complement Naive Bayes (Rennie et al. 2003; alpha 1, il valore di scikit-learn) su TF-IDF delle stesse parole,
 #     addestrato sulle ondate dei nodi: dà la probabilità di ogni ondata.
-# Le parole si riducono ai primi 6 caratteri (singolare e plurale si incontrano). L'ondata è quella del Naive Bayes;
-# la fiducia è metà della sua probabilità più metà della quota del BM25, se il BM25 vota la stessa ondata (altrimenti 0).
-# Il banco con le altre tecniche provate (Snowball, BM25F, n-grammi, RRF, RM3, SVM, embedding) è in MS-0394.
+# Le parole si riducono ai primi 6 caratteri (singolare e plurale si incontrano).
+# I due voti si mediano (peso uguale): l'ondata è il massimo della media e la fiducia è quel massimo. Poi la calibrazione di
+# Platt dà la probabilità stimata e l'insieme conformale le ondate possibili (ADR-0180).
+# Il banco con le altre tecniche provate è in MS-0394, ADR-0180 e docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md.
 BM25_K1, BM25_B, COLLOCA_PREFISSO, NB_ALPHA = 1.5, 0.75, 6, 1.0
 # Soglia: la mediana delle soglie scelte da una validazione incrociata (10 pieghe × 20 semi, bersaglio di precisione 0,80,
 # scelta sul training e applicata al test): 0,44 sui titoli e 0,43 sulle prime quindici parole della Chiusura.
 SOGLIA_COLLOCA = 0.44
+# Calibrazione di Platt (regressione logistica sulla sola fiducia) e insieme conformale (LAC, alpha 0,2), calcolati da
+# `--colloca-misura` sul leave-one-out del piano; il test li ricontrolla e `--colloca-misura` li ristampa se il piano cambia.
+PLATT_A, PLATT_B = 6.7, -2.5
+CONFORMALE_ALPHA, CONFORMALE_Q = 0.2, 0.94
 # Fra punteggio normalizzato del primo nodo e tipo: NON misurati (il piano non dice se un nodo è nato come espansione).
 SOGLIA_ESPANSIONE, SOGLIA_RAMO_NUOVO = 0.30, 0.10
 PAROLE_VUOTE_COLLOCA = frozenset("il lo la le gli un una uno i di del dello della dei degli delle da dal dalla dai dalle in "
@@ -1370,6 +1377,12 @@ def _complement_nb(docs: list[list[str]], etichette: list[str], query: list[str]
     return {e: math.exp(x - m) / z for e, x in jll.items()}
 
 
+def _platt(fiducia: float, a: float | None = None, b: float | None = None) -> float:
+    """Probabilità stimata che l'ondata consigliata sia giusta (calibrazione di Platt della fiducia)."""
+    a, b = (PLATT_A if a is None else a), (PLATT_B if b is None else b)
+    return 1 / (1 + math.exp(-(a * fiducia + b)))
+
+
 def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dict[str, str] | None = None,
             escludi: str | None = None) -> dict:
     """Dove entra una richiesta nuova: l'ondata consigliata, i nodi vicini, il tipo e la fiducia. Non scrive.
@@ -1377,8 +1390,9 @@ def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dic
     corpus = [p for p in punti if p["id"] != escludi]
     per_id = {p["id"]: p for p in punti}
     q = _parole_colloca(richiesta)
-    esito = {"richiesta": richiesta, "soglia": SOGLIA_COLLOCA, "fiducia": 0.0, "azione": "card", "tipo": None,
-             "padre": None, "vicini": [], "posizioni": [], "prossimo_id": None}
+    esito = {"richiesta": richiesta, "soglia": SOGLIA_COLLOCA, "fiducia": 0.0, "probabilita": 0.0, "azione": "card",
+             "tipo": None, "padre": None, "vicini": [], "posizioni": [], "ondate_possibili": [], "punteggi": {},
+             "prossimo_id": None}
     ids = [int(m.group(1)) for p in punti if (m := re.fullmatch(r"R-(\d+)", p["id"]))]
     esito["prossimo_id"] = f"R-{max(ids) + 1:03d}" if ids else None
     if not q or not corpus:
@@ -1395,13 +1409,16 @@ def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dic
         voti[onda[corpus[k]["id"]]] = voti.get(onda[corpus[k]["id"]], 0) + sc[k]
     totale = sum(voti.values())
     quota = {o: v / totale for o, v in voti.items()}
-    bm25_top = max(quota, key=lambda o: (quota[o], o))
     prob = _complement_nb(docs, [onda[p["id"]] for p in corpus], q)
     if not prob:
         return esito
-    graduatoria = sorted(prob.items(), key=lambda x: (-x[1], x[0]))
+    punteggi = {o: 0.5 * prob.get(o, 0.0) + 0.5 * quota.get(o, 0.0) for o in set(prob) | set(quota)}
+    graduatoria = sorted(punteggi.items(), key=lambda x: (-x[1], x[0]))
     top, p_top = graduatoria[0]
-    esito["fiducia"] = round(0.5 * p_top + 0.5 * (quota[top] if bm25_top == top else 0.0), 2)
+    esito["fiducia"] = round(p_top, 2)
+    esito["punteggi"] = {o: round(v, 4) for o, v in graduatoria}
+    esito["probabilita"] = round(_platt(p_top), 2)
+    esito["ondate_possibili"] = [o for o, v in graduatoria if v >= 1 - CONFORMALE_Q]
     norm = sc[vicini[0]] / massimo if massimo else 0.0
     esito["vicini"] = [{"nodo": corpus[k]["id"], "titolo": corpus[k]["titolo"], "ondata": onda[corpus[k]["id"]],
                         "punteggio": round(sc[k], 2)} for k in vicini]
@@ -1418,7 +1435,7 @@ def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dic
         esito["tipo"] = f"foglia nuova sotto l'ondata {top}"
     else:
         esito["tipo"] = f"ramo nuovo sotto l'ondata {top}"
-    esito["azione"] = "aggiungi" if esito["fiducia"] >= SOGLIA_COLLOCA else "card"
+    esito["azione"] = "aggiungi" if p_top >= SOGLIA_COLLOCA else "card"
     return esito
 
 
@@ -1452,6 +1469,83 @@ def soglia_cv(righe: list[tuple[float, bool]], bersaglio: float = 0.80, pieghe: 
             "copertura": round(auto / tot, 2) if tot else 0.0, "precisione": round(giusti / auto, 2) if auto else 0.0}
 
 
+def _adatta_platt(righe: list[tuple[float, bool]]) -> tuple[float, float]:
+    """Regressione logistica a una variabile (Newton-Raphson, penalità L2 minima): p = 1 / (1 + exp(-(a x + b)))."""
+    a, b = 1.0, 0.0
+    for _ in range(50):
+        g = [0.0, 0.0]
+        h = [[1e-6, 0.0], [0.0, 1e-6]]
+        for x, ok in righe:
+            p = 1 / (1 + math.exp(-(a * x + b)))
+            e, w = p - ok, p * (1 - p)
+            g[0] += e * x
+            g[1] += e
+            h[0][0] += w * x * x
+            h[0][1] += w * x
+            h[1][0] += w * x
+            h[1][1] += w
+        det = h[0][0] * h[1][1] - h[0][1] * h[1][0]
+        if abs(det) < 1e-12:
+            break
+        da = (h[1][1] * g[0] - h[0][1] * g[1]) / det
+        db = (h[0][0] * g[1] - h[1][0] * g[0]) / det
+        a, b = a - da, b - db
+        if abs(da) + abs(db) < 1e-9:
+            break
+    return a, b
+
+
+def _ece(prob: list[float], giusti: list[bool], classi: int = 5) -> float:
+    """Errore di calibrazione atteso: classi di uguale numerosità sulle probabilità, media pesata di |confidenza - esattezza|."""
+    ordine_ = sorted(range(len(prob)), key=lambda i: (prob[i], i))
+    n, tot = len(ordine_), 0.0
+    for c in range(classi):
+        blocco = ordine_[c * n // classi:(c + 1) * n // classi]
+        if blocco:
+            tot += len(blocco) / n * abs(sum(prob[i] for i in blocco) / len(blocco) - sum(giusti[i] for i in blocco) / len(blocco))
+    return tot
+
+
+def _quantile_conforme(punteggi: list[float], alpha: float) -> float:
+    """Quantile di non conformità (LAC, split conformal): il ceil((m+1)(1-alpha))-esimo più piccolo."""
+    m = len(punteggi)
+    k = min(m, math.ceil((m + 1) * (1 - alpha)))
+    return sorted(punteggi)[k - 1]
+
+
+def incertezza_colloca(righe: list[tuple[float, bool]], vere: list[float], pieghe: int = 10, semi: int = 5) -> dict:
+    """Calibrazione di Platt e insieme conformale, misurati fuori campione (10 pieghe × 5 semi): `righe` sono
+    (fiducia, ondata giusta) e `vere` il punteggio dell'ondata vera. Dà i coefficienti adattati su tutto il leave-one-out
+    (quelli di PLATT_A/B e CONFORMALE_Q), l'errore di calibrazione prima e dopo, e di quanti punti è l'insieme conformale."""
+    n = len(righe)
+    a, b = _adatta_platt(righe)
+    q = _quantile_conforme([1 - v for v in vere], CONFORMALE_ALPHA)
+    ece_p, ece_d, br_p, br_d, cop = [], [], [], [], 0.0
+    for seme in range(semi):
+        ordine_ = list(range(n))
+        random.Random(seme).shuffle(ordine_)
+        oof = [0.0] * n
+        copre = 0
+        for k in range(pieghe):
+            test = ordine_[k::pieghe]
+            fuori = set(test)
+            train = [i for i in ordine_ if i not in fuori]
+            pa, pb = _adatta_platt([righe[i] for i in train])
+            qk = _quantile_conforme([1 - vere[i] for i in train], CONFORMALE_ALPHA)
+            for i in test:
+                oof[i] = _platt(righe[i][0], pa, pb)
+                copre += (1 - vere[i]) <= qk
+        ece_p.append(_ece([r[0] for r in righe], [r[1] for r in righe]))
+        ece_d.append(_ece(oof, [r[1] for r in righe]))
+        br_p.append(sum((r[0] - r[1]) ** 2 for r in righe) / n)
+        br_d.append(sum((oof[i] - righe[i][1]) ** 2 for i in range(n)) / n)
+        cop += copre / n
+    return {"platt": {"a": round(a, 1), "b": round(b, 1), "ece_prima": round(sum(ece_p) / semi, 3),
+                      "ece_dopo": round(sum(ece_d) / semi, 3), "brier_prima": round(sum(br_p) / semi, 3),
+                      "brier_dopo": round(sum(br_d) / semi, 3)},
+            "conformale": {"alpha": CONFORMALE_ALPHA, "q": round(q, 2), "copertura": round(cop / semi, 2)}}
+
+
 def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = None) -> dict:
     """Leave-one-out: ogni nodo (il suo titolo come richiesta) è collocato senza se stesso, e si confronta l'ondata
     consigliata con la sua. Dà esattezza, copertura e precisione sopra soglia, la base (l'ondata più grande) e la
@@ -1459,9 +1553,16 @@ def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = N
     per_id = {p["id"]: p for p in punti}
     prove = [p for p in punti if not solo_dal or p["campi"].get("Dal") == solo_dal]
     righe: list[tuple[float, bool]] = []
+    veri: list[float] = []
+    dimensioni: list[int] = []
+    coperti: list[bool] = []
     for p in prove:
         e = colloca(p["titolo"], punti, ondate, None, escludi=p["id"])
-        righe.append((e["fiducia"], bool(e["padre"]) and e["padre"]["ondata"] == radice_ondata(p, per_id, ondate)))
+        vera = radice_ondata(p, per_id, ondate)
+        righe.append((e["punteggi"][e["padre"]["ondata"]] if e["padre"] else 0.0, bool(e["padre"]) and e["padre"]["ondata"] == vera))
+        veri.append(e["punteggi"].get(vera, 0.0))
+        dimensioni.append(sum(1 for v in e["punteggi"].values() if v >= 1 - CONFORMALE_Q))
+        coperti.append(e["punteggi"].get(vera, 0.0) >= 1 - CONFORMALE_Q)
     n = len(prove)
     giuste = sum(r[1] for r in righe)
     sopra = [r for r in righe if r[0] >= SOGLIA_COLLOCA]
@@ -1472,19 +1573,25 @@ def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = N
             "precisione_automatici": round(auto_giuste / auto, 2) if auto else 0.0,
             "copertura": round(auto / n, 2) if n else 0.0,
             "base": round(max(tutte.values()) / n, 2) if n else 0.0, "soglia": SOGLIA_COLLOCA,
-            "cv": soglia_cv(righe) if n >= 30 else None}
+            "cv": soglia_cv(righe) if n >= 30 else None,
+            "incertezza": (incertezza_colloca(righe, veri) | {"dubbie": round(1 - len(sopra) / n, 2),
+                                                             "insieme_medio": round(sum(dimensioni) / n, 2),
+                                                             "insieme_singoli": round(sum(d == 1 for d in dimensioni) / n, 2),
+                                                             "coperti_con_costanti": round(sum(coperti) / n, 2)}) if n >= 30 else None}
 
 
 def testo_colloca(e: dict) -> str:
     if not e["padre"]:
         return "colloca: nessuna parola della richiesta compare nel piano: serve una card, nessuna posizione da proporre."
     r = [f"colloca: ondata {e['padre']['ondata']} {e['padre']['titolo']} · {e['tipo']} · fiducia {e['fiducia']:.2f} "
-         f"(soglia {e['soglia']:.2f})"]
+         f"(soglia {e['soglia']:.2f}) · probabilità stimata che sia giusta {e['probabilita']:.0%}"]
     if e["azione"] == "aggiungi":
         r.append(f"sopra la soglia: aggiungere il punto sotto {e['padre']['ondata']} (numero libero nel piano: {e['prossimo_id']}; "
                  "controllare le PR aperte, che prenotano numeri non ancora nel piano)")
     else:
         r.append("sotto la soglia: card con le prime posizioni, la prima è la consigliata")
+    r.append(f"ondate possibili (insieme conformale, copertura attesa {1 - CONFORMALE_ALPHA:.0%}): {', '.join(e['ondate_possibili'])}"
+             + (" · una sola: poco dubbio" if len(e["ondate_possibili"]) == 1 else f" · {len(e['ondate_possibili'])} candidate: dubbia"))
     for i, x in enumerate(e["posizioni"][:3], 1):
         r.append(f"  {i}. ondata {x['ondata']} {x['titolo_ondata']} · quota {x['quota']:.2f} · nodo più vicino {x['nodo_piu_vicino']}")
     for x in e["vicini"]:
@@ -1655,7 +1762,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(m, ensure_ascii=False, indent=2) if a.json else
               f"colloca: {m['nodi']} nodi provati, ondata giusta {m['esatti']} ({m['esattezza']:.0%}); base (sempre l'ondata più grande) {m['base']:.0%}; "
               f"sopra la soglia {m['soglia']:.2f}: {m['automatici']} automatici ({m['copertura']:.0%}), giusti {m['automatici_giusti']} ({m['precisione_automatici']:.0%})"
-              + (f"; validazione incrociata (bersaglio {m['cv']['bersaglio']:.2f}): soglia mediana {m['cv']['soglia_mediana']}, fuori campione copertura {m['cv']['copertura']:.0%}, precisione {m['cv']['precisione']:.0%}" if m["cv"] else ""))
+              + (f"; validazione incrociata (bersaglio {m['cv']['bersaglio']:.2f}): soglia mediana {m['cv']['soglia_mediana']}, fuori campione copertura {m['cv']['copertura']:.0%}, precisione {m['cv']['precisione']:.0%}" if m["cv"] else "")
+              + (f"; incertezza: errore di calibrazione {m['incertezza']['platt']['ece_prima']} → {m['incertezza']['platt']['ece_dopo']} con Platt "
+                 f"(a {m['incertezza']['platt']['a']}, b {m['incertezza']['platt']['b']}); insieme conformale al {1 - CONFORMALE_ALPHA:.0%}: "
+                 f"q {m['incertezza']['conformale']['q']}, copertura fuori campione {m['incertezza']['conformale']['copertura']:.0%}, "
+                 f"{m['incertezza']['insieme_medio']} ondate in media, {m['incertezza']['insieme_singoli']:.0%} con una sola; "
+                 f"dubbie (sotto soglia) {m['incertezza']['dubbie']:.0%}" if m["incertezza"] else ""))
         return 0
     if a.ramo:
         print("\n".join(ramo(punti, a.ramo, ondate)))

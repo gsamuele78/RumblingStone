@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-10 | scripts/piano_ripresa.py | R-139: `--colloca`, `--colloca-misura` e `--solo-dal`; due voti in stdlib, BM25… | 🟡 nessuna differenza significativa a IC95 e scelta fatta sullo stesso corpus; sui 58 nodi del 2/12 non batte la base (62% contro 67%); mancano l'hook all'avvio… |
+| 2026-12-10 | scripts/piano_ripresa.py | R-139: `--colloca`, `--colloca-misura` e `--solo-dal`; media di due voti in std… | 🟡 nessuna differenza significativa a IC95 contro il BM25 da solo e scelta fatta sullo stesso corpus; sui 58 nodi del 2/12 non batte la base (66% contro 67%); m… |
 | 2026-12-10 | Bestiario/mostri/ (10 schede) | R-218, gruppo C: le voci della CA scritte in dieci schede su venti dove la somm… | ✅ 10 schede su 20; 10 senza somma che torni o con fonte non SRD |
 | 2026-12-10 | Bestiario/villain/Ghaurush_Cenerevento/… | R-218, gruppo B: «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontr… | ✅ 1 scheda su 20; 9 con scarti da decidere, 10 senza composizione scritta |
 | 2026-12-10 | Bestiario/ (3 schede) | R-218, gruppo A: «(human)» nel tipo di thayan-heavy-infantry, teschio-nero-comm… | ✅ 3 schede su 10 del gruppo A; druid-bear-ally tolta (in forma d'orso la velocità è quella dell'animale, la razza la sbaglierebbe); 1 con violazione da decider… |

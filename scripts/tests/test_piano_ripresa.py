@@ -1270,7 +1270,13 @@ def piano_colloca():
             + "\n## 2. Ondata B · Stampa\n\n"
             + n("R-004", "B", "Impaginare il booklet in typst", "il booklet esce in PDF con il tema")
             + n("R-005", "B", "Font e copertina del booklet", "il PDF del booklet ha la copertina e i font fissati")
-            + n("R-006", "B", "Segnalibri del PDF", "il PDF ha i segnalibri dei capitoli"))
+            + n("R-006", "B", "Segnalibri del PDF", "il PDF ha i segnalibri dei capitoli")
+            + "\n## 3. Ondata C · Regole\n\n"
+            + n("R-007", "C", "Statblock dei mostri", "ogni mostro ha la scheda con i dadi vita e la classe armatura")
+            + n("R-008", "C", "Talenti e incantesimi", "i talenti citano la fonte SRD e il livello dell'incantesimo")
+            + "\n## 4. Ondata D · Piano\n\n"
+            + n("R-009", "D", "Piano di ripresa", "il registro dei nodi ha il padre e le dipendenze")
+            + n("R-010", "D", "Changelog dei lotti", "ogni lotto chiuso lascia una riga nel registro"))
 
 
 def esegui_colloca(testo, *args):
@@ -1290,7 +1296,9 @@ class Colloca(unittest.TestCase):
         e = json.loads(r.stdout)
         self.assertEqual((e["azione"], e["padre"]["ondata"]), ("aggiungi", "A"))
         self.assertGreaterEqual(e["fiducia"], e["soglia"])
-        self.assertEqual(e["prossimo_id"], "R-007")
+        self.assertIn("A", e["ondate_possibili"])
+        self.assertGreater(e["probabilita"], 0.5)
+        self.assertEqual(e["prossimo_id"], "R-011")
         self.assertEqual(len(e["vicini"]), 3)
 
     def test_colloca_altra_ondata(self):
@@ -1298,13 +1306,13 @@ class Colloca(unittest.TestCase):
         self.assertEqual(json.loads(r.stdout)["padre"]["ondata"], "B")
 
     def test_colloca_sotto_la_soglia_chiede_la_card(self):
-        # Naive Bayes e BM25 non votano la stessa ondata: la fiducia scende sotto la soglia e l'uscita è 3
-        r = esegui_colloca(piano_colloca(), "--colloca", "mappa PDF", "--json")
+        # due ondate quasi alla pari: la fiducia scende sotto la soglia e l'uscita è 3
+        r = esegui_colloca(piano_colloca(), "--colloca", "PDF città", "--json")
         self.assertEqual(r.returncode, 3, r.stdout)
         e = json.loads(r.stdout)
         self.assertEqual(e["azione"], "card")
         self.assertLess(e["fiducia"], e["soglia"])
-        self.assertEqual({x["ondata"] for x in e["posizioni"]}, {"A", "B"})
+        self.assertTrue({"A", "B"} <= {x["ondata"] for x in e["posizioni"]})
 
     def test_colloca_senza_parole_note(self):
         r = esegui_colloca(piano_colloca(), "--colloca", "zzzz qqqq")
@@ -1333,6 +1341,15 @@ class Colloca(unittest.TestCase):
         self.assertGreaterEqual(m["copertura"], 0.30, m)
         self.assertGreater(m["esattezza"], m["base"], m)
         self.assertLess(abs(m["cv"]["soglia_mediana"] - m["soglia"]), 0.10, m)
+        inc = m["incertezza"]
+        # le costanti del codice vengono da questa misura: se il piano cambia molto, `--colloca-misura` le ristampa
+        sys.path.insert(0, str(REPO / "scripts"))
+        import piano_ripresa as pr
+        self.assertLess(abs(inc["platt"]["a"] - pr.PLATT_A), 1.5, inc)
+        self.assertLess(abs(inc["platt"]["b"] - pr.PLATT_B), 0.6, inc)
+        self.assertLess(abs(inc["conformale"]["q"] - pr.CONFORMALE_Q), 0.06, inc)
+        self.assertLess(inc["platt"]["ece_dopo"], inc["platt"]["ece_prima"], inc)  # la calibrazione migliora fuori campione
+        self.assertGreaterEqual(inc["conformale"]["copertura"], 0.75, inc)  # copertura attesa 0,80
         self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)  # bersaglio 0,80, fuori campione scende di qualche punto
         r2 = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--json"], capture_output=True, text=True,
                             timeout=120, cwd=REPO)
