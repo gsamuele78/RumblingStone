@@ -88,6 +88,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-12-10 | Bestiario/mostri/razorfiend-green-cr9.m… | R-228: il Razorfiend verde riparte dal blocco del libro (bestia magica, 10 DV,… | ✅ 0 violazioni; 3 voci di CA e velocità chiuse |
 | 2026-12-10 | scripts/riscontro_libro.py, sistemi/dnd… | R-228, ADR-0180: le schede RHoD si confrontano col libro letto in memoria; nel… | ✅ 206 → 203 non verificabili; 16 schede nel registro; 2 scarti veri da decidere (razorfiend-green-cr9, rethmar-militia-cr05) |
+| 2026-12-10 | Bestiario/mostri/ (10 schede) | R-218, gruppo C: le voci della CA scritte in dieci schede su venti dove la somm… | ✅ 10 schede su 20; 10 senza somma che torni o con fonte non SRD |
 | 2026-12-10 | Bestiario/villain/Ghaurush_Cenerevento/… | R-218, gruppo B: «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontr… | ✅ 1 scheda su 20; 9 con scarti da decidere, 10 senza composizione scritta |
 | 2026-12-10 | Bestiario/ (3 schede) | R-218, gruppo A: «(human)» nel tipo di thayan-heavy-infantry, teschio-nero-comm… | ✅ 3 schede su 10 del gruppo A; druid-bear-ally tolta (in forma d'orso la velocità è quella dell'animale, la razza la sbaglierebbe); 1 con violazione da decider… |
 | 2026-12-10 | sistemi/dnd35/dati/creature_base_dndtoo… | R-218: creature base di srd.dndtools.org a una fonte sola (mind flayer); Zarim… | ✅ 1 riga chiusa su 24 del gruppo E; il resto senza dati o con violazioni da decidere |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-223, la velocità a terra PF1e | R-223: il plugin `pf1e` ha la velocità dal PRD (sette razze del Core, armature con categoria, tabella «Base Speed», barbaro, monaco) e `creature_base.toml` por… |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: `state_apply.py --check` nel passo dei verificatori salta la guardia del… | in corso: PR non unita |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: i 17 verificatori fuori da CI e dal registro girano nel job… | in corso: PR non unita |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-217, le armi dei manuali PF1e | R-217: `verifica_scheda` giudica dado e critico delle 198 armi di `armi_manuali.toml` (nome inglese del PRD; il Core vince sui nomi uguali). L'estrattore scriv… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 392 voci, l'ultima MS-0392 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 394 voci, l'ultima MS-0394 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
