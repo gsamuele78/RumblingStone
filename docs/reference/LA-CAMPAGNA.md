@@ -1,6 +1,21 @@
-# La campagna in breve: i personaggi e i nemici
+# La campagna in breve: gli archi, i personaggi e i nemici
 
-> Pagina di riferimento: i quattro PG e i PNG e villain principali. Lo stato vivo (chi è in gioco, chi no, i livelli di oggi) sta nel `campaign/state.md` del ramo del gruppo (`campaign-group-<nome>`) e prevale su questa pagina; quello di `main` è un modello e può essere indietro ([state.md](../../campaign/state.md)); la guida per chi dirige è il [Playbook del DM](../../campaign/DM-CAMPAIGN-PLAYBOOK.md). Gli archi stanno nel [README](../../README.md#la-campagna). Forma e motivi: [ADR-0123](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md).
+> Pagina di riferimento: gli archi con le loro cartelle, i quattro PG e i PNG e villain principali. Lo stato vivo (chi è in gioco, chi no, i livelli di oggi) sta nel `campaign/state.md` del ramo del gruppo (`campaign-group-<nome>`) e prevale su questa pagina; quello di `main` è un modello e può essere indietro ([state.md](../../campaign/state.md)); la guida per chi dirige è il [Playbook del DM](../../campaign/DM-CAMPAIGN-PLAYBOOK.md). Forma e motivi: [ADR-0123](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md).
+
+## Gli archi
+
+| Arco | Cartella |
+|---|---|
+| 00 · L'adattamento di *Red Hand of Doom* | `00_Red Hand Of Doom` |
+| 01 · La miniera | `01_LaMiniera` |
+| 02 · La Scala d'Ossa e l'Abbattor dei funghi | `02_scaladossa-abbattor-funghi` |
+| 03 · La Cittadella | `03_la Cittadella` |
+| 04 · La tomba di Belkram | `04_tomba_di_Belkram` |
+| 05 · La stanza runica | `05_aa-stanza-runica` |
+| 06 · La stanza della Corona di Adamantio | `06_Stanza-corona-di-adamantio` |
+| 07 · Il Portale della Forgia Eterna | `07_il Portale Della Forgia Eterna` |
+| 08 · La battaglia di Hammerfist | `08_La Battaglia Di Hammerfist` |
+| 09 · Dopo Hammerfist: Rethmar, Dauth, Channathgate | `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist` |
 
 ## I personaggi giocanti
 

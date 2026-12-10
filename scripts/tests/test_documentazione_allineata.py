@@ -269,6 +269,15 @@ class TestCartelle(_ConCartella):
         assert codice == 1
         assert "nuova-parte/" in out and "README.md" in out
 
+    def test_cartella_citata_nella_pagina_degli_archi_passa(self) -> None:
+        """R-082: la tabella degli archi sta in docs/reference/LA-CAMPAGNA.md, rimandata dal README."""
+        r, base = self.repo
+        _scrivi(r, "nuova-parte/leggimi.md", "x\n")
+        _scrivi(r, "docs/reference/LA-CAMPAGNA.md", "| `nuova-parte/` | cosa c'è |\n")
+        _commit(r, "cartella nuova, citata nella pagina degli archi")
+        codice, out = _esegui("--rispetto-a", base, "--radice", str(r))
+        assert codice == 0, out
+
     def test_cartella_nuova_citata_passa(self) -> None:
         r, base = self.repo
         _scrivi(r, "nuova-parte/leggimi.md", "x\n")
