@@ -4654,7 +4654,30 @@ repo scritto con altre parole.
 - **Testo:** la prosa e i tag `[Private source …]` tolti dalle righe dei talenti e degli incantesimi di githyanki-captain-gish (la nota diventa «Scelta dei talenti»), Varis Seta Argento, Avarthel e Morlin e portati in una nota sotto la riga; il testo è lo stesso, nessun talento o incantesimo cambia. Misura sulle quattro schede: 0 violazioni, le righe «non è un talento di nessuna fonte» spariscono.
 - **Non fatte, con la ragione:** «Critico Potente» (hobgoblin veterani) e «Specializzazione nello Scudo» (Bothor) sono talenti non SRD senza nome italiano con due fonti; i nove nomi italiani di incantesimi di Avarthel e Morlin restano fuori dalle liste. Vanno a R-227.
 
-### MS-0395 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, con BM25 e Naive Bayes fusi e una soglia da validazione incrociata
+### MS-0395 · 2026-12-10 · R-218, scarti del gruppo B: i TS dello sciamano loxo alla regola
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** tiri-salvezza loxo gruppo-b schede violazioni
+- **Origine:** card di Jfs del 10/12, «Alzo al valore della regola» (tap diretto, 11:24 UTC).
+- **Testo:** loxo-shaman6-cr7: scritta la composizione «Large monstrous humanoid, Druid 6» e alzati i TS da +8/+3/+9 a +9/+6/+12 (tipo mostruoso umanoide + druido 6, Cos 16, Sag 18), anche nella riga in inglese. Prima e dopo: nessuna violazione; il GS resta non verificabile perché la scheda scrive 3d10 razziali contro i 5d8 del loxo di new.dndtools (fonte unica).
+- **Non fatto:** drow-warrior-cr1, Vol +2 contro +1: nessun bonus dichiarato che lo spieghi, serve la scelta di Jfs sulla sorgente.
+- **Build legale (regola di Jfs del 10/12, via coordinatore):** il loxo non resta con 3d10 razziali: scheda ricostruita su 5d8 (base new.dndtools) + Druid 6, 82 pf, BAB +9/+18, TS +9/+7/+13, bastone +13; il verificatore non dà più né violazioni né il GS non verificabile, senza eccezioni dichiarate.
+
+### MS-0396 · 2026-12-10 · R-218, build legali al GS: gnoll e drow warrior
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** build-legale gnoll drow-warrior gs schede
+- **Origine:** card di Jfs del 10/12, «Sì, build legali» (11:50 UTC) per i gnoll e «Sag 14 al drow, loxo già in regola» (11:50 UTC); regola «scarti = build legale fino al GS, mai eccezioni».
+- **Testo:** gnoll-chieftain-cr10 ricostruito come Gnoll con Barbarian 9 (2d8+9d12+33, 97 pf, BAB +10, TS +11/+5/+6, +1 greataxe +17/+12); gnoll-cleric-yeenoghu-cr7 con BAB +5 (flail +11/+6, lotta +9); gnoll-ranger4-cr5 con Vol +2; le tre con amuleto dell'armatura naturale +1 (naturale +1 del gnoll più +1 di potenziamento, CA invariata) e scurovisione 18 m, e con `tipo:` scritto così il GS si ricostruisce senza messaggio. drow-warrior-cr1: Sag 13→14, Vol +2 spiegato dalla caratteristica.
+- **Misura:** prima, il verificatore dava GS non ricostruibile per le tre schede gnoll e Vol +2 contro +1 per il drow; dopo, 0 violazioni e 0 non verificabili sulle tre gnoll; il drow resta con il GS non verificabile (composizione dei DV non scritta, invariato).
+- **Non fatto:** Zin'thara, mago rosso, centauri (PR seguenti); drow warrior: composizione DV.
+### MS-0397 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, con BM25 e Naive Bayes fusi e una soglia da validazione incrociata
 
 - **Data:** 2026-12-10
 - **PR:** #789
@@ -4691,7 +4714,7 @@ repo scritto con altre parole.
 - **Documentazione:** [ADR-0180](adr/ADR-0180-la-collocazione-delle-richieste-e-una-media-di-due-voti-con-una-probabilita-dichiarata.md), `docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md` (perché e limiti), `docs/how-to/GUIDA-MISURA-COLLOCA.md` (come si rifà la misura, anche con il banco).
 - **Aperte:** l'hook all'avvio del thread che aggiunge il nodo sopra soglia, la card con le tre posizioni sotto soglia, e il registro degli esiti da cui ricavare la percentuale di collocazioni accettate per il riepilogo del lunedì (la card di Jfs cmsg_019sykApdKEBBe8D8NJyiFEG7YYzJN7ekx8fcfW16EZ9gw è senza risposta). Il nodo resta `[ ]` e senza Visto.
 
-### MS-0396 · 2026-12-10 · R-139: adozione in unstable delle dipendenze di `--colloca` modo completo, con licenze lette e embedding sospesi
+### MS-0398 · 2026-12-10 · R-139: adozione in unstable delle dipendenze di `--colloca` modo completo, con licenze lette e embedding sospesi
 
 - **Data:** 2026-12-10
 - **PR:** #789
