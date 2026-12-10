@@ -4689,3 +4689,15 @@ repo scritto con altre parole.
 - **Testo:** Zin'thara passa a Mago (Illusionista) 10 / Danzatrice delle Ombre 2 (10d4+2d8+12, 47 pf, Vol +10, BAB +6/lotta +5, pugnale +8, balestra +11, Int 23 al 12° livello, talento Spell Penetration, `tipo:` con le classi, slot 4+1 al 4° e 3+1 al 5°). Mago rosso: Wizard 9 (9d4+18, 41 pf, TS +7/+8/+9, BAB +4, pugnale +5, cono di freddo e muro di forza fra i tipici, Spell Penetration e Improved Initiative). Centauri: `tipo:` scritto (Fighter 6 e Ranger 4 su 4d8 mostruoso), TS alla regola; il capo tiene Temp +12 con Great Fortitude (ottavo talento, nessun oggetto).
 - **Misura:** prima, centauri con 3 e 2 violazioni sui TS e GS non ricostruibile; mago rosso GS non ricostruibile; dopo, 0 violazioni e 0 non verificabili sui tre; Zin'thara 0 violazioni e GS ricostruito (restano non verificabili abilità e talenti di classe).
 - **Non fatto:** loxo DV e abishai/miconidi mancanti nel toml.
+
+### MS-0398 · 2026-12-10 · R-218, deathlock: la variante del DM scritta come variante, senza abbassare il GS
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** deathlock variante gs schede
+- **Origine:** card di Jfs del 10/12, «Githyanki ok, deathlock variante» (09:30 UTC); regola «scarti = build legale, mai eccezioni» con le due eccezioni già decise (deathlock e abishai azzurro).
+- **Testo:** deathlock-cr8 tiene 8d12 e GS 8 e dichiara la riga «Grado di sfida diverso dalla regola: 8 contro il 3 del deathlock di Libris Mortis (3d12, avanzamento per classe)»: la fonte non ha una versione più forte, il canone del DM del 5/5 (commit 3260ff9d) è la variante.
+- **Misura:** prima e dopo 0 violazioni e 1 non verificabile (nessuna base nei dati): la nota non fa scendere il conto, registra la scelta.
+- **Non fatto:** il GS del deathlock resta non verificabile finché non c'è una base nei dati (R-228).
