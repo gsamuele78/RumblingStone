@@ -163,7 +163,15 @@ def confronta(libro: dict, scheda: dict) -> "tuple[dict[str, str], str]":
     for k, it in CARATTERISTICHE:
         uno(it.lower(), libro["campi"][k], scheda[k])
     uno("velocita", libro["campi"]["velocita"], scheda["velocita"])
-    uno("ca", libro["campi"]["ca"], scheda["ca"])
+    # la CA non cresce coi livelli: con la stessa Destrezza una CA diversa viene da armatura, scudo o
+    # talenti e va guardata (scarto), non spiegata dal potenziamento
+    ca_l, ca_s = libro["campi"]["ca"], scheda["ca"]
+    if ca_l is None or ca_s is None:
+        esiti["ca"] = "non_letto"
+    elif ca_l == ca_s:
+        esiti["ca"] = "torna"
+    else:
+        esiti["ca"] = "potenziato" if libro["campi"]["dex"] != scheda["dex"] and potenziata else "scarto"
     if lib_liv and sch_liv:
         esiti["livelli"] = "torna" if (lc == sc if lc and sc else lib_liv == sch_liv) else (
             "potenziato" if potenziata else "scarto")

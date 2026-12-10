@@ -16,13 +16,13 @@
 libro = "Doom Fist Monk"
 pagina = 118
 ricetta = "libro: monk 4 → scheda: monk 7 (+3 livelli)"
-esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "torna", car = "torna", velocita = "potenziato", ca = "potenziato", livelli = "potenziato", gs = "potenziato" }
+esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "torna", car = "torna", velocita = "potenziato", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
 
 [scheda."Bestiario/mostri/hobgoblin-doom-hand-cleric5-cr5.md"]
 libro = "Doom Hand Cleric"
 pagina = 118
 ricetta = "libro: cleric 3 → scheda: cleric 5 (+2 livelli)"
-esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "potenziato", car = "torna", velocita = "torna", ca = "potenziato", livelli = "potenziato", gs = "potenziato" }
+esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "potenziato", car = "torna", velocita = "torna", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
 
 [scheda."Bestiario/mostri/goblin-worg-raider-ftr5-cr5.md"]
 libro = "Goblin Worg Rider"
@@ -40,13 +40,13 @@ esito = { for = "scarto", des = "scarto", cos = "scarto", int = "scarto", sag = 
 libro = "Hobgoblin Bladebearer"
 pagina = 119
 ricetta = "libro: fighter 4 → scheda: fighter 6 (+2 livelli)"
-esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "potenziato", livelli = "potenziato", gs = "potenziato" }
+esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
 
 [scheda."Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md"]
 libro = "Hobgoblin Regular"
 pagina = 119
 ricetta = "libro: warrior 2 → scheda: warrior 3 (+1 livelli)"
-esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "potenziato", livelli = "potenziato", gs = "potenziato" }
+esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
 
 [scheda."Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md"]
 libro = "Hobgoblin Veteran"
@@ -58,7 +58,7 @@ esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "tor
 libro = "Kulkor Zhul War Adept"
 pagina = 120
 ricetta = "libro: sorcerer 6 → scheda: sorcerer 7 (+1 livelli)"
-esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "potenziato", livelli = "potenziato", gs = "potenziato" }
+esito = { for = "torna", des = "torna", cos = "torna", int = "torna", sag = "torna", car = "torna", velocita = "torna", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
 
 [scheda."Bestiario/mostri/ghost-lion-spettrale-cr8.md"]
 libro = "Ghost Dire Lion"
@@ -100,7 +100,7 @@ esito = { for = "scarto", des = "scarto", cos = "torna", int = "scarto", sag = "
 libro = "Ozyrrandion"
 pagina = 115
 ricetta = "libro: 11 DV → scheda: 22 DV (+11 DV)"
-esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "potenziato", sag = "potenziato", car = "potenziato", velocita = "torna", ca = "potenziato", livelli = "potenziato", gs = "potenziato" }
+esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "potenziato", sag = "potenziato", car = "potenziato", velocita = "torna", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
 
 [scheda."Bestiario/villain/Azarr_Kul/azarr-kul-final-cr17.md"]
 libro = "High Wyrmlord Azarr Kul"

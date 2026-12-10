@@ -47,9 +47,16 @@ class Confronto(unittest.TestCase):
     def test_livello_in_piu_e_potenziato_non_scarto(self):
         esiti, ricetta = RL.confronta(_libro(), _scheda())
         self.assertEqual(esiti["velocita"], "torna")
-        self.assertEqual(esiti["ca"], "potenziato")
         self.assertEqual(esiti["gs"], "potenziato")
         self.assertIn("(+1 livelli)", ricetta)
+
+    def test_la_ca_con_la_stessa_destrezza_e_scarto_anche_se_i_livelli_crescono(self):
+        esiti, _ = RL.confronta(_libro(), _scheda())
+        self.assertEqual(esiti["ca"], "scarto")
+
+    def test_la_ca_con_destrezza_diversa_e_potenziato(self):
+        esiti, _ = RL.confronta(_libro(), _scheda(dex="15"))
+        self.assertEqual(esiti["ca"], "potenziato")
 
     def test_stessi_livelli_numero_diverso_e_scarto(self):
         esiti, _ = RL.confronta(_libro(), _scheda(tipo="Medium humanoid, Warrior 2, LE", dv="2", ca="20"))
