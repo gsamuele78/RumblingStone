@@ -1,9 +1,9 @@
 # Myconid Sovereign (sovrano miconide) [TRANSCRIBED — homebrew 3.5, L1 2026-07-08]
-**Faction**: aberration | **Role**: caster-boss | **Environment**: underdark | **CR**: 7 | **Source**: encounter homebrew 3.5 `Bestiario/pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt` (NON la pagina Kassoon, che è 5e) | **Status**: transcribed
+**Faction**: aberration | **Role**: caster-boss | **Environment**: underdark | **CR**: 9 | **Source**: encounter homebrew 3.5 `Bestiario/pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt` (NON la pagina Kassoon, che è 5e) | **Status**: transcribed
 
 
 ```statblocco
-gs: 7
+gs: 9
 tipo: Large plant, 14d8+56
 taglia: Grande
 spazio: 3 m
@@ -25,6 +25,6 @@ voci:
 
 Large plant, 14d8+56. **hp 119**; **AC 20** (-1 taglia, +11 naturale), touch 9, flat-footed 20. Vel 6 m. TS Temp +14, Rifl +5, Vol +8. BAB +10; Lotta +22. RI 20.
 **Mischia** schianto +17 (2d6+8). **Nube di spore**, **spore telepatiche**, **spore stordenti**. Scurovisione 18 m, visione crepuscolare, tratti vegetali. Talenti: Tempra Possente, Volontà di Ferro, Attacco Poderoso, Spingere Migliorato, Iniziativa Migliorata.
-Notes: il boss della colonia di funghi (scala di ossa/abattor). ⚠️ La sorgente d'incontro elenca «CR 12» in coda (calcolo XP di quel setup), ma lo statblock è un Large plant 14 HD ≈ **CR 7**: qui vale 7. Le guardie sono file separati.
+Notes: il boss della colonia di funghi (scala di ossa/abattor). ⚠️ La sorgente d'incontro elenca «CR 12» in coda (calcolo XP di quel setup), ma lo statblock è un Large plant 14 HD **CR 9** (sovrano SRD CR 7 a 6 DV, +1 ogni 4 DV in più; card di Jfs del 10/12, prima era 7): qui vale 9. Le guardie sono file separati.
 
 > correzione 3.5 da `scripts/verifica_scheda.py` (2026-11-13, decisione del DM sulla card): I DV danno 5 talenti e la scheda ne aveva 6. Tolto **Allerta**. La scheda non scrive Ascoltare e Osservare: nessun numero cambia.
