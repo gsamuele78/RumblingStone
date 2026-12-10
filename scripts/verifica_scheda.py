@@ -1298,7 +1298,14 @@ _TIPI_IT = {"gigante": "giant", "umanoide mostruoso": "monstrous humanoid", "uma
             "parassita": "vermin"}
 
 
-def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str) -> "tuple[str, dict, bool] | None":
+def _nome_del_titolo(testo: str) -> str:
+    """Il nome della creatura nel titolo della scheda: quello che sta prima di «(», «[» o «—»."""
+    primo = testo.split("\n", 1)[0].lstrip("# ").strip()
+    return re.split(r"\s*(?:[(\[]|\s[—–-]\s)", primo, maxsplit=1)[0].strip().lower()
+
+
+def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str,
+                     dal_titolo: bool = False) -> "tuple[str, dict, bool] | None":
     """(nome, voce, stessa taglia) della creatura base che la scheda dichiara, o None.
 
     La dichiara la riga della fonte («SRD *Ogre* + …», solo se il file ha un
@@ -1317,6 +1324,11 @@ def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str) -> "tuple[st
     if un_blocco:
         m = _FONTE_SCHEDA.search(testo)
         trovata = CB.dichiarata(m.group(1), sistema) if m else None
+    if trovata is None and un_blocco and dal_titolo:
+        # il titolo è il nome della creatura e basta («Bebilith (guardiano) [SRD]»): vale solo se
+        # è proprio il nome di una creatura base, mai se la contiene («Ogre Skullcrusher»)
+        nome = _nome_del_titolo(testo)
+        trovata = next(((k, CB.tabella(sistema)[k]) for c, k in CB._nomi(sistema) if nome in (c, c + "s")), None)
     if trovata is None and ("dragon" in tipo_ or (not tipo_ and un_blocco)):
         # un drago vero: il colore sta nel tipo o, con un blocco solo, nel titolo della scheda
         trovata = CB.drago((sb.tipo or "") + (" " + testo.split("\n", 1)[0] if un_blocco else ""), taglia, sistema)
@@ -1785,7 +1797,7 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
             riga = next((n + 1 for n in range(b["riga"] - 1, min(len(righe), b["riga"] + 60))
                          if att.strip()[:40] in righe[n]), b["riga"])
             base = {"file": VT_rel(p), "riga": riga, "verifica": "numeri", "fonte": "srd"}
-            trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis)
+            trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis, dal_titolo=True)
             scarti, non = D.giudica(att, mod_for, sb.tipo or "", intorno, scudo, sb.ca_dettaglio or "", sis,
                                     creatura=trovata[:2] if trovata and trovata[2] else None)
             for x in scarti:
@@ -2037,22 +2049,30 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
         return [], [{**base, "regola": "numero.velocita",
                      "testo": "velocità non ricostruibile: " + ", ".join(ignote) + " fuori dalle regole del plugin"}]
     oggetti = _oggetti_della_ca(s.testo, sistema)
-    if len(oggetti) > 1:
-        return [], [{**base, "regola": "numero.velocita",
-                     "testo": "velocità non ricostruibile: più di una riga della CA con un'armatura"}]
     per_armatura = {(a["ca"], a["des_max"]): a["categoria"] for a in mv["armature"].values()}
     ordine = ["leggera", "media", "pesante"]
-    categoria, scudo, nome_armatura = None, False, ""
-    for tipo, nome, ca, des_max, voce in (oggetti[0] if oggetti else []):
-        if tipo == "scudo":
-            scudo = True
-            continue
-        c = (mv["armature"].get(nome) or {}).get("categoria") or per_armatura.get((ca, des_max))
-        if c is None:
-            continue
-        if _MATERIALI[0][1].search(voce):               # mithral: una categoria più leggera
-            c = ordine[max(0, ordine.index(c) - 1)]
-        categoria, nome_armatura = c, nome
+
+    def _riga_della_ca(voci) -> "tuple[str | None, bool, str]":
+        categoria, scudo, nome_armatura = None, False, ""
+        for tipo, nome, ca, des_max, voce in voci:
+            if tipo == "scudo":
+                scudo = True
+                continue
+            c = (mv["armature"].get(nome) or {}).get("categoria") or per_armatura.get((ca, des_max))
+            if c is None:
+                continue
+            if _MATERIALI[0][1].search(voce):               # mithral: una categoria più leggera
+                c = ordine[max(0, ordine.index(c) - 1)]
+            categoria, nome_armatura = c, nome
+        return categoria, scudo, nome_armatura
+
+    # più righe della CA (il blocco e la prosa che lo ripete) valgono come una sola se dicono la stessa
+    # cosa per la velocità: stessa categoria d'armatura e stesso scudo
+    giudizi = [_riga_della_ca(voci) for voci in oggetti]
+    if len({g[:2] for g in giudizi}) > 1:
+        return [], [{**base, "regola": "numero.velocita",
+                     "testo": "velocità non ricostruibile: più righe della CA con un'armatura diversa"}]
+    categoria, scudo, nome_armatura = giudizi[0] if giudizi else (None, False, "")
     atteso, perche = velocita_razze[razza], [f"{razza} {velocita_razze[razza]}"]
     barbaro = mv["classi"].get("barbarian") or {}
     if livelli.get("barbarian") and barbaro and categoria not in barbaro.get("non_in", []):
@@ -2251,7 +2271,7 @@ def _linguaggi_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> 
     sistema = VT.sistema_di(p, s.testo)
     try:
         d = S.dati(sistema, "creature.costruzione").get("linguaggi")
-        gradi = S.dati(sistema, "creature.gradi")
+        gradi = _con_le_razze_del_core(sistema, S.dati(sistema, "creature.gradi"))
     except S.ErroreSistemi:
         return [], []
     if not d:
