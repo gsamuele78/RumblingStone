@@ -87,6 +87,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-10 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-139: adozione in unstable delle dipendenze del modo completo di `--colloca` (… | 🟡 licenze lette nei file LICENSE, tutte compatibili; librerie e modelli in unstable, adottati nel modo completo di `--colloca` (embedding compresi), con promoz… |
+| 2026-12-10 | scripts/piano_ripresa.py · scripts/test… | R-139, seguito: risposta di Jfs alla card sull'hook, che ora scrive il nodo nel… | 🟡 la precisione di almeno 0,80 non è dimostrata (IC95 sotto); non visto che il modello usi `additionalContext`; hook da rigenerare con `claude-progetto.sh` (di… |
 | 2026-12-10 | scripts/piano_ripresa.py · .claude/sett… | R-139, seguito: l'hook `--hook-prompt` (UserPromptSubmit) suggerisce ondata, ti… | 🟡 la card di Jfs sull'hook è senza risposta: oggi solo suggerisce, non è una decisione presa; hook non provato in un thread Claude Code vero; nell'hook solo il… |
 | 2026-12-10 | scripts/piano_ripresa.py | R-139: `--colloca`, `--colloca-misura`, `--colloca-modo`, `--serie` e… | 🟡 sulle prime 15 parole della Chiusura il completo non è distinguibile dal base (+0,009, IC95 [−0,026; +0,044]) e la soglia non si trasferisce (0,36 contro 0,4… |
 | 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
@@ -97,7 +98,6 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | Bestiario/ (3 schede) | R-218, gruppo A: «(human)» nel tipo di thayan-heavy-infantry, teschio-nero-comm… | ✅ 3 schede su 10 del gruppo A; druid-bear-ally tolta (in forma d'orso la velocità è quella dell'animale, la razza la sbaglierebbe); 1 con violazione da decider… |
 | 2026-12-10 | sistemi/dnd35/dati/creature_base_dndtoo… | R-218: creature base di srd.dndtools.org a una fonte sola (mind flayer); Zarim… | ✅ 1 riga chiusa su 24 del gruppo E; il resto senza dati o con violazioni da decidere |
 | 2026-12-10 | scripts/verifica_scheda.py | R-220: più righe della CA con la stessa armatura valgono una per la velocità; l… | ✅ 218 → 212 non verificabili; restano scudi non riconosciuti, CA con oggetti senza bonus, talenti bonus, prezzi |
-| 2026-12-10 | scripts/verifica_scheda.py | R-219: il titolo che è il nome di una creatura base dà la base per il dado degl… | ✅ 223 → 218 non verificabili; restano 37 righe di creature non SRD, uniche o avanzate |
 
 ## Le misure che si portano dietro
 
