@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 12
-tipo: Medium humanoid (elf), femmina, NE
+tipo: Medium humanoid (elf), Wizard 10, Shadowdancer 2
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
@@ -63,7 +63,7 @@ Slot al giorno da Mago 10 con Int 23 e lo slot dell'illusionista (+1 per livello
 6. **Fuga strategica**: *teletrasporto* verso il campo di Sonjak. **Non muore mai al primo incontro se il DM la gioca onestamente** — e questo la rende ricorrente.
 
 **Statistiche** For 8, Des 18 (16 + *guanti della destrezza +2*), Cos 12, Int 23 (21 + *fascia dell'intelletto +2*), Sag 12, Car 16 · **BAB/Lotta** +6/+5
-**Talenti** Scrivere Pergamene, Schivare, Mobilità, Riflessi in Combattimento, **Incantesimi Focalizzati (Illusione)**, Incantesimi Silenziosi (bonus del Mago al 5°), Incantesimi Focalizzati (Illusione).
+**Talenti** Scrivere Pergamene, Schivare, Mobilità, Riflessi in Combattimento, **Incantesimi Focalizzati (Illusione)**, Incantesimi Silenziosi (bonus del Mago al 5°), Spell Penetration.
 
 Equipaggiamento sopra la tabella: scelta del DM `[CANONE — DM 2026-11-26, card «Sì, calcolo e dichiaro»]`: almeno 36.702 mo (pugnale +3 18.302, balestra a mano +1 2.400, anello di protezione +1 2.000, amuleto dell'armatura naturale +1 2.000, mantello della resistenza +2 4.000, guanti della destrezza +2 4.000, fascia dell'intelletto +2 4.000; quadrelli e veleno drow esclusi) contro i 35.000 della Tabella 4-23 del DMG 3.5 al livello effettivo 13 (Mago 9 / Danzatrice delle Ombre 2, più 2 di modificatore di livello dei drow); il GS resta 12.
 
@@ -96,7 +96,7 @@ Boost log: correzione dei conti 3.5 (Mago Illusionista 9 / Danzatrice delle Ombr
 - era: fino al 2026-11-26 nessuna riga del corredo: gli oggetti portati valgono almeno 36.702 mo, sopra i 35.000 della Tabella 4-23 al livello effettivo 13. Dichiarato, nessun numero cambia. Card del dm del 2026-11-26 «Sì, calcolo e dichiaro».
 - era: fino al 2026-11-26 sette talenti, con Incantesimi Silenziosi. Undici DV danno quattro talenti, il Mago ne aggiunge due (Scrivere Pergamene al 1°, un bonus al 5°) e la Danzatrice delle Ombre nessuno: sei. Tolto Incantesimi Silenziosi, nessun numero cambia. Card del dm del 2026-11-26 «Incantesimi Silenziosi».
 - era: dal 2026-11-26 per poche ore sei talenti senza Incantesimi Silenziosi (la riga qui sopra). Era sbagliato: il talento bonus del Mago al 5° deve essere di metamagia, di creazione oggetti o Padronanza degli Incantesimi (SRD), e lo occupava proprio Incantesimi Silenziosi; Schivare, Mobilità e Riflessi in Combattimento servono alla Danzatrice delle Ombre. Torna Incantesimi Silenziosi, esce Incantesimi Focalizzati Superiore (Illusione): le CD delle illusioni scendono di 1 (immagine silenziosa 19 → 18, immagine maggiore 21 → 20, evocazione delle ombre e assassino fantasma 22 → 21, invocazione delle ombre e immagine persistente 23 → 22). Card del dm del 2026-11-26 «Via Focalizzati Superiore».
-- era: fino al 2026-12-10 Mago 9 / Danzatrice delle Ombre 2 (11 DV, pf 44, Vol +9, BAB +5, pugnale +7, balestra +10, Int 22): card «Sì, build legali» del 10/12, Mago 10 / Danzatrice delle Ombre 2 al GS 12 invariato; il 12° livello dà il talento (Incantesimi Focalizzati, Illusione) e +1 a Int (23: nessun CD cambia); slot 4+1 e 3+1 al 4° e 5° (il 3° resta 4+1).
+- era: fino al 2026-12-10 Mago 9 / Danzatrice delle Ombre 2 (11 DV, pf 44, Vol +9, BAB +5, pugnale +7, balestra +10, Int 22): card «Sì, build legali» del 10/12, Mago 10 / Danzatrice delle Ombre 2 al GS 12 invariato; il 12° livello dà il talento (Spell Penetration) e +1 a Int (23: nessun CD cambia); slot 4+1 e 3+1 al 4° e 5° (il 3° resta 4+1).
 <!-- /storico -->
 
 > correzione 3.5 da `scripts/verifica_scheda.py` (2026-11-12, lotto 2 di ADR-0126): critico di «Mischia pugnale +3» scritto (19-20, tabella delle armi dell'SRD); critico di «Distanza balestra a mano +1» scritto (19-20, tabella delle armi dell'SRD).

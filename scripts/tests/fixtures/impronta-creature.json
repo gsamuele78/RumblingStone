@@ -1199,8 +1199,8 @@
       0
      ],
      "Temp": [
-      10,
-      10,
+      12,
+      12,
       0
      ],
      "Vol": [
@@ -1284,15 +1284,17 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 847,
+    "senza_note": 864,
     "sestine_citate": [],
     "taglia": -1,
-    "talenti": {},
+    "talenti": {
+     "Temp": 2
+    },
     "template_dichiarati": [],
     "tetti_dai_ts": {
      "Cos": [
       4,
-      "ricavata da Temp +10 (base +6)"
+      "ricavata da Temp +12 (base +8)"
      ],
      "Des": [
       2,
@@ -1374,7 +1376,7 @@
     "provenienza": "a mano",
     "tipo": "Large monstrous humanoid, Fighter 6",
     "ts": [
-     10,
+     12,
      8,
      7
     ]
@@ -23880,7 +23882,7 @@
    ],
    "genera_senza_fonte": [
     {
-     "Car": 21,
+     "Car": 18,
      "Cos": 12,
      "Des": 18,
      "For": 8,
@@ -23888,9 +23890,10 @@
      "Sag": 10
     },
     [
-     "array elite del Manuale del DM (creatura)",
+     "array elite del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Cos +1, Int −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 12) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "un avanzamento ogni 4 livelli, contati sul GS 12 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "modificatori razziali SRD: elf Des +2 Cos -2",
      "Des 18 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Cos 12 **ricavata da pf 47 su 12 DV** — il vincolo batte l'array",
      "For 8 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -23900,6 +23903,26 @@
     "come_la_fonte": [],
     "decisione": null,
     "esito": {
+     "BAB": [
+      6,
+      6,
+      0
+     ],
+     "Rifl": [
+      12,
+      12,
+      0
+     ],
+     "Temp": [
+      6,
+      6,
+      0
+     ],
+     "Vol": [
+      10,
+      10,
+      0
+     ],
      "attacco": [
       8,
       8,
@@ -23928,21 +23951,25 @@
     "composizione": [
      [
       {
-       "bab": -1.0,
-       "buoni": [],
+       "bab": 0.5,
+       "buoni": [
+        "vol"
+       ],
        "dado": 4,
        "n": 10,
-       "nome": "classe non dichiarata"
+       "nome": "Wizard"
       },
       {
-       "bab": -1.0,
-       "buoni": [],
+       "bab": 0.75,
+       "buoni": [
+        "rifl"
+       ],
        "dado": 8,
        "n": 2,
-       "nome": "classe non dichiarata"
+       "nome": "Shadowdancer"
       }
      ],
-     false
+     true
     ],
     "dadi_di_pf": [
      [
@@ -23986,7 +24013,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 9567,
+    "senza_note": 9546,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -23995,7 +24022,20 @@
      "Vol": 2
     },
     "template_dichiarati": [],
-    "tetti_dai_ts": {},
+    "tetti_dai_ts": {
+     "Cos": [
+      1,
+      "ricavata da Temp +6 (base +5)"
+     ],
+     "Des": [
+      4,
+      "ricavata da Rifl +12 (base +8)"
+     ],
+     "Sag": [
+      1,
+      "ricavata da Vol +10 (base +9)"
+     ]
+    },
     "vincoli": {
      "cos_da_pf": [
       12,
@@ -24038,21 +24078,25 @@
      "Sag": 12
     },
     "bab": 6,
-    "composizione_nota": false,
+    "composizione_nota": true,
     "gruppi": [
      {
-      "bab": -1.0,
-      "buoni": [],
+      "bab": 0.5,
+      "buoni": [
+       "vol"
+      ],
       "dado": 4,
       "n": 10,
-      "nome": "classe non dichiarata"
+      "nome": "Wizard"
      },
      {
-      "bab": -1.0,
-      "buoni": [],
+      "bab": 0.75,
+      "buoni": [
+       "rifl"
+      ],
       "dado": 8,
       "n": 2,
-      "nome": "classe non dichiarata"
+      "nome": "Shadowdancer"
      }
     ],
     "gs": 12.0,
@@ -24060,7 +24104,7 @@
     "mischia": "pugnale +3 +8 (1d4+2/19-20)",
     "pf": 47,
     "provenienza": "copiate",
-    "tipo": "Medium humanoid (elf), femmina, NE",
+    "tipo": "Medium humanoid (elf), Wizard 10, Shadowdancer 2",
     "ts": [
      6,
      12,
@@ -46549,7 +46593,7 @@
        "Sag": 12
       },
       {
-       "Car": 21,
+       "Car": 18,
        "Cos": 12,
        "Des": 18,
        "For": 8,
@@ -46561,10 +46605,10 @@
     "entro_1_mod": 0.83,
     "file": 39,
     "insieme": "schede",
-    "mae": 1.49,
+    "mae": 1.48,
     "mae_mod": 0.67,
     "per_caratteristica": {
-     "Car": 2.77,
+     "Car": 2.69,
      "Cos": 0.33,
      "Des": 0.23,
      "For": 0.67,
