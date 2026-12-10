@@ -271,7 +271,17 @@ def insiemi_mapie(S_cal, y_cal, S_test, alpha: float):
     return ps[:, :, 0].astype(bool)
 
 
+def main(argv: "list[str] | None" = None) -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(
+        description="Dice se il modo completo di `piano_ripresa.py --colloca` può girare qui "
+                    "(librerie e modelli in cache). Esce 0 se disponibile, 2 se manca qualcosa.")
+    ap.parse_args(argv)
+    ok, motivo = disponibile()
+    print("colloca_ml: modo completo " + ("disponibile" if ok else f"non disponibile ({motivo})"))
+    return 0 if ok else 2
+
+
 if __name__ == "__main__":
-    _ok, _motivo = disponibile()
-    print("colloca_ml: modo completo " + ("disponibile" if _ok else f"non disponibile ({_motivo})"))
-    raise SystemExit(0 if _ok else 2)
+    raise SystemExit(main())
