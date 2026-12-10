@@ -4754,3 +4754,16 @@ repo scritto con altre parole.
 - **Regola del bestiario (Jfs 10/12):** un GS sopra la regola non è un'eccezione dichiarata; si parte dalla base e si potenzia con le regole.
 - **Aperte:** card a Jfs sui due scarti; le voci CA, DV razziali, danni e GS passano per modifiche di scheda. Il registro non si aggiorna da solo: la CI non ha il PDF.
 - **Razorfiend (card di Jfs, 10/12):** «Sì, base del libro avanzata a GS 9». Il primo tentativo (bestia magica avanzata a 16 DV) abbassava CA, volo e scavo e il coordinatore lo ha rifiutato (schede più deboli). Ricetta tenuta: Greenspawn Razorfiend (GS 7, 10 DV) più modello mezzo-drago dell'SRD (+2 GS), cioè la stessa creatura delle vecchie schede, ora spiegata dalle regole: verde, blu e rosso a 12 DV, CA 24, 126 pf, soffio di colore, volo 30 m; blackspawn alfa a 19 DV Enorme, GS 13, CA 25, 237 pf. Il bianco col modello va a GS 9 invece di 8: Jfs ha scelto «Sì, GS 9» sulla card del 10/12, file rinominato razorfiend-white-cr9.md. Il custode-canone ha trovato la ritirata di Karruk «in sella (scavare)» e la guida del bestiario («Huge 16 DV»): corrette; Jfs li vuole come truppa d'élite distinta per colore e ha scelto sulla card i tratti del drago dello stesso colore (scelta della casa, GS invariato): blu scavo 6 m e +1 Des (CA 25), bianco camminata sul ghiaccio, verde +1 Sag, rosso senza tratto extra. Resta da decidere la base/avanzato del nido di Lhesper (09_…P2-LHESPER-ENCOUNTER-RAZORFIEND-NIDO.md). Lo scavo di blu e alfa non ha un modello legale. Il verificatore trattava il colore di un mezzo-drago come drago vero (falsi `numero.danno.dado`): `_MEZZO_DRAGO` in `creature_base.py`.
+
+### MS-0403 · 2026-12-10 · R-228, seguito: le CA oltre il libro si spiegano con le voci, il nido di Lhesper riparte dai nuovi razorfiend
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0182
+- **Nodo:** R-228
+- **Temi:** razorfiend rhod ca libro lhesper monaco potenziamento
+- **Origine:** riga del 2026-12-10 «R-228, seguito» in `plans/CHANGELOG.md`
+- **Testo:** le sette schede con una CA diversa dal libro a parità di Destrezza (monaco, chierico, bladebearer, kulkorzhul, Ozyrrandion, hobgoblin regular, milizia di Rethmar) hanno nel registro l'esito `regola`: la scheda elenca bonus per bonus armatura, scudo, oggetti e classe, e `verifica_scheda` ne controlla la somma. Nessuna CA è stata abbassata. Solo il monaco non elencava le voci: ora le scrive, e il colto alla sprovvista passa da 16 a 17 (il bonus del monaco resta). La milizia di Rethmar è un guerriero 1 sul popolano 1 del libro: classe più forte a pari livelli, quindi potenziamento. Il nido di Lhesper non ha più «base» e «avanzato» in conflitto con le schede: il base è razorfiend-green-cr9 (GS 9), l'avanzato ha 3 DV in più (15 DV, GS 10, 157 pf).
+- **Trovato nel repo:** `scripts/riscontro_libro.py` · `sistemi/dnd35/dati/libro_rhod.toml` · `Bestiario/mostri/monaco-pugno-del-destino-cr7.md` · `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2-LHESPER-ENCOUNTER-RAZORFIEND-NIDO.md`
+- **Solo qui:** il numero MS è provvisorio fino al via. Il libro resta in /mnt.
+
