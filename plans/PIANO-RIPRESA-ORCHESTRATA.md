@@ -389,6 +389,41 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Criteri:
     - [ ] l'ADR-0126 passa ad «attuata» · `grep -q "Stato\*\*: attuata" plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
 
+- [ ] **R-218** Regole complete: il grado di sfida delle razze e dei modelli fuori dalla fonte si ricostruisce
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: entrano nei dati della razza il dado vita e il grado di partenza di abishai, flind, naga d'ossa, githyanki, orog, myconid e razorfiend, con una sola fonte dichiarata se non c'è la seconda; le schede senza composizione dei dadi vita restano non verificabili e si elencano a Jfs, che decide se si correggono. Contesto: 65 schede del Bestiario hanno il grado di sfida non verificabile: razza senza dado vita noto (githyanki, orog, myconid, razorfiend, cultisti), composizione dei dadi vita non scritta, modello o avanzamento.
+  - Misura: `verifica_scheda.py Bestiario --json`: i non verificabili `numero.gs` scendono da 65 e il numero nuovo è scritto nella PR; violazioni dichiarate prima e dopo.
+  - Criteri:
+    - [ ] i dati delle razze nominate esistono e un test li legge · `python3 -m pytest -q scripts/tests/test_gs_razze.py`
+
+- [ ] **R-219** Regole complete: il dado degli attacchi naturali coi modelli e le armi fuori tabella
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: il dado degli attacchi naturali si ricostruisce dalla base della creatura anche coi modelli; le armi fuori tabella entrano nei dati o restano dichiarate non verificabili con il motivo. Contesto: 51 righe di danno sono non verificabili: attacco naturale col dado che viene dalla creatura, armi fuori tabella (scudo, balista, raffica di colpi).
+  - Misura: `verifica_scheda.py Bestiario --json`: i non verificabili `numero.danno` scendono da 51; numero nuovo nella PR; violazioni prima e dopo.
+  - Criteri:
+    - [ ] il dado degli attacchi naturali coi modelli è giudicato · `python3 -m pytest -q scripts/tests/test_danno_naturale.py`
+
+- [ ] **R-220** Regole complete: la CA, la velocità e i prestigi che il verificatore non legge
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: la CA con voci non riconosciute e la velocità ridotta dall'armatura si giudicano o si dichiarano non verificabili con il motivo; i requisiti di prestigio non numerici restano a Jfs. Contesto: 26 righe di CA senza voci elencate, 10 velocità con armatura e più righe di CA, 10 requisiti di prestigio che non si riducono a un numero (speciali, gradi, allineamento).
+  - Misura: `verifica_scheda.py Bestiario --json`: `numero.CA`, `numero.velocita` e `prestigio.*` non verificabili scendono da 26, 10 e 10; numeri nuovi nella PR.
+  - Criteri:
+    - [ ] la CA e la velocità con armatura sono giudicate · `python3 -m pytest -q scripts/tests/test_ca_velocita.py`
+
+- [ ] **R-221** Regole complete: manovre e poteri per nome, truename, patto, ombra e incarnum
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: per ciascun sottosistema entrano solo nomi e numeri, con due fonti per dato (ADR-0126 D-D) o una sola dichiarata; l'inventario `COPERTURA-DNDTOOLS-2026-12-09.md` dice da quale pagina. Contesto: R-176 ha chiuso psionici, Warlock e Swordsage; restano le manovre dei Tome of Battle oltre la Swordsage, i poteri per nome, il truenaming, il patto, la magia delle ombre e l'incarnum, tutti fuori SRD.
+  - Misura: `misura_plugin_regole.py --check` esce 0; violazioni e non verificabili sul Bestiario dichiarati prima e dopo.
+  - Criteri:
+    - [ ] ogni sottosistema ha i suoi dati e un test · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py`
+
+- [ ] **R-222** Regole complete: le nove pagine di manuali di dndtools che rispondono 404
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+  - Chiusura: si riprovano gli indirizzi, si cerca una seconda fonte per gli incantesimi e le classi di quei nove manuali, e si dichiara ciò che resta non coperto. Contesto: spellsca, cadv, cc, cdiv, cmage, cscou, cwar, fc1 e fc2 non sono raggiungibili: i loro incantesimi e le loro classi non sono misurati.
+  - Misura: `estrai_liste_dndtools.py PAGINE --check` esce 0 con le pagine nuove; il conto dei non coperti è nella PR.
+  - Criteri:
+    - [ ] l'elenco dei manuali non raggiungibili è aggiornato · `python3 -m pytest -q scripts/tests/test_liste_dndtools.py`
+
 - [!] **R-033** Milestone v1.3.0: criteri `volume-letto-dm` e `serata-letta-dm` falsi
   - Padre: D · Milestone: v1.3.0
   - Resp: Jfs (lettura del DM, conferma con data e luogo) · Dip: R-030 · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §5
@@ -511,6 +546,19 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [ ] DEF-4 dice l'Aegis Fang allo stadio 1 · `grep -qiE 'aegis fang.{0,80}stadio 1' "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
     - [ ] DEF-4 dice il 14° livello del gruppo · `grep -qE '14° livello' "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
     - [x] i volumi passano il validatore · `python3 scripts/validate_booklets.py`
+
+- [ ] **R-173** La tattica del re Thorek I contro Skullcrusher: scheda, congegno degli argani e card aperte in ARC07-DEF-4 (Scena 11, A.5)
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread dell'arco (file: `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`) con `regolista`, `autore-master`, `custode-canone`, `lettore-a-freddo`, `autore-prosa-gioco`, `autore-documenti` (catena in quest'ordine) · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12, serata del 2026-12-05 (il DM porta il re in campo come esca); bozza `plans/esperimenti/tattica-re-r173-2026-12-05/`; condivide il file con R-148 · Budget: 60
+  - Chiusura: A.5 dà la scheda del re (143 pf, 173 con Brynja; Frostcleaver +2 del gelo con anatema contro i draghi) e quella di Brynja, il congegno degli argani con la mappa M7-B, la tabella dei PG che volano o saltano e il round per round contro Skullcrusher a 230 pf; il box della sfida (versione 3) e quello della picchiata stanno nella Scena 11; le 14 card di «Le card aperte di A.5» hanno risposta di Jfs e il master le registra come `[CANONE — DM data]`; la voce `Bestiario/png/re-thorek-i-cr16.md` rimanda ad A.5.
+  - Misura: `grep -c "card aperta" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"` conta le card ancora aperte (oggi 13, a zero alla chiusura); `python3 scripts/validate_bestiario.py` e `python3 scripts/validate_modules.py` restano verdi. Lettura a freddo e playtester su A.5 non ancora fatti. Il thread lavora adesso (stato in corso), ma il piano ha già R-144 a `[~]` e la regola WIP = 1 lo vieta: il nodo resta `[ ]`.
+  - Criteri:
+    - [x] la voce del Bestiario rimanda alla scheda di A.5 e non dice più che il re è senza statblocco · `! grep -q "senza statblocco completo —" Bestiario/png/re-thorek-i-cr16.md && grep -q "A.5" Bestiario/png/re-thorek-i-cr16.md`
+    - [x] il catalogo del Bestiario è in sync · `python3 scripts/validate_bestiario.py`
+    - [x] la mappa degli argani ha la sua riga di provenienza · `grep -q "mappa-argani-m7b" "07_il Portale Della Forgia Eterna/Immagini/PROVENIENZA.txt"`
+    - [ ] le card di A.5 hanno risposta di Jfs · `! grep -q "card aperta" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
+    - [ ] il regolista ha riconfermato i numeri di A.5 prima del tavolo · `non verificabile: il giudizio del regolista non lascia un file`
+    - [ ] la lettura a freddo di A.5 è registrata · `grep -q "R-173" plans/letture-a-freddo.json`
 
 ## 8. Ondata F · Casi in sospeso e disciplina
 
@@ -733,12 +781,23 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Resp: `sviluppatore` poi `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: richiesta di Jfs; riusa `validate_docs.py --sorgenti`, `documentazione_allineata.py --debito`, `misura_craft.py --stile` (una norma, un rilevatore)
   - Chiusura: uno script di misura della documentazione (da creare) (solo stdlib, `--json`, `--check`) richiama i tre rilevatori esistenti, aggiunge solo ciò che manca (conteggio dei diagrammi, età dalla data dell'ultimo commit, rimandi del README a roadmap e milestone) e scrive la riga di misura; ha test, voce nel manifest e la norma nel registro delle norme (G3).
   - Misura: `python3 scripts/misura_documentazione.py --check` esce 0 (script oggi assente).
+  - Criteri:
+    - [x] lo script esiste ed esce 0 sul repo · `python3 scripts/misura_documentazione.py --check`
+    - [x] i suoi test passano · `python3 -m pytest scripts/tests/test_misura_documentazione.py -q`
+    - [x] il manifest lo copre · `python3 scripts/tools_manifest.py --check`
+    - [ ] la PR è unita su main
 
 - [ ] **R-082** README riscritto come punto di partenza: che cosa è il progetto, come si parte, mappa della documentazione in forma Diátaxis, roadmap e milestone con stato misurato, dove si decide (ADR), come si contribuisce
   - Padre: H · Milestone: v1.5.0
   - Resp: `autore-documenti` con `lettore-a-freddo`; Jfs approva il taglio · Dip: R-081 · Dal: 2026-12-02 · Fonte: richiesta di Jfs
   - Chiusura: il README rimanda ai documenti e non li ripete, le decisioni nuove non lo allungano (stanno in ADR e CHANGELOG), la tabella delle milestone si rigenera da `milestone_pronte.py --json` invece di scriversi a mano, e un lettore a freddo trova in due minuti come si avvia una sessione e dove sta la roadmap. I tagli di testo vecchio sono di Jfs: si propongono su card, non si fanno.
   - Misura: `python3 scripts/misura_documentazione.py --json` dà il README sotto la soglia di righe fissata in R-081 e con i rimandi a roadmap e milestone presenti.
+  - Criteri:
+    - [x] audit del README con le fonti lette · `python3 scripts/validate_docs.py --sorgenti`
+    - [x] CONTRIBUTING.md e SECURITY.md alla radice, scelta di Jfs
+    - [x] badge del README solo dinamici, scelta di Jfs
+    - [ ] primo passo del taglio: «Il lavoro rimasto» fuori dal README
+    - [ ] secondo passo del taglio: «La campagna» fuori dal README, tetto di righe abbassato
 
 - [ ] **R-083** Diagrammi Mermaid che spiegano il funzionamento: contesto e contenitori del repo (C4 livelli 1 e 2), flusso di una sessione (`dm.py`, stato, ramo di gruppo), catena degli agenti e dei cancelli, canali della piattaforma (unstable, testing, stable)
   - Padre: H · Milestone: v1.5.0
@@ -794,6 +853,16 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
     - [x] il job installa bats con versione fissata e lo lancia · `grep -q 'bats@1.13.0' .github/workflows/ci.yml`
     - [ ] il job `copertura-script` è promosso a stable (resta R-161) · `! awk '/^  copertura-script:/{f=1} f&&/continue-on-error/{print;exit}' .github/workflows/ci.yml | grep -q .`
 
+- [ ] **R-185** I 17 verificatori fuori da CI e dal registro girano davvero in CI, senza allentare il cancello di `tools_manifest.py --ci`
+  - Padre: I · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: R-161 · Dal: 2026-12-10 · Fonte: coordinatore 9/12 (17 verificatori da portare in CI, in una PR piccola a parte) e 10/12 04:20 (il job «Validate skills & scripts» è rosso su main e blocca la coda dei merge) · Budget: 5 · Thread: Portare in CI gli script e i test · Milestone: continuo
+  - Chiusura: il job `copertura-script` di `ci.yml` ha il passo «Verificatori con --check lanciati davvero (R-185)», che lancia 14 verificatori con `--check` (o `stato` per `contatore_token.py`, o la cartella vuota per `memoria_coda.py`); `ESENTI_CI` di `scripts/tools_manifest.py` passa da zero a quattro voci, ognuna con la sua ragione: `misura_contesto.py` (serve la tabella /context di un thread vero), `misura_ripetizioni_frasi.py` (serve sentence-transformers, canale unstable di ADR-0099, non è in requirements-dev), `build_oggetti_cc0.py` (le tessere non sono ancora fatte e `--check` esce 0 senza misurare), `contenuti_nei_rami.py` (giudica i rami vivi di origin, che cambiano ogni ora). La soglia del cancello non cambia: cambiano le eccezioni, da 0 a 4, dichiarate qui.
+  - Misura: su `main` `python3 scripts/tools_manifest.py --ci` esce 1 («verificatori: 17 fuori da CI e dal registro su 71»); con il nodo esce 0 («tutti i 71 in CI o nel registro, o con una ragione»). Limiti: il passo gira nel job in testing e non bloccante, quindi un verificatore che si rompe lo mostra il riepilogo e non ferma il merge; le quattro eccezioni non girano in nessuna CI.
+  - Criteri:
+    - [x] ogni verificatore è in CI, nel registro o con una ragione · `python3 scripts/tools_manifest.py --ci`
+    - [x] il manifest ha le sue prove · `python3 -m pytest -q scripts/tests/test_tools_manifest.py`
+    - [x] il passo dei verificatori è nel job · `grep -q 'Verificatori con --check lanciati davvero (R-185)' .github/workflows/ci.yml`
+    - [x] il passo non dipende dal ramo: `state_apply.py --check` salta la guardia di ADR-0007, che su `main` lo faceva uscire 1 · `grep -q 'state_apply.py --check --no-guard' .github/workflows/ci.yml`
+
 - [ ] **R-187** Il cancello del push ritrova la storia della sessione dal registro quando la trascrizione non c'è
   - Padre: A · Resp: `sviluppatore`, `verificatore` poi `autore-documenti` · Dip: R-007 · Dal: 2026-12-09 · Fonte: thread regole v1.2.0 via coordinatore 9/12 16:39 (difetto bloccante dell'hook, ADR-0146); blocca la #728 · Budget: 5 · Milestone: v1.5.0
   - Chiusura: `storia_sessione(trascrizione, sessione)` legge la trascrizione e, quando la legge, scrive nel registro `.claude/.uso-agenti.jsonl` l'evento `storia` (agenti chiamati e deroghe) per sessione; se la trascrizione manca, dopo un riavvio, la storia si rilegge dal registro filtrando per `session_id`; `--deroga` scrive anche la sessione (`CLAUDE_CODE_SESSION_ID`). Se manca anche il registro il cancello fallisce chiuso, come prima. Limite: il registro è locale al container, quindi una sessione che riparte su un'altra macchina senza registro né trascrizione resta bloccata e si sblocca solo con una nuova deroga.
@@ -801,6 +870,14 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Criteri:
     - [x] trascrizione assente, catena rifatta o deroga nel registro: il push passa; né l'una né l'altro: blocca · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py -k TrascrizioneAssente`
     - [x] il set d'oro non peggiora · `python3 scripts/instradamento_agenti.py --check`
+- [ ] **R-186** Il compositore della catena dice quanto è sicuro: la misura separa richiamo e precisione e la confidenza è un dato del suggerimento
+  - Padre: A · Resp: `sviluppatore` poi `autore-documenti` · Dip: R-007 · Dal: 2026-12-09 · Fonte: Jfs 9/12 15:41 e 15:44 (come far scegliere meglio al compositore invece di suggerire); coordinatore 9/12; ADR-0175 · Budget: 10 · Milestone: v1.5.0
+  - Chiusura: `catena_agenti.py --misura` stampa richiamo medio, precisione media, casi con agenti mancanti e con agenti in più, e quante catene esatte per ogni confidenza; `confidenza(prompt, percorsi)` dà alta, media o bassa con regole fisse (messaggio lungo senza prova dal diff, silenzio in un messaggio non breve, segnale solo debole); il contesto dell'hook lo dice quando non è alta. I lotti 3 (segnali dai percorsi per ogni strato) e 4 (circa cento casi veri con `raccogli_casi_agenti.py` prima di qualsiasi classificatore) sono nodi a parte; il modello su menu chiuso (5) solo dopo misura e card a Jfs. Limite dichiarato: 6 casi con `catena_attesa`, quindi la misura dice dove guardare e non dimostra. Si chiude con il Visto della PR che porta tutto su `main`.
+  - Misura: su `main` (R-007 lotto A) non c'è confidenza e `--misura` dà solo 2 esatte su 6 e Jaccard 0,62; con il nodo: richiamo 0,72, precisione 0,90, 3 casi su 6 con agenti mancanti e 1 con agenti in più (gli errori sono omissioni), e le catene sbagliate (4 su 6) escono tutte con confidenza media o bassa; 1 caso esatto con confidenza bassa è un falso allarme.
+  - Criteri:
+    - [x] la misura separa richiamo e precisione e la confidenza ha regole fisse · `python3 -m pytest -q scripts/tests/test_catena_agenti.py`
+    - [x] il set d'oro non peggiora · `python3 scripts/instradamento_agenti.py --check`
+    - [x] la misura sul set d'oro gira · `python3 scripts/catena_agenti.py --misura`
 
 ## 9-quater. Ondata I · Gli automatismi del grafo e i messaggi di rientro
 
@@ -1143,6 +1220,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il cancello degli agenti passa i suoi test · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
     - [x] il cancello legge i messaggi accodati · `grep -q queued_command scripts/instradamento_agenti.py`
     - [ ] il cancello è promosso a stable · `grep -A1 -E '^- \[.\] \*\*R-171\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md | grep -q 'Canale: stable'`
+- [ ] **R-168** Un giudice automatico della prosa si misura sui voti ciechi del DM e entra nel flusso solo se batte la linea di base
+  - Padre: I · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 (provare un giudice automatico della qualità della prosa, con licenze compatibili e la «prova di testi» prima di bocciare) e coordinatore 5/12 (ogni pratica si misura da sola, il giudice affianca il voto cieco di ADR-0093) · Budget: 40 · Milestone: continuo
+  - Chiusura: `plans/esperimenti/giudice-prosa-2026-12-05/` ha gli strumenti (`costruisci_set.py`, `giudice.py`, `misura.py`, `tabella.py`, la variante Kaggle), i risultati del 4B su 83 coppie votate dal DM e la prova dei verdetti; ADR-0174 scarta il 4B con la misura (nessuna configurazione batte 0,661 [0,534; 0,769] di spaCy), dice che il giudice non entra in `scripts/` né in `dm.py` finché un giudice non supera la soglia, e annota `dm.py giudice` in unstable come integrazione futura. Il nodo si chiude quando il 14B su Kaggle è misurato e `tabella.py` dice se la soglia è passata. Il padre è I perché il nodo non ha un'ondata sua di misura della prosa (R-046 è di campagna); lo dico qui e non l'ho scelto per coerenza di tema.
+  - Misura: `python3 scripts/stato_compito.py calcola R-168 --esegui` dà la percentuale; la misura vera è la colonna Accordo di `plans/esperimenti/giudice-prosa-2026-12-05/risultati/RISULTATI.md` contro 0,661, con il limite basso di Wilson sopra 0,5.
+  - Criteri:
+    - [x] ADR-0174 esiste e scarta il 4B con la misura · `ls plans/adr/ADR-0174-*.md && grep -q "Il 4B è scartato" plans/adr/ADR-0174-*.md`
+    - [x] gli strumenti dell'esperimento ci sono · `test -f plans/esperimenti/giudice-prosa-2026-12-05/strumenti/giudice.py && test -f plans/esperimenti/giudice-prosa-2026-12-05/strumenti/misura.py && test -f plans/esperimenti/giudice-prosa-2026-12-05/strumenti/costruisci_set.py && test -f plans/esperimenti/giudice-prosa-2026-12-05/strumenti/tabella.py`
+    - [x] la tabella dei risultati porta la linea di base spaCy e le cinque configurazioni del 4B · `grep -q "0,661" plans/esperimenti/giudice-prosa-2026-12-05/risultati/RISULTATI.md && grep -q "| fewshot | qualità" plans/esperimenti/giudice-prosa-2026-12-05/risultati/RISULTATI.md`
+    - [x] la prova dei verdetti con il ragionamento del giudice è nel repo · `test -s plans/esperimenti/giudice-prosa-2026-12-05/PROVA-DEI-VERDETTI.md`
+    - [x] nessun giudice è entrato in `scripts/` né nei sotto-comandi di `dm.py` · `! ls scripts/giudice*.py scripts/giudice_prosa*.py 2>/dev/null | grep -q . && ! grep -q "\"giudice\"" scripts/dm.py`
+    - [ ] il 14B è misurato e i suoi jsonl stanno in `risultati/qwen3-14b/` (rimandato il 9/12 a dopo R-169, che ha la precedenza sul posto GPU di Kaggle) · `test -f plans/esperimenti/giudice-prosa-2026-12-05/risultati/qwen3-14b/diretto.jsonl`
 - [ ] **R-159** Il set d'oro dell'instradamento degli agenti cresce ogni settimana coi casi confermati da Jfs
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: ADR-0154; scelte di Jfs del 5/12 sui casi della W49; coordinatore 5/12 · Budget: 20 · Chiude: no (lavoro ricorrente, una PR a settimana) · Milestone: continuo
   - Chiusura: ogni lunedì `raccogli_casi_agenti.py applica` porta nel set `plans/instradamento/agenti-oro.json` i casi confermati su card, rimette il tetto con l'hook invariato e aggiorna `test_oro_del_repo_numeri_di_oggi`, CHANGELOG e voce MS. La PR dichiara la misura prima e dopo e che cambia il set, non l'hook.
