@@ -398,6 +398,14 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [x] la velocità PF1e si giudica con razze, armature, barbaro e monaco del PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py`
   - Residui dichiarati (10/12): le razze fuori dal Core hanno velocità solo se la scheda dichiara la creatura base (campo `vel`); il carico (medio o pesante) non si conta; uno scudo scritto con un nome che la tabella PF1e non legge rende dubbia la velocità del monaco; le velocità di scavare, nuotare, scalare e volare non si giudicano (come nel 3.5).
 
+- [ ] **R-224** `verifica_scheda` giudica i linguaggi automatici delle schede PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-223 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (book-cr: «Languages» delle sette razze del Core, «Bonus Languages» del druido) · Milestone: v1.2.0
+  - Chiusura: il plugin `pf1e` ha `linguaggi.toml` (sette razze del Core, Druidico del druido) scritto da un estrattore con `--check`, e `verifica_scheda` giudica la riga dei linguaggi come nel 3.5; il gnomo PF1e parla anche Silvano.
+  - Misura: `python3 -m pytest -q scripts/tests/test_linguaggi_pf1e.py scripts/tests/test_linguaggi.py`; `estrai_linguaggi_pf1e.py --check`; 0 violazioni su tutto il repo.
+  - Criteri:
+    - [x] i linguaggi PF1e di razza e classe si giudicano col PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_linguaggi_pf1e.py`
+  - Residui dichiarati (10/12): le razze fuori dal Core (aasimar, tiefling, orchi, goblin e le altre dell'Advanced Race Guide) restano non verificabili finché non hanno un modificatore di livello (R-225); i linguaggi a scelta per l'Intelligenza alta non sono automatici e non si giudicano; nel repo nessuna scheda PF1e di una razza del Core ha oggi una riga dei linguaggi, quindi il guadagno misurato è 0 schede.
+
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
   - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-175, R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.
@@ -624,8 +632,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Chiusura: intestazione, `INDEX.md` e `CHANGELOG.md` dicono ✅ nello stesso commit, o il piano dichiara cosa resta.
   - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (oggi ~40% e fermo dal 13/11).
 
-- [ ] **R-057** TRASVERSALE: la percentuale misurata è ~98 (98,5%, non ~96; conto del 9/12) e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
-  - Padre: F · Ordine: 35 · Milestone: continuo
+- [x] **R-057** TRASVERSALE: la percentuale misurata è ~98 (98,5%, non ~96; conto del 9/12) e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
+  - Padre: F · Ordine: 35 · Milestone: continuo · Visto: #739 · f41665dc · 2026-12-10 · azione piano
   - Resp: `custode-memoria` alla piega, `autore-documenti` · Dip: — · Dal: 2026-11-30 · Fonte: DIMENTICATI punto 8, memoria
   - Chiusura: intestazione, riga di INDEX e audit dicono lo stesso numero, e la cifra l'ha scelta Jfs.
   - Misura: `grep -n "T9-bis" plans/PIANO-REVISIONE-TRASVERSALE-COERENZA-E-QUALITA.md` non dà più «restano».
@@ -730,8 +738,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Chiusura: ogni piano è chiuso o dichiara cosa lo tiene fermo.
   - Misura: `python3 scripts/check_plans_discipline.py` esce 0 e INDEX mostra i cinque con stato aggiornato.
 
-- [ ] **R-167** I prompt media (immagini, video, musica) in un albero per arco, con indice generato, schede pronte per Gemini e mappa delle lacune
-  - Padre: F · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: richiesta di Jfs del 5/12 (trovare tutti i prompt media, consegnarli pronti per Gemini, mappare le lacune, riordinarli in un albero ricercabile e collegato agli archi); scelta di Jfs su card del 5/12 (ARC06 con due clip); MS-0312 · Budget: 60 · Milestone: continuo
+- [x] **R-167** I prompt media (immagini, video, musica) in un albero per arco, con indice generato, schede pronte per Gemini e mappa delle lacune
+  - Padre: F · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: richiesta di Jfs del 5/12 (trovare tutti i prompt media, consegnarli pronti per Gemini, mappare le lacune, riordinarli in un albero ricercabile e collegato agli archi); scelta di Jfs su card del 5/12 (ARC06 con due clip); MS-0312 · Budget: 60 · Milestone: continuo · Visto: #661 · 0325dd8e · 2026-12-09 · azione piano
   - Chiusura: PR aperta. `campaign/ai-media-prompts/` è un albero `archi/ARCnn-<slug>/` (ARC00-ARC09, scena più schede di video e musica) con `personaggi/`, `LEGGIMI.md` come guida e `registro-esterni.json` per i tre file che gli script leggono dal loro percorso; ogni file ha il front matter `prompt_media`; `scripts/indice_prompt.py` genera `INDICE.md` e con `--check` e `--cerca` lo controlla e lo interroga (ADR-0172, passo non bloccante in CI); ogni cartella d'arco ha un `PROMPT-MEDIA.md` che rimanda all'albero. Chiude con il Visto dopo il merge. La promozione a stable vuole 14 giorni e 10 esecuzioni su main senza falsi allarmi, e l'ok del DM.
   - Direzione futura, fuori da questo nodo e da implementare: dopo lo stable, un lettore audio e video dentro `dm.py` che legge gli id `v-` e `m-` dall'indice. Riproduzione locale con mpv. Per i giocatori, una pagina web sulla rete locale (la strada consigliata); in alternativa un bot Telegram o Discord. WhatsApp è scartato: le API gratuite per i gruppi mancano e le librerie non ufficiali vanno contro i termini del servizio. Vincoli: nessun media nel repo pubblico e niente streaming a chi non è presente (ADR-0005). Quando si apre, prende un nodo suo e una card con la soluzione consigliata (regola 9).
   - Misura: `python3 scripts/indice_prompt.py --check` esce 0 (24 file); `python3 -m pytest scripts/tests/test_indice_prompt.py -q` passa (15 test, uno con 9 sottocasi); `python3 scripts/verifica_rimandi.py --check` esce 0. Prima, su main 0a10f40f: 11 video tutti da 15-30 secondi contro i 3-10 di Omni, 0 note di musica con tempo, durata e «no vocals», ARC07 con 5 immagini contro le 6 dell'indice vecchio. Nessun prompt è stato eseguito su Gemini, quindi nessuno è `provato`.
