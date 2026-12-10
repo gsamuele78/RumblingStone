@@ -51,11 +51,13 @@ Esce 0 con almeno un nodo, 3 con ATTENDI o senza nodi; `--json` stampa verdetto,
     python3 scripts/piano_ripresa.py --colloca "testo della richiesta" [--json]   # dove entra una richiesta nuova (R-139)
     python3 scripts/piano_ripresa.py --colloca-misura [--solo-dal AAAA-MM-GG]    # quanto ci azzecca, sul piano stesso
 
-`--colloca` confronta la richiesta con titolo e Chiusura di ogni nodo (Okapi BM25, solo stdlib) e risponde con l'ondata
-consigliata, il tipo (espansione di un nodo, foglia nuova, ramo nuovo), le prime tre posizioni e la fiducia: la quota del
-punteggio dei tre nodi più vicini che va alla stessa ondata. Da 0,80 (`SOGLIA_COLLOCA`) il punto si può aggiungere da solo
-e `--colloca` esce 0; sotto serve una card con le tre posizioni e esce 3. Non scrive nel piano. La soglia viene da
-`--colloca-misura` (leave-one-out sui nodi del piano), non dall'occhio; i confini del tipo non sono misurati.
+`--colloca` confronta la richiesta con titolo e Chiusura di ogni nodo con due voti, solo stdlib: Okapi BM25 (i tre nodi più
+vicini votano l'ondata) e Complement Naive Bayes (alpha 1, TF-IDF sublineare) addestrato sulle ondate dei nodi. L'ondata
+consigliata è quella del Naive Bayes; la fiducia è metà probabilità del Naive Bayes e metà quota BM25 dei tre vicini, se il
+BM25 vota la stessa ondata, altrimenti 0. Risponde anche con il tipo (espansione di un nodo, foglia nuova, ramo nuovo) e le
+prime tre posizioni. Da 0,44 (`SOGLIA_COLLOCA`) il punto si può aggiungere da solo e `--colloca` esce 0; sotto serve una
+card con le tre posizioni e esce 3. Non scrive nel piano. La soglia è la mediana delle soglie di una validazione incrociata
+(10 pieghe per 20 semi, bersaglio di precisione 0,80) che `--colloca-misura` stampa; i confini del tipo non sono misurati.
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
@@ -74,6 +76,7 @@ import graphlib
 import json
 import math
 import os
+import random
 import re
 import shutil
 import statistics
@@ -1293,20 +1296,24 @@ def metti_visto(testo: str, nodo: str, pr: str, sha: str, oggi: dt.date, chi: st
     return None
 
 
-# --- R-139: dove sta una richiesta nuova (BM25, soglia misurata) -----------------------------------------------
-# Okapi BM25 (k1 1,5 · b 0,75, i valori di Robertson e Zaragoza) sul titolo e la Chiusura di ogni nodo; le parole sono
-# ridotte ai primi 6 caratteri, come nella sveglia, così il singolare e il plurale si incontrano. Solo stdlib: il modulo
-# gira nell'hook e nella CI senza `requirements-dev.txt` (scikit-learn è lì), e sul corpus del piano il TF-IDF di
-# scikit-learn non batte il BM25 (`--colloca-misura`).
-BM25_K1, BM25_B, COLLOCA_PREFISSO = 1.5, 0.75, 6
-# Fiducia = quota del punteggio dei tre nodi più vicini che va alla stessa ondata (0..1). La soglia è fissata dalla
-# misura leave-one-out sui 170 nodi del piano al 10/12: da 0,80 in su l'ondata giusta è il 83% dei casi (59 su 170).
-SOGLIA_COLLOCA = 0.80
+# --- R-139: dove sta una richiesta nuova (BM25 + Complement Naive Bayes, soglia misurata) ---------------------------
+# Due voti indipendenti, entrambi solo stdlib e deterministici (nessun modello da scaricare, nessun seme):
+#  1. Okapi BM25 (k1 1,5 · b 0,75) sul titolo e la Chiusura di ogni nodo: i tre nodi più vicini votano l'ondata;
+#  2. Complement Naive Bayes (Rennie et al. 2003; alpha 1, il valore di scikit-learn) su TF-IDF delle stesse parole,
+#     addestrato sulle ondate dei nodi: dà la probabilità di ogni ondata.
+# Le parole si riducono ai primi 6 caratteri (singolare e plurale si incontrano). L'ondata è quella del Naive Bayes;
+# la fiducia è metà della sua probabilità più metà della quota del BM25, se il BM25 vota la stessa ondata (altrimenti 0).
+# Il banco con le altre tecniche provate (Snowball, BM25F, n-grammi, RRF, RM3, SVM, embedding) è in MS-0391.
+BM25_K1, BM25_B, COLLOCA_PREFISSO, NB_ALPHA = 1.5, 0.75, 6, 1.0
+# Soglia: la mediana delle soglie scelte da una validazione incrociata (10 pieghe × 20 semi, bersaglio di precisione 0,80,
+# scelta sul training e applicata al test): 0,44 sui titoli e 0,43 sulle prime quindici parole della Chiusura.
+SOGLIA_COLLOCA = 0.44
 # Fra punteggio normalizzato del primo nodo e tipo: NON misurati (il piano non dice se un nodo è nato come espansione).
 SOGLIA_ESPANSIONE, SOGLIA_RAMO_NUOVO = 0.30, 0.10
 PAROLE_VUOTE_COLLOCA = frozenset("il lo la le gli un una uno i di del dello della dei degli delle da dal dalla dai dalle in "
                                  "nel nella nei nelle sul sulla per con su tra fra che chi come e ed o ma non si al alla "
-                                 "alle agli ai a se".split())
+                                 "alle agli ai a se è sono sia più anche ogni oppure quando dove senza sotto sopra dopo "
+                                 "prima".split())
 
 
 def _parole_colloca(testo: str) -> list[str]:
@@ -1331,6 +1338,38 @@ def _bm25(docs: list[list[str]], query: list[str]) -> tuple[list[float], float]:
     return punteggi, sum(idf.values()) * (BM25_K1 + 1)
 
 
+def _tfidf(tokens: list[str], idf: dict[str, float]) -> dict[str, float]:
+    """TF sublineare (1 + ln tf) per IDF, normalizzato L2; le parole fuori dal vocabolario cadono (come in scikit-learn)."""
+    v = {w: (1 + math.log(c)) * idf[w] for w, c in Counter(tokens).items() if w in idf}
+    norma = math.sqrt(sum(x * x for x in v.values()))
+    return {w: x / norma for w, x in v.items()} if norma else {}
+
+
+def _complement_nb(docs: list[list[str]], etichette: list[str], query: list[str], alpha: float = NB_ALPHA) -> dict[str, float]:
+    """Probabilità di ogni etichetta per la query (Complement NB su TF-IDF, come `ComplementNB(alpha=1)` di
+    scikit-learn: peso della parola per la classe c = -log di (somma TF-IDF fuori da c + alpha) normalizzata)."""
+    n = len(docs)
+    df = Counter(w for d in docs for w in set(d))
+    idf = {w: math.log((1 + n) / (1 + c)) + 1 for w, c in df.items()}
+    conteggio: dict[str, Counter] = {}
+    totale: Counter = Counter()
+    for d, e in zip(docs, etichette):
+        for w, x in _tfidf(d, idf).items():
+            conteggio.setdefault(e, Counter())[w] += x
+            totale[w] += x
+    q = _tfidf(query, idf)
+    jll = {}
+    for e, cnt in conteggio.items():
+        complemento = {w: totale[w] - cnt.get(w, 0.0) + alpha for w in idf}
+        log_somma = math.log(sum(complemento.values()))
+        jll[e] = sum(x * -(math.log(complemento[w]) - log_somma) for w, x in q.items())
+    if not jll:
+        return {}
+    m = max(jll.values())
+    z = sum(math.exp(x - m) for x in jll.values())
+    return {e: math.exp(x - m) / z for e, x in jll.items()}
+
+
 def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dict[str, str] | None = None,
             escludi: str | None = None) -> dict:
     """Dove entra una richiesta nuova: l'ondata consigliata, i nodi vicini, il tipo e la fiducia. Non scrive.
@@ -1344,7 +1383,8 @@ def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dic
     esito["prossimo_id"] = f"R-{max(ids) + 1:03d}" if ids else None
     if not q or not corpus:
         return esito
-    sc, massimo = _bm25([_parole_colloca(p["titolo"] + " " + p["campi"].get("Chiusura", "")) for p in corpus], q)
+    docs = [_parole_colloca(p["titolo"] + " " + p["campi"].get("Chiusura", "")) for p in corpus]
+    sc, massimo = _bm25(docs, q)
     ordine_ = sorted(range(len(corpus)), key=lambda k: (-sc[k], corpus[k]["id"]))
     vicini = [k for k in ordine_[:3] if sc[k] > 0]
     if not vicini:
@@ -1354,16 +1394,23 @@ def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dic
     for k in vicini:
         voti[onda[corpus[k]["id"]]] = voti.get(onda[corpus[k]["id"]], 0) + sc[k]
     totale = sum(voti.values())
-    graduatoria = sorted(voti.items(), key=lambda x: (-x[1], x[0]))
-    esito["fiducia"] = round(graduatoria[0][1] / totale, 2)
+    quota = {o: v / totale for o, v in voti.items()}
+    bm25_top = max(quota, key=lambda o: (quota[o], o))
+    prob = _complement_nb(docs, [onda[p["id"]] for p in corpus], q)
+    if not prob:
+        return esito
+    graduatoria = sorted(prob.items(), key=lambda x: (-x[1], x[0]))
+    top, p_top = graduatoria[0]
+    esito["fiducia"] = round(0.5 * p_top + 0.5 * (quota[top] if bm25_top == top else 0.0), 2)
     norm = sc[vicini[0]] / massimo if massimo else 0.0
     esito["vicini"] = [{"nodo": corpus[k]["id"], "titolo": corpus[k]["titolo"], "ondata": onda[corpus[k]["id"]],
                         "punteggio": round(sc[k], 2)} for k in vicini]
-    for o, v in graduatoria:
-        primo = next(x for x in esito["vicini"] if x["ondata"] == o)
+    for o, v in graduatoria[:3]:
+        primo = next((x for x in esito["vicini"] if x["ondata"] == o), None)
+        if primo is None:
+            primo = next(({"nodo": p["id"]} for p, d in zip(corpus, docs) if onda[p["id"]] == o), {"nodo": None})
         esito["posizioni"].append({"ondata": o, "titolo_ondata": (titoli_ond or {}).get(o, ""),
-                                   "quota": round(v / totale, 2), "nodo_piu_vicino": primo["nodo"]})
-    top = graduatoria[0][0]
+                                   "quota": round(v, 2), "nodo_piu_vicino": primo["nodo"]})
     esito["padre"] = {"ondata": top, "titolo": (titoli_ond or {}).get(top, "")}
     if norm >= SOGLIA_ESPANSIONE:
         esito["tipo"] = f"espansione di {esito['vicini'][0]['nodo']}"
@@ -1375,26 +1422,57 @@ def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dic
     return esito
 
 
+def soglia_cv(righe: list[tuple[float, bool]], bersaglio: float = 0.80, pieghe: int = 10, semi: int = 20) -> dict:
+    """Validazione incrociata della soglia: in ogni piega la soglia è la più bassa che sul training (con almeno 10
+    collocazioni) dà precisione >= `bersaglio`; applicata alla piega di test. Dà la mediana delle soglie e la copertura
+    e la precisione fuori campione, mediate su `semi` rimescolamenti (random.Random(seme): deterministico)."""
+    n = len(righe)
+    soglie, tot, auto, giusti = [], 0, 0, 0
+    for seme in range(semi):
+        ordine_ = list(range(n))
+        random.Random(seme).shuffle(ordine_)
+        for k in range(pieghe):
+            test = set(ordine_[k::pieghe])
+            training = [righe[i] for i in ordine_ if i not in test]
+            scelta = None
+            for c in sorted({r[0] for r in training}):
+                sopra = [r for r in training if r[0] >= c]
+                if len(sopra) >= 10 and sum(r[1] for r in sopra) / len(sopra) >= bersaglio:
+                    scelta = c
+                    break
+            prova = [righe[i] for i in test]
+            tot += len(prova)
+            if scelta is not None:
+                soglie.append(scelta)
+                sopra = [r for r in prova if r[0] >= scelta]
+                auto += len(sopra)
+                giusti += sum(r[1] for r in sopra)
+    soglie.sort()
+    return {"bersaglio": bersaglio, "soglia_mediana": round(soglie[len(soglie) // 2], 2) if soglie else None,
+            "copertura": round(auto / tot, 2) if tot else 0.0, "precisione": round(giusti / auto, 2) if auto else 0.0}
+
+
 def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = None) -> dict:
     """Leave-one-out: ogni nodo (il suo titolo come richiesta) è collocato senza se stesso, e si confronta l'ondata
-    consigliata con la sua. Dà esattezza, copertura e precisione sopra soglia e la base (l'ondata più grande)."""
+    consigliata con la sua. Dà esattezza, copertura e precisione sopra soglia, la base (l'ondata più grande) e la
+    soglia per validazione incrociata (`soglia_cv`)."""
     per_id = {p["id"]: p for p in punti}
     prove = [p for p in punti if not solo_dal or p["campi"].get("Dal") == solo_dal]
-    giuste = auto = auto_giuste = 0
+    righe: list[tuple[float, bool]] = []
     for p in prove:
         e = colloca(p["titolo"], punti, ondate, None, escludi=p["id"])
-        ok = bool(e["padre"]) and e["padre"]["ondata"] == radice_ondata(p, per_id, ondate)
-        giuste += ok
-        if e["azione"] == "aggiungi":
-            auto += 1
-            auto_giuste += ok
-    tutte = Counter(radice_ondata(p, per_id, ondate) for p in prove)
+        righe.append((e["fiducia"], bool(e["padre"]) and e["padre"]["ondata"] == radice_ondata(p, per_id, ondate)))
     n = len(prove)
+    giuste = sum(r[1] for r in righe)
+    sopra = [r for r in righe if r[0] >= SOGLIA_COLLOCA]
+    auto, auto_giuste = len(sopra), sum(r[1] for r in sopra)
+    tutte = Counter(radice_ondata(p, per_id, ondate) for p in prove)
     return {"nodi": n, "esatti": giuste, "esattezza": round(giuste / n, 2) if n else 0.0,
             "automatici": auto, "automatici_giusti": auto_giuste,
             "precisione_automatici": round(auto_giuste / auto, 2) if auto else 0.0,
             "copertura": round(auto / n, 2) if n else 0.0,
-            "base": round(max(tutte.values()) / n, 2) if n else 0.0, "soglia": SOGLIA_COLLOCA}
+            "base": round(max(tutte.values()) / n, 2) if n else 0.0, "soglia": SOGLIA_COLLOCA,
+            "cv": soglia_cv(righe) if n >= 30 else None}
 
 
 def testo_colloca(e: dict) -> str:
@@ -1576,7 +1654,8 @@ def main(argv: list[str] | None = None) -> int:
         m = misura_colloca(punti, ondate, a.solo_dal)
         print(json.dumps(m, ensure_ascii=False, indent=2) if a.json else
               f"colloca: {m['nodi']} nodi provati, ondata giusta {m['esatti']} ({m['esattezza']:.0%}); base (sempre l'ondata più grande) {m['base']:.0%}; "
-              f"sopra la soglia {m['soglia']:.2f}: {m['automatici']} automatici ({m['copertura']:.0%}), giusti {m['automatici_giusti']} ({m['precisione_automatici']:.0%})")
+              f"sopra la soglia {m['soglia']:.2f}: {m['automatici']} automatici ({m['copertura']:.0%}), giusti {m['automatici_giusti']} ({m['precisione_automatici']:.0%})"
+              + (f"; validazione incrociata (bersaglio {m['cv']['bersaglio']:.2f}): soglia mediana {m['cv']['soglia_mediana']}, fuori campione copertura {m['cv']['copertura']:.0%}, precisione {m['cv']['precisione']:.0%}" if m["cv"] else ""))
         return 0
     if a.ramo:
         print("\n".join(ramo(punti, a.ramo, ondate)))

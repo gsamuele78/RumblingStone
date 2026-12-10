@@ -4607,15 +4607,35 @@ repo scritto con altre parole.
 - **Non fatta:** thayan-red-wizard7-cr9. Con la razza il grado di sfida si può giudicare e dà una violazione: la scheda ha GS 9, la regola dà 7 (7 livelli da PG, +0). Il numero 9 viene da «FRCS Red Wizard PrC». La razza non è stata scritta per non lasciare una violazione nel Bestiario: serve la scelta di Jfs (consigliata: dichiarare «Grado di sfida diverso dalla regola: 9» come variante del DM con la sua ragione).
 - **Restano senza razza scritta:** rethmar-city-guard-cr2, rethmar-militia-cr05, cerchio-druid7-cr7, arci-druido-circolo-cr17 e arcimago-circolo-otto-cr17: il repo non ne dice la razza (le ultime due scrivono «la razza la scheda non la dice»).
 
-### MS-0391 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, con BM25 e una soglia misurata sul piano stesso
+### MS-0391 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, con BM25 e Naive Bayes fusi e una soglia da validazione incrociata
 
 - **Data:** 2026-12-10
-- **PR:** —
+- **PR:** #789
 - **ADR:** —
 - **Nodo:** R-139
-- **Temi:** colloca bm25 soglia leave-one-out piano-ripresa
-- **Origine:** nodo R-139 (Jfs, 2/12, 13:42), catena sviluppatore e autore-documenti. Il numero MS è provvisorio: lo rinumera il coordinatore al via.
-- **Testo:** `piano_ripresa.py --colloca "<testo>"` confronta la richiesta con titolo e Chiusura di ogni nodo (Okapi BM25, k1 1,5, b 0,75, parole ridotte a 6 caratteri) e dà l'ondata consigliata, il tipo, i tre vicini e la fiducia (quota del punteggio dei tre vicini che va alla stessa ondata). Da 0,80 esce 0 con azione `aggiungi`, sotto esce 3 con azione `card`. `--colloca-misura` fa il leave-one-out sui nodi del piano, `--solo-dal` lo restringe a una data. Non scrive nel piano. BM25 in stdlib perché il modulo è «solo stdlib» e scikit-learn sta in `requirements-dev.txt`.
-- **Misura:** 170 nodi, richiesta = titolo, corpus = titolo e Chiusura degli altri (il campo Fonte è escluso: porta l'ora della richiesta e anticiperebbe la risposta). Ondata giusta 99 (58%) contro la base del 36% (sempre l'ondata I). Sopra 0,80: 59 collocazioni automatiche (35%), 49 giuste (83%). Sui 58 nodi del 2/12: giuste 36 (62%) contro la base del 67% (l'ondata I ne ha 39), quindi qui il modo non batte «sempre I»; automatiche 20 (34%), giuste 17 (85%). Confronto sullo stesso corpus, ondata giusta sul primo vicino: coseno della sveglia sui titoli 49%, TF-IDF di scikit-learn 54%, BM25 56%. Prima di main `--colloca` dava «error: unrecognized arguments».
-- **Limiti:** il corpus è il piano e non ci sono richieste vere con l'ondata decisa a mano; i confini del tipo (espansione da 0,30, ramo nuovo sotto 0,10 sul punteggio normalizzato) non sono misurati; la soglia è scelta sulla stessa misura che la valuta, senza un insieme di verifica a parte; il 17% delle collocazioni automatiche sbaglia ondata.
-- **Aperte:** l'hook all'avvio del thread che aggiunge il nodo sopra soglia, la card con le tre posizioni sotto soglia, la percentuale di collocazioni accettate nel riepilogo del lunedì. Il nodo resta `[ ]` e senza Visto.
+- **Temi:** colloca bm25 naive-bayes soglia validazione-incrociata piano-ripresa
+- **Origine:** nodo R-139 (Jfs, 2/12, 13:42), catena sviluppatore e autore-documenti. Dopo la prima versione (BM25, soglia 0,80) Jfs ha chiesto di ridurre gli errori di collocazione con tecniche della comunità applicabili in modo deterministico. Il numero MS è provvisorio: lo rinumera il coordinatore al via. Il banco per rifare le misure è in `/mnt/project-files/colloca-banco-2026-12-10/` (`LEGGIMI.md`), fuori dal repo.
+- **Testo:** `piano_ripresa.py --colloca "<testo>"` fonde due voti in stdlib sul titolo e la Chiusura di ogni nodo (parole ridotte a 6 caratteri). Il primo è Okapi BM25 (k1 1,5, b 0,75), dove i tre vicini votano l'ondata. Il secondo è Complement Naive Bayes (alpha 1, TF-IDF sublineare, identico a scikit-learn a 1e-15) addestrato sulle ondate. L'ondata consigliata è quella del Naive Bayes; la fiducia è metà probabilità del Naive Bayes e metà quota BM25 se il BM25 vota la stessa ondata, altrimenti 0. Da 0,44 esce 0 con azione `aggiungi`, sotto esce 3 con azione `card`. La soglia è la mediana delle soglie di una validazione incrociata (10 pieghe per 20 semi, bersaglio di precisione 0,80); `--colloca-misura` la stampa (`soglia_cv` e `cv` nel JSON). Non scrive nel piano.
+- **Misura:** richiesta = titolo del nodo (o prime 15 parole della Chiusura, secondo insieme), ogni nodo provato senza se stesso, 170 nodi del piano del 10/12. AURC = area sotto la curva precisione-copertura. Baseline = BM25 con prefisso a 6 caratteri, voto dei 3 vicini: ondata giusta 57,6% sui titoli e 55,9% sulle Chiusure, AURC 0,713 e 0,664, copertura a precisione 0,80 con soglia per validazione incrociata 38% e 40%. Script finale (`python3 scripts/piano_ripresa.py --colloca-misura`): ondata giusta 102 (60%) contro la base del 36% (sempre l'ondata I); sopra 0,44 gli automatici sono 72 (42%) e i giusti 58 (81%); validazione incrociata soglia mediana 0,44, copertura 42%, precisione 78%. Sui 58 nodi del 2/12 (`--solo-dal 2026-12-02`): 36 giusti (62%) contro la base del 67%, 27 automatici (47%), 23 giusti (85%). Prima (BM25 e soglia 0,80): 99 su 170 (58%), 59 automatici (35%), 49 giusti (83%). Guadagno netto: sette punti di copertura in più e due di precisione in meno, sul corpus dove le tecniche sono state scelte. Con la fusione adottata, AURC 0,783 e 0,767; fuori campione copertura 43% e 45% contro 38% e 40% del BM25, precisione 78% e 79%.
+- **Confronti** (titoli / Chiusure; ondata giusta, AURC):
+
+| Tecnica | Ondata giusta | AURC | Esito |
+|---|---|---|---|
+| BM25, prefisso a 6 caratteri (baseline) | 57,6% / 55,9% | 0,713 / 0,664 | base |
+| Snowball italiano con stop-word | 58,8% / 57,6% | 0,717 / 0,685 | non adottato: guadagno dentro il rumore (IC95 della differenza di precisione al 35% di copertura [−0,07; +0,08] / [−0,07; +0,10]); vuole `snowballstemmer`, Python puro e BSD ma non stdlib |
+| BM25F con pesi per campo | fino a 62,4% sui titoli, 54,1% sulle Chiusure | 0,762 / 0,595 | scartato: non regge sul secondo insieme |
+| TF-IDF a caratteri 3-5 | 58,8% / 58,2% | 0,713 / 0,633 | scartato |
+| RRF snowball + caratteri | n.d. | 0,718 / 0,665 | scartato: nessuna fusione ha un IC95 che esclude lo zero |
+| RRF prefisso + caratteri | n.d. | 0,747 / 0,663 | scartato |
+| RRF snowball + embedding e5 | n.d. | 0,735 / 0,702 | scartato |
+| Voto kNN, k=1 e 2 | 52,9% | n.d. | peggio; k=3, 5 e 8 stanno fra 57% e 60% e non si distinguono, tenuto k=3 |
+| RM3 (pseudo-relevance feedback) | 55,9% con 3 documenti, 50,6% con 5 | n.d. | scartato: peggiora (p=0,04) |
+| paraphrase-multilingual-MiniLM-L12-v2 | 45,9% / 41,8% | n.d. | peggio del BM25 (p=0,01) |
+| multilingual-e5-small | 61,8% / 52,9% | n.d. (con RRF su BM25: 0,735 / 0,702) | non adottato: torch CPU, circa 470 MB di modello, non stdlib, non deterministico fra versioni di libreria |
+| Rocchio | 58,2% / 55,3% | 0,725 / 0,689 | peggio del BM25 |
+| LinearSVC su n-grammi | 61,8% / 60,0% | 0,801 / 0,750 | non adottato: IC95 della differenza di AURC [+0,006; +0,137] sui titoli e [−0,043; +0,105] sulle Chiusure; richiede scikit-learn e 22 s |
+| Complement Naive Bayes, prefisso 6, alpha 1 | 60,0% / 57,1% | 0,774 / 0,761 | differenza di AURC sul BM25 +0,061 / +0,097 (IC95 [−0,017; +0,102] / [−0,025; +0,114]); con alpha 0,1, 0,3 e 1 il segno è positivo su entrambi gli insiemi; portabile in stdlib |
+| Naive Bayes + BM25 (adottata) | n.d. | 0,783 / 0,767 | adottata |
+
+- **Limiti:** nessuna differenza è significativa a IC95. La scelta della fusione è fatta sullo stesso corpus su cui si misura, senza un insieme di verifica a parte; alpha è il default di scikit-learn, provati 0,1, 0,3 e 1. L'ondata `Padre` è un'etichetta tematica rumorosa, quindi il massimo ottenibile è basso. Le richieste di prova sono titoli e Chiusure di nodi, non richieste reali. I confini del tipo (espansione da 0,30, ramo nuovo sotto 0,10 sul punteggio normalizzato) non sono misurati.
+- **Aperte:** l'hook all'avvio del thread che aggiunge il nodo sopra soglia, la card con le tre posizioni sotto soglia, e il registro degli esiti da cui ricavare la percentuale di collocazioni accettate per il riepilogo del lunedì (la card di Jfs cmsg_019sykApdKEBBe8D8NJyiFEG7YYzJN7ekx8fcfW16EZ9gw è senza risposta). Il nodo resta `[ ]` e senza Visto.

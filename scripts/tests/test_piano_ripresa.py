@@ -1288,7 +1288,8 @@ class Colloca(unittest.TestCase):
         r = esegui_colloca(piano_colloca(), "--colloca", "esportare la mappa in render SVG dal contratto JSON", "--json")
         self.assertEqual(r.returncode, 0, r.stdout)
         e = json.loads(r.stdout)
-        self.assertEqual((e["azione"], e["padre"]["ondata"], e["fiducia"]), ("aggiungi", "A", 1.0))
+        self.assertEqual((e["azione"], e["padre"]["ondata"]), ("aggiungi", "A"))
+        self.assertGreaterEqual(e["fiducia"], e["soglia"])
         self.assertEqual(e["prossimo_id"], "R-007")
         self.assertEqual(len(e["vicini"]), 3)
 
@@ -1297,8 +1298,8 @@ class Colloca(unittest.TestCase):
         self.assertEqual(json.loads(r.stdout)["padre"]["ondata"], "B")
 
     def test_colloca_sotto_la_soglia_chiede_la_card(self):
-        # una parola per ondata: i voti si dividono, la fiducia scende sotto 0,80 e l'uscita è 3
-        r = esegui_colloca(piano_colloca(), "--colloca", "mappa booklet", "--json")
+        # Naive Bayes e BM25 non votano la stessa ondata: la fiducia scende sotto la soglia e l'uscita è 3
+        r = esegui_colloca(piano_colloca(), "--colloca", "mappa PDF", "--json")
         self.assertEqual(r.returncode, 3, r.stdout)
         e = json.loads(r.stdout)
         self.assertEqual(e["azione"], "card")
@@ -1321,15 +1322,45 @@ class Colloca(unittest.TestCase):
 
     def test_colloca_misura_sul_piano_vero(self):
         """Il corpus è il piano del repo (170 nodi al 10/12; la richiesta è il titolo del nodo, provata senza il nodo).
-        La soglia 0,80 tiene, sopra, almeno l'80% di ondate giuste, e l'ondata scelta batte la base."""
+        Sopra la soglia l'ondata giusta è almeno il 75%, la copertura almeno il 30%, e l'ondata scelta batte la base.
+        La soglia per validazione incrociata sta vicino a quella fissata."""
         r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--json"], capture_output=True, text=True,
                            timeout=120, cwd=REPO)
         self.assertEqual(r.returncode, 0, r.stderr)
         m = json.loads(r.stdout)
         self.assertGreaterEqual(m["nodi"], 100)
-        self.assertGreaterEqual(m["precisione_automatici"], 0.80, m)
-        self.assertGreaterEqual(m["copertura"], 0.25, m)
+        self.assertGreaterEqual(m["precisione_automatici"], 0.75, m)
+        self.assertGreaterEqual(m["copertura"], 0.30, m)
         self.assertGreater(m["esattezza"], m["base"], m)
+        self.assertLess(abs(m["cv"]["soglia_mediana"] - m["soglia"]), 0.10, m)
+        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)  # bersaglio 0,80, fuori campione scende di qualche punto
+        r2 = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--json"], capture_output=True, text=True,
+                            timeout=120, cwd=REPO)
+        self.assertEqual(r.stdout, r2.stdout, "la misura deve essere deterministica")
+
+    def test_colloca_complement_nb_uguale_a_scikit_learn(self):
+        """Il Naive Bayes in stdlib dà le stesse probabilità di `ComplementNB(alpha=1)` su TF-IDF sublineare."""
+        try:
+            import numpy  # noqa: F401
+            from sklearn.feature_extraction.text import TfidfVectorizer
+            from sklearn.naive_bayes import ComplementNB
+        except ImportError:
+            self.skipTest("scikit-learn è solo in requirements-dev")
+        sys.path.insert(0, str(REPO / "scripts"))
+        import piano_ripresa as pr
+        testo = (REPO / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8")
+        punti = pr.leggi(testo)
+        ondate = pr.ondate_del_testo(testo)
+        per_id = {x["id"]: x for x in punti}
+        docs = [pr._parole_colloca(x["titolo"] + " " + x["campi"].get("Chiusura", "")) for x in punti]
+        et = [pr.radice_ondata(x, per_id, ondate) for x in punti]
+        q = pr._parole_colloca(punti[20]["titolo"])
+        mio = pr._complement_nb(docs, et, q)
+        v = TfidfVectorizer(analyzer=lambda d: d, sublinear_tf=True)
+        clf = ComplementNB(alpha=1).fit(v.fit_transform(docs), et)
+        att = dict(zip(clf.classes_, clf.predict_proba(v.transform([q]))[0]))
+        for k, x in att.items():
+            self.assertAlmostEqual(mio[k], x, places=9)
 
 
 if __name__ == "__main__":
