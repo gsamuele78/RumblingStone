@@ -24,7 +24,7 @@ di `rumblingstone-edizione` non si ferma su nessuna voce.
 Scelto **1.9.1**, già fissato in `requirements-dev.txt` per ADR-0154 e in CI.
 Il banco ha usato 1.10.0; cambiare versione in CI richiede una ragione propria
 (e il banco stesso annota che i risultati non sono identici fra versioni). La
-misura di `--colloca-misura` va rifatta con 1.9.1 prima di dare numeri nuovi.
+misura di `--colloca-misura` è stata rifatta con 1.9.1: le cifre di `MISURE-modo-completo.md` sono sue.
 
 Torch è fissato a **2.15.0+cpu**, dall'indice CPU già in `requirements-completo.txt`.
 Era un pavimento `>=2.5`.
@@ -54,15 +54,19 @@ bloccate con hash: serve un lock (lotto A3 di AMBIENTE), non ancora fatto.
 
 ## Stato dell'adozione
 
-- **bm25s, mapie**: adottati in unstable, per il modo completo. Promozione
-  attesa: `--colloca-misura` rifatta con la libreria, identica al BM25 in
-  stdlib, e un guadagno nominato.
-- **sentence-transformers, e5-small, MiniLM**: fissati ma **non promossi**.
-  ADR-0180 li scarta: sui titoli l'IC95 della differenza di AURC sta sopra zero
-  (+0,023; +0,080), sulle Chiusure no (−0,018; +0,035). MiniLM da solo fa il
-  45,9% sui titoli, peggio del BM25 (p=0,01). Il criterio di ADR-0180 non è
-  soddisfatto; decide Jfs se tenerli per la misura.
-- **Non fatto qui**: codice di `--colloca` (sviluppatore), hash dei transitivi
-  (A3 di AMBIENTE), misura con sklearn 1.9.1.
+Aggiornato dopo che il modo completo di `--colloca` è nel codice (`scripts/colloca_ml.py`, misure in
+`MISURE-modo-completo.md`). ADR-0180 non scarta più gli embedding: li adotta dentro la media di dieci voti (S10).
 
-Comando per rifare la misura: `python3 scripts/piano_ripresa.py --colloca-misura`.
+- **bm25s, mapie**: adottati in unstable, per il modo completo. Il BM25 di bm25s dà gli stessi punteggi di quello in
+  stdlib (provato a nove cifre) e MAPIE gli stessi insiemi del calcolo a mano (50 pieghe per serie). Per la promozione
+  vale la regola del modo completo, sotto.
+- **sentence-transformers, e5-small, MiniLM**: adottati in unstable, nel modo completo (tre dei dieci voti). Sui titoli
+  l'intera combinazione batte il base: differenza di AURC +0,055, IC95 [+0,020; +0,093]. Sulle Chiusure no: +0,009,
+  [−0,026; +0,044]. MiniLM da solo fa il 45,9% sui titoli, peggio del BM25 (p = 0,01): conta dentro la media, non da solo.
+- **Promozione a testing** per tutto il modo completo: la differenza di AURC dal base con IC95 sopra zero su entrambe le
+  serie, su richieste vere e con costanti calibrate per ciascuna, e l'ok del DM (ADR-0099). Oggi manca la misura su richieste
+  vere, perché manca il registro degli esiti di R-139.
+- **Non fatto qui**: hash dei transitivi (A3 di AMBIENTE) e misura su richieste vere. La misura con scikit-learn 1.9.1,
+  rimasta aperta nella versione precedente di questo file, è fatta: le cifre di `MISURE-modo-completo.md` sono con 1.9.1.
+
+Comando per rifare la misura: `python3 scripts/piano_ripresa.py --colloca-misura --colloca-modo completo` (il base, senza il modo: `--colloca-misura`).

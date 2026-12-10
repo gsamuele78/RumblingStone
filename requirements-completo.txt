@@ -39,9 +39,13 @@ piq>=0.8
 bm25s==0.3.17
 # Insieme conformale delle ondate possibili (BSD-3-Clause).
 mapie==1.6.0
-# Embedding per il terzo strato. ⚠️ ADR-0180 li ha scartati: su richieste vere
-# l'IC95 della differenza deve stare sopra zero su entrambe le serie, e oggi non
-# ci sta. Restano per la misura, non per il comando di produzione.
+# Gli embedding del modo completo di `--colloca` (multilingual-e5-small e
+# paraphrase-multilingual-MiniLM-L12-v2: regressione logistica e kNN su e5, kNN su
+# MiniLM). Fanno parte dei dieci voti di S10 (ADR-0180): sui titoli il modo
+# completo batte il base con AURC +0,055 [+0,020; +0,093]; sulle Chiusure no.
+# Unstable fino a una misura su richieste vere e all'ok del DM. I modelli non si
+# scaricano a runtime: vanno in cache con HF_HUB_DISABLE_XET=1
+# (docs/how-to/GUIDA-MISURA-COLLOCA.md).
 # Apache-2.0. Porta transformers 5.x e torch.
 sentence-transformers==6.3.0
 

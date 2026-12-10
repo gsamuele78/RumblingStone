@@ -86,8 +86,8 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-10 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-139: adozione in unstable delle dipendenze del modo completo di `--colloca` (… | 🟡 licenze lette nei file LICENSE, tutte compatibili; bm25s e mapie in unstable con promozione da misurare; embedding sospesi perché ADR-0180 non li promuove; h… |
-| 2026-12-10 | scripts/piano_ripresa.py | R-139: `--colloca`, `--colloca-misura` e `--solo-dal`; media di due voti in std… | 🟡 nessuna differenza significativa a IC95 contro il BM25 da solo e scelta fatta sullo stesso corpus; sui 58 nodi del 2/12 non batte la base (66% contro 67%); m… |
+| 2026-12-10 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-139: adozione in unstable delle dipendenze del modo completo di `--colloca` (… | 🟡 licenze lette nei file LICENSE, tutte compatibili; librerie e modelli in unstable, adottati nel modo completo di `--colloca` (embedding compresi), con promoz… |
+| 2026-12-10 | scripts/piano_ripresa.py | R-139: `--colloca`, `--colloca-misura`, `--colloca-modo`, `--serie` e… | 🟡 sulle prime 15 parole della Chiusura il completo non è distinguibile dal base (+0,009, IC95 [−0,026; +0,044]) e la soglia non si trasferisce (0,36 contro 0,4… |
 | 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
 | 2026-12-10 | Bestiario/mostri/loxo-shaman6-cr7.md (1… | R-218, scarti del gruppo B: i TS dello sciamano loxo alzati al valore della reg… | ✅ 1 scheda; il GS si ricostruisce |
 | 2026-12-10 | Bestiario/ (4 schede) | R-218, gruppo D: la prosa tolta dalle righe di talenti e incantesimi e portata… | ✅ 4 schede su 8; restano i nomi italiani senza due fonti (R-227) |

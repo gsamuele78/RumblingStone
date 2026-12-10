@@ -17656,7 +17656,7 @@
         "scripts/tests/test_piano_ripresa.py"
       ],
       "docs": [
-        "plans/adr/ADR-0180-la-collocazione-delle-richieste-e-una-media-di-due-voti-con-una-probabilita-dichiarata.md"
+        "plans/adr/ADR-0180-la-collocazione-delle-richieste-e-la-media-di-dieci-voti-standard-con-il-modo-base-come-ripiego.md"
       ]
     },
     {
