@@ -1,0 +1,10 @@
+# sistemi/dnd35/dati/creature_base_dndtools.toml — creature base 3.5 che l'SRD del repo non ha (R-218)
+#
+# Solo nomi e numeri, da srd.dndtools.org (pagine dei mostri core, 2026-12-10), a UNA fonte sola:
+# non verificate da una seconda. Ogni voce dice la sua pagina in `fonte`. Stesso formato di
+# creature_base.toml; tabella() le fonde dopo, e una voce dell'SRD del repo vince su questa.
+# mind flayer: monstersMtoN.html (ancora «mindflayer»). Il githyanki (monstersG.html: 1d8+2, GS 1, LA +2) non entra:
+# con lui la scheda githyanki-warrior3 darebbe una violazione vera (3d10+3d10 contro 1d8 razziale), da decidere con Jfs.
+
+[creature_base_dndtools]
+"mind flayer" = { taglia = "Medium", tipo = "aberration", dv = 8, dado = 8, naturale = 3, car = { for = 12, des = 14, cos = 12, int = 19, sag = 17, car = 17 }, attacchi = { tentacle = { dado = "1d4", n = 4 } }, vel = 30, mdl = 7, avanza = "classe", gs = 8, fonte = "srd.dndtools.org monstersMtoN.html" }
