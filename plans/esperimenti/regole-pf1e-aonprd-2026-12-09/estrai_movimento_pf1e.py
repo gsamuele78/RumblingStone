@@ -128,7 +128,7 @@ def testo(cartella: Path) -> str:
            "",
            "[movimento]",
            "# PRD, «Armor and Shields»: l'armatura media o pesante riduce la velocità (tabella «Base Speed»);",
-           "# `non_rallenta`: «Slow and Steady» del nano e del duergar. Le razze dopo le sette del Core sono quelle",
+           "# `non_rallenta`: «Slow and Steady» del nano e del duergar, e «Slow Speed» di una razza Media (merfolk, oread: «never modified by armor or encumbrance»). Le razze dopo le sette del Core sono quelle",
            "# dell'Advanced Race Guide (R-230).",
            f"non_rallenta = [{', '.join(chr(34) + x + chr(34) for x in non)}]",
            'rallentano = ["media", "pesante"]',

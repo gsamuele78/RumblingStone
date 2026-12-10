@@ -3,7 +3,8 @@
 # GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_mdl_pf1e.py
 # dal PRD PF1e (PSRD-Data@76ea4784, book-arg.db, OGL; stesso testo di aonprd.com). Non si corregge a mano.
 # Il PRD non ha il modificatore di livello: le razze giocabili dell'Advanced Race Guide sono per un
-# personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0`. Stessa forma di
+# personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0` (il capitolo «Challenging Advanced and Monstrous Races»
+# dà un'altra cosa: un aggiustamento dell'APL per i punti razza spesi). Stessa forma di
 # sistemi/dnd35/dati/mdl.toml.
 
 [mdl.razze]
@@ -61,7 +62,7 @@
 "oread" = '''oread(?:s|es)?'''
 "ratfolk" = '''ratfolk'''
 "strix" = '''strix(?:s|es)?'''
-"suli" = '''sul(?:i|is)?'''
+"suli" = '''suli(?:s)?'''
 "svirfneblin" = '''svirfneblin|gnom[oi] delle profondità|deep gnomes?'''
 "sylph" = '''sylph(?:s|es)?'''
 "tengu" = '''tengu'''

@@ -53,7 +53,7 @@ class TestDati(unittest.TestCase):
         # R-225: le 29 razze dell'Advanced Race Guide (Svirfneblin senza velocità nel testo: assente)
         self.assertEqual((self.m["razze"]["merfolk"], self.m["razze"]["oread"], self.m["razze"]["drow"]), (5, 20, 30))
         self.assertEqual(len(self.m["razze"]), 35)
-        self.assertEqual(self.m["non_rallenta"], ["duergar", "dwarf"])
+        self.assertEqual(self.m["non_rallenta"], ["duergar", "dwarf", "merfolk", "oread"])
         a = self.m["armature"]
         self.assertEqual((a["hide"], a["chain shirt"]), ({"ca": 4, "des_max": 4, "categoria": "media"},
                                                           {"ca": 4, "des_max": 4, "categoria": "leggera"}))

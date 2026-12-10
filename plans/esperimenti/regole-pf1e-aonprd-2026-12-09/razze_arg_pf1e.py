@@ -50,6 +50,9 @@ def razze_arg(cartella: Path) -> "list[dict]":
             m = re.search(r"base speed of (\d+) feet", x)
             if m:
                 vel, ferma = int(m.group(1)), "never modified by armor" in x
+                # «Slow Speed» (ARG, «Base Speed Quality»): se la razza è Media, armatura e carico non la toccano
+                if k == "Slow Speed" and any(kk == "Medium" for kk, _ in figli):
+                    ferma = True
                 break
         lingue = next((_linguaggi(_testo(b)) for k, b in figli if k == "Languages"), None)
         if tipo is None:

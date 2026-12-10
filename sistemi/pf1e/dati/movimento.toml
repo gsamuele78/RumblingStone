@@ -6,9 +6,9 @@
 
 [movimento]
 # PRD, «Armor and Shields»: l'armatura media o pesante riduce la velocità (tabella «Base Speed»);
-# `non_rallenta`: «Slow and Steady» del nano e del duergar. Le razze dopo le sette del Core sono quelle
+# `non_rallenta`: «Slow and Steady» del nano e del duergar, e «Slow Speed» di una razza Media (merfolk, oread: «never modified by armor or encumbrance»). Le razze dopo le sette del Core sono quelle
 # dell'Advanced Race Guide (R-230).
-non_rallenta = ["duergar", "dwarf"]
+non_rallenta = ["duergar", "dwarf", "merfolk", "oread"]
 rallentano = ["media", "pesante"]
 piedi_per_metro_e_mezzo = 5
 

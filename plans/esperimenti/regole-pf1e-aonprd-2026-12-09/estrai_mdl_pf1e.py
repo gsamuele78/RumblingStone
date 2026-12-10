@@ -26,7 +26,7 @@ CACHE = Path.home() / ".cache" / "rumblingstone" / "srd" / "PSRD-Data-76ea478460
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import razze_arg_pf1e as A  # noqa: E402
 
-_PLURALI = {"gillman": "gillm[ae]n", "dhampir": "dhampir[is]?", "suli": "sul(?:i|is)?", "ifrit": "ifrit[is]?",
+_PLURALI = {"suli": "suli(?:s)?", "gillman": "gillm[ae]n", "dhampir": "dhampir[is]?", "ifrit": "ifrit[is]?",
             "tengu": "tengu", "ratfolk": "ratfolk", "catfolk": "catfolk", "merfolk": "merfolk"}
 
 
@@ -45,7 +45,8 @@ def testo(cartella: Path) -> str:
            "# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_mdl_pf1e.py",
            "# dal PRD PF1e (PSRD-Data@76ea4784, book-arg.db, OGL; stesso testo di aonprd.com). Non si corregge a mano.",
            "# Il PRD non ha il modificatore di livello: le razze giocabili dell'Advanced Race Guide sono per un",
-           "# personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0`. Stessa forma di",
+           "# personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0` (il capitolo «Challenging Advanced and Monstrous Races»",
+           "# dà un'altra cosa: un aggiustamento dell'APL per i punti razza spesi). Stessa forma di",
            "# sistemi/dnd35/dati/mdl.toml.",
            "",
            "[mdl.razze]",
