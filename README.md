@@ -133,6 +133,7 @@ tre livelli, il prima, durante e dopo della serata, gli orologi, e come
 ripartire con un gruppo nuovo (`python3 scripts/dm.py gruppo nuovo`, un
 questionario, nessun YAML a mano). Ogni gruppo gioca sul suo ramo
 `campaign-group-<nome>` ([ADR-0007](plans/adr/ADR-0007-scritture-canone-triplo-vincolo.md)).
+Per una serata: `python3 scripts/dm.py session next` e la checklist del Playbook (§2); l'installazione serve una volta per macchina.
 
 Gli archi, con la cartella di ciascuno:
 
@@ -198,7 +199,7 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 
 ## Il lavoro rimasto
 
-Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Le milestone pronte al rilascio si leggono con `python3 scripts/milestone_pronte.py`.
+Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Una milestone è un gruppo di punti del piano che chiude un rilascio; `python3 scripts/milestone_pronte.py` dice quali sono pronte, e l'elenco sta in [plans/milestone.json](plans/milestone.json).
 
 ## Versioni e rilasci
 

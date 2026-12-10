@@ -1,6 +1,6 @@
 # Il lavoro rimasto: il cruscotto del piano di ripresa
 
-> Forma: **riferimento** ([Diátaxis](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md)). Il blocco qui sotto è generato da `scripts/piano_ripresa.py --aggiorna-readme` e lo riscrive solo il job «Blocco del README» di `piano.yml` su `main`: non si modifica a mano. Fino al 2026-12-10 stava nel README; si è spostato qui per tenere la pagina d'ingresso corta (R-082, [audit](../audit/AUDIT-README-STANDARD.md)).
+> Pagina di riferimento. Il blocco qui sotto è il cruscotto del piano di ripresa: lo genera `scripts/piano_ripresa.py --aggiorna-readme` e lo riscrive solo il job «Blocco del README» di `piano.yml` su `main`, nome rimasto dal tempo in cui il blocco stava nel README. Non si modifica a mano. Forma e motivi: [ADR-0123](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md).
 
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](../explanation/PIANO-DI-RIPRESA-PERCHE.md).
 

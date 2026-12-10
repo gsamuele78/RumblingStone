@@ -1,6 +1,6 @@
 # La campagna in breve: i personaggi e i nemici
 
-> Forma: **riferimento** ([Diátaxis](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md)). Le due schede che stavano nel README fino al 2026-12-10 (R-082, [audit](../audit/AUDIT-README-STANDARD.md)). La guida per chi dirige è il [Playbook del DM](../../campaign/DM-CAMPAIGN-PLAYBOOK.md); lo stato vivo sta in [campaign/state.md](../../campaign/state.md). La tabella degli archi resta nel [README](../../README.md#la-campagna), perché `documentazione_allineata.py` vuole il nome di ogni cartella d'arco nella pagina d'ingresso.
+> Pagina di riferimento: i quattro PG e i PNG e villain principali. Lo stato vivo (chi è in gioco, chi no, i livelli di oggi) sta in [campaign/state.md](../../campaign/state.md) e prevale su questa pagina; la guida per chi dirige è il [Playbook del DM](../../campaign/DM-CAMPAIGN-PLAYBOOK.md). Gli archi stanno nel [README](../../README.md#la-campagna). Forma e motivi: [ADR-0123](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md).
 
 ## I personaggi giocanti
 

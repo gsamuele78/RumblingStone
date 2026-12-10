@@ -135,7 +135,7 @@ Misurato con `python3 scripts/misura_documentazione.py` prima e dopo:
 
 | | Prima (main f1ca5601) | Dopo |
 |---|---|---|
-| Righe del README | 304 | 242 |
+| Righe del README | 304 | 243 |
 | Link rotti nei tre documenti d'ingresso | 0 | 0 |
 | Debito di struttura | 105 (tetto 106) | 105 (tetto 106) |
 | Pagine di `docs/` | 35 | 36 |
