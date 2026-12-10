@@ -4525,7 +4525,20 @@ repo scritto con altre parole.
 - **Verifica:** 10 test in `test_velocita_pf1e.py`, `test_velocita.py` verde; su tutto il repo 0 violazioni, 12 dubbi (1 PF1e); `estrai_movimento_pf1e.py --check` verde.
 - **Questioni aperte:** le razze fuori dal Core hanno velocità solo con la creatura base dichiarata; il carico non si conta; solo 10 righe di velocità PF1e nel repo, quindi il guadagno misurato è piccolo: serve soprattutto alle schede future.
 
-### MS-0385 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
+### MS-0385 · 2026-12-10 · R-224: i linguaggi automatici delle schede PF1e si giudicano, dal PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-224
+- **Temi:** pf1e linguaggi razze druido verifica_scheda
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», secondo dei residui di R-177 aperti come nodi nuovi.
+- **Testo:** il plugin `pf1e` non aveva `linguaggi`, e `linguaggi()` tornava in silenzio per ogni scheda PF1e. Ora `linguaggi.toml` viene dal PRD (`estrai_linguaggi_pf1e.py`, con `--check`): la voce «Languages» delle sette razze del Core («begin play speaking…») e «Bonus Languages» del druido. `verifica_scheda` usa lo stesso conto del 3.5, con i nomi delle razze del Core presi dal 3.5 (stesse sette razze, nomi di scheda che non vengono da nessun SRD).
+- **Decisioni:** (1) il gnomo PF1e parla Comune, Gnomesco e Silvano: il Silvano è una differenza dal 3.5 scritta nei dati. (2) I linguaggi a scelta per Intelligenza alta non sono automatici e non si giudicano. (3) I nomi con cui una scheda scrive i linguaggi sono quelli del 3.5 più Silvano, dichiarati «non dal PRD».
+- **Verifica:** 6 test in `test_linguaggi_pf1e.py`, `test_linguaggi.py`, `test_riferimento_plugin.py` e `test_sistemi.py` verdi; 0 violazioni su tutto il repo; `estrai_linguaggi_pf1e.py --check` verde.
+- **Questioni aperte:** il guadagno misurato è nullo: nel repo nessuna scheda PF1e di una razza del Core ha oggi una riga dei linguaggi (2 schede PF1e arrivano al controllo della razza, nessuna del Core). Le razze fuori dal Core aspettano R-225 (modificatori di livello).
+
+### MS-0386 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
 
 - **Data:** 2026-12-09
 - **PR:** —
@@ -4540,7 +4553,8 @@ repo scritto con altre parole.
 - **Decisione di Jfs (card del 10/12):** «Attuata, residui dichiarati». L'ADR-0126 passa ad attuata con l'addendum dei residui come limite scritto e i nodi R-218..R-222 (v1.3.0) a tracciarli; R-219 resta solo sul dado degli attacchi naturali, le armi dei manuali sono di R-217. ARCHITETTURA e docs/INDEX.md allineati.
 - **Aperte:** i cinque nodi dei residui.
 
-### MS-0386 · 2026-12-10 · R-219: il titolo che è il nome di una creatura dà la base per il dado degli attacchi naturali
+
+### MS-0387 · 2026-12-10 · R-219: il titolo che è il nome di una creatura dà la base per il dado degli attacchi naturali
 
 - **Data:** 2026-12-10
 - **PR:** —
