@@ -4607,7 +4607,43 @@ repo scritto con altre parole.
 - **Non fatta:** thayan-red-wizard7-cr9. Con la razza il grado di sfida si può giudicare e dà una violazione: la scheda ha GS 9, la regola dà 7 (7 livelli da PG, +0). Il numero 9 viene da «FRCS Red Wizard PrC». La razza non è stata scritta per non lasciare una violazione nel Bestiario: serve la scelta di Jfs (consigliata: dichiarare «Grado di sfida diverso dalla regola: 9» come variante del DM con la sua ragione).
 - **Restano senza razza scritta:** rethmar-city-guard-cr2, rethmar-militia-cr05, cerchio-druid7-cr7, arci-druido-circolo-cr17 e arcimago-circolo-otto-cr17: il repo non ne dice la razza (le ultime due scrivono «la razza la scheda non la dice»).
 
-### MS-0391 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, con BM25 e Naive Bayes fusi e una soglia da validazione incrociata
+### MS-0391 · 2026-12-10 · R-218, gruppo B: la composizione dei DV scritta in una scheda su venti, perché le altre dieci mostrano scarti veri
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** composizione dadi-vita gruppo-b schede violazioni
+- **Origine:** card di Jfs del 10/12, «Sì, se i pf la confermano» (tap diretto, 09:21 UTC).
+- **Testo:** scritto «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontro-cr18 (la scheda dice già «Stregone 10» e 5d8+10d4+90; il totale dei pf torna). Prima e dopo: nessuna violazione, e il grado di sfida si giudica.
+- **Misura:** provata una scheda alla volta con `verifica_scheda.py`: scrivere la composizione, tenerla solo se non nascono violazioni.
+- **Non fatte, con la ragione:** scrivere la composizione fa nascere scarti veri, che Jfs deve decidere (consigliata: dichiararli come varianti del DM, ADR-0118). centaur-chieftain (TS +2, −2, −4), centaur-ranger4 (pf 60 contro 20-48, BAB 8 contro 4), gnoll-chieftain, gnoll-cleric e gnoll-ranger (scurovisione mancante, +2 naturale contro +1, GS 10 contro 8-9), loxo-shaman (TS e base non riconosciuta), drow-warrior (Vol 2 contro 1), ghaurush-cenerevento-cr16 (5 DV razziali contro 4), zin-thara (GS 12 contro 11). Le altre nove non hanno una composizione scritta nella scheda stessa (bone naga, githyanki knight, hobgoblin captain, blue psion, thayan knight, Therysol, Tiamat, dovil, tiranno della morte, Karkilan) o dipendono da una scelta aperta.
+
+### MS-0392 · 2026-12-10 · R-142: i criteri del nodo dei Visti ordinati hanno un comando e il nodo arriva al 100%
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-142
+- **Temi:** piano-ripresa visto readme criteri
+- **Origine:** richiesta di Jfs del 10/12 («c'è altro che puoi fare in automatico»), nodo con contenuto già su main 3855eff7 e senza «Criteri:».
+- **Testo:** al nodo R-142 di `plans/PIANO-RIPRESA-ORCHESTRATA.md` si aggiungono sei criteri `[x]` con comando: il test `-k fuori_ordine` (`--visto` esce 3 e non scrive), la frase di attesa del job `visto`, `group: piano-visto`, il ramo fisso `piano/readme` del job `readme`, l'assenza di `--check-readme` in `.github/workflows` e l'auto-merge della PR del README. Nessun codice cambia.
+- **Misura:** `stato_compito.py calcola R-142` dà 100% (6/6); il test `fuori_ordine` passa; le ultime 6 corse di `piano.yml` su push (fino a 3855eff7) sono tutte `success`.
+- **Limite dichiarato:** il job `visto` guarda le ultime 30 PR unite, residuo di R-140: non toccato qui.
+
+### MS-0393 · 2026-12-10 · R-218, gruppo C: le voci della CA in dieci schede su venti, dove la somma torna
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** ca-dettaglio gruppo-c schede violazioni
+- **Origine:** card di Jfs del 10/12, «Sì, se la somma torna» (tap diretto, 09:21 UTC).
+- **Testo:** scritte le voci della CA (taglia, Des, naturale, armatura, scudo, protezione) nel `ca-dettaglio` di duergar-guerriero2, duergar-ladro1, duergar-mago-ladro8, duergar-mago3, goblin-worg-raider-ftr5, hobgoblin-portalame-ftr7, hobgoblin-regular-warrior3, hobgoblin-veterans-warrior6, kulkorzhul-war-adept e worg-cavalcatura. Il numero della CA, il tocco e il colto alla sprovvista non cambiano: la somma delle voci tornava già. Misura: 133 schede, 0 violazioni, non verificabili 223 → 207.
+- **Non fatte, con la ragione:** monaco-pugno-del-destino (la somma dà 18 contro 19, manca un +1 che la scheda non spiega), razorfiend ×3 (creatura non SRD, la naturale verrebbe ricavata dal totale), Lirien, Azarr Kul, Conte Valerius, Salvatore, Sonjak e Xal'thor (equipaggiamento o modelli da leggere, schede grandi).
+- **Solo qui:** nella mezza armatura il limite di Des è +0: il duergar guerriero ha touch 10 e CA 19 senza il bonus Des. I bracciali dell'armatura e lo scudo non contano nel contatto.
+
+### MS-0394 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, con BM25 e Naive Bayes fusi e una soglia da validazione incrociata
 
 - **Data:** 2026-12-10
 - **PR:** #789

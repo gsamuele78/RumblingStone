@@ -1303,7 +1303,7 @@ def metti_visto(testo: str, nodo: str, pr: str, sha: str, oggi: dt.date, chi: st
 #     addestrato sulle ondate dei nodi: dà la probabilità di ogni ondata.
 # Le parole si riducono ai primi 6 caratteri (singolare e plurale si incontrano). L'ondata è quella del Naive Bayes;
 # la fiducia è metà della sua probabilità più metà della quota del BM25, se il BM25 vota la stessa ondata (altrimenti 0).
-# Il banco con le altre tecniche provate (Snowball, BM25F, n-grammi, RRF, RM3, SVM, embedding) è in MS-0391.
+# Il banco con le altre tecniche provate (Snowball, BM25F, n-grammi, RRF, RM3, SVM, embedding) è in MS-0394.
 BM25_K1, BM25_B, COLLOCA_PREFISSO, NB_ALPHA = 1.5, 0.75, 6, 1.0
 # Soglia: la mediana delle soglie scelte da una validazione incrociata (10 pieghe × 20 semi, bersaglio di precisione 0,80,
 # scelta sul training e applicata al test): 0,44 sui titoli e 0,43 sulle prime quindici parole della Chiusura.
