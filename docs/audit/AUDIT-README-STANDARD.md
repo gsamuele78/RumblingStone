@@ -133,4 +133,4 @@ Limiti dichiarati: i quattro README di confronto sono di prodotto o libreria,
 non di campagna; nessun repo di campagna D&D è stato letto.
 
 Documentazione da aggiornare: `docs/INDEX.md` (riga per questo audit),
-`plans/CHANGELOG.md` e `plans/MEMORIA-STORICA.md`, ADR-0177.
+`plans/CHANGELOG.md` e `plans/MEMORIA-STORICA.md`, ADR-0179.

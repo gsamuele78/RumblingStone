@@ -1,4 +1,4 @@
-# ADR-0177 — Le decisioni che si rifanno a uno standard citano la fonte letta
+# ADR-0179 — Le decisioni che si rifanno a uno standard citano la fonte letta
 
 **Stato**: accettata (2026-12-09)
 **Data**: 2026-12-09

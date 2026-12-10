@@ -4192,15 +4192,213 @@ repo scritto con altre parole.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
 
-### MS-0359 · 2026-12-09 · R-082: audit del README contro gli standard e regola delle fonti lette
+
+### MS-0359 · 2026-12-05 · R-007 lotto A: la catena composta a strati e il cancello che legge il diff
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0175
+- **Nodo:** R-007
+- **Temi:** agenti catene instradamento richieste miste lotto-a catena_agenti
+- **Origine:** Jfs, 5/12: perché comporre la catena degli agenti per richieste miste non era mai andato avanti.
+- **Testo:** il lotto era fermo dal 30/11: aspettava la #551 (unita il 30/11) e i Visti di R-004, R-005 (#605) e R-006 (#613, #623), già soddisfatti nel codice; R-004 è sostituito dalla #595 (merge 30475565) e il suo Visto attende R-125, R-126, R-127, quindi è tolto dalle Dip di R-007. `catena_agenti.py` ha `segnali` e `componi` a strati, il master prima della prosa; il suggerimento non cambia. D4: `percorsi_del_diff` e `dal_diff` avvisano degli agenti che il diff chiede e la sessione non ha chiamato; i percorsi sono quelli veri (`NN_*/ARCnn-DEF`, `/Mappe/`) e MEMORIA.md, generata (ADR-0087), non è un segnale. `catena_attesa` è nei sei casi della W49. Il numero è provvisorio: si rinumera al via, dopo #673 e #670.
+- **Verifica:** set d'oro invariato, 4 su 22 giusti e macro-F1 358/2145; `catena_agenti.py --misura`: 2 esatte su 6, Jaccard medio 0,62; 109 test passano.
+- **Questioni aperte:** le due guide in /mnt hanno la tabella dei segnali dal 5/12 (fatto); il criterio sul merge si chiude con la #677. Le regole sono parole e prefissi, con falsi positivi non misurati su messaggi veri.
+
+
+### MS-0360 · 2026-12-09 · R-140, passo e: la sveglia chiude un'azione con la prova dell'effetto e avvia i nodi pronti
 
 - **Data:** 2026-12-09
 - **PR:** —
-- **ADR:** ADR-0177, ADR-0123
+- **ADR:** ADR-0178, ADR-0166
+- **Nodo:** R-140
+- **Temi:** sveglia coordinatore prove avvia visto collega milestone giri idempotenza non_provata aspetta_jfs
+- **Origine:** Jfs, 9/12: thread e PR senza nodo vanno sistemati in modo coerente, e l'avanzata delle milestone si aggiorna man mano che le PR si fanno e i thread si chiudono.
+- **Testo:** la sveglia ha le azioni `avvia` (nodi pronti, con il limite di thread working e l'interruttore `avvio`), `visto` (nodi con la PR già su main) e `collega` (thread e PR senza nodo: esistente, nuovo, superato), più `non_provata` per l'azione segnata eseguita che non ha lasciato effetto. `--eseguite` vuole `CHIAVE=PROVA` (`msg:`, `stato:`, `pr:`, `nodo:`, `visto:`, `salto:`) e rifiuta una chiave senza prova; il giro dopo `verifica_prove` cerca l'effetto. La coda dei merge salta le PR che aspettano Jfs. Il registro dei giri ha i campi facoltativi `sospese`, `non_provate`, `avanzamento`, e le righe `eseguite` hanno `prove`. `--misura FILE` e `--milestone FILE` sono nuovi; i nodi hanno il campo `Milestone`.
+- **Decisioni:** lo standard di fatto è l'idempotenza con verifica dell'effetto, come nei controller di riconciliazione; la dichiarazione dell'esecutore non conta. Scartate: deduplicare per chiave senza guardare l'effetto, far eseguire le azioni alla sveglia (contro ADR-0166), una macchina a stati per azione, e la coda dei merge che aspetta la PR di Jfs. L'avvio resta spento finché `avvio` non è acceso a mano.
+- **Verifica:** misura prima sul registro reale `/mnt/project-files/consumi/giri.jsonl`, 248 giri dal 4 al 9/12: 1.082 azioni `risolvi` trovate con la stessa chiave fino a 143 volte; il 96% delle azioni trovate è ripetuta dal giro prima (97 su 107 il 4/12, 668 su 697 il 6/12, 331 su 345 il 9/12); 0 segnate con prova; 0 nodi avviati; 264 thread senza nodo per giro il 9/12. Il «dopo» si misura con `python3 scripts/sveglia_coordinatore.py --misura /mnt/project-files/consumi/giri.jsonl`.
+- **Questioni aperte:** il «dopo» manca finché non ci sono giri con prove. Il criterio nuovo di R-140 («la sveglia avvia i nodi pronti e non accetta un'azione senza prova») resta non spuntato, e così «ogni thread aperto ha un nodo». I `Milestone:` dei nodi vanno scritti nel piano: finché non ci sono, l'avanzamento per milestone è vuoto.
+
+### MS-0361 · 2026-12-09 · R-184: ogni nodo del piano dichiara la sua milestone, e la milestone si calcola dai nodi
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0177, ADR-0152, ADR-0161
+- **Nodo:** R-184
+- **Temi:** milestone piano nodi criterio-piano avanzamento prontezza Milestone continuo da-collocare
+- **Origine:** card di Jfs del 9/12 nel thread «Legare le milestone al piano master» (opzione D della proposta), portata dal coordinatore.
+- **Testo:** il piano master e le milestone avevano due elenchi che non si parlavano: 150 nodi, nessuno con un campo milestone, nessun criterio di `milestone.json` che citasse un nodo, e contatori GitHub che davano 100% su v1.2.0 e v1.4.0 non pronte. Ora ogni nodo ha `Milestone:` (versione, `continuo` o `da-collocare`), `milestone.json` ha il criterio `piano` `nodi-fatti` per v1.2.0..v1.5.0, `piano_ripresa.py --check` boccia il campo mancante, il valore fuori registro e la campagna su un rilascio, e `--milestone [--json] [--stati FILE]` stampa avanzamento e prontezza separati più le eccezioni. L'ADR-0177 è accettata, ADR-0152 ha l'addendum, il campo è nel §1 del piano, in RIFERIMENTO-PIANO-DI-RIPRESA e in RILASCIO.
+- **Decisioni:** opzione D (campo sul nodo, criterio derivato) contro lo stato di prima, l'assegnazione di PR e issue, un campo di GitHub Projects sincronizzato dal piano e la generazione di `milestone.json` dal piano. Ondata H in v1.5.0; A e B in v1.5.0; C, F ed E (campagna) `continuo`; G e I `continuo`, che è la consigliata e la card non ha risposta; ondata D e lotti di regole per titolo, le regole in v1.2.0. Le PR non si assegnano alle milestone: il legame PR→nodo resta «Nodo:» e «Chiude:». Il criterio non è su v1.1.0, rilasciata.
+- **Verifica:** 151 nodi tutti col campo: 113 `continuo`, 2 su v1.1.0, 7 su v1.2.0, 1 su v1.3.0, 1 su v1.4.0, 27 su v1.5.0. `--milestone --stati`: avanzamento 0/2, 0/7, 0/1, 0/1, 6/27 (22,2%); criteri veri 13/13, 6/12, 5/14, 3/11, 3/15. Criteri falsi su v1.2.0..v1.5.0 da 2, 5, 4, 8 a 3, 6, 5, 9 (ognuno guadagna `nodi-fatti`). `piano_ripresa.py --check` esce 0; `--milestone --stati --check` esce 1 per due eccezioni.
+- **Questioni aperte:** la card su G e I `continuo` non ha risposta (se cambia, una riga per nodo). R-031 e R-036 restano aperti su v1.1.0, già rilasciata: vanno spostati alla milestone dopo o chiusi, finché `--milestone --check` esce 1. Fuori da questo lavoro: il cruscotto del README con le percentuali per milestone (R-105) e la lettura di `--milestone` nel giro della sveglia (thread «Far avanzare il piano in automatico»); `--colloca` di R-139 non propone ancora la milestone ai nodi nuovi. La mappa nodo→milestone è un'ipotesi su lavoro che cambierà: si rivede dopo tre rilasci.
+### MS-0362 · 2026-12-09 · R-187: il cancello del push ritrova la storia dal registro quando la trascrizione manca
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0146
+- **Nodo:** R-187
+- **Temi:** cancello push trascrizione registro uso-agenti deroga riavvio sessione fallire chiuso
+- **Origine:** il thread delle regole v1.2.0 trovò che `storia_sessione` leggeva solo `transcript_path`: dopo un riavvio il file manca, `except OSError` dava insiemi vuoti e il push era bloccato sempre, anche con catena rifatta e deroga registrata; il coordinatore (9/12 16:39) lo chiese come PR piccola e separata, perché bloccava la #728.
+- **Testo:** `storia_sessione(trascrizione, sessione)` scrive nel registro l'evento `storia` ogni volta che legge la trascrizione e, se non la legge, ricostruisce agenti e deroghe dal registro per `session_id`; `--deroga` registra anche la sessione.
+- **Decisioni:** il registro come seconda fonte, perché c'era già e il cancello lo usa per la catena. Scartato: aprire il cancello quando la trascrizione manca (un hook che passa da solo non è un cancello); si fallisce chiusi se mancano trascrizione e registro.
+- **Verifica:** 11 test nuovi in `TestTrascrizioneAssente`, 9 falliscono su main; 115 passati con `test_catena_agenti.py`; `instradamento_agenti.py --check` invariato (giusti 4/22, macro-F1 358/2145).
+- **Questioni aperte:** il registro è locale al container: su un'altra macchina senza registro né trascrizione il cancello blocca e serve una deroga nuova. La #729 ha provvisoriamente MS-0360 e va rinumerata.
+
+### MS-0363 · 2026-12-09 · R-140, quarto seguito: la sveglia non propone numeri di nodo già presi
+
+- **Data:** 2026-12-09
+- **PR:** #737
+- **ADR:** ADR-0178, ADR-0166
+- **Nodo:** R-140
+- **Temi:** sveglia collega numeri nodo presi rami_git copia piano corpo-pr
+- **Origine:** coordinatore, 9/12 17:37: la sveglia proponeva per `collega` numeri di nodo nuovi già usati; correzione nel sorgente del repo, non nella copia in /mnt.
+- **Testo:** due cause. La copia del piano in `/mnt/project-files/consumi/repo/` era ferma (arrivava a R-182, main a R-184), e `azioni_collega` contava i numeri del piano e dei titoli ma non quelli dichiarati nei corpi delle PR aperte con la riga «Nodo: R-nnn». `rami_git.py` legge ora quella riga (campo `nodi`, solo la riga da sola) e con `--copia DIR` ricopia piano master e memoria storica del checkout; la sveglia unisce `nodi` alle PR in `prs_con_git`, esclude i numeri presi e non propone un nodo a una PR che lo dichiara nel corpo. Una verifica indipendente ha trovato un difetto della prima versione: il thread che aveva già aperto la PR col numero proposto (nel titolo o in «Nodo:») si vedeva proporre il successivo, R-208 diventava R-209. Ora quel numero resta suo (`prenotati`) finché la PR non è unita. `RE_NODO` ha la forma dell'hook (`^[ \t]*Nodo:[ \t]*(R-\d+)[ \t]*\r?$`): accetta riga indentata e CRLF, non scavalca l'a capo. `_nodi_del_corpo` normalizza `nodi` a lista di stringhe, gli id della PR si filtrano una sola volta (`ids_della_pr`) e 10**9 è scartato dai numeri presi.
+- **Decisioni:** la correzione sta nel sorgente; la copia in /mnt si reinstalla con `--installa` dopo il merge, altrimenti `--check-copia` la segna come divergente. Le PR chiuse o unite non contano: il loro nodo, se c'è, è già nel piano. Scartato leggere il piano da GitHub a ogni giro: la copia dal checkout basta e non costa chiamate. `--copia` copia il checkout così com'è, senza fetch, e scrive su stderr ramo e commit da cui copia: il giro lo lancia da un main aggiornato.
+- **Verifica:** il test `test_collega_non_propone_un_numero_preso_da_una_pr_aperta` sul codice di prima dava `{c2: R-208, 41: R-209}`, dopo `{c2: R-210}`. `test_collega_tiene_il_numero_che_il_thread_ha_gia_prenotato` sul commit di prima dava `{c2: R-209}`, ora R-208; `test_collega_conta_il_numero_del_corpo_anche_se_e_il_piu_alto` vuole R-231 con il corpo a R-230, e prova che il corpo da solo riserva. `test_rami_git.py` prova la riga «Nodo:» (anche indentata e CRLF) e `--copia`; 274 test passano su sveglia e rami_git, ruff è pulito.
+- **Questioni aperte:** il giro di CONTROLLO-PROGRAMMATO.md deve passare `--copia /mnt/project-files/consumi/repo` a `rami_git.py` dopo il merge, e la copia della sveglia va reinstallata. Un numero preso da un ramo senza PR non si vede. La riga «Nodo:» ha oggi quattro regex (`piano_ripresa.py:1031`, `stato_compito.py:89`, `sveglia_coordinatore.py:1169`, `rami_git.py`): candidato a un rilevatore unico, fuori da questa PR. Il numero di questa voce è provvisorio: si rinumera al via, dopo la #732.
+
+### MS-0364 · 2026-12-09 · R-183: gli .sh con i finti si provano con bats-core
+
+- **Data:** 2026-12-09
+- **PR:** #719
+- **ADR:** ADR-0171 (addendum)
+- **Nodo:** R-183 (la PR dichiara «Nodo: R-161», perché cambia anche il testo e un criterio di R-161 che puntavano al test tolto)
+- **Temi:** bats bats-core sh finti copertura_ci livello-T ci testing npm cricchetto
+- **Origine:** Jfs 5/12 e coordinatore 9/12: le prove degli script shell passano allo standard di fatto, bats-core, invece di un test Python che lancia bash.
+- **Testo:** `scripts/tests/bats/sh_con_finti.bats` e `aiuto.bash` sostituiscono il test Python `test_sh_con_finti`. L'elenco `plans/copertura-ci-sh-provati.json` resta l'unica fonte e porta anche `senza_finti`, il cricchetto. Il job `copertura-script` installa bats-core 1.13.0 con npm in `$RUNNER_TEMP`. `copertura_ci.py` dà T se l'elenco nomina lo script e la prova bats esiste.
+- **Verifica:** prima 3 test e 39 sotto-prove in 12,5 s, 126 righe; dopo 41 prove in 13,4-14,2 s, 106 righe. `copertura_ci.py --check` esce 0 con gli stessi conteggi. La prova morde: un comando inesistente in uno script e un `senza_finti` tolto la fanno fallire.
+- **Decisioni:** bats-core con `run` e controlli di `[`, senza bats-support né bats-assert; installazione con npm fuori dall'albero (la regola del repo nega la lettura di `node_modules` dentro l'albero); prove registrate con `bats_test_function`, una per script.
+- **Questioni aperte:** nessun guadagno di tempo. La prova non gira più nel giro pytest bloccante ma solo nel job in testing, finché R-161 non è promosso (dal 2026-12-19). In locale servono bats e `jq`.
+- **Solo qui:** `bats_test_function` richiede bats 1.8 o più; l'elenco si legge alla registrazione, quindi un JSON rotto fa fallire l'intero file.
+
+### MS-0365 · 2026-12-09 · R-176: i punti potere dei psionici e le invocazioni del Warlock si giudicano; Sethrax passa a 39 per Jfs
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-176
+- **Temi:** psionici punti-potere psion wilder psychic-warrior verifica_scheda lotto-9 sethrax psionic-talent warlock swordsage invocazioni eldritch-blast artemis dndtools
+- **Origine:** coordinatore, prima fetta del lotto 9 di ADR-0126 (nodo R-176).
+- **Testo:** `estrai_psionici.py` scrive `sistemi/dnd35/dati/psionici.toml` dall'SRD psionico in cache: punti potere al giorno, poteri conosciuti e livello massimo di Psion, Wilder e Psychic Warrior (20 livelli, riscontrati a mano) e i punti in più della caratteristica chiave, ridotti a `(punteggio // 2 - 5) * livello // 2`, minimo 0, riscontrata riga per riga (lo script si ferma se non torna). La capacità `creature.psionici` entra nel catalogo (pf1e `non_supportato`, perché la magia psichica di Occult Adventures è un altro sistema: R-177). La regola `numero.psionici.punti` giudica punti scritti = tabella + punti in più, senza tolleranza, uno per classe e livello. Non verificabili: prestigi che manifestano nel file, due classi psioniche, talento, razza o oggetto che danno punti in più (Psionic Talent, Elan, Duergar, Half-giant, Maenad, Skin of the Psion), livello o caratteristica illeggibili. Non si leggono i numeri «era:», i punti tra parentesi, le righe di tesoro, le note «>» e le creature senza classe psionica.
+- **Decisioni:** i punti in più di un talento, una razza o un oggetto non si indovinano: la scheda va fra i non verificabili. Nessuna scheda è stata corretta, perché le schede non si toccano senza card. Numero MS: MS-0363 è riservata alla PR #724 di R-175, ancora aperta e assente da questo ramo; questa voce prende comunque MS-0363, per non collidere quando la #724 sarà unita.
+- **Verifica:** `verifica_scheda.py Bestiario 0*/ --json`, 152 schede, main 13a494e8: violazioni 3 → 3, non verificabili 337 → 338, nessuna violazione psionica nuova. Zarim (Psion 4, 25 = 17 + 8) torna giusta. Il bug-hunter ha confermato i dati e trovato sei problemi della regola (grafia Elocator e prestigi di Complete Psionic, «PP» fuori contesto, scritture italiane, caratteristica di un'altra creatura, nota che cambia il livello, bonus di talento, razza o oggetto), corretti con nove test: 19 in `scripts/tests/test_psionici.py`. `tools_manifest --check` e `sistemi --check` verdi.
+- **Questioni aperte:** per Jfs, Sethrax (Psion 5, 37 punti = 25 + 12 da Int 20, con Psionic Talent che per l'SRD dà 2 punti in più): il 37 comprende già il talento o sono 39? Il lotto 9 non è chiuso: invocazioni, manovre, incarnum, truenaming, patto e magia delle ombre (fuori SRD, due fonti per dato), e il giudizio dei poteri conosciuti e del livello massimo. Il criterio del nodo (`misura_plugin_regole.py --check`) non è stato spuntato. Risolta il 9/12 sulla card di Jfs: corretto a 39 (25 + 12 + 2 da Psionic Talent) in Sethrax.md e nella copia del Torneo (P2B); la regola lo tratta ancora come non verificabile.
+- **Seconda fetta (Warlock e Swordsage):** `estrai_invocazioni.py` scrive `sistemi/dnd35/dati/invocazioni.toml`; la capacità `creature.invocazioni` è nel catalogo (pf1e `non_supportato`) e la regola `numero.invocazioni.warlock` giudica dadi di eldritch blast e invocazioni conosciute al livello scritto, senza tolleranza. Warlock: due fonti concordi (srd.dndtools.org e realmshelps.net; i dadi anche con la formula di PCGen (livello + 1) / 4, BahamutDragon/pcgen@d353e9b). Swordsage: una fonte sola (dndtools; PCGen ha solo prosa che riscontra le stanze), quindi ogni «Swordsage N» è un non verificabile dichiarato (`numero.invocazioni.swordsage`), mai giudicato. Fra i non verificabili anche più livelli di Warlock nel file, Extra Invocation e le classi di prestigio che cambiano dadi o conto. srd.dndtools.org, prima segnalato bloccato, risponde 200. 28 test in `scripts/tests/test_invocazioni.py`.
+- **Misura della seconda fetta:** Misura su `Bestiario 0*/` (152 schede): violazioni 3 → 9 (le 6 nuove sono di Artemis, nei master di ARC07), non verificabili 338 → 377 (39 sono del Warlock e dello Swordsage); su `Bestiario` solo, il cancello in CI: 0 violazioni, 223 non verificabili, nessuna voce nuova. Master `07_…` e `09_…`: 6 violazioni nuove, tutte di Artemis (Warlock 13: 7d6 contro 6d6; 7 invocazioni contro 8), su 5 righe di 4 file e un booklet generato. Corrette dopo la card di Jfs (9/12): eldritch blast a 6d6 e dono a 5d6 in ARC07, ARC08 e nei booklet rigenerati; resta la sola riga delle invocazioni (7 contro 8), in attesa di una scelta di Jfs, e restano da portare dal ramo di gruppo state.md e state.yaml. Il cancello in CI guarda solo `Bestiario`.
+- **Inventario:** `COPERTURA-DNDTOOLS-2026-12-09.md` confronta per nome il sito con i dati: classi base 67 su 68 (manca Ninja), prestigio 281 su 282 (manca Lord of Tides), incantesimi 1.415 su 1.591 (176 mancanti, 9 pagine di manuali danno 404), invocazioni, manovre, truename, patto e ombra a zero. Misura per nome, non per cifra; gli script stanno in `/tmp`.
+- **Conti di PianoFuoco (Artemis):** per scelta di Jfs Artemis passa a 6d6 di Eldritch Blast (5d6 dopo il dono). `PortaleForgia-P3-PianoFuoco-PARTE1.md` e `PARTE2.md` hanno turni simulati con 8d6 e a cascata i PF dei bersagli: il regolista ha trovato che ricalcolarli cambia gli esiti (bersagli che non muoiono), quindi restano come sono, con una nota in testa; il rifacimento è una scelta di Jfs; il regolista conferma 12d6 per il Frigid Blast. `estrai_invocazioni.py` non usa più regex sull'HTML (CodeQL), con lo stesso output.
+- **Questioni aperte (seconda fetta):** la card di Jfs per Artemis (Warlock 13) prima di toccare i master; poi i lotti A-D della copertura (incantesimi mancanti, nomi di invocazioni, manovre e poteri, talenti per manuale, Ninja e Lord of Tides). Il criterio del nodo R-176 resta non spuntato: mancano manovre e poteri per nome, truename, patto, ombra, incarnum.
+
+
+### MS-0366 · 2026-12-09 · R-177: prezzi PF1e di tutti i libri e armi oltre il Core, misurati sul PRD
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-177
+- **Temi:** pf1e prezzi armi aonprd PRD misura-plugin
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», avviato dal coordinatore in parallelo a R-176 (dipendenza tolta dal piano).
+- **Testo:** aonprd.com risponde (200) e il suo testo è quello di PSRD-Data@76ea4784 già in cache, quindi la fonte resta il PRD fissato (sha256 in `fonti.toml`). Prima di questo lotto talenti, incantesimi e classi di tutti i libri erano già nel plugin (misura per nome su apg, acg, arg, cr, uc, um, ma, ucampaign: 0 mancanti, tranne 7 incantesimi mitici di `ma`, fuori per scelta); mancavano i prezzi e le armi oltre il Core. Ora: `prezzi.toml` con 2.544 prezzi (item_details di 17 libri più le tabelle Market Price del Core per le varianti che la voce riassume in «varies»: pearl of power, ioun stone, figurine, bag of holding), `[prezzi_prd.comuni]`, `[prezzi_prd.potenziamento]`, `[prezzi_prd.capacita]`; `armi_manuali.toml` con 198 armi. I dati stanno sotto la chiave `prezzi_prd` di `creature.costruzione` e non sotto `oggetti` come nel 3.5: la fusione dei file è per chiave di primo livello e `oggetti` sovrascriverebbe `oggetti.png` (Tabella 14-9 e Codex, test_ricchezza lo ha visto).
+- **Decisioni:** (1) il prezzo che il PRD dà in forma non fissa («varies», intervalli, «+N bonus» fuori dalle capacità) non si inventa: `[prezzi_prd.senza_prezzo]` (514 nomi). (2) Se due libri danno prezzi diversi vince il primo di `LIBRI` (Core per primo) e il resto è in `[prezzi_prd.conflitti]` (25 nomi; 21 sono le bacchette e i bastoni di APG contro Ultimate Equipment, uno è il periapt of health, 7.500 nell'oggetto e 7.400 nella tabella del Core). (3) Le armi del Core restano quelle dell'SRD 3.5 (72 su 72, già riscontrate); `armi_manuali` non entra in `creature.armi`, quindi `verifica_scheda` non la legge. (4) Nessuna nuova capacità nel catalogo: i due file si fondono in `creature.costruzione`. (5) Dopo la verifica a freddo del regolista: i prezzi di lotto («1 gp/20», 19 voci) si dividono per la quantità e conservano `lotto`; quelli per unità («1 gp/50 ft.», «5 sp/per lb.», 36 voci) conservano `unita`; «for a pair» (3 voci) segna `coppia`; «7 GP/20 gp» e un «(N)» su un oggetto non munizione vanno in `senza_prezzo`; le entità HTML dei nomi si decodificano; il dado «1d6+6» delle armi tecnologiche si legge. (6) Conflitti dove «vince il primo libro» è un ordine e non una regola, da decidere con Jfs se serve: i 17 bastoni di APG contro Ultimate Equipment (UE è circa il doppio), astrolabe (APG 100, UE 1.000), alchemist's kit (APG 25, UE 40, oggetti diversi con lo stesso nome), ambrosia (ARG contro Mythic Adventures), wushu dart (UC 1 gp per 5, UE 1 sp per dardo), periapt of health (7.500 nell'oggetto, 7.400 nella tabella).
+- **Verifica:** `misura_plugin_regole.py --check` esce 0: PF1e da 217/217 a 1.063/1.063 coperte e 1.058/1.058 giuste (5 armi con dado «Special» non verificabili); DnD35 791/791 invariato. Tre valori mutati a mano (un prezzo, un'arma, un dado) fanno scendere la misura a 1.055/1.058 e uscire 1. `verifica_scheda.py Bestiario --json` su main e su questo ramo: stesso JSON (133 schede, 0 violazioni, 222 non verificabili). Il parser della misura cadeva su `colspan="9""` di book-ue: ora prende la prima cifra.
+- **Questioni aperte:** `verifica_scheda` non giudica ancora la ricchezza di una scheda PF1e (`png.per_livello` manca: la Tabella 14-9 ha due colonne, PNG base e PNG con classi da PG) né legge le armi dei manuali; mancano per PF1e RI/RD, velocità, linguaggi e modificatori di livello delle razze (i quattro file del 3.5 `difese`, `movimento`, `linguaggi`, `mdl`), che il PRD non dà in una tabella sola. Sono da portare nel lotto 11 o in R-178, con una card sulla forma.
+
+### MS-0367 · 2026-12-09 · R-212: il Ninja entra nelle classi dei manuali, la sitemap di dndtools non lo elenca
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-212
+- **Temi:** ninja classi-manuali sitemap dndtools estrai_classi complete-adventurer fuori-sitemap
+- **Origine:** coordinatore, richiesta di Jfs del 9/12 («la classe base Ninja … in un'altra PR»).
+- **Testo:** la misura di copertura del 9/12 ha trovato 67 classi base su 68: mancava il Ninja. La causa non è un dato perso: `estrai_classi.py scarica` legge la sitemap di srd.dndtools.org, e la sitemap non elenca `baseCad/ninja.html`, che l'indice delle classi collega e che risponde 200. Ora `FUORI_SITEMAP` aggiunge la pagina e `classi_manuali.toml` ha la voce (d6, BAB 3/4, Riflessi, 6 punti, 20 livelli); le altre 658 voci sono identiche. Il Ninja ha una sola fonte (PCGen non lo ha), quindi resta fuori dalla regola «due fonti» di ADR-0126 D-D e si dichiara tale.
+- **Decisioni:** una pagina fuori sitemap si aggiunge a mano e con il motivo; non si scandisce l'indice a tappeto, perché l'indice ha anche collegamenti rotti (il Lord of Tides, R-213).
+- **Aperte:** la tabella dei livelli e i privilegi del Ninja non sono nei dati (solo numeri di classe). Il numero MS è provvisorio: si rinumera al via.
+
+### MS-0368 · 2026-12-09 · R-213: il Lord of Tides entra nelle classi dei manuali, l'indice di dndtools ha un collegamento rotto
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-213
+- **Temi:** lord-of-tides classi-manuali dndtools estrai_classi sandstorm collegamento-rotto fuori-sitemap
+- **Origine:** coordinatore, richiesta di Jfs del 9/12 («la classe di prestigio Lord of Tides … un'altra PR»).
+- **Testo:** il Lord of Tides mancava (281 classi di prestigio su 282) perché né la sitemap né il collegamento dell'indice portano alla pagina: l'indice punta a `prestigeSand/lordofTides.html` (404), la pagina vera è `lordOfTides.html` (200, trovata cambiando la maiuscola). Ora `FUORI_SITEMAP` la elenca e `classi_manuali.toml` ha la voce (d8, BAB 3/4, Tempra e Volontà, 4 punti, 10 livelli); le altre 659 voci sono identiche.
+- **Decisioni:** solo i numeri di classe, come per tutte le classi dei manuali (ADR-0124 §8). I requisiti di ingresso stanno nella pagina (Sopravvivenza 8, Scorpion's Resolve, incantesimi divini di 2° grado) ma `prestigio.toml` viene da PCGen, che non ha la classe: non si leggono dalla pagina in questa PR.
+- **Aperte:** requisiti di ingresso, tabella dei livelli, privilegi. Altri collegamenti rotti dell'indice non sono stati cercati. Il numero MS è provvisorio: si rinumera al via.
+
+### MS-0369 · 2026-12-09 · R-214: 152 incantesimi che PCGen non ha entrano dai dati di dndtools, e il conto di 176 non si riproduce
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-214
+- **Temi:** incantesimi liste dndtools pcgen scuole estrai_liste_dndtools una-fonte copertura
+- **Origine:** coordinatore, richiesta di Jfs del 9/12 («176 incantesimi … un'altra PR»).
+- **Testo:** la misura di copertura per nome ne trovava 176 sul sito e non nei dati. Letta ogni pagina per intero e tenute solo le voci con scuola e livello, ne escono 152; il conto di 176 non si riproduce (lo script di allora non era salvato). Dal sommario di ogni pagina i nomi non noti sono 165; i 21 che non diventano voce sono 4 titoli di gruppo, 10 varianti d'ordine («Greater Dragon Ally» per «Dragon Ally, Greater»), 3 refusi del sommario, 2 residui di lettura e 2 incantesimi veri senza voce nella pagina (Dance of Blades, NecroAffliction); l'elenco è nel corpo della PR #744. `estrai_liste_dndtools.py` legge 24 pagine, salta `AllCore` (l'SRD, già nei dati) e scrive per ogni incantesimo nuovo nome, scuola e livello. `verifica_scheda` li legge come `liste_manuali` e `genera_creatura` ne prende la scuola.
+- **Decisioni:** una sola fonte, dichiarata (PCGen non li ha, manca il riscontro di ADR-0126 D-D). Le classi e i domini che i dati non nominavano restano come chiavi proprie (`sanctified`, e i domini Blackwater, Seafolk, Sky, Oneiromancy, Corrupt in `domini_dndtools`). Non si ripete ciò che i dati hanno già.
+- **Aperte:** nove pagine di manuali (`spellsca`, `cadv`, `cc`, `cdiv`, `cmage`, `cscou`, `cwar`, `fc1`, `fc2`) rispondono 404 e i loro incantesimi non sono misurati; «Celestial Aspect» ha il livello «Sanctified» senza numero e resta senza livello; il numero MS è provvisorio.
+
+### MS-0370 · 2026-12-09 · R-176, seguito: Artemis prende Arcane Mastery e lascia Improved Initiative
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-176
+- **Temi:** artemis warlock talenti arcane-mastery resistenza-incantesimi
+- **Origine:** card di Jfs sui talenti di Artemis, 9/12 20:47 UTC.
+- **Testo:** Jfs ha confermato che Artemis ha Arcane Mastery (prende 10 sulle prove di livello dell'incantatore). Al 13° un umano ha 6 talenti: scelta di Jfs, Improved Initiative via, Arcane Mastery dentro. Con prendere 10 la prova è 23: passa sempre contro RI 21 e 22 di Skullcrusher, non contro RI 24 o più.
+- **Decisioni:** talenti di P1 r.253: Ability Focus (Eldritch Blast), Point Blank Shot, Precise Shot, Quicken Spell-Like Ability (Eldritch Blast), Extra Invocation, Arcane Mastery.
+- **Verifica:** `verifica_scheda.py "07_il Portale Della Forgia Eterna" --json`: 5 schede, 0 violazioni, 102 non verificabili.
+
+### MS-0371 · 2026-12-09 · R-215: il danno delle armi del Core si giudica anche nei moduli PF1e
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-215
+- **Temi:** pf1e danno verifica_scheda addestramento-armi drappo
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», seguito di R-177 (MS-0366).
+- **Testo:** `danno()` saltava ogni scheda non 3.5. Tolto il guard, i moduli PF1e danno tre rilievi, giudicati dal regolista sul PRD: il tridente del Giardino (1d8+9) è giusto, il verificatore non contava l'Addestramento nelle armi (+1 al danno); il pugno del Drappo (1d3 senza For) e il critico ×3 della lancia lunga mancavano davvero. Il +5 e il +3 della lancia tornano: Arma Focalizzata e Forza a due mani.
+- **Decisioni:** (1) l'Addestramento nelle armi vale «forse» perché il gruppo non si lega all'arma: nessun falso rosso, nessuna omissione detta giusta. (2) Le fonti PF1e stanno sotto `sorgenti_aggiunte`, non sotto `sorgenti`: `S.dati` fonde per chiave e la cancellerebbe. (3) Le due righe del Drappo sono corrette su card di Jfs (9/12).
+- **Verifica:** Giardino e Drappo 0 violazioni; 5 test nuovi; 149 test dei moduli toccati verdi.
+- **Questioni aperte:** ricchezza PF1e (Tabella 14-9), le 198 armi dei manuali, e lo scudo +2 con la lancia lunga a due mani del Miliziano (dubbio di regola non giudicato).
+
+### MS-0372 · 2026-12-09 · R-175: la scheda dichiara un motore, e un talento o un incantesimo di un altro sistema è una violazione
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-175
+- **Temi:** verifica_scheda motore rumblingstone ibride srd35 dnd35 pf1e motore.fuori
+- **Origine:** scelta di Jfs del 5/12 («completa i lotti che mancano»), lotto 11 del programma di ADR-0126.
+- **Testo:** `scripts/motore_scheda.py` e `verifica_scheda.py --motore srd35|dnd35|pf1e|rumblingstone`. Con un motore vincolato, un talento o un incantesimo di un altro sistema è `motore.fuori`. La variante accetta ciò che sta in uno dei tre sistemi e sceglie il sistema per elemento intero; un elemento che il sistema della scheda non ha è ibrido e passa solo se sta in `sistemi/rumblingstone/ibride.toml`, altrimenti è `ibrida.non_dichiarata`. L'uscita JSON `motore.scelte` dà il sistema che decide ogni elemento; il file della scheda non cambia.
+- **Decisioni:** la variante sceglie nell'ordine SRD, 3.5, PF1e perché la forza di un talento non si calcola, e l'ordine è quello dell'ADR. Il registro non è un plugin (niente `sistema.toml`) ed è vuoto: le voci le accetta il DM. Il server MCP non ha codice nuovo, perché legge il manifest. Il registro cerca col nome inglese canonico, non con quello italiano.
+- **Verifica:** `verifica_scheda.py Bestiario 0*/ --json`, 152 schede, main 13a494e8: senza flag prima e dopo identico (3 violazioni, 337 non verificabili). Con `--motore`: 1145 elementi giudicati, 40 sconosciuti; srd35 30 `motore.fuori` in 23 schede, dnd35 0, pf1e 41 in 33 schede, rumblingstone 0. 19 test nuovi passano; `test_mcp_server`, `test_capacita_verifica_scheda`, `test_sistemi` e `tools_manifest.py --check` verdi. La verifica indipendente ha trovato un bug (nomi italiani non riconosciuti), corretto con test.
+- **Questioni aperte:** coperti solo talenti e incantesimi per livello; classi, oggetti e capacità speciali no, perché nei dati non hanno il sistema d'origine. `fatti()` legge la prima riga «Talenti» del file, quindi un file con più schede (PREGEN) ne copre una. Gli elementi di cui nessuna fonte dice il sistema restano `sconosciuti`. Il passo della CI non è un cancello. Restano aperti i lotti 9, 10 e 12; il DM deve ancora accettare le prime voci del registro delle ibride.
+
+### MS-0373 · 2026-12-10 · R-216: la ricchezza di una scheda PF1e si giudica con la Tabella 14-9 e i prezzi del PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-216
+- **Temi:** pf1e ricchezza tabella-14-9 prezzi verifica_scheda adapter
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», seguito di R-177 (MS-0366) e R-215; richiesta di Jfs del 9/12 di prendere dal sito i dati che mancano ai controlli.
+- **Testo:** `_ricchezza_di_una_scheda` usciva per il PF1e perché `oggetti.png` non ha `per_livello` (la Tabella 14-9 ha due colonne). Ora un adapter (`_oggetti_pf1e`) porta il PF1e nella forma dei dati 3.5: la colonna è «PNG base» se tutte le classi sono da PNG (adept, aristocrat, commoner, expert, warrior), altrimenti «eroico»; i prezzi vengono da `prezzi_prd` (R-177). Nomi e tabelle delle armi e delle armature del Core restano quelli dell'SRD 3.5, uguali nel PRD.
+- **Decisioni:** (1) la somma è un minimo: scudi, materiali, pergamene e archi compositi non entrano nel conto PF1e, perché il PRD non li prezza in una tabella sola; meglio un falso verde che un falso rosso. (2) Il modificatore di livello vale 0 solo per le sette razze del Core; le altre restano non verificabili. (3) Nel dubbio sulla colonna vale la più alta.
+- **Verifica:** 5 test nuovi (`test_ricchezza_pf1e.py`) e quelli del 3.5 verdi; Giardino e Drappo PF1e 0 violazioni e gli stessi non verificabili di prima; nessuna scheda PF1e del repo ha una statistica sola, quindi il Bestiario e i moduli non cambiano.
+- **Questioni aperte:** prezzi di scudi, mithral, adamantio e pergamene PF1e; RI/RD, velocità, linguaggi e modificatori di livello delle altre razze PF1e; le 198 armi dei manuali (nodo seguente).
+
+### MS-0374 · 2026-12-09 · R-082: audit del README contro gli standard e regola delle fonti lette
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0179, ADR-0123
 - **Nodo:** R-082
 - **Temi:** readme documentazione standard diataxis community-health fonti
 - **Origine:** Jfs, 2026-12-09 15:10 UTC: il README segue lo standard dei progetti grandi o va riorganizzato, e ogni decisione su uno standard ha nella documentazione le fonti verificate. Il coordinatore aveva dato R-085; il nodo giusto è R-082.
-- **Testo:** nuovo `docs/audit/AUDIT-README-STANDARD.md` (fonti lette con indirizzo e data, misure, proposta in tre passi) e ADR-0177 (indirizzo, data di lettura e riga ricavata in ogni scelta su uno standard). README: «170 ADR» al posto di 169, per il cancello `readme-adr`. Nessun taglio di testo. Poi, per scelta di Jfs su card (2026-12-09), `CONTRIBUTING.md` con la sezione «Contribuire» spostata dal README (329 → 313 righe) e `SECURITY.md` breve; il «Report a vulnerability» di GitHub non è verificato come attivo. Badge del README da 12 a 4 (CI, Release, Ultimo rilascio, licenza del testo): Jfs, 2026-12-09, tieni quelli che si aggiornano da soli.
+- **Testo:** nuovo `docs/audit/AUDIT-README-STANDARD.md` (fonti lette con indirizzo e data, misure, proposta in tre passi) e ADR-0179 (indirizzo, data di lettura e riga ricavata in ogni scelta su uno standard). README: «170 ADR» al posto di 169, per il cancello `readme-adr`. Nessun taglio di testo. Poi, per scelta di Jfs su card (2026-12-09), `CONTRIBUTING.md` con la sezione «Contribuire» spostata dal README (329 → 313 righe) e `SECURITY.md` breve; il «Report a vulnerability» di GitHub non è verificato come attivo. Badge del README da 12 a 4 (CI, Release, Ultimo rilascio, licenza del testo): Jfs, 2026-12-09, tieni quelli che si aggiornano da soli.
 - **Verifica:** README 329 righe, 17.923 byte, 12 badge; Kubernetes 100 righe e 1 badge, Rust 79 e 0, Home Assistant 33 e 2, FastAPI 534 e 6. Nel repo mancano CONTRIBUTING, SECURITY, SUPPORT, CODE_OF_CONDUCT, CITATION.cff e i modelli di issue. 78 link relativi, 0 rotti. `validate_prosa --documenti` sui due file e `validate_docs` verdi.
 - **Decisioni:** due card a Jfs (file di comunità; taglio del README a circa 150 righe), Jfs ha scelto «solo questi due» file e il taglio in due passi. R-082 non si chiude: dipende da R-081 (`misura_documentazione.py` assente).
 - **Questioni aperte:** la sonda dei file di comunità non vede i predefiniti d'organizzazione; non letta la lista «community standards» di GitHub; ADR-0123 cita Canonical, Cloudflare e NumPy senza data di lettura.
