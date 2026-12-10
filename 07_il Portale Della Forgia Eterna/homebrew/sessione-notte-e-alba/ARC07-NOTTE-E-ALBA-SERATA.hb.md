@@ -4845,10 +4845,10 @@ non ce ne sono di nuovi.
 | **Thorik** | non vola; Aegis Fang scagliata: «Momento Aegis Fang» | Consapevolezza della Pietra e Volontà Adamantina in volo, legate a terra o pietra; il Giudizio della Montagna sul drago in volo `[INFERRED — Il terremoto tocca un drago in volo?; base: SRD, Earthquake, che colpisce il suolo]` |
 | **Chi vola con *volare*** | 18 m a round, 12 m in armatura media o pesante | — |
 
-⚠ Il livello di Tordek è una card: la PR #664 lo conta al 12°, `state.md` lo
-dà al 13° (Guerriero 4, Monaco 9). Con l'uno o con l'altro l'arma resta
+⚠ Il livello di Tordek è una card: la prima stima lo conta al 12°, lo stato
+della campagna lo dà al 13° (Guerriero 4, Monaco 9). Con l'uno o con l'altro l'arma resta
 sotto i 19,5 m
-`[INFERRED — card aperta: Tordek è al 12° o al 13° livello per il salto?; base: PR #664 e campaign/state.md]`.
+`[INFERRED — card aperta: Tordek è al 12° o al 13° livello per il salto?; base: la stima del salto e lo stato della campagna]`.
 
 #### 🪂 Chi non vola — cosa fa nei round in quota
 
