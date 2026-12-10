@@ -1,6 +1,6 @@
 # La campagna in breve: i personaggi e i nemici
 
-> Pagina di riferimento: i quattro PG e i PNG e villain principali. Lo stato vivo (chi è in gioco, chi no, i livelli di oggi) sta in [campaign/state.md](../../campaign/state.md) e prevale su questa pagina; la guida per chi dirige è il [Playbook del DM](../../campaign/DM-CAMPAIGN-PLAYBOOK.md). Gli archi stanno nel [README](../../README.md#la-campagna). Forma e motivi: [ADR-0123](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md).
+> Pagina di riferimento: i quattro PG e i PNG e villain principali. Lo stato vivo (chi è in gioco, chi no, i livelli di oggi) sta nel `campaign/state.md` del ramo del gruppo (`campaign-group-<nome>`) e prevale su questa pagina; quello di `main` è un modello e può essere indietro ([state.md](../../campaign/state.md)); la guida per chi dirige è il [Playbook del DM](../../campaign/DM-CAMPAIGN-PLAYBOOK.md). Gli archi stanno nel [README](../../README.md#la-campagna). Forma e motivi: [ADR-0123](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md).
 
 ## I personaggi giocanti
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | **Thorik** | Guerriero 13 | lo stratega, l'erede della Corona di Adamantio |
 | **Tordek** | Guerriero 4 / Monaco 9 | l'ingegnere del campo di battaglia, i Bracieri Gemelli |
-| **Hella** | Ranger / Druido | la bussola morale, con il compagno rinoceronte di pietra |
+| **Hella** | Ranger 1 / Druido 12 | la bussola morale; nello stato del gruppo `rumblingstone` è viva, risorta al rito del 2026-09-25; il compagno è Durik, un cane rifatto Guardiano di pietra, e il rinoceronte è la sua forma selvatica |
 | **Artemis** | Warlock 13 | l'analista: furtività, commercio planare |
 
 ## PNG e villain principali
