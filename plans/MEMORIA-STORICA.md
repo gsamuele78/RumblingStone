@@ -4363,3 +4363,16 @@ repo scritto con altre parole.
 - **Decisioni:** (1) l'Addestramento nelle armi vale «forse» perché il gruppo non si lega all'arma: nessun falso rosso, nessuna omissione detta giusta. (2) Le fonti PF1e stanno sotto `sorgenti_aggiunte`, non sotto `sorgenti`: `S.dati` fonde per chiave e la cancellerebbe. (3) Le due righe del Drappo sono corrette su card di Jfs (9/12).
 - **Verifica:** Giardino e Drappo 0 violazioni; 5 test nuovi; 149 test dei moduli toccati verdi.
 - **Questioni aperte:** ricchezza PF1e (Tabella 14-9), le 198 armi dei manuali, e lo scudo +2 con la lancia lunga a due mani del Miliziano (dubbio di regola non giudicato).
+
+### MS-0372 · 2026-12-10 · R-216: la ricchezza di una scheda PF1e si giudica con la Tabella 14-9 e i prezzi del PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-216
+- **Temi:** pf1e ricchezza tabella-14-9 prezzi verifica_scheda adapter
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», seguito di R-177 (MS-0366) e R-215; richiesta di Jfs del 9/12 di prendere dal sito i dati che mancano ai controlli.
+- **Testo:** `_ricchezza_di_una_scheda` usciva per il PF1e perché `oggetti.png` non ha `per_livello` (la Tabella 14-9 ha due colonne). Ora un adapter (`_oggetti_pf1e`) porta il PF1e nella forma dei dati 3.5: la colonna è «PNG base» se tutte le classi sono da PNG (adept, aristocrat, commoner, expert, warrior), altrimenti «eroico»; i prezzi vengono da `prezzi_prd` (R-177). Nomi e tabelle delle armi e delle armature del Core restano quelli dell'SRD 3.5, uguali nel PRD.
+- **Decisioni:** (1) la somma è un minimo: scudi, materiali, pergamene e archi compositi non entrano nel conto PF1e, perché il PRD non li prezza in una tabella sola; meglio un falso verde che un falso rosso. (2) Il modificatore di livello vale 0 solo per le sette razze del Core; le altre restano non verificabili. (3) Nel dubbio sulla colonna vale la più alta.
+- **Verifica:** 5 test nuovi (`test_ricchezza_pf1e.py`) e quelli del 3.5 verdi; Giardino e Drappo PF1e 0 violazioni e gli stessi non verificabili di prima; nessuna scheda PF1e del repo ha una statistica sola, quindi il Bestiario e i moduli non cambiano.
+- **Questioni aperte:** prezzi di scudi, mithral, adamantio e pergamene PF1e; RI/RD, velocità, linguaggi e modificatori di livello delle altre razze PF1e; le 198 armi dei manuali (nodo seguente).
