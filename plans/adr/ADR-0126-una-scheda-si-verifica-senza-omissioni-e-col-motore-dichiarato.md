@@ -1498,3 +1498,53 @@ Lo Swordsage ha una fonte sola (dndtools): PCGen tiene soltanto la prosa, che ri
 **Decisione.** Il plugin `pf1e` prende due file generati dal PRD: `prezzi.toml` (2.544 voci con prezzo di tutti i libri, 514 nomi senza prezzo fisso dichiarati a parte) e `armi_manuali.toml` (198 armi di apg, uc, ue, arg e tech). La misura `misura_plugin_regole.py` li legge dall'HTML del PRD e non dai file: 457 prezzi e 198 armi, tutti coperti.
 
 **Conseguenze.** La misura del plugin PF1e arriva a 1063 righe coperte (1059 giuste, 4 non verificabili). Restano aperti, e dichiarati nel nodo: `verifica_scheda` non legge ancora né i prezzi né le armi dei manuali (la ricchezza di una scheda PF1e e il danno delle armi non sono verificati); 4 armi hanno un nome senza traduzione nel lessico; RI/RD, velocità, linguaggi e modificatore di livello delle razze PF1e non hanno ancora un file come nel 3.5. Il lotto 10 non è chiuso.
+
+### Addendum 2026-12-09: il danno delle armi del Core si giudica anche nel PF1e (nodo R-215)
+
+**Contesto.** Il lotto 2 diceva che il plugin `pf1e` ereditava `creature.armi` e che la verifica del danno restava sul 3.5 fino al lotto 10. Era un guard in `danno()`: ogni scheda non 3.5 usciva senza giudizio, e le due righe sbagliate del Drappo di Tarsilia non comparivano.
+
+**Decisione.** Il guard è tolto. `creature.armi` del pf1e non eredita più da dnd35: legge `sistemi/dnd35/dati/armi.toml` (le 72 armi del Core sono uguali) più `sistemi/pf1e/dati/armi_sorgenti.toml`, sotto la chiave `sorgenti_aggiunte`, perché `S.dati` fonde per chiave e una chiave `sorgenti` la cancellerebbe. Il file porta l'Addestramento nelle armi del Guerriero, che vale «forse»: il gruppo non si lega all'arma, quindi non nasce un falso rosso e nessuna omissione passa per giusta. Giardino e Drappo escono a 0 violazioni; nel Drappo sono corretti il pugno (1d3+1) e il critico ×3 della lancia lunga.
+
+**Conseguenze.** Il danno delle armi del Core si verifica nei moduli PF1e. Restano fuori le 198 armi dei manuali (arma che la tabella non ha: non verificabile) e il danno degli attacchi naturali PF1e. Le righe del lotto 2 e dell'addendum R-177 che dicono il contrario valgono fino a questa data.
+
+### Lotto 11 — il parametro `motore`, la variante `rumblingstone` e il registro delle ibride (2026-12-09)
+
+**Contesto.** D-B, D-B-bis e D-B-ter dichiaravano un motore per scheda, ma `verifica_scheda.py` giudicava ogni elemento sul sistema in cui lo trovava e non sapeva dire «questo talento non è del 3.5». Il lotto 11 è il primo dei quattro aperti (ordine 11, 9, 10, 12).
+
+**Decisione.** `scripts/motore_scheda.py` è il modulo e ha una piccola CLI che elenca il registro (esce 1 se illeggibile). `verifica_scheda.py --motore srd35|dnd35|pf1e|rumblingstone` lo usa:
+
+- Con un motore vincolato, un talento o un incantesimo di un altro sistema è una violazione `motore.fuori`.
+- La variante `rumblingstone` accetta ciò che sta in uno dei tre sistemi e sceglie il sistema per elemento intero, nell'ordine SRD, poi 3.5, poi PF1e. La forza di un talento non si calcola: vale l'ordine dell'ADR, dichiarato.
+- Un elemento che il sistema della scheda non ha è ibrido e passa solo se sta in `sistemi/rumblingstone/ibride.toml` (chiave: tipo, nome inglese, origine, sistema della scheda). Altrimenti la violazione è `ibrida.non_dichiarata`. Il registro cerca col nome inglese canonico, non con quello italiano della scheda.
+- «Scrive il sistema sulla scheda» è l'uscita JSON `motore.scelte`, che dà per ogni elemento il sistema che lo decide. Il file della scheda non viene modificato.
+- Un registro malformato dà uscita 2 con `--motore`.
+
+`sistemi/rumblingstone/` non è un plugin: niente `sistema.toml`. Il registro è vuoto al 2026-12-09; le voci le accetta il DM. Il server MCP espone `motore` perché legge il manifest (argomento con `choices`): non c'è codice MCP a parte.
+
+**Misura** sul Bestiario (`verifica_scheda.py Bestiario 0*/ --json`, 152 schede, main 13a494e8). Senza il flag, prima e dopo: identico, 3 violazioni e 337 voci non verificabili. Con `--motore`: 1145 elementi giudicati e 40 sconosciuti.
+
+| Motore | `motore.fuori` | Schede |
+|---|---|---|
+| srd35 | 30 | 23 |
+| dnd35 | 0 | 0 |
+| pf1e | 41 | 33 |
+| rumblingstone | 0 | 0 |
+
+Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua scheda. Le altre violazioni restano le stesse in tutti i motori. Prove: 19 test in `test_motore_scheda.py`; `test_mcp_server`, `test_capacita_verifica_scheda` e `test_sistemi` passano; `tools_manifest.py --check` conforme. Una verifica indipendente ha trovato un bug (il registro non riconosceva i nomi italiani), corretto con test, e ha fatto dare l'uscita 2 al registro malformato e simmetrici i plurali.
+
+**Limiti dichiarati.** Sono coperti solo talenti e incantesimi scritti per livello; classi, oggetti e capacità speciali no, perché nei dati non hanno il sistema d'origine. `fatti()` legge la prima riga «Talenti» del file, quindi un file con più schede (PREGEN) ne copre una. Gli elementi di cui nessuna fonte dice il sistema sono contati come `sconosciuti`, non giudicati. srd-epici e srd-psionici contano come SRD 3.5. Il passo della CI non cambia: `verifica_scheda` resta in testing e non è un cancello. Restano aperti i lotti 9, 10 e 12.
+
+### Addendum 2026-12-10: lotto 12, i residui dichiarati e la proposta di chiusura (nodo R-178)
+
+**Contesto.** I lotti 9, 10 e 11 sono su main: psionici, invocazioni e le classi e gli incantesimi dei manuali da dndtools (R-176, R-212, R-213, R-214), i dati PF1e di aonprd con i prezzi e il danno delle armi del Core (R-177, R-215), il parametro `motore` con la variante `rumblingstone` e il registro delle ibride (R-175). Il lotto 12 chiede che gli strumenti MCP espongano `motore` e la verifica completa, che le guide dicano lo stato vero e che i residui promessi siano chiusi o dichiarati.
+
+**Misura.** Gli strumenti MCP vengono dal manifest: `verifica_scheda` ha `motore` fra i suoi argomenti e `motore_scheda` è uno strumento a sé (`docs/tools/mcp-tools.json`, `tools_manifest.py --check` conforme). `verifica_scheda.py Bestiario --json` su main 60a0eb32: 133 schede, 0 violazioni, 223 non verificabili. Per regola, i non verificabili sono: grado di sfida 65 (razza senza dado vita noto, composizione dei dadi vita non scritta, modello), danno 51 (attacchi naturali con il dado che viene dalla creatura, armi fuori tabella), CA 26 (voci non elencate), nome di talento 12, nome di incantesimo 11, velocità 10 (armatura con più righe di CA), prestigio 10, e gli altri 38 sparsi in una ventina di regole da uno a quattro casi (somma 223).
+
+**Residui dichiarati, non chiusi.**
+1. Mostri dei manuali e razze fuori dalla fonte: abishai, flind, naga d'ossa, githyanki, orog, myconid, razorfiend. Il grado di sfida non si ricostruisce senza il dado vita e il grado della base (65 schede).
+2. Il dado degli attacchi naturali coi modelli e le armi fuori tabella (51 righe).
+3. Razza e ira del verificatore cieco, derivati e copie in prosa: promessi dall'addendum del 5/12 e non misurati in questo giro.
+4. Di R-176: manovre e poteri per nome, truename, patto, ombra e incarnum. I dati di Warlock, Swordsage e psionici ci sono, questi cinque no.
+5. Le nove pagine di manuali di dndtools che danno 404 (spellsca, cadv, cc, cdiv, cmage, cscou, cwar, fc1, fc2) e le 198 armi PF1e oltre il Core.
+
+**Decisione proposta, non presa.** L'ADR resta «accettata» e non passa ad «attuata» da sola: con questi residui «attuata» direbbe più di quanto è vero. La scelta spetta al DM, su card, con tre strade: lasciare «accettata» e aprire un nodo per ogni residuo; passare ad «attuata» con questo elenco come limite dichiarato (consigliata, perché i residui sono dichiarati e misurati e il programma di dodici lotti è finito); oppure tenere aperto il lotto 12 finché non ne è chiuso almeno uno.
