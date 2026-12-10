@@ -120,11 +120,11 @@ pagina = 119
 ricetta = "libro: 10 DV → scheda: 12 DV (+2 DV)"
 esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "potenziato", sag = "torna", car = "potenziato", velocita = "torna", ca = "scarto", livelli = "potenziato", gs = "potenziato" }
 
-[scheda."Bestiario/mostri/razorfiend-white-cr8.md"]
+[scheda."Bestiario/mostri/razorfiend-white-cr9.md"]
 libro = "Greenspawn Razorfiend"
 pagina = 119
-ricetta = "libro: 10 DV → scheda: 9 DV"
-esito = { for = "scarto", des = "scarto", cos = "scarto", int = "scarto", sag = "scarto", car = "scarto", velocita = "non_letto", ca = "scarto", livelli = "scarto", gs = "scarto" }
+ricetta = "libro: 10 DV → scheda: 10 DV"
+esito = { for = "scarto", des = "torna", cos = "scarto", int = "scarto", sag = "torna", car = "scarto", velocita = "torna", ca = "scarto", livelli = "torna", gs = "scarto" }
 
 [scheda."Bestiario/mostri/razorfiend-blackspawn-alfa-cr13.md"]
 libro = "Greenspawn Razorfiend"
