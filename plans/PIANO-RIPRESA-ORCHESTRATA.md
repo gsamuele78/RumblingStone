@@ -493,8 +493,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
 
 ### Interfaccia del DM separata dal motore (ADR-0181)
 
-- [ ] **R-234** Il motore del DM ha una porta sola e le interfacce sono adattatori: l'ADR e i nodi
-  - Padre: D · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-10 · Fonte: Jfs 10/12 («non un menu ma una UX per il DM, con il motore diviso dall'interfaccia»), ADR-0181 · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: continuo
+- [x] **R-234** Il motore del DM ha una porta sola e le interfacce sono adattatori: l'ADR e i nodi
+  - Padre: D · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-10 · Fonte: Jfs 10/12 («non un menu ma una UX per il DM, con il motore diviso dall'interfaccia»), ADR-0181 · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: continuo · Visto: #792 · 59a9a319 · 2026-12-10 · thread UX del DM
   - Chiusura: ADR-0181 è accettata con le fonti lette e le alternative scartate; i nodi R-235..R-241 sono nel piano con dipendenze e criteri; `PIANO-CICLO-DI-SESSIONE-E-MENU.md` dichiara superata la pausa del menu e rimanda ad ADR-0181. Nessuna implementazione in questa PR. I nodi R-235..R-241 sono sulla milestone v1.6.0 «Interfaccia del DM», scelta da Jfs sulla card del 10/12 (nuova, per non ritardare v1.5.0 Piattaforma).
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e `python3 scripts/validate_docs.py` passa.
   - Criteri:
@@ -1298,6 +1298,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] Le cinque righe di `scenari_rethmar` hanno le cifre ricalcolate · `git grep -nE "9,790|7,590" -- campaign/state.yaml`
     - [x] La prosa di `state.md` non cita più 12,700 né 4.5:1 · `! git grep -qE "12,700|4\.5:1" -- campaign/state.md`
     - [x] Il dossier del DM è rigenerato · `! git grep -qE "12,700|12\.700" -- campaign/DM-DOSSIER.hb.md`
+
+- [ ] **R-243** Il riallineo del README non scavalca le PR del piano in auto-merge
+  - Padre: I · Canale: unstable · Resp: `piattaforma`, `sviluppatore`, `verificatore`, `autore-documenti` · Dip: R-142 · Dal: 2026-12-10 · Fonte: coordinatore 10/12 20:54 e 20:56 (via alla proposta consigliata, tipo CI/workflow), ADR-0183 · Budget: 20 · Milestone: continuo
+  - Chiusura: il job «readme» di `piano.yml` non apre né rimette in auto-merge la PR `piano/readme` mentre una PR non bozza è in auto-merge (`piano_corse.py --coda-readme` esce 3), e `piano-readme-cede.yml` toglie l'auto-merge al riallineo aperto quando un'altra PR lo attiva. Misura di partenza (`--misura-readme --ore 30`, 9-10/12): 20 riallinei uniti, 424 minuti dall'apertura al merge (mediana 17), 16 PR in coda rese behind o dirty, tutte entrate in coda dopo l'apertura del riallineo. Limite: con PR che entrano in coda di continuo il blocco resta indietro finché la coda non si ferma per una ventina di minuti; se una PR in coda si chiude senza merge il blocco aspetta il merge seguente.
+  - Misura: `python3 scripts/piano_corse.py --misura-readme --ore 24`, letta 24 ore dopo il merge.
+  - Criteri:
+    - [x] Il job «readme» aspetta la coda e il workflow `piano-readme-cede.yml` esiste · `grep -q -- "--coda-readme" .github/workflows/piano.yml && test -f .github/workflows/piano-readme-cede.yml`
+    - [x] I test della coda e della misura passano · `python3 -m pytest -q scripts/tests/test_piano_corse.py -k Readme`
+    - [ ] Nelle 24 ore dopo il merge nessuna PR in auto-merge è resa behind o dirty da un riallineo: `--misura-readme --ore 24` dà 0 PR colpite
+    - [ ] Nelle 24 ore dopo il merge i riallinei uniti sono meno dei 14 del 10/12, a parità di merge del piano
+    - [ ] A coda vuota, dopo un ciclo del job, `piano_ripresa.py --aggiorna-readme` su main non lascia diff
 
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
