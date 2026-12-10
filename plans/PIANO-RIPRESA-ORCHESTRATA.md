@@ -1206,7 +1206,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] Le cinque righe di `scenari_rethmar` hanno le cifre ricalcolate · `git grep -nE "9,790|7,590" -- campaign/state.yaml`
     - [x] La prosa di `state.md` non cita più 12,700 né 4.5:1 · `git grep -cE "12,700|4\.5:1" -- campaign/state.md`
-    - [ ] Il dossier del DM è rigenerato · `git grep -nE "12,700|12\.700" -- campaign/DM-DOSSIER.hb.md`
+    - [x] Il dossier del DM è rigenerato · `git grep -nE "12,700|12\.700" -- campaign/DM-DOSSIER.hb.md`
 
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
