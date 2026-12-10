@@ -282,6 +282,26 @@ LIBRERIE = (
         ripiego="nessuno: `instradamento_agenti.py --eval` e `raccogli_casi_agenti.py` "
                 "non misurano senza; l'hook dei prompt gira lo stesso.",
     ),
+    # R-139 (ADR-0180): il modo completo di `piano_ripresa.py --colloca`, canale
+    # unstable (ADR-0099), versioni fissate in requirements-completo.txt.
+    Libreria(
+        nome="bm25s", modulo="bm25s",
+        a_cosa_serve="il voto BM25 del modo completo di `piano_ripresa.py --colloca` "
+                     "(`colloca_ml.py`, dove sta nel piano una richiesta nuova)",
+        installa="  pip install -r requirements-completo.txt",
+        obbligatoria=False,
+        ripiego="`--colloca` ripiega sul modo base (BM25 e Complement Naive Bayes in "
+                "stdlib) e lo dichiara nell'uscita.",
+    ),
+    Libreria(
+        nome="mapie", modulo="mapie",
+        a_cosa_serve="l'insieme conformale delle ondate possibili nella misura del "
+                     "modo completo di `piano_ripresa.py --colloca-misura`",
+        installa="  pip install -r requirements-completo.txt",
+        obbligatoria=False,
+        ripiego="`--colloca` ripiega sul modo base, che ha il suo conformale in "
+                "stdlib (stessi insiemi).",
+    ),
     Libreria(
         nome="torch", modulo="torch",
         a_cosa_serve="il secondo parere della misura della resa (`misura_resa_appresa.py`, D26)",
@@ -407,6 +427,7 @@ CATENE = {
     "prosa misurata (misura, ciclo, mqm, cieco)": (),
     "coerenza fra scene e archi": ("pyyaml",),
     "sintassi della prosa": ("spacy",),
+    "collocazione completa delle richieste (S10)": ("scikit-learn", "bm25s", "mapie", "sentence-transformers", "torch"),
     "secondo lettore LanguageTool": ("java", "mvn"),
 }
 

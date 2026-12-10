@@ -7,6 +7,7 @@ Solo `unittest` (parità dei due corridori).
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -1283,12 +1284,13 @@ def esegui_colloca(testo, *args):
     with tempfile.TemporaryDirectory() as d:
         (Path(d) / "plans").mkdir()
         (Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testo, encoding="utf-8")
-        return subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-10", *args],
-                              capture_output=True, text=True, timeout=60)
+        modo = [] if "--colloca-modo" in args else ["--colloca-modo", "base"]  # i test del modo base non dipendono dall'ambiente
+        return subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-10", *modo, *args],
+                              capture_output=True, text=True, timeout=300)
 
 
 class Colloca(unittest.TestCase):
-    """R-139: `--colloca` (BM25, soglia misurata) e `--colloca-misura`."""
+    """R-139: `--colloca` (BM25, soglia misurata) e `--colloca-misura`, modo base (stdlib)."""
 
     def test_colloca_sopra_la_soglia_aggiunge(self):
         r = esegui_colloca(piano_colloca(), "--colloca", "esportare la mappa in render SVG dal contratto JSON", "--json")
@@ -1324,7 +1326,7 @@ class Colloca(unittest.TestCase):
             f = Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
             f.parent.mkdir()
             f.write_text(piano_colloca(), encoding="utf-8")
-            subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--colloca", "render SVG della mappa"],
+            subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--colloca", "render SVG della mappa", "--colloca-modo", "base"],
                            capture_output=True, text=True, timeout=60)
             self.assertEqual(f.read_text(encoding="utf-8"), piano_colloca())
 
@@ -1332,8 +1334,8 @@ class Colloca(unittest.TestCase):
         """Il corpus è il piano del repo (170 nodi al 10/12; la richiesta è il titolo del nodo, provata senza il nodo).
         Sopra la soglia l'ondata giusta è almeno il 75%, la copertura almeno il 30%, e l'ondata scelta batte la base.
         La soglia per validazione incrociata sta vicino a quella fissata."""
-        r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--json"], capture_output=True, text=True,
-                           timeout=120, cwd=REPO)
+        r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "base", "--json"],
+                           capture_output=True, text=True, timeout=120, cwd=REPO)
         self.assertEqual(r.returncode, 0, r.stderr)
         m = json.loads(r.stdout)
         self.assertGreaterEqual(m["nodi"], 100)
@@ -1351,8 +1353,8 @@ class Colloca(unittest.TestCase):
         self.assertLess(inc["platt"]["ece_dopo"], inc["platt"]["ece_prima"], inc)  # la calibrazione migliora fuori campione
         self.assertGreaterEqual(inc["conformale"]["copertura"], 0.75, inc)  # copertura attesa 0,80
         self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)  # bersaglio 0,80, fuori campione scende di qualche punto
-        r2 = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--json"], capture_output=True, text=True,
-                            timeout=120, cwd=REPO)
+        r2 = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "base", "--json"],
+                            capture_output=True, text=True, timeout=120, cwd=REPO)
         self.assertEqual(r.stdout, r2.stdout, "la misura deve essere deterministica")
 
     def test_colloca_complement_nb_uguale_a_scikit_learn(self):
@@ -1378,6 +1380,183 @@ class Colloca(unittest.TestCase):
         att = dict(zip(clf.classes_, clf.predict_proba(v.transform([q]))[0]))
         for k, x in att.items():
             self.assertAlmostEqual(mio[k], x, places=9)
+
+
+def _ha(*moduli):
+    import importlib.util
+    return all(importlib.util.find_spec(m) is not None for m in moduli)
+
+
+def _carica():
+    sys.path.insert(0, str(REPO / "scripts"))
+    import colloca_ml
+    import piano_ripresa
+    return piano_ripresa, colloca_ml
+
+
+class CollocaModi(unittest.TestCase):
+    """R-139, modo completo (S10): la scelta del modo, il ripiego e lo stdlib che resta stdlib."""
+
+    def test_il_modo_base_non_importa_le_librerie_pesanti(self):
+        codice = ("import sys; sys.path.insert(0, %r); import piano_ripresa, colloca_ml; "
+                  "bad = [m for m in ('torch','sklearn','bm25s','mapie','sentence_transformers','numpy') if m in sys.modules]; "
+                  "sys.exit(1 if bad else 0)" % str(REPO / "scripts"))
+        r = subprocess.run([sys.executable, "-c", codice], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, "gli import devono essere pigri: " + r.stderr)
+
+    def test_ripiego_con_librerie_finte_assenti(self):
+        """Con bm25s e mapie «non installate» l'auto ripiega sul base e lo dichiara; il completo forzato esce 2."""
+        from unittest import mock
+        pr, ml = _carica()
+        with mock.patch.dict(sys.modules, {"bm25s": None, "mapie": None}):
+            self.assertIn("bm25s", ml.mancanti())
+            modo, motivo = pr.scegli_modo_colloca("auto")
+            self.assertEqual(modo, "base")
+            self.assertIn("mancano", motivo)
+            self.assertIn("mapie", motivo)
+            self.assertEqual(pr.scegli_modo_colloca("completo")[0], "")
+            self.assertEqual(pr.scegli_modo_colloca("base"), ("base", ""))
+
+    def test_ripiego_dichiarato_in_testo_e_json(self):
+        from unittest import mock
+        import contextlib
+        import io
+        pr, ml = _carica()
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "plans").mkdir()
+            (Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(piano_colloca(), encoding="utf-8")
+            with mock.patch.dict(sys.modules, {"bm25s": None}):
+                for extra, cerca in (([], "modo base, ripiego: mancano: bm25s"), (["--json"], '"ripiego": "mancano: bm25s')):
+                    out, err = io.StringIO(), io.StringIO()
+                    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                        rc = pr.main(["--radice", d, "--oggi", "2026-12-10", "--colloca", "render SVG della mappa", *extra])
+                    self.assertEqual(rc, 0, out.getvalue())
+                    self.assertIn(cerca, out.getvalue())
+                    if extra:
+                        j = json.loads(out.getvalue())
+                        self.assertEqual((j["modo"], j["modo_richiesto"]), ("base", "auto"))
+                out, err = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    rc = pr.main(["--radice", d, "--colloca", "render SVG", "--colloca-modo", "completo"])
+                self.assertEqual(rc, 2)
+                self.assertIn("non disponibile", err.getvalue())
+
+    def test_il_json_dichiara_sempre_il_modo(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "il PDF del booklet con i segnalibri", "--json")
+        e = json.loads(r.stdout)
+        self.assertEqual((e["modo"], e["modo_richiesto"]), ("base", "base"))
+        self.assertIn("modo base", esegui_colloca(piano_colloca(), "--colloca", "render SVG").stdout)
+
+    def test_modello_senza_cache_non_e_disponibile(self):
+        pr, ml = _carica()
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(ml.percorso_modello("e5", Path(d)))
+            self.assertTrue(any("modello" in x for x in ml.mancanti(Path(d))))
+
+
+@unittest.skipUnless(_ha("bm25s", "numpy"), "bm25s non installato (requirements-completo.txt)")
+class CollocaBm25s(unittest.TestCase):
+    def test_bm25s_uguale_al_bm25_stdlib_per_k1_piu_uno(self):
+        """bm25s (lucene, float64) dà i punteggi del `_bm25` del modo base divisi per (k1+1)."""
+        import bm25s
+        pr, ml = _carica()
+        testo = piano_colloca()
+        punti = pr.leggi(testo)
+        docs = [pr._parole_colloca(p["titolo"] + " " + p["campi"].get("Chiusura", "")) for p in punti]
+        for richiesta in ("render SVG della mappa", "il PDF del booklet con i segnalibri", "talenti dei mostri e piano"):
+            q = list(dict.fromkeys(pr._parole_colloca(richiesta)))
+            mio, _ = pr._bm25(docs, q)
+            r = bm25s.BM25(k1=ml.K1, b=ml.B, method="lucene", dtype="float64")
+            r.index(docs, show_progress=False)
+            for a, b in zip(mio, r.get_scores(q) * (ml.K1 + 1)):
+                self.assertAlmostEqual(a, float(b), places=9)
+
+
+@unittest.skipUnless(_ha("mapie", "sklearn", "numpy"), "mapie non installato (requirements-completo.txt)")
+class CollocaMapie(unittest.TestCase):
+    def test_mapie_lac_uguale_al_conformale_a_mano(self):
+        """`SplitConformalClassifier(lac, prefit)` dà gli stessi insiemi del quantile `_quantile_conforme`."""
+        import random
+        pr, ml = _carica()
+        rnd = random.Random(3)
+        for alpha in (0.1, 0.2, 0.3):
+            S = []
+            for _ in range(80):
+                v = [rnd.random() ** 2 for _ in range(5)]
+                S.append([x / sum(v) for x in v])
+            y = [max(range(5), key=lambda c: S[i][c] * rnd.uniform(0.4, 1.6)) for i in range(80)]
+            q = pr._quantile_conforme([1 - S[i][y[i]] for i in range(60)], alpha)
+            ins = ml.insiemi_mapie(S[:60], y[:60], S[60:], alpha)
+            for riga, s in zip(ins, S[60:]):
+                self.assertEqual([bool(c) for c in riga], [x >= 1 - q for x in s])
+
+    def test_mapie_e_il_pareggio_sul_quantile(self):
+        """Un punteggio di prova uguale a quello che definisce q sta nell'insieme: lo dice 1 - s <= q (MAPIE e a mano), mentre
+        «s >= 1 - q» lo perde per l'arrotondamento (0,3 contro 1 - 0,7). Fu il difetto del confronto nella misura di Chiusura15."""
+        pr, ml = _carica()
+        cal = [[0.9, 0.1], [0.8, 0.2], [0.7, 0.3], [0.6, 0.4], [0.5, 0.5]]
+        y = [0, 0, 0, 0, 1]
+        q = pr._quantile_conforme([1 - cal[i][y[i]] for i in range(5)], 0.2)  # 1 - 0,5 = 0,5: il massimo
+        prova = [[0.5, 0.5], [0.3, 0.7]]
+        ins = ml.insiemi_mapie(cal, y, prova, 0.2)
+        for riga, s in zip(ins, prova):
+            self.assertEqual([bool(c) for c in riga], [(1 - x) <= q for x in s])
+        import math as _m
+        self.assertNotEqual(0.3 >= 1 - 0.7, (1 - 0.3) <= 0.7)  # la forma «s >= 1 - q» sbaglia proprio qui
+        self.assertTrue(_m.isclose(1 - 0.7, 0.3))
+
+
+class CollocaCompleto(unittest.TestCase):
+    """Il modo completo vero: si salta se mancano librerie o modelli in cache locale."""
+
+    @classmethod
+    def setUpClass(cls):
+        pr, ml = _carica()
+        ok, motivo = ml.disponibile()
+        if not ok:
+            raise unittest.SkipTest(motivo)
+
+    def test_colloca_completo_dichiara_il_modo_ed_e_deterministico(self):
+        r1 = esegui_colloca(piano_colloca(), "--colloca", "il PDF del booklet con i segnalibri", "--colloca-modo", "completo", "--json")
+        r2 = esegui_colloca(piano_colloca(), "--colloca", "il PDF del booklet con i segnalibri", "--colloca-modo", "completo", "--json")
+        self.assertIn(r1.returncode, (0, 3), r1.stderr)
+        e = json.loads(r1.stdout)
+        self.assertEqual((e["modo"], e["modo_richiesto"]), ("completo", "completo"))
+        self.assertEqual(e["padre"]["ondata"], "B")
+        self.assertEqual(r1.stdout, r2.stdout, "due esecuzioni devono dare lo stesso esito")
+
+    def test_auto_sceglie_il_completo(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "render SVG della mappa", "--colloca-modo", "auto", "--json")
+        self.assertEqual(json.loads(r.stdout)["modo"], "completo", r.stderr)
+
+    def test_dieci_voti_distribuzioni_sulle_ondate(self):
+        pr, ml = _carica()
+        punti = pr.leggi(piano_colloca())
+        ondate = pr.ondate_del_testo(piano_colloca())
+        m = pr._modello_completo(punti, ondate)
+        d = m.distribuzioni("render SVG della mappa", escludi=0)
+        self.assertEqual(sorted(d["voti"]), sorted(ml.Completo.NOMI))
+        self.assertEqual(len(d["voti"]), 10)
+        for nome, v in d["voti"].items():
+            self.assertLessEqual(float(v.sum()), 1.0 + 1e-6, nome)  # un kNN senza voti positivi resta a zero
+        s, _ = m.punteggi("render SVG della mappa", 0)
+        self.assertAlmostEqual(sum(s.values()), 1.0, places=6)
+        self.assertEqual(max(s, key=s.get), "A")
+
+    @unittest.skipUnless(os.environ.get("RS_COLLOCA_LENTO"), "misura sul piano vero: RS_COLLOCA_LENTO=1 (circa 4 minuti)")
+    def test_misura_completo_sul_piano_vero(self):
+        r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "completo", "--json"],
+                           capture_output=True, text=True, timeout=900, cwd=REPO)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        m = json.loads(r.stdout)
+        pr, _ = _carica()
+        k = pr.COSTANTI_COLLOCA["completo"]
+        self.assertEqual(m["modo"], "completo")
+        self.assertGreater(m["esattezza"], m["base"])
+        self.assertLess(abs(m["cv"]["soglia_mediana"] - k["soglia"]), 0.10, m)
+        self.assertLess(abs(m["incertezza"]["conformale"]["q"] - k["q"]), 0.06, m)
+        self.assertTrue(m["incertezza"]["conformale"]["mapie_uguale_al_calcolo_a_mano"])
+        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)
 
 
 if __name__ == "__main__":

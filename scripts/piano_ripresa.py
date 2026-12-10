@@ -49,16 +49,34 @@ l'INDEX e la memoria storica non contano: li tocca ogni PR, e le PR le serializz
 Esce 0 con almeno un nodo, 3 con ATTENDI o senza nodi; `--json` stampa verdetto, scelti, scartati e rami.
 
     python3 scripts/piano_ripresa.py --colloca "testo della richiesta" [--json]   # dove entra una richiesta nuova (R-139)
-    python3 scripts/piano_ripresa.py --colloca-misura [--solo-dal AAAA-MM-GG]    # quanto ci azzecca, sul piano stesso
+    python3 scripts/piano_ripresa.py --colloca-misura [--serie titolo|chiusura15] [--solo-dal AAAA-MM-GG]   # quanto ci azzecca, sul piano stesso
+    python3 scripts/piano_ripresa.py --colloca ... --colloca-modo auto|base|completo
 
-`--colloca` confronta la richiesta con titolo e Chiusura di ogni nodo con due voti, solo stdlib: Okapi BM25 (i tre nodi più
-vicini votano l'ondata) e Complement Naive Bayes (alpha 1, TF-IDF sublineare) addestrato sulle ondate dei nodi. Il punteggio
-di ogni ondata è la media dei due; l'ondata consigliata è il massimo e la fiducia è quel massimo. Risponde anche con la
-probabilità stimata (calibrazione di Platt), le ondate possibili (insieme conformale, alpha 0,2), il tipo (espansione di un
-nodo, foglia nuova, ramo nuovo) e le prime tre posizioni. Da 0,44 (`SOGLIA_COLLOCA`) il punto si può aggiungere da solo e
-`--colloca` esce 0; sotto la collocazione è dubbia, serve una card con le tre posizioni e esce 3. Non scrive nel piano. La
-soglia è la mediana delle soglie di una validazione incrociata (10 pieghe per 20 semi, bersaglio di precisione 0,80) che
-`--colloca-misura` stampa, con i coefficienti di Platt e il quantile conforme; i confini del tipo non sono misurati.
+`--colloca` ha due modi e dichiara sempre quello usato (nella prima riga del testo e nel campo `modo` del `--json`).
+
+Modo base, solo stdlib: due voti, Okapi BM25 (i tre nodi più vicini votano l'ondata) e Complement Naive Bayes (alpha 1,
+TF-IDF sublineare) addestrato sulle ondate dei nodi; il punteggio di ogni ondata è la media dei due.
+
+Modo completo (S10, `scripts/colloca_ml.py`, canale unstable di ADR-0099): la media a pesi uguali di dieci voti con le librerie
+standard di fatto, scikit-learn (Complement NB su parole e su caratteri, LinearSVC e regressione logistica sulle parole, LinearSVC
+sui caratteri, kNN a n-grammi), bm25s (kNN BM25), due embedding in cache locale (multilingual-e5-small: regressione logistica e
+kNN; paraphrase-multilingual-MiniLM-L12-v2: kNN) e MAPIE per il conformale delle misure. Si importa tutto dentro le funzioni:
+senza le librerie `--hook` e il modo base restano stdlib. Nessun download a runtime, semi e thread fissi: due esecuzioni danno
+lo stesso esito. Un `--colloca` richiede, a freddo, qualche decina di secondi (si caricano i modelli e si calcolano gli
+embedding del piano); `--colloca-misura` circa quattro minuti per serie.
+
+`--colloca-modo auto` (default) usa il completo se librerie (`requirements-completo.txt`) e modelli (revisioni fissate in
+`colloca_ml.MODELLI`) ci sono, altrimenti ripiega sul base e scrive il motivo («ripiego: mancano: ...»). `completo` forzato senza
+il necessario esce 2; `base` forza lo stdlib. Ogni modo ha le sue costanti (`COSTANTI_COLLOCA`: soglia, Platt, quantile conforme),
+ricalcolate con la stessa procedura sul proprio motore.
+
+Per entrambi: l'ondata consigliata è il massimo della media e la fiducia è quel massimo. Risponde anche con la probabilità
+stimata (calibrazione di Platt), le ondate possibili (insieme conformale, alpha 0,2), il tipo (espansione di un nodo, foglia
+nuova, ramo nuovo) e le prime tre posizioni. Sopra la soglia del modo (`SOGLIA_COLLOCA` 0,44 il base, 0,36 il completo) il punto
+si può aggiungere da solo e `--colloca` esce 0; sotto la collocazione è dubbia, serve una card con le tre posizioni e esce 3.
+Non scrive nel piano. La soglia è la mediana delle soglie di una validazione incrociata (10 pieghe per 20 semi, bersaglio di
+precisione 0,80) che `--colloca-misura` stampa, con i coefficienti di Platt e il quantile conforme; col modo completo stampa
+anche il confronto a paia col base (AURC, IC95 bootstrap, test del segno). I confini del tipo non sono misurati.
 Perché è fatto così: ADR-0180 e docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md.
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
@@ -67,7 +85,8 @@ Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segna
 o che non sia una lista di stringhe esce 2.
 
 Exit: 0 registro integro (anche con punti aperti: è una misura) · 1 registro
-rotto sotto `--check` · 2 errore d'uso (file mancante). Solo stdlib.
+rotto sotto `--check` · 2 errore d'uso (file mancante, o `--colloca-modo completo` senza librerie e modelli). Stdlib;
+il modo completo di `--colloca` importa le sue librerie solo quando serve (`colloca_ml.py`).
 """
 from __future__ import annotations
 
@@ -82,6 +101,7 @@ import random
 import re
 import shutil
 import statistics
+import time
 from collections import Counter
 import subprocess
 import sys
@@ -1315,6 +1335,14 @@ SOGLIA_COLLOCA = 0.44
 # `--colloca-misura` sul leave-one-out del piano; il test li ricontrolla e `--colloca-misura` li ristampa se il piano cambia.
 PLATT_A, PLATT_B = 6.7, -2.5
 CONFORMALE_ALPHA, CONFORMALE_Q = 0.2, 0.94
+# Costanti del modo completo (S10, scripts/colloca_ml.py): ricalcolate con la stessa procedura sul modo completo
+# (`--colloca-misura --colloca-modo completo`: soglia_cv, _adatta_platt, quantile conforme), mai copiate dal base.
+# Misura del 2026-12-10 sui 170 nodi, serie titolo: soglia mediana 0,36; Platt a 8,0 b -2,6; q conforme 0,86.
+COSTANTI_COLLOCA = {
+    "base": {"soglia": SOGLIA_COLLOCA, "platt_a": PLATT_A, "platt_b": PLATT_B, "q": CONFORMALE_Q},
+    "completo": {"soglia": 0.36, "platt_a": 8.0, "platt_b": -2.6, "q": 0.86},
+}
+MODI_COLLOCA = ("auto", "base", "completo")
 # Fra punteggio normalizzato del primo nodo e tipo: NON misurati (il piano non dice se un nodo è nato come espansione).
 SOGLIA_ESPANSIONE, SOGLIA_RAMO_NUOVO = 0.30, 0.10
 PAROLE_VUOTE_COLLOCA = frozenset("il lo la le gli un una uno i di del dello della dei degli delle da dal dalla dai dalle in "
@@ -1383,42 +1411,90 @@ def _platt(fiducia: float, a: float | None = None, b: float | None = None) -> fl
     return 1 / (1 + math.exp(-(a * fiducia + b)))
 
 
+def _colloca_ml():
+    """Importa `colloca_ml` (modo completo) dalla cartella dello script; pigro: le librerie pesanti nascono solo lì."""
+    aqui = str(Path(__file__).resolve().parent)
+    messo = aqui not in sys.path
+    if messo:
+        sys.path.insert(0, aqui)
+    try:
+        import colloca_ml
+        return colloca_ml
+    finally:
+        if messo:
+            sys.path.remove(aqui)
+
+
+def scegli_modo_colloca(richiesto: str = "auto") -> tuple[str, str]:
+    """(modo usato, motivo del ripiego). `auto`: completo se librerie e modelli ci sono (in cache locale, nessun download),
+    altrimenti base. `completo` forzato senza il necessario dà ('', motivo): chi chiama esce con errore, non ripiega in silenzio."""
+    if richiesto == "base":
+        return "base", ""
+    try:
+        ok, motivo = _colloca_ml().disponibile()
+    except Exception as exc:  # nemmeno il modulo si importa: il modo base resta
+        ok, motivo = False, f"colloca_ml non si carica: {exc}"
+    if ok:
+        return "completo", ""
+    return ("base", motivo) if richiesto == "auto" else ("", motivo)
+
+
+def _modello_completo(punti: list[dict], ondate: set[str]):
+    """Il modello S10 sul piano: documento = titolo + Chiusura, etichetta = ondata del nodo."""
+    per_id = {p["id"]: p for p in punti}
+    return _colloca_ml().Completo([p["id"] for p in punti],
+                                  [p["titolo"] + " " + p["campi"].get("Chiusura", "") for p in punti],
+                                  [radice_ondata(p, per_id, ondate) for p in punti], _parole_colloca)
+
+
 def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dict[str, str] | None = None,
-            escludi: str | None = None) -> dict:
+            escludi: str | None = None, modo: str = "base", modello=None) -> dict:
     """Dove entra una richiesta nuova: l'ondata consigliata, i nodi vicini, il tipo e la fiducia. Non scrive.
-    `escludi` toglie un nodo dal corpus (la misura leave-one-out)."""
+    `escludi` toglie un nodo dal corpus (la misura leave-one-out). `modo`: «base» (stdlib) o «completo» (S10,
+    `colloca_ml`); con `modello` già costruito sul piano non si ricarica niente (la misura lo riusa)."""
+    cost = COSTANTI_COLLOCA[modo]
     corpus = [p for p in punti if p["id"] != escludi]
     per_id = {p["id"]: p for p in punti}
     q = _parole_colloca(richiesta)
-    esito = {"richiesta": richiesta, "soglia": SOGLIA_COLLOCA, "fiducia": 0.0, "probabilita": 0.0, "azione": "card",
-             "tipo": None, "padre": None, "vicini": [], "posizioni": [], "ondate_possibili": [], "punteggi": {},
-             "prossimo_id": None}
+    esito = {"richiesta": richiesta, "modo": modo, "soglia": cost["soglia"], "fiducia": 0.0, "probabilita": 0.0,
+             "azione": "card", "tipo": None, "padre": None, "vicini": [], "posizioni": [], "ondate_possibili": [],
+             "punteggi": {}, "prossimo_id": None}
     ids = [int(m.group(1)) for p in punti if (m := re.fullmatch(r"R-(\d+)", p["id"]))]
     esito["prossimo_id"] = f"R-{max(ids) + 1:03d}" if ids else None
     if not q or not corpus:
         return esito
     docs = [_parole_colloca(p["titolo"] + " " + p["campi"].get("Chiusura", "")) for p in corpus]
-    sc, massimo = _bm25(docs, q)
+    onda = {p["id"]: radice_ondata(p, per_id, ondate) for p in corpus}
+    if modo == "completo":
+        modello = modello or _modello_completo(punti, ondate)
+        indice = {p["id"]: k for k, p in enumerate(punti)}
+        punteggi_nodo, dett = modello.punteggi(richiesta, indice[escludi] if escludi in indice else None)
+        sc = dett["bm25"]
+        massimo = _bm25(docs, q)[1]  # solo il normalizzatore del tipo: la formula, non i punteggi
+    else:
+        sc, massimo = _bm25(docs, q)
     ordine_ = sorted(range(len(corpus)), key=lambda k: (-sc[k], corpus[k]["id"]))
     vicini = [k for k in ordine_[:3] if sc[k] > 0]
     if not vicini:
         return esito
-    onda = {p["id"]: radice_ondata(p, per_id, ondate) for p in corpus}
-    voti: dict[str, float] = {}
-    for k in vicini:
-        voti[onda[corpus[k]["id"]]] = voti.get(onda[corpus[k]["id"]], 0) + sc[k]
-    totale = sum(voti.values())
-    quota = {o: v / totale for o, v in voti.items()}
-    prob = _complement_nb(docs, [onda[p["id"]] for p in corpus], q)
-    if not prob:
-        return esito
-    punteggi = {o: 0.5 * prob.get(o, 0.0) + 0.5 * quota.get(o, 0.0) for o in set(prob) | set(quota)}
+    if modo == "completo":
+        punteggi = punteggi_nodo
+    else:
+        voti: dict[str, float] = {}
+        for k in vicini:
+            voti[onda[corpus[k]["id"]]] = voti.get(onda[corpus[k]["id"]], 0) + sc[k]
+        totale = sum(voti.values())
+        quota = {o: v / totale for o, v in voti.items()}
+        prob = _complement_nb(docs, [onda[p["id"]] for p in corpus], q)
+        if not prob:
+            return esito
+        punteggi = {o: 0.5 * prob.get(o, 0.0) + 0.5 * quota.get(o, 0.0) for o in set(prob) | set(quota)}
     graduatoria = sorted(punteggi.items(), key=lambda x: (-x[1], x[0]))
     top, p_top = graduatoria[0]
     esito["fiducia"] = round(p_top, 2)
     esito["punteggi"] = {o: round(v, 4) for o, v in graduatoria}
-    esito["probabilita"] = round(_platt(p_top), 2)
-    esito["ondate_possibili"] = [o for o, v in graduatoria if v >= 1 - CONFORMALE_Q]
+    esito["probabilita"] = round(_platt(p_top, cost["platt_a"], cost["platt_b"]), 2)
+    esito["ondate_possibili"] = [o for o, v in graduatoria if v >= 1 - cost["q"]]
     norm = sc[vicini[0]] / massimo if massimo else 0.0
     esito["vicini"] = [{"nodo": corpus[k]["id"], "titolo": corpus[k]["titolo"], "ondata": onda[corpus[k]["id"]],
                         "punteggio": round(sc[k], 2)} for k in vicini]
@@ -1435,7 +1511,7 @@ def colloca(richiesta: str, punti: list[dict], ondate: set[str], titoli_ond: dic
         esito["tipo"] = f"foglia nuova sotto l'ondata {top}"
     else:
         esito["tipo"] = f"ramo nuovo sotto l'ondata {top}"
-    esito["azione"] = "aggiungi" if p_top >= SOGLIA_COLLOCA else "card"
+    esito["azione"] = "aggiungi" if p_top >= cost["soglia"] else "card"
     return esito
 
 
@@ -1513,14 +1589,18 @@ def _quantile_conforme(punteggi: list[float], alpha: float) -> float:
     return sorted(punteggi)[k - 1]
 
 
-def incertezza_colloca(righe: list[tuple[float, bool]], vere: list[float], pieghe: int = 10, semi: int = 5) -> dict:
+def incertezza_colloca(righe: list[tuple[float, bool]], vere: list[float], pieghe: int = 10, semi: int = 5,
+                       matrice: list[list[float]] | None = None, y: list[int] | None = None) -> dict:
     """Calibrazione di Platt e insieme conformale, misurati fuori campione (10 pieghe × 5 semi): `righe` sono
     (fiducia, ondata giusta) e `vere` il punteggio dell'ondata vera. Dà i coefficienti adattati su tutto il leave-one-out
-    (quelli di PLATT_A/B e CONFORMALE_Q), l'errore di calibrazione prima e dopo, e di quanti punti è l'insieme conformale."""
+    (quelli di PLATT_A/B e CONFORMALE_Q), l'errore di calibrazione prima e dopo, e di quanti punti è l'insieme conformale.
+    Con `matrice` (un vettore di punteggi per richiesta, colonne = ondate) e `y` (l'indice dell'ondata vera) l'insieme
+    fuori campione lo calcola anche MAPIE (`colloca_ml.insiemi_mapie`) e si dichiara se coincide col calcolo a mano."""
     n = len(righe)
     a, b = _adatta_platt(righe)
     q = _quantile_conforme([1 - v for v in vere], CONFORMALE_ALPHA)
     ece_p, ece_d, br_p, br_d, cop = [], [], [], [], 0.0
+    cop_mapie, uguali, dim_oof = 0.0, True, 0.0
     for seme in range(semi):
         ordine_ = list(range(n))
         random.Random(seme).shuffle(ordine_)
@@ -1535,55 +1615,136 @@ def incertezza_colloca(righe: list[tuple[float, bool]], vere: list[float], piegh
             for i in test:
                 oof[i] = _platt(righe[i][0], pa, pb)
                 copre += (1 - vere[i]) <= qk
+            if matrice is not None:
+                ins = _colloca_ml().insiemi_mapie([matrice[i] for i in train], [y[i] for i in train],
+                                                  [matrice[i] for i in test], CONFORMALE_ALPHA)
+                for riga, i in zip(ins, test):
+                    cop_mapie += bool(riga[y[i]])
+                    dim_oof += int(riga.sum())
+                    # nella forma della non conformità (1 - s <= q): «s >= 1 - q» perde un pareggio per l'arrotondamento di 1 - (1 - s)
+                    uguali = uguali and all(bool(c) == ((1 - matrice[i][j]) <= qk) for j, c in enumerate(riga))
         ece_p.append(_ece([r[0] for r in righe], [r[1] for r in righe]))
         ece_d.append(_ece(oof, [r[1] for r in righe]))
         br_p.append(sum((r[0] - r[1]) ** 2 for r in righe) / n)
         br_d.append(sum((oof[i] - righe[i][1]) ** 2 for i in range(n)) / n)
         cop += copre / n
+    conf = {"alpha": CONFORMALE_ALPHA, "q": round(q, 2), "copertura": round(cop / semi, 2)}
+    if matrice is not None:
+        conf |= {"copertura_mapie": round(cop_mapie / (semi * n), 2), "insieme_medio_fuori_campione": round(dim_oof / (semi * n), 2),
+                 "mapie_uguale_al_calcolo_a_mano": uguali}
     return {"platt": {"a": round(a, 1), "b": round(b, 1), "ece_prima": round(sum(ece_p) / semi, 3),
                       "ece_dopo": round(sum(ece_d) / semi, 3), "brier_prima": round(sum(br_p) / semi, 3),
                       "brier_dopo": round(sum(br_d) / semi, 3)},
-            "conformale": {"alpha": CONFORMALE_ALPHA, "q": round(q, 2), "copertura": round(cop / semi, 2)}}
+            "conformale": conf}
 
 
-def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = None) -> dict:
-    """Leave-one-out: ogni nodo (il suo titolo come richiesta) è collocato senza se stesso, e si confronta l'ondata
-    consigliata con la sua. Dà esattezza, copertura e precisione sopra soglia, la base (l'ondata più grande) e la
-    soglia per validazione incrociata (`soglia_cv`)."""
+def _aurc(righe: list[tuple[float, bool]]) -> float:
+    """Area sotto la curva precisione-copertura: precisione media delle prime k collocazioni più sicure, per k = 1..n."""
+    r = sorted(righe, key=lambda t: -t[0])
+    c = tot = 0.0
+    for i, t in enumerate(r, 1):
+        c += t[1]
+        tot += c / i
+    return tot / len(r) if r else 0.0
+
+
+def _richiesta_serie(p: dict, serie: str) -> str:
+    """La richiesta provata per un nodo: «titolo», o le prime quindici parole della Chiusura («chiusura15»)."""
+    if serie == "chiusura15":
+        return " ".join(p["campi"].get("Chiusura", "").split()[:15])
+    return p["titolo"]
+
+
+def _prove_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None, modo: str, serie: str, modello=None) -> dict:
+    """Il leave-one-out: per ogni nodo, la sua richiesta collocata senza di lui. Dà le righe (fiducia, giusta), il
+    punteggio dell'ondata vera, i punteggi di ogni ondata e l'ondata vera."""
     per_id = {p["id"]: p for p in punti}
     prove = [p for p in punti if not solo_dal or p["campi"].get("Dal") == solo_dal]
-    righe: list[tuple[float, bool]] = []
-    veri: list[float] = []
-    dimensioni: list[int] = []
-    coperti: list[bool] = []
+    if modo == "completo":
+        modello = modello or _modello_completo(punti, ondate)
+        modello.precarica([_richiesta_serie(p, serie) for p in prove])
+    out = {"prove": prove, "righe": [], "veri": [], "esiti": [], "vere": []}
     for p in prove:
-        e = colloca(p["titolo"], punti, ondate, None, escludi=p["id"])
+        e = colloca(_richiesta_serie(p, serie), punti, ondate, None, escludi=p["id"], modo=modo, modello=modello)
         vera = radice_ondata(p, per_id, ondate)
-        righe.append((e["punteggi"][e["padre"]["ondata"]] if e["padre"] else 0.0, bool(e["padre"]) and e["padre"]["ondata"] == vera))
-        veri.append(e["punteggi"].get(vera, 0.0))
-        dimensioni.append(sum(1 for v in e["punteggi"].values() if v >= 1 - CONFORMALE_Q))
-        coperti.append(e["punteggi"].get(vera, 0.0) >= 1 - CONFORMALE_Q)
-    n = len(prove)
+        out["righe"].append((e["punteggi"][e["padre"]["ondata"]] if e["padre"] else 0.0, bool(e["padre"]) and e["padre"]["ondata"] == vera))
+        out["veri"].append(e["punteggi"].get(vera, 0.0))
+        out["esiti"].append(e["punteggi"])
+        out["vere"].append(vera)
+    return out
+
+
+def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = None, modo: str = "base",
+                   serie: str = "titolo", modello=None, prove: dict | None = None) -> dict:
+    """Leave-one-out: ogni nodo (il suo titolo come richiesta, o le prime quindici parole della Chiusura con
+    `serie="chiusura15"`) è collocato senza se stesso, e si confronta l'ondata consigliata con la sua. Dà esattezza,
+    copertura e precisione sopra soglia, la base (l'ondata più grande), la soglia per validazione incrociata
+    (`soglia_cv`) e l'incertezza. `modo` sceglie le costanti (soglia, q) e il motore («base» stdlib, «completo» S10)."""
+    cost = COSTANTI_COLLOCA[modo]
+    pv = prove or _prove_colloca(punti, ondate, solo_dal, modo, serie, modello)
+    righe, veri, vere = pv["righe"], pv["veri"], pv["vere"]
+    n = len(pv["prove"])
+    dimensioni = [sum(1 for v in e.values() if v >= 1 - cost["q"]) for e in pv["esiti"]]
+    coperti = [v >= 1 - cost["q"] for v in veri]
     giuste = sum(r[1] for r in righe)
-    sopra = [r for r in righe if r[0] >= SOGLIA_COLLOCA]
+    sopra = [r for r in righe if r[0] >= cost["soglia"]]
     auto, auto_giuste = len(sopra), sum(r[1] for r in sopra)
-    tutte = Counter(radice_ondata(p, per_id, ondate) for p in prove)
-    return {"nodi": n, "esatti": giuste, "esattezza": round(giuste / n, 2) if n else 0.0,
+    tutte = Counter(vere)
+    matrice = y = None
+    if modo == "completo" and n >= 30:
+        # MAPIE vuole righe che sommano 1 (tolleranza stretta): i punteggi arrotondati a 4 cifre si rinormalizzano, e il
+        # punteggio dell'ondata vera per il conformale a mano è lo stesso della matrice, così i due calcoli si confrontano.
+        classi = sorted({radice_ondata(p, {x["id"]: x for x in punti}, ondate) for p in punti})
+        matrice = [[e.get(c, 0.0) for c in classi] for e in pv["esiti"]]
+        matrice = [[x / sum(r) for x in r] if sum(r) else r for r in matrice]
+        y = [classi.index(v) for v in vere]
+        veri = [matrice[i][y[i]] for i in range(n)]
+        dimensioni = [sum(1 for x in r if x >= 1 - cost["q"]) for r in matrice]
+        coperti = [veri[i] >= 1 - cost["q"] for i in range(n)]
+    return {"modo": modo, "serie": serie, "nodi": n, "esatti": giuste, "esattezza": round(giuste / n, 2) if n else 0.0,
+            "aurc": round(_aurc(righe), 3),
             "automatici": auto, "automatici_giusti": auto_giuste,
             "precisione_automatici": round(auto_giuste / auto, 2) if auto else 0.0,
             "copertura": round(auto / n, 2) if n else 0.0,
-            "base": round(max(tutte.values()) / n, 2) if n else 0.0, "soglia": SOGLIA_COLLOCA,
+            "base": round(max(tutte.values()) / n, 2) if n else 0.0, "soglia": cost["soglia"],
             "cv": soglia_cv(righe) if n >= 30 else None,
-            "incertezza": (incertezza_colloca(righe, veri) | {"dubbie": round(1 - len(sopra) / n, 2),
-                                                             "insieme_medio": round(sum(dimensioni) / n, 2),
-                                                             "insieme_singoli": round(sum(d == 1 for d in dimensioni) / n, 2),
-                                                             "coperti_con_costanti": round(sum(coperti) / n, 2)}) if n >= 30 else None}
+            "incertezza": (incertezza_colloca(righe, veri, matrice=matrice, y=y)
+                           | {"dubbie": round(1 - len(sopra) / n, 2),
+                              "insieme_medio": round(sum(dimensioni) / n, 2),
+                              "insieme_singoli": round(sum(d == 1 for d in dimensioni) / n, 2),
+                              "coperti_con_costanti": round(sum(coperti) / n, 2)}) if n >= 30 else None}
+
+
+def confronto_modi(punti: list[dict], ondate: set[str], serie: str = "titolo", solo_dal: str | None = None,
+                   modello=None, boot: int = 1000, prove_completo: dict | None = None) -> dict:
+    """Modo completo contro modo base sugli stessi nodi (a paia): AURC, differenza con IC95 bootstrap (ricampionamento dei
+    nodi, `random.Random(5)`), ondate giuste e test del segno sui nodi in cui i due modi differiscono."""
+    a = _prove_colloca(punti, ondate, solo_dal, "base", serie)
+    b = prove_completo or _prove_colloca(punti, ondate, solo_dal, "completo", serie, modello)
+    n = len(a["righe"])
+    rnd = random.Random(5)
+    diff = []
+    for _ in range(boot):
+        ix = [rnd.randrange(n) for _ in range(n)]
+        diff.append(_aurc([b["righe"][i] for i in ix]) - _aurc([a["righe"][i] for i in ix]))
+    diff.sort()
+    vinti = sum(1 for x, y in zip(a["righe"], b["righe"]) if y[1] and not x[1])
+    persi = sum(1 for x, y in zip(a["righe"], b["righe"]) if x[1] and not y[1])
+    m = vinti + persi
+    k = min(vinti, persi)
+    p_segno = min(1.0, 2 * sum(math.comb(m, i) for i in range(k + 1)) / 2 ** m) if m else 1.0
+    da, db = _aurc(a["righe"]), _aurc(b["righe"])
+    return {"serie": serie, "nodi": n, "aurc_base": round(da, 3), "aurc_completo": round(db, 3),
+            "delta_aurc": round(db - da, 3), "ic95": [round(diff[int(0.025 * boot)], 3), round(diff[int(0.975 * boot) - 1], 3)],
+            "esatti_base": sum(r[1] for r in a["righe"]), "esatti_completo": sum(r[1] for r in b["righe"]),
+            "guadagnati": vinti, "persi": persi, "p_segno": round(p_segno, 3)}
 
 
 def testo_colloca(e: dict) -> str:
+    modo = f"modo {e['modo']}" + (f", ripiego: {e['ripiego']}" if e.get("ripiego") else "")
     if not e["padre"]:
-        return "colloca: nessuna parola della richiesta compare nel piano: serve una card, nessuna posizione da proporre."
-    r = [f"colloca: ondata {e['padre']['ondata']} {e['padre']['titolo']} · {e['tipo']} · fiducia {e['fiducia']:.2f} "
+        return f"colloca [{modo}]: nessuna parola della richiesta compare nel piano: serve una card, nessuna posizione da proporre."
+    r = [f"colloca [{modo}]: ondata {e['padre']['ondata']} {e['padre']['titolo']} · {e['tipo']} · fiducia {e['fiducia']:.2f} "
          f"(soglia {e['soglia']:.2f}) · probabilità stimata che sia giusta {e['probabilita']:.0%}"]
     if e["azione"] == "aggiungi":
         r.append(f"sopra la soglia: aggiungere il punto sotto {e['padre']['ondata']} (numero libero nel piano: {e['prossimo_id']}; "
@@ -1597,6 +1758,33 @@ def testo_colloca(e: dict) -> str:
     for x in e["vicini"]:
         r.append(f"  vicino {x['nodo']} ({x['ondata']}) {x['punteggio']}: {x['titolo'][:90]}")
     return "\n".join(r)
+
+
+def testo_misura_colloca(m: dict) -> str:
+    modo = f"modo {m['modo']}" + (f", ripiego: {m['ripiego']}" if m.get("ripiego") else "")
+    r = (f"colloca [{modo}, serie {m['serie']}]: {m['nodi']} nodi provati, ondata giusta {m['esatti']} ({m['esattezza']:.0%}); "
+         f"base (sempre l'ondata più grande) {m['base']:.0%}; AURC {m['aurc']:.3f}; "
+         f"sopra la soglia {m['soglia']:.2f}: {m['automatici']} automatici ({m['copertura']:.0%}), giusti {m['automatici_giusti']} ({m['precisione_automatici']:.0%})")
+    if m["cv"]:
+        r += (f"; validazione incrociata (bersaglio {m['cv']['bersaglio']:.2f}): soglia mediana {m['cv']['soglia_mediana']}, "
+              f"fuori campione copertura {m['cv']['copertura']:.0%}, precisione {m['cv']['precisione']:.0%}")
+    if m["incertezza"]:
+        i = m["incertezza"]
+        r += (f"; incertezza: errore di calibrazione {i['platt']['ece_prima']} → {i['platt']['ece_dopo']} con Platt "
+              f"(a {i['platt']['a']}, b {i['platt']['b']}); insieme conformale al {1 - CONFORMALE_ALPHA:.0%}: "
+              f"q {i['conformale']['q']}, copertura fuori campione {i['conformale']['copertura']:.0%}, "
+              f"{i['insieme_medio']} ondate in media, {i['insieme_singoli']:.0%} con una sola; "
+              f"dubbie (sotto soglia) {i['dubbie']:.0%}")
+        if "copertura_mapie" in i["conformale"]:
+            c = i["conformale"]
+            r += (f"; MAPIE: copertura {c['copertura_mapie']:.0%}, {c['insieme_medio_fuori_campione']} ondate in media fuori campione, "
+                  f"{'uguale' if c['mapie_uguale_al_calcolo_a_mano'] else 'DIVERSO'} dal calcolo a mano")
+    if m.get("confronto_base"):
+        c = m["confronto_base"]
+        r += (f"\nconfronto col modo base ({c['nodi']} nodi, stesse richieste): AURC {c['aurc_base']:.3f} → {c['aurc_completo']:.3f}, "
+              f"differenza {c['delta_aurc']:+.3f} (IC95 [{c['ic95'][0]:+.3f}, {c['ic95'][1]:+.3f}]); ondate giuste "
+              f"{c['esatti_base']} → {c['esatti_completo']} (guadagnate {c['guadagnati']}, perse {c['persi']}, test del segno p={c['p_segno']})")
+    return r
 
 
 def misura_mensile(punti: list[dict], oggi: dt.date, titoli: list[str] | None) -> str:
@@ -1645,9 +1833,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rientro", action="store_true", help="elenca le deviazioni e come riportarle nel piano")
     ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
     ap.add_argument("--colloca", default=None, metavar="TESTO",
-                    help="dove entra una richiesta nuova: ondata, tipo, fiducia (BM25, soglia misurata; R-139). Esce 0 sopra la soglia, 3 sotto")
+                    help="dove entra una richiesta nuova: ondata, tipo, fiducia (modo base o completo, soglia misurata; R-139). Esce 0 sopra la soglia, 3 sotto")
     ap.add_argument("--colloca-misura", action="store_true",
-                    help="misura --colloca sul piano (leave-one-out); con --oggi-solo restringe ai nodi di una data")
+                    help="misura --colloca sul piano (leave-one-out) col modo scelto; con il completo aggiunge il confronto col base")
+    ap.add_argument("--colloca-modo", default="auto", choices=MODI_COLLOCA,
+                    help="motore di --colloca e --colloca-misura: «completo» (S10: dieci voti con scikit-learn, bm25s, MAPIE e due "
+                         "embedding in cache locale), «base» (stdlib) o «auto» (default: completo se ci sono librerie e modelli, "
+                         "altrimenti base). Forzare «completo» senza il necessario esce 2")
+    ap.add_argument("--serie", default="titolo", choices=("titolo", "chiusura15"),
+                    help="con --colloca-misura: la richiesta provata è il titolo del nodo o le prime 15 parole della Chiusura")
     ap.add_argument("--solo-dal", default=None, metavar="AAAA-MM-GG", help="con --colloca-misura: solo i nodi con quel Dal")
     ap.add_argument("--oggi", default=None, help="AAAA-MM-GG, per misure ripetibili")
     ap.add_argument("--radice", default=None, help="radice del repo (per i test)")
@@ -1753,21 +1947,39 @@ def main(argv: list[str] | None = None) -> int:
             esito = "PRONTO" if x["pronto"] else "fermo"
             print(f"{x['nodo']} {x['da']} → {x['a']}: {esito}" + ("" if x["pronto"] else " · " + "; ".join(x["motivi"])))
         return 0
+    if a.colloca is not None or a.colloca_misura:
+        modo, motivo = scegli_modo_colloca(a.colloca_modo)
+        if not modo:
+            print(f"colloca: modo completo non disponibile ({motivo}). Installare requirements-completo.txt e i due modelli "
+                  "in cache locale, o usare --colloca-modo base.", file=sys.stderr)
+            return 2
     if a.colloca is not None:
-        e = colloca(a.colloca, punti, ondate, titoli_ondate(testo))
+        t0 = time.perf_counter()
+        try:
+            e = colloca(a.colloca, punti, ondate, titoli_ondate(testo), modo=modo)
+        except Exception as exc:  # solo in auto: il ripiego non deve lasciare il DM senza risposta
+            if a.colloca_modo != "auto" or modo == "base":
+                raise
+            modo, motivo = "base", f"il modo completo ha fallito ({type(exc).__name__}: {exc})"
+            e = colloca(a.colloca, punti, ondate, titoli_ondate(testo), modo=modo)
+        e["modo_richiesto"] = a.colloca_modo
+        if motivo:
+            e["ripiego"] = motivo
         print(json.dumps(e, ensure_ascii=False, indent=2) if a.json else testo_colloca(e))
+        print(f"colloca: {time.perf_counter() - t0:.1f} s", file=sys.stderr)
         return 0 if e["azione"] == "aggiungi" else 3
     if a.colloca_misura:
-        m = misura_colloca(punti, ondate, a.solo_dal)
-        print(json.dumps(m, ensure_ascii=False, indent=2) if a.json else
-              f"colloca: {m['nodi']} nodi provati, ondata giusta {m['esatti']} ({m['esattezza']:.0%}); base (sempre l'ondata più grande) {m['base']:.0%}; "
-              f"sopra la soglia {m['soglia']:.2f}: {m['automatici']} automatici ({m['copertura']:.0%}), giusti {m['automatici_giusti']} ({m['precisione_automatici']:.0%})"
-              + (f"; validazione incrociata (bersaglio {m['cv']['bersaglio']:.2f}): soglia mediana {m['cv']['soglia_mediana']}, fuori campione copertura {m['cv']['copertura']:.0%}, precisione {m['cv']['precisione']:.0%}" if m["cv"] else "")
-              + (f"; incertezza: errore di calibrazione {m['incertezza']['platt']['ece_prima']} → {m['incertezza']['platt']['ece_dopo']} con Platt "
-                 f"(a {m['incertezza']['platt']['a']}, b {m['incertezza']['platt']['b']}); insieme conformale al {1 - CONFORMALE_ALPHA:.0%}: "
-                 f"q {m['incertezza']['conformale']['q']}, copertura fuori campione {m['incertezza']['conformale']['copertura']:.0%}, "
-                 f"{m['incertezza']['insieme_medio']} ondate in media, {m['incertezza']['insieme_singoli']:.0%} con una sola; "
-                 f"dubbie (sotto soglia) {m['incertezza']['dubbie']:.0%}" if m["incertezza"] else ""))
+        t0 = time.perf_counter()
+        modello = _modello_completo(punti, ondate) if modo == "completo" else None
+        pv = _prove_colloca(punti, ondate, a.solo_dal, modo, a.serie, modello)  # il leave-one-out si fa una volta
+        m = misura_colloca(punti, ondate, a.solo_dal, modo, a.serie, modello, pv)
+        if modo == "completo":
+            m["confronto_base"] = confronto_modi(punti, ondate, a.serie, a.solo_dal, modello, prove_completo=pv)
+        m["modo_richiesto"] = a.colloca_modo
+        if motivo:
+            m["ripiego"] = motivo
+        print(json.dumps(m, ensure_ascii=False, indent=2) if a.json else testo_misura_colloca(m))
+        print(f"colloca-misura: {time.perf_counter() - t0:.1f} s", file=sys.stderr)
         return 0
     if a.ramo:
         print("\n".join(ramo(punti, a.ramo, ondate)))
