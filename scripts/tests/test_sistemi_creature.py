@@ -196,3 +196,9 @@ class RegoleDiTipoECampiDalPlugin(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_mezzo_drago_non_e_un_drago_vero():
+    """Il colore di un mezzo-drago è il suo soffio, non una tabella di drago (R-228)."""
+    from scripts.dmcore import creature_base as CB
+    assert CB.drago("Razorfiend mezzo-drago verde, Large dragon (half-dragon)", "Large") is None
