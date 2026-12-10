@@ -303,6 +303,20 @@ class Grafo(unittest.TestCase):
         r = esegui(dag(), "--check", "--thread", f.name)
         self.assertIn("«Thread con PR»", r.stdout + r.stderr)
 
+    def test_thread_fonti_forma_titolo_fonte_e_forme_storte(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(["Thread con PR"], f)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as g:
+            json.dump({"Thread con PR": "corpo di una PR"}, g)
+        self.assertEqual(esegui(dag(), "--check", "--thread", f.name, "--thread-fonti", g.name).returncode, 0)
+        # un titolo che non è una stringa si scarta: il thread resta non agganciato (1), senza traceback
+        for corpo, atteso in (('{"fermi":[{"title":["x"],"nodi":["R-1"]}]}', 1), ("non è json", 2)):
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as h:
+                h.write(corpo)
+            r = esegui(dag(), "--check", "--thread", f.name, "--thread-fonti", h.name)
+            self.assertEqual(r.returncode, atteso, corpo)
+            self.assertNotIn("Traceback", r.stderr)
+
     def test_thread_fonti_illeggibile_esce_2(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
             json.dump(["a"], f)

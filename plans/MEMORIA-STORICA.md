@@ -4669,7 +4669,7 @@ repo scritto con altre parole.
 ### MS-0396 · 2026-12-10 · R-140: i thread col nodo in una PR aperta o nella coda non sono «senza nodo»
 
 - **Data:** 2026-12-10
-- **PR:** —
+- **PR:** #793
 - **ADR:** ADR-0161
 - **Nodo:** R-140
 - **Temi:** thread fermi, collegamento ai nodi, censimento, sveglia, regola 10
