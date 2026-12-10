@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 12
-tipo: Large animal (forma selvatica: orso bruno; razza human), Druido 10 / Barbaro 2
+tipo: Large animal (forma selvatica: orso bruno), Druido 10 / Barbaro 2
 taglia: Grande
 spazio: 3 m
 portata: 1,5 m

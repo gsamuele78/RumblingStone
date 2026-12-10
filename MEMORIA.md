@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-10 | Bestiario/ (4 schede) | R-218, gruppo A: «(human)» nel tipo di thayan-heavy-infantry, teschio-nero-comm… | ✅ 4 schede su 10 del gruppo A; 1 con violazione da decidere, 5 senza razza nel repo |
+| 2026-12-10 | Bestiario/ (3 schede) | R-218, gruppo A: «(human)» nel tipo di thayan-heavy-infantry, teschio-nero-comm… | ✅ 3 schede su 10 del gruppo A; druid-bear-ally tolta (in forma d'orso la velocità è quella dell'animale, la razza la sbaglierebbe); 1 con violazione da decider… |
 | 2026-12-10 | sistemi/dnd35/dati/creature_base_dndtoo… | R-218: creature base di srd.dndtools.org a una fonte sola (mind flayer); Zarim… | ✅ 1 riga chiusa su 24 del gruppo E; il resto senza dati o con violazioni da decidere |
 | 2026-12-10 | scripts/verifica_scheda.py | R-220: più righe della CA con la stessa armatura valgono una per la velocità; l… | ✅ 218 → 212 non verificabili; restano scudi non riconosciuti, CA con oggetti senza bonus, talenti bonus, prezzi |
 | 2026-12-10 | scripts/verifica_scheda.py | R-219: il titolo che è il nome di una creatura base dà la base per il dado degl… | ✅ 223 → 218 non verificabili; restano 37 righe di creature non SRD, uniche o avanzate |
