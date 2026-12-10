@@ -231,19 +231,19 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 164 punti, 9.8% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 170 punti, 11.2% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
   A["A · Debito di infrastruttura<br/>5/10"]:::incorso
   B["B · Piattaforma<br/>0/9"]:::aperto
   C["C · Contesto<br/>0/8"]:::aperto
-  D["D · Milestone e rilascio<br/>0/20"]:::aperto
+  D["D · Milestone e rilascio<br/>0/26"]:::aperto
   E["E · ARC-08 e gioco<br/>1/13"]:::incorso
-  F["F · Casi in sospeso e…<br/>2/26"]:::incorso
+  F["F · Casi in sospeso e…<br/>4/26"]:::incorso
   G["G · Questo piano e la sua…<br/>2/7"]:::incorso
   H["H · Documentazione e README a…<br/>1/9"]:::incorso
-  I["I · Gli automatismi del grafo…<br/>5/62"]:::incorso
+  I["I · Gli automatismi del grafo…<br/>6/62"]:::incorso
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
@@ -254,12 +254,12 @@ graph LR
 | A · Debito di infrastruttura | 5/10 | iniziata |
 | B · Piattaforma | 0/9 | aperta |
 | C · Contesto | 0/8 | aperta |
-| D · Milestone e rilascio | 0/20 | aperta |
+| D · Milestone e rilascio | 0/26 | aperta |
 | E · ARC-08 e gioco | 1/13 | iniziata |
-| F · Casi in sospeso e disciplina | 2/26 | iniziata |
+| F · Casi in sospeso e disciplina | 4/26 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 1/9 | iniziata |
-| I · Gli automatismi del grafo e i messaggi di rientro | 5/62 | iniziata |
+| I · Gli automatismi del grafo e i messaggi di rientro | 6/62 | iniziata |
 <!-- piano:fine -->
 
 ## Versioni e rilasci

@@ -4525,7 +4525,20 @@ repo scritto con altre parole.
 - **Verifica:** 10 test in `test_velocita_pf1e.py`, `test_velocita.py` verde; su tutto il repo 0 violazioni, 12 dubbi (1 PF1e); `estrai_movimento_pf1e.py --check` verde.
 - **Questioni aperte:** le razze fuori dal Core hanno velocità solo con la creatura base dichiarata; il carico non si conta; solo 10 righe di velocità PF1e nel repo, quindi il guadagno misurato è piccolo: serve soprattutto alle schede future.
 
-### MS-0385 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
+### MS-0385 · 2026-12-10 · R-224: i linguaggi automatici delle schede PF1e si giudicano, dal PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-224
+- **Temi:** pf1e linguaggi razze druido verifica_scheda
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», secondo dei residui di R-177 aperti come nodi nuovi.
+- **Testo:** il plugin `pf1e` non aveva `linguaggi`, e `linguaggi()` tornava in silenzio per ogni scheda PF1e. Ora `linguaggi.toml` viene dal PRD (`estrai_linguaggi_pf1e.py`, con `--check`): la voce «Languages» delle sette razze del Core («begin play speaking…») e «Bonus Languages» del druido. `verifica_scheda` usa lo stesso conto del 3.5, con i nomi delle razze del Core presi dal 3.5 (stesse sette razze, nomi di scheda che non vengono da nessun SRD).
+- **Decisioni:** (1) il gnomo PF1e parla Comune, Gnomesco e Silvano: il Silvano è una differenza dal 3.5 scritta nei dati. (2) I linguaggi a scelta per Intelligenza alta non sono automatici e non si giudicano. (3) I nomi con cui una scheda scrive i linguaggi sono quelli del 3.5 più Silvano, dichiarati «non dal PRD».
+- **Verifica:** 6 test in `test_linguaggi_pf1e.py`, `test_linguaggi.py`, `test_riferimento_plugin.py` e `test_sistemi.py` verdi; 0 violazioni su tutto il repo; `estrai_linguaggi_pf1e.py --check` verde.
+- **Questioni aperte:** il guadagno misurato è nullo: nel repo nessuna scheda PF1e di una razza del Core ha oggi una riga dei linguaggi (2 schede PF1e arrivano al controllo della razza, nessuna del Core). Le razze fuori dal Core aspettano R-225 (modificatori di livello).
+
+### MS-0386 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
 
 - **Data:** 2026-12-09
 - **PR:** —
@@ -4540,7 +4553,31 @@ repo scritto con altre parole.
 - **Decisione di Jfs (card del 10/12):** «Attuata, residui dichiarati». L'ADR-0126 passa ad attuata con l'addendum dei residui come limite scritto e i nodi R-218..R-222 (v1.3.0) a tracciarli; R-219 resta solo sul dado degli attacchi naturali, le armi dei manuali sono di R-217. ARCHITETTURA e docs/INDEX.md allineati.
 - **Aperte:** i cinque nodi dei residui.
 
-### MS-0386 · 2026-12-10 · R-218: il mind flayer di dndtools chiude Zarim; il resto del gruppo E non ha dati, o ne ha che danno violazioni
+
+### MS-0387 · 2026-12-10 · R-219: il titolo che è il nome di una creatura dà la base per il dado degli attacchi naturali
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-219
+- **Temi:** attacchi-naturali creatura-base titolo non-verificabili residui
+- **Origine:** richiesta di Jfs del 10/12 («completare il più possibile») e classificazione dei 223 non verificabili.
+- **Testo:** il dado di un attacco naturale si giudicava solo se la scheda dichiarava la base nella riga «Fonte». `_base_del_blocco` ora, solo per il danno, prende anche il titolo quando è esattamente il nome di una creatura base (prima di «(», «[» o «—»): «Bebilith (guardiano) [SRD]» sì, «Ogre Skullcrusher» no. Il tipo e la taglia della base devono coincidere con la scheda, come prima.
+- **Misura:** `verifica_scheda.py Bestiario --json`, 133 schede: 0 violazioni prima e dopo; non verificabili 223 → 218 (sei righe chiuse: worg, bebilith ×2, phantom fungus, retriever ×2; una riga nuova, la velocità di Maewen, viene da R-223 su main e non da questa modifica).
+- **Limite dichiarato:** restano 37 righe di danno naturale. Sono creature fuori dall'SRD (miconidi, beholder tiranno della morte, Skullcrusher, abishai, hell hound mezzo-immondo), uniche (Tiamat, Therysol, Collezionista) o già avanzate da una base che non è il titolo. Per le non-SRD servono dati da dndtools in due fonti; per le altre un giudizio del DM. Nessuna scheda toccata.
+
+### MS-0388 · 2026-12-10 · R-220: più righe della CA con la stessa armatura valgono una sola, e l'allineamento si legge anche fra due virgole
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-220
+- **Temi:** velocita ca allineamento prestigio non-verificabili residui
+- **Origine:** richiesta di Jfs del 10/12 («completare il più possibile») e classificazione dei 223 non verificabili.
+- **Testo:** la velocità si rifiutava di giudicare ogni scheda con più righe della CA (il blocco e la prosa che lo ripete). Ora le righe valgono una sola se danno la stessa categoria d'armatura e lo stesso scudo; con armature diverse resta un dubbio, con un testo che lo dice. L'allineamento del tipo si legge anche quando sta fra due virgole («(elf), NE, Ladro 5 / Assassino 4»), non solo in coda.
+- **Misura:** `verifica_scheda.py Bestiario --json`, 133 schede: 0 violazioni prima e dopo; non verificabili 218 → 212 (cinque velocità e un requisito d'allineamento di prestigio chiusi; una riga della velocità cambia testo, hobgoblin bladebearer: due armature diverse).
+
+### MS-0389 · 2026-12-10 · R-218: il mind flayer di dndtools chiude Zarim; il resto del gruppo E non ha dati, o ne ha che danno violazioni
 
 - **Data:** 2026-12-10
 - **PR:** —
@@ -4554,8 +4591,10 @@ repo scritto con altre parole.
 - **Nel repo:** tiranno della morte (PDF Realms Helps dal FRCS, 11d12, +11 naturale, GS 13; la scheda ha +13 e GS 14) e miconidi (documento homebrew che la scheda trascrive). Dati non aggiunti: darebbero violazioni da decidere.
 - **Githyanki e drow:** srd.dndtools ha il githyanki (1d8+2, GS 1, LA +2) e il drow come razza; non entrano perché la scheda githyanki-warrior3 darebbe una violazione vera (3d10+3d10 contro 1d8 razziale). Card a Jfs.
 - **Aperte:** card di Jfs sui gruppi A-D, tiranno della morte, githyanki e deathlock.
+- **Aggiunta del 10/12 (card di Jfs):** abishai-azzurro-mano dichiarato avanzato a 14 DV dall'abishai blu (conto: 14d8+84, BAB +14, TS +15/+13/+12, GS 11 contro 10 variante del DM). Miconidi, «GS alla regola»: guardia 4 → 5, sovrano 7 → 9, guardia d'élite 5 → 7 (+1 ogni 4 DV in più sulla base di new.dndtools); i nomi dei file restano (`GS_COL_NOME_VECCHIO`). L'operaio resta a 2 contro 1 della regola, più forte, senza modifiche. Da riallineare a mano: XP dell'incontro di ARC-02.
+- **Dopo il riallineo a #766 (R-219):** myconid-sovereign-cr7, schianto 2d6+8 contro l'1d8 della base: ora due schianti 1d8+8 (la base ne ha due), più danno in totale; 0 violazioni sulla scheda.
 
-### MS-0387 · 2026-12-10 · R-218, gruppo A: la razza human scritta nel tipo di quattro schede, dove il repo la dice
+### MS-0390 · 2026-12-10 · R-218, gruppo A: la razza human scritta nel tipo di tre schede, dove il repo la dice
 
 - **Data:** 2026-12-10
 - **PR:** —
@@ -4563,12 +4602,12 @@ repo scritto con altre parole.
 - **Nodo:** R-218
 - **Temi:** razza tipo gruppo-a schede gs
 - **Origine:** card di Jfs del 10/12, «Sì, le 5 schede» (tap diretto, 09:20 UTC), gruppo A: la scheda non scrive la razza e il grado di sfida non si ricostruisce.
-- **Testo:** scritto «(human)» nel tipo di thayan-heavy-infantry-cr3 e teschio-nero-commander-cr10 (`00_Red Hand Of Doom/Armate-COMPOSIZIONE-DETTAGLIATA.md`, «Human Fighter 3»; `Armate-CALCOLI-ESERCITI-DINAMICI.md`, Compagnia del Teschio Nero «umani»), di cultista-rakshasa-cr3 («human Rog 3» nella stessa composizione) e, come «razza human», di druid-bear-ally-cr12 (la sua tabella «Forma umana» dice già «Medium humanoid (human)»). Nessun numero cambia.
-- **Misura:** le quattro schede, giudicate una per una: 0 violazioni e nessun grado di sfida non verificabile.
+- **Testo:** scritto «(human)» nel tipo di thayan-heavy-infantry-cr3 e teschio-nero-commander-cr10 (`00_Red Hand Of Doom/Armate-COMPOSIZIONE-DETTAGLIATA.md`, «Human Fighter 3»; `Armate-CALCOLI-ESERCITI-DINAMICI.md`, Compagnia del Teschio Nero «umani»), di cultista-rakshasa-cr3 («human Rog 3» nella stessa composizione). Nessun numero cambia. druid-bear-ally-cr12 non si tocca: in forma d'orso la velocità è quella dell'animale (12 m più 3 m di movimento veloce), e con «razza human» il verificatore la giudicava a 9 m, una violazione falsa.
+- **Misura:** le tre schede, giudicate una per una: 0 violazioni e nessun grado di sfida non verificabile.
 - **Non fatta:** thayan-red-wizard7-cr9. Con la razza il grado di sfida si può giudicare e dà una violazione: la scheda ha GS 9, la regola dà 7 (7 livelli da PG, +0). Il numero 9 viene da «FRCS Red Wizard PrC». La razza non è stata scritta per non lasciare una violazione nel Bestiario: serve la scelta di Jfs (consigliata: dichiarare «Grado di sfida diverso dalla regola: 9» come variante del DM con la sua ragione).
 - **Restano senza razza scritta:** rethmar-city-guard-cr2, rethmar-militia-cr05, cerchio-druid7-cr7, arci-druido-circolo-cr17 e arcimago-circolo-otto-cr17: il repo non ne dice la razza (le ultime due scrivono «la razza la scheda non la dice»).
 
-### MS-0388 · 2026-12-10 · R-218, gruppo B: la composizione dei DV scritta in una scheda su venti, perché le altre dieci mostrano scarti veri
+### MS-0391 · 2026-12-10 · R-218, gruppo B: la composizione dei DV scritta in una scheda su venti, perché le altre dieci mostrano scarti veri
 
 - **Data:** 2026-12-10
 - **PR:** —
@@ -4580,7 +4619,19 @@ repo scritto con altre parole.
 - **Misura:** provata una scheda alla volta con `verifica_scheda.py`: scrivere la composizione, tenerla solo se non nascono violazioni.
 - **Non fatte, con la ragione:** scrivere la composizione fa nascere scarti veri, che Jfs deve decidere (consigliata: dichiararli come varianti del DM, ADR-0118). centaur-chieftain (TS +2, −2, −4), centaur-ranger4 (pf 60 contro 20-48, BAB 8 contro 4), gnoll-chieftain, gnoll-cleric e gnoll-ranger (scurovisione mancante, +2 naturale contro +1, GS 10 contro 8-9), loxo-shaman (TS e base non riconosciuta), drow-warrior (Vol 2 contro 1), ghaurush-cenerevento-cr16 (5 DV razziali contro 4), zin-thara (GS 12 contro 11). Le altre nove non hanno una composizione scritta nella scheda stessa (bone naga, githyanki knight, hobgoblin captain, blue psion, thayan knight, Therysol, Tiamat, dovil, tiranno della morte, Karkilan) o dipendono da una scelta aperta.
 
-### MS-0389 · 2026-12-10 · R-218, gruppo C: le voci della CA in dieci schede su venti, dove la somma torna
+### MS-0392 · 2026-12-10 · R-142: i criteri del nodo dei Visti ordinati hanno un comando e il nodo arriva al 100%
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-142
+- **Temi:** piano-ripresa visto readme criteri
+- **Origine:** richiesta di Jfs del 10/12 («c'è altro che puoi fare in automatico»), nodo con contenuto già su main 3855eff7 e senza «Criteri:».
+- **Testo:** al nodo R-142 di `plans/PIANO-RIPRESA-ORCHESTRATA.md` si aggiungono sei criteri `[x]` con comando: il test `-k fuori_ordine` (`--visto` esce 3 e non scrive), la frase di attesa del job `visto`, `group: piano-visto`, il ramo fisso `piano/readme` del job `readme`, l'assenza di `--check-readme` in `.github/workflows` e l'auto-merge della PR del README. Nessun codice cambia.
+- **Misura:** `stato_compito.py calcola R-142` dà 100% (6/6); il test `fuori_ordine` passa; le ultime 6 corse di `piano.yml` su push (fino a 3855eff7) sono tutte `success`.
+- **Limite dichiarato:** il job `visto` guarda le ultime 30 PR unite, residuo di R-140: non toccato qui.
+
+### MS-0393 · 2026-12-10 · R-218, gruppo C: le voci della CA in dieci schede su venti, dove la somma torna
 
 - **Data:** 2026-12-10
 - **PR:** —
@@ -4592,7 +4643,7 @@ repo scritto con altre parole.
 - **Non fatte, con la ragione:** monaco-pugno-del-destino (la somma dà 18 contro 19, manca un +1 che la scheda non spiega), razorfiend ×3 (creatura non SRD, la naturale verrebbe ricavata dal totale), Lirien, Azarr Kul, Conte Valerius, Salvatore, Sonjak e Xal'thor (equipaggiamento o modelli da leggere, schede grandi).
 - **Solo qui:** nella mezza armatura il limite di Des è +0: il duergar guerriero ha touch 10 e CA 19 senza il bonus Des. I bracciali dell'armatura e lo scudo non contano nel contatto.
 
-### MS-0390 · 2026-12-10 · R-218, gruppo D: la prosa fuori dalle righe di talenti e incantesimi, in nota
+### MS-0394 · 2026-12-10 · R-218, gruppo D: la prosa fuori dalle righe di talenti e incantesimi, in nota
 
 - **Data:** 2026-12-10
 - **PR:** —
@@ -4602,4 +4653,3 @@ repo scritto con altre parole.
 - **Origine:** card di Jfs del 10/12, «Sì, prosa in nota» (tap diretto, 09:21 UTC), taglio di testo approvato solo per queste righe.
 - **Testo:** la prosa e i tag `[Private source …]` tolti dalle righe dei talenti e degli incantesimi di githyanki-captain-gish (la nota diventa «Scelta dei talenti»), Varis Seta Argento, Avarthel e Morlin e portati in una nota sotto la riga; il testo è lo stesso, nessun talento o incantesimo cambia. Misura sulle quattro schede: 0 violazioni, le righe «non è un talento di nessuna fonte» spariscono.
 - **Non fatte, con la ragione:** «Critico Potente» (hobgoblin veterani) e «Specializzazione nello Scudo» (Bothor) sono talenti non SRD senza nome italiano con due fonti; i nove nomi italiani di incantesimi di Avarthel e Morlin restano fuori dalle liste. Vanno a R-227.
-

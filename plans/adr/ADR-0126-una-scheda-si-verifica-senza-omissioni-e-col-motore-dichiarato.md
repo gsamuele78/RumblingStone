@@ -1558,6 +1558,14 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 
 **Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione nuova (10 righe di velocità PF1e, 1 dubbio). Le righe di R-177 che dicono il contrario valgono fino a questa data. Restano fuori il carico e le velocità di scavare, nuotare, scalare e volare.
 
+### Addendum 2026-12-10: i linguaggi automatici delle schede PF1e si giudicano (nodo R-224)
+
+**Contesto.** Il plugin `pf1e` non aveva la voce `linguaggi` di `creature.costruzione`: `linguaggi()` usciva senza dire nulla per ogni scheda PF1e, e l'addendum R-177 lo elencava fra i residui.
+
+**Decisione.** `sistemi/pf1e/dati/linguaggi.toml` è scritto dal PRD da `estrai_linguaggi_pf1e.py`: la voce «Languages» delle sette razze del Core e «Bonus Languages» del druido. `verifica_scheda` usa lo stesso conto del 3.5; per riconoscere la razza prende da quello i nomi delle sette razze del Core (`_con_le_razze_del_core`). Il gnomo PF1e parla anche Silvano. I linguaggi a scelta per l'Intelligenza non si giudicano.
+
+**Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione, e nessuna scheda in più giudicata: oggi nessuna scheda PF1e di una razza del Core ha la riga dei linguaggi. Le razze fuori dal Core restano non verificabili fino ai modificatori di livello (R-225).
+
 ### Addendum 2026-12-10: lotto 12, i residui dichiarati e la proposta di chiusura (nodo R-178)
 
 **Contesto.** I lotti 9, 10 e 11 sono su main: psionici, invocazioni e le classi e gli incantesimi dei manuali da dndtools (R-176, R-212, R-213, R-214), i dati PF1e di aonprd con i prezzi e il danno delle armi del Core (R-177, R-215), il parametro `motore` con la variante `rumblingstone` e il registro delle ibride (R-175). Il lotto 12 chiede che gli strumenti MCP espongano `motore` e la verifica completa, che le guide dicano lo stato vero e che i residui promessi siano chiusi o dichiarati.
