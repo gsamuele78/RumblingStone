@@ -129,6 +129,12 @@ jobs:
           BASE: ${{ github.base_ref || 'main' }}
         run: python scripts/eval_componenti.py --rispetto-a "origin/${BASE:-main}"
 
+      # ADR-0175: la catena composta per le richieste miste, misurata sulle
+      # catene attese del set d'oro. Informativo: stampa le catene esatte e il
+      # Jaccard medio, il tetto lo tiene scripts/tests/test_catena_agenti.py.
+      - name: Catena composta (catena_agenti.py --misura)
+        run: python scripts/catena_agenti.py --misura
+
       # Due o piu' decisioni chiuse nella stessa data vogliono l'eco nel piano (L9)
       - name: Decision echo (eco_decisioni.py --check)
         run: python scripts/eco_decisioni.py --check
@@ -971,6 +977,17 @@ jobs:
         continue-on-error: true
         run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
 
+      # R-183 (testing, ADR-0171): gli .sh con i comandi di sistema finti si provano
+      # con bats-core, standard di fatto per gli script shell. Versione fissata,
+      # installata con npm fuori dall'albero (nessuna dipendenza nuova a runtime).
+      - name: bats-core 1.13.0 (versione fissata)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bats" bats@1.13.0
+          echo "$RUNNER_TEMP/bats/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Gli .sh del livello T partono con i comandi finti (bats)
+        run: bats --print-output-on-failure scripts/tests/bats/sh_con_finti.bats
+
       # Script che i test lasciavano sotto il 40% e nessun workflow lanciava.
       - name: Script eseguiti con argomenti veri
         run: |
@@ -1013,6 +1030,10 @@ jobs:
       - name: Regole di ogni scheda (verifica_scheda)
         if: always()
         run: python scripts/verifica_scheda.py Bestiario --check
+
+      - name: Registro delle forme ibride (motore_scheda, ADR-0126 D-B-ter)
+        if: always()
+        run: python scripts/motore_scheda.py
 
   build:
     name: Build skill packages
