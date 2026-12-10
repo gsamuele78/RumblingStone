@@ -4827,3 +4827,16 @@ repo scritto con altre parole.
 - **Testo:** le liste dei manuali (PCGen) avevano già i nove incantesimi; mancava il nome. Il lessico ufficiale (5° Clone) ha *Reticolo di Rovi* (Briar Web) e *Bava del Babau* (Babau Slime), mentre la scheda diceva «ragnatela di rovi» e «melma del babau», traduzioni del repo. Gli altri sette non hanno un nome italiano ufficiale: la scheda usa il nome inglese del supplemento (Energy Vortex, Hypothermia, Desiccate, Animalistic Power, Claws of the Bear, Detect Crossroads, Summon Holy Symbol), senza inventare traduzioni. Il verificatore li giudica per lista e livello: 0 violazioni.
 - **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 153 (main 162).
 - **Non fatto:** «Iniziato della Natura» e «Anima Forte» (Initiate of Nature e Strong Soul): scritti in inglese chiudono il nome ma aprono quattro requisiti del talento che il verificatore non sa leggere (PRECLASS, PREDEITY, PREMULT), quindi restano com'erano.
+
+### MS-0409 · 2026-12-10 · R-218, lotto C: i dadi dei danni naturali si leggono dalla base, e la base si dichiara nella riga Source
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** danni-naturali creatura-base non-verificabili
+- **Origine:** ordine del coordinatore del 10/12 sera, dopo il «continua e finisci» di Jfs.
+- **Testo:** la base si legge solo dalla riga `**Source**` dell'intestazione, non dal campo `fonte:` del blocco. Zarim passa a «SRD Mind Flayer + Psion 4»; il Collezionista a «SRD Rakshasa (7 DV) + Stregone 11» col `tipo:` di sole classi. Per i miconidi i dadi vengono da realmshelps.net (riga «Damage» del blocco) confermati da dndtools.one; solo nomi e numeri entrano nel repo.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 136 (main 138).
+- **Non fatto:** myconid-guard dichiara 1d8 di schianto, la regola dà 1d6: un valore sopra la regola si risolve con una build, non con un'eccezione (Jfs 10/12), quindi i dati della guardia non sono stati aggiunti. Myconid worker ed elite guard restano non verificabili (armatura naturale della base assente nei dati, taglia della base diversa). Abishai azzurro 404 su realmshelps. Non esiste una tabella generale dei dadi per taglia.
+
