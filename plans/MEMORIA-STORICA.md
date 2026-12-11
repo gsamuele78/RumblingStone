@@ -5107,8 +5107,38 @@ repo scritto con altre parole.
 - **Decisioni:** (1) solo il critico dell'SRD, nessun altro numero cambia. (2) Le pagine .html del modulo seguono i .md, perché ne ripetono il testo.
 - **Verifica:** `verifica_scheda.py` sulla cartella: 0 violazioni (prima 5); `validate_standalone.py` verde.
 - **Questioni aperte:** nessuna.
+### MS-0428 · 2026-12-11 · R-139: l'hook di collocazione arriva ai thread già avviati, il registro ha chi lo committa e l'esito si scrive al Visto
 
-### MS-0428 · 2026-12-11 · R-254: il carico PF1e dal Core Rulebook, con i limiti per Forza e taglia
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0180 (aggiornamento)
+- **Nodo:** R-139
+- **Temi:** colloca hook claude-progetto settings-utente session-start registro esiti merge-union visto
+- **Origine:** nodo R-139, seguito del MS-0421. Il 10/12 l'hook era provato in un Claude Code non autenticato ma non partiva nei thread veri; lo stesso giorno restavano da decidere chi committa il registro e chi scrive l'esito. Il numero MS è provvisorio: lo rinumera il coordinatore al via.
+- **Testo:** tre pezzi sullo stesso nodo. L'hook di collocazione arriva anche ai thread già avviati (riallineamento di `~/.claude/settings.json` all'avvio di sessione); il registro `plans/colloca-esiti.jsonl` ha chi lo committa e un controllo che ne esige la riga; l'esito della collocazione si scrive da solo quando `--visto` chiude un nodo scritto dall'hook.
+- **Causa radice:** non era `claude-progetto.sh`, che copiava già `--hook-prompt`. Era `~/.claude/settings.json`: lo script lo scrive all'avvio del container e poi nessuno lo rilancia, quindi un hook aggiunto al repo dopo non arriva ai thread già avviati. Quello del container di questo thread era del 10/12 alle 14:21, prima della #789, con il solo hook di instradamento.
+- **Correzione:** `.claude/hooks/session-start.sh`, in un container remoto dove `~/.claude/.generato-da-rumblingstone` esiste, rilancia `claude-progetto.sh` con `RS_SALTA_SKILL=1`. Lo script ora conserva le copie annidate delle skill già spente da una build precedente e non riscrive un file già uguale. Effetto dalla sessione successiva; per i container già avviati, finché la PR non è su main, dalla cartella del repo: `git fetch origin main && git merge --no-edit origin/main && bash scripts/claude-progetto.sh`.
+- **Misura:** `claude -p --output-format stream-json --verbose --include-hook-events` da `/home/user`, binario non autenticato (gli hook partono comunque). Con la configurazione vecchia parte il solo hook di instradamento; con la rigenerata parte anche `--hook-prompt`, con `additionalContext` nel `hook_response` (exit 0, success). Quattro casi: piano pulito e fiducia 0,62, scrive il nodo con `Collocato-da` e la riga `scritto`; piano sporco, non scrive e suggerisce (84%); fiducia 0,42, «collocazione dubbia» e card; richiesta breve, muta.
+- **Visto in un thread vero:** appena rigenerati gli hook, `--hook-prompt` è partito in questo thread, ma su una notifica automatica di sistema arrivata come prompt, e ne ha scritto una riga nel registro. Ora i prompt con «NOT USER INPUT», «SYSTEM NOTIFICATION», «task-notification» o «coordinator-relay» nei primi 300 caratteri non sono richieste: l'hook non li colloca e non marca il thread (test `test_gli_avvisi_automatici_non_sono_richieste`). Prima conferma dal vivo che l'hook parte e che l'additionalContext arriva; resta non visto che l'agente lo usi.
+- **Registro:** lo committa il thread che ha ricevuto la collocazione, nella sua PR insieme al nodo. `.gitattributes` dà a `plans/colloca-esiti.jsonl` `merge=union` (standard git per i file solo in coda; prova di fusione in un repository temporaneo, senza conflitti). `--check` esige la riga di collocazione per ogni nodo `Collocato-da: hook C-…`, solo nel ramo `--check` del comando e non in `controlla()`. `esito_al_visto()`: dopo `--visto`, se il nodo ha `Collocato-da: hook C-…`, registra come esito la radice dei suoi `Padre`; idempotente, muta se mancano registro o id, non solleva mai. `piano.yml` non cambia (il passo del Visto fa già `git commit -a`). Prova su copia: `--visto R-253` registra l'ondata I e `--colloca-esiti` dà 100%.
+- **Test:** 206 passati, 7 saltati; 15 nuovi (6 `CollocaEsitoAlVisto`, 5 `CollocaRigaDelRegistro`, 4 in `test_claude_progetto.py`). ruff, `piano_ripresa.py --check` (193 punti), `tools_manifest --check`, `validate_docs` e `copertura_ci` verdi.
+- **Limiti:** il SessionStart non è provabile in `claude -p`, provato lanciando lo script a mano; il riallineamento a ogni avvio ha effetto dalla sessione successiva e non è visto se Claude Code chieda una revisione degli hook; che il pulsante di merge di GitHub rispetti `merge=union` non è provato; resta scoperto il caso suggerito o card senza nodo, che nessuno committa e a cui nessuno scrive l'esito.
+- **Aperte:** che il modello USI l'`additionalContext` (serve un thread autenticato: criterio di R-139 ancora `[ ]`); almeno 20 esiti veri nel registro. Rollback: togliere il blocco «Hook dei thread al passo col repo» da `session-start.sh` (il file utente resta com'è), o `git revert` della PR.
+- **Documentazione:** `docs/how-to/GUIDA-CONFIGURAZIONE-CLAUDE.md` (scelta 20 e rollback), `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`, `docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md`, `docs/how-to/GUIDA-MISURA-COLLOCA.md`, ADR-0180.
+
+### MS-0429 · 2026-12-11 · R-244, gradi dei prestigi: Zin'thara a Ladra 1 / Maga 9 / Danzatrice 2
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-244
+- **Temi:** prestigi gradi build-legale zin-thara penalita-armatura
+- **Origine:** card «Come rendo legale la Danzatrice delle Ombre di Zin'thara Vel'Ryn?», tap di Jfs 11/12 08:24:22Z («Ladra 1 / Maga 9 / Danzatrice 2»); regola di Jfs del 10/12 (build legale al GS, mai eccezioni).
+- **Testo:** un Mago puro non ha 10 gradi di Nascondersi prima del 17° livello (abilità di classe incrociata), quindi Zin'thara passa a Ladra 1 / Maga 9 / Danzatrice 2, GS 12 invariato: 1d6+9d4+2d8+12 pf 49, BAB +5, TS Temp +6 Rifl +14 Vol +9, CL 9 (slot di 4° e 5° livello 3+1 e 2+1), sette talenti, attacco furtivo 1d6, 143 gradi su 152 con Nascondersi 15, Muoversi Silenziosamente 12 e Intrattenere (danza) 7. Le altre quattro schede (assassina di Lolth, trickster arcano, Abbathor, dovil) ricevono la riga delle abilità con gradi legali dentro il budget di punti. Il lettore, per le abilità di Forza e Destrezza, somma la penalità di armatura e scudo (la più bassa possibile) ai gradi che il bonus regge: Abbathor in armatura completa e scudo ha Nascondersi +0 con 5 gradi.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 121 → 117 voci, nessuna voce `prestigio.gradi`; chiusa anche una voce di talenti di Zin'thara e una CA del monaco pugno del destino già sistemata.
+- **Non fatto:** Thayan knight e blue psion (dati non SRD, R-245); equipaggiamento di Vreek sopra la tabella (serve una card).
+
+### MS-0430 · 2026-12-11 · R-254: il carico PF1e dal Core Rulebook, con i limiti per Forza e taglia
 
 - **Data:** 2026-12-11
 - **PR:** —
