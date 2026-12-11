@@ -5204,3 +5204,16 @@ repo scritto con altre parole.
 - **Decisioni:** (1) «Chiude: sì» fisso: il Visto chiude per costruzione il nodo che scrive. (2) Test sul testo del workflow, perché il job gira solo su GitHub.
 - **Misura:** `pytest scripts/tests/test_piano_ripresa.py`: 196 passati, 7 saltati, con un test nuovo.
 - **Questioni aperte:** il job non è provato su GitHub fino al prossimo merge che chiude un nodo; se la percentuale non si calcola in CI il ripiego è scritto sopra. Il corpo non è provato contro il controllo reale finché non gira.
+
+### MS-0435 · 2026-12-11 · R-255: le voci della CA scritte in sei schede, Lirien e Xilthra restano fuori
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-255
+- **Temi:** verifica-scheda ca voci non-verificabili
+- **Origine:** richiesta di Jfs dell'11/12 18:17 («cerchiamo i limiti del validatore così superiamo i limiti e riduciamo i non verificati»); ordine del coordinatore D → A → B → I → F.
+- **Testo:** nove schede non avevano le voci della CA leggibili. Sei le ho scritte nel `ca-dettaglio`, prendendole dal corpo della scheda o dal corredo, senza cambiare numeri: Salvatore (10 + 4 Des + 6 giaco di maglia in mithral +2 + 2 deviazione), Sonjak (corazza a scaglie di mithral +2, 4 Des, 2 deflessione), Xal'thor (4 armatura, 2 Des, 4 deflessione, 4 naturale), Conte Valerius (1 Des, 2 armatura del gilet nascosto), Azarr-Kul (armatura completa +2, scudo pesante animato +2, 1 Des, 4 naturale, 2 deflessione) e il dovil (armatura completa, Des +1 per il massimo dell'armatura, anello +1: il flat-footed 19 era giusto).
+- **Decisioni:** (1) Lirien resta non verificabile: il file non riporta le caratteristiche, che stanno nella scheda del giocatore. (2) Xilthra resta non verificabile, e non ho aggiunto la pietra di Ioun rosa polvere al lessico: con +1 di intuizione la CA dà 30 contro 27 della regola, perché lo scudo della fede vale +3 al 12° livello e la scheda scrive +4. Se lo riconoscessi, la scheda diventerebbe una violazione. È una scelta di canone (build legale o variante dichiarata), da portare a Jfs su card.
+- **Misura:** `verifica_scheda.py Bestiario --json` contro main: non verificabili 112 → 106 voci, 60 → 56 schede, violazioni 0 prima e dopo. `test_ca_voci.py`: 2 passati, con la prova a contrario (un +1 nella CA di Salvatore esce come violazione).
+- **Questioni aperte:** Xilthra (scudo della fede +4) e Lirien (caratteristiche). Le altre tre cause della tabella dei limiti (A, B, I, F) hanno ciascuna il suo nodo.
