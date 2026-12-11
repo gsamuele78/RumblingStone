@@ -5069,7 +5069,21 @@ repo scritto con altre parole.
 - **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 124 (128 con il lotto prestigi).
 - **Non fatto:** Thayan knight (prestigio di Complete Warrior) e blue psion (MM II): servono i dati della classe e della creatura base, nodo R-245. Restano quattro «gradi» di prestigio (drow assassina, Guardia Nera di Abbathor, Zin'thara, dovil) senza riga delle abilità: scriverla è una build; per Zin'thara la Danzatrice delle Ombre chiede Nascondersi 10 e Muoversi Silenziosamente 8, che da Mago non tornano al suo livello, quindi serve una scelta di Jfs.
 
-### MS-0425 · 2026-12-11 · Le 5 violazioni di critico del 3.5 in 10-stand-alone: scritto il critico mancante, per card di Jfs
+
+### MS-0425 · 2026-12-10 · R-228, seguito: le CA oltre il libro si spiegano con le voci, il nido di Lhesper riparte dai nuovi razorfiend
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0182
+- **Nodo:** R-228
+- **Temi:** razorfiend rhod ca libro lhesper monaco potenziamento
+- **Origine:** riga del 2026-12-10 «R-228, seguito» in `plans/CHANGELOG.md`
+- **Testo:** le sette schede con una CA diversa dal libro a parità di Destrezza (monaco, chierico, bladebearer, kulkorzhul, Ozyrrandion, hobgoblin regular, milizia di Rethmar) hanno nel registro l'esito `regola`: la scheda elenca bonus per bonus armatura, scudo, oggetti e classe, e `verifica_scheda` ne controlla la somma. Nessuna CA è stata abbassata. Solo il monaco non elencava le voci: ora le scrive, e il colto alla sprovvista passa da 16 a 17 (il bonus del monaco resta). La milizia di Rethmar è un guerriero 1 sul popolano 1 del libro: classe più forte a pari livelli, quindi potenziamento. Il nido di Lhesper non ha più «base» e «avanzato» in conflitto con le schede: il base è razorfiend-green-cr9 (GS 9), l'avanzato ha 3 DV in più (15 DV, GS 10, 157 pf).
+- **Trovato nel repo:** `scripts/riscontro_libro.py` · `sistemi/dnd35/dati/libro_rhod.toml` · `Bestiario/mostri/monaco-pugno-del-destino-cr7.md` · `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2-LHESPER-ENCOUNTER-RAZORFIEND-NIDO.md`
+- **Solo qui:** il numero MS è provvisorio fino al via. Il libro resta in /mnt.
+
+
+### MS-0426 · 2026-12-11 · Le 5 violazioni di critico del 3.5 in 10-stand-alone: scritto il critico mancante, per card di Jfs
 
 - **Data:** 2026-12-11
 - **PR:** —
