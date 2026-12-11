@@ -5218,7 +5218,7 @@ repo scritto con altre parole.
 - **Misura:** `verifica_scheda.py Bestiario --json` contro main: non verificabili 112 → 107 voci, 60 → 56 schede, violazioni 0 prima e dopo. `test_ca_voci.py`: 2 passati, con la prova a contrario (un +1 nella CA di Salvatore esce come violazione).
 - **Questioni aperte:** Lirien (caratteristiche) e il generatore degli attributi per il dovil. Le altre tre cause della tabella dei limiti (A, B, I, F) hanno ciascuna il suo nodo.
 
-### MS-0437 · 2026-12-11 · R-257: il Visto calcolava lo Stato senza pytest e usciva a 0%
+### MS-0436 · 2026-12-11 · R-257: il Visto calcolava lo Stato senza pytest e usciva a 0%
 
 - **Data:** 2026-12-11
 - **PR:** —
