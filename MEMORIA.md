@@ -88,6 +88,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-12-11 | Bestiario/ (4 schede: sacerdotessa drow… | R-218, lotto F, build legali: sacerdotessa e trickster erano falsi scarti (tale… | ✅ 128 → 124 non verificabili; Thayan knight e blue psion restano: creature e prestigio non SRD senza dati (R-245) |
 | 2026-12-11 | scripts/dmcore/prestigio.py, scripts/ve… | R-244, prestigi: la scheda può dichiarare come ha soddisfatto i requisiti non n… | ✅ 134 → 128 non verificabili; restano 4 «gradi» di prestigio (schede senza riga delle abilità) |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-252, le razze dell'ARG con dati mancanti | R-252: lo svirfneblin ha 20 piedi dal «Base Speed» Slow della sua scheda di razza (movimento.toml 36 razze, 0 schede in più sul repo); i linguaggi di 16 razze… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-251, le difese PF1e che restano | R-251: su tutto il repo nessuna scheda ha difese non verificabili (0 voci `difese` fra violazioni e non verificabili); le difese PF1e scritte nel repo sono que… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-250, impugnatura e Forza a distanza delle armi PF1e dei libri | R-250: le armi PF1e dei libri senza impugnatura scendono da 17 a 3 (il primo gruppo di ogni tabella era nella cella di testa) e le cinque armi pesanti della Te… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-249, nomi italiani di talenti mitici e incantesimi PF1e | R-249: 159 talenti mitici PF1e hanno il nome italiano di Golarion Insider (pagina salvata a mano), 8 incantesimi con la barra lo trovano nel lessico che già c'… |
@@ -95,14 +96,13 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-247, le 70 creature PF1e senza velocità a terra | R-247: le 70 creature base PF1e senza `vel` hanno nel PRD solo velocità di volo (48), nuoto (21) o entrambe (1): non camminano, quindi non c'è un numero da agg… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-246, gli scudi PF1e nella riga della CA | R-246: la CA delle schede PF1e riconosce gli scudi del PRD («shield, heavy steel», «heavy steel shield», «scudo pesante di acciaio»; leggero +1, pesante +2, to… |
 | 2026-12-11 | scripts/verifica_scheda.py, scripts/tes… | R-244, lotto E, stivali: il verificatore conosce gli stivali della falcata e de… | ✅ 136 → 134 non verificabili; i prestigi (6 speciali, 4 gradi) restano non verificabili: sono requisiti non numerici o schede senza riga delle abilità |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-233, i nomi italiani delle armi PF1e | R-233: 80 armi PF1e dei libri hanno il nome italiano di Golarion Insider (pagine salvate a mano), abbinato per firma numerica e con la fonte su ogni voce;… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-231, RI, RD e immunità dei tipi PF1e | R-231: il plugin `pf1e` ha la RI di drow e svirfneblin, il Diamond Soul del monaco, la RD del barbaro dal 7° e le immunità dei tipi (con il sanguinamento di co… |
-| 2026-12-10 | Bestiario/villain/ (Zarim, Il Collezion… | R-218, lotto C, dadi dei danni naturali: la base nella riga `**Source**` (Zarim… | ✅ 138 → 136 non verificabili; i dadi per creatura non hanno tabella generale, il lotto copre solo le due schede |
+| 2026-12-10 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-139: adozione in unstable delle dipendenze del modo completo di `--colloca` (… | 🟡 licenze lette nei file LICENSE, tutte compatibili; librerie e modelli in unstable, adottati nel modo completo di `--colloca` (embedding compresi), con promoz… |
+| 2026-12-10 | scripts/piano_ripresa.py · scripts/test… | R-139, seguito: risposta di Jfs alla card sull'hook, che ora scrive il nodo nel… | 🟡 la precisione di almeno 0,80 non è dimostrata (IC95 sotto); non visto che il modello usi `additionalContext`; hook da rigenerare con `claude-progetto.sh` (di… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 421 voci, l'ultima MS-0421 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 424 voci, l'ultima MS-0424 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
