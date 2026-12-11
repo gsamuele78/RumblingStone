@@ -5045,7 +5045,69 @@ repo scritto con altre parole.
 - **Misura:** sha256 delle wheel e dei pesi (e5 1a55775f…, MiniLM eaa086f0…), verificati scaricando i pesi: 470,6 MB ciascuno in circa 6 s. Dettagli in `plans/esperimenti/colloca-adozione-2026-12-10/MISURE.md`.
 - **Aperte:** hash dei transitivi da bloccare (A3 di AMBIENTE); promozione a testing del modo completo (misura su richieste vere e ok del DM). Chiuse dopo la prima stesura: la misura con scikit-learn 1.9.1 (è con quella che sono fatte le cifre del completo) e il codice di `--colloca` (`scripts/colloca_ml.py`). Costo del modo completo: circa 220 MB di wheel e 941 MB di pesi; circa 30 s a richiesta.
 
-### MS-0423 · 2026-12-11 · R-139: l'hook di collocazione arriva ai thread già avviati, il registro ha chi lo committa e l'esito si scrive al Visto
+### MS-0423 · 2026-12-11 · R-244, prestigi: i requisiti narrativi li dichiara la scheda
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-244
+- **Temi:** prestigio requisiti-speciali non-verificabili
+- **Origine:** Jfs 11/12 05:48 («per le classi di prestigio e i requisiti puoi usare i siti, sia 3.5 sia PF1e») e card dell'11/12 05:50, «Sì, una riga nella scheda (consigliata)».
+- **Testo:** verificato sui siti: blackguard (d20srd.org: contatto pacifico con un esterno malvagio), Martello di Moradin (realmshelps.net e dndtools.net: regione, divinità, appartenenza), deep diviner (arkalseif e realmshelps: nessun requisito speciale; i gradi di Knowledge (Underdark local) sono 8 per PCGen e arkalseif, 5 per realmshelps: si tiene 8). I dati correggono due conti (deep diviner 1 → 0, Martello 4 → 3). Il verificatore legge la riga «> Requisito speciale (Classe): voce; voce»: tante voci quanti i requisiti non numerici chiudono il non verificabile, meno restano «N su M». Cinque schede la portano (due assassini e Vreek, la Guardia Nera di Abbathor, Rurik), ognuna con l'INFERRED per il fatto che il repo non racconta.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 128 (main 134).
+- **Non fatto:** i quattro «gradi» di prestigio (drow assassina, Guardia Nera di Abbathor, Zin'thara, dovil runecaster): le schede non hanno una riga delle abilità, la build è del lotto F. Gli INFERRED delle cinque righe aspettano il DM.
+
+### MS-0424 · 2026-12-11 · R-218, lotto F: quattro schede a build legale, due falsi scarti
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** build-legale falsi-scarti non-verificabili
+- **Origine:** ordine del coordinatore del 10/12 sera, regola di Jfs del 10/12 (scarti: build legale, mai eccezioni).
+- **Testo:** la sacerdotessa drow aveva quattro talenti, non tre: il lettore si fermava alla parentesi «[Private — Complete Divine]» di Divine Metamagic, che ora sta in fondo alla riga. Il trickster arcano ha RI 21 giusto (drow 11 + 10 livelli): il verificatore non contava i due livelli del prestigio scritti con il nome italiano, quindi `tipo:` scrive «Rogue 3 / Wizard 5 / Arcane Trickster 2» e la scheda dichiara i due requisiti speciali (mano magica e attacco furtivo +2d6, prestigi per riga, MS-0420). L'hobgoblin captain è «Fighter 8» con razza goblinoid e nota INFERRED sul dado razziale. L'arci-druido scriveva 9 m con un'armatura di pelle (media: 20 piedi): gli stivali della falcata e del balzo (SRD, 5.500 mo) la rendono legale senza toccare CA, GS e altri numeri; razza «human» segnaposto con INFERRED.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 124 (128 con il lotto prestigi).
+- **Non fatto:** Thayan knight (prestigio di Complete Warrior) e blue psion (MM II): servono i dati della classe e della creatura base, nodo R-245. Restano quattro «gradi» di prestigio (drow assassina, Guardia Nera di Abbathor, Zin'thara, dovil) senza riga delle abilità: scriverla è una build; per Zin'thara la Danzatrice delle Ombre chiede Nascondersi 10 e Muoversi Silenziosamente 8, che da Mago non tornano al suo livello, quindi serve una scelta di Jfs.
+
+
+### MS-0425 · 2026-12-10 · R-228, seguito: le CA oltre il libro si spiegano con le voci, il nido di Lhesper riparte dai nuovi razorfiend
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0182
+- **Nodo:** R-228
+- **Temi:** razorfiend rhod ca libro lhesper monaco potenziamento
+- **Origine:** riga del 2026-12-10 «R-228, seguito» in `plans/CHANGELOG.md`
+- **Testo:** le sette schede con una CA diversa dal libro a parità di Destrezza (monaco, chierico, bladebearer, kulkorzhul, Ozyrrandion, hobgoblin regular, milizia di Rethmar) hanno nel registro l'esito `regola`: la scheda elenca bonus per bonus armatura, scudo, oggetti e classe, e `verifica_scheda` ne controlla la somma. Nessuna CA è stata abbassata. Solo il monaco non elencava le voci: ora le scrive, e il colto alla sprovvista passa da 16 a 17 (il bonus del monaco resta). La milizia di Rethmar è un guerriero 1 sul popolano 1 del libro: classe più forte a pari livelli, quindi potenziamento. Il nido di Lhesper non ha più «base» e «avanzato» in conflitto con le schede: il base è razorfiend-green-cr9 (GS 9), l'avanzato ha 3 DV in più (15 DV, GS 10, 157 pf).
+- **Trovato nel repo:** `scripts/riscontro_libro.py` · `sistemi/dnd35/dati/libro_rhod.toml` · `Bestiario/mostri/monaco-pugno-del-destino-cr7.md` · `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2-LHESPER-ENCOUNTER-RAZORFIEND-NIDO.md`
+- **Solo qui:** il numero MS è provvisorio fino al via. Il libro resta in /mnt.
+
+
+### MS-0426 · 2026-12-11 · R-245, blocco 2: l'archetipo Avanzato vale +1, tre schede avanzate si chiudono
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-245
+- **Temi:** modelli avanzamenti grado-di-sfida non-verificabili
+- **Origine:** ordine del coordinatore dell'11/12 (R-245, blocco 2), regola di Jfs del 10/12 (build legale, mai eccezioni).
+- **Testo:** il PF1e «Avanzato» (monster-advancement.md: +1 al grado di sfida) è ora un modello di `[gs.modelli_gs]`: Ur-Vrax (orco avanzato, Chierico 9) vale 9+1 e il suo 10 torna; Vreek (Ladro 7 / Assassino 2) torna a 10 sul solo grado di sfida. «Volto Fantasma» (nome di Vreek) e «Assassini Spettrali» erano letti come fantasma e spettrale: ora la regola li esclude per nome. Il worg avanzato non era un archetipo ma un avanzamento per dadi vita: scritto «avanzamento a 6 DV» in fonte e titolo, la tabella dell'SRD dà 2 (worg 4 DV, GS 2, bestia magica +1 ogni 3 DV) e chiude.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 124 → 121 voci (67 → 65 schede). Su Vreek resta l'equipaggiamento (26.704 mo contro 12.000 della Tabella 4-23 al livello 9): toglierlo dal «non verificabile» lo farebbe una violazione, serve una card di Jfs come per Zin'thara.
+- **Non fatto:** flind (base non SRD: serve il blocco MM II con fonte), loxo (base dndtools 5 DV GS 2, la scheda scrive 3 DV razziali + Guerriero 3: serve una build legale con card), ogre skullcrusher (8 DV contro 4), myconid sovereign (14 contro 6), ghost lion (fantasma PF1e su leone), ogre con innesto, Azarr-Kul, gnoll in sella: il conto non esiste nelle fonti trovate, restano dichiarati.
+
+### MS-0427 · 2026-12-11 · Le 5 violazioni di critico del 3.5 in 10-stand-alone: scritto il critico mancante, per card di Jfs
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-253
+- **Temi:** critico 10-stand-alone abbazia verifica_scheda card
+- **Origine:** misura su tutto il repo (5 violazioni `numero.danno.critico`, identiche su main da R-230); card di Jfs dell'11/12 «Sì, aggiungi i 5 critici».
+- **Testo:** nell'Abbazia della Rotta Sicura cinque righe di attacco non scrivevano il critico: pugnale (abbazia_rotta_sicura.md r.145, appendice_corsari_borgo.md r.151), scimitarra (appendice_b_oppressione.md r.196), lancia (r.421), balestra a mano (appendice_corsari_borgo.md r.179). Ora scrivono 19-20, 18-20, ×3 e 19-20, nella forma delle altre armi di quelle schede, anche nelle righe «Attacco» gemelle e nelle pagine .html.
+- **Decisioni:** (1) solo il critico dell'SRD, nessun altro numero cambia. (2) Le pagine .html del modulo seguono i .md, perché ne ripetono il testo.
+- **Verifica:** `verifica_scheda.py` sulla cartella: 0 violazioni (prima 5); `validate_standalone.py` verde.
+- **Questioni aperte:** nessuna.
+### MS-0428 · 2026-12-11 · R-139: l'hook di collocazione arriva ai thread già avviati, il registro ha chi lo committa e l'esito si scrive al Visto
 
 - **Data:** 2026-12-11
 - **PR:** —
