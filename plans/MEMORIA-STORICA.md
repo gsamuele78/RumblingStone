@@ -5165,3 +5165,16 @@ repo scritto con altre parole.
 - **Misura:** con il nodo il test `test_colloca_misura_sul_piano_vero` falliva (scarto 1,9 su Platt a, soglia 1,5; su main senza il nodo 1,3): `PLATT_A, PLATT_B` da 6,7 e -2,5 a 8,6 e -3,2, rimisurati con `--colloca-misura` su 196 nodi; `test_piano_ripresa.py` 188 passati, 7 saltati.
 - **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md` (nodo R-232) · `scripts/piano_ripresa.py` (costanti Platt) · analisi in `/mnt/project-files/struttura-archi-def-2026-12-09/ANALISI.md`
 - **Questioni aperte:** non verificato se `validate_modules.py` e `adozioni_in_attesa.py` reggono un `*.def.json` (primo passo dell'audit del nodo). Numero MS-0431 confermato dal coordinatore l'11/12 (la #833 è stata chiusa senza merge); da riverificare al merge se un'altra PR prende lo stesso.
+
+### MS-0432 · 2026-12-11 · R-139: il test di `--colloca-misura` controlla la calibrazione delle costanti in uso, la deriva è un avviso
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0180
+- **Nodo:** R-139
+- **Temi:** colloca misura calibrazione costanti deriva test platt conformale
+- **Origine:** segnalazione del coordinatore: `test_colloca_misura_sul_piano_vero` confrontava Platt a e b, q e soglia con numeri fissi e si rompeva a ogni nodo aggiunto al piano (la #786 ha dovuto rimisurare PLATT_A e PLATT_B).
+- **Testo:** la misura riporta `incertezza.costanti_in_uso` (ECE e Brier con le costanti del codice contro il grezzo, copertura conforme con q in uso, precisione e copertura sopra la soglia) e `incertezza.deriva` (costanti ristimate meno costanti in uso, tolleranza `DERIVA_TOLLERANZA`, avviso «ricalibrare» con le righe suggerite). Il test controlla le proprietà; un secondo test misura il rumore della ristima su sottocampioni all'80% del piano vero.
+- **Decisioni:** (1) la deriva è un avviso, l'uscita resta 0 e il test emette `warnings.warn`. (2) Costanti e comportamento di `--colloca` e dell'hook invariati. (3) Le soglie di precisione e copertura restano quelle di prima: tengono su tutte le versioni del piano provate. (4) Tolleranze di deriva a 2,5, 1,2, 0,15 e 0,15 per a, b, q e soglia, sopra il rumore misurato.
+- **Misura:** piano di 196 nodi, ECE grezzo 0,181 e in uso 0,060, Brier 0,219 e 0,183, copertura conforme 81%, deriva a +0,0, b +0,0, q +0,0, soglia -0,03. Togliendo 5, 15, 30 e 60 nodi (ultimi per Dal, e casuali con seme fisso, 12 piani): ECE in uso 0,031-0,093, copertura conforme 0,79-0,84, precisione sopra soglia 0,76-0,89. Il test vecchio falliva su 4 piani su 12 (30 per Dal, 60 per Dal, 30 casuali con due semi), il nuovo su nessuno.
+- **Questioni aperte:** il test lento del modo completo (`RS_COLLOCA_LENTO=1`) confronta ancora soglia e q con numeri fissi; non è stato toccato né misurato qui.
