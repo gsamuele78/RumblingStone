@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | Bestiario/ (4 schede: sacerdotessa drow… | R-218, lotto F, build legali: sacerdotessa e trickster erano falsi scarti (tale… | ✅ 128 → 124 non verificabili; Thayan knight e blue psion restano: creature e prestigio non SRD senza dati (R-245) |
 | 2026-12-11 | scripts/dmcore/prestigio.py, scripts/ve… | R-244, prestigi: la scheda può dichiarare come ha soddisfatto i requisiti non n… | ✅ 134 → 128 non verificabili; restano 4 «gradi» di prestigio (schede senza riga delle abilità) |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-251, le difese PF1e che restano | R-251: su tutto il repo nessuna scheda ha difese non verificabili (0 voci `difese` fra violazioni e non verificabili); le difese PF1e scritte nel repo sono que… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-250, impugnatura e Forza a distanza delle armi PF1e dei libri | R-250: le armi PF1e dei libri senza impugnatura scendono da 17 a 3 (il primo gruppo di ogni tabella era nella cella di testa) e le cinque armi pesanti della Te… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-233, i nomi italiani delle armi PF1e | R-233: 80 armi PF1e dei libri hanno il nome italiano di Golarion Insider (pagine salvate a mano), abbinato per firma numerica e con la fonte su ogni voce;… |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-231, RI, RD e immunità dei tipi PF1e | R-231: il plugin `pf1e` ha la RI di drow e svirfneblin, il Diamond Soul del monaco, la RD del barbaro dal 7° e le immunità dei tipi (con il sanguinamento di co… |
 | 2026-12-10 | Bestiario/villain/ (Zarim, Il Collezion… | R-218, lotto C, dadi dei danni naturali: la base nella riga `**Source**` (Zarim… | ✅ 138 → 136 non verificabili; i dadi per creatura non hanno tabella generale, il lotto copre solo le due schede |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-230, le razze dell'Advanced Race Guide PF1e | R-230: il plugin `pf1e` riconosce le 29 razze dell'Advanced Race Guide con tipo, `mdl = 0` (il PRD non ha modificatore di livello), velocità e, dove il testo l… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 420 voci, l'ultima MS-0420 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 421 voci, l'ultima MS-0421 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
