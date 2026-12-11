@@ -5094,3 +5094,15 @@ repo scritto con altre parole.
 - **Testo:** il PF1e «Avanzato» (monster-advancement.md: +1 al grado di sfida) è ora un modello di `[gs.modelli_gs]`: Ur-Vrax (orco avanzato, Chierico 9) vale 9+1 e il suo 10 torna; Vreek (Ladro 7 / Assassino 2) torna a 10 sul solo grado di sfida. «Volto Fantasma» (nome di Vreek) e «Assassini Spettrali» erano letti come fantasma e spettrale: ora la regola li esclude per nome. Il worg avanzato non era un archetipo ma un avanzamento per dadi vita: scritto «avanzamento a 6 DV» in fonte e titolo, la tabella dell'SRD dà 2 (worg 4 DV, GS 2, bestia magica +1 ogni 3 DV) e chiude.
 - **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 124 → 121 voci (67 → 65 schede). Su Vreek resta l'equipaggiamento (26.704 mo contro 12.000 della Tabella 4-23 al livello 9): toglierlo dal «non verificabile» lo farebbe una violazione, serve una card di Jfs come per Zin'thara.
 - **Non fatto:** flind (base non SRD: serve il blocco MM II con fonte), loxo (base dndtools 5 DV GS 2, la scheda scrive 3 DV razziali + Guerriero 3: serve una build legale con card), ogre skullcrusher (8 DV contro 4), myconid sovereign (14 contro 6), ghost lion (fantasma PF1e su leone), ogre con innesto, Azarr-Kul, gnoll in sella: il conto non esiste nelle fonti trovate, restano dichiarati.
+
+### MS-0427 · 2026-12-11 · R-244, gradi dei prestigi: Zin'thara a Ladra 1 / Maga 9 / Danzatrice 2
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-244
+- **Temi:** prestigi gradi build-legale zin-thara penalita-armatura
+- **Origine:** card «Come rendo legale la Danzatrice delle Ombre di Zin'thara Vel'Ryn?», tap di Jfs 11/12 08:24:22Z («Ladra 1 / Maga 9 / Danzatrice 2»); regola di Jfs del 10/12 (build legale al GS, mai eccezioni).
+- **Testo:** un Mago puro non ha 10 gradi di Nascondersi prima del 17° livello (abilità di classe incrociata), quindi Zin'thara passa a Ladra 1 / Maga 9 / Danzatrice 2, GS 12 invariato: 1d6+9d4+2d8+12 pf 49, BAB +5, TS Temp +6 Rifl +14 Vol +9, CL 9 (slot di 4° e 5° livello 3+1 e 2+1), sette talenti, attacco furtivo 1d6, 143 gradi su 152 con Nascondersi 15, Muoversi Silenziosamente 12 e Intrattenere (danza) 7. Le altre quattro schede (assassina di Lolth, trickster arcano, Abbathor, dovil) ricevono la riga delle abilità con gradi legali dentro il budget di punti. Il lettore, per le abilità di Forza e Destrezza, somma la penalità di armatura e scudo (la più bassa possibile) ai gradi che il bonus regge: Abbathor in armatura completa e scudo ha Nascondersi +0 con 5 gradi.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 121 → 117 voci, nessuna voce `prestigio.gradi`; chiusa anche una voce di talenti di Zin'thara e una CA del monaco pugno del destino già sistemata.
+- **Non fatto:** Thayan knight e blue psion (dati non SRD, R-245); equipaggiamento di Vreek sopra la tabella (serve una card).
