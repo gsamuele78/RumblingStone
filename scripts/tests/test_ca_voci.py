@@ -1,4 +1,4 @@
-"""R-255: cinque schede del Bestiario scrivono le voci della CA e la verifica le controlla davvero (ADR-0126)."""
+"""R-255: sei schede del Bestiario scrivono le voci della CA e la verifica le controlla davvero (ADR-0126)."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-SCHEDE = ("Salvatore.md", "Sonjak.md", "Xal_thor.md", "Conte_Valerius.md", "Azarr_Kul.md")
+SCHEDE = ("Salvatore.md", "Sonjak.md", "Xal_thor.md", "Conte_Valerius.md", "Azarr_Kul.md", "xilthra-velssin-cr13.md")
 
 
 def verifica(nome: str) -> dict:
@@ -38,6 +38,14 @@ class TestVociDellaCA(unittest.TestCase):
             r = subprocess.run([sys.executable, str(ROOT / "scripts" / "verifica_scheda.py"), str(q), "--json"],
                                capture_output=True, text=True, check=False)
         self.assertTrue([v for v in json.loads(r.stdout)["violazioni"] if v["regola"] == "numero.CA"])
+
+    def test_lo_scudo_della_fede_e_la_pietra_di_ioun_non_sono_uno_scudo(self):
+        """SRD: scudo della fede = +2 di deviazione, +1 ogni sei livelli (+4 al 12°); pietra rosa polvere = +1 di intuizione."""
+        from dmcore import classe_armatura as CA
+        voci = CA.leggi("(+8 armatura, +5 scudo pesante +3, +2 Des, +4 scudo della fede, +1 pietra di Ioun rosa polvere)")
+        tipi = {v.testo.strip(): v.tipo for v in voci}
+        self.assertEqual(tipi["+4 scudo della fede"], "deviazione")
+        self.assertEqual(tipi["+1 pietra di Ioun rosa polvere"], "intuizione")
 
 
 if __name__ == "__main__":
