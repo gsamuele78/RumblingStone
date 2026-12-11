@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-11 | sistemi/dnd35/dati/gs.toml, Bestiario/… | R-245, blocco 2: l'archetipo Avanzato del PF1e vale +1 al grado di sfida, «Volt… |  |
+| 2026-12-11 | sistemi/dnd35/dati/gs.toml, Bestiario/… | R-245, blocco 2: l'archetipo Avanzato del PF1e vale +1 al grado di sfida; «Volt… | ✅ 124 → 121 non verificabili, 0 violazioni; [MS-0425](plans/MEMORIA-STORICA.md) |
 | 2026-12-11 | Bestiario/ (4 schede: sacerdotessa drow… | R-218, lotto F, build legali: sacerdotessa e trickster erano falsi scarti (tale… | ✅ 128 → 124 non verificabili; Thayan knight e blue psion restano: creature e prestigio non SRD senza dati (R-245) |
 | 2026-12-11 | scripts/dmcore/prestigio.py, scripts/ve… | R-244, prestigi: la scheda può dichiarare come ha soddisfatto i requisiti non n… | ✅ 134 → 128 non verificabili; restano 4 «gradi» di prestigio (schede senza riga delle abilità) |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-252, le razze dell'ARG con dati mancanti | R-252: lo svirfneblin ha 20 piedi dal «Base Speed» Slow della sua scheda di razza (movimento.toml 36 razze, 0 schede in più sul repo); i linguaggi di 16 razze… |
