@@ -4554,7 +4554,7 @@ repo scritto con altre parole.
 - **Aperte:** i cinque nodi dei residui.
 
 
-### MS-0410 · 2026-12-10 · R-219: il titolo che è il nome di una creatura dà la base per il dado degli attacchi naturali
+### MS-0387 · 2026-12-10 · R-219: il titolo che è il nome di una creatura dà la base per il dado degli attacchi naturali
 
 - **Data:** 2026-12-10
 - **PR:** —
