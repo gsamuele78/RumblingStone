@@ -102,6 +102,10 @@ Il seguito di R-139 (tre pezzi; solo l'hook, e solo in modalità «soglia», scr
                            l'id o l'ondata non esistono. Il registro è solo in coda (jsonl).
   --colloca-esiti [--json] la percentuale di collocazioni automatiche giuste (proposta contro ondata scelta, solo con esito noto),
                            le card e i senza esito; la riga per il riepilogo del lunedì (job `lunedi` di piano.yml).
+  --visto NODO PR SHA CHI  scrive [x] e Visto; se il nodo ha `Collocato-da: hook C-…` registra da solo l'ondata davvero scelta (la
+                           radice dei suoi Padre) per quell'id, come `--colloca-esito`: idempotente, muto se manca il registro
+                           o l'id, mai bloccante. `--check` boccia un nodo `Collocato-da` senza la sua riga in
+                           `plans/colloca-esiti.jsonl` (il thread la committa col nodo; `.gitattributes`: `merge=union`).
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
@@ -2006,6 +2010,44 @@ def registra_esito_colloca(radice: Path, i: str, ondata: str, oggi: str) -> bool
     return True
 
 
+def colloca_senza_riga(punti: list[dict], radice: Path) -> list[str]:
+    """Gli errori di `--check` per i nodi `Collocato-da: hook C-…` la cui collocazione non è in `plans/colloca-esiti.jsonl`:
+    il thread che ha ricevuto il nodo committa anche la riga del registro, nella sua PR (R-139). Una sola riga di collocazione
+    basta (un esito da solo no: l'id deve avere la sua `richiesta`)."""
+    visti = {r["id"] for r in _leggi_registro_colloca(radice) if "richiesta" in r}
+    errori = []
+    for p in punti:
+        m = re.search(r"\bhook (C-[0-9a-f]+)", p["campi"].get("Collocato-da", ""))
+        if m and m.group(1) not in visti:
+            errori.append(f"{p['id']}: Collocato-da {m.group(1)} non ha la sua riga in {REGISTRO_COLLOCA}: "
+                          "committa il registro insieme al nodo (l'hook scrive tutti e due nel checkout)")
+    return errori
+
+
+def esito_al_visto(radice: Path, nuovo_testo: str, nodo: str, oggi: str) -> str | None:
+    """Quando un nodo con `Collocato-da: hook C-…` riceve il Visto, registra l'ondata davvero scelta (la radice dei suoi
+    Padre) per quell'id, così `--colloca-esiti` conta senza lavoro a mano. Dà l'ondata registrata, o None se non c'era niente
+    da fare: nodo senza `Collocato-da`, registro o id mancanti, esito già uguale. Non solleva MAI: il Visto non dipende da qui."""
+    try:
+        punti = leggi(nuovo_testo)
+        per_id = {p["id"]: p for p in punti}
+        n = per_id.get(nodo)
+        m = re.search(r"\bhook (C-[0-9a-f]+)", n["campi"].get("Collocato-da", "")) if n else None
+        if not m:
+            return None
+        ondata = radice_ondata(n, per_id, ondate_del_testo(nuovo_testo))
+        cid = m.group(1)
+        voci = [r for r in _leggi_registro_colloca(radice) if r["id"] == cid]
+        if not any("richiesta" in r for r in voci):
+            return None
+        ultimo = next((r["esito_reale"] for r in reversed(voci) if r.get("esito_reale")), None)
+        if ultimo == ondata:
+            return None
+        return ondata if registra_esito_colloca(radice, cid, ondata, oggi) else None
+    except Exception:  # noqa: BLE001 - il Visto non si ferma per un registro rotto
+        return None
+
+
 def esiti_colloca(radice: Path) -> dict:
     """La percentuale di collocazioni automatiche giuste: la proposta contro l'ondata davvero scelta (ultimo esito per id).
     Conta solo quelle con l'esito noto; le card sono a parte (la consigliata coincide con la scelta?)."""
@@ -2332,7 +2374,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--diff-nodo", nargs=3, metavar=("BASE", "TESTA", "NODO"), help="file base e testa del piano e nodo dichiarato")
     ap.add_argument("--main", default=None, metavar="FILE",
                     help="con --diff-nodo: il piano di main; i nodi uguali a main sono arrivati da lì (riallineo, ADR-0169)")
-    ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge)")
+    ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge); registra anche l'esito di una collocazione dell'hook")
     ap.add_argument("--promozioni", action="store_true", help="chi può salire di canale e perché no (ADR-0099)")
     ap.add_argument("--proponi", default=None, metavar="NODO", help="scrive Promozione: oggi sul nodo pronto (la PR di promozione)")
     ap.add_argument("--corse", type=int, default=None, help="corse verdi su main, per la promozione a stable")
@@ -2466,6 +2508,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         f.write_text(nuovo, encoding="utf-8")
         print(f"{nodo} è [x] con Visto #{pr}")
+        scelta = esito_al_visto(RADICE, nuovo, nodo, oggi.isoformat())
+        if scelta:
+            print(f"{nodo}: esito della collocazione registrato, ondata {scelta} ({REGISTRO_COLLOCA})")
         return 0
     if a.promozioni or a.proponi:
         r = promozioni(punti, oggi, a.corse, {x.strip() for x in a.blocchi.split(",") if x.strip()})
@@ -2618,6 +2663,7 @@ def main(argv: list[str] | None = None) -> int:
         print(mermaid(punti, ondate))
         return 1 if a.check and errori else 0
     if a.check:
+        errori = errori + colloca_senza_riga(punti, RADICE)
         for e in errori:
             print(f"ERRORE {e}")
         av = avvisi(punti)
