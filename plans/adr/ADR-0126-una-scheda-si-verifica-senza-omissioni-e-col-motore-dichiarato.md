@@ -1671,3 +1671,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** Lo svirfneblin prende 20 piedi dal «Base Speed» Slow della sua scheda di razza e dalla voce generica «Slow Speed» del PRD. I linguaggi restano fuori finché non c'è il nome di scheda delle lingue: il PRD non lo dà e un nome inventato darebbe falsi rilievi.
 
 **Conseguenze.** `movimento.toml` ha 36 razze; nessuna scheda del repo usa queste razze (0 schede in più). Le razze con lingua a scelta (changeling, suli, tiefling) restano non automatiche.
+
+### Addendum 2026-12-11: il carico PF1e (nodo R-254)
+
+**Contesto.** R-248 aveva lasciato il carico come residuo: il PRD lo ha, il repo no, e nessuna scheda lo dichiara.
+
+**Decisione.** Il plugin `pf1e` ha `carico.toml`, scritto dal Core Rulebook, e `dmcore/carico.py` calcola limiti, categoria ed effetti. I limiti per taglia sono frazioni esatte. Il 3.5 non ha il dato e non cambia.
+
+**Conseguenze.** Il carico è disponibile a chi costruisce un PG o una cavalcatura; il giudizio sulle schede e la somma dei pesi restano fuori finché una scheda non li chiede.

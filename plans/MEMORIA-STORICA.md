@@ -5107,3 +5107,17 @@ repo scritto con altre parole.
 - **Decisioni:** (1) solo il critico dell'SRD, nessun altro numero cambia. (2) Le pagine .html del modulo seguono i .md, perché ne ripetono il testo.
 - **Verifica:** `verifica_scheda.py` sulla cartella: 0 violazioni (prima 5); `validate_standalone.py` verde.
 - **Questioni aperte:** nessuna.
+
+### MS-0428 · 2026-12-11 · R-254: il carico PF1e dal Core Rulebook, con i limiti per Forza e taglia
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-254
+- **Temi:** pf1e carico encumbrance carrying-capacity dmcore
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0»; richiesta di Jfs dell'11/12 «regole finite», il carico serve a ogni PG; residuo di R-248.
+- **Testo:** il Core Rulebook PF1e (`book-cr.db`) ha la tabella «Carrying Capacity» (Forza 1-29, carico leggero, medio e pesante), «+10 ×4» oltre 29, i moltiplicatori per taglia di bipedi (Fine 1/8 … Colossal ×16) e quadrupedi (Fine 1/4 … Colossal ×24, Medio ×1-1/2), gli effetti del carico medio e pesante (Des massima +3 e +1, prova -3 e -6, corsa ×4 e ×3) e la regola per sollevare (il doppio da terra) e trascinare (il quintuplo). `estrai_carico_pf1e.py` li scrive in `sistemi/pf1e/dati/carico.toml`; `dmcore/carico.py` dà `limiti`, `categoria`, `effetti` (con la velocità ridotta di `movimento.ridotta`) e `sollevare`.
+- **Decisioni:** (1) i limiti per taglia restano frazioni esatte: il PRD non dà un arrotondamento. (2) Il 3.5 non ha `carico` nei dati e le funzioni tornano None, quindi non cambia (la tabella SRD 3.5 è la stessa, ma non è nel plugin). (3) Nessuna scheda dichiara un carico: il giudizio di `verifica_scheda` e la somma dei pesi dell'equipaggiamento restano fuori.
+- **Verifica:** `test_carico_pf1e.py` (righe 1, 10, 18, 29, Forza 34 e 44, taglie, quadrupedi, soglie, effetti, sollevare); `estrai_carico_pf1e.py --check` a 0.
+- **Esito del regolista a freddo:** non fatto: il file è l'estrazione diretta della tabella e il test ne riscontra le righe.
+- **Questioni aperte:** il carico scritto in una scheda e il peso dell'equipaggiamento, se una scheda li chiede.
