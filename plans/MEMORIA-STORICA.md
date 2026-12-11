@@ -5152,7 +5152,7 @@ repo scritto con altre parole.
 - **Esito del regolista a freddo:** non fatto: il file è l'estrazione diretta della tabella e il test ne riscontra le righe.
 - **Questioni aperte:** il carico scritto in una scheda e il peso dell'equipaggiamento, se una scheda li chiede.
 
-### MS-0432 · 2026-12-11 · R-232: i DEF degli archi non si spostano, hanno un manifest e un pacchetto generato
+### MS-0431 · 2026-12-11 · R-232: i DEF degli archi non si spostano, hanno un manifest e un pacchetto generato
 
 - **Data:** 2026-12-11
 - **PR:** #786
@@ -5164,4 +5164,4 @@ repo scritto con altre parole.
 - **Decisioni:** (1) nessun percorso esistente cambia; (2) il pacchetto di un DEF non si chiama «stand-alone»; (3) il nodo parte solo con il via del coordinatore. (4) L'inventario `inventory_inferred --check` è rosso anche su main (58 contro baseline 47): il passo è non bloccante (`continue-on-error`) e non è di questa PR; la baseline non è stata toccata.
 - **Misura:** con il nodo il test `test_colloca_misura_sul_piano_vero` falliva (scarto 1,9 su Platt a, soglia 1,5; su main senza il nodo 1,3): `PLATT_A, PLATT_B` da 6,7 e -2,5 a 8,6 e -3,2, rimisurati con `--colloca-misura` su 196 nodi; `test_piano_ripresa.py` 188 passati, 7 saltati.
 - **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md` (nodo R-232) · `scripts/piano_ripresa.py` (costanti Platt) · analisi in `/mnt/project-files/struttura-archi-def-2026-12-09/ANALISI.md`
-- **Questioni aperte:** non verificato se `validate_modules.py` e `adozioni_in_attesa.py` reggono un `*.def.json` (primo passo dell'audit del nodo). Il numero MS-0432 è quello indicato dal coordinatore: da riverificare al merge se la #833 cambia l'ordine.
+- **Questioni aperte:** non verificato se `validate_modules.py` e `adozioni_in_attesa.py` reggono un `*.def.json` (primo passo dell'audit del nodo). Il numero MS-0431 è provvisorio (il coordinatore ha assegnato MS-0432, perché la #833 prende lo 0431): rinumerare a 0432 dopo il merge della #833; da riverificare al merge se la #833 cambia l'ordine.
