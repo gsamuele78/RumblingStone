@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-252, le razze dell'ARG con dati mancanti | R-252: lo svirfneblin ha 20 piedi dal «Base Speed» Slow della sua scheda di razza (movimento.toml 36 razze, 0 schede in più sul repo); i linguaggi di 16 razze… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-251, le difese PF1e che restano | R-251: su tutto il repo nessuna scheda ha difese non verificabili (0 voci `difese` fra violazioni e non verificabili); le difese PF1e scritte nel repo sono que… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-250, impugnatura e Forza a distanza delle armi PF1e dei libri | R-250: le armi PF1e dei libri senza impugnatura scendono da 17 a 3 (il primo gruppo di ogni tabella era nella cella di testa) e le cinque armi pesanti della Te… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-249, nomi italiani di talenti mitici e incantesimi PF1e | R-249: 159 talenti mitici PF1e hanno il nome italiano di Golarion Insider (pagina salvata a mano), 8 incantesimi con la barra lo trovano nel lessico che già c'… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | scripts/piano_ripresa.py · scripts/test… | R-139, seguito: risposta di Jfs alla card sull'hook, che ora scrive il nodo nel… | 🟡 la precisione di almeno 0,80 non è dimostrata (IC95 sotto); non visto che il modello usi `additionalContext`; hook da rigenerare con `claude-progetto.sh` (di… |
 | 2026-12-10 | scripts/piano_ripresa.py · .claude/sett… | R-139, seguito: l'hook `--hook-prompt` (UserPromptSubmit) suggerisce ondata, ti… | 🟡 la card di Jfs sull'hook è senza risposta: oggi solo suggerisce, non è una decisione presa; hook non provato in un thread Claude Code vero; nell'hook solo il… |
 | 2026-12-10 | scripts/piano_ripresa.py | R-139: `--colloca`, `--colloca-misura`, `--colloca-modo`, `--serie` e… | 🟡 sulle prime 15 parole della Chiusura il completo non è distinguibile dal base (+0,009, IC95 [−0,026; +0,044]) e la soglia non si trasferisce (0,36 contro 0,4… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-233, i nomi italiani delle armi PF1e | R-233: 80 armi PF1e dei libri hanno il nome italiano di Golarion Insider (pagine salvate a mano), abbinato per firma numerica e con la fonte su ogni voce;… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 421 voci, l'ultima MS-0421 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 422 voci, l'ultima MS-0422 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

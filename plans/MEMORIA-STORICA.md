@@ -4976,7 +4976,21 @@ repo scritto con altre parole.
 - **Verifica:** `test_difese_pf1e.py` verde; misura sul repo raggruppata per `verifica`: 0 voci `difese`.
 - **Esito del regolista a freddo:** non fatto: nessun dato cambia.
 - **Questioni aperte:** se una scheda PF1e nuova scrive un elementale, un tiefling o un aasimar, il lettore di difese va esteso a sottotipi e resistenze di razza.
-### MS-0420 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, in due modi: base (BM25 e Naive Bayes, stdlib) e completo (dieci voti standard, unstable)
+
+### MS-0420 · 2026-12-11 · R-252: lo svirfneblin ha la velocità, i linguaggi delle razze ARG restano fuori
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-252
+- **Temi:** pf1e razze arg movimento linguaggi svirfneblin
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», elenco del coordinatore dell'11/12 01:59, settimo punto («razze ARG con dati mancanti»).
+- **Testo:** i «Racial Traits» dello svirfneblin non hanno una voce di velocità; la sua scheda di razza (race builder, book-arg.db) scrive «Base Speed Slow», e la voce generica «Slow Speed» dice «base speed of 20 feet». `razze_arg_pf1e.py` ora legge la qualità dalla scheda e il numero dalla voce generica: `movimento.toml` passa da 35 a 36 razze. Lo svirfneblin è Piccolo e gnomo, quindi l'armatura lo rallenta come al gnomo (20).
+- **Decisioni:** (1) velocità dal PRD, non inventata. (2) I linguaggi di 16 razze restano fuori: il PRD li dà, ma i nomi di scheda di Aquan, Auran, Ignan, Terran, Abyssal, Aboleth e delle lingue di razza non sono nel repo, e senza il nome una scheda scritta in italiano darebbe falsi rilievi; changeling, suli e tiefling hanno una scelta. (3) Nessuna scheda del repo nomina queste razze: 0 schede in più.
+- **Verifica:** `--check` dei tre estrattori a 0; test velocita, mdl, linguaggi e riferimento verdi (23).
+- **Esito del regolista a freddo:** non fatto: cambia una sola velocità, derivata da due voci del PRD, e nessuna scheda la usa.
+- **Questioni aperte:** per i linguaggi servono i nomi di scheda delle lingue (in italiano da Golarion o dal wiki), da fissare con Jfs se una scheda di quelle razze entra nel repo.
+### MS-0421 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, in due modi: base (BM25 e Naive Bayes, stdlib) e completo (dieci voti standard, unstable)
 
 - **Data:** 2026-12-10
 - **PR:** #789
@@ -5019,7 +5033,7 @@ repo scritto con altre parole.
 - **Limiti del seguito:** non è visto che il modello USI l'`additionalContext`; il `.claude/settings.json` del repo non è letto dalla sessione headless e gli hook arrivano da `~/.claude/settings.json`, generato da `claude-progetto.sh` all'avvio del container, quindi va rigenerato dopo la modifica (anche per i thread nuovi finché la PR non è su main), e il difetto di `claude-progetto.sh` non è corretto (fuori perimetro); nei thread di progetto il primo messaggio arriva come riga `isMeta` (ADR-0153) e l'hook scatta sul primo messaggio digitato dopo; su richieste in linguaggio naturale a 0,60 scrive di rado (due prove, fiducia 0,39-0,41, nessuna scrittura); il corpus è il piano stesso; l'R-nnn libero non vede le PR aperte (la CI prende l'id doppio); il completo non è misurato a 0,60; il registro si sporca nel checkout del thread e arriva su main solo se qualcuno lo committa (chi, da decidere); nessuno chiama `--colloca-esito` da sé alla nascita del nodo (aggancio in `--visto` o nella sveglia, lavoro separato); le probabilità delle opzioni non consigliate nella card sono stime non validate; i nomi propri in chiaro nella richiesta breve restano.
 - **Aperte:** l'hook provato in un thread autenticato (che l'agente usi la collocazione), il registro alimentato da sé e portato su main, e la rigenerazione degli hook con `claude-progetto.sh`. La risposta di Jfs alla card c'è (10/12). Il completo resta unstable: per testing mancano la misura su richieste vere, con costanti per ciascuna serie, e l'ok del DM. Non misurati: i confini del tipo (espansione da 0,30, ramo nuovo sotto 0,10) per nessuno dei due modi, e il completo sui 58 nodi del 2/12. Il corpus è il piano stesso e le soglie sono scelte sulla stessa misura che le valuta. Nota per lo sviluppatore: il commento di `scripts/piano_ripresa.py` dice «circa quattro minuti per serie» per la misura del completo, la misura qui è circa 76 s; e `scripts/binari.py` descrive sentence-transformers come «terzo strato… ADR-0180 lo scarta», ora superato. Il nodo resta `[ ]` e senza Visto.
 
-### MS-0421 · 2026-12-10 · R-139: adozione in unstable delle dipendenze del modo completo di `--colloca`, con licenze lette, embedding compresi
+### MS-0422 · 2026-12-10 · R-139: adozione in unstable delle dipendenze del modo completo di `--colloca`, con licenze lette, embedding compresi
 
 - **Data:** 2026-12-10
 - **PR:** #789
@@ -5027,6 +5041,6 @@ repo scritto con altre parole.
 - **Nodo:** R-139
 - **Temi:** colloca dipendenze licenze sha256 unstable bm25s mapie sentence-transformers e5 minilm
 - **Origine:** nodo R-139, richiesta di Jfs di usare gli standard della community per il modo completo di `--colloca`. Dopo il banco, la richiesta chiede di adottare in unstable le librerie già provate.
-- **Testo:** licenze lette nei file LICENSE delle wheel (MIT per bm25s; BSD-3-Clause per mapie e scikit-learn; Apache-2.0 per sentence-transformers; BSD in stile PyTorch per torch) e nelle card dei modelli (MIT per e5-small, Apache-2.0 per MiniLM): tutte compatibili, nessuna da fermare. Versioni fissate: scikit-learn resta 1.9.1 (CI, ADR-0154); torch passa da `>=2.5` a `==2.15.0+cpu`; bm25s e mapie entrano in `requirements-completo.txt` come unstable, come spaCy; sentence-transformers entra come unstable. Nella prima versione di questa voce gli embedding erano «sospesi»; col modo completo (MS-0420) fanno parte dei dieci voti e sono adottati in unstable, senza promozione a testing.
+- **Testo:** licenze lette nei file LICENSE delle wheel (MIT per bm25s; BSD-3-Clause per mapie e scikit-learn; Apache-2.0 per sentence-transformers; BSD in stile PyTorch per torch) e nelle card dei modelli (MIT per e5-small, Apache-2.0 per MiniLM): tutte compatibili, nessuna da fermare. Versioni fissate: scikit-learn resta 1.9.1 (CI, ADR-0154); torch passa da `>=2.5` a `==2.15.0+cpu`; bm25s e mapie entrano in `requirements-completo.txt` come unstable, come spaCy; sentence-transformers entra come unstable. Nella prima versione di questa voce gli embedding erano «sospesi»; col modo completo (MS-0421) fanno parte dei dieci voti e sono adottati in unstable, senza promozione a testing.
 - **Misura:** sha256 delle wheel e dei pesi (e5 1a55775f…, MiniLM eaa086f0…), verificati scaricando i pesi: 470,6 MB ciascuno in circa 6 s. Dettagli in `plans/esperimenti/colloca-adozione-2026-12-10/MISURE.md`.
 - **Aperte:** hash dei transitivi da bloccare (A3 di AMBIENTE); promozione a testing del modo completo (misura su richieste vere e ok del DM). Chiuse dopo la prima stesura: la misura con scikit-learn 1.9.1 (è con quella che sono fatte le cifre del completo) e il codice di `--colloca` (`scripts/colloca_ml.py`). Costo del modo completo: circa 220 MB di wheel e 941 MB di pesi; circa 30 s a richiesta.
