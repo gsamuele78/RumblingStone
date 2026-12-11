@@ -4879,3 +4879,18 @@ repo scritto con altre parole.
 - **Verifica:** test in `test_armi_nomi_it_pf1e.py`, `test_danno_pf1e.py`, `test_danno.py`, `test_riferimento_plugin.py` verdi; `estrai_nomi_armi_pf1e.py --check` verde; nessuna scheda PF1e del repo usa i nomi (0 schede in più).
 - **Esito del regolista a freddo:** 80 firme su 80 confermate sul HTML e `--check` verde, nessun conflitto con le armi del Core; il riscontro sul PRD italiano Wyrd (solo APG) non trova errori di abbinamento. Divergenze di fonte dichiarate: Falcata ha critico 19-20/x3 in Golarion e nel PRD inglese, 19-20/×2 nel PRD italiano; «Mazzapicchio» è il nome di Golarion, il PRD italiano scrive «Mazzapizzico»; «Scissor» è l'inglese lasciato dal wiki; «Rasoio da Guerra» per sea-knife ha confidenza bassa; «Pistola» e «Fucile» sono parole comuni (il parser guarda le righe delle armi, il rischio di un aggancio in prosa è dichiarato).
 - **Questioni aperte:** 118 armi senza nome italiano; l'abbinamento per firma va riletto contro un manuale italiano; talenti e incantesimi («Nome Originale» del wiki) non entrano.
+
+### MS-0413 · 2026-12-11 · R-246: gli scudi PF1e nella riga della CA
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-246
+- **Temi:** pf1e scudi classe_armatura verifica_scheda monaco velocita
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», richiesta del coordinatore dell'11/12 01:59, primo punto («lettura degli scudi con la virgola nella CA, difetto del lettore»).
+- **Testo:** la tabella degli scudi PF1e ha chiavi con la virgola («shield, heavy steel») e valori dict (`ca`, `des_max`); `classe_armatura.tabelle` li dava al conto come dict (`TypeError`) e la scheda non li nominava mai in quella forma. Ora la tabella è letta come numeri, con i nomi in ordine di lettura e in italiano dal campo `it`, e i generici (`shield`, `scudo`, `heavy shield`, `scudo pesante` = pesante; `light shield`, `scudo leggero` = leggero). In `verifica_scheda` il dubbio «armatura senza nome» scatta se la CA non riconosce alcuna armatura (`categoria is None`), non solo se non riconosce nulla.
+- **Decisioni:** (1) il generico «shield» resta pesante come nel 3.5 e accetta il valore scritto +1 o +2 quando la scheda non dice leggero o pesante. (2) «light shield» e «scudo leggero» hanno la propria base, altrimenti un +3 sbagliato passava. (3) Il monaco con scudo riconosciuto è una violazione di velocità, non più un dubbio.
+- **Verifica:** `test_classe_armatura.py`, `test_velocita_pf1e.py`, `test_velocita.py`, `test_ca_velocita.py` verdi (52); su tutto il repo 143 schede, 5 violazioni (3.5) e 230 non verificabili, identici a main: 0 schede in più.
+- **Esito del regolista a freddo:** valori e 3.5 confermati, 3 errori veri: «light shield» cadeva nel generico (falso negativo), «+1 scudo pesante» accettato come atteso 1 (falso negativo), «+4 shield» senza asterisco dà violazione (falso positivo, come nel 3.5). I primi due corretti con alias e test; il terzo dichiarato. Non ha potuto riscontrare i valori sul PRD (nella cache manca il Core Rulebook).
+- **Questioni aperte:** valori degli scudi da rileggere sul Core Rulebook; «scudo di fede» letto come scudo; la pipeline non giudica le righe CA di `appendice_creature.md` del Giardino PF1e (formato a dossier), da capire in un nodo a parte.
+
