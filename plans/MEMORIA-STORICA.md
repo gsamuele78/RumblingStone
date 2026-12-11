@@ -5151,3 +5151,15 @@ repo scritto con altre parole.
 - **Verifica:** `test_carico_pf1e.py` (righe 1, 10, 18, 29, Forza 34 e 44, taglie, quadrupedi, soglie, effetti, sollevare); `estrai_carico_pf1e.py --check` a 0.
 - **Esito del regolista a freddo:** non fatto: il file è l'estrazione diretta della tabella e il test ne riscontra le righe.
 - **Questioni aperte:** il carico scritto in una scheda e il peso dell'equipaggiamento, se una scheda li chiede.
+
+### MS-0431 · 2026-12-11 · Visti di R-175, R-177, R-178, R-218, R-220 e R-244
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-175
+- **Temi:** visti piano-di-ripresa regole
+- **Origine:** richiesta del coordinatore dell'11/12 (il Visto di R-244 aspettava R-218 e R-220, che aspettavano R-178, che aspettava R-175 e R-177).
+- **Testo:** i sei nodi avevano i criteri veri su main e nessun Visto, perché le loro PR erano entrate senza «Chiude: sì». Visti scritti con `piano_ripresa.py --visto`, in catena: R-175 #724 (60a0eb32), R-177 #730 (0690f88f), R-178 #750 (36f24ff3, l'avvio: l'ADR-0126 era già «attuata (2026-12-10)» e nessuna PR lo chiude da sola, vale l'ultima che lo ha toccato), R-218 #825 (f0a1b071), R-220 #813 (817db844, l'ultima che ha toccato `test_ca_velocita.py`), R-244 #830 (88415fd8). Criteri calcolati con `stato_compito.py calcola --esegui`: 100% per tutti.
+- **Misura:** nessuna scheda cambia; i residui dichiarati di R-218 (flind, githyanki, orog e simili) e di R-220 sono nel nodo R-245.
+- **Non fatto:** nessun Visto per R-245 (blocchi 1 e 3 aperti).

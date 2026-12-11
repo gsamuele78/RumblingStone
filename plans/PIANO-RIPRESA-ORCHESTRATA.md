@@ -342,8 +342,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] i domini di Abbathor sono di Inganno o di Male · `! grep -qE "allineamento imperscrutabile|visione del vero|animare morti\* \(D\)|veleno\* \(D\)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*visione falsa\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*confusione\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*anti-individuazione\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md && grep -q "\*invisibilità\* (D)" Bestiario/villain/abbathor-cleric11-cr11.md`
     - [ ] la carta di Harbek ha la RD SRD di *giusto potere* · `! grep -q "6/male" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md" && grep -q "riduzione del danno 10/male" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
 
-- [ ] **R-175** Regole complete, lotto 11: parametro `motore`, variante `rumblingstone` e registro delle ibride
-  - Padre: D · Resp: thread di rilascio con `regolista` e `sviluppatore` · Dip: — · Dal: 2026-12-05 · Fonte: ADR-0126 (D-B, D-B-bis, D-B-ter), addendum del 2026-12-05; scelta di Jfs del 5/12 («completa i lotti che mancano») · Milestone: v1.2.0
+- [x] **R-175** Regole complete, lotto 11: parametro `motore`, variante `rumblingstone` e registro delle ibride
+  - Padre: D · Resp: thread di rilascio con `regolista` e `sviluppatore` · Dip: — · Dal: 2026-12-05 · Fonte: ADR-0126 (D-B, D-B-bis, D-B-ter), addendum del 2026-12-05; scelta di Jfs del 5/12 («completa i lotti che mancano») · Milestone: v1.2.0 · Visto: #724 · 60a0eb32 · 2026-12-11 · claude
   - Chiusura: `verifica_scheda.py` e il server MCP accettano `motore` = srd35 | dnd35 | pf1e | rumblingstone; con il motore vincolato un elemento di un altro sistema è una violazione; la variante `rumblingstone` sceglie il più forte per elemento intero e scrive il sistema sulla scheda; le forme ibride stanno in il file `ibride.toml` della variante (da creare) e una non registrata è una violazione anche nella variante. Misura prima e dopo sul Bestiario.
   - Misura: `python3 scripts/verifica_scheda.py --motore pf1e Bestiario/mostri/ --json` e il confronto con main dichiarati nella PR; `python3 -m pytest -q scripts/tests/test_verifica_scheda.py` passa con i test nuovi.
   - Criteri:
@@ -357,8 +357,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Criteri:
     - [ ] i sottosistemi hanno i dati in `sistemi/` e la misura dei plugin resta a soglia piena · `python3 scripts/riscontro_srd.py scarica && python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check`
 
-- [ ] **R-177** Regole complete, lotto 10: PF1e completo da aonprd
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-175 · Dal: 2026-12-05 · Fonte: ADR-0126; fonte raggiungibile aonprd.com (OGL) · Milestone: v1.2.0
+- [x] **R-177** Regole complete, lotto 10: PF1e completo da aonprd
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-175 · Dal: 2026-12-05 · Fonte: ADR-0126; fonte raggiungibile aonprd.com (OGL) · Milestone: v1.2.0 · Visto: #730 · 0690f88f · 2026-12-11 · claude
   - Dipendenza da R-176 tolta il 2026-12-09 per decisione del coordinatore: R-176 tocca i dati dei sottosistemi in `sistemi/` e R-177 quelli del plugin `pf1e` (`prezzi.toml`, misura), file diversi, quindi i due lotti vanno in parallelo; restano i conflitti attesi solo su piano e CHANGELOG.
   - Chiusura: ogni libro PF1e di aonprd che una scheda può citare ha i suoi dati nel plugin `pf1e` con fonte e riscontro; i prezzi PF1e sono nelle tabelle; le voci senza fonte sono dichiarate.
   - Misura: `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` esce 0 sul PF1e esteso; copertura prima e dopo nella PR.
@@ -430,15 +430,15 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] 80 nomi italiani delle armi PF1e dei libri, ognuno con la sua fonte e un'arma sola, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_armi_nomi_it_pf1e.py`
   - Residui dichiarati (10/12): 118 armi restano senza nome italiano (firme ambigue, 28 della Tecnologia assenti dal wiki, 4 col dado «Special», varianti dell'ARG); l'abbinamento per firma è un'ipotesi misurata, non un rimando del sito; le pagine non sono nel repo, quindi il `--check` si fa solo con la cartella salvata a mano; i nomi italiani di talenti e incantesimi (colonna «Nome Originale» del wiki) non entrano; due divergenze di fonte e un nome non tradotto («Scissor») sono dichiarati in MS-0409.
 
-- [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
-  - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-175, R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
+- [x] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
+  - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-175, R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0 · Visto: #750 · 36f24ff3 · 2026-12-11 · claude
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.
   - Misura: `python3 scripts/validate_docs.py` e `python3 scripts/milestone_pronte.py --json` senza criteri falsi per il programma delle regole.
   - Criteri:
     - [ ] l'ADR-0126 passa ad «attuata» · `grep -q "Stato\*\*: attuata" plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
 
-- [ ] **R-218** Regole complete: il grado di sfida delle razze e dei modelli fuori dalla fonte si ricostruisce
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+- [x] **R-218** Regole complete: il grado di sfida delle razze e dei modelli fuori dalla fonte si ricostruisce
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0 · Visto: #825 · f0a1b071 · 2026-12-11 · claude
   - Chiusura: entrano nei dati della razza il dado vita e il grado di partenza di abishai, flind, naga d'ossa, githyanki, orog, myconid e razorfiend, con una sola fonte dichiarata se non c'è la seconda; le schede senza composizione dei dadi vita restano non verificabili e si elencano a Jfs, che decide se si correggono. Contesto: 65 schede del Bestiario hanno il grado di sfida non verificabile: razza senza dado vita noto (githyanki, orog, myconid, razorfiend, cultisti), composizione dei dadi vita non scritta, modello o avanzamento.
   - Misura: `verifica_scheda.py Bestiario --json`: i non verificabili `numero.gs` scendono da 65 e il numero nuovo è scritto nella PR; violazioni dichiarate prima e dopo.
   - Criteri:
@@ -451,8 +451,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Criteri:
     - [ ] il dado degli attacchi naturali coi modelli è giudicato · `python3 -m pytest -q scripts/tests/test_danno_naturale.py`
 
-- [ ] **R-220** Regole complete: la CA, la velocità e i prestigi che il verificatore non legge
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+- [x] **R-220** Regole complete: la CA, la velocità e i prestigi che il verificatore non legge
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0 · Visto: #813 · 817db844 · 2026-12-11 · claude
   - Chiusura: la CA con voci non riconosciute e la velocità ridotta dall'armatura si giudicano o si dichiarano non verificabili con il motivo; i requisiti di prestigio non numerici restano a Jfs. Contesto: 26 righe di CA senza voci elencate, 10 velocità con armatura e più righe di CA, 10 requisiti di prestigio che non si riducono a un numero (speciali, gradi, allineamento).
   - Misura: `verifica_scheda.py Bestiario --json`: `numero.CA`, `numero.velocita` e `prestigio.*` non verificabili scendono da 26, 10 e 10; numeri nuovi nella PR.
   - Criteri:
@@ -1352,8 +1352,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] Nelle 24 ore dopo il merge i riallinei uniti sono meno dei 14 del 10/12, a parità di merge del piano
     - [ ] A coda vuota, dopo un ciclo del job, `piano_ripresa.py --aggiorna-readme` su main non lascia diff
 
-- [ ] **R-244** Regole complete: gli stivali di velocità e i requisiti dei prestigi che il verificatore non legge, con i dati SRD
-  - Padre: D · Canale: unstable · Resp: `regolista`, `integratore-dm`, `autore-documenti` · Dip: R-218, R-220 · Dal: 2026-12-11 · Fonte: coordinatore 11/12 01:10, richiesta di Jfs del 10/12 («finiamo prima i non verificabili») · Budget: 20 · Milestone: v1.3.0
+- [x] **R-244** Regole complete: gli stivali di velocità e i requisiti dei prestigi che il verificatore non legge, con i dati SRD
+  - Padre: D · Canale: unstable · Resp: `regolista`, `integratore-dm`, `autore-documenti` · Dip: R-218, R-220 · Dal: 2026-12-11 · Fonte: coordinatore 11/12 01:10, richiesta di Jfs del 10/12 («finiamo prima i non verificabili») · Budget: 20 · Milestone: v1.3.0 · Visto: #830 · 88415fd8 · 2026-12-11 · claude
   - Chiusura: `_velocita_di_una_scheda` conosce gli stivali che aggiungono 3 m (falcata e balzo) e i requisiti dei prestigi con speciali e gradi sono letti dai dati SRD con la fonte dichiarata, senza eccezioni. Contesto: Emissario e Ushgar restano non verificabili per gli stivali; i prestigi non verificabili sono 10 (speciali 6, gradi 4). Se un numero della scheda sta sopra la regola, la scheda si rifà a build legale, non si dichiara un'eccezione.
   - Misura: `verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.velocita` e `prestigio.*` scendono dai conti di oggi, 0 violazioni prima e dopo; numeri nuovi nella PR.
   - Criteri:
