@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-251, le difese PF1e che restano | R-251: su tutto il repo nessuna scheda ha difese non verificabili (0 voci `difese` fra violazioni e non verificabili); le difese PF1e scritte nel repo sono que… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-250, impugnatura e Forza a distanza delle armi PF1e dei libri | R-250: le armi PF1e dei libri senza impugnatura scendono da 17 a 3 (il primo gruppo di ogni tabella era nella cella di testa) e le cinque armi pesanti della Te… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-249, nomi italiani di talenti mitici e incantesimi PF1e | R-249: 159 talenti mitici PF1e hanno il nome italiano di Golarion Insider (pagina salvata a mano), 8 incantesimi con la barra lo trovano nel lessico che già c'… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-248, carico e peso, e gli scudi PF1e sul PRD | R-248: nessuna scheda del repo dichiara un carico o un peso, quindi non si aggiunge una tabella senza chi la legga; il Core Rulebook è in cache (`book-cr.db`)… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-247, le 70 creature PF1e senza velocità a terra | R-247: le 70 creature base PF1e senza `vel` hanno nel PRD solo velocità di volo (48), nuoto (21) o entrambe (1): non camminano, quindi non c'è un numero da agg… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-246, gli scudi PF1e nella riga della CA | R-246: la CA delle schede PF1e riconosce gli scudi del PRD («shield, heavy steel», «heavy steel shield», «scudo pesante di acciaio»; leggero +1, pesante +2, to… |
+| 2026-12-11 | scripts/verifica_scheda.py, scripts/tes… | R-244, lotto E, stivali: il verificatore conosce gli stivali della falcata e de… | ✅ 136 → 134 non verificabili; i prestigi (6 speciali, 4 gradi) restano non verificabili: sono requisiti non numerici o schede senza riga delle abilità |
 | 2026-12-10 | Bestiario/mostri/monaco-pugno-del-desti… | R-228, seguito: la CA del monaco scrive le sue voci (+2 Des, +2 Sag, +2 bonus d… | ✅ 0 violazioni; 7 CA con esito regola |
-| 2026-12-10 | Bestiario/mostri/razorfiend-green-cr9.m… | R-228: i razorfiend verde, blu, rosso e blackspawn alfa ripartono dal blocco de… | ✅ 0 violazioni; 3 voci di CA e velocità chiuse |
-| 2026-12-10 | scripts/riscontro_libro.py, sistemi/dnd… | R-228, ADR-0182: danno dei colpi e GS si chiudono dalla ricetta (dado del libro… | ✅ 206 → 203 non verificabili; 16 schede nel registro; 2 scarti veri da decidere (razorfiend-green-cr9, rethmar-militia-cr05) |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-242, scenari di Rethmar: `state.yaml` e `state.md` alle cifre ricalcolate di… | Scelta di Jfs su card del 10/12. Dossier del DM rigenerato con `dm.py dossier`. ✅ |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-126: Visto di R-126 (PR #685, 79091bad) a mano; Jfs ha scelto il 9/12 su card… | Nessun codice toccato: `stato_compito.py calcola R-126 --esegui` dà 100% (3/3) su main 3855eff7; il job `visto` non l'aveva scritto perché la #685 aveva il nod… |
-| 2026-12-10 | Bestiario/ (4 schede: Zin'thara, mago r… | R-218, build legali al GS: Zin'thara Mago 10/Danzatrice delle Ombre 2 (47 pf, V… | ✅ 4 schede; GS di Zin'thara ricostruito (restano non verificabili le abilità del Danzatore delle Ombre) |
-| 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
-| 2026-12-10 | Bestiario/mostri/loxo-shaman6-cr7.md (1… | R-218, scarti del gruppo B: i TS dello sciamano loxo alzati al valore della reg… | ✅ 1 scheda; il GS si ricostruisce |
-| 2026-12-10 | Bestiario/ (4 schede) | R-218, gruppo D: la prosa tolta dalle righe di talenti e incantesimi e portata… | ✅ 4 schede su 8; restano i nomi italiani senza due fonti (R-227) |
-| 2026-12-10 | Bestiario/mostri/ (10 schede) | R-218, gruppo C: le voci della CA scritte in dieci schede su venti dove la somm… | ✅ 10 schede su 20; 10 senza somma che torni o con fonte non SRD |
-| 2026-12-10 | Bestiario/villain/Ghaurush_Cenerevento/… | R-218, gruppo B: «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontr… | ✅ 1 scheda su 20; 9 con scarti da decidere, 10 senza composizione scritta |
-| 2026-12-10 | Bestiario/ (3 schede) | R-218, gruppo A: «(human)» nel tipo di thayan-heavy-infantry, teschio-nero-comm… | ✅ 3 schede su 10 del gruppo A; druid-bear-ally tolta (in forma d'orso la velocità è quella dell'animale, la razza la sbaglierebbe); 1 con violazione da decider… |
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-233, i nomi italiani delle armi PF1e | R-233: 80 armi PF1e dei libri hanno il nome italiano di Golarion Insider (pagine salvate a mano), abbinato per firma numerica e con la fonte su ogni voce;… |
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-231, RI, RD e immunità dei tipi PF1e | R-231: il plugin `pf1e` ha la RI di drow e svirfneblin, il Diamond Soul del monaco, la RD del barbaro dal 7° e le immunità dei tipi (con il sanguinamento di co… |
+| 2026-12-10 | Bestiario/villain/ (Zarim, Il Collezion… | R-218, lotto C, dadi dei danni naturali: la base nella riga `**Source**` (Zarim… | ✅ 138 → 136 non verificabili; i dadi per creatura non hanno tabella generale, il lotto copre solo le due schede |
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-230, le razze dell'Advanced Race Guide PF1e | R-230: il plugin `pf1e` riconosce le 29 razze dell'Advanced Race Guide con tipo, `mdl = 0` (il PRD non ha modificatore di livello), velocità e, dove il testo l… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 403 voci, l'ultima MS-0403 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 420 voci, l'ultima MS-0420 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

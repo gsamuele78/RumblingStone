@@ -404,7 +404,31 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Misura: `python3 -m pytest -q scripts/tests/test_linguaggi_pf1e.py scripts/tests/test_linguaggi.py`; `estrai_linguaggi_pf1e.py --check`; 0 violazioni su tutto il repo.
   - Criteri:
     - [x] i linguaggi PF1e di razza e classe si giudicano col PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_linguaggi_pf1e.py`
-  - Residui dichiarati (10/12): le razze fuori dal Core (aasimar, tiefling, orchi, goblin e le altre dell'Advanced Race Guide) restano non verificabili finché non hanno un modificatore di livello (R-225); i linguaggi a scelta per l'Intelligenza alta non sono automatici e non si giudicano; nel repo nessuna scheda PF1e di una razza del Core ha oggi una riga dei linguaggi, quindi il guadagno misurato è 0 schede.
+  - Residui dichiarati (10/12): le razze fuori dal Core (aasimar, tiefling, orchi, goblin e le altre dell'Advanced Race Guide) restano non verificabili finché non hanno un modificatore di livello (R-230); i linguaggi a scelta per l'Intelligenza alta non sono automatici e non si giudicano; nel repo nessuna scheda PF1e di una razza del Core ha oggi una riga dei linguaggi, quindi il guadagno misurato è 0 schede.
+
+- [ ] **R-230** `verifica_scheda` riconosce le 29 razze dell'Advanced Race Guide del PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-224 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (book-arg.db: «<Razza> Racial Traits» delle 29 razze oltre il Core) · Milestone: v1.2.0
+  - Chiusura: il plugin `pf1e` ha `mdl.toml` (tipo di creatura e nome con cui una scheda scrive la razza), e `movimento.toml` e `linguaggi.toml` coprono anche le razze dell'Advanced Race Guide, tutto scritto da estrattori con `--check`. Il PRD PF1e non ha il modificatore di livello (l'unico «level adjustment» è in una metamagia): le razze dell'ARG sono per un personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0`.
+  - Misura: `python3 -m pytest -q scripts/tests/test_mdl_pf1e.py scripts/tests/test_velocita_pf1e.py scripts/tests/test_linguaggi_pf1e.py`; `estrai_mdl_pf1e.py --check`; stesse 5 violazioni di main su tutto il repo (3.5, abbazia).
+  - Criteri:
+    - [x] le razze dell'ARG hanno tipo, velocità e linguaggi dal PRD e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_mdl_pf1e.py`
+  - Residui dichiarati (10/12): la velocità dello svirfneblin e i linguaggi di 16 razze (a scelta o non scritti nel file) non entrano; la resistenza agli incantesimi e la riduzione del danno razziali sono di R-231; il tiefling e le altre razze con tratti a scelta non si giudicano nei tratti.
+
+- [ ] **R-231** `verifica_scheda` giudica RI, RD e immunità dei tipi delle schede PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-230 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (book-arg: «Spell Resistance» di drow e svirfneblin; book-cr: «Diamond Soul», «Damage Reduction» del barbaro; book-b1: «Traits» dei tipi) · Milestone: v1.2.0
+  - Chiusura: il plugin `pf1e` ha `difese.toml` scritto da un estrattore con `--check`, e `verifica_scheda` giudica come nel 3.5 la RI di razza (drow 6, svirfneblin 11, più i livelli di classe), il monaco (livello + 10 dal 13°), la RD del barbaro (1/— dal 7°, +1 ogni tre livelli) e le immunità del tipo (con il sanguinamento in più per costrutti e non morti).
+  - Misura: `python3 -m pytest -q scripts/tests/test_difese_pf1e.py scripts/tests/test_difese.py`; `estrai_difese_pf1e.py --check`; su tutto il repo le stesse 5 violazioni di main.
+  - Criteri:
+    - [x] RI, RD e immunità PF1e si giudicano col PRD e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_difese_pf1e.py`
+  - Residui dichiarati (10/12): la RI dei mostri (azer, rakshasa e simili) e le immunità del tipo elementale non entrano, perché il PRD le dà scheda per scheda; le resistenze a energia di razza (aasimar, tiefling…) e la RI condizionata di aasimar e nano non si giudicano; nel repo nessuna scheda PF1e ha oggi un caso di questi, quindi il guadagno misurato è 0 schede.
+
+- [ ] **R-233** `verifica_scheda` legge anche i nomi italiani delle armi PF1e dei libri
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-224 · Dal: 2026-12-10 · Fonte: ADR-0126; Golarion Insider, tabelle «Armi» e «Armi da Fuoco» (pagine salvate a mano da Jfs il 10/12: il sito ha un controllo anti-bot) · Milestone: v1.2.0
+  - Chiusura: `armi_nomi_it.toml` dà il nome italiano a 80 delle 198 armi di `armi_manuali.toml`, con la fonte su ogni voce, scritto da `estrai_nomi_armi_pf1e.py` con `--check`; solo il nome italiano e la corrispondenza numerica, nessun testo copiato. L'abbinamento è per firma (costo, danno Piccola e Media, critico, gittata) e vale solo se univoco; `dmcore.danno` aggiunge i nomi alla tabella delle armi.
+  - Misura: `python3 -m pytest -q scripts/tests/test_armi_nomi_it_pf1e.py scripts/tests/test_danno_pf1e.py`; `estrai_nomi_armi_pf1e.py --check <cartella delle pagine>`; nel repo nessuna scheda PF1e usa oggi uno di questi nomi.
+  - Criteri:
+    - [x] 80 nomi italiani delle armi PF1e dei libri, ognuno con la sua fonte e un'arma sola, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_armi_nomi_it_pf1e.py`
+  - Residui dichiarati (10/12): 118 armi restano senza nome italiano (firme ambigue, 28 della Tecnologia assenti dal wiki, 4 col dado «Special», varianti dell'ARG); l'abbinamento per firma è un'ipotesi misurata, non un rimando del sito; le pagine non sono nel repo, quindi il `--check` si fa solo con la cartella salvata a mano; i nomi italiani di talenti e incantesimi (colonna «Nome Originale» del wiki) non entrano; due divergenze di fonte e un nome non tradotto («Scissor») sono dichiarati in MS-0409.
 
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
   - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-175, R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
@@ -493,8 +517,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
 
 ### Interfaccia del DM separata dal motore (ADR-0181)
 
-- [ ] **R-234** Il motore del DM ha una porta sola e le interfacce sono adattatori: l'ADR e i nodi
-  - Padre: D · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-10 · Fonte: Jfs 10/12 («non un menu ma una UX per il DM, con il motore diviso dall'interfaccia»), ADR-0181 · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: continuo
+- [x] **R-234** Il motore del DM ha una porta sola e le interfacce sono adattatori: l'ADR e i nodi
+  - Padre: D · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-10 · Fonte: Jfs 10/12 («non un menu ma una UX per il DM, con il motore diviso dall'interfaccia»), ADR-0181 · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: continuo · Visto: #792 · 59a9a319 · 2026-12-10 · thread UX del DM
   - Chiusura: ADR-0181 è accettata con le fonti lette e le alternative scartate; i nodi R-235..R-241 sono nel piano con dipendenze e criteri; `PIANO-CICLO-DI-SESSIONE-E-MENU.md` dichiara superata la pausa del menu e rimanda ad ADR-0181. Nessuna implementazione in questa PR. I nodi R-235..R-241 sono sulla milestone v1.6.0 «Interfaccia del DM», scelta da Jfs sulla card del 10/12 (nuova, per non ritardare v1.5.0 Piattaforma).
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e `python3 scripts/validate_docs.py` passa.
   - Criteri:
@@ -1298,6 +1322,82 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] Le cinque righe di `scenari_rethmar` hanno le cifre ricalcolate · `git grep -nE "9,790|7,590" -- campaign/state.yaml`
     - [x] La prosa di `state.md` non cita più 12,700 né 4.5:1 · `! git grep -qE "12,700|4\.5:1" -- campaign/state.md`
     - [x] Il dossier del DM è rigenerato · `! git grep -qE "12,700|12\.700" -- campaign/DM-DOSSIER.hb.md`
+
+- [ ] **R-243** Il riallineo del README non scavalca le PR del piano in auto-merge
+  - Padre: I · Canale: unstable · Resp: `piattaforma`, `sviluppatore`, `verificatore`, `autore-documenti` · Dip: R-142 · Dal: 2026-12-10 · Fonte: coordinatore 10/12 20:54 e 20:56 (via alla proposta consigliata, tipo CI/workflow), ADR-0183 · Budget: 20 · Milestone: continuo
+  - Chiusura: il job «readme» di `piano.yml` non apre né rimette in auto-merge la PR `piano/readme` mentre una PR non bozza è in auto-merge (`piano_corse.py --coda-readme` esce 3), e `piano-readme-cede.yml` toglie l'auto-merge al riallineo aperto quando un'altra PR lo attiva. Misura di partenza (`--misura-readme --ore 30`, 9-10/12): 20 riallinei uniti, 424 minuti dall'apertura al merge (mediana 17), 16 PR in coda rese behind o dirty, tutte entrate in coda dopo l'apertura del riallineo. Limite: con PR che entrano in coda di continuo il blocco resta indietro finché la coda non si ferma per una ventina di minuti; se una PR in coda si chiude senza merge il blocco aspetta il merge seguente.
+  - Misura: `python3 scripts/piano_corse.py --misura-readme --ore 24`, letta 24 ore dopo il merge.
+  - Criteri:
+    - [x] Il job «readme» aspetta la coda e il workflow `piano-readme-cede.yml` esiste · `grep -q -- "--coda-readme" .github/workflows/piano.yml && test -f .github/workflows/piano-readme-cede.yml`
+    - [x] I test della coda e della misura passano · `python3 -m pytest -q scripts/tests/test_piano_corse.py -k Readme`
+    - [ ] Nelle 24 ore dopo il merge nessuna PR in auto-merge è resa behind o dirty da un riallineo: `--misura-readme --ore 24` dà 0 PR colpite
+    - [ ] Nelle 24 ore dopo il merge i riallinei uniti sono meno dei 14 del 10/12, a parità di merge del piano
+    - [ ] A coda vuota, dopo un ciclo del job, `piano_ripresa.py --aggiorna-readme` su main non lascia diff
+
+- [ ] **R-244** Regole complete: gli stivali di velocità e i requisiti dei prestigi che il verificatore non legge, con i dati SRD
+  - Padre: D · Canale: unstable · Resp: `regolista`, `integratore-dm`, `autore-documenti` · Dip: R-218, R-220 · Dal: 2026-12-11 · Fonte: coordinatore 11/12 01:10, richiesta di Jfs del 10/12 («finiamo prima i non verificabili») · Budget: 20 · Milestone: v1.3.0
+  - Chiusura: `_velocita_di_una_scheda` conosce gli stivali che aggiungono 3 m (falcata e balzo) e i requisiti dei prestigi con speciali e gradi sono letti dai dati SRD con la fonte dichiarata, senza eccezioni. Contesto: Emissario e Ushgar restano non verificabili per gli stivali; i prestigi non verificabili sono 10 (speciali 6, gradi 4). Se un numero della scheda sta sopra la regola, la scheda si rifà a build legale, non si dichiara un'eccezione.
+  - Misura: `verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.velocita` e `prestigio.*` scendono dai conti di oggi, 0 violazioni prima e dopo; numeri nuovi nella PR.
+  - Criteri:
+    - [ ] gli stivali di falcata e di balzo sono letti dal verificatore · `python3 -m pytest -q scripts/tests/test_ca_velocita.py`
+    - [ ] i requisiti dei prestigi con speciali e gradi sono letti · `python3 -m pytest -q scripts/tests/test_prestigi_requisiti.py`
+
+- [ ] **R-245** Regole complete: razze, creature base, modelli e classi PG+PNG fuori dai dati del grado di sfida
+  - Padre: D · Canale: unstable · Resp: `regolista`, `integratore-dm`, `autore-documenti` · Dip: R-218, R-220 · Dal: 2026-12-11 · Fonte: coordinatore 11/12 01:10, esito del lotto D (36 schede con il GS non ricostruibile) · Budget: 40 · Milestone: v1.3.0
+  - Chiusura: entrano nei dati solo numeri SRD con la fonte, niente eccezioni, in tre blocchi con una PR ciascuno, nell'ordine di resa: (1) razze e creature base fuori dati (githyanki, orog, gigante, lucertola del tuono, ariete di Moradin, myconid, wyrmlord, tiamat warpriest, bruto deforme e simili, 15 schede); (2) modelli e avanzamenti (ghost, graft, augmented, avanzato, in sella, flind, loxo, 11 schede); (3) classi da PG e da PNG insieme (2 schede). Poi le 10 schede senza composizione dei dadi vita si chiudono scrivendola, appena il motore la legge.
+  - Misura: `verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.gs` scendono dal 37 di oggi (11/12); 0 violazioni prima e dopo; per ogni blocco il numero nuovo è scritto nella PR.
+  - Criteri:
+    - [ ] i dati delle razze e delle creature base del blocco 1 esistono e un test li legge · `python3 -m pytest -q scripts/tests/test_gs_razze.py`
+    - [ ] i modelli e gli avanzamenti del blocco 2 sono giudicati · `python3 -m pytest -q scripts/tests/test_gs_modelli.py`
+    - [ ] le classi PG+PNG del blocco 3 sono sommate secondo la fonte · `python3 -m pytest -q scripts/tests/test_gs_classi_miste.py`
+
+- [ ] **R-246** La riga della CA legge gli scudi PF1e, che il PRD scrive con la virgola
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-223 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59 (difetto del lettore) · Milestone: v1.2.0
+  - Chiusura: `classe_armatura.tabelle('pf1e')` legge la tabella degli scudi PF1e (dict con `ca` e `des_max`) e i nomi nelle tre forme della scheda: «shield, heavy steel», «heavy steel shield», «scudo pesante di acciaio»; «light shield»/«scudo leggero» valgono +1, «heavy shield»/«scudo pesante» e «shield»/«scudo» da soli valgono +2 come nel 3.5. Il dubbio «armatura senza nome» scatta anche quando la CA riconosce solo lo scudo. Il monaco con scudo riconosciuto perde la velocità (`scudo_toglie`).
+  - Misura: `python3 -m pytest -q scripts/tests/test_classe_armatura.py scripts/tests/test_velocita_pf1e.py`; `verifica_scheda.py $PWD/10-stand-alone $PWD/Bestiario --json` contro main: 143 schede, 5 violazioni (3.5, `numero.danno.critico`) e 230 non verificabili prima e dopo, quindi 0 schede in più.
+  - Criteri:
+    - [x] gli scudi PF1e si leggono in ogni forma e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_classe_armatura.py`
+  - Residui dichiarati (11/12): i valori degli scudi (buckler +1, leggeri +1, pesanti +2, torre +4 con Des max 2) non si sono potuti rileggere sul PRD, che nella cache non ha il Core Rulebook; «+4 shield» (l'incantesimo senza asterisco) è letto come scudo di base 2 e dà una violazione, come già nel 3.5; «scudo di fede» è letto come scudo di base 2 (deviazione, come nel 3.5); nel Giardino PF1e (`appendice_creature.md`, righe 88 e 123) la pipeline non raggiunge la riga della CA e il conto non gira.
+
+- [ ] **R-247** Le 70 creature PF1e senza velocità a terra: sono creature che non camminano, non un dato mancante
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-223 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59; PRD PF1e (PSRD-Data@76ea4784, `creature_details.speed`) · Milestone: v1.2.0
+  - Chiusura: la misura sulla riga «Speed» del PRD dice che le 70 creature di `creature_base.toml` senza `vel` hanno solo volo (48), solo nuoto (21) o volo e nuoto (1, nightshade nightwave): nessuna ha una velocità a terra, quindi non c'è un numero da aggiungere e `vel` resta assente (la scheda resta non verificabile, come prima). Un test fissa il conto.
+  - Misura: `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py`; nel repo nessuna scheda PF1e ha una di queste creature come base: 0 schede in più, e nessuna in meno.
+  - Criteri:
+    - [x] le 70 creature senza `vel` sono fissate da un test e le creature che camminano hanno la loro velocità · `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py`
+  - Residui dichiarati (11/12): le schede PF1e del repo che scrivono la velocità a terra con volo («12 m, Volare 45 m») non sono toccate; una creatura con sola velocità di volo o nuoto si scrive nelle schede come «Volare 6 m» e la riga non si legge come velocità a terra, quindi `vel = 0` non servirebbe e rischierebbe falsi positivi; la riga «Speed» del kami zuishin ha un valore senza armatura (40 ft.) per il volo, che non è una velocità a terra.
+
+- [ ] **R-248** Carico e peso: nessuna scheda li dichiara, e i valori degli scudi PF1e si riscontrano sul PRD
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-246 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59; PRD PF1e, Core Rulebook (`book-cr.db`, sezioni «Table: Carrying Capacity», «Table: Encumbrance Effects», «Table: Armor and Shields») · Milestone: v1.2.0
+  - Chiusura: la misura su `Bestiario` e `10-stand-alone` non trova una sola scheda PF1e che dichiari un carico o un peso trasportato (l'unica riga è la cavalcatura del gufo gigante celestiale, del 3.5, che cita l'SRD); il motore non ha oggi nessun calcolo del carico né per il 3.5 né per il PF1e, quindi non si aggiunge una tabella senza chi la legga. Il Core Rulebook è nella cache come `book-cr.db` (la revisione di R-246 lo dava per assente): i valori degli scudi PF1e di R-246 (CA, Des massima, penalità di prova, fallimento arcano) si riscontrano contro la tabella «Armor and Shields» e un test lo fissa.
+  - Misura: `python3 -m pytest -q scripts/tests/test_classe_armatura.py`; `grep -rniE "carico (leggero|medio|pesante)|light load|heavy load|encumber|capacità di carico" Bestiario 10-stand-alone --include=*.md`.
+  - Criteri:
+    - [x] gli scudi PF1e coincidono con la tabella del Core Rulebook · `python3 -m pytest -q scripts/tests/test_classe_armatura.py`
+  - Residui dichiarati (11/12): il carico (capacità per Forza, ×4 ogni +10, quadrupedi, effetti su velocità e Des massima) è nel PRD e non è nel repo; si aggiunge quando una scheda lo dichiara o una funzione del motore lo chiede. Il test sul PRD si salta se la cache non c'è.
+
+- [ ] **R-249** Nomi italiani di talenti e incantesimi PF1e: i talenti mitici e i nomi con la barra
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-224 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59; Golarion Insider, «Database Talenti» e «Database Incantesimi» (pagine salvate a mano da Jfs il 10/12: il sito ha un controllo anti-bot) · Milestone: v1.2.0
+  - Chiusura: il lessico `lessico_it_pf1.tsv` dà già il nome italiano a 1060 talenti su 1227 e a 1480 incantesimi su 1536; la misura contro le pagine di Golarion trova 0 conflitti con quei nomi e dice dove mancano gli altri: 162 dei 167 talenti senza nome sono le versioni «, Mythic», che il lessico esclude di proposito, e 8 dei 56 incantesimi senza nome stanno nel lessico con la barra scritta in altro modo («Blindness/Deafness» e «Blindness-Deafness»). `talenti_mitici_it.toml` dà 159 nomi italiani ai talenti mitici («Acrobatico (Mitico)»), generati dalle righe di tipo «Mitici» e abbinati per nome originale; `estrai_prd_pf1e.py` confronta i nomi degli incantesimi senza maiuscole né punteggiatura e ne trova 8 in più. `dmcore.talenti.nome_inglese` prova prima il nome intero e poi quello senza la scelta fra parentesi, così il mitico non si legge come il talento di base.
+  - Misura: `python3 -m pytest -q scripts/tests/test_talenti_mitici_it_pf1e.py`; `estrai_nomi_mitici_pf1e.py --check <cartella delle pagine>`; `verifica_scheda.py $PWD/10-stand-alone $PWD/Bestiario --json` contro main: 143 schede, 5 violazioni e 228 non verificabili prima e dopo, quindi 0 schede in più; i talenti con nome italiano passano da 1060 a 1219 su 1227, gli incantesimi da 1480 a 1488 su 1536.
+  - Criteri:
+    - [x] i 159 nomi dei talenti mitici e gli 8 degli incantesimi sono nei dati e si leggono · `python3 -m pytest -q scripts/tests/test_talenti_mitici_it_pf1e.py`
+  - Residui dichiarati (11/12): 8 talenti restano senza nome italiano (3 mitici senza riga di Golarion: «Ascendant Spell», «Marked for Glory», «Mythic Companion»; 5 non mitici: «Channeling Force», «Deft Shootist Deed», «Dueling Cape», «Improved Spell Sharing», «Leaping Shot Deed»); 48 incantesimi restano senza nome nel lessico e nelle pagine; «Open/Close» passa da «Aprire Chiudere» ad «Aprire/Chiudere» perché ora vince la prima delle due righe del lessico; le pagine non sono nel repo, quindi il `--check` si fa solo con la cartella di Jfs; nel repo nessuna scheda PF1e usa questi nomi.
+
+- [ ] **R-250** Le armi PF1e dei libri: l'impugnatura che si perdeva e la Forza nel danno a distanza
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-233 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59; PRD PF1e (Core Rulebook, Ultimate Equipment, Ultimate Combat, Advanced Player's Guide, Technology Guide) · Milestone: v1.2.0
+  - Chiusura: (1) `estrai_armi_pf1e.py` leggeva il primo gruppo di armi di ogni tabella solo da una riga a una cella, ma nel PRD sta nella cella di testa («Light Melee Weapons»): 17 armi di `armi_manuali.toml` senza impugnatura scendono a 3 (brass knuckles, sea-knife e jolting dart, che il PRD non colloca in un gruppo); le cinque armi pesanti della Technology Guide («Two-Handed Ranged Weapons (Heavy Weaponry)») erano «due mani» e ora sono «distanza». (2) `forza_distanza.toml`, a mano e con la fonte: 9 armi da lancio, con la Forza per intero, e le balestre e le armi da fuoco dei libri, senza Forza; `dmcore.danno` le applica e le altre armi a distanza dei libri restano non giudicate. Nessun nome italiano nuovo: le firme che restano non danno un nome unico.
+  - Misura: `python3 -m pytest -q scripts/tests/test_armi_impugnatura_forza_pf1e.py scripts/tests/test_danno_pf1e.py`; `estrai_armi_pf1e.py --check`; `verifica_scheda.py $PWD/10-stand-alone $PWD/Bestiario --json` contro main: 143 schede, 5 violazioni e 228 non verificabili prima e dopo: nessuna scheda del repo usa queste armi, quindi 0 schede in più.
+  - Criteri:
+    - [x] le armi dei libri hanno l'impugnatura del PRD (tre senza) e la Forza a distanza si giudica per lancio, balestre e armi da fuoco · `python3 -m pytest -q scripts/tests/test_armi_impugnatura_forza_pf1e.py`
+  - Residui dichiarati (11/12): INFERRED nella Forza: amentum e throwing shield (il testo non nomina la Forza) e le armi da fuoco (il PRD le dice «ranged projectile weapons» con regole proprie e non nomina la Forza: vale la regola generale dei proiettili); le armi della Technology Guide, rope dart, tube arrow shooter e autograpnel restano non giudicate; 118 armi restano senza nome italiano; il generatore non toglie dal confronto i nomi del Core scritti con la virgola («sling staff, halfling», «crossbow, light»): halfling sling staff e le balestre entrano in `armi_manuali.toml` con numeri uguali al Core, e il Core vince nella tabella.
+
+- [ ] **R-251** Le difese PF1e che restano: nessuna scheda del repo le lascia non verificabili
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-231 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59; PRD PF1e (Bestiary, «Elemental Subtype» in «Creature SubTypes») · Milestone: v1.2.0
+  - Chiusura: la misura su tutto il repo dice che nessun non verificabile e nessuna violazione ha `verifica = difese` (133 `numeri`, 42 `grado_di_sfida`, 11 `incantatori`, 11 `talenti`, 10 `prestigio`, 5 `creatura_base`, 4 `abilita`, 4 `ricchezza`, 3 `caratteristiche`, 2 `velocita`, 2 `numero_talenti`, 1 `psionici`); le uniche difese PF1e scritte nel repo sono quelle di Karkator nell'appendice del Giardino PF1e (RI 26, RD 10/magia, resistenza 10 a quattro energie, immune al veleno), numeri del mostro e non regole di razza, e il verificatore le legge senza rilievi. Quindi nessun dato nuovo entra: i residui di R-231 restano dichiarati e si aprono solo se una scheda li chiede.
+  - Misura: `verifica_scheda.py $PWD/10-stand-alone $PWD/Bestiario --json` raggruppato per `verifica`: 0 voci `difese` fra violazioni e non verificabili; `python3 -m pytest -q scripts/tests/test_difese_pf1e.py`.
+  - Criteri:
+    - [x] i dati di difesa PF1e di R-231 continuano a leggersi e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_difese_pf1e.py`
+  - Residui dichiarati (11/12): il sottotipo elementale (il PRD gli dà immunità a sanguinamento, paralisi, veleno, sonno e stordimento) non entra, perché `_immunita_del_tipo` legge il tipo prima della parentesi e il sottotipo sta dentro; la resistenza all'energia di razza (tiefling, aasimar, i figli degli elementi) non ha un lettore, né in 3.5 né in PF1e; l'immunità a Tempra, ai danni fisici e agli sguardi resta fuori (ADR-0126, R-231); la RI dei singoli mostri è un numero della scheda del mostro.
 
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo

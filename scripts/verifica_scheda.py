@@ -1954,7 +1954,7 @@ def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
 
 _RIGA_VELOCITA = re.compile(r"^velocita:\s*(\d+(?:[.,]\d+)?)\s*(m|ft)\b(.*)$", re.M | re.I)
 #: ciò che cambia la velocità e che il conto non sa: oggetti e incantesimi nominati nella scheda…
-_ALTRA_VELOCITA = re.compile(r"stivali del(?:la velocit|l'andatura)|boots of (?:speed|striding)|\bhaste\b|\*velocit[àa]\*|"
+_ALTRA_VELOCITA = re.compile(r"stivali del(?:la velocit|l'andatura)|boots of speed|\bhaste\b|\*velocit[àa]\*|"
                              r"longstrider|passo veloce|expeditious|ritirata rapida", re.I)
 #: …e ciò che la riga stessa della velocità dichiara fra parentesi
 _NOTA_VELOCITA = re.compile(r"stivali|boots|sella|mount|carico|encumb|armored|armatura|corazza", re.I)
@@ -2084,6 +2084,11 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
         if piu:
             atteso += piu
             perche.append(f"monaco +{piu}")
+    if _STIVALI_DEL_BALZO.search(s.testo):
+        # SRD: «increase the wearer's base land speed by 10 feet» (bonus di potenziamento): sale la velocità base,
+        # e l'armatura riduce poi quella nuova (tabella 40 → 30, 50 → 35)
+        atteso += 10
+        perche.append("stivali della falcata e del balzo +10")
     if categoria in mv["rallentano"] and razza not in mv["non_rallenta"]:
         atteso = mv["ridotta"].get(str(atteso), atteso)
         perche.append(f"ridotta da {nome_armatura} ({categoria})")
@@ -2096,7 +2101,7 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
     if ha == atteso:
         return [], []
     testo = f"velocità {m.group(1)} {m.group(2)} ({ha} piedi), la regola dà {atteso} piedi ({', '.join(perche)})"
-    if not oggetti and ha == mv["ridotta"].get(str(atteso)) and (
+    if categoria is None and ha == mv["ridotta"].get(str(atteso)) and (
             not _CA_CON_LE_VOCI.search(s.testo) or _ARMATURA_SENZA_NOME.search(s.testo)):
         # la velocità è quella di chi porta un'armatura media o pesante, e la scheda non scompone la CA
         # o scrive «+11 armatura» senza dire quale (il nome sta nell'equipaggiamento, R-223)
@@ -2110,6 +2115,9 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
     return [{**base, "regola": "numero.velocita", "atteso": atteso, "ha": ha, "testo": testo}], []
 
 
+#: gli stivali che danno +10 piedi alla velocità base (SRD 3.5, d20srd.org/srd/magicItems/wondrousItems.htm)
+_STIVALI_DEL_BALZO = re.compile(r"stivali della falcata e del balzo|stivali degli scatti e dei salti|"
+                                r"boots of striding(?: and springing)?", re.I)
 #: la scheda nomina uno scudo (italiano o inglese)
 _SCUDO_NOMINATO = re.compile(r"\bscud[oi]\b|\bshield\b|\bbuckler\b|\bbrocchier", re.I)
 #: una voce della CA che dà un bonus di armatura senza nominarla («+11 armatura»): la categoria non si legge
@@ -2235,7 +2243,8 @@ def _immunita_del_tipo(s, dati: dict, righe: "list[tuple[int, str]]", base: dict
     if re.search(rf"tratti\s+(?:(?:de[il]|dei|degli|da|del tipo)\s+)?(?:{nome})|\b{tipo} traits\b", testo, re.I):
         return [], []
     attese = list(dati["tipi"][tipo])
-    senza_mente = tipo in ("construct", "ooze", "vermin")
+    # chi è «mindless» perde l'immunità se ha Intelligenza; il PRD PF1e dà al costrutto l'immunità senza condizione
+    senza_mente = tipo in dati.get("senza_mente", ("construct", "ooze", "vermin"))
     if senza_mente and re.search(r"\bInt\.?\s+\d", testo):
         attese = [x for x in attese if x != "influenza mentale"]
     di_immunita = " ".join(r for _, r in righe if re.search(r"immun", r, re.I))
