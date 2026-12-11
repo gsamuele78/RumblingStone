@@ -1,4 +1,4 @@
-"""R-255: sei schede del Bestiario scrivono le voci della CA e la verifica le controlla davvero (ADR-0126)."""
+"""R-255: cinque schede del Bestiario scrivono le voci della CA e la verifica le controlla davvero (ADR-0126)."""
 from __future__ import annotations
 
 import json
@@ -9,8 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-SCHEDE = ("Salvatore.md", "Sonjak.md", "Xal_thor.md", "Conte_Valerius.md", "Azarr_Kul.md",
-          "underdark-dovil-runecaster-cr7.md")
+SCHEDE = ("Salvatore.md", "Sonjak.md", "Xal_thor.md", "Conte_Valerius.md", "Azarr_Kul.md")
 
 
 def verifica(nome: str) -> dict:

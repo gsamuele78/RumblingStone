@@ -1455,10 +1455,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 
 - [ ] **R-255** I non verificabili del Bestiario: le voci della CA scritte nelle schede
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-11 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); ordine del coordinatore 18:26; `/mnt/project-files/validatore/limiti-del-validatore-2026-12-11.md` (causa D) · Budget: 20 · Milestone: v1.2.0
-  - Chiusura: le schede dove la CA non si giudicava per mancanza delle voci le scrivono nel `ca-dettaglio`, dalle voci già scritte nel corpo della scheda (nessun numero cambia) e dal corredo, e `verifica_scheda` le controlla davvero. Restano fuori, dichiarate: Lirien (il file non ha le caratteristiche, servono dalla scheda del giocatore) e Xilthra (con la pietra di Ioun riconosciuta lo scudo della fede +4 supera di 1 la regola, +3 al 12° livello: è una scelta di canone, su card).
-  - Misura: `python3 scripts/verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.CA` scendono di 6 (112 → 106 voci, 60 → 56 schede); 0 violazioni prima e dopo.
+  - Chiusura: le schede dove la CA non si giudicava per mancanza delle voci le scrivono nel `ca-dettaglio`, dalle voci già scritte nel corpo della scheda (nessun numero cambia) e dal corredo, e `verifica_scheda` le controlla davvero. Restano fuori, dichiarate: il dovil (il generatore degli attributi legge il «+1 Des» del tetto dell'armatura come la Des e rifiuta la Des 14 del .pcg), Lirien (il file non ha le caratteristiche, servono dalla scheda del giocatore) e Xilthra (con la pietra di Ioun riconosciuta lo scudo della fede +4 supera di 1 la regola, +3 al 12° livello: è una scelta di canone, su card).
+  - Misura: `python3 scripts/verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.CA` scendono di 5 (112 → 107 voci, 60 → 56 schede); 0 violazioni prima e dopo.
   - Criteri:
-    - [x] le sei schede hanno le voci della CA e nessuna violazione di CA · `python3 -m pytest -q scripts/tests/test_ca_voci.py`
+    - [x] le cinque schede hanno le voci della CA e nessuna violazione di CA · `python3 -m pytest -q scripts/tests/test_ca_voci.py`
 
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo

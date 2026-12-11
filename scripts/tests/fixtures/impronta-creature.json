@@ -17658,14 +17658,13 @@
     {
      "Car": 6,
      "Cos": 15,
-     "Des": 12,
+     "Des": 14,
      "For": 12,
      "Int": 16,
      "Sag": 10
     },
     [
-     "trascritta dalla fonte `Underdark dovil runecaster deep diviner cr7.htm`",
-     "⚠ Des 12 letta da ca-dettaglio: la fonte dice 14, lo statblocco è stato adattato e vince lo statblocco"
+     "trascritta dalla fonte `Underdark dovil runecaster deep diviner cr7.htm`"
     ]
    ],
    "genera_senza_fonte": [
@@ -17682,7 +17681,7 @@
      "variazione a seme fisso: Car +1, Sag −1",
      "un avanzamento ogni 4 livelli, contati sul GS 7 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: dwarf Cos +2 Car -2",
-     "Des 12 **letta da ca-dettaglio** — il vincolo batte l'array",
+     "Des 14 **derivata dalla CA di contatto** — il vincolo batte l'array",
      "Des 14 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "For 12 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
@@ -17766,7 +17765,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 2282,
+    "senza_note": 2242,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Underdark dovil runecaster deep diviner cr7.htm",
@@ -17795,8 +17794,8 @@
       "ricavata dall'iniziativa"
      ],
      "des_vincolata": [
-      12,
-      "letta da ca-dettaglio"
+      14,
+      "derivata dalla CA di contatto"
      ],
      "for_da_lotta": [
       12,
@@ -44862,10 +44861,7 @@
    "tornano": 119,
    "verificabili": 120
   },
-  "genera_attributi_controlla": [
-   "underdark-dovil-runecaster-cr7.md: scritto «attributi: For 12 Des 14 Cos 15 Int 16 Sag 10 Car 6», la regola da' «attributi: For 12 Des 12 Cos 15 Int 16 Sag 10 Car 6»",
-   "underdark-dovil-runecaster-cr7.md: la marca non dice piu' da dove vengono i numeri"
-  ],
+  "genera_attributi_controlla": [],
   "genera_attributi_proponi": [
    {
     "file": "Bestiario/mostri/blue-psion-cr1.md",
@@ -45266,12 +45262,11 @@
    },
    {
     "file": "Bestiario/mostri/underdark-dovil-runecaster-cr7.md",
-    "marca": "> [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`. ⚠ Des 12 letta da ca-dettaglio: la fonte dice 14, lo statblocco è stato adattato e vince lo statblocco",
+    "marca": "> [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`.",
     "note": [
-     "trascritta dalla fonte `Underdark dovil runecaster deep diviner cr7.htm`",
-     "⚠ Des 12 letta da ca-dettaglio: la fonte dice 14, lo statblocco è stato adattato e vince lo statblocco"
+     "trascritta dalla fonte `Underdark dovil runecaster deep diviner cr7.htm`"
     ],
-    "riga": "attributi: For 12 Des 12 Cos 15 Int 16 Sag 10 Car 6",
+    "riga": "attributi: For 12 Des 14 Cos 15 Int 16 Sag 10 Car 6",
     "scritta": "attributi: For 12 Des 14 Cos 15 Int 16 Sag 10 Car 6"
    },
    {
