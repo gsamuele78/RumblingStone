@@ -5074,7 +5074,7 @@ repo scritto con altre parole.
 - **Data:** 2026-12-11
 - **PR:** —
 - **ADR:** ADR-0126
-- **Nodo:** nessuno (correzione di schede su card di Jfs)
+- **Nodo:** R-253
 - **Temi:** critico 10-stand-alone abbazia verifica_scheda card
 - **Origine:** misura su tutto il repo (5 violazioni `numero.danno.critico`, identiche su main da R-230); card di Jfs dell'11/12 «Sì, aggiungi i 5 critici».
 - **Testo:** nell'Abbazia della Rotta Sicura cinque righe di attacco non scrivevano il critico: pugnale (abbazia_rotta_sicura.md r.145, appendice_corsari_borgo.md r.151), scimitarra (appendice_b_oppressione.md r.196), lancia (r.421), balestra a mano (appendice_corsari_borgo.md r.179). Ora scrivono 19-20, 18-20, ×3 e 19-20, nella forma delle altre armi di quelle schede, anche nelle righe «Attacco» gemelle e nelle pagine .html.
