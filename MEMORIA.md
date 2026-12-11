@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-10 | Bestiario/villain/Ghaurush_Cenerevento/… | R-218, gruppo B: «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontr… | ✅ 1 scheda su 20; 9 con scarti da decidere, 10 senza composizione scritta |
-| 2026-12-10 | Bestiario/ (3 schede) | R-218, gruppo A: «(human)» nel tipo di thayan-heavy-infantry, teschio-nero-comm… | ✅ 3 schede su 10 del gruppo A; druid-bear-ally tolta (in forma d'orso la velocità è quella dell'animale, la razza la sbaglierebbe); 1 con violazione da decider… |
-| 2026-12-10 | sistemi/dnd35/dati/creature_base_dndtoo… | R-218: creature base di srd.dndtools.org a una fonte sola (mind flayer); Zarim… | ✅ 1 riga chiusa su 24 del gruppo E; il resto senza dati o con violazioni da decidere |
-| 2026-12-10 | scripts/verifica_scheda.py | R-220: più righe della CA con la stessa armatura valgono una per la velocità; l… | ✅ 218 → 212 non verificabili; restano scudi non riconosciuti, CA con oggetti senza bonus, talenti bonus, prezzi |
-| 2026-12-10 | scripts/verifica_scheda.py | R-219: il titolo che è il nome di una creatura base dà la base per il dado degl… | ✅ 223 → 218 non verificabili; restano 37 righe di creature non SRD, uniche o avanzate |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-224, i linguaggi automatici PF1e | R-224: il plugin `pf1e` ha i linguaggi automatici delle sette razze del Core e il Druidico del druido, dal PRD; `verifica_scheda` li giudica come nel 3.5. Diff… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-223, la velocità a terra PF1e | R-223: il plugin `pf1e` ha la velocità dal PRD (sette razze del Core, armature con categoria, tabella «Base Speed», barbaro, monaco) e `creature_base.toml` por… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: `state_apply.py --check` nel passo dei verificatori salta la guardia del… | in corso: PR non unita |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: i 17 verificatori fuori da CI e dal registro girano nel job… | in corso: PR non unita |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-217, le armi dei manuali PF1e | R-217: `verifica_scheda` giudica dado e critico delle 198 armi di `armi_manuali.toml` (nome inglese del PRD; il Core vince sui nomi uguali). L'estrattore scriv… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-216, la ricchezza PF1e | R-216: `verifica_scheda` giudica la ricchezza di una scheda PF1e contro la Tabella 14-9 del PRD, con la colonna «PNG base» per chi ha solo classi da PNG e «ero… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-142: il nodo dei Visti ordinati e del blocco README a un solo job riceve sei… | in corso: nodo aperto fino al Visto della PR |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-254, il carico PF1e | R-254: `carico.toml` (capacità per Forza e taglia, effetti del carico, sollevare e trascinare, dal Core Rulebook) e `dmcore/carico.py` con limiti, categoria, e… |
+| 2026-12-11 | Bestiario/ (5 schede: Zin'thara, assass… | R-244, gradi dei prestigi: ogni scheda scrive la riga delle abilità con gradi l… | ✅ 117 non verificabili (121 prima), 0 violazioni, nessun `prestigio.gradi`; [MS-0429](plans/MEMORIA-STORICA.md) |
+| 2026-12-11 | scripts/piano_ripresa.py · scripts/clau… | R-139, seguito: l'hook `--hook-prompt` non partiva nei thread già avviati perch… | 🟡 provato con `claude -p --include-hook-events` non autenticato (configurazione vecchia: un hook; rigenerata: anche `--hook-prompt`); 206 test passati, 15 nuov… |
+| 2026-12-11 | 10-stand-alone/L'abbazia Della Rotta Si… | Le 5 violazioni di critico del 3.5: pugnale, scimitarra, lancia e balestra a ma… | Cinque righe di attacco (e le righe «Attacco» gemelle, 10 in tutto nei .md, 5 nei .html) tacevano il critico: ora 19-20 per pugnale e balestra a mano, 18-20 pe… |
+| 2026-12-11 | sistemi/dnd35/dati/gs.toml, Bestiario/… | R-245, blocco 2: l'archetipo Avanzato del PF1e vale +1 al grado di sfida; «Volt… | ✅ 124 → 121 non verificabili, 0 violazioni; [MS-0426](plans/MEMORIA-STORICA.md) |
+| 2026-12-11 | Bestiario/ (4 schede: sacerdotessa drow… | R-218, lotto F, build legali: sacerdotessa e trickster erano falsi scarti (tale… | ✅ 128 → 124 non verificabili; Thayan knight e blue psion restano: creature e prestigio non SRD senza dati (R-245) |
+| 2026-12-11 | scripts/dmcore/prestigio.py, scripts/ve… | R-244, prestigi: la scheda può dichiarare come ha soddisfatto i requisiti non n… | ✅ 134 → 128 non verificabili; restano 4 «gradi» di prestigio (schede senza riga delle abilità) |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-252, le razze dell'ARG con dati mancanti | R-252: lo svirfneblin ha 20 piedi dal «Base Speed» Slow della sua scheda di razza (movimento.toml 36 razze, 0 schede in più sul repo); i linguaggi di 16 razze… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-251, le difese PF1e che restano | R-251: su tutto il repo nessuna scheda ha difese non verificabili (0 voci `difese` fra violazioni e non verificabili); le difese PF1e scritte nel repo sono que… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-250, impugnatura e Forza a distanza delle armi PF1e dei libri | R-250: le armi PF1e dei libri senza impugnatura scendono da 17 a 3 (il primo gruppo di ogni tabella era nella cella di testa) e le cinque armi pesanti della Te… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-249, nomi italiani di talenti mitici e incantesimi PF1e | R-249: 159 talenti mitici PF1e hanno il nome italiano di Golarion Insider (pagina salvata a mano), 8 incantesimi con la barra lo trovano nel lessico che già c'… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-248, carico e peso, e gli scudi PF1e sul PRD | R-248: nessuna scheda del repo dichiara un carico o un peso, quindi non si aggiunge una tabella senza chi la legga; il Core Rulebook è in cache (`book-cr.db`)… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 392 voci, l'ultima MS-0392 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 430 voci, l'ultima MS-0430 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
