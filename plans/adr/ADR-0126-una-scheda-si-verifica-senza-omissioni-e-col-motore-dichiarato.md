@@ -1663,3 +1663,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** Jfs, sulla card dell'11/12: la scheda dichiara come li ha soddisfatti, in una riga `> Requisito speciale (Classe): voce; voce`, con una voce per requisito non numerico e il marcatore INFERRED dove il repo non racconta il fatto. Il verificatore conta le voci: tante quante i requisiti dei dati, il non verificabile cade; meno, resta con «N su M». In più il deep diviner passa a zero requisiti non numerici, perché due fonti non gliene danno (la seconda scrive 5 gradi in Knowledge (Underdark local), la prima e PCGen 8: si tiene 8), e il Martello di Moradin da quattro a tre.
 
 **Conseguenze.** Cinque schede chiuse sul fatto narrativo, una (dovil runecaster) sul dato corretto. Il fatto dichiarato non è giudicato: è scritto, e le cinque righe portano l'INFERRED da sciogliere con il DM. Restano quattro non verificabili «gradi» (drow assassina, Guardia Nera di Abbathor, Zin'thara, dovil) perché quelle schede non hanno una riga delle abilità: sono lavoro di build.
+
+### Addendum 2026-12-11: le razze ARG con dati mancanti (nodo R-252)
+
+**Contesto.** Dopo R-230 lo svirfneblin non aveva velocità e 16 razze dell'Advanced Race Guide non avevano linguaggi.
+
+**Decisione.** Lo svirfneblin prende 20 piedi dal «Base Speed» Slow della sua scheda di razza e dalla voce generica «Slow Speed» del PRD. I linguaggi restano fuori finché non c'è il nome di scheda delle lingue: il PRD non lo dà e un nome inventato darebbe falsi rilievi.
+
+**Conseguenze.** `movimento.toml` ha 36 razze; nessuna scheda del repo usa queste razze (0 schede in più). Le razze con lingua a scelta (changeling, suli, tiefling) restano non automatiche.
