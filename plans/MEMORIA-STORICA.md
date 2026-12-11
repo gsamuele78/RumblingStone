@@ -5068,3 +5068,16 @@ repo scritto con altre parole.
 - **Testo:** la sacerdotessa drow aveva quattro talenti, non tre: il lettore si fermava alla parentesi «[Private — Complete Divine]» di Divine Metamagic, che ora sta in fondo alla riga. Il trickster arcano ha RI 21 giusto (drow 11 + 10 livelli): il verificatore non contava i due livelli del prestigio scritti con il nome italiano, quindi `tipo:` scrive «Rogue 3 / Wizard 5 / Arcane Trickster 2» e la scheda dichiara i due requisiti speciali (mano magica e attacco furtivo +2d6, prestigi per riga, MS-0420). L'hobgoblin captain è «Fighter 8» con razza goblinoid e nota INFERRED sul dado razziale. L'arci-druido scriveva 9 m con un'armatura di pelle (media: 20 piedi): gli stivali della falcata e del balzo (SRD, 5.500 mo) la rendono legale senza toccare CA, GS e altri numeri; razza «human» segnaposto con INFERRED.
 - **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 124 (128 con il lotto prestigi).
 - **Non fatto:** Thayan knight (prestigio di Complete Warrior) e blue psion (MM II): servono i dati della classe e della creatura base, nodo R-245. Restano quattro «gradi» di prestigio (drow assassina, Guardia Nera di Abbathor, Zin'thara, dovil) senza riga delle abilità: scriverla è una build; per Zin'thara la Danzatrice delle Ombre chiede Nascondersi 10 e Muoversi Silenziosamente 8, che da Mago non tornano al suo livello, quindi serve una scelta di Jfs.
+
+### MS-0425 · 2026-12-11 · Le 5 violazioni di critico del 3.5 in 10-stand-alone: scritto il critico mancante, per card di Jfs
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** nessuno (correzione di schede su card di Jfs)
+- **Temi:** critico 10-stand-alone abbazia verifica_scheda card
+- **Origine:** misura su tutto il repo (5 violazioni `numero.danno.critico`, identiche su main da R-230); card di Jfs dell'11/12 «Sì, aggiungi i 5 critici».
+- **Testo:** nell'Abbazia della Rotta Sicura cinque righe di attacco non scrivevano il critico: pugnale (abbazia_rotta_sicura.md r.145, appendice_corsari_borgo.md r.151), scimitarra (appendice_b_oppressione.md r.196), lancia (r.421), balestra a mano (appendice_corsari_borgo.md r.179). Ora scrivono 19-20, 18-20, ×3 e 19-20, nella forma delle altre armi di quelle schede, anche nelle righe «Attacco» gemelle e nelle pagine .html.
+- **Decisioni:** (1) solo il critico dell'SRD, nessun altro numero cambia. (2) Le pagine .html del modulo seguono i .md, perché ne ripetono il testo.
+- **Verifica:** `verifica_scheda.py` sulla cartella: 0 violazioni (prima 5); `validate_standalone.py` verde.
+- **Questioni aperte:** nessuna.
