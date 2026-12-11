@@ -1952,6 +1952,9 @@ HOOK_COLLOCA_AZIONE = "soglia"
 HOOK_COLLOCA_MODO = "base"      # il completo costa ~30 s: nell'hook solo il base (0,13 s); cambiarlo vuole un timeout più alto
 HOOK_COLLOCA_TIMEOUT = 5.0      # secondi: scaduti, l'hook esce 0 in silenzio e non marca il thread
 HOOK_COLLOCA_MIN_PAROLE = 5     # sotto, il testo non è una richiesta («ok», «procedi»): niente suggerimento
+#: Gli avvisi automatici (notifiche di sistema, relè del coordinatore) arrivano come prompt ma non sono una richiesta
+#: dell'utente: l'hook li lascia passare senza collocarli e senza marcare il thread (visto in un thread vero, 11/12).
+RE_NON_UMANO = re.compile(r"NOT USER INPUT|SYSTEM NOTIFICATION|<task-notification|<coordinator-relay|NON-USER SOURCE", re.I)
 REGISTRO_COLLOCA = Path("plans") / "colloca-esiti.jsonl"
 RE_DATI_PERSONALI = re.compile(r"https?://\S+|\S+@\S+|@\w+|cmsg_\w+|\b\d{6,}\b")
 
@@ -2274,7 +2277,7 @@ def esegui_hook_prompt(grezzo: str, radice: Path | None = None, marcatori: Path 
             return 0
         prompt = re.sub(r"<system-reminder[^>]*>.*?</system-reminder[^>]*>", " ", prompt, flags=re.S).strip()
         if (prompt.startswith("/") or len(prompt.split()) < HOOK_COLLOCA_MIN_PAROLE or RE_ID.search(prompt)
-                or RE_NODO.search(prompt)):
+                or RE_NODO.search(prompt) or RE_NON_UMANO.search(prompt[:300])):
             return 0
         sessione = re.sub(r"[^\w.-]", "_", str(ev["session_id"]))[:80]
         marcatori = marcatori or _marcatori_default()

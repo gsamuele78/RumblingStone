@@ -1928,6 +1928,15 @@ class CollocaHook(_RadiceColloca, unittest.TestCase):
                   "zzzz qqqq wwww eeee rrrr tttt"):
             self.assertEqual(self.hook(p, "x" + p[:3]), (0, ""), p)
 
+    def test_gli_avvisi_automatici_non_sono_richieste(self):
+        """Visto in un thread vero (11/12): una notifica di sistema arrivava come prompt e veniva collocata."""
+        for p in ("[SYSTEM NOTIFICATION - NOT USER INPUT] " + self.RICHIESTA,
+                  "<task-notification> " + self.RICHIESTA,
+                  "<coordinator-relay> " + self.RICHIESTA):
+            self.assertEqual(self.hook(p, "n1"), (0, ""), p)
+        self.assertEqual(self.registro(), [])
+        self.assertNotEqual(self.hook(self.RICHIESTA, "n1")[1], "")  # il thread non è stato marcato
+
     def test_errori_non_bloccano(self):
         self.assertEqual(self.m.esegui_hook_prompt("non json", self.radice, marcatori=self.marcatori), 0)
         self.assertEqual(self.m.esegui_hook_prompt('{"prompt": 5}', self.radice, marcatori=self.marcatori), 0)
