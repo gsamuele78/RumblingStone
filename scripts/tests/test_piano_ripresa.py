@@ -1707,19 +1707,31 @@ class CollocaCompleto(unittest.TestCase):
 
     @unittest.skipUnless(os.environ.get("RS_COLLOCA_LENTO"), "misura sul piano vero: RS_COLLOCA_LENTO=1 (circa 4 minuti)")
     def test_misura_completo_sul_piano_vero(self):
+        """Come il base: si controllano le PROPRIETÀ delle costanti del completo in uso, non l'uguaglianza con costanti
+        stimate. Margini dalla misura del 11/12 sul piano vero (196 nodi) e su sei piani ridotti (181, 166 e 136 nodi, ultimi
+        per Dal e casuali con seme fisso): ECE in uso 0,021-0,082 (grezzo 0,21-0,24), copertura conforme 0,75-0,82, precisione
+        sopra soglia 0,72-0,85 a copertura 0,50-0,64, precisione cv 0,79-0,80. La deriva delle costanti è solo un avviso."""
         r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "completo", "--json"],
                            capture_output=True, text=True, timeout=900, cwd=REPO)
         self.assertEqual(r.returncode, 0, r.stderr)
         m = json.loads(r.stdout)
-        pr, _ = _carica()
-        k = pr.COSTANTI_COLLOCA["completo"]
         self.assertEqual(m["modo"], "completo")
-        self.assertGreater(m["esattezza"], m["base"])
-        self.assertLess(abs(m["cv"]["soglia_mediana"] - k["soglia"]), 0.10, m)
-        self.assertLess(abs(m["incertezza"]["conformale"]["q"] - k["q"]), 0.06, m)
-        self.assertTrue(m["incertezza"]["conformale"]["mapie_uguale_al_calcolo_a_mano"])
-        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)
-
+        self.assertGreater(m["esattezza"], m["base"], m)  # visto 0,58-0,67 contro 0,27-0,37
+        inc = m["incertezza"]
+        u = inc["costanti_in_uso"]
+        self.assertLess(u["platt"]["ece_in_uso"], u["platt"]["ece_grezzo"], u)  # le costanti del completo calibrano meglio del grezzo
+        self.assertLessEqual(u["platt"]["ece_in_uso"], 0.12, u)  # tetto: peggiore visto 0,082 con 136 nodi, oggi 0,021
+        self.assertLess(u["platt"]["brier_in_uso"], u["platt"]["brier_grezzo"], u)
+        self.assertGreaterEqual(u["conformale"]["copertura"], 0.75, u)  # nominale 0,80; visto 0,75-0,82
+        self.assertGreaterEqual(u["soglia"]["precisione"], 0.70, u)  # visto 0,72-0,85 (0,83 oggi)
+        self.assertGreaterEqual(u["soglia"]["copertura"], 0.30, u)  # visto 0,50-0,64
+        self.assertTrue(inc["conformale"]["mapie_uguale_al_calcolo_a_mano"])
+        self.assertGreaterEqual(inc["conformale"]["copertura_mapie"], 0.75, inc)  # copertura attesa 0,80
+        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)  # bersaglio 0,80, visto 0,79-0,80
+        d = inc["deriva"]
+        self.assertEqual(d["ricalibrare"], d["avviso"] is not None)
+        if d["avviso"]:
+            warnings.warn("R-139 (completo): " + d["avviso"], stacklevel=1)  # un avviso, non un errore
 
 if __name__ == "__main__":
     unittest.main()
