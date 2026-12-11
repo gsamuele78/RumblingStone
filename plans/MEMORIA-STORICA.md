@@ -4880,7 +4880,7 @@ repo scritto con altre parole.
 - **Esito del regolista a freddo:** 80 firme su 80 confermate sul HTML e `--check` verde, nessun conflitto con le armi del Core; il riscontro sul PRD italiano Wyrd (solo APG) non trova errori di abbinamento. Divergenze di fonte dichiarate: Falcata ha critico 19-20/x3 in Golarion e nel PRD inglese, 19-20/×2 nel PRD italiano; «Mazzapicchio» è il nome di Golarion, il PRD italiano scrive «Mazzapizzico»; «Scissor» è l'inglese lasciato dal wiki; «Rasoio da Guerra» per sea-knife ha confidenza bassa; «Pistola» e «Fucile» sono parole comuni (il parser guarda le righe delle armi, il rischio di un aggancio in prosa è dichiarato).
 - **Questioni aperte:** 118 armi senza nome italiano; l'abbinamento per firma va riletto contro un manuale italiano; talenti e incantesimi («Nome Originale» del wiki) non entrano.
 
-### MS-0413 · 2026-12-11 · R-246: gli scudi PF1e nella riga della CA
+### MS-0414 · 2026-12-11 · R-246: gli scudi PF1e nella riga della CA
 
 - **Data:** 2026-12-11
 - **PR:** —
