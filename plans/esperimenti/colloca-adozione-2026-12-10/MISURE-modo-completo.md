@@ -57,7 +57,7 @@ Qui il modo completo **non** batte il base in modo credibile sull'AURC. Dà più
 del segno), ma la fiducia ordina le collocazioni più o meno come prima. E le costanti calibrate sui titoli non reggono su
 questa serie: con la soglia 0,36 la precisione sopra soglia è il 73%, sotto il bersaglio 0,80; la validazione incrociata sulla
 serie sceglierebbe 0,46 e coprirebbe il 34%, meno del base (43%). Chi collocasse richieste lunghe come una Chiusura col modo
-completo dovrebbe ricalibrare soglia e Platt. Il banco (MS-0397) aveva già visto lo stesso: sulle Chiusure l'IC95 dei
+completo dovrebbe ricalibrare soglia e Platt. Il banco (MS-0420) aveva già visto lo stesso: sulle Chiusure l'IC95 dei
 quindici voti contiene lo zero.
 
 ## Equivalenze verificate

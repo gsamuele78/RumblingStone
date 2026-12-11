@@ -32,7 +32,8 @@ Il registro è un **DAG a due livelli** (ADR-0161, regola 8). Ogni punto ha
 un ciclo. Un punto `x` vale solo con `Visto: #PR o SHA · data · chi` (la prova).
 Lo stato di una ondata si calcola dai figli; non si scrive. Un thread entra nel
 piano col campo `Thread:` di un punto: `--thread FILE.json` (elenco dei titoli
-dei thread) rifiuta i thread non agganciati.
+dei thread) rifiuta i thread non agganciati; `--thread-fonti FILE.json` (con `--check`: uscita della
+sveglia o {titolo: fonte}) conta come agganciato un thread col nodo nel corpo di una PR aperta o nella coda.
 
     python3 scripts/piano_ripresa.py --mermaid      # il grafo, da incollare nella documentazione
     python3 scripts/piano_ripresa.py --thread titoli.json --check
@@ -323,9 +324,23 @@ def stato_ondate(punti: list[dict], ondate: set[str]) -> dict:
     return r
 
 
-def thread_non_agganciati(titoli: list[str], punti: list[dict]) -> list[str]:
+def thread_non_agganciati(titoli: list[str], punti: list[dict], fonti: dict[str, str] | None = None) -> list[str]:
+    """I titoli senza nodo. `fonti` (titolo -> da dove viene il nodo) conta come aggancio: un nodo
+    dichiarato nel corpo di una PR aperta o nella coda del thread vale finché la sua PR non è su main."""
     agganciati = " ".join(p["campi"].get("Thread", "") + " " + p["titolo"] for p in punti).lower()
-    return [t for t in titoli if t.lower() not in agganciati]
+    dichiarati = {k.lower() for k, v in (fonti or {}).items() if v}
+    return [t for t in titoli if t.lower() not in agganciati and t.lower() not in dichiarati]
+
+
+def fonti_thread(dati) -> dict[str, str] | None:
+    """Da `--thread-fonti`: o {titolo: fonte} o l'uscita JSON della sveglia (`fermi` con `nodi` e `fonte_nodo`).
+    Un thread senza nodi non entra. None se la forma non si riconosce."""
+    if isinstance(dati, dict) and isinstance(dati.get("fermi"), list):
+        dati = {f.get("title", ""): (f.get("fonte_nodo") or "nodo dichiarato") for f in dati["fermi"]
+                if isinstance(f, dict) and isinstance(f.get("title"), str) and f.get("nodi")}
+    if isinstance(dati, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in dati.items()):
+        return dati
+    return None
 
 
 def rientri(punti: list[dict], oggi: dt.date, d: dict, titoli: list[str] | None,
@@ -1351,7 +1366,7 @@ def metti_visto(testo: str, nodo: str, pr: str, sha: str, oggi: dt.date, chi: st
 # Le parole si riducono ai primi 6 caratteri (singolare e plurale si incontrano).
 # I due voti si mediano (peso uguale): l'ondata è il massimo della media e la fiducia è quel massimo. Poi la calibrazione di
 # Platt dà la probabilità stimata e l'insieme conformale le ondate possibili (ADR-0180).
-# Il banco con le altre tecniche provate è in MS-0397, ADR-0180 e docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md.
+# Il banco con le altre tecniche provate è in MS-0420, ADR-0180 e docs/explanation/COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md.
 BM25_K1, BM25_B, COLLOCA_PREFISSO, NB_ALPHA = 1.5, 0.75, 6, 1.0
 # Soglia: la mediana delle soglie scelte da una validazione incrociata (10 pieghe × 20 semi, bersaglio di precisione 0,80,
 # scelta sul training e applicata al test): 0,44 sui titoli e 0,43 sulle prime quindici parole della Chiusura.
@@ -2349,6 +2364,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="con --colloca-misura: la richiesta provata è il titolo del nodo, le prime 15 parole della Chiusura, o il campo "
                          "Fonte (la richiesta com'è stata scritta, solo i nodi con almeno 5 parole di Fonte)")
     ap.add_argument("--solo-dal", default=None, metavar="AAAA-MM-GG", help="con --colloca-misura: solo i nodi con quel Dal")
+    ap.add_argument("--thread-fonti", default=None,
+                    help="JSON {titolo: fonte} o uscita della sveglia: i thread col nodo nel corpo di una PR o nella coda")
     ap.add_argument("--oggi", default=None, help="AAAA-MM-GG, per misure ripetibili")
     ap.add_argument("--radice", default=None, help="radice del repo (per i test)")
     a = ap.parse_args(argv)
@@ -2388,7 +2405,17 @@ def main(argv: list[str] | None = None) -> int:
         if not isinstance(titoli, list) or not all(isinstance(t, str) for t in titoli):
             print("piano_ripresa: --thread vuole un elenco JSON di titoli (stringhe)", file=sys.stderr)
             return 2
-        errori += [f"thread non agganciato: «{t}»" for t in thread_non_agganciati(titoli, punti)]
+        fonti = None
+        if a.thread_fonti:
+            try:
+                fonti = fonti_thread(json.loads(Path(a.thread_fonti).read_text(encoding="utf-8")))
+            except (OSError, ValueError) as e:
+                print(f"piano_ripresa: --thread-fonti illeggibile: {e}", file=sys.stderr)
+                return 2
+            if fonti is None:
+                print("piano_ripresa: --thread-fonti vuole {titolo: fonte} o l'uscita JSON della sveglia", file=sys.stderr)
+                return 2
+        errori += [f"thread non agganciato: «{t}»" for t in thread_non_agganciati(titoli, punti, fonti)]
     if not punti:
         errori.append("nessun punto letto")
     if a.chiude_in:

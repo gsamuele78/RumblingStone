@@ -1954,7 +1954,7 @@ def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
 
 _RIGA_VELOCITA = re.compile(r"^velocita:\s*(\d+(?:[.,]\d+)?)\s*(m|ft)\b(.*)$", re.M | re.I)
 #: ciò che cambia la velocità e che il conto non sa: oggetti e incantesimi nominati nella scheda…
-_ALTRA_VELOCITA = re.compile(r"stivali del(?:la velocit|l'andatura)|boots of (?:speed|striding)|\bhaste\b|\*velocit[àa]\*|"
+_ALTRA_VELOCITA = re.compile(r"stivali del(?:la velocit|l'andatura)|boots of speed|\bhaste\b|\*velocit[àa]\*|"
                              r"longstrider|passo veloce|expeditious|ritirata rapida", re.I)
 #: …e ciò che la riga stessa della velocità dichiara fra parentesi
 _NOTA_VELOCITA = re.compile(r"stivali|boots|sella|mount|carico|encumb|armored|armatura|corazza", re.I)
@@ -2084,6 +2084,11 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
         if piu:
             atteso += piu
             perche.append(f"monaco +{piu}")
+    if _STIVALI_DEL_BALZO.search(s.testo):
+        # SRD: «increase the wearer's base land speed by 10 feet» (bonus di potenziamento): sale la velocità base,
+        # e l'armatura riduce poi quella nuova (tabella 40 → 30, 50 → 35)
+        atteso += 10
+        perche.append("stivali della falcata e del balzo +10")
     if categoria in mv["rallentano"] and razza not in mv["non_rallenta"]:
         atteso = mv["ridotta"].get(str(atteso), atteso)
         perche.append(f"ridotta da {nome_armatura} ({categoria})")
@@ -2096,7 +2101,7 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
     if ha == atteso:
         return [], []
     testo = f"velocità {m.group(1)} {m.group(2)} ({ha} piedi), la regola dà {atteso} piedi ({', '.join(perche)})"
-    if not oggetti and ha == mv["ridotta"].get(str(atteso)) and (
+    if categoria is None and ha == mv["ridotta"].get(str(atteso)) and (
             not _CA_CON_LE_VOCI.search(s.testo) or _ARMATURA_SENZA_NOME.search(s.testo)):
         # la velocità è quella di chi porta un'armatura media o pesante, e la scheda non scompone la CA
         # o scrive «+11 armatura» senza dire quale (il nome sta nell'equipaggiamento, R-223)
@@ -2110,6 +2115,9 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
     return [{**base, "regola": "numero.velocita", "atteso": atteso, "ha": ha, "testo": testo}], []
 
 
+#: gli stivali che danno +10 piedi alla velocità base (SRD 3.5, d20srd.org/srd/magicItems/wondrousItems.htm)
+_STIVALI_DEL_BALZO = re.compile(r"stivali della falcata e del balzo|stivali degli scatti e dei salti|"
+                                r"boots of striding(?: and springing)?", re.I)
 #: la scheda nomina uno scudo (italiano o inglese)
 _SCUDO_NOMINATO = re.compile(r"\bscud[oi]\b|\bshield\b|\bbuckler\b|\bbrocchier", re.I)
 #: una voce della CA che dà un bonus di armatura senza nominarla («+11 armatura»): la categoria non si legge
@@ -2235,7 +2243,8 @@ def _immunita_del_tipo(s, dati: dict, righe: "list[tuple[int, str]]", base: dict
     if re.search(rf"tratti\s+(?:(?:de[il]|dei|degli|da|del tipo)\s+)?(?:{nome})|\b{tipo} traits\b", testo, re.I):
         return [], []
     attese = list(dati["tipi"][tipo])
-    senza_mente = tipo in ("construct", "ooze", "vermin")
+    # chi è «mindless» perde l'immunità se ha Intelligenza; il PRD PF1e dà al costrutto l'immunità senza condizione
+    senza_mente = tipo in dati.get("senza_mente", ("construct", "ooze", "vermin"))
     if senza_mente and re.search(r"\bInt\.?\s+\d", testo):
         attese = [x for x in attese if x != "influenza mentale"]
     di_immunita = " ".join(r for _, r in righe if re.search(r"immun", r, re.I))
@@ -3178,6 +3187,39 @@ def motore(p: Path, scelto: str) -> "tuple[list[dict], dict]":
     return viol, esito
 
 
+#: i campi del riscontro col libro che chiudono una voce non verificabile, e la regola che chiudono.
+#: La velocità non cambia con i livelli: se la scheda dice quanto il libro il numero stampato è la fonte.
+#: Il danno dei colpi e il grado di sfida si chiudono solo quando `riscontro_libro.py` li ha rifatti dalla
+#: ricetta (dado del libro portato alla taglia, GS del libro più DV, taglia e modello) e ha trovato `torna`.
+#: Gli altri campi cambiano con i livelli e restano al verificatore (R-228; registro `libro_rhod.toml`).
+_CAMPI_DAL_LIBRO = {"velocita": "numero.velocita", "danno": "numero.danno", "gs": "numero.gs"}
+
+
+@lru_cache(maxsize=1)
+def _registro_libro() -> dict:
+    """Esiti, pagina e ricetta del riscontro col libro (sistemi/dnd35/dati/libro_rhod.toml); mai testo del libro."""
+    import tomllib
+    f = ROOT / "sistemi" / "dnd35" / "dati" / "libro_rhod.toml"
+    if not f.exists():
+        return {}
+    with f.open("rb") as fh:
+        return tomllib.load(fh).get("scheda", {})
+
+
+def dal_libro(voci: "list[dict]") -> "tuple[list[dict], list[dict]]":
+    """(voci ancora non verificabili, voci chiuse dal libro con la sua pagina)."""
+    reg = _registro_libro()
+    restano, chiuse = [], []
+    for v in voci:
+        r = reg.get(v["file"])
+        campo = next((c for c, regola in _CAMPI_DAL_LIBRO.items() if regola == v["regola"]), None)
+        if r and campo and r.get("esito", {}).get(campo) == "torna":
+            chiuse.append({**v, "fonte": f"libro RHoD p.{r['pagina']}", "libro": r["libro"]})
+        else:
+            restano.append(v)
+    return restano, chiuse
+
+
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -3208,7 +3250,7 @@ def main(argv: "list[str] | None" = None) -> int:
                   ensure_ascii=False, indent=1)
         print()
         return 0
-    viol, nv, lette = [], [], 0
+    viol, nv, lette, dal_libro_chiuse = [], [], 0, []
     if a.motore:
         import motore_scheda as MS
         try:
@@ -3246,9 +3288,11 @@ def main(argv: "list[str] | None" = None) -> int:
         lette += bool(tv or tn or ti or nvv or nn or av or an or iv or inn or cv or cn or dv or dn or mv or mn
                       or pv or pn or L.leggi(p))
         viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv + wv
-        nv += tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn
+        restano, chiuse = dal_libro(tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn)
+        dal_libro_chiuse += chiuse
+        nv += restano
     if a.json:
-        uscita = {"schede": lette, "violazioni": viol, "non_verificabili": nv}
+        uscita = {"schede": lette, "violazioni": viol, "non_verificabili": nv, "verificate_sul_libro": dal_libro_chiuse}
         if a.motore:
             uscita["motore"] = dal_motore
         json.dump(uscita, sys.stdout, ensure_ascii=False, indent=1)
@@ -3259,7 +3303,8 @@ def main(argv: "list[str] | None" = None) -> int:
             nome = f"{v['talento_it']} — manca " if v["verifica"] == "talenti" else ""
             print(f"{dove}: [{v['verifica']}] {nome}{v['testo']}  [regola {v['regola']}, fonte {v['fonte']}]")
         print(f"{'✗' if viol else '✓'} verifica_scheda: {lette} schede, {len(viol)} violazioni in "
-              f"{len({v['file'] for v in viol})} schede, {len(nv)} voci non verificabili")
+              f"{len({v['file'] for v in viol})} schede, {len(nv)} voci non verificabili"
+              + (f", {len(dal_libro_chiuse)} chiuse sul libro" if dal_libro_chiuse else ""))
         if a.motore:
             print(f"  motore {a.motore}: {dal_motore['giudicati']} elementi giudicati, "
                   f"{dal_motore['sconosciuti']} senza sistema noto (non giudicati)")
