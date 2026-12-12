@@ -593,7 +593,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 
 **CA:** 16 (forma umana), 22 (forma Orso Crudele: −1 taglia, +1 Des, +5 naturale, +5 *Pelle Coriacea*, +2 deflessione)
 **PF:** 108 (14d8+45); 150 in forma d'orso con *Resistenza dell'Orso*
-**TS:** Tempra +14, Riflessi +7, Volontà +16
+**TS:** Tempra +14, Riflessi +5, Volontà +17
 **Caratteristiche:** For 10, Des 16, Cos 16, Int 10, Sag 24, Car 12 (Sag con *Periapto della Saggezza +4*); Orso Crudele: For 31, Des 13, Cos 23 con *Resistenza dell'Orso*
 **Talenti:** Incantesimi Naturali, Robustezza, Incantesimi Estesi, Allerta, Combattere in Sella, Tempra Possente
 
@@ -729,7 +729,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **114** | |
 | **CA** | **22** | (Armatura a Bande +2, Scudo Pesante +1, Des +1) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+13**, Rifl **+7**, Vol **+16** | |
+| **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 `[INFERRED — Quanto BAB dà il Sacerdote delle Rune 3°?; base: Chierico 9 = +6 (SRD), con +2 se la classe va a 2/3 per 3 livelli]` | |
 | **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
@@ -760,7 +760,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **90** | |
 | **CA** | **20** | (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) |
 | **Velocità** | 9m | |
-| **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
+| **TS** | Temp **+7**, Rifl **+14**, Vol **+9** `[Spia Maestra INFERRED]` | |
 | **Attacco Base** | +8 `[INFERRED — Quanto BAB dà la Spia Maestra 4°? Spymaster non è in cache; base: Bardo 8 = +6 (SRD), con +2 se la Spia va a 1/2 o +3 se a 3/4 (da confermare sulla scheda legale, Complete Adventurer p.76)]` | |
 | **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
@@ -793,7 +793,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **84** | |
 | **CA** | **18** | (Bracciali dell'Armatura +4, Anello di Protezione +2, Des +2) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+11**, Rifl **+9**, Vol **+14** | +2 contro incantesimi e veleni |
+| **TS** | Temp **+11**, Rifl **+6**, Vol **+14** | +2 contro incantesimi e veleni |
 | **Attacco Base** | +6 | |
 | **Attacco Melee** | **+5/+0** | *Bastone del Fuoco* (1d6−1) |
 | **For** 8, **Des** 14, **Cos** 18, **Int** 25, **Sag** 12, **Car** 6 | | |

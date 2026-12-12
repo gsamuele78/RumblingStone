@@ -884,10 +884,10 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Sensi:** Scurovisione 18m; Ascoltare +6, Osservare +6
 **CA:** 22 (+1 Des, +8 armatura, +3 scudo), contatto 11, colto alla sprovvista 21
 **PF:** 114 (12d8+60)
-**TS:** Tempra +13, Riflessi +7, Volontà +16
+**TS:** Tempra +14, Riflessi +5, Volontà +17 (Chierico 9 SRD: Tempra buona 6, Riflessi scarsa 3, Volontà buona 6; Runecaster 3 [INFERRED: buona Tempra e Volontà +3, scarsa Riflessi +1]; Cos +5, Des +1, Sag +6, Volontà di Ferro +2)
 **Caratteristiche:** For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 (For e Cos, Cos con *Amuleto della Salute +2*)
 **Velocità:** 6m
-**Attacco Base:** +8; 
+**Attacco Base:** +8 [INFERRED: Runecaster 3 non in cache; Chierico 9 SRD = +6]; 
 **Lotta:** +11
 **Attacco:** *Martello da Guerra Sacro +2* +13 in mischia (1d8+5)
 **Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min), Controllo Pietra.
@@ -943,11 +943,11 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 **Iniziativa:** +4; 
 **Sensi:** Scurovisione 18m; Ascoltare +15, Osservare +15
-**CA:** 20 (+4 armatura, +4 Des, +1 naturale, +1 schivare), contatto 15, colto alla sprovvista 15
+**CA:** 20 (+4 armatura, +4 Des, +1 naturale [INFERRED: fonte da indicare], +1 schivare), contatto 15, colto alla sprovvista 15
 **PF:** 90 (12d6+48)
-**TS:** Tempra +7, Riflessi +14, Volontà +9
+**TS:** Tempra +7, Riflessi +14, Volontà +9 [Spia Maestra 4 INFERRED: Tempra e Volontà scarse +1, Riflessi buona +2 su 4 livelli; Bardo 8 SRD: Tempra scarsa 2 + Cos 4 = 6, Riflessi buona 6 + Des 4 = 10, Volontà buona 6 + Volontà di Ferro 2 + Sag 0 = 8]
 **Velocità:** 9m
-**Attacco Base:** +8; 
+**Attacco Base:** +8 [INFERRED: Spia Maestra 4 non in cache; Bardo 8 SRD = +6]; 
 **Lotta:** +10
 **Attacco:** *Stocco Affilato +1* +13 in mischia (1d6+3/15-20)
 **Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
@@ -957,7 +957,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 *   1° (CD 15): *Charme su Persone*, *Identificare*, *Immagine Silenziosa*, *Cura Ferite Leggere*
 *   0°: *Suono Fantasma*, *Prestidigitazione*, *Individuazione del Magico*, *Lettura del Magico*, *Mano Magica*, *Messaggio*
 **Caratteristiche:** For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 (Cos 18 per i pf)
-**Talenti:** Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare) (Arma Accurata al posto della Competenza nello Stocco, che un bardo ha già).
+**Talenti:** Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare) (Arma Accurata = Weapon Finesse SRD: usa la Destrezza per il tiro per colpire; il bardo ha già la competenza nello Stocco, quindi non è il talento a dare la competenza).
 **Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Orchesco, Goblin: capisce gli ordini dell'orda entro 9 m con Ascoltare CD 15.
 **Equipaggiamento:** *Armatura di Cuoio +2* (Senza Tracce), *Stocco Elfico Affilato +1*, 8 *Pugnali da Lancio +1*, *Kit da Scasso Perfetto*.
@@ -1000,7 +1000,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Caratteristiche:** For 8, Des 14, Cos 18, Int 25, Sag 12, Car 6
 **CA:** 18 (+2 Des, +4 bracciali, +2 deviazione), contatto 14, colto alla sprovvista 16
 **PF:** 84 (13d4+52)
-**TS:** Tempra +11, Riflessi +9, Volontà +14 (+2 contro incantesimi e veleni)
+**TS:** Tempra +11, Riflessi +6, Volontà +14 (+2 contro incantesimi e veleni; Volontà verificata: Mago 10 buona 7 + Maestra 3 buona 3 + Sag +1 + Mantello +3)
 **Velocità:** 6m
 **Attacco Base:** +6;
 **Lotta:** +5
@@ -3122,8 +3122,8 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **114** | |
 | **CA** | **22** | (Armatura a Bande +2, Scudo Pesante +1, Des +1) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+13**, Rifl **+7**, Vol **+16** | |
-| **Attacco Base** | +8 | |
+| **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
+| **Attacco Base** | +8 `[INFERRED — Runecaster 3°]` | |
 | **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
 
@@ -3152,7 +3152,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **CA** | **20** | (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) |
 | **Velocità** | 9m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +8 | |
+| **Attacco Base** | +8 `[INFERRED — Spia Maestra 4°]` | |
 | **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Des** 18, **Cos** 18, **Car** 18 | | |
