@@ -4829,7 +4829,7 @@ finché l'assalto è aperto: il tesoro è lì.
 
 #### PG che volano o saltano — quota, raggio, cosa non possono fare
 
-Il drago entra a 45 m, resta a 19,5 m di quota fra un turno e l'altro
+Il drago entra dall'alto a 45 m, e sopra il cortile la sua quota di gioco è 19,5 m: vi resta fra un turno e l'altro
  e scende sotto i 9 m solo
 per mordere. I numeri dei PG vengono dalle loro schede e dalla PR #664; qui
 non ce ne sono di nuovi.

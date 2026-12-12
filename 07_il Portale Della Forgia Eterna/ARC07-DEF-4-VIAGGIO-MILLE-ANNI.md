@@ -3882,7 +3882,7 @@ finché l'assalto è aperto: il tesoro è lì.
 
 #### PG che volano o saltano — quota, raggio, cosa non possono fare
 
-Il drago entra a 45 m, resta a 19,5 m di quota fra un turno e l'altro
+Il drago entra dall'alto a 45 m, e sopra il cortile la sua quota di gioco è 19,5 m: vi resta fra un turno e l'altro
 `[CANONE — DM 2026-11-30, lavagna della serata]` e scende sotto i 9 m solo
 per mordere. I numeri dei PG vengono dalle loro schede e dalla PR #664; qui
 non ce ne sono di nuovi.
@@ -5108,7 +5108,7 @@ delle gru.
 
 **Le quote dei luoghi** `[CANONE — DM 2026-12-09, 18:41]`. Dalla lavagna del 5/12: le
 torri agli angoli sono alte **15 m**, la balista dentro la montagna sta a **12 m**,
-le mura a **10 m** `[CANONE — DM 2026-12-09, 21:04]`: Jfs aveva detto 10,5 «mi sembra» e poi ha rimandato alla foto della lavagna, dove accanto al tratto di mura c'è scritto «H 10», senza mezzo metro (il «10.5» scritto è solo quello di Artemis e delle viverne). La balista a 12 m è una delle tre, non una quarta `[CANONE — DM 2026-12-09, 20:49]`: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest.<!-- apparato -->`[INFERRED — La balista a sinistra della lavagna è la B1?; base: la lavagna numera le baliste in un altro ordine del master]`<!-- /apparato -->
+le mura esterne a **10 m** `[CANONE — DM 2026-12-09, 21:04]`, e il camminamento sta **4,5 m** sopra il cortile: Jfs aveva detto 10,5 «mi sembra» e poi ha rimandato alla foto della lavagna, dove accanto al tratto di mura c'è scritto «H 10», senza mezzo metro (il «10.5» scritto è solo quello di Artemis e delle viverne). La balista a 12 m è una delle tre, non una quarta `[CANONE — DM 2026-12-09, 20:49]`: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest.<!-- apparato -->`[INFERRED — La balista a sinistra della lavagna è la B1?; base: la lavagna numera le baliste in un altro ordine del master]`<!-- /apparato -->
 
 | Pezzo | Numeri | Base |
 |---|---|---|
@@ -5136,7 +5136,7 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
   per la scena. Lo grida il re quando il drago picchia, ed è il segnale per gli
   argani.<!-- apparato -->`[INFERRED — card aperta: si tiene «Drakh gorûn»?; base: nessuna fonte, nome inventato nella bozza]`<!-- /apparato -->
 
-**Le guardie reali**.<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: Guerriero 11, il punto medio della forbice «Grr 10-12» del master archiviato del Portale, r.292 e r.368]`<!-- /apparato --> Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. Equipaggiamento e talenti sono INFERRED, come sotto.
+**Le guardie reali**.<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: Guerriero 11, il punto medio della forbice «Grr 10-12» del master archiviato del Portale, r.292 e r.368]`<!-- /apparato --> Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto, e dove la fonte non c'è è INFERRED.
 
 <!-- blocco: guardia-reale-scheda -->
 ```statblocco
@@ -5146,25 +5146,36 @@ tipo: Umanoide (nano), legale · Guerriero 11
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
-ca: 21
-ca-dettaglio: contatto 11, impreparato 20 (+8 armatura completa, +2 scudo pesante, +1 DES)
-pf: 98
-pf-dado: 11d10+33 (primo livello al massimo; Cos 16 con il +2 nanico)
-ts: Temp +10, Rifl +4, Vol +4 (+2 contro veleni e incantesimi, nano)
-attributi: For 16 Des 12 Cos 16 Int 10 Sag 12 Car 8
+ca: 22
+ca-dettaglio: contatto 12, impreparato 20 (+8 armatura completa, +2 scudo pesante, +1 DES, +1 schivare)
+pf: 109
+pf-dado: 11d10+33 (primo livello al massimo; Cos 16 con il +2 nanico; +11 da Robustezza)
+ts: Temp +12 (+14 contro veleni e incantesimi, nano), Rifl +4, Vol +6
+attributi: For 16 Des 13 Cos 16 Int 10 Sag 12 Car 8
 velocita: 6 m
-iniziativa: +1
+iniziativa: +5
 sensi: scurovisione 18 m
 attacchi:
-  - Mischia ascia da guerra nanica +15/+10/+5 (1d10+5, 20/×3; Arma Focalizzata +1, Arma Specializzata +2)
+  - Mischia ascia da guerra nanica +16/+11/+6 (1d10+5, 19-20/×3; Arma Focalizzata +1, Arma Focalizzata Superiore +1, Arma Specializzata +2)
 ```
-**Iniziativa** +1 · **Sensi** scurovisione 18 m
+**Iniziativa** +5 (DES +1, Iniziativa Migliorata +4) · **Sensi** scurovisione 18 m
 
-**Difesa** **CA 21** (armatura completa +8, scudo pesante +2, DES +1), contatto 11, impreparato 20 · **pf 98** (11d10+33 in media) · TS Tempra +10, Riflessi +4, Volontà +4 (+2 contro veleni e incantesimi)
+**Difesa** **CA 22** (armatura completa +8, scudo pesante +2, DES +1, Schivare +1), contatto 12, impreparato 20 · **pf 109** (98 con il primo dado al massimo, più 11 di Robustezza; 104,5 con la media dei dadi) · TS Tempra +12 (+14 contro veleni e incantesimi), Riflessi +4, Volontà +6
 
-**Attacco** Vel 6 m · **Mischia** ascia da guerra nanica +15/+10/+5 (1d10+5, critico 20/×3) · BAB +11, FOR +3, Arma Focalizzata +1, con Arma Specializzata +2 ai danni
+**Attacco** Vel 6 m · **Mischia** ascia da guerra nanica +16/+11/+6 (1d10+5, critico 19-20/×3) · BAB +11, FOR +3, Arma Focalizzata +1, Arma Focalizzata Superiore +1, Arma Specializzata +2 ai danni. **Attacco Poderoso** è un'opzione del round, non entra nel tiro normale (vedi il conto).
 
-**Statistiche** For 16, Des 12, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Attacco Poderoso, Robustezza, Tempra Possente, Volontà di Ferro, Schivare, Riflessi in Combattimento, Iniziativa Migliorata, Combattere alla Cieca · **Equipaggiamento** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri) <!-- apparato -->`[INFERRED — equipaggiamento: nessuna fonte]`<!-- /apparato --> · **Linguaggi** Comune, Nanico <!-- apparato -->`[INFERRED — Quali talenti ha scelto la guardia reale di 11° livello?; base: 6 da guerriero e 4 generali, scelti fra i talenti da combattimento SRD]`<!-- /apparato -->
+**Statistiche** For 16, Des 13, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali). Da guerriero: Arma Focalizzata (L1), Attacco Poderoso (L2), Arma Specializzata (L4), Schivare (L6), Critico Migliorato (L8), Arma Focalizzata Superiore (L10). Generali: Tempra Possente (L1), Volontà di Ferro (L3), Robustezza (L6), Iniziativa Migliorata (L9). <!-- apparato -->`[INFERRED — la build dei talenti è la scelta del regolista: Critico Migliorato e Arma Focalizzata Superiore al posto di Riflessi in Combattimento e Combattere alla Cieca; base: massimo legale per Guerriero 11, SRD Talenti. Il tavolo vuole questa build?]`<!-- /apparato --> · **Equipaggiamento** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri) <!-- apparato -->`[INFERRED — equipaggiamento: nessuna fonte]`<!-- /apparato --> · **Linguaggi** Comune, Nanico <!-- apparato -->`[INFERRED — la distribuzione delle caratteristiche (Des 13) non ha fonte nel repo; Des 13 serve a Schivare e non cambia il modificatore, +1 come con 12]`<!-- /apparato -->
+
+**I conti** (SRD 3.5, d20srd.org):
+- CA 22: 10 + armatura completa 8 + scudo pesante 2 + DES +1 + Schivare +1. Schivare richiede Des 13 (SRD, Talenti): la bozza aveva Des 12, e la Des sale a 13 senza cambiare il modificatore. Contatto 12 (la schivare vale contro il contatto), impreparato 20 (si perdono DES e schivare).
+- pf 109: 11d10 con il primo dado al massimo (10), più 10 dadi medi (5,5 a dado, 55), più Cos +3 per livello (33): 98. Robustezza (SRD): +3, più 1 per dado vita oltre il 3°, cioè +8: 11. Media statistica senza il massimo al primo livello: 60,5 + 33 + 11 = 104,5.
+- Tempra +12: base buona 2 + ½ livello (5) = 7, Cos +3, Tempra Possente +2 (SRD: Tempra Possente, +2 sui TS di Tempra) = 12; +2 razziale nano contro veleni e incantesimi, quindi +14 (SRD, Nani).
+- Riflessi +4: base scarsa 1/3 di livello (3) più Des +1. Nessun talento lo tocca.
+- Volontà +6: base scarsa 3, Sag +1, Volontà di Ferro +2 (SRD).
+- Iniziativa +5: Des +1, Iniziativa Migliorata +4 (SRD).
+- Attacco +16/+11/+6: BAB +11/+6/+1, For +3, Arma Focalizzata +1, Arma Focalizzata Superiore +1 (SRD: si sommano, sono talenti diversi). Danno 1d10 +3 For +2 Arma Specializzata (SRD: l'ascia è a una mano, FOR ×1). Minaccia 19-20 con Critico Migliorato (SRD, requisito BAB +8), moltiplicatore ×3.
+- Attacco Poderoso (opzione): fino a −11 al colpire per +11 ai danni con una mano, il doppio con due mani (SRD, Attacco Poderoso).
+- Velocità 6 m: il nano non perde velocità con armatura media o pesante (SRD, Nani).
 <!-- /blocco -->
 
 **Il drago contro il re.** In passata il drago fa un attacco solo. Il morso
@@ -5644,9 +5655,7 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 ```
 <!-- /apparato -->
 
-Le posizioni dei PG sono di riferimento: le sceglie il tavolo, e se non le
-sceglie sfalsale su due righe, perché una linea di 30 m lungo la riga 16 li
-prende tutti. Il re è alle loro spalle, a L17.
+Le posizioni dei PG sono di riferimento: le sceglie il tavolo. Il re è alle loro spalle, a L17.
 
 Se il re esce come esca (A.5), va da L17 a L13; il drago atterra in K-M 9-11.
 Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
