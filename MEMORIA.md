@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, nono giro dei sei pregen ARC08 (lettura a freddo): domanda «Da decidere… | MS-0452 |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, ottavo giro dei sei pregen ARC08 (sesta lettura a freddo, seconda parte) | Baseline degli INFERRED aggiornata nello stesso commit; scelte per Jfs aperte nel rapporto; PR — |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, settimo giro dei sei pregen ARC08 (sesta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, sesto giro dei sei pregen ARC08 (quinta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
@@ -97,7 +98,6 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, correzioni della lettura a freddo di DEF-4 (volo a 10 round al minuto, t… | Corretti i numeri; orologio della notte (tacca), colpo di Hobgoblin, soglia di fuga e Presenza non toccati, aspettano fonte o card. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, guardie reali come Guerriero 11 nano (CA 22, pf 109, Tempra +12, attacco… | Chiusi con fonte: Mithral DES max +3 (SRD, +2 sopra la base della piastra completa, base +1), orologio della notte 8 tacche (dal consiglio all'alba), sensi hob… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
 
 ## Le misure che si portano dietro
 

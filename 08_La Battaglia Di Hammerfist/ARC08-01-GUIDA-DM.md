@@ -794,7 +794,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > *"Borin è il nipote del precedente Re di Hammerfist, un nano nel fiore degli anni che ha dedicato la vita all'arte della guerra. È l'ispiratore naturale delle truppe, quello che grida 'Seguitemi!' e si getta per primo nella mischia. Il suo ruolo è quello di tank e leader in prima linea."*
 
 **Iniziativa:** +1; 
-**Sensi:** Scurovisione 18m; Ascoltare +2, Osservare +2
+**Sensi:** Scurovisione 18 m; Ascoltare +2, Osservare +2
 **Caratteristiche:** For 20, Des 13, Cos 20, Int 10, Sag 10, Car 12
 **CA:** 26 (+1 Des, +10 armatura, +3 scudo, +1 schivare, +1 schivare da Campione Nanico), contatto 13, colto alla sprovvista 26 (Schivare Prodigioso del Campione Nanico al 2° livello, il Difensore Nanico dell'SRD: i bonus di schivare restano)
 **PF:** 142 (10d10+3d12+68)
@@ -837,7 +837,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > *"Dara è la migliore esploratrice di Hammerfist, una nana dai capelli corvini e occhi acuti come lame. Preferisce agire dalle ombre, ma quando è necessario sa comandare con autorità glaciale. È il cecchino del gruppo, specializzata nell'eliminare i bersagli prioritari."*
 
 **Iniziativa:** +4; 
-**Sensi:** Scurovisione 18m; Ascoltare +18, Osservare +18
+**Sensi:** Scurovisione 18 m; Ascoltare +18, Osservare +18
 **CA:** 21 (+5 armatura, +4 Des, +1 schivare, +1 naturale `[INFERRED — da dove viene la naturale?; base: nessuna fonte del repo; scelta DM aperta]`), contatto 15, colto alla sprovvista 16
 **PF:** 102 (12d8+48)
 **TS:** Tempra +12, Riflessi +14, Volontà +9 (Tempra e Volontà aperte: vedi la «Verifica 3.5» sotto)
@@ -846,7 +846,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Lotta:** +14
 **Attacco:** *Arco Lungo Composito Potente (+3) +3* +19 a distanza (1d8+6/x3)
 **Attacco Completo:** *Arco Lungo Composito +3* +19/+14/+9 a distanza (1d8+6/x3),
-**Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni) [PF1e: Ranger, Favored Enemy; SRD 3.5 dà +2 solo ai danni e ad Ascoltare, Osservare, Percepire Intenzioni, Sopravvivenza, Bluff: lettura PF1e scelta dal DM, 2026-11-25], Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo) [Private source], Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
+**Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni) [PF1e: Ranger, Favored Enemy; SRD 3.5 dà +2 solo ai danni e ad Ascoltare, Osservare, Percepire Intenzioni, Sopravvivenza, Bluff: lettura PF1e scelta dal DM, 2026-11-25], Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo) [Private source], Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18 m).
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
 **Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) `[INFERRED — Quale talento occupa lo spazio generale che Resistenza Fisica lasciava libero?; base: Resistenza Fisica è l'Endurance che il Ranger riceve gratis al 3° (SRD), quindi «Resistenza Fisica» e «Endurance» scritti insieme erano lo stesso talento due volte; Tiro Lontano non cambia nessun numero della scheda; scelta DM aperta]`. Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Schivare, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
 **Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
@@ -887,7 +887,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > *"Harbek è anziano per gli standard di battaglia (280 anni) ma la sua fede in Moradin brucia come lava fusa. La sua barba bianca è decorata con rune sacre d'oro, e i suoi occhi grigio acciaio vedono il divino in ogni battaglia. È il consigliere spirituale di Re Thorek e il custode delle tradizioni più antiche."*
 
 **Iniziativa:** +1; 
-**Sensi:** Scurovisione 18m; Ascoltare +6, Osservare +6
+**Sensi:** Scurovisione 18 m; Ascoltare +6, Osservare +6
 **CA:** 22 (+1 Des, +8 armatura, +3 scudo), contatto 11, colto alla sprovvista 21
 **PF:** 114 (12d8+60)
 **TS:** Tempra +14, Riflessi +5, Volontà +17 (Chierico 9 SRD: Tempra buona 6, Riflessi scarsa 3, Volontà buona 6; Runecaster 3 [INFERRED: buona Tempra e Volontà +3, scarsa Riflessi +1]; Cos +5, Des +1, Sag +6, Volontà di Ferro +2)
@@ -896,7 +896,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Base:** +8 [INFERRED: Runecaster 3 non in cache; Chierico 9 SRD = +6]; 
 **Lotta:** +11
 **Attacco:** *Martello da Guerra Sacro +2* +13/+8 in mischia (1d8+5)
-**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus; danni 2d6+11), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min) `[INFERRED — A quali tiri vale la Benedizione di Massa?; base: capacità non dell'SRD]`. Controllo Pietra: tolto dalla scheda, nessun effetto definito.
+**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus; danni 2d6+11), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18 m per 10 min) `[INFERRED — A quali tiri vale la Benedizione di Massa?; base: capacità non dell'SRD]`. Controllo Pietra: tolto dalla scheda, nessun effetto definito.
 **Incantesimi da Chierico (CL 12°; 6/7+1/6+1/5+1/4+1/4+1/3+1 per giorno, con Sag 22; Domini Protezione e Terra):**
 <!-- storico: fino al 2026-11-19 Domini Guerra e Terra, Arma Focalizzata dal dominio e martello +14, Colpo Infuocato nello slot di dominio di 5° e Comunione fra gli altri; Scrivere Pergamene fra i talenti (scelta del DM sulla card del 2026-11-19) -->
 *   6° (CD 22): *Guarigione*, *Ferire*, *Barriera di Lame*, *Pelle di Pietra* (D)
@@ -949,8 +949,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > *"Nala è un enigma anche per gli standard nanici. Ufficialmente è una barda di corte, ma tutti sanno che è molto di più. I suoi capelli neri come carbone nascondono sempre qualche lama segreta, e il suo sorriso dolce può trasformarsi in ghigno mortale in un istante. È l'intelligence di Hammerfist: sa tutto di tutti, e quello che non sa lo scopre."*
 
 **Iniziativa:** +4; 
-**Sensi:** Scurovisione 18m; Ascoltare +15, Osservare +15
-**CA:** 20 (+4 armatura, +4 Des, +1 naturale [INFERRED: fonte da indicare], +1 schivare), contatto 15, colto alla sprovvista 15
+**Sensi:** Scurovisione 18 m; Ascoltare +15, Osservare +15
+**CA:** 20 (+4 armatura, +4 Des, +1 naturale `[INFERRED — da dove viene la naturale di Nala?; base: nessuna fonte del repo; scelta DM aperta]`, +1 schivare), contatto 15, colto alla sprovvista 15
 **PF:** 90 (12d6+48)
 **TS:** Tempra +7, Riflessi +14, Volontà +9 [Spia Maestra 4 INFERRED: Tempra e Volontà scarse +1, Riflessi buona +4 su 4 livelli; Bardo 8 SRD: Tempra scarsa 2 + Cos 4 = 6, Riflessi buona 6 + Des 4 = 10, Volontà buona 6 + Volontà di Ferro 2 + Sag 0 = 8]
 **Velocità:** 6 m (scelta del DM per i pregen nani: il foglio non ne scrive un'altra)
@@ -1003,7 +1003,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > *"Ragnhild ha passato quarant'anni nella biblioteca sotto il tempio, a ricopiare le rune che i chierici non sanno più leggere. Parla poco e scrive molto, e porta le dita sempre macchiate d'inchiostro e di fuliggine. In battaglia è l'artiglieria del gruppo: dove indica col bastone, la pietra prende fuoco."*
 
 **Iniziativa:** +6;
-**Sensi:** Scurovisione 18m; Ascoltare +1, Osservare +1
+**Sensi:** Scurovisione 18 m; Ascoltare +1, Osservare +1
 **Caratteristiche:** For 8, Des 14, Cos 18, Int 25, Sag 12, Car 6
 **CA:** 18 (+2 Des, +4 bracciali, +2 deviazione), contatto 14, colto alla sprovvista 16
 **PF:** 84 (13d4+52)
@@ -1019,7 +1019,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
 **Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, *bastone ferrato* non magico, polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*), perla da 100 mo (*identificare*).
 
-**Incantesimi da Mago (LI 13°; 5/7/8/7/6/5/4/3 al giorno, 0°-7°; slot di base 4/4/4/4/4/3/2/1 + bonus Int 25 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello 0°-7°; nessun 8°-9°; scuole proibite Ammaliamento e Illusione):**
+**Incantesimi da Mago (LI 13°; 5/7/8/7/6/5/4/3 al giorno, 0°-7°; slot di base 4/4/4/4/4/3/2/1 + bonus Int 25 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello 0°-7° e +1 al 2° dal segreto della Maestra del Sapere; nessun 8°-9°; scuole proibite Ammaliamento e Illusione):**
 *   7° (CD 26 Invocazione, 24 altre): *Palla di Fuoco Ritardata*, *Mano Stringente*, *Palla di Fuoco* (rapida)
 *   6° (CD 25/23): *Catena di Fulmini*, *Disintegrazione*, *Dissolvi Magie Superiore*, *Globo di Invulnerabilità*
 *   5° (CD 24/22): *Cono di Freddo*, *Muro di Forza*, *Muro di Pietra*, *Teletrasporto*, *Palla di Fuoco* (potenziata)
@@ -1064,7 +1064,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > *"Yrsa è uno dei dieci capi dei novanta, e da vent'anni porta lo stendardo di Hammerfist in ogni battaglia della fortezza. Ha la voce più forte delle mura e la usa poco: quando grida il nome della fortezza, i nani le vanno dietro. Non è lei che uccide il campione nemico, ma è lei che fa reggere la fila mentre gli altri lo fanno."*
 
 **Iniziativa:** +5;
-**Sensi:** Scurovisione 18m; Percezione +16
+**Sensi:** Scurovisione 18 m; Percezione +16
 **Caratteristiche:** For 24, Des 12, Cos 16, Int 10, Sag 12, Car 14
 **CA:** 32 (+12 armatura, +5 scudo con Scudo Focalizzato, +1 Des, +2 deviazione, +2 naturale), contatto 13, colta alla sprovvista 31 (−2 quando lancia una sfida, tranne contro il bersaglio)
 **PF:** 114 (12d10+48)
@@ -1093,7 +1093,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 - **Emergenza:** se Hrolf cade sull'altare, è lei che prende il suo posto davanti al re.
 - *Morale*: non abbassa mai lo stendardo; sotto i 30 pf lo pianta nella pietra e combatte lì accanto, finché qualcuno non lo raccoglie.
 
-> **Verifica (Cavaliere e Ordine del Drago da Advanced Player's Guide; l'Attacco Poderoso segue la regola 3.5, vedi le scelte aperte)**:
+> **Verifica (Cavaliere e Ordine del Drago da Advanced Player's Guide; l'Attacco Poderoso segue la regola 3.5, vedi la Pagina DM di `ARC08-15`)**:
 > 25 punti (For 17, Des 12, Cos 14, Int 10, Sag 10, Car 14), nana PF1e (+2 Cos,
 > +2 Sag, −2 Car), +3 For ai livelli 4, 8 e 12, *Cintura +4* e *Fascia +2*.
 > Pf: 12×5,5 al dado medio (66) + 3×12 di Cos + 12 di Robustezza = 114. Bonus della classe
@@ -3108,7 +3108,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Abilità e Lingue:** sono nella scheda dell'Appendice E e in `ARC08-15`; qui non si ripetono.
+**Abilità e Lingue:** sono nello statblock dello stesso eroe, più sopra in questo file, e in `ARC08-15`; qui non si ripetono.
 **Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una).
 
 ---
@@ -3126,7 +3126,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **CA** | **21** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 naturale. Contatto 15, colto alla sprovvista 16 |
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6 m | Ignori terreno difficile in montagna |
-| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | Tempra e Volontà aperte: vedi la «Verifica 3.5» di Dara in App. E |
+| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | Tempra e Volontà aperte: vedi la «Verifica 3.5» nella scheda di Dara fra i PNG giocabili, sopra in questo file |
 | **Attacco Base** | +11 | Lotta +14 |
 | **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −2 per ogni incremento in più; le Frecce +2 non si sommano al +3 dell'arco |
 | **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
@@ -3137,10 +3137,10 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
     *   **5 Frecce Ricercanti:** Annullano la probabilità di mancare dovuta all'occultamento; la copertura conta ancora.
 *   **Talenti (6):** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica (bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare, Tiro Lontano.
-*   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18m per 1 round.
+*   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18 m per 1 round.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Abilità e Lingue:** sono nella scheda dell'Appendice E e in `ARC08-15`; qui non si ripetono.
+**Abilità e Lingue:** sono nello statblock dello stesso eroe, più sopra in questo file, e in `ARC08-15`; qui non si ripetono.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
 
 ---
@@ -3174,7 +3174,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Abilità e Lingue:** sono nella scheda dell'Appendice E e in `ARC08-15`; qui non si ripetono.
+**Abilità e Lingue:** sono nello statblock dello stesso eroe, più sopra in questo file, e in `ARC08-15`; qui non si ripetono.
 **Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*), due dosi di polvere di diamante da 250 mo (*pelle di pietra*), un diamante da 5.000 mo (*rianimare morti*).
 
 ---
@@ -3212,7 +3212,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Abilità e Lingue:** sono nella scheda dell'Appendice E e in `ARC08-15`; qui non si ripetono.
+**Abilità e Lingue:** sono nello statblock dello stesso eroe, più sopra in questo file, e in `ARC08-15`; qui non si ripetono.
 **Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
 
 ---
@@ -3236,6 +3236,8 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **For** 8, **Des** 14, **Cos** 18, **Int** 25, **Sag** 12, **Car** 6 | | |
 
 **Abilità:** Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1.
+
+**Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
 
 **ABILITÀ PRINCIPALI:**
 *   **Incantesimi da Mago (LI 13°):** 5/7/8/7/6/5/4/3 al giorno (0°-7°); CD 10 + livello + 7 (+2 in Invocazione). Scuole proibite: Ammaliamento e Illusione. Lista completa nella carta dei poteri, in `ARC08-15`.

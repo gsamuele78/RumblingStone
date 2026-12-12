@@ -1219,6 +1219,8 @@ reparti e i suoi numeri; quella di Dara mai.
 | **Harbek** | i veterani; le Mura | Ragnhild, se c'è; se no Yrsa |
 | **Nala** | i veterani; la Torre Est | quella delle due che resta. Se mancano Harbek e Nala, Ragnhild va alle Mura e Yrsa alla Torre Est |
 
+**Da decidere al tavolo** `[INFERRED — a chi va la Torre Ovest se i giocatori prendono Borin, Harbek, Nala e una fra Ragnhild e Yrsa, e Dara è del DM?; base: la tabella «Manca» non copre il caso, e senza la gemma viola Dara la muove il DM come guida]`: a) chi ha Ragnhild o Yrsa tiene la Torre Ovest coi balestrieri di Dara; b) Dara del DM tiene la Torre Ovest da sola, e il quarto giocatore affianca un settore.
+
 I giocatori possono scambiarsi le squadre prima del primo round; la tabella
 vale se non decidono `[CANONE — DM 2026-11-25, card «tabella Manca»]`.
 Ragnhild al Cancello può Sfidare senza uscire dallo sportello: lancia dalla

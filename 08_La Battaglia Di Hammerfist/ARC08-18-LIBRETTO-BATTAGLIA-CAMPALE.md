@@ -11,8 +11,7 @@
 > (1d20 + AU contro DU, PFU, morale), con le stesse probabilità, ma con i
 > dadi in mano ai giocatori. Perché e come è stato provato:
 > [ADR-0096](../plans/adr/ADR-0096-la-battaglia-campale-si-gioca-con-un-libretto.md).
-> **Stato**: proposta, provata in simulazione e con due letture a freddo;
-> manca la prova al tavolo.
+<!-- Stato: proposta, provata in simulazione e con due letture a freddo; manca la prova al tavolo. -->
 
 ---
 
@@ -47,7 +46,7 @@ Giorno 1, insieme ai modi di gioco (§9):
 | **Ragnhild** | quello di chi manca, come sotto | la sua squadra | come lui |
 | **Yrsa** | quello di chi manca, come sotto | la sua squadra | come lui |
 
-Chi manca fra i primi tre lascia la squadra a Ragnhild o a Yrsa, e quella di Dara non si prende mai:
+Se manca Borin, Harbek o Nala, la sua squadra va a Ragnhild o a Yrsa; quella di Dara non si prende mai:
 
 | Manca | La prende | Settore |
 |---|---|---|
@@ -57,6 +56,8 @@ Chi manca fra i primi tre lascia la squadra a Ragnhild o a Yrsa, e quella di Dar
 
 Se mancano Harbek e Nala, Ragnhild va alle Mura e Yrsa alla Torre Est. I giocatori possono scambiarsi le squadre prima del primo round; la tabella vale se non decidono.
 <!-- [CANONE — DM 2026-11-25, card «tabella Manca»]; fonte: ARC08-DEF-1, «Chi tiene cosa» -->
+
+**Da decidere al tavolo** `[INFERRED — a chi va la Torre Ovest se i giocatori prendono Borin, Harbek, Nala e una fra Ragnhild e Yrsa, e Dara è del DM?; base: la tabella «Manca» non copre il caso, e senza la gemma viola Dara la muove il DM come guida]`: a) chi ha Ragnhild o Yrsa tiene la Torre Ovest coi balestrieri di Dara; b) Dara del DM tiene la Torre Ovest da sola, e il quarto giocatore affianca un settore.
 
 Il **fronte** è quanti reparti nemici ti stanno addosso nello stesso
 momento.

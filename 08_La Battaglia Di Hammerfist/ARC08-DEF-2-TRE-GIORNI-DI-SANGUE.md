@@ -124,8 +124,9 @@
 
 > **La cornice.** I giocatori non giocano i loro personaggi: giocano quattro
 > dei sei eroi di Hammerfist di mille anni fa (Borin, Dara, Harbek, Nala,
-> Ragnhild e Yrsa; Dara c'è sempre), dentro la visione che la Corona dei Re
-> mostra ai Rumbling Stones (Handout 0). Chi tiene cosa: §0-bis.
+> Ragnhild e Yrsa), dentro il salto del Rubino: l'ultimo fuoco della pietra si
+> divide in sei gemme, e l'essenza di ogni PG entra nel corpo del nano della
+> gemma che ha scelto (`ARC07-DEF-4`, Scena 13-bis). Chi tiene cosa: §0-bis.
 >
 > **Quando si gioca**: la serata dopo `ARC08-DEF-1`, con la scheda della
 > Sessione 1 compilata. Il flashback coi pregen sta fra il salto della sera del duello
@@ -555,7 +556,7 @@ perché di Gorthak Avanzato scartato è in A.1-bis.*
 | Guardia del Cancello (Borin) | 11 | 22 | 12 |
 | veterani (Harbek, Nala) | 10 | 21 | 11 |
 | balestrieri (Dara) | 9 | 18 | 9 |
-| con Ragnhild o Yrsa | i reparti dell'eroe non scelto (sotto) | | |
+| con Ragnhild o Yrsa | i reparti di chi manca, tabella Manca (`ARC08-DEF-1`, Scena 8) | | |
 | hobgoblin | 12 | 22 | 10 |
 | guerrieri hobgoblin | 8 | 20 | 11 |
 | orchi | 9 | 16 | 8 |
@@ -580,7 +581,7 @@ DM»]`:
 | **Ragnhild** | sulla cinta: niente fuoco sul ponte; tiene la *porta dimensionale* per portare via chi sta per cadere | un muro sul varco, se un giocatore lo chiede; niente fuoco sulla guardia | AD16, sul Bastione G2: *dissolvi magie* su Fauci, o un muro se un giocatore lo chiede | accanto a Harbek: un muro su una bocca, se i bugbear sono stati visti |
 | **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 4 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
 
-Dara gioca sempre, e non è mai del DM. Le prove simulate non contano l'eroe
+Dara gioca sempre, salvo che nessuno prenda la gemma viola: allora la muove il DM come guida (`ARC08-DEF-1`, «Chi tiene cosa»). Le prove simulate non contano l'eroe
 del DM.
 
 **Il gesto da leggenda: un punto eroe a testa** `[CANONE — DM 2026-11-25,

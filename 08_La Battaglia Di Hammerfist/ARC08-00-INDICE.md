@@ -49,9 +49,8 @@ Hammerfist si gioca su **due livelli di personaggi**:
    quattro giocatori») e in `ARC08-DEF-2` («I numeri dei reparti, giorno
    per giorno»): Dara gioca sempre; chi prende Ragnhild o Yrsa prende la
    squadra (nell'assedio il settore) dell'eroe non scelto fra Borin,
-   Harbek e Nala, mai quella di Dara. La regola aspetta ancora il sì del
-   DM: le domande sono in fondo alla Scena 8 di DEF-1 e alla Scena 4 di
-   DEF-2.
+   Harbek e Nala, mai quella di Dara. Regola decisa dal DM il 2026-11-25
+   (card «tabella Manca»): la tabella è in «Chi tiene cosa» di DEF-1.
 2. **Finale dei Rumbling Stones** (i PG reali): riemergono al Cuore
    della Montagna (Giorno 3) come la riscossa, giocano **solo il
    finale** (D6/E6). Regia del passaggio in `ARC08-11-PONTE-ARRIVO.md`.
