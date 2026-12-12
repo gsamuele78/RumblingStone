@@ -5383,6 +5383,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 - **Data:** 2026-12-12
 - **PR:** #879
+- **ADR:** ADR-0050
 - **Nodo:** R-225
 - **Temi:** avatar radice hella guanti forza durik treant salto-dm booklet duello rubino
 - **Origine:** rilettura a freddo della serata di lunedì 15/12 (richiesta di Jfs del 12/12).
