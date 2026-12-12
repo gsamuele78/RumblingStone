@@ -40,8 +40,9 @@ li decide la Sala:
 2. **La resurrezione di Hella**, cap. IV per intero: il rito, i tre Doni, la
    Custode delle Radici, il risveglio, Durik che si lega a lei.
 3. **Mille anni fa, fino all'alba**, cap. V dall'arrivo alla notte: la targa, Durin, Re Thorek I, l'orologio
-   della notte, Balvar, Zog'tar. **Ci si ferma al primo ariete sulle mura.**
-   Il duello con Skullcrusher e il Rituale 4 sono della sessione dopo.
+   della notte, Balvar, Zog'tar. **Dopo il primo ariete una pausa**, poi le mura, il duello con Skullcrusher,
+   il Rituale e il Salto del Rubino, con le scelte di chi gioca: la serata
+   finisce lì.
 
 **Come si gioca questa serata**:
 
@@ -133,7 +134,8 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 | — | Pausa | | 15 | | |
 | **III** | La soglia | cap. IV §8-ter | 15 | ✉ Le Cronache dei Quattro Eroi | la Sala, di nuovo: il portale non ha ancora un'immagine (§7, riga 6) |
 | **IV** | Mille anni fa, fino all'alba | cap. V Atto I e Atto II, Scene 1-9 | 125 | ✉ il piano di battaglia al consiglio · l'orologio della notte, su un foglio in vista | — |
-| **Stop** | Il primo ariete | cap. V Scena 10, primo box | 5 | | |
+| — | Pausa | | 15 | | |
+| **V** | Le mura all'alba, poi il duello, il Rituale, il Rubino e il Salto | cap. V Scena 10 (15 min), poi il booklet `sessione-duello-e-rubino`, con la sua regia, Atti 0-IV e registro (145 min; 195 con la colonna «intera») | 160 | ✉ le carte del Salto e le sei gemme, dalla regia del duello | |
 
 **Le immagini e la musica**, nell'ordine in cui servono:
 
@@ -143,8 +145,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 - Durik, Atto II al §7: è sulla sua scheda (`PG/Immagini/web/durik2.jpg`);
 - *La canzone delle pietre*, dallo Step 5 al risveglio: `Musica/LaCanzoneDellePietre.mp3`.
 
-**Totale**: circa **4 ore e 40**. Se la serata ne ha quattro, i tagli sono già
-scritti in fondo a ogni atto, sotto **«Se sei in ritardo»**.
+**Totale**: la serata di lunedì finisce **dopo il Salto del Rubino**, con le scelte dei giocatori. Fino al primo ariete sono circa **4 ore e 40**; con la pausa e l'Atto V si arriva a circa **7 ore e 35**, **8 ore e 25** se il duello e il Salto vanno al passo «intera» della regia del duello. È una serata lunga: le pause vere sono dopo l'Atto II e prima dell'Atto V, e il punto dove si può spezzare senza perdere nulla è il primo ariete. I tagli sono scritti in fondo a ogni atto, sotto **«Se sei in ritardo»**.
 
 ---
 
@@ -390,7 +391,7 @@ Se chiedono, Moradin non promette niente oltre la sua riga.
 
 ## §5 · Atto IV — Mille anni fa, fino all'alba *(125 minuti)*
 
-**Decisione S1**: si gioca fino al primo ariete. Il resto è della sessione dopo.
+**Decisione S1**: si gioca fino al Salto del Rubino. Il primo ariete non è più lo stop: è il passaggio all'Atto V, dopo una pausa. Se il tavolo non ce la fa, il primo ariete resta il solo punto dove si può chiudere senza perdere nulla.
 
 | Blocco | Dove | Modalità | Minuti |
 |---|---|---|---:|
@@ -403,7 +404,7 @@ Se chiedono, Moradin non promette niente oltre la sua riga.
 | La postierla e il mare di tende | Scena 6 | skill challenge | 15 |
 | La tenda: Balvar, poi Zog'tar | Scene 7-8 · mappa M7-C | **combattimento completo** | 30 |
 | Vatore, fra le tende al ritorno | Scena 9 | scena grigia | 10 |
-| Stop: il primo ariete | Scena 10, primo box | un box | 5 |
+| Il primo ariete: la pausa, poi l'Atto V | Scena 10, primo box | un box | 5 |
 
 ### IV.1 · L'arrivo
 
@@ -479,13 +480,13 @@ Artemis diventa **gelido**: è il pollice sullo stipite del suo sogno, e lui lo
 sa. Non nominare Sal. Le cinque risposte del party sono tutte grigie; il
 Cronolito garantisce che Vatore sopravviva.
 
-### IV.7 · Lo stop
+### IV.7 · Il passaggio all'Atto V
 
 Quando escono dalla tenda, conta le tacche e leggi la riga della tabella di
 uscita che corrisponde. Poi il primo box della **Scena 10** (*«Il primo
 ariete arriva alle mura…»*). Finisce su **«Che fate?»**.
 
-**Non rispondere.** Chiudi la serata lì: *«Ce lo dite la prossima volta.»*
+**Non rispondere.** Qui si fa la pausa di quindici minuti, poi si riprende con la Scena 10 e con la regia di `sessione-duello-e-rubino` (Atti 0-IV). Se il tavolo è esausto, questo è il solo punto dove si chiude senza perdere nulla: *«Ce lo dite la prossima volta.»*
 
 **Se sei in ritardo** nell'Atto IV, nell'ordine: la targa diventa il solo
 **Fatto** gratis; la pattuglia di Durin si riassume in tre righe (via A, la
@@ -6497,8 +6498,8 @@ L'artefatto che stringe al petto è in **Appendice B**.
 > **Il percorso dell'atto.** Dal primo ariete al ritorno. Le mura, il drago che
 > cala sul cortile, il rito all'incudine, la luce del Rubino.
 >
-> 🛑 **Dove si ferma una serata**: per chi gioca l'arco da capo, la prima serata si ferma al primo box della Scena 10,
-> e il resto dell'atto è della sessione dopo. Un gruppo che riprende a metà
+> 🛑 **Dove si ferma una serata**: per chi gioca l'arco da capo, la serata di lunedì 14/12 prosegue oltre il primo box della Scena 10
+> fino al Salto del Rubino; il primo ariete resta il punto dove si può chiudere prima. Un gruppo che riprende a metà
 > si ferma dove dice la regia della sua serata, sul suo ramo di gruppo.
 > 
 
