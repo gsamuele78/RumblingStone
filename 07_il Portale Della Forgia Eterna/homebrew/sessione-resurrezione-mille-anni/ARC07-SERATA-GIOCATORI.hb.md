@@ -248,13 +248,14 @@ Scende a **+1**: **−1 alla CA** per il resto della campagna.
 azione immediata: quando un alleato entro **9 m** sta per subire danno, Hella
 lo prende su di sé, **dimezzato**.
 
-**E ti torna addosso.** Ogni volta che lei usa lo Scudo, tu sei **accelerato
-per 3 round**, e in quei round ti muovi **verso chi lei ha protetto**: almeno
-un'azione di movimento per round che accorci la distanza, o l'accelerazione si
-spegne. *«Sei accelerato. E vai da lui.»*
+**E ti torna addosso.** Ogni volta che lei usa lo Scudo, sei **accelerato**
+come con l'incantesimo *velocità*, per **3 round**. In ognuno di quei round
+almeno un'azione di movimento deve accorciare la distanza da **chi lei ha
+protetto**, o l'accelerazione si spegne.
 
-**Una volta sola.** Nel momento del bisogno Hella può **rendertelo** per una
-scena intera. Poi mai più.
+**Una volta sola.** Quando lo decide Hella, con un'azione immediata, il seme
+ti rende il **+2 di deflessione** per una scena intera. Poi resta germogliato,
+e non restituisce più.
 
 *Non le hai dato un potere. Le hai passato il tuo mestiere: stare davanti.*
 
@@ -283,8 +284,9 @@ l'**unica** riduzione del danno che avrà.
 **E i Bracieri scaldano il bosco.** Finché sei entro **9 m**, i Treant di
 Adamantio che Hella evoca hanno **resistenza al fuoco 10**.
 
-**Una volta sola.** Nel momento del bisogno Hella può **rendertelo** per una
-scena intera. Poi mai più.
+**Una volta sola.** Quando lo decide Hella, con un'azione immediata, il seme
+ti rende l'**Ancoraggio della Montagna** per una scena intera. Poi resta
+germogliato, e non restituisce più.
 
 *Nel buio lei ha sentito una voce che la teneva ferma. Adesso l'ancora è passata
 a chi l'ha usata.*
@@ -314,8 +316,9 @@ escono dal terreno e metà **fuoco**. Non si prepara e non finisce mai.
 **E la tua luce fa crescere il bosco.** Quando usi *Luce di Lathander* entro
 **9 m** dai Treant di Hella, hanno **Rigenerazione 1** per tutta la durata.
 
-**Una volta sola.** Nel momento del bisogno Hella può **rendertelo** per una
-scena intera. Poi mai più.
+**Una volta sola.** Quando lo decide Hella, con un'azione immediata, il seme
+ti rende i **6d6** del tuo *Eldritch Blast* per una scena intera. Poi resta
+germogliato, e non restituisce più.
 
 *Un warlock non è forte perché colpisce duro. È forte perché può farlo tutto
 il giorno. È esattamente questo che le hai dato.*
