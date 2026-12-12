@@ -1004,15 +1004,15 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Velocità:** 6m
 **Attacco Base:** +6;
 **Lotta:** +5
-**Attacco:** *Bastone del Fuoco* (bastone ferrato) +5 in mischia (1d6−1)
-**Attacco Completo:** *Bastone del Fuoco* +5/+0 in mischia (1d6−1)
+**Attacco:** *bastone ferrato* non magico +5 in mischia (1d6−1)
+**Attacco Completo:** *bastone ferrato* non magico +5/+0 in mischia (1d6−1)
 **Abilità Speciali:** tratti dei nani; Sapere (+10, come la conoscenza bardica); Segreti della Maestra del Sapere: Conoscenza Applicabile (talento Incantesimi Rapidi) e Altro Arcano Ritrovato (uno slot di 2° in più).
 **Talenti:** Scrivere Pergamene (bonus da mago), Iniziativa Migliorata, Incantesimi Focalizzati (Invocazione), Abilità Focalizzata (Conoscenze arcane), Incantesimi Massimizzati (bonus da mago), Incantesimi Potenziati, Creare Bacchette (bonus da mago), Incantesimi Focalizzati Superiore (Invocazione), Incantesimi Rapidi (dal segreto).
 **Abilità:** Conoscenze (arcane) +26, Sapienza Magica +25, Conoscenze (storia) +23, Concentrazione +20, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
 **Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi.
 
-**Incantesimi da Mago (LI 13°; 4/7/7/7/6/5/4/3 al giorno, 0°-7°; slot di base 4/4/4/4/4/3/2/1 + bonus Int 25 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello 1°-7°; nessun 8°-9°; scuole proibite Ammaliamento e Illusione):**
+**Incantesimi da Mago (LI 13°; 4/7/8/7/6/5/4/3 al giorno, 0°-7°; slot di base 4/4/4/4/4/3/2/1 + bonus Int 25 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello 1°-7°; nessun 8°-9°; scuole proibite Ammaliamento e Illusione):**
 *   7° (CD 26 Invocazione, 24 altre): *Palla di Fuoco Ritardata*, *Mano Stringente di Bigby*, *Palla di Fuoco* (rapida)
 *   6° (CD 25/23): *Catena di Fulmini*, *Disintegrazione*, *Dissolvi Magie Superiore*, *Globo di Invulnerabilità*
 *   5° (CD 24/22): *Cono di Freddo*, *Muro di Forza*, *Muro di Pietra*, *Teletrasporto*, *Palla di Fuoco* (potenziata)
@@ -1040,7 +1040,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > Invisibilità*, *Chiaroudienza/Chiaroveggenza* di 3° e *Scrutare*). I livelli
 > da Maestra del Sapere contano tutti per lanciare: LI 13°. Slot del mago di
 > 13° (4/4/4/4/4/3/2/1, 0°-7°) più bonus di Int 25 (2/2/2/1/1/1/1), più uno per livello
-> 1°-7° dalla specializzazione (SRD: «one additional spell of her specialty school per spell level»): totale 0° 4, 1° 7, 2° 7, 3° 7, 4° 6, 5° 5, 6° 4, 7° 3 (la versione precedente 5°-7° 6/5/4 era un conto sbagliato: le liste di 5°-7° qui sotto sono 5/4/3). Nella lista di 2° ci sono otto incantesimi per sette slot: da sistemare col DM. Il 2° in più del segreto non è nella tabella SRD dei Segreti: INFERRED, da confermare col DM. CD: 10 + livello + 7, +2
+> 1°-7° dalla specializzazione (SRD: «one additional spell of her specialty school per spell level»): totale 0° 4, 1° 7, 2° 8 (7 + lo slot bonus del segreto Loremaster «More newfound arcana», SRD), 3° 7, 4° 6, 5° 5, 6° 4, 7° 3 (la versione precedente 5°-7° 6/5/4 era un conto sbagliato: le liste di 5°-7° qui sotto sono 5/4/3). Nella lista di 2° ci sono otto incantesimi per sette slot: da sistemare col DM. Il 2° in più del segreto non è nella tabella SRD dei Segreti: INFERRED, da confermare col DM. CD: 10 + livello + 7, +2
 > in Invocazione. Segreti (tabella SRD, livello + Int): Conoscenza Applicabile
 > (8) al 1° e Altro Arcano Ritrovato (10) al 3°. Gradi di abilità: 102 punti
 > spesi su Int base, nessun grado oltre 16; Sapienza Magica +2 di sinergia da Conoscenze (arcane). Ricchezza: circa 86.000 mo sulle
@@ -1066,7 +1066,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Base:** +12;
 **BMC:** +19; **DMC:** 32 (36 contro spingere e sbilanciare)
 **Attacco:** *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, SRD Dwarf Weapon Familiarity), +23 in mischia (1d10+10/×3: For +7 piena, a una mano; +3 magico; +1 Arma Focalizzata nel +23)
-**Attacco Completo:** *Ascia da Guerra Nanica +3*, a una mano, +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso (−4/+8) +19/+14/+9 (1d10+18/×3)
+**Attacco Completo:** *Ascia da Guerra Nanica +3*, a una mano, +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso (−4 a colpire, +4 ai danni: a una mano il danno è +1× la penalità, SRD Power Attack) +19/+14/+9 (1d10+14/×3)
 **Abilità Speciali:**
 - **Stendardo:** finché lo stendardo è visibile, gli alleati entro 18 m hanno +3 morale ai TS contro paura e +2 morale a colpire in carica.
 - **Sfida (4/giorno, azione veloce):** +12 danni in mischia contro il bersaglio (+18 col bonus della razza preferita). I suoi alleati hanno +4 di circostanza a colpire in mischia il bersaglio finché Yrsa lo minaccia (Ordine del Drago), e il bersaglio ha −2 alla CA contro chiunque altro finché resta nella sua area minacciata (Sfida Pressante).
@@ -1095,7 +1095,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > 7° e 10°). Tattico 3/giorno (1°, 5°, 10°), durata 3 + 6 round. Stendardo
 > +2/+1 al 5°, +1 al 10°. Ordine del Drago: sfida +1 ogni quattro livelli
 > (+4 al 12°), Aiutare gli Alleati +3 al 2° e +1 all'8°. Attacco: 12 + 7 For
-> + 1 Arma Focalizzata + 3 = +23; Attacco Poderoso −4/+8, cioè +19/+14/+9.
+> + 1 Arma Focalizzata + 3 = +23; Attacco Poderoso −4/+4, cioè +19/+14/+9 e danno 1d10+14.
 > Concentrazione Furiosa toglie la penalità al primo attacco solo a chi
 > impugna l'arma a due mani (PF1e, Furious Focus), e Yrsa porta lo scudo
 > pesante: finché lo porta il talento non vale. Il Tattico dà un talento di
@@ -3124,14 +3124,14 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 `[INFERRED — Runecaster 3°]` | |
-| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5) |
+| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5; competenza per arma favorita di Moradin `[INFERRED — FRCS non in cache: il martello da guerra è marziale, il chierico ha competenza solo con le semplici]`) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
 
 **ABILITÀ PRINCIPALI:**
-*   **Scacciare Non Morti (9/giorno):** Bonus di +4 al tiro.
+*   **Scacciare Non Morti (9/giorno):** +4 al tiro (Car +2, +2 da sinergia Conoscenze [religione] con 5+ gradi: SRD, bonus ai tiri di scacciamento).
 *   **Rune di Potere (3/giorno):** Come azione di round completo, puoi incidere una runa su un'arma. L'arma ottiene un **bonus di potenziamento di +1** per 1 ora (non cumulabile con bonus esistenti).
 *   **Incantesimi Chiave:**
-    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x2), *Cura Ferite Gravi* (x2), *Cura Ferite Moderate* (x3).
+    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x1, al 4°), *Cura Ferite Gravi* (x1, al 3°), *Cura Ferite Moderate* (x1, al 2°).
     *   **Supporto:** *Potere Divino* (+bonus attacco, PF temp), *Preghiera* (+1 a tutti i tiri alleati, -1 nemici), *Forza del Toro* (x2).
     *   **Attacco:** *Colpo Infuocato*, *Ferire*.
     *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
@@ -3184,13 +3184,13 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Velocità** | 6m | |
 | **TS** | Temp **+11**, Rifl **+9**, Vol **+14** | +2 contro incantesimi e veleni; Mantello della Resistenza +3 incluso |
 | **Attacco Base** | +6 | |
-| **Attacco Melee** | **+5/+0** | *Bastone del Fuoco* (1d6−1) |
+| **Attacco Melee** | **+5/+0** | *bastone ferrato* non magico (1d6−1) |
 | **For** 8, **Des** 14, **Cos** 18, **Int** 25, **Sag** 12, **Car** 6 | | |
 
 **Abilità:** Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 
 **ABILITÀ PRINCIPALI:**
-*   **Incantesimi da Mago (LI 13°):** 4/7/7/7/6/5/4/3 al giorno (0°-7°); CD 10 + livello + 7 (+2 in Invocazione). Scuole proibite: Ammaliamento e Illusione. Lista completa nella Guida del DM (`ARC08-01`, Ragnhild).
+*   **Incantesimi da Mago (LI 13°):** 4/7/8/7/6/5/4/3 al giorno (0°-7°); CD 10 + livello + 7 (+2 in Invocazione). Scuole proibite: Ammaliamento e Illusione. Lista completa nella Guida del DM (`ARC08-01`, Ragnhild).
 *   **Palla di Fuoco Ritardata (7°):** 13d6 di fuoco, CD 26.
 *   **Incantesimi Rapidi (segreto):** una Palla di Fuoco rapida per round come azione gratuita.
 *   **Muri:** *Muro di Fuoco*, *Muro di Pietra*, *Muro di Forza* chiudono una breccia per tutto lo scontro.
@@ -3224,7 +3224,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Sfida (4/giorno, azione veloce):** contro il bersaglio **+12 danni** (+18 col bonus della razza preferita); i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri.
 *   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** o **Difesa Coordinata**: uno per uso.
 *   **Strategia (azione standard):** a ogni alleato entro 9 m dai +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato. Una volta per alleato per combattimento.
-*   **Attacco Poderoso (a una mano):** −4 a colpire e +8 ai danni: **+19/+14/+9** (1d10+18). La Concentrazione Furiosa non vale finché porti lo scudo.
+*   **Attacco Poderoso (a una mano):** −4 a colpire e +4 ai danni (a una mano: +1 volta la penalità, SRD Power Attack): **+19/+14/+9** (1d10+14). La Concentrazione Furiosa non vale finché porti lo scudo.
 
 ---
 

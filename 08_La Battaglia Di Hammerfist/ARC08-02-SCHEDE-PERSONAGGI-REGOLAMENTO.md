@@ -731,17 +731,17 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 `[INFERRED — Quanto BAB dà il Sacerdote delle Rune 3°?; base: Chierico 9 = +6 (SRD), con +2 se la classe va a 2/3 per 3 livelli]` | |
-| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5) |
+| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5; competenza per arma favorita di Moradin `[INFERRED — FRCS non in cache: il martello da guerra è marziale, il chierico ha competenza solo con le semplici]`) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
 
 **Abilità:** Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5.
 **Lingue:** Comune, Nanico, Terran.
 
 **ABILITÀ PRINCIPALI:**
-*   **Scacciare Non Morti (9/giorno):** Bonus di +4 al tiro.
+*   **Scacciare Non Morti (9/giorno):** +4 al tiro (Car +2, +2 da sinergia Conoscenze [religione] con 5+ gradi: SRD, bonus ai tiri di scacciamento).
 *   **Rune di Potere (3/giorno):** Come azione di round completo, puoi incidere una runa su un'arma. L'arma ottiene un **bonus di potenziamento di +1** per 1 ora (non cumulabile con bonus esistenti).
 *   **Incantesimi Chiave:**
-    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x2), *Cura Ferite Gravi* (x2), *Cura Ferite Moderate* (x3).
+    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x1, al 4°), *Cura Ferite Gravi* (x1, al 3°), *Cura Ferite Moderate* (x1, al 2°).
     *   **Supporto:** *Potere Divino* (+bonus attacco, PF temp), *Preghiera* (+1 a tutti i tiri alleati, -1 nemici), *Forza del Toro* (x2).
     *   **Attacco:** *Colpo Infuocato*, *Ferire*.
     *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
@@ -795,14 +795,14 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Velocità** | 6m | |
 | **TS** | Temp **+11**, Rifl **+9**, Vol **+14** | +2 contro incantesimi e veleni (Mantello della Resistenza +3 incluso in tutti e tre) |
 | **Attacco Base** | +6 | |
-| **Attacco Melee** | **+5/+0** | *Bastone del Fuoco* (1d6−1) |
+| **Attacco Melee** | **+5/+0** | *bastone ferrato* non magico (1d6−1) |
 | **For** 8, **Des** 14, **Cos** 18, **Int** 25, **Sag** 12, **Car** 6 | | |
 
 **Abilità:** Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
 
 **ABILITÀ PRINCIPALI:**
-*   **Incantesimi da Mago (LI 13°):** 4/7/7/7/6/5/4/3 al giorno (0°-7°; base 4/4/4/4/4/3/2/1 + bonus Int 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello, 1°-7°); CD 10 + livello + 7, +2 in Invocazione. Scuole proibite: Ammaliamento e Illusione. La lista preparata è nella Guida del DM (`ARC08-01`, Ragnhild); la carta dei poteri in `ARC08-15`.
+*   **Incantesimi da Mago (LI 13°):** 4/7/8/7/6/5/4/3 al giorno (0°-7°; base 4/4/4/4/4/3/2/1 + bonus Int 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello, 1°-7°); CD 10 + livello + 7, +2 in Invocazione. Scuole proibite: Ammaliamento e Illusione. La lista preparata è nella Guida del DM (`ARC08-01`, Ragnhild); la carta dei poteri in `ARC08-15`.
 *   **Palla di Fuoco Ritardata (7°):** 13d6 di fuoco, CD 26. La tua carta più forte.
 *   **Palla di Fuoco rapida (7°):** con Incantesimi Rapidi la lanci come azione gratuita (una per round), e nello stesso round lanci anche un altro incantesimo.
 *   **Muri:** *Muro di Fuoco*, *Muro di Pietra*, *Muro di Forza* chiudono una breccia per tutto lo scontro.
@@ -836,7 +836,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 *   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** o **Difesa Coordinata**: uno per uso.
 *   **Strategia (azione standard):** a ogni alleato entro 9 m dai +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato. Una volta per alleato per combattimento.
 *   **Aiutare gli Alleati:** quando usi aiutare un altro, l'alleato prende **+4** invece di +2.
-*   **Attacco Poderoso:** −4 a colpire e +8 ai danni: **+19/+14/+9** (1d10+18). La Concentrazione Furiosa non vale finché porti lo scudo.
+*   **Attacco Poderoso:** −4 a colpire e +4 ai danni (a una mano: +1 volta la penalità, SRD Power Attack): **+19/+14/+9** (1d10+14). La Concentrazione Furiosa non vale finché porti lo scudo.
 
 ---
 <div style="page-break-before:always"></div>

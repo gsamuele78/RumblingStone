@@ -392,7 +392,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Attacco base** | sempre | +23/+18/+13, danni 1d10+10 (×3 sul critico) | Combattere +23 |
-| **Attacco Poderoso** | prima di tirare | togli 4: **+19/+14/+9**, danni **1d10+18**. Con lo scudo la Concentrazione Furiosa non vale | no |
+| **Attacco Poderoso** | prima di tirare | togli 4 a colpire e aggiungi 4 ai danni (a una mano, SRD Power Attack): **+19/+14/+9**, danni **1d10+14**. Con lo scudo la Concentrazione Furiosa non vale | no |
 | **Sfida** | 4 volte al giorno, azione veloce | scegli un nemico: contro di lui fai **+18** danni in mischia, e i tuoi alleati hanno **+4** a colpirlo finché lo minacci; finché resta vicino a te, lui ha **−2** alla CA contro gli attacchi degli altri. Tu hai **−2** alla CA contro tutti tranne lui | sì, nel duello del gesto **Sfidare** |
 | **Stendardo** | finché si vede | gli alleati entro 18 m hanno **+3** ai TS contro la paura e **+2** a colpire in carica | è già dentro il gesto Comandare |
 | **Tattico** | 3 volte al giorno, azione veloce | per 9 round gli alleati entro 9 m che ti vedono e ti sentono hanno un talento di squadra a tua scelta: **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, **+2** alla difesa dalle manovre, +4 contro chi è più grande di voi) | no: dura meno di un round di battaglia |
