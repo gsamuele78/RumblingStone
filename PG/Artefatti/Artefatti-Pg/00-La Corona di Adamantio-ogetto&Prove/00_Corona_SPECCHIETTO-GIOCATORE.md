@@ -1,7 +1,7 @@
 # SPECCHIETTO — Corona di Adamantio (Thorik), stadio 3
 
 Stato: stadio 3, le tre gemme accese o spese (Topazio e Smeraldo accesi, Rubino speso), Rituali 1-4 completati. Foglio aggiornato al 2026-12-12.
-Ciò che non è qui non lo sai ancora: lo stadio successivo lo consegna il DM quando si sblocca.
+Ciò che non è qui, la Corona non lo fa.
 
 Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le sinergie con l'Anello e i Bracieri (Colpo dell'Alba Oscura, Trinità Divina) vale la scheda. Per il resto, se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
@@ -11,7 +11,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 - **Non fa:** nulla di questo vale se non porti la Corona.
 - **Tipo di azione e usi:** Sempre attivo · costante, finché porti la Corona.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** nulla: la scheda elenca solo questi due effetti.
+- **Chiedi al DM:** nulla: sono i due effetti di questa sezione (immunità alla paura e Scurovisione).
 
 ## Corona di Protezione (+3 deviazione)
 
@@ -39,7 +39,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 
 ## Manto di Pietra e Spirito
 
-- **Fa:** Mente Vuota permanente, sempre attiva: sei immune agli effetti mentali e alla divinazione. Vale ovunque, anche staccato da terra. Hai riduzione del danno 5/epico e malvagio: la supera solo un'arma che sia insieme epica e malvagia. In un Nodo Terrestre, 1 volta al mese, puoi chiedere a Moradin una Comunione (1 round, LI 20°): risponde sì o no.
+- **Fa:** Mente Vuota permanente, sempre attiva: sei immune agli effetti mentali e alla divinazione. Vale ovunque, anche staccato da terra. Hai riduzione del danno 5/epico e malvagio: la supera solo un'arma che sia insieme epica e malvagia. In un Nodo Terrestre, 1 volta al mese, puoi chiedere a Moradin una Comunione (1 round, LI 20°, una domanda per livello dell'incantatore): risponde sì o no.
 - **Non fa:** la riduzione non vale contro un'arma che sia solo epica, o solo malvagia. La Comunione non risponde a domande aperte: solo sì o no. Fuori da un Nodo Terrestre non c'è Comunione.
 - **Tipo di azione e usi:** Sempre attivo · costante. La Comunione: 1/mese, in un Nodo Terrestre, 1 round.
 - **Dopo l'uso:** la Comunione si consuma per il mese; la riduzione e la Mente Vuota non si consumano.
@@ -79,7 +79,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 
 ## Aura della Forgia Eterna
 
-- **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina e Protezione dal Male (+2 di deviazione alla CA, che non si somma a quello della Corona: vale il più alto). Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
+- **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina e Protezione dal Male (+2 di deviazione alla CA e +2 di resistenza ai tiri salvezza, solo contro creature malvagie; la deviazione non si somma a quella della Corona: vale il più alto). Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
 - **Non fa:** il +4 di morale non vale per i non nani, e non si somma al +1 di morale della Consapevolezza né a quello della Benedizione: vale il più alto. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°).
 - **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** si ricarica con la settimana.
@@ -103,7 +103,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 
 ## Topazio — Tempo Immutabile (acceso)
 
-- **Fa:** 1 volta al mese, da un Nodo Terrestre, con un rituale di 1 ora: porta te e fino a 8 creature consenzienti in un punto di forgiatura del passato. Sempre: Percezione del Tempo (sai quanto tempo passa e quanti giorni e ore mancano a Hammerfist). A volte: Visione Temporale (rivedi un evento grosso del passato, nel luogo dove è successo).
+- **Fa:** 1 volta al mese, da un Nodo Terrestre, con un rituale di 1 ora: porta te e fino a 8 creature consenzienti in un punto di forgiatura del passato. Sempre: Percezione del Tempo (sai sempre quanto tempo passa). A volte: Visione Temporale (rivedi un evento grosso del passato, nel luogo dove è successo).
 - **Non fa:** non si attiva fuori da un Nodo Terrestre. Non si fa in meno di 1 ora. Non è gratuito: a ogni viaggio Thorik invecchia 1d10 anni, permanenti. Non porta chi non è consenziente.
 - **Tipo di azione e usi:** Minuti · rituale di 1 ora, 1/mese, solo da un Nodo Terrestre.
 - **Dopo l'uso:** l'invecchiamento arriva subito ed è permanente. L'uso si ricarica con il mese. Pegno per chi non è nano né fedele di Moradin: scegli insieme un punto permanente di Costituzione, un tesoro da almeno 5.000 mo, o un servizio futuro e vincolante. Se il pegno non si paga, chi non è benedetto fa un TS Tempra CD 25, oppure resta in parte pietrificato (−3 m di velocità, −2 DES) finché non lo curano.
@@ -115,25 +115,33 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
   - **Bastione della Terra:** un muro di pietra spesso 9 m, fino a 140 m cubi.
   - **Forgia della Vita:** la terra torna fertile per 30 m di raggio, e resta consacrata (permanente).
   - **Giudizio della Montagna:** terremoto di 15 m di raggio, TS Riflessi CD 22. Risparmia i nani che designi e le loro opere.
-- **Non fa:** il Giudizio risparmia solo i nani che designi: gli altri nell'area fanno il TS Riflessi CD 22 come tutti. Non è un effetto di Bastione né di Forgia: si sceglie uno solo dei tre.
+- **Non fa:** il Giudizio risparmia solo i nani che designi: gli altri nell'area fanno il TS Riflessi CD 22 come tutti. Ogni uso è uno solo dei tre effetti: Bastione, Forgia o Giudizio.
 - **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** l'uso si ricarica con la settimana. Ogni uso dello Smeraldo costa 1.000 mo sepolti (una gemma o un'arma perfetta).
 - **Chiedi al DM:** se il raggio del Giudizio (15 m) conta dal centro o dal bordo, e se il Bastione si può costruire su acqua.
 
 ## Rubino — Possanza Nanica (speso)
 
-- **Fa:** si è acceso una volta sola, e quel fuoco ti ha riportato nel 1372 (il Salto). La pietra resta nel suo incasso, e la Corona è intera.
+- **Fa:** si è acceso una volta sola, e quel fuoco ti ha riportato nel 1372 (il Salto indietro nel tempo). La pietra resta nel suo incasso, e la Corona è intera.
 - **Non fa:** non si riaccende, e nessun rito lo riattiva. Ora non ti dà niente di nuovo: il suo effetto è già passato.
-- **Tipo di azione e usi:** Sempre attivo · nessun uso, il potere è speso.
+- **Tipo di azione e usi:** Sempre attivo · speso: non c'è nessun uso da segnare.
 - **Dopo l'uso:** nulla. È finito.
 - **Chiedi al DM:** nulla: è chiuso.
+
+## Il dono a Hella — Scudo del Custode
+
+- **Fa:** 1 volta al giorno, quando subisci un danno, Hella ti copre: il danno è dimezzato se lei è entro 9 m.
+- **Non fa:** non vale se Hella è più lontana di 9 m, e non ferma gli effetti che non sono danno.
+- **Tipo di azione e usi:** Immediata · 1/giorno.
+- **Dopo l'uso:** segna l'uso. Si ricarica all'alba.
+- **Chiedi al DM:** se lo Scudo vale contro un danno che arriva a Hella nello stesso momento.
 
 ## Quello che la Corona ti è costato
 
 - **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo due volte: per incastonare lo Smeraldo e per il rito di Hella. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS.
-- **Non fa:** la Corona non si toglie, neanche con tutte e tre le gemme accese, e se qualcuno te la vuole strappare non collabora. Per toglierla serve *Rimuovere Maledizione*.
+- **Non fa:** la Corona non si toglie, neanche con tutte e tre le gemme accese, e se qualcuno te la vuole strappare non collabora. Per toglierla serve una prova di livello dell'incantatore CD 25 (regola della casa).
 - **Tipo di azione e usi:** Sempre attivo · costo costante, non si spende.
-- **Dopo l'uso:** nulla da spendere. Per toglierla serve *Rimuovere Maledizione* CD 25.
+- **Dopo l'uso:** nulla da spendere. Per toglierla serve una prova di livello dell'incantatore CD 25 (regola della casa).
 - **Chiedi al DM:** nulla sul punteggio di Destrezza: è fissato al rito.
 
 <!-- NOTE PER IL DM (non per i giocatori)

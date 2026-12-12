@@ -45,10 +45,10 @@
 |---|---|---|---|---|---|
 | corona | 0 · indossata | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme_DM.html` | `corona · S0 · r5 · 2026-09-25` | ✅ passato |
 | corona | 1 · Topazio | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma.html` | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma_DM.html` | `corona · S1 · r6 · 2026-09-25` | ✅ passato |
-| corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r8 · 2026-12-12` | ✅ passato |
-| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r11 · 2026-12-12` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
+| corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r9 · 2026-12-12` | ✅ passato |
+| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r12 · 2026-12-12` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
 | aegis | 0 · pre-risveglio | `Aegis Fang/00_Aegis_Fang_Stadio0.html` | `Aegis Fang/00_Aegis_Fang_Stadio0_DM.html` | `aegis · S0 · r8 · 2026-10-15` | ✅ superato dal Rituale 4 (Jfs 2026-12-12) |
-| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r9 · 2026-12-12` | ▶ oggi (Rituale 4 giocato, R-054; Jfs 2026-12-12: Aegis completa allo stadio 1) |
+| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r10 · 2026-12-12` | ▶ oggi (Rituale 4 giocato, R-054; Jfs 2026-12-12: Aegis completa allo stadio 1) |
 | anello | 0 · l'anello del caos | `ringOfChaoticIllumination/01_Anello_S0_Originale.html` | `ringOfChaoticIllumination/01_Anello_S0_Originale_DM.html` | `anello · S0 · r5 · 2026-09-25` | ✅ passato |
 | anello | 1 · le due divinità | — | `ringOfChaoticIllumination/02_Anello_S1_Due_Divinita_DM.html` | `anello · S1 · r4 · 2026-09-25` | scritto, mai dato al giocatore (D11) |
 | anello | 2 · il Riforgiato | `ringOfChaoticIllumination/00_Ring_Riforgiato.html` | `ringOfChaoticIllumination/00_Ring_Riforgiato_DM.html` | `anello · S2 · r5 · 2026-09-25` | ▶ oggi |
@@ -112,7 +112,7 @@ delle regole, con un banner sui quattro punti superati; il confronto potere
 per potere è in `ARTEFATTI-AUDIT-POTERI-2026-09-25.md` §1.
 **HANDOUT giocatore — stato attuale**: `Artefatti-Pg/00-La Corona di
 Adamantio-ogetto&Prove/00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` (creata in T4:
-scheda di stato con i poteri sbloccati, gli snapshot etichettati e le note DM; superata dalla pagina S3 r11 del 2026-12-12, che porta il banner e non si stampa).
+scheda di stato con i poteri sbloccati, gli snapshot etichettati e le note DM; superata dalla pagina S3 r12 del 2026-12-12, che porta il banner e non si stampa).
 
 Cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`:
 
@@ -165,7 +165,7 @@ Cartella `Artefatti-Pg/Aegis Fang/`:
 
 > **↩ Eco del rituale P3B (v4-bis, DM 2026-09-12)**: Aegis Fang **non viene
 > donata** al rituale di Hella — il dono di Thorik è **un punto della deviazione
-> della Corona**. L'arma però è **senziente (Ego 14)** e reagisce alla scelta
+> della Corona**. L'arma però è **senziente (Ego 14 allo stadio 0, Ego 20 allo stadio 1)** e reagisce alla scelta
 > del portatore: 🟢 se dona, **smette di dubitare di lui** (nessuna prova di
 > opposizione per un arco); 🔴 se rifiuta, **lo giudica** nelle scene che
 > riguardano Hella o dei nani da proteggere. **Riportato** nel master

@@ -1312,7 +1312,7 @@ Fonti di ogni numero e regola.
 - Tutti gli altri poteri (Corona, Senzienza, Aura, Risonanza, Richiamo, Topazio, Smeraldo): `[Private source]` e `[CANONE — DM]`, scheda 00 e 03.
 
 Conflitti di scheda (da portare al custode del canone):
-1. **Punteggio di partenza di Destrezza.** Risolto dalla decisione di Jfs (MS-0309): 14 → 12 → 10. La tabella markdown della scheda 00 (10 → 8 → 6) è il dato vecchio e va allineato; lo stato di `campaign/state.md` (riga 405) dice ancora 10 → 8 → 6 e va allineato dal custode.
+1. **Punteggio di partenza di Destrezza.** Risolto dalla decisione di Jfs (MS-0309): 14 → 12 → 10. La tabella markdown della scheda 00 (10 → 8 → 6) è il dato vecchio e va allineato; la riga della Corona in `campaign/state.md` (r.406) va confrontata dal DM con questo canone (14 → 12 → 10).
 2. **Mente Vuota, ampiezza (scelta di Jfs, 5/12).** Vale la scheda consegnata al giocatore (00, STATO-ATTUALE r.38): immune al mentale e alla divinazione. Le pagine HTML 02 e 03 (giocatore e DM) sono state allineate alla stessa formula. La regola SRD di Mind Blank è un riferimento, non la definizione del potere.
 3. **Protezione +2 dopo il dono.** Coerente fra le due schede (+2 con il dono, +3 senza).
 

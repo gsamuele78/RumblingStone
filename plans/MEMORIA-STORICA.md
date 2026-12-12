@@ -5495,3 +5495,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** tolto il residuo «calda» dalla Senzienza (Con te non contende mai l'Ego); CA «resta +1»; la pagina giocatore dice solo «Artefatto maggiore: inestimabile, non si vende», il conto resta nella sezione solo DM; il +4 CAR è del rito dello Smeraldo anche in S2; l'Aura dice che il +4 di morale non si somma a quello della Consapevolezza e della Benedizione. Le schede di stato della Corona e di Aegis portano un banner «superata», il master di Aegis dichiara lo stadio 1, la DES è 14, 12, 10. Gli specchietti rimandano alla scheda per le sinergie.
 - **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: Ritornante (torna in mano o cade), caselle dell'esito del duello, cosa cerca la Guida di Moradin, livello di incantatore del Condotto Divino, somme contro un drago con Dragondoom e Bane, Mente Vuota contro gli effetti mentali dell'Aura, durata del +4 di morale e distanza di «ti vede».
+
+### MS-0458 · 2026-12-12 · R-225: quarta lettura a freddo, Corona S3 r12, S2 r9 e Aegis S1 r10
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 2d156474e, verificata sui file, su `campaign/state.md` r.91, r.405 e r.406 e sull'SRD (equipment r.47, spells-p-r r.860, magic-items-vi r.59).
+- **Testo:** la Corona sul capo di Thorik, senza «sveglia» in Aegis; azione ed effetti delle sinergie scritti sulla scheda; Scudo del Custode con le due regole di C2; riga del lancio di Aegis (−4, 3 m); Protezione dal Male solo contro i malvagi e +2 di resistenza; Comunione una domanda per livello; «prova di livello dell'incantatore CD 25 (regola della casa)» al posto di Rimuovere Maledizione; netto +1 al posto dei condizionali; Rubino uniforme; schede DM di Aegis soprainsieme della pagina giocatore; Dragondoom marcata Private-MIC; Ego 20 in matrice e master.
+- **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** il commento NOTE PER IL DM nello specchietto della Corona non si toglie (lo richiede validate_specchietti); effetto al TS fallito del Giudizio della Montagna e coerenza del Bastione 9 m/140 m3 non sono in SRD; LI delle cure di Aegis a Jfs.
