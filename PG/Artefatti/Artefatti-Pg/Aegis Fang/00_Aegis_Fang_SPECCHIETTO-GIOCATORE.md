@@ -1,8 +1,8 @@
-# SPECCHIETTO — Aegis Fang (Thorik), Pagina 1
+# SPECCHIETTO — Aegis Fang (Thorik), stadio 1
 
 Stato: stadio 1, risveglio pieno (dal Rituale 4). Foglio aggiornato al 2026-12-12.
 
-Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
+Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le sinergie con gli altri artefatti (Anello, Bracieri, Corona) vale la scheda. Per il resto, se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
 ## Bonus +4 (potenziamento)
 
@@ -79,7 +79,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 ## Senzienza (Ego 20)
 
 - **Fa:** Aegis Fang ha Intelligenza 16, Saggezza 17, Carisma 18. Parla in Comune e Nanico, e comunica in telepatia. Ha scurovisione 18 m e Udito. Parla poco, consiglia solo nelle situazioni più disperate, e quando un drago è vicino lo senti.
-- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: l'Ego 20 può tirare un'opposizione (il DM decide quando). Al rito di Hella hai donato: fino alla fine dell'Arco 08 (Battaglia di Hammerfist) non tira l'opposizione contro di te.
+- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: l'Ego 20 può tirare un'opposizione (il DM decide quando). Al rito di Hella hai donato: fino alla fine della Battaglia di Hammerfist non tira l'opposizione contro di te.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** quando l'Ego si oppone e con quale prova.

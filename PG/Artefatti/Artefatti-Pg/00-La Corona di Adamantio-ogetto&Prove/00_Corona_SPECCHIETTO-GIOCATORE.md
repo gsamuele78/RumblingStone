@@ -3,7 +3,7 @@
 Stato: stadio 3, le tre gemme accese o spese (Topazio e Smeraldo accesi, Rubino speso), Rituali 1-4 completati. Foglio aggiornato al 2026-12-12.
 Ciò che non è qui non lo sai ancora: lo stadio successivo lo consegna il DM quando si sblocca.
 
-Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
+Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le sinergie con l'Anello e i Bracieri (Colpo dell'Alba Oscura, Trinità Divina) vale la scheda. Per il resto, se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
 ## Dal primo giorno
 
@@ -80,10 +80,10 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 ## Aura della Forgia Eterna
 
 - **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina e Protezione dal Male (+2 di deviazione alla CA, che non si somma a quello della Corona: vale il più alto). Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
-- **Non fa:** il +4 di morale non vale per i non nani. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°).
+- **Non fa:** il +4 di morale non vale per i non nani, e non si somma al +1 di morale della Consapevolezza né a quello della Benedizione: vale il più alto. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°).
 - **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** si ricarica con la settimana.
-- **Chiedi al DM:** se gli effetti sui nemici dei nani valgono anche contro creature immuni alla paura.
+- **Chiedi al DM:** quanto dura il +4 di morale, da che distanza un nano ti vede, e se gli effetti sui nemici dei nani valgono anche contro creature immuni alla paura.
 
 ## Risonanza con Aegis Fang (solo con l'ascia in mano)
 

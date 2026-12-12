@@ -1,5 +1,8 @@
 # Aegis Fang — Guida DM (MASTER)
 
+> **Stadio corrente: 1 (risveglio pieno, dal Rituale 4, 2026-12-03/12).** La scheda per il tavolo è `01_Aegis_Fang_Stadio1.html` (r9): Bonus +4, Sacra, Condotto Divino, Telepatia, Ritornante, Dragondoom, Bane contro Fauci di Palude (INF-002), Ego 20 (state.md r.406; DEF-4 Scena 13). Le sezioni qui sotto che descrivono lo stadio 0 sono storia.
+
+
 > **Stato**: ⭐ MASTER canonico (lotto **T6b**, 2026-07-04). Portatore:
 > **Thorik**. Stato corrente: `campaign/state.md` §6 (*pre-full-awakening*).
 > Scheda giocatore: `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` (T7).
@@ -100,7 +103,7 @@ vincoli*).
   l'arma è presente, è **senziente (Ego 14)** e *«serve il popolo nanico prima
   del portatore»*, quindi **reagisce alla scelta del portatore**:
   🟢 **dono** → smette di dubitare di Thorik: **nessuna prova di opposizione per
-  un arco intero**;
+  un arco intero** (canone: fino alla fine della Battaglia di Hammerfist, ARC-08);
   🔴 **rifiuto** → **lo giudica**: nelle scene che riguardano Hella o dei nani da
   proteggere tira l'opposizione (oggetti intelligenti 3.5) invece di obbedire.
   Finisce quando Thorik rischia qualcosa di suo per lei.
@@ -125,8 +128,6 @@ l'allineamento Corona↔Aegis al risveglio pieno) — non duplicare qui.
 
 
 ## Note dello specchietto giocatore (solo DM)
-
-Documentazione da aggiornare: nessuna (il foglio è un derivato della scheda giocatore; le CARD sono nella nota DM).
 
 Fonti di ogni numero e regola.
 - Bonus +2, Cura ferite moderate, Resistere all'energia: scheda `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` (pagina 1). La Cura ferite moderate ha la formula di SRD 3.5 (`spells/spell-list-i.md:123`: 2d8 + 1/livello, max +10). Resist Energy: SRD 3.5 (`spells/spell-list-i.md:485`: ignora 10 o più per attacco). Durata e azione dell'arma non sono scritte: INFERRED. Il non-cumulo dei bonus di potenziamento è la regola SRD generale (`dnd-35-srd/references/spells.md:183`: i bonus di potenziamento non si cumulano fra loro).

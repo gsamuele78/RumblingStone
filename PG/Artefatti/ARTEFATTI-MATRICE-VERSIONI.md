@@ -45,10 +45,10 @@
 |---|---|---|---|---|---|
 | corona | 0 · indossata | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme_DM.html` | `corona · S0 · r5 · 2026-09-25` | ✅ passato |
 | corona | 1 · Topazio | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma.html` | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma_DM.html` | `corona · S1 · r6 · 2026-09-25` | ✅ passato |
-| corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r7 · 2026-12-12` | ✅ passato |
-| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r10 · 2026-12-12` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
+| corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r8 · 2026-12-12` | ✅ passato |
+| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r11 · 2026-12-12` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
 | aegis | 0 · pre-risveglio | `Aegis Fang/00_Aegis_Fang_Stadio0.html` | `Aegis Fang/00_Aegis_Fang_Stadio0_DM.html` | `aegis · S0 · r8 · 2026-10-15` | ✅ superato dal Rituale 4 (Jfs 2026-12-12) |
-| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r8 · 2026-12-12` | ▶ oggi (Rituale 4 giocato, R-054; Jfs 2026-12-12: Aegis completa allo stadio 1) |
+| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r9 · 2026-12-12` | ▶ oggi (Rituale 4 giocato, R-054; Jfs 2026-12-12: Aegis completa allo stadio 1) |
 | anello | 0 · l'anello del caos | `ringOfChaoticIllumination/01_Anello_S0_Originale.html` | `ringOfChaoticIllumination/01_Anello_S0_Originale_DM.html` | `anello · S0 · r5 · 2026-09-25` | ✅ passato |
 | anello | 1 · le due divinità | — | `ringOfChaoticIllumination/02_Anello_S1_Due_Divinita_DM.html` | `anello · S1 · r4 · 2026-09-25` | scritto, mai dato al giocatore (D11) |
 | anello | 2 · il Riforgiato | `ringOfChaoticIllumination/00_Ring_Riforgiato.html` | `ringOfChaoticIllumination/00_Ring_Riforgiato_DM.html` | `anello · S2 · r5 · 2026-09-25` | ▶ oggi |
@@ -112,7 +112,7 @@ delle regole, con un banner sui quattro punti superati; il confronto potere
 per potere è in `ARTEFATTI-AUDIT-POTERI-2026-09-25.md` §1.
 **HANDOUT giocatore — stato attuale**: `Artefatti-Pg/00-La Corona di
 Adamantio-ogetto&Prove/00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` (creata in T4:
-scheda di stato con i poteri sbloccati, gli snapshot etichettati e le note DM; aggiornata allo stadio 3 il 2026-12-03).
+scheda di stato con i poteri sbloccati, gli snapshot etichettati e le note DM; superata dalla pagina S3 r11 del 2026-12-12, che porta il banner e non si stampa).
 
 Cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`:
 
@@ -155,10 +155,10 @@ Cartella `Artefatti-Pg/Aegis Fang/`:
 
 | File | Ruolo | Stato |
 |---|---|---|
-| `00_Aegis_Fang-MASTER-DM.md` | Guida DM (master vivo, tabella di progressione a 2 stadi) | ⭐ **MASTER** (creato in **T6b** 2026-07-04, transcritto da `.docx` + HTML risveglio) |
-| `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` | HANDOUT giocatore (Stadio 0, senza spoiler del risveglio) | ⭐ scheda giocatore (creata in **T7** 2026-07-04) |
+| `00_Aegis_Fang-MASTER-DM.md` | Guida DM (master vivo, portato allo stadio 1 il 2026-12-12; tabella a 2 stadi) | ⭐ **MASTER** (creato in **T6b** 2026-07-04, transcritto da `.docx` + HTML risveglio) |
+| `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` | superata da `01_Aegis_Fang_Stadio1.html` r9 (era Stadio 0), con banner, non si stampa | ⭐ scheda giocatore (creata in **T7** 2026-07-04) |
 | `Aegis Fang.docx` / `Aegis Fang.pdf` | scheda completa originale | 📸 export storico (fonte dello stadio base del master `.md`) |
-| `05_Aegis_Fang_Final_Awakening.html` | risveglio finale (post-Siege) | *annesso* — fonte dello **Stadio 1** del master `.md` (risveglio pieno, ⬜ futuro) |
+| `05_Aegis_Fang_Final_Awakening.html` | risveglio finale (post-Siege) | *annesso* — fonte dello **Stadio 1** del master `.md` (risveglio pieno): oggi vale la pagina `01_Aegis_Fang_Stadio1.html` |
 | `Avventure_per_nani.txt` | appunti | ⭐ canonico (refuso eletto/rinominato in T6a) |
 | `DEPRECATO-Avvneture_per_nani-refuso-duplicato.txt` | appunti, duplicato byte-identico | 📸 deprecato (T6a: `git mv` dal refuso `Avvneture_per_nani.txt`, banner in testa) |
 | `~$gis Fang.docx`, `~WRL0191.tmp` | file temporanei Word | ✅ **RIMOSSI (conferma DM 2026-07-04)** — `git rm`, erano lock/autosave Word senza contenuto utile |

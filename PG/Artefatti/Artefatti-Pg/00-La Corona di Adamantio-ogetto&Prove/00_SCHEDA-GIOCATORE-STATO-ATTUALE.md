@@ -1,5 +1,8 @@
 # CORONA DI ADAMANTIO — Scheda Giocatore (STATO ATTUALE)
 
+> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r11, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
+
+
 > **Come si usa questa scheda (DM)**: è l'**unica** scheda da dare al
 > giocatore di Thorik. Contiene SOLO i poteri già sbloccati — l'artefatto è
 > vivo e cresce: quando uno stadio si sblocca, il DM stampa lo snapshot
@@ -76,13 +79,13 @@ si era perso in tutte le schede successive)*
 
 | | Punteggio DES | Modificatore |
 |---|---|---|
-| Scheda di partenza | **10** | **+0** |
-| −2 quando hai indossato la Corona | 8 | −1 |
-| −2 al rito dello Smeraldo | **6** | **−2** |
+| Scheda di partenza | **14** | **+2** |
+| −2 quando hai indossato la Corona | 12 | +1 |
+| −2 al rito dello Smeraldo | **10** | **+0** |
 | **Totale pagato** | **−4 al punteggio** | **−2 al modificatore** |
 
 Quindi **−2** a CA, Riflessi, iniziativa e prove di DES rispetto alla scheda di
-partenza — **non −6**: quel 6 è il *punteggio* che ti resta, non il malus.
+partenza — **non −10**: quel 10 è il *punteggio* che ti resta, non il malus.
 In cambio: **+4 CAR** (9 → 13, al rito dello Smeraldo) e **+2 COS** (pf massimi **+1/DV**, Tempra **+1**).
 
 **La terza incastonatura** non è più fredda: il Rubino si è acceso, vi ha
@@ -150,7 +153,7 @@ nell'audit del 2026-09-25: questa nota era rimasta alla stesura v1.)*
 **3-quater. Il −2 DES «di quando l'ha indossata» esiste, e s'era perso.**
 `PortaleForgia-P1-REVISED-Corretta.md` — il beat in cui Thorik prende la Corona
 dal trono — elenca fra le **Limitazioni**: *«−2 Destrezza (peso e restrizione
-movimenti testa)»*, e sotto scrive perfino il ricalcolo: **DES 10 → 8** (numeri di quella stesura; sulla carta del DM, scelta di Jfs del 3/12, Thorik ha base 14, 12 con la Corona e 10 dopo il rito dello Smeraldo),
+movimenti testa)»*, e sotto scrive perfino il ricalcolo: **DES 10 → 8** (numeri di quella stesura, superati; sulla carta del DM, scelta di Jfs del 3/12, Thorik ha base 14, 12 con la Corona e 10 dopo il rito dello Smeraldo),
 **CA 22 → 21**, **CAR 8 → 12** (numeri vecchi: vale CAR 9 → 13 al rito dello Smeraldo). Quel blocco **non è mai stato riportato** in
 nessuna delle schede successive (né qui, né nella `02_Corona_2_Gemme*.html`, né
 nella matrice delle versioni), che elencano solo i bonus. Reintegrato nella

@@ -5483,3 +5483,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** Dragondoom con +4 e danni sacri; Bane contro Fauci sempre attivo, solo lo scosso 1/scontro. Dono di Thorik trattato come fatto sulle pagine giocatore, nel master DM i rami restano storia con la riga «al tavolo: ha donato». CA netta +1 in DEF-5 con la deroga INF-004. Smeraldo: 1.000 mo a ogni uso. Tolti dai fogli giocatore il banner «Non stampare», le note da redazione e le caselle. Il piede di pagina di Corona e Aegis è ora confrontato dal test con la matrice. Rinumerate MS-0454 e MS-0455 per la collisione con MS-0453 (#889).
 - **Verifica:** test_versioni_artefatti (6), validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** scelte per Jfs sulla Corona (cosa cerca, durata del +4 dell'Aura, uso settimanale alla prima attivazione, Chiave del Tempo, tipo del bonus di deviazione) e su Aegis (disarmo del Ritornante, LI delle cure, Dragondoom con il Bane, arco e sensi).
+
+### MS-0457 · 2026-12-12 · R-225: terza lettura a freddo, Corona S3 r11, S2 r8 e Aegis S1 r9
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo schede-superate
+- **Origine:** lettura a freddo sul commit 9ba419c2c, verificata sui file e su `campaign/state.md` r.91, r.405 e r.406.
+- **Testo:** tolto il residuo «calda» dalla Senzienza (Con te non contende mai l'Ego); CA «resta +1»; la pagina giocatore dice solo «Artefatto maggiore: inestimabile, non si vende», il conto resta nella sezione solo DM; il +4 CAR è del rito dello Smeraldo anche in S2; l'Aura dice che il +4 di morale non si somma a quello della Consapevolezza e della Benedizione. Le schede di stato della Corona e di Aegis portano un banner «superata», il master di Aegis dichiara lo stadio 1, la DES è 14, 12, 10. Gli specchietti rimandano alla scheda per le sinergie.
+- **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: Ritornante (torna in mano o cade), caselle dell'esito del duello, cosa cerca la Guida di Moradin, livello di incantatore del Condotto Divino, somme contro un drago con Dragondoom e Bane, Mente Vuota contro gli effetti mentali dell'Aura, durata del +4 di morale e distanza di «ti vede».
