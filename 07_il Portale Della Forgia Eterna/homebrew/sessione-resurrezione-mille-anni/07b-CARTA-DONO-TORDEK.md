@@ -18,8 +18,9 @@ l'**unica** riduzione del danno che avrà.
 **E i Bracieri scaldano il bosco.** Finché sei entro **9 m**, i Treant di
 Adamantio che Hella evoca hanno **resistenza al fuoco 10**.
 
-**Una volta sola.** Nel momento del bisogno Hella può **rendertelo** per una
-scena intera. Poi mai più.
+**Una volta sola.** Quando lo decide Hella, con un'azione immediata, il seme
+ti rende l'**Ancoraggio della Montagna** per una scena intera. Poi resta
+germogliato, e non restituisce più.
 
 *Nel buio lei ha sentito una voce che la teneva ferma. Adesso l'ancora è passata
 a chi l'ha usata.*

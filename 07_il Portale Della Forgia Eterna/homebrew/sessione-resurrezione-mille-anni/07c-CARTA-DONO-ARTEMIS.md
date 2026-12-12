@@ -18,8 +18,9 @@ escono dal terreno e metà **fuoco**. Non si prepara e non finisce mai.
 **E la tua luce fa crescere il bosco.** Quando usi *Luce di Lathander* entro
 **9 m** dai Treant di Hella, hanno **Rigenerazione 1** per tutta la durata.
 
-**Una volta sola.** Nel momento del bisogno Hella può **rendertelo** per una
-scena intera. Poi mai più.
+**Una volta sola.** Quando lo decide Hella, con un'azione immediata, il seme
+ti rende i **6d6** del tuo *Eldritch Blast* per una scena intera. Poi resta
+germogliato, e non restituisce più.
 
 *Un warlock non è forte perché colpisce duro. È forte perché può farlo tutto
 il giorno. È esattamente questo che le hai dato.*

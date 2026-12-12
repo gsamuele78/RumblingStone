@@ -15,12 +15,14 @@ Scende a **+1**: **−1 alla CA** per il resto della campagna.
 azione immediata: quando un alleato entro **9 m** sta per subire danno, Hella
 lo prende su di sé, **dimezzato**.
 
-**E ti torna addosso.** Ogni volta che lei usa lo Scudo, tu sei **accelerato
-per 3 round**, e in quei round ti muovi **verso chi lei ha protetto**: almeno
-un'azione di movimento per round che accorci la distanza, o l'accelerazione si
-spegne. *«Sei accelerato. E vai da lui.»*
+**E ti torna addosso.** Ogni volta che lei usa lo Scudo, sei **accelerato**
+come con l'incantesimo *velocità*, per **3 round**. In ognuno di quei round
+almeno un'azione di movimento deve accorciare la distanza da **chi lei ha
+protetto**, o l'accelerazione si spegne. Un passo di 1,5 m non è un'azione di
+movimento e non conta; se sei già adiacente al protetto, la condizione è soddisfatta.
 
-**Una volta sola.** Nel momento del bisogno Hella può **rendertelo** per una
-scena intera. Poi mai più.
+**Una volta sola.** Quando lo decide Hella, con un'azione immediata, il seme
+ti rende il **+2 di deflessione** per una scena intera. Poi resta germogliato,
+e non restituisce più.
 
 *Non le hai dato un potere. Le hai passato il tuo mestiere: stare davanti.*
