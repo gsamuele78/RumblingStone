@@ -33,8 +33,9 @@ Scena 13-bis).
   che su M7-B è la torre est, a circa 22 m in linea d'aria e 28 a piedi da
   quello di destra, la torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`.
   Skullcrusher è entrato a circa 45 m e sopra il cortile gioca a 19,5 m
-  (`DEF-4` Scena 11, M7-B); da che quota riparte, lui e le due wyvern, è una
-  domanda per il DM: «Stato alla ripresa», nella regia, §1.
+  (`DEF-4` Scena 11, M7-B); riparte a 19,5 m se ha chiuso la passata, a circa 45 m se
+  non è ancora sceso; le due wyvern alla quota della lavagna di Artemis. Quale
+  delle due vale è una domanda per il DM: «Stato alla ripresa», nella regia, §1.
 - **Il re**: in campo come esca, in L13, con Sorella Brynja, le guardie
   reali, le baliste coi rampini e gli argani (`DEF-4` A.5).
 - **Il drago**: il Vecchio dell'Appendice A.1-bis, con anello, mantello,
@@ -56,6 +57,6 @@ Il resto, con le domande da fare al tavolo, è nella tabella della regia, §1.
 |---|---|---|
 | `00-FOGLIO-DELLA-SERATA.md` | ⚠ DM | accanto allo schermo, per tutta la serata |
 | `01-REGIA-SERATA.md` | ⚠ DM | da leggere prima, da tenere aperto durante |
-| `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, Scene 11-13-bis, §6-8, Appendici A.1-bis, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
+| `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, Scene 11-13-bis, §6-8, Appendici A.1-bis, A.1-ter, A.5, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
 | il booklet, capitolo VI «Il Rubino e il salto» | ⚠ DM | il salto stampato: regia, testi, gemme e nani |
 | `PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md` | ⚠ DM | aperto durante il duello, per segnare le ferite |

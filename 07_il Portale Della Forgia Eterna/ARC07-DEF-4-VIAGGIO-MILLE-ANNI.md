@@ -3340,7 +3340,7 @@ successo in più o in meno, si applica allo stesso modo.
 | Scena 11 · EL 17 | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
 | **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena |
-| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf (230 in prova `[CANONE — DM 2026-12-05]`, e 230 alla ripresa del 12/12 `[CANONE — DM 2026-12-12, 19:24]`), CA 39 (43 con *armatura magica*), contatto 13 `[CANONE — DM 2026-11-21]`. Dal round 2 due wyvern, su chi tiene la corda e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek è nel cortile; in campo come esca vale A.5 |
+| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf (230 in prova `[CANONE — DM 2026-12-05]`, e 230 alla ripresa del 12/12 `[CANONE — DM 2026-12-12, 19:24]`), CA 39 (43 con *armatura magica*), contatto 13 `[CANONE — DM 2026-11-21]`. Dal round 2 due wyvern, su chi tiene la corda o l'argano e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek è nel cortile; in campo come esca vale A.5 |
 | **Chi vuole cosa** | Il drago vuole vincere davanti all'orda: per lui il potere è quello che gli altri hanno visto |
 | **Si comincia** | Dopo il barile il drago guarda in alto: chi lo aspetta in volo non ha la sorpresa. Dalle mura arrivano: −2 alla prima iniziativa se hanno tenuto la breccia; duello fuori dalle mura, senza fucina né campane, se hanno sabotato gli arieti |
 | **Round 1** | Cala dall'alto: Presenza, Volontà **CD 26** (Thorik non tira), poi il soffio aderente sul gruppo più fitto, 16d4, Riflessi **CD 31**. Non atterra. In picchiata, con un round di sorpresa, se Zog'tar è morto in modo spettacolare: Ascoltare CD 20 per agire, e le campane glielo tolgono |
@@ -3350,7 +3350,7 @@ successo in più o in meno, si applica allo stesso modo.
 | **La Catena** | Leggerla: azione di movimento entro 9 m. Colpirla: **CA 47** (in pratica il 20 naturale); un attacco di contatto non la raggiunge. Il primo colpo a segno la spezza, e il drago se ne va |
 | **Il cortile** | La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
 | **Artefatti** | *Dragondoom* di Aegis Fang funziona, tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta di attivarsi |
-| **La soglia** | A un terzo dei pf (circa 112) si ferma in aria, una volta sola, entro 15 m dai PG `[CANONE — DM 2026-11-27, serata-30-11 n. 16]`, e quel round non attacca. Al suo turno fugge, salvo due colpi presi nel round prima: allora resta un round, e lì si può uccidere. Con Balvar morto combatte a −2 e la soglia resta la stessa: 112 pf, 118 da perdere partendo da 230 `[CANONE — DM 2026-12-12, 17:32]`<!-- storico --> (fino al 2026-12-12: metà dei pf, circa 168)<!-- /storico --> |
+| **La soglia** | A un terzo dei pf (circa 112) si ferma in aria, una volta sola, entro 15 m dai PG `[CANONE — DM 2026-11-27, serata-30-11 n. 16]`, e quel round non attacca. La nube di *Fluttuare* c'è solo se si ferma sotto i 6 m dal suolo: a che quota si ferma è da decidere al tavolo. Al suo turno fugge, salvo due colpi presi nel round prima: allora resta un round, e lì si può uccidere. Con Balvar morto combatte a −2 e la soglia resta la stessa: 112 pf, 118 da perdere partendo da 230 `[CANONE — DM 2026-12-12, 17:32]`<!-- storico --> (fino al 2026-12-12: metà dei pf, circa 168)<!-- /storico --> |
 | **Se va male** | Due PG a terra nello stesso round, o il gruppo si ritira dal cortile: intervengono gli avi, ed è «vinto sporco» |
 | **Sviluppo** | **Conta i colpi a segno di Aegis Fang** (ferite ancestrali, al massimo 3) e segna se ha colpito in volo. Esito: ucciso, ferito grave o fuggito. Il colpo finale lo racconta il giocatore |
 | **Tesoro** | La scaglia del Primo Nero (circa 1.500 mo), solo se il drago è ucciso |
@@ -3492,8 +3492,8 @@ Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
 |---|---|---|
 | Prima dell'alba | — | Brynja lancia sul re *libertà di movimento* e la protezione dall'acido; la guardia è in fila ai lati del re; i cavi sono stesi, gli argani nelle fosse coperte |
 | Al corno | il re avanza (scelta del DM, sopra) | il re va da L17 a L13 e chiama il drago; Brynja lancia *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto*; il drago arriva |
-| 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; la guardia tira con le balestre; il re prepara un attacco |
-| 2 | i rampini hanno agganciato | gli argani tirano; il re porta l'attacco preparato; la guardia attacca in fila, ma non si tira: con +16 contro CA 43 entra solo col 20 naturale, e la RD 10/magia ferma le sue asce comuni; il drago morde il re o chi lo chiama («Chi sceglie») |
+| 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; la guardia tira con le balestre, ma non si tira: danni trascurabili, non si contano <!-- apparato -->`[INFERRED — Gli attacchi della guardia, con le balestre al primo round e con le asce dopo, si tirano o si contano come trascurabili? (a) non si tirano; (b) si tirano; base: la scheda della guardia non ha la balestra, le sue armi sono comuni contro la riduzione del danno del drago, e la CA del drago la fa entrare solo col tiro massimo]`<!-- /apparato -->; il re prepara un attacco |
+| 2 | i rampini hanno agganciato | gli argani tirano; il re porta l'attacco preparato; la guardia attacca in fila; danni trascurabili: non si contano, e non si tira (+16 contro CA 43, e la RD 10/magia ferma le asce comuni) <!-- apparato -->`[INFERRED — Gli attacchi della guardia, con le balestre al primo round e con le asce dopo, si tirano o si contano come trascurabili? (a) non si tirano; (b) si tirano; base: la scheda della guardia non ha la balestra, le sue armi sono comuni contro la riduzione del danno del drago, e la CA del drago la fa entrare solo col tiro massimo]`<!-- /apparato -->; il drago morde il re o chi lo chiama («Chi sceglie») |
 | 3 | il drago è basso | il re fa l'attacco completo se il drago è a terra; il drago prova a rompere un cavo |
 | 4 e dopo | il re è sotto i 60 pf | il re arretra dietro la guardia; a 112 pf la prima paura («Soglia») |
 
@@ -3614,8 +3614,9 @@ quello che cambia davvero.
     artigli e coda); alla prima paura **non la usa**: esita, guarda, e in quel
     round non attacca, né soffia, né lancia `[CANONE — DM 2026-11-15: la
     simulazione del duello dava il round più letale proprio qui, 79% di duelli
-    con un PG morto contro 42%]`. Sotto i 6 m dal suolo, sopra le macerie e la cenere del
-    cortile, alza una nube di 18 m di raggio: dentro si vede a 3 m, chi è a
+    con un PG morto contro 42%]`. La nube dipende dalla quota a cui si ferma, e la quota è da decidere al
+    tavolo: se si ferma sotto i 6 m dal suolo c'è la nube, altrimenti no. Sotto
+    i 6 m dal suolo, sopra le macerie e la cenere del cortile, alza una nube di 18 m di raggio: dentro si vede a 3 m, chi è a
     4,5-6 m ha occultamento (20%), chi è a 7,5 m o più occultamento totale
     (50%), e per lanciare un incantesimo nella nube serve Concentrazione
     **CD 22** col Vecchio e **21** con l'Adulto, cioè 10 più metà dei DV `[SRD: Hover]`. La nube spegne le fiamme piccole non magiche.
@@ -3626,8 +3627,8 @@ quello che cambia davvero.
     round: il nome di un PG, il morso su chi ha nominato, o il soffio quando
     torna. Scende sotto i 6 m solo per l'attacco completo contro chi lo ha
     inchiodato con le corde: in quel round è a terra e non fluttua, quindi la
-    nube non c'è. Si ferma in aria una volta sola, alla prima paura, e lì la
-    nube c'è.
+    nube non c'è. Si ferma in aria una volta sola, alla prima paura; lì la nube c'è solo
+    se si ferma sotto i 6 m dal suolo.
   *Momento Artemis*: in volo (Ali d'Ombra) è l'unico che lo raggiunge alla pari.
   *Momento Aegis Fang*: Thorik la **scaglia** — se colpisce in volo, incide la
   **Cicatrice a forma di martello** su un'ala (§7: −2 alla Volare di Fauci nel 1372).
@@ -3638,7 +3639,8 @@ quello che cambia davvero.
   dal camminamento la quota è 15 m, ma il drago chiude a più di 18 m in linea
   d'aria. Con l'Adulto a circa 15 m arriva al limite.<!-- apparato -->`[INFERRED — Quanto arriva Aegis Fang scagliata?; base: SRD, arma da mischia lanciata (−4, incremento 3 m, cinque incrementi); la scheda dell'ascia non dà la gittata]`<!-- /apparato --> «Colpisce in
   volo» vuol dire un tiro a distanza a segno mentre il drago è in quota.
-  Col Vecchio, che chiude le passate a 19,5 m, l'ascia scagliata lo
+  Col Vecchio, che chiude le passate a quota 19,5 m, cioè a più di 18 m da chi
+  sta a terra, l'ascia scagliata lo
   raggiunge solo quando lui si avvicina: con un'azione preparata su «quando
   picchia» entro 15 m, che è lo stesso innesco delle corde, o nel round
   della prima paura: lì si ferma in aria entro 15 m, sopra i PG (sopra il
@@ -3826,7 +3828,7 @@ minuti (incantatore di 7°), cioè 700 round: copre il volo e tutto il duello. L
 | **Nel cortile, col re** | il cortile, M7-B | come scritto qui sopra |
 | **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | senza il re in campo: la prima passata la fa lungo il camminamento est, dove li lascia la Scena 10, se i PG ci stanno in fila: è largo un quadretto, e la linea di 30 m del soffio li prende tutti. Poi va alla porta. Con il re vale il round 1 di A.5; la passata sul camminamento è dal round 2. I PG scelgono: restare in alto, con la gittata, o scendere nel cortile (4,5 m di scala). Con il re in campo al posto delle corde delle gru valgono le baliste coi rampini e gli argani nelle fosse del cortile (A.5): i due congegni non si sommano. Da lì vale M7-B |
 | **Fuori dalle mura** | la spianata davanti alla porta | come «Se il duello comincia fuori dalle mura», più sopra |
-| **In volo, visibili** | dove sono loro, se lo intercettano prima della fortezza; altrimenti la porta | **La quota è sua.** Vola a 45 m, loro a 18 (12 in armatura media o pesante): decide lui quando ingaggiare, e sta sempre più in alto. **Il soffio** in linea sui volanti allineati. ***Dissolvi magie* ad area**, solo su chi in aria lo minaccia: chi lancia incantesimi o deflagra, chi porta un barile. I nani in volo che non lo raggiungono li lascia stare, perché a terra tornerebbero utili `[CANONE — DM 2026-11-15, dalla simulazione del duello]`. Raggio 6 m, gittata 51 m, prova d20+7: contro il *volare* della pozione (CD 16) riesce 6 volte su 10, contro l'invisibilità comprata (CD 14) 7 su 10, contro quella del re (incantatore di 12°, CD 23) 1 su 4. La forma selvatica di Hella è soprannaturale e non si dissolve; per le Ali d'Ombra dell'Anello di Artemis decide il DM, perché la scheda dell'Anello non lo dice. **Chi perde il volo** scende di 18 m a round per 1d6 round e atterra illeso se tocca terra in tempo; altrimenti cade per il resto, 1d6 ogni 3 m (SRD, *volare*). Sopra la piana scende in mezzo all'orda. ***Lentezza*** (Volontà CD 17, gittata 12 m) su chi lo insegue. ***Virare*** per tornare sulla stessa linea. Le **wyvern** su chi vola, come scritto. Non si ferma in aria: *Fluttuare* resta per la prima paura |
+| **In volo, visibili** | dove sono loro, se lo intercettano prima della fortezza; altrimenti la porta | **La quota è sua.** Vola a 45 m per round, loro a 18 m (12 in armatura media o pesante): decide lui quando ingaggiare, e sta sempre più in alto. **Il soffio** in linea sui volanti allineati. ***Dissolvi magie* ad area**, solo su chi in aria lo minaccia: chi lancia incantesimi o deflagra, chi porta un barile. I nani in volo che non lo raggiungono li lascia stare, perché a terra tornerebbero utili `[CANONE — DM 2026-11-15, dalla simulazione del duello]`. Raggio 6 m, gittata 51 m, prova d20+7: contro il *volare* della pozione (CD 16) riesce 6 volte su 10, contro l'invisibilità comprata (CD 14) 7 su 10, contro quella del re (incantatore di 12°, CD 23) 1 su 4. La forma selvatica di Hella è soprannaturale e non si dissolve; per le Ali d'Ombra dell'Anello di Artemis decide il DM, perché la scheda dell'Anello non lo dice. **Chi perde il volo** scende di 18 m a round per 1d6 round e atterra illeso se tocca terra in tempo; altrimenti cade per il resto, 1d6 ogni 3 m (SRD, *volare*). Sopra la piana scende in mezzo all'orda. ***Lentezza*** (Volontà CD 17, gittata 12 m) su chi lo insegue. ***Virare*** per tornare sulla stessa linea. Le **wyvern** su chi vola, come scritto. Non si ferma in aria: *Fluttuare* resta per la prima paura |
 | **In volo, invisibili** | come sopra | con *vedere invisibilità* già addosso li vede come visibili, e vale la riga sopra. Il nome gridato li trova comunque: *colpo accurato* ignora l'occultamento |
 | **Con il corno rubato** | dov'è il corno | come «Se suonano loro il corno rubato» (Scena 6): va prima su chi lo tiene |
 | **Non ci sono**: ancora nel campo, dispersi, colti fuori dall'alba | dietro la porta | fa il suo lavoro. Due colpi mettono a terra il re, stabile (il re non muore; G2-08 vale come regola di scena, A.5 `[CANONE — DM 2026-12-09, 18:33]`). La porta cede: su M7-B vale la riga «0 successi» della Scena 10, sei quadretti di terreno difficile e due nani a terra. Quando i PG arrivano il duello comincia dove sono, e il drago non è sorpreso |
@@ -3911,7 +3913,7 @@ non ce ne sono di nuovi.
 Tordek è al 13° livello (Guerriero 4, Monaco 9) `[CANONE — DM 2026-12-12, 07:39]`.
 Con questo livello l'arma resta sotto i 19,5 m.
 
-**Nella serata di ripresa** `[CANONE — DM 2026-12-12, 19:24]`: Tordek parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro. Fa quello che la tabella qui sopra e «Chi non vola» già gli danno, Salto Fiammeggiante compreso (3 al giorno, 6-8 punti); non c'è nessuna regola nuova. <!-- apparato -->`[INFERRED — I tre round di Tordek si giocano prima dell'iniziativa, con gli altri fermi, o dentro l'ordine normale, uno per turno? (a) prima, gli altri fermi; (b) nell'ordine normale; (c) lo decide il DM al tavolo; base: il canone dice solo «tre round per fare altro»]`<!-- /apparato -->
+**Nella serata di ripresa** `[CANONE — DM 2026-12-12, 19:24]`: Tordek parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro. Fa quello che la tabella qui sopra e «Chi non vola» già gli danno, Salto Fiammeggiante compreso (3 al giorno, 6-8 punti); non c'è nessuna regola nuova. Da decidere al tavolo: a) i tre round si giocano prima dell'iniziativa, con gli altri fermi; b) dentro l'ordine normale, uno per turno. <!-- apparato -->`[INFERRED — I tre round di Tordek si giocano prima dell'iniziativa, con gli altri fermi, o dentro l'ordine normale, uno per turno? (a) prima, gli altri fermi; (b) nell'ordine normale; (c) lo decide il DM al tavolo; base: il canone dice solo «tre round per fare altro»]`<!-- /apparato -->
 
 #### 🪂 Chi non vola — cosa fa nei round in quota
 
@@ -4001,7 +4003,7 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 |---|---|
 | Il gruppo di stasera, e ogni party **straripante** (4 PG di 13° con la fiducia piena del consiglio, tutti gli artefatti e il banco della fucina speso, o 4 PG di 14°) | Skullcrusher **Vecchio e Avanzato** (GS 17): **337 pf**, CA 39 (43 con *armatura magica*), contatto 13<!-- storico --> (fino al 2026-11-21: CA 36, 40 con *armatura magica*)<!-- /storico -->, soffio 16d4 CD 31, Presenza CD 26, morso +34; statistiche in Appendice A.1-bis `[CANONE — DM 2026-10-12, D60]`. Con lui, dal round 2, le 2 **wyvern** (SRD, *Wyvern*: GS 6, 59 pf, CA 18, volare 18 m, pungiglione +10 con veleno Tempra CD 17, 2d6 COS, morso +8 2d8+4; Appendice A.6). Per un gruppo di 13° fanno EL 17, il tetto esatto di APL+4; per uno di 14°, APL+3 `[CANONE — DM 2026-10-19]`. Le wyvern vanno su chi tiene la corda dell'ala e su chi vola; quando il drago fugge o muore, fuggono anche loro `[CANONE — DM 2026-10-12, D74]`. Il gruppo di 13° straripante ha le wyvern `[CANONE — DM 2026-10-18, G2-15]` |
 | Un gruppo di 13° che non è straripante, o il DM non conferma il Vecchio | l'**Adulto** dell'Appendice A.1, con le 2 wyvern: EL 14 sulla carta, 15 al tavolo |
-| Party **logorato** (il campo e le mura andati male, risorse spese, Hella ancora fragile) | Skullcrusher NON usa il soffio 2 volte di fila; quando gli restano ~100 pf **fugge subito**, senza il round in più (esito FERITO GRAVE garantito) |
+| Party **logorato** (il campo e le mura andati male, risorse spese, Hella ancora fragile) | Skullcrusher NON usa il soffio 2 volte di fila; quando gli restano 112 pf (99 con l'Adulto) **fugge subito**, senza il round in più (esito FERITO GRAVE garantito) |
 | **Hella appena risorta** — vuoi proteggerla | Riga da scegliere, non di base: il drago la ignora finché non lo ferisce (predatore: va per la minaccia, non per la novità). Senza questa scelta vale «Chi sceglie», che la mette fra i preferiti — dà alla giocatrice spazio per il suo primo scontro |
 | **Tre PG** (APL 12, tetto 16), o un gruppo di quattro a cui manca qualcuno | lo stesso drago di A.1, che resta sotto il tetto. Nella regia si salta la riga di chi manca; se manca Hella, manca anche Durik. Alle corde la terza mano la dà un nano, che il soffio prende come nella riga dei nani del cortile |
 | **Cinque PG** (APL 13, tetto 17) | il Vecchio della prima riga con le 2 **wyvern** dal round 2, con la stessa tattica: EL 17, il tetto |
@@ -4324,6 +4326,8 @@ semi, cane, anello, ombra, ali, alba o peso.
 
 **Il corpo nuovo.** Ogni box va al giocatore del suo PG, davanti a tutti,
 nell'ordine in cui hanno scelto.
+
+<!-- apparato -->«L'ascia non canta», nel box qui sotto, è il testo votato al cieco dal DM: non si armonizza con l'ascia che urla nel duello senza un voto nuovo (ADR-0093).<!-- /apparato -->
 
 > **Read-aloud (Casa di Davide lead) — il corpo nuovo, Thorik e l'ascia.**
 > *Per te lo strappo finisce di colpo, Thorik, come un martello che trova
@@ -5160,7 +5164,8 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
   a terra al terzo. Servono tutti e tre gli argani, e a parità di d20 vince il
   drago, per cui ogni round se ne può vincere uno o più (30% ciascuno).
 - **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. La
-  scheda è quella di A.5, Guerriero 11. L'ascia da guerra nanica +1 del
+  scheda è quella di A.5, Guerriero 11, e per i 2 sergenti valgono gli stessi
+  numeri, «Le guardie reali» qui sotto.<!-- apparato -->`[INFERRED — I sergenti hanno la scheda della guardia reale?; base: il master li nomina accanto alle guardie e non dà loro una scheda]`<!-- /apparato --> L'ascia da guerra nanica +1 del
   gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno»).<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: la scheda è quella di A.5, Guerriero 11]`<!-- /apparato -->
 - **Il grido degli argani** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`. «Drakh gorûn»
   è un comando in nanico: lo grida il re quando il drago picchia, ed è il segnale
@@ -5228,16 +5233,16 @@ nella scena del re a **230 pf**: 337 meno i tre colpi di Artemis (21, 52 e
 34). I tre colpi che Tordek aveva portato in Salto Fiammeggiante non contano più contro il drago, perché dopo il salto si attacca solo all'atterraggio `[CANONE — DM 2026-12-12]`: la scena del re
 parte da 230 pf, e la serata di ripresa comincia da lì, col duello già avanzato e tutte le posizioni com'erano: solo Tordek parte accanto a Thorik sul camminamento, con tre round suoi (sopra, «PG che volano o saltano») `[CANONE — DM 2026-12-12, 19:24]`. La soglia di fuga resta **112**, un
 terzo di 337, quindi al drago restano 118 pf da perdere prima della paura
-`[CANONE — DM 2026-12-05]`. Quando il re avanza lo sceglie il DM: la regola
+`[CANONE — DM 2026-12-12, 17:32]`. Quando il re avanza lo sceglie il DM: la regola
 attuale e la card stanno nella Scena 11, «Ordine di scena col re». La tabella
 qui sotto conta i round da quando avanza.
 
 | Round | Il re | Brynja | La guardia | Il drago | Il congegno |
 |---|---|---|---|---|---|
 | Prima dell'alba | riceve *libertà di movimento* e la protezione dall'acido | li lancia | in fila ai lati; i balestrieri sul camminamento nord, senza tirare | — | i cavi stesi dagli ancoraggi, gli argani nelle fosse coperte |
-| Al corno | va da L17 a L13 e chiama il drago per nome | *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto* | *benedizione* | arriva; dal round 2 le due wyvern, su chi tiene la corda e su chi vola | — |
-| 1 | prepara un attacco «quando picchia» | — | balestre; i sergenti con *resistere all'energia* | picchia sul re e soffia: la protezione assorbe (vale al posto del round 1 della Scena 11) | le baliste tirano: 3 rampini, 90% ciascuno |
-| 2 | attacco preparato, +27 contro CA 43, 25% | *cura ferite critiche* se il re è sotto 60 pf | attacca in fila; non si tira: +16 contro CA 43 entra solo col 20 naturale, e la RD 10/magia ferma le asce comuni | morso sul re, o su chi lo chiama | i tre argani tirano: 30% ciascuno |
+| Al corno | va da L17 a L13 e chiama il drago per nome | *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto* | *benedizione* | arriva; dal round 2 le due wyvern, su chi tiene la corda o l'argano e su chi vola | — |
+| 1 | prepara un attacco «quando picchia» | — | balestre; danni trascurabili: non si contano, e non si tira; i sergenti con *resistere all'energia* | picchia sul re e soffia: la protezione assorbe (vale al posto del round 1 della Scena 11) | le baliste tirano: 3 rampini, 90% ciascuno |
+| 2 | attacco preparato, +27 contro CA 43, 25% | *cura ferite critiche* se il re è sotto 60 pf | attacca in fila; danni trascurabili: non si contano, e non si tira (+16 contro CA 43, e la RD 10/magia ferma le asce comuni) | morso sul re, o su chi lo chiama | i tre argani tirano: 30% ciascuno |
 | 3 | se il drago è a terra, attacco completo | *cura ferite leggere di massa* sulla guardia | attacca | sale fin dove arriva il tetto dei cavi (13 m, 6,5 m, o a terra: vedi la scala) | il drago prova a rompere un cavo: 5% |
 | 4 e dopo | sotto i 60 pf arretra dietro la guardia | cura, o niente | continua | a 112 pf, la prima paura (Scena 11, «Soglia») | — |
 
@@ -5482,8 +5487,9 @@ La pattuglia si riassume in tre righe: Durin vede la Corona e cade in ginocchio
 > grave, 3 = ucciso). Uno scambio è vinto se metà del gruppo supera la prova.
 > Registra comunque le ferite per B4: N = scambi vinti in cui Aegis Fang ha
 > colpito il drago `[CANONE — DM 2026-12-09, 17:49]`. Alla ripresa del 12/12 il
-> drago parte da **230 pf** `[CANONE — DM 2026-12-12, 19:24]`: gli scambi già
-> vinti sono N, e quanti siano lo dice il DM.<!-- apparato -->`[INFERRED — Alla ripresa, quanti scambi contano già vinti, e un attacco a distanza di contatto contro la CA di contatto vale come prova dello scambio al posto dell'attacco contro la CA piena? (a) nessuno scambio già vinto, e il contatto non vale; (b) i colpi già inferti valgono scambi vinti, e il contatto vale; base: il fast-play nomina solo l'attacco contro la CA piena e le prove delle mura, e il canone di dicembre fa ripartire il duello già avanzato]`<!-- /apparato --> **[COMBATTIMENTO
+> drago parte da **230 pf** `[CANONE — DM 2026-12-12, 19:24]`. Quanti scambi
+> contano già vinti, da decidere al tavolo: a) nessuno, e l'attacco di contatto
+> non vale come prova; b) i colpi già inferti valgono scambi vinti, e il contatto vale.<!-- apparato -->`[INFERRED — Alla ripresa, quanti scambi contano già vinti, e un attacco a distanza di contatto contro la CA di contatto vale come prova dello scambio al posto dell'attacco contro la CA piena? (a) nessuno scambio già vinto, e il contatto non vale; (b) i colpi già inferti valgono scambi vinti, e il contatto vale; base: il fast-play nomina solo l'attacco contro la CA piena e le prove delle mura, e il canone di dicembre fa ripartire il duello già avanzato]`<!-- /apparato --> **[COMBATTIMENTO
 > COMPLETO]** = la regia round-per-round della Scena 11, su M7-B. Se il re
 > esce come esca, con gli argani, la tattica è in A.5.
 
