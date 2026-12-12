@@ -5343,7 +5343,20 @@ repo scritto con altre parole.
 Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'altezza è la metà della distanza orizzontale, per semplificare il gioco; sostituisce i tre quarti. Lettura scelta: avanti 3 m per punto, su la metà; l'alternativa prudente (un solo budget da dividere) non è scelta. Il salto normale resta ai tre quarti, da chiedere a Jfs. Tabelle del 05c e 05b ricalcolate; esempio della scheda 05 corretto con i dati veri di Tordek (SAG +4, 7 punti, CD 20).
 
 
-### MS-0445 · 2026-12-12 · R-262: il colpo senz'armi e la raffica di colpi del monaco si giudicano dal livello
+### MS-0445 · 2026-12-12 · R-263: la baseline degli INFERRED sale da 47 a 58 e il ratchet non l'ha fermata
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0088, ADR-0109
+- **Nodo:** R-263
+- **Temi:** inferred baseline ratchet ci continue-on-error
+- **Origine:** coordinatore 12/12 05:40: tre PR avevano aggiunto INFERRED senza aggiornare la baseline e la #778 (R-226) aspetta.
+- **Testo:** `inventory_inferred.py --check` su main dà «58 contro baseline 47 (+11)». Gli 11 sono nuovi e ciascuno ha domanda e base: dalla #803 cerchio-druid7:3, rethmar-city-guard:3, rethmar-militia:3 e arcimago-circolo-otto:4 (la razza che la fonte non scrive); dalla #824, righe «Requisito speciale», bugbear-assassino:28, drow-assassina:25, rurik-gorunn:28, abbathor:26 e vreek:28; dalla #825 hobgoblin-captain:5 e arci-druido-circolo:5. Controllati uno per uno sull'inventario: tutti «aperti», forma «nuova», con nota «domanda; base: …». La baseline passa a 58 con `--update-baseline`.
+- **Decisioni:** si alza la baseline, non si tolgono i marcatori: aggiungere un INFERRED con domanda e base è legittimo (ADR-0088) e meglio di un'invenzione. Il passo del ratchet in `ci.yml` (riga 250) resta non bloccante: è il canale testing (ADR-0099) e promuoverlo a bloccante è una scelta del DM, non di questo nodo.
+- **Misura:** `inventory_inferred.py --check` su main (2baf91a4): esce 1 con 58 contro 47; dopo il nodo esce 0 con 58.
+- **Questioni aperte:** finché il passo ha `continue-on-error`, una PR che aggiunge INFERRED senza aggiornare la baseline passa verde: è successo tre volte in un giorno. Promuoverlo a bloccante va chiesto a Jfs (canale testing → stable).
+
+### MS-0446 · 2026-12-12 · R-262: il colpo senz'armi e la raffica di colpi del monaco si giudicano dal livello
 
 - **Data:** 2026-12-12
 - **PR:** —
