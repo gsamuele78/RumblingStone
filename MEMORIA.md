@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, il voto cieco SCHEDA-2 di Jfs (12/12/2026) applicato in DEF-4 Scena 13:… | Prosa di Jfs, canone. Aperti per lui: «a circa 100 metri» è una metratura nel box (cricchetto 0→1), ritocchi proposti e non applicati in MS-0452. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, mappa M7-B in griglia: fosse, argani e Durik nel cortile interno, disces… | Limiti: 🏗 ambiguo gru/argano, anello M15 e baliste B1-B3 senza simbolo. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, l'Avatar della Radice di Hella senza i Guanti (For 22, +14, 2d6+6), Duri… | Restano INFERRED il Multiattack di Durik e la DES della CA dell'Avatar; soglia di fuga, oggetti al salto e livello di Hella aspettano Jfs. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, `--serve-readme` guarda anche la coda dell'auto-merge | La prima prova del dispatch (corsa 48918646588) ha girato e ha ceduto a #867 in auto-merge: il lancio era sprecato. Ora `--serve-readme` esce 3 con una PR in a… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-260, il leone fantasma a 11 dadi vita: GS 8 per costruzione | Non verificabili 104 → 103 voci, violazioni 0 prima e dopo, schede RHoD invariate. La scheda passa da 9 a 11 DV (126 pf, BAB +8, Vol +8, tocco +11, CD 22) e il… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, schede degli artefatti per la stampa del 13/12: Corona S3 r8 (+4 CAR al… | Limiti: cinque scelte per Jfs (Aura, Comunione, Mente Vuota, Raggio, Richiamo) |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 454 voci, l'ultima MS-0454 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 455 voci, l'ultima MS-0455 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

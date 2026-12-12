@@ -55,7 +55,7 @@ ATTESI = {
     "Arco-Post-Hammerfist-HANDOUTS.md": 1,
     "00_corona_di_adamantio_i_rituali_descrizioni_interventi_divini.md": 1,
     "05_Bracieri_Gemelli_Scheda_PG_Completa.md": 1,
-    "ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md": 2,
+    "ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md": 4,
 }
 
 
