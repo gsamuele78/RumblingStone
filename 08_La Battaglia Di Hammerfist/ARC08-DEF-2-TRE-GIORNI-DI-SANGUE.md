@@ -581,7 +581,7 @@ DM»]`:
 | **Ragnhild** | sulla cinta: niente fuoco sul ponte; tiene la *porta dimensionale* per portare via chi sta per cadere | un muro sul varco, se un giocatore lo chiede; niente fuoco sulla guardia | AD16, sul Bastione G2: *dissolvi magie* su Fauci, o un muro se un giocatore lo chiede | accanto a Harbek: un muro su una bocca, se i bugbear sono stati visti |
 | **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 4 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
 
-Dara gioca sempre, salvo che nessuno prenda la gemma viola: allora la muove il DM come guida (`ARC08-DEF-1`, «Chi tiene cosa»). Le prove simulate non contano l'eroe
+Dara gioca sempre, salvo che nessuno prenda la gemma viola: allora la muove il DM come guida nella Torre Ovest (`ARC08-DEF-1`, «Chi tiene cosa»). Le prove simulate non contano l'eroe
 del DM.
 
 **Il gesto da leggenda: un punto eroe a testa** `[CANONE — DM 2026-11-25,

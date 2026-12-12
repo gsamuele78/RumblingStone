@@ -57,7 +57,7 @@ Se manca Borin, Harbek o Nala, la sua squadra va a Ragnhild o a Yrsa; quella di 
 Se mancano Harbek e Nala, Ragnhild va alle Mura e Yrsa alla Torre Est. I giocatori possono scambiarsi le squadre prima del primo round; la tabella vale se non decidono.
 <!-- [CANONE — DM 2026-11-25, card «tabella Manca»]; fonte: ARC08-DEF-1, «Chi tiene cosa» -->
 
-**Da decidere al tavolo** `[INFERRED — a chi va la Torre Ovest se i giocatori prendono Borin, Harbek, Nala e una fra Ragnhild e Yrsa, e Dara è del DM?; base: la tabella «Manca» non copre il caso, e senza la gemma viola Dara la muove il DM come guida]`: a) chi ha Ragnhild o Yrsa tiene la Torre Ovest coi balestrieri di Dara; b) Dara del DM tiene la Torre Ovest da sola, e il quarto giocatore affianca un settore.
+Se nessun giocatore prende la gemma viola, Dara la muove il DM, come guida nella Torre Ovest `[CANONE — DM 2026-12-12, card «Dara del DM»]`.
 
 Il **fronte** è quanti reparti nemici ti stanno addosso nello stesso
 momento.
