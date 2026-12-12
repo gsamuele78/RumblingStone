@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, sesto giro dei sei pregen ARC08 (quinta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quinto giro dei sei pregen ARC08 (quarta lettura a freddo) | Le scelte per Jfs restano aperte nel rapporto; Spia Maestra, Senza Tracce e kit di Nala marcati INFERRED; PR — |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quarta verifica dei sei pregen ARC08 (terza lettura a freddo): iniziativ… | Le scelte per Jfs restano aperte; Nala (capacità di prestigio) e Benedizione di Massa non si inventano. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, terza verifica dei sei pregen ARC08 (rilievi della lettura a freddo): Su… | verificato, gate nel rapporto |
@@ -97,7 +98,6 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-261, gli attacchi naturali del mezzo-immondo si sommano a quelli della base | Il segugio infernale mezzo-immondo si verifica sugli attacchi: non verificabili 103 → 100 voci, violazioni 0 prima e dopo, schede RHoD invariate. I dadi del mo… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, `--serve-readme` guarda anche la coda dell'auto-merge | La prima prova del dispatch (corsa 48918646588) ha girato e ha ceduto a #867 in auto-merge: il lancio era sprecato. Ora `--serve-readme` esce 3 con una PR in a… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-260, il leone fantasma a 11 dadi vita: GS 8 per costruzione | Non verificabili 104 → 103 voci, violazioni 0 prima e dopo, schede RHoD invariate. La scheda passa da 9 a 11 DV (126 pf, BAB +8, Vol +8, tocco +11, CD 22) e il… |
 
 ## Le misure che si portano dietro
 

@@ -174,7 +174,7 @@ SIMBOLI TATTICI:
 **Sensi:** Percezione cieca 18 m (SRD: chi Fauci non vede resta occultato del tutto, anche se ne sa il quadretto), Scurovisione 36m, Visione Crepuscolare; Ascoltare +27, Osservare +27
 **CA:** 33 (-2 taglia, +21 naturale, +2 potenziamento all'armatura naturale, +2 deviazione), contatto 10, colto alla sprovvista 33 (41 con *Armatura Magica* e *Scudo*)
 **PF:** 337 (25d12+175)
-**TS:** Tempra +24, Riflessi +19, Volontà +22 (+3 del *mantello della resistenza*; il trucchetto *Resistenza*, se lo tiene, non si somma: due bonus di resistenza non si cumulano, SRD)
+**TS:** Tempra +24, Riflessi +19, Volontà +22 (+3 del *mantello della resistenza*; l'orazione *Resistenza*, se lo tiene, non si somma: due bonus di resistenza non si cumulano, SRD)
 **Immunità:** Acido, Paralisi, Sonno; **RD:** 10/magia; **RI:** 21
 **Velocità:** 18m, Nuotare 18m, Volare 45m (scarsa)
 **Attacco Base:** +25; 
@@ -807,7 +807,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Poderoso (−4 a colpire, +4 ai danni: a una mano con lo scudo, SRD Power Attack +1× la penalità):** +17/+12/+7 (1d8+13/×3).
 **Abilità Speciali:** Postura Difensiva (2/giorno al 3° livello di Campione Nanico: +2 For, +4 Cos, +2 resistenza a tutti i TS, +4 CA schivare; durata 10 round (3 + mod Cos 24), poi senza fiato: −2 For fino a fine scontro), Schivare Prodigioso (Campione Nanico 2°, SRD Dwarven Defender), Colpo Devastante (+4d6 danni, 3/giorno) [Private source], Presenza Comandante (+2 morale ai tiri salvezza degli alleati entro 9 m) [Private source].
 **Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18), Incalzare Potenziato `[INFERRED — l'undicesimo talento, quello generale del 12° livello, non è scritto in nessuna fonte del repo; base: mappa SRD dei talenti di un Guerriero 10 / Difensore Nanico 3 = 5 generali (liv. 1, 3, 6, 9, 12) + 6 da guerriero = 11, dieci scritti; Incalzare Potenziato non cambia nessun numero, come per il Dauth commander del Bestiario]`.
-**Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
+**Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
 **Lingue:** Comune, Nanico.
 **Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2* (nessuna proprietà di ritorno: vale solo per le armi da lancio, SRD), 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una).
 
@@ -936,7 +936,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > equivalente; sarebbe un chierico con il talento *Inscribe Magical Tattoo*.
 
 **Momenti Eroici Consigliati:**
-- Salvare Re Thorek dal soffio del drago con Heal
+- Salvare Re Thorek dal soffio del drago con Guarire
 - Attivare le antiche rune difensive della montagna
 - Duello teologico contro i preti hobgoblin draconici
 
@@ -956,7 +956,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Base:** +8 [INFERRED: Spia Maestra 4 non in cache; Bardo 8 SRD = +6]; 
 **Lotta:** +10
 **Attacco:** *Stocco Affilato +1* +13/+8 in mischia (1d6+3/15-20)
-**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
+**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi) `[INFERRED — esiste il Canto di Guerra Nanico di Nala?; base: assente dall'SRD e dalla scheda di ARC08-15]`, Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
 *   3° (CD 17): *Velocità*, *Dissolvi Magie*, *Immagine Maggiore* `[INFERRED — Quale terzo incantesimo di 3° conosce Nala?; base: tabella Bard Spells Known SRD (3 conosciuti di 3° all'8° livello) e lista Brd 3 SRD: Immagine Maggiore, per una spia che inganna con le illusioni]`
 *   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Suggestione* (Brd 2, SRD)
@@ -969,8 +969,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Equipaggiamento:** *Armatura di Cuoio +2* `[INFERRED — Che effetto ha l'armatura «Senza Tracce» e vale ancora il *Kit da Scasso Perfetto*?; base: nome fuori dall'SRD; tolti dalla scheda stampabile]`, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
 
 **Tattiche di Combattimento:**
-- **Inizio Battaglia:** Buff alleati con Inspire Courage e Haste
-- **Durante Scontri:** Flanking per Sneak Attack, priorità ai maghi nemici
+- **Inizio Battaglia:** Potenziare gli alleati con Ispirare Coraggio e *Velocità*
+- **Durante Scontri:** Fiancheggiare per l'Attacco Furtivo, priorità ai maghi nemici
 - **Situazioni Speciali:** Infiltrazione, sabotaggio, intelligence
 - *Morale*: sotto i 30 pf lancia *invisibilità* su di sé e si sposta; l'*Ispirare Coraggio* che stava cantando dura ancora 5 round.
 
@@ -1124,10 +1124,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 **SESSIONE 3: IL PASSAGGIO DEL TESTIMONE**
 Alla fine della Sessione 3 i giocatori lasciano i pregen e riprendono i veri PG (i Rumbling Stones) con la chiusura del salto del Rubino (`ARC08-15`, Pagina DM, Handout 0). <!-- storico: fino al 2026-11-30 «i PNG giocabili si dissolvono, trasferendo un bonus permanente ai veri PG, che emergono da una sfera di metallo fuso» -->
-*   **Da Borin → PG Guerriero:** +2 bonus morale permanente ai tiri per colpire con armi naniche.
-*   **Da Dara → PG Druido/Ranger:** +4 bonus di competenza a Sopravvivenza e Osservare in ambienti montani.
-*   **Da Harbek → PG Monaco/Paladino:** +2 bonus sacro alla CA quando difende un alleato.
-*   **Da Nala → PG Warlock/Ladro:** 1/giorno, può lanciare *Invisibilità* come azione veloce.
+<!-- storico: fino al 2026-11-30 ogni pregen lasciava un bonus permanente a un PG vero (Borin al guerriero, Dara al druido o ranger, Harbek al monaco o paladino, Nala al warlock o ladro); con il salto del Rubino non c'è nessun trasferimento -->
 ---
 
 <div style="page-break-before:always"></div>
@@ -2772,7 +2769,7 @@ SCALA: Ogni carattere ~ 5 metri
 ║                       ⚡ COMANDO CENTRALE ⚡                                   ║
 ║     [INGEGNERI PRONTI]                                                        ║
 ║                                                                               ║
-║ ⛪ MADRE DANA + Chierici    🎵 CANTITRICI      [T] HARBEK (supporto divino)    ║
+║ ⛪ MADRE DANA + Chierici    🎵 CANTITRICI      HARBEK (supporto divino)    ║
 ║                                                                               ║
 ║ --- Salita ai Bastioni Nord ---                           --- Salita ai Bastioni Nord --- ║
 ║                                                                               ║

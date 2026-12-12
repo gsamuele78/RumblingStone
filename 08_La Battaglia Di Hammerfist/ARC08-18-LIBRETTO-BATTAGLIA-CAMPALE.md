@@ -157,6 +157,8 @@ Ogni round il tuo eroe fa **una** di queste cose.
   casi **+2** al morale della rocca (§6), una volta per duello. Nella prima battaglia
   si sfida il sergente dell'avanguardia (§13).
 
+**Il punto eroe.** Ognuno ne ha uno per tutto l'assedio, dall'alba del Giorno 1. Nel round di battaglia vale solo sul d20 del gesto Combattere (+8 prima di tirare, +4 dopo, oppure ritiro) o, per chi lancia, per richiamare l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non lo spendono.
+
 **Gli incantesimi minori e quelli su di te.** Un incantesimo sotto il 3°
 livello non è un gesto: si lancia in più, perché un round di battaglia
 sono dieci round. Nella battaglia campale vale quello che dice la sua carta
@@ -336,6 +338,7 @@ il DM racconta il conto.
 **Gli eroi.** Bonus d'attacco per **Combattere**, dalle schede del Bestiario:
 Borin **+21**, Dara **+19** (+25 contro gli orchi, +23 contro i giganti, +21
 con *grazia del gatto*), Harbek **+13**, Nala **+13**.
+Il +1 razziale dei nani contro orchi e goblinoidi conta nei tiri di arma, non nel gesto Combattere: nel gesto il +1 non si aggiunge.
 <!-- storico: fino al 2026-11-19 Harbek +14, con Arma Focalizzata dal dominio della Guerra che Moradin non dà (scelta del DM sulla card del 2026-11-19) -->
 
 ---

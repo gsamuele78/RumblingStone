@@ -15,9 +15,9 @@
 - Quello che i sei pregen ottengono, i vostri personaggi lo trovano nel
   finale: chi è ancora vivo, quali difese reggono, quanto sono stanchi i
   comandanti nemici. Quello che i sei pregen perdono, lo trovano perso.
-- Le schede e le carte dei sei sono gli handout 1-4b; avete già quella
+- Le schede e le carte qui sotto sono quelle dei sei; avete già quella
   della vostra gemma.
-- Se il tuo eroe muore, per il resto delle serate giochi da capitano. Nella Sessione 1, dopo la ricognizione, guidi nell'avanguardia la squadra di guastatori del caduto, senza gesto.
+- Se il tuo eroe muore, per il resto delle serate giochi da capitano. Guidi i soldati del caduto; il DM ti spiega come.
 - Alla fine della Sessione 1 c'è una battaglia a reparti; le regole le spiega il DM poco per volta.
 
 ---
@@ -174,7 +174,7 @@
 
 ### Carta di Borin — nessun incantesimo, tre colpi da ricordare
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai numeri di questa carta: il bonus razziale dei nani non è già dentro.
+> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
@@ -187,11 +187,11 @@
 | **Spezzare Migliorato** | quando attacchi l'arma o lo scudo di un nemico | non provochi attacchi di opportunità e hai **+4** al tiro | no |
 | **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** morale ai tiri salvezza | è già dentro il gesto Comandare |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro). Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Dara — l'arco e tre incantesimi da ranger
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai numeri di questa carta: il bonus razziale dei nani non è già dentro. Si somma al Nemico Prescelto: contro gli orchi in tutto +7 sul +19 di base.
+> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge. Si somma al Nemico Prescelto: contro gli orchi in tutto +7 sul +19 di base.
 
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
@@ -214,7 +214,7 @@ Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantat
 
 ### Carta di Harbek — il chierico di 12° livello
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai numeri di questa carta: il bonus razziale dei nani non è già dentro.
+> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
 Harbek prega ogni mattina gli incantesimi sotto. CD del tiro salvezza
 **16 + livello** dell'incantesimo. Gli attacchi di contatto in mischia
@@ -253,8 +253,8 @@ dominio per lanciare al suo posto una *cura* di livello uguale o inferiore.
 | ***Cura Ferite Leggere*** (1°, ×4) | tocco | cura **1d8+5** (in media 9,5) | no |
 | ***Benedizione*** (1°, ×2) | alleati entro 15 m, dura 12 minuti | **+1** a colpire e ai TS contro la paura | no |
 | ***Favore Divino*** (1°) | su di te, dura 1 minuto | **+3** a colpire e ai danni | no |
-| ***Santuario*** (1°, dominio) | tocco, dura 12 round | chi vuole colpire il bersaglio tira un TS Volontà (CD 17): se fallisce perde l'attacco. Non protegge dagli incantesimi ad area; il bersaglio che attacca rompe l'effetto | no |
-| Trucchetti | 6 al giorno: i sei preparati, una volta l'uno | *Guida* (+1 a un tiro), *Resistenza* (+1 ai TS), *Virtù* (1 pf temporaneo), *Luce*, *Riparare*, *Individuazione del Magico* | no |
+| ***Santuario*** (1°, dominio) | tocco, dura 12 round | chi vuole colpire il bersaglio tira un TS Volontà (CD 17): se fallisce perde l'attacco. Non protegge dagli incantesimi ad area; l'effetto finisce se il bersaglio attacca | no |
+| Orazioni | 6 al giorno: i sei preparati, una volta l'uno | *Guida* (+1 a un tiro), *Resistenza* (+1 ai TS), *Virtù* (1 pf temporaneo), *Luce*, *Riparare*, *Individuazione del Magico* | no |
 | **Scudo Pesante Runico +1** | sempre, finché lo imbracci | **RI 15**: chi ti lancia contro un incantesimo deve tirare 1d20 + il suo livello d'incantatore e fare almeno 15, o l'incantesimo non ti tocca. Ferma anche gli incantesimi dei tuoi alleati, finché non l'abbassi (azione standard) | no |
 | **Protezione** (dominio) | una volta al giorno, tocco | il bersaglio ha **+9** di resistenza al prossimo tiro salvezza, per 1 ora | no |
 | **Benedizione di Massa** | una volta al giorno (capacità di classe) | alleati entro 18 m: **+1** morale per 10 minuti | no |
@@ -265,7 +265,7 @@ dominio per lanciare al suo posto una *cura* di livello uguale o inferiore.
 
 ### Carta di Nala — il canto e la lama
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai numeri di questa carta: il bonus razziale dei nani non è già dentro.
+> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
 Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** al giorno, scegliendo al momento fra quelli che conosce (3 di 3°, 4 di 2°, 4 di 1°). CD **14 + livello** dell'incantesimo.
 
@@ -279,7 +279,7 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 | ***Velocità*** (3°) | fino a 13,5 m, dura 8 round | fino a 8 alleati a non più di 9 m fra loro: un attacco in più nell'attacco completo, **+1** a colpire, CA e Riflessi, **+6 m** di velocità (12 m in tutto: al massimo il doppio della velocità normale) | **+1** ai tuoi reparti per il giorno |
 | ***Dissolvi Magie*** (3°) | fino a 54 m | tira 1d20+8 contro 11 + livello dell'incantatore nemico | no |
 | ***Immagine Maggiore*** (3°) | fino a 216 m, finché ti concentri e 3 round dopo | come l'immagine silenziosa, con in più suoni, odori e calore; sparisce se la colpiscono, a meno che tu non la faccia reagire (TS Volontà CD 17 per chi la tocca) | no |
-| ***Invisibilità*** (2°) | tocco, dura 8 minuti | una creatura invisibile finché non attacca; per quattro compagni servono quattro incantesimi di 2° | no |
+| ***Invisibilità*** (2°) | tocco, dura 8 minuti | una creatura invisibile finché chi la porta non attacca; per quattro compagni servono quattro incantesimi di 2° | no |
 | ***Immagine Speculare*** (2°) | su di te, dura 8 minuti | **1d4+2** copie di te: ogni colpo che arriva ne scioglie una a caso | no |
 | ***Silenzio*** (2°) | fino a 216 m, dura 8 minuti | nessun suono in 6 m di raggio (TS Volontà CD 16 se lo metti su una creatura) | no |
 | ***Suggestione*** (2°) | fino a 13,5 m | come quella del canto, TS Volontà CD 16, dura 8 ore | no |
@@ -287,7 +287,7 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 | ***Immagine Silenziosa*** (1°) | fino a 216 m, finché ti concentri | un'illusione muta, grande fino a 12 cubi da 3 m (TS Volontà CD 15 per chi la tocca) | no |
 | ***Cura Ferite Leggere*** (1°) | tocco | cura **1d8+5** (in media 9,5) | no |
 | ***Identificare*** (1°) | un'ora, consuma la perla da 100 mo | dice cosa fa un oggetto magico | no |
-| Trucchetti | 3 al giorno | *Suono Fantasma*, *Prestidigitazione*, *Mano Magica*, *Messaggio*, *Lettura del Magico*, *Individuazione del Magico* | no |
+| Orazioni | 3 al giorno | *Suono Fantasma*, *Prestidigitazione*, *Mano Magica*, *Messaggio*, *Lettura del Magico*, *Individuazione del Magico* | no |
 | **Controcanto** | un uso di musica | tu e gli alleati entro 9 m, contro un effetto sonoro o che dipende dal linguaggio, potete usare la tua prova di Intrattenere (d20 + 16) al posto del TS, se è più alta | no |
 | **Ispirare Competenza** | un uso di musica | un alleato entro 9 m che ti vede e ti sente ha **+2** a una abilità a scelta finché canti, al massimo 2 minuti; non su di te | no |
 | **Mobilità** | sempre | **+4** alla CA contro gli attacchi di opportunità che provochi muovendoti | no |
@@ -298,7 +298,7 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 
 ### Carta di Ragnhild — la maga invocatrice di 13° livello
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai numeri di questa carta: il bonus razziale dei nani non è già dentro.
+> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
 Ragnhild prepara ogni mattina gli incantesimi sotto dal suo libro. CD del
 tiro salvezza **19 + livello** dell'incantesimo in Invocazione, **17 +
@@ -308,7 +308,7 @@ CD resta quella del suo livello vero: la *palla di fuoco* rapida ha CD 22.
 Gli attacchi di contatto a distanza (*raggio rovente*, *disintegrazione*) si
 tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 *lungo* 276 m. Al giorno: **3** di 7°, **4** di 6°, **5** di 5°, **6** di 4°,
-**7** di 3°, **8** di 2°, **7** di 1°, **5** trucchetti (uno è lo slot da specialista).
+**7** di 3°, **8** di 2°, **7** di 1°, **5** orazioni (uno è lo slot da specialista).
 
 | Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
@@ -349,7 +349,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | ***Mani Brucianti*** (1°) | cono di 4,5 m | **5d4** di fuoco (in media 12,5; TS Riflessi CD 20, metà) | no |
 | ***Identificare*** (1°) | un'ora | dice cosa fa un oggetto magico; serve una perla da 100 mo, che hai nell'equipaggiamento | no |
 | ***Comprensione dei Linguaggi*** (1°) | su di te, dura 130 minuti | capisci ogni lingua parlata e scritta | no |
-| Trucchetti | i 5 preparati | *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* (1d3) ×2, *Prestidigitazione* | no |
+| Orazioni | i 5 preparati | *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* (1d3) ×2, *Prestidigitazione* | no |
 | ***Bastone del Fuoco*** (50 cariche) | quando gli spazi finiscono | *mani brucianti* (1 carica, **5d4**, CD 20), *palla di fuoco* **10d6**, CD 22 (1 carica), *muro di fuoco* (2 cariche) | la *palla di fuoco* vale come gesto Incantesimo |
 | **Perla del Potere** | una volta al giorno | ti ridà un incantesimo di 3° già lanciato | no |
 | **Pergamene** (2) e **pozioni** (3) | — | 2 *palle di fuoco ritardate*: **13d6** di fuoco, TS Riflessi CD 20; 3 *cure ferite moderate*, **2d8+3** | — |
@@ -358,7 +358,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 ### Carta di Yrsa — lo stendardo e l'ascia
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai numeri di questa carta: il bonus razziale dei nani non è già dentro.
+> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
@@ -371,7 +371,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | **Aiutare gli Alleati** | quando usi aiutare un altro | l'alleato prende **+4** invece di +2 | no |
 | **Carica del Cavaliere, Carica Possente** | solo in sella | sulle mura non si usano | no |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro). Gli eroi mossi dal DM non spendono il punto.
 
 ---
 
@@ -405,13 +405,6 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > **"Per i centodiciotto. Per i novantadue. Per i nove di Drellin's
 > Ferry. Camminiamo."**
 
-*I nani anziani lo ripetono per ognuno dei 210 caduti. Al termine, i 90 sopravvissuti pronunciano il Giuramento delle 90.*
-
-
----
-
-## HANDOUT 7 — Mappa Giocatore della Fortezza di Hammerfist
-
 
 
 ---
@@ -420,9 +413,11 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 > Qui stanno le note che prima erano dentro gli handout: quando darli, marche
 > di canone, nomi dei PG reali, segreti della mappa. Le regole degli handout
-> sopra non cambiano. Le regole di Dara sugli incantesimi sono quelle di sopra.
+> sopra non cambiano.
 
 ## Handout 0
+> **Il +1 dei nani nel gesto Combattere** `[INFERRED — il +1 razziale dei nani contro orchi e goblinoidi conta nel gesto Combattere della battaglia?; base: il libretto §5 dà il bonus d'attacco della scheda e non lo dice]`: sulle carte e nel libretto si è scritto che non si aggiunge, per non alzare i bonus. Scelta di Jfs.
+>
 > **Scopo dei fogli** (era in testa al file, non è per il giocatore): i documenti che i giocatori ricevono e usano fisicamente nell'arco, stampabili. Regola: nessun handout rivela informazioni lato DM; i sei pregen sono giocabili senza aprire i file 00_/ARC08-01/02. Stato: canonico (handout; piano ARC-08 C4). Ultima revisione 2026-12-12. Verifica meccanica: `ERRATA-ARC08-35-Verification.md` §3. Gemello: `09_.../Arco-Post-Hammerfist-HANDOUTS.md`.
 >
 > **Scaletta delle regole** (era nel foglio del giocatore): se un eroe muore il giocatore passa al capitano (libretto, §9, modo C). Trenta secondi in apertura; più tardi, subito prima della scaramuccia, dieci-quindici minuti sui paragrafi 1, 3 e 4 (con Scavare), sul gesto Combattere e Comandare del 5, sulla tacca del 7 e sulle regole del pendio del 13, e poi un primo round giocato piano come l'esempio del 10. Il morale, la notte e i modi di gioco (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'inizio della Sessione 2.
@@ -448,9 +443,8 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 >   accaduto, e gli esiti restano aperti finché non si giocano. Si esce
 >   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
 >   `ARC08-11-PONTE-ARRIVO.md` §3.
-> - **La Mente Vuota di Thorik non blocca la visione**, perché la visione
->   viene dalla Corona stessa `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.
->   <!-- storico -->Fino al 2026-11-04 era una proposta in attesa del DM; confermata con la card «Dopo la battaglia» di P16 (plans/esperimenti/p16-inferred-2026-11-04/ARC08-DECISIONI.md).<!-- /storico -->
+> - **La Mente Vuota di Thorik** non c'entra col salto: non è una visione della Corona ma il passaggio del Rubino `[CANONE — DM 2026-11-30]`.
+>   <!-- storico -->Fino al 2026-11-30 la visione veniva dalla Corona e la Mente Vuota non la bloccava `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.<!-- /storico -->
 > - **Chi gioca chi.** Proposta: Borin a chi gioca Thorik, Harbek
 >   Runaforte a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
 >   Artemis. Ognuno resta vicino al ruolo che sa già giocare.
@@ -511,7 +505,12 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 Ferry, caduti accanto a Thorik nell'Arco 00, il Giuramento li nomina a parte:
 con loro sono 219. Fonte: `Cerimonia-delle-100-Asce.md` §1.1 — NON modificare.)*
 
+## Handout 6
+> **Didascalia** (tolta dal foglio: il numero dei caduti è in discussione, 210 o 219): *i nani anziani lo ripetono per ognuno dei caduti; al termine, i sopravvissuti pronunciano il Giuramento delle 90.*
+
 ## Handout 7
+> **Sospeso** (nel foglio del giocatore non c'è né titolo né immagine): la mappa giocatore della fortezza non c'è ancora; l'immagine base indicata sotto va prima ripulita a mano.
+>
 > **Cosa mostra al giocatore** (sicuro da rivelare): le mura esterne e i bastioni centrali (dove sta Re Thorek); il cortile esterno (mobilitazione truppe) e il cortile interno (area di comando); le torri con le baliste amiche; il cancello principale e il ponte; la montagna a nord, senza rivelare cosa nasconde.
 >
 > **Quando darlo**: quando i giocatori (pregen) prendono posizione per
@@ -541,7 +540,7 @@ spingibile — MAPPA 3X), le posizioni delle imboscate Bugbear (MAPPA
 
 - Handout **stampabili** (scheda e carta dei poteri, una pagina l'una; due per
   la carta di Harbek e di Ragnhild).
-- **Nessuno rivela info lato DM** (H7 esplicitamente stripped; i pregen
+- **Nessuno rivela info lato DM** (H7 sospeso; i pregen
   non citano segreti dell'arco).
 - I **sei pregen giocabili senza aprire i file 00_/ARC08-01/02** (H1-4
   autosufficienti).
