@@ -51,7 +51,7 @@
 | aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r16 · 2026-12-12` | ▶ oggi (Rituale 4 giocato, R-054; Jfs 2026-12-12: Aegis completa allo stadio 1) |
 | anello | 0 · l'anello del caos | `ringOfChaoticIllumination/01_Anello_S0_Originale.html` | `ringOfChaoticIllumination/01_Anello_S0_Originale_DM.html` | `anello · S0 · r5 · 2026-09-25` | ✅ passato |
 | anello | 1 · le due divinità | — | `ringOfChaoticIllumination/02_Anello_S1_Due_Divinita_DM.html` | `anello · S1 · r4 · 2026-09-25` | scritto, mai dato al giocatore (D11) |
-| anello | 2 · il Riforgiato | `ringOfChaoticIllumination/00_Ring_Riforgiato.html` | `ringOfChaoticIllumination/00_Ring_Riforgiato_DM.html` | `anello · S2 · r5 · 2026-09-25` | ▶ oggi |
+| anello | 2 · il Riforgiato | `ringOfChaoticIllumination/00_Ring_Riforgiato.html` | `ringOfChaoticIllumination/00_Ring_Riforgiato_DM.html` | `anello · S2 · r6 · 2026-12-12` | ▶ oggi |
 | anello | 3 · il Caos Ultimo | `ringOfChaoticIllumination/04_Anello_S3_Caos_Ultimo.html` | `ringOfChaoticIllumination/04_Anello_S3_Caos_Ultimo_DM.html` | `anello · S3 · r6 · 2026-09-25` | ⬜ alla Torre Invisibile (D13 decisa) |
 | bracieri | 0 · dormienti | `Tordek/00_Bracieri_S0_Dormienti.html` | `Tordek/00_Bracieri_S0_Dormienti_DM.html` | `bracieri · S0 · r4 · 2026-09-25` | ✅ passato |
 | bracieri | 1 · Fuoco | `Tordek/04_Bracieri_Gemelli_Scheda_PG_Fuoco.html` | `Tordek/04_Bracieri_Gemelli_Scheda_PG_Fuoco_DM.html` | `bracieri · S1 · r5 · 2026-09-25` | ✅ passato |
