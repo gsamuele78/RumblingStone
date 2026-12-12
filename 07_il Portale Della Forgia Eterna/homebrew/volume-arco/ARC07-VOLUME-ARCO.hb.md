@@ -6567,7 +6567,8 @@ l'alchimista, la cappella, e sono scesi nelle gallerie a cercare Zeth. Sul
 foglio ci sono quindi **3 tacche**. Ne restano 5: il campo e il ritorno ci
 stanno, le otto ore di sonno no.
 
-**Si segna su un foglio, in vista.** Dal tramonto all'alba ci sono **8 tacche**,
+**Si segna su un foglio, in vista.** Dal consiglio all'alba ci sono **8 tacche**
+(dall'arrivo all'alba sono circa dodici ore, e le prime quattro passano prima che il consiglio apra l'orologio, come nella scena di arrivo),
 e quando il foglio arriva sul tavolo la prima è già segnata: il consiglio. Ogni
 tacca è mezz'ora scarsa di gioco reale.
 
@@ -6989,7 +6990,7 @@ quelle, non ce ne sono altre.
 | Frecce, quadrelli, fuoco dell'alchimista, olio | — | 0 | tutto sulle mura. Semmai li compra lei, qui sotto |
 | Mithral lavorato | — | 0 | nella fortezza giovane non ce n'è |
 | *Ristorare inferiore* · *rimuovi malattia* | 60 · 150 mo | a richiesta | |
-| *Neutralizza veleno* · *ristorare* | 280 · 380 mo | a richiesta | *ristorare* con 100 mo di polvere di diamante inclusi. **Non** toglie il −4 alla DES di Thorik: è il prezzo del rito, non un risucchio |
+| *Neutralizza veleno* · *ristorare* | 280 · 380 mo | a richiesta | *ristorare* con 100 mo di polvere di diamante inclusi. **Non** toglie il −4 alla DES di Thorik: è il prezzo del rito, non un risucchio. Il conto: *neutralizza veleno* è di 4° per il chierico. Servizio: livello dell'incantesimo × livello dell'incantatore × 10 mo (`KIT-ANTI-IMPROVVISAZIONE-VALLE`, prezzi dei servizi), con LI 7, minimo della pergamena SRD per un 4° (2 × livello − 1): 4 × 7 × 10 = 280. La pergamena da vendere, 25 mo per la stessa formula, è 700 nella tabella di Brynja più sotto |
 | *Rianimare morti* | 5.450 mo | 1 | le 5.000 di diamante incluse, e c'è un diamante solo in tutta la fortezza |
 
 ⚠️ **Ogni cura comprata stanotte alla cappella è una cura che all'alba manca
@@ -7238,7 +7239,7 @@ fatte lei.
 | Pergamena di *cura ferite gravi* | 5 | Brynja | 375 | 1.875 |
 | Pergamena di *neutralizza veleno* | 3 | Brynja | 700 | 2.100 |
 | Pozione di *cura ferite gravi* (5° livello) | 3 | Brynja | 750 | 2.250 |
-| Pozione «di CFC»: una quinta della scorta di §8 B, 3d8+11 | 1 | Brynja | 1.650 | 1.650 |
+| Pozione «di CFC»: una in più delle quattro della scorta di §8 B, 3d8+11 | 1 | Brynja | 1.650 | 1.650 |
 | Pozione di *neutralizza veleno*, un'eccezione: l'SRD non fa pozioni oltre il 3° livello, e queste sono le ultime della cappella | 5 | Brynja o Kettra | 750 | 3.750 |
 | Pozione di *invisibilità* | 2 | Brynja | 300 | 600 |
 | Pozione di *velocità* | 3 | Kettra | 750 | 2.250 |
@@ -7475,8 +7476,8 @@ organizzazioni dell'SRD (una tribù goblin ha da 10 a 24 worg).
 |---|---|---|---|
 | **i cavalieri dei lupi**, goblin su worg | 6 squadre da 10 in giro alla volta: 60 worg sui circa 120 del campo | l'anello **fuori** dal campo, circa 6 km di giro. Ogni squadra tiene un chilometro e ripassa dallo stesso punto ogni quarto d'ora | il worg: Ascoltare e Osservare **+6**, olfatto a **9 m** (18 m col vento a favore, 4,5 m contro), scurovisione 18 m. Il goblin in sella: +2 |
 | **le ronde degli orchi** | quattro orchi e un sergente di 3°, una ogni 200 m circa | dentro, fra i fuochi | Ascoltare e Osservare **+1** |
-| **gli squadroni hobgoblin** | sei in fila, uno per quartiere | dentro, verso il centro | Ascoltare e Osservare **+2**. Sono i soli che marciano al passo |
-| **le vedette goblin** | due per carro, sui carri dei viveri | dentro, ai margini dei fuochi | Ascoltare e Osservare **+2**, scurovisione 18 m. Strillano prima di pensare |
+| **gli squadroni hobgoblin** | sei in fila, uno per quartiere | dentro, verso il centro | Ascoltare e Osservare **+2** (SRD, hobgoblin guerriero di 1°: Ascoltare +2, Osservare +2), scurovisione 18 m (SRD: 60 piedi). Sono i soli che marciano al passo |
+| **le vedette goblin** | due per carro, sui carri dei viveri | dentro, ai margini dei fuochi | Ascoltare e Osservare **+2** (SRD, goblin guerriero di 1°: Ascoltare +2, Osservare +2), scurovisione 18 m (SRD: 60 piedi). Strillano prima di pensare |
 
 - **Il primo blocco è l'anello dei lupi**, e al ritorno lo è l'ultimo. Prima
   della prova si tira 1d6: con **1-2** una squadra passa entro fiuto. Contro il
@@ -10947,7 +10948,7 @@ ___
 
 **DIFESA**
 ___
-**CA 26** (−1 taglia, +10 arm. completa di mithral +2, +3 DES, +4 nat), contatto 12, impreparato 26 (Schivare Prodigioso Migliorato); 24 in Ira. Il mithral alza la DES massima a +3 (SRD); è preda presa ai nani, e i nani la riconoscono · **pf 283** (15 DV, massimi per dado), 328 in Ira Superiore · TS Tempra +18 (+21 in Ira), Riflessi +9, Volontà +9 (+12 in Ira; +16 contro gli ammaliamenti, Volontà Indomita) · RD 3/— (barbaro 13) · Schivare Prodigioso Migliorato · Percepire Trappole +4 · Volontà Indomita (14°)  
+**CA 26** (−1 taglia, +10 arm. completa di mithral +2, +3 DES, +4 nat), contatto 12, impreparato 26 (Schivare Prodigioso Migliorato); 24 in Ira. Il mithral alza la DES massima di **+2** sopra la base dell'armatura (SRD, *Materiali speciali*, mithral: la piastra completa ha base +1, quindi **+3**); è preda presa ai nani, e i nani la riconoscono · **pf 283** (15 DV, massimi per dado), 328 in Ira Superiore · TS Tempra +18 (+21 in Ira), Riflessi +9, Volontà +9 (+12 in Ira; +16 contro gli ammaliamenti, Volontà Indomita) · RD 3/— (barbaro 13) · Schivare Prodigioso Migliorato · Percepire Trappole +4 · Volontà Indomita (14°)  
 
 **ATTACCO**
 ___
