@@ -4,7 +4,7 @@
 **Location**: Hammerfist (flashback pregen → biblioteca del tempio, dopo)
 **Motivation**: salvare le rune che nessuno sa più leggere; la fortezza conta quanto i suoi libri.
 **CR**: 13 | **Race/Class**: Nana, Maga Invocatrice 10 / Maestra del Sapere 3
-**Key stats**: → scheda giocatore in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 e statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
+**Key stats**: → scheda da dare al giocatore in `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` (scheda e carta dei poteri); copie di consultazione in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 e in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §8; statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
 **Esiti possibili (si blocca al gioco)**:
 - Se sopravvive: resta a Hammerfist a ricopiare le rune del tempio, ed è lei a incidere la Runa dei Custodi Eterni che il re consegna alla Cerimonia (`ARC08-10` §6.2).
 - Ruolo pregen: artiglieria arcana nel flashback (Sessioni 1-3), fino al passaggio di testimone (`ARC08-11-PONTE-ARRIVO.md`).

@@ -4,7 +4,7 @@
 **Location**: Hammerfist (flashback pregen → presidio dopo la battaglia)
 **Motivation**: tenere la linea e proteggere il Re; nipote del precedente re, vive per la battaglia.
 **CR**: 13 | **Race/Class**: Nano, Guerriero 10 / Campione Nanico 3
-**Key stats**: → scheda giocatore in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 (stampabile; la copia in ARC08-01 §8 è uguale) e statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
+**Key stats**: → scheda da dare al giocatore in `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` (scheda e carta dei poteri); copie di consultazione in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 e in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §8; statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
 **Esiti possibili (D14, si blocca al gioco)**:
 - Se sopravvive: **campione di Re Thorek** a Hammerfist.
 - Ruolo pregen: leader di prima linea nel flashback (Sessioni 1-3); i giocatori lo impersonano fino al passaggio di testimone (`ARC08-11-PONTE-ARRIVO.md`).

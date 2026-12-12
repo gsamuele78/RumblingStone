@@ -4,7 +4,7 @@
 **Location**: Hammerfist (flashback pregen → presidio, dopo)
 **Motivation**: che la fila regga; lo stendardo non tocca terra finché lei è in piedi.
 **CR**: 12 | **Race/Class**: Nana, Cavaliera 12 (Ordine del Drago) `[PF1e]`
-**Key stats**: → scheda giocatore in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 e statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
+**Key stats**: → scheda da dare al giocatore in `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` (scheda e carta dei poteri); copie di consultazione in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 e in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §8; statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
 **Esiti possibili (si blocca al gioco)**:
 - Se sopravvive: porta lo stendardo dei novanta alla Cerimonia delle 100 Asce e resta a Hammerfist. Nessuna scena di ARC-09 cambia.
 - Ruolo pregen: comandante di fila nel flashback (Sessioni 1-3). In DEF-5 alza lo stendardo quando i novanta gridano (`07_…/ARC07-DEF-5-RITORNO-HAMMERFIST.md`, comparse).

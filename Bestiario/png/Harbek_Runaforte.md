@@ -4,7 +4,7 @@
 **Location**: Hammerfist (supporto divino, flashback → tempio, dopo)
 **Motivation**: guaritore e voce di Moradin; consigliere spirituale del Re, custode delle antiche rune.
 **CR**: 12 | **Race/Class**: Nano, Chierico 9 di Moradin / Sacerdote delle Rune 3
-**Key stats**: → scheda giocatore in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 (stampabile; la copia in ARC08-01 §8 è uguale) e statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
+**Key stats**: → scheda da dare al giocatore in `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` (scheda e carta dei poteri); copie di consultazione in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 e in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §8; statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
 **Esiti possibili (D14, si blocca al gioco)**:
 - Se sopravvive: **officia il culto dei caduti** a Hammerfist (lega naturale con la Cerimonia delle 100 Asce).
 - È lui che tiene in vita Re Thorek nel flashback (obiettivo "Re Thorek stabilizzato", bonus B1 §5.3).

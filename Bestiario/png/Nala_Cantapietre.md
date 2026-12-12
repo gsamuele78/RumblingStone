@@ -4,7 +4,7 @@
 **Location**: Hammerfist (infiltrazione, flashback) → Dauth (dopo)
 **Motivation**: occhi e orecchie di Hammerfist; barda di corte e spia maestra.
 **CR**: 12 | **Race/Class**: Nana, Bardo 8 / Spia Maestra 4
-**Key stats**: → scheda giocatore in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 (stampabile; la copia in ARC08-01 §8 è uguale) e statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
+**Key stats**: → scheda da dare al giocatore in `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` (scheda e carta dei poteri); copie di consultazione in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 e in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §8; statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
 **Esiti possibili (D14, si blocca al gioco)**:
 - Se sopravvive: **passa a Dauth** — aggancio possibile col Torneo (ARC-09 P2B).
 - Ruolo pregen: infiltrazione/sabotaggio; la sua Ispirare Coraggio sostiene i 90 al finale.

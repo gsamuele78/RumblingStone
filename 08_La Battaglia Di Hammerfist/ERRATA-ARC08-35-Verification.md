@@ -8,7 +8,7 @@
 > bonus, vantaggio/svantaggio, reazione, CMB/CMD). Dove manca il dato
 > originale, la correzione va marcata come `[INFERRED]`.
 > **Stato**: canonico (verifica; piano ARC-08 B5). **Ultima revisione**:
-> 2026-07-02.
+> 2026-12-12.
 
 ---
 
@@ -90,14 +90,15 @@ valori in `07_.../PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md`).
 > pf e stocco 15-20. Seconda verifica 2026-12-12: Borin Postura 2/giorno, azione gratuita, For 22/Cos 24, TS 15/5/8 (19/7/10 in Postura); Harbek a LI 12 (Chierico 9 + Sacerdote delle Rune 3), TS 14/5/17, Potere Divino +20/+15/+10; Yrsa CA 32 (PF1e, armatura completa +9); Ragnhild otto slot di 2° (SRD Loremaster, segreto 10). Le note di verifica degli statblock completi stanno in
 > ARC08-01, sotto ciascuna scheda.
 
-Schede in formato giocatore (quick-reference) in
-`ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3. Verificate per l'uso al
+Le schede da dare ai giocatori, con la carta dei poteri, sono in
+`ARC08-15-HANDOUTS-GIOCATORE.md`; `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3
+e `ARC08-01-GUIDA-DM.md` §8 ne sono copie di consultazione. Verificate per l'uso al
 tavolo (D6: i giocatori le usano direttamente):
 
 | Pregen | Classe | GS | Note di verifica |
 |---|---|---|---|
 | **Borin Giuraferro** | Guerriero 10/Campione Nanico 3 | 13 | BAB +13, attacco +21/+16/+11 col Martello +2 (Str 20, Arma Focalizzata). Colpo Devastante e Postura Difensiva = rese semplificate di talenti/abilità Dwarven Defender-like, ok per quick-ref |
-| **Dara Occhiolesto** | Ranger 8/Esploratrice dei Picchi 4 | 12 | Nemico Prescelto Orchi +6/Giganti +4/Draghi +2 coerente con progressione Ranger; Tiro Rapido/Multiplo ok |
+| **Dara Occhiolesto** | Ranger 8/Esploratrice dei Picchi 4 | 12 | Nemico Prescelto Orchi +6/Giganti +4/Draghi +2 coerente con progressione Ranger; Tiro Rapido/Multiplo ok; 2026-12-12: Tiro Multiplo a tre frecce (+14), Frecce Ricercanti contro l'occultamento e non la copertura, incremento dell'arco 33 m |
 | **Harbek Runaforte** | Chierico 9/Sacerdote delle Rune 3 | 12 | Domini Protezione/Terra (card 2026-11-19), LI 12, slot 6/8/7/6/5/5/4, incantesimi coerenti col livello effettivo di incantatore (2026-12-12) |
 | **Nala Cantapietre** | Bardo 8/Spia Maestra 4 | 12 | Ispirare Coraggio +2, Attacco Furtivo +1d6 (Spymaster 4, corretto il 2026-11-19), *Velocità* al 3° liv coerenti; *Suggestione* è di 2° per il bardo (SRD), CD 16; conosciuti 6/4/4/3 (tabella bardo SRD), il terzo di 3° è INFERRED; attacco +13/+8 (BAB +8) |
 | **Ragnhild Mantoferro** | Maga Invocatrice 10/Maestra del Sapere 3 | 13 | LI 13, slot 5/7/8/7/6/5/4/3: lo specialista ha un slot in più per livello anche allo 0° (SRD), quindi 5 trucchetti; CA 18, 84 pf; arma: bastone ferrato non magico; ricchezza circa 86.000 su 110.000 con polvere di diamante da 250 mo e perla da 100 mo; l'8° slot di 2° viene dal segreto «More newfound arcana» (SRD, livello + Int 10) |
