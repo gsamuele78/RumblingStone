@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, DEF-4, DEF-5 e i booklet d'arco tornano allo stato del ramo base (riliev… | Esito: ritirate, la RD del Manto e la CA netta in DEF vanno in una PR a parte |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, due scelte di Jfs applicate: Forgia della Vita azione standard e cure de… | Esito: applicate, nessun limite |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, nona lettura a freddo delle schede artefatti: Corona S3 r17, S2 r14 e Ae… | Limiti: scelte per Jfs elencate nella voce |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, ottava lettura a freddo delle schede artefatti: Corona S3 r16, S2 r13 e… | Limiti: scelte per Jfs elencate nella voce |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, la serata di lunedì 14/12 finisce dopo il Salto del Rubino (scelta di Jf… | Resta da leggere a freddo il passaggio dal primo ariete all'Atto 0 del duello; la durata è lunga, con pause vere dopo l'Atto II e prima dell'Atto V. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, guardie reali come Guerriero 11 nano (CA 22, pf 109, Tempra +12, attacco… | Chiusi con fonte: Mithral DES max +3 (SRD, +2 sopra la base della piastra completa, base +1), orologio della notte 8 tacche (dal consiglio all'alba), sensi hob… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-261, gli attacchi naturali del mezzo-immondo si sommano a quelli della base | Il segugio infernale mezzo-immondo si verifica sugli attacchi: non verificabili 103 → 100 voci, violazioni 0 prima e dopo, schede RHoD invariate. I dadi del mo… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 464 voci, l'ultima MS-0464 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 465 voci, l'ultima MS-0465 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
