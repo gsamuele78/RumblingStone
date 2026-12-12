@@ -1,7 +1,7 @@
 # SPECCHIETTO — Corona di Adamantio (Thorik), stadio 3
 
-Stato: stadio 3, le tre gemme accese o spese (Topazio e Smeraldo accesi, Rubino speso), Rituali 1-4 completati. Foglio aggiornato al 2026-12-12.
-Ciò che non è qui, la Corona non lo fa.
+Stato: stadio 3, le tre gemme accese o spese (Topazio e Smeraldo accesi; Rubino spento nell'incasso, una gemma spesa), Rituali 1-4 completati. Foglio aggiornato al 2026-12-12.
+Ciò che non è qui, la Corona non lo fa, salvo le sinergie, che stanno sulla scheda.
 
 Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le sinergie con l'Anello e i Bracieri (Colpo dell'Alba Oscura, Trinità Divina) vale la scheda. Per il resto, se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
@@ -39,7 +39,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 
 ## Manto di Pietra e Spirito
 
-- **Fa:** Mente Vuota permanente, sempre attiva: sei immune agli effetti mentali e alla divinazione. Vale ovunque, anche staccato da terra. Hai riduzione del danno 5/epico e malvagio: la supera solo un'arma che sia insieme epica e malvagia. In un Nodo Terrestre, 1 volta al mese, puoi chiedere a Moradin una Comunione (1 round, LI 20°, una domanda per livello dell'incantatore): risponde sì o no.
+- **Fa:** Mente Vuota permanente, sempre attiva: sei immune agli effetti mentali e alla divinazione. Vale ovunque, anche staccato da terra. Hai riduzione del danno 5/epico e malvagio: la supera solo un'arma che sia insieme epica e malvagia. In un Nodo Terrestre, 1 volta al mese, puoi chiedere a Moradin una Comunione (LI 20°, si attiva in 1 round; una domanda per round, fino a 20): risponde sì o no.
 - **Non fa:** la riduzione non vale contro un'arma che sia solo epica, o solo malvagia. La Comunione non risponde a domande aperte: solo sì o no. Fuori da un Nodo Terrestre non c'è Comunione.
 - **Tipo di azione e usi:** Sempre attivo · costante. La Comunione: 1/mese, in un Nodo Terrestre, 1 round.
 - **Dopo l'uso:** la Comunione si consuma per il mese; la riduzione e la Mente Vuota non si consumano.
@@ -63,8 +63,8 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 
 ## Guida di Moradin
 
-- **Fa:** 1 volta al giorno senti da che parte sta ciò che la Corona cerca. Finché manca una gemma, è quella.
-- **Non fa:** non ti dice cosa c'è lì: indica da che parte sta la gemma mancante, e basta.
+- **Fa:** 1 volta al giorno senti da che parte sta ciò che la Corona cerca. Con tre gemme, cosa cerca lo decide il DM.
+- **Non fa:** non ti dice cosa c'è lì: indica una direzione, e basta.
 - **Tipo di azione e usi:** Standard · 1/giorno.
 - **Dopo l'uso:** la giornata si ricarica all'alba.
 - **Chiedi al DM:** quale gemma la Guida cerca adesso.
@@ -122,26 +122,26 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 
 ## Rubino — Possanza Nanica (speso)
 
-- **Fa:** si è acceso una volta sola, e quel fuoco ti ha riportato nel 1372 (il Salto indietro nel tempo). La pietra resta nel suo incasso, e la Corona è intera.
+- **Fa:** si è acceso una volta sola, e quel fuoco ti ha riportato nel 1372 (il Salto del Rubino, che porta avanti di mille anni). La pietra resta nell'incasso, spenta: tre gemme, una spesa, e la Corona è intera.
 - **Non fa:** non si riaccende, e nessun rito lo riattiva. Ora non ti dà niente di nuovo: il suo effetto è già passato.
 - **Tipo di azione e usi:** Sempre attivo · speso: non c'è nessun uso da segnare.
 - **Dopo l'uso:** nulla. È finito.
 - **Chiedi al DM:** nulla: è chiuso.
 
-## Il dono a Hella — Scudo del Custode
+## L'Eco del Custode (il dono a Hella)
 
-- **Fa:** 1 volta al giorno, quando subisci un danno, Hella ti copre: il danno è dimezzato se lei è entro 9 m.
-- **Non fa:** non vale se Hella è più lontana di 9 m, e non ferma gli effetti che non sono danno.
-- **Tipo di azione e usi:** Immediata · 1/giorno.
-- **Dopo l'uso:** segna l'uso. Si ricarica all'alba.
-- **Chiedi al DM:** se lo Scudo vale contro un danno che arriva a Hella nello stesso momento.
+- **Fa:** lo Scudo del Custode è di Hella: prende su di sé il danno destinato a un alleato entro 9 m, dimezzato. Tu, quando lei lo usa, sei accelerato (come *velocità*) per 3 round.
+- **Non fa:** l'uso non è tuo e non lo segni. Se in un round non accorci la distanza verso chi lei ha protetto con un'azione di movimento, l'accelerazione si spegne; il passo di 1,5 m non conta. Dopo la scena Hella può rendertela una volta sola.
+- **Tipo di azione e usi:** Immediata · l'uso 1/giorno è di Hella.
+- **Dopo l'uso:** nulla da segnare per te. Si ricarica all'alba, per lei.
+- **Chiedi al DM:** se l'accelerazione si somma ad altre fonti di velocità.
 
 ## Quello che la Corona ti è costato
 
 - **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo due volte: per incastonare lo Smeraldo e per il rito di Hella. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS.
-- **Non fa:** la Corona non si toglie, neanche con tutte e tre le gemme accese, e se qualcuno te la vuole strappare non collabora. Per toglierla serve una prova di livello dell'incantatore CD 25 (regola della casa).
+- **Non fa:** la Corona non si toglie, neanche con tutte e tre le gemme accese, e se qualcuno te la vuole strappare non collabora. Per toglierla serve Rimuovere Maledizione, con prova di LI CD 25 (regola della casa).
 - **Tipo di azione e usi:** Sempre attivo · costo costante, non si spende.
-- **Dopo l'uso:** nulla da spendere. Per toglierla serve una prova di livello dell'incantatore CD 25 (regola della casa).
+- **Dopo l'uso:** nulla da spendere. Per toglierla serve Rimuovere Maledizione, con prova di LI CD 25 (regola della casa).
 - **Chiedi al DM:** nulla sul punteggio di Destrezza: è fissato al rito.
 
 <!-- NOTE PER IL DM (non per i giocatori)

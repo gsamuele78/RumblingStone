@@ -2,7 +2,7 @@
 
 Stato: stadio 1, risveglio pieno (dal Rituale 4). Foglio aggiornato al 2026-12-12.
 
-Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le sinergie con gli altri artefatti (Anello, Bracieri, Corona) vale la scheda. Per il resto, se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
+Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le sinergie con gli altri artefatti (Anello, Bracieri, Corona) vale la scheda. Il Colpo dell'Alba Oscura (1/giorno) vale solo nello stesso round in cui Artemis lancia la Luce di Lathander sullo stesso bersaglio. Per il resto, se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
 ## Bonus +4 (potenziamento)
 
@@ -22,7 +22,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Condotto Divino di Moradin
 
-- **Fa:** 1/giorno martelli il suolo con l'ascia e parte Guarigione (livello d'incantatore 15) su tutti i nani alleati entro 9 metri, tu compreso.
+- **Fa:** 1/giorno martelli il suolo con l'ascia e parte Guarigione (livello d'incantatore 15, fino a 150 pf) su tutti i nani alleati entro 9 metri, tu compreso.
 - **Non fa:** cura solo i nani, non gli altri alleati.
 - **Tipo di azione e usi:** Standard · 1/giorno.
 - **Dopo l'uso:** l'uso del giorno è speso; si ricarica all'alba.
@@ -38,11 +38,11 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Ritornante
 
-- **Fa:** se lanci Aegis Fang, l'ascia torna in volo verso di te appena prima del tuo turno successivo, pronta da usare in quel turno. La riprendi con un'azione gratuita, se hai una mano libera. Se la lanci, non è un'arma da lancio: −4 al tiro per colpire, incremento di gittata 3 m.
-- **Non fa:** non torna nello stesso turno in cui l'hai lanciata: torna appena prima del tuo turno successivo. Se non la riprendi, o se ti sei spostato dopo il lancio, cade a terra nel quadretto da cui l'hai lanciata.
+- **Fa:** se lanci Aegis Fang, l'ascia torna in volo verso di te appena prima del tuo turno successivo, pronta da usare in quel turno. La riprendi con un'azione gratuita, se hai una mano libera. Se la lanci, non è un'arma da lancio: è un'azione standard, −4 al tiro per colpire, incremento di gittata 3 m, minaccia solo con un 20 naturale e il critico è ×2.
+- **Non fa:** non torna nello stesso turno in cui l'hai lanciata: torna appena prima del tuo turno successivo. Se non la riprendi, cade a terra nel quadretto da cui l'hai lanciata.
 - **Tipo di azione e usi:** Sempre attivo · il ritorno è automatico, il recupero è gratuito.
 - **Dopo l'uso:** nulla da spendere. Se la riprendi, puoi lanciarla di nuovo.
-- **Chiedi al DM:** nulla su questa proprietà: la scheda la conferma come sbloccata.
+- **Chiedi al DM:** se il Ritornante inesorabile ti raggiunge anche quando ti sei spostato dopo il lancio.
 
 ## Dragondoom
 
@@ -62,7 +62,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Cura ferite moderate
 
-- **Fa:** puoi usarla 3 volte al giorno: cura 2d8 + il tuo livello di incantatore, con massimo +10 (la regola SRD della Cura ferite moderate).
+- **Fa:** puoi usarla 3 volte al giorno, a contatto: te o un altro. Cura 2d8 + il livello di incantatore dell'ascia (da fissare), con massimo +10 (la regola SRD della Cura ferite moderate).
 - **Non fa:** il bonus alla cura non supera +10, qualunque sia il livello di incantatore. Cura solo ferite, non malattie né veleni.
 - **Tipo di azione e usi:** Standard · 3/giorno, come l'incantesimo.
 - **Dopo l'uso:** segna l'uso. Si ricarica all'alba.
@@ -70,7 +70,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Resistere all'energia
 
-- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori fino a 10 punti di danno per attacco di quel tipo (la regola SRD di Resistere all'energia).
+- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori 10 punti di danno per attacco di quel tipo, più se il DM fissa un livello di incantatore più alto (la regola SRD di Resistere all'energia).
 - **Non fa:** non ferma i danni dei tipi che non hai scelto.
 - **Tipo di azione e usi:** Standard · 1/giorno, come l'incantesimo: dura 10 minuti per livello d'incantatore.
 - **Dopo l'uso:** segna l'uso, si ricarica all'alba.
@@ -79,7 +79,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 ## Senzienza (Ego 20)
 
 - **Fa:** Aegis Fang ha Intelligenza 16, Saggezza 17, Carisma 18. Parla in Comune e Nanico, e comunica in telepatia. Ha scurovisione 18 m e Udito. Parla poco, consiglia solo nelle situazioni più disperate, e quando un drago è vicino lo senti.
-- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: con Ego 20 un disaccordo grave con Thorik è una partita vera, e si decide con un tiro salvezza su Volontà CD 20 (SRD, oggetti intelligenti: CD pari all'Ego); il DM decide quando. Al rito di Hella hai donato: fino alla fine della Battaglia di Hammerfist non tira l'opposizione contro di te.
+- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: con Ego 20 un disaccordo grave con Thorik è una partita vera, e il DM decide quando e con quale prova. Al rito di Hella hai donato: fino alla fine della Battaglia di Hammerfist non tira l'opposizione contro di te.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** quando l'Ego si oppone e con quale prova.

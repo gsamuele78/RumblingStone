@@ -5507,3 +5507,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** la Corona sul capo di Thorik, senza «sveglia» in Aegis; azione ed effetti delle sinergie scritti sulla scheda; Scudo del Custode con le due regole di C2; riga del lancio di Aegis (−4, 3 m); Protezione dal Male solo contro i malvagi e +2 di resistenza; Comunione una domanda per livello; «prova di livello dell'incantatore CD 25 (regola della casa)» al posto di Rimuovere Maledizione; netto +1 al posto dei condizionali; Rubino uniforme; schede DM di Aegis soprainsieme della pagina giocatore; Dragondoom marcata Private-MIC; Ego 20 in matrice e master.
 - **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** il commento NOTE PER IL DM nello specchietto della Corona non si toglie (lo richiede validate_specchietti); effetto al TS fallito del Giudizio della Montagna e coerenza del Bastione 9 m/140 m3 non sono in SRD; LI delle cure di Aegis a Jfs.
+
+### MS-0459 · 2026-12-12 · R-225: quinta lettura a freddo, Corona S3 r13, S2 r10 e Aegis S1 r11
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 7a9af9446, verificata sui file e sull'SRD (equipment r.47: arma non da lancio, azione standard, −4, 3 m, minaccia solo col 20, critico ×2).
+- **Testo:** lo Scudo del Custode torna a Hella e a Thorik resta l'Eco del Custode (accelerato come velocità, 3 round, movimento verso chi è protetto); Comunione si attiva in 1 round con una domanda per round fino a 20; Rubino spento nell'incasso, tre gemme, una spesa; Rimuovere Maledizione con prova di LI CD 25 (regola della casa); D1 e D5 uniformate; la Guida di Moradin con tre gemme la decide il DM; Aegis: la pietra rossa appena entrata nell'incasso, riga del lancio completa, Condotto con 150 pf, condizione del Colpo dell'Alba Oscura; cure e Resistere all'energia senza numeri nuovi; master di Aegis a stadio 1.
+- **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: LI delle cure di Aegis, prova di Ego 20 contro Thorik e suo bonus di Volontà, cosa cerca la Guida di Moradin con tre gemme, Ritornante dopo uno spostamento.

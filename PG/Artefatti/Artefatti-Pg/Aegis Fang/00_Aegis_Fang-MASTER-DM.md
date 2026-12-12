@@ -1,10 +1,10 @@
 # Aegis Fang — Guida DM (MASTER)
 
-> **Stadio corrente: 1 (risveglio pieno, dal Rituale 4, 2026-12-03/12).** La scheda per il tavolo è `01_Aegis_Fang_Stadio1.html` (r9): Bonus +4, Sacra, Condotto Divino, Telepatia, Ritornante, Dragondoom, Bane contro Fauci di Palude (INF-002), Ego 20 (state.md r.406; DEF-4 Scena 13). Le sezioni qui sotto che descrivono lo stadio 0 sono storia.
+> **Stadio corrente: 1 (risveglio pieno, dal Rituale 4, 2026-12-03/12).** La scheda per il tavolo è `01_Aegis_Fang_Stadio1.html` (r11): Bonus +4, Sacra, Condotto Divino, Telepatia, Ritornante, Dragondoom, Bane contro Fauci di Palude (INF-002), Ego 20 (state.md r.405; DEF-4 Scena 12, Momento 3). Le sezioni qui sotto che descrivono lo stadio 0 sono storia.
 
 
 > **Stato**: ⭐ MASTER canonico (lotto **T6b**, 2026-07-04). Portatore:
-> **Thorik**. Stato corrente: `campaign/state.md` §6 (*pre-full-awakening*).
+> **Thorik**. Stato corrente: `campaign/state.md` §6 (stadio 1, risveglio pieno).
 > Scheda giocatore: `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` (T7).
 > Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` §2.
 > **Fonti di questo master** (transcritte, non inventate): scheda
@@ -36,14 +36,14 @@ vincoli*).
 
 | Stadio | Trigger di sblocco | Poteri che sblocca | Stato | Documentato in |
 |---|---|---|---|---|
-| **0 — Base (legame attuale)** | Legame con Thorik (portatore nanico degno) | +2 Returning Dwarven Waraxe *Dragondoom*; senziente Ego 14; poteri inferiori | ✅ ORA (state.md §6: *pre-full-awakening*) | `Aegis Fang.docx`/`.pdf` |
-| **1 — Risveglio pieno** | **Apoteosi del portatore nell'Assedio della Forgia** + allineamento cosmico con la **Corona d'Adamantio pienamente Senziente** | +4 Holy Returning Dwarven Waraxe; Ego 20; *Ritornante inesorabile*; *Taglio del Cacciatore*; *Condotto Divino di Moradin*; aura telepatica razziale (telepatia 90 m, nani vicini immuni alla paura) | ⬜ non ancora raggiunto (evento post-Siege ARC-07 P5) | `05_Aegis_Fang_Final_Awakening.html` |
+| **0 — Base (legame attuale)** | Legame con Thorik (portatore nanico degno) | +2 Returning Dwarven Waraxe *Dragondoom*; senziente Ego 14; poteri inferiori | ✔ superato dal Rituale 4 (storia) | `Aegis Fang.docx`/`.pdf` |
+| **1 — Risveglio pieno** | **Apoteosi del portatore nell'Assedio della Forgia** + allineamento cosmico con la **Corona d'Adamantio pienamente Senziente** | +4 Holy Returning Dwarven Waraxe; Ego 20; *Ritornante inesorabile*; *Taglio del Cacciatore*; *Condotto Divino di Moradin*; aura telepatica razziale (telepatia 90 m, nani vicini immuni alla paura) | ✅ ORA (DEF-4 Scena 12, Momento 3; state.md r.405) | `05_Aegis_Fang_Final_Awakening.html` |
 
 ---
 
 ## Poteri per stadio (meccanica 3.5)
 
-### Stadio 0 — Base (dal `.docx`, canonico ORA)
+### Stadio 0 — Base (dal `.docx`, storia: superato dal Rituale 4)
 - **Arma**: Ascia da guerra Nanica **Ritornante** *Dragondoom* (MIC p. 33)
   **+2**: 1d10 taglienti, 20/×3, come la *Dwarven Waraxe* Media dell'SRD (il
   `.docx` non lo dice).
@@ -67,7 +67,7 @@ vincoli*).
   Dragondoom (+1) fanno un bonus equivalente **+4** (32.000 mo più l'ascia
   perfetta); senzienza e poteri inferiori si contano a parte.
 
-### Stadio 1 — Risveglio pieno (dall'HTML, post-Assedio — ⬜ futuro)
+### Stadio 1 — Risveglio pieno (dall'HTML, post-Assedio — ✅ stato corrente)
 - **Potenziamento**: diviene **+4 Ascia da Guerra Nanica Sacra (Holy)
   Ritornante**; taglio 1d10, 20/×3; senziente **Int 16, Sag 17, Car 18,
   Ego 20**.
@@ -99,8 +99,8 @@ vincoli*).
   il dominio (regole oggetti intelligenti 3.5); la sua ossessione
   anti-draconica può spingere Thorik verso i draghi.
 - **↩ Eco del rituale P3B (v4-bis, DM 2026-09-12)**: Aegis Fang **non viene
-  donata** — il dono di Thorik è il **+2 di deflessione della Corona**. Ma
-  l'arma è presente, è **senziente (Ego 14)** e *«serve il popolo nanico prima
+  donata** — il dono di Thorik è un punto di **deviazione della Corona** (da +3 a +2). Ma
+  l'arma è presente, è **senziente (Ego 20 dopo il Rituale 4)** e *«serve il popolo nanico prima
   del portatore»*, quindi **reagisce alla scelta del portatore**:
   🟢 **dono** → smette di dubitare di Thorik: **nessuna prova di opposizione per
   un arco intero** (canone: fino alla fine della Battaglia di Hammerfist, ARC-08);
@@ -137,6 +137,8 @@ Fonti di ogni numero e regola.
 - Senzienza Ego 14 (stadio 0) ed Ego 20 (stadio 1, `campaign/state.md` r.405): scheda pagina 1, `[CANONE DM]`.
 
 Casi dubbi, da portare a Jfs (CARD per Jfs):
+0. CARD per Jfs: con Ego 20 un disaccordo grave con Thorik si decide con una prova? La SRD (`magic-items-vi`, conflitto di personalità) dà un TS Volontà con CD pari all'Ego dell'oggetto, ma il bonus Volontà di Thorik non è sulla scheda: nessun numero finché Jfs non decide. Lo specchietto giocatore dice solo «il DM decide quando e con quale prova».
+0bis. CARD per Jfs: con tre gemme la Guida di Moradin non ha una gemma mancante da indicare; cosa cerca lo decide il DM (azione INFERRED, domanda e base: la scheda della Corona non lo dice).
 1. CARD per Jfs: Ritornante su un'ascia da guerra nanica. La regola SRD (`magic-items-ii-armor-and-weapons.md:431`) dice che la proprietà si mette solo su un'arma che si può lanciare. Un'ascia da guerra non è lanciabile per la regola base. Opzioni: (a) il Ritornante vale come da scheda, e lo dichiariamo eccezione di Aegis Fang; (b) il Ritornante vale solo se l'ascia è lanciata come arma da lancio, e il giocatore lo sa. Consigliata: (a), perché la scheda lo dà come proprietà già sbloccata e Aegis Fang è un'arma speciale; ma va scritta come eccezione, non come regola generale. Riga: `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md`, Pagina 1, tabella «Proprietà dell'arma».
 2. CARD per Jfs: livello di incantatore della Cura ferite moderate e durata di Resistere all'energia (la scheda non le dà). Opzioni: (a) LI pari a quello del portatore, Thorik; (b) LI fisso 5 (la base dei poteri di arma minori). Consigliata: (a), perché nessun numero è stato deciso e il portatore è l'unico riferimento.
 
