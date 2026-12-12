@@ -174,7 +174,7 @@ SIMBOLI TATTICI:
 **Sensi:** Percezione cieca 18 m (SRD: chi Fauci non vede resta occultato del tutto, anche se ne sa il quadretto), Scurovisione 36m, Visione Crepuscolare; Ascoltare +27, Osservare +27
 **CA:** 33 (-2 taglia, +21 naturale, +2 potenziamento all'armatura naturale, +2 deviazione), contatto 10, colto alla sprovvista 33 (41 con *Armatura Magica* e *Scudo*)
 **PF:** 337 (25d12+175)
-**TS:** Tempra +24, Riflessi +19, Volontà +22 (+3 del *mantello della resistenza*; l'orazione *Resistenza*, se lo tiene, non si somma: due bonus di resistenza non si cumulano, SRD)
+**TS:** Tempra +24, Riflessi +19, Volontà +22 (+3 del *mantello della resistenza*; il trucchetto *Resistenza*, se lo tiene, non si somma: due bonus di resistenza non si cumulano, SRD)
 **Immunità:** Acido, Paralisi, Sonno; **RD:** 10/magia; **RI:** 21
 **Velocità:** 18m, Nuotare 18m, Volare 45m (scarsa)
 **Attacco Base:** +25; 
@@ -804,7 +804,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Lotta:** +18 (BAB 13 + For 5; taglia media, +0)
 **Attacco:** *Martello da Guerra degli Avi +2* +21 in mischia (1d8+9/x3)
 **Attacco Completo:** *Martello da Guerra degli Avi +2* +21/+16/+11 in mischia (1d8+9/x3)
-**Attacco Poderoso (−4 a colpire, +4 ai danni: a una mano con lo scudo, SRD Power Attack +1× la penalità):** +17/+12/+7 (1d8+13/×3).
+**Attacco Poderoso (a una mano con lo scudo: i danni crescono di 1× la penalità, SRD):** togli 3: +18/+13/+8 (1d8+12/×3); togli 6: +15/+10/+5 (1d8+15/×3); togli 10: +11/+6/+1 (1d8+19/×3).
 **Abilità Speciali:** Postura Difensiva (2/giorno al 3° livello di Campione Nanico: +2 For, +4 Cos, +2 resistenza a tutti i TS, +4 CA schivare; durata 10 round (3 + mod Cos 24), poi senza fiato: −2 For fino a fine scontro), Schivare Prodigioso (Campione Nanico 2°, SRD Dwarven Defender), Colpo Devastante (+4d6 danni, 3/giorno) [Private source], Presenza Comandante (+2 morale ai tiri salvezza degli alleati entro 9 m) [Private source].
 **Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18), Incalzare Potenziato `[INFERRED — l'undicesimo talento, quello generale del 12° livello, non è scritto in nessuna fonte del repo; base: mappa SRD dei talenti di un Guerriero 10 / Difensore Nanico 3 = 5 generali (liv. 1, 3, 6, 9, 12) + 6 da guerriero = 11, dieci scritti; Incalzare Potenziato non cambia nessun numero, come per il Dauth commander del Bestiario]`.
 **Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
@@ -827,7 +827,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Momenti Eroici Consigliati:**
 - Duello personale contro Gorthak il Trifronte (finché Gorthak è vivo: a 0 pf è abbattuto e non torna, `ARC08-DEF-2`, §0-bis)
 - Guidare la carica contro la breccia nel muro
-- Ultimo stand davanti all'altare di Moradin
+- Ultima difesa davanti all'altare di Moradin
 
 <div style="page-break-before:always"></div>
 
@@ -841,7 +841,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 21 (+5 armatura, +4 Des, +1 schivare, +1 naturale `[INFERRED — da dove viene la naturale?; base: nessuna fonte del repo; scelta DM aperta]`), contatto 15, colto alla sprovvista 16
 **PF:** 102 (12d8+48)
 **TS:** Tempra +12, Riflessi +14, Volontà +9
-**Velocità:** 6m (salvo fonte: nessuna scritta sul foglio)
+**Velocità:** 6 m (scelta del DM per i pregen nani: il foglio non ne scrive un'altra)
 **Attacco Base:** +11; 
 **Lotta:** +14
 **Attacco:** *Arco Lungo Composito Potente (+3) +3* +19 a distanza (1d8+6/x3)
@@ -856,7 +856,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Tattiche di Combattimento:**
 - **Posizionamento:** Cerca sempre terreno sopraelevato
 - **Priorità:** Elimina prima i comandanti, poi i maghi, poi le minacce maggiori
-- **Mobilità:** Usa guerriglia e hit-and-run quando possibile
+- **Mobilità:** Usa la guerriglia e il colpisci e fuggi quando può
 - *Morale*: sotto i 30 pf lascia la posizione per la successiva e continua a tirare; non si arrende agli orchi.
 
 > **Verifica 3.5 (versione più forte)**: l'armatura di cuoio borchiato +2 vale
@@ -911,7 +911,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*), due dosi di polvere di diamante da 250 mo (*pelle di pietra*), un diamante da 5.000 mo (*rianimare morti*).
 
 **Tattiche di Combattimento:**
-- **Supporto:** Mantiene buff attivi su più alleati possibile
+- **Supporto:** Mantiene attivi gli incantesimi di potenziamento su più alleati possibile
 - **Guarigione:** Priorità assoluta a mantenere in vita i leader
 - **Controllo Campo:** Usa magia della terra per modificare il terreno di battaglia
 - *Morale*: resta finché c'è un ferito da curare; sotto i 30 pf lancia *Guarigione* su di sé e torna dietro la linea.
@@ -952,11 +952,11 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 20 (+4 armatura, +4 Des, +1 naturale [INFERRED: fonte da indicare], +1 schivare), contatto 15, colto alla sprovvista 15
 **PF:** 90 (12d6+48)
 **TS:** Tempra +7, Riflessi +14, Volontà +9 [Spia Maestra 4 INFERRED: Tempra e Volontà scarse +1, Riflessi buona +4 su 4 livelli; Bardo 8 SRD: Tempra scarsa 2 + Cos 4 = 6, Riflessi buona 6 + Des 4 = 10, Volontà buona 6 + Volontà di Ferro 2 + Sag 0 = 8]
-**Velocità:** 6m (salvo fonte: nessuna scritta sul foglio)
+**Velocità:** 6 m (scelta del DM per i pregen nani: il foglio non ne scrive un'altra)
 **Attacco Base:** +8 [INFERRED: Spia Maestra 4 non in cache; Bardo 8 SRD = +6]; 
 **Lotta:** +10
 **Attacco:** *Stocco Affilato +1* +13/+8 in mischia (1d6+3/15-20)
-**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi) `[INFERRED — esiste il Canto di Guerra Nanico di Nala?; base: assente dall'SRD e dalla scheda di ARC08-15]`, Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
+**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi) `[INFERRED — esiste il Canto di Guerra Nanico di Nala?; base: assente dall'SRD; presente in ARC08-15 (carta di Nala) e in ARC08-02 r.796 senza fonte]`, Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
 *   3° (CD 17): *Velocità*, *Dissolvi Magie*, *Immagine Maggiore* `[INFERRED — Quale terzo incantesimo di 3° conosce Nala?; base: tabella Bard Spells Known SRD (3 conosciuti di 3° all'8° livello) e lista Brd 3 SRD: Immagine Maggiore, per una spia che inganna con le illusioni]`
 *   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Suggestione* (Brd 2, SRD)
@@ -964,14 +964,14 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 *   0°: *Suono Fantasma*, *Prestidigitazione*, *Individuazione del Magico*, *Lettura del Magico*, *Mano Magica*, *Messaggio*
 **Caratteristiche:** For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 (Cos 18 per i pf)
 **Talenti:** Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare) (Arma Accurata = Weapon Finesse SRD: usa la Destrezza per il tiro per colpire; il bardo ha già la competenza nello Stocco, quindi non è il talento a dare la competenza).
-**Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
+**Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7, Sopravvivenza +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Orchesco, Goblin: capisce gli ordini dell'orda entro 9 m con Ascoltare CD 15.
 **Equipaggiamento:** *Armatura di Cuoio +2* `[INFERRED — Che effetto ha l'armatura «Senza Tracce» e vale ancora il *Kit da Scasso Perfetto*?; base: nome fuori dall'SRD; tolti dalla scheda stampabile]`, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
 
 **Tattiche di Combattimento:**
 - **Inizio Battaglia:** Potenziare gli alleati con Ispirare Coraggio e *Velocità*
 - **Durante Scontri:** Fiancheggiare per l'Attacco Furtivo, priorità ai maghi nemici
-- **Situazioni Speciali:** Infiltrazione, sabotaggio, intelligence
+- **Situazioni Speciali:** Infiltrazione, sabotaggio, spionaggio
 - *Morale*: sotto i 30 pf lancia *invisibilità* su di sé e si sposta; l'*Ispirare Coraggio* che stava cantando dura ancora 5 round.
 
 > **Verifica 3.5 (versione più forte)**: lo stocco affilato ha critico 15-20.
@@ -1014,7 +1014,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Completo:** *bastone ferrato* non magico +5/+0 in mischia (1d6−1)
 **Abilità Speciali:** tratti dei nani; Sapere (+10, come la conoscenza bardica); Segreti della Maestra del Sapere: Conoscenza Applicabile (talento Incantesimi Rapidi) e Altro Arcano Ritrovato (uno slot di 2° in più).
 **Talenti:** Scrivere Pergamene (bonus da mago), Iniziativa Migliorata, Incantesimi Focalizzati (Invocazione), Abilità Focalizzata (Conoscenze arcane), Incantesimi Massimizzati (bonus da mago), Incantesimi Potenziati, Creare Bacchette (bonus da mago), Incantesimi Focalizzati Superiore (Invocazione), Incantesimi Rapidi (dal segreto).
-**Abilità:** Conoscenze (arcane) +26, Sapienza Magica +25, Conoscenze (storia) +23, Concentrazione +20, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
+**Abilità:** Conoscenze (arcane) +26, Sapienza Magica +25, Conoscenze (storia) +23, Concentrazione +20, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1.
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
 **Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, *bastone ferrato* non magico, polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*), perla da 100 mo (*identificare*).
 
@@ -1081,7 +1081,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 - **Aiutare gli Alleati:** quando usa aiutare un altro, l'alleato prende +4 invece di +2.
 - Carica del Cavaliere e Carica Possente valgono solo in sella: sulle mura non si usano.
 **Talenti:** Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa (Furious Focus), Iniziativa Migliorata; bonus da cavaliere: Riflessi in Combattimento, Scudo Focalizzato; da tattico: Muro di Scudi, Difesa Coordinata (Coordinated Defense).
-**Abilità:** Diplomazia +17, Intimidire +17, Percezione +16, Cavalcare +16 (sulla sua cavalcatura non conta la penalità dell'armatura).
+**Abilità:** Diplomazia +17, Intimidire +17, Percezione +16, Cavalcare +16, Scalare +1, Percepire Intenzioni +1, Sopravvivenza +1 (sulla sua cavalcatura non conta la penalità dell'armatura).
 **Lingue:** Comune, Nanico.
 **Equipaggiamento:** *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi*, lo stendardo di Hammerfist sull'asta legata alla schiena.
 **Cavalcatura:** un cavallo da guerra, come compagno animale del druido di 12°; durante l'assedio resta nelle stalle sotto la montagna.
@@ -3106,7 +3106,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Schivare Prodigioso:** tieni il bonus di Destrezza alla CA anche colto alla sprovvista o attaccato da un invisibile (CA 26 anche colto alla sprovvista).
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
 
-**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una).
 
 ---
@@ -3137,7 +3137,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Talenti (6):** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica (bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare, Tiro Lontano.
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18m per 1 round.
 
-**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
 
 ---
@@ -3170,7 +3170,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Attacco:** *Colpo Infuocato*, *Ferire*.
     *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
 
-**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*), due dosi di polvere di diamante da 250 mo (*pelle di pietra*), un diamante da 5.000 mo (*rianimare morti*).
 
 ---
@@ -3207,7 +3207,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
 *   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
 
-**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
 
 ---
@@ -3230,7 +3230,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Attacco Melee** | **+5/+0** | *bastone ferrato* non magico (1d6−1) |
 | **For** 8, **Des** 14, **Cos** 18, **Int** 25, **Sag** 12, **Car** 6 | | |
 
-**Abilità:** Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
+**Abilità:** Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1.
 
 **ABILITÀ PRINCIPALI:**
 *   **Incantesimi da Mago (LI 13°):** 5/7/8/7/6/5/4/3 al giorno (0°-7°); CD 10 + livello + 7 (+2 in Invocazione). Scuole proibite: Ammaliamento e Illusione. Lista completa nella carta dei poteri, in `ARC08-15`.
@@ -3240,7 +3240,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Bastone del Fuoco (50 cariche):** *Mani Brucianti*, *Palla di Fuoco* (10d6, CD 22), *Muro di Fuoco* quando gli slot finiscono.
 *   **Sapere (+10):** come la conoscenza bardica, su leggende, persone e luoghi.
 
-**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 
 ---
@@ -3265,7 +3265,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **Abilità:** Diplomazia **+17**, Intimidire **+17**, Percezione **+16**, Cavalcare +16, Scalare +1, Percepire Intenzioni +1, Sopravvivenza +1, Nascondersi −5, Muoversi Silenziosamente −5.
 **Lingue:** Comune, Nanico.
-**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una), lo stendardo.
 
 **ABILITÀ PRINCIPALI:**

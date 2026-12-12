@@ -1,6 +1,6 @@
 # ARC-08 — Handout Giocatore (Battaglia di Hammerfist)
 
-> Le schede e le carte dei sei Eroi di Hammerfist, la runa, il canto e la mappa: i fogli che ricevi al tavolo.
+> Le schede e le carte dei sei Eroi di Hammerfist, e il canto: i fogli che ricevi al tavolo.
 
 ---
 
@@ -45,7 +45,7 @@
   Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0,
   Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico
-- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una).
 - **Battaglia campale**: Combattere **+21**.
 
@@ -67,7 +67,7 @@
 - **Lingue**: Comune, Nanico, Gigante
 - **Cannocchiale**: quello che guardi si vede due volte più grande. Senza,
   le CD per contare l'orda dal crinale salgono di 10.
-- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
 - **Battaglia campale**: Combattere **+19**, **+25** contro un reparto d'orchi.
 
@@ -85,7 +85,7 @@
   +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2,
   Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico, Terran
-- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*).
 - **Componenti**: due dosi di polvere di diamante da 250 mo (*pelle di
   pietra*), un diamante da 5.000 mo (*rianimare morti*)
@@ -110,7 +110,7 @@
 - **Lingue**: Comune, Nanico, **Orchesco**, **Goblin**. Capisci gli ordini
   dell'orda entro 9 m (Ascoltare CD 15; se vuoi restare nascosta, anche
   Nascondersi contrapposto all'Osservare di chi parla).
-- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
 - **Componenti**: una perla da 100 mo (*identificare*)
 - **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri).
@@ -131,7 +131,7 @@
   (dungeon) +15, Ascoltare +1, Osservare +1
 - **Sapere** +10: come la conoscenza bardica, su leggende, persone e luoghi
 - **Lingue**: Comune, Nanico, Draconico, Gigante, Orchesco, Terran
-- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 - **Battaglia campale**: Combattere **+5**; i suoi incantesimi migliori sono
   gesti a sé (carta dei poteri).
@@ -153,7 +153,7 @@
   Percepire Intenzioni +1, Sopravvivenza +1, Nascondersi −5, Muoversi
   Silenziosamente −5
 - **Lingue**: Comune, Nanico
-- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+- **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una), lo stendardo. Il cavallo da guerra resta nelle stalle durante l'assedio.
 - **Battaglia campale**: Combattere **+23**.
 
@@ -187,7 +187,7 @@
 | **Spezzare Migliorato** | quando attacchi l'arma o lo scudo di un nemico | non provochi attacchi di opportunità e hai **+4** al tiro | no |
 | **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** morale ai tiri salvezza | è già dentro il gesto Comandare |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro). Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; e gli altri usi che il DM ti dice. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Dara — l'arco e tre incantesimi da ranger
 
@@ -200,7 +200,7 @@
 | **Frecce +2** (20) | sempre | il bonus non si somma a quello dell'arco +3: vale il più alto, +3 | no |
 | **Tiro Rapido** | in un attacco completo | una freccia in più: **+17/+17/+12/+7** | no |
 | **Tiro Multiplo** | azione standard, solo entro 9 m | tre frecce con un tiro solo a **+14** (+20 entro 9 m, −6 per tre frecce), ognuna 1d8+7 | no |
-| **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (arco +25, 1d8+12), giganti +4 (+23, 1d8+10), draghi +2 (+21, 1d8+8) | Combattere **+25** contro un reparto d'orchi |
+| **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (arco +25, +26 col +1 dei nani; nel gesto Combattere resta +25; 1d8+12), giganti +4 (+23, 1d8+10), draghi +2 (+21, 1d8+8) | Combattere **+25** contro un reparto d'orchi |
 | **Frecce Anatema degli Orchi** (10) | contro un orco | **+2d6** danni | no |
 | **Frecce Ricercanti** (5) | quando il bersaglio è occultato (buio, nebbia, immagini) | annullano la probabilità di mancare dovuta all'occultamento; la copertura conta ancora | no |
 | **Comando Balestrieri** | azione standard, entro 18 m | **+4** al colpire di un'unità di tiratori per un round | vale come Comandare |
@@ -210,7 +210,7 @@
 
 Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantatore: due per l'avvistamento e uno per l'arco.
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; e gli altri usi che il DM ti dice. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Harbek — il chierico di 12° livello
 
@@ -261,7 +261,7 @@ dominio per lanciare al suo posto una *cura* di livello uguale o inferiore.
 | **Scacciare Non Morti** | 9 volte al giorno | prova 1d20+4 (Carisma +2, +2 da Conoscenze religione); danni di scacciare 2d6+11 (9 di livello di chierico, +2 Carisma) | no |
 | **Rune di Potere** | 3 volte al giorno, round completo | un'arma ottiene +1 per un'ora | no |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; e gli altri usi che il DM ti dice. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Nala — il canto e la lama
 
@@ -287,14 +287,14 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 | ***Immagine Silenziosa*** (1°) | fino a 216 m, finché ti concentri | un'illusione muta, grande fino a 12 cubi da 3 m (TS Volontà CD 15 per chi la tocca) | no |
 | ***Cura Ferite Leggere*** (1°) | tocco | cura **1d8+5** (in media 9,5) | no |
 | ***Identificare*** (1°) | un'ora, consuma la perla da 100 mo | dice cosa fa un oggetto magico | no |
-| Orazioni | 3 al giorno | *Suono Fantasma*, *Prestidigitazione*, *Mano Magica*, *Messaggio*, *Lettura del Magico*, *Individuazione del Magico* | no |
+| Trucchetti | 3 al giorno | *Suono Fantasma*, *Prestidigitazione*, *Mano Magica*, *Messaggio*, *Lettura del Magico*, *Individuazione del Magico* | no |
 | **Controcanto** | un uso di musica | tu e gli alleati entro 9 m, contro un effetto sonoro o che dipende dal linguaggio, potete usare la tua prova di Intrattenere (d20 + 16) al posto del TS, se è più alta | no |
 | **Ispirare Competenza** | un uso di musica | un alleato entro 9 m che ti vede e ti sente ha **+2** a una abilità a scelta finché canti, al massimo 2 minuti; non su di te | no |
 | **Mobilità** | sempre | **+4** alla CA contro gli attacchi di opportunità che provochi muovendoti | no |
 | **Spia Maestra** | sempre | per te contano già i numeri della riga Abilità | no |
 | **L'inganno** (libretto della battaglia) | nell'avanguardia, un gesto | *immagine silenziosa* o *affascinare* sul reparto nemico davanti alla tua squadra: se fallisce il TS, per quel round non tira il bianco | sì, solo nell'avanguardia |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; e gli altri usi che il DM ti dice. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Ragnhild — la maga invocatrice di 13° livello
 
@@ -308,7 +308,7 @@ CD resta quella del suo livello vero: la *palla di fuoco* rapida ha CD 22.
 Gli attacchi di contatto a distanza (*raggio rovente*, *disintegrazione*) si
 tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 *lungo* 276 m. Al giorno: **3** di 7°, **4** di 6°, **5** di 5°, **6** di 4°,
-**7** di 3°, **8** di 2°, **7** di 1°, **5** orazioni (uno è lo slot da specialista).
+**7** di 3°, **8** di 2°, **7** di 1°, **5** trucchetti (uno è lo slot da specialista).
 
 | Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
@@ -349,12 +349,12 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | ***Mani Brucianti*** (1°) | cono di 4,5 m | **5d4** di fuoco (in media 12,5; TS Riflessi CD 20, metà) | no |
 | ***Identificare*** (1°) | un'ora | dice cosa fa un oggetto magico; serve una perla da 100 mo, che hai nell'equipaggiamento | no |
 | ***Comprensione dei Linguaggi*** (1°) | su di te, dura 130 minuti | capisci ogni lingua parlata e scritta | no |
-| Orazioni | i 5 preparati | *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* (1d3) ×2, *Prestidigitazione* | no |
+| Trucchetti | i 5 preparati | *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* (1d3) ×2, *Prestidigitazione* | no |
 | ***Bastone del Fuoco*** (50 cariche) | quando gli spazi finiscono | *mani brucianti* (1 carica, **5d4**, CD 20), *palla di fuoco* **10d6**, CD 22 (1 carica), *muro di fuoco* (2 cariche) | la *palla di fuoco* vale come gesto Incantesimo |
 | **Perla del Potere** | una volta al giorno | ti ridà un incantesimo di 3° già lanciato | no |
 | **Pergamene** (2) e **pozioni** (3) | — | 2 *palle di fuoco ritardate*: **13d6** di fuoco, TS Riflessi CD 20; 3 *cure ferite moderate*, **2d8+3** | — |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; e gli altri usi che il DM ti dice. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Yrsa — lo stendardo e l'ascia
 
@@ -371,7 +371,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | **Aiutare gli Alleati** | quando usi aiutare un altro | l'alleato prende **+4** invece di +2 | no |
 | **Carica del Cavaliere, Carica Possente** | solo in sella | sulle mura non si usano | no |
 
-> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro). Gli eroi mossi dal DM non spendono il punto.
+> **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; e gli altri usi che il DM ti dice. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Gli eroi mossi dal DM non spendono il punto.
 
 ---
 
@@ -380,8 +380,8 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > *Una runa di pietra scura, larga cinque centimetri, incisa con il
 > simbolo del martello e dell'incudine di Hammerfist. Pende da un
 > cordone di cuoio intrecciato. Al tatto è calda, come se la pietra
-> ricordasse la forgia. Chi la porta è, per i nani del Vale, un
-> **Custode Eterno**: uno dei quattro che tornarono quando le porte si
+> ricordasse la forgia. Chi la porta è, per i nani, uno
+> dei quattro che tornarono quando le porte si
 > spezzavano.*
 
 **Effetto (regola):**
@@ -404,8 +404,6 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 >
 > **"Per i centodiciotto. Per i novantadue. Per i nove di Drellin's
 > Ferry. Camminiamo."**
-
-
 
 ---
 
@@ -456,7 +454,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 >   ripiego dello stesso file, §5.5.
 
 ## Handout 1-4b
-> Il punto eroe non si spende nella ricognizione né nella serata contro il sergente (era scritto nella riga del giocatore).
+> Il punto eroe non si spende nella ricognizione né nella serata contro il sergente.
 >
 > **Quando darli**: ogni giocatore riceve scheda e carta del suo pregen insieme.
 > La carta dice per ogni potere cosa vale nella battaglia campale
@@ -505,7 +503,6 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 Ferry, caduti accanto a Thorik nell'Arco 00, il Giuramento li nomina a parte:
 con loro sono 219. Fonte: `Cerimonia-delle-100-Asce.md` §1.1 — NON modificare.)*
 
-## Handout 6
 > **Didascalia** (tolta dal foglio: il numero dei caduti è in discussione, 210 o 219): *i nani anziani lo ripetono per ognuno dei caduti; al termine, i sopravvissuti pronunciano il Giuramento delle 90.*
 
 ## Handout 7

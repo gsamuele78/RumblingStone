@@ -6,7 +6,7 @@
 > per il DM (`ARC08-19-SEGRETI-DELL-ORDA.md`).
 > **Dove si usa**: la scaramuccia dell'avanguardia nella Sessione 1 (§13), poi
 > i tre giorni dell'assedio di Hammerfist, giocati con i quattro eroi scelti
-> con le sei gemme del salto (`ARC07-DEF-4` Scena 13-bis; `ARC08-15`).
+> con le sei gemme del salto (`ARC07-DEF-4` Scena 13-bis; `ARC08-15`); gli altri due, Ragnhild e Yrsa, prendono il posto di un eroe non scelto.
 > **Fonte delle regole**: il sistema canonico di `mass_combat_guide_Dm.md`
 > (1d20 + AU contro DU, PFU, morale), con le stesse probabilità, ma con i
 > dadi in mano ai giocatori. Perché e come è stato provato:
@@ -44,6 +44,10 @@ Giorno 1, insieme ai modi di gioco (§9):
 | **Harbek** | le Mura | due di veterani | 3 |
 | **Dara** | la Torre Ovest | due di balestrieri | 2 |
 | **Nala** | la Torre Est | due di veterani | 2 |
+| **Ragnhild** | quello dell'eroe non scelto | i suoi | come lui |
+| **Yrsa** | quello dell'eroe non scelto | i suoi | come lui |
+
+Se al tavolo c'è Ragnhild o Yrsa, prende settore e reparti dell'eroe non scelto `[INFERRED — in quale settore e con quali reparti stanno Ragnhild e Yrsa?; base: nessun canone, il libretto dà solo i quattro eroi della prima scelta]`.
 
 Il **fronte** è quanti reparti nemici ti stanno addosso nello stesso
 momento.
@@ -157,7 +161,7 @@ Ogni round il tuo eroe fa **una** di queste cose.
   casi **+2** al morale della rocca (§6), una volta per duello. Nella prima battaglia
   si sfida il sergente dell'avanguardia (§13).
 
-**Il punto eroe.** Ognuno ne ha uno per tutto l'assedio, dall'alba del Giorno 1. Nel round di battaglia vale solo sul d20 del gesto Combattere (+8 prima di tirare, +4 dopo, oppure ritiro) o, per chi lancia, per richiamare l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non lo spendono.
+**Il punto eroe.** Ognuno ne ha uno per tutto l'assedio, dall'alba del Giorno 1; non vale nella scaramuccia dell'avanguardia (§13). Fuori dalla battaglia si spende come dice la carta: **richiama** vuol dire riprendere un incantesimo già lanciato o un uso di un potere a usi giornalieri. Nel round di battaglia vale solo sul d20 del gesto Combattere (+8 prima di tirare, +4 dopo, oppure ritiro) o, per chi lancia, per richiamare, cioè riavere l'incantesimo del gesto Incantesimo appena speso. Gli eroi mossi dal DM non lo spendono.
 
 **Gli incantesimi minori e quelli su di te.** Un incantesimo sotto il 3°
 livello non è un gesto: si lancia in più, perché un round di battaglia
@@ -337,7 +341,7 @@ il DM racconta il conto.
 
 **Gli eroi.** Bonus d'attacco per **Combattere**, dalle schede del Bestiario:
 Borin **+21**, Dara **+19** (+25 contro gli orchi, +23 contro i giganti, +21
-con *grazia del gatto*), Harbek **+13**, Nala **+13**.
+con *grazia del gatto*), Harbek **+13**, Nala **+13**, Ragnhild **+5**, Yrsa **+23**.
 Il +1 razziale dei nani contro orchi e goblinoidi conta nei tiri di arma, non nel gesto Combattere: nel gesto il +1 non si aggiunge.
 <!-- storico: fino al 2026-11-19 Harbek +14, con Arma Focalizzata dal dominio della Guerra che Moradin non dà (scelta del DM sulla card del 2026-11-19) -->
 
@@ -367,7 +371,7 @@ arrivi alle mura. Il libretto si spiega subito prima, dopo il drago (§12), e
 questa è la prima volta che si tira.
 
 **La scena.** Ogni eroe guida una **squadra di guastatori**: un solo reparto
-(Borin la Guardia del Cancello, Harbek e Nala veterani, Dara balestrieri),
+(Borin la Guardia del Cancello, Harbek e Nala veterani, Dara balestrieri; Ragnhild e Yrsa quella dell'eroe che sostituiscono),
 sul pendio sotto le mura, senza merlature. Scavano fosse, abbattono pini sul
 sentiero, preparano frane. Le trappole sono già a metà: i round sono gli
 ultimi colpi di piccone. Ogni ora che rubano all'orda è un'ora in più per le
