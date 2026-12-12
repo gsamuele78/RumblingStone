@@ -5929,8 +5929,8 @@ Benedizioni ci sono ancora.
 - **La passata e il nome.** Non si ferma mai in aria, finché non ha paura.
   Con Attacco in Volo attraversa il cortile e a metà della passata soffia, o
   morde, o grida il nome di un PG (*colpo accurato*); con *Virare* torna
-  indietro sulla stessa linea. Il PG nominato lo morde al round dopo, a +54
-  (+50), e l'occultamento non lo salva. Il nome non lo chiede: lo ha sentito
+  indietro sulla stessa linea. Il PG nominato lo morde al round dopo, a +54 col Vecchio
+  (+50 con l'Adulto), e l'occultamento non lo salva. Il nome non lo chiede: lo ha sentito
   di notte attraverso il corno, o usa un epiteto.
   Fra un turno e l'altro sta a 19,5 m di quota col Vecchio, a più di 18 m da tutti i PG; a circa 15 m con l'Adulto (Scena 11, «La passata, il nome,
   la prima paura»).
@@ -6979,7 +6979,7 @@ quelle, non ce ne sono altre.
 | Pozione di *cura ferite moderate* | 300 mo | 2 | |
 | Pozione di *volare* | 750 mo | 5 | 5° livello dell'incantatore, 5 minuti. Non si vendono: le **regala il re**, tramite il sergente, a chi sceglie la dotazione dall'alto (Scena 4) (il conto della fucina, più sotto) |
 | Pozione di *invisibilità* | 300 mo | 5 | 3° livello, 3 minuti. Da Brynja: sono scorte della cappella |
-| Bacchetta di *cura ferite leggere*, 50 cariche | 750 mo | 2 | da Brynja, come sopra |
+| Bacchetta di *cura ferite leggere*, 50 cariche | 750 mo | 10 | da Brynja, come sopra |
 | Acqua santa, la fiasca | 25 mo | 10 | temprata nella vasca della forgia |
 | Antitossina | 50 mo | 4 | |
 | Borsa del guaritore | 50 mo | 3 | |
@@ -7194,7 +7194,7 @@ tavolo aveva scelto la dotazione **dall'alto**, Scena 4):
 | Cosa | Quante | Nota |
 |---|---:|---|
 | Pozione di *volare* (5° livello, 5 minuti) | 5 | per sorvolare il campo (Scena 6) |
-| Pozione di *cura ferite gravi* all'11° livello, 3d8+11 | 4 | la *Benedizione degli Antenati* di §8 B. Al tavolo si chiamano «di CFC»: in 3.5 una pozione arriva al 3° livello, e *cura ferite critiche* è di 4° |
+| Pozione di *cura ferite gravi* all'11° livello, 3d8+11 | 4 | la *Benedizione degli Antenati* di §8 B. Al tavolo si chiamano «di CFC»: in 3.5 una pozione arriva al 3° livello, e *cura ferite critiche* è di 5° |
 
 **Cosa hanno venduto.** Gunnvor paga a prezzo pieno le armi e le armature
 naniche comuni. Il forziere del re paga la magia a metà, al massimo 2.500 mo per
@@ -7229,7 +7229,7 @@ fatte lei.
 
 | Cosa | Quante | Da chi | Prezzo | Totale |
 |---|---:|---|---:|---:|
-| Ascia da guerra nanica d'adamantio +2 | 1 | il capo fabbro | SRD 11.030, pagata col −15% fatto al tavolo | 9.350 |
+| Ascia da guerra nanica d'adamantio +2 | 1 | il capo fabbro | SRD 11.030, pagata col −15% fatto al tavolo | 9.375 |
 | Scudo pesante di metallo +2, spuntoni +1 *gelidi* | 1 | il capo fabbro | SRD 12.480, pagato col −15% sul conto del tavolo (12.520) | 10.642 |
 | Runa di *resistere all'energia*, acido 20 (Zeth) | 2 | Zeth | 350 | 700 |
 | Bacchetta di *cura ferite leggere*, 50 cariche | 10 | Brynja | 750 | 7.500 |
@@ -7584,8 +7584,8 @@ Il rischio non sparisce, si sposta alla tenda e sull'orologio del drago.
 
 | | Quanto dura | Cosa vuol dire stanotte |
 |---|---|---|
-| *Volare*, pozione (5° livello) | 5 minuti | 18 m di velocità, **12 m** in armatura media o pesante (SRD), cioè i nani: circa 1.800 m in tutto, 1.200 per chi è in armatura. Bastano per l'andata, **non** per il ritorno |
-| *Invisibilità*, pozione comprata (3°) | 3 minuti | in volo a 18 m copre circa 1 km; in armatura (12 m) circa 720 m, e l'ultimo tratto si fa visibili. Quelle del re durano 12 minuti |
+| *Volare*, pozione (5° livello) | 5 minuti | 18 m di velocità, **12 m** in armatura media o pesante (SRD), cioè i nani: 10 round al minuto, quindi 50 round, circa 900 m in tutto, 600 per chi è in armatura. Bastano per l'andata, **non** per il ritorno |
+| *Invisibilità*, pozione comprata (3°) | 3 minuti | in volo a 18 m copre 30 round, cioè circa 540 m; in armatura (12 m) circa 360 m, e l'ultimo tratto si fa visibili. Quelle del re durano 12 minuti |
 | *Silenzio* sulla pietra | 8 minuti: la lancia Brynja all'8° livello, 1 minuto per livello come nell'SRD. Copre l'andata e l'atterraggio; alla tenda resta fuori, a più di 6 m (qui sotto, «La bolla alla tenda»); il ritorno no | sopra i 6 m di quota nessuno a terra è nella bolla. Dentro: niente incantesimi con componente verbale, niente voce |
 
 - **Si parte dall'alto**. La postierla è 100 m
@@ -9262,8 +9262,8 @@ motivo per cui la Scena 7 viene prima.
   Lo scontro col generale resta a EL 17; i rinforzi sono sopra il tetto per
   scelta, come il drago sulla tenda.
 - **La tenda è alta 6 m al palo centrale e 3 m ai lati**. I pali
-  sono tre, in fila sotto il colmo e tutti alti 6 m (mappa M7-C): il centrale è
-  il palo maestro, con la runa di Balvar. Sotto il
+  sono tre, in fila sotto il colmo: il centrale, alto 6 m (mappa M7-C, App. D), è
+  il palo maestro, con la runa di Balvar; i due laterali, come le pareti, sono a 3 m. Sotto il
   telo chi vola **non** esce dalla portata dell'ascia: Zog'tar è alto 3 m e
   arriva a 3 m oltre, cioè fino al colmo. Ne esce solo chi sta fuori dal telo.
   Le risposte dell'orda, tutte SRD:
@@ -9679,10 +9679,9 @@ mano. Un incantesimo ostile senza danno (*charme*, *blocca persone*) vale come
 un colpo: nessun tiro salvezza, e alla fine del suo turno il Cronolito lo porta
 via.
 
-**Chi può derubarlo.** Rapidità di Mano si usa solo con i gradi: senza, la
-prova è una prova di Destrezza e non supera CD 10 (SRD, *Sleight of Hand*).
+**Chi può derubarlo.** Rapidità di Mano è un'abilità da addestrati (SRD, *Sleight of Hand*, «Trained Only»): chi non ha gradi non la può tentare.
 Nessuna classe del gruppo la ha come abilità di classe, e la scheda di Tordek
-al 12° non ha gradi: chiedi al tavolo, prima della scena, se qualcuno li ha
+al 13° non ha gradi: chiedi al tavolo, prima della scena, se qualcuno li ha
 comprati. Per chi non li ha, il fagotto si strappa di mano: lo afferra chi
 gli mette le mani addosso, Vatore attiva il Cronolito come quando lo tengono,
 e chi stringeva il fagotto se lo ritrova in mano. Vale la riga «Lo derubano»
@@ -9887,8 +9886,8 @@ Sale lo stesso: ai suoi ha detto che chi ha attraversato il fuoco vince (BARILE
   resta davanti, Tordek se è in piedi. Quando Thorik torna in linea, lo butta
   giù di nuovo. **Spingere Migliorato** solo se il bersaglio è già al bordo. Thorik e Tordek hanno la stabilità dei nani,
   +4 contro la spinta (SRD). Sul camminamento non c'è dove arretrare, e un PG
-  scagliato oltre il bordo cade nel cortile o fuori, fra l'orda: le mura sono
-  alte **4,5 m** (mappa M7-B), cioè 1d6 di caduta (SRD). Fa poco male; il
+  scagliato oltre il bordo cade nel cortile o fuori, fra l'orda: il camminamento sta
+  **4,5 m** sopra il cortile (mappa M7-B), cioè 1d6 di caduta (SRD); le mura esterne sono alte 10 m. Fa poco male; il
   guaio è dove si atterra. Chi cade fuori ha un round per rialzarsi, e intorno
   ci sono scale e uncini. Vale per il tratto est, dove fuori c'è il pendio. Dal
   muro sud, che sta sul ciglio del gradone, si cade sulla spianata, 24,5 m più
@@ -10040,8 +10039,8 @@ insegnata, quella? No. Non importa. Tocca a te.»*
 
 **Quale drago si usa, e quando**.
 Stasera il **Vecchio** dell'Appendice A.1-bis, con le 2 wyvern dell'Appendice
-A.6 dal round 2: EL 17, il tetto esatto di APL+4 per un gruppo di 13°, e lo
-stesso per un gruppo di 14° o per cinque PG. L'**Adulto** dell'Appendice A.1,
+A.6 dal round 2: EL 17, il tetto esatto di APL+4 per un gruppo di 13°; per un gruppo di 14° è APL+3, sotto il tetto, e lo
+stesso per cinque PG. L'**Adulto** dell'Appendice A.1,
 con le stesse wyvern, è l'alternativa: per un gruppo di 13° logorato o senza
 tutti gli artefatti, per tre PG, e per il DM che non conferma il Vecchio. Le
 tattiche qui sotto valgono per tutti e due; dove i numeri cambiano, il primo
@@ -10051,7 +10050,7 @@ tattiche qui sotto valgono per tutti e due; dove i numeri cambiano, il primo
 dal campo).
 M7-B non serve: si gioca sulla spianata davanti alla porta, aperta e senza
 copertura, con le carcasse degli arieti come unico riparo. I nani sono sulle
-mura, a 18 m e 24,5 m più in alto (i 20 m del gradone e i 4,5 delle mura), e
+mura, a 18 m e 24,5 m più in alto (i 20 m del gradone e i 4,5 del camminamento), e
 le balestre tirano da lì. La fucina, la cisterna e le campane
 della tabella del cortile qui sotto non ci sono; le corde sì, quelle degli arieti
 rovesciati, con la stessa prova.
@@ -10200,7 +10199,7 @@ quello che cambia davvero.
     standard: +20 di intuizione al prossimo tiro per colpire, entro la fine
     del round dopo, e niente probabilità di mancare per occultamento. La
     componente verbale è il nome: lo grida a metà della passata, forte perché
-    lo sentano le mura, e al round dopo morde quel PG a +54 (+50). Il nome
+    lo sentano le mura, e al round dopo morde quel PG a +54 col Vecchio (+50 con l'Adulto). Il nome
     non lo chiede: è quello sentito di notte attraverso il corno, oppure un
     epiteto preso da quello che vede, *la morta tornata*, e basta una parola
     (Scena 7, «Che cosa muove Skullcrusher»). Il tavolo
@@ -10415,7 +10414,7 @@ non lo chiamano.
 
 **Prima di partire, al corno.** Dopo il barile sa che i nani volano: lancia
 *vedere invisibilità* prima di lasciare le colline. Col Vecchio dura 70
-minuti (incantatore di 7°), quindi copre il volo di 70 round e tutto il
+minuti (incantatore di 7°), quindi copre il volo di 700 round e tutto il
 duello. Le wyvern no: non vedono gli invisibili, li fiutano entro 9 m.
 
 <!-- tabella: larga -->
@@ -10612,7 +10611,7 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 | **Vogliono reclutare Thorgrim / portarlo nel futuro** | Impossibile (non è «loro»): Thorgrim resta, e la sua eco è l'affresco A3 della Sala della Forgia. Commovente: si separano da un fratello che è già polvere da mille anni. |
 | **Vogliono attaccare il drago di notte, sulle colline** | Si può. Le colline sono a qualche chilometro, e il drago vede al buio e sente chi è invisibile entro 18 m. Di notte non combatte per l'orda: combatte due round per orgoglio, poi vola via, perché la Catena lo lega al campo e non alle colline. Il danno che ha preso **resta** all'alba, ma il duello comincia **senza sorpresa**: li conosce. Costa **2 tacche**, e la Scena 7 resta da fare |
 | **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il Rubino si accende comunque (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
-| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il Rubino si accende col tono «misericordia/dovere», e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
+| **FALLIMENTO — il duello va malissimo / due PG a terra / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il Rubino si accende col tono «misericordia/dovere», e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
 
 ---
 

@@ -9,11 +9,11 @@ Fonti: `07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` (du
 | Voce | Valore nel modulo | Fonte |
 |---|---|---|
 | Drago | Skullcrusher il Nero, drago nero adulto maturo (duello A.1) o Vecchio e Avanzato (GS 17, 337 pf, CA 39, soffio 16d4 acido CD 31) | A.1, A.1-bis, quadro «Tavolo» |
-| Tipo | caotico malvagio, soffio **acido**, immune ad acido, sonno, paralisi | A.1 r.4479 e r.4452, r.314 |
+| Tipo | caotico malvagio, soffio **acido**, immune ad acido, sonno, paralisi | A.1 r.4569-4618 e r.4452, r.314 |
 | Volo | velocità 18 m, **volare 45 m (scarsa)** | A.1 «Attacco» |
-| Quota dei PG | in volo a 18 m (12 m con armatura media o pesante); sulle mura a H 10-15 m | «Dove sono i PG» |
+| Quota dei PG | in volo a 18 m (12 m con armatura media o pesante); sulle mura a H 10 m (torri 15 m, `[CANONE — DM 2026-12-09, 21:04]`) | «Dove sono i PG» |
 | Resistenza agli incantesimi | **RI 21** nell'adulto, **RI 22** nel Vecchio | A.1, A.1-bis |
-| Riduzione del danno | **RD 10/magia** | A.1 r.4479 |
+| Riduzione del danno | **RD 10/magia** | A.1 r.4569-4618 |
 | Quota del drago nel duello | **19,5 m** fra un turno e l'altro (canone di Jfs, lavagna del 30/11; il modulo dice «a più di 18 m»). I **45 m** sono solo la quota d'entrata | Scena 11, M7-B |
 
 **Quota.** Il drago entra a 45 m e poi resta a 19,5 m fra un turno e l'altro (canone di Jfs); scende a 9 m o meno solo per mordere. I PG volano a 18 m (12 in armatura media o pesante). Il calcolo qui sotto usa i 19,5 m e i 9 m dei morsi.
@@ -97,7 +97,7 @@ Il salto non si calcola più qui: la fonte unica è la **#664** (thread R-172). 
 - Con 7 punti: 21 m in avanti, 10,5 m in alto. Con l'arma da Medio (3 m sopra i piedi) l'arma arriva a 13,5 m; con 6 punti 12 m, con 8 punti 15 m. L'attacco però si fa dopo l'atterraggio, non in cima al salto, e dopo il salto non c'è danno da caduta (Jfs, 5/12).
 - CD dell'anello di fuoco all'atterraggio: **20** (non 18). I Riflessi CD 18 degli altri poteri dei Bracieri restano com'erano.
 - Resta vero che a 19,5 m il drago è fuori portata; vale solo quando è basso.
-- ⚠ Livello di Tordek: la #664 lo conta al 12° con 7 punti, `state.md` r.94 lo dà Guerriero 4 / Monaco 9 (13 livelli). È una card per Jfs; le conclusioni non cambiano (13,5 m o 15 m, comunque sotto i 19,5 m).
+- ⚠ Livello di Tordek: Guerriero 4 / Monaco 9 = 13° (`state.md` r.94, canone Jfs 12/12); la #664 lo contava al 12° con 7 punti. È una card per Jfs; le conclusioni non cambiano (13,5 m o 15 m, comunque sotto i 19,5 m).
 
 
 ## Cosa non si può fare
