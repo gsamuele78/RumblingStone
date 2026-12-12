@@ -7,5 +7,5 @@
 **Key stats**: → statblock in `khorn-ufficiale-hammerfist-cr8.md` (questa cartella; generato in **L2 2026-07-08** via `skills/npc-villain-boosting/`, **canonizzato dal DM 2026-07-12**).
 **Esiti possibili (D4/D5)**:
 - Guida le 150 lance a Rethmar **solo se** gli hook politici di ARC-09 riescono (sigillo Maewen + lettera Thorik); altrimenti le lance restano a Hammerfist.
-- **PNG distinto** dai 4 pregen e da Grimjaw: non fonderlo con nessuno di essi (D5).
+- **PNG distinto** dai sei pregen e da Grimjaw: non fonderlo con nessuno di essi (D5).
 **Notes**: citato in `09_.../Arco-Post-Hammerfist-HOOKS-Thorik-RethmarLetter.md` (r.135/157). Alternativa a Thorik che va di persona a Rethmar.

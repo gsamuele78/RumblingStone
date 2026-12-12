@@ -211,9 +211,7 @@ Una volta per round, quando metti a segno un **Critico Confermato** usando Attac
   Aura di Soggezione CD 20.
 - **Con Hella — Il Bosco e la Fucina.** Se hai donato l'**Ancoraggio della
   Montagna** al rito, i Treant di Adamantio di Hella hanno **resistenza al fuoco
-  10**. Una volta sola, lei può renderti l'Ancoraggio per una scena. Quando la
-  Foresta Sacra vi avrà accolti, con la Collana la Trinità diventerà la
-  **Quaternità**: nel cerchio completo l'Ancoraggio torna, a tutti e quattro.
+  10**. Una volta sola, lei può renderti l'Ancoraggio per una scena.
 
 ## Benedizione della Forgia Eterna (Moradin)
 

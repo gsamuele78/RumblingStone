@@ -336,7 +336,7 @@ della cartella `06_` sono identiche a quelle di `PG/`.
 | D4 | Del Topazio restano **Percezione del Tempo** e **Visione Temporale**; tolti *Rallentare il Tempo* e il «+1» | pagine Corona, skill |
 | D5 | Dopo il Rituale 4: **+3**, o **+2** se ha donato | pagina Corona S3, skill |
 | D6 | Al portale si pagano **entrambi**: 1d10 anni a Thorik, pegno o Tempra CD 25 ad Artemis | pagina DM Corona S2 |
-| D7 | RD del Manto **5/epico e male** (il PDF del 2025, contro la mia proposta) | pagine Corona, scheda markdown, skill. ⚠️ `state.md` §6 dice ancora «RD 5/epico»: si corregge sul ramo del gruppo |
+| D7 | RD del Manto **5/epico e male** (il PDF del 2025, contro la mia proposta) | pagine Corona, scheda markdown, skill. ✅ chiusa il 2026-12-12: DEF-4 r.4124 allineato a «5/epico e malvagio» |
 | D8 | Senzienza **Int 16, Sag 17, Car 18, Ego 20**, senza dominio | pagina Corona S3 |
 | D9 | Poteri di crisi come nel **PDF riforgiato**; *Dualità Armoniosa* tolta | pagine Riforgiato e S0 |
 | D10 | Livelli **indicativi**: decide il rituale | pagine Corona |

@@ -1219,6 +1219,8 @@ reparti e i suoi numeri; quella di Dara mai.
 | **Harbek** | i veterani; le Mura | Ragnhild, se c'è; se no Yrsa |
 | **Nala** | i veterani; la Torre Est | quella delle due che resta. Se mancano Harbek e Nala, Ragnhild va alle Mura e Yrsa alla Torre Est |
 
+Se nessun giocatore prende la gemma viola, Dara la muove il DM, come guida nella Torre Ovest `[CANONE — DM 2026-12-12, card «Dara del DM»]`.
+
 I giocatori possono scambiarsi le squadre prima del primo round; la tabella
 vale se non decidono `[CANONE — DM 2026-11-25, card «tabella Manca»]`.
 Ragnhild al Cancello può Sfidare senza uscire dallo sportello: lancia dalla
@@ -1926,17 +1928,16 @@ giocatori in `ARC08-15`. Il conto delle abilità, grado per grado, è in
 
 | Pregen | pf | CA | Volontà | Combattere (libretto) | Abilità | Lingue |
 |---|---|---|---|---|---|---|
-| **Borin** | 142 | 25 | +8 (+10 in Postura) | **+21** | Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico |
+| **Borin** | 142 | 26 | +8 (+10 in Postura) | **+21** | Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico |
 | **Dara** | 102 | 21 | +9 | **+19** (+25 contro gli orchi, +23 contro i giganti, +21 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
-| **Harbek** | 114 | 22 | +16 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
+| **Harbek** | 114 | 22 | +17 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
 | **Nala** | 90 | 20 | +9 | **+13** | Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 | Comune, Nanico, Orchesco, Goblin |
 | **Ragnhild** | 84 | 18 | +14 (+2 contro incantesimi) | **+5** (il gesto vero è l'incantesimo) | Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1, Nascondersi +2, Muoversi Silenziosamente +2 · Sapere +10 | Comune, Nanico, Draconico, Gigante, Orchesco, Terran |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +10 (+2 contro incantesimi) | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Diplomazia **+17**, Intimidire **+17**, Ascoltare **+16** e Osservare **+16** (nella scheda PF1e sono un'abilità sola), Cavalcare +16, Furtività −5 | Comune, Nanico |
 
 Le righe di Ragnhild e Yrsa hanno una fonte sola, `ARC08-02` §3;
 Nascondersi, Muoversi Silenziosamente e Furtività sono il conto della Scena
-4, Fase 1. Le loro schede da tavolo in `ARC08-15` non esistono ancora: al
-tavolo si legge da `ARC08-02` §3.
+4, Fase 1. Le carte da tavolo di Ragnhild e Yrsa sono in `ARC08-15`.
 
 **Gli incantesimi che contano stasera.** Dara: *passare senza tracce*,
 *intralciare*, *grazia del gatto* (la carta di Dara). Harbek: *silenzio*,

@@ -1,24 +1,24 @@
 # CORONA DI ADAMANTIO — Scheda Giocatore (STATO ATTUALE)
 
-> **Come si usa questa scheda (DM)**: è l'**unica** scheda da dare al
-> giocatore di Thorik. Contiene SOLO i poteri già sbloccati — l'artefatto è
-> vivo e cresce: quando uno stadio si sblocca, il DM stampa lo snapshot
-> successivo e ritira il precedente. Niente qui dentro spoilera gli stadi
-> futuri. Fonte DM completa: `PG/Artefatti/LaCorona_di_Adamantio-DM.md`;
+> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r18, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
+
+
+> **Storico (DM)**: questa scheda NON si stampa e non si dà al giocatore: per il tavolo vale la pagina `03_Corona_3_Gemme.html`. In origine era la scheda da dare al
+> giocatore di Thorik: conteneva solo i poteri già sbloccati, e a ogni stadio il DM stampava lo snapshot
+> successivo. Fonte DM completa: `PG/Artefatti/LaCorona_di_Adamantio-DM.md`;
 > inventario versioni: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
 > Creata in **T4** (piano trasversale, 2026-07-03).
 
 ---
 
-## 📄 OGGI AL TAVOLO — STADIO 3, la Corona intera `[aggiornata 2026-12-03]`
+## 📄 Storico: STADIO 3, la Corona intera `[ferma al 2026-12-03; superata dalla pagina 03]`
 
 *Canone (Jfs, 2026-12-02: vale la scheda completa dello stadio 3): **Topazio +
 Smeraldo accesi, Rubino speso nel ritorno al 1372**, **Rituali 1-4
 completati**. Le pagine da stampare sono quelle a stadi (ADR-0071): oggi
 `03_Corona_3_Gemme.html` per il giocatore e `03_Corona_3_Gemme_DM.html` per il
-DM, che portano la versione `corona · S3 · r7 · 2026-09-28`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
-§0. Questa scheda markdown resta la fonte di lavoro, e la pagina a stadi `03_…` ne riporta lo stesso contenuto, con le
-schede dei poteri pronte da stampare.*
+DM, che portano la versione `corona · S3 · r18 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
+§0. Questa scheda markdown è storica: la pagina a stadi `03_…` è la fonte viva e quella da stampare.*
 
 ### Corona di Adamantio *(artefatto maggiore — legata a Thorik)*
 
@@ -32,16 +32,16 @@ la Pietra e il Sangue. La Corona è intera, e parla.*
 
 | Potere | Effetto (D&D 3.5) | Da |
 |---|---|---|
-| **Corona di Protezione** (Str) | ⭐ **+3 deviazione alla CA**, cresciuta dopo il Rubino — ⚠️ **+2 se Thorik ha donato al rito di Hella**: uno in meno per sempre (vedi in fondo) | Rit. 1 · Rit. 4 |
+| **Corona di Protezione** (Str) | ⭐ **+3 deviazione alla CA**, cresciuta dopo il Rubino, **meno il dono a Hella (avvenuto): +2**, uno in meno per sempre. Il −1 CA del dono si conta a parte: netto +1 (vedi in fondo) | Rit. 1 · Rit. 4 |
 | **Consapevolezza della Pietra** (Sop) | su terra/pietra naturale **+1 morale** att./danni e **+2 intuizione CA**; **porte segrete**, **trappole** e **Comprendere Linguaggi** a volontà *(DM 2026-07-04)* | Rit. 1 |
 | ⭐ **Volontà Adamantina** (Sop) | su terra/pietra: **immune a charme e compulsione**, **+4 razziale ai TS** vs altri effetti mentali | **Rit. 3** |
 | ⭐ **Manto di Pietra e Spirito** (Sop) | **Mente Vuota** permanente (immune al mentale **e** alla divinazione, **ovunque, anche staccato da terra**); **RD 5/epico e male**: la supera solo un'arma insieme epica e malvagia; in un Nodo Terrestre **1/mese Comunione** (LI 20°, 1 round) | **Rit. 3** |
-| ⭐ **Senzienza** | **Int 16 · Sag 17 · Car 18 · Ego 20**. La Corona è sveglia: vuole la montagna, non te. Consiglia, commenta, tace; non ti comanda. Se Thorik ha donato a Hella, è **calda** e ha già una cosa da dire su di lui; se ha rifiutato, è **fredda** (informazioni e non commenti) finché non rischierà qualcosa di suo | Rit. 4 |
+| ⭐ **Senzienza** | **Int 16 · Sag 17 · Car 18 · Ego 20**. La Corona è sveglia: vuole la montagna, non te. Consiglia, commenta, tace; non ti comanda. Thorik ha donato a Hella: è **calda** e ha già una cosa da dire su di lui (nel ramo del rifiuto sarebbe stata fredda, con informazioni e non commenti) | Rit. 4 |
 
-**Quello che ti ha dato dal primo giorno** *(insieme al +4 CAR, da quando l'hai
+**Quello che ti ha dato dal primo giorno** *(da quando l'hai
 indossata)*: immunità alla paura, magica e naturale · Scurovisione 36 m ·
 **Aura di Comando** 1/giorno (Comando CD 15, Sop, LI 13°) · **Guida di Moradin**
-1/giorno: senti da che parte sta ciò che la Corona cerca; finché manca una gemma, è quella *(fonte: pagina
+1/giorno: senti da che parte sta ciò che la Corona cerca; con tre gemme cosa cerca lo decide il DM *(fonte: pagina
 `03_Corona_3_Gemme.html`)*.
 
 **Poteri da attivare:**
@@ -61,7 +61,7 @@ ti torna in mano, senza AdO. Lo stadio 1 dell'ascia ha la sua pagina: chiedila a
 | Gemma | Potere | Costo |
 |---|---|---|
 | **TOPAZIO** — Tempo Immutabile | viaggio nel tempo 1/mese da un Nodo Terrestre, **attivazione 1 ora**, fino a 8 creature consenzienti. In più, sempre: **Percezione del Tempo** e, a volte, **Visione Temporale** | Thorik **invecchia 1d10 anni** a viaggio; pegno di Moradin per i non-nani |
-| ⭐ **SMERALDO** — Vera Terra | 1/settimana, azione standard: **Bastione della Terra** (muro di pietra 9 m di spessore) · **Forgia della Vita** (consacra 30 m di raggio, permanente) · **Giudizio della Montagna** (terremoto 15 m, **Riflessi CD 22**, risparmia i nani designati) | **1.000 mo** in gemma o arma perfetta, sepolte |
+| ⭐ **SMERALDO** — Vera Terra | 1/settimana, azione standard: **Bastione della Terra** (muro di pietra 9 m di spessore, fino a 140 m cubi: la misura la decide il DM) · **Forgia della Vita** (consacra 30 m di raggio, permanente) · **Giudizio della Montagna** (terremoto 15 m, **Riflessi CD 22**, risparmia i nani designati) | **1.000 mo** in gemma o arma perfetta, sepolte |
 | **RUBINO** — Possanza Nanica, **SPESO** | si è acceso **una volta**, alla vittoria della battaglia di 1.000 anni fa (≈372 DR), ed era il motore del ritorno al 1372. Quel fuoco non torna e **il ritorno del Rubino non è riattivabile**. La pietra resta nell'incasso: la Corona è intera | già pagato |
 
 **Quello che la Corona ti è costato** *(reintegrato: c'era nel modulo giocato e
@@ -69,21 +69,21 @@ si era perso in tutte le schede successive)*
 
 | Quando | Effetto permanente | Fonte |
 |---|---|---|
-| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **+4 CAR** · **non è più rimovibile volontariamente**, nemmeno con tutte e tre le gemme (salvo *Rimuovere Maledizione* CD 25) — ✅ confermato DM 2026-09-04 e 2026-12-03; si è aperta **solo** per incastonare lo Smeraldo | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
-| **Al rito dello Smeraldo** (2026-07-31) | **−2 DES** e **+2 COS** — il Peso del Mondo accettato nel corpo | `ARC07-DEF-1` §9, Opzione B |
+| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **non è più rimovibile volontariamente**, nemmeno con tutte e tre le gemme (salvo *Rimuovere Maledizione* con prova di LI CD 25, regola della casa) — ✅ confermato DM 2026-09-04 e 2026-12-03; si è aperta **solo due volte**: per incastonare lo Smeraldo e per il rito di Hella (canone DM 2026-12-10) | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
+| **Al rito dello Smeraldo** (2026-07-31) | **−2 DES**, **+2 COS** e **+4 CAR** — il Peso del Mondo accettato nel corpo (canone DM 2026-12-05) | `ARC07-DEF-1` §9, Opzione B |
 
 **Il conto, in chiaro — e attenzione a non leggerlo come un malus solo.**
 
 | | Punteggio DES | Modificatore |
 |---|---|---|
-| Scheda di partenza | **10** | **+0** |
-| −2 quando hai indossato la Corona | 8 | −1 |
-| −2 al rito dello Smeraldo | **6** | **−2** |
+| Scheda di partenza | **14** | **+2** |
+| −2 quando hai indossato la Corona | 12 | +1 |
+| −2 al rito dello Smeraldo | **10** | **+0** |
 | **Totale pagato** | **−4 al punteggio** | **−2 al modificatore** |
 
 Quindi **−2** a CA, Riflessi, iniziativa e prove di DES rispetto alla scheda di
-partenza — **non −6**: quel 6 è il *punteggio* che ti resta, non il malus.
-In cambio: **+4 CAR** (8 → 12) e **+2 COS** (pf massimi **+1/DV**, Tempra **+1**).
+partenza — **non −10**: quel 10 è il *punteggio* che ti resta, non il malus.
+In cambio: **+4 CAR** (9 → 13, al rito dello Smeraldo) e **+2 COS** (pf massimi **+1/DV**, Tempra **+1**).
 
 **La terza incastonatura** non è più fredda: il Rubino si è acceso, vi ha
 riportati a casa ed è stato speso. Il suo posto non è vuoto e la Corona è intera.
@@ -143,22 +143,22 @@ rito celebrato** dopo la Prova della Sala Profonda; il modulo lo numera
 
 **3-ter. Nessun −2 COS.** Oggi Thorik ha **+2 COS** da questo rito e nessun
 malus di Costituzione. Il «Sangue della Stirpe» (−2 COS) era un Dono della
-prima stesura, **superato il 2026-09-12**: al rito di Hella Thorik dona il **+2
-di deviazione** della Corona (sezione in fondo a questa scheda). *(Corretto
+prima stesura, **superato il 2026-09-12**: al rito di Hella Thorik dona un punto
+della **deviazione** della Corona (da +3 a +2) (sezione in fondo a questa scheda). *(Corretto
 nell'audit del 2026-09-25: questa nota era rimasta alla stesura v1.)*
 
 **3-quater. Il −2 DES «di quando l'ha indossata» esiste, e s'era perso.**
 `PortaleForgia-P1-REVISED-Corretta.md` — il beat in cui Thorik prende la Corona
 dal trono — elenca fra le **Limitazioni**: *«−2 Destrezza (peso e restrizione
-movimenti testa)»*, e sotto scrive perfino il ricalcolo: **DES 10 → 8** (numeri di quella stesura; sulla carta del DM, scelta di Jfs del 3/12, Thorik ha base 14, 12 con la Corona e 10 dopo il rito dello Smeraldo),
-**CA 22 → 21**, **CAR 8 → 12**. Quel blocco **non è mai stato riportato** in
+movimenti testa)»*, e sotto scrive perfino il ricalcolo: **DES 10 → 8** (numeri di quella stesura, superati; sulla carta del DM, scelta di Jfs del 3/12, Thorik ha base 14, 12 con la Corona e 10 dopo il rito dello Smeraldo),
+**CA 22 → 21**, **CAR 8 → 12** (numeri vecchi: vale CAR 9 → 13 al rito dello Smeraldo). Quel blocco **non è mai stato riportato** in
 nessuna delle schede successive (né qui, né nella `02_Corona_2_Gemme*.html`, né
 nella matrice delle versioni), che elencano solo i bonus. Reintegrato nella
 tabella «Quello che la Corona ti è costato» qui sopra.
 ✅ **Decise dal DM il 2026-09-04.** Valgono entrambe, come stanno scritte in P1:
 il **+4 CAR** e la **non-rimovibilità**. Con una precisazione che il modulo non
 aveva: *«la Corona non è rimovibile **volontariamente**; si è rimossa solo per
-incastonare la gemma di Smeraldo»*. Non è una maledizione che resiste a tutto —
+incastonare la gemma di Smeraldo»*; poi è uscita ancora per il rito di Hella (P3B, posata sul petto di Hella). Non è una maledizione che resiste a tutto —
 è che **Thorik non se la toglie**, e l'unica volta che è uscita dalla testa è
 stato per aggiungerle una gemma. Da giocare così: se qualcuno gliela vuole
 strappare, la Corona non collabora; se la si apre sull'incudine per incastonare,
@@ -192,16 +192,16 @@ Protezione +3**, la **Senzienza** e l'**Aura della Forgia Eterna**.
 
 ## ⚒️ Il dono al rito di Hella (`ARC07-DEF-3` §5) — **DM 2026-09-12**
 
-Al rito di resurrezione, **Thorik può donare un punto della deviazione della Corona**.
+Al rito di resurrezione, **Thorik ha donato un punto della deviazione della Corona**.
 Non le regala un potere: **le passa il suo mestiere**, quello di stare davanti.
 
 | | Effetto |
 |---|---|
-| **Se dona** | 🔴 **La Corona protegge di 1 in meno, per sempre**: la deviazione scende di uno, da **+3 a +2**. 🌱 Hella riceve **Lo Scudo del Custode** (1/g, immediata: prende su di sé il danno di un alleato entro 9 m, **dimezzato**) |
+| **Se dona** | 🔴 **La Corona protegge di 1 in meno, per sempre**: la deviazione scende di uno, da **+3 a +2**; il −1 alla CA si conta a parte (netto +1). 🌱 Hella riceve **Lo Scudo del Custode** (1/g, immediata: prende su di sé il danno di un alleato entro 9 m, **dimezzato**) |
 | 🔄 **L'Eco del Custode** | ogni volta che Hella usa lo Scudo, **Thorik è accelerato 3 round** e **si muove verso chi lei ha appena protetto** (almeno un'azione di movimento per round che riduca la distanza, o l'accelerazione si spegne). 🟢 E **la Corona si scalda**: è l'unico segno che dà |
 | 🟢 **Reazione della Corona al dono** | non protesta — la pietra accetta di essere spesa, è quello che fa la pietra. Al **Rituale 4** la Senzienza si è svegliata avendo **già una cosa da dire su di lui** (riga Senzienza sopra) |
 | 🔴 **Reazione al rifiuto** | la Corona **tace**, e il **−2 DES** che gli ha preso resta: si è pagata la gemma e non si è pagata lei. Al Rituale 4 la Senzienza è arrivata **fredda** — i poteri sì, il tono no |
 | 🌱 **La restituzione** | **una volta sola, per sempre** (Collana, potere #6): nel momento del bisogno Hella può **rendergli la deviazione per una scena intera**. Poi mai più |
 
-⚠️ **Se Thorik non dona, questa sezione non si applica**: la Corona resta a **+3**.
+Il dono è avvenuto al rito di Hella. La riga «Se dona» vale; la riga «Reazione al rifiuto» resta come storia delle due strade.
 

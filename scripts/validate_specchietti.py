@@ -17,7 +17,7 @@ sotto `PG/Artefatti/Artefatti-Pg/`):
   - nessuna etichetta vuota (almeno 15 caratteri: «—», «nulla», «n/d» non bastano; fa eccezione
     `Tipo di azione e usi`, che si controlla sull'azione);
   - `Tipo di azione e usi` comincia con un'azione nota (Sempre attivo, Gratuita,
-    Rapida, Immediata, Movimento, Standard, Round completo, Minuti), poi « · » e
+    Rapida, Veloce, Immediata, Movimento, Standard, Round completo, Minuti), poi « · » e
     gli usi (a volontà, 1/giorno, 3/settimana, 1/scena, …); «Sempre attivo» può
     stare da solo;
   - in fondo un commento `<!-- NOTE PER IL DM … -->` con almeno una fonte
@@ -58,7 +58,7 @@ ARTEFATTI = ROOT / "PG" / "Artefatti" / "Artefatti-Pg"
 
 ETICHETTE = ["Fa", "Non fa", "Tipo di azione e usi", "Dopo l'uso", "Chiedi al DM"]
 MIN_CARATTERI = 15
-AZIONI = ["Sempre attivo", "Gratuita", "Rapida", "Immediata", "Movimento",
+AZIONI = ["Sempre attivo", "Gratuita", "Rapida", "Veloce", "Immediata", "Movimento",
           "Standard", "Round completo", "Minuti"]
 FONTI = ("SRD", "PF1e", "scheda")
 

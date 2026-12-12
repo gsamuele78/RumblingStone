@@ -343,7 +343,7 @@ NEMICI ROUND 4 (Animated Trees):
 
 ### Il Martello degli Avi (Borin Giuraferro)
 
-> **Borin Giuraferro** `[CANONE — DM 2026-11-15]`: è il pregen di Hammerfist sopravvissuto, che accompagna il gruppo; porta il suo *Martello da Guerra degli Avi +2* (ritornante), non Aegis Fang. Statistiche: `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili e `Bestiario/png/Borin_Giuraferro.md` (CA 25, 142 pf, +21/+16/+11, 1d8+9/×3; Colpo Devastante +4d6 3/giorno, Postura Difensiva 3/giorno, Presenza Comandante +2 morale entro 9 m; talenti Incalzare e Riflessi in Combattimento). Se Borin è morto nel flashback, la scena va rifatta per il PG che ne prende il posto.
+> **Borin Giuraferro** `[CANONE — DM 2026-11-15]`: è il pregen di Hammerfist sopravvissuto, che accompagna il gruppo; porta il suo *Martello da Guerra degli Avi +2*, non Aegis Fang. Statistiche: `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili e `Bestiario/png/Borin_Giuraferro.md` (CA 25, 142 pf, +21/+16/+11, 1d8+9/×3; Colpo Devastante +4d6 3/giorno, Postura Difensiva 2/giorno, Presenza Comandante +2 morale entro 9 m; talenti Incalzare e Riflessi in Combattimento). Se Borin è morto nel flashback, la scena va rifatta per il PG che ne prende il posto.
 > <!-- storico -->Fino al 2026-11-15 questa parte la teneva un «Borin» con Aegis Fang, che è l'ascia di Thorik: il DM ha scelto sulla card del 15/11 che sia il pregen Borin Giuraferro, col suo martello. Tolti i poteri dell'ascia (Purifying Strike, senso della corruzione, Defensive Stand, dragon bane).<!-- /storico -->
 
 **Contro il Treant:** il martello non ha poteri contro la corruzione. Borin ha i suoi:

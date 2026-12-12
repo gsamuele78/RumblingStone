@@ -4,9 +4,8 @@
 > `PG/Artefatti/` prevale sulle copie storiche altrove (es. cartella
 > Corona in ARC-06).
 >
-> **Navigazione (T4, 2026-07-03)**: scheda da dare al giocatore =
-> `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/00_SCHEDA-GIOCATORE-STATO-ATTUALE.md`
-> (solo poteri sbloccati, 2 snapshot etichettati). Ruolo di ogni altro file
+> **Navigazione (aggiornata 2026-12-12)**: al tavolo: `03_Corona_3_Gemme.html` (pagina giocatore) e `00_Corona_SPECCHIETTO-GIOCATORE.md`, nella cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`;
+> la `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` è storica e non si dà al giocatore. Ruolo di ogni altro file
 > della cartella Corona: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` §1.
 > Sinergie: `PG/Artefatti/SINERGIE-ARTEFATTI-MASTER.md`.
 >
@@ -1296,3 +1295,39 @@ Prerequisiti per il Portatore: Nano o Mezzonano, Bonus Attacco Base +5, capacit�
 
 almeno un incantesimo divino, Fede Vera (Moradin)
 
+
+
+## Note dello specchietto giocatore (solo DM)
+
+Il foglio è derivato dalle schede 00 e 03; le CARD sono nella nota DM.
+
+Fonti di ogni numero e regola.
+- Schede: `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` (markdown) e `03_Corona_3_Gemme.html` (versione giocatore). Le «Note DM» della scheda non sono state riportate nello specchietto, salvo i fatti di stato.
+- Dal primo giorno: `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` sezione «Quello che ti ha dato dal primo giorno»; fonte della voce: pagina `03_Corona_3_Gemme.html`.
+- DES: canone 14 → 12 → 10, scelta di Jfs del 3/12, registrata in MS-0309 (`plans/MEMORIA-STORICA.md`) e nella scheda 00 (sezione sul dono a Hella).
+- Cura (`spells/spells-c.md`), Resist Energy (`spells/spells-p-r.md`), Shatter (`spells/spells-s.md`): SRD 3.5. Mind Blank: SRD 3.5 (`spells/spells-m-o.md`, r.739): immune alla magia mentale/emotiva e allo scrutare.
+- Earthquake: SRD 3.5 (`spells/spells-d-e.md`, r.1353), raggio 80 ft. Il Giudizio della Montagna è di 15 m: potere della casa, non SRD.
+- Rubino: state.md, tabella artefatti (Ruby single-use SPENT at the ancient battle, ≈372 DR).
+- Tutti gli altri poteri (Corona, Senzienza, Aura, Risonanza, Richiamo, Topazio, Smeraldo): `[Private source]` e `[CANONE — DM]`, scheda 00 e 03.
+
+Conflitti di scheda (da portare al custode del canone):
+0. **Guida di Moradin con tre gemme.** La pagina giocatore dice solo «con tre gemme, cosa cerca lo decide il DM»: non c'è più una gemma mancante da indicare. Azione INFERRED, domanda per Jfs: cosa cerca la Guida; base: nessuna scheda lo dice.
+1. **Punteggio di partenza di Destrezza.** Risolto dalla decisione di Jfs (MS-0309): DES 14 → 12 → 10. La scheda 00 (sezione sul dono a Hella) riporta la tabella vecchia (10 → 8) già dichiarata superata; la riga della Corona in `campaign/state.md` (tabella artefatti, riga della Corona) concorda con 14 → 12 → 10.
+2. **Mente Vuota, ampiezza (scelta di Jfs, 5/12).** Vale la scheda consegnata al giocatore (00, STATO-ATTUALE, riga «Manto di Pietra e Spirito»): immune al mentale e alla divinazione. Le pagine HTML 02 e 03 (giocatore e DM) sono state allineate alla stessa formula. La regola SRD di Mind Blank è un riferimento, non la definizione del potere.
+3. **Protezione dopo il dono.** Coerente fra le due schede: +3 meno il dono, cioè +2 di deviazione; il −1 alla CA si conta a parte (netto +1).
+
+Casi dubbi, da portare a Jfs (CARD per Jfs), in ordine. Le card INFERRED non hanno cifre nei tag.
+1. Aura della Forgia Eterna (INFERRED). Domanda: quanto dura il +4 morale dei nani, da che distanza «ti vede» e chi sono i «compagni»? Base: la scheda non lo dice. Durate SRD ricavabili dagli incantesimi che l'Aura elenca, con LI 20°: Possenza Divina 1 round/livello (20 round, `spells-d-e.md`), Benedizione 1 min/livello (20 minuti, `spells-a-b.md`), Protezione dal Male 1 min/livello (20 minuti, `spells-p-r.md`). La Vista del Vero non è dell'Aura: è dell'Intuito di Moradin, 10 minuti (pagina e specchietto). Lo scosso dura un minuto (pagina 03 e specchietto). Il +4 morale e la distanza di «ti vede» non sono incantesimi: INFERRED, nessuna cifra finché Jfs non decide. Benedizione è un incantesimo [Mentale] e Thorik ha Mente Vuota (decisa da Jfs il 5/12: mentale e divinazione): l'immunità la blocca? Domanda per Jfs, base: la scheda non lo dice. Possenza Divina: l'SRD la dà Personale (`spells-d-e.md`, r.1177), con +6 di potenziamento alla Forza, 1 pf temporaneo per livello dell'incantatore e 1 round per livello; estenderla ad alleati e nani è regola della casa dell'Aura.
+2. Giudizio della Montagna, esito di chi fallisce il tiro salvezza (INFERRED). Domanda: danno, atterramento o altro? Opzioni: (a) come dice la fonte inglese (`00_corona_adamantio_in_inglese&rituali.txt`, r.108: «CL 20, 50-ft radius, centered within sight, Reflex DC 22 for ½ damage and to avoid falling»); (b) solo atterramento; (c) lo decide il DM al momento. Consigliata: (a). Nella pagina giocatore resta «lo decide il DM» finché Jfs non sceglie.
+3. Raggio del Giudizio della Montagna, 15 m: dal centro o dal bordo? Opzioni: (a) dal centro; (b) dal bordo. Consigliata: (a). Riga: scheda 00, Smeraldo. La fonte inglese dice 50 piedi, circa 15 m, centrato entro vista.
+4. Bastione della Terra (INFERRED): la fonte inglese (`00_corona_adamantio_in_inglese&rituali.txt`, r.106) dice «30-ft-thick … up to 500 cubic feet», circa 14 m³; l'italiano (r.100) ha 140 m³. Opzioni: (a) 14 m³ come la fonte; (b) togliere lo spessore e usare Muro di pietra a LI 20°; (c) confermare 140 come scelta. Consigliata: (a). Nelle pagine giocatore il numero resta com'è: lo decide il DM.
+5. Forgia della Vita, DECISA da Jfs (12/12): azione standard, come nelle pagine giocatore e nello specchietto. Nota di fonte (solo DM, non in stampa): la fonte inglese (`00_corona_adamantio_in_inglese&rituali.txt`, r.107) chiede 1 ora di canalizzazione, 100 piedi di raggio e 24 ore (permanente sulla pietra naturale); la pagina dice 30 metri di raggio. La scelta di Jfs prevale sulla fonte.
+6. Guida di Moradin con tre gemme (INFERRED): cosa cerca. Base: nessuna scheda lo dice. Azione standard, 1/giorno.
+7. Eco del Custode: Thorik è lo stesso protetto o adiacente a chi Hella protegge. Domanda: l'accelerazione parte lo stesso e il vincolo di movimento si considera già soddisfatto? Base: la scheda dice solo «verso chi lei ha appena protetto». Nessuna cifra. Il passo di 1,5 m non conta come azione di movimento (pagina 03 e specchietto).
+8. Ego 20 di Aegis Fang, default SRD in attesa di Jfs (`magic-items-vi`, r.59-61): (1) chi fallisce la Volontà (CD = Ego) subisce il dominio dell'oggetto per un giorno, «or until a critical situation occurs»; (2) un oggetto con Ego 20 o più è sempre superiore al portatore e il conflitto scatta a ogni disaccordo. Il bonus di Volontà di Thorik non è sulla scheda e resta da decidere.
+9. Colpo dell'Alba Oscura (INFERRED). Domanda: chi riceve lo schivare dell'Anello, a che tiro vale il bonus del Colpo e di che azione è? Base: SINERGIE-ARTEFATTI-MASTER, tabella delle sinergie, non lo precisa. In pagina, come default provvisorio, il Colpo non costa azioni oltre ai due attacchi e l'Anello dà lo schivare «a chi spetta lo decide il DM».
+10. Richiamo Ancestrale a più di 30 m di linea (una stanza di distanza). Opzioni: (a) solo entro 30 m; (b) anche fuori linea di vista. Consigliata: (a), perché la scheda dice 30 m senza altro.
+
+Viaggi nel tempo (Topazio): gli errori tipici da evitare, e che lo specchietto scrive in Non fa, sono: credere che il viaggio sia gratuito (1d10 anni a ogni viaggio, permanenti); dimenticare che il pegno vale per chi non è nano né fedele (per Thorik, nano, il pegno non si paga); pensare che il Topazio si attivi fuori da un Nodo Terrestre; contare che il Rubino riapra un viaggio (speso e non riattivabile).
+
+Comandi: nessun altro controllo di canone da fare su questo foglio: i poteri di stadio 4 non ci sono.

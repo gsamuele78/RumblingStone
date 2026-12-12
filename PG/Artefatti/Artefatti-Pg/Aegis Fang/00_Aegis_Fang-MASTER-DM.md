@@ -1,8 +1,11 @@
 # Aegis Fang — Guida DM (MASTER)
 
+> **Stadio corrente: 1 (risveglio pieno, dal Rituale 4, 2026-12-03/12).** La scheda per il tavolo è `01_Aegis_Fang_Stadio1.html` (r16): Bonus +4, Sacra, Condotto Divino, Telepatia, Ritornante, Dragondoom, Bane contro Fauci di Palude (INF-002), Ego 20 (state.md r.405; DEF-4 Scena 12, Momento 3). Le sezioni qui sotto che descrivono lo stadio 0 sono storia.
+
+
 > **Stato**: ⭐ MASTER canonico (lotto **T6b**, 2026-07-04). Portatore:
-> **Thorik**. Stato corrente: `campaign/state.md` §6 (*pre-full-awakening*).
-> Scheda giocatore: `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` (T7).
+> **Thorik**. Stato corrente: `campaign/state.md` §6 (stadio 1, risveglio pieno).
+> Scheda giocatore viva: `01_Aegis_Fang_Stadio1.html` e `00_Aegis_Fang_SPECCHIETTO-GIOCATORE.md`; la `00_…-STATO-ATTUALE.md` è storica (stadio 0).
 > Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` §2.
 > **Fonti di questo master** (transcritte, non inventate): scheda
 > `Aegis Fang.docx`/`.pdf` (stadio base) + `05_Aegis_Fang_Final_Awakening.html`
@@ -33,14 +36,14 @@ vincoli*).
 
 | Stadio | Trigger di sblocco | Poteri che sblocca | Stato | Documentato in |
 |---|---|---|---|---|
-| **0 — Base (legame attuale)** | Legame con Thorik (portatore nanico degno) | +2 Returning Dwarven Waraxe *Dragondoom*; senziente Ego 14; poteri inferiori | ✅ ORA (state.md §6: *pre-full-awakening*) | `Aegis Fang.docx`/`.pdf` |
-| **1 — Risveglio pieno** | **Apoteosi del portatore nell'Assedio della Forgia** + allineamento cosmico con la **Corona d'Adamantio pienamente Senziente** | +4 Holy Returning Dwarven Waraxe; Ego 20; *Ritornante inesorabile*; *Taglio del Cacciatore*; *Condotto Divino di Moradin*; aura telepatica razziale (telepatia 90 m, nani vicini immuni alla paura) | ⬜ non ancora raggiunto (evento post-Siege ARC-07 P5) | `05_Aegis_Fang_Final_Awakening.html` |
+| **0 — Base (legame attuale)** | Legame con Thorik (portatore nanico degno) | +2 Returning Dwarven Waraxe *Dragondoom*; senziente Ego 14; poteri inferiori | ✔ superato dal Rituale 4 (storia) | `Aegis Fang.docx`/`.pdf` |
+| **1 — Risveglio pieno** | **Apoteosi del portatore nell'Assedio della Forgia** + allineamento cosmico con la **Corona d'Adamantio pienamente Senziente** | +4 Holy Returning Dwarven Waraxe; Ego 20; *Ritornante inesorabile*; *Taglio del Cacciatore*; *Condotto Divino di Moradin*; aura telepatica razziale (telepatia 90 m, nani vicini immuni alla paura) | ✅ ORA (DEF-4 Scena 12, Momento 3; state.md r.405) | `05_Aegis_Fang_Final_Awakening.html` |
 
 ---
 
 ## Poteri per stadio (meccanica 3.5)
 
-### Stadio 0 — Base (dal `.docx`, canonico ORA)
+### Stadio 0 — Base (dal `.docx`, storia: superato dal Rituale 4)
 - **Arma**: Ascia da guerra Nanica **Ritornante** *Dragondoom* (MIC p. 33)
   **+2**: 1d10 taglienti, 20/×3, come la *Dwarven Waraxe* Media dell'SRD (il
   `.docx` non lo dice).
@@ -64,7 +67,7 @@ vincoli*).
   Dragondoom (+1) fanno un bonus equivalente **+4** (32.000 mo più l'ascia
   perfetta); senzienza e poteri inferiori si contano a parte.
 
-### Stadio 1 — Risveglio pieno (dall'HTML, post-Assedio — ⬜ futuro)
+### Stadio 1 — Risveglio pieno (dall'HTML, post-Assedio — ✅ stato corrente)
 - **Potenziamento**: diviene **+4 Ascia da Guerra Nanica Sacra (Holy)
   Ritornante**; taglio 1d10, 20/×3; senziente **Int 16, Sag 17, Car 18,
   Ego 20**.
@@ -77,7 +80,7 @@ vincoli*).
   della qualità *Holy* colpiscono le creature malvagie E — per estensione di
   lore dell'arma — anche **Aberranti, Non-morti e Draghi**. ⚠ **Non SRD**:
   l'estensione a tipi non malvagi è un tratto d'artefatto dichiarato
-  nell'HTML fonte (canone del DM 2026-10-18).
+  nell'HTML fonte (canone del DM 2026-10-18, confermato per l'ascia dopo il Rituale 4 il 2026-12-03: le due date sono le due fonti dello stesso canone).
 - **Condotto Divino di Moradin** (*Divine Channeling*, Mag): 1/giorno, azione
   standard, raggio 9 m — il portatore martella il suolo e canalizza
   **Guarigione (Heal), LI 15°**, selettivamente su **tutti i nani alleati**
@@ -96,11 +99,11 @@ vincoli*).
   il dominio (regole oggetti intelligenti 3.5); la sua ossessione
   anti-draconica può spingere Thorik verso i draghi.
 - **↩ Eco del rituale P3B (v4-bis, DM 2026-09-12)**: Aegis Fang **non viene
-  donata** — il dono di Thorik è il **+2 di deflessione della Corona**. Ma
-  l'arma è presente, è **senziente (Ego 14)** e *«serve il popolo nanico prima
+  donata** — il dono di Thorik è un punto di **deviazione della Corona** (da +3 a +2). Ma
+  l'arma è presente, è **senziente (Ego 20 dopo il Rituale 4)** e *«serve il popolo nanico prima
   del portatore»*, quindi **reagisce alla scelta del portatore**:
   🟢 **dono** → smette di dubitare di Thorik: **nessuna prova di opposizione per
-  un arco intero**;
+  un arco intero** (canone: fino alla fine della Battaglia di Hammerfist, ARC-08);
   🔴 **rifiuto** → **lo giudica**: nelle scene che riguardano Hella o dei nani da
   proteggere tira l'opposizione (oggetti intelligenti 3.5) invece di obbedire.
   Finisce quando Thorik rischia qualcosa di suo per lei.
@@ -117,8 +120,29 @@ l'allineamento Corona↔Aegis al risveglio pieno) — non duplicare qui.
 
 ## Hook e quest legate
 - Il **Risveglio pieno** è agganciato all'**Assedio della Forgia** (ARC-07
-  P5) e alla piena senzienza della **Corona** (Rituale 4): quando entrambi
-  accadono, promuovere Aegis allo Stadio 1 e stampare la scheda giocatore
-  aggiornata (T7).
+  P5) e alla piena senzienza della **Corona** (Rituale 4): entrambi
+  sono avvenuti: Aegis è allo Stadio 1 e la scheda giocatore è
+  `01_Aegis_Fang_Stadio1.html` (T7).
 - La fissazione anti-draconica è un gancio ricorrente ovunque compaiano
   draghi (Tyrgarun, Regiarix, Abithriax in ARC-08/09).
+
+
+## Note dello specchietto giocatore (solo DM)
+
+Fonti di ogni numero e regola.
+- Bonus +2 (stadio 0; allo stadio 1 vale +4, `campaign/state.md`, sezione dell'ascia (Aegis Fang S1)), Cura ferite moderate, Resistere all'energia: scheda `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` (pagina 1 della scheda storica, stadio 0; per lo stadio 1 vale `01_Aegis_Fang_Stadio1.html`). La Cura ferite moderate ha la formula di SRD 3.5 (`spells/spell-list-i.md:123`: 2d8 + 1/livello, max +10). Resist Energy: SRD 3.5 (`spells/spell-list-i.md:485`: ignora 10 o più per attacco). Durata e azione dell'arma non sono scritte: INFERRED. Il non-cumulo dei bonus di potenziamento è la regola SRD generale (`dnd-35-srd/references/spells.md:183`: i bonus di potenziamento non si cumulano fra loro).
+- Ritornante: SRD 3.5 (`magic-items/magic-items-ii-armor-and-weapons.md:431`): torna appena prima del turno successivo del lanciatore; riprenderla è azione gratuita; se non si riesce o ci si è spostati, cade nel quadretto di partenza. La proprietà sull'ascia da guerra è sulla scheda (correzione 2026-09-12): vedi CARD 1.
+- Dragondoom: canone DM 2026-09-25, decisione D14 (`campaign/state.md`, tabella artefatti; `00_Aegis_Fang-MASTER-DM.md`). Fonte del potere: Magic Item Compendium p. 33, `[Private — Magic Item Compendium]`, mostrato dal DM il 2026-09-25. Allo stadio 0 non c'è nessun bane contro non morti o aberrazioni: arrivano con lo stadio 1.
+- Bane contro Fauci: scheda, affresco A7 del 2026-09-25 (`[Private source]`). Azione gratuita e CD 22 come da scheda.
+- Senzienza Ego 14 (stadio 0) ed Ego 20 (stadio 1, `campaign/state.md`, sezione dell'ascia (Aegis Fang S1)): scheda storica pagina 1 (stadio 0); stadio 1 nella pagina `01_…`, `[CANONE DM]`.
+
+Casi dubbi, da portare a Jfs (CARD per Jfs):
+0. CARD per Jfs: con Ego 20 un disaccordo grave con Thorik si decide con una prova? La SRD (`magic-items-vi`, conflitto di personalità) dà un TS Volontà con CD pari all'Ego dell'oggetto, ma il bonus Volontà di Thorik non è sulla scheda: nessun numero finché Jfs non decide. Default SRD (`magic-items-vi` r.59-61), in attesa di Jfs: TS Volontà CD pari all'Ego (20); chi fallisce è dominato per un giorno o finché non scatta una situazione critica; con Ego 20 o più l'oggetto è sempre superiore e il conflitto scatta a ogni disaccordo. Lo specchietto giocatore dice solo «il DM decide quando e con quale prova».
+0bis. La card sulla Guida di Moradin con tre gemme sta nel master della Corona (`LaCorona_di_Adamantio-DM.md`, conflitto 0).
+1. CARD per Jfs: Ritornante su un'ascia da guerra nanica. La regola SRD (`magic-items-ii-armor-and-weapons.md:431`) dice che la proprietà si mette solo su un'arma che si può lanciare. Un'ascia da guerra non è lanciabile per la regola base. Opzioni: (a) il Ritornante vale come da scheda, e lo dichiariamo eccezione di Aegis Fang; (b) il Ritornante vale solo se l'ascia è lanciata come arma da lancio, e il giocatore lo sa. Consigliata: (a), perché la scheda lo dà come proprietà già sbloccata e Aegis Fang è un'arma speciale; ma va scritta come eccezione, non come regola generale. Riga: `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md`, Pagina 1, tabella «Proprietà dell'arma».
+2. DECISA da Jfs (12/12): Thorik non ha livello d'incantatore e usa il livello minimo dell'incantesimo. Cura ferite moderate 2d8+3, Resistere all'energia resistenza 10 per 30 minuti (SRD spells-c e spells-p-r). Pagina, specchietto e master dicono lo stesso.
+
+Conflitti di stato:
+- Foglio portato a stadio 1 il 2026-12-12 (Jfs: Aegis completa allo stadio 1; state.md riga 405, R-054). Fonti S1: `01_Aegis_Fang_Stadio1.html`. Sacra: SRD Holy +2d6 contro i malvagi; l'estensione ad aberrazioni, non morti e draghi è canone DM 2026-12-03. Condotto: Heal LI 15, canone state.md. Il dono a Hella è canone (state.md).
+
+Cosa deve controllare il custode del canone: la lista delle proprietà sopra è identica alla scheda storica pagina 1 (stadio 0) per lo stadio 0; non ci sono poteri della Corona in questo foglio; Bane contro Fauci resta allo stadio 1 (INF-002).

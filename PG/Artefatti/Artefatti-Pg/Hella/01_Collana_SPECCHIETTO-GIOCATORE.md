@@ -39,11 +39,11 @@ Questo foglio dice, potere per potere, cosa fanno la Collana e Durik, e cosa NON
 
 ## Seme I (se Thorik ha donato): Scudo del Custode
 
-- **Fa:** prendi su di te il danno destinato a un alleato entro 9 m, dimezzato. Thorik scatta verso chi hai protetto, accelerato per tre round.
-- **Non fa:** non vale oltre 9 m. Non si spende a ogni colpo: è una volta al giorno. La scheda non dice quali effetti di Thorik sono «accelerato»: è una lettura da verificare con il DM.
+- **Fa:** prendi su di te il danno destinato a un alleato entro 9 m, dimezzato. Thorik scatta verso chi hai protetto, accelerato (come *velocità*) per tre round.
+- **Non fa:** non vale oltre 9 m. Non si spende a ogni colpo: è una volta al giorno. Per Thorik l'accelerazione dura 3 round e si spegne se in un round non accorcia la distanza con un'azione di movimento.
 - **Tipo di azione e usi:** Immediata · 1/giorno.
 - **Dopo l'uso:** nulla da spendere. Il giorno dopo si ricarica.
-- **Chiedi al DM:** cosa significa «accelerato» per Thorik, e se il danno dimezzato si applica anche a un danno non fisico.
+- **Chiedi al DM:** se l'accelerazione di Thorik si somma ad altre fonti di velocità, e se il danno dimezzato si applica anche a un danno non fisico.
 
 ## Seme II (se Tordek ha donato): Pelle di Adamantio
 
