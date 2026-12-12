@@ -45,13 +45,13 @@
 |---|---|---|---|---|---|
 | corona | 0 · indossata | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme_DM.html` | `corona · S0 · r5 · 2026-09-25` | ✅ passato |
 | corona | 1 · Topazio | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma.html` | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma_DM.html` | `corona · S1 · r6 · 2026-09-25` | ✅ passato |
-| corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r6 · 2026-09-25` | ✅ passato |
-| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r7 · 2026-09-28` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
-| aegis | 0 · pre-risveglio | `Aegis Fang/00_Aegis_Fang_Stadio0.html` | `Aegis Fang/00_Aegis_Fang_Stadio0_DM.html` | `aegis · S0 · r8 · 2026-10-15` | ▶ oggi (Jfs, 2026-12-05: stadio 0 finché il Rituale 4 non è giocato) |
-| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r4 · 2026-09-25` | ⬜ dopo il Rituale 4 (Jfs, 2026-12-05: resta lo stadio 0 finché non è giocato) |
+| corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r15 · 2026-12-12` | ✅ passato |
+| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r18 · 2026-12-12` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
+| aegis | 0 · pre-risveglio | `Aegis Fang/00_Aegis_Fang_Stadio0.html` | `Aegis Fang/00_Aegis_Fang_Stadio0_DM.html` | `aegis · S0 · r8 · 2026-10-15` | ✅ superato dal Rituale 4 (Jfs 2026-12-12) |
+| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r16 · 2026-12-12` | ▶ oggi (Rituale 4 giocato, R-054; Jfs 2026-12-12: Aegis completa allo stadio 1) |
 | anello | 0 · l'anello del caos | `ringOfChaoticIllumination/01_Anello_S0_Originale.html` | `ringOfChaoticIllumination/01_Anello_S0_Originale_DM.html` | `anello · S0 · r5 · 2026-09-25` | ✅ passato |
 | anello | 1 · le due divinità | — | `ringOfChaoticIllumination/02_Anello_S1_Due_Divinita_DM.html` | `anello · S1 · r4 · 2026-09-25` | scritto, mai dato al giocatore (D11) |
-| anello | 2 · il Riforgiato | `ringOfChaoticIllumination/00_Ring_Riforgiato.html` | `ringOfChaoticIllumination/00_Ring_Riforgiato_DM.html` | `anello · S2 · r5 · 2026-09-25` | ▶ oggi |
+| anello | 2 · il Riforgiato | `ringOfChaoticIllumination/00_Ring_Riforgiato.html` | `ringOfChaoticIllumination/00_Ring_Riforgiato_DM.html` | `anello · S2 · r6 · 2026-12-12` | ▶ oggi |
 | anello | 3 · il Caos Ultimo | `ringOfChaoticIllumination/04_Anello_S3_Caos_Ultimo.html` | `ringOfChaoticIllumination/04_Anello_S3_Caos_Ultimo_DM.html` | `anello · S3 · r6 · 2026-09-25` | ⬜ alla Torre Invisibile (D13 decisa) |
 | bracieri | 0 · dormienti | `Tordek/00_Bracieri_S0_Dormienti.html` | `Tordek/00_Bracieri_S0_Dormienti_DM.html` | `bracieri · S0 · r4 · 2026-09-25` | ✅ passato |
 | bracieri | 1 · Fuoco | `Tordek/04_Bracieri_Gemelli_Scheda_PG_Fuoco.html` | `Tordek/04_Bracieri_Gemelli_Scheda_PG_Fuoco_DM.html` | `bracieri · S1 · r5 · 2026-09-25` | ✅ passato |
@@ -94,7 +94,7 @@ tabella delle versioni: seguono lo stadio che indicano in testa. Li controlla
 | Artefatto | Specchietto | Stadio che descrive |
 |---|---|---|
 | corona | `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/00_Corona_SPECCHIETTO-GIOCATORE.md` | S3 |
-| aegis | `Artefatti-Pg/Aegis Fang/00_Aegis_Fang_SPECCHIETTO-GIOCATORE.md` | S0 |
+| aegis | `Artefatti-Pg/Aegis Fang/00_Aegis_Fang_SPECCHIETTO-GIOCATORE.md` | S1 |
 | anello | `Artefatti-Pg/ringOfChaoticIllumination/00_Ring_SPECCHIETTO-GIOCATORE.md` | S2 |
 | bracieri | `Artefatti-Pg/Tordek/05c_Bracieri_SPECCHIETTO-GIOCATORE.md` | S2 |
 | cintura | `Artefatti-Pg/Tordek/00d_Cintura_SPECCHIETTO-GIOCATORE.md` | master (4 cariche al giorno) |
@@ -112,7 +112,7 @@ delle regole, con un banner sui quattro punti superati; il confronto potere
 per potere è in `ARTEFATTI-AUDIT-POTERI-2026-09-25.md` §1.
 **HANDOUT giocatore — stato attuale**: `Artefatti-Pg/00-La Corona di
 Adamantio-ogetto&Prove/00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` (creata in T4:
-scheda di stato con i poteri sbloccati, gli snapshot etichettati e le note DM; aggiornata allo stadio 3 il 2026-12-03).
+scheda di stato con i poteri sbloccati, gli snapshot etichettati e le note DM; superata dalla pagina S3 r18 del 2026-12-12, che porta il banner e non si stampa).
 
 Cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`:
 
@@ -139,33 +139,32 @@ Cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`:
 |---|---|---|---|
 | Base | indossare da degno | Stone's Awareness; +2 CA deviazione | ✅ |
 | Rituale 1 — Forge's Defense | visione della battaglia | legame + visioni | ✅ |
-| Rituale 2 — Trial of the Deep Hall | tempio profano Underdark | Moradin's Insight (True Seeing 1/giorno; +4 Artigianato-fabbro) | ✅ giocato |
+| Rituale 2 — Trial of the Deep Hall | tempio profano Underdark; la Piramide di Fuoco e il Topazio | Moradin's Insight (True Seeing 1/giorno; +4 Artigianato-fabbro) | ✅ giocato |
 | Gemma TOPAZIO (Tempo Immutabile) | rituale Piano del Fuoco (P3) | viaggio temporale 1/mese (costo: invecchia 1d10 anni) | ✅ accesa |
-| Rituale 3 — Anvil of the World + Gemma SMERALDO | Piano della Terra (P4) | Adamantine Will; Muro di Pietra / Terremoto controllato 1/settimana (1.000 mo) | ✅ giocato · Smeraldo acceso |
-| Gemma RUBINO (Dwarven Might) + Rituale 4 — Siege of the Eternal Forge | vittoria nella battaglia antica (P5) | ***Aura della Forgia Eterna*** 1/settimana — *Possenza Divina* e *Protezione dal Male* ai quattro; *Possenza Divina*, *Protezione dal Male*, *Benedizione* e uno *Scolpire Pietra* a ogni nano entro 30 m; **+4 morale** ad attacchi e TS per i nani in vista; nemici **Volontà CD 20** o **scossi** 1 minuto. La prima volta dura **fino all'alba**. Più **Corona +3**, **Senzienza**, e **il Rubino si consuma nel ritorno al 1372** (D16). ⚠️ **Il Mantle of Stone and Spirit NON è di questo rituale**: è del **Rituale 3** — vedi r.145 e la scheda giocatore, riga «Manto di Pietra e Spirito» (correzione DM 2026-09-20: la regola è che decide la scheda che il giocatore ha letto) | ✅ stadio 3 al tavolo (Jfs, 2026-12-02): Rubino **speso**, Corona intera |
+| Rituale 3 — Anvil of the World + Gemma SMERALDO | Piano della Terra (P4) | Adamantine Will; Muro di Pietra / Terremoto controllato 1/settimana (1.000 mo a ogni uso) | ✅ giocato · Smeraldo acceso |
+| Gemma RUBINO (Dwarven Might) + Rituale 4 — Siege of the Eternal Forge | vittoria nella battaglia antica (P5) | ***Aura della Forgia Eterna*** 1/settimana — *Possenza Divina* e *Protezione dal Male* ai quattro; *Possenza Divina*, *Protezione dal Male*, *Benedizione* e uno *Scolpire Pietra* a ogni nano entro 30 m; **+4 morale** ad attacchi e TS per i nani in vista; nemici **Volontà CD 20** o **scossi** 1 minuto. La prima volta dura **fino all'alba**. Più **Corona +3**, **Senzienza**, e **il Rubino si consuma nel ritorno al 1372** (D16). ⚠️ **Il Mantle of Stone and Spirit NON è di questo rituale**: è del **Rituale 3** — vedi r.144 e la scheda giocatore, riga «Manto di Pietra e Spirito» (correzione DM 2026-09-20: la regola è che decide la scheda che il giocatore ha letto) | ✅ stadio 3 al tavolo (Jfs, 2026-12-02): Rubino **speso**, Corona intera |
 
 ## 2. AEGIS FANG (Thorik)
 
-**Versione definitiva (2026-09-25)**: `00_Aegis_Fang_Stadio0{,_DM}.html`, stadio 0, registro §0.
-Lo stadio 1 (risveglio al Rituale 4) ha la fonte in `05_Aegis_Fang_Final_Awakening.html` e le
-pagine da fare (lotto T10-e).
+**Versione corrente (2026-12-12)**: `01_Aegis_Fang_Stadio1{,_DM}.html`, stadio 1 (risveglio al Rituale 4), registro §0;
+la fonte è `05_Aegis_Fang_Final_Awakening.html`. Lo stadio 0 (`00_Aegis_Fang_Stadio0{,_DM}.html`, 2026-09-25) è superato.
 
-**Stato**: pre-risveglio pieno (+2 Returning Dwarven Waraxe, bonded — state.md §6).
+**Stato**: stadio 1, risveglio pieno dal Rituale 4 (+4 Holy Returning Dwarven Waraxe, bonded — state.md §6).
 Cartella `Artefatti-Pg/Aegis Fang/`:
 
 | File | Ruolo | Stato |
 |---|---|---|
-| `00_Aegis_Fang-MASTER-DM.md` | Guida DM (master vivo, tabella di progressione a 2 stadi) | ⭐ **MASTER** (creato in **T6b** 2026-07-04, transcritto da `.docx` + HTML risveglio) |
-| `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` | HANDOUT giocatore (Stadio 0, senza spoiler del risveglio) | ⭐ scheda giocatore (creata in **T7** 2026-07-04) |
+| `00_Aegis_Fang-MASTER-DM.md` | Guida DM (master vivo, portato allo stadio 1 il 2026-12-12; tabella a 2 stadi) | ⭐ **MASTER** (creato in **T6b** 2026-07-04, transcritto da `.docx` + HTML risveglio) |
+| `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` | superata da `01_Aegis_Fang_Stadio1.html` r16 (era Stadio 0), con banner, non si stampa | ⭐ scheda giocatore (creata in **T7** 2026-07-04) |
 | `Aegis Fang.docx` / `Aegis Fang.pdf` | scheda completa originale | 📸 export storico (fonte dello stadio base del master `.md`) |
-| `05_Aegis_Fang_Final_Awakening.html` | risveglio finale (post-Siege) | *annesso* — fonte dello **Stadio 1** del master `.md` (risveglio pieno, ⬜ futuro) |
+| `05_Aegis_Fang_Final_Awakening.html` | risveglio finale (post-Siege) | *annesso* — fonte dello **Stadio 1** del master `.md` (risveglio pieno): oggi vale la pagina `01_Aegis_Fang_Stadio1.html` |
 | `Avventure_per_nani.txt` | appunti | ⭐ canonico (refuso eletto/rinominato in T6a) |
 | `DEPRECATO-Avvneture_per_nani-refuso-duplicato.txt` | appunti, duplicato byte-identico | 📸 deprecato (T6a: `git mv` dal refuso `Avvneture_per_nani.txt`, banner in testa) |
 | `~$gis Fang.docx`, `~WRL0191.tmp` | file temporanei Word | ✅ **RIMOSSI (conferma DM 2026-07-04)** — `git rm`, erano lock/autosave Word senza contenuto utile |
 
 > **↩ Eco del rituale P3B (v4-bis, DM 2026-09-12)**: Aegis Fang **non viene
 > donata** al rituale di Hella — il dono di Thorik è **un punto della deviazione
-> della Corona**. L'arma però è **senziente (Ego 14)** e reagisce alla scelta
+> della Corona**. L'arma però è **senziente (Ego 14 allo stadio 0, Ego 20 allo stadio 1)** e reagisce alla scelta
 > del portatore: 🟢 se dona, **smette di dubitare di lui** (nessuna prova di
 > opposizione per un arco); 🔴 se rifiuta, **lo giudica** nelle scene che
 > riguardano Hella o dei nani da proteggere. **Riportato** nel master

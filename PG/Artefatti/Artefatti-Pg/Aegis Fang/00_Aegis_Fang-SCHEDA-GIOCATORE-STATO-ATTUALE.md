@@ -1,6 +1,9 @@
 # AEGIS FANG — Scheda Giocatore (STATO ATTUALE)
 
-> **Come si usa questa scheda (DM)**: è l'**unica** scheda da dare al
+> **SUPERATA** da `01_Aegis_Fang_Stadio1.html` (stadio 1, r16, 2026-12-12). Questa scheda è ferma allo stadio 0 e non va stampata; per il tavolo valgono la pagina S1 e lo specchietto.
+
+
+> **Storico (DM)**: questa scheda NON si stampa: per il tavolo vale `01_Aegis_Fang_Stadio1.html`. In origine era la scheda da dare al
 > giocatore di Thorik per Aegis Fang. Contiene SOLO i poteri già sbloccati —
 > l'arma è viva e cresce: quando il **Risveglio pieno** scatta (Assedio della
 > Forgia + Corona pienamente senziente), il DM stampa lo snapshot successivo
@@ -11,9 +14,9 @@
 
 ---
 
-## 📄 PAGINA 1 — OGGI AL TAVOLO (Stadio 0 — *pre-risveglio*, state.md §6)
+## 📄 PAGINA 1 — Storico: stadio 0 (*pre-risveglio*, state.md §6)
 
-*Stampare questa pagina ADESSO.*
+*Superata: non si stampa. Per il tavolo vale `01_Aegis_Fang_Stadio1.html`.*
 
 ### Aegis Fang *(arma leggendaria senziente — legata a Thorik)*
 
@@ -54,7 +57,7 @@ caccia ai draghi) l'arma può opporsi (il DM decide). Serve il popolo nanico
 prima del portatore.
 
 > **⚒️ Al rituale di Hella (P3B), Aegis Fang guarda.** L'ascia non viene donata
-> — il dono di Thorik è il **+2 di deflessione della Corona** (`ARC07-DEF-3`
+> — il dono di Thorik è un punto della **deviazione della Corona** (da +3 a +2) (`ARC07-DEF-3`
 > §5) — ma è **senziente, Ego 14**, e *«serve il popolo nanico prima del
 > portatore»*. Quindi ha un'opinione:
 > · 🟢 **se Thorik dona**: smette di dubitare di lui. **Nessuna prova di
@@ -71,16 +74,14 @@ prima del portatore.
 
 ---
 
-## 📄 PAGINA 2 — SNAPSHOT "RISVEGLIO PIENO" (⚠️ NON stampare prima dell'Assedio della Forgia)
+## 📄 PAGINA 2 — Storico: risveglio pieno (non in gioco, non si stampa)
 
-*Stampare SOLO dopo: apoteosi del portatore nell'Assedio della Forgia
-(ARC-07 P5) + Corona d'Adamantio pienamente Senziente. Fonte:
+*Storico: lo snapshot del risveglio, ora superato da `01_Aegis_Fang_Stadio1.html`. Fonte:
 `00_Aegis_Fang-MASTER-DM.md` (Stadio 1) e `campaign/state.md` §6.*
 
 Al risveglio l'arma sale a **+4 Sacra (Holy) Ritornante**, diventa più
 sveglia e sblocca poteri nuovi (canalizzazione divina di Moradin, taglio del
-cacciatore, ritornante inesorabile). **Finché il DM non consegna questa
-pagina, valgono solo i poteri di Pagina 1.**
+cacciatore, ritornante inesorabile).
 
 ---
 

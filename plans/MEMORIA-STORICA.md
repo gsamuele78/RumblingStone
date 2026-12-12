@@ -5448,3 +5448,146 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** voto cieco SCHEDA-2 (ponte ARC07-ARC08, 25/11/2026), risposte di Jfs del 12/12/2026
 - **Testo:** Nella Scena 13 di DEF-4 entrano i testi di Jfs: la chiusa di Moradin («l'incudine, 3 di 3: la voce»), i tre box della caduta e i quattro del corpo nuovo (Thorik, Tordek, Hella, Artemis, «testo 1» della scheda). La prosa è canone di Jfs: corretti solo refusi e punteggiatura (`>>` chiuso con `»`, «mure» in «mura», «ad circa» in «a circa», «Il il» in «Il», «cosi» in «così», virgola in «più rosso, ognuno ha un colore suo»). Le sei gemme e la regia dei dieci passi non sono toccate. Allineati l'apparato (indice dei read-aloud), l'estratto del box di Moradin in `PROMPT-IMMAGINI-07ILP.md` e i quattro booklet che contengono la scena (resurrezione, duello e rubino, notte e alba, volume mille anni), HTML e hb.md rigenerati. Misure: `validate_prosa` nessun tic oltre soglia, `validate_lingua` nessun refuso, `validate_booklets` ok; `cricchetto_prosa` segnala `metratura_nella_voce_narrante` 0 in 1 per «a circa 100 metri di altezza» (box 2 della caduta); il DM (via coordinatore) decide che il testo di Jfs vince sui gate: attesi P1 22 in 24 (ATTESI del test e riga 2C di STATO-E-ORDINE) per «Sentite» e «Vedete».
 - **Questioni aperte:** per Jfs, nessuna applicata. Metratura nel box (caduta 2 di 3): Jfs ha scelto su card del 12/12 18:43 di sostituirla con un paragone di scala; testo originale «a circa 100 metri di altezza», ora «più in alto di ogni cima». Il paragone è dell'autore (non di Jfs) e Jfs può cambiarlo; «torre» evitato perché due righe sotto sale già «Una torre». Ritocchi proposti: «una incudine» in «un'incudine»; «incudine» ripetuta nella chiusa di Moradin, nella caduta (2 di 3) e in Thorik; «iniziando a pulsare» e «inizia a cambiare» a distanza di poche righe; «la luce e la sua forza ardente vi ingloba» (soggetto doppio, verbo singolare); virgola dopo «Poi sospinti a circa 100 metri di altezza»; «Te ti tiene» (Artemis) senza virgola dopo «Te»; «Ti tiene su un muro» (Tordek) ambiguo; «il fuoco del Rubino è speso» ripetuto con «il potere della gemma rossa»; box 1 della caduta a 12 righe e box 3 a 11 (al tetto).
+### MS-0454 · 2026-12-12 · R-225: schede della Corona S3 e di Aegis Fang S1 corrette per la stampa del 13/12
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis schede-artefatti stadio-3 stadio-1 car-smeraldo dono
+- **Origine:** richiesta di Jfs del 12/12: con il Rubino la Corona è completa (Rituali 1-4 e tutto ciò che scatta al completamento), anche se il Rubino si spende subito nel Salto; Aegis Fang completa allo stadio 1.
+- **Testo:** Corona S3 (r8, giocatore e DM): il +4 CAR arriva al rito dello Smeraldo, non all'indossare (state.md 2026-12-05, DEF-1 §9, `thorik.yaml`); la Corona si è aperta due volte (Smeraldo e rito di Hella, state.md 2026-12-10); deviazione +2 e dono dichiarato fatto (state.md); pagina Aegis indicata al posto di «chiedila al DM»; tabella DM allineata (S3 oggi, Momento 1 «+2, +1 se ha donato»). Aegis S1 (r5): rimesso il Bane contro Fauci di Palude, che resta allo stadio 1 (state.md r.405, INF-002) e mancava; dono dichiarato; banner non più «da consegnare»; Ritornante «appena prima del turno» come l'SRD. Specchietto di Aegis portato da S0 a S1. Markdown di stato della Corona: tabella e CAR 9 → 13. Pagine S0-S2 non toccate (passato).
+- **Verifica:** `test_versioni_artefatti` 5 passed, `validate_specchietti --richiedi-tutti` 0 errori; SRD Commune: 10 minuti, 1 domanda per livello, 100 PE.
+- **Questioni aperte:** per Jfs, aura della Forgia Eterna dopo la prima volta (azione e durata); Comunione (numero di domande e costo 100 PE); Mente Vuota con Volontà Adamantina (ridondanza); poteri del Manto RD «epico e male» (D7) contro «5/epico» di DEF-4; specchietto della Corona con la marca INFERRED sull'Aura.
+
+### MS-0455 · 2026-12-12 · R-225: lettura a freddo sulle schede Corona S3 e Aegis S1
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo ca-netta rd-manto
+- **Origine:** rilievi del lettore a freddo sul commit 4da4fd235, verificati sui file e sul canone.
+- **Testo:** CA netta del dono scritta su Corona 03 (giocatore, DM) e specchietto: deflessione +2, -1 CA a parte, +1 netto (state.md r.91 e r.406). Rubino speso nel Salto al 1372, non nella battaglia di mille anni fa (specchietto e state.md r.418). RD del Manto «5/epico e malvagio»: la modifica a DEF-4 è stata poi ritirata (MS-0465). Aura della Forgia: azione standard e durata scritte sul foglio giocatore senza INFERRED, in attesa della scelta di Jfs. Valore della Mente Vuota (120.000 mo, audit §10) dichiarato su Corona 03. Aegis S1: tolto il valore in mo dal foglio giocatore, Bane «1/incontro». Blocchi «NOTE PER IL DM» spostati dagli specchietti ai master DM. Corona S3 r9, Aegis S1 r6. Il ramo «Ho rifiutato» non è stato aggiunto: il dono è canone (state.md r.91).
+- **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
+- **Questioni aperte:** scelte per Jfs: azione dell'Aura, Comunione (1 round o 10 minuti), azione di Intuito di Moradin, CD 15 di Comando, allineamento di Aegis, LI di Cura ferite e Resistere all'energia, sovrapposizioni Corona/Aegis. Le pagine S0 di Aegis sono superate e non sono state toccate.
+
+### MS-0456 · 2026-12-12 · R-225: seconda lettura a freddo, Corona S3 r10, S2 r7 e Aegis S1 r8
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo dono smeraldo
+- **Origine:** seconda lettura a freddo sul commit 5b3238f20, verificata sui file e su `campaign/state.md`.
+- **Testo:** Dragondoom con +4 e danni sacri; Bane contro Fauci sempre attivo, solo lo scosso 1/scontro. Dono di Thorik trattato come fatto sulle pagine giocatore, nel master DM i rami restano storia con la riga «al tavolo: ha donato». Smeraldo: 1.000 mo a ogni uso. Tolti dai fogli giocatore il banner «Non stampare», le note da redazione e le caselle. Il piede di pagina di Corona e Aegis è ora confrontato dal test con la matrice. Rinumerate MS-0454 e MS-0455 per la collisione con MS-0453 (#889).
+- **Verifica:** test_versioni_artefatti (6), validate_specchietti, gate_locale --pre-push.
+- **Questioni aperte:** scelte per Jfs sulla Corona (cosa cerca, durata del +4 dell'Aura, uso settimanale alla prima attivazione, Chiave del Tempo, tipo del bonus di deviazione) e su Aegis (disarmo del Ritornante, LI delle cure, Dragondoom con il Bane, arco e sensi).
+
+### MS-0457 · 2026-12-12 · R-225: terza lettura a freddo, Corona S3 r11, S2 r8 e Aegis S1 r9
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo schede-superate
+- **Origine:** lettura a freddo sul commit 9ba419c2c, verificata sui file e su `campaign/state.md` r.91, r.405 e r.406.
+- **Testo:** tolto il residuo «calda» dalla Senzienza (Con te non contende mai l'Ego); CA «resta +1»; la pagina giocatore dice solo «Artefatto maggiore: inestimabile, non si vende», il conto resta nella sezione solo DM; il +4 CAR è del rito dello Smeraldo anche in S2; l'Aura dice che il +4 di morale non si somma a quello della Consapevolezza e della Benedizione. Le schede di stato della Corona e di Aegis portano un banner «superata», il master di Aegis dichiara lo stadio 1, la DES è 14, 12, 10. Gli specchietti rimandano alla scheda per le sinergie.
+- **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: Ritornante (torna in mano o cade), caselle dell'esito del duello, cosa cerca la Guida di Moradin, livello di incantatore del Condotto Divino, somme contro un drago con Dragondoom e Bane, Mente Vuota contro gli effetti mentali dell'Aura, durata del +4 di morale e distanza di «ti vede».
+
+### MS-0458 · 2026-12-12 · R-225: quarta lettura a freddo, Corona S3 r12, S2 r9 e Aegis S1 r10
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 2d156474e, verificata sui file, su `campaign/state.md` r.91, r.405 e r.406 e sull'SRD (equipment r.47, spells-p-r r.860, magic-items-vi r.59).
+- **Testo:** la Corona sul capo di Thorik, senza «sveglia» in Aegis; azione ed effetti delle sinergie scritti sulla scheda; Scudo del Custode con le due regole di C2; riga del lancio di Aegis (−4, 3 m); Protezione dal Male solo contro i malvagi e +2 di resistenza; Comunione una domanda per livello; «prova di livello dell'incantatore CD 25 (regola della casa)» al posto di Rimuovere Maledizione; netto +1 al posto dei condizionali; Rubino uniforme; schede DM di Aegis soprainsieme della pagina giocatore; Dragondoom marcata Private-MIC; Ego 20 in matrice e master.
+- **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** il commento NOTE PER IL DM nello specchietto della Corona non si toglie (lo richiede validate_specchietti); effetto al TS fallito del Giudizio della Montagna e coerenza del Bastione 9 m/140 m3 non sono in SRD; LI delle cure di Aegis a Jfs.
+
+### MS-0459 · 2026-12-12 · R-225: quinta lettura a freddo, Corona S3 r13, S2 r10 e Aegis S1 r11
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 7a9af9446, verificata sui file e sull'SRD (equipment r.47: arma non da lancio, azione standard, −4, 3 m, minaccia solo col 20, critico ×2).
+- **Testo:** lo Scudo del Custode torna a Hella e a Thorik resta l'Eco del Custode (accelerato come velocità, 3 round, movimento verso chi è protetto); Comunione si attiva in 1 round con una domanda per round fino a 20; Rubino spento nell'incasso, tre gemme, una spesa; Rimuovere Maledizione con prova di LI CD 25 (regola della casa); D1 e D5 uniformate; la Guida di Moradin con tre gemme la decide il DM; Aegis: la pietra rossa appena entrata nell'incasso, riga del lancio completa, Condotto con 150 pf, condizione del Colpo dell'Alba Oscura; cure e Resistere all'energia senza numeri nuovi; master di Aegis a stadio 1.
+- **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: LI delle cure di Aegis, prova di Ego 20 contro Thorik e suo bonus di Volontà, cosa cerca la Guida di Moradin con tre gemme, Ritornante dopo uno spostamento.
+
+### MS-0460 · 2026-12-12 · R-225: sesta lettura a freddo, Corona S3 r14, S2 r11 e Aegis S1 r12
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 61695b293, verificata sui file e sull'SRD (equipment r.47; spells: Possenza Divina 1 round/livello, Benedizione, Protezione dal Male e Vista del Vero 1 minuto/livello; magic-items-vi r.59-61; magic-items-ii r.431-433).
+- **Testo:** tolte dalle pagine giocatore della Corona le condizioni chiuse (Radici della Memoria e Quaternità, restano nelle pagine DM; le pagine di Hella non si toccano perché Hella conosce il gancio della Ghianda, state.md r.445); restituzione dell'Eco del Custode con testo unico (una volta sola, scena intera, la Corona torna a +3); specchietto della Guida: «che cosa cerca la Corona adesso»; Visione Planare, Luce di Lathander e Aura di Soggezione spiegate; schede di stato superate dichiarate storiche e non stampabili; dono = un punto di deviazione (da +3 a +2), −1 CA a parte; matrice e master di Aegis allineati; default SRD del Ritornante e dell'Ego 20 solo nel DM, in attesa di Jfs; durate SRD dell'Aura nella nota DM; Bane contro Fauci con +2 di competenza.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: durata del +4 e dello scosso dell'Aura, esito del fallimento al Giudizio della Montagna, prova di Ego 20 e bonus di Volontà di Thorik, Ritornante dopo uno spostamento, Quaternità nelle pagine giocatore di Tordek e del Ring.
+
+### MS-0461 · 2026-12-12 · R-225: settima lettura a freddo, Corona S3 r15, S2 r12 e Aegis S1 r13
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 69cefee0c, verificata sui file e sull'SRD (spells-c Command: Volontà nega, gittata ravvicinata; durate di Possenza Divina, Benedizione, Protezione dal Male; magic-items-vi r.59-61).
+- **Testo:** schede di stato di Corona e Aegis dichiarate storiche (niente «oggi al tavolo», «stampare adesso»); dono avvenuto, −1 CA a parte, netto +1; voce dell'ascia nello specchietto uguale alla pagina; Comando con Volontà nega e gittata, Guida con azione standard, durate SRD dell'Aura sulla pagina e sullo specchietto, Eco del Custode nominato; rimando inesistente di S2 tolto; refuso e immagine ripetuta di Aegis; default SRD completo dell'Ego 20 solo nel DM; percorsi SRD uniformati.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: Eco del Custode con Thorik stesso protetto o adiacente, Colpo dell'Alba Oscura (chi riceve lo schivare, azione), durata del +4 morale, Giudizio della Montagna, Ego, Ritornante. Il validatore degli specchietti confronta ancora con la scheda 00 superata (solo avvisi).
+
+### MS-0462 · 2026-12-12 · R-225: ottava lettura a freddo, Corona S3 r16, S2 r13 e Aegis S1 r14
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 9ff10c3bc, verificata sui file e sull'SRD (spells-d-e Divine Power, spells-h-l Heal, spells-c Cure Moderate Wounds, spells-p-r Resist Energy, magic-items-ii Holy).
+- **Testo:** pagina 2 della scheda di stato Aegis dichiarata storica (non si stampa); Bastione della Terra e Giudizio della Montagna: nelle pagine giocatore «lo decide il DM», le tre opzioni sono card INFERRED nel master; Corona di Protezione «+3, ne tieni +2» e +1 alla CA in tutto; Possenza Divina con gli effetti SRD (la nota che l'SRD la dà Personale sta solo nel DM); Comando con i cinque ordini; Colpo dell'Alba Oscura con la regola dei 9 m; default SRD provvisori di Cura ferite moderate e Resistere all'energia («finché il DM non decide»); Sacra buona per la RD; Guarigione toglie le condizioni; persona «tu»; condizionali su fatti avvenuti al passato; rimandi di riga sostituiti dal titolo della sezione; card del master rinumerate, 2quater e 2sexies fuse.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: Bastione (14 m³, Muro di pietra o 140 confermato), esito del TS del Giudizio, raggio, Eco del Custode, Ego 20, Colpo e +1 schivare, durata del +4 morale, Benedizione [Mentale] contro Mente Vuota, Ritornante dopo uno spostamento, LI delle cure, Quaternità nelle pagine di Tordek e del Ring. S2 non si ristampa per Comando, Trinità e −1 CA a parte.
+
+### MS-0463 · 2026-12-12 · R-225: nona lettura a freddo, Corona S3 r17, S2 r14 e Aegis S1 r15
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 087f02172, verificata sui file, sulla fonte inglese della Corona (r.98, r.107, r.108) e sull'SRD (spells-c, spells-p-r).
+- **Testo:** Giudizio della Montagna con una formula sola nei tre posti del giocatore e riga DM con domanda e base; Cura ferite moderate 2d8+3 e Resistere all'energia resistenza 10 per 30 minuti come default provvisorio (livello minimo dell'incantesimo: Thorik non ha livello d'incantatore), card 2 del master Aegis aggiornata; Colpo dell'Alba Oscura con Artemis entro 9 metri e nessuna azione oltre ai due attacchi (default provvisorio); persona «tu»; Possenza Divina con LI 20° e 20 pf temporanei; Protezione col netto per primo; Topazio allineato in S2; card del master Corona rinumerate (10) e card nuova per la Forgia della Vita; rimandi di riga sostituiti da titoli di sezione; scheda di stato Corona ripulita.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: le dieci card del master Corona (nuova: Forgia della Vita, ora, azione standard o un'ora) e la card 2 di Aegis. Il commento NOTE PER IL DM resta negli specchietti perché il validatore lo richiede.
+
+### MS-0464 · 2026-12-12 · R-225: due scelte di Jfs, Forgia della Vita e cure dell'ascia (Corona S3 r18, S2 r15, Aegis S1 r16)
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis decisioni-dm
+- **Origine:** due scelte di Jfs su card (12/12).
+- **Testo:** Forgia della Vita è azione standard in pagine, specchietto e master, con la nota della fonte inglese (1 ora) solo nel DM; Cura ferite moderate 2d8+3 e Resistere all'energia resistenza 10 per 30 minuti, livello minimo dell'incantesimo, uguali in pagina, DM, specchietto e master Aegis.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, gate_locale --pre-push.
+- **Questioni aperte:** nessuna su queste due card.
+
+### MS-0465 · 2026-12-12 · R-225: DEF-4, DEF-5 e i booklet d'arco tornano al ramo base
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0070
+- **Nodo:** R-225
+- **Temi:** corona aegis booklet apparato
+- **Origine:** CI rossa su #890 (`validate_booklets`: rilievo «A decisione del repo» in stampa, tetto 0).
+- **Testo:** le modifiche di MS-0455, MS-0456 e della seconda lettura a `ARC07-DEF-4` (RD del Manto «epico e malvagio» in r.4124, Ego 20 nella battuta di Aegis) e a `ARC07-DEF-5` (CA netta +1) sono ritirate con `git checkout` dal ramo base, insieme ai cinque booklet d'arco. Restano solo Corona e Aegis. `campaign/state.md` (Rubino speso nel Salto) e i tre script degli specchietti (azione «Veloce», test del piede di pagina) restano perché servono a #890.
+- **Verifica:** validate_booklets, gate_locale --pre-push.
+- **Questioni aperte:** se la RD del Manto e la CA netta vanno in DEF-4 e DEF-5, serve una PR a parte, con il rilievo scritto come apparato marcato.
