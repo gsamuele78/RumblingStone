@@ -18458,7 +18458,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6035,
+    "senza_note": 6037,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -43314,7 +43314,7 @@
     "gs": 12,
     "manca": [],
     "nome": "Harbek_Runaforte",
-    "scudo": 0,
+    "scudo": 2,
     "taglia": "medium",
     "tipo": null
    },
@@ -43601,7 +43601,10 @@
    "blocco": null,
    "conti": [],
    "lettura": {
-    "armatura": null,
+    "armatura": [
+     8,
+     1
+    ],
     "base_ts": {},
     "classi": [],
     "dado": null,
@@ -43610,7 +43613,7 @@
     "gs": 12,
     "manca": [],
     "nome": "Yrsa_Portastendardo",
-    "scudo": 0,
+    "scudo": 2,
     "taglia": "medium",
     "tipo": "dragon"
    },
