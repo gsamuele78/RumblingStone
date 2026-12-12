@@ -73,7 +73,7 @@ cosa chiedere al tavolo, dove il log tace.
 | | Com'è | Da chiedere o da fissare |
 |---|---|---|
 | **I PG** | sul camminamento est, vicino al torrione di sinistra, che su M7-B è la torre est (X18, sopra la postierla); il torrione di destra è la torre nord (S04), a circa 20 m | chi vola e chi no, chi è invisibile. La balestra con la runa sta nella torre più lontana dal camminamento, la torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]` |
-| **Skullcrusher** | a circa 50 m d'altezza sopra il camminamento; il Vecchio di A.1-bis, 337 pf, CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]` | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
+| **Skullcrusher** | a circa 50 m d'altezza sopra il camminamento; il Vecchio di A.1-bis, 337 pf (nella serata di prova entra nella scena del re a **230**: 337 meno i tre colpi di Artemis), CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]` | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
 | **Le viverne** | due, con lui, alla stessa quota | se hanno già attaccato: il master le fa entrare dal round 2 |
 | **Gli hobgoblin** | sulle scale e sul camminamento; una parte è passata | quanti ne restano accanto ai PG: il log non lo dice, è un numero tuo |
 | **L'ariete** | batte il portone | — |
