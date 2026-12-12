@@ -675,7 +675,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Iniziativa** | +1 | Des +1 |
 | **Velocità** | 6m | |
 | **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
-| **Attacco Base** | +13 | |
+| **Attacco Base** | +13 | Lotta +18 |
 | **Attacco Melee**| **+21/+16/+11** | *Martello da Guerra degli Avi +2* (1d8+9, critico x3) |
 | **For** 20, **Des** 13, **Cos** 20, **Int** 10, **Sag** 10, **Car** 12 | | |
 
@@ -706,11 +706,11 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +11 | |
-| **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 33 m (49,5 m con Tiro Lontano), −2 per ogni incremento in più; le Frecce +2 non si sommano al +3 dell'arco |
+| **Attacco Base** | +11 | Lotta +14 |
+| **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −2 per ogni incremento in più; le Frecce +2 non si sommano al +3 dell'arco |
 | **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
 
-**Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale: senza, le CD per contare l'orda salgono di 10.
+**Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale: senza, le CD per contare l'orda salgono di 10.
 **Lingue:** Comune, Nanico, Gigante.
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
@@ -738,7 +738,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Iniziativa** | +1 | Des +1 |
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
-| **Attacco Base** | +8 | |
+| **Attacco Base** | +8 | Lotta +11 |
 | **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5, critico x3) |
 | **Incantesimi al giorno** | 0° 6 · 1° 8 · 2° 7 · 3° 6 · 4° 5 · 5° 5 · 6° 4 | Incantatore di 12° livello, Saggezza 22, un incantesimo di dominio per livello; CD 16 + livello |
 | **Caratteristiche** | For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 | |
@@ -772,7 +772,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +8 | |
+| **Attacco Base** | +8 | Lotta +10 |
 | **Attacco Melee** | **+13/+8** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
@@ -781,7 +781,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 **Abilità:** Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7.
 **Lingue:** Comune, Nanico, Orchesco, Goblin (capisce gli ordini dell'orda entro 9 m, Ascoltare CD 15).
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Equipaggiamento:** *Armatura di Cuoio +2* (*Senza Tracce*), *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Kit da Scasso Perfetto*.
+**Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
 
 **ABILITÀ PRINCIPALI:**
 *   **Musica Bardica (8/giorno):**
@@ -810,14 +810,14 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Iniziativa** | +6 | Des +2, Iniziativa Migliorata +4 |
 | **Velocità** | 6m | |
 | **TS** | Temp **+11**, Rifl **+9**, Vol **+14** | +2 contro incantesimi e veleni (Mantello della Resistenza +3 incluso in tutti e tre) |
-| **Attacco Base** | +6 | |
+| **Attacco Base** | +6 | Lotta +5 |
 | **Attacco Melee** | **+5/+0** | *bastone ferrato* non magico (1d6−1) |
 | **For** 8, **Des** 14, **Cos** 18, **Int** 25, **Sag** 12, **Car** 6 | | |
 
 **Abilità:** Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*) e una perla da 100 mo (*identificare*).
+**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 
 **ABILITÀ PRINCIPALI:**
 *   **Incantesimi da Mago (LI 13°):** 5/7/8/7/6/5/4/3 al giorno (0°-7°; base 4/4/4/4/4/3/2/1 + bonus Int 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello, 0°-7°); CD 10 + livello + 7, +2 in Invocazione. Scuole proibite: Ammaliamento e Illusione. La lista preparata è nella carta dei poteri, in `ARC08-15`.
@@ -840,9 +840,9 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **114** | |
 | **CA** | **32** | (10 + 12 armatura completa +3 + 5 scudo pesante +2 con Scudo Focalizzato + 1 Des + 2 deviazione + 2 naturale). Contatto 13, colto alla sprovvista 31 |
 | **Iniziativa** | +5 | Des +1, Iniziativa Migliorata +4 |
-| **Velocità** | 6m | 9 m con gli *Stivali dell'Andatura e del Balzo* |
+| **Velocità** | 9 m | 6 m senza gli *Stivali dell'Andatura e del Balzo* |
 | **TS** | Temp **+14**, Rifl **+8**, Vol **+10** | +2 contro veleni, incantesimi e capacità magiche |
-| **Attacco Base** | +12 | |
+| **Attacco Base** | +12 | BMC +19, DMC 32 (36 contro spingere e sbilanciare) |
 | **Attacco Melee** | **+23/+18/+13** | *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, tratto razziale dei nani; scudo pesante sull'altro braccio): 1d10+10, critico x3 |
 | **For** 24, **Des** 12, **Cos** 16, **Int** 10, **Sag** 12, **Car** 14 | | |
 

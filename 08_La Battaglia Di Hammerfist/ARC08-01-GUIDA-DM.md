@@ -762,12 +762,12 @@ SIMBOLI TATTICI:
 
 **STRUTTURA NARRATIVA:**
 - **Sessioni 1-2:** I giocatori controllano gli Eroi di Hammerfist, eroi locali della fortezza: se ne scelgono fino a sei (`[CANONE — DM 2026-11-15]`)
-- **Sessione 3 (metà):** Durante l'apparizione della sfera metallica, i PNG "svaniscono" misteriosamente
+- **Sessione 3 (metà):** i pregen non svaniscono: è il salto del Rubino che si chiude (`ARC08-15`, Pagina DM, Handout 0) <!-- storico: fino al 2026-11-30 «Durante l'apparizione della sfera metallica, i PNG "svaniscono" misteriosamente» -->
 - **Sessione 3 (fine):** I giocatori prendono controllo dei loro veri PG (Rumbling Stones)
 - **Sessione 4:** Continuano con i Rumbling Stones per il gran finale
 
 **SPIEGAZIONE IN-GAME:**
-Gli spiriti degli antenati hanno "chiamato" temporaneamente gli eroi nanici per preparare la strada ai veri salvatori. Quando i Rumbling Stones appaiono, gli spiriti di questi eroi si uniscono ai loro successori, trasferendo esperienza e benedizioni.
+Il salto del Rubino: l'ultimo fuoco della pietra si divide in sei gemme e l'essenza di ogni PG entra nel corpo del nano della gemma che ha scelto `[CANONE — DM 2026-11-30]`; i testi sono nella Scena 13-bis di `ARC07-DEF-4`. <!-- storico: fino al 2026-11-30 «Gli spiriti degli antenati hanno "chiamato" temporaneamente gli eroi nanici per preparare la strada ai veri salvatori» -->
 
 **SE UN GIOCATORE NON VUOLE GUIDARE UN EROE** `[CANONE — DM 2026-11-15]`
 
@@ -849,7 +849,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni) [PF1e: Ranger, Favored Enemy; SRD 3.5 dà +2 solo ai danni e ad Ascoltare, Osservare, Percepire Intenzioni, Sopravvivenza, Bluff: lettura PF1e scelta dal DM, 2026-11-25], Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo) [Private source], Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
 **Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) `[INFERRED — Quale talento occupa lo spazio generale che Resistenza Fisica lasciava libero?; base: Resistenza Fisica è l'Endurance che il Ranger riceve gratis al 3° (SRD), quindi «Resistenza Fisica» e «Endurance» scritti insieme erano lo stesso talento due volte; Tiro Lontano non cambia nessun numero della scheda; scelta DM aperta]`. Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Schivare, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
-**Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +23 sulle tracce degli orchi), Scalare +18, Conoscenze (natura) +18 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
+**Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
 
@@ -862,9 +862,9 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > **Verifica 3.5 (versione più forte)**: l'armatura di cuoio borchiato +2 vale
 > +5 (CA 21). 12d8+36 non arriva a 98: Cos 18 dà 102. Bonus d'attacco con
 > l'arco +11 BAB, +4 Des, +3 arco, +1 Arma Focalizzata = +19.
-> Talenti: cinque a scelta, quanti ne ha un 12° livello (1°, 3°, 6°, 9°, 12°, SRD); Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19).
+> Talenti: sei, di cui cinque a scelta (quanti ne ha un 12° livello: 1°, 3°, 6°, 9°, 12°, SRD) più Resistenza Fisica; Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19).
 > <!-- storico: fino al 2026-11-19 «Non SRD (DM 2026-10-18, vince la versione più forte): Tiro in Corsa resta, con Mobilità aggiunta come suo prerequisito SRD», due talenti oltre il conto -->
-> PF1e: il ranger del 12° ha nove talenti (sei di livello e tre di stile), e i suoi sette ci stanno: in PF1e la scheda è legale. Il terzo nemico prescelto e i
+> PF1e: il ranger del 12° ha nove talenti (sei di livello e tre di stile), e i suoi sei ci stanno: in PF1e la scheda è legale. Il terzo nemico prescelto e i
 > bonus +6/+4/+2 vengono dall'Esploratrice dei Picchi, classe non dell'SRD
 > [Private source — classe della campagna]. Restano come la scheda li dà.
 > Il bonus vale a colpire e ai danni: è la lettura di PF1e (Ranger, Favored
@@ -895,7 +895,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Base:** +8 [INFERRED: Runecaster 3 non in cache; Chierico 9 SRD = +6]; 
 **Lotta:** +11
 **Attacco:** *Martello da Guerra Sacro +2* +13/+8 in mischia (1d8+5)
-**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus; danni 2d6+11), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min), Controllo Pietra.
+**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus; danni 2d6+11), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min) `[INFERRED — A quali tiri vale la Benedizione di Massa?; base: capacità non dell'SRD]`. Controllo Pietra: tolto dalla scheda, nessun effetto definito.
 **Incantesimi da Chierico (CL 12°; 6/7+1/6+1/5+1/4+1/4+1/3+1 per giorno, con Sag 22; Domini Protezione e Terra):**
 <!-- storico: fino al 2026-11-19 Domini Guerra e Terra, Arma Focalizzata dal dominio e martello +14, Colpo Infuocato nello slot di dominio di 5° e Comunione fra gli altri; Scrivere Pergamene fra i talenti (scelta del DM sulla card del 2026-11-19) -->
 *   6° (CD 22): *Guarigione*, *Ferire*, *Barriera di Lame*, *Pelle di Pietra* (D)
@@ -966,7 +966,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Talenti:** Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare) (Arma Accurata = Weapon Finesse SRD: usa la Destrezza per il tiro per colpire; il bardo ha già la competenza nello Stocco, quindi non è il talento a dare la competenza).
 **Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Orchesco, Goblin: capisce gli ordini dell'orda entro 9 m con Ascoltare CD 15.
-**Equipaggiamento:** *Armatura di Cuoio +2* (Senza Tracce), *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Kit da Scasso Perfetto*.
+**Equipaggiamento:** *Armatura di Cuoio +2* `[INFERRED — Che effetto ha l'armatura «Senza Tracce» e vale ancora il *Kit da Scasso Perfetto*?; base: nome fuori dall'SRD; tolti dalla scheda stampabile]`, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
 
 **Tattiche di Combattimento:**
 - **Inizio Battaglia:** Buff alleati con Inspire Courage e Haste
@@ -1016,10 +1016,10 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Talenti:** Scrivere Pergamene (bonus da mago), Iniziativa Migliorata, Incantesimi Focalizzati (Invocazione), Abilità Focalizzata (Conoscenze arcane), Incantesimi Massimizzati (bonus da mago), Incantesimi Potenziati, Creare Bacchette (bonus da mago), Incantesimi Focalizzati Superiore (Invocazione), Incantesimi Rapidi (dal segreto).
 **Abilità:** Conoscenze (arcane) +26, Sapienza Magica +25, Conoscenze (storia) +23, Concentrazione +20, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
-**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, *bastone ferrato* non magico, polvere di diamante da 250 mo (*pelle di pietra*), perla da 100 mo (*identificare*).
+**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, *bastone ferrato* non magico, polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*), perla da 100 mo (*identificare*).
 
 **Incantesimi da Mago (LI 13°; 5/7/8/7/6/5/4/3 al giorno, 0°-7°; slot di base 4/4/4/4/4/3/2/1 + bonus Int 25 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello 0°-7°; nessun 8°-9°; scuole proibite Ammaliamento e Illusione):**
-*   7° (CD 26 Invocazione, 24 altre): *Palla di Fuoco Ritardata*, *Mano Stringente di Bigby*, *Palla di Fuoco* (rapida)
+*   7° (CD 26 Invocazione, 24 altre): *Palla di Fuoco Ritardata*, *Mano Stringente*, *Palla di Fuoco* (rapida)
 *   6° (CD 25/23): *Catena di Fulmini*, *Disintegrazione*, *Dissolvi Magie Superiore*, *Globo di Invulnerabilità*
 *   5° (CD 24/22): *Cono di Freddo*, *Muro di Forza*, *Muro di Pietra*, *Teletrasporto*, *Palla di Fuoco* (potenziata)
 *   4° (CD 23/21): *Muro di Fuoco*, *Tempesta di Ghiaccio*, *Pelle di Pietra*, *Porta Dimensionale*, *Scrutare*, *Dardo Incantato* (massimizzato)
@@ -1068,7 +1068,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 32 (+12 armatura, +5 scudo con Scudo Focalizzato, +1 Des, +2 deviazione, +2 naturale), contatto 13, colta alla sprovvista 31 (−2 quando lancia una sfida, tranne contro il bersaglio)
 **PF:** 114 (12d10+48)
 **TS:** Tempra +14, Riflessi +8, Volontà +10 (+2 contro veleni, incantesimi e capacità magiche)
-**Velocità:** 6m (anche in armatura pesante)
+**Velocità:** 9 m con gli *Stivali dell'Andatura e del Balzo* (6 m senza; anche in armatura pesante)
 **Attacco Base:** +12;
 **BMC:** +19; **DMC:** 32 (36 contro spingere e sbilanciare)
 **Attacco:** *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, tratto razziale dei nani), +23 in mischia (1d10+10/×3: For +7 piena, a una mano; +3 magico; +1 Arma Focalizzata nel +23)
@@ -1123,7 +1123,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 ### **MECCANICHE DI TRANSIZIONE**
 
 **SESSIONE 3: IL PASSAGGIO DEL TESTIMONE**
-Nel momento culminante della Sessione 3, i PNG giocabili si dissolvono, trasferendo un bonus permanente ai veri PG (i Rumbling Stones), che emergono da una sfera di metallo fuso.
+Alla fine della Sessione 3 i giocatori lasciano i pregen e riprendono i veri PG (i Rumbling Stones) con la chiusura del salto del Rubino (`ARC08-15`, Pagina DM, Handout 0). <!-- storico: fino al 2026-11-30 «i PNG giocabili si dissolvono, trasferendo un bonus permanente ai veri PG, che emergono da una sfera di metallo fuso» -->
 *   **Da Borin → PG Guerriero:** +2 bonus morale permanente ai tiri per colpire con armi naniche.
 *   **Da Dara → PG Druido/Ranger:** +4 bonus di competenza a Sopravvivenza e Osservare in ambienti montani.
 *   **Da Harbek → PG Monaco/Paladino:** +2 bonus sacro alla CA quando difende un alleato.
@@ -3008,14 +3008,14 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Abilità Principali:**
     *   **Nemico Prescelto:** +6 a colpire e ai danni contro gli Orchi, +4 contro i Giganti, +2 contro i Draghi.
     *   **Munizioni Speciali:** Usa le frecce anatema/ricercanti contro i bersagli giusti.
-    *   **Comando Balestrieri:** Con un'azione, dai +4 al tiro per colpire a un'unità di balestrieri.
+    *   **Comando Balestrieri:** Con un'azione, dai +4 al tiro per colpire a un'unità di tiratori.
 *   **Tattica:** Trova una posizione sopraelevata, elimina i comandanti e i maghi nemici, usa la tua conoscenza del terreno per preparare imboscate.
 
 **Scheda 3: HARBEK RUNAFORTE, Custode dell'Ultima Runa (Chierico/Sacerdote delle Rune)**
 *   **Ruolo:** Guaritore, supporto divino, controllo del campo di battaglia.
 *   **Statistiche Chiave:** PF 114, CA 22, Incantesimi (CL 12°)
 *   **Abilità Principali:**
-    *   **Guarigione:** Hai potenti incantesimi di cura (*Guarigione*, *Cura Ferite di Massa*). Usali per salvare i leader.
+    *   **Guarigione:** Hai potenti incantesimi di cura (*Guarigione*, *Cura Ferite Leggere di Massa*). Usali per salvare i leader.
     *   **Incantesimi di Battaglia:** *Potere Divino* e *Preghiera* sono i tuoi migliori amici. *Colpo Infuocato* per i gruppi.
     *   **Rune di Potere (3/giorno):** Benedici le armi dei tuoi compagni prima dello scontro.
 *   **Tattica:** Rimani dietro la linea principale, mantieni i buff attivi, scatena la furia di Moradin sui nemici e sii pronto a salvare chi sta per cadere.
@@ -3098,7 +3098,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Iniziativa** | +1 | Des +1 |
 | **Velocità** | 6m | |
 | **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
-| **Attacco Base** | +13 | |
+| **Attacco Base** | +13 | Lotta +18 |
 | **Attacco Melee**| **+21/+16/+11** | *Martello da Guerra degli Avi +2* (1d8+9, critico x3) |
 | **For** 20, **Des** 13, **Cos** 20, **Int** 10, **Sag** 10, **Car** 12 | | |
 
@@ -3128,8 +3128,8 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +11 | |
-| **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 33 m (49,5 m con Tiro Lontano), −2 per ogni incremento in più; le Frecce +2 non si sommano al +3 dell'arco |
+| **Attacco Base** | +11 | Lotta +14 |
+| **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −2 per ogni incremento in più; le Frecce +2 non si sommano al +3 dell'arco |
 | **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
 
 **ABILITÀ PRINCIPALI:**
@@ -3159,7 +3159,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Iniziativa** | +1 | Des +1 |
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
-| **Attacco Base** | +8 | |
+| **Attacco Base** | +8 | Lotta +11 |
 | **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5, critico x3) |
 | **Incantesimi al giorno** | 0° 6 · 1° 8 · 2° 7 · 3° 6 · 4° 5 · 5° 5 · 6° 4 | Incantatore di 12° livello, Saggezza 22, un incantesimo di dominio per livello; CD 16 + livello |
 | **Caratteristiche** | For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 | |
@@ -3192,7 +3192,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +8 | |
+| **Attacco Base** | +8 | Lotta +10 |
 | **Attacco Melee** | **+13/+8** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
@@ -3211,7 +3211,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Equipaggiamento:** *Armatura di Cuoio +2* (*Senza Tracce*), *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Kit da Scasso Perfetto*.
+**Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
 
 ---
 
@@ -3229,7 +3229,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Iniziativa** | +6 | Des +2, Iniziativa Migliorata +4 |
 | **Velocità** | 6m | |
 | **TS** | Temp **+11**, Rifl **+9**, Vol **+14** | +2 contro incantesimi e veleni; Mantello della Resistenza +3 incluso |
-| **Attacco Base** | +6 | |
+| **Attacco Base** | +6 | Lotta +5 |
 | **Attacco Melee** | **+5/+0** | *bastone ferrato* non magico (1d6−1) |
 | **For** 8, **Des** 14, **Cos** 18, **Int** 25, **Sag** 12, **Car** 6 | | |
 
@@ -3244,7 +3244,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Sapere (+10):** come la conoscenza bardica, su leggende, persone e luoghi.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*) e una perla da 100 mo (*identificare*).
+**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 
 ---
 
@@ -3260,9 +3260,9 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **114** | |
 | **CA** | **32** | (10 + 12 armatura completa +3 [PF1e: base +9] + 5 scudo pesante d'acciaio +2 e Scudo Focalizzato [base +2, +2, +1] + 1 Des + 2 deviazione + 2 naturale). Contatto 13, colto alla sprovvista 31 |
 | **Iniziativa** | +5 | Des +1, Iniziativa Migliorata +4 |
-| **Velocità** | 6m | 9 m con gli *Stivali dell'Andatura e del Balzo* |
+| **Velocità** | 9 m | 6 m senza gli *Stivali dell'Andatura e del Balzo* |
 | **TS** | Temp **+14**, Rifl **+8**, Vol **+10** | +2 contro veleni, incantesimi e capacità magiche |
-| **Attacco Base** | +12 | |
+| **Attacco Base** | +12 | BMC +19, DMC 32 (36 contro spingere e sbilanciare) |
 | **Attacco Melee** | **+23/+18/+13** | *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, tratto razziale dei nani), 1d10+10 critico ×3 |
 | **For** 24, **Des** 12, **Cos** 16, **Int** 10, **Sag** 12, **Car** 14 | | |
 
