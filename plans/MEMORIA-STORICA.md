@@ -5391,10 +5391,10 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `validate_booklets.py` 23 manifest ok, `validate_state.py` ok, pre-push 61 passi.
 - **Questioni aperte:** Multiattack di Durik; DES nella CA dell'Avatar (+0 o −1); DV 13 nella CD del Travolgere; i numeri dell'Avatar in SPECCHIETTO r.22-30 e Semi Eterni r.64 non sono verificati; eccezione «due Treant all'alba» mancante in DEF-3. Numero MS provvisorio: si rinumera al riallineo se main lo ha preso.
 
-### MS-???? · 2026-12-12 · R-225: correzioni della lettura a freddo di DEF-4, con le misure lasciate senza fonte
+### MS-0449 · 2026-12-12 · R-225: correzioni della lettura a freddo di DEF-4, con le misure lasciate senza fonte
 
 - **Data:** 2026-12-12
-- **PR:** da aprire (ramo `claude/r225-correzioni-def4-1212`, non ancora in PR)
+- **PR:** #885
 - **ADR:** ADR-0050
 - **Nodo:** R-225
 - **Temi:** def-4 volo round tenda mura brynja scorte atto-iv salto-dm booklet lettura-a-freddo

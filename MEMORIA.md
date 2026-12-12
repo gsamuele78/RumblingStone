@@ -88,6 +88,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, l'Avatar della Radice di Hella senza i Guanti (For 22, +14, 2d6+6), Duri… | Restano INFERRED il Multiattack di Durik e la DES della CA dell'Avatar; soglia di fuga, oggetti al salto e livello di Hella aspettano Jfs. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, correzioni della lettura a freddo di DEF-4 (volo a 10 round al minuto, t… | Corretti i numeri; orologio della notte (tacca), colpo di Hobgoblin, soglia di fuga e Presenza non toccati, aspettano fonte o card. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-261, gli attacchi naturali del mezzo-immondo si sommano a quelli della base | Il segugio infernale mezzo-immondo si verifica sugli attacchi: non verificabili 103 → 100 voci, violazioni 0 prima e dopo, schede RHoD invariate. I dadi del mo… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, `--serve-readme` guarda anche la coda dell'auto-merge | La prima prova del dispatch (corsa 48918646588) ha girato e ha ceduto a #867 in auto-merge: il lancio era sprecato. Ora `--serve-readme` esce 3 con una PR in a… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-256, il ruolo di Azarr Kul dichiarato nella scheda (regressione della #853: v… | Il ruolo del catalogo era indovinato dalle parole chiave dei primi 500 caratteri e la riga `ca-dettaglio` lo aveva spostato. Ora `**Role**: villain` è scritto… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-255, le voci della CA scritte in cinque schede del Bestiario e il lettore del… | Richiesta di Jfs dell'11/12 sui limiti del validatore, causa D. Le voci erano già nel corpo delle schede (Salvatore, Sonjak, Xal'thor, Conte Valerius) o nella… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 448 voci, l'ultima MS-0448 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 449 voci, l'ultima MS-0449 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
