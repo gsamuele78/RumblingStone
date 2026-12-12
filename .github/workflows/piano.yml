@@ -5,8 +5,14 @@ name: Piano
 #    quel nodo (regole 8 e 10); il blocco del README non si controlla più qui;
 #  - al merge su main: se il corpo dice «Chiude: sì» apre una PR che mette [x] e
 #    il Visto sul nodo, una alla volta e dopo i nodi da cui dipende (R-142);
-#  - al merge su main, il job «readme» riallinea il blocco del README con una sola
-#    PR a ramo fisso (R-142);
+#  - ogni tre ore (cron «23 */3»), il job «readme» riallinea il blocco del README con
+#    una sola PR a ramo fisso (R-142), solo con la coda vuota e main fermo da 20 minuti
+#    (R-243); il cron del README non fa partire «turno», «lunedi» e «promozioni»;
+#  - R-259: GitHub fa partire queste corse schedule con 12-17 ore di ritardo (misura del
+#    7-12/12), così il riallineo lo lancia anche il giro dei 20 minuti, quando
+#    `piano_corse.py --serve-readme` dice di sì, con un dispatch che fa girare solo «readme»:
+#    workflow_dispatch con `job=readme` oppure repository_dispatch `piano-readme`. Il cron
+#    resta come rete di sicurezza;
 #  - il lunedì: riconciliazione con git, nodi oltre soglia e misura del
 #    mese, nel riepilogo del job e in un commento della issue «Stato del piano»;
 #  - ogni giorno, la promozione dei canali (ADR-0099): chi è pronto a
@@ -34,7 +40,19 @@ on:
     - cron: "43 6 * * *"
     - cron: "11 8 * * *"
     - cron: "29 10 * * *"
+    # R-243: il riallineo del README, a finestre e non a ogni merge. La stringa è
+    # confrontata con github.event.schedule nei job «readme» e «turno»: cambiarla in tre posti.
+    - cron: "23 */3 * * *"
   workflow_dispatch:
+    inputs:
+      job:
+        description: "tutti: readme e turno; readme: solo il blocco del README (R-259)"
+        type: choice
+        options: [tutti, readme]
+        default: tutti
+  # R-259: il giro dei 20 minuti lancia il solo riallineo anche da qui (event_type piano-readme).
+  repository_dispatch:
+    types: [piano-readme]
 
 permissions:
   contents: read
@@ -207,11 +225,48 @@ jobs:
             git checkout -q -b "$ramo"
             git commit -qam "Piano: Visto di $nodo dalla PR #$pr" -m "Nodo: $nodo"
             git push origin "$ramo"
-            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: Visto di $nodo (PR #$pr)" \
-              -f head="$ramo" -f base=main -F draft=true \
-              -f body="Generata dall'azione Piano al merge della #$pr. Mette [x] e il Visto su $nodo. Il README lo riallinea il job «readme» dopo il merge.
+            # I criteri lanciano pytest e gli script del repo: senza le dipendenze di sviluppo
+            # (come in ci.yml e nel job «Registro, README e nodo della PR») ogni criterio
+            # risulta fallito e la percentuale esce 0%, come nel Visto di R-255 (#854).
+            # Si installano una volta sola, e solo quando un Visto si scrive davvero.
+            if [ ! -f "$RUNNER_TEMP/dipendenze-ok" ]; then
+              pip install "uv==0.11.32" >/dev/null && uv pip install --system -r requirements-dev.txt >/dev/null \
+                && npm install --prefix "$RUNNER_TEMP/bats" bats@1.13.0 >/dev/null \
+                && touch "$RUNNER_TEMP/dipendenze-ok" \
+                || echo "Dipendenze dei criteri non installate: la percentuale del Visto di $nodo non si calcola." | tee -a "$GITHUB_STEP_SUMMARY"
+              export PATH="$RUNNER_TEMP/bats/node_modules/.bin:$PATH"
+            fi
+            # Il blocco Stato lo stampa `dichiara` (percentuale e k/n calcolati). Se non si
+            # calcola non si inventa una percentuale: il corpo resta senza blocco, il controllo
+            # del corpo fallisce e si vede.
+            statoblocco=$(python3 scripts/stato_compito.py dichiara "$nodo" --momento fine --esegui \
+              --fatto "Visto dalla PR #$pr" --in-corso niente --resta niente --bloccato niente 2>/dev/null || true)
+            if ! printf '%s\n' "$statoblocco" | head -1 | grep -qE '^Stato: R-[0-9]+ · [0-9]+% \([0-9]+/[0-9]+ criteri'; then
+              echo "Stato di $nodo non calcolato: il corpo della PR del Visto esce senza blocco Stato." | tee -a "$GITHUB_STEP_SUMMARY"
+              statoblocco="Stato: da calcolare (il job non è riuscito a eseguire i criteri di $nodo)"
+            fi
+            corpo="## Cosa fa
+          Scrive il Visto di $nodo nel piano: il nodo passa a [x] con riferimento alla PR #$pr.
 
-          Nodo: $nodo"
+          ## Perché
+          La PR #$pr è l'ultima che ne ha reso veri i criteri. Generata dall'azione Piano al merge; il README lo riallinea il job «readme» dopo il merge.
+
+          ## Parte del progetto
+          Piano di ripresa orchestrata (ADR-0161), catena dei Visti.
+
+          ## Come si verifica
+          \`python3 scripts/piano_ripresa.py --check\` esce senza errori.
+
+          ## Rischi e limiti
+          Cambia solo il piano.
+
+          ---
+          Nodo: $nodo
+          Chiude: sì
+
+          $statoblocco"
+            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: Visto di $nodo (PR #$pr)" \
+              -f head="$ramo" -f base=main -F draft=true -f body="$corpo"
             if [ "$CON_APP" != "true" ]; then
               gh workflow run ci.yml --ref "$ramo" </dev/null \
                 && echo "Senza token dell'App ho lanciato ci.yml sul ramo $ramo: i controlli richiesti partono, ma imposta PIANO_APP_ID e PIANO_APP_PRIVATE_KEY (docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md)." | tee -a "$GITHUB_STEP_SUMMARY" \
@@ -226,7 +281,10 @@ jobs:
     # R-142: il blocco piano:inizio/fine cambia a ogni Visto e a ogni promozione. Lo scrive
     # un solo job, su main, con una sola PR a ramo fisso (come il gestore degli ADR
     # prenotati prende il numero): niente conflitti fra PR parallele.
-    if: github.event_name == 'push' && vars.PIANO_OFF != '1'
+    # R-243 (correzione dell'11/12): non più a ogni push su main, che con 50 merge al giorno
+    # dava 15 riallinei uniti, ma ogni tre ore e solo con main fermo; a mano, sempre.
+    # R-259: anche dal giro, con repository_dispatch «piano-readme», che passa dalla quiete.
+    if: (github.event.schedule == '23 */3 * * *' || github.event_name == 'workflow_dispatch' || (github.event_name == 'repository_dispatch' && github.event.action == 'piano-readme')) && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     environment: piano
     concurrency:
@@ -254,9 +312,29 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
         run: |
+          # R-243: con main in movimento (ultimo commit da meno di 20 minuti) il riallineo
+          # aspetta la corsa seguente; un lancio a mano non aspetta.
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            rc=0
+            python3 scripts/piano_corse.py --quiete-readme --minuti 20 > "$RUNNER_TEMP/quiete-readme.txt" || rc=$?
+            cat "$RUNNER_TEMP/quiete-readme.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$rc" = "3" ] && exit 0
+          fi
           python3 scripts/piano_ripresa.py --aggiorna-readme
           if git diff --quiet; then
             echo "Il blocco del README è già allineato." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # R-243: con una PR in auto-merge il riallineo aspetta (uscita 3, non errore): la corsa
+          # seguente del cron scrive il blocco di tutte in una volta.
+          rc=0
+          python3 scripts/piano_corse.py --coda-readme > "$RUNNER_TEMP/coda-readme.txt" || rc=$?
+          cat "$RUNNER_TEMP/coda-readme.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" = "3" ]; then
+            # Il riallineo già aperto perde l'auto-merge anche qui: il workflow cede non parte
+            # se la PR in coda è in conflitto o ha attivato l'auto-merge con GITHUB_TOKEN.
+            v=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:piano/readme" --jq '.[0] | select(.auto_merge != null) | .number' || true)
+            [ -n "$v" ] && { gh pr merge "$v" --disable-auto --repo "$GITHUB_REPOSITORY" || true; }
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -275,12 +353,20 @@ jobs:
           fi
           gh pr merge "$n" --auto --squash --repo "$GITHUB_REPOSITORY" \
             || echo "Auto-merge non attivato sulla PR #$n: la unisce il coordinatore." | tee -a "$GITHUB_STEP_SUMMARY"
+          # R-243: se nel frattempo una PR è entrata in auto-merge, il riallineo cede subito
+          # (lo stesso fa piano-readme-cede.yml quando la PR entra in coda dopo).
+          if ! python3 scripts/piano_corse.py --coda-readme >/dev/null; then
+            gh pr merge "$n" --disable-auto --repo "$GITHUB_REPOSITORY" \
+              && echo "Una PR è entrata in coda durante il riallineo: la #$n aspetta." | tee -a "$GITHUB_STEP_SUMMARY" || true
+          fi
 
   turno:
     name: Turno delle corse programmate
     # R-157: con un lancio a mano entrambi i job passano; con il cron passa solo
     # quello che oggi non ha ancora una corsa riuscita su main (e «lunedi» solo di lunedì).
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    # R-243: il cron del README («23 */3») non conta come tentativo del turno.
+    # R-259: nemmeno il dispatch con job=readme, né repository_dispatch (che qui non entra).
+    if: ((github.event_name == 'workflow_dispatch' && inputs.job != 'readme') || (github.event_name == 'schedule' && github.event.schedule != '23 */3 * * *')) && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -345,6 +431,9 @@ jobs:
             echo
             echo "### Riga del mese per il CHANGELOG"
             python3 scripts/piano_ripresa.py --misura-mensile
+            echo
+            echo "### Collocazioni automatiche (R-139)"
+            python3 scripts/piano_ripresa.py --colloca-esiti
             echo
             echo "### Messaggi di rientro"
             python3 scripts/piano_ripresa.py --rientro

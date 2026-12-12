@@ -48,9 +48,14 @@ class TestDati(unittest.TestCase):
         self.m = S.dati("pf1e", "creature.costruzione")["movimento"]
 
     def test_razze_armature_e_ridotta(self):
-        self.assertEqual(self.m["razze"], {"dwarf": 20, "elf": 30, "gnome": 20, "half-elf": 30, "halfling": 20,
-                                           "half-orc": 30, "human": 30})
-        self.assertEqual(self.m["non_rallenta"], ["dwarf"])
+        core = {"dwarf": 20, "elf": 30, "gnome": 20, "half-elf": 30, "halfling": 20, "half-orc": 30, "human": 30}
+        self.assertEqual({k: v for k, v in self.m["razze"].items() if k in core}, core)
+        # R-225: le 29 razze dell'Advanced Race Guide (Svirfneblin: 20 dal «Base Speed» Slow della scheda di razza, R-252)
+        self.assertEqual((self.m["razze"]["merfolk"], self.m["razze"]["oread"], self.m["razze"]["drow"]), (5, 20, 30))
+        self.assertEqual(self.m["razze"]["svirfneblin"], 20)
+        self.assertNotIn("svirfneblin", self.m["non_rallenta"])
+        self.assertEqual(len(self.m["razze"]), 36)
+        self.assertEqual(self.m["non_rallenta"], ["duergar", "dwarf", "merfolk", "oread"])
         a = self.m["armature"]
         self.assertEqual((a["hide"], a["chain shirt"]), ({"ca": 4, "des_max": 4, "categoria": "media"},
                                                           {"ca": 4, "des_max": 4, "categoria": "leggera"}))
@@ -91,11 +96,11 @@ class TestVelocitaPF1e(unittest.TestCase):
         m = {"classe": "Monk 9", "dadi": "9d8+18"}
         self.assertEqual(giudica("18 m", **m), ([], []))
         # PRD, «Weapon and Armor Proficiency»: «wearing armor, using a shield…» perde la velocità (`scudo_toglie`).
-        # La tabella degli scudi PF1e ha solo i nomi inglesi del PRD, con la virgola («shield, heavy steel»), che la
-        # riga della CA non sa leggere: lo scudo nominato si dichiara un dubbio.
-        # uno scudo con un nome che la tabella PF1e non ha (solo l'inglese del PRD) è un dubbio, non una violazione
-        v, n = giudica("18 m", ca="+2 scudo pesante, +1 Des", **m)
-        self.assertEqual((v, len(n)), ([], 1))
+        # R-246: la riga della CA legge anche i nomi PF1e degli scudi («shield, heavy steel» con la virgola,
+        # «heavy steel shield», «scudo pesante di acciaio»): il monaco con lo scudo perde la velocità
+        self.assertEqual(giudica("18 m", ca="+2 scudo pesante di acciaio, +1 Des", **m), ([(30, 60)], []))
+        self.assertEqual(giudica("9 m", ca="+2 heavy steel shield, +1 Des", **m), ([], []))
+        self.assertEqual(giudica("9 m", ca="+2 shield, heavy steel, +1 Des", **m), ([], []))
         self.assertEqual(giudica("9 m", ca="+4 chain shirt, +1 Des", **m), ([], []))
 
     def test_il_barbaro(self):
@@ -111,6 +116,19 @@ class TestVelocitaPF1e(unittest.TestCase):
         self.assertIn("senza dire quale", n[0])
         # la velocità piena con quella CA non si può dire sbagliata: il dubbio c'è lo stesso solo se è ridotta
         self.assertEqual(giudica("9 m", ca="+11 armatura, +3 scudo, +1 deviazione"), ([], []))
+
+
+class TestSenzaVelocitaATerra(unittest.TestCase):
+    """R-247: le creature del PRD con solo volo o nuoto non hanno `vel`, e la scheda resta non verificabile."""
+
+    def test_le_70_creature_senza_vel_sono_quelle_che_non_camminano(self):
+        base = S.dati("pf1e", "creature.base")["creature_base"]
+        senza = sorted(k for k, v in base.items() if "vel" not in v)
+        self.assertEqual(len(senza), 70)
+        for nome in ("shadow", "wraith", "shark", "whale", "elemental, air, large"):
+            self.assertIn(nome, senza)
+        for nome in ("aboleth", "abaia"):                    # chi cammina ha la sua velocità
+            self.assertIn("vel", base[nome])
 
 
 if __name__ == "__main__":
