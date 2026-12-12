@@ -5425,3 +5425,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Temi:** mappa-m7b argani fosse cortile-interno discesa-drago griglia
 - **Origine:** thread «Fare la tattica del re e chiarire il salto» (R-225), lettura a freddo di DEF-4
 - **Testo:** La mappa M7-B del cortile interno porta fosse, argani e Durik in griglia (fosse C-E 9-11, T-V 9-11, N-P 14-16; argani D10, U10, O15; Durik U16) in DEF-4 App. D, nel master delle mappe, nel contratto JSON e negli SVG; la legenda dice «quota = 19,5 m - 6,5 m x vittorie (13 / 6,5 / a terra)». Misure: validate_maps ok (73 SVG, 47 master), qualità del cortile 98, pytest sulle mappe 230 passed. Limiti aperti: 🏗 vale gru e argano (ambiguo); anello M15 e baliste B1-B3 senza simbolo; balista «a 12 m» non decisa (card solo se tocca lunedì); il PNG tracciato è un artefatto locale.
+
+### MS-0452 · 2026-12-12 · R-225: il voto cieco SCHEDA-2 di Jfs applicato nella Scena 13 di DEF-4
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0093, ADR-0118
+- **Nodo:** R-225
+- **Temi:** voto-cieco scheda-2 scena-13 chiusa-moradin caduta corpo-nuovo refusi booklet
+- **Origine:** voto cieco SCHEDA-2 (ponte ARC07-ARC08, 25/11/2026), risposte di Jfs del 12/12/2026
+- **Testo:** Nella Scena 13 di DEF-4 entrano i testi di Jfs: la chiusa di Moradin («l'incudine, 3 di 3: la voce»), i tre box della caduta e i quattro del corpo nuovo (Thorik, Tordek, Hella, Artemis, «testo 1» della scheda). La prosa è canone di Jfs: corretti solo refusi e punteggiatura (`>>` chiuso con `»`, «mure» in «mura», «ad circa» in «a circa», «Il il» in «Il», «cosi» in «così», virgola in «più rosso, ognuno ha un colore suo»). Le sei gemme e la regia dei dieci passi non sono toccate. Allineati l'apparato (indice dei read-aloud), l'estratto del box di Moradin in `PROMPT-IMMAGINI-07ILP.md` e i quattro booklet che contengono la scena (resurrezione, duello e rubino, notte e alba, volume mille anni), HTML e hb.md rigenerati. Misure: `validate_prosa` nessun tic oltre soglia, `validate_lingua` nessun refuso, `validate_booklets` ok; `cricchetto_prosa` segnala `metratura_nella_voce_narrante` 0 in 1 per «a circa 100 metri di altezza» (box 2 della caduta).
+- **Questioni aperte:** per Jfs, nessuna applicata. Metratura nel box: «100 metri» resta o diventa una scala per paragone, e il cricchetto della CI la boccia finché resta. Ritocchi proposti: «una incudine» in «un'incudine»; «incudine» ripetuta nella chiusa di Moradin, nella caduta (2 di 3) e in Thorik; «iniziando a pulsare» e «inizia a cambiare» a distanza di poche righe; «la luce e la sua forza ardente vi ingloba» (soggetto doppio, verbo singolare); virgola dopo «Poi sospinti a circa 100 metri di altezza»; «Te ti tiene» (Artemis) senza virgola dopo «Te»; «Ti tiene su un muro» (Tordek) ambiguo; «il fuoco del Rubino è speso» ripetuto con «il potere della gemma rossa»; box 1 della caduta a 12 righe e box 3 a 11 (al tetto).
