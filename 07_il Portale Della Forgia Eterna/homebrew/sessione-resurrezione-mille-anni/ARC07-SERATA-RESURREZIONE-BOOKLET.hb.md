@@ -3653,8 +3653,8 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > tabella «Dalla notte», le tre vie e la tabella dei successi (5 min) · Scena 11, la scheda d'entrata,
 > il giro round per round, «Chi sceglie» e le corde, con l'Appendice A.1-bis,
 > il Vecchio che si usa stasera, e le wyvern di A.6 (15 min). Il resto si apre quando serve. Gli scontri possibili per strada
-> (pattuglia, lupi, sciamani) hanno le statistiche in Appendice A.6. Ci si ferma sull'esito del duello, prima
-> della Scena 12. Al tavolo sono circa tre ore; la
+> (pattuglia, lupi, sciamani) hanno le statistiche in Appendice A.6. Dopo l'esito del duello la serata continua
+> col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis). Al tavolo sono circa tre ore; la
 > regia della serata, nel suo booklet, dice dove tagliare. Il resto del master
 > (Atto I, la fortezza, il banco) è già giocato: lo apri solo se ti chiedono
 > qualcosa.
@@ -3766,7 +3766,7 @@ Benedizioni ci sono ancora.
   di notte attraverso il corno, o usa un epiteto.
   Fra un turno e l'altro sta a 19,5 m di quota col Vecchio, a più di 18 m da tutti i PG; a circa 15 m con l'Adulto (Scena 11, «La passata, il nome,
   la prima paura»).
-- ***Fluttuare*** **una volta sola**, a ⅓ dei pf: è la prima paura. Se Balvar è morto, a metà dei pf.
+- ***Fluttuare*** **una volta sola**, a ⅓ dei pf: è la prima paura. Con Balvar morto la soglia non si sposta: resta ⅓, 112 pf.
   ***Oscurità*** **una volta sola**, per coprire la fuga verso le paludi.
 - **Dal round 2, due wyvern** (Appendice A.6) su chi tiene la corda e su chi
   vola. Fuggono quando il drago fugge o muore. Il duello è EL 17 col Vecchio,
@@ -6694,7 +6694,7 @@ successo in più o in meno, si applica allo stesso modo.
 **In tre righe**
 - **Succede**: Skullcrusher il Nero cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena.
 - **Chi vuole cosa**: il drago vuole vincere davanti all'orda, perché per lui il potere è quello che gli altri hanno visto; Re Thorek I è nel cortile con i PG.
-- **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); con l'esito la serata si ferma, prima della Scena 12.
+- **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); dopo l'esito la serata continua col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis).
 
 **Dopo il barile**. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno
@@ -6805,7 +6805,7 @@ Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
   round 1 tirano con le balestre; dal round 2 attaccano in fila. Il re non le
   mette mai sulla linea del soffio. I balestrieri restano sul camminamento nord.
 - **Quale aggancio vale.** Con il re in campo vale il congegno degli argani di
-  A.5: agganciato, il drago resta sotto i 6 m finché i cavi tengono. Senza il
+  A.5: agganciato, il drago non sale oltre il tetto dei cavi (19,5 m, meno 6,5 m per argano vinto) finché i cavi tengono. Senza il
   re valgono le corde del cortile, che lo tengono a terra un round.
   I due congegni non si sommano.
 
@@ -6954,8 +6954,7 @@ quello che cambia davvero.
 - **La Catena, in ogni round.** Se i PG sanno della runa (Scena 7), leggerla
   sulla scaglia è un'azione di movimento entro 9 m, e colpirla è un attacco
   contro **CA 47** col Vecchio (in pratica il 20 naturale) e **41** con l'Adulto: la CA con l'armatura magica, 43 o 37, più 4 perché il bersaglio è piccolo; la runa è sotto la scaglia, e un attacco di contatto non la raggiunge: il primo colpo a segno la spezza, e il drago se ne va. Se
-  Balvar è morto prima dell'alba, il drago combatte a **−2** e fugge a metà pf;
-  con la fuga si sposta tutta la soglia, prima paura e due colpi compresi.
+  Balvar è morto prima dell'alba, il drago combatte a **−2** e fugge alla soglia di sempre, 112 pf: prima paura e due colpi compresi non si spostano.
 
 **Quando qualcuno la legge**, la prima volta:
 
@@ -7010,14 +7009,14 @@ quello che cambia davvero.
   colpi del drago lo mettono a terra, stabile, e uno solo se è già a 8 pf
   (Scena 10). Il Rubino lo ricorda come il
   giorno in cui il re è caduto.
-  ⚠ Ora il re ha una scheda, in A.5: 143 pf, 173 con gli incantesimi di
-  Brynja, e due morsi non lo fermano. Fino alla scelta del DM vale il canone
-  com'è scritto qui sopra; la card è in A.5, «Le card aperte di A.5», n. 14.
+  Il re ha una scheda, in A.5: 143 pf, 173 con gli incantesimi di Brynja.
+  Per la scena vale G2-08 come regola di scena
+  (A.5, «Le card aperte di A.5», n. 14, chiusa).
 - **La sfida del re**. Se il DM porta il re in
   campo, il re esce come esca: posizioni, momento, guardie e round stanno in
   «Ordine di scena col re». Le tre baliste con gli argani aspettano nelle
   fosse coperte del cortile (M7-B, A.5). Quando il drago picchia sul re, i
-  rampini lo agganciano e i cavi lo tengono sotto i 6 m: niente più passate.
+  rampini lo agganciano e i cavi lo tengono sotto il tetto dei cavi (19,5 m, meno 6,5 m per argano vinto: 13 m, 6,5 m, a terra con tre): niente più passate.
   La scheda del re, quella di Brynja, il congegno e i numeri round per round
   sono in A.5. Che cosa possono i PG che volano o saltano: «PG che volano o
   saltano», più sotto. I due box qui sotto sono la versione 3, scelta dal DM.
@@ -7055,7 +7054,7 @@ quello che cambia davvero.
   colpisce con l'attacco preparato «quando picchia» (**+27** contro il drago, A.5).
   Il re aspetta in L13 della griglia M7-B, non sopra il pozzo.
 - **Il grido è in una lingua inventata.** «Drakh gorûn» è nanico inventato per
-  questa scena, ed è provvisorio (A.5, card 13). La prima volta che il re lo
+  questa scena, ed è il comando in nanico, segnale degli argani solo alla picchiata (A.5, card 13, chiusa). La prima volta che il re lo
   grida, il DM non dice che cos'è: i giocatori lo capiscono da quello che
   vedono, gli argani che tirano. Se il tavolo o il DM non lo vogliono, il re grida in
   italiano: *«Agli argani!»*.
@@ -7217,6 +7216,8 @@ non ce ne sono di nuovi.
 Tordek è al 13° livello (Guerriero 4, Monaco 9).
 Con questo livello l'arma resta sotto i 19,5 m.
 
+**Nella serata di ripresa**: Tordek parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro. Fa quello che la tabella qui sopra e «Chi non vola» già gli danno, Salto Fiammeggiante compreso (3 al giorno, 6-8 punti); non c'è nessuna regola nuova. 
+
 #### 🪂 Chi non vola — cosa fa nei round in quota
 
 Il drago resta in cielo dai round 2-3, e la domanda del tavolo arriverà: *«e io
@@ -7292,8 +7293,8 @@ aspetta. È il momento più grosso della campagna finora: non riempirlo tu.]`
    fragile (fugge sotto 137 pf invece di 112, come nella tabella B4) (B4).
 **Le soglie**: a ⅓ dei pf fugge al suo turno, a meno che nel round
 prima abbia subito almeno due colpi (allora resta un round ancora). Se Balvar è
-morto si sposta tutta la soglia a **metà** pf, circa 168 col Vecchio e 149 con
-l'Adulto: la prima paura, il round fermo in aria e i due colpi. Se il
+morto la soglia non si sposta: resta ⅓, circa 112 col Vecchio e 99 con l'Adulto,
+con la prima paura, il round fermo in aria e i due colpi. Se il
 drago fugge lì, l'esito è **FERITO GRAVE**.
 *Registra esito + N ferite + se Aegis Fang colpì in volo.*
 
@@ -7515,7 +7516,7 @@ a uno dei sei eroi di Hammerfist del 1372 (Borin, Dara, Harbek, Nala,
 Ragnhild, Yrsa): l'essenza di chi la sceglie entra nel corpo di quel nano, e
 ci resta per le tre serate coi pregen, da `ARC08-DEF-1` in poi. Il ritorno nei
 corpi dei PG è al Cuore della Montagna («Il Ritorno a Hammerfist», Scena 1). La regia stampabile,
-con le pietre di vetro e i tempi, è il fascicolo `SALTO-DM` della serata.
+con le pietre di vetro e i tempi, sta nel capitolo VI del booklet della serata.
 
 **La regia, in dieci passi.**
 
@@ -8351,12 +8352,12 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
   agganciato parte da 19,5 m e perde 6,5 m di tetto per argano vinto: 13 m, 6,5 m,
   a terra al terzo. Servono tutti e tre gli argani, e a parità di d20 vince il
   drago, per cui ogni round se ne può vincere uno o più (30% ciascuno).
-- **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. Nel
-  repo non c'è la scheda di una guardia reale. L'ascia da guerra nanica +1 del
+- **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. La
+  scheda è quella di A.5, Guerriero 11. L'ascia da guerra nanica +1 del
   gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno»).
-- ⚠ **Il grido degli argani.** «Drakh gorûn» è un nome provvisorio, inventato
-  per la scena. Lo grida il re quando il drago picchia, ed è il segnale per gli
-  argani.
+- **Il grido degli argani**. «Drakh gorûn»
+  è un comando in nanico: lo grida il re quando il drago picchia, ed è il segnale
+  per gli argani, solo alla picchiata (card 13, chiusa).
 
 **Le guardie reali**. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto, e dove la fonte non c'è è INFERRED.
 
@@ -8411,7 +8412,7 @@ ferite ancestrali.
 **La tattica, round per round.** Nella serata di prova il drago entra
 nella scena del re a **230 pf**: 337 meno i tre colpi di Artemis (21, 52 e
 34). I tre colpi di Tordek non contano più contro il drago: la scena del re
-parte da 230 pf. La soglia di fuga resta **112**, un
+parte da 230 pf, e la serata di ripresa comincia da lì, col duello già avanzato e tutte le posizioni com'erano: solo Tordek parte accanto a Thorik sul camminamento, con tre round suoi (sopra, «PG che volano o saltano»). La soglia di fuga resta **112**, un
 terzo di 337, quindi al drago restano 118 pf da perdere prima della paura.
 Quando il re avanza lo sceglie il DM: la regola
 attuale e la card stanno nella Scena 11, «Ordine di scena col re». La tabella
@@ -8423,7 +8424,7 @@ qui sotto conta i round da quando avanza.
 | Al corno | va da L17 a L13 e chiama il drago per nome | *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto* | *benedizione* | arriva; dal round 2 le due wyvern, su chi tiene la corda e su chi vola | — |
 | 1 | prepara un attacco «quando picchia» | — | balestre; i sergenti con *resistere all'energia* | picchia sul re e soffia: la protezione assorbe (vale al posto del round 1 della Scena 11) | le baliste tirano: 3 rampini, 90% ciascuno |
 | 2 | attacco preparato, +27 contro CA 43, 25% | *cura ferite critiche* se il re è sotto 60 pf | attacca in fila | morso sul re, o su chi lo chiama | i tre argani tirano: 30% ciascuno |
-| 3 | se il drago è a terra, attacco completo | *cura ferite leggere di massa* sulla guardia | attacca | sale fino a 6 m, o è a terra (vedi la scala) | il drago prova a rompere un cavo: 5% |
+| 3 | se il drago è a terra, attacco completo | *cura ferite leggere di massa* sulla guardia | attacca | sale fin dove arriva il tetto dei cavi (13 m, 6,5 m, o a terra: vedi la scala) | il drago prova a rompere un cavo: 5% |
 | 4 e dopo | sotto i 60 pf arretra dietro la guardia | cura, o niente | continua | a 112 pf, la prima paura (Scena 11, «Soglia») | — |
 
 La guardia fa da scudo al re, e il re non la mette mai sulla linea del

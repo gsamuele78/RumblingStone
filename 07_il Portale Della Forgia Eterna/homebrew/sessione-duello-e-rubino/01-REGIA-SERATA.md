@@ -28,7 +28,7 @@
 
 | Atto | Cosa | Master | Tre ore | Intera |
 |---|---|---|---:|---:|
-| **0** | Il box di ripartenza, i danni della deflagrazione, chi sta dove | «Dove siamo»; §1 qui | 10 | 15 |
+| **0** | Il box di ripartenza, i 230 pf, chi sta dove | «Dove siamo»; §1 qui | 10 | 15 |
 | **I** | Il duello, dal round in corso all'esito | `DEF-4` Scena 11, A.1-bis, A.6, B4 | 75 | 90 |
 | — | Pausa | | 10 | 15 |
 | **II** | Il Rituale della Forgia Eterna, i cinque momenti | `DEF-4` Scena 12 | 20 | 30 |
@@ -72,14 +72,15 @@ cosa chiedere al tavolo, dove il log tace.
 
 | | Com'è | Da chiedere o da fissare |
 |---|---|---|
+| **La partenza** | Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]`. | come si giocano i tre round di Tordek (§2, punto 0) <!-- apparato -->`[INFERRED — I tre round di Tordek si giocano prima dell'iniziativa, con gli altri fermi, o dentro l'ordine normale, uno per turno? (a) prima, gli altri fermi; (b) nell'ordine normale; (c) lo decide il DM al tavolo; base: il canone dice solo «tre round per fare altro»; state.md r.92 aggiunge «prima che si rientri nella sequenza normale», lettura del coordinatore da confermare con Jfs]`<!-- /apparato --> |
 | **I PG** | sul camminamento est, vicino al torrione di sinistra, che su M7-B è la torre est (X18, sopra la postierla); il torrione di destra è la torre nord (S04), a circa 20 m | chi vola e chi no, chi è invisibile. La balestra con la runa sta nella torre più lontana dal camminamento, la torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]` |
-| **Skullcrusher** | a circa 50 m d'altezza sopra il camminamento; il Vecchio di A.1-bis, 337 pf (nella serata di prova entra nella scena del re a **230**: 337 meno i tre colpi di Artemis), CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]` | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
+| **Skullcrusher** | a circa 50 m d'altezza sopra il camminamento; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112** `[CANONE — DM 2026-12-12, 17:32]`, CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]` | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
 | **Le viverne** | due, con lui, alla stessa quota | se hanno già attaccato: il master le fa entrare dal round 2 |
 | **Gli hobgoblin** | sulle scale e sul camminamento; una parte è passata | quanti ne restano accanto ai PG: il log non lo dice, è un numero tuo |
 | **L'ariete** | batte il portone | — |
 | **Re Thorek I** | nel cortile, alle spalle dei PG, davanti alla porta (`DEF-4` Scena 11) | i suoi pf, se la prova delle mura è già stata tirata (Scena 10, «Successi su 4») |
 | **Hrodgar e Hald** | sul camminamento est (`DEF-4` Scena 10) | — |
-| **Il round** | la deflagrazione è a segno, i danni no | il round in corso e chi deve ancora agire. Il drago non ha ancora fatto il suo primo turno: la lancia di Artemis è arrivata prima, e il suo round 1, la Presenza e poi il soffio, si gioca adesso `[CANONE — DM 2026-11-27, serata-30-11 n. 2]` |
+| **Il round** | il colpo di Artemis è già nei 230 pf | il round in corso e chi deve ancora agire. Il drago non ha ancora fatto il suo primo turno: la lancia di Artemis è arrivata prima, e il suo round 1, la Presenza e poi il soffio, si gioca adesso `[CANONE — DM 2026-11-27, serata-30-11 n. 2]` |
 | **La Presenza** | raggio 72 m, Volontà CD 26; Thorik non tira | per regola è già scattata, ma non si è tirata: si tira al primo turno del drago, quando attacca, prima di risolvere l'attacco `[CANONE — DM 2026-11-27, serata-30-11 n. 3]` `[SRD: Frightful Presence]` |
 | **La prova delle mura** | vale il ramo con Zog'tar morto: nessuna riga «Zog'tar vivo»; il boato del barile resta un successo in meno (Scena 10, «Dalla notte») | se il combattimento sul camminamento ha preso il posto della prova collettiva. Il log del 20/11 racconta un combattimento sul camminamento e non nomina né la via scelta né i successi: se la prova collettiva si tira ancora o il combattimento la sostituisce, lo decide il DM al tavolo. |
 
@@ -111,23 +112,25 @@ la riga della tenda), vale questa riga.
 
 ## §2 · Atto I — Il duello, dal round in corso
 
-**0 · I danni della deflagrazione.** Dopo il box di «Dove siamo»,
+**0 · Il colpo di Artemis è già nei 230 pf.** Dopo il box di «Dove siamo»,
 in quest'ordine:
 
-1. **La resistenza agli incantesimi**, se non è stata tirata: RI 22, e le
-   invocazioni di Artemis la subiscono come gli incantesimi (A.1-ter). Si
-   supera con d20 + livello d'incantatore di Artemis contro 22.
+1. **Non si tirano né la resistenza agli incantesimi né i danni**: i tre colpi
+   di Artemis (21, 52, 34) sono già tolti, e il drago entra a **230 pf**
+   `[CANONE — DM 2026-12-12, 19:24]`. La RD 10/magia non ferma la
+   deflagrazione, che è una capacità magica (`DEF-1`, la tabella dei danni
+   contro Terros e §8c-1). *Eldritch Spear* è *Complete Arcane*, fuori SRD, e
+   il colpo a 72 m era legale: gittata 75 m `[CANONE — DM 2026-11-21]`.
 2. **Le immagini**: non ci sono. *Immagine speculare* non è stata lanciata
-   `[CANONE GIOCATO 2026-11-20]`, e il colpo va sul drago vero.
-3. **I danni**: i dadi della deflagrazione di Artemis, 6d6 dopo il dado
-   andato a Hella al rito (regia della notte, §1). La RD 10/magia non ferma
-   la deflagrazione, che è una capacità magica (`DEF-1`, la tabella dei danni contro Terros e §8c-1).
-   *Eldritch Spear* è *Complete Arcane*, fuori SRD, e il colpo a 72 m era
-   legale: gittata 75 m `[CANONE — DM 2026-11-21]`.
-4. **Segna i pf** sulla scheda e sulla tabella della Forgia. Il colpo a segno
-   conta fra le ferite ancestrali (N, al massimo 3; B4 §1).
+   `[CANONE GIOCATO 2026-11-20]`, e il colpo è andato sul drago vero.
+3. **Segna i pf**: 230, sulla scheda e sulla tabella della Forgia. Il colpo a
+   segno conta fra le ferite ancestrali (N, al massimo 3; B4 §1).
+4. **Tordek**: parte sul camminamento, accanto a Thorik, e ha tre round suoi
+   per fare altro `[CANONE — DM 2026-12-12, 19:24]`. Fa quello che il master
+   già gli dà (`DEF-4`, «PG che volano o saltano» e «Chi non vola»), Salto
+   Fiammeggiante compreso. Gli altri restano dove sono.
 
-Descrivi il colpo in una frase tua, sul corpo del drago e non sui numeri, poi
+Descrivi il colpo già inferto in una frase tua, sul corpo del drago e non sui numeri, poi
 fissa le posizioni (§1) e tira l'iniziativa. Se il tavolo ha già un ordine
 d'iniziativa per il combattimento sul camminamento, tienilo: il drago e le
 viverne entrano dove sono. Il −2 alla prima iniziativa del duello vale solo
@@ -135,12 +138,14 @@ se il gruppo ha tenuto la breccia (Scena 10). Al primo turno del drago si gioca
 il suo round 1: la Presenza, che si tira prima di risolvere l'attacco, poi il
 soffio (§1, «Il round» e «La Presenza») `[CANONE — DM 2026-11-27, serata-30-11 n. 2]`.
 
-**1 · Le soglie, con Balvar morto.** È la riga che cambia di più stasera.
-Balvar è morto nel fuoco `[CANONE GIOCATO 2026-11-20]`: la Catena regge,
-perché le rune sopravvivono al runaio, ma il drago combatte a **−2** e fugge
-a **metà dei pf**, circa **168** su 337, invece che a un terzo (`DEF-4` Scena
-11, «La soglia»). E se fugge a metà, l'esito è **FERITO GRAVE** (Scena 11,
-«Le soglie»). Con Balvar morto si sposta tutta la soglia: a metà dei pf viene la prima paura, il drago fermo in aria per un round senza attaccare, e la clausola dei due colpi lo trattiene un round in più `[CANONE — DM 2026-11-27, serata-30-11 n. 7]`.
+**1 · Le soglie, con Balvar morto.** Balvar è morto nel fuoco
+`[CANONE GIOCATO 2026-11-20]`: la Catena regge, perché le rune sopravvivono al
+runaio, ma il drago combatte a **−2** `[CANONE — DM 2026-11-27, serata-30-11 n. 7]`.
+La soglia di fuga resta **112 pf**, un terzo di 337: da 230 ne restano **118**
+da perdere `[CANONE — DM 2026-12-12, 17:32]` <!-- storico -->(fino al 2026-12-12: a metà dei pf, circa 168)<!-- /storico -->.
+Alla soglia vengono la prima paura, il drago fermo in aria per un round senza
+attaccare, e la clausola dei due colpi che lo trattiene un round in più; l'esito
+è **FERITO GRAVE** (`DEF-4` Scena 11, «La soglia» e «Le soglie»).
 
 **2 · Il camminamento.** I PG sono sulle mura, non nel cortile: vale la riga
 «Sulle mura» di «Dove sono i PG all'alba» (Scena 11). La prima passata il
@@ -213,7 +218,7 @@ L'esito si segna con le etichette del master (Scena 11, «Esito del duello», e
 | Esito | Quando | Scena 12, la voce del rito | Il Rubino (§7) | `DEF-5` | Fauci nel 1372 (B4) |
 |---|---|---|---|---|---|
 | **UCCISO** | 0 pf | trionfo, e un imbarazzo | «nessuna pietà» | ramo luminoso | −10% pf e Presenza ridotta contro i portatori |
-| **FERITO GRAVE** | fugge alla soglia: stasera **a metà dei pf**, perché Balvar è morto | mestiere: si conta chi manca | «dovere» | ramo luminoso | perde un uso del soffio |
+| **FERITO GRAVE** | fugge alla soglia: **112 pf**, un terzo di 337 | mestiere: si conta chi manca | «dovere» | ramo luminoso | perde un uso del soffio |
 | **FUGGITO** | i PG scelgono di salvarsi o non lo intaccano; la Catena spezzata è una vittoria | sollievo con un'ombra | «vigile» | **meno luminoso** se i PG si sono ritirati o non l'hanno intaccato; luminoso se hanno spezzato la Catena | +2 iniziativa, ma fugge prima |
 | **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile: Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia/dovere»; nessuna ferita ancestrale | **meno luminoso** | nessun carry-over: Fauci a piena forza |
 
@@ -278,7 +283,7 @@ Si trascrive **sul ramo del gruppo**<!-- apparato --> (`python3 scripts/dm.py se
 
 | | Cosa | Esito |
 |---|---|---|
-| ☐ | I danni della deflagrazione d'apertura, e se la RI è stata superata | |
+| ☐ | Skullcrusher segnato a 230 pf, soglia di fuga 112 | |
 | ☐ | Duello: ucciso · ferito grave · fuggito (e perché) · vinto sporco | |
 | ☐ | Ferite ancestrali segnate (N ≤ 3), e se Aegis Fang ha colpito in volo | |
 | ☐ | La Catena: letta, detta ad alta voce, spezzata? | |

@@ -15,9 +15,8 @@
 > *L'ala si chiude a metà. Poi si riapre.*
 
 **Questa serata riprende dal colpo di Artemis** `[CANONE GIOCATO 2026-11-20]`.
-La deflagrazione con *Eldritch Spear*, da 72 m, ha colpito Skullcrusher; i
-danni non sono stati tirati. Si tirano adesso, subito dopo il box, e poi si
-va avanti con il duello (`01-REGIA-SERATA.md` §2). Poi, nell'ordine: il
+La deflagrazione con *Eldritch Spear*, da 72 m, ha colpito Skullcrusher: i
+danni sono già tolti, e il drago entra a 230 pf. Si va avanti con il duello (`01-REGIA-SERATA.md` §2). Poi, nell'ordine: il
 Rituale della Forgia Eterna, il Rubino, il salto con le sei gemme. La serata
 si chiude quando ognuno ha in mano la scheda del nano della sua gemma (`DEF-4`
 Scena 13-bis).
@@ -33,6 +32,7 @@ Scena 13-bis).
   nell'orda (stima del DM). Gli hobgoblin salgono con le scale e battono il
   portone con l'ariete. Si combatte sul camminamento, e i nani hanno
   riconosciuto Thorik.
+- **La partenza**: Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]`.
 - **Dove sono**: i PG sul camminamento est, vicino al torrione di sinistra,
   che su M7-B è la torre est, a circa 20 m da quello di destra, la torre nord
   `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Skullcrusher e le due viverne a circa 50 m

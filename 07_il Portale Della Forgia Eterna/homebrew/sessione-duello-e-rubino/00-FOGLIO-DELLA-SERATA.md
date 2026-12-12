@@ -2,11 +2,13 @@
 
 Una pagina sola: dice dove guardare, non aggiunge niente al master. `DEF-4` è il master del viaggio di mille anni, `DEF-5` quello del ritorno a Hammerfist.
 
-**Si comincia così.** Leggi il box di «Dove siamo», in testa al volume. Tira i danni della deflagrazione di Artemis su Skullcrusher: prima la resistenza agli incantesimi, 22, se non è stata tirata; niente immagini (`01-REGIA-SERATA.md` §2). Descrivi il colpo, fissa dove sta ognuno (qui sotto), poi iniziativa. Il drago non ha ancora agito: al suo primo turno la Presenza (Volontà CD 26, Thorik non tira), che si tira prima di risolvere l'attacco, poi il soffio `[CANONE — DM 2026-11-27, serata-30-11 n. 2]` `[CANONE — DM 2026-11-27, serata-30-11 n. 3]`.
+**Si comincia così.** Leggi il box di «Dove siamo», in testa al volume. Il colpo di Artemis è già nei 230 pf di Skullcrusher: niente da tirare, niente immagini (`01-REGIA-SERATA.md` §2). Descrivi il colpo già inferto, fissa dove sta ognuno (qui sotto), poi iniziativa. Il drago non ha ancora agito: al suo primo turno la Presenza (Volontà CD 26, Thorik non tira), che si tira prima di risolvere l'attacco, poi il soffio `[CANONE — DM 2026-11-27, serata-30-11 n. 2]` `[CANONE — DM 2026-11-27, serata-30-11 n. 3]`.
+
+**Da dove si parte.** Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]`.
 
 **Le scene possibili, nell'ordine**
 
-- **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due viverne, EL 17. Balvar è morto: il drago combatte a −2 e fugge a metà dei pf.
+- **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due viverne, EL 17. Balvar è morto: il drago combatte a −2 e fugge a un terzo dei pf, 112.
 - **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sull'incudine, Aegis Fang, il torque del re.
 - **Il Rubino** (Scena 13): tre box di fila, senza tiri; il terzo è la chiusa di Moradin.
 - **Il salto** (Scena 13-bis, booklet VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui `[CANONE — DM 2026-11-30]`.
