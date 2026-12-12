@@ -5617,14 +5617,14 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 06    🏰⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🟫🟫🏰   macerie: copertura +4 CA
 07    🏰🟫⚒🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰   C l'incudine del rito (Scena 12)
 08    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🟫🟫🏰   T il pozzo: sotto c'è la cisterna
-09    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰   impronta del drago, 4,5 m
-10    🏰🏗🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰   B e W le gru: dal camminamento la corda scende qui
-11    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
+09    🏰🟫💀💀💀🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫💀💀💀🟫🏰   impronta del drago, 4,5 m
+10    🏰🏗💀🏗💀🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫💀🏗💀🏗🏰   B e W le gru: dal camminamento la corda scende qui
+11    🏰🟫💀💀💀🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫💀💀💀🟫🏰
 12    🏰🟫🟫🟫🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🟫🟫🟫🏰   macerie: copertura +4 CA
 13    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-14    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-15    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-16    🏰🟫🟫🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🟫🟫🟫🏰   i 4 PG
+14    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜💀💀💀🟫🟫🟫🟫🟫🟫🟫🏰
+15    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜💀🏗💀🟫🟫🟫🟫🟫🟫🟫🏰   M15 anello nel selciato: ancora del cavo dell'argano 3
+16    🏰🟫🟫🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜💀💀💀🔵🟫🟫🔵🔵🟫🟫🏰   i 4 PG
 17    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🔵⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜🏰   Re Thorek I, alle spalle dei PG
 18    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
 ════════════════════════════════════════════════════════════════════════
@@ -5634,7 +5634,7 @@ principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
 🏰 mura e camminamenti (+4,5 m, arcieri nani) · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
-del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
+del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde (B10, W10) e argano (D10, U10, O15: la balista sta accanto) · 💀 fossa coperta di assi (argano sotto) · 🔵 Durik in U16 (segnalino 11) · 🗼 torri · 🔔 campane.
 @north N
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
