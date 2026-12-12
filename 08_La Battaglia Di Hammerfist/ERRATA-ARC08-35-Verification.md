@@ -84,7 +84,7 @@ valori in `07_.../PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md`).
 ## 3. I 4 pregen "Eroi di Hammerfist" — verificati, stampabili
 
 > ⚠️ **Superata nei numeri.** Le quattro schede sono state ricontate:
-> Borin CA 25 e +21/+16/+11; Dara CA 21, 102 pf e +19/+14/+9; Harbek 114 pf,
+> Borin CA 26 (corretta il 2026-12-12, era 25: la seconda Schivare da Difensore si somma) e +21/+16/+11, TS Tempra +15, Riflessi +5; Dara CA 21, 102 pf e +19/+14/+9; Harbek 114 pf,
 > martello +13 (+14 fino al 2026-11-19, domini Protezione e Terra), Scacciare 9/giorno (10 fino al 2026-11-19, Car 15 per Int 13) e slot da chierico di 12°; Nala CA 20, 90
 > pf e stocco 15-20. Le note di verifica degli statblock completi stanno in
 > ARC08-01, sotto ciascuna scheda.
