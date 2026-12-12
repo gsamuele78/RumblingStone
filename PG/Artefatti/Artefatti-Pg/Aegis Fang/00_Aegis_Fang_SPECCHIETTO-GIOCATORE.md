@@ -14,7 +14,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Sacra
 
-- **Fa:** +2d6 danni sacri contro le creature malvagie, e dal risveglio anche contro aberrazioni, non morti e draghi, malvagi o no.
+- **Fa:** +2d6 danni sacri contro le creature malvagie (per la riduzione del danno l'ascia conta come arma buona), e dal risveglio anche contro aberrazioni, non morti e draghi, malvagi o no.
 - **Non fa:** non aggiunge danni contro le altre creature. Non è un bonus di potenziamento: si somma al +4.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
@@ -23,7 +23,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 ## Condotto Divino di Moradin
 
 - **Fa:** 1/giorno martelli il suolo con l'ascia e parte Guarigione (livello d'incantatore 15, fino a 150 pf) su tutti i nani alleati entro 9 metri, tu compreso.
-- **Non fa:** cura solo i nani, non gli altri alleati.
+- **Non fa:** cura solo i nani, non gli altri alleati. Toglie anche le condizioni, non solo i punti ferita.
 - **Tipo di azione e usi:** Standard · 1/giorno.
 - **Dopo l'uso:** l'uso del giorno è speso; si ricarica all'alba.
 - **Chiedi al DM:** nulla su questo potere.
@@ -42,7 +42,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 - **Non fa:** non torna nello stesso turno in cui l'hai lanciata: torna appena prima del tuo turno successivo. Se non la riprendi, cade a terra nel quadretto da cui l'hai lanciata.
 - **Tipo di azione e usi:** Sempre attivo · il ritorno è automatico, il recupero è gratuito.
 - **Dopo l'uso:** nulla da spendere. Se la riprendi, puoi lanciarla di nuovo.
-- **Chiedi al DM:** se il Ritornante inesorabile ti raggiunge anche quando ti sei spostato dopo il lancio.
+- **Chiedi al DM:** se ti sei spostato dopo il lancio, lo decide il DM.
 
 ## Dragondoom
 
@@ -62,7 +62,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Cura ferite moderate
 
-- **Fa:** puoi usarla 3 volte al giorno, a contatto: te o un altro. Cura 2d8 + il livello di incantatore dell'ascia (da fissare), con massimo +10 (la regola SRD della Cura ferite moderate).
+- **Fa:** puoi usarla 3 volte al giorno, a contatto: te o un altro. Finché il DM non decide, cura 2d8 + il tuo livello d'incantatore, con massimo +10 (la regola SRD della Cura ferite moderate).
 - **Non fa:** il bonus alla cura non supera +10, qualunque sia il livello di incantatore. Cura solo ferite, non malattie né veleni.
 - **Tipo di azione e usi:** Standard · 3/giorno, come l'incantesimo.
 - **Dopo l'uso:** segna l'uso. Si ricarica all'alba.
@@ -70,7 +70,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Resistere all'energia
 
-- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori 10 punti di danno per attacco di quel tipo, più se il DM fissa un livello di incantatore più alto (la regola SRD di Resistere all'energia).
+- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori 10 punti di danno per attacco di quel tipo, finché il DM non decide, 10 per attacco a livello 3, 20 a livello 7, 30 a livello 11 (la regola SRD di Resistere all'energia); dura 10 minuti per livello.
 - **Non fa:** non ferma i danni dei tipi che non hai scelto.
 - **Tipo di azione e usi:** Standard · 1/giorno, come l'incantesimo: dura 10 minuti per livello d'incantatore.
 - **Dopo l'uso:** segna l'uso, si ricarica all'alba.

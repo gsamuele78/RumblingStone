@@ -1,6 +1,6 @@
 # AEGIS FANG — Scheda Giocatore (STATO ATTUALE)
 
-> **SUPERATA** da `01_Aegis_Fang_Stadio1.html` (stadio 1, r13, 2026-12-12). Questa scheda è ferma allo stadio 0 e non va stampata; per il tavolo valgono la pagina S1 e lo specchietto.
+> **SUPERATA** da `01_Aegis_Fang_Stadio1.html` (stadio 1, r14, 2026-12-12). Questa scheda è ferma allo stadio 0 e non va stampata; per il tavolo valgono la pagina S1 e lo specchietto.
 
 
 > **Storico (DM)**: questa scheda NON si stampa: per il tavolo vale `01_Aegis_Fang_Stadio1.html`. In origine era la scheda da dare al
@@ -74,16 +74,14 @@ prima del portatore.
 
 ---
 
-## 📄 PAGINA 2 — SNAPSHOT "RISVEGLIO PIENO" (⚠️ NON stampare prima dell'Assedio della Forgia)
+## 📄 PAGINA 2 — Storico: risveglio pieno (non in gioco, non si stampa)
 
-*Stampare SOLO dopo: apoteosi del portatore nell'Assedio della Forgia
-(ARC-07 P5) + Corona d'Adamantio pienamente Senziente. Fonte:
+*Storico: lo snapshot del risveglio, ora superato da `01_Aegis_Fang_Stadio1.html`. Fonte:
 `00_Aegis_Fang-MASTER-DM.md` (Stadio 1) e `campaign/state.md` §6.*
 
 Al risveglio l'arma sale a **+4 Sacra (Holy) Ritornante**, diventa più
 sveglia e sblocca poteri nuovi (canalizzazione divina di Moradin, taglio del
-cacciatore, ritornante inesorabile). **Finché il DM non consegna questa
-pagina, valgono solo i poteri di Pagina 1.**
+cacciatore, ritornante inesorabile).
 
 ---
 

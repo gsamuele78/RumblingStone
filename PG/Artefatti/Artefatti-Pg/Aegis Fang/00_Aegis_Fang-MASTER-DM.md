@@ -1,6 +1,6 @@
 # Aegis Fang — Guida DM (MASTER)
 
-> **Stadio corrente: 1 (risveglio pieno, dal Rituale 4, 2026-12-03/12).** La scheda per il tavolo è `01_Aegis_Fang_Stadio1.html` (r13): Bonus +4, Sacra, Condotto Divino, Telepatia, Ritornante, Dragondoom, Bane contro Fauci di Palude (INF-002), Ego 20 (state.md r.405; DEF-4 Scena 12, Momento 3). Le sezioni qui sotto che descrivono lo stadio 0 sono storia.
+> **Stadio corrente: 1 (risveglio pieno, dal Rituale 4, 2026-12-03/12).** La scheda per il tavolo è `01_Aegis_Fang_Stadio1.html` (r14): Bonus +4, Sacra, Condotto Divino, Telepatia, Ritornante, Dragondoom, Bane contro Fauci di Palude (INF-002), Ego 20 (state.md r.405; DEF-4 Scena 12, Momento 3). Le sezioni qui sotto che descrivono lo stadio 0 sono storia.
 
 
 > **Stato**: ⭐ MASTER canonico (lotto **T6b**, 2026-07-04). Portatore:
@@ -120,9 +120,9 @@ l'allineamento Corona↔Aegis al risveglio pieno) — non duplicare qui.
 
 ## Hook e quest legate
 - Il **Risveglio pieno** è agganciato all'**Assedio della Forgia** (ARC-07
-  P5) e alla piena senzienza della **Corona** (Rituale 4): quando entrambi
-  accadono, promuovere Aegis allo Stadio 1 e stampare la scheda giocatore
-  aggiornata (T7).
+  P5) e alla piena senzienza della **Corona** (Rituale 4): entrambi
+  sono avvenuti: Aegis è allo Stadio 1 e la scheda giocatore è
+  `01_Aegis_Fang_Stadio1.html` (T7).
 - La fissazione anti-draconica è un gancio ricorrente ovunque compaiano
   draghi (Tyrgarun, Regiarix, Abithriax in ARC-08/09).
 

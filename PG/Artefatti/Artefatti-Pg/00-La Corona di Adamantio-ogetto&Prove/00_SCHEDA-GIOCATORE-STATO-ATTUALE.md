@@ -1,6 +1,6 @@
 # CORONA DI ADAMANTIO — Scheda Giocatore (STATO ATTUALE)
 
-> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r15, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
+> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r16, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
 
 
 > **Storico (DM)**: questa scheda NON si stampa e non si dà al giocatore: per il tavolo vale la pagina `03_Corona_3_Gemme.html`. In origine era la scheda da dare al
@@ -19,7 +19,7 @@
 Smeraldo accesi, Rubino speso nel ritorno al 1372**, **Rituali 1-4
 completati**. Le pagine da stampare sono quelle a stadi (ADR-0071): oggi
 `03_Corona_3_Gemme.html` per il giocatore e `03_Corona_3_Gemme_DM.html` per il
-DM, che portano la versione `corona · S3 · r15 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
+DM, che portano la versione `corona · S3 · r16 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
 §0. Questa scheda markdown è storica: la pagina a stadi `03_…` è la fonte viva e quella da stampare.*
 
 ### Corona di Adamantio *(artefatto maggiore — legata a Thorik)*
@@ -38,7 +38,7 @@ la Pietra e il Sangue. La Corona è intera, e parla.*
 | **Consapevolezza della Pietra** (Sop) | su terra/pietra naturale **+1 morale** att./danni e **+2 intuizione CA**; **porte segrete**, **trappole** e **Comprendere Linguaggi** a volontà *(DM 2026-07-04)* | Rit. 1 |
 | ⭐ **Volontà Adamantina** (Sop) | su terra/pietra: **immune a charme e compulsione**, **+4 razziale ai TS** vs altri effetti mentali | **Rit. 3** |
 | ⭐ **Manto di Pietra e Spirito** (Sop) | **Mente Vuota** permanente (immune al mentale **e** alla divinazione, **ovunque, anche staccato da terra**); **RD 5/epico e male**: la supera solo un'arma insieme epica e malvagia; in un Nodo Terrestre **1/mese Comunione** (LI 20°, 1 round) | **Rit. 3** |
-| ⭐ **Senzienza** | **Int 16 · Sag 17 · Car 18 · Ego 20**. La Corona è sveglia: vuole la montagna, non te. Consiglia, commenta, tace; non ti comanda. Se Thorik ha donato a Hella, è **calda** e ha già una cosa da dire su di lui; se ha rifiutato, è **fredda** (informazioni e non commenti) finché non rischierà qualcosa di suo | Rit. 4 |
+| ⭐ **Senzienza** | **Int 16 · Sag 17 · Car 18 · Ego 20**. La Corona è sveglia: vuole la montagna, non te. Consiglia, commenta, tace; non ti comanda. Thorik ha donato a Hella: è **calda** e ha già una cosa da dire su di lui (nel ramo del rifiuto sarebbe stata fredda, con informazioni e non commenti) | Rit. 4 |
 
 **Quello che ti ha dato dal primo giorno** *(da quando l'hai
 indossata)*: immunità alla paura, magica e naturale · Scurovisione 36 m ·
@@ -63,7 +63,7 @@ ti torna in mano, senza AdO. Lo stadio 1 dell'ascia ha la sua pagina: chiedila a
 | Gemma | Potere | Costo |
 |---|---|---|
 | **TOPAZIO** — Tempo Immutabile | viaggio nel tempo 1/mese da un Nodo Terrestre, **attivazione 1 ora**, fino a 8 creature consenzienti. In più, sempre: **Percezione del Tempo** e, a volte, **Visione Temporale** | Thorik **invecchia 1d10 anni** a viaggio; pegno di Moradin per i non-nani |
-| ⭐ **SMERALDO** — Vera Terra | 1/settimana, azione standard: **Bastione della Terra** (muro di pietra 9 m di spessore) · **Forgia della Vita** (consacra 30 m di raggio, permanente) · **Giudizio della Montagna** (terremoto 15 m, **Riflessi CD 22**, risparmia i nani designati) | **1.000 mo** in gemma o arma perfetta, sepolte |
+| ⭐ **SMERALDO** — Vera Terra | 1/settimana, azione standard: **Bastione della Terra** (muro di pietra 9 m di spessore, fino a 140 m cubi: la misura la decide il DM) · **Forgia della Vita** (consacra 30 m di raggio, permanente) · **Giudizio della Montagna** (terremoto 15 m, **Riflessi CD 22**, risparmia i nani designati) | **1.000 mo** in gemma o arma perfetta, sepolte |
 | **RUBINO** — Possanza Nanica, **SPESO** | si è acceso **una volta**, alla vittoria della battaglia di 1.000 anni fa (≈372 DR), ed era il motore del ritorno al 1372. Quel fuoco non torna e **il ritorno del Rubino non è riattivabile**. La pietra resta nell'incasso: la Corona è intera | già pagato |
 
 **Quello che la Corona ti è costato** *(reintegrato: c'era nel modulo giocato e
@@ -194,7 +194,7 @@ Protezione +3**, la **Senzienza** e l'**Aura della Forgia Eterna**.
 
 ## ⚒️ Il dono al rito di Hella (`ARC07-DEF-3` §5) — **DM 2026-09-12**
 
-Al rito di resurrezione, **Thorik può donare un punto della deviazione della Corona**.
+Al rito di resurrezione, **Thorik ha donato un punto della deviazione della Corona**.
 Non le regala un potere: **le passa il suo mestiere**, quello di stare davanti.
 
 | | Effetto |

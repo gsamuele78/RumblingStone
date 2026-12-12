@@ -5543,3 +5543,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** schede di stato di Corona e Aegis dichiarate storiche (niente «oggi al tavolo», «stampare adesso»); dono avvenuto, −1 CA a parte, netto +1; voce dell'ascia nello specchietto uguale alla pagina; Comando con Volontà nega e gittata, Guida con azione standard, durate SRD dell'Aura sulla pagina e sullo specchietto, Eco del Custode nominato; rimando inesistente di S2 tolto; refuso e immagine ripetuta di Aegis; default SRD completo dell'Ego 20 solo nel DM; percorsi SRD uniformati.
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: Eco del Custode con Thorik stesso protetto o adiacente, Colpo dell'Alba Oscura (chi riceve lo schivare, azione), durata del +4 morale, Giudizio della Montagna, Ego, Ritornante. Il validatore degli specchietti confronta ancora con la scheda 00 superata (solo avvisi).
+
+### MS-0462 · 2026-12-12 · R-225: ottava lettura a freddo, Corona S3 r16, S2 r13 e Aegis S1 r14
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 9ff10c3bc, verificata sui file e sull'SRD (spells-d-e Divine Power, spells-h-l Heal, spells-c Cure Moderate Wounds, spells-p-r Resist Energy, magic-items-ii Holy).
+- **Testo:** pagina 2 della scheda di stato Aegis dichiarata storica (non si stampa); Bastione della Terra e Giudizio della Montagna: nelle pagine giocatore «lo decide il DM», le tre opzioni sono card INFERRED nel master; Corona di Protezione «+3, ne tieni +2» e +1 alla CA in tutto; Possenza Divina con gli effetti SRD (la nota che l'SRD la dà Personale sta solo nel DM); Comando con i cinque ordini; Colpo dell'Alba Oscura con la regola dei 9 m; default SRD provvisori di Cura ferite moderate e Resistere all'energia («finché il DM non decide»); Sacra buona per la RD; Guarigione toglie le condizioni; persona «tu»; condizionali su fatti avvenuti al passato; rimandi di riga sostituiti dal titolo della sezione; card del master rinumerate, 2quater e 2sexies fuse.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: Bastione (14 m³, Muro di pietra o 140 confermato), esito del TS del Giudizio, raggio, Eco del Custode, Ego 20, Colpo e +1 schivare, durata del +4 morale, Benedizione [Mentale] contro Mente Vuota, Ritornante dopo uno spostamento, LI delle cure, Quaternità nelle pagine di Tordek e del Ring. S2 non si ristampa per Comando, Trinità e −1 CA a parte.
