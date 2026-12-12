@@ -1,4 +1,4 @@
-"""R-259: il fantasma su un animale si giudica: base dichiarata, un solo modello, GS 8 a 11 dadi vita."""
+"""R-260: il fantasma su un animale si giudica: base dichiarata, un solo modello, GS 8 a 11 dadi vita."""
 import json
 import subprocess
 import sys
