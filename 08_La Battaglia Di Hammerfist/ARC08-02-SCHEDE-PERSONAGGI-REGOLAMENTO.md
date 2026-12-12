@@ -731,7 +731,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **CA** | **22** | (Armatura a Bande +2, Scudo Pesante +1, Des +1) |
 | **Velocità** | 6m | |
 | **TS** | Temp **+13**, Rifl **+7**, Vol **+16** | |
-| **Attacco Base** | +8 | |
+| **Attacco Base** | +8 `[INFERRED — Quanto BAB dà il Sacerdote delle Rune 3°?; base: Chierico 9 = +6 (SRD), con +2 se la classe va a 2/3 per 3 livelli]` | |
 | **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
 
@@ -762,7 +762,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **CA** | **20** | (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) |
 | **Velocità** | 9m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +8 | |
+| **Attacco Base** | +8 `[INFERRED — Quanto BAB dà la Spia Maestra 4°? Spymaster non è in cache; base: Bardo 8 = +6 (SRD), con +2 se la Spia va a 1/2 o +3 se a 3/4 (da confermare sulla scheda legale, Complete Adventurer p.76)]` | |
 | **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Des** 18, **Cos** 18, **Car** 18 | | |
