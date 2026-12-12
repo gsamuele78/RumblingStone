@@ -124,8 +124,9 @@
 
 > **La cornice.** I giocatori non giocano i loro personaggi: giocano quattro
 > dei sei eroi di Hammerfist di mille anni fa (Borin, Dara, Harbek, Nala,
-> Ragnhild e Yrsa; Dara c'è sempre), dentro la visione che la Corona dei Re
-> mostra ai Rumbling Stones (Handout 0). Chi tiene cosa: §0-bis.
+> Ragnhild e Yrsa), dentro il salto del Rubino: l'ultimo fuoco della pietra si
+> divide in sei gemme, e l'essenza di ogni PG entra nel corpo del nano della
+> gemma che ha scelto (`ARC07-DEF-4`, Scena 13-bis). Chi tiene cosa: §0-bis.
 >
 > **Quando si gioca**: la serata dopo `ARC08-DEF-1`, con la scheda della
 > Sessione 1 compilata. Il flashback coi pregen sta fra il salto della sera del duello
@@ -208,10 +209,8 @@ Scena 7, Scena 8, §7. Il resto si legge quando arriva.
   §6) e nessuna leva vale.
 - Le **quattro schede** coi punti ferita e gli incantesimi rimasti dalla
   Sessione 1: la notte fra le due serate è passata, e i pregen hanno
-  recuperato tutto (libretto §8). Le pozioni spese restano spese. Ragnhild
-  e Yrsa non hanno ancora la scheda da tavolo né le carte in `ARC08-15`: si
-  offrono ai giocatori solo se il DM ha stampato le loro schede da
-  `ARC08-02` §3.
+  recuperato tutto (libretto §8). Le pozioni spese restano spese. Anche
+  Ragnhild e Yrsa hanno la scheda da tavolo e le carte in `ARC08-15`.
 - Il **libretto** (`ARC08-18`): stasera si spiegano il morale (§6), la notte
   (§8), i modi di gioco (§9) e «Chi tiene cosa» (§1), più la breccia (§7) e
   le macchine (§7-bis). Il mazzo, le carte e la ferocia sono del DM
@@ -557,7 +556,7 @@ perché di Gorthak Avanzato scartato è in A.1-bis.*
 | Guardia del Cancello (Borin) | 11 | 22 | 12 |
 | veterani (Harbek, Nala) | 10 | 21 | 11 |
 | balestrieri (Dara) | 9 | 18 | 9 |
-| con Ragnhild o Yrsa | i reparti dell'eroe non scelto (sotto) | | |
+| con Ragnhild o Yrsa | i reparti di chi manca, tabella Manca (`ARC08-DEF-1`, Scena 8) | | |
 | hobgoblin | 12 | 22 | 10 |
 | guerrieri hobgoblin | 8 | 20 | 11 |
 | orchi | 9 | 16 | 8 |
@@ -582,7 +581,7 @@ DM»]`:
 | **Ragnhild** | sulla cinta: niente fuoco sul ponte; tiene la *porta dimensionale* per portare via chi sta per cadere | un muro sul varco, se un giocatore lo chiede; niente fuoco sulla guardia | AD16, sul Bastione G2: *dissolvi magie* su Fauci, o un muro se un giocatore lo chiede | accanto a Harbek: un muro su una bocca, se i bugbear sono stati visti |
 | **Yrsa** | nell'androne: Tattico (Muro di Scudi) sulla Guardia, e lo stendardo; lancia la Sfida solo se il Re è sul ponte | lo stendardo in mezzo alla fila; la Sfida su Grimjaw solo se il Re scende a cercarlo | U19, accanto al Re: lo stendardo, e Strategia (+2 alla CA del Re) al round 4 | accanto al Re: la Sfida sul bugbear che lo minaccia; Strategia come ordine |
 
-Dara gioca sempre, e non è mai del DM. Le prove simulate non contano l'eroe
+Dara gioca sempre, salvo che nessuno prenda la gemma viola: allora la muove il DM come guida nella Torre Ovest (`ARC08-DEF-1`, «Chi tiene cosa»). Le prove simulate non contano l'eroe
 del DM.
 
 **Il gesto da leggenda: un punto eroe a testa** `[CANONE — DM 2026-11-25,
@@ -618,10 +617,11 @@ un'azione, e in un round se ne spende al più uno.
   L'azione di movimento in più lascia le cifre di oggi: chi la spende per
   arrivare sul comandante attacca una volta sola in quel turno.
 
-Nell'assedio i veterani tengono le Mura e la Torre Est. Yrsa sulle Mura
-tiene la fronte più lunga, e lo stendardo lo vedono tutti; Ragnhild sulla
-Torre Est sta sopra la rampa dove sale Grimjaw quando le tacche e i reparti
-sono pari (Scena 4, la carta del round 1).
+Nell'assedio i veterani tengono le Mura e la Torre Est. Se mancano Harbek e
+Nala, Ragnhild sulle Mura tiene la fronte più lunga; Yrsa sulla Torre Est,
+con lo stendardo che tutti vedono, sta sopra la rampa dove sale Grimjaw
+quando le tacche e i reparti sono pari (Scena 4, la carta del round 1)
+`[CANONE — DM 2026-11-25, card «tabella Manca»]`.
 
 Il **bianco** si tira contro **22 + AU** del nemico: 34 gli hobgoblin, 30 i
 guerrieri, 31 gli orchi e i lupi, all'orda feroce. Con l'orda terrificante
@@ -1217,7 +1217,7 @@ drago, al posto del gesto del round.
   uno per incantesimo): senza *scudo* Fauci ha CA 37, senza i due 33. Il
   drago non li rilancia in questo passaggio.
 - **Nala**: *dissolvi magie* come Harbek, con d20 + 8; o Ispirare Coraggio,
-  che dà +2 ai TS contro la paura a chi la sente, cioè contro la Presenza; o
+  che dà +2 ai TS contro la paura a chi la sente (+3 ai nani), cioè contro la Presenza; o
   un'*immagine silenziosa* (216 m) di una balista che si alza sull'altra
   torre: il drago ci crede se non la studia, e il soffio va lì invece che
   sulla Torre Ovest.
@@ -1996,8 +1996,8 @@ Al round 3, quando prepara il cono:
 
 **Le opzioni dei pregen**, coi numeri delle loro carte (`ARC08-15`). La
 prima stesura ne aveva alcune che le carte non hanno: sono corrette qui.
-Le carte di Ragnhild e Yrsa in `ARC08-15` non esistono ancora: le loro
-opzioni vengono dalle schede di `ARC08-02` §3.
+Le carte di Ragnhild e Yrsa sono in `ARC08-15`; le loro schede complete
+in `ARC08-02` §3.
 
 **Borin** — il sacrificio.
 - **A · Davanti alla lancia.** Il soffio non si para col corpo: in 3.5 chi
@@ -2078,7 +2078,7 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   l'incantesimo spezza solo oggetti fragili (SRD). Non serve. La prima
   stesura dava 5d6 alla cavalcatura.
 - **Ispirare Coraggio** al round 1: +2 ai TS contro la paura per chi la
-  sente, cioè contro la Presenza terrificante.
+  sente (+3 per i nani), cioè contro la Presenza terrificante.
 - ***Dissolvi magie*** su Fauci come Harbek, con d20 + 8. Mentre canta non
   lancia incantesimi: o l'uno o l'altro, nel round.
 
@@ -2458,7 +2458,7 @@ prima non è sulla carta di Nala, la seconda c'è).
   muore), ed è la prima cosa che fa se il Re è coperto. Su Yrsa il colpo di
   grazia non uccide nemmeno con la Tempra fallita: la lascia a −9 (Scena 6,
   «Yrsa»).
-- **Nala**: Ispirare Coraggio tiene l'anello (+2 a colpire e danni, e vale
+- **Nala**: Ispirare Coraggio tiene l'anello (+2 a colpire e danni, +3 ai nani; vale
   come l'ordine del round). Mentre canta può muoversi e attaccare, ma non
   lanciare: *Immagine speculare* su di sé costa il canto di quel round, e
   si lancia prima del round 2 se il suo giocatore lo chiede nel «prima».
@@ -2804,16 +2804,15 @@ in `ARC08-15`.
 
 | Pregen | pf | CA | Riflessi | Tempra | Volontà | Combattere | Le carte che contano stasera |
 |---|---|---|---|---|---|---|---|
-| **Borin** | 142 | 25 | +6 | +13 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva (For 24, +26 pf); Presenza Comandante (+2 ai TS entro 9 m) |
+| **Borin** | 142 | 26 | +5 | +15 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva 2/giorno (azione gratuita; For 22, Cos 24, +26 pf, +2 TS tutti, +4 CA schivare); Presenza Comandante (+2 ai TS entro 9 m) |
 | **Dara** | 102 | 21 | +14 | +12 | +9 | **+19** (+25 orchi, +23 giganti, +21 draghi) | Tiro Rapido; *grazia del gatto* (+21, Riflessi +16); Comando Balestrieri |
-| **Harbek** | 114 | 22 | +7 | +13 | +16 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
+| **Harbek** | 114 | 22 | +5 | +14 | +17 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
 | **Nala** | 90 | 20 | +14 | +7 | +9 | **+13** | Ispirare Coraggio; *velocità*; *immagine silenziosa*; *immagine speculare*; furtivo +1d6 |
 | **Ragnhild** | 84 | 18 | +9 | +11 | +14 | **+5** | *palla di fuoco ritardata* (13d6, CD 26, una; due pergamene, CD 20); *palla di fuoco* rapida (10d6, CD 22; una); *muro di forza*, *di pietra*, *di fuoco*; *disintegrazione*; *dissolvi magie superiore*; *porta dimensionale*; *volare*; *Bastone del Fuoco* (*palla di fuoco* 10d6, CD 22) |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +8 | +14 | +10 | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Sfida 4/giorno (+18 ai danni, +4 a colpire agli alleati, −2 alla CA del bersaglio contro gli altri); Tattico 3/giorno (un talento di squadra per uso: Scena 8); Strategia; lo stendardo (+3 ai TS contro la paura entro 18 m) |
 
-Ragnhild e Yrsa: la fonte è una sola, `ARC08-02` §3. Le loro schede da
-tavolo e le carte dei poteri in `ARC08-15` non ci sono ancora, e il DM che le
-offre ai giocatori stampa gli statblocchi di `ARC08-02` §3.
+Ragnhild e Yrsa: le schede complete sono in `ARC08-02` §3, le carte dei
+poteri in `ARC08-15`.
 
 <!-- /pagina -->
 

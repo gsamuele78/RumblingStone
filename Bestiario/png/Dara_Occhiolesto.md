@@ -4,16 +4,18 @@
 **Location**: picchi attorno a Hammerfist (ricognizione, flashback) → staffette del Vale (dopo)
 **Motivation**: eliminare i bersagli prioritari da lontano; migliore esploratrice di Hammerfist.
 **CR**: 12 | **Race/Class**: Nana, Ranger 8 / Esploratrice dei Picchi 4
-**Key stats**: → scheda giocatore in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 (stampabile; la copia in ARC08-01 §8 è uguale) e statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
+**Key stats**: → scheda da dare al giocatore in `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` (scheda e carta dei poteri); copie di consultazione in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 e in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §8; statblock completo in `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` §PNG giocabili. NON duplicare.
 **Esiti possibili (D14, si blocca al gioco)**:
 - Se sopravvive: entra nelle **staffette per Thorik** (corriere del Vale, Cerimonia §6.4) — possibile aggancio ricorrente in ARC-09.
 - Ruolo pregen: cecchino/scout nella ricognizione (Sessione 1); i suoi successi maturano intel (bonus B1 §5.1).
-**Notes**: uno dei 4 pregen (D6). Appellativo scelto dal DM il 2026-11-14.
+**Notes**: uno dei sei pregen (D6). Appellativo scelto dal DM il 2026-11-14.
 <!-- storico -->Fino al 2026-11-14: «L'Occhio delle Montagne».<!-- /storico -->
 
 Lettura del 2026-11-25: il Nemico Prescelto vale a colpire e ai danni. È la lettura di PF1e, ⚠️ non SRD 3.5, che lo dà solo ai danni (ADR-0118) `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`.
 
 Boost log: correzione dei conti — GS 12 → 12 — cuoio borchiato +2 vale +5 (CA 21), Cos 18 per i pf (102), arco +19/+14/+9, Schivare e Mobilità, aggiunta come prerequisito di Tiro in Corsa (2026-10-18).
+Boost log (2026-12-12): talenti ridotti a cinque (1°, 3°, 6°, 9°, 12°): Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata, Schivare; Combattere con Due Armi tolto. Nemico Prescelto letto come PF1e (a colpire e danni), marcato. Fonte SRD 3.5 per Tiro Preciso (prerequisito Tiro Ravvicinato).
+Boost log (2026-12-12, seconda verifica): velocità 6 m (nana, scelta DM). Resistenza Fisica è l'Endurance dell'SRD, bonus del Ranger al 3°: scritta insieme a «Endurance» contava due volte lo stesso talento. Lo spazio generale libero va a Tiro Lontano `[INFERRED — quale talento?; base: SRD, prerequisito Tiro Ravvicinato, nessun numero cambia]`. Naturale +1 senza fonte: resta INFERRED nello statblock DM.
 Benchmark: PF T1-1 riga 12: CA 21 vs 27 (sotto) / pf 102 vs 165 (sotto) / atk +19 vs +21 (2 sotto) / TS buono +14 vs +15 (1 sotto). Esploratrice dei Picchi non è dell'SRD; PF1e: Viandante dell'Orizzonte.
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 20, PF 98 (12d8+36), Tempra +11, arco +18/+13/+8, asce +15/+10.

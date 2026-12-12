@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, nono giro dei sei pregen ARC08 (lettura a freddo): domanda «Da decidere… | MS-0467 |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, ottavo giro dei sei pregen ARC08 (sesta lettura a freddo, seconda parte) | Baseline degli INFERRED aggiornata nello stesso commit; scelte per Jfs aperte nel rapporto; PR — |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, settimo giro dei sei pregen ARC08 (sesta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, sesto giro dei sei pregen ARC08 (quinta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quinto giro dei sei pregen ARC08 (quarta lettura a freddo) | Le scelte per Jfs restano aperte nel rapporto; Spia Maestra, Senza Tracce e kit di Nala marcati INFERRED; PR — |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quarta verifica dei sei pregen ARC08 (terza lettura a freddo): iniziativ… | Le scelte per Jfs restano aperte; Nala (capacità di prestigio) e Benedizione di Massa non si inventano. |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, terza verifica dei sei pregen ARC08 (rilievi della lettura a freddo): Su… | verificato, gate nel rapporto |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, seconda verifica dei sei pregen ARC08 (Borin, Dara, Harbek, Nala, Ragnhi… | Aperte per il DM (card): 11° talento di Borin, Yrsa PF1e/3.5, Harbek LI 12 o Chierico 9, martello di Harbek, +6 della Sfida di Yrsa, +1 naturale di Dara e Nala… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, DEF-4, DEF-5 e i booklet d'arco tornano allo stato del ramo base (riliev… | Esito: ritirate, la RD del Manto e la CA netta in DEF vanno in una PR a parte |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, due scelte di Jfs applicate: Forgia della Vita azione standard e cure de… | Esito: applicate, nessun limite |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, nona lettura a freddo delle schede artefatti: Corona S3 r17, S2 r14 e Ae… | Limiti: scelte per Jfs elencate nella voce |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, ottava lettura a freddo delle schede artefatti: Corona S3 r16, S2 r13 e… | Limiti: scelte per Jfs elencate nella voce |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, il voto cieco SCHEDA-2 di Jfs (12/12/2026) applicato in DEF-4 Scena 13:… | Prosa di Jfs, canone. Aperti per lui: «a circa 100 metri» è una metratura nel box (cricchetto 0→1), ritocchi proposti e non applicati in MS-0452. |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, mappa M7-B in griglia: fosse, argani e Durik nel cortile interno, disces… | Limiti: 🏗 ambiguo gru/argano, anello M15 e baliste B1-B3 senza simbolo. |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, l'Avatar della Radice di Hella senza i Guanti (For 22, +14, 2d6+6), Duri… | Restano INFERRED il Multiattack di Durik e la DES della CA dell'Avatar; soglia di fuga, oggetti al salto e livello di Hella aspettano Jfs. |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, correzioni della lettura a freddo di DEF-4 (volo a 10 round al minuto, t… | Corretti i numeri; orologio della notte (tacca), colpo di Hobgoblin, soglia di fuga e Presenza non toccati, aspettano fonte o card. |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, la serata di lunedì 14/12 finisce dopo il Salto del Rubino (scelta di Jf… | Resta da leggere a freddo il passaggio dal primo ariete all'Atto 0 del duello; la durata è lunga, con pause vere dopo l'Atto II e prima dell'Atto V. |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, guardie reali come Guerriero 11 nano (CA 22, pf 109, Tempra +12, attacco… | Chiusi con fonte: Mithral DES max +3 (SRD, +2 sopra la base della piastra completa, base +1), orologio della notte 8 tacche (dal consiglio all'alba), sensi hob… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 465 voci, l'ultima MS-0465 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 467 voci, l'ultima MS-0467 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -1,4 +1,5 @@
 # ERRATA-ARC08 — Verifica meccanica 3.5
+<!-- storico: 12/12/2026, terza verifica R-225 sulle sei schede pregen (Silenzio in minuti, CA di Dara e Yrsa, segreto di Ragnhild dall'SRD); la storia completa sta in plans/MEMORIA-STORICA.md MS-0452 -->
 
 > **Scopo**: verifica 3.5 SRD degli statblock e delle regole di massa
 > dell'arco. Gemello di `09_.../ERRATA-PARTE1-Quest-Hellas-35-
@@ -7,7 +8,7 @@
 > bonus, vantaggio/svantaggio, reazione, CMB/CMD). Dove manca il dato
 > originale, la correzione va marcata come `[INFERRED]`.
 > **Stato**: canonico (verifica; piano ARC-08 B5). **Ultima revisione**:
-> 2026-07-02.
+> 2026-12-12.
 
 ---
 
@@ -17,7 +18,7 @@
 |---|---|
 | Cavaliere Hobgoblin (Guerriero 8/Guardia Nera 2) | ⚠️ **2 errori corretti in place** |
 | Fauci di Palude (Black adult avanzato, GS 15) | ⚠️ **1 house-rule flaggata in place** (soffio a cono) |
-| 4 pregen "Eroi di Hammerfist" | ✅ **Verificati, pronti da stampare** (ricontati: §3, «Superata nei numeri») |
+| 6 pregen "Eroi di Hammerfist" | ✅ **Verificati, pronti da stampare** (ricontati: §3, «Superata nei numeri») |
 | Sistema di combattimento di massa (AU/DU/PFU/Morale) | ✅ **Compatibile 3.5** (nessun 5e-ismo) |
 | Gear di Tordek (D17) | ✅ Coerente (Bracieri ai polsi + Cintura della Devastazione) |
 
@@ -81,27 +82,31 @@ valori in `07_.../PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md`).
 
 ---
 
-## 3. I 4 pregen "Eroi di Hammerfist" — verificati, stampabili
+## 3. I sei pregen "Eroi di Hammerfist" — verificati, stampabili
 
-> ⚠️ **Superata nei numeri.** Le quattro schede sono state ricontate:
-> Borin CA 25 e +21/+16/+11; Dara CA 21, 102 pf e +19/+14/+9; Harbek 114 pf,
+> ⚠️ **Superata nei numeri.** Le sei schede sono state ricontate (12/12/2026):
+> Borin CA 26 (corretta il 2026-12-12, era 25: la seconda Schivare da Difensore si somma) e +21/+16/+11, TS Tempra +15, Riflessi +5; Dara CA 21, 102 pf e +19/+14/+9; Harbek 114 pf,
 > martello +13 (+14 fino al 2026-11-19, domini Protezione e Terra), Scacciare 9/giorno (10 fino al 2026-11-19, Car 15 per Int 13) e slot da chierico di 12°; Nala CA 20, 90
-> pf e stocco 15-20. Le note di verifica degli statblock completi stanno in
+> pf e stocco 15-20. Seconda verifica 2026-12-12: Borin Postura 2/giorno, azione gratuita, For 22/Cos 24, TS 15/5/8 (19/7/10 in Postura); Harbek a LI 12 (Chierico 9 + Sacerdote delle Rune 3), TS 14/5/17, Potere Divino +20/+15/+10; Yrsa CA 32 (PF1e, armatura completa +9); Ragnhild otto slot di 2° (SRD Loremaster, segreto 10). Le note di verifica degli statblock completi stanno in
 > ARC08-01, sotto ciascuna scheda.
 
-Schede in formato giocatore (quick-reference) in
-`ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3. Verificate per l'uso al
+Le schede da dare ai giocatori, con la carta dei poteri, sono in
+`ARC08-15-HANDOUTS-GIOCATORE.md`; `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3
+e `ARC08-01-GUIDA-DM.md` §8 ne sono copie di consultazione. Verificate per l'uso al
 tavolo (D6: i giocatori le usano direttamente):
 
 | Pregen | Classe | GS | Note di verifica |
 |---|---|---|---|
-| **Borin Giuraferro** | Guerriero 10/Campione Nanico 3 | 13 | BAB +13, attacco +20/+15/+10 col Martello +2 coerente (Str 20). Colpo Devastante e Postura Difensiva = rese semplificate di talenti/abilità Dwarven Defender-like, ok per quick-ref |
-| **Dara Occhiolesto** | Ranger 8/Esploratrice dei Picchi 4 | 12 | Nemico Prescelto Orchi +6/Giganti +4/Draghi +2 coerente con progressione Ranger; Tiro Rapido/Multiplo ok |
-| **Harbek Runaforte** | Chierico 9/Sacerdote delle Rune 3 | 12 | Domini Guerra/Terra, Scacciare 7/giorno, incantesimi di guarigione coerenti col livello effettivo di incantatore |
-| **Nala Cantapietre** | Bardo 8/Spia Maestra 4 | 12 | Ispirare Coraggio +2, Attacco Furtivo +1d6 (Spymaster 4, corretto il 2026-11-19), *Velocità* al 3° liv coerenti |
+| **Borin Giuraferro** | Guerriero 10/Campione Nanico 3 | 13 | BAB +13, attacco +21/+16/+11 col Martello +2 (Str 20, Arma Focalizzata). Colpo Devastante e Postura Difensiva = rese semplificate di talenti/abilità Dwarven Defender-like, ok per quick-ref |
+| **Dara Occhiolesto** | Ranger 8/Esploratrice dei Picchi 4 | 12 | Nemico Prescelto Orchi +6/Giganti +4/Draghi +2: il terzo nemico e i bonus vengono dall'Esploratrice dei Picchi, classe non dell'SRD (`ARC08-01`, scheda di Dara fra i PNG giocabili, «Verifica 3.5»); a colpire e ai danni è la lettura di PF1e, non SRD 3.5, scelta del DM sulla card del 2026-11-25; Tiro Rapido/Multiplo ok; 2026-12-12: Tiro Multiplo a tre frecce (+14), Frecce Ricercanti contro l'occultamento e non la copertura, incremento dell'arco 49,5 m |
+| **Harbek Runaforte** | Chierico 9/Sacerdote delle Rune 3 | 12 | Domini Protezione/Terra (card 2026-11-19), LI 12, slot 6/8/7/6/5/5/4, incantesimi coerenti col livello effettivo di incantatore (2026-12-12) |
+| **Nala Cantapietre** | Bardo 8/Spia Maestra 4 | 12 | Ispirare Coraggio +2, Attacco Furtivo +1d6 (Spymaster 4, corretto il 2026-11-19), *Velocità* al 3° liv coerenti; *Suggestione* è di 2° per il bardo (SRD), CD 16; conosciuti 6/4/4/3 (tabella bardo SRD), il terzo di 3° è INFERRED; attacco +13/+8 (BAB +8) |
+| **Ragnhild Mantoferro** | Maga Invocatrice 10/Maestra del Sapere 3 | 13 | LI 13, slot 5/7/8/7/6/5/4/3: lo specialista ha uno slot in più per livello anche allo 0° (SRD), quindi 5 trucchetti; CA 18, 84 pf; arma: bastone ferrato non magico; ricchezza circa 86.000 su 110.000 con polvere di diamante da 250 mo e perla da 100 mo; l'8° slot di 2° viene dal segreto «More newfound arcana» (SRD, livello + Int 10) |
+| **Yrsa Portastendardo** | Cavaliera 12 (PF1e, Ordine del Drago) | 12 | CA 32 = 10 + 12 armatura completa +3 (+9 PF1e) + 5 scudo pesante d'acciaio +2 con Scudo Focalizzato + 1 Des + 2 deviazione + 2 naturale; SRD 3.5 darebbe 31; Sfida +18 danni (12 più 6 classe preferita, INFERRED); attacco +23/+18/+13 |
 
 **Nessun 5e-ismo** nelle schede (verifica `grep`: 0 occorrenze di azione
-bonus/vantaggio/reazione/CMB). Le rese "abilità principali" sono
+bonus/vantaggio/reazione). Su CMB: le cinque schede 3.5 non ne hanno; Yrsa è
+PF1e e riporta BMC e DMC come da PRD, che è il suo sistema. Le rese "abilità principali" sono
 semplificazioni da tavolo, non statblock completi — coerente con lo
 scopo (stampa e gioco immediato).
 

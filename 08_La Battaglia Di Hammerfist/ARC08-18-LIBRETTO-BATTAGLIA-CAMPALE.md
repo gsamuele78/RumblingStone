@@ -6,13 +6,12 @@
 > per il DM (`ARC08-19-SEGRETI-DELL-ORDA.md`).
 > **Dove si usa**: la scaramuccia dell'avanguardia nella Sessione 1 (§13), poi
 > i tre giorni dell'assedio di Hammerfist, giocati con i quattro eroi scelti
-> con le sei gemme del salto (`ARC07-DEF-4` Scena 13-bis; `ARC08-15`).
+> con le sei gemme del salto (`ARC07-DEF-4` Scena 13-bis; `ARC08-15`); gli altri due, Ragnhild e Yrsa, prendono la squadra di chi manca (vedi «Chi tiene cosa»).
 > **Fonte delle regole**: il sistema canonico di `mass_combat_guide_Dm.md`
 > (1d20 + AU contro DU, PFU, morale), con le stesse probabilità, ma con i
 > dadi in mano ai giocatori. Perché e come è stato provato:
 > [ADR-0096](../plans/adr/ADR-0096-la-battaglia-campale-si-gioca-con-un-libretto.md).
-> **Stato**: proposta, provata in simulazione e con due letture a freddo;
-> manca la prova al tavolo.
+<!-- Stato: proposta, provata in simulazione e con due letture a freddo; manca la prova al tavolo. -->
 
 ---
 
@@ -44,6 +43,21 @@ Giorno 1, insieme ai modi di gioco (§9):
 | **Harbek** | le Mura | due di veterani | 3 |
 | **Dara** | la Torre Ovest | due di balestrieri | 2 |
 | **Nala** | la Torre Est | due di veterani | 2 |
+| **Ragnhild** | quello di chi manca, come sotto | la sua squadra | come lui |
+| **Yrsa** | quello di chi manca, come sotto | la sua squadra | come lui |
+
+Se manca Borin, Harbek o Nala, la sua squadra va a Ragnhild o a Yrsa; quella di Dara non si prende mai:
+
+| Manca | La prende | Settore |
+|---|---|---|
+| **Borin** | Yrsa; se non c'è, Ragnhild | il Cancello |
+| **Harbek** | Ragnhild; se non c'è, Yrsa | le Mura |
+| **Nala** | quella delle due che resta | la Torre Est |
+
+Se mancano Harbek e Nala, Ragnhild va alle Mura e Yrsa alla Torre Est. I giocatori possono scambiarsi le squadre prima del primo round; la tabella vale se non decidono.
+<!-- [CANONE — DM 2026-11-25, card «tabella Manca»]; fonte: ARC08-DEF-1, «Chi tiene cosa» -->
+
+Se nessun giocatore prende la gemma viola, Dara la muove il DM, come guida nella Torre Ovest `[CANONE — DM 2026-12-12, card «Dara del DM»]`.
 
 Il **fronte** è quanti reparti nemici ti stanno addosso nello stesso
 momento.
@@ -130,7 +144,7 @@ Ogni round il tuo eroe fa **una** di queste cose.
 
 - **Combattere.** Tira d20 + il **miglior bonus d'attacco** della sua scheda
   contro la DU di un reparto nemico del tuo settore, e usa la tabella unica.
-  Borin e Dara valgono da soli due reparti; Harbek e Nala poco più di uno.
+  Borin, Dara e Yrsa valgono da soli due reparti; Harbek e Nala poco più di uno; Ragnhild, col suo +5, meno di uno: il suo gesto vero è l'Incantesimo.
   Dara, con l'arco, può tirare anche contro un reparto di un settore vicino.
 - **Comandare.** L'eroe non colpisce: gira fra i suoi, chiama i nomi, tiene
   la linea. **+2** a tutti i dadi, rossi e bianchi, dei suoi reparti per quel
@@ -156,6 +170,8 @@ Ogni round il tuo eroe fa **una** di queste cose.
   fugga, è abbattuto: la sua carta esce dall'assedio e non torna. Nei due
   casi **+2** al morale della rocca (§6), una volta per duello. Nella prima battaglia
   si sfida il sergente dell'avanguardia (§13).
+
+**Il punto eroe.** Ognuno ne ha uno per tutto l'assedio, dall'alba del Giorno 1; non vale nella scaramuccia dell'avanguardia (§13). Fuori dalla battaglia si spende come dice la carta: **richiama** vuol dire riprendere un incantesimo già lanciato o un uso di un potere a usi giornalieri. Nel round di battaglia vale solo sul d20 del gesto Combattere (+8 prima di tirare, +4 dopo, oppure ritiro) o, per chi lancia, per richiamare, cioè riavere l'incantesimo del gesto Incantesimo appena speso. Gli eroi mossi dal DM non lo spendono.
 
 **Gli incantesimi minori e quelli su di te.** Un incantesimo sotto il 3°
 livello non è un gesto: si lancia in più, perché un round di battaglia
@@ -270,7 +286,7 @@ Nella Sessione 1 la battaglia campale c'è solo nell'avanguardia (§13).
   dell'avanguardia (`ARC08-19` §2).
 - Se nessuno ha preso la gemma viola, Dara la muove il DM come guida del
   gruppo di ricognizione: porta il gruppo sul crinale, e dove andare lo
-  decidono i giocatori `[CANONE — DM 2026-11-30]`.
+  decidono i giocatori. <!-- [CANONE — DM 2026-11-30] -->
 
 **Soli o insieme.** Due o più eroi possono tenere lo stesso settore: ognuno
 porta i suoi reparti e il suo gesto, e il fronte si allarga di **un** reparto
@@ -335,7 +351,8 @@ il DM racconta il conto.
 
 **Gli eroi.** Bonus d'attacco per **Combattere**, dalle schede del Bestiario:
 Borin **+21**, Dara **+19** (+25 contro gli orchi, +23 contro i giganti, +21
-con *grazia del gatto*), Harbek **+13**, Nala **+13**.
+con *grazia del gatto*), Harbek **+13**, Nala **+13**, Ragnhild **+5**, Yrsa **+23**.
+Il +1 razziale dei nani contro orchi e goblinoidi conta nei tiri di arma, non nel gesto Combattere: nel gesto il +1 non si aggiunge.
 <!-- storico: fino al 2026-11-19 Harbek +14, con Arma Focalizzata dal dominio della Guerra che Moradin non dà (scelta del DM sulla card del 2026-11-19) -->
 
 ---
@@ -364,7 +381,7 @@ arrivi alle mura. Il libretto si spiega subito prima, dopo il drago (§12), e
 questa è la prima volta che si tira.
 
 **La scena.** Ogni eroe guida una **squadra di guastatori**: un solo reparto
-(Borin la Guardia del Cancello, Harbek e Nala veterani, Dara balestrieri),
+(Borin la Guardia del Cancello, Harbek e Nala veterani, Dara balestrieri; Ragnhild e Yrsa quella di chi manca, come in «Chi tiene cosa»),
 sul pendio sotto le mura, senza merlature. Scavano fosse, abbattono pini sul
 sentiero, preparano frane. Le trappole sono già a metà: i round sono gli
 ultimi colpi di piccone. Ogni ora che rubano all'orda è un'ora in più per le
