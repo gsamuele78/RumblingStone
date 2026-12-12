@@ -3981,12 +3981,13 @@ terza è la chiusa di Moradin, votata alla cieca da Jfs il 25/11; subito dopo vi
 > momento in cui ognuno di voi ha scelto. La pietra li tiene tutti, uno per
 > uno, come si tiene una cosa che servirà.*
 
-> **Read-aloud — l'incudine, 3 di 3: la voce.** *Poi una voce,
-> come una campana che batte una volta sola: «Ben fatto, figli miei. Avete
-> salvato la fortezza come doveva accadere. Avete chiuso il cerchio. Questo
-> ferro l'ho messo io sul fuoco, e stamattina l'avete battuto voi, davanti a
-> tutti. Quello che è battuto non torna minerale. Ora andate: la luce del Rubino non ha finito.» Nessuno ha visto muoversi una bocca. La voce è nei
-> denti, e ci resta.*
+> **Read-aloud — l'incudine, 3 di 3: la voce.** *Sentite tutti il
+> rumore di una incudine echeggare nell'aria. Poi una voce, come una campana
+> che batte una volta sola: «Ben fatto, figli miei. Avete salvato la fortezza
+> come doveva accadere. Avete chiuso il cerchio. Questo ferro l'ho messo io
+> sul fuoco, e stamattina l'avete battuto voi, davanti a tutti. Quello che è
+> battuto non torna minerale.» Un momento dopo, più piano, come si parla a chi
+> ha già la mano sul mantice: «Ora lasciate fare alla pietra rossa.»*
 
 ✏️ *I lampi della battuta 2 si adattano a quello che il tavolo ha fatto davvero:
 gli alberi in marcia sono i Treant di Hella, e se non hanno caricato il lampo è
@@ -4040,33 +4041,41 @@ dice quante serate dura, che cosa trovano i PG dopo, né chi c'è dietro una
 gemma prima del passo 8.
 
 
-> **Read-aloud — la caduta, 1 di 3: la piena.** *Prima viene il
-> caldo, sulla faccia, come quando si apre la bocca di una fornace. La luce
-> del Rubino riempie il cortile fino ai merli, rossa, e dentro quella luce i
-> piedi non toccano più. Poi la montagna trema dalle radici, e la luce parte.
-> Vi porta con sé come una piena porta i tronchi: gli alberi del bosco si
-> piegano fino a terra al vostro passaggio, le voci dei nani restano
-> indietro, e non c'è niente a cui tenersi. Sotto di voi le stagioni girano
-> come i raggi di una ruota. Un nano posa una pietra, e suo nipote ne posa
-> cento sopra la sua.*
+> **Read-aloud — la caduta, 1 di 3: la piena.** *La gemma al
+> centro della corona si materializza iniziando a pulsare. Prima viene il
+> caldo ardente, sulla faccia, come quando si apre la bocca di una fornace.
+> Dopo un attimo la luce della gemma esce dalla corona di Thorik, riempie il
+> cortile fino ai merli, rossa, e dentro quella luce i vostri piedi non
+> toccano più la terra. Poi la montagna trema dalle radici, e la luce e la sua
+> forza ardente vi ingloba tutti e quattro. Vi porta con sé in alto come una
+> piena di un fiume tempestoso porta senza indugio i suoi tronchi. Vedete gli
+> alberi del bosco a est che si coricano tutti dalla stessa parte, come l'erba
+> investita da una folata di fortissimo vento. Sotto di voi ottocento nani
+> cadono in ginocchio, le loro voci restano indietro, così come le mura
+> bianche di Hammerfist.*
 
-> **Read-aloud — la caduta, 2 di 3: la fortezza che cresce.**
-> *Hammerfist, quella che avete difeso stamattina, cresce come cresce una
-> cosa viva. Mette torri. Perde un bastione e lo rifà più largo; scava, si
-> alza, butta fuori guglie dalla roccia. I cortili si riempiono e si vuotano
-> di gente che ha appena il tempo di invecchiare. La targa di bronzo accanto
-> alla porta, lucida un momento fa, si fa bruna, poi nera, e le lettere non
-> si leggono più. Gli inverni le passano sopra a centinaia, e fanno un rumore
-> solo, lungo, di vento.*
+> **Read-aloud — la caduta, 2 di 3: la fortezza che cresce.** *Poi
+> sospinti più in alto di ogni cima inizia a cambiare il tempo attorno a
+> voi. Il sole attraversa il cielo in un respiro, e torna, e torna ancora,
+> finché giorno e notte battono come un martello sull'incudine, troppo svelti
+> per contarli. Sotto, Hammerfist non sta ferma. Nascono nani, imbiancano,
+> scendono nella pietra, e i nipoti dei loro nipoti sono già vecchi. Una torre
+> sale accanto alla porta. Un'ala intera cede, e al suo posto ne tirano su una
+> più larga. Dove c'era roccia nuda spuntano guglie. Le mura bianche
+> ingrigiscono, poi anneriscono, e nel cortile, che si allarga, la statua del
+> re resta dov'è: ogni secolo la consuma di un dito.*
 
-> **Read-aloud — la caduta, 3 di 3: sei.** *Poi la luce del
-> Rubino rallenta, o siete voi. Il suo potere vi ha portati tutti e quattro
-> attraverso tutto questo, e adesso si consuma. Davanti a voi la luce si
-> assottiglia, trema, e si divide. Sei fasci, aperti a ventaglio, a distanza
-> uguale: uno bianco, uno azzurro, uno viola, uno color del rame, uno grigio
-> come il fumo, uno bruno. A guardarli bene, ogni fascio finisce in un punto
-> fermo e duro, che la luce attraversa. Sei gemme. È l'ultimo fuoco del
-> Rubino, spartito in sei, e ognuna brucia per conto suo.*
+> **Read-aloud — la caduta, 3 di 3: sei.** *E dopo in un attimo,
+> che appare interminabile, tutto si ferma. Il potere della gemma rossa che vi
+> ha trasportato attraverso le ere sembra stabilizzarsi. Il fuoco del Rubino è
+> speso, e la forza della luce rossa cala come cala un ferro tolto dalla
+> forgia; ma invece di annerire si divide come un fascio di luce che colpisce
+> un prisma. Sei fasci di luce, a raggiera, alla stessa distanza l'uno
+> dall'altro, e nessuno dei sei è più rosso, ognuno ha un colore suo: uno
+> bianco, uno azzurro, uno viola, uno color del rame, uno grigio come il fumo,
+> uno bruno. In fondo a ogni fascio la luce si stringe e si rapprende, come la
+> colata nello stampo. Sei gemme, piccole, ferme nel vuoto davanti a voi. Sono
+> quello che resta di quel fuoco. Intorno non c'è altro.*
 
 **Le sei gemme.** Si leggono a chi è di turno, toccando la pietra.
 
@@ -4083,41 +4092,43 @@ gemma prima del passo 8.
 nell'ordine in cui hanno scelto.
 
 > **Read-aloud — il corpo nuovo, Thorik e l'ascia.**
-> *Per te il viaggio finisce di colpo, Thorik. La tua essenza è attirata
-> verso un altro corpo, e ci arriva come un martello che trova l'incudine:
-> un colpo solo, e sei fermo. La prima cosa che manca è un suono. L'ascia
-> non canta. Non c'è, e la destra, chiusa per abitudine, stringe aria. Poi
-> manca il resto: la Corona sulla fronte, il Peso nel petto. Quello che c'è,
-> invece, è di qualcun altro. Un altro fiato. Un'altra schiena. In bocca, il
-> sapore di una cena che non hai mangiato. Quel corpo ha un nome suo. Qualcuno, lì accanto, lo dice.*
+> *Per te lo strappo finisce di colpo, Thorik, come un martello che trova
+> l'incudine: un colpo solo, e sei fermo. La prima cosa che manca è un suono.
+> L'ascia non canta. Non c'è, e la destra, chiusa per abitudine, stringe aria.
+> Poi manca il resto: la Corona sulla fronte, il Peso nel petto. Quello che
+> c'è, invece, è di qualcun altro. Un altro fiato. Un'altra schiena. In bocca,
+> il sapore di una cena che non hai mangiato. Sei nel corpo di un altro, e
+> quell'altro ha un nome suo. Qualcuno, lì accanto, lo dice.*
 
 > **Read-aloud — il corpo nuovo, Tordek in tre respiri.**
-> *Tordek. Tre respiri. Il primo è ancora tuo, nella luce rossa. Il secondo non lo è
-> già più: il respiro entra
-> in un petto fatto in un altro modo, dove c'è già un fiato che ha il suo
-> passo. Al terzo sei in piedi su una pietra vera, ma le gambe hanno
-> un'altra misura e il pavimento non è dove l'hai sempre trovato. Barcolli,
-> e per restare in piedi ti appoggi a un muro. La mano contro il muro non è
-> la tua: altre nocche, altri calli, nessun Braciere al polso. Di un corpo
-> solo avevi fatto un attrezzo che conoscevi a occhi chiusi. Questo non lo
-> conosci. È di un altro, è vivo, è caldo, e adesso lo abiti tu.*
+> *Tordek. Tre respiri. Il primo è ancora tuo, nel rosso. Il secondo non lo è
+> già più: entra in un petto fatto in un altro modo, e dentro ci trova un
+> fiato che ha il suo passo. Al terzo sei in piedi su una pietra vera, e cadi
+> lo stesso, perché le gambe hanno un'altra misura e il pavimento non è dove
+> l'hai sempre trovato. Ti tiene su un muro. La mano contro il muro non è la
+> tua: altre nocche, altri calli, nessun Braciere al polso. Di un corpo solo
+> avevi fatto un attrezzo che conoscevi a occhi chiusi. Questo non lo conosci.
+> È di un altro, è vivo, è caldo, e adesso lo abiti tu.*
 
 > **Read-aloud — il corpo nuovo, Hella come un seme.** *Sei già
 > morta una volta, Hella, e ti sei già svegliata in una carne rifatta. Questo
 > è diverso. Tu scendi piano, come scende un seme, e dove ti fermi c'è già
-> qualcuno: un corpo intero, caldo, che respirava da prima di te. E ci entri, piano. Poi lo stupore, tutto
-> insieme. Lungo le braccia non risponde nessuna radice. Sul petto non pesa
-> la Collana, e accanto alla gamba non c'è Durik. C'è un altro sangue, più
-> svelto. Altre mani. Addosso, l'odore di una vita che non è la tua. Non sei
-> più tu, e sei sveglia.*
+> qualcuno: un corpo intero, caldo, che respirava da prima di te. Ci entri
+> come l'acqua entra nella terra. Poi lo stupore, tutto insieme. Lungo le
+> braccia non risponde nessuna radice. Sul petto non pesa la Collana, e
+> accanto alla gamba non c'è Durik. C'è un altro sangue, più svelto. Altre
+> mani. Addosso, l'odore di una vita che non è la tua. Non sei più tu, e sei
+> sveglia.*
 
 > **Read-aloud — il corpo nuovo, Artemis buttato giù.** *Tu
-> non sei di questa pietra, Artemis, e la luce del Rubino se n'è accorta. Gli altri li ha lasciati posare; te la luce tiene un momento di più, ti rigira, e poi ti butta giù di traverso, come si butta un osso. La
-> tua essenza è attirata verso un altro corpo, che non è fatto come il tuo.
-> Il pavimento è troppo vicino. Le spalle sono larghe, le gambe corte e
-> piantate, e ogni passo ha un peso che i tuoi non hanno mai avuto. Sul dito
-> l'Anello non c'è: c'è il dito, nudo, per la prima volta da quando si è
-> legato a te. Qui non hai ali. Hai due mani forti, che non hai mai visto.*
+> non sei di questa pietra, Artemis, e il rosso se n'è accorto. Gli altri li
+> posa. Te ti tiene un momento di più, ti rigira, prende qualcosa che lì per
+> lì non ha nome, e poi ti butta giù di traverso, come si butta un osso. Cadi
+> in un corpo che non è fatto come il tuo. Il pavimento è troppo vicino. Le
+> spalle sono larghe, le gambe corte e piantate, e ogni passo ha un peso che i
+> tuoi non hanno mai avuto. Sul dito l'Anello non c'è: c'è il dito, nudo, per
+> la prima volta da quando si è legato a te. Qui non hai ali. Hai due mani
+> forti, che non hai mai visto.*
 
 
 - **Attivazione gemme**: portale aperto da Topazio+Smeraldo; il **Rubino
