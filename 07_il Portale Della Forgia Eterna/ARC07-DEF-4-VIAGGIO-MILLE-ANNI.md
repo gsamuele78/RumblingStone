@@ -4258,7 +4258,7 @@ semi, cane, anello, ombra, ali, alba o peso.
 > bianche di Hammerfist.*
 
 > **Read-aloud (LotR lead) — la caduta, 2 di 3: la fortezza che cresce.** *Poi
-> sospinti a circa 100 metri di altezza inizia a cambiare il tempo attorno a
+> sospinti più in alto di ogni cima inizia a cambiare il tempo attorno a
 > voi. Il sole attraversa il cielo in un respiro, e torna, e torna ancora,
 > finché giorno e notte battono come un martello sull'incudine, troppo svelti
 > per contarli. Sotto, Hammerfist non sta ferma. Nascono nani, imbiancano,
