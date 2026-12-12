@@ -702,7 +702,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **102** | |
-| **CA** | **21** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 naturale. Contatto 15, colto alla sprovvista 16 |
+| **CA** | **21** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 *Amuleto dell'Armatura Naturale +1*. Contatto 15, colto alla sprovvista 16 |
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6 m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | Tempra e Volontà aperte: vedi `ARC08-01`, scheda di Dara fra i PNG giocabili, «Verifica 3.5» |
@@ -713,7 +713,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 **Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.
 **Lingue:** Comune, Nanico, Gigante.
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), cannocchiale.
 
 **ABILITÀ PRINCIPALI:**
 *   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)** (a colpire e ai danni).
@@ -768,7 +768,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **90** | |
-| **CA** | **20** | 10 + 4 Armatura di Cuoio +2 + 4 Des + 1 naturale + 1 Schivare. Contatto 15, colto alla sprovvista 15 |
+| **CA** | **20** | 10 + 4 Armatura di Cuoio +2 + 4 Des + 1 *Amuleto dell'Armatura Naturale +1* + 1 Schivare. Contatto 15, colto alla sprovvista 15 |
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6 m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
@@ -781,7 +781,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 **Abilità:** Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7, Sopravvivenza +0.
 **Lingue:** Comune, Nanico, Orchesco, Goblin (capisce gli ordini dell'orda entro 9 m, Ascoltare CD 15).
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-**Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
+**Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo).
 
 **ABILITÀ PRINCIPALI:**
 *   **Musica Bardica (8/giorno):**
@@ -793,7 +793,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
-*   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
+*   **Canto di Guerra Nanico:** per i nani alleati Ispirare Coraggio vale **+3 invece di +2**, a colpire, ai danni e ai TS contro paura e charme; sostituisce il +2, non si somma `[CANONE — DM 2026-12-12, card «Canto di Guerra Nanico»; regola della casa, non SRD]`.
 
 ---
 <div style="page-break-before:always"></div>

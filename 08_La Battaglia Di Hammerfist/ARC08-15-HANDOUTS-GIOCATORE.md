@@ -54,7 +54,7 @@
 > *Sei la migliore esploratrice di Hammerfist, occhi acuti come lame.
 > Agisci dalle ombre, eliminando i bersagli prioritari da lontano.*
 
-- **PF** 102 · **Iniziativa** +4 · **CA** 21, contatto 15, colto alla sprovvista 16 (10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 naturale) · **Velocità** 6 m (ignori terreno difficile in montagna)
+- **PF** 102 · **Iniziativa** +4 · **CA** 21, contatto 15, colto alla sprovvista 16 (10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 *Amuleto dell'Armatura Naturale +1*) · **Velocità** 6 m (ignori terreno difficile in montagna)
 - **TS**: Tempra +12, Riflessi +14, Volontà +9
 - **Attacco a distanza** +19/+14/+9 — *Arco Lungo Composito +3* (1d8+6, ×3)
 - **Mischia** +16/+11/+6 — *Ascia da Mano +2* (1d6+5), l'altra mano libera; con due asce, senza il talento per combattere con due armi: principale +12/+7/+2 (1d6+5), secondaria +8 (1d6+3)
@@ -68,7 +68,7 @@
 - **Cannocchiale**: quello che guardi si vede due volte più grande. Senza,
   le CD per contare l'orda dal crinale salgono di 10.
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-- **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
+- **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), cannocchiale.
 - **Battaglia campale**: Combattere **+19**, **+25** contro un reparto d'orchi.
 
 ### HANDOUT 3 — HARBEK RUNAFORTE, *Custode dell'Ultima Runa*
@@ -97,7 +97,7 @@
 > *Ufficialmente barda di corte, in realtà occhi e orecchie di
 > Hammerfist. Il tuo sorriso può celare una lama.*
 
-- **PF** 90 · **Iniziativa** +4 · **CA** 20, contatto 15, colto alla sprovvista 15 (10 + 4 Armatura di Cuoio +2 + 4 Des + 1 naturale + 1 Schivare) · **Velocità** 6 m
+- **PF** 90 · **Iniziativa** +4 · **CA** 20, contatto 15, colto alla sprovvista 15 (10 + 4 Armatura di Cuoio +2 + 4 Des + 1 *Amuleto dell'Armatura Naturale +1* + 1 Schivare) · **Velocità** 6 m
 - **TS**: Tempra +7, Riflessi +14, Volontà +9
 - **Attacco** +13/+8 in mischia — *Stocco Affilato +1* (1d6+3, 15-20/×2) · **Lotta** +10
 - **Attacco Furtivo** +1d6 (bersagli colti alla sprovvista o fiancheggiati)
@@ -111,7 +111,7 @@
   dell'orda entro 9 m (Ascoltare CD 15; se vuoi restare nascosta, anche
   Nascondersi contrapposto all'Osservare di chi parla).
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-- **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
+- **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo).
 - **Componenti**: una perla da 100 mo (*identificare*)
 - **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri).
 
@@ -271,7 +271,7 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
-| **Ispirare Coraggio** | 8 usi di musica al giorno, azione standard; dura finché canti e 5 round dopo | gli alleati che ti sentono hanno **+2** a colpire e ai danni, e ai TS contro paura e charme. Con il **Canto di Guerra Nanico** i nani alleati hanno +1 in più a colpire (+3 in tutto) | **+1** ai tuoi reparti per il giorno; il Canto di Guerra Nanico non cambia niente |
+| **Ispirare Coraggio** | 8 usi di musica al giorno, azione standard; dura finché canti e 5 round dopo | gli alleati che ti sentono hanno **+2** a colpire e ai danni, e ai TS contro paura e charme. Con il **Canto di Guerra Nanico** i nani alleati hanno **+3** invece di +2, per le stesse cose | **+1** ai tuoi reparti per il giorno; il Canto di Guerra Nanico non cambia niente |
 | **Suggestione** (musica) | su una creatura affascinata; non conta fra i tuoi usi di musica | le fai fare una cosa ragionevole (TS Volontà CD 18) | no |
 | **Affascinare** (musica) | un uso, fino a 3 creature che ti sentono entro 27 m | restano fermi ad ascoltarti finché canti, al massimo 8 round; il TS Volontà ha come CD il risultato della tua prova di Intrattenere (d20 + 16) | nell'inganno dell'avanguardia, CD **18** |
 | **Attacco Furtivo** | contro chi è colto alla sprovvista o fiancheggiato | **+1d6** danni (in media 3,5) | no |

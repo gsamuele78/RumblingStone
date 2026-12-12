@@ -1217,7 +1217,7 @@ drago, al posto del gesto del round.
   uno per incantesimo): senza *scudo* Fauci ha CA 37, senza i due 33. Il
   drago non li rilancia in questo passaggio.
 - **Nala**: *dissolvi magie* come Harbek, con d20 + 8; o Ispirare Coraggio,
-  che dà +2 ai TS contro la paura a chi la sente, cioè contro la Presenza; o
+  che dà +2 ai TS contro la paura a chi la sente (+3 ai nani), cioè contro la Presenza; o
   un'*immagine silenziosa* (216 m) di una balista che si alza sull'altra
   torre: il drago ci crede se non la studia, e il soffio va lì invece che
   sulla Torre Ovest.
@@ -2078,7 +2078,7 @@ in `ARC08-02` §3.
   l'incantesimo spezza solo oggetti fragili (SRD). Non serve. La prima
   stesura dava 5d6 alla cavalcatura.
 - **Ispirare Coraggio** al round 1: +2 ai TS contro la paura per chi la
-  sente, cioè contro la Presenza terrificante.
+  sente (+3 per i nani), cioè contro la Presenza terrificante.
 - ***Dissolvi magie*** su Fauci come Harbek, con d20 + 8. Mentre canta non
   lancia incantesimi: o l'uno o l'altro, nel round.
 
@@ -2458,7 +2458,7 @@ prima non è sulla carta di Nala, la seconda c'è).
   muore), ed è la prima cosa che fa se il Re è coperto. Su Yrsa il colpo di
   grazia non uccide nemmeno con la Tempra fallita: la lascia a −9 (Scena 6,
   «Yrsa»).
-- **Nala**: Ispirare Coraggio tiene l'anello (+2 a colpire e danni, e vale
+- **Nala**: Ispirare Coraggio tiene l'anello (+2 a colpire e danni, +3 ai nani; vale
   come l'ordine del round). Mentre canta può muoversi e attaccare, ma non
   lanciare: *Immagine speculare* su di sé costa il canto di quel round, e
   si lancia prima del round 2 se il suo giocatore lo chiede nel «prima».

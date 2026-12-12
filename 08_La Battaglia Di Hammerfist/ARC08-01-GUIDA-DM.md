@@ -838,7 +838,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 **Iniziativa:** +4; 
 **Sensi:** Scurovisione 18 m; Ascoltare +18, Osservare +18
-**CA:** 21 (+5 armatura, +4 Des, +1 schivare, +1 naturale `[INFERRED — da dove viene la naturale?; base: nessuna fonte del repo; scelta DM aperta]`), contatto 15, colto alla sprovvista 16
+**CA:** 21 (+5 armatura, +4 Des, +1 schivare, +1 naturale dall'*Amuleto dell'Armatura Naturale +1*), contatto 15, colto alla sprovvista 16
 **PF:** 102 (12d8+48)
 **TS:** Tempra +12, Riflessi +14, Volontà +9 (Tempra e Volontà aperte: vedi la «Verifica 3.5» sotto)
 **Velocità:** 6 m (scelta del DM per i pregen nani: il foglio non ne scrive un'altra)
@@ -851,7 +851,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) `[INFERRED — Quale talento occupa lo spazio generale che Resistenza Fisica lasciava libero?; base: Resistenza Fisica è l'Endurance che il Ranger riceve gratis al 3° (SRD), quindi «Resistenza Fisica» e «Endurance» scritti insieme erano lo stesso talento due volte; Tiro Lontano non cambia nessun numero della scheda; scelta DM aperta]`. Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Schivare, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
 **Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
-**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
 
 **Tattiche di Combattimento:**
 - **Posizionamento:** Cerca sempre terreno sopraelevato
@@ -950,14 +950,14 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 **Iniziativa:** +4; 
 **Sensi:** Scurovisione 18 m; Ascoltare +15, Osservare +15
-**CA:** 20 (+4 armatura, +4 Des, +1 naturale `[INFERRED — da dove viene la naturale di Nala?; base: nessuna fonte del repo; scelta DM aperta]`, +1 schivare), contatto 15, colto alla sprovvista 15
+**CA:** 20 (+4 armatura, +4 Des, +1 naturale dall'*Amuleto dell'Armatura Naturale +1*, +1 schivare), contatto 15, colto alla sprovvista 15
 **PF:** 90 (12d6+48)
 **TS:** Tempra +7, Riflessi +14, Volontà +9 [Spia Maestra 4 INFERRED: Tempra e Volontà scarse +1, Riflessi buona +4 su 4 livelli; Bardo 8 SRD: Tempra scarsa 2 + Cos 4 = 6, Riflessi buona 6 + Des 4 = 10, Volontà buona 6 + Volontà di Ferro 2 + Sag 0 = 8]
 **Velocità:** 6 m (scelta del DM per i pregen nani: il foglio non ne scrive un'altra)
 **Attacco Base:** +8 [INFERRED: Spia Maestra 4 non in cache; Bardo 8 SRD = +6]; 
 **Lotta:** +10
 **Attacco:** *Stocco Affilato +1* +13/+8 in mischia (1d6+3/15-20)
-**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi) `[INFERRED — esiste il Canto di Guerra Nanico di Nala?; base: assente dall'SRD; presente in ARC08-15 (carta di Nala) e in ARC08-02 r.796 senza fonte]` (due bonus morali non si sommano, SRD: finché il DM non decide vale il più alto, a meno che il Canto sia senza tipo), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
+**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (per i nani alleati Ispirare Coraggio vale +3 invece di +2, a colpire, ai danni e ai TS contro paura e charme; non si somma, sostituisce) `[CANONE — DM 2026-12-12, card «Canto di Guerra Nanico»; regola della casa, non SRD: Ispirare Coraggio SRD dà +2 all'8° livello di bardo e +3 al 14°]`, Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
 *   3° (CD 17): *Velocità*, *Dissolvi Magie*, *Immagine Maggiore* `[INFERRED — Quale terzo incantesimo di 3° conosce Nala?; base: tabella Bard Spells Known SRD (3 conosciuti di 3° all'8° livello) e lista Brd 3 SRD: Immagine Maggiore, per una spia che inganna con le illusioni]`
 *   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Suggestione* (Brd 2, SRD)
@@ -967,7 +967,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Talenti:** Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare) (Arma Accurata = Weapon Finesse SRD: usa la Destrezza per il tiro per colpire; il bardo ha già la competenza nello Stocco, quindi non è il talento a dare la competenza).
 **Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7, Sopravvivenza +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Orchesco, Goblin: capisce gli ordini dell'orda entro 9 m con Ascoltare CD 15.
-**Equipaggiamento:** *Armatura di Cuoio +2* `[INFERRED — Che effetto ha l'armatura «Senza Tracce» e vale ancora il *Kit da Scasso Perfetto*?; base: nome fuori dall'SRD; tolti dalla scheda stampabile]`, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
+**Equipaggiamento:** *Armatura di Cuoio +2* `[INFERRED — Che effetto ha l'armatura «Senza Tracce» e vale ancora il *Kit da Scasso Perfetto*?; base: nome fuori dall'SRD; tolti dalla scheda stampabile]`, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo).
 
 **Tattiche di Combattimento:**
 - **Inizio Battaglia:** Potenziare gli alleati con Ispirare Coraggio e *Velocità*
@@ -3123,7 +3123,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **102** | |
-| **CA** | **21** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 naturale. Contatto 15, colto alla sprovvista 16 |
+| **CA** | **21** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 *Amuleto dell'Armatura Naturale +1*. Contatto 15, colto alla sprovvista 16 |
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6 m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | Tempra e Volontà aperte: vedi la «Verifica 3.5» nella scheda di Dara fra i PNG giocabili, sopra in questo file |
@@ -3141,7 +3141,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Abilità e Lingue:** sono nello statblock dello stesso eroe, più sopra in questo file, e in `ARC08-15`; qui non si ripetono.
-**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), cannocchiale.
 
 ---
 
@@ -3189,7 +3189,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **90** | |
-| **CA** | **20** | 10 + 4 Armatura di Cuoio +2 + 4 Des + 1 naturale + 1 Schivare. Contatto 15, colto alla sprovvista 15 |
+| **CA** | **20** | 10 + 4 Armatura di Cuoio +2 + 4 Des + 1 *Amuleto dell'Armatura Naturale +1* + 1 Schivare. Contatto 15, colto alla sprovvista 15 |
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6 m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
@@ -3209,11 +3209,11 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
-*   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
+*   **Canto di Guerra Nanico:** per i nani alleati Ispirare Coraggio vale **+3 invece di +2**, a colpire, ai danni e ai TS contro paura e charme; sostituisce il +2, non si somma `[CANONE — DM 2026-12-12, card «Canto di Guerra Nanico»; regola della casa, non SRD]`.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Abilità e Lingue:** sono nello statblock dello stesso eroe, più sopra in questo file, e in `ARC08-15`; qui non si ripetono.
-**Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
+**Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo).
 
 ---
 
