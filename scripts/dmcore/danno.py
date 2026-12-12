@@ -188,7 +188,7 @@ _SENZ_ARMI = "Unarmed strike"
 
 _LIVELLI_MONACO = re.compile(r"\b(?:monaco|monk)\s+(\d+)\b", re.I)
 _RAFFICA = re.compile(r"\b(?:raffica|flurry)\b", re.I)
-_PUGNI_POTENTI = re.compile(r"(?:pugni potenti|mighty fists)\s*\+(\d+)", re.I)
+_PUGNI_POTENTI = re.compile(r"(?:pugni (?:potenti|possenti)|mighty fists)\s*\+(\d+)", re.I)
 #: SRD 3.5, «Monk», tabella dei privilegi di classe: il danno del colpo senz'armi di un monaco Medio per livello
 _COLPO_DEL_MONACO = ((3, "1d6"), (7, "1d8"), (11, "1d10"), (15, "2d6"), (19, "2d8"), (20, "2d10"))
 
@@ -218,7 +218,7 @@ def _colpo_senz_armi_del_monaco(a, chi: str, tipo: str, mod_for: "int | None", t
         return
     pot = _PUGNI_POTENTI.search(talenti)
     pot = int(pot.group(1)) if pot else 0
-    if a.bonus not in {mod_for, mod_for + pot}:
+    if a.bonus != mod_for + pot:
         scarti.append({"parentesi": a.testo, "campo": "danno.bonus", "scritto": a.bonus, "atteso": mod_for + pot,
                        "nota": f"«{chi}»: Forza {mod_for:+d}" + (f", pugni potenti {pot:+d}" if pot else "")})
 
@@ -261,7 +261,7 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
                                "nota": f"«{a.nome.strip()}»: {nat['nome']} della creatura base {creatura[0]}"})
             continue
         chi = a.nome.strip()
-        if arma["nome"] == _SENZ_ARMI and _MONACO.search(tipo + " " + talenti):
+        if arma["nome"] == _SENZ_ARMI and _MONACO.search(tipo):
             _colpo_senz_armi_del_monaco(a, chi, tipo, mod_for, talenti, passi, sistema, scarti, nv)
             continue
         # dado

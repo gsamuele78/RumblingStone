@@ -52,6 +52,21 @@ class ColpoDelMonaco(unittest.TestCase):
         d = con(MAEWEN, "colpo senz'armi +8/+3 (1d10+1) o raffica", "colpo senz'armi +8/+3 (1d10+2) o raffica")
         self.assertEqual([v["regola"] for v in d["violazioni"]], ["numero.danno.bonus"])
 
+    def test_il_potenziamento_scritto_ma_non_applicato_non_torna(self):
+        """Maewen ha l'amuleto +1: il danno senza il +1 non torna più (il bonus ammesso è uno solo)."""
+        d = con(MAEWEN, "colpo senz'armi +8/+3 (1d10+1) o raffica", "colpo senz'armi +8/+3 (1d10+0) o raffica")
+        self.assertEqual([v["regola"] for v in d["violazioni"]], ["numero.danno.bonus"])
+
+    def test_un_non_monaco_con_la_parola_monaco_nel_testo_non_cambia(self):
+        """Un guerriero che nomina un monaco nella prosa resta giudicato come prima: il colpo senz'armi è un'arma della tabella."""
+        testo = MONACO.read_text(encoding="utf-8")
+        self.assertIn("Monk 7", testo)
+        with tempfile.TemporaryDirectory() as t:
+            q = Path(t) / MONACO.name
+            q.write_text(testo.replace("Monk 7", "Fighter 7", 1), encoding="utf-8")
+            d = verifica(q)
+        self.assertEqual([v for v in d["non_verificabili"] if "monaco" in v["testo"] and "livello da monaco" in v["testo"]], [])
+
 
 if __name__ == "__main__":
     unittest.main()
