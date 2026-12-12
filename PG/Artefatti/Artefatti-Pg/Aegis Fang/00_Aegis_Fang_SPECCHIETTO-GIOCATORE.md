@@ -10,7 +10,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 - **Non fa:** non si somma ad altri bonus di potenziamento. Non vale per le altre armi, né per i colpi senz'armi.
 - **Tipo di azione e usi:** Sempre attivo · costante, finché impugni l'ascia.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** se un'altra arma magica che porti ti dà un bonus di potenziamento che si somma al +4.
+- **Chiedi al DM:** nulla su questo potere.
 
 ## Sacra
 
@@ -22,8 +22,8 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 
 ## Condotto Divino di Moradin
 
-- **Fa:** 1/giorno martelli il suolo con l'ascia e parte Guarigione (livello d'incantatore 15) su tutti i nani alleati entro 9 metri.
-- **Non fa:** cura solo i nani, non gli altri alleati. Non cura te se non sei nano.
+- **Fa:** 1/giorno martelli il suolo con l'ascia e parte Guarigione (livello d'incantatore 15) su tutti i nani alleati entro 9 metri, tu compreso.
+- **Non fa:** cura solo i nani, non gli altri alleati.
 - **Tipo di azione e usi:** Standard · 1/giorno.
 - **Dopo l'uso:** l'uso del giorno è speso; si ricarica all'alba.
 - **Chiedi al DM:** nulla su questo potere.
@@ -48,17 +48,17 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 
 - **Fa:** 3 volte al giorno, con un'azione veloce (comando) dichiarata prima del tiro d'attacco, contro una creatura del tipo drago di taglia Grande o più: +1d6 danni per ogni taglia sopra Media (Grande +1d6, Enorme +2d6, Mastodontica +3d6, Colossale +4d6).
 - **Non fa:** se l'attacco manca, o il bersaglio non è un drago, l'uso è perso. Contro le altre creature resta un'arma con il suo +4 e i suoi danni sacri.
-- **Tipo di azione e usi:** Rapida · 3/giorno, dichiarata prima del tiro.
+- **Tipo di azione e usi:** Veloce · 3/giorno, dichiarata prima del tiro.
 - **Dopo l'uso:** l'uso del giorno è speso, anche se il colpo manca.
 - **Chiedi al DM:** sull'attacco lanciato il testo tace: decide il DM al tavolo.
 
 ## Bane contro Fauci di Palude
 
-- **Fa:** contro un Fauci di Palude hai sempre +2 di competenza per colpire, +3d6 danni e critico ×4. Una volta per scontro, se colpisci, il Fauci è scosso 1d4 round, a meno che non superi un TS Volontà CD 22.
-- **Non fa:** non vale contro le altre creature, neanche simili. Solo lo scosso si usa una volta per scontro.
+- **Fa:** contro Fauci di Palude hai sempre +2 di competenza per colpire, +3d6 danni e critico ×4. Una volta per scontro, se colpisci, Fauci di Palude è scosso 1d4 round, a meno che non superi un TS Volontà CD 22.
+- **Non fa:** non vale contro altre creature. Solo lo scosso si usa una volta per scontro.
 - **Tipo di azione e usi:** Sempre attivo contro Fauci di Palude · lo scosso: Gratuita, 1/scontro.
 - **Dopo l'uso:** il bonus non si spende; lo scosso si ricarica al prossimo scontro.
-- **Chiedi al DM:** se il Bane vale contro un Fauci che è in forma diversa dal normale.
+- **Chiedi al DM:** nulla su questo potere.
 
 ## Cura ferite moderate
 
@@ -79,7 +79,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 ## Senzienza (Ego 20)
 
 - **Fa:** Aegis Fang ha Intelligenza 16, Saggezza 17, Carisma 18. Parla in Comune e Nanico, e comunica in telepatia. Ha scurovisione 18 m e Udito. Parla poco, consiglia solo nelle situazioni più disperate, e quando un drago è vicino lo senti.
-- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: l'Ego 20 può tirare un'opposizione (il DM decide quando). Al rito di Hella hai donato: per un arco intero non tira l'opposizione contro di te.
+- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: l'Ego 20 può tirare un'opposizione (il DM decide quando). Al rito di Hella hai donato: fino alla fine dell'Arco 08 (Battaglia di Hammerfist) non tira l'opposizione contro di te.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** quando l'Ego si oppone e con quale prova.

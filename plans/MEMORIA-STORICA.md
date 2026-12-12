@@ -5472,7 +5472,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** scelte per Jfs: azione dell'Aura, Comunione (1 round o 10 minuti), azione di Intuito di Moradin, CD 15 di Comando, allineamento di Aegis, LI di Cura ferite e Resistere all'energia, sovrapposizioni Corona/Aegis. Le pagine S0 di Aegis sono superate e non sono state toccate.
 
-### MS-0456 · 2026-12-12 · R-225: seconda lettura a freddo, Corona S3 r10 e Aegis S1 r7
+### MS-0456 · 2026-12-12 · R-225: seconda lettura a freddo, Corona S3 r10, S2 r7 e Aegis S1 r8
 
 - **Data:** 2026-12-12
 - **PR:** —
