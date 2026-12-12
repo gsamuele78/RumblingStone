@@ -10,7 +10,7 @@ Questo foglio dice, potere per potere, cosa fanno i Bracieri e cosa NON fanno. S
 - **Fa:** ti dà riduzione del danno 5/adamantio (scheda 05, valore del pieno risveglio).
 - **Non fa:** non ti rende immune a nulla. Il danno da armi non di adamantio viene ridotto di 5 e basta. Non vale contro le armi di adamantio.
 - **Tipo di azione e usi:** Sempre attivo · costante, finché indossi i guanti.
-- **Dopo l'uso:** non si spende nulla e non si ricarica nulla.
+- **Dopo l'uso:** nulla da spendere, nulla da ricaricare.
 - **Chiedi al DM:** se una riduzione di un altro effetto si somma a questa.
 
 ## Cuore di Brace
@@ -27,7 +27,7 @@ Questo foglio dice, potere per potere, cosa fanno i Bracieri e cosa NON fanno. S
 - **Non fa:** non vale contro le altre creature. Il +2 è un bonus di potenziamento sui colpi, e il danno +2d6 è un danno extra.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** se il drago è di taglia così grande che la regola cambia.
+- **Chiedi al DM:** se la regola cambia contro un drago di taglia molto grande.
 
 ## Maestria dell'Attacco Poderoso
 
@@ -35,12 +35,12 @@ Questo foglio dice, potere per potere, cosa fanno i Bracieri e cosa NON fanno. S
 - **Non fa:** non riduce la penalità ai danni. Dichiari -4: tiri come -3, ma i danni sono quelli di -4.
 - **Tipo di azione e usi:** Sempre attivo · costante, ogni volta che usi Attacco Poderoso.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** se con un'arma non naniche la regola vale.
+- **Chiedi al DM:** se la regola vale con un'arma non nanica.
 
 ## Cariche di Devastazione
 
 - **Fa:** hai 4 cariche al giorno (3 finché la Benedizione della Forgia non è attiva; è attiva, quindi 4). Quando confermi un colpo critico in mischia, puoi spendere cariche per aggiungere danni da forza: 1 carica +2d6, 2 cariche +3d6, 3 cariche +4d6.
-- **Non fa:** non si spendono fuori dal critico confermato. Non puoi spenderle su un colpo normale o su un mancato. Non ricaricano da sole: si recuperano all'alba, o con 8 ore di riposo e preghiera a Moradin.
+- **Non fa:** non si spendono fuori dal critico confermato. Non puoi spenderle su un colpo normale o su un colpo mancato. Non ricaricano da sole: si recuperano all'alba, o con 8 ore di riposo e preghiera a Moradin.
 - **Tipo di azione e usi:** Gratuita · 4/giorno (ricarica all'alba).
 - **Dopo l'uso:** con la Benedizione della Forgia, se il tiro per colpire era un 18-20 naturale e il critico è confermato, dopo aver speso le cariche recuperi 1 carica (massimo 4). Senza critico confermato non recuperi nulla.
 - **Chiedi al DM:** se la Cintura della Devastazione aggiunge cariche su questo stesso colpo.
@@ -55,10 +55,10 @@ Questo foglio dice, potere per potere, cosa fanno i Bracieri e cosa NON fanno. S
 
 ## Pugni di Magma
 
-- **Fa:** per un round, i colpi senz'armi ti fanno danni da fuoco pari al tuo bonus di Saggezza. Chi viene colpito deve superare un TS Tempra CD 18, altrimenti è infermo per 1 round.
+- **Fa:** per un round, i tuoi colpi senz'armi fanno danni da fuoco pari al tuo bonus di Saggezza. Chi viene colpito deve superare un TS Tempra CD 18, altrimenti è infermo per 1 round.
 - **Non fa:** non vale per le armi, solo per i colpi senz'armi.
 - **Tipo di azione e usi:** Rapida · 3/giorno.
-- **Dopo l'uso:** dopo l'azione veloce resta tutto il resto del round, come di norma.
+- **Dopo l'uso:** dopo l'azione veloce ti resta il resto del round, come di norma.
 - **Chiedi al DM:** se il bersaglio immune al fuoco è colpito lo stesso, e se il fuoco di Pugni di Magma si somma a Colpi del Fuoco nello stesso round.
 
 ## Pugno Frana
@@ -101,7 +101,7 @@ Questo foglio dice, potere per potere, cosa fanno i Bracieri e cosa NON fanno. S
 - **Dopo l'uso:** resta l'azione standard. Lettura letterale: l'attacco avviene dopo l'atterraggio, come un'azione standard, con un solo colpo. Non puoi colpire un drago mentre sei in aria, né a metà del salto.
 - **Chiedi al DM:** nulla sul colpo in cima: l'attacco si fa dopo l'atterraggio (scelta di Jfs, 5/12). Dopo il salto non prendi danno da caduta (scelta di Jfs, 5/12).
 
-**Come si conta il salto.** Dichiara prima come salti (in alto, in lungo o obliquo) e verso dove. Poi tira 1d20 + Forza + gradi in Saltare. I punti sono: una per ogni decina intera del tiro, più il modificatore di Saggezza, più uno ogni 3 m interi di velocità sopra i 12 m (15 m e 16 m valgono 1, 18 m vale 2). Ogni punto vale 1,5 m in alto e 3 m in lungo. Il salto obliquo va in lungo come il salto in lungo, e sale la metà di quanto avanza: con 7 punti, 21 m avanti e 10,5 m su. Se avanzi meno, sali la metà di quel meno (15 m avanti, 7,5 m su). Regola di Jfs del 5/12, per semplificare il gioco: sostituisce i tre quarti.
+**Come si conta il salto.** Dichiara prima come salti (in alto, in lungo o obliquo) e verso dove. Poi tira 1d20 + Forza + gradi in Saltare. I punti sono: uno per ogni decina intera del tiro, più il modificatore di Saggezza, più uno ogni 3 m interi di velocità sopra i 12 m (15 m e 16 m valgono 1, 18 m vale 2). Ogni punto vale 1,5 m in alto e 3 m in lungo. Il salto obliquo va in lungo come il salto in lungo, e sale la metà di quanto avanza: con 7 punti, 21 m avanti e 10,5 m su. Se avanzi meno, sali la metà di quel meno (15 m avanti, 7,5 m su). Regola di Jfs del 5/12, per semplificare il gioco: sostituisce i tre quarti.
 
 | Punti | In alto | In lungo | Obliquo (massimo: avanti, su = metà) |
 |---|---|---|---|
@@ -172,8 +172,8 @@ I valori sono il massimo: puoi saltare meno. Fonte: foglio 05b, tabella fino a 1
 
 ## Senzienza (Ego 18)
 
-- **Fa:** l'Ego dei guanti è 18. Se il portatore agisce come un pilastro per la sua gente, i guanti possono occasionalmente agire di propria volontà per proteggerlo: parare un colpo critico, stabilizzare una presa.
-- **Non fa:** non tollera codardia, tradimento o alleanza con i nemici giurati dei Nani. Se non è soddisfatto, non agisce per te.
+- **Fa:** l'Ego dei guanti è 18. Se il portatore agisce come un pilastro per la sua gente, i guanti possono a volte agire da soli per proteggerlo: parare un colpo critico, stabilizzare una presa.
+- **Non fa:** non tollera codardia, tradimento o alleanza con i nemici giurati dei Nani. Se non sono soddisfatti, non agiscono per te.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** quando i guanti sono soddisfatti, e se l'azione di protezione costa un uso.

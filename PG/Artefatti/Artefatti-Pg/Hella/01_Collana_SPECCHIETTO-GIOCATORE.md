@@ -3,7 +3,7 @@
 Stato: Collana Radicata (primo stadio), come sulle schede `01_Collana_Radicata.html` e `02_Durik_Guardiano_di_Pietra.html`. Foglio aggiornato al 2026-12-05.
 Ciò che non è qui non lo sai ancora: Radicata è il suo primo stato, non l'ultimo. Gli stadi successivi li consegna il DM quando succedono.
 
-Questo foglio dice, potere per potere, cosa fa la Collana e Durik, e cosa NON fanno. Se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
+Questo foglio dice, potere per potere, cosa fanno la Collana e Durik, e cosa NON fanno. Se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
 ## Saggezza della Terra
 
@@ -16,7 +16,7 @@ Questo foglio dice, potere per potere, cosa fa la Collana e Durik, e cosa NON fa
 ## Corteccia del Guardiano
 
 - **Fa:** +3 di armatura naturale alla CA.
-- **Non fa:** non si somma con un'altra armatura naturale: la scheda non dice altro, e la regola dell'SRD dà il bonus più alto.
+- **Non fa:** non si somma con un'altra armatura naturale: la scheda non dice altro, e per la regola dell'SRD vale il bonus più alto.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** se la forma ibrida (Avatar della Radice) ha già un'armatura naturale che si somma.
@@ -55,8 +55,8 @@ Questo foglio dice, potere per potere, cosa fa la Collana e Durik, e cosa NON fa
 
 ## Seme III (se Artemis ha donato): Rovo Eldritch
 
-- **Fa:** a volontà, un'azione standard, contatto a distanza 18 m: 2d6, metà rovi e metà fuoco. È magico, come il colpo da cui viene: la resistenza agli incantesimi vale.
-- **Non fa:** non si prepara e non finisce. Non si usa più a distanza di 18 m.
+- **Fa:** a volontà, un'azione standard, contatto a distanza 18 m: 2d6, metà rovi e metà fuoco. È magico, come il colpo da cui viene: si applica la resistenza agli incantesimi.
+- **Non fa:** non si prepara e non finisce. Non si usa oltre i 18 m.
 - **Tipo di azione e usi:** Standard · a volontà.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** se il Rovo si somma al Blast di Artemis nello stesso round. Nota: il dono di un dado a Hella riduce il colpo di Artemis da 7d6 a 6d6 per sempre (vedi la sezione «Dono al rito di Hella» nello specchietto dell'Anello).
@@ -71,7 +71,7 @@ Questo foglio dice, potere per potere, cosa fa la Collana e Durik, e cosa NON fa
 
 ## Quando gli artefatti si parlano
 
-- **Fa:** valgono con i portatori entro 9 m. Con i Bracieri (se Tordek ha donato): i tuoi Treant hanno resistenza al fuoco 10. Con l'Anello (se Artemis ha donato): quando usa Luce di Lathander, i tuoi Treant hanno Rigenerazione 1 per tutta la durata. Con la Corona: si sveglia quando pianterai la Ghianda al Cerchio della Quercia Vecchia; da allora, su terreno naturale, la Consapevolezza della Pietra di Thorik vale anche per te, e vedi attraverso i tuoi Treant.
+- **Fa:** questi legami valgono con i portatori entro 9 m. Con i Bracieri (se Tordek ha donato): i tuoi Treant hanno resistenza al fuoco 10. Con l'Anello (se Artemis ha donato): quando usa Luce di Lathander, i tuoi Treant hanno Rigenerazione 1 per tutta la durata. Con la Corona: si sveglia quando pianterai la Ghianda al Cerchio della Quercia Vecchia; da allora, su terreno naturale, la Consapevolezza della Pietra di Thorik vale anche per te, e vedi attraverso i tuoi Treant.
 - **Non fa:** la Corona è ancora dormiente: finché non pianti la Ghianda, non vale nulla. I legami con i Bracieri e l'Anello valgono solo se quel portatore ha donato.
 - **Tipo di azione e usi:** Sempre attivo · costante, con le condizioni scritte.
 - **Dopo l'uso:** nulla da spendere.
@@ -91,7 +91,7 @@ Questo foglio dice, potere per potere, cosa fa la Collana e Durik, e cosa NON fa
 - **Non fa:** non dà bonus al tiro per colpire. Non vale per gli altri attacchi di Hella.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** se il morso vale come adamantio contro una creatura che ha la RD 'adamantio'.
+- **Chiedi al DM:** se il morso vale come adamantio contro una creatura che ha la RD «adamantio».
 
 ## Durik: Percezione tellurica
 
@@ -120,7 +120,7 @@ Questo foglio dice, potere per potere, cosa fa la Collana e Durik, e cosa NON fa
 ## Durik: Legame (18 m)
 
 - **Fa:** gli dai ordini col pensiero entro 18 m, senza parlare. Oltre 18 m, fa l'ultima cosa che gli hai chiesto, o ti protegge. Sta sempre con te: non serve evocarlo. Se non gli dai ordini, ti protegge.
-- **Non fa:** non ti obbedisce se è morto: se viene distrutto torna polvere e serve la Collana per richiamarlo.
+- **Non fa:** se è distrutto non ti obbedisce: torna polvere, e serve la Collana per richiamarlo.
 - **Tipo di azione e usi:** Sempre attivo · a volontà (ordini col pensiero). Il costo in azione non è scritto sulla scheda.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** se dare un ordine costa un'azione di movimento o niente.

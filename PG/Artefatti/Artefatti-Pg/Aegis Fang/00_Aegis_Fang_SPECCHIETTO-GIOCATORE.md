@@ -15,7 +15,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 
 ## Ritornante
 
-- **Fa:** se lanci Aegis Fang, l'ascia vola indietro e torna a te appena prima del tuo turno successivo, pronta da usare in quel turno. Per riprenderla serve una mano libera, e il recupero è un'azione gratuita.
+- **Fa:** se lanci Aegis Fang, l'ascia torna in volo verso di te appena prima del tuo turno successivo, pronta da usare in quel turno. La riprendi con un'azione gratuita, se hai una mano libera.
 - **Non fa:** non torna nello stesso turno in cui l'hai lanciata: torna appena prima del tuo turno successivo. Se non la riprendi, o se ti sei spostato dopo il lancio, cade a terra nel quadretto da cui l'hai lanciata.
 - **Tipo di azione e usi:** Sempre attivo · il ritorno è automatico, il recupero è gratuito.
 - **Dopo l'uso:** nulla da spendere. Se la riprendi, puoi lanciarla di nuovo.
@@ -31,7 +31,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 
 ## Bane contro Fauci di Palude
 
-- **Fa:** contro un Fauci di Palude: +2 per colpire, +3d6 danni, critico ×4. Puoi usarlo una volta per scontro, come azione gratuita. Se colpisci, il Fauci è scosso 1d4 round, a meno che non superi una Volontà CD 22.
+- **Fa:** contro un Fauci di Palude: +2 per colpire, +3d6 danni, critico ×4. Puoi usarlo una volta per scontro, come azione gratuita. Se colpisci, il Fauci è scosso 1d4 round, a meno che non superi un TS Volontà CD 22.
 - **Non fa:** non vale contro le altre creature, neanche simili. Il Bane non dice altro sul bersaglio: se serve un dettaglio, chiedi al DM.
 - **Tipo di azione e usi:** Gratuita · 1/scontro, solo contro Fauci di Palude.
 - **Dopo l'uso:** nulla da spendere fino al prossimo scontro.

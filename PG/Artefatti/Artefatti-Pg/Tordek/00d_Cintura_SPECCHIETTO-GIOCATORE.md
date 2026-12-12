@@ -10,7 +10,7 @@ Questo foglio dice, potere per potere, cosa fa la Cintura e cosa NON fa. Se una 
 - **Fa:** hai 4 cariche al giorno. Prima di un colpo in mischia, ne spendi una per aggiungere +2d6 ai danni di quel colpo. Il danno è «da devastazione»: non è fuoco, freddo o altro elemento.
 - **Non fa:** una carica sola per colpo, sempre da +2d6: non cresce a +3d6 o +4d6 spendendone di più (quello è dei Bracieri, non della Cintura). Non vale per attacchi a distanza né per incantesimi. Non ricarica da sola: si recupera all'alba.
 - **Tipo di azione e usi:** Gratuita · 4/giorno (ricarica all'alba).
-- **Dopo l'uso:** nulla. La carica va spesa prima del tiro per colpire: se il colpo manca, la carica è persa.
+- **Dopo l'uso:** nulla. La carica va spesa prima del tiro per colpire: se il colpo manca, è persa.
 - **Chiedi al DM:** se le cariche della Cintura si sommano a quelle dei Bracieri sullo stesso colpo, e se sul critico il +2d6 si moltiplica. Il caso è aperto su card di Jfs.
 
 ## Rifiuto della Cintura

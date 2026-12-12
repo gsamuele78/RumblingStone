@@ -7,7 +7,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Dal primo giorno
 
-- **Fa:** da quando indossi la Corona: immunità alla paura, magica e naturale, e Scurovisione 36 m.
+- **Fa:** da quando indossi la Corona sei immune alla paura, magica e naturale, e hai Scurovisione 36 m.
 - **Non fa:** nulla di questo vale se non porti la Corona.
 - **Tipo di azione e usi:** Sempre attivo · costante, finché porti la Corona.
 - **Dopo l'uso:** nulla da spendere.
@@ -23,11 +23,11 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Consapevolezza della Pietra
 
-- **Fa:** a volontà puoi individuare porte segrete, scoprire trappole e comprendere linguaggi. Stando con i piedi su terra o pietra naturale hai +1 morale ai tiri per colpire e ai danni, e +2 di intuizione alla CA.
+- **Fa:** a volontà puoi individuare porte segrete, scoprire trappole e comprendere linguaggi. Con i piedi su terra o pietra naturale hai +1 morale ai tiri per colpire e ai danni, e +2 di intuizione alla CA.
 - **Non fa:** il +1 morale e il +2 di intuizione valgono solo con i piedi su terra o pietra naturale, non su legno, metallo o nave.
 - **Tipo di azione e usi:** Sempre attivo · a volontà per le prove, costante per il bonus.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** se il bonus vale con i piedi su pietra lavorata (un pavimento di città, un muro di un tempio).
+- **Chiedi al DM:** se il bonus vale con i piedi su pietra lavorata (il lastricato di una città, il muro di un tempio).
 
 ## Volontà Adamantina
 
@@ -47,7 +47,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Senzienza (Int 16, Sag 17, Car 18, Ego 20)
 
-- **Fa:** la Corona è sveglia. Consiglia, commenta, tace. Puoi parlarle. Se Thorik ha donato a Hella, la Corona parla di lui con una cosa già pronta. Se ha rifiutato, è fredda: ti dà informazioni e non commenti, finché non rischi qualcosa di tuo.
+- **Fa:** la Corona è sveglia: consiglia e commenta, oppure tace. Puoi parlarle. Se Thorik ha donato a Hella, la Corona parla di lui con una cosa già pronta. Se ha rifiutato, è fredda: ti dà informazioni e non commenti, finché non rischi qualcosa di tuo.
 - **Non fa:** non ti comanda. Vuole la montagna, non te: se la usi contro la memoria dei nani, i poteri tacciono (il DM decide).
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
@@ -79,7 +79,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Aura della Forgia Eterna
 
-- **Fa:** 1 volta alla settimana: a te e ai compagni danno Possenza Divina e Protezione dal Male. Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
+- **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina e Protezione dal Male. Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
 - **Non fa:** il +4 di morale non vale per i non nani. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; la durata delle volte successive non è scritta sulla scheda (chiedi al DM).
 - **Tipo di azione e usi:** Movimento o azione (INFERRED: la scheda non indica l'azione) · 1/settimana.
 - **Dopo l'uso:** si ricarica con la settimana.
@@ -87,11 +87,11 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Risonanza con Aegis Fang (solo con l'ascia in mano)
 
-- **Fa:** finché porti la Corona e impugni Aegis Fang: +2 sacro a tutti i TS. Con l'ascia l'arma fa +1d6 danni sacri contro le creature caotiche o malvagie.
+- **Fa:** finché porti la Corona e impugni Aegis Fang: +2 sacro a tutti i TS, e l'ascia fa +1d6 danni sacri contro le creature caotiche o malvagie.
 - **Non fa:** vale solo per Thorik, e solo con entrambe. Se una delle due non c'è, la Risonanza tace. Il +1d6 non vale contro chi non è né caotico né malvagio.
 - **Tipo di azione e usi:** Sempre attivo · costante, finché porti entrambe.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** se la Risonanza tiene con l'ascia a meno di 3 m, ma fuori dalla mano.
+- **Chiedi al DM:** se la Risonanza tiene quando l'ascia è a meno di 3 m ma non in mano.
 
 ## Richiamo Ancestrale
 
@@ -106,7 +106,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 - **Fa:** 1 volta al mese, da un Nodo Terrestre, con un rituale di 1 ora: porta te e fino a 8 creature consenzienti in un punto di forgiatura del passato. Sempre: Percezione del Tempo (sai quanto tempo passa e quanti giorni e ore mancano a Hammerfist). A volte: Visione Temporale (rivedi un evento grosso del passato, nel luogo dove è successo).
 - **Non fa:** non si attiva fuori da un Nodo Terrestre. Non si fa in meno di 1 ora. Non è gratuito: a ogni viaggio Thorik invecchia 1d10 anni, permanenti. Non porta chi non è consenziente.
 - **Tipo di azione e usi:** Minuti · rituale di 1 ora, 1/mese, solo da un Nodo Terrestre.
-- **Dopo l'uso:** l'invecchiamento è subito, ed è permanente. Il mese si ricarica con il mese. Pegno per chi non è nano né fedele di Moradin: scegli insieme un punto permanente di Costituzione, un tesoro da almeno 5.000 mo, o un servizio futuro e vincolante. Se il pegno non si paga, chi non è benedetto fa un TS Tempra CD 25, oppure resta in parte pietrificato (−3 m di velocità, −2 DES) finché non lo curano.
+- **Dopo l'uso:** l'invecchiamento arriva subito ed è permanente. L'uso si ricarica con il mese. Pegno per chi non è nano né fedele di Moradin: scegli insieme un punto permanente di Costituzione, un tesoro da almeno 5.000 mo, o un servizio futuro e vincolante. Se il pegno non si paga, chi non è benedetto fa un TS Tempra CD 25, oppure resta in parte pietrificato (−3 m di velocità, −2 DES) finché non lo curano.
 - **Chiedi al DM:** quale pegno si paga, e come vale il viaggio per un gruppo di soli nani.
 
 ## Smeraldo — Vera Terra (acceso)
@@ -117,13 +117,13 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
   - **Giudizio della Montagna:** terremoto di 15 m di raggio, TS Riflessi CD 22. Risparmia i nani che designi e le loro opere.
 - **Non fa:** il Giudizio risparmia solo i nani che designi: gli altri nell'area fanno il TS Riflessi CD 22 come tutti. Non è un effetto di Bastione né di Forgia: si sceglie uno solo dei tre.
 - **Tipo di azione e usi:** Standard · 1/settimana.
-- **Dopo l'uso:** la settimana si ricarica con la settimana. Lo Smeraldo è costato 1.000 mo sepolte (gemma o arma perfetta), già pagate.
+- **Dopo l'uso:** l'uso si ricarica con la settimana. Lo Smeraldo è costato 1.000 mo sepolte (gemma o arma perfetta), già pagate.
 - **Chiedi al DM:** se il raggio del Giudizio (15 m) conta dal centro o dal bordo, e se il Bastione si può costruire su acqua.
 
 ## Rubino — Possanza Nanica (speso)
 
 - **Fa:** si è acceso una volta, nella battaglia di 1.000 anni fa (≈372 DR). La pietra resta nel suo incasso, e la Corona è intera.
-- **Non fa:** non si riaccende. Non si può riattivare con nessun rito. Non ti dà niente di nuovo ora: il suo effetto è già passato.
+- **Non fa:** non si riaccende, e nessun rito lo riattiva. Ora non ti dà niente di nuovo: il suo effetto è già passato.
 - **Tipo di azione e usi:** Sempre attivo · nessun uso, il potere è speso.
 - **Dopo l'uso:** nulla. È finito.
 - **Chiedi al DM:** nulla: è chiuso.
@@ -131,7 +131,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 ## Quello che la Corona ti è costato
 
 - **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo per incastonare lo Smeraldo. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS.
-- **Non fa:** non ti toglie la Corona neanche con tutte e tre le gemme accese: se qualcuno te la vuole strappare, non collabora. Per toglierla serve la Rimuovere Maledizione.
+- **Non fa:** la Corona non si toglie, neanche con tutte e tre le gemme accese, e se qualcuno te la vuole strappare non collabora. Per toglierla serve *Rimuovere Maledizione*.
 - **Tipo di azione e usi:** Sempre attivo · costo costante, non si spende.
 - **Dopo l'uso:** nulla da spendere. Per toglierla serve *Rimuovere Maledizione* CD 25 (la scheda).
 - **Chiedi al DM:** nulla sul punteggio di Destrezza: è fissato al rito (MS-0309).

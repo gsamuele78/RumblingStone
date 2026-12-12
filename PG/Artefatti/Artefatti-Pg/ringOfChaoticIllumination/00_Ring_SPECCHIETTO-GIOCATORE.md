@@ -1,13 +1,13 @@
 # SPECCHIETTO — Anello dell'Illuminazione Caotica (Artemis)
 
 Stato: Anello Riforgiato, legato ad Artemis, come sulla scheda 00 (STATO ATTUALE). Foglio aggiornato al 2026-12-05.
-Ciò che non è qui non lo sai ancora: l'Anello ha un solo stadio «vivo» per te. Ciò che dorme nell'Anello: non sai cosa farà finché non accade; il DM lo gestisce.
+Ciò che non è qui non lo sai ancora: l'Anello ha un solo stadio «vivo» per te. Quello che dorme nell'Anello, non sai cosa farà finché non accade: lo gestisce il DM.
 
 Questo foglio dice, potere per potere, cosa fa l'Anello e cosa NON fa. Se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
 ## Vista Potenziata
 
-- **Fa:** scurovisione 36 m. Vedi nel buio magico fino a 18 m (Vista del Diavolo). Vista crepuscolare: vedi il doppio lontano di un umano con la luce delle stelle, della luna o di una torcia.
+- **Fa:** scurovisione 36 m. Vedi nel buio magico fino a 18 m (Vista del Diavolo). Vista crepuscolare: vedi lontano il doppio di un umano con la luce delle stelle, della luna o di una torcia.
 - **Non fa:** non ti fa vedere attraverso i muri né nel buio assoluto oltre i 36 m. La scheda non dice altro.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
@@ -35,12 +35,12 @@ Questo foglio dice, potere per potere, cosa fa l'Anello e cosa NON fa. Se una co
 - **Non fa:** il +1d6 vale solo per l'*Eldritch Blast*: non si applica ad altri incantesimi, né alle armi. La resistenza al fuoco 10 si applica come da regola SRD: ogni volta che subiresti danni da fuoco, ne sottrai 10.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** se, in caso di colpo critico, i dadi extra si moltiplicano; se, con un dado del *Eldritch Blast* donato a Hella, il +1d6 di fuoco e di freddo di questo Anello resta attivo.
+- **Chiedi al DM:** se, in caso di colpo critico, i dadi extra si moltiplicano; se, con un dado dell'*Eldritch Blast* donato a Hella, il +1d6 di fuoco e di freddo di questo Anello resta attivo.
 
 ## Ali d'Ombra
 
 - **Fa:** volo 18 m, manovrabilità buona. Mentre le ali sono attive hai il talento **Attacco in Volo** (*Flyby Attack*). Il talento dice: durante il volo puoi fare un'azione di movimento e un'altra azione standard in qualsiasi punto del movimento. Non puoi fare due azioni di movimento nel round in cui usi Attacco in Volo.
-- **Non fa:** in volo non puoi caricare (scelta di Jfs, 5/12): vola, ma non carica. Non ti dà **Carica** (la carica è un'azione round completo: si muove prima, si attacca dopo, e dev'essere un percorso libero). Non ti dà Attacco Rapido (*Spring Attack*): il movimento prima e dopo un attacco non c'è. La scheda non dice altro.
+- **Non fa:** in volo non puoi caricare (scelta di Jfs, 5/12): vola, ma non carica. Non ti dà **Carica** (la carica è un'azione di round completo: prima ti muovi, poi attacchi, e il percorso dev'essere libero). Non ti dà Attacco Rapido (*Spring Attack*): il movimento prima e dopo un attacco non c'è. La scheda non dice altro.
 - **Tipo di azione e usi:** Gratuita · a volontà (con il comando «Umbra Volum» per aprire, «Umbra Cessum» per chiudere).
 - **Dopo l'uso:** le ali restano finché non le chiudi. Attivarle non costa niente.
 - **Chiedi al DM:** se chiudere le ali a metà round fa cadere a terra.
@@ -48,9 +48,9 @@ Questo foglio dice, potere per potere, cosa fa l'Anello e cosa NON fa. Se una co
 ## Passo d'Ombra
 
 - **Fa:** ti teletrasporti fino a 18 m, a vista, come *Porta Dimensionale*. Puoi partire e arrivare solo in penombra o buio. Si usa una volta ogni 5 round.
-- **Non fa:** non si usa se partire o arrivare non è in penombra o buio. Non si usa più di una volta ogni 5 round, nemmeno per fuggire.
+- **Non fa:** non si usa se il punto di partenza o quello di arrivo non è in penombra o al buio. Non si usa più di una volta ogni 5 round, nemmeno per fuggire.
 - **Tipo di azione e usi:** Movimento · 1 ogni 5 round (comando «Tenebris Saltum»).
-- **Dopo l'uso:** resta il resto del tuo turno, come di norma. Se hai già fatto un'azione di movimento, questa è quella.
+- **Dopo l'uso:** ti resta il resto del turno, come di norma. Se hai già fatto un'azione di movimento, questa è quella.
 - **Chiedi al DM:** se il bersaglio è a 18 m ma dietro un muro.
 
 ## Luce di Lathander
@@ -66,7 +66,7 @@ Questo foglio dice, potere per potere, cosa fa l'Anello e cosa NON fa. Se una co
 - **Fa:** *Invisibilità Superiore* (livello dell'incantatore 15) su di te e su un alleato consenziente che tocchi. Dura 5 round. Non richiede concentrazione: puoi fare azioni complete mentre dura.
 - **Non fa:** non vale per un alleato che non tocchi, né per un alleato che non è consenziente. La durata è quella della scheda (5 round), non quella dell'incantesimo dell'SRD.
 - **Tipo di azione e usi:** Rapida · 1/giorno.
-- **Dopo l'uso:** nulla da spendere, ma il giorno dopo si ricarica.
+- **Dopo l'uso:** nulla da spendere; si ricarica il giorno dopo.
 - **Chiedi al DM:** se l'alleato invisibile ha il suo effetto anche quando attacca.
 
 ## Dono dell'Unità
