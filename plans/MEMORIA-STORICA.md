@@ -5343,7 +5343,7 @@ repo scritto con altre parole.
 Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'altezza è la metà della distanza orizzontale, per semplificare il gioco; sostituisce i tre quarti. Lettura scelta: avanti 3 m per punto, su la metà; l'alternativa prudente (un solo budget da dividere) non è scelta. Il salto normale resta ai tre quarti, da chiedere a Jfs. Tabelle del 05c e 05b ricalcolate; esempio della scheda 05 corretto con i dati veri di Tordek (SAG +4, 7 punti, CD 20).
 
 
-### MS-0445 · 2026-12-12 · R-263: la baseline dei [INFERRED] sale da 47 a 58 e il ratchet non l'ha fermata
+### MS-0445 · 2026-12-12 · R-263: la baseline degli INFERRED sale da 47 a 58 e il ratchet non l'ha fermata
 
 - **Data:** 2026-12-12
 - **PR:** —
