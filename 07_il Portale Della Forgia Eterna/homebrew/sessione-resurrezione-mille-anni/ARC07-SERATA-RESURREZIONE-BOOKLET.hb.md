@@ -3507,24 +3507,28 @@ ___
 
 **ATTACCO**
 ___
-Vel 9 m · **Mischia** schianto +13 (2d6+5); attacco completo 2 schianti +13 (2d6+5) · Spazio 4,5 m, portata 4,5 m · BAB +10; Lotta +23 (+10 BAB, +8 taglia, +5 FOR)  
+Vel 9 m · **Mischia** schianto +14 (2d6+6); attacco completo 2 schianti +14 (2d6+6) · Spazio 4,5 m, portata 4,5 m · BAB +10; Lotta +24 (+10 BAB, +8 taglia, +6 FOR)  
 
 **STATISTICHE**
 ___
-For 20 (12 + 8); le altre caratteristiche restano quelle di Hella  
+For 22 (14 base più 8 del canone; i Guanti della Forza dell'Orco +2 non contano, vedi I conti); le altre caratteristiche restano quelle di Hella  
 
 **CAPACITÀ SPECIALI**
 ___
-- **Travolgere** 2d6+7 (Riflessi CD 21 dimezza); danni doppi a oggetti e strutture.  
-- **Equipaggiamento**: si fonde nella forma e smette di funzionare, come nella forma selvatica; la Collana continua a funzionare.  
+- **Travolgere** 2d6+9 (Riflessi CD 22 dimezza); danni doppi a oggetti e strutture.  
+- **Equipaggiamento**: si fonde nella forma e smette di funzionare, come nella forma selvatica, Guanti della Forza dell'Orco +2 compresi (quindi il loro +2 FOR non c'è); la Collana continua a funzionare.  
 - **Incantesimi**: con Incantesimi Naturali, come nella forma selvatica.  
 }}
 
 **I conti.** Schianti, portata e armatura naturale +13 vengono dal Treant SRD;
 quell'armatura naturale non si somma al +3 della Collana, e vale la più alta.
-Colpire 10 + 5 − 2 = **+13**, Lotta 10 + 8 + 5 = **+23**, CA 10 − 2 + 0 + 13 =
-**21**. Travolgere (SRD): 2d6 + 1,5 × 5 = 2d6+7, CD 10 + 6 (½ di 13 DV) + 5 =
-**21**. La velocità è quella del Treant SRD, 9 m.
+FOR: i Guanti della Forza dell'Orco +2 si fondono nella forma e non funzionano
+(SRD, *Alter Self*: l'equipaggiamento resta indossato solo se la nuova forma può
+indossarlo, altrimenti si fonde e diventa non funzionante; un Treant non ha mani).
+Quindi FOR 14 (base, dalla scheda di Hella) + 8 del canone = **22**, mod **+6**.
+Colpire 10 + 6 − 2 = **+14**, Lotta 10 + 8 + 6 = **+24**, CA 10 − 2 + 0 + 13 =
+**21**. Travolgere (SRD, *Trample*): 2d6 + 1,5 × 6 = 2d6+9, CD 10 + 6 (½ di 13 DV) + 6 =
+**22**. La velocità è quella del Treant SRD, 9 m.
 
 ⚠ **Non SRD**: la taglia sale di due categorie con il solo +8 FOR del canone
 (l'SRD ne darebbe +16 e cambierebbe COS e DES), e Incantesimi Naturali vale
@@ -8910,7 +8914,7 @@ Azione standard.
 **Due Treant insieme.** Evocarli tutti e due nello stesso momento spegne
 l'Evocazione per **un mese**: niente Treant, e Durik distrutto non si richiama
 subito (torna all'alba). Il resto della Collana non si spegne. L'unica eccezione
-è la notte a −1000, quando Hella ne evoca due all'alba.
+è l'alba della battaglia a −1000, quando Hella ne evoca due insieme (RE/08).
 
 I semi spesi si "richiudono" e rigermogliano **all'alba** successiva, come
 l'Avatar della Radice e come Durik.

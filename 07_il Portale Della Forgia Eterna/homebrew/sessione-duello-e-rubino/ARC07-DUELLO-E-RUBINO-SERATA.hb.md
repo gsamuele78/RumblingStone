@@ -78,7 +78,7 @@ Il resto, con le domande da fare al tavolo, è nella tabella della regia, §1.
 | «Il foglio della serata» | ⚠ DM | accanto allo schermo, per tutta la serata |
 | cap. I | ⚠ DM | da leggere prima, da tenere aperto durante |
 | capp. IV e VI, Scene 11-13-bis, §6-8, Appendici A.1-bis, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
-| il fascicolo `SALTO-DM` | ⚠ DM | il salto stampato: regia, testi, gemme e nani |
+| il booklet, capitolo VI «Il Rubino e il salto» | ⚠ DM | il salto stampato: regia, testi, gemme e nani |
 | cap. VII | ⚠ DM | aperto durante il duello, per segnare le ferite |
 
 
@@ -102,7 +102,7 @@ Una pagina sola: dice dove guardare, non aggiunge niente al master. cap. IV è i
 - **Il duello, ripreso a metà** (cap. IV Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due viverne, EL 17. Balvar è morto: il drago combatte a −2 e fugge a metà dei pf.
 - **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sull'incudine, Aegis Fang, il torque del re.
 - **Il Rubino** (Scena 13): tre box di fila, senza tiri; il terzo è la chiusa di Moradin.
-- **Il salto** (Scena 13-bis; fascicolo `SALTO-DM`): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui.
+- **Il salto** (Scena 13-bis, booklet VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui.
 - **Lo strappo** («Il Ritorno a Hammerfist» Scena 1): non stasera. Si legge all'arrivo, con la Volontà CD 15.
 
 **Segreti e indizi**, da far uscire dove capita
@@ -281,7 +281,7 @@ senza griglia»). Musica e immagini dell'incudine: «Il Viaggio a 1.000 Anni fa�
 | 5 | cap. IV Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
 | 5 | capp. V e VI Scene 12 e 13: i cinque momenti e i tre box |
 | 5 | cap. IV §6 (l'ultima riga, il vinto sporco) e §7 (il tono del Rubino) |
-| 5 | cap. VI Scena 13-bis, o il fascicolo `SALTO-DM`: i dieci passi del salto |
+| 5 | cap. VI Scena 13-bis, o il capitolo VI del booklet: i dieci passi del salto |
 
 **Lo stato, dal log della sessione 6**. L'ultima colonna dice
 cosa chiedere al tavolo, dove il log tace.
@@ -469,7 +469,7 @@ scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
 *protezione* lanciata alla vista del drago.
 
 **cap. VI Scena 13-bis, il salto.** Subito dopo la chiusa di Moradin. La
-regia passo per passo è nella scena, e in stampa nel fascicolo `SALTO-DM`. Qui
+regia passo per passo è nella scena, e in stampa nel capitolo VI del booklet, «Il Rubino e il salto». Qui
 solo i due tiri:
 
 - **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: affaticato
@@ -523,7 +523,7 @@ hanno parlato dello zio; la runa nata dal martello di Balvar, se ha colpito.
 
 La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo) è
 quella votata alla cieca dal DM il 25/11, ed è in cap. VI Scena 13-bis; in
-stampa, il fascicolo `SALTO-DM`. La serata si chiude lì (§4, «Lo stop»).
+stampa, il capitolo VI del booklet. La serata si chiude lì (§4, «Lo stop»).
 «Il Ritorno a Hammerfist» Scena 1, lo strappo, apre la serata dopo le tre coi nani delle gemme.
 
 ---

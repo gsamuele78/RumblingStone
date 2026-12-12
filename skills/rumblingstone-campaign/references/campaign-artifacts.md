@@ -304,13 +304,13 @@ Created during Hella's resurrection ritual from 3 Treant seeds laid on her body 
 1. **Saggezza della Terra (Su):** +4 Wisdom (Enhancement); does not stack with the Periapt of Wisdom
 2. **Corteccia del Guardiano (Su):** +3 Natural AC
 3. **Avatar della Radice (Su, 1/day):** Transform into Huge Treant/Dwarf hybrid for 10 rounds (+8 STR, reach, slam attacks)
-4. **Evocazione dei Guardiani (Su, 3/day, one seed each):** seeds I and II summon an Adamantine Treant (see below), standard action, 1 hour; **max 2 Treant**. Summoning **both together** shuts the Evocation off for **one month** (no Treant, and a destroyed Durik is not recalled at once: he returns at dawn); the rest of the necklace keeps working. The one exception is the night at −1000, when Hella calls two at dawn. Seed III recalls **Durik** only if he has been destroyed: he is always present (DM decision S3)
+4. **Evocazione dei Guardiani (Su, 3/day, one seed each):** seeds I and II summon an Adamantine Treant (see below), standard action, 1 hour; **max 2 Treant**. Summoning **both together** shuts the Evocation off for **one month** (no Treant, and a destroyed Durik is not recalled at once: he returns at dawn); the rest of the necklace keeps working. The one exception is the dawn of the battle at −1000, when Hella calls two together (RE/08). Seed III recalls **Durik** only if he has been destroyed: he is always present (DM decision S3)
 5. **Technical (DM):** always works, also in wild shape or polymorphed (rooted under the skin, it does not meld); spent seeds regrow at dawn; CL 20th; not dispellable, *disjunction* suppresses it 1d4 rounds; destroyed only with all three seeds spent and burned in a fire the bearer cannot perceive; if Hella betrays the Root Vow the seeds stop germinating until she reaffirms it with a deed
 
 ### Adamantine Treant (Summoned)
 
-- **Size:** Large (Construct/Plant)
-- **HP:** 90 (DR 10/Adamantine)
+- **Size:** Large (Plant; tratti dei vegetali, not Construct)
+- **HP:** 95 (DR 10/Adamantine)
 - **AC:** 24 (-1 size, +15 natural)
 - **Speed:** 30 ft
 - **Attacks:** 2 Slams +18 (2d8+9)
@@ -342,8 +342,8 @@ Created during Hella's resurrection ritual from 3 Treant seeds laid on her body 
 
 - **Dual Type:** Humanoid (Dwarf) / Plant (Treant Hybrid)
 - **Fire Vulnerability:** Fire damage ×1.5
-- **Cold Resistance 10**
-- **Regeneration 1:** 1 HP/round while touching natural earth/stone (negated by fire damage)
+- **Cold Resistance 15**
+- **Guarigione rapida 1:** 1 pf/round finché tocchi terra o pietra naturale; non nel round dopo danno da fuoco [CANONE — DM 2026-10-18]
 - **Plant Empathy:** Wild Empathy works on plants; +4 to plant creature interactions
 - **Photosynthesis:** 1 hour in sunlight = heal 2d8 HP (1/day); half normal food requirement
 - **Root Anchoring (1/day, Sp):** Standard action; immune to trip/bull rush/push for 5 rounds; rooted in place
@@ -468,7 +468,7 @@ All synergies activate when artifact bearers are within 30 ft (9m) of each other
 | **Divine Trinity** (Crown+Ring+Bracieri) | All 3 spend Move action | Fear/Charm immunity, +4 sacred saves, +2 sacred AC, Good/Lawful DR bypass, Aura of Awe DC 20 | 1/day, 5 rounds |
 | **F1 Radici della Memoria** (Necklace+Crown) | 🔒 Hella plants the Acorn at the Old Oak Circle (ARC-09) | on natural ground Thorik's Stone Awareness extends to Hella; she sees through her Treant | Constant |
 | **F2 Il Bosco e la Fucina** (Necklace+Bracieri) | Tordek gave the Anchoring at the rite | Hella's Adamantine Treant gain fire resistance 10 | While a Treant is active |
-| **F3 Alba nel Sottobosco** (Necklace+Ring) | Artemis gave the Eldritch Blast die at the rite | when Artemis uses Lathander's Light, allied Treant gain Regeneration 1 for the duration (not Durik: stone, not plant) | With Lathander's Light (1/day) |
+| **F3 Alba nel Sottobosco** (Necklace+Ring) | Artemis gave the Eldritch Blast die at the rite | when Artemis uses Lathander's Light, allied Treant gain guarigione rapida 1 for the duration (not Durik: stone, not plant) | With Lathander's Light (1/day) |
 | **F4 Quaternità** (all 4) | 🔒 Trinity unlocked + F1 awake + Sacred Forest quest done; all 4 spend a Move action | Trinity effects for **7 rounds**, and **the Anchoring returns**: while they don't move, the 4 bearers cannot be tripped or pushed | 1/day; **replaces** the Trinity when Hella is present (they don't stack) |
 
 Also: when Hella uses the **Shield of the Custodian**, Thorik is hasted 3 rounds and moves toward the one she protected.

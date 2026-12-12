@@ -31,7 +31,7 @@ Questo foglio dice, potere per potere, cosa fanno la Collana e Durik, e cosa NON
 
 ## Evocazione dei Guardiani
 
-- **Fa:** 3 volte al giorno, un seme per volta. Semi I e II: un Treant di Adamantio per 1 ora, al massimo due (uno per seme). Seme III: Durik, ma solo se è stato distrutto: torna subito per un'ora. All'alba è di nuovo intero e resta. Il Treant di Adamantio è Grande · 90 pf · RD 10/adamantio · CA 24 · 9 m · 2 schianti +18 (2d8+9); danni ×2 a oggetti e strutture, ignora la durezza sotto 20; colpi come adamantio.
+- **Fa:** 3 volte al giorno, un seme per volta. Semi I e II: un Treant di Adamantio per 1 ora, al massimo due (uno per seme). Seme III: Durik, ma solo se è stato distrutto: torna subito per un'ora. All'alba è di nuovo intero e resta. Il Treant di Adamantio è Grande · 95 pf · RD 10/adamantio · CA 24 · 9 m · 2 schianti +18 (2d8+9); danni ×2 a oggetti e strutture, ignora la durezza sotto 20; colpi come adamantio.
 - **Non fa:** evocare entrambi i Treant nello stesso momento spegne l'evocazione per un mese: niente Treant, e se Durik cade non lo richiami subito, torna all'alba. Il resto della Collana non si spegne. Un seme senza dono resta dormiente: evoca il suo guardiano, ma non germoglia niente sopra.
 - **Tipo di azione e usi:** Standard · 3/giorno (i semi usati tornano all'alba).
 - **Dopo l'uso:** il seme è speso fino all'alba.

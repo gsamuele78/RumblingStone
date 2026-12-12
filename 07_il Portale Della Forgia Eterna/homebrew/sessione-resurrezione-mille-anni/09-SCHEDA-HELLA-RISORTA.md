@@ -63,8 +63,10 @@ non si fonde nel corpo nuovo.
 |---|---|
 | **Saggezza della Terra** | +4 di potenziamento alla Saggezza. ⚠️ **Non si somma** al Periapto di Saggezza: vale il bonus più alto |
 | **Corteccia del Guardiano** | +3 di armatura naturale alla CA |
-| **Avatar della Radice** | 1 volta al giorno, azione standard: diventi un **Ibrido Treant Enorme** per 10 round. +8 FOR, portata estesa, schianti: CA 21, 2 schianti +13 (2d6+5), portata 4,5 m, travolgere 2d6+7 (Riflessi CD 21); l'equipaggiamento si fonde, la Collana no `[CANONE — DM 2026-10-18]`. ⚠ Non SRD: la taglia sale di due categorie col solo +8 FOR. Torna all'alba |
+| **Avatar della Radice** | 1 volta al giorno, azione standard: diventi un **Ibrido Treant Enorme** per 10 round. +8 FOR, portata estesa, schianti: CA 21, 2 schianti +14 (2d6+6), portata 4,5 m, travolgere 2d6+9 (Riflessi CD 22); l'equipaggiamento si fonde, Guanti +2 compresi (il loro +2 FOR non c'è), la Collana no `[CANONE — DM 2026-10-18]; FOR 14+8 = 22: vedi DEF-3 A.3]`. ⚠ Non SRD: la taglia sale di due categorie col solo +8 FOR. Torna all'alba |
 | **Evocazione dei Guardiani** | 3 volte al giorno, azione standard, un seme per volta. Semi I e II: un **Treant di Adamantio**, per **1 ora**. Seme III: **Durik**, se è stato distrutto: torna subito, per un'ora, e all'alba è di nuovo intero. I semi usati tornano all'alba |
+
+<!-- nuova-pagina -->
 
 ```statblocco
 nome: Treant di Adamantio (evocato)
@@ -121,8 +123,9 @@ porta l'altro artefatto è entro **9 m**:
 - **Con l'Anello di Artemis**, se ha donato: quando usa *Luce di Lathander*,
   i tuoi Treant hanno **Rigenerazione 1** per tutta la durata. Durik no: è
   pietra, non pianta;
-- **Con la Corona di Thorik**: dorme ancora. Si sveglia quando pianterai la
-  Ghianda al Cerchio della Quercia Vecchia.
+- **Con la Corona di Thorik**: la sua Senzienza è già sveglia, calda perché
+  Thorik ha donato al rito; si è svegliata al Rituale 4, Int 16, Sag 17, Car 18,
+  Ego 20 `[CANONE — DM 2026-12-03, R-054 INF-003]`.
 
 ---
 

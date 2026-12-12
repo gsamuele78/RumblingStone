@@ -79,7 +79,7 @@ Azione standard.
 **Due Treant insieme.** Evocarli tutti e due nello stesso momento spegne
 l'Evocazione per **un mese**: niente Treant, e Durik distrutto non si richiama
 subito (torna all'alba). Il resto della Collana non si spegne. L'unica eccezione
-è la notte a −1000, quando Hella ne evoca due all'alba.
+è l'alba della battaglia a −1000, quando Hella ne evoca due insieme (RE/08).
 
 I semi spesi si "richiudono" e rigermogliano **all'alba** successiva, come
 l'Avatar della Radice e come Durik.

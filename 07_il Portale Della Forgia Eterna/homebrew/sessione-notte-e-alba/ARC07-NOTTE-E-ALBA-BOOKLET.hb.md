@@ -7686,11 +7686,11 @@ Media · Neutrale Buono · compagno di Hella
 | **Attacco base / Lotta** | +9 / +15 |
 | **Attacco** | morso **+15** mischia (**2d6+6**, 19-20/×2) |
 | **Attacco completo** | morso **+15** (2d6+6) e 2 artigli **+13** (1d4+3) |
-| **Spazio / portata** | 1,5 m / 1,5 m |
+| **Taglia / spazio / portata** | Media (0 a colpire, come da canone) · 1,5 m / 1,5 m |
 | **Tiri salvezza** | Tempra **+11** · Riflessi **+10** · Volontà **+6** |
 | **Caratteristiche** | FOR 22 · DES 15 · COS 17 · INT 4 · SAG 14 · CAR 8 |
 
-¹ *12 DV, 12d10+36 punti ferita.*
+
 
 ### Cosa sa fare
 
