@@ -23,11 +23,13 @@
 Dalla **Scena 11 di `ARC07-DEF-4`**, il duello, si registrano due dati (nel vecchio P5 era la Scena 5; stasera la Scena 5 è la notte nella fortezza):
 
 1. **Esito del duello**: `UCCISO` / `FERITO GRAVE` / `FUGGITO`.
-2. **Ferite ancestrali segnate** (`N`): numero di colpi andati a segno su
-   Skullcrusher durante il duello (la "Cicatrice della Forgia"). Cap
-   consigliato **N ≤ 3** ai fini del bonus. Con un gruppo di 13° tre colpi a
-   segno arrivano già al secondo round: **N arriva a 3 quasi sempre**, e il
-   bonus pieno è l'esito normale, non il premio raro.
+2. **Ferite ancestrali segnate** (`N`): numero di colpi di **Aegis Fang**
+   andati a segno su Skullcrusher durante il duello (la "Cicatrice della
+   Forgia"), **N ≤ 3** ai fini del bonus. I colpi del re, del resto del
+   gruppo e i tre di Artemis già nei 230 pf non contano
+   `[CANONE — DM 2026-12-09, 17:49]`.<!-- storico --> Fino al 2026-12-12 qui
+   contava ogni colpo a segno, e si leggeva che N arrivava a 3 quasi
+   sempre.<!-- /storico -->
 
 ---
 

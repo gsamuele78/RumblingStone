@@ -124,7 +124,7 @@
       "ruolo": "fuori-serata"
     },
     {
-      "title": "Appendice: tesoro, i numeri del drago, le viverne",
+      "title": "Appendice: tesoro, i numeri del drago, le wyvern",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -133,7 +133,7 @@
         "A.5",
         "A.6"
       ],
-      "quando": "quando serve un numero o un oggetto: il tesoro del beat, cosa cambia al tavolo con il Vecchio, il re, Brynja e il congegno degli argani, le viverne",
+      "quando": "quando serve un numero o un oggetto: il tesoro del beat, cosa cambia al tavolo con il Vecchio, il re, Brynja e il congegno degli argani, le wyvern",
       "ruolo": "riferimento"
     }
   ],
@@ -211,7 +211,7 @@
     {
       "titolo": "^A\\.6 · Le creature del campo",
       "ruolo": "riferimento",
-      "nota": "porta anche le creature del campo della Scena 6: le viverne sono la sola parte che serve stasera"
+      "nota": "porta anche le creature del campo della Scena 6: le wyvern sono la sola parte che serve stasera"
     },
     {
       "titolo": "^[IVX]+ · La cassetta del DM",

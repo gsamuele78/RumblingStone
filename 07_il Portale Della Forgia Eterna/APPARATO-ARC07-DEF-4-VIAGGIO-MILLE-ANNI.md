@@ -133,7 +133,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 11 | Cala dall'alto (Presenza Terrificante | 26 |
 | SCENA 11 | round di sorpresa chi supera Ascoltare | 20 |
 | SCENA 11 | sul gruppo più fitto (Riflessi | 31 |
-| SCENA 11 | Ognuna tira a parte Volontà | 25 |
+| SCENA 11 | Ognuna tira a parte Volontà | 26 |
 | SCENA 11 | un incantesimo nella nube serve Concentrazione | 21 |
 | SCENA 11 | contro il volare della pozione | 16 |
 | SCENA 11 | volte su 10, contro l'invisibilità comprata | 14 |

@@ -1,22 +1,18 @@
 # Dove siamo — il drago sopra le mura
 
 > **Read-aloud (Salvatore lead, LotR support) — da leggere ai giocatori, per ripartire.**
-> *L'aria sa di ferro e di pece. Sul camminamento la pietra è viscida, e non di
-> pioggia; fra un merlo e l'altro le scale battono contro il muro a ogni
-> hobgoblin che sale. Sotto, l'ariete prende il portone con un colpo sempre
-> uguale, come un fabbro che non ha fretta, e a ogni colpo il corpo del
-> generale, appeso fuori dalle mura, gira di un palmo. Un nome solo, i nani lo
-> gridano verso l'alto: Thorik.*
->
-> *Lassù il drago gira largo, nero contro il cielo del mattino, con due bestie
-> più piccole alle ali. Dal camminamento parte un colpo, una riga scura che
-> sale ancora quando dovrebbe essersi spenta, e lo prende sotto l'ala.*
->
-> *L'ala si chiude a metà. Poi si riapre.*
+> *L'aria sa di ferro e di pece, la pietra del camminamento è viscida e non
+> di pioggia, e le scale battono sul muro a ogni hobgoblin che sale; sotto,
+> l'ariete prende il portone a colpi sempre uguali, e a ogni colpo il generale
+> appeso alle mura gira di un palmo. I nani gridano verso l'alto un nome solo:
+> Thorik. Lassù il drago gira largo, nero contro il mattino, con due bestie più
+> piccole alle ali, e un'altra riga scura dal camminamento lo prende sotto
+> l'ala. L'ala si chiude a metà, poi si riapre.*
 
 **Questa serata riprende dal colpo di Artemis** `[CANONE GIOCATO 2026-11-20]`.
-La deflagrazione con *Eldritch Spear*, da 72 m, ha colpito Skullcrusher: i
-danni sono già tolti, e il drago entra a 230 pf. Si va avanti con il duello (`01-REGIA-SERATA.md` §2). Poi, nell'ordine: il
+Le deflagrazioni con *Eldritch Spear*, la prima da 72 m, hanno colpito
+Skullcrusher tre volte: i danni sono già tolti, e il drago entra a 230 pf
+`[CANONE — DM 2026-12-12, 19:24]`. Si va avanti con il duello (`01-REGIA-SERATA.md` §2). Poi, nell'ordine: il
 Rituale della Forgia Eterna, il Rubino, il salto con le sei gemme. La serata
 si chiude quando ognuno ha in mano la scheda del nano della sua gemma (`DEF-4`
 Scena 13-bis).
@@ -35,10 +31,13 @@ Scena 13-bis).
 - **La partenza**: Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]`.
 - **Dove sono**: i PG sul camminamento est, vicino al torrione di sinistra,
   che su M7-B è la torre est, a circa 20 m da quello di destra, la torre nord
-  `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Skullcrusher e le due viverne a circa 50 m
-  d'altezza sopra il camminamento.
+  `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Skullcrusher e le due wyvern a circa 45 m
+  d'altezza (`DEF-4` Scena 11, M7-B).
+- **Il re**: in campo come esca, in L13, con Sorella Brynja, le guardie
+  reali, le baliste coi rampini e gli argani (`DEF-4` A.5).
 - **Il drago**: il Vecchio dell'Appendice A.1-bis, con anello, mantello,
-  bacchetta e pergamene. *Immagine speculare* non l'ha ancora lanciata.
+  bacchetta e pergamene. Se ha già lanciato *immagine speculare* è una
+  domanda per il DM: «Stato alla ripresa», nella regia, §1.
 - **Le rune di Zeth**: quella da +2 al colpire contro i draghi, per un colpo
   solo, è sulla balestra nascosta nella torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`<!-- storico --> (fino al 2026-11-27: «nel torrione ovest»)<!-- /storico -->. Una runa d'acido è
   attiva su Durik; l'altra è ancora da attivare.
