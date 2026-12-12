@@ -60,18 +60,31 @@ class Attacco:
 def _armi_dei_manuali(d: dict) -> "list[dict]":
     """Le armi di `armi_manuali` (PF1e, R-177) nella forma della tabella del Core.
 
-    Hanno il nome inglese del PRD e nessun nome italiano. Un'arma con il dado «Special» non si giudica
+    Hanno il nome inglese del PRD e, per 80 di loro, il nome italiano di `nome_it` (R-233). Un'arma con il dado «Special» non si giudica
     (`speciale`: il dado non c'è). L'impugnatura viene dalla sezione della tabella del PRD; a distanza o
-    ignota vale «ignota», e il bonus di Forza non si giudica (nessuna regola scritta qui)."""
+    ignota vale «ignota», e il bonus di Forza non si giudica, salvo per le armi che `forza_distanza.toml` (R-250)
+    dichiara da lancio (Forza per intero) o senza Forza (balestre e armi da fuoco)."""
     out = []
+    it = {x["en"]: x["it"].lower() for x in d.get("nome_it", [])}      # R-233: il nome italiano, dove c'è
+    fd = d.get("forza_distanza", {})                                  # R-250: la Forza nel danno a distanza
+    lancio, nessuna = set(fd.get("lancio", [])), set(fd.get("nessuna", []))
+    da_fuoco = set(fd.get("tabelle_da_fuoco", []))
     for a in d.get("armi_manuali", []):
         if a.get("speciale"):
             continue
         imp = a.get("impugnatura")
-        out.append({"nome": a["nome"].title(), "nomi": [a["nome"].lower()], "dado": a["dado"],
-                    "minaccia": a["minaccia"], "moltiplicatore": a["moltiplicatore"],
-                    "impugnatura": imp if imp in ("leggera", "una mano", "due mani") else "ignota",
-                    "manuale": True})
+        arma = {"nome": a["nome"].title(), "nomi": [a["nome"].lower()] + ([it[a["nome"]]] if a["nome"] in it else []),
+                "dado": a["dado"],
+                "minaccia": a["minaccia"], "moltiplicatore": a["moltiplicatore"],
+                "impugnatura": imp if imp in ("leggera", "una mano", "due mani") else "ignota",
+                "manuale": True}
+        # a distanza: solo le armi di cui il PRD dice come vale la Forza (`forza_distanza.toml`), le altre restano «ignota»
+        if imp == "distanza" or a["nome"] in lancio:
+            if a["nome"] in lancio:
+                arma["impugnatura"], arma["forza_distanza"] = "distanza", "lancio"
+            elif a["nome"] in nessuna or (a.get("tabella") in da_fuoco and imp == "distanza"):
+                arma["impugnatura"], arma["forza_distanza"] = "distanza", "nessuna"
+        out.append(arma)
     return out
 
 
@@ -173,6 +186,43 @@ _MONACO = re.compile(r"\b(?:monaco|monk)\b", re.I)
 _SENZ_ARMI = "Unarmed strike"
 
 
+_LIVELLI_MONACO = re.compile(r"\b(?:monaco|monk)\s+(\d+)\b", re.I)
+_RAFFICA = re.compile(r"\b(?:raffica|flurry)\b", re.I)
+_PUGNI_POTENTI = re.compile(r"(?:pugni (?:potenti|possenti)|mighty fists)\s*\+(\d+)", re.I)
+#: SRD 3.5, «Monk», tabella dei privilegi di classe: il danno del colpo senz'armi di un monaco Medio per livello
+_COLPO_DEL_MONACO = ((3, "1d6"), (7, "1d8"), (11, "1d10"), (15, "2d6"), (19, "2d8"), (20, "2d10"))
+
+
+def _colpo_senz_armi_del_monaco(a, chi: str, tipo: str, mod_for: "int | None", talenti: str, passi: int,
+                                sistema: str, scarti: list, nv: list) -> None:
+    """Il dado e il bonus del colpo senz'armi del monaco (e della raffica di colpi, che è lo stesso colpo).
+
+    Il dado viene dal livello da monaco, scritto nel tipo («Monaco 9 / Chierico 2», «Monk 7»), e dalla taglia;
+    il bonus è la Forza piena, più il potenziamento dei pugni (amuleto dei pugni potenti) se la scheda lo nomina."""
+    m = _LIVELLI_MONACO.search(tipo)
+    if not m:
+        nv.append({"campo": "danno", "nota": f"«{chi}»: colpo senz'armi del monaco, il livello da monaco non si legge"})
+        return
+    liv = int(m.group(1))
+    medio = next((d for fino, d in _COLPO_DEL_MONACO if liv <= fino), None)
+    atteso = dado_per_taglia(medio, passi, sistema) if medio else None
+    if atteso is None:
+        nv.append({"campo": "danno", "nota": f"«{chi}»: colpo senz'armi del monaco di livello {liv}, il dado non si legge"})
+        return
+    if a.dado != atteso:
+        scarti.append({"parentesi": a.testo, "campo": "danno.dado", "scritto": a.dado, "atteso": atteso,
+                       "nota": f"«{chi}»: colpo senz'armi del monaco {liv}° livello, {medio} per taglia Media"
+                               + (f", {passi:+d} di taglia" if passi else "")})
+    if mod_for is None:
+        nv.append({"campo": "danno", "nota": f"«{chi}»: Forza non leggibile, il bonus non si giudica"})
+        return
+    pot = _PUGNI_POTENTI.search(talenti)
+    pot = int(pot.group(1)) if pot else 0
+    if a.bonus != mod_for + pot:
+        scarti.append({"parentesi": a.testo, "campo": "danno.bonus", "scritto": a.bonus, "atteso": mod_for + pot,
+                       "nota": f"«{chi}»: Forza {mod_for:+d}" + (f", pugni potenti {pot:+d}" if pot else "")})
+
+
 _NATURALE_MIGLIORATO = re.compile(r"improved natural attack|attacco naturale migliorato", re.I)
 
 
@@ -192,6 +242,9 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
         if a.nome.startswith("\0"):
             continue
         arma = arma_di(a.nome, sistema)
+        if arma is None and _RAFFICA.search(a.nome) and _MONACO.search(tipo):
+            _colpo_senz_armi_del_monaco(a, a.nome.strip(), tipo, mod_for, talenti, passi, sistema, scarti, nv)
+            continue
         if arma is None:
             if not _NATURALI.search(a.nome):
                 nv.append({"campo": "danno", "nota": f"«{a.nome.strip()}»: arma che la tabella non ha"})
@@ -208,8 +261,8 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
                                "nota": f"«{a.nome.strip()}»: {nat['nome']} della creatura base {creatura[0]}"})
             continue
         chi = a.nome.strip()
-        if arma["nome"] == _SENZ_ARMI and _MONACO.search(tipo + " " + talenti):
-            nv.append({"campo": "danno", "nota": f"«{chi}»: colpo senz'armi del monaco, il dado viene dalla classe"})
+        if arma["nome"] == _SENZ_ARMI and _MONACO.search(tipo):
+            _colpo_senz_armi_del_monaco(a, chi, tipo, mod_for, talenti, passi, sistema, scarti, nv)
             continue
         # dado
         atteso = dado_per_taglia(arma["dado"], passi, sistema)
@@ -254,7 +307,11 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
         spec = sum(v for v, e in esiti if e == "si")
         forse = sum(v for v, e in esiti if e == "forse")
         distanza = arma["impugnatura"] == "distanza" and not arma["nome"] in ("Javelin", "Dart", "Sling", "Bolas", "Shuriken (5)")
-        if distanza:
+        if arma.get("forza_distanza") == "lancio":       # R-250: arma da lancio dei libri, la Forza vale per intero
+            forze = {mod_for}
+        elif arma.get("forza_distanza") == "nessuna":    # R-250: balestra o arma da fuoco, nessuna Forza
+            forze = {0}
+        elif distanza:
             composito = bool(_COMPOSITO.search(chi)) or "composite" in arma["nome"]
             forze = {min(mod_for, 0)} if not composito else set(range(min(mod_for, 0), max(mod_for, 0) + 1))
             if "Crossbow" in arma["nome"]:

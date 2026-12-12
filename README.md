@@ -69,7 +69,7 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🧩 | Quattro moduli autonomi, fuori dalla campagna o agganciati a un solo punto | [`10-stand-alone/`](10-stand-alone/), [sotto](#i-moduli-autonomi) |
 | 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM | [`converters/`](converters/) |
 | 📦 | Materiale esterno al repo, con la sua provenienza e licenza | [`asset-esterni/`](asset-esterni/) |
-| 🧭 | Piani, 174 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🧭 | Piani, 178 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona
@@ -231,19 +231,19 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 164 punti, 9.8% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 208 punti, 18.3% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
   A["A · Debito di infrastruttura<br/>5/10"]:::incorso
-  B["B · Piattaforma<br/>0/9"]:::aperto
+  B["B · Piattaforma<br/>0/10"]:::aperto
   C["C · Contesto<br/>0/8"]:::aperto
-  D["D · Milestone e rilascio<br/>0/20"]:::aperto
-  E["E · ARC-08 e gioco<br/>1/13"]:::incorso
-  F["F · Casi in sospeso e…<br/>2/26"]:::incorso
+  D["D · Milestone e rilascio<br/>16/55"]:::incorso
+  E["E · ARC-08 e gioco<br/>1/16"]:::incorso
+  F["F · Casi in sospeso e…<br/>4/27"]:::incorso
   G["G · Questo piano e la sua…<br/>2/7"]:::incorso
   H["H · Documentazione e README a…<br/>1/9"]:::incorso
-  I["I · Gli automatismi del grafo…<br/>5/62"]:::incorso
+  I["I · Gli automatismi del grafo…<br/>9/66"]:::incorso
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
@@ -252,14 +252,14 @@ graph LR
 | Ondata | Fatti | Stato |
 |---|---|---|
 | A · Debito di infrastruttura | 5/10 | iniziata |
-| B · Piattaforma | 0/9 | aperta |
+| B · Piattaforma | 0/10 | aperta |
 | C · Contesto | 0/8 | aperta |
-| D · Milestone e rilascio | 0/20 | aperta |
-| E · ARC-08 e gioco | 1/13 | iniziata |
-| F · Casi in sospeso e disciplina | 2/26 | iniziata |
+| D · Milestone e rilascio | 16/55 | iniziata |
+| E · ARC-08 e gioco | 1/16 | iniziata |
+| F · Casi in sospeso e disciplina | 4/27 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 1/9 | iniziata |
-| I · Gli automatismi del grafo e i messaggi di rientro | 5/62 | iniziata |
+| I · Gli automatismi del grafo e i messaggi di rientro | 9/66 | iniziata |
 <!-- piano:fine -->
 
 ## Versioni e rilasci
