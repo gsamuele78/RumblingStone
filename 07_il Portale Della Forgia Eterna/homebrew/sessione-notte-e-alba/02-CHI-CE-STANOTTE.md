@@ -204,7 +204,7 @@ Equipaggiamento sopra la tabella: scelta del DM `[CANONE — DM 2026-11-20, card
 | **Vuole** | vincere **davanti all'orda**, perché per lui il potere è quello che gli altri hanno visto |
 | **Teme** | che l'orda veda il guinzaglio. Chi dice la Catena ad alta voce se lo tira addosso (Scena 7, «Che cosa muove Skullcrusher») `[CANONE — DM 2026-10-12, D63]` |
 | **Suona** | dice **il nome** dell'avversario prima di colpire, ogni volta. Il nome è l'incantesimo, *colpo accurato*: il morso arriva al round dopo. Non lo chiede: lo sa dal corno, o mette un epiteto al suo posto (Scena 7, «Che cosa muove Skullcrusher») `[CANONE — DM 2026-10-19]`. Per il resto provoca e commenta, e se il tavolo ci sta ci si parla |
-| **Eco** | la tabella B4 (§7): ogni ferita che gli fate, la Forgia la ricorderà contro **Fauci di Palude** nel 1372 |
+| **Eco** | la tabella B4 (§7): ogni ferita che Aegis Fang gli fa, la Forgia la ricorderà contro **Fauci di Palude** nel 1372; le altre no `[CANONE — DM 2026-12-09, 17:49]` |
 | **Ritratto** | la tavola qui sotto. Solo per il DM fino al duello |
 <!-- /include -->
 
@@ -269,7 +269,7 @@ velocita: 6 m, volare 18 m (scarsa)
 iniziativa: +1
 sensi: scurovisione 18 m, visione crepuscolare, fiuto
 attacchi:
-  - Mischia pungiglione +10 (1d6+4 e veleno, Tempra CD 17, 2d6 COS), morso +8 (2d8+4)
+  - Mischia pungiglione +10 (1d6+4 e veleno, Tempra CD 17, 2d6 COS), morso +8 (2d8+4), 2 ali +8 (1d8+2), 2 artigli +8 (2d6+4, solo in una passata con Attacco in Volo; con gli artigli a segno, afferrare migliorato)
 voci:
   - Lotta: +15
   - Talenti: Allerta, Attacco in Volo, Capacità Focalizzata (veleno), Multiattacco

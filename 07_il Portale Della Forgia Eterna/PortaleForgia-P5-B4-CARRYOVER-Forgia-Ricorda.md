@@ -9,7 +9,8 @@
 >
 > **Fonte narrativa**: Moradin, *«Ogni ferita che
 > infliggi ora all'antenato, la mia Forgia la ricorderà quando affronterai il
-> discendente.»*, e Aegis Fang (*"sangue Skullcrusher chiama"*).
+> discendente.»*, e Aegis Fang (*"sangue Skullcrusher chiama"*). Ai fini del
+> carry-over contano solo le ferite inferte con Aegis Fang (§1, punto 2).
 >
 > ✅ <!-- storico -->**Valori APPROVATI dal DM (2026-07-03)** — <!-- /storico -->**Canone di carry-over.** Sistema
 > **D&D 3.5** — solo bonus tipizzati (competenza/circostanza/morale), **niente
@@ -62,7 +63,7 @@ Indipendente dall'esito (si somma):
 
 ## 4. IL GANCIO INVERSO — AEGIS FANG "SENTE" FAUCI
 
-- Quando Fauci di Palude entra in scena nel 1372, **Aegis Fang canta**
+- Quando Fauci di Palude entra in scena nel 1372, **Aegis Fang urla**, dentro il cranio di Thorik,
   (*"sangue Skullcrusher chiama"*). Meccanicamente: **Thorik ottiene
   +2 di circostanza ai tiri per colpire contro Fauci** (bonus di circostanza
   3.5, definito e non 5e) e **avverte in anticipo** il primo soffio di Fauci

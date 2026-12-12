@@ -30,9 +30,11 @@ Scena 13-bis).
   riconosciuto Thorik.
 - **La partenza**: Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]`.
 - **Dove sono**: i PG sul camminamento est, vicino al torrione di sinistra,
-  che su M7-B è la torre est, a circa 20 m da quello di destra, la torre nord
-  `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Skullcrusher e le due wyvern a circa 45 m
-  d'altezza (`DEF-4` Scena 11, M7-B).
+  che su M7-B è la torre est, a circa 22 m in linea d'aria e 28 a piedi da
+  quello di destra, la torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`.
+  Skullcrusher è entrato a circa 45 m e sopra il cortile gioca a 19,5 m
+  (`DEF-4` Scena 11, M7-B); da che quota riparte, lui e le due wyvern, è una
+  domanda per il DM: «Stato alla ripresa», nella regia, §1.
 - **Il re**: in campo come esca, in L13, con Sorella Brynja, le guardie
   reali, le baliste coi rampini e gli argani (`DEF-4` A.5).
 - **Il drago**: il Vecchio dell'Appendice A.1-bis, con anello, mantello,

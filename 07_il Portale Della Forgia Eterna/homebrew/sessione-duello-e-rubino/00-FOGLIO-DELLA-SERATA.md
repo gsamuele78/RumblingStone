@@ -4,7 +4,7 @@ Una pagina sola: dice dove guardare, non aggiunge niente al master. `DEF-4` è i
 
 **Al tavolo il DM non suggerisce ai giocatori come combattere** `[CANONE — DM 2026-12-09, 17:33]`: quello che c'è qui serve a rispondere, non a consigliare.
 
-**Si comincia così.** Leggi il box di «Dove siamo», in testa al volume. Il colpo di Artemis è già nei 230 pf di Skullcrusher: niente da tirare, niente immagini (`01-REGIA-SERATA.md` §2). Descrivi il colpo già inferto, fissa dove sta ognuno (qui sotto), poi iniziativa. Il primo turno del drago è il round 1 di `DEF-4` A.5: picchia sul re e soffia, e la protezione assorbe; la Presenza (Volontà CD 26, Thorik non tira) si tira prima di risolvere l'attacco `[CANONE — DM 2026-11-27, serata-30-11 n. 3]` (regia, §1, «Il primo turno del drago»).
+**Si comincia così.** Leggi il box di «Dove siamo», in testa al volume. Il colpo di Artemis è già nei 230 pf di Skullcrusher: niente da tirare, niente immagini (`01-REGIA-SERATA.md` §2). Descrivi il colpo già inferto, fissa dove sta ognuno (qui sotto), poi iniziativa. Se il drago ha già fatto il primo turno lo dice «Stato alla ripresa», qui sotto. Se non l'ha fatto, è il round 1 di `DEF-4` A.5: picchia sul re e soffia, e la protezione assorbe; la Presenza (Volontà CD 26, Thorik non tira) si tira prima di risolvere l'attacco `[CANONE — DM 2026-11-27, serata-30-11 n. 3]` (regia, §1, «Il primo turno del drago»).
 
 **Stato alla ripresa** (la stessa tabella della regia, §1).
 
@@ -16,6 +16,7 @@ Una pagina sola: dice dove guardare, non aggiunge niente al master. `DEF-4` è i
 | **Il primo turno del drago** | <!-- apparato -->`[INFERRED — Il drago ha già fatto il suo primo turno, la Presenza e il soffio sul re? (a) no, lo fa adesso; (b) sì, nella serata di prova, e la Presenza è già tirata; base: il canone di novembre sulla ripartenza dice che non aveva ancora agito, quello di dicembre dice che il duello è già avanzato]`<!-- /apparato --> |
 | **Le wyvern** | <!-- apparato -->`[INFERRED — Le wyvern sono già nel combattimento o ancora di scorta? (a) già dentro; (b) entrano al prossimo turno del drago; base: il master le fa entrare dal secondo round del drago, e il canone non dice a che round è il duello]`<!-- /apparato --> |
 | **L'iniziativa** | <!-- apparato -->`[INFERRED — Si tiene l'ordine d'iniziativa della serata di prova o si ritira? (a) si tiene; (b) si ritira, e il malus del drago vale solo se è la prima iniziativa del duello; base: il canone dice che le posizioni restano, e non parla dell'ordine dei turni]`<!-- /apparato --> |
+| **La quota del drago e delle wyvern** | il drago entra dall'alto a circa 45 m; sopra il cortile la sua quota di gioco è 19,5 m, e scende sotto i 9 m solo per mordere (`DEF-4` Scena 11, «PG che volano o saltano»). Il «10,5» della lavagna di Artemis è la quota di Artemis e delle wyvern (`DEF-4` A.5) | <!-- apparato -->`[INFERRED — A che quota e sopra quale casella riparte il drago, e a che quota stanno le wyvern? (a) il drago alla quota di gioco sopra il cortile, le wyvern alla quota scritta sulla lavagna di Artemis; (b) il drago ancora alla quota d'ingresso, con le wyvern accanto; (c) lo decide il DM al tavolo, e la casella la segna su M7-B; base: il master dà una quota d'ingresso e una di gioco, la lavagna della serata di prova una terza per le wyvern, e il canone di dicembre dice solo che le posizioni restano]`<!-- /apparato --> |
 | ***Immagine speculare*** | <!-- apparato -->`[INFERRED — Il drago l'ha già lanciata nei round giocati? (a) no; (b) sì, e le immagini rimaste si contano adesso; base: al tavolo del venti novembre non c'era, e il master la fa lanciare dal secondo round, al primo turno senza soffio]`<!-- /apparato --> |
 
 **Le scene possibili, nell'ordine**
@@ -33,10 +34,10 @@ Una pagina sola: dice dove guardare, non aggiunge niente al master. `DEF-4` è i
 3. Il nome che grida prima di mordere è quello che ha sentito: «Thorik».
 4. La runa da +2 contro i draghi è nata dal martello di Balvar, l'uomo che ha legato il drago.
 5. Hald, nipote di Balvar, è sul camminamento est.
-6. Ogni ferita al drago la Forgia la ricorda contro Fauci di Palude, nel 1372 (B4).
+6. Ogni ferita che Aegis Fang fa al drago, la Forgia la ricorda contro Fauci di Palude, nel 1372 (B4). Le altre no `[CANONE — DM 2026-12-09, 17:49]`.
 7. Il Rubino non lo porta nessuno: compare sull'incudine.
 
-**I luoghi**: mappa M7-B, in `../sessione-notte-e-alba/09-M7B-CORTILE.md`. I PG sono sul camminamento est, vicino al torrione di sinistra, la torre est; la torre nord, con la balestra runica, è a circa 20 m `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Il drago e le due wyvern stanno a circa 45 m d'altezza, gli hobgoblin sulle scale, l'ariete al portone, il re in campo in L13 (`DEF-4` A.5).
+**I luoghi**: mappa M7-B, in `../sessione-notte-e-alba/09-M7B-CORTILE.md`. I PG sono sul camminamento est, vicino al torrione di sinistra, la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Il drago è entrato a circa 45 m e sopra il cortile gioca a 19,5 m; da che quota riparte, lui e le due wyvern, lo dice «Stato alla ripresa»; gli hobgoblin sulle scale, l'ariete al portone, il re in campo in L13 (`DEF-4` A.5).
 
 **Chi c'è**: Skullcrusher il Nero e due wyvern; Re Thorek I, in campo come esca, con Sorella Brynja 3 m dietro, 15 guardie reali e 2 sergenti in fila, le tre baliste coi rampini e gli argani nelle fosse del cortile (`DEF-4` A.5); Hrodgar, capitano delle mura, e Hald; Durik, accanto a Hella; Aegis Fang, che urla dentro il cranio di Thorik.
 

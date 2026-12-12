@@ -41,6 +41,10 @@ intera. I minuti del salto sono una stima: sei frasi lette al primo, tre al
 quarto, e quattro box del corpo nuovo. Il margine serve al duello, che con gli hobgoblin ancora sul
 camminamento può durare più dei 60-75 minuti del master. Per stare nelle tre
 ore si taglia una cosa sola: il duello in tre scambi (`DEF-4` Appendice C.3).
+Con il re in campo il duello ha più pezzi da muovere del master: la guardia,
+le baliste, gli argani e i tre round di Tordek. Se a 75 minuti il drago non è
+ancora alla soglia, il taglio resta lo stesso, il duello in tre scambi; e per
+la guardia non si tira (`DEF-4` A.5, round 2).
 **La Scena 12 non si taglia**: se salta, il torque del re finisce murato
 nell'incudine, ed è un'eco più debole del gesto (`DEF-4` Scena 12, Momento 5).
 
@@ -67,6 +71,7 @@ ne tiene la stessa copia.
 | **Il primo turno del drago** | <!-- apparato -->`[INFERRED — Il drago ha già fatto il suo primo turno, la Presenza e il soffio sul re? (a) no, lo fa adesso; (b) sì, nella serata di prova, e la Presenza è già tirata; base: il canone di novembre sulla ripartenza dice che non aveva ancora agito, quello di dicembre dice che il duello è già avanzato]`<!-- /apparato --> |
 | **Le wyvern** | <!-- apparato -->`[INFERRED — Le wyvern sono già nel combattimento o ancora di scorta? (a) già dentro; (b) entrano al prossimo turno del drago; base: il master le fa entrare dal secondo round del drago, e il canone non dice a che round è il duello]`<!-- /apparato --> |
 | **L'iniziativa** | <!-- apparato -->`[INFERRED — Si tiene l'ordine d'iniziativa della serata di prova o si ritira? (a) si tiene; (b) si ritira, e il malus del drago vale solo se è la prima iniziativa del duello; base: il canone dice che le posizioni restano, e non parla dell'ordine dei turni]`<!-- /apparato --> |
+| **La quota del drago e delle wyvern** | il drago entra dall'alto a circa 45 m; sopra il cortile la sua quota di gioco è 19,5 m, e scende sotto i 9 m solo per mordere (`DEF-4` Scena 11, «PG che volano o saltano»). Il «10,5» della lavagna di Artemis è la quota di Artemis e delle wyvern (`DEF-4` A.5) | <!-- apparato -->`[INFERRED — A che quota e sopra quale casella riparte il drago, e a che quota stanno le wyvern? (a) il drago alla quota di gioco sopra il cortile, le wyvern alla quota scritta sulla lavagna di Artemis; (b) il drago ancora alla quota d'ingresso, con le wyvern accanto; (c) lo decide il DM al tavolo, e la casella la segna su M7-B; base: il master dà una quota d'ingresso e una di gioco, la lavagna della serata di prova una terza per le wyvern, e il canone di dicembre dice solo che le posizioni restano]`<!-- /apparato --> |
 | ***Immagine speculare*** | <!-- apparato -->`[INFERRED — Il drago l'ha già lanciata nei round giocati? (a) no; (b) sì, e le immagini rimaste si contano adesso; base: al tavolo del venti novembre non c'era, e il master la fa lanciare dal secondo round, al primo turno senza soffio]`<!-- /apparato --> |
 
 **Cosa leggere prima, in quarantacinque minuti.**
@@ -88,9 +93,9 @@ cosa chiedere al tavolo, dove il log tace.
 | | Com'è | Da chiedere o da fissare |
 |---|---|---|
 | **La partenza** | Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]`. | come si giocano i tre round di Tordek (§2, punto 0) <!-- apparato -->`[INFERRED — I tre round di Tordek si giocano prima dell'iniziativa, con gli altri fermi, o dentro l'ordine normale, uno per turno? (a) prima, gli altri fermi; (b) nell'ordine normale; (c) lo decide il DM al tavolo; base: il canone dice solo «tre round per fare altro»; state.md r.92 aggiunge «prima che si rientri nella sequenza normale», lettura del coordinatore da confermare col DM]`<!-- /apparato --> |
-| **I PG** | sul camminamento est, vicino al torrione di sinistra, che su M7-B è la torre est (X18, sopra la postierla); il torrione di destra è la torre nord (S04), a circa 20 m | chi vola e chi no, chi è invisibile. La balestra con la runa sta nella torre più lontana dal camminamento, la torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]` |
-| **Skullcrusher** | a circa 45 m d'altezza (`DEF-4` Scena 11, M7-B); il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112** `[CANONE — DM 2026-12-12, 17:32]`, CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]` | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
-| **Le wyvern** | due, con lui, alla stessa quota | se hanno già attaccato: «Stato alla ripresa», qui sopra |
+| **I PG** | sul camminamento est, vicino al torrione di sinistra, che su M7-B è la torre est (X18, sopra la postierla); il torrione di destra è la torre nord (S04), a circa 22 m in linea d'aria e 28 a piedi | chi vola e chi no, chi è invisibile. La balestra con la runa sta nella torre più lontana dal camminamento, la torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]` |
+| **Skullcrusher** | entrato a circa 45 m; sopra il cortile gioca a 19,5 m (`DEF-4` Scena 11, M7-B); da che quota riparte: «Stato alla ripresa», qui sopra; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112** `[CANONE — DM 2026-12-12, 17:32]`, CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]` | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
+| **Le wyvern** | due, con lui; la quota: «Stato alla ripresa», qui sopra | se hanno già attaccato: «Stato alla ripresa», qui sopra |
 | **Gli hobgoblin** | sulle scale e sul camminamento; una parte è passata | quanti ne restano accanto ai PG: il log non lo dice, è un numero tuo |
 | **L'ariete** | batte il portone | — |
 | **Re Thorek I** | in campo, come esca (`DEF-4` A.5). Nella serata di prova è avanzato da L17 a L13 dopo i tre colpi di Artemis, e lì resta `[CANONE — DM 2026-12-09, 17:40]` `[CANONE — DM 2026-12-12, 19:24]`. Sorella Brynja gli sta 3 m dietro; 15 guardie reali e 2 sergenti sono in fila ai lati; le tre baliste coi rampini e gli argani stanno nelle fosse coperte del cortile (A.5, «Ordine di scena col re») | i suoi pf, se la prova delle mura è già stata tirata (Scena 10, «Successi su 4») |
@@ -167,10 +172,11 @@ attaccare, e la clausola dei due colpi che lo trattiene un round in più; l'esit
 è **FERITO GRAVE** (`DEF-4` Scena 11, «La soglia» e «Le soglie»).
 
 **2 · Il camminamento.** I PG sono sulle mura, non nel cortile: vale la riga
-«Sulle mura» di «Dove sono i PG all'alba» (Scena 11). La prima passata il
-drago la fa lungo il camminamento est, se i PG ci stanno in fila: è largo un
-quadretto, e la linea di 30 m del soffio li prende tutti. Poi va alla porta,
-dove c'è il re. I PG scelgono se restare in alto, con la gittata, o scendere
+«Sulle mura» di «Dove sono i PG all'alba» (Scena 11). Senza il re in campo:
+la prima passata il drago la fa lungo il camminamento est, se i PG ci stanno
+in fila: è largo un quadretto, e la linea di 30 m del soffio li prende tutti.
+Poi va alla porta. Con il re vale il round 1 di `DEF-4` A.5; la passata sul
+camminamento è dal round 2. I PG scelgono se restare in alto, con la gittata, o scendere
 nel cortile per la scala di 4,5 m: da lì vale M7-B. Con il re in campo, al
 posto delle corde delle gru valgono le baliste coi rampini e gli argani nelle
 fosse del cortile (`DEF-4` A.5, «Quale aggancio vale»): i due congegni non si
