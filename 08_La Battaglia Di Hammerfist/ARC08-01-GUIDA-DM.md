@@ -1000,7 +1000,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Caratteristiche:** For 8, Des 14, Cos 18, Int 25, Sag 12, Car 6
 **CA:** 18 (+2 Des, +4 bracciali, +2 deviazione), contatto 14, colto alla sprovvista 16
 **PF:** 84 (13d4+52)
-**TS:** Tempra +11, Riflessi +6, Volontà +14 (+2 contro incantesimi e veleni; Volontà verificata: Mago 10 buona 7 + Maestra 3 buona 3 + Sag +1 + Mantello +3)
+**TS:** Tempra +11, Riflessi +9, Volontà +14 (+2 contro incantesimi e veleni; Tempra verificata: Mago 10 scarsa 3 + Maestra 3 scarsa 1 + Cos +4 + Mantello +3; Riflessi: Mago 3 + Maestra 1 + Des +2 + Mantello +3; Volontà: Mago 7 + Maestra 3 + Sag +1 + Mantello +3)
 **Velocità:** 6m
 **Attacco Base:** +6;
 **Lotta:** +5
@@ -1012,7 +1012,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
 **Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi.
 
-**Incantesimi da Mago (LI 13°; 4/7/7/7/6/6/5/4 al giorno, 0°-7°; slot di base 4/4/4/4/4/3/2/1 + bonus Int 25 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello 1°-7°; nessun 8°-9°; scuole proibite Ammaliamento e Illusione):**
+**Incantesimi da Mago (LI 13°; 4/7/7/7/6/5/4/3 al giorno, 0°-7°; slot di base 4/4/4/4/4/3/2/1 + bonus Int 25 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello 1°-7°; nessun 8°-9°; scuole proibite Ammaliamento e Illusione):**
 *   7° (CD 26 Invocazione, 24 altre): *Palla di Fuoco Ritardata*, *Mano Stringente di Bigby*, *Palla di Fuoco* (rapida)
 *   6° (CD 25/23): *Catena di Fulmini*, *Disintegrazione*, *Dissolvi Magie Superiore*, *Globo di Invulnerabilità*
 *   5° (CD 24/22): *Cono di Freddo*, *Muro di Forza*, *Muro di Pietra*, *Teletrasporto*, *Palla di Fuoco* (potenziata)
@@ -1040,7 +1040,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > Invisibilità*, *Chiaroudienza/Chiaroveggenza* di 3° e *Scrutare*). I livelli
 > da Maestra del Sapere contano tutti per lanciare: LI 13°. Slot del mago di
 > 13° (4/4/4/4/4/3/2/1, 0°-7°) più bonus di Int 25 (2/2/2/1/1/1/1), più uno per livello
-> 1°-7° dalla specializzazione (SRD: «one additional spell of her specialty school per spell level»): totale 0° 4, 1° 7, 2° 7, 3° 7, 4° 6, 5° 6, 6° 5, 7° 4. Il 2° in più del segreto non è nella tabella SRD dei Segreti: INFERRED, da confermare col DM. CD: 10 + livello + 7, +2
+> 1°-7° dalla specializzazione (SRD: «one additional spell of her specialty school per spell level»): totale 0° 4, 1° 7, 2° 7, 3° 7, 4° 6, 5° 5, 6° 4, 7° 3 (la versione precedente 5°-7° 6/5/4 era un conto sbagliato: le liste di 5°-7° qui sotto sono 5/4/3). Nella lista di 2° ci sono otto incantesimi per sette slot: da sistemare col DM. Il 2° in più del segreto non è nella tabella SRD dei Segreti: INFERRED, da confermare col DM. CD: 10 + livello + 7, +2
 > in Invocazione. Segreti (tabella SRD, livello + Int): Conoscenza Applicabile
 > (8) al 1° e Altro Arcano Ritrovato (10) al 3°. Gradi di abilità: 102 punti
 > spesi su Int base, nessun grado oltre 16; Sapienza Magica +2 di sinergia da Conoscenze (arcane). Ricchezza: circa 86.000 mo sulle
@@ -1065,8 +1065,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Velocità:** 6m (anche in armatura pesante)
 **Attacco Base:** +12;
 **BMC:** +19; **DMC:** 32 (36 contro spingere e sbilanciare)
-**Attacco:** *Ascia da Guerra Nanica +3* +23 in mischia (1d10+10/×3)
-**Attacco Completo:** *Ascia da Guerra Nanica +3* +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso +19/+14/+9 (1d10+18/×3)
+**Attacco:** *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, SRD Dwarf Weapon Familiarity), +23 in mischia (1d10+10/×3: For +7 piena, a una mano; +3 magico; +1 Arma Focalizzata nel +23)
+**Attacco Completo:** *Ascia da Guerra Nanica +3*, a una mano, +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso (−4/+8) +19/+14/+9 (1d10+18/×3)
 **Abilità Speciali:**
 - **Stendardo:** finché lo stendardo è visibile, gli alleati entro 18 m hanno +3 morale ai TS contro paura e +2 morale a colpire in carica.
 - **Sfida (4/giorno, azione veloce):** +12 danni in mischia contro il bersaglio (+18 col bonus della razza preferita). I suoi alleati hanno +4 di circostanza a colpire in mischia il bersaglio finché Yrsa lo minaccia (Ordine del Drago), e il bersaglio ha −2 alla CA contro chiunque altro finché resta nella sua area minacciata (Sfida Pressante).
@@ -3093,7 +3093,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **102** | |
-| **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) |
+| **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1 `[INFERRED: fonte da indicare]`) |
 | **Velocità** | 9m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
 | **Attacco Base** | +11 | |
@@ -3169,6 +3169,65 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
 
 ---
+
+<div style="page-break-before:always"></div>
+
+### **Scheda 5: RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco** `[CANONE — DM 2026-11-15]`
+**Classe:** Nana Maga Invocatrice 10°/Maestra del Sapere 3° (GS 13)
+**Ruolo:** Artiglieria arcana, controllo del campo, sapere antico.
+> *"Hai passato quarant'anni a ricopiare le rune che i chierici non sanno più leggere. In battaglia sei l'artiglieria di Hammerfist: dove indichi col bastone, la pietra prende fuoco."*
+
+| STATISTICA | VALORE | DETTAGLI |
+| :--- | :--- | :--- |
+| **PF** | **84** | |
+| **CA** | **18** | (Bracciali dell'Armatura +4, Anello di Protezione +2, Des +2) |
+| **Velocità** | 6m | |
+| **TS** | Temp **+11**, Rifl **+9**, Vol **+14** | +2 contro incantesimi e veleni; Mantello della Resistenza +3 incluso |
+| **Attacco Base** | +6 | |
+| **Attacco Melee** | **+5/+0** | *Bastone del Fuoco* (1d6−1) |
+| **For** 8, **Des** 14, **Cos** 18, **Int** 25, **Sag** 12, **Car** 6 | | |
+
+**Abilità:** Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
+
+**ABILITÀ PRINCIPALI:**
+*   **Incantesimi da Mago (LI 13°):** 4/7/7/7/6/5/4/3 al giorno (0°-7°); CD 10 + livello + 7 (+2 in Invocazione). Scuole proibite: Ammaliamento e Illusione. Lista completa nella Guida del DM (`ARC08-01`, Ragnhild).
+*   **Palla di Fuoco Ritardata (7°):** 13d6 di fuoco, CD 26.
+*   **Incantesimi Rapidi (segreto):** una Palla di Fuoco rapida per round come azione gratuita.
+*   **Muri:** *Muro di Fuoco*, *Muro di Pietra*, *Muro di Forza* chiudono una breccia per tutto lo scontro.
+*   **Bastone del Fuoco (50 cariche):** *Mani Brucianti*, *Palla di Fuoco* (10d6, CD 22), *Muro di Fuoco* quando gli slot finiscono.
+*   **Sapere (+10):** come la conoscenza bardica, su leggende, persone e luoghi.
+
+---
+
+<div style="page-break-before:always"></div>
+
+### **Scheda 6: YRSA PORTASTENDARDO, lo Stendardo dei Novanta** `[CANONE — DM 2026-11-15]` `[PF1e]`
+**Classe:** Nana Cavaliera 12°, Ordine del Drago (GS 12; classe di Pathfinder 1e)
+**Ruolo:** Portastendardo, comandante di fila, supporto in mischia.
+> *"Sei uno dei dieci capi dei novanta, e da vent'anni porti lo stendardo di Hammerfist. Quando gridi il nome della fortezza, i nani ti vanno dietro."*
+
+| STATISTICA | VALORE | DETTAGLI |
+| :--- | :--- | :--- |
+| **PF** | **114** | |
+| **CA** | **32** | (Armatura Completa +3, Scudo Pesante d'Acciaio +2 e Scudo Focalizzato, Des +1, Deviazione +2, Naturale +2) |
+| **Velocità** | 6m | |
+| **TS** | Temp **+14**, Rifl **+8**, Vol **+10** | +2 contro veleni, incantesimi e capacità magiche |
+| **Attacco Base** | +12 | |
+| **Attacco Melee** | **+23/+18/+13** | *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, SRD Dwarf Weapon Familiarity), 1d10+10 critico ×3 |
+| **For** 24, **Des** 12, **Cos** 16, **Int** 10, **Sag** 12, **Car** 14 | | |
+
+**Abilità:** Diplomazia **+17**, Intimidire **+17**, Percezione **+16**, Cavalcare +16.
+**Lingue:** Comune, Nanico.
+
+**ABILITÀ PRINCIPALI:**
+*   **Stendardo:** finché lo stendardo si vede, gli alleati entro 18 m hanno **+3 ai TS contro la paura** e **+2 a colpire in carica**.
+*   **Sfida (4/giorno, azione veloce):** contro il bersaglio **+12 danni** (+18 col bonus della razza preferita); i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri.
+*   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** o **Difesa Coordinata**: uno per uso.
+*   **Strategia (azione standard):** a ogni alleato entro 9 m dai +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato. Una volta per alleato per combattimento.
+*   **Attacco Poderoso (a una mano):** −4 a colpire e +8 ai danni: **+19/+14/+9** (1d10+18). La Concentrazione Furiosa non vale finché porti lo scudo.
+
+---
+
 **"Che il fuoco di Moradin bruci sempre nei vostri cuori, e che le vostre asce non conoscano mai la ruggine. BARUK KHAZAD!"**
 
 *- Fine della Guida Completa alla Battaglia di Hammerfist -*

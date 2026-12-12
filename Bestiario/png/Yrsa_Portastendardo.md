@@ -12,3 +12,5 @@
 
 Scheda corretta sulla card del 25/11 `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`: la Concentrazione Furiosa vale solo con l'ascia impugnata a due mani, e come combatte Yrsa non si applica: con Attacco Poderoso tira +19/+14/+9; il Tattico dà un talento di squadra per uso (PF1e: due insieme solo dal 17°).
 <!-- storico -->Fino al 2026-11-25: «con Attacco Poderoso +23/+14/+9», e il Tattico concedeva Muro di Scudi e Difesa Coordinata insieme.<!-- /storico -->
+
+Boost log (2026-12-12): l'ascia nanica è usata a una mano, con lo scudo pesante (SRD equipaggiamento, Waraxe Dwarven: il nano la tratta da marziale anche a una mano; SRD Dwarf Weapon Familiarity). Attacco +23/+18/+13 = BAB 12 + For 7 + magico 3 + Arma Focalizzata 1; Attacco Poderoso −4/+8 a una mano: +19/+14/+9 (1d10+18). La classe PF1e NON è cambiata (decisione DM 2026-11-15): da segnalare al DM come scelta sua.

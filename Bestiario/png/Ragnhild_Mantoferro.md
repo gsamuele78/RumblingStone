@@ -9,3 +9,5 @@
 - Se sopravvive: resta a Hammerfist a ricopiare le rune del tempio, ed è lei a incidere la Runa dei Custodi Eterni che il re consegna alla Cerimonia (`ARC08-10` §6.2).
 - Ruolo pregen: artiglieria arcana nel flashback (Sessioni 1-3), fino al passaggio di testimone (`ARC08-11-PONTE-ARRIVO.md`).
 **Notes**: quinto eroe giocabile, scelto dal DM sulle card del 15/11 (Maga 10 / Maestra del Sapere 3, tutta SRD). Il nome «Ragnhild» lo ha proposto il thread audit perché «Sigrun» è la guida delle Cantitrici; la specializzazione in Invocazione e le scuole proibite sono una scelta della scheda, non della card.
+
+Boost log (2026-12-12): Riflessi +6 → +9 (Mago 3 + Maestra 1 + Des +2 + Mantello della Resistenza +3, che vale per tutti e tre i TS; Tempra +11 e Volontà +14 erano già con il mantello). Slot da mago 13° corretti a 4/7/7/7/6/5/4/3: la base 3°-7° è 4/4/3/2/1 più bonus Int 25 più specialista; le liste per livello di 5°-7° contano 5/4/3. Il 2° slot di Altro Arcano Ritrovato resta INFERRED (la tabella SRD dei Segreti non lo dà), da confermare col DM. Lista di 2° con otto incantesimi per sette slot: da sistemare col DM.
