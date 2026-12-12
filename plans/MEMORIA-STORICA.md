@@ -5450,7 +5450,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** per Jfs, nessuna applicata. Metratura nel box (caduta 2 di 3): Jfs ha scelto su card del 12/12 18:43 di sostituirla con un paragone di scala; testo originale «a circa 100 metri di altezza», ora «più in alto di ogni cima». Il paragone è dell'autore (non di Jfs) e Jfs può cambiarlo; «torre» evitato perché due righe sotto sale già «Una torre». Ritocchi proposti: «una incudine» in «un'incudine»; «incudine» ripetuta nella chiusa di Moradin, nella caduta (2 di 3) e in Thorik; «iniziando a pulsare» e «inizia a cambiare» a distanza di poche righe; «la luce e la sua forza ardente vi ingloba» (soggetto doppio, verbo singolare); virgola dopo «Poi sospinti a circa 100 metri di altezza»; «Te ti tiene» (Artemis) senza virgola dopo «Te»; «Ti tiene su un muro» (Tordek) ambiguo; «il fuoco del Rubino è speso» ripetuto con «il potere della gemma rossa»; box 1 della caduta a 12 righe e box 3 a 11 (al tetto).
 
 
-### MS-0457 · 2026-12-12 · R-225: la serata di ripresa parte dal duello avanzato, con Tordek accanto a Thorik
+### MS-0454 · 2026-12-12 · R-225: la serata di ripresa parte dal duello avanzato, con Tordek accanto a Thorik
 
 - **Data:** 2026-12-12
 - **PR:** —
