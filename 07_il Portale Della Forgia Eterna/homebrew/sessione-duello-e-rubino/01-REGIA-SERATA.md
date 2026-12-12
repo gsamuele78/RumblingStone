@@ -108,12 +108,12 @@ cosa chiedere al tavolo, dove il log tace.
 
 | Cosa | Com'è | Quando conta |
 |---|---|---|
-| **La runa contro i draghi** | +2 al tiro per colpire contro i draghi, **per un colpo solo**, sulla balestra nascosta nella torre nord, S04 su M7-B `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`<!-- storico --> (fino al 2026-11-27: «nel torrione ovest», dal log del 20/11; M7-B non ha una torre ovest)<!-- /storico -->. Regola della casa, non SRD (`DEF-4` Scena 5). Il dardo supera la RD 10/magia, e la runa vale un colpo solo `[CANONE — DM 2026-11-27, serata-30-11 n. 5]` | chi la va a prendere: dalla torre est alla base della torre nord sono circa 22 m in linea d'aria sulla griglia di M7-B (5 quadretti verso ovest, 14 verso nord, da X18 a S04), circa 28 m a piedi lungo il camminamento est e quello nord, con gli hobgoblin in mezzo, o un volo. S04 è la base della torre nord e della sua scala, che sale di 20 m dentro la pietra fino al gradone di +120 (M7-A, «La torre nord»). Dove sulla salita stia la balestra, il DM lo decide al tavolo. |
+| **La runa contro i draghi** | +2 al tiro per colpire contro i draghi, **per un colpo solo**, sulla balestra nascosta nella torre nord, S04 su M7-B `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`<!-- storico --> (fino al 2026-11-27: «nel torrione ovest», dal log del 20/11; M7-B non ha una torre ovest)<!-- /storico -->. Regola della casa, non SRD (`DEF-4` Scena 5). Il dardo supera la RD 10/magia, e la runa vale un colpo solo `[CANONE — DM 2026-11-27, serata-30-11 n. 5]` | chi la va a prendere: dalla torre est alla base della torre nord sono circa 22 m in linea d'aria sulla griglia di M7-B (5 quadretti verso ovest, 14 verso nord, da X18 a S04), circa 28 m a piedi lungo il camminamento est e quello nord, con gli hobgoblin in mezzo, o un volo. La torre nord non è una delle torri d'angolo da 15 m (`DEF-4` A.5). S04 è la base della torre nord e della sua scala, che sale di 20 m dentro la pietra fino al gradone di +120 (M7-A, «La torre nord»). Dove sulla salita stia la balestra, il DM lo decide al tavolo. |
 | **La runa d'acido rimasta** | *resistere all'energia*, acido 20, azione standard per attivarla, dura 70 minuti (`DEF-4`, la tabella delle risorse) | *protezione dall'energia* e *resistere all'energia* non si sommano: su chi le ha tutte e due, la protezione assorbe per prima finché non è esaurita `[SRD: Protection from Energy]` |
 | **Durik** | la prima runa d'acido è attiva su di lui `[CANONE GIOCATO 2026-11-20]`. Prende +50% dall'acido: con la runa prima il +50%, poi −20 (`DEF-4` §1, Hella) | il soffio: la riga 4-bis della regia dei primi round, Scena 11 |
 | **Hella** | *protezione dall'energia* (acido) addosso `[CANONE GIOCATO 2026-11-20]`: assorbe 12 punti per livello d'incantatore, fino a 120, e poi si scarica `[SRD: Protection from Energy]` | il soffio, 16d4 (in media 40) con Riflessi CD 31, e l'acido impregnante del round dopo |
 | **Gli usi del giorno** | i PG hanno dormito: gli usi giornalieri sono pieni. *Dragondoom* di Aegis Fang 3 al giorno; lo *Scudo del Custode* di Hella 1 al giorno; il Salto Fiammeggiante di Tordek 3 al giorno | `DEF-4` Scena 11, «Artefatti» e «Chi non vola». La Cintura di Tordek rifiuta; i Bracieri no. All'alba Hella non ha chiamato nessuno; Hella ha usato uno dei tre semi della Collana, da cui nasce un Treant (`DEF-4` Scena 5, «I Treant») nella battaglia con Zog'tar, ma poi hanno dormito 8 ore `[CANONE — DM 2026-11-27, serata-30-11 n. 10]`: all'alba i semi sono tornati tutti e tre, e le tre cariche della Collana sono intere (`DEF-4` Scena 5, D65) |
-| **Il livello** | il sonno del 372 **non** dà il 14°: si prende al primo riposo dopo la battaglia di Hammerfist (`DEF-5` §8, D90) | §7 |
+| **Il livello** | il sonno del 372 **non** dà il 14°: lo dà il salto del Rubino, che vale come una notte di sonno (`DEF-5` §8) `[CANONE — DM 2026-12-01]`. Stasera, nel duello, si combatte al 13°<!-- storico --> (fino al 2026-12-01: al primo riposo dopo la battaglia di Hammerfist, D90)<!-- /storico --> | §7 |
 | **La benedizione dei chierici e le Benedizioni della Sala** | +2 morale al colpire e ai danni per 12 ore dal consiglio; le Benedizioni per 24 ore vissute dalla preghiera (`DEF-4` §0-bis, Scena 4) | **non attive** stasera: i PG hanno dormito, e all'alba sono finite tutte e due `[CANONE — DM 2026-11-27, serata-30-11 n. 6]` |
 | **Il resto dell'inventario** | pozioni, pergamene, bacchette: la tabella della regia della notte, §1 | quello che hanno bevuto o letto il 20/11 lo sanno loro |
 
@@ -203,7 +203,10 @@ davanti:
 
 - **la passata**: Attacco in Volo e Virare; a metà passata soffia, grida un
   nome o morde chi ha nominato. Chiude ogni passata a più di 18 m da tutti i
-  PG: in mischia lo si prende solo con un'azione preparata (A.1-bis). Alla
+  PG: in mischia lo si prende solo con un'azione preparata, che scatta
+quando entra nella portata di chi aspetta: col re, quando gli argani lo
+tirano giù fin lì; senza il re, quando le corde lo inchiodano (`DEF-4`
+Scena 11, «Per tutti, tre cose SRD»). Alla
   prima paura si ferma in aria entro 15 m, sopra il camminamento, perché la
   paura la sentano: lì Aegis Fang scagliata ci arriva (`DEF-4` Scena 11,
   «Momento Aegis Fang») `[CANONE — DM 2026-11-27, serata-30-11 n. 16]`;
@@ -214,6 +217,11 @@ davanti:
 - ***immagine speculare***: la lancia al primo turno in cui non soffia, dal
   round 2, con l'azione standard al posto della bacchetta `[CANONE — DM 2026-11-27, serata-30-11 n. 9]`
   `[SRD: Mirror Image]`: 1d4+2 immagini (A.1-bis);
+- **l'azione standard senza soffio**, dopo le immagini: *corrompere
+  l'acqua*, il nome o la bacchetta. L'ordine fra i tre è da decidere al
+  tavolo: a) *corrompere l'acqua* se ha visto qualcuno bere, poi il nome,
+  poi la bacchetta; b) la bacchetta sul gruppo più fitto, poi il nome, e
+  *corrompere l'acqua* solo se vede bere (A.1-bis, «Tattiche») <!-- apparato -->`[INFERRED — Nei turni senza soffio, dopo immagine speculare, in che ordine usa l'azione standard fra corrompere l'acqua, il nome e la bacchetta? (a) corrompere l'acqua se ha visto bere, poi il nome, poi la bacchetta; (b) la bacchetta sul gruppo più fitto, poi il nome, e corrompere l'acqua solo se vede bere; base: il master dà a ciascuna un suo «primo turno libero» e il canone fissa solo immagine speculare]`<!-- /apparato -->;
 - **le wyvern**: su chi vola e su chi tiene i cavi degli argani (senza il re,
   su chi tiene la corda); il veleno è Tempra CD
   17 (A.6). Fuggono quando fugge o muore il drago;
@@ -251,7 +259,13 @@ L'esito si segna con le etichette del master (Scena 11, «Esito del duello», e
 | **UCCISO** | 0 pf | trionfo, e un imbarazzo | «nessuna pietà» | ramo luminoso | −10% pf e Presenza ridotta contro i portatori |
 | **FERITO GRAVE** | fugge alla soglia: **112 pf**, un terzo di 337 | mestiere: si conta chi manca | «dovere» | ramo luminoso | perde un uso del soffio |
 | **FUGGITO** | i PG scelgono di salvarsi o non lo intaccano; la Catena spezzata è una vittoria | sollievo con un'ombra | «vigile» | **meno luminoso** se i PG si sono ritirati o non l'hanno intaccato; luminoso se hanno spezzato la Catena | +2 iniziativa, ma fugge prima |
-| **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile: Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia/dovere»; nessuna ferita ancestrale | **meno luminoso** | nessun carry-over: Fauci a piena forza |
+| **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile (stasera: qui sotto): Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia e dovere»; nessuna ferita ancestrale | **meno luminoso** | da decidere al tavolo: a) la riga di FUGGITO; b) nessun effetto, Fauci a piena forza <!-- apparato -->`[INFERRED — Con il vinto sporco, quale effetto ha il duello sullo statblock di Fauci? (a) quello di FUGGITO; (b) nessuno; base: il master dice solo che col vinto sporco non si registrano ferite ancestrali, e la tabella del carry-over non ha la riga]`<!-- /apparato --> |
+
+**Ritirarsi dal cortile, stasera.** I PG partono dal camminamento est, non
+dal cortile. Che cosa vale come ritirata, da decidere al tavolo: a) il gruppo
+lascia il camminamento e le mura e scende nella fortezza; b) il gruppo smette
+di combattere il drago e si mette al riparo, ovunque stia. Chi si mette al
+riparo restando sulle mura, con (a), è nel ramo FUGGITO. <!-- apparato -->`[INFERRED — Stasera i PG partono dal camminamento est e non dal cortile: che cosa vale «il gruppo si ritira dal cortile», che porta al vinto sporco? (a) il gruppo lascia il camminamento e le mura e scende nella fortezza; (b) il gruppo smette di combattere il drago e si mette al riparo, ovunque stia; base: il canone di settembre misura la ritirata dal cortile, e il canone di dicembre mette i PG sul camminamento; con (b) la ritirata si confonde con FUGGITO, dove i PG scelgono di salvarsi]`<!-- /apparato -->
 
 Le righe di `DEF-5` vengono da `DEF-5` §0-bis, «I due rami dell'arrivo»;
 quelle di Fauci da `PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md` §2. Se i
@@ -332,6 +346,7 @@ Si trascrive **sul ramo del gruppo**<!-- apparato --> (`python3 scripts/dm.py se
 | ☐ | La Tempra di Artemis: livello negativo sì o no (affaticato comunque), segnato sulla sua scheda | |
 | ☐ | Cosa resta di incantesimi, usi e cariche: è la tabella di `DEF-5` §0 | |
 | ☐ | I PX di Hella (§7) | |
+| ☐ | Il livello: il 14° si prende nel salto del Rubino, con i pf di una notte (§7), e si segna sulle schede | |
 
 **Echi da armare**, se il tavolo li ha prodotti (proposte: il DM decide quali
 e con che sigla): la frase del finisher; la prima frase dell'ascia, che a
@@ -357,13 +372,13 @@ della serata, per loro, non contano. Hella è a **91.066** dopo la sessione 6
 `[CANONE — DM 2026-11-26, card-premi-S6]`: ha già i PX del 14°, che comincia a
 91.000.
 
-**Quando si prende il livello.** Il 14° si prende al **primo riposo dopo la
-battaglia di Hammerfist** `[CANONE — DM 2026-10-15, D90]`. Se dormono nel
-Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al
-prezzo della breccia (`DEF-5` §8 e §6) `[CANONE — DM 2026-10-18]`. La notte
-dormita nel 372 non conta: stasera si combatte al 13°. Vale la regola 3.5 di
-un livello alla volta: chi supera anche la soglia del 15° si ferma a un PX
-sotto, cioè a 104.999.
+**Quando si prende il livello.** Il 14° si prende nel **salto del Rubino**,
+che vale come una notte di sonno: all'arrivo nel Cuore della Montagna, con i
+pf di una notte sola (`DEF-5` §8, `ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`.
+La notte dormita nel 372 non conta: stasera, nel duello, si combatte al 13°, e
+il livello si segna a fine serata, col salto. Vale la regola 3.5 di un livello
+alla volta: chi supera anche la soglia del 15° si ferma a un PX sotto, cioè a
+104.999.<!-- storico --> Fino al 2026-12-01: «Il 14° si prende al primo riposo dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (`DEF-5` §8 e §6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
 
 **I PX della serata, per Hella**, dal master (`DEF-4` §8 A):
 
