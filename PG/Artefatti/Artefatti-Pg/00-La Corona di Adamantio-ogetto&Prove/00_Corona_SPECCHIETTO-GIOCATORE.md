@@ -1,7 +1,7 @@
 # SPECCHIETTO — Corona di Adamantio (Thorik), stadio 3
 
 Stato: stadio 3, le tre gemme accese o spese (Topazio e Smeraldo accesi, Rubino speso), Rituali 1-4 completati. Foglio aggiornato al 2026-12-12.
-Ciò che non è qui non lo sai ancora: lo stadio successivo lo consegna il DM quando si sblocca. Le «Note DM» della scheda non sono per te.
+Ciò che non è qui non lo sai ancora: lo stadio successivo lo consegna il DM quando si sblocca.
 
 Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
@@ -15,8 +15,8 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Corona di Protezione (+3 deviazione)
 
-- **Fa:** +3 di deviazione alla CA. Se al rito di Hella hai donato un punto di deviazione, il bonus è +2, per sempre. Il dono costa anche −1 alla CA, a parte: in tutto +1 alla CA.
-- **Non fa:** non è un bonus di armatura né di scudo. Non si cumula con altri bonus di deviazione (regola generale dei bonus SRD, non ancora riscontrata alla lettera).
+- **Fa:** +3 di deviazione alla CA. Al rito di Hella hai donato un punto di deviazione: il bonus è +2, per sempre. Il dono costa anche −1 alla CA, a parte: in tutto +1 alla CA.
+- **Non fa:** non è un bonus di armatura né di scudo. Non si cumula con altri bonus di deviazione (regola dei bonus di deviazione dell'SRD).
 - **Tipo di azione e usi:** Sempre attivo · costante, finché porti la Corona.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** se il bonus di deviazione cambia con una condizione della scena.
@@ -32,10 +32,10 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 ## Volontà Adamantina
 
 - **Fa:** se hai i piedi su terra o pietra, sei immune a charme e a compulsione. Contro ogni altro effetto mentale hai +4 razziale ai TS.
-- **Non fa:** fuori da terra e pietra non hai né l'immunità né il +4. Il +4 non vale contro gli effetti che non sono mentali.
+- **Non fa:** fuori da terra e pietra non hai né l'immunità né il +4 di questo potere, ma il Manto ti dà Mente Vuota ovunque (vedi sotto). Il +4 non vale contro gli effetti che non sono mentali.
 - **Tipo di azione e usi:** Sempre attivo · costante, con i piedi su terra o pietra per l'immunità.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** se uno scontro su una nave o su un ponte di legno ti toglie l'immunità.
+- **Chiedi al DM:** nulla su questo potere.
 
 ## Manto di Pietra e Spirito
 
@@ -47,11 +47,11 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Senzienza (Int 16, Sag 17, Car 18, Ego 20)
 
-- **Fa:** la Corona è sveglia: consiglia e commenta, oppure tace. Puoi parlarle. Se Thorik ha donato a Hella, la Corona parla di lui con una cosa già pronta. Se ha rifiutato, è fredda: ti dà informazioni e non commenti, finché non rischi qualcosa di tuo.
-- **Non fa:** non ti comanda. Vuole la montagna, non te: se la usi contro la memoria dei nani, i poteri tacciono (il DM decide).
+- **Fa:** la Corona è sveglia: consiglia e commenta, oppure tace. Puoi parlarle. Hai donato a Hella: la Corona ha già una cosa pronta da dirti su di te.
+- **Non fa:** non ti comanda, e con te non tira mai l'Ego. Vuole la montagna, non te: se la usi contro la memoria dei nani, i poteri tacciono (il DM decide).
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** quando la Corona si oppone, e con quale prova.
+- **Chiedi al DM:** nulla su questo potere.
 
 ## Aura di Comando
 
@@ -79,7 +79,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Aura della Forgia Eterna
 
-- **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina e Protezione dal Male. Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
+- **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina e Protezione dal Male (+2 di deviazione alla CA, che non si somma a quello della Corona: vale il più alto). Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
 - **Non fa:** il +4 di morale non vale per i non nani. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°).
 - **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** si ricarica con la settimana.
@@ -117,7 +117,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
   - **Giudizio della Montagna:** terremoto di 15 m di raggio, TS Riflessi CD 22. Risparmia i nani che designi e le loro opere.
 - **Non fa:** il Giudizio risparmia solo i nani che designi: gli altri nell'area fanno il TS Riflessi CD 22 come tutti. Non è un effetto di Bastione né di Forgia: si sceglie uno solo dei tre.
 - **Tipo di azione e usi:** Standard · 1/settimana.
-- **Dopo l'uso:** l'uso si ricarica con la settimana. Lo Smeraldo è costato 1.000 mo sepolte (gemma o arma perfetta), già pagate.
+- **Dopo l'uso:** l'uso si ricarica con la settimana. Ogni uso dello Smeraldo costa 1.000 mo sepolti (una gemma o un'arma perfetta).
 - **Chiedi al DM:** se il raggio del Giudizio (15 m) conta dal centro o dal bordo, e se il Bastione si può costruire su acqua.
 
 ## Rubino — Possanza Nanica (speso)
@@ -133,8 +133,8 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 - **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo due volte: per incastonare lo Smeraldo e per il rito di Hella. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS.
 - **Non fa:** la Corona non si toglie, neanche con tutte e tre le gemme accese, e se qualcuno te la vuole strappare non collabora. Per toglierla serve *Rimuovere Maledizione*.
 - **Tipo di azione e usi:** Sempre attivo · costo costante, non si spende.
-- **Dopo l'uso:** nulla da spendere. Per toglierla serve *Rimuovere Maledizione* CD 25 (la scheda).
-- **Chiedi al DM:** nulla sul punteggio di Destrezza: è fissato al rito (MS-0309).
+- **Dopo l'uso:** nulla da spendere. Per toglierla serve *Rimuovere Maledizione* CD 25.
+- **Chiedi al DM:** nulla sul punteggio di Destrezza: è fissato al rito.
 
 <!-- NOTE PER IL DM (non per i giocatori)
 Fonti e card: nel master DM, sezione «Note dello specchietto giocatore». Fonti di base: scheda, SRD.

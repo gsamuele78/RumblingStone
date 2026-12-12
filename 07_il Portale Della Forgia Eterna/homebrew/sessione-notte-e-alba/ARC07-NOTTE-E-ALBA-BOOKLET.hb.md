@@ -6106,7 +6106,7 @@ finito di bruciare.
 > anni si fa sentire senza che nessuno l'abbia interrogata. Nel cortile nessuno
 > guarda le armi.*
 
-- **AEGIS FANG (Ego 14, servo del popolo nanico prima che del portatore):**
+- **AEGIS FANG (Ego 14, 20 da questo momento, servo del popolo nanico prima che del portatore):**
   *«Ho visto. Non chiedo più.»* — se al rito di «La Resurrezione di Hella» Thorik **ha donato**.
 - **AEGIS FANG:** *«Ho visto anche cosa non hai dato.»* — se **ha rifiutato**.
   L'ascia non lo abbandona: lo **guarda**, e il giudizio finisce la prima volta

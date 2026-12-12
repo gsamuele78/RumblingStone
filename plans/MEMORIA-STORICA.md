@@ -5471,3 +5471,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** CA netta del dono scritta su Corona 03 (giocatore, DM) e specchietto: deflessione +2, -1 CA a parte, +1 netto (state.md r.91 e r.406). Rubino speso nel Salto al 1372, non nella battaglia di mille anni fa (specchietto e state.md r.418). RD del Manto «5/epico e malvagio» anche in DEF-4 r.4124 (D7, riga dell'audit chiusa). Aura della Forgia: azione standard e durata scritte sul foglio giocatore senza INFERRED, in attesa della scelta di Jfs. Valore della Mente Vuota (120.000 mo, audit §10) dichiarato su Corona 03. Aegis S1: tolto il valore in mo dal foglio giocatore, Bane «1/incontro». Blocchi «NOTE PER IL DM» spostati dagli specchietti ai master DM. Corona S3 r9, Aegis S1 r6. Il ramo «Ho rifiutato» non è stato aggiunto: il dono è canone (state.md r.91).
 - **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** scelte per Jfs: azione dell'Aura, Comunione (1 round o 10 minuti), azione di Intuito di Moradin, CD 15 di Comando, allineamento di Aegis, LI di Cura ferite e Resistere all'energia, sovrapposizioni Corona/Aegis. Le pagine S0 di Aegis sono superate e non sono state toccate.
+
+### MS-0456 · 2026-12-12 · R-225: seconda lettura a freddo, Corona S3 r10 e Aegis S1 r7
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo dono smeraldo
+- **Origine:** seconda lettura a freddo sul commit 5b3238f20, verificata sui file e su `campaign/state.md`.
+- **Testo:** Dragondoom con +4 e danni sacri; Bane contro Fauci sempre attivo, solo lo scosso 1/scontro. Dono di Thorik trattato come fatto sulle pagine giocatore, nel master DM i rami restano storia con la riga «al tavolo: ha donato». CA netta +1 in DEF-5 con la deroga INF-004. Smeraldo: 1.000 mo a ogni uso. Tolti dai fogli giocatore il banner «Non stampare», le note da redazione e le caselle. Il piede di pagina di Corona e Aegis è ora confrontato dal test con la matrice. Rinumerate MS-0454 e MS-0455 per la collisione con MS-0453 (#889).
+- **Verifica:** test_versioni_artefatti (6), validate_specchietti, gate_locale --pre-push.
+- **Questioni aperte:** scelte per Jfs sulla Corona (cosa cerca, durata del +4 dell'Aura, uso settimanale alla prima attivazione, Chiave del Tempo, tipo del bonus di deviazione) e su Aegis (disarmo del Ritornante, LI delle cure, Dragondoom con il Bane, arco e sensi).

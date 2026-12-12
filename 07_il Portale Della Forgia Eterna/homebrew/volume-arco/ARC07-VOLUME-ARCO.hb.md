@@ -11794,7 +11794,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > **Canone in uscita** : Corona 3 gemme
 > accese; Cuore di Moradin SPESO; Thorik −4 DES / +2 COS / +4 CAR
 > permanenti (la Corona gli dà +3 di deviazione alla CA, +2 se al rito di
-> Hella ha donato: è lo stesso punto, non un malus in più); Hella viva
+> Hella ha donato, e il −1 CA del dono si conta a parte: netto +1); Hella viva
 > (Ibrido Treant, Collana, Durik); party APL 13.
 
 ---
@@ -11983,7 +11983,7 @@ del duello). **VINTO SPORCO**: il drago l'hanno ricacciato gli avi, non i PG
 - **Corona di Adamantio**: **3 gemme accese** (Topazio, il Tempo Immutabile; Smeraldo, la Vera Terra; Rubino, la Possanza Nanica: i nomi della pagina giocatore). Il Rubino si è usato **una volta sola**, come motore del ritorno; speso, **resta nell'incasso** e **la Corona si completa**: +3 e Senzienza dall'arrivo (Scena 2).
 - **Cuore di Moradin**: **SPESO** (resurrezione).
 - **L'Aura della Forgia** («Il Viaggio a 1.000 Anni fa» Scena 12): attiva fino all'alba del giorno dopo, quindi i PG arrivano con *Possenza Divina* e *Protezione dal Male* ancora addosso. L'alba è quella del 1372: il salto non ne consuma la durata. *Protezione dal Male* dà +2 di deviazione alla CA, come la Corona: i bonus di deviazione non si sommano e vale il più alto (SRD), quindi Thorik non conta mai +5.
-- **Thorik**: **−4 DES / +2 COS / +4 CAR** permanenti; la Corona gli dà **+3** di deviazione alla CA, **+2** se al rito di Hella ha donato la deflessione (cap. III §5): lo stesso punto, contato una volta. **Hella**: viva (Ibrido Treant, Collana, Durik). **Bracieri** completi. **Ring** riforgiato.
+- **Thorik**: **−4 DES / +2 COS / +4 CAR** permanenti; la Corona gli dà **+3** di deviazione alla CA, **+2** per il dono a Hella (cap. III §5), e il **−1 CA** del dono si conta a parte: **netto +1**. **Hella**: viva (Ibrido Treant, Collana, Durik). **Bracieri** completi. **Ring** riforgiato.
 - **Carry-over B4** verso Fauci, cioè quello che il duello del −1000 lascia al drago di oggi: registrato al cap. IV (esito Skullcrusher + N ferite).
 - **Countdown**: siete arrivati al **Giorno 3** (≈ il giorno 18-19 del conto della marcia dell'Orda): il **sync** con l'ARC-08. Valore preciso in consegna, secondo il registro dei riposi (cap. II §0-bis): **≈ 3g 03h** se hanno dormito prima di Terros, **≈ 3g 15h** se no. Il viaggio a −1.000 **non consuma orologio**. Il Rubino li deposita **sempre** nel Cuore della Montagna (Scena 1): l'arrivo è fisso, e l'orologio decide cosa è successo sopra.
 
@@ -12364,8 +12364,7 @@ Corona restava a +2 e muta («Il Viaggio a 1.000 Anni fa» Scena 12). Il viaggio
 non torna. La pietra però resta nell'incasso, e **da quel momento la Corona è
 intera**.
 
-- **Corona di Protezione +3** di deviazione alla CA (o **+2** se al rito di Hella Thorik ha donato la
-  deflessione), attiva **dall'arrivo**: vale già nel round di sorpresa.
+- **Corona di Protezione +3** di deviazione alla CA (o **+2** per il dono a Hella, con il **−1 CA** a parte: netto +1), attiva **dall'arrivo**: vale già nel round di sorpresa.
 - **La Senzienza** si sveglia all'arrivo, e parla la prima volta che Thorik ha
   un respiro: al più tardi quando la Scena 2 si chiude. I due rami sono canone
  (cap. III §5):

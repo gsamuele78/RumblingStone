@@ -47,17 +47,17 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 ## Dragondoom
 
 - **Fa:** 3 volte al giorno, con un'azione veloce (comando) dichiarata prima del tiro d'attacco, contro una creatura del tipo drago di taglia Grande o più: +1d6 danni per ogni taglia sopra Media (Grande +1d6, Enorme +2d6, Mastodontica +3d6, Colossale +4d6).
-- **Non fa:** se l'attacco manca, o il bersaglio non è un drago, l'uso è perso. Contro le altre creature è un'arma normale con il suo +2.
+- **Non fa:** se l'attacco manca, o il bersaglio non è un drago, l'uso è perso. Contro le altre creature resta un'arma con il suo +4 e i suoi danni sacri.
 - **Tipo di azione e usi:** Rapida · 3/giorno, dichiarata prima del tiro.
 - **Dopo l'uso:** l'uso del giorno è speso, anche se il colpo manca.
 - **Chiedi al DM:** sull'attacco lanciato il testo tace: decide il DM al tavolo.
 
 ## Bane contro Fauci di Palude
 
-- **Fa:** contro un Fauci di Palude: +2 per colpire, +3d6 danni, critico ×4. Puoi usarlo una volta per scontro, come azione gratuita. Se colpisci, il Fauci è scosso 1d4 round, a meno che non superi un TS Volontà CD 22.
-- **Non fa:** non vale contro le altre creature, neanche simili. Il Bane non dice altro sul bersaglio: se serve un dettaglio, chiedi al DM.
-- **Tipo di azione e usi:** Gratuita · 1/scontro, solo contro Fauci di Palude.
-- **Dopo l'uso:** nulla da spendere fino al prossimo scontro.
+- **Fa:** contro un Fauci di Palude hai sempre +2 di competenza per colpire, +3d6 danni e critico ×4. Una volta per scontro, se colpisci, il Fauci è scosso 1d4 round, a meno che non superi un TS Volontà CD 22.
+- **Non fa:** non vale contro le altre creature, neanche simili. Solo lo scosso si usa una volta per scontro.
+- **Tipo di azione e usi:** Sempre attivo contro Fauci di Palude · lo scosso: Gratuita, 1/scontro.
+- **Dopo l'uso:** il bonus non si spende; lo scosso si ricarica al prossimo scontro.
 - **Chiedi al DM:** se il Bane vale contro un Fauci che è in forma diversa dal normale.
 
 ## Cura ferite moderate

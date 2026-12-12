@@ -46,9 +46,9 @@
 | corona | 0 · indossata | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme_DM.html` | `corona · S0 · r5 · 2026-09-25` | ✅ passato |
 | corona | 1 · Topazio | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma.html` | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma_DM.html` | `corona · S1 · r6 · 2026-09-25` | ✅ passato |
 | corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r6 · 2026-09-25` | ✅ passato |
-| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r9 · 2026-12-12` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
+| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r10 · 2026-12-12` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
 | aegis | 0 · pre-risveglio | `Aegis Fang/00_Aegis_Fang_Stadio0.html` | `Aegis Fang/00_Aegis_Fang_Stadio0_DM.html` | `aegis · S0 · r8 · 2026-10-15` | ✅ superato dal Rituale 4 (Jfs 2026-12-12) |
-| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r6 · 2026-12-12` | ▶ oggi (Rituale 4 giocato, R-054; Jfs 2026-12-12: Aegis completa allo stadio 1) |
+| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r7 · 2026-12-12` | ▶ oggi (Rituale 4 giocato, R-054; Jfs 2026-12-12: Aegis completa allo stadio 1) |
 | anello | 0 · l'anello del caos | `ringOfChaoticIllumination/01_Anello_S0_Originale.html` | `ringOfChaoticIllumination/01_Anello_S0_Originale_DM.html` | `anello · S0 · r5 · 2026-09-25` | ✅ passato |
 | anello | 1 · le due divinità | — | `ringOfChaoticIllumination/02_Anello_S1_Due_Divinita_DM.html` | `anello · S1 · r4 · 2026-09-25` | scritto, mai dato al giocatore (D11) |
 | anello | 2 · il Riforgiato | `ringOfChaoticIllumination/00_Ring_Riforgiato.html` | `ringOfChaoticIllumination/00_Ring_Riforgiato_DM.html` | `anello · S2 · r5 · 2026-09-25` | ▶ oggi |
@@ -139,18 +139,18 @@ Cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`:
 |---|---|---|---|
 | Base | indossare da degno | Stone's Awareness; +2 CA deviazione | ✅ |
 | Rituale 1 — Forge's Defense | visione della battaglia | legame + visioni | ✅ |
-| Rituale 2 — Trial of the Deep Hall | tempio profano Underdark | Moradin's Insight (True Seeing 1/giorno; +4 Artigianato-fabbro) | ✅ giocato |
+| Rituale 2 — Trial of the Deep Hall | tempio profano Underdark; la Piramide di Fuoco e il Topazio | Moradin's Insight (True Seeing 1/giorno; +4 Artigianato-fabbro) | ✅ giocato |
 | Gemma TOPAZIO (Tempo Immutabile) | rituale Piano del Fuoco (P3) | viaggio temporale 1/mese (costo: invecchia 1d10 anni) | ✅ accesa |
-| Rituale 3 — Anvil of the World + Gemma SMERALDO | Piano della Terra (P4) | Adamantine Will; Muro di Pietra / Terremoto controllato 1/settimana (1.000 mo) | ✅ giocato · Smeraldo acceso |
-| Gemma RUBINO (Dwarven Might) + Rituale 4 — Siege of the Eternal Forge | vittoria nella battaglia antica (P5) | ***Aura della Forgia Eterna*** 1/settimana — *Possenza Divina* e *Protezione dal Male* ai quattro; *Possenza Divina*, *Protezione dal Male*, *Benedizione* e uno *Scolpire Pietra* a ogni nano entro 30 m; **+4 morale** ad attacchi e TS per i nani in vista; nemici **Volontà CD 20** o **scossi** 1 minuto. La prima volta dura **fino all'alba**. Più **Corona +3**, **Senzienza**, e **il Rubino si consuma nel ritorno al 1372** (D16). ⚠️ **Il Mantle of Stone and Spirit NON è di questo rituale**: è del **Rituale 3** — vedi r.145 e la scheda giocatore, riga «Manto di Pietra e Spirito» (correzione DM 2026-09-20: la regola è che decide la scheda che il giocatore ha letto) | ✅ stadio 3 al tavolo (Jfs, 2026-12-02): Rubino **speso**, Corona intera |
+| Rituale 3 — Anvil of the World + Gemma SMERALDO | Piano della Terra (P4) | Adamantine Will; Muro di Pietra / Terremoto controllato 1/settimana (1.000 mo a ogni uso) | ✅ giocato · Smeraldo acceso |
+| Gemma RUBINO (Dwarven Might) + Rituale 4 — Siege of the Eternal Forge | vittoria nella battaglia antica (P5) | ***Aura della Forgia Eterna*** 1/settimana — *Possenza Divina* e *Protezione dal Male* ai quattro; *Possenza Divina*, *Protezione dal Male*, *Benedizione* e uno *Scolpire Pietra* a ogni nano entro 30 m; **+4 morale** ad attacchi e TS per i nani in vista; nemici **Volontà CD 20** o **scossi** 1 minuto. La prima volta dura **fino all'alba**. Più **Corona +3**, **Senzienza**, e **il Rubino si consuma nel ritorno al 1372** (D16). ⚠️ **Il Mantle of Stone and Spirit NON è di questo rituale**: è del **Rituale 3** — vedi r.144 e la scheda giocatore, riga «Manto di Pietra e Spirito» (correzione DM 2026-09-20: la regola è che decide la scheda che il giocatore ha letto) | ✅ stadio 3 al tavolo (Jfs, 2026-12-02): Rubino **speso**, Corona intera |
 
 ## 2. AEGIS FANG (Thorik)
 
 **Versione definitiva (2026-09-25)**: `00_Aegis_Fang_Stadio0{,_DM}.html`, stadio 0, registro §0.
-Lo stadio 1 (risveglio al Rituale 4) ha la fonte in `05_Aegis_Fang_Final_Awakening.html` e le
-pagine da fare (lotto T10-e).
+Lo stadio 1 (risveglio al Rituale 4) ha le pagine `01_Aegis_Fang_Stadio1{,_DM}.html` (registro §0);
+la fonte è `05_Aegis_Fang_Final_Awakening.html`.
 
-**Stato**: pre-risveglio pieno (+2 Returning Dwarven Waraxe, bonded — state.md §6).
+**Stato**: stadio 1, risveglio pieno dal Rituale 4 (+4 Holy Returning Dwarven Waraxe, bonded — state.md §6).
 Cartella `Artefatti-Pg/Aegis Fang/`:
 
 | File | Ruolo | Stato |

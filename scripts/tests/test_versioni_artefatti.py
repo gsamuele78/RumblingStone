@@ -31,6 +31,7 @@ MATRICE = ROOT / "PG" / "Artefatti" / "ARTEFATTI-MATRICE-VERSIONI.md"
 CARTELLA = ROOT / "PG" / "Artefatti" / "Artefatti-Pg"
 MARKER = "<!-- versioni-artefatti -->"
 META = re.compile(r'<meta name="versione-artefatto" content="([^"]+)">')
+PIEDE = re.compile(r"Versione ([a-z]+) · (S\d · r\d+ · \d{4}-\d{2}-\d{2})")
 FORMA = re.compile(r"^[a-z]+ · S\d · r\d+ · \d{4}-\d{2}-\d{2}$")
 
 
@@ -85,6 +86,19 @@ class TestVersioniArtefatti(unittest.TestCase):
                 m = META.search(p.read_text(encoding="utf-8"))
                 self.assertIsNotNone(m, f"{nome}: manca la meta versione-artefatto")
                 self.assertEqual(m.group(1), r["versione"], f"{nome}: versione diversa dalla matrice")
+
+    def test_il_piede_di_pagina_dice_la_versione_della_meta(self):
+        for r in self.righe:
+            for chiave in ("giocatore", "dm"):
+                nome = r[chiave]
+                if nome in ("—", "-", ""):
+                    continue
+                testo = (CARTELLA / nome).read_text(encoding="utf-8")
+                piede = PIEDE.search(testo)
+                if not piede:
+                    continue
+                self.assertEqual(f"{piede.group(1)} · {piede.group(2)}", r["versione"],
+                                 f"{nome}: il piede di pagina dice una versione diversa dalla matrice")
 
     def test_nessuna_pagina_viva_fuori_registro(self):
         registrate = set()
