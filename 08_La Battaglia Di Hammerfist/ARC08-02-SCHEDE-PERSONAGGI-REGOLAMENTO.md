@@ -671,7 +671,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **142** | |
-| **CA** | **26** | (base 10, Armatura Completa Nanica +2 = +10, Scudo Pesante +1 = +3, Des +1, Schivare talento +1, Schivare da Difensore +1: totale 26) |
+| **CA** | **26** | (base 10, Armatura Completa Nanica +2 = +10, Scudo Pesante +1 = +3, Des +1, Schivare talento +1, Schivare da Campione Nanico +1: totale 26) |
 | **Velocità** | 6m | |
 | **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
 | **Attacco Base** | +13 | |
@@ -682,9 +682,10 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 **Lingue:** Comune, Nanico.
 
 **ABILITÀ PRINCIPALI:**
-*   **Colpo Devastante (3/giorno) [Private source]:** Come azione gratuita, dichiari un colpo devastante prima di attaccare. Se colpisci, aggiungi **+4d6 danni**.
-*   **Postura Difensiva (2/giorno, dal 3° livello di Difensore):** Come azione standard, entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Poi −2 Forza per il resto del combattimento.
-*   **Presenza Comandante (Private source):** Gli alleati entro 9 metri da te ottengono un **bonus morale di +2** ai tiri salvezza.
+*   **Colpo Devastante (3/giorno):** Come azione gratuita, dichiari un colpo devastante prima di attaccare. Se colpisci, aggiungi **+4d6 danni**.
+*   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Come azione gratuita nel tuo turno (SRD: non costa tempo), entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Non ti puoi muovere dal posto che difendi. Alla fine sei affaticato (−2 Forza) per il resto dello scontro.
+*   **Presenza Comandante:** Gli alleati entro 9 metri da te ottengono un **bonus morale di +2** ai tiri salvezza.
+*   **Schivare Prodigioso:** tieni il bonus di Destrezza alla CA anche colto alla sprovvista o attaccato da un invisibile (CA 26 anche colto alla sprovvista).
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
 
 ---
@@ -698,7 +699,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **102** | |
-| **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1 [INFERRED: fonte da indicare]) |
+| **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) |
 | **Velocità** | 6m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
 | **Attacco Base** | +11 | |
@@ -709,11 +710,11 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 **Lingue:** Comune, Nanico, Gigante.
 
 **ABILITÀ PRINCIPALI:**
-*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)** [lettura PF1e, scelta DM 2026-11-25; l'SRD 3.5 dà +2 solo ai danni e a cinque abilità].
+*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)** (a colpire e ai danni).
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
     *   **5 Frecce Ricercanti:** Ignorano la copertura (tranne quella totale).
-*   **Talenti (6):** Tiro Ravvicinato; Tiro Preciso; Resistenza Fisica; Arma Focalizzata (Arco Lungo Composito); Schivare; Endurance (bonus del Ranger al 3°, SRD).
+*   **Talenti (6):** Tiro Ravvicinato; Tiro Preciso; Resistenza Fisica (bonus del Ranger al 3°); Arma Focalizzata (Arco Lungo Composito); Schivare; Tiro Lontano.
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18m per 1 round.
 
 ---
@@ -730,9 +731,10 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **CA** | **22** | (Armatura a Bande +2, Scudo Pesante +1, Des +1) |
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
-| **Attacco Base** | +8 `[INFERRED — Quanto BAB dà il Sacerdote delle Rune 3°?; base: Chierico 9 = +6 (SRD), con +2 se la classe va a 2/3 per 3 livelli]` | |
-| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5; competenza per arma favorita di Moradin `[INFERRED — FRCS non in cache: il martello da guerra è marziale, il chierico ha competenza solo con le semplici]`) |
-| **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
+| **Attacco Base** | +8 | |
+| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5; arma favorita di Moradin) |
+| **Incantesimi al giorno** | 0° 6 · 1° 8 · 2° 7 · 3° 6 · 4° 5 · 5° 5 · 6° 4 | Incantatore di 12° livello, Saggezza 22, un incantesimo di dominio per livello; CD 16 + livello |
+| **Caratteristiche** | For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 | |
 
 **Abilità:** Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5.
 **Lingue:** Comune, Nanico, Terran.
@@ -760,11 +762,12 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **90** | |
 | **CA** | **20** | (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+7**, Rifl **+14**, Vol **+9** `[Spia Maestra INFERRED]` | |
-| **Attacco Base** | +8 `[INFERRED — Quanto BAB dà la Spia Maestra 4°? Spymaster non è in cache; base: Bardo 8 = +6 (SRD), con +2 se la Spia va a 1/2 o +3 se a 3/4 (da confermare sulla scheda legale, Complete Adventurer p.76)]` | |
+| **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
+| **Attacco Base** | +8 | |
 | **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
-| **Des** 18, **Cos** 18, **Car** 18 | | |
+| **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
+| **Caratteristiche** | For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 | |
 
 **Abilità:** Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7.
 **Lingue:** Comune, Nanico, Orchesco, Goblin (capisce gli ordini dell'orda entro 9 m, Ascoltare CD 15).
@@ -772,9 +775,10 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 **ABILITÀ PRINCIPALI:**
 *   **Musica Bardica (8/giorno):**
     *   **Ispirare Coraggio (+2):** Come azione standard, fornisci **+2 ai tiri per colpire e ai danni** a tutti gli alleati che ti sentono. Dura finché canti + 5 round. È la tua abilità più importante.
-    *   **Suggestione:** Puoi influenzare le azioni di una creatura.
+    *   **Suggestione (musica):** su una creatura che hai già affascinato, le fai fare una cosa ragionevole (TS Volontà CD 18 nega).
 *   **Incantesimi Chiave:**
-    *   **Velocità (3° liv):** L'incantesimo più potente del tuo arsenale. Fornisce un attacco extra e altri bonus a un alleato per round.
+    *   **Velocità (3° liv, dura 8 round):** fino a 8 alleati: un attacco in più nell'attacco completo, +1 a colpire, CA e Riflessi, +9 m di velocità.
+    *   **Suggestione (3° liv, TS Volontà CD 17):** come quella della musica, ma dura 8 ore.
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
@@ -783,7 +787,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 ---
 <div style="page-break-before:always"></div>
 
-### **RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco** `[CANONE — DM 2026-11-15]`
+### **RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco**
 **Classe:** Nana Maga Invocatrice 10°/Maestra del Sapere 3° (GS 13)
 **Ruolo:** Artiglieria arcana, controllo del campo, sapere antico.
 > *"Hai passato quarant'anni a ricopiare le rune che i chierici non sanno più leggere. Parli poco e scrivi molto. In battaglia sei l'artiglieria di Hammerfist: dove indichi col bastone, la pietra prende fuoco."*
@@ -812,7 +816,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 ---
 <div style="page-break-before:always"></div>
 
-### **YRSA PORTASTENDARDO, lo Stendardo dei Novanta** `[CANONE — DM 2026-11-15]` `[PF1e]`
+### **YRSA PORTASTENDARDO, lo Stendardo dei Novanta**
 **Classe:** Nana Cavaliera 12°, Ordine del Drago (GS 12; classe di Pathfinder 1e)
 **Ruolo:** Portastendardo, comandante di fila, supporto in mischia.
 > *"Sei uno dei dieci capi dei novanta, e da vent'anni porti lo stendardo di Hammerfist. Quando gridi il nome della fortezza, i nani ti vanno dietro. Non sei tu che uccidi il campione nemico: sei tu che fai reggere la fila mentre gli altri lo fanno."*
@@ -820,7 +824,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **114** | |
-| **CA** | **32** | (Arm. Completa +3, Scudo Pesante +2 e Scudo Focalizzato, Des +1, Deviazione +2, Naturale +2) |
+| **CA** | **32** | (10 + 12 armatura completa +3 + 5 scudo pesante +2 con Scudo Focalizzato + 1 Des + 2 deviazione + 2 naturale) |
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+8**, Vol **+10** | +2 contro veleni, incantesimi e capacità magiche |
 | **Attacco Base** | +12 | |
@@ -832,10 +836,11 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 
 **ABILITÀ PRINCIPALI:**
 *   **Stendardo:** finché lo stendardo si vede, gli alleati entro 18 m hanno **+3 ai TS contro la paura** e **+2 a colpire in carica**.
-*   **Sfida (4/giorno, azione veloce):** scegli un nemico. Contro di lui fai **+18 danni** in mischia, i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri. Tu hai −2 alla CA contro tutti gli altri.
-*   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** o **Difesa Coordinata**: uno per uso.
-*   **Strategia (azione standard):** a ogni alleato entro 9 m dai +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato. Una volta per alleato per combattimento.
+*   **Sfida (4/giorno, azione veloce):** scegli un nemico. Contro di lui fai **+18 danni** in mischia (12 della sfida, 6 del bonus della razza preferita), i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri. Tu hai −2 alla CA contro tutti gli altri.
+*   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, +2 alla difesa dalle manovre, +4 contro chi è più grande di voi): uno per uso.
+*   **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m dai, a scelta, +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato.
 *   **Aiutare gli Alleati:** quando usi aiutare un altro, l'alleato prende **+4** invece di +2.
+*   **Carica del Cavaliere e Carica Possente** valgono solo in sella: sulle mura non si usano.
 *   **Attacco Poderoso:** −4 a colpire e +4 ai danni (a una mano: +1 volta la penalità, SRD Power Attack): **+19/+14/+9** (1d10+14). La Concentrazione Furiosa non vale finché porti lo scudo.
 
 ---

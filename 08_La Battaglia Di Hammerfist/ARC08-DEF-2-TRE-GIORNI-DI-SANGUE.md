@@ -1996,8 +1996,8 @@ Al round 3, quando prepara il cono:
 
 **Le opzioni dei pregen**, coi numeri delle loro carte (`ARC08-15`). La
 prima stesura ne aveva alcune che le carte non hanno: sono corrette qui.
-Le carte di Ragnhild e Yrsa in `ARC08-15` non esistono ancora: le loro
-opzioni vengono dalle schede di `ARC08-02` §3.
+Le carte di Ragnhild e Yrsa sono in `ARC08-15`; le loro schede complete
+in `ARC08-02` §3.
 
 **Borin** — il sacrificio.
 - **A · Davanti alla lancia.** Il soffio non si para col corpo: in 3.5 chi
@@ -2804,16 +2804,15 @@ in `ARC08-15`.
 
 | Pregen | pf | CA | Riflessi | Tempra | Volontà | Combattere | Le carte che contano stasera |
 |---|---|---|---|---|---|---|---|
-| **Borin** | 142 | 26 | +6 | +13 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva 2/giorno (For 22, Cos 24, +26 pf, +2 TS tutti, +4 CA schivare); Presenza Comandante (+2 ai TS entro 9 m) |
+| **Borin** | 142 | 26 | +5 | +15 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva 2/giorno (azione gratuita; For 22, Cos 24, +26 pf, +2 TS tutti, +4 CA schivare); Presenza Comandante (+2 ai TS entro 9 m) |
 | **Dara** | 102 | 21 | +14 | +12 | +9 | **+19** (+25 orchi, +23 giganti, +21 draghi) | Tiro Rapido; *grazia del gatto* (+21, Riflessi +16); Comando Balestrieri |
-| **Harbek** | 114 | 22 | +7 | +13 | +16 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
+| **Harbek** | 114 | 22 | +5 | +14 | +17 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
 | **Nala** | 90 | 20 | +14 | +7 | +9 | **+13** | Ispirare Coraggio; *velocità*; *immagine silenziosa*; *immagine speculare*; furtivo +1d6 |
 | **Ragnhild** | 84 | 18 | +9 | +11 | +14 | **+5** | *palla di fuoco ritardata* (13d6, CD 26, una; due pergamene, CD 20); *palla di fuoco* rapida (10d6, CD 22; una); *muro di forza*, *di pietra*, *di fuoco*; *disintegrazione*; *dissolvi magie superiore*; *porta dimensionale*; *volare*; *Bastone del Fuoco* (*palla di fuoco* 10d6, CD 22) |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +8 | +14 | +10 | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Sfida 4/giorno (+18 ai danni, +4 a colpire agli alleati, −2 alla CA del bersaglio contro gli altri); Tattico 3/giorno (un talento di squadra per uso: Scena 8); Strategia; lo stendardo (+3 ai TS contro la paura entro 18 m) |
 
-Ragnhild e Yrsa: la fonte è una sola, `ARC08-02` §3. Le loro schede da
-tavolo e le carte dei poteri in `ARC08-15` non ci sono ancora, e il DM che le
-offre ai giocatori stampa gli statblocchi di `ARC08-02` §3.
+Ragnhild e Yrsa: le schede complete sono in `ARC08-02` §3, le carte dei
+poteri in `ARC08-15`.
 
 <!-- /pagina -->
 

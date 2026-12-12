@@ -15,6 +15,7 @@ Lettura del 2026-11-25: il Nemico Prescelto vale a colpire e ai danni. È la let
 
 Boost log: correzione dei conti — GS 12 → 12 — cuoio borchiato +2 vale +5 (CA 21), Cos 18 per i pf (102), arco +19/+14/+9, Schivare e Mobilità, aggiunta come prerequisito di Tiro in Corsa (2026-10-18).
 Boost log (2026-12-12): talenti ridotti a cinque (1°, 3°, 6°, 9°, 12°): Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata, Schivare; Combattere con Due Armi tolto. Nemico Prescelto letto come PF1e (a colpire e danni), marcato. Fonte SRD 3.5 per Tiro Preciso (prerequisito Tiro Ravvicinato).
+Boost log (2026-12-12, seconda verifica): velocità 6 m (nana, scelta DM). Resistenza Fisica è l'Endurance dell'SRD, bonus del Ranger al 3°: scritta insieme a «Endurance» contava due volte lo stesso talento. Lo spazio generale libero va a Tiro Lontano `[INFERRED — quale talento?; base: SRD, prerequisito Tiro Ravvicinato, nessun numero cambia]`. Naturale +1 senza fonte: resta INFERRED nello statblock DM.
 Benchmark: PF T1-1 riga 12: CA 21 vs 27 (sotto) / pf 102 vs 165 (sotto) / atk +19 vs +21 (2 sotto) / TS buono +14 vs +15 (1 sotto). Esploratrice dei Picchi non è dell'SRD; PF1e: Viandante dell'Orizzonte.
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 20, PF 98 (12d8+36), Tempra +11, arco +18/+13/+8, asce +15/+10.

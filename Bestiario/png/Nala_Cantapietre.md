@@ -14,6 +14,7 @@
 Boost log: correzione dei conti — GS 12 → 12 — CA 20 con Schivare, stocco affilato 15-20, Arma Accurata al posto di una competenza che il bardo ha già, Cos 18 (90 pf), incantesimi 3/4/4/2.
 Benchmark: PF T1-1 riga 12: CA 20 vs 27 (sotto) / pf 90 vs 165 (sotto) / atk +13 vs +21 (sotto) / TS buono +14 vs +15 (sotto). È una pregen d'infiltrazione. Spia Maestra = Spymaster [Private source — Complete Adventurer, p. 76] (scelta del DM sulla card del 2026-11-19).
 Boost log (2026-12-12): BAB +8 e naturale +1 INFERRED (Spia Maestra 4°, *Complete Adventurer* p. 76 non in cache); TS Temp +7, Rifl +14, Vol +9 con la Spia Maestra INFERRED, da confermare. Arma Accurata = Weapon Finesse (SRD). Incantesimi 3/4/4/2 da bardo 8° SRD con bonus Car 18.
+Boost log (2026-12-12, seconda verifica): velocità 6 m (nana, scelta DM). Incantesimi 3/4/4/2 (Bardo 8 SRD 3/3/3/1 più Car 18: 3/4/4/2), CD 14 + livello; Suggestione di 3° CD 17, quella della musica CD 18 (10 + metà livello 4 + Car 4, SRD). Sei caratteristiche e slot ora nella scheda stampabile.
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 18, PF 84 (12d6+36), Tempra +7, stocco 18-20, incantesimi 3/4/3/1 e *Sonno* fra i conosciuti, Competenza nelle Armi Esotiche (Stocco).
 <!-- /storico -->

@@ -98,8 +98,8 @@
 > vive per la battaglia. Grida "Seguitemi!" e gettati per primo nella
 > mischia. Il tuo compito è tenere la linea e proteggere il Re.*
 
-- **PF** 142 · **CA** 26 (base 10, Armatura Completa Nanica +2 = +10, Scudo Pesante +1 = +3, Des +1, Schivare +1, Schivare da Difensore +1) · **Velocità** 6m
-- **TS**: Tempra +13, Riflessi +6, Volontà +8
+- **PF** 142 · **CA** 26 (base 10, Armatura Completa Nanica +2 = +10, Scudo Pesante +1 = +3, Des +1, Schivare +1, Schivare da Campione Nanico +1) · **Velocità** 6m
+- **TS**: Tempra +15, Riflessi +5, Volontà +8
 - **Attacco** +21/+16/+11 in mischia — *Martello da Guerra degli Avi +2* (1d8+9, ×3)
 - **For** 20, **Des** 13, **Cos** 20, **Int** 10, **Sag** 10, **Car** 12
 - **Abilità**: Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2,
@@ -134,8 +134,8 @@
 > Consigliere spirituale del Re, custode delle rune.*
 
 - **PF** 114 · **CA** 22 (Armatura a Bande +2, Scudo Pesante +1, Des +1) · **Velocità** 6m
-- **TS**: Tempra +13, Riflessi +7, Volontà +16
-- **Attacco** +14 in mischia — *Martello da Guerra Sacro +2* (1d8+5)
+- **TS**: Tempra +14, Riflessi +5, Volontà +17
+- **Attacco** +13 in mischia — *Martello da Guerra Sacro +2* (1d8+5)
 - **For** 16, **Des** 12, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15
 - **Abilità**: Concentrazione **+20**, Conoscenze (religione) **+8**,
   Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni
@@ -144,7 +144,7 @@
 - **Lingue**: Comune, Nanico, Terran
 - **Componenti**: due dosi di polvere di diamante da 250 mo (*pelle di
   pietra*), un diamante da 5.000 mo (*rianimare morti*)
-- **Battaglia campale**: Combattere **+14**; i suoi incantesimi migliori sono
+- **Battaglia campale**: Combattere **+13**; i suoi incantesimi migliori sono
   gesti a sé (carta dei poteri).
 
 ### HANDOUT 4 — NALA CANTAPIETRE, *Il Sorriso prima della Lama*
@@ -194,7 +194,7 @@
 > Non sei tu che uccidi il campione nemico: sei tu che fai reggere la fila
 > mentre gli altri lo fanno.*
 
-- **PF** 114 · **CA** 32 (Arm. Completa +3, Scudo Pesante +2 e Scudo Focalizzato, Des +1, Deviazione +2, Naturale +2) · **Velocità** 6m
+- **PF** 114 · **CA** 32 (10 + 12 armatura + 5 scudo + 1 Des + 2 deviazione + 2 naturale) · **Velocità** 6m
 - **TS**: Tempra +14, Riflessi +8, Volontà +10 (+2 contro veleni, incantesimi e capacità magiche)
 - **Attacco** +23/+18/+13 in mischia — *Ascia da Guerra Nanica +3* (1d10+10, ×3)
 - **For** 24, **Des** 12, **Cos** 16, **Int** 10, **Sag** 12, **Car** 14
@@ -228,7 +228,7 @@
 | **Attacco base** | sempre | +21/+16/+11, danni 1d8+9 (×3 sul critico) | Combattere +21 |
 | **Attacco Poderoso** | prima di tirare, a ogni attacco del turno | togli 3: +18/+13/+8, danni 1d8+12 · togli 6: +15/+10/+5, danni 1d8+15 · togli 10: +11/+6/+1, danni 1d8+19 | no |
 | **Colpo Devastante** | 3 volte al giorno, azione gratuita, lo dichiari prima di attaccare | se colpisci, **+4d6** danni (in media 14) | no |
-| **Postura Difensiva** | 3 volte al giorno, azione standard, dura 3 round | For e Cos 24: attacco +23/+18/+13, danni 1d8+11, **+26 pf** (168 in tutto), Tempra +15, Volontà +10 | no: dura meno di un round di battaglia |
+| **Postura Difensiva** | 2 volte al giorno, azione gratuita, dura 10 round | For 22 e Cos 24: attacco +22/+17/+12, danni 1d8+10, **+26 pf** (168 in tutto), CA 30, Tempra +19, Riflessi +7, Volontà +10 | no: dura meno di un round di battaglia |
 | **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** ai tiri salvezza | è già dentro il gesto Comandare |
 
 > **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
@@ -273,28 +273,29 @@ livelli più alto: si può fare solo con incantesimi fino al 4°.
 | ***Cura Ferite Leggere di Massa*** (5°) | fino a 16,5 m | cura **1d8+12** (in media 16,5) a 12 creature a non più di 9 m l'una dall'altra | **+1d4 PFU** a un reparto |
 | ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+16**, danni **2d6+9**, CA 25, +24 pf (dalla Costituzione, non temporanei), riduzione del danno 10/male | Combattere +16 nel round di battaglia in cui lo lanci, insieme al gesto |
 | ***Rianimare Morti*** (5°) | tocco | riporta in vita un morto da non più di 12 giorni; serve un diamante da 5.000 mo | no |
-| ***Comunione*** (5°) | 10 minuti di preghiera | fai a Moradin 12 domande, risposta sì o no; costa 100 PE, che si pagano da quelli del tuo livello (i pregen non ne guadagnano, ma ne hanno) | no |
-| ***Colpo Infuocato*** (5°, dominio) | fino a 66 m | colonna di fuoco sacro di 3 m di raggio e 12 m d'altezza: **12d6** (in media 42; TS Riflessi CD 21, metà) | **1d4+1 PFU** a un reparto |
-| ***Cura Ferite Critiche*** (4°, ×2) | tocco | cura **4d8+12** (in media 30) | no |
-| ***Immunità agli Incantesimi*** (4°) | tocco, dura 120 minuti | il bersaglio ignora **3** incantesimi di 4° livello o meno, scelti da te | no |
+| ***Muro di Pietra*** (5°, dominio) | fino a 66 m | un muro di roccia di 12 quadrati da 1,5 m (spesso 7,5 cm; ognuno ha 45 pf e durezza 8), che si salda alla pietra intorno: chiude una breccia nel muro della fortezza o un passaggio | no |
+| ***Colpo Infuocato*** (5°) | fino a 66 m | colonna di fuoco sacro di 3 m di raggio e 12 m d'altezza: **12d6** (in media 42; TS Riflessi CD 21, metà) | **1d4+1 PFU** a un reparto |
+| ***Cura Ferite Critiche*** (4°) | tocco | cura **4d8+12** (in media 30) | no |
+| ***Immunità agli Incantesimi*** (4°, dominio) | tocco, dura 120 minuti | il bersaglio ignora **3** incantesimi di 4° livello o meno, scelti da te | no |
 | ***Libertà di Movimento*** (4°) | tocco, dura 120 minuti | niente lotta, paralisi, ragnatele né rallentamenti | no |
 | ***Neutralizzare Veleno*** (4°) | tocco | toglie un veleno, o rende immuni per 120 minuti | no |
-| ***Potere Divino*** (4°, dominio) | su di te, dura 12 round | martello **+21/+16**, danni **1d8+8**, +12 pf temporanei | Combattere +21 nel round di battaglia in cui lo lanci, insieme al gesto |
-| ***Cura Ferite Gravi*** (3°, ×2) | tocco | cura **3d8+12** (in media 25,5) | no |
+| ***Potere Divino*** (4°) | su di te, dura 12 round | martello **+20/+15/+10**, danni **1d8+8**, +12 pf temporanei | Combattere +20 nel round di battaglia in cui lo lanci, insieme al gesto |
+| ***Cura Ferite Gravi*** (3°) | tocco | cura **3d8+12** (in media 25,5) | no |
 | ***Preghiera*** (3°) | entro 12 m da te, dura 12 round | alleati **+1** a colpire, danni, TS e prove; nemici −1 | **+1** ai tuoi reparti per il giorno |
 | ***Dissolvi Magie*** (3°) | fino a 66 m | tira 1d20+10 contro 11 + livello dell'incantatore nemico | no |
 | ***Rimuovere Maledizione*** (3°) | tocco | toglie una maledizione | no |
 | ***Protezione dall'Energia*** (3°) | tocco, dura 120 minuti | assorbe **120 danni** di un'energia (fuoco, freddo, acido, elettricità o suono) | no |
 | ***Scolpire Pietra*** (3°, dominio) | tocco | modella circa mezzo metro cubo di roccia: chiude una feritoia, apre uno stretto passaggio | no |
-| ***Cura Ferite Moderate*** (2°, ×3) | tocco | cura **2d8+10** (in media 19) | no |
+| ***Cura Ferite Moderate*** (2°) | tocco | cura **2d8+10** (in media 19) | no |
 | ***Forza del Toro*** (2°, ×2) | tocco, dura 12 minuti | **+4 Forza**: un guerriero colpisce a +2 e fa +2 danni | no |
 | ***Resistenza dell'Orso*** (2°) | tocco, dura 12 minuti | **+4 Costituzione**: +2 pf per livello e +2 Tempra | no |
 | ***Silenzio*** (2°) | fino a 264 m, dura 12 round | nessun suono in 6 m di raggio: lì nessuno lancia incantesimi con parole (TS Volontà CD 18 se lo metti su una creatura) | no |
-| ***Arma Spirituale*** (2°, dominio) | fino a 66 m, dura 12 round | un martello di forza attacca da solo a **+14/+9**, danni 1d8+4 | no |
+| ***Arma Spirituale*** (2°) | fino a 66 m, dura 12 round | un martello di forza attacca da solo a **+14/+9**, danni 1d8+4 | no |
+| ***Scudo su Altri*** (2°, dominio) | fino a 16,5 m, dura 12 ore | il bersaglio ha +1 alla CA e +1 ai TS e subisce metà dei danni; l'altra metà li prendi tu. Finisce se vi allontanate oltre la portata. Serve la coppia di anelli di platino | no |
 | ***Cura Ferite Leggere*** (1°, ×4) | tocco | cura **1d8+5** (in media 9,5) | no |
 | ***Benedizione*** (1°, ×2) | alleati entro 15 m, dura 12 minuti | **+1** a colpire e ai TS contro la paura | no |
 | ***Favore Divino*** (1°) | su di te, dura 1 minuto | **+3** a colpire e ai danni | no |
-| ***Arma Magica*** (1°, dominio) | tocco, dura 12 minuti | un'arma diventa +1 | no |
+| ***Santuario*** (1°, dominio) | tocco, dura 12 round | chi vuole colpire il bersaglio tira un TS Volontà (CD 17): se fallisce perde l'attacco. Non protegge dagli incantesimi ad area; il bersaglio che attacca rompe l'effetto | no |
 | Trucchetti | a volontà fra i 6 preparati | *Guida* (+1 a un tiro), *Resistenza* (+1 ai TS), *Virtù* (1 pf temporaneo), *Luce*, *Riparare*, *Individuazione del Magico* | no |
 | **Scacciare Non Morti** | 9 volte al giorno | prova 1d20+4 (Carisma +2, +2 da Conoscenze religione); danni di scacciare 2d6+14 | no |
 | **Rune di Potere** | 3 volte al giorno, round completo | un'arma ottiene +1 per un'ora | no |
@@ -393,11 +394,12 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 |---|---|---|---|
 | **Attacco base** | sempre | +23/+18/+13, danni 1d10+10 (×3 sul critico) | Combattere +23 |
 | **Attacco Poderoso** | prima di tirare | togli 4 a colpire e aggiungi 4 ai danni (a una mano, SRD Power Attack): **+19/+14/+9**, danni **1d10+14**. Con lo scudo la Concentrazione Furiosa non vale | no |
-| **Sfida** | 4 volte al giorno, azione veloce | scegli un nemico: contro di lui fai **+18** danni in mischia, e i tuoi alleati hanno **+4** a colpirlo finché lo minacci; finché resta vicino a te, lui ha **−2** alla CA contro gli attacchi degli altri. Tu hai **−2** alla CA contro tutti tranne lui | sì, nel duello del gesto **Sfidare** |
+| **Sfida** | 4 volte al giorno, azione veloce | scegli un nemico: contro di lui fai **+18** danni in mischia (12 della sfida, 6 del bonus della razza preferita), e i tuoi alleati hanno **+4** a colpirlo finché lo minacci; finché resta vicino a te, lui ha **−2** alla CA contro gli attacchi degli altri. Tu hai **−2** alla CA contro tutti tranne lui | sì, nel duello del gesto **Sfidare** |
 | **Stendardo** | finché si vede | gli alleati entro 18 m hanno **+3** ai TS contro la paura e **+2** a colpire in carica | è già dentro il gesto Comandare |
 | **Tattico** | 3 volte al giorno, azione veloce | per 9 round gli alleati entro 9 m che ti vedono e ti sentono hanno un talento di squadra a tua scelta: **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, **+2** alla difesa dalle manovre, +4 contro chi è più grande di voi) | no: dura meno di un round di battaglia |
-| **Strategia** | azione standard, una volta per alleato per combattimento | a ogni alleato entro 9 m, te compresa, dai **+2** alla CA per 1 round, o **+2** a colpire per 1 round, o un movimento subito | no: dura meno di un round di battaglia |
+| **Strategia** | azione standard, una volta per alleato per combattimento | a ogni alleato entro 9 m dai, a scelta, **+2** alla CA per 1 round, o **+2** a colpire per 1 round, o un movimento subito | no: dura meno di un round di battaglia |
 | **Aiutare gli Alleati** | quando usi aiutare un altro | l'alleato prende **+4** invece di +2 | no |
+| **Carica del Cavaliere, Carica Possente** | solo in sella | sulle mura non si usano | no |
 
 > **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
 

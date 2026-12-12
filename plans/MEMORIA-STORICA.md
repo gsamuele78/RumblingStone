@@ -5415,3 +5415,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `build_booklet_html.py --format both` su tre manifest; `validate_booklets.py` 21 ok, 2 errori già su main (notte-e-alba, duello, manifest non toccati); `misura_stampa.py --check` senza booklet sopra i tetti; `test_misure_in_prova.py` 16 passed.
 - **Chiuso con fonte** (secondo giro, stessa voce del CHANGELOG): Mithral DES max +3, SRD «Materiali speciali», mithral +2 sopra la base, piastra completa base +1; orologio della notte 8 tacche dal consiglio all'alba, le dodici ore sono dall'arrivo (CANONE 2026-10-12, D71), sosta e sonno a parte; sensi hobgoblin e goblin di 1° SRD, Ascoltare e Osservare +2, scurovisione 60 piedi = 18 m; pozioni di Brynja tenute come nel conto degli acquisti (la scorta di invisibilità in banco è 5, ne sono comprate 2), la pozione «di CFC» è corretta a «una in più delle quattro» della scorta del re; neutralizza veleno 280 come servizio (4 × LI 7 × 10 mo, metodo di KIT-ANTI-IMPROVVISAZIONE-VALLE), 700 la pergamena (4 × 7 × 25 mo, SRD).
 - **Questioni aperte:** due card per il DM, da lunedì. (1) Balista B1/B2 «a 12 m»: non toccate, lavoro del cartografo su M7-B. (2) Resistenza dell'orso a Brynja: non compare nel cache SRD 3.5 (è un incantesimo di manuale, non verificato sulla lista del chierico del manuale dell'utente); il lancio e i 173 pf restano com'erano, da confermare sul manuale dell'utente. INFERRED: scelta dei talenti, equipaggiamento senza fonte, Des 13. Errore corretto: «98 in media» diceva il primo dado al massimo; la media è 104,5. Il punto 3 di MS-0449 sul Natural 20 è chiuso: l'SRD lo dà per i TS.
+
+### MS-0451 · 2026-12-12 · R-225: seconda verifica dei sei pregen ARC08, con la fonte di ogni numero
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118, ADR-0109
+- **Nodo:** R-225
+- **Temi:** pregen arc08 borin dara harbek nala ragnhild yrsa postura-difensiva ca slot
+- **Origine:** richiesta di Jfs: le sei schede devono essere giocabili subito; verifica a campione del primo giro.
+- **Testo:** Borin 13° livello (Guerriero 10 / Difensore Nanico 3): 11 talenti da SRD (5 generali, 6 bonus), il decimo in più è Incalzare Potenziato INFERRED; Postura 2/giorno, azione gratuita, 10 round, in Postura For 22, Cos 24, +26 pf, CA 30, TS 19/7/10, +22/+17/+12 1d8+10; colto alla sprovvista CA 26. Yrsa CA 32 = 10 + 12 (armatura completa +9, +3) + 5 scudo + 1 Des + 2 deviazione + 2 naturale (3.5 con +8: 31). Harbek LI 12 come il Runecaster di Balvar (CANONE 2026-09-26), Potere Divino +20/+15/+10 1d8+8, carta ARC08-15 riallineata a Protezione e Terra. Dara: Resistenza Fisica è l'Endurance, talento contato due volte; libero Tiro Lontano INFERRED. Nala: slot 3/4/4/2, CD 14 + livello, Suggestione musica CD 18. Ragnhild otto slot di 2° (INFERRED). Sfida di Yrsa +18 (12 + 6 INFERRED).
+- **Verifica:** `gate_locale.py --pre-push` (esito nel rapporto del thread).
+- **Questioni aperte:** dieci scelte per il DM (vedi riga del CHANGELOG); `comunione` di Harbek è citata in ARC08-DEF-1 e DEF-2 ma non è più sulla carta.

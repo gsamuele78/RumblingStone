@@ -86,7 +86,7 @@ valori in `07_.../PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md`).
 > ⚠️ **Superata nei numeri.** Le quattro schede sono state ricontate:
 > Borin CA 26 (corretta il 2026-12-12, era 25: la seconda Schivare da Difensore si somma) e +21/+16/+11, TS Tempra +15, Riflessi +5; Dara CA 21, 102 pf e +19/+14/+9; Harbek 114 pf,
 > martello +13 (+14 fino al 2026-11-19, domini Protezione e Terra), Scacciare 9/giorno (10 fino al 2026-11-19, Car 15 per Int 13) e slot da chierico di 12°; Nala CA 20, 90
-> pf e stocco 15-20. Le note di verifica degli statblock completi stanno in
+> pf e stocco 15-20. Seconda verifica 2026-12-12: Borin Postura 2/giorno, azione gratuita, For 22/Cos 24, TS 15/5/8 (19/7/10 in Postura); Harbek a LI 12 (Chierico 9 + Sacerdote delle Rune 3), TS 14/5/17, Potere Divino +20/+15/+10; Yrsa CA 32 (PF1e, armatura completa +9); Ragnhild otto slot di 2° (INFERRED). Le note di verifica degli statblock completi stanno in
 > ARC08-01, sotto ciascuna scheda.
 
 Schede in formato giocatore (quick-reference) in
@@ -95,9 +95,9 @@ tavolo (D6: i giocatori le usano direttamente):
 
 | Pregen | Classe | GS | Note di verifica |
 |---|---|---|---|
-| **Borin Giuraferro** | Guerriero 10/Campione Nanico 3 | 13 | BAB +13, attacco +20/+15/+10 col Martello +2 coerente (Str 20). Colpo Devastante e Postura Difensiva = rese semplificate di talenti/abilità Dwarven Defender-like, ok per quick-ref |
+| **Borin Giuraferro** | Guerriero 10/Campione Nanico 3 | 13 | BAB +13, attacco +21/+16/+11 col Martello +2 (Str 20, Arma Focalizzata). Colpo Devastante e Postura Difensiva = rese semplificate di talenti/abilità Dwarven Defender-like, ok per quick-ref |
 | **Dara Occhiolesto** | Ranger 8/Esploratrice dei Picchi 4 | 12 | Nemico Prescelto Orchi +6/Giganti +4/Draghi +2 coerente con progressione Ranger; Tiro Rapido/Multiplo ok |
-| **Harbek Runaforte** | Chierico 9/Sacerdote delle Rune 3 | 12 | Domini Guerra/Terra, Scacciare 7/giorno, incantesimi di guarigione coerenti col livello effettivo di incantatore |
+| **Harbek Runaforte** | Chierico 9/Sacerdote delle Rune 3 | 12 | Domini Protezione/Terra (card 2026-11-19), LI 12, slot 6/8/7/6/5/5/4, incantesimi coerenti col livello effettivo di incantatore (2026-12-12) |
 | **Nala Cantapietre** | Bardo 8/Spia Maestra 4 | 12 | Ispirare Coraggio +2, Attacco Furtivo +1d6 (Spymaster 4, corretto il 2026-11-19), *Velocità* al 3° liv coerenti |
 
 **Nessun 5e-ismo** nelle schede (verifica `grep`: 0 occorrenze di azione

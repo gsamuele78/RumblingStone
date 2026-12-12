@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, seconda verifica dei sei pregen ARC08 (Borin, Dara, Harbek, Nala, Ragnhi… | Aperte per il DM (card): 11° talento di Borin, Yrsa PF1e/3.5, Harbek LI 12 o Chierico 9, martello di Harbek, +6 della Sfida di Yrsa, +1 naturale di Dara e Nala… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, l'Avatar della Radice di Hella senza i Guanti (For 22, +14, 2d6+6), Duri… | Restano INFERRED il Multiattack di Durik e la DES della CA dell'Avatar; soglia di fuga, oggetti al salto e livello di Hella aspettano Jfs. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, correzioni della lettura a freddo di DEF-4 (volo a 10 round al minuto, t… | Corretti i numeri; orologio della notte (tacca), colpo di Hobgoblin, soglia di fuga e Presenza non toccati, aspettano fonte o card. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 450 voci, l'ultima MS-0450 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 451 voci, l'ultima MS-0451 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

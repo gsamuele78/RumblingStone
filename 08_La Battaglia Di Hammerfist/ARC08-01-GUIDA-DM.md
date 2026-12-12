@@ -792,7 +792,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Iniziativa:** +1; 
 **Sensi:** Scurovisione 18m; Ascoltare +2, Osservare +2
 **Caratteristiche:** For 20, Des 13, Cos 20, Int 10, Sag 10, Car 12
-**CA:** 26 (+1 Des, +10 armatura, +3 scudo, +1 schivare, +1 schivare da Difensore), contatto 13, colto alla sprovvista 24
+**CA:** 26 (+1 Des, +10 armatura, +3 scudo, +1 schivare, +1 schivare da Campione Nanico), contatto 13, colto alla sprovvista 26 (Schivare Prodigioso del Campione Nanico al 2° livello, il Difensore Nanico dell'SRD: i bonus di schivare restano)
 **PF:** 142 (10d10+3d12+68)
 **TS:** Tempra +15, Riflessi +5, Volontà +8
 **Velocità:** 6m
@@ -801,8 +801,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco:** *Martello da Guerra degli Avi +2* +21 in mischia (1d8+9/x3)
 **Attacco Completo:** *Martello da Guerra degli Avi +2* +21/+16/+11 in mischia (1d8+9/x3)
 **Attacco Poderoso (−4 a colpire, +4 ai danni: a una mano con lo scudo, SRD Power Attack +1× la penalità):** +17/+12/+7 (1d8+13/×3).
-**Abilità Speciali:** Postura Difensiva (2/giorno al 3° livello di Difensore: +2 For, +4 Cos, +2 resistenza a tutti i TS, +4 CA schivare; durata 3 + mod Cos round, poi −2 For), Colpo Devastante (+4d6 danni, 3/giorno) [Private source], Presenza Comandante (+2 morale alleati entro 9m) [Private source].
-**Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18).
+**Abilità Speciali:** Postura Difensiva (2/giorno al 3° livello di Campione Nanico: +2 For, +4 Cos, +2 resistenza a tutti i TS, +4 CA schivare; durata 3 + mod Cos round, poi −2 For), Schivare Prodigioso (Campione Nanico 2°, SRD Dwarven Defender), Colpo Devastante (+4d6 danni, 3/giorno) [Private source], Presenza Comandante (+2 morale alleati entro 9m) [Private source].
+**Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18), Incalzare Potenziato `[INFERRED — l'undicesimo talento, quello generale del 12° livello, non è scritto in nessuna fonte del repo; base: mappa SRD dei talenti di un Guerriero 10 / Difensore Nanico 3 = 5 generali (liv. 1, 3, 6, 9, 12) + 6 da guerriero = 11, dieci scritti; Incalzare Potenziato non cambia nessun numero, come per il Dauth commander del Bestiario]`.
 **Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
 **Lingue:** Comune, Nanico.
 **Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2* (nessuna proprietà di ritorno: vale solo per le armi da lancio, SRD), 3 *Pozioni di Cura Ferite Gravi*.
@@ -816,7 +816,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > **Verifica 3.5 (versione più forte)**: il Campione Nanico si legge come il
 > Difensore Nanico dell'SRD (dado vita d12, chiede Schivare, Resistenza Fisica e
 > Robustezza). Pf: 10d10+3d12 (media 55+19,5 = 74,5) + Cos 20 (+5 ×13 = 65) + Robustezza +3 (SRD, fissi) = 142,5 → 142. CA: 10 + 10 (armatura completa +2) + 3 (scudo pesante +1) + 1 Des + 1 Schivare (talento) + 1 Schivare (AC bonus del Difensore 1°-3°, dodge: si somma) = 26. TS: Tempra = Guerriero 7 + Difensore 3 + Cos 5 = 15; Riflessi = Guerriero 3 (poor) + Difensore 1 (poor) + Des 1 = 5; Volontà = Guerriero 3 + Difensore 3 + Volontà di Ferro 2 = 8. BAB = 10 + 3 = 13. Arma Focalizzata porta il martello a +21. Colpo Devastante, Presenza
-> Comandante e la Postura 3/giorno al 3° livello sono della classe della
+> Comandante e la Postura 2/giorno al 3° livello sono della classe della
 > campagna, non dell'SRD [Private source — classe della campagna]. PF1e:
 > Difensore Inamovibile (*stalwart defender*), non si applica.
 
@@ -834,7 +834,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 **Iniziativa:** +4; 
 **Sensi:** Scurovisione 18m; Ascoltare +18, Osservare +18
-**CA:** 21 (+5 armatura, +4 Des, +1 schivare, +1 naturale), contatto 15, colto alla sprovvista 16
+**CA:** 21 (+5 armatura, +4 Des, +1 schivare, +1 naturale `[INFERRED — da dove viene la naturale?; base: nessuna fonte del repo; scelta DM aperta]`), contatto 15, colto alla sprovvista 16
 **PF:** 102 (12d8+48)
 **TS:** Tempra +12, Riflessi +14, Volontà +9
 **Velocità:** 6m (salvo fonte: nessuna scritta sul foglio)
@@ -844,7 +844,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Completo:** *Arco Lungo Composito +3* +19/+14/+9 a distanza (1d8+6/x3),
 **Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni) [PF1e: Ranger, Favored Enemy; SRD 3.5 dà +2 solo ai danni e ad Ascoltare, Osservare, Percepire Intenzioni, Sopravvivenza, Bluff: lettura PF1e scelta dal DM, 2026-11-25], Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo) [Private source], Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
-**Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica, Endurance (bonus del Ranger al 3°, SRD), Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare). Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°) più Endurance, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
+**Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) `[INFERRED — Quale talento occupa lo spazio generale che Resistenza Fisica lasciava libero?; base: Resistenza Fisica è l'Endurance che il Ranger riceve gratis al 3° (SRD), quindi «Resistenza Fisica» e «Endurance» scritti insieme erano lo stesso talento due volte; Tiro Lontano non cambia nessun numero della scheda; scelta DM aperta]`. Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Schivare, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
 **Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +23 sulle tracce degli orchi), Scalare +18, Conoscenze (natura) +18 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, *Asce Naniche Gemelle +2*, *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
@@ -922,6 +922,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > [Private source — Forgotten Realms Campaign Setting], che chiede il talento
 > Incidere Rune: è fra i talenti, e per stare nei cinque di un 12° livello
 > esce Scrivere Pergamene (scelta del DM sulla card del 2026-11-19).
+> `[INFERRED — Il martello da guerra è un'arma marziale e il chierico ha solo le semplici: Moradin ne fa l'arma favorita, e Harbek la brandisce con competenza?; base: SRD Cleric, FRCS non in cache; scelta DM aperta]`
 > Incidere Rune chiede Int 13 e il Runecaster 8 gradi in Artigianato
 > (FRCS p. 36 e p. 51, verificato su dnd.arkalseif.info il 2026-11-19):
 > l'aumento del 12° va su Int (Car 16 → 15, Scacciare 10 → 9) e 8 gradi
@@ -1041,7 +1042,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > Invisibilità*, *Chiaroudienza/Chiaroveggenza* di 3° e *Scrutare*). I livelli
 > da Maestra del Sapere contano tutti per lanciare: LI 13°. Slot del mago di
 > 13° (4/4/4/4/4/3/2/1, 0°-7°) più bonus di Int 25 (2/2/2/1/1/1/1), più uno per livello
-> 1°-7° dalla specializzazione (SRD: «one additional spell of her specialty school per spell level»): totale 0° 4, 1° 7, 2° 8 (7 + lo slot bonus del segreto Loremaster «More newfound arcana», SRD), 3° 7, 4° 6, 5° 5, 6° 4, 7° 3 (la versione precedente 5°-7° 6/5/4 era un conto sbagliato: le liste di 5°-7° qui sotto sono 5/4/3). Nella lista di 2° ci sono otto incantesimi per sette slot: da sistemare col DM. Il 2° in più del segreto non è nella tabella SRD dei Segreti: INFERRED, da confermare col DM. CD: 10 + livello + 7, +2
+> 1°-7° dalla specializzazione (SRD: «one additional spell of her specialty school per spell level»): totale 0° 4, 1° 7, 2° 8 (7 + lo slot bonus del segreto Loremaster «More newfound arcana», SRD), 3° 7, 4° 6, 5° 5, 6° 4, 7° 3 (la versione precedente 5°-7° 6/5/4 era un conto sbagliato: le liste di 5°-7° qui sotto sono 5/4/3). Nella lista di 2° ci sono otto incantesimi per otto slot (7 più quello del segreto). Il 2° in più del segreto non è nella tabella SRD dei Segreti: `[INFERRED — Il segreto «More newfound arcana» dà davvero un 2° in più?; base: SRD Loremaster, tabella dei Segreti; scelta DM aperta]`. CD: 10 + livello + 7, +2
 > in Invocazione. Segreti (tabella SRD, livello + Int): Conoscenza Applicabile
 > (8) al 1° e Altro Arcano Ritrovato (10) al 3°. Gradi di abilità: 102 punti
 > spesi su Int base, nessun grado oltre 16; Sapienza Magica +2 di sinergia da Conoscenze (arcane). Ricchezza: circa 86.000 mo sulle
@@ -1070,7 +1071,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Completo:** *Ascia da Guerra Nanica +3*, a una mano, +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso (−4 a colpire, +4 ai danni: a una mano il danno è +1× la penalità, SRD Power Attack) +19/+14/+9 (1d10+14/×3)
 **Abilità Speciali:**
 - **Stendardo:** finché lo stendardo è visibile, gli alleati entro 18 m hanno +3 morale ai TS contro paura e +2 morale a colpire in carica.
-- **Sfida (4/giorno, azione veloce):** +12 danni in mischia contro il bersaglio (+18 col bonus della razza preferita). I suoi alleati hanno +4 di circostanza a colpire in mischia il bersaglio finché Yrsa lo minaccia (Ordine del Drago), e il bersaglio ha −2 alla CA contro chiunque altro finché resta nella sua area minacciata (Sfida Pressante).
+- **Sfida (4/giorno, azione veloce):** +18 danni in mischia contro il bersaglio (12 della sfida, APG Cavalier Challenge: +1 per livello; più 6 del bonus della razza preferita `[INFERRED — da dove viene il +6 «razza preferita» di una Cavaliera nana?; base: la sfida dell'APG dà solo +1 per livello, nessuna fonte letta dà il +½ per livello della razza preferita; scelta DM aperta]`). I suoi alleati hanno +4 di circostanza a colpire in mischia il bersaglio finché Yrsa lo minaccia (Ordine del Drago), e il bersaglio ha −2 alla CA contro chiunque altro finché resta nella sua area minacciata (Sfida Pressante).
 - **Tattico (3/giorno, azione veloce):** concede un talento di squadra per uso, Muro di Scudi o Difesa Coordinata a sua scelta, agli alleati entro 9 m che la vedono e la sentono, per 9 round `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`.
 - **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m, a scelta, +2 schivare alla CA per 1 round, +2 morale a colpire per 1 round, o un movimento immediato.
 - **Aiutare gli Alleati:** quando usa aiutare un altro, l'alleato prende +4 invece di +2.
@@ -2991,7 +2992,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Statistiche Chiave:** PF 142, CA 26, Attacco Martello +21/+16/+11 (1d8+9/x3)
 *   **Abilità Principali:**
     *   **Colpo Devastante (3/giorno):** Aggiungi +4d6 danni a un attacco.
-    *   **Postura Difensiva (2/giorno, dal 3° livello di Difensore):** Ottieni +2 For, +4 Cos, +2 resistenza a tutti i TS e +4 CA di schivare per 3 + mod. Cos round.
+    *   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Ottieni +2 For, +4 Cos, +2 resistenza a tutti i TS e +4 CA di schivare per 3 + mod. Cos round.
     *   **Presenza Comandante:** Gli alleati entro 9m hanno +2 morale.
 *   **Tattica:** Carica i nemici più grossi, usa la tua presenza per tenere salda la linea, proteggi il Re.
 
@@ -3028,11 +3029,11 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **GS 15 - PF 337 - CA 33** (41 con *armatura magica* e *scudo*)
 *   **Immunità:** Acido, Sonno, Paralisi. **RD 10/magia, RI 21.**
 *   **Attacchi Principali:** Morso +34 (2d8+10), Soffio (14d4 acido, CD 29, 1/1d4 round)
-*   **Oggetti** `[CANONE — DM 2026-11-21, card]`: 2 pergamene di *invisibilità superiore*, 2 di *nebbia acida*, 2 pozioni di *cura ferite gravi* (scheda, «Equipaggiamento»).
+*   **Oggetti**: 2 pergamene di *invisibilità superiore*, 2 di *nebbia acida*, 2 pozioni di *cura ferite gravi* (scheda, «Equipaggiamento»).
 *   **Tattiche Chiave:**
     *   **Inizio:** Vola alto, usa **Soffio** sulle unità ammassate.
     *   **Metà Scontro:** Usa **Presenza Terrificante** (CD 25) e incantesimi come *Nube Maleodorante*.
-    *   **Fine Scontro:** Atterra solo per finire Thorik, dopo averlo preso in bocca e lasciato cadere, una volta (scheda, «La presa di Thorik»), e prima lancia *nube maleodorante* sui compagni. Non combatte fino alla morte, fugge sotto i 112 PF `[CANONE — DM 2026-11-15]`.
+    *   **Fine Scontro:** Atterra solo per finire Thorik, dopo averlo preso in bocca e lasciato cadere, una volta (scheda, «La presa di Thorik»), e prima lancia *nube maleodorante* sui compagni. Non combatte fino alla morte, fugge sotto i 112 PF.
 
 **Scheda Boss 2: GENERALE GRIMJAW (Orog Comandante)**
 *   **GS 15 - PF 122 - CA 27**
@@ -3041,7 +3042,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Sempre Protetto:** Non si espone mai. Circondato dalle sue 4 Guardie Nere Orog.
     *   **Buff:** Usa **Tattico Superiore** ogni round.
     *   **Momento Critico:** Attiva **Furia Comandante** quando viene ingaggiato direttamente o quando i nani caricano.
-    *   **Fuga:** sotto 61 PF ripiega dietro le guardie e beve una *cura ferite gravi*; sotto 30, o se cade Fauci, si ritira `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`. La sua morte causa un crollo del morale nemico (-3).
+    *   **Fuga:** sotto 61 PF ripiega dietro le guardie e beve una *cura ferite gravi*; sotto 30, o se cade Fauci, si ritira. La sua morte causa un crollo del morale nemico (-3).
 
 **Scheda Boss 3: GORTHAK IL TRIFRONTE (Ettin a 3 Teste)**
 *   **GS 12 - PF 202 - CA 25**
@@ -3069,7 +3070,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **142** | |
-| **CA** | **26** | (Arm. Completa +2 → 10+2 armatura, Scudo Pesante +1 → 3, Des +1, Schivare talento +1, Schivare da Difensore +1) |
+| **CA** | **26** | (Arm. Completa +2 → 10+2 armatura, Scudo Pesante +1 → 3, Des +1, Schivare talento +1, Schivare da Campione Nanico +1) |
 | **Velocità** | 6m | |
 | **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
 | **Attacco Base** | +13 | |
@@ -3077,9 +3078,10 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **For** 20, **Des** 13, **Cos** 20 | | |
 
 **ABILITÀ PRINCIPALI:**
-*   **Colpo Devastante (3/giorno) [Private source]:** Come azione gratuita, dichiari un colpo devastante prima di attaccare. Se colpisci, aggiungi **+4d6 danni**.
-*   **Postura Difensiva (2/giorno, dal 3° livello di Difensore):** Come azione standard, entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Poi −2 Forza.
+*   **Colpo Devastante (3/giorno):** Come azione gratuita, dichiari un colpo devastante prima di attaccare. Se colpisci, aggiungi **+4d6 danni**.
+*   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Come azione gratuita nel tuo turno (SRD: non costa tempo), entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Poi −2 Forza.
 *   **Presenza Comandante:** Gli alleati entro 9 metri da te ottengono un **bonus morale di +2** ai tiri salvezza.
+*   **Schivare Prodigioso:** tieni il bonus di Destrezza alla CA anche colto alla sprovvista o attaccato da un invisibile (CA 26 anche colto alla sprovvista).
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
 
 ---
@@ -3094,19 +3096,19 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **102** | |
-| **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1 `[INFERRED: fonte da indicare]`) |
-| **Velocità** | 9m | Ignori terreno difficile in montagna |
+| **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) |
+| **Velocità** | 6m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
 | **Attacco Base** | +11 | |
 | **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
 | **For** 16, **Des** 18, **Cos** 18 | | |
 
 **ABILITÀ PRINCIPALI:**
-*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)** [lettura PF1e, scelta DM 2026-11-25].
+*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)**.
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
     *   **5 Frecce Ricercanti:** Ignorano la copertura (tranne quella totale).
-*   **Talenti (6):** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Endurance (bonus del Ranger al 3°, SRD), Arma Focalizzata (Arco Lungo Composito), Schivare.
+*   **Talenti (6):** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica (bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare, Tiro Lontano.
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18m per 1 round.
 
 ---
@@ -3124,9 +3126,10 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **CA** | **22** | (Armatura a Bande +2, Scudo Pesante +1, Des +1) |
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
-| **Attacco Base** | +8 `[INFERRED — Runecaster 3°]` | |
-| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5; competenza per arma favorita di Moradin `[INFERRED — FRCS non in cache: il martello da guerra è marziale, il chierico ha competenza solo con le semplici]`) |
-| **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
+| **Attacco Base** | +8 | |
+| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5; arma favorita di Moradin) |
+| **Incantesimi al giorno** | 0° 6 · 1° 8 · 2° 7 · 3° 6 · 4° 5 · 5° 5 · 6° 4 | Incantatore di 12° livello, Saggezza 22, un incantesimo di dominio per livello; CD 16 + livello |
+| **Caratteristiche** | For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 | |
 
 **ABILITÀ PRINCIPALI:**
 *   **Scacciare Non Morti (9/giorno):** +4 al tiro (Car +2, +2 da sinergia Conoscenze [religione] con 5+ gradi: SRD, bonus ai tiri di scacciamento).
@@ -3151,19 +3154,21 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | :--- | :--- | :--- |
 | **PF** | **90** | |
 | **CA** | **20** | (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) |
-| **Velocità** | 9m | |
+| **Velocità** | 6m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +8 `[INFERRED — Spia Maestra 4°]` | |
+| **Attacco Base** | +8 | |
 | **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
-| **Des** 18, **Cos** 18, **Car** 18 | | |
+| **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
+| **Caratteristiche** | For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 | |
 
 **ABILITÀ PRINCIPALI:**
 *   **Musica Bardica (8/giorno):**
     *   **Ispirare Coraggio (+2):** Come azione standard, fornisci **+2 ai tiri per colpire e ai danni** a tutti gli alleati che ti sentono. Dura finché canti + 5 round. È la tua abilità più importante.
-    *   **Suggestione:** Puoi influenzare le azioni di una creatura.
+    *   **Suggestione (musica):** su una creatura che hai già affascinato, le fai fare una cosa ragionevole (TS Volontà CD 18 nega).
 *   **Incantesimi Chiave:**
-    *   **Velocità (3° liv):** L'incantesimo più potente del tuo arsenale. Fornisce un attacco extra e altri bonus a un alleato per round.
+    *   **Velocità (3° liv, dura 8 round):** fino a 8 alleati: un attacco in più nell'attacco completo, +1 a colpire, CA e Riflessi, +9 m di velocità.
+    *   **Suggestione (3° liv, TS Volontà CD 17):** come quella della musica, ma dura 8 ore.
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
@@ -3173,7 +3178,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 <div style="page-break-before:always"></div>
 
-### **Scheda 5: RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco** `[CANONE — DM 2026-11-15]`
+### **Scheda 5: RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco**
 **Classe:** Nana Maga Invocatrice 10°/Maestra del Sapere 3° (GS 13)
 **Ruolo:** Artiglieria arcana, controllo del campo, sapere antico.
 > *"Hai passato quarant'anni a ricopiare le rune che i chierici non sanno più leggere. In battaglia sei l'artiglieria di Hammerfist: dove indichi col bastone, la pietra prende fuoco."*
@@ -3202,7 +3207,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 <div style="page-break-before:always"></div>
 
-### **Scheda 6: YRSA PORTASTENDARDO, lo Stendardo dei Novanta** `[CANONE — DM 2026-11-15]` `[PF1e]`
+### **Scheda 6: YRSA PORTASTENDARDO, lo Stendardo dei Novanta**
 **Classe:** Nana Cavaliera 12°, Ordine del Drago (GS 12; classe di Pathfinder 1e)
 **Ruolo:** Portastendardo, comandante di fila, supporto in mischia.
 > *"Sei uno dei dieci capi dei novanta, e da vent'anni porti lo stendardo di Hammerfist. Quando gridi il nome della fortezza, i nani ti vanno dietro."*
@@ -3210,7 +3215,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **114** | |
-| **CA** | **32** | (Armatura Completa +3, Scudo Pesante d'Acciaio +2 e Scudo Focalizzato, Des +1, Deviazione +2, Naturale +2) |
+| **CA** | **32** | (10 + 12 armatura completa +3 [PF1e: base +9] + 5 scudo pesante d'acciaio +2 e Scudo Focalizzato [base +2, +2, +1] + 1 Des + 2 deviazione + 2 naturale) |
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+8**, Vol **+10** | +2 contro veleni, incantesimi e capacità magiche |
 | **Attacco Base** | +12 | |
@@ -3222,9 +3227,11 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **ABILITÀ PRINCIPALI:**
 *   **Stendardo:** finché lo stendardo si vede, gli alleati entro 18 m hanno **+3 ai TS contro la paura** e **+2 a colpire in carica**.
-*   **Sfida (4/giorno, azione veloce):** contro il bersaglio **+12 danni** (+18 col bonus della razza preferita); i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri.
+*   **Sfida (4/giorno, azione veloce):** contro il bersaglio **+18 danni** in mischia (12 della sfida, 6 del bonus della razza preferita); i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri.
 *   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** o **Difesa Coordinata**: uno per uso.
-*   **Strategia (azione standard):** a ogni alleato entro 9 m dai +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato. Una volta per alleato per combattimento.
+*   **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m dai, a scelta, +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato.
+*   **Aiutare gli Alleati:** quando usi aiutare un altro, l'alleato prende **+4** invece di +2.
+*   **Carica del Cavaliere e Carica Possente** valgono solo in sella: sulle mura non si usano.
 *   **Attacco Poderoso (a una mano):** −4 a colpire e +4 ai danni (a una mano: +1 volta la penalità, SRD Power Attack): **+19/+14/+9** (1d10+14). La Concentrazione Furiosa non vale finché porti lo scudo.
 
 ---
