@@ -4846,8 +4846,6 @@ un'azione di movimento (SRD, *Azioni in combattimento*) e non conta. Quando
 Thorik è adiacente al protetto, il vincolo è soddisfatto: resta al suo fianco,
 e da lì può fare un attacco completo.
 
-> 🎲 **Al tavolo si gioca in una frase**: *«Sei accelerato. E vai da lui.»*
-> Nient'altro da ricordare: la direzione è già sul tavolo.
 > ⚠️ **Si taglia il costo da sola**: in 3.5 non si fa attacco completo dopo un
 > movimento, e l'attacco extra di *velocità* esiste solo nell'attacco completo
 > (SRD, *velocità*). Nei round in cui Thorik deve ancora avvicinarsi l'attacco
