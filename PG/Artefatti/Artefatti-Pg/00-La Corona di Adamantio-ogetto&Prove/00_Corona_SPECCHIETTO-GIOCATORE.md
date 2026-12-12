@@ -79,7 +79,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 
 ## Aura della Forgia Eterna
 
-- **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina (bonus di attacco uguale al tuo livello, +6 di potenziamento alla Forza, 1 pf temporaneo per livello) e Protezione dal Male (+2 di deviazione alla CA e +2 di resistenza ai tiri salvezza, solo contro creature malvagie; la deviazione non si somma a quella della Corona: vale il più alto). Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
+- **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina (bonus di attacco uguale al livello dell'incantatore, +6 di potenziamento alla Forza, 20 pf temporanei, LI 20°) e Protezione dal Male (+2 di deviazione alla CA e +2 di resistenza ai tiri salvezza, solo contro creature malvagie; la deviazione non si somma a quella della Corona: vale il più alto). Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
 - **Non fa:** il +4 di morale non vale per i non nani, e non si somma al +1 di morale della Consapevolezza né a quello della Benedizione: vale il più alto. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°): Possenza Divina 20 round, Benedizione e Protezione dal Male 20 minuti.
 - **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** si ricarica con la settimana.
@@ -88,7 +88,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 ## Risonanza con Aegis Fang (solo con l'ascia in mano)
 
 - **Fa:** finché porti la Corona e impugni Aegis Fang: +2 sacro a tutti i TS, e l'ascia fa +1d6 danni sacri contro le creature caotiche o malvagie.
-- **Non fa:** vale solo per Thorik, e solo con entrambe. Se una delle due non c'è, la Risonanza tace. Il +1d6 non vale contro chi non è né caotico né malvagio.
+- **Non fa:** vale solo per te, e solo con entrambe. Se una delle due non c'è, la Risonanza tace. Il +1d6 non vale contro chi non è né caotico né malvagio.
 - **Tipo di azione e usi:** Sempre attivo · costante, finché porti entrambe.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** se la Risonanza tiene quando l'ascia è a meno di 3 m ma non in mano.
@@ -104,7 +104,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 ## Topazio — Tempo Immutabile (acceso)
 
 - **Fa:** 1 volta al mese, da un Nodo Terrestre, con un rituale di 1 ora: porta te e fino a 8 creature consenzienti in un punto di forgiatura del passato. Sempre: Percezione del Tempo (sai sempre quanto tempo passa). A volte: Visione Temporale (rivedi un evento grosso del passato, nel luogo dove è successo).
-- **Non fa:** non si attiva fuori da un Nodo Terrestre. Non si fa in meno di 1 ora. Non è gratuito: a ogni viaggio Thorik invecchia 1d10 anni, permanenti. Non porta chi non è consenziente.
+- **Non fa:** non si attiva fuori da un Nodo Terrestre. Non si fa in meno di 1 ora. Non è gratuito: a ogni viaggio invecchi di 1d10 anni, permanenti. Non porta chi non è consenziente.
 - **Tipo di azione e usi:** Minuti · rituale di 1 ora, 1/mese, solo da un Nodo Terrestre.
 - **Dopo l'uso:** l'invecchiamento arriva subito ed è permanente. L'uso si ricarica con il mese. Pegno per chi non è nano né fedele di Moradin: scegli insieme un punto permanente di Costituzione, un tesoro da almeno 5.000 mo, o un servizio futuro e vincolante. Se il pegno non si paga, chi non è benedetto fa un TS Tempra CD 25, oppure resta in parte pietrificato (−3 m di velocità, −2 DES) finché non lo guarisce una cura adatta (la sceglie il DM).
 - **Chiedi al DM:** quale pegno si paga, e come vale il viaggio per un gruppo di soli nani.
@@ -114,7 +114,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 - **Fa:** 1 volta alla settimana, con un'azione standard, scegli uno di tre effetti:
   - **Bastione della Terra:** un muro di pietra spesso 9 m, fino a 140 m cubi (la misura la decide il DM).
   - **Forgia della Vita:** la terra torna fertile per 30 m di raggio, e resta consacrata (permanente).
-  - **Giudizio della Montagna:** terremoto di 15 m di raggio, TS Riflessi CD 22 (che cosa succede a chi lo supera lo decide il DM). Risparmia i nani che designi e le loro opere.
+  - **Giudizio della Montagna:** terremoto in un raggio di 15 metri, centrato in un punto che vedi; Riflessi CD 22; che cosa succede a chi fallisce e a chi supera lo decide il DM. Risparmia i nani che designi e le loro opere.
 - **Non fa:** il Giudizio risparmia solo i nani che designi: gli altri nell'area fanno il TS Riflessi CD 22 come tutti. Ogni uso è uno solo dei tre effetti: Bastione, Forgia o Giudizio.
 - **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** l'uso si ricarica con la settimana. Ogni uso dello Smeraldo costa 1.000 mo sepolti (una gemma o un'arma perfetta).

@@ -2,7 +2,7 @@
 
 Stato: stadio 1, risveglio pieno (dal Rituale 4). Foglio aggiornato al 2026-12-12.
 
-Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le sinergie con gli altri artefatti (Anello, Bracieri, Corona) vale la scheda. Il Colpo dell'Alba Oscura (1/giorno) vale solo nello stesso round in cui Artemis lancia la Luce di Lathander sullo stesso bersaglio. Per il resto, se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
+Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le sinergie con gli altri artefatti (Anello, Bracieri, Corona) vale la scheda. Il Colpo dell'Alba Oscura (1/giorno) vale solo nello stesso round in cui Artemis lancia la Luce di Lathander sullo stesso bersaglio, con Artemis entro 9 metri da te; non costa azioni oltre ai due attacchi. Per il resto, se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
 ## Bonus +4 (potenziamento)
 
@@ -42,7 +42,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 - **Non fa:** non torna nello stesso turno in cui l'hai lanciata: torna appena prima del tuo turno successivo. Se non la riprendi, cade a terra nel quadretto da cui l'hai lanciata.
 - **Tipo di azione e usi:** Sempre attivo · il ritorno è automatico, il recupero è gratuito.
 - **Dopo l'uso:** nulla da spendere. Se la riprendi, puoi lanciarla di nuovo.
-- **Chiedi al DM:** se ti sei spostato dopo il lancio, lo decide il DM.
+- **Chiedi al DM:** se ti sei spostato dopo il lancio, dove torna l'ascia lo decide il DM.
 
 ## Dragondoom
 
@@ -62,19 +62,19 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Cura ferite moderate
 
-- **Fa:** puoi usarla 3 volte al giorno, a contatto: te o un altro. Finché il DM non decide, cura 2d8 + il tuo livello d'incantatore, con massimo +10 (la regola SRD della Cura ferite moderate).
-- **Non fa:** il bonus alla cura non supera +10, qualunque sia il livello di incantatore. Cura solo ferite, non malattie né veleni.
+- **Fa:** puoi usarla 3 volte al giorno, a contatto: te o un altro. Finché il DM non decide: cura 2d8+3 (il livello d'incantatore minimo dell'incantesimo, regola SRD della Cura ferite moderate).
+- **Non fa:** il bonus alla cura non supera +10 in nessun caso. Cura solo ferite, non malattie né veleni.
 - **Tipo di azione e usi:** Standard · 3/giorno, come l'incantesimo.
 - **Dopo l'uso:** segna l'uso. Si ricarica all'alba.
-- **Chiedi al DM:** quale livello di incantatore vale per questa cura (la scheda non lo dice).
+- **Chiedi al DM:** se per questa cura vale un livello d'incantatore diverso dal minimo.
 
 ## Resistere all'energia
 
-- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori 10 punti di danno per attacco di quel tipo, finché il DM non decide, 10 per attacco a livello 3, 20 a livello 7, 30 a livello 11 (la regola SRD di Resistere all'energia); dura 10 minuti per livello.
+- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori 10 punti di danno per attacco di quel tipo, per 30 minuti. Finché il DM non decide, vale il livello d'incantatore minimo dell'incantesimo (regola SRD di Resistere all'energia).
 - **Non fa:** non ferma i danni dei tipi che non hai scelto.
-- **Tipo di azione e usi:** Standard · 1/giorno, come l'incantesimo: dura 10 minuti per livello d'incantatore.
+- **Tipo di azione e usi:** Standard · 1/giorno, come l'incantesimo.
 - **Dopo l'uso:** segna l'uso, si ricarica all'alba.
-- **Chiedi al DM:** quale livello d'incantatore vale per la durata.
+- **Chiedi al DM:** se per durata e resistenza vale un livello d'incantatore diverso dal minimo.
 
 ## Senzienza (Ego 20)
 

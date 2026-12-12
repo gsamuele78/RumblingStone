@@ -5555,3 +5555,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** pagina 2 della scheda di stato Aegis dichiarata storica (non si stampa); Bastione della Terra e Giudizio della Montagna: nelle pagine giocatore «lo decide il DM», le tre opzioni sono card INFERRED nel master; Corona di Protezione «+3, ne tieni +2» e +1 alla CA in tutto; Possenza Divina con gli effetti SRD (la nota che l'SRD la dà Personale sta solo nel DM); Comando con i cinque ordini; Colpo dell'Alba Oscura con la regola dei 9 m; default SRD provvisori di Cura ferite moderate e Resistere all'energia («finché il DM non decide»); Sacra buona per la RD; Guarigione toglie le condizioni; persona «tu»; condizionali su fatti avvenuti al passato; rimandi di riga sostituiti dal titolo della sezione; card del master rinumerate, 2quater e 2sexies fuse.
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: Bastione (14 m³, Muro di pietra o 140 confermato), esito del TS del Giudizio, raggio, Eco del Custode, Ego 20, Colpo e +1 schivare, durata del +4 morale, Benedizione [Mentale] contro Mente Vuota, Ritornante dopo uno spostamento, LI delle cure, Quaternità nelle pagine di Tordek e del Ring. S2 non si ristampa per Comando, Trinità e −1 CA a parte.
+
+### MS-0463 · 2026-12-12 · R-225: nona lettura a freddo, Corona S3 r17, S2 r14 e Aegis S1 r15
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 087f02172, verificata sui file, sulla fonte inglese della Corona (r.98, r.107, r.108) e sull'SRD (spells-c, spells-p-r).
+- **Testo:** Giudizio della Montagna con una formula sola nei tre posti del giocatore e riga DM con domanda e base; Cura ferite moderate 2d8+3 e Resistere all'energia resistenza 10 per 30 minuti come default provvisorio (livello minimo dell'incantesimo: Thorik non ha livello d'incantatore), card 2 del master Aegis aggiornata; Colpo dell'Alba Oscura con Artemis entro 9 metri e nessuna azione oltre ai due attacchi (default provvisorio); persona «tu»; Possenza Divina con LI 20° e 20 pf temporanei; Protezione col netto per primo; Topazio allineato in S2; card del master Corona rinumerate (10) e card nuova per la Forgia della Vita; rimandi di riga sostituiti da titoli di sezione; scheda di stato Corona ripulita.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: le dieci card del master Corona (nuova: Forgia della Vita, ora, azione standard o un'ora) e la card 2 di Aegis. Il commento NOTE PER IL DM resta negli specchietti perché il validatore lo richiede.
