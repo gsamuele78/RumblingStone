@@ -5415,3 +5415,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `build_booklet_html.py --format both` su tre manifest; `validate_booklets.py` 21 ok, 2 errori già su main (notte-e-alba, duello, manifest non toccati); `misura_stampa.py --check` senza booklet sopra i tetti; `test_misure_in_prova.py` 16 passed.
 - **Chiuso con fonte** (secondo giro, stessa voce del CHANGELOG): Mithral DES max +3, SRD «Materiali speciali», mithral +2 sopra la base, piastra completa base +1; orologio della notte 8 tacche dal consiglio all'alba, le dodici ore sono dall'arrivo (CANONE 2026-10-12, D71), sosta e sonno a parte; sensi hobgoblin e goblin di 1° SRD, Ascoltare e Osservare +2, scurovisione 60 piedi = 18 m; pozioni di Brynja tenute come nel conto degli acquisti (la scorta di invisibilità in banco è 5, ne sono comprate 2), la pozione «di CFC» è corretta a «una in più delle quattro» della scorta del re; neutralizza veleno 280 come servizio (4 × LI 7 × 10 mo, metodo di KIT-ANTI-IMPROVVISAZIONE-VALLE), 700 la pergamena (4 × 7 × 25 mo, SRD).
 - **Questioni aperte:** due card per il DM, da lunedì. (1) Balista B1/B2 «a 12 m»: non toccate, lavoro del cartografo su M7-B. (2) Resistenza dell'orso a Brynja: non compare nel cache SRD 3.5 (è un incantesimo di manuale, non verificato sulla lista del chierico del manuale dell'utente); il lancio e i 173 pf restano com'erano, da confermare sul manuale dell'utente. INFERRED: scelta dei talenti, equipaggiamento senza fonte, Des 13. Errore corretto: «98 in media» diceva il primo dado al massimo; la media è 104,5. Il punto 3 di MS-0449 sul Natural 20 è chiuso: l'SRD lo dà per i TS.
+
+### MS-0451 · 2026-12-12 · R-225: la serata di lunedì finisce dopo il Salto del Rubino
+
+- **Data:** 2026-12-12
+- **PR:** #888
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** serata-lunedi stop salto-del-rubino regia durata pausa primo-ariete
+- **Origine:** scelta di Jfs su card del 12/12 (17:29 UTC): «Sposto lo stop dopo il Salto» (scartate: resta al primo ariete, che era la consigliata; taglio degli Atti I-III).
+- **Testo:** la regia della serata di resurrezione non si ferma più al primo ariete: lì c'è una pausa di quindici minuti, poi la Scena 10 (15 min) e la regia di `sessione-duello-e-rubino` (Atti 0-IV, 145 min, 195 nella colonna «intera») fino al Salto del Rubino e alle scelte di chi gioca. Totale circa 7 h 35 (8 h 25 con la colonna «intera»), contro 4 h 40 fino al primo ariete. Pause vere dopo l'Atto II e prima dell'Atto V; il primo ariete resta l'unico punto dove si spezza senza perdere nulla. Toccati: regia §0 e IV.7, Decisione S1, 00-INTRO punto 3, DEF-4 «Dove si ferma una serata».
+- **Verifica:** booklet rigenerati con `build_booklet_html.py --format both`; vedi i controlli della PR.
+- **Questioni aperte:** il passaggio dal primo ariete al booklet del duello assume la continuità con la serata del 20/11 (Atto 0, «Dove siamo»): da leggere a freddo prima della stampa. DEF-4 r.100 («Ci si ferma sull'esito del duello… circa tre ore») riguarda la sessione del duello da sola. Soglia di fuga 112 (card di Jfs 17:32): applicata in una PR a parte.

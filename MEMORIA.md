@@ -89,6 +89,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, l'Avatar della Radice di Hella senza i Guanti (For 22, +14, 2d6+6), Duri… | Restano INFERRED il Multiattack di Durik e la DES della CA dell'Avatar; soglia di fuga, oggetti al salto e livello di Hella aspettano Jfs. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, correzioni della lettura a freddo di DEF-4 (volo a 10 round al minuto, t… | Corretti i numeri; orologio della notte (tacca), colpo di Hobgoblin, soglia di fuga e Presenza non toccati, aspettano fonte o card. |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, la serata di lunedì 14/12 finisce dopo il Salto del Rubino (scelta di Jf… | Resta da leggere a freddo il passaggio dal primo ariete all'Atto 0 del duello; la durata è lunga, con pause vere dopo l'Atto II e prima dell'Atto V. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, guardie reali come Guerriero 11 nano (CA 22, pf 109, Tempra +12, attacco… | Chiusi con fonte: Mithral DES max +3 (SRD, +2 sopra la base della piastra completa, base +1), orologio della notte 8 tacche (dal consiglio all'alba), sensi hob… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-261, gli attacchi naturali del mezzo-immondo si sommano a quelli della base | Il segugio infernale mezzo-immondo si verifica sugli attacchi: non verificabili 103 → 100 voci, violazioni 0 prima e dopo, schede RHoD invariate. I dadi del mo… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 450 voci, l'ultima MS-0450 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 451 voci, l'ultima MS-0451 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
