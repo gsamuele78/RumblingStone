@@ -1,6 +1,6 @@
 # AEGIS FANG — Scheda Giocatore (STATO ATTUALE)
 
-> **SUPERATA** da `01_Aegis_Fang_Stadio1.html` (stadio 1, r15, 2026-12-12). Questa scheda è ferma allo stadio 0 e non va stampata; per il tavolo valgono la pagina S1 e lo specchietto.
+> **SUPERATA** da `01_Aegis_Fang_Stadio1.html` (stadio 1, r16, 2026-12-12). Questa scheda è ferma allo stadio 0 e non va stampata; per il tavolo valgono la pagina S1 e lo specchietto.
 
 
 > **Storico (DM)**: questa scheda NON si stampa: per il tavolo vale `01_Aegis_Fang_Stadio1.html`. In origine era la scheda da dare al

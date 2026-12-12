@@ -1,6 +1,6 @@
 # CORONA DI ADAMANTIO — Scheda Giocatore (STATO ATTUALE)
 
-> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r17, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
+> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r18, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
 
 
 > **Storico (DM)**: questa scheda NON si stampa e non si dà al giocatore: per il tavolo vale la pagina `03_Corona_3_Gemme.html`. In origine era la scheda da dare al
@@ -17,7 +17,7 @@
 Smeraldo accesi, Rubino speso nel ritorno al 1372**, **Rituali 1-4
 completati**. Le pagine da stampare sono quelle a stadi (ADR-0071): oggi
 `03_Corona_3_Gemme.html` per il giocatore e `03_Corona_3_Gemme_DM.html` per il
-DM, che portano la versione `corona · S3 · r17 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
+DM, che portano la versione `corona · S3 · r18 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
 §0. Questa scheda markdown è storica: la pagina a stadi `03_…` è la fonte viva e quella da stampare.*
 
 ### Corona di Adamantio *(artefatto maggiore — legata a Thorik)*

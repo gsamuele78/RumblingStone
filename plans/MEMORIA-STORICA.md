@@ -5567,3 +5567,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** Giudizio della Montagna con una formula sola nei tre posti del giocatore e riga DM con domanda e base; Cura ferite moderate 2d8+3 e Resistere all'energia resistenza 10 per 30 minuti come default provvisorio (livello minimo dell'incantesimo: Thorik non ha livello d'incantatore), card 2 del master Aegis aggiornata; Colpo dell'Alba Oscura con Artemis entro 9 metri e nessuna azione oltre ai due attacchi (default provvisorio); persona «tu»; Possenza Divina con LI 20° e 20 pf temporanei; Protezione col netto per primo; Topazio allineato in S2; card del master Corona rinumerate (10) e card nuova per la Forgia della Vita; rimandi di riga sostituiti da titoli di sezione; scheda di stato Corona ripulita.
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: le dieci card del master Corona (nuova: Forgia della Vita, ora, azione standard o un'ora) e la card 2 di Aegis. Il commento NOTE PER IL DM resta negli specchietti perché il validatore lo richiede.
+
+### MS-0464 · 2026-12-12 · R-225: due scelte di Jfs, Forgia della Vita e cure dell'ascia (Corona S3 r18, S2 r15, Aegis S1 r16)
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis decisioni-dm
+- **Origine:** due scelte di Jfs su card (12/12).
+- **Testo:** Forgia della Vita è azione standard in pagine, specchietto e master, con la nota della fonte inglese (1 ora) solo nel DM; Cura ferite moderate 2d8+3 e Resistere all'energia resistenza 10 per 30 minuti, livello minimo dell'incantesimo, uguali in pagina, DM, specchietto e master Aegis.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, gate_locale --pre-push.
+- **Questioni aperte:** nessuna su queste due card.

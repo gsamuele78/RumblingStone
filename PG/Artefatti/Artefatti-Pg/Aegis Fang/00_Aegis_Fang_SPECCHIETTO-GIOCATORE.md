@@ -62,19 +62,19 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Cura ferite moderate
 
-- **Fa:** puoi usarla 3 volte al giorno, a contatto: te o un altro. Finché il DM non decide: cura 2d8+3 (il livello d'incantatore minimo dell'incantesimo, regola SRD della Cura ferite moderate).
+- **Fa:** puoi usarla 3 volte al giorno, a contatto: te o un altro. Cura 2d8+3: non hai livello d'incantatore, vale il minimo dell'incantesimo (regola SRD della Cura ferite moderate).
 - **Non fa:** il bonus alla cura non supera +10 in nessun caso. Cura solo ferite, non malattie né veleni.
 - **Tipo di azione e usi:** Standard · 3/giorno, come l'incantesimo.
 - **Dopo l'uso:** segna l'uso. Si ricarica all'alba.
-- **Chiedi al DM:** se per questa cura vale un livello d'incantatore diverso dal minimo.
+- **Chiedi al DM:** nulla: il valore è deciso.
 
 ## Resistere all'energia
 
-- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori 10 punti di danno per attacco di quel tipo, per 30 minuti. Finché il DM non decide, vale il livello d'incantatore minimo dell'incantesimo (regola SRD di Resistere all'energia).
+- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori 10 punti di danno per attacco di quel tipo, per 30 minuti: non hai livello d'incantatore, vale il minimo dell'incantesimo (regola SRD di Resistere all'energia).
 - **Non fa:** non ferma i danni dei tipi che non hai scelto.
 - **Tipo di azione e usi:** Standard · 1/giorno, come l'incantesimo.
 - **Dopo l'uso:** segna l'uso, si ricarica all'alba.
-- **Chiedi al DM:** se per durata e resistenza vale un livello d'incantatore diverso dal minimo.
+- **Chiedi al DM:** nulla: il valore è deciso.
 
 ## Senzienza (Ego 20)
 
