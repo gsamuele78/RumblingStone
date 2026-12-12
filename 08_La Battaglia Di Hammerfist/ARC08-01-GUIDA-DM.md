@@ -45,6 +45,8 @@
         *   🏹 Dara Occhiolesto (Nana Ranger/Esploratrice dei Picchi)
         *   ⚡ Harbek Runaforte (Nano Chierico/Sacerdote delle Rune)
         *   🎭 Nala Cantapietre (Nana Bardo/Spia Maestra)
+        *   🔥 Ragnhild Mantoferro (Nana Maga Invocatrice/Maestra del Sapere)
+        *   🚩 Yrsa Portastendardo (Nana Cavaliera, Ordine del Drago)
     *   **Meccaniche di Transizione: Il Passaggio del Testimone**
 
 4.  **Capitolo 2: La Campagna - Scontro per Scontro**
@@ -102,6 +104,8 @@
     *   Scheda Stampabile: Dara Occhiolesto
     *   Scheda Stampabile: Harbek Runaforte
     *   Scheda Stampabile: Nala Cantapietre
+    *   Scheda Stampabile: Ragnhild Mantoferro
+    *   Scheda Stampabile: Yrsa Portastendardo
 ---
 
 ## **1. INTRODUZIONE E STRUTTURA DELLA CAMPAGNA**
@@ -1067,8 +1071,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Velocità:** 6m (anche in armatura pesante)
 **Attacco Base:** +12;
 **BMC:** +19; **DMC:** 32 (36 contro spingere e sbilanciare)
-**Attacco:** *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, SRD Dwarf Weapon Familiarity), +23 in mischia (1d10+10/×3: For +7 piena, a una mano; +3 magico; +1 Arma Focalizzata nel +23)
-**Attacco Completo:** *Ascia da Guerra Nanica +3*, a una mano, +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso (−4 a colpire, +4 ai danni: a una mano il danno è +1× la penalità, SRD Power Attack) +19/+14/+9 (1d10+14/×3)
+**Attacco:** *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, tratto razziale dei nani), +23 in mischia (1d10+10/×3: For +7 piena, a una mano; +3 magico; +1 Arma Focalizzata nel +23)
+**Attacco Completo:** *Ascia da Guerra Nanica +3*, a una mano, +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso (−4 a colpire, +4 ai danni: a una mano il danno è +1× la penalità, regola di Attacco Poderoso) +19/+14/+9 (1d10+14/×3)
 **Abilità Speciali:**
 - **Stendardo:** finché lo stendardo è visibile, gli alleati entro 18 m hanno +3 morale ai TS contro paura e +2 morale a colpire in carica.
 - **Sfida (4/giorno, azione veloce):** +18 danni in mischia contro il bersaglio (12 della sfida, APG Cavalier Challenge: +1 per livello; più 6 del bonus della classe preferita `[INFERRED — da dove viene il +6 «classe preferita» di una Cavaliera nana?; base: la sfida dell'APG dà solo +1 per livello, nessuna fonte letta dà il +½ per livello della razza preferita; scelta DM aperta]`). I suoi alleati hanno +4 di circostanza a colpire in mischia il bersaglio finché Yrsa lo minaccia (Ordine del Drago), e il bersaglio ha −2 alla CA contro chiunque altro finché resta nella sua area minacciata (Sfida Pressante).
@@ -2949,7 +2953,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **PRIMA DELLA CAMPAGNA:**
 *   [ ] Leggere l'intero documento per avere una visione d'insieme.
-*   [ ] Stampare le schede dei 4 PNG giocabili e dei principali boss (da Appendice E).
+*   [ ] Stampare le schede dei sei PNG giocabili e dei principali boss (da Appendice E).
 *   [ ] Preparare le mappe tattiche, specialmente quelle della Sessione 1.
 *   [ ] Avere a portata di mano token o segnalini per rappresentare le unità.
 
@@ -3023,6 +3027,24 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Attacco Furtivo:** Sfrutta ogni opportunità per attaccare ai fianchi.
 *   **Tattica:** Non combattere mai a viso aperto. Usa l'invisibilità, i diversivi e gli attacchi a sorpresa per eliminare bersagli chiave e sabotare i piani nemici.
 
+**Scheda 5: RAGNHILD MANTOFERRO, la Mano che Scrive il Fuoco (Maga Invocatrice/Maestra del Sapere)**
+*   **Ruolo:** Artiglieria arcana, controllo del campo, sapere antico.
+*   **Statistiche Chiave:** PF 84, CA 18, bastone ferrato +5/+0 (1d6−1), LI 13°
+*   **Abilità Principali:**
+    *   **Incantesimi da Mago:** 5/7/8/7/6/5/4/3 al giorno, CD 10 + livello + 7 (+2 in Invocazione). *Palla di Fuoco Ritardata*: 13d6, CD 26.
+    *   **Muri e Porta Dimensionale:** *Muro di Pietra*, *Muro di Forza* e *Muro di Fuoco* chiudono i varchi; *Porta Dimensionale* porta via un compagno che sta per cadere.
+    *   **Sapere:** +10 a Sapere (come la conoscenza bardica).
+*   **Tattica:** Resta dietro la linea, chiudi i varchi con i muri e tieni un incantesimo per salvare chi cade.
+
+**Scheda 6: YRSA PORTASTENDARDO, lo Stendardo dei Novanta (Cavaliera, Ordine del Drago)**
+*   **Ruolo:** Comandante di fila, sostegno tattico.
+*   **Statistiche Chiave:** PF 114, CA 32, Ascia da Guerra Nanica +3 +23/+18/+13 (1d10+10/x3)
+*   **Abilità Principali:**
+    *   **Stendardo:** gli alleati entro 18 m hanno +3 ai TS contro la paura e +2 a colpire in carica.
+    *   **Sfida (4/giorno):** +18 danni in mischia contro il bersaglio scelto.
+    *   **Tattico (3/giorno):** un talento di squadra per uso agli alleati entro 9 m.
+*   **Tattica:** Tieni lo stendardo alto in mezzo alla fila, lancia la sfida solo sul nemico che minaccia il Re e aiuta chi combatte accanto a te.
+
 #### **PER IL DM (Schede Rapide dei Boss)**
 
 **Scheda Boss 1: FAUCI DI PALUDE (Drago Nero)**
@@ -3079,10 +3101,13 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **ABILITÀ PRINCIPALI:**
 *   **Colpo Devastante (3/giorno):** Come azione gratuita, dichiari un colpo devastante prima di attaccare. Se colpisci, aggiungi **+4d6 danni**.
-*   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Come azione gratuita nel tuo turno (SRD: non costa tempo), entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Alla fine sei senza fiato: −2 Forza fino a fine scontro.
+*   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Come azione gratuita nel tuo turno, entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Alla fine sei senza fiato: −2 Forza fino a fine scontro.
 *   **Presenza Comandante:** Gli alleati entro 9 metri da te ottengono un **bonus morale di +2** ai tiri salvezza.
 *   **Schivare Prodigioso:** tieni il bonus di Destrezza alla CA anche colto alla sprovvista o attaccato da un invisibile (CA 26 anche colto alla sprovvista).
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
+
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2*, 3 *Pozioni di Cura Ferite Gravi*.
 
 ---
 
@@ -3111,6 +3136,9 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Talenti (6):** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica (bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare, Tiro Lontano.
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18m per 1 round.
 
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
+
 ---
 
 <div style="page-break-before:always"></div>
@@ -3132,14 +3160,16 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Caratteristiche** | For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 | |
 
 **ABILITÀ PRINCIPALI:**
-*   **Scacciare Non Morti (9/giorno):** +4 al tiro (Car +2, +2 da sinergia Conoscenze [religione] con 5+ gradi: SRD, bonus ai tiri di scacciamento); danni di scacciare 2d6 + 9 (livello di chierico) + 2 (Car) = 2d6+11.
+*   **Scacciare Non Morti (9/giorno):** +4 al tiro (Car +2, +2 da sinergia Conoscenze [religione] con 5+ gradi, bonus ai tiri di scacciamento); danni di scacciare 2d6 + 9 (livello di chierico) + 2 (Car) = 2d6+11.
 *   **Rune di Potere (3/giorno):** Come azione di round completo, puoi incidere una runa su un'arma. L'arma ottiene un **bonus di potenziamento di +1** per 1 ora (non cumulabile con bonus esistenti).
 *   **Incantesimi Chiave:**
     *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x1, al 4°), *Cura Ferite Gravi* (x1, al 3°), *Cura Ferite Moderate* (x1, al 2°).
     *   **Supporto:** *Potere Divino* (+bonus attacco, PF temp), *Preghiera* (+1 a tutti i tiri alleati, -1 nemici), *Forza del Toro* (x2).
     *   **Attacco:** *Colpo Infuocato*, *Ferire*.
     *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
-    <!-- storico: fino al 2026-11-19 Guerra (competenza e focus nelle armi), che Moradin non dà; attacco +14 (scelta del DM sulla card del 2026-11-19) -->
+
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*), due dosi di polvere di diamante da 250 mo (*pelle di pietra*).
 
 ---
 
@@ -3168,11 +3198,14 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Suggestione (musica):** su una creatura che hai già affascinato, le fai fare una cosa ragionevole (TS Volontà CD 18 nega).
 *   **Incantesimi Chiave:**
     *   **Velocità (3° liv, dura 8 round):** fino a 8 alleati: un attacco in più nell'attacco completo, +1 a colpire, CA e Riflessi, +9 m di velocità.
-    *   **Suggestione (2° liv, TS Volontà CD 16):** come quella della musica, ma dura 8 ore (Bardo 2° nell'SRD).
+    *   **Suggestione (2° liv, TS Volontà CD 16):** come quella della musica, ma dura 8 ore.
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
 *   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
+
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura di Cuoio +2* (*Senza Tracce*), *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Kit da Scasso Perfetto*.
 
 ---
 
@@ -3203,6 +3236,9 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Bastone del Fuoco (50 cariche):** *Mani Brucianti*, *Palla di Fuoco* (10d6, CD 22), *Muro di Fuoco* quando gli slot finiscono.
 *   **Sapere (+10):** come la conoscenza bardica, su leggende, persone e luoghi.
 
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*) e una perla da 100 mo (*identificare*).
+
 ---
 
 <div style="page-break-before:always"></div>
@@ -3219,11 +3255,13 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+8**, Vol **+10** | +2 contro veleni, incantesimi e capacità magiche |
 | **Attacco Base** | +12 | |
-| **Attacco Melee** | **+23/+18/+13** | *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, SRD Dwarf Weapon Familiarity), 1d10+10 critico ×3 |
+| **Attacco Melee** | **+23/+18/+13** | *Ascia da Guerra Nanica +3*, a una mano (i nani la trattano da marziale, tratto razziale dei nani), 1d10+10 critico ×3 |
 | **For** 24, **Des** 12, **Cos** 16, **Int** 10, **Sag** 12, **Car** 14 | | |
 
 **Abilità:** Diplomazia **+17**, Intimidire **+17**, Percezione **+16**, Cavalcare +16.
 **Lingue:** Comune, Nanico.
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi*, lo stendardo.
 
 **ABILITÀ PRINCIPALI:**
 *   **Stendardo:** finché lo stendardo si vede, gli alleati entro 18 m hanno **+3 ai TS contro la paura** e **+2 a colpire in carica**.
@@ -3232,7 +3270,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m dai, a scelta, +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato.
 *   **Aiutare gli Alleati:** quando usi aiutare un altro, l'alleato prende **+4** invece di +2.
 *   **Carica del Cavaliere e Carica Possente** valgono solo in sella: sulle mura non si usano.
-*   **Attacco Poderoso (a una mano):** −4 a colpire e +4 ai danni (a una mano: +1 volta la penalità, SRD Power Attack): **+19/+14/+9** (1d10+14). La Concentrazione Furiosa non vale finché porti lo scudo.
+*   **Attacco Poderoso (a una mano):** −4 a colpire e +4 ai danni (a una mano: +1 volta la penalità, regola di Attacco Poderoso): **+19/+14/+9** (1d10+14). La Concentrazione Furiosa non vale finché porti lo scudo.
 
 ---
 

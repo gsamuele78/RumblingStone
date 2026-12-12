@@ -15,25 +15,15 @@
 
 ## HANDOUT 0 — Tre giorni dalla parte delle mura
 
-> **Quando darlo**: in apertura della Sessione 1, dopo che la sera del
-> duello i giocatori hanno scelto le gemme e ricevuto le schede
-> (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`,
-> Scena 13-bis). Fino al 30/11 il flashback era presentato come una visione
-> della Corona `[CANONE — DM 2026-10-21]`; dal 30/11 è il salto del Rubino:
-> l'ultimo fuoco della pietra si divide in sei gemme, e l'essenza di ogni PG
-> entra nel corpo del nano della gemma che ha scelto `[CANONE — DM 2026-11-30]`.
-> Il box della visione non si legge più: i testi della caduta, delle gemme e
-> dei corpi nuovi sono nella Scena 13-bis.
-
 **Al tavolo, in chiaro.**
 
 - Per le prossime serate ognuno gioca il nano della gemma che ha scelto.
   Gli altri due eroi di Hammerfist li muove il DM.
 - I vostri personaggi non rischiano niente: non perdono punti ferita,
   incantesimi né oggetti, e non guadagnano PE.
-- Quello che i quattro ottengono, i vostri personaggi lo trovano nel
+- Quello che i sei pregen ottengono, i vostri personaggi lo trovano nel
   finale: chi è ancora vivo, quali difese reggono, quanto sono stanchi i
-  comandanti nemici. Quello che i quattro perdono, lo trovano perso.
+  comandanti nemici. Quello che i sei pregen perdono, lo trovano perso.
 - Le schede e le carte dei sei sono gli handout 1-4b; avete già quella
   della vostra gemma.
 - Se il tuo eroe muore, per il resto delle serate giochi da capitano
@@ -48,28 +38,6 @@
   (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'inizio della
   Sessione 2.
 
-> **Nota DM (non da dare)**
-> - **Dove sta nel tempo.** Fra il salto della sera del duello (`ARC07-DEF-4`,
->   Scena 13-bis) e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
->   `[CANONE — DM 2026-11-30]`.
->   Per il mondo lo strappo dura un istante; per il tavolo dura le tre
->   serate dei pregen. Il tempo è auto-coerente (`ARC07-DEF-5` §6, «è già
->   accaduto così»): quello che il tavolo fa con i pregen è quello che è
->   accaduto, e gli esiti restano aperti finché non si giocano. Si esce
->   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
->   `ARC08-11-PONTE-ARRIVO.md` §3.
-> - **La Mente Vuota di Thorik non blocca la visione**, perché la visione
->   viene dalla Corona stessa `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.
->   <!-- storico -->Fino al 2026-11-04 era una proposta in attesa del DM; confermata con la card «Dopo la battaglia» di P16 (plans/esperimenti/p16-inferred-2026-11-04/ARC08-DECISIONI.md).<!-- /storico -->
-> - **Chi gioca chi.** Proposta: Borin a chi gioca Thorik, Harbek
->   Runaforte a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
->   Artemis. Ognuno resta vicino al ruolo che sa già giocare.
-> - **I nomi che si somigliano** (Thorek e Thorik; Dara e Dana) sono
->   canone e non si cambiano. Al tavolo e nei box il re è «il Re» o «Thorek
->   Hammerfist», Dana è «la Madre Superiora», il pregen è «Runaforte».
-> - **La posta, in numeri**, sta in `ARC08-10-ESITI-E-CONTINGENZE.md` §5:
->   non va data ai giocatori. Se il tavolo non vuole i pregen, vale il
->   ripiego dello stesso file, §5.5.
 
 ---
 
@@ -211,7 +179,7 @@
 
 > **Per chi**: ogni giocatore riceve la carta del suo pregen insieme alla
 > scheda. Una riga per potere: quando si usa, cosa fa con i numeri già fatti,
-> e cosa vale nella battaglia campale (`ARC08-18`).
+> e cosa vale nella battaglia campale.
 > Le distanze sono già convertite sotto, al livello d'incantatore della scheda.
 > **Il gesto Incantesimo** del libretto vale solo per incantesimi di 3° livello
 > o più, o per un uso di musica bardica. Gli incantesimi di 1° e 2° si
@@ -229,7 +197,9 @@
 | **Attacco Poderoso** | prima di tirare, a ogni attacco del turno | togli 3: +18/+13/+8, danni 1d8+12 · togli 6: +15/+10/+5, danni 1d8+15 · togli 10: +11/+6/+1, danni 1d8+19 | no |
 | **Colpo Devastante** | 3 volte al giorno, azione gratuita, lo dichiari prima di attaccare | se colpisci, **+4d6** danni (in media 14) | no |
 | **Postura Difensiva** | 2 volte al giorno, azione gratuita, dura 10 round | For 22 e Cos 24: attacco +22/+17/+12, danni 1d8+10, **+26 pf** (168 in tutto), CA 30, Tempra +19, Riflessi +7, Volontà +10 | no: dura meno di un round di battaglia |
-| **Incalzare** (con **Incalzare Potenziato**) | quando un attacco abbatte un nemico | un attacco in più contro un nemico adiacente; **Riflessi in Combattimento** e **Spezzare Migliorato** li usi come da manuale | no |
+| **Incalzare** e **Incalzare Potenziato** | quando un tuo attacco manda un nemico a 0 pf o sotto | subito un attacco in più, con lo stesso bonus, contro un altro nemico a portata; con Incalzare Potenziato non c'è un massimo per round (senza, una volta sola). Niente passo di 1,5 m prima | no |
+| **Riflessi in Combattimento** | quando provochi un attacco di opportunità | puoi fare un numero di attacchi di opportunità in più pari al tuo bonus di Destrezza (+1), anche da colto alla sprovvista | no |
+| **Spezzare Migliorato** | quando attacchi l'arma o lo scudo di un nemico | non provochi attacchi di opportunità e hai **+4** al tiro | no |
 | **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** morale ai tiri salvezza | è già dentro il gesto Comandare |
 
 > **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
@@ -249,11 +219,7 @@
 | ***Intralciare*** (1°) | una volta al giorno, fino a 168 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti | no |
 | ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+21/+16/+11**, Tiro Rapido +19/+19/+14/+9, CA 22 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +16 | Combattere **+21** (+27 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
 
-La scheda non elenca gli incantesimi di Dara. Un ranger di 8° con Saggezza
-14 ne ha due di 1° e uno di 2° al giorno, al 4° livello d'incantatore: sono
-scelti dalla lista del ranger dell'SRD 3.5, quelli che le servono di più:
-due per l'avvistamento e uno per l'arco, che è la versione più forte di una
-cecchina.
+Dara, ranger di 8° con Saggezza 14, ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantatore: due per l'avvistamento e uno per l'arco.
 
 > **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
 
@@ -298,6 +264,7 @@ livelli più alto: si può fare solo con incantesimi fino al 4°.
 | ***Favore Divino*** (1°) | su di te, dura 1 minuto | **+3** a colpire e ai danni | no |
 | ***Santuario*** (1°, dominio) | tocco, dura 12 round | chi vuole colpire il bersaglio tira un TS Volontà (CD 17): se fallisce perde l'attacco. Non protegge dagli incantesimi ad area; il bersaglio che attacca rompe l'effetto | no |
 | Trucchetti | a volontà fra i 6 preparati | *Guida* (+1 a un tiro), *Resistenza* (+1 ai TS), *Virtù* (1 pf temporaneo), *Luce*, *Riparare*, *Individuazione del Magico* | no |
+| **Scudo Pesante Runico +1** | sempre, finché lo imbracci | **RI 15**: chi ti lancia contro un incantesimo deve tirare 1d20 + il suo livello d'incantatore e fare almeno 15, o l'incantesimo non ti tocca | no |
 | **Benedizione di Massa** | una volta al giorno (capacità di classe) | alleati entro 18 m: **+1** morale per 10 minuti | no |
 | **Scacciare Non Morti** | 9 volte al giorno | prova 1d20+4 (Carisma +2, +2 da Conoscenze religione); danni di scacciare 2d6+11 (9 di livello di chierico, +2 Carisma) | no |
 | **Rune di Potere** | 3 volte al giorno, round completo | un'arma ottiene +1 per un'ora | no |
@@ -395,7 +362,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Attacco base** | sempre | +23/+18/+13, danni 1d10+10 (×3 sul critico) | Combattere +23 |
-| **Attacco Poderoso** | prima di tirare | togli 4 a colpire e aggiungi 4 ai danni (a una mano, SRD Power Attack): **+19/+14/+9**, danni **1d10+14**. Con lo scudo la Concentrazione Furiosa non vale | no |
+| **Attacco Poderoso** | prima di tirare | togli 4 a colpire e aggiungi 4 ai danni (a una mano): **+19/+14/+9**, danni **1d10+14**. Con lo scudo la Concentrazione Furiosa non vale | no |
 | **Sfida** | 4 volte al giorno, azione veloce | scegli un nemico: contro di lui fai **+18** danni in mischia (12 della sfida, 6 del bonus della classe preferita), e i tuoi alleati hanno **+4** a colpirlo finché lo minacci; finché resta vicino a te, lui ha **−2** alla CA contro gli attacchi degli altri. Tu hai **−2** alla CA contro tutti tranne lui | sì, nel duello del gesto **Sfidare** |
 | **Stendardo** | finché si vede | gli alleati entro 18 m hanno **+3** ai TS contro la paura e **+2** a colpire in carica | è già dentro il gesto Comandare |
 | **Tattico** | 3 volte al giorno, azione veloce | per 9 round gli alleati entro 9 m che ti vedono e ti sentono hanno un talento di squadra a tua scelta: **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, **+2** alla difesa dalle manovre, +4 contro chi è più grande di voi) | no: dura meno di un round di battaglia |
@@ -409,10 +376,6 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 ## HANDOUT 5 — La Runa di Pietra dei Custodi Eterni
 
-> **Quando darlo**: alla **Cerimonia delle 100 Asce**, Atto 3 (Day 21),
-> quando Re Thorek riconosce i 4 PG. Un handout fisico per ciascun PG
-> reale (Thorik, Tordek, Artemis, Hella).
-
 > *Una runa di pietra scura, larga cinque centimetri, incisa con il
 > simbolo del martello e dell'incudine di Hammerfist. Pende da un
 > cordone di cuoio intrecciato. Al tatto è calda, come se la pietra
@@ -420,28 +383,19 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > Custode Eterno**: uno dei quattro che tornarono quando le porte si
 > spezzavano.*
 
-**Effetto (regola)** (canone del DM 2026-10-18, vedi
-`ARC08-10-ESITI-E-CONTINGENZE.md` §6.2):
+**Effetto (regola):**
 - **+2 di circostanza a Diplomazia** con i nani del Vale (e con chi
   riconosce il titolo) mentre la runa è portata a vista.
 - **Ospitalità a Hammerfist**: vitto, alloggio, accesso all'armeria e
   alle fucine a costo nullo.
-- **Riconoscimento** da PNG nanici (è così che Sorella Maewen
-  riconoscerà Tordek in ARC-09).
+- **Riconoscimento** da PNG nanici.
 - **Non** è un oggetto magico: nessun bonus in combattimento, non
   commerciabile.
 
-> **Prompt immagine** (per generare l'handout): *"Una runa circolare di
-> pietra basaltica scura, 5 cm, incisa con martello e incudine nani in
-> oro opaco, appesa a un cordone di cuoio; luce calda di forgia, sfondo
-> nero, stile cimelio sacro."*
 
 ---
 
 ## HANDOUT 6 — Il Canto della Cantillazione
-
-> **Quando darlo**: alla Cerimonia (Atto 2 / Atto 4), per farlo recitare
-> ai giocatori a voce se lo desiderano. È il rito funebre nanico.
 
 > *Ricordato.*
 > *Ricordato.*
@@ -453,25 +407,10 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > **"Per i centodiciotto. Per i novantadue. Per i nove di Drellin's
 > Ferry. Camminiamo."**
 
-*(210 caduti = 118 a Hammerfist + 92 nei mesi precedenti + 9 a Drellin's
-Ferry, caduti accanto a Thorik nell'Arco 00. Fonte:
-`Cerimonia-delle-100-Asce.md` §1.1 — NON modificare.)*
 
 ---
 
 ## HANDOUT 7 — Mappa Giocatore della Fortezza di Hammerfist
-
-> **Quando darlo**: quando i giocatori (pregen) prendono posizione per
-> l'assedio (Sessione 2). È la vista **lato giocatore**: mostra la
-> fortezza e i suoi settori, **NON** le informazioni segrete (tunnel di
-> fuga, posizioni delle imboscate, meccanismi nascosti).
-
-Versione giocatore della **MAPPA 2 / Fortezza** (master:
-`Mappe/Atlante-Hammerfist-Mappe-COMPLETE.md` MAPPA 2A, e
-`Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`). **Da stampare privando
-la mappa DM di**: il tunnel segreto dei Passaggi Antichi (statua del re
-spingibile — MAPPA 3X), le posizioni delle imboscate Bugbear (MAPPA
-3Z), e ogni annotazione tattica nemica.
 
 **Cosa mostra al giocatore** (sicuro da rivelare):
 - Le **mura esterne** e i **bastioni centrali** (dove sta Re Thorek).
@@ -480,6 +419,101 @@ spingibile — MAPPA 3X), le posizioni delle imboscate Bugbear (MAPPA
 - Le **torri** con le baliste amiche.
 - Il **cancello principale** e il ponte.
 - La montagna a nord (senza rivelare cosa nasconde).
+
+
+
+---
+
+# PAGINA DM — non stampare, non dare ai giocatori
+
+> Qui stanno le note che prima erano dentro gli handout: quando darli, marche
+> di canone, nomi dei PG reali, segreti della mappa. Le regole degli handout
+> sopra non cambiano. Le regole di Dara sugli incantesimi sono quelle di sopra.
+
+## Handout 0
+> **Quando darlo**: in apertura della Sessione 1, dopo che la sera del
+> duello i giocatori hanno scelto le gemme e ricevuto le schede
+> (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`,
+> Scena 13-bis). Fino al 30/11 il flashback era presentato come una visione
+> della Corona `[CANONE — DM 2026-10-21]`; dal 30/11 è il salto del Rubino:
+> l'ultimo fuoco della pietra si divide in sei gemme, e l'essenza di ogni PG
+> entra nel corpo del nano della gemma che ha scelto `[CANONE — DM 2026-11-30]`.
+> Il box della visione non si legge più: i testi della caduta, delle gemme e
+> dei corpi nuovi sono nella Scena 13-bis.
+
+
+> **Nota DM (non da dare)**
+> - **Dove sta nel tempo.** Fra il salto della sera del duello (`ARC07-DEF-4`,
+>   Scena 13-bis) e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
+>   `[CANONE — DM 2026-11-30]`.
+>   Per il mondo lo strappo dura un istante; per il tavolo dura le tre
+>   serate dei pregen. Il tempo è auto-coerente (`ARC07-DEF-5` §6, «è già
+>   accaduto così»): quello che il tavolo fa con i pregen è quello che è
+>   accaduto, e gli esiti restano aperti finché non si giocano. Si esce
+>   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
+>   `ARC08-11-PONTE-ARRIVO.md` §3.
+> - **La Mente Vuota di Thorik non blocca la visione**, perché la visione
+>   viene dalla Corona stessa `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.
+>   <!-- storico -->Fino al 2026-11-04 era una proposta in attesa del DM; confermata con la card «Dopo la battaglia» di P16 (plans/esperimenti/p16-inferred-2026-11-04/ARC08-DECISIONI.md).<!-- /storico -->
+> - **Chi gioca chi.** Proposta: Borin a chi gioca Thorik, Harbek
+>   Runaforte a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
+>   Artemis. Ognuno resta vicino al ruolo che sa già giocare.
+> - **I nomi che si somigliano** (Thorek e Thorik; Dara e Dana) sono
+>   canone e non si cambiano. Al tavolo e nei box il re è «il Re» o «Thorek
+>   Hammerfist», Dana è «la Madre Superiora», il pregen è «Runaforte».
+> - **La posta, in numeri**, sta in `ARC08-10-ESITI-E-CONTINGENZE.md` §5:
+>   non va data ai giocatori. Se il tavolo non vuole i pregen, vale il
+>   ripiego dello stesso file, §5.5.
+
+## Handout 1-4b
+> **Quando darli**: ogni giocatore riceve scheda e carta del suo pregen insieme.
+> La carta dice per ogni potere cosa vale nella battaglia campale
+> (`ARC08-18`).
+
+> Dara: la scheda originale non elenca gli incantesimi. Un ranger di 8° con
+> Saggezza 14 ne ha due di 1° e uno di 2° al giorno, al 4° livello
+> d'incantatore, scelti dalla lista del ranger dell'SRD 3.5: due per
+> l'avvistamento e uno per l'arco, la versione più forte di una cecchina.
+
+> Yrsa, Attacco Poderoso: la riga usa la regola 3.5 per un'arma a una mano
+> (SRD Power Attack); la scheda è PF1e, vedi le scelte per Jfs nel rapporto.
+
+## Handout 5
+> **Quando darlo**: alla **Cerimonia delle 100 Asce**, Atto 3 (Day 21),
+> quando Re Thorek riconosce i 4 PG. Un handout fisico per ciascun PG
+> reale (Thorik, Tordek, Artemis, Hella).
+
+
+> Dettagli del canone: effetto fissato dal DM il 2026-10-18 (`ARC08-10-ESITI-E-CONTINGENZE.md` §6.2);
+> è così che Sorella Maewen riconoscerà Tordek in ARC-09.
+> **Prompt immagine** (per generare l'handout): *"Una runa circolare di
+> pietra basaltica scura, 5 cm, incisa con martello e incudine nani in
+> oro opaco, appesa a un cordone di cuoio; luce calda di forgia, sfondo
+> nero, stile cimelio sacro."*
+
+## Handout 6
+> **Quando darlo**: alla Cerimonia (Atto 2 / Atto 4), per farlo recitare
+> ai giocatori a voce se lo desiderano. È il rito funebre nanico.
+
+
+*(210 caduti = 118 a Hammerfist + 92 nei mesi precedenti + 9 a Drellin's
+Ferry, caduti accanto a Thorik nell'Arco 00. Fonte:
+`Cerimonia-delle-100-Asce.md` §1.1 — NON modificare.)*
+
+## Handout 7
+> **Quando darlo**: quando i giocatori (pregen) prendono posizione per
+> l'assedio (Sessione 2). È la vista **lato giocatore**: mostra la
+> fortezza e i suoi settori, **NON** le informazioni segrete (tunnel di
+> fuga, posizioni delle imboscate, meccanismi nascosti).
+
+
+Versione giocatore della **MAPPA 2 / Fortezza** (master:
+`Mappe/Atlante-Hammerfist-Mappe-COMPLETE.md` MAPPA 2A, e
+`Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`). **Da stampare privando
+la mappa DM di**: il tunnel segreto dei Passaggi Antichi (statua del re
+spingibile — MAPPA 3X), le posizioni delle imboscate Bugbear (MAPPA
+3Z), e ogni annotazione tattica nemica.
+
 
 > **Nota DM**: usa la MAPPA 2A del master per la tua copia completa; per
 > l'handout, esporta/ridisegna solo gli elementi sopra. L'immagine

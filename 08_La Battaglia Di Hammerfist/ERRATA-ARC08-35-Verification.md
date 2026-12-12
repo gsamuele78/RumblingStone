@@ -101,10 +101,11 @@ tavolo (D6: i giocatori le usano direttamente):
 | **Harbek Runaforte** | Chierico 9/Sacerdote delle Rune 3 | 12 | Domini Protezione/Terra (card 2026-11-19), LI 12, slot 6/8/7/6/5/5/4, incantesimi coerenti col livello effettivo di incantatore (2026-12-12) |
 | **Nala Cantapietre** | Bardo 8/Spia Maestra 4 | 12 | Ispirare Coraggio +2, Attacco Furtivo +1d6 (Spymaster 4, corretto il 2026-11-19), *Velocità* al 3° liv coerenti; *Suggestione* è di 2° per il bardo (SRD), CD 16; conosciuti 6/4/4/3 (tabella bardo SRD), il terzo di 3° è INFERRED; attacco +13/+8 (BAB +8) |
 | **Ragnhild Mantoferro** | Maga Invocatrice 10/Maestra del Sapere 3 | 13 | LI 13, slot 5/7/8/7/6/5/4/3: lo specialista ha un slot in più per livello anche allo 0° (SRD), quindi 5 trucchetti; CA 18, 84 pf; arma: bastone ferrato non magico; ricchezza circa 86.000 su 110.000 con polvere di diamante da 250 mo e perla da 100 mo; l'8° slot di 2° viene dal segreto «More newfound arcana» (SRD, livello + Int 10) |
-| **Yrsa Portastendardo** | Cavaliera 12 (PF1e, Ordine del Drago) | 12 | CA 32 = 10 + 12 armatura completa +3 (+9 PF1e) + 5 scudo pesante d'acciaio +2 con Scudo Focalizzato + 1 Des + 2 deviazione + 2 naturale; SRD 3.5 darebbe 31; Sfida +18 danni (12 più 6 razza preferita, INFERRED); attacco +23/+18/+13 |
+| **Yrsa Portastendardo** | Cavaliera 12 (PF1e, Ordine del Drago) | 12 | CA 32 = 10 + 12 armatura completa +3 (+9 PF1e) + 5 scudo pesante d'acciaio +2 con Scudo Focalizzato + 1 Des + 2 deviazione + 2 naturale; SRD 3.5 darebbe 31; Sfida +18 danni (12 più 6 classe preferita, INFERRED); attacco +23/+18/+13 |
 
 **Nessun 5e-ismo** nelle schede (verifica `grep`: 0 occorrenze di azione
-bonus/vantaggio/reazione/CMB). Le rese "abilità principali" sono
+bonus/vantaggio/reazione). Su CMB: le cinque schede 3.5 non ne hanno; Yrsa è
+PF1e e riporta BMC e DMC come da PRD, che è il suo sistema. Le rese "abilità principali" sono
 semplificazioni da tavolo, non statblock completi — coerente con lo
 scopo (stampa e gioco immediato).
 
