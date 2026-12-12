@@ -3098,8 +3098,8 @@ L'artefatto che stringe al petto è in **Appendice B**.
 > **Il percorso dell'atto.** Dal primo ariete al ritorno. Le mura, il drago che
 > cala sul cortile, il rito all'incudine, la luce del Rubino.
 >
-> 🛑 **Dove si ferma una serata**: per chi gioca l'arco da capo, la prima serata si ferma al primo box della Scena 10,
-> e il resto dell'atto è della sessione dopo. Un gruppo che riprende a metà
+> 🛑 **Dove si ferma una serata**: per chi gioca l'arco da capo, la serata di lunedì 14/12 prosegue oltre il primo box della Scena 10
+> fino al Salto del Rubino `[CANONE — DM 2026-12-12, scelta di Jfs su card]`; il primo ariete resta il punto dove si può chiudere prima. Un gruppo che riprende a metà
 > si ferma dove dice la regia della sua serata, sul suo ramo di gruppo
 > `[CANONE — DM 2026-11-27, serata-30-11 n. 14]`.
 

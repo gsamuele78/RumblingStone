@@ -17,8 +17,9 @@ li decide la Sala:
 2. **La resurrezione di Hella**, `DEF-3` per intero: il rito, i tre Doni, la
    Custode delle Radici, il risveglio, Durik che si lega a lei.
 3. **Mille anni fa, fino all'alba**, `DEF-4` dall'arrivo alla notte: la targa, Durin, Re Thorek I, l'orologio
-   della notte, Balvar, Zog'tar. **Ci si ferma al primo ariete sulle mura.**
-   Il duello con Skullcrusher e il Rituale 4 sono della sessione dopo.
+   della notte, Balvar, Zog'tar. **Dopo il primo ariete una pausa**, poi le mura, il duello con Skullcrusher,
+   il Rituale e il Salto del Rubino, con le scelte di chi gioca: la serata
+   finisce lì.
 
 <!-- storico -->
 **Decisioni del DM prese il 2026-09-24** *(valgono per questo booklet)*:

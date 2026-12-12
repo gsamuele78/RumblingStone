@@ -5425,3 +5425,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Temi:** mappa-m7b argani fosse cortile-interno discesa-drago griglia
 - **Origine:** thread «Fare la tattica del re e chiarire il salto» (R-225), lettura a freddo di DEF-4
 - **Testo:** La mappa M7-B del cortile interno porta fosse, argani e Durik in griglia (fosse C-E 9-11, T-V 9-11, N-P 14-16; argani D10, U10, O15; Durik U16) in DEF-4 App. D, nel master delle mappe, nel contratto JSON e negli SVG; la legenda dice «quota = 19,5 m - 6,5 m x vittorie (13 / 6,5 / a terra)». Misure: validate_maps ok (73 SVG, 47 master), qualità del cortile 98, pytest sulle mappe 230 passed. Limiti aperti: 🏗 vale gru e argano (ambiguo); anello M15 e baliste B1-B3 senza simbolo; balista «a 12 m» non decisa (card solo se tocca lunedì); il PNG tracciato è un artefatto locale.
+
+### MS-0452 · 2026-12-12 · R-225: la serata di lunedì finisce dopo il Salto del Rubino
+
+- **Data:** 2026-12-12
+- **PR:** #888
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** serata-lunedi stop salto-del-rubino regia durata pausa primo-ariete
+- **Origine:** scelta di Jfs su card del 12/12 (17:29 UTC): «Sposto lo stop dopo il Salto» (scartate: resta al primo ariete, che era la consigliata; taglio degli Atti I-III).
+- **Testo:** la regia della serata di resurrezione non si ferma più al primo ariete: lì c'è una pausa di quindici minuti, poi la Scena 10 (15 min) e la regia di `sessione-duello-e-rubino` (Atti 0-IV, 145 min, 195 nella colonna «intera») fino al Salto del Rubino e alle scelte di chi gioca. Totale circa 7 h 35 (8 h 25 con la colonna «intera»), contro 4 h 40 fino al primo ariete. Pause vere dopo l'Atto II e prima dell'Atto V; il primo ariete resta l'unico punto dove si spezza senza perdere nulla. Toccati: regia §0 e IV.7, Decisione S1, 00-INTRO punto 3, DEF-4 «Dove si ferma una serata».
+- **Verifica:** booklet rigenerati con `build_booklet_html.py --format both`; vedi i controlli della PR.
+- **Questioni aperte:** il passaggio dal primo ariete al booklet del duello assume la continuità con la serata del 20/11 (Atto 0, «Dove siamo»): da leggere a freddo prima della stampa. DEF-4 r.100 («Ci si ferma sull'esito del duello… circa tre ore») riguarda la sessione del duello da sola. Soglia di fuga 112 (card di Jfs 17:32): applicata in una PR a parte.
