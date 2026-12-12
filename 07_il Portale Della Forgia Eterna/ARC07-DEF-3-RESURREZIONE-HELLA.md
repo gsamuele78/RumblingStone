@@ -1644,7 +1644,7 @@ quell'armatura naturale non si somma al +3 della Collana, e vale la più alta.
 FOR: i Guanti della Forza dell'Orco +2 si fondono nella forma e non funzionano
 (SRD, *Alter Self*: l'equipaggiamento resta indossato solo se la nuova forma può
 indossarlo, altrimenti si fonde e diventa non funzionante; un Treant non ha mani).
-Quindi FOR 14 (base, `PG/schede/hella.yaml`) + 8 del canone = **22**, mod **+6**.
+Quindi FOR 14 (base, dalla scheda di Hella) + 8 del canone = **22**, mod **+6**.
 Colpire 10 + 6 − 2 = **+14**, Lotta 10 + 8 + 6 = **+24**, CA 10 − 2 + 0 + 13 =
 **21**. Travolgere (SRD, *Trample*): 2d6 + 1,5 × 6 = 2d6+9, CD 10 + 6 (½ di 13 DV) + 6 =
 **22**. La velocità è quella del Treant SRD, 9 m.

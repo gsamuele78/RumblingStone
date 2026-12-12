@@ -66,6 +66,8 @@ non si fonde nel corpo nuovo.
 | **Avatar della Radice** | 1 volta al giorno, azione standard: diventi un **Ibrido Treant Enorme** per 10 round. +8 FOR, portata estesa, schianti: CA 21, 2 schianti +14 (2d6+6), portata 4,5 m, travolgere 2d6+9 (Riflessi CD 22); l'equipaggiamento si fonde, Guanti +2 compresi (il loro +2 FOR non c'è), la Collana no `[CANONE — DM 2026-10-18]; FOR 14+8 = 22: vedi DEF-3 A.3]`. ⚠ Non SRD: la taglia sale di due categorie col solo +8 FOR. Torna all'alba |
 | **Evocazione dei Guardiani** | 3 volte al giorno, azione standard, un seme per volta. Semi I e II: un **Treant di Adamantio**, per **1 ora**. Seme III: **Durik**, se è stato distrutto: torna subito, per un'ora, e all'alba è di nuovo intero. I semi usati tornano all'alba |
 
+<!-- nuova-pagina -->
+
 ```statblocco
 nome: Treant di Adamantio (evocato)
 gs: —
