@@ -1526,12 +1526,26 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [ ] il leone fantasma si giudica e un GS sbagliato diventa violazione · `python3 -m pytest -q scripts/tests/test_fantasma_su_animale.py`
 
-- [ ] **R-261** I non verificabili del Bestiario: gli attacchi naturali del mezzo-immondo si sommano a quelli della base
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-12 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); classificazione delle 38 voci di `numero.danno` mandata al coordinatore il 12/12 · Budget: 15 · Milestone: v1.2.0
+- [x] **R-261** I non verificabili del Bestiario: gli attacchi naturali del mezzo-immondo si sommano a quelli della base
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-12 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); classificazione delle 38 voci di `numero.danno` mandata al coordinatore il 12/12 · Budget: 15 · Milestone: v1.2.0 · Visto: #871 · 20a3f7bb · 2026-12-12 · azione piano
   - Chiusura: una scheda con la base SRD dichiarata e il modello mezzo-immondo (Half-Fiend) si giudica sugli attacchi naturali: due artigli e un morso con il dado della sua taglia, o quello della base se è più grande (SRD, «Half-Fiend», tabella «Half-Fiend Damage»: Medio morso 1d6, artiglio 1d4). Il dato sta in `[gs.modelli_gs]` (`attacchi_medio`), vale solo per taglia Media; il mezzo-immondo si riconosce anche scritto in forme diverse nello stesso nome (`forme_equivalenti`).
   - Misura: `python3 scripts/verifica_scheda.py Bestiario --json` contro main (42ccaea0): non verificabili 103 → 100 voci, violazioni 0 prima e dopo, verificate sul libro 21 → 21; con l'artiglio a 1d6 la scheda dà una violazione.
   - Criteri:
     - [ ] gli attacchi del segugio infernale mezzo-immondo si giudicano e un dado sbagliato diventa violazione · `python3 -m pytest -q scripts/tests/test_mezzoimmondo_attacchi.py`
+
+- [ ] **R-263** La baseline degli INFERRED aperti sale da 47 a 58, con i marcatori elencati
+  - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-12 · Fonte: coordinatore 12/12 05:40 (la #778, nodo R-226, aspetta questo controllo) · Budget: 10 · Milestone: continuo
+  - Chiusura: `docs/audit/inferred-baseline.json` dice 58, tanti quanti gli [INFERRED] aperti dei documenti vivi, e `python3 scripts/inventory_inferred.py --check` esce 0. Gli 11 in più sono tutti dichiarati con domanda e base (ADR-0109): cerchio-druid7:3, rethmar-city-guard:3, rethmar-militia:3 e arcimago-circolo-otto:4 (#803, la razza che la fonte non scrive); bugbear-assassino:28, drow-assassina:25, rurik-gorunn:28, abbathor:26 e vreek:28 (#824, righe «Requisito speciale»); hobgoblin-captain:5 e arci-druido-circolo:5 (#825). Le tre PR li avevano aggiunti senza aggiornare la baseline; il ratchet non l'ha fermata perché il passo di `ci.yml` (riga 250) ha `continue-on-error: true` (canale testing, ADR-0088).
+  - Misura: `python3 scripts/inventory_inferred.py --check` su main (2baf91a4): «58 contro baseline 47 (+11)», esce 1; con la baseline a 58 esce 0.
+  - Criteri:
+    - [ ] il ratchet degli INFERRED esce 0 con 58 aperti · `python3 scripts/inventory_inferred.py --check`
+
+- [ ] **R-262** I non verificabili del Bestiario: il colpo senz'armi e la raffica di colpi del monaco
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-12 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); classificazione delle 38 voci di `numero.danno`, gruppo B, coordinatore 12/12 05:27 («la tua prossima PR sul danno ha la precedenza») · Budget: 15 · Milestone: v1.2.0
+  - Chiusura: il colpo senz'armi di un monaco e la sua raffica di colpi si giudicano: il dado viene dal livello da monaco scritto nel tipo («Monaco 9 / Chierico 2», «Monk 7») secondo la tabella del monaco dell'SRD per taglia Media (1d6 fino al 3°, 1d8 al 4°-7°, 1d10 all'8°-11°, 2d6 al 12°-15°, 2d8 al 16°-19°, 2d10 al 20°), scalato per taglia; il bonus è la Forza intera più il potenziamento dei pugni solo se la scheda lo nomina (amuleto dei pugni potenti). Un livello da monaco non leggibile resta non verificabile.
+  - Misura: `python3 scripts/verifica_scheda.py Bestiario --json` contro main (2baf91a4): non verificabili 100 → 97 voci, violazioni 0 prima e dopo, verificate sul libro 21 → 21; con il dado o la Forza sbagliati la scheda dà una violazione.
+  - Criteri:
+    - [ ] il colpo senz'armi del monaco si giudica e un dado o una Forza sbagliati diventano violazione · `python3 -m pytest -q scripts/tests/test_colpo_del_monaco.py`
 
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
