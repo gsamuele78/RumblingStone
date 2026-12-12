@@ -208,10 +208,8 @@ Scena 7, Scena 8, §7. Il resto si legge quando arriva.
   §6) e nessuna leva vale.
 - Le **quattro schede** coi punti ferita e gli incantesimi rimasti dalla
   Sessione 1: la notte fra le due serate è passata, e i pregen hanno
-  recuperato tutto (libretto §8). Le pozioni spese restano spese. Ragnhild
-  e Yrsa non hanno ancora la scheda da tavolo né le carte in `ARC08-15`: si
-  offrono ai giocatori solo se il DM ha stampato le loro schede da
-  `ARC08-02` §3.
+  recuperato tutto (libretto §8). Le pozioni spese restano spese. Anche
+  Ragnhild e Yrsa hanno la scheda da tavolo e le carte in `ARC08-15`.
 - Il **libretto** (`ARC08-18`): stasera si spiegano il morale (§6), la notte
   (§8), i modi di gioco (§9) e «Chi tiene cosa» (§1), più la breccia (§7) e
   le macchine (§7-bis). Il mazzo, le carte e la ferocia sono del DM
@@ -618,10 +616,11 @@ un'azione, e in un round se ne spende al più uno.
   L'azione di movimento in più lascia le cifre di oggi: chi la spende per
   arrivare sul comandante attacca una volta sola in quel turno.
 
-Nell'assedio i veterani tengono le Mura e la Torre Est. Yrsa sulle Mura
-tiene la fronte più lunga, e lo stendardo lo vedono tutti; Ragnhild sulla
-Torre Est sta sopra la rampa dove sale Grimjaw quando le tacche e i reparti
-sono pari (Scena 4, la carta del round 1).
+Nell'assedio i veterani tengono le Mura e la Torre Est. Se mancano Harbek e
+Nala, Ragnhild sulle Mura tiene la fronte più lunga; Yrsa sulla Torre Est,
+con lo stendardo che tutti vedono, sta sopra la rampa dove sale Grimjaw
+quando le tacche e i reparti sono pari (Scena 4, la carta del round 1)
+`[CANONE — DM 2026-11-25, card «tabella Manca»]`.
 
 Il **bianco** si tira contro **22 + AU** del nemico: 34 gli hobgoblin, 30 i
 guerrieri, 31 gli orchi e i lupi, all'orda feroce. Con l'orda terrificante

@@ -673,7 +673,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **142** | |
 | **CA** | **26** | 10 + 10 Armatura Completa Nanica +2 + 3 Scudo Pesante +1 + 1 Des + 1 Schivare + 1 Schivare da Campione Nanico. Contatto 13, colto alla sprovvista 26 |
 | **Iniziativa** | +1 | Des +1 |
-| **Velocità** | 6m | |
+| **Velocità** | 6 m | |
 | **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
 | **Attacco Base** | +13 | Lotta +18 |
 | **Attacco Melee**| **+21/+16/+11** | *Martello da Guerra degli Avi +2* (1d8+9, critico x3) |
@@ -704,13 +704,13 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **102** | |
 | **CA** | **21** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 naturale. Contatto 15, colto alla sprovvista 16 |
 | **Iniziativa** | +4 | Des +4 |
-| **Velocità** | 6m | Ignori terreno difficile in montagna |
-| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
+| **Velocità** | 6 m | Ignori terreno difficile in montagna |
+| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | Tempra e Volontà aperte: vedi la «Verifica 3.5» di Dara in `ARC08-01` App. E |
 | **Attacco Base** | +11 | Lotta +14 |
 | **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −2 per ogni incremento in più; le Frecce +2 non si sommano al +3 dell'arco |
 | **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
 
-**Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale: senza, le CD per contare l'orda salgono di 10.
+**Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.
 **Lingue:** Comune, Nanico, Gigante.
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
@@ -736,7 +736,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **114** | |
 | **CA** | **22** | 10 + 8 Armatura a Bande +2 + 3 Scudo Pesante +1 + 1 Des. Contatto 11, colto alla sprovvista 21 |
 | **Iniziativa** | +1 | Des +1 |
-| **Velocità** | 6m | |
+| **Velocità** | 6 m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 | Lotta +11 |
 | **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5, critico x3) |
@@ -770,7 +770,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **90** | |
 | **CA** | **20** | 10 + 4 Armatura di Cuoio +2 + 4 Des + 1 naturale + 1 Schivare. Contatto 15, colto alla sprovvista 15 |
 | **Iniziativa** | +4 | Des +4 |
-| **Velocità** | 6m | |
+| **Velocità** | 6 m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
 | **Attacco Base** | +8 | Lotta +10 |
 | **Attacco Melee** | **+13/+8** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
@@ -808,7 +808,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **84** | |
 | **CA** | **18** | 10 + 4 Bracciali dell'Armatura +4 + 2 Anello di Protezione +2 + 2 Des. Contatto 14, colto alla sprovvista 16 |
 | **Iniziativa** | +6 | Des +2, Iniziativa Migliorata +4 |
-| **Velocità** | 6m | |
+| **Velocità** | 6 m | |
 | **TS** | Temp **+11**, Rifl **+9**, Vol **+14** | +2 contro incantesimi e veleni (Mantello della Resistenza +3 incluso in tutti e tre) |
 | **Attacco Base** | +6 | Lotta +5 |
 | **Attacco Melee** | **+5/+0** | *bastone ferrato* non magico (1d6−1) |

@@ -799,7 +799,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 26 (+1 Des, +10 armatura, +3 scudo, +1 schivare, +1 schivare da Campione Nanico), contatto 13, colto alla sprovvista 26 (Schivare Prodigioso del Campione Nanico al 2° livello, il Difensore Nanico dell'SRD: i bonus di schivare restano)
 **PF:** 142 (10d10+3d12+68)
 **TS:** Tempra +15, Riflessi +5, Volontà +8
-**Velocità:** 6m
+**Velocità:** 6 m
 **Attacco Base:** +13; 
 **Lotta:** +18 (BAB 13 + For 5; taglia media, +0)
 **Attacco:** *Martello da Guerra degli Avi +2* +21 in mischia (1d8+9/x3)
@@ -840,7 +840,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Sensi:** Scurovisione 18m; Ascoltare +18, Osservare +18
 **CA:** 21 (+5 armatura, +4 Des, +1 schivare, +1 naturale `[INFERRED — da dove viene la naturale?; base: nessuna fonte del repo; scelta DM aperta]`), contatto 15, colto alla sprovvista 16
 **PF:** 102 (12d8+48)
-**TS:** Tempra +12, Riflessi +14, Volontà +9
+**TS:** Tempra +12, Riflessi +14, Volontà +9 (Tempra e Volontà aperte: vedi la «Verifica 3.5» sotto)
 **Velocità:** 6 m (scelta del DM per i pregen nani: il foglio non ne scrive un'altra)
 **Attacco Base:** +11; 
 **Lotta:** +14
@@ -849,7 +849,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni) [PF1e: Ranger, Favored Enemy; SRD 3.5 dà +2 solo ai danni e ad Ascoltare, Osservare, Percepire Intenzioni, Sopravvivenza, Bluff: lettura PF1e scelta dal DM, 2026-11-25], Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo) [Private source], Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
 **Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) `[INFERRED — Quale talento occupa lo spazio generale che Resistenza Fisica lasciava libero?; base: Resistenza Fisica è l'Endurance che il Ranger riceve gratis al 3° (SRD), quindi «Resistenza Fisica» e «Endurance» scritti insieme erano lo stesso talento due volte; Tiro Lontano non cambia nessun numero della scheda; scelta DM aperta]`. Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Schivare, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
-**Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
+**Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
 
@@ -867,6 +867,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > PF1e: il ranger del 12° ha nove talenti (sei di livello e tre di stile), e i suoi sei ci stanno: in PF1e la scheda è legale. Il terzo nemico prescelto e i
 > bonus +6/+4/+2 vengono dall'Esploratrice dei Picchi, classe non dell'SRD
 > [Private source — classe della campagna]. Restano come la scheda li dà.
+> Tiri salvezza: `[INFERRED — i tiri salvezza di Tempra e Volontà di Dara, come sono scritti, tornano con la progressione dell'Esploratrice dei Picchi?; base: il ranger con le basi dell'SRD e la classe di prestigio, che non è nell'SRD e non sta nel repo, non li danno; i Riflessi tornano]`.
 > Il bonus vale a colpire e ai danni: è la lettura di PF1e (Ranger, Favored
 > Enemy), ⚠️ non SRD 3.5, che lo dà ai danni e a cinque abilità e non ai
 > tiri per colpire (ADR-0118). Fra le letture legali il DM tiene la più
@@ -891,7 +892,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **PF:** 114 (12d8+60)
 **TS:** Tempra +14, Riflessi +5, Volontà +17 (Chierico 9 SRD: Tempra buona 6, Riflessi scarsa 3, Volontà buona 6; Runecaster 3 [INFERRED: buona Tempra e Volontà +3, scarsa Riflessi +1]; Cos +5, Des +1, Sag +6, Volontà di Ferro +2)
 **Caratteristiche:** For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 (For e Cos, Cos con *Amuleto della Salute +2*)
-**Velocità:** 6m
+**Velocità:** 6 m
 **Attacco Base:** +8 [INFERRED: Runecaster 3 non in cache; Chierico 9 SRD = +6]; 
 **Lotta:** +11
 **Attacco:** *Martello da Guerra Sacro +2* +13/+8 in mischia (1d8+5)
@@ -936,7 +937,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > equivalente; sarebbe un chierico con il talento *Inscribe Magical Tattoo*.
 
 **Momenti Eroici Consigliati:**
-- Salvare Re Thorek dal soffio del drago con Guarire
+- Salvare Re Thorek dal soffio del drago con *Guarigione*
 - Attivare le antiche rune difensive della montagna
 - Duello teologico contro i preti hobgoblin draconici
 
@@ -956,7 +957,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Base:** +8 [INFERRED: Spia Maestra 4 non in cache; Bardo 8 SRD = +6]; 
 **Lotta:** +10
 **Attacco:** *Stocco Affilato +1* +13/+8 in mischia (1d6+3/15-20)
-**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi) `[INFERRED — esiste il Canto di Guerra Nanico di Nala?; base: assente dall'SRD; presente in ARC08-15 (carta di Nala) e in ARC08-02 r.796 senza fonte]`, Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
+**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi) `[INFERRED — esiste il Canto di Guerra Nanico di Nala?; base: assente dall'SRD; presente in ARC08-15 (carta di Nala) e in ARC08-02 r.796 senza fonte]` (due bonus morali non si sommano, SRD: finché il DM non decide vale il più alto, a meno che il Canto sia senza tipo), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
 *   3° (CD 17): *Velocità*, *Dissolvi Magie*, *Immagine Maggiore* `[INFERRED — Quale terzo incantesimo di 3° conosce Nala?; base: tabella Bard Spells Known SRD (3 conosciuti di 3° all'8° livello) e lista Brd 3 SRD: Immagine Maggiore, per una spia che inganna con le illusioni]`
 *   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Suggestione* (Brd 2, SRD)
@@ -1007,7 +1008,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 18 (+2 Des, +4 bracciali, +2 deviazione), contatto 14, colto alla sprovvista 16
 **PF:** 84 (13d4+52)
 **TS:** Tempra +11, Riflessi +9, Volontà +14 (+2 contro incantesimi e veleni; Tempra verificata: Mago 10 scarsa 3 + Maestra 3 scarsa 1 + Cos +4 + Mantello +3; Riflessi: Mago 3 + Maestra 1 + Des +2 + Mantello +3; Volontà: Mago 7 + Maestra 3 + Sag +1 + Mantello +3)
-**Velocità:** 6m
+**Velocità:** 6 m
 **Attacco Base:** +6;
 **Lotta:** +5
 **Attacco:** *bastone ferrato* non magico +5 in mischia (1d6−1)
@@ -3093,7 +3094,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **142** | |
 | **CA** | **26** | 10 + 10 Armatura Completa Nanica +2 + 3 Scudo Pesante +1 + 1 Des + 1 Schivare + 1 Schivare da Campione Nanico. Contatto 13, colto alla sprovvista 26 |
 | **Iniziativa** | +1 | Des +1 |
-| **Velocità** | 6m | |
+| **Velocità** | 6 m | |
 | **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
 | **Attacco Base** | +13 | Lotta +18 |
 | **Attacco Melee**| **+21/+16/+11** | *Martello da Guerra degli Avi +2* (1d8+9, critico x3) |
@@ -3107,6 +3108,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Abilità e Lingue:** sono nella scheda dell'Appendice E e in `ARC08-15`; qui non si ripetono.
 **Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una).
 
 ---
@@ -3123,8 +3125,8 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **102** | |
 | **CA** | **21** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 naturale. Contatto 15, colto alla sprovvista 16 |
 | **Iniziativa** | +4 | Des +4 |
-| **Velocità** | 6m | Ignori terreno difficile in montagna |
-| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
+| **Velocità** | 6 m | Ignori terreno difficile in montagna |
+| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | Tempra e Volontà aperte: vedi la «Verifica 3.5» di Dara in App. E |
 | **Attacco Base** | +11 | Lotta +14 |
 | **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −2 per ogni incremento in più; le Frecce +2 non si sommano al +3 dell'arco |
 | **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
@@ -3138,6 +3140,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18m per 1 round.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Abilità e Lingue:** sono nella scheda dell'Appendice E e in `ARC08-15`; qui non si ripetono.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
 
 ---
@@ -3154,7 +3157,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **114** | |
 | **CA** | **22** | 10 + 8 Armatura a Bande +2 + 3 Scudo Pesante +1 + 1 Des. Contatto 11, colto alla sprovvista 21 |
 | **Iniziativa** | +1 | Des +1 |
-| **Velocità** | 6m | |
+| **Velocità** | 6 m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 | Lotta +11 |
 | **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5, critico x3) |
@@ -3171,6 +3174,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Abilità e Lingue:** sono nella scheda dell'Appendice E e in `ARC08-15`; qui non si ripetono.
 **Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*), due dosi di polvere di diamante da 250 mo (*pelle di pietra*), un diamante da 5.000 mo (*rianimare morti*).
 
 ---
@@ -3187,7 +3191,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **90** | |
 | **CA** | **20** | 10 + 4 Armatura di Cuoio +2 + 4 Des + 1 naturale + 1 Schivare. Contatto 15, colto alla sprovvista 15 |
 | **Iniziativa** | +4 | Des +4 |
-| **Velocità** | 6m | |
+| **Velocità** | 6 m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
 | **Attacco Base** | +8 | Lotta +10 |
 | **Attacco Melee** | **+13/+8** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
@@ -3208,6 +3212,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Abilità e Lingue:** sono nella scheda dell'Appendice E e in `ARC08-15`; qui non si ripetono.
 **Equipaggiamento:** *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*.
 
 ---
@@ -3224,7 +3229,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **84** | |
 | **CA** | **18** | 10 + 4 Bracciali dell'Armatura +4 + 2 Anello di Protezione +2 + 2 Des. Contatto 14, colto alla sprovvista 16 |
 | **Iniziativa** | +6 | Des +2, Iniziativa Migliorata +4 |
-| **Velocità** | 6m | |
+| **Velocità** | 6 m | |
 | **TS** | Temp **+11**, Rifl **+9**, Vol **+14** | +2 contro incantesimi e veleni; Mantello della Resistenza +3 incluso |
 | **Attacco Base** | +6 | Lotta +5 |
 | **Attacco Melee** | **+5/+0** | *bastone ferrato* non magico (1d6−1) |
