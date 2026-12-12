@@ -4060,7 +4060,7 @@ di scheda)*<!-- /storico -->. È una scena, non una riga di scheda: l'ascia rest
 > anni si fa sentire senza che nessuno l'abbia interrogata. Nel cortile nessuno
 > guarda le armi.*
 
-- **AEGIS FANG (Ego 14, 20 da questo momento, servo del popolo nanico prima che del portatore):**
+- **AEGIS FANG (Ego 14, servo del popolo nanico prima che del portatore):**
   *«Ho visto. Non chiedo più.»* — se al rito di DEF-3 Thorik **ha donato**.
 - **AEGIS FANG:** *«Ho visto anche cosa non hai dato.»* — se **ha rifiutato**.
   L'ascia non lo abbandona: lo **guarda**, e il giudizio finisce la prima volta
@@ -4121,7 +4121,7 @@ non dal ritorno, e non aspetta che la Corona sia completa.
   si somma: qui arriva **solo la metà che potenzia**.
 - **Il Manto di Pietra e Spirito NON è di questo rituale**, e il giocatore lo
   sa: è sulla sua scheda dal **Rituale 3**, riga «Rit. 3», *Mente Vuota*
-  permanente e RD 5/epico e malvagio (D7). La riga della matrice che lo dava qui era una
+  permanente e RD 5/epico. La riga della matrice che lo dava qui era una
   mappatura vecchia, ed è stata corretta.
 
 #### Momento 5 — il torque del re `[CANONE — DM 2026-10-11]`
