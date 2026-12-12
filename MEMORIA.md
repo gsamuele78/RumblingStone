@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-224, i linguaggi automatici PF1e | R-224: il plugin `pf1e` ha i linguaggi automatici delle sette razze del Core e il Druidico del druido, dal PRD; `verifica_scheda` li giudica come nel 3.5. Diff… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-223, la velocità a terra PF1e | R-223: il plugin `pf1e` ha la velocità dal PRD (sette razze del Core, armature con categoria, tabella «Base Speed», barbaro, monaco) e `creature_base.toml` por… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: `state_apply.py --check` nel passo dei verificatori salta la guardia del… | in corso: PR non unita |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: i 17 verificatori fuori da CI e dal registro girano nel job… | in corso: PR non unita |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-217, le armi dei manuali PF1e | R-217: `verifica_scheda` giudica dado e critico delle 198 armi di `armi_manuali.toml` (nome inglese del PRD; il Core vince sui nomi uguali). L'estrattore scriv… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-216, la ricchezza PF1e | R-216: `verifica_scheda` giudica la ricchezza di una scheda PF1e contro la Tabella 14-9 del PRD, con la colonna «PNG base» per chi ha solo classi da PNG e «ero… |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-057: l'intestazione di TRASVERSALE diceva ~98% e «restano due voci: T9-bis» m… | ✅ `grep -n "T9-bis"` sul piano non dà più «restano»; l'intestazione non dice più «restano due voci» |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-173: nodo aperto per la tattica del re Thorek I contro Skullcrusher (ARC07-DE… | in corso: PR non aperta, master non toccato da questo lotto |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-186: `catena_agenti.py --misura` separa richiamo (0,72) e precisione (0,90) e… | 🟡 in PR; MS-0376 |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-081: `scripts/misura_documentazione.py` misura la documentazione con un coman… | in corso: PR non unita |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): badge del README da 12 a 4 (tre dinamici e la… | in corso: PR non unita |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): `CONTRIBUTING.md` (la sezione del README spost… | in corso: PR non unita |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-261, gli attacchi naturali del mezzo-immondo si sommano a quelli della base | Il segugio infernale mezzo-immondo si verifica sugli attacchi: non verificabili 103 → 100 voci, violazioni 0 prima e dopo, schede RHoD invariate. I dadi del mo… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, `--serve-readme` guarda anche la coda dell'auto-merge | La prima prova del dispatch (corsa 48918646588) ha girato e ha ceduto a #867 in auto-merge: il lancio era sprecato. Ora `--serve-readme` esce 3 con una PR in a… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-260, il leone fantasma a 11 dadi vita: GS 8 per costruzione | Non verificabili 104 → 103 voci, violazioni 0 prima e dopo, schede RHoD invariate. La scheda passa da 9 a 11 DV (126 pf, BAB +8, Vol +8, tocco +11, CD 22) e il… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-256, il ruolo di Azarr Kul dichiarato nella scheda (regressione della #853: v… | Il ruolo del catalogo era indovinato dalle parole chiave dei primi 500 caratteri e la riga `ca-dettaglio` lo aveva spostato. Ora `**Role**: villain` è scritto… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-255, le voci della CA scritte in cinque schede del Bestiario e il lettore del… | Richiesta di Jfs dell'11/12 sui limiti del validatore, causa D. Le voci erano già nel corpo delle schede (Salvatore, Sonjak, Xal'thor, Conte Valerius) o nella… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-142, la PR del Visto aperta dall'azione Piano porta Chiude: sì e lo Stato | Il corpo della PR che il job `visto` apre non aveva «Chiude:» né il blocco Stato, e il controllo «Registro, README e nodo della PR» lo bocciava (visto su #833,… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-245, l'equipaggiamento di Vreek sopra la tabella, dichiarato dal DM | Card di Jfs dell'11/12 («Calcolo e dichiaro»): Vreek tiene gli oggetti, 26.704 mo contro i 12.000 della Tabella 4-23 al livello 9, GS 10 invariato, riga «Equip… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-139, il test della misura di `--colloca` controlla la calibrazione, non costa… | `--colloca-misura` riporta `incertezza.costanti_in_uso` (ECE, Brier, copertura conforme con le costanti del codice) e `incertezza.deriva` (avviso «ricalibrare»… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 385 voci, l'ultima MS-0385 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 444 voci, l'ultima MS-0444 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
