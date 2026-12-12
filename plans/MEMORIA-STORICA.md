@@ -5437,3 +5437,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** la regia della serata di resurrezione non si ferma più al primo ariete: lì c'è una pausa di quindici minuti, poi la Scena 10 (15 min) e la regia di `sessione-duello-e-rubino` (Atti 0-IV, 145 min, 195 nella colonna «intera») fino al Salto del Rubino e alle scelte di chi gioca. Totale circa 7 h 35 (8 h 25 con la colonna «intera»), contro 4 h 40 fino al primo ariete. Pause vere dopo l'Atto II e prima dell'Atto V; il primo ariete resta l'unico punto dove si spezza senza perdere nulla. Toccati: regia §0 e IV.7, Decisione S1, 00-INTRO punto 3, DEF-4 «Dove si ferma una serata».
 - **Verifica:** booklet rigenerati con `build_booklet_html.py --format both`; vedi i controlli della PR.
 - **Questioni aperte:** il passaggio dal primo ariete al booklet del duello assume la continuità con la serata del 20/11 (Atto 0, «Dove siamo»): da leggere a freddo prima della stampa. DEF-4 r.100 («Ci si ferma sull'esito del duello… circa tre ore») riguarda la sessione del duello da sola. Soglia di fuga 112 (card di Jfs 17:32): applicata in una PR a parte.
+
+### MS-0453 · 2026-12-12 · R-225: schede della Corona S3 e di Aegis Fang S1 corrette per la stampa del 13/12
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis schede-artefatti stadio-3 stadio-1 car-smeraldo dono
+- **Origine:** richiesta di Jfs del 12/12: con il Rubino la Corona è completa (Rituali 1-4 e tutto ciò che scatta al completamento), anche se il Rubino si spende subito nel Salto; Aegis Fang completa allo stadio 1.
+- **Testo:** Corona S3 (r8, giocatore e DM): il +4 CAR arriva al rito dello Smeraldo, non all'indossare (state.md 2026-12-05, DEF-1 §9, `thorik.yaml`); la Corona si è aperta due volte (Smeraldo e rito di Hella, state.md 2026-12-10); deviazione +2 e dono dichiarato fatto (state.md); pagina Aegis indicata al posto di «chiedila al DM»; tabella DM allineata (S3 oggi, Momento 1 «+2, +1 se ha donato»). Aegis S1 (r5): rimesso il Bane contro Fauci di Palude, che resta allo stadio 1 (state.md r.405, INF-002) e mancava; dono dichiarato; banner non più «da consegnare»; Ritornante «appena prima del turno» come l'SRD. Specchietto di Aegis portato da S0 a S1. Markdown di stato della Corona: tabella e CAR 9 → 13. Pagine S0-S2 non toccate (passato).
+- **Verifica:** `test_versioni_artefatti` 5 passed, `validate_specchietti --richiedi-tutti` 0 errori; SRD Commune: 10 minuti, 1 domanda per livello, 100 PE.
+- **Questioni aperte:** per Jfs, aura della Forgia Eterna dopo la prima volta (azione e durata); Comunione (numero di domande e costo 100 PE); Mente Vuota con Volontà Adamantina (ridondanza); poteri del Manto RD «epico e male» (D7) contro «5/epico» di DEF-4; specchietto della Corona con la marca INFERRED sull'Aura.

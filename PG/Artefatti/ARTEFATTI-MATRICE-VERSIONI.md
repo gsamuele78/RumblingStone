@@ -46,9 +46,9 @@
 | corona | 0 · indossata | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme_DM.html` | `corona · S0 · r5 · 2026-09-25` | ✅ passato |
 | corona | 1 · Topazio | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma.html` | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma_DM.html` | `corona · S1 · r6 · 2026-09-25` | ✅ passato |
 | corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r6 · 2026-09-25` | ✅ passato |
-| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r7 · 2026-09-28` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
-| aegis | 0 · pre-risveglio | `Aegis Fang/00_Aegis_Fang_Stadio0.html` | `Aegis Fang/00_Aegis_Fang_Stadio0_DM.html` | `aegis · S0 · r8 · 2026-10-15` | ▶ oggi (Jfs, 2026-12-05: stadio 0 finché il Rituale 4 non è giocato) |
-| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r4 · 2026-09-25` | ⬜ dopo il Rituale 4 (Jfs, 2026-12-05: resta lo stadio 0 finché non è giocato) |
+| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r8 · 2026-12-12` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
+| aegis | 0 · pre-risveglio | `Aegis Fang/00_Aegis_Fang_Stadio0.html` | `Aegis Fang/00_Aegis_Fang_Stadio0_DM.html` | `aegis · S0 · r8 · 2026-10-15` | ✅ superato dal Rituale 4 (Jfs 2026-12-12) |
+| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r5 · 2026-12-12` | ▶ oggi (Rituale 4 giocato, R-054; Jfs 2026-12-12: Aegis completa allo stadio 1) |
 | anello | 0 · l'anello del caos | `ringOfChaoticIllumination/01_Anello_S0_Originale.html` | `ringOfChaoticIllumination/01_Anello_S0_Originale_DM.html` | `anello · S0 · r5 · 2026-09-25` | ✅ passato |
 | anello | 1 · le due divinità | — | `ringOfChaoticIllumination/02_Anello_S1_Due_Divinita_DM.html` | `anello · S1 · r4 · 2026-09-25` | scritto, mai dato al giocatore (D11) |
 | anello | 2 · il Riforgiato | `ringOfChaoticIllumination/00_Ring_Riforgiato.html` | `ringOfChaoticIllumination/00_Ring_Riforgiato_DM.html` | `anello · S2 · r5 · 2026-09-25` | ▶ oggi |
@@ -94,7 +94,7 @@ tabella delle versioni: seguono lo stadio che indicano in testa. Li controlla
 | Artefatto | Specchietto | Stadio che descrive |
 |---|---|---|
 | corona | `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/00_Corona_SPECCHIETTO-GIOCATORE.md` | S3 |
-| aegis | `Artefatti-Pg/Aegis Fang/00_Aegis_Fang_SPECCHIETTO-GIOCATORE.md` | S0 |
+| aegis | `Artefatti-Pg/Aegis Fang/00_Aegis_Fang_SPECCHIETTO-GIOCATORE.md` | S1 |
 | anello | `Artefatti-Pg/ringOfChaoticIllumination/00_Ring_SPECCHIETTO-GIOCATORE.md` | S2 |
 | bracieri | `Artefatti-Pg/Tordek/05c_Bracieri_SPECCHIETTO-GIOCATORE.md` | S2 |
 | cintura | `Artefatti-Pg/Tordek/00d_Cintura_SPECCHIETTO-GIOCATORE.md` | master (4 cariche al giorno) |

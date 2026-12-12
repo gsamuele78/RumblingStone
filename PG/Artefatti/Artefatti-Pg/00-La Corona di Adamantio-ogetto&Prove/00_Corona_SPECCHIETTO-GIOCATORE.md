@@ -130,7 +130,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Quello che la Corona ti è costato
 
-- **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo per incastonare lo Smeraldo. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS.
+- **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo due volte: per incastonare lo Smeraldo e per il rito di Hella. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS.
 - **Non fa:** la Corona non si toglie, neanche con tutte e tre le gemme accese, e se qualcuno te la vuole strappare non collabora. Per toglierla serve *Rimuovere Maledizione*.
 - **Tipo di azione e usi:** Sempre attivo · costo costante, non si spende.
 - **Dopo l'uso:** nulla da spendere. Per toglierla serve *Rimuovere Maledizione* CD 25 (la scheda).

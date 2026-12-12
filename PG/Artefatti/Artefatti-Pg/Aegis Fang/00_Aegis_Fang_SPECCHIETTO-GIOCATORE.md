@@ -1,17 +1,40 @@
 # SPECCHIETTO — Aegis Fang (Thorik), Pagina 1
 
-Stato: stadio 0, prima del Risveglio. Foglio aggiornato al 2026-12-05.
-Ciò che non è qui non lo sai ancora: l'arma sa di non essere al suo apice, e si sveglierà solo quando il DM te lo dirà.
+Stato: stadio 1, risveglio pieno (dal Rituale 4). Foglio aggiornato al 2026-12-12.
 
 Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
 
-## Bonus +2 (potenziamento)
+## Bonus +4 (potenziamento)
 
-- **Fa:** +2 al tiro per colpire e +2 ai danni con l'ascia. È un bonus di potenziamento.
+- **Fa:** +4 al tiro per colpire e +4 ai danni con l'ascia. È un bonus di potenziamento.
 - **Non fa:** non si somma ad altri bonus di potenziamento. Non vale per le altre armi, né per i colpi senz'armi.
 - **Tipo di azione e usi:** Sempre attivo · costante, finché impugni l'ascia.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** se un'altra arma magica che porti ti dà un bonus di potenziamento che si somma al +2.
+- **Chiedi al DM:** se un'altra arma magica che porti ti dà un bonus di potenziamento che si somma al +4.
+
+## Sacra
+
+- **Fa:** +2d6 danni sacri contro le creature malvagie, e dal risveglio anche contro aberrazioni, non morti e draghi, malvagi o no.
+- **Non fa:** non aggiunge danni contro le altre creature. Non è un bonus di potenziamento: si somma al +4.
+- **Tipo di azione e usi:** Sempre attivo · costante.
+- **Dopo l'uso:** nulla da spendere.
+- **Chiedi al DM:** se una creatura è "malvagia" quando il suo allineamento non è chiaro.
+
+## Condotto Divino di Moradin
+
+- **Fa:** 1/giorno martelli il suolo con l'ascia e parte Guarigione (livello d'incantatore 15) su tutti i nani alleati entro 9 metri.
+- **Non fa:** cura solo i nani, non gli altri alleati. Non cura te se non sei nano.
+- **Tipo di azione e usi:** Standard · 1/giorno.
+- **Dopo l'uso:** l'uso del giorno è speso; si ricarica all'alba.
+- **Chiedi al DM:** nulla su questo potere.
+
+## Telepatia nanica e Presenza Impavida
+
+- **Fa:** telepatia con tutti i nani entro 90 metri. I nani entro 18 metri da te sono immuni alla paura.
+- **Non fa:** non vale per i non nani, e non va oltre i 90 metri o i 18 metri.
+- **Tipo di azione e usi:** Sempre attivo · passivo.
+- **Dopo l'uso:** nulla da spendere.
+- **Chiedi al DM:** se un nano morto di recente o un nano trasformato conta come nano.
 
 ## Ritornante
 
@@ -41,22 +64,22 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 
 - **Fa:** puoi usarla 3 volte al giorno: cura 2d8 + il tuo livello di incantatore, con massimo +10 (la regola SRD della Cura ferite moderate).
 - **Non fa:** il livello di incantatore dell'ascia non è scritto sulla scheda: finché il DM non lo fissa, non sai quanto cura davvero.
-- **Tipo di azione e usi:** Standard · 3/giorno (INFERRED: la scheda non indica l'azione; come la versione per incantesimo).
+- **Tipo di azione e usi:** Standard · 3/giorno, come l'incantesimo.
 - **Dopo l'uso:** nulla da spendere. Si ricarica all'alba.
-- **Chiedi al DM:** quale livello di incantatore vale per questa cura (INFERRED: la scheda non lo dà).
+- **Chiedi al DM:** quale livello di incantatore vale per questa cura (la scheda non lo dice).
 
 ## Resistere all'energia
 
 - **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori fino a 10 punti di danno per attacco di quel tipo (la regola SRD di Resist Energy).
 - **Non fa:** non ferma i danni dei tipi che non hai scelto.
-- **Tipo di azione e usi:** Standard · 1/giorno (INFERRED: la scheda non indica l'azione né la durata; per la durata vale la regola dell'incantesimo, 10 minuti per livello).
+- **Tipo di azione e usi:** Standard · 1/giorno, come l'incantesimo: dura 10 minuti per livello d'incantatore.
 - **Dopo l'uso:** nulla da spendere.
-- **Chiedi al DM:** quanto dura la protezione, e se si attiva con un'azione o con un'azione gratuita.
+- **Chiedi al DM:** quale livello d'incantatore vale per la durata.
 
-## Senzienza (Ego 14)
+## Senzienza (Ego 20)
 
-- **Fa:** Aegis Fang ha Intelligenza 10, Saggezza 15, Carisma 15. Parla in Comune e Nanico, e comunica in telepatia. Ha scurovisione 18 m e Udito. Parla poco, consiglia solo nelle situazioni più disperate, e quando un drago è vicino lo senti.
-- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: l'Ego 14 può tirare un'opposizione (il DM decide quando).
+- **Fa:** Aegis Fang ha Intelligenza 16, Saggezza 17, Carisma 18. Parla in Comune e Nanico, e comunica in telepatia. Ha scurovisione 18 m e Udito. Parla poco, consiglia solo nelle situazioni più disperate, e quando un drago è vicino lo senti.
+- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: l'Ego 20 può tirare un'opposizione (il DM decide quando). Al rito di Hella hai donato: per un arco intero non tira l'opposizione contro di te.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** quando l'Ego si oppone e con quale prova.
@@ -77,7 +100,7 @@ Casi dubbi, da portare a Jfs (CARD per Jfs):
 2. CARD per Jfs: livello di incantatore della Cura ferite moderate e durata di Resistere all'energia (la scheda non le dà). Opzioni: (a) LI pari a quello del portatore, Thorik; (b) LI fisso 5 (la base dei poteri di arma minori). Consigliata: (a), perché nessun numero è stato deciso e il portatore è l'unico riferimento.
 
 Conflitti di stato:
-- Nessuno fra la scheda 0 e lo stato attuale: lo stadio 1 non è stato anticipato. Il Ritornante resta (correzione 2026-09-12 sulla scheda).
+- Foglio portato a stadio 1 il 2026-12-12 (Jfs: Aegis completa allo stadio 1; state.md riga 405, R-054). Fonti S1: `01_Aegis_Fang_Stadio1.html`. Sacra: SRD Holy +2d6 contro i malvagi; l'estensione ad aberrazioni, non morti e draghi è canone DM 2026-12-03. Condotto: Heal LI 15, canone state.md. Il dono a Hella è canone (state.md).
 
-Cosa deve controllare il custode del canone: la lista delle proprietà sopra è identica alla scheda pagina 1; non ci sono poteri dello stadio 1 o della Corona in questo foglio.
+Cosa deve controllare il custode del canone: la lista delle proprietà sopra è identica alla scheda pagina 1; non ci sono poteri della Corona in questo foglio; Bane contro Fauci resta allo stadio 1 (INF-002).
 -->
