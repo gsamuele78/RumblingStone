@@ -98,7 +98,7 @@
 > vive per la battaglia. Grida "Seguitemi!" e gettati per primo nella
 > mischia. Il tuo compito è tenere la linea e proteggere il Re.*
 
-- **PF** 142 · **CA** 25 (Arm. Completa +2, Scudo Pesante +1, Des +1, Schivare +1) · **Velocità** 6m
+- **PF** 142 · **CA** 26 (base 10, Armatura Completa Nanica +2 = +10, Scudo Pesante +1 = +3, Des +1, Schivare +1, Schivare da Difensore +1) · **Velocità** 6m
 - **TS**: Tempra +13, Riflessi +6, Volontà +8
 - **Attacco** +21/+16/+11 in mischia — *Martello da Guerra degli Avi +2* (1d8+9, ×3)
 - **For** 20, **Des** 13, **Cos** 20, **Int** 10, **Sag** 10, **Car** 12
@@ -113,7 +113,7 @@
 > *Sei la migliore esploratrice di Hammerfist, occhi acuti come lame.
 > Agisci dalle ombre, eliminando i bersagli prioritari da lontano.*
 
-- **PF** 102 · **CA** 21 (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) · **Velocità** 9m (ignori terreno difficile in montagna)
+- **PF** 102 · **CA** 21 (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) · **Velocità** 6m (ignori terreno difficile in montagna)
 - **TS**: Tempra +12, Riflessi +14, Volontà +9
 - **Attacco a distanza** +19/+14/+9 — *Arco Lungo Composito +3* (1d8+6, ×3)
 - **Mischia** +16/+11 — *Asce Gemelle +2* (1d6+5); con due asce +14/+9 e +14 (1d6+3)
@@ -152,7 +152,7 @@
 > *Ufficialmente barda di corte, in realtà occhi e orecchie di
 > Hammerfist. Il tuo sorriso può celare una lama.*
 
-- **PF** 90 · **CA** 20 (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) · **Velocità** 9m
+- **PF** 90 · **CA** 20 (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) · **Velocità** 6m
 - **TS**: Tempra +7, Riflessi +14, Volontà +9
 - **Attacco** +13 in mischia — *Stocco Affilato +1* (1d6+3, 15-20/×2)
 - **Attacco Furtivo** +1d6 (bersagli colti alla sprovvista o fiancheggiati)

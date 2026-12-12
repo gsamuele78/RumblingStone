@@ -671,7 +671,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **142** | |
-| **CA** | **26** | (Arm. Completa +2 → 10+2 armatura, Scudo Pesante +1 → 3, Des +1, Schivare talento +1, Schivare da Difensore +1) |
+| **CA** | **26** | (base 10, Armatura Completa Nanica +2 = +10, Scudo Pesante +1 = +3, Des +1, Schivare talento +1, Schivare da Difensore +1: totale 26) |
 | **Velocità** | 6m | |
 | **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
 | **Attacco Base** | +13 | |
@@ -699,7 +699,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | :--- | :--- | :--- |
 | **PF** | **102** | |
 | **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1 [INFERRED: fonte da indicare]) |
-| **Velocità** | 9m | Ignori terreno difficile in montagna |
+| **Velocità** | 6m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
 | **Attacco Base** | +11 | |
 | **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
@@ -713,7 +713,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
     *   **5 Frecce Ricercanti:** Ignorano la copertura (tranne quella totale).
-*   **Talenti (5, a 1°, 3°, 6°, 9°, 12°):** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (Arco Lungo Composito), Schivare.
+*   **Talenti (6):** Tiro Ravvicinato; Tiro Preciso; Resistenza Fisica; Arma Focalizzata (Arco Lungo Composito); Schivare; Endurance (bonus del Ranger al 3°, SRD).
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18m per 1 round.
 
 ---
@@ -759,7 +759,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | :--- | :--- | :--- |
 | **PF** | **90** | |
 | **CA** | **20** | (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) |
-| **Velocità** | 9m | |
+| **Velocità** | 6m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** `[Spia Maestra INFERRED]` | |
 | **Attacco Base** | +8 `[INFERRED — Quanto BAB dà la Spia Maestra 4°? Spymaster non è in cache; base: Bardo 8 = +6 (SRD), con +2 se la Spia va a 1/2 o +3 se a 3/4 (da confermare sulla scheda legale, Complete Adventurer p.76)]` | |
 | **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
