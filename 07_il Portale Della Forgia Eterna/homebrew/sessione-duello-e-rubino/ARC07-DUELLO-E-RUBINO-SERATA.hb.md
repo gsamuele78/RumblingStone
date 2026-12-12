@@ -102,7 +102,7 @@ Una pagina sola: dice dove guardare, non aggiunge niente al master. cap. IV è i
 - **Il duello, ripreso a metà** (cap. IV Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due viverne, EL 17. Balvar è morto: il drago combatte a −2 e fugge a metà dei pf.
 - **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sull'incudine, Aegis Fang, il torque del re.
 - **Il Rubino** (Scena 13): tre box di fila, senza tiri; il terzo è la chiusa di Moradin.
-- **Il salto** (Scena 13-bis; nel booklet, capitolo VI «Il Rubino e il salto»): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui.
+- **Il salto** (Scena 13-bis, booklet VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui.
 - **Lo strappo** («Il Ritorno a Hammerfist» Scena 1): non stasera. Si legge all'arrivo, con la Volontà CD 15.
 
 **Segreti e indizi**, da far uscire dove capita
