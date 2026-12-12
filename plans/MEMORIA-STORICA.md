@@ -5406,7 +5406,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0450 · 2026-12-12 · R-225: guardie reali come Guerriero 11, con la fonte di ogni numero
 
 - **Data:** 2026-12-12
-- **PR:** —
+- **PR:** #886
 - **ADR:** ADR-0118, ADR-0109
 - **Nodo:** R-225
 - **Temi:** guardie-reali guerriero-11 nano talenti robustezza arma-focalizzata mura drago consiglio-tattico natural-20 booklet
