@@ -8,7 +8,7 @@
 **Esiti possibili (D14, si blocca al gioco)**:
 - Se sopravvive: **campione di Re Thorek** a Hammerfist.
 - Ruolo pregen: leader di prima linea nel flashback (Sessioni 1-3); i giocatori lo impersonano fino al passaggio di testimone (`ARC08-11-PONTE-ARRIVO.md`).
-**Notes**: uno dei 4 pregen (D6). Distinto dai Rumbling Stones (PG reali). Nome e appellativo scelti dal DM il 2026-11-14.
+**Notes**: uno dei sei pregen (D6). Distinto dai Rumbling Stones (PG reali). Nome e appellativo scelti dal DM il 2026-11-14.
 <!-- storico -->Fino al 2026-11-14: Borin Ferropugno, «Il Martello di Hammerfist».<!-- /storico -->
 
 Boost log: correzione dei conti — GS 13 → 13 — Campione Nanico letto come il Difensore Nanico dell'SRD (d12, 10d10+3d12+68 = 142 pf), Schivare nella CA (26 dopo la correzione del 2026-12-12), martello +21/+16/+11.

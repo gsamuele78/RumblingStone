@@ -48,7 +48,7 @@ voci:
 
 **Esiti (D4/D5)**: guida le 150 lance a Rethmar solo se gli hook politici ARC-09
 riescono (sigillo Maewen + lettera Thorik); altrimenti resta a Hammerfist. **PNG
-distinto** dai 4 pregen e da Grimjaw (D5): non fonderlo con nessuno di essi.
+distinto** dai sei pregen e da Grimjaw (D5): non fonderlo con nessuno di essi.
 
 **Benchmark**: PF T1-1 riga 8 (CA 21, pf 100, att +15, danno 35, CD 18): CA 23 (+2), pf 76 (−24), att +14 (−1), danno con l'attacco completo ≈21 (sotto). Tiene un varco, non uccide un PG da solo: è quello che il Boost log originale voleva.
 

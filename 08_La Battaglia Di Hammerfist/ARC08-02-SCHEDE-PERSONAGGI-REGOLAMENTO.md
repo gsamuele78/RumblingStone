@@ -680,11 +680,13 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 
 **Abilità:** Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5.
 **Lingue:** Comune, Nanico.
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2*, 3 *Pozioni di Cura Ferite Gravi*.
 
 **ABILITÀ PRINCIPALI:**
 *   **Colpo Devastante (3/giorno):** Come azione gratuita, dichiari un colpo devastante prima di attaccare. Se colpisci, aggiungi **+4d6 danni**.
-*   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Come azione gratuita nel tuo turno (SRD: non costa tempo), entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Non ti puoi muovere dal posto che difendi. Alla fine sei affaticato (−2 Forza) per il resto dello scontro.
-*   **Presenza Comandante:** Gli alleati entro 9 metri da te ottengono un **bonus morale di +2** ai tiri salvezza.
+*   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Come azione gratuita nel tuo turno (SRD: non costa tempo), entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Non ti puoi muovere dal posto che difendi. Alla fine sei senza fiato (−2 Forza) fino a fine scontro.
+*   **Presenza Comandante:** Gli alleati entro 9 m da te ottengono un **bonus morale di +2** ai tiri salvezza.
 *   **Schivare Prodigioso:** tieni il bonus di Destrezza alla CA anche colto alla sprovvista o attaccato da un invisibile (CA 26 anche colto alla sprovvista).
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
 
@@ -708,6 +710,8 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 
 **Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale: senza, le CD per contare l'orda salgono di 10.
 **Lingue:** Comune, Nanico, Gigante.
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale.
 
 **ABILITÀ PRINCIPALI:**
 *   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)** (a colpire e ai danni).
@@ -732,22 +736,23 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 | |
-| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5; arma favorita di Moradin) |
+| **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **Incantesimi al giorno** | 0° 6 · 1° 8 · 2° 7 · 3° 6 · 4° 5 · 5° 5 · 6° 4 | Incantatore di 12° livello, Saggezza 22, un incantesimo di dominio per livello; CD 16 + livello |
 | **Caratteristiche** | For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 | |
 
 **Abilità:** Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5.
 **Lingue:** Comune, Nanico, Terran.
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*), due dosi di polvere di diamante da 250 mo (*pelle di pietra*).
 
 **ABILITÀ PRINCIPALI:**
-*   **Scacciare Non Morti (9/giorno):** +4 al tiro (Car +2, +2 da sinergia Conoscenze [religione] con 5+ gradi: SRD, bonus ai tiri di scacciamento).
+*   **Scacciare Non Morti (9/giorno):** +4 al tiro (Car +2, +2 da sinergia Conoscenze [religione] con 5+ gradi: SRD, bonus ai tiri di scacciamento); danni di scacciare 2d6 + 9 (livello di chierico) + 2 (Car) = 2d6+11.
 *   **Rune di Potere (3/giorno):** Come azione di round completo, puoi incidere una runa su un'arma. L'arma ottiene un **bonus di potenziamento di +1** per 1 ora (non cumulabile con bonus esistenti).
 *   **Incantesimi Chiave:**
     *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x1, al 4°), *Cura Ferite Gravi* (x1, al 3°), *Cura Ferite Moderate* (x1, al 2°).
     *   **Supporto:** *Potere Divino* (+bonus attacco, PF temp), *Preghiera* (+1 a tutti i tiri alleati, -1 nemici), *Forza del Toro* (x2).
     *   **Attacco:** *Colpo Infuocato*, *Ferire*.
     *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
-    <!-- storico: fino al 2026-11-19 Guerra (competenza e focus nelle armi), che Moradin non dà; attacco +14 (scelta del DM sulla card del 2026-11-19) -->
 
 ---
 <div style="page-break-before:always"></div>
@@ -764,13 +769,15 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Velocità** | 6m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
 | **Attacco Base** | +8 | |
-| **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
+| **Attacco Melee** | **+13/+8** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
 | **Caratteristiche** | For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 | |
 
 **Abilità:** Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7.
 **Lingue:** Comune, Nanico, Orchesco, Goblin (capisce gli ordini dell'orda entro 9 m, Ascoltare CD 15).
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura di Cuoio +2* (*Senza Tracce*), *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Kit da Scasso Perfetto*.
 
 **ABILITÀ PRINCIPALI:**
 *   **Musica Bardica (8/giorno):**
@@ -778,7 +785,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
     *   **Suggestione (musica):** su una creatura che hai già affascinato, le fai fare una cosa ragionevole (TS Volontà CD 18 nega).
 *   **Incantesimi Chiave:**
     *   **Velocità (3° liv, dura 8 round):** fino a 8 alleati: un attacco in più nell'attacco completo, +1 a colpire, CA e Riflessi, +9 m di velocità.
-    *   **Suggestione (3° liv, TS Volontà CD 17):** come quella della musica, ma dura 8 ore.
+    *   **Suggestione (2° liv, TS Volontà CD 16):** come quella della musica, ma dura 8 ore (Bardo 2° nell'SRD).
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
@@ -804,9 +811,11 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 
 **Abilità:** Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*) e una perla da 100 mo (*identificare*).
 
 **ABILITÀ PRINCIPALI:**
-*   **Incantesimi da Mago (LI 13°):** 4/7/8/7/6/5/4/3 al giorno (0°-7°; base 4/4/4/4/4/3/2/1 + bonus Int 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello, 1°-7°); CD 10 + livello + 7, +2 in Invocazione. Scuole proibite: Ammaliamento e Illusione. La lista preparata è nella Guida del DM (`ARC08-01`, Ragnhild); la carta dei poteri in `ARC08-15`.
+*   **Incantesimi da Mago (LI 13°):** 5/7/8/7/6/5/4/3 al giorno (0°-7°; base 4/4/4/4/4/3/2/1 + bonus Int 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello, 0°-7°); CD 10 + livello + 7, +2 in Invocazione. Scuole proibite: Ammaliamento e Illusione. La lista preparata è nella Guida del DM (`ARC08-01`, Ragnhild); la carta dei poteri in `ARC08-15`.
 *   **Palla di Fuoco Ritardata (7°):** 13d6 di fuoco, CD 26. La tua carta più forte.
 *   **Palla di Fuoco rapida (7°):** con Incantesimi Rapidi la lanci come azione gratuita (una per round), e nello stesso round lanci anche un altro incantesimo.
 *   **Muri:** *Muro di Fuoco*, *Muro di Pietra*, *Muro di Forza* chiudono una breccia per tutto lo scontro.
@@ -833,10 +842,12 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 
 **Abilità:** Diplomazia **+17**, Intimidire **+17**, Percezione **+16** (vale per Ascoltare e Osservare), Cavalcare +16.
 **Lingue:** Comune, Nanico.
+**Tratti nanici:** +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi, +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
+**Equipaggiamento:** *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi*, lo stendardo.
 
 **ABILITÀ PRINCIPALI:**
 *   **Stendardo:** finché lo stendardo si vede, gli alleati entro 18 m hanno **+3 ai TS contro la paura** e **+2 a colpire in carica**.
-*   **Sfida (4/giorno, azione veloce):** scegli un nemico. Contro di lui fai **+18 danni** in mischia (12 della sfida, 6 del bonus della razza preferita), i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri. Tu hai −2 alla CA contro tutti gli altri.
+*   **Sfida (4/giorno, azione veloce):** scegli un nemico. Contro di lui fai **+18 danni** in mischia (12 della sfida, 6 del bonus della classe preferita), i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri. Tu hai −2 alla CA contro tutti gli altri.
 *   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, +2 alla difesa dalle manovre, +4 contro chi è più grande di voi): uno per uso.
 *   **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m dai, a scelta, +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato.
 *   **Aiutare gli Alleati:** quando usi aiutare un altro, l'alleato prende **+4** invece di +2.

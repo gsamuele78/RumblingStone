@@ -801,7 +801,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco:** *Martello da Guerra degli Avi +2* +21 in mischia (1d8+9/x3)
 **Attacco Completo:** *Martello da Guerra degli Avi +2* +21/+16/+11 in mischia (1d8+9/x3)
 **Attacco Poderoso (−4 a colpire, +4 ai danni: a una mano con lo scudo, SRD Power Attack +1× la penalità):** +17/+12/+7 (1d8+13/×3).
-**Abilità Speciali:** Postura Difensiva (2/giorno al 3° livello di Campione Nanico: +2 For, +4 Cos, +2 resistenza a tutti i TS, +4 CA schivare; durata 3 + mod Cos round, poi −2 For), Schivare Prodigioso (Campione Nanico 2°, SRD Dwarven Defender), Colpo Devastante (+4d6 danni, 3/giorno) [Private source], Presenza Comandante (+2 morale alleati entro 9m) [Private source].
+**Abilità Speciali:** Postura Difensiva (2/giorno al 3° livello di Campione Nanico: +2 For, +4 Cos, +2 resistenza a tutti i TS, +4 CA schivare; durata 3 + mod Cos round, poi senza fiato: −2 For fino a fine scontro), Schivare Prodigioso (Campione Nanico 2°, SRD Dwarven Defender), Colpo Devastante (+4d6 danni, 3/giorno) [Private source], Presenza Comandante (+2 morale ai tiri salvezza degli alleati entro 9 m) [Private source].
 **Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18), Incalzare Potenziato `[INFERRED — l'undicesimo talento, quello generale del 12° livello, non è scritto in nessuna fonte del repo; base: mappa SRD dei talenti di un Guerriero 10 / Difensore Nanico 3 = 5 generali (liv. 1, 3, 6, 9, 12) + 6 da guerriero = 11, dieci scritti; Incalzare Potenziato non cambia nessun numero, come per il Dauth commander del Bestiario]`.
 **Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
 **Lingue:** Comune, Nanico.
@@ -847,7 +847,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) `[INFERRED — Quale talento occupa lo spazio generale che Resistenza Fisica lasciava libero?; base: Resistenza Fisica è l'Endurance che il Ranger riceve gratis al 3° (SRD), quindi «Resistenza Fisica» e «Endurance» scritti insieme erano lo stesso talento due volte; Tiro Lontano non cambia nessun numero della scheda; scelta DM aperta]`. Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Schivare, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
 **Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +23 sulle tracce degli orchi), Scalare +18, Conoscenze (natura) +18 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
-**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, *Asce Naniche Gemelle +2*, *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
 
 **Tattiche di Combattimento:**
 - **Posizionamento:** Cerca sempre terreno sopraelevato
@@ -890,8 +890,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Velocità:** 6m
 **Attacco Base:** +8 [INFERRED: Runecaster 3 non in cache; Chierico 9 SRD = +6]; 
 **Lotta:** +11
-**Attacco:** *Martello da Guerra Sacro +2* +13 in mischia (1d8+5)
-**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min), Controllo Pietra.
+**Attacco:** *Martello da Guerra Sacro +2* +13/+8 in mischia (1d8+5)
+**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus; danni 2d6+11), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min), Controllo Pietra.
 **Incantesimi da Chierico (CL 12°; 6/7+1/6+1/5+1/4+1/4+1/3+1 per giorno, con Sag 22; Domini Protezione e Terra):**
 <!-- storico: fino al 2026-11-19 Domini Guerra e Terra, Arma Focalizzata dal dominio e martello +14, Colpo Infuocato nello slot di dominio di 5° e Comunione fra gli altri; Scrivere Pergamene fra i talenti (scelta del DM sulla card del 2026-11-19) -->
 *   6° (CD 22): *Guarigione*, *Ferire*, *Barriera di Lame*, *Pelle di Pietra* (D)
@@ -904,7 +904,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Talenti:** Incantesimi Potenziati, Creare Oggetti Meravigliosi, Volontà di Ferro, Scacciare Extra, Incidere Rune [Private source — Forgotten Realms Campaign Setting].
 **Abilità:** Concentrazione +20, Conoscenze (religione) +8, Sapienza Magica +16, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Ascoltare e Osservare erano +5: con Sag 22 sono +6.
 **Lingue:** Comune, Nanico, Terran.
-**Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Simbolo Sacro di Mithral*.
+**Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*), due dosi di polvere di diamante da 250 mo (*pelle di pietra*).
 
 **Tattiche di Combattimento:**
 - **Supporto:** Mantiene buff attivi su più alleati possibile
@@ -947,15 +947,15 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Sensi:** Scurovisione 18m; Ascoltare +15, Osservare +15
 **CA:** 20 (+4 armatura, +4 Des, +1 naturale [INFERRED: fonte da indicare], +1 schivare), contatto 15, colto alla sprovvista 15
 **PF:** 90 (12d6+48)
-**TS:** Tempra +7, Riflessi +14, Volontà +9 [Spia Maestra 4 INFERRED: Tempra e Volontà scarse +1, Riflessi buona +2 su 4 livelli; Bardo 8 SRD: Tempra scarsa 2 + Cos 4 = 6, Riflessi buona 6 + Des 4 = 10, Volontà buona 6 + Volontà di Ferro 2 + Sag 0 = 8]
+**TS:** Tempra +7, Riflessi +14, Volontà +9 [Spia Maestra 4 INFERRED: Tempra e Volontà scarse +1, Riflessi buona +4 su 4 livelli; Bardo 8 SRD: Tempra scarsa 2 + Cos 4 = 6, Riflessi buona 6 + Des 4 = 10, Volontà buona 6 + Volontà di Ferro 2 + Sag 0 = 8]
 **Velocità:** 6m (salvo fonte: nessuna scritta sul foglio)
 **Attacco Base:** +8 [INFERRED: Spia Maestra 4 non in cache; Bardo 8 SRD = +6]; 
 **Lotta:** +10
-**Attacco:** *Stocco Affilato +1* +13 in mischia (1d6+3/15-20)
+**Attacco:** *Stocco Affilato +1* +13/+8 in mischia (1d6+3/15-20)
 **Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
-*   3° (CD 17): *Velocità*, *Suggestione*, *Dissolvi Magie*
-*   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Frantumare*
+*   3° (CD 17): *Velocità*, *Dissolvi Magie*, *Immagine Maggiore* `[INFERRED — Quale terzo incantesimo di 3° conosce Nala?; base: tabella Bard Spells Known SRD (3 conosciuti di 3° all'8° livello) e lista Brd 3 SRD: Immagine Maggiore, per una spia che inganna con le illusioni]`
+*   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Suggestione* (Brd 2, SRD)
 *   1° (CD 15): *Charme su Persone*, *Identificare*, *Immagine Silenziosa*, *Cura Ferite Leggere*
 *   0°: *Suono Fantasma*, *Prestidigitazione*, *Individuazione del Magico*, *Lettura del Magico*, *Mano Magica*, *Messaggio*
 **Caratteristiche:** For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 (Cos 18 per i pf)
@@ -1012,9 +1012,9 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Talenti:** Scrivere Pergamene (bonus da mago), Iniziativa Migliorata, Incantesimi Focalizzati (Invocazione), Abilità Focalizzata (Conoscenze arcane), Incantesimi Massimizzati (bonus da mago), Incantesimi Potenziati, Creare Bacchette (bonus da mago), Incantesimi Focalizzati Superiore (Invocazione), Incantesimi Rapidi (dal segreto).
 **Abilità:** Conoscenze (arcane) +26, Sapienza Magica +25, Conoscenze (storia) +23, Concentrazione +20, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
-**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi.
+**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, *bastone ferrato* non magico, polvere di diamante da 250 mo (*pelle di pietra*), perla da 100 mo (*identificare*).
 
-**Incantesimi da Mago (LI 13°; 4/7/8/7/6/5/4/3 al giorno, 0°-7°; slot di base 4/4/4/4/4/3/2/1 + bonus Int 25 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello 1°-7°; nessun 8°-9°; scuole proibite Ammaliamento e Illusione):**
+**Incantesimi da Mago (LI 13°; 5/7/8/7/6/5/4/3 al giorno, 0°-7°; slot di base 4/4/4/4/4/3/2/1 + bonus Int 25 2/2/2/1/1/1/1 + specialista Invocazione +1 per livello 0°-7°; nessun 8°-9°; scuole proibite Ammaliamento e Illusione):**
 *   7° (CD 26 Invocazione, 24 altre): *Palla di Fuoco Ritardata*, *Mano Stringente di Bigby*, *Palla di Fuoco* (rapida)
 *   6° (CD 25/23): *Catena di Fulmini*, *Disintegrazione*, *Dissolvi Magie Superiore*, *Globo di Invulnerabilità*
 *   5° (CD 24/22): *Cono di Freddo*, *Muro di Forza*, *Muro di Pietra*, *Teletrasporto*, *Palla di Fuoco* (potenziata)
@@ -1022,7 +1022,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 *   3° (CD 22/20): *Palla di Fuoco* ×2, *Fulmine*, *Dissolvi Magie*, *Volare*, *Lentezza*, *Chiaroudienza/Chiaroveggenza*
 *   2° (CD 21/19): *Raggio Rovente* ×2, *Sfera Infuocata*, *Resistere all'Energia*, *Forza del Toro*, *Individuazione dei Pensieri*, *Vedere Invisibilità*, *Frantumare*
 *   1° (CD 20/18): *Dardo Incantato* ×2, *Scudo*, *Armatura Magica*, *Mani Brucianti*, *Identificare*, *Comprensione dei Linguaggi*
-*   0° (4 al giorno; CD 19/17): *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo*, *Prestidigitazione*
+*   0° (5 al giorno; CD 19/17): *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* ×2 (il secondo è lo slot da specialista, Invocazione), *Prestidigitazione*
 
 **Tattiche di Combattimento:**
 - **Prima:** *Pelle di Pietra* e *Resistere all'Energia* prima di uscire sulle mura.
@@ -1042,7 +1042,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > Invisibilità*, *Chiaroudienza/Chiaroveggenza* di 3° e *Scrutare*). I livelli
 > da Maestra del Sapere contano tutti per lanciare: LI 13°. Slot del mago di
 > 13° (4/4/4/4/4/3/2/1, 0°-7°) più bonus di Int 25 (2/2/2/1/1/1/1), più uno per livello
-> 1°-7° dalla specializzazione (SRD: «one additional spell of her specialty school per spell level»): totale 0° 4, 1° 7, 2° 8 (7 + lo slot bonus del segreto Loremaster «More newfound arcana», SRD), 3° 7, 4° 6, 5° 5, 6° 4, 7° 3 (la versione precedente 5°-7° 6/5/4 era un conto sbagliato: le liste di 5°-7° qui sotto sono 5/4/3). Nella lista di 2° ci sono otto incantesimi per otto slot (7 più quello del segreto). Il 2° in più del segreto non è nella tabella SRD dei Segreti: `[INFERRED — Il segreto «More newfound arcana» dà davvero un 2° in più?; base: SRD Loremaster, tabella dei Segreti; scelta DM aperta]`. CD: 10 + livello + 7, +2
+> 0°-7° dalla specializzazione (SRD: «one additional spell of her specialty school per spell level»): totale 0° 5, 1° 7, 2° 8 (7 + lo slot bonus del segreto Loremaster «More newfound arcana», SRD), 3° 7, 4° 6, 5° 5, 6° 4, 7° 3 (la versione precedente 5°-7° 6/5/4 era un conto sbagliato: le liste di 5°-7° qui sotto sono 5/4/3). Nella lista di 2° ci sono otto incantesimi per otto slot (7 più quello del segreto). Il 2° in più viene dal segreto «More newfound arcana» (SRD Loremaster, Secrets, livello + Int 10: «1 bonus 2nd-level spell»).. CD: 10 + livello + 7, +2
 > in Invocazione. Segreti (tabella SRD, livello + Int): Conoscenza Applicabile
 > (8) al 1° e Altro Arcano Ritrovato (10) al 3°. Gradi di abilità: 102 punti
 > spesi su Int base, nessun grado oltre 16; Sapienza Magica +2 di sinergia da Conoscenze (arcane). Ricchezza: circa 86.000 mo sulle
@@ -1071,7 +1071,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Completo:** *Ascia da Guerra Nanica +3*, a una mano, +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso (−4 a colpire, +4 ai danni: a una mano il danno è +1× la penalità, SRD Power Attack) +19/+14/+9 (1d10+14/×3)
 **Abilità Speciali:**
 - **Stendardo:** finché lo stendardo è visibile, gli alleati entro 18 m hanno +3 morale ai TS contro paura e +2 morale a colpire in carica.
-- **Sfida (4/giorno, azione veloce):** +18 danni in mischia contro il bersaglio (12 della sfida, APG Cavalier Challenge: +1 per livello; più 6 del bonus della razza preferita `[INFERRED — da dove viene il +6 «razza preferita» di una Cavaliera nana?; base: la sfida dell'APG dà solo +1 per livello, nessuna fonte letta dà il +½ per livello della razza preferita; scelta DM aperta]`). I suoi alleati hanno +4 di circostanza a colpire in mischia il bersaglio finché Yrsa lo minaccia (Ordine del Drago), e il bersaglio ha −2 alla CA contro chiunque altro finché resta nella sua area minacciata (Sfida Pressante).
+- **Sfida (4/giorno, azione veloce):** +18 danni in mischia contro il bersaglio (12 della sfida, APG Cavalier Challenge: +1 per livello; più 6 del bonus della classe preferita `[INFERRED — da dove viene il +6 «classe preferita» di una Cavaliera nana?; base: la sfida dell'APG dà solo +1 per livello, nessuna fonte letta dà il +½ per livello della razza preferita; scelta DM aperta]`). I suoi alleati hanno +4 di circostanza a colpire in mischia il bersaglio finché Yrsa lo minaccia (Ordine del Drago), e il bersaglio ha −2 alla CA contro chiunque altro finché resta nella sua area minacciata (Sfida Pressante).
 - **Tattico (3/giorno, azione veloce):** concede un talento di squadra per uso, Muro di Scudi o Difesa Coordinata a sua scelta, agli alleati entro 9 m che la vedono e la sentono, per 9 round `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`.
 - **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m, a scelta, +2 schivare alla CA per 1 round, +2 morale a colpire per 1 round, o un movimento immediato.
 - **Aiutare gli Alleati:** quando usa aiutare un altro, l'alleato prende +4 invece di +2.
@@ -2993,7 +2993,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Abilità Principali:**
     *   **Colpo Devastante (3/giorno):** Aggiungi +4d6 danni a un attacco.
     *   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Ottieni +2 For, +4 Cos, +2 resistenza a tutti i TS e +4 CA di schivare per 3 + mod. Cos round.
-    *   **Presenza Comandante:** Gli alleati entro 9m hanno +2 morale.
+    *   **Presenza Comandante:** Gli alleati entro 9 m hanno +2 morale ai tiri salvezza.
 *   **Tattica:** Carica i nemici più grossi, usa la tua presenza per tenere salda la linea, proteggi il Re.
 
 **Scheda 2: DARA OCCHIOLESTO, Morte dai Picchi (Ranger/Esploratrice)**
@@ -3019,7 +3019,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Statistiche Chiave:** PF 90, CA 20, Attacco Furtivo +1d6
 *   **Abilità Principali:**
     *   **Musica Bardica (8/giorno):** *Ispirare Coraggio* (+2) è fondamentale. Tienilo sempre attivo.
-    *   **Incantesimi:** *Velocità* è l'incantesimo più potente del tuo arsenale. *Invisibilità* e *Silenzio* per le operazioni segrete.
+    *   **Incantesimi:** *Velocità* è l'incantesimo più potente del tuo arsenale. *Invisibilità* e *Silenzio* per le operazioni segrete, *Suggestione* (2°) per le parole giuste.
     *   **Attacco Furtivo:** Sfrutta ogni opportunità per attaccare ai fianchi.
 *   **Tattica:** Non combattere mai a viso aperto. Usa l'invisibilità, i diversivi e gli attacchi a sorpresa per eliminare bersagli chiave e sabotare i piani nemici.
 
@@ -3079,7 +3079,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **ABILITÀ PRINCIPALI:**
 *   **Colpo Devastante (3/giorno):** Come azione gratuita, dichiari un colpo devastante prima di attaccare. Se colpisci, aggiungi **+4d6 danni**.
-*   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Come azione gratuita nel tuo turno (SRD: non costa tempo), entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Poi −2 Forza.
+*   **Postura Difensiva (2/giorno, dal 3° livello di Campione Nanico):** Come azione gratuita nel tuo turno (SRD: non costa tempo), entri in postura difensiva per 3 + mod. Cos round. Ottieni **+2 Forza, +4 Costituzione** (+2 pf per livello mentre dura), **+2 resistenza a tutti i tiri salvezza** e **+4 CA di schivare**. Alla fine sei senza fiato: −2 Forza fino a fine scontro.
 *   **Presenza Comandante:** Gli alleati entro 9 metri da te ottengono un **bonus morale di +2** ai tiri salvezza.
 *   **Schivare Prodigioso:** tieni il bonus di Destrezza alla CA anche colto alla sprovvista o attaccato da un invisibile (CA 26 anche colto alla sprovvista).
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
@@ -3127,12 +3127,12 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Velocità** | 6m | |
 | **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 | |
-| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5; arma favorita di Moradin) |
+| **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **Incantesimi al giorno** | 0° 6 · 1° 8 · 2° 7 · 3° 6 · 4° 5 · 5° 5 · 6° 4 | Incantatore di 12° livello, Saggezza 22, un incantesimo di dominio per livello; CD 16 + livello |
 | **Caratteristiche** | For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 | |
 
 **ABILITÀ PRINCIPALI:**
-*   **Scacciare Non Morti (9/giorno):** +4 al tiro (Car +2, +2 da sinergia Conoscenze [religione] con 5+ gradi: SRD, bonus ai tiri di scacciamento).
+*   **Scacciare Non Morti (9/giorno):** +4 al tiro (Car +2, +2 da sinergia Conoscenze [religione] con 5+ gradi: SRD, bonus ai tiri di scacciamento); danni di scacciare 2d6 + 9 (livello di chierico) + 2 (Car) = 2d6+11.
 *   **Rune di Potere (3/giorno):** Come azione di round completo, puoi incidere una runa su un'arma. L'arma ottiene un **bonus di potenziamento di +1** per 1 ora (non cumulabile con bonus esistenti).
 *   **Incantesimi Chiave:**
     *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x1, al 4°), *Cura Ferite Gravi* (x1, al 3°), *Cura Ferite Moderate* (x1, al 2°).
@@ -3157,7 +3157,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Velocità** | 6m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
 | **Attacco Base** | +8 | |
-| **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
+| **Attacco Melee** | **+13/+8** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
 | **Caratteristiche** | For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 | |
@@ -3168,7 +3168,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
     *   **Suggestione (musica):** su una creatura che hai già affascinato, le fai fare una cosa ragionevole (TS Volontà CD 18 nega).
 *   **Incantesimi Chiave:**
     *   **Velocità (3° liv, dura 8 round):** fino a 8 alleati: un attacco in più nell'attacco completo, +1 a colpire, CA e Riflessi, +9 m di velocità.
-    *   **Suggestione (3° liv, TS Volontà CD 17):** come quella della musica, ma dura 8 ore.
+    *   **Suggestione (2° liv, TS Volontà CD 16):** come quella della musica, ma dura 8 ore (Bardo 2° nell'SRD).
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
@@ -3196,7 +3196,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 **Abilità:** Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 
 **ABILITÀ PRINCIPALI:**
-*   **Incantesimi da Mago (LI 13°):** 4/7/8/7/6/5/4/3 al giorno (0°-7°); CD 10 + livello + 7 (+2 in Invocazione). Scuole proibite: Ammaliamento e Illusione. Lista completa nella Guida del DM (`ARC08-01`, Ragnhild).
+*   **Incantesimi da Mago (LI 13°):** 5/7/8/7/6/5/4/3 al giorno (0°-7°); CD 10 + livello + 7 (+2 in Invocazione). Scuole proibite: Ammaliamento e Illusione. Lista completa nella Guida del DM (`ARC08-01`, Ragnhild).
 *   **Palla di Fuoco Ritardata (7°):** 13d6 di fuoco, CD 26.
 *   **Incantesimi Rapidi (segreto):** una Palla di Fuoco rapida per round come azione gratuita.
 *   **Muri:** *Muro di Fuoco*, *Muro di Pietra*, *Muro di Forza* chiudono una breccia per tutto lo scontro.
@@ -3227,7 +3227,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **ABILITÀ PRINCIPALI:**
 *   **Stendardo:** finché lo stendardo si vede, gli alleati entro 18 m hanno **+3 ai TS contro la paura** e **+2 a colpire in carica**.
-*   **Sfida (4/giorno, azione veloce):** contro il bersaglio **+18 danni** in mischia (12 della sfida, 6 del bonus della razza preferita); i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri.
+*   **Sfida (4/giorno, azione veloce):** contro il bersaglio **+18 danni** in mischia (12 della sfida, 6 del bonus della classe preferita); i tuoi alleati hanno **+4 a colpirlo** finché lo minacci, e lui ha **−2 alla CA** contro gli altri.
 *   **Tattico (3/giorno, azione veloce):** per 9 round gli alleati entro 9 m hanno un talento di squadra a tua scelta, **Muro di Scudi** o **Difesa Coordinata**: uno per uso.
 *   **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m dai, a scelta, +2 alla CA per 1 round, o +2 a colpire per 1 round, o un movimento immediato.
 *   **Aiutare gli Alleati:** quando usi aiutare un altro, l'alleato prende **+4** invece di +2.

@@ -8,7 +8,7 @@
 **Esiti possibili (D14, si blocca al gioco)**:
 - Se sopravvive: entra nelle **staffette per Thorik** (corriere del Vale, Cerimonia §6.4) — possibile aggancio ricorrente in ARC-09.
 - Ruolo pregen: cecchino/scout nella ricognizione (Sessione 1); i suoi successi maturano intel (bonus B1 §5.1).
-**Notes**: uno dei 4 pregen (D6). Appellativo scelto dal DM il 2026-11-14.
+**Notes**: uno dei sei pregen (D6). Appellativo scelto dal DM il 2026-11-14.
 <!-- storico -->Fino al 2026-11-14: «L'Occhio delle Montagne».<!-- /storico -->
 
 Lettura del 2026-11-25: il Nemico Prescelto vale a colpire e ai danni. È la lettura di PF1e, ⚠️ non SRD 3.5, che lo dà solo ai danni (ADR-0118) `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`.

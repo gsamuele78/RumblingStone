@@ -5427,3 +5427,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** Borin 13° livello (Guerriero 10 / Difensore Nanico 3): 11 talenti da SRD (5 generali, 6 bonus), il decimo in più è Incalzare Potenziato INFERRED; Postura 2/giorno, azione gratuita, 10 round, in Postura For 22, Cos 24, +26 pf, CA 30, TS 19/7/10, +22/+17/+12 1d8+10; colto alla sprovvista CA 26. Yrsa CA 32 = 10 + 12 (armatura completa +9, +3) + 5 scudo + 1 Des + 2 deviazione + 2 naturale (3.5 con +8: 31). Harbek LI 12 come il Runecaster di Balvar (CANONE 2026-09-26), Potere Divino +20/+15/+10 1d8+8, carta ARC08-15 riallineata a Protezione e Terra. Dara: Resistenza Fisica è l'Endurance, talento contato due volte; libero Tiro Lontano INFERRED. Nala: slot 3/4/4/2, CD 14 + livello, Suggestione musica CD 18. Ragnhild otto slot di 2° (INFERRED). Sfida di Yrsa +18 (12 + 6 INFERRED).
 - **Verifica:** `gate_locale.py --pre-push` (esito nel rapporto del thread).
 - **Questioni aperte:** dieci scelte per il DM (vedi riga del CHANGELOG); `comunione` di Harbek è citata in ARC08-DEF-1 e DEF-2 ma non è più sulla carta.
+
+### MS-0452 · 2026-12-12 · R-225: terza verifica dei sei pregen ARC08, i rilievi della lettura a freddo
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118, ADR-0109
+- **Nodo:** R-225
+- **Temi:** pregen arc08 nala suggestione ragnhild specialista harbek scacciare dara borin postura tratti-nanici equipaggiamento
+- **Origine:** lettura a freddo delle sei schede stampabili; correzioni dove la fonte decide, scelte per Jfs dove no.
+- **Testo:** Suggestione è Bardo 2 nell'SRD: Nala la tiene fra i 2° con CD 16 e conosce 6/4/4/3 (tabella bardo SRD), quindi esce Frantumare e il terzo incantesimo di 3° resta INFERRED. Furtivo di Nala +1d6, non +3d6. Iterativi +13/+8 per Nala e Harbek (BAB +8). Scacciare di Harbek 2d6+11 (2d6 + 9 livello di chierico + 2 Car). Ragnhild ha 5 trucchetti: lo specialista guadagna uno slot per livello incluso lo 0° (SRD), il quinto è un secondo Raggio di Gelo; slot 5/7/8/7/6/5/4/3; arma bastone ferrato; polvere di diamante 250 mo e perla 100 mo in equipaggiamento (ricchezza circa 86.000 su 110.000). Postura di Borin: alla fine «senza fiato», −2 For fino a fine scontro (SRD Dwarven Defender). Dara senza Combattere con Due Armi: una ascia da mano +2 a +16/+11/+6 (1d6+5), con due +12/+7 e +8 (1d6+3). Riga Tratti nanici uguale e riga Equipaggiamento su ogni scheda stampata; pulizia di ARC08-15 (note DM, tag, Regole lette); ERRATA-ARC08-35 §3 su sei pregen.
+- **Verifica:** `gate_locale.py --pre-push` (esito nel rapporto del thread).
+- **Questioni aperte:** `comunione` di Harbek nelle scene DEF-1 e DEF-2; TS di Dara non ricostruibili; +1 naturale di Dara e Nala; terzo incantesimo di 3° di Nala; Frantumare o Silenzio da togliere.

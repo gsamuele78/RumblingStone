@@ -471,7 +471,7 @@ monsters:
     role: ally
     environment: mountain
     source_file: "Bestiario/png/Nala_Cantapietre.md"
-    notes: "uno dei 4 pregen (D6). Appellativo scelto dal DM il 2026-11-14."
+    notes: "uno dei sei pregen (D6). Appellativo scelto dal DM il 2026-11-14."
   - id: nano-morlin-coalhewer-cr12-dd151c
     name: "Nano Morlin Coalhewer Cr12"
     cr: 12.0
@@ -521,7 +521,7 @@ monsters:
     role: ally
     environment: mountain
     source_file: "Bestiario/png/Borin_Giuraferro.md"
-    notes: "uno dei 4 pregen (D6). Distinto dai Rumbling Stones (PG reali). Nome e appellativo scelti dal DM il 2026-11-14."
+    notes: "uno dei sei pregen (D6). Distinto dai Rumbling Stones (PG reali). Nome e appellativo scelti dal DM il 2026-11-14."
   - id: il-portale-della-forgia-eterna-cc9716
     name: "IL PORTALE DELLA FORGIA ETERNA"
     cr: 14.0
@@ -1310,7 +1310,7 @@ monsters:
     role: ally
     environment: forest
     source_file: "Bestiario/png/Dara_Occhiolesto.md"
-    notes: "uno dei 4 pregen (D6). Appellativo scelto dal DM il 2026-11-14."
+    notes: "uno dei sei pregen (D6). Appellativo scelto dal DM il 2026-11-14."
   - id: harbek-runaforte-custode-dell-ultima-runa-9f9c11
     name: "Harbek Runaforte, Custode dell'Ultima Runa"
     cr: 12.0
@@ -1318,7 +1318,7 @@ monsters:
     role: ally
     environment: mountain
     source_file: "Bestiario/png/Harbek_Runaforte.md"
-    notes: "uno dei 4 pregen (D6). Nome e appellativo scelti dal DM il 2026-11-14: con *Harbek* cade la confusione con Thorik (PG) e Thorek (re)."
+    notes: "uno dei sei pregen (D6). Nome e appellativo scelti dal DM il 2026-11-14: con *Harbek* cade la confusione con Thorik (PG) e Thorek (re)."
   - id: yrsa-portastendardo-lo-stendardo-dei-novanta-cdfd97
     name: "Yrsa Portastendardo, lo Stendardo dei Novanta"
     cr: 12.0
