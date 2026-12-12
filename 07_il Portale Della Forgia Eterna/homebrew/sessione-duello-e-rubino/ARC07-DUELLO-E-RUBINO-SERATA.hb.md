@@ -95,52 +95,37 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 # Il foglio della serata
 
-Una pagina sola: dice dove guardare, non aggiunge niente al master. cap. IV è il master del viaggio di mille anni, «Il Ritorno a Hammerfist» quello del ritorno a Hammerfist.
+**Al tavolo il DM non suggerisce ai giocatori come combattere**.
 
-**Al tavolo il DM non suggerisce ai giocatori come combattere**: quello che c'è qui serve a rispondere, non a consigliare.
-
-**Si comincia così.** Leggi il box di «Dove siamo», in testa al volume. Il colpo di Artemis è già nei 230 pf di Skullcrusher: niente da tirare, e al colpo di Artemis le immagini non c'erano (cap. I §2); se il drago le ha lanciate dopo, lo dice «Stato alla ripresa», qui sotto. Descrivi il colpo già inferto, fissa dove sta ognuno (qui sotto), poi iniziativa. Se il drago ha già fatto il primo turno lo dice «Stato alla ripresa», qui sotto. Se non l'ha fatto, è il round 1 di cap. IV A.5: picchia sul re e soffia, e la protezione assorbe; la Presenza (Volontà CD 26, Thorik non tira) si tira prima di risolvere l'attacco (regia, §1, «Il primo turno del drago»).
-
-**Stato alla ripresa** (la stessa tabella della regia, §1).
-
-| | Com'è |
-|---|---|
-| **Il duello** | già avanzato: Skullcrusher entra a **230 pf**, soglia di fuga **112** |
-| **Le posizioni** | quelle scritte, re compreso; solo Tordek cambia: sul camminamento, accanto a Thorik, con tre round suoi |
-| **Il round in corso, e chi ha già agito** | da decidere al tavolo: a) un round nuovo, e nessuno ha ancora agito; b) si riprende il round interrotto, e chi aveva già agito aspetta  |
-| **Il primo turno del drago** | da decidere al tavolo: a) non l'ha ancora fatto, e lo fa adesso; b) l'ha fatto nella serata di prova, e la Presenza è già tirata  |
-| **Le wyvern** | da decidere al tavolo: a) sono già nel combattimento; b) entrano al prossimo turno del drago  |
-| **L'iniziativa** | da decidere al tavolo: a) si tiene l'ordine della serata di prova; b) si ritira  |
-| **La quota del drago e delle wyvern** | il drago: 19,5 m se ha chiuso la passata, circa 45 m se non è ancora sceso (cap. IV Scena 11, «PG che volano o saltano»); sotto i 9 m scende solo per mordere. Le wyvern: alla quota della lavagna di Artemis, 10,5 m (cap. IV A.5). Da decidere al tavolo: a) ha chiuso la passata; b) non è ancora sceso. La casella si segna su M7-B  |
-| ***Immagine speculare*** | da decidere al tavolo: a) non l'ha ancora lanciata; b) l'ha lanciata nei round giocati, e le immagini rimaste si contano adesso  |
+**Si comincia così.** Leggi «Dove siamo», in testa al volume; descrivi il colpo di Artemis, già contato; fissa dove sta ognuno, poi iniziativa. Skullcrusher entra a **230 pf**, soglia di fuga **112**; le posizioni restano, re compreso; solo Tordek parte sul camminamento, accanto a Thorik, con tre round suoi. Al primo turno del drago la Presenza (Volontà CD 26, Thorik non tira) si tira prima di risolvere l'attacco. Il resto si decide al tavolo: regia, §1.
 
 **Le scene possibili, nell'ordine**
 
-- **Il duello, ripreso a metà** (cap. IV Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago combatte a −2 e fugge a un terzo dei pf, 112.
-- **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sull'incudine, Aegis Fang, il torque del re.
-- **Il Rubino** (Scena 13): tre box di fila, senza tiri; il terzo è la chiusa di Moradin.
+- **Il duello, ripreso a metà** (cap. IV Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago combatte a −2.
+- **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sull'incudine e il torque del re.
+- **Il Rubino** (Scena 13): tre box di fila, senza tiri.
 - **Il salto** (Scena 13-bis, booklet VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui.
-- **Lo strappo** («Il Ritorno a Hammerfist» Scena 1): non stasera. Si legge all'arrivo, con la Volontà CD 15.
+- **Lo strappo** («Il Ritorno a Hammerfist» Scena 1): non stasera.
 
-**Segreti: escono solo se i PG li cercano**
+**Segreti e indizi**: escono solo se i PG li cercano
 
 1. Il drago combatte per l'orda per la Catena, la runa che Balvar gli ha inciso sotto una scaglia del petto; leggerla è un'azione di movimento entro 9 m.
 2. Teme che l'orda veda il guinzaglio: chi dice la Catena ad alta voce diventa il suo bersaglio.
 3. Il nome che grida prima di mordere è quello che ha sentito: «Thorik».
-4. La runa da +2 contro i draghi è nata dal martello di Balvar, l'uomo che ha legato il drago.
+4. La runa da +2 contro i draghi viene dal martello di Balvar, che ha legato il drago.
 5. Hald, nipote di Balvar, è sul camminamento est.
 6. Ogni ferita che Aegis Fang fa al drago, la Forgia la ricorda contro Fauci di Palude, nel 1372 (B4). Le altre no.
 7. Il Rubino non lo porta nessuno: compare sull'incudine.
 
-**I luoghi**: mappa M7-B, in cap. III. I PG sono sul camminamento est, vicino al torrione di sinistra, la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi. Il drago è entrato a circa 45 m e sopra il cortile gioca a 19,5 m; da che quota riparte, 19,5 m o circa 45, lui e le due wyvern, lo dice «Stato alla ripresa»; gli hobgoblin sulle scale, l'ariete al portone, il re in campo in L13 (cap. IV A.5). I segnalini dei PG sulla pianta di M7-B sono le posizioni di riferimento del master: stasera valgono quelle della regia, §1.
+**I luoghi**: mappa M7-B, in cap. III. I PG sono sul camminamento est, presso la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi. Sopra il cortile il drago gioca a 19,5 m; da dove riparte, regia §1. Il re è in L13, gli hobgoblin sulle scale, l'ariete al portone.
 
-**Chi c'è**: Skullcrusher il Nero e due wyvern; Re Thorek I, in campo come esca, con Sorella Brynja 3 m dietro, 15 guardie reali e 2 sergenti in fila, le tre baliste coi rampini e gli argani nelle fosse del cortile (cap. IV A.5); Hrodgar, capitano delle mura, e Hald; Durik, accanto a Hella; Aegis Fang, che urla dentro il cranio di Thorik.
+**Chi c'è**: Skullcrusher e due wyvern; Re Thorek I, esca, con Brynja e le guardie (cap. IV A.5); Hrodgar e Hald; Durik; Aegis Fang, che urla nel cranio di Thorik.
 
-**Il tesoro**: la scaglia del Primo Nero (circa 1.500 mo), solo se il drago muore; il torque del re alla Scena 12 («Il Viaggio a 1.000 Anni fa» §8 B).
+**Il tesoro**: la scaglia del Primo Nero (circa 1.500 mo), solo se il drago muore; il torque del re alla Scena 12.
 
 **Se il tempo stringe**: il duello in tre scambi (cap. IV C.3). La Scena 12 non si taglia: se salta, il torque finisce murato nell'incudine.
 
-**Si stampa**: la scheda da tavolo della Scena 11 e il suo «Ordine di scena col re», A.1-bis, A.5, A.6, la mappa M7-B, i box delle Scene 12 e 13, la Scena 13-bis. **Si prepara**: sei pietre di vetro, una per colore, e le sei schede con le carte dei nani.
+**Si stampa**: la scheda della Scena 11, A.1-bis, A.5, A.6, M7-B, le Scene 12, 13 e 13-bis. **Si prepara**: sei pietre di vetro, una per colore, e le sei schede con le carte dei nani (`ARC08-15`).
 
 
 \page
@@ -857,7 +842,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 |---|---|
 | **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena |
 | **Dove** | Il cortile |
-| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf (230 in prova, e 230 alla ripresa del 12/12), CA 39 (43 con *armatura magica*), contatto 13. Dal round 2 due wyvern, su chi tiene la corda o l'argano e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek è nel cortile; in campo come esca vale A.5 |
+| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf (230 in prova e alla ripresa), CA 39 (43 con *armatura magica*), contatto 13. Dal round 2 due wyvern, su chi tiene la corda o l'argano e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek in campo come esca: A.5 |
 | **Chi vuole cosa** | Il drago vuole vincere davanti all'orda: per lui il potere è quello che gli altri hanno visto |
 | **Si comincia** | Dopo il barile il drago guarda in alto: chi lo aspetta in volo non ha la sorpresa. Dalle mura arrivano: −2 alla prima iniziativa se hanno tenuto la breccia; duello fuori dalle mura, senza fucina né campane, se hanno sabotato gli arieti |
 | **Round 1** | Cala dall'alto: Presenza, Volontà **CD 26** (Thorik non tira), poi il soffio aderente sul gruppo più fitto, 16d4, Riflessi **CD 31**. Non atterra. In picchiata, con un round di sorpresa, se Zog'tar è morto in modo spettacolare: Ascoltare CD 20 per agire, e le campane glielo tolgono |
@@ -866,13 +851,13 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 | **Le corde** | Solo senza il re in campo. Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
 | **La Catena** | Leggerla: azione di movimento entro 9 m. Colpirla: **CA 47** (in pratica il 20 naturale); un attacco di contatto non la raggiunge. Il primo colpo a segno la spezza, e il drago se ne va |
 | **Il cortile** | La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
-| **Artefatti** | *Dragondoom* di Aegis Fang funziona, tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta di attivarsi |
-| **La soglia** | A un terzo dei pf (circa 112) si ferma in aria, una volta sola, entro 15 m dai PG, e quel round non attacca. La nube di *Fluttuare* c'è solo se si ferma sotto i 6 m dal suolo: a che quota si ferma è da decidere al tavolo. Al suo turno fugge, salvo due colpi presi nel round prima: allora resta un round, e lì si può uccidere. Con Balvar morto combatte a −2 e la soglia resta la stessa: 112 pf, 118 da perdere partendo da 230 |
+| **Artefatti** | *Dragondoom* di Aegis Fang: tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta |
+| **La soglia** | A un terzo dei pf (circa 112) si ferma in aria, una volta sola, entro 15 m dai PG, e quel round non attacca. Al suo turno fugge, salvo due colpi presi nel round prima: allora resta un round, e lì si può uccidere. Balvar è morto: −2, e la soglia non cambia, 118 pf da perdere da 230 |
 | **Se va male** | Due PG a terra nello stesso round, o il gruppo si ritira dal cortile: intervengono gli avi, ed è «vinto sporco» |
-| **Sviluppo** | **Conta i colpi a segno di Aegis Fang** (ferite ancestrali, al massimo 3) e segna se ha colpito in volo. Esito: ucciso, ferito grave, fuggito o vinto sporco. Il colpo finale lo racconta il giocatore |
+| **Sviluppo** | **Conta i colpi a segno di Aegis Fang** (ferite ancestrali, al massimo 3) e segna se ha colpito in volo. Il colpo finale lo racconta il giocatore |
 | **Tesoro** | La scaglia del Primo Nero (circa 1.500 mo), solo se il drago è ucciso |
 | **Come finisce** | Drago ucciso, ferito grave, fuggito, o vinto sporco |
-| **Dove guardare** | Le schede di Skullcrusher Vecchio e delle wyvern; la mappa M7-B; «Chi non vola — cosa fa nei round in quota»; «Esito del duello» |
+| **Dove guardare** | Schede di Skullcrusher Vecchio e wyvern; M7-B; «Chi non vola — cosa fa nei round in quota»; «Esito del duello» |
 
 <!-- /scheda-da-tavolo -->
 
