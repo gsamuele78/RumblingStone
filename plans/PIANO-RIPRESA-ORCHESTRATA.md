@@ -332,6 +332,15 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] le prove del `--check` passano · `python3 -m pytest -q scripts/tests/test_misura_plugin_regole.py`
     - [x] il criterio `misura-plugin-100` di v1.2.0 è un comando · `grep -A6 '"misura-plugin-100"' plans/milestone.json | grep -q '"tipo": "comando"'`
 
+- [ ] **R-226** Chiudere i due marcatori INFERRED del ramo di gruppo: il seme di Hella contro Zog'tar e la Corona di Thorik al rito P3B
+  - Padre: E · Ramo: campagna · Resp: thread di Tordek con `custode-canone` e `autore-documenti` · Dip: — (le due scelte di Jfs sono già prese su card, 10/12) · Dal: 2026-12-10 · Fonte: Jfs 10/12 10:46 e 10:48, card sui due marcatori · Budget: 15 · Milestone: continuo
+  - Chiusura: sul ramo di gruppo `2026-11-20_session-6.md`, `state.yaml` e `state.md` portano le due scelte come canone (Hella usò un seme che chiamò un Treant; la Corona uscì al rito P3B, la seconda volta) e la baseline dei marcatori scende da 50 a 47. Su main il conto in `ARC07-DEF-4` (r.721) passa da «già tolta una volta» a «due volte», perché DEF-3 §5 dice «la seconda volta»; i quattro booklet che lo riportano si rigenerano dai manifest.
+  - Misura: `python3 scripts/inventory_inferred.py --check` sul ramo di gruppo: 50 aperti prima, 47 dopo le due scelte.
+  - Criteri:
+    - [ ] lo stato non si contraddice · `python3 scripts/validate_state.py`
+    - [ ] il conto dei marcatori torna · `python3 scripts/inventory_inferred.py --check`
+    - [ ] ARC07-DEF-4 non dice più «già tolta una volta» · `! grep -q "già tolta una volta" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
+
 - [x] **R-179** Nomi ufficiali degli incantesimi: le tre scelte di Jfs del 29/11 su ARC-08, Salvatore e Abbathor
   - Padre: D · Canale: testing · Resp: `regolista` con `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: card di Jfs del 29/11 (ARC-08 «Sì, ovunque in ARC-08»; Salvatore «Sì, con lo stesso livello»; Abbathor «Invisibilità e visione falsa»), seguito della PR #543 e di MS-0255; ADR-0126 · Budget: 10 · Milestone: v1.2.0 · Visto: #681 · b2ba9ab0 · 2026-12-11 · claude
   - Chiusura: in ARC-08 *Potere della Giustizia* diventa *giusto potere* e *Urlo Superiore* diventa *grido superiore* in guida, schede, handout e libretto; Salvatore ha *ninna nanna* e *frastornare* al livello 0, *suono dirompente* al 2°, *chiaroudienza/chiaroveggenza* al 3°; Abbathor ha *invisibilità* (2°, D), *anti-individuazione* (3°, D), *confusione* (4°, D) e *visione falsa* (5°, D), dominio Inganno (card di Jfs del 5/12 per il 3° e il 4°). Con fonte SRD (ADR-0118) si correggono anche la carta di Harbek con *giusto potere*, il tiro salvezza di *grido superiore*, il Collezionista e il glossario §6. Restano fuori, dichiarati: i file di MS-0255.
@@ -1530,6 +1539,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura: `python3 scripts/inventory_inferred.py --check` su main (2baf91a4): «58 contro baseline 47 (+11)», esce 1; con la baseline a 58 esce 0.
   - Criteri:
     - [ ] il ratchet degli INFERRED esce 0 con 58 aperti · `python3 scripts/inventory_inferred.py --check`
+
+- [ ] **R-262** I non verificabili del Bestiario: il colpo senz'armi e la raffica di colpi del monaco
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-12 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); classificazione delle 38 voci di `numero.danno`, gruppo B, coordinatore 12/12 05:27 («la tua prossima PR sul danno ha la precedenza») · Budget: 15 · Milestone: v1.2.0
+  - Chiusura: il colpo senz'armi di un monaco e la sua raffica di colpi si giudicano: il dado viene dal livello da monaco scritto nel tipo («Monaco 9 / Chierico 2», «Monk 7») secondo la tabella del monaco dell'SRD per taglia Media (1d6 fino al 3°, 1d8 al 4°-7°, 1d10 all'8°-11°, 2d6 al 12°-15°, 2d8 al 16°-19°, 2d10 al 20°), scalato per taglia; il bonus è la Forza intera più il potenziamento dei pugni solo se la scheda lo nomina (amuleto dei pugni potenti). Un livello da monaco non leggibile resta non verificabile.
+  - Misura: `python3 scripts/verifica_scheda.py Bestiario --json` contro main (2baf91a4): non verificabili 100 → 97 voci, violazioni 0 prima e dopo, verificate sul libro 21 → 21; con il dado o la Forza sbagliati la scheda dà una violazione.
+  - Criteri:
+    - [ ] il colpo senz'armi del monaco si giudica e un dado o una Forza sbagliati diventano violazione · `python3 -m pytest -q scripts/tests/test_colpo_del_monaco.py`
 
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
