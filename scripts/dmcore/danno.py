@@ -57,6 +57,37 @@ class Attacco:
     seconda: bool = False  # viene dopo «e» nella stessa riga: con due armi è la mano secondaria
 
 
+def _armi_dei_manuali(d: dict) -> "list[dict]":
+    """Le armi di `armi_manuali` (PF1e, R-177) nella forma della tabella del Core.
+
+    Hanno il nome inglese del PRD e, per 80 di loro, il nome italiano di `nome_it` (R-233). Un'arma con il dado «Special» non si giudica
+    (`speciale`: il dado non c'è). L'impugnatura viene dalla sezione della tabella del PRD; a distanza o
+    ignota vale «ignota», e il bonus di Forza non si giudica, salvo per le armi che `forza_distanza.toml` (R-250)
+    dichiara da lancio (Forza per intero) o senza Forza (balestre e armi da fuoco)."""
+    out = []
+    it = {x["en"]: x["it"].lower() for x in d.get("nome_it", [])}      # R-233: il nome italiano, dove c'è
+    fd = d.get("forza_distanza", {})                                  # R-250: la Forza nel danno a distanza
+    lancio, nessuna = set(fd.get("lancio", [])), set(fd.get("nessuna", []))
+    da_fuoco = set(fd.get("tabelle_da_fuoco", []))
+    for a in d.get("armi_manuali", []):
+        if a.get("speciale"):
+            continue
+        imp = a.get("impugnatura")
+        arma = {"nome": a["nome"].title(), "nomi": [a["nome"].lower()] + ([it[a["nome"]]] if a["nome"] in it else []),
+                "dado": a["dado"],
+                "minaccia": a["minaccia"], "moltiplicatore": a["moltiplicatore"],
+                "impugnatura": imp if imp in ("leggera", "una mano", "due mani") else "ignota",
+                "manuale": True}
+        # a distanza: solo le armi di cui il PRD dice come vale la Forza (`forza_distanza.toml`), le altre restano «ignota»
+        if imp == "distanza" or a["nome"] in lancio:
+            if a["nome"] in lancio:
+                arma["impugnatura"], arma["forza_distanza"] = "distanza", "lancio"
+            elif a["nome"] in nessuna or (a.get("tabella") in da_fuoco and imp == "distanza"):
+                arma["impugnatura"], arma["forza_distanza"] = "distanza", "nessuna"
+        out.append(arma)
+    return out
+
+
 @functools.lru_cache(maxsize=None)
 def tabella(sistema: str = "dnd35") -> dict:
     d = S.dati(sistema, "creature.armi")
@@ -64,12 +95,17 @@ def tabella(sistema: str = "dnd35") -> dict:
     for a in d["armi"]:
         for n in a["nomi"]:
             nomi[n.lower()] = a
+    for a in _armi_dei_manuali(d):
+        # il Core vince: un'arma dei libri col nome di una del Core ha gli stessi numeri
+        for n in a["nomi"]:
+            nomi.setdefault(n.lower(), a)
     schema = re.compile(r"(?<!\w)(" + "|".join(sorted((re.escape(n) for n in nomi), key=len, reverse=True))
                         + r")(?!\w)", re.I)
     taglie = re.compile(r"(?<!\w)(" + "|".join(sorted(map(re.escape, d["taglie"]), key=len, reverse=True))
                         + r")(?!\w)", re.I)
-    sorgenti = [dict(s, _re=re.compile(s["schema"] + r"(?:\s*[(:]\s*([^),;·\n]+))?", re.I))
-                for s in d.get("sorgenti", [])]
+    sorgenti = [dict(s, _re=re.compile(s["schema"] if s.get("variabile") else
+                                       s["schema"] + r"(?:\s*[(:]\s*([^),;·\n]+))?", re.I))
+                for s in d.get("sorgenti", []) + d.get("sorgenti_aggiunte", [])]
     return {"nomi": nomi, "schema": schema, "scala": d["scala"], "taglie": d["taglie"],
             "taglie_re": taglie, "sorgenti": sorgenti}
 
@@ -212,17 +248,30 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
                            "atteso": forma(doppia if minacce == {doppia} else base, arma["moltiplicatore"]),
                            "nota": f"«{chi}»: {arma['nome']}"})
         # bonus
+        if arma.get("impugnatura") == "ignota":
+            nv.append({"campo": "danno", "nota": f"«{chi}»: arma dei manuali PF1e, la Forza nel danno non si giudica"})
+            continue
         if mod_for is None:
             nv.append({"campo": "danno", "nota": f"«{chi}»: Forza non leggibile, il bonus non si giudica"})
             continue
         pot = _POTENZIAMENTO.search(chi)
         pot = int(pot.group(1)) if pot and not arma["nome"].startswith(("Shield", "Spiked shield")) else 0
-        esiti = [(s["valore"], ("si" if arma["nome"] in s["armi"] and s["_re"].search(talenti) else "no")
-                  if "armi" in s else _talento_su(s["_re"], arma, talenti)) for s in t["sorgenti"]]
+        esiti = []
+        for s in t["sorgenti"]:
+            if s.get("variabile"):        # il valore sta nel testo e l'arma non si lega al gruppo: «forse»
+                m = s["_re"].search(talenti)
+                esiti.append((int(m.group(m.lastindex)) if m else 0, "forse" if m else "no"))
+            else:
+                esiti.append((s["valore"], ("si" if arma["nome"] in s["armi"] and s["_re"].search(talenti) else "no")
+                              if "armi" in s else _talento_su(s["_re"], arma, talenti)))
         spec = sum(v for v, e in esiti if e == "si")
         forse = sum(v for v, e in esiti if e == "forse")
         distanza = arma["impugnatura"] == "distanza" and not arma["nome"] in ("Javelin", "Dart", "Sling", "Bolas", "Shuriken (5)")
-        if distanza:
+        if arma.get("forza_distanza") == "lancio":       # R-250: arma da lancio dei libri, la Forza vale per intero
+            forze = {mod_for}
+        elif arma.get("forza_distanza") == "nessuna":    # R-250: balestra o arma da fuoco, nessuna Forza
+            forze = {0}
+        elif distanza:
             composito = bool(_COMPOSITO.search(chi)) or "composite" in arma["nome"]
             forze = {min(mod_for, 0)} if not composito else set(range(min(mod_for, 0), max(mod_for, 0) + 1))
             if "Crossbow" in arma["nome"]:

@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-172: ogni artefatto dei PG ha uno specchietto per il giocatore (Fa, Non fa, T… | Nato dalla svista del 30/11: il Salto della Fiamma usato a metà salto per colpire un drago. Partenza: 0 artefatti su 5 con uno specchietto; arrivo: 5/5, 0 erro… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-125: prova dei job di `piano.yml` letta dalle corse già avvenute (dispatch de… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ restano i rami di gruppo e i file di MS-0255 |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032, correzione dei rilievi post-merge della #670 (PR #680): il workflow dell… | 🟡 il passo di download del workflow non è provato su un runner reale |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-140 (con R-070): la sveglia riprende i thread fermi di qualunque età:… | Sul giro delle 18:50, main dava 5 risolvi, 0 riprendi e 0 fermo_da; la versione nuova con le letture dà 2 risolvi, 2 prosegui, 2 riprendi e 4 fermo_da, sui 19… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-004: il criterio punta alla #595 (al posto della #550, unita il 3/12) ed è so… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032:… | 🟡 testing: il passo in CI non blocca; il criterio vuole la cache SRD, e a scaricarla non è solo `ci.yml`: lo fa anche `milestone.yml` (addendum 2 di ADR-0152,… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, correzione del primo run su GitHub: `git rm --cached` rifiutava il… | Il primo run (workflow_dispatch su v1.1.0, a secco) si è fermato in `albero_allineato`: nel checkout di main l'indice temporaneo conteneva un `.github/` divers… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, il job che scrive su EarlRagnar78 a ogni release stable | Dopo la v1.1.0 non c'era stato alcun riallineamento perché il job di scrittura non esisteva: c'era solo la prova a secco. Ora il job costruisce il commit con l… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-174: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-161: ogni script e ogni test ha una prova di esecuzione in CI;… | 🟡 testing: il job non ha ancora girato su un runner e non blocca; stabile dal 2026-12-19 |
-| 2026-12-05 | INSTRADAMENTO-AGENTI | Set d'oro, casi della settimana 2026-W49 (6 casi: autore-master, sviluppatore ×… | ✅ set da 28 a 34 casi; test 4/17 → 4/22 giusti, macro-F1 58/315 → 358/2145 |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, `--serve-readme` guarda anche la coda dell'auto-merge | La prima prova del dispatch (corsa 48918646588) ha girato e ha ceduto a #867 in auto-merge: il lancio era sprecato. Ora `--serve-readme` esce 3 con una PR in a… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-260, il leone fantasma a 11 dadi vita: GS 8 per costruzione | Non verificabili 104 → 103 voci, violazioni 0 prima e dopo, schede RHoD invariate. La scheda passa da 9 a 11 DV (126 pf, BAB +8, Vol +8, tocco +11, CD 22) e il… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-256, il ruolo di Azarr Kul dichiarato nella scheda (regressione della #853: v… | Il ruolo del catalogo era indovinato dalle parole chiave dei primi 500 caratteri e la riga `ca-dettaglio` lo aveva spostato. Ora `**Role**: villain` è scritto… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-255, le voci della CA scritte in cinque schede del Bestiario e il lettore del… | Richiesta di Jfs dell'11/12 sui limiti del validatore, causa D. Le voci erano già nel corpo delle schede (Salvatore, Sonjak, Xal'thor, Conte Valerius) o nella… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-142, la PR del Visto aperta dall'azione Piano porta Chiude: sì e lo Stato | Il corpo della PR che il job `visto` apre non aveva «Chiude:» né il blocco Stato, e il controllo «Registro, README e nodo della PR» lo bocciava (visto su #833,… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-245, l'equipaggiamento di Vreek sopra la tabella, dichiarato dal DM | Card di Jfs dell'11/12 («Calcolo e dichiaro»): Vreek tiene gli oggetti, 26.704 mo contro i 12.000 della Tabella 4-23 al livello 9, GS 10 invariato, riga «Equip… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-139, il test della misura di `--colloca` controlla la calibrazione, non costa… | `--colloca-misura` riporta `incertezza.costanti_in_uso` (ECE, Brier, copertura conforme con le costanti del codice) e `incertezza.deriva` (avviso «ricalibrare»… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-232, manifest per DEF e pacchetto generato (nodo in coda) | R-232: nuovo nodo in ondata E, scelto da Jfs il 9/12 (manifest per DEF + pacchetto generato, in coda dopo le PR aperte, nessuna implementazione). Con un nodo i… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 345 voci, l'ultima MS-0345 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 443 voci, l'ultima MS-0443 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
