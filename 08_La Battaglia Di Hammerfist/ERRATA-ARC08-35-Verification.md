@@ -1,4 +1,5 @@
 # ERRATA-ARC08 — Verifica meccanica 3.5
+<!-- storico: 12/12/2026, terza verifica R-225 sulle sei schede pregen (Silenzio in minuti, CA di Dara e Yrsa, segreto di Ragnhild dall'SRD); la storia completa sta in plans/MEMORIA-STORICA.md MS-0452 -->
 
 > **Scopo**: verifica 3.5 SRD degli statblock e delle regole di massa
 > dell'arco. Gemello di `09_.../ERRATA-PARTE1-Quest-Hellas-35-
