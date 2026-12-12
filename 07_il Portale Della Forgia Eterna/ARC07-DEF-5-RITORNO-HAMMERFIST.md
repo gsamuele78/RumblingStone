@@ -1068,7 +1068,7 @@ d'armatura.
 
 ### A.3 · Il Treant di Adamantio (Hella, Scena 2)
 
-Grande, **90 pf**, CA 24, RD 10/adamantio, velocità 9 m, 2 schianti +18
+Grande, **95 pf**, CA 24, RD 10/adamantio, velocità 9 m, 2 schianti +18
 (2d8+9), FOR 29, Tempra +12 Riflessi +3 Volontà +8, Travolgere 2d8+13
 (Riflessi CD 24 dimezza), vulnerabile al fuoco; dura 1 ora (`DEF-3` Appendice A.2).
 

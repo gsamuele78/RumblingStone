@@ -56,5 +56,5 @@ Il resto, con le domande da fare al tavolo, è nella tabella della regia, §1.
 | `00-FOGLIO-DELLA-SERATA.md` | ⚠ DM | accanto allo schermo, per tutta la serata |
 | `01-REGIA-SERATA.md` | ⚠ DM | da leggere prima, da tenere aperto durante |
 | `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, Scene 11-13-bis, §6-8, Appendici A.1-bis, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
-| il fascicolo `SALTO-DM` | ⚠ DM | il salto stampato: regia, testi, gemme e nani |
+| il booklet, capitolo VI «Il Rubino e il salto» | ⚠ DM | il salto stampato: regia, testi, gemme e nani |
 | `PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md` | ⚠ DM | aperto durante il duello, per segnare le ferite |

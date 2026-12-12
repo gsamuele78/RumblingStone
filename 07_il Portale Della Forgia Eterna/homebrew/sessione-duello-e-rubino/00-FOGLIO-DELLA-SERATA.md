@@ -9,7 +9,7 @@ Una pagina sola: dice dove guardare, non aggiunge niente al master. `DEF-4` è i
 - **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due viverne, EL 17. Balvar è morto: il drago combatte a −2 e fugge a metà dei pf.
 - **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sull'incudine, Aegis Fang, il torque del re.
 - **Il Rubino** (Scena 13): tre box di fila, senza tiri; il terzo è la chiusa di Moradin.
-- **Il salto** (Scena 13-bis; fascicolo `SALTO-DM`): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui `[CANONE — DM 2026-11-30]`.
+- **Il salto** (Scena 13-bis; nel booklet, capitolo VI «Il Rubino e il salto»): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui `[CANONE — DM 2026-11-30]`.
 - **Lo strappo** (`DEF-5` Scena 1): non stasera. Si legge all'arrivo, con la Volontà CD 15.
 
 **Segreti e indizi**, da far uscire dove capita

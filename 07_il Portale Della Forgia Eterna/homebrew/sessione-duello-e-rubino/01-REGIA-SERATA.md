@@ -64,7 +64,7 @@ senza griglia»). Musica e immagini dell'incudine: `DEF-4` §9.
 | 5 | `DEF-4` Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
 | 5 | `DEF-4` Scene 12 e 13: i cinque momenti e i tre box |
 | 5 | `DEF-4` §6 (l'ultima riga, il vinto sporco) e §7 (il tono del Rubino) |
-| 5 | `DEF-4` Scena 13-bis, o il fascicolo `SALTO-DM`: i dieci passi del salto |
+| 5 | `DEF-4` Scena 13-bis, o il capitolo VI del booklet: i dieci passi del salto |
 
 **Lo stato, dal log della sessione 6**<!-- apparato --> (`campaign/sessions/2026-11-20_session-6.md`,
 sul ramo del gruppo)<!-- /apparato --> `[CANONE GIOCATO 2026-11-20]`. L'ultima colonna dice
@@ -253,7 +253,7 @@ scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
 *protezione* lanciata alla vista del drago.
 
 **`DEF-4` Scena 13-bis, il salto.** Subito dopo la chiusa di Moradin. La
-regia passo per passo è nella scena, e in stampa nel fascicolo `SALTO-DM`. Qui
+regia passo per passo è nella scena, e in stampa nel capitolo VI del booklet, «Il Rubino e il salto». Qui
 solo i due tiri:
 
 - **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: affaticato
@@ -307,7 +307,7 @@ hanno parlato dello zio; la runa nata dal martello di Balvar, se ha colpito.
 
 La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo) è
 quella votata alla cieca dal DM il 25/11, ed è in `DEF-4` Scena 13-bis; in
-stampa, il fascicolo `SALTO-DM`. La serata si chiude lì (§4, «Lo stop»).
+stampa, il capitolo VI del booklet. La serata si chiude lì (§4, «Lo stop»).
 `DEF-5` Scena 1, lo strappo, apre la serata dopo le tre coi nani delle gemme.
 
 ---
