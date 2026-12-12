@@ -5531,3 +5531,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** tolte dalle pagine giocatore della Corona le condizioni chiuse (Radici della Memoria e Quaternità, restano nelle pagine DM; le pagine di Hella non si toccano perché Hella conosce il gancio della Ghianda, state.md r.445); restituzione dell'Eco del Custode con testo unico (una volta sola, scena intera, la Corona torna a +3); specchietto della Guida: «che cosa cerca la Corona adesso»; Visione Planare, Luce di Lathander e Aura di Soggezione spiegate; schede di stato superate dichiarate storiche e non stampabili; dono = un punto di deviazione (da +3 a +2), −1 CA a parte; matrice e master di Aegis allineati; default SRD del Ritornante e dell'Ego 20 solo nel DM, in attesa di Jfs; durate SRD dell'Aura nella nota DM; Bane contro Fauci con +2 di competenza.
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: durata del +4 e dello scosso dell'Aura, esito del fallimento al Giudizio della Montagna, prova di Ego 20 e bonus di Volontà di Thorik, Ritornante dopo uno spostamento, Quaternità nelle pagine giocatore di Tordek e del Ring.
+
+### MS-0461 · 2026-12-12 · R-225: settima lettura a freddo, Corona S3 r15, S2 r12 e Aegis S1 r13
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 69cefee0c, verificata sui file e sull'SRD (spells-c Command: Volontà nega, gittata ravvicinata; durate di Possenza Divina, Benedizione, Protezione dal Male; magic-items-vi r.59-61).
+- **Testo:** schede di stato di Corona e Aegis dichiarate storiche (niente «oggi al tavolo», «stampare adesso»); dono avvenuto, −1 CA a parte, netto +1; voce dell'ascia nello specchietto uguale alla pagina; Comando con Volontà nega e gittata, Guida con azione standard, durate SRD dell'Aura sulla pagina e sullo specchietto, Eco del Custode nominato; rimando inesistente di S2 tolto; refuso e immagine ripetuta di Aegis; default SRD completo dell'Ego 20 solo nel DM; percorsi SRD uniformati.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: Eco del Custode con Thorik stesso protetto o adiacente, Colpo dell'Alba Oscura (chi riceve lo schivare, azione), durata del +4 morale, Giudizio della Montagna, Ego, Ritornante. Il validatore degli specchietti confronta ancora con la scheda 00 superata (solo avvisi).

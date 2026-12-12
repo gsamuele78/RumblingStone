@@ -55,7 +55,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 
 ## Aura di Comando
 
-- **Fa:** 1 volta al giorno: Comando, CD 15, soprannaturale, LI 13°.
+- **Fa:** 1 volta al giorno: Comando, CD 15, soprannaturale, LI 13°, un bersaglio, Volontà nega.
 - **Non fa:** il LI di questo potere è 13°, non 20° come gli altri poteri della Corona. La CD è 15.
 - **Tipo di azione e usi:** Standard · 1/giorno.
 - **Dopo l'uso:** la giornata si ricarica all'alba.
@@ -80,7 +80,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 ## Aura della Forgia Eterna
 
 - **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina e Protezione dal Male (+2 di deviazione alla CA e +2 di resistenza ai tiri salvezza, solo contro creature malvagie; la deviazione non si somma a quella della Corona: vale il più alto). Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
-- **Non fa:** il +4 di morale non vale per i non nani, e non si somma al +1 di morale della Consapevolezza né a quello della Benedizione: vale il più alto. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°).
+- **Non fa:** il +4 di morale non vale per i non nani, e non si somma al +1 di morale della Consapevolezza né a quello della Benedizione: vale il più alto. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°): Possenza Divina 20 round, Benedizione e Protezione dal Male 20 minuti.
 - **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** si ricarica con la settimana.
 - **Chiedi al DM:** quanto dura il +4 di morale, da che distanza un nano ti vede, e se gli effetti sui nemici dei nani valgono contro creature immuni alla paura (di regola no: lo scosso è un effetto di paura).
@@ -141,7 +141,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 - **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo due volte: per incastonare lo Smeraldo e per il rito di Hella. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS. Il dono a Hella ti costa anche −1 alla CA, che si conta a parte dalla deviazione.
 - **Non fa:** la Corona non si toglie, neanche con le tre gemme nell'incasso, e se qualcuno te la vuole strappare non collabora. Per toglierla serve Rimuovere Maledizione, con prova di LI CD 25 (regola della casa).
 - **Tipo di azione e usi:** Sempre attivo · costo costante, non si spende.
-- **Dopo l'uso:** nulla da spendere. Per toglierla serve Rimuovere Maledizione, con prova di LI CD 25 (regola della casa).
+- **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** nulla sul punteggio di Destrezza: è fissato al rito.
 
 <!-- NOTE PER IL DM (non per i giocatori)

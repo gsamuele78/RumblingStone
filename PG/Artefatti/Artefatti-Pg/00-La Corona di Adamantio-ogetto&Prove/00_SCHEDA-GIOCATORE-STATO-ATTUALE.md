@@ -1,6 +1,6 @@
 # CORONA DI ADAMANTIO — Scheda Giocatore (STATO ATTUALE)
 
-> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r14, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
+> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r15, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
 
 
 > **Storico (DM)**: questa scheda NON si stampa e non si dà al giocatore: per il tavolo vale la pagina `03_Corona_3_Gemme.html`. In origine era la scheda da dare al
@@ -13,15 +13,14 @@
 
 ---
 
-## 📄 OGGI AL TAVOLO — STADIO 3, la Corona intera `[aggiornata 2026-12-03]`
+## 📄 Storico: STADIO 3, la Corona intera `[ferma al 2026-12-03; superata dalla pagina 03]`
 
 *Canone (Jfs, 2026-12-02: vale la scheda completa dello stadio 3): **Topazio +
 Smeraldo accesi, Rubino speso nel ritorno al 1372**, **Rituali 1-4
 completati**. Le pagine da stampare sono quelle a stadi (ADR-0071): oggi
 `03_Corona_3_Gemme.html` per il giocatore e `03_Corona_3_Gemme_DM.html` per il
-DM, che portano la versione `corona · S3 · r14 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
-§0. Questa scheda markdown resta la fonte di lavoro, e la pagina a stadi `03_…` ne riporta lo stesso contenuto, con le
-schede dei poteri pronte da stampare.*
+DM, che portano la versione `corona · S3 · r15 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
+§0. Questa scheda markdown è storica: la pagina a stadi `03_…` è la fonte viva e quella da stampare.*
 
 ### Corona di Adamantio *(artefatto maggiore — legata a Thorik)*
 
@@ -35,7 +34,7 @@ la Pietra e il Sangue. La Corona è intera, e parla.*
 
 | Potere | Effetto (D&D 3.5) | Da |
 |---|---|---|
-| **Corona di Protezione** (Str) | ⭐ **+3 deviazione alla CA**, cresciuta dopo il Rubino — ⚠️ **+2 se Thorik ha donato al rito di Hella**: uno in meno per sempre (vedi in fondo) | Rit. 1 · Rit. 4 |
+| **Corona di Protezione** (Str) | ⭐ **+3 deviazione alla CA**, cresciuta dopo il Rubino, **meno il dono a Hella (avvenuto): +2**, uno in meno per sempre. Il −1 CA del dono si conta a parte: netto +1 (vedi in fondo) | Rit. 1 · Rit. 4 |
 | **Consapevolezza della Pietra** (Sop) | su terra/pietra naturale **+1 morale** att./danni e **+2 intuizione CA**; **porte segrete**, **trappole** e **Comprendere Linguaggi** a volontà *(DM 2026-07-04)* | Rit. 1 |
 | ⭐ **Volontà Adamantina** (Sop) | su terra/pietra: **immune a charme e compulsione**, **+4 razziale ai TS** vs altri effetti mentali | **Rit. 3** |
 | ⭐ **Manto di Pietra e Spirito** (Sop) | **Mente Vuota** permanente (immune al mentale **e** alla divinazione, **ovunque, anche staccato da terra**); **RD 5/epico e male**: la supera solo un'arma insieme epica e malvagia; in un Nodo Terrestre **1/mese Comunione** (LI 20°, 1 round) | **Rit. 3** |
@@ -44,7 +43,7 @@ la Pietra e il Sangue. La Corona è intera, e parla.*
 **Quello che ti ha dato dal primo giorno** *(da quando l'hai
 indossata)*: immunità alla paura, magica e naturale · Scurovisione 36 m ·
 **Aura di Comando** 1/giorno (Comando CD 15, Sop, LI 13°) · **Guida di Moradin**
-1/giorno: senti da che parte sta ciò che la Corona cerca; finché manca una gemma, è quella *(fonte: pagina
+1/giorno: senti da che parte sta ciò che la Corona cerca; con tre gemme cosa cerca lo decide il DM *(fonte: pagina
 `03_Corona_3_Gemme.html`)*.
 
 **Poteri da attivare:**
@@ -200,11 +199,11 @@ Non le regala un potere: **le passa il suo mestiere**, quello di stare davanti.
 
 | | Effetto |
 |---|---|
-| **Se dona** | 🔴 **La Corona protegge di 1 in meno, per sempre**: la deviazione scende di uno, da **+3 a +2**. 🌱 Hella riceve **Lo Scudo del Custode** (1/g, immediata: prende su di sé il danno di un alleato entro 9 m, **dimezzato**) |
+| **Se dona** | 🔴 **La Corona protegge di 1 in meno, per sempre**: la deviazione scende di uno, da **+3 a +2**; il −1 alla CA si conta a parte (netto +1). 🌱 Hella riceve **Lo Scudo del Custode** (1/g, immediata: prende su di sé il danno di un alleato entro 9 m, **dimezzato**) |
 | 🔄 **L'Eco del Custode** | ogni volta che Hella usa lo Scudo, **Thorik è accelerato 3 round** e **si muove verso chi lei ha appena protetto** (almeno un'azione di movimento per round che riduca la distanza, o l'accelerazione si spegne). 🟢 E **la Corona si scalda**: è l'unico segno che dà |
 | 🟢 **Reazione della Corona al dono** | non protesta — la pietra accetta di essere spesa, è quello che fa la pietra. Al **Rituale 4** la Senzienza si è svegliata avendo **già una cosa da dire su di lui** (riga Senzienza sopra) |
 | 🔴 **Reazione al rifiuto** | la Corona **tace**, e il **−2 DES** che gli ha preso resta: si è pagata la gemma e non si è pagata lei. Al Rituale 4 la Senzienza è arrivata **fredda** — i poteri sì, il tono no |
 | 🌱 **La restituzione** | **una volta sola, per sempre** (Collana, potere #6): nel momento del bisogno Hella può **rendergli la deviazione per una scena intera**. Poi mai più |
 
-⚠️ **Se Thorik non dona, questa sezione non si applica**: la Corona resta a **+3**.
+Il dono è avvenuto al rito di Hella. La riga «Se dona» vale; la riga «Reazione al rifiuto» resta come storia delle due strade.
 

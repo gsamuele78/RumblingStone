@@ -1,6 +1,6 @@
 # AEGIS FANG — Scheda Giocatore (STATO ATTUALE)
 
-> **SUPERATA** da `01_Aegis_Fang_Stadio1.html` (stadio 1, r12, 2026-12-12). Questa scheda è ferma allo stadio 0 e non va stampata; per il tavolo valgono la pagina S1 e lo specchietto.
+> **SUPERATA** da `01_Aegis_Fang_Stadio1.html` (stadio 1, r13, 2026-12-12). Questa scheda è ferma allo stadio 0 e non va stampata; per il tavolo valgono la pagina S1 e lo specchietto.
 
 
 > **Storico (DM)**: questa scheda NON si stampa: per il tavolo vale `01_Aegis_Fang_Stadio1.html`. In origine era la scheda da dare al
@@ -14,9 +14,9 @@
 
 ---
 
-## 📄 PAGINA 1 — OGGI AL TAVOLO (Stadio 0 — *pre-risveglio*, state.md §6)
+## 📄 PAGINA 1 — Storico: stadio 0 (*pre-risveglio*, state.md §6)
 
-*Stampare questa pagina ADESSO.*
+*Superata: non si stampa. Per il tavolo vale `01_Aegis_Fang_Stadio1.html`.*
 
 ### Aegis Fang *(arma leggendaria senziente — legata a Thorik)*
 
