@@ -85,22 +85,5 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Se una 
 - **Chiedi al DM:** quando l'Ego si oppone e con quale prova.
 
 <!-- NOTE PER IL DM (non per i giocatori)
-
-Documentazione da aggiornare: nessuna (il foglio è un derivato della scheda giocatore; le CARD sono nella nota DM).
-
-Fonti di ogni numero e regola.
-- Bonus +2, Cura ferite moderate, Resistere all'energia: scheda `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` (pagina 1). La Cura ferite moderate ha la formula di SRD 3.5 (`spells/spell-list-i.md:123`: 2d8 + 1/livello, max +10). Resist Energy: SRD 3.5 (`spells/spell-list-i.md:485`: ignora 10 o più per attacco). Durata e azione dell'arma non sono scritte: INFERRED. Il non-cumulo dei bonus di potenziamento è la regola SRD generale (`dnd-35-srd/references/spells.md:183`: i bonus di potenziamento non si cumulano fra loro).
-- Ritornante: SRD 3.5 (`magic-items/magic-items-ii-armor-and-weapons.md:431`): torna appena prima del turno successivo del lanciatore; riprenderla è azione gratuita; se non si riesce o ci si è spostati, cade nel quadretto di partenza. La proprietà sull'ascia da guerra è sulla scheda (correzione 2026-09-12): vedi CARD 1.
-- Dragondoom: canone DM 2026-09-25, decisione D14 (`campaign/state.md`, tabella artefatti; `00_Aegis_Fang-MASTER-DM.md`). Fonte del potere: Magic Item Compendium p. 33, `[Private — Magic Item Compendium]`, mostrato dal DM il 2026-09-25. Allo stadio 0 non c'è nessun bane contro non morti o aberrazioni: arrivano con lo stadio 1.
-- Bane contro Fauci: scheda, affresco A7 del 2026-09-25 (`[Private source]`). Azione gratuita e CD 22 come da scheda.
-- Senzienza Ego 14: scheda pagina 1, `[CANONE DM]`.
-
-Casi dubbi, da portare a Jfs (CARD per Jfs):
-1. CARD per Jfs: Ritornante su un'ascia da guerra nanica. La regola SRD (`magic-items-ii-armor-and-weapons.md:431`) dice che la proprietà si mette solo su un'arma che si può lanciare. Un'ascia da guerra non è lanciabile per la regola base. Opzioni: (a) il Ritornante vale come da scheda, e lo dichiariamo eccezione di Aegis Fang; (b) il Ritornante vale solo se l'ascia è lanciata come arma da lancio, e il giocatore lo sa. Consigliata: (a), perché la scheda lo dà come proprietà già sbloccata e Aegis Fang è un'arma speciale; ma va scritta come eccezione, non come regola generale. Riga: `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md`, Pagina 1, tabella «Proprietà dell'arma».
-2. CARD per Jfs: livello di incantatore della Cura ferite moderate e durata di Resistere all'energia (la scheda non le dà). Opzioni: (a) LI pari a quello del portatore, Thorik; (b) LI fisso 5 (la base dei poteri di arma minori). Consigliata: (a), perché nessun numero è stato deciso e il portatore è l'unico riferimento.
-
-Conflitti di stato:
-- Foglio portato a stadio 1 il 2026-12-12 (Jfs: Aegis completa allo stadio 1; state.md riga 405, R-054). Fonti S1: `01_Aegis_Fang_Stadio1.html`. Sacra: SRD Holy +2d6 contro i malvagi; l'estensione ad aberrazioni, non morti e draghi è canone DM 2026-12-03. Condotto: Heal LI 15, canone state.md. Il dono a Hella è canone (state.md).
-
-Cosa deve controllare il custode del canone: la lista delle proprietà sopra è identica alla scheda pagina 1; non ci sono poteri della Corona in questo foglio; Bane contro Fauci resta allo stadio 1 (INF-002).
+Fonti e card: nel master DM, sezione «Note dello specchietto giocatore». Fonti di base: scheda, SRD.
 -->

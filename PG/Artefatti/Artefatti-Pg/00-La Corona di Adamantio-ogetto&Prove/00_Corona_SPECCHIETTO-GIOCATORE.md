@@ -1,6 +1,6 @@
 # SPECCHIETTO — Corona di Adamantio (Thorik), stadio 3
 
-Stato: stadio 3, le tre gemme accese o spese (Topazio e Smeraldo accesi, Rubino speso), Rituali 1-4 completati. Foglio aggiornato al 2026-12-05.
+Stato: stadio 3, le tre gemme accese o spese (Topazio e Smeraldo accesi, Rubino speso), Rituali 1-4 completati. Foglio aggiornato al 2026-12-12.
 Ciò che non è qui non lo sai ancora: lo stadio successivo lo consegna il DM quando si sblocca. Le «Note DM» della scheda non sono per te.
 
 Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
@@ -15,7 +15,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Corona di Protezione (+3 deviazione)
 
-- **Fa:** +3 di deviazione alla CA. Se al rito di Hella hai donato un punto di deviazione, il bonus è +2, per sempre.
+- **Fa:** +3 di deviazione alla CA. Se al rito di Hella hai donato un punto di deviazione, il bonus è +2, per sempre. Il dono costa anche −1 alla CA, a parte: in tutto +1 alla CA.
 - **Non fa:** non è un bonus di armatura né di scudo. Non si cumula con altri bonus di deviazione (regola generale dei bonus SRD, non ancora riscontrata alla lettera).
 - **Tipo di azione e usi:** Sempre attivo · costante, finché porti la Corona.
 - **Dopo l'uso:** nulla da spendere.
@@ -71,7 +71,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Intuito di Moradin
 
-- **Fa:** +4 di intuizione alle prove di Artigianato (fabbro), sempre. 1 volta al giorno, con un'azione standard e 10 minuti: Vista del Vero per 10 minuti.
+- **Fa:** +4 di intuizione alle prove di Artigianato (fabbro), sempre. 1 volta al giorno, con un'azione standard: Vista del Vero, che dura 10 minuti.
 - **Non fa:** il +4 vale solo per Artigianato (fabbro). La Vista del Vero dura 10 minuti, non di più.
 - **Tipo di azione e usi:** Sempre attivo (+4) · Standard · 1/giorno (Vista del Vero).
 - **Dopo l'uso:** la giornata si ricarica all'alba.
@@ -80,10 +80,10 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 ## Aura della Forgia Eterna
 
 - **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina e Protezione dal Male. Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
-- **Non fa:** il +4 di morale non vale per i non nani. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; la durata delle volte successive non è scritta sulla scheda (chiedi al DM).
-- **Tipo di azione e usi:** Movimento o azione (INFERRED: la scheda non indica l'azione) · 1/settimana.
+- **Non fa:** il +4 di morale non vale per i non nani. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°).
+- **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** si ricarica con la settimana.
-- **Chiedi al DM:** l'azione con cui si attiva l'Aura e la durata delle volte successive (INFERRED: la scheda lascia la durata alla prima volta).
+- **Chiedi al DM:** se gli effetti sui nemici dei nani valgono anche contro creature immuni alla paura.
 
 ## Risonanza con Aegis Fang (solo con l'ascia in mano)
 
@@ -122,7 +122,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 
 ## Rubino — Possanza Nanica (speso)
 
-- **Fa:** si è acceso una volta, nella battaglia di 1.000 anni fa (≈372 DR). La pietra resta nel suo incasso, e la Corona è intera.
+- **Fa:** si è acceso una volta sola, e quel fuoco ti ha riportato nel 1372 (il Salto). La pietra resta nel suo incasso, e la Corona è intera.
 - **Non fa:** non si riaccende, e nessun rito lo riattiva. Ora non ti dà niente di nuovo: il suo effetto è già passato.
 - **Tipo di azione e usi:** Sempre attivo · nessun uso, il potere è speso.
 - **Dopo l'uso:** nulla. È finito.
@@ -137,29 +137,5 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 - **Chiedi al DM:** nulla sul punteggio di Destrezza: è fissato al rito (MS-0309).
 
 <!-- NOTE PER IL DM (non per i giocatori)
-
-Documentazione da aggiornare: nessuna (il foglio è derivato dalle schede 00 e 03; le CARD sono nella nota DM).
-
-Fonti di ogni numero e regola.
-- Schede: `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` (markdown) e `03_Corona_3_Gemme.html` (versione giocatore). Le «Note DM» della scheda non sono state riportate nello specchietto, salvo i fatti di stato.
-- Dal primo giorno: `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` righe 41-45 («Quello che ti ha dato dal primo giorno»); fonte della voce: pagina `03_Corona_3_Gemme.html`.
-- DES: canone 14 → 12 → 10, scelta di Jfs del 3/12, registrata in MS-0309 (`plans/MEMORIA-STORICA.md`) e nella scheda 00 (riga 153).
-- Cura, Resist Energy, Shatter: SRD 3.5 (`spells/spell-list-i.md`). Mind Blank: SRD 3.5 (`spells/spell-list-ii.md:1359`): immune alla magia mentale/emotiva e allo scrutare.
-- Earthquake: SRD 3.5 (`spells/spell-list-i.md:775`), raggio 80 ft. Il Giudizio della Montagna è di 15 m: potere della casa, non SRD.
-- Rubino: state.md, tabella artefatti (Ruby single-use SPENT at the ancient battle, ≈372 DR).
-- Tutti gli altri poteri (Corona, Senzienza, Aura, Risonanza, Richiamo, Topazio, Smeraldo): `[Private source]` e `[CANONE — DM]`, scheda 00 e 03.
-
-Conflitti di scheda (da portare al custode del canone):
-1. **Punteggio di partenza di Destrezza.** Risolto dalla decisione di Jfs (MS-0309): 14 → 12 → 10. La tabella markdown della scheda 00 (10 → 8 → 6) è il dato vecchio e va allineato; lo stato di `campaign/state.md` (riga 405) dice ancora 10 → 8 → 6 e va allineato dal custode.
-2. **Mente Vuota, ampiezza (scelta di Jfs, 5/12).** Vale la scheda consegnata al giocatore (00, STATO-ATTUALE r.38): immune al mentale e alla divinazione. Le pagine HTML 02 e 03 (giocatore e DM) sono state allineate alla stessa formula. La regola SRD di Mind Blank è un riferimento, non la definizione del potere.
-3. **Protezione +2 dopo il dono.** Coerente fra le due schede (+2 con il dono, +3 senza).
-
-Casi dubbi, da portare a Jfs (CARD per Jfs):
-1. Ampiezza della Mente Vuota: decisa da Jfs il 5/12 (vale la scheda 00: mentale e divinazione). Nessuna card aperta.
-2. CARD per Jfs: raggio del Giudizio della Montagna, 15 m (dal centro o dal bordo?). Opzioni: (a) dal centro; (b) dal bordo. Consigliata: (a), la lettura più semplice. Riga: scheda 00, Smeraldo.
-3. CARD per Jfs: Richiamo Ancestrale a più di 30 m di linea (una stanza di distanza). Opzioni: (a) solo entro 30 m; (b) anche fuori linea di vista. Consigliata: (a), perché la scheda dice 30 m senza altro.
-
-Viaggi nel tempo (Topazio): gli errori tipici da evitare, e che lo specchietto scrive in Non fa, sono: credere che il viaggio sia gratuito (1d10 anni a ogni viaggio, permanenti); dimenticare che il pegno vale per chi non è nano né fedele (per Thorik, nano, il pegno non si paga); pensare che il Topazio si attivi fuori da un Nodo Terrestre; contare che il Rubino riapra un viaggio (speso e non riattivabile).
-
-Comandi: nessun altro controllo di canone da fare su questo foglio: i poteri di stadio 4 non ci sono.
+Fonti e card: nel master DM, sezione «Note dello specchietto giocatore». Fonti di base: scheda, SRD.
 -->

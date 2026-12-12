@@ -1296,3 +1296,31 @@ Prerequisiti per il Portatore: Nano o Mezzonano, Bonus Attacco Base +5, capacit�
 
 almeno un incantesimo divino, Fede Vera (Moradin)
 
+
+
+## Note dello specchietto giocatore (solo DM)
+
+Documentazione da aggiornare: nessuna (il foglio è derivato dalle schede 00 e 03; le CARD sono nella nota DM).
+
+Fonti di ogni numero e regola.
+- Schede: `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` (markdown) e `03_Corona_3_Gemme.html` (versione giocatore). Le «Note DM» della scheda non sono state riportate nello specchietto, salvo i fatti di stato.
+- Dal primo giorno: `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` righe 41-45 («Quello che ti ha dato dal primo giorno»); fonte della voce: pagina `03_Corona_3_Gemme.html`.
+- DES: canone 14 → 12 → 10, scelta di Jfs del 3/12, registrata in MS-0309 (`plans/MEMORIA-STORICA.md`) e nella scheda 00 (riga 153).
+- Cura, Resist Energy, Shatter: SRD 3.5 (`spells/spell-list-i.md`). Mind Blank: SRD 3.5 (`spells/spell-list-ii.md:1359`): immune alla magia mentale/emotiva e allo scrutare.
+- Earthquake: SRD 3.5 (`spells/spell-list-i.md:775`), raggio 80 ft. Il Giudizio della Montagna è di 15 m: potere della casa, non SRD.
+- Rubino: state.md, tabella artefatti (Ruby single-use SPENT at the ancient battle, ≈372 DR).
+- Tutti gli altri poteri (Corona, Senzienza, Aura, Risonanza, Richiamo, Topazio, Smeraldo): `[Private source]` e `[CANONE — DM]`, scheda 00 e 03.
+
+Conflitti di scheda (da portare al custode del canone):
+1. **Punteggio di partenza di Destrezza.** Risolto dalla decisione di Jfs (MS-0309): 14 → 12 → 10. La tabella markdown della scheda 00 (10 → 8 → 6) è il dato vecchio e va allineato; lo stato di `campaign/state.md` (riga 405) dice ancora 10 → 8 → 6 e va allineato dal custode.
+2. **Mente Vuota, ampiezza (scelta di Jfs, 5/12).** Vale la scheda consegnata al giocatore (00, STATO-ATTUALE r.38): immune al mentale e alla divinazione. Le pagine HTML 02 e 03 (giocatore e DM) sono state allineate alla stessa formula. La regola SRD di Mind Blank è un riferimento, non la definizione del potere.
+3. **Protezione +2 dopo il dono.** Coerente fra le due schede (+2 con il dono, +3 senza).
+
+Casi dubbi, da portare a Jfs (CARD per Jfs):
+1. Ampiezza della Mente Vuota: decisa da Jfs il 5/12 (vale la scheda 00: mentale e divinazione). Nessuna card aperta.
+2. CARD per Jfs: raggio del Giudizio della Montagna, 15 m (dal centro o dal bordo?). Opzioni: (a) dal centro; (b) dal bordo. Consigliata: (a), la lettura più semplice. Riga: scheda 00, Smeraldo.
+3. CARD per Jfs: Richiamo Ancestrale a più di 30 m di linea (una stanza di distanza). Opzioni: (a) solo entro 30 m; (b) anche fuori linea di vista. Consigliata: (a), perché la scheda dice 30 m senza altro.
+
+Viaggi nel tempo (Topazio): gli errori tipici da evitare, e che lo specchietto scrive in Non fa, sono: credere che il viaggio sia gratuito (1d10 anni a ogni viaggio, permanenti); dimenticare che il pegno vale per chi non è nano né fedele (per Thorik, nano, il pegno non si paga); pensare che il Topazio si attivi fuori da un Nodo Terrestre; contare che il Rubino riapra un viaggio (speso e non riattivabile).
+
+Comandi: nessun altro controllo di canone da fare su questo foglio: i poteri di stadio 4 non ci sono.

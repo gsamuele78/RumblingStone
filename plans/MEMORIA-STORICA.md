@@ -5449,3 +5449,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** Corona S3 (r8, giocatore e DM): il +4 CAR arriva al rito dello Smeraldo, non all'indossare (state.md 2026-12-05, DEF-1 §9, `thorik.yaml`); la Corona si è aperta due volte (Smeraldo e rito di Hella, state.md 2026-12-10); deviazione +2 e dono dichiarato fatto (state.md); pagina Aegis indicata al posto di «chiedila al DM»; tabella DM allineata (S3 oggi, Momento 1 «+2, +1 se ha donato»). Aegis S1 (r5): rimesso il Bane contro Fauci di Palude, che resta allo stadio 1 (state.md r.405, INF-002) e mancava; dono dichiarato; banner non più «da consegnare»; Ritornante «appena prima del turno» come l'SRD. Specchietto di Aegis portato da S0 a S1. Markdown di stato della Corona: tabella e CAR 9 → 13. Pagine S0-S2 non toccate (passato).
 - **Verifica:** `test_versioni_artefatti` 5 passed, `validate_specchietti --richiedi-tutti` 0 errori; SRD Commune: 10 minuti, 1 domanda per livello, 100 PE.
 - **Questioni aperte:** per Jfs, aura della Forgia Eterna dopo la prima volta (azione e durata); Comunione (numero di domande e costo 100 PE); Mente Vuota con Volontà Adamantina (ridondanza); poteri del Manto RD «epico e male» (D7) contro «5/epico» di DEF-4; specchietto della Corona con la marca INFERRED sull'Aura.
+
+### MS-0454 · 2026-12-12 · R-225: lettura a freddo sulle schede Corona S3 e Aegis S1
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo ca-netta rd-manto
+- **Origine:** rilievi del lettore a freddo sul commit 4da4fd235, verificati sui file e sul canone.
+- **Testo:** CA netta del dono scritta su Corona 03 (giocatore, DM) e specchietto: deflessione +2, -1 CA a parte, +1 netto (state.md r.91 e r.406). Rubino speso nel Salto al 1372, non nella battaglia di mille anni fa (specchietto e state.md r.418). RD del Manto «5/epico e malvagio» anche in DEF-4 r.4124 (D7, riga dell'audit chiusa). Aura della Forgia: azione standard e durata scritte sul foglio giocatore senza INFERRED, in attesa della scelta di Jfs. Valore della Mente Vuota (120.000 mo, audit §10) dichiarato su Corona 03. Aegis S1: tolto il valore in mo dal foglio giocatore, Bane «1/incontro». Blocchi «NOTE PER IL DM» spostati dagli specchietti ai master DM. Corona S3 r9, Aegis S1 r6. Il ramo «Ho rifiutato» non è stato aggiunto: il dono è canone (state.md r.91).
+- **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
+- **Questioni aperte:** scelte per Jfs: azione dell'Aura, Comunione (1 round o 10 minuti), azione di Intuito di Moradin, CD 15 di Comando, allineamento di Aegis, LI di Cura ferite e Resistere all'energia, sovrapposizioni Corona/Aegis. Le pagine S0 di Aegis sono superate e non sono state toccate.

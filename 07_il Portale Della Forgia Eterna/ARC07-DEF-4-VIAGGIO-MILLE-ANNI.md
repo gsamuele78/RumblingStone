@@ -4121,7 +4121,7 @@ non dal ritorno, e non aspetta che la Corona sia completa.
   si somma: qui arriva **solo la metà che potenzia**.
 - **Il Manto di Pietra e Spirito NON è di questo rituale**, e il giocatore lo
   sa: è sulla sua scheda dal **Rituale 3**, riga «Rit. 3», *Mente Vuota*
-  permanente e RD 5/epico. La riga della matrice che lo dava qui era una
+  permanente e RD 5/epico e malvagio (D7). La riga della matrice che lo dava qui era una
   mappatura vecchia, ed è stata corretta.
 
 #### Momento 5 — il torque del re `[CANONE — DM 2026-10-11]`
