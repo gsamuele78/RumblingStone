@@ -24,8 +24,8 @@ Source: d20srd.org/srd/theBasics.htm and related pages
 **Saving throw:** d20 + base save + ability mod + magic bonuses + misc
 **Ability check:** d20 + ability modifier (no ranks added)
 
-**Natural 20:** Always hits (attack) / always succeeds (skill, threat of crit on attack)
-**Natural 1:** Always misses (attack) / auto-fails (save)
+**Natural 20:** Always hits (attack; also a threat of crit) / always succeeds (saving throw) — SRD Combat Statistics, «Automatic Misses and Hits» e «Automatic Failures and Successes»
+**Natural 1:** Always misses (attack) / always fails (saving throw)
 Note: Natural 1/20 do NOT auto-fail/succeed skill checks in RAW 3.5.
 
 ---

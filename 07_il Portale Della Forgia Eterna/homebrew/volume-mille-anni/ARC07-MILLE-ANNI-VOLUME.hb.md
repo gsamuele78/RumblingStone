@@ -875,7 +875,8 @@ l'alchimista, la cappella, e sono scesi nelle gallerie a cercare Zeth. Sul
 foglio ci sono quindi **3 tacche**. Ne restano 5: il campo e il ritorno ci
 stanno, le otto ore di sonno no.
 
-**Si segna su un foglio, in vista.** Dal tramonto all'alba ci sono **8 tacche**,
+**Si segna su un foglio, in vista.** Dal consiglio all'alba ci sono **8 tacche**
+(dall'arrivo all'alba sono circa dodici ore, e le prime quattro passano prima che il consiglio apra l'orologio, come nella scena di arrivo),
 e quando il foglio arriva sul tavolo la prima è già segnata: il consiglio. Ogni
 tacca è mezz'ora scarsa di gioco reale.
 
@@ -1280,7 +1281,7 @@ quelle, non ce ne sono altre.
 | Frecce, quadrelli, fuoco dell'alchimista, olio | — | 0 | tutto sulle mura. Semmai li compra lei, qui sotto |
 | Mithral lavorato | — | 0 | nella fortezza giovane non ce n'è |
 | *Ristorare inferiore* · *rimuovi malattia* | 60 · 150 mo | a richiesta | |
-| *Neutralizza veleno* · *ristorare* | 280 · 380 mo | a richiesta | *ristorare* con 100 mo di polvere di diamante inclusi. **Non** toglie il −4 alla DES di Thorik: è il prezzo del rito, non un risucchio |
+| *Neutralizza veleno* · *ristorare* | 280 · 380 mo | a richiesta | *ristorare* con 100 mo di polvere di diamante inclusi. **Non** toglie il −4 alla DES di Thorik: è il prezzo del rito, non un risucchio. Il conto: *neutralizza veleno* è di 4° per il chierico. Servizio: livello dell'incantesimo × livello dell'incantatore × 10 mo (`KIT-ANTI-IMPROVVISAZIONE-VALLE`, prezzi dei servizi), con LI 7, minimo della pergamena SRD per un 4° (2 × livello − 1): 4 × 7 × 10 = 280. La pergamena da vendere, 25 mo per la stessa formula, è 700 nella tabella di Brynja più sotto |
 | *Rianimare morti* | 5.450 mo | 1 | le 5.000 di diamante incluse, e c'è un diamante solo in tutta la fortezza |
 
 ⚠️ **Ogni cura comprata stanotte alla cappella è una cura che all'alba manca
@@ -1529,7 +1530,7 @@ fatte lei.
 | Pergamena di *cura ferite gravi* | 5 | Brynja | 375 | 1.875 |
 | Pergamena di *neutralizza veleno* | 3 | Brynja | 700 | 2.100 |
 | Pozione di *cura ferite gravi* (5° livello) | 3 | Brynja | 750 | 2.250 |
-| Pozione «di CFC»: una quinta della scorta di §8 B, 3d8+11 | 1 | Brynja | 1.650 | 1.650 |
+| Pozione «di CFC»: una in più delle quattro della scorta di §8 B, 3d8+11 | 1 | Brynja | 1.650 | 1.650 |
 | Pozione di *neutralizza veleno*, un'eccezione: l'SRD non fa pozioni oltre il 3° livello, e queste sono le ultime della cappella | 5 | Brynja o Kettra | 750 | 3.750 |
 | Pozione di *invisibilità* | 2 | Brynja | 300 | 600 |
 | Pozione di *velocità* | 3 | Kettra | 750 | 2.250 |
@@ -1749,8 +1750,8 @@ organizzazioni dell'SRD (una tribù goblin ha da 10 a 24 worg).
 |---|---|---|---|
 | **i cavalieri dei lupi**, goblin su worg | 6 squadre da 10 in giro alla volta: 60 worg sui circa 120 del campo | l'anello **fuori** dal campo, circa 6 km di giro. Ogni squadra tiene un chilometro e ripassa dallo stesso punto ogni quarto d'ora | il worg: Ascoltare e Osservare **+6**, olfatto a **9 m** (18 m col vento a favore, 4,5 m contro), scurovisione 18 m. Il goblin in sella: +2 |
 | **le ronde degli orchi** | quattro orchi e un sergente di 3°, una ogni 200 m circa | dentro, fra i fuochi | Ascoltare e Osservare **+1** |
-| **gli squadroni hobgoblin** | sei in fila, uno per quartiere | dentro, verso il centro | Ascoltare e Osservare **+2**. Sono i soli che marciano al passo |
-| **le vedette goblin** | due per carro, sui carri dei viveri | dentro, ai margini dei fuochi | Ascoltare e Osservare **+2**, scurovisione 18 m. Strillano prima di pensare |
+| **gli squadroni hobgoblin** | sei in fila, uno per quartiere | dentro, verso il centro | Ascoltare e Osservare **+2** (SRD, hobgoblin guerriero di 1°: Ascoltare +2, Osservare +2), scurovisione 18 m (SRD: 60 piedi). Sono i soli che marciano al passo |
+| **le vedette goblin** | due per carro, sui carri dei viveri | dentro, ai margini dei fuochi | Ascoltare e Osservare **+2** (SRD, goblin guerriero di 1°: Ascoltare +2, Osservare +2), scurovisione 18 m (SRD: 60 piedi). Strillano prima di pensare |
 
 - **Il primo blocco è l'anello dei lupi**, e al ritorno lo è l'ultimo. Prima
   della prova si tira 1d6: con **1-2** una squadra passa entro fiuto. Contro il
@@ -3689,7 +3690,7 @@ finché l'assalto è aperto: il tesoro è lì.
 
 #### PG che volano o saltano — quota, raggio, cosa non possono fare
 
-Il drago entra a 45 m, resta a 19,5 m di quota fra un turno e l'altro
+Il drago entra dall'alto a 45 m, e sopra il cortile la sua quota di gioco è 19,5 m: vi resta fra un turno e l'altro
  e scende sotto i 9 m solo
 per mordere. I numeri dei PG vengono dalle loro schede e dalla PR #664; qui
 non ce ne sono di nuovi.
@@ -4477,7 +4478,7 @@ ___
 
 **DIFESA**
 ___
-**CA 26** (−1 taglia, +10 arm. completa di mithral +2, +3 DES, +4 nat), contatto 12, impreparato 26 (Schivare Prodigioso Migliorato); 24 in Ira. Il mithral alza la DES massima a +3 (SRD); è preda presa ai nani, e i nani la riconoscono · **pf 283** (15 DV, massimi per dado), 328 in Ira Superiore · TS Tempra +18 (+21 in Ira), Riflessi +9, Volontà +9 (+12 in Ira; +16 contro gli ammaliamenti, Volontà Indomita) · RD 3/— (barbaro 13) · Schivare Prodigioso Migliorato · Percepire Trappole +4 · Volontà Indomita (14°)  
+**CA 26** (−1 taglia, +10 arm. completa di mithral +2, +3 DES, +4 nat), contatto 12, impreparato 26 (Schivare Prodigioso Migliorato); 24 in Ira. Il mithral alza la DES massima di **+2** sopra la base dell'armatura (SRD, *Materiali speciali*, mithral: la piastra completa ha base +1, quindi **+3**); è preda presa ai nani, e i nani la riconoscono · **pf 283** (15 DV, massimi per dado), 328 in Ira Superiore · TS Tempra +18 (+21 in Ira), Riflessi +9, Volontà +9 (+12 in Ira; +16 contro gli ammaliamenti, Volontà Indomita) · RD 3/— (barbaro 13) · Schivare Prodigioso Migliorato · Percepire Trappole +4 · Volontà Indomita (14°)  
 
 **ATTACCO**
 ___
@@ -4807,7 +4808,7 @@ delle gru.
 
 **Le quote dei luoghi**. Dalla lavagna del 5/12: le
 torri agli angoli sono alte **15 m**, la balista dentro la montagna sta a **12 m**,
-le mura a **10 m**: Jfs aveva detto 10,5 «mi sembra» e poi ha rimandato alla foto della lavagna, dove accanto al tratto di mura c'è scritto «H 10», senza mezzo metro (il «10.5» scritto è solo quello di Artemis e delle viverne). La balista a 12 m è una delle tre, non una quarta: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest.
+le mura esterne a **10 m**, e il camminamento sta **4,5 m** sopra il cortile: Jfs aveva detto 10,5 «mi sembra» e poi ha rimandato alla foto della lavagna, dove accanto al tratto di mura c'è scritto «H 10», senza mezzo metro (il «10.5» scritto è solo quello di Artemis e delle viverne). La balista a 12 m è una delle tre, non una quarta: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest.
 
 | Pezzo | Numeri | Base |
 |---|---|---|
@@ -4835,7 +4836,7 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
   per la scena. Lo grida il re quando il drago picchia, ed è il segnale per gli
   argani.
 
-**Le guardie reali**. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. Equipaggiamento e talenti sono INFERRED, come sotto.
+**Le guardie reali**. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto, e dove la fonte non c'è è INFERRED.
 
 <!-- blocco: guardia-reale-scheda -->
 {{monster,frame
@@ -4843,20 +4844,31 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
 *Umanoide (nano), legale · Guerriero 11* · GS 11
 ___
 **Taglia** Media · **Spazio** 1,5 m (1 quadretto) · **Portata** 1,5 m (1 quadretto)
-**Iniziativa** +1 · **Sensi** scurovisione 18 m
+**Iniziativa** +5 (DES +1, Iniziativa Migliorata +4) · **Sensi** scurovisione 18 m
 
 **DIFESA**
 ___
-**CA 21** (armatura completa +8, scudo pesante +2, DES +1), contatto 11, impreparato 20 · **pf 98** (11d10+33 in media) · TS Tempra +10, Riflessi +4, Volontà +4 (+2 contro veleni e incantesimi)  
+**CA 22** (armatura completa +8, scudo pesante +2, DES +1, Schivare +1), contatto 12, impreparato 20 · **pf 109** (98 con il primo dado al massimo, più 11 di Robustezza; 104,5 con la media dei dadi) · TS Tempra +12 (+14 contro veleni e incantesimi), Riflessi +4, Volontà +6  
 
 **ATTACCO**
 ___
-Vel 6 m · **Mischia** ascia da guerra nanica +15/+10/+5 (1d10+5, critico 20/×3) · BAB +11, FOR +3, Arma Focalizzata +1, con Arma Specializzata +2 ai danni  
+Vel 6 m · **Mischia** ascia da guerra nanica +16/+11/+6 (1d10+5, critico 19-20/×3) · BAB +11, FOR +3, Arma Focalizzata +1, Arma Focalizzata Superiore +1, Arma Specializzata +2 ai danni. **Attacco Poderoso** è un'opzione del round, non entra nel tiro normale (vedi il conto).  
 
 **STATISTICHE**
 ___
-For 16, Des 12, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Attacco Poderoso, Robustezza, Tempra Possente, Volontà di Ferro, Schivare, Riflessi in Combattimento, Iniziativa Migliorata, Combattere alla Cieca · **Equipaggiamento** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri)  · **Linguaggi** Comune, Nanico  
+For 16, Des 13, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali). Da guerriero: Arma Focalizzata (L1), Attacco Poderoso (L2), Arma Specializzata (L4), Schivare (L6), Critico Migliorato (L8), Arma Focalizzata Superiore (L10). Generali: Tempra Possente (L1), Volontà di Ferro (L3), Robustezza (L6), Iniziativa Migliorata (L9).  · **Equipaggiamento** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri)  · **Linguaggi** Comune, Nanico  
 }}
+
+**I conti** (SRD 3.5, d20srd.org):
+- CA 22: 10 + armatura completa 8 + scudo pesante 2 + DES +1 + Schivare +1. Schivare richiede Des 13 (SRD, Talenti): la bozza aveva Des 12, e la Des sale a 13 senza cambiare il modificatore. Contatto 12 (la schivare vale contro il contatto), impreparato 20 (si perdono DES e schivare).
+- pf 109: 11d10 con il primo dado al massimo (10), più 10 dadi medi (5,5 a dado, 55), più Cos +3 per livello (33): 98. Robustezza (SRD): +3, più 1 per dado vita oltre il 3°, cioè +8: 11. Media statistica senza il massimo al primo livello: 60,5 + 33 + 11 = 104,5.
+- Tempra +12: base buona 2 + ½ livello (5) = 7, Cos +3, Tempra Possente +2 (SRD: Tempra Possente, +2 sui TS di Tempra) = 12; +2 razziale nano contro veleni e incantesimi, quindi +14 (SRD, Nani).
+- Riflessi +4: base scarsa 1/3 di livello (3) più Des +1. Nessun talento lo tocca.
+- Volontà +6: base scarsa 3, Sag +1, Volontà di Ferro +2 (SRD).
+- Iniziativa +5: Des +1, Iniziativa Migliorata +4 (SRD).
+- Attacco +16/+11/+6: BAB +11/+6/+1, For +3, Arma Focalizzata +1, Arma Focalizzata Superiore +1 (SRD: si sommano, sono talenti diversi). Danno 1d10 +3 For +2 Arma Specializzata (SRD: l'ascia è a una mano, FOR ×1). Minaccia 19-20 con Critico Migliorato (SRD, requisito BAB +8), moltiplicatore ×3.
+- Attacco Poderoso (opzione): fino a −11 al colpire per +11 ai danni con una mano, il doppio con due mani (SRD, Attacco Poderoso).
+- Velocità 6 m: il nano non perde velocità con armatura media o pesante (SRD, Nani).
 <!-- /blocco -->
 
 **Il drago contro il re.** In passata il drago fa un attacco solo. Il morso
@@ -5252,9 +5264,7 @@ canone non li dà.
 La pianta di M7-B è all'inizio di questa appendice.
 
 
-Le posizioni dei PG sono di riferimento: le sceglie il tavolo, e se non le
-sceglie sfalsale su due righe, perché una linea di 30 m lungo la riga 16 li
-prende tutti. Il re è alle loro spalle, a L17.
+Le posizioni dei PG sono di riferimento: le sceglie il tavolo. Il re è alle loro spalle, a L17.
 
 Se il re esce come esca (A.5), va da L17 a L13; il drago atterra in K-M 9-11.
 Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
