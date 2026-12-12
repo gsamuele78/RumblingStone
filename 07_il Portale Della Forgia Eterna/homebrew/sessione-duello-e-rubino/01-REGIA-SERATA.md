@@ -334,6 +334,7 @@ sotto, cioè a 104.999.
 |---|---:|---|
 | Il duello: Skullcrusher Vecchio (GS 17) e le due viverne, EL 17 | **≈ 4.060** | se il duello ha un esito. Col vinto sporco i PX del drago si dimezzano, 1.950 invece di 3.900, e le viverne valgono i loro ≈ 160 solo se le uccidono i PG `[CANONE — DM 2026-11-27, serata-30-11 n. 11]` (`DEF-4` §8 A) |
 | Le Scene 12-13: il Rituale e il Rubino, premio di storia maggiore | **800** | quando si giocano |
+| Vatore, Scena 9 (scena grigia) | 500 | solo se si gioca: finora non è stato incontrato<!-- apparato --> (`campaign/REGISTRO-PX.md`, riga 109)<!-- /apparato -->, quindi non è nel conto qui sotto |
 | Le mura, Scena 10 | 600 | stasera, se a fine serata le mura reggono: nel log del 20/11 non c'è `[CANONE — DM 2026-11-27, serata-30-11 n. 12]` |
 
 Il conto: 91.066 + 4.060 + 800 = **95.926**, e con le mura **96.526**. Col

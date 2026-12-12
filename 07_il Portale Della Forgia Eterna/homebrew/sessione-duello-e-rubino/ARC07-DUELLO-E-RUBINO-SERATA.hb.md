@@ -549,6 +549,7 @@ sotto, cioè a 104.999.
 |---|---:|---|
 | Il duello: Skullcrusher Vecchio (GS 17) e le due viverne, EL 17 | **≈ 4.060** | se il duello ha un esito. Col vinto sporco i PX del drago si dimezzano, 1.950 invece di 3.900, e le viverne valgono i loro ≈ 160 solo se le uccidono i PG («Il Viaggio a 1.000 Anni fa» §8 A) |
 | Le Scene 12-13: il Rituale e il Rubino, premio di storia maggiore | **800** | quando si giocano |
+| Vatore, Scena 9 (scena grigia) | 500 | solo se si gioca: finora non è stato incontrato, quindi non è nel conto qui sotto |
 | Le mura, Scena 10 | 600 | stasera, se a fine serata le mura reggono: nel log del 20/11 non c'è |
 
 Il conto: 91.066 + 4.060 + 800 = **95.926**, e con le mura **96.526**. Col
@@ -1395,7 +1396,7 @@ aspetta. È il momento più grosso della campagna finora: non riempirlo tu.]`
    Fauci perde **un uso del soffio** (B4).
 3. **FUGGITO** (i PG scelgono la sopravvivenza / non lo intaccano): quasi illeso,
    ma **vi ha visti e riconosciuti**. → Fauci **+2 iniziativa** ma morale
-   fragile (fugge sotto 75 pf invece di 50) (B4).
+   fragile (fugge sotto 137 pf invece di 112, come nella tabella B4) (B4).
 **Le soglie**: a ⅓ dei pf fugge al suo turno, a meno che nel round
 prima abbia subito almeno due colpi (allora resta un round ancora). Se Balvar è
 morto si sposta tutta la soglia a **metà** pf, circa 168 col Vecchio e 149 con
