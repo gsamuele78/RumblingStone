@@ -5416,7 +5416,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Chiuso con fonte** (secondo giro, stessa voce del CHANGELOG): Mithral DES max +3, SRD «Materiali speciali», mithral +2 sopra la base, piastra completa base +1; orologio della notte 8 tacche dal consiglio all'alba, le dodici ore sono dall'arrivo (CANONE 2026-10-12, D71), sosta e sonno a parte; sensi hobgoblin e goblin di 1° SRD, Ascoltare e Osservare +2, scurovisione 60 piedi = 18 m; pozioni di Brynja tenute come nel conto degli acquisti (la scorta di invisibilità in banco è 5, ne sono comprate 2), la pozione «di CFC» è corretta a «una in più delle quattro» della scorta del re; neutralizza veleno 280 come servizio (4 × LI 7 × 10 mo, metodo di KIT-ANTI-IMPROVVISAZIONE-VALLE), 700 la pergamena (4 × 7 × 25 mo, SRD).
 - **Questioni aperte:** due card per il DM, da lunedì. (1) Balista B1/B2 «a 12 m»: non toccate, lavoro del cartografo su M7-B. (2) Resistenza dell'orso a Brynja: non compare nel cache SRD 3.5 (è un incantesimo di manuale, non verificato sulla lista del chierico del manuale dell'utente); il lancio e i 173 pf restano com'erano, da confermare sul manuale dell'utente. INFERRED: scelta dei talenti, equipaggiamento senza fonte, Des 13. Errore corretto: «98 in media» diceva il primo dado al massimo; la media è 104,5. Il punto 3 di MS-0449 sul Natural 20 è chiuso: l'SRD lo dà per i TS.
 
-### MS-0451 · 2026-12-12 · R-225: la serata di lunedì finisce dopo il Salto del Rubino
+### MS-0451 · 2026-12-12 · R-225: argani di M7-B nella griglia, con la discesa di 6,5 m per argano
+
+- **Data:** 2026-12-12
+- **PR:** #887
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** mappa-m7b argani fosse cortile-interno discesa-drago griglia
+- **Origine:** thread «Fare la tattica del re e chiarire il salto» (R-225), lettura a freddo di DEF-4
+- **Testo:** La mappa M7-B del cortile interno porta fosse, argani e Durik in griglia (fosse C-E 9-11, T-V 9-11, N-P 14-16; argani D10, U10, O15; Durik U16) in DEF-4 App. D, nel master delle mappe, nel contratto JSON e negli SVG; la legenda dice «quota = 19,5 m - 6,5 m x vittorie (13 / 6,5 / a terra)». Misure: validate_maps ok (73 SVG, 47 master), qualità del cortile 98, pytest sulle mappe 230 passed. Limiti aperti: 🏗 vale gru e argano (ambiguo); anello M15 e baliste B1-B3 senza simbolo; balista «a 12 m» non decisa (card solo se tocca lunedì); il PNG tracciato è un artefatto locale.
+
+### MS-0452 · 2026-12-12 · R-225: la serata di lunedì finisce dopo il Salto del Rubino
 
 - **Data:** 2026-12-12
 - **PR:** #888
