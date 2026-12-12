@@ -79,7 +79,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 ## Senzienza (Ego 20)
 
 - **Fa:** Aegis Fang ha Intelligenza 16, Saggezza 17, Carisma 18. Parla in Comune e Nanico, e comunica in telepatia. Ha scurovisione 18 m e Udito. Parla poco, consiglia solo nelle situazioni più disperate, e quando un drago è vicino lo senti.
-- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: con Ego 20 un disaccordo grave con Thorik è una partita vera, e il DM decide quando e con quale prova. Al rito di Hella hai donato: fino alla fine della Battaglia di Hammerfist non tira l'opposizione contro di te.
+- **Non fa:** non ti obbedisce in silenzio. Se in una scena chiedi all'ascia qualcosa che non le piace, può opporsi: con Ego 20 un disaccordo grave con te è una partita vera, e il DM decide quando e con quale prova. Al rito di Hella hai donato: fino alla fine della Battaglia di Hammerfist non tira l'opposizione contro di te.
 - **Tipo di azione e usi:** Sempre attivo · costante.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** quando l'Ego si oppone e con quale prova.

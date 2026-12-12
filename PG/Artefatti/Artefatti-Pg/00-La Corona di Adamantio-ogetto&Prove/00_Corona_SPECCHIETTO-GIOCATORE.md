@@ -1,6 +1,6 @@
 # SPECCHIETTO — Corona di Adamantio (Thorik), stadio 3
 
-Stato: stadio 3, le tre gemme accese o spese (Topazio e Smeraldo accesi; Rubino spento nell'incasso, una gemma spesa), Rituali 1-4 completati. Foglio aggiornato al 2026-12-12.
+Stato: stadio 3, tre gemme nell'incasso (Topazio e Smeraldo accesi; Rubino spento, una gemma spesa), Rituali 1-4 completati. Foglio aggiornato al 2026-12-12.
 Ciò che non è qui, la Corona non lo fa, salvo le sinergie, che stanno sulla scheda.
 
 Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le sinergie con l'Anello e i Bracieri (Colpo dell'Alba Oscura, Trinità Divina) vale la scheda. Per il resto, se una cosa non c'è, non è permessa: chiedi al DM prima di tentarla.
@@ -67,7 +67,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 - **Non fa:** non ti dice cosa c'è lì: indica una direzione, e basta.
 - **Tipo di azione e usi:** Standard · 1/giorno.
 - **Dopo l'uso:** la giornata si ricarica all'alba.
-- **Chiedi al DM:** quale gemma la Guida cerca adesso.
+- **Chiedi al DM:** che cosa cerca la Corona adesso.
 
 ## Intuito di Moradin
 
@@ -83,7 +83,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 - **Non fa:** il +4 di morale non vale per i non nani, e non si somma al +1 di morale della Consapevolezza né a quello della Benedizione: vale il più alto. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°).
 - **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** si ricarica con la settimana.
-- **Chiedi al DM:** quanto dura il +4 di morale, da che distanza un nano ti vede, e se gli effetti sui nemici dei nani valgono anche contro creature immuni alla paura.
+- **Chiedi al DM:** quanto dura il +4 di morale, da che distanza un nano ti vede, e se gli effetti sui nemici dei nani valgono contro creature immuni alla paura (di regola no: lo scosso è un effetto di paura).
 
 ## Risonanza con Aegis Fang (solo con l'ascia in mano)
 
@@ -131,15 +131,15 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 ## L'Eco del Custode (il dono a Hella)
 
 - **Fa:** lo Scudo del Custode è di Hella: prende su di sé il danno destinato a un alleato entro 9 m, dimezzato. Tu, quando lei lo usa, sei accelerato (come *velocità*) per 3 round.
-- **Non fa:** l'uso non è tuo e non lo segni. Se in un round non accorci la distanza verso chi lei ha protetto con un'azione di movimento, l'accelerazione si spegne; il passo di 1,5 m non conta. Dopo la scena Hella può rendertela una volta sola.
-- **Tipo di azione e usi:** Immediata · l'uso 1/giorno è di Hella.
+- **Non fa:** l'uso non è tuo e non lo segni. Se in un round non accorci la distanza verso chi lei ha protetto con un'azione di movimento, l'accelerazione si spegne; il passo di 1,5 m non conta. Una volta sola, nel momento del bisogno, Hella può renderti il punto di deviazione per una scena intera: in quella scena la Corona torna a +3.
+- **Tipo di azione e usi:** Immediata, ma non è tua: nessuna azione per te · l'uso 1/giorno è di Hella.
 - **Dopo l'uso:** nulla da segnare per te. Si ricarica all'alba, per lei.
 - **Chiedi al DM:** se l'accelerazione si somma ad altre fonti di velocità.
 
 ## Quello che la Corona ti è costato
 
-- **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo due volte: per incastonare lo Smeraldo e per il rito di Hella. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS.
-- **Non fa:** la Corona non si toglie, neanche con tutte e tre le gemme accese, e se qualcuno te la vuole strappare non collabora. Per toglierla serve Rimuovere Maledizione, con prova di LI CD 25 (regola della casa).
+- **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo due volte: per incastonare lo Smeraldo e per il rito di Hella. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS. Il dono a Hella ti costa anche −1 alla CA, che si conta a parte dalla deviazione.
+- **Non fa:** la Corona non si toglie, neanche con le tre gemme nell'incasso, e se qualcuno te la vuole strappare non collabora. Per toglierla serve Rimuovere Maledizione, con prova di LI CD 25 (regola della casa).
 - **Tipo di azione e usi:** Sempre attivo · costo costante, non si spende.
 - **Dopo l'uso:** nulla da spendere. Per toglierla serve Rimuovere Maledizione, con prova di LI CD 25 (regola della casa).
 - **Chiedi al DM:** nulla sul punteggio di Destrezza: è fissato al rito.

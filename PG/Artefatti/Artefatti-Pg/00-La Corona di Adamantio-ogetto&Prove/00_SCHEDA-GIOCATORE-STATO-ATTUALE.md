@@ -1,9 +1,9 @@
 # CORONA DI ADAMANTIO — Scheda Giocatore (STATO ATTUALE)
 
-> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r11, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
+> **SUPERATA** dalla pagina `03_Corona_3_Gemme.html` (stadio 3, r14, 2026-12-12). Questa scheda non va stampata: serve al DM come storico. Per il tavolo vale la pagina S3 e lo specchietto. Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`.
 
 
-> **Come si usa questa scheda (DM)**: è l'**unica** scheda da dare al
+> **Storico (DM)**: questa scheda NON si stampa e non si dà al giocatore: per il tavolo vale la pagina `03_Corona_3_Gemme.html`. In origine era la scheda da dare al
 > giocatore di Thorik. Contiene SOLO i poteri già sbloccati — l'artefatto è
 > vivo e cresce: quando uno stadio si sblocca, il DM stampa lo snapshot
 > successivo e ritira il precedente. Niente qui dentro spoilera gli stadi
@@ -19,7 +19,7 @@
 Smeraldo accesi, Rubino speso nel ritorno al 1372**, **Rituali 1-4
 completati**. Le pagine da stampare sono quelle a stadi (ADR-0071): oggi
 `03_Corona_3_Gemme.html` per il giocatore e `03_Corona_3_Gemme_DM.html` per il
-DM, che portano la versione `corona · S3 · r7 · 2026-09-28`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
+DM, che portano la versione `corona · S3 · r14 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
 §0. Questa scheda markdown resta la fonte di lavoro, e la pagina a stadi `03_…` ne riporta lo stesso contenuto, con le
 schede dei poteri pronte da stampare.*
 
@@ -72,7 +72,7 @@ si era perso in tutte le schede successive)*
 
 | Quando | Effetto permanente | Fonte |
 |---|---|---|
-| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **non è più rimovibile volontariamente**, nemmeno con tutte e tre le gemme (salvo *Rimuovere Maledizione* CD 25) — ✅ confermato DM 2026-09-04 e 2026-12-03; si è aperta **solo due volte**: per incastonare lo Smeraldo e per il rito di Hella (canone DM 2026-12-10) | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
+| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **non è più rimovibile volontariamente**, nemmeno con tutte e tre le gemme (salvo *Rimuovere Maledizione* con prova di LI CD 25, regola della casa) — ✅ confermato DM 2026-09-04 e 2026-12-03; si è aperta **solo due volte**: per incastonare lo Smeraldo e per il rito di Hella (canone DM 2026-12-10) | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
 | **Al rito dello Smeraldo** (2026-07-31) | **−2 DES**, **+2 COS** e **+4 CAR** — il Peso del Mondo accettato nel corpo (canone DM 2026-12-05) | `ARC07-DEF-1` §9, Opzione B |
 
 **Il conto, in chiaro — e attenzione a non leggerlo come un malus solo.**
@@ -146,8 +146,8 @@ rito celebrato** dopo la Prova della Sala Profonda; il modulo lo numera
 
 **3-ter. Nessun −2 COS.** Oggi Thorik ha **+2 COS** da questo rito e nessun
 malus di Costituzione. Il «Sangue della Stirpe» (−2 COS) era un Dono della
-prima stesura, **superato il 2026-09-12**: al rito di Hella Thorik dona il **+2
-di deviazione** della Corona (sezione in fondo a questa scheda). *(Corretto
+prima stesura, **superato il 2026-09-12**: al rito di Hella Thorik dona un punto
+della **deviazione** della Corona (da +3 a +2) (sezione in fondo a questa scheda). *(Corretto
 nell'audit del 2026-09-25: questa nota era rimasta alla stesura v1.)*
 
 **3-quater. Il −2 DES «di quando l'ha indossata» esiste, e s'era perso.**

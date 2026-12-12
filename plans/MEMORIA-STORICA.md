@@ -5519,3 +5519,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** lo Scudo del Custode torna a Hella e a Thorik resta l'Eco del Custode (accelerato come velocità, 3 round, movimento verso chi è protetto); Comunione si attiva in 1 round con una domanda per round fino a 20; Rubino spento nell'incasso, tre gemme, una spesa; Rimuovere Maledizione con prova di LI CD 25 (regola della casa); D1 e D5 uniformate; la Guida di Moradin con tre gemme la decide il DM; Aegis: la pietra rossa appena entrata nell'incasso, riga del lancio completa, Condotto con 150 pf, condizione del Colpo dell'Alba Oscura; cure e Resistere all'energia senza numeri nuovi; master di Aegis a stadio 1.
 - **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: LI delle cure di Aegis, prova di Ego 20 contro Thorik e suo bonus di Volontà, cosa cerca la Guida di Moradin con tre gemme, Ritornante dopo uno spostamento.
+
+### MS-0460 · 2026-12-12 · R-225: sesta lettura a freddo, Corona S3 r14, S2 r11 e Aegis S1 r12
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-225
+- **Temi:** corona aegis lettura-a-freddo specchietti
+- **Origine:** lettura a freddo sul commit 61695b293, verificata sui file e sull'SRD (equipment r.47; spells: Possenza Divina 1 round/livello, Benedizione, Protezione dal Male e Vista del Vero 1 minuto/livello; magic-items-vi r.59-61; magic-items-ii r.431-433).
+- **Testo:** tolte dalle pagine giocatore della Corona le condizioni chiuse (Radici della Memoria e Quaternità, restano nelle pagine DM; le pagine di Hella non si toccano perché Hella conosce il gancio della Ghianda, state.md r.445); restituzione dell'Eco del Custode con testo unico (una volta sola, scena intera, la Corona torna a +3); specchietto della Guida: «che cosa cerca la Corona adesso»; Visione Planare, Luce di Lathander e Aura di Soggezione spiegate; schede di stato superate dichiarate storiche e non stampabili; dono = un punto di deviazione (da +3 a +2), −1 CA a parte; matrice e master di Aegis allineati; default SRD del Ritornante e dell'Ego 20 solo nel DM, in attesa di Jfs; durate SRD dell'Aura nella nota DM; Bane contro Fauci con +2 di competenza.
+- **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
+- **Questioni aperte:** per Jfs: durata del +4 e dello scosso dell'Aura, esito del fallimento al Giudizio della Montagna, prova di Ego 20 e bonus di Volontà di Thorik, Ritornante dopo uno spostamento, Quaternità nelle pagine giocatore di Tordek e del Ring.

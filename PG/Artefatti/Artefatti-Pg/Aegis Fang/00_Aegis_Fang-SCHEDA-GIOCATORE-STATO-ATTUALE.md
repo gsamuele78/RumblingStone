@@ -1,9 +1,9 @@
 # AEGIS FANG — Scheda Giocatore (STATO ATTUALE)
 
-> **SUPERATA** da `01_Aegis_Fang_Stadio1.html` (stadio 1, r11, 2026-12-12). Questa scheda è ferma allo stadio 0 e non va stampata; per il tavolo valgono la pagina S1 e lo specchietto.
+> **SUPERATA** da `01_Aegis_Fang_Stadio1.html` (stadio 1, r12, 2026-12-12). Questa scheda è ferma allo stadio 0 e non va stampata; per il tavolo valgono la pagina S1 e lo specchietto.
 
 
-> **Come si usa questa scheda (DM)**: è l'**unica** scheda da dare al
+> **Storico (DM)**: questa scheda NON si stampa: per il tavolo vale `01_Aegis_Fang_Stadio1.html`. In origine era la scheda da dare al
 > giocatore di Thorik per Aegis Fang. Contiene SOLO i poteri già sbloccati —
 > l'arma è viva e cresce: quando il **Risveglio pieno** scatta (Assedio della
 > Forgia + Corona pienamente senziente), il DM stampa lo snapshot successivo
@@ -57,7 +57,7 @@ caccia ai draghi) l'arma può opporsi (il DM decide). Serve il popolo nanico
 prima del portatore.
 
 > **⚒️ Al rituale di Hella (P3B), Aegis Fang guarda.** L'ascia non viene donata
-> — il dono di Thorik è il **+2 di deflessione della Corona** (`ARC07-DEF-3`
+> — il dono di Thorik è un punto della **deviazione della Corona** (da +3 a +2) (`ARC07-DEF-3`
 > §5) — ma è **senziente, Ego 14**, e *«serve il popolo nanico prima del
 > portatore»*. Quindi ha un'opinione:
 > · 🟢 **se Thorik dona**: smette di dubitare di lui. **Nessuna prova di

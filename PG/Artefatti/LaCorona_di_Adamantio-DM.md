@@ -1300,12 +1300,12 @@ almeno un incantesimo divino, Fede Vera (Moradin)
 
 ## Note dello specchietto giocatore (solo DM)
 
-Documentazione da aggiornare: nessuna (il foglio è derivato dalle schede 00 e 03; le CARD sono nella nota DM).
+Il foglio è derivato dalle schede 00 e 03; le CARD sono nella nota DM.
 
 Fonti di ogni numero e regola.
 - Schede: `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` (markdown) e `03_Corona_3_Gemme.html` (versione giocatore). Le «Note DM» della scheda non sono state riportate nello specchietto, salvo i fatti di stato.
-- Dal primo giorno: `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` righe 41-45 («Quello che ti ha dato dal primo giorno»); fonte della voce: pagina `03_Corona_3_Gemme.html`.
-- DES: canone 14 → 12 → 10, scelta di Jfs del 3/12, registrata in MS-0309 (`plans/MEMORIA-STORICA.md`) e nella scheda 00 (riga 153).
+- Dal primo giorno: `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` righe 44-48 («Quello che ti ha dato dal primo giorno»); fonte della voce: pagina `03_Corona_3_Gemme.html`.
+- DES: canone 14 → 12 → 10, scelta di Jfs del 3/12, registrata in MS-0309 (`plans/MEMORIA-STORICA.md`) e nella scheda 00 (riga 156).
 - Cura, Resist Energy, Shatter: SRD 3.5 (`spells/spell-list-i.md`). Mind Blank: SRD 3.5 (`spells/spell-list-ii.md:1359`): immune alla magia mentale/emotiva e allo scrutare.
 - Earthquake: SRD 3.5 (`spells/spell-list-i.md:775`), raggio 80 ft. Il Giudizio della Montagna è di 15 m: potere della casa, non SRD.
 - Rubino: state.md, tabella artefatti (Ruby single-use SPENT at the ancient battle, ≈372 DR).
@@ -1313,12 +1313,15 @@ Fonti di ogni numero e regola.
 
 Conflitti di scheda (da portare al custode del canone):
 0. **Guida di Moradin con tre gemme.** La pagina giocatore dice solo «con tre gemme, cosa cerca lo decide il DM»: non c'è più una gemma mancante da indicare. Azione INFERRED, domanda per Jfs: cosa cerca la Guida; base: nessuna scheda lo dice.
-1. **Punteggio di partenza di Destrezza.** Risolto dalla decisione di Jfs (MS-0309): 14 → 12 → 10. La tabella markdown della scheda 00 (10 → 8 → 6) è il dato vecchio e va allineato; la riga della Corona in `campaign/state.md` (r.406) va confrontata dal DM con questo canone (14 → 12 → 10).
+1. **Punteggio di partenza di Destrezza.** Risolto dalla decisione di Jfs (MS-0309): DES 14 → 12 → 10. La scheda 00 (riga 156) riporta la tabella vecchia (10 → 8) già dichiarata superata; la riga della Corona in `campaign/state.md` (r.406) concorda con 14 → 12 → 10.
 2. **Mente Vuota, ampiezza (scelta di Jfs, 5/12).** Vale la scheda consegnata al giocatore (00, STATO-ATTUALE r.38): immune al mentale e alla divinazione. Le pagine HTML 02 e 03 (giocatore e DM) sono state allineate alla stessa formula. La regola SRD di Mind Blank è un riferimento, non la definizione del potere.
-3. **Protezione +2 dopo il dono.** Coerente fra le due schede (+2 con il dono, +3 senza).
+3. **Protezione dopo il dono.** Coerente fra le due schede: +3 meno il dono, cioè +2 di deviazione; il −1 alla CA si conta a parte (netto +1).
 
 Casi dubbi, da portare a Jfs (CARD per Jfs):
 1. Ampiezza della Mente Vuota: decisa da Jfs il 5/12 (vale la scheda 00: mentale e divinazione). Nessuna card aperta.
+2bis. CARD per Jfs (INFERRED): durate e raggio dell'Aura della Forgia Eterna. Domanda: quanto dura il +4 morale dei nani, da che distanza «ti vede», chi sono i «compagni» e quanto dura lo scosso? Base: la scheda non lo dice. Durate SRD ricavabili dagli incantesimi che l'Aura elenca, con LI 20°: Possenza Divina 1 round/livello (20 round, `spells-d-e.md`), Benedizione 1 min/livello (20 minuti, `spells-a-b.md`), Protezione dal Male 1 min/livello (20 minuti, `spells-p-r.md`), Vista del Vero 1 min/livello (20 minuti, `spells-t-z.md`). Il +4 morale e lo scosso non sono incantesimi: INFERRED, nessuna cifra finché Jfs non decide.
+2ter. CARD per Jfs (INFERRED): esito di chi fallisce il tiro salvezza del Giudizio della Montagna. Domanda: danno, atterramento o altro? Base: l'Earthquake SRD ha effetti per tipo di terreno, ma il potere è della casa e la scheda non dà l'esito. Nessuna cifra finché Jfs non decide.
+2quater. In attesa di Jfs, Ego 20 di Aegis Fang: default SRD (`magic-items-vi`, r.59-61): conflitto di personalità, tiro salvezza sulla Volontà con CD pari all'Ego (20), dominio dell'arma sul portatore per un giorno. Il bonus di Volontà di Thorik non è sulla scheda e resta da decidere.
 2. CARD per Jfs: raggio del Giudizio della Montagna, 15 m (dal centro o dal bordo?). Opzioni: (a) dal centro; (b) dal bordo. Consigliata: (a), la lettura più semplice. Riga: scheda 00, Smeraldo.
 3. CARD per Jfs: Richiamo Ancestrale a più di 30 m di linea (una stanza di distanza). Opzioni: (a) solo entro 30 m; (b) anche fuori linea di vista. Consigliata: (a), perché la scheda dice 30 m senza altro.
 

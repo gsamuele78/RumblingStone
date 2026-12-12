@@ -1,11 +1,11 @@
 # Aegis Fang — Guida DM (MASTER)
 
-> **Stadio corrente: 1 (risveglio pieno, dal Rituale 4, 2026-12-03/12).** La scheda per il tavolo è `01_Aegis_Fang_Stadio1.html` (r11): Bonus +4, Sacra, Condotto Divino, Telepatia, Ritornante, Dragondoom, Bane contro Fauci di Palude (INF-002), Ego 20 (state.md r.405; DEF-4 Scena 12, Momento 3). Le sezioni qui sotto che descrivono lo stadio 0 sono storia.
+> **Stadio corrente: 1 (risveglio pieno, dal Rituale 4, 2026-12-03/12).** La scheda per il tavolo è `01_Aegis_Fang_Stadio1.html` (r12): Bonus +4, Sacra, Condotto Divino, Telepatia, Ritornante, Dragondoom, Bane contro Fauci di Palude (INF-002), Ego 20 (state.md r.405; DEF-4 Scena 12, Momento 3). Le sezioni qui sotto che descrivono lo stadio 0 sono storia.
 
 
 > **Stato**: ⭐ MASTER canonico (lotto **T6b**, 2026-07-04). Portatore:
 > **Thorik**. Stato corrente: `campaign/state.md` §6 (stadio 1, risveglio pieno).
-> Scheda giocatore: `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md` (T7).
+> Scheda giocatore viva: `01_Aegis_Fang_Stadio1.html` e `00_Aegis_Fang_SPECCHIETTO-GIOCATORE.md`; la `00_…-STATO-ATTUALE.md` è storica (stadio 0).
 > Matrice: `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` §2.
 > **Fonti di questo master** (transcritte, non inventate): scheda
 > `Aegis Fang.docx`/`.pdf` (stadio base) + `05_Aegis_Fang_Final_Awakening.html`
@@ -80,7 +80,7 @@ vincoli*).
   della qualità *Holy* colpiscono le creature malvagie E — per estensione di
   lore dell'arma — anche **Aberranti, Non-morti e Draghi**. ⚠ **Non SRD**:
   l'estensione a tipi non malvagi è un tratto d'artefatto dichiarato
-  nell'HTML fonte (canone del DM 2026-10-18).
+  nell'HTML fonte (canone del DM 2026-10-18, confermato per l'ascia dopo il Rituale 4 il 2026-12-03: le due date sono le due fonti dello stesso canone).
 - **Condotto Divino di Moradin** (*Divine Channeling*, Mag): 1/giorno, azione
   standard, raggio 9 m — il portatore martella il suolo e canalizza
   **Guarigione (Heal), LI 15°**, selettivamente su **tutti i nani alleati**
@@ -137,8 +137,8 @@ Fonti di ogni numero e regola.
 - Senzienza Ego 14 (stadio 0) ed Ego 20 (stadio 1, `campaign/state.md` r.405): scheda pagina 1, `[CANONE DM]`.
 
 Casi dubbi, da portare a Jfs (CARD per Jfs):
-0. CARD per Jfs: con Ego 20 un disaccordo grave con Thorik si decide con una prova? La SRD (`magic-items-vi`, conflitto di personalità) dà un TS Volontà con CD pari all'Ego dell'oggetto, ma il bonus Volontà di Thorik non è sulla scheda: nessun numero finché Jfs non decide. Lo specchietto giocatore dice solo «il DM decide quando e con quale prova».
-0bis. CARD per Jfs: con tre gemme la Guida di Moradin non ha una gemma mancante da indicare; cosa cerca lo decide il DM (azione INFERRED, domanda e base: la scheda della Corona non lo dice).
+0. CARD per Jfs: con Ego 20 un disaccordo grave con Thorik si decide con una prova? La SRD (`magic-items-vi`, conflitto di personalità) dà un TS Volontà con CD pari all'Ego dell'oggetto, ma il bonus Volontà di Thorik non è sulla scheda: nessun numero finché Jfs non decide. Default SRD (`magic-items-vi` r.59-61), in attesa di Jfs: TS Volontà CD pari all'Ego (20); chi fallisce è dominato per un giorno. Lo specchietto giocatore dice solo «il DM decide quando e con quale prova».
+0bis. La card sulla Guida di Moradin con tre gemme sta nel master della Corona (`LaCorona_di_Adamantio-DM.md`, conflitto 0).
 1. CARD per Jfs: Ritornante su un'ascia da guerra nanica. La regola SRD (`magic-items-ii-armor-and-weapons.md:431`) dice che la proprietà si mette solo su un'arma che si può lanciare. Un'ascia da guerra non è lanciabile per la regola base. Opzioni: (a) il Ritornante vale come da scheda, e lo dichiariamo eccezione di Aegis Fang; (b) il Ritornante vale solo se l'ascia è lanciata come arma da lancio, e il giocatore lo sa. Consigliata: (a), perché la scheda lo dà come proprietà già sbloccata e Aegis Fang è un'arma speciale; ma va scritta come eccezione, non come regola generale. Riga: `00_Aegis_Fang-SCHEDA-GIOCATORE-STATO-ATTUALE.md`, Pagina 1, tabella «Proprietà dell'arma».
 2. CARD per Jfs: livello di incantatore della Cura ferite moderate e durata di Resistere all'energia (la scheda non le dà). Opzioni: (a) LI pari a quello del portatore, Thorik; (b) LI fisso 5 (la base dei poteri di arma minori). Consigliata: (a), perché nessun numero è stato deciso e il portatore è l'unico riferimento.
 
