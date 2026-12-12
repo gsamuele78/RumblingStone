@@ -21,7 +21,7 @@
 | **II** | La resurrezione di Hella | `DEF-3` §2 → §8-bis | 90 | ✉ Carte dei Doni allo Step 5, **dopo il sì** · ✉ scheda di Hella e scheda di Durik al §7 | il Cuore di Moradin dopo il §3 · *La canzone delle pietre* dallo Step 5 |
 | — | Pausa | | 15 | | |
 | **III** | La soglia | `DEF-3` §8-ter | 15 | ✉ Le Cronache dei Quattro Eroi | la Sala, di nuovo: il portale non ha ancora un'immagine (§7, riga 6) |
-| **IV** | Mille anni fa, fino all'alba | `DEF-4` Atto I e Atto II, Scene 1-9 | 120 | ✉ il piano di battaglia al consiglio · l'orologio della notte, su un foglio in vista | — |
+| **IV** | Mille anni fa, fino all'alba | `DEF-4` Atto I e Atto II, Scene 1-9 | 125 | ✉ il piano di battaglia al consiglio · l'orologio della notte, su un foglio in vista | — |
 | **Stop** | Il primo ariete | `DEF-4` Scena 10, primo box | 5 | | |
 
 **Le immagini e la musica**, nell'ordine in cui servono:
@@ -277,7 +277,7 @@ Se chiedono, Moradin non promette niente oltre la sua riga.
 
 ---
 
-## §5 · Atto IV — Mille anni fa, fino all'alba *(120 minuti)*
+## §5 · Atto IV — Mille anni fa, fino all'alba *(125 minuti)*
 
 **Decisione S1**: si gioca fino al primo ariete. Il resto è della sessione dopo.
 

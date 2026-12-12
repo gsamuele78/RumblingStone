@@ -172,8 +172,8 @@ Benedizioni ci sono ancora.
 - **La passata e il nome.** Non si ferma mai in aria, finché non ha paura.
   Con Attacco in Volo attraversa il cortile e a metà della passata soffia, o
   morde, o grida il nome di un PG (*colpo accurato*); con *Virare* torna
-  indietro sulla stessa linea. Il PG nominato lo morde al round dopo, a +54
-  (+50), e l'occultamento non lo salva. Il nome non lo chiede: lo ha sentito
+  indietro sulla stessa linea. Il PG nominato lo morde al round dopo, a +54 col Vecchio
+  (+50 con l'Adulto), e l'occultamento non lo salva. Il nome non lo chiede: lo ha sentito
   di notte attraverso il corno, o usa un epiteto.
   Fra un turno e l'altro sta a 19,5 m di quota col Vecchio, a più di 18 m da tutti i PG; a circa 15 m con l'Adulto (Scena 11, «La passata, il nome,
   la prima paura»).
@@ -854,8 +854,8 @@ insegnata, quella? No. Non importa. Tocca a te.»*
 
 **Quale drago si usa, e quando**.
 Stasera il **Vecchio** dell'Appendice A.1-bis, con le 2 wyvern dell'Appendice
-A.6 dal round 2: EL 17, il tetto esatto di APL+4 per un gruppo di 13°, e lo
-stesso per un gruppo di 14° o per cinque PG. L'**Adulto** dell'Appendice A.1,
+A.6 dal round 2: EL 17, il tetto esatto di APL+4 per un gruppo di 13°; per un gruppo di 14° è APL+3, sotto il tetto, e lo
+stesso per cinque PG. L'**Adulto** dell'Appendice A.1,
 con le stesse wyvern, è l'alternativa: per un gruppo di 13° logorato o senza
 tutti gli artefatti, per tre PG, e per il DM che non conferma il Vecchio. Le
 tattiche qui sotto valgono per tutti e due; dove i numeri cambiano, il primo
@@ -865,7 +865,7 @@ tattiche qui sotto valgono per tutti e due; dove i numeri cambiano, il primo
 dal campo).
 M7-B non serve: si gioca sulla spianata davanti alla porta, aperta e senza
 copertura, con le carcasse degli arieti come unico riparo. I nani sono sulle
-mura, a 18 m e 24,5 m più in alto (i 20 m del gradone e i 4,5 delle mura), e
+mura, a 18 m e 24,5 m più in alto (i 20 m del gradone e i 4,5 del camminamento), e
 le balestre tirano da lì. La fucina, la cisterna e le campane
 della tabella del cortile qui sotto non ci sono; le corde sì, quelle degli arieti
 rovesciati, con la stessa prova.
@@ -1014,7 +1014,7 @@ quello che cambia davvero.
     standard: +20 di intuizione al prossimo tiro per colpire, entro la fine
     del round dopo, e niente probabilità di mancare per occultamento. La
     componente verbale è il nome: lo grida a metà della passata, forte perché
-    lo sentano le mura, e al round dopo morde quel PG a +54 (+50). Il nome
+    lo sentano le mura, e al round dopo morde quel PG a +54 col Vecchio (+50 con l'Adulto). Il nome
     non lo chiede: è quello sentito di notte attraverso il corno, oppure un
     epiteto preso da quello che vede, *la morta tornata*, e basta una parola
     (Scena 7, «Che cosa muove Skullcrusher»). Il tavolo
@@ -1229,7 +1229,7 @@ non lo chiamano.
 
 **Prima di partire, al corno.** Dopo il barile sa che i nani volano: lancia
 *vedere invisibilità* prima di lasciare le colline. Col Vecchio dura 70
-minuti (incantatore di 7°), quindi copre il volo di 70 round e tutto il
+minuti (incantatore di 7°), quindi copre il volo di 700 round e tutto il
 duello. Le wyvern no: non vedono gli invisibili, li fiutano entro 9 m.
 
 <!-- tabella: larga -->
@@ -1426,7 +1426,7 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 | **Vogliono reclutare Thorgrim / portarlo nel futuro** | Impossibile (non è «loro»): Thorgrim resta, e la sua eco è l'affresco A3 della Sala della Forgia. Commovente: si separano da un fratello che è già polvere da mille anni. |
 | **Vogliono attaccare il drago di notte, sulle colline** | Si può. Le colline sono a qualche chilometro, e il drago vede al buio e sente chi è invisibile entro 18 m. Di notte non combatte per l'orda: combatte due round per orgoglio, poi vola via, perché la Catena lo lega al campo e non alle colline. Il danno che ha preso **resta** all'alba, ma il duello comincia **senza sorpresa**: li conosce. Costa **2 tacche**, e la Scena 7 resta da fare |
 | **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il Rubino si accende comunque (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
-| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il Rubino si accende col tono «misericordia/dovere», e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
+| **FALLIMENTO — il duello va malissimo / due PG a terra / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il Rubino si accende col tono «misericordia/dovere», e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
 
 ---
 
