@@ -120,6 +120,14 @@ class TestSpecchietti(unittest.TestCase):
             assert e.codice() == 1
             assert any("azione" in m.lower() for m in messaggi(e))
 
+    def test_azione_veloce_e_ammessa(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            b = BLOCCO.replace("Movimento · 1/giorno", "Veloce · 1/giorno")
+            crea(tmp_path, testo=specchietto(b))
+            e = vs.controlla(tmp_path, esclusi={})
+            assert e.errori == []
+
     def test_azione_senza_usi(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

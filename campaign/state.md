@@ -415,7 +415,7 @@ full mechanics.
 **Spent / single-use already burned** *(per column: Ruby & Cuore are spent
 only in the "Prepared" time; at today's table the Cuore is still intact)*:
 
-- Ruby gem of the Crown (used at the battle 1,000 years before, ≈372 DR) —
+- Ruby gem of the Crown (spent in the jump back to 1372, D16; DEF-4 scene 12-13) —
   spent in both times (the battle is in the past either way once P5 is played)
 - Cuore di Moradin (used to resurrect Hella) — **Prepared column only**
 
