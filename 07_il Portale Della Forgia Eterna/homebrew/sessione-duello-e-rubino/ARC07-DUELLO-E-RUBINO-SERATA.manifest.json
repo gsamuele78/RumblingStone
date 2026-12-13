@@ -46,35 +46,7 @@
       "ruolo": "avvio"
     },
     {
-      "title": "II · Il cast: chi c'è, come si pronuncia, che suoni",
-      "file": "../../ARC07-CASSETTA-DEL-DM.md",
-      "tag": "dm",
-      "sezioni": [
-        "testa:ARC-07 — La cassetta",
-        "§1 ·",
-        "§2 ·",
-        "§4 ·",
-        "§5 ·",
-        "§6 ·"
-      ],
-      "quando": "prima di giocare: voci, pronunce, suoni, il momento da fotografare",
-      "ruolo": "preparazione"
-    },
-    {
-      "title": "II-bis · Chi c'è stanotte: i cattivi, le schede, le mappe",
-      "file": "../sessione-notte-e-alba/02-CHI-CE-STANOTTE.md",
-      "tag": "dm",
-      "quando": "prima di giocare: i cattivi uno per uno"
-    },
-    {
-      "title": "III · La mappa del duello: M7-B",
-      "file": "../sessione-notte-e-alba/09-M7B-CORTILE.md",
-      "tag": "dm",
-      "quando": "il cortile del duello, quando qualcuno scende dal camminamento",
-      "ruolo": "gioco"
-    },
-    {
-      "title": "IV · Il duello con Skullcrusher",
+      "title": "II · Il duello con Skullcrusher",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -89,7 +61,36 @@
       "scena": 11
     },
     {
-      "title": "V · Il Rituale della Forgia Eterna",
+      "title": "III · La mappa del duello: M7-B",
+      "file": "../sessione-notte-e-alba/09-M7B-CORTILE.md",
+      "tag": "dm",
+      "quando": "il cortile del duello, quando qualcuno scende dal camminamento",
+      "ruolo": "gioco"
+    },
+    {
+      "title": "IV · Il cast: chi c'è, come si pronuncia, che suoni",
+      "file": "../../ARC07-CASSETTA-DEL-DM.md",
+      "tag": "dm",
+      "sezioni": [
+        "testa:ARC-07 — La cassetta",
+        "§1 ·",
+        "§2 ·",
+        "§4 ·",
+        "§5 ·",
+        "§6 ·"
+      ],
+      "quando": "prima di giocare: voci, pronunce, suoni, il momento da fotografare",
+      "ruolo": "preparazione"
+    },
+    {
+      "title": "V · Chi c'è stanotte: i cattivi, le schede, le mappe",
+      "file": "../sessione-notte-e-alba/02-CHI-CE-STANOTTE.md",
+      "tag": "dm",
+      "quando": "prima di giocare: i cattivi uno per uno",
+      "ruolo": "preparazione"
+    },
+    {
+      "title": "VI · Il Rituale della Forgia Eterna",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -100,7 +101,7 @@
       "scena": 12
     },
     {
-      "title": "VI · Il Rubino e il salto",
+      "title": "VII · Il Rubino e il salto",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -112,14 +113,14 @@
       "scena": 13
     },
     {
-      "title": "VII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude",
+      "title": "VIII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude",
       "file": "../../PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md",
       "tag": "dm",
       "quando": "durante il duello si segnano le ferite; a fine duello l'esito diventa la ferita di Fauci di Palude",
       "ruolo": "fuori-serata"
     },
     {
-      "title": "VIII · Dopo la serata: PX ed echi",
+      "title": "IX · Dopo la serata: PX ed echi",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -127,6 +128,23 @@
         "§7 —"
       ],
       "quando": "a fine serata: i PX del beat, poi che cosa resta (la pagina «I PX e il livello» è nella regia)",
+      "ruolo": "fuori-serata"
+    },
+    {
+      "title": "X · Il ritorno: l'arrivo a Hammerfist, 1372",
+      "file": "07-IL-RITORNO-A-HAMMERFIST-1372.md",
+      "tag": "dm",
+      "quando": "nella serata dopo le tre coi pregen: la consegna dei nani, l'arrivo, il riposo, il pegno di Artemis",
+      "ruolo": "fuori-serata"
+    },
+    {
+      "title": "X-bis · Lo strappo fra le ere (il box d'arrivo)",
+      "file": "../../ARC07-DEF-5-RITORNO-HAMMERFIST.md",
+      "tag": "dm",
+      "sezioni": [
+        "SCENA 1 —"
+      ],
+      "quando": "il box che si legge all'arrivo, quando i giocatori lasciano i nani",
       "ruolo": "fuori-serata"
     },
     {

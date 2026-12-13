@@ -6104,6 +6104,15 @@ che l'incontro ha appena scelto.
 
 **In scena** — Dove: l'incudine — Chi: Thorgrim · Re Thorek I
 
+**In tre righe**
+- **Succede**: il duello è finito e il Rubino compare sulla Corona di Thorik: nessuno lo porta, nessuno sa spiegarlo. La Corona lo prende da sé e Aegis Fang parla.
+- **Chi vuole cosa**: i nani antichi vogliono contare chi manca e chiudere il rito; Thorik può parlare con l'ascia, la Corona tace perché non è ancora intera.
+- **Come finisce**: il rito non si fallisce, cambia solo il tono secondo l'esito del duello; si passa alla forgia, al vento caldo e alla voce di Moradin (Scena 13).
+
+![Re Thorek I, il re di una fortezza giovane](../../Immagini/ritratti/re-thorek-i.jpg)
+
+![Thorgrim Barbadiferro, l'antenato](../../Immagini/ritratti/thorgrim-barbadiferro.jpg)
+
 #### La scena, i primi tre momenti
 
 > ✏️ *Da dove viene il Rubino: **nessuno lo porta**. Appare
@@ -6247,6 +6256,11 @@ che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
 **In scena** — Dove: l'incudine — Chi: nessuno
 
+**In tre righe**
+- **Succede**: dal cuore della montagna sale il colpo del martello, il vento caldo soffia verso la valle, il Rubino prende fuoco e canta, e la voce di Moradin dice ai quattro di lasciar fare alla pietra rossa.
+- **Chi vuole cosa**: Moradin vuole che il cerchio si chiuda; l'orda, sentendo la voce nel vento, vuole solo scappare.
+- **Come finisce**: l'orda getta le insegne e fugge; solo dopo, e non prima, il Rubino porta i quattro avanti di mille anni (Scena 13-bis).
+
 L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri. La
 terza è la chiusa di Moradin, votata alla cieca dal DM il 25/11; subito dopo viene il salto (Scena 13-bis).
 Prima delle tre battute si legge il box della forgia e del vento; dopo la
@@ -6309,6 +6323,13 @@ cielo è vuoto in tutti e due i casi.*
 ### SCENA 13-bis — Il salto: la caduta e le sei gemme
 
 **In scena** — Dove: la caduta — Chi: nessuno
+
+**In tre righe**
+- **Succede**: il Rubino porta i quattro avanti di mille anni e il suo ultimo fuoco si divide in sei gemme; ognuno ne prende una e il suo spirito entra nel corpo di uno dei sei nani di Hammerfist.
+- **Chi vuole cosa**: i giocatori scelgono una gemma, cioè un pregen; Artemis, che non è un nano, tira Tempra CD 20 alla partenza e si porta addosso il pegno del salto.
+- **Come finisce**: ognuno ha in mano scheda e carta del suo nano; il DM dice solo che Artemis è stanco, e la serata si ferma qui.
+
+![Il portale del Tempo](../../Immagini/tavola-portale-del-tempo.jpg)
 
  Il Rubino porta i quattro avanti
 di mille anni, e il suo ultimo fuoco si divide in sei gemme. Ogni gemma porta

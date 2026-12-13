@@ -5653,3 +5653,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Riallinea MS-0444:** l'aggiunta del 5/12 di MS-0444 dice «il salto normale resta ai tre quarti, da chiedere a Jfs», mentre 05b e 05c dicevano «la metà anche lì». Dal 13/12 vale il quarto; la voce MS-0444 resta com'era, come storia.
 - **Testo:** in `05b_Bracieri_Salto_Fiammeggiante.md` la regola del normale passa al quarto, per difetto al quadretto: sotto i 4 quadretti in avanti (6 m, tiro sotto 20) non si sale di un quadretto intero. La colonna del normale obliquo diventa: tiro 15 meno di 1,5 m / 4,5 m; 20 1,5/6; 25 1,5/7,5; 30 1,5/9; 35 1,5/10,5; 40 3/12 (prima 1,5/3/3/4,5/4,5/6 m su). La sezione C e il caso del 13° erano rimasti ai tre quarti: ora 5 punti 7,5/15 m, 6 punti 9/18, 7 punti 10,5/21, 8 punti 12/24 (prima 4,5/10,5; 6/13,5; 7,5/15; 9/18). Nota DM 4 nuova con la storia. In `05c` l'esempio del normale a tiro 25 passa da 3 m a 1,5 m su; la nota 4 dice la regola nuova con la storia. In `05` la regola del Fiammeggiante porta anche il tag del 13/12.
 - **Questioni aperte:** la tabella di confronto di 05b usa lo stesso tiro per il normale (che contiene il +10 dei Bracieri) e per il Fiammeggiante (che non lo contiene): a parità di dado i due totali differiscono di 10. Va deciso se la tabella resta «a parità di tiro» o passa a parità di dado.
+
+### MS-0470 · 2026-12-13 · R-225: il booklet del duello parte dal duello, con il ritorno a Hammerfist in coda
+
+- **Data:** 2026-12-13
+- **PR:** —
+- **ADR:** ADR-0107, ADR-0122, ADR-0145, ADR-0147
+- **Nodo:** R-225
+- **Temi:** booklet duello ordine-capitoli in-tre-righe ritorno-hammerfist pregen immagini
+- **Origine:** compito del coordinatore del 13/12/2026 per la serata del 14/12: portare il booklet del duello al livello di Notte e Alba.
+- **Testo:** ordine nuovo del manifest: foglio, riferimento rapido, I regia, II duello con Skullcrusher, III mappa M7-B, IV cast, V chi c'è stanotte, VI rituale, VII Rubino e salto, VIII ferite, IX PX ed echi, X ritorno a Hammerfist 1372, X-bis box dello strappo, appendici. I rimandi «capitolo VI» di regia e intro passano a VII. «In tre righe» entra in DEF-4 alle Scene 12, 13 e 13-bis, senza i segni senza-scheda perché quelle scene non hanno la scheda da tavolo e i segni le farebbero sparire. Nuove immagini con provenienza nota: Re Thorek I e Thorgrim (Scena 12), il portale del Tempo (Scena 13-bis).
+- **Questioni aperte:** `misura_ordine` conta difetti (R2 e R6) perché il duello, che è gioco, viene prima del cast e di «Chi c'è», che sono preparazione: scelta del coordinatore. Le immagini sono 9, non 10: i sei ritratti dei pregen non hanno provenienza nel repo e non passano il gate d'uscita. M7-R non è nell'appendice mappe.
