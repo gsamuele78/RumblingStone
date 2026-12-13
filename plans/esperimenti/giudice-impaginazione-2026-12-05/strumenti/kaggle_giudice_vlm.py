@@ -15,6 +15,11 @@ Ogni coppia è giudicata in tutti e due gli ordini (A = prima immagine data).
 Uscite in /kaggle/working/giudice/ (jsonl per configurazione e riepilogo.json).
 """
 import json, os, subprocess, sys, time
+# Xet (default di huggingface-hub 2.x) si pianta su Kaggle a "Downloading bytes 0.00B":
+# va spento PRIMA di importare huggingface_hub/transformers.
+os.environ["HF_HUB_DISABLE_XET"] = "1"
+os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
+os.environ["HF_HUB_DOWNLOAD_TIMEOUT"] = "120"
 from pathlib import Path
 
 W = Path("/kaggle/working/giudice"); W.mkdir(parents=True, exist_ok=True)
@@ -40,10 +45,21 @@ coppie = {k: v for k, v in coppie.items() if set(v) == {"1", "2"}}
 riep["coppie"] = len(coppie)
 
 t0 = time.time()
-proc = AutoProcessor.from_pretrained(MODELLO, revision=REVISIONE)
+from huggingface_hub import snapshot_download
+for tentativo in range(1, 6):  # scarico con ripresa: i file gia' scaricati non si rifanno
+    try:
+        PERCORSO = snapshot_download(MODELLO, revision=REVISIONE, max_workers=2)
+        break
+    except Exception as e:
+        print(f"download, tentativo {tentativo}/5 fallito: {e!r}", flush=True)
+        if tentativo == 5:
+            riep["errore"] = f"download: {e!r}"
+            Path(W / "riepilogo.json").write_text(json.dumps(riep, indent=2)); raise
+        time.sleep(20 * tentativo)
+proc = AutoProcessor.from_pretrained(PERCORSO)
 q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                        bnb_4bit_compute_dtype=torch.float16)
-m = Qwen3VLForConditionalGeneration.from_pretrained(MODELLO, revision=REVISIONE, quantization_config=q,
+m = Qwen3VLForConditionalGeneration.from_pretrained(PERCORSO, quantization_config=q,
                                                     device_map="auto", dtype=torch.float16)
 m.eval(); riep["carica_s"] = round(time.time() - t0)
 tok = proc.tokenizer
