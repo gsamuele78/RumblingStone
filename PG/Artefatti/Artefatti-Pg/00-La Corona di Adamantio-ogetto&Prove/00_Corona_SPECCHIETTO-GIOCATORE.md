@@ -32,18 +32,18 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 ## Volontà Adamantina
 
 - **Fa:** se hai i piedi su terra o pietra, sei immune a charme e a compulsione. Contro ogni altro effetto mentale hai +4 razziale ai TS.
-- **Non fa:** fuori da terra e pietra non hai né l'immunità né il +4 di questo potere, ma il Manto ti dà Mente Vuota ovunque (vedi sotto). Il +4 non vale contro gli effetti che non sono mentali.
+- **Non fa:** fuori da terra e pietra non hai né l'immunità né il +4 di questo potere, ma il Manto ti dà Vuoto Mentale ovunque (vedi sotto). Il +4 non vale contro gli effetti che non sono mentali.
 - **Tipo di azione e usi:** Sempre attivo · costante, con i piedi su terra o pietra per l'immunità.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** nulla su questo potere.
 
 ## Manto di Pietra e Spirito
 
-- **Fa:** Mente Vuota permanente, sempre attiva: sei immune agli effetti mentali e alla divinazione. Vale ovunque, anche staccato da terra. Hai riduzione del danno 5/epico e malvagio: la supera solo un'arma che sia insieme epica e malvagia. In un Nodo Terrestre, 1 volta al mese, puoi chiedere a Moradin una Comunione (LI 20°, si attiva in 1 round; una domanda per round, fino a 20): risponde sì o no.
+- **Fa:** Vuoto Mentale permanente, sempre attiva: sei immune agli effetti mentali e alla divinazione. Vale ovunque, anche staccato da terra. Hai riduzione del danno 5/epico e malvagio: la supera solo un'arma che sia insieme epica e malvagia. In un Nodo Terrestre, 1 volta al mese, puoi chiedere a Moradin una Comunione (LI 20°, si attiva in 1 round; una domanda per round, fino a 20): risponde sì o no.
 - **Non fa:** la riduzione non vale contro un'arma che sia solo epica, o solo malvagia. La Comunione non risponde a domande aperte: solo sì o no. Fuori da un Nodo Terrestre non c'è Comunione.
 - **Tipo di azione e usi:** Sempre attivo · costante. La Comunione: 1/mese, in un Nodo Terrestre, 1 round.
-- **Dopo l'uso:** la Comunione si consuma per il mese; la riduzione e la Mente Vuota non si consumano.
-- **Chiedi al DM:** se un'arma epica e malvagia che non è di Moradin supera la riduzione, e se la Mente Vuota copre un effetto che non è né mentale né divinatorio.
+- **Dopo l'uso:** la Comunione si consuma per il mese; la riduzione e la Vuoto Mentale non si consumano.
+- **Chiedi al DM:** se un'arma epica e malvagia che non è di Moradin supera la riduzione, e se la Vuoto Mentale copre un effetto che non è né mentale né divinatorio.
 
 ## Senzienza (Int 16, Sag 17, Car 18, Ego 20)
 
@@ -71,16 +71,16 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 
 ## Intuito di Moradin
 
-- **Fa:** +4 di intuizione alle prove di Artigianato (fabbro), sempre. 1 volta al giorno, con un'azione standard: Vista del Vero, che dura 10 minuti.
-- **Non fa:** il +4 vale solo per Artigianato (fabbro). La Vista del Vero dura 10 minuti, non di più.
-- **Tipo di azione e usi:** Sempre attivo (+4) · Standard · 1/giorno (Vista del Vero).
+- **Fa:** +4 di intuizione alle prove di Artigianato (fabbro), sempre. 1 volta al giorno, con un'azione standard: Visione del Vero, che dura 20 minuti (1 minuto per livello dell'incantatore, LI 20°).
+- **Non fa:** il +4 vale solo per Artigianato (fabbro). La Visione del Vero dura 20 minuti, non di più.
+- **Tipo di azione e usi:** Sempre attivo (+4) · Standard · 1/giorno (Visione del Vero).
 - **Dopo l'uso:** la giornata si ricarica all'alba.
-- **Chiedi al DM:** se la Vista del Vero vale per un oggetto e non solo per una creatura.
+- **Chiedi al DM:** se la Visione del Vero vale per un oggetto e non solo per una creatura.
 
 ## Aura della Forgia Eterna
 
-- **Fa:** 1 volta alla settimana: tu e i compagni ricevete Possenza Divina (bonus di attacco pari al livello del beneficiario, come per i guerrieri, +6 di potenziamento alla Forza, 20 pf temporanei, LI 20°) e Protezione dal Male (+2 di deviazione alla CA e +2 di resistenza ai tiri salvezza, solo contro creature malvagie; la deviazione non si somma a quella della Corona: vale il più alto). Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
-- **Non fa:** il +4 di morale non vale per i non nani, e non si somma al +1 di morale della Consapevolezza né a quello della Benedizione: vale il più alto. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°): Possenza Divina 20 round, Benedizione e Protezione dal Male 20 minuti.
+- **Fa:** 1 volta alla settimana: tu e i compagni ricevete Potere Divino (bonus di attacco pari al livello del beneficiario, come per i guerrieri, +6 di potenziamento alla Forza, 20 pf temporanei, LI 20°) e Protezione dal Male (+2 di deviazione alla CA e +2 di resistenza ai tiri salvezza, solo contro creature malvagie; la deviazione non si somma a quella della Corona: vale il più alto). Ogni nano entro 30 m ha anche Benedizione e un uso di Scolpire Pietra. Ogni nano che ti vede ha +4 di morale ai tiri per colpire e ai TS. I nemici dei nani devono superare Volontà CD 20, altrimenti sono scossi 1 minuto.
+- **Non fa:** il +4 di morale non vale per i non nani, e non si somma al +1 di morale della Consapevolezza né a quello della Benedizione: vale il più alto. Gli effetti sui compagni non nani sono quelli elencati, non di più. La prima volta è durata fino all'alba; le volte successive ogni effetto dura quanto il suo incantesimo (LI 20°): Potere Divino 20 round, Benedizione e Protezione dal Male 20 minuti.
 - **Tipo di azione e usi:** Standard · 1/settimana.
 - **Dopo l'uso:** si ricarica con la settimana.
 - **Chiedi al DM:** quanto dura il +4 di morale, da che distanza un nano ti vede, e se gli effetti sui nemici dei nani valgono contro creature immuni alla paura (di regola no: lo scosso è un effetto di paura).
@@ -112,7 +112,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 ## Smeraldo — Vera Terra (acceso)
 
 - **Fa:** 1 volta alla settimana, con un'azione standard, scegli uno di tre effetti:
-  - **Bastione della Terra:** un muro di pietra spesso 9 m, fino a 140 m cubi (la misura la decide il DM).
+  - **Bastione della Terra:** un muro di pietra spesso 9 m, fino a 140 m cubi (la misura la decide il DM) [INFERRED: SRD Muro di Pietra dà spessore di 1 pollice ogni 4 livelli, circa 5 pollici a LI 20; 9 m e 140 m³ sono estensione d'artefatto].
   - **Forgia della Vita:** la terra torna fertile per 30 m di raggio, e resta consacrata (permanente).
   - **Giudizio della Montagna:** terremoto in un raggio di 15 metri, centrato in un punto che vedi; Riflessi CD 22; che cosa succede a chi fallisce e a chi supera lo decide il DM. Risparmia i nani che designi e le loro opere.
 - **Non fa:** il Giudizio risparmia solo i nani che designi: gli altri nell'area fanno il TS Riflessi CD 22 come tutti. Ogni uso è uno solo dei tre effetti: Bastione, Forgia o Giudizio.
@@ -139,7 +139,7 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 ## Quello che la Corona ti è costato
 
 - **Fa:** da quando l'hai indossata: −2 di Destrezza, e non la togli più. Si è aperta solo due volte: per incastonare lo Smeraldo e per il rito di Hella. Al rito dello Smeraldo: −2 di Destrezza, +2 di Costituzione e +4 di Carisma. DES 14 di partenza, 12 con la Corona, 10 dopo il rito: −4 al punteggio, −2 al modificatore rispetto alla partenza. In cambio hai +4 CAR e +2 COS. Il dono a Hella ti costa anche −1 alla CA, che si conta a parte dalla deviazione.
-- **Non fa:** la Corona non si toglie, neanche con le tre gemme nell'incasso, e se qualcuno te la vuole strappare non collabora. Per toglierla serve Rimuovere Maledizione, con prova di LI CD 25 (regola della casa).
+- **Non fa:** la Corona non si toglie, neanche con le tre gemme nell'incasso, e se qualcuno te la vuole strappare non collabora. Per toglierla serve Rimuovi Maledizione, con prova di LI CD 25 (regola della casa).
 - **Tipo di azione e usi:** Sempre attivo · costo costante, non si spende.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** nulla sul punteggio di Destrezza: è fissato al rito.
