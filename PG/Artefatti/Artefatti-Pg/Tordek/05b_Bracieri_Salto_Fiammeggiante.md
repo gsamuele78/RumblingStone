@@ -1,6 +1,6 @@
 # Il salto dei Bracieri Gemelli
 
-Foglio per chi porta i Bracieri Gemelli. Davanti il Salto Fiammeggiante, dietro il confronto con il salto normale. Le misure sono in quadretti da 1,5 m. Spiega il potere della scheda dei Bracieri ([`05_Bracieri_Gemelli_Scheda_PG_Completa.md`](05_Bracieri_Gemelli_Scheda_PG_Completa.md)) `[CANONE — DM 2026-12-01]`.
+Foglio per chi porta i Bracieri Gemelli. Davanti il Salto Fiammeggiante, dietro il confronto con il salto normale. Le misure sono in quadretti da 1,5 m. Spiega il potere dei Bracieri.
 
 ## Il Salto Fiammeggiante
 
@@ -23,7 +23,7 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 | Obliquo, avanti | tre quarti dell'in lungo, per difetto al quadretto | 15 m |
 | Obliquo, su | tre quarti dell'in alto, per difetto al quadretto | 7,5 m |
 
-*Nota.* Il salto obliquo è una via di mezzo: con gli stessi punti avanzi i tre quarti del salto in lungo e sali i tre quarti del salto in alto, sempre per difetto al quadretto da 1,5 m. Esempio a 6 punti: 13,5 m avanti e 6 m su. Lo schema è qui sotto `[CANONE — Jfs 2026-12-13]`.
+*Nota.* Il salto obliquo è una via di mezzo: con gli stessi punti avanzi i tre quarti del salto in lungo e sali i tre quarti del salto in alto, sempre per difetto al quadretto da 1,5 m. Esempio a 6 punti: 13,5 m avanti e 6 m su. Lo schema è qui sotto.
 
 ![Il salto obliquo a 6 punti: 13,5 m avanti, 6 m su, quadretti da 1,5 m](05b_schema_salto_obliquo.svg)
 
@@ -52,7 +52,7 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 
 - Si dichiara prima di tirare: in alto, in lungo o obliquo, e verso dove.
 - La tabella dà il massimo: si può saltare meno. Se il bersaglio è più lontano, si atterra dove arriva il salto.
-- L'altezza si conta da dove si parte. L'arma arriva più su dei piedi: 3 m da Medio, 4,5 m da Grande.
+- L'altezza si conta da dove si parte. Il colpo arriva alla portata del personaggio: 1,5 m da Medio, 3 m da Grande, a meno di un'arma con portata. Tordek combatte a mani nude e non ha armi con portata: 1,5 m.
 - Dopo il salto resta l'azione standard: un attacco solo, non tutti gli attacchi del round. L'attacco è **dopo l'atterraggio**, non in cima al salto.
 - Il Salto Fiammeggiante non fa danni da caduta: né a chi salta né per la discesa dal punto più alto. Le cadute per altre cause seguono le regole normali.
 - Il Salto Fiammeggiante non si usa in carica: i Bracieri lo attivano con un'azione di movimento, e secondo l'SRD la carica è un'azione a round completo. Vedi la sezione «Salto Fiammeggiante e carica». Cosa può e non può fare il portatore: scheda DM `05d`.
@@ -77,7 +77,7 @@ Il Salto Fiammeggiante non entra in una carica. Funziona così per come è fatto
 |---|---|
 | In lungo | 1 quadretto ogni 5 punti del tiro, mai oltre la propria velocità |
 | In alto | 1 quadretto ogni 20 punti del tiro |
-| Obliquo | avanti tre quarti del lungo, su tre quarti dell'alto, per difetto al quadretto; meno di 1,5 m vuol dire che non si sale di un quadretto intero `[CANONE — Jfs 2026-12-13]` |
+| Obliquo | avanti tre quarti del lungo, su tre quarti dell'alto, per difetto al quadretto; meno di 1,5 m vuol dire che non si sale di un quadretto intero |
 
 Il confronto, a parità di tiro, per un portatore con Saggezza +3 e velocità 15 m. Il salto normale si ferma a 15 m in lungo.
 
@@ -114,7 +114,7 @@ NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 5. Salto normale in quadretti: SRD Jump, lungo = tanti piedi quanto il tiro, alto = tiro ÷ 4 piedi (cioè ⌊tiro/5⌋ e ⌊tiro/20⌋ quadretti); rincorsa 6 m o CD doppia; la distanza conta contro il movimento del round.
 6. Passo di Brace (+3 m) e movimento veloce del monaco sono bonus di potenziamento alla velocità: non si sommano, vale il più alto (SRD, Monk, «Fast Movement»; Basics, bonus dello stesso tipo).
 7. +10 a Saltare: nelle schede HTML (r.762 e r.918 della Completa); aggiunto al .md il 2026-12-01. Vale solo nel salto normale.
-8. Altezza del colpo: 3 m da Medio, 4,5 m da Grande, regola della casa presa dalla scheda; è quanto arriva in alto il braccio armato, non la portata SRD (Reach). Vale anche nel Fiammeggiante. Altezze misurate dal punto di partenza.
+8. Altezza del colpo: Jfs 13/12 ha corretto: la portata di una creatura Media è 1,5 m, di una Grande 3 m (SRD, *Reach*), più lontano solo con un'arma con portata; Tordek non ne ha. I 3 m «da Medio» della scheda erano sbagliati. Vale anche nel Fiammeggiante. Altezze misurate dal punto di partenza.
 9. Nome del potere: «Salto Fiammeggiante», unificato il 2026-12-01 nelle schede 04, 05 e 06 (.md e .html). Restano «Salto Infuocato» nel file 01, Versione 1 superata, e le copie della 05 («Final», «copy 2»), archiviate il 2026-12-03 in `_ARCHIVIO/duplicati-05-2026-12-03/`.
 10. Il Fiammeggiante non ha tetto di distanza: ignora le regole normali di Saltare. Il PDF del giocatore è la verità; questo foglio lo spiega (Jfs, 11:21Z).
 11. Carica e monaco (correzione di Jfs del 6/12). Tordek è un monaco e non usa armi: combatte a pugni e calci. Il conto è sul colpo senz'armi, con il dado 1d10 (SRD, *Monk*, tabella: 8°-11°). Dal conto sono tolte l'ascia, l'arma a due mani e il «triplo» del Poderoso: il Poderoso sul colpo senz'armi è ×1, e raddoppia solo con Attacco in Salto. La scheda PCGen elenca un'ascia nell'inventario: non entra nei conti. Il bonus di Forza ai danni senz'armi è pieno ×1 (SRD, *Monk*, Unarmed Strike: «full Strength bonus»). Il riferimento dei manuali ammessi: *Complete Adventurer* per Attacco in Salto, *Complete Warrior* per Calcio Volante e Calcio Rotante (testi da PCGen, non letti sul libro).
