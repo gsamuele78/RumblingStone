@@ -8,10 +8,10 @@ Scheda per il DM, non per i giocatori. Raccoglie i conti e le regole dietro il f
 |---|---|---|
 | Usare il Salto Fiammeggiante come azione di movimento, 3 volte al giorno | La scheda 05 (§6, r.120) lo scrive come azione di movimento | Scheda 05; SRD, *Actions in Combat* |
 | Dopo l'atterraggio, un attacco con l'azione standard | Movimento più standard: un solo attacco | SRD, *Actions in Combat* (azione standard e di movimento nello stesso round) |
-| Fare la raffica di colpi dopo il salto | **Non può**: la raffica è un'azione di round completo | SRD, *Monk*, Flurry of Blows; *Actions in Combat*, full attack. Non letta alla lettera: INFERRED |
+| Fare la raffica di colpi dopo il salto | **Non può**: la raffica è un'azione di round completo | SRD, *Monk*, Flurry of Blows; *Actions in Combat*, attacco a round completo. Non letta alla lettera: INFERRED |
 | Usare il Salto Fiammeggiante dentro una carica | **Non può**: la carica è un'azione di round completo, che lascia solo il suo movimento; l'azione di movimento del salto è un'altra azione | SRD, *Actions in Combat* (round completo) e *Charge*. *Charge* non letta alla lettera: INFERRED |
 | Caricare saltando | Può, ma con il talento Attacco in Salto e la prova di Saltare normale: il salto è parte del movimento della carica | SRD, *Jump* (parte di un'azione di movimento); *Leap Attack*, CA p. 110, non letto sul libro |
-| Muoversi, attaccare e muoversi ancora (Attacco Rapido) | **Non può**: serve Mobilità, che Tordek non ha. Non è comunque una carica | SRD, *Feats*, Spring Attack (Destrezza 13, Schivare, Mobilità, BAB +4) |
+| Muoversi, attaccare e muoversi ancora (Attacco Rapido) | **Non può**: serve Mobilità, che Tordek non ha. Non è comunque una carica | SRD, *Feats*, Spring Attack (Destrezza 13, Schivare, Mobilità, bonus di attacco +4) |
 | Sommare Salto Fiammeggiante e carica nello stesso round | **Non può**: la carica occupa il round | SRD, *Actions in Combat* |
 | Colpire un bersaglio in aria oltre l'altezza raggiunta | **Non può**: l'attacco è a terra, dopo l'atterraggio; il braccio arriva a 3 m (Medio) | Regola della casa, 05b; esempio D |
 | Prendere danno da caduta | **Non lo prende**: né in salita né in discesa | Scelta di Jfs, 5/12; diverge dall'SRD, *Jump* («Jumping Down») |
