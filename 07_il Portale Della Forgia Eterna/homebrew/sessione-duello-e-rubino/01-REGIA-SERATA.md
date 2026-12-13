@@ -367,10 +367,12 @@ stampa, il capitolo VI del booklet. La serata si chiude lì (§4, «Lo stop»).
 ## §7 · I PX e il livello
 
 **Chi conta i PX stasera.** Thorik, Tordek e Artemis sono fermi a **104.999**<!-- apparato -->
-(`campaign/REGISTRO-PX.md`, riga 108)<!-- /apparato -->: un PX sotto la soglia del 15°. I PX
+(`campaign/REGISTRO-PX.md`, riga 108)<!-- /apparato -->: un PX sotto la soglia del 15°, il
+tetto di un PG di 13° che sale di un livello alla volta. I PX
 della serata, per loro, non contano. Hella è a **91.066** dopo la sessione 6
 `[CANONE — DM 2026-11-26, card-premi-S6]`: ha già i PX del 14°, che comincia a
-91.000.
+91.000. Al duello tutti e quattro sono di **13°**; il 14° arriva nel salto del
+Rubino `[CANONE — DM 2026-12-13, card del livello]`.
 
 **Quando si prende il livello.** Il 14° si prende nel **salto del Rubino**,
 che vale come una notte di sonno: all'arrivo nel Cuore della Montagna, con i

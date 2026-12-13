@@ -584,10 +584,12 @@ stampa, il capitolo VI del booklet. La serata si chiude lì (§4, «Lo stop»).
 
 ## §7 · I PX e il livello
 
-**Chi conta i PX stasera.** Thorik, Tordek e Artemis sono fermi a **104.999**: un PX sotto la soglia del 15°. I PX
+**Chi conta i PX stasera.** Thorik, Tordek e Artemis sono fermi a **104.999**: un PX sotto la soglia del 15°, il
+tetto di un PG di 13° che sale di un livello alla volta. I PX
 della serata, per loro, non contano. Hella è a **91.066** dopo la sessione 6:
 ha già i PX del 14°, che comincia a
-91.000.
+91.000. Al duello tutti e quattro sono di **13°**; il 14° arriva nel salto del
+Rubino.
 
 **Quando si prende il livello.** Il 14° si prende nel **salto del Rubino**,
 che vale come una notte di sonno: all'arrivo nel Cuore della Montagna, con i
@@ -1584,7 +1586,7 @@ PX alla tabella DMG: circa 15.600 per un gruppo di 13°, cioè **≈ 3.900 a
 testa**, e 12.600 per un gruppo di 14°, cioè **≈ 3.150 a testa**. Le wyvern
 si sommano a parte (§8 A).
 
-- Boost log: drago nero **Vecchio** dell'SRD invece dell'adulto maturo, con il template Avanzato PF1e completo — GS 16 → 17 — solo per il party straripante di 14°, dove EL 17 = APL+3; il DM vuole che la riga renda il duello più duro, non più facile.
+- Boost log: drago nero **Vecchio** dell'SRD invece dell'adulto maturo, con il template Avanzato PF1e completo — GS 16 → 17 — per il party straripante: il gruppo del duello, 4 PG di 13°, dove EL 17 = APL+4, e un gruppo di 14°, dove è APL+3; il DM vuole che la riga renda il duello più duro, non più facile.
 - Boost log: usato anche con il gruppo di 13°, con le 2 wyvern, e *Ghermire* → **Virare** come in A.1 — GS 17 → 17; EL 17 = APL+4, il tetto esatto — la simulazione del duello lo dà come l'unica versione che regge contro tutti e tre i modi di giocarlo senza una morte probabile, purché senza la presa in bocca.
 - Boost log: oggetti dal suo tesoro (anello di protezione +3, mantello della resistenza +3, bacchetta di *paura*, 2 pergamene di *dominare persone*, 1 di *suggestione di massa*: circa 51.900 mo di 108.000), i tre incantesimi che mancavano ai conosciuti (*messaggio*, *causare paura*, *spaventare*), *immagine speculare* e passate lunghe — GS 17 → 17: gli oggetti vengono dal suo tesoro e la DMG non alza il GS per l'equipaggiamento che il mostro possiede; i conosciuti sono quelli che lo stregone di 7° dell'SRD già doveva avere. EL 17 = APL+4 resta il tetto. Il prezzo al tavolo: CA di contatto 13 invece di 10, e con l'anello Tordek (+21) lo colpisce solo col 20 naturale, contro CA 43.
 
