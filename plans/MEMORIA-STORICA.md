@@ -5690,3 +5690,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** compito del coordinatore del 13/12/2026 per la serata del 14/12: portare il booklet del duello al livello di Notte e Alba.
 - **Testo:** ordine nuovo del manifest: foglio, riferimento rapido, I regia, II duello con Skullcrusher, III mappa M7-B, IV cast, V chi c'è stanotte, VI rituale, VII Rubino e salto, VIII ferite, IX PX ed echi, X ritorno a Hammerfist 1372, X-bis box dello strappo, appendici. I rimandi «capitolo VI» di regia e intro passano a VII. «In tre righe» entra in DEF-4 alle Scene 12, 13 e 13-bis, senza i segni senza-scheda perché quelle scene non hanno la scheda da tavolo e i segni le farebbero sparire. Nuove immagini con provenienza nota: Re Thorek I e Thorgrim (Scena 12), il portale del Tempo (Scena 13-bis). Passo 3: letto da DM tutto il PDF (101 pagine); tolti da DEF-4 il testo di lavorazione (tabella «Le card aperte di A.5», «bozza», «card 13, chiusa») e rifatte le frasi degli argani, che dipendevano da un apparato non stampato. Il rimando «cap. VII, p. 58» è giusto: il titolo della Scena 13-bis sta in fondo a p. 58.
 - **Questioni aperte:** `misura_ordine` conta difetti (R2 e R6) perché il duello, che è gioco, viene prima del cast e di «Chi c'è», che sono preparazione: scelta del coordinatore. Le immagini sono 9, non 10: i sei ritratti dei pregen non hanno provenienza nel repo e non passano il gate d'uscita. M7-R non è nell'appendice mappe.
+
+### MS-0473 · 2026-12-13 · R-225: gli artefatti si separano nello standard dei manuali
+
+- **Data:** 2026-12-13
+- **PR:** #895
+- **ADR:** —
+- **Nodo:** R-225
+- **Temi:** corona aegis-fang interazioni-artefatti schede-artefatti registro-sblocchi r-225
+- **Origine:** richiesta di Jfs del 13/12/2026 alle 22:03 riportata dal coordinatore: separare le schede degli artefatti nello standard dei manuali.
+- **Decisione (Jfs):** Corona di Adamantio e Aegis Fang hanno una scheda giocatore e una DM con tutti i poteri attuali, senza cronologia; le interazioni stanno in un foglio a parte, «Interazioni tra artefatti», giocatore e DM, con la sezione «Solo DM». I pezzi tolti dalle schede stanno nei «Registri degli sblocchi» delle schede DM.
+- **Scelta di lavoro:** dove il ramo e il madre divergono vince HEAD. Bane e Dragondoom si sommano solo contro i draghi. Nella Corona giocatore il titolo «Protezione» dice +2, netto +1 alla CA.
+- **Verifica:** controllo voci 1255 frasi, 0 mancanti; `test_versioni_artefatti` 6 passati.
+- **Solo qui:** il foglio Interazioni non ha versione propria nel registro delle versioni.
+- **Questioni aperte (card):** Bastione 140 o 14 m³; la Ghianda in Interazioni giocatore; la durata del +4 dell'Aura; l'azione dei poteri indicati senza azione.
