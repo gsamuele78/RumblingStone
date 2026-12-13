@@ -47,6 +47,8 @@
     },
     {
       "title": "II · Il duello con Skullcrusher",
+      "apertura": "apertura-II.md",
+      "chiusura": "chiusura-II.md",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -91,6 +93,7 @@
     },
     {
       "title": "VI · Il Rituale della Forgia Eterna",
+      "apertura": "apertura-VI.md",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -102,6 +105,8 @@
     },
     {
       "title": "VII · Il Rubino e il salto",
+      "apertura": "apertura-VII.md",
+      "chiusura": "chiusura-VII.md",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -114,6 +119,7 @@
     },
     {
       "title": "VIII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude",
+      "apertura": "apertura-VIII.md",
       "file": "../../PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md",
       "tag": "dm",
       "quando": "durante il duello si segnano le ferite; a fine duello l'esito diventa la ferita di Fauci di Palude",

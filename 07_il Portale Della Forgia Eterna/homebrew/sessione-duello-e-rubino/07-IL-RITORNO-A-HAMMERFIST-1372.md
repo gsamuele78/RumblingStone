@@ -17,7 +17,27 @@ Alla fine del Salto ognuno ha in mano la scheda del nano della sua gemma, con la
 
 Fonte dei livelli: i fogli pregen del pacchetto di stampa. Due gemme restano al DM: se nessuno prende la viola, Dara la muove il DM (`DEF-4` Scena 13-bis).
 
-Ogni foglio ha il ritratto del nano, la frase della gemma, una riga di ruolo e «La tua prima scena»: le mura di Hammerfist, la notte prima dell'assedio, con un box d'arrivo che comincia dall'odore. È l'anteprima della scena d'apertura di ARC-08, e la legge il giocatore dal suo foglio. In questo booklet i sei ritratti non sono stampati: stanno sui fogli del pacchetto.
+Ogni foglio ha il ritratto del nano, la frase della gemma, una riga di ruolo e «La tua prima scena»: le mura di Hammerfist, la notte prima dell'assedio, con un box d'arrivo che comincia dall'odore. Il box è lo stesso per tutti e sei. È l'anteprima della scena d'apertura di ARC-08, e il giocatore la legge dal suo foglio.
+
+### I sei ritratti
+
+![Borin Giuraferro, gemma grigia come il fumo](../../Immagini/ritratti-pregen/borin.jpg)
+
+![Dara Occhiolesto, gemma viola](../../Immagini/ritratti-pregen/dara.jpg)
+
+![Harbek Runaforte, gemma bruna](../../Immagini/ritratti-pregen/harbek.jpg)
+
+![Nala Cantapietre, gemma azzurra](../../Immagini/ritratti-pregen/nala.jpg)
+
+![Ragnhild Mantoferro, gemma bianca](../../Immagini/ritratti-pregen/ragnhild.jpg)
+
+![Yrsa Portastendardo, gemma color rame](../../Immagini/ritratti-pregen/yrsa.jpg)
+
+### L'anteprima di ARC-08, dal foglio
+
+Il giocatore la legge a voce alta quando il DM glielo chiede, appena riprende il suo personaggio. Il testo è quello del foglio e della scena d'apertura di ARC-08.
+
+> **Read-aloud (Salvatore lead) — le mura, di notte.** *Prima arriva l'odore. Non di fumo: di sudore vecchio, di cuoio non conciato, di bestie tenute insieme dalla fame. Poi il suono, un basso che non si interrompe mai, come se la valle respirasse. Le vedette non vedono ancora niente. Ma il cane della guarnigione ha smesso di abbaiare, e non si muove dalla porta.*
 
 ## Che cosa succede all'arrivo
 

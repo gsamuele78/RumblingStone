@@ -642,6 +642,20 @@ Il registro dei PX lo aggiorna il DM.
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
+Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora non ha mai perso. Stamattina vuole il secondo, e lo vuole davanti all'orda, perché per un drago il potere è quello che gli altri hanno visto. Con lui volano due viverne, veloci e velenose come vipere con le ali. Quello che succede nel cortile, la Forgia lo ricorderà.
+
+> **Read-aloud — da leggere ai giocatori.** *Per un respiro, sulle mura, nessuna scala sale più.
+> Poi gli orchi sotto le mura smettono di urlare. Non indietreggiano: aspettano.
+> Uno dopo l'altro alzano la faccia al cielo, e ridono.
+> Un vecchio nano di guardia lascia cadere la balestra. Non la raccoglie.
+> Ha cinquant'anni di più del ragazzo accanto a lui, e si ricorda.
+> Da lontano arriva un suono che non è vento, lento, pesante, regolare:
+> ali, così grandi che l'aria rimbomba come dentro una campana.
+> L'odore arriva prima di lui: palude, ferro, e qualcosa che corrode.
+> Nel cortile interno, Re Thorek stringe Frostcleaver con due mani, e alza gli occhi.*
+
+**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il duello è lo scontro che vale di più della notte: alla fine gli eroi dovrebbero avere i PX del 14°, e lo prendono al primo riposo.
+
 <!-- pagina: una-colonna -->
 ### C.3 · Il duello in tre scambi (Scena 11)
 
@@ -1420,6 +1434,15 @@ si sommano a parte (§8 A).
 
 <!-- /pagina -->
 
+## I PX del capitolo
+
+A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX della DMG. Il segno «≈» vuol dire stimato: alcuni nemici hanno un GS molto sotto il livello del gruppo.
+
+- **Con tutte le quest, e senza le facoltative, ≈ 4.060 PX.** Skullcrusher Vecchio e Avanzato (GS 17, 3.900) e le due viverne (GS 6, ≈ 160): un incontro di EL 17.
+- Per un gruppo più debole, con Skullcrusher Adulto (GS 14) e le viverne, il duello vale 1.625.
+
+Alla fine del duello gli eroi dovrebbero avere i PX del 14° livello.
+
 
 \page
 
@@ -1936,6 +1959,10 @@ J4–K5 su M7-H, a 20-30 m dalla tenda del capo. Quattro tende da otto hobgoblin
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
+Il drago è caduto o è fuggito, e l'orda sotto le mura non ha più nessuno che la spinga. Quello che resta è un lavoro da finire, e la Corona di Thorik è la prima a saperlo. Il rito si fa comunque, e l'esito è già scritto: la fortezza regge perché la profezia è incisa.
+
+**Il livello degli eroi.** Gli eroi sono ancora al 13° livello, con i PX del 14° se il duello li ha portati alla soglia. Il livello si prende dopo il Salto, che vale una notte di sonno (capitolo VII).
+
 ### SCENA 12 — Il Rituale della Forgia Eterna
 
 > **Cos'è.** Questo viaggio **è** il
@@ -2130,6 +2157,10 @@ che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 ##### ⚠ SOLO DM
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
+
+La forgia batte dal cuore della montagna, il vento caldo soffia dalla fortezza verso la valle, e la voce di Moradin scende fra le tende. Solo allora l'orda getta le insegne e scappa. Subito dopo, il Rubino porta i quattro avanti di mille anni, e a ogni gemma è legato un nano di quel tempo, con la sua scheda.
+
+**Il livello degli eroi.** Gli eroi sono al 13° livello all'inizio del capitolo. Il Salto vale una notte di sonno: chi ha già i PX del 14° lo prende, un livello solo.
 
 ### SCENA 13 — Il Rubino e il ritorno
 
@@ -2359,6 +2390,13 @@ nell'ordine in cui hanno scelto.
 
 ---
 
+## I PX del capitolo
+
+A testa, per un gruppo di quattro eroi di 13° livello. Il Rituale e il Rubino sono un premio di storia: non hanno nemici da contare.
+
+- **Con tutte le quest, e senza le facoltative, 800 PX.** Il premio del Rituale e del Rubino insieme, quando si giocano (Scene 12 e 13).
+- Il salto e le sei gemme non danno PX in più.
+
 
 \page
 
@@ -2370,6 +2408,21 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
 # B4 — "LA FORGIA RICORDA LE FERITE" (tabella di carry-over)
+
+La battaglia è finita, e Hammerfist conta. Conta i morti sulle mura e i vivi nelle miniere, le asce che non torneranno alla rastrelliera, il sangue del drago sul selciato del cortile o la sua ombra che se ne va. Niente di questo resta nel 372. Le ferite che gli eroi hanno dato attraversano mille anni e tornano ad aspettarli; i nomi che hanno salvato tornano scolpiti; e chi hanno lasciato andare, o umiliato, o risparmiato, se li ricorda.
+
+> **Read-aloud — da leggere ai giocatori, a fine serata.** *Il fumo della battaglia sale piano sopra le mura, e il sole lo attraversa.
+> Nel cortile qualcuno chiama un nome, e nessuno risponde. Poi un altro nome,
+> e qualcuno, da lontano, risponde.
+> I vecchi risalgono dalle miniere con i bambini per mano, e si fermano
+> sulla soglia, a contare con gli occhi.
+> Nella cappella l'incudine è ancora calda.
+> Sopra la porta la targa di bronzo prende il sole, e le parole della
+> profezia brillano come appena tagliate.
+> Mille anni sono tanti. La pietra, però, ha buona memoria.*
+
+**Il livello degli eroi.** Dopo il primo riposo gli eroi dovrebbero essere al 14° livello. Si sale un livello alla volta, come vuole la regola 3.5.
+
 ## Ponte meccanico P5 (duello con Skullcrusher, ≈372 DR) → ARC-08 (Fauci di Palude, 1372 DR)
 
 > **Stato (B4)**: ⭐ deliverable cross-arc più importante dell'arco. Traduce
@@ -2549,7 +2602,27 @@ Alla fine del Salto ognuno ha in mano la scheda del nano della sua gemma, con la
 
 Fonte dei livelli: i fogli pregen del pacchetto di stampa. Due gemme restano al DM: se nessuno prende la viola, Dara la muove il DM (cap. VII Scena 13-bis).
 
-Ogni foglio ha il ritratto del nano, la frase della gemma, una riga di ruolo e «La tua prima scena»: le mura di Hammerfist, la notte prima dell'assedio, con un box d'arrivo che comincia dall'odore. È l'anteprima della scena d'apertura di ARC-08, e la legge il giocatore dal suo foglio. In questo booklet i sei ritratti non sono stampati: stanno sui fogli del pacchetto.
+Ogni foglio ha il ritratto del nano, la frase della gemma, una riga di ruolo e «La tua prima scena»: le mura di Hammerfist, la notte prima dell'assedio, con un box d'arrivo che comincia dall'odore. Il box è lo stesso per tutti e sei. È l'anteprima della scena d'apertura di ARC-08, e il giocatore la legge dal suo foglio.
+
+### I sei ritratti
+
+![Borin Giuraferro, gemma grigia come il fumo](../../Immagini/ritratti-pregen/borin.jpg)
+
+![Dara Occhiolesto, gemma viola](../../Immagini/ritratti-pregen/dara.jpg)
+
+![Harbek Runaforte, gemma bruna](../../Immagini/ritratti-pregen/harbek.jpg)
+
+![Nala Cantapietre, gemma azzurra](../../Immagini/ritratti-pregen/nala.jpg)
+
+![Ragnhild Mantoferro, gemma bianca](../../Immagini/ritratti-pregen/ragnhild.jpg)
+
+![Yrsa Portastendardo, gemma color rame](../../Immagini/ritratti-pregen/yrsa.jpg)
+
+### L'anteprima di ARC-08, dal foglio
+
+Il giocatore la legge a voce alta quando il DM glielo chiede, appena riprende il suo personaggio. Il testo è quello del foglio e della scena d'apertura di ARC-08.
+
+> **Read-aloud — le mura, di notte.** *Prima arriva l'odore. Non di fumo: di sudore vecchio, di cuoio non conciato, di bestie tenute insieme dalla fame. Poi il suono, un basso che non si interrompe mai, come se la valle respirasse. Le vedette non vedono ancora niente. Ma il cane della guarnigione ha smesso di abbaiare, e non si muove dalla porta.*
 
 ## Che cosa succede all'arrivo
 
