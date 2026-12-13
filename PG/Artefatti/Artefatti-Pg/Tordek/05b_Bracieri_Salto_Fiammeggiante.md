@@ -20,29 +20,27 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 |---|---|---|
 | In lungo | punti × 3 m | 21 m |
 | In alto | punti × 1,5 m | 10,5 m |
-| Obliquo, avanti | punti × 3 m | 21 m |
-| Obliquo, su | metà dell'avanti | 10,5 m |
 
-*Nota.* Il salto obliquo avanza come il salto in lungo e sale la metà di quanto avanza (regola di Jfs, 5/12, per semplificare). Se avanzi meno del massimo, sali la metà di quel meno, per difetto al quadretto `[CANONE — Jfs 2026-12-13]`.
+In obliquo vai avanti quanto nel lungo e, a metà salto, sei alto quanto nel salto in alto con lo stesso tiro. Esempio a 6 punti: 18 m avanti, 9 m su. Se avanzi meno del massimo, sali la metà di quel meno, per difetto al quadretto `[CANONE — Jfs 2026-12-13]`.
 
-| Punti | In lungo | In alto | Obliquo su | Obliquo avanti |
-|---|---|---|---|---|
-| 1 | 3 m | 1,5 m | 1,5 m | 3 m |
-| 2 | 6 m | 3 m | 3 m | 6 m |
-| 3 | 9 m | 4,5 m | 4,5 m | 9 m |
-| 4 | 12 m | 6 m | 6 m | 12 m |
-| 5 | 15 m | 7,5 m | 7,5 m | 15 m |
-| 6 | 18 m | 9 m | 9 m | 18 m |
-| 7 | 21 m | 10,5 m | 10,5 m | 21 m |
-| 8 | 24 m | 12 m | 12 m | 24 m |
-| 9 | 27 m | 13,5 m | 13,5 m | 27 m |
-| 10 | 30 m | 15 m | 15 m | 30 m |
-| 11 | 33 m | 16,5 m | 16,5 m | 33 m |
-| 12 | 36 m | 18 m | 18 m | 36 m |
-| 13 | 39 m | 19,5 m | 19,5 m | 39 m |
-| 14 | 42 m | 21 m | 21 m | 42 m |
-| 15 | 45 m | 22,5 m | 22,5 m | 45 m |
-| 16 | 48 m | 24 m | 24 m | 48 m |
+| Punti | In lungo | In alto |
+|---|---|---|
+| 1 | 3 m | 1,5 m |
+| 2 | 6 m | 3 m |
+| 3 | 9 m | 4,5 m |
+| 4 | 12 m | 6 m |
+| 5 | 15 m | 7,5 m |
+| 6 | 18 m | 9 m |
+| 7 | 21 m | 10,5 m |
+| 8 | 24 m | 12 m |
+| 9 | 27 m | 13,5 m |
+| 10 | 30 m | 15 m |
+| 11 | 33 m | 16,5 m |
+| 12 | 36 m | 18 m |
+| 13 | 39 m | 19,5 m |
+| 14 | 42 m | 21 m |
+| 15 | 45 m | 22,5 m |
+| 16 | 48 m | 24 m |
 
 **Esempio.** Un monaco di 10° con Forza +4, 10 gradi in Saltare, Saggezza +3 e velocità 18 m tira 11: 11 + 4 + 10 = 25. Sono 2 punti dalle decine, 3 dalla Saggezza e 2 dalla velocità: **7 punti**, la riga del 7.
 
@@ -66,23 +64,23 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 |---|---|
 | In lungo | 1 quadretto ogni 5 punti del tiro, mai oltre la propria velocità |
 | In alto | 1 quadretto ogni 20 punti del tiro |
-| Obliquo | avanti quanto il lungo, su un quarto dell'avanti, per difetto al quadretto: sotto i 6 m in avanti non si sale di un quadretto intero `[CANONE — Jfs 2026-12-13]` |
+
+In obliquo vai avanti quanto nel lungo e, a metà salto, sei alto quanto nel salto in alto con lo stesso tiro. Esempio con tiro 40: 12 m avanti, 3 m su `[CANONE — Jfs 2026-12-13]`. Nel salto in lungo, a metà della distanza si è alti un quarto della distanza percorsa: con lo stesso tiro è l'altezza che raggiunge il salto in alto. Fonte: SRD, *Jump*, Long Jump. Meno di 1,5 m vuol dire che il salto non sale di un quadretto intero.
 
 Il confronto, a parità di tiro, per un portatore con Saggezza +3 e velocità 15 m. Il salto normale si ferma a 15 m in lungo.
 
-| Tiro | Normale: lungo | Normale: alto | Normale: diagonale su / avanti | Fiammeggiante: punti | Fiammeggiante: lungo | Fiammeggiante: alto | Fiammeggiante: obliquo su / avanti |
-|---|---|---|---|---|---|---|---|
-| 15 | 4,5 m | meno di 1,5 m | meno di 1,5 m / 4,5 m | 5 | 15 m | 7,5 m | 7,5 m / 15 m |
-| 20 | 6 m | 1,5 m | 1,5 m / 6 m | 6 | 18 m | 9 m | 9 m / 18 m |
-| 25 | 7,5 m | 1,5 m | 1,5 m / 7,5 m | 6 | 18 m | 9 m | 9 m / 18 m |
-| 30 | 9 m | 1,5 m | 1,5 m / 9 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
-| 35 | 10,5 m | 1,5 m | 1,5 m / 10,5 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
-| 40 | 12 m | 3 m | 3 m / 12 m | 8 | 24 m | 12 m | 12 m / 24 m |
+| Tiro | Normale: lungo | Normale: alto | Fiammeggiante: punti | Fiammeggiante: lungo | Fiammeggiante: alto |
+|---|---|---|---|---|---|
+| 15 | 4,5 m | meno di 1,5 m | 5 | 15 m | 7,5 m |
+| 20 | 6 m | 1,5 m | 6 | 18 m | 9 m |
+| 25 | 7,5 m | 1,5 m | 6 | 18 m | 9 m |
+| 30 | 9 m | 1,5 m | 7 | 21 m | 10,5 m |
+| 35 | 10,5 m | 1,5 m | 7 | 21 m | 10,5 m |
+| 40 | 12 m | 3 m | 8 | 24 m | 12 m |
 
 Le differenze che contano:
 
 - Il normale cresce col tiro. Il Fiammeggiante cresce soprattutto con Saggezza e velocità: un tiro basso salta comunque lontano.
-- In obliquo il normale sale un quarto di quanto avanza, il Fiammeggiante la metà.
 - Il normale vuole la rincorsa e non supera la velocità. Il Fiammeggiante no, e lascia l'anello di fuoco.
 - Il normale si può fare a ogni turno. Il Fiammeggiante tre volte al giorno.
 - Il +10 dei Bracieri vale solo nel normale.
@@ -195,7 +193,7 @@ Punti: decine del tiro + 4 (Saggezza) + 0 (velocità: 12 m non superano i 12 m, 
 | 3-12 | 20-29 | 2 | **6** |
 | 13-20 | 30-37 | 3 | **7** |
 
-Distanze (dalla formula del foglio: in obliquo avanti punti × 3 m, su la metà dell'avanti):
+Distanze (dalla formula del foglio: in obliquo avanti quanto in lungo, su quanto in alto):
 
 | Punti | In lungo | In alto | Obliquo su | Obliquo avanti |
 |---|---|---|---|---|
@@ -246,5 +244,7 @@ NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 11. Carica e monaco (correzione di Jfs del 6/12). Tordek è un monaco e non usa armi: combatte a pugni e calci. Il conto è sul colpo senz'armi, con il dado 1d10 (SRD, *Monk*, tabella: 8°-11°). Dal conto sono tolte l'ascia, l'arma a due mani e il «triplo» del Poderoso: il Poderoso sul colpo senz'armi è ×1, e raddoppia solo con Attacco in Salto. La scheda PCGen elenca un'ascia nell'inventario: non entra nei conti. Il bonus di Forza ai danni senz'armi è pieno ×1 (SRD, *Monk*, Unarmed Strike: «full Strength bonus»). Il riferimento dei manuali ammessi: *Complete Adventurer* per Attacco in Salto, *Complete Warrior* per Calcio Volante e Calcio Rotante (testi da PCGen, non letti sul libro).
 12. Il «+6 vario» della scheda PCGen è sciolto: +4 per la velocità (12 m = 40 piedi; SRD, *Jump*: +4 per ogni 10 piedi oltre 30) e +2 per Acrobazia (13 gradi, sinergia di *Tumble* con 5 gradi: +2 a Saltare). 5 + 12 + 6 = 23, il totale PCGen. La combo di Roberto (scheda PCGen, pagina 1, «SPECIAL COMBO ATTACK») coincide col conto: carica, Poderoso +2 (raddoppiato: +4), Attacco in Salto, Calcio Volante, 1d10 + 5 + 4 + 1d12, CA −2. Con il Poderoso a −10 (il numero di questo foglio) il conto è quello della sezione B. Il requisito di Roberto (3 m di salto in lungo, CD 10 con 6 m di rincorsa, CD 20 senza) torna con la CD in piedi dello SRD (*Jump*). Scheda 05 e scheda PCGen non dicono lo stesso su due cose: le cariche dei Bracieri sono nei guanti per la scheda 05 e «cintura» per la PCGen; la PCGen le dichiara prima del tiro, la 05 le spende «quando confermi». Canone di Jfs del 6/12: il potere dei Guanti dell'Ogre (+2 Forza) e quello dei Guanti della Devastazione (le cariche) sono passati sulla cintura durante la forgia, al portale della Forgia Eterna, con l'altare di Moradin nella stessa stanza, per non confliggere con i Bracieri Gemelli nello slot Mani. La Forza 20 vale. Le cariche si spendono alla conferma del critico, come nella 05 (scelta di Jfs, 6/12); la PCGen le dichiara prima del tiro e quella riga resta superata. Non verificato: se i Bracieri danno un bonus di potenziamento ai colpi (`05` r.56).
 13. Non verificato, e da confermare sul libro: il testo di Attacco in Salto (*Complete Adventurer*, p. 110, da `dndtools`), i suoi requisiti, il testo e i requisiti di Calcio Volante e di Calcio Rotante (da PCGen e dagli estratti). Letti sull'SRD: Carica, azioni di round completo, raffica di colpi (round completo), Saltare (CD, rincorsa, velocità, sinergia di Acrobazia), Attacco Poderoso, Attacco Rapido e Mobilità. Il livello 13 non ha una scheda: le cifre del 13° sono ipotesi (monaco 9, velocità 15 m, bonus base di attacco +10, dado 1d10, Saltare 12 gradi presunti, Acrobazia 13 presunta). Con la scheda vera del 13° si rifanno le colonne `[IPOTESI 13°]`. L'assunzione sul critico (dadi extra e fuoco di Pugni di Magma non moltiplicati, lettura SRD) è di casa, non del testo dell'artefatto: va confermata con Jfs.
+14. Obliquo, spiegazione (13/12). La salita a metà dell'avanzata è una scelta di Jfs del 5/12 per semplificare il gioco; l'SRD non ha salto obliquo. Il normale obliquo sale un quarto dell'avanti `[CANONE — Jfs 2026-12-13]`. A parità di punti il Fiammeggiante obliquo sale quanto il salto in alto: è voluto, ed è la stessa coincidenza del salto normale. Confermato da Jfs, 13/12 (08:49). Nel salto in lungo, a metà della distanza si è alti un quarto della distanza percorsa (SRD, *Jump*, Long Jump): è la lettura che regge il quarto del normale. Le colonne «Obliquo su» e «Obliquo avanti» sono state tolte dalle tabelle del foglio per decisione di Jfs, 13/12 (08:53): ripetevano «In alto» e «In lungo». I numeri non cambiano.
+15. Limite della conta in quadretti: il quadretto è 5 piedi nella conversione, ma 1,5 m reali sono 4,92 piedi, e con tiri alti (da circa 79 in su per l'alto) la conta può differire di uno. Si arrotonda in piedi.
 -->
 
