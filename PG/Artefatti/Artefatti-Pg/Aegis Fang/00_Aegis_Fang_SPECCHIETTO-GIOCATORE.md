@@ -62,7 +62,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Cura ferite moderate
 
-- **Fa:** puoi usarla 3 volte al giorno, a contatto: te o un altro. Cura 2d8+3: non hai livello d'incantatore, vale il minimo dell'incantesimo (regola SRD della Cura ferite moderate).
+- **Fa:** puoi usarla 3 volte al giorno, a contatto: te o un altro. Cura 2d8 + il tuo livello, al massimo +10: a livello 13 sono 2d8+10.
 - **Non fa:** il bonus alla cura non supera +10 in nessun caso. Cura solo ferite, non malattie né veleni.
 - **Tipo di azione e usi:** Standard · 3/giorno, come l'incantesimo.
 - **Dopo l'uso:** segna l'uso. Si ricarica all'alba.
@@ -70,7 +70,7 @@ Questo foglio dice, potere per potere, cosa fa Aegis Fang e cosa NON fa. Per le 
 
 ## Resistere all'energia
 
-- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori 10 punti di danno per attacco di quel tipo, per 30 minuti: non hai livello d'incantatore, vale il minimo dell'incantesimo (regola SRD di Resistere all'energia).
+- **Fa:** scegli un tipo di energia (acido, freddo, elettricità, fuoco, sonoro): ignori 10 punti di danno per attacco di quel tipo, per 20 minuti: dura 10 minuti per livello, e il tuo livello d'incantatore è il minimo dell'incantesimo, 2.
 - **Non fa:** non ferma i danni dei tipi che non hai scelto.
 - **Tipo di azione e usi:** Standard · 1/giorno, come l'incantesimo.
 - **Dopo l'uso:** segna l'uso, si ricarica all'alba.
