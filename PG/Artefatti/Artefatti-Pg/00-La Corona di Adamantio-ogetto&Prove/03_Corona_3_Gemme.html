@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="versione-artefatto" content="corona · S3 · r19 · 2026-12-13">
+    <meta name="versione-artefatto" content="corona · S3 · r20 · 2026-12-13">
     <title>Corona di Adamantio — Stadio 3, l'Assedio vinto</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +45,7 @@
         .banner { margin-top: 8px; display: inline-block; background: #8B0000; color: #f8f6f0; font-size: 9pt; font-weight: bold; letter-spacing: 2px; padding: 3px 14px; border-radius: 3px; }
         @media print {
             body { padding: 0; background: none; }
+            .power-block:last-of-type { margin-bottom: 0; }
             .power-block, .requirements, .dm, table, .quote { break-inside: avoid; page-break-inside: avoid; }
             h2, .incisione { break-after: avoid; page-break-after: avoid; }
             .solo-dm { break-before: page; page-break-before: always; }
@@ -73,12 +74,32 @@
         Il vuoto sulla Corona si è riempito e ha smesso di essere un vuoto. Il Rubino si è acceso, vi ha strappati via e vi ha riportati a casa, e quel fuoco non tornerà. Ma la pietra resta nell'incasso, spenta: tre gemme, una spesa. Lo Smeraldo l'avete strappato al petto del guardiano del Nodo. Per la prima volta l'oro è tornato indietro da tutte e tre le pietre. La Corona è intera. E parla.
     </div>
 
+    <div class="quote">
+        <strong>La storia</strong><br>
+        Moradin la donò al Sommo Re della Pietra. Poi andò perduta, in un santuario che i drow e gli illithid avevano corrotto, e restò dormiente finché non fu unita ad <em>Aegis Fang</em>. Chi la porta giura: <em>«Io forgerò, difenderò e ricorderò.»</em> Il suo scopo è riscrivere la storia e salvare la stirpe dei nani.
+    </div>
+
     <div class="requirements">
         <strong>Prerequisiti del portatore:</strong> nano o mezzonano · bonus di attacco base +5 · fede vera in Moradin <strong>oppure</strong> legame accertato con <em>Aegis Fang</em>.<br>
         <strong>Slot:</strong> testa (artefatto maggiore) · <strong>Peso:</strong> 1,5 kg · <strong>Legata a:</strong> Thorik · <strong>Allineamento:</strong> Legale Buono<br>
         <strong>Aura:</strong> Invocazione, Divinazione e Abiurazione travolgente · <strong>Livello incantatore:</strong> 20°<br>
         <strong>Rituali Leggendari completati:</strong> 1 · 2 · 3 · <strong>4 (Assedio della Forgia Eterna)</strong>
     </div>
+
+    <h2>I poteri della Corona, per livello</h2>
+    <table>
+        <tr><th>Livello</th><th>Potere</th><th>Tipo · azione</th><th>Usi</th><th>LI · CD</th></tr>
+        <tr><td class="c">5°</td><td><strong>Consapevolezza della Pietra</strong></td><td>Sop · sempre attivo</td><td>a volontà</td><td>LI 20°</td></tr>
+        <tr><td class="c">6°</td><td><strong>Corona di Protezione</strong> (+2, con la Corona completa +3)</td><td>Str · sempre attivo</td><td>sempre</td><td>LI 20°</td></tr>
+        <tr><td class="c">13°</td><td><strong>Intuito di Moradin</strong> (Vista del Vero)</td><td>Mag · azione standard</td><td>1/giorno, 10 minuti</td><td>LI 20°</td></tr>
+        <tr><td class="c">15°</td><td><strong>Volontà Adamantina</strong></td><td>Sop · sempre attivo, su terra o pietra</td><td>sempre</td><td>LI 20°</td></tr>
+        <tr><td class="c">17°</td><td><strong>Manto di Pietra e Spirito</strong> (Comunione con Moradin in un Nodo Terrestre)</td><td>Sop · sempre attivo; Comunione 1 round</td><td>sempre; Comunione 1/mese</td><td>LI 20°</td></tr>
+        <tr><td class="c">20°</td><td><strong>Aura della Forgia Eterna</strong></td><td>Sop · azione standard</td><td>1/settimana</td><td>LI 20° · Volontà CD 20</td></tr>
+        <tr><td class="c">gemma</td><td><strong>Topazio</strong> · il Tempo Immutabile</td><td>Sop · rituale di 1 ora, solo da un Nodo Terrestre</td><td>1/mese</td><td>LI 20° · Tempra CD 25 (se il pegno non si paga)</td></tr>
+        <tr><td class="c">gemma</td><td><strong>Smeraldo</strong> · la Vera Terra (Bastione della Terra, Forgia della Vita, Giudizio della Montagna: terremoto)</td><td>Mag · azione standard</td><td>1/settimana</td><td>LI 20° · Riflessi CD 22 (Giudizio)</td></tr>
+        <tr><td class="c">gemma</td><td><strong>Rubino</strong> · la Possanza Nanica</td><td>speso nel Salto, non si riaccende</td><td>una volta</td><td>—</td></tr>
+    </table>
+    <p style="font-size:10pt;margin:4px 0 0 0;">I livelli sono quelli del libro della Corona. Sono indicativi: al tavolo decide il rituale, e quando lo hai compiuto il potere è tuo. Il dettaglio di ognuno è nelle pagine che seguono.</p>
 
     <h2>Poteri sempre attivi</h2>
 
@@ -197,22 +218,13 @@
         <div class="desc-text">Si è acceso una volta, alla vittoria, ed era il motore del ritorno, e quel fuoco non si riaccende. La pietra resta nell'incasso, spenta: tre gemme, una spesa, e da quando è stata spesa il cerchio è intero.</div>
     </div>
 
-    <h2>Quello che la Corona ti è costato</h2>
-    <table>
-        <tr><th>Quando</th><th>Effetto permanente</th></tr>
-        <tr><td><strong>Quando l'hai indossata</strong></td><td><strong>−2 DES</strong> (il peso, e la testa che non gira più libera) · non te la togli: si è aperta <strong>solo due volte</strong>, per incastonare lo Smeraldo e per il rito di Hella. Per toglierla serve <em>Rimuovere Maledizione</em>, con prova di livello dell'incantatore CD 25 (regola della casa)</td></tr>
-            <tr><td><strong>Al rito dello Smeraldo</strong></td><td><strong>−2 DES</strong>, <strong>+2 COS</strong> e <strong>+4 CAR</strong>: il Peso del Mondo, accettato nel corpo</td></tr>
-            <tr><td><strong>Al rito di Hella</strong></td><td>hai donato: la deviazione scende di uno, per sempre, e perdi <strong>1 punto di CA</strong>, a parte (+2 −1 = <strong>+1 netto</strong>)</td></tr>
-    </table>
-        <p style="font-size:10pt;margin:6px 0 0 0;">DES: 14 di partenza, 12 con la Corona addosso, 10 dopo il rito. Sono <strong>−4 al punteggio</strong> e <strong>−2 al modificatore</strong>: −2 a CA, Riflessi, iniziativa e prove di DES. In cambio <strong>+4 CAR</strong> (9 di partenza, 13 dopo il rito) e <strong>+2 COS</strong>.</p>
-
     <h2>Il sentiero dei rituali</h2>
     <table>
-        <tr><th></th><th>Rituale</th><th>Dove, o come</th><th>Il prezzo</th><th>Sblocca</th></tr>
-        <tr><td class="c">✅</td><td><strong>1 · Difesa della Forgia</strong></td><td>indossarla: la visione della battaglia di Hammerfist</td><td>2.500 mo in armi o argento</td><td>Consapevolezza della Pietra · Corona di Protezione +2</td></tr>
-        <tr><td class="c">✅</td><td><strong>2 · Prova della Sala Profonda</strong></td><td>la Piramide di Fuoco, e il Topazio</td><td>12.500 mo in gemme</td><td>Intuito di Moradin · il Topazio</td></tr>
-        <tr><td class="c">✅</td><td><strong>3 · Incudine del Mondo</strong></td><td>il Nodo della Terra, dopo Terros</td><td>un pezzo di te: il Peso del Mondo</td><td>Volontà Adamantina · Manto di Pietra e Spirito · lo Smeraldo</td></tr>
-        <tr><td class="c">✅</td><td><strong>4 · Assedio della Forgia Eterna</strong></td><td>l'atto finale, in cui hai usato il potere della Corona per riscrivere la storia</td><td>—</td><td>la Corona di Protezione cresce · la Corona parla · la terza pietra · un potere che la Corona non ha mai avuto: l'<strong>Aura della Forgia Eterna</strong></td></tr>
+        <tr><th></th><th>Rituale</th><th>Dove, o come</th><th>Sblocca</th></tr>
+        <tr><td class="c">✅</td><td><strong>1 · Difesa della Forgia</strong></td><td>indossarla: la visione della battaglia di Hammerfist</td><td>Consapevolezza della Pietra · Corona di Protezione +2</td></tr>
+        <tr><td class="c">✅</td><td><strong>2 · Prova della Sala Profonda</strong></td><td>la Piramide di Fuoco, e il Topazio</td><td>Intuito di Moradin · il Topazio</td></tr>
+        <tr><td class="c">✅</td><td><strong>3 · Incudine del Mondo</strong></td><td>il Nodo della Terra, dopo Terros</td><td>Volontà Adamantina · Manto di Pietra e Spirito · lo Smeraldo</td></tr>
+        <tr><td class="c">✅</td><td><strong>4 · Assedio della Forgia Eterna</strong></td><td>l'atto finale, in cui hai usato il potere della Corona per riscrivere la storia</td><td>la Corona di Protezione cresce · la Corona parla · la terza pietra · un potere che la Corona non ha mai avuto: l'<strong>Aura della Forgia Eterna</strong></td></tr>
     </table>
 
     <h2>Quando gli artefatti si parlano</h2>
@@ -235,21 +247,7 @@
         <div class="corpo">Artefatto maggiore: inestimabile, non si vende.</div>
     </div>
 
-    <div class="power-block grigio">
-        <div class="power-header">Registro sblocchi (compila a penna)</div>
-        <div class="corpo">
-            Rituale 1 — Difesa della Forgia · <em>giocato</em><br>
-            Rituale 2 — Prova della Sala Profonda · <em>giocato</em><br>
-            <strong>Rituale 3 — Incudine del Mondo · giocato 2026-07-31</strong> (Nodo della Terra, Terros abbattuto, pegno personale versato)<br>
-            <strong>Smeraldo · acceso 2026-07-31</strong><br>
-            Rituale 4 — Assedio della Forgia Eterna · ______________<br>
-            Esito del duello con Skullcrusher: ☐ ucciso ☐ ferito grave ☐ fuggito ☐ vinto sporco<br>
-            Rubino · speso, resta nell'incasso<br>
-            _______________________________________________
-        </div>
-    </div>
-
-    <p style="font-size:8.5pt;color:#777;text-align:right;margin-top:14px;">Versione corona · S3 · r19 · 2026-12-13</p>
+    <p style="font-size:8.5pt;color:#777;text-align:right;margin:0;">Versione corona · S3 · r20 · 2026-12-13</p>
 
 </body>
 </html>
