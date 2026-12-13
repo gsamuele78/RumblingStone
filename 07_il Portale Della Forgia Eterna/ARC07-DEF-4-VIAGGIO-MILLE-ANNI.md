@@ -4021,7 +4021,7 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 #### Sidebar — Scalare lo scontro (stile RHoD)
 | Situazione | Aggiustamento |
 |---|---|
-| Il gruppo di stasera, e ogni party **straripante** (4 PG di 13° con la fiducia piena del consiglio, tutti gli artefatti e il banco della fucina speso, o 4 PG di 14°) | Skullcrusher **Vecchio e Avanzato** (GS 17): **337 pf**, CA 39 (43 con *armatura magica*), contatto 13<!-- storico --> (fino al 2026-11-21: CA 36, 40 con *armatura magica*)<!-- /storico -->, soffio 16d4 CD 31, Presenza CD 26, morso +34; statistiche in Appendice A.1-bis `[CANONE — DM 2026-10-12, D60]`. Con lui, dal round 2, le 2 **wyvern** (SRD, *Wyvern*: GS 6, 59 pf, CA 18, volare 18 m, pungiglione +10 con veleno Tempra CD 17, 2d6 COS, morso +8 2d8+4; Appendice A.6). Per un gruppo di 13° fanno EL 17, il tetto esatto di APL+4; per uno di 14°, APL+3 `[CANONE — DM 2026-10-19]`. Le wyvern vanno su chi tiene la corda dell'ala, o l'argano se il re è in campo, e su chi vola; quando il drago fugge o muore, fuggono anche loro `[CANONE — DM 2026-10-12, D74]`. Il gruppo di 13° straripante ha le wyvern `[CANONE — DM 2026-10-18, G2-15]` |
+| Il gruppo di stasera, e ogni party **straripante** (4 PG di 13° con la fiducia piena del consiglio, tutti gli artefatti e il banco della fucina speso) | Skullcrusher **Vecchio e Avanzato** (GS 17): **337 pf**, CA 39 (43 con *armatura magica*), contatto 13<!-- storico --> (fino al 2026-11-21: CA 36, 40 con *armatura magica*)<!-- /storico -->, soffio 16d4 CD 31, Presenza CD 26, morso +34; statistiche in Appendice A.1-bis `[CANONE — DM 2026-10-12, D60]`. Con lui, dal round 2, le 2 **wyvern** (SRD, *Wyvern*: GS 6, 59 pf, CA 18, volare 18 m, pungiglione +10 con veleno Tempra CD 17, 2d6 COS, morso +8 2d8+4; Appendice A.6). Per un gruppo di 13° fanno EL 17, il tetto esatto di APL+4; per uno di 14°, APL+3 `[CANONE — DM 2026-10-19]`. Le wyvern vanno su chi tiene la corda dell'ala, o l'argano se il re è in campo, e su chi vola; quando il drago fugge o muore, fuggono anche loro `[CANONE — DM 2026-10-12, D74]`. Il gruppo di 13° straripante ha le wyvern `[CANONE — DM 2026-10-18, G2-15]` |
 | Un gruppo di 13° che non è straripante, o il DM non conferma il Vecchio | l'**Adulto** dell'Appendice A.1, con le 2 wyvern: EL 14 sulla carta, 15 al tavolo |
 | Party **logorato** (il campo e le mura andati male, risorse spese, Hella ancora fragile) | Skullcrusher NON usa il soffio 2 volte di fila; quando gli restano 112 pf (99 con l'Adulto) **fugge subito**, senza il round in più (esito FERITO GRAVE garantito) |
 | **Hella appena risorta** — vuoi proteggerla | Riga da scegliere, non di base: il drago la ignora finché non lo ferisce (predatore: va per la minaccia, non per la novità). Senza questa scelta vale «Chi sceglie», che la mette fra i preferiti — dà alla giocatrice spazio per il suo primo scontro |
@@ -5052,7 +5052,7 @@ attacchi:
 **Statistiche** For 18, Des 13, Cos 16, Int 9, Sag 11, Car 13, con i guanti e l'amuleto · BAB +16 · **Talenti** (15: 9 da guerriero e 6 per livello) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Arma Focalizzata Superiore, Arma Specializzata Superiore, Critico Migliorato (ascia), Attacco Poderoso, Schivare, Mobilità, Riflessi in Combattimento, Volontà di Ferro, Riflessi Fulminei, Tempra Possente, Iniziativa Migliorata, Robustezza, Combattere alla Cieca · **Equipaggiamento** (circa 44.300 mo a prezzo SRD, Frostcleaver a parte) armatura completa di mithral +2 (14.500), scudo pesante d'acciaio +1 (1.170), anello di protezione +2 (8.000), mantello della resistenza +3 (9.000), guanti di forza orchesca (4.000), amuleto della salute +2 (4.000), 3 pozioni di *cura ferite gravi* (2.250), 2 pozioni di *resistere all'energia* (acido, 20) (1.400)
 <!-- /blocco -->
 
-I conti della scheda sono rifatti sull'SRD.<!-- apparato -->`[INFERRED — I numeri del re vanno bene così?; base: Guerriero 16 dell'SRD con i punteggi e gli oggetti della bozza R-173, ricontati]`<!-- /apparato -->
+I conti della scheda sono rifatti sull'SRD.
 Rispetto alla bozza cambiano due numeri:
 
 - **L'attacco è +24, non +26.** BAB 16, FOR +4, ascia +2, le due Focalizzazioni +2.
@@ -5129,7 +5129,7 @@ attacchi:
 ```
 <!-- /blocco -->
 
-La scheda è una proposta.<!-- apparato -->`[INFERRED — Brynja ha questi numeri?; base: chierica di 9° con Sag 16, bozza R-173]`<!-- /apparato -->
+La scheda di Brynja è questa.
 Sta 3 m dietro la fila della guardia, fuori dalla linea del soffio, e non
 attacca mai.
 
@@ -5202,7 +5202,7 @@ le mura esterne a **10 m** `[CANONE — DM 2026-12-09, 21:04]`, e il camminament
 | Discesa | 6,5 m per argano vinto, tetto = 19,5 − 6,5 × vittorie; a terra con tre | quota del drago 19,5 m dalla lavagna; scala scelta dal DM `[CANONE — DM 2026-12-09, 18:08]` |
 | Trovare i cavi | Cercare CD 25; la percezione cieca sente i cavi stesi, non gli argani nelle fosse coperte | — |
 
-I numeri della tabella sono quelli dell'SRD.<!-- apparato -->`[INFERRED — I numeri del congegno vanno bene così?; base: SRD come scritto nella colonna, bozza R-173]`<!-- /apparato -->
+I numeri della tabella sono quelli dell'SRD.
 Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di A.5»):
 
 - **Il tetto di +4 all'aiuto** non è nell'SRD, che non mette un tetto per le

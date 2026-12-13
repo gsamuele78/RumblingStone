@@ -91,7 +91,7 @@ Le differenze che contano:
 
 **In una riga:** il Salto Fiammeggiante non si usa in carica. Tordek è un monaco e combatte a mani nude: carica a terra con il colpo senz'armi, oppure carica saltando con il talento Attacco in Salto (*Leap Attack*), che usa il salto normale. `[CANONE — DM 2026-12-06]`
 
-**Perché.** Sono azioni diverse, e la regola della casa le tiene separate. Le regole dell'SRD sono queste:
+**Perché.** Sono azioni diverse. Le regole dell'SRD sono queste:
 
 - La carica è un'azione di round completo: ci si muove in linea retta fino al doppio della velocità, poi un solo attacco con +2 al tiro e −2 alla CA fino al turno successivo (SRD, *Actions in Combat* e *Charge*).
 - Il Salto Fiammeggiante è un'azione di movimento, tre volte al giorno (`05b`, canone). Un'azione di movimento più un'azione standard danno un solo attacco: niente raffica (SRD, *Actions in Combat*: in un round normale si fa «a standard action and a move action», oppure un'azione di round completo).
@@ -163,7 +163,7 @@ I conti sono al livello 12, con i dati della scheda PCGen. La colonna del 13° �
 - Prova: 1d20 + 33 (Bracieri incluso): da **34 a 53**.
   - Con rincorsa: il minimo 34 supera 30, quindi riesce **sempre**.
   - Senza rincorsa: il massimo 53 è sotto 60, quindi non riesce **mai**.
-  - Senza il +10 dei Bracieri (1d20 + 23, da 24 a 43): con rincorsa riesce con 7 o più sul dado, cioè 14 su 20 (**70%**). Senza rincorsa non riesce mai.
+  - Se i Bracieri non danno il bonus (1d20 + 23, da 24 a 43): con rincorsa riesce con 7 o più sul dado, cioè 14 su 20 (**70%**). Senza rincorsa non riesce mai.
 - Movimento: 6 m di rincorsa + 9 m di salto = **15 m**, dentro i 24 m della carica.
 - Colpo: 10 + 5 + 1 + 2 − 10 = **+8**; con la Maestria dell'Attacco Poderoso (`05`) **+9**.
 - Danno: il Poderoso +10 raddoppia con Attacco in Salto: +20. Quindi 1d10 + 5 + 20 = **1d10+25**, da 26 a 35.
