@@ -25,7 +25,7 @@ a **4** con la resurrezione (master #3) ed entra nell'ARC-08 al **14°**.
 | **1** | `ARC07-DEF-1-PIANO-TERRA-TERROS.md` | Piano della Terra: prove dello Smeraldo → **boss Terros l'Antico** (CR 15) → Durik/Geode di Smeraldo |
 | **2** | `ARC07-DEF-2-RITORNO-E-AFFRESCHI.md` (hub) | Ritorno alla Sala della Forgia: gli **8 affreschi** come Cronaca Vivente, in Sala **e** Stanza della Corona |
 | **3** | `ARC07-DEF-3-RESURREZIONE-HELLA.md` (hub) | La **resurrezione di Hella** col Cuore di Moradin (speso): rito corale, i tre Doni-costo, filo grigio «Debito della Radice» |
-| **4** | `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` | Il **viaggio a ≈372 DR**: Skullcrusher il Nero, Zog'tar, la scena di **Vatore/Sal**, il Rubino si accende alla vittoria |
+| **4** | `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` | Il **viaggio a ≈372 DR**: Skullcrusher il Nero, Zog'tar, la scena di **Vatore/Sal**, il Rubino compare sulla Corona alla vittoria e si accende dopo la forgia, il vento e la voce di Moradin (Scene 12-13) |
 | **5** | `ARC07-DEF-5-RITORNO-HAMMERFIST.md` (hub) | La **cucitura del Rubino**: ritorno al Cuore della Montagna (Giorno 3, 1372), la Manifestazione → **ARC-08** |
 
 **COSA STAMPA (per beat)**: la **Quick-Reference §0-bis** e le **mappe ASCII**

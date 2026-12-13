@@ -103,7 +103,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 - **Il duello, ripreso a metà** (cap. IV Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago combatte a −2.
 - **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sulla Corona e il torque del re.
-- **Il Rubino** (Scena 13): tre box di fila, senza tiri.
+- **Il Rubino** (Scena 13): forgia, tre box, voce: l'orda fugge.
 - **Il salto** (Scena 13-bis, booklet VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui.
 - **Lo strappo** («Il Ritorno a Hammerfist» Scena 1): non stasera.
 
@@ -251,7 +251,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 | **I** | Il duello, dal round in corso all'esito | cap. IV Scena 11, A.1-bis, A.6, B4 | 75 | 90 |
 | — | Pausa | | 10 | 15 |
 | **II** | Il Rituale della Forgia Eterna, i cinque momenti | cap. V Scena 12 | 20 | 30 |
-| **III** | Il Rubino, tre box di fila | cap. VI Scena 13 | 5 | 10 |
+| **III** | Il Rubino: la forgia e il vento, tre box di fila, la voce nella valle | cap. VI Scena 13 | 5 | 10 |
 | **IV** | Il salto: la Tempra di Artemis, la caduta, le sei gemme, e lo stop | cap. VI Scena 13-bis | 15 | 20 |
 | — | Il registro di fine serata, i PX | §5 e §7 qui | 10 | 15 |
 
@@ -489,8 +489,9 @@ Le righe di «Il Ritorno a Hammerfist» vengono da «Il Ritorno a Hammerfist» �
 quelle di Fauci da cap. VII §2. Se i
 segni non concordano, vince l'esito del duello (cap. VIII §7).
 
-Cosa cambia in tutti i rami: con il drago via l'orda perde lo sprone e si
-sfalda (Scena 13, primo box); il sangue di Skullcrusher sopravvive comunque,
+Cosa cambia in tutti i rami: con il drago via l'orda perde lo sprone, ma
+fugge solo alla voce e al vento della Scena 13 (il box della voce nella
+valle), dopo il rito, e si sfalda entro poche ore; il sangue di Skullcrusher sopravvive comunque,
 perché aveva già figli. Con il vinto sporco cambia una frase sola del re, alla
 Scena 12, Momento 5: *«Si dà a chi è rimasto, anche quando non bastava.»*
 
@@ -513,8 +514,9 @@ l'ha rifiutata, perché la prima frase di Aegis Fang cambia.
 5. Il torque: il re lo toglie con le sue mani e lo chiude al collo di Thorik.
    Il box, poi la battuta del re.
 
-**Scena 13, il Rubino** (cap. VI Scena 13). Tre box di fila, senza fermarsi
-per i tiri. Nel secondo box i lampi si adattano al giocato: il generale cade
+**Scena 13, il Rubino** (cap. VI Scena 13). Prima il box della forgia e del
+vento; poi tre box di fila, senza fermarsi per i tiri; poi il box della voce
+nella valle, ed è lì che l'orda fugge, non prima. Nel secondo dei tre box i lampi si adattano al giocato: il generale cade
 nella tenda, ed è vero; gli alberi in marcia non valgono, perché all'alba
 Hella non ha chiamato nessuno. Il lampo è un'altra
 scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
@@ -1531,8 +1533,8 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 | **Attaccano la pattuglia di Durin** (Scena 2) | Durin è un Guerriero 6 con sei veterani: contro PG di 13° livello non regge un round, e lo sa. Alla prima ferita grave getta l'ascia e grida *«Se siete dei nostri, dimostratelo!»*. I PG arrivano alla porta lo stesso, con Durin ferito, e al consiglio (Scena 4) la CD della prova sale di **+4**. Se Durin muore, un veterano senza nome prende il suo posto, e il DM annota Durin fra i caduti del 372 |
 | **Vogliono reclutare Thorgrim / portarlo nel futuro** | Impossibile (non è «loro»): Thorgrim resta, e la sua eco è l'affresco A3 della Sala della Forgia. Commovente: si separano da un fratello che è già polvere da mille anni. |
 | **Vogliono attaccare il drago di notte, sulle colline** | Si può. Le colline sono a qualche chilometro, e il drago vede al buio e sente chi è invisibile entro 18 m. Di notte non combatte per l'orda: combatte due round per orgoglio, poi vola via, perché la Catena lo lega al campo e non alle colline. Il danno che ha preso **resta** all'alba, ma il duello comincia **senza sorpresa**: li conosce. Costa **2 tacche**, e la Scena 7 resta da fare |
-| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il Rubino si accende comunque (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
-| **FALLIMENTO — il duello va malissimo / due PG a terra / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il Rubino si accende col tono «misericordia e dovere» (§7), e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. Nella serata di ripresa i PG partono dal camminamento est, non dal cortile: che cosa vale come ritirata è da decidere al tavolo: a) il gruppo lascia il camminamento e le mura e scende nella fortezza; b) il gruppo smette di combattere il drago e si mette al riparo, ovunque stia.  |
+| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il rito (Scena 12) e la Scena 13 si fanno comunque, e il Rubino si accende dopo la forgia, il vento e la voce di Moradin (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
+| **FALLIMENTO — il duello va malissimo / due PG a terra / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il rito della Scena 12 ha la voce «misericordia e dovere», e il Rubino si accende come sempre alla Scena 13, e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. Nella serata di ripresa i PG partono dal camminamento est, non dal cortile: che cosa vale come ritirata è da decidere al tavolo: a) il gruppo lascia il camminamento e le mura e scende nella fortezza; b) il gruppo smette di combattere il drago e si mette al riparo, ovunque stia.  |
 
 ---
 
@@ -1620,6 +1622,15 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > ⏱️ **Quando**: **dopo il combattimento**, sull'esito
 > dell'incontro. Non è una prova sotto pressione ed è **senza ulteriori costi** —
 > il prezzo di questo arco Thorik lo ha già versato altrove.
+>
+> 🧭 **Dal drago alla forgia**. Quando il drago cade o fugge, il duello è
+> finito ma l'orda resta al suo posto, senza sprone. Si gioca il rito: il Rubino
+> compare sulla Corona di Thorik (Momento 1), la Corona tace, Aegis Fang si
+> sveglia, l'Aura (Momento 4), il torque del re (Momento 5). Il Rubino non si
+> accende ancora. Poi la Scena 13: la forgia batte dal cuore della montagna, il
+> vento caldo soffia dalla fortezza verso fuori, le tre battute, la voce di
+> Moradin nella valle. Solo allora l'orda fugge; subito dopo, il salto (Scena
+> 13-bis).
 
 #### Il rito si fa comunque. Cambia il tono, non l'esito
 
@@ -1661,7 +1672,8 @@ che l'incontro ha appena scelto.
 tutto l'arco non rifletteva la luce. Il tiro non serve: **la Corona lo prende da
 sé**, come una serratura che riconosce la chiave. Ma **la Corona non cambia
 ancora**: il Rubino si usa **una volta sola**, e quella volta
-è il viaggio di casa. Finché non è speso resta un motore acceso nell'incasso, e
+è il viaggio di casa. Finché non è speso resta un motore fermo nell'incasso, che
+aspetta la Scena 13, e
 la Corona resta a **+2**, muta come prima. Si completa **dopo l'uso**: il +3 e la
 Senzienza sono in «Il Ritorno a Hammerfist» §3, all'arrivo.
 

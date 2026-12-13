@@ -32,7 +32,7 @@
 | **I** | Il duello, dal round in corso all'esito | `DEF-4` Scena 11, A.1-bis, A.6, B4 | 75 | 90 |
 | — | Pausa | | 10 | 15 |
 | **II** | Il Rituale della Forgia Eterna, i cinque momenti | `DEF-4` Scena 12 | 20 | 30 |
-| **III** | Il Rubino, tre box di fila | `DEF-4` Scena 13 | 5 | 10 |
+| **III** | Il Rubino: la forgia e il vento, tre box di fila, la voce nella valle | `DEF-4` Scena 13 | 5 | 10 |
 | **IV** | Il salto: la Tempra di Artemis, la caduta, le sei gemme, e lo stop | `DEF-4` Scena 13-bis | 15 | 20 |
 | — | Il registro di fine serata, i PX | §5 e §7 qui | 10 | 15 |
 
@@ -271,8 +271,9 @@ Le righe di `DEF-5` vengono da `DEF-5` §0-bis, «I due rami dell'arrivo»;
 quelle di Fauci da `PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md` §2. Se i
 segni non concordano, vince l'esito del duello (`DEF-4` §7).
 
-Cosa cambia in tutti i rami: con il drago via l'orda perde lo sprone e si
-sfalda (Scena 13, primo box); il sangue di Skullcrusher sopravvive comunque,
+Cosa cambia in tutti i rami: con il drago via l'orda perde lo sprone, ma
+fugge solo alla voce e al vento della Scena 13 (il box della voce nella
+valle), dopo il rito, e si sfalda entro poche ore `[CANONE — DM 2026-12-13, sequenza Rubino]`; il sangue di Skullcrusher sopravvive comunque,
 perché aveva già figli. Con il vinto sporco cambia una frase sola del re, alla
 Scena 12, Momento 5: *«Si dà a chi è rimasto, anche quando non bastava.»*
 
@@ -295,8 +296,9 @@ l'ha rifiutata, perché la prima frase di Aegis Fang cambia.
 5. Il torque: il re lo toglie con le sue mani e lo chiude al collo di Thorik.
    Il box, poi la battuta del re.
 
-**Scena 13, il Rubino** (`DEF-4` Scena 13). Tre box di fila, senza fermarsi
-per i tiri. Nel secondo box i lampi si adattano al giocato: il generale cade
+**Scena 13, il Rubino** (`DEF-4` Scena 13). Prima il box della forgia e del
+vento; poi tre box di fila, senza fermarsi per i tiri; poi il box della voce
+nella valle, ed è lì che l'orda fugge, non prima `[CANONE — DM 2026-12-13, sequenza Rubino]`. Nel secondo dei tre box i lampi si adattano al giocato: il generale cade
 nella tenda, ed è vero; gli alberi in marcia non valgono, perché all'alba
 Hella non ha chiamato nessuno `[CANONE — DM 2026-11-27, serata-30-11 n. 10]`. Il lampo è un'altra
 scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
