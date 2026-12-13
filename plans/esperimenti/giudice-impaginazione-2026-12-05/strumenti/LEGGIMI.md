@@ -27,3 +27,5 @@ I PDF dei booklet misurati il 2026-12-05 sono in `/mnt/project-files/booklet-arc
 ## La prova a verità nota
 
 Le coppie si fanno con `scripts/varianti_stampa.py MANIFEST --prova --coppie 5`: il tema compila la base e quattro versioni peggiorate (input typst `prova` per margini, titoli e riquadro; interlinea a 0.15em), e per ogni coppia scrive due PNG in ordine casuale, con le immagini coperte da un rettangolo grigio. La chiave (`CHIAVE-PROVA.json`) resta in locale: su Kaggle salgono solo le PNG, come dataset privato. Il kernel scrive un jsonl per configurazione in `/kaggle/working/giudice/`, che `misura_vlm.py CHIAVE-PROVA.json USCITE/` confronta con la chiave. La soglia del piano è 16 coppie su 20.
+
+I pesi del giudice vengono dal modello ufficiale su Kaggle Models: nel `kernel-metadata.json` va `"model_sources": ["qwen-lm/qwen-3-vl/transformers/8b-instruct/1"]` (Apache 2.0, stessi file e dimensioni della revisione Hugging Face `0c351dd0`, verificato il 2026-12-13). Il 13/12 da Kaggle Hugging Face non scaricava un byte, nemmeno con Xet spento o con un token; il kernel prova Hugging Face solo se il modello non è montato.

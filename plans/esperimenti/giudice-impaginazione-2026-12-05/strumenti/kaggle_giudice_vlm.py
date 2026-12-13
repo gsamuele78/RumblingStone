@@ -45,17 +45,30 @@ coppie = {k: v for k, v in coppie.items() if set(v) == {"1", "2"}}
 riep["coppie"] = len(coppie)
 
 t0 = time.time()
-from huggingface_hub import snapshot_download
-for tentativo in range(1, 6):  # scarico con ripresa: i file gia' scaricati non si rifanno
-    try:
-        PERCORSO = snapshot_download(MODELLO, revision=REVISIONE, max_workers=2)
-        break
-    except Exception as e:
-        print(f"download, tentativo {tentativo}/5 fallito: {e!r}", flush=True)
-        if tentativo == 5:
-            riep["errore"] = f"download: {e!r}"
-            Path(W / "riepilogo.json").write_text(json.dumps(riep, indent=2)); raise
-        time.sleep(20 * tentativo)
+# I pesi vengono prima dal modello ufficiale su Kaggle Models, montato in
+# /kaggle/input da "model_sources" (qwen-lm/qwen-3-vl/transformers/8b-instruct/1,
+# Apache 2.0, stessi file e stesse dimensioni della revisione HF 0c351dd0, verificato
+# il 2026-12-13): niente download da Hugging Face, che su Kaggle non scaricava un byte.
+# Hugging Face resta solo come riserva, se il modello non e' montato.
+PERCORSO = None
+for cfg in sorted(Path("/kaggle/input").rglob("config.json")):
+    if (cfg.parent / "model.safetensors.index.json").exists() and \
+            "qwen3_vl" in cfg.read_text(errors="ignore"):
+        PERCORSO = str(cfg.parent); riep["pesi"] = f"kaggle: {PERCORSO}"; break
+if PERCORSO is None:
+    from huggingface_hub import snapshot_download
+    for tentativo in range(1, 6):  # scarico con ripresa: i file gia' scaricati non si rifanno
+        try:
+            PERCORSO = snapshot_download(MODELLO, revision=REVISIONE, max_workers=2)
+            riep["pesi"] = "huggingface"
+            break
+        except Exception as e:
+            print(f"download, tentativo {tentativo}/5 fallito: {e!r}", flush=True)
+            if tentativo == 5:
+                riep["errore"] = f"download: {e!r}"
+                Path(W / "riepilogo.json").write_text(json.dumps(riep, indent=2)); raise
+            time.sleep(20 * tentativo)
+print("pesi da", riep["pesi"], flush=True)
 proc = AutoProcessor.from_pretrained(PERCORSO)
 q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                        bnb_4bit_compute_dtype=torch.float16)
