@@ -130,7 +130,7 @@ Poi un attacco, con la CA normale (nessuna carica, nessun +2 e nessun −2):
 L'SRD (*Jump*) dice che la distanza saltata conta contro il movimento massimo del round. Per Tordek a 12 m: 12 m in un'azione di movimento; 24 m in una carica (2 × 12 m).
 
 - Carica con Attacco in Salto: 15 m di movimento (6 m di rincorsa + 9 m di salto), dentro i 24 m. Nessun conflitto.
-- Salto Fiammeggiante a 7 punti: 21 m in un'azione di movimento, contro i 12 m. Supera il tetto. Il canone del foglio dice che il Salto Fiammeggiante non ha tetto: è una differenza dichiarata, non una svista.
+- Salto Fiammeggiante a 7 punti: 21 m in un'azione di movimento, contro i 12 m. Supera il tetto. Il foglio del giocatore dice che il Salto Fiammeggiante non ha tetto: è una differenza dichiarata, non una svista.
 - Passo di Brace: +3 m di potenziamento alla velocità, finché resta un uso. Il movimento veloce del monaco è anch'esso un potenziamento alla velocità: non si sommano, vale il più alto. Con il monaco di livello 8 il bonus è +6 m (dal 6° al 8°), quindi il Passo di Brace non cambia nulla. Con il monaco di livello 9 (13° personaggio) il bonus è +9 m, quindi il Passo di Brace non cambia nulla nemmeno lì.
 - Caduta: l'SRD (*Jump*, «Jumping Down») dà una CD 15 per saltare giù da un'altezza: con successo la caduta conta per 10 piedi in meno (3 m). Il Salto Fiammeggiante non fa danni da caduta, né a chi salta né per la discesa dal punto più alto. È una divergenza dichiarata. Le altre cadute seguono l'SRD.
 
