@@ -5079,7 +5079,9 @@ della Corona.
 > master. Vale la regola 3.5 di un livello alla volta: chi con i PX del beat
 > passerebbe due soglie si ferma a un PX sotto la seconda, e l'eccedenza è
 > persa. Il livello si prende nel salto del Rubino, che vale
-> come una notte di sonno («Il Ritorno a Hammerfist» §8, `ARC08-11` §3.2-bis). Le parti giocate non si ritoccano.
+> come una notte di sonno («Il Ritorno a Hammerfist» §8, `ARC08-11` §3.2-bis). Artemis, se ha fallito la
+> Tempra del pegno, sale al 14° con il livello negativo addosso: livello
+> effettivo 13 fino all'alba (Scena 13-bis). Le parti giocate non si ritoccano.
 >
 > 
 

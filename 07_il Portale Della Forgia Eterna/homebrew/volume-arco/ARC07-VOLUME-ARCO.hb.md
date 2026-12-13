@@ -10712,7 +10712,9 @@ della Corona.
 > master. Vale la regola 3.5 di un livello alla volta: chi con i PX del beat
 > passerebbe due soglie si ferma a un PX sotto la seconda, e l'eccedenza è
 > persa. Il livello si prende nel salto del Rubino, che vale
-> come una notte di sonno (cap. VII §8, `ARC08-11` §3.2-bis). Le parti giocate non si ritoccano.
+> come una notte di sonno (cap. VII §8, `ARC08-11` §3.2-bis). Artemis, se ha fallito la
+> Tempra del pegno, sale al 14° con il livello negativo addosso: livello
+> effettivo 13 fino all'alba (Scena 13-bis). Le parti giocate non si ritoccano.
 >
 > 
 
@@ -12221,7 +12223,11 @@ gioca il giorno dell'arrivo, Artemis lo gioca col pegno addosso.
   la CD di incantesimi e capacità speciali; un incantatore perde anche un
   incantesimo o uno slot del livello più alto che può lanciare. Qui **non
   diventa permanente**: all'alba successiva se ne va da solo, senza il tiro
-  di Tempra che l'SRD chiede dopo 24 ore.
+  di Tempra che l'SRD chiede dopo 24 ore. Il salto del Rubino, che vale come
+  una notte di sonno, non lo toglie: per il DM, la
+  forza ardente del Rubino quasi soffoca l'essenza di Artemis nel corpo.
+  Artemis è salito al 14° nel salto: livello reale 14, livello effettivo 13
+  fino all'alba.
 - *Affaticato* `[SRD: Fatigued]`: −2 a Forza e Destrezza, e non può correre
   né caricare; passa con otto ore di riposo completo. Affaticato su
   affaticato dà **esausto**: se Artemis fa o subisce qualcosa che affatica,
@@ -12728,7 +12734,9 @@ Ogni fallimento di questo master è un costo, non un blocco.
 > alla volta.
 > Il salto del Rubino vale come una notte di sonno, e il livello si prende
 > lì, all'arrivo nel Cuore della Montagna: i pf però sono solo quelli di una
-> notte (`ARC08-11` §3.2-bis). Le parti giocate non si ritoccano.
+> notte (`ARC08-11` §3.2-bis). Il livello negativo
+> del pegno resta: Artemis ha livello effettivo 13 fino all'alba (§8)
+>. Le parti giocate non si ritoccano.
 > 
 
 ### B. Tesoro pregenerato (in uscita — handoff agli audit a valle)

@@ -309,7 +309,15 @@ solo i due tiri:
 - **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: affaticato
   comunque; fallita, anche un livello negativo. Tutti e due si segnano sulla
   scheda di Artemis, quella coperta, e durano fino all'alba successiva
-  all'arrivo `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM 2026-11-30]`;
+  all'arrivo `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM 2026-11-30]`.
+  Il livello negativo dà −1 ai tiri per colpire, ai TS e alle prove, 5 pf in
+  meno, −1 al livello effettivo e un incantesimo o uno slot del livello più
+  alto in meno `[SRD: Energy Drained]`. Nel salto Artemis sale al 14°: livello
+  reale 14, livello effettivo 13. Il riposo della caduta non lo toglie: sparisce
+  all'alba, senza il TS delle 24 ore e senza perdere livelli
+  `[CANONE — DM 2026-12-13]`; *ristorare* lo toglie prima `[SRD: Restoration]`.
+  Ai giocatori si dice solo che Artemis è stanco. Il perché, per il DM: la
+  forza ardente del Rubino quasi soffoca la sua essenza nel corpo;
 - **l'iniziativa**, per l'ordine di scelta delle gemme: Thorik non tira e
   sceglie per primo.
 

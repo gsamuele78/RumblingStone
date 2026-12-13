@@ -425,7 +425,11 @@ gioca il giorno dell'arrivo, Artemis lo gioca col pegno addosso.
   la CD di incantesimi e capacità speciali; un incantatore perde anche un
   incantesimo o uno slot del livello più alto che può lanciare. Qui **non
   diventa permanente**: all'alba successiva se ne va da solo, senza il tiro
-  di Tempra che l'SRD chiede dopo 24 ore.
+  di Tempra che l'SRD chiede dopo 24 ore. Il salto del Rubino, che vale come
+  una notte di sonno, non lo toglie `[CANONE — DM 2026-12-13]`: per il DM, la
+  forza ardente del Rubino quasi soffoca l'essenza di Artemis nel corpo.
+  Artemis è salito al 14° nel salto: livello reale 14, livello effettivo 13
+  fino all'alba.
 - *Affaticato* `[SRD: Fatigued]`: −2 a Forza e Destrezza, e non può correre
   né caricare; passa con otto ore di riposo completo. Affaticato su
   affaticato dà **esausto**: se Artemis fa o subisce qualcosa che affatica,
@@ -948,7 +952,9 @@ Ogni fallimento di questo master è un costo, non un blocco.
 > alla volta `[CANONE — DM 2026-11-27, serata-30-11 n. 14]`.<!-- storico --> Fino al 2026-11-27: «Per il gruppo di oggi il conto vero è nel registro dei PX `[CANONE — DM 2026-11-05, P16, PX]`: Thorik, Tordek e Artemis hanno i PX del 14° già all'arrivo e restano fermi a 104.999 (un livello alla volta). Hella li raggiunge durante la notte di DEF-4.»<!-- /storico -->
 > Il salto del Rubino vale come una notte di sonno, e il livello si prende
 > lì, all'arrivo nel Cuore della Montagna: i pf però sono solo quelli di una
-> notte (`ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`. Le parti giocate non si ritoccano.
+> notte (`ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`. Il livello negativo
+> del pegno resta: Artemis ha livello effettivo 13 fino all'alba (§8)
+> `[CANONE — DM 2026-12-13]`. Le parti giocate non si ritoccano.
 > <!-- storico -->Fino al 2026-12-01: «Il livello si prende al primo riposo, cioè dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (§6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
 
 ### B. Tesoro pregenerato (in uscita — handoff agli audit a valle)

@@ -4291,6 +4291,18 @@ le carte dei nani (`08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md
    segnano **sulla scheda di Artemis**, che resta coperta, non sul nano che
    il giocatore muove nelle serate dei pregen. Durano fino all'alba
    successiva all'arrivo al Cuore della Montagna (`DEF-5`, Scena 1).
+   - *Il livello negativo* `[SRD: Energy Drained]`: −1 ai tiri per colpire,
+     ai tiri salvezza e alle prove; 5 punti ferita in meno; −1 al livello
+     effettivo; un incantesimo o uno slot del livello più alto in meno.
+   - *Nel salto* Artemis sale al 14° come gli altri: il livello reale è 14,
+     il livello effettivo è 13 finché il livello negativo resta.
+   - *Il riposo della caduta non lo toglie.* Se ne va da solo all'alba
+     successiva all'arrivo, senza il tiro di Tempra delle 24 ore e senza
+     perdere livelli `[CANONE — DM 2026-12-13]`. *Ristorare* lo toglie prima
+     `[SRD: Restoration]`.
+   - Ai giocatori il DM dice solo che Artemis è stanco.
+   - *Perché il riposo non basta*, per il DM e non per il tavolo: la forza
+     ardente del Rubino quasi soffoca l'essenza di Artemis nel corpo.
 4. I tre box della caduta, di fila.
 5. Le schede dei PG si girano a faccia in giù; sei pietre di vetro in mezzo
    al tavolo, una per colore.
@@ -4485,7 +4497,9 @@ della Corona `[CANONE — DM 2026-09-30, D16]`.
 > master. Vale la regola 3.5 di un livello alla volta: chi con i PX del beat
 > passerebbe due soglie si ferma a un PX sotto la seconda, e l'eccedenza è
 > persa `[CANONE — DM 2026-11-27, serata-30-11 n. 14]`. Il livello si prende nel salto del Rubino, che vale
-> come una notte di sonno (`DEF-5` §8, `ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`.<!-- storico --> Fino al 2026-12-01 si
+> come una notte di sonno (`DEF-5` §8, `ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`. Artemis, se ha fallito la
+> Tempra del pegno, sale al 14° con il livello negativo addosso: livello
+> effettivo 13 fino all'alba (Scena 13-bis) `[CANONE — DM 2026-12-13]`.<!-- storico --> Fino al 2026-12-01 si
 > prendeva al primo riposo dopo la battaglia `[CANONE — DM 2026-10-15, D90]`.<!-- /storico --> Le parti giocate non si ritoccano.
 >
 > <!-- storico -->Fino al 2026-11-05 qui c'era scritto che il gruppo arrivava al 14°
