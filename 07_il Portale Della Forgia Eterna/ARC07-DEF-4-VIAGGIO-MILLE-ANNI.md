@@ -3717,7 +3717,7 @@ quello che cambia davvero.
   giorno in cui il re è caduto.
   Il re ha una scheda, in A.5: 143 pf, 173 con gli incantesimi di Brynja.
   Per la scena vale G2-08 come regola di scena `[CANONE — DM 2026-12-09, 18:33]`
-  (A.5, «Le card aperte di A.5», n. 14, chiusa).
+  (A.5, «Il congegno»).
 - **La sfida del re** `[CANONE — DM 2026-12-05]`. Se il DM porta il re in
   campo, il re esce come esca: posizioni, momento, guardie e round stanno in
   «Ordine di scena col re». Le tre baliste con gli argani aspettano nelle
@@ -3761,7 +3761,7 @@ quello che cambia davvero.
   colpisce con l'attacco preparato «quando picchia» (**+27** contro il drago, A.5).
   Il re aspetta in L13 della griglia M7-B, non sopra il pozzo.
 - **Il grido è in una lingua inventata.** «Drakh gorûn» è nanico inventato per
-  questa scena, ed è il comando in nanico, segnale degli argani solo alla picchiata (A.5, card 13, chiusa). La prima volta che il re lo
+  questa scena, ed è il comando in nanico, segnale degli argani solo alla picchiata (A.5). La prima volta che il re lo
   grida, il DM non dice che cos'è: i giocatori lo capiscono da quello che
   vedono, gli argani che tirano. Se il tavolo o il DM non lo vogliono, il re grida in
   italiano: *«Agli argani!»*.<!-- apparato -->`[INFERRED — il grido di ripiego è «Agli argani!»?; base: il grido è il segnale degli argani, A.5]`<!-- /apparato -->
@@ -5069,11 +5069,7 @@ Questo Re Thorek I è il capostipite, nel 372. Non va confuso con il Re Thorek
 Hammerfist del 1372 (`Bestiario/png/Re_Thorek_Hammerfist.md`) `[CANONE — DM 2026-12-05]`.
 ⚠ Sul capostipite due file dicono altro: `98-APPENDICE` (righe 46-48) mette un re
 prima di Thorek I, e il master dell'ottavo arco (riga 432 del suo primo master) fa del Re Antenato il nonno di
-Thorek I. Lo decide il DM con una card; qui il testo resta com'è.
-I numeri vengono dalla bozza del nodo R-173<!-- apparato -->
-(`plans/esperimenti/tattica-re-r173-2026-12-05/STATBLOCCO-RE-E-BRYNJA.md`)<!-- /apparato -->,
-corretti dove l'SRD dice altro. Le correzioni sono marcate. Prima del tavolo li
-rivede il regolista.
+Thorek I. Finché il DM non decide, il testo qui resta com'è.
 
 **Re Thorek I**
 
@@ -5106,14 +5102,14 @@ attacchi:
 **Statistiche** For 18, Des 13, Cos 16, Int 9, Sag 11, Car 13, con i guanti e l'amuleto · BAB +16 · **Talenti** (15: 9 da guerriero e 6 per livello) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Arma Focalizzata Superiore, Arma Specializzata Superiore, Critico Migliorato (ascia), Attacco Poderoso, Schivare, Mobilità, Riflessi in Combattimento, Volontà di Ferro, Riflessi Fulminei, Tempra Possente, Iniziativa Migliorata, Robustezza, Combattere alla Cieca · **Equipaggiamento** (circa 44.300 mo a prezzo SRD, Frostcleaver a parte) armatura completa di mithral +2 (14.500), scudo pesante d'acciaio +1 (1.170), anello di protezione +2 (8.000), mantello della resistenza +3 (9.000), guanti di forza orchesca (4.000), amuleto della salute +2 (4.000), 3 pozioni di *cura ferite gravi* (2.250), 2 pozioni di *resistere all'energia* (acido, 20) (1.400)
 <!-- /blocco -->
 
-I conti della scheda sono rifatti sull'SRD.
-Rispetto alla bozza cambiano due numeri:
+I conti della scheda sono fatti sull'SRD.
+Due numeri vanno letti con cura:
 
-- **L'attacco è +24, non +26.** BAB 16, FOR +4, ascia +2, le due Focalizzazioni +2.
+- **L'attacco è +24.** BAB 16, FOR +4, ascia +2, le due Focalizzazioni +2.
   I +2 dell'anatema valgono solo contro i draghi. *Benedizione* e *aiuto* di
   Brynja danno tutti e due un bonus morale, e i bonus dello stesso tipo non si
   sommano (SRD): vale +1 solo. Contro Skullcrusher l'attacco è **+27**.
-- **I pf con Brynja sono 173, non 198.** I +9 di *potere divino* non ci sono
+- **I pf con Brynja sono 173.** I +9 di *potere divino* non ci sono
   (vedi Brynja, sotto). *Resistenza dell'orso* e l'amuleto della salute danno
   tutti e due un bonus di potenziamento alla COS, e non si sommano: la COS
   sale da 16 a 18, +16 pf e non +32. Con i 14 temporanei di *aiuto*, 173.
@@ -5155,7 +5151,6 @@ gelo, anatema contro i draghi. Equivale a un'arma +4, e costa **32.330 mo**
 ha (SRD, *Frost* e *Icy Burst*). L'anatema contro i draghi dà +2 al
 colpire e ai danni, più 2d6. È **nell'SRD**, alla voce *Bane* degli oggetti
 magici, e il prezzo che il DM le ha dato torna esatto.
-⚠ La bozza la segnava come non SRD, quindi la card 13 cade.
 
 **Sorella Brynja** `[CANONE — DM 2026-09-26]` (la scheda d'entrata è nella
 Scena 5). Brynja usa i suoi slot di 4° e 5° per il re e la guardia, e non li
@@ -5199,10 +5194,10 @@ attacca mai.
 | Dal round 2 | *cura ferite critiche* (4°) | il re, sotto 60 pf | 4d8+9, in media 27 |
 | Dal round 2 | *cura ferite leggere di massa* (5°) | la guardia ferita | 1d8+9 a testa, fino a 9 creature entro 9 m |
 
-⚠ **Due incantesimi della bozza non vanno sul re.** *Potere divino* e *favore
+⚠ **Due incantesimi non vanno sul re.** *Potere divino* e *favore
 divino* hanno raggio **Personale** nell'SRD: Brynja li può lanciare solo su di
-sé. Escono dalla tabella, e con loro i +9 pf e i +3 al colpire che la bozza
-dava al re. Così resta libero uno slot di 4°, ed è quello di dominio: deve contenere
+sé. Escono dalla tabella, e con loro i +9 pf e i +3 al colpire che
+darebbero al re. Così resta libero uno slot di 4°, ed è quello di dominio: deve contenere
 un incantesimo dei domini. La proposta è *immunità agli incantesimi*
 (Protezione 4°): al 9° livello rende il re immune a due incantesimi di 4° o
 meno, per 90 minuti. Contro il drago copre la *paura* della bacchetta (4°);
@@ -5256,7 +5251,7 @@ le mura esterne a **10 m** `[CANONE — DM 2026-12-09, 21:04]`, e il camminament
 | Trovare i cavi | Cercare CD 25; la percezione cieca sente i cavi stesi, non gli argani nelle fosse coperte | — |
 
 I numeri della tabella sono quelli dell'SRD.
-Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di A.5»):
+Punti del congegno, già decisi:
 
 - **Il tetto di +4 all'aiuto** non è nell'SRD, che non mette un tetto per le
   prove di caratteristica. È una regola del DM, e va detta al tavolo `[CANONE — DM 2026-12-09, 18:33]`.
@@ -5270,7 +5265,7 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
   gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno»).<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: la scheda è quella di A.5, Guerriero 11]`<!-- /apparato -->
 - **Il grido degli argani** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`. «Drakh gorûn»
   è un comando in nanico: lo grida il re quando il drago picchia, ed è il segnale
-  per gli argani, solo alla picchiata (card 13, chiusa).
+  per gli argani, solo alla picchiata.
 
 **Le guardie reali**.<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: Guerriero 11, il punto medio della forbice «Grr 10-12» del master archiviato del Portale, r.292 e r.368]`<!-- /apparato --> Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto, e dove la fonte non c'è è INFERRED.
 
@@ -5303,7 +5298,7 @@ attacchi:
 **Statistiche** For 16, Des 13, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali). Da guerriero: Arma Focalizzata (L1), Attacco Poderoso (L2), Arma Specializzata (L4), Schivare (L6), Critico Migliorato (L8), Arma Focalizzata Superiore (L10). Generali: Tempra Possente (L1), Volontà di Ferro (L3), Robustezza (L6), Iniziativa Migliorata (L9). <!-- apparato -->`[INFERRED — la build dei talenti è la scelta del regolista: Critico Migliorato e Arma Focalizzata Superiore al posto di Riflessi in Combattimento e Combattere alla Cieca; base: massimo legale per Guerriero 11, SRD Talenti. Il tavolo vuole questa build?]`<!-- /apparato --> · **Equipaggiamento** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri) <!-- apparato -->`[INFERRED — equipaggiamento: nessuna fonte]`<!-- /apparato --> · **Linguaggi** Comune, Nanico <!-- apparato -->`[INFERRED — la distribuzione delle caratteristiche (Des 13) non ha fonte nel repo; Des 13 serve a Schivare e non cambia il modificatore, +1 come con 12]`<!-- /apparato -->
 
 **I conti** (SRD 3.5, d20srd.org):
-- CA 22: 10 + armatura completa 8 + scudo pesante 2 + DES +1 + Schivare +1. Schivare richiede Des 13 (SRD, Talenti): la bozza aveva Des 12, e la Des sale a 13 senza cambiare il modificatore. Contatto 12 (la schivare vale contro il contatto), impreparato 20 (si perdono DES e schivare).
+- CA 22: 10 + armatura completa 8 + scudo pesante 2 + DES +1 + Schivare +1. Schivare richiede Des 13 (SRD, Talenti): la Des del re è 13, modificatore +1. Contatto 12 (la schivare vale contro il contatto), impreparato 20 (si perdono DES e schivare).
 - pf 101: 11d10 con il primo dado al massimo (10), più 10 dadi medi (5,5 a dado, 55), più Cos +3 per livello (33): 98. Robustezza (SRD 3.5, Talenti): +3 pf fissi; il «+1 per dado vita oltre il 3°» è di Pathfinder e qui non vale. Media statistica senza il massimo al primo livello: 60,5 + 33 + 3 = 96,5.
 - Tempra +12: base buona 2 + ½ livello (5) = 7, Cos +3, Tempra Possente +2 (SRD: Tempra Possente, +2 sui TS di Tempra) = 12; +2 razziale nano contro veleni e incantesimi, quindi +14 (SRD, Nani).
 - Riflessi +4: base scarsa 1/3 di livello (3) più Des +1. Nessun talento lo tocca.
@@ -5335,7 +5330,7 @@ nella scena del re a **230 pf**: 337 meno i tre colpi di Artemis (21, 52 e
 parte da 230 pf, e la serata di ripresa comincia da lì, col duello già avanzato e tutte le posizioni com'erano: solo Tordek parte accanto a Thorik sul camminamento, con tre round suoi (sopra, «PG che volano o saltano») `[CANONE — DM 2026-12-12, 19:24]`. La soglia di fuga resta **112**, un
 terzo di 337, quindi al drago restano 118 pf da perdere prima della paura
 `[CANONE — DM 2026-12-12, 17:32]`. Quando il re avanza lo sceglie il DM: la regola
-attuale e la card stanno nella Scena 11, «Ordine di scena col re». La tabella
+sta nella Scena 11, «Ordine di scena col re». La tabella
 qui sotto conta i round da quando avanza.
 
 | Round | Il re | Brynja | La guardia | Il drago | Il congegno |
@@ -5354,28 +5349,6 @@ salto dei PG e quello che possono fare in quota stanno nella Scena 11, «PG che
 volano o saltano»; la fonte è lo
 specchietto<!-- apparato --> `plans/esperimenti/tattica-re-r173-2026-12-05/SPECCHIETTO-ARTEFATTI-E-SALTO.md`<!-- /apparato -->.
 Gli argani stanno sulla mappa M7-B<!-- apparato --> (`Immagini/mappa-argani-m7b.png`, non ancora nell'atlante)<!-- /apparato -->.
-
-**Le card aperte di A.5.** Fino alla scelta del DM vale la colonna «Regola
-attuale». Ogni card ha la sua marca nel punto indicato.
-
-| n. | Domanda | Regola attuale | Dove |
-|---|---|---|---|
-| 1 | ~~Chi c'è prima di Thorek I?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:13 e 13:14]`: il re del 372 è l'antenato, non il re del 1372 | Thorek I è il capostipite | A.5, inizio |
-| 2 | I numeri del re vanno bene? **Verificata dal regolista**: BAB, TS, CA, attacchi, danni e pf ricontati a mano sull'SRD in cache (`verifica_scheda` non legge il formato a dossier) | la scheda di A.5 | A.5, dopo la scheda |
-| 3 | ~~Al momento del re il drago ha ancora l'*armatura magica*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:33]`: nessuno l'ha dissolta | sì, CA 43 | A.5, «Contro Skullcrusher» |
-| 4 | Brynja ha questi numeri? **Verificata dal regolista** con una correzione: Riflessi +3 (Des 10, come dice la CA 13); slot di 0°-5° uguali alla tabella SRD con lo slot di dominio; i bonus di Saggezza 16 (mod. +3) danno un incantesimo in più al 1°, 2° e 3° livello, SRD *Cleric* e *Ability Modifiers and Bonus Spells*, e non sono in tabella; CD 29 di *Schiacciare* = 10 + ½ × 25 DV + Cos +7, senza Capacità Focalizzata (che vale solo per il soffio, CD 31), come nelle schede SRD dei draghi adulti, dove la CD dello schiacciare coincide con quella del soffio; CD 31 dell'impregnante = la CD del soffio | la scheda di A.5 | A.5, dopo la scheda di Brynja |
-| 5 | ~~Lo slot di 4° di dominio va su *immunità agli incantesimi*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:44]`: sì; i due incantesimi li sceglie il master | sì | A.5, «Due incantesimi della bozza» |
-| 6 | ~~Il secondo slot di 5° va su *resistenza agli incantesimi*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:44]` | sì | A.5, «Il 5° livello» |
-| 7 | ~~Argani, baliste e re stanno dove li mette la mappa?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:34 e 13:43]`: li piazza il DM sulla mappa reale | sì | A.5, «Il congegno» |
-| 8 | I numeri del congegno vanno bene? **Verificata dal regolista** con una correzione: il +4 è un tetto del DM, non SRD | la tabella del congegno | A.5, dopo la tabella |
-| 9 | Il regolista conferma i danni medi del drago contro il re? **Verificata dal regolista**: CD del soffio del Vecchio 31 (10 + ½ × 25 HD + Cos 25 = +7, più 2 di Capacità Focalizzata, già nel blocco) | quelli di «Il drago contro il re» | A.5, «Il drago contro il re» |
-| 10 | ~~Si tiene il tetto di +4 per argano?~~ **Chiusa** `[CANONE — DM 2026-12-09, 18:33]`: sì, detto al tavolo | sì | A.5, elenco del congegno |
-| 11 | ~~A terra con due argani vinti o con tre?~~ **Chiusa** `[CANONE — DM 2026-12-09, 18:08]`: 6,5 m per argano, a terra con tre | tetto = 19,5 − 6,5 × vittorie | A.5, elenco del congegno |
-| 12 | ~~Che scheda usano le guardie reali?~~ **Chiusa** `[CANONE — DM 2026-12-12, 07:39]`: Guerriero 11. Fonte trovata: il master archiviato del Portale, r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); scheda numerica costruita in A.5, numeri INFERRED dove la fonte tace (equipaggiamento, talenti) | Guerriero 11, scheda di A.5 | A.5, elenco del congegno |
-| 13 | ~~Si tiene «Drakh gorûn»?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`: comando in nanico, segnale solo alla picchiata | sì | A.5, elenco del congegno |
-| 14 | ~~G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano?~~ **Chiusa** `[CANONE — DM 2026-12-09, 18:33]`: G2-08 vale come regola di scena | G2-08 vale | A.5, «G2-08, card aperta» |
-| 15 | Quando avanza il re? | **Chiusa**: al corno `[CANONE — DM 2026-12-09, 17:40]` | Scena 11, «Ordine di scena col re» |
-| 16 | ~~Artemis vede l'aura dell'*armatura magica*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:31]`: da regola, solo se si concentra (tre round); finora non l'ha mai fatto | non la vede | A.5, «Che cosa vede Artemis» |
 
 ### A.6 · Le creature del campo (Scena 6)
 
