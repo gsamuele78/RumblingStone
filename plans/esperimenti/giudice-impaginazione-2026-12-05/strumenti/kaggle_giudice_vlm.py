@@ -15,58 +15,111 @@ Ogni coppia è giudicata in tutti e due gli ordini (A = prima immagine data).
 Uscite in /kaggle/working/giudice/ (jsonl per configurazione e riepilogo.json).
 """
 import json, os, subprocess, sys, time
-# Xet (default di huggingface-hub 2.x) si pianta su Kaggle a "Downloading bytes 0.00B":
-# va spento PRIMA di importare huggingface_hub/transformers.
+# Xet si pianta su Kaggle a "Downloading bytes 0.00B": va spento PRIMA di importare
+# huggingface_hub/transformers.
 os.environ["HF_HUB_DISABLE_XET"] = "1"
 os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
 os.environ["HF_HUB_DOWNLOAD_TIMEOUT"] = "120"
 from pathlib import Path
 
-W = Path("/kaggle/working/giudice"); W.mkdir(parents=True, exist_ok=True)
+# RS_RADICE e RS_SOLO_CONTROLLI servono alla prova a secco in locale: con la radice
+# finta e i soli controlli il kernel verifica ingressi e token senza GPU e senza pip.
+RADICE = Path(os.environ.get("RS_RADICE", "/kaggle"))
+SOLO_CONTROLLI = os.environ.get("RS_SOLO_CONTROLLI") == "1"
+INGRESSI = RADICE / "input"
+W = RADICE / "working" / "giudice"; W.mkdir(parents=True, exist_ok=True)
 MODELLO = "@@MODELLO@@"
 REVISIONE = "@@REVISIONE@@"
 CFG = "@@CFG@@".split(",")
 LATO = int("@@LATO@@")  # lato lungo dell'immagine data al modello, in pixel
+COPPIE_ATTESE = 20
 
 riep = {"inizio": time.strftime("%Y-%m-%d %H:%M:%S"), "modello": MODELLO, "revisione": REVISIONE,
         "cfg": CFG, "lato": LATO}
-riep["gpu"] = subprocess.run("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader",
-                             shell=True, capture_output=True, text=True).stdout.strip()
-subprocess.run(f"{sys.executable} -m pip install -q -U bitsandbytes 'transformers>=4.57' accelerate",
-               shell=True, check=True)
-import torch
-from PIL import Image
-from transformers import AutoProcessor, BitsAndBytesConfig, Qwen3VLForConditionalGeneration
 
+
+def ferma(motivo):
+    """Scrive il riepilogo con il motivo e chiude il kernel con errore."""
+    riep["errore"] = motivo
+    (W / "riepilogo.json").write_text(json.dumps(riep, indent=2))
+    print("FERMO:", motivo, flush=True)
+    sys.exit(1)
+
+
+def token_hf():
+    """HF_TOKEN dall'ambiente o dai Kaggle Secrets; non si stampa mai."""
+    if os.environ.get("HF_TOKEN"):
+        return os.environ["HF_TOKEN"], "ambiente"
+    try:
+        from kaggle_secrets import UserSecretsClient
+        return UserSecretsClient().get_secret("HF_TOKEN"), "kaggle secrets"
+    except Exception as e:  # segreto assente o non collegato al notebook
+        return None, f"assente ({type(e).__name__})"
+
+
+# ---- controlli d'ingresso: prima di installare o scaricare qualunque cosa ----
 coppie = {}
-for png in sorted(Path("/kaggle/input").rglob("*-[12].png")):
+for png in sorted(INGRESSI.rglob("*-[12].png")):
     coppie.setdefault(png.stem[:-2], {})[png.stem[-1]] = png
 coppie = {k: v for k, v in coppie.items() if set(v) == {"1", "2"}}
 riep["coppie"] = len(coppie)
+if len(coppie) != COPPIE_ATTESE:
+    ferma(f"coppie trovate {len(coppie)}, attese {COPPIE_ATTESE}: dataset rs-r169-coppie-prova non montato?")
 
-t0 = time.time()
-# I pesi vengono prima dal modello ufficiale su Kaggle Models, montato in
-# /kaggle/input da "model_sources" (qwen-lm/qwen-3-vl/transformers/8b-instruct/1,
-# Apache 2.0, stessi file e stesse dimensioni della revisione HF 0c351dd0, verificato
-# il 2026-12-13): niente download da Hugging Face, che su Kaggle non scaricava un byte.
-# Hugging Face resta solo come riserva, se il modello non e' montato.
+# I pesi vengono prima dal modello ufficiale su Kaggle Models, montato in /kaggle/input
+# da "model_sources" (qwen-lm/qwen-3-vl/transformers/8b-instruct/1, Apache 2.0, stessi
+# file e stesse dimensioni della revisione HF 0c351dd0, verificato il 2026-12-13).
+# Hugging Face resta la riserva, con HF_TOKEN: senza token Hugging Face limita i
+# download anonimi per indirizzo, e gli indirizzi di Kaggle sono condivisi.
 PERCORSO = None
-for cfg in sorted(Path("/kaggle/input").rglob("config.json")):
+for cfg in sorted(INGRESSI.rglob("config.json")):
     if (cfg.parent / "model.safetensors.index.json").exists() and \
             "qwen3_vl" in cfg.read_text(errors="ignore"):
         PERCORSO = str(cfg.parent); riep["pesi"] = f"kaggle: {PERCORSO}"; break
+TOKEN, riep["token_hf"] = token_hf()
+if PERCORSO is None and TOKEN is None:
+    ferma("modello non montato in /kaggle/input e nessun HF_TOKEN: aggiungere il modello "
+          "o collegare il segreto HF_TOKEN al notebook")
+print("coppie", len(coppie), "| pesi", riep.get("pesi", "da scaricare"), "| token", riep["token_hf"], flush=True)
+if SOLO_CONTROLLI:
+    (W / "riepilogo.json").write_text(json.dumps(riep, indent=2)); sys.exit(0)
+
+riep["gpu"] = subprocess.run("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader",
+                             shell=True, capture_output=True, text=True).stdout.strip()
+# Versioni fissate: transformers 5.x cambia l'API e vuole huggingface_hub 2.x; torch
+# e torchvision restano quelli di Kaggle (vincolo), così pip non riscarica CUDA.
+import torch
+vincoli = [f"torch=={torch.__version__}"]
+try:
+    import torchvision
+    vincoli.append(f"torchvision=={torchvision.__version__}")
+except ImportError:
+    pass
+Path("/tmp/vincoli.txt").write_text("\n".join(vincoli) + "\n")
+pip = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-c", "/tmp/vincoli.txt",
+                      "transformers==4.57.6", "huggingface_hub>=0.34,<1.0", "accelerate>=1.1,<2",
+                      "bitsandbytes>=0.46,<0.52"], capture_output=True, text=True)
+if pip.returncode:
+    ferma("pip: " + pip.stderr[-1500:])
+from importlib.metadata import version
+riep["versioni"] = {p: version(p) for p in ("torch", "transformers", "huggingface_hub",
+                                            "accelerate", "bitsandbytes")}
+print("versioni", riep["versioni"], flush=True)
+from PIL import Image
+from transformers import AutoProcessor, BitsAndBytesConfig, Qwen3VLForConditionalGeneration
+
+t0 = time.time()
 if PERCORSO is None:
     from huggingface_hub import snapshot_download
     for tentativo in range(1, 6):  # scarico con ripresa: i file gia' scaricati non si rifanno
         try:
-            PERCORSO = snapshot_download(MODELLO, revision=REVISIONE, max_workers=2)
+            PERCORSO = snapshot_download(MODELLO, revision=REVISIONE, max_workers=2, token=TOKEN)
             riep["pesi"] = "huggingface"
             break
         except Exception as e:
-            print(f"download, tentativo {tentativo}/5 fallito: {e!r}", flush=True)
+            print(f"download, tentativo {tentativo}/5 fallito: {type(e).__name__}: {str(e)[:300]}", flush=True)
             if tentativo == 5:
-                riep["errore"] = f"download: {e!r}"
-                Path(W / "riepilogo.json").write_text(json.dumps(riep, indent=2)); raise
+                ferma(f"download: {type(e).__name__}: {str(e)[:300]}")
             time.sleep(20 * tentativo)
 print("pesi da", riep["pesi"], flush=True)
 proc = AutoProcessor.from_pretrained(PERCORSO)
