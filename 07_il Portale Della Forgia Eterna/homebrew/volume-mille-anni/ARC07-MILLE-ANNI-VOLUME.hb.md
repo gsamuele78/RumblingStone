@@ -2382,7 +2382,8 @@ paura»). I nomi non li chiede: un PG sano di mente non glieli darebbe.
 - **Farlo fuggire.** Alla prima paura (⅓ dei pf, Scena 11) non passa sopra il
   campo: va basso, verso le paludi, sotto la sua *oscurità*, per non farsi
   vedere. È l'unica volta che la usa nel duello. L'orda lo vede lo
-  stesso, ed è da lì che comincia a sfaldarsi (Scena 13).
+  stesso, ma resta al suo posto: a farla fuggire sono la voce e il vento
+  della Scena 13.
 
 #### Come si combatte, se si arriva a combatterlo
 
@@ -3597,10 +3598,10 @@ quello che cambia davvero.
   leccarsi le ferite e a generare la stirpe che, mille anni dopo, culminerà in
   **Fauci di Palude**. Se **ucciso**, la stirpe nasce comunque (aveva già figli):
   la profezia non spezza il sangue, lo **segna** (carry-over B4). In ogni caso,
-  con il drago via, l'orda perde lo sprone e si sfalda entro poche ore (→ Scena
-  13). Se Skullcrusher ha **visto** Aegis Fang scagliata, il terrore di
-  quell'arma entra nel sangue: Fauci, mille anni dopo, la riconoscerà (gancio
-  inverso B4).
+  con il drago via, l'orda resta senza sprone; fugge alla voce e al vento della
+  Scena 13, e si sfalda entro poche ore. Se Skullcrusher ha **visto** Aegis
+  Fang scagliata, il terrore di quell'arma entra nel sangue: Fauci, mille anni
+  dopo, la riconoscerà (gancio inverso B4).
 
 #### 🧭 Dove sono i PG all'alba — dove cala il drago, e come
 
@@ -4008,12 +4009,20 @@ che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
 L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri. La
 terza è la chiusa di Moradin, votata alla cieca dal DM il 25/11; subito dopo viene il salto (Scena 13-bis).
+Prima delle tre battute si legge il box della forgia e del vento; dopo la
+terza, quello della voce nella valle.
 
-> **Read-aloud — l'incudine, 1 di 3: la profezia compiuta.** *L'orda,
-> senza generale e senza drago a spronarla, si sfalda come sabbia, e
-> Hammerfist regge. All'incudine il Rubino ha preso la luce; adesso, sulla
-> fronte di Thorik, la dà: calda come sangue, e non si abbassa. Un nano
-> vicino alla forgia si toglie l'elmo e non sa perché.*
+> **Read-aloud — l'incudine: la forgia e il vento.** *Il cielo
+> sopra il cortile è vuoto. Poi, dal cuore della montagna, sale un colpo di
+> martello, e dietro un altro, e un altro ancora: forte, deciso, a tempo, come
+> se laggiù qualcuno avesse ripreso un lavoro lasciato a metà. Dalla fortezza
+> si alza un vento caldo, fortissimo, che soffia verso fuori, oltre le mura.
+> Nella luce rossa della corona soffia sempre più forte.*
+
+> **Read-aloud — l'incudine, 1 di 3: la profezia compiuta.** *Il vento
+> soffia ancora verso la valle, e Hammerfist regge. All'incudine il Rubino ha
+> preso la luce; adesso, sulla fronte di Thorik, la dà: calda come sangue, e
+> non si abbassa. Un nano vicino alla forgia si toglie l'elmo e non sa perché.*
 
 > **Read-aloud (Salvatore) — l'incudine, 2 di 3: il canto.** *Poi la pietra
 > prende fuoco. È un fuoco rosso e oro che non brucia: canta, una nota sola,
@@ -4031,10 +4040,23 @@ terza è la chiusa di Moradin, votata alla cieca dal DM il 25/11; subito dopo vi
 > battuto non torna minerale.» Un momento dopo, più piano, come si parla a chi
 > ha già la mano sul mantice: «Ora lasciate fare alla pietra rossa.»*
 
+> **Read-aloud — la voce nella valle.** *La voce non resta nel
+> cortile: il vento caldo la porta oltre le mura e giù per la valle, possente
+> come la montagna, come se uscisse dalla bocca di una fornace, e anche laggiù
+> parla in nanico. Ognuno di voi vede l'orda dal punto in cui si trova: si
+> ferma tutta insieme. Le prime file gettano le insegne e corrono col vento
+> alle spalle; le altre corrono dietro di loro, e non sanno da cosa. Poi le
+> file si disfano come sabbia nel vento, e nessuno si volta.*
+
 ✏️ *I lampi della battuta 2 si adattano a quello che il tavolo ha fatto davvero:
 gli alberi in marcia sono i Treant di Hella, e se non hanno caricato il lampo è
 un'altra scelta sua. Se Zog'tar è uscito vivo dalla tenda, il generale non cade:
 si inginocchia. Il resto non si tocca.*
+
+✏️ *L'orda fugge alla voce e al vento, non alla vista del drago: per questo la
+sua fuga sta qui e non nella Scena 11. Si sfalda entro poche ore (Scena 11, «Sviluppi»). Se il drago è stato
+messo in fuga e non ucciso, il box della forgia e del vento resta uguale: il
+cielo è vuoto in tutti e due i casi.*
 
 - **Attivazione gemme**: portale aperto da Topazio+Smeraldo; il **Rubino
   si accende SOLO ORA** e diventa il motore del ritorno al 1372.
@@ -4059,8 +4081,9 @@ le carte dei nani.
 
 **La regia, in dieci passi.**
 
-1. Box 1 e 2 della Scena 13.
-2. La chiusa di Moradin (box 3 della Scena 13).
+1. Il box della forgia e del vento, poi i box 1 e 2 della Scena 13.
+2. La chiusa di Moradin (box 3 della Scena 13), poi il box della voce nella
+   valle.
 3. **Il pegno di carne, alla partenza**. Artemis,
    l'unico che non è un nano, tira **Tempra CD 20**. Se la fallisce prende
    **un livello negativo**; affaticato lo è **in ogni caso**. Tutti e due si

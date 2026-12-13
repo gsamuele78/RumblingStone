@@ -191,9 +191,11 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 12 | l'ascia prende la parola | Mercer lead | 4 |
 | SCENA 12 | l'aura | LotR lead | 6 |
 | SCENA 12 | il torque | Casa di Davide lead | 5 |
-| SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 5 |
+| SCENA 13 | l'incudine: la forgia e il vento | LotR lead | 6 |
+| SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 4 |
 | SCENA 13 | l'incudine, 2 di 3: il canto | Salvatore | 7 |
 | SCENA 13 | l'incudine, 3 di 3: la voce | LotR lead | 7 |
+| SCENA 13 | la voce nella valle | LotR lead | 7 |
 | SCENA 13 | la caduta, 1 di 3: la piena | LotR lead | 12 |
 | SCENA 13 | la caduta, 2 di 3: la fortezza che cresce | LotR lead | 10 |
 | SCENA 13 | la caduta, 3 di 3: sei | LotR lead | 11 |
