@@ -17,7 +17,7 @@
 Smeraldo accesi, Rubino speso nel ritorno al 1372**, **Rituali 1-4
 completati**. Le pagine da stampare sono quelle a stadi (ADR-0071): oggi
 `03_Corona_3_Gemme.html` per il giocatore e `03_Corona_3_Gemme_DM.html` per il
-DM, che portano la versione `corona · S3 · r18 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
+DM, che portano la versione `corona · S3 · r19 · 2026-12-13`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
 §0. Questa scheda markdown è storica: la pagina a stadi `03_…` è la fonte viva e quella da stampare.*
 
 ### Corona di Adamantio *(artefatto maggiore — legata a Thorik)*
@@ -35,7 +35,7 @@ la Pietra e il Sangue. La Corona è intera, e parla.*
 | **Corona di Protezione** (Str) | ⭐ **+3 deviazione alla CA**, cresciuta dopo il Rubino, **meno il dono a Hella (avvenuto): +2**, uno in meno per sempre. Il −1 CA del dono si conta a parte: netto +1 (vedi in fondo) | Rit. 1 · Rit. 4 |
 | **Consapevolezza della Pietra** (Sop) | su terra/pietra naturale **+1 morale** att./danni e **+2 intuizione CA**; **porte segrete**, **trappole** e **Comprendere Linguaggi** a volontà *(DM 2026-07-04)* | Rit. 1 |
 | ⭐ **Volontà Adamantina** (Sop) | su terra/pietra: **immune a charme e compulsione**, **+4 razziale ai TS** vs altri effetti mentali | **Rit. 3** |
-| ⭐ **Manto di Pietra e Spirito** (Sop) | **Mente Vuota** permanente (immune al mentale **e** alla divinazione, **ovunque, anche staccato da terra**); **RD 5/epico e male**: la supera solo un'arma insieme epica e malvagia; in un Nodo Terrestre **1/mese Comunione** (LI 20°, 1 round) | **Rit. 3** |
+| ⭐ **Manto di Pietra e Spirito** (Sop) | **Vuoto Mentale** permanente (immune al mentale **e** alla divinazione, **ovunque, anche staccato da terra**); **RD 5/epico e male**: la supera solo un'arma insieme epica e malvagia; in un Nodo Terrestre **1/mese Comunione** (LI 20°, 1 round) | **Rit. 3** |
 | ⭐ **Senzienza** | **Int 16 · Sag 17 · Car 18 · Ego 20**. La Corona è sveglia: vuole la montagna, non te. Consiglia, commenta, tace; non ti comanda. Thorik ha donato a Hella: è **calda** e ha già una cosa da dire su di lui (nel ramo del rifiuto sarebbe stata fredda, con informazioni e non commenti) | Rit. 4 |
 
 **Quello che ti ha dato dal primo giorno** *(da quando l'hai
@@ -48,8 +48,8 @@ indossata)*: immunità alla paura, magica e naturale · Scurovisione 36 m ·
 
 | Potere | Effetto | Uso |
 |---|---|---|
-| **Intuito di Moradin** (Mag) | **Vista del Vero** 10 minuti; **+4 intuizione** Artigianato (fabbro), sempre | 1/giorno, azione standard · Rit. 2 |
-| ⭐ ***Aura della Forgia Eterna*** (Sop) | a te e ai compagni *Possenza Divina* e *Protezione dal Male*; a ogni nano entro 30 m anche *Benedizione* e un uso di *Scolpire Pietra*; **+4 morale** ad attacchi e TS per ogni nano che ti vede; i nemici dei nani **Volontà CD 20** o **scossi** 1 minuto. La prima volta è durata fino all'alba | 1/settimana · Rit. 4 |
+| **Intuito di Moradin** (Mag) | **Visione del Vero** 20 minuti; **+4 intuizione** Artigianato (fabbro), sempre | 1/giorno, azione standard · Rit. 2 |
+| ⭐ ***Aura della Forgia Eterna*** (Sop) | a te e ai compagni *Potere Divino* e *Protezione dal Male*; a ogni nano entro 30 m anche *Benedizione* e un uso di *Scolpire Pietra*; **+4 morale** ad attacchi e TS per ogni nano che ti vede; i nemici dei nani **Volontà CD 20** o **scossi** 1 minuto. La prima volta è durata fino all'alba | 1/settimana · Rit. 4 |
 
 **Con Aegis Fang in mano — la Risonanza, sempre** (solo Thorik): **+2 sacro a
 tutti i TS** · l'ascia fa **+1d6 sacro** contro caotici o malvagi · **Richiamo
@@ -69,7 +69,7 @@ si era perso in tutte le schede successive)*
 
 | Quando | Effetto permanente | Fonte |
 |---|---|---|
-| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **non è più rimovibile volontariamente**, nemmeno con tutte e tre le gemme (salvo *Rimuovere Maledizione* con prova di LI CD 25, regola della casa) — ✅ confermato DM 2026-09-04 e 2026-12-03; si è aperta **solo due volte**: per incastonare lo Smeraldo e per il rito di Hella (canone DM 2026-12-10) | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
+| **Quando l'hai indossata** (Sala della Corona → P1) | **−2 DES** (il peso e la rigidità sul collo) · **non è più rimovibile volontariamente**, nemmeno con tutte e tre le gemme (salvo *Rimuovi Maledizione* con prova di LI CD 25, regola della casa) — ✅ confermato DM 2026-09-04 e 2026-12-03; si è aperta **solo due volte**: per incastonare lo Smeraldo e per il rito di Hella (canone DM 2026-12-10) | `07_…/PortaleForgia-P1-REVISED-Corretta.md`, «Effetti Meccanici Corona» |
 | **Al rito dello Smeraldo** (2026-07-31) | **−2 DES**, **+2 COS** e **+4 CAR** — il Peso del Mondo accettato nel corpo (canone DM 2026-12-05) | `ARC07-DEF-1` §9, Opzione B |
 
 **Il conto, in chiaro — e attenzione a non leggerlo come un malus solo.**

@@ -97,7 +97,7 @@ Permette al portatore di **Riavvolgere il Tempo e lo Spazio**, trasportando sé 
 ### 2️⃣ **Gem: Gem of True Earth (Gemma della Vera Terra) (Smeraldo)**
 **Potere (Mag., 1/settimana):**
 Permette di scegliere uno dei seguenti effetti (azione standard):
-*   **Earth's Bastion (Bastione della Terra):** Crea un *Muro di Montagna* istantaneo (come *Muro di Pietra*, LI 20, spesso 9m, fino a 140 metri cubi).
+*   **Earth's Bastion (Bastione della Terra):** Crea un *Muro di Montagna* istantaneo (come *Muro di Pietra*, LI 20, spesso 9m, fino a 140 metri cubi) [INFERRED: SRD Muro di Pietra dà spessore di 1 pollice ogni 4 livelli; 9 m e 140 m³ sono estensione d'artefatto].
 *   **Forge of Life (Forgia della Vita):** Ripristina la fertilità di miniere o terre (agisce come *Santificare* o *Consacrare*, raggio 30m, permanente su pietra).
 *   **Mountain's Judgment (Giudizio della Montagna):** Evoca un *Terremoto Localizzato* (come l'incantesimo, LI 20, raggio 15m, CD Riflessi 22) che risparmia nani e architetture naniche.
 *   **Costo:** Devi seppellire una gemma o un'arma di qualità superiore del valore di almeno 1.000 mo nel terreno come offerta.
@@ -115,8 +115,8 @@ Come azione veloce, avvolge il portatore e gli alleati entro 9 metri in una luce
 
 Questo potere è l'apice della benedizione di Moradin, un **evento unico e irripetibile** attivato durante il rituale finale.
 **Attivazione:** Automatica all'arrivo nel passato durante il *Siege of the Eternal Forge*.
-*   **Guarigione e Potenziamento:** Il portatore e tutti gli alleati che hanno viaggiato nel tempo vengono **curati completamente**. Ottengono inoltre *Possenza Divina* e *Protezione dal Male* per tutta la durata.
-*   **Potenziamento Divino (Tutti i Nani):** Tutti i nani entro 30 metri ottengono *Possenza Divina*, *Protezione dal Male*, *Benedizione* e un uso di *Scolpire Pietra*.
+*   **Guarigione e Potenziamento:** Il portatore e tutti gli alleati che hanno viaggiato nel tempo vengono **curati completamente**. Ottengono inoltre *Potere Divino* e *Protezione dal Male* per tutta la durata.
+*   **Potenziamento Divino (Tutti i Nani):** Tutti i nani entro 30 metri ottengono *Potere Divino*, *Protezione dal Male*, *Benedizione* e un uso di *Scolpire Pietra*.
 *   **Splendore del Portatore:** Il portatore irradia un'aura di +4 di morale ad attacchi e tiri salvezza per tutti i nani in vista. I nemici dei nani devono superare un TS su Volontà (CD 20) o essere *scossi* per 1 minuto.
 *   **Durata:** Fino all'alba.
 *   **Conseguenza:** All'alba, l'aura svanisce e la **Gem of Immutable Time si disintegra**. La battaglia è vinta e la storia riscritta.

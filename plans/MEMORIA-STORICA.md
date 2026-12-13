@@ -5665,7 +5665,22 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** frasi per il DM corrette, nessuna prosa tagliata. `ARC07-DEF-4`: «Quando si gioca», il canone in testa, «Come si chiude», Scena 12 Momento 1 («motore fermo nell'incasso, che aspetta la Scena 13» al posto di «motore acceso»), §6 righe «evitano il duello» e «vinto sporco», §9 «Ponte» (salto e tre serate coi pregen); nota nuova «Dal drago alla forgia» sotto il «Quando» della Scena 12. `ARC07-DEF-5`: «Quando si gioca» (dopo il salto e le tre serate coi pregen, come la Scena 1 e il canone del 30/11; prima diceva «subito dopo la vittoria»), «La serata in tre frasi», «Dove siete», §3 e la sua «Meccanica». `ARC07-DEF-2` (portale del Tempo, A6), `ARC07-00-INDICE` riga 4, `ARC08-11-PONTE-ARRIVO` (riga Corona e «Il motore»). Regia del duello: §0 atto III, §3 «Cosa cambia in tutti i rami» (l'orda fugge alla voce, non alla caduta del drago), §4 Scena 13 (forgia e vento, tre box, voce). Foglio della serata: la riga del Rubino, a parole invariate (520, il tetto). Booklet ARC07 rigenerati con `build_booklet_html.py --format both`.
 - **Verifica:** `validate_modules`, `validate_docs --sorgenti`, `validate_corredo`, `validate_booklets` ok; `cricchetto_prosa` 0 peggiorati; `lessico_regole controlla` sconosciuti 0 prima e dopo; box 80, 0 oltre 12 righe, 0 con parentesi, prima e dopo.
 - **Questioni aperte:** per Jfs, da applicare solo col suo sì: (1) `ARC08-DEF-1` «Quando si gioca» dice ancora «subito dopo il box dello strappo di `ARC07-DEF-5` (Scena 1)» `[CANONE — DM 2026-10-21]`, contro il canone del 30/11 (pregen dopo il salto, Scena 1 dopo le tre serate); (2) testi detti ai giocatori: Scena 12 di DEF-4, righe del DM «poi si accende la pietra» e «La pietra si accende uguale», e box della caduta 1 di 3 «si materializza», dove la gemma è già comparsa; (3) appendice giocatore `98-APPENDICE-TERRE-DI-HAMMERFIST.md` «si accende a duello finito»; (4) scheda giocatore della Corona «si è acceso una volta, alla vittoria»; (5) `ARC08-11` dice che l'Aura la prima volta dura «fino all'alba della battaglia antica», DEF-5 §0-bis e la regia dicono fino all'alba del 1372.
-### MS-0471 · 2026-12-13 · R-225: il booklet del duello parte dal duello, con il ritorno a Hammerfist in coda
+
+### MS-0471 · 2026-12-13 · R-225: schede della Corona e di Aegis Fang, i pezzi che mancavano
+
+- **Data:** 2026-12-13
+- **PR:** —
+- **ADR:** —
+- **Temi:** corona aegis-fang schede-artefatti tema-html quaternita radici-della-memoria registro-rituali ritornante richiamo-ancestrale aura r-225
+- **Origine:** messaggio di Jfs del 13/12/2026 (10:11) riportato dal coordinatore: lo stile della Corona e di Aegis Fang sembrava diverso dalle versioni date ai giocatori, e nelle schede generate mancavano dei pezzi.
+- **Numero:** MS-0471, dopo la MS-0470 della #894 (unita sul ramo di gruppo, 280f7a7dc).
+- **Misura:** il tema HTML è lo stesso dal 25/09 (CSS `be9176e1` nella Corona, `20bc5b14` in Aegis S0). Il 30/11 le schede date ai giocatori erano `corona · S2 · r6` e `aegis · S0 · r8` con quel tema, rese con Chrome headless. La differenza che Jfs vede viene dal contenuto: sezioni tolte da #890 e riquadri nuovi.
+- **Decisione (Jfs):** l'Aura la prima volta dura fino all'alba del 1372; Ritornante nella scheda giocatore: «torna appena prima del tuo turno successivo; la riprendi con un'azione gratuita»; Quaternità e Radici della Memoria restano solo nelle pagine DM di Tordek e del Ring.
+- **Testo:** ripristinati verbatim dalla versione del 30/11: Richiamo Ancestrale «(disarmato, l'ascia ti torna in mano da 30 m)» in Aegis S1 (giocatore e DM); il riquadro DM «Il Rituale 3, già deciso» in `03_Corona_3_Gemme_DM.html`. Corona giocatore: Quaternità e Radici (C2), Registro con Rituali 1-3 e Smeraldo acceso 2026-07-31 (C7) e il guardiano del Nodo (C8) tornano come erano, in attesa di Jfs. Versioni: Corona S3 r19, Aegis S1 r17.
+- **Verifica:** `validate_modules`, `validate_corredo`, `validate_booklets`, `validate_docs --sorgenti`, `cricchetto_prosa`, `check_plans_discipline`, `memoria.py --check`, `memoria_storica --check`, test di versioni e specchietti ok.
+- **Questioni aperte:** per Jfs, C2, C7, C8; per il regolista, C3, C4, C9, C10, C11 (elenco con riga in `confronto.md` della consegna).
+
+### MS-0472 · 2026-12-13 · R-225: il booklet del duello parte dal duello, con il ritorno a Hammerfist in coda
 
 - **Data:** 2026-12-13
 - **PR:** —
