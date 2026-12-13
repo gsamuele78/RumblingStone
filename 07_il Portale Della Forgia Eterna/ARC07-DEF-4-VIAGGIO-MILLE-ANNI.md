@@ -23,14 +23,18 @@
 >
 > **Quando si gioca**: **dopo** la resurrezione di Hella (`DEF-3`):
 > il party è di **4 PG** (Hella tornata), **APL 13 pieno**. Alla vittoria il
-> **Rubino** si accende e riporta i PG al 1372 → **`DEF-5`** (raccordo al
-> Cuore della Montagna).
+> **Rubino** compare sulla Corona (rito, Scena 12); si accende dopo la forgia,
+> il vento e la voce di Moradin (Scena 13) e riporta i PG al 1372 col salto
+> (Scena 13-bis). Dopo le tre serate coi pregen, **`DEF-5`** (raccordo al
+> Cuore della Montagna) `[CANONE — DM 2026-12-13, sequenza Rubino]`.
 >
 > **Da dove riparte il gruppo di oggi** `[CANONE — DM 2026-09-27]`: dalla
 > notte del 372, con **3 tacche segnate** (§4, «Dove si riprende»). Consiglio e
 > giro della fortezza sono giocati; della Scena 5 restano solo le scelte della
 > notte (sosta, sonno, veglia dei semi), poi il campo (Scena 6). Un gruppo nuovo parte dalla Scena 1. **Canone**: la Corona ha Topazio + Smeraldo (aprono il
-> portale del Tempo); il **Rubino si accende SOLO alla vittoria antica**.
+> portale del Tempo); il **Rubino compare sulla Corona SOLO alla vittoria antica**
+> (rito, Scena 12) e **si accende** solo nella Scena 13, dopo la forgia e il
+> vento `[CANONE — DM 2026-12-13, sequenza Rubino]`.
 >
 > <!-- storico -->
 > 🧭 **Riordinato il 2026-09-25, su richiesta del DM.** Il corpo segue l'ordine
@@ -161,10 +165,13 @@ Thorek, da dare al consiglio (Scena 4, handout in §9); l'**Appendice A**; le
 Eroi** i giocatori le hanno già in mano: si consegnano alla soglia, prima di
 partire (`DEF-3` §8-ter).
 
-**Come si chiude.** Vinta la battaglia antica, il **Rubino** si accende («la
-Possanza Nanica»): la profezia è compiuta — era sempre stata vostra. La luce vi
-strappa al passato. → **`DEF-5`: il ritorno a Hammerfist** (riemersione al
-Cuore della Montagna, Giorno 3 dell'assedio del 1372).
+**Come si chiude.** Vinta la battaglia antica, il **Rubino** («la Possanza
+Nanica») compare sulla Corona nel rito (Scena 12) e si accende dopo la forgia,
+il vento e la voce di Moradin (Scena 13) `[CANONE — DM 2026-12-13, sequenza Rubino]`: la profezia è compiuta — era
+sempre stata vostra. La luce vi strappa al passato nel salto (Scena 13-bis),
+poi vengono le tre serate coi pregen (`ARC08-DEF-1`). → **`DEF-5`: il ritorno
+a Hammerfist** (riemersione al Cuore della Montagna, Giorno 3 dell'assedio del
+1372).
 
 ---
 
@@ -4040,6 +4047,15 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 > ⏱️ **Quando** *(decisione DM)*: **dopo il combattimento**, sull'esito
 > dell'incontro. Non è una prova sotto pressione ed è **senza ulteriori costi** —
 > il prezzo di questo arco Thorik lo ha già versato altrove.
+>
+> 🧭 **Dal drago alla forgia** `[CANONE — DM 2026-12-13, sequenza Rubino]`. Quando il drago cade o fugge, il duello è
+> finito ma l'orda resta al suo posto, senza sprone. Si gioca il rito: il Rubino
+> compare sulla Corona di Thorik (Momento 1), la Corona tace, Aegis Fang si
+> sveglia, l'Aura (Momento 4), il torque del re (Momento 5). Il Rubino non si
+> accende ancora. Poi la Scena 13: la forgia batte dal cuore della montagna, il
+> vento caldo soffia dalla fortezza verso fuori, le tre battute, la voce di
+> Moradin nella valle. Solo allora l'orda fugge; subito dopo, il salto (Scena
+> 13-bis).
 
 #### Il rito si fa comunque. Cambia il tono, non l'esito
 
@@ -4090,7 +4106,8 @@ che l'incontro ha appena scelto.
 tutto l'arco non rifletteva la luce. Il tiro non serve: **la Corona lo prende da
 sé**, come una serratura che riconosce la chiave. Ma **la Corona non cambia
 ancora** `[CANONE — DM, D6]`: il Rubino si usa **una volta sola**, e quella volta
-è il viaggio di casa. Finché non è speso resta un motore acceso nell'incasso, e
+è il viaggio di casa. Finché non è speso resta un motore fermo nell'incasso, che
+aspetta la Scena 13 `[CANONE — DM 2026-12-13, sequenza Rubino]`, e
 la Corona resta a **+2**, muta come prima. Si completa **dopo l'uso**: il +3 e la
 Senzienza sono in `DEF-5` §3, all'arrivo.
 
@@ -4458,8 +4475,8 @@ nell'ordine in cui hanno scelto.
 | **Attaccano la pattuglia di Durin** (Scena 2) | `[CANONE — DM 2026-10-07, Q35]` Durin è un Guerriero 6 con sei veterani: contro PG di 13° livello non regge un round, e lo sa. Alla prima ferita grave getta l'ascia e grida *«Se siete dei nostri, dimostratelo!»*. I PG arrivano alla porta lo stesso, con Durin ferito, e al consiglio (Scena 4) la CD della prova sale di **+4**. Se Durin muore, un veterano senza nome prende il suo posto, e il DM annota Durin fra i caduti del 372 |
 | **Vogliono reclutare Thorgrim / portarlo nel futuro** | Impossibile (non è «loro»): Thorgrim resta, e la sua eco è l'affresco A3 della Sala della Forgia. Commovente: si separano da un fratello che è già polvere da mille anni. |
 | **Vogliono attaccare il drago di notte, sulle colline** | `[CANONE — DM 2026-10-07, Q36]` Si può. Le colline sono a qualche chilometro, e il drago vede al buio e sente chi è invisibile entro 18 m. Di notte non combatte per l'orda: combatte due round per orgoglio, poi vola via, perché la Catena lo lega al campo e non alle colline. Il danno che ha preso **resta** all'alba, ma il duello comincia **senza sorpresa**: li conosce. Costa **2 tacche**, e la Scena 7 resta da fare |
-| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il Rubino si accende comunque (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
-| **FALLIMENTO — il duello va malissimo / due PG a terra / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile** `[CANONE — DM 2026-09-30, D15]`), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A) `[CANONE — DM 2026-11-27, serata-30-11 n. 11]`, il Rubino si accende col tono «misericordia e dovere» (§7), e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. Nella serata di ripresa i PG partono dal camminamento est, non dal cortile: che cosa vale come ritirata è da decidere al tavolo: a) il gruppo lascia il camminamento e le mura e scende nella fortezza; b) il gruppo smette di combattere il drago e si mette al riparo, ovunque stia. <!-- apparato -->`[INFERRED — Stasera i PG partono dal camminamento est e non dal cortile: che cosa vale «il gruppo si ritira dal cortile», che porta al vinto sporco? (a) il gruppo lascia il camminamento e le mura e scende nella fortezza; (b) il gruppo smette di combattere il drago e si mette al riparo, ovunque stia; base: il canone di settembre misura la ritirata dal cortile, e il canone di dicembre mette i PG sul camminamento; con (b) la ritirata si confonde con FUGGITO, dove i PG scelgono di salvarsi]`<!-- /apparato --> |
+| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il rito (Scena 12) e la Scena 13 si fanno comunque, e il Rubino si accende dopo la forgia, il vento e la voce di Moradin (la fortezza regge) `[CANONE — DM 2026-12-13, sequenza Rubino]`, ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
+| **FALLIMENTO — il duello va malissimo / due PG a terra / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile** `[CANONE — DM 2026-09-30, D15]`), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A) `[CANONE — DM 2026-11-27, serata-30-11 n. 11]`, il rito della Scena 12 ha la voce «misericordia e dovere», e il Rubino si accende come sempre alla Scena 13 `[CANONE — DM 2026-12-13, sequenza Rubino]`, e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. Nella serata di ripresa i PG partono dal camminamento est, non dal cortile: che cosa vale come ritirata è da decidere al tavolo: a) il gruppo lascia il camminamento e le mura e scende nella fortezza; b) il gruppo smette di combattere il drago e si mette al riparo, ovunque stia. <!-- apparato -->`[INFERRED — Stasera i PG partono dal camminamento est e non dal cortile: che cosa vale «il gruppo si ritira dal cortile», che porta al vinto sporco? (a) il gruppo lascia il camminamento e le mura e scende nella fortezza; (b) il gruppo smette di combattere il drago e si mette al riparo, ovunque stia; base: il canone di settembre misura la ritirata dal cortile, e il canone di dicembre mette i PG sul camminamento; con (b) la ritirata si confonde con FUGGITO, dove i PG scelgono di salvarsi]`<!-- /apparato --> |
 
 ---
 
@@ -4589,8 +4606,10 @@ gliela portano la riprende in cambio della sua parola, non di monete `[CANONE �
 
 ## §9 — PONTE verso il ritorno a Hammerfist + HANDOUT & ASSET
 
-**Ponte.** Il Rubino acceso, la profezia compiuta, la Corona a **tre gemme**: la
-luce strappa i quattro al passato. Ma non tornano nella Sala della Forgia da cui
+**Ponte.** Il Rubino acceso nella Scena 13, la profezia compiuta, la Corona a
+**tre gemme**: nel salto (Scena 13-bis) la luce strappa i quattro al passato.
+Fra il salto e l'arrivo il tavolo gioca le tre serate coi pregen
+(`ARC08-DEF-1`) `[CANONE — DM 2026-12-13, sequenza Rubino]`. Ma non tornano nella Sala della Forgia da cui
 erano partiti — il Rubino, «la Possanza Nanica», li deposita **dove serve**:
 al **Cuore della Montagna**, sotto Hammerfist, il **Giorno 3 dell'assedio del
 1372**, mentre la fortezza brucia sopra di loro. → **il Ritorno a
