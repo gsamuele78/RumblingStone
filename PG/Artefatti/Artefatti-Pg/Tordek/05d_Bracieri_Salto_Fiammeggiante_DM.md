@@ -17,7 +17,7 @@ Scheda per il DM, non per i giocatori. Raccoglie i conti e le regole dietro il f
 | Prendere danno da caduta | **Non lo prende**: né in salita né in discesa | Scelta di Jfs, 5/12; diverge dall'SRD, *Jump* («Jumping Down») |
 | Superare la velocità col salto | **Può**: il Salto Fiammeggiante non ha tetto di movimento | Scelta della casa, 05b; diverge dall'SRD, *Jump* |
 
-Il divieto in carica non è una regola della casa: è il modo in cui funziona il potere dei Bracieri. L'artefatto, come è scritto, dà un'azione di movimento, e per l'SRD la carica è un'azione a round completo, in cui un'azione di movimento a parte non entra. Resta la scelta del 5/12, «carica solo con Attacco in Salto». Con Attacco Rapido non cambierebbe nulla, anche se Tordek lo avesse: è un'azione di attacco con movimento prima e dopo, non una carica.
+Il divieto in carica è il modo in cui funziona il potere dei Bracieri. L'artefatto, come è scritto, dà un'azione di movimento, e per l'SRD la carica è un'azione a round completo, in cui un'azione di movimento a parte non entra. Resta la scelta del 5/12, «carica solo con Attacco in Salto». Con Attacco Rapido non cambierebbe nulla, anche se Tordek lo avesse: è un'azione di attacco con movimento prima e dopo, non una carica.
 
 ## I dati di Tordek
 
@@ -136,6 +136,6 @@ L'SRD (*Jump*) dice che la distanza saltata conta contro il movimento massimo de
 
 ## Note finali
 
-- **Perché il Salto Fiammeggiante non entra in una carica.** Il potere dei Bracieri si attiva con un'azione di movimento (scheda `05`, r.120). Per l'SRD (*Actions in Combat*, *Charge*) la carica è un'azione a round completo e include già il suo movimento: non resta un'azione di movimento per il salto. Non è un'eccezione inventata dalla casa.
+- **Perché il Salto Fiammeggiante non entra in una carica.** Il potere dei Bracieri si attiva con un'azione di movimento (scheda `05`, r.120). Per l'SRD (*Actions in Combat*, *Charge*) la carica è un'azione a round completo e include già il suo movimento: non resta un'azione di movimento per il salto.
 - **Attacco Rapido non cambia niente.** Non è una carica (è un'azione di attacco con movimento prima e dopo, distanza totale entro la velocità) e richiede Mobilità, che Tordek non ha (SRD, *Feats*, Spring Attack).
 - **Per saltare in carica** c'è solo Attacco in Salto, col salto normale e la prova di Saltare.

@@ -53,9 +53,19 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 - L'altezza si conta da dove si parte. L'arma arriva più su dei piedi: 3 m da Medio, 4,5 m da Grande.
 - Dopo il salto resta l'azione standard: un attacco solo, non tutti gli attacchi del round. L'attacco è **dopo l'atterraggio**, non in cima al salto.
 - Il Salto Fiammeggiante non fa danni da caduta: né a chi salta né per la discesa dal punto più alto. Le cadute per altre cause seguono le regole normali.
-- Il Salto Fiammeggiante non si usa in carica perché così funziona il potere dei Bracieri: si attiva con un'azione di movimento, e per le regole del manuale la carica è un'azione a round completo, che non lascia posto a un'altra azione di movimento. Non è una regola della casa. Per caricare saltando serve il talento Attacco in Salto. Cosa può e non può fare il portatore: scheda DM `05d`.
+- Il Salto Fiammeggiante non si usa in carica: i Bracieri lo attivano con un'azione di movimento, e secondo l'SRD la carica è un'azione a round completo. Vedi la sezione «Salto Fiammeggiante e carica». Cosa può e non può fare il portatore: scheda DM `05d`.
 - All'atterraggio, anello di fuoco: 2d6 in un raggio di 3 m, Riflessi dimezza, CD 10 + metà livello + Saggezza.
 - **Passo di Brace.** Finché resta un uso del salto, +3 m di potenziamento alla velocità. Non si somma al movimento veloce del monaco: vale il più alto.
+
+## Salto Fiammeggiante e carica
+
+Il Salto Fiammeggiante non entra in una carica. Funziona così per come è fatto l'artefatto, che segue le regole dell'SRD:
+
+- I Bracieri attivano il salto con **un'azione di movimento**.
+- La carica, secondo l'SRD (*Special Attacks*, *Charge*), è **un'azione a round completo**: si muove di almeno 3 m e fino al doppio della velocità, poi un solo attacco in mischia con +2 al tiro e −2 alla CA. Il suo movimento è già dentro la carica, e non ne resta uno per il salto.
+- Quindi o si fa il salto (azione di movimento) e poi un attacco (azione standard), oppure si carica a terra. Non si fanno insieme.
+- Dopo il salto l'attacco è un colpo normale: niente +2 al tiro, niente −2 alla CA.
+- Per saltare dentro una carica c'è solo il talento Attacco in Salto, che usa il salto normale e non il Salto Fiammeggiante.
 
 ## Il salto normale, a confronto
 
