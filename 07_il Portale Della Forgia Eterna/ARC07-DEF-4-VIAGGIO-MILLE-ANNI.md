@@ -4291,18 +4291,17 @@ le carte dei nani (`08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md
    segnano **sulla scheda di Artemis**, che resta coperta, non sul nano che
    il giocatore muove nelle serate dei pregen. Durano fino all'alba
    successiva all'arrivo al Cuore della Montagna (`DEF-5`, Scena 1).
-   - *Il livello negativo* `[SRD: Energy Drained]`: −1 ai tiri per colpire,
-     ai tiri salvezza e alle prove; 5 punti ferita in meno; −1 al livello
-     effettivo; un incantesimo o uno slot del livello più alto in meno.
-   - *Nel salto* Artemis sale al 14° come gli altri: il livello reale è 14,
-     il livello effettivo è 13 finché il livello negativo resta.
-   - *Il riposo della caduta non lo toglie.* Se ne va da solo all'alba
-     successiva all'arrivo, senza il tiro di Tempra delle 24 ore e senza
-     perdere livelli `[CANONE — DM 2026-12-13]`. *Ristorare* lo toglie prima
-     `[SRD: Restoration]`.
-   - Ai giocatori il DM dice solo che Artemis è stanco.
-   - *Perché il riposo non basta*, per il DM e non per il tavolo: la forza
-     ardente del Rubino quasi soffoca l'essenza di Artemis nel corpo.
+   *Il livello negativo* `[SRD: Energy Drained]` dà −1 ai tiri per colpire,
+   ai tiri salvezza e alle prove, 5 punti ferita in meno, −1 al livello
+   effettivo e un incantesimo o uno slot del livello più alto in meno.
+   Nel salto Artemis sale al 14° come gli altri: il livello reale è 14, il
+   livello effettivo è 13 finché il livello negativo resta. Il riposo della
+   caduta non lo toglie: se ne va da solo all'alba successiva all'arrivo,
+   senza il tiro di Tempra delle 24 ore e senza perdere livelli
+   `[CANONE — DM 2026-12-13]`. *Ristorare* lo toglie prima
+   `[SRD: Restoration]`. Ai giocatori il DM dice solo che Artemis è stanco.
+   Perché il riposo non basta, per il DM e non per il tavolo: la forza
+   ardente del Rubino quasi soffoca l'essenza di Artemis nel corpo.
 4. I tre box della caduta, di fila.
 5. Le schede dei PG si girano a faccia in giù; sei pietre di vetro in mezzo
    al tavolo, una per colore.
