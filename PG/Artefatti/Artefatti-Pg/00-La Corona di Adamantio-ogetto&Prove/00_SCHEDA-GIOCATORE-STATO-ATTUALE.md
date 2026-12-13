@@ -17,7 +17,7 @@
 Smeraldo accesi, Rubino speso nel ritorno al 1372**, **Rituali 1-4
 completati**. Le pagine da stampare sono quelle a stadi (ADR-0071): oggi
 `03_Corona_3_Gemme.html` per il giocatore e `03_Corona_3_Gemme_DM.html` per il
-DM, che portano la versione `corona · S3 · r18 · 2026-12-12`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
+DM, che portano la versione `corona · S3 · r19 · 2026-12-13`; le versioni vive sono nel registro di `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md`
 §0. Questa scheda markdown è storica: la pagina a stadi `03_…` è la fonte viva e quella da stampare.*
 
 ### Corona di Adamantio *(artefatto maggiore — legata a Thorik)*
