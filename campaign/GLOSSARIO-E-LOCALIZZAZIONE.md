@@ -105,6 +105,7 @@ beneficio estetico.
 | Colpo dell'Alba Oscura | Dark Dawn Strike | sinergia S3 |
 | Orologio di Hammerfist | Hammerfist Clock | il countdown |
 | Custodi Eterni · Cerimonia delle 100 Asce | Eternal Wardens · Ceremony of the Hundred Axes | ARC-08 |
+| wyvern | wyvern | il mostro dell'SRD, invariato al plurale: *le wyvern*. È la forma dei master dell'ARC-07 (`DEF-4` e la serata del duello); *viverna*, la resa della traduzione italiana del 3.5, resta in altri file, e se uniformarli lo decide il DM |
 
 ## 6. Lista «non tradurre» (DNT) — categorie
 

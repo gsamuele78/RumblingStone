@@ -133,8 +133,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 11 | Cala dall'alto (Presenza Terrificante | 26 |
 | SCENA 11 | round di sorpresa chi supera Ascoltare | 20 |
 | SCENA 11 | sul gruppo più fitto (Riflessi | 31 |
-| SCENA 11 | Ognuna tira a parte Volontà | 25 |
-| SCENA 11 | un incantesimo nella nube serve Concentrazione | 21 |
+| SCENA 11 | Ognuna tira a parte Volontà | 26 |
+| SCENA 11 | un incantesimo nella nube serve Concentrazione | 22 |
 | SCENA 11 | contro il volare della pozione | 16 |
 | SCENA 11 | volte su 10, contro l'invisibilità comprata | 14 |
 | SCENA 11 | quella del re (incantatore di 12° | 23 |
@@ -191,9 +191,11 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 12 | l'ascia prende la parola | Mercer lead | 4 |
 | SCENA 12 | l'aura | LotR lead | 6 |
 | SCENA 12 | il torque | Casa di Davide lead | 5 |
-| SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 5 |
+| SCENA 13 | l'incudine: la forgia e il vento | LotR lead | 6 |
+| SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 4 |
 | SCENA 13 | l'incudine, 2 di 3: il canto | Salvatore | 7 |
 | SCENA 13 | l'incudine, 3 di 3: la voce | LotR lead | 7 |
+| SCENA 13 | la voce nella valle | LotR lead | 7 |
 | SCENA 13 | la caduta, 1 di 3: la piena | LotR lead | 12 |
 | SCENA 13 | la caduta, 2 di 3: la fortezza che cresce | LotR lead | 10 |
 | SCENA 13 | la caduta, 3 di 3: sei | LotR lead | 11 |

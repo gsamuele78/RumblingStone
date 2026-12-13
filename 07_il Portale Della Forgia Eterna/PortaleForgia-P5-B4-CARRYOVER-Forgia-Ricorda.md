@@ -9,7 +9,8 @@
 >
 > **Fonte narrativa**: Moradin, *«Ogni ferita che
 > infliggi ora all'antenato, la mia Forgia la ricorderà quando affronterai il
-> discendente.»*, e Aegis Fang (*"sangue Skullcrusher chiama"*).
+> discendente.»*, e Aegis Fang (*"sangue Skullcrusher chiama"*). Ai fini del
+> carry-over contano solo le ferite inferte con Aegis Fang (§1, punto 2).
 >
 > ✅ <!-- storico -->**Valori APPROVATI dal DM (2026-07-03)** — <!-- /storico -->**Canone di carry-over.** Sistema
 > **D&D 3.5** — solo bonus tipizzati (competenza/circostanza/morale), **niente
@@ -22,12 +23,17 @@
 
 Dalla **Scena 11 di `ARC07-DEF-4`**, il duello, si registrano due dati (nel vecchio P5 era la Scena 5; stasera la Scena 5 è la notte nella fortezza):
 
-1. **Esito del duello**: `UCCISO` / `FERITO GRAVE` / `FUGGITO`.
-2. **Ferite ancestrali segnate** (`N`): numero di colpi andati a segno su
-   Skullcrusher durante il duello (la "Cicatrice della Forgia"). Cap
-   consigliato **N ≤ 3** ai fini del bonus. Con un gruppo di 13° tre colpi a
-   segno arrivano già al secondo round: **N arriva a 3 quasi sempre**, e il
-   bonus pieno è l'esito normale, non il premio raro.
+1. **Esito del duello**: `UCCISO` / `FERITO GRAVE` / `FUGGITO` / `VINTO SPORCO`.
+   Col vinto sporco gli avi ricacciano il drago e non si registra nessuna ferita
+   ancestrale (`DEF-4` §6). Quale riga del §2 vale per Fauci, in quel caso, è da
+   decidere al tavolo: a) quella di `FUGGITO`; b) nessuna. <!-- apparato -->`[INFERRED — Con il vinto sporco, quale effetto ha il duello sullo statblock di Fauci? (a) quello di FUGGITO; (b) nessuno; base: il master dice solo che col vinto sporco non si registrano ferite ancestrali, e la tabella del carry-over non ha la riga]`<!-- /apparato -->
+2. **Ferite ancestrali segnate** (`N`): numero di colpi di **Aegis Fang**
+   andati a segno su Skullcrusher durante il duello (la "Cicatrice della
+   Forgia"), **N ≤ 3** ai fini del bonus. I colpi del re, del resto del
+   gruppo e i tre di Artemis già nei 230 pf non contano
+   `[CANONE — DM 2026-12-09, 17:49]`.<!-- storico --> Fino al 2026-12-12 qui
+   contava ogni colpo a segno, e si leggeva che N arrivava a 3 quasi
+   sempre.<!-- /storico -->
 
 ---
 
@@ -60,7 +66,7 @@ Indipendente dall'esito (si somma):
 
 ## 4. IL GANCIO INVERSO — AEGIS FANG "SENTE" FAUCI
 
-- Quando Fauci di Palude entra in scena nel 1372, **Aegis Fang canta**
+- Quando Fauci di Palude entra in scena nel 1372, **Aegis Fang urla**, dentro il cranio di Thorik,
   (*"sangue Skullcrusher chiama"*). Meccanicamente: **Thorik ottiene
   +2 di circostanza ai tiri per colpire contro Fauci** (bonus di circostanza
   3.5, definito e non 5e) e **avverte in anticipo** il primo soffio di Fauci

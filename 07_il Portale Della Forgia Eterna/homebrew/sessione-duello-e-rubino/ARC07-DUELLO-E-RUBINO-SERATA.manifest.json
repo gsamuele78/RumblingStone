@@ -3,18 +3,18 @@
   "title": "Il Duello e il Rubino",
   "subtitle": "Hammerfist mille anni fa · il drago sopra le mura · il Rituale della Forgia Eterna · il salto del Rubino",
   "banner": "BOOKLET DELLA SERATA",
-  "meta": "Sessione D&D 3.5 di circa tre ore per 4 personaggi di 13° livello · Faerûn, ≈372 DR · Campagna privata RumblingStone · regia della serata, cast e voci, la mappa del cortile, il duello con Skullcrusher ripreso a metà, il Rituale, il Rubino, lo strappo, la tabella delle ferite",
-  "header": "La serata: dal colpo di Artemis sul drago allo strappo fra le ere, con stop dopo i tiri dello strappo.",
+  "meta": "Sessione D&D 3.5 di circa tre ore per 4 personaggi di 13° livello · Faerûn, ≈372 DR · Campagna privata RumblingStone · regia della serata, cast e voci, la mappa del cortile, il duello con Skullcrusher ripreso a metà, il Rituale, il Rubino, il salto, la tabella delle ferite",
+  "header": "La serata: dal colpo di Artemis sul drago al salto del Rubino, con stop dopo le schede dei nani.",
   "footer": "Il Duello e il Rubino",
   "player_footer": "Il Duello e il Rubino",
   "colophon": {
     "edizione": "Booklet della serata",
     "versione": "v1",
-    "data": "2026-11-27",
+    "data": "2026-12-14",
     "autori": "Il DM di RumblingStone, con l'agente di scrittura del repo",
     "basato_su": "D&D 3.5 SRD (OGL 1.0a); adattamento privato di Red Hand of Doom (Wizards of the Coast, 2006)",
     "licenza": "materiale del DM, uso privato del tavolo, non diffondere",
-    "nota": "Serata del 30 novembre 2026, ripresa dallo stato giocato il 20 novembre: solo le scene che si giocano, nell'ordine di gioco, con la versione veloce in testa al duello, poi il dopo serata e le appendici. Il volume intero è il volume d'arco"
+    "nota": "Serata del 14 dicembre 2026, ripresa dal duello già avanzato (Skullcrusher a 230 pf): solo le scene che si giocano, nell'ordine di gioco, con la versione veloce in testa al duello, poi il dopo serata e le appendici. Il volume intero è il volume d'arco"
   },
   "cover_image": "../../Immagini/web/tavola-skullcrusher-nel-cortile.jpg",
   "intro_md": "00-INTRO-DOVE-SIAMO.md",
@@ -124,15 +124,16 @@
       "ruolo": "fuori-serata"
     },
     {
-      "title": "Appendice: tesoro, i numeri del drago, le viverne",
+      "title": "Appendice: tesoro, i numeri del drago, le wyvern",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
         "B. Tesoro",
         "A.1-ter",
+        "A.5",
         "A.6"
       ],
-      "quando": "quando serve un numero o un oggetto: il tesoro del beat, cosa cambia al tavolo con il Vecchio, le viverne",
+      "quando": "quando serve un numero o un oggetto: il tesoro del beat, cosa cambia al tavolo con il Vecchio, il re, Brynja e il congegno degli argani, le wyvern",
       "ruolo": "riferimento"
     }
   ],
@@ -210,7 +211,7 @@
     {
       "titolo": "^A\\.6 · Le creature del campo",
       "ruolo": "riferimento",
-      "nota": "porta anche le creature del campo della Scena 6: le viverne sono la sola parte che serve stasera"
+      "nota": "porta anche le creature del campo della Scena 6: le wyvern sono la sola parte che serve stasera"
     },
     {
       "titolo": "^[IVX]+ · La cassetta del DM",
