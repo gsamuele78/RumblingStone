@@ -3185,6 +3185,8 @@ successo in più o in meno, si applica allo stesso modo.
 - **Chi vuole cosa**: il drago vuole vincere davanti all'orda, perché per lui il potere è quello che gli altri hanno visto; Re Thorek I è nel cortile con i PG.
 - **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); dopo l'esito la serata continua col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis).
 
+
+
 **Dopo il barile**. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno
 ali.» compreso: all'alba sa che i nani volano e **guarda in alto**. Chi lo
