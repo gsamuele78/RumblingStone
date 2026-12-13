@@ -4046,7 +4046,7 @@ terza, quello della voce nella valle.
 > parla in nanico. Ognuno di voi vede l'orda dal punto in cui si trova: si
 > ferma tutta insieme. Le prime file gettano le insegne e corrono col vento
 > alle spalle; le altre corrono dietro di loro, e non sanno da cosa. Poi le
-> file si disfano come sabbia nel vento, e nessuno si volta.*
+> file si disfano come sabbia, e nessuno si volta.*
 
 ✏️ *I lampi della battuta 2 si adattano a quello che il tavolo ha fatto davvero:
 gli alberi in marcia sono i Treant di Hella, e se non hanno caricato il lampo è
