@@ -10,8 +10,12 @@ giudice non la vede, il conto si fa in locale con `misura_vlm.py`.
 
 Configurazioni, come nel giudice della prosa di R-168:
 - diretto: probabilità dei token A e B al primo token, verdetto secco;
-- cot: ragionamento prima del verdetto, tre campioni a temperatura 0,7.
-Ogni coppia è giudicata in tutti e due gli ordini (A = prima immagine data).
+- cot: ragionamento prima del verdetto, tre campioni a temperatura 0,7;
+- affiancate: le due pagine in un'immagine sola, A a sinistra, token A e B;
+- punto: voto atteso da 1 a 9 di ogni pagina presa da sola, senza ordine.
+Diretto, cot e affiancate giudicano ogni coppia in tutti e due gli ordini
+(A = prima immagine data). Il 13/12 diretto e cot hanno fatto 13 e 4 su 20 con
+un bias di posizione forte: affiancate e punto sono il secondo tentativo.
 Uscite in /kaggle/working/giudice/ (jsonl per configurazione e riepilogo.json).
 """
 import json, os, subprocess, sys, time
@@ -141,6 +145,16 @@ DOMANDA = ("Ti mostro due pagine dello stesso libro, A e B, impaginate in modo d
 SECCO = DOMANDA + " Rispondi con una sola lettera: A oppure B."
 RAGIONATO = (DOMANDA + " Prima descrivi in poche frasi le differenze che vedi, poi chiudi "
              "con una riga «Verdetto: A» oppure «Verdetto: B».")
+AFFIANCATE = ("Ti mostro due pagine dello stesso libro affiancate in un'unica immagine: "
+              "A è la pagina a sinistra, B quella a destra. " + DOMANDA.split(". ", 1)[1]
+              + " Rispondi con una sola lettera: A oppure B.")
+PUNTO = ("Ti mostro una pagina di un libro. Guarda margini, interlinea, gerarchia dei titoli "
+         "e riquadri del testo da leggere ad alta voce. Le aree grigie sono immagini coperte: "
+         "ignorale. Quanto è impaginata bene, rispetto a un libro stampato professionale? "
+         "Rispondi con una sola cifra da 1 (pessima) a 9 (eccellente).")
+CIFRE = [tok.encode(str(c), add_special_tokens=False) for c in range(1, 10)]
+assert all(len(c) == 1 for c in CIFRE), "le cifre non sono un token solo"
+CIFRE = [c[0] for c in CIFRE]
 
 
 def immagine(p):
@@ -149,13 +163,39 @@ def immagine(p):
     return im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS) if s < 1 else im
 
 
-def ingresso(a, b, testo):
+def chat(contenuto):
     msgs = [{"role": "system", "content": [{"type": "text", "text": SISTEMA}]},
-            {"role": "user", "content": [{"type": "text", "text": "Pagina A:"}, {"type": "image", "image": a},
-                                         {"type": "text", "text": "Pagina B:"}, {"type": "image", "image": b},
-                                         {"type": "text", "text": testo}]}]
+            {"role": "user", "content": contenuto}]
     return proc.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True,
                                     return_tensors="pt").to(m.device)
+
+
+def ingresso(a, b, testo):
+    return chat([{"type": "text", "text": "Pagina A:"}, {"type": "image", "image": a},
+                 {"type": "text", "text": "Pagina B:"}, {"type": "image", "image": b},
+                 {"type": "text", "text": testo}])
+
+
+def affianca(a, b, spazio=24):
+    h = max(a.height, b.height)
+    tela = Image.new("RGB", (a.width + b.width + spazio, h), "white")
+    tela.paste(a, (0, 0)); tela.paste(b, (a.width + spazio, 0))
+    return tela
+
+
+@torch.no_grad()
+def prob_A_affiancate(a, b):
+    enc = chat([{"type": "image", "image": affianca(a, b)}, {"type": "text", "text": AFFIANCATE}])
+    lg = m(**enc).logits[0, -1, :].float()
+    return torch.softmax(lg[[IDA, IDB]], dim=-1)[0].item()
+
+
+@torch.no_grad()
+def voto(p):
+    """Voto atteso da 1 a 9 di una pagina sola: nessun ordine, quindi nessun bias di posizione."""
+    enc = chat([{"type": "image", "image": p}, {"type": "text", "text": PUNTO}])
+    pr = torch.softmax(m(**enc).logits[0, -1, :].float()[CIFRE], dim=-1)
+    return float(sum((i + 1) * pr[i].item() for i in range(9)))
 
 
 @torch.no_grad()
@@ -184,9 +224,18 @@ for cfg in CFG:
     try:
         for cid, lati in coppie.items():
             uno, due = immagine(lati["1"]), immagine(lati["2"])
+            if cfg == "punto":
+                v1, v2 = voto(uno), voto(due)
+                # p1 da 0 a 1: 0,5 a parità, ai bordi con 4 punti di scarto
+                p1 = min(1.0, max(0.0, 0.5 + (v1 - v2) / 8))
+                r = {"id": cid, "ordine": "12", "k": 0, "cfg": cfg, "v1": v1, "v2": v2, "p1": p1}
+                f.write(json.dumps(r) + "\n"); f.flush()
+                continue
             for ordine, (a, b) in (("12", (uno, due)), ("21", (due, uno))):
                 if cfg == "diretto":
                     righe = [(0, prob_A(a, b), None)]
+                elif cfg == "affiancate":
+                    righe = [(0, prob_A_affiancate(a, b), None)]
                 else:
                     righe = [(j, verdetto(t), t) for j, t in enumerate(ragiona(a, b))]
                 for j, pa, testo in righe:
