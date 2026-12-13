@@ -45,7 +45,7 @@
 | 6° | **Power: Crown of Protection (Corona della Protezione) (Str)** | Concede un bonus di deviazione +2 alla CA. (Aumenta a +3 dopo il rituale finale). |
 | 13° | **Power: Moradin’s Insight (Visione di Moradin) (Sopran.)** | Una volta al giorno, il portatore può usare *Visione del Vero* (Mag) per 10 minuti. Ottiene inoltre un bonus di intuizione +4 alle prove di Artigianato (Fabbro). |
 | 15° | **Power: Adamantine Will (Volontà Adamantina) (Sopran.)** | Toccando terra o pietra, il portatore ottiene un bonus razziale di +4 ai tiri salvezza contro effetti charme e compulsione. |
-| 17° | **Power: Mantle of Stone and Spirit (Manto di Pietra e Spirito) (Sopran.)** | Concede un effetto continuo di *Mente Vuota* (Sopran). All'interno di un Nodo Terrestre, permette di usare *Comunione con Moradin* (Mag) una volta al mese. |
+| 17° | **Power: Mantle of Stone and Spirit (Manto di Pietra e Spirito) (Sopran.)** | Concede un effetto continuo di *Vuoto Mentale* (Sopran). All'interno di un Nodo Terrestre, permette di usare *Comunione con Moradin* (Mag) una volta al mese. |
 | 20° | **Power: Aura of the Eternal Forge (Aura della Forgia Eterna) (Sopran.)** | (Vedi descrizione dettagliata di seguito). |
 ---
 
@@ -188,7 +188,7 @@ Al termine dei 10 round, il Portatore torna bruscamente nel suo corpo.
     *   **Effetto:** Immunità a charme e compulsione e +4 razziale ai TS vs effetti mentali toccando pietra/terra.
 *   **Power: Mantle of Stone and Spirit (Manto di Pietra e Spirito) (Sopran.)**
     *   **Sblocco:** Rituale 3. **Attivazione:** Continuo.
-    *   **Effetto:** Concede *Mente Vuota* (come l'incantesimo, ma soprannaturale) e riduzione al danno 5/epic and evil. In un Nodo Terrestre, 1/mese, può lanciare *Comunione* (come l'incantesimo, LI 20°, azione 1 round).
+    *   **Effetto:** Concede *Vuoto Mentale* (come l'incantesimo, ma soprannaturale) e riduzione al danno 5/epic and evil. In un Nodo Terrestre, 1/mese, può lanciare *Comunione* (come l'incantesimo, LI 20°, azione 1 round).
 
 ### **Le Gemme Divine**
 *   **Gem: Gem of Immutable Time (Gemma del Tempo Immutabile)**
@@ -199,7 +199,7 @@ Al termine dei 10 round, il Portatore torna bruscamente nel suo corpo.
     *   **Effetto:** Lancia *Muro di Pietra* (versione potenziata), *Santificare* (versione potenziata) o *Terremoto* (versione controllata).
 *   **Gem: Gem of Dwarven Might (Gemma della Potenza Nanica)**
     *   **Sblocco:** Rituale 3. **Attivazione:** Azione veloce. **Frequenza:** 1/settimana. **Durata:** 10 round. **LI:** 20°.
-    *   **Effetto:** Conferisce *Possenza Divina* e *Pelle di Pietra* al portatore; *Pelle di Pietra* e *Ispirare Coraggio* (+4) agli alleati entro 9m.
+    *   **Effetto:** Conferisce *Potere Divino* e *Pelle di Pietra* al portatore; *Pelle di Pietra* e *Ispirare Coraggio* (+4) agli alleati entro 9m.
 
 ### **Power: Aura of the Eternal Forge (Aura della Forgia Eterna)**
 *   **Sblocco:** Rituale 4. **Attivazione:** Automatica e istantanea. **Frequenza:** Evento unico. **Durata:** Fino all'alba. **LI:** 20°. **TS:** Volontà CD 20 (per effetto *Scosso* sui nemici).

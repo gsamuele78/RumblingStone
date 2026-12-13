@@ -174,7 +174,7 @@ charme e compulsione.
 
 Power: Mantle of Stone
 
-Concede un effetto continuo di Mente Vuota
+Concede un effetto continuo di Vuoto Mentale
 
 and Spirit (Manto di Pietra
 
@@ -715,7 +715,7 @@ toccando pietra/terra.
 • Power: Mantle of Stone and Spirit (Manto di Pietra e Spirito) (Sopran.)
 
 ◦ Sblocco: Rituale 3. Attivazione: Continuo.
-◦ Effetto: Concede Mente Vuota (come l'incantesimo, ma soprannaturale) e riduzione al
+◦ Effetto: Concede Vuoto Mentale (come l'incantesimo, ma soprannaturale) e riduzione al
 danno 5/epic and evil. In un Nodo Terrestre, 1/mese, può lanciare Comunione (come
 
 l'incantesimo, LI 20°, azione 1 round).
@@ -746,7 +746,7 @@ Terremoto (versione controllata).
 
 round. LI: 20°.
 
-◦ Effetto: Conferisce Possenza Divina e Pelle di Pietra al portatore; Pelle di Pietra e
+◦ Effetto: Conferisce Potere Divino e Pelle di Pietra al portatore; Pelle di Pietra e
 
 Ispirare Coraggio (+4) agli alleati entro 9m.
 
@@ -1313,17 +1313,18 @@ Fonti di ogni numero e regola.
 Conflitti di scheda (da portare al custode del canone):
 0. **Guida di Moradin con tre gemme.** La pagina giocatore dice solo «con tre gemme, cosa cerca lo decide il DM»: non c'è più una gemma mancante da indicare. Azione INFERRED, domanda per Jfs: cosa cerca la Guida; base: nessuna scheda lo dice.
 1. **Punteggio di partenza di Destrezza.** Risolto dalla decisione di Jfs (MS-0309): DES 14 → 12 → 10. La scheda 00 (sezione sul dono a Hella) riporta la tabella vecchia (10 → 8) già dichiarata superata; la riga della Corona in `campaign/state.md` (tabella artefatti, riga della Corona) concorda con 14 → 12 → 10.
-2. **Mente Vuota, ampiezza (scelta di Jfs, 5/12).** Vale la scheda consegnata al giocatore (00, STATO-ATTUALE, riga «Manto di Pietra e Spirito»): immune al mentale e alla divinazione. Le pagine HTML 02 e 03 (giocatore e DM) sono state allineate alla stessa formula. La regola SRD di Mind Blank è un riferimento, non la definizione del potere.
+2. **Vuoto Mentale, ampiezza (scelta di Jfs, 5/12).** Vale la scheda consegnata al giocatore (00, STATO-ATTUALE, riga «Manto di Pietra e Spirito»): immune al mentale e alla divinazione. Le pagine HTML 02 e 03 (giocatore e DM) sono state allineate alla stessa formula. La regola SRD di Mind Blank è un riferimento, non la definizione del potere.
 3. **Protezione dopo il dono.** Coerente fra le due schede: +3 meno il dono, cioè +2 di deviazione; il −1 alla CA si conta a parte (netto +1).
 
 Casi dubbi, da portare a Jfs (CARD per Jfs), in ordine. Le card INFERRED non hanno cifre nei tag.
-1. Aura della Forgia Eterna (INFERRED). Domanda: quanto dura il +4 morale dei nani, da che distanza «ti vede» e chi sono i «compagni»? Base: la scheda non lo dice. Durate SRD ricavabili dagli incantesimi che l'Aura elenca, con LI 20°: Possenza Divina 1 round/livello (20 round, `spells-d-e.md`), Benedizione 1 min/livello (20 minuti, `spells-a-b.md`), Protezione dal Male 1 min/livello (20 minuti, `spells-p-r.md`). La Vista del Vero non è dell'Aura: è dell'Intuito di Moradin, 10 minuti (pagina e specchietto). Lo scosso dura un minuto (pagina 03 e specchietto). Il +4 morale e la distanza di «ti vede» non sono incantesimi: INFERRED, nessuna cifra finché Jfs non decide. Benedizione è un incantesimo [Mentale] e Thorik ha Mente Vuota (decisa da Jfs il 5/12: mentale e divinazione): l'immunità la blocca? Domanda per Jfs, base: la scheda non lo dice. Possenza Divina: l'SRD la dà Personale (`spells-d-e.md`, r.1177), con +6 di potenziamento alla Forza, 1 pf temporaneo per livello dell'incantatore e 1 round per livello; estenderla ad alleati e nani è regola della casa dell'Aura.
+1. Aura della Forgia Eterna (INFERRED). Domanda: quanto dura il +4 morale dei nani, da che distanza «ti vede» e chi sono i «compagni»? Base: la scheda non lo dice. Durate SRD ricavabili dagli incantesimi che l'Aura elenca, con LI 20°: Potere Divino 1 round/livello (20 round, `spells-d-e.md`), Benedizione 1 min/livello (20 minuti, `spells-a-b.md`), Protezione dal Male 1 min/livello (20 minuti, `spells-p-r.md`). La Visione del Vero non è dell'Aura: è dell'Intuito di Moradin, 10 minuti (pagina e specchietto). Lo scosso dura un minuto (pagina 03 e specchietto). Il +4 morale e la distanza di «ti vede» non sono incantesimi: INFERRED, nessuna cifra finché Jfs non decide. Benedizione è un incantesimo [Mentale] e Thorik ha Vuoto Mentale (decisa da Jfs il 5/12: mentale e divinazione): l'immunità la blocca? Domanda per Jfs, base: la scheda non lo dice. Potere Divino: l'SRD la dà Personale (`spells-d-e.md`, r.1177), con +6 di potenziamento alla Forza, 1 pf temporaneo per livello dell'incantatore e 1 round per livello; estenderla ad alleati e nani è regola della casa dell'Aura.
 2. Giudizio della Montagna, esito di chi fallisce il tiro salvezza (INFERRED). Domanda: danno, atterramento o altro? Opzioni: (a) come dice la fonte inglese (`00_corona_adamantio_in_inglese&rituali.txt`, r.108: «CL 20, 50-ft radius, centered within sight, Reflex DC 22 for ½ damage and to avoid falling»); (b) solo atterramento; (c) lo decide il DM al momento. Consigliata: (a). Nella pagina giocatore resta «lo decide il DM» finché Jfs non sceglie.
 3. Raggio del Giudizio della Montagna, 15 m: dal centro o dal bordo? Opzioni: (a) dal centro; (b) dal bordo. Consigliata: (a). Riga: scheda 00, Smeraldo. La fonte inglese dice 50 piedi, circa 15 m, centrato entro vista.
 4. Bastione della Terra (INFERRED): la fonte inglese (`00_corona_adamantio_in_inglese&rituali.txt`, r.106) dice «30-ft-thick … up to 500 cubic feet», circa 14 m³; l'italiano (r.100) ha 140 m³. Opzioni: (a) 14 m³ come la fonte; (b) togliere lo spessore e usare Muro di pietra a LI 20°; (c) confermare 140 come scelta. Consigliata: (a). Nelle pagine giocatore il numero resta com'è: lo decide il DM.
 5. Forgia della Vita, DECISA da Jfs (12/12): azione standard, come nelle pagine giocatore e nello specchietto. Nota di fonte (solo DM, non in stampa): la fonte inglese (`00_corona_adamantio_in_inglese&rituali.txt`, r.107) chiede 1 ora di canalizzazione, 100 piedi di raggio e 24 ore (permanente sulla pietra naturale); la pagina dice 30 metri di raggio. La scelta di Jfs prevale sulla fonte.
 6. Guida di Moradin con tre gemme (INFERRED): cosa cerca. Base: nessuna scheda lo dice. Azione standard, 1/giorno.
 7. Eco del Custode: Thorik è lo stesso protetto o adiacente a chi Hella protegge. Domanda: l'accelerazione parte lo stesso e il vincolo di movimento si considera già soddisfatto? Base: la scheda dice solo «verso chi lei ha appena protetto». Nessuna cifra. Il passo di 1,5 m non conta come azione di movimento (pagina 03 e specchietto).
+8. CD dell'Aura di Comando, DECISA da Jfs (13/12): resta CD 15, come la scheda data e l'audit D3 del 4/9. Divergenza dichiarata dall'SRD: per un oggetto Comando (1° livello) darebbe CD 11 (10 + 1 + modificatore minimo 0), 12 con Carisma 13. Vale la scheda data, non si cambia.
 8. Ego 20 di Aegis Fang, default SRD in attesa di Jfs (`magic-items-vi`, r.59-61): (1) chi fallisce la Volontà (CD = Ego) subisce il dominio dell'oggetto per un giorno, «or until a critical situation occurs»; (2) un oggetto con Ego 20 o più è sempre superiore al portatore e il conflitto scatta a ogni disaccordo. Il bonus di Volontà di Thorik non è sulla scheda e resta da decidere.
 9. Colpo dell'Alba Oscura (INFERRED). Domanda: chi riceve lo schivare dell'Anello, a che tiro vale il bonus del Colpo e di che azione è? Base: SINERGIE-ARTEFATTI-MASTER, tabella delle sinergie, non lo precisa. In pagina, come default provvisorio, il Colpo non costa azioni oltre ai due attacchi e l'Anello dà lo schivare «a chi spetta lo decide il DM».
 10. Richiamo Ancestrale a più di 30 m di linea (una stanza di distanza). Opzioni: (a) solo entro 30 m; (b) anche fuori linea di vista. Consigliata: (a), perché la scheda dice 30 m senza altro.
