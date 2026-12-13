@@ -23,7 +23,14 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 | Obliquo, avanti | tre quarti dell'in lungo, per difetto al quadretto | 15 m |
 | Obliquo, su | tre quarti dell'in alto, per difetto al quadretto | 7,5 m |
 
-*Nota.* Il salto obliquo è una via di mezzo: con gli stessi punti avanzi i tre quarti del salto in lungo e sali i tre quarti del salto in alto, sempre per difetto al quadretto da 1,5 m. Esempio a 6 punti: 13,5 m avanti e 6 m su. Lo schema è qui sotto.
+**La formula dell'obliquo, passo per passo.** Si conta in quadretti da 1,5 m.
+
+1. In lungo: punti × 2 quadretti. In alto: punti × 1 quadretto.
+2. Obliquo avanti: i tre quarti dei quadretti in lungo, per difetto.
+3. Obliquo su: i tre quarti dei quadretti in alto, per difetto.
+4. Ogni quadretto vale 1,5 m.
+
+*Esempio a 7 punti.* In lungo 14 quadretti (21 m), in alto 7 quadretti (10,5 m). Avanti: 14 × ¾ = 10,5, per difetto **10 quadretti, 15 m**. Su: 7 × ¾ = 5,25, per difetto **5 quadretti, 7,5 m**. Lo schema qui sotto è lo stesso conto a 6 punti: 12 quadretti in lungo, 9 avanti (12 × ¾), 6 in alto, 4 su (6 × ¾ = 4,5, per difetto): 13,5 m avanti e 6 m su.
 
 ![Il salto obliquo a 6 punti: 13,5 m avanti, 6 m su, quadretti da 1,5 m](05b_schema_salto_obliquo.svg)
 
