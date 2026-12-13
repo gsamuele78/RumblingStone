@@ -34,8 +34,10 @@
 > cedono. Le griglie sono due: CM-1, la caverna intera **a 3 m per quadretto**,
 > e CM-2, il lato nord dalla porta all'altare a 1,5 m, dove si gioca la pulizia.
 >
-> **Quando si gioca**: subito dopo la vittoria del −1000 (`DEF-4`). Chiude
-> l'ARC-07 e apre l'ARC-08 (Battaglia di Hammerfist).
+> **Quando si gioca**: dopo il salto del Rubino (`DEF-4`, Scena 13-bis) e dopo
+> le tre serate coi pregen (da `ARC08-DEF-1` in poi), come dice la Scena 1
+> `[CANONE — DM 2026-11-30]`. Chiude l'ARC-07 e apre l'ARC-08 (Battaglia di
+> Hammerfist).
 >
 > **Canone in uscita** <!-- apparato -->(fonte stabile `state.md §1/§6`, D8)<!-- /apparato -->: Corona 3 gemme
 > accese; Cuore di Moradin SPESO; Thorik −4 DES / +2 COS / +4 CAR
@@ -68,8 +70,9 @@
 
 ## §0 — QUICKSTART DM
 
-> 🧭 **La serata in tre frasi.** Il Rubino strappa i PG dalla vittoria del
-> −1000 e li posa sull'altare del Cuore della Montagna, la caverna sacra sotto
+> 🧭 **La serata in tre frasi.** Il Rubino, acceso dopo il rito, la forgia, il
+> vento e la voce di Moradin (`DEF-4`, Scene 12-13), strappa i PG dal
+> −1000 `[CANONE — DM 2026-12-13, sequenza Rubino]` e li posa sull'altare del Cuore della Montagna, la caverna sacra sotto
 > Hammerfist, il Giorno 3 dell'assedio del 1372, nell'istante in cui le porte
 > di mithral cedono agli orchi. La loro apparizione mette in fuga gli orchi,
 > salva **Re Thorek**, che sta morendo d'acido sull'altare, e rialza novanta nani
@@ -78,9 +81,10 @@
 > indica in alto, verso il drago, e **Madre Dana** apre il portale per i
 > bastioni dell'ARC-08.
 
-**Dove siete.** I PG hanno appena vinto la battaglia antica (`DEF-4`). Sulla
-fronte di Thorik il **Rubino**, la Possanza Nanica, si è acceso, e la sua
-luce li strappa via dal −1000. Non li riporta in un interludio tranquillo: li
+**Dove siete.** I PG hanno vinto la battaglia antica (`DEF-4`). Dopo il rito,
+la forgia, il vento e la voce di Moradin, sulla fronte di Thorik il **Rubino**,
+la Possanza Nanica, si è acceso, e la sua luce li ha strappati via dal −1000;
+fra il salto e questa serata ci sono le tre coi pregen `[CANONE — DM 2026-12-13, sequenza Rubino]`. Non li riporta in un interludio tranquillo: li
 deposita **dove serve**, al **Cuore della Montagna**, il **Giorno 3
 dell'assedio del 1372**, mentre la fortezza sta per cadere.
 
@@ -372,11 +376,12 @@ potenti (*terremoto* e simili): 4d6 contundenti, raggio 3 m, Riflessi CD 18 annu
 
 ## §3 — L'ACCENSIONE DEL RUBINO & IL RITORNO (la regia del salto)
 
-> Riusa la regia di P5-DEFINITIVO §4.2-4.3. Il Rubino si accende **alla vittoria
-> antica** (`DEF-4` Scene 12-13): è il **motore del ritorno**, si usa **una volta
+> Riusa la regia di P5-DEFINITIVO §4.2-4.3. Il Rubino compare sulla Corona
+> **alla vittoria antica**, nel rito (`DEF-4` Scena 12), e si accende dopo la
+> forgia, il vento e la voce di Moradin (Scena 13) `[CANONE — DM 2026-12-13, sequenza Rubino]`: è il **motore del ritorno**, si usa **una volta
 > sola**, e dopo l'uso **la Corona si completa** (Scena 2, `[CANONE — DM, D6]`).
 
-**Meccanica.** Alla vittoria, il potere del Rubino, la *Possanza Nanica*<!-- apparato -->
+**Meccanica.** Quando il Rubino si accende (`DEF-4` Scena 13), il suo potere, la *Possanza Nanica*<!-- apparato -->
 (`PG/Artefatti/LaCorona_di_Adamantio-DM.md`)<!-- /apparato -->, e la **Forgia del 1372**, che
 fa da ancora, agganciano i loro spiriti e li tirano attraverso le ere. Il Cuore
 di Moradin è speso nella resurrezione e fa parte della Forgia: non entra in
