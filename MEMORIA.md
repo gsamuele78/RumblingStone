@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, salto obliquo dei Bracieri (regola di Jfs, 13/12 07:57): il normale sale… | Corretti: colonna del normale obliquo (tiro 15-40), sezione C (5-7 punti), 13° (8 punti), esempio di 05c a tiro 25. Aperto: tabella di confronto a parità di ti… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, nono giro dei sei pregen ARC08 (lettura a freddo): domanda «Da decidere… | MS-0467 |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, ottavo giro dei sei pregen ARC08 (sesta lettura a freddo, seconda parte) | Baseline degli INFERRED aggiornata nello stesso commit; scelte per Jfs aperte nel rapporto; PR — |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, settimo giro dei sei pregen ARC08 (sesta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, DEF-4, DEF-5 e i booklet d'arco tornano allo stato del ramo base (riliev… | Esito: ritirate, la RD del Manto e la CA netta in DEF vanno in una PR a parte |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, due scelte di Jfs applicate: Forgia della Vita azione standard e cure de… | Esito: applicate, nessun limite |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, nona lettura a freddo delle schede artefatti: Corona S3 r17, S2 r14 e Ae… | Limiti: scelte per Jfs elencate nella voce |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, ottava lettura a freddo delle schede artefatti: Corona S3 r16, S2 r13 e… | Limiti: scelte per Jfs elencate nella voce |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 468 voci, l'ultima MS-0468 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 469 voci, l'ultima MS-0469 del 2026-12-13 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
