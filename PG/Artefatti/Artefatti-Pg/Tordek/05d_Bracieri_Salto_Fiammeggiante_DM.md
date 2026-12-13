@@ -17,7 +17,7 @@ Scheda per il DM, non per i giocatori. Raccoglie i conti e le regole dietro il f
 | Prendere danno da caduta | **Non lo prende**: né in salita né in discesa | Scelta di Jfs, 5/12; diverge dall'SRD, *Jump* («Jumping Down») |
 | Superare la velocità col salto | **Può**: il Salto Fiammeggiante non ha tetto di movimento | Scelta della casa, 05b; diverge dall'SRD, *Jump* |
 
-Il divieto in carica non contraddice l'SRD: l'artefatto, come è scritto, dà un'azione di movimento, e un'azione di movimento non entra in un'azione di round completo. Resta la scelta del 5/12, «carica solo con Attacco in Salto». Con Attacco Rapido non cambierebbe nulla, anche se Tordek lo avesse: è un'azione di attacco con movimento prima e dopo, non una carica.
+Il divieto in carica non è una regola della casa: è il modo in cui funziona il potere dei Bracieri. L'artefatto, come è scritto, dà un'azione di movimento, e per l'SRD la carica è un'azione a round completo, in cui un'azione di movimento a parte non entra. Resta la scelta del 5/12, «carica solo con Attacco in Salto». Con Attacco Rapido non cambierebbe nulla, anche se Tordek lo avesse: è un'azione di attacco con movimento prima e dopo, non una carica.
 
 ## I dati di Tordek
 
@@ -34,7 +34,7 @@ Dati di Tordek, livello 12 (scheda PCGen; i numeri sono quelli che la scheda rip
 | Colpo senz'armi | +16/+11 = 10 + 5 + 1 (Focus sul colpo senz'armi); 1d10+5; critico 19-20/×2 | PCGen. Il dado è 1d10 perché il livello di monaco è 8 (SRD, *Monk*, tabella: 8°-11°) |
 | Raffica di colpi | +15/+15/+10 (−1 a tutti); 1d10+5 | PCGen; SRD, *Monk*: penalità −1 dal 5° al 8° |
 
-*Nota sulla CD.* Il foglio misura in piedi: 1 quadretto = 1,5 m = 5 piedi (1,5 m sono 4,9 piedi; la convenzione arrotonda). Lo SRD (*Jump*) dà la CD del salto in lungo uguale alla distanza in piedi, e la raddoppia senza rincorsa di almeno 20 piedi. Con 6 m di rincorsa (4 quadretti, 20 piedi) la CD del salto in lungo è i piedi da superare; senza, il doppio.
+*Nota sulla CD.* Il foglio misura in piedi: 1 quadretto = 1,5 m = 5 piedi (1,5 m sono 4,9 piedi; la convenzione arrotonda). L'SRD (*Jump*) dà la CD del salto in lungo uguale alla distanza in piedi, e la raddoppia senza rincorsa di almeno 20 piedi. Con 6 m di rincorsa (4 quadretti, 20 piedi) la CD del salto in lungo è i piedi da superare; senza, il doppio.
 
 **Attacco in Salto.** Requisiti: Attacco Poderoso, Saltare 8 gradi (`dndtools`, *Complete Adventurer*; **non verificato sul libro**). Tordek li ha entrambi: Poderoso sì, Saltare 12. La fine del salto deve stare in un quadretto da cui si minaccia il bersaglio, e il salto deve coprire almeno 10 piedi (3 m) in orizzontale. Il testo non è riportato qui: viene dalla scheda PCGen e va letto sul libro. L'ignorare il terreno accidentato vale solo nei quadretti su cui si salta.
 
@@ -75,7 +75,7 @@ I conti sono al livello 12, con i dati della scheda PCGen. La colonna del 13° �
 - Danno: il Poderoso +10 raddoppia con Attacco in Salto: +20. Quindi 1d10 + 5 + 20 = **1d10+25**, da 26 a 35.
 - Con Calcio Volante (+1d12): **1d10+1d12+25**, da 27 a 47.
 - Con Pugni di Magma (opzionale, azione veloce, +4 di fuoco per la Saggezza): 1d10 + 1d12 + 29, da 31 a 51.
-- Critico confermato (19-20): lo SRD moltiplica il dado base *con tutti i bonus fissi, a ogni moltiplicazione* (SRD, *Critical Hits*). Quindi il Poderoso raddoppiato si moltiplica: 2 × (1d10 + 25) = **2d10+50**, da 52 a 70. I dadi extra (il Calcio Volante e le cariche dei Bracieri) si tirano una volta sola, non si moltiplicano (SRD, *Critical Hits*: i dadi di danno extra oltre a quelli normali si tirano una volta). Assunzione mia: il Calcio Volante e i Bracieri sono dadi extra, non moltiplicatori.
+- Critico confermato (19-20): l'SRD moltiplica il dado base *con tutti i bonus fissi, a ogni moltiplicazione* (SRD, *Critical Hits*). Quindi il Poderoso raddoppiato si moltiplica: 2 × (1d10 + 25) = **2d10+50**, da 52 a 70. I dadi extra (il Calcio Volante e le cariche dei Bracieri) si tirano una volta sola, non si moltiplicano (SRD, *Critical Hits*: i dadi di danno extra oltre a quelli normali si tirano una volta). Assunzione mia: il Calcio Volante e i Bracieri sono dadi extra, non moltiplicatori.
 
 | Cariche spese (alla conferma del critico, come nella `05`) | Dadi extra | Critico, minimo | Critico, massimo |
 |---|---|---|---|
@@ -127,9 +127,15 @@ Poi un attacco, con la CA normale (nessuna carica, nessun +2 e nessun −2):
 
 ### Il tetto di movimento: dove il foglio e l'SRD divergono
 
-Lo SRD (*Jump*) dice che la distanza saltata conta contro il movimento massimo del round. Per Tordek a 12 m: 12 m in un'azione di movimento; 24 m in una carica (2 × 12 m).
+L'SRD (*Jump*) dice che la distanza saltata conta contro il movimento massimo del round. Per Tordek a 12 m: 12 m in un'azione di movimento; 24 m in una carica (2 × 12 m).
 
 - Carica con Attacco in Salto: 15 m di movimento (6 m di rincorsa + 9 m di salto), dentro i 24 m. Nessun conflitto.
 - Salto Fiammeggiante a 7 punti: 21 m in un'azione di movimento, contro i 12 m. Supera il tetto. Il canone del foglio dice che il Salto Fiammeggiante non ha tetto: è una differenza dichiarata, non una svista.
 - Passo di Brace (`05`): +3 m di potenziamento alla velocità, finché resta un uso. Il movimento veloce del monaco è anch'esso un potenziamento alla velocità: non si sommano, vale il più alto. Con il monaco di livello 8 il bonus è +6 m (dal 6° al 8°), quindi il Passo di Brace non cambia nulla. Con il monaco di livello 9 (13° personaggio) il bonus è +9 m, quindi il Passo di Brace non cambia nulla nemmeno lì.
-- Caduta: lo SRD (*Jump*, «Jumping Down») dà una CD 15 per saltare giù da un'altezza: con successo la caduta conta per 10 piedi in meno (3 m). Il Salto Fiammeggiante non fa danni da caduta, né a chi salta né per la discesa dal punto più alto. È una divergenza dichiarata. Le altre cadute seguono lo SRD.
+- Caduta: l'SRD (*Jump*, «Jumping Down») dà una CD 15 per saltare giù da un'altezza: con successo la caduta conta per 10 piedi in meno (3 m). Il Salto Fiammeggiante non fa danni da caduta, né a chi salta né per la discesa dal punto più alto. È una divergenza dichiarata. Le altre cadute seguono l'SRD.
+
+## Note finali
+
+- **Perché il Salto Fiammeggiante non entra in una carica.** Il potere dei Bracieri si attiva con un'azione di movimento (scheda `05`, r.120). Per l'SRD (*Actions in Combat*, *Charge*) la carica è un'azione a round completo e include già il suo movimento: non resta un'azione di movimento per il salto. Non è un'eccezione inventata dalla casa.
+- **Attacco Rapido non cambia niente.** Non è una carica (è un'azione di attacco con movimento prima e dopo, distanza totale entro la velocità) e richiede Mobilità, che Tordek non ha (SRD, *Feats*, Spring Attack).
+- **Per saltare in carica** c'è solo Attacco in Salto, col salto normale e la prova di Saltare.
