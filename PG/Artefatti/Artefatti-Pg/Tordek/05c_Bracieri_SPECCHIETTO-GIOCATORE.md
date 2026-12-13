@@ -96,7 +96,7 @@ Questo foglio dice, potere per potere, cosa fanno i Bracieri e cosa NON fanno. S
 ## Salto Fiammeggiante
 
 - **Fa:** salto in alto, in lungo o obliquo, 3 volte al giorno. Si tira 1d20 + Forza + gradi in Saltare: il tiro è l'unico numero che conta. I punti del salto sono le decine del tiro (10-19 vale 1, 20-29 vale 2, 30-39 vale 3), più il modificatore di Saggezza, più 1 ogni 3 m interi di velocità oltre i 12 m. Con i punti, la tabella di 05b dà la distanza. All'arrivo, un anello di fuoco di 3 m fa 2d6 da fuoco (TS Riflessi dimezza, CD 10 + metà livello + Saggezza: per Tordek al 13° livello con Saggezza +4 è 20).
-- **Non fa:** niente volo: il salto finisce a terra, nel punto in cui arrivi. Il salto usa il movimento del round. Lettura prudente: non è un movimento prima e dopo un attacco, quindi niente Spring Attack a mezz'aria.
+- **Non fa:** niente volo: il salto finisce a terra, nel punto in cui arrivi. Il salto usa il movimento del round. Lettura prudente: non è un movimento prima e dopo un attacco, quindi niente Spring Attack a mezz'aria. Non è una carica: chi vuole caricare saltando usa Attacco in Salto, non il Salto Fiammeggiante.
 - **Tipo di azione e usi:** Movimento · 3/giorno.
 - **Dopo l'uso:** resta l'azione standard. Lettura letterale: l'attacco avviene dopo l'atterraggio, come un'azione standard, con un solo colpo. Non puoi colpire un drago mentre sei in aria, né a metà del salto.
 - **Chiedi al DM:** nulla sul colpo in cima: l'attacco si fa dopo l'atterraggio (scelta di Jfs, 5/12). Dopo il salto non prendi danno da caduta (scelta di Jfs, 5/12).
