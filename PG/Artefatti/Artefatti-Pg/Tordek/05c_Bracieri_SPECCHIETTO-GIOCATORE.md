@@ -101,22 +101,22 @@ Questo foglio dice, potere per potere, cosa fanno i Bracieri e cosa NON fanno. S
 - **Dopo l'uso:** resta l'azione standard. Lettura letterale: l'attacco avviene dopo l'atterraggio, come un'azione standard, con un solo colpo. Non puoi colpire un drago mentre sei in aria, né a metà del salto.
 - **Chiedi al DM:** nulla sul colpo in cima: l'attacco si fa dopo l'atterraggio (scelta di Jfs, 5/12). Dopo il salto non prendi danno da caduta (scelta di Jfs, 5/12).
 
-**Come si conta il salto.** Dichiara prima come salti (in alto, in lungo o obliquo) e verso dove. Poi tira 1d20 + Forza + gradi in Saltare. I punti sono: uno per ogni decina intera del tiro, più il modificatore di Saggezza, più uno ogni 3 m interi di velocità sopra i 12 m (15 m e 16 m valgono 1, 18 m vale 2). Ogni punto vale 1,5 m in alto e 3 m in lungo. Il salto obliquo va in lungo come il salto in lungo, e sale la metà di quanto avanza: con 7 punti, 21 m avanti e 10,5 m su. Se avanzi meno, sali la metà di quel meno (15 m avanti, 7,5 m su). Regola di Jfs del 5/12, per semplificare il gioco: sostituisce i tre quarti `[CANONE — Jfs 2026-12-13]`.
+**Come si conta il salto.** Dichiara prima come salti (in alto, in lungo o obliquo) e verso dove. Poi tira 1d20 + Forza + gradi in Saltare. I punti sono: uno per ogni decina intera del tiro, più il modificatore di Saggezza, più uno ogni 3 m interi di velocità sopra i 12 m (15 m e 16 m valgono 1, 18 m vale 2). Ogni punto vale 1,5 m in alto e 3 m in lungo. In obliquo vai avanti quanto nel lungo e, a metà salto, sei alto quanto nel salto in alto con lo stesso tiro. A 6 punti: 18 m avanti, 9 m su. Se avanzi meno del massimo, sali la metà di quel meno, per difetto al quadretto `[CANONE — Jfs 2026-12-13]`.
 
-| Punti | In alto | In lungo | Obliquo (massimo: avanti, su = metà) |
-|---|---|---|---|
-| 1 | 1,5 m | 3 m | 3 m avanti, 1,5 m su |
-| 2 | 3 m | 6 m | 6 m avanti, 3 m su |
-| 3 | 4,5 m | 9 m | 9 m avanti, 4,5 m su |
-| 4 | 6 m | 12 m | 12 m avanti, 6 m su |
-| 5 | 7,5 m | 15 m | 15 m avanti, 7,5 m su |
-| 6 | 9 m | 18 m | 18 m avanti, 9 m su |
-| 7 | 10,5 m | 21 m | 21 m avanti, 10,5 m su |
-| 8 | 12 m | 24 m | 24 m avanti, 12 m su |
-| 9 | 13,5 m | 27 m | 27 m avanti, 13,5 m su |
-| 10 | 15 m | 30 m | 30 m avanti, 15 m su |
-| 11 | 16,5 m | 33 m | 33 m avanti, 16,5 m su |
-| 12 | 18 m | 36 m | 36 m avanti, 18 m su |
+| Punti | In alto | In lungo |
+|---|---|---|
+| 1 | 1,5 m | 3 m |
+| 2 | 3 m | 6 m |
+| 3 | 4,5 m | 9 m |
+| 4 | 6 m | 12 m |
+| 5 | 7,5 m | 15 m |
+| 6 | 9 m | 18 m |
+| 7 | 10,5 m | 21 m |
+| 8 | 12 m | 24 m |
+| 9 | 13,5 m | 27 m |
+| 10 | 15 m | 30 m |
+| 11 | 16,5 m | 33 m |
+| 12 | 18 m | 36 m |
 
 I valori sono il massimo: puoi saltare meno. Fonte: foglio 05b, tabella fino a 16 punti.
 
@@ -128,7 +128,7 @@ I valori sono il massimo: puoi saltare meno. Fonte: foglio 05b, tabella fino a 1
 
 **Esempio sul drago in volo, la serata.** Sei sulle mura a 10 m e il drago è a 19,5 m: servono 9,5 m di salita. Un punto vale 1,5 m in alto, quindi con i soli piedi servono 7 punti (10,5 m). Se conti l'arma (3 m sopra i piedi per un Medio) bastano 5 punti: 7,5 m più 3 m fanno 10,5 m. Con 4 punti no: 6 m più 3 m fanno 9 m, mezzo metro sotto. Con un'arma Grande (4,5 m) bastano 4 punti: 6 m più 4,5 m fanno 10,5 m. Per Tordek (Saggezza +4, velocità 15 m) i punti sono le decine del tiro più 5: con l'arma Media bastano sempre (minimo 6 punti, cioè 9 m su e 18 m avanti), con i soli piedi servono 7 punti, cioè un tiro di almeno 20 (d20 da 3). In obliquo il drago può stare fino a 3 m per punto davanti a te, ma per salire 9,5 m devi avanzare almeno 19 m (la salita è la metà dell'avanzata): con 7 punti sono 21 m avanti e 10,5 m su, e l'arma Media porta a 13,5 m. Se il drago è più vicino in orizzontale, atterri comunque dove arriva il salto, e il drago può essere già passato. Anche qui l'attacco si fa dopo l'atterraggio (scelta di Jfs, 5/12): un salto che porta l'arma alla quota del drago non vuol dire che puoi colpirlo in cima.
 
-**Il salto normale non è questo.** Senza Fiammeggiante si tira con rincorsa di 6 m: in lungo 1,5 m ogni 5 punti del tiro (mai oltre la velocità), in alto 1,5 m ogni 20, in obliquo vai avanti quanto il lungo e sali un quarto dell'avanti, per difetto al quadretto: sotto i 6 m in avanti non sali di un quadretto intero `[CANONE — Jfs 2026-12-13]`. Con tiro 25: 7,5 m in lungo, 1,5 m in alto; obliquo 7,5 m avanti e 1,5 m su. Nel salto in lungo, a metà della distanza si è alti un quarto della distanza percorsa. Con lo stesso tiro è l'altezza che raggiunge il salto in alto. Esempio con tiro 40: in lungo 12 m, la cima dell'arco 3 m, in alto 3 m; obliquo 12 m avanti e 3 m su. Fonte: SRD, *Jump*, Long Jump. Il +10 dei Bracieri vale solo qui, mai nel Fiammeggiante.
+**Il salto normale non è questo.** Senza Fiammeggiante si tira con rincorsa di 6 m: in lungo 1,5 m ogni 5 punti del tiro (mai oltre la velocità), in alto 1,5 m ogni 20, in obliquo vai avanti quanto nel lungo e, a metà salto, sei alto quanto nel salto in alto con lo stesso tiro. Con tiro 40: 12 m in lungo, 3 m in alto, obliquo 12 m avanti e 3 m su `[CANONE — Jfs 2026-12-13]`. Nel salto in lungo, a metà della distanza si è alti un quarto della distanza percorsa. Fonte: SRD, *Jump*, Long Jump. Il +10 dei Bracieri vale solo qui, mai nel Fiammeggiante.
 
 ## Passo di Brace
 

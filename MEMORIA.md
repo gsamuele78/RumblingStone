@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, spiegazione del salto obliquo dei Bracieri: nel foglio 05b e nel 05c r.1… | Nessun numero cambia; il PDF del foglio giocatore è rigenerato fuori dal repo. Dal confronto del 1/12 si riprendono solo «arrotondando per difetto al quadretto… |
+| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, spiegazione del salto obliquo dei Bracieri: nei fogli 05b, 05c e nella s… | Nessun numero cambia; il PDF del foglio giocatore è rigenerato fuori dal repo (versione «a metà»); la versione «a 3/4» resta solo come stampa di confronto fuor… |
 | 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, salto obliquo dei Bracieri (regola di Jfs, 13/12 07:57): il normale sale… | Corretti: colonna del normale obliquo (tiro 15-40), sezione C (5-7 punti), 13° (8 punti), esempio di 05c a tiro 25. Aperto: tabella di confronto a parità di ti… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, nono giro dei sei pregen ARC08 (lettura a freddo): domanda «Da decidere… | MS-0467 |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, ottavo giro dei sei pregen ARC08 (sesta lettura a freddo, seconda parte) | Baseline degli INFERRED aggiornata nello stesso commit; scelte per Jfs aperte nel rapporto; PR — |

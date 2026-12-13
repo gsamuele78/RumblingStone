@@ -170,7 +170,7 @@ Ignora le regole normali. Unico tiro: **1d20 + Mod. Forza + Gradi in Saltare**. 
 Si contano i **punti**: le decine del tiro (`⌊tiro/10⌋`) + Mod. Sag + 1 punto ogni 3 m interi di velocità oltre i 12 m.
 *   **Salto Verticale:** `punti × 1,5 m`
 *   **Salto Orizzontale:** `punti × 3 m`
-*   **Salto obliquo:** avanza come il salto in lungo (`punti × 3 m`) e sale la metà di quanto avanza (`punti × 1,5 m` al massimo), per difetto al quadretto `[CANONE — Jfs 2026-12-05]`, confermato da Jfs il 13/12, 08:49 `[CANONE — Jfs 2026-12-13]`.
+*   **Salto obliquo:** in obliquo vai avanti quanto nel lungo e, a metà salto, sei alto quanto nel salto in alto con lo stesso tiro. A 6 punti: 18 m avanti, 9 m su. Se avanzi meno del massimo, sali la metà di quel meno, per difetto al quadretto `[CANONE — Jfs 2026-12-05]`, confermato da Jfs il 13/12, 08:49 `[CANONE — Jfs 2026-12-13]`.
 
 **3) Anello di Fuoco all’Arrivo**
 *   **Area:** Raggio di 3 m.
