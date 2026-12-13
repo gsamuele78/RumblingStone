@@ -100,20 +100,20 @@ Punti: decine del tiro + 4 (Saggezza) + 0 (velocità: 12 m non superano i 12 m, 
 | 3-12 | 20-29 | 2 | **6** |
 | 13-20 | 30-37 | 3 | **7** |
 
-Distanze (dalla formula del foglio: in obliquo avanti punti × 3 m, su la metà dell'avanti):
+Distanze (dalla formula del foglio: in obliquo tre quarti del lungo e tre quarti dell'alto, per difetto al quadretto):
 
 | Punti | In lungo | In alto | Obliquo su | Obliquo avanti |
 |---|---|---|---|---|
-| 5 | 15 m | 7,5 m | 7,5 m | 5 × 3 = 15 m |
-| 6 | 18 m | 9 m | 9 m | 6 × 3 = 18 m |
-| 7 | 21 m | 10,5 m | 10,5 m | 7 × 3 = 21 m |
+| 5 | 15 m | 7,5 m | 5 − 2 = 3 quadretti = 4,5 m | 5 + 2 = 7 quadretti = 10,5 m |
+| 6 | 18 m | 9 m | 6 − 2 = 4 quadretti = 6 m | 6 + 3 = 9 quadretti = 13,5 m |
+| 7 | 21 m | 10,5 m | 7 − 2 = 5 quadretti = 7,5 m | 7 + 3 = 10 quadretti = 15 m |
 
 Poi un attacco, con la CA normale (nessuna carica, nessun +2 e nessun −2):
 
 - Colpo: 10 + 5 + 1 = **+16**. Con Attacco Poderoso −10: **+6**. Con la Maestria dell'Attacco Poderoso (`05`): **+7**.
 - Danno: 1d10 + 5 + 10 = **1d10+15**, da 16 a 25. Critico: 2 × (1d10 + 15) = **2d10+30**, da 32 a 50. Il Poderoso non raddoppia: non è Attacco in Salto.
 - Anello di fuoco all'atterraggio: CD 10 + 6 (metà di 12) + 4 = **20**. Il danno è 2d6 di fuoco (da 2 a 12), in raggio 3 m, dimezzato con Riflessi riuscito.
-- `[IPOTESI 13°]` Monaco 9, velocità 15 m: un punto in più dalla velocità (15 − 12 = 3 m: 1 punto). Punti = decine + 4 + 1, quindi 6, 7 o 8. Con 8 punti: in lungo 24 m, in alto 12 m, obliquo su 12 m, avanti 24 m. CD dell'anello: 10 + 6 + 4 = 20 (il 13° dà metà livello 6, come il 12°).
+- `[IPOTESI 13°]` Monaco 9, velocità 15 m: un punto in più dalla velocità (15 − 12 = 3 m: 1 punto). Punti = decine + 4 + 1, quindi 6, 7 o 8. Con 8 punti: in lungo 24 m, in alto 12 m, obliquo su 9 m, avanti 18 m. CD dell'anello: 10 + 6 + 4 = 20 (il 13° dà metà livello 6, come il 12°).
 
 **Il confronto.** Contro un bersaglio a terra a 9 m: la carica con Attacco in Salto dà +8 e 1d10+25 con CA −2. Il Salto Fiammeggiante (7 punti) dà +6 e 1d10+15 con CA normale, più l'anello di fuoco, e arriva fino a 21 m. Il primo colpisce più forte; il secondo arriva più lontano e non scopre la guardia.
 

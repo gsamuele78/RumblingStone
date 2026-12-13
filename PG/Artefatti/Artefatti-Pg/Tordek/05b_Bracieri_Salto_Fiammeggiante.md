@@ -20,29 +20,31 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 |---|---|---|
 | In lungo | punti × 3 m | 21 m |
 | In alto | punti × 1,5 m | 10,5 m |
-| Obliquo, avanti | punti × 3 m | 21 m |
-| Obliquo, su | metà dell'avanti | 10,5 m |
+| Obliquo, avanti | tre quarti dell'in lungo, per difetto al quadretto | 15 m |
+| Obliquo, su | tre quarti dell'in alto, per difetto al quadretto | 7,5 m |
 
-*Nota.* Il salto obliquo avanza come il salto in lungo e sale la metà di quanto avanza (regola di Jfs, 5/12, per semplificare). Se avanzi meno del massimo, sali la metà di quel meno, per difetto al quadretto `[CANONE — Jfs 2026-12-13]`.
+*Nota.* Il salto obliquo è una via di mezzo: con gli stessi punti avanzi i tre quarti del salto in lungo e sali i tre quarti del salto in alto, sempre per difetto al quadretto da 1,5 m. Esempio a 6 punti: 13,5 m avanti e 6 m su. Lo schema è qui sotto `[CANONE — Jfs 2026-12-13]`.
+
+![Il salto obliquo a 6 punti: 13,5 m avanti, 6 m su, quadretti da 1,5 m](05b_schema_salto_obliquo.svg)
 
 | Punti | In lungo | In alto | Obliquo su | Obliquo avanti |
 |---|---|---|---|---|
-| 1 | 3 m | 1,5 m | 1,5 m | 3 m |
-| 2 | 6 m | 3 m | 3 m | 6 m |
-| 3 | 9 m | 4,5 m | 4,5 m | 9 m |
-| 4 | 12 m | 6 m | 6 m | 12 m |
-| 5 | 15 m | 7,5 m | 7,5 m | 15 m |
-| 6 | 18 m | 9 m | 9 m | 18 m |
-| 7 | 21 m | 10,5 m | 10,5 m | 21 m |
-| 8 | 24 m | 12 m | 12 m | 24 m |
-| 9 | 27 m | 13,5 m | 13,5 m | 27 m |
-| 10 | 30 m | 15 m | 15 m | 30 m |
-| 11 | 33 m | 16,5 m | 16,5 m | 33 m |
-| 12 | 36 m | 18 m | 18 m | 36 m |
-| 13 | 39 m | 19,5 m | 19,5 m | 39 m |
-| 14 | 42 m | 21 m | 21 m | 42 m |
-| 15 | 45 m | 22,5 m | 22,5 m | 45 m |
-| 16 | 48 m | 24 m | 24 m | 48 m |
+| 1 | 3 m | 1,5 m | 0 m | 1,5 m |
+| 2 | 6 m | 3 m | 1,5 m | 4,5 m |
+| 3 | 9 m | 4,5 m | 3 m | 6 m |
+| 4 | 12 m | 6 m | 4,5 m | 9 m |
+| 5 | 15 m | 7,5 m | 4,5 m | 10,5 m |
+| 6 | 18 m | 9 m | 6 m | 13,5 m |
+| 7 | 21 m | 10,5 m | 7,5 m | 15 m |
+| 8 | 24 m | 12 m | 9 m | 18 m |
+| 9 | 27 m | 13,5 m | 9 m | 19,5 m |
+| 10 | 30 m | 15 m | 10,5 m | 22,5 m |
+| 11 | 33 m | 16,5 m | 12 m | 24 m |
+| 12 | 36 m | 18 m | 13,5 m | 27 m |
+| 13 | 39 m | 19,5 m | 13,5 m | 28,5 m |
+| 14 | 42 m | 21 m | 15 m | 31,5 m |
+| 15 | 45 m | 22,5 m | 16,5 m | 33 m |
+| 16 | 48 m | 24 m | 18 m | 36 m |
 
 **Esempio.** Un monaco di 10° con Forza +4, 10 gradi in Saltare, Saggezza +3 e velocità 18 m tira 11: 11 + 4 + 10 = 25. Sono 2 punti dalle decine, 3 dalla Saggezza e 2 dalla velocità: **7 punti**, la riga del 7.
 
@@ -75,23 +77,23 @@ Il Salto Fiammeggiante non entra in una carica. Funziona così per come è fatto
 |---|---|
 | In lungo | 1 quadretto ogni 5 punti del tiro, mai oltre la propria velocità |
 | In alto | 1 quadretto ogni 20 punti del tiro |
-| Obliquo | avanti quanto il lungo, su un quarto dell'avanti, per difetto al quadretto: sotto i 6 m in avanti non si sale di un quadretto intero `[CANONE — Jfs 2026-12-13]` |
+| Obliquo | avanti tre quarti del lungo, su tre quarti dell'alto, per difetto al quadretto; meno di 1,5 m vuol dire che non si sale di un quadretto intero `[CANONE — Jfs 2026-12-13]` |
 
 Il confronto, a parità di tiro, per un portatore con Saggezza +3 e velocità 15 m. Il salto normale si ferma a 15 m in lungo.
 
-| Tiro | Normale: lungo | Normale: alto | Normale: diagonale su / avanti | Fiammeggiante: punti | Fiammeggiante: lungo | Fiammeggiante: alto | Fiammeggiante: obliquo su / avanti |
+| Tiro | Normale: lungo | Normale: alto | Normale: obliquo su / avanti | Fiammeggiante: punti | Fiammeggiante: lungo | Fiammeggiante: alto | Fiammeggiante: obliquo su / avanti |
 |---|---|---|---|---|---|---|---|
-| 15 | 4,5 m | meno di 1,5 m | meno di 1,5 m / 4,5 m | 5 | 15 m | 7,5 m | 7,5 m / 15 m |
-| 20 | 6 m | 1,5 m | 1,5 m / 6 m | 6 | 18 m | 9 m | 9 m / 18 m |
-| 25 | 7,5 m | 1,5 m | 1,5 m / 7,5 m | 6 | 18 m | 9 m | 9 m / 18 m |
-| 30 | 9 m | 1,5 m | 1,5 m / 9 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
-| 35 | 10,5 m | 1,5 m | 1,5 m / 10,5 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
-| 40 | 12 m | 3 m | 3 m / 12 m | 8 | 24 m | 12 m | 12 m / 24 m |
+| 15 | 4,5 m | meno di 1,5 m | meno di 1,5 m / 3 m | 5 | 15 m | 7,5 m | 4,5 m / 10,5 m |
+| 20 | 6 m | 1,5 m | meno di 1,5 m / 4,5 m | 6 | 18 m | 9 m | 6 m / 13,5 m |
+| 25 | 7,5 m | 1,5 m | meno di 1,5 m / 4,5 m | 6 | 18 m | 9 m | 6 m / 13,5 m |
+| 30 | 9 m | 1,5 m | meno di 1,5 m / 6 m | 7 | 21 m | 10,5 m | 7,5 m / 15 m |
+| 35 | 10,5 m | 1,5 m | meno di 1,5 m / 7,5 m | 7 | 21 m | 10,5 m | 7,5 m / 15 m |
+| 40 | 12 m | 3 m | 1,5 m / 9 m | 8 | 24 m | 12 m | 9 m / 18 m |
 
 Le differenze che contano:
 
 - Il normale cresce col tiro. Il Fiammeggiante cresce soprattutto con Saggezza e velocità: un tiro basso salta comunque lontano.
-- In obliquo il normale sale un quarto di quanto avanza, il Fiammeggiante la metà.
+- In obliquo tutti e due i salti tengono tre quarti del lungo e tre quarti dell'alto.
 - Il normale vuole la rincorsa e non supera la velocità. Il Fiammeggiante no, e lascia l'anello di fuoco.
 - Il normale si può fare a ogni turno. Il Fiammeggiante tre volte al giorno.
 - Il +10 dei Bracieri vale solo nel normale.
@@ -107,8 +109,8 @@ NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 
 1. Gradi massimi: SRD, Skills Summary: abilità di classe livello + 3, fuori classe la metà. Saltare è di classe per il monaco (SRD, Monk). Al 13° il massimo è 16.
 2. Punto: 3 m in lungo e 1,5 m in alto (card di Jfs, 1/12 11:17Z: «3 m, come il PDF del giocatore»). L'esempio della scheda dei Bracieri chiamava «monaco 10» un personaggio da 15 m, che torna solo come nano (6 m) con il +9 m del monaco: corretto nel .md il 2026-12-01 (si corregge l'esempio, non la formula).
-3. Obliquo (Jfs, 5/12, per semplificare il gioco): avanti = punti × 3 m, su = metà dell'avanti, per difetto al quadretto. Sostituisce i tre quarti della card del 1/12 (11:23Z) e le formule in punti delle 12:23Z, che restano nella storia. Con 1 punto: 3 m avanti e 1,5 m su, quindi la domanda sul minimo di un quadretto cade. Confermato da Jfs il 13/12 (07:57). Fino al 13/12 la sezione C e il caso del 13° avevano ancora le colonne ai tre quarti: ricalcolate con la metà il 13/12.
-4. Salto normale obliquo. Storia: dal 5/12 al 13/12 seguiva la metà, come il Fiammeggiante (Jfs, 5/12). Superato il 13/12 (Jfs, 07:57): il normale sale un quarto dell'avanti, per difetto al quadretto. È la lettura delle CD dell'SRD (Jump): con lo stesso tiro il lungo arriva a tanti piedi quanto la CD, l'alto a CD ÷ 4 piedi. L'SRD non definisce il salto obliquo: il rapporto è una scelta di casa che segue le CD. In quadretti: su = ⌊avanti in quadretti ÷ 4⌋; sotto i 4 quadretti avanti (6 m, tiro sotto 20) non si sale di un quadretto intero.
+3. Obliquo (Jfs, 13/12, opzione A su card): avanti = tre quarti del lungo, su = tre quarti dell'alto, per difetto al quadretto (formula del foglio del 1/12, card 11:23Z). Storia: il 5/12 la metà, il 13/12 07:57 un quarto/metà; superati il 13/12 sera. Formule: avanti = p + ⌊p/2⌋ quadretti, su = p − ⌈p/4⌉; per il normale ⌊¾·lungo⌋ e ⌊¾·alto⌋. L'SRD non definisce il salto obliquo: è una scelta di casa.
+4. Il normale e il Fiammeggiante usano la stessa regola: cambiano solo lungo e alto.
 5. Salto normale in quadretti: SRD Jump, lungo = tanti piedi quanto il tiro, alto = tiro ÷ 4 piedi (cioè ⌊tiro/5⌋ e ⌊tiro/20⌋ quadretti); rincorsa 6 m o CD doppia; la distanza conta contro il movimento del round.
 6. Passo di Brace (+3 m) e movimento veloce del monaco sono bonus di potenziamento alla velocità: non si sommano, vale il più alto (SRD, Monk, «Fast Movement»; Basics, bonus dello stesso tipo).
 7. +10 a Saltare: nelle schede HTML (r.762 e r.918 della Completa); aggiunto al .md il 2026-12-01. Vale solo nel salto normale.
