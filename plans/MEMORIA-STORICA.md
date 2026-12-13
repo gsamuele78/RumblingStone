@@ -5657,7 +5657,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0470 · 2026-12-13 · R-225: la sequenza del Rubino dopo il drago
 
 - **Data:** 2026-12-13
-- **PR:** —
+- **PR:** #894
 - **ADR:** —
 - **Nodo:** R-225
 - **Temi:** rubino sequenza-rubino orda forgia vento voce-di-moradin salto ritorno def-5 pregen
