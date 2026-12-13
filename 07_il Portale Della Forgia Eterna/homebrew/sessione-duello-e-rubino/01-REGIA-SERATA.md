@@ -285,7 +285,7 @@ gioca nella voce che l'esito ha scelto (§3). Prima di cominciare, una cosa da
 sapere dal tavolo: se al rito di `DEF-3` Thorik **ha donato** la deflessione o
 l'ha rifiutata, perché la prima frase di Aegis Fang cambia.
 
-1. Il box dell'incudine: il Rubino compare sul ferro, e nessuno l'ha portato.
+1. Il box dell'incudine: il Rubino compare sulla Corona, e nessuno l'ha portato.
 2. La pietra entra nell'incasso, la Corona tace: resta a +2 finché il Rubino
    non è speso.
 3. Aegis Fang si sveglia. La prima frase dell'ascia allo Stage 1 la dice il

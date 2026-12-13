@@ -12401,8 +12401,8 @@ intorno al re o verso la porta: un'azione standard, alla gittata di
 
 #### La Corona si completa, dopo l'uso
 
-Il Rubino è arrivato sull'incudine del 372 (il −1000) da solo, alla vittoria, e la Corona
-l'ha preso; ma finché non era speso era soltanto il motore del viaggio, e la
+Il Rubino è comparso da solo nell'incasso della Corona, all'incudine del 372 (il −1000), alla vittoria;
+ma finché non era speso era soltanto il motore del viaggio, e la
 Corona restava a +2 e muta («Il Viaggio a 1.000 Anni fa» Scena 12). Il viaggio lo spende: quel fuoco
 non torna. La pietra però resta nell'incasso, e **da quel momento la Corona è
 intera**.

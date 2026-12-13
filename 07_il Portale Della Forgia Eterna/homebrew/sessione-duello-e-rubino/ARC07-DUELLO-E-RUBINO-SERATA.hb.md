@@ -102,7 +102,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 **Le scene possibili, nell'ordine**
 
 - **Il duello, ripreso a metà** (cap. IV Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago combatte a −2.
-- **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sull'incudine e il torque del re.
+- **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sulla Corona e il torque del re.
 - **Il Rubino** (Scena 13): tre box di fila, senza tiri.
 - **Il salto** (Scena 13-bis, booklet VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui.
 - **Lo strappo** («Il Ritorno a Hammerfist» Scena 1): non stasera.
@@ -115,7 +115,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 4. La runa da +2 contro i draghi viene dal martello di Balvar, che ha legato il drago.
 5. Hald, nipote di Balvar, è sul camminamento est.
 6. Ogni ferita che Aegis Fang fa al drago, la Forgia la ricorda contro Fauci di Palude, nel 1372 (B4). Le altre no.
-7. Il Rubino non lo porta nessuno: compare sull'incudine.
+7. Il Rubino non lo porta nessuno: compare sulla Corona.
 
 **I luoghi**: mappa M7-B, in cap. III. I PG sono sul camminamento est, presso la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi. Sopra il cortile il drago gioca a 19,5 m; da dove riparte, regia §1. Il re è in L13, gli hobgoblin sulle scale, l'ariete al portone.
 
@@ -503,7 +503,7 @@ gioca nella voce che l'esito ha scelto (§3). Prima di cominciare, una cosa da
 sapere dal tavolo: se al rito di «La Resurrezione di Hella» Thorik **ha donato** la deflessione o
 l'ha rifiutata, perché la prima frase di Aegis Fang cambia.
 
-1. Il box dell'incudine: il Rubino compare sul ferro, e nessuno l'ha portato.
+1. Il box dell'incudine: il Rubino compare sulla Corona, e nessuno l'ha portato.
 2. La pietra entra nell'incasso, la Corona tace: resta a +2 finché il Rubino
    non è speso.
 3. Aegis Fang si sveglia. La prima frase dell'ascia allo Stage 1 la dice il
@@ -1630,18 +1630,19 @@ che l'incontro ha appena scelto.
 #### La scena, i primi tre momenti
 
 > ✏️ *Da dove viene il Rubino: **nessuno lo porta**. Appare
-> sull'incudine nel momento della vittoria, come se la Forgia l'avesse battuto da
+> incastonato sulla Corona di Thorik nel momento della vittoria,
+> come se la Forgia l'avesse battuto da
 > sola. Nessun nano del 372 sa spiegarlo, e nessuno ci prova: Thorgrim e Re
 > Thorek guardano come tutti gli altri. Se il tavolo chiede «chi l'ha messo lì?»,
 > la risposta vera è «nessuno», e il silenzio del cortile la conferma.*
 
 > **Read-aloud — l'incudine, e l'incasso che si chiude.** *L'altare
 > è un'incudine, e si vede: il piano è segnato da mille anni di martelli.
-> Intorno, il cortile è pieno di feriti. Nessuno l'ha toccata, eppure sul ferro,
-> dove un attimo fa non c'era niente, adesso c'è una pietra rossa grande come
+> Intorno, il cortile è pieno di feriti. Nessuno ha toccato la corona, eppure
+> nell'incasso che un attimo fa era vuoto adesso c'è una pietra rossa grande come
 > una noce, calda come se uscisse in quel momento dal fuoco. I nani più vicini
 > fanno un passo indietro, e nessuno spiega niente.
-> Tutti guardano la corona, e l'incasso vuoto si riempie. La pietra nuova non
+> Tutti guardano la corona, e l'incasso si è chiuso sulla pietra. La pietra nuova non
 > si mescola alla luce delle altre due: batte da sola, come un secondo cuore, e
 > tira verso un punto che nessuno nel cortile vede. Il metallo si scalda
 > contro la fronte, e non si raffredda.*

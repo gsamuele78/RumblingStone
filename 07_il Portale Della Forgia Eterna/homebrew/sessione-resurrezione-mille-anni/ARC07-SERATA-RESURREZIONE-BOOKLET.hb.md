@@ -7377,18 +7377,19 @@ che l'incontro ha appena scelto.
 #### La scena, i primi tre momenti
 
 > ✏️ *Da dove viene il Rubino: **nessuno lo porta**. Appare
-> sull'incudine nel momento della vittoria, come se la Forgia l'avesse battuto da
+> incastonato sulla Corona di Thorik nel momento della vittoria,
+> come se la Forgia l'avesse battuto da
 > sola. Nessun nano del 372 sa spiegarlo, e nessuno ci prova: Thorgrim e Re
 > Thorek guardano come tutti gli altri. Se il tavolo chiede «chi l'ha messo lì?»,
 > la risposta vera è «nessuno», e il silenzio del cortile la conferma.*
 
 > **Read-aloud — l'incudine, e l'incasso che si chiude.** *L'altare
 > è un'incudine, e si vede: il piano è segnato da mille anni di martelli.
-> Intorno, il cortile è pieno di feriti. Nessuno l'ha toccata, eppure sul ferro,
-> dove un attimo fa non c'era niente, adesso c'è una pietra rossa grande come
+> Intorno, il cortile è pieno di feriti. Nessuno ha toccato la corona, eppure
+> nell'incasso che un attimo fa era vuoto adesso c'è una pietra rossa grande come
 > una noce, calda come se uscisse in quel momento dal fuoco. I nani più vicini
 > fanno un passo indietro, e nessuno spiega niente.
-> Tutti guardano la corona, e l'incasso vuoto si riempie. La pietra nuova non
+> Tutti guardano la corona, e l'incasso si è chiuso sulla pietra. La pietra nuova non
 > si mescola alla luce delle altre due: batte da sola, come un secondo cuore, e
 > tira verso un punto che nessuno nel cortile vede. Il metallo si scalda
 > contro la fronte, e non si raffredda.*

@@ -7,7 +7,7 @@
 **Le scene possibili, nell'ordine**
 
 - **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago combatte a −2.
-- **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sull'incudine e il torque del re.
+- **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sulla Corona e il torque del re.
 - **Il Rubino** (Scena 13): tre box di fila, senza tiri.
 - **Il salto** (Scena 13-bis, booklet VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui `[CANONE — DM 2026-11-30]`.
 - **Lo strappo** (`DEF-5` Scena 1): non stasera.
@@ -20,7 +20,7 @@
 4. La runa da +2 contro i draghi viene dal martello di Balvar, che ha legato il drago.
 5. Hald, nipote di Balvar, è sul camminamento est.
 6. Ogni ferita che Aegis Fang fa al drago, la Forgia la ricorda contro Fauci di Palude, nel 1372 (B4). Le altre no `[CANONE — DM 2026-12-09, 17:49]`.
-7. Il Rubino non lo porta nessuno: compare sull'incudine.
+7. Il Rubino non lo porta nessuno: compare sulla Corona.
 
 **I luoghi**: mappa M7-B, in `../sessione-notte-e-alba/09-M7B-CORTILE.md`. I PG sono sul camminamento est, presso la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Sopra il cortile il drago gioca a 19,5 m; da dove riparte, regia §1. Il re è in L13, gli hobgoblin sulle scale, l'ariete al portone.
 
