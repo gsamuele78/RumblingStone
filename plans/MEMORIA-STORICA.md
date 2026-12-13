@@ -5699,7 +5699,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-225
 - **Temi:** corona aegis-fang interazioni-artefatti schede-artefatti registro-sblocchi r-225
 - **Origine:** richiesta di Jfs del 13/12/2026 alle 22:03 riportata dal coordinatore: separare le schede degli artefatti nello standard dei manuali.
-- **Decisione (Jfs):** Corona di Adamantio e Aegis Fang hanno una scheda giocatore e una DM con tutti i poteri attuali, senza cronologia; le interazioni stanno in un foglio a parte, «Interazioni tra artefatti», giocatore e DM, con la sezione «Solo DM». I pezzi tolti dalle schede stanno nei «Registri degli sblocchi» delle schede DM.
+- **Testo:** Decisione di Jfs: Corona di Adamantio e Aegis Fang hanno una scheda giocatore e una DM con tutti i poteri attuali, senza cronologia; le interazioni stanno in un foglio a parte, «Interazioni tra artefatti», giocatore e DM, con la sezione «Solo DM». I pezzi tolti dalle schede stanno nei «Registri degli sblocchi» delle schede DM.
 - **Scelta di lavoro:** dove il ramo e il madre divergono vince HEAD. Bane e Dragondoom si sommano solo contro i draghi. Nella Corona giocatore il titolo «Protezione» dice +2, netto +1 alla CA.
 - **Verifica:** controllo voci 1255 frasi, 0 mancanti; `test_versioni_artefatti` 6 passati.
 - **Solo qui:** il foglio Interazioni non ha versione propria nel registro delle versioni.
