@@ -5673,7 +5673,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **ADR:** —
 - **Temi:** corona aegis-fang schede-artefatti tema-html quaternita radici-della-memoria registro-rituali ritornante richiamo-ancestrale aura r-225
 - **Origine:** messaggio di Jfs del 13/12/2026 (10:11) riportato dal coordinatore: lo stile della Corona e di Aegis Fang sembrava diverso dalle versioni date ai giocatori, e nelle schede generate mancavano dei pezzi.
-- **Numero:** provvisorio. MS-0470 è presa da #893 e #894; se una delle due cambia, questa si rinumera.
+- **Numero:** MS-0471, dopo la MS-0470 della #894 (unita sul ramo di gruppo, 280f7a7dc).
 - **Misura:** il tema HTML è lo stesso dal 25/09 (CSS `be9176e1` nella Corona, `20bc5b14` in Aegis S0). Il 30/11 le schede date ai giocatori erano `corona · S2 · r6` e `aegis · S0 · r8` con quel tema, rese con Chrome headless. La differenza che Jfs vede viene dal contenuto: sezioni tolte da #890 e riquadri nuovi.
 - **Decisione (Jfs):** l'Aura la prima volta dura fino all'alba del 1372; Ritornante nella scheda giocatore: «torna appena prima del tuo turno successivo; la riprendi con un'azione gratuita»; Quaternità e Radici della Memoria restano solo nelle pagine DM di Tordek e del Ring.
 - **Testo:** ripristinati verbatim dalla versione del 30/11: Richiamo Ancestrale «(disarmato, l'ascia ti torna in mano da 30 m)» in Aegis S1 (giocatore e DM); il riquadro DM «Il Rituale 3, già deciso» in `03_Corona_3_Gemme_DM.html`. Corona giocatore: Quaternità e Radici (C2), Registro con Rituali 1-3 e Smeraldo acceso 2026-07-31 (C7) e il guardiano del Nodo (C8) tornano come erano, in attesa di Jfs. Versioni: Corona S3 r19, Aegis S1 r17.
