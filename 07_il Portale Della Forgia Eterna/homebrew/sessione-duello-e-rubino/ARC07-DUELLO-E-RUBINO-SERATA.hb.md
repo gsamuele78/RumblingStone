@@ -654,7 +654,7 @@ Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora no
 > L'odore arriva prima di lui: palude, ferro, e qualcosa che corrode.
 > Nel cortile interno, Re Thorek stringe Frostcleaver con due mani, e alza gli occhi.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il duello è lo scontro che vale di più della notte: alla fine gli eroi dovrebbero avere i PX del 14°, e lo prendono al primo riposo.
+**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il duello è lo scontro che vale di più della notte: alla fine gli eroi dovrebbero avere i PX del 14°, e lo prendono nel Salto, che vale una notte di sonno (capitolo VII).
 
 <!-- pagina: una-colonna -->
 ### C.3 · Il duello in tre scambi (Scena 11)
@@ -2177,15 +2177,16 @@ Prima delle tre battute si legge il box della forgia e del vento; dopo la
 terza, quello della voce nella valle.
 
 > **Read-aloud — l'incudine: la forgia e il vento.** *Il cielo
-> sopra il cortile è vuoto. Poi, dal cuore della montagna, sale un colpo di
-> martello, e dietro un altro, e un altro ancora: forte, deciso, a tempo, come
-> se laggiù qualcuno avesse ripreso un lavoro lasciato a metà. Dalla fortezza
+> sopra il cortile è vuoto. Poi, dal cuore della montagna, sale il colpo di un
+> martello sull'incudine, e dietro un altro, e un altro ancora: forte, deciso,
+> a tempo, possente, come se laggiù un fabbro avesse ripreso un lavoro lasciato
+> a metà. Dalla fortezza
 > si alza un vento caldo, fortissimo, che soffia verso fuori, oltre le mura.
 > Nella luce rossa della corona soffia sempre più forte.*
 
 > **Read-aloud — l'incudine, 1 di 3: la profezia compiuta.** *Il vento
-> soffia ancora verso la valle, e Hammerfist regge. All'incudine il Rubino ha
-> preso la luce; adesso, sulla fronte di Thorik, la dà: calda come sangue, e
+> soffia ancora verso la valle, e Hammerfist regge. Sulla fronte di Thorik il
+> Rubino ha preso la luce del rito, e adesso la dà: calda come sangue, e
 > non si abbassa. Un nano vicino alla forgia si toglie l'elmo e non sa perché.*
 
 > **Read-aloud (Salvatore) — l'incudine, 2 di 3: il canto.** *Poi la pietra
@@ -2197,7 +2198,7 @@ terza, quello della voce nella valle.
 > uno, come si tiene una cosa che servirà.*
 
 > **Read-aloud — l'incudine, 3 di 3: la voce.** *Sentite tutti il
-> rumore di una incudine echeggare nell'aria. Poi una voce, come una campana
+> rumore dell'incudine echeggiare nell'aria. Poi una voce, come una campana
 > che batte una volta sola: «Ben fatto, figli miei. Avete salvato la fortezza
 > come doveva accadere. Avete chiuso il cerchio. Questo ferro l'ho messo io
 > sul fuoco, e stamattina l'avete battuto voi, davanti a tutti. Quello che è
@@ -2298,12 +2299,12 @@ gemma prima del passo 8.
 
 
 > **Read-aloud — la caduta, 1 di 3: la piena.** *La gemma al
-> centro della corona si materializza iniziando a pulsare. Prima viene il
+> centro della corona comincia a pulsare. Prima viene il
 > caldo ardente, sulla faccia, come quando si apre la bocca di una fornace.
 > Dopo un attimo la luce della gemma esce dalla corona di Thorik, riempie il
 > cortile fino ai merli, rossa, e dentro quella luce i vostri piedi non
 > toccano più la terra. Poi la montagna trema dalle radici, e la luce e la sua
-> forza ardente vi ingloba tutti e quattro. Vi porta con sé in alto come una
+> forza ardente vi inglobano tutti e quattro. Vi porta con sé in alto come una
 > piena di un fiume tempestoso porta senza indugio i suoi tronchi. Vedete gli
 > alberi del bosco a est che si coricano tutti dalla stessa parte, come l'erba
 > investita da una folata di fortissimo vento. Sotto di voi ottocento nani
@@ -2311,8 +2312,8 @@ gemma prima del passo 8.
 > bianche di Hammerfist.*
 
 > **Read-aloud — la caduta, 2 di 3: la fortezza che cresce.** *Poi
-> sospinti più in alto di ogni cima inizia a cambiare il tempo attorno a
-> voi. Il sole attraversa il cielo in un respiro, e torna, e torna ancora,
+> la luce vi spinge più in alto di ogni cima, e il tempo comincia a cambiare
+> attorno a voi. Il sole attraversa il cielo in un respiro, e torna, e torna ancora,
 > finché giorno e notte battono come un martello sull'incudine, troppo svelti
 > per contarli. Sotto, Hammerfist non sta ferma. Nascono nani, imbiancano,
 > scendono nella pietra, e i nipoti dei loro nipoti sono già vecchi. Una torre
@@ -2411,7 +2412,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 La battaglia è finita, e Hammerfist conta. Conta i morti sulle mura e i vivi nelle miniere, le asce che non torneranno alla rastrelliera, il sangue del drago sul selciato del cortile o la sua ombra che se ne va. Niente di questo resta nel 372. Le ferite che gli eroi hanno dato attraversano mille anni e tornano ad aspettarli; i nomi che hanno salvato tornano scolpiti; e chi hanno lasciato andare, o umiliato, o risparmiato, se li ricorda.
 
-> **Read-aloud — da leggere ai giocatori, a fine serata.** *Il fumo della battaglia sale piano sopra le mura, e il sole lo attraversa.
+> **Read-aloud — l'epilogo del 372, non stasera: la serata si chiude sul Salto.** *Il fumo della battaglia sale piano sopra le mura, e il sole lo attraversa.
 > Nel cortile qualcuno chiama un nome, e nessuno risponde. Poi un altro nome,
 > e qualcuno, da lontano, risponde.
 > I vecchi risalgono dalle miniere con i bambini per mano, e si fermano
@@ -2421,7 +2422,7 @@ La battaglia è finita, e Hammerfist conta. Conta i morti sulle mura e i vivi ne
 > profezia brillano come appena tagliate.
 > Mille anni sono tanti. La pietra, però, ha buona memoria.*
 
-**Il livello degli eroi.** Dopo il primo riposo gli eroi dovrebbero essere al 14° livello. Si sale un livello alla volta, come vuole la regola 3.5.
+**Il livello degli eroi.** Dopo il Salto gli eroi sono al 14° livello: il Salto vale una notte di sonno. Si sale un livello alla volta, come vuole la regola 3.5.
 
 ## Ponte meccanico P5 (duello con Skullcrusher, ≈372 DR) → ARC-08 (Fauci di Palude, 1372 DR)
 
