@@ -402,7 +402,7 @@ c'è solo il filo, e nessuna azione `[CANONE — DM 2026-11-30]`.
 > **Read-aloud (Salvatore lead) — lo strappo, il filo.** *Il rosso vi stringe in
 > un filo tirato attraverso mille anni, e non fa male: è una vertigine calda, in
 > cui le cose accadono al contrario. Il drago risale in cielo, il generale si
-> rialza dalla polvere, le mura anneriscono di secoli in pochi battiti, e un re
+> rialza dalla polvere, e un re
 > torna polvere mentre la sua stirpe arriva fino a un altro re, steso su una
 > pietra. Poi fumo, e il rombo di una battaglia. Siete tornati, e siete tornati
 > nel momento peggiore.*
