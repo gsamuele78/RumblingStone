@@ -61,6 +61,12 @@
       "ruolo": "preparazione"
     },
     {
+      "title": "II-bis · Chi c'è stanotte: i cattivi, le schede, le mappe",
+      "file": "../sessione-notte-e-alba/02-CHI-CE-STANOTTE.md",
+      "tag": "dm",
+      "quando": "prima di giocare: i cattivi uno per uno"
+    },
+    {
       "title": "III · La mappa del duello: M7-B",
       "file": "../sessione-notte-e-alba/09-M7B-CORTILE.md",
       "tag": "dm",
@@ -135,6 +141,13 @@
       ],
       "quando": "quando serve un numero o un oggetto: il tesoro del beat, cosa cambia al tavolo con il Vecchio, il re, Brynja e il congegno degli argani, le wyvern",
       "ruolo": "riferimento"
+    },
+    {
+      "title": "Appendice: le terre di Hammerfist, ≈372 DR",
+      "file": "../sessione-notte-e-alba/98-APPENDICE-TERRE-DI-HAMMERFIST.md",
+      "tag": "dm",
+      "ruolo": "riferimento",
+      "quando": "quando serve il contesto della regione"
     }
   ],
   "fregio": "../../../docs/assets/fregi/fregio-arco-07-forgia.svg",
