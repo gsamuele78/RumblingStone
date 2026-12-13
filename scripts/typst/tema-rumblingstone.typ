@@ -375,6 +375,9 @@
 // `sezione`: il titolo della sezione in cui la tabella è citata. Un float sale
 // in cima alla pagina e può finire sopra il suo titolo, o nella pagina dopo;
 // scavalcando porta con sé una riga che dice a quale sezione appartiene.
+// Ogni cella non si spezza fra due pagine: una riga tagliata lasciava in testa
+// alla pagina dopo il solo pezzo di coda di una cella, senza intestazione
+// (p. 67 del duello). La riga intera passa alla pagina successiva.
 #let tabella(n, pagina: false, larga: auto, sezione: none, ..celle) = {
   let griglia = table(
     columns: n,
@@ -382,7 +385,7 @@
     inset: (x: 6pt, y: 4.5pt),
     fill: (_, row) => if row == 0 { seppia.lighten(60%) }
                       else if calc.odd(row) { boxLato } else { none },
-    ..celle
+    ..celle.pos().map(c => table.cell(breakable: false, c))
   )
   let corpo = block(breakable: true, griglia)
   // `clearance` 18pt, non 10: con 10 la riga della `sezione` di un float in

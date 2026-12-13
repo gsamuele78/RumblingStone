@@ -516,6 +516,16 @@ def e_griglia_mappa(blocco: list[str], titolo: str = "") -> bool:
     return fitte >= 3
 
 
+def _mappa_a_pagina_dopo(righe: list[str], i: int, base: Path) -> bool:
+    """La prima riga non vuota da `i` è una mappa verticale, quindi su pagina A4."""
+    while i < len(righe) and not righe[i].strip():
+        i += 1
+    if i >= len(righe):
+        return False
+    m = _IMG.fullmatch(righe[i].strip())
+    return bool(m) and e_mappa(m.group(1), m.group(2)) and not _orizzontale(base / m.group(2))
+
+
 def e_mappa(alt: str, src: str) -> bool:
     """Un'immagine è una mappa se sta in `Mappe/`, se è un render di mappa o se lo dice l'alt."""
     return bool(re.search(r"(^|/)Mappe/|_map\d|\bmapp[ae]\b|\bpianta\b", f"{src} {alt}", re.I))
@@ -629,7 +639,14 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 # direbbe il contrario
                 forza_tabella = "true" if d.group(1).endswith("larga") else "false"
             elif d.group(1) == "nuova-pagina":
-                out.append("#pagebreak(weak: true)")
+                # Una mappa a pagina intera che segue la direttiva apre la sua
+                # pagina A4 DA QUI, e si porta dietro il titolo e il testo che
+                # la precedono: un pagebreak li lasciava soli su una pagina,
+                # con la mappa sulla successiva (M7-H, passo 3, p. 52).
+                if not aperte and base is not None and _mappa_a_pagina_dopo(righe, i + 1, base):
+                    _su_a4("una mappa dopo «nuova pagina»")
+                else:
+                    out.append("#pagebreak(weak: true)")
             elif d.group(1) == "/pagina":
                 if aperte:
                     out.append("]")
@@ -791,6 +808,10 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 "#capolettera(" + json.dumps(testo[0], ensure_ascii=False)
                 + ", [" + testo[1:] + "])"
             )
+    # Il fregio di fine capitolo, lasciato in coda, finiva da solo in una pagina
+    # (p. 68 del duello): una pagina con il solo ornamento non si stampa.
+    while out and (not out[-1].strip() or out[-1] == "#fregio()"):
+        out.pop()
     # Una pagina a una colonna lasciata aperta chiude col capitolo: Typst
     # altrimenti muore con «unclosed delimiter» in fondo al volume.
     out.extend("]" * aperte)
