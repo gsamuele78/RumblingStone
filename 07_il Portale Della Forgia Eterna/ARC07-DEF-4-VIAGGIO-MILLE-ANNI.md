@@ -5233,8 +5233,7 @@ D10, il cavo ancorato alla gru B10; argano 2 in T-V 9-11 con B2 in U10,
 ancorato alla gru W10; argano 3 in N-P 14-16 con B3 in O15, ancorato
 all'anello del selciato M15. I balestrieri stanno sul camminamento nord.
 Il pozzo T8 è sul lato est, accanto all'argano 2, e sopra la cisterna
-(Scena 11). Le posizioni vengono dalla mappa
-<!-- apparato -->`Immagini/mappa-argani-m7b.png`<!-- /apparato -->.<!-- apparato -->`[INFERRED — Gli argani, le baliste e il re stanno dove li mette la mappa?; base: griglia M7-B e lavagna del 30/11, che ha un altro sistema di coordinate]`<!-- /apparato -->
+(Scena 11). Le posizioni vengono dalla mappa M7-B<!-- apparato --> (`Immagini/mappa-argani-m7b.png`)<!-- /apparato -->.<!-- apparato -->`[INFERRED — Gli argani, le baliste e il re stanno dove li mette la mappa?; base: griglia M7-B e lavagna del 30/11, che ha un altro sistema di coordinate]`<!-- /apparato -->
 Tre baliste con il rampino agganciano il drago quando picchia
 sul re. Agganciato, il drago non sale oltre il tetto dei cavi: parte dai 19,5 m
 della lavagna e scende di 6,5 m per ogni argano vinto, quindi a 13 m con uno,
@@ -5354,8 +5353,7 @@ vicino al pozzo T8 ricorda la cisterna sotto (Scena 11). Il
 salto dei PG e quello che possono fare in quota stanno nella Scena 11, «PG che
 volano o saltano»; la fonte è lo
 specchietto<!-- apparato --> `plans/esperimenti/tattica-re-r173-2026-12-05/SPECCHIETTO-ARTEFATTI-E-SALTO.md`<!-- /apparato -->.
-La mappa degli argani su M7-B è
-<!-- apparato -->`Immagini/mappa-argani-m7b.png`<!-- /apparato -->, e non è ancora nell'atlante.
+Gli argani stanno sulla mappa M7-B<!-- apparato --> (`Immagini/mappa-argani-m7b.png`, non ancora nell'atlante)<!-- /apparato -->.
 
 **Le card aperte di A.5.** Fino alla scelta del DM vale la colonna «Regola
 attuale». Ogni card ha la sua marca nel punto indicato.
