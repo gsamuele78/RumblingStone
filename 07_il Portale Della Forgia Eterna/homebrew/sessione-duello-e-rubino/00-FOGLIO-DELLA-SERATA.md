@@ -6,7 +6,7 @@
 
 **Le scene possibili, nell'ordine**
 
-- **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago combatte a −2.
+- **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago ha −2.
 - **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sulla Corona e il torque del re.
 - **Il Rubino** (Scena 13): forgia, tre box, voce: l'orda fugge.
 - **Il salto** (Scena 13-bis, capitolo VII): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui `[CANONE — DM 2026-11-30]`.

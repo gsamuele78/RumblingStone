@@ -168,7 +168,7 @@ riga «Il primo turno del drago» del §1.
 
 **1 · Le soglie, con Balvar morto.** Balvar è morto nel fuoco
 `[CANONE GIOCATO 2026-11-20]`: la Catena regge, perché le rune sopravvivono al
-runaio, ma il drago combatte a **−2** `[CANONE — DM 2026-11-27, serata-30-11 n. 7]`.
+runaio, ma il drago ha **−2 a tutto** (tiri per colpire, CA, tiri salvezza e prove) `[CANONE — DM 2026-11-27, serata-30-11 n. 7]`.
 La soglia di fuga resta **112 pf**, un terzo di 337: da 230 ne restano **118**
 da perdere `[CANONE — DM 2026-12-12, 17:32]` <!-- storico -->(fino al 2026-12-12: a metà dei pf, circa 168)<!-- /storico -->.
 Alla soglia vengono la prima paura, il drago fermo in aria per un round senza

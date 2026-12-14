@@ -708,7 +708,7 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde (B10, W10) e arg
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
 @mark 3 ; G16 ; Tordek
-@mark 4 ; L17 ; Re Thorek I (8 pf se la Scena 10 è andata male)
+@mark 4 ; L17 ; Re Thorek I (parte in L17, al corno avanza in L13; 8 pf se la Scena 10 è andata male)
 @mark 5 ; Q16 ; Artemis
 @mark 6 ; T16 ; Hella, con Durik accanto
 @mark 7 ; C5 ; La fucina originale, accesa da stanotte

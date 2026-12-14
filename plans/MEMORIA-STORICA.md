@@ -5704,3 +5704,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** controllo voci 1255 frasi, 0 mancanti; `test_versioni_artefatti` 6 passati.
 - **Solo qui:** il foglio Interazioni non ha versione propria nel registro delle versioni.
 - **Questioni aperte (card):** Bastione 140 o 14 m³; la Ghianda in Interazioni giocatore; la durata del +4 dell'Aura; l'azione dei poteri indicati senza azione.
+
+### MS-0474 · 2026-12-14 · R-225: rilettura del booklet con un modello più forte e distanza dalle AP
+
+- **Data:** 2026-12-14
+- **PR:** #895
+- **ADR:** —
+- **Nodo:** R-225
+- **Temi:** booklet duello rilettura-modello-forte distanza-ap misura-stampa r-225
+- **Origine:** richieste di Jfs del 14/12/2026 alle 07:47 e 08:07 (rileggere con un modello più forte se la misura migliora, scrivere il metodo, misurare la distanza da Paizo e Wizards), con la deroga alla soglia di quota delle 08:03.
+- **Testo:** Riordino dei capitoli scelto da Jfs, tetti di misura_stampa dichiarati (Duello 31, Notte e Alba 69, Serata 56, Mille anni 54). Lettore a freddo con modello opus sul testo estratto (101 pagine): 43 difetti, 3 bloccanti e 40 fastidi. Corretti i tre bloccanti: il drago ha −2 a tutto dopo la morte di Balvar, la soglia di fuga è 112 pf, la legenda M7-B del re. Scheda Scena 11 a 720 parole, foglio della serata a 520. Metodo e tabella della distanza dalle AP in `plans/esperimenti/rilettura-modello-forte-duello-2026-12-14/METODO-E-DISTANZA-AP.md`.
+- **Verifica:** `test_misure_in_prova` 16 passati; `misura_stampa --check` del Duello verde sui tetti (101 pagine, corpo 10,0, 0 sotto 7 pt); `misura_distanza_pagine` identica prima e dopo.
+- **Solo qui:** il miglioramento misurato vale per i tre bloccanti; manca una seconda lettura che lo dimostri sul resto.
+- **Questioni aperte:** 40 fastidi (livello 14° detto in più modi, rimandi «p. 67-bis» e «del master», «attraverso la Catena»); tagli di schede duplicate e di pagine su PNG fuori scena, che sono di Jfs.
