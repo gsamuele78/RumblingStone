@@ -61,14 +61,9 @@
       "ruolo": "preparazione"
     },
     {
-      "title": "III · La mappa del duello: M7-B",
-      "file": "../sessione-notte-e-alba/09-M7B-CORTILE.md",
-      "tag": "dm",
-      "quando": "il cortile del duello, quando qualcuno scende dal camminamento",
-      "ruolo": "gioco"
-    },
-    {
-      "title": "IV · Il duello con Skullcrusher",
+      "title": "III · Il duello con Skullcrusher",
+      "apertura": "apertura-II.md",
+      "chiusura": "chiusura-II.md",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -83,7 +78,15 @@
       "scena": 11
     },
     {
+      "title": "IV · La mappa del duello: M7-B",
+      "file": "../sessione-notte-e-alba/09-M7B-CORTILE.md",
+      "tag": "dm",
+      "quando": "il cortile del duello, quando qualcuno scende dal camminamento",
+      "ruolo": "gioco"
+    },
+    {
       "title": "V · Il Rituale della Forgia Eterna",
+      "apertura": "apertura-VI.md",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -95,6 +98,8 @@
     },
     {
       "title": "VI · Il Rubino e il salto",
+      "apertura": "apertura-VII.md",
+      "chiusura": "chiusura-VII.md",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
@@ -107,6 +112,7 @@
     },
     {
       "title": "VII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude",
+      "apertura": "apertura-VIII.md",
       "file": "../../PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md",
       "tag": "dm",
       "quando": "durante il duello si segnano le ferite; a fine duello l'esito diventa la ferita di Fauci di Palude",
@@ -124,11 +130,36 @@
       "ruolo": "fuori-serata"
     },
     {
+      "title": "IX · Il ritorno: l'arrivo a Hammerfist, 1372",
+      "file": "07-IL-RITORNO-A-HAMMERFIST-1372.md",
+      "tag": "dm",
+      "quando": "nella serata dopo le tre coi pregen: la consegna dei nani, l'arrivo, il riposo, il pegno di Artemis",
+      "ruolo": "fuori-serata"
+    },
+    {
+      "title": "IX-bis · Lo strappo fra le ere (il box d'arrivo)",
+      "file": "../../ARC07-DEF-5-RITORNO-HAMMERFIST.md",
+      "tag": "dm",
+      "sezioni": [
+        "SCENA 1 —"
+      ],
+      "quando": "il box che si legge all'arrivo, quando i giocatori lasciano i nani",
+      "ruolo": "fuori-serata"
+    },
+    {
+      "title": "Appendice: le terre di Hammerfist, ≈372 DR",
+      "file": "../sessione-notte-e-alba/98-APPENDICE-TERRE-DI-HAMMERFIST.md",
+      "tag": "dm",
+      "ruolo": "riferimento",
+      "quando": "quando serve il contesto della regione"
+    },
+    {
       "title": "Appendice: tesoro, i numeri del drago, le wyvern",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
       "sezioni": [
         "B. Tesoro",
+        "A.1 ·",
         "A.1-ter",
         "A.5",
         "A.6"
@@ -205,6 +236,11 @@
       "nota": "il riquadro del Vecchio sta nel capitolo del duello: senza, chi_si_incontra copiava il riquadro dell'Adulto (A.1, GS 14), il primo «Skullcrusher» del master"
     },
     {
+      "titolo": "^A\\.1 ·",
+      "ruolo": "riferimento",
+      "nota": "la scheda dell'Adulto, per un gruppo più debole o di tre PG: stasera si usa il Vecchio (A.1-bis, nel capitolo del duello)"
+    },
+    {
       "titolo": "^A\\.1-ter",
       "ruolo": "riferimento"
     },
@@ -217,5 +253,8 @@
       "titolo": "^[IVX]+ · La cassetta del DM",
       "ruolo": "preparazione"
     }
-  ]
+  ],
+  "appendice_mappe": true,
+  "appendice_mappe_prima_di": "Appendice: le terre di Hammerfist, ≈372 DR",
+  "appendice_creature": false
 }

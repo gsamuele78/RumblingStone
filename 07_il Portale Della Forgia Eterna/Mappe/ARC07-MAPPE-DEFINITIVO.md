@@ -678,10 +678,10 @@ Skullcrusher entra dall'alto sul cortile interno → M7-B.
  Nord in alto, la montagna. Skullcrusher entra da V1 (~45 m) e picchia. PG dalla riga 16.
 ════════════════════════════════════════════════════════════════════════
 COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
-01    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️⚫☁️☁️   Skullcrusher in quota, circa 45 m (V1)
+01    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️⚫☁️☁️   Skullcrusher in quota, circa 45 m (V1), 230 pf
 02    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️   zona aerea: serve volo o gittata
 03    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️
-04    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🗼🔔🏰🏰🏰🏰   mura +4,5 m · O-P porta alla montagna · S torre nord, T campane
+04    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🗼🔔🏰🏰🏰🏰   mura 10 m, camminamento +4,5 m · O-P porta alla montagna · S torre nord, T campane
 05    🏰⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫🟫🟫🏰   B-E fucina originale (C-D forgia) · L-M la statua del re
 06    🏰⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🟫🟫🏰   macerie: copertura +4 CA
 07    🏰🟫⚒🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰   C l'incudine del rito (Scena 12)
@@ -693,22 +693,22 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 13    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
 14    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜💀💀💀🟫🟫🟫🟫🟫🟫🟫🏰
 15    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜💀🏗💀🟫🟫🟫🟫🟫🟫🟫🏰   M15 anello nel selciato: ancora del cavo dell'argano 3
-16    🏰🟫🟫🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜💀💀💀🔵🟫🟫🔵🔵🟫🟫🏰   i 4 PG
+16    🏰🟫🟫🔵🟫🟫🟫🟫🟫🟫🟫⬜⬜💀💀💀🔵🟫🟫🔵🔵🟫🟫🏰   i 4 PG
 17    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🔵⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜🏰   Re Thorek I, alle spalle dei PG
-18    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
+18    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🗼   D18 Tordek sul camminamento (@mark 3) · L-M porta principale (la targa) · W postierla · X torre est (15 m)
 ════════════════════════════════════════════════════════════════════════
 LEGENDA · ☁️ zona aerea (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
 principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
-🏰 mura e camminamenti (+4,5 m, arcieri nani) · 🔵 PG e Re Thorek I ·
+🏰 mura alte 10 m, camminamenti a +4,5 m (arcieri nani) · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde (B10, W10) e argano (D10, U10, O15: la balista sta accanto) · 💀 fossa coperta di assi (argano sotto) · 🔵 Durik in U16 (segnalino 11) · 🗼 torri · 🔔 campane.
 @north N
-@mark 1 ; V1 ; Skullcrusher (quota ~45 m)
+@mark 1 ; V1 ; Skullcrusher (quota ~45 m, 230 pf recuperati)
 @mark 2 ; D16 ; Thorik
-@mark 3 ; G16 ; Tordek
-@mark 4 ; L17 ; Re Thorek I (8 pf se la Scena 10 è andata male)
+@mark 3 ; D18 ; Tordek, sul camminamento accanto a Thorik (sale da G16 in 3 round suoi)
+@mark 4 ; L17 ; Re Thorek I (123 pf su 143, un attacco del drago subito prima; parte in L17, al corno avanza in L13)
 @mark 5 ; Q16 ; Artemis
 @mark 6 ; T16 ; Hella, con Durik accanto
 @mark 7 ; C5 ; La fucina originale, accesa da stanotte
@@ -730,8 +730,9 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde (B10, W10) e arg
   sud si guarda giù: la spianata degli arieti 20 m più in basso, nuda, e oltre
   il ciglio la piana, 100 m sotto, con le tende fino all'orizzonte.
 - **Terreno & altitudini**: **zona aerea** ☁️ (righe 01-03, quota; il drago vi resta:
-  serve **volo o gittata**); **camminamenti +4,5 m** 🏰 (arcieri nani, copertura e
-  altezza); **macerie** 🪨 (copertura +4 CA) al suolo; **impronta d'atterraggio** ⚔
+  serve **volo o gittata**); **mura alte 10 m** 🏰 con **camminamenti a +4,5 m** sul
+  cortile (arcieri nani, copertura e altezza); **torre nord +20 m** sopra il cortile (S04),
+  **torre est 15 m** (X18, d'angolo); **macerie** 🪨 (copertura +4 CA) al suolo; **impronta d'atterraggio** ⚔
   (dove il drago Enorme si posa se scende).
 - **Cosa c'è nel cortile** (la tabella «IL CORTILE» della Scena 11, sulla
   griglia dal 2026-10-08, lotto D28): la **fucina originale** a B-E05, con la
@@ -750,11 +751,12 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde (B10, W10) e arg
   ARC-08 (D46), ingrandito nei secoli; la statua del re è la **statua del Re
   Antenato** di H3-1, e il tunnel di fuga dietro di lei viene scavato dopo il
   372. La griglia del 1372 è H3-1 (`08_.../Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`).
-- **Posizioni iniziali**: PG a riga 16 (Thorik D16, Tordek G16, Artemis Q16, Hella
-  T16, con Durik accanto a U16); **Re Thorek I** alle loro spalle, a L17.
-  Sono le posizioni di riferimento: le sceglie il tavolo, e se non le sceglie
-  sfalsale su due righe, perché una linea di 30 m lungo la riga 16 li prende tutti.
-  Skullcrusher a V1, quota ~45 m: il soffio è una linea
+- **Posizioni iniziali** (canone, DM 2026-12-14): Thorik D16, Artemis Q16, Hella T16
+  con Durik U16, come nell'immagine M7-B; **Tordek** parte sul camminamento accanto a
+  Thorik, D18, con tre round suoi per arrivarci da G16 (3 caselle: è la salita al
+  muro, non la distanza). **Re Thorek I** alle spalle dei PG, a L17, con 123 pf su 143
+  (un attacco del drago subito prima). Skullcrusher a V1, quota ~45 m, con 230 pf
+  recuperati: il soffio è una linea
   di 30 m, quindi al round 1 prima scende entro 30 m dai PG (movimento), poi
   soffia (azione standard). Le 2 wyvern di scorta (W2, X2) entrano dal round 2
   (Scena 11, sidebar di scala). I Treant dell'alba, se uno viene richiamato,
@@ -765,7 +767,7 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde (B10, W10) e arg
   ferita inferta qui si riporta su **Fauci di Palude** nel 1372 (carry-over B4).
 - **Tattiche PG**: **costringerlo giù** — Artemis in volo lo tormenta, **Aegis Fang
   scagliata** (cicatrice d'ala → B4), tiri dai camminamenti; oppure colpirlo
-  dall'alto. Proteggere Re Thorek I (se la Scena 10 chiude con 0-1 successi, è a 8 pf). 3 esiti aperti.
+  dall'alto. Proteggere Re Thorek I (parte a 123 pf su 143). 3 esiti aperti.
 - **Evoluzione**: alla vittoria il **Rubino si accende** (D5/D16) → ritorno (CM-1/DEF-5).
 - **Riferimento**: DEF-4 Scena 11 (+ carry-over B4).
 

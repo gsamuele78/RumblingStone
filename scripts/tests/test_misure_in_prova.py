@@ -153,7 +153,7 @@ class TestSchedaDaTavolo(unittest.TestCase):
         self.assertNotIn("senza-scheda", serata)
         self.assertEqual(serata.count("| **Dove** | La tenda |"), 2)
         intero = leggi_per_la_stampa(master, {})
-        self.assertEqual(intero.count("**In tre righe**"), 6)
+        self.assertEqual(intero.count("**In tre righe**"), 9)  # R-225: tre scene del duello e del ritorno hanno ora la loro
         self.assertNotIn("senza-scheda", intero)
 
 

@@ -116,7 +116,7 @@ Il campo ha un fuori e un centro. Fuori stanno i clan degli orchi, una quindicin
 - **La tenda del comando** è un padiglione a tre pali, lungo quanto una sala di locanda (misure sulla M7-C). Dentro ci sono Zog'tar e le sue quattro guardie, Balvar sul suo sgabello e il sacerdote dell'orda su una stuoia dietro il seggio. Fuori dal telo, dalla parte del campo, siede l'araldo Grask con il corno.
 - **Quattro posti di guardia** agli angoli, GP1-GP4 (M7-A). La tenda del generale si riconosce perché è l'unico posto dove le pattuglie non passano (Osservare CD 18).
 - **Di notte** ogni fuoco fa luce fioca per 3 m. Per passare fra le tende, chi è invisibile tira Muoversi Silenziosamente CD 20, chi non lo è Nascondersi CD 22 (Scena 6).
-- **Chi c'è nell'orda** (Appendice A.6 del master): orchi in bande e in ronde, squadroni di hobgoblin che mandano un corridore, vedette goblin, cavalieri goblin sui worg, una quindicina di sciamani orchi, e all'alba due wyvern di scorta al drago.
+- **Chi c'è nell'orda**: orchi in bande e in ronde, squadroni di hobgoblin che mandano un corridore, vedette goblin, cavalieri goblin sui worg, una quindicina di sciamani orchi, e all'alba due wyvern di scorta al drago.
 
 ⚠️ **Nel 372 l'orda non è la Mano Rossa** `[CANONE — DM 2026-10-07, Q26]`. Ne è l'antenata, e un oggetto della Mano Rossa del 1372, qui, non lo riconosce nessuno.
 
@@ -130,7 +130,7 @@ Il campo ha un fuori e un centro. Fuori stanno i clan degli orchi, una quindicin
 
 ## Chi conta, nell'ordine in cui entra
 
-Chi si incontra a Hammerfist stanotte, nell'ordine in cui lo si incontra: da dove viene, che cosa vuole quando gli eroi non ci sono, e la porta che lascia aperta. Le schede d'entrata stanno nelle scene; chi combatte ha le statistiche nell'Appendice A del master.
+Chi si incontra a Hammerfist stanotte, nell'ordine in cui lo si incontra: da dove viene, che cosa vuole quando gli eroi non ci sono, e la porta che lascia aperta. Le schede d'entrata stanno nelle scene; chi combatte ha la sua scheda nella scena.
 
 **Durin Rocciadura** (nano, guerriero 6; Scena 2). Il veterano della pattuglia del bosco a est delle mura. Sta davanti ai suoi sei e ha paura: si vede da come tiene l'ascia troppo stretta. Vuole riportarli a casa tutti, e intanto fa il suo lavoro. Quando è teso gli scappa la voce in alto, e ride un attimo prima di dire una cosa seria. Conosce il bosco e ha visto il campo da lontano; degli eroi non sa niente finché non vede la Corona o sente il tuono. Di notte è lui alla postierla, e un esiliato lo riconosce. *Aggancio: se il consiglio dà agli eroi la fiducia piena, è lui a dire a Gunnvor chi sono; se gli eroi portano Balvar alla postierla, lo lascia entrare solo se uno di loro garantisce per lui (Diplomazia CD 20).*
 
@@ -170,13 +170,13 @@ Quasi tutto ciò che conta stanotte sta in cose che gli eroi conoscono già nell
 
 **Il Torque di Thorek I.** Oro vecchio, ritorto come una corda, consumato liscio dove la barba lo sfrega da cent'anni. Un re nanico se lo toglie solo con le sue mani, davanti a tutti.
 
-**La Catena e il corno di Grask.** La Catena è la runa-contratto che Balvar ha inciso sotto una scaglia di Skullcrusher, con una riga che il drago non ha letto. Sul corno di Grask c'è la sua gemella: quando il corno suona, la Catena tira e il drago torna. Il drago la odia, e a forza di studiarla ha imparato a sentire attraverso il corno. Grask porta il corno in una custodia chiusa da un glifo, incatenata al polso. Chi dice la Catena ad alta voce, dove l'orda sente, si tira addosso il drago. *Aggancio: spezzata la Catena, il drago se ne va e l'assalto perde le ali. Rubato il corno, all'alba nessuno chiama Skullcrusher, che arriva a metà mattina, da solo e furioso; suonato dagli eroi, chiama il drago su chi lo tiene `[CANONE — DM 2026-10-18]`.*
+**La Catena.** Sta nella scheda di Skullcrusher (capitolo III, A.1-bis) e in gioco nella Scena 11.
 
 **L'Occhio di Ossidiana.** La pietra nera al posto dell'occhio destro di Zog'tar. È un occhio vero `[CANONE — DM 2026-09-24]`. Gli eroi non ne sanno niente finché non lo vedono.
 
-**Il Sigillo di Ossidiana.** Un artefatto di Shar che divora anime, stretto al petto da Vatore (Appendice B del master). È il mezzo con cui Vatore diventerà Sal. Vatore è anche l'incappucciato che ha portato a Zeth i componenti di una lichificazione: ha la cera nera sulle dita (Osservare CD 15, se l'hanno cercato in fortezza), e chi lo cerca fra le mura trova soltanto quell'odore.
+**Il Sigillo di Ossidiana.** Un artefatto di Shar che divora anime, stretto al petto da Vatore. È il mezzo con cui Vatore diventerà Sal. Vatore è anche l'incappucciato che ha portato a Zeth i componenti di una lichificazione: ha la cera nera sulle dita (Osservare CD 15, se l'hanno cercato in fortezza), e chi lo cerca fra le mura trova soltanto quell'odore.
 
-**La stirpe di Skullcrusher.** Il drago ha già dei figli: se muore stanotte, la stirpe nasce lo stesso. Le ferite che contano sono i colpi a segno nel duello, al massimo tre; se il duello finisce sporco non ne conta nessuna (tabella B4 del master).
+**La stirpe di Skullcrusher.** Il drago ha già dei figli: se muore stanotte, la stirpe nasce lo stesso. Le ferite che contano sono i colpi a segno nel duello, al massimo tre; se il duello finisce sporco non ne conta nessuna.
 
 ## Che cosa dice la gente della fortezza
 
@@ -204,7 +204,7 @@ Gli eroi conoscono la Hammerfist del 1372, e notano prima di tutto le differenze
 | la statua di un re, una sola | ce ne sono venti |
 | la fucina originale | la stessa fucina, ancora accesa |
 | le monete e le cose vendute dagli eroi | monete di re non ancora nati murate nella fortezza; le cose vendute tornano come reliquie `[CANONE — DM 2026-10-07, Q14]` |
-| le ferite inferte a Skullcrusher | la Forgia le ricorda contro Fauci di Palude, che ne discende (tabella B4 del master) |
+| le ferite inferte a Skullcrusher | la Forgia le ricorda contro Fauci di Palude, che ne discende |
 | l'orda di Zog'tar | la Mano Rossa, che ne discende; se Zog'tar sopravvive umiliato, i suoi canti hanno un generale in più `[CANONE — DM 2026-10-07, Q26]` |
 | la Catena spezzata | il figlio del drago incatenato ha una ragione in più per odiare i nani, o per non volere una catena addosso |
 | Durin Rocciadura | Othrek, che ne discende |

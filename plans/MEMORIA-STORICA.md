@@ -5679,3 +5679,41 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** ripristinati verbatim dalla versione del 30/11: Richiamo Ancestrale «(disarmato, l'ascia ti torna in mano da 30 m)» in Aegis S1 (giocatore e DM); il riquadro DM «Il Rituale 3, già deciso» in `03_Corona_3_Gemme_DM.html`. Corona giocatore: Quaternità e Radici (C2), Registro con Rituali 1-3 e Smeraldo acceso 2026-07-31 (C7) e il guardiano del Nodo (C8) tornano come erano, in attesa di Jfs. Versioni: Corona S3 r19, Aegis S1 r17.
 - **Verifica:** `validate_modules`, `validate_corredo`, `validate_booklets`, `validate_docs --sorgenti`, `cricchetto_prosa`, `check_plans_discipline`, `memoria.py --check`, `memoria_storica --check`, test di versioni e specchietti ok.
 - **Questioni aperte:** per Jfs, C2, C7, C8; per il regolista, C3, C4, C9, C10, C11 (elenco con riga in `confronto.md` della consegna).
+
+### MS-0472 · 2026-12-13 · R-225: il booklet del duello parte dal duello, con il ritorno a Hammerfist in coda
+
+- **Data:** 2026-12-13
+- **PR:** —
+- **ADR:** ADR-0107, ADR-0122, ADR-0145, ADR-0147
+- **Nodo:** R-225
+- **Temi:** booklet duello ordine-capitoli in-tre-righe ritorno-hammerfist pregen immagini
+- **Origine:** compito del coordinatore del 13/12/2026 per la serata del 14/12: portare il booklet del duello al livello di Notte e Alba.
+- **Testo:** ordine nuovo del manifest: foglio, riferimento rapido, I regia, II duello con Skullcrusher, III mappa M7-B, IV cast, V chi c'è stanotte, VI rituale, VII Rubino e salto, VIII ferite, IX PX ed echi, X ritorno a Hammerfist 1372, X-bis box dello strappo, appendici. I rimandi «capitolo VI» di regia e intro passano a VII. «In tre righe» entra in DEF-4 alle Scene 12, 13 e 13-bis, senza i segni senza-scheda perché quelle scene non hanno la scheda da tavolo e i segni le farebbero sparire. Nuove immagini con provenienza nota: Re Thorek I e Thorgrim (Scena 12), il portale del Tempo (Scena 13-bis). Passo 3: letto da DM tutto il PDF (101 pagine); tolti da DEF-4 il testo di lavorazione (tabella «Le card aperte di A.5», «bozza», «card 13, chiusa») e rifatte le frasi degli argani, che dipendevano da un apparato non stampato. Il rimando «cap. VII, p. 58» è giusto: il titolo della Scena 13-bis sta in fondo a p. 58.
+- **Questioni aperte:** `misura_ordine` conta difetti (R2 e R6) perché il duello, che è gioco, viene prima del cast e di «Chi c'è», che sono preparazione: scelta del coordinatore. Le immagini sono 9, non 10: i sei ritratti dei pregen non hanno provenienza nel repo e non passano il gate d'uscita. M7-R non è nell'appendice mappe.
+
+### MS-0473 · 2026-12-13 · R-225: gli artefatti si separano nello standard dei manuali
+
+- **Data:** 2026-12-13
+- **PR:** #895
+- **ADR:** —
+- **Nodo:** R-225
+- **Temi:** corona aegis-fang interazioni-artefatti schede-artefatti registro-sblocchi r-225
+- **Origine:** richiesta di Jfs del 13/12/2026 alle 22:03 riportata dal coordinatore: separare le schede degli artefatti nello standard dei manuali.
+- **Testo:** Decisione di Jfs: Corona di Adamantio e Aegis Fang hanno una scheda giocatore e una DM con tutti i poteri attuali, senza cronologia; le interazioni stanno in un foglio a parte, «Interazioni tra artefatti», giocatore e DM, con la sezione «Solo DM». I pezzi tolti dalle schede stanno nei «Registri degli sblocchi» delle schede DM.
+- **Scelta di lavoro:** dove il ramo e il madre divergono vince HEAD. Bane e Dragondoom si sommano solo contro i draghi. Nella Corona giocatore il titolo «Protezione» dice +2, netto +1 alla CA.
+- **Verifica:** controllo voci 1255 frasi, 0 mancanti; `test_versioni_artefatti` 6 passati.
+- **Solo qui:** il foglio Interazioni non ha versione propria nel registro delle versioni.
+- **Questioni aperte (card):** Bastione 140 o 14 m³; la Ghianda in Interazioni giocatore; la durata del +4 dell'Aura; l'azione dei poteri indicati senza azione.
+
+### MS-0474 · 2026-12-14 · R-225: rilettura del booklet con un modello più forte e distanza dalle AP
+
+- **Data:** 2026-12-14
+- **PR:** #895
+- **ADR:** —
+- **Nodo:** R-225
+- **Temi:** booklet duello rilettura-modello-forte distanza-ap misura-stampa r-225
+- **Origine:** richieste di Jfs del 14/12/2026 alle 07:47 e 08:07 (rileggere con un modello più forte se la misura migliora, scrivere il metodo, misurare la distanza da Paizo e Wizards), con la deroga alla soglia di quota delle 08:03.
+- **Testo:** Riordino dei capitoli scelto da Jfs, tetti di misura_stampa dichiarati (Duello 31, Notte e Alba 69, Serata 56, Mille anni 54). Lettore a freddo con modello opus sul testo estratto (101 pagine): 43 difetti, 3 bloccanti e 40 fastidi. Corretti i tre bloccanti: il drago ha −2 a tutto dopo la morte di Balvar, la soglia di fuga è 112 pf, la legenda M7-B del re. Scheda Scena 11 a 720 parole, foglio della serata a 520. Metodo e tabella della distanza dalle AP in `plans/esperimenti/rilettura-modello-forte-duello-2026-12-14/METODO-E-DISTANZA-AP.md`.
+- **Verifica:** `test_misure_in_prova` 16 passati; `misura_stampa --check` del Duello verde sui tetti (101 pagine, corpo 10,0, 0 sotto 7 pt); `misura_distanza_pagine` identica prima e dopo.
+- **Solo qui:** il miglioramento misurato vale per i tre bloccanti; manca una seconda lettura che lo dimostri sul resto.
+- **Questioni aperte:** 40 fastidi (livello 14° detto in più modi, rimandi «p. 67-bis» e «del master», «attraverso la Catena»); tagli di schede duplicate e di pagine su PNG fuori scena, che sono di Jfs.

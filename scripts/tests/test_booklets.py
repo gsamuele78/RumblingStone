@@ -615,6 +615,54 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class TestTreDifettiDelDuello(unittest.TestCase):
+    """Il PDF del duello (passo 3, 2026-12-13) aveva tre difetti che nessun
+    controllo vedeva: una pagina con il solo fregio di fine capitolo (p. 68), un
+    box lasciato solo prima di una mappa a pagina intera (p. 52), una riga di
+    tabella spezzata fra due pagine con il pezzo di coda da solo in testa (p. 67)."""
+
+    def test_il_fregio_di_fine_capitolo_non_resta_solo_su_una_pagina(self):
+        typ = md_to_typ("Ultimo paragrafo del capitolo.\n\n---\n")
+        self.assertNotIn("#fregio()", typ)
+
+    def test_un_fregio_in_mezzo_al_capitolo_resta(self):
+        typ = md_to_typ("Primo.\n\n---\n\nSecondo.")
+        self.assertIn("#fregio()", typ)
+
+    def test_il_box_prima_di_una_mappa_a_pagina_va_con_la_mappa(self):
+        """M7-H: il box H1 restava solo su una pagina, la mappa sulla successiva."""
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            (Path(d) / "m7h_map01.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1261"/>')
+            typ = md_to_typ(
+                "### H1 · Le tende della Guardia della Mano\n\nQuattro tende da otto hobgoblin.\n\n"
+                "<!-- nuova-pagina -->\n\n![Mappa M7-H, il campo del capo](m7h_map01.svg)\n",
+                base=Path(d))
+        pagina = typ.index("#page(columns: 1)[")
+        self.assertLess(pagina, typ.index("Quattro tende"))
+        self.assertNotIn("#pagebreak(weak: true)", typ)
+
+    @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+    def test_una_riga_di_tabella_non_si_spezza_fra_due_pagine(self):
+        typ_src = (
+            '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+            '#set page(paper: "a4", height: 7cm, margin: 1cm)\n'
+            '#v(1.5cm)\n'
+            '#tabella(2, pagina: true,\n'
+            '  [X], [Y],\n'
+            '  [#metadata("a") <inizio> ALFA #lorem(60) #metadata("b") <fine>], [BETA],\n'
+            '  [fine], [fine])\n')
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            typ.write_text(typ_src, encoding="utf-8")
+            stessa_pagina = typst_motore.valuta(
+                typ,
+                "query(<inizio>).first().location().page() == query(<fine>).first().location().page()",
+                root=REPO, font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages")
+        self.assertIs(stessa_pagina, True)
+
+
 class TestSchemaAsciiStampato(unittest.TestCase):
     def test_schema_a_riquadri_fuori_dall_apparato_viene_fermato(self):
         import validate_booklets as V

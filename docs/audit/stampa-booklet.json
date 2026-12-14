@@ -24,7 +24,7 @@
       "tetti": {
         "testi_sotto_minimo": 0,
         "fuori_margine": 0,
-        "immagini_sotto_300dpi": 11,
+        "immagini_sotto_300dpi": 31,
         "schede_spezzate": 0,
         "font_non_incorporati": 0,
         "rimandi_sbagliati": 0,
@@ -52,7 +52,7 @@
       "tetti": {
         "testi_sotto_minimo": 0,
         "fuori_margine": 0,
-        "immagini_sotto_300dpi": 66,
+        "immagini_sotto_300dpi": 69,
         "schede_spezzate": 0,
         "font_non_incorporati": 0,
         "rimandi_sbagliati": 0,
@@ -164,7 +164,7 @@
       "tetti": {
         "testi_sotto_minimo": 0,
         "fuori_margine": 0,
-        "immagini_sotto_300dpi": 53,
+        "immagini_sotto_300dpi": 56,
         "schede_spezzate": 0,
         "font_non_incorporati": 0,
         "rimandi_sbagliati": 0,
@@ -332,7 +332,7 @@
       "tetti": {
         "testi_sotto_minimo": 0,
         "fuori_margine": 0,
-        "immagini_sotto_300dpi": 51,
+        "immagini_sotto_300dpi": 54,
         "schede_spezzate": 0,
         "font_non_incorporati": 0,
         "rimandi_sbagliati": 0,
