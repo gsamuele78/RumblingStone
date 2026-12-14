@@ -10,4 +10,4 @@ La battaglia è finita, e Hammerfist conta. Conta i morti sulle mura e i vivi ne
 > profezia brillano come appena tagliate.
 > Mille anni sono tanti. La pietra, però, ha buona memoria.*
 
-**Il livello degli eroi.** Dopo il Salto gli eroi sono al 14° livello (capitolo X, «Il riposo e il livello»).
+**Il livello degli eroi.** Dopo il Salto gli eroi sono al 14° livello (capitolo IX, «Il riposo e il livello»).

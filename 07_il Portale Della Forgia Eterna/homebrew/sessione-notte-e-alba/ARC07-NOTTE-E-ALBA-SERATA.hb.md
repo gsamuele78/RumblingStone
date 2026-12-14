@@ -5546,7 +5546,7 @@ Dura 1 ora.
 ___
 For 29  
 
-*la scheda intera è nell'appendice delle statistiche della Resurrezione di Hella*
+*i numeri del master DEF-4, evocazione della Collana di Hella*
 }}
 
 <!-- blocco: wyvern-scheda -->

@@ -1,6 +1,6 @@
 # Il ritorno: l'arrivo a Hammerfist, 1372
 
-Per chi conduce la serata dopo le tre coi pregen: che cosa succede quando i quattro tornano nei loro corpi, in quale ordine, e che cosa va detto al tavolo. La serata del duello si ferma al Salto (capitolo VII), e l'arrivo si gioca più tardi. Ogni fatto qui sotto ha la sua fonte nel repo e la porta con sé.
+Per chi conduce la serata dopo le tre coi pregen: che cosa succede quando i quattro tornano nei loro corpi, in quale ordine, e che cosa va detto al tavolo. La serata del duello si ferma al Salto (capitolo VI), e l'arrivo si gioca più tardi. Ogni fatto qui sotto ha la sua fonte nel repo e la porta con sé.
 
 ## Che cosa si consegna la sera del duello
 
@@ -52,6 +52,6 @@ Il Salto vale come una notte di sonno `[CANONE — DM 2026-12-01]`. Tornano gli 
 
 ## Artemis, l'alba e il livello negativo
 
-Artemis ha tirato Tempra CD 20 alla partenza, e l'esito è sulla sua scheda. Che cosa pesa dall'arrivo, e fino a quando, è scritto in un posto solo: il pegno di carne della `DEF-5`, Scena 1 (capitolo X-bis).
+Artemis ha tirato Tempra CD 20 alla partenza, e l'esito è sulla sua scheda. Che cosa pesa dall'arrivo, e fino a quando, è scritto in un posto solo: il pegno di carne della `DEF-5`, Scena 1 (capitolo IX-bis).
 
 Al tavolo il DM dice soltanto che Artemis è stanco.

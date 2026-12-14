@@ -37,7 +37,7 @@ Le deflagrazioni con *Eldritch Spear*, la prima da 72 m, hanno colpito
 Skullcrusher tre volte: i danni sono già tolti, e il drago entra a 230 pf.
 Si va avanti con il duello (cap. I §2). Poi, nell'ordine: il
 Rituale della Forgia Eterna, il Rubino, il salto con le sei gemme. La serata
-si chiude quando ognuno ha in mano la scheda del nano della sua gemma (cap. VII
+si chiude quando ognuno ha in mano la scheda del nano della sua gemma (cap. VI
 Scena 13-bis).
 
 **Lo stato da segnare, prima del primo tiro**, dal log della sessione 6:
@@ -57,11 +57,11 @@ Scena 13-bis).
   che su M7-B è la torre est, a circa 22 m in linea d'aria e 28 a piedi da
   quello di destra, la torre nord.
   Skullcrusher è entrato a circa 45 m e sopra il cortile gioca a 19,5 m
-  (cap. IV Scena 11, M7-B); riparte a 19,5 m se ha chiuso la passata, a circa 45 m se
+  (cap. III Scena 11, M7-B); riparte a 19,5 m se ha chiuso la passata, a circa 45 m se
   non è ancora sceso; le due wyvern alla quota della lavagna di Artemis. Quale
   delle due vale è una domanda per il DM: «Stato alla ripresa», nella regia, §1.
 - **Il re**: in campo come esca, in L13, con Sorella Brynja, le guardie
-  reali, le baliste coi rampini e gli argani (cap. IV A.5).
+  reali, le baliste coi rampini e gli argani (cap. III A.5).
 - **Il drago**: il Vecchio dell'Appendice A.1-bis, con anello, mantello,
   bacchetta e pergamene. Se ha già lanciato *immagine speculare* è una
   domanda per il DM: «Stato alla ripresa», nella regia, §1.
@@ -81,9 +81,9 @@ Il resto, con le domande da fare al tavolo, è nella tabella della regia, §1.
 |---|---|---|
 | «Il foglio della serata» | ⚠ DM | accanto allo schermo, per tutta la serata |
 | cap. I | ⚠ DM | da leggere prima, da tenere aperto durante |
-| capp. IV e VII, Scene 11-13-bis, §6-8, Appendici A.1-bis, A.1-ter, A.5, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
-| il booklet, capitolo VII «Il Rubino e il salto» | ⚠ DM | il salto stampato: regia, testi, gemme e nani |
-| cap. VIII | ⚠ DM | aperto durante il duello, per segnare le ferite |
+| capp. III e VI, Scene 11-13-bis, §6-8, Appendici A.1-bis, A.1-ter, A.5, A.6 e C.3 | ⚠ DM | il master: le regole e i box stanno lì |
+| il booklet, capitolo VI «Il Rubino e il salto» | ⚠ DM | il salto stampato: regia, testi, gemme e nani |
+| cap. VII | ⚠ DM | aperto durante il duello, per segnare le ferite |
 
 
 \page
@@ -103,11 +103,11 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 **Le scene possibili, nell'ordine**
 
-- **Il duello, ripreso a metà** (cap. IV Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago ha −2.
+- **Il duello, ripreso a metà** (cap. III Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago ha −2.
 - **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sulla Corona e il torque del re.
 - **Il Rubino** (Scena 13): forgia, tre box, voce: l'orda fugge.
-- **Il salto** (Scena 13-bis, capitolo VII): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui.
-- **Lo strappo** («X-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1): non stasera.
+- **Il salto** (Scena 13-bis, capitolo VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui.
+- **Lo strappo** («IX-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1): non stasera.
 
 **Segreti e indizi: escono solo se i PG li cercano**
 
@@ -119,13 +119,13 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 6. Ogni ferita che Aegis Fang fa al drago, la Forgia la ricorda contro Fauci di Palude, nel 1372 (B4). Le altre no.
 7. Il Rubino non lo porta nessuno: compare sulla Corona.
 
-**I luoghi**: mappa M7-B, in cap. V. I PG sono sul camminamento est, presso la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi. Sopra il cortile il drago gioca a 19,5 m; da dove riparte, regia §1. Il re è in L13, gli hobgoblin sulle scale, l'ariete al portone.
+**I luoghi**: mappa M7-B, in cap. IV. I PG sono sul camminamento est, presso la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi. Sopra il cortile il drago gioca a 19,5 m; da dove riparte, regia §1. Il re è in L13, gli hobgoblin sulle scale, l'ariete al portone.
 
-**Chi c'è**: Skullcrusher e due wyvern; Re Thorek I, esca, con Brynja e le guardie (cap. IV A.5); Hrodgar e Hald; Durik; Aegis Fang, che urla nel cranio di Thorik.
+**Chi c'è**: Skullcrusher e due wyvern; Re Thorek I, esca, con Brynja e le guardie (cap. III A.5); Hrodgar e Hald; Durik; Aegis Fang, che urla nel cranio di Thorik.
 
 **Il tesoro**: la scaglia del Primo Nero (circa 1.500 mo), solo se il drago muore; il torque del re alla Scena 12.
 
-**Se il tempo stringe**: il duello in tre scambi (cap. IV C.3). La Scena 12 non si taglia: se salta, il torque finisce murato nell'incudine.
+**Se il tempo stringe**: il duello in tre scambi (cap. III C.3). La Scena 12 non si taglia: se salta, il torque finisce murato nell'incudine.
 
 **Si stampa**: la scheda della Scena 11, A.1-bis, A.5, A.6, M7-B, le Scene 12, 13 e 13-bis. **Si prepara**: sei pietre di vetro, una per colore, e le sei schede con le carte dei nani (`ARC08-15`).
 
@@ -224,15 +224,15 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > **Cos'è.** La scaletta della serata, in ordine di gioco. Non riscrive il
 > master: dice **quale paragrafo aprire, quando, per quanto**, e cosa
 > annotare. Per l'ordine della serata vale questa regia; per le regole vince il
-> master, e prima ancora vince lo stato della campagna. cap. IV è
-> il master del viaggio di mille anni, «X-bis · Lo strappo fra le ere (il box d'arrivo)» quello del ritorno a
+> master, e prima ancora vince lo stato della campagna. cap. III è
+> il master del viaggio di mille anni, «IX-bis · Lo strappo fra le ere (il box d'arrivo)» quello del ritorno a
 > Hammerfist.
 >
 > **Stasera**. Si riparte nel mezzo
 > dell'assedio, dal colpo di Artemis che ha preso il drago a 72 m. Si gioca il
 > resto del duello, poi il Rituale della Forgia Eterna e il Rubino, e ci si
 > ferma dopo il salto, quando ognuno ha in mano la scheda del nano della sua
-> gemma (cap. VII Scena 13-bis).
+> gemma (cap. VI Scena 13-bis).
 >
 > **Pilastri della serata**: Salvatore guida il duello, la Casa di Davide
 > guida l'incudine (la pietra che entra, il torque che passa da un re a un
@@ -250,28 +250,28 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 | Atto | Cosa | Master | Tre ore | Intera |
 |---|---|---|---:|---:|
 | **0** | Il box di ripartenza, i 230 pf, chi sta dove | «Dove siamo»; §1 qui | 10 | 15 |
-| **I** | Il duello, dal round in corso all'esito | cap. IV Scena 11, A.1-bis, A.6, B4 | 75 | 90 |
+| **I** | Il duello, dal round in corso all'esito | cap. III Scena 11, A.1-bis, A.6, B4 | 75 | 90 |
 | — | Pausa | | 10 | 15 |
-| **II** | Il Rituale della Forgia Eterna, i cinque momenti | cap. VI Scena 12 | 20 | 30 |
-| **III** | Il Rubino: la forgia e il vento, tre box di fila, la voce nella valle | cap. VII Scena 13 | 5 | 10 |
-| **IV** | Il salto: la Tempra di Artemis, la caduta, le sei gemme, e lo stop | cap. VII Scena 13-bis | 15 | 20 |
+| **II** | Il Rituale della Forgia Eterna, i cinque momenti | cap. V Scena 12 | 20 | 30 |
+| **III** | Il Rubino: la forgia e il vento, tre box di fila, la voce nella valle | cap. VI Scena 13 | 5 | 10 |
+| **IV** | Il salto: la Tempra di Artemis, la caduta, le sei gemme, e lo stop | cap. VI Scena 13-bis | 15 | 20 |
 | — | Il registro di fine serata, i PX | §5 e §7 qui | 10 | 15 |
 
 **Totale**: circa **2 ore e 25** nella colonna «tre ore», **3 ore e 15** in quella
 intera. I minuti del salto sono una stima: sei frasi lette al primo, tre al
 quarto, e quattro box del corpo nuovo. Il margine serve al duello, che con gli hobgoblin ancora sul
 camminamento può durare più dei 60-75 minuti previsti. Per stare nelle tre
-ore si taglia una cosa sola: il duello in tre scambi (cap. IV Appendice C.3).
+ore si taglia una cosa sola: il duello in tre scambi (cap. III Appendice C.3).
 Con il re in campo il duello ha più pezzi da muovere del duello base: la guardia,
 le baliste, gli argani e i tre round di Tordek. Se a 75 minuti il drago non è
 ancora alla soglia, il taglio resta lo stesso, il duello in tre scambi; e per
-la guardia non si tira (cap. IV A.5, round 2).
+la guardia non si tira (cap. III A.5, round 2).
 **La Scena 12 non si taglia**: se salta, il torque del re finisce murato
-nell'incudine, ed è un'eco più debole del gesto (cap. VI Scena 12, Momento 5).
+nell'incudine, ed è un'eco più debole del gesto (cap. V Scena 12, Momento 5).
 
-**Le immagini e la musica**: la tavola di Skullcrusher nel cortile (cap. IV
+**Le immagini e la musica**: la tavola di Skullcrusher nel cortile (cap. III
 Scena 11), se il drago scende; la mappa M7-B
-(cap. V), quando qualcuno scende nel
+(cap. IV), quando qualcuno scende nel
 cortile; per il camminamento una striscia larga un quadretto, come nella
 regia della notte (questo capitolo, «Gli scontri
 senza griglia»). Musica e immagini dell'incudine: «Il Viaggio a 1.000 Anni fa» §9.
@@ -292,7 +292,7 @@ ne tiene la stessa copia.
 | **Il primo turno del drago** | da decidere al tavolo: a) non l'ha ancora fatto, e lo fa adesso; b) l'ha fatto nella serata di prova, e la Presenza è già tirata  |
 | **Le wyvern** | da decidere al tavolo: a) sono già nel combattimento; b) entrano al prossimo turno del drago  |
 | **L'iniziativa** | da decidere al tavolo: a) si tiene l'ordine della serata di prova; b) si ritira  |
-| **La quota del drago e delle wyvern** | il drago: 19,5 m se ha chiuso la passata, circa 45 m se non è ancora sceso (cap. IV Scena 11, «PG che volano o saltano»); sotto i 9 m scende solo per mordere. Le wyvern: alla quota della lavagna di Artemis, 10,5 m (cap. IV A.5). Da decidere al tavolo: a) ha chiuso la passata; b) non è ancora sceso. La casella si segna su M7-B  |
+| **La quota del drago e delle wyvern** | il drago: 19,5 m se ha chiuso la passata, circa 45 m se non è ancora sceso (cap. III Scena 11, «PG che volano o saltano»); sotto i 9 m scende solo per mordere. Le wyvern: alla quota della lavagna di Artemis, 10,5 m (cap. III A.5). Da decidere al tavolo: a) ha chiuso la passata; b) non è ancora sceso. La casella si segna su M7-B  |
 | ***Immagine speculare*** | da decidere al tavolo: a) non l'ha ancora lanciata; b) l'ha lanciata nei round giocati, e le immagini rimaste si contano adesso  |
 
 **Cosa leggere prima, in quarantacinque minuti.**
@@ -300,12 +300,12 @@ ne tiene la stessa copia.
 | Minuti | Cosa |
 |---:|---|
 | 10 | questa regia, per intero |
-| 10 | cap. IV Scena 11: la scheda da tavolo, le tattiche round per round, «Dove sono i PG all'alba», «Chi non vola», l'esito |
-| 5 | cap. IV Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
+| 10 | cap. III Scena 11: la scheda da tavolo, le tattiche round per round, «Dove sono i PG all'alba», «Chi non vola», l'esito |
+| 5 | cap. III Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
 | 5 | «Appendice: tesoro, i numeri del drago, le wyvern» Appendice A.5 e, nella Scena 11, «Ordine di scena col re»: il re in campo, Brynja, la guardia, le baliste coi rampini e gli argani |
-| 5 | capp. VI e VII Scene 12 e 13: i cinque momenti e i tre box |
-| 5 | cap. IV §6 (l'ultima riga, il vinto sporco) e §7 (il tono del Rubino) |
-| 5 | cap. VII Scena 13-bis, o il capitolo VII del booklet: i dieci passi del salto. Da preparare: sei pietre di vetro, una per colore, e le sei schede con le carte dei nani |
+| 5 | capp. V e VI Scene 12 e 13: i cinque momenti e i tre box |
+| 5 | cap. III §6 (l'ultima riga, il vinto sporco) e §7 (il tono del Rubino) |
+| 5 | cap. VI Scena 13-bis, o il capitolo VI del booklet: i dieci passi del salto. Da preparare: sei pietre di vetro, una per colore, e le sei schede con le carte dei nani |
 
 **Lo stato, dal log della sessione 6**. L'ultima colonna dice
 cosa chiedere al tavolo, dove il log tace.
@@ -316,13 +316,13 @@ cosa chiedere al tavolo, dove il log tace.
 |---|---|---|
 | **La partenza** | Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro. | come si giocano i tre round di Tordek (§2, punto 0). Da decidere al tavolo: a) prima dell'iniziativa, con gli altri fermi; b) dentro l'ordine normale, uno per turno  |
 | **I PG** | sul camminamento est, vicino al torrione di sinistra, che su M7-B è la torre est (X18, sopra la postierla); il torrione di destra è la torre nord (S04), a circa 22 m in linea d'aria e 28 a piedi | chi vola e chi no, chi è invisibile. La balestra con la runa sta nella torre più lontana dal camminamento, la torre nord |
-| **Skullcrusher** | entrato a circa 45 m; sopra il cortile gioca a 19,5 m (cap. IV Scena 11, M7-B); da che quota riparte, 19,5 m o circa 45: «Stato alla ripresa», qui sopra; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112**, CA 39, 43 con *armatura magica*, contatto 13 | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
+| **Skullcrusher** | entrato a circa 45 m; sopra il cortile gioca a 19,5 m (cap. III Scena 11, M7-B); da che quota riparte, 19,5 m o circa 45: «Stato alla ripresa», qui sopra; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112**, CA 39, 43 con *armatura magica*, contatto 13 | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
 | **Le wyvern** | due, con lui, alla quota della lavagna di Artemis: «Stato alla ripresa», qui sopra | se hanno già attaccato: «Stato alla ripresa», qui sopra |
 | **Gli hobgoblin** | sulle scale e sul camminamento; una parte è passata | quanti ne restano accanto ai PG: il log non lo dice, è un numero tuo |
 | **L'ariete** | batte il portone | — |
-| **Re Thorek I** | in campo, come esca (cap. IV A.5). Nella serata di prova è avanzato da L17 a L13 dopo i tre colpi di Artemis, e lì resta. Sorella Brynja gli sta 3 m dietro; 15 guardie reali e 2 sergenti sono in fila ai lati; le tre baliste coi rampini e gli argani stanno nelle fosse coperte del cortile (A.5, «Ordine di scena col re») | i suoi pf, se la prova delle mura è già stata tirata (Scena 10, «Successi su 4») |
+| **Re Thorek I** | in campo, come esca (cap. III A.5). Nella serata di prova è avanzato da L17 a L13 dopo i tre colpi di Artemis, e lì resta. Sorella Brynja gli sta 3 m dietro; 15 guardie reali e 2 sergenti sono in fila ai lati; le tre baliste coi rampini e gli argani stanno nelle fosse coperte del cortile (A.5, «Ordine di scena col re») | i suoi pf, se la prova delle mura è già stata tirata (Scena 10, «Successi su 4») |
 | **Hrodgar e Hald** | sul camminamento est («Il Viaggio a 1.000 Anni fa» Scena 10) | — |
-| **Il primo turno del drago** | uno solo, il round 1 di cap. IV A.5 («Ordine di scena col re»): picchia sul re e soffia su di lui, e la protezione dall'acido di Brynja assorbe; la Presenza si tira prima di risolvere l'attacco; le baliste tirano i rampini, la guardia le balestre, il re prepara un attacco. Le altre righe sul primo turno, qui e nel master, rimandano a questa | se l'ha già fatto: «Stato alla ripresa», qui sopra. I tre colpi di Artemis sono già nei 230 pf |
+| **Il primo turno del drago** | uno solo, il round 1 di cap. III A.5 («Ordine di scena col re»): picchia sul re e soffia su di lui, e la protezione dall'acido di Brynja assorbe; la Presenza si tira prima di risolvere l'attacco; le baliste tirano i rampini, la guardia le balestre, il re prepara un attacco. Le altre righe sul primo turno, qui e nel master, rimandano a questa | se l'ha già fatto: «Stato alla ripresa», qui sopra. I tre colpi di Artemis sono già nei 230 pf |
 | **La Presenza** | raggio 72 m, Volontà CD 26; Thorik non tira | per regola è già scattata, ma non si è tirata: si tira al primo turno del drago, quando attacca, prima di risolvere l'attacco `[SRD: Frightful Presence]` |
 | **La prova delle mura** | vale il ramo con Zog'tar morto: nessuna riga «Zog'tar vivo»; il boato del barile resta un successo in meno (Scena 10, «Dalla notte») | se il combattimento sul camminamento ha preso il posto della prova collettiva. Il log del 20/11 racconta un combattimento sul camminamento e non nomina né la via scelta né i successi: se la prova collettiva si tira ancora o il combattimento la sostituisce, lo decide il DM al tavolo. |
 
@@ -330,12 +330,12 @@ cosa chiedere al tavolo, dove il log tace.
 
 | Cosa | Com'è | Quando conta |
 |---|---|---|
-| **La runa contro i draghi** | +2 al tiro per colpire contro i draghi, **per un colpo solo**, sulla balestra nascosta nella torre nord, S04 su M7-B. Regola della casa, non SRD («Il Viaggio a 1.000 Anni fa» Scena 5). Il dardo supera la RD 10/magia, e la runa vale un colpo solo | chi la va a prendere: dalla torre est alla base della torre nord sono circa 22 m in linea d'aria sulla griglia di M7-B (5 quadretti verso ovest, 14 verso nord, da X18 a S04), circa 28 m a piedi lungo il camminamento est e quello nord, con gli hobgoblin in mezzo, o un volo. La torre nord non è una delle torri d'angolo da 15 m (cap. IV A.5). S04 è la base della torre nord e della sua scala, che sale di 20 m dentro la pietra fino al gradone di +120 (M7-A, «La torre nord»). Dove sulla salita stia la balestra, il DM lo decide al tavolo. |
-| **La runa d'acido rimasta** | *resistere all'energia*, acido 20, azione standard per attivarla, dura 70 minuti (cap. IV, la tabella delle risorse) | *protezione dall'energia* e *resistere all'energia* non si sommano: su chi le ha tutte e due, la protezione assorbe per prima finché non è esaurita `[SRD: Protection from Energy]` |
+| **La runa contro i draghi** | +2 al tiro per colpire contro i draghi, **per un colpo solo**, sulla balestra nascosta nella torre nord, S04 su M7-B. Regola della casa, non SRD («Il Viaggio a 1.000 Anni fa» Scena 5). Il dardo supera la RD 10/magia, e la runa vale un colpo solo | chi la va a prendere: dalla torre est alla base della torre nord sono circa 22 m in linea d'aria sulla griglia di M7-B (5 quadretti verso ovest, 14 verso nord, da X18 a S04), circa 28 m a piedi lungo il camminamento est e quello nord, con gli hobgoblin in mezzo, o un volo. La torre nord non è una delle torri d'angolo da 15 m (cap. III A.5). S04 è la base della torre nord e della sua scala, che sale di 20 m dentro la pietra fino al gradone di +120 (M7-A, «La torre nord»). Dove sulla salita stia la balestra, il DM lo decide al tavolo. |
+| **La runa d'acido rimasta** | *resistere all'energia*, acido 20, azione standard per attivarla, dura 70 minuti (cap. III, la tabella delle risorse) | *protezione dall'energia* e *resistere all'energia* non si sommano: su chi le ha tutte e due, la protezione assorbe per prima finché non è esaurita `[SRD: Protection from Energy]` |
 | **Durik** | la prima runa d'acido è attiva su di lui. Prende +50% dall'acido: con la runa prima il +50%, poi −20 («Il Viaggio a 1.000 Anni fa» §1, Hella) | il soffio: la riga 4-bis della regia dei primi round, Scena 11 |
 | **Hella** | *protezione dall'energia* (acido) addosso: assorbe 12 punti per livello d'incantatore, fino a 120, e poi si scarica `[SRD: Protection from Energy]` | il soffio, 16d4 (in media 40) con Riflessi CD 31, e l'acido impregnante del round dopo |
-| **Gli usi del giorno** | i PG hanno dormito: gli usi giornalieri sono pieni. *Dragondoom* di Aegis Fang 3 al giorno; lo *Scudo del Custode* di Hella 1 al giorno; il Salto Fiammeggiante di Tordek 3 al giorno | cap. IV Scena 11, «Artefatti» e «Chi non vola». La Cintura di Tordek rifiuta; i Bracieri no. All'alba Hella non ha chiamato nessuno; Hella ha usato uno dei tre semi della Collana, da cui nasce un Treant («Il Viaggio a 1.000 Anni fa» Scena 5, «I Treant») nella battaglia con Zog'tar, ma poi hanno dormito 8 ore: all'alba i semi sono tornati tutti e tre, e le tre cariche della Collana sono intere («Il Viaggio a 1.000 Anni fa» Scena 5, D65) |
-| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende all'arrivo (cap. X, «Il riposo e il livello») | §7 |
+| **Gli usi del giorno** | i PG hanno dormito: gli usi giornalieri sono pieni. *Dragondoom* di Aegis Fang 3 al giorno; lo *Scudo del Custode* di Hella 1 al giorno; il Salto Fiammeggiante di Tordek 3 al giorno | cap. III Scena 11, «Artefatti» e «Chi non vola». La Cintura di Tordek rifiuta; i Bracieri no. All'alba Hella non ha chiamato nessuno; Hella ha usato uno dei tre semi della Collana, da cui nasce un Treant («Il Viaggio a 1.000 Anni fa» Scena 5, «I Treant») nella battaglia con Zog'tar, ma poi hanno dormito 8 ore: all'alba i semi sono tornati tutti e tre, e le tre cariche della Collana sono intere («Il Viaggio a 1.000 Anni fa» Scena 5, D65) |
+| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende all'arrivo (cap. IX, «Il riposo e il livello») | §7 |
 | **La benedizione dei chierici e le Benedizioni della Sala** | +2 morale al colpire e ai danni per 12 ore dal consiglio; le Benedizioni per 24 ore vissute dalla preghiera («Il riferimento rapido» §0-bis, Scena 4) | la benedizione dei chierici stasera **non c'è più**: le 12 ore sono passate nel sonno. Le Benedizioni della Sala ci sono finché non sono passate 24 ore vissute dalla preghiera all'Altare: se il gruppo ha pregato all'ingresso nella Sala, di solito all'alba ci sono ancora («Il riferimento rapido» §0-bis) |
 | **Il resto dell'inventario** | pozioni, pergamene, bacchette: la tabella della regia della notte, §1 | quello che hanno bevuto o letto il 20/11 lo sanno loro |
 
@@ -347,7 +347,7 @@ Grask è rimasto al campo.
 
 **Chi è morto alla tenda**: Zog'tar, Balvar, Grask e tre guardie.
 La quarta guardia e il sacerdote no:
-dove il master li conta fra i morti (cap. IX §7, «La notte del barile», e §8 A,
+dove il master li conta fra i morti (cap. VIII §7, «La notte del barile», e §8 A,
 la riga della tenda), vale questa riga.
 
 ---
@@ -376,7 +376,7 @@ in quest'ordine:
    Aegis Fang (N, al massimo 3; B4 §1).
 4. **Tordek**: parte sul camminamento, accanto a Thorik, e ha tre round suoi
    per fare altro. Fa quello che il master
-   già gli dà (cap. IV, «PG che volano o saltano» e «Chi non vola»), Salto
+   già gli dà (cap. III, «PG che volano o saltano» e «Chi non vola»), Salto
    Fiammeggiante compreso. Gli altri restano dove sono.
 
 Descrivi il colpo già inferto in una frase tua, sul corpo del drago e non sui numeri, poi
@@ -393,22 +393,22 @@ La soglia di fuga resta **112 pf**, un terzo di 337: da 230 ne restano **118**
 da perdere .
 Alla soglia vengono la prima paura, il drago fermo in aria per un round senza
 attaccare, e la clausola dei due colpi che lo trattiene un round in più; l'esito
-è **FERITO GRAVE** (cap. IV Scena 11, «La soglia» e «Le soglie»).
+è **FERITO GRAVE** (cap. III Scena 11, «La soglia» e «Le soglie»).
 
 **2 · Il camminamento.** I PG sono sulle mura, non nel cortile: vale la riga
 «Sulle mura» di «Dove sono i PG all'alba» (Scena 11). Senza il re in campo:
 la prima passata il drago la fa lungo il camminamento est, se i PG ci stanno
 in fila: è largo un quadretto, e la linea di 30 m del soffio li prende tutti.
-Poi va alla porta. Con il re vale il round 1 di cap. IV A.5; la passata sul
+Poi va alla porta. Con il re vale il round 1 di cap. III A.5; la passata sul
 camminamento è dal round 2. I PG scelgono se restare in alto, con la gittata, o scendere
 nel cortile per la scala di 4,5 m: da lì vale M7-B. Con il re in campo, al
 posto delle corde delle gru valgono le baliste coi rampini e gli argani nelle
-fosse del cortile (cap. IV A.5, «Quale aggancio vale»): i due congegni non si
+fosse del cortile (cap. III A.5, «Quale aggancio vale»): i due congegni non si
 sommano.
 
 Gli hobgoblin sul camminamento restano un problema dei PG. Quanti sono lo
 decidi tu, come il 20/11; i numeri del singolo hobgoblin sono quelli della
-pattuglia di cap. IV A.6 (guerriero di 4° livello, GS 4). Chi tira con le balestre o
+pattuglia di cap. III A.6 (guerriero di 4° livello, GS 4). Chi tira con le balestre o
 suona le campane, il drago lo fa tacere con la coda solo nei round in cui
 nessun PG lo chiama (Scena 11, «Chi sceglie»).
 
@@ -427,10 +427,10 @@ davanti:
   nome o morde chi ha nominato. Chiude ogni passata a più di 18 m da tutti i
   PG: in mischia lo si prende solo con un'azione preparata, che scatta
 quando entra nella portata di chi aspetta: col re, quando gli argani lo
-tirano giù fin lì; senza il re, quando le corde lo inchiodano (cap. IV
+tirano giù fin lì; senza il re, quando le corde lo inchiodano (cap. III
 Scena 11, «Per tutti, tre cose SRD»). Alla
   prima paura si ferma in aria entro 15 m, sopra il camminamento, perché la
-  paura la sentano: lì Aegis Fang scagliata ci arriva (cap. IV Scena 11,
+  paura la sentano: lì Aegis Fang scagliata ci arriva (cap. III Scena 11,
   «Momento Aegis Fang»);
 - **gli oggetti**: la bacchetta di *paura* mentre il soffio ricarica, sul
   gruppo più fitto; le pergamene di *dominare persone* solo da fermo, dopo la
@@ -449,7 +449,7 @@ Scena 11, «Per tutti, tre cose SRD»). Alla
   17 (A.6). Fuggono quando fugge o muore il drago;
 - **la Catena**: leggerla è un'azione di movimento entro 9 m; il primo colpo a
   segno la spezza e il drago se ne va. Con gli oggetti la Catena è a **CA 47**;
-  i rampini delle baliste vanno contro il contatto **13** (cap. IV A.5), e
+  i rampini delle baliste vanno contro il contatto **13** (cap. III A.5), e
   senza il re lo stesso vale per il gancio delle corde (Scena 11);
 - **le ferite**: segnale nella tabella della Forgia **quando succedono**, e
   segna se Aegis Fang ha colpito in volo.
@@ -477,7 +477,7 @@ L'esito si segna con le etichette della Scena 11 («Esito del duello»). La tabe
 
 <!-- tabella: larga -->
 
-| Esito | Quando | Scena 12, la voce del rito | Il Rubino (§7) | «X-bis · Lo strappo fra le ere (il box d'arrivo)» | Fauci nel 1372 (B4) |
+| Esito | Quando | Scena 12, la voce del rito | Il Rubino (§7) | «IX-bis · Lo strappo fra le ere (il box d'arrivo)» | Fauci nel 1372 (B4) |
 |---|---|---|---|---|---|
 | **UCCISO** | 0 pf | trionfo, e un imbarazzo | «nessuna pietà» | ramo luminoso | −10% pf e Presenza ridotta contro i portatori |
 | **FERITO GRAVE** | fugge alla soglia: **112 pf**, un terzo di 337 | mestiere: si conta chi manca | «dovere» | ramo luminoso | perde un uso del soffio |
@@ -490,9 +490,9 @@ lascia il camminamento e le mura e scende nella fortezza; b) il gruppo smette
 di combattere il drago e si mette al riparo, ovunque stia. Chi si mette al
 riparo restando sulle mura, con (a), è nel ramo FUGGITO. 
 
-Le righe di «X-bis · Lo strappo fra le ere (il box d'arrivo)» vengono da «Il Ritorno a Hammerfist» §0-bis, «I due rami dell'arrivo»;
-quelle di Fauci da cap. VIII §2. Se i
-segni non concordano, vince l'esito del duello (cap. IX §7).
+Le righe di «IX-bis · Lo strappo fra le ere (il box d'arrivo)» vengono da «Il Ritorno a Hammerfist» §0-bis, «I due rami dell'arrivo»;
+quelle di Fauci da cap. VII §2. Se i
+segni non concordano, vince l'esito del duello (cap. VIII §7).
 
 Cosa cambia in tutti i rami: con il drago via l'orda perde lo sprone, ma
 fugge solo alla voce e al vento della Scena 13 (il box della voce nella
@@ -504,7 +504,7 @@ Scena 12, Momento 5: *«Si dà a chi è rimasto, anche quando non bastava.»*
 
 ## §4 · Atti II-IV — L'incudine, il Rubino, il salto
 
-**Scena 12, il Rituale** (cap. VI Scena 12). Il rito non si fallisce: si
+**Scena 12, il Rituale** (cap. V Scena 12). Il rito non si fallisce: si
 gioca nella voce che l'esito ha scelto (§3). Prima di cominciare, una cosa da
 sapere dal tavolo: se al rito di «La Resurrezione di Hella» Thorik **ha donato** la deflessione o
 l'ha rifiutata, perché la prima frase di Aegis Fang cambia.
@@ -519,7 +519,7 @@ l'ha rifiutata, perché la prima frase di Aegis Fang cambia.
 5. Il torque: il re lo toglie con le sue mani e lo chiude al collo di Thorik.
    Il box, poi la battuta del re.
 
-**Scena 13, il Rubino** (cap. VII Scena 13). Prima il box della forgia e del
+**Scena 13, il Rubino** (cap. VI Scena 13). Prima il box della forgia e del
 vento; poi tre box di fila, senza fermarsi per i tiri; poi il box della voce
 nella valle, ed è lì che l'orda fugge, non prima. Nel secondo dei tre box i lampi si adattano al giocato: il generale cade
 nella tenda, ed è vero; gli alberi in marcia non valgono, perché all'alba
@@ -527,19 +527,19 @@ Hella non ha chiamato nessuno. Il lampo è un'altra
 scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
 *protezione* lanciata alla vista del drago.
 
-**cap. VII Scena 13-bis, il salto.** Subito dopo la chiusa di Moradin. La
-regia passo per passo è nella scena, e in stampa nel capitolo VII del booklet, «Il Rubino e il salto». Qui
+**cap. VI Scena 13-bis, il salto.** Subito dopo la chiusa di Moradin. La
+regia passo per passo è nella scena, e in stampa nel capitolo VI del booklet, «Il Rubino e il salto». Qui
 solo i due tiri:
 
 - **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: l'esito si
   segna sulla sua scheda, quella coperta. Che cosa pesa e fino a quando sta
-  in un posto solo, «X-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1 (nel booklet, cap. X-bis). Ai giocatori
+  in un posto solo, «IX-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1 (nel booklet, cap. IX-bis). Ai giocatori
   si dice solo che Artemis è stanco;
 - **l'iniziativa**, per l'ordine di scelta delle gemme: Thorik non tira e
   sceglie per primo.
 
 La **Volontà CD 15** dello strappo stasera non si tira: resta all'arrivo,
-«X-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1, la serata dopo le tre coi nani delle gemme.
+«IX-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1, la serata dopo le tre coi nani delle gemme.
 
 **Lo stop.** Ci si ferma quando hai girato le schede delle due gemme rimaste e
 detto i due nomi (passo 10 della regia del salto). Non aggiungere niente.
@@ -549,7 +549,7 @@ detto i due nomi (passo 10 della regia del salto). Non aggiungere niente.
 ## §5 · Il registro di fine serata
 
 Si trascrive **sul ramo del gruppo**.
-È anche quello che chiede «Il Ritorno a Hammerfist» §0, «Prima di aprire, segna da cap. IV».
+È anche quello che chiede «Il Ritorno a Hammerfist» §0, «Prima di aprire, segna da cap. III».
 
 | | Cosa | Esito |
 |---|---|---|
@@ -571,11 +571,11 @@ Si trascrive **sul ramo del gruppo**.
 | ☐ | La Tempra di Artemis: livello negativo sì o no (affaticato comunque), segnato sulla sua scheda | |
 | ☐ | Cosa resta di incantesimi, usi e cariche: è la tabella di «Il Ritorno a Hammerfist» §0 | |
 | ☐ | I PX di Hella (§7) | |
-| ☐ | Il livello: il 14° si segna sulle schede (cap. X, «Il riposo e il livello») | |
+| ☐ | Il livello: il 14° si segna sulle schede (cap. IX, «Il riposo e il livello») | |
 
 **Echi da armare**, se il tavolo li ha prodotti (proposte: il DM decide quali
 e con che sigla): la frase del finisher; la prima frase dell'ascia, che a
-Hammerfist qualcuno ripeterà storta (cap. IX §7); Hald sulle mura, se i PG gli
+Hammerfist qualcuno ripeterà storta (cap. VIII §7); Hald sulle mura, se i PG gli
 hanno parlato dello zio; la runa nata dal martello di Balvar, se ha colpito.
 
 ---
@@ -583,9 +583,9 @@ hanno parlato dello zio; la runa nata dal martello di Balvar, se ha colpito.
 ## §6 · Il salto verso l'ARC-08
 
 La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo) è
-in cap. VII Scena 13-bis; in
-stampa, il capitolo VII del booklet. La serata si chiude lì (§4, «Lo stop»).
-«X-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1, lo strappo, apre la serata dopo le tre coi nani delle gemme.
+in cap. VI Scena 13-bis; in
+stampa, il capitolo VI del booklet. La serata si chiude lì (§4, «Lo stop»).
+«IX-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1, lo strappo, apre la serata dopo le tre coi nani delle gemme.
 
 ---
 
@@ -599,7 +599,7 @@ ha già i PX del 14°, che comincia a
 Rubino.
 
 **Quando si prende il livello.** All'arrivo: le regole stanno in un posto
-solo, il cap. X, «Il riposo e il livello». Stasera, nel duello, si combatte
+solo, il cap. IX, «Il riposo e il livello». Stasera, nel duello, si combatte
 al 13°.
 
 **I PX della serata, per Hella**, dal master («Il Viaggio a 1.000 Anni fa» §8 A):
@@ -618,7 +618,7 @@ conti stanno sotto i 104.999: per Hella stasera non c'è un tetto da applicare.
 I numeri esatti li dà la tabella dei PX della DMG sul giocato, come nel log
 della sessione 6; i «≈» dei conti valgono per un gruppo di quattro di 13°.
 
-I PX di «X-bis · Lo strappo fra le ere (il box d'arrivo)» (1.000 per il ritorno e la Manifestazione, 2.000 per il
+I PX di «IX-bis · Lo strappo fra le ere (il box d'arrivo)» (1.000 per il ritorno e la Manifestazione, 2.000 per il
 completamento dell'arco) non si danno stasera: la Manifestazione è la Scena
 2, la serata dopo, e i 1.000 del ritorno si danno tutti lì, quando il ritorno è
 compiuto («Il Ritorno a Hammerfist» §8 A).
@@ -670,7 +670,7 @@ prima.
 |---|---|---|---|
 | **Terros l'Antico** — guardiano del Nodo di Terra, GS 15 | che nessuno tocchi lo Smeraldo. Non odia: **custodisce** | parla **lentissimo**, come chi non ha mai avuto fretta in diecimila anni. Non alza mai la voce, nemmeno quando colpisce | «Il Piano della Terra & Terros l'Antico» §8 |
 | **La Sentinella di Mithral** — l'anticamera | verificare chi entra. Non uccide chi supera la prova | **non parla**: risponde battendo. Un colpo = no, due = passa. | «Il Piano della Terra & Terros l'Antico» §7b |
-| **Skullcrusher il Nero** — il duello a −1000 | vincere davanti all'orda, perché il potere è ciò che gli altri hanno visto | dice **il nome** dell'avversario prima di colpire, ogni volta | cap. IV Scena 11 |
+| **Skullcrusher il Nero** — il duello a −1000 | vincere davanti all'orda, perché il potere è ciò che gli altri hanno visto | dice **il nome** dell'avversario prima di colpire, ogni volta | cap. III Scena 11 |
 | **Zog'tar** — il generale dell'orda | prendere Hammerfist. Sa uccidere diecimila uomini | parla ai suoi **contando**: «due file», «tre ore», «cento» | «Il Viaggio a 1.000 Anni fa» Scena 8 |
 | **Balvar Fuocospento** — il runaio esiliato, consigliere | incidere di nuovo, per chi glielo lascia fare | **non smette di lavorare mentre ti parla**. La punta sull'ardesia continua sotto le sue frasi | «Il Viaggio a 1.000 Anni fa» Scena 7 |
 | **Grask** — l'araldo col corno, fuori dalla tenda | non perdere più il corno | **non parla: soffia** | «Il Viaggio a 1.000 Anni fa» Scene 6-8 |
@@ -744,9 +744,9 @@ invecchia con le piattaforme.
 | **Il Rituale dello Smeraldo** («Il Piano della Terra & Terros l'Antico» §9) | qui, e **solo qui**, un tono che cresce per tre round e si chiude di colpo sull'incastonatura |
 | **La Sala e gli Affreschi** («Il Ritorno e gli Affreschi») | eco lunga di stanza vuota. Le voci dei PG tornano indietro: falle tornare anche quando parlano piano |
 | **Il Cuore di Moradin** («La Resurrezione di Hella» §3-4) | **un battito.** Uno solo, lento, che si sente col corpo più che con l'orecchio. Smette quando Hella apre gli occhi |
-| **Hammerfist ≈372 DR, di notte** (cap. IV zona 2) | diecimila tende: cuoio, ferro, e voci in una lingua che non si capisce. **Mai grida**: è un accampamento che dorme |
+| **Hammerfist ≈372 DR, di notte** (cap. III zona 2) | diecimila tende: cuoio, ferro, e voci in una lingua che non si capisce. **Mai grida**: è un accampamento che dorme |
 | **Le mura all'alba** («Il Viaggio a 1.000 Anni fa» Scena 10) | tamburi, e sotto i tamburi **il drago che non si vede ancora** |
-| **Il duello con Skullcrusher** (cap. IV Scena 11) | il pubblico. Non i colpi: **la folla che reagisce ai colpi** |
+| **Il duello con Skullcrusher** (cap. III Scena 11) | il pubblico. Non i colpi: **la folla che reagisce ai colpi** |
 | **Il ritorno e la manifestazione** («Il Ritorno a Hammerfist» §4) | silenzio pieno, poi **una voce sola** che riconosce chi è arrivato |
 
 ---
@@ -760,8 +760,8 @@ Uno per master: il picco che il DM sa in anticipo, e che non manda di fretta.
 | «Il Piano della Terra & Terros l'Antico» | **Il Distacco** — l'Altare si centra sul guardiano (§8b) | è il round in cui il tavolo capisce che la stanza combatte con loro, non contro |
 | «Il Ritorno e gli Affreschi» | **La Visione Condivisa** dei Quattro Eroi (§5) | l'unico momento dell'arco in cui i quattro vedono **la stessa cosa** |
 | «La Resurrezione di Hella» | **Hella apre gli occhi** (§7) | tre sessioni di lutto si chiudono in una riga. Non aggiungere niente dopo |
-| cap. IV | **Il colpo finale del duello** (Scena 11): chi abbatte Skullcrusher, e *«com'è che lo fai?»* | il drago di mille anni fa cade per mano loro, o fugge ferito. Il gesto di Thorgrim con l'ascia di Thorik (Scena 4) è già stato giocato |
-| «X-bis · Lo strappo fra le ere (il box d'arrivo)» | **La manifestazione** (§4) | la disfatta che si ribalta davanti a chi l'aveva già data per persa |
+| cap. III | **Il colpo finale del duello** (Scena 11): chi abbatte Skullcrusher, e *«com'è che lo fai?»* | il drago di mille anni fa cade per mano loro, o fugge ferito. Il gesto di Thorgrim con l'ascia di Thorik (Scena 4) è già stato giocato |
+| «IX-bis · Lo strappo fra le ere (il box d'arrivo)» | **La manifestazione** (§4) | la disfatta che si ribalta davanti a chi l'aveva già data per persa |
 
 ⚠️ **La regola**: un beat che non sa qual è il suo picco lo brucia correndo. Se la
 serata è in ritardo, **si taglia altro** — non questo.
@@ -790,331 +790,7 @@ serata è in ritardo, **si taglia altro** — non questo.
 
 \page
 
-# III · Chi c'è stanotte: i cattivi, le schede, le mappe
-
-{{note
-##### ⚠ SOLO DM
-Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
-}}
-
-# Chi c'è stanotte, e dove sta
-
-> **Cos'è.** Le facce della serata, una per una, nell'ordine in cui arrivano:
-> chi è, cosa vuole, com'è, come parla, il ritratto e la scheda intera, uno
-> accanto all'altro. Le mappe della tenda e del campo sono in fondo al
-> capitolo. È lo stesso testo del master (cap. IV), copiato qui perché al
-> tavolo non si sfoglia: se cambia il master, cambia anche questo capitolo.
-
-## Zog'tar Deatheye, il generale
-
-<!-- include: 07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md#zogtar-chi -->
-| | |
-|---|---|
-| **Aspetto** | mezzo-ogre, grande quanto una porta di stalla, armatura completa di mithral annerita, di fattura nanica, presa ai nani. L'ascia a due mani appoggiata alla spalla. Al posto dell'occhio destro, una pietra nera levigata: l'**Occhio di Ossidiana**, un occhio vero |
-| **Vuole** | Hammerfist. Sa uccidere diecimila uomini, non sa dove colpire le mura: per quello c'è Balvar |
-| **Suona** | conta, sempre: *«due file», «tre ore», «cento»*. In ira: *«A ME, CANI! ABBATTETE LE OMBRE!»* |
-| **Sa** | niente dei PG, a meno che il corridore non sia arrivato |
-| **Eco** | come muore decide come comincia il duello. Se viene **umiliato e non ucciso**, l'orda che mille anni dopo sarà la Mano Rossa ha un generale in più nei suoi canti |
-| **Ritratto** | qui sotto. Ai giocatori si mostra dopo l'incontro, non prima |
-<!-- /include -->
-
-![Zog'tar Deatheye, il generale](../../Immagini/web/zogtar-deatheye.jpg)
-
-<!-- include: 07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md#zogtar-scheda -->
-{{monster,frame
-## Zog'tar Deatheye, generale dell'orda antica
-*Mezzo-Ogre/Orco Grande, caotico malvagio · Barbaro 14 / Guerriero 1* · GS 15 (Avanzato)
-___
-**Taglia** Grande · **Spazio** 3 m (2×2 quadretti) · **Portata** 3 m (2 quadretti)
-**Iniziativa** +9 · **Sensi** scurovisione 18 m (ogre e mezzorco, SRD); Ascoltare +11, Osservare +3
-
-**DIFESA**
-___
-**CA 26** (−1 taglia, +10 arm. completa di mithral +2, +3 DES, +4 nat), contatto 12, impreparato 26 (Schivare Prodigioso Migliorato); 24 in Ira. Il mithral alza la DES massima di **+2** sopra la base dell'armatura (SRD, *Materiali speciali*, mithral: la piastra completa ha base +1, quindi **+3**); è preda presa ai nani, e i nani la riconoscono · **pf 283** (15 DV, massimi per dado), 328 in Ira Superiore · TS Tempra +18 (+21 in Ira), Riflessi +9, Volontà +9 (+12 in Ira; +16 contro gli ammaliamenti, Volontà Indomita) · RD 3/— (barbaro 13) · Schivare Prodigioso Migliorato · Percepire Trappole +4 · Volontà Indomita (14°)  
-
-**ATTACCO**
-___
-Vel 12 m · **Mischia** in Ira, ascia a due mani +1 +29/+24/+19 (3d6+20, 20/×3); fuori dall'Ira (round di sorpresa) +26/+21/+16 (3d6+16) · **Distanza** 3 giavellotti Grandi +19 (BAB 15, DES +5, −1 taglia) (1d8+13 in Ira, 1d8+10 fuori dall'Ira), incremento 9 m · **Colpo Terrificante** (azione standard) +25 in Ira, 3d6+20; Riflessi con CD pari al danno, o vola via di 3 m e cade prono (+1d6 a lui e all'ostacolo se ne incontra uno) · **Attacco Poderoso** a due mani: fino a −15 al colpire per +30 ai danni  
-
-**TATTICHE**
-___
-La tenda della Scena 8: le quattro guardie gli tengono la CA, il sacerdote sta nella tenda.  
-
-**STATISTICHE**
-___
-For 30 (36 in Ira), Des 20, Cos 24 (30 in Ira), Int 16, Sag 16, Car 18 · BAB +15; Lotta +29 (+32 in Ira) · **Talenti** (7) Attacco Poderoso, Spingere Migliorato, Colpo Terrificante (talento da mostro, SRD), Ira Extra, Iniziativa Migliorata, Volontà di Ferro, Arma Focalizzata (ascia) · **Abilità** Ascoltare +11, Osservare +3, Intimidire +14 (8 gradi in Ascoltare, 10 in Intimidire, nessuno in Osservare) · **Altro equipaggiamento** armatura completa di mithral +2, ascia a due mani +1, 3 giavellotti (tutto di taglia Grande), 2 pozioni di *cura ferite gravi* (LI 5, 3d8+5, 750 mo l'una); Occhio di Ossidiana (sotto)  
-
-**CAPACITÀ SPECIALI**
-___
-- **Ira Barbarica Superiore** (6/giorno, con Ira Extra): +6 FOR, +6 COS, +3 Volontà, −2 CA, 13 round. Dopo l'Ira è affaticato (l'Ira Instancabile arriva al 17°).  
-- **Presenza Minacciosa**: entro 9 m, quando attacca o carica, Volontà CD 21 o scosso 1d4 round; chi supera il TS è immune per 24 ore (10 + ½ DV + CAR, e il resto come la presenza terrificante dei draghi; D57).  
-- **Occhio di Ossidiana** (artefatto minore maledetto, incastonato al posto dell'occhio destro, canone del DM): 3/giorno, azione di movimento, marca un bersaglio: −2 CA contro Zog'tar e +2 danni subiti da lui, 5 round. Prezzo: Zog'tar è **vulnerabile alla luce divina** (Luce di Lathander, Corona).  
-}}
-<!-- /include -->
-
-## Le quattro guardie della tenda
-
-Hobgoblin in armatura nera laccata, tutti uguali di proposito. Vogliono che
-Zog'tar non li veda mai esitare, perché l'ultimo che ha esitato è sul seggio,
-fra i teschi. Non parlano: al generale rispondono battendo il piatto dello
-spadone per terra, una volta sì, due no. Ritratto: nessuno.
-
-<!-- include: 07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md#guardie-scheda -->
-{{monster,frame
-## Guardia di Zog'tar (4)
-*Hobgoblin Medio · Guerriero 8 SRD sulle caratteristiche dell'hobgoblin* · GS 8
-___
-**Taglia** Media · **Spazio** 1,5 m (1 quadretto) ciascuno · **Portata** 1,5 m (1 quadretto)
-**Iniziativa** +1 · **Sensi** scurovisione 18 m; Ascoltare +1, Osservare +1 (senza gradi nelle due abilità)
-
-**DIFESA**
-___
-**CA** 19, +8 arm. completa, +1 DES, il massimo che l'armatura lascia; spadone, niente scudo  
-**pf** 60  
-**TS** Temp +8, Rifl +3, Vol +1  
-
-**ATTACCO**
-___
-**Velocità** 6 m (armatura pesante)  
-**Mischia** spadone +14 (2d6+6/19-20)  
-**Distanza** giavellotti +9 (1d6+4), incremento 9 m  
-
-**STATISTICHE**
-___
-Linguaggi: Comune, Goblin  
-Altro equipaggiamento: armatura completa, spadone, giavellotti  
-}}
-<!-- /include -->
-
-## Il sacerdote dell'orda
-
-Hobgoblin secco, dagli occhi gialli, la mano sinistra nera di fuliggine fino
-al polso, un bastone ferrato con appese ossa di dita. Canta invece di
-parlare, sempre la stessa cantilena, e la interrompe solo per dare ordini.
-Dorme sulla sua stuoia a N14. Dopo il barile è lui che mette la *luce* sul
-giavellotto, al round 3. Ritratto: nessuno.
-
-<!-- include: 07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md#sacerdote-scheda -->
-{{monster,frame
-## Sacerdote dell'orda
-*Hobgoblin Medio · Adepto 7* · GS 6
-___
-**Taglia** Media · **Spazio** 1,5 m (1 quadretto) · **Portata** 1,5 m (1 quadretto)
-**Iniziativa** +2 · **Sensi** scurovisione 18 m; Ascoltare +2, Osservare +2
-
-**DIFESA**
-___
-**CA 12** (+2 DES) · **pf 38** (7d6+14) · TS Temp +4, Rifl +4, Vol +7  
-
-**ATTACCO**
-___
-Vel 9 m · **Mischia** bastone ferrato +3 (1d6) · **Incantesimi** (3/4/3; CD 12 + livello): 0 *guida, individuazione del magico, luce*; 1° *benedizione, causare paura, comando, protezione dal bene*; 2° *vedere invisibilità, oscurità, forza del toro*  
-
-**TATTICHE**
-___
-Sta nella tenda di Zog'tar (Scena 8).  
-
-**STATISTICHE**
-___
-For 10, Des 14, Cos 15, Int 14, Sag 15, Car 8 · **Abilità** Ascoltare +2, Osservare +2, Concentrazione +12 · **Linguaggi** Comune, Goblin · **Altro equipaggiamento** bastone ferrato  
-}}
-<!-- /include -->
-
-## Grask, l'araldo col corno
-
-Hobgoblin di quindici anni, magro. Il corno sta nella custodia col glifo,
-incatenata al suo polso. Dorme seduto fuori dalla tenda, a P16, col braccio
-sopra la custodia. Vuole una cosa sola: non perderlo più. Non parla, soffia.
-Sveglio se l'ultima tacca segnata all'arrivo è la 4ª, addormentato dalla 5ª.
-Ritratto: nessuno.
-
-**Numeri** (combattente 1 dell'SRD): **CA 15** · **pf 6** · Riflessi +1 ·
-Ascoltare e Osservare +2, −10 ad Ascoltare finché dorme. Dopo il barile suona
-entro **1d4 round** dal boato, se è vivo.
-
-## Balvar Fuocospento, il runaio esiliato
-
-<!-- include: 07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md#balvar-chi -->
-| | |
-|---|---|
-| **Aspetto** | nano dello scudo vecchio, grembiule di cuoio, seduto su uno sgabello da bottega. Sulle ginocchia una lastra d'ardesia, in mano una punta di ferro |
-| **Vuole** | che Hammerfist cada **in fretta**, perché un assedio lungo è fame, e lui l'ha già vista. E che qualcuno dica che c'era |
-| **Suona** | non smette di incidere mentre parla. La punta sull'ardesia continua sotto le frasi |
-| **Sa** | **che i PG non sono di questo secolo**, unico in tutta Hammerfist. Dove vanno colpite le mura. La runa-vincolo sulla scaglia del drago, perché l'ha incisa lui |
-| **Non dice** | che ha un nipote di diciannove anni sul camminamento. Mai per primo |
-| **Ritratto** | qui sotto. Ai giocatori si mostra dopo l'incontro, non prima |
-<!-- /include -->
-
-![Balvar Fuocospento, il runaio esiliato](../../Immagini/ritratti/balvar-fuocospento.jpg)
-
-<!-- include: Bestiario/villain/balvar-fuocospento-cr13.md#scheda -->
-{{monster,frame
-## Balvar Fuocospento, il Consigliere dell'Orda
-*Umanoide Medio (nano), Chierico 9 di Abbathor / Runecaster 4, NE* · GS 13
-___
-**Taglia** Media · **Spazio** 1,5 m (1 quadretto) · **Portata** 1,5 m (1 quadretto)
-**Iniziativa** +2 · **Sensi** scurovisione 18 m; Ascoltare +5, Osservare +5
-
-**DIFESA**
-___
-**CA 24**, contatto 14, colto 22 (armatura completa di mithral +2, anello di protezione +2, DES +2) · **pf 101** (13 DV) · TS Temp +13, Rifl +8, **Vol +17** (+2 razziale vs magia) · immune a paura (patto con Abbathor) · **Debolezza** le sue rune sono **scritte** — chi legge il nanico antico e le vede può contrastarle (vedi il modulo).  
-
-**ATTACCO**
-___
-Vel 6 m · **Mischia** martello da guerra runico +1 +11/+6 (1d8+2/x3) · Domini **Inganno** e **Runa** (dominio Runa = FRCS). Incantesimi da **chierico di 13° livello**: è chierico 9 **e** Runecaster 4, e il Runecaster avanza il lancio (per questo ha *blade barrier*, che è di 6°). CD 15+liv: tipici *dispel magic, magic circle against good, greater magic weapon, divination, righteous might, blade barrier, slay living, silence, invisibility purge, glyph of warding, dimensional anchor*, *greater command* (uno slot di 5° libero).  
-
-**TATTICHE**
-___
-Dipendono da come è andata con lui prima dello scontro: il viaggio a mille anni fa, Scena 7, «Cosa fa quando comincia lo scontro» (recuperato non combatte e indica la runa della Catena; trattativa aperta guarda un round e poi sta con chi vince; minacciato combatte con Zog'tar, come dice «Come si combatte, se si arriva a combatterlo» nella stessa scena). **Morale**: sotto 30 pf non fugge e non implora, finisce di incidere la lastra con un'azione di round completo, l'ultima, e in quel turno non attacca e non lancia (decisioni D52 e D71 del DM, nella stessa scena).  
-
-**STATISTICHE**
-___
-For 12, Des 14, Cos 16, Int 16, **Sag 20**, Car 14 · BAB +9; Lotta +10 · **Abilità** Percepire Intenzioni +13, Concentrazione +19, Sapienza Magica +19, Conoscenze (storia) +19, Artigianato (incidere rune) +19 (il conto dei gradi è nella nota in testa) · **Talenti** Incidere Rune `[Private source — FRCS]`, Volontà di Ferro, Riflessi Fulminei, Incantare in Combattimento, Scrivere Pergamene · **Equipaggiamento** armatura completa di mithral +2, anello di protezione +2, martello da guerra runico +1, *cintura della forza del gigante +2*, *guanti della destrezza +2*, *fascia dell'intelletto +2*, *periapto della saggezza +2*, *mantello del carisma +2*, polvere di diamante per i glifi Equipaggiamento sopra la tabella: scelta del DM: almeno 45.212 mo contro i 35.000 della Tabella 4-23 del DMG 3.5 al livello effettivo 13; il GS resta 13.  
-
-**CAPACITÀ SPECIALI**
-___
-- **Rune incise (Runecaster 4)**: incide fino a **4 rune persistenti** su superfici o creature consenzienti/legate; una runa incisa **non consuma slot al momento dell'uso** e scatta alla condizione scritta. Alla tenda di Zog'tar (ARC-07 «Il Viaggio a 1.000 Anni fa», Scene 6 e 7): *invisibility purge* sulla soglia, *blade barrier* sul palo centrale, *silence* su sé stesso, **la Catena** (sotto). *Dimensional anchor* lo lancia, non lo incide.  
-- **La Catena di Skullcrusher (Su, unica)**: la runa-vincolo incisa nella scaglia sternale del drago. Finché regge, **Skullcrusher combatte per l'orda**. Non è dominazione — è un **contratto scritto nella carne**, e il drago lo sa.  
-- **Leggere il Fuori-Posto (Su, 3/giorno)**: come *detect magic* ma sulle **anomalie temporali**: percepisce chi non appartiene a questo secolo. **È il solo, in tutta Hammerfist ≈372 DR, che sa cosa sono i PG.**  
-}}
-<!-- /include -->
-
-## All'alba: Skullcrusher il Nero e le wyvern
-
-<!-- include: 07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md#skullcrusher-chi -->
-| | |
-|---|---|
-| **Aspetto** | drago nero vecchio (adulto maturo, se si usa l'Appendice A.1), snello e arrogante: collo lungo, cranio stretto e cornuto, scaglie nere opache con un riflesso verde d'olio. L'acido gli cola dalle fauci chiuse |
-| **Vuole** | vincere **davanti all'orda**, perché per lui il potere è quello che gli altri hanno visto |
-| **Teme** | che l'orda veda il guinzaglio. Chi dice la Catena ad alta voce se lo tira addosso (Scena 7, «Che cosa muove Skullcrusher») |
-| **Suona** | dice **il nome** dell'avversario prima di colpire, ogni volta. Il nome è l'incantesimo, *colpo accurato*: il morso arriva al round dopo. Non lo chiede: lo sa dal corno, o mette un epiteto al suo posto (Scena 7, «Che cosa muove Skullcrusher»). Per il resto provoca e commenta, e se il tavolo ci sta ci si parla |
-| **Eco** | la tabella B4 (§7): ogni ferita che Aegis Fang gli fa, la Forgia la ricorderà contro **Fauci di Palude** nel 1372; le altre no |
-| **Ritratto** | la tavola qui sotto. Solo per il DM fino al duello |
-<!-- /include -->
-
-![Skullcrusher nel cortile](../../Immagini/web/tavola-skullcrusher-nel-cortile.jpg)
-
-Stasera il drago è il **Vecchio**, e la scheda qui sotto è intera. L'Adulto
-di «Il Viaggio a 1.000 Anni fa» Appendice A.1, per un gruppo più debole, resta nel volume d'arco.
-
-<!-- nuova-pagina -->
-
-<!-- include: 07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md#skullcrusher-vecchio-scheda -->
-{{monster,frame
-## Skullcrusher Vecchio
-*Drago Enorme (acqua), caotico malvagio · drago nero Vecchio dell'SRD, Avanzato* · GS 17 (Vecchio GS 16, +1 Avanzato)
-___
-**Taglia** Enorme · **Spazio** 4,5 m (3×3 quadretti) · **Portata** 3 m (2 quadretti); 4,5 m (3 quadretti) con il morso
-**Iniziativa** +6 · **Sensi** percezione cieca 18 m, scurovisione 36 m, visione crepuscolare ×4; Ascoltare +31, Osservare +31 (Allerta, +2: SRD)
-
-**DIFESA**
-___
-**CA 39** (−2 taglia, +2 DES, +26 nat, +3 deflessione), contatto 13, impreparato 37; **43 con *armatura magica***, come al duello · **pf 337** (25d12+175) · TS Temp +24, Rifl +21, Vol +23 (con il mantello; senza oggetti CA 36, contatto 10, TS +21/+18/+20) · RD 10/magia · RI 22 · immune acido, sonno, paralisi  
-
-**ATTACCO**
-___
-Vel 18 m, volare 45 m (scarsa), nuotare 18 m · **Mischia** morso +34 (2d8+11), 2 artigli +29 (2d6+5), 2 ali +29 (1d8+5), colpo di coda +29 (2d6+16) · **Schiacciare** 2d8+16, Riflessi CD 29 (solo creature Piccole o minori) · **Soffio acido** (Sop) linea di 30 m, 16d4, Riflessi CD 31 dimezza, di nuovo dopo 1d4 round (1d4+1 se impregnante, sotto) · **Capacità magiche** (incantatore di 7°) 3/giorno *oscurità* (raggio 24 m); 1/giorno *corrompere l'acqua* (gittata 72 m, quella della Presenza; CD 26, la CD della sua Presenza Terrificante, come nell'SRD: rovina anche le pozioni che un PG ha addosso, se falliscono il TS); 1/giorno *crescita vegetale* (gittata 204 m) · **Incantesimi da stregone** (incantatore di 7°, CD 14 + livello; gittata vicina 12 m, media 51 m, lunga 204 m): 0 (6/giorno) *individuazione del magico, lettura del magico, mano magica, messaggio, resistenza, suono fantasma, frastornare*; 1° (7/giorno) *armatura magica, causare paura* (CD 15), *colpo accurato, dardo incantato, scudo*; 2° (7/giorno) *immagine speculare, spaventare* (CD 16), *vedere invisibilità*; 3° (5/giorno) *dissolvi magie, lentezza* (CD 17). Conosciuti 7/5/3/2, come lo stregone di 7° dell'SRD: ai conosciuti dell'Adulto più i due di 3° (D64, scelta del DM del 19/11) mancavano tre posti, e il DM li ha riempiti con *messaggio*, *causare paura* e *spaventare*  
-
-**STATISTICHE**
-___
-For 33 Des 14 Cos 25 Int 18 Sag 19 Car 18  
-}}
-
-**Oggetti al duello** Dal suo tesoro triplo (SRD: 36.000 mo al GS 17, × 3 = 108.000), circa 51.900 mo a prezzo SRD: **anello di protezione +3** (18.000), **mantello della resistenza +3** (9.000), **bacchetta di *paura*** (incantatore di 7°, 21.000: cono di 9 m, Volontà CD 16, panico per 7 round, scosso per 1 round chi riesce), **2 pergamene di *dominare persone*** (incantatore di 9°, 1.125 l'una: 13,5 m, Volontà CD 17) e **1 pergamena di *suggestione di massa*** (incantatore di 11°, 1.650: gittata media, 63 m, fino a 11 creature entro 9 m l'una dall'altra, Volontà CD 19). Bacchetta e pergamene sono tutte sulla lista dello stregone: la bacchetta non chiede prove, le pergamene una prova d'incantatore, d20+7 contro CD 10 e 12 (SRD, *Pergamene*). Bacchetta e *suggestione di massa* costano un'azione standard, presa con l'artiglio: quel round non morde e non soffia. *Dominare persone* ha tempo di lancio 1 round (SRD), quindi in passata non si legge: solo da fermo o fluttuando, e l'effetto arriva all'inizio del suo turno dopo. *Dominare persone* prende solo gli umanoidi: Thorik è immune per la Mente Vuota, Hella in forma animale non è una persona
-
-**Tattiche** Il duello della Scena 11: combatte in passata, dice il nome prima di colpire e fugge a ⅓ dei pf, circa **112 pf**. Al corno, prima di partire, lancia *vedere invisibilità*. *Immagine speculare* (1d4+2 immagini, 7 minuti) la lancia dal round 2, al primo turno in cui non soffia, con l'azione standard al posto della bacchetta. In passata chiude ogni turno a 19,5 m di quota, a più di 18 m da tutti i PG, fuori dalle cariche: in mischia lo si prende solo con un'azione preparata, che scatta quando entra nella portata di chi aspetta: col re, quando gli argani lo tirano giù fin lì; senza il re, quando le corde lo inchiodano (Scena 11, «Per tutti, tre cose SRD»). Nei turni senza soffio l'azione standard va prima a *immagine speculare*, come qui sopra; poi a *corrompere l'acqua*, al nome (*colpo accurato*) o alla bacchetta di *paura*, e l'ordine fra questi tre è da decidere al tavolo: a) *corrompere l'acqua* se ha visto qualcuno bere, poi il nome, poi la bacchetta; b) la bacchetta sul gruppo più fitto, poi il nome, e *corrompere l'acqua* solo se vede bere.  La bacchetta va sul gruppo più fitto; la prima pergamena di *dominare* (un round fermo o fluttuando, quindi dopo la prima paura) va sul PG che fa più danno e non è Thorik, la *suggestione di massa* sui nani delle corde, o degli argani se il re è in campo («lasciate le corde e salvatevi»). In A.1-ter, «Cosa cambia al tavolo», i numeri che contano nel duello.
-
-**Statistiche** For 33, Des 14, Cos 25, Int 18, Sag 19, Car 18 · BAB +25; Lotta +44 · **Talenti** Attacco in Volo, Capacità Focalizzata (soffio), Fluttuare, Iniziativa Migliorata, Riflessi Fulminei, Soffio Impregnante, Virare (non Ghermire), Volontà di Ferro, più Allerta · **Abilità** Ascoltare +31, Cercare +29, Concentrazione +32, Intimidire +29, Muoversi Silenziosamente +27, Nascondersi +19, Osservare +31, Sapienza Magica +29, Nuotare +18: come l'Adulto più Allerta (il blocco non spende i gradi dei tre DV in più)
-
-**Capacità speciali**
-- **Presenza Terrificante**: raggio 72 m, Volontà CD 26 (meno di 25 DV).
-- **Chi spaventa la Presenza**. Per l'SRD la Presenza Terrificante colpisce solo gli «avversari». Fauci di Palude distingue gli alleati dai nemici. Skullcrusher no: la Catena lo costringe e non considera alleati gli orchi e gli hobgoblin, per cui spaventa orchi, hobgoblin e nani allo stesso modo. Conti: le truppe di 1-4 DV hanno Volontà da +0 a +2 e contro CD 26 passano solo con il 20 naturale, il 5%. Su un gruppo di 20 ne cedono 19 (panico per 4d6 round), su uno di 100 ne cedono 95. Chi ha 5 DV o più è scosso e non in panico, e passa solo con il 20 anche con Volontà +5. I gruppi segnati «RESISTE» sulla lavagna hanno semplicemente fatto 20 naturale al tiro. Chi supera il tiro è immune per 24 ore.
-- **Soffio impregnante**, quando lo sceglie: chi ne prende danno ne riprende metà al round dopo; toglierselo è un'azione di round completo con Riflessi CD 31 (+2 rotolando a terra, e si resta proni); la ricarica sale di 1 round.
-- **Respirare sott'acqua** (Str).
-<!-- /include -->
-
-<!-- include: 07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md#wyvern-scheda -->
-{{monster,frame
-## Wyvern (2)
-*Drago Grande · wyvern SRD* · GS 6
-___
-**Taglia** Grande · **Spazio** 3 m (2×2 quadretti) ciascuno · **Portata** 1,5 m (1 quadretto)
-**Iniziativa** +1 · **Sensi** scurovisione 18 m, visione crepuscolare, fiuto
-
-**DIFESA**
-___
-**CA** 18  
-**pf** 59  
-**TS** Temp +7, Rifl +6, Vol +6  
-
-**ATTACCO**
-___
-**Velocità** 6 m, volare 18 m (scarsa)  
-**Mischia** pungiglione +10 (1d6+4 e veleno, Tempra CD 17, 2d6 COS), morso +8 (2d8+4), 2 ali +8 (1d8+2), 2 artigli +8 (2d6+4, solo in una passata con Attacco in Volo; con gli artigli a segno, afferrare migliorato)  
-
-**TATTICHE**
-___
-Vanno su chi tiene la corda dell'ala e su chi vola.  
-
-**STATISTICHE**
-___
-Lotta: +15  
-Talenti: Allerta, Attacco in Volo, Capacità Focalizzata (veleno), Multiattacco  
-
-*wyvern dell'SRD; i tiri salvezza sono quelli della sua scheda SRD*
-}}
-<!-- /include -->
-
-<!-- nuova-pagina -->
-
-## Le mappe: lo spiazzo, la tenda, il campo
-
-Le aree hanno le chiavi stampate sulle due piante, che seguono: C1-C6 stanno su M7-C, C1-C5 anche su M7-H, H1 solo su M7-H. I numeri delle piante restano le pedine.
-
-### C1 · Il telo est, «il telo a sinistra» di Balvar
-
-S10–S14 su M7-C. È il telo che Balvar consiglia: da qui si entra e si resta invisibili, senza runa né glifo. Chi taglia la tenda altrove resta invisibile, ma il taglio fa rumore: le guardie tirano Ascoltare contro il suo Muoversi Silenziosamente.
-
-### C2 · Il telo del glifo
-
-N15–P15 su M7-C, il telo sopra il seggio. Porta un *glifo di interdizione* legato ai nani: scoppio sonoro 5d8, Riflessi CD 18 dimezza, e il boato è l'allarme. Nella bolla di *silenzio* non fa danni e non esce (Scena 6).
-
-### C3 · Il palo centrale
-
-N12 su M7-C. Di legno, alto 6 m come gli altri due: è il palo maestro, e le due metà del colmo si incastrano su di lui. Regge la runa della barriera di lame: Balvar la attiva e il muro corre lungo la riga 12, da J12 a R12, 13d6, Riflessi CD 21 per evitarla (Scena 7). Zog'tar lo abbatte con Forza CD 20, azione standard: il telo crolla su J10–R14 e chi vola sotto finisce a terra, intralciato, finché non supera Riflessi CD 15 (Scena 8).
-
-### C4 · Le tende dei servi e del bottino
-
-B2–C3 su M7-C. Stanno sul bordo dello spiazzo, staccate l'una dall'altra, e dentro non ci sono soldati.
-
-### C5 · La tenda del turno dopo
-
-X4–Y5 su M7-C, a 9 m dal telo. Ci dormono le due guardie del turno dopo; se Balvar sta con i PG entrano dal telo del seggio al round 2.
-
-### C6 · Il fondo buio
-
-Q13–R14 su M7-C, più la striscia R10–R12 lungo il telo est: dove i bracieri non arrivano. Non dà occultamento contro le guardie hobgoblin né contro Balvar, che vedono al buio fino a 18 m. Ci si nasconde solo dietro una copertura (i tre pali, la tavola, lo schienale del seggio), con Nascondersi contro il loro Osservare.
-
-<!-- nuova-pagina -->
-
-![M7-C — La tenda del comando](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-M7C-TENDA-DEL-COMANDO_map01_m7-c-la-tenda-del-comando-di-zog-tar-notte-372-d.svg)
-
-![M7-C — Indicazioni e legenda](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-M7C-TENDA-DEL-COMANDO_map01_m7-c-la-tenda-del-comando-di-zog-tar-notte-372-d_legenda.svg)
-
-### H1 · Le tende della Guardia della Mano
-
-J4–K5 su M7-H, a 20-30 m dalla tenda del capo. Quattro tende da otto hobgoblin attorno al fuoco della lancia, a gruppi staccati: chi entra nella cella del fuoco prende 1d6 da fuoco.
-
-<!-- nuova-pagina -->
-
-![M7-H — Il campo del capo: lo spiazzo, la Guardia della Mano e i clan](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-M7H-QUARTIERE-DEL-COMANDO_map01_m7-h-il-campo-del-capo-lo-spiazzo-la-guardia-del.svg)
-
-![M7-H — Indicazioni e legenda: i numeri, le lettere delle zone e i simboli della mappa](../../Mappe/rendered-stampa-pianta/ARC07-MAPPE-M7H-QUARTIERE-DEL-COMANDO_map01_m7-h-il-campo-del-capo-lo-spiazzo-la-guardia-del_legenda.svg)
-
-
-\page
-
-# IV · Il duello con Skullcrusher
+# III · Il duello con Skullcrusher
 
 {{note
 ##### ⚠ SOLO DM
@@ -1133,7 +809,7 @@ Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora no
 > L'odore arriva prima di lui: palude, ferro, e qualcosa che corrode.
 > Nel cortile interno, Re Thorek stringe Frostcleaver con due mani, e alza gli occhi.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il duello è lo scontro che vale di più della notte: alla fine gli eroi dovrebbero avere i PX del 14°, e lo prendono all'arrivo (capitolo X).
+**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il duello è lo scontro che vale di più della notte: alla fine gli eroi dovrebbero avere i PX del 14°, e lo prendono all'arrivo (capitolo IX).
 
 <!-- pagina: una-colonna -->
 ### C.3 · Il duello in tre scambi (Scena 11)
@@ -1920,12 +1596,12 @@ A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX de
 - **Con tutte le quest, e senza le facoltative, ≈ 4.060 PX.** Skullcrusher Vecchio e Avanzato (GS 17, 3.900) e le due viverne (GS 6, ≈ 160): un incontro di EL 17.
 - Per un gruppo più debole, con Skullcrusher Adulto (GS 14) e le viverne, il duello vale 1.625.
 
-Alla fine del duello gli eroi dovrebbero avere i PX del 14° livello; il livello si prende all'arrivo (capitolo X).
+Alla fine del duello gli eroi dovrebbero avere i PX del 14° livello; il livello si prende all'arrivo (capitolo IX).
 
 
 \page
 
-# V · La mappa del duello: M7-B
+# IV · La mappa del duello: M7-B
 
 {{note
 ##### ⚠ SOLO DM
@@ -1945,7 +1621,7 @@ La pianta del cortile dove Skullcrusher cala all'alba (Scena 11), con la legenda
 
 \page
 
-# VI · Il Rituale della Forgia Eterna
+# V · Il Rituale della Forgia Eterna
 
 {{note
 ##### ⚠ SOLO DM
@@ -1954,7 +1630,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 Il drago è caduto o è fuggito, e l'orda sotto le mura non ha più nessuno che la spinga. Quello che resta è un lavoro da finire, e la Corona di Thorik è la prima a saperlo. Che cosa cambia l'esito del duello nel rito lo dice l'apertura della Scena 12.
 
-**Il livello degli eroi.** Gli eroi sono al 13° livello. Il 14° si prende all'arrivo (capitolo X, «Il riposo e il livello»).
+**Il livello degli eroi.** Gli eroi sono al 13° livello. Il 14° si prende all'arrivo (capitolo IX, «Il riposo e il livello»).
 
 ### SCENA 12 — Il Rituale della Forgia Eterna
 
@@ -2077,7 +1753,7 @@ vittoria nella battaglia antica, cioè adesso.
 | **Thorik** | irradia **+4 di morale** ad attacchi e tiri salvezza per ogni nano che lo veda |
 | **I nemici dei nani** | **Volontà CD 20** o **scossi** per 1 minuto |
 
-⏱️ **Durata e cadenza**: dura **fino all'alba del giorno dopo** la prima volta, quindi i PG arrivano a «X-bis · Lo strappo fra le ere (il box d'arrivo)» con *Possenza Divina* e *Protezione dal Male* ancora addosso; e da allora
+⏱️ **Durata e cadenza**: dura **fino all'alba del giorno dopo** la prima volta, quindi i PG arrivano a «IX-bis · Lo strappo fra le ere (il box d'arrivo)» con *Possenza Divina* e *Protezione dal Male* ancora addosso; e da allora
 resta alla Corona come potere **1/settimana**. È la cosa che la Corona sa fare
 da quando ha preso la terza pietra, e non una ricarica. L'Aura viene dal rito,
 non dal ritorno, e non aspetta che la Corona sia completa.
@@ -2138,7 +1814,7 @@ che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
 \page
 
-# VII · Il Rubino e il salto
+# VI · Il Rubino e il salto
 
 {{note
 ##### ⚠ SOLO DM
@@ -2147,7 +1823,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 La forgia batte dal cuore della montagna, il vento caldo soffia dalla fortezza verso la valle, e la voce di Moradin scende fra le tende. Solo allora l'orda getta le insegne e scappa. Subito dopo, il Rubino porta i quattro avanti di mille anni, e a ogni gemma è legato un nano di quel tempo, con la sua scheda.
 
-**Il livello degli eroi.** Gli eroi sono al 13° livello all'inizio del capitolo. Il 14° si prende all'arrivo (capitolo X, «Il riposo e il livello»).
+**Il livello degli eroi.** Gli eroi sono al 13° livello all'inizio del capitolo. Il 14° si prende all'arrivo (capitolo IX, «Il riposo e il livello»).
 
 ### SCENA 13 — Il Rubino e il ritorno
 
@@ -2200,7 +1876,7 @@ cielo è vuoto in tutti e due i casi.*
   si accende SOLO ORA** e diventa il motore del ritorno al 1372.
 - **Raccordo**: → il salto e le sei gemme (Scena 13-bis), le tre serate coi
   pregen (da `ARC08-DEF-1` in poi), poi la riemersione al **Cuore
-  della Montagna**, Giorno 3 dell'assedio del 1372. La **cucitura** è il **«X-bis · Lo strappo fra le ere (il box d'arrivo)»**.
+  della Montagna**, Giorno 3 dell'assedio del 1372. La **cucitura** è il **«IX-bis · Lo strappo fra le ere (il box d'arrivo)»**.
 - ► **Esito**: il **tono del Rubino** dipende da come è finito il duello (§7).
   Corona ora a **3 gemme accese**.
 
@@ -2220,7 +1896,7 @@ di mille anni, e il suo ultimo fuoco si divide in sei gemme. Ogni gemma porta
 a uno dei sei eroi di Hammerfist del 1372 (Borin, Dara, Harbek, Nala,
 Ragnhild, Yrsa): l'essenza di chi la sceglie entra nel corpo di quel nano, e
 ci resta per le tre serate coi pregen, da `ARC08-DEF-1` in poi. Il ritorno nei
-corpi dei PG è al Cuore della Montagna («X-bis · Lo strappo fra le ere (il box d'arrivo)», Scena 1). Prima della
+corpi dei PG è al Cuore della Montagna («IX-bis · Lo strappo fra le ere (il box d'arrivo)», Scena 1). Prima della
 serata si preparano sei pietre di vetro, una per colore, e le sei schede con
 le carte dei nani.
 
@@ -2249,7 +1925,7 @@ le carte dei nani.
    l'unico che non è un nano, tira **Tempra CD 20** prima di essere portato
    via. L'esito si segna **sulla scheda di Artemis**, che resta coperta, non
    sul nano che il giocatore muove nelle serate dei pregen. Che cosa costa e
-   quanto dura sta in un posto solo, l'arrivo («X-bis · Lo strappo fra le ere (il box d'arrivo)», Scena 1; nel booklet,
+   quanto dura sta in un posto solo, l'arrivo («IX-bis · Lo strappo fra le ere (il box d'arrivo)», Scena 1; nel booklet,
    cap. X-bis). Ai giocatori il DM dice solo che Artemis è stanco.
 4. I tre box della caduta, di fila.
 5. Le schede dei PG si girano a faccia in giù; sei pietre di vetro in mezzo
@@ -2271,7 +1947,7 @@ le carte dei nani.
     guida del gruppo di ricognizione: porta il gruppo sul crinale, ma dove
     andare lo decidono i giocatori.
 
-La Volontà CD 15 dello strappo resta all'arrivo («X-bis · Lo strappo fra le ere (il box d'arrivo)», Scena 1). Non si
+La Volontà CD 15 dello strappo resta all'arrivo («IX-bis · Lo strappo fra le ere (il box d'arrivo)», Scena 1). Non si
 dice quante serate dura, che cosa trovano i PG dopo, né chi c'è dietro una
 gemma prima del passo 8.
 
@@ -2379,7 +2055,7 @@ A testa, per un gruppo di quattro eroi di 13° livello. Il Rituale e il Rubino s
 
 \page
 
-# VIII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude
+# VII · La Forgia ricorda le ferite: il ponte verso Fauci di Palude
 
 {{note
 ##### ⚠ SOLO DM
@@ -2400,12 +2076,12 @@ La battaglia è finita, e Hammerfist conta. Conta i morti sulle mura e i vivi ne
 > profezia brillano come appena tagliate.
 > Mille anni sono tanti. La pietra, però, ha buona memoria.*
 
-**Il livello degli eroi.** Dopo il Salto gli eroi sono al 14° livello (capitolo X, «Il riposo e il livello»).
+**Il livello degli eroi.** Dopo il Salto gli eroi sono al 14° livello (capitolo IX, «Il riposo e il livello»).
 
 ## Ponte meccanico P5 (duello con Skullcrusher, ≈372 DR) → ARC-08 (Fauci di Palude, 1372 DR)
 
 > **Stato (B4)**: ⭐ deliverable cross-arc più importante dell'arco. Traduce
-> l'**esito del duello con Skullcrusher** (oggi cap. IV, Scena 11; nel vecchio P5 fast-play era la Scena 5) in un
+> l'**esito del duello con Skullcrusher** (oggi cap. III, Scena 11; nel vecchio P5 fast-play era la Scena 5) in un
 > **effetto quantificato** sullo statblock di **Fauci di Palude** nell'ARC-08
 > (GS 15, 337 PF).
 >
@@ -2423,11 +2099,11 @@ La battaglia è finita, e Hammerfist conta. Conta i morti sulle mura e i vivi ne
 
 ## 1. INPUT DAL P5 (cosa registra il fast-play)
 
-Dalla **Scena 11 di cap. IV**, il duello, si registrano due dati (nel vecchio P5 era la Scena 5; stasera la Scena 5 è la notte nella fortezza):
+Dalla **Scena 11 di cap. III**, il duello, si registrano due dati (nel vecchio P5 era la Scena 5; stasera la Scena 5 è la notte nella fortezza):
 
 1. **Esito del duello**: `UCCISO` / `FERITO GRAVE` / `FUGGITO` / `VINTO SPORCO`.
    Col vinto sporco gli avi ricacciano il drago e non si registra nessuna ferita
-   ancestrale (cap. IV §6). Quale riga del §2 vale per Fauci, in quel caso, è da
+   ancestrale (cap. III §6). Quale riga del §2 vale per Fauci, in quel caso, è da
    decidere al tavolo: a) quella di `FUGGITO`; b) nessuna. 
 2. **Ferite ancestrali segnate** (`N`): numero di colpi di **Aegis Fang**
    andati a segno su Skullcrusher durante il duello (la "Cicatrice della
@@ -2457,7 +2133,7 @@ Indipendente dall'esito (si somma):
   - **+1 di competenza ai tiri per colpire** contro Fauci, **oppure**
   - **+1d6 danni** ai colpi che vanno a segno su Fauci.
 - Cap: **N ≤ 3** (max **+3 TxC** o **+3d6**).
-- **Cicatrice fisica** (se Aegis Fang colpì Skullcrusher in volo, cap. IV Scena 11):
+- **Cicatrice fisica** (se Aegis Fang colpì Skullcrusher in volo, cap. III Scena 11):
   Fauci ha una **cicatrice a forma di martello** su un'ala → **−2 metri alla
   Volare** (45 → 43) e i PG che lo sanno hanno **+2 di circostanza** a
   colpirlo mentre è in volo.
@@ -2478,7 +2154,7 @@ Indipendente dall'esito (si somma):
 
 \page
 
-# IX · Dopo la serata: PX ed echi
+# VIII · Dopo la serata: PX ed echi
 
 {{note
 ##### ⚠ SOLO DM
@@ -2555,7 +2231,7 @@ della Corona.
 
 \page
 
-# X · Il ritorno: l'arrivo a Hammerfist, 1372
+# IX · Il ritorno: l'arrivo a Hammerfist, 1372
 
 {{note
 ##### ⚠ SOLO DM
@@ -2564,7 +2240,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 # Il ritorno: l'arrivo a Hammerfist, 1372
 
-Per chi conduce la serata dopo le tre coi pregen: che cosa succede quando i quattro tornano nei loro corpi, in quale ordine, e che cosa va detto al tavolo. La serata del duello si ferma al Salto (capitolo VII), e l'arrivo si gioca più tardi. Ogni fatto qui sotto ha la sua fonte nel repo e la porta con sé.
+Per chi conduce la serata dopo le tre coi pregen: che cosa succede quando i quattro tornano nei loro corpi, in quale ordine, e che cosa va detto al tavolo. La serata del duello si ferma al Salto (capitolo VI), e l'arrivo si gioca più tardi. Ogni fatto qui sotto ha la sua fonte nel repo e la porta con sé.
 
 ## Che cosa si consegna la sera del duello
 
@@ -2579,7 +2255,7 @@ Alla fine del Salto ognuno ha in mano la scheda del nano della sua gemma, con la
 | bianca | Ragnhild Mantoferro | Maga Invocatrice 10° / Maestra del Sapere 3° | 13 |
 | color rame | Yrsa Portastendardo | Cavaliera 12°, Ordine del Drago | 12 |
 
-Fonte dei livelli: i fogli pregen del pacchetto di stampa. Due gemme restano al DM: se nessuno prende la viola, Dara la muove il DM (cap. VII Scena 13-bis).
+Fonte dei livelli: i fogli pregen del pacchetto di stampa. Due gemme restano al DM: se nessuno prende la viola, Dara la muove il DM (cap. VI Scena 13-bis).
 
 Ogni foglio ha il ritratto del nano, la frase della gemma, una riga di ruolo e «La tua prima scena»: le mura di Hammerfist, la notte prima dell'assedio, con un box d'arrivo che comincia dall'odore. Il box è lo stesso per tutti e sei. È l'anteprima della scena d'apertura di ARC-08, e il giocatore la legge dal suo foglio.
 
@@ -2605,7 +2281,7 @@ Il giocatore la legge a voce alta quando il DM glielo chiede, appena riprende il
 
 ## Che cosa succede all'arrivo
 
-1. I giocatori lasciano i sei nani e riprendono i loro personaggi. Si legge il box dello strappo fra le ere, stampato qui sotto dalla «X-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1.
+1. I giocatori lasciano i sei nani e riprendono i loro personaggi. Si legge il box dello strappo fra le ere, stampato qui sotto dalla «IX-bis · Lo strappo fra le ere (il box d'arrivo)» Scena 1.
 2. I quattro riemergono al Cuore della Montagna, nel Giorno 3 dell'assedio, al round 11 dell'ultima resistenza dei Novanta (Ponte d'arrivo di ARC-08, §2). Non atterrano nella Sala della Forgia deserta.
 3. All'arrivo vale Volontà CD 15, o frastornati per 1 round. Thorik non tira: la Mente Vuota della Corona lo rende immune.
 4. Arrivano informati: i bonus maturati dai pregen si applicano prima del round della riscossa (Ponte d'arrivo, §3.1 e §3.3; Esiti e contingenze di ARC-08, §5).
@@ -2616,14 +2292,14 @@ Il Salto vale come una notte di sonno. Tornano gli incantesimi e gli usi giornal
 
 ## Artemis, l'alba e il livello negativo
 
-Artemis ha tirato Tempra CD 20 alla partenza, e l'esito è sulla sua scheda. Che cosa pesa dall'arrivo, e fino a quando, è scritto in un posto solo: il pegno di carne della «X-bis · Lo strappo fra le ere (il box d'arrivo)», Scena 1 (capitolo X-bis).
+Artemis ha tirato Tempra CD 20 alla partenza, e l'esito è sulla sua scheda. Che cosa pesa dall'arrivo, e fino a quando, è scritto in un posto solo: il pegno di carne della «IX-bis · Lo strappo fra le ere (il box d'arrivo)», Scena 1 (capitolo IX-bis).
 
 Al tavolo il DM dice soltanto che Artemis è stanco.
 
 
 \page
 
-# X-bis · Lo strappo fra le ere (il box d'arrivo)
+# IX-bis · Lo strappo fra le ere (il box d'arrivo)
 
 {{note
 ##### ⚠ SOLO DM
@@ -2637,7 +2313,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 Si legge all'arrivo, in apertura della serata che segue le tre coi pregen
 (da `ARC08-DEF-1` in poi): i giocatori lasciano i sei eroi di
 Hammerfist e tornano nei loro personaggi. L'accensione del Rubino, la voce di
-Moradin, la caduta e le sei gemme stanno in cap. VII, Scene 13 e 13-bis. Qui
+Moradin, la caduta e le sei gemme stanno in cap. VI, Scene 13 e 13-bis. Qui
 c'è solo il filo, e nessuna azione.
 
 > **Read-aloud — lo strappo, il filo.** *Il rosso vi stringe in
@@ -2656,7 +2332,7 @@ in mano lo dice. Il suo primo ordine da portatore della Corona arriva sempre
 col primo gesto della Scena 2, nel giro dei gesti.
 
 **Il pegno di carne**. Artemis, l'unico dei quattro che non è un nano, ha tirato
-**Tempra CD 20** alla partenza, la sera del duello (cap. VII Scena 13-bis). Il
+**Tempra CD 20** alla partenza, la sera del duello (cap. VI Scena 13-bis). Il
 pegno si è segnato sulla sua scheda, rimasta coperta per le tre serate coi
 pregen, e pesa da adesso: è **affaticato** in ogni caso, e se la Tempra è
 fallita ha anche **un livello negativo** fino all'alba successiva. L'alba
@@ -2683,7 +2359,7 @@ gioca il giorno dell'arrivo, Artemis lo gioca col pegno addosso.
 - *Che cosa li toglie.* *Ristorare inferiore* toglie l'affaticato e non il
   livello negativo `[SRD: Lesser Restoration]`: lo lancia Hella, se le resta.
   *Ristorare* toglie tutti e due `[SRD: Restoration]`, in tre round, e nel
-  gruppo viene solo dalle pergamene comprate da Brynja (cap. IV, «Cosa hanno
+  gruppo viene solo dalle pergamene comprate da Brynja (cap. III, «Cosa hanno
   comprato»), lette da Artemis con Usare Oggetti Magici CD 27. Sono le
   stesse che rialzano Re Thorek (Scena 3): quella letta per Artemis al re
   non resta.
@@ -2694,7 +2370,7 @@ speso.
 
 **Che cosa torna con loro.** Tutto quello che portano addosso, comprato al
 banco della fucina compreso: pozioni, pergamene, bacchette, rune, come l'ascia
-e lo scudo del capo fabbro (cap. IV §6).
+e lo scudo del capo fabbro (cap. III §6).
 La ricchezza si riconta nell'ARC-08.
 
 
@@ -2761,6 +2437,53 @@ gliela portano la riprende in cambio della sua parola, non di monete.
 > **venduto** alla fucina (Scena 5) resta qui, e ritorna come reliquia (§7).
 
 ---
+
+<!-- pagina: una-colonna -->
+### A.1 · Skullcrusher il Nero (Scena 11)
+
+Skullcrusher è un **drago nero adulto maturo** dell'SRD, con la
+resistenza agli incantesimi e la lista degli incantesimi. I numeri sono quelli
+della tabella del drago nero (d20srd.org, *Dragon, True*); talenti, abilità e
+incantesimi conosciuti sono quelli dell'SRD. Sopra c'è il template **Avanzato**
+di PF1e, nella versione completa (+4 a tutte le caratteristiche, +2 di armatura
+naturale), **senza alzare il GS**: vale come un GS 15 e si conta come 14.
+
+{{monster,frame
+## Skullcrusher il Nero, il Primo Nero
+*Drago Enorme (acqua), caotico malvagio · drago nero adulto maturo, Avanzato · capostipite di Fauci di Palude* · GS 14
+___
+**Taglia** Enorme · **Spazio** 4,5 m (3×3 quadretti) · **Portata** 3 m (2 quadretti); 4,5 m (3 quadretti) con il morso
+**Iniziativa** +6 · **Sensi** percezione cieca 18 m, scurovisione 36 m, visione crepuscolare ×4; Ascoltare +29, Osservare +29
+
+**DIFESA**
+___
+**CA 33** (−2 taglia, +2 DES, +23 naturale), contatto 10, impreparato 31; **37 con *armatura magica***, che si lancia prima del duello e dura 5 ore: al duello della Scena 11 è **già addosso**, quindi CA 37 · **pf 297** (22d12+154) · TS Temp +20, Rifl +17, Vol +19 · RD 10/magia · RI 21 · immune acido, sonno, paralisi  
+
+**ATTACCO**
+___
+Vel 18 m, volare 45 m (scarsa), nuotare 18 m · **Mischia** morso +30 (2d8+10), 2 artigli +25 (2d6+5), 2 ali +25 (1d8+5), colpo di coda +25 (2d6+15) · Spazio 4,5 m, portata 3 m (morso 4,5 m) · **Schiacciare** (in volo o saltando, azione standard) 2d8+15, Riflessi CD 28 o immobilizzati; solo contro creature Piccole o minori: i nani e i PG Medi non li schiaccia · **Soffio acido** (Sop) linea di 30 m, 14d4, Riflessi CD 30 dimezza (28 + Capacità Focalizzata), di nuovo dopo 1d4 round · **Capacità magiche** 3/giorno *oscurità* (raggio 21 m); 1/giorno *corrompere l'acqua* (CD 25: rovina anche le pozioni che un PG ha addosso, se falliscono il TS) · **Incantesimi da stregone** (incantatore di 5°, CD 14 + livello): 0 (6/giorno) *individuazione del magico, lettura del magico, mano magica, resistenza, suono fantasma, frastornare*; 1° (7/giorno) *armatura magica, scudo, colpo accurato, dardo incantato*; 2° (5/giorno) *vedere invisibilità, immagine speculare*  
+
+**TATTICHE**
+___
+Il duello della Scena 11: combatte in passata, dice il nome prima di colpire e fugge a ⅓ dei pf. In A.1-ter, «Cosa cambia al tavolo», i numeri che contano nel duello.  
+
+**STATISTICHE**
+___
+For 31, Des 14, Cos 25, Int 18, Sag 19, Car 18 · BAB +22; Lotta +40 · **Talenti** Attacco in Volo, Capacità Focalizzata (soffio), Fluttuare, Iniziativa Migliorata, Riflessi Fulminei, Soffio Impregnante, Virare, Volontà di Ferro · **Abilità** Ascoltare +29, Cercare +29, Concentrazione +32, Intimidire +29, Muoversi Silenziosamente +27, Nascondersi +19, Osservare +29, Sapienza Magica +29, Nuotare +18  
+
+**CAPACITÀ SPECIALI**
+___
+- **Soffio impregnante**, quando lo sceglie: chi ne prende danno ne riprende metà al round dopo; toglierselo è un'azione di round completo con Riflessi CD 30 (+2 rotolando a terra, e si resta proni); la ricarica sale di 1 round.  
+- **Presenza Terrificante** (Str): raggio 63 m, Volontà CD 25; chi ha meno di 22 DV è scosso per 4d6 round (4 DV o meno: in preda al panico); chi supera il TS è immune per 24 ore.  
+- **Respirare sott'acqua** (Str).  
+}}
+
+**Perché GS 14** (scelta del DM): la nota D8 lo voleva GS 12, un Adulto «potenziato» senza numeri. Adesso è un drago dell'SRD intero, Avanzato senza alzare il GS. EL 14 sulla carta, 15 al tavolo: sotto il tetto di APL+4. Il vero climax resta Fauci nel 1372: qui si semina.
+- Boost log: due talenti cambiati, scelti fra le versioni più forti (regola del DM: prima il 3.5 completo, poi PF1e, poi SRD) — GS 14 → 14 (vale 15), EL invariato — il DM vuole la versione più terrificante. *Virare* → **Capacità Focalizzata (soffio)** (SRD, *Ability Focus*: +2 alla CD, soffio CD 28 → 30). *Attacco Poderoso* → **Soffio Impregnante** (*Clinging Breath*) `[Private source — Draconomicon (WotC 2003), p. 67]`: talento di metasoffio, **fuori dall'SRD**; si sceglie a ogni soffio, e quando lo usa la ricarica sale di 1 round. Diverge dall'SRD solo qui: il resto del blocco è il drago nero adulto maturo dell'SRD con il template Avanzato. Restano *Ghermire*, *Fluttuare* e *Attacco in Volo*, che la Scena 11 usa, e *Riflessi Fulminei* e *Volontà di Ferro*, che reggono i TS. Il telaio è stato riverificato sulla tabella SRD (*Black Dragon*, adulto maturo: 22 DV, FOR 27, COS 21, CA 29, soffio 14d4 CD 26, Presenza CD 23, RI 21, LI 5) e il template rifatto: i numeri del blocco tornano tutti. Il grado d'età sopra (Vecchio, GS 16) è quello di A.1-bis, il drago del duello per il gruppo di 13°. 🔎 Il testo del talento viene da una trascrizione secondaria del Draconomicon.
+- Boost log: un talento cambiato: *Ghermire* → **Virare** (SRD, *Wingover*) — GS 14 → 14 (vale 15), EL invariato — la presa in bocca è la firma di Fauci di Palude contro Thorik, e il duello del 372 non deve ripetere quello del 1372. Skullcrusher combatte in passata e dice il nome prima di colpire, con *colpo accurato*, che aveva già. Il drago è meno letale sul singolo PG: niente picco della presa, il soffio in bocca e la caduta. Vale anche per il Vecchio, che ha i talenti di questo blocco.
+
+
+<!-- /pagina -->
 
 <!-- pagina: una-colonna -->
 ### A.1-ter · Cosa cambia al tavolo, con l'Adulto o con il Vecchio
@@ -3114,7 +2837,7 @@ questa tabella.
 | **Cavalieri dei lupi** | il primo e l'ultimo blocco | il worg qui sotto. Goblin in sella: combattente 1, Ascoltare e Osservare +2 |
 | **Vedette goblin** | complicazione 4 | goblin SRD (GS 1/3): Ascoltare e Osservare +2, scurovisione 18 m |
 | **Squadrone di 6 hobgoblin** | complicazione 6 | a 24 m; manda il corridore. Nello skill challenge sente con Ascoltare e Osservare +2 (Scena 6); se combatte, ha i numeri della pattuglia dei tre fallimenti, qui sotto |
-| **Ronda di orchi** | accorre alla tenda e agli scontri (Scene 6 e 8) | quattro orchi della ronda, qui sotto (gli stessi di «X-bis · Lo strappo fra le ere (il box d'arrivo)» A.1), col loro sergente |
+| **Ronda di orchi** | accorre alla tenda e agli scontri (Scene 6 e 8) | quattro orchi della ronda, qui sotto (gli stessi di «IX-bis · Lo strappo fra le ere (il box d'arrivo)» A.1), col loro sergente |
 | **La pattuglia dei tre fallimenti** | skill challenge | otto hobgoblin guerrieri di 4° livello, EL 10, qui sotto; ogni round 1d6, con 1 uno corre alla tenda |
 | **Treant di Adamantio** | la Collana di Hella (Scene 5, 8, 10, 11) | qui sotto in breve; la scheda intera è in «La Resurrezione di Hella» A.2 |
 | **Wyvern** (2, scalatura per un gruppo di 13°) | scortano il drago dal round 2 (Scena 11) | qui sotto |
@@ -3222,7 +2945,7 @@ Dura 1 ora.
 ___
 For 29  
 
-*la scheda intera è nell'appendice delle statistiche della Resurrezione di Hella*
+*i numeri del master DEF-4, evocazione della Collana di Hella*
 }}
 
 <!-- blocco: wyvern-scheda -->

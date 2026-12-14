@@ -370,6 +370,9 @@ def numera_rimandi(typ: str, romani: bool = False) -> str:
         # «appendice delle mappe, in fondo» (sigle_d_appendice): la pagina dell'appendice
         t = re.sub(r"appendice delle (mappe|creature),? in fondo(?!#rif)",
                    lambda m: segna(m, "", f"Appendice: le {m.group(1)}"), t)
+        # senza l'appendice delle creature: la prima appendice del volume
+        t = re.sub(r"(?<!delle )appendice, in fondo(?!#rif)",
+                   lambda m: segna(m, "", "Appendice:").replace("appendice, in fondo", "appendice", 1), t)
         # «statistiche in A.6»: la sigla d'appendice senza capitolo (non nei titoli)
         t = "\n".join(r if r.lstrip().startswith("=") else
                       _SIGLA_A.sub(lambda m: segna(m, "", m.group("sigla")), r)
@@ -1111,7 +1114,7 @@ CHIAVI_NOTE = {
     "player_footer", "front_matter", "cover_image", "cover_tag", "intro_md",
     "out", "chapters", "carta", "capolettera", "fregio", "colophon", "formato",
     "schede", "chi_si_incontra", "pagine_nei_rimandi", "indice_analitico",
-    "guida_righe_finali", "indice_profondita",
+    "guida_righe_finali", "indice_profondita", "appendice_mappe", "appendice_creature",
     # Non le compone nessuna delle due catene: le legge misura_ordine.py
     # (ADR-0145), e il manifest è il loro posto perché stanno accanto ai
     # capitoli che giudicano.
@@ -1313,7 +1316,10 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
     predefinito = bool(man.get("capolettera", True))
     # «prima-volta» (ADR-0122): chi è presentato e le mappe stampate, capitolo
     # per capitolo, perché il corpo li stampi una volta sola
-    volume = {"capitolo": "", "persone": {}, "mappe": {}, "native": {}} \
+    volume = {"capitolo": "", "persone": {}, "mappe": {}, "native": {},
+              # `"appendice_mappe": false`: le mappe non stampate nei capitoli
+              # restano nel volume d'arco, senza appendice in fondo
+              "senza_appendice_mappe": man.get("appendice_mappe") is False} \
         if modo == "prima-volta" and indice is not None else None
     if volume is not None:
         for cap, titolo, f in elenco:
@@ -1357,7 +1363,8 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
         if cap.get("sezioni"):
             md = fondi_contratto_e_scheda(md)
         if volume is not None:
-            md = sigle_d_appendice(md)
+            md = sigle_d_appendice(md, senza_mappe=bool(volume and volume.get("senza_appendice_mappe")),
+                                   senza_creature=man.get("appendice_creature") is False)
         corpo = md_to_typ(md, f.parent,
                           capolettera=bool(cap.get("capolettera", predefinito)))
         corpo = re.sub(r"\A\s*=\s[^\n]*\n", "", corpo)   # il titolo lo dà il manifest
@@ -1365,9 +1372,12 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
             corpo = numera_rimandi(corpo, romani=bool(cap.get("rimandi_romani")))
         parti.append(corpo)
         parti.append("")
-    if appendice:
+    # `"appendice_creature": false`: una scheda per creatura, nel capitolo dove
+    # si incontra la prima volta; l'appendice in fondo non ne ripete nessuna
+    if appendice and man.get("appendice_creature") is not False:
         parti.append("#appendice-creature()")
-    if volume is not None and volume["mappe"] and indice is not None:
+    if (volume is not None and volume["mappe"] and indice is not None
+            and not volume.get("senza_appendice_mappe")):
         parti.append(appendice_mappe(volume["mappe"], indice, base))
     testo = "\n".join(parti)
     # L'indice analitico e' opt-in dal manifest: non tutti i volumi lo vogliono

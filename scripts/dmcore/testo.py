@@ -1041,7 +1041,7 @@ _SIGLA_APPENDICE_A = re.compile(r"\b[Aa]ppendice\s+A(?:\.\d+(?:-(?:bis|ter))?)?(
 _SIGLA_APPENDICE_D = re.compile(r"\b[Aa]ppendice\s+D(?![\w-])(?!\.\d)")
 
 
-def sigle_d_appendice(md: str) -> str:
+def sigle_d_appendice(md: str, senza_mappe: bool = False, senza_creature: bool = False) -> str:
     """Nel booklet di serata (manifest «prima-volta», ADR-0122) le appendici
     del master non si stampano con le loro sigle: «Appendice A.2» è
     l'appendice delle creature del volume, «Appendice D» quella delle mappe.
@@ -1049,6 +1049,10 @@ def sigle_d_appendice(md: str) -> str:
 
     >>> sigle_d_appendice("(Appendice A.2; EL 16) e la mappa M7-C (Appendice D).")
     '(appendice delle creature, in fondo; EL 16) e la mappa M7-C (appendice delle mappe, in fondo).'
+    >>> sigle_d_appendice("la mappa M7-C (Appendice D).", senza_mappe=True)
+    "la mappa M7-C (mappe del volume d'arco)."
+    >>> sigle_d_appendice("l'Adulto (Appendice A.1).", senza_creature=True)
+    "l'Adulto (appendice, in fondo)."
     >>> sigle_d_appendice("Numeri in Appendice A.4. Poi")
     'Numeri in appendice delle creature, in fondo. Poi'
     >>> sigle_d_appendice("## APPENDICE A — STATISTICHE\\n\\nvedi Appendice A.2").endswith("vedi Appendice A.2")
@@ -1056,5 +1060,11 @@ def sigle_d_appendice(md: str) -> str:
     """
     if re.search(r"^#{1,4}\s+APPENDICE [AD]\b", md, re.M):
         return md
-    md = _SIGLA_APPENDICE_A.sub("appendice delle creature, in fondo", md)
+    # senza l'appendice delle creature (manifest `appendice_creature: false`)
+    # le schede stanno nell'appendice del volume, una per creatura
+    md = _SIGLA_APPENDICE_A.sub("appendice, in fondo" if senza_creature
+                                else "appendice delle creature, in fondo", md)
+    if senza_mappe:
+        # il volume non stampa l'appendice delle mappe: stanno nel volume d'arco
+        return _SIGLA_APPENDICE_D.sub("mappe del volume d'arco", md)
     return _SIGLA_APPENDICE_D.sub("appendice delle mappe, in fondo", md)

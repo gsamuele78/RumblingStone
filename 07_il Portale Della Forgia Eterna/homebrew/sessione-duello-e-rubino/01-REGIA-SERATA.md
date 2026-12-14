@@ -84,7 +84,7 @@ ne tiene la stessa copia.
 | 5 | `DEF-4` Appendice A.5 e, nella Scena 11, «Ordine di scena col re»: il re in campo, Brynja, la guardia, le baliste coi rampini e gli argani |
 | 5 | `DEF-4` Scene 12 e 13: i cinque momenti e i tre box |
 | 5 | `DEF-4` §6 (l'ultima riga, il vinto sporco) e §7 (il tono del Rubino) |
-| 5 | `DEF-4` Scena 13-bis, o il capitolo VII del booklet: i dieci passi del salto. Da preparare: sei pietre di vetro, una per colore, e le sei schede con le carte dei nani (`08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md`) |
+| 5 | `DEF-4` Scena 13-bis, o il capitolo VI del booklet: i dieci passi del salto. Da preparare: sei pietre di vetro, una per colore, e le sei schede con le carte dei nani (`08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md`) |
 
 **Lo stato, dal log della sessione 6**<!-- apparato --> (`campaign/sessions/2026-11-20_session-6.md`,
 sul ramo del gruppo)<!-- /apparato --> `[CANONE GIOCATO 2026-11-20]`. L'ultima colonna dice
@@ -115,7 +115,7 @@ cosa chiedere al tavolo, dove il log tace.
 | **Durik** | la prima runa d'acido è attiva su di lui `[CANONE GIOCATO 2026-11-20]`. Prende +50% dall'acido: con la runa prima il +50%, poi −20 (`DEF-4` §1, Hella) | il soffio: la riga 4-bis della regia dei primi round, Scena 11 |
 | **Hella** | *protezione dall'energia* (acido) addosso `[CANONE GIOCATO 2026-11-20]`: assorbe 12 punti per livello d'incantatore, fino a 120, e poi si scarica `[SRD: Protection from Energy]` | il soffio, 16d4 (in media 40) con Riflessi CD 31, e l'acido impregnante del round dopo |
 | **Gli usi del giorno** | i PG hanno dormito: gli usi giornalieri sono pieni. *Dragondoom* di Aegis Fang 3 al giorno; lo *Scudo del Custode* di Hella 1 al giorno; il Salto Fiammeggiante di Tordek 3 al giorno | `DEF-4` Scena 11, «Artefatti» e «Chi non vola». La Cintura di Tordek rifiuta; i Bracieri no. All'alba Hella non ha chiamato nessuno; Hella ha usato uno dei tre semi della Collana, da cui nasce un Treant (`DEF-4` Scena 5, «I Treant») nella battaglia con Zog'tar, ma poi hanno dormito 8 ore `[CANONE — DM 2026-11-27, serata-30-11 n. 10]`: all'alba i semi sono tornati tutti e tre, e le tre cariche della Collana sono intere (`DEF-4` Scena 5, D65) |
-| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende all'arrivo (cap. X, «Il riposo e il livello»)<!-- storico --> (fino al 2026-12-01: al primo riposo dopo la battaglia di Hammerfist, D90)<!-- /storico --> | §7 |
+| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende all'arrivo (cap. IX, «Il riposo e il livello»)<!-- storico --> (fino al 2026-12-01: al primo riposo dopo la battaglia di Hammerfist, D90)<!-- /storico --> | §7 |
 | **La benedizione dei chierici e le Benedizioni della Sala** | +2 morale al colpire e ai danni per 12 ore dal consiglio; le Benedizioni per 24 ore vissute dalla preghiera (`DEF-4` §0-bis, Scena 4) | la benedizione dei chierici stasera **non c'è più**: le 12 ore sono passate nel sonno. Le Benedizioni della Sala ci sono finché non sono passate 24 ore vissute dalla preghiera all'Altare: se il gruppo ha pregato all'ingresso nella Sala, di solito all'alba ci sono ancora (`DEF-4` §0-bis) `[CANONE — DM 2026-10-19, giro 4 n. 3]`<!-- storico --> (fino al 2026-12-14: «all'alba sono finite tutte e due», `[CANONE — DM 2026-11-27, serata-30-11 n. 6]`; vale la regola delle 24 ore)<!-- /storico --> |
 | **Il resto dell'inventario** | pozioni, pergamene, bacchette: la tabella della regia della notte, §1 | quello che hanno bevuto o letto il 20/11 lo sanno loro |
 
@@ -308,12 +308,12 @@ scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
 *protezione* lanciata alla vista del drago.
 
 **`DEF-4` Scena 13-bis, il salto.** Subito dopo la chiusa di Moradin. La
-regia passo per passo è nella scena, e in stampa nel capitolo VII del booklet, «Il Rubino e il salto». Qui
+regia passo per passo è nella scena, e in stampa nel capitolo VI del booklet, «Il Rubino e il salto». Qui
 solo i due tiri:
 
 - **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: l'esito si
   segna sulla sua scheda, quella coperta. Che cosa pesa e fino a quando sta
-  in un posto solo, `DEF-5` Scena 1 (nel booklet, cap. X-bis). Ai giocatori
+  in un posto solo, `DEF-5` Scena 1 (nel booklet, cap. IX-bis). Ai giocatori
   si dice solo che Artemis è stanco;
 - **l'iniziativa**, per l'ordine di scelta delle gemme: Thorik non tira e
   sceglie per primo.
@@ -351,7 +351,7 @@ Si trascrive **sul ramo del gruppo**<!-- apparato --> (`python3 scripts/dm.py se
 | ☐ | La Tempra di Artemis: livello negativo sì o no (affaticato comunque), segnato sulla sua scheda | |
 | ☐ | Cosa resta di incantesimi, usi e cariche: è la tabella di `DEF-5` §0 | |
 | ☐ | I PX di Hella (§7) | |
-| ☐ | Il livello: il 14° si segna sulle schede (cap. X, «Il riposo e il livello») | |
+| ☐ | Il livello: il 14° si segna sulle schede (cap. IX, «Il riposo e il livello») | |
 
 **Echi da armare**, se il tavolo li ha prodotti (proposte: il DM decide quali
 e con che sigla): la frase del finisher; la prima frase dell'ascia, che a
@@ -364,7 +364,7 @@ hanno parlato dello zio; la runa nata dal martello di Balvar, se ha colpito.
 
 La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo) è
 in `DEF-4` Scena 13-bis; in
-stampa, il capitolo VII del booklet. La serata si chiude lì (§4, «Lo stop»).
+stampa, il capitolo VI del booklet. La serata si chiude lì (§4, «Lo stop»).
 `DEF-5` Scena 1, lo strappo, apre la serata dopo le tre coi nani delle gemme.
 
 ---
@@ -380,7 +380,7 @@ della serata, per loro, non contano. Hella è a **91.066** dopo la sessione 6
 Rubino `[CANONE — DM 2026-12-13, card del livello]`.
 
 **Quando si prende il livello.** All'arrivo: le regole stanno in un posto
-solo, il cap. X, «Il riposo e il livello». Stasera, nel duello, si combatte
+solo, il cap. IX, «Il riposo e il livello». Stasera, nel duello, si combatte
 al 13°.<!-- storico --> Fino al 2026-12-01: «Il 14° si prende al primo riposo dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (`DEF-5` §8 e §6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
 
 **I PX della serata, per Hella**, dal master (`DEF-4` §8 A):
