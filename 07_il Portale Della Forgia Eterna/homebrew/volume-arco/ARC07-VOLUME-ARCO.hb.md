@@ -9982,7 +9982,7 @@ successo in più o in meno, si applica allo stesso modo.
 
 | Scena 11 · EL 17 | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
-| **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena |
+| **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi sentiti di notte nel corno di Grask |
 | **Dove** | Il cortile |
 | **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf (230 in prova e alla ripresa), CA 39 (43 con *armatura magica*), contatto 13. Dal round 2 due wyvern, su chi tiene la corda o l'argano e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek è nel cortile; in campo come esca vale A.5 |
 | **Chi vuole cosa** | Il drago vuole vincere davanti all'orda: per lui il potere è quello che gli altri hanno visto |
