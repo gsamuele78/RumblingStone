@@ -1078,4 +1078,4 @@ def sigle_d_appendice(md: str, senza_mappe: bool = False, senza_creature: bool =
     if senza_mappe:
         # il volume non stampa l'appendice delle mappe: stanno nel volume d'arco
         return _SIGLA_APPENDICE_D.sub("mappe del volume d'arco", md)
-    return _SIGLA_APPENDICE_D.sub("appendice delle mappe, in fondo", md)
+    return _SIGLA_APPENDICE_D.sub("appendice delle mappe", md)

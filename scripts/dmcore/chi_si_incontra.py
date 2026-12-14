@@ -458,7 +458,7 @@ def arricchisci(md: str, f: Path, idx: Indice, pg: set[str] = frozenset(),
             j = i
             while j + 1 < len(righe) and righe[j + 1].strip():
                 j += 1
-            fine = "." if volume.get("senza_appendice_mappe") else ", e intera nell'appendice delle mappe in fondo."
+            fine = "." if volume.get("senza_appendice_mappe") else ", e intera nell'appendice delle mappe."
             inserimenti.append((j, ["", f"*La mappa {c} è nel {nativa}{fine}*"]))
             fatto.append(f"mappa {c}: rimando al {nativa}")
             continue
@@ -472,7 +472,7 @@ def arricchisci(md: str, f: Path, idx: Indice, pg: set[str] = frozenset(),
             while j + 1 < len(righe) and righe[j + 1].strip():
                 j += 1
             inserimenti.append((j, ["", f"*La mappa {c} è nel {volume['mappe'][c]}, e intera "
-                                        f"nell'appendice delle mappe in fondo.*"]))
+                                        f"nell'appendice delle mappe.*"]))
             fatto.append(f"mappa {c}: rimando al {volume['mappe'][c]}")
             continue
         if volume is not None:

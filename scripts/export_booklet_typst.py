@@ -1388,7 +1388,12 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
         mp = appendice_mappe(volume["mappe"], indice, base)
         # `"appendice_mappe_prima_di": "<titolo>"`: l'appendice delle mappe sta
         # davanti all'appendice che il manifest nomina, non in fondo al volume
-        prima = man.get("appendice_mappe_prima_di")
+        # Standard (ADR-0122, ordine delle appendici come le AP: regione, poi
+        # creature, poi tesori e numeri): senza la chiave, la mappa sta davanti
+        # al primo capitolo che si intitola «Appendice…»; senza capitoli così, in fondo.
+        prima = man.get("appendice_mappe_prima_di") or next(
+            (c.get("title") for c in man.get("chapters", [])
+             if str(c.get("title", "")).startswith("Appendice")), None)
         k = next((j for j, x in enumerate(parti)
                   if prima and x.startswith("#capitolo-aperto(" + json.dumps(prima, ensure_ascii=False))), None)
         if k is None:
