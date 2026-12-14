@@ -5177,7 +5177,7 @@ attacca mai.
 | Al corno, quando lo sceglie il DM | *immunità agli incantesimi* (4°, dominio Protezione) | il re | immune agli incantesimi di 4° o meno, 90 minuti; copre la *paura* della bacchetta |
 | Al corno, quando lo sceglie il DM | *resistenza agli incantesimi* (5°, dominio Protezione) | il re | RI 21, 9 minuti; ferma anche le cure di Brynja se il re non la abbassa |
 
-**Domini.** Brynja ha il dominio della Protezione e quello dei Nani, che Moradin concede nei Reami. Il dominio dei Nani dà il talento **Grande Tempra** gratuito (potere concesso; fonte: realmshelps.net, «Cleric Domains of Faerûn», voce Dwarf, copia web da riscontrare sul libro). Ha un solo slot di dominio per livello, e lo riempie con un incantesimo di uno dei due domini, a scelta (SRD, *Cleric*: «one or the other each day in his domain spell slot»; la tabella del 9° ha un solo «+1» per livello da 1° a 5°). Il dominio dei Nani ha *arma magica* (1°), *resistenza dell'orso* (2°), *glifo di interdizione* (3°), *arma magica superiore* (4°) e *fabbricare* (5°). Il 4° e il 5° slot di dominio restano quelli sopra: *immunità agli incantesimi* e *resistenza agli incantesimi* sono di Protezione, e nessuna cifra cambia.
+**Domini.** Brynja ha il dominio della Protezione e quello dei Nani, che Moradin concede nei Reami. Il dominio dei Nani dà il talento **Grande Tempra** gratuito (potere concesso; fonte: realmshelps.net, «Cleric Domains of Faerûn», voce Dwarf, copia web, non il libro). Ha un solo slot di dominio per livello, e lo riempie con un incantesimo di uno dei due domini, a scelta (SRD, *Cleric*: «one or the other each day in his domain spell slot»; la tabella del 9° ha un solo «+1» per livello da 1° a 5°). Il dominio dei Nani ha *arma magica* (1°), *resistenza dell'orso* (2°), *glifo di interdizione* (3°), *arma magica superiore* (4°) e *fabbricare* (5°). Il 4° e il 5° slot di dominio restano quelli sopra: *immunità agli incantesimi* e *resistenza agli incantesimi* sono di Protezione, e nessuna cifra cambia.
 
 ⚠ **Due incantesimi non vanno sul re.** *Potere divino* e *favore
 divino* hanno raggio **Personale** nell'SRD: Brynja li può lanciare solo su di
@@ -5720,7 +5720,7 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 13    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
 14    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜💀💀💀🟫🟫🟫🟫🟫🟫🟫🏰
 15    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜💀🏗💀🟫🟫🟫🟫🟫🟫🟫🏰   M15 anello nel selciato: ancora del cavo dell'argano 3
-16    🏰🟫🟫🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜💀💀💀🔵🟫🟫🔵🔵🟫🟫🏰   i 4 PG
+16    🏰🟫🟫🔵🟫🟫🟫🟫🟫🟫🟫⬜⬜💀💀💀🔵🟫🟫🔵🔵🟫🟫🏰   Thorik, Artemis, Hella (Tordek sul camminamento)
 17    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🔵⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜🏰   Re Thorek I, alle spalle dei PG
 18    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
 ════════════════════════════════════════════════════════════════════════
@@ -5734,7 +5734,7 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde (B10, W10) e arg
 @north N
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
-@mark 3 ; G16 ; Tordek
+@mark 3 ; G16 ; Tordek, sul camminamento accanto a Thorik (3 round suoi)
 @mark 4 ; L17 ; Re Thorek I (8 pf se la Scena 10 è andata male)
 @mark 5 ; Q16 ; Artemis
 @mark 6 ; T16 ; Hella, con Durik accanto
