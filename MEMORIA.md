@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-14 | PIANO-RIPRESA-ORCHESTRATA | R-225, booklet del Duello riletto con un modello più forte (43 difetti, 3 blocc… |  |
+| 2026-12-14 | PIANO-RIPRESA-ORCHESTRATA | R-225, booklet del Duello riletto con un modello più forte (43 difetti, 3 blocc… | `test_misure_in_prova` 16 passati; `misura_stampa --check` del Duello verde sui tetti; distanza dalle AP invariata |
 | 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, artefatti separati nello standard dei manuali per richiesta di Jfs: Coro… | Controllo voci: 1255 frasi, 0 mancanti; `test_versioni_artefatti` 6 passati. Aperte su card: Bastione 140/14 m³, Ghianda in Interazioni G, durata +4 dell'Aura,… |
 | 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, schede Corona e Aegis rimesse come erano ai giocatori dove mancavano pez… | Limiti: C2, C7, C8 e le voci per il regolista in `confronto.md` |
 | 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, sequenza del Rubino: le righe per il DM che facevano accendere il Rubino… | Nessun box toccato; ritocchi a testi giocatore e `ARC08-DEF-1` «Quando si gioca» elencati per Jfs |
