@@ -367,7 +367,7 @@ def numera_rimandi(typ: str, romani: bool = False) -> str:
                    lambda m: segna(m, m.group("rom"), m.group("key") or ""), t)
         if romani:
             t = _RIF_ROMANO_NUDO.sub(lambda m: segna(m, m.group("rom"), m.group("key") or ""), t)
-        # «appendice delle mappe, in fondo» (sigle_d_appendice): la pagina dell'appendice
+        # «appendice delle mappe» (sigle_d_appendice): la pagina dell'appendice
         t = re.sub(r"appendice delle (mappe|creature),? in fondo(?!#rif)",
                    lambda m: segna(m, "", f"Appendice: le {m.group(1)}"), t)
         # «statistiche in A.6»: la sigla d'appendice senza capitolo (non nei titoli)

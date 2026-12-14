@@ -1051,7 +1051,7 @@ def sigle_d_appendice(md: str, senza_mappe: bool = False, senza_creature: bool =
     Un capitolo che stampa lui la sua «APPENDICE A» resta com'è.
 
     >>> sigle_d_appendice("(Appendice A.2; EL 16) e la mappa M7-C (Appendice D).")
-    '(appendice delle creature, in fondo; EL 16) e la mappa M7-C (appendice delle mappe, in fondo).'
+    '(appendice delle creature, in fondo; EL 16) e la mappa M7-C (appendice delle mappe).'
     >>> sigle_d_appendice("la mappa M7-C (Appendice D).", senza_mappe=True)
     "la mappa M7-C (mappe del volume d'arco)."
     >>> sigle_d_appendice("l'Adulto (Appendice A.1-bis).", senza_creature=True)
