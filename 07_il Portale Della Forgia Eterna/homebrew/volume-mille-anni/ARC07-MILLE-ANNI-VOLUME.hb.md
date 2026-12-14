@@ -3742,7 +3742,7 @@ atterra sempre su una superficie e mai sul drago, e dopo l'atterraggio Tordek
 non cade; il colpo viene dopo l'atterraggio:
 alla quota del drago si arriva, ma col salto il drago in volo non si colpisce.
 
-**Nella serata di ripresa**: Tordek parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro. Fa quello che la tabella qui sopra e «Chi non vola» già gli danno, Salto Fiammeggiante compreso (3 al giorno, 6-8 punti); non c'è nessuna regola nuova. Da decidere al tavolo: a) i tre round si giocano prima dell'iniziativa, con gli altri fermi; b) dentro l'ordine normale, uno per turno. 
+**Nella serata di ripresa**: i PG partono dalle posizioni dell'immagine M7-B, nel cortile; Tordek parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro. Fa quello che la tabella qui sopra e «Chi non vola» già gli danno, Salto Fiammeggiante compreso (3 al giorno, 6-8 punti); non c'è nessuna regola nuova. Da decidere al tavolo: a) i tre round si giocano prima dell'iniziativa, con gli altri fermi; b) dentro l'ordine normale, uno per turno. 
 
 #### 🪂 Chi non vola — cosa fa nei round in quota
 
@@ -4252,7 +4252,7 @@ nell'ordine in cui hanno scelto.
 | **Vogliono reclutare Thorgrim / portarlo nel futuro** | Impossibile (non è «loro»): Thorgrim resta, e la sua eco è l'affresco A3 della Sala della Forgia. Commovente: si separano da un fratello che è già polvere da mille anni. |
 | **Vogliono attaccare il drago di notte, sulle colline** | Si può. Le colline sono a qualche chilometro, e il drago vede al buio e sente chi è invisibile entro 18 m. Di notte non combatte per l'orda: combatte due round per orgoglio, poi vola via, perché la Catena lo lega al campo e non alle colline. Il danno che ha preso **resta** all'alba, ma il duello comincia **senza sorpresa**: li conosce. Costa **2 tacche**, e la Scena 7 resta da fare |
 | **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il rito (Scena 12) e la Scena 13 si fanno comunque, e il Rubino si accende dopo la forgia, il vento e la voce di Moradin (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
-| **FALLIMENTO — il duello va malissimo / due PG a terra / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il rito della Scena 12 ha la voce «misericordia e dovere», e il Rubino si accende come sempre alla Scena 13, e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. Nella serata di ripresa i PG partono dal camminamento est, non dal cortile: che cosa vale come ritirata è da decidere al tavolo: a) il gruppo lascia il camminamento e le mura e scende nella fortezza; b) il gruppo smette di combattere il drago e si mette al riparo, ovunque stia.  |
+| **FALLIMENTO — il duello va malissimo / due PG a terra / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile**), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A), il rito della Scena 12 ha la voce «misericordia e dovere», e il Rubino si accende come sempre alla Scena 13, e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
 
 ---
 
@@ -4877,7 +4877,7 @@ attacca mai.
 | Al corno, quando lo sceglie il DM | *immunità agli incantesimi* (4°, dominio Protezione) | il re | immune agli incantesimi di 4° o meno, 90 minuti; copre la *paura* della bacchetta |
 | Al corno, quando lo sceglie il DM | *resistenza agli incantesimi* (5°, dominio Protezione) | il re | RI 21, 9 minuti; ferma anche le cure di Brynja se il re non la abbassa |
 
-**Domini.** Brynja ha il dominio della Protezione (il 4° e il 5° slot di dominio, qui sotto). Il secondo dominio non è in scheda, e nessuna cifra di questo capitolo lo richiede.
+**Domini.** Brynja ha il dominio della Protezione e quello dei Nani, che Moradin concede nei Reami. Il dominio dei Nani dà il talento **Grande Tempra** gratuito (potere concesso; fonte: realmshelps.net, «Cleric Domains of Faerûn», voce Dwarf, copia web da riscontrare sul libro). Ha un solo slot di dominio per livello, e lo riempie con un incantesimo di uno dei due domini, a scelta (SRD, *Cleric*: «one or the other each day in his domain spell slot»; la tabella del 9° ha un solo «+1» per livello da 1° a 5°). Il dominio dei Nani ha *arma magica* (1°), *resistenza dell'orso* (2°), *glifo di interdizione* (3°), *arma magica superiore* (4°) e *fabbricare* (5°). Il 4° e il 5° slot di dominio restano quelli sopra: *immunità agli incantesimi* e *resistenza agli incantesimi* sono di Protezione, e nessuna cifra cambia.
 
 ⚠ **Due incantesimi non vanno sul re.** *Potere divino* e *favore
 divino* hanno raggio **Personale** nell'SRD: Brynja li può lanciare solo su di
@@ -4896,7 +4896,7 @@ tavolo, senza cucirli sul drago.
 **Il 5° livello**. *Cura ferite leggere di massa* nell'SRD
 è un incantesimo da chierico di 5° per tutti i chierici, non solo per il
 dominio della Guarigione: il primo slot di 5° la lancia comunque. Il secondo
-slot di 5° è quello di dominio, e deve contenere un incantesimo del dominio.
+slot di 5° è quello di dominio, e deve contenere un incantesimo di uno dei due domini.
 Nei Reami, Moradin dà i domini della Terra, del Bene, della Legge, della
 Protezione e dei Nani, non la Guarigione. Con la Protezione lo slot vale
 *resistenza agli incantesimi*, che nell'SRD è un incantesimo, non solo una
@@ -5007,7 +5007,7 @@ nella scena del re a **230 pf**: 337 meno i tre colpi di Artemis (21, 52 e
 34). Nella stessa serata Tordek aveva portato tre colpi in Salto Fiammeggiante, in tre round diversi: non contano, perché il salto atterra su una superficie, mai sul drago, e il colpo viene dopo l'atterraggio: la scena del re
 parte da 230 pf, e la serata di ripresa comincia da lì, col duello già avanzato e tutte le posizioni com'erano: solo Tordek parte accanto a Thorik sul camminamento, con tre round suoi (sopra, «PG che volano o saltano»). La soglia di fuga resta **112**, un
 terzo di 337, quindi al drago restano 118 pf da perdere prima della paura.
-Quando il re avanza lo sceglie il DM: la regola
+Il drago riparte da V1, a circa 45 m, e il re entra con circa 20 pf in meno (circa 123 su 143) per un attacco del drago subito prima. Quando il re avanza lo sceglie il DM: la regola
 sta nella Scena 11, «Ordine di scena col re». La tabella
 qui sotto conta i round da quando avanza.
 
