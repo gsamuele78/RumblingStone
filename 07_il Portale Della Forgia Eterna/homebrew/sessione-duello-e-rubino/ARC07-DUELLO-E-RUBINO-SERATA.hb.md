@@ -2713,8 +2713,6 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 ### B. Tesoro PREGENERATO (i doni di Re Thorek I + il bottino del passato)
 
-<!-- tabella: larga -->
-
 | Dove | Oggetto (pregenerato) | Valore |
 |---|---|---|
 | Scena 4 (il consiglio, se fiducia piena) | **Benedizione degli Antenati**: 4 **pozioni di *cura ferite gravi*** dell'antica fucina, all'11° livello dell'incantatore (curano 3d8+11). Al tavolo le ha consegnate **il sergente** per ordine del re, e i giocatori le chiamano «di CFC»: curano più di una CFC al minimo livello (3d8+5), perché l'incantatore è all'11° | 6.600 mo (3 × 11 × 50 l'una) |
