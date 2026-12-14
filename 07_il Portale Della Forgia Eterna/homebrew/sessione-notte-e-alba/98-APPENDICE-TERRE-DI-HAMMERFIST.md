@@ -170,7 +170,7 @@ Quasi tutto ciò che conta stanotte sta in cose che gli eroi conoscono già nell
 
 **Il Torque di Thorek I.** Oro vecchio, ritorto come una corda, consumato liscio dove la barba lo sfrega da cent'anni. Un re nanico se lo toglie solo con le sue mani, davanti a tutti.
 
-**La Catena.** Sta nella scheda di Balvar (capitolo V), e in gioco nella Scena 11.
+**La Catena.** Sta nella scheda di Skullcrusher (capitolo III, A.1-bis) e in gioco nella Scena 11.
 
 **L'Occhio di Ossidiana.** La pietra nera al posto dell'occhio destro di Zog'tar. È un occhio vero `[CANONE — DM 2026-09-24]`. Gli eroi non ne sanno niente finché non lo vedono.
 

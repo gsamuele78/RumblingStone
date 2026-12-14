@@ -333,7 +333,7 @@ cosa chiedere al tavolo, dove il log tace.
 | **Durik** | la prima runa d'acido è attiva su di lui. Prende +50% dall'acido: con la runa prima il +50%, poi −20 («Il Viaggio a 1.000 Anni fa» §1, Hella) | il soffio: la riga 4-bis della regia dei primi round, Scena 11 |
 | **Hella** | *protezione dall'energia* (acido) addosso: assorbe 12 punti per livello d'incantatore, fino a 120, e poi si scarica `[SRD: Protection from Energy]` | il soffio, 16d4 (in media 40) con Riflessi CD 31, e l'acido impregnante del round dopo |
 | **Gli usi del giorno** | i PG hanno dormito: gli usi giornalieri sono pieni. *Dragondoom* di Aegis Fang 3 al giorno; lo *Scudo del Custode* di Hella 1 al giorno; il Salto Fiammeggiante di Tordek 3 al giorno | cap. III Scena 11, «Artefatti» e «Chi non vola». La Cintura di Tordek rifiuta; i Bracieri no. All'alba Hella non ha chiamato nessuno; Hella ha usato uno dei tre semi della Collana, da cui nasce un Treant («Il Viaggio a 1.000 Anni fa» Scena 5, «I Treant») nella battaglia con Zog'tar, ma poi hanno dormito 8 ore: all'alba i semi sono tornati tutti e tre, e le tre cariche della Collana sono intere («Il Viaggio a 1.000 Anni fa» Scena 5, D65) |
-| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende all'arrivo (cap. IX, «Il riposo e il livello») | §7 |
+| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende nel Salto del Rubino, che vale come una notte di sonno (cap. IX, «Il riposo e il livello») | §7 |
 | **La benedizione dei chierici e le Benedizioni della Sala** | +2 morale al colpire e ai danni per 12 ore dal consiglio; le Benedizioni per 24 ore vissute dalla preghiera («Il riferimento rapido» §0-bis, Scena 4) | la benedizione dei chierici stasera **non c'è più**: le 12 ore sono passate nel sonno. Le Benedizioni della Sala ci sono finché non sono passate 24 ore vissute dalla preghiera all'Altare: se il gruppo ha pregato all'ingresso nella Sala, di solito all'alba ci sono ancora («Il riferimento rapido» §0-bis) |
 | **Il resto dell'inventario** | pozioni, pergamene, bacchette: la tabella della regia della notte, §1 | quello che hanno bevuto o letto il 20/11 lo sanno loro |
 
@@ -591,7 +591,7 @@ ha già i PX del 14°, che comincia a
 91.000. Al duello tutti e quattro sono di **13°**; il 14° arriva nel salto del
 Rubino.
 
-**Quando si prende il livello.** All'arrivo: le regole stanno in un posto
+**Quando si prende il livello.** Nel Salto del Rubino, che vale come una notte di sonno: le regole stanno in un posto
 solo, il cap. IX, «Il riposo e il livello». Stasera, nel duello, si combatte
 al 13°.
 
@@ -1589,7 +1589,7 @@ A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX de
 - **Con tutte le quest, e senza le facoltative, ≈ 4.060 PX.** Skullcrusher Vecchio e Avanzato (GS 17, 3.900) e le due viverne (GS 6, ≈ 160): un incontro di EL 17.
 - Per un gruppo più debole, con Skullcrusher Adulto (GS 14) e le viverne, il duello vale 1.625.
 
-Alla fine del duello gli eroi dovrebbero avere i PX del 14° livello; il livello si prende all'arrivo (capitolo IX).
+Alla fine del duello gli eroi dovrebbero avere i PX del 14° livello; il livello si prende nel Salto (capitolo IX).
 
 
 \page
@@ -1623,7 +1623,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 Il drago è caduto o è fuggito, e l'orda sotto le mura non ha più nessuno che la spinga. Quello che resta è un lavoro da finire, e la Corona di Thorik è la prima a saperlo. Che cosa cambia l'esito del duello nel rito lo dice l'apertura della Scena 12.
 
-**Il livello degli eroi.** Gli eroi sono al 13° livello. Il 14° si prende all'arrivo (capitolo IX, «Il riposo e il livello»).
+**Il livello degli eroi.** Gli eroi sono al 13° livello. Il 14° si prende nel Salto del Rubino, che vale come una notte di sonno (capitolo IX, «Il riposo e il livello»).
 
 ### SCENA 12 — Il Rituale della Forgia Eterna
 
@@ -1666,7 +1666,6 @@ che l'incontro ha appena scelto.
 
 ![Re Thorek I, il re di una fortezza giovane](../../Immagini/ritratti/re-thorek-i.jpg)
 
-![Thorgrim Barbadiferro, l'antenato](../../Immagini/ritratti/thorgrim-barbadiferro.jpg)
 
 #### La scena, i primi tre momenti
 
@@ -1816,7 +1815,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 La forgia batte dal cuore della montagna, il vento caldo soffia dalla fortezza verso la valle, e la voce di Moradin scende fra le tende. Solo allora l'orda getta le insegne e scappa. Subito dopo, il Rubino porta i quattro avanti di mille anni, e a ogni gemma è legato un nano di quel tempo, con la sua scheda.
 
-**Il livello degli eroi.** Gli eroi sono al 13° livello all'inizio del capitolo. Il 14° si prende all'arrivo (capitolo IX, «Il riposo e il livello»).
+**Il livello degli eroi.** Gli eroi sono al 13° livello all'inizio del capitolo. Il 14° si prende nel Salto del Rubino, che vale come una notte di sonno (capitolo IX, «Il riposo e il livello»).
 
 ### SCENA 13 — Il Rubino e il ritorno
 
@@ -2740,7 +2739,7 @@ Punti del congegno, già decisi:
   è un comando in nanico: lo grida il re quando il drago picchia, ed è il segnale
   per gli argani, solo alla picchiata.
 
-**Le guardie reali**. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto, e dove la fonte non c'è è INFERRED.
+**Le guardie reali**. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto.
 
 <!-- blocco: guardia-reale-scheda -->
 {{monster,frame
@@ -3150,7 +3149,7 @@ Quasi tutto ciò che conta stanotte sta in cose che gli eroi conoscono già nell
 
 **Il Torque di Thorek I.** Oro vecchio, ritorto come una corda, consumato liscio dove la barba lo sfrega da cent'anni. Un re nanico se lo toglie solo con le sue mani, davanti a tutti.
 
-**La Catena.** Sta nella scheda di Balvar (capitolo V), e in gioco nella Scena 11.
+**La Catena.** Sta nella scheda di Skullcrusher (capitolo III, A.1-bis) e in gioco nella Scena 11.
 
 **L'Occhio di Ossidiana.** La pietra nera al posto dell'occhio destro di Zog'tar. È un occhio vero. Gli eroi non ne sanno niente finché non lo vedono.
 

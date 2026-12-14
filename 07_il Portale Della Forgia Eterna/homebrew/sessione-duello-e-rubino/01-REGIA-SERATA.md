@@ -115,7 +115,7 @@ cosa chiedere al tavolo, dove il log tace.
 | **Durik** | la prima runa d'acido è attiva su di lui `[CANONE GIOCATO 2026-11-20]`. Prende +50% dall'acido: con la runa prima il +50%, poi −20 (`DEF-4` §1, Hella) | il soffio: la riga 4-bis della regia dei primi round, Scena 11 |
 | **Hella** | *protezione dall'energia* (acido) addosso `[CANONE GIOCATO 2026-11-20]`: assorbe 12 punti per livello d'incantatore, fino a 120, e poi si scarica `[SRD: Protection from Energy]` | il soffio, 16d4 (in media 40) con Riflessi CD 31, e l'acido impregnante del round dopo |
 | **Gli usi del giorno** | i PG hanno dormito: gli usi giornalieri sono pieni. *Dragondoom* di Aegis Fang 3 al giorno; lo *Scudo del Custode* di Hella 1 al giorno; il Salto Fiammeggiante di Tordek 3 al giorno | `DEF-4` Scena 11, «Artefatti» e «Chi non vola». La Cintura di Tordek rifiuta; i Bracieri no. All'alba Hella non ha chiamato nessuno; Hella ha usato uno dei tre semi della Collana, da cui nasce un Treant (`DEF-4` Scena 5, «I Treant») nella battaglia con Zog'tar, ma poi hanno dormito 8 ore `[CANONE — DM 2026-11-27, serata-30-11 n. 10]`: all'alba i semi sono tornati tutti e tre, e le tre cariche della Collana sono intere (`DEF-4` Scena 5, D65) |
-| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende all'arrivo (cap. IX, «Il riposo e il livello»)<!-- storico --> (fino al 2026-12-01: al primo riposo dopo la battaglia di Hammerfist, D90)<!-- /storico --> | §7 |
+| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende nel Salto del Rubino, che vale come una notte di sonno (cap. IX, «Il riposo e il livello»)<!-- storico --> (fino al 2026-12-01: al primo riposo dopo la battaglia di Hammerfist, D90)<!-- /storico --> | §7 |
 | **La benedizione dei chierici e le Benedizioni della Sala** | +2 morale al colpire e ai danni per 12 ore dal consiglio; le Benedizioni per 24 ore vissute dalla preghiera (`DEF-4` §0-bis, Scena 4) | la benedizione dei chierici stasera **non c'è più**: le 12 ore sono passate nel sonno. Le Benedizioni della Sala ci sono finché non sono passate 24 ore vissute dalla preghiera all'Altare: se il gruppo ha pregato all'ingresso nella Sala, di solito all'alba ci sono ancora (`DEF-4` §0-bis) `[CANONE — DM 2026-10-19, giro 4 n. 3]`<!-- storico --> (fino al 2026-12-14: «all'alba sono finite tutte e due», `[CANONE — DM 2026-11-27, serata-30-11 n. 6]`; vale la regola delle 24 ore)<!-- /storico --> |
 | **Il resto dell'inventario** | pozioni, pergamene, bacchette: la tabella della regia della notte, §1 | quello che hanno bevuto o letto il 20/11 lo sanno loro |
 
@@ -374,7 +374,7 @@ della serata, per loro, non contano. Hella è a **91.066** dopo la sessione 6
 91.000. Al duello tutti e quattro sono di **13°**; il 14° arriva nel salto del
 Rubino `[CANONE — DM 2026-12-13, card del livello]`.
 
-**Quando si prende il livello.** All'arrivo: le regole stanno in un posto
+**Quando si prende il livello.** Nel Salto del Rubino, che vale come una notte di sonno: le regole stanno in un posto
 solo, il cap. IX, «Il riposo e il livello». Stasera, nel duello, si combatte
 al 13°.<!-- storico --> Fino al 2026-12-01: «Il 14° si prende al primo riposo dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (`DEF-5` §8 e §6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
 

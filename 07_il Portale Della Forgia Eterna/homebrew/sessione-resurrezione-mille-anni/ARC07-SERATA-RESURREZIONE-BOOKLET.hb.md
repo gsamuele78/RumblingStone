@@ -7398,7 +7398,6 @@ che l'incontro ha appena scelto.
 
 ![Re Thorek I, il re di una fortezza giovane](../../Immagini/ritratti/re-thorek-i.jpg)
 
-![Thorgrim Barbadiferro, l'antenato](../../Immagini/ritratti/thorgrim-barbadiferro.jpg)
 
 #### La scena, i primi tre momenti
 
@@ -8465,7 +8464,7 @@ Punti del congegno, già decisi:
   è un comando in nanico: lo grida il re quando il drago picchia, ed è il segnale
   per gli argani, solo alla picchiata.
 
-**Le guardie reali**. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto, e dove la fonte non c'è è INFERRED.
+**Le guardie reali**. Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto.
 
 <!-- blocco: guardia-reale-scheda -->
 {{monster,frame
