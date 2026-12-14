@@ -39,9 +39,9 @@
 **Totale**: circa **2 ore e 25** nella colonna «tre ore», **3 ore e 15** in quella
 intera. I minuti del salto sono una stima: sei frasi lette al primo, tre al
 quarto, e quattro box del corpo nuovo. Il margine serve al duello, che con gli hobgoblin ancora sul
-camminamento può durare più dei 60-75 minuti del master. Per stare nelle tre
+camminamento può durare più dei 60-75 minuti previsti. Per stare nelle tre
 ore si taglia una cosa sola: il duello in tre scambi (`DEF-4` Appendice C.3).
-Con il re in campo il duello ha più pezzi da muovere del master: la guardia,
+Con il re in campo il duello ha più pezzi da muovere del duello base: la guardia,
 le baliste, gli argani e i tre round di Tordek. Se a 75 minuti il drago non è
 ancora alla soglia, il taglio resta lo stesso, il duello in tre scambi; e per
 la guardia non si tira (`DEF-4` A.5, round 2).
@@ -253,8 +253,7 @@ Il finisher, se il drago muore, **va al giocatore** (Scena 11,
 
 ## §3 · I rami dell'esito, e cosa cambiano
 
-L'esito si segna con le etichette del master (Scena 11, «Esito del duello», e
-§6). La tabella dice dove pesa, stasera e dopo.
+L'esito si segna con le etichette della Scena 11 («Esito del duello»). La tabella dice dove pesa, stasera e dopo.
 
 <!-- tabella: larga -->
 
@@ -398,7 +397,7 @@ vinto sporco: 91.066 + 1.950 + 800 = **93.816**, 93.976 se i PG uccidono le
 wyvern, e 600 in più con le mura. Tutti i
 conti stanno sotto i 104.999: per Hella stasera non c'è un tetto da applicare.
 I numeri esatti li dà la tabella dei PX della DMG sul giocato, come nel log
-della sessione 6; i «≈» del master valgono per un gruppo di quattro di 13°.
+della sessione 6; i «≈» dei conti valgono per un gruppo di quattro di 13°.
 
 I PX di `DEF-5` (1.000 per il ritorno e la Manifestazione, 2.000 per il
 completamento dell'arco) non si danno stasera: la Manifestazione è la Scena

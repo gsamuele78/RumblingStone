@@ -11242,7 +11242,7 @@ magici, e il prezzo che il DM le ha dato torna esatto.
 
 **Sorella Brynja** (la scheda d'entrata è nella
 Scena 5). Brynja usa i suoi slot di 4° e 5° per il re e la guardia, e non li
-vende ai PG. Le restano le pergamene di §8 B:
+vende ai PG. Le restano le pergamene del «Tesoro pregenerato»:
 *silenzio* ×2, *rimuovi paralisi* ×3, *rimuovi maledizione* ×1.
 
 <!-- blocco: brynja-scheda -->

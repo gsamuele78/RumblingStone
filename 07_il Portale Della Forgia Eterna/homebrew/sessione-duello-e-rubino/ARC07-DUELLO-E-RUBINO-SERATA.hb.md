@@ -260,9 +260,9 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 **Totale**: circa **2 ore e 25** nella colonna «tre ore», **3 ore e 15** in quella
 intera. I minuti del salto sono una stima: sei frasi lette al primo, tre al
 quarto, e quattro box del corpo nuovo. Il margine serve al duello, che con gli hobgoblin ancora sul
-camminamento può durare più dei 60-75 minuti del master. Per stare nelle tre
+camminamento può durare più dei 60-75 minuti previsti. Per stare nelle tre
 ore si taglia una cosa sola: il duello in tre scambi (cap. IV Appendice C.3).
-Con il re in campo il duello ha più pezzi da muovere del master: la guardia,
+Con il re in campo il duello ha più pezzi da muovere del duello base: la guardia,
 le baliste, gli argani e i tre round di Tordek. Se a 75 minuti il drago non è
 ancora alla soglia, il taglio resta lo stesso, il duello in tre scambi; e per
 la guardia non si tira (cap. IV A.5, round 2).
@@ -473,8 +473,7 @@ Il finisher, se il drago muore, **va al giocatore** (Scena 11,
 
 ## §3 · I rami dell'esito, e cosa cambiano
 
-L'esito si segna con le etichette del master (Scena 11, «Esito del duello», e
-§6). La tabella dice dove pesa, stasera e dopo.
+L'esito si segna con le etichette della Scena 11 («Esito del duello»). La tabella dice dove pesa, stasera e dopo.
 
 <!-- tabella: larga -->
 
@@ -617,7 +616,7 @@ vinto sporco: 91.066 + 1.950 + 800 = **93.816**, 93.976 se i PG uccidono le
 wyvern, e 600 in più con le mura. Tutti i
 conti stanno sotto i 104.999: per Hella stasera non c'è un tetto da applicare.
 I numeri esatti li dà la tabella dei PX della DMG sul giocato, come nel log
-della sessione 6; i «≈» del master valgono per un gruppo di quattro di 13°.
+della sessione 6; i «≈» dei conti valgono per un gruppo di quattro di 13°.
 
 I PX di «X-bis · Lo strappo fra le ere (il box d'arrivo)» (1.000 per il ritorno e la Manifestazione, 2.000 per il
 completamento dell'arco) non si danno stasera: la Manifestazione è la Scena
@@ -2130,7 +2129,7 @@ torque non si dà a chi arriva. Si dà a chi resta in piedi.»*
 dà a chi è rimasto, anche quando non bastava.» Poi subito la Scena 13: il nano
 che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
-- **Meccanica**: §8 B, invariata.
+- **Meccanica**: nel «Tesoro pregenerato», invariata.
 - **Se la Scena 12 salta** e la luce li prende prima, il re fa murare il torque
   nell'incudine con una riga incisa, *«a chi resta in piedi»*, e i nani del 1372
   lo tirano fuori quando riconoscono la Corona. Funziona, ma è un'eco più
@@ -2906,7 +2905,7 @@ magici, e il prezzo che il DM le ha dato torna esatto.
 
 **Sorella Brynja** (la scheda d'entrata è nella
 Scena 5). Brynja usa i suoi slot di 4° e 5° per il re e la guardia, e non li
-vende ai PG. Le restano le pergamene di §8 B:
+vende ai PG. Le restano le pergamene del «Tesoro pregenerato»:
 *silenzio* ×2, *rimuovi paralisi* ×3, *rimuovi maledizione* ×1.
 
 <!-- blocco: brynja-scheda -->
@@ -3379,7 +3378,7 @@ Il campo ha un fuori e un centro. Fuori stanno i clan degli orchi, una quindicin
 - **La tenda del comando** è un padiglione a tre pali, lungo quanto una sala di locanda (misure sulla M7-C). Dentro ci sono Zog'tar e le sue quattro guardie, Balvar sul suo sgabello e il sacerdote dell'orda su una stuoia dietro il seggio. Fuori dal telo, dalla parte del campo, siede l'araldo Grask con il corno.
 - **Quattro posti di guardia** agli angoli, GP1-GP4 (M7-A). La tenda del generale si riconosce perché è l'unico posto dove le pattuglie non passano (Osservare CD 18).
 - **Di notte** ogni fuoco fa luce fioca per 3 m. Per passare fra le tende, chi è invisibile tira Muoversi Silenziosamente CD 20, chi non lo è Nascondersi CD 22 (Scena 6).
-- **Chi c'è nell'orda** (Appendice A.6 del master): orchi in bande e in ronde, squadroni di hobgoblin che mandano un corridore, vedette goblin, cavalieri goblin sui worg, una quindicina di sciamani orchi, e all'alba due wyvern di scorta al drago.
+- **Chi c'è nell'orda**: orchi in bande e in ronde, squadroni di hobgoblin che mandano un corridore, vedette goblin, cavalieri goblin sui worg, una quindicina di sciamani orchi, e all'alba due wyvern di scorta al drago.
 
 ⚠️ **Nel 372 l'orda non è la Mano Rossa**. Ne è l'antenata, e un oggetto della Mano Rossa del 1372, qui, non lo riconosce nessuno.
 
@@ -3393,7 +3392,7 @@ Il campo ha un fuori e un centro. Fuori stanno i clan degli orchi, una quindicin
 
 ## Chi conta, nell'ordine in cui entra
 
-Chi si incontra a Hammerfist stanotte, nell'ordine in cui lo si incontra: da dove viene, che cosa vuole quando gli eroi non ci sono, e la porta che lascia aperta. Le schede d'entrata stanno nelle scene; chi combatte ha le statistiche nell'Appendice A del master.
+Chi si incontra a Hammerfist stanotte, nell'ordine in cui lo si incontra: da dove viene, che cosa vuole quando gli eroi non ci sono, e la porta che lascia aperta. Le schede d'entrata stanno nelle scene; chi combatte ha la sua scheda nella scena.
 
 **Durin Rocciadura** (nano, guerriero 6; Scena 2). Il veterano della pattuglia del bosco a est delle mura. Sta davanti ai suoi sei e ha paura: si vede da come tiene l'ascia troppo stretta. Vuole riportarli a casa tutti, e intanto fa il suo lavoro. Quando è teso gli scappa la voce in alto, e ride un attimo prima di dire una cosa seria. Conosce il bosco e ha visto il campo da lontano; degli eroi non sa niente finché non vede la Corona o sente il tuono. Di notte è lui alla postierla, e un esiliato lo riconosce. *Aggancio: se il consiglio dà agli eroi la fiducia piena, è lui a dire a Gunnvor chi sono; se gli eroi portano Balvar alla postierla, lo lascia entrare solo se uno di loro garantisce per lui (Diplomazia CD 20).*
 
@@ -3437,9 +3436,9 @@ Quasi tutto ciò che conta stanotte sta in cose che gli eroi conoscono già nell
 
 **L'Occhio di Ossidiana.** La pietra nera al posto dell'occhio destro di Zog'tar. È un occhio vero. Gli eroi non ne sanno niente finché non lo vedono.
 
-**Il Sigillo di Ossidiana.** Un artefatto di Shar che divora anime, stretto al petto da Vatore (Appendice B del master). È il mezzo con cui Vatore diventerà Sal. Vatore è anche l'incappucciato che ha portato a Zeth i componenti di una lichificazione: ha la cera nera sulle dita (Osservare CD 15, se l'hanno cercato in fortezza), e chi lo cerca fra le mura trova soltanto quell'odore.
+**Il Sigillo di Ossidiana.** Un artefatto di Shar che divora anime, stretto al petto da Vatore. È il mezzo con cui Vatore diventerà Sal. Vatore è anche l'incappucciato che ha portato a Zeth i componenti di una lichificazione: ha la cera nera sulle dita (Osservare CD 15, se l'hanno cercato in fortezza), e chi lo cerca fra le mura trova soltanto quell'odore.
 
-**La stirpe di Skullcrusher.** Il drago ha già dei figli: se muore stanotte, la stirpe nasce lo stesso. Le ferite che contano sono i colpi a segno nel duello, al massimo tre; se il duello finisce sporco non ne conta nessuna (tabella B4 del master).
+**La stirpe di Skullcrusher.** Il drago ha già dei figli: se muore stanotte, la stirpe nasce lo stesso. Le ferite che contano sono i colpi a segno nel duello, al massimo tre; se il duello finisce sporco non ne conta nessuna.
 
 ## Che cosa dice la gente della fortezza
 
@@ -3467,7 +3466,7 @@ Gli eroi conoscono la Hammerfist del 1372, e notano prima di tutto le differenze
 | la statua di un re, una sola | ce ne sono venti |
 | la fucina originale | la stessa fucina, ancora accesa |
 | le monete e le cose vendute dagli eroi | monete di re non ancora nati murate nella fortezza; le cose vendute tornano come reliquie |
-| le ferite inferte a Skullcrusher | la Forgia le ricorda contro Fauci di Palude, che ne discende (tabella B4 del master) |
+| le ferite inferte a Skullcrusher | la Forgia le ricorda contro Fauci di Palude, che ne discende |
 | l'orda di Zog'tar | la Mano Rossa, che ne discende; se Zog'tar sopravvive umiliato, i suoi canti hanno un generale in più |
 | la Catena spezzata | il figlio del drago incatenato ha una ragione in più per odiare i nani, o per non volere una catena addosso |
 | Durin Rocciadura | Othrek, che ne discende |
