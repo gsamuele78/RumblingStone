@@ -46,12 +46,14 @@
 
 // Apertura di capitolo: il medaglione + il titolo, su tutta la larghezza delle
 // due colonne. È il segno che dice al lettore dov'è prima che legga il titolo.
-#let capitolo-aperto(titolo, fregio) = {
+#let capitolo-aperto(titolo, fregio, salto: true) = {
   // Un capitolo si apre su una pagina sua. Il titolo è un float in cima alla
   // pagina: se il capitolo di prima finiva a metà pagina, il titolo nuovo
   // saliva SOPRA la coda di quello (volume del −1000, 2026-09-25: le note del
   // carry-over B4 stampate sotto il titolo delle Cronache).
-  pagebreak(weak: true)
+  // `salto: false`: il capitolo si apre dentro una pagina a una colonna già
+  // aperta (un salto lì dentro lascia vuota la pagina prima).
+  if salto { pagebreak(weak: true) }
   // L'heading (voce d'indice + segnalibro PDF) va emesso PRIMA del float:
   // altrimenti la testatina della pagina d'apertura mostra ancora il capitolo
   // precedente, perché la query si risolve prima che il float atterri.
@@ -385,7 +387,10 @@
     inset: (x: 6pt, y: 4.5pt),
     fill: (_, row) => if row == 0 { seppia.lighten(60%) }
                       else if calc.odd(row) { boxLato } else { none },
-    ..celle.pos().map(c => table.cell(breakable: false, c))
+    // la riga d'intestazione si ripete in cima a ogni pagina su cui la tabella
+    // continua (Jfs 2026-12-14, tabella B del booklet della serata, p. 61-62)
+    table.header(..celle.pos().slice(0, n).map(c => table.cell(breakable: false, c))),
+    ..celle.pos().slice(n).map(c => table.cell(breakable: false, c))
   )
   let corpo = block(breakable: true, griglia)
   // `clearance` 18pt, non 10: con 10 la riga della `sezione` di un float in

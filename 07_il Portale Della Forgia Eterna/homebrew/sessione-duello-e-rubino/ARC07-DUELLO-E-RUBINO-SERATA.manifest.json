@@ -254,6 +254,7 @@
       "ruolo": "preparazione"
     }
   ],
-  "appendice_mappe": false,
+  "appendice_mappe": true,
+  "appendice_mappe_prima_di": "Appendice: le terre di Hammerfist, ≈372 DR",
   "appendice_creature": false
 }

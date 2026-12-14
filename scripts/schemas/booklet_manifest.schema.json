@@ -155,6 +155,10 @@
       "type": "boolean",
       "description": "Con `false` il PDF non stampa l'appendice delle mappe: le mappe restano nel volume d'arco e i rimandi lo dicono. Catena: typst."
     },
+    "appendice_mappe_prima_di": {
+      "type": "string",
+      "description": "Titolo del capitolo davanti al quale va l'appendice delle mappe (predefinito: in fondo al volume). Catena: typst."
+    },
     "appendice_creature": {
       "type": "boolean",
       "description": "Con `false` il PDF non ripete le schede nell'appendice delle creature in fondo: ogni creatura ha una scheda sola, nel capitolo dove compare. Catena: typst."

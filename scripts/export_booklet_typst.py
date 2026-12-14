@@ -1111,7 +1111,7 @@ CHIAVI_NOTE = {
     "player_footer", "front_matter", "cover_image", "cover_tag", "intro_md",
     "out", "chapters", "carta", "capolettera", "fregio", "colophon", "formato",
     "schede", "chi_si_incontra", "pagine_nei_rimandi", "indice_analitico",
-    "guida_righe_finali", "indice_profondita", "appendice_mappe", "appendice_creature",
+    "guida_righe_finali", "indice_profondita", "appendice_mappe", "appendice_mappe_prima_di", "appendice_creature",
     # Non le compone nessuna delle due catene: le legge misura_ordine.py
     # (ADR-0145), e il manifest è il loro posto perché stanno accanto ai
     # capitoli che giudicano.
@@ -1367,6 +1367,16 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
         corpo = re.sub(r"\A\s*=\s[^\n]*\n", "", corpo)   # il titolo lo dà il manifest
         if man.get("pagine_nei_rimandi"):
             corpo = numera_rimandi(corpo, romani=bool(cap.get("rimandi_romani")))
+        # Un capitolo che comincia con `<!-- pagina: una-colonna -->` apriva una
+        # pagina A4 DOPO il titolo, e il titolo restava solo su una pagina
+        # vuota (p. 61 del booklet della serata, 2026-12-14). Il titolo entra
+        # nella pagina a una colonna: l'apertura passa davanti a lui.
+        apre = "#page(columns: 1)["
+        if corpo.lstrip().startswith(apre):
+            k = max(j for j, x in enumerate(parti) if x.startswith("#capitolo-aperto("))
+            parti.insert(k, apre)
+            parti[k + 1] = parti[k + 1][:-1] + ", salto: false)"
+            corpo = corpo.lstrip()[len(apre):]
         parti.append(corpo)
         parti.append("")
     # `"appendice_creature": false`: una scheda per creatura, nel capitolo dove
@@ -1375,7 +1385,18 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
         parti.append("#appendice-creature()")
     if (volume is not None and volume["mappe"] and indice is not None
             and not volume.get("senza_appendice_mappe")):
-        parti.append(appendice_mappe(volume["mappe"], indice, base))
+        mp = appendice_mappe(volume["mappe"], indice, base)
+        # `"appendice_mappe_prima_di": "<titolo>"`: l'appendice delle mappe sta
+        # davanti all'appendice che il manifest nomina, non in fondo al volume
+        prima = man.get("appendice_mappe_prima_di")
+        k = next((j for j, x in enumerate(parti)
+                  if prima and x.startswith("#capitolo-aperto(" + json.dumps(prima, ensure_ascii=False))), None)
+        if k is None:
+            parti.append(mp)
+        else:
+            if k and parti[k - 1].startswith("#page(columns: 1)["):
+                k -= 1
+            parti.insert(k, mp)
     testo = "\n".join(parti)
     # L'indice analitico e' opt-in dal manifest: non tutti i volumi lo vogliono
     # (un teaser di due pagine con un indice analitico e' una presa in giro).
