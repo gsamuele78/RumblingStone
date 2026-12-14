@@ -11284,10 +11284,10 @@ attacca mai.
 | Al corno | *aiuto* (2°) | il re | +1 al colpire, 1d8+9 pf temporanei (in media 14) |
 | Dal round 2 | *cura ferite critiche* (4°) | il re, dopo il primo colpo | 4d8+9, in media 27 |
 | Dal round 2 | *cura ferite leggere di massa* (5°) | la guardia ferita | 1d8+9 a testa, fino a 9 creature entro 9 m |
-| Al corno `[INFERRED — slot di dominio, quando lo sceglie il DM]` | *immunità agli incantesimi* (4°, dominio Protezione) | il re | immune agli incantesimi di 4° o meno, 90 minuti; copre la *paura* della bacchetta |
-| Al corno `[INFERRED — slot di dominio, quando lo sceglie il DM]` | *resistenza agli incantesimi* (5°, dominio Protezione) | il re | RI 21, 9 minuti; ferma anche le cure di Brynja se il re non la abbassa |
+| Al corno, quando lo sceglie il DM | *immunità agli incantesimi* (4°, dominio Protezione) | il re | immune agli incantesimi di 4° o meno, 90 minuti; copre la *paura* della bacchetta |
+| Al corno, quando lo sceglie il DM | *resistenza agli incantesimi* (5°, dominio Protezione) | il re | RI 21, 9 minuti; ferma anche le cure di Brynja se il re non la abbassa |
 
-**Domini.** Brynja ha il dominio della Protezione (il 4° e il 5° slot di dominio, qui sotto). Il secondo dominio non è in scheda `[INFERRED — da scegliere fra Terra, Bene, Legge e Nani, i domini che Moradin dà nei Reami; base: il testo dà solo la Protezione]`.
+**Domini.** Brynja ha il dominio della Protezione (il 4° e il 5° slot di dominio, qui sotto). Il secondo dominio non è in scheda, e nessuna cifra di questo capitolo lo richiede.
 
 ⚠ **Due incantesimi non vanno sul re.** *Potere divino* e *favore
 divino* hanno raggio **Personale** nell'SRD: Brynja li può lanciare solo su di
