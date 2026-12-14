@@ -48,7 +48,7 @@ Il giocatore la legge a voce alta quando il DM glielo chiede, appena riprende il
 
 ## Il riposo e il livello
 
-Il Salto vale come una notte di sonno `[CANONE — DM 2026-12-01]`. Tornano gli incantesimi e gli usi giornalieri, i punti ferita no. Si prende il livello che i PX hanno già pagato, un livello solo: Thorik, Tordek e Artemis salgono al 14°. Hella lo prende se il registro del gruppo le dà almeno 91.000 PX (Ponte d'arrivo, §3.2-bis).
+Il Salto vale come una notte di sonno `[CANONE — DM 2026-12-01]`. Tornano gli incantesimi e gli usi giornalieri, i punti ferita no. Si prende il livello che i PX hanno già pagato, un livello solo: Thorik, Tordek, Artemis e Hella salgono al 14°: Hella ha 91.066 PX, sopra i 91.000 `[CANONE — DM 2026-11-26, card-premi-S6]` (Ponte d'arrivo, §3.2-bis).
 
 ## Artemis, l'alba e il livello negativo
 

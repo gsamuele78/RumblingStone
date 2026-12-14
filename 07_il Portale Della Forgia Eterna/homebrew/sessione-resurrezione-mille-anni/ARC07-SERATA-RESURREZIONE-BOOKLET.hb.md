@@ -3766,12 +3766,13 @@ Benedizioni ci sono ancora.
 - **Soffio acido** in **linea** di 30 m, 16d4 (14d4), Riflessi CD 31 (30) ½, **ricarica 1/1d4 round**;
   se lo vuole **aderente**, chi ne prende danno ne riprende metà al round dopo, e la ricarica sale di 1 round (Appendice A.1).
 - **Full-attack** (se a terra/quota bassa): morso +34 (+30), 2 artigli +29
-  (+25), 2 ali +29 (+25), coda +29 (+25).
+  (+25), 2 ali +29 (+25), coda +29 (+25). Con Balvar morto, come stasera, tutto
+  scende di 2: morso +32, il resto +27.
 - **La passata e il nome.** Non si ferma mai in aria, finché non ha paura.
   Con Attacco in Volo attraversa il cortile e a metà della passata soffia, o
   morde, o grida il nome di un PG (*colpo accurato*); con *Virare* torna
   indietro sulla stessa linea. Il PG nominato lo morde al round dopo, a +54 col Vecchio
-  (+50 con l'Adulto), e l'occultamento non lo salva. Il nome non lo chiede: lo ha sentito
+  (+52 con Balvar morto; +50 con l'Adulto), e l'occultamento non lo salva. Il nome non lo chiede: lo ha sentito
   di notte attraverso il corno, o usa un epiteto.
   Fra un turno e l'altro sta alla quota di gioco col Vecchio (Scena 11, scheda, «Round 1»), a più di 18 m da tutti i PG; a circa 15 m con l'Adulto (Scena 11, «La passata, il nome,
   la prima paura»).
@@ -3780,7 +3781,7 @@ Benedizioni ci sono ancora.
 - **Dal round 2, due wyvern** (Appendice A.6) su chi tiene la corda o
   l'argano e su chi vola. Fuggono quando il drago fugge o muore. Il duello è EL 17 col Vecchio,
   EL 14 con l'Adulto.
-- **La Catena**: la runa sotto la scaglia si colpisce contro **CA 47** (in pratica il 20 naturale) (41), e il
+- **La Catena**: la runa sotto la scaglia si colpisce contro **CA 47** (45 con Balvar morto; in pratica il 20 naturale) (41), e il
   primo colpo a segno la spezza: il drago se ne va (Scena 11).
 - **Aegis Fang**: il Bane contro Fauci qui **non vale**; la *Dragondoom* sì.
 - **Presenza Terrificante** CD 26 (25) all'ingresso (Volontà o scossi), raggio 72 m (63).
@@ -7033,7 +7034,7 @@ quello che cambia davvero.
   della campagna, §7, «I tre Doni»).
   Il re non muore, perché alla Scena 12 è vivo. Per colpirlo non si tira: due
   colpi del drago lo mettono a terra, stabile, e uno solo se è già a 8 pf
-  (Scena 10). Il Rubino lo ricorda come il
+  (Scena 11, «Il re»). Il Rubino lo ricorda come il
   giorno in cui il re è caduto.
   Il re ha una scheda, in A.5: 143 pf, 173 con gli incantesimi di Brynja.
   Per la scena vale la soglia a colpi del re, come regola di scena
@@ -8363,7 +8364,7 @@ ___
 ___
 **CA** 13, contatto 10, impreparato 13 (+3 cuoio borchiato)  
 **pf** 49 (9d8+9)  
-**TS** Temp +7, Rifl +3, Vol +9  
+**TS** Temp +9, Rifl +3, Vol +9  
 
 **ATTACCO**
 ___
@@ -8512,8 +8513,8 @@ media 40, Riflessi CD 31: il re si salva solo con il 20 (5%). La protezione di
 Brynja assorbe 108 danni: due soffi medi (80) e 28 del terzo, che ne passa 12.
 
 **La soglia a colpi del re vale come regola di scena**. Due colpi del drago mettono
-a terra il re, stabile, e uno solo se è già a 8 pf (Scena 10)
-. Vale sopra i pf della scheda di A.5, che
+a terra il re, stabile, e uno solo se è già a 8 pf (Scena 11, «Il re»)
+. Si contano i colpi, non i pf: i pf del re servono solo se la scena esce dal duello. Vale sopra i pf della scheda di A.5, che
 altrimenti non tornano: con circa 123 pf all'ingresso (143 sulla scheda) due morsi (circa 40) non lo fermano, e la
 protezione di Brynja assorbe i soffi. Il re e il gruppo feriscono Skullcrusher
 normalmente, con pf veri; solo le ferite inferte con Aegis Fang contano come

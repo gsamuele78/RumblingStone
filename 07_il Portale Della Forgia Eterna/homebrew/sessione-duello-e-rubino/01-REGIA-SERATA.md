@@ -178,10 +178,10 @@ attaccare, e la clausola dei due colpi che lo trattiene un round in più; l'esit
 **2 · Il camminamento.** Stasera i PG sono nel cortile, come su M7-B, e solo Tordek sta
 sul camminamento `[CANONE — DM 2026-12-14, 11:03]`: per chi è nel cortile vale la riga «Nel cortile, col re»
 di «Dove sono i PG all'alba» (Scena 11), per Tordek la riga «Sulle mura». Senza il re in campo:
-la prima passata il drago la fa lungo il camminamento est, se i PG ci stanno
-in fila: è largo un quadretto, e la linea di 30 m del soffio li prende tutti.
+la prima passata il drago la fa lungo il camminamento est, se ci stanno
+in fila dei PG: è largo un quadretto, e la linea di 30 m del soffio li prende tutti.
 Poi va alla porta. Con il re vale il round 1 di A.5; la passata sul
-camminamento è dal round 2. I PG scelgono se restare in alto, con la gittata, o scendere
+camminamento è dal round 2. Chi sta sul camminamento (stasera Tordek) sceglie se restare in alto, con la gittata, o scendere
 nel cortile per la scala di 4,5 m: da lì vale M7-B. Con il re in campo, al
 posto delle corde delle gru valgono le baliste coi rampini e gli argani nelle
 fosse del cortile (A.5, «Quale aggancio vale»): i due congegni non si
