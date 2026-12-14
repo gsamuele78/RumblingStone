@@ -4801,7 +4801,7 @@ quelle, non ce ne sono altre.
 | Frecce, quadrelli, fuoco dell'alchimista, olio | — | 0 | tutto sulle mura. Semmai li compra lei, qui sotto |
 | Mithral lavorato | — | 0 | nella fortezza giovane non ce n'è |
 | *Ristorare inferiore* · *rimuovi malattia* | 60 · 150 mo | a richiesta | |
-| *Neutralizza veleno* · *ristorare* | 280 · 380 mo | non stanotte: slot del re (A.5) | *ristorare* con 100 mo di polvere di diamante inclusi. **Non** toglie il −4 alla DES di Thorik: è il prezzo del rito, non un risucchio. Il conto: *neutralizza veleno* è di 4° per il chierico. Servizio: livello dell'incantesimo × livello dell'incantatore × 10 mo (`KIT-ANTI-IMPROVVISAZIONE-VALLE`, prezzi dei servizi), con LI 7, minimo della pergamena SRD per un 4° (2 × livello − 1): 4 × 7 × 10 = 280. La pergamena da vendere, 25 mo per la stessa formula, è 700 nella tabella di Brynja più sotto |
+| *Neutralizza veleno* · *ristorare* | 280 · 380 mo | 0, slot del re | *ristorare* con 100 mo di polvere di diamante inclusi. **Non** toglie il −4 alla DES di Thorik: è il prezzo del rito, non un risucchio. Il conto: *neutralizza veleno* è di 4° per il chierico. Servizio: livello dell'incantesimo × livello dell'incantatore × 10 mo (`KIT-ANTI-IMPROVVISAZIONE-VALLE`, prezzi dei servizi), con LI 7, minimo della pergamena SRD per un 4° (2 × livello − 1): 4 × 7 × 10 = 280. La pergamena da vendere, 25 mo per la stessa formula, è 700 nella tabella di Brynja più sotto |
 | *Rianimare morti* | 5.450 mo | 0 | non stanotte: 5° livello, slot del re (A.5). Le 5.000 di diamante incluse, e c'è un diamante solo in tutta la fortezza |
 
 ⚠️ **Ogni cura comprata stanotte alla cappella è una cura che all'alba manca
