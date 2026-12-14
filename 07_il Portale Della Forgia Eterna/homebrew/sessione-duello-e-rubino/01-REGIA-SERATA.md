@@ -90,6 +90,8 @@ ne tiene la stessa copia.
 sul ramo del gruppo)<!-- /apparato --> `[CANONE GIOCATO 2026-11-20]`. L'ultima colonna dice
 cosa chiedere al tavolo, dove il log tace.
 
+<!-- tabella: larga -->
+
 | | Com'è | Da chiedere o da fissare |
 |---|---|---|
 | **La partenza** | Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]`. | come si giocano i tre round di Tordek (§2, punto 0). Da decidere al tavolo: a) prima dell'iniziativa, con gli altri fermi; b) dentro l'ordine normale, uno per turno <!-- apparato -->`[INFERRED — I tre round di Tordek si giocano prima dell'iniziativa, con gli altri fermi, o dentro l'ordine normale, uno per turno? (a) prima, gli altri fermi; (b) nell'ordine normale; (c) lo decide il DM al tavolo; base: il canone dice solo «tre round per fare altro»; state.md r.92 aggiunge «prima che si rientri nella sequenza normale», lettura del coordinatore da confermare col DM]`<!-- /apparato --> |
@@ -113,8 +115,8 @@ cosa chiedere al tavolo, dove il log tace.
 | **Durik** | la prima runa d'acido è attiva su di lui `[CANONE GIOCATO 2026-11-20]`. Prende +50% dall'acido: con la runa prima il +50%, poi −20 (`DEF-4` §1, Hella) | il soffio: la riga 4-bis della regia dei primi round, Scena 11 |
 | **Hella** | *protezione dall'energia* (acido) addosso `[CANONE GIOCATO 2026-11-20]`: assorbe 12 punti per livello d'incantatore, fino a 120, e poi si scarica `[SRD: Protection from Energy]` | il soffio, 16d4 (in media 40) con Riflessi CD 31, e l'acido impregnante del round dopo |
 | **Gli usi del giorno** | i PG hanno dormito: gli usi giornalieri sono pieni. *Dragondoom* di Aegis Fang 3 al giorno; lo *Scudo del Custode* di Hella 1 al giorno; il Salto Fiammeggiante di Tordek 3 al giorno | `DEF-4` Scena 11, «Artefatti» e «Chi non vola». La Cintura di Tordek rifiuta; i Bracieri no. All'alba Hella non ha chiamato nessuno; Hella ha usato uno dei tre semi della Collana, da cui nasce un Treant (`DEF-4` Scena 5, «I Treant») nella battaglia con Zog'tar, ma poi hanno dormito 8 ore `[CANONE — DM 2026-11-27, serata-30-11 n. 10]`: all'alba i semi sono tornati tutti e tre, e le tre cariche della Collana sono intere (`DEF-4` Scena 5, D65) |
-| **Il livello** | il sonno del 372 **non** dà il 14°: lo dà il salto del Rubino, che vale come una notte di sonno (`DEF-5` §8) `[CANONE — DM 2026-12-01]`. Stasera, nel duello, si combatte al 13°<!-- storico --> (fino al 2026-12-01: al primo riposo dopo la battaglia di Hammerfist, D90)<!-- /storico --> | §7 |
-| **La benedizione dei chierici e le Benedizioni della Sala** | +2 morale al colpire e ai danni per 12 ore dal consiglio; le Benedizioni per 24 ore vissute dalla preghiera (`DEF-4` §0-bis, Scena 4) | **non attive** stasera: i PG hanno dormito, e all'alba sono finite tutte e due `[CANONE — DM 2026-11-27, serata-30-11 n. 6]` |
+| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende all'arrivo (cap. X, «Il riposo e il livello»)<!-- storico --> (fino al 2026-12-01: al primo riposo dopo la battaglia di Hammerfist, D90)<!-- /storico --> | §7 |
+| **La benedizione dei chierici e le Benedizioni della Sala** | +2 morale al colpire e ai danni per 12 ore dal consiglio; le Benedizioni per 24 ore vissute dalla preghiera (`DEF-4` §0-bis, Scena 4) | la benedizione dei chierici stasera **non c'è più**: le 12 ore sono passate nel sonno. Le Benedizioni della Sala ci sono finché non sono passate 24 ore vissute dalla preghiera all'Altare: se il gruppo ha pregato all'ingresso nella Sala, di solito all'alba ci sono ancora (`DEF-4` §0-bis) `[CANONE — DM 2026-10-19, giro 4 n. 3]`<!-- storico --> (fino al 2026-12-14: «all'alba sono finite tutte e due», `[CANONE — DM 2026-11-27, serata-30-11 n. 6]`; vale la regola delle 24 ore)<!-- /storico --> |
 | **Il resto dell'inventario** | pozioni, pergamene, bacchette: la tabella della regia della notte, §1 | quello che hanno bevuto o letto il 20/11 lo sanno loro |
 
 **Cosa è stato speso** `[CANONE GIOCATO 2026-11-20]`: il martello runico di
@@ -244,7 +246,7 @@ Scena 11, «Per tutti, tre cose SRD»). Alla
 - se Thorik tiene Aegis Fang in mano, la **visione della Corona** e l'ascia che
   urla (Scena 11, il secondo box, solo per lui).
 
-Il finisher, se il drago muore, **va al giocatore** (`[HDYWTDT]`, Scena 11,
+Il finisher, se il drago muore, **va al giocatore** (Scena 11,
 «Esito del duello»): *«Com'è che lo fai?»*, e aspetta.
 
 ---
@@ -253,6 +255,8 @@ Il finisher, se il drago muore, **va al giocatore** (`[HDYWTDT]`, Scena 11,
 
 L'esito si segna con le etichette del master (Scena 11, «Esito del duello», e
 §6). La tabella dice dove pesa, stasera e dopo.
+
+<!-- tabella: larga -->
 
 | Esito | Quando | Scena 12, la voce del rito | Il Rubino (§7) | `DEF-5` | Fauci nel 1372 (B4) |
 |---|---|---|---|---|---|
@@ -290,7 +294,7 @@ l'ha rifiutata, perché la prima frase di Aegis Fang cambia.
 2. La pietra entra nell'incasso, la Corona tace: resta a +2 finché il Rubino
    non è speso.
 3. Aegis Fang si sveglia. La prima frase dell'ascia allo Stage 1 la dice il
-   giocatore (`[HDYWTDT]`), davanti a ottocento nani: scrivila.
+   giocatore, davanti a ottocento nani: scrivila.
 4. L'Aura della Forgia Eterna: la tabella di chi riceve cosa, e il box. Dura
    fino all'alba del giorno dopo, e l'alba è quella del 1372 (`DEF-5` §0-bis).
 5. Il torque: il re lo toglie con le sue mani e lo chiude al collo di Thorik.
@@ -308,18 +312,10 @@ scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
 regia passo per passo è nella scena, e in stampa nel capitolo VII del booklet, «Il Rubino e il salto». Qui
 solo i due tiri:
 
-- **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: affaticato
-  comunque; fallita, anche un livello negativo. Tutti e due si segnano sulla
-  scheda di Artemis, quella coperta, e durano fino all'alba successiva
-  all'arrivo `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM 2026-11-30]`.
-  Il livello negativo dà −1 ai tiri per colpire, ai TS e alle prove, 5 pf in
-  meno, −1 al livello effettivo e un incantesimo o uno slot del livello più
-  alto in meno `[SRD: Energy Drained]`. Nel salto Artemis sale al 14°: livello
-  reale 14, livello effettivo 13. Il riposo della caduta non lo toglie: sparisce
-  all'alba, senza il TS delle 24 ore e senza perdere livelli
-  `[CANONE — DM 2026-12-13]`; *ristorare* lo toglie prima `[SRD: Restoration]`.
-  Ai giocatori si dice solo che Artemis è stanco. Il perché, per il DM: la
-  forza ardente del Rubino quasi soffoca la sua essenza nel corpo;
+- **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: l'esito si
+  segna sulla sua scheda, quella coperta. Che cosa pesa e fino a quando sta
+  in un posto solo, `DEF-5` Scena 1 (nel booklet, cap. X-bis). Ai giocatori
+  si dice solo che Artemis è stanco;
 - **l'iniziativa**, per l'ordine di scelta delle gemme: Thorik non tira e
   sceglie per primo.
 
@@ -356,7 +352,7 @@ Si trascrive **sul ramo del gruppo**<!-- apparato --> (`python3 scripts/dm.py se
 | ☐ | La Tempra di Artemis: livello negativo sì o no (affaticato comunque), segnato sulla sua scheda | |
 | ☐ | Cosa resta di incantesimi, usi e cariche: è la tabella di `DEF-5` §0 | |
 | ☐ | I PX di Hella (§7) | |
-| ☐ | Il livello: il 14° si prende nel salto del Rubino, con i pf di una notte (§7), e si segna sulle schede | |
+| ☐ | Il livello: il 14° si segna sulle schede (cap. X, «Il riposo e il livello») | |
 
 **Echi da armare**, se il tavolo li ha prodotti (proposte: il DM decide quali
 e con che sigla): la frase del finisher; la prima frase dell'ascia, che a
@@ -368,7 +364,7 @@ hanno parlato dello zio; la runa nata dal martello di Balvar, se ha colpito.
 ## §6 · Il salto verso l'ARC-08
 
 La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo) è
-quella votata alla cieca dal DM il 25/11, ed è in `DEF-4` Scena 13-bis; in
+in `DEF-4` Scena 13-bis; in
 stampa, il capitolo VII del booklet. La serata si chiude lì (§4, «Lo stop»).
 `DEF-5` Scena 1, lo strappo, apre la serata dopo le tre coi nani delle gemme.
 
@@ -384,13 +380,9 @@ della serata, per loro, non contano. Hella è a **91.066** dopo la sessione 6
 91.000. Al duello tutti e quattro sono di **13°**; il 14° arriva nel salto del
 Rubino `[CANONE — DM 2026-12-13, card del livello]`.
 
-**Quando si prende il livello.** Il 14° si prende nel **salto del Rubino**,
-che vale come una notte di sonno: all'arrivo nel Cuore della Montagna, con i
-pf di una notte sola (`DEF-5` §8, `ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`.
-La notte dormita nel 372 non conta: stasera, nel duello, si combatte al 13°, e
-il livello si segna a fine serata, col salto. Vale la regola 3.5 di un livello
-alla volta: chi supera anche la soglia del 15° si ferma a un PX sotto, cioè a
-104.999.<!-- storico --> Fino al 2026-12-01: «Il 14° si prende al primo riposo dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (`DEF-5` §8 e §6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
+**Quando si prende il livello.** All'arrivo: le regole stanno in un posto
+solo, il cap. X, «Il riposo e il livello». Stasera, nel duello, si combatte
+al 13°.<!-- storico --> Fino al 2026-12-01: «Il 14° si prende al primo riposo dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (`DEF-5` §8 e §6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
 
 **I PX della serata, per Hella**, dal master (`DEF-4` §8 A):
 

@@ -1,6 +1,6 @@
 # Dove siamo — il drago sopra le mura
 
-> **Read-aloud (Salvatore lead, LotR support) — da leggere ai giocatori, per ripartire.**
+> **Da leggere ai giocatori, per ripartire.**
 > *L'aria sa di ferro e di pece, la pietra del camminamento è viscida e non
 > di pioggia, e le scale battono sul muro a ogni hobgoblin che sale; sotto,
 > l'ariete prende il portone a colpi sempre uguali, e a ogni colpo il generale
@@ -20,10 +20,12 @@ Scena 13-bis).
 **Lo stato da segnare, prima del primo tiro**, dal log della sessione 6<!-- apparato -->
 (`campaign/sessions/2026-11-20_session-6.md`, sul ramo del gruppo)<!-- /apparato -->:
 
-- **Nella notte**: Zog'tar, Balvar, Grask e tre guardie sono morti. Il corpo di
-  Zog'tar è appeso alle mura; quello di Balvar è nel buco portatile di Artemis,
-  con l'Occhio di Ossidiana. Grask ha suonato il corno prima di morire, e il
-  corno è rimasto al campo. I PG hanno dormito.
+- **A fine serata, il 20/11** (vale questo, non i rami delle Scene 6-8 del
+  master): Zog'tar, Balvar, Grask e tre guardie sono morti; la quarta guardia
+  e il sacerdote no. Il corpo di Zog'tar è appeso alle mura; quello di Balvar
+  il gruppo l'ha portato da Kettra. L'Occhio di Ossidiana, tolto a Zog'tar, è
+  nel buco portatile di Artemis. Il corno di Grask, suonato prima che morisse,
+  è rimasto al campo. I PG hanno dormito.
 - **All'alba**: tentacoli e deflagrazioni di Artemis, circa 120 morti
   nell'orda (stima del DM). Gli hobgoblin salgono con le scale e battono il
   portone con l'ariete. Si combatte sul camminamento, e i nani hanno

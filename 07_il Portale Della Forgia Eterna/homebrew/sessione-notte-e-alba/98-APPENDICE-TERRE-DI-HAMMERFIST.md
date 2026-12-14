@@ -170,7 +170,7 @@ Quasi tutto ciò che conta stanotte sta in cose che gli eroi conoscono già nell
 
 **Il Torque di Thorek I.** Oro vecchio, ritorto come una corda, consumato liscio dove la barba lo sfrega da cent'anni. Un re nanico se lo toglie solo con le sue mani, davanti a tutti.
 
-**La Catena e il corno di Grask.** La Catena è la runa-contratto che Balvar ha inciso sotto una scaglia di Skullcrusher, con una riga che il drago non ha letto. Sul corno di Grask c'è la sua gemella: quando il corno suona, la Catena tira e il drago torna. Il drago la odia, e a forza di studiarla ha imparato a sentire attraverso il corno. Grask porta il corno in una custodia chiusa da un glifo, incatenata al polso. Chi dice la Catena ad alta voce, dove l'orda sente, si tira addosso il drago. *Aggancio: spezzata la Catena, il drago se ne va e l'assalto perde le ali. Rubato il corno, all'alba nessuno chiama Skullcrusher, che arriva a metà mattina, da solo e furioso; suonato dagli eroi, chiama il drago su chi lo tiene `[CANONE — DM 2026-10-18]`.*
+**La Catena.** Sta nella scheda di Balvar (capitolo V), e in gioco nella Scena 11.
 
 **L'Occhio di Ossidiana.** La pietra nera al posto dell'occhio destro di Zog'tar. È un occhio vero `[CANONE — DM 2026-09-24]`. Gli eroi non ne sanno niente finché non lo vedono.
 
