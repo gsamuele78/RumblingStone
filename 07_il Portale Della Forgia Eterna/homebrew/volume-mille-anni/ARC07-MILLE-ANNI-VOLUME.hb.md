@@ -1288,8 +1288,8 @@ quelle, non ce ne sono altre.
 | Frecce, quadrelli, fuoco dell'alchimista, olio | — | 0 | tutto sulle mura. Semmai li compra lei, qui sotto |
 | Mithral lavorato | — | 0 | nella fortezza giovane non ce n'è |
 | *Ristorare inferiore* · *rimuovi malattia* | 60 · 150 mo | a richiesta | |
-| *Neutralizza veleno* · *ristorare* | 280 · 380 mo | a richiesta | *ristorare* con 100 mo di polvere di diamante inclusi. **Non** toglie il −4 alla DES di Thorik: è il prezzo del rito, non un risucchio. Il conto: *neutralizza veleno* è di 4° per il chierico. Servizio: livello dell'incantesimo × livello dell'incantatore × 10 mo (`KIT-ANTI-IMPROVVISAZIONE-VALLE`, prezzi dei servizi), con LI 7, minimo della pergamena SRD per un 4° (2 × livello − 1): 4 × 7 × 10 = 280. La pergamena da vendere, 25 mo per la stessa formula, è 700 nella tabella di Brynja più sotto |
-| *Rianimare morti* | 5.450 mo | 1 | le 5.000 di diamante incluse, e c'è un diamante solo in tutta la fortezza |
+| *Neutralizza veleno* · *ristorare* | 280 · 380 mo | non stanotte: slot del re (A.5) | *ristorare* con 100 mo di polvere di diamante inclusi. **Non** toglie il −4 alla DES di Thorik: è il prezzo del rito, non un risucchio. Il conto: *neutralizza veleno* è di 4° per il chierico. Servizio: livello dell'incantesimo × livello dell'incantatore × 10 mo (`KIT-ANTI-IMPROVVISAZIONE-VALLE`, prezzi dei servizi), con LI 7, minimo della pergamena SRD per un 4° (2 × livello − 1): 4 × 7 × 10 = 280. La pergamena da vendere, 25 mo per la stessa formula, è 700 nella tabella di Brynja più sotto |
+| *Rianimare morti* | 5.450 mo | 0 | non stanotte: 5° livello, slot del re (A.5). Le 5.000 di diamante incluse, e c'è un diamante solo in tutta la fortezza |
 
 ⚠️ **Ogni cura comprata stanotte alla cappella è una cura che all'alba manca
 sulle mura.** Alla Scena 10 si tira **1d4** per ogni **tipo**: i servizi e le
@@ -3319,7 +3319,7 @@ Senza il re si gioca la Scena 11 com'è scritta, con le corde del cortile.
 | Prima dell'alba | — | Brynja lancia sul re *libertà di movimento* e la protezione dall'acido; la guardia è in fila ai lati del re; i cavi sono stesi, gli argani nelle fosse coperte |
 | Al corno | il re avanza (scelta del DM, sopra) | il re va da L17 a L13 e chiama il drago; Brynja lancia *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto*; il drago arriva |
 | 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; le balestre della guardia non si tirano: danni trascurabili, non si contano ; il re prepara un attacco |
-| 2 | i rampini hanno agganciato | gli argani tirano; il re porta l'attacco preparato; la guardia attacca in fila; danni trascurabili: non si contano, e non si tira (+16 contro CA 43, e la RD 10/magia ferma le asce comuni) ; il drago morde il re o chi lo chiama («Chi sceglie») |
+| 2 | i rampini hanno agganciato | gli argani tirano; il re porta l'attacco preparato; la guardia attacca in fila; danni trascurabili: non si contano, e non si tira (+16 contro CA 41 con Balvar morto, e la RD 10/magia ferma le asce comuni) ; il drago morde il re o chi lo chiama («Chi sceglie») |
 | 3 | il drago è basso | il re fa l'attacco completo se il drago è a terra; il drago prova a rompere un cavo |
 | 4 e dopo | dopo il primo colpo sul re | il re arretra dietro la guardia; a 112 pf la prima paura («Soglia») |
 
@@ -3466,7 +3466,7 @@ quello che cambia davvero.
   corde lo inchiodano è a terra, e il colpo non conta «in volo».
 - **La Catena, in ogni round.** Se i PG sanno della runa (Scena 7), leggerla
   sulla scaglia è un'azione di movimento entro 9 m, e colpirla è un attacco
-  contro **CA 47** col Vecchio (in pratica il 20 naturale) e **41** con l'Adulto: la CA con l'armatura magica, 43 o 37, più 4 perché il bersaglio è piccolo; la runa è sotto la scaglia, e un attacco di contatto non la raggiunge: il primo colpo a segno la spezza, e il drago se ne va. Se
+  contro **CA 47** col Vecchio (in pratica il 20 naturale; **45** se Balvar è morto, −2) e **41** con l'Adulto: la CA con l'armatura magica, 43 o 37, più 4 perché il bersaglio è piccolo; la runa è sotto la scaglia, e un attacco di contatto non la raggiunge: il primo colpo a segno la spezza, e il drago se ne va. Se
   Balvar è morto prima dell'alba, il drago ha **−2** e fugge alla soglia di sempre, 112 pf: prima paura e due colpi compresi non si spostano.
 
 **Quando qualcuno la legge**, la prima volta:
@@ -4793,10 +4793,9 @@ Due numeri vanno letti con cura:
   tutti e due un bonus di potenziamento alla COS, e non si sommano: la COS
   sale da 16 a 18, +16 pf e non +32. Con i 14 temporanei di *aiuto*, 173.
 
-Contro Skullcrusher, con **CA 43** (*armatura magica*, come al duello),
-il +27 colpisce con **16** (25%), il secondo attacco, +22, solo con il 20
-naturale (5%). Se l'*armatura magica* è stata dissolta, contro CA 39 colpisce
-con 12 (45%), 17 (20%), e il terzo, +17, solo con il 20 naturale (5%).
+Contro Skullcrusher, con **CA 41** (*armatura magica* 43, meno il −2 di Balvar morto),
+il +27 colpisce con **14** (35%), il secondo attacco, +22, con 19 o 20 (10%). Se l'*armatura magica* è stata dissolta, contro CA 37 (39 meno 2) colpisce
+con 10 (55%), 15 (30%), e il terzo, +17, con 20 (5%).
 Nessuno l'ha dissolta né ci ha pensato, quindi al momento del re è ancora
 addosso. Dura 7 ore (1 ora per livello,
 incantatore di 7°, SRD): copre il volo e il duello. Il gelo e
@@ -4875,6 +4874,10 @@ attacca mai.
 | Al corno | *aiuto* (2°) | il re | +1 al colpire, 1d8+9 pf temporanei (in media 14) |
 | Dal round 2 | *cura ferite critiche* (4°) | il re, dopo il primo colpo | 4d8+9, in media 27 |
 | Dal round 2 | *cura ferite leggere di massa* (5°) | la guardia ferita | 1d8+9 a testa, fino a 9 creature entro 9 m |
+| Al corno `[INFERRED — slot di dominio, quando lo sceglie il DM]` | *immunità agli incantesimi* (4°, dominio Protezione) | il re | immune agli incantesimi di 4° o meno, 90 minuti; copre la *paura* della bacchetta |
+| Al corno `[INFERRED — slot di dominio, quando lo sceglie il DM]` | *resistenza agli incantesimi* (5°, dominio Protezione) | il re | RI 21, 9 minuti; ferma anche le cure di Brynja se il re non la abbassa |
+
+**Domini.** Brynja ha il dominio della Protezione (il 4° e il 5° slot di dominio, qui sotto). Il secondo dominio non è in scheda `[INFERRED — da scegliere fra Terra, Bene, Legge e Nani, i domini che Moradin dà nei Reami; base: il testo dà solo la Protezione]`.
 
 ⚠ **Due incantesimi non vanno sul re.** *Potere divino* e *favore
 divino* hanno raggio **Personale** nell'SRD: Brynja li può lanciare solo su di
@@ -4973,7 +4976,7 @@ For 16, Des 13, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 
 }}
 
 **I conti** (SRD 3.5, d20srd.org):
-- CA 22: 10 + armatura completa 8 + scudo pesante 2 + DES +1 + Schivare +1. Schivare richiede Des 13 (SRD, Talenti): la Des del re è 13, modificatore +1. Contatto 12 (la schivare vale contro il contatto), impreparato 20 (si perdono DES e schivare).
+- CA 22: 10 + armatura completa 8 + scudo pesante 2 + DES +1 + Schivare +1. Schivare richiede Des 13 (SRD, Talenti): la Des di questa guardia è 13, modificatore +1. Contatto 12 (la schivare vale contro il contatto), impreparato 20 (si perdono DES e schivare).
 - pf 101: 11d10 con il primo dado al massimo (10), più 10 dadi medi (5,5 a dado, 55), più Cos +3 per livello (33): 98. Robustezza (SRD 3.5, Talenti): +3 pf fissi; il «+1 per dado vita oltre il 3°» è di Pathfinder e qui non vale. Media statistica senza il massimo al primo livello: 60,5 + 33 + 3 = 96,5.
 - Tempra +12: base buona 2 + ½ livello (5) = 7, Cos +3, Tempra Possente +2 (SRD: Tempra Possente, +2 sui TS di Tempra) = 12; +2 razziale nano contro veleni e incantesimi, quindi +14 (SRD, Nani).
 - Riflessi +4: base scarsa 1/3 di livello (3) più Des +1. Nessun talento lo tocca.
@@ -4985,7 +4988,7 @@ For 16, Des 13, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 
 <!-- /blocco -->
 
 **Il drago contro il re.** In passata il drago fa un attacco solo. Il morso
-(+34 contro CA 27, colpisce con 2) fa 2d8+11, in media 20. A terra e
+(+34, o +32 con Balvar morto, contro CA 27: colpisce con 2) fa 2d8+11, in media 20. A terra e
 agganciato può fare l'attacco completo: morso, due artigli, due ali e coda,
 che contro CA 27 entrano quasi tutti, circa 86 danni. Il soffio è 16d4, in
 media 40, Riflessi CD 31: il re si salva solo con il 20 (5%). La protezione di
@@ -5013,7 +5016,7 @@ qui sotto conta i round da quando avanza.
 | Prima dell'alba | riceve *libertà di movimento* e la protezione dall'acido | li lancia | in fila ai lati; i balestrieri sul camminamento nord, senza tirare | — | i cavi stesi dagli ancoraggi, gli argani nelle fosse coperte |
 | Al corno | va da L17 a L13 e chiama il drago per nome | *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto* | *benedizione* | arriva; dal round 2 le due wyvern, su chi tiene la corda o l'argano e su chi vola | — |
 | 1 | prepara un attacco «quando picchia» | — | balestre; danni trascurabili: non si contano, e non si tira; i sergenti con *resistere all'energia* | picchia sul re e soffia: la protezione assorbe (vale al posto del round 1 della Scena 11) | le baliste tirano: 3 rampini, 90% ciascuno |
-| 2 | attacco preparato, +27 contro CA 43, 25% | *cura ferite critiche* dopo il primo colpo sul re | attacca in fila; danni trascurabili: non si contano, e non si tira (+16 contro CA 43, e la RD 10/magia ferma le asce comuni) | morso sul re, o su chi lo chiama | i tre argani tirano: 30% ciascuno |
+| 2 | attacco preparato, +27 contro CA 41 (con Balvar morto), 35% | *cura ferite critiche* dopo il primo colpo sul re | attacca in fila; danni trascurabili: non si contano, e non si tira (+16 contro CA 41 con Balvar morto, e la RD 10/magia ferma le asce comuni) | morso sul re, o su chi lo chiama | i tre argani tirano: 30% ciascuno |
 | 3 | se il drago è a terra, attacco completo | *cura ferite leggere di massa* sulla guardia | attacca | sale fin dove arriva il tetto dei cavi (13 m, 6,5 m, o a terra: vedi la scala) | il drago prova a rompere un cavo: 5% |
 | 4 e dopo | dopo il primo colpo arretra dietro la guardia | cura, o niente | continua | a 112 pf, la prima paura (Scena 11, «Soglia») | — |
 
@@ -5262,7 +5265,7 @@ La pattuglia si riassume in tre righe: Durin vede la Corona e cade in ginocchio
 ### C.3 · Il duello in tre scambi (Scena 11)
 
 > **🎚️ [FAST-PLAY] del duello** (se vuoi chiudere veloce): 3 scambi narrati a
-> prova di gruppo (un attacco contro **CA 43**, 37 con l'Adulto, o Saltare/Equilibrio **CD 22** per chi lo affronta dalle mura), poi si sceglie l'esito
+> prova di gruppo (un attacco contro **CA 43**, 37 con l'Adulto, o 41 se Balvar è morto (−2 su CA 43), o Saltare/Equilibrio **CD 22** per chi lo affronta dalle mura), poi si sceglie l'esito
 > della Scena 11 in base a quanti scambi i PG hanno «vinto» (0-1 = fuggito, 2 = ferito
 > grave, 3 = ucciso); il quarto, il vinto sporco, vale se il gruppo crolla (§6). Uno scambio è vinto se metà del gruppo supera la prova.
 > Registra comunque le ferite per B4: N = scambi vinti in cui Aegis Fang ha

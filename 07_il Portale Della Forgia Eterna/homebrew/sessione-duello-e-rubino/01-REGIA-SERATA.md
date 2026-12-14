@@ -96,7 +96,7 @@ cosa chiedere al tavolo, dove il log tace.
 |---|---|---|
 | **La partenza** | Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]`. | come si giocano i tre round di Tordek (§2, punto 0). Da decidere al tavolo: a) prima dell'iniziativa, con gli altri fermi; b) dentro l'ordine normale, uno per turno <!-- apparato -->`[INFERRED — I tre round di Tordek si giocano prima dell'iniziativa, con gli altri fermi, o dentro l'ordine normale, uno per turno? (a) prima, gli altri fermi; (b) nell'ordine normale; (c) lo decide il DM al tavolo; base: il canone dice solo «tre round per fare altro»; state.md r.92 aggiunge «prima che si rientri nella sequenza normale», lettura del coordinatore da confermare col DM]`<!-- /apparato --> |
 | **I PG** | sul camminamento est, vicino al torrione di sinistra, che su M7-B è la torre est (X18, sopra la postierla); il torrione di destra è la torre nord (S04), a circa 22 m in linea d'aria e 28 a piedi | chi vola e chi no, chi è invisibile. La balestra con la runa sta nella torre più lontana dal camminamento, la torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]` |
-| **Skullcrusher** | entrato a circa 45 m; sopra il cortile gioca a 19,5 m (`DEF-4` Scena 11, M7-B); da che quota riparte, 19,5 m o circa 45: «Stato alla ripresa», qui sopra; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112** `[CANONE — DM 2026-12-12, 17:32]`, CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]` | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
+| **Skullcrusher** | entrato a circa 45 m; sopra il cortile gioca a 19,5 m (`DEF-4` Scena 11, M7-B); da che quota riparte, 19,5 m o circa 45: «Stato alla ripresa», qui sopra; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112** `[CANONE — DM 2026-12-12, 17:32]`, CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]`; con Balvar morto (−2): CA 37, 41 con *armatura magica* | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
 | **Le wyvern** | due, con lui, alla quota della lavagna di Artemis: «Stato alla ripresa», qui sopra | se hanno già attaccato: «Stato alla ripresa», qui sopra |
 | **Gli hobgoblin** | sulle scale e sul camminamento; una parte è passata | quanti ne restano accanto ai PG: il log non lo dice, è un numero tuo |
 | **L'ariete** | batte il portone | — |
@@ -168,7 +168,7 @@ riga «Il primo turno del drago» del §1.
 
 **1 · Le soglie, con Balvar morto.** Balvar è morto nel fuoco
 `[CANONE GIOCATO 2026-11-20]`: la Catena regge, perché le rune sopravvivono al
-runaio, ma il drago ha **−2 a tutto** (tiri per colpire, CA, tiri salvezza e prove) `[CANONE — DM 2026-11-27, serata-30-11 n. 7]`.
+runaio, ma il drago ha **−2 a tutto** (tiri per colpire, CA, tiri salvezza e prove): CA 37, 41 con *armatura magica*, contatto 11, morso +32, artigli, ali e coda +27, TS +22/+19/+21 `[CANONE — DM 2026-11-27, serata-30-11 n. 7]`.
 La soglia di fuga resta **112 pf**, un terzo di 337: da 230 ne restano **118**
 da perdere `[CANONE — DM 2026-12-12, 17:32]` <!-- storico -->(fino al 2026-12-12: a metà dei pf, circa 168)<!-- /storico -->.
 Alla soglia vengono la prima paura, il drago fermo in aria per un round senza
@@ -228,7 +228,7 @@ Scena 11, «Per tutti, tre cose SRD»). Alla
   su chi tiene la corda); il veleno è Tempra CD
   17 (A.6). Fuggono quando fugge o muore il drago;
 - **la Catena**: leggerla è un'azione di movimento entro 9 m; il primo colpo a
-  segno la spezza e il drago se ne va. Con gli oggetti la Catena è a **CA 47**;
+  segno la spezza e il drago se ne va. Con gli oggetti la Catena è a **CA 47** (**45** con Balvar morto);
   i rampini delle baliste vanno contro il contatto **13** (A.5), e
   senza il re lo stesso vale per il gancio delle corde (Scena 11);
 - **le ferite**: segnale nella tabella della Forgia **quando succedono**, e
