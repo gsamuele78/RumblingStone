@@ -285,7 +285,7 @@ def _inline(s: str) -> str:
 # I rimandi a un capitolo del volume con il numero di pagina (ADR-0144): il
 # manifest lo chiede con `"pagine_nei_rimandi": true`. Il numero lo calcola
 # Typst (`rif-pagina` nel tema), qui si marca solo dove va.
-_ROM = r"(?P<rom>[IVXLC]+)\b"
+_ROM = r"(?P<rom>[IVXLC]+)\b(?!-)"  # «X-bis» non è «X» + «-bis»
 _CHIAVE = (r"(?P<key>§\d+(?:\.\d+)?(?:-(?:bis|ter))?|Scen[ae]\s+\d+(?:\s*(?:e|-|–)\s*\d+)?"
            r"|[Aa]ppendice\s+[A-Z](?:\.\d+)?|«[^»\n]{3,60}»)")
 _RIF_CAPITOLO = re.compile(

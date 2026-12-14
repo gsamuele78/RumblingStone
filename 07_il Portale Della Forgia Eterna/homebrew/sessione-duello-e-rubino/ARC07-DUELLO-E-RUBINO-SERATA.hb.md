@@ -1164,7 +1164,7 @@ Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora no
 
 | Scena 11 · EL 17 | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
-| **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena |
+| **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi sentiti di notte nel corno di Grask |
 | **Dove** | Il cortile |
 | **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf (230 in prova e alla ripresa), CA 39 (43 con *armatura magica*), contatto 13. Dal round 2 due wyvern, su chi tiene la corda o l'argano e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek è nel cortile; in campo come esca vale A.5 |
 | **Chi vuole cosa** | Il drago vuole vincere davanti all'orda: per lui il potere è quello che gli altri hanno visto |
@@ -1921,7 +1921,7 @@ A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX de
 - **Con tutte le quest, e senza le facoltative, ≈ 4.060 PX.** Skullcrusher Vecchio e Avanzato (GS 17, 3.900) e le due viverne (GS 6, ≈ 160): un incontro di EL 17.
 - Per un gruppo più debole, con Skullcrusher Adulto (GS 14) e le viverne, il duello vale 1.625.
 
-Alla fine del duello gli eroi dovrebbero avere i PX del 14° livello.
+Alla fine del duello gli eroi dovrebbero avere i PX del 14° livello; il livello si prende all'arrivo (capitolo X).
 
 
 \page
@@ -1955,7 +1955,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 
 Il drago è caduto o è fuggito, e l'orda sotto le mura non ha più nessuno che la spinga. Quello che resta è un lavoro da finire, e la Corona di Thorik è la prima a saperlo. Che cosa cambia l'esito del duello nel rito lo dice l'apertura della Scena 12.
 
-**Il livello degli eroi.** Gli eroi sono ancora al 13° livello, con i PX del 14° se il duello li ha portati alla soglia. Il livello si prende all'arrivo (capitolo X).
+**Il livello degli eroi.** Gli eroi sono al 13° livello. Il 14° si prende all'arrivo (capitolo X, «Il riposo e il livello»).
 
 ### SCENA 12 — Il Rituale della Forgia Eterna
 
