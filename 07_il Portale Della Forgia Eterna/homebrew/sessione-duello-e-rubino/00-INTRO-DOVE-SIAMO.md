@@ -34,9 +34,9 @@ Scena 13-bis).
 - **Dove sono**: i PG nel cortile, come sull'immagine M7-B; solo Tordek è sul
   camminamento, vicino a Thorik `[CANONE — DM 2026-12-14, 11:03]`. La torre nord, dove sta la balestra
   con la runa, è alta 20 m sul cortile `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`.
-  Skullcrusher resta in V1, la posizione dell'immagine, a circa 45 m, con i pf
-  recuperati; le due wyvern alla quota della lavagna di Artemis.
-- **Il re**: in campo come esca, in L13, con circa 20 pf in meno per un attacco del drago subito prima, con Sorella Brynja, le guardie
+  Skullcrusher riparte da V1, la posizione dell'immagine, a 45 m, con 230 pf
+  rimasti; le due wyvern alla quota della lavagna di Artemis.
+- **Il re**: in campo come esca, in L17 (al corno va in L13), con circa 20 pf in meno per un attacco del drago subito prima, con Sorella Brynja, le guardie
   reali, le baliste coi rampini e gli argani (A.5).
 - **Il drago**: il Vecchio dell'Appendice A.1-bis, con anello, mantello,
   bacchetta e pergamene. Se ha già lanciato *immagine speculare* è una

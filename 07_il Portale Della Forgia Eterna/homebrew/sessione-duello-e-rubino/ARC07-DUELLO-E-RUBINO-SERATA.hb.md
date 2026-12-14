@@ -56,9 +56,9 @@ Scena 13-bis).
 - **Dove sono**: i PG nel cortile, come sull'immagine M7-B; solo Tordek è sul
   camminamento, vicino a Thorik. La torre nord, dove sta la balestra
   con la runa, è alta 20 m sul cortile.
-  Skullcrusher resta in V1, la posizione dell'immagine, a circa 45 m, con i pf
-  recuperati; le due wyvern alla quota della lavagna di Artemis.
-- **Il re**: in campo come esca, in L13, con circa 20 pf in meno per un attacco del drago subito prima, con Sorella Brynja, le guardie
+  Skullcrusher riparte da V1, la posizione dell'immagine, a 45 m, con 230 pf
+  rimasti; le due wyvern alla quota della lavagna di Artemis.
+- **Il re**: in campo come esca, in L17 (al corno va in L13), con circa 20 pf in meno per un attacco del drago subito prima, con Sorella Brynja, le guardie
   reali, le baliste coi rampini e gli argani (A.5).
 - **Il drago**: il Vecchio dell'Appendice A.1-bis, con anello, mantello,
   bacchetta e pergamene. Se ha già lanciato *immagine speculare* è una
@@ -117,7 +117,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 6. Ogni ferita che Aegis Fang fa al drago, la Forgia la ricorda contro Fauci di Palude, nel 1372 (B4). Le altre no.
 7. Il Rubino non lo porta nessuno: compare sulla Corona.
 
-**I luoghi**: mappa M7-B, in cap. IV. I PG sono sul camminamento est, presso la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi. Sopra il cortile il drago gioca a 19,5 m; da dove riparte, regia §1. Il re è in L13, gli hobgoblin sulle scale, l'ariete al portone.
+**I luoghi**: mappa M7-B. I PG partono dall'immagine M7-B; solo Tordek è sul camminamento, accanto a Thorik; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi. Il drago parte da V1, a 45 m, poi a 19,5 m. Il re è in L17 (poi L13), gli hobgoblin sulle scale, l'ariete al portone.
 
 **Chi c'è**: Skullcrusher e due wyvern; Re Thorek I, esca, con Brynja e le guardie (A.5); Hrodgar e Hald; Durik; Aegis Fang, che urla nel cranio di Thorik.
 
@@ -285,12 +285,12 @@ ne tiene la stessa copia.
 | | Com'è |
 |---|---|
 | **Il duello** | già avanzato: Skullcrusher entra a **230 pf**, soglia di fuga **112** |
-| **Le posizioni** | quelle dell'immagine M7-B: i PG nel cortile, il drago in V1 con i pf recuperati, il re con circa 20 pf in meno per un attacco del drago subito prima; solo Tordek cambia: sul camminamento, accanto a Thorik, con tre round suoi |
+| **Le posizioni** | quelle dell'immagine M7-B: i PG nel cortile, il drago in V1 con 230 pf rimasti, il re con circa 20 pf in meno per un attacco del drago subito prima; solo Tordek cambia: sul camminamento, accanto a Thorik, con tre round suoi |
 | **Il round in corso, e chi ha già agito** | da decidere al tavolo: a) un round nuovo, e nessuno ha ancora agito; b) si riprende il round interrotto, e chi aveva già agito aspetta  |
 | **Il primo turno del drago** | da decidere al tavolo: a) non l'ha ancora fatto, e lo fa adesso; b) l'ha fatto nella serata di prova, e la Presenza è già tirata  |
 | **Le wyvern** | da decidere al tavolo: a) sono già nel combattimento; b) entrano al prossimo turno del drago  |
 | **L'iniziativa** | da decidere al tavolo: a) si tiene l'ordine della serata di prova; b) si ritira  |
-| **La quota del drago e delle wyvern** | il drago resta in V1, la posizione dell'immagine M7-B, a circa 45 m, e da lì scende solo per mordere (sotto i 9 m). Le wyvern: alla quota della lavagna di Artemis, 10,5 m (A.5) |
+| **La quota del drago e delle wyvern** | il drago parte da V1, la posizione dell'immagine M7-B, a 45 m; dalla prima passata in poi chiude ogni turno a 19,5 m, e scende sotto i 9 m solo per mordere. Le wyvern: alla quota della lavagna di Artemis, 10,5 m (A.5) |
 | ***Immagine speculare*** | da decidere al tavolo: a) non l'ha ancora lanciata; b) l'ha lanciata nei round giocati, e le immagini rimaste si contano adesso  |
 
 **Cosa leggere prima, in quarantacinque minuti.**
@@ -314,7 +314,7 @@ cosa chiedere al tavolo, dove il log tace.
 |---|---|---|
 | **La partenza** | Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e i PG partono dalle posizioni dell'immagine M7-B, nel cortile. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro. | come si giocano i tre round di Tordek (§2, punto 0). Da decidere al tavolo: a) prima dell'iniziativa, con gli altri fermi; b) dentro l'ordine normale, uno per turno  |
 | **I PG** | nel cortile, dove li mette l'immagine M7-B: Thorik in D16, Artemis in Q16, Hella in T16 con Durik in U16; solo Tordek è sul camminamento, vicino a Thorik, in G16. La torre nord è alta 20 m sul cortile, le torri d'angolo 15 m, le mura 10 m, il camminamento 4,5 m | chi vola e chi no, chi è invisibile. La balestra con la runa sta nella torre più lontana dal camminamento, la torre nord |
-| **Skullcrusher** | riparte da V1, la posizione dell'immagine M7-B, a circa 45 m, con i pf recuperati; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112**, CA 39, 43 con *armatura magica*, contatto 13; con Balvar morto (−2): CA 37, 41 con *armatura magica* | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
+| **Skullcrusher** | riparte da V1, la posizione dell'immagine M7-B, a 45 m, con 230 pf rimasti; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112**, CA 39, 43 con *armatura magica*, contatto 13; con Balvar morto (−2): CA 37, 41 con *armatura magica* | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
 | **Le wyvern** | due, con lui, alla quota della lavagna di Artemis: «Stato alla ripresa», qui sopra | se hanno già attaccato: «Stato alla ripresa», qui sopra |
 | **Gli hobgoblin** | sulle scale e sul camminamento; una parte è passata | quanti ne restano accanto ai PG: il log non lo dice, è un numero tuo |
 | **L'ariete** | batte il portone | — |
@@ -1071,7 +1071,7 @@ quello che cambia davvero.
     costa 3 m di volo, e nel round in cui vira non sale: resta in quota o
     scende. È il talento che gli fa girare un drago Enorme dentro un cortile
     di 36 m: entra, soffia, e torna indietro sulla stessa linea quando il
-    gruppo pensava di averlo alle spalle. Riscontrato sull'SRD 3.5
+    gruppo pensava di averlo alle spalle. Dall'SRD 3.5
     («Monster Feats», *Wingover*): prerequisito velocità di volare.
   - ***Colpo accurato*** (SRD, *true strike*, stregone di 1°). Azione
     standard: +20 di intuizione al prossimo tiro per colpire, entro la fine
@@ -1192,7 +1192,7 @@ quello che cambia davvero.
   rampini lo agganciano e i cavi lo tengono sotto il tetto dei cavi (19,5 m, meno 6,5 m per argano vinto: 13 m, 6,5 m, a terra con tre): le passate restano sotto il tetto.
   La scheda del re, quella di Brynja, il congegno e i numeri round per round
   sono in A.5. Che cosa possono i PG che volano o saltano: «PG che volano o
-  saltano», più sotto. I due box qui sotto sono la versione 3, scelta dal DM.
+  saltano», più sotto. I due box qui sotto sono quelli scelti dal DM.
   
 
 > **Read-aloud — la sfida del re.** *Il re
@@ -2377,6 +2377,7 @@ La ricchezza si riconta nell'ARC-08.
 Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 }}
 
+<!-- pagina: una-colonna -->
 ### B. Tesoro PREGENERATO (i doni di Re Thorek I + il bottino del passato)
 
 | Dove | Oggetto (pregenerato) | Valore |
@@ -2388,6 +2389,8 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 | Scena 10 (bottino dell'orda antica, se sabotano gli arieti) | armi orchesche primitive (poco valore). Il **corno da guerra di ferro nero** che chiama il drago è incatenato al polso di Grask, alla tenda: si prende solo lì (Scena 6, variante dall'alto; 300 mo, e nel 1372 una reliquia) | ~300 mo |
 | Scena 8 (la tenda, con Zog'tar e i suoi a terra) | **Zog'tar**: armatura completa di mithral +2 Grande (16.000: 1.500 × 2 per la taglia, 9.000 di mithral, 4.000 di +2; si vende, non si indossa) · ascia a due mani +1 Grande (2.340) · 2 pozioni di *cura ferite gravi* (750 l'una), che nella tenda non ha ancora bevuto: le beve solo la notte dopo il barile, e chi lo spoglia all'alba non le trova. **Balvar**, se è morto: armatura completa di mithral +2 Media, che a un nano va bene (14.500) · anello di protezione +2 (8.000) · martello da guerra runico +1 (2.312) · la polvere di diamante dei glifi di una sera (400) · i cinque oggetti +2 che porta addosso: *cintura della forza del gigante*, *guanti della destrezza*, *fascia dell'intelletto*, *periapto della saggezza*, *mantello del carisma* (4.000 l'uno, 20.000 in tutto). **Le quattro guardie**: armatura completa, spadone e giavellotti (≈ 1.550 l'una). L'Occhio di Ossidiana resta nell'orbita: è maledetto e non si vende | ≈ 69.750 mo di listino, ≈ 24.500 senza Balvar; alla vendita la metà (SRD). Quanto se ne porta via dipende dal campo: qui sotto |
 | Scena 11 (resti di Skullcrusher, se UCCISO) | **scaglia del Primo Nero** — trofeo: materiale per **1 oggetto ad acido** (arma/armatura +1d6 acido, o focus per incantesimi acidi; a discrezione del fabbro), e prova che la profezia è compiuta | ~1.500 mo |
+
+<!-- /pagina -->
 
 **Il bottino della tenda e il tempo**. Il
 campo nemico non dà tempo infinito, e il conto lo fa l'allarme. Stanotte non
@@ -2432,6 +2435,8 @@ gliela portano la riprende in cambio della sua parola, non di monete.
 <!-- pagina: una-colonna -->
 ### A.1 · Skullcrusher il Nero (Scena 11)
 
+Questa è la scheda dell'Adulto, per i gruppi più deboli: stasera si gioca il Vecchio di A.1-bis.
+
 Skullcrusher è un **drago nero adulto maturo** dell'SRD, con la
 resistenza agli incantesimi e la lista degli incantesimi. I numeri sono quelli
 della tabella del drago nero (d20srd.org, *Dragon, True*); talenti, abilità e
@@ -2470,7 +2475,7 @@ ___
 }}
 
 **Perché GS 14** (scelta del DM): la nota D8 lo voleva GS 12, un Adulto «potenziato» senza numeri. Adesso è un drago dell'SRD intero, Avanzato senza alzare il GS. EL 14 sulla carta, 15 al tavolo: sotto il tetto di APL+4. Il vero climax resta Fauci nel 1372: qui si semina.
-- Boost log: due talenti cambiati, scelti fra le versioni più forti (regola del DM: prima il 3.5 completo, poi PF1e, poi SRD) — GS 14 → 14 (vale 15), EL invariato — il DM vuole la versione più terrificante. *Virare* → **Capacità Focalizzata (soffio)** (SRD, *Ability Focus*: +2 alla CD, soffio CD 28 → 30). *Attacco Poderoso* → **Soffio Impregnante** (*Clinging Breath*) `[Private source — Draconomicon (WotC 2003), p. 67]`: talento di metasoffio, **fuori dall'SRD**; si sceglie a ogni soffio, e quando lo usa la ricarica sale di 1 round. Diverge dall'SRD solo qui: il resto del blocco è il drago nero adulto maturo dell'SRD con il template Avanzato. Restano *Ghermire*, *Fluttuare* e *Attacco in Volo*, che la Scena 11 usa, e *Riflessi Fulminei* e *Volontà di Ferro*, che reggono i TS. Il telaio è stato riverificato sulla tabella SRD (*Black Dragon*, adulto maturo: 22 DV, FOR 27, COS 21, CA 29, soffio 14d4 CD 26, Presenza CD 23, RI 21, LI 5) e il template rifatto: i numeri del blocco tornano tutti. Il grado d'età sopra (Vecchio, GS 16) è quello di A.1-bis, il drago del duello per il gruppo di 13°. 🔎 Il testo del talento viene da una trascrizione secondaria del Draconomicon.
+- Boost log: due talenti cambiati, scelti fra le versioni più forti (regola del DM: prima il 3.5 completo, poi PF1e, poi SRD) — GS 14 → 14 (vale 15), EL invariato — il DM vuole la versione più terrificante. *Virare* → **Capacità Focalizzata (soffio)** (SRD, *Ability Focus*: +2 alla CD, soffio CD 28 → 30). *Attacco Poderoso* → **Soffio Impregnante** (*Clinging Breath*) `[Private source — Draconomicon (WotC 2003), p. 67]`: talento di metasoffio, **fuori dall'SRD**; si sceglie a ogni soffio, e quando lo usa la ricarica sale di 1 round. Diverge dall'SRD solo qui: il resto del blocco è il drago nero adulto maturo dell'SRD con il template Avanzato. Restano *Ghermire*, *Fluttuare* e *Attacco in Volo*, che la Scena 11 usa, e *Riflessi Fulminei* e *Volontà di Ferro*, che reggono i TS. Il telaio è stato riverificato sulla tabella SRD (*Black Dragon*, adulto maturo: 22 DV, FOR 27, COS 21, CA 29, soffio 14d4 CD 26, Presenza CD 23, RI 21, LI 5) e il template rifatto: i numeri del blocco tornano tutti. Il Vecchio (GS 16) è quello di A.1-bis, il drago del duello per il gruppo di 13°. 🔎 Il testo del talento viene da una trascrizione secondaria del Draconomicon.
 - Boost log: un talento cambiato: *Ghermire* → **Virare** (SRD, *Wingover*) — GS 14 → 14 (vale 15), EL invariato — la presa in bocca è la firma di Fauci di Palude contro Thorik, e il duello del 372 non deve ripetere quello del 1372. Skullcrusher combatte in passata e dice il nome prima di colpire, con *colpo accurato*, che aveva già. Il drago è meno letale sul singolo PG: niente picco della presa, il soffio in bocca e la caduta. Vale anche per il Vecchio, che ha i talenti di questo blocco.
 
 
@@ -2670,7 +2675,7 @@ attacca mai.
 divino* hanno raggio **Personale** nell'SRD: Brynja li può lanciare solo su di
 sé. Escono dalla tabella, e con loro i +9 pf e i +3 al colpire che
 darebbero al re. Così resta libero uno slot di 4°, ed è quello di dominio: deve contenere
-un incantesimo dei domini. La proposta è *immunità agli incantesimi*
+un incantesimo dei domini. Brynja lancia *immunità agli incantesimi*
 (Protezione 4°): al 9° livello rende il re immune a due incantesimi di 4° o
 meno, per 90 minuti. Contro il drago copre la *paura* della bacchetta (4°);
 *dominare persone* (5°) e *suggestione di massa* (6°) restano fuori, e la
@@ -2832,7 +2837,7 @@ questa tabella.
 | **Vedette goblin** | complicazione 4 | goblin SRD (GS 1/3): Ascoltare e Osservare +2, scurovisione 18 m |
 | **Squadrone di 6 hobgoblin** | complicazione 6 | a 24 m; manda il corridore. Nello skill challenge sente con Ascoltare e Osservare +2 (Scena 6); se combatte, ha i numeri della pattuglia dei tre fallimenti, qui sotto |
 | **Ronda di orchi** | accorre alla tenda e agli scontri (Scene 6 e 8) | quattro orchi della ronda, qui sotto (gli stessi di «IX-bis · Lo strappo fra le ere (il box d'arrivo)» A.1), col loro sergente |
-| **La pattuglia dei tre fallimenti** | skill challenge | otto hobgoblin guerrieri di 4° livello, EL 10, qui sotto; ogni round 1d6, con 1 uno corre alla tenda |
+| **La pattuglia dei tre fallimenti** | skill challenge | otto hobgoblin guerrieri di 4° livello, EL 10, qui sotto; ogni round 1d6, con 1 corre alla tenda |
 | **Treant di Adamantio** | la Collana di Hella (Scene 5, 8, 10, 11) | qui sotto in breve; la scheda intera è in «La Resurrezione di Hella» A.2 |
 | **Wyvern** (2, scalatura per un gruppo di 13°) | scortano il drago dal round 2 (Scena 11) | qui sotto |
 | **Gli sciamani del campo** | dopo il corno | adepti orchi di 5° livello (GS 4), circa quindici: incantesimi 3/2/1, con *vedere invisibilità* fra quelli di 2° |

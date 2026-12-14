@@ -22,7 +22,7 @@
 6. Ogni ferita che Aegis Fang fa al drago, la Forgia la ricorda contro Fauci di Palude, nel 1372 (B4). Le altre no `[CANONE — DM 2026-12-09, 17:49]`.
 7. Il Rubino non lo porta nessuno: compare sulla Corona.
 
-**I luoghi**: mappa M7-B, in `../sessione-notte-e-alba/09-M7B-CORTILE.md`. I PG sono sul camminamento est, presso la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Sopra il cortile il drago gioca a 19,5 m; da dove riparte, regia §1. Il re è in L13, gli hobgoblin sulle scale, l'ariete al portone.
+**I luoghi**: mappa M7-B. I PG partono dall'immagine M7-B; solo Tordek è sul camminamento, accanto a Thorik; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Il drago parte da V1, a 45 m, poi a 19,5 m. Il re è in L17 (poi L13), gli hobgoblin sulle scale, l'ariete al portone.
 
 **Chi c'è**: Skullcrusher e due wyvern; Re Thorek I, esca, con Brynja e le guardie (A.5); Hrodgar e Hald; Durik; Aegis Fang, che urla nel cranio di Thorik.
 
