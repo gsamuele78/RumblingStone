@@ -147,6 +147,13 @@
       "ruolo": "fuori-serata"
     },
     {
+      "title": "Appendice: le terre di Hammerfist, ≈372 DR",
+      "file": "../sessione-notte-e-alba/98-APPENDICE-TERRE-DI-HAMMERFIST.md",
+      "tag": "dm",
+      "ruolo": "riferimento",
+      "quando": "quando serve il contesto della regione"
+    },
+    {
       "title": "Appendice: tesoro, i numeri del drago, le wyvern",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
       "tag": "dm",
@@ -159,13 +166,6 @@
       ],
       "quando": "quando serve un numero o un oggetto: il tesoro del beat, cosa cambia al tavolo con il Vecchio, il re, Brynja e il congegno degli argani, le wyvern",
       "ruolo": "riferimento"
-    },
-    {
-      "title": "Appendice: le terre di Hammerfist, ≈372 DR",
-      "file": "../sessione-notte-e-alba/98-APPENDICE-TERRE-DI-HAMMERFIST.md",
-      "tag": "dm",
-      "ruolo": "riferimento",
-      "quando": "quando serve il contesto della regione"
     }
   ],
   "fregio": "../../../docs/assets/fregi/fregio-arco-07-forgia.svg",
