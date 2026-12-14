@@ -5429,7 +5429,7 @@ attacchi:
   - Mischia 2 schianti +18 (2d8+9), danni doppi alle strutture
   - Speciale Travolgere 2d8+13 (Riflessi CD 24)
 tattica: Dura 1 ora.
-fonte: i numeri del master DEF-4, evocazione della Collana di Hella
+fonte: evocato dalla Collana di Hella
 ```
 
 <!-- blocco: wyvern-scheda -->

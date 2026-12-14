@@ -8660,7 +8660,7 @@ Dura 1 ora.
 ___
 For 29  
 
-*i numeri del master DEF-4, evocazione della Collana di Hella*
+*evocato dalla Collana di Hella*
 }}
 
 <!-- blocco: wyvern-scheda -->
