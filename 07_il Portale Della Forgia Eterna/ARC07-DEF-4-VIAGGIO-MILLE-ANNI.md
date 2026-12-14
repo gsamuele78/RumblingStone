@@ -5304,7 +5304,7 @@ Brynja assorbe 108 danni: due soffi medi (80) e 28 del terzo, che ne passa 12.<!
 **La soglia a colpi del re vale come regola di scena** `[CANONE — DM 2026-12-09, 18:33]`. Due colpi del drago mettono
 a terra il re, stabile, e uno solo se è già a 8 pf (Scena 10)
 `[CANONE — DM 2026-10-18, G2-08]`. Vale sopra i pf della scheda di A.5, che
-altrimenti non tornano: con 143 pf due morsi (circa 40) non lo fermano, e la
+altrimenti non tornano: con circa 123 pf all'ingresso (143 sulla scheda) due morsi (circa 40) non lo fermano, e la
 protezione di Brynja assorbe i soffi. Il re e il gruppo feriscono Skullcrusher
 normalmente, con pf veri; solo le ferite inferte con Aegis Fang contano come
 ferite ancestrali.
@@ -5314,7 +5314,7 @@ nella scena del re a **230 pf**: 337 meno i tre colpi di Artemis (21, 52 e
 34). Nella stessa serata Tordek aveva portato tre colpi in Salto Fiammeggiante, in tre round diversi: non contano, perché il salto atterra su una superficie, mai sul drago, e il colpo viene dopo l'atterraggio `[CANONE — DM 2026-12-12]`: la scena del re
 parte da 230 pf, e la serata di ripresa comincia da lì, col duello già avanzato e tutte le posizioni com'erano: solo Tordek parte accanto a Thorik sul camminamento, con tre round suoi (sopra, «PG che volano o saltano») `[CANONE — DM 2026-12-12, 19:24]`. La soglia di fuga resta **112**, un
 terzo di 337, quindi al drago restano 118 pf da perdere prima della paura
-`[CANONE — DM 2026-12-12, 17:32]`. Il drago riparte da V1, a circa 45 m, e il re entra con circa 20 pf in meno (circa 123 su 143) per un attacco del drago subito prima `[CANONE — DM 2026-12-14, 11:03]`. Quando il re avanza lo sceglie il DM: la regola
+`[CANONE — DM 2026-12-12, 17:32]`. Il drago riparte da V1, a circa 45 m, e il re entra con circa 20 pf in meno (circa 123 su 143) per un attacco del drago subito prima `[CANONE — DM 2026-12-14, 11:03]`; con i buff di Brynja al corno (+16 da *resistenza dell'orso*, 14 temporanei da *aiuto*) sale a circa 153, di 173 pieni. Quando il re avanza lo sceglie il DM: la regola
 sta nella Scena 11, «Ordine di scena col re». La tabella
 qui sotto conta i round da quando avanza.
 
