@@ -7500,8 +7500,8 @@ recuperano pf.
   numero di Skullcrusher va toccato.
 - **L'Aura qui non cura.** La sua metà curativa i PG l'hanno avuta all'andata,
   nella Guarigione del passaggio della Scena 1, e non si ripete: qui arriva
-  **solo la metà che potenzia**. Nemmeno il salto del Rubino ridà pf (cap. X,
-  l'arrivo).
+  **solo la metà che potenzia**. Nemmeno il salto del Rubino ridà pf (il riposo
+  dell'arrivo, «Il Ritorno a Hammerfist»).
 - **Il Manto di Pietra e Spirito non è di questo rituale**, e il giocatore lo
   sa: è sulla sua scheda dal **Rituale 3**, riga «Rit. 3», *Mente Vuota*
   permanente e RD 5/epico.
@@ -7636,8 +7636,7 @@ le carte dei nani.
    l'unico che non è un nano, tira **Tempra CD 20** prima di essere portato
    via. L'esito si segna **sulla scheda di Artemis**, che resta coperta, non
    sul nano che il giocatore muove nelle serate dei pregen. Che cosa costa e
-   quanto dura sta in un posto solo, l'arrivo («Il Ritorno a Hammerfist», Scena 1; nel booklet,
-   cap. X-bis). Ai giocatori il DM dice solo che Artemis è stanco.
+   quanto dura sta in un posto solo, l'arrivo («Il Ritorno a Hammerfist», Scena 1). Ai giocatori il DM dice solo che Artemis è stanco.
 4. I tre box della caduta, di fila.
 5. Le schede dei PG si girano a faccia in giù; sei pietre di vetro in mezzo
    al tavolo, una per colore.

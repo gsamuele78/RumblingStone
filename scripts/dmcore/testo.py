@@ -1038,6 +1038,9 @@ def traduci_rimandi(md: str, sorgente: Path, capitoli: "dict[Path, str]") -> str
 
 
 _SIGLA_APPENDICE_A = re.compile(r"\b[Aa]ppendice\s+A(?:\.\d+(?:-(?:bis|ter))?)?(?![\w-])(?!\.\d)")
+_SIGLA_APPENDICE_A_PRESENTE = re.compile(
+    r"(?:\bin\s+)?\b[Aa]ppendice\s+(?P<sigla>A(?:\.\d+(?:-(?:bis|ter))?)?)(?![\w-])(?!\.\d)")
+_SIGLE_STAMPATE = {"A.1", "A.1-bis", "A.1-ter", "A.5", "A.6"}
 _SIGLA_APPENDICE_D = re.compile(r"\b[Aa]ppendice\s+D(?![\w-])(?!\.\d)")
 
 
@@ -1051,8 +1054,10 @@ def sigle_d_appendice(md: str, senza_mappe: bool = False, senza_creature: bool =
     '(appendice delle creature, in fondo; EL 16) e la mappa M7-C (appendice delle mappe, in fondo).'
     >>> sigle_d_appendice("la mappa M7-C (Appendice D).", senza_mappe=True)
     "la mappa M7-C (mappe del volume d'arco)."
-    >>> sigle_d_appendice("l'Adulto (Appendice A.1).", senza_creature=True)
-    "l'Adulto (appendice, in fondo)."
+    >>> sigle_d_appendice("l'Adulto (Appendice A.1-bis).", senza_creature=True)
+    "l'Adulto (Appendice A.1-bis)."
+    >>> sigle_d_appendice("Numeri in Appendice A.4. Poi", senza_creature=True)
+    "Numeri nel volume d'arco. Poi"
     >>> sigle_d_appendice("Numeri in Appendice A.4. Poi")
     'Numeri in appendice delle creature, in fondo. Poi'
     >>> sigle_d_appendice("## APPENDICE A — STATISTICHE\\n\\nvedi Appendice A.2").endswith("vedi Appendice A.2")
@@ -1062,8 +1067,14 @@ def sigle_d_appendice(md: str, senza_mappe: bool = False, senza_creature: bool =
         return md
     # senza l'appendice delle creature (manifest `appendice_creature: false`)
     # le schede stanno nell'appendice del volume, una per creatura
-    md = _SIGLA_APPENDICE_A.sub("appendice, in fondo" if senza_creature
-                                else "appendice delle creature, in fondo", md)
+    if senza_creature:
+        # le schede che il booklet stampa tengono la loro sigla (il rimando
+        # prende la pagina del titolo); le altre stanno nel volume d'arco
+        md = _SIGLA_APPENDICE_A_PRESENTE.sub(
+            lambda m: m.group(0) if m.group("sigla") in _SIGLE_STAMPATE
+            else "nel volume d'arco", md)
+    else:
+        md = _SIGLA_APPENDICE_A.sub("appendice delle creature, in fondo", md)
     if senza_mappe:
         # il volume non stampa l'appendice delle mappe: stanno nel volume d'arco
         return _SIGLA_APPENDICE_D.sub("mappe del volume d'arco", md)

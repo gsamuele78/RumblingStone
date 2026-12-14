@@ -39,7 +39,7 @@ Scena 13-bis).
   non è ancora sceso; le due wyvern alla quota della lavagna di Artemis. Quale
   delle due vale è una domanda per il DM: «Stato alla ripresa», nella regia, §1.
 - **Il re**: in campo come esca, in L13, con Sorella Brynja, le guardie
-  reali, le baliste coi rampini e gli argani (`DEF-4` A.5).
+  reali, le baliste coi rampini e gli argani (A.5).
 - **Il drago**: il Vecchio dell'Appendice A.1-bis, con anello, mantello,
   bacchetta e pergamene. Se ha già lanciato *immagine speculare* è una
   domanda per il DM: «Stato alla ripresa», nella regia, §1.

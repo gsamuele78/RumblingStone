@@ -370,9 +370,6 @@ def numera_rimandi(typ: str, romani: bool = False) -> str:
         # «appendice delle mappe, in fondo» (sigle_d_appendice): la pagina dell'appendice
         t = re.sub(r"appendice delle (mappe|creature),? in fondo(?!#rif)",
                    lambda m: segna(m, "", f"Appendice: le {m.group(1)}"), t)
-        # senza l'appendice delle creature: la prima appendice del volume
-        t = re.sub(r"(?<!delle )appendice, in fondo(?!#rif)",
-                   lambda m: segna(m, "", "Appendice:").replace("appendice, in fondo", "appendice", 1), t)
         # «statistiche in A.6»: la sigla d'appendice senza capitolo (non nei titoli)
         t = "\n".join(r if r.lstrip().startswith("=") else
                       _SIGLA_A.sub(lambda m: segna(m, "", m.group("sigla")), r)

@@ -24,7 +24,7 @@
 
 **I luoghi**: mappa M7-B, in `../sessione-notte-e-alba/09-M7B-CORTILE.md`. I PG sono sul camminamento est, presso la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Sopra il cortile il drago gioca a 19,5 m; da dove riparte, regia §1. Il re è in L13, gli hobgoblin sulle scale, l'ariete al portone.
 
-**Chi c'è**: Skullcrusher e due wyvern; Re Thorek I, esca, con Brynja e le guardie (`DEF-4` A.5); Hrodgar e Hald; Durik; Aegis Fang, che urla nel cranio di Thorik.
+**Chi c'è**: Skullcrusher e due wyvern; Re Thorek I, esca, con Brynja e le guardie (A.5); Hrodgar e Hald; Durik; Aegis Fang, che urla nel cranio di Thorik.
 
 **Il tesoro**: la scaglia del Primo Nero (circa 1.500 mo), solo se il drago muore; il torque del re alla Scena 12.
 

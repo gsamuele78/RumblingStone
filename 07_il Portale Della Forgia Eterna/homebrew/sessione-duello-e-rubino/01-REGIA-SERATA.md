@@ -44,7 +44,7 @@ ore si taglia una cosa sola: il duello in tre scambi (`DEF-4` Appendice C.3).
 Con il re in campo il duello ha più pezzi da muovere del duello base: la guardia,
 le baliste, gli argani e i tre round di Tordek. Se a 75 minuti il drago non è
 ancora alla soglia, il taglio resta lo stesso, il duello in tre scambi; e per
-la guardia non si tira (`DEF-4` A.5, round 2).
+la guardia non si tira (A.5, round 2).
 **La Scena 12 non si taglia**: se salta, il torque del re finisce murato
 nell'incudine, ed è un'eco più debole del gesto (`DEF-4` Scena 12, Momento 5).
 
@@ -71,7 +71,7 @@ ne tiene la stessa copia.
 | **Il primo turno del drago** | da decidere al tavolo: a) non l'ha ancora fatto, e lo fa adesso; b) l'ha fatto nella serata di prova, e la Presenza è già tirata <!-- apparato -->`[INFERRED — Il drago ha già fatto il suo primo turno, la Presenza e il soffio sul re? (a) no, lo fa adesso; (b) sì, nella serata di prova, e la Presenza è già tirata; base: il canone di novembre sulla ripartenza dice che non aveva ancora agito, quello di dicembre dice che il duello è già avanzato]`<!-- /apparato --> |
 | **Le wyvern** | da decidere al tavolo: a) sono già nel combattimento; b) entrano al prossimo turno del drago <!-- apparato -->`[INFERRED — Le wyvern sono già nel combattimento o ancora di scorta? (a) già dentro; (b) entrano al prossimo turno del drago; base: il master le fa entrare dal secondo round del drago, e il canone non dice a che round è il duello]`<!-- /apparato --> |
 | **L'iniziativa** | da decidere al tavolo: a) si tiene l'ordine della serata di prova; b) si ritira <!-- apparato -->`[INFERRED — Si tiene l'ordine d'iniziativa della serata di prova o si ritira? (a) si tiene; (b) si ritira, e il malus del drago vale solo se è la prima iniziativa del duello; base: il canone dice che le posizioni restano, e non parla dell'ordine dei turni]`<!-- /apparato --> |
-| **La quota del drago e delle wyvern** | il drago: 19,5 m se ha chiuso la passata, circa 45 m se non è ancora sceso (`DEF-4` Scena 11, «PG che volano o saltano»); sotto i 9 m scende solo per mordere. Le wyvern: alla quota della lavagna di Artemis, 10,5 m (`DEF-4` A.5). Da decidere al tavolo: a) ha chiuso la passata; b) non è ancora sceso. La casella si segna su M7-B <!-- apparato -->`[INFERRED — A che quota e sopra quale casella riparte il drago, e a che quota stanno le wyvern? (a) il drago alla quota di gioco sopra il cortile, le wyvern alla quota scritta sulla lavagna di Artemis; (b) il drago ancora alla quota d'ingresso, con le wyvern accanto; (c) lo decide il DM al tavolo, e la casella la segna su M7-B; base: il master dà una quota d'ingresso e una di gioco, la lavagna della serata di prova una terza per le wyvern, e il canone di dicembre dice solo che le posizioni restano]`<!-- /apparato --> |
+| **La quota del drago e delle wyvern** | il drago: 19,5 m se ha chiuso la passata, circa 45 m se non è ancora sceso (`DEF-4` Scena 11, «PG che volano o saltano»); sotto i 9 m scende solo per mordere. Le wyvern: alla quota della lavagna di Artemis, 10,5 m (A.5). Da decidere al tavolo: a) ha chiuso la passata; b) non è ancora sceso. La casella si segna su M7-B <!-- apparato -->`[INFERRED — A che quota e sopra quale casella riparte il drago, e a che quota stanno le wyvern? (a) il drago alla quota di gioco sopra il cortile, le wyvern alla quota scritta sulla lavagna di Artemis; (b) il drago ancora alla quota d'ingresso, con le wyvern accanto; (c) lo decide il DM al tavolo, e la casella la segna su M7-B; base: il master dà una quota d'ingresso e una di gioco, la lavagna della serata di prova una terza per le wyvern, e il canone di dicembre dice solo che le posizioni restano]`<!-- /apparato --> |
 | ***Immagine speculare*** | da decidere al tavolo: a) non l'ha ancora lanciata; b) l'ha lanciata nei round giocati, e le immagini rimaste si contano adesso <!-- apparato -->`[INFERRED — Il drago l'ha già lanciata nei round giocati? (a) no; (b) sì, e le immagini rimaste si contano adesso; base: al tavolo del venti novembre non c'era, e il master la fa lanciare dal secondo round, al primo turno senza soffio]`<!-- /apparato --> |
 
 **Cosa leggere prima, in quarantacinque minuti.**
@@ -80,8 +80,8 @@ ne tiene la stessa copia.
 |---:|---|
 | 10 | questa regia, per intero |
 | 10 | `DEF-4` Scena 11: la scheda da tavolo, le tattiche round per round, «Dove sono i PG all'alba», «Chi non vola», l'esito |
-| 5 | `DEF-4` Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
-| 5 | `DEF-4` Appendice A.5 e, nella Scena 11, «Ordine di scena col re»: il re in campo, Brynja, la guardia, le baliste coi rampini e gli argani |
+| 5 | Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
+| 5 | Appendice A.5 e, nella Scena 11, «Ordine di scena col re»: il re in campo, Brynja, la guardia, le baliste coi rampini e gli argani |
 | 5 | `DEF-4` Scene 12 e 13: i cinque momenti e i tre box |
 | 5 | `DEF-4` §6 (l'ultima riga, il vinto sporco) e §7 (il tono del Rubino) |
 | 5 | `DEF-4` Scena 13-bis, o il capitolo VI del booklet: i dieci passi del salto. Da preparare: sei pietre di vetro, una per colore, e le sei schede con le carte dei nani (`08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md`) |
@@ -100,9 +100,9 @@ cosa chiedere al tavolo, dove il log tace.
 | **Le wyvern** | due, con lui, alla quota della lavagna di Artemis: «Stato alla ripresa», qui sopra | se hanno già attaccato: «Stato alla ripresa», qui sopra |
 | **Gli hobgoblin** | sulle scale e sul camminamento; una parte è passata | quanti ne restano accanto ai PG: il log non lo dice, è un numero tuo |
 | **L'ariete** | batte il portone | — |
-| **Re Thorek I** | in campo, come esca (`DEF-4` A.5). Nella serata di prova è avanzato da L17 a L13 dopo i tre colpi di Artemis, e lì resta `[CANONE — DM 2026-12-09, 17:40]` `[CANONE — DM 2026-12-12, 19:24]`. Sorella Brynja gli sta 3 m dietro; 15 guardie reali e 2 sergenti sono in fila ai lati; le tre baliste coi rampini e gli argani stanno nelle fosse coperte del cortile (A.5, «Ordine di scena col re») | i suoi pf, se la prova delle mura è già stata tirata (Scena 10, «Successi su 4») |
+| **Re Thorek I** | in campo, come esca (A.5). Nella serata di prova è avanzato da L17 a L13 dopo i tre colpi di Artemis, e lì resta `[CANONE — DM 2026-12-09, 17:40]` `[CANONE — DM 2026-12-12, 19:24]`. Sorella Brynja gli sta 3 m dietro; 15 guardie reali e 2 sergenti sono in fila ai lati; le tre baliste coi rampini e gli argani stanno nelle fosse coperte del cortile (A.5, «Ordine di scena col re») | i suoi pf, se la prova delle mura è già stata tirata (Scena 10, «Successi su 4») |
 | **Hrodgar e Hald** | sul camminamento est (`DEF-4` Scena 10) | — |
-| **Il primo turno del drago** | uno solo, il round 1 di `DEF-4` A.5 («Ordine di scena col re»): picchia sul re e soffia su di lui, e la protezione dall'acido di Brynja assorbe; la Presenza si tira prima di risolvere l'attacco; le baliste tirano i rampini, la guardia le balestre, il re prepara un attacco. Le altre righe sul primo turno, qui e nel master, rimandano a questa | se l'ha già fatto: «Stato alla ripresa», qui sopra. I tre colpi di Artemis sono già nei 230 pf |
+| **Il primo turno del drago** | uno solo, il round 1 di A.5 («Ordine di scena col re»): picchia sul re e soffia su di lui, e la protezione dall'acido di Brynja assorbe; la Presenza si tira prima di risolvere l'attacco; le baliste tirano i rampini, la guardia le balestre, il re prepara un attacco. Le altre righe sul primo turno, qui e nel master, rimandano a questa | se l'ha già fatto: «Stato alla ripresa», qui sopra. I tre colpi di Artemis sono già nei 230 pf |
 | **La Presenza** | raggio 72 m, Volontà CD 26; Thorik non tira | per regola è già scattata, ma non si è tirata: si tira al primo turno del drago, quando attacca, prima di risolvere l'attacco `[CANONE — DM 2026-11-27, serata-30-11 n. 3]` `[SRD: Frightful Presence]` |
 | **La prova delle mura** | vale il ramo con Zog'tar morto: nessuna riga «Zog'tar vivo»; il boato del barile resta un successo in meno (Scena 10, «Dalla notte») | se il combattimento sul camminamento ha preso il posto della prova collettiva. Il log del 20/11 racconta un combattimento sul camminamento e non nomina né la via scelta né i successi: se la prova collettiva si tira ancora o il combattimento la sostituisce, lo decide il DM al tavolo. |
 
@@ -110,7 +110,7 @@ cosa chiedere al tavolo, dove il log tace.
 
 | Cosa | Com'è | Quando conta |
 |---|---|---|
-| **La runa contro i draghi** | +2 al tiro per colpire contro i draghi, **per un colpo solo**, sulla balestra nascosta nella torre nord, S04 su M7-B `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`<!-- storico --> (fino al 2026-11-27: «nel torrione ovest», dal log del 20/11; M7-B non ha una torre ovest)<!-- /storico -->. Regola della casa, non SRD (`DEF-4` Scena 5). Il dardo supera la RD 10/magia, e la runa vale un colpo solo `[CANONE — DM 2026-11-27, serata-30-11 n. 5]` | chi la va a prendere: dalla torre est alla base della torre nord sono circa 22 m in linea d'aria sulla griglia di M7-B (5 quadretti verso ovest, 14 verso nord, da X18 a S04), circa 28 m a piedi lungo il camminamento est e quello nord, con gli hobgoblin in mezzo, o un volo. La torre nord non è una delle torri d'angolo da 15 m (`DEF-4` A.5). S04 è la base della torre nord e della sua scala, che sale di 20 m dentro la pietra fino al gradone di +120 (M7-A, «La torre nord»). Dove sulla salita stia la balestra, il DM lo decide al tavolo. |
+| **La runa contro i draghi** | +2 al tiro per colpire contro i draghi, **per un colpo solo**, sulla balestra nascosta nella torre nord, S04 su M7-B `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`<!-- storico --> (fino al 2026-11-27: «nel torrione ovest», dal log del 20/11; M7-B non ha una torre ovest)<!-- /storico -->. Regola della casa, non SRD (`DEF-4` Scena 5). Il dardo supera la RD 10/magia, e la runa vale un colpo solo `[CANONE — DM 2026-11-27, serata-30-11 n. 5]` | chi la va a prendere: dalla torre est alla base della torre nord sono circa 22 m in linea d'aria sulla griglia di M7-B (5 quadretti verso ovest, 14 verso nord, da X18 a S04), circa 28 m a piedi lungo il camminamento est e quello nord, con gli hobgoblin in mezzo, o un volo. La torre nord non è una delle torri d'angolo da 15 m (A.5). S04 è la base della torre nord e della sua scala, che sale di 20 m dentro la pietra fino al gradone di +120 (M7-A, «La torre nord»). Dove sulla salita stia la balestra, il DM lo decide al tavolo. |
 | **La runa d'acido rimasta** | *resistere all'energia*, acido 20, azione standard per attivarla, dura 70 minuti (`DEF-4`, la tabella delle risorse) | *protezione dall'energia* e *resistere all'energia* non si sommano: su chi le ha tutte e due, la protezione assorbe per prima finché non è esaurita `[SRD: Protection from Energy]` |
 | **Durik** | la prima runa d'acido è attiva su di lui `[CANONE GIOCATO 2026-11-20]`. Prende +50% dall'acido: con la runa prima il +50%, poi −20 (`DEF-4` §1, Hella) | il soffio: la riga 4-bis della regia dei primi round, Scena 11 |
 | **Hella** | *protezione dall'energia* (acido) addosso `[CANONE GIOCATO 2026-11-20]`: assorbe 12 punti per livello d'incantatore, fino a 120, e poi si scarica `[SRD: Protection from Energy]` | il soffio, 16d4 (in media 40) con Riflessi CD 31, e l'acido impregnante del round dopo |
@@ -179,16 +179,16 @@ attaccare, e la clausola dei due colpi che lo trattiene un round in più; l'esit
 «Sulle mura» di «Dove sono i PG all'alba» (Scena 11). Senza il re in campo:
 la prima passata il drago la fa lungo il camminamento est, se i PG ci stanno
 in fila: è largo un quadretto, e la linea di 30 m del soffio li prende tutti.
-Poi va alla porta. Con il re vale il round 1 di `DEF-4` A.5; la passata sul
+Poi va alla porta. Con il re vale il round 1 di A.5; la passata sul
 camminamento è dal round 2. I PG scelgono se restare in alto, con la gittata, o scendere
 nel cortile per la scala di 4,5 m: da lì vale M7-B. Con il re in campo, al
 posto delle corde delle gru valgono le baliste coi rampini e gli argani nelle
-fosse del cortile (`DEF-4` A.5, «Quale aggancio vale»): i due congegni non si
+fosse del cortile (A.5, «Quale aggancio vale»): i due congegni non si
 sommano.
 
 Gli hobgoblin sul camminamento restano un problema dei PG. Quanti sono lo
 decidi tu, come il 20/11; i numeri del singolo hobgoblin sono quelli della
-pattuglia di `DEF-4` A.6 (guerriero di 4° livello, GS 4). Chi tira con le balestre o
+pattuglia di A.6 (guerriero di 4° livello, GS 4). Chi tira con le balestre o
 suona le campane, il drago lo fa tacere con la coda solo nei round in cui
 nessun PG lo chiama (Scena 11, «Chi sceglie»).
 
@@ -229,7 +229,7 @@ Scena 11, «Per tutti, tre cose SRD»). Alla
   17 (A.6). Fuggono quando fugge o muore il drago;
 - **la Catena**: leggerla è un'azione di movimento entro 9 m; il primo colpo a
   segno la spezza e il drago se ne va. Con gli oggetti la Catena è a **CA 47**;
-  i rampini delle baliste vanno contro il contatto **13** (`DEF-4` A.5), e
+  i rampini delle baliste vanno contro il contatto **13** (A.5), e
   senza il re lo stesso vale per il gancio delle corde (Scena 11);
 - **le ferite**: segnale nella tabella della Forgia **quando succedono**, e
   segna se Aegis Fang ha colpito in volo.
