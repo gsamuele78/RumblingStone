@@ -46,7 +46,29 @@
       "ruolo": "avvio"
     },
     {
-      "title": "II · Il duello con Skullcrusher",
+      "title": "II · Il cast: chi c'è, come si pronuncia, che suoni",
+      "file": "../../ARC07-CASSETTA-DEL-DM.md",
+      "tag": "dm",
+      "sezioni": [
+        "testa:ARC-07 — La cassetta",
+        "§1 ·",
+        "§2 ·",
+        "§4 ·",
+        "§5 ·",
+        "§6 ·"
+      ],
+      "quando": "prima di giocare: voci, pronunce, suoni, il momento da fotografare",
+      "ruolo": "preparazione"
+    },
+    {
+      "title": "III · Chi c'è stanotte: i cattivi, le schede, le mappe",
+      "file": "../sessione-notte-e-alba/02-CHI-CE-STANOTTE.md",
+      "tag": "dm",
+      "quando": "prima di giocare: i cattivi uno per uno",
+      "ruolo": "preparazione"
+    },
+    {
+      "title": "IV · Il duello con Skullcrusher",
       "apertura": "apertura-II.md",
       "chiusura": "chiusura-II.md",
       "file": "../../ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
@@ -63,33 +85,11 @@
       "scena": 11
     },
     {
-      "title": "III · La mappa del duello: M7-B",
+      "title": "V · La mappa del duello: M7-B",
       "file": "../sessione-notte-e-alba/09-M7B-CORTILE.md",
       "tag": "dm",
       "quando": "il cortile del duello, quando qualcuno scende dal camminamento",
       "ruolo": "gioco"
-    },
-    {
-      "title": "IV · Il cast: chi c'è, come si pronuncia, che suoni",
-      "file": "../../ARC07-CASSETTA-DEL-DM.md",
-      "tag": "dm",
-      "sezioni": [
-        "testa:ARC-07 — La cassetta",
-        "§1 ·",
-        "§2 ·",
-        "§4 ·",
-        "§5 ·",
-        "§6 ·"
-      ],
-      "quando": "prima di giocare: voci, pronunce, suoni, il momento da fotografare",
-      "ruolo": "preparazione"
-    },
-    {
-      "title": "V · Chi c'è stanotte: i cattivi, le schede, le mappe",
-      "file": "../sessione-notte-e-alba/02-CHI-CE-STANOTTE.md",
-      "tag": "dm",
-      "quando": "prima di giocare: i cattivi uno per uno",
-      "ruolo": "preparazione"
     },
     {
       "title": "VI · Il Rituale della Forgia Eterna",
