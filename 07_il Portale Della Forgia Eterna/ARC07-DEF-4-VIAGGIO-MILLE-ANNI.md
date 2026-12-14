@@ -5050,7 +5050,7 @@ la soglia a colpi della Scena 11, «Il re» `[CANONE — DM 2026-10-18, G2-08]`.
 
 Questo Re Thorek I è il capostipite, nel 372. Non va confuso con il Re Thorek
 Hammerfist del 1372 (`Bestiario/png/Re_Thorek_Hammerfist.md`) `[CANONE — DM 2026-12-05]`.
-<!-- apparato -->`[INFERRED — Thorek I è il primo re di Hammerfist, o il Re Antenato del master di ARC-08 (riga 432 del suo primo master) è suo nonno, il re ucciso da Skullcrusher nel ≈322? (a) Thorek I è il primo re: si correggono 98-APPENDICE r.46-48 e il master di ARC-08; (b) il Re Antenato è il nonno, e «capostipite» vale per la casa dei re del 1372; proposta: (b); base: 98-APPENDICE r.46 e questo master, Scena 4, «Sa» («suo nonno perse la Corona contro Skullcrusher»), mettono già un re prima di Thorek I]`<!-- /apparato -->
+<!-- apparato -->`[CANONE — DM 2026-12-14: «capostipite» vale per la casa dei re del 1372; il Re Antenato del master di ARC-08 (r.432) è il nonno di Thorek I, il re ucciso da Skullcrusher nel ≈322]`<!-- /apparato -->
 
 **Re Thorek I**
 
