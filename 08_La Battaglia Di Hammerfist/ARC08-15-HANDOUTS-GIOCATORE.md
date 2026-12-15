@@ -45,6 +45,7 @@
   Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0,
   Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico
+- **Talenti**: Attacco Poderoso, Incalzare, Arma Focalizzata (martello da guerra), Arma Specializzata (martello da guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento, Incalzare Potenziato
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una).
 - **Battaglia campale**: Combattere **+21**.
@@ -67,6 +68,7 @@
 - **Lingue**: Comune, Nanico, Gigante
 - **Cannocchiale**: quello che guardi si vede due volte più grande. Senza,
   le CD per contare l'orda dal crinale salgono di 10.
+- **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Schivare, Tiro Lontano
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), cannocchiale.
 - **Battaglia campale**: Combattere **+19**, **+25** contro un reparto d'orchi.
@@ -85,6 +87,7 @@
   +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2,
   Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico, Terran
+- **Talenti**: Incantesimi Potenziati, Creare Oggetti Meravigliosi, Volontà di Ferro, Scacciare Extra, Incidere Rune
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*).
 - **Componenti**: due dosi di polvere di diamante da 250 mo (*pelle di
@@ -110,6 +113,7 @@
 - **Lingue**: Comune, Nanico, **Orchesco**, **Goblin**. Capisci gli ordini
   dell'orda entro 9 m (Ascoltare CD 15; se vuoi restare nascosta, anche
   Nascondersi contrapposto all'Osservare di chi parla).
+- **Talenti**: Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare)
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo).
 - **Componenti**: una perla da 100 mo (*identificare*)
@@ -131,6 +135,7 @@
   (dungeon) +15, Ascoltare +1, Osservare +1
 - **Sapere** +10: come la conoscenza bardica, su leggende, persone e luoghi
 - **Lingue**: Comune, Nanico, Draconico, Gigante, Orchesco, Terran
+- **Talenti**: Scrivere Pergamene, Iniziativa Migliorata, Incantesimi Focalizzati (Invocazione), Abilità Focalizzata (Conoscenze arcane), Incantesimi Massimizzati, Incantesimi Potenziati, Creare Bacchette, Incantesimi Focalizzati Superiore (Invocazione), Incantesimi Rapidi
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 - **Battaglia campale**: Combattere **+5**; i suoi incantesimi migliori sono
@@ -153,6 +158,7 @@
   Percepire Intenzioni +1, Sopravvivenza +1, Nascondersi −5, Muoversi
   Silenziosamente −5
 - **Lingue**: Comune, Nanico
+- **Talenti**: Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa, Iniziativa Migliorata, Riflessi in Combattimento, Scudo Focalizzato, Muro di Scudi, Difesa Coordinata
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una), lo stendardo. Il cavallo da guerra resta nelle stalle durante l'assedio.
 - **Battaglia campale**: Combattere **+23**.
