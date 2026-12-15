@@ -99,13 +99,14 @@
 > mischia. Il tuo compito è tenere la linea e proteggere il Re.*
 
 - **PF** 142 · **CA** 25 (Arm. Completa +2, Scudo Pesante +1, Des +1, Schivare +1) · **Velocità** 6m
-- **TS**: Tempra +13, Riflessi +6, Volontà +8
+- **TS**: Tempra +15, Riflessi +5, Volontà +8
 - **Attacco** +21/+16/+11 in mischia — *Martello da Guerra degli Avi +2* (1d8+9, ×3)
 - **For** 20, **Des** 13, **Cos** 20, **Int** 10, **Sag** 10, **Car** 12
 - **Abilità**: Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2,
   Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0,
   Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico
+- **Equipaggiamento**: *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2* (Ritornante), 3 *Pozioni di Cura Ferite Gravi*
 - **Battaglia campale**: Combattere **+21**.
 
 ### HANDOUT 2 — DARA OCCHIOLESTO, *Morte dai Picchi*
@@ -124,6 +125,7 @@
   tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18**,
   Percepire Intenzioni +2, Diplomazia +0, Intimidire +0
 - **Lingue**: Comune, Nanico, Gigante
+- **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, *Asce Naniche Gemelle +2*, *Mantello Elfico*, cannocchiale
 - **Cannocchiale**: quello che guardi si vede due volte più grande. Senza,
   le CD per contare l'orda dal crinale salgono di 10.
 - **Battaglia campale**: Combattere **+19**, **+25** contro un reparto d'orchi.
@@ -135,16 +137,17 @@
 
 - **PF** 114 · **CA** 22 (Armatura a Bande +2, Scudo Pesante +1, Des +1) · **Velocità** 6m
 - **TS**: Tempra +13, Riflessi +7, Volontà +16
-- **Attacco** +14 in mischia — *Martello da Guerra Sacro +2* (1d8+5)
+- **Attacco** +13 in mischia — *Martello da Guerra Sacro +2* (1d8+5)
 - **For** 16, **Des** 12, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15
 - **Abilità**: Concentrazione **+20**, Conoscenze (religione) **+8**,
   Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni
   +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2,
   Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico, Terran
+- **Equipaggiamento**: *Armatura a Bande +2*, *Scudo Pesante Runico +1*, *Martello da Guerra Sacro +2*, *Simbolo Sacro di Mithral*, *Amuleto della Salute +2*
 - **Componenti**: due dosi di polvere di diamante da 250 mo (*pelle di
   pietra*), un diamante da 5.000 mo (*rianimare morti*)
-- **Battaglia campale**: Combattere **+14**; i suoi incantesimi migliori sono
+- **Battaglia campale**: Combattere **+13**; i suoi incantesimi migliori sono
   gesti a sé (carta dei poteri).
 
 ### HANDOUT 4 — NALA CANTAPIETRE, *Il Sorriso prima della Lama*
@@ -165,6 +168,7 @@
 - **Lingue**: Comune, Nanico, **Orchesco**, **Goblin**. Capisci gli ordini
   dell'orda entro 9 m (Ascoltare CD 15; se vuoi restare nascosta, anche
   Nascondersi contrapposto all'Osservare di chi parla).
+- **Equipaggiamento**: *Armatura di Cuoio +2* (Senza Tracce), *Stocco Elfico Affilato +1*, 8 *Pugnali da Lancio +1*, *Kit da Scasso Perfetto*
 - **Componenti**: una perla da 100 mo (*identificare*)
 - **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri).
 
@@ -184,6 +188,7 @@
   (dungeon) +15, Ascoltare +1, Osservare +1
 - **Sapere** +10: come la conoscenza bardica, su leggende, persone e luoghi
 - **Lingue**: Comune, Nanico, Draconico, Gigante, Orchesco, Terran
+- **Equipaggiamento**: *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi
 - **Battaglia campale**: Combattere **+5**; i suoi incantesimi migliori sono
   gesti a sé (carta dei poteri).
 
@@ -201,6 +206,7 @@
 - **Abilità**: Diplomazia **+17**, Intimidire **+17**, Percezione **+16**
   (vale per Ascoltare e Osservare), Cavalcare +16
 - **Lingue**: Comune, Nanico
+- **Equipaggiamento**: *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi*, lo stendardo di Hammerfist
 - **Battaglia campale**: Combattere **+23**.
 
 ---
@@ -228,7 +234,7 @@
 | **Attacco base** | sempre | +21/+16/+11, danni 1d8+9 (×3 sul critico) | Combattere +21 |
 | **Attacco Poderoso** | prima di tirare, a ogni attacco del turno | togli 3: +18/+13/+8, danni 1d8+12 · togli 6: +15/+10/+5, danni 1d8+15 · togli 10: +11/+6/+1, danni 1d8+19 | no |
 | **Colpo Devastante** | 3 volte al giorno, azione gratuita, lo dichiari prima di attaccare | se colpisci, **+4d6** danni (in media 14) | no |
-| **Postura Difensiva** | 3 volte al giorno, azione standard, dura 3 round | For e Cos 24: attacco +23/+18/+13, danni 1d8+11, **+26 pf** (168 in tutto), Tempra +15, Volontà +10 | no: dura meno di un round di battaglia |
+| **Postura Difensiva** | 3 volte al giorno, azione standard, dura 3 round | For e Cos 24: attacco +23/+18/+13, danni 1d8+11, **+26 pf** (168 in tutto), Tempra +17, Volontà +10 | no: dura meno di un round di battaglia |
 | **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** ai tiri salvezza | è già dentro il gesto Comandare |
 
 > **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
@@ -263,6 +269,10 @@ Harbek prega ogni mattina gli incantesimi sotto. CD del tiro salvezza
 (*Ferire*, le cure su un non morto) si tirano a **+11**. Il talento
 Incantesimi Potenziati fa +50% a tutti i dadi, ma occupa uno spazio di due
 livelli più alto: si può fare solo con incantesimi fino al 4°.
+Al giorno (con Sag 22 e i domini Protezione e Terra, uno slot di dominio per
+livello, segnato (dominio)): **6** trucchetti, **8** di 1°, **7** di 2°,
+**6** di 3°, **5** di 4°, **5** di 5°, **4** di 6°. I conti qui sotto stanno in
+questi slot e non oltre.
 
 | Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
@@ -271,30 +281,31 @@ livelli più alto: si può fare solo con incantesimi fino al 4°.
 | ***Barriera di Lame*** (6°) | fino a 66 m, dura 12 minuti | un muro di lame lungo fino a 72 m, o un anello di 9 m di raggio: chi lo attraversa prende **12d6** (in media 42; TS Riflessi CD 22, metà) | **1d4+1 PFU** a un reparto |
 | ***Pelle di Pietra*** (6°, dominio) | tocco, dura 120 minuti | riduzione del danno **10/adamantio** finché non ha assorbito 120 danni. Serve polvere di diamante da 250 mo | no |
 | ***Cura Ferite Leggere di Massa*** (5°) | fino a 16,5 m | cura **1d8+12** (in media 16,5) a 12 creature a non più di 9 m l'una dall'altra | **+1d4 PFU** a un reparto |
-| ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+16**, danni **2d6+9**, CA 25, +24 pf (dalla Costituzione, non temporanei), riduzione del danno 10/male | Combattere +16 nel round di battaglia in cui lo lanci, insieme al gesto |
+| ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+14**, danni **2d6+7**, CA 25, +12 pf (dalla Costituzione, non temporanei), riduzione del danno 10/male | Combattere +14 nel round di battaglia in cui lo lanci, insieme al gesto |
 | ***Rianimare Morti*** (5°) | tocco | riporta in vita un morto da non più di 12 giorni; serve un diamante da 5.000 mo | no |
-| ***Comunione*** (5°) | 10 minuti di preghiera | fai a Moradin 12 domande, risposta sì o no; costa 100 PE, che si pagano da quelli del tuo livello (i pregen non ne guadagnano, ma ne hanno) | no |
-| ***Colpo Infuocato*** (5°, dominio) | fino a 66 m | colonna di fuoco sacro di 3 m di raggio e 12 m d'altezza: **12d6** (in media 42; TS Riflessi CD 21, metà) | **1d4+1 PFU** a un reparto |
-| ***Cura Ferite Critiche*** (4°, ×2) | tocco | cura **4d8+12** (in media 30) | no |
-| ***Immunità agli Incantesimi*** (4°) | tocco, dura 120 minuti | il bersaglio ignora **3** incantesimi di 4° livello o meno, scelti da te | no |
+| ***Colpo Infuocato*** (5°) | fino a 66 m | colonna di fuoco sacro di 3 m di raggio e 12 m d'altezza: **12d6** (in media 42; TS Riflessi CD 21, metà) | **1d4+1 PFU** a un reparto |
+| ***Muro di Pietra*** (5°, dominio) | fino a 66 m, permanente | 12 riquadri da 1,5 m di pietra spessa 7,5 cm (o il doppio della superficie, spessa la metà): chiude una breccia | no |
+| ***Cura Ferite Critiche*** (4°) | tocco | cura **4d8+12** (in media 30) | no |
+| ***Immunità agli Incantesimi*** (4°, dominio) | tocco, dura 120 minuti | il bersaglio ignora **3** incantesimi di 4° livello o meno, scelti da te | no |
 | ***Libertà di Movimento*** (4°) | tocco, dura 120 minuti | niente lotta, paralisi, ragnatele né rallentamenti | no |
 | ***Neutralizzare Veleno*** (4°) | tocco | toglie un veleno, o rende immuni per 120 minuti | no |
-| ***Potere Divino*** (4°, dominio) | su di te, dura 12 round | martello **+21/+16**, danni **1d8+8**, +12 pf temporanei | Combattere +21 nel round di battaglia in cui lo lanci, insieme al gesto |
-| ***Cura Ferite Gravi*** (3°, ×2) | tocco | cura **3d8+12** (in media 25,5) | no |
+| ***Potere Divino*** (4°) | su di te, dura 12 round | il tuo bonus di attacco base diventa 12 e hai +6 alla Forza: martello **+20/+15/+10**, danni **1d8+8**, +12 pf temporanei | Combattere +21 nel round di battaglia in cui lo lanci, insieme al gesto |
+| ***Cura Ferite Gravi*** (3°) | tocco | cura **3d8+12** (in media 25,5) | no |
 | ***Preghiera*** (3°) | entro 12 m da te, dura 12 round | alleati **+1** a colpire, danni, TS e prove; nemici −1 | **+1** ai tuoi reparti per il giorno |
 | ***Dissolvi Magie*** (3°) | fino a 66 m | tira 1d20+10 contro 11 + livello dell'incantatore nemico | no |
 | ***Rimuovere Maledizione*** (3°) | tocco | toglie una maledizione | no |
 | ***Protezione dall'Energia*** (3°) | tocco, dura 120 minuti | assorbe **120 danni** di un'energia (fuoco, freddo, acido, elettricità o suono) | no |
 | ***Scolpire Pietra*** (3°, dominio) | tocco | modella circa mezzo metro cubo di roccia: chiude una feritoia, apre uno stretto passaggio | no |
-| ***Cura Ferite Moderate*** (2°, ×3) | tocco | cura **2d8+10** (in media 19) | no |
+| ***Cura Ferite Moderate*** (2°) | tocco | cura **2d8+10** (in media 19) | no |
 | ***Forza del Toro*** (2°, ×2) | tocco, dura 12 minuti | **+4 Forza**: un guerriero colpisce a +2 e fa +2 danni | no |
 | ***Resistenza dell'Orso*** (2°) | tocco, dura 12 minuti | **+4 Costituzione**: +2 pf per livello e +2 Tempra | no |
 | ***Silenzio*** (2°) | fino a 264 m, dura 12 round | nessun suono in 6 m di raggio: lì nessuno lancia incantesimi con parole (TS Volontà CD 18 se lo metti su una creatura) | no |
-| ***Arma Spirituale*** (2°, dominio) | fino a 66 m, dura 12 round | un martello di forza attacca da solo a **+14/+9**, danni 1d8+4 | no |
+| ***Arma Spirituale*** (2°) | fino a 66 m, dura 12 round | un martello di forza attacca da solo a **+14/+9**, danni 1d8+4 | no |
+| ***Scudo su Altri*** (2°, dominio) | tocco, dura 12 ore | il bersaglio ha **+1** alla CA e ai tiri salvezza, e tu subisci metà dei danni che prende (se sei a 0 pf cade l'incantesimo) | no |
 | ***Cura Ferite Leggere*** (1°, ×4) | tocco | cura **1d8+5** (in media 9,5) | no |
 | ***Benedizione*** (1°, ×2) | alleati entro 15 m, dura 12 minuti | **+1** a colpire e ai TS contro la paura | no |
 | ***Favore Divino*** (1°) | su di te, dura 1 minuto | **+3** a colpire e ai danni | no |
-| ***Arma Magica*** (1°, dominio) | tocco, dura 12 minuti | un'arma diventa +1 | no |
+| ***Santuario*** (1°, dominio) | tocco, dura 12 round | chi lo riceve non è attaccato da chi non supera un TS Volontà CD 17; cade se attacca | no |
 | Trucchetti | a volontà fra i 6 preparati | *Guida* (+1 a un tiro), *Resistenza* (+1 ai TS), *Virtù* (1 pf temporaneo), *Luce*, *Riparare*, *Individuazione del Magico* | no |
 | **Scacciare Non Morti** | 9 volte al giorno | prova 1d20+4 (Carisma +2, +2 da Conoscenze religione); danni di scacciare 2d6+14 | no |
 | **Rune di Potere** | 3 volte al giorno, round completo | un'arma ottiene +1 per un'ora | no |
@@ -311,7 +322,7 @@ al giorno, scegliendo al momento. CD **14 + livello** dell'incantesimo.
 | **Ispirare Coraggio** | 8 usi di musica al giorno, azione standard; dura finché canti e 5 round dopo | gli alleati che ti sentono hanno **+2** a colpire e ai danni, e ai TS contro paura e charme. Con il **Canto di Guerra Nanico** i nani alleati hanno +1 in più a colpire (+3 in tutto) | **+1** ai tuoi reparti per il giorno; il Canto di Guerra Nanico non cambia niente |
 | **Suggestione** (musica) | un uso, su una creatura affascinata | le fai fare una cosa ragionevole (TS Volontà CD 18) | no |
 | **Affascinare** (musica) | un uso, chi ti sente entro 27 m | restano fermi ad ascoltarti finché canti; il TS Volontà ha come CD il risultato della tua prova di Intrattenere (d20 + 16) | nell'inganno dell'avanguardia, CD **18** |
-| **Attacco Furtivo** | contro chi è colto alla sprovvista o fiancheggiato | **+3d6** danni (in media 10,5) | no |
+| **Attacco Furtivo** | contro chi è colto alla sprovvista o fiancheggiato | **+1d6** danni (in media 3,5) | no |
 | ***Velocità*** (3°) | fino a 13,5 m, dura 8 round | fino a 8 alleati a non più di 9 m fra loro: un attacco in più nell'attacco completo, **+1** a colpire, CA e Riflessi, **+9 m** di velocità | **+1** ai tuoi reparti per il giorno |
 | ***Suggestione*** (3°) | fino a 13,5 m | come quella del canto, TS Volontà CD 17, dura 8 ore | no |
 | ***Dissolvi Magie*** (3°) | fino a 54 m | tira 1d20+8 contro 11 + livello dell'incantatore nemico | no |

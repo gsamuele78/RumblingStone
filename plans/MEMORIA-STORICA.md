@@ -5394,3 +5394,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il workflow non si tocca: allentare il cancello (per esempio guardare l'autore della PR invece dell'actor) è una scelta che chiede il sì di Jfs.
 - **Misura:** #897: job fallito alle 06:17, verde alle 06:18 dopo la modifica del corpo (evento edited), unita alle 06:33 in 7e478777. #898: CI verde sul commit di Dependabot 2273e51f prima del riallineo.
 - **Questioni aperte:** ogni PR di Dependabot che riceve la riga di CHANGELOG avrà lo stesso inciampo; chi la prende in carico aggiunge la riga «Nodo:» al corpo prima del push.
+
+### MS-0449 · 2026-12-15 · Schede dei pregen di ARC-08: la carta di Harbek era più grande degli slot, e le schede giocatore non avevano l'equipaggiamento
+
+- **Data:** 2026-12-15
+- **PR:** —
+- **ADR:** ADR-0118 ADR-0126
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 harbek nala dara incantesimi slot equipaggiamento punto eroe carta
+- **Origine:** Jfs 15/12 («mi sembra che manchino gli incantesimi per giorno e magari altre cose»); la riga del 15/12 in `plans/CHANGELOG.md`.
+- **Testo:** Le schede giocatore di ARC08-02 §3 non hanno mai avuto incantesimi al giorno né equipaggiamento (verificato sulla prima versione del 2/7); i conti stavano nelle carte dei poteri di ARC08-15 e negli statblock di ARC08-01. La carta di Harbek era rimasta al dominio Guerra dopo la scelta del 19/11 (Arma Magica, Arma Spirituale, Potere Divino e Colpo Infuocato marcati come dominio, Comunione, nessun Santuario né Muro di Pietra) e aveva Cura Moderate ×3, Gravi ×2 e Critiche ×2: 8, 7 e 6 incantesimi su 7, 6 e 5 slot. Corretti con Protezione e Terra. Potere Divino: BAB 12 e For +6 dall'SRD (d20srd.org, Divine Power): +20/+15/+10, non +21/+16. Giusto Potere: For +4 e Cos +2 di taglia (SRD): +14 e 2d6+7, +12 pf. Handout di Harbek +14 → +13 (martello senza Arma Focalizzata). Furtivo di Nala nella carta +3d6 → +1d6 (canone del 19/11). Borin: Tempra +15 e Riflessi +5 (Guerriero 10 + Difensore Nanico 3, Cos 20), Postura Difensiva Tempra +17. Aggiunti: righe Equipaggiamento in ARC08-02 §3 e negli handout, incantesimi al giorno e CD di Harbek e Nala, incantesimi di Dara.
+- **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 · `ARC08-01-GUIDA-DM.md` §8 · `plans/PIANO-RIPRESA-ORCHESTRATA.md` R-264.
+- **Misura:** incantesimi oltre gli slot nella carta di Harbek, 3 → 0; schede giocatore senza riga Equipaggiamento, 6 → 0.
+- **Questioni aperte:** tabella del bardo di Nala (3.5 dà 3/4/4/2, la tabella PF1e del repo darebbe 5/5/3), livello d'incantatore di Dara (SRD: metà del ranger = 4; PF1e: 5 con 2/2), TS di Harbek e Nala (dipendono dalle tabelle private di Sacerdote delle Rune e Spia Maestra), CA e riduzione del danno di Giusto Potere (la carta dice 10/male, l'SRD 6/male a 12°), Tiro Multiplo a +15 non riscontrato, DMC di Yrsa 32 contro 30 calcolato dall'agente (da ricontrollare: l'agente ha dimenticato bonus di oggetti nei TS di Yrsa). Il rapporto del regolista ha sbagliato i TS di Yrsa (ignorava il mantello +3 e Volontà di Ferro): non si fida di quello senza ricalcolo.
