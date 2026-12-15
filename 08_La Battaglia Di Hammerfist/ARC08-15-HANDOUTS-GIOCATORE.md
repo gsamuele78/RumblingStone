@@ -136,7 +136,7 @@
 > Consigliere spirituale del Re, custode delle rune.*
 
 - **PF** 114 · **CA** 22 (Armatura a Bande +2, Scudo Pesante +1, Des +1) · **Velocità** 6m
-- **TS**: Tempra +13, Riflessi +7, Volontà +16
+- **TS**: Tempra +14, Riflessi +5, Volontà +17
 - **Attacco** +13 in mischia — *Martello da Guerra Sacro +2* (1d8+5)
 - **For** 16, **Des** 12, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15
 - **Abilità**: Concentrazione **+20**, Conoscenze (religione) **+8**,
