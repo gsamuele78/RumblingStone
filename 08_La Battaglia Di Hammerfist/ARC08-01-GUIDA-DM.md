@@ -794,7 +794,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Caratteristiche:** For 20, Des 13, Cos 20, Int 10, Sag 10, Car 12
 **CA:** 25 (+1 Des, +10 armatura, +3 scudo, +1 schivare), contatto 12, colto alla sprovvista 23
 **PF:** 142 (10d10+3d12+68)
-**TS:** Tempra +13, Riflessi +6, Volontà +8
+**TS:** Tempra +15, Riflessi +5, Volontà +8
 **Velocità:** 6m
 **Attacco Base:** +13; 
 **Lotta:** +18
@@ -3060,6 +3060,8 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 *(Da stampare e consegnare ai giocatori per le Sessioni 1 e 2)*
 
+> Copia ridotta: lingue, equipaggiamento, abilità complete e (per Ragnhild e Yrsa) le schede intere stanno in `ARC08-02` §3 e negli handout 1-4b di `ARC08-15`, con le carte dei poteri (incantesimi al giorno, CD, punto eroe). Se i numeri differiscono, valgono quelli di ARC08-02 §3.
+
 ---
 ### **Scheda 1: BORIN GIURAFERRO, Colui che non arretra**
 **Classe:** Nano Guerriero 10°/Campione Nanico 3° (GS 13)
@@ -3071,7 +3073,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **142** | |
 | **CA** | **25** | (Arm. Completa +2, Scudo Pesante +1, Des +1, Schivare +1) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+13**, Rifl **+6**, Vol **+8** | |
+| **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
 | **Attacco Base** | +13 | |
 | **Attacco Melee**| **+21/+16/+11** | *Martello da Guerra degli Avi +2* (1d8+9, critico x3) |
 | **For** 20, **Des** 13, **Cos** 20 | | |
@@ -3133,10 +3135,11 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Scacciare Non Morti (9/giorno):** Bonus di +4 al tiro.
 *   **Rune di Potere (3/giorno):** Come azione di round completo, puoi incidere una runa su un'arma. L'arma ottiene un **bonus di potenziamento di +1** per 1 ora (non cumulabile con bonus esistenti).
 *   **Incantesimi Chiave:**
-    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x2), *Cura Ferite Gravi* (x2), *Cura Ferite Moderate* (x3).
+    *   **Al giorno** (Sag 22, CD 16 + livello dell'incantesimo): 6 trucchetti, 8 di 1°, 7 di 2°, 6 di 3°, 5 di 4°, 5 di 5°, 4 di 6°, di cui uno per livello di dominio. La lista pregata ogni mattina e la carta dei poteri stanno nell'handout 3.
+    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche*, *Cura Ferite Gravi*, *Cura Ferite Moderate*, *Cura Ferite Leggere* (x4).
     *   **Supporto:** *Potere Divino* (+bonus attacco, PF temp), *Preghiera* (+1 a tutti i tiri alleati, -1 nemici), *Forza del Toro* (x2).
     *   **Attacco:** *Colpo Infuocato*, *Ferire*.
-    *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
+    *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*, *Muro di Pietra*, *Pelle di Pietra*).
     <!-- storico: fino al 2026-11-19 Guerra (competenza e focus nelle armi), che Moradin non dà; attacco +14 (scelta del DM sulla card del 2026-11-19) -->
 
 ---
@@ -3163,6 +3166,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Musica Bardica (8/giorno):**
     *   **Ispirare Coraggio (+2):** Come azione standard, fornisci **+2 ai tiri per colpire e ai danni** a tutti gli alleati che ti sentono. Dura finché canti + 5 round. È la tua abilità più importante.
     *   **Suggestione:** Puoi influenzare le azioni di una creatura.
+*   **Incantesimi** (CD 14 + livello): al giorno 3 trucchetti, 4 di 1°, 4 di 2°, 2 di 3°; ne conosci 6, 4, 4 e 3.
 *   **Incantesimi Chiave:**
     *   **Velocità (3° liv):** L'incantesimo più potente del tuo arsenale. Fornisce un attacco extra e altri bonus a un alleato per round.
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.

@@ -5395,26 +5395,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** #897: job fallito alle 06:17, verde alle 06:18 dopo la modifica del corpo (evento edited), unita alle 06:33 in 7e478777. #898: CI verde sul commit di Dependabot 2273e51f prima del riallineo.
 - **Questioni aperte:** ogni PR di Dependabot che riceve la riga di CHANGELOG avrà lo stesso inciampo; chi la prende in carico aggiunge la riga «Nodo:» al corpo prima del push.
 
-### MS-0449 · 2026-12-16 · Set d'oro degli agenti: otto casi della W51, la misura scende di poco
+### MS-0449 · 2026-12-15 · Schede dei pregen di ARC-08: la carta di Harbek era più grande degli slot, e le schede giocatore non avevano l'equipaggiamento
 
-- **Data:** 2026-12-16
-- **PR:** #901
-- **ADR:** ADR-0154
-- **Nodo:** R-159
-- **Temi:** instradamento agenti, set d'oro, routine del lunedì
-- **Origine:** coordinatore 16/12 07:05: applicare `SCELTE-2026-W51.tsv` (otto casi, tutti «tieni»; il caso 1 manca perché Jfs non ha risposto). Card del 14/12, vedi MS del 14/12 nella coda.
-- **Testo:** `raccogli_casi_agenti.py applica` porta nel set otto casi (piattaforma 2, sviluppatore 2, autore-documenti 2, integratore-dm 1, nessuno 1), 0 tolti, tetto rimesso con l'hook invariato. Il set passa da 34 a 42 casi.
-- **Misura:** test prima/dopo: giusti 4/22 → 5/28, macro-F1 358/2145 → 1205/8568 (0,167 → 0,141); dev 4/12 → 4/14; tutto 8/34 → 9/42. Con n=28 sul test la differenza non è significativa: il limite della misura resta n.
-- **Questioni aperte:** il caso 1 della W51 resta in coda finché Jfs non risponde.
-### MS-0450 · 2026-12-09 · R-072: tre piani di mappe e script chiusi con la prova, AUTOMAZIONE-STATO-SESSIONI resta aperto
-
-- **Data:** 2026-12-09
+- **Data:** 2026-12-15
 - **PR:** —
-- **ADR:** ADR-0117
-- **Nodo:** R-072
-- **Temi:** chiusura piani render-mappe import-ultraclear audit-scripts automazione-stato-sessioni milestone-1.5.0
-- **Origine:** il coordinatore, 9/12, sul nodo R-072 dell'audit del 30/11.
-- **Testo:** PIANO-RENDER-MAPPE-FEDELTA-DETTAGLI, PIANO-IMPORT-ULTRACLEAR-ASCII-TO-JSON e PIANO-AUDIT-SCRIPTS-QUALITA-E-CONTRATTI passano a «✅ completo» in testa al piano, in INDEX (100%) e in CHANGELOG. I residui sono condizioni scritte, non lavoro aperto: i callout ancorati di RENDER aspettano «un caso vero» (Jfs, 13/11); il gancio `--json-report` di IMPORT è dell'editor visuale (PIANO-EDITOR-VISUALE-MAPPE, §8 ed E5); shellcheck bloccante e convertitori con i test di AUDIT sono criteri della milestone v1.5.0 (`shellcheck-bloccante`, `convertitori-test` in `plans/milestone.json`).
-- **Decisioni:** PIANO-AUTOMAZIONE-STATO-SESSIONI non si chiude: manca il collaudo di `dm.py session end` su una sessione vera, e l'ultima sessione sul ramo di gruppo è la 6 del 20/11, niente del 30/11. Il nodo R-072 resta `[ ]` con la nota «3 piani su 4». Le voci ⬜ del gancio e della migrazione in INDEX (IMPORT) sono passate a ✅ con la data, non cancellate.
-- **Verifica:** il 9/12 `render_map_svg.py --strict --tutti-i-master` esce 0; `validate_maps.py` dà 73 SVG in 10 cartelle e 47 master, tutti allineati; `tools_manifest.py --check` dà 176 tool conformi, 0 warning; pytest su `test_import_ultraclear.py`, `test_contratti_mappe.py` e `test_tools_manifest.py` 32 passati; `test_tools_manifest.py` e `test_determinism.py` 11 passati. Il «70/70 test» del 24/7 non si è potuto riprodurre come cifra e non è stato ripetuto come misura attuale.
-- **Questioni aperte:** AUTOMAZIONE-STATO-SESSIONI aspetta il collaudo di `session end`: Jfs il 10/12 ha scelto di farlo alla fine della prossima sessione giocata (la serata del 30/11 non ha un resoconto). In CI shellcheck resta non bloccante (`.github/workflows/ci.yml`, righe 79-81 e 970-972) fino alla 1.5.0. `validate_maps.py` non ha `--strict`: il controllo rigido sta in `render_map_svg.py`.
+- **ADR:** ADR-0118 ADR-0126
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 harbek nala dara incantesimi slot equipaggiamento punto eroe carta
+- **Origine:** Jfs 15/12 («mi sembra che manchino gli incantesimi per giorno e magari altre cose»); la riga del 15/12 in `plans/CHANGELOG.md`.
+- **Testo:** Le schede giocatore di ARC08-02 §3 non hanno mai avuto incantesimi al giorno né equipaggiamento (verificato sulla prima versione del 2/7); i conti stavano nelle carte dei poteri di ARC08-15 e negli statblock di ARC08-01. La carta di Harbek era rimasta al dominio Guerra dopo la scelta del 19/11 (Arma Magica, Arma Spirituale, Potere Divino e Colpo Infuocato marcati come dominio, Comunione, nessun Santuario né Muro di Pietra) e aveva Cura Moderate ×3, Gravi ×2 e Critiche ×2: 8, 7 e 6 incantesimi su 7, 6 e 5 slot. Corretti con Protezione e Terra. Potere Divino: BAB 12 e For +6 dall'SRD (d20srd.org, Divine Power): +20/+15/+10, non +21/+16. Giusto Potere: For +4 e Cos +2 di taglia (SRD): +14 e 2d6+7, +12 pf. Handout di Harbek +14 → +13 (martello senza Arma Focalizzata). Furtivo di Nala nella carta +3d6 → +1d6 (canone del 19/11). Borin: Tempra +15 e Riflessi +5 (Guerriero 10 + Difensore Nanico 3, Cos 20), Postura Difensiva Tempra +17. Aggiunti: righe Equipaggiamento in ARC08-02 §3 e negli handout, incantesimi al giorno e CD di Harbek e Nala, incantesimi di Dara.
+- **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 · `ARC08-01-GUIDA-DM.md` §8 · `plans/PIANO-RIPRESA-ORCHESTRATA.md` R-264.
+- **Misura:** incantesimi oltre gli slot nella carta di Harbek, 3 → 0; schede giocatore senza riga Equipaggiamento, 6 → 0.
+- **Questioni aperte:** tabella del bardo di Nala (3.5 dà 3/4/4/2, la tabella PF1e del repo darebbe 5/5/3), livello d'incantatore di Dara (SRD: metà del ranger = 4; PF1e: 5 con 2/2), TS di Harbek e Nala (dipendono dalle tabelle private di Sacerdote delle Rune e Spia Maestra), CA e riduzione del danno di Giusto Potere (la carta dice 10/male, l'SRD 6/male a 12°), Tiro Multiplo a +15 non riscontrato, DMC di Yrsa 32 contro 30 calcolato dall'agente (da ricontrollare: l'agente ha dimenticato bonus di oggetti nei TS di Yrsa). Il rapporto del regolista ha sbagliato i TS di Yrsa (ignorava il mantello +3 e Volontà di Ferro): non si fida di quello senza ricalcolo.
