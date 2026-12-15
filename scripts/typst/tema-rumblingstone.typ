@@ -165,6 +165,18 @@
   // «riquadro»: il box sul fondo colorato; «colore»: corsivo colorato nel testo,
   // senza riquadro, come fanno WotC e Paizo
   leggi: sys.inputs.at("leggi", default: "riquadro"),
+  // Le varianti plausibili del fascicolo cieco di R-169, tutte scelte che un
+  // manuale stampato fa davvero; il default è il libro di sempre.
+  // «ampi»: la gabbia più stretta, con margini vicini a quelli delle AP Paizo
+  margini: sys.inputs.at("margini", default: "base"),
+  // il corpo del testo su A4, per esempio «9.6pt»; «base» tiene 10,2 pt
+  corpo: sys.inputs.at("corpo", default: "base"),
+  // «grandi»: titoli di un gradino più grandi; «ariosi»: più spazio sopra e sotto
+  titoli: sys.inputs.at("titoli", default: "base"),
+  // «si»: testo a bandiera, non giustificato
+  bandiera: sys.inputs.at("bandiera", default: "no"),
+  // «no»: paragrafi senza rientro, separati da uno spazio
+  rientro: sys.inputs.at("rientro", default: "si"),
   // Solo per la prova a verità nota del giudice d'impaginazione (R-169): una
   // pagina peggiorata di proposito, che nessun libro vero usa. «margini»: gabbia
   // quasi al bordo; «titoli»: titoli al corpo del testo, senza colore né peso;
@@ -910,6 +922,7 @@
     // Margini SPECULARI: rilegato o pinzato, il margine interno finisce nella
     // piega. `inside`/`outside` è ciò che distingue un libro da una risma.
     margin: if VARIANTE.prova == "margini" { (inside: 0.45cm, outside: 0.4cm, top: 1.1cm, bottom: 0.9cm) }
+            else if VARIANTE.margini == "ampi" and not a5 { (inside: 2.4cm, outside: 1.9cm, top: 2.4cm, bottom: 2.3cm) }
             else if a5 { (inside: 1.5cm, outside: 1.1cm, top: 1.5cm, bottom: 1.4cm) }
             else { (inside: 2.0cm, outside: 1.5cm, top: 2.1cm, bottom: 2.0cm) },
     binding: left,
@@ -933,9 +946,10 @@
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
     },
   )
-  set text(font: SERIF, size: if a5 { 9.6pt } else { 10.2pt },
+  set text(font: SERIF, size: if VARIANTE.corpo != "base" and not a5 { eval(VARIANTE.corpo) } else if a5 { 9.6pt } else { 10.2pt },
            fill: inchiostro, lang: "it")
-  set par(justify: true, leading: eval(VARIANTE.interlinea), first-line-indent: 1.1em)
+  set par(justify: VARIANTE.bandiera != "si", leading: eval(VARIANTE.interlinea), first-line-indent: 1.1em)
+  set par(first-line-indent: 0pt, spacing: 0.9em) if VARIANTE.rientro == "no"
 
   // Il § nei TITOLI diventa un numero dentro un medaglione — la stessa cornice
   // circolare dei fregi di capitolo, così il libro ha un segno solo invece di
@@ -963,13 +977,14 @@
     if VARIANTE.prova == "titoli" { return text(size: 10.2pt)[#it.body] }
     let livello = if etichetta == <come-2> { 2 } else if etichetta == <come-3> { 3 } else if etichetta == <come-4> { 4 } else { it.depth }
     set text(font: TITOLI, fill: if livello == 1 { rosso } else { seppia })
-    if livello == 1 { text(size: 15pt, weight: 600)[#it.body] }
+    let grandi = VARIANTE.titoli == "grandi"
+    if livello == 1 { text(size: if grandi { 18pt } else { 15pt }, weight: 600)[#it.body] }
     else {
       // «§3 · Titolo» → medaglione(3) + Titolo. Se il titolo non comincia con
       // un §, resta esattamente com'è.
       let grezzo = to-string(it.body)
       let m = grezzo.match(regex("^§\s*([0-9]+(?:[-–][a-z]+)?)\s*(?:·|-|—)?\s*(.*)$"))
-      let dim = if livello == 2 { 11.5pt } else { 10pt }
+      let dim = if livello == 2 { if grandi { 13.5pt } else { 11.5pt } } else { if grandi { 11.5pt } else { 10pt } }
       if m != none {
         text(size: dim, weight: 600)[#medaglione(m.captures.at(0))~#m.captures.at(1)]
       } else {
@@ -977,6 +992,12 @@
       }
     }
   }
+  // «ariosi» (fascicolo cieco di R-169): più aria sopra e sotto il titolo. La
+  // regola sopra disegna il titolo come testo, e il `set block` non lo
+  // raggiunge (misurato: stessa posizione con e senza): serve un blocco suo.
+  show heading: it => if VARIANTE.titoli == "ariosi" {
+    block(above: 1.9em, below: 0.9em, sticky: true, it)
+  } else { it }
   show strong: set text(fill: rgb("#4a2c12"), weight: 600)
   show raw: set text(font: MONO, size: 9pt)
   // Un percorso in `codice` è una parola sola: senza punti di rottura esce

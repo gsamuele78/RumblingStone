@@ -90,3 +90,50 @@ Misurate il 2026-12-05 sui PDF di `/mnt/project-files/booklet-arc07-2026-12-03/`
 Le pagine quasi vuote guardate a vista sono legende di mappa o elenchi di zone con il resto della pagina bianco, e pagine di sola mappa. La soglia del 40% è soltanto il punto in cui un giudice, umano o automatico, dovrebbe guardare. Questa è la parte del giudizio («la pagina è equilibrata?») che un conteggio non chiude.
 
 **Difetto trovato di passaggio.** Nel testo dei PDF restano segni `>` di citazione markdown non convertiti: SERATA a pagina 12, VOLUME alle pagine 37, 38 e 264 (37 occorrenze in tutto dalla ricerca sul testo, una sola pagina controllata a vista). Va a un nodo a parte: è un controllo di testo, non di impaginazione.
+
+## 6 · Le prove del giudice (2026-12-13/15)
+
+**Prova a verità nota** (punto 3): 20 coppie dal volume e dalla serata di ARC-07, cinque per peggioramento (margini quasi a zero, interlinea quasi a zero, titoli al corpo del testo, read-aloud senza fondo né filetto), prodotte con `varianti_stampa.py --prova`. Soglia: 16/20. Le pagine e la chiave restano in `/mnt/project-files/giudice-impaginazione-2026-12-05/prova-verita-nota/`; i PNG su Kaggle sono solo pagine nostre.
+
+| Giudice | Esatte su 20 | Limite basso di Wilson | Note |
+|---|---|---|---|
+| Qwen3-VL-8B, verdetto secco (v2) | 13 | 0,43 | sceglie B in 34 voti su 40 |
+| Qwen3-VL-8B, ragionamento prima (v2) | 4 | 0,08 | sceglie A in 109 voti su 120 |
+| Qwen3-VL-8B, pagine affiancate (v3) | 8 | 0,26 | 20 inversioni su 20: sceglie per posizione |
+| Qwen3-VL-8B, voto 1-9 per pagina sola (v3) | 11 | 0,34 | riquadro 1/5 |
+| Misure fisse, tutte e sei | 14 | 0,48 | margini 4/5, interlinea 5/5, riquadro 3/5, titoli 2/5 |
+| Qwen3.8-27B, media dei due ordini | 9 | 0,26 | 18,9 GB di VRAM su 2×T4 |
+| Qwen3.8-27B, voto per pagina | 11 | 0,34 | |
+| **Misure fisse, 8B media a spareggio** | **18** | **0,70** | margini 5/5, interlinea 5/5, titoli 5/5, riquadro 3/5 |
+| Misure fisse, 8B voto per pagina a spareggio | 17 | 0,64 | |
+| Misure fisse, 27B media a spareggio | 16 | 0,58 | |
+
+Le misure fisse (`r169-ablazione/misure_fisse.py` in /mnt) sono sei rilevatori a pixel sui soli segni da carattere: margini, interlinea, gerarchia dei titoli, riquadri, grigio della pagina, fiumi. Ognuna si confronta con la distribuzione delle pagine AP (mediana e MAD, scarto oltre 6 MAD), e due pagine che distano meno di 0,25 sono pari. Da sola nessuna arriva a 16: margini e interlinea separano 5/5 il loro peggioramento, fiumi non scattano mai, titoli e riquadri a metà. Le coppie del riquadro 07, 15 e 17 sono mute per costruzione: il read-aloud di quelle pagine usa lo stile `nota`, non `leggi`, e la variante non lo tocca. Il tetto della prova era quindi 17/20 per chi guarda solo il riquadro.
+
+Il giudice che passa è la combinazione: le misure decidono, l'8B rompe i pari. Il 27B non migliora sull'8B e costa il triplo di memoria, quindi esce dalla rosa.
+
+Riserve, scritte prima di guardare il fascicolo:
+- le combinazioni provate sono sei sulle stesse 20 coppie, e i rilevatori sono stati scritti sapendo quali peggioramenti c'erano. Il 18/20 è ottimista per costruzione;
+- il bias di posizione dei VLM resta in tutte le configurazioni: lo spareggio lo contiene solo perché le misure decidono quasi sempre;
+- la prova vera è il fascicolo cieco a testo uguale, con varianti plausibili e non peggiorate di proposito.
+
+**Fascicolo cieco** (punto 4; sbloccato dalla condizione di Jfs del 5/12). Otto varianti plausibili contro il libro di sempre, cinque coppie l'una, dal volume di ARC-07. Le varianti sono chiavi di `VARIANTE` nel tema, lette da `typst --input`; senza input il libro non cambia (`TestVariantiDelTema` in `scripts/tests/test_booklets.py`):
+
+| Variante | Cosa cambia | Pagine mostrate |
+|---|---|---|
+| interlinea-stretta | interlinea 0,5 em invece di 0,62 | testo |
+| leggi-colore | read-aloud in corsivo colorato senza riquadro, come Wizards e Paizo | read-aloud |
+| margini-ampi | gabbia più stretta, margini vicini a quelli delle AP Paizo | testo |
+| corpo-piccolo | corpo 9,6 pt invece di 10,2 | testo |
+| titoli-grandi | titoli di un gradino più grandi | titoli |
+| titoli-ariosi | più spazio sopra e sotto i titoli | titoli |
+| bandiera | testo a bandiera invece che giustificato | testo |
+| senza-rientro | paragrafi separati da spazio, senza rientro della prima riga | testo |
+
+Una variante che peggiora una misura con tetto (`MISURE_CON_TETTO`) si scarta prima del fascicolo. Il 15/12 ne sono uscite due: margini-ampi (2 elementi fuori margine) e bandiera (5). Il fascicolo ha quindi 40 coppie su sei varianti: sette per interlinea-stretta, corpo-piccolo, titoli-grandi, titoli-ariosi e senza-rientro, cinque per leggi-colore (le pagine con un read-aloud lungo abbastanza sono poche). Il libro di sempre sta a sinistra in 21 coppie su 40. La base del fascicolo è identica a quella di main (293 pagine su 293 con lo stesso testo, 12 pagine su 12 con gli stessi pixel).
+
+Limite dichiarato: le due pagine di una coppia partono dalla stessa riga, ma una variante che cambia l'ingombro sposta il resto della pagina e il numero di pagina. Il voto confronta quindi due pagine intere, non lo stesso testo in due vesti.
+
+La misura dell'interlinea dava 1,37 a ogni variante: prendeva il corpo dalla prima pagina con righe lunghe, cioè dal colophon. Ora il corpo è il più frequente nel volume (base 1,27, interlinea-stretta 1,07), con il suo test. La chiave resta in /mnt e non va a Jfs prima del voto. Dal voto si calcolano accordo (Wilson) e κ del giudice ibrido sulle sole coppie con una preferenza, e la scala Bradley-Terry delle varianti.
+
+Difetto trovato di passaggio: nel tema `show heading: set block(above:…, below:…, sticky: true)` non raggiunge il titolo, perché la regola successiva lo ridisegna come testo. Misurato con «ariosi»: stessa posizione con e senza. Va verificato se anche `sticky` è senza effetto sul libro di sempre; se sì, un titolo può restare in fondo alla colonna senza il suo testo. Nodo a parte.

@@ -626,3 +626,45 @@ class TestSchemaAsciiStampato(unittest.TestCase):
             self.assertEqual(len(V._schemi_ascii_stampati(m, "m.md")), 1)
             m.write_text("# x\n\n<!-- apparato -->\n" + disegno + "<!-- /apparato -->\n", encoding="utf-8")
             self.assertEqual(V._schemi_ascii_stampati(m, "m.md"), [])
+
+
+@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+class TestVariantiDelTema(unittest.TestCase):
+    """Le chiavi di VARIANTE (R-169, fascicolo cieco): senza --input il libro è
+    quello di sempre, con l'input la scelta arriva davvero alla pagina."""
+
+    def _misura(self, ingressi: dict[str, str] | None = None) -> dict:
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "v.typ"
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#show: libro.with(titolo: "Prova")\n'
+                'Testo prima.\n\n== Titolo\n'
+                '#context [#metadata((x: here().position().x.cm(), y: here().position().y.cm(),'
+                ' corpo: text.size.pt(), giustifica: par.justify,'
+                ' rientro: par.first-line-indent.amount.to-absolute().pt())) <m>]\n'
+                'Un paragrafo qualunque.\n', encoding="utf-8")
+            return typst_motore.valuta(
+                typ, "query(<m>).first().value", root=REPO,
+                font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages", ingressi=ingressi)
+
+    def test_senza_input_resta_il_libro_di_sempre(self):
+        m = self._misura()
+        self.assertAlmostEqual(m["corpo"], 10.2, places=1)
+        self.assertTrue(m["giustifica"])
+        self.assertGreater(m["rientro"], 0)
+
+    def test_margini_ampi_spostano_la_gabbia(self):
+        base, ampi = self._misura(), self._misura({"margini": "ampi"})
+        self.assertGreater(ampi["x"], base["x"] + 0.2)
+
+    def test_corpo_bandiera_e_rientro_arrivano_al_paragrafo(self):
+        m = self._misura({"corpo": "9.6pt", "bandiera": "si", "rientro": "no"})
+        self.assertAlmostEqual(m["corpo"], 9.6, places=1)
+        self.assertFalse(m["giustifica"])
+        self.assertEqual(m["rientro"], 0)
+
+    def test_titoli_ariosi_scendono(self):
+        base, ariosi = self._misura(), self._misura({"titoli": "ariosi"})
+        self.assertGreater(ariosi["y"], base["y"])

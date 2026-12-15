@@ -37,6 +37,16 @@ VARIANTI: dict[str, tuple[dict[str, str], str, str]] = {
                            "interlinea stretta, vicina a Red Hand of Doom (1,10)", "testo"),
     "leggi-colore": ({"leggi": "colore"},
                      "box da leggere senza riquadro, in corsivo colorato", "leggi"),
+    # Il fascicolo cieco di R-169: scelte plausibili, ognuna fatta da un manuale
+    # stampato vero, perché il voto del DM calibri il giudice su differenze reali.
+    "margini-ampi": ({"margini": "ampi"}, "gabbia più stretta, margini vicini alle AP Paizo",
+                     "testo"),
+    "corpo-piccolo": ({"corpo": "9.6pt"}, "corpo del testo 9,6 pt invece di 10,2", "testo"),
+    "titoli-grandi": ({"titoli": "grandi"}, "titoli di un gradino più grandi", "titoli"),
+    "titoli-ariosi": ({"titoli": "ariosi"}, "più spazio sopra e sotto i titoli", "titoli"),
+    "bandiera": ({"bandiera": "si"}, "testo a bandiera, non giustificato", "testo"),
+    "senza-rientro": ({"rientro": "no"}, "paragrafi senza rientro, separati da uno spazio",
+                      "testo"),
 }
 
 #: Solo per la prova a verità nota del giudice d'impaginazione (R-169): pagine
@@ -57,6 +67,23 @@ MISURE_CON_TETTO = ("testi_sotto_minimo", "fuori_margine", "schede_spezzate", "f
                     "rimandi_sbagliati")
 
 def compila_variante(mp: Path, nome: str, valori: dict[str, str], cartella: Path) -> Path:
+    """Compila e misura una variante in un processo a parte.
+
+    Il typst di PyPI tiene in memoria il mondo di ogni compilazione: sul volume
+    di ARC-07 (300 pagine, 20 MB) sei varianti nello stesso processo passano
+    gli 11 GB e il sistema lo uccide (misurato il 2026-12-15). Un processo per
+    variante restituisce la memoria a ogni giro."""
+    import multiprocessing
+    proc = multiprocessing.get_context("spawn").Process(
+        target=_compila_e_misura, args=(mp, nome, valori, cartella))
+    proc.start()
+    proc.join()
+    if proc.exitcode != 0:
+        raise RuntimeError(f"{nome}: la compilazione è uscita con {proc.exitcode}")
+    return cartella / f"{nome}.pdf"
+
+
+def _compila_e_misura(mp: Path, nome: str, valori: dict[str, str], cartella: Path) -> Path:
     man = json.loads(mp.read_text(encoding="utf-8"))
     typ = mp.parent / f".{mp.name.replace('.manifest.json', '')}.{nome}.typ"
     pdf = cartella / f"{nome}.pdf"
@@ -98,10 +125,14 @@ def schede_con(typ: Path, ingressi: dict[str, str]) -> list[dict]:
 
 
 def interlinea(pdf: Path) -> float | None:
-    """La distanza mediana fra due righe del corpo, diviso il corpo."""
+    """La distanza mediana fra due righe del corpo, diviso il corpo.
+
+    Il corpo è il più frequente su tutto il volume. Preso dalla prima pagina
+    con righe lunghe (il colophon, in corpo minore) la misura guardava solo le
+    righe del colophon e dava 1,37 su ogni variante, interlinea stretta compresa
+    (fascicolo cieco del 15/12)."""
     import pymupdf
-    salti = []
-    corpo = None
+    pagine = []
     for pagina in pymupdf.open(pdf):
         righe = []
         for b in pagina.get_text("dict")["blocks"]:
@@ -110,13 +141,17 @@ def interlinea(pdf: Path) -> float | None:
                 if sp and len("".join(s["text"] for s in sp)) > 40:
                     dim = max(sp, key=lambda s: len(s["text"]))["size"]
                     righe.append((round(r["bbox"][0]), r["bbox"][3], dim))
-        if not righe:
-            continue
-        corpo = corpo or statistics.mode(round(d, 1) for _, _, d in righe)
+        pagine.append(righe)
+    tutte = [round(d, 1) for righe in pagine for _, _, d in righe]
+    if not tutte:
+        return None
+    corpo = statistics.mode(tutte)
+    salti = []
+    for righe in pagine:
         for x in {x for x, _, _ in righe}:
             ys = sorted(y for xx, y, d in righe if abs(xx - x) < 30 and abs(d - corpo) < 0.3)
             salti += [b - a for a, b in zip(ys, ys[1:]) if 0 < b - a < corpo * 2]
-    return round(statistics.median(salti) / corpo, 2) if salti and corpo else None
+    return round(statistics.median(salti) / corpo, 2) if salti else None
 
 
 def peggiora(base: dict, variante: dict) -> list[str]:
@@ -280,11 +315,26 @@ def main(argv: list[str] | None = None) -> int:
               f"{m['fuori_margine']:>5} {m['schede_spezzate']:>5}  {esito}")
         if nome != "base" and not peggio:
             tenute.append(nome)
-    coppie = []
-    for nome in tenute:
-        pagine = misure["base"]["pagine_leggi"] if VARIANTI[nome][2] == "leggi" else None
-        for ancora in pagine_campione(pdf["base"], pagine, args.coppie, args.seme):
+    coppie, provate = [], 0
+    for i, nome in enumerate(tenute):
+        mostra = VARIANTI[nome][2]
+        pagine = {"leggi": misure["base"].get("pagine_leggi"),
+                  "titoli": misure["base"].get("pagine_titoli")}.get(mostra)
+        minimo = 8 if mostra == "leggi" else 20
+        # Più candidate del necessario, come in `coppie_di_prova`: una variante
+        # che cambia la giustezza manda a capo le righe altrove, e una riga che
+        # non si ritrova nella variante farebbe sparire la coppia dal fascicolo.
+        # Un seme per variante: con lo stesso tutte userebbero le stesse pagine.
+        trovate = 0
+        for ancora in pagine_campione(pdf["base"], pagine, args.coppie * 6,
+                                      args.seme + i, minimo):
+            provate += 1
+            if pagina_con(pdf["base"], ancora) is None or pagina_con(pdf[nome], ancora) is None:
+                continue
             coppie.append((nome, pdf["base"], pdf[nome], ancora))
+            trovate += 1
+            if trovate == args.coppie:
+                break
     random.Random(args.seme).shuffle(coppie)
     chiave = fascicolo_cieco(coppie, out / "CIECO.pdf", args.seme)
     (out / "CHIAVE.json").write_text(json.dumps(
@@ -293,15 +343,15 @@ def main(argv: list[str] | None = None) -> int:
     if chiave:
         print(f"✓ {len(chiave)} coppie in {out / 'CIECO.pdf'}; la chiave in CHIAVE.json")
         return 0
-    if not coppie:
+    if not coppie and not provate:
         # Nessuna variante tenuta, o nessuna pagina con abbastanza testo: non e' un errore.
         print("✓ nessuna coppia da mettere alla cieca (nessuna variante tenuta o booklet troppo "
               "corto): niente CIECO.pdf; le misure sono in CHIAVE.json")
         return 0
     # Coppie fornite e nessuna ritrovata nei PDF: l'ancora non corrisponde, e un
     # fascicolo vuoto dato per buono farebbe scegliere il DM su niente.
-    print(f"✗ {len(coppie)} coppie in ingresso, nessuna ritrovata nei PDF: niente CIECO.pdf "
-          "(l'ancora di testo non compare in una delle due versioni)", file=sys.stderr)
+    print(f"✗ {len(coppie) or provate} coppie in ingresso, nessuna ritrovata nei PDF: "
+          "niente CIECO.pdf (l'ancora di testo non compare in una delle due versioni)", file=sys.stderr)
     return 1
 
 
