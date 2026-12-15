@@ -68,7 +68,7 @@
 - **Lingue**: Comune, Nanico, Gigante
 - **Cannocchiale**: quello che guardi si vede due volte più grande. Senza,
   le CD per contare l'orda dal crinale salgono di 10.
-- **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Schivare, Tiro Lontano
+- **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Schivare, Tiro Lontano, Tiro Rapido, Tiro Multiplo
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), cannocchiale.
 - **Battaglia campale**: Combattere **+19**, **+25** contro un reparto d'orchi.
@@ -158,7 +158,7 @@
   Percepire Intenzioni +1, Sopravvivenza +1, Nascondersi −5, Muoversi
   Silenziosamente −5
 - **Lingue**: Comune, Nanico
-- **Talenti**: Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa, Iniziativa Migliorata, Riflessi in Combattimento, Scudo Focalizzato, Muro di Scudi, Difesa Coordinata
+- **Talenti**: Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa (non vale con lo scudo), Iniziativa Migliorata, Riflessi in Combattimento, Scudo Focalizzato, Muro di Scudi, Difesa Coordinata
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una), lo stendardo. Il cavallo da guerra resta nelle stalle durante l'assedio.
 - **Battaglia campale**: Combattere **+23**.
@@ -235,7 +235,7 @@ dominio per lanciare al suo posto una *cura* di livello uguale o inferiore.
 | ***Barriera di Lame*** (6°) | fino a 66 m, dura 12 minuti | un muro di lame lungo fino a 72 m, o un anello di 9 m di raggio: chi lo attraversa prende **12d6** (in media 42; TS Riflessi CD 22, metà) | **1d4+1 PFU** a un reparto |
 | ***Pelle di Pietra*** (6°, dominio) | tocco, dura 120 minuti | riduzione del danno **10/adamantio** finché non ha assorbito 120 danni. Serve polvere di diamante da 250 mo | no |
 | ***Cura Ferite Leggere di Massa*** (5°) | fino a 16,5 m | cura **1d8+12** (in media 16,5) a 12 creature a non più di 9 m l'una dall'altra | **+1d4 PFU** a un reparto |
-| ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+14/+9**, danni **2d6+7**, CA 25, +12 pf (dalla Costituzione, non temporanei), riduzione del danno 6/male | Combattere +14 nel round di battaglia in cui lo lanci, insieme al gesto |
+| ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+14/+9**, danni **2d6+7**, CA 23, +12 pf (dalla Costituzione, non temporanei), riduzione del danno 6/male | Combattere +14 nel round di battaglia in cui lo lanci, insieme al gesto |
 | ***Rianimare Morti*** (5°) | tocco | riporta in vita un morto da non più di 12 giorni; serve un diamante da 5.000 mo | no |
 | ***Muro di Pietra*** (5°, dominio) | fino a 66 m | un muro di roccia di 12 quadrati da 1,5 m (spesso 7,5 cm; ognuno ha 45 pf e durezza 8), che si salda alla pietra intorno: chiude una breccia nel muro della fortezza o un passaggio | no |
 | ***Colpo Infuocato*** (5°) | fino a 66 m | colonna di fuoco sacro di 3 m di raggio e 12 m d'altezza: **12d6** (in media 42; TS Riflessi CD 21, metà) | **1d4+1 PFU** a un reparto |
