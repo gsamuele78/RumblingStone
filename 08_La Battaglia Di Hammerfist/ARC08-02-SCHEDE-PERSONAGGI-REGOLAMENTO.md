@@ -733,7 +733,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **114** | |
 | **CA** | **22** | (Armatura a Bande +2, Scudo Pesante +1, Des +1) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+13**, Rifl **+7**, Vol **+16** | |
+| **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 | |
 | **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
