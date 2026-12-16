@@ -72,6 +72,10 @@ Cosa si scarta e perché, in una riga: costruire un'app web completa con trascin
 | R-279 | Audio locale: libreria con licenze, scaletta di serata | R-238 |
 | R-280 | Audio da eventi: un token entra in un'area | R-274, R-276, R-279 |
 | R-281 | Prova A+B con Dungeon Revealer, solo in testing e dopo che R-276 è in stable | R-276 |
+| R-282 | Prova di `hypothesis` sui verificatori nuovi (priorità bassa) | R-274 |
+| R-283 | Prova di `playwright-python` sulla pagina del tavolo (priorità bassa) | R-276 |
+| R-284 | Prova di `python-slugify` al posto delle cinque `slug` (priorità bassa) | nessuno |
+| R-285 | Prova di `bandit` sul server locale (priorità bassa) | R-235 |
 
 Milestone v1.6.0 per tutti, con `Padre: R-234`. R-274 può partire subito perché non tocca il motore, e il thread ARC-08 lo usa per le sue griglie. Il numero iniziale (R-270..R-273) era già prenotato da ARC-08: i nodi sono stati rinumerati.
 
@@ -112,6 +116,8 @@ L'evento «token entra in un'area» non ha bisogno di un secondo tracciamento: l
 | `playwright-python` (punteggio 34) | Apache-2 | Provare la pagina del tavolo (R-276) in un browser vero invece di sole richieste HTTP; l'ambiente di lavoro ha già Chromium e Playwright | Se `pytest` con richieste HTTP basta; il peso in CI; non è in `requirements-dev.txt` |
 | `python-slugify` (punteggio 32) | MIT | Il repo ha 5 funzioni `slug` in `scripts/` (conteggio del 16/12 con `grep`): ADR-0111 le conta come duplicazione | Da quali dipendenze arriva la trasliterazione e con che licenza (non letto): se è GPL, non entra |
 | `bandit` (punteggio 30) | Apache-2 | Controllo di sicurezza sul codice Python, utile all'esecutore e al server locale (R-235, R-237) | Che cosa dicono già le regole di `ruff` selezionate in `ruff.toml` |
+
+Il 16/12 il coordinatore ha deciso di misurarle tutte e quattro, in coda ai nodi del tavolo (R-282..R-285): ognuna si adotta solo se la misura contro lo stato attuale lo giustifica, altrimenti il nodo chiude con `Decisione: non adottata`. Sulla licenza di `python-slugify` (letta il 16/12): MIT, con dipendenza per difetto `text-unidecode` 1.3, «GPL o GPLv2+, oppure Artistic License» a scelta, quindi non solo GPL; la dipendenza facoltativa `Unidecode` è solo GPL e non entra. Il nodo R-284 non si chiude per la licenza.
 
 Scartate dopo la lettura, con il motivo: `mkdocs-material` (la documentazione è già in markdown con il suo validatore, e un generatore di sito è un peso in più), `pylint` e le sue estensioni (GPL), `pydantic` per gli schemi del manifest (già bocciato in ADR-0112 per il pacchetto compilato). Registrate come idee senza nodo: se Jfs ne vuole una, si apre il nodo con la sua misura.
 

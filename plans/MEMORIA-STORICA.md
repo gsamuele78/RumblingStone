@@ -5495,7 +5495,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `grep -c "in quel round non fai Combattere"` nell'handout = 0; `grep -c "10/male"` = 0.
 - **Questioni aperte:** TS di Dara e BAB di Nala restano su card (classi non SRD).
 
-### MS-0457 · 2026-12-16 · R-274..R-281, il tavolo del DM: lo stato della scena è dato nostro, il resto si prende dalla community
+### MS-0457 · 2026-12-16 · R-274..R-285, il tavolo del DM: lo stato della scena è dato nostro, il resto si prende dalla community
 
 - **Data:** 2026-12-16
 - **PR:** —

@@ -701,6 +701,34 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] il rapporto dice che cosa si legge e che cosa si perde nel passaggio · `grep -q "^Decisione:" docs/audit/dungeon-revealer-ponte.md`
     - [ ] resta in testing finché una card a Jfs non lo promuove · `grep -q "Canale: testing" plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
+- [ ] **R-282** Prova di `hypothesis` sui verificatori nuovi: si adotta solo se la misura lo giustifica
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-274 · Dal: 2026-12-16 · Fonte: proposta della ricerca `docs/audit/ricerca-tavolo-del-dm.md` §7 (best-of-python, punteggio 33); decisione del coordinatore del 16/12 · Budget: 15 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: priorità bassa, non prima che i nodi del tavolo (R-274..R-280) siano chiusi. Si scrivono due prove per proprietà sul verificatore di `stato_scena` (una cella valida resta valida dopo il salvataggio; nessuna sovrapposizione dopo uno spostamento valido) e si confronta con i test a esempi già scritti: difetti trovati in più, secondi in più in CI, righe in più. Prima si legge la licenza MPL-2.0 per capire se si può mettere in `requirements-dev.txt` senza obblighi per il repo. Se la misura non trova nulla che gli esempi non trovino, il nodo si chiude con `Decisione: non adottata`.
+  - Misura: `non verificabile:` il valore si decide dal rapporto; il comando controlla solo che la decisione sia scritta.
+  - Criteri:
+    - [ ] il rapporto riporta difetti trovati, tempo in CI e licenza letta, e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-hypothesis.md`
+
+- [ ] **R-283** Prova di `playwright-python` sulla pagina del tavolo: si adotta solo se la misura lo giustifica
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-276 · Dal: 2026-12-16 · Fonte: proposta della ricerca `docs/audit/ricerca-tavolo-del-dm.md` §7 (best-of-python-dev, punteggio 34); decisione del coordinatore del 16/12 · Budget: 15 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: priorità bassa, dopo R-276. Si confronta la copertura delle prove di pagina con sole richieste HTTP contro quella con un browser vero (il trascinamento di un token è la prova che le richieste non vedono): casi coperti in più, secondi in CI, peso dell'installazione di Chromium nel flusso di CI. Apache-2; oggi non è in `requirements-dev.txt`. Se le richieste bastano, `Decisione: non adottata`.
+  - Misura: `non verificabile:` come R-282, decide il rapporto.
+  - Criteri:
+    - [ ] il rapporto confronta richieste e browser sui casi della pagina e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-playwright.md`
+
+- [ ] **R-284** Prova di `python-slugify` al posto delle cinque funzioni `slug` di `scripts/`: si adotta solo se la misura lo giustifica
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: nessuna · Dal: 2026-12-16 · Fonte: proposta della ricerca `docs/audit/ricerca-tavolo-del-dm.md` §7 (best-of-python, punteggio 32); decisione del coordinatore del 16/12 · Budget: 15 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: priorità bassa. La licenza della trasliterazione è letta il 16/12: `python-slugify` 9.2.1 è MIT e dipende per difetto da `text-unidecode` 1.3, che è «GPL o GPLv2+, oppure Artistic License» a scelta (README e LICENSE del progetto), quindi non è solo GPL e il nodo non si chiude per questo; la dipendenza facoltativa `Unidecode` è invece solo GPL e non si installa mai. Resta da misurare: le cinque funzioni, su un insieme di titoli italiani con accenti, apostrofi e `ß`/`œ`, danno risultati identici ai file e agli ancoraggi già esistenti? Se anche un solo slug esistente cambia, si adotta solo con una tabella di eccezioni che non cresca più del codice che toglie; altrimenti `Decisione: non adottata`.
+  - Misura: `misura:` il numero di slug esistenti che cambiano, sul corpus dei titoli di `docs/` e `plans/`, scritto nel rapporto.
+  - Criteri:
+    - [ ] il rapporto riporta licenze lette, slug cambiati e decisione · `grep -q "^Decisione:" docs/audit/prova-slugify.md`
+
+- [ ] **R-285** Prova di `bandit` sul codice del server locale e dell'esecutore: si adotta solo se la misura lo giustifica
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-16 · Fonte: proposta della ricerca `docs/audit/ricerca-tavolo-del-dm.md` §7 (best-of-python-dev, punteggio 30); decisione del coordinatore del 16/12 · Budget: 15 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: priorità bassa. Si lancia `bandit` sui percorsi di R-235 e R-237 e si confrontano i suoi rilievi con quelli che le regole di sicurezza già selezionate in `ruff.toml` danno sugli stessi file: rilievi veri in più, falsi allarmi, tempo in CI. Apache-2. Se non aggiunge nulla a `ruff`, `Decisione: non adottata`.
+  - Misura: `non verificabile:` come R-282.
+  - Criteri:
+    - [ ] il rapporto confronta bandit e ruff sugli stessi file e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-bandit.md`
+
 ## 7. Ondata E · ARC-08 e gioco
 
 - [ ] **R-040** #559 (ARC-08 al 14° e Fauci di Palude Vecchio da GS 15 a GS 16, proposta non ancora su main): revisione e merge
