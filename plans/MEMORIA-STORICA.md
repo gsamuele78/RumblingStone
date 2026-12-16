@@ -5411,7 +5411,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 - **Data:** 2026-12-16
 - **PR:** #902
-- **ADR:** nessuno
+- **ADR:** —
 - **Nodo:** R-172
 - **Temi:** specchietti, Bracieri, salto obliquo, Durik, pegno del Topazio
 - **Origine:** quattro risposte di Jfs del 16/12 (08:05-08:07 UTC) alle card nate dal lettore a freddo dopo la #664.
