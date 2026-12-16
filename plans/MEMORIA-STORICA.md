@@ -5482,7 +5482,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** incantesimi oltre gli slot nella carta di Harbek, 3 → 0; schede giocatore senza riga Equipaggiamento, 6 → 0.
 - **Questioni aperte:** tabella del bardo di Nala (3.5 dà 3/4/4/2, la tabella PF1e del repo darebbe 5/5/3), livello d'incantatore di Dara (SRD: metà del ranger = 4; PF1e: 5 con 2/2), TS di Harbek e Nala (dipendono dalle tabelle private di Sacerdote delle Rune e Spia Maestra), CA e riduzione del danno di Giusto Potere (la carta dice 10/male, l'SRD 6/male a 12°), Tiro Multiplo a +15 non riscontrato, DMC di Yrsa 32 contro 30 calcolato dall'agente (da ricontrollare: l'agente ha dimenticato bonus di oggetti nei TS di Yrsa). Il rapporto del regolista ha sbagliato i TS di Yrsa (ignorava il mantello +3 e Volontà di Ferro): non si fida di quello senza ricalcolo.
 
-### MS-0457 · 2026-12-16 · R-266: il confronto fra il cortile del 372 e quello del 1372 diventa una misura
+### MS-0456 · 2026-12-16 · R-266: il confronto fra il cortile del 372 e quello del 1372 diventa una misura
 
 - **Data:** 2026-12-16
 - **PR:** —
