@@ -98,7 +98,7 @@ Richiesta di Jfs: musica di fondo per serata, playlist ed effetti da scaletta o 
 
 Jfs ha indicato [awesome-music](https://github.com/noteflakes/awesome-music) come fonte (letta il 16/12). È una lista di strumenti per fare e annotare musica (editor, MIDI, notazione, live coding), non per riprodurla a un tavolo. Per la riproduzione ne esce un solo nome utile, `howler.js`, che avevamo già; `PortAudio` è di basso livello e `audio.js` è un involucro per l'elemento audio dei vecchi browser. Niente di più entra: aggiungere librerie di sintesi o di notazione farebbe crescere il repo senza servire a una scaletta di tracce.
 
-In breve: l'audio locale con file di licenza nota si fa e segue la prassi della community; lo streaming da YouTube dentro il nostro strumento, come lo fa NewPipe, no, perché estrarre l'audio o suonarlo da un lettore nascosto è esattamente ciò che le regole di YouTube vietano e un repo pubblico non deve portarlo. Un'alternativa onesta è un link che apre il lettore ufficiale di YouTube in una finestra visibile: funziona, ma è una finestra in più e non parte da sola. Il perimetro di YouTube è una scelta di Jfs, su card.
+In breve: l'audio locale con file di licenza nota si fa e segue la prassi della community; lo streaming da YouTube dentro il nostro strumento, come lo fa NewPipe, no, perché estrarre l'audio o suonarlo da un lettore nascosto è esattamente ciò che le regole di YouTube vietano e un repo pubblico non deve portarlo. Un'alternativa onesta è un link che apre il lettore ufficiale di YouTube in una finestra visibile: funziona, ma è una finestra in più e non parte da sola. Il perimetro di YouTube lo ha deciso Jfs il 16/12 (sezione 9).
 
 L'evento «token entra in un'area» non ha bisogno di un secondo tracciamento: le aree sono le `regions` del contratto della mappa, la posizione dei token è in `stato_scena`, e l'evento è la differenza fra due stati successivi (R-280).
 
@@ -124,6 +124,6 @@ Scartate dopo la lettura, con il motivo: `mkdocs-material` (la documentazione è
 
 ## 9. Scelte di Jfs
 
-Il perimetro del ripiego è deciso il 16/12: pagina minimale nostra, A+B solo in testing e dopo A stabile. Il perimetro di YouTube è una card aperta.
+Il perimetro del ripiego è deciso il 16/12: pagina minimale nostra, A+B solo in testing e dopo A stabile. Il perimetro di YouTube è deciso il 16/12: solo file con licenza e un link; il lettore incorporato entra solo se resta piccolo e non fa crescere il repo, e per ora YouTube resta fuori. Jfs ha chiesto di usare le soluzioni minime delle liste awesome che risolvono il problema (sezioni 6 e 7).
 
 Documentazione da aggiornare: `plans/PIANO-RIPRESA-ORCHESTRATA.md` (nodi R-274..R-277), `plans/CHANGELOG.md`, `plans/MEMORIA-STORICA.md` (voce nuova), `docs/INDEX.md`, `docs/reference/RIFERIMENTO-MAPPE.md` (`stato_scena`, quando R-274 è su main), `scripts/tools.manifest.json` (tool dei dadi, con R-275), e la guida sulle integrazioni (`integrazioni.toml`) quando arriva l'audio (R-279).
