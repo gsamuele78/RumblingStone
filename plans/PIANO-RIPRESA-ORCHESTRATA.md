@@ -661,6 +661,10 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Resp: thread dell'arco con `regolista` · Dip: — · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
   - Chiusura: ogni INFERRED è risolto con fonte o ha domanda e base.
   - Misura: `python3 scripts/inventory_inferred.py` mostra il conteggio sceso.
+  - Criteri:
+    - [x] nessun INFERRED aperto su Fauci e sul Signore della Guerra (ARC08-01, ARC08-02, ARC08-DEF-2, Generale_Grimjaw) · `! grep -rq "\[INFERRED —" "08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md" Bestiario/villain/Generale_Grimjaw.md`
+    - [x] nessun INFERRED aperto nelle schede di Bestiario/villain · `! grep -rq "\[INFERRED —" Bestiario/villain`
+    - [x] nessun INFERRED aperto in ARC08-DEF-1, nel Palio, nel tesoro e in OGGETTI-DELLA-CAMPAGNA · `! grep -rq "\[INFERRED —" "08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2D-PALIO-STATBLOCCHI.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-TESORO-WBL-AUDIT.md" campaign/OGGETTI-DELLA-CAMPAGNA.md`
 
 - [x] **R-049** D2 del Drappo: guardare i confronti FLUX di Kaggle (21/11) o lanciare `scripts/prove-4050/drappo-flux.sh`, poi scegliere A o B
   - Padre: E · Ramo: campagna · Visto: #590 · 352c2178 · 2026-12-03 · azione piano · Milestone: continuo
@@ -996,8 +1000,9 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
     - [x] audit del README con le fonti lette · `python3 scripts/validate_docs.py --sorgenti`
     - [x] CONTRIBUTING.md e SECURITY.md alla radice, scelta di Jfs
     - [x] badge del README solo dinamici, scelta di Jfs
-    - [ ] primo passo del taglio: «Il lavoro rimasto» fuori dal README
-    - [ ] secondo passo del taglio: «La campagna» fuori dal README, tetto di righe abbassato
+    - [x] primo passo del taglio: «Il lavoro rimasto» fuori dal README, nel cruscotto `docs/reference/LAVORO-RIMASTO.md`
+    - [x] secondo passo del taglio: gli archi, i personaggi e i PNG fuori dal README, in `docs/reference/LA-CAMPAGNA.md` (il controllo `documentazione_allineata.py` legge anche quella pagina), tetto di righe abbassato a 228
+    - [x] un lettore a freddo trova in due minuti come si avvia una sessione, dove si decide e che cosa sono le milestone (quinto giro del 2026-12-10, testa 190916b3: passa; i primi quattro avevano dato «non passa», con i difetti corretti)
 
 - [ ] **R-083** Diagrammi Mermaid che spiegano il funzionamento: contesto e contenitori del repo (C4 livelli 1 e 2), flusso di una sessione (`dm.py`, stato, ramo di gruppo), catena degli agenti e dei cancelli, canali della piattaforma (unstable, testing, stable)
   - Padre: H · Milestone: v1.5.0
