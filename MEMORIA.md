@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-16 | PIANO-RIPRESA (R-172) | Specchietti degli artefatti: salto obliquo ai tre quarti e tre risposte di Jfs | ✅ 05, 05b, 05c e html tornano ai tre quarti (7 punti: 7,5 m su, 15 m avanti); Durik polvere e Seme III; pegno del Topazio «fedele di Moradin»; Trinità con Coro… |
 | 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
 | 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo convertitori-settimanale, 5 aggiornamenti | ✅ Fusa da sola dopo la #897, su via del coordinatore, riallineata a main 7e478777 e con questa riga e la voce storica aggiunte sul ramo:… |
 | 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo pip-settimanale, 11 aggiornamenti | ✅ Fusa da sola, su via del coordinatore, con questa riga e la voce storica aggiunte sul ramo: `requirements.txt` (pyyaml 6.0.4, markdown-it-py 4.3.0),… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 449 voci, l'ultima MS-0449 del 2026-12-16 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 450 voci, l'ultima MS-0450 del 2026-12-16 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
