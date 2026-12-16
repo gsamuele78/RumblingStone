@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-125: prova dei job di `piano.yml` letta dalle corse già avvenute (dispatch de… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ restano i rami di gruppo e i file di MS-0255 |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032, correzione dei rilievi post-merge della #670 (PR #680): il workflow dell… | 🟡 il passo di download del workflow non è provato su un runner reale |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-140 (con R-070): la sveglia riprende i thread fermi di qualunque età:… | Sul giro delle 18:50, main dava 5 risolvi, 0 riprendi e 0 fermo_da; la versione nuova con le letture dà 2 risolvi, 2 prosegui, 2 riprendi e 4 fermo_da, sui 19… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-004: il criterio punta alla #595 (al posto della #550, unita il 3/12) ed è so… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032:… | 🟡 testing: il passo in CI non blocca; il criterio vuole la cache SRD, e a scaricarla non è solo `ci.yml`: lo fa anche `milestone.yml` (addendum 2 di ADR-0152,… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, correzione del primo run su GitHub: `git rm --cached` rifiutava il… | Il primo run (workflow_dispatch su v1.1.0, a secco) si è fermato in `albero_allineato`: nel checkout di main l'indice temporaneo conteneva un `.github/` divers… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, il job che scrive su EarlRagnar78 a ogni release stable | Dopo la v1.1.0 non c'era stato alcun riallineamento perché il job di scrittura non esisteva: c'era solo la prova a secco. Ora il job costruisce il commit con l… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-174: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-161: ogni script e ogni test ha una prova di esecuzione in CI;… | 🟡 testing: il job non ha ancora girato su un runner e non blocca; stabile dal 2026-12-19 |
-| 2026-12-05 | INSTRADAMENTO-AGENTI | Set d'oro, casi della settimana 2026-W49 (6 casi: autore-master, sviluppatore ×… | ✅ set da 28 a 34 casi; test 4/17 → 4/22 giusti, macro-F1 58/315 → 358/2145 |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-160: lo Stato del compito (percentuale calcolata dai `Criteri:` del nodo, fat… | In CI i comandi dei criteri si eseguono (`verifica --esegui`); l'hook lascia passare dopo tre blocchi, ma l'«eluso» diventa un file che `hook-push` fa committa… |
+| 2026-12-16 | PIANO-RIPRESA (R-172) | Specchietti degli artefatti: salto obliquo ai tre quarti e tre risposte di Jfs | ✅ 05, 05b, 05c e html tornano ai tre quarti (7 punti: 7,5 m su, 15 m avanti); Durik polvere e Seme III; pegno del Topazio «fedele di Moradin»; Trinità con Coro… |
+| 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: Potere Divino e Giusto Potere valgono insieme al gesto Combattere (come… | Scelta di Jfs del 16/12 (card): *potere divino* e *giusto potere* valgono per il round in cui si lanciano, insieme al gesto Combattere, come dice il libretto A… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-286: ARC-08 DEF-2 senza railroad: correzioni del report esterno (DEF-1 r.1156… | 🟡 alfa: DEF-2 da 2.846 a 3.428 righe, marche… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-265: audit di ARC-08 per il livello AP e piano a lotti | `ARC08-DEF-3` e `ARC08-DEF-4` non esistono; porta e statua del 372 sono a 9 m di scarto nel 1372 e sette oggetti su otto del cortile del 372 non compaiono nel… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-266: `sovrapposizione_372_1372.py`, il verificatore che confronta il cortile… | Sul corpus di main ritrova la baseline: 1 oggetto su 8 presente, 3 scarti su 3 (asse, torre nord, atrio). Passo in CI in testing, non bloccante; tolleranze pro… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | Il tavolo del DM: ricerca sugli strumenti della community (Foundry, Owlbear, Du… | Scelte di Jfs del 16/12: pagina minimale nostra (A), A+B in testing solo dopo A stabile, semplicità misurata in passi contro Foundry e Fantasy Grounds. YouTube… |
+| 2026-12-15 | PIANO-RIPRESA-ORCHESTRATA | R-264: le schede dei sei pregen di ARC-08 hanno incantesimi al giorno e CD (Har… | La carta di Harbek aveva 3 incantesimi oltre gli slot (Moderate ×3, Gravi ×2, Critiche ×2) e i domini Guerra del 19/11 superati; attacco +14 → +13, Potere Divi… |
+| 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo convertitori-settimanale, 5 aggiornamenti | ✅ Fusa da sola dopo la #897, su via del coordinatore, riallineata a main 7e478777 e con questa riga e la voce storica aggiunte sul ramo:… |
+| 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo pip-settimanale, 11 aggiornamenti | ✅ Fusa da sola, su via del coordinatore, con questa riga e la voce storica aggiunte sul ramo: `requirements.txt` (pyyaml 6.0.4, markdown-it-py 4.3.0),… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 345 voci, l'ultima MS-0345 del 2026-12-01 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 462 voci, l'ultima MS-0462 del 2026-12-01 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

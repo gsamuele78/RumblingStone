@@ -886,7 +886,7 @@ DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
 - **Movimento:** attraversa il campo con Acrobazia.
 
 **ARTEMIS (warlock 14, Anello dell'Illuminazione Caotica)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
-- **Deflagrazione occulta 7d6**: 6d6 al 13° dopo il Dono del 2026-09-25 (`campaign/state.md` §1 del ramo di gruppo, ARC08-11 r.33), +1d6 al 14°; 8d6 se il Dono non è stato versato `[Private source — Complete Arcane]`.
+- **Deflagrazione occulta 6d6**: la tabella del warlock dà 7d6 al 14° (6d6 dall'11° al 13°), meno 1d6 per il Dono del 2026-09-25 (`campaign/state.md` §1; scelta di Jfs del 2026-12-09, MS-0365: 5d6 al 13° dopo il Dono); 7d6 se il Dono non è stato versato `[Private source — Complete Arcane]`.
 - **Oscurità:** dentro la *luce del giorno* permanente dell'Apparizione si annulla dove le due aree si toccano (SRD *Daylight*). Artemis è umano: se la scheda non ha *Vista del Diavolo*, nel buio che crea non vede.
 - **Movimento:** vola con le Ali d'Ombra (18 m).
 
@@ -912,7 +912,7 @@ CONTRATTACCO COORDINATO (Round 12-13)
          VELOCITÀ SUPERIORE
 
 🟠🟠 HOBGOBLIN 🟠🟠 → RITIRATA
-    ↗️ [ARTEMIS] DEFLAGRAZIONE 7d6
+    ↗️ [ARTEMIS] DEFLAGRAZIONE 6d6
        SUI FUGGITIVI
 
 🟡🟡 ORCHI 🟡🟡 → ULTIMA CARICA
@@ -927,7 +927,7 @@ CONTRATTACCO COORDINATO (Round 12-13)
 - **Thorik:** guida la carica nanica; Aegis Fang colpisce un bersaglio per attacco
 - **Monaco:** Intercetta fuggitivi, Stunning Fist in serie
 - **Hella:** *muro di pietra* sulla porta di mithral, l'unico varco (MAPPA 5), per tagliare la fuga; gli animali evocati a finire
-- **Artemis:** Deflagrazione occulta 7d6 sui fuggitivi; ad area solo con l'invocazione di forma che la sua scheda abbia
+- **Artemis:** Deflagrazione occulta 6d6 sui fuggitivi; ad area solo con l'invocazione di forma che la sua scheda abbia
 
 ### **ROUND 12-15: L'ARRIVO DI GRIMJAW** *(corno al round 11, ingresso al round 12)*
 
@@ -1106,7 +1106,7 @@ BATTAGLIA AEREA (Altitudine 30-60m)
 - **Thorik:** Aegis Fang lanciata arriva al massimo a 15 m (arma da lancio improvvisata, SRD): contro un drago a 30-45 m non arriva. Serve volare (una pozione di *volare*) o aspettare che scenda. Quando lo raggiunge, il castigo *Dragondoom* è suo: 3/giorno contro draghi Grandi o più, +2d6 contro Fauci, che è Enorme (`campaign/state.md` del ramo di gruppo, artefatti: «3/day smite vs Large+ dragons, +1d6 per size above Medium», D14) [Private source — Magic Item Compendium]
 - **Hella:** *invocare il fulmine*, 3d10 a fulmine nella tempesta (3d6 fuori), gittata media (SRD)
 - **Monaco:** Readied action per colpire drago se scende troppo
-- **Artemis:** Deflagrazione occulta 7d6 sul cavaliere, gittata 18 m `[Private source — Complete Arcane]`
+- **Artemis:** Deflagrazione occulta 6d6 sul cavaliere, gittata 18 m `[Private source — Complete Arcane]`
 
 **L'INVIATA DELLA FORESTA (Round 1-2)** `[CANONE — DM 2026-10-19, D16]`: Lythiel Alar-Wen (`Bestiario/png/Lythiel/Lythiel.md`) cavalca coi gufi, ma non è dei ranger di Lunapiena: è l'inviata della Foresta Sacra. In Sessione 4 riconosce Hella, canone del ramo di gruppo (`campaign/state.md`, tabella dei PNG: «Direct recognition during Hammerfist Battle Sessione 4»). La Ghianda la consegna dopo, alla Cerimonia (`Cerimonia-delle-100-Asce.md` §3.2). Il suo gufo, Inathiel (`Lythiel.md`), si gioca con `Bestiario/mostri/gufo-gigante-celestiale-cr6.md` `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`. La sua scheda dice che atterra vicino a Hella: il box la fa posare sul bastione.
 
