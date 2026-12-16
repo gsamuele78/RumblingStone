@@ -668,3 +668,29 @@ class TestVariantiDelTema(unittest.TestCase):
     def test_titoli_ariosi_scendono(self):
         base, ariosi = self._misura(), self._misura({"titoli": "ariosi"})
         self.assertGreater(ariosi["y"], base["y"])
+
+
+    def test_le_partenze_cadono_su_pagina_dispari_nei_due_modi(self):
+        """Fascicolo allo stesso inizio (Jfs, 16/12): la riga scelta apre una
+        pagina dispari, con il libro di sempre e con la variante."""
+        sys.path.insert(0, str(REPO / "scripts"))
+        import varianti_stampa as VS
+        paragrafo = "Parola " * 60
+        corpo = "\n\n".join(f"Paragrafo {i}. {paragrafo}" for i in range(40))
+        sorgente = ('#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                    '#show: libro.with(titolo: "Prova")\n\n#nota[\nDentro.\n\nAncora.\n]\n\n'
+                    + corpo + "\n")
+        righe = sorgente.split("\n")
+        self.assertEqual([i for i in VS.partenze(sorgente, "testo", 50, 1)
+                          if righe[i] in ("Dentro.", "Ancora.")], [])
+        scelta = righe.index(next(r for r in righe if r.startswith("Paragrafo 23.")))
+        pagine = []
+        for ingressi in (None, {"interlinea": "0.42em"}):
+            with tempfile.TemporaryDirectory(dir=REPO) as d:
+                typ = Path(d) / "v.typ"
+                typ.write_text(VS.con_partenze(sorgente, {scelta: "p001"}), encoding="utf-8")
+                pagine.append(typst_motore.valuta(
+                    typ, f"query(<{VS.MARCA_COPPIA}>).first().location().page()", root=REPO,
+                    font=REPO / "scripts" / "fonts",
+                    pacchetti=REPO / "scripts" / "typst" / "packages", ingressi=ingressi))
+        self.assertTrue(all(p % 2 == 1 for p in pagine), pagine)

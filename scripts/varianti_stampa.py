@@ -66,7 +66,80 @@ PROVE: dict[str, tuple[dict[str, str], str, str]] = {
 MISURE_CON_TETTO = ("testi_sotto_minimo", "fuori_margine", "schede_spezzate", "font_non_incorporati",
                     "rimandi_sbagliati")
 
-def compila_variante(mp: Path, nome: str, valori: dict[str, str], cartella: Path) -> Path:
+#: Il fascicolo «allo stesso inizio» (R-169, voto di Jfs del 16/12): in ogni
+#: coppia le due pagine partono dalla stessa parola. Prima di ogni passo scelto
+#: il sorgente riceve un salto a pagina dispari e una marca; senza, ogni
+#: variante ricomponeva il volume e alla pagina ritrovata il testo era già
+#: scivolato (in 13 coppie su 40 meno del 55% di parole in comune). La pagina
+#: dispari tiene uguali i margini speculari dei due lati.
+MARCA_COPPIA = "rs-coppia"
+#: Caratteri di sorgente fra due partenze: una pagina piena ne tiene circa 5.000,
+#: e una partenza troppo vicina alla precedente ne accorcerebbe la pagina.
+DISTANZA_PARTENZE = 5000
+#: Il numero di pagina in basso, coperto quando i due lati non hanno lo stesso
+#: numero (misurato sul volume di ARC-07: «⬦ 51 ⬦» fra y 799 e 811).
+ZONA_NUMERO = (230, 788, 365, 822)
+
+
+def _profondita(righe: list[str]) -> list[int]:
+    """Per ogni riga, quante parentesi quadre o tonde restano aperte prima di
+    essa: un salto di pagina vale solo al livello più esterno del documento."""
+    fuori, aperte = [], 0
+    for riga in righe:
+        fuori.append(aperte)
+        prima = ""
+        for c in riga:
+            if prima != "\\":
+                aperte += (c in "[(") - (c in "])")
+            prima = c
+        aperte = max(aperte, 0)
+    return fuori
+
+
+def partenze(sorgente: str, mostra: str, quante: int, seme: int,
+             gia: list[int] | tuple[int, ...] = ()) -> list[int]:
+    """Le righe del sorgente da cui far partire una pagina: titoli di sezione,
+    box da leggere o paragrafi lunghi, secondo ``mostra``; al livello esterno,
+    lontane fra loro e da quelle ``gia`` scelte."""
+    righe = sorgente.split("\n")
+    profondita = _profondita(righe)
+    inizio = [0]
+    for r in righe:
+        inizio.append(inizio[-1] + len(r) + 1)
+
+    def adatta(i: int) -> bool:
+        r = righe[i]
+        if profondita[i] or i == 0 or righe[i - 1].strip():
+            return False
+        if mostra == "titoli":
+            return r.startswith(("== ", "=== "))
+        if mostra == "leggi":
+            return r.startswith("#leggi[")
+        return len(r) > 200 and r[:1].isalpha()
+
+    candidate = [i for i in range(len(righe)) if adatta(i)]
+    random.Random(seme).shuffle(candidate)
+    scelte = list(gia)
+    for i in candidate:
+        if all(abs(inizio[i] - inizio[j]) >= DISTANZA_PARTENZE for j in scelte):
+            scelte.append(i)
+            if len(scelte) - len(gia) == quante:
+                break
+    return scelte[len(gia):]
+
+
+def con_partenze(sorgente: str, righe_scelte: dict[int, str]) -> str:
+    """Il sorgente con un salto a pagina dispari e la marca ``rs-coppia``
+    prima di ogni riga scelta (riga → nome della coppia)."""
+    righe = sorgente.split("\n")
+    for i in sorted(righe_scelte, reverse=True):
+        righe.insert(i, f'#pagebreak(weak: true, to: "odd")#metadata("{righe_scelte[i]}") '
+                        f"<{MARCA_COPPIA}>")
+    return "\n".join(righe)
+
+
+def compila_variante(mp: Path, nome: str, valori: dict[str, str], cartella: Path,
+                     scelte: dict[int, str] | None = None) -> Path:
     """Compila e misura una variante in un processo a parte.
 
     Il typst di PyPI tiene in memoria il mondo di ogni compilazione: sul volume
@@ -75,7 +148,7 @@ def compila_variante(mp: Path, nome: str, valori: dict[str, str], cartella: Path
     variante restituisce la memoria a ogni giro."""
     import multiprocessing
     proc = multiprocessing.get_context("spawn").Process(
-        target=_compila_e_misura, args=(mp, nome, valori, cartella))
+        target=_compila_e_misura, args=(mp, nome, valori, cartella, scelte))
     proc.start()
     proc.join()
     if proc.exitcode != 0:
@@ -83,12 +156,20 @@ def compila_variante(mp: Path, nome: str, valori: dict[str, str], cartella: Path
     return cartella / f"{nome}.pdf"
 
 
-def _compila_e_misura(mp: Path, nome: str, valori: dict[str, str], cartella: Path) -> Path:
+def sorgente_del_volume(mp: Path) -> str:
+    man = json.loads(mp.read_text(encoding="utf-8"))
+    return ex.sorgente(man, mp.parent, True, formato=man.get("formato", "a4"))
+
+
+def _compila_e_misura(mp: Path, nome: str, valori: dict[str, str], cartella: Path,
+                      scelte: dict[int, str] | None = None) -> Path:
     man = json.loads(mp.read_text(encoding="utf-8"))
     typ = mp.parent / f".{mp.name.replace('.manifest.json', '')}.{nome}.typ"
     pdf = cartella / f"{nome}.pdf"
-    typ.write_text(ex.sorgente(man, mp.parent, True, formato=man.get("formato", "a4")),
-                   encoding="utf-8")
+    sorgente = sorgente_del_volume(mp)
+    if scelte:
+        sorgente = con_partenze(sorgente, scelte)
+    typ.write_text(sorgente, encoding="utf-8")
     ingressi = dict(valori)
     try:
         esito = typst_motore.compila(typ, pdf, root=ROOT, font=ex.FONTS, pacchetti=ex.PACCHETTI,
@@ -99,12 +180,17 @@ def _compila_e_misura(mp: Path, nome: str, valori: dict[str, str], cartella: Pat
         pagine_leggi = interroga(typ, ingressi, "query(<leggi>).map(m => m.location().page())")
         pagine_titoli = interroga(typ, ingressi,
                                   "query(heading).map(h => h.location().page())")
+        partite = interroga(typ, ingressi, f"query(<{MARCA_COPPIA}>)"
+                            ".map(m => (m.value, m.location().page()))") if scelte else []
     finally:
         typ.unlink(missing_ok=True)
     misura = ms.misura_pdf(pdf, schede, man.get("formato", "a4"))
     misura["interlinea"] = interlinea(pdf)
     misura["pagine_leggi"] = sorted(set(pagine_leggi))
     misura["pagine_titoli"] = sorted(set(pagine_titoli))
+    if scelte:
+        # Pagina da 1 della query typst → indice da 0 del PDF.
+        misura["partenze"] = {k: p - 1 for k, p in partite}
     (cartella / f"{nome}.json").write_text(
         json.dumps({k: v for k, v in misura.items() if k != "dettaglio"}, indent=1,
                    ensure_ascii=False), encoding="utf-8")
@@ -220,6 +306,87 @@ def fascicolo_cieco(coppie: list[tuple[str, Path, Path, str]], out: Path, seme: 
     return chiave
 
 
+def fascicolo_stesso_inizio(coppie: list[tuple[str, Path, int, Path, int, str]], out: Path,
+                            seme: int, copri: tuple[float, float, float, float] | None = ZONA_NUMERO
+                            ) -> dict:
+    """Come ``fascicolo_cieco``, con le pagine già trovate: (variante, PDF base,
+    pagina base, PDF variante, pagina variante, partenza), pagine da 0. Il
+    numero di pagina si copre: i due lati partono dalla stessa parola ma non
+    stanno alla stessa pagina, e il numero direbbe quale lato è più corto."""
+    import pymupdf
+    rnd = random.Random(seme)
+    doc = pymupdf.open()
+    chiave = {}
+    for variante, base_pdf, nb, var_pdf, nv, partenza in coppie:
+        pagine = [(base_pdf, nb, "base"), (var_pdf, nv, variante)]
+        rnd.shuffle(pagine)
+        sorgenti = []
+        for p, n, nome in pagine:
+            # la pagina sola, col numero tolto anche dal testo del PDF: coperto
+            # a vista ma selezionabile, il numero resterebbe leggibile
+            sola = pymupdf.open()
+            sola.insert_pdf(pymupdf.open(p), from_page=n, to_page=n)
+            if copri:
+                sola[0].add_redact_annot(pymupdf.Rect(copri))
+                sola[0].apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE)
+            sorgenti.append((sola, n, nome))
+        w, h = sorgenti[0][0][0].rect.width, sorgenti[0][0][0].rect.height
+        foglio = doc.new_page(width=2 * w + 20, height=h + 40)
+        foglio.insert_text((20, 26), f"Coppia {len(chiave) + 1}: sinistra o destra?", fontsize=14)
+        for lato, (d, n, _) in enumerate(sorgenti):
+            x = lato * (w + 20)
+            foglio.show_pdf_page(pymupdf.Rect(x, 40, x + w, 40 + h), d, 0)
+            if copri:
+                foglio.draw_rect(pymupdf.Rect(x + copri[0], 40 + copri[1], x + copri[2],
+                                              40 + copri[3]), color=None, fill=(0.78, 0.78, 0.78))
+        chiave[str(len(chiave) + 1)] = {"sinistra": sorgenti[0][2], "destra": sorgenti[1][2],
+                                        "partenza": partenza,
+                                        "pagine": [sorgenti[0][1] + 1, sorgenti[1][1] + 1]}
+    if len(doc):
+        doc.save(out)
+    else:
+        out.unlink(missing_ok=True)
+    return chiave
+
+
+def stesso_inizio(mp: Path, out: Path, quante: int, seme: int,
+                  ricompila: bool = True) -> tuple[dict, dict]:
+    """Il fascicolo cieco allo stesso inizio: sceglie le partenze nel sorgente
+    (``quante`` per variante, un seme per variante), compila ogni variante con
+    le stesse partenze, scarta quelle che peggiorano una misura con tetto e
+    mette in coppia le pagine che partono dalla stessa riga."""
+    sorgente = sorgente_del_volume(mp)
+    scelte: dict[int, str] = {}
+    per_variante: dict[str, list[str]] = {}
+    # prima le varianti con poche righe adatte (i box da leggere sono una decina)
+    ordine = sorted((n for n in VARIANTI if n != "base"),
+                    key=lambda n: ("leggi", "titoli").index(VARIANTI[n][2])
+                    if VARIANTI[n][2] in ("leggi", "titoli") else 2)
+    for i, nome in enumerate(ordine):
+        mostra = VARIANTI[nome][2]
+        righe = partenze(sorgente, mostra, quante, seme + i, tuple(scelte))
+        per_variante[nome] = []
+        for r in righe:
+            scelte[r] = f"p{len(scelte) + 1:03d}"
+            per_variante[nome].append(scelte[r])
+    pdf, misure = {}, {}
+    for nome, (valori, _, _) in VARIANTI.items():
+        pdf[nome] = (compila_variante(mp, nome, valori, out, scelte) if ricompila
+                     else out / f"{nome}.pdf")
+        misure[nome] = json.loads((out / f"{nome}.json").read_text(encoding="utf-8"))
+    coppie = []
+    for nome, nomi in per_variante.items():
+        if peggiora(misure["base"], misure[nome]):
+            continue
+        for k in nomi:
+            nb, nv = misure["base"]["partenze"].get(k), misure[nome]["partenze"].get(k)
+            if nb is not None and nv is not None:
+                coppie.append((nome, pdf["base"], nb, pdf[nome], nv, k))
+    random.Random(seme).shuffle(coppie)
+    chiave = fascicolo_stesso_inizio(coppie, out / "CIECO.pdf", seme)
+    return chiave, misure
+
+
 def coppie_di_prova(pdf: dict[str, Path], misure: dict[str, dict], quante: int,
                     seme: int) -> list[tuple[str, str, int, int]]:
     """Per ogni prova, ``quante`` pagine ritrovate nella base e nella versione
@@ -244,7 +411,8 @@ def coppie_di_prova(pdf: dict[str, Path], misure: dict[str, dict], quante: int,
     return coppie
 
 
-def rendi_pagina(pdf: Path, n: int, uscita: Path, dpi: int = 110) -> None:
+def rendi_pagina(pdf: Path, n: int, uscita: Path, dpi: int = 110,
+                 copri: tuple[float, float, float, float] | None = None) -> None:
     """La pagina ``n`` (da 0) come PNG, con ogni immagine coperta da un
     rettangolo grigio: le coppie della prova escono dal repo verso il giudice,
     e i ritratti dei PG non escono senza il sì del DM. I peggiorati della prova
@@ -254,6 +422,8 @@ def rendi_pagina(pdf: Path, n: int, uscita: Path, dpi: int = 110) -> None:
     for info in pagina.get_image_info():
         pagina.draw_rect(pymupdf.Rect(info["bbox"]), color=None, fill=(0.78, 0.78, 0.78),
                          overlay=True)
+    if copri:
+        pagina.draw_rect(pymupdf.Rect(copri), color=None, fill=(0.78, 0.78, 0.78), overlay=True)
     pagina.get_pixmap(dpi=dpi).save(uscita)
 
 
@@ -292,9 +462,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--prova", action="store_true",
                     help="prova a verità nota del giudice (R-169): base contro pagine peggiorate "
                          "di proposito, coppie come immagini e CHIAVE-PROVA.json")
+    ap.add_argument("--stesso-inizio", action="store_true",
+                    help="in ogni coppia le due pagine partono dalla stessa parola, su pagina "
+                         "dispari, col numero di pagina coperto (R-169, scelta di Jfs del 16/12)")
     args = ap.parse_args(argv)
     mp, out = Path(args.manifest), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.stesso_inizio:
+        chiave, misure = stesso_inizio(mp, out, args.coppie, args.seme)
+        for nome in VARIANTI:
+            peggio = [] if nome == "base" else peggiora(misure["base"], misure[nome])
+            print(f"{nome:22} {misure[nome]['pagine']:>4}  "
+                  f"{'scartata: peggiora ' + ', '.join(peggio) if peggio else 'tenuta'}")
+        (out / "CHIAVE.json").write_text(json.dumps(
+            {"varianti": {n: VARIANTI[n][1] for n in VARIANTI}, "coppie": chiave,
+             "misure": misure}, indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"{'✓' if chiave else '✗'} {len(chiave)} coppie in {out / 'CIECO.pdf'}; "
+              "la chiave in CHIAVE.json")
+        return 0 if chiave else 1
     if args.prova:
         chiave = prova_verita_nota(mp, out, args.coppie, args.seme)
         attese = args.coppie * len(PROVE)
