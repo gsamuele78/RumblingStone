@@ -1564,6 +1564,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [ ] il ratchet degli INFERRED esce 0 con 58 aperti · `python3 scripts/inventory_inferred.py --check`
 
+- [ ] **R-265** ARC-08 al livello AP: audit di tutte le aree, coerenza delle mappe fra il 372 e il 1372, piano a lotti
+  - Padre: E · Ordine: 92 · Milestone: continuo
+  - Resp: thread dell'arco con `autore-master`, `cartografo`, `sviluppatore` (solo per il verificatore di sovrapposizione 372/1372), `regolista`, `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, `autore-documenti` · Dip: — · Dal: 2026-12-16 · Fonte: Jfs 16/12 («pronto per il gioco, il meno possibile lontano dalle AP Paizo e Wizards»; la Hammerfist del 1372 espande quella del 372); coordinatore 16/12 · Budget: 30 · Thread: Rendere giocabile l'ARC-08 a livello AP
+  - Chiusura: `plans/esperimenti/arc08-def-2026-12-16/AUDIT-E-PIANO-ARC08.md` elenca lo stato di ogni area dell'arco, le mappe incoerenti col 372 con la misura accanto, le scelte per Jfs (S1, S2, S3) e i lotti da R-266 in poi, ognuno con la sua misura contro main. I nodi dei lotti nascono ciascuno nella PR del proprio lotto.
+  - Misura: nessun file di ARC-08 toccato (`git diff --stat origin/main -- "08_La Battaglia Di Hammerfist"` vuoto); `ARC08-DEF-3` e `ARC08-DEF-4` assenti (`ls "08_La Battaglia Di Hammerfist" | grep -c "ARC08-DEF-[34]"` = 0), e sette oggetti su otto del cortile del 372 assenti dal 1372.
+  - Criteri:
+    - [x] l'audit è nel repo · `test -s "plans/esperimenti/arc08-def-2026-12-16/AUDIT-E-PIANO-ARC08.md"`
+    - [x] l'audit dice le tre scelte per Jfs · `grep -q "S3. Dove stanno 3Y e 3Z" "plans/esperimenti/arc08-def-2026-12-16/AUDIT-E-PIANO-ARC08.md"`
+    - [ ] le card S1 e S2 hanno risposta di Jfs · `non verificabile: la risposta sta nella chat`
+
 - [ ] **R-266** Un verificatore deterministico della coerenza fra Hammerfist del 372 e del 1372
   - Padre: E · Ordine: 93 · Milestone: continuo
   - Resp: `sviluppatore` con `cartografo` e `autore-documenti` · Dip: — · Dal: 2026-12-16 · Fonte: audit di R-265 (#905); Jfs 16/12 (le mappe del 1372 devono riprendere la mappa e gli oggetti del 372); AUDIT-E-PIANO-ARC08 §3.2 · Budget: 20 · Canale: testing · Thread: Rendere giocabile l'ARC-08 a livello AP
