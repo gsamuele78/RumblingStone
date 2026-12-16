@@ -772,8 +772,8 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6 m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +8 | Lotta +10 |
-| **Attacco Melee** | **+13/+8** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
+| **Attacco Base** | +9 | Lotta +11 |
+| **Attacco Melee** | **+14/+9** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
 | **Caratteristiche** | For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 | |
