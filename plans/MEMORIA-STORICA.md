@@ -5486,6 +5486,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 - **Data:** 2026-12-16
 - **PR:** —
+- **ADR:** ADR-0118
 - **Nodo:** R-265
 - **Temi:** arc08 hammerfist 372 1372 mappe def-3 def-4 coerenza-epoche
 - **Origine:** Jfs 16/12 (portare l'ARC-08 al livello delle AP, mappe coerenti fra il 372 e il 1372); la riga del 16/12 in `plans/CHANGELOG.md`.
