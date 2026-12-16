@@ -96,18 +96,33 @@ Richiesta di Jfs: musica di fondo per serata, playlist ed effetti da scaletta o 
 | YouTube, player incorporato | [Developer Policies](https://developers.google.com/youtube/terms/developer-policies), lette il 16/12 | il player ufficiale, visibile nella pagina | Ammesso solo se resta visibile; non serve a una musica di fondo discreta |
 | YouTube, estrazione dell'audio (stile NewPipe) | NewPipe è GPL-3.0, attivo (push 2026-12-15, 41459 stelle); `yt-dlp` è Unlicense, attivo (push 2026-12-14) ([NewPipe](https://github.com/TeamNewPipe/NewPipe), [yt-dlp](https://github.com/yt-dlp/yt-dlp)) | scaricano o estraggono lo stream senza il player ufficiale | **Non si integra** nel repo: le Developer Policies vietano di «download, import, backup, cache, or store copies of YouTube audiovisual content» senza approvazione scritta, di rendere il contenuto disponibile offline, di «promote separately the audio or video components» e di creare funzioni che suonano da un «background player, meaning a player that is not displayed in the page»; le Developer Policies valgono per chi usa le API, e non ho letto i Termini di servizio di YouTube per l'uso senza API, ma NewPipe e `yt-dlp` non passano dal canale ufficiale |
 
+Jfs ha indicato [awesome-music](https://github.com/noteflakes/awesome-music) come fonte (letta il 16/12). È una lista di strumenti per fare e annotare musica (editor, MIDI, notazione, live coding), non per riprodurla a un tavolo. Per la riproduzione ne esce un solo nome utile, `howler.js`, che avevamo già; `PortAudio` è di basso livello e `audio.js` è un involucro per l'elemento audio dei vecchi browser. Niente di più entra: aggiungere librerie di sintesi o di notazione farebbe crescere il repo senza servire a una scaletta di tracce.
+
 In breve: l'audio locale con file di licenza nota si fa e segue la prassi della community; lo streaming da YouTube dentro il nostro strumento, come lo fa NewPipe, no, perché estrarre l'audio o suonarlo da un lettore nascosto è esattamente ciò che le regole di YouTube vietano e un repo pubblico non deve portarlo. Un'alternativa onesta è un link che apre il lettore ufficiale di YouTube in una finestra visibile: funziona, ma è una finestra in più e non parte da sola. Il perimetro di YouTube è una scelta di Jfs, su card.
 
 L'evento «token entra in un'area» non ha bisogno di un secondo tracciamento: le aree sono le `regions` del contratto della mappa, la posizione dei token è in `stato_scena`, e l'evento è la differenza fra due stati successivi (R-280).
 
-## 7. Da rivedere se
+## 7. Dalla lista best-of: cose utili anche in altri ambiti del repo
+
+[best-of](https://github.com/best-of-lists/best-of) è un elenco di liste ordinate per punteggio di qualità (lette il 16/12: best-of-python, best-of-python-dev, best-of-web-python e best-of-mkdocs sono le pertinenti; molte righe portano il marcatore di lista non aggiornata, quindi i punteggi sono un'indicazione e non una misura nostra). Confrontata con `requirements-dev.txt` e con i `scripts/`, la lista conferma ciò che il repo ha già (ruff, pytest, pytest-xdist, pip-audit, rich, jsonschema, pydantic) e indica poche cose che mancano. Nessuna è adottata qui: ciascuna è una proposta da misurare in un nodo suo.
+
+| Proposta | Licenza (dalla lista) | Perché potrebbe servire | Cosa verificare prima |
+|---|---|---|---|
+| `hypothesis` (test basati su proprietà, punteggio 33) | MPL-2.0 | I verificatori nuovi (`stato_scena`, dadi, formule) hanno invarianti naturali: una cella valida resta valida dopo il salvataggio, la somma dei dadi sta fra minimo e massimo. Oggi nessun test del repo la usa (0 file) | La licenza MPL-2.0 è compatibile con il pacchetto; il tempo aggiunto alla CI |
+| `playwright-python` (punteggio 34) | Apache-2 | Provare la pagina del tavolo (R-276) in un browser vero invece di sole richieste HTTP; l'ambiente di lavoro ha già Chromium e Playwright | Se `pytest` con richieste HTTP basta; il peso in CI; non è in `requirements-dev.txt` |
+| `python-slugify` (punteggio 32) | MIT | Il repo ha 5 funzioni `slug` in `scripts/` (conteggio del 16/12 con `grep`): ADR-0111 le conta come duplicazione | Da quali dipendenze arriva la trasliterazione e con che licenza (non letto): se è GPL, non entra |
+| `bandit` (punteggio 30) | Apache-2 | Controllo di sicurezza sul codice Python, utile all'esecutore e al server locale (R-235, R-237) | Che cosa dicono già le regole di `ruff` selezionate in `ruff.toml` |
+
+Scartate dopo la lettura, con il motivo: `mkdocs-material` (la documentazione è già in markdown con il suo validatore, e un generatore di sito è un peso in più), `pylint` e le sue estensioni (GPL), `pydantic` per gli schemi del manifest (già bocciato in ADR-0112 per il pacchetto compilato). Registrate come idee senza nodo: se Jfs ne vuole una, si apre il nodo con la sua misura.
+
+## 8. Da rivedere se
 
 - Jfs vuole nebbia di guerra e schermo ai giocatori sul ripiego: è R-281, in testing, dopo che il tavolo A è in stable e con un esperimento sul formato di Dungeon Revealer, prima di scrivere nulla.
 - Il confronto di R-275 premia `rpg-dice-roller` perché il tiro deve girare nel browser.
 - Foundry non è disponibile o non è comprato: R-277 resta fermo e il ripiego locale diventa l'unico tavolo, con i limiti detti sopra.
 - YouTube cambia le sue regole o concede un'approvazione scritta: si riapre la sezione 6.
 
-## 8. Scelte di Jfs
+## 9. Scelte di Jfs
 
 Il perimetro del ripiego è deciso il 16/12: pagina minimale nostra, A+B solo in testing e dopo A stabile. Il perimetro di YouTube è una card aperta.
 
