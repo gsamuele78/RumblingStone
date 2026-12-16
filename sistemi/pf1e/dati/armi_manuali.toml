@@ -16,6 +16,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 5
 gittata = 20
+impugnatura = "leggera"
 danno = "B"
 
 [[armi_manuali]]
@@ -27,6 +28,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 gittata = 50
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -39,6 +41,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 10000
 gittata = 50
+impugnatura = "distanza"
 danno = "E"
 
 [[armi_manuali]]
@@ -51,6 +54,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 20000
 gittata = 150
+impugnatura = "distanza"
 danno = "E"
 
 [[armi_manuali]]
@@ -63,6 +67,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 2
 gittata = 50
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -75,6 +80,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 4000
 gittata = 30
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -87,6 +93,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1600
 gittata = 30
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -98,6 +105,7 @@ dado = "1d10"
 minaccia = 19
 moltiplicatore = 2
 mo = 13
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -109,6 +117,7 @@ dado = "1d10"
 minaccia = 19
 moltiplicatore = 2
 mo = 35
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -120,6 +129,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 5
+impugnatura = "leggera"
 danno = "B"
 
 [[armi_manuali]]
@@ -131,6 +141,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 5
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -142,6 +153,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 15
+impugnatura = "due mani"
 danno = "B or P"
 
 [[armi_manuali]]
@@ -153,6 +165,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 3
 mo = 11
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -164,6 +177,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 2
 mo = 2000
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -175,6 +189,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 1
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -186,6 +201,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 2
 mo = 5
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -198,6 +214,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 3
 gittata = 30
+impugnatura = "distanza"
 danno = "B"
 
 [[armi_manuali]]
@@ -220,6 +237,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 3
 mo = 15
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -232,6 +250,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 750
 gittata = 10
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -243,6 +262,7 @@ dado = "1d4"
 minaccia = 19
 moltiplicatore = 2
 mo = 20
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -254,6 +274,7 @@ dado = "1d4"
 minaccia = 19
 moltiplicatore = 2
 mo = 5
+impugnatura = "leggera"
 danno = "B or P"
 
 [[armi_manuali]]
@@ -265,6 +286,7 @@ dado = "1d6/1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 15
+impugnatura = "due mani"
 danno = "P and S"
 
 [[armi_manuali]]
@@ -276,6 +298,7 @@ dado = "3d6"
 minaccia = 18
 moltiplicatore = 2
 mo = 2700
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -288,6 +311,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 1
 gittata = 30
+impugnatura = "distanza"
 danno = "S"
 
 [[armi_manuali]]
@@ -300,6 +324,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 750
 gittata = 10
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -312,6 +337,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 100
 gittata = 110
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -324,6 +350,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 75
 gittata = 70
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -336,6 +363,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 4000
 gittata = 30
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -348,6 +376,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 740
 gittata = 10
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -360,6 +389,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 0.1
 gittata = 10
+impugnatura = "leggera"
 danno = "B"
 
 [[armi_manuali]]
@@ -372,6 +402,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 3000
 gittata = 30
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -383,6 +414,7 @@ dado = "1d8/1d8"
 minaccia = 20
 moltiplicatore = 2
 mo = 90
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -394,6 +426,7 @@ dado = "1d6"
 minaccia = 19
 moltiplicatore = 2
 mo = 8
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -405,6 +438,7 @@ dado = "1d6"
 minaccia = 19
 moltiplicatore = 2
 mo = 12
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -417,6 +451,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 300
 gittata = 80
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -429,6 +464,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 4000
 gittata = 50
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -440,6 +476,7 @@ dado = "1d6/1d6"
 minaccia = 20
 moltiplicatore = 3
 mo = 50
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -452,6 +489,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 2500
 gittata = 10
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -464,6 +502,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1750
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -476,6 +515,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 7000
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -487,6 +527,7 @@ dado = "1d6/1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 8
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -499,6 +540,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1000
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -510,6 +552,7 @@ dado = "1d8/1d6"
 minaccia = 20
 moltiplicatore = 3
 mo = 50
+impugnatura = "due mani"
 danno = "P or S"
 
 [[armi_manuali]]
@@ -521,6 +564,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 30
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -532,6 +576,7 @@ dado = "2d6"
 minaccia = 20
 moltiplicatore = 3
 mo = 40
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -543,6 +588,7 @@ dado = "1d10"
 minaccia = 18
 moltiplicatore = 2
 mo = 80
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -554,6 +600,7 @@ dado = "1d3"
 minaccia = 19
 moltiplicatore = 2
 mo = 3
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -566,6 +613,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 12000
 gittata = 50
+impugnatura = "distanza"
 danno = "E"
 
 [[armi_manuali]]
@@ -578,6 +626,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 24000
 gittata = 150
+impugnatura = "distanza"
 danno = "E"
 
 [[armi_manuali]]
@@ -589,6 +638,7 @@ dado = "1d8"
 minaccia = 19
 moltiplicatore = 3
 mo = 18
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -600,6 +650,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 3
 mo = 5
+impugnatura = "leggera"
 danno = "S or P"
 
 [[armi_manuali]]
@@ -612,6 +663,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 25
 gittata = 10
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -624,6 +676,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 300
 gittata = 240
+impugnatura = "distanza"
 danno = "F"
 
 [[armi_manuali]]
@@ -635,6 +688,7 @@ dado = "1d12"
 minaccia = 20
 moltiplicatore = 3
 mo = 40
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -646,6 +700,7 @@ dado = "1d6"
 minaccia = 19
 moltiplicatore = 2
 mo = 15
+impugnatura = "leggera"
 danno = "P or S"
 
 [[armi_manuali]]
@@ -657,6 +712,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 12
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -669,6 +725,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 95000
 gittata = 50
+impugnatura = "distanza"
 danno = "Force"
 
 [[armi_manuali]]
@@ -681,6 +738,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 165000
 gittata = 150
+impugnatura = "distanza"
 danno = "Force"
 
 [[armi_manuali]]
@@ -692,6 +750,7 @@ dado = "1d10"
 minaccia = 19
 moltiplicatore = 2
 mo = 12
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -704,6 +763,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 20
 gittata = 80
+impugnatura = "distanza"
 danno = "B"
 
 [[armi_manuali]]
@@ -716,6 +776,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 100
 gittata = 30
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -728,6 +789,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 5
 gittata = 10
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -740,6 +802,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 50
 gittata = 120
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -751,6 +814,7 @@ dado = "1d10"
 minaccia = 19
 moltiplicatore = 2
 mo = 15
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -762,6 +826,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 2
 mo = 12
+impugnatura = "una mano"
 danno = "B"
 
 [[armi_manuali]]
@@ -773,6 +838,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 4
 mo = 8
+impugnatura = "una mano"
 danno = "P"
 
 [[armi_manuali]]
@@ -783,6 +849,7 @@ dado_piccola = "1d3"
 dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
+impugnatura = "una mano"
 danno = "B"
 
 [[armi_manuali]]
@@ -794,6 +861,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
 mo = 20
+impugnatura = "leggera"
 danno = "B"
 
 [[armi_manuali]]
@@ -805,6 +873,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 3
 mo = 20
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -816,6 +885,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 4
 mo = 3
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -827,6 +897,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 10
+impugnatura = "due mani"
 danno = "P or S"
 
 [[armi_manuali]]
@@ -839,6 +910,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 4
 gittata = 15
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -849,6 +921,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 50000
 gittata = 50
+impugnatura = "distanza"
 danno = "Special"
 speciale = true
 
@@ -862,6 +935,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 2
 gittata = 10
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -885,6 +959,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 8
+impugnatura = "leggera"
 danno = "B"
 
 [[armi_manuali]]
@@ -896,6 +971,7 @@ dado = "1d6/1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 8
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -907,6 +983,7 @@ dado = "1d8"
 minaccia = 18
 moltiplicatore = 2
 mo = 50
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -918,6 +995,7 @@ dado = "1d6/1d6"
 minaccia = 20
 moltiplicatore = 3
 mo = 50
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -929,6 +1007,7 @@ dado = "1d3"
 minaccia = 20
 moltiplicatore = 3
 mo = 2
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -941,6 +1020,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 1
 gittata = 50
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -952,6 +1032,7 @@ dado = "1d8"
 minaccia = 19
 moltiplicatore = 2
 mo = 20
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -963,6 +1044,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 12
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -974,6 +1056,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 3
 mo = 9
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -985,6 +1068,7 @@ dado = "1d3/1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 12
+impugnatura = "due mani"
 danno = "S or B"
 
 [[armi_manuali]]
@@ -996,6 +1080,7 @@ dado = "1d3/1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 12
+impugnatura = "due mani"
 danno = "S or B"
 
 [[armi_manuali]]
@@ -1008,6 +1093,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 6
 gittata = 20
+impugnatura = "due mani"
 danno = "S or P"
 
 [[armi_manuali]]
@@ -1020,6 +1106,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 10000
 gittata = 50
+impugnatura = "distanza"
 danno = "F"
 
 [[armi_manuali]]
@@ -1032,6 +1119,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 20000
 gittata = 150
+impugnatura = "distanza"
 danno = "F"
 
 [[armi_manuali]]
@@ -1043,6 +1131,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 6000
+impugnatura = "una mano"
 danno = "F"
 
 [[armi_manuali]]
@@ -1055,6 +1144,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 35
 gittata = 80
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -1066,6 +1156,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 2
 mo = 8
+impugnatura = "una mano"
 danno = "B"
 
 [[armi_manuali]]
@@ -1078,6 +1169,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 1
 gittata = 20
+impugnatura = "leggera"
 danno = "B"
 
 [[armi_manuali]]
@@ -1089,6 +1181,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 5
+impugnatura = "leggera"
 danno = "B"
 
 [[armi_manuali]]
@@ -1100,6 +1193,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 4
 mo = 4
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1111,6 +1205,7 @@ dado = "1d3"
 minaccia = 20
 moltiplicatore = 2
 mo = 9
+impugnatura = "leggera"
 danno = "B"
 
 [[armi_manuali]]
@@ -1122,6 +1217,7 @@ dado = "1d12"
 minaccia = 20
 moltiplicatore = 3
 mo = 50
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -1133,6 +1229,7 @@ dado = "2d6"
 minaccia = 20
 moltiplicatore = 3
 mo = 70
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -1144,6 +1241,7 @@ dado = "1d12"
 minaccia = 20
 moltiplicatore = 2
 mo = 15
+impugnatura = "due mani"
 danno = "B or P"
 
 [[armi_manuali]]
@@ -1156,6 +1254,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 5
 gittata = 10
+impugnatura = "leggera"
 danno = "P or S"
 
 [[armi_manuali]]
@@ -1166,6 +1265,7 @@ dado_piccola = "1d3"
 dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1177,6 +1277,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
 mo = 40
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1188,6 +1289,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
 mo = 40
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1199,6 +1301,7 @@ dado = "2d4"
 minaccia = 20
 moltiplicatore = 4
 mo = 12
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -1210,6 +1313,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
 mo = 2
+impugnatura = "una mano"
 danno = "B or P"
 
 [[armi_manuali]]
@@ -1221,6 +1325,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 2
 mo = 10
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -1231,6 +1336,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 56000
 gittata = 40
+impugnatura = "distanza"
 danno = "Special"
 speciale = true
 
@@ -1243,6 +1349,7 @@ dado = "1d6/1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 20
+impugnatura = "due mani"
 danno = "B or P or S"
 
 [[armi_manuali]]
@@ -1254,6 +1361,7 @@ dado = "2d6"
 minaccia = 18
 moltiplicatore = 3
 mo = 70000
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -1266,6 +1374,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1500
 gittata = 40
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1278,6 +1387,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1600
 gittata = 30
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1290,6 +1400,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 2500
 gittata = 40
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1302,6 +1413,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1600
 gittata = 30
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1313,6 +1425,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 4
 mo = 35
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -1324,6 +1437,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 3
 mo = 15
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -1335,6 +1449,7 @@ dado = "1d8"
 minaccia = 19
 moltiplicatore = 2
 mo = 8
+impugnatura = "una mano"
 danno = "B"
 
 [[armi_manuali]]
@@ -1346,6 +1461,7 @@ dado = "1d10"
 minaccia = 18
 moltiplicatore = 2
 mo = 60
+impugnatura = "due mani"
 danno = "S or P"
 
 [[armi_manuali]]
@@ -1356,6 +1472,7 @@ minaccia = 18
 moltiplicatore = 2
 mo = 90000
 gittata = 80
+impugnatura = "distanza"
 danno = "Sonic"
 speciale = true
 
@@ -1368,6 +1485,7 @@ dado = "1d10"
 minaccia = 19
 moltiplicatore = 2
 mo = 58835
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -1379,6 +1497,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 24
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -1390,6 +1509,7 @@ dado = "1d8/1d8"
 minaccia = 20
 moltiplicatore = 3
 mo = 60
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -1401,6 +1521,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 3
 mo = 14
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1413,6 +1534,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 3000
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1425,6 +1547,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 7000
 gittata = 80
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1437,6 +1560,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 5
 gittata = 20
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -1449,6 +1573,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1000
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1461,6 +1586,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 750
 gittata = 10
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1473,6 +1599,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 740
 gittata = 10
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1485,6 +1612,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1750
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1497,6 +1625,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1000
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1509,6 +1638,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 775
 gittata = 10
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1521,6 +1651,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 30000
 gittata = 60
+impugnatura = "distanza"
 danno = "E and F"
 
 [[armi_manuali]]
@@ -1532,6 +1663,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 3
 mo = 2
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1543,6 +1675,7 @@ dado = "1d6"
 minaccia = 19
 moltiplicatore = 2
 mo = 8
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1555,6 +1688,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 30000
 gittata = 200
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1567,6 +1701,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 800
 gittata = 30
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -1579,6 +1714,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 400
 gittata = 120
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -1591,6 +1727,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 250
 gittata = 80
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -1603,6 +1740,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 4000
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1614,6 +1752,7 @@ dado = "1d8"
 minaccia = 18
 moltiplicatore = 2
 mo = 25
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -1625,6 +1764,7 @@ dado = "2d4"
 minaccia = 20
 moltiplicatore = 3
 mo = 15
+impugnatura = "due mani"
 danno = "P or S"
 
 [[armi_manuali]]
@@ -1637,6 +1777,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 5000
 gittata = 80
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1649,6 +1790,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 7000
 gittata = 80
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1661,6 +1803,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 1
 gittata = 20
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -1672,6 +1815,7 @@ dado = "1d10"
 minaccia = 19
 moltiplicatore = 2
 mo = 8
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -1683,6 +1827,7 @@ dado = "1d8"
 minaccia = 19
 moltiplicatore = 2
 mo = 35
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -1694,6 +1839,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 2
 mo = 20
+impugnatura = "una mano"
 danno = "P"
 
 [[armi_manuali]]
@@ -1705,6 +1851,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
 mo = 5
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -1727,6 +1874,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 50
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -1738,6 +1886,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
 mo = 6
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -1749,6 +1898,7 @@ dado = "1d6"
 minaccia = 19
 moltiplicatore = 2
 mo = 10
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1760,6 +1910,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 3
 mo = 30
+impugnatura = "una mano"
 danno = "P"
 
 [[armi_manuali]]
@@ -1772,6 +1923,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 5000
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1784,6 +1936,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 7000
 gittata = 20
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1796,6 +1949,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 2
 gittata = 10
+impugnatura = "una mano"
 danno = "P or S"
 
 [[armi_manuali]]
@@ -1807,6 +1961,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 10
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -1819,6 +1974,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 13000
 gittata = 50
+impugnatura = "distanza"
 danno = "Sonic"
 
 [[armi_manuali]]
@@ -1831,6 +1987,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 26000
 gittata = 150
+impugnatura = "distanza"
 danno = "Sonic"
 
 [[armi_manuali]]
@@ -1842,6 +1999,7 @@ dado = "2d4"
 minaccia = 20
 moltiplicatore = 2
 mo = 25
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -1853,6 +2011,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
 mo = 5
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1863,6 +2022,7 @@ dado_piccola = "1d4"
 dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
+impugnatura = "una mano"
 danno = "P"
 
 [[armi_manuali]]
@@ -1873,6 +2033,7 @@ dado_piccola = "1d3"
 dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1882,6 +2043,7 @@ tabella = "Technology Guide Weapons"
 minaccia = 20
 moltiplicatore = 2
 mo = 5000
+impugnatura = "una mano"
 danno = "B and E (special)"
 speciale = true
 
@@ -1895,6 +2057,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 3000
 gittata = 20
+impugnatura = "distanza"
 danno = "—"
 
 [[armi_manuali]]
@@ -1906,6 +2069,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 45
+impugnatura = "una mano"
 danno = "P"
 
 [[armi_manuali]]
@@ -1918,6 +2082,7 @@ minaccia = 20
 moltiplicatore = 3
 mo = 775
 gittata = 10
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -1929,6 +2094,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 50
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -1940,6 +2106,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 12
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -1951,6 +2118,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
 mo = 10
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -1962,6 +2130,7 @@ dado = "1d3"
 minaccia = 20
 moltiplicatore = 2
 mo = 2
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1973,6 +2142,7 @@ dado = "1d3"
 minaccia = 20
 moltiplicatore = 2
 mo = 2
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -1984,6 +2154,7 @@ dado = "1d8"
 minaccia = 19
 moltiplicatore = 2
 mo = 30
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -1995,6 +2166,7 @@ dado = "1d10"
 minaccia = 19
 moltiplicatore = 2
 mo = 8
+impugnatura = "due mani"
 danno = "P or S"
 
 [[armi_manuali]]
@@ -2006,6 +2178,7 @@ dado = "1d8"
 minaccia = 19
 moltiplicatore = 2
 mo = 5
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -2017,6 +2190,7 @@ dado = "1d10"
 minaccia = 19
 moltiplicatore = 2
 mo = 12
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -2028,6 +2202,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 4
 mo = 20
+impugnatura = "due mani"
 danno = "B"
 
 [[armi_manuali]]
@@ -2040,6 +2215,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 8
 gittata = 10
+impugnatura = "leggera"
 danno = "S"
 
 [[armi_manuali]]
@@ -2051,6 +2227,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 gittata = 20
+impugnatura = "distanza"
 danno = "B"
 
 [[armi_manuali]]
@@ -2062,6 +2239,7 @@ dado = "1d8"
 minaccia = 20
 moltiplicatore = 2
 mo = 5
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -2073,6 +2251,7 @@ dado = "1d6"
 minaccia = 20
 moltiplicatore = 2
 mo = 1
+impugnatura = "leggera"
 danno = "B"
 
 [[armi_manuali]]
@@ -2084,6 +2263,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 12
+impugnatura = "due mani"
 danno = "P"
 
 [[armi_manuali]]
@@ -2096,6 +2276,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 3
 gittata = 40
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -2107,6 +2288,7 @@ dado = "1d8/1d8"
 minaccia = 19
 moltiplicatore = 2
 mo = 100
+impugnatura = "due mani"
 danno = "S"
 
 [[armi_manuali]]
@@ -2119,6 +2301,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 100
 gittata = 120
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -2131,6 +2314,7 @@ minaccia = 19
 moltiplicatore = 2
 mo = 70
 gittata = 80
+impugnatura = "distanza"
 danno = "P"
 
 [[armi_manuali]]
@@ -2142,6 +2326,7 @@ dado = "1d8"
 minaccia = 18
 moltiplicatore = 2
 mo = 30
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -2153,6 +2338,7 @@ dado = "10d6"
 minaccia = 19
 moltiplicatore = 2
 mo = 182000
+impugnatura = "distanza"
 danno = "Force"
 
 [[armi_manuali]]
@@ -2165,6 +2351,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 3
 gittata = 10
+impugnatura = "una mano"
 danno = "B"
 
 [[armi_manuali]]
@@ -2176,6 +2363,7 @@ dado = "1d6"
 minaccia = 18
 moltiplicatore = 2
 mo = 35
+impugnatura = "leggera"
 danno = "P or S"
 
 [[armi_manuali]]
@@ -2187,6 +2375,7 @@ dado = "1d10"
 minaccia = 20
 moltiplicatore = 3
 mo = 60
+impugnatura = "una mano"
 danno = "S"
 
 [[armi_manuali]]
@@ -2199,6 +2388,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 1600
 gittata = 30
+impugnatura = "distanza"
 danno = "B and P"
 
 [[armi_manuali]]
@@ -2210,6 +2400,7 @@ dado = "1d4"
 minaccia = 20
 moltiplicatore = 2
 gittata = 10
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -2222,6 +2413,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 1
 gittata = 10
+impugnatura = "leggera"
 danno = "P"
 
 [[armi_manuali]]
@@ -2234,6 +2426,7 @@ minaccia = 20
 moltiplicatore = 4
 mo = 40000
 gittata = 200
+impugnatura = "distanza"
 danno = "F"
 
 [[armi_manuali]]
@@ -2246,6 +2439,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 10000
 gittata = 50
+impugnatura = "distanza"
 danno = "C"
 
 [[armi_manuali]]
@@ -2258,6 +2452,7 @@ minaccia = 20
 moltiplicatore = 2
 mo = 20000
 gittata = 150
+impugnatura = "distanza"
 danno = "C"
 
 [conflitti]

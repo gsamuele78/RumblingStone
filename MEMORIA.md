@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): taglio del README in due passi, scelta di Jfs… | in corso: PR non unita |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-216, la ricchezza PF1e | R-216: `verifica_scheda` giudica la ricchezza di una scheda PF1e contro la Tabella 14-9 del PRD, con la colonna «PNG base» per chi ha solo classi da PNG e «ero… |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-081: `scripts/misura_documentazione.py` misura la documentazione con un coman… | in corso: PR non unita |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): badge del README da 12 a 4 (tre dinamici e la… | in corso: PR non unita |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): `CONTRIBUTING.md` (la sezione del README spost… | in corso: PR non unita |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): audit del README contro GitHub Docs, standard-… | in corso: PR non unita |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-175 (lotto 11 di ADR-0126):… | fatta nel ramo: PR non unita, nodo da spuntare al merge |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-176, seguito: Artemis (Warlock 13) prende Arcane Mastery al posto di Improved… | 🟡 in PR; MS-0370 |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-214: 152 incantesimi 3.5 che né l'SRD né PCGen hanno entrano nei dati da srd.… | 🟡 in PR; MS-0369 |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-213: la classe di prestigio Lord of Tides (Sandstorm) entra in… | 🟡 in PR; MS-0368 |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-212: la classe base Ninja (Complete Adventurer) entra in… | 🟡 in PR; MS-0367 |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-140, quarto seguito: `collega` non propone più numeri di nodo già presi;… | in corso: PR non unita; dopo il merge `--installa` della copia in /mnt e `--copia` nel giro |
+| 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
+| 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo convertitori-settimanale, 5 aggiornamenti | ✅ Fusa da sola dopo la #897, su via del coordinatore, riallineata a main 7e478777 e con questa riga e la voce storica aggiunte sul ramo:… |
+| 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo pip-settimanale, 11 aggiornamenti | ✅ Fusa da sola, su via del coordinatore, con questa riga e la voce storica aggiunte sul ramo: `requirements.txt` (pyyaml 6.0.4, markdown-it-py 4.3.0),… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-261, gli attacchi naturali del mezzo-immondo si sommano a quelli della base | Il segugio infernale mezzo-immondo si verifica sugli attacchi: non verificabili 103 → 100 voci, violazioni 0 prima e dopo, schede RHoD invariate. I dadi del mo… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, `--serve-readme` guarda anche la coda dell'auto-merge | La prima prova del dispatch (corsa 48918646588) ha girato e ha ceduto a #867 in auto-merge: il lancio era sprecato. Ora `--serve-readme` esce 3 con una PR in a… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-260, il leone fantasma a 11 dadi vita: GS 8 per costruzione | Non verificabili 104 → 103 voci, violazioni 0 prima e dopo, schede RHoD invariate. La scheda passa da 9 a 11 DV (126 pf, BAB +8, Vol +8, tocco +11, CD 22) e il… |
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 376 voci, l'ultima MS-0376 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 453 voci, l'ultima MS-0453 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

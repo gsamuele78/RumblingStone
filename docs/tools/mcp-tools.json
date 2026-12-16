@@ -1424,6 +1424,38 @@
       "deterministic": true
     },
     {
+      "name": "validate_specchietti",
+      "description": "«Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»\n\nGate sugli specchietti lato giocatore degli artefatti (PG/Artefatti/Artefatti-Pg/*/*SPECCHIETTO-GIOCATORE.md): ogni potere un blocco `##` con le cinque etichette in ordine (Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM), nessuna vuota, azione tra quelle ammesse, commento «NOTE PER IL DM» con fonte; segnala gli artefatti senza specchietto (avviso, errore con --richiedi-tutti) e i poteri della scheda senza blocco (avviso). Esce 0/1, --json.",
+      "use_case": "«Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»",
+      "invocation": "python3 scripts/validate_specchietti.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Uscita machine-readable."
+          },
+          "richiedi-tutti": {
+            "type": "boolean",
+            "description": "Modo severo: un artefatto senza specchietto e' un errore."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Cartella degli artefatti (default PG/Artefatti/Artefatti-Pg)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "formato valido (e senza mancanti con --richiedi-tutti)",
+        "1": "errori di formato o specchietti mancanti in modo severo",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "validate_state",
       "description": "«Questo file di stato e' ancora coerente, e quanti fatti sono rimasti senza un tempo?»\n\nGate su campaign/state.yaml: lo schema piu' le regole di coerenza che uno schema non esprime, fra cui R7 — le righe che NON dichiarano il proprio tempo si contano invece di indovinarle (oggi 58). Limite dichiarato: uno schema vincola la forma, non la verita'; cio' che rende impossibile e' scrivere un fatto senza dire a quale tempo appartiene, dove il canone quel tempo lo dichiara.",
       "use_case": "«Questo file di stato e' ancora coerente, e quanti fatti sono rimasti senza un tempo?»",
@@ -5488,6 +5520,18 @@
             "type": "boolean",
             "description": "Corse attese, riuscite e giorni saltati negli ultimi N giorni finiti"
           },
+          "coda-readme": {
+            "type": "boolean",
+            "description": "Esce 3 se una PR aperta e non in bozza ha l'auto-merge attivo: il riallineo del README aspetta (R-243)"
+          },
+          "misura-readme": {
+            "type": "boolean",
+            "description": "Riallinei del README nelle ultime --ore ore e PR in coda che hanno colpito (R-243)"
+          },
+          "ore": {
+            "type": "integer",
+            "description": "Finestra di --misura-readme in ore"
+          },
           "giorni": {
             "type": "integer",
             "description": "Finestra della misura"
@@ -5526,7 +5570,7 @@
     },
     {
       "name": "piano_ripresa",
-      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "invocation": "python3 scripts/piano_ripresa.py --json",
       "inputSchema": {
@@ -5564,7 +5608,8 @@
       "exit_codes": {
         "0": "registro integro, o misura senza --check",
         "1": "registro rotto sotto --check",
-        "2": "errore d'uso o file mancante"
+        "2": "errore d'uso o file mancante",
+        "3": "--colloca sotto la soglia: la collocazione è dubbia e serve una card"
       },
       "deterministic": true
     },
@@ -5910,6 +5955,44 @@
         "0": "ok",
         "1": "lettura non chiusa, o master senza intenzione dichiarata",
         "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "riscontro_libro",
+      "description": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»\n\nR-228. Confronta le schede RHoD del Bestiario col libro acquistato di Jfs (PDF con livello di testo, letto in memoria con PyMuPDF, mai copiato nel repo). Per ogni scheda del registro sistemi/dnd35/dati/libro_rhod.toml dice, campo per campo, torna, potenziato (la scheda ha piu' livelli o dadi vita del blocco del libro) o scarto, con la pagina stampata e la ricetta (libro: classi e livelli, scheda: classi e livelli). I numeri del libro non si stampano senza --mostra e non si scrivono mai su disco; --scrivi aggiorna solo esito, pagina e ricetta nel registro. Senza il PDF esce 0: la CI legge solo il registro, e verifica_scheda.py chiude con quello le voci di velocita' che tornano al libro.",
+      "use_case": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»",
+      "invocation": "python3 scripts/riscontro_libro.py [--pdf PDF] [--mostra] [--scrivi] [--elenco]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pdf": {
+            "type": "string",
+            "description": "Il PDF del libro (anche con la variabile RHOD_PDF)."
+          },
+          "mostra": {
+            "type": "boolean",
+            "description": "Stampa anche i numeri del libro: solo in locale, mai in un log di CI."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Aggiorna esito, pagina e ricetta nel registro libro_rhod.toml."
+          },
+          "elenco": {
+            "type": "boolean",
+            "description": "Elenca i blocchi del libro (nome, GS, pagina) senza altri numeri."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "sistemi/dnd35/dati/libro_rhod.toml",
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "confronto fatto, oppure PDF assente",
+        "1": "un blocco o una scheda del registro non si trova"
       },
       "deterministic": true
     },

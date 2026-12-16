@@ -230,6 +230,12 @@ jobs:
           python scripts/validate_pg.py
           python scripts/render_pg.py --check
 
+      # Gli specchietti lato giocatore degli artefatti (R-172): cosa fa, cosa NON
+      # fa, che azione costa, cosa chiedere al DM. Il formato e' sempre
+      # bloccante, e con --richiedi-tutti anche uno specchietto che manca (5/5).
+      - name: Specchietti degli artefatti — formato e copertura (R-172)
+        run: python scripts/validate_specchietti.py --richiedi-tutti
+
       # 🔴 BLOCCANTE, ADR-0148, per la regola di Jfs «ciò che un controllo trova
       # si corregge e il controllo diventa cancello»: il registro dei PX torna
       # con le somme (R1), la tabella dei PX (R2), un livello alla volta (R3) e
@@ -1005,6 +1011,26 @@ jobs:
             -o "$RUNNER_TEMP/skills-compresse" --measure > /dev/null
           python scripts/migliora_prosa.py dataset > /dev/null
           python scripts/migliora_prosa.py modello > /dev/null
+
+      # R-185: i verificatori che nessun workflow lanciava (tools_manifest --ci).
+      # Ognuno è lanciato col suo --check vero; una misura che esce 0 senza
+      # misurare niente (clone shallow, tessere non ancora fatte) non conta.
+      - name: Verificatori con --check lanciati davvero (R-185)
+        run: |
+          python scripts/azzera_partita.py --check > /dev/null
+          python scripts/build_emoji_noto.py --check
+          python scripts/build_texture_cc0.py --check
+          python scripts/claudeignore_deny.py --check
+          python scripts/misura_box_telecomando.py --check > /dev/null
+          python scripts/provenienza_immagini.py --check
+          python scripts/regole_claude.py --check
+          python scripts/state_apply.py --check --no-guard > /dev/null
+          python scripts/voto_scrittura.py --check
+          python scripts/raccogli_casi_agenti.py --check
+          python scripts/fase1.py --check scripts/tools_manifest.py > /dev/null
+          python scripts/contatore_token.py stato > /dev/null
+          mkdir -p "$RUNNER_TEMP/coda-vuota"
+          python scripts/memoria_coda.py --check "$RUNNER_TEMP/coda-vuota"
 
       - name: Test fuori da scripts/tests (esperimento degli scontri epici)
         run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
