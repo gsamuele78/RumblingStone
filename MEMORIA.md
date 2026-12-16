@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-16 | PIANO-RIPRESA (R-172) | Specchietti degli artefatti: salto obliquo ai tre quarti e tre risposte di Jfs | ✅ 05, 05b, 05c e html tornano ai tre quarti (7 punti: 7,5 m su, 15 m avanti); Durik polvere e Seme III; pegno del Topazio «fedele di Moradin»; Trinità con Coro… |
+| 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: Potere Divino e Giusto Potere valgono insieme al gesto Combattere (come… | Scelta di Jfs del 16/12 (card): *potere divino* e *giusto potere* valgono per il round in cui si lanciano, insieme al gesto Combattere, come dice il libretto A… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-286: ARC-08 DEF-2 senza railroad: correzioni del report esterno (DEF-1 r.1156… | 🟡 alfa: DEF-2 da 2.846 a 3.428 righe, marche… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-265: audit di ARC-08 per il livello AP e piano a lotti | `ARC08-DEF-3` e `ARC08-DEF-4` non esistono; porta e statua del 372 sono a 9 m di scarto nel 1372 e sette oggetti su otto del cortile del 372 non compaiono nel… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-266: `sovrapposizione_372_1372.py`, il verificatore che confronta il cortile… | Sul corpus di main ritrova la baseline: 1 oggetto su 8 presente, 3 scarti su 3 (asse, torre nord, atrio). Passo in CI in testing, non bloccante; tolleranze pro… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | Il tavolo del DM: ricerca sugli strumenti della community (Foundry, Owlbear, Du… | Scelte di Jfs del 16/12: pagina minimale nostra (A), A+B in testing solo dopo A stabile, semplicità misurata in passi contro Foundry e Fantasy Grounds. YouTube… |
+| 2026-12-15 | PIANO-RIPRESA-ORCHESTRATA | R-264: le schede dei sei pregen di ARC-08 hanno incantesimi al giorno e CD (Har… | La carta di Harbek aveva 3 incantesimi oltre gli slot (Moderate ×3, Gravi ×2, Critiche ×2) e i domini Guerra del 19/11 superati; attacco +14 → +13, Potere Divi… |
+| 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo convertitori-settimanale, 5 aggiornamenti | ✅ Fusa da sola dopo la #897, su via del coordinatore, riallineata a main 7e478777 e con questa riga e la voce storica aggiunte sul ramo:… |
+| 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo pip-settimanale, 11 aggiornamenti | ✅ Fusa da sola, su via del coordinatore, con questa riga e la voce storica aggiunte sul ramo: `requirements.txt` (pyyaml 6.0.4, markdown-it-py 4.3.0),… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-261, gli attacchi naturali del mezzo-immondo si sommano a quelli della base | Il segugio infernale mezzo-immondo si verifica sugli attacchi: non verificabili 103 → 100 voci, violazioni 0 prima e dopo, schede RHoD invariate. I dadi del mo… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, `--serve-readme` guarda anche la coda dell'auto-merge | La prima prova del dispatch (corsa 48918646588) ha girato e ha ceduto a #867 in auto-merge: il lancio era sprecato. Ora `--serve-readme` esce 3 con una PR in a… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-260, il leone fantasma a 11 dadi vita: GS 8 per costruzione | Non verificabili 104 → 103 voci, violazioni 0 prima e dopo, schede RHoD invariate. La scheda passa da 9 a 11 DV (126 pf, BAB +8, Vol +8, tocco +11, CD 22) e il… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-256, il ruolo di Azarr Kul dichiarato nella scheda (regressione della #853: v… | Il ruolo del catalogo era indovinato dalle parole chiave dei primi 500 caratteri e la riga `ca-dettaglio` lo aveva spostato. Ora `**Role**: villain` è scritto… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-255, le voci della CA scritte in cinque schede del Bestiario e il lettore del… | Richiesta di Jfs dell'11/12 sui limiti del validatore, causa D. Le voci erano già nel corpo delle schede (Salvatore, Sonjak, Xal'thor, Conte Valerius) o nella… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-142, la PR del Visto aperta dall'azione Piano porta Chiude: sì e lo Stato | Il corpo della PR che il job `visto` apre non aveva «Chiude:» né il blocco Stato, e il controllo «Registro, README e nodo della PR» lo bocciava (visto su #833,… |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 446 voci, l'ultima MS-0446 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 461 voci, l'ultima MS-0461 del 2026-12-16 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
