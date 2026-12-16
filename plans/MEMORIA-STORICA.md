@@ -5481,3 +5481,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 · `ARC08-01-GUIDA-DM.md` §8 · `plans/PIANO-RIPRESA-ORCHESTRATA.md` R-264.
 - **Misura:** incantesimi oltre gli slot nella carta di Harbek, 3 → 0; schede giocatore senza riga Equipaggiamento, 6 → 0.
 - **Questioni aperte:** tabella del bardo di Nala (3.5 dà 3/4/4/2, la tabella PF1e del repo darebbe 5/5/3), livello d'incantatore di Dara (SRD: metà del ranger = 4; PF1e: 5 con 2/2), TS di Harbek e Nala (dipendono dalle tabelle private di Sacerdote delle Rune e Spia Maestra), CA e riduzione del danno di Giusto Potere (la carta dice 10/male, l'SRD 6/male a 12°), Tiro Multiplo a +15 non riscontrato, DMC di Yrsa 32 contro 30 calcolato dall'agente (da ricontrollare: l'agente ha dimenticato bonus di oggetti nei TS di Yrsa). Il rapporto del regolista ha sbagliato i TS di Yrsa (ignorava il mantello +3 e Volontà di Ferro): non si fida di quello senza ricalcolo.
+
+### MS-0457 · 2026-12-16 · R-266: il confronto fra il cortile del 372 e quello del 1372 diventa una misura
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-266
+- **Temi:** arc08 hammerfist 372 1372 mappe verificatore sovrapposizione
+- **Origine:** Jfs 16/12 (mappe del 1372 coerenti col 372); la riga del 16/12 in `plans/CHANGELOG.md`.
+- **Testo:** `qualita_mappe.py` e `collaudo_mappe.py` giudicano ogni mappa da sola e non vedono che il cortile del 1372 non riprende quello del 372. Il nuovo verificatore legge le ancore di M7-B e le confronta con 2A e H3-1. Baseline di main: 1 oggetto su 8 presente, asse porta-statua a 6 colonne (9 m), torre nord a 38 colonne dalla statua invece di 7, atrio a 3 colonne e largo 4 invece di 2. Le tolleranze (asse 1 colonna, torre nord 4, atrio 2 e 1) sono proposte e aspettano Jfs. Il test sul corpus fissa gli id dei rilievi, non i numeri: si aggiorna con il lotto L2.
+- **Trovato nel repo:** `scripts/sovrapposizione_372_1372.py` · `plans/sovrapposizione-372-1372.json` · `scripts/tests/test_sovrapposizione_372_1372.py` · `.github/workflows/ci.yml`.
+- **Misura:** oggetti presenti 1/8; scarti 3/3.
+- **Questioni aperte:** le tolleranze e il passaggio da testing a stable (R-129).
