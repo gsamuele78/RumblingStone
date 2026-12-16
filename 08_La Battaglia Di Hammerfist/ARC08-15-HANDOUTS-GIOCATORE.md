@@ -115,7 +115,7 @@
   Nascondersi contrapposto all'Osservare di chi parla).
 - **Talenti**: Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare)
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-- **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo).
+- **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 - **Componenti**: una perla da 100 mo (*identificare*)
 - **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri).
 
@@ -222,7 +222,9 @@ Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantat
 
 > **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
-Harbek prega ogni mattina gli incantesimi sotto. CD del tiro salvezza
+Harbek prega ogni mattina gli incantesimi sotto. **Al giorno**: 6 trucchetti,
+8 di 1°, 7 di 2°, 6 di 3°, 5 di 4°, 5 di 5°, 4 di 6°, di cui uno per livello di
+dominio (Protezione e Terra). CD del tiro salvezza
 **16 + livello** dell'incantesimo. Gli attacchi di contatto in mischia
 (*Ferire*, le cure su un non morto) si tirano a **+11**.
 **Conversione spontanea**: puoi sciogliere un incantesimo preparato che non sia di
@@ -481,7 +483,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > (SRD Power Attack); la scheda è PF1e: scelta del DM in attesa.
 > Yrsa è una Cavaliera di Pathfinder 1e: classe PF1e (era nel titolo del foglio).
 
-> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM `[INFERRED — Quali capacità dà la Spia Maestra a Nala a questo livello?; base: la classe non è nell'SRD]`. L'armatura «Senza Tracce» e il *Kit da Scasso Perfetto* sono tolti dalla scheda: nessuna regola SRD li descrive (esiste solo l'armatura *Silent Moves*) e Nala non ha Scassinare `[INFERRED — Che effetto ha l'armatura «Senza Tracce» e vale ancora il kit?; base: nome fuori dall'SRD]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
+> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM `[INFERRED — Quali capacità dà la Spia Maestra a Nala a questo livello?; base: la classe non è nell'SRD]`. L'armatura «Senza Tracce» è tolta dalla scheda (nessuna regola SRD la descrive; esiste solo l'armatura *Silent Moves*); il *Kit da Scasso Perfetto* è tornato `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
 
 > Schivare: nella CA di Borin, Dara e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
 
