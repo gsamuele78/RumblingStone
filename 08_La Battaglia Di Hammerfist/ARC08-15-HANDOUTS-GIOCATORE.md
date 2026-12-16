@@ -45,9 +45,10 @@
   Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0,
   Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico
+- **Talenti**: Attacco Poderoso, Incalzare, Arma Focalizzata (martello da guerra), Arma Specializzata (martello da guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento, Incalzare Potenziato
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una).
-- **Battaglia campale**: Combattere **+21**.
+- **Battaglia campale**: Combattere **+21**. Settore: il Cancello. Reparti: due di Guardia del Cancello (AU 11, DU 22, PFU 12 l'uno); il Giorno 1 hai davanti fino a 3 reparti nemici.
 
 ### HANDOUT 2 — DARA OCCHIOLESTO, *Morte dai Picchi*
 *Nana Ranger 8° / Esploratrice dei Picchi 4° — GS 12*
@@ -67,9 +68,10 @@
 - **Lingue**: Comune, Nanico, Gigante
 - **Cannocchiale**: quello che guardi si vede due volte più grande. Senza,
   le CD per contare l'orda dal crinale salgono di 10.
+- **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Schivare, Tiro Lontano, Tiro Rapido, Tiro Multiplo
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), cannocchiale.
-- **Battaglia campale**: Combattere **+19**, **+25** contro un reparto d'orchi.
+- **Battaglia campale**: Combattere **+19**, **+25** contro un reparto d'orchi. Settore: la Torre Ovest. Reparti: due di balestrieri (AU 9, DU 18, PFU 9 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici.
 
 ### HANDOUT 3 — HARBEK RUNAFORTE, *Custode dell'Ultima Runa*
 *Nano Chierico 9° / Sacerdote delle Rune 3° — GS 12*
@@ -85,12 +87,13 @@
   +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2,
   Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico, Terran
+- **Talenti**: Incantesimi Potenziati, Creare Oggetti Meravigliosi, Volontà di Ferro, Scacciare Extra, Incidere Rune [Private source — Forgotten Realms Campaign Setting]
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*).
 - **Componenti**: due dosi di polvere di diamante da 250 mo (*pelle di
   pietra*), un diamante da 5.000 mo (*rianimare morti*)
 - **Battaglia campale**: Combattere **+13**; i suoi incantesimi migliori sono
-  gesti a sé (carta dei poteri).
+  gesti a sé (carta dei poteri). Settore: le Mura. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 3 reparti nemici.
 
 ### HANDOUT 4 — NALA CANTAPIETRE, *Il Sorriso prima della Lama*
 *Nana Bardo 8° / Spia Maestra 4° — GS 12*
@@ -110,10 +113,11 @@
 - **Lingue**: Comune, Nanico, **Orchesco**, **Goblin**. Capisci gli ordini
   dell'orda entro 9 m (Ascoltare CD 15; se vuoi restare nascosta, anche
   Nascondersi contrapposto all'Osservare di chi parla).
+- **Talenti**: Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare)
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-- **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo).
+- **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 - **Componenti**: una perla da 100 mo (*identificare*)
-- **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri).
+- **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri). Settore: la Torre Est. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici. Sulla torre c'è una balista: ogni round tiri anche d20 + 10 contro la DU di un reparto nemico del tuo settore, con la tabella del rosso.
 
 ### HANDOUT 4a — RAGNHILD MANTOFERRO, *la Mano che Scrive il Fuoco*
 *Nana Maga Invocatrice 10° / Maestra del Sapere 3° — GS 13*
@@ -131,10 +135,11 @@
   (dungeon) +15, Ascoltare +1, Osservare +1
 - **Sapere** +10: come la conoscenza bardica, su leggende, persone e luoghi
 - **Lingue**: Comune, Nanico, Draconico, Gigante, Orchesco, Terran
+- **Talenti**: Scrivere Pergamene, Iniziativa Migliorata, Incantesimi Focalizzati (Invocazione), Abilità Focalizzata (Conoscenze arcane), Incantesimi Massimizzati, Incantesimi Potenziati, Creare Bacchette, Incantesimi Focalizzati Superiore (Invocazione), Incantesimi Rapidi
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 - **Battaglia campale**: Combattere **+5**; i suoi incantesimi migliori sono
-  gesti a sé (carta dei poteri).
+  gesti a sé (carta dei poteri). Settore e reparti: quelli di chi manca (Borin, Harbek o Nala), come nel libretto §1.
 
 ### HANDOUT 4b — YRSA PORTASTENDARDO, *lo Stendardo dei Novanta*
 *Nana Cavaliera 12°, Ordine del Drago — GS 12*
@@ -153,9 +158,10 @@
   Percepire Intenzioni +1, Sopravvivenza +1, Nascondersi −5, Muoversi
   Silenziosamente −5
 - **Lingue**: Comune, Nanico
+- **Talenti**: Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa (Furious Focus; non vale con lo scudo), Iniziativa Migliorata, Riflessi in Combattimento, Scudo Focalizzato, Muro di Scudi (Shield Wall), Difesa Coordinata (Coordinated Defense)
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una), lo stendardo. Il cavallo da guerra resta nelle stalle durante l'assedio.
-- **Battaglia campale**: Combattere **+23**.
+- **Battaglia campale**: Combattere **+23**. Settore e reparti: quelli di chi manca (Borin, Harbek o Nala), come nel libretto §1.
 
 ---
 
@@ -169,8 +175,11 @@
 > lanciano in più, senza costare il gesto, e nella battaglia campale valgono
 > solo dove l'ultima colonna lo dice. Un effetto su di te che dura 10 round o
 > più vale per il round di battaglia in cui lo lanci, insieme al gesto
-> Combattere; uno più corto non vale. Gli aiuti che durano tutto il giorno non
+> Combattere (se l'incantesimo è di 3° livello o più, lanciarlo è già il tuo
+> gesto: il bonus vale dal round dopo); uno più corto non vale. Gli aiuti che durano tutto il giorno non
 > si sommano fra loro: un reparto ne ha uno solo.
+> **Danni a un reparto nemico**: il DM tira il tiro salvezza del reparto, d20+4
+> contro la CD dell'incantesimo; se riesce, i PFU si dimezzano (per difetto).
 
 ### Carta di Borin — nessun incantesimo, tre colpi da ricordare
 
@@ -216,7 +225,9 @@ Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantat
 
 > **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
-Harbek prega ogni mattina gli incantesimi sotto. CD del tiro salvezza
+Harbek prega ogni mattina gli incantesimi sotto. **Al giorno**: 6 trucchetti,
+8 di 1°, 7 di 2°, 6 di 3°, 5 di 4°, 5 di 5°, 4 di 6°, di cui uno per livello di
+dominio (Protezione e Terra). CD del tiro salvezza
 **16 + livello** dell'incantesimo. Gli attacchi di contatto in mischia
 (*Ferire*, le cure su un non morto) si tirano a **+11**.
 **Conversione spontanea**: puoi sciogliere un incantesimo preparato che non sia di
@@ -229,7 +240,7 @@ dominio per lanciare al suo posto una *cura* di livello uguale o inferiore.
 | ***Barriera di Lame*** (6°) | fino a 66 m, dura 12 minuti | un muro di lame lungo fino a 72 m, o un anello di 9 m di raggio: chi lo attraversa prende **12d6** (in media 42; TS Riflessi CD 22, metà) | **1d4+1 PFU** a un reparto |
 | ***Pelle di Pietra*** (6°, dominio) | tocco, dura 120 minuti | riduzione del danno **10/adamantio** finché non ha assorbito 120 danni. Serve polvere di diamante da 250 mo | no |
 | ***Cura Ferite Leggere di Massa*** (5°) | fino a 16,5 m | cura **1d8+12** (in media 16,5) a 12 creature a non più di 9 m l'una dall'altra | **+1d4 PFU** a un reparto |
-| ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+16/+11**, danni **2d6+9**, CA 25, +24 pf (dalla Costituzione, non temporanei), riduzione del danno 10/male | Combattere +16 nel round di battaglia in cui lo lanci, insieme al gesto |
+| ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+14/+9**, danni **2d6+7**, CA 23, +12 pf (dalla Costituzione, non temporanei), riduzione del danno 6/male | lanciarlo è il tuo gesto del round (Incantesimo): in quel round non fai Combattere; dal round dopo, Combattere +14 |
 | ***Rianimare Morti*** (5°) | tocco | riporta in vita un morto da non più di 12 giorni; serve un diamante da 5.000 mo | no |
 | ***Muro di Pietra*** (5°, dominio) | fino a 66 m | un muro di roccia di 12 quadrati da 1,5 m (spesso 7,5 cm; ognuno ha 45 pf e durezza 8), che si salda alla pietra intorno: chiude una breccia nel muro della fortezza o un passaggio | no |
 | ***Colpo Infuocato*** (5°) | fino a 66 m | colonna di fuoco sacro di 3 m di raggio e 12 m d'altezza: **12d6** (in media 42; TS Riflessi CD 21, metà) | **1d4+1 PFU** a un reparto |
@@ -237,7 +248,7 @@ dominio per lanciare al suo posto una *cura* di livello uguale o inferiore.
 | ***Immunità agli Incantesimi*** (4°, dominio) | tocco, dura 120 minuti | il bersaglio ignora **3** incantesimi di 4° livello o meno, scelti da te | no |
 | ***Libertà di Movimento*** (4°) | tocco, dura 120 minuti | niente lotta, paralisi, ragnatele né rallentamenti | no |
 | ***Neutralizzare Veleno*** (4°) | tocco | toglie un veleno, o rende immuni per 120 minuti | no |
-| ***Potere Divino*** (4°) | su di te, dura 12 round | martello **+20/+15/+10**, danni **1d8+8**, +12 pf temporanei | Combattere +20 nel round di battaglia in cui lo lanci, insieme al gesto |
+| ***Potere Divino*** (4°) | su di te, dura 12 round | martello **+20/+15/+10**, danni **1d8+8**, +12 pf temporanei | lanciarlo è il tuo gesto del round (Incantesimo): in quel round non fai Combattere; dal round dopo, Combattere +20 |
 | ***Cura Ferite Gravi*** (3°) | tocco | cura **3d8+12** (in media 25,5) | no |
 | ***Preghiera*** (3°) | entro 12 m da te, dura 12 round | alleati **+1** a colpire, danni, TS e prove; nemici −1 | **+1** ai tuoi reparti per il giorno |
 | ***Dissolvi Magie*** (3°) | fino a 66 m | tira 1d20+10 contro 11 + livello dell'incantatore nemico | no |
@@ -271,7 +282,7 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
-| **Ispirare Coraggio** | 8 usi di musica al giorno, azione standard; dura finché canti e 5 round dopo | gli alleati che ti sentono hanno **+2** a colpire e ai danni, e ai TS contro paura e charme. Con il **Canto di Guerra Nanico** i nani alleati hanno **+3** invece di +2, per le stesse cose | **+1** ai tuoi reparti per il giorno; il Canto di Guerra Nanico non cambia niente |
+| **Ispirare Coraggio** | 8 usi di musica al giorno, azione standard; dura finché canti e 5 round dopo | gli alleati che ti sentono hanno **+2** a colpire e ai danni, e ai TS contro paura e charme. Con il **Canto di Guerra Nanico** i nani alleati hanno **+3** invece di +2, per le stesse cose | **+1** ai tuoi reparti per il giorno (un solo aiuto per il giorno: cantarlo dopo il primo round non serve); il Canto di Guerra Nanico non cambia niente, perché il +1 è lo stesso per tutti i reparti |
 | **Suggestione** (musica) | su una creatura affascinata; non conta fra i tuoi usi di musica | le fai fare una cosa ragionevole (TS Volontà CD 18) | no |
 | **Affascinare** (musica) | un uso, fino a 3 creature che ti sentono entro 27 m | restano fermi ad ascoltarti finché canti, al massimo 8 round; il TS Volontà ha come CD il risultato della tua prova di Intrattenere (d20 + 16) | nell'inganno dell'avanguardia, CD **18** |
 | **Attacco Furtivo** | contro chi è colto alla sprovvista o fiancheggiato | **+1d6** danni (in media 3,5) | no |
@@ -475,7 +486,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > (SRD Power Attack); la scheda è PF1e: scelta del DM in attesa.
 > Yrsa è una Cavaliera di Pathfinder 1e: classe PF1e (era nel titolo del foglio).
 
-> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM `[INFERRED — Quali capacità dà la Spia Maestra a Nala a questo livello?; base: la classe non è nell'SRD]`. L'armatura «Senza Tracce» e il *Kit da Scasso Perfetto* sono tolti dalla scheda: nessuna regola SRD li descrive (esiste solo l'armatura *Silent Moves*) e Nala non ha Scassinare `[INFERRED — Che effetto ha l'armatura «Senza Tracce» e vale ancora il kit?; base: nome fuori dall'SRD]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
+> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM `[INFERRED — Quali capacità dà la Spia Maestra a Nala a questo livello?; base: la classe non è nell'SRD]`. L'armatura «Senza Tracce» è tolta dalla scheda (nessuna regola SRD la descrive; esiste solo l'armatura *Silent Moves*); il *Kit da Scasso Perfetto* è tornato `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
 
 > Schivare: nella CA di Borin, Dara e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
 
