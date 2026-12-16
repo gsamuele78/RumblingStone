@@ -161,13 +161,9 @@ Ogni round il tuo eroe fa **una** di queste cose.
 livello non è un gesto: si lancia in più, perché un round di battaglia
 sono dieci round. Nella battaglia campale vale quello che dice la sua carta
 dei poteri, e quasi sempre non vale niente. Un effetto su di te che dura 10
-round o più e viene da un incantesimo del 3° livello o più (*potere divino*,
-*giusto potere*) è il tuo gesto Incantesimo del round: in quel round non fai
-Combattere, e il bonus vale dal round dopo
-`[CANONE — DM 2026-12-16, card «Potere Divino di Harbek» e «regola generale dal 3°»]`.
-Uno di 1° o 2° livello che dura 10 round o più vale per il round di battaglia
-in cui lo lanci, insieme al gesto Combattere. Uno che dura meno di 10 round
-(*postura difensiva*) nella battaglia campale non vale.
+round o più (*potere divino*, *giusto potere*) vale per il round
+di battaglia in cui lo lanci, insieme al gesto Combattere. Uno che dura meno
+di 10 round (*postura difensiva*) nella battaglia campale non vale.
 
 **L'eroe ferito.** Quando un tuo bianco manca di 11 o più, il colpo arriva
 anche al tuo eroe: **3d6 danni** veri sulla sua scheda, e nel round dopo il

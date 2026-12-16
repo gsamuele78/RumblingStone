@@ -5482,7 +5482,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** incantesimi oltre gli slot nella carta di Harbek, 3 → 0; schede giocatore senza riga Equipaggiamento, 6 → 0.
 - **Questioni aperte:** tabella del bardo di Nala (3.5 dà 3/4/4/2, la tabella PF1e del repo darebbe 5/5/3), livello d'incantatore di Dara (SRD: metà del ranger = 4; PF1e: 5 con 2/2), TS di Harbek e Nala (dipendono dalle tabelle private di Sacerdote delle Rune e Spia Maestra), CA e riduzione del danno di Giusto Potere (la carta dice 10/male, l'SRD 6/male a 12°), Tiro Multiplo a +15 non riscontrato, DMC di Yrsa 32 contro 30 calcolato dall'agente (da ricontrollare: l'agente ha dimenticato bonus di oggetti nei TS di Yrsa). Il rapporto del regolista ha sbagliato i TS di Yrsa (ignorava il mantello +3 e Volontà di Ferro): non si fida di quello senza ricalcolo.
 
-### MS-0456 · 2026-12-16 · R-264: il libretto e MS-0343 dicono i numeri SRD di Giusto Potere e il gesto dal 3°
+### MS-0456 · 2026-12-16 · R-264: Potere Divino e Giusto Potere valgono insieme al gesto, e MS-0343 è corretta sui numeri SRD
 
 - **Data:** 2026-12-16
 - **PR:** —
@@ -5490,7 +5490,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-264
 - **Temi:** pregen arc-08 giusto-potere potere-divino libretto gesto srd
 - **Origine:** Jfs sulle card del 16/12 («Potere Divino di Harbek: lanciarlo costa il gesto del round?», «La regola del gesto vale per ogni incantesimo di 3° o più?»), dopo il giro playtester sui sei PDF stampati.
-- **Testo:** Il libretto ARC08-18 §5 diceva che *potere divino* e *giusto potere* valgono per il round in cui si lanciano «insieme al gesto Combattere»; la scelta di Jfs è la regola generale dal 3°: lanciarli è il gesto Incantesimo, il bonus vale dal round dopo. Il testo del libretto è allineato alle carte dei poteri (#900, #903). MS-0343 dava Giusto Potere a +16/+11, 2d6+9, +24 pf, RD 10/male: la SRD 3.5 (Righteous Might) dà For +4, Cos +2, armatura naturale +2 e RD 3/male che a 12° diventa 6/male, quindi +14/+9, 2d6+7, CA 23, +12 pf, RD 6/male. La riga di MS-0343 porta una nota di correzione; il criterio di R-179 era già stato invertito.
-- **Decisioni:** il canone resta quello scelto da Jfs il 15 e 16/12; il testo vecchio del libretto è superato.
-- **Verifica:** nessun numero di Giusto Potere in ARC08-18 né in ARC08-02 (solo la regola del gesto); `grep -c "10/male"` nell'handout = 0.
+- **Testo:** Il libretto ARC08-18 §5 dice che *potere divino* e *giusto potere* valgono per il round in cui si lanciano «insieme al gesto Combattere». Jfs aveva scelto prima la regola generale dal 3° (lanciarli è il gesto Incantesimo); sulla card del 16/12, che rimetteva la domanda dopo una premessa mia sbagliata sul libretto, ha scelto «Insieme al gesto (come il libretto)». Le carte e l'introduzione di ARC08-15 tornano a quel testo (#900 e #903 avevano la regola del gesto). MS-0343 dava Giusto Potere a +16/+11, 2d6+9, +24 pf, RD 10/male: la SRD 3.5 (Righteous Might) dà For +4, Cos +2, armatura naturale +2 e RD 3/male che a 12° diventa 6/male, quindi +14/+9, 2d6+7, CA 23, +12 pf, RD 6/male. La riga di MS-0343 porta una nota di correzione; il criterio di R-179 era già stato invertito.
+- **Decisioni:** vale il testo del libretto (insieme al gesto Combattere); la regola del gesto dal 3° scritta nelle carte il 16/12 mattina è superata dalla card delle 11:09.
+- **Verifica:** `grep -c "in quel round non fai Combattere"` nell'handout = 0; `grep -c "10/male"` = 0.
 - **Questioni aperte:** TS di Dara e BAB di Nala restano su card (classi non SRD).
