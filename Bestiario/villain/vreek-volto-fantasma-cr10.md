@@ -25,6 +25,8 @@ voci:
 fonte: ricostruzione del repo su SRD 3.5 e archetipo Avanzato PF1e, 2026-11-09
 ```
 
+> Requisito speciale (Assassino): ha ucciso qualcuno con l'unico scopo di entrare tra gli assassini (requisito speciale dell'Assassino, SRD 3.5) `[INFERRED — Chi uccise Vreek per entrare?; base: l'SRD chiede un omicidio per ogni assassino, la scheda non lo racconta]`
+
 **Iniziativa** +11 · **Sensi** scurovisione 18 m; Ascoltare +13, Osservare +13
 
 **Difesa** CA 23 (+5 giaco di maglia in mithral +1, +6 Des, il massimo che il giaco lascia, +2 naturale dall'archetipo Avanzato), contatto 16, colto alla sprovvista 17 ma conserva la Des (schivare prodigioso migliorato) · **pf 70** (9d6+36: primo dado al massimo, gli altri alla media) · TS Temp +6, Rifl +15, Vol +3; +1 contro i veleni · eludere · percepire trappole +2 · **Debolezze** sensibilità alla luce (abbagliato in piena luce solare o in *luce diurna*)
@@ -47,6 +49,8 @@ fonte: ricostruzione del repo su SRD 3.5 e archetipo Avanzato PF1e, 2026-11-09
 
 Benchmark: PF T1-1 riga 10 (CA 24, pf 130, attacco +18, danno 45, CD 18): CA 23 pari / pf 70 sotto / attacco +14 sotto / danno con attacco furtivo su due colpi ≈ 2 × (1d4+6+5d6) ≈ 60 sopra / CD 15 sotto, ma l'attacco mortale uccide. È un sicario: vale il suo GS solo se apre lui il combattimento.
 Combinazioni ed EL: da solo EL 10; con 4 Assassini Spettrali [DA SCRIVERE — scheda degli Assassini Spettrali; nella chat Gemini sono 20 orchi ladri] EL 12 circa.
+
+> Equipaggiamento sopra la tabella: scelta del DM (card dell'11/12/2026, «Calcolo e dichiaro»). Vale almeno 26.704 mo (16.000 + 4.000 + 2.100 + 4.604) contro i 12.000 della Tabella 4-23 del DMG 3.5 per il livello effettivo 9; il GS resta 10 e nessun numero cambia.
 
 **Versioni**
 - *Gemini* (chat «Branch of Sistema Combattimento Massa D&D 3.5», 2025-09-28): Ladro 7 / Assassino 2, GS 9, For 16, Des 22, Cos 14, Int 14, CA 21, pf 72 (9d6+36), due pugnali corti +2 +12/+12 (1d4+4 e 1d4+2), attacco furtivo +5d6, attacco mortale CD 16, incantesimi 2/1 con *invisibilità* e *passo veloce* di 2° livello. **I conti non tornano**: 72 pf con 9d6 chiedono Cos 18; la CD dell'attacco mortale con Int 14 è 14; un assassino di 2° livello non ha incantesimi di 2° livello, e *invisibilità* per l'assassino è di 2° livello.
