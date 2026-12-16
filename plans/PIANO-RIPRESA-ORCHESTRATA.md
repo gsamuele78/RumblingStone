@@ -889,6 +889,12 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Resp: thread «Chiusura piano…» con `autore-documenti`; collaudo di `session end` con `sincronizzatore-giocato` · Dip: — · Dal: 2026-11-30 · Fonte: audit 30/11 §2 e §4 punto 5
   - Chiusura: i piani sono ✅ in INDEX con la prova, e `session end` collaudato sulla serata del 30/11.
   - Misura: `grep -c "✅" plans/INDEX.md` sale dei quattro piani.
+  - Stato 2026-12-09: 3 piani su 4 chiusi (RENDER-MAPPE, IMPORT-ULTRACLEAR, AUDIT-SCRIPTS, con la prova in testa a ciascuno, MS-0450). Resta AUTOMAZIONE-STATO-SESSIONI: il collaudo di `session end` aspetta la card di Jfs, e l'ultima sessione sul ramo di gruppo è la 6 del 20/11, niente del 30/11. Jfs, 10/12: il collaudo si fa alla fine della prossima sessione giocata, e solo allora AUTOMAZIONE passa a ✅.
+  - Criteri:
+    - [x] RENDER-MAPPE è ✅ in INDEX con la prova · `grep -c "RENDER-MAPPE.*✅ completo" plans/INDEX.md`
+    - [x] IMPORT-ULTRACLEAR è ✅ in INDEX con la prova · `grep -c "IMPORT-ULTRACLEAR.*✅ completo" plans/INDEX.md`
+    - [x] AUDIT-SCRIPTS è ✅ in INDEX con la prova · `grep -c "AUDIT-SCRIPTS.*✅ completo" plans/INDEX.md`
+    - [ ] AUTOMAZIONE-STATO-SESSIONI è ✅ dopo il collaudo di `session end` su una sessione vera · `grep -c "AUTOMAZIONE-STATO-SESSIONI.*✅ completo" plans/INDEX.md`
 
 - [ ] **R-073** Coda di chiusura dei piani rimasti: REVISIONE-TRASVERSALE (T10-h aspetta il DM), MASTER-DEF (INVENTARIO-GEMINI e AVVENTURE-COMMUNITY), LEVEL-DESIGN (C2 sul Torrione prima di ARC-08), BOX-DI-LUOGO, STANDALONE-GIARDINO
   - Padre: F · Milestone: continuo
@@ -982,8 +988,9 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
     - [x] audit del README con le fonti lette · `python3 scripts/validate_docs.py --sorgenti`
     - [x] CONTRIBUTING.md e SECURITY.md alla radice, scelta di Jfs
     - [x] badge del README solo dinamici, scelta di Jfs
-    - [ ] primo passo del taglio: «Il lavoro rimasto» fuori dal README
-    - [ ] secondo passo del taglio: «La campagna» fuori dal README, tetto di righe abbassato
+    - [x] primo passo del taglio: «Il lavoro rimasto» fuori dal README, nel cruscotto `docs/reference/LAVORO-RIMASTO.md`
+    - [x] secondo passo del taglio: gli archi, i personaggi e i PNG fuori dal README, in `docs/reference/LA-CAMPAGNA.md` (il controllo `documentazione_allineata.py` legge anche quella pagina), tetto di righe abbassato a 228
+    - [x] un lettore a freddo trova in due minuti come si avvia una sessione, dove si decide e che cosa sono le milestone (quinto giro del 2026-12-10, testa 190916b3: passa; i primi quattro avevano dato «non passa», con i difetti corretti)
 
 - [ ] **R-083** Diagrammi Mermaid che spiegano il funzionamento: contesto e contenitori del repo (C4 livelli 1 e 2), flusso di una sessione (`dm.py`, stato, ramo di gruppo), catena degli agenti e dei cancelli, canali della piattaforma (unstable, testing, stable)
   - Padre: H · Milestone: v1.5.0
@@ -1274,6 +1281,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 11 · Canale: unstable · Resp: `piattaforma` con `sviluppatore`, ok di Jfs su card per l'installazione dell'App · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:16, 13:26, 13:30) · Budget: 60 · Milestone: continuo
   - Chiusura: EarlRagnar78/Rumblingstone, account di Jfs, tiene solo l'ultima release stable; gsamuele78 tiene tutto lo sviluppo e tutte le release, e in caso di conflitto vince gsamuele78. A ogni release stable un job apre su EarlRagnar78 una PR il cui albero è quello del tag, costruito come un commit sopra il main di EarlRagnar78 (fast-forward, senza conflitti), con merge automatico. Prima della prima PR il job crea su EarlRagnar78 il ramo `archivio/pre-allineamento` dal suo `main`, se non esiste già (i suoi 15 commit e il suo stato restano lì; i 1.254 commit di gsamuele78 non si spostano), poi si misura la divergenza (commit avanti e indietro, storia in comune) e la PR dichiara in anticipo i file che sovrascrive; il job rifiuta di partire se il tag contiene dati personali (stesso controllo del repo pubblico). Servono: l'App installata su EarlRagnar78/Rumblingstone con Contents e Pull requests in scrittura, un ruleset con i controlli minimi e l'auto-merge acceso in Settings, General; i passi stanno in una card di Jfs con l'opzione consigliata. ADR-0162 scrive la regola e la nota `fork-e-upstream` della memoria si aggiorna.
   - Misura: `gh api repos/EarlRagnar78/Rumblingstone/compare/main...<tag>` (con il token dell'App) dà `behind_by` 0 dopo l'allineamento; `grep -c "EarlRagnar78" .github/workflows/*.yml` trova il job.
+  - Stato 2026-12-07: la distribuzione automatica è provata sulla v1.1.2 (Release run 47714938228, poi «Distribuzione (allineamento a EarlRagnar78)» run 47717368241 a evento `workflow_run`, verde): main e tag v1.1.2 di EarlRagnar78 sono 4218016d, e `allineamento/v1.1.2` è 74ae33ea. Il cancello degli indirizzi gira in CI sull'albero committato (#708, 13a494e8) e le #705 e #706 sono chiuse con rimando alla #707 e alla #708. Resta aperto il solo criterio sulla Release lassù; il Visto aspetta R-127.
   - Stato 2026-12-06: criterio chiuso, Visto in attesa di R-127. Il run vero del 6/12 (47611221533, tag v1.1.0, `dry_run` false) ha creato `archivio/pre-allineamento` sul vecchio main 59ff922, scritto `allineamento/v1.1.0` e aperto la PR 38 con auto-merge; è entrata il 6/12 alle 05:08 UTC (370e7774), con lo stesso albero del ramo (591541d5). Sul fork non è stato scritto niente. Resta non provato il ramo automatico `workflow_run` su una release vera, che dipende dalla variabile `DISTRIB_ABILITATA` e dall'environment `piano` senza approvatore (MS-0350). Il Visto non si scrive finché R-127 non è `[x]`: `--visto R-138 690 fd4cec41` risponde «in attesa di R-127».
   - Stato 2026-12-05: aperto. Il codice (`scripts/distribuzione_allinea.py`), i test e il workflow `distribuzione-allinea.yml` sono nella PR; la #668 è su main; il primo run a secco sulla v1.1.0 si è fermato su `git rm --cached` e la correzione è nella PR seguente (MS-0338). Il sì di Jfs del 5/12 c'è, con il vincolo di scrivere solo su EarlRagnar78 (addendum di ADR-0162). Dopo la revisione di Sourcery e quella di correttezza e sicurezza i test sono 47; restano da verificare su GitHub l'installazione della seconda App e i rami dell'environment `piano` (addendum di ADR-0162). Il nodo si chiude con il `Visto` dopo il primo allineamento riuscito, quando `behind_by` vale 0.
   - Criteri:
@@ -1281,7 +1289,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il workflow nomina la destinazione e non scrive su gsamuele78 · `grep -c "contents: read" .github/workflows/distribuzione-allinea.yml`
     - [x] lo strumento è nel manifest · `python3 scripts/tools_manifest.py --check`
     - [x] la v1.1.0 è allineata su EarlRagnar78 (`behind_by` 0, dopo il merge e il via del coordinatore) · PR 38 di EarlRagnar78/Rumblingstone unita il 2026-12-06 05:08 UTC (370e7774); `git diff --name-only v1.1.0 370e7774` elenca solo file di `.github/`, che lassù restano suoi
-    - [ ] su EarlRagnar78 ci sono il tag e la Release della v1.1.0, creati dopo l'unione (prova: dopo il rilancio a mano, `git ls-remote --tags` di EarlRagnar78 elenca v1.1.0; il test `-k Pubblica` prova solo il codice)
+    - [ ] su EarlRagnar78 ci sono il tag e la Release dell'ultima stable (oggi v1.1.2), creati dopo l'unione (prova: `git ls-remote --tags https://github.com/EarlRagnar78/Rumblingstone.git` elenca il tag e la Release esiste, vista con il token dell'App; il test `-k Pubblica` prova solo il codice). Il tag c'è: v1.1.2 = 4218016d, scritto dal ramo `workflow_run` il 7/12 (run 47717368241). La Release lassù non si legge da una sessione senza l'accesso al repo. La v1.1.0 non serve più: il job allinea l'ultima stable, e v1.1.0 e v1.1.1 lassù non esistono
 
 - [ ] **R-139** Ogni richiesta nuova entra nel piano da sola: `piano_ripresa.py --colloca`
   - Padre: I · Ordine: 13 · Canale: unstable · Resp: `sviluppatore` · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:42) · Budget: 50 · Milestone: continuo
