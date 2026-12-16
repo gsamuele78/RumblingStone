@@ -48,7 +48,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | e prendono 12d6, metà col Riflessi | 22 |
 | SCENA 4 | allora tirano Volontà | 15 |
 | SCENA 4 | Coro della Montagna (terremoto sulla roccia | 22 |
-| SCENA 5 | spezzarla serve una prova di Forza | 35 |
+| SCENA 5 | la prova di Forza è | 35 |
 | SCENA 5 | chi non è nano, 4d8, Riflessi | 14 |
 | SCENA 5 | Cercare e Disattivare Congegni | 28 |
 | SCENA 5 | alla parete della cantina tira Ascoltare | 15 |

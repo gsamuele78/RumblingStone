@@ -676,7 +676,7 @@ reparti, non ai gesti.
 |---|---|
 | un reparto nanico distrutto | −1 |
 | un settore cede | −2 |
-| la riserva entra nel settore caduto `[CANONE — DM 2026-11-08, MASTER-DEF D6, la riserva a +2]`; non il reparto mandato nelle gallerie (Scena 5, «Scendere o restare», nota 4) | +2 |
+| la riserva entra nel settore caduto `[CANONE — DM 2026-11-08, MASTER-DEF D6, la riserva a +2]`; non il reparto mandato nelle gallerie (Scena 5, «Scendere o restare», nota 5) | +2 |
 | un comandante nemico fugge | +2 |
 | un comandante nemico è abbattuto `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]` | +2, al posto del +2 della fuga, non in più |
 | un giorno senza brecce | +1, la notte |
@@ -1947,14 +1947,14 @@ decidere dentro la notte non conta.
 
 - **Le misure, in un blocco solo.** Le mappe delle gallerie si rifanno:
   mappa in arrivo (R-268). Nel resto della scena le gallerie si chiamano per
-  nome (la frattura, il G1, il pozzo centrale, il G2, il punto debole, la
+  nome (la frattura, lo Zeth-A, il pozzo centrale, lo Zeth-B, il punto debole, la
   giunzione, la camera Ovest e la camera Est); le coordinate, le distanze e
   le quote che davano le griglie vecchie stanno solo qui
-  `[INFERRED — Le coordinate, le distanze e le quote delle gallerie restano queste quando le griglie sono rifatte?; base: griglie da rifare, R-268. Le griglie vecchie davano: la frattura all'estremo ovest del G1 (A4); il pozzo centrale fra G1 e G2 (AI24 sul G1, AI1 sul G2); il punto debole con la runa sul G2 (AO10), la runa attiva dalla colonna AJ verso est; le sentinelle sul G2 (AC11), a 18 m dal punto debole; la giunzione con la M7-E all'estremo ovest del G2 (B11-F12); 48 m di ramo antico, crollato a tratti, fra il punto sotto ogni torre e il pozzo centrale; i due gruppi a una settantina di metri l'uno dall'altro; i puntelli a 7,5-10,5 m dal gruppo sotto la Torre Ovest e a 10,5-15 m sotto la Est; chi entra nella camera, a 6-9 m dal gruppo sotto la Ovest e a 9-12 m sotto la Est. Le quote: il G2 alla quota del livello −2 della M7-S, il G1 sopra il G2, nessun metro scritto in una fonte; il G3 era il livello delle camere di mina, sotto il G2, e con la posizione scelta dal DM (sotto, «La camera di mina») le camere stanno invece subito sotto le fondamenta, sopra il G1]`.
+  `[INFERRED — Le coordinate, le distanze e le quote delle gallerie restano queste quando le griglie sono rifatte?; base: griglie da rifare, R-268. Le griglie vecchie davano: la frattura all'estremo ovest dello Zeth-A (A4); il pozzo centrale fra Zeth-A e Zeth-B (AI24 sullo Zeth-A, AI1 sullo Zeth-B); il punto debole con la runa sullo Zeth-B (AO10), a est del pozzo, la runa attiva dalla colonna AJ verso est (oggi il punto debole è la giunzione, sotto, «Il punto debole di Zeth»); le sentinelle sullo Zeth-B (AC11); la giunzione con la M7-E all'estremo ovest dello Zeth-B (B11-F12); 48 m di ramo antico, crollato a tratti, fra il punto sotto ogni torre e il pozzo centrale; i due gruppi a una settantina di metri l'uno dall'altro; i puntelli a 7,5-10,5 m dal gruppo sotto la Torre Ovest e a 10,5-15 m sotto la Est; chi entra nella camera, a 6-9 m dal gruppo sotto la Ovest e a 9-12 m sotto la Est. Le quote: lo Zeth-B alla quota del livello −2 della M7-S, lo Zeth-A sopra lo Zeth-B, nessun metro scritto in una fonte; il G3 delle griglie vecchie era il livello delle camere di mina, sotto lo Zeth-B, e con la posizione scelta dal DM (sotto, «La camera di mina») le camere stanno invece subito sotto le fondamenta, sopra lo Zeth-A]`.
 - **La camera di mina.** Sotto ogni torre i guastatori hanno scavato una
   camera subito sotto le fondamenta: la **camera Ovest** e la **camera
   Est**. Ci sono arrivati dal basso, per un ramo che i nani aprirono dopo il
-  372, quando vennero le torri, e che sale dal G1 fino alle fondamenta; in
+  372, quando vennero le torri, e che sale dallo Zeth-A fino alle fondamenta; in
   cima l'hanno allargato e retto coi puntelli. Il gruppo di ogni torre scava
   nella galleria pochi passi fuori dalla sua camera. I tratti di Zeth stanno
   più in basso
@@ -1962,11 +1962,11 @@ decidere dentro la notte non conta.
 - **Da dove entrano: un ingresso solo.** Da una frattura naturale nella
   roccia, sul fianco nord-ovest della montagna, sotto uno sfiato di drenaggio
   che i nani hanno murato da secoli; gli incursori l'hanno allargata a colpi
-  di piccone. È l'ingresso del G1, l'unico da fuori, ed è da lì che scappa
+  di piccone. È l'ingresso dello Zeth-A, l'unico da fuori, ed è da lì che scappa
   chi fugge
   `[INFERRED — Su quale tratto del fianco nord-ovest sta la frattura?; base: la scelta di Jfs del 2026-12-16 fissa la frattura sotto uno sfiato murato sul fianco NO, allargata dagli incursori, e lascia aperto il punto; mappa in arrivo (R-268)]`.
   Il Cuore non è un ingresso: nel Cuore non c'è nessuna bocca; l'unico
-  legame è la via della ritirata (la M7-E) fino alla giunzione del G2.
+  legame è la via della ritirata (la M7-E) fino alla giunzione dello Zeth-B.
 - **Dove scendono i pregen: le cantine sono delle torri.** Nella cantina di
   ogni torre una scala vecchia, murata a secco, scende diritta nella camera
   di mina: è il pozzo da cui i nani scavarono il ramo, murato quando il
@@ -1976,26 +1976,27 @@ decidere dentro la notte non conta.
   resta uno, la frattura, e i pregen scendono dalle cantine
   `[CANONE — DM 2026-12-16, card «posizione della camera di mina»]`.
 - **I livelli.** Sotto le camere i tratti di Zeth stanno su due livelli,
-  dall'alto **G1** e **G2**; sul tavolo si chiamano così, e mai «−1, −2»,
-  che sono i livelli della M7-S di ARC-07. Il G2 sta alla quota del livello
-  −2 della M7-S: la sua galleria principale è un tratto della rete di Zeth
-  rimasto intero, e all'estremo ovest entra in piano nella galleria maestra
-  della M7-E, alla giunzione. Sul G1 corrono i rami antichi di Zeth che
+  dall'alto **Zeth-A** e **Zeth-B**; sul tavolo si chiamano così, e mai «−1, −2»,
+  che sono i livelli della M7-S di ARC-07, né G1 e G2, che sono i bastioni
+  sopra il cancello (le griglie vecchie le chiamavano G1, G2 e G3). Lo Zeth-B
+  sta alla quota del livello −2 della M7-S: la sua galleria principale è un
+  tratto della rete di Zeth rimasto intero, e all'estremo ovest arriva in
+  piano alla galleria maestra della M7-E, alla giunzione, chiusa dalla parete
+  del punto debole (sotto). Sullo Zeth-A corrono i rami antichi di Zeth che
   passano dove poi sorsero le torri, crollati a tratti. Il pozzo centrale
-  scende dal G1 al G2. I rami che salgono dal G1 alle camere li aprirono i
+  scende dallo Zeth-A allo Zeth-B. I rami che salgono dallo Zeth-A alle camere li aprirono i
   nani, dopo il 372
-  `[INFERRED — Quali tratti sono di Zeth e quali nanici?; base: la scelta di Jfs del 2026-12-16 (rete mista: gallerie di Zeth dimenticate e in parte crollate, più rami nanici nuovi verso le fondamenta); D46, le torri vengono dopo il 372; le griglie vecchie chiamavano «antichi» i rami del G1 e la galleria del G2]`.
+  `[INFERRED — Quali tratti sono di Zeth e quali nanici?; base: la scelta di Jfs del 2026-12-16 (rete mista: gallerie di Zeth dimenticate e in parte crollate, più rami nanici nuovi verso le fondamenta); D46, le torri vengono dopo il 372; le griglie vecchie chiamavano «antichi» i rami dello Zeth-A e la galleria dello Zeth-B]`.
 - **La strada.**
 
   | Da | A | Come |
   |---|---|---|
   | la cantina della torre | la camera di mina | la scala murata, diritta: si sbuca fra i puntelli, col gruppo pochi passi fuori |
-  | la camera | il G1 | il ramo nanico, in discesa, allargato dai guastatori |
-  | il punto sotto la torre, sul G1 | il pozzo centrale | il ramo antico, crollato a tratti: i calcinacci sono terreno difficile |
-  | il G1 | il G2 | il pozzo centrale, stretto, coi gradini nella pietra |
-  | il G2, verso ovest | la giunzione con la M7-E | la galleria principale, davanti alle sentinelle |
-  | il G2, verso est | il punto debole | la galleria principale, fino alla runa |
-  | il G1, verso ovest | la frattura | il ramo antico fino in fondo |
+  | la camera | lo Zeth-A | il ramo nanico, in discesa, allargato dai guastatori |
+  | il punto sotto la torre, sullo Zeth-A | il pozzo centrale | il ramo antico, crollato a tratti: i calcinacci sono terreno difficile |
+  | lo Zeth-A | lo Zeth-B | il pozzo centrale, stretto, coi gradini nella pietra |
+  | lo Zeth-B, verso ovest | la giunzione con la M7-E, cioè il punto debole | la galleria principale, davanti alle sentinelle, fino alla parete con la runa; di là, solo aprendo la parete |
+  | lo Zeth-A, verso ovest | la frattura | il ramo antico fino in fondo |
 
 - **La galleria.** Le gallerie, i rami e le camere sono larghi **due
   quadretti** (3 m); il pozzo centrale e la scala delle cantine **un
@@ -2009,19 +2010,27 @@ decidere dentro la notte non conta.
 - **La ritirata del Re non si tocca.** La via della Scena 7 (il tunnel della
   statua, la M7-E, la M7-F, la 3Y, la 3Z, il Cuore) è intera: i crolli stanno
   solo sui rami verso le torri.
-- **Il punto debole di Zeth.** Sul G2, nella parete nord della galleria
-  principale, a est del pozzo centrale, c'è l'unico tratto di parete
-  sottile: dietro passa un altro tratto della galleria del 372, verso la
-  M7-E. Zeth lo segnò con una runa. Per spezzarla serve una prova di Forza
-  **CD 35** (durezza 8, 90 pf), e chi la spezza apre un passaggio corto verso
-  la M7-E, e da lì verso il Cuore
-  `[INFERRED — Che difficoltà ha la parete del punto debole? La proposta è quella di un muro in muratura dell'SRD spesso 30 cm; base: la griglia vecchia del G2, «parete sottile con la runa incisa; spezzarla apre la parete», senza un numero; SRD, Walls]`.
+- **Il punto debole di Zeth è la giunzione.** Dove la galleria principale
+  dello Zeth-B arriva alla galleria maestra della M7-E, Zeth lasciò una
+  parete sottile, l'unica della rete, e la segnò con una runa. È la sola via
+  dalle gallerie della Scena 5 al Cuore: aperta la parete, si è nella M7-E,
+  e da lì sulla via della ritirata. Col d20 non la spezza nessuno: la prova
+  di Forza è **CD 35**, e il più forte dei pregen, Borin, arriva al più a +9
+  con la *forza del toro*. Si apre in altri modi:
+  - **a colpi**: durezza 8, 90 pf, e chi colpisce sottrae la durezza da ogni
+    colpo `[SRD: Attack an Object]`. È lavoro di qualche round, e fa rumore:
+    le sentinelle sono lì;
+  - con la ***disintegrazione*** di Ragnhild, che contro un oggetto ne toglie
+    un cubo di 3 m di lato senza tiro salvezza `[SRD: Disintegrate]`;
+  - con lo ***scolpire pietra*** di Harbek, che apre un varco nei 30 cm di
+    parete `[SRD: Stone Shape]`.
+  `[INFERRED — Che parete è il punto debole, e il punto debole è la giunzione? La proposta: un muro in muratura dell'SRD spesso 30 cm (durezza 8, 90 pf, la prova di Forza qui sopra), che nessun pregen sfonda col d20 e tutti aprono a colpi o con un incantesimo; base: la griglia vecchia dello Zeth-B, «parete sottile con la runa incisa; spezzarla apre la parete», senza un numero, che la metteva a est del pozzo (AO10) e lasciava la giunzione aperta; SRD, Walls; il rilievo del lettore a freddo del 2026-12-16, una sola via al Cuore; la scelta di farne la giunzione è del correttore]`.
 - **La runa.** È un glifo di interdizione di Zeth, come le altre rune del
   1372: scatta su chi non è nano, 4d8, Riflessi **CD 14** dimezza; Cercare e
   Disattivare Congegni **CD 28** `[CANONE — DM 2026-10-08, D48 (b)]`. Vale per
-  chi passa sulla galleria principale del G2 a est del pozzo centrale.
+  chi tocca la parete della giunzione o le passa davanti.
   Stanotte è già scattata, su un guastatore del gruppo della Torre Est che
-  cercava di là la strada per la sua torre. Non lo ha ucciso: 4d8 fanno al
+  cercava di là una strada verso la fortezza. Non lo ha ucciso: 4d8 fanno al
   più 32, e un hobgoblin di 26 pf muore a −10 `[SRD: Dying]`. Lo ha ustionato,
   e i suoi lo hanno trascinato via, verso la frattura. Ai piedi della parete
   restano la pietra annerita, un piccone e la scia nella polvere, e la
@@ -2032,7 +2041,7 @@ decidere dentro la notte non conta.
   Sui nani non scatta: i sei pregen sono nani, e non li toccherebbe nemmeno se
   fosse carica. Le altre rune, in file sulle pareti, sono scrittura e non
   glifi `[INFERRED — Sulle gallerie della Scena 5 l'unico glifo è quello del punto debole?; base: D48 (b) dice «un'esplosione per runa», e un tratto coperto di glifi avrebbe fermato i guastatori prima delle torri; la Scena 5 vuole le rune in file come materia della trascrizione (sotto)]`.
-- **Le sentinelle.** Due hobgoblin guastatori stanno sul G2, nella galleria
+- **Le sentinelle.** Due hobgoblin guastatori stanno sullo Zeth-B, nella galleria
   principale, fra il pozzo centrale e la giunzione con la M7-E: è da lì che
   possono arrivare i nani, e da lì vedono il punto debole, al limite della
   scurovisione. Non scavano, e non hanno il −5 di chi scava. Numeri in
@@ -2057,7 +2066,12 @@ testo; dava ai tre livelli delle quote in metri che nessuna fonte scrive
 (INFERRED, base: la nota della cornice di quelle mappe), diceva il G2
 «livello −2 della M7-E», e faceva uccidere dalla runa un hobgoblin in più dei
 tre di A.12. Le marche INFERRED di allora sono nel primo punto dei Dati per
-il DM (le coordinate), in «La camera di mina» (la geometria) e in «La runa».*
+il DM (le coordinate), in «La camera di mina» (la geometria) e in «La runa».
+Fino alla correzione del 2026-12-16 dopo il lettore a freddo i livelli si
+chiamavano G1 e G2, come i bastioni sopra il cancello; il punto debole stava
+nella parete nord dello Zeth-B, a est del pozzo centrale, si spezzava con
+Forza CD 35 e apriva una seconda strada verso la M7-E e il Cuore, mentre la
+giunzione era aperta.*
 <!-- /storico -->
 
 **Comparse**
@@ -2110,10 +2124,10 @@ il DM (le coordinate), in «La camera di mina» (la geometria) e in «La runa».
 ##### 🔍 Nodo d'indizio — la runa
 
 - **La runa tiepida** <!-- indizio C1 -->. È una sola, e sta nelle gallerie,
-  non in cantina: sul G2, nella parete del punto debole di Zeth. La trova
-  chi scende oltre le camere e passa per la galleria principale del G2 a est
-  del pozzo centrale: chi insegue un guastatore in fuga, o cerca la strada
-  del Cuore e sbaglia verso. Ai piedi della parete la pietra è annerita,
+  non in cantina: sullo Zeth-B, nella parete del punto debole di Zeth, alla
+  giunzione con la M7-E. La trova chi scende oltre le camere e segue la
+  galleria principale dello Zeth-B verso ovest, oltre le sentinelle: chi
+  cerca la strada del Cuore. Ai piedi della parete la pietra è annerita,
   c'è un piccone e una scia nella polvere, e la pietra intorno alla runa è
   tiepida, in una galleria dove fa freddo. **Sapienza Magica CD 15** (Ragnhild +25, Harbek +16): era un
   glifo di interdizione vecchio quanto la fortezza, che colpisce chi non è
@@ -2238,8 +2252,8 @@ picconi in mano.
 - **Chi sente.** Il gruppo dell'altra torre no: i due gruppi stanno sotto
   due torri lontane (la distanza è nel primo punto dei Dati per il DM), e
   chi scava ha il suo rumore in testa: −5, e −1 ogni 3 m di distanza
-  `[SRD: Listen]`. Le sentinelle del G2 nemmeno: stanno più in basso, sotto
-  il G1. Sopra, nelle torri, i capitani sentono i colpi cambiare: non sono
+  `[SRD: Listen]`. Le sentinelle dello Zeth-B nemmeno: stanno più in basso, sotto
+  lo Zeth-A. Sopra, nelle torri, i capitani sentono i colpi cambiare: non sono
   più picconi.
 - **Una palla di fuoco** (6 m di raggio) in una galleria larga due quadretti
   copre otto quadretti di lunghezza: centrata sul gruppo li prende tutti in
@@ -2256,24 +2270,25 @@ picconi in mano.
   |---|---|---|---|
   | 3 | uno solo, sotto la Torre Est; la Ovest non è minata | due, e il sergente | 10,2 |
   | 4 | tutti e due, come in A.12 | tre alla Ovest; due e il sergente alla Est | 9,9 la Ovest, 10,2 la Est |
-  | 5 | tutti e due | tre alla Ovest; quattro e il sergente alla Est | 9,9 la Ovest, 10,6 la Est |
+  | 5 | tutti e due | quattro alla Ovest; tre e il sergente alla Est | 10,2 la Ovest, 10,4 la Est |
   | 6 | tutti e due | cinque alla Ovest; quattro e il sergente alla Est | 10,4 la Ovest, 10,6 la Est |
 
   Alla Est c'è sempre un hobgoblin in meno che alla Ovest a pari pregen: è
   quello che la runa ha ustionato. Le sentinelle sono due in ogni caso. Con
-  tre pregen la Torre Ovest non ha la mina, e non cede `[INFERRED — Le righe da 5 e 6 pregen aggiungono hobgoblin guastatori alla stessa scheda, e alla Est uno in meno per la runa?; base: la riga di prima, «con cinque il sergente ha due regolari in più», estesa a sei; la runa già scattata («La runa», sopra); EL con la formula di A.12]`.
-  <!-- storico -->Fino al 2026-12-16 la Est aveva tre hobgoblin con quattro pregen (EL 10,4) e cinque con cinque o sei (EL 10,8), e la runa aveva ucciso un quarto hobgoblin.<!-- /storico -->
+  tre pregen la Torre Ovest non ha la mina, e non cede `[INFERRED — Le righe da 5 e 6 pregen aggiungono un hobgoblin guastatore per pregen in più a ogni torre, sulla stessa scheda, e alla Est uno in meno per la runa? Con cinque pregen quattro alla Ovest e tre col sergente alla Est, con sei cinque e quattro col sergente; base: la riga di prima, «con cinque il sergente ha due regolari in più», letta come un guastatore in più per torre ed estesa a sei; la runa già scattata («La runa», sopra); EL con la formula di A.4 in ARC08-DEF-1, come in A.12; la scelta della riga da cinque è del correttore del 2026-12-16]`.
+  <!-- storico -->Fino al 2026-12-16 la Est aveva tre hobgoblin con quattro pregen (EL 10,4) e cinque con cinque o sei (EL 10,8), e la runa aveva ucciso un quarto hobgoblin. Poi, fino a una seconda correzione dello stesso giorno, con cinque pregen la Ovest ne aveva tre (EL 9,9) e la Est quattro col sergente (EL 10,6), contro la regola dell'hobgoblin in meno alla Est.<!-- /storico -->
 
 ##### Il ritorno, e il Cuore
 
 Si risale da dove si è scesi: dalla camera, per la scala della cantina. Chi
-è andato più giù rifà la sua strada all'indietro, fino al G1 e al ramo
+è andato più giù rifà la sua strada all'indietro, fino allo Zeth-A e al ramo
 della sua camera, e ci vuole il tempo della discesa. All'alba bisogna essere
 ai settori; chi all'alba è ancora giù segue la Scena 6, «Pregen ancora giù
 all'alba».
 
-L'altra strada porta al Cuore, ed è una sola: giù fino al G2 per il pozzo
-centrale, la galleria principale verso ovest, la giunzione con la M7-E, e da
+L'altra strada porta al Cuore, ed è una sola: giù fino allo Zeth-B per il pozzo
+centrale, la galleria principale verso ovest, la giunzione con la M7-E,
+che è il punto debole e va aperta (sopra, «Il punto debole di Zeth»), e da
 lì la via della ritirata del Giorno 3 (la M7-E, la M7-F, la 3Y, la 3Z, il
 Cuore). Chi la prende passa davanti alle sentinelle, e trova al Cuore la sala dove
 i civili aspettano da prima dell'assedio (§8, «evacuano i feriti e i civili
@@ -2281,14 +2296,14 @@ prima»). Passa anche dall'incrocio della 3Z, dove i bugbear aspettano il Re:
 non attaccano, perché aspettano lui, e chi li vede (Osservare contro il loro
 Nascondersi, Scena 8) ha l'azione preparata al round 1 della Scena 8, come
 chi lo ha divinato
-`[INFERRED — Dalla giunzione del G2 si arriva al Cuore per la via della ritirata, e la notte del Giorno 2 i bugbear sono già all'incrocio?; base: la griglia vecchia del G2, «Giunzione con la M7-E: il passaggio è in piano», mappa in arrivo (R-268); D48 (a), la ritirata del Giorno 3 per la M7-E, la fucina grande e il Cuore; i bugbear «nei tunnel, da prima della ritirata» (§0, «Chi c'è»)]`.
+`[INFERRED — Dalla giunzione dello Zeth-B si arriva al Cuore per la via della ritirata, e la notte del Giorno 2 i bugbear sono già all'incrocio?; base: la griglia vecchia dello Zeth-B, «Giunzione con la M7-E: il passaggio è in piano», mappa in arrivo (R-268); D48 (a), la ritirata del Giorno 3 per la M7-E, la fucina grande e il Cuore; i bugbear «nei tunnel, da prima della ritirata» (§0, «Chi c'è»)]`.
 Dal Cuore si torna alle torri solo rifacendo la strada all'indietro. Chi lo
 dice ai nani del Cuore li ha avvertiti per la 3A (§9, «I nani del Cuore
 avvertiti»).
 
 ##### Le rune, e Zeth (facoltativo)
 
-Sulle pareti della galleria del G2 le rune di Zeth corrono in file. Un pregen
+Sulle pareti della galleria dello Zeth-B le rune di Zeth corrono in file. Un pregen
 che le copia su carta, una notte intera o il tempo del ritorno, tira
 **Sapienza Magica CD 15** (Ragnhild +25, Harbek +16) o **Decifrare Scritture
 CD 20** (Ragnhild +17; senza gradi non si usa, e gli altri pregen non ne
@@ -2404,7 +2419,7 @@ risale con la colonna della ritirata, se i suoi lo trovano
 Il round 2 di battaglia lo tirano i reparti da soli: al corno gli eroi
 corrono al cancello (Dara resta sulla Torre Ovest e tira da lì), e ogni
 settore lasciato da un eroe prende le sue tacche, come per chi scende a un
-duello; la Torre Ovest no, perché Dara tira dalla torre (`[CANONE — DM
+duello; la Torre Ovest no, se non ha ceduto, perché Dara tira dalla torre (`[CANONE — DM
 2026-10-22]`, domanda 14; prima qui nessun settore prendeva tacche). Il soffio sulle Mura viene prima del corno: Harbek, se è sulle
 Mura, tira Riflessi CD 29 contro 14d4 come i suoi reparti.
 
@@ -2521,10 +2536,13 @@ opzioni vengono dalle schede di `ARC08-02` §3.
 **Dara** — il tiro impossibile.
 - Al round 2 prende la mira, ma la mira non dà bonus: in 3.5 nessuna regola
   lo prevede `[CANONE — DM 2026-11-04, P16: la guida dava +1, tolto]`. Dal
-  round 3 tira: arco +21 con Nemico Prescelto, −4 per la distanza (circa
-  80 m, terzo incremento), contro CA 41: colpisce solo col 20. I numeri di Fauci in tutta la scena contano il corredo (A.5). Con Tiro Rapido
-  quattro frecce: +19/+19/+14/+9 più gli stessi modificatori. Contro CA 33, se
-  Harbek o Nala hanno dissolto *scudo* e *armatura magica*, colpisce con 16.
+  round 3 tira con **+17**: il +21 contro i draghi di A.11 (Nemico
+  Prescelto compreso), −4 per la distanza (circa 80 m, terzo incremento). I
+  numeri di Fauci in tutta la scena contano il corredo (A.5). Contro CA 41
+  colpisce solo col 20; contro CA 37, senza *scudo*, solo col 20; contro CA
+  33, se Harbek o Nala hanno dissolto *scudo* e *armatura magica*, con 16 o
+  più. Con Tiro Rapido quattro frecce, già con la distanza: +15/+15/+10/+5.
+  Le prime due colpiscono la CA 33 con 18 o più, la 41 e la 37 solo col 20.
 - **Oppure il cavaliere**: CA 23, 95 pf, a cavallo del collo. Con +15 (+19
   senza Nemico Prescelto, −4 di distanza) colpisce con 8: con Tiro Rapido fa
   circa 15 danni a round, e gliene servono sei. Da sola non lo abbatte prima
@@ -2534,9 +2552,14 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   basta. Legato alla sella, non cade: resta lì finché il drago vola.
 - Le **due frecce ammazzadraghi** dell'armeria `[CANONE — DM 2026-11-04, P16: già in gioco con la CD del 2026-10-23]`: SRD,
   *freccia assassina* (draghi): chi è colpito tira Tempra **CD 20** o muore
-  `[CANONE — DM 2026-10-23]`. Fauci ha Tempra +24: muore solo con un 1
-  naturale. È la regola dell'SRD 3.5; i 50 danni al posto della morte sono di
-  PF1e, e la guida diceva «6d6+1 comunque».
+  `[CANONE — DM 2026-10-23]`. Fauci ha Tempra +24: quel tiro lo passa con
+  qualunque numero del dado, e la freccia non lo uccide. Resta solo l'1
+  naturale, che in 3.5 fallisce sempre un tiro salvezza `[SRD: Saving
+  Throws]`: una freccia a segno su venti, e non è una via da giocare. È la
+  regola dell'SRD 3.5; i 50 danni al posto della morte sono di PF1e, e la
+  guida diceva «6d6+1 comunque». A segno, la freccia fa i suoi danni come le
+  altre, e quelli contano. La via vera contro Fauci è il punto qui sotto: il
+  conto dei 50 danni.
 - Se gli eroi fanno a Fauci **più di 50 danni in tutto** nella scena (frecce,
   *colpo infuocato*, baliste), al round 6 il drago atterra su un bastione
   invece di risalire (MAPPA 2B, «Tattiche»), e la scena va avanti sulla
@@ -2626,8 +2649,10 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il co
   pf al passo 6, come col tetto.
 - ***Disintegrazione*** su Fauci: prima un attacco di contatto a distanza,
   contro il suo contatto 10; poi la RI 21. Se passa, Fauci tira Tempra +24
-  contro CD 23: fallisce solo con l'1 e prende 26d6 (91 in media),
-  altrimenti 5d6 `[SRD: Disintegrate]`.
+  contro CD 23 e la passa: prende 5d6 (17,5 in media), che contano nei 50
+  danni `[SRD: Disintegrate]`. I 26d6 (91 in media) arrivano solo con l'1
+  naturale, che fallisce sempre un tiro salvezza `[SRD: Saving Throws]`: una
+  volta su venti, e il DM non ci conta.
 
 **Yrsa** — lo stendardo e la lancia.
 - **Lo stendardo** dà +3 ai TS contro la paura entro 18 m: contro la
@@ -2714,7 +2739,7 @@ lo cura lungo la strada lo dice al DM round per round. Si torna al libretto: rou
 lo dava come sorpresa, e chiudeva la scena con «morale −4 per 24 ore» e «resa
 immediata» se il Re moriva. Il DM ha deciso il 2026-10-22 che il Re sale sul
 cancello al corno, e il soffio lo prende lui; il morale è quello del libretto.
-Se il Re muore qui, vale `ARC08-10` §2 prima di permetterlo.*
+Se il Re muore qui, vale `ARC08-10` §2.*
 <!-- /storico -->
 
 #### I round 3 e 4
@@ -3180,7 +3205,7 @@ logorati» è in §0-bis, «I bonus»: per default lo sostituisce.
 | **fanno una sortita invisibili** o di notte | di notte, con *invisibilità* o *passare senza tracce*, la sola meta a portata è la rampa dei giganti: è la contingenza della Scena 3 («Se vanno a rompere la rampa»), coi suoi tiri. Il campo dell'orda resta a 500 m-1 km, e all'alba i pregen devono essere ai loro settori |
 | **combattono il drago sulla piattaforma** dopo il soffio | se è atterrato su un bastione, è la mappa: 337 pf (meno i danni), gli attacchi in mischia di A.5, e se ne va sotto i ~230. Morirebbe solo coi dadi di un altro mondo, e allora vale `ARC08-02`, «Esito della battaglia»: l'orda ha un drago in meno nel finale, a Rethmar |
 | **lasciano il Re e salvano i nani** | si può: il Re ordina di lasciarlo, e lo dice sul serio. Se i pregen obbediscono, il Re muore sulla piattaforma e vale `ARC08-10` §2 |
-| **portano il Re per un'altra via** | non ce n'è un'altra. La via del Re è già quella delle gallerie di Zeth, la M7-E, dal tunnel della statua (Scena 7; D48 (a)). La rete della Scena 5 è un altro pezzo della stessa rete: dalle cantine delle torri scende nelle camere di mina e al G1, e arriva alla M7-E solo per la giunzione del G2, dopo la scala della cantina, il pozzo centrale, stretto, e i rami antichi crollati a tratti. Il Giorno 3 le torri sono sotto l'orda, il Re è sul cancello e poi sulla barella, e la barella nei pozzi non passa `[INFERRED — La barella non passa nei pozzi da un quadretto, e la via delle torri non è una via per il Re?; base: la scala delle cantine e il pozzo centrale sono larghi un quadretto (Scena 5, «La galleria»; mappa in arrivo, R-268); la Scena 7 porta il Re sulla barella]` |
+| **portano il Re per un'altra via** | non ce n'è un'altra. La via del Re è già quella delle gallerie di Zeth, la M7-E, dal tunnel della statua (Scena 7; D48 (a)). La rete della Scena 5 è un altro pezzo della stessa rete: dalle cantine delle torri scende nelle camere di mina e allo Zeth-A, e arriva alla M7-E solo per la giunzione dello Zeth-B, che è il punto debole e va aperta, dopo la scala della cantina, il pozzo centrale, stretto, e i rami antichi crollati a tratti. Il Giorno 3 le torri sono sotto l'orda, il Re è sul cancello e poi sulla barella, e la barella nei pozzi non passa `[INFERRED — La barella non passa nei pozzi da un quadretto, e la via delle torri non è una via per il Re?; base: la scala delle cantine e il pozzo centrale sono larghi un quadretto (Scena 5, «La galleria»; mappa in arrivo, R-268); la Scena 7 porta il Re sulla barella]` |
 | **qualcuno non vuole più giocare il pregen** | passa al capitano (libretto §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
 
 ### Se va male — cosa costa ogni fallimento
@@ -3216,7 +3241,7 @@ la storia va avanti.
 | **Lo stendardo di Yrsa** | la Cerimonia delle 100 Asce | lo stendardo dei novanta entra alla Cerimonia con Yrsa `[CANONE — DM 2026-11-15]`, che stasera non muore (Scena 6, «Yrsa»); se è andata a terra, in qualunque scena, lo porta fasciata |
 | **Le rune di Ragnhild** | la Cerimonia delle 100 Asce | se è viva, resta a ricopiare le rune del tempio e incide la Runa dei Custodi Eterni che il re consegna `[CANONE — DM 2026-11-15]`; un muro speso nei tunnel (Scena 8) è il punto dove i nani, dopo, la trovano a lavorare |
 | **Le rune trascritte** (Scena 5) | ARC-09, il Ghostlord | se un pregen le ha copiate, la trascrizione resta a Hammerfist con Ragnhild, se è viva, o al tempio. Se Hella la legge, sa che i leoni spettrali intorno a Zeth sono i soldati di Hammerfist (`Ghostlord.md`, «Al tavolo», «Note per il master»); la Stanza Runica resta la sua scena (Scena 5, «Le rune, e Zeth»; marca INFERRED lì) |
-| **I guastatori ingannati** (Scena 5) | la 3A | sono vivi, e conoscono la giunzione del G2 con la M7-E. Nella 3A entrano con la seconda ondata, al posto di altrettanti: i numeri dell'ondata non cambiano, e l'ogre cerca il pregen che li ha ingannati `[INFERRED — I guastatori ingannati tornano nella seconda ondata della 3A, senza cambiarne i numeri?; base: la seconda ondata è di hobgoblin (ARC08-01, Incontro 3A); la giunzione porta alla via della ritirata]` |
+| **I guastatori ingannati** (Scena 5) | la 3A | sono vivi, e conoscono la giunzione dello Zeth-B con la M7-E. Nella 3A entrano con la seconda ondata, al posto di altrettanti: i numeri dell'ondata non cambiano, e l'ogre cerca il pregen che li ha ingannati `[INFERRED — I guastatori ingannati tornano nella seconda ondata della 3A, senza cambiarne i numeri?; base: la seconda ondata è di hobgoblin (ARC08-01, Incontro 3A); la giunzione porta alla via della ritirata]` |
 | **I nani del Cuore avvertiti** (Scena 5) | la 3A | chi è arrivato al Cuore per la M7-E e lo ha detto ai nani: tengono una sentinella sulla via della M7-E, e al primo round della terza ondata nessun nano è colto alla sprovvista `[INFERRED — Avvertire il Cuore vale questo nella 3A?; base: la terza ondata è di bugbear (ARC08-01, Incontro 3A), che colpiscono chi è colto alla sprovvista]` |
 | **Il cavaliere** | il finale | se è stato abbattuto dalla sella (Scena 6, le frecce di Dara) ed è vivo, i nani lo prendono, e nel finale lo si interroga (`ARC08-10` §4.2) |
 
@@ -3361,7 +3386,7 @@ schede, e dove le schede non li danno restano alle schede.
 |---|---|---|---|---|---|---|
 | **ogre Frantumapietra** | 1 per torre | `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md` | 9 | 18 (16 in ira) | 80 (100 in ira) | randello enorme +15/+10 (2d8+10), in ira +17/+12 (2d8+13); Colpo Terrificante; scurovisione 18 m; Ascoltare +8; Grande: riempie la galleria da due quadretti senza spremersi, si spreme nei pozzi da uno (−4 a colpire e alla CA, SRD) |
 | **hobgoblin guastatore** | 3 alla Ovest, 2 alla Est: il terzo della Est l'ha ustionato la runa, ed è fuori (Scena 5, «La runa»); con cinque o sei pregen, Scena 5, «Scalare lo scontro» | `Bestiario/mostri/hobgoblin-regular-warrior4-cr3.md` | 3 | 19 | 26 | spada lunga +7 (1d8+2), arco +5; scavano coi picconi; scurovisione 18 m (SRD, hobgoblin); Ascoltare +2, Osservare +2, Percepire Intenzioni −1 |
-| **guastatore di guardia al G2** | 2, fra il pozzo centrale e la giunzione | la stessa del guastatore | 3 | 19 | 26 | come il guastatore; non scava, e non ha il −5 di chi scava. Due insieme: EL 5 |
+| **guastatore di guardia allo Zeth-B** | 2, fra il pozzo centrale e la giunzione | la stessa del guastatore | 3 | 19 | 26 | come il guastatore; non scava, e non ha il −5 di chi scava. Due insieme: EL 5 |
 | **hobgoblin sergente** | 1, sotto la Torre Est | `Bestiario/mostri/hobgoblin-sergente-cr5.md` | 5 | 21 | 37 | spada lunga +9 (1d8+4); Ascoltare +3, Osservare +3, Percepire Intenzioni +0; fugge sotto metà dei pf. Guerriero di 5°: non è il sergente di A.4 in `ARC08-DEF-1` (bladebearer, guerriero di 6°, GS 6) |
 
 Il guastatore è un hobgoblin combattente di 4° (26 pf): non è il regolare di
@@ -3373,7 +3398,7 @@ Intenzioni contro il Raggirare di Nala).
 
 - **L'ogre**: Ascoltare **+8**
   `[INFERRED — Ascoltare +8 per l'ogre Frantumapietra; base: la scheda non registra le abilità; ogre SRD +2, più un grado per livello di Barbaro, che ha Ascoltare fra le abilità di classe (l'ogre barbaro 4 dell'SRD ha +6)]`.
-- **Il guastatore, anche di guardia al G2**: Ascoltare **+2**, Osservare **+2**,
+- **Il guastatore, anche di guardia allo Zeth-B**: Ascoltare **+2**, Osservare **+2**,
   Percepire Intenzioni **−1**
   `[INFERRED — Ascoltare e Osservare +2, Percepire Intenzioni −1, per l'hobgoblin guastatore di combattente 4?; base: Saggezza 9 (−1), Allerta (+2) come l'hobgoblin dell'SRD, e un grado fuori classe (+1), come l'hobgoblin dell'SRD che ha +2 con gli stessi −1 e +2: in tutto +2; senza gradi sarebbe +1, con i gradi fuori classe al massimo ((4+3)/2, cioè 3) +4; la scheda non registra né i gradi né i talenti, e il combattente non ha queste abilità di classe; Percepire Intenzioni è la sola Saggezza, senza Allerta]`.
 - **Il sergente**: Ascoltare +3 e Osservare +3 dalla scheda (gradi 3, entro
@@ -3390,11 +3415,13 @@ ha bisogno di regole particolari.
 
 **EL** (DMG 3.5, la formula di A.4 in `ARC08-DEF-1`): il gruppo della Torre
 Ovest, l'ogre e tre guastatori, **9,9**; il gruppo della Torre Est, l'ogre,
-due guastatori e il sergente, **10,2**; con cinque pregen la Est ha quattro
-guastatori e il sergente, **10,6**; con sei la Ovest ne ha cinque, **10,4**;
+due guastatori e il sergente, **10,2**; con cinque pregen la Ovest ha quattro
+guastatori, **10,2**, e la Est tre e il sergente, **10,4**; con sei la Ovest
+ne ha cinque, **10,4**, e la Est quattro e il sergente, **10,6** (Scena 5,
+«Scalare lo scontro», INFERRED);
 le due sentinelle **5**; tutta la squadra di quattro pregen insieme **12,0**,
 che non capita, perché i due gruppi stanno sotto due torri lontane.
-<!-- storico -->Fino al 2026-12-16: la Est col sergente 10,4, con cinque guastatori 10,4 e col sergente 10,8, la squadra intera 12,2.<!-- /storico --> Sotto il tetto di APL+4 (16) e sotto
+<!-- storico -->Fino al 2026-12-16: la Est col sergente 10,4, con cinque guastatori 10,4 e col sergente 10,8, la squadra intera 12,2; poi, fino a una seconda correzione dello stesso giorno, con cinque pregen la Est quattro guastatori e il sergente, 10,6, e la Ovest tre.<!-- /storico --> Sotto il tetto di APL+4 (16) e sotto
 l'APL dei pregen: la minaccia non è lo scontro, è la mina.
 
 <!-- /pagina -->
