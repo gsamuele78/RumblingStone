@@ -2090,6 +2090,10 @@ giunzione era aperta.*
 > legno appena tagliato. Dal buio, lontani, arrivano i colpi del piccone: due,
 > una pausa, altri due.*
 
+<!-- storico -->
+*Voto cieco del 2026-12-16 (ADR-0093): Jfs sceglie questa versione contro una seconda che partiva dai colpi di piccone e chiudeva sull'odore di legno tagliato. `[CANONE — DM data, voto cieco del 2026-12-16]`*
+<!-- /storico -->
+
 ##### 🔍 Nodo d'indizio — il rumore
 
 - **La ciotola d'acqua** <!-- indizio C1 -->. Al buio il capitano della torre
