@@ -25,7 +25,7 @@ voci:
 fonte: ricostruzione del repo su SRD 3.5 e archetipo Avanzato PF1e, 2026-11-09
 ```
 
-> Requisito speciale (Assassino): ha ucciso qualcuno con l'unico scopo di entrare tra gli assassini (requisito speciale dell'Assassino, SRD 3.5) `[INFERRED — Chi uccise Vreek per entrare?; base: l'SRD chiede un omicidio per ogni assassino, la scheda non lo racconta]`
+> Requisito speciale (Assassino): ha ucciso qualcuno con l'unico scopo di entrare tra gli assassini (requisito speciale dell'Assassino, SRD 3.5) Uccise un rivale che voleva entrare come lui, nel sonno, e prese il suo posto `[CANONE — DM 2026-12-16, card]`
 
 **Iniziativa** +11 · **Sensi** scurovisione 18 m; Ascoltare +13, Osservare +13
 
