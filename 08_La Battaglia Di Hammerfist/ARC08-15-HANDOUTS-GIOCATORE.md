@@ -177,7 +177,7 @@
   Nascondersi contrapposto all'Osservare di chi parla).
 - **Talenti**: Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare)
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
-- **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo).
+- **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 - **Componenti**: una perla da 100 mo (*identificare*)
 - **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri).
 
@@ -277,7 +277,11 @@ cecchina. `[CANONE — DM 2026-10-21]`
 
 ### Carta di Harbek — il chierico di 12° livello
 
-Harbek prega ogni mattina gli incantesimi sotto. CD del tiro salvezza
+> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
+
+Harbek prega ogni mattina gli incantesimi sotto. **Al giorno**: 6 trucchetti,
+8 di 1°, 7 di 2°, 6 di 3°, 5 di 4°, 5 di 5°, 4 di 6°, di cui uno per livello di
+dominio (Protezione e Terra). CD del tiro salvezza
 **16 + livello** dell'incantesimo. Gli attacchi di contatto in mischia
 (*Ferire*, le cure su un non morto) si tirano a **+11**. Il talento
 Incantesimi Potenziati fa +50% a tutti i dadi, ma occupa uno spazio di due
@@ -429,6 +433,111 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 ## HANDOUT 5 — La Runa di Pietra dei Custodi Eterni
 
+> *Una runa di pietra scura, larga cinque centimetri, incisa con il
+> simbolo del martello e dell'incudine di Hammerfist. Pende da un
+> cordone di cuoio intrecciato. Al tatto è calda, come se la pietra
+> ricordasse la forgia. Chi la porta è, per i nani, uno
+> dei quattro che tornarono quando le porte si
+> spezzavano.*
+
+**Effetto (regola):**
+- **+2 di circostanza a Diplomazia** con i nani del Vale (e con chi
+  riconosce il titolo) mentre la runa è portata a vista.
+- **Ospitalità a Hammerfist**: vitto, alloggio, accesso all'armeria e
+  alle fucine a costo nullo.
+- **Riconoscimento** da PNG nanici.
+- **Non** è un oggetto magico: nessun bonus in combattimento, non
+  commerciabile.
+
+
+---
+
+## HANDOUT 6 — Il Canto della Cantillazione
+
+> *Ricordato.*
+> *Ricordato.*
+> *Ricordato.*
+>
+> **"Per i centodiciotto. Per i novantadue. Per i nove di Drellin's
+> Ferry. Camminiamo."**
+
+---
+
+# PAGINA DM — non stampare, non dare ai giocatori
+
+> Qui stanno le note che prima erano dentro gli handout: quando darli, marche
+> di canone, nomi dei PG reali, segreti della mappa. Le regole degli handout
+> sopra non cambiano.
+
+## Handout 0
+> **Il +1 dei nani nel gesto Combattere** `[INFERRED — il +1 razziale dei nani contro orchi e goblinoidi conta nel gesto Combattere della battaglia?; base: il libretto §5 dà il bonus d'attacco della scheda e non lo dice]`: sulle carte e nel libretto si è scritto che non si aggiunge, per non alzare i bonus. Scelta di Jfs.
+>
+> **Scopo dei fogli** (era in testa al file, non è per il giocatore): i documenti che i giocatori ricevono e usano fisicamente nell'arco, stampabili. Regola: nessun handout rivela informazioni lato DM; i sei pregen sono giocabili senza aprire i file 00_/ARC08-01/02. Stato: canonico (handout; piano ARC-08 C4). Ultima revisione 2026-12-12. Verifica meccanica: `ERRATA-ARC08-35-Verification.md` §3. Gemello: `09_.../Arco-Post-Hammerfist-HANDOUTS.md`.
+>
+> **Scaletta delle regole** (era nel foglio del giocatore): se un eroe muore il giocatore passa al capitano (libretto, §9, modo C). Trenta secondi in apertura; più tardi, subito prima della scaramuccia, dieci-quindici minuti sui paragrafi 1, 3 e 4 (con Scavare), sul gesto Combattere e Comandare del 5, sulla tacca del 7 e sulle regole del pendio del 13, e poi un primo round giocato piano come l'esempio del 10. Il morale, la notte e i modi di gioco (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'inizio della Sessione 2.
+>
+> **Quando darlo**: in apertura della Sessione 1, dopo che la sera del
+> duello i giocatori hanno scelto le gemme e ricevuto le schede
+> (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`,
+> Scena 13-bis). Fino al 30/11 il flashback era presentato come una visione
+> della Corona `[CANONE — DM 2026-10-21]`; dal 30/11 è il salto del Rubino:
+> l'ultimo fuoco della pietra si divide in sei gemme, e l'essenza di ogni PG
+> entra nel corpo del nano della gemma che ha scelto `[CANONE — DM 2026-11-30]`.
+> Il box della visione non si legge più: i testi della caduta, delle gemme e
+> dei corpi nuovi sono nella Scena 13-bis.
+
+
+> **Nota DM (non da dare)**
+> - **Dove sta nel tempo.** Fra il salto della sera del duello (`ARC07-DEF-4`,
+>   Scena 13-bis) e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
+>   `[CANONE — DM 2026-11-30]`.
+>   Per il mondo lo strappo dura un istante; per il tavolo dura le tre
+>   serate dei pregen. Il tempo è auto-coerente (`ARC07-DEF-5` §6, «è già
+>   accaduto così»): quello che il tavolo fa con i pregen è quello che è
+>   accaduto, e gli esiti restano aperti finché non si giocano. Si esce
+>   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
+>   `ARC08-11-PONTE-ARRIVO.md` §3.
+> - **La Mente Vuota di Thorik** non c'entra col salto: non è una visione della Corona ma il passaggio del Rubino `[CANONE — DM 2026-11-30]`.
+>   <!-- storico -->Fino al 2026-11-30 la visione veniva dalla Corona e la Mente Vuota non la bloccava `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.<!-- /storico -->
+> - **Chi gioca chi.** Proposta: Borin a chi gioca Thorik, Harbek
+>   Runaforte a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
+>   Artemis. Ognuno resta vicino al ruolo che sa già giocare.
+> - **I nomi che si somigliano** (Thorek e Thorik; Dara e Dana) sono
+>   canone e non si cambiano. Al tavolo e nei box il re è «il Re» o «Thorek
+>   Hammerfist», Dana è «la Madre Superiora», il pregen è «Runaforte».
+> - **La posta, in numeri**, sta in `ARC08-10-ESITI-E-CONTINGENZE.md` §5:
+>   non va data ai giocatori. Se il tavolo non vuole i pregen, vale il
+>   ripiego dello stesso file, §5.5.
+
+## Handout 1-4b
+> Il punto eroe non si spende nella ricognizione né nella serata contro il sergente.
+>
+> **Quando darli**: ogni giocatore riceve scheda e carta del suo pregen insieme.
+> La carta dice per ogni potere cosa vale nella battaglia campale
+> (`ARC08-18`).
+
+> Dara: la scheda originale non elenca gli incantesimi. Un ranger di 8° con
+> Saggezza 14 ne ha due di 1° e uno di 2° al giorno, al 4° livello
+> d'incantatore, scelti dalla lista del ranger dell'SRD 3.5: due per
+> l'avvistamento e uno per l'arco, la versione più forte di una cecchina.
+
+> Compagni: nessuna delle sei schede dà un compagno animale o un famiglio.
+> Dara è ranger di 8° (un compagno da druido di 4° le spetterebbe a regola) e
+> Ragnhild una maga (potrebbe avere un famiglio): è una scelta del DM, non
+> scritta in nessuna fonte del repo. Il cavallo da guerra di Yrsa resta nelle
+> stalle (`ARC08-01`, Yrsa).
+
+> Yrsa, Attacco Poderoso: la riga usa la regola 3.5 per un'arma a una mano
+> (SRD Power Attack); la scheda è PF1e: scelta del DM in attesa.
+> Yrsa è una Cavaliera di Pathfinder 1e: classe PF1e (era nel titolo del foglio).
+
+> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM `[INFERRED — Quali capacità dà la Spia Maestra a Nala a questo livello?; base: la classe non è nell'SRD]`. L'armatura «Senza Tracce» è tolta dalla scheda (nessuna regola SRD la descrive; esiste solo l'armatura *Silent Moves*); il *Kit da Scasso Perfetto* è tornato `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
+
+> Schivare: nella CA di Borin, Dara e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
+
+> Dara, TS (+12/+14/+9): la progressione dell'Esploratrice dei Picchi non sta nel repo; la domanda a Jfs è in `ARC08-01`, scheda di Dara fra i PNG giocabili, «Verifica 3.5»; non ricalcolati.
+
+## Handout 5
 > **Quando darlo**: alla **Cerimonia delle 100 Asce**, Atto 3 (Day 21),
 > quando Re Thorek riconosce i 4 PG. Un handout fisico per ciascun PG
 > reale (Thorik, Tordek, Artemis, Hella).
