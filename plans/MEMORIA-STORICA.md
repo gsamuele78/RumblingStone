@@ -5548,7 +5548,19 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il master resta alfa: manca il lettore a freddo sul testo definitivo e il voto cieco di Jfs sul box (ADR-0075, ADR-0093); le 36 marche aperte (la frattura, la scala dei livelli, i rimandi alle griglie); G1 e G2 delle griglie da rifare con R-268.
 - **Solo qui:** la scelta A su «posizione della camera di mina» (camera subito sotto le fondamenta, scala murata dalla cantina) e su «quanti nani al Cuore» (somma dei PFU del Registro, 90 solo massimo) è del 16/12 12:54 (ora di Roma), thread ARC-08; il criterio di R-286 sul testo fuori dallo storico perché «bocca nascosta» sta nei blocchi storici.
 
-### MS-0457 · 2026-12-16 · R-264: Nala ha BAB +9, la Spia Maestra è lo Spymaster del Complete Adventurer
+### MS-0461 · 2026-12-16 · Specchietti degli artefatti: i tre quarti battono la metà, e tre risposte di Jfs
+
+- **Data:** 2026-12-16
+- **PR:** #902
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietti, Bracieri, salto obliquo, Durik, pegno del Topazio
+- **Origine:** quattro risposte di Jfs del 16/12 (08:05-08:07 UTC) alle card nate dal lettore a freddo dopo la #664.
+- **Testo:** il salto obliquo torna ai tre quarti (su = (punti − ⌈punti/4⌉) × 1,5 m, avanti = (punti + ⌊punti/2⌋) × 1,5 m; 7 punti: 7,5 m su, 15 m avanti), anche nel salto normale; supera la metà scelta il 5/12 in 05b, 05c e scheda 05. Durik distrutto è polvere, solo il Seme III lo richiama per 1 ora. Il pegno del Topazio vale per chi non è «fedele di Moradin». La Trinità dei Bracieri vale per chi la porta con Corona e Anello entro 9 m.
+- **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori; `validate_prosa` senza tic.
+- **Questioni aperte:** la card sul «click» di Durik (Collana r.99) non ha risposta.
+
+### MS-0462 · 2026-12-16 · R-264: Nala ha BAB +9, la Spia Maestra è lo Spymaster del Complete Adventurer
 
 - **Data:** 2026-12-16
 - **PR:** —
@@ -5560,4 +5572,3 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** vale la variante del *Complete Adventurer* p. 76; ARC08-01, -02, -15, -18, DEF-1 e DEF-2 allineati.
 - **Verifica:** `grep` di «+13» accanto a Nala nei file ARC08 senza risultati.
 - **Questioni aperte:** tiri salvezza e BAB di Dara: «Esploratrice dei Picchi» non corrisponde a nessuna classe pubblicata con Nemico Prescelto (la Highland Stalker del *Complete Adventurer* non lo ha); card aperta a Jfs.
-
