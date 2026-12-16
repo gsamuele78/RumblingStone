@@ -5398,7 +5398,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0449 · 2026-12-16 · Set d'oro degli agenti: otto casi della W51, la misura scende di poco
 
 - **Data:** 2026-12-16
-- **PR:** —
+- **PR:** #901
 - **ADR:** ADR-0154
 - **Nodo:** R-159
 - **Temi:** instradamento agenti, set d'oro, routine del lunedì
