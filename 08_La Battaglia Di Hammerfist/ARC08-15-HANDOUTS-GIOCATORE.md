@@ -87,7 +87,7 @@
   +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2,
   Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico, Terran
-- **Talenti**: Incantesimi Potenziati, Creare Oggetti Meravigliosi, Volontà di Ferro, Scacciare Extra, Incidere Rune
+- **Talenti**: Incantesimi Potenziati, Creare Oggetti Meravigliosi, Volontà di Ferro, Scacciare Extra, Incidere Rune [Private source — Forgotten Realms Campaign Setting]
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*).
 - **Componenti**: due dosi di polvere di diamante da 250 mo (*pelle di
@@ -158,7 +158,7 @@
   Percepire Intenzioni +1, Sopravvivenza +1, Nascondersi −5, Muoversi
   Silenziosamente −5
 - **Lingue**: Comune, Nanico
-- **Talenti**: Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa (non vale con lo scudo), Iniziativa Migliorata, Riflessi in Combattimento, Scudo Focalizzato, Muro di Scudi, Difesa Coordinata
+- **Talenti**: Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa (Furious Focus; non vale con lo scudo), Iniziativa Migliorata, Riflessi in Combattimento, Scudo Focalizzato, Muro di Scudi (Shield Wall), Difesa Coordinata (Coordinated Defense)
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una), lo stendardo. Il cavallo da guerra resta nelle stalle durante l'assedio.
 - **Battaglia campale**: Combattere **+23**.
