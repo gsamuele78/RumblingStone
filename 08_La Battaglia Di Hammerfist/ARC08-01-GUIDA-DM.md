@@ -948,9 +948,9 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **PF:** 90 (12d6+48)
 **TS:** Tempra +7, Riflessi +14, Volontà +9
 **Velocità:** 9m
-**Attacco Base:** +8; 
-**Lotta:** +10
-**Attacco:** *Stocco Affilato +1* +13 in mischia (1d6+3/15-20)
+**Attacco Base:** +9 `[CANONE — DM 2026-12-16, card «Dara TS e BAB di Nala» (ricalcolo dalle classi): Bardo 8 SRD +6 e Spia Maestra 4 +3, Spymaster del Complete Adventurer p. 76, dnd.arkalseif.info]`; 
+**Lotta:** +11
+**Attacco:** *Stocco Affilato +1* +14/+9 in mischia (1d6+3/15-20)
 **Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
 *   3° (CD 17): *Velocità*, *Suggestione*, *Dissolvi Magie*
@@ -971,7 +971,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 > **Verifica 3.5 (versione più forte)**: lo stocco affilato ha critico 15-20.
 > Un bardo sa già usare lo stocco: il talento passa ad Arma Accurata, che
-> spiega il +13 (BAB +8, Des +4, +1 arma). Bardo 8° con Car 18: 3/4/4/2 al
+> spiega il +14 (BAB +9, Des +4, +1 arma). Bardo 8° con Car 18: 3/4/4/2 al
 > giorno, e quattro incantesimi di 1° conosciuti (*Sonno* esce). 12d6+36
 > non arriva a 84: Cos 18 dà 90. CA 20 con Schivare.
 > La Spia Maestra è lo Spymaster [Private source — Complete Adventurer, p. 76]
@@ -3157,8 +3157,8 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **CA** | **20** | (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) |
 | **Velocità** | 9m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +8 | |
-| **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
+| **Attacco Base** | +9 | |
+| **Attacco Melee** | **+14/+9** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Des** 18, **Cos** 18, **Car** 18 | | |
 

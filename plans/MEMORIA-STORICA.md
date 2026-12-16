@@ -5547,3 +5547,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `ARC08-DEF-2` 2.846 → 3.428 righe; marche `[INFERRED —` 0 → 36 in DEF-2 e 0 in `ARC08-10`; `validate_modules.py` 0 errori prima e dopo; `conformita_statblocchi.py --master` 0 conti che non tornano prima e dopo; `coerenza_campagna.py fatti` su `08_La Battaglia Di Hammerfist` 0 contraddizioni prima e dopo, con 85 → 89 entità e 350 → 360 occorrenze.
 - **Questioni aperte:** il master resta alfa: manca il lettore a freddo sul testo definitivo e il voto cieco di Jfs sul box (ADR-0075, ADR-0093); le 36 marche aperte (la frattura, la scala dei livelli, i rimandi alle griglie); G1 e G2 delle griglie da rifare con R-268.
 - **Solo qui:** la scelta A su «posizione della camera di mina» (camera subito sotto le fondamenta, scala murata dalla cantina) e su «quanti nani al Cuore» (somma dei PFU del Registro, 90 solo massimo) è del 16/12 12:54 (ora di Roma), thread ARC-08; il criterio di R-286 sul testo fuori dallo storico perché «bocca nascosta» sta nei blocchi storici.
+
+### MS-0457 · 2026-12-16 · R-264: Nala ha BAB +9, la Spia Maestra è lo Spymaster del Complete Adventurer
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 nala spia-maestra bab spymaster
+- **Origine:** Jfs sulle card del 16/12 («Ricalcolo dalle classi») e alle 15:03 («devi usare i siti web per controllare quelle classi di prestigio»).
+- **Testo:** La Spia Maestra di Nala è lo Spymaster del *Complete Adventurer* p. 76 (variante a 7 livelli, dnd.arkalseif.info, controllato il 16/12): al 4° livello dà BAB +3, Tempra +1, Riflessi +4, Volontà +1, furtivo +1d6 dal 3°. Con Bardo 8 (+6) il BAB è +9, non +8: stocco +14/+9, Lotta +11, Combattere +14. I tiri salvezza +7/+14/+9 erano già giusti con quei numeri. L'altra tabella (realmshelps.net, Spymaster a 10 livelli di *Song and Silence*) dà Volontà +4 e furtivo dal 1°: non è quella della scheda.
+- **Decisioni:** vale la variante del *Complete Adventurer* p. 76; ARC08-01, -02, -15, -18, DEF-1 e DEF-2 allineati.
+- **Verifica:** `grep` di «+13» accanto a Nala nei file ARC08 senza risultati.
+- **Questioni aperte:** tiri salvezza e BAB di Dara: «Esploratrice dei Picchi» non corrisponde a nessuna classe pubblicata con Nemico Prescelto (la Highland Stalker del *Complete Adventurer* non lo ha); card aperta a Jfs.
+

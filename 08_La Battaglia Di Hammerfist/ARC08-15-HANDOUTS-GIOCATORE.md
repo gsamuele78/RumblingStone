@@ -164,7 +164,7 @@
 
 - **PF** 90 · **CA** 20 (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) · **Velocità** 9m
 - **TS**: Tempra +7, Riflessi +14, Volontà +9
-- **Attacco** +13 in mischia — *Stocco Affilato +1* (1d6+3, 15-20/×2)
+- **Attacco** +14/+9 in mischia — *Stocco Affilato +1* (1d6+3, 15-20/×2)
 - **Attacco Furtivo** +1d6 (bersagli colti alla sprovvista o fiancheggiati)
 - **For** 14, **Des** 18, **Cos** 18, **Int** 14, **Sag** 10, **Car** 18
 - **Abilità**: Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto)
@@ -179,7 +179,7 @@
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 - **Componenti**: una perla da 100 mo (*identificare*)
-- **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri). Settore: la Torre Est. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici. Sulla torre c'è una balista: ogni round tiri anche d20 + 10 contro la DU di un reparto nemico del tuo settore, con la tabella del rosso.
+- **Battaglia campale**: Combattere **+14**; il suo canto vale di più (carta dei poteri). Settore: la Torre Est. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici. Sulla torre c'è una balista: ogni round tiri anche d20 + 10 contro la DU di un reparto nemico del tuo settore, con la tabella del rosso.
 
 ### HANDOUT 4a — RAGNHILD MANTOFERRO, *la Mano che Scrive il Fuoco*
 *Nana Maga Invocatrice 10° / Maestra del Sapere 3° — GS 13*
@@ -533,7 +533,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > (SRD Power Attack); la scheda è PF1e: scelta del DM in attesa.
 > Yrsa è una Cavaliera di Pathfinder 1e: classe PF1e (era nel titolo del foglio).
 
-> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM `[INFERRED — Quali capacità dà la Spia Maestra a Nala a questo livello?; base: la classe non è nell'SRD]`. L'armatura «Senza Tracce» è tolta dalla scheda (nessuna regola SRD la descrive; esiste solo l'armatura *Silent Moves*); il *Kit da Scasso Perfetto* è tornato `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
+> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM (la Spia Maestra è lo Spymaster del *Complete Adventurer*, ⚠️ non SRD; BAB +9 e tiri salvezza dalla tabella a 4 livelli) `[CANONE — DM 2026-12-16, card «Dara TS e BAB di Nala»]`. L'armatura «Senza Tracce» è tolta dalla scheda (nessuna regola SRD la descrive; esiste solo l'armatura *Silent Moves*); il *Kit da Scasso Perfetto* è tornato `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
 
 > Schivare: nella CA di Borin, Dara e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
 
