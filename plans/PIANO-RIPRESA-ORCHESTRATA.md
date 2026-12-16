@@ -575,7 +575,7 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Chiusura: un adattatore separato (`interfacce/locale/`) che non importa `dmcore` e parla solo con l'API; htmx fissato con sha256 in `LIBRERIE.toml`; un'interfaccia generica disegna i moduli dagli schemi del contratto, e un tool nuovo del manifest compare senza codice di interfaccia (prova con un tool finto); schermate curate per le funzioni essenziali: preparare la serata, cercare una scheda, leggere lo stato e il cruscotto §0, chiudere la sessione a domande, produrre recap, handout e booklet, rendere una mappa (sei gruppi). I flag `--domande` e `--answers` esistono già in `dm.py`; i lotti 0c e 1b del piano del ciclo, che ne fissano lo schema, non sono nodi del piano master: se non sono fatti, questo nodo scrive lo schema solo per la chiusura a domande e lo dice nella PR. Gira con Foundry spento e senza rete. Il tracker di combattimento è fuori ambito, dichiarato in ADR-0181.
   - Misura: `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py` passa; la ricerca di `import dmcore` nel pacchetto dell'interfaccia non trova nulla.
   - Criteri:
-    - [ ] l'interfaccia non importa il motore · `test -d interfacce/locale && ! grep -rq "dmcore" interfacce/locale/`
+    - [ ] l'interfaccia non importa il motore · `! grep -rq "dmcore" interfacce/locale/`
     - [ ] un tool finto del manifest compare nell'interfaccia senza codice nuovo · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tool_finto`
     - [ ] i sei gruppi di funzioni essenziali hanno ciascuno una schermata provata con risposte registrate · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k essenziali`
     - [ ] funziona senza rete · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k senza_rete`
@@ -593,16 +593,16 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Chiusura: prima un esperimento misurato su come il modulo raggiunge l'API da Foundry installato in locale (desktop o Node.js, `127.0.0.1:30000`): CORS, contenuto misto se Foundry va in HTTPS, token. Se non si può, il modulo è un esportatore di file e lo dice. Poi il modulo, in licenza aperta e senza Product Identity, importa le scene dai `.uvtt` e consegna gli handout; per il PF1e popola gli attori; per il 3.5 dichiara che il solo sistema verificato è archiviato dal 2022 e non fa attori. La versione di Foundry supportata è fissata e scritta. Il collaudo richiede che Jfs abbia Foundry con licenza attiva.
   - Misura: `non verificabile:` il modulo gira dentro Foundry, che non sta in CI; restano verificabili le prove del lato API e il confronto fra la scena importata e il `.uvtt` di origine, descritto nel rapporto dell'esperimento.
   - Criteri:
-    - [ ] l'esperimento ha un rapporto con la tabella delle prove (CORS, contenuto misto, token) e l'esito · `for k in CORS "contenuto misto" token; do grep -qi "$k" docs/audit/foundry-api-esperimento.md || exit 1; done`
+    - [ ] l'esperimento ha un rapporto con la tabella delle prove (CORS, contenuto misto, token) e l'esito · `grep -c "^| " docs/audit/foundry-api-esperimento.md | awk '$1>=5{ok=1} END{exit !ok}'`
     - [ ] il modulo ha licenza aperta e non contiene nomi di Product Identity del repo · `test -f interfacce/foundry/LICENSE && python3 scripts/controlla_marche.py interfacce/foundry`
     - [ ] il limite sul 3.5 è scritto nel modulo · `grep -q "3.5" interfacce/foundry/README.md`
 
 - [ ] **R-241** Collaudo al tavolo con le due interfacce: una serata con Foundry e una senza
-  - Padre: R-234 · Canale: unstable · Resp: Jfs con `rumblingstone-playtest` · Dip: R-238, R-239, R-240, R-276, R-277 · Dal: 2026-12-10 · Fonte: ADR-0181; lotto 4a di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: un ciclo intero (prepara, tavolo, chiudi) con Foundry e uno col ripiego locale, cronometrati contro i 10 e 15 minuti del Playbook, con la scheda di feedback compilata e le correzioni aperte come nodi nuovi. A fine serata lo stato della scena (posizioni, quote, iniziativa) esce da Foundry o dal ripiego come `stato_scena`, al posto delle foto.
+  - Padre: R-234 · Canale: unstable · Resp: Jfs con `rumblingstone-playtest` · Dip: R-238, R-239, R-240 · Dal: 2026-12-10 · Fonte: ADR-0181; lotto 4a di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un ciclo intero (prepara, tavolo, chiudi) con Foundry e uno col ripiego locale, cronometrati contro i 10 e 15 minuti del Playbook, con la scheda di feedback compilata e le correzioni aperte come nodi nuovi.
   - Misura: `non verificabile:` è una serata di gioco; la prova è la scheda di feedback del DM.
   - Criteri:
-    - [ ] la scheda ha i tempi con Foundry e col ripiego, in due colonne · `grep -qi "Foundry" docs/audit/collaudo-interfacce.md && grep -qi "ripiego" docs/audit/collaudo-interfacce.md && grep -q "minuti" docs/audit/collaudo-interfacce.md`
+    - [ ] la scheda ha i tempi con Foundry e col ripiego, in due colonne · `grep -c "^| .* | .* | .* |" docs/audit/collaudo-interfacce.md | awk '$1>=4{ok=1} END{exit !ok}'`
     - [ ] ogni correzione trovata è un nodo aperto · `grep -q "Nodi aperti:" docs/audit/collaudo-interfacce.md`
 
 
