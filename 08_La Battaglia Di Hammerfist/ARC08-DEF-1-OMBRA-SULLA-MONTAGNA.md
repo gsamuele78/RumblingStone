@@ -1120,15 +1120,15 @@ coi fatti: le baliste lo colpiscono e non succede niente.
 - **La quota**: 60 m sopra le mura. Il drago non scende sotto i 30 m.
 - **La Presenza terrificante**: chi è sulle mura entro 90 m tira Volontà
   **CD 25**, o è **scosso** per 4d6 round (Borin +8, +10 in Postura
-  Difensiva; Dara +9; Nala +11; Harbek +16). La Presenza Comandante di Borin
+  Difensiva; Dara +5; Nala +11; Harbek +16). La Presenza Comandante di Borin
   dà **+2** a chi gli sta entro 9 m sulle mura. Il raggio di 90 m è un
   potenziamento della scheda di Fauci, non SRD: l'SRD dà 63 m all'adulto
   maturo, la categoria di Fauci (9 m per categoria d'età).
 - **Le baliste** non servono: i dardi non sono magici, e la RD 10/magia se
   li mangia tutti.
 - **Si può colpire.** Dara a 60 m è al secondo incremento (−2), con il nemico
-  prescelto contro i draghi (+2): tira a **+19** contro **CA 33**, e colpisce
-  con 14 (col corredo, qui sotto «Il corredo»). *Colpo
+  prescelto contro i draghi (+2): tira a **+20** contro **CA 33**, e colpisce
+  con 13 (col corredo, qui sotto «Il corredo»). *Colpo
   infuocato* di Harbek (66 m) lo raggiunge, e la RI 21 si supera con d20 +12.
 - **La risposta.** Se qualcuno lo colpisce, Fauci risponde **una volta**:
   scende a 30 m e soffia in linea sulla postazione da cui è partito il colpo,
@@ -1916,7 +1916,7 @@ Gli scout col sergente: **EL** circa 9 (9,4). Pattuglia e scout insieme: **EL** 
 | CA | 33 | 29 |
 | contatto | 10 | 8 |
 | Tempra · Riflessi · Volontà | +24 · +19 · +22 | +21 · +16 · +19 |
-| Dara (arco +19 a 60 m) | 14 | 10 |
+| Dara (arco +20 a 60 m) | 13 | 9 |
 | baliste | non servono: la RD 10/magia si mangia i dardi | non servono |
 | pergamene e pozioni | le porta, qui non le usa | nessuna |
 
@@ -1929,7 +1929,7 @@ giocatori in `ARC08-15`. Il conto delle abilità, grado per grado, è in
 | Pregen | pf | CA | Volontà | Combattere (libretto) | Abilità | Lingue |
 |---|---|---|---|---|---|---|
 | **Borin** | 142 | 26 | +8 (+10 in Postura) | **+21** | Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico |
-| **Dara** | 102 | 21 | +9 | **+19** (+25 contro gli orchi, +23 contro i giganti, +21 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
+| **Dara** | 102 | 21 | +5 | **+20** (+26 contro gli orchi, +24 contro i giganti, +22 con *grazia del gatto*) | Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24**, Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +23 sulle tracce degli orchi), Scalare **+18**, Conoscenze (natura) **+18** · cannocchiale | Comune, Nanico, Gigante |
 | **Harbek** | 114 | 22 | +17 | **+13** | Concentrazione **+20**, Conoscenze (religione) **+8**, Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 | Comune, Nanico, Terran |
 | **Nala** | 90 | 20 | +9 | **+14** | Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto) **+16**, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 | Comune, Nanico, Orchesco, Goblin |
 | **Ragnhild** | 84 | 18 | +14 (+2 contro incantesimi) | **+5** (il gesto vero è l'incantesimo) | Conoscenze (arcane) **+26**, Sapienza Magica **+25**, Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15, Ascoltare +1, Osservare +1, Nascondersi +2, Muoversi Silenziosamente +2 · Sapere +10 | Comune, Nanico, Draconico, Gigante, Orchesco, Terran |
