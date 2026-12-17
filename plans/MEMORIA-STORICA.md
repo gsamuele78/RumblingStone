@@ -5618,7 +5618,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0466 · 2026-12-17 · Specchietto della Collana: il click di Durik vuol dire «il bersaglio è sotto»
 
 - **Data:** 2026-12-17
-- **PR:** #937
+- **PR:** #940
 - **ADR:** —
 - **Nodo:** R-172
 - **Temi:** specchietti, Collana, Durik, percezione tellurica
