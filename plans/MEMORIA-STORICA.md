@@ -127,7 +127,7 @@ repo scritto con altre parole.
 ### MS-0004 · 2026-10-12 · Routine settimanale del lunedì
 
 - **Data:** 2026-10-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** routine audit
 - **Origine:** memoria del progetto, riga 4 di 67 (versione prima della riduzione del 2026-11-12)
@@ -137,7 +137,7 @@ repo scritto con altre parole.
 ### MS-0005 · 2026-10-11 · Push dal computer del DM
 
 - **Data:** 2026-10-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** ambiente git
 - **Origine:** memoria del progetto, riga 5 di 67 (versione prima della riduzione del 2026-11-12)
@@ -199,7 +199,7 @@ repo scritto con altre parole.
 ### MS-0011 · 2026-10-18 · Versione più potente e terrificante
 
 - **Data:** 2026-10-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** regole preferenze
 - **Origine:** memoria del progetto, riga 11 di 67 (versione prima della riduzione del 2026-11-12)
@@ -393,7 +393,7 @@ repo scritto con altre parole.
 ### MS-0029 · 2026-10-23 · Rete del container: Hugging Face
 
 - **Data:** 2026-10-23
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** ambiente rete
 - **Origine:** memoria del progetto, riga 29 di 67 (versione prima della riduzione del 2026-11-12)
@@ -413,7 +413,7 @@ repo scritto con altre parole.
 ### MS-0031 · 2026-10-22 · Watabou dal container
 
 - **Data:** 2026-10-22
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** mappe citta
 - **Origine:** memoria del progetto, riga 31 di 67 (versione prima della riduzione del 2026-11-12)
@@ -456,7 +456,7 @@ repo scritto con altre parole.
 ### MS-0035 · 2026-10-23 · Merge passato al thread padre
 
 - **Data:** 2026-10-23
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** regole pr
 - **Origine:** memoria del progetto, riga 35 di 67 (versione prima della riduzione del 2026-11-12)
@@ -510,7 +510,7 @@ repo scritto con altre parole.
 ### MS-0040 · 2026-10-29 · Personaggi in posa con l'AI (ADR-0104)
 
 - **Data:** 2026-10-29
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0015 ADR-0104
 - **Temi:** immagini adr
 - **Origine:** memoria del progetto, riga 40 di 67 (versione prima della riduzione del 2026-11-12)
@@ -533,7 +533,7 @@ repo scritto con altre parole.
 ### MS-0042 · 2026-10-30 · Cuore della Montagna: schieramento dei nani
 
 - **Data:** 2026-10-30
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** mappe arc08 canone
 - **Origine:** memoria del progetto, riga 42 di 67 (versione prima della riduzione del 2026-11-12)
@@ -543,7 +543,7 @@ repo scritto con altre parole.
 ### MS-0043 · 2026-10-31 · Regola: vince la decisione senza regressione
 
 - **Data:** 2026-10-31
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** regole decisioni
 - **Origine:** memoria del progetto, riga 43 di 67 (versione prima della riduzione del 2026-11-12)
@@ -599,7 +599,7 @@ repo scritto con altre parole.
 ### MS-0048 · 2026-11-02 · Booklet pronto solo dopo lettura da DM
 
 - **Data:** 2026-11-02
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** regole booklet
 - **Origine:** memoria del progetto, riga 48 di 67 (versione prima della riduzione del 2026-11-12)
@@ -652,7 +652,7 @@ repo scritto con altre parole.
 ### MS-0053 · 2026-11-04 · Card chiuse solo se risolte
 
 - **Data:** 2026-11-04
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** regole card
 - **Origine:** memoria del progetto, riga 53 di 67 (versione prima della riduzione del 2026-11-12)
@@ -708,7 +708,7 @@ repo scritto con altre parole.
 ### MS-0058 · 2026-11-08 · Regola: si parte dallo standard di fatto
 
 - **Data:** 2026-11-08
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** regole dipendenze
 - **Origine:** memoria del progetto, riga 58 di 67 (versione prima della riduzione del 2026-11-12)
@@ -765,7 +765,7 @@ repo scritto con altre parole.
 ### MS-0063 · 2026-11-08 · Roadmap unica del motore
 
 - **Data:** 2026-11-08
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** roadmap
 - **Origine:** memoria del progetto, riga 63 di 67 (versione prima della riduzione del 2026-11-12)
@@ -788,7 +788,7 @@ repo scritto con altre parole.
 ### MS-0065 · 2026-11-10 · Milestone v1.1.0-v1.5.0
 
 - **Data:** 2026-11-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** roadmap milestone
 - **Origine:** memoria del progetto, riga 65 di 67 (versione prima della riduzione del 2026-11-12)
@@ -820,7 +820,7 @@ repo scritto con altre parole.
 ### MS-0068 · 2026-11-12 · La memoria storica nel repo e l'addendum del changelog
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0127
 - **Temi:** memoria regole ci
 - **Origine:** addendum della riga del 2026-11-12 «la memoria storica nel repo (ADR-0127)» in `plans/CHANGELOG.md`
@@ -885,7 +885,7 @@ repo scritto con altre parole.
 ### MS-0074 · 2026-11-12 · ADR-0126 lotto 2: armi e danno
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole motore schede
 - **Origine:** addendum della riga del 2026-11-12 «ADR-0126, lotto 2» in `plans/CHANGELOG.md`
@@ -907,7 +907,7 @@ repo scritto con altre parole.
 ### MS-0076 · 2026-11-12 · ADR-0126 lotto 3: incantatori
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole motore schede
 - **Origine:** addendum della riga del 2026-11-12 «ADR-0126, lotto 3» in `plans/CHANGELOG.md`
@@ -929,7 +929,7 @@ repo scritto con altre parole.
 ### MS-0078 · 2026-11-12 · ADR-0126 lotto 3-bis: classi di prestigio
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole motore schede
 - **Origine:** addendum della riga del 2026-11-12 «ADR-0126, lotto 3-bis» in `plans/CHANGELOG.md`
@@ -940,7 +940,7 @@ repo scritto con altre parole.
 ### MS-0079 · 2026-11-12 · ADR-0126 lotto 4: numero dei talenti
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole motore schede
 - **Origine:** addendum della riga del 2026-11-12 «ADR-0126, lotto 4» in `plans/CHANGELOG.md`
@@ -951,7 +951,7 @@ repo scritto con altre parole.
 ### MS-0080 · 2026-11-12 · ADR-0126 lotto 4: effetti dei talenti sulle abilità
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole motore schede
 - **Origine:** addendum della riga del 2026-11-12 «ADR-0126, lotto 4, seconda parte» in `plans/CHANGELOG.md`
@@ -962,7 +962,7 @@ repo scritto con altre parole.
 ### MS-0081 · 2026-11-12 · ADR-0126 lotto 3-ter: avanzamento d'incantatore delle classi di prestigio
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole motore schede
 - **Origine:** addendum della riga del 2026-11-12 «ADR-0126, lotto 3-ter» in `plans/CHANGELOG.md`
@@ -973,7 +973,7 @@ repo scritto con altre parole.
 ### MS-0082 · 2026-11-12 · Cancello del riferimento dei plugin
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0111, ADR-0123
 - **Temi:** documentazione plugin cancelli
 - **Origine:** addendum della riga del 2026-11-12 «Cancello del riferimento dei plugin» in `plans/CHANGELOG.md`
@@ -984,7 +984,7 @@ repo scritto con altre parole.
 ### MS-0083 · 2026-11-13 · ADR-0129: il volume da stampa è PDF/UA-1
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0129, ADR-0032
 - **Temi:** stampa booklet accessibilita document-ai
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0129: il volume da stampa è PDF/UA-1» in `plans/CHANGELOG.md`
@@ -1005,7 +1005,7 @@ repo scritto con altre parole.
 ### MS-0085 · 2026-11-12 · ADR-0126 coda del lotto 3: i fatti di una scheda in JSON
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole motore schede coerenza
 - **Origine:** addendum della riga del 2026-11-12 «ADR-0126, coda del lotto 3» in `plans/CHANGELOG.md`
@@ -1026,7 +1026,7 @@ repo scritto con altre parole.
 ### MS-0087 · 2026-11-13 · S8: le tattiche di una scheda contro la scheda
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0125
 - **Temi:** coerenza storia schede regole
 - **Origine:** voce scritta con la PR, per la riga del 2026-11-13 «ADR-0125, aggiunta S8» in `plans/CHANGELOG.md`
@@ -1037,7 +1037,7 @@ repo scritto con altre parole.
 ### MS-0088 · 2026-11-13 · ADR-0126 lotto 5: la creatura base
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole motore schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 5, prima parte» in `plans/CHANGELOG.md`
@@ -1047,7 +1047,7 @@ repo scritto con altre parole.
 ### MS-0089 · 2026-11-13 · ADR-0130: le emoji del volume vengono dal repo
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0130 ADR-0129 ADR-0020
 - **Temi:** stampa booklet font accessibilita document-ai
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0130: le emoji del volume da stampa vengono dal repo» in `plans/CHANGELOG.md`
@@ -1070,7 +1070,7 @@ repo scritto con altre parole.
 ### MS-0091 · 2026-11-13 · Decisioni del DM sulle schede: tagli, prestigio, talenti, Zog'tar
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede canone
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, decisioni del DM sulle card del 13/11» in `plans/CHANGELOG.md`
@@ -1081,7 +1081,7 @@ repo scritto con altre parole.
 ### MS-0092 · 2026-11-13 · ADR-0126 lotto 5: il grado di sfida
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede plugin
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 5 seconda parte: il grado di sfida» in `plans/CHANGELOG.md`
@@ -1104,7 +1104,7 @@ repo scritto con altre parole.
 ### MS-0094 · 2026-11-13 · ADR-0126 lotto 5: i fatti scheda per scheda
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede coerenza
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 5 terza parte: i fatti scheda per scheda» in `plans/CHANGELOG.md`
@@ -1115,7 +1115,7 @@ repo scritto con altre parole.
 ### MS-0095 · 2026-11-13 · ADR-0126 lotto 6: le abilità di classe
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede abilità
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 6 prima parte: le abilità di classe e il margine dei gradi» in `plans/CHANGELOG.md`
@@ -1126,7 +1126,7 @@ repo scritto con altre parole.
 ### MS-0096 · 2026-11-13 · ADR-0126 lotto 6: la penalità di armatura alla prova
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede abilità
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 6 seconda parte: la penalità di armatura alla prova» in `plans/CHANGELOG.md`
@@ -1148,7 +1148,7 @@ repo scritto con altre parole.
 ### MS-0098 · 2026-11-13 · ADR-0126 lotto 7: la velocità a terra
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 7 prima parte: la velocità a terra» in `plans/CHANGELOG.md`
@@ -1159,7 +1159,7 @@ repo scritto con altre parole.
 ### MS-0099 · 2026-11-13 · ADR-0126 lotto 7: resistenza agli incantesimi e riduzione del danno
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 7 seconda parte: resistenza agli incantesimi e riduzione del danno» in `plans/CHANGELOG.md`
@@ -1170,7 +1170,7 @@ repo scritto con altre parole.
 ### MS-0100 · 2026-11-13 · ADR-0126 lotto 7: le immunità del tipo
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 7 terza parte: le immunità del tipo» in `plans/CHANGELOG.md`
@@ -1181,7 +1181,7 @@ repo scritto con altre parole.
 ### MS-0101 · 2026-11-13 · ADR-0126 lotto 7: i linguaggi automatici
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 7 quarta parte: i linguaggi automatici» in `plans/CHANGELOG.md`
@@ -1192,7 +1192,7 @@ repo scritto con altre parole.
 ### MS-0102 · 2026-11-13 · ADR-0126 lotto 8: il valore dell'equipaggiamento
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 8 prima parte: il valore dell'equipaggiamento» in `plans/CHANGELOG.md`
@@ -1203,7 +1203,7 @@ repo scritto con altre parole.
 ### MS-0103 · 2026-11-13 · ADR-0126 lotto 5: il modificatore di livello delle razze senza dadi vita
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 5 quarta parte: il modificatore di livello delle razze senza dadi vita razziali» in `plans/CHANGELOG.md`
@@ -1214,7 +1214,7 @@ repo scritto con altre parole.
 ### MS-0104 · 2026-11-13 · ADR-0126 lotto 8: capacità speciali, pozioni, pergamene, bacchette
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 8 seconda parte: capacità speciali, pozioni, pergamene, bacchette» in `plans/CHANGELOG.md`
@@ -1224,7 +1224,7 @@ repo scritto con altre parole.
 ### MS-0105 · 2026-11-13 · ADR-0126: RI del Collezionista 38 e tratti dei non morti a tre schede
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, due decisioni del DM sulle card delle difese» in `plans/CHANGELOG.md`
@@ -1234,7 +1234,7 @@ repo scritto con altre parole.
 ### MS-0106 · 2026-11-13 · ADR-0131: il volume da stampa è anche PDF/A-2a
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0131 ADR-0129 ADR-0130
 - **Temi:** stampa booklet archiviazione document-ai
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0131: il volume da stampa è anche PDF/A-2a» in `plans/CHANGELOG.md`
@@ -1245,7 +1245,7 @@ repo scritto con altre parole.
 ### MS-0107 · 2026-11-13 · ADR-0091: le schede nell'ordine di Burnt Offerings
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0091
 - **Temi:** schede stampa booklet
 - **Origine:** riga del 2026-11-13 «ADR-0091, aggiornamento: le schede nell'ordine delle AP PF1e» in `plans/CHANGELOG.md`
@@ -1256,7 +1256,7 @@ repo scritto con altre parole.
 ### MS-0108 · 2026-11-13 · ADR-0126 lotto 8: adamantio, mithral, bastoni con le cariche
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0126, lotto 8 terza parte: adamantio, mithral, bastoni con le cariche» in `plans/CHANGELOG.md`
@@ -1266,7 +1266,7 @@ repo scritto con altre parole.
 ### MS-0109 · 2026-11-13 · Piano di recupero: D5 chiusa e lotto L4, il registro delle adozioni prende i lotti interni
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0076
 - **Temi:** piani decisioni adozioni registro
 - **Origine:** riga del 2026-11-13 «L4 · I piani fermi, una casella alla volta (e D5 chiusa)» in `plans/CHANGELOG.md`
@@ -1277,7 +1277,7 @@ repo scritto con altre parole.
 ### MS-0110 · 2026-11-14 · RICERCA-TOOL-LGM-2026 §3.1: la carta del cielo di Zalkatar
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0005 ADR-0019
 - **Temi:** arc09 handout immagini indagine
 - **Origine:** riga del 2026-11-14 «§3.1, la carta del cielo come handout» in `plans/CHANGELOG.md`
@@ -1288,7 +1288,7 @@ repo scritto con altre parole.
 ### MS-0111 · 2026-11-13 · B3: le carte da tavolo del Drappo prima della serata
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0020 ADR-0129 ADR-0131
 - **Temi:** stampa drappo standalone tavolo
 - **Origine:** riga del 2026-11-13 «Voce B3 della ricerca sul modulo pubblicabile: le carte da tavolo del Drappo» in `plans/CHANGELOG.md`
@@ -1299,7 +1299,7 @@ repo scritto con altre parole.
 ### MS-0112 · 2026-11-13 · ADR-0132: le copie delle immagini tengono la provenienza
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0132 ADR-0019
 - **Temi:** immagini provenienza booklet ai-generativa
 - **Origine:** addendum della riga del 2026-11-13 «ADR-0132: le copie delle immagini tengono la dichiarazione di provenienza» in `plans/CHANGELOG.md`
@@ -1310,7 +1310,7 @@ repo scritto con altre parole.
 ### MS-0113 · 2026-11-14 · ADR-0091: le voci che mancavano in sei schede di ARC07-DEF-4
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0091
 - **Temi:** schede stampa booklet regole
 - **Origine:** riga del 2026-11-14 «ADR-0091, le voci che mancavano nelle schede di ARC07-DEF-4» in `plans/CHANGELOG.md`
@@ -1321,7 +1321,7 @@ repo scritto con altre parole.
 ### MS-0114 · 2026-11-14 · ADR-0134: l'equipaggiamento standard dai Codex PF1e entro il valore del 3.5
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134, ADR-0126
 - **Temi:** regole schede equipaggiamento
 - **Origine:** riga del 2026-11-14 «ADR-0134 e ADR-0126, lotto 8 quarta parte: l'equipaggiamento standard» in `plans/CHANGELOG.md`
@@ -1332,7 +1332,7 @@ repo scritto con altre parole.
 ### MS-0115 · 2026-11-14 · RICERCA-TOOL-LGM-2026 §3.1: la carta del cielo con Stellarium 26.2
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0005 ADR-0019
 - **Temi:** arc09 handout immagini indagine
 - **Origine:** riga del 2026-11-14 «§3.1, la carta del cielo passa a Stellarium 26.2» in `plans/CHANGELOG.md`
@@ -1343,7 +1343,7 @@ repo scritto con altre parole.
 ### MS-0116 · 2026-11-14 · ADR-0133: la scheda a tutta pagina va su due colonne
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0133
 - **Temi:** schede stampa booklet typst
 - **Origine:** riga del 2026-11-14 «ADR-0133, la scheda a tutta pagina va su due colonne dentro il riquadro» in `plans/CHANGELOG.md`
@@ -1354,7 +1354,7 @@ repo scritto con altre parole.
 ### MS-0117 · 2026-11-13 · I giorni di «chi sa cosa» in state.yaml e la regola T2
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0125
 - **Temi:** coerenza storia canone state
 - **Origine:** voce scritta con la PR, per la riga del 2026-11-13 «Canone di «chi sa cosa»» in `plans/CHANGELOG.md`
@@ -1365,7 +1365,7 @@ repo scritto con altre parole.
 ### MS-0118 · 2026-11-14 · Generatore, lotto J: i sette modelli semplici di PF1e
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0034
 - **Temi:** generatore creature modelli pf1e
 - **Origine:** riga del 2026-11-14 «Lotto J, i modelli semplici di PF1e» in `plans/CHANGELOG.md`
@@ -1376,7 +1376,7 @@ repo scritto con altre parole.
 ### MS-0119 · 2026-11-14 · Regole, lotto 7 quinta parte: linguaggi di hobgoblin, orco, drow, duergar
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole linguaggi razze verifica-scheda
 - **Origine:** riga del 2026-11-14 «lotto 7 quinta parte» in `plans/CHANGELOG.md`
@@ -1387,7 +1387,7 @@ repo scritto con altre parole.
 ### MS-0120 · 2026-11-14 · Regole, lotto 6 terza parte: razze dei mostri, taglia e velocità nelle abilità
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole abilità razze saltare verifica-scheda
 - **Origine:** riga del 2026-11-14 «lotto 6 terza parte» in `plans/CHANGELOG.md`
@@ -1398,7 +1398,7 @@ repo scritto con altre parole.
 ### MS-0121 · 2026-11-14 · Regole, lotto 7 sesta parte: velocità di hobgoblin, orco, drow, duergar
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole velocità razze armature verifica-scheda
 - **Origine:** riga del 2026-11-14 «lotto 7 sesta parte» in `plans/CHANGELOG.md`
@@ -1409,7 +1409,7 @@ repo scritto con altre parole.
 ### MS-0122 · 2026-11-14 · Regole, lotto 8 quinta parte: la ricchezza di un file con più schede
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole ricchezza equipaggiamento master verifica-scheda
 - **Origine:** riga del 2026-11-14 «lotto 8 quinta parte» in `plans/CHANGELOG.md`
@@ -1420,7 +1420,7 @@ repo scritto con altre parole.
 ### MS-0123 · 2026-11-14 · Regole, lotti 6 e 7: velocità, linguaggi e abilità di un file con più schede
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole velocita linguaggi abilita master verifica-scheda
 - **Origine:** riga del 2026-11-14 «lotti 6 e 7: velocità, linguaggi e abilità di un file con più schede» in `plans/CHANGELOG.md`
@@ -1430,7 +1430,7 @@ repo scritto con altre parole.
 ### MS-0124 · 2026-11-14 · ADR-0134: il corredo delle schede PCGen e i Codex come complemento
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** schede equipaggiamento regole bestiario
 - **Origine:** riga del 2026-11-14 «ADR-0134, regola RC-001 applicata alle prime undici schede del Bestiario» in `plans/CHANGELOG.md`
@@ -1441,7 +1441,7 @@ repo scritto con altre parole.
 ### MS-0125 · 2026-11-14 · Regole, lotto 8 sesta parte: merci, proiettili, pezzi doppi e arco composito
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole ricchezza prezzi oggetti merci proiettili arco-composito verifica-scheda
 - **Origine:** riga del 2026-11-14 «lotto 8 sesta parte: merci, proiettili, pezzi doppi e arco composito nei prezzi 3.5» in `plans/CHANGELOG.md`
@@ -1452,7 +1452,7 @@ repo scritto con altre parole.
 ### MS-0126 · 2026-11-14 · Regole, lotto 5 quinta parte: i draghi veri per colore e categoria d'età
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole draghi creatura-base grado-di-sfida armatura-naturale verifica-scheda
 - **Origine:** riga del 2026-11-14 «lotto 5 quinta parte: i draghi veri per colore e categoria d'età» in `plans/CHANGELOG.md`
@@ -1463,7 +1463,7 @@ repo scritto con altre parole.
 ### MS-0127 · 2026-11-14 · Regole, lotto 5 sesta parte: il grado di sfida di chi avanza per dadi vita
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole grado-di-sfida avanzamento dadi-vita draghi verifica-scheda
 - **Origine:** riga del 2026-11-14 «lotto 5 sesta parte: il grado di sfida di chi avanza per dadi vita» in `plans/CHANGELOG.md`
@@ -1474,7 +1474,7 @@ repo scritto con altre parole.
 ### MS-0128 · 2026-11-14 · ADR-0134: le quattro decisioni del DM sul corredo
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** schede equipaggiamento regole bestiario
 - **Origine:** riga del 2026-11-14 «ADR-0134, regola RC-001: le quattro decisioni del DM sulle card del 14/11» in `plans/CHANGELOG.md`
@@ -1485,7 +1485,7 @@ repo scritto con altre parole.
 ### MS-0129 · 2026-11-14 · Regole: le tre risposte del DM su monaco, Arbitrax e Tyrgarun
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole schede variante-del-dm regole-custom draghi grado-di-sfida velocita verifica-scheda
 - **Origine:** riga del 2026-11-14 «le tre risposte del DM sulle card» in `plans/CHANGELOG.md`
@@ -1496,7 +1496,7 @@ repo scritto con altre parole.
 ### MS-0130 · 2026-11-14 · ADR-0134: il corredo dell'Hobgoblin Bladebearer
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** schede equipaggiamento regole bestiario
 - **Origine:** riga del 2026-11-14 «ADR-0134, regola RC-001: il corredo dell'Hobgoblin Bladebearer» in `plans/CHANGELOG.md`
@@ -1507,7 +1507,7 @@ repo scritto con altre parole.
 ### MS-0131 · 2026-11-14 · Regole, lotto 5 settima parte: il grado di sfida dei modelli dell'SRD
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole grado-di-sfida modelli scheletro zombi mezzo-immondo celestiale verifica-scheda conformita
 - **Origine:** riga del 2026-11-14 «lotto 5 settima parte: il grado di sfida dei modelli dell'SRD» in `plans/CHANGELOG.md`
@@ -1518,7 +1518,7 @@ repo scritto con altre parole.
 ### MS-0132 · 2026-11-14 · Regole, lotto 5 ottava parte: la base dichiarata con un modello che non ne cambia i numeri
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole creatura-base modelli celestiale immondo avanzamento dadi-vita gufo-gigante verifica-scheda
 - **Origine:** riga del 2026-11-14 «lotto 5 ottava parte: la base dichiarata con un modello che non ne cambia i numeri» in `plans/CHANGELOG.md`
@@ -1529,7 +1529,7 @@ repo scritto con altre parole.
 ### MS-0133 · 2026-11-14 · ADR-0134: Lythiel senza l'amuleto e i tiri salvezza del monaco
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** schede equipaggiamento regole bestiario png
 - **Origine:** riga del 2026-11-14 «ADR-0134, regola RC-001: due decisioni del DM sulle card del 14/11» in `plans/CHANGELOG.md`
@@ -1540,7 +1540,7 @@ repo scritto con altre parole.
 ### MS-0134 · 2026-11-14 · Regole: lo Skeletal Dire Lion ha 16 dadi vita e grado di sfida 7
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole grado-di-sfida scheletro skeletal-dire-lion ghostlord decisione-dm
 - **Origine:** riga del 2026-11-14 «risposta del DM sulla card dello Skeletal Dire Lion» in `plans/CHANGELOG.md`
@@ -1551,7 +1551,7 @@ repo scritto con altre parole.
 ### MS-0135 · 2026-11-14 · A6: il dossier delle piste di ARC-09
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** indagine piste ARC-09 torre-invisibile zalkatar sonjak collezionista ghaurush zin-thara carta-del-cielo travaso gate
 - **Origine:** riga del 2026-11-14 «A6, il dossier delle piste di ARC-09» in `plans/CHANGELOG.md`
@@ -1562,7 +1562,7 @@ repo scritto con altre parole.
 ### MS-0136 · 2026-11-14 · ADR-0134: il corredo del Fantino Cavaliere del Palio
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** schede equipaggiamento regole palio
 - **Origine:** riga del 2026-11-14 «ADR-0134, regola RC-001: il corredo del Fantino Cavaliere del Palio» in `plans/CHANGELOG.md`
@@ -1573,7 +1573,7 @@ repo scritto con altre parole.
 ### MS-0137 · 2026-11-14 · ARC-07/08: nuovi nomi e appellativi degli Eroi di Hammerfist e della Madre Superiora
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** arc08 arc07 nomi pregen eroi-di-hammerfist decisione-dm
 - **Origine:** riga del 2026-11-14 «Nomi degli Eroi di Hammerfist scelti dal DM» in `plans/CHANGELOG.md`
@@ -1584,7 +1584,7 @@ repo scritto con altre parole.
 ### MS-0138 · 2026-11-14 · Regole: l'armatura naturale dei modelli dell'SRD
 
 - **Data:** 2026-11-14
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole armatura-naturale modelli scheletro mezzo-immondo mezzo-drago lich vampiro zombi
 - **Origine:** riga del 2026-11-14 «lotto 5 nona parte» in `plans/CHANGELOG.md`
@@ -1595,7 +1595,7 @@ repo scritto con altre parole.
 ### MS-0139 · 2026-11-15 · ARC-09: il Borin di P1B e P1C è il pregen Borin Giuraferro, col martello
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** arc09 pregen borin aegis-fang eroi-di-hammerfist decisione-dm
 - **Origine:** riga del 2026-11-15 «ARC-09, scelta del DM sulla card del 15/11» in `plans/CHANGELOG.md`
@@ -1606,7 +1606,7 @@ repo scritto con altre parole.
 ### MS-0140 · 2026-11-15 · ADR-0134: il corredo del Fantino Ladro e della Drow Chierica di Lolth del Palio e del Collezionista
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** schede equipaggiamento regole palio
 - **Origine:** riga del 2026-11-15 «ADR-0134, regola RC-001: il corredo del Fantino Ladro e della Drow Chierica di Lolth del Palio e del Collezionista» in `plans/CHANGELOG.md`
@@ -1617,7 +1617,7 @@ repo scritto con altre parole.
 ### MS-0141 · 2026-11-15 · Le prove sul portatile con la RTX 4050 hanno uno script ciascuna
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0089 · ADR-0125
 - **Temi:** prove-4050 gpu ollama llm-locale coerenza immagini gemini
 - **Origine:** riga del 2026-11-15 «Prove sul portatile con la RTX 4050» in `plans/CHANGELOG.md`
@@ -1628,7 +1628,7 @@ repo scritto con altre parole.
 ### MS-0142 · 2026-11-15 · ARC-07: la tattica di Skullcrusher diventa dinamica, e la misura del duello
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0118
 - **Temi:** arc07 skullcrusher tattiche drago simulazione barile decisione-dm
 - **Origine:** riga del 2026-11-15 «ARC-07 DEF-4 Scena 11, la tattica di Skullcrusher» in `plans/CHANGELOG.md`
@@ -1650,7 +1650,7 @@ repo scritto con altre parole.
 ### MS-0144 · 2026-11-15 · Zog'tar sulla breccia dell'alba separa e finisce, e sa che i nani volano
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche villain zogtar arc07 simulazione barile balvar
 - **Origine:** riga del 2026-11-15 «Tattiche di villain e PNG, primo gruppo (ARC-07)» in `plans/CHANGELOG.md`
@@ -1661,7 +1661,7 @@ repo scritto con altre parole.
 ### MS-0145 · 2026-11-15 · Ozyrrandion tentatore, l'Avatar di Tiamat sul Mythal, l'oscurità di Fauci su di sé
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** draghi tattiche ozyrrandion tiamat fauci mythal decisione-dm arc08 arc09
 - **Origine:** riga del 2026-11-15 «Tattiche dei draghi, seconde card del DM del 15/11» in `plans/CHANGELOG.md`
@@ -1672,7 +1672,7 @@ repo scritto con altre parole.
 ### MS-0146 · 2026-11-15 · Xal'thor con l'esplosione mentale a volontà, Kragar con una tattica che sbilancia anche il nano
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche villain xalthor kragar torneo dauth arc09 simulazione decisione-dm
 - **Origine:** riga del 2026-11-15 «Tattiche di villain e PNG, ARC-09 lotto 1 (Torneo di Dauth)» in `plans/CHANGELOG.md`
@@ -1683,7 +1683,7 @@ repo scritto con altre parole.
 ### MS-0147 · 2026-11-15 · Zalkatar che non scende mai in mischia, Xilthra con una scheda legale al posto dell'Ombra Drow
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche villain zalkatar xilthra torre sabotaggio arc09 simulazione decisione-dm scheda-legale
 - **Origine:** riga del 2026-11-15 «Tattiche di villain e PNG, ARC-09 lotto 2» in `plans/CHANGELOG.md`
@@ -1694,7 +1694,7 @@ repo scritto con altre parole.
 ### MS-0148 · 2026-11-15 · Il duello di Karruk sui gradini uccide quasi sempre il campione
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche villain karruk zarim rethmar torneo arc09 simulazione duello
 - **Origine:** riga del 2026-11-15 «Tattiche di villain e PNG, ARC-09 lotto 3» in `plans/CHANGELOG.md`
@@ -1704,7 +1704,7 @@ repo scritto con altre parole.
 ### MS-0149 · 2026-11-15 · Eroi di Hammerfist: rosa a sei, eroe al DM sullo sfondo, Cantitrici e capi con nome
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** arc08 arc07 pregen eroi-di-hammerfist cantitrici decisione-dm schede pf1e
 - **Origine:** riga del 2026-11-15 «Eroi di Hammerfist, scelte del DM sulle card del 15/11» in `plans/CHANGELOG.md`
@@ -1715,7 +1715,7 @@ repo scritto con altre parole.
 ### MS-0150 · 2026-11-15 · Regole: le caratteristiche che i modelli dell'SRD cambiano
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole caratteristiche modelli scheletro zombi mezzo-immondo mezzo-drago lich vampiro fantasma
 - **Origine:** riga del 2026-11-15 «lotto 5 decima parte» in `plans/CHANGELOG.md`
@@ -1726,7 +1726,7 @@ repo scritto con altre parole.
 ### MS-0151 · 2026-11-15 · Regole: la velocità delle creature coi dadi vita razziali
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole velocita creature-base ogre barbaro armatura dadi-vita-razziali
 - **Origine:** riga del 2026-11-15 «lotto 7 settima parte» in `plans/CHANGELOG.md`
@@ -1737,7 +1737,7 @@ repo scritto con altre parole.
 ### MS-0152 · 2026-11-15 · «Chi sa cosa»: una riga per il Conte Valerius e tre giorni nuovi
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0125
 - **Temi:** stato campagna conoscenze chi-sa-cosa doppione decisione-dm coerenza-storia
 - **Origine:** riga del 2026-11-15 «"Chi sa cosa", dopo la #419» in `plans/CHANGELOG.md`
@@ -1748,7 +1748,7 @@ repo scritto con altre parole.
 ### MS-0153 · 2026-11-15 · I draghi e il See the Unseen di Artemis: chi lo sa e chi lo scopre
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** draghi tattiche artemis invisibilita tyrgarun ozyrrandion fauci conoscenza decisione-dm arc08 arc09
 - **Origine:** riga del 2026-11-15 «Tattiche dei draghi contro il See the Unseen di Artemis» in `plans/CHANGELOG.md`
@@ -1758,7 +1758,7 @@ repo scritto con altre parole.
 ### MS-0154 · 2026-11-15 · ADR-0134: il corredo di sette schede (Dovil, Drow Assassina, Duergar mago/ladro, Maewen, Varis, Tempestas, Therysol)
 
 - **Data:** 2026-11-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** schede equipaggiamento regole drow duergar png
 - **Origine:** riga del 2026-11-15 «ADR-0134, regola RC-001: il corredo di sette schede» in `plans/CHANGELOG.md`
@@ -1769,7 +1769,7 @@ repo scritto con altre parole.
 ### MS-0155 · 2026-11-16 · PIANO-RECUPERO chiuso: L2, L5 e L6, il registro dei rami di nuovo a zero
 
 - **Data:** 2026-11-16
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** piani recupero registro-rami contenuti-nei-rami decisioni-dm chiusura-piano drappo
 - **Origine:** riga del 2026-11-16 «L2, L5 e L6: il piano si chiude» in `plans/CHANGELOG.md`
@@ -1791,7 +1791,7 @@ repo scritto con altre parole.
 ### MS-0157 · 2026-11-17 · Ozyrrandion informato sui PG solo se Sethrax è fuggito
 
 - **Data:** 2026-11-17
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche draghi ozyrrandion zalkatar sethrax canone decisioni-dm coerenza
 - **Origine:** riga del 2026-11-17 «Ozyrrandion parte informato sui PG solo se Sethrax è fuggito dal Torneo col seme» in `plans/CHANGELOG.md`
@@ -1802,7 +1802,7 @@ repo scritto con altre parole.
 ### MS-0158 · 2026-11-17 · Sethrax ha un primo round solo; Azarr Kul e Ushgar già al meglio
 
 - **Data:** 2026-11-17
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche villain sethrax torneo azarr-kul ushgar ghaurush rethmar arc09 coerenza decisioni-dm simulazione
 - **Origine:** riga del 2026-11-17 «Tattiche di villain e PNG, ARC-09 lotto 4 (Sethrax, Azarr Kul, Ushgar)» in `plans/CHANGELOG.md`
@@ -1813,7 +1813,7 @@ repo scritto con altre parole.
 ### MS-0159 · 2026-11-17 · I villain senza duello di ARC-09 completano lo schema
 
 - **Data:** 2026-11-17
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche villain collezionista ghostlord valerius palio sonjak arc09 schema decisioni-dm
 - **Origine:** riga del 2026-11-17 «Tattiche di villain e PNG, ARC-09 lotto 5, villain senza duello» in `plans/CHANGELOG.md`
@@ -1823,7 +1823,7 @@ repo scritto con altre parole.
 ### MS-0160 · 2026-11-17 · Regole: il segugio infernale rifatto mezzo-immondo dall'SRD
 
 - **Data:** 2026-11-17
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole modelli mezzo-immondo hell-hound armatura-naturale creature-base decisioni-dm
 - **Origine:** riga del 2026-11-17 «lotto 5 undicesima parte» in `plans/CHANGELOG.md`
@@ -1845,7 +1845,7 @@ repo scritto con altre parole.
 ### MS-0162 · 2026-11-17 · Le marche ristampate nei booklet generati non sono debito nuovo
 
 - **Data:** 2026-11-17
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** inferred marcature ratchet inventory_inferred booklet generati copie baseline
 - **Origine:** riga del 2026-11-17 «`inventory_inferred` non conta due volte la marca ristampata in un file generato» in `plans/CHANGELOG.md`
@@ -1856,7 +1856,7 @@ repo scritto con altre parole.
 ### MS-0163 · 2026-11-17 · Il generatore scrive la scuola di Incantesimi focalizzati
 
 - **Data:** 2026-11-17
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** generatore talenti incantesimi lessico scuole spell-focus decisioni-dm
 - **Origine:** riga del 2026-11-17 «ADR-0126, il generatore: Incantesimi focalizzati con la scuola» in `plans/CHANGELOG.md`
@@ -1878,7 +1878,7 @@ repo scritto con altre parole.
 ### MS-0165 · 2026-11-18 · La nota di Incantesimi focalizzati solo quando cambia la scelta
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** generatore talenti spell-focus impronte conto rumore
 - **Origine:** riga del 2026-11-18 «ADR-0126, il generatore: la nota «niente Incantesimi focalizzati» nel conto» in `plans/CHANGELOG.md`
@@ -1889,7 +1889,7 @@ repo scritto con altre parole.
 ### MS-0166 · 2026-11-18 · La memoria storica si ritrova per PR e si confronta con la memoria delle sessioni
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0137 ADR-0127
 - **Temi:** memoria-storica memoria processo audit thread card
 - **Origine:** riga del 2026-11-18 «ADR-0137, la memoria storica a ogni blocco di lavoro» in `plans/CHANGELOG.md`
@@ -1900,7 +1900,7 @@ repo scritto con altre parole.
 ### MS-0167 · 2026-11-18 · Kit 4050: quattro errori trovati rileggendo, prima del primo giro
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0136
 - **Temi:** prove-4050 kit distrobox box-appeso vulkan scheda-integrata powershell bom verifica
 - **Origine:** riga del 2026-11-18 «Kit delle prove 4050, rilettura a caccia di errori chiesta dal DM il 18/11» in `plans/CHANGELOG.md`
@@ -1922,7 +1922,7 @@ repo scritto con altre parole.
 ### MS-0169 · 2026-11-12 · Regola di merge: una PR entra senza un nuovo sì se verde, dichiarata e misurata
 
 - **Data:** 2026-11-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** merge regole processo coordinatore thread
 - **Origine:** regola del DM nella chat di progetto (2026-11-12), tenuta solo nella memoria delle sessioni; archiviata dal thread «Rendere obbligatoria la memoria storica»
@@ -1933,7 +1933,7 @@ repo scritto con altre parole.
 ### MS-0170 · 2026-11-13 · Le decisioni del DM vanno sempre su card, con scheda, file e riga
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** card decisioni processo coordinatore
 - **Origine:** richiesta del DM del 2026-11-13 nel thread delle regole e addendum alle istruzioni di progetto del 2026-11-15
@@ -1943,7 +1943,7 @@ repo scritto con altre parole.
 ### MS-0171 · 2026-11-13 · Il rilascio 1.1.0 aspetta le promozioni a stable
 
 - **Data:** 2026-11-13
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0099
 - **Temi:** rilascio v110 canali card
 - **Origine:** scelta del DM su una card del thread dell'audit settimanale (2026-11-13)
@@ -1975,7 +1975,7 @@ repo scritto con altre parole.
 ### MS-0174 · 2026-11-18 · Il cancello della coda della memoria storica
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0138 ADR-0137
 - **Temi:** memoria-storica coda cancello thread routine
 - **Origine:** riga del 2026-11-18 «ADR-0138, il cancello della coda della memoria storica» in `plans/CHANGELOG.md`
@@ -1997,7 +1997,7 @@ repo scritto con altre parole.
 ### MS-0176 · 2026-10-29 · Immagini in posa: licenze ammesse e niente servizi a pagamento
 
 - **Data:** 2026-10-29
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0015 ADR-0019
 - **Temi:** immagini licenze comfyui kaggle
 - **Origine:** thread «Immagini dei personaggi in posa con l'AI», risposte del DM del 2026-10-29 e card dello stesso giorno
@@ -2009,7 +2009,7 @@ repo scritto con altre parole.
 ### MS-0177 · 2026-10-31 · Immagini in posa: la prova con Gemini si fa a mano, e non è mai stata misurata
 
 - **Data:** 2026-10-31
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** immagini gemini card
 - **Origine:** card del 2026-10-31 nel thread «Immagini dei personaggi in posa con l'AI»
@@ -2020,7 +2020,7 @@ repo scritto con altre parole.
 ### MS-0178 · 2026-11-08 · Immagini in posa: revisione con gli standard di fatto, ADR-0115 mai prenotato
 
 - **Data:** 2026-11-08
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0115 ADR-0114
 - **Temi:** immagini adr standard-di-fatto
 - **Origine:** thread «Immagini dei personaggi in posa con l'AI», revisione dell'8/11 dopo l'allineamento del coordinatore
@@ -2053,7 +2053,7 @@ repo scritto con altre parole.
 ### MS-0181 · 2026-11-18 · Il ricontrollo delle prove 4050: sette errori negli script di lettore, immagini e Gemini
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** prove-4050 comfyui lowvram immagini lettore ollama gemini takeout ricontrollo errori
 - **Origine:** riga del 2026-11-18 «Prove sulla RTX 4050, ricontrollo chiesto dal DM il 18/11» in `plans/CHANGELOG.md`
@@ -2064,7 +2064,7 @@ repo scritto con altre parole.
 ### MS-0182 · 2026-11-18 · D2 del Drappo: quattro difetti dello script FLUX trovati al ricontrollo
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** drappo immagini flux comfyui prove-4050 pillow c2pa pytorch regressione
 - **Origine:** riga del 2026-11-18 «D2, collaudo dell'arte del Drappo: quattro difetti dello script trovati al ricontrollo» in `plans/CHANGELOG.md`
@@ -2075,7 +2075,7 @@ repo scritto con altre parole.
 ### MS-0183 · 2026-11-18 · La scuola di tutti gli incantesimi delle liste PF1e
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** generatore talenti incantesimi scuole spell-focus pf1e prd ricontrollo
 - **Origine:** riga del 2026-11-18 «ADR-0126, ricontrollo di Incantesimi focalizzati» in `plans/CHANGELOG.md`
@@ -2086,7 +2086,7 @@ repo scritto con altre parole.
 ### MS-0184 · 2026-11-18 · RICERCA-TOOL-LGM-2026 §3.1: la carta del cielo passa dal 30 Mirtul al 30 Flamerule
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0005 ADR-0019
 - **Temi:** arc09 handout immagini calendario canone
 - **Origine:** riga del 2026-11-18 «§3.1, ricontrollo della carta del cielo chiesto dal DM» in `plans/CHANGELOG.md`
@@ -2097,7 +2097,7 @@ repo scritto con altre parole.
 ### MS-0185 · 2026-11-18 · Le impronte rosse dal 14/11 erano dati, provato incrociando codice e dati
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0111
 - **Temi:** impronte banco-invarianza regressione prova-incrociata audit indice piani
 - **Origine:** riga del 2026-11-18 «Correzioni dall'audit del 18/11» in `plans/CHANGELOG.md`
@@ -2108,7 +2108,7 @@ repo scritto con altre parole.
 ### MS-0186 · 2026-11-18 · Kit 4050: sandbox Flatpak al primo giro, installazione interrotta al secondo
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0136
 - **Temi:** prove-4050 kit flatpak sandbox ospite verifica primo-giro asus pulisci box-a-meta installazione-interrotta stty terminale-grezzo scaletta
 - **Origine:** riga del 2026-11-18 «Kit delle prove 4050, primo giro del DM sull'ASUS» in `plans/CHANGELOG.md`
@@ -2119,7 +2119,7 @@ repo scritto con altre parole.
 ### MS-0187 · 2026-11-19 · Il talento di una variante non è della scheda: falso positivo di conformita_statblocchi
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** conformita statblocchi talenti variante hobgoblin falso-positivo impronte audit
 - **Origine:** riga del 2026-11-19 «`conformita_statblocchi`: il talento di una riga di variante» in `plans/CHANGELOG.md`
@@ -2129,7 +2129,7 @@ repo scritto con altre parole.
 ### MS-0188 · 2026-11-18 · ADR-0134: ricontrollo del corredo di dieci schede, quattro note corrette
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** schede equipaggiamento regole drow ricontrollo
 - **Origine:** riga del 2026-11-18 «ADR-0134, regola RC-001: ricontrollo del corredo di dieci schede» in `plans/CHANGELOG.md`
@@ -2140,7 +2140,7 @@ repo scritto con altre parole.
 ### MS-0189 · 2026-11-18 · Sei frasi del lotto 5 delle tattiche corrette contro la loro fonte
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche villain palio ghostlord collezionista arc09 errori rilettura inferred
 - **Origine:** riga del 2026-11-18 «Tattiche di villain e PNG, ARC-09 lotto 5: sei frasi corrette dopo la rilettura chiesta dal DM» in `plans/CHANGELOG.md`
@@ -2151,7 +2151,7 @@ repo scritto con altre parole.
 ### MS-0190 · 2026-11-18 · Calendario di ARC-09: quickstart e armate allineati a state.yaml
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0125
 - **Temi:** calendario arc-09 torneo dauth finestre quickstart armate decisione-dm coerenza-storia
 - **Origine:** riga del 2026-11-18 «Calendario di ARC-09» in `plans/CHANGELOG.md`
@@ -2162,7 +2162,7 @@ repo scritto con altre parole.
 ### MS-0191 · 2026-11-18 · I «Mirtul» rimasti in ARC-09 diventano «Flamerule», con un cancello
 
 - **Data:** 2026-11-18
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0125
 - **Temi:** calendario arc-09 mirtul flamerule torre-invisibile lettera-brenna tempestas decisione-dm cancello
 - **Origine:** riga del 2026-11-18 «Calendario di ARC-09: i «Mirtul» rimasti» in `plans/CHANGELOG.md`
@@ -2173,7 +2173,7 @@ repo scritto con altre parole.
 ### MS-0192 · 2026-11-19 · Il lettore da 7B sulla RTX 4050 non entra nel verificatore della storia
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0125
 - **Temi:** coerenza-storia rag lettore qwen2.5 7b rtx-4050 ollama prova-4050 esito-negativo
 - **Origine:** riga del 2026-11-19 «Lettore del RAG per «chi sa cosa»» in `plans/CHANGELOG.md`
@@ -2184,7 +2184,7 @@ repo scritto con altre parole.
 ### MS-0193 · 2026-11-19 · La memoria corta passa il limite: il tetto di 12 KB diventa un controllo
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0139
 - **Temi:** memoria memoria-storica cancello tetto processo
 - **Origine:** riga del 2026-11-19 «ADR-0139: la memoria corta ha un tetto» in `plans/CHANGELOG.md`
@@ -2194,7 +2194,7 @@ repo scritto con altre parole.
 ### MS-0194 · 2026-11-19 · La configurazione Claude del repo non arrivava nei thread del progetto
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0140
 - **Temi:** claude-code best-practice thread hook claude-md agents-md mcp rumblingstone-tools contesto token skilloverrides
 - **Origine:** riga del 2026-11-19 «ADR-0140 (proposta), la configurazione Claude del repo arriva anche nei thread» in `plans/CHANGELOG.md`
@@ -2205,7 +2205,7 @@ repo scritto con altre parole.
 ### MS-0195 · 2026-11-19 · Spenti per RumblingStone i plugin dell'account mai usati nel repo
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0140
 - **Temi:** claude-code plugin enabledplugins contesto token mcp best-practice decisione-dm thread
 - **Origine:** riga del 2026-11-19 «ADR-0140 accettata: i plugin dell'account che il repo non ha mai usato» in `plans/CHANGELOG.md`
@@ -2216,7 +2216,7 @@ repo scritto con altre parole.
 ### MS-0196 · 2026-11-19 · Riaccesi i plugin di metodo di sviluppo
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0140
 - **Temi:** claude-code plugin enabledplugins contesto token sviluppo decisione-dm thread
 - **Origine:** riga del 2026-11-19 «ADR-0140, correzione: riaccesi per RumblingStone i nove plugin di metodo di sviluppo» in `plans/CHANGELOG.md`
@@ -2227,7 +2227,7 @@ repo scritto con altre parole.
 ### MS-0197 · 2026-11-19 · Le regole di AGENTS.md arrivano con i file
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0141
 - **Temi:** claude-code contesto token rules agents-md progressive-disclosure decisione-dm thread
 - **Origine:** riga del 2026-11-19 «ADR-0141: le regole di AGENTS.md arrivano a Claude con i file a cui servono» in `plans/CHANGELOG.md`
@@ -2238,7 +2238,7 @@ repo scritto con altre parole.
 ### MS-0198 · 2026-11-19 · `.claudeignore` diventa regole deny, e la guida al ritorno indietro
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0142
 - **Temi:** claude-code claudeignore permissions deny contesto grep guida regressione decisione-dm thread
 - **Origine:** riga del 2026-11-19 «ADR-0142: `.claudeignore` diventa regole `Read` di `permissions.deny`» in `plans/CHANGELOG.md`
@@ -2249,7 +2249,7 @@ repo scritto con altre parole.
 ### MS-0199 · 2026-11-19 · I gate veloci della CI prima del push (pre-commit, hook locale)
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0143
 - **Temi:** ci pre-commit hook gate-locale pre-push tdd thread misura decisione-dm
 - **Origine:** riga del 2026-11-19 «ADR-0143: i gate bloccanti e veloci della CI girano prima del push» in `plans/CHANGELOG.md`
@@ -2260,7 +2260,7 @@ repo scritto con altre parole.
 ### MS-0200 · 2026-11-19 · Due test che fallivano solo nei container dei thread
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** test ermetici tdd thread build shallow conformita fase1
 - **Origine:** riga del 2026-11-19 «Due test che dipendevano dalla macchina, corretti con il test scritto prima» in `plans/CHANGELOG.md`
@@ -2271,7 +2271,7 @@ repo scritto con altre parole.
 ### MS-0201 · 2026-11-19 · Il kit delle prove sulla 4050 salva in un log tutto quello che scrive
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0136
 - **Temi:** prove-4050 kit log tee transcript windows tdd misura
 - **Origine:** riga del 2026-11-19 «Log di ogni giro del kit» in `plans/CHANGELOG.md`
@@ -2281,7 +2281,7 @@ repo scritto con altre parole.
 ### MS-0202 · 2026-11-19 · ADR-0134: danno entro 9 m della Drow Assassina e tabella di Varis
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** corredo rc-001 schede bestiario decisione-dm card tiro-ravvicinato
 - **Origine:** riga del 2026-11-19 «ADR-0134, regola RC-001: due scelte del DM sulle card del 19/11» in `plans/CHANGELOG.md`
@@ -2292,7 +2292,7 @@ repo scritto con altre parole.
 ### MS-0203 · 2026-11-19 · I sicari di Sonjak al Palio possono rapire il fantino
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche villain palio sonjak sicari drow fantino arc09 decisione-dm card coerenza
 - **Origine:** riga del 2026-11-19 «Tattiche di villain e PNG, Palio: i sicari di Sonjak possono puntare il cavallo o il fantino» in `plans/CHANGELOG.md`
@@ -2303,7 +2303,7 @@ repo scritto con altre parole.
 ### MS-0204 · 2026-11-19 · Rilettura completa dei lotti 1-4 delle tattiche: due contraddizioni con la scheda
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** tattiche villain xalthor xilthra zalkatar kragar arc09 rilettura decisione-dm card slot suggestione
 - **Origine:** riga del 2026-11-19 «Tattiche di villain e PNG, rilettura completa dei lotti 1-4 contro le schede» in `plans/CHANGELOG.md`
@@ -2336,7 +2336,7 @@ repo scritto con altre parole.
 ### MS-0207 · 2026-11-19 · Revisione delle scelte storiche con dnd.arkalseif.info: venti card del DM
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** revisione storica arkalseif schede domini chierici talenti spymaster sublime-chord stormsinger card verifica-scheda
 - **Origine:** riga del 2026-11-19 «revisione storica delle schede su dnd.arkalseif.info» in `plans/CHANGELOG.md`
@@ -2359,7 +2359,7 @@ repo scritto con altre parole.
 ### MS-0209 · 2026-11-19 · Le tecniche di prosa proprie del repo, messe accanto alle case
 
 - **Data:** 2026-11-19
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0093
 - **Temi:** prosa standard editoriale cieco corpus paizo wotc caratteristiche decisione-dm card
 - **Origine:** riga del 2026-11-19 «RICERCA-PROSA-PECULIARE» in `plans/CHANGELOG.md`
@@ -2413,7 +2413,7 @@ repo scritto con altre parole.
 ### MS-0214 · 2026-11-20 · Il corredo nella prosa senza grassetto non si leggeva, e sei schede passano nel recinto
 
 - **Data:** 2026-11-20
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0134
 - **Temi:** corredo equipaggiamento rc-001 ricchezza tabella 4-23 verifica_scheda pcg modificatori razziali bestiario
 - **Origine:** riga del 2026-11-20 «le sei schede di `Bestiario/mostri/` che avevano il corredo solo nella prosa» in `plans/CHANGELOG.md`
@@ -2423,7 +2423,7 @@ repo scritto con altre parole.
 ### MS-0215 · 2026-11-20 · L'orco regular senza la razza, Karkilan e l'orco berserk con l'ira dentro i numeri base
 
 - **Data:** 2026-11-20
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0118
 - **Temi:** pcgen pcg razza ira barbaro karkilan orco berserk card verifica-scheda
 - **Origine:** riga del 2026-11-20 «Caratteristiche dal .pcg: l'ira dentro i numeri» in `plans/CHANGELOG.md`
@@ -2434,7 +2434,7 @@ repo scritto con altre parole.
 ### MS-0216 · 2026-11-21 · Tordek è Monaco anche sulla carta, e dominare persone non è permanente
 
 - **Data:** 2026-11-21
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** regole pg tordek monaco barbaro trascrizione srd incantesimi dominare persone confusione durata mantello resistenza inferred skill
 - **Origine:** riga del 2026-11-21 «Due incoerenze trovate dal thread dei draghi» in `plans/CHANGELOG.md`
@@ -2467,7 +2467,7 @@ repo scritto con altre parole.
 ### MS-0219 · 2026-11-21 · Skullcrusher arriva al duello con i suoi oggetti, e la runa del martello di Balvar
 
 - **Data:** 2026-11-21
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Temi:** skullcrusher drago nero vecchio incantesimi conosciuti stregone oggetti tesoro anello mantello bacchetta paura pergamene dominare suggestione immagine speculare gittate eldritch spear runa zeth balvar martello boost
 - **Origine:** riga del 2026-11-21 «Skullcrusher Vecchio come al duello del 20/11» in `plans/CHANGELOG.md`
@@ -2532,7 +2532,7 @@ repo scritto con altre parole.
 ### MS-0225 · 2026-11-25 · `.claudeignore` copre anche le cartelle `rendered-*` dei temi delle mappe
 
 - **Data:** 2026-11-25
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0142
 - **Temi:** claude-code claudeignore permissions deny contesto grep mappe rendered svg misura decisione-dm thread
 - **Origine:** riga del 2026-11-25 «ADR-0142, aggiunta: la voce `**/rendered-*/` in `.claudeignore`» in `plans/CHANGELOG.md`
@@ -2553,7 +2553,7 @@ repo scritto con altre parole.
 ### MS-0227 · 2026-11-25 · Le caratteristiche dei PNG dentro una regola: .pcg, acquisto a punti o serie della DMG
 
 - **Data:** 2026-11-25
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Temi:** regole caratteristiche razza dadi vita razziali serie élite acquisto a punti pcg drow orog abilità bonus razziale oggetti ricchezza
 - **Origine:** riga del 2026-11-25 «Lotto «razze coi dadi vita razziali» e caratteristiche» in `plans/CHANGELOG.md`
@@ -2588,7 +2588,7 @@ repo scritto con altre parole.
 ### MS-0230 · 2026-11-26 · Tredici card del 26/11 sulle schede: drow, Lythiel, Maewen, sicari del Palio, oggetti di Balvar
 
 - **Data:** 2026-11-26
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126 ADR-0074 ADR-0105 ADR-0007
 - **Temi:** regole caratteristiche drow talenti GS RI corredo tabella 4-23 elfo dei boschi età Lythiel Maewen Zin'thara assassina Lolth sacerdotessa guardia nobile Palio sicari include componenti Balvar oggetti
 - **Origine:** riga del 2026-11-26 «Le tredici scelte di Jfs sulle card del 26/11» in `plans/CHANGELOG.md`
@@ -2600,7 +2600,7 @@ repo scritto con altre parole.
 ### MS-0231 · 2026-11-26 · Il ritmo della frase al cieco: nessuna differenza, la breve davanti
 
 - **Data:** 2026-11-26
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0093
 - **Temi:** prosa cieco ritmo frase case paizo controlli sensi decisione-dm card monologo nomi
 - **Origine:** riga del 2026-11-26 «RICERCA-PROSA-PECULIARE» in `plans/CHANGELOG.md`
@@ -2622,7 +2622,7 @@ repo scritto con altre parole.
 ### MS-0233 · 2026-11-26 · Grimjaw rinforzato con l'opzione A e i quattro punti aperti del Palio
 
 - **Data:** 2026-11-26
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0118 ADR-0091 ADR-0109
 - **Temi:** regole Grimjaw boosting Robustezza Migliorata Guerriero GS EL simulatore pregen ARC-08 Morale pozione Palio sangue nero veleno cavallo fantino stalla
 - **Origine:** riga del 2026-11-26 «Grimjaw rinforzato e i quattro punti aperti della #523» in `plans/CHANGELOG.md`
@@ -2646,7 +2646,7 @@ repo scritto con altre parole.
 ### MS-0235 · 2026-11-20 · Le introduzioni dei capitoli si confrontano con gli AP, e S1 misura quello che si legge
 
 - **Data:** 2026-11-20
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0122, ADR-0147
 - **Temi:** stampa introduzione capitolo s1 booklet volume standard misura tabelle mobili burnt offerings red hand of doom
 - **Origine:** riga del 2026-11-20 «ADR-0122, S1: le introduzioni dei capitoli VIII e X» in `plans/CHANGELOG.md`
@@ -2678,7 +2678,7 @@ repo scritto con altre parole.
 ### MS-0238 · 2026-11-27 · La memoria del progetto ha uno specchio e un custode
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0151 ADR-0127 ADR-0137 ADR-0138 ADR-0139 ADR-0146 ADR-0099
 - **Temi:** memoria memoria-progetto specchio istantanea custode agente custode-memoria hook merge scrittura archivia verifica coda tetto dati-personali redigi
 - **Origine:** riga del 2026-11-27 «ADR-0151 (proposta), la memoria del progetto ha uno specchio e un custode» in `plans/CHANGELOG.md`
@@ -2700,7 +2700,7 @@ repo scritto con altre parole.
 ### MS-0240 · 2026-11-27 · L'instradamento degli agenti misurato su messaggi veri fa peggio di una costante
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0146, ADR-0154
 - **Temi:** instradamento agenti hook set d'oro eval metriche macro-f1 wilson kappa baseline cricchetto testing omonimi trigger scikit-learn scipy librerie deep-learning
 - **Origine:** righe del 2026-11-27 «M1, ADR-0154 (proposta), l'instradamento degli agenti si misura su messaggi veri» e «M1, emendamento di ADR-0154: le metriche passano a scikit-learn e scipy» in `plans/CHANGELOG.md`
@@ -2711,7 +2711,7 @@ repo scritto con altre parole.
 ### MS-0241 · 2026-11-27 · Il fantino dorme nella stalla solo se è un PNG ancora lì
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0109
 - **Temi:** Palio stalla mappa fantino segnalino PG corruzione rapimento drow
 - **Origine:** riga del 2026-11-27 «Il fantino nella stalla del Palio solo se è un PNG ancora lì» in `plans/CHANGELOG.md`
@@ -2732,7 +2732,7 @@ repo scritto con altre parole.
 ### MS-0243 · 2026-11-27 · Il custode chiude i buchi della #529: Bash, link, RISERVATI e il suo posto in AGENTS.md
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0151 ADR-0148 ADR-0146 ADR-0139 ADR-0138
 - **Temi:** memoria custode custode-memoria hook merge bash gh riservati link archivia redigi cerca prove-agenti giudici agents-md codex
 - **Origine:** riga del 2026-11-27 «ADR-0151, correzioni dopo la #529» in `plans/CHANGELOG.md`
@@ -2767,7 +2767,7 @@ repo scritto con altre parole.
 ### MS-0246 · 2026-11-27 · Le due frasi oscure di ARC-08 corrette sulle card: il passo dell'orda e la porta che resta bianca
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0077 ADR-0093
 - **Temi:** prosa read-aloud arc08 hammerfist cieco ritmo frasi-oscure card decisione-dm lettore-a-freddo porta mithral moria orda tecnica-4 nomi-propri voce-per-orecchio
 - **Origine:** riga del 2026-11-27 «PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA» sulle due frasi oscure in `plans/CHANGELOG.md`
@@ -2791,7 +2791,7 @@ repo scritto con altre parole.
 ### MS-0248 · 2026-11-27 · Il lavoro fuori da main ha una pagina dal vivo, per Claude Code e OpenCode
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0157 ADR-0087 ADR-0153
 - **Temi:** lavoro-in-corso filoni registro pr-aperte rami cartelle-condivise thread opencode claude-code comando-slash routine-lunedi memoria visibilita flux agenti
 - **Origine:** riga del 2026-11-27 «Il lavoro fuori da main ha una pagina dal vivo» in `plans/CHANGELOG.md`
@@ -2804,7 +2804,7 @@ repo scritto con altre parole.
 ### MS-0249 · 2026-11-27 · Il duello di DEF-4 segue la scheda del Vecchio, e il giocato di Hella lascia main
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0156 ADR-0149 ADR-0090 ADR-0007
 - **Temi:** arc07 skullcrusher drago nero vecchio ca contatto catena gancio corde fast-play c3 passate gittate aegis-fang hella px ramo-di-gruppo rigiocabile giocato serata-30-11
 - **Origine:** riga del 2026-11-27 «DEF-4 di ARC-07 allineato alla scheda A.1-bis di Skullcrusher il Vecchio» in `plans/CHANGELOG.md`
@@ -2837,7 +2837,7 @@ repo scritto con altre parole.
 ### MS-0252 · 2026-11-27 · I box di rimando del ramo del rifiuto seguono i Doni v4-bis
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0007 ADR-0071
 - **Temi:** doni v4-bis doni-v1 rituale resurrezione Hella ramo-del-rifiuto echi T9 T9-bis Collana seme-dormiente Scudo-del-Custode Pelle-di-Adamantio Rovo-Eldritch Aegis-Fang deflessione audit piani-fermi
 - **Origine:** riga del 2026-11-27 «T9-bis, i box di rimando T9 seguono i Doni v4-bis» in `plans/CHANGELOG.md`
@@ -2849,7 +2849,7 @@ repo scritto con altre parole.
 ### MS-0253 · 2026-11-27 · Sette piani fermi allineati a quello che il tavolo e i thread hanno già fatto
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0007 ADR-0090 ADR-0098 ADR-0114 ADR-0146 ADR-0149
 - **Temi:** revisione-settimanale piani-fermi allineamento stato-e-ordine index card chiusure superato arc07 trasversale indagine marcatura banchi level-design ciclo-sessione
 - **Origine:** riga del 2026-11-27 «Lotto 0 della revisione settimanale» in `plans/CHANGELOG.md`
@@ -2862,7 +2862,7 @@ repo scritto con altre parole.
 ### MS-0254 · 2026-11-27 · Le misure dei componenti hanno un registro e un runner solo
 
 - **Data:** 2026-11-27
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0155, ADR-0154, ADR-0099
 - **Temi:** eval registro runner componenti tetto cricchetto lm-eval-harness openai evals fraction dal_set instradamento agenti skill canale testing
 - **Origine:** riga del 2026-11-27 «E1, ADR-0155» in `plans/CHANGELOG.md`
@@ -2924,7 +2924,7 @@ repo scritto con altre parole.
 ### MS-0259 · 2026-11-29 · Il cricchetto dei tetti non salta più in locale
 
 - **Data:** 2026-11-29
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0155
 - **Temi:** eval componenti cricchetto gate_locale ci base ref origin locale
 - **Origine:** riga del 2026-11-29 «correzione del limite noto 3» in `plans/CHANGELOG.md`
@@ -2948,7 +2948,7 @@ repo scritto con altre parole.
 ### MS-0261 · 2026-11-29 · Gli hook di Claude Code partono anche con uno spazio nel percorso
 
 - **Data:** 2026-11-29
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0140
 - **Temi:** hook settings claude project dir virgolette spazio percorso claude-progetto shlex quote
 - **Origine:** riga del 2026-11-29 «E0» in `plans/CHANGELOG.md`
@@ -3165,7 +3165,7 @@ repo scritto con altre parole.
 ### MS-0278 · 2026-12-03 · R-054: Corona allo stadio 3 e Aegis Fang allo stadio 1
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0071
 - **Nodo:** R-054
 - **Temi:** corona aegis-fang artefatti matrice-versioni scheda-giocatore
@@ -3178,7 +3178,7 @@ repo scritto con altre parole.
 ### MS-0279 · 2026-12-03 · R-054 ondata 1b: hook e collegamenti di Corona e Aegis
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0071
 - **Nodo:** R-054
 - **Temi:** corona aegis-fang artefatti hook pagine-dm
@@ -3212,7 +3212,7 @@ repo scritto con altre parole.
 ### MS-0282 · 2026-12-03 · R-033: volume dell'arco 07 rigenerato da main, colophon a v1.4
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Nodo:** R-033
 - **Temi:** volume arco07 stampa colophon v1.3.0 milestone lettura
@@ -3246,7 +3246,7 @@ repo scritto con altre parole.
 ### MS-0285 · 2026-12-03 · Il drago rosso dell'altare è Abithriax
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Nodo:** R-150
 - **Temi:** abithriax arbitrax drago-rosso nomi canone
@@ -3306,7 +3306,7 @@ repo scritto con altre parole.
 ### MS-0290 · 2026-12-03 · L'assedio di Rethmar comincia al Day 43 e dura tre giorni
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **Nodo:** R-151
 - **ADR:** ADR-0164
 - **Temi:** arco 09 rethmar cronologia march clock palio torneo cisterna orda loxo centauri
@@ -3356,7 +3356,7 @@ repo scritto con altre parole.
 ### MS-0294 · 2026-12-03 · R-054 ondata 2: hook e collegamenti delle quattro pagine DM dell'Anello
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0071
 - **Nodo:** R-054
 - **Temi:** anello artefatti hook pagine-dm
@@ -3380,7 +3380,7 @@ repo scritto con altre parole.
 ### MS-0296 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0161
 - **Nodo:** R-153
 - **Temi:** ingresso piano ripresa a freddo AGENTS MEMORIA claude-progetto tetto regole
@@ -3392,7 +3392,7 @@ repo scritto con altre parole.
 ### MS-0297 · 2026-12-03 · Le cifre delle armate seguono ARMATE-SYNC: Starsong +120, Dauth +300, Ghostlord +1.000
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **Nodo:** R-151
 - **ADR:** ADR-0164
 - **Temi:** arco 09 rethmar armate starsong dauth ghostlord scenari
@@ -3440,7 +3440,7 @@ repo scritto con altre parole.
 ### MS-0301 · 2026-12-03 · R-054 ondata 3: hook e collegamenti di Collana e Durik
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0071
 - **Nodo:** R-054
 - **Temi:** collana durik artefatti hook pagine-dm
@@ -3452,7 +3452,7 @@ repo scritto con altre parole.
 ### MS-0302 · 2026-12-03 · R-054 ondata 4: hook e collegamenti dei Bracieri, duplicati della scheda 05 in _ARCHIVIO
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0071
 - **Nodo:** R-054
 - **Temi:** bracieri artefatti hook pagine-dm archivio duplicati tordek
@@ -3466,7 +3466,7 @@ repo scritto con altre parole.
 ### MS-0303 · 2026-12-03 · R-154: `--stato` e `--ordine` nominano lo stesso prossimo nodo
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0161
 - **Nodo:** R-154
 - **Temi:** piano_ripresa stato ordine pronti rientro visto
@@ -3490,7 +3490,7 @@ repo scritto con altre parole.
 ### MS-0305 · 2026-12-03 · «Parti da grep» non fa risparmiare token: nessun effetto misurabile, la frase non si adotta
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0160
 - **Nodo:** R-016
 - **Temi:** serena grep contesto token prova ab prompt-di-sistema misura
@@ -3524,7 +3524,7 @@ repo scritto con altre parole.
 ### MS-0308 · 2026-12-03 · R-152, secondo seguito: rami, card e registro dei giri, con una Action che controlla la sveglia
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0166
 - **Nodo:** R-152
 - **Temi:** sveglia coordinatore rami commit card inoltra riproponi registro giri allarme repository_dispatch issue arco07
@@ -3538,7 +3538,7 @@ repo scritto con altre parole.
 ### MS-0309 · 2026-12-03 · R-054: DES di Thorik, base 14 → 12 con la Corona → 10 dopo il rito
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0071
 - **Nodo:** R-054
 - **Temi:** thorik des corona smeraldo artefatti schede
@@ -3553,7 +3553,7 @@ repo scritto con altre parole.
 ### MS-0310 · 2026-12-03 · R-155: il controllo settimanale dei motori GPU entra nel job del lunedì
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0167
 - **Nodo:** R-155
 - **Temi:** gpu orchestra controllo settimanale piano lunedi workflow
@@ -3565,7 +3565,7 @@ repo scritto con altre parole.
 ### MS-0311 · 2026-12-03 · R-155: Modal e Lightning escono dall'orchestratore, Kaggle provato
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0167
 - **Nodo:** R-155
 - **Temi:** gpu orchestra kaggle modal lightning carta di credito
@@ -3577,7 +3577,7 @@ repo scritto con altre parole.
 ### MS-0312 · 2026-12-04 · D4 annullato: i prompt media tornano con i riferimenti di stile alle opere
 
 - **Data:** 2026-12-04
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0015
 - **Temi:** prompt media immagini ip opere protette stile ripristino ai-media-prompts d4
 - **Origine:** messaggio di Jfs del 2026-12-04 (cmsg_019sykApdKEBBe8D8NJyiFEGSKLd6xdsLwKsTdNv55xGcN)
@@ -3588,7 +3588,7 @@ repo scritto con altre parole.
 ### MS-0313 · 2026-12-03 · ADR-0160 è superata in parte da ADR-0168
 
 - **Data:** 2026-12-03
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0160
 - **Nodo:** R-016
 - **Temi:** serena headroom contesto adr stato
@@ -3600,7 +3600,7 @@ repo scritto con altre parole.
 ### MS-0314 · 2026-12-04 · R-152, terzo seguito: bozze per scelta e CI del ramo nella sveglia
 
 - **Data:** 2026-12-04
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0166
 - **Nodo:** R-152
 - **Temi:** sveglia coordinatore bozze_per_scelta bozza via ci git list_prs registro giri
@@ -3613,7 +3613,7 @@ repo scritto con altre parole.
 ### MS-0315 · 2026-12-04 · Deroga ad ADR-0019 per FLUX 3 Image Klein, provata con i riquadri
 
 - **Data:** 2026-12-04
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0019
 - **Temi:** flux 3 klein riquadri bbox posizionamento licenza deroga kaggle fogli ciechi
 - **Origine:** messaggio di Jfs del 2026-12-04 05:21 UTC (cmsg_019sykApdKEBBe8D8NJyiFEG53xpguZFPrTAYgrfd5ffwK): «provalo tanto non faremo mai 5 milioni di ricavi quindi vai in deroga alla adr in questo caso grazie»
@@ -3704,7 +3704,7 @@ repo scritto con altre parole.
 ### MS-0322 · 2026-12-05 · R-030: il «N ADR» del README ha una misura e un numero vero
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0045
 - **Nodo:** R-030
 - **Temi:** milestone v1.1.0 readme-adr README numero ADR validate_docs cancello CI criterio comando
@@ -3717,7 +3717,7 @@ repo scritto con altre parole.
 ### MS-0323 · 2026-12-05 · R-030: la guida ai cancelli delle regole colma i vuoti misurati nelle guide dei plugin
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0110, ADR-0118, ADR-0119, ADR-0120, ADR-0121, ADR-0124
 - **Nodo:** R-030
 - **Temi:** guida cancelli regole conformita_statblocchi verifica_scheda verifica_talenti lessico_regole derive_statblocks validate_lingua riscontro_srd misura_plugin_regole misura_regole_complete Diátaxis
@@ -3795,7 +3795,7 @@ repo scritto con altre parole.
 ### MS-0329 · 2026-12-05 · R-036: la PR di rilascio 1.1.0, e il confronto con la 1.0.0
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0100 · ADR-0152
 - **Nodo:** R-036
 - **Temi:** rilascio 1.1.0 changelog versione superficie pubblica milestone
@@ -3901,7 +3901,7 @@ repo scritto con altre parole.
 ### MS-0337 · 2026-12-05 · R-138: il job che allinea EarlRagnar78 esiste, scrive solo lassù e si innesca da workflow_run
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0162
 - **Nodo:** R-138
 - **Temi:** distribuzione allineamento earlragnar78 release stable auto-merge workflow_run dati personali vincolo scrittura app
@@ -3917,7 +3917,7 @@ repo scritto con altre parole.
 ### MS-0338 · 2026-12-05 · R-138: il primo run su GitHub si ferma su `git rm --cached` e si corregge con --force
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0162
 - **Nodo:** R-138
 - **Temi:** distribuzione allineamento earlragnar78 workflow_dispatch git rm cached primo run
@@ -3954,7 +3954,7 @@ repo scritto con altre parole.
 ### MS-0341 · 2026-12-05 · R-140: nessun thread resta fermo per sempre, e chi aspetta una PR non si risolve
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0161
 - **Nodo:** R-140
 - **Temi:** sveglia thread fermi riprendi prosegui sbloccato fermo_da letture risolvi censimento
@@ -3993,7 +3993,7 @@ repo scritto con altre parole.
 ### MS-0344 · 2026-12-05 · R-125: i job di piano.yml hanno già girato su GitHub, e il permesso Actions non serve alla App
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0161
 - **Nodo:** R-125
 - **Temi:** r-125 piano.yml workflow_dispatch lunedi promozioni visto issues disabled permesso actions app r-126
@@ -4006,7 +4006,7 @@ repo scritto con altre parole.
 ### MS-0345 · 2026-12-05 · R-030: ADR-0126 accettata con i lotti 9-12 come limite scritto, e i quattro nodi dei lotti
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-030
 - **Temi:** regole adr-0126 lotti motore ibride psionici pf1e aonprd milestone v1.2.0 fatto-adr-stato
@@ -4020,7 +4020,7 @@ repo scritto con altre parole.
 ### MS-0346 · 2026-12-06 · R-138: il tag digitato a mano nel dispatch si normalizza, e un formato sbagliato fa fallire il passo
 
 - **Data:** 2026-12-06
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0162
 - **Nodo:** R-138
 - **Temi:** r-138 distribuzione-allinea dispatch tag maiuscola decisione exit verde
@@ -4033,7 +4033,7 @@ repo scritto con altre parole.
 ### MS-0347 · 2026-12-06 · R-152: la CI di una PR si legge dall'ultimo run di ogni check
 
 - **Data:** 2026-12-06
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0166
 - **Nodo:** R-152
 - **Temi:** r-152 rami_git sveglia controllo-programmato check-runs ultimo-run ci rollup giro dirty mergeable-state skipped
@@ -4046,7 +4046,7 @@ repo scritto con altre parole.
 ### MS-0348 · 2026-12-05 · R-167: i prompt media in un albero per arco, con un indice generato
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0172, ADR-0015
 - **Nodo:** R-167
 - **Temi:** prompt media ai-media-prompts gemini omni lyria video musica indice albero archi registro esterni
@@ -4100,7 +4100,7 @@ repo scritto con altre parole.
 ### MS-0352 · 2026-12-06 · R-182: il rilascio non si tagga con i fatti del README sbagliati
 
 - **Data:** 2026-12-06
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0176, ADR-0173, ADR-0153
 - **Nodo:** R-182
 - **Temi:** r-182 readme fatti diagrammi skill rilascio revisione-documentazione cancello validate_docs
@@ -4127,7 +4127,7 @@ repo scritto con altre parole.
 ### MS-0354 · 2026-12-06 · R-138: preparata la PR di rilascio 1.1.1 (non unita, nessun tag)
 
 - **Data:** 2026-12-06
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0100, ADR-0176
 - **Nodo:** R-138
 - **Temi:** rilascio 1.1.1 patch changelog version revisione-documentazione r-080 r-138
@@ -4154,7 +4154,7 @@ repo scritto con altre parole.
 ### MS-0356 · 2026-12-06 · R-010: il canale di ogni pacchetto Python sta nel registro, e un cancello lo confronta col piano
 
 - **Data:** 2026-12-06
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0099
 - **Nodo:** R-010
 - **Temi:** piattaforma canali registro binari requirements p1 pdfimpose pre-commit
@@ -4168,7 +4168,7 @@ repo scritto con altre parole.
 ### MS-0357 · 2026-12-06 · R-138: la 1.1.1 portava 4 indirizzi di prova che il guardiano legge come personali, e la 1.1.2 li toglie
 
 - **Data:** 2026-12-06
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0100, ADR-0162
 - **Nodo:** R-138
 - **Temi:** distribuzione guardiano dati-personali email test rilascio 1.1.2 example.invalid
@@ -4182,7 +4182,7 @@ repo scritto con altre parole.
 ### MS-0358 · 2026-12-06 · R-138: la CI lancia il cancello degli indirizzi sull'albero committato, prima del tag
 
 - **Data:** 2026-12-06
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0162
 - **Nodo:** R-138
 - **Temi:** distribuzione guardiano dati-personali email CI HEAD
@@ -4196,7 +4196,7 @@ repo scritto con altre parole.
 ### MS-0359 · 2026-12-05 · R-007 lotto A: la catena composta a strati e il cancello che legge il diff
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0175
 - **Nodo:** R-007
 - **Temi:** agenti catene instradamento richieste miste lotto-a catena_agenti
@@ -4209,7 +4209,7 @@ repo scritto con altre parole.
 ### MS-0360 · 2026-12-09 · R-140, passo e: la sveglia chiude un'azione con la prova dell'effetto e avvia i nodi pronti
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0178, ADR-0166
 - **Nodo:** R-140
 - **Temi:** sveglia coordinatore prove avvia visto collega milestone giri idempotenza non_provata aspetta_jfs
@@ -4222,7 +4222,7 @@ repo scritto con altre parole.
 ### MS-0361 · 2026-12-09 · R-184: ogni nodo del piano dichiara la sua milestone, e la milestone si calcola dai nodi
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0177, ADR-0152, ADR-0161
 - **Nodo:** R-184
 - **Temi:** milestone piano nodi criterio-piano avanzamento prontezza Milestone continuo da-collocare
@@ -4234,7 +4234,7 @@ repo scritto con altre parole.
 ### MS-0362 · 2026-12-09 · R-187: il cancello del push ritrova la storia dal registro quando la trascrizione manca
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0146
 - **Nodo:** R-187
 - **Temi:** cancello push trascrizione registro uso-agenti deroga riavvio sessione fallire chiuso
@@ -4274,7 +4274,7 @@ repo scritto con altre parole.
 ### MS-0365 · 2026-12-09 · R-176: i punti potere dei psionici e le invocazioni del Warlock si giudicano; Sethrax passa a 39 per Jfs
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-176
 - **Temi:** psionici punti-potere psion wilder psychic-warrior verifica_scheda lotto-9 sethrax psionic-talent warlock swordsage invocazioni eldritch-blast artemis dndtools
@@ -4293,7 +4293,7 @@ repo scritto con altre parole.
 ### MS-0366 · 2026-12-09 · R-177: prezzi PF1e di tutti i libri e armi oltre il Core, misurati sul PRD
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-177
 - **Temi:** pf1e prezzi armi aonprd PRD misura-plugin
@@ -4306,7 +4306,7 @@ repo scritto con altre parole.
 ### MS-0367 · 2026-12-09 · R-212: il Ninja entra nelle classi dei manuali, la sitemap di dndtools non lo elenca
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-212
 - **Temi:** ninja classi-manuali sitemap dndtools estrai_classi complete-adventurer fuori-sitemap
@@ -4318,7 +4318,7 @@ repo scritto con altre parole.
 ### MS-0368 · 2026-12-09 · R-213: il Lord of Tides entra nelle classi dei manuali, l'indice di dndtools ha un collegamento rotto
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-213
 - **Temi:** lord-of-tides classi-manuali dndtools estrai_classi sandstorm collegamento-rotto fuori-sitemap
@@ -4330,7 +4330,7 @@ repo scritto con altre parole.
 ### MS-0369 · 2026-12-09 · R-214: 152 incantesimi che PCGen non ha entrano dai dati di dndtools, e il conto di 176 non si riproduce
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-214
 - **Temi:** incantesimi liste dndtools pcgen scuole estrai_liste_dndtools una-fonte copertura
@@ -4342,7 +4342,7 @@ repo scritto con altre parole.
 ### MS-0370 · 2026-12-09 · R-176, seguito: Artemis prende Arcane Mastery e lascia Improved Initiative
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-176
 - **Temi:** artemis warlock talenti arcane-mastery resistenza-incantesimi
@@ -4354,7 +4354,7 @@ repo scritto con altre parole.
 ### MS-0371 · 2026-12-09 · R-215: il danno delle armi del Core si giudica anche nei moduli PF1e
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-215
 - **Temi:** pf1e danno verifica_scheda addestramento-armi drappo
@@ -4367,7 +4367,7 @@ repo scritto con altre parole.
 ### MS-0372 · 2026-12-09 · R-175: la scheda dichiara un motore, e un talento o un incantesimo di un altro sistema è una violazione
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-175
 - **Temi:** verifica_scheda motore rumblingstone ibride srd35 dnd35 pf1e motore.fuori
@@ -4380,7 +4380,7 @@ repo scritto con altre parole.
 ### MS-0373 · 2026-12-10 · R-216: la ricchezza di una scheda PF1e si giudica con la Tabella 14-9 e i prezzi del PRD
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-216
 - **Temi:** pf1e ricchezza tabella-14-9 prezzi verifica_scheda adapter
@@ -4393,7 +4393,7 @@ repo scritto con altre parole.
 ### MS-0374 · 2026-12-09 · R-082: audit del README contro gli standard e regola delle fonti lette
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0179, ADR-0123
 - **Nodo:** R-082
 - **Temi:** readme documentazione standard diataxis community-health fonti
@@ -4406,7 +4406,7 @@ repo scritto con altre parole.
 ### MS-0375 · 2026-12-09 · R-081: un comando misura la documentazione
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0123, ADR-0153
 - **Nodo:** R-081
 - **Temi:** documentazione misura readme diagrammi mermaid gulpease età pagine
@@ -4418,7 +4418,7 @@ repo scritto con altre parole.
 ### MS-0376 · 2026-12-09 · R-186: il compositore della catena dichiara la confidenza
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0175
 - **Nodo:** R-186
 - **Temi:** agenti catene instradamento confidenza richiamo precisione catena_agenti
@@ -4430,7 +4430,7 @@ repo scritto con altre parole.
 ### MS-0377 · 2026-12-05 · R-168: il giudice automatico della prosa non batte la linea di base e non entra nel flusso
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0174
 - **Nodo:** R-168
 - **Temi:** giudice automatico prosa LLM locale voto cieco kappa Wilson Qwen3 Kaggle LitBench MT-Bench linea di base spaCy
@@ -4443,7 +4443,7 @@ repo scritto con altre parole.
 ### MS-0378 · 2026-12-10 · R-185: i 17 verificatori fuori da CI girano nel job, con quattro eccezioni dichiarate
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0171
 - **Nodo:** R-185
 - **Temi:** ci copertura verificatori tools_manifest esenzioni
@@ -4453,7 +4453,7 @@ repo scritto con altre parole.
 ### MS-0379 · 2026-12-09 · R-173: il re Thorek I ha una scheda e una tattica contro Skullcrusher, con le card che restano aperte
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Nodo:** R-173
 - **Temi:** re Thorek Brynja Skullcrusher Frostcleaver argani cavi M7-B ARC07-DEF-4 A.5 SRD
@@ -4466,7 +4466,7 @@ repo scritto con altre parole.
 ### MS-0380 · 2026-12-10 · R-185: state_apply.py --check usciva 1 su main per la guardia del ramo
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0007
 - **Nodo:** R-185
 - **Temi:** ci copertura state_apply guardia-ramo regressione
@@ -4476,7 +4476,7 @@ repo scritto con altre parole.
 ### MS-0381 · 2026-12-09 · R-057: TRASVERSALE al ~98% misurato e T9-bis non più «resta»
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Nodo:** R-057
 - **Temi:** trasversale percentuale t9-bis intestazione index stato-e-ordine
@@ -4489,7 +4489,7 @@ repo scritto con altre parole.
 ### MS-0382 · 2026-12-10 · R-217: le 198 armi dei manuali PF1e entrano nel giudizio del danno, col nome inglese del PRD
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-217
 - **Temi:** pf1e armi armi_manuali danno verifica_scheda impugnatura
@@ -4502,7 +4502,7 @@ repo scritto con altre parole.
 ### MS-0383 · 2026-12-05 · R-126: il permesso Actions sulle PR non serve, perché le PR le apre la App
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0161
 - **Nodo:** R-126
 - **Temi:** permesso actions pull request github app visto promozioni readme token
@@ -4515,7 +4515,7 @@ repo scritto con altre parole.
 ### MS-0384 · 2026-12-10 · R-223: la velocità a terra delle schede PF1e si giudica, dal PRD
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-223
 - **Temi:** pf1e velocita movimento armature monaco barbaro verifica_scheda creature_base
@@ -4528,7 +4528,7 @@ repo scritto con altre parole.
 ### MS-0385 · 2026-12-10 · R-224: i linguaggi automatici delle schede PF1e si giudicano, dal PRD
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-224
 - **Temi:** pf1e linguaggi razze druido verifica_scheda
@@ -4541,7 +4541,7 @@ repo scritto con altre parole.
 ### MS-0386 · 2026-12-09 · R-178, avvio: il lotto 12 dipende da R-175 e l'ADR-0126 non passa ad «attuata» da solo
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-178
 - **Temi:** lotto-12 mcp motore attuata residui dipendenze
@@ -4557,7 +4557,7 @@ repo scritto con altre parole.
 ### MS-0387 · 2026-12-10 · R-219: il titolo che è il nome di una creatura dà la base per il dado degli attacchi naturali
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-219
 - **Temi:** attacchi-naturali creatura-base titolo non-verificabili residui
@@ -4569,7 +4569,7 @@ repo scritto con altre parole.
 ### MS-0388 · 2026-12-10 · R-220: più righe della CA con la stessa armatura valgono una sola, e l'allineamento si legge anche fra due virgole
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-220
 - **Temi:** velocita ca allineamento prestigio non-verificabili residui
@@ -4580,7 +4580,7 @@ repo scritto con altre parole.
 ### MS-0389 · 2026-12-10 · R-218: il mind flayer di dndtools chiude Zarim; il resto del gruppo E non ha dati, o ne ha che danno violazioni
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** creature-base dndtools mind-flayer githyanki gruppo-e residui
@@ -4597,7 +4597,7 @@ repo scritto con altre parole.
 ### MS-0390 · 2026-12-10 · R-218, gruppo A: la razza human scritta nel tipo di tre schede, dove il repo la dice
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** razza tipo gruppo-a schede gs
@@ -4610,7 +4610,7 @@ repo scritto con altre parole.
 ### MS-0391 · 2026-12-10 · R-218, gruppo B: la composizione dei DV scritta in una scheda su venti, perché le altre dieci mostrano scarti veri
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** composizione dadi-vita gruppo-b schede violazioni
@@ -4622,7 +4622,7 @@ repo scritto con altre parole.
 ### MS-0392 · 2026-12-10 · R-142: i criteri del nodo dei Visti ordinati hanno un comando e il nodo arriva al 100%
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0161
 - **Nodo:** R-142
 - **Temi:** piano-ripresa visto readme criteri
@@ -4634,7 +4634,7 @@ repo scritto con altre parole.
 ### MS-0393 · 2026-12-10 · R-218, gruppo C: le voci della CA in dieci schede su venti, dove la somma torna
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** ca-dettaglio gruppo-c schede violazioni
@@ -4646,7 +4646,7 @@ repo scritto con altre parole.
 ### MS-0394 · 2026-12-10 · R-218, gruppo D: la prosa fuori dalle righe di talenti e incantesimi, in nota
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** talenti incantesimi prosa gruppo-d schede
@@ -4657,7 +4657,7 @@ repo scritto con altre parole.
 ### MS-0395 · 2026-12-10 · R-218, scarti del gruppo B: i TS dello sciamano loxo alla regola
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126, ADR-0118
 - **Nodo:** R-218
 - **Temi:** tiri-salvezza loxo gruppo-b schede violazioni
@@ -4669,7 +4669,7 @@ repo scritto con altre parole.
 ### MS-0396 · 2026-12-10 · R-218, build legali al GS: gnoll e drow warrior
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126, ADR-0118
 - **Nodo:** R-218
 - **Temi:** build-legale gnoll drow-warrior gs schede
@@ -4681,7 +4681,7 @@ repo scritto con altre parole.
 ### MS-0397 · 2026-12-10 · R-218, build legali al GS: Zin'thara, mago rosso, centauri
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126, ADR-0118
 - **Nodo:** R-218
 - **Temi:** build-legale zinthara mago-rosso centauri gs tiri-salvezza
@@ -4717,7 +4717,7 @@ repo scritto con altre parole.
 ### MS-0400 · 2026-12-10 · R-242: gli scenari di Rethmar in state.yaml e state.md seguono CALCOLI §6
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **Nodo:** R-242
 - **ADR:** ADR-0164
 - **Temi:** arco 09 rethmar scenari state.yaml armate
@@ -4729,7 +4729,7 @@ repo scritto con altre parole.
 ### MS-0401 · 2026-12-10 · R-234, il motore del DM ha una porta sola e le interfacce sono adattatori (ADR-0181)
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0181
 - **Nodo:** R-234
 - **Temi:** api rest openapi plugin pluggy foundry interfaccia menu
@@ -4741,7 +4741,7 @@ repo scritto con altre parole.
 ### MS-0402 · 2026-12-10 · R-228: le schede RHoD si confrontano col libro letto in memoria, e nel repo resta solo l'esito
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0182
 - **Nodo:** R-228
 - **Temi:** libro rhod riscontro pdf ocr filigrana bestiario velocita
@@ -4758,7 +4758,7 @@ repo scritto con altre parole.
 ### MS-0403 · 2026-12-10 · R-243: il riallineo del README cede alle PR in auto-merge
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0183
 - **Nodo:** R-243
 - **Temi:** readme riallineo auto-merge coda behind dirty workflow piano ci
@@ -4771,7 +4771,7 @@ repo scritto con altre parole.
 ### MS-0404 · 2026-12-10 · R-218, lotto «CA con oggetti senza bonus»
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** ca oggetti armatura scudo non-verificabili
@@ -4783,7 +4783,7 @@ repo scritto con altre parole.
 ### MS-0405 · 2026-12-10 · R-218, lotto minori di sola scheda e che cosa resta fuori
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** non-verificabili lotta velocita incantesimi prestigio
@@ -4795,7 +4795,7 @@ repo scritto con altre parole.
 ### MS-0406 · 2026-12-10 · R-218, deathlock: la variante del DM scritta come variante, senza abbassare il GS
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126, ADR-0118
 - **Nodo:** R-218
 - **Temi:** deathlock variante gs schede
@@ -4807,7 +4807,7 @@ repo scritto con altre parole.
 ### MS-0407 · 2026-12-10 · R-218, lotto «base e composizione dichiarate»
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** non-verificabili grado-di-sfida base composizione razza-segnaposto
@@ -4819,7 +4819,7 @@ repo scritto con altre parole.
 ### MS-0408 · 2026-12-10 · R-218, incantesimi non SRD: il nome è quello ufficiale o quello inglese
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** incantesimi non-srd nomi-italiani lessico non-verificabili
@@ -4831,7 +4831,7 @@ repo scritto con altre parole.
 ### MS-0409 · 2026-12-10 · R-230: le 29 razze dell'Advanced Race Guide entrano nei dati PF1e
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-230
 - **Temi:** pf1e razze mdl velocità linguaggi verifica_scheda
@@ -4844,7 +4844,7 @@ repo scritto con altre parole.
 ### MS-0410 · 2026-12-10 · R-218, lotto C: i dadi dei danni naturali si leggono dalla base, e la base si dichiara nella riga Source
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** danni-naturali creatura-base non-verificabili
@@ -4856,7 +4856,7 @@ repo scritto con altre parole.
 ### MS-0411 · 2026-12-10 · R-231: RI, RD e immunità dei tipi delle schede PF1e si giudicano, dal PRD
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-231
 - **Temi:** pf1e difese RI RD immunità verifica_scheda
@@ -4869,7 +4869,7 @@ repo scritto con altre parole.
 ### MS-0412 · 2026-12-10 · R-233: i nomi italiani delle armi PF1e dei libri, da Golarion Insider
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-233
 - **Temi:** pf1e armi nomi italiani verifica_scheda golarion
@@ -4883,7 +4883,7 @@ repo scritto con altre parole.
 ### MS-0413 · 2026-12-11 · R-244, stivali: +10 piedi alla velocità base, e Ushgar con la cotta di mithral
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-244
 - **Temi:** velocita stivali mithral non-verificabili
@@ -4895,7 +4895,7 @@ repo scritto con altre parole.
 ### MS-0414 · 2026-12-11 · R-246: gli scudi PF1e nella riga della CA
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-246
 - **Temi:** pf1e scudi classe_armatura verifica_scheda monaco velocita
@@ -4910,7 +4910,7 @@ repo scritto con altre parole.
 ### MS-0415 · 2026-12-11 · R-247: le 70 creature PF1e senza velocità a terra non hanno un dato mancante
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-247
 - **Temi:** pf1e velocita creature_base volo nuoto verifica_scheda
@@ -4924,7 +4924,7 @@ repo scritto con altre parole.
 ### MS-0416 · 2026-12-11 · R-248: carico e peso, e gli scudi PF1e riscontrati sul Core Rulebook
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-248
 - **Temi:** pf1e carico peso scudi classe_armatura prd core-rulebook
@@ -4938,7 +4938,7 @@ repo scritto con altre parole.
 ### MS-0417 · 2026-12-11 · R-249: i nomi italiani dei talenti mitici e degli incantesimi con la barra, da Golarion Insider
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-249
 - **Temi:** pf1e talenti incantesimi nomi italiani golarion mitici lessico
@@ -4952,7 +4952,7 @@ repo scritto con altre parole.
 ### MS-0418 · 2026-12-11 · R-250: l'impugnatura delle armi PF1e dei libri e la Forza nel danno a distanza
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-250
 - **Temi:** pf1e armi impugnatura forza distanza danno verifica_scheda
@@ -4966,7 +4966,7 @@ repo scritto con altre parole.
 ### MS-0419 · 2026-12-11 · R-251: le difese PF1e che restano non sono una lacuna delle schede del repo
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-251
 - **Temi:** pf1e difese immunita resistenza elementale verifica_scheda
@@ -4980,7 +4980,7 @@ repo scritto con altre parole.
 ### MS-0420 · 2026-12-11 · R-252: lo svirfneblin ha la velocità, i linguaggi delle razze ARG restano fuori
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-252
 - **Temi:** pf1e razze arg movimento linguaggi svirfneblin
@@ -5048,7 +5048,7 @@ repo scritto con altre parole.
 ### MS-0423 · 2026-12-11 · R-244, prestigi: i requisiti narrativi li dichiara la scheda
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-244
 - **Temi:** prestigio requisiti-speciali non-verificabili
@@ -5060,7 +5060,7 @@ repo scritto con altre parole.
 ### MS-0424 · 2026-12-11 · R-218, lotto F: quattro schede a build legale, due falsi scarti
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-218
 - **Temi:** build-legale falsi-scarti non-verificabili
@@ -5073,7 +5073,7 @@ repo scritto con altre parole.
 ### MS-0425 · 2026-12-10 · R-228, seguito: le CA oltre il libro si spiegano con le voci, il nido di Lhesper riparte dai nuovi razorfiend
 
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0182
 - **Nodo:** R-228
 - **Temi:** razorfiend rhod ca libro lhesper monaco potenziamento
@@ -5086,7 +5086,7 @@ repo scritto con altre parole.
 ### MS-0426 · 2026-12-11 · R-245, blocco 2: l'archetipo Avanzato vale +1, tre schede avanzate si chiudono
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-245
 - **Temi:** modelli avanzamenti grado-di-sfida non-verificabili
@@ -5098,7 +5098,7 @@ repo scritto con altre parole.
 ### MS-0427 · 2026-12-11 · Le 5 violazioni di critico del 3.5 in 10-stand-alone: scritto il critico mancante, per card di Jfs
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-253
 - **Temi:** critico 10-stand-alone abbazia verifica_scheda card
@@ -5110,7 +5110,7 @@ repo scritto con altre parole.
 ### MS-0428 · 2026-12-11 · R-139: l'hook di collocazione arriva ai thread già avviati, il registro ha chi lo committa e l'esito si scrive al Visto
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0180 (aggiornamento)
 - **Nodo:** R-139
 - **Temi:** colloca hook claude-progetto settings-utente session-start registro esiti merge-union visto
@@ -5129,7 +5129,7 @@ repo scritto con altre parole.
 ### MS-0429 · 2026-12-11 · R-244, gradi dei prestigi: Zin'thara a Ladra 1 / Maga 9 / Danzatrice 2
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-244
 - **Temi:** prestigi gradi build-legale zin-thara penalita-armatura
@@ -5141,7 +5141,7 @@ repo scritto con altre parole.
 ### MS-0430 · 2026-12-11 · R-254: il carico PF1e dal Core Rulebook, con i limiti per Forza e taglia
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-254
 - **Temi:** pf1e carico encumbrance carrying-capacity dmcore
@@ -5169,7 +5169,7 @@ repo scritto con altre parole.
 ### MS-0432 · 2026-12-11 · R-139: il test di `--colloca-misura` controlla la calibrazione delle costanti in uso, la deriva è un avviso
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0180
 - **Nodo:** R-139
 - **Temi:** colloca misura calibrazione costanti deriva test platt conformale
@@ -5182,7 +5182,7 @@ repo scritto con altre parole.
 ### MS-0433 · 2026-12-11 · R-245: l'equipaggiamento di Vreek sopra la tabella è dichiarato, e la dichiarazione tace anche con un modello nel titolo
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-245
 - **Temi:** equipaggiamento vreek dichiarazione ricchezza modello
@@ -5195,7 +5195,7 @@ repo scritto con altre parole.
 ### MS-0434 · 2026-12-11 · R-142: la PR del Visto aperta dall'azione Piano supera da sola il controllo del corpo
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0161
 - **Nodo:** R-142
 - **Temi:** visto azione-piano corpo-pr chiude stato
@@ -5208,7 +5208,7 @@ repo scritto con altre parole.
 ### MS-0435 · 2026-12-11 · R-255: le voci della CA scritte in cinque schede e il lettore della CA corretto per Xilthra
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-255
 - **Temi:** verifica-scheda ca voci non-verificabili
@@ -5221,7 +5221,7 @@ repo scritto con altre parole.
 ### MS-0436 · 2026-12-11 · R-256: il ruolo di Azarr Kul dichiarato nella scheda
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-256
 - **Temi:** verifica-scheda catalogo ruolo regressione
@@ -5234,7 +5234,7 @@ repo scritto con altre parole.
 ### MS-0437 · 2026-12-11 · R-257: il Visto calcolava lo Stato senza pytest e usciva a 0%
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0161
 - **Nodo:** R-257
 - **Temi:** piano visto workflow stato
@@ -5248,7 +5248,7 @@ repo scritto con altre parole.
 ### MS-0438 · 2026-12-11 · R-258: il modello applicato nel .pcg si somma alla razza
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-258
 - **Temi:** verifica-scheda modelli pcg caratteristiche non-verificabili
@@ -5262,7 +5262,7 @@ repo scritto con altre parole.
 ### MS-0439 · 2026-12-11 · R-243: a 24 ore i riallinei sono 15, il job va a finestre di tre ore
 
 - **Data:** 2026-12-11
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0183
 - **Nodo:** R-243
 - **Temi:** piano readme workflow coda auto-merge misura
@@ -5276,7 +5276,7 @@ repo scritto con altre parole.
 ### MS-0440 · 2026-12-12 · R-259: i cron arrivano con 12-17 ore di ritardo, il riallineo lo lancia il giro
 
 - **Data:** 2026-12-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0183
 - **Nodo:** R-259
 - **Temi:** piano readme workflow cron ritardo dispatch giro
@@ -5290,7 +5290,7 @@ repo scritto con altre parole.
 ### MS-0441 · 2026-12-12 · R-260: il leone fantasma a 11 dadi vita, GS 8 per costruzione
 
 - **Data:** 2026-12-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-260
 - **Temi:** verifica-scheda grado-di-sfida fantasma modelli non-verificabili
@@ -5303,7 +5303,7 @@ repo scritto con altre parole.
 ### MS-0442 · 2026-12-12 · R-259: `--serve-readme` guarda anche la coda dell'auto-merge
 
 - **Data:** 2026-12-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0183
 - **Nodo:** R-259
 - **Temi:** readme riallineo dispatch coda auto-merge giro
@@ -5317,7 +5317,7 @@ repo scritto con altre parole.
 ### MS-0443 · 2026-12-12 · R-261: gli attacchi naturali del mezzo-immondo si sommano a quelli della base
 
 - **Data:** 2026-12-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-261
 - **Temi:** verifica-scheda danno attacchi-naturali mezzo-immondo non-verificabili
@@ -5330,7 +5330,7 @@ repo scritto con altre parole.
 ### MS-0444 · 2026-12-05 · R-172: uno specchietto per il giocatore di ogni artefatto, e un validatore che lo esige
 
 - **Data:** 2026-12-05
-- **PR:** #936
+- **PR:** —
 - **ADR:** —
 - **Nodo:** R-172
 - **Temi:** specchietto artefatti giocatore Salto della Fiamma Bracieri Aegis Fang Corona Ring Collana validate_specchietti poteri non fa
@@ -5346,7 +5346,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0445 · 2026-12-12 · R-263: la baseline degli INFERRED sale da 47 a 58 e il ratchet non l'ha fermata
 
 - **Data:** 2026-12-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0088, ADR-0109
 - **Nodo:** R-263
 - **Temi:** inferred baseline ratchet ci continue-on-error
@@ -5359,7 +5359,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0446 · 2026-12-12 · R-262: il colpo senz'armi e la raffica di colpi del monaco si giudicano dal livello
 
 - **Data:** 2026-12-12
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0126
 - **Nodo:** R-262
 - **Temi:** verifica-scheda danno monaco colpo-senz-armi non-verificabili
@@ -5409,7 +5409,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0450 · 2026-12-09 · R-072: tre piani di mappe e script chiusi con la prova, AUTOMAZIONE-STATO-SESSIONI resta aperto
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0117
 - **Nodo:** R-072
 - **Temi:** chiusura piani render-mappe import-ultraclear audit-scripts automazione-stato-sessioni milestone-1.5.0
@@ -5434,7 +5434,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0452 · 2026-12-09 · R-138: la milestone «pronta» non si dice su un clone senza tag
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0152
 - **Nodo:** R-138
 - **Temi:** milestone rilascio tag falso-positivo rilevatore
@@ -5446,7 +5446,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 ### MS-0453 · 2026-12-10 · R-082: il taglio del README in due passi
 - **Data:** 2026-12-10
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0179, ADR-0123
 - **Nodo:** R-082
 - **Temi:** readme documentazione taglio cruscotto campagna diataxis
@@ -5459,7 +5459,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0454 · 2026-12-09 · R-048 lotto 1: Fauci e il Signore della Guerra di Grimjaw, sei scelte chiuse
 
 - **Data:** 2026-12-09
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0109
 - **Nodo:** R-048
 - **Temi:** inferred Fauci invisibilità sasso nebbia Grimjaw Signore della Guerra tiri salvezza punti abilità
@@ -5472,7 +5472,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0455 · 2026-12-15 · Schede dei pregen di ARC-08: la carta di Harbek era più grande degli slot, e le schede giocatore non avevano l'equipaggiamento
 
 - **Data:** 2026-12-15
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0118 ADR-0126
 - **Nodo:** R-264
 - **Temi:** pregen arc-08 harbek nala dara incantesimi slot equipaggiamento punto eroe carta
@@ -5485,7 +5485,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0456 · 2026-12-16 · R-264: Potere Divino e Giusto Potere valgono insieme al gesto, e MS-0343 è corretta sui numeri SRD
 
 - **Data:** 2026-12-16
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0118
 - **Nodo:** R-264
 - **Temi:** pregen arc-08 giusto-potere potere-divino libretto gesto srd
@@ -5498,7 +5498,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0457 · 2026-12-16 · Audit di ARC-08: mancano DEF-3 e DEF-4, e il cortile del 1372 non riprende quello del 372
 
 - **Data:** 2026-12-16
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0118
 - **Nodo:** R-265
 - **Temi:** arc08 hammerfist 372 1372 mappe def-3 def-4 coerenza-epoche
@@ -5511,7 +5511,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0458 · 2026-12-16 · R-266: il confronto fra il cortile del 372 e quello del 1372 diventa una misura
 
 - **Data:** 2026-12-16
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0099
 - **Nodo:** R-266
 - **Temi:** arc08 hammerfist 372 1372 mappe verificatore sovrapposizione
@@ -5524,7 +5524,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0459 · 2026-12-16 · R-274..R-285, il tavolo del DM: lo stato della scena è dato nostro, il resto si prende dalla community
 
 - **Data:** 2026-12-16
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0181
 - **Nodo:** R-274
 - **Temi:** tavolo-del-dm stato-scena dadi audio youtube foundry dungeon-revealer maptool
@@ -5537,7 +5537,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0460 · 2026-12-16 · ARC-08 DEF-2: le analisi esterne verificate e il fronte sotterraneo dalle gallerie di Zeth
 
 - **Data:** 2026-12-16
-- **PR:** #936
+- **PR:** —
 - **ADR:** ADR-0118
 - **Nodo:** R-286
 - **Temi:** arc08 hammerfist def-2 gallerie-zeth mina railroad nani-al-cuore camera-di-mina
