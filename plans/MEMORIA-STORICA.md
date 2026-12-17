@@ -5679,3 +5679,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** ripristinati verbatim dalla versione del 30/11: Richiamo Ancestrale «(disarmato, l'ascia ti torna in mano da 30 m)» in Aegis S1 (giocatore e DM); il riquadro DM «Il Rituale 3, già deciso» in `03_Corona_3_Gemme_DM.html`. Corona giocatore: Quaternità e Radici (C2), Registro con Rituali 1-3 e Smeraldo acceso 2026-07-31 (C7) e il guardiano del Nodo (C8) tornano come erano, in attesa di Jfs. Versioni: Corona S3 r19, Aegis S1 r17.
 - **Verifica:** `validate_modules`, `validate_corredo`, `validate_booklets`, `validate_docs --sorgenti`, `cricchetto_prosa`, `check_plans_discipline`, `memoria.py --check`, `memoria_storica --check`, test di versioni e specchietti ok.
 - **Questioni aperte:** per Jfs, C2, C7, C8; per il regolista, C3, C4, C9, C10, C11 (elenco con riga in `confronto.md` della consegna).
+
+### MS-0472 · 2026-12-17 · R-264: Dara con il Cragtop Archer di Races of Stone, BAB +12 e TS +14/+11/+5
+
+- **Data:** 2026-12-17
+- **PR:** #938
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 dara cragtop-archer bab tiri-salvezza simulatore impronta-creature
+- **Origine:** Jfs sulla card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?» (17/12, «Cragtop Archer»), dopo la richiesta del 16/12 di controllare le classi di prestigio sui siti.
+- **Testo:** Ranger 8 dell'SRD (BAB +8, Tempra +6, Riflessi +6, Volontà +2) più Cragtop Archer 4 (BAB +4, Tempra +4, Riflessi +1, Volontà +1; realmshelps.net): BAB +12, Tempra +14, Riflessi +11, Volontà +5; arco +20/+15/+10, Lotta +15, ogni bonus d'attacco +1. Il Cragtop non dà Nemico Prescelto: i +6/+4/+2 restano canone del 25/11. Il simulatore degli scontri epici aveva ancora Nala +13/+8 (la #910 non l'aveva toccato): rifatto con Nala +14/+9 e Dara nuova, esiti e tabelle di DEF-2 aggiornati (Borin con Dara: Gorthak fugge 88 → 84 su cento).
+- **Misura:** test del simulatore 11/11; l'impronta delle creature cambia in due chiavi, quelle di Dara (derivati ts → [], scrivibile true → false: lo scritto ora coincide col calcolo).
+- **Questioni aperte:** Dara non ha Mountain Warrior, requisito del Cragtop Archer, e le capacità della classe non sono applicate: due card a Jfs. PDF di Nala e Dara da rigenerare dopo il merge.

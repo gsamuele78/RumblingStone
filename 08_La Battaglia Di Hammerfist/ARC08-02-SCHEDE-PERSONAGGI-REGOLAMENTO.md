@@ -705,9 +705,9 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **CA** | **21** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 *Amuleto dell'Armatura Naturale +1*. Contatto 15, colto alla sprovvista 16 |
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6 m | Ignori terreno difficile in montagna |
-| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | Tempra e Volontà aperte: vedi `ARC08-01`, scheda di Dara fra i PNG giocabili, «Verifica 3.5» |
-| **Attacco Base** | +11 | Lotta +14 |
-| **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −2 per ogni incremento in più; le Frecce +2 non si sommano al +3 dell'arco |
+| **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | Ranger 8° più Cragtop Archer 4°: vedi `ARC08-01`, scheda di Dara fra i PNG giocabili, «Verifica 3.5» |
+| **Attacco Base** | +12 | Lotta +15 |
+| **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −2 per ogni incremento in più; le Frecce +2 non si sommano al +3 dell'arco |
 | **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
 
 **Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.

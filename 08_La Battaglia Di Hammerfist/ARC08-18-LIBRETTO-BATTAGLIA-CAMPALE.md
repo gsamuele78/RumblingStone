@@ -350,7 +350,7 @@ il DM racconta il conto.
 | **Giganti** (carta) | 9 | — | — | due per settore: lanciano macigni dal gomito della strada, a ~100 m; non si attaccano dalle mura |
 
 **Gli eroi.** Bonus d'attacco per **Combattere**, dalle schede del Bestiario:
-Borin **+21**, Dara **+19** (+25 contro gli orchi, +23 contro i giganti, +21
+Borin **+21**, Dara **+20** (+26 contro gli orchi, +24 contro i giganti, +22
 con *grazia del gatto*), Harbek **+13**, Nala **+14**, Ragnhild **+5**, Yrsa **+23**.
 Il +1 razziale dei nani contro orchi e goblinoidi conta nei tiri di arma, non nel gesto Combattere: nel gesto il +1 non si aggiunge.
 <!-- storico: fino al 2026-11-19 Harbek +14, con Arma Focalizzata dal dominio della Guerra che Moradin non dà (scelta del DM sulla card del 2026-11-19) -->

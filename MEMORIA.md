@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-264: Dara BAB +12 e TS +14/+11/+5 dal Cragtop Archer (Races of Stone), simula… | Scelta di Jfs del 17/12 (card «Cragtop Archer»): ranger 8 SRD più Cragtop Archer 4, BAB +12, Tempra +14, Riflessi +11, Volontà +5, arco +20/+15/+10. L'impronta… |
 | 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, schede Corona e Aegis rimesse come erano ai giocatori dove mancavano pez… | Limiti: C2, C7, C8 e le voci per il regolista in `confronto.md` |
 | 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, sequenza del Rubino: le righe per il DM che facevano accendere il Rubino… | Nessun box toccato; ritocchi a testi giocatore e `ARC08-DEF-1` «Quando si gioca» elencati per Jfs |
 | 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, salto obliquo dei Bracieri (regola di Jfs, 13/12 07:57): il normale sale… | Corretti: colonna del normale obliquo (tiro 15-40), sezione C (5-7 punti), 13° (8 punti), esempio di 05c a tiro 25. Aperto: tabella di confronto a parità di ti… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quarta verifica dei sei pregen ARC08 (terza lettura a freddo): iniziativ… | Le scelte per Jfs restano aperte; Nala (capacità di prestigio) e Benedizione di Massa non si inventano. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, terza verifica dei sei pregen ARC08 (rilievi della lettura a freddo): Su… | verificato, gate nel rapporto |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, seconda verifica dei sei pregen ARC08 (Borin, Dara, Harbek, Nala, Ragnhi… | Aperte per il DM (card): 11° talento di Borin, Yrsa PF1e/3.5, Harbek LI 12 o Chierico 9, martello di Harbek, +6 della Sfida di Yrsa, +1 naturale di Dara e Nala… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, DEF-4, DEF-5 e i booklet d'arco tornano allo stato del ramo base (riliev… | Esito: ritirate, la RD del Manto e la CA netta in DEF vanno in una PR a parte |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 471 voci, l'ultima MS-0471 del 2026-12-13 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 472 voci, l'ultima MS-0472 del 2026-12-17 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
