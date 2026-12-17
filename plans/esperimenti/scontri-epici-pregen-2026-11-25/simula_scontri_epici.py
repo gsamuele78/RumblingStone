@@ -57,7 +57,7 @@ Modello semplice, 3.5 (Yrsa PF1e):
   La scheda di ARC08-01 scrive +23/+14/+9: e' una domanda al DM. La Sfida
   (+18 ai danni, +4 a colpire agli alleati, -2 alla CA del bersaglio contro
   gli altri: Sfida Pressante) vale da quando Yrsa e' accanto al bersaglio;
-- Dara: Tiro Rapido +17/+17/+12/+7; il nemico prescelto (+4 contro i
+- Dara: Tiro Rapido +18/+18/+13/+8; il nemico prescelto (+4 contro i
   giganti) e' contato a colpire e ai danni come sulla scheda di campagna;
   l'SRD 3.5 lo da' solo ai danni, e c'e' uno scenario con quella lettura;
 - Ragnhild lancia dalla cinta. Se apre, i nani ritardano finche' non ha
@@ -109,7 +109,7 @@ contro Gorthak. Tre politiche, una alla volta:
   tiro di conferma del critico, che e' un altro d20;
 - «azione» (Extra Action, azione standard): nel primo turno in cui l'eroe
   attacca, un attacco in piu' al bonus piu' alto, sullo stesso bersaglio;
-  Dara una freccia in piu' a +17; Ragnhild, nel suo primo turno, una palla di
+  Dara una freccia in piu' a +18; Ragnhild, nel suo primo turno, una palla di
   fuoco in piu' (10d6, CD 22) se nessun nano e' in mischia, se no tre raggi
   roventi in piu';
 - «movimento» (Extra Action, azione di movimento): l'eroe la spende nel
@@ -203,9 +203,9 @@ EROI = {
     "Borin": dict(iniz=1, vol=8, pf=142, ca=25, melee=[(21, (1, 8), 9, 20, 3), (16, (1, 8), 9, 20, 3), (11, (1, 8), 9, 20, 3)], devastante=3),
     # Attacco Poderoso -4/+8 a una mano, senza Concentrazione Furiosa (lo scudo)
     "Yrsa": dict(iniz=5, vol=10, pf=114, ca=32, melee=[(19, (1, 10), 18, 20, 3), (14, (1, 10), 18, 20, 3), (9, (1, 10), 18, 20, 3)], sfida=18),
-    "Nala": dict(iniz=4, vol=9, pf=90, ca=20, melee=[(13, (1, 6), 3, 15, 2), (8, (1, 6), 3, 15, 2)], acrobazia=9),
+    "Nala": dict(iniz=4, vol=9, pf=90, ca=20, melee=[(14, (1, 6), 3, 15, 2), (9, (1, 6), 3, 15, 2)], acrobazia=9),
     "Harbek": dict(iniz=1, vol=16, pf=114, ca=22, melee=[(13, (1, 8), 5, 20, 3), (8, (1, 8), 5, 20, 3)]),
-    "Dara": dict(iniz=4, vol=9, pf=102, ca=21, arco=True),
+    "Dara": dict(iniz=4, vol=5, pf=102, ca=21, arco=True),
     "Ragnhild": dict(iniz=6, vol=14, pf=84, ca=18, maga=True),
 }
 
@@ -339,7 +339,7 @@ def duello(nemici_fn, eroi_nomi, giganti=False, round_max=8, ragn_apre=True, dar
         if e.get("arco"):
             gb = 4 if giganti else 0
             gc = 0 if dara_srd else gb  # SRD 3.5: il nemico prescelto solo ai danni
-            frecce = (17, 17, 12, 7) + ((17,) if spende(e, "azione") else ())
+            frecce = (18, 18, 13, 8) + ((18,) if spende(e, "azione") else ())
             for bon in frecce:
                 boss.danno(colpo(bon + gc - dist, boss.ca + cop, (1, 8), 6 + gb, 20, 3, fortuna=fortuna(e)))
             return

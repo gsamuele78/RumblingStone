@@ -835,12 +835,12 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Sensi:** Scurovisione 18m; Ascoltare +18, Osservare +18
 **CA:** 21 (+5 armatura, +4 Des, +1 schivare, +1 naturale), contatto 15, colto alla sprovvista 16
 **PF:** 102 (12d8+48)
-**TS:** Tempra +12, Riflessi +14, Volontà +9
+**TS:** Tempra +14, Riflessi +11, Volontà +5
 **Velocità:** 9m
-**Attacco Base:** +11; 
-**Lotta:** +14
-**Attacco:** *Arco Lungo Composito Potente (+3) +3* +19 a distanza (1d8+6/x3)
-**Attacco Completo:** *Arco Lungo Composito +3* +19/+14/+9 a distanza (1d8+6/x3), o *Asce Gemelle +2* +16/+11 (1d6+5) con una, +14/+9 (1d6+5) e +14 (1d6+3) con due
+**Attacco Base:** +12; 
+**Lotta:** +15
+**Attacco:** *Arco Lungo Composito Potente (+3) +3* +20 a distanza (1d8+6/x3)
+**Attacco Completo:** *Arco Lungo Composito +3* +20/+15/+10 a distanza (1d8+6/x3), o *Asce Gemelle +2* +16/+11 (1d6+5) con una, +14/+9 (1d6+5) e +14 (1d6+3) con due
 **Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni), Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo), Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
 **Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) (`[CANONE — DM 2026-12-16, card «Dara: Tiro Lontano»]`: occupa lo spazio generale che Resistenza Fisica lasciava libero; porta l'incremento di gittata dell'arco lungo composito a 49,5 m, come scrivono carta e ARC08-02). Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Schivare, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
@@ -856,7 +856,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 > **Verifica 3.5 (versione più forte)**: l'armatura di cuoio borchiato +2 vale
 > +5 (CA 21). 12d8+36 non arriva a 98: Cos 18 dà 102. Bonus d'attacco con
-> l'arco +11 BAB, +4 Des, +3 arco, +1 Arma Focalizzata = +19.
+> l'arco +12 BAB, +4 Des, +3 arco, +1 Arma Focalizzata = +20.
 > Talenti: cinque a scelta, quanti ne ha un 12° livello (1°, 3°, 6°, 9°, 12°, SRD); Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19).
 > <!-- storico: fino al 2026-11-19 «Non SRD (DM 2026-10-18, vince la versione più forte): Tiro in Corsa resta, con Mobilità aggiunta come suo prerequisito SRD», due talenti oltre il conto -->
 > PF1e: il ranger del 12° ha nove talenti (sei di livello e tre di stile), e i suoi sette ci stanno: in PF1e la scheda è legale. Il terzo nemico prescelto e i
@@ -2997,7 +2997,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **Scheda 2: DARA OCCHIOLESTO, Morte dai Picchi (Ranger/Esploratrice)**
 *   **Ruolo:** Cecchino, scout, cacciatrice di élite.
-*   **Statistiche Chiave:** PF 102, CA 21, Attacco Arco +19/+14/+9 (1d8+6/x3)
+*   **Statistiche Chiave:** PF 102, CA 21, Attacco Arco +20/+15/+10 (1d8+6/x3)
 *   **Abilità Principali:**
     *   **Nemico Prescelto:** +6 a colpire e ai danni contro gli Orchi, +4 contro i Giganti, +2 contro i Draghi.
     *   **Munizioni Speciali:** Usa le frecce anatema/ricercanti contro i bersagli giusti.
@@ -3098,9 +3098,9 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **102** | |
 | **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) |
 | **Velocità** | 9m | Ignori terreno difficile in montagna |
-| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +11 | |
-| **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
+| **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | |
+| **Attacco Base** | +12 | |
+| **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
 | **Attacco Melee** | +16/+11, o +14/+9 e +14 con due asce | *Asce Gemelle +2* (1d6+5; la seconda 1d6+3) |
 | **For** 16, **Des** 18, **Cos** 18 | | |
 

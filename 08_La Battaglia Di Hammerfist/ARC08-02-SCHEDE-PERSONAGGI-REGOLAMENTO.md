@@ -700,9 +700,9 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **PF** | **102** | |
 | **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) |
 | **Velocità** | 9m | Ignori terreno difficile in montagna |
-| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +11 | |
-| **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
+| **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | |
+| **Attacco Base** | +12 | |
+| **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
 | **Attacco Melee** | +16/+11, o +14/+9 e +14 con due asce | *Asce Gemelle +2* (1d6+5; la seconda 1d6+3) |
 | **For** 16, **Des** 18, **Cos** 18 | | |
 
