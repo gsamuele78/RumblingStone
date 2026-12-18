@@ -698,7 +698,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **102** | |
-| **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) |
+| **CA** | **20** | (Cuoio Borchiato +2, Des +4, Naturale +1) |
 | **Velocità** | 9m | Ignori terreno difficile in montagna |
 | **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | |
 | **Attacco Base** | +12 | |
@@ -713,6 +713,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 
 **ABILITÀ PRINCIPALI:**
 *   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)**.
+*   **Capacità del Cragtop Archer 4°:** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1.
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
     *   **5 Frecce Ricercanti:** Ignorano la copertura (tranne quella totale).
