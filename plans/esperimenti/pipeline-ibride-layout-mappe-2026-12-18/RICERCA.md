@@ -265,3 +265,26 @@ Prova: `strati_da_mappa.py … ap` disegna la griglia a quel modo (3 px, scuro n
 | Separazione muro/pavimento | 0,21-0,25 | 0,134 | 0,142 | 0,140 |
 
 Lettura: la griglia in stile AP riproduce i valori degli AP sulla griglia (contrasto 1,10, opacità 0,10) e non muove nient'altro. La griglia marcata sposta contrasto RMS e densità dei bordi verso l'intervallo degli AP, ma lo fa con linee scure al 85 % di opacità: sono numeri gonfiati dagli strati, non dettaglio della pittura. Colori e separazione muro/pavimento sono identici con e senza strati: sono la pittura. Limite: lo stimatore della larghezza (FWHM) sopravvaluta le linee deboli (6 px per un tratto disegnato da 3), quindi le larghezze sono ordini di grandezza.
+
+## 14. Secondo giro di P4 (v3, dettaglio): non avvicina gli AP sulle misure (18/12, 18:22-18:53 UTC)
+
+Kernel `rs-r288-p4` versione 3, lanciato alle 18:22 UTC (4 ore dopo le 14:21), completato prima delle 18:53; nove immagini 1024×1328, 40 passi, CFG 7,5, UniPC, vae tiling, scala ControlNet 0,6, 0,8 e 1,0, semi 0-2, circa 77 s ciascuna su T4. Pesi verificati (sha256 uguali agli originali). Cambiano insieme risoluzione, passi, CFG e prompt (più dettaglio e contrasto), quindi se qualcosa migliorasse non si saprebbe quale dei quattro ha contato.
+
+Criterio di scelta dichiarato prima di misurare: seme 0 di ogni scala per gli strati, nessuna scelta a posteriori sulle metriche. Le nove immagini sono in `/mnt/project-files/pipeline-ibride-2026-12-18/p4/uscite-v3/`.
+
+| Misura (pittura sola) | AP | v2 (768, scala 1,0, seme 0) | v3, nove immagini (min-max) | v3 s0,6 seme 0 |
+|---|---|---|---|---|
+| Saturazione | 0,10-0,48 | 0,355 | 0,29-0,41 | 0,405 |
+| Valore (luminosità) | 0,49-0,77 | 0,519 | 0,34-0,46 | 0,389 |
+| Contrasto RMS | 0,17-0,22 | 0,096 | 0,065-0,092 | 0,083 |
+| Colori al 90 % | 56-92 | 35 | 18-46 | 35 |
+| Densità dei bordi | 0,08-0,15 | 0,021 | 0,008-0,050 | 0,048 |
+| Separazione muro/pavimento | 0,21-0,25 | 0,134 | 0,052-0,114 | 0,083 |
+
+**La v3 non è più vicina agli AP della v2.** È più scura (luminosità 0,34-0,46 contro 0,52), con meno contrasto di tono e meno separazione fra muro e pavimento; la densità dei bordi sale solo con la scala 0,6 (0,04-0,05), le altre stanno sotto la v2. A vista (`confronto-v2-v3.png`): la struttura della pianta regge in tutte, le icone sono più ricche e dorate, la pietra ha più trama, ma compaiono chiazze blu e verdi che non somigliano a niente degli AP e gli angoli di roccia diventano riquadri decorati. Se piace o no lo decide il voto cieco di Jfs.
+
+**Post-elaborazione CPU, dichiarata tale** (CLAHE sulla luminanza in Lab con clip 2,5 e griglia 8×8, poi nitidezza con maschera sfocata 1,6/−0,6; nessun Kaggle): sulla v2 porta contrasto RMS a 0,214, colori a 77, densità dei bordi a 0,146 e separazione a 0,193, cioè dentro o vicino all'intervallo degli AP. Sulla v3 s0,6 porta i bordi a 0,25, sopra qualunque AP letto, segno che amplifica il rumore. Attenzione: le misure scelte premiano contrasto e bordi, e CLAHE e nitidezza sono il modo più semplice di alzarli senza che l'immagine migliori. È un possibile aggiustamento dei numeri e non prova una mappa più bella.
+
+**Con gli strati marcati** (v3, seme 0): contrasto della griglia 1,67-1,89, contrasto RMS 0,128-0,130, bordi 0,081-0,105, colori 43-54: gli strati gonfiano come nella v2 (§13 bis).
+
+**Conclusione onesta.** Sul dettaglio della pittura il secondo giro Kaggle costa 30 minuti di GPU e non sposta le misure verso gli AP. La leva che le sposta è locale e gratuita (CLAHE più nitidezza) ma da giudicare a occhio. Voto cieco a quattro (`confronto-cieco-ABCD.png`: v2 e v3 s0,6, ciascuna con e senza post-elaborazione, ordine mescolato, chiave a parte).

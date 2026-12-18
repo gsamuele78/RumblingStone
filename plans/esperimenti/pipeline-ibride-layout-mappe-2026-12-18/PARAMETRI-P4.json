@@ -92,7 +92,8 @@
   ],
   "vae_tiling": true,
   "nota": "cambia insieme risoluzione, passi, CFG e prompt: se migliora non si sa quale abbia contato",
-  "prompt_e_negativo": "in kaggle/v3-1024/rs-r288-p4.py"
+  "prompt_e_negativo": "in kaggle/v3-1024/rs-r288-p4.py",
+  "esito": "lanciata 18:22 UTC, completata prima delle 18:53; 9 immagini, 74,6-77,7 s ciascuna; sha256 ok; non più vicina agli AP della v2 (RICERCA §14)"
  },
  "strati_dal_master": {
   "script": "strati_da_mappa.py DIPINTA.png MASTER.md USCITA.png [marcata|ap]",
@@ -111,5 +112,11 @@
   ],
   "riferimenti": "RHoD (PDF intero) pp. 75, 106, 111; Burnt Offerings pp. 44, 52; ritagli a vista a 200 dpi, mai nel repo"
  },
- "pdf_e_immagini": "le pagine degli AP e le immagini dipinte restano in /mnt/project-files/pipeline-ibride-2026-12-18/p4/, mai nel repo (gate di rumblingstone-edizione)"
+ "pdf_e_immagini": "le pagine degli AP e le immagini dipinte restano in /mnt/project-files/pipeline-ibride-2026-12-18/p4/, mai nel repo (gate di rumblingstone-edizione)",
+ "post_elaborazione_cpu": {
+  "nome": "CLAHE + nitidezza",
+  "parametri": "CLAHE su L di Lab, clipLimit 2.5, griglia 8x8; poi unsharp: addWeighted(im, 1.6, GaussianBlur(sigma 2.0), -0.6)",
+  "stato": "dichiarata post-elaborazione, non pittura; alza contrasto e bordi (anche il rumore)"
+ },
+ "scelta_strati_v3": "seme 0 di ogni scala, criterio dichiarato prima di misurare"
 }
