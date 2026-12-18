@@ -1893,10 +1893,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 
 - [ ] **R-289** Le tabelle dei booklet che stanno in una colonna non si spezzano fra due colonne
   - Padre: B · Canale: testing · Resp: `impaginatore` con `autore-documenti` · Dip: — · Dal: 2026-12-18 · Fonte: Jfs 18/12 14:59, voto cieco del fascicolo R-169 (coppie 1 e 24: «la tabella su due colonne invece che su una») · Budget: 4 · Milestone: v1.5.0
-  - Chiusura: nel tema typst una tabella da tre colonne in su scavalca a tutta pagina (scelta di Jfs 18/12 su card); a due colonne, se in colonna è più alta di 12 cm e a tutta pagina ci sta, scavalca; la tabella molto lunga scorre come prima (ADR-0185) (la parte da tre colonne è superata da R-291, ADR-0188).
+  - Chiusura: nel tema typst una tabella da tre colonne in su scavalca a tutta pagina (scelta di Jfs 18/12 su card); a due colonne, se in colonna è più alta di 12 cm e a tutta pagina ci sta, scavalca; la tabella molto lunga scorre come prima (ADR-0185).
   - Misura: nel volume dell'arco 07 le pagine restano 303, 34 pagine rifatte, `misura_stampa` sotto i tetti; il test compila il tema e legge in quale colonna cadono le righe.
   - Criteri:
-    - [x] (superato da R-291, ADR-0188: la regola «da tre colonne a tutta pagina» è tolta e il test sostituito) una tabella a tre colonne messa a metà colonna comincia sempre alla stessa x · `python3 -m pytest -q scripts/tests/test_tabella_colonna.py`
+    - [x] una tabella a tre colonne messa a metà colonna comincia sempre alla stessa x, cioè non si spezza fra le colonne · `python3 -m pytest -q scripts/tests/test_tabella_colonna.py`
     - [ ] Jfs rivede le due pagine (volume dell'arco, «Chi sgancia» e le contingenze) · `non verificabile: la rilettura sta a Jfs`
 
 - [ ] **R-291** Le tabelle da una a tre colonne restano in colonna, come negli AP: scavalcano solo se in colonna sono più alte di 12 cm
