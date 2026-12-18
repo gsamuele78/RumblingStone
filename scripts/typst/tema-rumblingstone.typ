@@ -64,7 +64,9 @@
       #grid(columns: (1.5cm, 1fr), column-gutter: 10pt, align: horizon,
         // il fregio è decorazione: un artefatto, senza testo alternativo (PDF/UA-1)
         if fregio != none { pdf.artifact(image(fregio, width: 1.5cm)) } else { [] },
-        titolo-visibile(1, text(font: TITOLI, size: 17pt, weight: 600, fill: rosso)[#titolo], segnalibro: true))
+        // un titolo di capitolo non va a capo con il trattino: «read-» sporgeva
+        // di 4 pt dal margine e toccava la linguetta del fregio (ADR-0184)
+        titolo-visibile(1, text(font: TITOLI, size: 17pt, weight: 600, fill: rosso, hyphenate: false)[#titolo], segnalibro: true))
       #v(5pt)
       #line(length: 100%, stroke: 0.6pt + seppia)
     ]
@@ -197,17 +199,17 @@
 // Il fregio del margine esterno: la linguetta che dice dove sei prima che si
 // legga una riga. La misura sugli AP (2026-12-18, plans/esperimenti/fregio-margine-2026-12-18/):
 // Paizo (*Burnt Offerings*) ha sulle sole pagine destre una linguetta piena nell'angolo in
-// alto del margine esterno, 31 x 45 pt su 603 x 783, di un colore per sezione
-// del libro (marrone avventura, azzurro Sandpoint, rosso Thassilon), e il nome
-// della sezione nella testatina; Wizards (*Red Hand of Doom*) ha su tutte le
-// pagine, a destra e a sinistra, un'etichetta ruotata «PART I / THE WITCHWOOD»
-// nel margine esterno a un quinto dell'altezza. Questa unisce le due: la
-// linguetta parte dall'angolo in alto, porta il nome della sezione ruotato e
-// sotto il numero del capitolo in cifre arabe (1, 2, 3…) in un medaglione; il colore cambia a ogni
-// capitolo.
+// alto del margine esterno, di un colore per sezione del libro, e la sezione
+// nella testatina; Wizards (*Red Hand of Doom*) ha su tutte le pagine
+// un'etichetta ruotata nel margine esterno. Questa porta tre righe in testo
+// ruotato, come la testatina che il fregio ha sostituito (ADR-0184, Jfs 18/12):
+// il titolo del volume, il capitolo con il suo numero romano («I · Il Piano
+// della Terra e Terros») e il sottocapitolo corrente; in fondo il numero del
+// capitolo in un medaglione. Il colore cambia a ogni capitolo.
 //
 // Sta TUTTA nel margine esterno e dentro l'area che una stampante di casa
-// riesce a stampare (5 mm dal bordo), quindi non cambia lo spazio del testo.
+// riesce a stampare (5 mm dal bordo, anche dall'alto): quindi non cambia lo
+// spazio del testo, e la gabbia è la stessa su ogni pagina.
 #let _fregio-colori = (rosso, seppia, rgb("#3b5a3a"), rgb("#2d4a62"), rgb("#55375c"))
 #let _fregio-romano = regex("^([IVXL]+)\s*[·.\-–—]\s*")
 #let fregio-margine(titolo: "", capitolo: "") = context {
@@ -216,12 +218,34 @@
   // con rilegatura a sinistra le pagine dispari sono le destre
   let destra = calc.odd(pag)
   if not destra and VARIANTE.fregio != "entrambe" { return }
-  let qui = query(selector(heading.where(level: 1, outlined: true)).before(here()))
-  let n = qui.len()
+  let capi = query(selector(heading.where(level: 1, outlined: true)).before(here()))
+  let n = capi.len()
   let romano = ""
+  let riga-capitolo = ""
+  let inizio = (page: 0, y: 0pt)
   if n > 0 {
-    let m = to-string(qui.last().body).match(_fregio-romano)
+    let testo = to-string(capi.last().body)
+    riga-capitolo = testo
+    let m = testo.match(_fregio-romano)
     if m != none { romano = m.captures.at(0) }
+    let p = capi.last().location().position()
+    inizio = (page: p.page, y: p.y)
+  }
+  // il sottocapitolo: l'ultimo titolo di livello 2 che comincia su questa
+  // pagina o prima, e viene DOPO l'ultimo di livello 1 (altrimenti un capitolo
+  // nuovo ereditava quello del precedente). «Prima di here()» da solo non basta:
+  // il segnaposto del fregio sta in cima alla pagina, e un sottocapitolo che
+  // comincia più in basso non sarebbe mai visto.
+  let riga-sotto = ""
+  let sotto = query(selector(heading.where(level: 2, outlined: true)))
+    .filter(h => h.location().page() <= here().page())
+  if sotto.len() > 0 {
+    let p = sotto.last().location().position()
+    // `>=`: il primo sottocapitolo di un capitolo sta alla stessa quota del
+    // titolo di capitolo nascosto, cioè in cima alla pagina d'apertura
+    if p.page > inizio.page or (p.page == inizio.page and p.y >= inizio.y) {
+      riga-sotto = to-string(sotto.last().body)
+    }
   }
   // il colore segue il NUMERO del capitolo (I, II, ...), non la posizione fra
   // i titoli: un titolo di livello 1 senza numero non sposta la tavolozza
@@ -233,34 +257,43 @@
     if v < prec { numero -= v } else { numero += v; prec = v }
   }
   let colore = if numero == 0 { seppia } else { _fregio-colori.at(calc.rem(numero - 1, _fregio-colori.len())) }
-  let W = 19pt            // larghezza della linguetta
-  let sbalzo = 0.5cm      // dal bordo: dentro l'area stampabile
+  // Larghezza: dal bordo 0,5 cm. Il margine esterno è 1,5 cm, e il testo ci
+  // sporge di circa 2,5 pt (overhang: trattino a fine riga, corsivo, righe
+  // giustificate): la linguetta lascia almeno 2 pt d'aria anche al peggiore
+  // (il titolo di capitolo «read-» di pagina 287, 1,8 pt con 23 pt). Tre righe
+  // a 7 pt entrano con 6,9 pt di passo.
+  let W = 22.5pt
+  let sbalzo = 0.5cm     // dal bordo laterale: dentro l'area stampabile
+  let dall-alto = 0.5cm  // dal bordo superiore: idem
   let H = page.height * 0.36
-  let etichetta = upper(if titolo != "" { titolo } else { capitolo })
+  let passo = 6.9pt      // interlinea fra le tre righe (7 pt di corpo)
   let giro = if destra { 90deg } else { -90deg }
   let dx = if destra { -sbalzo } else { sbalzo }
+  let etichetta = upper(if titolo != "" { titolo } else { capitolo })
   // decorazione: un artefatto, fuori dall'albero dei tag (PDF/UA-1)
-  pdf.artifact(place(top + (if destra { right } else { left }), dx: dx, dy: 0pt)[
+  pdf.artifact(place(top + (if destra { right } else { left }), dx: dx, dy: dall-alto)[
     #block(width: W, height: H, fill: colore, radius: (bottom-left: 2pt, bottom-right: 2pt), clip: true)[
       #set text(font: TITOLI, fill: avorio, weight: 600, hyphenate: false)
-      // 7 pt come minimo (misura_stampa: nessun testo sotto 7 pt): se il nome
-      // della sezione non ci sta si accorcia, non si rimpicciolisce
-      #let provo(t) = text(size: 7pt, tracking: 0.9pt)[#t]
-      #let disponibile = H - 10pt - if numero > 0 { 24pt } else { 0pt }
-      #let testo = {
-        let t = etichetta
-        if measure(provo(t)).width > disponibile {
-          let parole = t.split(" ")
-          while parole.len() > 1 and measure(provo(parole.join(" ") + "…")).width > disponibile {
-            parole = parole.slice(0, parole.len() - 1)
-          }
-          t = parole.join(" ") + "…"
+      // 7 pt come minimo (misura_stampa: nessun testo sotto 7 pt): se una riga
+      // non ci sta si accorcia con «…» parola per parola, non si rimpicciolisce
+      #let provo(t) = text(size: 7pt, tracking: 0.6pt)[#t]
+      #let disponibile = H - 16pt - if numero > 0 { 24pt } else { 0pt }
+      #let accorcia(t) = {
+        if measure(provo(t)).width <= disponibile { return t }
+        let parole = t.split(" ")
+        while parole.len() > 1 and measure(provo(parole.join(" ") + "…")).width > disponibile {
+          parole = parole.slice(0, parole.len() - 1)
         }
-        t
+        parole.join(" ") + "…"
       }
+      #let righe = (etichetta, riga-capitolo, riga-sotto).filter(t => t != "")
       #align(center + top)[
-        #v(7pt)
-        #rotate(giro, reflow: true)[#box(width: disponibile)[#align(if destra { left } else { right })[#provo(testo)]]]
+        #v(8pt)
+        #rotate(giro, reflow: true)[#box(width: disponibile)[
+          #stack(dir: ttb, spacing: 0.4pt, ..righe.map(t => box(width: disponibile, height: passo)[
+            #align(horizon + (if destra { left } else { right }))[#provo(accorcia(t))]
+          ]))
+        ]]
       ]
     ]
     #if numero > 0 {
@@ -1052,6 +1085,13 @@
   let a5 = formato == "a5"
   let fondo = if carta == "bianca" { white } else { avorio }
   set document(title: titolo)
+  // Col fregio (fregio=destra|entrambe) la testatina non c'è più e il margine
+  // alto scende a 1,9 cm (ADR-0184). Vale su OGNI pagina, destra e sinistra,
+  // così la gabbia non cambia da una pagina all'altra. Non si scende sotto:
+  // con 1,3-1,6 cm, e 1,8 sul booklet della notte, l'impaginazione dei rimandi
+  // «p. N» non converge (misura_stampa); 1,7 converge sul volume ma non sulla
+  // notte; 1,9 converge su tutti e due.
+  let con-fregio = VARIANTE.fregio != "nessuno"
   set page(
     paper: if a5 { "a5" } else { "a4" },
     // Margini SPECULARI: rilegato o pinzato, il margine interno finisce nella
@@ -1059,10 +1099,10 @@
     margin: if VARIANTE.prova == "margini" { (inside: 0.45cm, outside: 0.4cm, top: 1.1cm, bottom: 0.9cm) }
             else if VARIANTE.margini == "ampi" and not a5 { (inside: 2.4cm, outside: 1.9cm, top: 2.4cm, bottom: 2.3cm) }
             else if a5 { (inside: 1.5cm, outside: 1.1cm, top: 1.5cm, bottom: 1.4cm) }
-            else { (inside: 2.0cm, outside: 1.5cm, top: 2.1cm, bottom: 2.0cm) },
+            else { (inside: 2.0cm, outside: 1.5cm, top: if con-fregio { 1.9cm } else { 2.1cm }, bottom: 2.0cm) },
     binding: left,
     fill: fondo,
-    header: context {
+    header: if con-fregio { none } else { context {
       if counter(page).get().first() > 1 {
         set text(size: 8pt, fill: seppia, style: "italic")
         // La testatina destra segue il CAPITOLO corrente: è ciò che rende
@@ -1075,7 +1115,7 @@
         v(-6pt)
         line(length: 100%, stroke: 0.4pt + seppia.lighten(40%))
       }
-    },
+    } },
     footer: context {
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]

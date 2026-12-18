@@ -15,6 +15,9 @@ except ImportError:  # pragma: no cover
 
 import misura_carattere  # noqa: E402
 import misura_fregio  # noqa: E402
+import typst_motore  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[2]
 
 
 def _pdf(tmp_path: Path, nome: str, con_linguetta: bool, testo: str = "corpo uguale") -> Path:
@@ -72,13 +75,45 @@ class TestLinguetta(unittest.TestCase):
         self.assertAlmostEqual(r["distanza_bordo_mm"], 15 / (72 / 25.4), delta=0.2)
         self.assertTrue(r["posizione_costante"])
 
-    def test_corpo_uguale_a_main_e_corpo_cambiato(self):
+    def test_testo_uguale_a_main_e_testo_cambiato(self):
         base = _pdf(self.tmp, "b.pdf", False)
         r = misura_fregio.misura(_pdf(self.tmp, "n.pdf", True), "nostro", base, None)
-        self.assertTrue(r["testo_orizzontale_uguale"])
+        self.assertTrue(r["testo_uguale"])
+        self.assertEqual(r["righe_perse"], 0)
         r = misura_fregio.misura(_pdf(self.tmp, "m.pdf", True, testo="un altro corpo"), "nostro", base, None)
-        self.assertFalse(r["testo_orizzontale_uguale"])
-        self.assertEqual(r["pagine_con_testo_orizzontale_diverso"], 2)
+        self.assertFalse(r["testo_uguale"])
+        self.assertGreater(r["righe_perse"], 0)
+
+    def test_check_esce_1_se_il_testo_cambia(self):
+        base = _pdf(self.tmp, "b.pdf", False)
+        mod = _pdf(self.tmp, "m.pdf", True, testo="altro")
+        self.assertEqual(misura_fregio.main([str(mod), "--base", str(base), "--check"]), 1)
+        ok = _pdf(self.tmp, "ok.pdf", True)
+        self.assertEqual(misura_fregio.main([str(ok), "--base", str(base), "--check"]), 0)
+
+    def test_intestazione_di_main_non_conta_come_testo_perso(self):
+        # la testatina di main (in alto, sopra 59,5 pt) non esiste più col fregio
+        doc = pymupdf.open()
+        for _ in range(2):
+            p = doc.new_page(width=595, height=842)
+            p.insert_text((60, 40), "Il Portale della Forgia Eterna", fontsize=8)
+            p.insert_text((60, 100), "corpo uguale", fontsize=10)
+        base = self.tmp / "h.pdf"
+        doc.save(base)
+        r = misura_fregio.misura(_pdf(self.tmp, "n.pdf", True), "nostro", base, None)
+        self.assertTrue(r["testo_uguale"])
+
+    def test_segue_ripetuto_non_conta(self):
+        # un'intestazione di tabella «(segue)» ripetuta su ogni pagina cambia di numero, non di testo
+        doc = pymupdf.open()
+        for _ in range(2):
+            p = doc.new_page(width=595, height=842)
+            p.insert_text((60, 100), "corpo uguale", fontsize=10)
+            p.insert_text((60, 120), "dell'Orda (segue)", fontsize=10)
+        base = self.tmp / "s.pdf"
+        doc.save(base)
+        r = misura_fregio.misura(_pdf(self.tmp, "n.pdf", True), "nostro", base, None)
+        self.assertTrue(r["testo_uguale"])
 
     def test_check_esce_1_se_il_corpo_cambia(self):
         base = _pdf(self.tmp, "b.pdf", False)
@@ -100,6 +135,76 @@ class TestLinguetta(unittest.TestCase):
         self.assertGreater(r["contrasto_wcag"], 7)
         self.assertGreater(r["angolo_gradi_a_40cm"], 0)
         self.assertEqual(misura_carattere.main([str(pdf), "--pagine", "1-2", "--json"]), 0)
+
+
+@unittest.skipIf(pymupdf is None or not typst_motore.disponibile(), "PyMuPDF o typst assenti")
+class TestFregioCompilato(unittest.TestCase):
+    """Il tema compilato: la linguetta porta tre righe, il sottocapitolo non si eredita,
+    e col fregio il corpo guadagna spazio rispetto a fregio=nessuno (ADR-0184)."""
+
+    PREAMBOLO = '#import "/scripts/typst/tema-rumblingstone.typ": *\n#show: libro.with(titolo: "Prova", capitolo: "x")\n'
+
+    def _pdf(self, corpo: str, fregio: str) -> "pymupdf.Document":
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            typ.write_text(self.PREAMBOLO + corpo, encoding="utf-8")
+            pdf = Path(d) / "t.pdf"
+            e = typst_motore.compila(typ, pdf, root=REPO, font=REPO / "scripts" / "fonts",
+                                     pacchetti=REPO / "scripts" / "typst" / "packages",
+                                     ingressi={"fregio": fregio})
+            self.assertTrue(e.ok, e.errore)
+            return pymupdf.open(pdf)
+
+    @staticmethod
+    def _ruotate(pagina) -> list[str]:
+        """Le righe di testo ruotato della linguetta, in ordine di lettura (dall'alto)."""
+        righe = []
+        for b in pagina.get_text("rawdict")["blocks"]:
+            for ln in b.get("lines", []):
+                if ln["dir"] != (1.0, 0.0):
+                    t = "".join(c["c"] for sp in ln["spans"] for c in sp["chars"]).strip()
+                    if t:
+                        righe.append((round(ln["bbox"][0]), t))
+        return [t for _, t in sorted(righe)]
+
+    def test_tre_righe_titolo_capitolo_sottocapitolo(self):
+        doc = self._pdf("= I · Uno capitolo\n== §1 · Primo sottocapitolo\n\nTesto.\n", "destra")
+        tre = [p for p in doc if misura_fregio._linguette(p, "nostro")]
+        self.assertTrue(tre)
+        righe = self._ruotate(tre[-1])
+        self.assertTrue(any("UNO CAPITOLO" in r.upper() for r in righe), righe)
+        self.assertTrue(any("I · UNO" in r.upper() for r in righe), righe)
+        self.assertTrue(any("PRIMO SOTTOCAPITOLO" in r.upper() for r in righe), righe)
+
+    def test_il_sottocapitolo_non_passa_al_capitolo_dopo(self):
+        # una pagina bianca in più: il capitolo II cade su una pagina destra
+        doc = self._pdf("= I · Uno\n== §1 · Primo\n\nTesto uno.\n#pagebreak()\n#pagebreak()\n"
+                        "= II · Due\n\nAltro testo.\n", "destra")
+        con_linguetta = [p for p in doc if misura_fregio._linguette(p, "nostro")]
+        dopo = [p for p in con_linguetta if "II · DUE" in " ".join(self._ruotate(p)).upper()]
+        self.assertTrue(dopo, [self._ruotate(p) for p in con_linguetta])
+        righe = " ".join(self._ruotate(dopo[0])).upper()
+        self.assertNotIn("PRIMO", righe)
+
+    def test_il_sottocapitolo_del_capitolo_si_vede(self):
+        doc = self._pdf("= I · Uno\n== §1 · Primo\n\nTesto uno.\n", "destra")
+        con_linguetta = [p for p in doc if misura_fregio._linguette(p, "nostro")]
+        self.assertTrue(any("PRIMO" in " ".join(self._ruotate(p)).upper() for p in con_linguetta))
+
+    def test_col_fregio_il_corpo_comincia_piu_in_alto(self):
+        """Il guadagno: la prima riga del corpo sta più in alto che con fregio=nessuno
+        (la testatina non c'è più e il margine alto è 1,9 cm, contro 2,1 cm)."""
+        corpo = "".join(f"Riga di prova numero {k}, per misurare dove comincia il corpo.\n\n"
+                        for k in range(40))
+        def primo_corpo(doc):
+            p = doc[2]   # pagina piena di testo, senza la prima pagina del frontespizio
+            ys = [ln["ink"].y0 for ln in misura_fregio._righe(p)
+                  if ln["dir"] == (1.0, 0.0) and ln["ink"].y1 > 42]
+            return min(ys)
+        con = self._pdf(corpo, "destra")
+        senza = self._pdf(corpo, "nessuno")
+        self.assertLess(primo_corpo(con) + 4, primo_corpo(senza))
+        self.assertLessEqual(len(con), len(senza))
 
 
 if __name__ == "__main__":
