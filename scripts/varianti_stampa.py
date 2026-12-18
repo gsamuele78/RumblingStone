@@ -11,7 +11,9 @@ la chiave in un file a parte.
 
     python3 scripts/varianti_stampa.py MANIFEST.json --out CARTELLA [--seme N]
 
-Le varianti sono in ``VARIANTI``; una variante nuova si aggiunge lì e nel tema
+Le varianti sono in ``VARIANTI`` (le plausibili, fascicoli 1 e 2) e in
+``LEGGIBILITA`` (lo strato di leggibilità, fascicolo 3), che si sceglie con
+``--gruppo leggibilita``; una variante nuova si aggiunge lì e nel tema
 (`VARIANTE` in tema-rumblingstone.typ).
 """
 from __future__ import annotations
@@ -48,6 +50,25 @@ VARIANTI: dict[str, tuple[dict[str, str], str, str]] = {
     "senza-rientro": ({"rientro": "no"}, "paragrafi senza rientro, separati da uno spazio",
                       "testo"),
 }
+
+#: Il fascicolo cieco 3 di R-169, lo strato di leggibilità: ogni variante sposta
+#: la base verso una regola tipografica con fonte, non verso le AP. Corpo
+#: 10-12 pt e interlinea 120-145% del corpo: Butterick, «Practical Typography»;
+#: 45-75 caratteri per riga: Bringhurst, «The Elements of Typographic Style».
+#: La base misura 10,2 pt, 60 caratteri, interlinea 1,27: già dentro, al bordo
+#: basso del corpo. Si sceglie con ``--gruppo leggibilita``.
+LEGGIBILITA: dict[str, tuple[dict[str, str], str, str]] = {
+    "base": VARIANTI["base"],
+    "corpo-grande": ({"corpo": "10.8pt"}, "corpo del testo 10,8 pt invece di 10,2", "testo"),
+    "interlinea-ariosa": ({"interlinea": "0.75em"}, "interlinea più ariosa, circa 1,40",
+                          "testo"),
+    "leggi-tondo": ({"leggi": "tondo"}, "box da leggere in tondo a 10 pt invece del corsivo "
+                    "a 9,4", "leggi"),
+    "leggibile": ({"corpo": "10.6pt", "interlinea": "0.7em", "leggi": "tondo"},
+                  "le tre insieme, più misurate: corpo 10,6, interlinea ~1,36, box in tondo",
+                  "testo"),
+}
+GRUPPI = {"plausibili": VARIANTI, "leggibilita": LEGGIBILITA}
 
 #: Solo per la prova a verità nota del giudice d'impaginazione (R-169): pagine
 #: peggiorate di proposito, che lo scarto di `peggiora` non deve fermare e che
@@ -350,27 +371,29 @@ def fascicolo_stesso_inizio(coppie: list[tuple[str, Path, int, Path, int, str]],
 
 
 def stesso_inizio(mp: Path, out: Path, quante: int, seme: int,
-                  ricompila: bool = True) -> tuple[dict, dict]:
+                  ricompila: bool = True,
+                  varianti: dict | None = None) -> tuple[dict, dict]:
     """Il fascicolo cieco allo stesso inizio: sceglie le partenze nel sorgente
     (``quante`` per variante, un seme per variante), compila ogni variante con
     le stesse partenze, scarta quelle che peggiorano una misura con tetto e
     mette in coppia le pagine che partono dalla stessa riga."""
+    varianti = VARIANTI if varianti is None else varianti
     sorgente = sorgente_del_volume(mp)
     scelte: dict[int, str] = {}
     per_variante: dict[str, list[str]] = {}
     # prima le varianti con poche righe adatte (i box da leggere sono una decina)
-    ordine = sorted((n for n in VARIANTI if n != "base"),
-                    key=lambda n: ("leggi", "titoli").index(VARIANTI[n][2])
-                    if VARIANTI[n][2] in ("leggi", "titoli") else 2)
+    ordine = sorted((n for n in varianti if n != "base"),
+                    key=lambda n: ("leggi", "titoli").index(varianti[n][2])
+                    if varianti[n][2] in ("leggi", "titoli") else 2)
     for i, nome in enumerate(ordine):
-        mostra = VARIANTI[nome][2]
+        mostra = varianti[nome][2]
         righe = partenze(sorgente, mostra, quante, seme + i, tuple(scelte))
         per_variante[nome] = []
         for r in righe:
             scelte[r] = f"p{len(scelte) + 1:03d}"
             per_variante[nome].append(scelte[r])
     pdf, misure = {}, {}
-    for nome, (valori, _, _) in VARIANTI.items():
+    for nome, (valori, _, _) in varianti.items():
         pdf[nome] = (compila_variante(mp, nome, valori, out, scelte) if ricompila
                      else out / f"{nome}.pdf")
         misure[nome] = json.loads((out / f"{nome}.json").read_text(encoding="utf-8"))
@@ -465,17 +488,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--stesso-inizio", action="store_true",
                     help="in ogni coppia le due pagine partono dalla stessa parola, su pagina "
                          "dispari, col numero di pagina coperto (R-169, scelta di Jfs del 16/12)")
+    ap.add_argument("--gruppo", choices=sorted(GRUPPI), default="plausibili",
+                    help="con --stesso-inizio: le varianti plausibili del fascicolo 2 o quelle "
+                         "di leggibilità del fascicolo 3 (R-169)")
     args = ap.parse_args(argv)
     mp, out = Path(args.manifest), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     if args.stesso_inizio:
-        chiave, misure = stesso_inizio(mp, out, args.coppie, args.seme)
-        for nome in VARIANTI:
+        varianti = GRUPPI[args.gruppo]
+        chiave, misure = stesso_inizio(mp, out, args.coppie, args.seme, varianti=varianti)
+        for nome in varianti:
             peggio = [] if nome == "base" else peggiora(misure["base"], misure[nome])
             print(f"{nome:22} {misure[nome]['pagine']:>4}  "
                   f"{'scartata: peggiora ' + ', '.join(peggio) if peggio else 'tenuta'}")
         (out / "CHIAVE.json").write_text(json.dumps(
-            {"varianti": {n: VARIANTI[n][1] for n in VARIANTI}, "coppie": chiave,
+            {"varianti": {n: varianti[n][1] for n in varianti}, "coppie": chiave,
              "misure": misure}, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"{'✓' if chiave else '✗'} {len(chiave)} coppie in {out / 'CIECO.pdf'}; "
               "la chiave in CHIAVE.json")

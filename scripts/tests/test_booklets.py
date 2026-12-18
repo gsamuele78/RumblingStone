@@ -392,6 +392,34 @@ class TestTabelleLargheCompilate(unittest.TestCase):
         self.assertEqual(self._float(self._tab(self.CELLA, larga="false")), 0)
         self.assertEqual(self._float(self._tab("x", larga="true")), 1)
 
+    def _ultima_riga(self, colonne_tabella: int, **kw) -> dict:
+        """Dove finisce l'ultima cella di una tabella più alta della pagina utile:
+        y in cm e pagina. Un float non si spezza, e prima di R-169 la coda usciva
+        dal margine in fondo (cap. VI di ARC07, 8 pt sotto il corpo)."""
+        extra = "".join(f"{k}: {v}, " for k, v in kw.items())
+        righe = 70
+        celle = ", ".join(f"[riga {i}]" for i in range(colonne_tabella * righe - 1))
+        intest = ", ".join(f"[*C{i}*]" for i in range(colonne_tabella))
+        ultima = "[#context [#metadata((y: here().position().y.cm(), p: here().page())) <ultima>]fine]"
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#set page(paper: "a4", columns: 2, margin: (top: 2cm, bottom: 2.1cm, x: 1.75cm))\n'
+                f"Testo prima.\n\n#tabella({colonne_tabella}, {extra}{intest}, {celle}, {ultima})\n\nTesto dopo.\n",
+                encoding="utf-8")
+            return typst_motore.valuta(
+                typ, "query(<ultima>).first().value", root=REPO,
+                font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages")
+
+    def test_la_tabella_piu_alta_della_pagina_non_esce_dal_margine(self):
+        """Larga per misura (4 colonne) o forzata: se non sta in una pagina va
+        su pagine a una colonna e scorre, e l'ultima riga resta nella gabbia."""
+        for m in (self._ultima_riga(4), self._ultima_riga(3, larga="true")):
+            self.assertGreater(m["p"], 1, "la tabella deve scorrere su più pagine")
+            self.assertLess(m["y"], 29.7 - 2.1, m)
+
 
 @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
 class TestFiguraSuPaginaCompilata(unittest.TestCase):
@@ -668,6 +696,32 @@ class TestVariantiDelTema(unittest.TestCase):
     def test_titoli_ariosi_scendono(self):
         base, ariosi = self._misura(), self._misura({"titoli": "ariosi"})
         self.assertGreater(ariosi["y"], base["y"])
+
+    def test_leggi_tondo_toglie_il_corsivo_e_tiene_il_riquadro(self):
+        """Strato di leggibilità (R-169): il box letto ad alta voce in tondo."""
+        def stile(ingressi):
+            with tempfile.TemporaryDirectory(dir=REPO) as d:
+                typ = Path(d) / "l.typ"
+                typ.write_text(
+                    '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                    '#show: libro.with(titolo: "Prova")\n'
+                    '#leggi[#context [#metadata((stile: repr(text.style), corpo: text.size.pt())) <s>]Brano.]\n',
+                    encoding="utf-8")
+                return typst_motore.valuta(
+                    typ, "query(<s>).first().value", root=REPO,
+                    font=REPO / "scripts" / "fonts",
+                    pacchetti=REPO / "scripts" / "typst" / "packages", ingressi=ingressi)
+        self.assertEqual(stile(None)["stile"], '"italic"')
+        tondo = stile({"leggi": "tondo"})
+        self.assertEqual(tondo["stile"], '"normal"')
+        self.assertAlmostEqual(tondo["corpo"], 10.0, places=1)
+
+    def test_il_gruppo_leggibilita_ha_la_base_e_valori_validi(self):
+        sys.path.insert(0, str(REPO / "scripts"))
+        import varianti_stampa as VS
+        self.assertIn("leggibilita", VS.GRUPPI)
+        self.assertIn("base", VS.LEGGIBILITA)
+        self.assertEqual(VS.GRUPPI["plausibili"], VS.VARIANTI)
 
 
     def test_le_partenze_cadono_su_pagina_dispari_nei_due_modi(self):

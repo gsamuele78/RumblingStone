@@ -163,7 +163,9 @@
   // l'interlinea del testo, come `leading` di Typst: 0.62em dà 1,30 volte il corpo
   interlinea: sys.inputs.at("interlinea", default: "0.62em"),
   // «riquadro»: il box sul fondo colorato; «colore»: corsivo colorato nel testo,
-  // senza riquadro, come fanno WotC e Paizo
+  // senza riquadro, come fanno WotC e Paizo; «tondo»: lo stesso riquadro col
+  // testo in tondo a 10 pt, perché il corsivo regge l'enfasi, non un brano
+  // intero letto ad alta voce (strato di leggibilità di R-169)
   leggi: sys.inputs.at("leggi", default: "riquadro"),
   // Le varianti plausibili del fascicolo cieco di R-169, tutte scelte che un
   // manuale stampato fa davvero; il default è il libro di sempre.
@@ -190,6 +192,12 @@
 // Il segnaposto <leggi> dice in che pagine stanno i box (scripts/varianti_stampa.py).
 #let leggi(body) = [#metadata("leggi") <leggi>] + if VARIANTE.prova == "riquadro" {
   block(width: 100%, breakable: true, text(size: 10.2pt)[#body])
+} else if VARIANTE.leggi == "tondo" {
+  block(
+    width: 100%, fill: boxLeggi, inset: (x: 9pt, y: 8pt), radius: 2pt,
+    stroke: (left: 2pt + seppia),
+    breakable: true,
+  )[#text(size: 10pt, fill: inchiostro)[#body]]
 } else if VARIANTE.leggi == "colore" {
   block(width: 100%, inset: (left: 0.6em), above: 0.9em, below: 0.9em, breakable: true,
     text(style: "italic", size: 9.8pt, fill: inchiostroLeggi)[#body])
@@ -419,22 +427,39 @@
   // Skullcrusher Vecchio finiva 3 righe dentro il float in fondo (Notte e
   // Alba p. 114, Resurrezione p. 128; validate_corredo, 98 difetti).
   let dove = top
-  let scavalca = place(dove, float: true, scope: "parent", clearance: 18pt, block(width: 100%)[
+  let dentro = [
     #if sezione != none [
       #text(font: TITOLI, size: 7.5pt, fill: seppia, tracking: 0.3pt)[#upper(sezione)]
       #v(-4pt)
     ]
     #griglia
-  ])
+  ]
+  let scavalca = place(dove, float: true, scope: "parent", clearance: 18pt, block(width: 100%, dentro))
+  // Un float non si spezza: una tabella che scavalca ma è più alta della
+  // pagina utile esce dal margine in fondo. Succedeva a corpo o interlinea
+  // maggiori (R-169, fascicolo cieco 3: la tabella delle tattiche round per
+  // round di Zog'tar, ARC07, 6 righe sotto il bordo). Allora va su una pagina
+  // a una colonna, dove scorre, come quelle oltre le 30 righe.
+  // Si misura il float com'è, con la riga della sezione, contro l'altezza
+  // utile (la pagina meno i margini, come in `appendice-creature`): la tabella
+  // delle tattiche di Zog'tar nella base ci sta con 1,5 pt di avanzo, e resta
+  // dov'è. Nella base cambia una tabella sola, quella forzata larga di «Dove
+  // sono i PG all'alba» (cap. VI), che sforava di 8 pt nel margine in fondo:
+  // ora va su una pagina sua, e il volume passa da 293 a 294 pagine.
+  let su-pagina = page(columns: 1, block(width: 100%, breakable: true, dentro))
+  let alto-float() = measure(block(width: TABELLA-PAGINA, dentro)).height
+  let utile() = page.height - if page.width < 16cm { 2.9cm } else { 4.1cm }
+  let troppo-alta() = alto-float() > utile()
   if pagina or larga == false { corpo }
-  else if larga == true { context if page.columns < 2 { corpo } else { scavalca } }
+  else if larga == true { context if page.columns < 2 { corpo }
+    else { if troppo-alta() { su-pagina } else { scavalca } } }
   else {
     context {
       // una pagina a una colonna (A5, appendici A4) non ha niente da scavalcare
       if page.columns < 2 { return corpo }
       let alta = measure(griglia, width: TABELLA-PAGINA).height
       let stretta = measure(griglia, width: TABELLA-COLONNA).height
-      if n >= 4 { scavalca }
+      if n >= 4 { if troppo-alta() { su-pagina } else { scavalca } }
       else if alta > TABELLA-FLOAT-MAX { corpo }
       else if stretta > TABELLA-SOGLIA * alta { scavalca }
       else { corpo }
