@@ -454,6 +454,14 @@
 // niente (l'indice delle 48 aree dell'Abbazia si stampava sopra se stesso).
 #let TABELLA-SOGLIA = 1.8
 #let TABELLA-FLOAT-MAX = 20cm
+// Una tabella in colonna più alta di questo non ci sta intera (una colonna A4
+// del volume è alta circa 24 cm, e un titolo e un po' di testo le stanno
+// sopra): se la lasciassimo scorrere si spezzerebbe fra le due colonne, e una
+// tabella a metà colonna e a metà nella vicina non si legge (Jfs, voto cieco
+// 18/12, coppie 1 e 24). Sotto questa altezza la tabella resta in colonna e
+// non si spezza (`breakable: false`); sopra, se a tutta pagina è un float
+// che ci sta, scavalca.
+#let TABELLA-INTERA-IN-COLONNA = 12cm
 #let TABELLA-COLONNA = 8.1cm
 #let TABELLA-PAGINA = 17.5cm
 // `sezione`: il titolo della sezione in cui la tabella è citata. Un float sale
@@ -501,7 +509,8 @@
       if n >= 4 { scavalca }
       else if alta > TABELLA-FLOAT-MAX { corpo }
       else if stretta > TABELLA-SOGLIA * alta { scavalca }
-      else { corpo }
+      else if stretta > TABELLA-INTERA-IN-COLONNA { scavalca }
+      else { block(breakable: false, griglia) }
     }
   }
 }
