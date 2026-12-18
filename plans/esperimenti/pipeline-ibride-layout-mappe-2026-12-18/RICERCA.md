@@ -310,3 +310,19 @@ Misure separate, riquadro della mappa, contro gli AP:
 Lettura: gli strati cambiano poco la B perché la pittura è già ad alto contrasto e ad alta densità di bordi; il guadagno sta tutto nella post-elaborazione, dichiarata (parametri in `PARAMETRI-P4.json`). Sulla griglia, a differenza della Stanza della Corona sulla v2 (1,89), qui il contrasto è 1,30: la trama dipinta ha giunti scuri che somigliano alle linee della griglia e la distinguibilità cala, anche se a vista (`zoomB.png`) la griglia si legge per il nucleo chiaro. Se serve di più, si può ispessire il nucleo chiaro o dare alla griglia un colore diverso dai giunti: non l'ho fatto senza chiedere.
 
 Cosa resta aperto: una sola mappa e un solo voto; il filtro amplifica il rumore; le chiavi d'area sono scritte a mano nello script; la licenza dei pesi e il gate di uscita non sono passati.
+
+## 16. Griglia di colore diverso dai giunti, prova sulla B (19/12, 00:00 UTC)
+
+Jfs sceglie su card la griglia di un colore che non sta nella pittura. `strati_da_mappa.py … ciano` disegna il nucleo ciano (70, 225, 235) largo 3 px con un contorno scuro di 6 px (scalati con la larghezza), sopra la B; il pavimento dipinto è giallo-oliva e blu-grigio, i giunti sono scuri.
+
+**Correzione di una misura precedente.** Il «contrasto WCAG linee-centro» usato nei §13-15 è uno stimatore sulla fase della griglia, che campiona anche il contorno scuro e il nucleo insieme: sottostima il contrasto di una griglia a doppio tratto (diede 1,30 sulla B e 1,89 sulla Stanza della Corona v2, e 1,10 per il ciano che a vista si legge molto bene). Il confronto con gli AP (1,01-1,10) è lecito solo per le loro griglie, dove le posizioni non sono note. Per le nostre le linee stanno in posizioni note del JSON, quindi la misura diretta è questa (mediane dei pixel del nucleo, dei centri delle caselle, e del 10 % più scuro del pavimento, cioè i giunti dipinti):
+
+| Griglia sulla B | Nucleo (RGB) | Contrasto di luminanza nucleo/pavimento | ΔE2000 nucleo/pavimento | Contrasto nucleo/giunti | ΔE2000 nucleo/giunti |
+|---|---|---|---|---|---|
+| Senza griglia (pittura B) | 144/132/107 | 1,09 | 3,3 | 5,41 | 41,5 |
+| Marcata (nucleo chiaro) | 237/226/189 | 3,09 | 28,0 | 15,39 | 85,0 |
+| Ciano | 75/217/225 | 2,35 | 36,8 | 11,69 | 73,7 |
+
+Lettura: la marcata aveva già un contrasto di luminanza di 3,09 con il pavimento, quindi la lettura «la griglia si distingue meno sulla B» dei §14-15 era in parte un artefatto dello stimatore. La differenza reale è di colore: il ciano è più lontano dal pavimento (ΔE 36,8 contro 28,0) e da qualunque tinta della pittura, ma ha meno contrasto di luminanza (2,35 contro 3,09). Il ciano non somiglia ai giunti né a nulla di dipinto; il prezzo è che si stacca dall'aspetto degli AP, che hanno griglie quasi dello stesso tono del pavimento. Misure della pittura e degli strati restano quelle del §15 (contrasto RMS 0,221, colori 103, bordi 0,267, separazione 0,146 con la griglia ciano: lo strato non le sposta).
+
+Le tre opzioni di griglia (marcata, ciano, AP) restano nello script. Quale sia lo stile predefinito della B lo decide Jfs a vista.

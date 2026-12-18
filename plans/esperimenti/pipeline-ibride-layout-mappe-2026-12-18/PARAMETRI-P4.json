@@ -100,7 +100,9 @@
   "griglia_marcata": "doppio tratto: 5 px scuro (15,8,4, alfa 235) e 2 px chiaro (255,244,205, alfa 215)",
   "griglia_ap": "3 px, (25,20,15), opacità 0,13: dalle misure su RHoD p. 75 e 111 (0,18-0,22 mm, 4 % della casella, opacità 0,06-0,11)",
   "altri_strati": "contorno dei muri dalle celle di roccia, coordinate A-J e 01-13, chiavi d'area (scritte a mano dalla legenda del master), scala con barra da 4,5 m, bussola",
-  "predefinita": "marcata (scelta di Jfs, 18/12 17:53: «più facile da utilizzare sul tavolo e da disegnare»); lo stile ap resta come opzione per la stampa"
+  "predefinita": "marcata (scelta di Jfs, 18/12 17:53: «più facile da utilizzare sul tavolo e da disegnare»); lo stile ap resta come opzione per la stampa",
+  "griglia_ciano": "nucleo (70,225,235) 3 px, contorno (10,14,18) 6 px, tutto scalato con larghezza/768; prova sulla B il 19/12 su scelta di Jfs",
+  "nota_misura": "il contrasto WCAG stimato di misura_mappa_ap.py sottostima le griglie a doppio tratto: per le nostre si misura sui pixel delle posizioni note (RICERCA §16)"
  },
  "gate": {
   "misura_p4.py": "IoU dei muri per cella e richiamo dei bordi: FALLITO (0,17-0,29; 0,02-0,14). Il prossimo gate misura la posizione degli oggetti (ADR-0186)"

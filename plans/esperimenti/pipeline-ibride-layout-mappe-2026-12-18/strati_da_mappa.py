@@ -1,7 +1,7 @@
 """Strati sopra la mappa dipinta, tutti presi dal master a griglia (ADR-0186): griglia da 1,5 m marcata, contorno dei muri,
 coordinate A-J / 1-13, chiavi d'area numerate, scala e bussola. La pittura sotto non si tocca.
 La mappa ha NORD in basso (`@north S`): la riga 01 sta in alto, come nel render a pianta; la bussola lo dice.
-Uso: strati_da_mappa.py DIPINTA.png MASTER.md USCITA.png [marcata|ap]
+Uso: strati_da_mappa.py DIPINTA.png MASTER.md USCITA.png [marcata|ciano|ap]
 "ap" = griglia come misurata sugli AP (misura_griglia_ap.py): linea scura neutra sottile, opacità bassa."""
 import sys, re
 sys.path.insert(0, "scripts")
@@ -36,6 +36,8 @@ ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
 def tratto(p):
     if STILE == "ap":   # AP (RHoD): ~4 % della casella di larghezza, scuro neutro, opacità 0,10-0,15
         d.line(p, fill=(25, 20, 15, 34), width=round(3 * K))
+    elif STILE == "ciano":   # colore che non sta nella pittura (pavimento giallo-oliva e blu-grigio, giunti scuri): nucleo ciano, contorno scuro
+        d.line(p, fill=(10, 14, 18, 235), width=round(6 * K)); d.line(p, fill=(70, 225, 235, 235), width=round(3 * K))
     else:
         d.line(p, fill=(15, 8, 4, 235), width=round(5 * K)); d.line(p, fill=(255, 244, 205, 215), width=round(2 * K))
 for c in range(C + 1):
