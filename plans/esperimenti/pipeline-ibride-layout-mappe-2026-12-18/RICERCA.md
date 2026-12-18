@@ -144,3 +144,9 @@ Fatta il 18/12 leggendo i manifest dal repo pubblico `typst/packages` (typst.app
 Non ho letto i sorgenti di mythographer-5e e di Lancer Field Guide, e per pf2e-style solo l'intestazione del progetto. Quello che ho letto è un livello più semplice del nostro tema: riquadri, schede e figure di pagina sì; capolettera, linguetta di margine, schede intere (0 spezzate), rimandi controllati, mappe in pianta da stampa e misure no, nessuno li dichiara. Quindi nessuna dimensione AP misurabile che noi non abbiamo, e il guadagno stimato (60% di trovarne una) non si è realizzato. Niente da adottare; MIT e MIT-0 restano una fonte lecita se un giorno serve un confronto riga per riga di un blocco statistiche.
 
 Limite: README e intestazioni, non codice compilato. Un confronto vero richiederebbe di compilare un blocco con ciascun pacchetto e misurarlo con `misura_stampa`, e per ora non c'è un divario che lo giustifichi.
+
+## 10. P4, primo invio: fermo prima di generare (10:14-10:17 UTC del 18/12)
+
+Il kernel `rs-r288-p4` (SDXL 1.0 più ControlNet canny, Stanza della Corona) è partito alle 10:14 UTC e si è fermato da solo dopo tre minuti: sotto `/kaggle/input` i modelli stanno in `models/<autore>/<slug>/<framework>/<variazione>/<versione>`, e la mia ricerca dei pesi del ControlNet cercava `/kaggle/input/*canny*`. Nessuna immagine generata, nessun controllo di sha256 eseguito. I pesi di SDXL sono stati trovati. Il difetto è mio, della ricerca dei file, e non del modello.
+
+Correzione applicata allo script (ricerca ricorsiva sotto `/kaggle/input/**`, albero completo nel log se manca qualcosa). Il secondo invio resta fermo fino a circa le 14:15 UTC: la regola di Jfs è una richiesta ogni 4 ore, e questa è contata anche se non ha generato niente. Script, ingresso Canny e gate di fedeltà in `/mnt/project-files/pipeline-ibride-2026-12-18/p4/`.
