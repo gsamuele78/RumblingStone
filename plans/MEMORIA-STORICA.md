@@ -5693,3 +5693,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il numero MS-0471 è libero su main e su questo ramo (il controllo di sequenza lo esige), ma è già preso sui rami `origin/claude/r225-booklet-livello-notte-alba-1213-2` (0471-0474) e `origin/campaign-group-rumblingstone` (0471-0473). Chi fa il merge per secondo deve rinumerare la propria voce, e con essa i riferimenti nella riga del CHANGELOG e nel piano.
 - **Correzione (2026-12-18, lotto 2):** i conti iniziali (219 voci, 185 con due fonti, 34 con una) erano gonfiati da 15 voci false: l'estrattore tagliava come titolo di disciplina il primo termine di nomi che iniziano come una disciplina (Iron Guard's Glare, Shadow Garrote, Shadow Noose) e dei nomi che seguivano un titolo non letto. Rilievo di Codex sulla #948, verificato: ora l'estrattore tiene intero il nome se PCGen lo conosce. Conti corretti: 204 voci, 200 con due fonti, 4 con una, 1 discordanza.
+
+### MS-0472 · 2026-12-18 · R-221: la correzione del lotto 1, 204 manovre e non 219
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 manovre tome-of-battle estrattore codex regressione
+- **Origine:** riga del 2026-12-18 «R-221, correzione del lotto 1» in `plans/CHANGELOG.md`
+- **Testo:** Il rilievo di Codex sulla #948 (P2, arrivato dopo il merge) era vero: l'estrattore trattava come titolo di disciplina il primo termine di un nome che iniziava come una disciplina e produceva «Guard's Glare», «Garrote», «Noose», più voci doppie sotto la disciplina sbagliata (Martial Spirit e Vanguard Strike sotto Iron Heart). La regola nuova tiene intero il nome se siamo dentro un blocco già aperto e PCGen conosce il nome intero. I conti di MS-0471 erano gonfiati di 15 voci.
+- **Verifica:** `estrai_sottosistemi.py` rilanciato su cache: 204 voci, 200 con due fonti, 4 con una, 1 discordanza. Prova nuova rossa sul file dati vecchio e verde sul nuovo; `pytest test_sottosistemi_residui.py` 11 passati.
+- **Questioni aperte:** le 4 voci con una sola fonte sono due coppie di probabile stesso nome (Absolute Steel / Absolute Steel Stance; War Leader's Charge sotto Tiger Claw per dndtools e White Raven per PCGen): non si uniscono a mano senza il libro.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `scripts/tests/test_sottosistemi_residui.py`
+- **Solo qui:** il rapporto del regolista sul lotto 1 dava i conti sbagliati e non se ne è accorto; un controllo per nome contro PCGen sul file generato l'avrebbe visto. Lo stesso confronto vale per i lotti seguenti.
+
