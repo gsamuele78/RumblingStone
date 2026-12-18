@@ -10,6 +10,7 @@ sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo f
 from __future__ import annotations
 
 import html
+from html.parser import HTMLParser
 import re
 import sys
 from pathlib import Path
@@ -24,11 +25,34 @@ ENTRATA = re.compile(r"([A-Z][A-Za-z'’\- ]{1,60}?): (Strike|Boost|Counter|Stan
 LIVELLO = re.compile(r"(\d)(?:ST|ND|RD|TH) LEVEL")
 
 
+class _SoloTesto(HTMLParser):
+    """Il testo di una pagina, senza script e stile; ogni tag separa con uno spazio."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.pezzi: "list[str]" = []
+        self._muto = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self._muto += 1
+        self.pezzi.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self._muto:
+            self._muto -= 1
+        self.pezzi.append(" ")
+
+    def handle_data(self, data):
+        if not self._muto:
+            self.pezzi.append(data)
+
+
 def testo_dndtools(percorso: Path) -> str:
-    t = percorso.read_text(encoding="utf-8", errors="replace")
-    t = re.sub(r"<script.*?</script>|<style.*?</style>|<a [^>]*>|</a>", " ", t, flags=re.S)
-    p = html.unescape(re.sub(r"<[^>]+>", " ", t))
-    return re.sub(r"\s+", " ", p)
+    lettore = _SoloTesto()
+    lettore.feed(percorso.read_text(encoding="utf-8", errors="replace"))
+    lettore.close()
+    return re.sub(r"\s+", " ", "".join(lettore.pezzi))
 
 
 def manovre_dndtools(percorso: Path) -> dict:
