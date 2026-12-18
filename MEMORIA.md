@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet che stanno in una colonna non si spezzano fra due colonn… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
+| 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
 | 2026-12-18 | PIANO-RIPRESA (R-287) | I booklet portano nel margine esterno la linguetta della sezione e del capitolo… | ✅ Nel tema typst `fregio-margine`: linguetta di 19 pt per il 36 % dell'altezza, a 5 mm dal bordo, con il titolo del volume ruotato e il numero del capitolo in… |
 | 2026-12-17 | PIANO-RIPRESA (R-172) | Specchietto della Collana: il click di Durik vuol dire «il bersaglio è sotto» | ✅ Scelta di Jfs del 17/12 applicata alla riga 99 dello specchietto di Hella; chiude l'ultima card dei cinque dubbi di regola. `validate_specchietti` 5/5, 0 err… |
 | 2026-12-17 | PIANO-RIPRESA (R-168) | Giudice automatico della prosa: il 14B misurato su Kaggle e scartato, nodo chiu… | ✅ Qwen3-14B nf4, v5 del kernel (16/12, circa 9 ore su due T4), 83 coppie: qualità al più 0,661 [0,534; 0,769] (diretto e cot), κ al più 0,333, coerenza fra ord… |
