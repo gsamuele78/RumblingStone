@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-18 | PIANO-RIPRESA (R-288) | Pipeline ibride per impaginazione e mappe: P1 scartata, P3 chiusa, P4 provata s… | ✅ P1: embedding visivi 11 su 20 contro soglia 16, scartata. P3: nessun modello Typst con una dimensione AP che manchi al tema. P4: SDXL più ControlNet canny su… |
 | 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
 | 2026-12-18 | PIANO-RIPRESA (R-287) | I booklet portano nel margine esterno la linguetta della sezione e del capitolo… | ✅ Nel tema typst `fregio-margine`: linguetta di 19 pt per il 36 % dell'altezza, a 5 mm dal bordo, con il titolo del volume ruotato e il numero del capitolo in… |
 | 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-222: i nove manuali di dndtools in 404, riprovati e con la seconda fonte | Tutte e nove ancora 404 e fuori dalla sitemap. PCGen, già letto dall'estrattore dei manuali, copre sette libri (548 voci con lista, 0 senza lista nei dati) e F… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-16 | PIANO-RIPRESA (R-172) | Specchietti degli artefatti: salto obliquo ai tre quarti e tre risposte di Jfs | ✅ 05, 05b, 05c e html tornano ai tre quarti (7 punti: 7,5 m su, 15 m avanti); Durik polvere e Seme III; pegno del Topazio «fedele di Moradin»; Trinità con Coro… |
 | 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
 | 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: Potere Divino e Giusto Potere valgono insieme al gesto Combattere (come… | Scelta di Jfs del 16/12 (card): *potere divino* e *giusto potere* valgono per il round in cui si lanciano, insieme al gesto Combattere, come dice il libretto A… |
-| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-286: ARC-08 DEF-2 senza railroad: correzioni del report esterno (DEF-1 r.1156… | 🟡 alfa: DEF-2 da 2.846 a 3.428 righe, marche… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 470 voci, l'ultima MS-0470 del 2026-12-18 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 471 voci, l'ultima MS-0471 del 2026-12-18 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

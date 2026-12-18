@@ -5678,3 +5678,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** Fiendish Codex I (`fc1`) non misurato da nessuna fonte; le classi dei nove libri non riscontrate; il confronto è per nome, non per livello.
 - **Trovato nel repo:** `plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py` · `scripts/tests/test_liste_dndtools.py` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il confronto è stato fatto con uno script temporaneo, non committato; la prima versione contava anche le righe `.MOD` e le invocazioni di Complete Arcane come «mancanti» (420 su 567), un falso allarme: le invocazioni non hanno liste di classe.
+### MS-0471 · 2026-12-18 · R-288: pipeline ibride per impaginazione e mappe, esiti di P1, P3 e P4
+
+- **Data:** 2026-12-18
+- **PR:** #943
+- **ADR:** ADR-0186
+- **Nodo:** R-288
+- **Temi:** pipeline ibride, hero map, ControlNet, embedding, Kaggle, mappe, AP
+- **Origine:** richiesta di Jfs del 18/12 06:29 e card risolte 09:07-09:08 (sì a P1, P2, P3, P4); voto su P4 del 18/12 17:14-17:17.
+- **Testo:** P1 scartata, gli embedding visivi (DINOv2 piccolo e base) non riconoscono la pagina peggiorata: 11 su 20 al meglio, soglia 16, caso 10. P3 chiusa: dragonling MIT, pf2e-style MIT-0, owlbear AGPL escluso; nessuna dimensione AP in più del nostro tema. P4: SDXL base e ControlNet canny su Kaggle (pesi verificati con sha256 contro gli originali HF), 8 immagini della Stanza della Corona. Primo invio fermo per il percorso dei pesi (`/kaggle/input/models/<autore>/<slug>/...`). Voto di Jfs: preferisce la dipinta, vuole la griglia da 1,5 m sopra e il flusso JSON, pianta, pittura, griglia.
+- **Misura:** gate dei bordi fallito (IoU muri 0,17-0,29 in sette su otto, richiamo bordi 0,02-0,14), non ritarato dopo il fatto; disposizione degli oggetti tenuta a vista. Partenza S1-S5 del 18/12: S3 0 %, S1 2/8, S4 0/4.
+- **Questioni aperte:** una sola mappa e voto non cieco; muri sottili e scale non provati; licenza SDXL RAIL++-M e mirror di terzi del ControlNet da passare al gate di `rumblingstone-edizione`; gate sulla posizione degli oggetti da scrivere; P2 aperta; distanza della dipinta dagli AP da misurare.
+
