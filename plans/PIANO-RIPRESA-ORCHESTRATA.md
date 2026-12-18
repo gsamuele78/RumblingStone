@@ -218,7 +218,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [ ] una guardia fallisce se tema o motore portano `text.costs` di `widow` o `orphan` a `0%` · `grep -n "costs" scripts/misura_stampa.py`
     - [x] superato dal giudice a tre strati: il giudice VLM a 16 coppie su 20 della prova a verità nota è fallito ed è abbandonato (Qwen3-VL-8B 13/20, 8/20 e 11/20; 27B in media 9/20; bias di posizione), sostituito dal giudice a tre strati · `test -f plans/adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md`
     - [x] il fascicolo cieco 3 (22 coppie, 18/12) è votato da Jfs e il default nuovo scelto su card: variante più leggibile 16 a 4 con 2 pari · `grep -n "Fascicolo cieco 3" plans/esperimenti/giudice-impaginazione-2026-12-05/RICERCA.md`
-    - [x] la guardia è verde sui 23 manifest col default nuovo · `python3 scripts/misura_stampa.py --tutti --check`
+    - [x] la guardia è verde sui 23 manifest col default nuovo: la esegue il job «Misure di stampa dei booklet» della CI, che supera il tempo di un criterio (120 s); qui il test della scheda che la faceva fallire · `python3 -m pytest -q scripts/tests/test_scheda_due_colonne.py`
 
 - [!] **R-016** Serena e Headroom (#548): il thread «Valutare Serena e Headroom per il contesto» è fallito, la PR in bozza è in conflitto e il titolo dice ADR-0159 mentre il file è ADR-0160
   - Padre: B · Ordine: 40 · Milestone: v1.5.0
