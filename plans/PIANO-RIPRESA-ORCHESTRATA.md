@@ -1869,8 +1869,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: `fregio-margine` nel tema typst disegna nel margine esterno una linguetta con il titolo del volume e il numero del capitolo, solo sulle pagine destre (`fregio=entrambe` anche a sinistra, `fregio=nessuno` il libro di prima); il carattere EB Garamond resta, con il verdetto in `plans/esperimenti/fregio-margine-2026-12-18/MISURE.md` (ADR-0184); la linguetta del Paizo (angolo, un colore per sezione, solo a destra) e l'etichetta di Wizards (ruotata, su tutte le pagine) sono misurate sui PDF originali, che restano in /mnt.
   - Misura: `python3 scripts/misura_fregio.py NUOVO.pdf --base MAIN.pdf --check` esce 0 sul volume ARC07 (303 = 303 pagine) e sulla serata (152 = 152): testo orizzontale identico a main, linguetta a 5 mm dal bordo, contrasto 6,6, nessun contenuto sotto; `python3 scripts/misura_stampa.py` dà gli stessi numeri di main; l'altezza della x è 4,2 pt contro 3,12 (Paizo) e 3,96 (Wizards).
   - Criteri:
-    - [x] la linguetta sta nel margine esterno, fuori dall'area stampabile non esce, e il corpo di ogni pagina è identico a main · `python3 scripts/misura_fregio.py PDF --base MAIN.pdf --check`
-    - [x] il carattere è misurato contro i due AP con il metodo e i limiti dichiarati · `python3 scripts/misura_carattere.py PDF --pagine 21-38 --json`
+    - [x] la linguetta sta nel margine esterno, fuori dall'area stampabile non esce, e il corpo di ogni pagina è identico a main · `python3 -m pytest -q scripts/tests/test_misura_fregio.py -k "linguetta or corpo_uguale or check_esce"`
+    - [x] il carattere è misurato contro i due AP con il metodo e i limiti dichiarati · `python3 -m pytest -q scripts/tests/test_misura_fregio.py -k carattere`
     - [ ] Jfs sceglie il lato (solo destre, come Paizo, o entrambe, come Wizards) e il nome da mettere nella linguetta · `non verificabile: la scelta sta su card`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`

@@ -63,3 +63,29 @@ def test_check_esce_1_se_il_corpo_cambia(tmp_path):
     assert misura_fregio.main([str(mod), "--base", str(base), "--check"]) == 1
     ok = _pdf(tmp_path, "ok.pdf", True)
     assert misura_fregio.main([str(ok), "--base", str(base), "--check"]) == 0
+
+
+def _pdf_con_testo(tmp_path: Path) -> Path:
+    """Due pagine di testo corrente in EB Garamond, a una colonna stretta, per misurare il carattere."""
+    font = Path(__file__).resolve().parents[1] / "fonts" / "EBGaramond[wght].ttf"
+    doc = pymupdf.open()
+    riga = "il vecchio nano batteva il ferro nella forgia mentre la brace saliva piano nel buio"
+    for _ in range(2):
+        p = doc.new_page(width=595, height=842)
+        p.insert_font(fontname="eb", fontfile=str(font))
+        for k in range(30):
+            p.insert_text((60, 80 + k * 13), riga, fontname="eb", fontsize=10)
+    out = tmp_path / "t.pdf"
+    doc.save(out)
+    return out
+
+
+def test_carattere_misura_corpo_interlinea_e_x(tmp_path):
+    pytest.importorskip("numpy")
+    r = misura_carattere.misura(_pdf_con_testo(tmp_path), [1, 2], campione=10)
+    assert r["corpo_pt"] == 10.0
+    assert r["interlinea"] == pytest.approx(1.3, abs=0.01)
+    assert 0.3 < r["x_height_em"] < 0.5
+    assert r["contrasto_wcag"] > 7
+    assert r["angolo_gradi_a_40cm"] > 0
+    assert misura_carattere.main([str(_pdf_con_testo(tmp_path)), "--pagine", "1-2", "--json"]) == 0
