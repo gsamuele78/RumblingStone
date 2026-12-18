@@ -108,3 +108,25 @@ I guadagni sono **stime mie**, non misure: le segno così e le sostituisce la pr
 
 - `skills/rumblingstone-mapmaking/references/hero-map-comfyui.md`: dice «non ancora provata» ma non nomina l'esito; allineare allo stato di questo documento e a Debian.
 - `scripts/comfyui-local/README.md`: riferimenti a Bazzite, superati dal piano (Debian).
+
+## 7. Esito di P1: gli embedding visivi non riconoscono la pagina peggiorata
+
+Provata il 18/12 dopo la scelta di Jfs (card del 18/12 09:07). Soglia fissata prima: 16 su 20, la stessa di R-169. Metodo: ogni pagina delle 20 coppie a verità nota è confrontata con le 111 pagine d'avventura di *Red Hand of Doom* (pp. 7-117, renderizzate in `/tmp`, mai nel repo); la distanza è 1 meno il coseno medio dei k vicini più prossimi; la pagina con distanza maggiore è dichiarata la peggiorata. Ogni pagina ha il suo punteggio, quindi non c'è bias di posizione.
+
+| Modello e risoluzione | CLS k=1/5/20 | media delle patch k=1/5/20 |
+|---|---|---|
+| DINOv2-small, 224 × 308 | 10 / 11 / 11 | 8 / 7 / 7 |
+| DINOv2-base, 224 × 308 | 8 / 8 / 8 | 8 / 8 / 7 |
+| DINOv2-small, 448 × 616 | 9 / 8 / 9 | 8 / 10 / 7 |
+
+Diciotto configurazioni, tutte fra 7 e 11 su 20: il caso dà 10. Il migliore, 11 su 20, resta cinque sotto la soglia. Per prova la finestra è ugualmente piatta (margini 3 su 5 nel migliore). **P1 è scartata**, e non si ripete con altri embedding globali.
+
+Perché, come ipotesi non misurata: un vettore per pagina a 224-448 px codifica contenuto e arte, non lo scarto di un margine o di un'interlinea; le pagine degli AP hanno un altro formato (483 × 620 contro 910 × 1287) e carta texturata. Il risultato rafforza il verdetto già dato: sull'aspetto reggono solo le misure fisiche. Il metro per le sei dimensioni d'aspetto resta quello di R-169 (rilevatori e voto cieco).
+
+Script e uscite in `/mnt/project-files/pipeline-ibride-2026-12-18/p1/` (`emb_run.py`, `emb_run_hr.py`). Ambiente: venv in `/tmp` con torch CPU e transformers; pesi `facebook/dinov2-*`, licenza Apache 2.0 da verificare alla fonte, non letta qui.
+
+## 8. Stato delle altre prove
+
+- **P2** (varianti di struttura su un capitolo): scelta da Jfs, parte dopo il fascicolo cieco di R-169 e d'accordo con R-225.
+- **P3** (modelli Typst): scelta da Jfs, ma typst.app non è raggiungibile dal container; serve aprire il dominio nella rete della sessione.
+- **P4** (hero map con SDXL e ControlNet): scelta da Jfs; su Kaggle gira la v10 di R-050 e la regola è una versione attiva e una richiesta ogni 4 ore. Si parte quando la v10 è finita, o su ZeroGPU.
