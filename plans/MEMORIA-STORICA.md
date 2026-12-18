@@ -5630,7 +5630,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0467 · 2026-12-18 · R-287: il fregio del margine esterno dei booklet e il carattere misurato contro gli AP
 
 - **Data:** 2026-12-18
-- **PR:** #TBD
+- **PR:** #942
 - **ADR:** ADR-0184
 - **Nodo:** R-287
 - **Temi:** booklet, impaginazione, fregio, carattere, leggibilità, AP, tema typst
