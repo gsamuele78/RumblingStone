@@ -474,12 +474,12 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Criteri:
     - [ ] ogni sottosistema ha i suoi dati e un test · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py`
 
-- [ ] **R-222** Regole complete: le nove pagine di manuali di dndtools che rispondono 404
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
+- [x] **R-222** Regole complete: le nove pagine di manuali di dndtools che rispondono 404
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0 · Visto: #946 · 07344882 · 2026-12-18 · azione piano
   - Chiusura: si riprovano gli indirizzi, si cerca una seconda fonte per gli incantesimi e le classi di quei nove manuali, e si dichiara ciò che resta non coperto. Contesto: spellsca, cadv, cc, cdiv, cmage, cscou, cwar, fc1 e fc2 non sono raggiungibili: i loro incantesimi e le loro classi non sono misurati.
   - Misura: `estrai_liste_dndtools.py PAGINE --check` esce 0 con le pagine nuove; il conto dei non coperti è nella PR.
   - Criteri:
-    - [ ] l'elenco dei manuali non raggiungibili è aggiornato · `python3 -m pytest -q scripts/tests/test_liste_dndtools.py`
+    - [x] l'elenco dei manuali non raggiungibili è aggiornato · `python3 -m pytest -q scripts/tests/test_liste_dndtools.py`
 
 - [ ] **R-228** Regole complete: le schede RHoD si verificano contro il libro e si riscrivono con la ricetta
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: richiesta di Jfs del 10/12 (copia acquistata di Red Hand of Doom, mai nel repo); ADR-0182 · Milestone: v1.3.0 · Thread: Verificare le schede con il libro RHoD
@@ -1873,6 +1873,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il carattere è misurato contro i due AP con il metodo e i limiti dichiarati · `python3 -m pytest -q scripts/tests/test_misura_fregio.py -k carattere`
     - [ ] Jfs sceglie il lato (solo destre, come Paizo, o entrambe, come Wizards) e il nome da mettere nella linguetta · `non verificabile: la scelta sta su card`
 
+
+- [ ] **R-289** Le tabelle dei booklet che stanno in una colonna non si spezzano fra due colonne
+  - Padre: B · Canale: testing · Resp: `impaginatore` con `autore-documenti` · Dip: — · Dal: 2026-12-18 · Fonte: Jfs 18/12 14:59, voto cieco del fascicolo R-169 (coppie 1 e 24: «la tabella su due colonne invece che su una») · Budget: 4 · Milestone: v1.5.0
+  - Chiusura: nel tema typst una tabella da tre colonne in su scavalca a tutta pagina (scelta di Jfs 18/12 su card); a due colonne, se in colonna è più alta di 12 cm e a tutta pagina ci sta, scavalca; la tabella molto lunga scorre come prima (ADR-0185).
+  - Misura: nel volume dell'arco 07 le pagine restano 303, 34 pagine rifatte, `misura_stampa` sotto i tetti; il test compila il tema e legge in quale colonna cadono le righe.
+  - Criteri:
+    - [x] una tabella a tre colonne messa a metà colonna comincia sempre alla stessa x, cioè non si spezza fra le colonne · `python3 -m pytest -q scripts/tests/test_tabella_colonna.py`
+    - [ ] Jfs rivede le due pagine (volume dell'arco, «Chi sgancia» e le contingenze) · `non verificabile: la rilettura sta a Jfs`
 - [ ] **R-288** Pipeline ibride per impaginazione e mappe: le prove che riducono la distanza dagli AP Paizo e Wizards
   - Padre: B · Canale: unstable · Resp: `impaginatore` con `cartografo` e `autore-documenti` · Dip: — · Dal: 2026-12-18 · Fonte: Jfs 18/12 06:29 («la community usa pipeline ibride per il layout e per le mappe: ha senso provarle?») e card risolte il 18/12 09:07-09:08 · Budget: 40 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: continuo
   - Chiusura: ogni prova scelta da Jfs ha il suo esito misurato in `plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`: P1 embedding visivi (esito: scartata, 11 su 20 contro soglia 16), P2 varianti di struttura su un capitolo (S3 oggi 0% contro 54%, dopo il cieco di R-169 e d'accordo con R-225), P3 confronto coi modelli Typst della community, P4 hero map con ControlNet e gate di fedeltà dei muri. Una prova resta nel repo solo se batte main oltre lo spread e passa il voto cieco di Jfs.

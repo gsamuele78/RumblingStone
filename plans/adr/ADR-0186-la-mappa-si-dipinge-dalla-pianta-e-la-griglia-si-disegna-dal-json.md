@@ -1,4 +1,4 @@
-# ADR-0185 — La mappa dipinta nasce dalla pianta e la griglia da 1,5 m si disegna dal JSON
+# ADR-0186 — La mappa dipinta nasce dalla pianta e la griglia da 1,5 m si disegna dal JSON
 
 **Stato**: proposta (2026-12-18), numero provvisorio: va prenotato in `plans/adr-prenotati.json` su main al via del coordinatore.
 **Data**: 2026-12-18

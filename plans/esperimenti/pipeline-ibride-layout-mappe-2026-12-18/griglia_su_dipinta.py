@@ -1,4 +1,4 @@
-"""Disegna la griglia da 1,5 m (5 piedi) dal contratto della mappa sopra la mappa dipinta (ADR-0185).
+"""Disegna la griglia da 1,5 m (5 piedi) dal contratto della mappa sopra la mappa dipinta (ADR-0186).
 La griglia viene dal numero di caselle del JSON (qui 10 x 13), mai dalla pittura. Doppio tratto, scuro e chiaro,
 perché si legga su pavimento chiaro e su zone scure. Uso: griglia_su_dipinta.py DIPINTA.png COLONNE RIGHE USCITA.png"""
 import sys

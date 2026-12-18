@@ -216,8 +216,8 @@ Jfs chiede di valutare la mappa dipinta contro quelle di Paizo e Wizards con cri
 
 **Cosa non si può misurare o non è confrontabile.**
 - *Dimensione della casella in stampa:* le caselle degli AP sono di 5,2-5,5 mm sulla pagina, calcolate dal periodo a 200 dpi; la nostra dipende da come si impagina (10 caselle in 170 mm sono 17 mm). Non è una distanza: è una scelta di impaginazione, e le mappe degli AP coprono aree di circa 27 caselle di larghezza contro le nostre 10.
-- *Scala, bussola e chiavi d'area:* gli AP hanno «One square = 5 feet» (RHoD) e «One Square = 5 ft» (BO, in piccolo), la bussola e i numeri delle stanze. La dipinta non ha niente di tutto questo, a vista. Le chiavi d'area si possono sovrapporre dal JSON come la griglia (stesso principio di ADR-0185); la misura di S2 resta quella del volume.
-- *Chiarezza di muri e porte:* la separazione di Otsu è un indicatore grezzo, non misura lo spessore del tratto né le porte. Il gate sulla posizione degli oggetti (ADR-0185) non è ancora scritto.
+- *Scala, bussola e chiavi d'area:* gli AP hanno «One square = 5 feet» (RHoD) e «One Square = 5 ft» (BO, in piccolo), la bussola e i numeri delle stanze. La dipinta non ha niente di tutto questo, a vista. Le chiavi d'area si possono sovrapporre dal JSON come la griglia (stesso principio di ADR-0186); la misura di S2 resta quella del volume.
+- *Chiarezza di muri e porte:* la separazione di Otsu è un indicatore grezzo, non misura lo spessore del tratto né le porte. Il gate sulla posizione degli oggetti (ADR-0186) non è ancora scritto.
 - *Risoluzione:* la nostra è 768×992 px, gli AP a 200 dpi sono 1300-1700 px di lato nel ritaglio; ingrandita in stampa è più morbida. Non misurata.
 - *Campione:* cinque mappe di AP ritagliate a vista, tutte d'interno, e una sola nostra; la finestra interna include etichette e ombre; la griglia dell'RHoD-106 è stata letta a un periodo che potrebbe essere un multiplo (43 px contro 24 delle altre). I numeri sono ordini di grandezza, non spread.
 - *Bellezza:* nessuna misura. Dopo R-169 un giudice automatico dell'aspetto non regge: decide il voto cieco di Jfs, che qui ha già detto di preferire la dipinta alla pianta.

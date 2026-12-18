@@ -5654,11 +5654,35 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `misura_fregio.py --base main --check` esce 0 su volume ARC07 (303 = 303 pagine) e serata (152 = 152), testo orizzontale identico; `misura_stampa` stessi numeri di main (0 sotto 7 pt, 0 fuori margine). PDF/UA-1 e PDF/A-2a restano validi.
 - **Questioni aperte:** Jfs ha scelto il 18/12 su card «solo destre» (il default, come Paizo); resta aperto il nome in linguetta; se il fregio aiuti a ritrovarsi lo dice il DM alla cieca (R-169), non lo script. Fonti non aperte per la rete chiusa: testo di Legge e Bigelow 2011, WCAG 2.1 SC 1.4.3, Bringhurst di prima mano.
 
-### MS-0469 · 2026-12-18 · R-288: pipeline ibride per impaginazione e mappe, esiti di P1, P3 e P4
+### MS-0469 · 2026-12-18 · R-289: una tabella che sta in una colonna non si spezza fra due colonne
+
+- **Data:** 2026-12-18
+- **PR:** #945
+- **ADR:** ADR-0185
+- **Nodo:** R-289
+- **Temi:** booklet, impaginazione, tabelle, colonne, tema typst, voto cieco
+- **Origine:** Jfs, voto cieco del 18/12 sul fascicolo R-169: coppia 1 («la tabella chi sgancia su 2 colonne invece che 1») e coppia 24 («tabella su due colonne invece che su una»).
+- **Testo:** la causa era che una tabella in colonna era un blocco spezzabile e finiva metà in una colonna e metà nell'altra. Jfs ha scelto su card (18/12 15:17) «a tutta pagina se sono larghe»: da tre colonne in su la tabella scavalca; a due colonne, se in colonna è più alta di 12 cm e a tutta pagina ci sta, scavalca. Un blocco non spezzabile era stato provato e tolto: al Giardino di Sale e Calce p. 37 usciva dalla pagina.
+- **Misura:** volume dell'arco 07: 303 pagine prima e dopo, 34 pagine rifatte, `misura_stampa` sotto i tetti; il test `test_tabella_colonna.py` fallisce con il tema di main e passa con il nuovo.
+- **Questioni aperte:** la tabella più alta di 20 cm a tutta pagina si spezza ancora; Jfs deve rivedere le pagine rifatte; le tabelle di due colonne basse possono ancora spezzarsi fra colonne.
+
+### MS-0470 · 2026-12-18 · R-222: nove manuali di dndtools in 404, la seconda fonte è PCGen
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126
+- **Temi:** r-222 dndtools pcgen manuali incantesimi non-raggiungibili fiendish-codex
+- **Origine:** riga del 2026-12-18 «R-222» in `plans/CHANGELOG.md`
+- **Testo:** Le nove pagine `spellsca`, `cadv`, `cc`, `cdiv`, `cmage`, `cscou`, `cwar`, `fc1`, `fc2` rispondono ancora 404 e non sono nella sitemap (al primo giro tre davano errore di rete o 522, al secondo tutte 404). PCGen ha gli incantesimi di sette libri e del Fiendish Codex II; nessun file per il Fiendish Codex I.
+- **Verifica:** nomi degli incantesimi con lista di classe o dominio nei file `*_spells.lst` di PCGen, senza le righe `.MOD`, confrontati con le tre liste dei dati: Complete Arcane 99, Adventurer 70, Champion 52, Divine 131, Mage 160, Scoundrel 28, Warrior 8, Fiendish Codex II 18; 0 senza lista. `estrai_liste_dndtools.py --check` «aggiornato»; `pytest test_liste_dndtools.py` 14 passati.
+- **Questioni aperte:** Fiendish Codex I (`fc1`) non misurato da nessuna fonte; le classi dei nove libri non riscontrate; il confronto è per nome, non per livello.
+- **Trovato nel repo:** `plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py` · `scripts/tests/test_liste_dndtools.py` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il confronto è stato fatto con uno script temporaneo, non committato; la prima versione contava anche le righe `.MOD` e le invocazioni di Complete Arcane come «mancanti» (420 su 567), un falso allarme: le invocazioni non hanno liste di classe.
+### MS-0471 · 2026-12-18 · R-288: pipeline ibride per impaginazione e mappe, esiti di P1, P3 e P4
 
 - **Data:** 2026-12-18
 - **PR:** #943
-- **ADR:** ADR-0185
+- **ADR:** ADR-0186
 - **Nodo:** R-288
 - **Temi:** pipeline ibride, hero map, ControlNet, embedding, Kaggle, mappe, AP
 - **Origine:** richiesta di Jfs del 18/12 06:29 e card risolte 09:07-09:08 (sì a P1, P2, P3, P4); voto su P4 del 18/12 17:14-17:17.
