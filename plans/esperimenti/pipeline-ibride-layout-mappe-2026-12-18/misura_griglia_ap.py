@@ -16,7 +16,7 @@ def sezione(ch, atteso):
         if best is None or a > best[0]: best = (a, p, m, b)
     return best, Q, P
 def misura(path, atteso, dpi=200):
-    im = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB); out = {}
+    im = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB)
     g = im.mean(axis=2)
     (a, p, m, b), Q, P = sezione(g, atteso)
     i0 = int(np.argmin(m)); segno = "scura"

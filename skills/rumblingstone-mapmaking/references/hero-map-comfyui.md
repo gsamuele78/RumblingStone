@@ -6,6 +6,7 @@
 - Perché funziona (e perché è legalmente pulito)
 - Setup (una tantum, sulla propria macchina)
 - Flusso per una hero map
+- Flusso collaudato su Kaggle: pianta, pittura, strati (R-288, ADR-0186)
 - Cosa NON fare
 - Finché ComfyUI non è collaudato: la hero map con Canva AI
 <!-- /indice -->
@@ -55,8 +56,21 @@ non commerciale.
 4. Upscale 2x (model-based) se serve per la stampa.
 5. Salva in `rendered/hero/<slug>.png` — directory **fuori** da
    `validate_maps.py` (output non deterministico, non è il canone).
-6. Se la griglia esce degradata: ricomponi sovrapponendo la sola griglia
-   dell'SVG originale al PNG dipinto (opacità ~50%).
+6. La griglia non si ricava dalla pittura: si ridisegna dal master sopra il PNG dipinto (flusso Kaggle qui sotto, ADR-0186).
+
+## Flusso collaudato su Kaggle: pianta, pittura, strati (R-288, ADR-0186)
+
+Provato il 18/12 sulla Stanza della Corona (ARC07, mappa 4). Un solo kernel Kaggle, niente ComfyUI locale. Parametri, semi e sha256 in
+`plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/PARAMETRI-P4.json`, script in quella cartella, misure in `RICERCA.md` §11-13.
+
+1. **JSON**: la mappa del master a griglia (10×13 caselle da 1,5 m) è l'unica verità per muri, porte e UVTT.
+2. **Pianta in bianco e nero**: `render_map_svg.py --map 4 --tema pianta` e `export_map_png.py --scale 2`; `prepara_p4.py` ritaglia la scacchiera, la porta a 768×992 e ne ricava il Canny (100/200), con la rosa dei venti del render azzerata.
+3. **Pittura su Kaggle**: `kaggle/v2-768/rs-r288-p4.py` (o `v3-1024` per più dettaglio). SDXL base e ControlNet canny dai modelli Kaggle, sha256 confrontati con gli originali Hugging Face (il kernel si ferma se non coincidono), 30 passi, CFG 7, UniPC, scala ControlNet 0,8 o 1,0, semi 0-3. Tre cose che hanno fatto perdere tempo: i pesi stanno in `/kaggle/input/models/<autore>/<slug>/<framework>/<variazione>/<versione>`; da Kaggle Hugging Face non scarica; il caricamento dei 63 GB di SDXL costa circa 6 minuti. Una richiesta ogni 4 ore: un kernel per lotto di mappe.
+4. **Strati dal master**: `strati_da_mappa.py DIPINTA.png MASTER.md USCITA.png [marcata|ap]` disegna griglia, contorno dei muri, coordinate, chiavi d'area, scala e bussola sopra la pittura. La griglia viene dal numero di caselle, mai dalla pittura. Stile `marcata` per il tavolo, `ap` (3 px scuro neutro, opacità 0,13, misurato su Red Hand of Doom) per somigliare agli AP.
+5. **Misura**: `misura_mappa_ap.py` e `misura_griglia_ap.py` sulla pittura sola e sulla pittura con strati, contro cinque mappe degli AP; la pittura e gli strati si tengono separati perché gli strati gonfiano contrasto e densità dei bordi.
+6. **Voto**: alla cieca di Jfs, che decide quando una mappa dipinta entra. Una mappa dipinta non entra nel repo finché non passa il gate di `rumblingstone-edizione` (licenze SDXL RAIL++-M e ControlNet openrail++).
+
+Limiti: una sola mappa provata; il gate dei bordi è fallito e quello sulla posizione degli oggetti non è ancora scritto; muri sottili, scale e più piani non sono provati; le chiavi d'area sono scritte a mano nello script, non nel JSON.
 
 ## Cosa NON fare
 
