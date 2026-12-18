@@ -202,6 +202,27 @@ def area_di_stampa(area, pagina: int, formato: str):
                         area.x1 - destro * pt + TOLLERANZA_PT, area.y1 - BORDO_CM * pt)
 
 
+def _fregio(pagina):
+    """Il rettangolo della linguetta del margine esterno (scripts/misura_fregio.py), o None."""
+    from misura_fregio import _linguette
+    lg = _linguette(pagina, "nostro")
+    return lg[0]["rect"] if lg else None
+
+
+def _zona_senza_fregio(pagina):
+    """Il rettangolo della pagina senza la colonna della linguetta: il testo della linguetta
+    (il nome della sezione, il numero del capitolo) non è testo della pagina, e non conta né
+    come fuori margine né come parola ripetuta."""
+    import pymupdf
+    rc = _fregio(pagina)
+    if rc is None:
+        return None
+    r = pagina.rect
+    if rc.x0 > r.width / 2:
+        return pymupdf.Rect(0, 0, rc.x0 - 1, r.height)
+    return pymupdf.Rect(rc.x1 + 1, 0, r.width, r.height)
+
+
 def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
     import pymupdf
     doc = pymupdf.open(pdf)
@@ -218,7 +239,8 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
                 font_mancanti.add(f[3])
         area = pagina.rect
         dentro = area_di_stampa(area, n, formato)
-        for blocco in pagina.get_text("rawdict")["blocks"]:
+        zona = _zona_senza_fregio(pagina)
+        for blocco in pagina.get_text("rawdict", clip=zona)["blocks"]:
             for riga in blocco.get("lines", []):
                 piccola = None
                 for span in riga["spans"]:
@@ -358,7 +380,7 @@ def parole_ripetute(doc, passo: int = PASSO_RIPETUTO) -> tuple[int, int, list[tu
     # Le righe in testa e in coda che tornano uguali su un'altra pagina sono
     # testatine e piè di pagina: fuori prima di contare, anche nei capitoli
     # corti, dove il conto delle pagine non le riconosce.
-    pagine = [pagina.get_text().replace("\xad", "").split("\n") for pagina in doc]
+    pagine = [pagina.get_text(clip=_zona_senza_fregio(pagina)).replace("\xad", "").split("\n") for pagina in doc]
     bordo: dict[str, int] = {}
     for righe in pagine:
         for r in {x.strip() for x in righe[:RIGHE_DI_BORDO] + righe[-RIGHE_DI_BORDO:]}:

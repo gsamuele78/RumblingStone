@@ -5626,3 +5626,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** nello specchietto della Collana di Hella (r.99) il click di Durik è scritto «Durik ti avvisa con un click: il bersaglio è sotto». Chiude la quinta e ultima card nata dal lettore a freddo dopo la #664.
 - **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori.
 - **Questioni aperte:** nessuna su questo punto.
+
+### MS-0467 · 2026-12-18 · R-287: il fregio del margine esterno dei booklet e il carattere misurato contro gli AP
+
+- **Data:** 2026-12-18
+- **PR:** #TBD
+- **ADR:** ADR-0184
+- **Nodo:** R-287
+- **Temi:** booklet, impaginazione, fregio, carattere, leggibilità, AP, tema typst
+- **Origine:** richiesta di Jfs del 18/12 06:13-06:17 («il carattere scelto è leggibile […] misurandolo con gli AP Paizo e Wizards», fregio delle pagine destre degli AP «applicarlo con uno stile nostro, misurando»).
+- **Testo:** negli AP il fregio c'è ma è di due tipi. Paizo (Burnt Offerings): linguetta piena d'angolo, 31 × 45 pt, senza testo, un colore per sezione del libro, solo sulle pagine destre; il nome della sezione sta nella testatina. Wizards (Red Hand of Doom): etichetta ruotata «PART I / THE WITCHWOOD» a un quinto dell'altezza, su tutte le pagine. Nessuno dei due ha il numero del capitolo nella linguetta. Il nostro tema (`fregio-margine`) fa una linguetta nel margine con titolo del volume ruotato e numero del capitolo in arabe; `fregio=destra|entrambe|nessuno`. Il carattere (EB Garamond) resta: x 4,2 pt contro 3,12 e 3,96, interlinea 1,27 contro 1,33 e 1,10, 61 caratteri per riga contro 65 e 61, contrasto 14,5 contro 20,8 e 16,4.
+- **Misura:** `misura_fregio.py --base main --check` esce 0 su volume ARC07 (303 = 303 pagine) e serata (152 = 152), testo orizzontale identico; `misura_stampa` stessi numeri di main (0 sotto 7 pt, 0 fuori margine). PDF/UA-1 e PDF/A-2a restano validi.
+- **Questioni aperte:** il lato (solo destre o anche sinistre) e il nome in linguetta sono su card a Jfs; se il fregio aiuti a ritrovarsi lo dice il DM alla cieca (R-169), non lo script. Fonti non aperte per la rete chiusa: testo di Legge e Bigelow 2011, WCAG 2.1 SC 1.4.3, Bringhurst di prima mano.
