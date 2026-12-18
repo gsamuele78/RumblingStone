@@ -25,15 +25,15 @@ QUI = Path(__file__).parent
 
 
 def _tabella(righe: int) -> str:
-    celle = ", ".join(f'[riga{i}a testo], [riga{i}b altro]'
+    celle = ", ".join(f'[riga{i}a testo], [riga{i}b altro], [riga{i}c ancora]'
                       for i in range(righe))
-    return f'#tabella(2, [A], [B], {celle})\n'
+    return f'#tabella(3, [A], [B], [C], {celle})\n'
 
 
 @unittest.skipIf(pymupdf is None or not typst_motore.disponibile(), "servono typst e PyMuPDF")
 class TestTabellaColonna(unittest.TestCase):
 
-    def _meta(self, riempimento: int, righe: int) -> set[str]:
+    def _colonne_di_inizio(self, riempimento: int, righe: int) -> set[float]:
         import export_booklet_typst as ex
         typ = QUI / f"_tmp_tab_{riempimento}_{righe}.typ"
         pdf = typ.with_suffix(".pdf")
@@ -44,16 +44,15 @@ class TestTabellaColonna(unittest.TestCase):
         self.addCleanup(pdf.unlink, missing_ok=True)
         esito = ex.compila("typst", typ, pdf)[0]
         self.assertEqual(esito.returncode, 0, esito.stderr[-800:])
-        lati = set()
-        for pagina in pymupdf.open(pdf):
-            for x0, y0, x1, y1, parola, *_ in pagina.get_text("words"):
-                if parola.startswith("riga"):
-                    lati.add((pagina.number, "sx" if (x0 + x1) / 2 < pagina.rect.width / 2 else "dx"))
-        return lati
+        # la prima cella di ogni riga comincia sempre alla stessa x se la tabella
+        # è intera (in una colonna o a tutta pagina), e in due x se si spezza
+        # fra la colonna di sinistra e quella di destra
+        return {round(x0) for pagina in pymupdf.open(pdf)
+                for x0, _, _, _, parola, *_ in pagina.get_text("words") if parola.endswith("a") and parola.startswith("riga")}
 
-    def test_tabella_bassa_a_meta_colonna_non_si_spezza(self):
-        lati = self._meta(riempimento=400, righe=12)
-        self.assertEqual(len(lati), 1, f"la tabella cade in più colonne: {sorted(lati)}")
+    def test_tabella_a_tre_colonne_non_si_spezza_fra_le_colonne(self):
+        inizi = self._colonne_di_inizio(riempimento=400, righe=12)
+        self.assertEqual(len(inizi), 1, f"la tabella comincia in più colonne: {sorted(inizi)}")
 
     def test_tabella_alta_scavalca_o_scorre_senza_perdere_righe(self):
         import export_booklet_typst as ex

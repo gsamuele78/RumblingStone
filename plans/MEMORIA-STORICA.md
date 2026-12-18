@@ -5662,7 +5662,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-289
 - **Temi:** booklet, impaginazione, tabelle, colonne, tema typst, voto cieco
 - **Origine:** Jfs, voto cieco del 18/12 sul fascicolo R-169: coppia 1 («la tabella chi sgancia su 2 colonne invece che 1») e coppia 24 («tabella su due colonne invece che su una»).
-- **Testo:** la causa era che una tabella in colonna era un blocco spezzabile e finiva metà in una colonna e metà nell'altra. Ora, se in colonna è alta al più 12 cm non si spezza, e più alta scavalca se a tutta pagina ci sta come float.
-- **Misura:** volume dell'arco 07: 303 pagine prima e dopo, 34 pagine rifatte, `misura_stampa` sotto i tetti; il test `test_tabella_colonna.py` fallisce con il tema di prima e passa con il nuovo.
-- **Questioni aperte:** la tabella più alta di 20 cm a tutta pagina si spezza ancora; Jfs deve rivedere le due pagine. Ho letto «su una colonna» come «intera in una colonna», non come «stretta come una colonna»: se voleva l'altra cosa, per la coppia 24 la tabella è troppo lunga per una colonna.
-
+- **Testo:** la causa era che una tabella in colonna era un blocco spezzabile e finiva metà in una colonna e metà nell'altra. Jfs ha scelto su card (18/12 15:17) «a tutta pagina se sono larghe»: da tre colonne in su la tabella scavalca; a due colonne, se in colonna è più alta di 12 cm e a tutta pagina ci sta, scavalca. Un blocco non spezzabile era stato provato e tolto: al Giardino di Sale e Calce p. 37 usciva dalla pagina.
+- **Misura:** volume dell'arco 07: 303 pagine prima e dopo, 34 pagine rifatte, `misura_stampa` sotto i tetti; il test `test_tabella_colonna.py` fallisce con il tema di main e passa con il nuovo.
+- **Questioni aperte:** la tabella più alta di 20 cm a tutta pagina si spezza ancora; Jfs deve rivedere le pagine rifatte; le tabelle di due colonne basse possono ancora spezzarsi fra colonne.
