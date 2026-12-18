@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-264: Dara, Mountain Warrior al posto di Schivare (CA 20) e capacità del Cragt… | Scelta di Jfs del 18/12 (due card, consigliate): talento richiesto dal Cragtop Archer al posto di Schivare, capacità del 4° livello applicate. Dara dalla torre… |
 | 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-264: Dara BAB +12 e TS +14/+11/+5 dal Cragtop Archer (Races of Stone), simula… | Scelta di Jfs del 17/12 (card «Cragtop Archer»): ranger 8 SRD più Cragtop Archer 4, BAB +12, Tempra +14, Riflessi +11, Volontà +5, arco +20/+15/+10. L'impronta… |
 | 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, schede Corona e Aegis rimesse come erano ai giocatori dove mancavano pez… | Limiti: C2, C7, C8 e le voci per il regolista in `confronto.md` |
 | 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, sequenza del Rubino: le righe per il DM che facevano accendere il Rubino… | Nessun box toccato; ritocchi a testi giocatore e `ARC08-DEF-1` «Quando si gioca» elencati per Jfs |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quinto giro dei sei pregen ARC08 (quarta lettura a freddo) | Le scelte per Jfs restano aperte nel rapporto; Spia Maestra, Senza Tracce e kit di Nala marcati INFERRED; PR — |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quarta verifica dei sei pregen ARC08 (terza lettura a freddo): iniziativ… | Le scelte per Jfs restano aperte; Nala (capacità di prestigio) e Benedizione di Massa non si inventano. |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, terza verifica dei sei pregen ARC08 (rilievi della lettura a freddo): Su… | verificato, gate nel rapporto |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, seconda verifica dei sei pregen ARC08 (Borin, Dara, Harbek, Nala, Ragnhi… | Aperte per il DM (card): 11° talento di Borin, Yrsa PF1e/3.5, Harbek LI 12 o Chierico 9, martello di Harbek, +6 della Sfida di Yrsa, +1 naturale di Dara e Nala… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 472 voci, l'ultima MS-0472 del 2026-12-17 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 473 voci, l'ultima MS-0473 del 2026-12-18 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

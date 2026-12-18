@@ -5691,3 +5691,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** Ranger 8 dell'SRD (BAB +8, Tempra +6, Riflessi +6, Volontà +2) più Cragtop Archer 4 (BAB +4, Tempra +4, Riflessi +1, Volontà +1; realmshelps.net): BAB +12, Tempra +14, Riflessi +11, Volontà +5; arco +20/+15/+10, Lotta +15, ogni bonus d'attacco +1. Il Cragtop non dà Nemico Prescelto: i +6/+4/+2 restano canone del 25/11. Il simulatore degli scontri epici aveva ancora Nala +13/+8 (la #910 non l'aveva toccato): rifatto con Nala +14/+9 e Dara nuova, esiti e tabelle di DEF-2 aggiornati (Borin con Dara: Gorthak fugge 88 → 84 su cento).
 - **Misura:** test del simulatore 11/11; l'impronta delle creature cambia in due chiavi, quelle di Dara (derivati ts → [], scrivibile true → false: lo scritto ora coincide col calcolo).
 - **Questioni aperte:** Dara non ha Mountain Warrior, requisito del Cragtop Archer, e le capacità della classe non sono applicate: due card a Jfs. PDF di Nala e Dara da rigenerare dopo il merge.
+
+### MS-0473 · 2026-12-18 · R-264: Dara prende Mountain Warrior al posto di Schivare e porta le capacità del Cragtop Archer
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 dara cragtop-archer mountain-warrior schivare simulatore
+- **Origine:** Jfs sulle due card del 17/12, risposta del 18/12 06:05: «1 sì (scelta consigliata) 2 sì ok applicare».
+- **Testo:** Il Cragtop Archer di Races of Stone chiede il talento Mountain Warrior (Sopravvivenza 5 gradi, BAB +3): Dara lo prende al posto di Schivare, quindi CA 21 → 20, contatto 14, colto alla sprovvista 16. Capacità del 4° livello sulla scheda e sulla carta: Scalatrice Abile, Vista Lontana (−1 per incremento di gittata invece di −2), Colpo dall'Alto (+2 ai danni a distanza da posizione più alta), Tiro ad Arco (quindici incrementi con 12 m liberi), Tiro all'Orizzonte (azione a round completo, un attacco senza penalità di gittata). Mountain Warrior dà +1 a colpire a distanza da posizione più alta. Mountain Skin è del 5° livello e Dara ne ha quattro.
+- **Misura:** il simulatore degli scontri epici mette Dara sulla torre, quindi più alta di Gorthak: +1 a colpire, +2 ai danni, −1 per incremento. Con questi numeri Gorthak fugge meno spesso: Borin con Dara 84 → 62 su cento (a 0 pf 16 → 38), Borin e Yrsa con Dara 32 → 24, Dara da sola 95 → 86; con la lettura SRD del nemico prescelto Borin e Yrsa con Dara vanno a terra 44 volte su cento invece di 31. Test del simulatore 11/11; impronta delle creature identica.
+- **Questioni aperte:** PDF di Nala e Dara da rigenerare; la #911 su main riceve la stessa correzione.

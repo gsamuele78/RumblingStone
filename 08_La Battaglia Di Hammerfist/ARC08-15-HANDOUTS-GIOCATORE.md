@@ -55,7 +55,7 @@
 > *Sei la migliore esploratrice di Hammerfist, occhi acuti come lame.
 > Agisci dalle ombre, eliminando i bersagli prioritari da lontano.*
 
-- **PF** 102 · **Iniziativa** +4 · **CA** 21, contatto 15, colto alla sprovvista 16 (10 + 5 Cuoio Borchiato +2 + 4 Des + 1 Schivare + 1 *Amuleto dell'Armatura Naturale +1*) · **Velocità** 6 m (ignori terreno difficile in montagna)
+- **PF** 102 · **Iniziativa** +4 · **CA** 20, contatto 14, colto alla sprovvista 16 (10 + 5 Cuoio Borchiato +2 + 4 Des + 1 *Amuleto dell'Armatura Naturale +1*) · **Velocità** 6 m (ignori terreno difficile in montagna)
 - **TS**: Tempra +14, Riflessi +11, Volontà +5
 - **Attacco a distanza** +20/+15/+10 — *Arco Lungo Composito +3* (1d8+6, ×3)
 - **Mischia** +17/+12/+7 — *Ascia da Mano +2* (1d6+5), l'altra mano libera; con due asce, senza il talento per combattere con due armi: principale +13/+8/+3 (1d6+5), secondaria +9 (1d6+3)
@@ -68,7 +68,7 @@
 - **Lingue**: Comune, Nanico, Gigante
 - **Cannocchiale**: quello che guardi si vede due volte più grande. Senza,
   le CD per contare l'orda dal crinale salgono di 10.
-- **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Schivare, Tiro Lontano, Tiro Rapido, Tiro Multiplo
+- **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Mountain Warrior, Tiro Lontano, Tiro Rapido, Tiro Multiplo
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), cannocchiale.
 - **Battaglia campale**: Combattere **+20**, **+26** contro un reparto d'orchi. Settore: la Torre Ovest. Reparti: due di balestrieri (AU 9, DU 18, PFU 9 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici.
@@ -203,7 +203,7 @@
 
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
-| **Arco** | sempre | +20/+15/+10, danni 1d8+6 (×3); entro 9 m **+21/+16/+11**, danni 1d8+7. Incremento di gittata 49,5 m, −2 per ogni incremento in più | Combattere +20 |
+| **Arco** | sempre | +20/+15/+10, danni 1d8+6 (×3); entro 9 m **+21/+16/+11**, danni 1d8+7. Incremento di gittata 49,5 m, −1 per ogni incremento in più. Da posizione più alta del bersaglio: +1 a colpire e +2 ai danni | Combattere +20 |
 | **Tiro Preciso** | sempre | niente −4 quando tiri su un nemico in mischia con un alleato | no |
 | **Frecce +2** (20) | sempre | il bonus non si somma a quello dell'arco +3: vale il più alto, +3 | no |
 | **Tiro Rapido** | in un attacco completo | una freccia in più: **+18/+18/+13/+8** | no |
@@ -211,10 +211,11 @@
 | **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (arco +26, +27 col +1 dei nani; nel gesto Combattere resta +26; 1d8+12), giganti +4 (+24, 1d8+10), draghi +2 (+22, 1d8+8) | Combattere **+26** contro un reparto d'orchi |
 | **Frecce Anatema degli Orchi** (10) | contro un orco | **+2d6** danni | no |
 | **Frecce Ricercanti** (5) | quando il bersaglio è occultato (buio, nebbia, immagini) | annullano la probabilità di mancare dovuta all'occultamento; la copertura conta ancora | no |
+| **Capacità del Cragtop Archer** (Colpo dall'Alto, Vista Lontana, Tiro ad Arco, Tiro all'Orizzonte, Scalatrice Abile) | sempre | +2 ai danni con un attacco a distanza da posizione più alta; −1 per incremento di gittata invece di −2; con 12 m liberi sopra di te la gittata massima è di quindici incrementi invece di dieci; **Tiro all'Orizzonte**: azione a round completo, un solo attacco senza penalità di gittata; scalando tieni la Destrezza alla CA. **Mountain Warrior**: +1 a colpire da posizione più alta | no |
 | **Comando Balestrieri** | azione standard, entro 18 m | **+4** al colpire di un'unità di tiratori per un round | vale come Comandare |
 | ***Passare senza Tracce*** (1°) | una volta al giorno, tocchi fino a 4 creature, tu compresa | per 4 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Non vi nasconde a chi vi passa vicino: un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento | no: è per l'avvistamento |
 | ***Intralciare*** (1°) | una volta al giorno, fino a 168 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti | no |
-| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12**, Tiro Rapido +20/+20/+15/+10, CA 22 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+28 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
+| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12**, Tiro Rapido +20/+20/+15/+10, CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+28 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
 
 Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantatore: due per l'avvistamento e uno per l'arco.
 
@@ -487,9 +488,9 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 > Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM (la Spia Maestra è lo Spymaster del *Complete Adventurer*, ⚠️ non SRD; BAB +9 e tiri salvezza dalla tabella a 4 livelli) `[CANONE — DM 2026-12-16, card «Dara TS e BAB di Nala»]`. L'armatura «Senza Tracce» è tolta dalla scheda (nessuna regola SRD la descrive; esiste solo l'armatura *Silent Moves*); il *Kit da Scasso Perfetto* è tornato `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
 
-> Schivare: nella CA di Borin, Dara e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
+> Schivare: nella CA di Borin e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
 
-> Dara, attacco base e TS: ricalcolati sul Cragtop Archer di Races of Stone (4°: BAB +4, Tempra +4, Riflessi +1, Volontà +1) più il ranger 8° dell'SRD: BAB +12, Tempra +14, Riflessi +11, Volontà +5 `[CANONE — DM 2026-12-17, card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?»: Cragtop Archer]`; tutti i bonus d'attacco di Dara salgono di +1 (arco +20/+15/+10). I conti sono in `ARC08-01`, scheda di Dara, «Verifica 3.5».
+> Dara, attacco base e TS: ricalcolati sul Cragtop Archer di Races of Stone (4°: BAB +4, Tempra +4, Riflessi +1, Volontà +1) più il ranger 8° dell'SRD: BAB +12, Tempra +14, Riflessi +11, Volontà +5 `[CANONE — DM 2026-12-17, card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?»: Cragtop Archer]`; tutti i bonus d'attacco di Dara salgono di +1 (arco +20/+15/+10). Il Cragtop Archer chiede il talento Mountain Warrior: Dara lo prende al posto di Schivare (CA 21 → 20, contatto 14) e porta le capacità del 4° livello `[CANONE — DM 2026-12-17, card «Dara: talento per Mountain Warrior» e «Dara: capacità del Cragtop Archer»]`. I conti sono in `ARC08-01`, scheda di Dara, «Verifica 3.5».
 
 ## Handout 5
 > **Quando darlo**: alla **Cerimonia delle 100 Asce**, Atto 3 (Day 21),
