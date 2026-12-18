@@ -217,7 +217,12 @@
   if pag == 1 or VARIANTE.fregio == "nessuno" { return }
   // con rilegatura a sinistra le pagine dispari sono le destre
   let destra = calc.odd(pag)
-  if not destra and VARIANTE.fregio != "entrambe" { return }
+  if not destra and VARIANTE.fregio != "entrambe" and VARIANTE.fregio != "testata" { return }
+  // «testata»: la linguetta (solo pagine destre) porta il titolo del volume,
+  // un separatore e il numero del capitolo; capitolo e sottocapitolo stanno in
+  // orizzontale nella testatina (Jfs 18/12, seconda richiesta)
+  let testata = VARIANTE.fregio == "testata"
+  if testata and not destra { return }
   let capi = query(selector(heading.where(level: 1, outlined: true)).before(here()))
   let n = capi.len()
   let romano = ""
@@ -286,7 +291,7 @@
         }
         parole.join(" ") + "…"
       }
-      #let righe = (etichetta, riga-capitolo, riga-sotto).filter(t => t != "")
+      #let righe = if testata { (etichetta,) } else { (etichetta, riga-capitolo, riga-sotto).filter(t => t != "") }
       #align(center + top)[
         #v(8pt)
         #rotate(giro, reflow: true)[#box(width: disponibile)[
@@ -296,6 +301,9 @@
         ]]
       ]
     ]
+    #if testata and numero > 0 {
+      place(top + center, dy: H - 27pt)[#line(length: 10pt, stroke: 0.6pt + avorio)]
+    }
     #if numero > 0 {
       place(top + center, dy: H - 20pt)[
         #box(fill: avorio, stroke: 1pt + colore, radius: 8pt, inset: (x: 3pt, y: 2pt))[
@@ -1091,7 +1099,8 @@
   // con 1,3-1,6 cm, e 1,8 sul booklet della notte, l'impaginazione dei rimandi
   // «p. N» non converge (misura_stampa); 1,7 converge sul volume ma non sulla
   // notte; 1,9 converge su tutti e due.
-  let con-fregio = VARIANTE.fregio != "nessuno"
+  let con-fregio = VARIANTE.fregio in ("destra", "entrambe")
+  let testata = VARIANTE.fregio == "testata"
   set page(
     paper: if a5 { "a5" } else { "a4" },
     // Margini SPECULARI: rilegato o pinzato, il margine interno finisce nella
@@ -1103,7 +1112,18 @@
     binding: left,
     fill: fondo,
     header: if con-fregio { none } else { context {
-      if counter(page).get().first() > 1 {
+      if counter(page).get().first() > 1 and testata and calc.odd(counter(page).get().first()) {
+        // pagina destra col fregio «testata»: il titolo del volume è nella
+        // linguetta, qui restano capitolo e sottocapitolo in orizzontale
+        set text(size: 8pt, fill: seppia, style: "italic")
+        let qui = query(selector(heading.where(level: 1, outlined: true)).before(here()))
+        let sub = query(selector(heading.where(level: 2, outlined: true)).before(here()))
+        let cap = if qui.len() > 0 { qui.last().body } else { capitolo }
+        let s = if sub.len() > 0 and qui.len() > 0 and sub.last().location().page() >= qui.last().location().page() { [ · #sub.last().body] } else { [] }
+        align(right)[#cap#s]
+        v(-6pt)
+        line(length: 100%, stroke: 0.4pt + seppia.lighten(40%))
+      } else if counter(page).get().first() > 1 {
         set text(size: 8pt, fill: seppia, style: "italic")
         // La testatina destra segue il CAPITOLO corrente: è ciò che rende
         // sfogliabile un volume di sessanta pagine.
