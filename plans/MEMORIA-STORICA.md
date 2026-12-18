@@ -2961,7 +2961,7 @@ repo scritto con altre parole.
 ### MS-0262 · 2026-12-01 · Il salto del Rubino vale come una notte e il Salto Fiammeggiante ha il suo foglio
 
 - **Data:** 2026-12-01
-- **PR:** —
+- **PR:** #558
 - **ADR:** ADR-0109 ADR-0146
 - **Temi:** arc07 arc08 salto rubino notte riposo livello 14 px bracieri salto-fiammeggiante diagonale tordek tre-quarti
 - **Origine:** riga del 2026-12-01 «Il salto del Rubino vale come una notte di sonno» in `plans/CHANGELOG.md`
@@ -5560,7 +5560,74 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori; `validate_prosa` senza tic.
 - **Questioni aperte:** la card sul «click» di Durik (Collana r.99) non ha risposta.
 
-### MS-0462 · 2026-12-16 · R-264: Nala ha BAB +9, la Spia Maestra è lo Spymaster del Complete Adventurer
+- **Questioni aperte:** «utilizzare congegni magici» e «utilizzare oggetti magici» sono entrambe in `sistemi/dnd35/dati/abilita.toml` (righe 17 e 24), lasciate così per non toccare `validate_prosa`. Dove il criterio si misura serve la cache: senza `riscontro_srd.py scarica` esce 1.
+
+### MS-0462 · 2026-12-01 · ARC-08 al 14° e Fauci di Palude drago Vecchio, GS 16
+
+- **Data:** 2026-12-01
+- **PR:** #559
+- **ADR:** ADR-0109 ADR-0146
+- **Temi:** arc08 arc09 fauci drago-nero vecchio gs16 wbl tesoro livello-14 livello-15 el apl diagonale 05b gemme classi lotta deflagrazione coerenza-residui px
+- **Origine:** riga del 2026-12-01 «ARC-08 al 14° e Fauci di Palude versione A» in `plans/CHANGELOG.md`
+- **Testo:** Scelte di Jfs del 1/12 su card. Con 1 punto la diagonale del Salto Fiammeggiante (`05b`) non si muove; superata il 16/12 dalla regola dell'obliquo di MS-0461, che al riallineo vince in `05b`. Dopo la battaglia per Thorik, Tordek e Artemis il 15° viene al primo riposo; Hella no. Il WBL di `ARC08-13` si misura sul 14° (DMG: 13° 110.000 mo, 14° 150.000, 15° 200.000 per PG); la versione al 13° resta fra i marcatori storici. La Guida agli Scontri (3B e 4A) ha una riga «Controllo EL (solo verifica, non dichiarato)» con APL 14 e tetto 18, perché l'EL non è ancora marcato. Fauci passa da adulto avanzato (GS 15) a Vecchio pieno (GS 16), con CA 36 e 40 solo con armatura magica: soffio 16d4, RI 22, tattiche fuori portata. Motivo del Boost log: il gruppo fa circa 55 danni a round e ha Bane e Dragondoom, e con la fuga a 112 pf la scheda vecchia arrivava alla soglia in 3 round. EL 16 contro APL 14 (+2), sotto il tetto 18. La scheda fino al 2026-11-30 sta nei blocchi storici di `ARC08-01`, `ARC08-02` e del Bestiario; `ERRATA-ARC08-35-Verification.md` §2 ha quella ancora precedente al corredo (CA 28). Classi dei PG al 14°/15°, scelte da Jfs su card il 2026-12-05 e marcate `[CANONE]` in `ARC08-01`, `ARC08-02` e nella Guida agli Scontri: Thorik guerriero 14, Hella ranger 1 / druida 13, Tordek guerriero 4 / monaco 10, Artemis warlock 14. Ne seguono i numeri. La Lotta di Thorik è +19 (attacco base +14, FOR 20 da `PG/schede/thorik.yaml`): la presa di Fauci riesce 83 volte su 100 (erano 86), la fuga 21 su 100 (erano 18) e 31 con lo *Scosso* (erano 26), e i totali di danno sono circa 120 e circa 145 (stretta 19 invece di 20). La Lotta di Tordek ingrandito è +25 (attacco base +11); la CD del Pugno stordente è 17 + mod. di Sag. La Deflagrazione di Artemis è 6d6: la tabella del warlock (`sistemi/dnd35/dati/invocazioni.toml`) dà 6d6 dall'11° al 13° e 7d6 al 14°, meno 1d6 per il Dono del 2026-09-25 (scelta di Jfs del 9/12, MS-0365, che su main dà 5d6 al 13°); senza il Dono 7d6. Fino al riallineo del 16/12 questa PR scriveva 7d6, contando un dado in più al 13°. Pelle coriacea di Hella resta a +5, tetto raggiunto dal 12° livello. PX di Hammerfist (Jfs 2026-12-06, a parole sulla card): al −1000 i PG sono al 13°, nel presente al 14°, il livello passa durante il salto del Rubino; i PE del 3B e della Sessione 4 si ricalcolano a GS costante con il fattore 14/13×2^(−1/2) della tabella 2-6 del DMG: 2.600 → 1.980, 4.600 → 3.504, totale 5.484 (1.371 per PG); il passaggio al 15° di Thorik, Tordek e Artemis non cambia. Talenti di Thorik al 14° e 15°: Jfs li lascia da confermare (card del 2026-12-06).
+- **Verifica:** box read-aloud 602 → 600 con `misura_craft --box` (residui 21; tolte due note di verifica in blockquote), 607 → 605 dopo il riallineo del 16/12 (residui 22); attesa del 2C in `STATO-E-ORDINE` aggiornata; catalogo a 391 voci, `validate_bestiario` ok; il cancello dei numeri non dà scarti nuovi; il gate pre-push è verde tranne «Plans discipline», che questa voce e la riga del CHANGELOG chiudono. Con le classi al 14°: tolti due `[INFERRED]` sui numeri di Artemis e Thorik, baseline 33.
+- **Questioni aperte:** (1) `ARC08-DEF-2`, Giorno 3: EL circa 16,3 contro il tetto 16 dei pregen. Deciso da Jfs il 2026-12-01 (card «Come riporto il Giorno 3 del DEF-2 sotto il tetto?», opzione C): si lascia EL 16,3, eccezione al tetto voluta dal DM. (2) La ricchezza in ingresso dei PG non è nel repo: `ARC08-13` §2 resta `[INFERRED]` a 60-80.000 per PG. (3) Gemme di Re Thorek: 30.000 per PG (A), 50.000 (B) o la terza opzione (C), da scegliere. (4) La fuga di Fauci: deciso da Jfs il 2026-12-01 (card «A quanti pf fugge Fauci?», opzione A), 112 pf, un terzo dei 337 della versione A; `state.md` sul ramo di gruppo dice ancora «sotto 50 pf» e va corretto lì. (5) ARC-09 assume APL 13 e ingresso al 13°, ma il gruppo ci arriva al 14° e poi al 15°: il WBL di `09_…/Arco-Post-Hammerfist-TESORO-WBL-AUDIT.md` §1.2 è da rifare dal suo autore. Il 15° del WBL non è verificato sul libro. (6) Residuo di coerenza dichiarato in `plans/coerenza-residui.json` per Tordek (`classi`): `ARC07-DEF-1` (Terros) è prima del salto del Rubino e lo ha monaco 9, ed è giusto così; la riga si toglie quando il rilevatore distingue gli archi.
+- **Trovato nel repo:** `Bestiario/villain/Fauci_di_Palude.md` · `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` · `08_La Battaglia Di Hammerfist/ARC08-13-TESORO-WBL-AUDIT.md` · `08_La Battaglia Di Hammerfist/ERRATA-ARC08-35-Verification.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` · `scripts/monster_catalog.yaml`
+- **Fuori dal repo:** card di Jfs del 2026-12-01 («A · Vecchio pieno (GS 16)», «CA 40, solo armatura magica», «prendono il 15°?»)
+- **Solo qui:** rinumerata da MS-0263 a MS-0339, MS-0340, MS-0345 e infine MS-0462 ai riallinei con main del 2026-12-05, del 2026-12-06 e del 2026-12-16, dopo MS-0461. Al riallineo del 16/12 Fauci tiene la versione A (CA 36/40, RI 22) contro la CA 33/41 con *scudo* che main aveva in `ARC08-DEF-2`, e prende da main il CANONE del 9/12 sulla fuga sotto ~230, il morale del 15/12 e la Disintegrazione riscritta.
+
+### MS-0463 · 2026-12-17 · R-030: dm.py regole e la guardia sull'aiuto degli estrattori
+
+- **Data:** 2026-12-17
+- **PR:** #933
+- **ADR:** ADR-0099 ADR-0126
+- **Temi:** r-030 v1.2.0 fatto-guide dm-py regole estrattori verifica-scheda
+- **Origine:** riga del 2026-12-17 «R-030: `dm.py regole`» in `plans/CHANGELOG.md`
+- **Testo:** Il criterio `fatto-guide` della v1.2.0 chiede un comando dm.py per gli strumenti nuovi. Jfs ha scelto su card «Colma prima, poi confermo» (17/12 06:24 UTC). `dm.py regole` ha tre azioni (`verifica`, `estrai-classi`, `estrai-liste`) e inoltra gli argomenti agli script, che restano in `plans/esperimenti/` (ADR-0099). Senza azione elenca le azioni ed esce 2.
+- **Verifica:** test nuovo rosso prima del codice (6 falliti, 3 passati), poi verde; `pytest` sui test `dm_*` 42 passati; `tools_manifest.py --check` 183 conformi; `validate_docs.py --sorgenti` verde; `gate_locale.py --pre-push` 61 passi, 0 rossi.
+- **Questioni aperte:** gli estrattori veri non sono stati lanciati via dm.py perché riscrivono i dati; la suite pytest completa non è stata eseguita in locale. La conferma di `fatto-guide` è di Jfs.
+- **Trovato nel repo:** `scripts/dm.py` · `scripts/tests/test_dm_regole.py` · `scripts/tools.manifest.json` · `scripts/README-automation.md`
+- **Solo qui:** gli estrattori non hanno `--help`: passato come primo argomento è letto come percorso e ha riscritto `classi_manuali.toml` e `liste_incantesimi_dndtools.toml` a zero voci (ripristinati con git checkout, fuori dal diff). Per questo `dm.py regole estrai-* -h` stampa l'uso ed esce 2 senza lanciarli.
+
+### MS-0464 · 2026-12-17 · R-168: anche il 14B pareggia la linea di base e non la supera, il giudice resta fuori
+
+- **Data:** 2026-12-17
+- **PR:** #935
+- **ADR:** ADR-0174
+- **Nodo:** R-168
+- **Temi:** giudice automatico prosa, Qwen3-14B, Kaggle, linea di base spaCy, kappa, bias di posizione
+- **Origine:** card di Jfs del 15/12 «Rilancio adesso il 14B su Kaggle?», scelta «Rilancia ora» il 16/12; R-168 aspettava solo questa misura.
+- **Testo:** la v4 del kernel `rs-r168-giudice` era stata annullata in coda senza girare. La v5, identica (nf4, `device_map={"": 0}`), è partita il 16/12 alle 08:02 UTC ed è finita alle 17:07: carico 258 s, diretto 131, rubrica 177, fewshot 450, cot 4.413, cot5 27.278. Sul sottoinsieme qualità, diretto 0,661 [0,534; 0,769] κ 0,333; cot 0,661 con 35 pari su 59; cot5 0,644; rubrica 0,627; fewshot 0,576. Il diretto sceglie A nel 13,6% dei casi e la coerenza fra ordini è 0,271: il verdetto segue più la posizione che il testo.
+- **Decisioni:** ADR-0174 scarta anche il 14B; il nodo R-168 si chiude con esito negativo. Dal 4B al 14B l'accordo sale di 0,017 e il κ di 0,047: la taglia, nella stessa famiglia, non basta.
+- **Misura:** `misura.py` sui cinque jsonl, set sha256 `d97003cd…2dc4ca`; `tabella.py` rigenera `RISULTATI.md`.
+- **Questioni aperte:** le strade del punto 6 di ADR-0174 (giudice Claude via API, reward model) restano chiuse finché il DM non vota altre coppie.
+
+### MS-0465 · 2026-12-17 · R-030: fatto-guide della v1.2.0 confermato, estrattori rieseguiti
+
+- **Data:** 2026-12-17
+- **PR:** #936
+- **ADR:** ADR-0099 ADR-0126
+- **Temi:** r-030 v1.2.0 fatto-guide estrattori dndtools pcgen
+- **Origine:** riga del 2026-12-17 «R-030: `fatto-guide`» in `plans/CHANGELOG.md`
+- **Testo:** Su card Jfs ha scelto «a+b»: confermare la guida e rieseguire gli estrattori (17/12 15:18 UTC). Gli estrattori sono stati lanciati in modalità `--check`, senza scrivere, con le pagine scaricate in una cartella fuori dal repo (338 pagine di classi, 24 di incantesimi) e un clone di PCGen: i due file di dati risultano aggiornati.
+- **Verifica:** `estrai_classi.py PAGINE --pcgen CLONE --check` «classi_manuali.toml aggiornato»; `estrai_liste_dndtools.py PAGINE --check` «liste_incantesimi_dndtools.toml aggiornato»; `milestone_pronte.py` per la 1.2.0 resta con `nodi-fatti` da chiudere.
+- **Questioni aperte:** la scelta c (rendere i diagrammi con mmdc) non è stata presa; i diagrammi restano non resi.
+- **Trovato nel repo:** `plans/milestone.json`
+- **Solo qui:** il download delle pagine ha avuto un timeout su una pagina di classi (curl, 40 s) al primo giro e nessuno al secondo; github.com via curl dà 403 ma `git clone` funziona.
+
+### MS-0466 · 2026-12-17 · Specchietto della Collana: il click di Durik vuol dire «il bersaglio è sotto»
+
+- **Data:** 2026-12-17
+- **PR:** #940
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietti, Collana, Durik, percezione tellurica
+- **Origine:** scelta di Jfs del 17/12 sulla card del click di Durik, opzione consigliata, riferita dal coordinatore.
+- **Testo:** nello specchietto della Collana di Hella (r.99) il click di Durik è scritto «Durik ti avvisa con un click: il bersaglio è sotto». Chiude la quinta e ultima card nata dal lettore a freddo dopo la #664.
+- **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori.
+- **Questioni aperte:** nessuna su questo punto.
+
+### MS-0467 · 2026-12-16 · R-264: Nala ha BAB +9, la Spia Maestra è lo Spymaster del Complete Adventurer
 
 - **Data:** 2026-12-16
 - **PR:** —
