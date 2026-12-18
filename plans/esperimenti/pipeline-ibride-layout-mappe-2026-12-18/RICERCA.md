@@ -223,3 +223,19 @@ Jfs chiede di valutare la mappa dipinta contro quelle di Paizo e Wizards con cri
 - *Bellezza:* nessuna misura. Dopo R-169 un giudice automatico dell'aspetto non regge: decide il voto cieco di Jfs, che qui ha già detto di preferire la dipinta alla pianta.
 
 **Prossimo passo, se Jfs lo vuole:** una variante con più dettaglio e più contrasto di tono (guida più forte, più passi, o un passaggio di nitidezza e di contrasto locale), da confrontare con questa sulle stesse cinque misure e poi alla cieca. Costa un secondo invio Kaggle, dopo le 18:21 UTC.
+
+### 13 bis. Con gli strati dal JSON (18/12, 17:30 UTC, richiesta di Jfs)
+
+Jfs chiede la griglia più marcata e gli altri dettagli mancanti come strati successivi. `strati_da_mappa.py` li disegna dal master a griglia della mappa (10×13 caselle, nord in basso): griglia a doppio tratto più spessa, contorno dei muri dalle celle di roccia, coordinate A-J e 01-13 nei margini, cinque chiavi d'area numerate (ingresso, trono, postazione di Belkram, Dipinti Invisibili, macerie) con legenda, scala con barra da 4,5 m e bussola. Il contorno cade sui blocchi di roccia dipinti nei due angoli, un controllo di fedeltà a vista in più. Le chiavi sono scritte a mano nello script dalla legenda del master (non c'è ancora un campo nel JSON), limite dichiarato.
+
+Misura del solo riquadro della mappa con gli strati, contro le cinque degli AP:
+
+| Misura | AP | Dipinta | Con strati |
+|---|---|---|---|
+| Contrasto WCAG linee-centro | 1,01-1,10 | 1,04 | **1,89** |
+| Contrasto RMS | 0,17-0,22 | 0,10 | 0,175 |
+| Densità dei bordi | 0,08-0,15 | 0,021 | 0,089 |
+| Colori al 90 % | 56-92 | 35 | 37 |
+| Separazione muro/pavimento | 0,21-0,25 | 0,13 | 0,14 |
+
+Lettura onesta: la griglia ora è molto più distinguibile di quelle degli AP. Contrasto RMS e densità dei bordi entrano nell'intervallo degli AP solo perché le linee della griglia e dei muri sono ad alto contrasto: sono numeri gonfiati dagli strati, non dettaglio recuperato. Numero dei colori e separazione muro/pavimento non si muovono: sono proprietà della pittura. Il dettaglio della pittura si prova col secondo giro Kaggle (§14).
