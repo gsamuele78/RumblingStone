@@ -172,3 +172,25 @@ Cosa resta vero e cosa no:
 - Licenze: SDXL RAIL++-M, ControlNet openrail++ (mirror di terzi con sha uguale all'originale).
 
 Un gate migliore, se si prosegue, misura la posizione degli oggetti (centroidi di pilastri e bracieri contro la pianta), non i bordi. Immagini e misure in `/mnt/project-files/pipeline-ibride-2026-12-18/p4/uscite/`, mai nel repo.
+
+## 12. Voto di Jfs su P4 e proposta di adozione (18/12, 17:14 UTC)
+
+Jfs ha guardato la dipinta contro la pianta in bianco e nero e preferisce nettamente la dipinta. Chiede un livello sopra con la griglia a caselle da 1,5 m, visibile e distinguibile dallo sfondo, e di adottarla. Il criterio P4 del nodo era «supera il gate dei muri e il voto cieco»: il gate è fallito (§11), il voto è favorevole. Ho riscritto il criterio in «provata, con l'esito scritto» e lo dichiaro qui, perché il gate non è stato superato.
+
+**Contesto.** Una sola mappa (Stanza della Corona), otto immagini, un voto non cieco sulla coppia vista. La distanza dagli AP non è misurata.
+
+**Decisione proposta.** La hero map dipinta entra come strato di sfondo opzionale, mai come fonte di verità:
+1. La griglia a caselle da 1,5 m si disegna dal JSON della mappa in SVG sopra l'immagine, con tratto scuro e chiaro (visibile su sfondo chiaro e scuro) e coordinate del tema. Non si ricava dalla pittura.
+2. Il PNG dipinto resta sotto: muri, porte e UVTT restano quelli del JSON.
+3. Si lancia per mappa solo se la pianta ha muri e oggetti chiari; la prima fascia è il gruppo di mappe dell'arco 07 che si stampano.
+4. Ogni immagine passa un gate nuovo sulla posizione degli oggetti (centroidi di pilastri, bracieri, porte contro la pianta) invece del gate dei bordi, scritto prima di guardare i risultati, e poi il tuo voto per mappa.
+
+**Rischi dichiarati.**
+- *Fedeltà dei muri:* provata su una mappa. Il canny ha tenuto la disposizione, ma sulle mappe con muri sottili, scale o più piani non so. Il gate dei bordi non misura questo.
+- *Licenza:* SDXL base è CreativeML OpenRAIL++-M, il ControlNet canny è openrail++: l'uso commerciale è permesso con restrizioni d'uso e obbligo di riportarle. Le immagini generate non sono sotto copyright certo. Il ControlNet su Kaggle è un mirror di terzi con sha uguale all'originale. Prima di far uscire qualcosa dal repo passa il gate della skill `rumblingstone-edizione`, che dice anche se la registrazione in ADR-0019 serve.
+- *Carico su Kaggle:* il caricamento dei pesi costa circa 6 minuti (288 s solo lo sha dell'unet) e ogni immagine 35 s. Una richiesta ogni 4 ore: conviene un solo kernel che genera tutte le mappe del lotto (stimo 20 mappe per 4 semi in poco meno di un'ora), non un invio per mappa.
+- *Non c'è stima del guadagno sugli AP:* è una preferenza di Jfs, non una misura. Va misurata con il voto cieco.
+
+**Conseguenze.** Si paga un kernel per lotto, il gate sulla posizione degli oggetti e lo strato di griglia nel renderer. Si ottiene un fondo dipinto per le mappe che Jfs sceglie, con la griglia di gioco sempre esatta.
+
+**Prima di scrivere codice:** un ADR con il numero prenotato, una card a Jfs sul primo lotto di mappe e, per il renderer, la catena `cartografo` poi `sviluppatore`.

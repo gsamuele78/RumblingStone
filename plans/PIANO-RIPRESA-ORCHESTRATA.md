@@ -1881,7 +1881,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] P1 provata sulle 20 coppie e scartata con l'esito scritto · `grep -q "Esito di P1" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
     - [ ] P2: le varianti di un capitolo alzano S3 oltre lo spread con 0 schede spezzate · `non verificabile: parte dopo il voto cieco di Jfs sul fascicolo di R-169`
     - [x] P3: il confronto coi modelli Typst ha le licenze lette alla fonte e l'esito scritto · `grep -q "Esito di P3" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
-    - [ ] P4: una hero map supera il gate dei muri e il voto cieco di Jfs · `non verificabile: attende la fine della v10 di R-050 su Kaggle, una richiesta ogni 4 ore`
+    - [x] P4: una hero map provata su Kaggle, con l'esito scritto (gate dei muri fallito, voto di Jfs del 18/12: preferisce la dipinta) · `grep -q "Esito di P4" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
