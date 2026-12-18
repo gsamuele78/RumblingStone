@@ -1880,7 +1880,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] P1 provata sulle 20 coppie e scartata con l'esito scritto · `grep -q "Esito di P1" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
     - [ ] P2: le varianti di un capitolo alzano S3 oltre lo spread con 0 schede spezzate · `non verificabile: parte dopo il voto cieco di Jfs sul fascicolo di R-169`
-    - [ ] P3: il confronto coi modelli Typst ha le licenze lette alla fonte · `non verificabile: typst.app non è raggiungibile dal container della sessione`
+    - [x] P3: il confronto coi modelli Typst ha le licenze lette alla fonte e l'esito scritto · `grep -q "Esito di P3" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
     - [ ] P4: una hero map supera il gate dei muri e il voto cieco di Jfs · `non verificabile: attende la fine della v10 di R-050 su Kaggle, una richiesta ogni 4 ore`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`

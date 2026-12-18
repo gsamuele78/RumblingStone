@@ -128,5 +128,19 @@ Script e uscite in `/mnt/project-files/pipeline-ibride-2026-12-18/p1/` (`emb_run
 ## 8. Stato delle altre prove
 
 - **P2** (varianti di struttura su un capitolo): scelta da Jfs, parte dopo il fascicolo cieco di R-169 e d'accordo con R-225.
-- **P3** (modelli Typst): scelta da Jfs, ma typst.app non è raggiungibile dal container; serve aprire il dominio nella rete della sessione.
+- **P3** (modelli Typst): fatta, esito sotto.
 - **P4** (hero map con SDXL e ControlNet): scelta da Jfs; su Kaggle gira la v10 di R-050 e la regola è una versione attiva e una richiesta ogni 4 ore. Si parte quando la v10 è finita, o su ZeroGPU.
+
+## 9. Esito di P3: i modelli Typst della community non mostrano una dimensione AP che ci manca
+
+Fatta il 18/12 leggendo i manifest dal repo pubblico `typst/packages` (typst.app non era raggiungibile, ma `raw.githubusercontent.com` sì; su suggerimento del coordinatore) e i README dei progetti. Licenze lette alla fonte:
+
+| Pacchetto | Versione | Licenza (da `typst.toml`) | Cosa offre secondo il README |
+|---|---|---|---|
+| [dragonling](https://github.com/coljac/typst-dnd5e) | 0.3.1 | MIT | `statbox`, `npcbox`, riquadro `breakoutbox`, figure a testa o piè di pagina, sfondo pergamena, copertina. Nessuna regola dichiarata per tenere unita una scheda; la tabella non si spezza salvo `breakable` |
+| [pf2e-style](https://gitlab.com/Jed_Hed/pf2e-typst) | 0.2.0 | MIT-0 | Kit per layout in stile Pathfinder 2; il README non era leggibile dalla pagina del progetto |
+| [owlbear](https://gitlab.com/doggobit/typst-owlbear) | 0.0.1 | **AGPL-3.0** | Homebrew D&D 2024; la licenza copyleft ne esclude il codice dal repo, restano le idee |
+
+Non ho letto i sorgenti di mythographer-5e e di Lancer Field Guide, e per pf2e-style solo l'intestazione del progetto. Quello che ho letto è un livello più semplice del nostro tema: riquadri, schede e figure di pagina sì; capolettera, linguetta di margine, schede intere (0 spezzate), rimandi controllati, mappe in pianta da stampa e misure no, nessuno li dichiara. Quindi nessuna dimensione AP misurabile che noi non abbiamo, e il guadagno stimato (60% di trovarne una) non si è realizzato. Niente da adottare; MIT e MIT-0 restano una fonte lecita se un giorno serve un confronto riga per riga di un blocco statistiche.
+
+Limite: README e intestazioni, non codice compilato. Un confronto vero richiederebbe di compilare un blocco con ciascun pacchetto e misurarlo con `misura_stampa`, e per ora non c'è un divario che lo giustifichi.
