@@ -34,7 +34,8 @@ import typst_motore  # noqa: E402
 
 #: nome → (valori per il tema, cosa cambia rispetto al libro di sempre, quali pagine mostrare)
 VARIANTI: dict[str, tuple[dict[str, str], str, str]] = {
-    "base": ({}, "il libro di sempre: interlinea 1,30, box da leggere nel riquadro", "testo"),
+    "base": ({}, "il libro di sempre: corpo 10,8, interlinea 1,30, box da leggere in tondo",
+             "testo"),
     "interlinea-stretta": ({"interlinea": "0.42em"},
                            "interlinea stretta, vicina a Red Hand of Doom (1,10)", "testo"),
     "leggi-colore": ({"leggi": "colore"},
@@ -43,7 +44,7 @@ VARIANTI: dict[str, tuple[dict[str, str], str, str]] = {
     # stampato vero, perché il voto del DM calibri il giudice su differenze reali.
     "margini-ampi": ({"margini": "ampi"}, "gabbia più stretta, margini vicini alle AP Paizo",
                      "testo"),
-    "corpo-piccolo": ({"corpo": "9.6pt"}, "corpo del testo 9,6 pt invece di 10,2", "testo"),
+    "corpo-piccolo": ({"corpo": "9.6pt"}, "corpo del testo 9,6 pt invece di 10,8", "testo"),
     "titoli-grandi": ({"titoli": "grandi"}, "titoli di un gradino più grandi", "titoli"),
     "titoli-ariosi": ({"titoli": "ariosi"}, "più spazio sopra e sotto i titoli", "titoli"),
     "bandiera": ({"bandiera": "si"}, "testo a bandiera, non giustificato", "testo"),
@@ -56,15 +57,20 @@ VARIANTI: dict[str, tuple[dict[str, str], str, str]] = {
 #: 10-12 pt e interlinea 120-145% del corpo: Butterick, «Practical Typography»;
 #: 45-75 caratteri per riga: Bringhurst, «The Elements of Typographic Style».
 #: La base misura 10,2 pt, 60 caratteri, interlinea 1,27: già dentro, al bordo
-#: basso del corpo. Si sceglie con ``--gruppo leggibilita``.
+#: basso del corpo. Si sceglie con ``--gruppo leggibilita``. Il fascicolo è
+#: stato votato il 18/12 contro il libro di allora (10,2 pt, box in corsivo):
+#: le chiavi lo fissano, perché il default del tema da quel giorno è cambiato.
+_ALLORA = {"corpo": "10.2pt", "leggi": "riquadro"}
 LEGGIBILITA: dict[str, tuple[dict[str, str], str, str]] = {
-    "base": VARIANTI["base"],
-    "corpo-grande": ({"corpo": "10.8pt"}, "corpo del testo 10,8 pt invece di 10,2", "testo"),
-    "interlinea-ariosa": ({"interlinea": "0.75em"}, "interlinea più ariosa, circa 1,40",
-                          "testo"),
-    "leggi-tondo": ({"leggi": "tondo"}, "box da leggere in tondo a 10 pt invece del corsivo "
-                    "a 9,4", "leggi"),
-    "leggibile": ({"corpo": "10.6pt", "interlinea": "0.7em", "leggi": "tondo"},
+    "base": (dict(_ALLORA), "il libro fino al 18/12: corpo 10,2, box da leggere in corsivo",
+             "testo"),
+    "corpo-grande": ({**_ALLORA, "corpo": "10.8pt"}, "corpo del testo 10,8 pt invece di 10,2",
+                     "testo"),
+    "interlinea-ariosa": ({**_ALLORA, "interlinea": "0.75em"},
+                          "interlinea più ariosa, circa 1,40", "testo"),
+    "leggi-tondo": ({**_ALLORA, "leggi": "tondo"},
+                    "box da leggere in tondo a 10 pt invece del corsivo a 9,4", "leggi"),
+    "leggibile": ({**_ALLORA, "corpo": "10.6pt", "interlinea": "0.7em", "leggi": "tondo"},
                   "le tre insieme, più misurate: corpo 10,6, interlinea ~1,36, box in tondo",
                   "testo"),
 }

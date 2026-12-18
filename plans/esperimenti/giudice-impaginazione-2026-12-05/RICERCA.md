@@ -137,3 +137,37 @@ Limite dichiarato: le due pagine di una coppia partono dalla stessa riga, ma una
 La misura dell'interlinea dava 1,37 a ogni variante: prendeva il corpo dalla prima pagina con righe lunghe, cioè dal colophon. Ora il corpo è il più frequente nel volume (base 1,27, interlinea-stretta 1,07), con il suo test. La chiave resta in /mnt e non va a Jfs prima del voto. Dal voto si calcolano accordo (Wilson) e κ del giudice ibrido sulle sole coppie con una preferenza, e la scala Bradley-Terry delle varianti.
 
 Difetto trovato di passaggio: nel tema `show heading: set block(above:…, below:…, sticky: true)` non raggiunge il titolo, perché la regola successiva lo ridisegna come testo. Misurato con «ariosi»: stessa posizione con e senza. Va verificato se anche `sticky` è senza effetto sul libro di sempre; se sì, un titolo può restare in fondo alla colonna senza il suo testo. Nodo a parte.
+
+## 7 · I voti ciechi di Jfs e il default nuovo (2026-12-18)
+
+**Fascicolo cieco 2**, 41 coppie a testo uguale (`varianti_stampa --stesso-inizio`), base contro sei varianti plausibili. Jfs preferisce la base 28 volte su 36 decise (Wilson basso 0,62): leggi-colore 0 a 6, corpo-piccolo 1 a 6, senza-rientro 0 a 5, titoli e interlinea stretta quasi pari. Le misure fisse tarate sulle AP concordano con Jfs in 13 coppie su 23 (Wilson basso 0,37, κ 0,16): riconoscono una pagina rovinata, non scelgono fra due pagine accettabili. Il criterio pre-registrato (Wilson basso > 0,6) fallisce già con le misure, e un 8B perfetto sui pari arriverebbe al più a 26/36: il run su Kaggle non si è fatto.
+
+**Strato di leggibilità.** Regole con fonte: occhio sopra 0,2° alla distanza di lettura (Legge & Bigelow, 2011), corpo 10-12 pt e interlinea 120-145% (Butterick), 45-75 caratteri per riga (Bringhurst), contrasto almeno 7:1 (WCAG AAA). Misure sulle pagine (occhio = altezza mediana di «x» e «z» a 1200 dpi):
+
+| | corpo | occhio | interlinea | interlinea su occhio | caratteri per riga | contrasto |
+|---|---|---|---|---|---|---|
+| RHoD (Wizards) | 9,8 pt | 1,46 mm | 1,10 | 2,60 | 60 | 16,3 |
+| Burnt Offerings (Paizo) | 9,0 pt | 1,12 mm | 1,33 | 3,76 | 64 | 20,8 |
+| base fino al 18/12 | 10,2 pt | 1,52 mm | 1,27 | 3,00 | 61 | 14,5 |
+| corpo-grande | 10,8 pt | 1,61 mm | 1,27 | 3,01 | 57 | 14,5 |
+| leggibile | 10,6 pt | 1,57 mm | 1,35 | 3,22 | 58 | 14,5 |
+
+Nessuna delle due AP vince su tutto: RHoD ha l'occhio, Paizo l'interlinea. Lo standard non prende il meglio di ciascuna ma un insieme di vincoli che tengono insieme: occhio almeno 1,46 mm, interlinea fra 1,20 e 1,45 e almeno tre volte l'occhio, 45-66 caratteri, contrasto almeno 7:1. Base e varianti ci stanno tutte, quindi lo standard fa da guardia e la scelta resta al voto.
+
+**Fascicolo cieco 3**, 22 coppie, base contro varianti più leggibili. La variante vince 16 a 4, due pari (Wilson 0,58-0,92), 10 S e 10 D: corpo-grande 7 a 1, leggibile 5 a 2, leggi-tondo 4 a 1.
+
+**Default nuovo.** Jfs ha scelto su card (18/12): corpo 10,8 pt e box da leggere in tondo. Il fascicolo 3 resta riproducibile, perché le varianti di leggibilità partono dalla base di allora (`_ALLORA` in `varianti_stampa.py`).
+
+**Quanto costa, misurato.** Sui 23 manifest, contro il tema di prima (25bfb685): pagine da 1.355 a 1.430 (+5,5%), il volume d'arco da 294 a 316. Testo fuori margine 181 prima e dopo, tutto nel Drappo e già noto. Pagine corte da 5 a 6: la nuova è la SERATA p. 132, col solo fregio di fine capitolo (R-290).
+
+Il corpo più grande ha scoperto due difetti del tema, corretti qui:
+- il volume d'arco non convergeva più. La scheda di Terros (DEF-1, Scena 8), alta quasi due colonne, cadeva con 239,39 pt liberi contro una soglia di 239,47 (`qui < colonna * 0.33`), e a ogni giro andava a capo e tornava. La soglia scende a un quarto di colonna. È la stessa classe di difetto di ADR-0144: una scelta presa su `here()` dentro un riquadro che sposta se stesso;
+- nel volume dei giocatori della serata la scheda del Treant di Adamantio si spezzava fra due pagine, perché col modo `qui` era sempre spezzabile. Su una pagina a una colonna ora segue la regola di `entrambe`: non si spezza se sta in una pagina.
+
+`parole_ripetute`, misura ancora in prova, sale in dieci volumi insieme alle righe (il booklet della notte da 11.433 a 12.640).
+
+Limiti:
+- una preferenza non è velocità di lettura: una prova tipo MNREAD non si è fatta;
+- per variante i campioni sono piccoli (5-8 coppie decise);
+- il box in tondo resta a 10 pt, sotto il corpo a 10,8: questa combinazione precisa non è stata votata;
+- il fascicolo 2 confrontava le varianti con la base a 10,2: con la base nuova quei voti valgono come direzione, non come misura.

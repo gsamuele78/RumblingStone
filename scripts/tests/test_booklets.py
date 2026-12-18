@@ -679,7 +679,7 @@ class TestVariantiDelTema(unittest.TestCase):
 
     def test_senza_input_resta_il_libro_di_sempre(self):
         m = self._misura()
-        self.assertAlmostEqual(m["corpo"], 10.2, places=1)
+        self.assertAlmostEqual(m["corpo"], 10.8, places=1)
         self.assertTrue(m["giustifica"])
         self.assertGreater(m["rientro"], 0)
 
@@ -711,8 +711,10 @@ class TestVariantiDelTema(unittest.TestCase):
                     typ, "query(<s>).first().value", root=REPO,
                     font=REPO / "scripts" / "fonts",
                     pacchetti=REPO / "scripts" / "typst" / "packages", ingressi=ingressi)
-        self.assertEqual(stile(None)["stile"], '"italic"')
-        tondo = stile({"leggi": "tondo"})
+        # dal 18/12 il tondo è il default (voto cieco di Jfs); il corsivo resta
+        # sotto «riquadro», che il fascicolo 3 usa per rifare il libro di allora
+        self.assertEqual(stile({"leggi": "riquadro"})["stile"], '"italic"')
+        tondo = stile(None)
         self.assertEqual(tondo["stile"], '"normal"')
         self.assertAlmostEqual(tondo["corpo"], 10.0, places=1)
 

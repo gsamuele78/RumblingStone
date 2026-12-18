@@ -162,16 +162,18 @@
 #let VARIANTE = (
   // l'interlinea del testo, come `leading` di Typst: 0.62em dà 1,30 volte il corpo
   interlinea: sys.inputs.at("interlinea", default: "0.62em"),
-  // «riquadro»: il box sul fondo colorato; «colore»: corsivo colorato nel testo,
-  // senza riquadro, come fanno WotC e Paizo; «tondo»: lo stesso riquadro col
-  // testo in tondo a 10 pt, perché il corsivo regge l'enfasi, non un brano
-  // intero letto ad alta voce (strato di leggibilità di R-169)
-  leggi: sys.inputs.at("leggi", default: "riquadro"),
+  // «tondo» (il default dal 18/12, voto cieco di Jfs nel fascicolo 3 di R-169):
+  // il box sul fondo colorato col testo in tondo a 10 pt, perché il corsivo
+  // regge l'enfasi, non un brano intero letto ad alta voce; «riquadro»: lo
+  // stesso box in corsivo a 9,4 pt, il libro fino al 18/12; «colore»: corsivo
+  // colorato nel testo, senza riquadro, come fanno WotC e Paizo
+  leggi: sys.inputs.at("leggi", default: "tondo"),
   // Le varianti plausibili del fascicolo cieco di R-169, tutte scelte che un
   // manuale stampato fa davvero; il default è il libro di sempre.
   // «ampi»: la gabbia più stretta, con margini vicini a quelli delle AP Paizo
   margini: sys.inputs.at("margini", default: "base"),
-  // il corpo del testo su A4, per esempio «9.6pt»; «base» tiene 10,2 pt
+  // il corpo del testo su A4, per esempio «9.6pt»; «base» tiene 10,8 pt (dal
+  // 18/12, voto cieco di Jfs; prima 10,2: occhio 1,61 mm contro 1,52, R-169)
   corpo: sys.inputs.at("corpo", default: "base"),
   // «grandi»: titoli di un gradino più grandi; «ariosi»: più spazio sopra e sotto
   titoli: sys.inputs.at("titoli", default: "base"),
@@ -719,15 +721,23 @@
       // Se non entra nello spazio che resta nella colonna, va a capo colonna
       // da sé: sotto un float Typst 0.15 sbaglia lo spazio che resta, e un
       // blocco che non si spezza finirebbe sopra il piede.
-      if (modo != "entrambe" and modo != "prima-volta") or larga {
-        let corpo = intero(tattiche, spezzabile: true)
-        if larga { place(top, float: true, scope: "parent", clearance: 10pt, corpo) } else { corpo }
-        return
-      }
       let a5 = page.width < 16cm
       let larghezza = if page.columns > 1 { TABELLA-COLONNA } else { page.width - if a5 { 2.6cm } else { 3.5cm } }
       let colonna = page.height - if a5 { 2.9cm } else { 4.1cm }
       let fondo-col = page.height - if a5 { 1.4cm } else { 2.0cm }
+      if (modo != "entrambe" and modo != "prima-volta") or larga {
+        // Su una pagina a una colonna la scheda che sta in una pagina non si
+        // spezza nemmeno con «qui»: col corpo a 10,8 il Treant di Adamantio
+        // nella scheda di Hella (volume dei giocatori della serata) cominciava
+        // in fondo a p. 11 e finiva a p. 12 (R-169). È la regola già usata
+        // sotto per «entrambe», che converge.
+        let spezza = if page.columns < 2 and not larga {
+          measure(intero(tattiche, spezzabile: false), width: larghezza).height >= colonna * 0.92
+        } else { true }
+        let corpo = intero(tattiche, spezzabile: spezza)
+        if larga { place(top, float: true, scope: "parent", clearance: 10pt, corpo) } else { corpo }
+        return
+      }
       let alto = measure(intero(tattiche, spezzabile: false), width: larghezza).height
       // Su una pagina a una colonna (l'appendice A4 delle statistiche) non
       // c'è una colonna accanto né una pagina girata da evitare: il riquadro
@@ -787,7 +797,12 @@
           let due = page.columns > 1 and alto < colonna * 1.9
           if due and destra { colbreak() }
           else if due and alto > qui + colonna - 12pt { colbreak(); colbreak() }
-          else if qui < colonna * 0.33 and destra { colbreak() }
+          // Un quarto di colonna, non un terzo: con il corpo a 10,8 la scheda
+          // di Terros (DEF-1, Scena 8) cadeva a 239,4 pt dalla soglia di
+          // 239,5, e a ogni giro andava a capo e tornava indietro: il volume
+          // d'arco non convergeva più (R-169). Sotto un quarto resta davvero
+          // poco più del titolo.
+          else if qui < colonna * 0.25 and destra { colbreak() }
           intero(tattiche, spezzabile: true)
         }
       }
@@ -971,7 +986,7 @@
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
     },
   )
-  set text(font: SERIF, size: if VARIANTE.corpo != "base" and not a5 { eval(VARIANTE.corpo) } else if a5 { 9.6pt } else { 10.2pt },
+  set text(font: SERIF, size: if VARIANTE.corpo != "base" and not a5 { eval(VARIANTE.corpo) } else if a5 { 9.6pt } else { 10.8pt },
            fill: inchiostro, lang: "it")
   set par(justify: VARIANTE.bandiera != "si", leading: eval(VARIANTE.interlinea), first-line-indent: 1.1em)
   set par(first-line-indent: 0pt, spacing: 0.9em) if VARIANTE.rientro == "no"
