@@ -150,3 +150,25 @@ Limite: README e intestazioni, non codice compilato. Un confronto vero richieder
 Il kernel `rs-r288-p4` (SDXL 1.0 più ControlNet canny, Stanza della Corona) è partito alle 10:14 UTC e si è fermato da solo dopo tre minuti: sotto `/kaggle/input` i modelli stanno in `models/<autore>/<slug>/<framework>/<variazione>/<versione>`, e la mia ricerca dei pesi del ControlNet cercava `/kaggle/input/*canny*`. Nessuna immagine generata, nessun controllo di sha256 eseguito. I pesi di SDXL sono stati trovati. Il difetto è mio, della ricerca dei file, e non del modello.
 
 Correzione applicata allo script (ricerca ricorsiva sotto `/kaggle/input/**`, albero completo nel log se manca qualcosa). Il secondo invio resta fermo fino a circa le 14:15 UTC: la regola di Jfs è una richiesta ogni 4 ore, e questa è contata anche se non ha generato niente. Script, ingresso Canny e gate di fedeltà in `/mnt/project-files/pipeline-ibride-2026-12-18/p4/`.
+
+## 11. Esito di P4: ControlNet tiene la disposizione della pianta, il gate misura male
+
+Secondo invio di `rs-r288-p4` (14:21 UTC, completato prima delle 16:52 UTC; il ritardo è il caricamento dei 63 GB di SDXL, 288 s solo per lo sha256 dell'unet). Pesi verificati contro gli originali HF: unet, text_encoder_2 e ControlNet canny coincidono. SDXL base più ControlNet canny, 768×992, 30 passi, CFG 7, scala 0,8 e 1,0, semi 0-3: otto immagini della Stanza della Corona, 31-41 s ciascuna su T4.
+
+Il gate era fissato prima di guardare (`misura_p4.py`): IoU delle 14 celle di muro attese (Otsu sulla luminanza per cella) e richiamo dei bordi del Canny d'ingresso entro 3 px.
+
+| Misura | Risultato su 8 immagini |
+|---|---|
+| IoU dei muri | 0,17-0,29 in sette, 0,67 in una (scala 0,8, seme 2) |
+| Richiamo dei bordi | 0,02-0,14 |
+| Densità bordi in uscita contro ingresso | 0,001-0,008 contro 0,084 |
+
+Il gate è **fallito** com'era scritto. Guardando le immagini, però, la pianta è tenuta: le due stanze di pietra in alto, le tre targhe, i dodici pilastri, i bracieri a rombo, le due corone, il sarcofago e la luna in basso stanno dove devono stare nell'immagine che ho aperto (scala 1,0 seme 0, a fianco dell'ingresso); le altre sette non le ho ancora guardate una per una. Il richiamo basso viene dal Canny d'ingresso, che marca ogni fuga dei mattoni, mentre SDXL dipinge i mattoni con tratto molto più morbido; l'IoU per cella dipende dal pavimento, che nelle immagini ha zone arancio scure. Il gate ha misurato la texture, non la posizione degli oggetti. Non lo correggo dopo il fatto per farlo passare, perché sarebbe tarare il metro sul risultato.
+
+Cosa resta vero e cosa no:
+- **Provato:** SDXL più ControlNet canny gira su Kaggle in meno di 4 minuti per otto immagini e mantiene la disposizione degli oggetti della pianta deterministica.
+- **Non provato:** che il risultato avvicini la mappa agli AP. Manca il voto cieco di Jfs, pergamena contro dipinta, ed è l'unico metro che conta per l'aspetto (ADR-0093).
+- **Limite per il gioco:** nessun controllo dei muri a pixel, e nessun estrattore dei muri dall'immagine per l'UVTT: una hero map così resta sfondo, la griglia JSON resta la verità.
+- Licenze: SDXL RAIL++-M, ControlNet openrail++ (mirror di terzi con sha uguale all'originale).
+
+Un gate migliore, se si prosegue, misura la posizione degli oggetti (centroidi di pilastri e bracieri contro la pianta), non i bordi. Immagini e misure in `/mnt/project-files/pipeline-ibride-2026-12-18/p4/uscite/`, mai nel repo.
