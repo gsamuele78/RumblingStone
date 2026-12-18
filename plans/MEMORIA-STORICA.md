@@ -5653,3 +5653,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** negli AP il fregio c'è ma è di due tipi. Paizo (Burnt Offerings): linguetta piena d'angolo, 31 × 45 pt, senza testo, un colore per sezione del libro, solo sulle pagine destre; il nome della sezione sta nella testatina. Wizards (Red Hand of Doom): etichetta ruotata «PART I / THE WITCHWOOD» a un quinto dell'altezza, su tutte le pagine. Nessuno dei due ha il numero del capitolo nella linguetta. Il nostro tema (`fregio-margine`) fa una linguetta nel margine con titolo del volume ruotato e numero del capitolo in arabe; `fregio=destra|entrambe|nessuno`. Il carattere (EB Garamond) resta: x 4,2 pt contro 3,12 e 3,96, interlinea 1,27 contro 1,33 e 1,10, 61 caratteri per riga contro 65 e 61, contrasto 14,5 contro 20,8 e 16,4.
 - **Misura:** `misura_fregio.py --base main --check` esce 0 su volume ARC07 (303 = 303 pagine) e serata (152 = 152), testo orizzontale identico; `misura_stampa` stessi numeri di main (0 sotto 7 pt, 0 fuori margine). PDF/UA-1 e PDF/A-2a restano validi.
 - **Questioni aperte:** Jfs ha scelto il 18/12 su card «solo destre» (il default, come Paizo); resta aperto il nome in linguetta; se il fregio aiuti a ritrovarsi lo dice il DM alla cieca (R-169), non lo script. Fonti non aperte per la rete chiusa: testo di Legge e Bigelow 2011, WCAG 2.1 SC 1.4.3, Bringhurst di prima mano.
+
+### MS-0469 · 2026-12-18 · R-288: pipeline ibride per impaginazione e mappe, esiti di P1, P3 e P4
+
+- **Data:** 2026-12-18
+- **PR:** #943
+- **ADR:** ADR-0185
+- **Nodo:** R-288
+- **Temi:** pipeline ibride, hero map, ControlNet, embedding, Kaggle, mappe, AP
+- **Origine:** richiesta di Jfs del 18/12 06:29 e card risolte 09:07-09:08 (sì a P1, P2, P3, P4); voto su P4 del 18/12 17:14-17:17.
+- **Testo:** P1 scartata, gli embedding visivi (DINOv2 piccolo e base) non riconoscono la pagina peggiorata: 11 su 20 al meglio, soglia 16, caso 10. P3 chiusa: dragonling MIT, pf2e-style MIT-0, owlbear AGPL escluso; nessuna dimensione AP in più del nostro tema. P4: SDXL base e ControlNet canny su Kaggle (pesi verificati con sha256 contro gli originali HF), 8 immagini della Stanza della Corona. Primo invio fermo per il percorso dei pesi (`/kaggle/input/models/<autore>/<slug>/...`). Voto di Jfs: preferisce la dipinta, vuole la griglia da 1,5 m sopra e il flusso JSON, pianta, pittura, griglia.
+- **Misura:** gate dei bordi fallito (IoU muri 0,17-0,29 in sette su otto, richiamo bordi 0,02-0,14), non ritarato dopo il fatto; disposizione degli oggetti tenuta a vista. Partenza S1-S5 del 18/12: S3 0 %, S1 2/8, S4 0/4.
+- **Questioni aperte:** una sola mappa e voto non cieco; muri sottili e scale non provati; licenza SDXL RAIL++-M e mirror di terzi del ControlNet da passare al gate di `rumblingstone-edizione`; gate sulla posizione degli oggetti da scrivere; P2 aperta; distanza della dipinta dagli AP da misurare.
+

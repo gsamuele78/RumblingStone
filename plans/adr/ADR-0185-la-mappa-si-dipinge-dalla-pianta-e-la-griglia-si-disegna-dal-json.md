@@ -3,7 +3,7 @@
 **Stato**: proposta (2026-12-18), numero provvisorio: va prenotato in `plans/adr-prenotati.json` su main al via del coordinatore.
 **Data**: 2026-12-18
 **Decisione-fonte**: il DM (Jfs), 2026-12-18 17:14 e 17:15 UTC, dopo il voto su P4 del nodo R-288: preferisce nettamente la mappa dipinta alla pianta in bianco e nero, vuole sopra una griglia da 1,5 m ben visibile, e conferma il flusso «JSON, pianta in bianco e nero, pianta dipinta, griglia».
-**Rapporti**: esito e misure in `plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md` §11 e §12. Il JSON resta il contratto di [ADR-0030](ADR-0030-i-tool-del-dm-sono-un-server-mcp-in-sola-lettura.md) per gli strumenti e della skill `rumblingstone-mapmaking` per le mappe.
+**Rapporti**: esito e misure in `plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md` §11 e §12. Il JSON resta il contratto di [ADR-0030](ADR-0030-server-mcp-sui-tool.md) per gli strumenti e della skill `rumblingstone-mapmaking` per le mappe.
 
 ## Contesto
 
