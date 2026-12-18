@@ -29,14 +29,15 @@ assert len(righe) == RW, righe.keys()
 MURO = "🏰"
 im = Image.open(src).convert("RGBA"); w, h = im.size
 cw, ch = w / C, h / RW
+K = w / 768          # le larghezze dei tratti stanno in proporzione alla larghezza dell'immagine (768 px = 1)
 def cx(c): return c * cw
 def ry(n): return (n - 1) * ch              # riga 01 in alto (nord in basso)
 ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
 def tratto(p):
     if STILE == "ap":   # AP (RHoD): ~4 % della casella di larghezza, scuro neutro, opacità 0,10-0,15
-        d.line(p, fill=(25, 20, 15, 34), width=3)
+        d.line(p, fill=(25, 20, 15, 34), width=round(3 * K))
     else:
-        d.line(p, fill=(15, 8, 4, 235), width=5); d.line(p, fill=(255, 244, 205, 215), width=2)
+        d.line(p, fill=(15, 8, 4, 235), width=round(5 * K)); d.line(p, fill=(255, 244, 205, 215), width=round(2 * K))
 for c in range(C + 1):
     x = round(c * (w - 1) / C); tratto([(x, 0), (x, h)])
 for r in range(RW + 1):
@@ -49,7 +50,7 @@ for r in range(1, RW + 1):
         for (dr, dc, seg) in ((-1, 0, (x0, y0, x0 + cw, y0)), (1, 0, (x0, y0 + ch, x0 + cw, y0 + ch)),
                               (0, -1, (x0, y0, x0, y0 + ch)), (0, 1, (x0 + cw, y0, x0 + cw, y0 + ch))):
             if not muro(r + dr, c + dc) and 0 <= c + dc < C and 1 <= r + dr <= RW:
-                d.line(seg, fill=(10, 5, 2, 255), width=9)
+                d.line(seg, fill=(10, 5, 2, 255), width=round(9 * K))
 im = Image.alpha_composite(im, ov)
 f = lambda s, b=True: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if b else ""), s)
 M, B = 54, 200                                  # margine per le coordinate, fascia in basso per scala, bussola e chiavi

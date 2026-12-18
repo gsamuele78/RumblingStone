@@ -7,7 +7,7 @@
 
 ## Contesto
 
-La prova P4 ha generato otto immagini della Stanza della Corona con SDXL base e ControlNet canny, partendo dalla pianta deterministica. La disposizione degli oggetti è rimasta. Il gate dei bordi che avevo fissato è fallito (IoU dei muri 0,17-0,29 in sette immagini su otto, richiamo dei bordi 0,02-0,14) perché misura la texture dei mattoni e non la posizione. Il voto di Jfs, non cieco, è per la dipinta. La distanza dagli AP non è misurata, e la prova è su una mappa sola.
+La prova P4 ha generato otto immagini della Stanza della Corona con SDXL base e ControlNet canny, partendo dalla pianta deterministica. La disposizione degli oggetti è rimasta. Il gate dei bordi che avevo fissato è fallito (IoU dei muri 0,17-0,29 in sette immagini su otto, richiamo dei bordi 0,02-0,14) perché misura la texture dei mattoni e non la posizione. Il voto di Jfs, non cieco, è per la dipinta. La distanza dagli AP è misurata solo con indicatori su pixel (RICERCA §13-15), e la prova è su una mappa sola. Il voto cieco a quattro del 18/12 ha scelto la v3 (ControlNet 0,6) con un filtro locale di contrasto e nitidezza, dichiarato post-elaborazione e non pittura.
 
 ## Decisione
 

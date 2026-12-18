@@ -288,3 +288,25 @@ Criterio di scelta dichiarato prima di misurare: seme 0 di ogni scala per gli st
 **Con gli strati marcati** (v3, seme 0): contrasto della griglia 1,67-1,89, contrasto RMS 0,128-0,130, bordi 0,081-0,105, colori 43-54: gli strati gonfiano come nella v2 (§13 bis).
 
 **Conclusione onesta.** Sul dettaglio della pittura il secondo giro Kaggle costa 30 minuti di GPU e non sposta le misure verso gli AP. La leva che le sposta è locale e gratuita (CLAHE più nitidezza) ma da giudicare a occhio. Voto cieco a quattro (`confronto-cieco-ABCD.png`: v2 e v3 s0,6, ciascuna con e senza post-elaborazione, ordine mescolato, chiave a parte).
+
+## 15. Voto cieco di Jfs e strati sulla scelta (18/12, 23:50 UTC)
+
+Voto cieco a quattro (§14): Jfs preferisce la **B**, che dalla chiave risulta la v3 con ControlNet 0,6, seme 0, **con CLAHE e nitidezza**. Non è la pittura più vicina agli AP sulla maggior parte delle misure (la v3 pura è più scura e piatta della v2), ed è la versione su cui il filtro ha amplificato di più il rumore (densità dei bordi 0,25 contro 0,08-0,15 degli AP). È un voto per l'aspetto; dove gli AP e Jfs divergono lo scrivo.
+
+Sopra la B ho applicato gli stessi strati della Stanza della Corona (griglia marcata predefinita, contorno dei muri, coordinate, cinque chiavi con legenda, scala, bussola): `strati_da_mappa.py` ora scala la larghezza dei tratti con quella dell'immagine (1024 px contro 768).
+
+Misure separate, riquadro della mappa, contro gli AP:
+
+| Misura | AP | Pittura v3 s0,6 | + CLAHE e nitidezza (la B) | B + strati |
+|---|---|---|---|---|
+| Saturazione | 0,10-0,48 | 0,405 | 0,355 | 0,357 |
+| Valore | 0,49-0,77 | 0,389 | 0,524 | 0,515 |
+| Contrasto RMS | 0,17-0,22 | 0,083 | 0,212 | 0,232 |
+| Colori al 90 % | 56-92 | 35 | 96 | 93 |
+| Densità dei bordi | 0,08-0,15 | 0,048 | 0,251 | 0,269 |
+| Separazione muro/pavimento | 0,21-0,25 | 0,083 | 0,150 | 0,152 |
+| Contrasto WCAG della griglia | 1,01-1,10 | 1,09 | 1,05 | 1,30 |
+
+Lettura: gli strati cambiano poco la B perché la pittura è già ad alto contrasto e ad alta densità di bordi; il guadagno sta tutto nella post-elaborazione, dichiarata (parametri in `PARAMETRI-P4.json`). Sulla griglia, a differenza della Stanza della Corona sulla v2 (1,89), qui il contrasto è 1,30: la trama dipinta ha giunti scuri che somigliano alle linee della griglia e la distinguibilità cala, anche se a vista (`zoomB.png`) la griglia si legge per il nucleo chiaro. Se serve di più, si può ispessire il nucleo chiaro o dare alla griglia un colore diverso dai giunti: non l'ho fatto senza chiedere.
+
+Cosa resta aperto: una sola mappa e un solo voto; il filtro amplifica il rumore; le chiavi d'area sono scritte a mano nello script; la licenza dei pesi e il gate di uscita non sono passati.

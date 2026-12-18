@@ -118,5 +118,11 @@
   "parametri": "CLAHE su L di Lab, clipLimit 2.5, griglia 8x8; poi unsharp: addWeighted(im, 1.6, GaussianBlur(sigma 2.0), -0.6)",
   "stato": "dichiarata post-elaborazione, non pittura; alza contrasto e bordi (anche il rumore)"
  },
- "scelta_strati_v3": "seme 0 di ogni scala, criterio dichiarato prima di misurare"
+ "scelta_strati_v3": "seme 0 di ogni scala, criterio dichiarato prima di misurare",
+ "voto_cieco_18_12": {
+  "scelta_di_jfs": "B = v3 s0.6 seme 0 con CLAHE + nitidezza (kaggle/v3-1024 + post_contrasto_locale.py)",
+  "ordine_mescolato": "seme 18",
+  "strati": "strati_da_mappa.py stile marcata, tratti scalati con K = larghezza/768",
+  "misure": "RICERCA §15"
+ }
 }
