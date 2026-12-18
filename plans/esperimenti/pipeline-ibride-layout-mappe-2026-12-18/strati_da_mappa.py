@@ -1,12 +1,14 @@
 """Strati sopra la mappa dipinta, tutti presi dal master a griglia (ADR-0186): griglia da 1,5 m marcata, contorno dei muri,
 coordinate A-J / 1-13, chiavi d'area numerate, scala e bussola. La pittura sotto non si tocca.
 La mappa ha NORD in basso (`@north S`): la riga 01 sta in alto, come nel render a pianta; la bussola lo dice.
-Uso: strati_da_mappa.py DIPINTA.png MASTER.md USCITA.png"""
+Uso: strati_da_mappa.py DIPINTA.png MASTER.md USCITA.png [marcata|ap]
+"ap" = griglia come misurata sugli AP (misura_griglia_ap.py): linea scura neutra sottile, opacità bassa."""
 import sys, re
 sys.path.insert(0, "scripts")
 from PIL import Image, ImageDraw, ImageFont
 import render_map_svg as R
 src, md, out = sys.argv[1:4]
+STILE = sys.argv[4] if len(sys.argv) > 4 else "marcata"
 C, RW = 10, 13
 CHIAVI = [  # (numero, colonna iniziale, colonna finale, riga, testo): dalla legenda del master (mappa S-2)
     (1, "D", "F", 2, "Ingresso sud D-F02 (androne D-F01)"),
@@ -30,10 +32,15 @@ cw, ch = w / C, h / RW
 def cx(c): return c * cw
 def ry(n): return (n - 1) * ch              # riga 01 in alto (nord in basso)
 ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+def tratto(p):
+    if STILE == "ap":   # AP (RHoD): ~4 % della casella di larghezza, scuro neutro, opacità 0,10-0,15
+        d.line(p, fill=(25, 20, 15, 34), width=3)
+    else:
+        d.line(p, fill=(15, 8, 4, 235), width=5); d.line(p, fill=(255, 244, 205, 215), width=2)
 for c in range(C + 1):
-    x = round(c * (w - 1) / C); d.line([(x, 0), (x, h)], fill=(15, 8, 4, 235), width=5); d.line([(x, 0), (x, h)], fill=(255, 244, 205, 215), width=2)
+    x = round(c * (w - 1) / C); tratto([(x, 0), (x, h)])
 for r in range(RW + 1):
-    y = round(r * (h - 1) / RW); d.line([(0, y), (w, y)], fill=(15, 8, 4, 235), width=5); d.line([(0, y), (w, y)], fill=(255, 244, 205, 215), width=2)
+    y = round(r * (h - 1) / RW); tratto([(0, y), (w, y)])
 def muro(r, c): return 1 <= r <= RW and 0 <= c < C and righe[r][c] == MURO
 for r in range(1, RW + 1):
     for c in range(C):

@@ -239,3 +239,29 @@ Misura del solo riquadro della mappa con gli strati, contro le cinque degli AP:
 | Separazione muro/pavimento | 0,21-0,25 | 0,13 | 0,14 |
 
 Lettura onesta: la griglia ora è molto più distinguibile di quelle degli AP. Contrasto RMS e densità dei bordi entrano nell'intervallo degli AP solo perché le linee della griglia e dei muri sono ad alto contrasto: sono numeri gonfiati dagli strati, non dettaglio recuperato. Numero dei colori e separazione muro/pavimento non si muovono: sono proprietà della pittura. Il dettaglio della pittura si prova col secondo giro Kaggle (§14).
+
+### 13 ter. Colore, spessore e opacità della griglia degli AP, e la nostra con quello stile (18/12, 17:46 UTC)
+
+Jfs chiede se gli AP usano un colore di griglia migliore e di provarlo. `misura_griglia_ap.py` piega il profilo mediano dei pixel sul periodo della griglia e legge la sezione media della linea: contrasto, larghezza, colore e opacità stimata (inchiostro nero: alfa = 1 − L/F).
+
+| Mappa | Linea | Larghezza | Colore linea contro pavimento | Opacità stimata |
+|---|---|---|---|---|
+| RHoD p. 111 | scura | 0,22 mm (4,2 % della casella) | grigio 171/166/158 contro 188/187/182 | 0,11 |
+| RHoD p. 75 | scura | 0,18 mm (4,2 %) | 205/191/162 contro 215/204/177 | 0,06 |
+| BO p. 44, BO p. 52, RHoD p. 106 | lettura non affidabile | | | |
+
+Solo due mappe su cinque danno una lettura pulita, entrambe di Wizards. Nelle altre tre la sezione è troppo debole o il periodo trovato non regge (BO 44 non mostra una linea distinguibile dal rumore). Quindi il colore della griglia degli AP non è un colore diverso: è il pavimento scurito di circa il 6-11 %, neutro, sottile (circa 4 % della casella) e quasi invisibile di proposito. È l'opposto di «ben visibile e distinguibile».
+
+Prova: `strati_da_mappa.py … ap` disegna la griglia a quel modo (3 px, scuro neutro, opacità 0,13). Con le stesse misure, tenendo separate la pittura e gli strati:
+
+| Misura | AP | Pittura sola | + griglia stile AP | + strati con griglia marcata |
+|---|---|---|---|---|
+| Contrasto WCAG linee-centro | 1,01-1,10 | 1,04 | 1,10 | 1,89 |
+| Forza della griglia | 0,47-0,60 | 0,43-0,69 | 0,36-0,61 | 0,59-0,69 |
+| Opacità della linea (sezione) | 0,06-0,11 | n/d | 0,10 | 0,85 |
+| Contrasto RMS | 0,17-0,22 | 0,096 | 0,112 | 0,175 |
+| Densità dei bordi | 0,08-0,15 | 0,021 | 0,028 | 0,089 |
+| Colori al 90 % | 56-92 | 35 | 35 | 37 |
+| Separazione muro/pavimento | 0,21-0,25 | 0,134 | 0,142 | 0,140 |
+
+Lettura: la griglia in stile AP riproduce i valori degli AP sulla griglia (contrasto 1,10, opacità 0,10) e non muove nient'altro. La griglia marcata sposta contrasto RMS e densità dei bordi verso l'intervallo degli AP, ma lo fa con linee scure al 85 % di opacità: sono numeri gonfiati dagli strati, non dettaglio della pittura. Colori e separazione muro/pavimento sono identici con e senza strati: sono la pittura. Limite: lo stimatore della larghezza (FWHM) sopravvaluta le linee deboli (6 px per un tratto disegnato da 3), quindi le larghezze sono ordini di grandezza.
