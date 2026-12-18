@@ -599,7 +599,7 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 **Fauci di Palude:** Inizia sorvoli (Preparazione picchiata Giorno 2)
 - Quota: 45m (Fuori gittata baliste 120m)
 - Vola sopra bastioni, torri (Intimidazione, Presenza Terrificante CD 25)
-- Soffio occasionale: 1 volta ogni 1d4 round, linea 24m acido, 14d4 danni
+- Soffio occasionale: 1 volta ogni 1d4 round, linea 30m acido, 16d4 danni
   - Target priorità: Concentrazioni difensori, baliste crew
 
 **Risultato Fase 2:**
@@ -783,7 +783,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 
 **Meccaniche Soffio Cono:**
 - **Area:** Cono 18m (Copre TUTTA walkway bastioni centrali)
-- **Danni:** 14d4 acido (Media 35 danni)
+- **Danni:** 16d4 acido (Media 40 danni)
 - **TS:** Riflessi CD 29 dimezza (VERY hard)
 - **Targets:** Re Thorek + 10 Guardie + Borin + Harbek (13 totali)
 - **Risultato Probabile:** 
@@ -1254,7 +1254,7 @@ Rappresenta absolute APEX campagna - every element converges single moment glory
 
 **ARTEMIS BLACKROCK (Solo Aereo PG):**
 - **Altitude:** 30m (Below melee swarm)
-- **Tattiche:** Deflagrazione occulta (6d6, 18 m) [Private source — Complete Arcane]
+- **Tattiche:** Deflagrazione occulta (5d6, 18 m) [Private source — Complete Arcane]
   - Target: Fauci wings (Maneuverability penalty)
   - Ali Ombra: Superior maneuverability (Turn instant)
 
@@ -1263,7 +1263,7 @@ Rappresenta absolute APEX campagna - every element converges single moment glory
 **Round 18-20: LA PICCHIATA SU THORIK** `[CANONE — DM 2026-10-19, D9]`
 - Fauci scende per scelta, solo per Thorik (scheda, `ARC08-02` §1; Odio della stirpe +4); sotto i 112 pf fugge `[CANONE — DM 2026-11-15]`. Picchiata in volo con Attacco in Volo e **presa di Thorik** `[CANONE — DM 2026-10-19]`: morso e presa al round 18, salita con lui in bocca al 19, soffio sui compagni e caduta al 20 (scheda, «La presa di Thorik», una volta)
 - Orion sulla schiena, solo nei round in cui vince la lotta contrapposta; un fulmine di *chiamare fulmini* (3d10) su un'ala
-- Artemis Deflagrazione occulta (6d6) ala sinistra
+- Artemis Deflagrazione occulta (5d6) ala sinistra
 - **Result:** Thorik cade nella zona ⚡ (AB30-AG32 della MAPPA 4 REVISED), alle spalle della punta, a circa 30 m dalla linea; Fauci ci atterra al round 21 per finirlo; i PG convergono in 2 round
 - **Se i PG volano** con le pozioni: Fauci combatte in aria e non fugge (Fluttuare, soffio in linea, *Ghermire* solo su Thorik; guida § Incontro 4A, «ROUND 18-23»)
 

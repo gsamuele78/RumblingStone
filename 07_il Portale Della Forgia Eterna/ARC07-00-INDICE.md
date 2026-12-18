@@ -54,7 +54,7 @@ non la duplicano, vi rimandano).
 | Resurrezione di Hella | `ARC07-DEF-3-RESURREZIONE-HELLA.md` | schede Collana/Durik in `PG/Artefatti/` | `P3B-ResurrezioneHella-COMPLETO`, `P3B-...-RICALIBRATO-alternative`, file-risultati del viaggio |
 | Viaggio a 1.000 anni | `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` | `P5-B4-CARRYOVER-Forgia-Ricorda.md` (tabella DM-approved, citata anche da ARC-08); `Bestiario/villain/Salvatore/Salvatore.md` (Vatore/Sal) | `P5-FASTPLAY`, `P5-DEFINITIVO-PARTE1/2`, `P5-RICALIBRATO`, `PortaleForgia-FINAL-P5` |
 | Ritorno a Hammerfist | `ARC07-DEF-5-RITORNO-HAMMERFIST.md` | ponte lato ARC-08: `08_.../ARC08-11-PONTE-ARRIVO.md` (vivo, non si duplica) | `P6-INTEGRAZIONE-Completa` (sez. «battaglia antica/1372» deprecata) |
-| Boss Fauci | statblock vivo = **ARC-08 §FAUCI** (GS 15) | `CORREZIONE-Boss-Fauci.md` (profilo storico) | profilo GS 12 superato |
+| Boss Fauci | statblock vivo = **ARC-08 §FAUCI** (GS 16) | `CORREZIONE-Boss-Fauci.md` (profilo storico) | profilo GS 12 superato |
 | Errata / audit | `ERRATA-ARC07-35-Verification.md`, `ARC07-TESORO-WBL-AUDIT.md` | `ARC07-CONSEGUENZE-ECHI.md`, `ARC07-ATLANTE-ASSET.md` | — |
 
 > **Nota beat NON consolidati**: P1 (Stanza Corona iniziale), P2 (primo arrivo
@@ -118,6 +118,7 @@ point è il Day 19** (`state.md §2.1`):
 - **Volumi da stampa, pipeline di oggi** (`dm.py volume <manifest> --stampa`): `homebrew/volume-mille-anni/` (il viaggio a −1000 completo: master, cast, Balvar, mappa del cortile, B4, Cronache) · `homebrew/sessione-resurrezione-mille-anni/` (la serata del 2026-09-25: regia, cast, DEF-2/3/4, pagine per i giocatori)
 - Fascicoli di luglio, scritti a mano: `homebrew/ARC07-BOOKLET-FASCICOLO-*.hb.md`. ⚠️ **Il V è superato** dal volume del −1000: non conosce Balvar, l'orologio della notte, Zeth, il Rituale 4
 - Asset (immagini/musica/PDF): `ARC07-ATLANTE-ASSET.md`; handout: `ARC07-HANDOUTS.md`
+- **Prompt media** (immagini, video, musica): l'albero della campagna in [`campaign/ai-media-prompts/archi/ARC07-portale-forgia-eterna/`](../campaign/ai-media-prompts/archi/ARC07-portale-forgia-eterna/) (guida e indice: [`LEGGIMI`](../campaign/ai-media-prompts/LEGGIMI.md), [`INDICE`](../campaign/ai-media-prompts/INDICE.md)); i prompt dei ritratti e delle tavole letti da ComfyUI restano qui, in `Immagini/PROMPT-*.md`
 - **Prop da stampare e consegnare** (generati dal file sopra, senza la regia DM):
   `homebrew/HANDOUT-1-cronache-quattro-eroi.hb.md` · `HANDOUT-3-volta-otto-affreschi` ·
   `HANDOUT-4-carta-visione-due-traiettorie` · `HANDOUT-5-benedizioni-di-moradin`

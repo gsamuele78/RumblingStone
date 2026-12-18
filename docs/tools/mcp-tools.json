@@ -1075,6 +1075,45 @@
       "deterministic": true
     },
     {
+      "name": "sovrapposizione_372_1372",
+      "description": "«Il cortile del 1372 e' lo stesso del 372 invecchiato, o l'abbiamo disegnato altrove?»\n\nCanale testing (ADR-0099, R-266). La coerenza fra il cortile di Hammerfist del 372 (ARC-07, MAPPA M7-B) e quello del 1372 (ARC-08, MAPPA 2A e H3-1): quali degli oggetti del cortile del 372 (fucina, incudine, pozzo, campane, gru, postierla, torre est, statua) ci sono ancora, se l'asse porta-statua, la distanza torre nord-statua e la posizione e larghezza dell'atrio cadono entro le tolleranze. Ancore e tolleranze stanno in plans/sovrapposizione-372-1372.json (schema_version); il 372 si legge dai simboli della griglia, il 1372 da @zone, @mark e contratti JSON con il parser di render_map_svg. Un'assenza o uno scarto si dichiara nel file dati con motivo e decisione di Jfs. Misura e basta: non tocca le mappe.",
+      "use_case": "«Il cortile del 1372 e' lo stesso del 372 invecchiato, o l'abbiamo disegnato altrove?»",
+      "invocation": "python3 scripts/sovrapposizione_372_1372.py [--json OUT] [--strict]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dati": {
+            "type": "string",
+            "description": "Il file dati con le ancore e le tolleranze."
+          },
+          "radice": {
+            "type": "string",
+            "description": "La radice da cui si leggono i master (default: il repo)."
+          },
+          "json": {
+            "type": "string",
+            "description": "Scrive il rapporto in JSON (schema_version 1.0)."
+          },
+          "strict": {
+            "type": "boolean",
+            "description": "Esce 1 se resta un rilievo non dichiarato."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>",
+        "<--json>"
+      ],
+      "exit_codes": {
+        "0": "rapporto prodotto, anche con rilievi",
+        "1": "rilievi non dichiarati con --strict",
+        "2": "errore d'uso, dati o master illeggibili"
+      },
+      "deterministic": true
+    },
+    {
       "name": "validate_maps",
       "description": "«Ho toccato un master di mappe: gli SVG committati corrispondono ancora, o ne ho lasciato indietro uno?»\n\nGate CI: coerenza fra le griglie-emoji master e gli SVG renderizzati (i master sono la fonte, gli SVG artefatti).",
       "use_case": "«Ho toccato un master di mappe: gli SVG committati corrispondono ancora, o ne ho lasciato indietro uno?»",
@@ -1420,6 +1459,38 @@
         "0": "coerente",
         "1": "incoerenze o derive",
         "2": "errore d'uso o scheda illeggibile"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "validate_specchietti",
+      "description": "«Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»\n\nGate sugli specchietti lato giocatore degli artefatti (PG/Artefatti/Artefatti-Pg/*/*SPECCHIETTO-GIOCATORE.md): ogni potere un blocco `##` con le cinque etichette in ordine (Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM), nessuna vuota, azione tra quelle ammesse, commento «NOTE PER IL DM» con fonte; segnala gli artefatti senza specchietto (avviso, errore con --richiedi-tutti) e i poteri della scheda senza blocco (avviso). Esce 0/1, --json.",
+      "use_case": "«Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»",
+      "invocation": "python3 scripts/validate_specchietti.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Uscita machine-readable."
+          },
+          "richiedi-tutti": {
+            "type": "boolean",
+            "description": "Modo severo: un artefatto senza specchietto e' un errore."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Cartella degli artefatti (default PG/Artefatti/Artefatti-Pg)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "formato valido (e senza mancanti con --richiedi-tutti)",
+        "1": "errori di formato o specchietti mancanti in modo severo",
+        "2": "errore d'uso"
       },
       "deterministic": true
     },
@@ -1924,6 +1995,40 @@
       "deterministic": true
     },
     {
+      "name": "misura_carattere",
+      "description": "«Il carattere dei booklet è leggibile quanto quello di Burnt Offerings e di Red Hand of Doom?»\n\nMisura il carattere del corpo di un PDF per metterlo accanto a un AP (R-287, ADR-0184): corpo, altezza della x sui pixel e a 40 cm, interlinea, caratteri per riga, inchiostro per carattere, contrasto WCAG e densità. Indicatore, non cancello: non misura la bellezza.",
+      "use_case": "«Il carattere dei booklet è leggibile quanto quello di Burnt Offerings e di Red Hand of Doom?»",
+      "invocation": "python3 scripts/misura_carattere.py PDF --pagine 21-38 --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pdf": {
+            "type": "string",
+            "description": "il PDF da misurare"
+          },
+          "pagine": {
+            "type": "string",
+            "description": "pagine di testo corrente, es. 21-26,33-38"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "stampa JSON"
+          }
+        },
+        "required": [
+          "pdf",
+          "pagine"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "la misura è stampata",
+        "2": "manca una libreria"
+      },
+      "deterministic": true
+    },
+    {
       "name": "misura_distanza_pagine",
       "description": "«Quante pagine sfoglia il DM, nel volume stampato, per trovare i numeri di chi ha davanti?»\n\nLegge il PDF stampato con PyMuPDF e, per ogni persona che ha un riquadro nel repo, misura quante pagine separano le pagine dove agisce (nominata almeno 3 volte) dalla pagina con la sua CA e i suoi pf. È la misura della lettura a mano della prova ADR-0107 resa ripetibile. Indicatore, non cancello. Con --volume misura lo standard del volume (ADR-0122): introduzione di capitolo, chiavi d'area fra testo e mappa, mappa entro una pagina, appendice di regione e PNG, ritratto dei PNG principali, contro le soglie di Burnt Offerings e Red Hand of Doom.",
       "use_case": "«Quante pagine sfoglia il DM, nel volume stampato, per trovare i numeri di chi ha davanti?»",
@@ -2016,6 +2121,51 @@
         "0": "nessuna contraddizione, o con --ripara le righe sono state rimesse",
         "1": "righe che contraddicono l'originale (senza --ripara)",
         "2": "mancano transformers/torch o il modello"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "misura_fregio",
+      "description": "«Il fregio nuovo toglie spazio al testo? Sta dentro l'area stampabile? Come si confronta con quello degli AP?»\n\nMisura la linguetta del margine esterno di un booklet stampato (R-287, ADR-0184): su quante pagine c'è e da che lato, la quota della pagina, la distanza dal bordo (sotto 5 mm la stampante di casa la taglia) e dal testo, i colori, il contrasto WCAG dell'etichetta, che non ci sia nulla sotto, e col --base che il testo orizzontale di ogni pagina e il numero di pagine siano identici al PDF di main. Legge anche la linguetta di Paizo (--tipo paizo) e l'etichetta ruotata di Wizards (--tipo wizards) dai PDF originali, che restano in /mnt/project-files.",
+      "use_case": "«Il fregio nuovo toglie spazio al testo? Sta dentro l'area stampabile? Come si confronta con quello degli AP?»",
+      "invocation": "python3 scripts/misura_fregio.py NUOVO.pdf --base MAIN.pdf --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pdf": {
+            "type": "string",
+            "description": "il PDF da misurare"
+          },
+          "tipo": {
+            "type": "string",
+            "description": "nostro (default), paizo o wizards"
+          },
+          "base": {
+            "type": "string",
+            "description": "il PDF di main da confrontare"
+          },
+          "pagine": {
+            "type": "string",
+            "description": "intervallo, es. 21-117"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "stampa JSON"
+          },
+          "check": {
+            "type": "boolean",
+            "description": "esce 1 se una soglia è violata"
+          }
+        },
+        "required": [
+          "pdf"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "misura stampata",
+        "1": "con --check: fuori dall'area stampabile, sopra il testo, contrasto sotto 4,5 o corpo cambiato rispetto al --base"
       },
       "deterministic": true
     },
@@ -3402,6 +3552,35 @@
       "deterministic": true
     },
     {
+      "name": "catena_agenti",
+      "description": "«Per questa richiesta mista, in che ordine chiamo gli agenti?»\n\nLa catena degli agenti per una richiesta mista (ADR-0175, lotto A di R-007): segnali() legge parole del prompt e percorsi del diff, componi() mette produttori, verificatori e autore-documenti a strati, il master prima della prosa; catena vuota se il messaggio non chiede lavoro. Il suggerimento resta tale: la scelta del primo agente è di instradamento_agenti.",
+      "use_case": "«Per questa richiesta mista, in che ordine chiamo gli agenti?»",
+      "invocation": "python3 scripts/catena_agenti.py --prova \"<richiesta>\" [--percorso <file>]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prova": {
+            "type": "string",
+            "description": "Il testo della richiesta."
+          },
+          "percorso": {
+            "type": "string",
+            "description": "Un percorso del diff (ripetibile)."
+          }
+        },
+        "required": [
+          "prova"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "catena stampata, anche vuota",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "check_plans_discipline",
       "description": "«Ho toccato scripts/ o un ADR: ho lasciato la riga di tracciatura che la regola d'oro chiede?»\n\nGate ADR-0009: modifiche strutturali (scripts/, skills/, converters/, .github/, plans/adr/) senza riga in plans/CHANGELOG.md -> exit 1. Passa se i commit strutturali sono tutti di Dependabot (PI-3b).",
       "use_case": "«Ho toccato scripts/ o un ADR: ho lasciato la riga di tracciatura che la regola d'oro chiede?»",
@@ -4052,7 +4231,7 @@
         "properties": {
           "comando": {
             "type": "string",
-            "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check.",
+            "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check.",
             "enum": [
               "prep",
               "post",
@@ -4068,6 +4247,7 @@
               "corredo",
               "bestiario",
               "prosa",
+              "regole",
               "asset",
               "ambiente",
               "booklet",
@@ -4393,6 +4573,44 @@
       "deterministic": true
     },
     {
+      "name": "indice_prompt",
+      "description": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»\n\nADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Canale testing in CI (continue-on-error) fino a 14 giorni e 10 run su main.",
+      "use_case": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»",
+      "invocation": "python3 scripts/indice_prompt.py [--scrivi | --check | --cerca TERMINE] [--radice DIR]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scrivi": {
+            "type": "boolean",
+            "description": "Scrive campaign/ai-media-prompts/INDICE.md (è il comportamento di default)."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se INDICE.md non è aggiornato o se un front matter, un rimando o il registro non vanno."
+          },
+          "cerca": {
+            "type": "string",
+            "description": "Cerca il termine (senza distinguere le maiuscole) in id, titoli e testo dei file dell'albero e del registro; stampa file:riga: testo."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Radice del repo da leggere (per le prove); di default quella vera."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "campaign/ai-media-prompts/INDICE.md"
+      ],
+      "exit_codes": {
+        "0": "fatto (o nessun problema con --check; trovato qualcosa con --cerca)",
+        "1": "problema trovato con --check, front matter non valido con --scrivi, nessuna corrispondenza con --cerca",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "indice_references",
       "description": "«Un agente che legge le prime righe di un reference sa cosa contiene il resto?»\n\nL12 (ADR-0077 §9): l'indice in testa a ogni reference delle skill oltre le 100 righe, generato dai titoli fra due marcatori, come chiede la guida di Anthropic sulle skill. Un agente che legge solo l'inizio vede cosa c'è e apre la sezione che serve. Esclusa la skill vendorizzata rumblingstone-debugging.",
       "use_case": "«Un agente che legge le prime righe di un reference sa cosa contiene il resto?»",
@@ -4444,7 +4662,7 @@
     },
     {
       "name": "instradamento_agenti",
-      "description": "«Il thread chiama l'agente giusto per questo lavoro?»\n\nGli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
+      "description": "«Il thread chiama l'agente giusto per questo lavoro?»\n\nGli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; agenti chiamati e deroghe, se la trascrizione non c'è più, si ritrovano dal registro per sessione (R-187); ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
       "use_case": "«Il thread chiama l'agente giusto per questo lavoro?»",
       "invocation": "python3 scripts/instradamento_agenti.py --riepilogo",
       "inputSchema": {
@@ -5269,6 +5487,36 @@
       "deterministic": true
     },
     {
+      "name": "misura_documentazione",
+      "description": "«Com'è la documentazione prima e dopo la revisione di un rilascio? Il README è sotto il tetto e rimanda a roadmap e milestone?»\n\nUn solo comando misura la documentazione (R-081): link rotti dei tre documenti d'ingresso, righe e badge del README contro il tetto di plans/misura-documentazione.json, rimandi del README a roadmap e milestone, «N ADR» del README, diagrammi Mermaid per cartella, pagine di docs/ che gli indici non nominano, età di ogni pagina dall'ultimo commit, Gulpease, debito di struttura. Richiama validate_docs, documentazione_allineata e misura_craft; con --check esce 1 se un controllo bloccante è rosso.",
+      "use_case": "«Com'è la documentazione prima e dopo la revisione di un rilascio? Il README è sotto il tetto e rimanda a roadmap e milestone?»",
+      "invocation": "python3 scripts/misura_documentazione.py --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Uscita JSON."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se un controllo bloccante è rosso."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "niente di nuovo scoperto, o debito entro il tetto; con --attiva sempre",
+        "1": "un elemento nuovo non citato, o debito oltre il tetto",
+        "2": "errore d'uso (revisione inesistente, git assente, tetto illeggibile)"
+      },
+      "deterministic": true
+    },
+    {
       "name": "misura_sintassi",
       "description": "«Quanti calchi sintattici e quante frasi oltre i due livelli di subordinate hanno i box di questo master?»\n\nI calchi sintattici di Cerruti (soggetto preverbale indefinito, aggettivo complesso anteposto, stare + gerundio, pronome soggetto) e i tratti alla Profiling-UD (profondità, livelli di subordinate, lunghezza delle dipendenze, MATTR e ripetizione dei lemmi) sui box read-aloud, con spaCy e it_core_news_md. Misura, non cancello: senza spaCy dice che salta ed esce 0.",
       "use_case": "«Quanti calchi sintattici e quante frasi oltre i due livelli di subordinate hanno i box di questo master?»",
@@ -5296,6 +5544,31 @@
       "exit_codes": {
         "0": "ok, anche senza spaCy (misura saltata)",
         "2": "file assente"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "motore_scheda",
+      "description": "«Quali forme ibride ha accettato il DM, e il registro e' valido?»\n\nADR-0126, lotto 11 (D-B-bis e D-B-ter). Il motore di gioco di una scheda: i quattro valori (srd35, dnd35, pf1e, rumblingstone), l'ordine SRD, 3.5, PF1e con cui la variante sceglie il sistema di un elemento, e il registro delle forme ibride (sistemi/rumblingstone/ibride.toml). Da riga di comando elenca il registro e esce 1 se non si legge o una voce e' incompleta; il giudizio sulle schede lo da' verifica_scheda.py --motore, che usa questo modulo. Sola lettura.",
+      "use_case": "«Quali forme ibride ha accettato il DM, e il registro e' valido?»",
+      "invocation": "python3 scripts/motore_scheda.py [--json]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Uscita machine-readable: motori, ordine e voci del registro."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "registro valido",
+        "1": "registro illeggibile o voce incompleta"
       },
       "deterministic": true
     },
@@ -5366,6 +5639,18 @@
             "type": "boolean",
             "description": "Corse attese, riuscite e giorni saltati negli ultimi N giorni finiti"
           },
+          "coda-readme": {
+            "type": "boolean",
+            "description": "Esce 3 se una PR aperta e non in bozza ha l'auto-merge attivo: il riallineo del README aspetta (R-243)"
+          },
+          "misura-readme": {
+            "type": "boolean",
+            "description": "Riallinei del README nelle ultime --ore ore e PR in coda che hanno colpito (R-243)"
+          },
+          "ore": {
+            "type": "integer",
+            "description": "Finestra di --misura-readme in ore"
+          },
           "giorni": {
             "type": "integer",
             "description": "Finestra della misura"
@@ -5404,7 +5689,7 @@
     },
     {
       "name": "piano_ripresa",
-      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "invocation": "python3 scripts/piano_ripresa.py --json",
       "inputSchema": {
@@ -5442,7 +5727,8 @@
       "exit_codes": {
         "0": "registro integro, o misura senza --check",
         "1": "registro rotto sotto --check",
-        "2": "errore d'uso o file mancante"
+        "2": "errore d'uso o file mancante",
+        "3": "--colloca sotto la soglia: la collocazione è dubbia e serve una card"
       },
       "deterministic": true
     },
@@ -5594,6 +5880,33 @@
         "2": "ingresso malformato o nessun sottocomando"
       },
       "deterministic": true
+    },
+    {
+      "name": "rami_git",
+      "description": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»\n\nScrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit, distanza da main e i «Nodo: R-nnn» del corpo, letti con gh api REST.",
+      "use_case": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»",
+      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] [--copia DIR] > git-HHMM.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "Repository da leggere."
+          },
+          "copia": {
+            "type": "string",
+            "description": "Cartella dove ricopiare piano master e memoria storica del checkout così com'è, senza fetch (si lancia da un main aggiornato) e scrivendo su stderr ramo e commit; la sveglia li legge con --piano e --memoria-storica."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "JSON scritto su stdout",
+        "1": "gh api fallito"
+      },
+      "deterministic": false
     },
     {
       "name": "registro_letture",
@@ -5761,6 +6074,44 @@
         "0": "ok",
         "1": "lettura non chiusa, o master senza intenzione dichiarata",
         "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "riscontro_libro",
+      "description": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»\n\nR-228. Confronta le schede RHoD del Bestiario col libro acquistato di Jfs (PDF con livello di testo, letto in memoria con PyMuPDF, mai copiato nel repo). Per ogni scheda del registro sistemi/dnd35/dati/libro_rhod.toml dice, campo per campo, torna, potenziato (la scheda ha piu' livelli o dadi vita del blocco del libro) o scarto, con la pagina stampata e la ricetta (libro: classi e livelli, scheda: classi e livelli). I numeri del libro non si stampano senza --mostra e non si scrivono mai su disco; --scrivi aggiorna solo esito, pagina e ricetta nel registro. Senza il PDF esce 0: la CI legge solo il registro, e verifica_scheda.py chiude con quello le voci di velocita' che tornano al libro.",
+      "use_case": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»",
+      "invocation": "python3 scripts/riscontro_libro.py [--pdf PDF] [--mostra] [--scrivi] [--elenco]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pdf": {
+            "type": "string",
+            "description": "Il PDF del libro (anche con la variabile RHOD_PDF)."
+          },
+          "mostra": {
+            "type": "boolean",
+            "description": "Stampa anche i numeri del libro: solo in locale, mai in un log di CI."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Aggiorna esito, pagina e ricetta nel registro libro_rhod.toml."
+          },
+          "elenco": {
+            "type": "boolean",
+            "description": "Elenca i blocchi del libro (nome, GS, pagina) senza altri numeri."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "sistemi/dnd35/dati/libro_rhod.toml",
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "confronto fatto, oppure PDF assente",
+        "1": "un blocco o una scheda del registro non si trova"
       },
       "deterministic": true
     },
@@ -6086,9 +6437,9 @@
     },
     {
       "name": "sveglia_coordinatore",
-      "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), con i thread senza nodo e il nodo più somigliante, senza eseguire nulla.",
       "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
-      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--giri FILE [--scrivi-giro | --eseguite CHIAVE=PROVA,...]] [--milestone FILE] [--config F] [--ora ISO] [--json] | --misura FILE | --installa DIR | --check-copia FILE | --check-nodi FILE",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6147,6 +6498,10 @@
           "check-copia": {
             "type": "string",
             "description": "Esce 1 se la copia non corrisponde al sorgente."
+          },
+          "check-nodi": {
+            "type": "string",
+            "description": "Esce 1 se lo stesso thread è senza nodo negli ultimi due giri del registro che hanno il campo (R-140); esce 0 senza storia."
           }
         },
         "required": [
@@ -6233,6 +6588,10 @@
           "readme-adr": {
             "type": "boolean",
             "description": "Controlla che il README dica il numero vero di ADR (ADR-0121). Gira da solo; con --json dà il rapporto."
+          },
+          "readme-fatti": {
+            "type": "boolean",
+            "description": "Controlla che il README e docs/INDEX.md dicano il numero vero di diagrammi (blocchi mermaid di ARCHITETTURA.md) e il README quello di skill (skills/*/SKILL.md). Gira da solo; con --json dà il rapporto."
           }
         },
         "required": [],
@@ -6517,9 +6876,9 @@
     },
     {
       "name": "verifica_scheda",
-      "description": "«Che cosa non torna in questa scheda, con quale regola e quale valore dovrebbe avere?»\n\nADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Canale testing (ADR-0099): misura, non cancello. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione).",
+      "description": "«Che cosa non torna in questa scheda, con quale regola e quale valore dovrebbe avere?»\n\nADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Canale testing (ADR-0099): misura, non cancello. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione). Dal lotto 9 i punti potere al giorno di Psion, Wilder e Psychic Warrior (capacita' creature.psionici, SRD 3.5 psionico): tabella della classe piu' punti in piu' della caratteristica chiave, senza tolleranza (regola numero.psionici.punti); classi di prestigio che manifestano, due classi psioniche o una caratteristica che non si legge vanno in non_verificabili; poteri conosciuti e livello massimo sono nei dati ma non ancora giudicati; lotto 11 il motore di gioco (--motore srd35|dnd35|pf1e|rumblingstone, ADR-0126 D-B-bis e D-B-ter): un talento o un incantesimo di un altro sistema e' motore.fuori, nella variante una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata e ogni elemento giudicato dichiara il sistema che lo decide (ordine SRD, 3.5, PF1e); classi, oggetti e capacita' speciali non sono ancora coperti.",
       "use_case": "«Che cosa non torna in questa scheda, con quale regola e quale valore dovrebbe avere?»",
-      "invocation": "python3 scripts/verifica_scheda.py SCHEDA|CARTELLA ... [--json] [--check] [--tolleranza] [--fatti]",
+      "invocation": "python3 scripts/verifica_scheda.py SCHEDA|CARTELLA ... [--json] [--check] [--tolleranza] [--fatti] [--motore srd35|dnd35|pf1e|rumblingstone]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6538,6 +6897,16 @@
           "tolleranza": {
             "type": "boolean",
             "description": "Rimette la tolleranza di prima su tiri salvezza (+4) e attacco (-1..+2)."
+          },
+          "motore": {
+            "type": "string",
+            "description": "Vincola il motore di gioco (ADR-0126, D-B-bis): un talento o un incantesimo di un altro sistema e' motore.fuori; con rumblingstone vale cio' che sta in uno dei tre sistemi e una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata. Senza, vale il sistema dichiarato dal file.",
+            "enum": [
+              "srd35",
+              "dnd35",
+              "pf1e",
+              "rumblingstone"
+            ]
           }
         },
         "required": [

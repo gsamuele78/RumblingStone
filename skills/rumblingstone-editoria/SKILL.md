@@ -118,7 +118,7 @@ Non si ridiscutono a ogni volume. Se una serve diversa, si cambia **il tema**.
 
 | Elemento | Regola | Perché |
 |---|---|---|
-| **Tabella** | scavalca le due colonne, in cima o in fondo alla pagina dove è citata, se ha ≥ 4 colonne **o** se in colonna diventa più alta di 1,8 volte quanto sarebbe a tutta pagina (lo misura il tema). Porta con sé il titolo della sezione. L'autore decide con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` sopra la tabella | in una colonna da 8 cm una tabella a due o tre colonne con frasi va a capo in ogni cella: nei volumi della #169 erano 100 su 125 |
+| **Tabella** | scavalca le due colonne, in cima o in fondo alla pagina dove è citata, se ha ≥ 3 colonne (scelta di Jfs 18/12) **o** se in colonna diventa più alta di 1,8 volte quanto sarebbe a tutta pagina (lo misura il tema), **o** se in colonna è alta più di 12 cm e a tutta pagina ci sta come float. (ADR-0185, voto cieco di Jfs 18/12). Porta con sé il titolo della sezione. L'autore decide con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` sopra la tabella | in una colonna da 8 cm una tabella a due o tre colonne con frasi va a capo in ogni cella: nei volumi della #169 erano 100 su 125 |
 | **Immagine** | orizzontale (larghezza ≥ 1.25 × altezza) → piena larghezza; verticale → dentro la colonna | un'illustrazione ridotta a francobollo non è un'illustrazione |
 | **Mappa** | entra in colonna (≤ 48 celle) o va su una **pagina A4 a una colonna**, col suo titolo. Mai a capo, mai rimpicciolita dentro la colonna. Vale per la griglia e per la mappa disegnata verticale | una mappa che va a capo è una fila di simboli; in una colonna da 8 cm una pianta non si legge |
 | **Schema o comando largo** | non è una mappa: scende di corpo in colonna fino a 5,5 pt, oltre le 78 celle scavalca le due colonne | una pagina A4 per una riga di `bash` lascia mezza colonna vuota |
@@ -261,6 +261,18 @@ I primi da cercare quando «il PDF viene male».
    (`validate_corredo.py`). Il rilevatore legge il testo del PDF, perché la
    stessa riga si stampa in un volume e non in un altro; ogni volume ha il suo
    tetto, col perché, in `scripts/apparato-residui.json`, e il bersaglio è zero.
+
+### Il fregio del margine e il carattere (ADR-0184)
+
+Il tema disegna una linguetta nel margine esterno delle pagine destre (colore
+per capitolo, nome del volume ruotato, numero di capitolo in pillola), come i
+Paizo. Si regola con l'input `fregio=destra|entrambe|nessuno` (default
+`destra`, scelta di Jfs del 18/12). Si misura con
+`python3 scripts/misura_fregio.py PDF --base MAIN.pdf --check` (5 mm dal
+bordo, contrasto 4,5, niente sotto, corpo uguale a main) e il carattere con
+`python3 scripts/misura_carattere.py PDF --pagine A-B` contro gli AP. Il
+fregio è un artefatto del PDF (`pdf.artifact`) e `misura_stampa` e
+`validate_corredo` ne escludono il testo.
 
 ### Il controllo a vista, prima di consegnare
 

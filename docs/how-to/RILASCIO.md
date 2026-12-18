@@ -36,12 +36,28 @@ python3 scripts/milestone_pronte.py                          # una riga per mile
 python3 scripts/milestone_pronte.py --pronte                 # solo le versioni pronte
 python3 scripts/milestone_pronte.py --check --solo-integrita # il registro, senza lanciare i comandi
 python3 scripts/milestone_pronte.py --github                 # numeri e titoli confrontati con GitHub
+python3 scripts/milestone_pronte.py --json > /tmp/ms.json
+python3 scripts/piano_ripresa.py --milestone --stati /tmp/ms.json  # avanzamento e prontezza, e le eccezioni
 ```
 
 Una milestone è **pronta** quando tutti i criteri sono veri tranne
 `fatto-changelog`, `fatto-versione` e `fatto-tag`: quelli li rende veri la
 PR di rilascio qui sotto, e allora la milestone è **rilasciata**. Il comando
 esce 2 se il registro è rotto, 0 altrimenti, anche se niente è pronto.
+
+Un criterio può essere di tipo `piano` ([ADR-0177](../../plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)):
+`nodi-fatti`, uno per v1.2.0…v1.5.0, vero se ogni nodo del piano master con
+quel `Milestone:` è `[x]` con un Visto che ha una prova. L'elenco dei nodi sta
+solo nel piano: un nodo nuovo con quella milestone riapre il criterio, e un
+nodo che va a un'altra milestone lo chiude.
+
+`piano_ripresa.py --milestone` mette accanto due numeri che non sono la stessa
+cosa: l'avanzamento (nodi fatti su nodi della milestone) e la prontezza (criteri
+veri su criteri, letti dall'uscita di `milestone_pronte.py --json` passata con
+`--stati`). Elenca anche le eccezioni: nodi aperti su una milestone già
+rilasciata, nodi `da-collocare`, nodi senza campo. Un nodo aperto su una
+milestone rilasciata si sposta alla successiva; con `--check` il comando esce 1
+finché ce n'è uno. Il 9/12 sono R-031 e R-036, aperti su v1.1.0.
 
 Il workflow [`milestone.yml`](../../.github/workflows/milestone.yml) lo lancia
 a ogni push su main e ogni lunedì alle 06:35 UTC, e scrive l'esito nel
@@ -66,12 +82,43 @@ Il registro si aggiorna a mano, in una PR, quando:
 #    ## [1.1.0] - AAAA-MM-GG, e «Non rilasciato» resta in cima vuota.
 # 2. La versione, nello stesso commit:
 $EDITOR scripts/dmcore/__init__.py      # __version__ = "1.1.0"
-# 3. La documentazione segue la struttura: ogni cartella di primo livello e
-#    ogni modulo di 10-stand-alone/ è nel README (ADR-0173).
+# 3. Revisione della documentazione (R-080, ADR-0176), prima del tag:
+#    i numeri del README (ADR e diagrammi, skill) e le cartelle citate.
+python3 scripts/validate_docs.py --readme-adr
+python3 scripts/validate_docs.py --readme-fatti
 python3 scripts/documentazione_allineata.py --debito --check
 # 4. Verde in locale, poi la PR.
 python3 -m pytest scripts/tests -q
 ```
+
+### La revisione della documentazione
+
+Il tag non si mette su un README vecchio. La 1.1.0 è uscita dicendo
+«Pathfinder 1e per due moduli», «164 ADR» e «ventinove diagrammi» quando i
+diagrammi erano trenta, con un modulo autonomo su quattro e senza
+`10-stand-alone/`, `converters/` e `asset-esterni/` nella tabella delle
+cartelle. I tre comandi sopra coprono la parte che si conta:
+
+- `--readme-adr` confronta il numero di ADR del README con la cartella
+  `plans/adr/`;
+- `--readme-fatti` confronta i diagrammi (i blocchi mermaid di
+  `docs/explanation/ARCHITETTURA.md`) e le skill (le cartelle di `skills/` con
+  un `SKILL.md`) che il README e `docs/INDEX.md` dichiarano, in cifre o in
+  lettere da 1 a 99;
+- `documentazione_allineata.py --debito --check` boccia una cartella di primo
+  livello o un modulo autonomo che nessun documento cita.
+
+I primi due girano già nel controllo predefinito di `validate_docs.py` e con
+`--sorgenti`, quindi in CI, e il workflow Release riesegue la CI sul commit da
+taggare: un numero sbagliato ferma il rilascio. Quello che i controlli non
+vedono si legge a mano: la tabella delle cartelle del README, i moduli
+autonomi, i numeri del blocco del piano, `docs/INDEX.md`, i diagrammi, la
+roadmap e le milestone. Le frasi e le descrizioni non hanno un contatore, e
+questo resta un passo umano: è un limite dichiarato, non una promessa.
+
+Nella voce MS del rilascio (`plans/MEMORIA-STORICA.md`) si scrive la misura
+prima e dopo: quante lacune davano i tre comandi sul README com'era, quante
+dopo la correzione, e che cosa si è letto a mano.
 
 Unirla è il rilascio. Il push su main cambia `CHANGELOG.md`, e il workflow
 Release:

@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-169, ricerca: un misuratore automatico della qualità editoriale dei booklet,… | 🟡 Ricerca chiusa, nodo aperto: la guardia su `text.costs` (`widow` e `orphan` a `0%`) e il giudice VLM a coppie restano da fare; il fascicolo cieco di 40 coppi… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-030: ADR-0126 accettata con i lotti 9-12 dichiarati aperti nell'addendum (sce… | ✅ ADR-0126 accettata; lotti 9-12 prenotati, `fatto-guide` attende la conferma di Jfs |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-125: prova dei job di `piano.yml` letta dalle corse già avvenute (dispatch de… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ restano i rami di gruppo e i file di MS-0255 |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032, correzione dei rilievi post-merge della #670 (PR #680): il workflow dell… | 🟡 il passo di download del workflow non è provato su un runner reale |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-140 (con R-070): la sveglia riprende i thread fermi di qualunque età:… | Sul giro delle 18:50, main dava 5 risolvi, 0 riprendi e 0 fermo_da; la versione nuova con le letture dà 2 risolvi, 2 prosegui, 2 riprendi e 4 fermo_da, sui 19… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-004: il criterio punta alla #595 (al posto della #550, unita il 3/12) ed è so… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032:… | 🟡 testing: il passo in CI non blocca; il criterio vuole la cache SRD, e a scaricarla non è solo `ci.yml`: lo fa anche `milestone.yml` (addendum 2 di ADR-0152,… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, correzione del primo run su GitHub: `git rm --cached` rifiutava il… | Il primo run (workflow_dispatch su v1.1.0, a secco) si è fermato in `albero_allineato`: nel checkout di main l'indice temporaneo conteneva un `.github/` divers… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, il job che scrive su EarlRagnar78 a ogni release stable | Dopo la v1.1.0 non c'era stato alcun riallineamento perché il job di scrittura non esisteva: c'era solo la prova a secco. Ora il job costruisce il commit con l… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-174: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
+| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
+| 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
+| 2026-12-18 | PIANO-RIPRESA (R-287) | I booklet portano nel margine esterno la linguetta della sezione e del capitolo… | ✅ Nel tema typst `fregio-margine`: linguetta di 19 pt per il 36 % dell'altezza, a 5 mm dal bordo, con il titolo del volume ruotato e il numero del capitolo in… |
+| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-222: i nove manuali di dndtools in 404, riprovati e con la seconda fonte | Tutte e nove ancora 404 e fuori dalla sitemap. PCGen, già letto dall'estrattore dei manuali, copre sette libri (548 voci con lista, 0 senza lista nei dati) e F… |
+| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-221, primo lotto: le manovre dei Tome of Battle per nome | 219 manovre in 9 discipline: 185 con due fonti concordi (dndtools e PCGen: nome, disciplina, tipo, livello), 34 con una sola fonte dichiarata, 1 discordanza es… |
+| 2026-12-17 | PIANO-RIPRESA (R-172) | Specchietto della Collana: il click di Durik vuol dire «il bersaglio è sotto» | ✅ Scelta di Jfs del 17/12 applicata alla riga 99 dello specchietto di Hella; chiude l'ultima card dei cinque dubbi di regola. `validate_specchietti` 5/5, 0 err… |
+| 2026-12-17 | PIANO-RIPRESA (R-168) | Giudice automatico della prosa: il 14B misurato su Kaggle e scartato, nodo chiu… | ✅ Qwen3-14B nf4, v5 del kernel (16/12, circa 9 ore su due T4), 83 coppie: qualità al più 0,661 [0,534; 0,769] (diretto e cot), κ al più 0,333, coerenza fra ord… |
+| 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-030: `dm.py regole`, un ingresso unico per `verifica_scheda.py` e i due estra… | Azioni `verifica`, `estrai-classi`, `estrai-liste` che inoltrano a script e estrattori senza logica nuova; `-h` sugli estrattori stampa l'uso e non li lancia.… |
+| 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-030: `fatto-guide` della v1.2.0 confermato da Jfs | Jfs ha confermato la guida completa (scelta a+b, 17/12 15:18 UTC). Estrattori delle classi e delle liste rieseguiti con `--check` su pagine scaricate da dndtoo… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: il BAB di Nala è +9 (Bardo 8 + Spia Maestra 4), attacco +14/+9; Dara BAB… | Scelta di Jfs («Ricalcolo dalle classi»): la Spia Maestra è lo Spymaster del Complete Adventurer p. 76 (BAB +3, Tempra +1, Riflessi +4, Volontà +1 al 4°; dnd.a… |
+| 2026-12-16 | PIANO-RIPRESA (R-172) | Specchietti degli artefatti: salto obliquo ai tre quarti e tre risposte di Jfs | ✅ 05, 05b, 05c e html tornano ai tre quarti (7 punti: 7,5 m su, 15 m avanti); Durik polvere e Seme III; pegno del Topazio «fedele di Moradin»; Trinità con Coro… |
+| 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 347 voci, l'ultima MS-0347 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 472 voci, l'ultima MS-0472 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

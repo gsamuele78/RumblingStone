@@ -113,7 +113,7 @@ master** rilevanti alla sessione.
 | `ARC08-10-ESITI-E-CONTINGENZE.md` | Rami d'esito + conversione flashback→bonus (B1) | Canonico |
 | `ARC08-11-PONTE-ARRIVO.md` | Cucitura D16, passaggio pregen→PG (B2) | Canonico |
 | `ARC08-12-CRONOLOGIA-MARCH-CLOCK.md` | Cronologia Day X→19 (B6) | Canonico |
-| `ARC08-13-TESORO-WBL-AUDIT.md` | Audit tesoro/WBL 13°, handoff ARC-09 (B4) | Canonico |
+| `ARC08-13-TESORO-WBL-AUDIT.md` | Audit tesoro/WBL 14°, handoff ARC-09 (B4) | Canonico |
 | `ARC08-14-ATLANTE-IMMAGINI.md` | Classificazione immagini→scene→prompt (C3) | Canonico |
 | `ARC08-15-HANDOUTS-GIOCATORE.md` | Handout stampabili: pregen, runa, canto, mappa giocatore (C4) | Canonico |
 | `ARC08-16-CUE-SONORI.md` | Cue sonori dell'arco (apparato d'uso [ADR-0018](../plans/adr/ADR-0018-apparato-uso-obbligatorio.md) §5) | Canonico |
@@ -132,13 +132,13 @@ master** rilevanti alla sessione.
 
 ### Deprecati — non usare (banner + puntatore al master)
 
-Dal 2026-10-16 i deprecati senza contenuto proprio stanno in `_ARCHIVIO/`, con lo stub del piano di revisione e `combat_prompts_guide.md` (i prompt con cui è stato generato il sistema di massa, nessun materiale di gioco). I prompt d'immagine di `ARC08-92`, che nessun altro file aveva, sono migrati in `campaign/ai-media-prompts/09_ARC08_battaglia-hammerfist.md` §5.
+Dal 2026-10-16 i deprecati senza contenuto proprio stanno in `_ARCHIVIO/`, con lo stub del piano di revisione e `combat_prompts_guide.md` (i prompt con cui è stato generato il sistema di massa, nessun materiale di gioco). I prompt d'immagine di `ARC08-92`, che nessun altro file aveva, sono migrati in `campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md` §5.
 
 | File | Motivo | Sostituito da |
 |---|---|---|
 | `_ARCHIVIO/ARC08-90-DEPRECATO-battle-stats-maps.md` | Sottoinsieme superato dell'atlante (A8) | `Mappe/Atlante-Hammerfist-Mappe-COMPLETE.md` |
 | `_ARCHIVIO/ARC08-91-DEPRECATO-atlante-visivo-v2.md` | Generazione superata dell'atlante (A8) | idem |
-| `_ARCHIVIO/ARC08-92-DEPRECATO-atlante-visivo-v3-complete.md` | Generazione superata dell'atlante (A8); i suoi prompt d'immagine sono in `campaign/ai-media-prompts/09_ARC08_battaglia-hammerfist.md` §5 | idem |
+| `_ARCHIVIO/ARC08-92-DEPRECATO-atlante-visivo-v3-complete.md` | Generazione superata dell'atlante (A8); i suoi prompt d'immagine sono in `campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md` §5 | idem |
 | `_ARCHIVIO/ARC08-93-DEPRECATO-sessione-interrotta.md` | Stub generico fuori canone (A6) | `ARC08-01-GUIDA-DM.md` |
 | `Mappe/_ARCHIVIO/Hammerfist-Lotto-1-Ricognizione.md` | Generazione mappe superata (A8) | `Mappe/Atlante-Hammerfist-Mappe-COMPLETE.md` (+ L1-REVISED) |
 | `Mappe/_ARCHIVIO/Hammerfist-Lotto-2-Assedio.md` | Generazione mappe superata (A8) | idem (+ L2-REVISED) |
@@ -201,6 +201,6 @@ Cast già schedato altrove: `Bestiario/png/Lythiel/Lythiel.md` (Sacred Forest, E
 
 Per far ripartire questo arco con un nuovo gruppo senza perdere niente,
 vedi la procedura in `campaign/DM-CAMPAIGN-PLAYBOOK.md` (reset
-branch-per-group). Lo **stato in ingresso** dell'arco (party al 13°,
+branch-per-group). Lo **stato in ingresso** dell'arco (party al 14°,
 Hella risorta, Corona a 3 gemme, Cuore di Moradin speso) è fissato in
 `campaign/state.md` §1/§6 e va rispettato come punto di partenza.

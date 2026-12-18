@@ -129,6 +129,12 @@ jobs:
           BASE: ${{ github.base_ref || 'main' }}
         run: python scripts/eval_componenti.py --rispetto-a "origin/${BASE:-main}"
 
+      # ADR-0175: la catena composta per le richieste miste, misurata sulle
+      # catene attese del set d'oro. Informativo: stampa le catene esatte e il
+      # Jaccard medio, il tetto lo tiene scripts/tests/test_catena_agenti.py.
+      - name: Catena composta (catena_agenti.py --misura)
+        run: python scripts/catena_agenti.py --misura
+
       # Due o piu' decisioni chiuse nella stessa data vogliono l'eco nel piano (L9)
       - name: Decision echo (eco_decisioni.py --check)
         run: python scripts/eco_decisioni.py --check
@@ -167,6 +173,13 @@ jobs:
       - name: Documentazione — il debito non cresce (cricchetto, ADR-0153)
         run: python scripts/documentazione_allineata.py --debito --check
 
+      # R-081: la misura della documentazione. Il README sta sotto il tetto di
+      # righe di plans/misura-documentazione.json (cricchetto) e rimanda a
+      # roadmap e milestone; link rotti e «N ADR» sono i rilevatori di sopra,
+      # richiamati, non rifatti. Il resto si riporta e non blocca.
+      - name: Documentazione — la misura (R-081)
+        run: python scripts/misura_documentazione.py --check
+
       # ADR-0148, canale testing fino al 2026-12-04 (14 giorni e 10 run su main):
       # i rimandi «FILE §N» e «vedi §N» puntano a un titolo che esiste. La regola
       # sul «§N» senza nome è tarata sul repo del 20/11; sullo storico (tre
@@ -175,6 +188,14 @@ jobs:
       - name: Rimandi per sezione — non bloccante fino al 2026-12-04 (ADR-0148, testing)
         continue-on-error: true
         run: python scripts/verifica_rimandi.py --check
+
+      # ADR-0172, canale testing (ADR-0099): l'albero dei prompt media ha
+      # front matter validi, rimandi che esistono, un registro dei file esterni
+      # completo e un INDICE.md generato che non resta indietro. Non bloccante
+      # finché non passano 14 giorni e 10 run su main dal merge.
+      - name: Indice dei prompt media — non bloccante (ADR-0172, testing)
+        continue-on-error: true
+        run: python scripts/indice_prompt.py --check
 
       - name: Decisioni aperte al DM — l'aggregato combacia coi piani
         run: python scripts/decisioni_dm.py --check
@@ -208,6 +229,12 @@ jobs:
         run: |
           python scripts/validate_pg.py
           python scripts/render_pg.py --check
+
+      # Gli specchietti lato giocatore degli artefatti (R-172): cosa fa, cosa NON
+      # fa, che azione costa, cosa chiedere al DM. Il formato e' sempre
+      # bloccante, e con --richiedi-tutti anche uno specchietto che manca (5/5).
+      - name: Specchietti degli artefatti — formato e copertura (R-172)
+        run: python scripts/validate_specchietti.py --richiedi-tutti
 
       # 🔴 BLOCCANTE, ADR-0148, per la regola di Jfs «ciò che un controllo trova
       # si corregge e il controllo diventa cancello»: il registro dei PX torna
@@ -407,6 +434,17 @@ jobs:
         continue-on-error: true
         run: python scripts/qualita_mappe.py --solo-errori
 
+      # R-266: le mappe di Hammerfist del 372 (ARC-07) e del 1372 (ARC-08) si
+      # sovrappongono: oggetti del cortile, asse porta-statua, torre nord,
+      # atrio. Oggi 7 oggetti su 8 mancano e 3 scarti sono aperti, in attesa
+      # del lotto L2 e delle scelte di Jfs: per questo il passo non blocca.
+      # Nessuna libreria di terzi: solo il parser di render_map_svg.
+      # canale: testing dal 2026-12-16 (ADR-0099), non bloccante finche' non
+      # ha 14 giorni e 10 corse su main con zero falsi allarmi spiegati.
+      - name: Sovrapposizione 372-1372 delle mappe di Hammerfist (R-266, non bloccante)
+        continue-on-error: true
+        run: python scripts/sovrapposizione_372_1372.py --strict
+
       # D23 di RESA-ASSET: la resa delle mappe si misura simbolo per simbolo e
       # terreno per terreno, e nessuna misura peggiora oltre il 5% rispetto a
       # scripts/scheda-resa.json senza che la scheda sia stata riscritta (e
@@ -430,6 +468,7 @@ jobs:
           python scripts/import_ultraclear.py --help > /dev/null
           python scripts/collaudo_mappe.py --help > /dev/null
           python scripts/qualita_mappe.py --help > /dev/null
+          python scripts/sovrapposizione_372_1372.py --help > /dev/null
           python scripts/update_xp.py --check > /dev/null
           python scripts/hype_homebrew.py --help > /dev/null
           python scripts/dm_dossier.py --help > /dev/null
@@ -822,6 +861,17 @@ jobs:
           python scripts/misura_distanza_pagine.py --volume --tutti --check | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      # R-287, ADR-0184, canale TESTING: la linguetta del margine esterno sta dentro
+      # l'area stampabile (5 mm), non copre il testo, non ha niente sotto e il suo
+      # testo ha contrasto 4,5. Il confronto con main (`--base`) si fa a mano.
+      - name: Il fregio del margine, misurato (R-287, testing, non bloccante)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          M="07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/ARC07-NOTTE-E-ALBA-GIOCATORI"
+          python scripts/export_booklet_typst.py "$M.manifest.json"
+          python scripts/misura_fregio.py "$M-STAMPA.pdf" --check | tee -a "$GITHUB_STEP_SUMMARY"
+
       # R-161: varianti_stampa compila il booklet tre volte e le misura. Lo
       # girano qui, dove typst e pymupdf ci sono, con un booklet vero.
       - name: Varianti di stampa compilate e misurate (testing, non bloccante)
@@ -963,6 +1013,17 @@ jobs:
         continue-on-error: true
         run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
 
+      # R-183 (testing, ADR-0171): gli .sh con i comandi di sistema finti si provano
+      # con bats-core, standard di fatto per gli script shell. Versione fissata,
+      # installata con npm fuori dall'albero (nessuna dipendenza nuova a runtime).
+      - name: bats-core 1.13.0 (versione fissata)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bats" bats@1.13.0
+          echo "$RUNNER_TEMP/bats/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Gli .sh del livello T partono con i comandi finti (bats)
+        run: bats --print-output-on-failure scripts/tests/bats/sh_con_finti.bats
+
       # Script che i test lasciavano sotto il 40% e nessun workflow lanciava.
       - name: Script eseguiti con argomenti veri
         run: |
@@ -973,6 +1034,26 @@ jobs:
             -o "$RUNNER_TEMP/skills-compresse" --measure > /dev/null
           python scripts/migliora_prosa.py dataset > /dev/null
           python scripts/migliora_prosa.py modello > /dev/null
+
+      # R-185: i verificatori che nessun workflow lanciava (tools_manifest --ci).
+      # Ognuno è lanciato col suo --check vero; una misura che esce 0 senza
+      # misurare niente (clone shallow, tessere non ancora fatte) non conta.
+      - name: Verificatori con --check lanciati davvero (R-185)
+        run: |
+          python scripts/azzera_partita.py --check > /dev/null
+          python scripts/build_emoji_noto.py --check
+          python scripts/build_texture_cc0.py --check
+          python scripts/claudeignore_deny.py --check
+          python scripts/misura_box_telecomando.py --check > /dev/null
+          python scripts/provenienza_immagini.py --check
+          python scripts/regole_claude.py --check
+          python scripts/state_apply.py --check --no-guard > /dev/null
+          python scripts/voto_scrittura.py --check
+          python scripts/raccogli_casi_agenti.py --check
+          python scripts/fase1.py --check scripts/tools_manifest.py > /dev/null
+          python scripts/contatore_token.py stato > /dev/null
+          mkdir -p "$RUNNER_TEMP/coda-vuota"
+          python scripts/memoria_coda.py --check "$RUNNER_TEMP/coda-vuota"
 
       - name: Test fuori da scripts/tests (esperimento degli scontri epici)
         run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
@@ -1005,6 +1086,10 @@ jobs:
       - name: Regole di ogni scheda (verifica_scheda)
         if: always()
         run: python scripts/verifica_scheda.py Bestiario --check
+
+      - name: Registro delle forme ibride (motore_scheda, ADR-0126 D-B-ter)
+        if: always()
+        run: python scripts/motore_scheda.py
 
   build:
     name: Build skill packages
