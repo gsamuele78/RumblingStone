@@ -3,7 +3,7 @@
 **Stato**: accettata (2026-12-18)
 **Data**: 2026-12-18
 **Decisione-fonte**: Jfs, 2026-12-18: il criterio «preferisco il layout che migliora la leggibilità», il voto cieco del fascicolo 3 e la card delle 17:31 che sceglie il default «corpo 10,8 + box in tondo»
-**Rapporti**: nodo R-169 di `plans/PIANO-RIPRESA-ORCHESTRATA.md`; prove e misure in `plans/esperimenti/giudice-impaginazione-2026-12-05/RICERCA.md` §6-§7 e in MS-0472; il voto cieco è quello di [ADR-0093](ADR-0093-la-prosa-migliora-se-la-sceglie-il-dm-alla-cieca.md); tocca `scripts/misura_stampa.py`, `scripts/varianti_stampa.py` e `scripts/typst/tema-rumblingstone.typ`; porta a 10,8 pt il corpo che [ADR-0122](ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md) teneva a 10,2; si somma a [ADR-0184](ADR-0184-il-booklet-ha-un-fregio-nel-margine-esterno.md) (fregio e misura del carattere) e [ADR-0185](ADR-0185-le-tabelle-larghe-stanno-a-tutta-pagina.md) (tabelle).
+**Rapporti**: nodo R-169 di `plans/PIANO-RIPRESA-ORCHESTRATA.md`; prove e misure in `plans/esperimenti/giudice-impaginazione-2026-12-05/RICERCA.md` §6-§7 e in MS-0473; il voto cieco è quello di [ADR-0093](ADR-0093-la-prosa-migliora-se-la-sceglie-il-dm-alla-cieca.md); tocca `scripts/misura_stampa.py`, `scripts/varianti_stampa.py` e `scripts/typst/tema-rumblingstone.typ`; porta a 10,8 pt il corpo che [ADR-0122](ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md) teneva a 10,2; si somma a [ADR-0184](ADR-0184-il-booklet-ha-un-fregio-nel-margine-esterno.md) (fregio e misura del carattere) e [ADR-0185](ADR-0185-le-tabelle-larghe-stanno-a-tutta-pagina.md) (tabelle).
 
 ## Contesto
 
