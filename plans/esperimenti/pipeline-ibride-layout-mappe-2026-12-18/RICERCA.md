@@ -55,21 +55,48 @@ Fonti lette, con quello che dicono e quello che non dicono.
 
 Non diversi dalle scelte già prese: nessuna di queste sostituisce il voto cieco di Jfs, che resta il giudizio finale (ADR-0093).
 
-## 4. Le prove proposte
+## 4. Le prove proposte, con la distanza dagli AP che ciascuna dovrebbe ridurre
 
-Una card con la consigliata per ciascuna. Ogni prova usa lo standard di fatto come base, si misura contro main e contro gli AP, e si scarta se non supera lo spread.
+**Partenza misurata il 18/12** su main `c2d9f66f`, con `python3 scripts/misura_distanza_pagine.py --volume --manifest …ARC07-NOTTE-E-ALBA-BOOKLET.manifest.json` (179 pagine). Soglie di `docs/audit/volume-booklet.json`, prese dal minimo fra *Burnt Offerings* (BO) e l'estratto di *Red Hand of Doom* (RHoD).
 
-### P1 · L2: l'embedding riconosce la pagina peggiorata?
-**Fase 1, assessment.** Le 20 coppie a verità nota di R-169 con la chiave. **Fase 2, sviluppo.** Estrarre i vettori con un modello aperto (DINOv2, Apache 2.0, da verificare alla fonte) e confrontare la distanza dalla pagina buona. **Fase 3, validazione.** Passa se riconosce la pagina peggiorata in almeno 16 su 20, come la soglia di R-169, e se non sceglie per posizione. Costo: minuti di CPU. Se fallisce si scrive e si chiude.
+| Misura | Noi oggi | Soglia AP | BO | RHoD |
+|---|---|---|---|---|
+| S1 capitoli con introduzione | 2 su 8 | 8 su 8 | 4 su 4 | sì |
+| S2 codici del testo sulla mappa | 7 su 7 | 0,96 | 0,967 | 9 su 9 |
+| S3 mappa entro una pagina dal testo | **0%** | 0,54 | 0,545 | 1,0 |
+| S3 per nome (scheda o mappa) | 10% | non fissata | | |
+| S4 appendice regione e PNG | 0 su 4 | sì | sì | n.m. |
+| S5 PNG con ritratto accanto alla scheda | 6 su 6 | 0,53 | 8 su 15 | n.m. |
 
-### P2 · L1: ricerca di varianti di struttura su un capitolo
-**Fase 1.** Scegliere un capitolo con difetti misurati (distanza in pagine di S3, schede spezzate). **Fase 2.** Una decina di varianti del posto di mappe e riquadri e delle interruzioni, costo = somma pesata di S1-S5 e `misura_stampa`, con vincoli duri (0 schede spezzate, 0 fuori margine). **Fase 3.** Si tiene solo se batte main oltre lo spread e passa il voto cieco; il rischio dichiarato è che il costo premi ciò che misura e non ciò che piace. Va dopo il fascicolo cieco di R-169 e senza toccare la struttura che R-225 sta cambiando: serve l'accordo dei due thread.
+Dall'ultima lettura di `docs/audit/stampa-booklet.json`: pagine con immagine 0,043 (una su dieci: 0,117), quota di parole ripetute 0,126 contro 0,004-0,011 degli AP (in parte voluta: schede e mappe in appendice). I rilevatori d'aspetto di R-169: 14 su 20 da soli, 18 su 20 con l'8B a spareggio (Wilson 0,70), su soglia 16.
 
-### P3 · L3: confronto con i modelli Typst della community
-**Fase 1.** Aprire i pacchetti elencati e leggere le licenze. **Fase 2.** Tabella di cosa fanno per statblock, barre laterali, capolettera, riquadri. **Fase 3.** Si prende una soluzione solo se la nostra la perde alla misura; altrimenti resta una nota nell'ADR.
+I guadagni sono **stime mie**, non misure: le segno così e le sostituisce la prova.
 
-### P4 · M1: hero map da pianta con ControlNet e gate di fedeltà
-**Fase 1.** Una mappa chiave (per esempio il campo dei Cristalli, 30 m × 12 m, o una delle tavole ARC-08). **Fase 2.** `render_map_blender --profondita`, poi pittura con SDXL o SD1.5 + ControlNet depth/lineart su Kaggle o ZeroGPU (niente servizi a carta di credito). N varianti per seme. Gate: la maschera dei muri e delle porte estratta dall'immagine dipinta contro quella del contratto JSON (IoU delle celle di muro; da scrivere). **Fase 3.** Passa se IoU alta e nessun oggetto in posizione assurda (regola di Jfs del 16/12 sulle mappe ARC-08), e se il voto cieco preferisce la dipinta alla pergamena e al riferimento Canva/Gemini. FLUX 3 Klein non ha ControlNet ufficiale al 14/12: la scelta del modello è della card.
+### P1 · Embedding visivi (L2)
+- **Distanza da ridurre**: l'aspetto della pagina (margini, interlinea, titoli, riquadri, fiumi). Oggi non c'è nessuna distanza dagli AP su queste dimensioni, solo sei rilevatori a 14 su 20.
+- **Partenza**: 14/20 (rilevatori soli), 18/20 con l'8B.
+- **Guadagno atteso (stima)**: la prova non avvicina le pagine agli AP; produce il primo metro continuo, utilizzabile per le altre. Probabilità che regga: 30-40%, perché le AP hanno cornici e carta texturata che già hanno rotto i rilevatori a pixel.
+- **Come si misura**: le 20 coppie a verità nota di R-169 con la chiave; passa a 16 su 20, inversioni di posizione sotto il 10%, e un secondo giro con ordine invertito. Costo: CPU, minuti.
+- **Se fallisce**: si scrive il risultato e si chiude, come il giudice VLM.
+
+### P2 · Varianti di struttura su un capitolo (L1)
+- **Distanza da ridurre**: S3, la mappa a più di una pagina dal testo che la usa: 0% contro soglia 54% (BO 54,5%, RHoD 100%). Non muove S1 (2/8) né S4 (0/4): sono contenuto e vanno a R-225.
+- **Partenza**: S3 0%, S3 per nome 10%, 179 pagine.
+- **Guadagno atteso (stima)**: su un capitolo con 8-12 mappe e schede, da 0% a 30-50% entro una pagina; la soglia 54% non è garantita, perché il nostro corpo tiene ogni mappa una volta e le copie vanno in appendice (scelta di Jfs del 10/11). Rischio noto: la prova 1 del 10/11 spezzava tre schede; qui è vincolo duro, zero.
+- **Come si misura**: stesso comando di sopra e `misura_stampa` prima e dopo sullo stesso capitolo; vincoli duri 0 schede spezzate, 0 fuori margine, 0 rimandi sbagliati; poi il tuo voto cieco su coppie con lo stesso testo. Si tiene solo se S3 sale oltre lo spread fra varianti e il cieco non peggiora.
+- **Ordine**: dopo il fascicolo cieco di R-169, d'accordo con R-225 per non toccare la stessa struttura.
+
+### P3 · Confronto coi modelli Typst della community (L3)
+- **Distanza da ridurre**: le dimensioni che gli AP hanno e noi non misuriamo (blocco statistiche, barre laterali, capolettera, tabelle in colonna). Per ora non esiste un numero: S5 è 6/6 e le schede spezzate 0.
+- **Guadagno atteso (stima)**: zero sui numeri di oggi. Il valore è trovare dimensioni mancanti: stima 60% di trovarne almeno una da trasformare in misura con soglia presa da RHoD.
+- **Come si misura**: tabella soluzione per soluzione (pacchetto, licenza letta alla fonte, cosa fa meglio di noi), poi ogni differenza che si può contare diventa una misura nuova in prova. Niente si adotta senza il motivo nell'ADR.
+- **Costo**: una lettura; i pacchetti si aprono da una rete che raggiunge typst.app.
+
+### P4 · Hero map con ControlNet e gate di fedeltà (M1)
+- **Distanza da ridurre**: da planimetria a illustrazione, come le mappe di Schley in RHoD. Oggi non c'è nessuna misura visiva di distanza dagli AP, e la hero map non è mai stata provata. La pergamena parte da: scritte sotto 7 pt 0, filtri raster 0, voto medio di qualità 88 (22/10).
+- **Guadagno atteso (stima)**: il guadagno non è misurabile prima della prova; i criteri sono questi. Fedeltà dei muri (IoU delle celle di muro, da scrivere): da calibrare su tre mappe, obiettivo di partenza 0,95. Nessun oggetto in posizione assurda (regola del 16/12). Voto cieco: la dipinta preferita alla pergamena in almeno 12 confronti su 20 (Wilson sopra 0,6, come per R-169). Probabilità di passare tutto alla prima: 25-35%, per il rischio di muri spostati.
+- **Come si misura**: una mappa chiave, N semi, scarto per IoU, poi il tuo cieco contro pergamena e riferimento Canva o Gemini. Su Kaggle o ZeroGPU, niente carta di credito.
+- **Modello**: SDXL o SD1.5 con ControlNet; FLUX 3 Klein non ha un ControlNet ufficiale (14/12) e la guida i2i nelle immagini di R-050 è risultata neutra o peggiore.
 
 ## 5. Bozza di ADR
 
