@@ -4975,8 +4975,7 @@
       "stability": "beta",
       "stdlib_only": false,
       "external_deps": [
-        "pymupdf",
-        "numpy"
+        "pymupdf"
       ],
       "external_bins": [],
       "args": [

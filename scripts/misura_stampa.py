@@ -214,6 +214,8 @@ def _zona_senza_fregio(pagina):
     (il nome della sezione, il numero del capitolo) non è testo della pagina, e non conta né
     come fuori margine né come parola ripetuta."""
     import pymupdf
+    if not hasattr(pagina, "get_drawings"):
+        return None     # una pagina finta (i test) non ha disegni, quindi nemmeno linguetta
     rc = _fregio(pagina)
     if rc is None:
         return None
@@ -380,7 +382,8 @@ def parole_ripetute(doc, passo: int = PASSO_RIPETUTO) -> tuple[int, int, list[tu
     # Le righe in testa e in coda che tornano uguali su un'altra pagina sono
     # testatine e piè di pagina: fuori prima di contare, anche nei capitoli
     # corti, dove il conto delle pagine non le riconosce.
-    pagine = [pagina.get_text(clip=_zona_senza_fregio(pagina)).replace("\xad", "").split("\n") for pagina in doc]
+    pagine = [(pagina.get_text(clip=z) if (z := _zona_senza_fregio(pagina)) is not None else pagina.get_text())
+              .replace("\xad", "").split("\n") for pagina in doc]
     bordo: dict[str, int] = {}
     for righe in pagine:
         for r in {x.strip() for x in righe[:RIGHE_DI_BORDO] + righe[-RIGHE_DI_BORDO:]}:
