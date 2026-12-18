@@ -194,3 +194,32 @@ Jfs ha guardato la dipinta contro la pianta in bianco e nero e preferisce nettam
 **Conseguenze.** Si paga un kernel per lotto, il gate sulla posizione degli oggetti e lo strato di griglia nel renderer. Si ottiene un fondo dipinto per le mappe che Jfs sceglie, con la griglia di gioco sempre esatta.
 
 **Prima di scrivere codice:** un ADR con il numero prenotato, una card a Jfs sul primo lotto di mappe e, per il renderer, la catena `cartografo` poi `sviluppatore`.
+
+## 13. Distanza della dipinta con griglia dalle mappe degli AP (18/12, dopo il voto di Jfs)
+
+Jfs chiede di valutare la mappa dipinta contro quelle di Paizo e Wizards con criteri oggettivi dove si può. Lo script è `misura_mappa_ap.py`, uguale per tutte le immagini: 768 px di larghezza, finestra interna all'84 %, solo pixel. Campione: cinque mappe d'interno, tre di Red Hand of Doom (pp. 75, 106 e 111 del PDF intero: Ghostlord's Lair, Fane of Tiamat alto e basso) e due di Burnt Offerings (pp. 44 e 52, Thistletop livelli 1 e 2), a 200 dpi, ritagliate a vista (i PDF restano in `/mnt`, nel repo solo i numeri). Nostra: Stanza della Corona, scala 1,0 seme 0, senza e con la griglia da 1,5 m di `griglia_su_dipinta.py`.
+
+| Misura | RHoD (3) | BO (2) | Nostra dipinta | Nostra con griglia |
+|---|---|---|---|---|
+| Saturazione media | 0,10-0,14 | 0,28-0,48 | 0,36 | 0,36 |
+| Valore medio | 0,65-0,77 | 0,49-0,53 | 0,52 | 0,51 |
+| Contrasto RMS della luminanza | 0,20-0,22 | 0,17-0,19 | 0,10 | 0,13 |
+| Colori che coprono il 90 % | 56-92 | 66-87 | 35 | 38 |
+| Densità dei bordi (Canny) | 0,09-0,15 | 0,08 | 0,021 | 0,057 (la griglia conta) |
+| Separazione muro/pavimento (Otsu, celle da 24 px) | 0,21-0,25 | 0,21-0,25 | 0,13 | 0,13 |
+| Forza della griglia (autocorrelazione del profilo di gradiente) | 0,49-0,60 | 0,47-0,57 | 0,43-0,69 | 0,82-0,83 |
+| Contrasto WCAG linee-centro delle caselle | 1,02-1,10 | 1,01-1,04 | 1,04 | 1,17 |
+
+**Dove siamo vicini.** Saturazione e luminosità stanno nell'intervallo di Burnt Offerings. La griglia disegnata dal JSON è più riconoscibile di quelle degli AP (0,82 contro 0,47-0,60): il rilevatore, senza sapere il periodo, la trova a 77 e 76 px, cioè a 10 caselle, che è la verità. Le griglie degli AP sono sottili e quasi dello stesso tono del pavimento (contrasto WCAG 1,01-1,10), la nostra arriva a 1,17: più visibile, ma ancora poco per «ben distinguibile» come chiede Jfs, e la misura la sottostima perché il doppio tratto scuro e chiaro si media.
+
+**Dove siamo lontani.** Contrasto di tono (0,10-0,13 contro 0,17-0,22), numero di colori (35-38 contro 56-92), densità di dettaglio (0,021 contro 0,08-0,15, da 4 a 7 volte meno) e separazione fra muro e pavimento (0,13 contro 0,21-0,25). Una lettura onesta è che la dipinta è più piatta e più semplice degli AP, anche se a Jfs piace di più della pianta in bianco e nero. Questo non dice che sia peggiore: dice che la distanza dagli AP su queste misure non è chiusa.
+
+**Cosa non si può misurare o non è confrontabile.**
+- *Dimensione della casella in stampa:* le caselle degli AP sono di 5,2-5,5 mm sulla pagina, calcolate dal periodo a 200 dpi; la nostra dipende da come si impagina (10 caselle in 170 mm sono 17 mm). Non è una distanza: è una scelta di impaginazione, e le mappe degli AP coprono aree di circa 27 caselle di larghezza contro le nostre 10.
+- *Scala, bussola e chiavi d'area:* gli AP hanno «One square = 5 feet» (RHoD) e «One Square = 5 ft» (BO, in piccolo), la bussola e i numeri delle stanze. La dipinta non ha niente di tutto questo, a vista. Le chiavi d'area si possono sovrapporre dal JSON come la griglia (stesso principio di ADR-0185); la misura di S2 resta quella del volume.
+- *Chiarezza di muri e porte:* la separazione di Otsu è un indicatore grezzo, non misura lo spessore del tratto né le porte. Il gate sulla posizione degli oggetti (ADR-0185) non è ancora scritto.
+- *Risoluzione:* la nostra è 768×992 px, gli AP a 200 dpi sono 1300-1700 px di lato nel ritaglio; ingrandita in stampa è più morbida. Non misurata.
+- *Campione:* cinque mappe di AP ritagliate a vista, tutte d'interno, e una sola nostra; la finestra interna include etichette e ombre; la griglia dell'RHoD-106 è stata letta a un periodo che potrebbe essere un multiplo (43 px contro 24 delle altre). I numeri sono ordini di grandezza, non spread.
+- *Bellezza:* nessuna misura. Dopo R-169 un giudice automatico dell'aspetto non regge: decide il voto cieco di Jfs, che qui ha già detto di preferire la dipinta alla pianta.
+
+**Prossimo passo, se Jfs lo vuole:** una variante con più dettaglio e più contrasto di tono (guida più forte, più passi, o un passaggio di nitidezza e di contrasto locale), da confrontare con questa sulle stesse cinque misure e poi alla cieca. Costa un secondo invio Kaggle, dopo le 18:21 UTC.
