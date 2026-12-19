@@ -126,5 +126,75 @@
   "ordine_mescolato": "seme 18",
   "strati": "strati_da_mappa.py stile marcata, tratti scalati con K = larghezza/768",
   "misure": "RICERCA §15"
+ },
+ "standard_mappe_dipinte": {
+  "scelto_da": "Jfs, 19/12 06:58 UTC: «usa tutto quello che è servito per fare la parte sx e mettiamola come standard»",
+  "pittura": "v3_1024, ControlNet 0,6, seme 0 (la B del voto cieco del 18/12)",
+  "post_elaborazione": "post_contrasto_locale.py SRC DST forte (CLAHE clip 2,5 8x8 su L di Lab, unsharp 1,6/-0,6 sigma 2)",
+  "strati": "strati_da_mappa.py DIPINTA MASTER USCITA marcata (griglia bianca marcata, contorno muri, coordinate, 5 chiavi, scala, bussola); i muri restano quelli dipinti",
+  "misure_contro_5_ap": {
+   "saturazione": 0.357,
+   "valore": 0.515,
+   "rms": 0.232,
+   "colori_90": 93,
+   "bordi": 0.269,
+   "otsu": 0.152,
+   "distanza_somma_scarti_normalizzati": 1.36,
+   "metriche_dentro_su_6": 2
+  },
+  "scarto_dichiarato": "bordi 0,269 contro 0,08-0,15 e RMS 0,232 contro 0,17-0,22: grana del filtro; Otsu 0,152 contro 0,21-0,25. Le immagini nostre restano un po' più brillanti degli AP, per scelta di Jfs",
+  "provati_e_non_adottati": {
+   "filtro_morbido": {
+    "parametri": "bilaterale (7,25,5) poi CLAHE clip 1,5, niente unsharp (post_contrasto_locale.py morbido)",
+    "misure": [
+     0.352,
+     0.493,
+     0.183,
+     68,
+     0.181,
+     0.136
+    ],
+    "distanza": 0.59
+   },
+   "attenuazione_grana": {
+    "parametri": "filtro forte poi bilaterale (9, 90, 7) tre volte",
+    "pittura_sola": [
+     0.34,
+     0.524,
+     0.185,
+     77,
+     0.15,
+     0.152
+    ],
+    "con_strati_e_muri": [
+     0.346,
+     0.511,
+     0.212,
+     78,
+     0.183,
+     0.159
+    ],
+    "distanza": 0.51,
+    "nota": "si perde nitidezza, Jfs preferisce a vista la forte"
+   },
+   "muri_in_texture": {
+    "parametri": "strati_da_mappa.py ... marcata muri[:ALFA], tessera CC0 castle_brick_07 (scripts/texture-cc0) sulle 14 celle muro del JSON",
+    "delta_muro_pavimento_con_maschera_JSON": {
+     "luminosita": [
+      0.083,
+      0.132
+     ],
+     "bordi": [
+      0.005,
+      0.028
+     ],
+     "grana": [
+      0.023,
+      0.067
+     ]
+    },
+    "nota": "opzione: il mattone a piena opacità copre i muri dipinti, che a vista sono migliori"
+   }
+  }
  }
 }

@@ -326,3 +326,24 @@ Jfs sceglie su card la griglia di un colore che non sta nella pittura. `strati_d
 Lettura: la marcata aveva già un contrasto di luminanza di 3,09 con il pavimento, quindi la lettura «la griglia si distingue meno sulla B» dei §14-15 era in parte un artefatto dello stimatore. La differenza reale è di colore: il ciano è più lontano dal pavimento (ΔE 36,8 contro 28,0) e da qualunque tinta della pittura, ma ha meno contrasto di luminanza (2,35 contro 3,09). Il ciano non somiglia ai giunti né a nulla di dipinto; il prezzo è che si stacca dall'aspetto degli AP, che hanno griglie quasi dello stesso tono del pavimento. Misure della pittura e degli strati restano quelle del §15 (contrasto RMS 0,221, colori 103, bordi 0,267, separazione 0,146 con la griglia ciano: lo strato non le sposta).
 
 Le tre opzioni di griglia (marcata, ciano, AP) restano nello script. Quale sia lo stile predefinito della B lo decide Jfs a vista.
+
+## 17. Standard scelto, filtro morbido, muri in texture (19/12)
+
+Jfs il 19/12 (06:58 UTC): la versione di sinistra, cioè la B con filtro forte, strati e griglia bianca marcata, diventa lo standard delle mappe dipinte, «un pochino più brillanti» degli AP. I parametri stanno in `PARAMETRI-P4.json` alla chiave `standard_mappe_dipinte`; il flusso in `skills/rumblingstone-mapmaking/references/hero-map-comfyui.md`.
+
+Prove fatte il 19/12 sulla stessa pittura (B, scala 0,6, seme 0), misurate contro le cinque pagine AP (stesso metodo dei §13-16). Come «distanza» uso una somma che ho inventato: per ognuna delle sei metriche (saturazione, valore, RMS, colori, bordi, Otsu) lo scarto dall'intervallo AP diviso il centro dell'intervallo. Vale solo per confrontare queste varianti fra loro.
+
+| Variante | Saturazione | Valore | RMS | Colori | Bordi | Otsu | Distanza | Dentro su 6 |
+|---|---|---|---|---|---|---|---|---|
+| Intervallo AP | 0,10-0,48 | 0,49-0,77 | 0,17-0,22 | 56-92 | 0,08-0,15 | 0,21-0,25 | | |
+| Pittura v2, senza strati | 0,355 | 0,519 | 0,096 | 35 | 0,021 | 0,134 | 1,51 | 2 |
+| **Standard: forte + strati** | 0,357 | 0,515 | 0,232 | 93 | 0,269 | 0,152 | 1,36 | 2 |
+| Forte + strati + muri in mattone | 0,360 | 0,507 | 0,231 | 88 | 0,257 | 0,169 | 1,17 | 3 |
+| Morbido + strati | 0,352 | 0,493 | 0,183 | 68 | 0,181 | 0,136 | 0,59 | 4 |
+| Forte, grana attenuata, strati e muri al 45 % | 0,346 | 0,511 | 0,212 | 78 | 0,183 | 0,159 | 0,51 | 4 |
+
+Lettura. La distanza dagli AP scende solo davvero se si toglie la grana, e il prezzo si vede: la versione attenuata è più morbida e meno nitida. A vista Jfs preferisce la forte, e questo resta il metro d'aspetto (ADR-0093). Il residuo dello standard è dichiarato: bordi 0,269 contro un massimo AP di 0,15, RMS 0,232 contro 0,22, separazione 0,152 contro 0,21. Nessuna delle varianti raggiunge la separazione degli AP.
+
+**Muri e pavimento.** La separazione di Otsu non sa dove sono i muri. Con la maschera esatta del JSON (14 celle muro, righe 01-02, contro 116 di pavimento) la differenza fra muro e pavimento nella pittura sola è di luminosità 0,083, bordi 0,005, grana 0,023: quasi solo tono. Le due texture che si vedono nella pittura (lastre grigio-blu a destra e a sinistra, giallastre al centro) sono tutte pavimento. Con lo strato `muri` (tessera CC0 `castle_brick_07`, `scripts/texture-cc0`) salgono a 0,192, 0,032 e 0,120 a piena opacità, e a 0,132, 0,028 e 0,067 con il 45 % sul dipinto. La tessera rossa a piena opacità copre i muri dipinti, che a vista sono migliori: lo strato resta un'opzione, non lo standard. Non ho misurato la stessa differenza sulle pagine AP.
+
+`misura_muri_pavimento.py` calcola queste differenze. Scarti: una sola mappa, un solo voto cieco a quattro più i confronti a due di Jfs, filtri scelti guardando le stesse metriche con cui si valutano (rischio di taratura dichiarato).
