@@ -95,7 +95,64 @@ class SottosistemiResiduiTob(unittest.TestCase):
         # sottosistemi che questo giro non copre: restano scritti, non inventati
         non = self.d["non_coperti"]
         nomi = {x["sottosistema"] for x in non}
-        self.assertEqual(nomi, {"truename", "patto", "ombra", "incarnum", "poteri_psionici_per_nome"})
+        self.assertEqual(nomi, {"truename", "patto", "incarnum", "poteri_psionici_per_nome"})
+
+
+class SottosistemiResiduiOmbra(unittest.TestCase):
+    """Magia delle ombre del Tome of Magic: misteri per nome, categoria, percorso e livello (R-221 lotto 3)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = tomllib.loads(DATI.read_text(encoding="utf-8"))
+        cls.o = cls.d["ombra"]
+        cls.m = cls.o["misteri"]
+
+    def test_ombra_solo_nomi_numeri_e_fonti(self):
+        for v in self.m:
+            self.assertLessEqual(set(v), {"nome", "categoria", "percorso", "livello", "fonti"}, v.get("nome"))
+            self.assertNotIn("desc", v)
+            self.assertTrue(set(v["fonti"]) <= FONTI_AMMESSE and v["fonti"], v["nome"])
+
+    def test_ombra_i_conti_tornano_e_i_nomi_sono_unici(self):
+        conti = self.o["conti"]
+        self.assertEqual(conti["voci"], len(self.m))
+        self.assertEqual(conti["con_due_fonti"], sum(1 for v in self.m if len(v["fonti"]) == 2))
+        self.assertEqual(conti["con_due_fonti"] + conti["con_una_fonte"], conti["voci"])
+        nomi = [v["nome"] for v in self.m]
+        self.assertEqual(len(nomi), len(set(nomi)))
+
+    def test_ombra_categorie_e_percorsi_del_libro(self):
+        # 9 fondamentali, 7 percorsi da apprendista e 7 da iniziato di 3 misteri, 6 percorsi da maestro
+        per_cat = {}
+        for v in self.m:
+            per_cat.setdefault(v["categoria"], []).append(v)
+        self.assertEqual({c: len(x) for c, x in per_cat.items()},
+                         {"fondamentale": 9, "apprendista": 21, "iniziato": 21, "maestro": 18})
+        livelli = {"fondamentale": {0}, "apprendista": {1, 2, 3}, "iniziato": {4, 5, 6}, "maestro": {7, 8, 9}}
+        for c, voci in per_cat.items():
+            self.assertEqual({v["livello"] for v in voci}, livelli[c], c)
+        for c in ("apprendista", "iniziato", "maestro"):
+            percorsi = {}
+            for v in per_cat[c]:
+                percorsi.setdefault(v["percorso"], []).append(v["livello"])
+            for nome, lv in percorsi.items():
+                self.assertEqual(len(lv), 3, nome)
+        self.assertEqual({v["percorso"] for v in per_cat["fondamentale"]}, {""})
+
+    def test_ombra_ancore_note(self):
+        per_nome = {v["nome"]: v for v in self.m}
+        v = per_nome["Steel Shadows"]
+        self.assertEqual((v["categoria"], v["percorso"], v["livello"]), ("apprendista", "Cloak of Shadows", 1))
+        self.assertEqual(set(v["fonti"]), FONTI_AMMESSE)
+        v = per_nome["Shadow Evocation, Greater"]  # nome con virgola: resta intero
+        self.assertEqual((v["categoria"], v["livello"]), ("iniziato", 6))
+        self.assertEqual(per_nome["Shadow Time"]["livello"], 9)
+        self.assertIn("Arrow of Dusk", per_nome)  # il primo fondamentale non si perde
+
+    def test_ombra_tutti_riscontrati_su_due_fonti(self):
+        # il confronto per nome non lascia nessuna voce a una fonte sola: se cambia, va dichiarato
+        self.assertEqual(self.o["conti"]["con_una_fonte"], 0)
+        self.assertEqual({tuple(v["fonti"]) for v in self.m}, {("dndtools", "pcgen")})
 
 
 if __name__ == "__main__":
