@@ -376,7 +376,10 @@ CLASSI_INCARNUM = ("Incarnate", "Soulborn", "Totemist")
 CHAKRA_ATTESI = {"Arms", "Brow", "Crown", "Feet", "Hands", "Heart", "Shoulders", "Soul", "Throat", "Totem", "Waist"}
 
 
-def soulmeld_pcgen(percorso: Path) -> list:
+ATTESI_SOULMELD = {"Incarnate": 47, "Soulborn": 32, "Totemist": 38}
+
+
+def soulmeld_pcgen(percorso: Path, attesi: dict = ATTESI_SOULMELD) -> list:
     """Soulmeld del Magic of Incarnum da PCGen (moi_abilities.lst): una voce per coppia (classe, nome), con le chakra.
     Si leggono solo le voci base (TYPE che inizia con SpecialQuality.Soulmeld.): le varianti «(Feet)» e «(Unbound)» sono
     gli stessi soulmeld già legati o liberi e non sono voci a sé. PCGen dà a volte più chakra per lo stesso soulmeld e
@@ -394,6 +397,9 @@ def soulmeld_pcgen(percorso: Path) -> list:
         if chiave in voci:
             raise SystemExit(f"soulmeld duplicato in PCGen: {chiave}")
         voci[chiave] = chakre
+    conti = {c: sum(1 for (cl, _) in voci if cl == c) for c in CLASSI_INCARNUM}
+    if conti != attesi:  # fonte unica: un .lst incompleto non passa in silenzio (rilievo Codex sulla #958)
+        raise SystemExit(f"soulmeld: conti attesi {attesi}, trovati {conti}")
     return [{"nome": n, "classe": c, "chakre": ch} for (c, n), ch in sorted(voci.items(), key=lambda kv: (kv[0][1], kv[0][0]))]
 
 

@@ -326,6 +326,9 @@ class SottosistemiResiduiTruename(unittest.TestCase):
         self.assertIn("conti attesi", str(r.exception))
 
 
+UNO_INCARNATE = {"Incarnate": 1, "Soulborn": 0, "Totemist": 0}
+
+
 class SottosistemiResiduiIncarnum(unittest.TestCase):
     """Incarnum, i soulmeld del Magic of Incarnum: nome, classe, chakra, fonte unica dichiarata (R-221 lotto 6)."""
 
@@ -375,13 +378,24 @@ class SottosistemiResiduiIncarnum(unittest.TestCase):
         with tempfile.TemporaryDirectory() as cartella:
             f = Path(cartella) / "m.lst"
             f.write_text(base, encoding="utf-8")
-            self.assertEqual(_estrattore().soulmeld_pcgen(f), [{"nome": "Boots", "classe": "Incarnate", "chakre": ["Feet"]}])
+            self.assertEqual(_estrattore().soulmeld_pcgen(f, attesi=UNO_INCARNATE), [{"nome": "Boots", "classe": "Incarnate", "chakre": ["Feet"]}])
             f.write_text(base + base.splitlines()[0] + "\n", encoding="utf-8")
             with self.assertRaises(SystemExit):
-                _estrattore().soulmeld_pcgen(f)
+                _estrattore().soulmeld_pcgen(f, attesi=UNO_INCARNATE)
             f.write_text("X\tKEY:Soulborn Soulmeld ~ X\tTYPE:SpecialQuality.Soulmeld.ChakraNowhere\n", encoding="utf-8")
             with self.assertRaises(SystemExit):
-                _estrattore().soulmeld_pcgen(f)
+                _estrattore().soulmeld_pcgen(f, attesi={"Incarnate": 0, "Soulborn": 1, "Totemist": 0})
+
+    def test_incarnum_un_lst_incompleto_ferma_l_estrattore(self):
+        import tempfile
+        riga = "Prova\tKEY:Totemist Soulmeld ~ Prova\tTYPE:SpecialQuality.Soulmeld.ChakraArms\n"
+        with tempfile.TemporaryDirectory() as cartella:
+            f = Path(cartella) / "m.lst"
+            f.write_text(riga, encoding="utf-8")
+            with self.assertRaises(SystemExit) as r:
+                _estrattore().soulmeld_pcgen(f)  # attesi di default: i conti del libro
+            self.assertIn("conti attesi", str(r.exception))
+            self.assertEqual(len(_estrattore().soulmeld_pcgen(f, attesi={"Incarnate": 0, "Soulborn": 0, "Totemist": 1})), 1)
 
 
 class ConfrontoVestigi(unittest.TestCase):
