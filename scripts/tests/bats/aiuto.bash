@@ -26,12 +26,14 @@ prepara_ambiente() {
         mkdir -p "$repo/$(dirname "$voce")"
         tar -C "$RADICE" -cf - --exclude=__pycache__ --exclude='*.png' --exclude='*.webp' \
             --exclude='*.pdf' --exclude='*.jpg' --exclude='*.pyc' --exclude=tests \
-            --exclude=Old "$voce" | tar -C "$repo" -xf -
+            --exclude=Old --exclude=homebrewery "$voce" | tar -C "$repo" -xf -
     done
     git init -q "$repo"
     # git resta quello vero (la prova lo usa), ma `clone` non esce in rete: uno script
     # che clona un repo remoto (homebrew-local/setup-docker.sh) sforava il limite
     # quando la rete era lenta (CI del 2026-12-19, R-161). Il clone fallisce e si registra.
+    # Limite dichiarato: intercetta solo `git clone ...` con clone come primo argomento, non `git -C dir clone`.
+    # Oggi nessuno script lo usa; chi lo introduce deve estendere questo finto.
     local git_vero
     git_vero="$(command -v git)"
     printf '#!/bin/sh\nif [ "$1" = clone ]; then echo "git $*" >> "$STUB_LOG"; exit 1; fi\nexec %s "$@"\n' \
