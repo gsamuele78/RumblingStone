@@ -136,7 +136,7 @@ class SottosistemiResiduiOmbra(unittest.TestCase):
             for v in per_cat[c]:
                 percorsi.setdefault(v["percorso"], []).append(v["livello"])
             for nome, lv in percorsi.items():
-                self.assertEqual(len(lv), 3, nome)
+                self.assertEqual(sorted(lv), list(range(min(lv), min(lv) + 3)), nome)
         self.assertEqual({v["percorso"] for v in per_cat["fondamentale"]}, {""})
 
     def test_ombra_ancore_note(self):
@@ -147,7 +147,18 @@ class SottosistemiResiduiOmbra(unittest.TestCase):
         v = per_nome["Shadow Evocation, Greater"]  # nome con virgola: resta intero
         self.assertEqual((v["categoria"], v["livello"]), ("iniziato", 6))
         self.assertEqual(per_nome["Shadow Time"]["livello"], 9)
+        for nome, cat, perc, liv in (("Carpet of Shadow", "apprendista", "Dark Terrain", 1),
+                                     ("Step into Shadow", "iniziato", "Ebon Roads", 4),
+                                     ("Prison of Night", "maestro", "Ebon Walls", 7)):
+            self.assertEqual((per_nome[nome]["categoria"], per_nome[nome]["percorso"], per_nome[nome]["livello"]),
+                             (cat, perc, liv))
         self.assertIn("Arrow of Dusk", per_nome)  # il primo fondamentale non si perde
+
+    def test_ombra_i_nomi_riscontrati_solo_dopo_normalizzazione_sono_dichiarati(self):
+        # PCGen scrive «Flesh Fails (Greater)» dove il sito scrive «Flesh Fails, Greater»: il confronto
+        # ignora maiuscole e punteggiatura, e i cinque casi stanno nei conti invece di sparire dentro i 69.
+        self.assertEqual(self.o["conti"]["nome_riscontrato_dopo_normalizzazione"], 5)
+        self.assertIn("punteggiatura", self.o["nota"])
 
     def test_ombra_tutti_riscontrati_su_due_fonti(self):
         # il confronto per nome non lascia nessuna voce a una fonte sola: se cambia, va dichiarato

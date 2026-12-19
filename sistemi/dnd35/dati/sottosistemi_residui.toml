@@ -221,8 +221,8 @@ discordanze = [
 
 [ombra]
 fonti = ["dndtools", "pcgen"]
-nota = "magia delle ombre del Tome of Magic: solo nomi, categoria, percorso e livello del percorso; confronto per nome"
-conti = { voci = 69, con_due_fonti = 69, con_una_fonte = 0 }
+nota = "magia delle ombre del Tome of Magic: solo nomi, categoria, percorso e livello del percorso (dalla sola dndtools); confronto per nome senza maiuscole né punteggiatura, sulla chiave di PCGen (KEY), e i nomi che combaciano solo così sono contati a parte"
+conti = { voci = 69, con_due_fonti = 69, con_una_fonte = 0, nome_riscontrato_dopo_normalizzazione = 5 }
 
 misteri = [
   { nome = "Arrow of Dusk", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },

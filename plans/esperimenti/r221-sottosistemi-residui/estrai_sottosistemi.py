@@ -141,6 +141,9 @@ def misteri_dndtools(percorso: Path) -> list:
                 percorso_corrente = re.sub(r"\b(Of|And|The)\b", lambda x: x.group(1).lower(), m.group(1).strip().title())
             out.append({"nome": m.group(3).strip(), "categoria": categoria,
                         "percorso": percorso_corrente, "livello": int(m.group(2))})
+    conti = {c: sum(1 for v in out if v["categoria"] == c) for c in ("fondamentale", "apprendista", "iniziato", "maestro")}
+    if conti != {"fondamentale": 9, "apprendista": 21, "iniziato": 21, "maestro": 18}:
+        raise SystemExit(f"la pagina non ha i conti del libro (9/21/21/18): {conti}")
     return out
 
 
@@ -164,7 +167,10 @@ def unisci_misteri(dnd: list, pc: "set[str]") -> "tuple[list, list]":
         if k in visti:
             raise SystemExit(f"duplicato dndtools {v['nome']!r}")
         visti.add(k)
-        voci.append({**v, "fonti": ["dndtools", "pcgen"] if k in chiavi_pc else ["dndtools"]})
+        # il nome combacia solo dopo la normalizzazione (maiuscole, punteggiatura): lo si conta a parte
+        normalizzato = k in chiavi_pc and chiavi_pc[k] != v["nome"]
+        voci.append({**v, "fonti": ["dndtools", "pcgen"] if k in chiavi_pc else ["dndtools"],
+                     "normalizzato": normalizzato})
     solo_pc = sorted(n for k, n in chiavi_pc.items() if k not in visti)
     return voci, solo_pc
 
@@ -201,8 +207,9 @@ def scrivi(manovre: list, discordanze: list, ombra: list, destinazione: Path) ->
     righe += [
         "[ombra]",
         'fonti = ["dndtools", "pcgen"]',
-        'nota = "magia delle ombre del Tome of Magic: solo nomi, categoria, percorso e livello del percorso; confronto per nome"',
-        f"conti = {{ voci = {len(ombra)}, con_due_fonti = {due}, con_una_fonte = {len(ombra) - due} }}",
+        'nota = "magia delle ombre del Tome of Magic: solo nomi, categoria, percorso e livello del percorso (dalla sola dndtools); confronto per nome senza maiuscole né punteggiatura, sulla chiave di PCGen (KEY), e i nomi che combaciano solo così sono contati a parte"',
+        f"conti = {{ voci = {len(ombra)}, con_due_fonti = {due}, con_una_fonte = {len(ombra) - due}, "
+        f"nome_riscontrato_dopo_normalizzazione = {sum(1 for v in ombra if v.get('normalizzato'))} }}",
         "",
         "misteri = [",
     ]
