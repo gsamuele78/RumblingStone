@@ -210,5 +210,25 @@
  "gate_uscita": {
   "documento": "GATE-USCITA-LICENZE.md",
   "esito": "le immagini dipinte non escono; due caselle aperte (prompt con «Paizo adventure path style», mirror del ControlNet)"
+ },
+ "v4_1024": {
+  "lanciata": "2026-12-19T16:28Z, completa prima delle 18:01Z",
+  "cartella": "kaggle/v4-1024",
+  "cambia": "prompt senza «Paizo adventure path style»; ControlNet originale diffusers/controlnet-canny-sdxl-1.0 (revisione eb115a19, licenza openrail++) da dataset privato gianfrancosamuele/rs-r288-controlnet-canny-sdxl, fp16 sha256 b2e7d3921058a442cc80430d1ec8847f42599c705e2451c95e77cf4dcf8d6c25 (lfs.oid dell'originale)",
+  "sha_kernel": {
+   "controlnet": true,
+   "unet": true,
+   "text_encoder_2": true
+  },
+  "esito": "9 immagini pixel per pixel identiche alla v3 (differenza massima 0)",
+  "perche": "il prompt ha 109 token CLIP e il limite è 77: da «dark solid rock walls» in poi, compreso «Paizo adventure path style», non è mai stato letto; i pesi del mirror e dell'originale hanno lo stesso sha256",
+  "misure_standard_invariate": [
+   0.357,
+   0.515,
+   0.233,
+   93,
+   0.2691,
+   0.152
+  ]
  }
 }

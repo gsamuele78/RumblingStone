@@ -2,7 +2,7 @@
 
 Cinque domande di `docs/how-to/GUIDA-CONDIVISIONE-IP.md` §7, applicate alla pipeline pianta, pittura SDXL con ControlNet, strati. Letto il 19/12 (testo della licenza SDXL letto da Hugging Face, `LICENSE.md` del modello base).
 
-**Esito: le immagini dipinte non escono dal repo.** Restano in `/mnt/project-files/pipeline-ibride-2026-12-18/` e nel repo entrano solo parametri, script e misure. Per far entrare una mappa dipinta serve chiudere le due caselle aperte in fondo.
+**Esito: le immagini dipinte non escono dal repo.** Restano in `/mnt/project-files/pipeline-ibride-2026-12-18/` e nel repo entrano solo parametri, script e misure. Le due caselle aperte in fondo sono chiuse (RICERCA §19); per far entrare una mappa dipinta restano la consegna vera, con `PROVENIENZA.txt`, e il passaggio dalla skill `rumblingstone-edizione`.
 
 | Casella | Esito | Perché |
 |---|---|---|
@@ -21,7 +21,7 @@ Cinque domande di `docs/how-to/GUIDA-CONDIVISIONE-IP.md` §7, applicate alla pip
 | Texture mattone (`castle_brick_07`, opzione `muri`) | CC0, Poly Haven | Già nel repo con indice e MD5 (`scripts/texture-cc0/`). |
 | diffusers, transformers, OpenCV, scikit-image | Apache 2.0, BSD | Librerie dello strumento, non entrano nell'output. |
 
-## Le due caselle aperte
+## Le due caselle aperte (chiuse il 19/12, RICERCA §19)
 
 1. Togliere «Paizo adventure path style» dal prompt e dire in `PROVENIENZA.txt` come è stata fatta l'immagine (modello, versione, semi, parametri).
 2. Decidere se il mirror di terzi del ControlNet basta, o se si carica l'originale diffusers come modello Kaggle di Jfs.
