@@ -17,6 +17,8 @@
   "converters/pdf-to-md-engine/tools/md2pdf.sh",
   "scripts/claude-progetto.sh",
   "scripts/comfyui-local/comune.sh",
+  "scripts/homebrew-local/start.sh",
+  "scripts/homebrew-local/stop-docker.sh",
   "scripts/install-git-hooks.sh",
   "scripts/llm-locale/comune.sh",
   "scripts/new-campaign-group.sh",
@@ -27,7 +29,7 @@
   "scripts/prove-4050/riporta.sh",
   "skills/rumblingstone-debugging/references/find-polluter.sh"
  ],
- "_senza_finti": "Misurato il 2026-12-05: 0 righe nel registro dei finti. Sono librerie da `source` o script che si fermano sul primo controllo dell'ambiente: per loro la prova dice solo che partono senza una variabile non definita. Cricchetto: se uno di questi comincia a chiamare un finto, la prova chiede di toglierlo da qui.",
+ "_senza_finti": "Misurato il 2026-12-05: 0 righe nel registro dei finti; il 2026-12-19 anche homebrew-local/start.sh e stop-docker.sh, che lo chiamavano solo perché il clone vero di setup-docker.sh lasciava la cartella homebrewery nella copia (dipendenza dall'ordine e dalla rete), e ora si fermano al primo controllo. Sono librerie da `source` o script che si fermano sul primo controllo dell'ambiente: per loro la prova dice solo che partono senza una variabile non definita. Cricchetto: se uno di questi comincia a chiamare un finto, la prova chiede di toglierlo da qui.",
  "script": {
   ".claude/hooks/session-start.sh": {
    "args": []
