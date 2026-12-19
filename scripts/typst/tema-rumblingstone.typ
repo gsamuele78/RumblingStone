@@ -212,7 +212,131 @@
 // spazio del testo, e la gabbia è la stessa su ogni pagina.
 #let _fregio-colori = (rosso, seppia, rgb("#3b5a3a"), rgb("#2d4a62"), rgb("#55375c"))
 #let _fregio-romano = regex("^([IVXL]+)\s*[·.\-–—]\s*")
+// «lunga» (Jfs 19/12): la linguetta lunga a destra e a sinistra, con il numero
+// del capitolo in un medaglione, il titolo del volume e l'elenco delle parti del
+// capitolo (un quadratino numerato per parte, quella corrente in negativo); in
+// basso un nastro col sottocapitolo (o il capitolo) e il numero di pagina in un
+// badge, specchiati fra destra e sinistra. Solo la struttura delle idee viste su
+// Trono Cremisi e Stirpi: nessuna grafica presa da lì.
+#let _lunga-dati() = {
+  let pag = here().page()
+  let capi = query(selector(heading.where(level: 1, outlined: true)).before(here()))
+  let romano = ""
+  let riga-capitolo = ""
+  let inizio = (page: 0, y: 0pt)
+  if capi.len() > 0 {
+    let testo = to-string(capi.last().body)
+    riga-capitolo = testo
+    let m = testo.match(_fregio-romano)
+    if m != none { romano = m.captures.at(0) }
+    let p = capi.last().location().position()
+    inizio = (page: p.page, y: p.y)
+  }
+  let dopo = query(selector(heading.where(level: 1, outlined: true)).after(here()))
+    .filter(h => h.location().page() > pag)
+  let fine = if dopo.len() > 0 { dopo.first().location().page() } else { 100000 }
+  let parti = query(selector(heading.where(level: 2, outlined: true)))
+    .filter(h => {
+      let q = h.location().position()
+      (q.page > inizio.page or (q.page == inizio.page and q.y >= inizio.y)) and q.page < fine
+    })
+  let corrente = -1
+  for (i, h) in parti.enumerate() {
+    if h.location().page() <= pag { corrente = i }
+  }
+  let valori = (I: 1, V: 5, X: 10, L: 50)
+  let numero = 0
+  let prec = 0
+  for c in romano.rev().clusters() {
+    let v = valori.at(c, default: 0)
+    if v < prec { numero -= v } else { numero += v; prec = v }
+  }
+  let colore = if numero == 0 { seppia } else { _fregio-colori.at(calc.rem(numero - 1, _fregio-colori.len())) }
+  (numero: numero, colore: colore, capitolo: riga-capitolo, parti: parti, corrente: corrente,
+   sotto: if corrente >= 0 { to-string(parti.at(corrente).body) } else { "" })
+}
+#let fregio-lunga(titolo) = context {
+  let pag = here().page()
+  if pag == 1 { return }
+  let destra = calc.odd(pag)
+  let d = _lunga-dati()
+  let W = 22.5pt
+  let H = page.height * 0.62
+  let giro = if destra { 90deg } else { -90deg }
+  let N = d.parti.len()
+  let MAXQ = 12
+  let da = if N > MAXQ { calc.max(0, calc.min(d.corrente - calc.quo(MAXQ, 2), N - MAXQ)) } else { 0 }
+  let a = calc.min(N, da + MAXQ)
+  let q = 10pt
+  let altezza-quadri = (a - da) * (q + 1.5pt)
+  let fisso = 8pt + 20pt + 8pt + altezza-quadri + 8pt + 26pt
+  let disponibile = H - fisso
+  let provo(s) = text(size: 7pt, tracking: 0.6pt)[#s]
+  let titolo-v = upper(titolo)
+  let accorcia(s) = {
+    if measure(provo(s)).width <= disponibile { return s }
+    let parole = s.split(" ")
+    while parole.len() > 1 and measure(provo(parole.join(" ") + "…")).width > disponibile {
+      parole = parole.slice(0, parole.len() - 1)
+    }
+    parole.join(" ") + "…"
+  }
+  pdf.artifact(place(top + (if destra { right } else { left }), dx: if destra { -0.5cm } else { 0.5cm }, dy: 0.5cm)[
+    #block(width: W, height: H, fill: d.colore, radius: (bottom-left: 2pt, bottom-right: 2pt), clip: true)[
+      #set text(font: TITOLI, fill: avorio, weight: 600, hyphenate: false)
+      #align(center + top)[
+        #v(8pt)
+        #if d.numero > 0 {
+          box(fill: avorio, stroke: 1pt + d.colore, radius: 10pt, width: 20pt, height: 20pt)[
+            #align(center + horizon)[#text(font: TITOLI, size: 9pt, weight: 700, fill: d.colore)[#d.numero]]
+          ]
+        } else { v(20pt) }
+        #v(8pt)
+        #rotate(giro, reflow: true)[#box(width: disponibile)[
+          #align(horizon + (if destra { left } else { right }))[#provo(accorcia(titolo-v))]
+        ]]
+        #v(8pt)
+        #stack(dir: ttb, spacing: 1.5pt, ..range(da, a).map(i => {
+          let attiva = i == d.corrente
+          box(width: q, height: q, radius: 1.5pt,
+              fill: if attiva { avorio } else { none },
+              stroke: if attiva { none } else { 0.6pt + avorio })[
+            #align(center + horizon)[#text(size: 7pt, weight: 700, tracking: 0pt, fill: if attiva { d.colore } else { avorio })[#(i + 1)]]
+          ]
+        }))
+      ]
+    ]
+  ])
+}
+// Il nastro in basso della linguetta lunga: capitolo e sottocapitolo, col numero
+// di pagina in un badge sul lato esterno (a destra sulle destre, a sinistra sulle
+// sinistre). Sta nel piede della pagina, dove c'era il numero.
+#let nastro-lunga() = context {
+  let pag = counter(page).get().first()
+  let destra = calc.odd(pag)
+  if here().page() == 1 { return align(center)[#text(size: 9pt, fill: seppia)[#text(size: 7pt)[⬦]~#pag~#text(size: 7pt)[⬦]]] }
+  let d = _lunga-dati()
+  let testo = if d.sotto != "" { d.sotto } else { d.capitolo }
+  let badge = box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
+    #text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#pag]]
+  let larg = page.width - 3.5cm - 30pt
+  let provo(s) = text(font: TITOLI, size: 7pt, tracking: 0.5pt, fill: avorio)[#s]
+  let testo-fit = {
+    if measure(provo(testo)).width <= larg { testo } else {
+      let parole = testo.split(" ")
+      while parole.len() > 1 and measure(provo(parole.join(" ") + "…")).width > larg {
+        parole = parole.slice(0, parole.len() - 1)
+      }
+      parole.join(" ") + "…"
+    }
+  }
+  let band = box(width: 1fr, fill: d.colore, radius: 2pt, inset: (x: 6pt, y: 3pt))[
+    #align(if destra { left } else { right })[#provo(upper(testo-fit))]]
+  grid(columns: if destra { (1fr, auto) } else { (auto, 1fr) }, column-gutter: 4pt, align: horizon,
+    ..if destra { (band, badge) } else { (badge, band) })
+}
 #let fregio-margine(titolo: "", capitolo: "") = context {
+  if VARIANTE.fregio == "lunga" { return fregio-lunga(titolo) }
   let pag = here().page()
   if pag == 1 or VARIANTE.fregio == "nessuno" { return }
   // con rilegatura a sinistra le pagine dispari sono le destre
@@ -1099,7 +1223,7 @@
   // con 1,3-1,6 cm, e 1,8 sul booklet della notte, l'impaginazione dei rimandi
   // «p. N» non converge (misura_stampa); 1,7 converge sul volume ma non sulla
   // notte; 1,9 converge su tutti e due.
-  let con-fregio = VARIANTE.fregio in ("destra", "entrambe")
+  let con-fregio = VARIANTE.fregio in ("destra", "entrambe", "lunga")
   let testata = VARIANTE.fregio == "testata"
   set page(
     paper: if a5 { "a5" } else { "a4" },
@@ -1136,10 +1260,10 @@
         line(length: 100%, stroke: 0.4pt + seppia.lighten(40%))
       }
     } },
-    footer: context {
+    footer: if VARIANTE.fregio == "lunga" { nastro-lunga() } else { context {
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
-    },
+    } },
     // Il fregio del margine esterno: vedi `fregio-margine`. Sta nel margine,
     // fuori dall'area del testo: non toglie una riga.
     foreground: fregio-margine(titolo: titolo, capitolo: capitolo),

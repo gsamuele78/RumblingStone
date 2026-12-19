@@ -1552,7 +1552,7 @@ def main() -> int:
                     help="«a5» compone il libretto a una colonna (9.6 pt): si impone poi "
                          "due pagine per foglio A4 con «dm volume --imposto», e il corpo "
                          "resta leggibile invece di scendere al 71%%")
-    ap.add_argument("--fregio", choices=("destra", "entrambe", "testata", "nessuno"), default=None,
+    ap.add_argument("--fregio", choices=("destra", "entrambe", "testata", "lunga", "nessuno"), default=None,
                     help="la linguetta del margine esterno (ADR-0184): «destra» solo sulle "
                          "pagine destre (default del tema, come Paizo), «entrambe» anche a "
                          "sinistra (come Wizards), «nessuno» il libro di prima")
