@@ -1,13 +1,16 @@
 """Strati sopra la mappa dipinta, tutti presi dal master a griglia (ADR-0186): griglia da 1,5 m marcata, contorno dei muri,
 coordinate A-J / 1-13, chiavi d'area numerate, scala e bussola. La pittura sotto non si tocca.
 La mappa ha NORD in basso (`@north S`): la riga 01 sta in alto, come nel render a pianta; la bussola lo dice.
-Uso: strati_da_mappa.py DIPINTA.png MASTER.md USCITA.png [marcata|ciano|ap] [muri|muri:ALFA]
+Uso: strati_da_mappa.py DIPINTA.png MASTER.md USCITA.png [marcata|ciano|ap] [muri|muri:ALFA] [--json CONTRATTO.json]
 "muri" = riempie le celle muro del JSON con la tessera CC0 castle_brick_07 (scripts/texture-cc0), distinta dal pavimento per materiale e non solo per tono.
 "ap" = griglia come misurata sugli AP (misura_griglia_ap.py): linea scura neutra sottile, opacità bassa."""
 import sys, re
 sys.path.insert(0, "scripts")
 from PIL import Image, ImageDraw, ImageFont
 import render_map_svg as R
+JSON = None
+if "--json" in sys.argv:   # chiavi d'area dal contratto JSON (chiavi_da_json.py) invece dell'elenco scritto a mano
+    i = sys.argv.index("--json"); JSON = sys.argv[i + 1]; del sys.argv[i:i + 2]
 src, md, out = sys.argv[1:4]
 STILE = sys.argv[4] if len(sys.argv) > 4 else "marcata"
 C, RW = 10, 13
@@ -20,6 +23,9 @@ CHIAVI = [  # (numero, colonna iniziale, colonna finale, riga, testo): dalla leg
     (4, "J", "J", 11, "Dipinti Invisibili J11-J12"),
     (5, "B", "B", 7, "Macerie (terreno difficile) B07, H07, I11"),
 ]
+if JSON:
+    import json, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import chiavi_da_json
+    CHIAVI = chiavi_da_json.chiavi(json.load(open(JSON, encoding="utf-8")))
 txt = open(md, encoding="utf-8").read()
 blocco = txt[txt.index("STANZA DELLA CORONA — 15 m"):]
 righe = {}
@@ -74,7 +80,7 @@ if MURI:
     im = Image.composite(tx, im, mk)
 im = Image.alpha_composite(im, ov)
 f = lambda s, b=True: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if b else ""), s)
-M, B = 54, 200                                  # margine per le coordinate, fascia in basso per scala, bussola e chiavi
+M, B = 54, 200 + (50 if JSON else 0) + 28 * max(0, (len(CHIAVI) + 1) // 2 - 3)                                  # margine per le coordinate, fascia in basso per scala, bussola e chiavi
 T = Image.new("RGB", (w + 2 * M, h + M + B), (236, 224, 196)); T.paste(im.convert("RGB"), (M, M))
 d = ImageDraw.Draw(T)
 for c in range(C):
@@ -97,6 +103,6 @@ d.polygon([(bx, by + 38), (bx - 13, by), (bx + 13, by)], fill=(15, 8, 4)); d.lin
 d.text((bx, by + 56), "N", font=f(24), fill=(15, 8, 4), anchor="mm")
 # chiavi
 for i, (num, _, _, _, t) in enumerate(CHIAVI):
-    x = M + (i % 2) * (w // 2 + 10); y = y0 + 58 + (i // 2) * 28
+    x = M + (i % 2) * (w // 2 + 10); y = y0 + 58 + (50 if JSON else 0) + (i // 2) * 28
     d.text((x, y), "%d  %s" % (num, t), font=f(17, False), fill=(30, 20, 10))
 T.save(out); print(T.size)

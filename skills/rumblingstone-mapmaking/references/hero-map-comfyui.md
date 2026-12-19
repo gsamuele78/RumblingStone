@@ -71,7 +71,7 @@ Provato il 18/12 sulla Stanza della Corona (ARC07, mappa 4). Un solo kernel Kagg
 5 bis. **Standard (Jfs, 19/12)**: pittura `v3-1024` (ControlNet 0,6, seme 0), poi `post_contrasto_locale.py SRC DST forte` (CLAHE più nitidezza: post-elaborazione dichiarata, non pittura), poi gli strati `marcata` con i muri dipinti. Le immagini nostre restano un po' più brillanti degli AP, per scelta. Scarto dichiarato contro gli AP: bordi 0,269 (AP 0,08-0,15), RMS 0,232 (0,17-0,22), Otsu 0,152 (0,21-0,25). Varianti provate e non adottate, con misure, in `RICERCA.md` §17: filtro `morbido`, grana attenuata, muri in texture (`muri`, tessera CC0 del repo; `misura_muri_pavimento.py` misura muro contro pavimento con la maschera del JSON).
 6. **Voto**: alla cieca di Jfs, che decide quando una mappa dipinta entra. Una mappa dipinta non entra nel repo finché non passa il gate di `rumblingstone-edizione` (licenze SDXL RAIL++-M e ControlNet openrail++).
 
-Limiti: una sola mappa provata; il gate dei bordi è fallito e quello sulla posizione degli oggetti non è ancora scritto; muri sottili, scale e più piani non sono provati; le chiavi d'area sono scritte a mano nello script, non nel JSON.
+Limiti: una sola mappa provata; il gate dei bordi è fallito, quello sulla posizione degli oggetti (`gate_oggetti.py`, con controllo negativo) passa ma vede solo che nella casella c'è qualcosa; muri sottili, scale e più piani non sono provati. Le chiavi d'area si leggono dal contratto con `chiavi_da_json.py` e `strati_da_mappa.py … --json`. Gate d'uscita: `GATE-USCITA-LICENZE.md`; il prompt non nomina editori (la v2 e la v3 dicevano «Paizo adventure path style»).
 
 ## Cosa NON fare
 

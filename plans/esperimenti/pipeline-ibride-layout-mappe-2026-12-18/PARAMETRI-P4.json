@@ -105,7 +105,13 @@
   "nota_misura": "il contrasto WCAG stimato di misura_mappa_ap.py sottostima le griglie a doppio tratto: per le nostre si misura sui pixel delle posizioni note (RICERCA §16)"
  },
  "gate": {
-  "misura_p4.py": "IoU dei muri per cella e richiamo dei bordi: FALLITO (0,17-0,29; 0,02-0,14). Il prossimo gate misura la posizione degli oggetti (ADR-0186)"
+  "misura_p4.py": "IoU dei muri per cella e richiamo dei bordi: FALLITO (0,17-0,29; 0,02-0,14). Il prossimo gate misura la posizione degli oggetti (ADR-0186)",
+  "posizione_oggetti_19_12": {
+   "script": "gate_oggetti.py [--controllo] CONTRATTO.json IMMAGINE...",
+   "soglie_scritte_prima": "AUC >= 0,80 e richiamo >= 0,60",
+   "esito": "17/17 immagini passano (AUC 0,92-0,998, richiamo 0,76-0,94); controllo negativo con gli stessi oggetti spostati di 3 colonne e 4 righe: AUC 0,44-0,49, bocciato in 5/5",
+   "limite": "misura che nella casella c'è qualcosa di saliente, non che sia l'oggetto giusto; le forme dei glifi del Canny di partenza aiutano"
+  }
  },
  "misure_contro_gli_ap": {
   "script": [
@@ -196,5 +202,13 @@
     "nota": "opzione: il mattone a piena opacità copre i muri dipinti, che a vista sono migliori"
    }
   }
+ },
+ "chiavi_d_area": {
+  "script": "chiavi_da_json.py; strati_da_mappa.py ... --json CONTRATTO.json",
+  "nota": "9 chiavi dal JSON (gruppi di simboli, testo da simboli_locali o legenda universale) al posto delle 5 scritte a mano"
+ },
+ "gate_uscita": {
+  "documento": "GATE-USCITA-LICENZE.md",
+  "esito": "le immagini dipinte non escono; due caselle aperte (prompt con «Paizo adventure path style», mirror del ControlNet)"
  }
 }
