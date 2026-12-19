@@ -363,3 +363,16 @@ La v4 (`kaggle/v4-1024`) è la v3 con il prompt senza «Paizo adventure path sty
 **Esito: le nove immagini sono identiche pixel per pixel alle nove della v3** (differenza massima 0 su tutti i semi e le scale controllati). Due spiegazioni, tutte e due misurate: il prompt è di 109 token CLIP e il tokenizer ne legge 77, quindi tutto da «dark solid rock walls» in poi, nome dell'editore compreso, non è mai arrivato al modello; e i pesi del mirror hanno lo stesso sha256 dell'originale. Le misure contro gli AP dello standard restano quelle del §17 (saturazione 0,357, valore 0,515, RMS 0,233, colori 93, bordi 0,269, Otsu 0,152; distanza 1,37) e il gate sugli oggetti dà gli stessi numeri.
 
 Conseguenze. Le due caselle aperte di `GATE-USCITA-LICENZE.md` sono chiuse (nome fuori dal prompt, originale al posto del mirror) e l'aspetto approvato da Jfs non cambia: le immagini già votate valgono. Resta un difetto vero del prompt: mezza descrizione (porte di legno, struttura dell'angolo, texture pittorica, stile) non viene mai letta. Accorciarlo o passare la seconda parte all'encoder di SDXL cambierebbe le immagini e va confrontato con un voto cieco di Jfs; non l'ho fatto e non lancio Kaggle prima del prossimo slot.
+
+## 20. Prompt da 77 token: v5 contro v3 (19/12)
+
+Per la scoperta del §19 (il prompt della v3 era troncato a 77 token) la v5 (`kaggle/v5-1024`) usa un prompt che ci sta e tiene le parti prima perse: porte di legno, struttura degli angoli, texture pittorica, contorni a inchiostro, stile da cartografia. Lanciata il 19/12 alle 20:32 UTC (più di 4 ore dopo il Drappo delle 16:29), completa prima delle 21:18, sha dei tre file veri. Pesi, semi, scale e passi identici alla v4: cambia solo il testo del prompt.
+
+Misure sul seme 0, scala 0,6, con lo stesso filtro forte e gli stessi strati (intervallo AP: saturazione 0,10-0,48, valore 0,49-0,77, RMS 0,17-0,22, colori 56-92, bordi 0,08-0,15, Otsu 0,21-0,25):
+
+| | Saturazione | Valore | RMS | Colori | Bordi | Otsu | Distanza | Dentro su 6 |
+|---|---|---|---|---|---|---|---|---|
+| v3, standard | 0,357 | 0,515 | 0,233 | 93 | 0,269 | 0,152 | 1,37 | 2 |
+| v5 | 0,402 | 0,515 | 0,248 | 91 | 0,253 | 0,205 | 1,06 | 3 |
+
+La v5 è un po' più satura e un po' più vicina agli AP sulla separazione (Otsu 0,205 contro 0,152), ma l'RMS esce dall'intervallo (0,248 contro un massimo di 0,22); la pittura da sola è più scura (valore 0,404 contro 0,34-0,46 della v3, identica nello spirito). Il gate sugli oggetti passa 5 su 5 (AUC 0,95-0,99). Valgono le avvertenze di §17: la distanza è una somma inventata, il filtro è tarato sulle stesse metriche, una sola mappa, un solo seme. **Lo standard resta la v3 finché Jfs non sceglie** con il voto cieco a due (`uscite-v5/confronto-cieco-A-B.png`, chiave in `CHIAVE-NON-MOSTRARE.json`).
