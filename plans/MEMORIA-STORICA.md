@@ -5803,3 +5803,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nessuna nuova. R-221 resta al 67% (4 su 6): restano l'incarnum e i poteri psionici per nome. La marca dice che la fonte è privata, non che il dato sia stato riscontrato sul libro: il libro non c'è nel repo.
 - **Lezione:** il revisore automatico arriva dopo il merge, quando la PR è già chiusa e non compare più fra quelle da guardare. Prima di dare per chiuso un lotto, si leggono i commenti inline delle PR unite (`gh api repos/{o}/{r}/pulls/N/comments`) e si verifica ogni rilievo contro il codice e contro i dati: uno su due, qui, era sbagliato, e correggerlo a occhio avrebbe cambiato un dato giusto.
 - **Trovato nel repo:** `docs/reference/GUIDA-MARCATURE.md` · `sistemi/dnd35/dati/gs.toml` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `scripts/tests/test_sottosistemi_residui.py`
+
+### MS-0480 · 2026-12-19 · R-161: il clone di rete nella prova bats e la finestra dei 14 giorni che riparte
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0171
+- **Nodo:** R-161
+- **Temi:** ci copertura bats promozione continue-on-error clone rete
+- **Origine:** coordinatore, 19/12 08:00 e 08:07: controllo dei 14 giorni di verde e via alla PR piccola.
+- **Testo:** il job «Script e test eseguiti davvero (R-161, testing)» ha `continue-on-error`, quindi il workflow risulta success anche a job rosso: la conclusione va letta sul job. Dal fix #758 (251bd188, 10/12) al 19/12: 179 esecuzioni su main, 178 job verdi e 1 rosso (esecuzione 50423089168, 19/12 01:08 UTC, commit 6dc47089): la prova 17 della prova bats, `homebrew-local/setup-docker.sh`, fa un `git clone` vero di naturalcrit/homebrewery e supera i 25 s con la rete lenta. Dal 8/12 al 10/12 il job era rosso per la regressione della #756, quindi la finestra non partiva dal 6/12.
+- **Decisioni:** in `scripts/tests/bats/aiuto.bash` il `git` della copia è un finto che esce 1 su `clone` (lo registra in `$STUB_LOG`) e per il resto chiama il git vero, perché la prova lo usa. Non si toglie `git` dai finti in blocco e non si alza il limite di 25 s.
+- **Verifica:** `bats scripts/tests/bats/sh_con_finti.bats`: 41 prove ok; la prova 17 passa da 4.821 ms (clone vero, con la rete del cloud) a 39 ms.
+- **Questioni aperte:** il `continue-on-error` resta finché il job non ha 14 giorni di verde pieno su main dal 19/12: maturano il 2027-01-02, da riguardare per job, non per workflow.
+- **Lezione:** un rosso nascosto da `continue-on-error` si trova solo leggendo i job di ogni esecuzione; la conclusione del workflow dice success. Un test che usa un comando di rete vero è fragile in CI anche se passa in locale.
+- **Trovato nel repo:** `scripts/tests/bats/aiuto.bash` · `scripts/tests/bats/sh_con_finti.bats` · `scripts/homebrew-local/setup-docker.sh` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`

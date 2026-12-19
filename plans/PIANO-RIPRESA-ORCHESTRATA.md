@@ -1835,7 +1835,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] i due test nuovi sono unittest e i due corridori contano le stesse prove · `python3 -m pytest -q scripts/tests/test_i_test_girano_in_ci.py`
     - [x] i 39 `.sh` del livello T partono con i comandi finti e arrivano al loro errore · `bats scripts/tests/bats/sh_con_finti.bats` (era un test pytest, tolto da R-183)
     - [x] il job `copertura-script` è nel workflow · `grep -q "copertura-script:" .github/workflows/ci.yml`
-    - [ ] il job `copertura-script` perde `continue-on-error` dopo 14 giorni di verde su main (2026-12-19) · `! awk '/^  copertura-script:/{f=1} f&&/continue-on-error/{print;exit}' .github/workflows/ci.yml | grep -q .`
+    - [x] la prova bats non clona in rete: il git della copia fa uscire 1 il clone e lo registra, il resto è git vero · `grep -q 'git clone\|= clone' scripts/tests/bats/aiuto.bash`
+    - [ ] il job `copertura-script` perde `continue-on-error` dopo 14 giorni di verde su main (dal 2026-12-19, un rosso per un clone di rete: matura il 2027-01-02) · `! awk '/^  copertura-script:/{f=1} f&&/continue-on-error/{print;exit}' .github/workflows/ci.yml | grep -q .`
 
 - [ ] **R-162** Secondo asse delle immagini: video e audio generati, misurati come le immagini
   - Padre: I · Canale: unstable · Resp: `art-director` con `sviluppatore`, poi `autore-documenti` · Dip: R-050 · Dal: 2026-12-05 · Fonte: verifica del PDF «Confronto AI multimodale Kaggle vs Gemini» (RAPPORTO.md in `/mnt/project-files/multimodale-kaggle-gemini-2026-12-05/`), seconda verifica chiesta da Jfs il 5/12, via del coordinatore 5/12 10:19 · Budget: 15 · Thread: Verificare il documento sulla generazione multimodale · Milestone: continuo

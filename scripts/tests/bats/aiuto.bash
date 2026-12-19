@@ -29,6 +29,14 @@ prepara_ambiente() {
             --exclude=Old "$voce" | tar -C "$repo" -xf -
     done
     git init -q "$repo"
+    # git resta quello vero (la prova lo usa), ma `clone` non esce in rete: uno script
+    # che clona un repo remoto (homebrew-local/setup-docker.sh) sforava il limite
+    # quando la rete era lenta (CI del 2026-12-19, R-161). Il clone fallisce e si registra.
+    local git_vero
+    git_vero="$(command -v git)"
+    printf '#!/bin/sh\nif [ "$1" = clone ]; then echo "git $*" >> "$STUB_LOG"; exit 1; fi\nexec %s "$@"\n' \
+        "$git_vero" > "$bin/git"
+    chmod 755 "$bin/git"
     local nome
     for nome in "${FINTI[@]}"; do
         printf '#!/bin/sh\necho "%s $*" >> "$STUB_LOG"\nexit "${STUB_RC:-1}"\n' "$nome" > "$bin/$nome"
