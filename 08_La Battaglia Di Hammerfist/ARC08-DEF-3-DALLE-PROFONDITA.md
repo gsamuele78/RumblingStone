@@ -5,7 +5,7 @@
 > ⭐ MASTER DEFINITIVO — la terza e ultima serata coi pregen, e la prima mezz'ora
 > coi Rumbling Stones. I giocatori giocano ancora quattro dei sei eroi di
 > Hammerfist (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) dentro il Cuore della
-> Montagna, dove la ritirata di `ARC08-DEF-2` li ha portati col Re a 8 pf.
+> Montagna, dove la ritirata di `ARC08-DEF-2` li ha portati col Re a 8 pf (prima della guarigione di Harbek: il numero con cui arriva al finale è nella domanda 4).
 > Tengono la caverna per otto round contro tre ondate (incontro 3A). Al round
 > 9 si accende la sfera, al round 10 i giocatori posano le schede dei pregen,
 > e dal round 11 combattono coi loro personaggi (incontro 3B), contro quello
@@ -123,7 +123,7 @@ quali incantesimi hanno speso gli eroi, e se Grimjaw è ancora in campo.
 |---|---|---|
 | i 4 pregen giocati | coi pf e gli incantesimi rimasti dai tunnel: dopo l'incrocio non hanno dormito (`ARC08-DEF-2` §7) | lo decidono i giocatori |
 | i 2 eroi del DM | come sopra | tenere il punto che il DM assegna loro (§0-bis) |
-| **Re Thorek Hammerfist** | **8 pf**, avvelenato dall'acido, sulla barella `[CANONE — DM 2026-10-22]`; può morire prima della sfera `[CANONE — DM 2026-11-26, card «Resta com'è: può morire»]` | arrivare vivo all'alba; non riesce a stare in piedi |
+| **Re Thorek Hammerfist** | **8 pf** prima della guarigione di Harbek (domanda 4), ferito dall'acido, sulla barella `[CANONE — DM 2026-10-22]`; può morire prima della sfera `[CANONE — DM 2026-11-26, card «Resta com'è: può morire»]` | arrivare vivo all'alba; non riesce a stare in piedi |
 | **la Madre Superiora Dana** | **20 pf**, un solo *muro di pietra* `[CANONE — DM 2026-10-18; DM 2026-10-19, D12]` | tenere il Re in vita con le mani; il *muro* lo tiene per la porta |
 | **le Cantitrici della Pietra** | quante ne ha lasciate la Sessione 2 | cantare finché c'è voce |
 | **i novanta** | in linea davanti all'altare, rivolti alla porta; morale a pezzi: **−4** ai tiri (Guida, «Condizioni iniziali») | non morire in ginocchio |
@@ -141,11 +141,12 @@ Thorik: il Re è «il Re», sempre.
 Le altre sono in fondo, «Decisioni per il DM». Queste tre vanno decise prima
 di sedersi, perché cambiano che cosa si tira:
 
-- **Il Re** (domanda 4): dopo la *guarigione* di Harbek resta a 8 pf ed
-  esausto, o le cure lo alzano? Consigliata: resta a 8 pf.
+- **Il Re** (domanda 4): *decisa da Jfs 20/12: seguire le regole.* Dopo la
+  *guarigione* di Harbek il Re ha 8 + 10 pf per livello d'incantatore (98 con
+  LI 9, 128 con LI 12) e non è più esausto. Consigliata: seguire le regole.
 - **La sfera** (domanda 2): l'Apparizione fa solo quello che dice il D38
-  (Volontà CD 25 ai nemici, 2d8 pf e +6 di morale ai nani), o anche gli
-  effetti della Guida? Consigliata: solo il D38.
+  (Volontà CD 25 agli orchi, 2d8 pf e +6 di morale ai nani), o anche gli
+  effetti della Guida? Consigliata: D38 sugli orchi, −2 agli hobgoblin, niente ai bugbear.
 - **Il round 9** (domande 1 e 20): la sfera ai round 9-10, e dentro il round
   9 prima chi è già adiacente al Re, poi la luce. Consigliata: questo.
 
@@ -234,14 +235,14 @@ via migliore per salvare il Re, e il master la premia.
 
 | Prova | CD | Dove |
 |---|---|---|
-| Guarigione sul Re, pronto soccorso, azione standard, ogni round | **25**, scelta del DM e non regola dell'SRD, che stabilizza con CD 15 `[CANONE — DM 2026-10-19, D12]` | dal round 1 al round 9, quando la sfera ferma l'acido (Scena 5) |
+| Guarigione sul Re, pronto soccorso, azione standard, ogni round | **25**, scelta del DM e non regola dell'SRD, che stabilizza con CD 15 `[CANONE — DM 2026-10-19, D12]` | dal round 1 al round 9: non alza i pf, è solo stabilizzazione (SRD: pronto soccorso CD 15); la sfera ferma l'acido solo se l'armatura è ancora addosso (Scena 5, domanda 4) |
 | Osservare contro il Nascondersi dei bugbear | d20 + 17 contro l'Osservare, −1 ogni 3 m | Scena 4 |
 | Ascoltare il condotto sud (acqua che si muove) | **15** `[INFERRED — Che CD ha il rumore dei cinque nel condotto?; base: Muoversi Silenziosamente +21 dei bugbear, tirato a metà velocità nell'acqua alla caviglia, che il master sostituisce con una CD fissa]` | Scena 4 |
 | Tempra contro l'attacco mortale | **16** `[SRD: Death Attack]` | Scena 4 |
 | Volontà dei PG contro lo strappo fra le ere | **15**, o frastornati 1 round e niente round di sorpresa; Thorik non tira (`ARC07-DEF-5`, «Le CD» e Scena 1) | Scena 6 |
 | Volontà contro la Presenza intimidatoria di Grimjaw ⚠ **Non SRD** | **19** (A.4) | Scena 7 |
 | Volontà di Grimjaw contro la luce, all'ingresso | **18**, o perde un round `[CANONE — DM 2026-10-19, D11]` | Scena 7 |
-| Volontà dei nemici contro l'Apparizione | **25**: chi fallisce è in panico e fugge; chi la supera resta scosso, e coi loro bonus la supera solo chi fa 20 naturale `[CANONE — DM 2026-10-03, D38]` | Scena 5 |
+| Volontà degli orchi contro l'Apparizione | **25**: chi fallisce è in panico e fugge; chi la supera resta scosso, e coi loro bonus la supera solo chi fa 20 naturale `[CANONE — DM 2026-10-03, D38]` | Scena 5 |
 | Intimidire per mettere in fuga un gruppo che vacilla | **prova contrapposta**: Intimidire (Car) contro **1d20 + DV del più forte + mod. Saggezza** del bersaglio `[SRD: Intimidate]` | Scene 3, 7 |
 | Scalare l'altare | **15** (`ARC07-DEF-5`, «Le CD») | tutte |
 
@@ -250,8 +251,8 @@ via migliore per salvare il Re, e il master la premia.
 | Chi | Quanti | Quando | Cosa vuole | Quando smette |
 |---|---|---|---|---|
 | **orchi berserk** | 30 | entrano al round 3 | il primo nano che hanno davanti | a 0 pf; dopo l'Apparizione, se falliscono la Volontà |
-| **hobgoblin** e **sergente** | 20 + 1 | round 5 | aprire un varco ordinato verso l'altare | col sergente a terra si ritirano verso la porta (Scena 3); dopo l'Apparizione, come gli orchi |
-| **bugbear assassini** | 15: 10 dalla porta sui fianchi, 5 dal condotto | round 7 | il Re, e chi gli sta vicino | se sono scoperti prima del colpo, o se cade metà della squadra; dopo l'Apparizione cercano la fuga (scheda del Bestiario, «Morale») |
+| **hobgoblin** e **sergente** | 20 + 1 | round 5 | aprire un varco ordinato verso l'altare | col sergente a terra si ritirano verso la porta (Scena 3); dopo l'Apparizione, −2 a tutti i tiri per 5 round, senza prova (Guida, 3C) |
+| **bugbear assassini** | 15: 10 dalla porta sui fianchi, 5 dal condotto | round 7 | il Re, e chi gli sta vicino | se sono scoperti prima del colpo, o se cade metà della squadra; l'Apparizione non li tocca: il morale resta quello della scheda del Bestiario |
 | **Grimjaw** | 1 + 10 guardie nere | corno a fine 11, dentro al 12 | spezzare la linea e un re in ginocchio | sotto 61 pf ripiega, sotto 30 si ritira (A.4) |
 | **il capitano**, se Grimjaw è stato abbattuto | 1 + 10 guardie | round 12 | coprire la ritirata | esce al suo turno del round 13 `[CANONE — DM 2026-11-26, card «Chi entra al posto di Grimjaw abbattuto»]` |
 
@@ -318,9 +319,7 @@ Il tetto è **EL ≤ APL + 4** (`npc-villain-boosting`). L'APL dei pregen è 12
 - **Come finisce.** *Neutralizza veleno* o *guarigione* fermano il conto
   `[CANONE — DM 2026-10-19, D12]`. Harbek ha *guarigione*: se ce l'ha ancora
   (`ARC08-DEF-2` §7) e la lancia al round 1, il Re è salvo dall'acido, e la
-  tensione passa alle ondate. Resta a **8 pf**, esausto `[INFERRED — Il Re
-  dopo la *guarigione* resta a 8 pf? (domanda 4); base: `ARC08-DEF-2`
-  domanda 3, `ARC08-10` §5.3, il D77 di DEF-5, contro il D12]`.
+  tensione passa alle ondate. Dopo la guarigione il Re ha **98 pf** (LI 9) o **128** (LI 12), e non è più esausto `[INFERRED — Quanti pf dopo la guarigione di Harbek, e a che livello d'incantatore? (domanda 4); base: SRD Heal, 10 pf per livello d'incantatore, massimo 196; LI 12 dalla scheda ARC08-01, Non-SRD, da verificare su FRCS p. 51]`.
 - **Se muore** prima della sfera, muore `[CANONE — DM 2026-11-26, card
   «Resta com'è: può morire»]`: `ARC08-10` §5.3, riga «fallito», vittoria
   costosa. La sfera si accende lo stesso (Scena 5).
@@ -373,7 +372,7 @@ round su tre.
 |---|---|---|
 | ⚔️ **Borin Giuraferro** | Casa di Davide (lead) | il centro, davanti alla porta, quando cedono i cardini (Scena 2). Il nipote del vecchio re non arretra: se il centro tiene, è lui |
 | 🏹 **Dara Occhiolesto** | LotR (lead) | dal terrazzo est, il sergente hobgoblin a 40 m (Scena 3): un colpo solo cambia tutta l'ondata |
-| ⚡ **Harbek Runaforte** | Andor (lead) | la *guarigione* sul Re al round 1 (120 pf sulla carta), o la scelta di tenerla per un ferito che non è re (Scena 1) |
+| ⚡ **Harbek Runaforte** | Andor (lead) | la *guarigione* sul Re al round 1 (128 pf con LI 12, 98 con LI 9: domanda 4), o la scelta di tenerla per un ferito che non è re (Scena 1) |
 | 🎭 **Nala Cantapietre** | Game of Thrones (lead) | il canto che tiene in piedi le file quando il morale è a −4 (Scena 2), e l'orecchio che sente il condotto (Scena 4) |
 | 🔥 **Ragnhild Mantoferro** | Tolkien (lead) | la *palla di fuoco ritardata* nell'imbuto della porta (Scena 2), o il *muro* che chiude il condotto (Scena 4) |
 | 🚩 **Yrsa Portastendardo** | Casa di Davide (lead) | lo stendardo alto sul centro: +3 ai TS contro la paura entro 18 m (`ARC08-DEF-2`, A.11), proprio quando i nani sono a −4 |
@@ -778,9 +777,12 @@ Il DM non spiega niente in più di quello che dice la prosa del salto.
 | A chi | Cosa |
 |---|---|
 | i nani | 2d8 pf, +6 al morale (da −4 a +2), immuni alla paura per un'ora |
-| il Re | l'acido si ferma e il conto della Guarigione si chiude: stabilizzato, a 8 pf ed esausto (`ARC07-DEF-5` §1, D77). La Corona risuona; se è vivo apre gli occhi, e al round 11 riconosce Thorik: stesso sangue, la Corona che risponde |
+| il Re | l'acido si ferma e il conto della Guarigione si chiude: stabilizzato, a 98 o 128 pf se Harbek l'ha curato (domanda 4), non più esausto (`ARC07-DEF-5` §1, D77; la guarigione toglie l'esausto, SRD Heal). La Corona risuona; se è vivo apre gli occhi, e al round 11 riconosce Thorik: stesso sangue, la Corona che risponde |
 | le statue | gli occhi di rubino si accendono |
-| i nemici nella caverna | Volontà **CD 25**: chi fallisce è in panico e fugge verso la porta; chi la supera resta scosso, e coi loro bonus la supera solo chi fa 20 naturale |
+| gli orchi nella caverna | Volontà **CD 25** `[CANONE — DM 2026-10-03, D38]`: chi fallisce è in panico e fugge verso la porta; chi la supera resta scosso, e coi loro bonus la supera solo chi fa 20 naturale |
+| gli hobgoblin e il sergente | nessuna prova: −2 a tutti i tiri per 5 round (Guida, 3C); il D38 non li tocca, perché entrano dopo l'aura (`ARC07-DEF-5`, «Chi resta, e chi arriva») |
+| i bugbear | nessun effetto |
+| Grimjaw, quando entra al round 12 | Volontà CD 18 o perde 1 round per lo shock `[CANONE — DM 2026-10-19, D11]` |
 | i PG | un round di sorpresa, il round 11 (Scena 6) |
 
 **Il veterano.** Dopo la luce si legge il box della Guida, 3D, già canone:
@@ -1090,7 +1092,7 @@ della Scena 8. Ogni riga ha l'esito etichettato che legge `ARC08-10` §5.3.
 | Riga di `ARC08-10` §5.3 | Esito **pieno** | Esito **parziale** | Esito **fallito** |
 |---|---|---|---|
 | **Posizioni tenute** | nessun lato aperto più di una volta; più di 70 nani vivi al round 10 | due o tre lati aperti; 50-70 nani | quattro o più; meno di 50: i nani al finale sono scossi `[INFERRED — Le soglie dei nani vivi vanno bene?; base: «210 morti, 90 sopravvivono» di `campaign-coherence.md` §1, che vuole i novanta come obiettivo e non come certezza]` `[INFERRED — Quale misura vale per «Posizioni tenute»? (domanda 14); base: `ARC08-DEF-2` §7, questo master e `ARC08-10` §5.3 la misurano in tre modi]` |
-| **Re Thorek stabilizzato** | vivo a 8 pf: il discorso della carica, +4 | incosciente ma vivo: nessun discorso | morto: vittoria costosa |
+| **Re Thorek stabilizzato** | vivo (pf con cui arriva, domanda 4): il discorso della carica, +4 | incosciente ma vivo: nessun discorso | morto: vittoria costosa |
 | **Evacuazione dei feriti** | nessun bugbear del condotto arriva all'altare | ci arrivano, ma il Re vive | ci arrivano e il Re muore, o muoiono le Cantitrici `[INFERRED — L'evacuazione si misura sul condotto?; base: `ARC08-10` §5.3 la chiama «Passaggi Antichi», e il condotto è l'unica via dietro l'altare sulla MAPPA 5]` |
 
 Più quattro righe libere: quanti nani al round 10; chi ha speso il punto
@@ -1103,7 +1105,7 @@ lasciato nella caverna).
 
 | Cosa | Passa al finale come | Fonte |
 |---|---|---|
-| Re vivo a 8 pf | il discorso della carica, +4 di morale | `ARC08-10` §5.3 |
+| Re vivo (pf con cui arriva, domanda 4) | il discorso della carica, +4 di morale | `ARC08-10` §5.3 |
 | i nani in formazione | cuneo di carica, +2 di morale iniziale | `ARC08-10` §5.3 |
 | Grimjaw ritirato sotto 30 pf | arriva al finale coi pf che aveva, più le due pozioni se non le ha bevute | A.4 |
 | Grimjaw abbattuto, inabile o morente, portato via | GS 15, **97** pf | card 27/11; `ARC08-DEF-2` §0-bis, «I bonus» |
@@ -1231,7 +1233,7 @@ qui c'è quello che si tira stasera. Se cambiano, cambiano lì.
 
 **A.6 · Il capitano hobgoblin**, se Grimjaw è abbattuto · `Bestiario/mostri/hobgoblin-captain-cr8.md` · GS 8 · CA 20 · pf **52** · Temp +7, Rifl +2, Vol +3 · velocità 9 m · spada lunga +10 (1d8+2, 19-20) · aura: +3 di morale agli hobgoblin entro 9 m. Coi dieci orog: **EL 14,0**. La scheda del Bestiario segna i suoi DV come INFERRED: qui non si cambiano.
 
-**A.7 · Gli alleati** · come `ARC08-DEF-2`, A.10. **Re Thorek**: stasera **8 pf**, sulla barella CA 13 (senza l'armatura corrosa dall'acido; con l'armatura CA 30), −4 da prono contro la mischia. **La Madre Superiora**: **20 pf**, un *muro di pietra*, nessuna cura grande. **Le Cantitrici**: CA 20, 98 pf, Ispirare Coraggio +2. **Hrolf Spaccascudi** e i capi: comparse, senza statistiche `[CANONE — DM 2026-11-15]`.
+**A.7 · Gli alleati** · come `ARC08-DEF-2`, A.10. **Re Thorek**: stasera **8 pf** prima della guarigione (poi 98 o 128, domanda 4), sulla barella CA 13 (senza l'armatura corrosa dall'acido; con l'armatura CA 30), −4 da prono contro la mischia. **La Madre Superiora**: **20 pf**, un *muro di pietra*, nessuna cura grande. **Le Cantitrici**: CA 20, 98 pf, Ispirare Coraggio +2. **Hrolf Spaccascudi** e i capi: comparse, senza statistiche `[CANONE — DM 2026-11-15]`.
 
 **A.8 · I pregen** · `ARC08-DEF-2`, A.11, e le carte di `ARC08-15`, coi pf e gli incantesimi che la Sessione 2 ha lasciato.
 
@@ -1277,23 +1279,21 @@ tre che cambiano la serata (1, 2 e 4, con la 20) sono anche in §0.
    round 9-10, e DEF-5 si allinea.
 2. **Gli effetti dell'Apparizione.** Il canone D38 (Volontà CD 25 come la
    presenza terrificante, chi fallisce fugge in panico, chi fa 20 resta
-   scosso) è in `ARC07-DEF-5`; la Guida (3C) scrive ancora Volontà CD 20 o
-   spaventati, −2 agli hobgoblin per 5 round, armi naniche +1, *benedizione*
-   e *luce diurna*. Consigliata: D38 su tutti i nemici nella caverna, più i
-   2d8 pf e il +6 di morale ai nani `[CANONE — DM 2026-10-18]`; il resto
-   della Guida non si applica (Scena 5).
+   scosso) è in `ARC07-DEF-5`, dove vale per i circa 30 orchi nella caverna e
+   non tocca gli hobgoblin, che entrano dopo l'aura. La Guida (3C) scrive
+   Volontà CD 20 o spaventati per 10 round agli orchi, −2 per 5 round agli
+   hobgoblin, armi naniche +1, *benedizione* e *luce diurna*. Consigliata
+   (corretta il 20/12, perché «D38 su tutti i nemici» era più forte di tutte
+   e due le fonti): D38 sugli orchi, −2 per 5 round agli hobgoblin come nella
+   Guida, nessun effetto sui bugbear, Grimjaw CD 18 al round 12 `[CANONE — DM
+   2026-10-19, D11]`, più i 2d8 pf e il +6 di morale ai nani `[CANONE — DM
+   2026-10-18]`; il resto della Guida non si applica (Scena 5).
 3. **Gli hobgoblin immuni alla paura.** La MAPPA 5 e la CM-1 lo scrivono,
    nessuna scheda del Bestiario lo dà. Consigliata: tirano come gli altri.
-4. **Il Re dopo la *guarigione*** (B7). Il D12 fa rendere alla *guarigione*
-   10 pf per livello; `ARC07-DEF-5` §8 («Se i PG…», D77 e D90) dice che ogni
-   cura in più gli alza i pf e che *guarigione* toglie l'esausto;
-   `ARC08-DEF-2` (domanda 3), `ARC08-10` §5.3 e il D77 di DEF-5 lo vogliono a
-   8 pf fino al finale. Consigliata: la *guarigione* ferma il conto e il Re
-   resta a 8 pf, esausto (Scena 1).
-   I numeri che ci sono: con l'armatura il Re ha CA 30 e 196 pf massimi
-   (`ARC08-DEF-2`, A.10); tolta l'armatura corrosa ha 8 pf e CA 13
-   (`ARC08-DEF-2`, «Gli 8 pf»). Quanti pf toglie l'acido a ogni round
-   `ARC08-DEF-2` non lo scrive: qui lo sostituisce il conto delle tre prove.
+4. **Il Re dopo la *guarigione*** (B7). *Decisa da Jfs 20/12: seguire le regole.* La voce SRD 3.5 di *Heal* (`guarigione`) cura 10 pf per livello d'incantatore, fino a 150 per lancio (il tetto è sulla cura, non sui pf massimi), e toglie l'esausto, l'affaticato, l'avvelenato, la cecità, la sordità, la nausea, lo stordimento, la confusione, il risucchio di caratteristica e le malattie; non toglie i livelli negativi `[SRD: Heal]`. Il Re parte da **8 pf** (stato del Cuore, `ARC08-DEF-2`, «Gli 8 pf»); il massimo è **196** (`ARC08-DEF-2`, A.10: il massimo non cambia togliendo l'armatura, ed è quello che Dana ricarica ogni alba). Con LI 9 (chierico, SRD): 8 + 90 = **98**. Con LI 12 (scheda di Harbek, `ARC08-01`, «12° con Sag 22`) `[INFERRED — Il LI 12 dal Sacerdote delle Rune; base: ARC08-01 §Harbek e Bestiario/png/Harbek_Runaforte.md; il +3 viene da FRCS p. 51, Non-SRD, da verificare sulla copia]`: 8 + 120 = **128**. Una seconda guarigione a LI 12 porta a 248, che il massimo riduce a **196**: il tetto si raggiunge con due cure, non con una.
+   **L'acido.** Nella voce SRD l'acido non è veleno: la guarigione non lo cura e non ferma i suoi danni. Il danno è 2d6 a round finché il Re porta l'armatura (`ARC08-DEF-2`, A.10 e «Il conto del Re», punto 3). In questo file l'armatura è già tolta («Il Re, adesso»): per la regola, l'acido non continua, e «8 pf» non deriva da un conto dei danni ma dal canone del 22/10 («qualunque fosse il conto», `ARC08-DEF-2`).
+   **Le prove.** Il conto del pronto soccorso (CD 25, riga «Guarigione sul Re» della Scena 1) non alza i pf: il pronto soccorso dell'SRD stabilizza con CD 15 e basta. Con la guarigione lanciata, il conto serve solo a stabilizzare il Re se scende sotto zero, e la sfera al round 9 ferma l'acido solo se l'armatura è ancora addosso.
+   **Consigliata:** seguire le regole. Guarigione di Harbek → 98 pf (LI 9) o 128 (LI 12), non più esausto; i pf con cui il Re arriva al finale sono quelli dopo la cura, e la riga `ARC08-10` §5.3 e la tabella dei bonus si aggiornano di conseguenza. Il conto delle prove resta solo per la stabilizzazione.
 5. **La linea dei novanta.** Il master risolve i nani a lato, con gli
    «sfondatori» per lato (§0-bis): un metodo suo, perché la Guida dà le
    ondate e non dice quanti arrivano agli eroi. Consigliata: questo.
@@ -1339,7 +1339,7 @@ tre che cambiano la serata (1, 2 e 4, con la 20) sono anche in §0.
     ha… ascoltato…»*, poi perde i sensi. `ARC07-DEF-5` Scena 2: *«Tu…
     portatore… degno.»*, resta sveglio ed esausto, parla e comanda (D77), e
     in Scena 3 dice lui «SOPRA». Consigliata: la frase di `ARC08-11`, poi
-    resta sveglio ed esausto come in DEF-5, senza svenire.
+    resta sveglio, ed esausto solo se la guarigione di Harbek non c'è stata (domanda 4), come in DEF-5, senza svenire.
 16. **Hrolf e Dana sul colpo al Re** (B4). In `ARC07-DEF-5` Scena 2 il
     colpo lo prende Dana, e Hrolf solo dopo che Dana è caduta (D92); qui lo
     prende Hrolf. Consigliata: Dana se è alla barella, Hrolf se Dana è alla

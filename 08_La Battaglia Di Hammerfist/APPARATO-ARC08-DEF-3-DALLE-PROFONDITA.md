@@ -34,6 +34,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | al tavolo («ascolto l'acqua») tira Ascoltare, alternativa | 15 |
 | SCENA 4 | Tempra | 16 |
 | SCENA 5 | Volontà | 25 |
+| SCENA 5 | Volontà | 18 |
 | SCENA 6 | All'arrivo ogni PG tira Volontà | 15 |
 | SCENA 6 | Dopo la Volontà | 25 |
 | SCENA 7 | pf, Presenza | 18 |
