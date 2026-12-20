@@ -751,6 +751,14 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Criteri:
     - [ ] il rapporto confronta bandit e ruff sugli stessi file e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-bandit.md`
 
+- [ ] **R-296** Quando una milestone è pronta, `milestone.yml` apre da solo la PR di rilascio in bozza, senza mai doppioni
+  - Padre: D · Canale: testing · Resp: `piattaforma`, `sviluppatore`, `autore-documenti` · Dip: — · Dal: 2026-12-20 · Fonte: card di Jfs 20/12 «Sì, PR in bozza» (cmsg_019sykApdKEBBe8D8NJyiFEGCHMKa15kUyC3J6YmcbEMQ8), ADR-0100, ADR-0152 · Budget: 20 · Milestone: continuo · Thread: Aprire da sola la PR di rilascio
+  - Chiusura: il job `rilascio` di `milestone.yml` prepara `rilascio/vX.Y.Z` con `release_plan.py --prepara` e apre la PR in bozza; una alla volta, nessuna se ce n'è una aperta, se il ramo ha già una PR (anche chiusa) o se la versione ha già tag o sezione. Release-please e changesets sono valutati e non adottati (ADR-0191).
+  - Misura: `python3 -m pytest -q scripts/tests/test_rilascio.py`: 35 test, di cui 7 eseguono il passo del workflow con una milestone finta, un `gh` finto e un remoto git locale. Non provato su GitHub.
+  - Criteri:
+    - [x] decisione, preparazione e passo del workflow provati a secco, con i sette casi senza doppioni · `python3 -m pytest -q scripts/tests/test_rilascio.py`
+    - [ ] al primo rilascio vero la PR si apre in bozza e i controlli richiesti partono · `non verificabile: serve una milestone pronta su GitHub`
+
 ## 7. Ondata E · ARC-08 e gioco
 
 - [ ] **R-040** #559 (ARC-08 al 14° e Fauci di Palude Vecchio da GS 15 a GS 16, proposta non ancora su main): revisione e merge
