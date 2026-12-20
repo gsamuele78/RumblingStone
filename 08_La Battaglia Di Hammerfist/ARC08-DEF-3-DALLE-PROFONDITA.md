@@ -7,7 +7,7 @@
 > Hammerfist (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) dentro il Cuore della
 > Montagna, dove la ritirata di `ARC08-DEF-2` li ha portati col Re a 8 pf (prima della guarigione di Harbek: il numero con cui arriva al finale è nella domanda 4).
 > Tengono la caverna per otto round contro tre ondate (incontro 3A). Al round
-> 9 si accende la sfera, al round 10 i giocatori posano le schede dei pregen,
+> 9 compare la sfera, al round 10 i giocatori posano le schede dei pregen,
 > e dal round 11 combattono coi loro personaggi (incontro 3B), contro quello
 > che resta dell'orda e contro Grimjaw, o il capitano che ne prende il posto.
 >
@@ -48,7 +48,7 @@
 > alla porta, e sull'altare il Re respira a fatica. Per otto round i quattro
 > eroi tengono la caverna contro gli orchi, gli hobgoblin e gli assassini che
 > salgono dal buio, mentre qualcuno tiene il Re in vita con le mani. Poi sopra
-> l'altare si accende una sfera di luce, e i giocatori capiscono chi sta
+> l'altare compare una sfera di metallo fuso, e i giocatori capiscono chi sta
 > arrivando.
 
 > **La cornice.** Fino al round 10 i giocatori non giocano i loro
@@ -110,7 +110,7 @@ quali incantesimi hanno speso gli eroi, e se Grimjaw è ancora in campo.
    due round ciascuna: gli orchi, gli hobgoblin col loro sergente, i bugbear
    che salgono anche dal condotto dietro l'altare. Ogni round qualcuno deve
    tenere il Re in vita con una prova di Guarigione.
-2. **La sfera.** Al round 9 l'aria sopra l'altare si accende; al round 10 i
+2. **La sfera.** Al round 9 sopra l'altare compare la sfera di metallo fuso; al round 10 i
    giocatori posano le schede dei pregen e capiscono chi sta arrivando. Qui
    la serata dei pregen finisce.
 3. **Il ritorno.** La serata dopo comincia dal round 11: i Rumbling Stones
@@ -322,7 +322,7 @@ Il tetto è **EL ≤ APL + 4** (`npc-villain-boosting`). L'APL dei pregen è 12
   tensione passa alle ondate. Dopo la guarigione il Re ha **98 pf** (LI 9) o **128** (LI 12), e non è più esausto `[INFERRED — Quanti pf dopo la guarigione di Harbek, e a che livello d'incantatore? (domanda 4); base: SRD Heal, 10 pf per livello d'incantatore, massimo 196; LI 12 dalla scheda ARC08-01, Non-SRD, da verificare su FRCS p. 51]`.
 - **Se muore** prima della sfera, muore `[CANONE — DM 2026-11-26, card
   «Resta com'è: può morire»]`: `ARC08-10` §5.3, riga «fallito», vittoria
-  costosa. La sfera si accende lo stesso (Scena 5).
+  costosa. La sfera compare lo stesso (Scena 5).
 
 ### Il punto eroe
 
@@ -727,7 +727,7 @@ colpo: *luce diurna* o fiamme sui pilastri tolgono la copertura, e chi è
 scoperto non ha più furtivo da nascosto.
 
 **Sviluppi.** Alla fine del round 8 il DM guarda la sala: quanti nani, il
-Re, gli eroi. Al round 9 si accende la sfera, comunque vada.
+Re, gli eroi. Al round 9 compare la sfera, comunque vada.
 
 **Scalare lo scontro.**
 
@@ -749,8 +749,8 @@ Re, gli eroi. Al round 9 si accende la sfera, comunque vada.
 
 **Quando**: round 9-10, fine della serata coi pregen. **Durata**: 20 minuti.
 
-**Il round 9.** Sopra l'altare, a 3 m, l'aria si accende. Il round va in
-quest'ordine `[INFERRED — In che ordine va il round 9? (domanda 20); base: la Guida (3C) accende la sfera al round 9 senza dire quando; consigliata: questo]`:
+**Il round 9.** Sopra l'altare, a 3 m, l'aria brilla e la sfera si materializza (Guida, 3C). Il round va in
+quest'ordine `[INFERRED — In che ordine va il round 9? (domanda 20); base: la Guida (3C) fa comparire la sfera al round 9 senza dire quando; consigliata: questo]`:
 
 1. **Chi è già adiacente al Re agisce**, nell'ordine d'iniziativa: i bugbear
    arrivati accanto alla barella alla fine del round 8 (Scena 4), e chi sta
@@ -805,7 +805,7 @@ Scena 8; il congegno è del master, per dare un congedo all'eroe]`.
 | Nala | chi l'ha giocata | Ispirare Coraggio: +2, e +3 ai nani col Canto di Guerra Nanico (`ARC08-15`) |
 | Ragnhild, Yrsa | chi le ha giocate; se le muoveva il DM, nessuno | lo stendardo, o un *muro* |
 
-**Se il Re è morto.** La sfera si accende lo stesso. Thorik arriva su un
+**Se il Re è morto.** La sfera compare lo stesso. Thorik arriva su un
 altare dove il Re non c'è più, e la Corona risuona per nessuno. È il ramo
 della vittoria costosa (`ARC08-10` §2): il Re non pronuncia il discorso
 della carica, e al finale lo pronuncia Borin, se è vivo (`ARC08-DEF-2`, «Il
@@ -1129,8 +1129,8 @@ lasciato nella caverna).
 | …prendono vivo il sergente | parla in cambio della vita: quanti sono nel tunnel, e che Grimjaw è vivo (o chi comanda al suo posto) |
 | …dopo la sfera inseguono i fuggiaschi nel tunnel | trovano la guardia nera al round 12 nel tunnel stretto, a 1,5 m di fronte: Grimjaw ha il vantaggio del posto, e i nani non possono aiutare |
 | …Thorik vuole parlare col Re | il Re dice una frase sola (Scena 6), poi perde i sensi (domanda 15). Ritrova la voce quando la caverna è libera, per dire «SOPRA» (Scena 8) |
-| …un bugbear è accanto al Re quando si accende la sfera | colpisce prima della luce, solo se era già adiacente alla fine del round 8; dopo la luce nessuno si avvicina più (Scena 5, l'ordine del round 9) |
-| …i giocatori non vogliono posare i pregen | la sfera si accende lo stesso; il passaggio è il punto di taglio. Si può giocare il round 10 coi pregen, poi i PG dal round 11 |
+| …un bugbear è accanto al Re quando compare la sfera | colpisce prima della luce, solo se era già adiacente alla fine del round 8; dopo la luce nessuno si avvicina più (Scena 5, l'ordine del round 9) |
+| …i giocatori non vogliono posare i pregen | la sfera compare lo stesso; il passaggio è il punto di taglio. Si può giocare il round 10 coi pregen, poi i PG dal round 11 |
 
 ### Se va male — cosa costa ogni fallimento
 
@@ -1276,7 +1276,7 @@ tre che cambiano la serata (1, 2 e 4, con la 20) sono anche in §0.
    Grimjaw a fine round 11 e il suo ingresso al 12 `[CANONE — DM
    2026-10-19, D11]`. `ARC07-DEF-5` r.541 e la nota della CM-1 (r.1252)
    dicono che nella regia lunga i PG arrivano «al Round 8». Consigliata:
-   round 9-10, e DEF-5 si allinea.
+   round 9-10, e DEF-5 si allinea. Le regole: la sfera è un evento del DM, non un incantesimo, e l'SRD non ordina i round; chi entra in uno scontro già in corso tira l'iniziativa e agisce dal round dopo, quindi dal 10 al più presto. Il round 10 senza i PG (Guida, «Meccaniche di transizione») è una scelta della Guida, non una regola; il round di sorpresa viene dal D90 `[CANONE]`.
 2. **Gli effetti dell'Apparizione.** Il canone D38 (Volontà CD 25 come la
    presenza terrificante, chi fallisce fugge in panico, chi fa 20 resta
    scosso) è in `ARC07-DEF-5`, dove vale per i circa 30 orchi nella caverna e
@@ -1355,7 +1355,7 @@ tre che cambiano la serata (1, 2 e 4, con la 20) sono anche in §0.
     getta sul Re, e la abbattono cinque o sei frecce
     `[CANONE — DM 2026-10-18]`. Vale anche nella 3A, contro gli archi degli
     hobgoblin? Consigliata: sì, finché è alla barella.
-20. **L'ordine del round 9.** La Guida (3C) accende la sfera al round 9 e
+20. **L'ordine del round 9.** La Guida (3C) fa comparire la sfera al round 9 e
     non dice in quale momento del round. Il master fissa l'ordine: prima chi è
     già adiacente al Re, poi la luce, poi nessuno si avvicina più all'altare
     (Scena 5). Consigliata: questo.
