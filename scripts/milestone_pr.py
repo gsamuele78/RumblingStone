@@ -9,9 +9,17 @@ Regola, nell'ordine; una PR che ha già una milestone non si tocca mai:
    campo `Milestone:` di `plans/PIANO-RIPRESA-ORCHESTRATA.md`. Il nodo si
    legge da `Nodo: R-nnn` nel corpo della PR, e in mancanza dal prefisso
    `R-nnn:` del titolo.
-4. Una PR senza nodo, con un nodo `continuo` o `da-collocare`, con un nodo
-   che il piano non ha, o con nodi che puntano a versioni diverse non prende
-   niente: va nell'elenco per Jfs. La milestone non si inventa.
+4. Una PR senza nodo, con un nodo `continuo` o `da-collocare`, o con un
+   nodo che il piano non ha, prende la versione in cui entra, come fa la
+   community (la milestone è il rilascio che la contiene): unita fino al
+   7/12 (tag v1.1.2, ultimo della linea 1.1) `v1.1.0`, dopo o ancora aperta la
+   prossima versione non rilasciata, e fra le non rilasciate la sceglie il
+   contenuto, cioè i file toccati (esclusi i registri di servizio: MEMORIA,
+   CHANGELOG, MEMORIA-STORICA, INDEX, piano): regole e plugin di sistema
+   `v1.2.0`; arco, volume, booklet e stampa `v1.3.0`; piattaforma, CI, piano e
+   documentazione (e le PR di soli registri) `v1.5.0`. Per una PR aperta il
+   nodo si cerca anche nel piano del suo ramo, dove un nodo nuovo c'è già.
+5. Solo nodi su versioni diverse restano nell'elenco: nessuna regola sceglie.
 
 La barra di GitHub misura il lavoro fatto. La prontezza di un rilascio resta
 `piano_ripresa.py --milestone`.
@@ -45,6 +53,28 @@ RADICE = Path(__file__).resolve().parent.parent
 PIANO = RADICE / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
 FINE_V100 = "2026-10-23"  # tag v1.0.0: prima di questo giorno, v1.0.0
 FINE_V110 = "2026-12-05"  # tag v1.1.0: fino a questo giorno compreso, v1.1.0
+FINE_LINEA_V11 = "2026-12-07"  # tag v1.1.2: l'ultimo rilascio della linea 1.1
+SERVIZIO = re.compile(r"^(MEMORIA\.md|README\.md|plans/(CHANGELOG|MEMORIA-STORICA|INDEX|PIANO-RIPRESA-ORCHESTRATA|LAVORO-IN-CORSO)\.md|docs/INDEX\.md|plans/colloca-esiti\.jsonl)$")
+CLASSI = (  # (versione, regex sul percorso), in ordine: vince la prima che combacia
+    ("v1.2.0", re.compile(r"^(sistemi/|scripts/(verifica_|riscontro_|misura_plugin|lessico_regole|dnd|dm_regole)|scripts/tests/test_(sottosistemi|plugin|regole|verifica|riscontro|condizioni)|docs/reference/(REGOLE|COPERTURA)|plans/esperimenti/(r2[0-9][0-9]|regole))")),
+    ("v1.3.0", re.compile(r"^(\d\d_|10-stand-alone/|Bestiario/|campaign/|skills/rumblingstone-(editoria|module-standard|narrative-style|indagine|art-direction)|scripts/[^/]*(booklet|stampa|fregio|carattere|typst|mappa|mappe|map_|render_|statblock)|scripts/tests/test_[^/]*(booklet|stampa|fregio|mappe|statblock)|docs/(reference/RIFERIMENTO-(BOOKLET|MAPPE|BESTIARIO)|how-to/GUIDA-BOOKLET))")),
+)
+CLASSE_PIATTAFORMA = "v1.5.0"
+
+
+def versione_dal_contenuto(file: list[str]) -> tuple[str, str]:
+    """La milestone non rilasciata che i file toccati sostengono, e perché."""
+    veri = [f for f in file if not SERVIZIO.match(f)]
+    conti = {}
+    for f in veri:
+        for v, rx in CLASSI:
+            if rx.match(f):
+                conti[v] = conti.get(v, 0) + 1
+                break
+    if conti:
+        v = max(conti, key=lambda k: (conti[k], k == "v1.2.0"))
+        return v, f"contenuto: {conti[v]} file su {len(veri)} di " + ("regole" if v == "v1.2.0" else "volume e booklet")
+    return CLASSE_PIATTAFORMA, "contenuto: piattaforma, piano o documentazione" if veri else "contenuto: solo registri di servizio (piattaforma)"
 TITOLO_V100 = "v1.0.0 · Base iniziale"
 RE_NODO_CORPO = re.compile(r"^\s*Nodo:\s*(R-\d{3,4})\s*$", re.MULTILINE)
 RE_NODO_TITOLO = re.compile(r"^\s*(R-\d{3,4})\b")
@@ -92,18 +122,20 @@ def decidi(pr: dict, nodi: dict[str, str]) -> tuple[str | None, str]:
     if unita and unita <= FINE_V110:
         return "v1.1.0", "unita tra il 23/10 e il 5/12"
     ids = nodi_della_pr(pr.get("title", ""), pr.get("body", ""))
-    if not ids:
-        return None, "elenco: senza nodo"
-    valori = {i: nodi.get(i) for i in ids}
-    ignoti = [i for i, v in valori.items() if v is None]
-    if ignoti:
-        return None, f"elenco: nodo {','.join(ignoti)} non nel piano"
-    versioni = {v for v in valori.values() if RE_VERSIONE.match(v or "")}
-    if not versioni:
-        return None, f"elenco: nodo {','.join(ids)} è {'/'.join(sorted(set(valori.values())))}"
+    noti = dict(pr.get("nodi_testa") or {})
+    noti.update(nodi)
+    versioni = {noti[i] for i in ids if RE_VERSIONE.match(noti.get(i) or "")}
     if len(versioni) > 1:
         return None, f"elenco: nodi su versioni diverse ({', '.join(sorted(versioni))})"
-    return versioni.pop(), f"nodo {','.join(ids)}"
+    if versioni:
+        return versioni.pop(), f"nodo {','.join(ids)}"
+    # Nessuna versione dal nodo: la milestone è il rilascio che contiene la PR.
+    if unita and unita <= FINE_LINEA_V11:
+        return "v1.1.0", "unita il 6-7/12, nella linea 1.1 (tag v1.1.1 e v1.1.2): senza versione dal nodo"
+    motivo = ("senza nodo" if not ids else
+              f"nodo {','.join(ids)} è {'/'.join(sorted({noti.get(i) or 'non nel piano' for i in ids}))}")
+    v, perche = versione_dal_contenuto(pr.get("file") or [])
+    return v, f"{'unita dopo il 7/12' if unita else 'aperta'}: {motivo}; {perche}"
 
 
 def titoli_milestone() -> dict[str, tuple[int, str]]:
@@ -208,6 +240,21 @@ def main() -> int:
         a.scrivi = True
     else:
         lista = tutte_le_pr()
+    for p in lista:
+        if p["state"] == "open" and not p["milestone"]:
+            ids = nodi_della_pr(p["title"], p["body"])
+            if any(i not in nodi for i in ids):
+                try:
+                    sha = json.loads(gh("api", f"repos/{{owner}}/{{repo}}/pulls/{p['number']}"))["head"]["sha"]
+                    testa = gh("api", f"repos/{{owner}}/{{repo}}/contents/plans/PIANO-RIPRESA-ORCHESTRATA.md?ref={sha}", "-H", "Accept: application/vnd.github.raw")
+                    p["nodi_testa"] = milestone_dei_nodi(testa)
+                except (SystemExit, OSError):
+                    pass
+    for p in lista:  # i file servono solo a chi non ha una versione dal nodo
+        regola = decidi(p, nodi)[1]
+        if regola.startswith(("unita dopo il 7/12", "aperta")):
+            blocchi = json.loads(gh("api", "--paginate", "--slurp", f"repos/{{owner}}/{{repo}}/pulls/{p['number']}/files?per_page=100"))
+            p["file"] = [f["filename"] for blocco in blocchi for f in blocco]
     righe, da_scrivere = [], []
     for p in sorted(lista, key=lambda x: x["number"]):
         v, regola = decidi(p, nodi)

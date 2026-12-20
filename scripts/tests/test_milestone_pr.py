@@ -42,15 +42,26 @@ class Regola(unittest.TestCase):
     def test_aperta_prende_il_nodo(self):
         self.assertEqual(m.decidi(pr(state="open", merged_at=None, body="Nodo: R-002"), NODI)[0], "v1.5.0")
 
-    def test_continuo_e_da_collocare_vanno_nell_elenco(self):
+    def test_continuo_e_da_collocare_si_scelgono_dal_contenuto(self):
         for n in ("R-003", "R-004"):
-            v, r = m.decidi(pr(body=f"Nodo: {n}"), NODI)
-            self.assertIsNone(v)
-            self.assertTrue(r.startswith("elenco"), r)
+            self.assertEqual(m.decidi(pr(body=f"Nodo: {n}", file=["sistemi/dnd35/dati/x.toml"]), NODI)[0], "v1.2.0")
 
-    def test_senza_nodo_o_nodo_ignoto_vanno_nell_elenco(self):
-        self.assertTrue(m.decidi(pr(), NODI)[1].startswith("elenco"))
-        self.assertIn("non nel piano", m.decidi(pr(body="Nodo: R-999"), NODI)[1])
+    def test_senza_nodo_o_nodo_ignoto_si_sceglie_dal_contenuto(self):
+        self.assertEqual(m.decidi(pr(file=["08_La Battaglia/ARC08-DEF-3.md", "MEMORIA.md"]), NODI)[0], "v1.3.0")
+        self.assertEqual(m.decidi(pr(body="Nodo: R-999", file=[".github/workflows/x.yml"]), NODI)[0], "v1.5.0")
+
+    def test_solo_registri_di_servizio_va_in_piattaforma(self):
+        v, r = m.decidi(pr(file=["MEMORIA.md", "plans/CHANGELOG.md"]), NODI)
+        self.assertEqual(v, "v1.5.0")
+        self.assertIn("registri", r)
+
+    def test_unita_il_7_dicembre_senza_nodo_e_nella_linea_1_1(self):
+        self.assertEqual(m.decidi(pr(merged_at="2026-12-07T08:00:00Z"), NODI)[0], "v1.1.0")
+        self.assertEqual(m.decidi(pr(merged_at="2026-12-08T08:00:00Z", file=["sistemi/a.toml"]), NODI)[0], "v1.2.0")
+
+    def test_un_nodo_nuovo_si_legge_dal_piano_del_ramo(self):
+        v, _ = m.decidi(pr(state="open", merged_at=None, body="Nodo: R-777", nodi_testa={"R-777": "v1.5.0"}), NODI)
+        self.assertEqual(v, "v1.5.0")
 
     def test_nodi_su_versioni_diverse_non_si_indovinano(self):
         v, r = m.decidi(pr(body="Nodo: R-001\nNodo: R-002\n"), NODI)
