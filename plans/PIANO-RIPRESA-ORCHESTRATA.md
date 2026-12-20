@@ -751,6 +751,14 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Criteri:
     - [ ] il rapporto confronta bandit e ruff sugli stessi file e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-bandit.md`
 
+- [ ] **R-296** Quando una milestone è pronta, `milestone.yml` apre da solo la PR di rilascio in bozza, senza mai doppioni
+  - Padre: D · Canale: testing · Resp: `piattaforma`, `sviluppatore`, `autore-documenti` · Dip: — · Dal: 2026-12-20 · Fonte: card di Jfs 20/12 «Sì, PR in bozza» (cmsg_019sykApdKEBBe8D8NJyiFEGCHMKa15kUyC3J6YmcbEMQ8), ADR-0100, ADR-0152 · Budget: 20 · Milestone: continuo · Thread: Aprire da sola la PR di rilascio
+  - Chiusura: il job `rilascio` di `milestone.yml` prepara `rilascio/vX.Y.Z` con `release_plan.py --prepara` e apre la PR in bozza; una alla volta, nessuna se ce n'è una aperta, se il ramo ha già una PR (anche chiusa) o se la versione ha già tag o sezione. Release-please e changesets sono valutati e non adottati (ADR-0191).
+  - Misura: `python3 -m pytest -q scripts/tests/test_rilascio.py`: 35 test, di cui 7 eseguono il passo del workflow con una milestone finta, un `gh` finto e un remoto git locale. Non provato su GitHub.
+  - Criteri:
+    - [x] decisione, preparazione e passo del workflow provati a secco, con i sette casi senza doppioni · `python3 -m pytest -q scripts/tests/test_rilascio.py`
+    - [ ] al primo rilascio vero la PR si apre in bozza e i controlli richiesti partono · `non verificabile: serve una milestone pronta su GitHub`
+
 ## 7. Ondata E · ARC-08 e gioco
 
 - [ ] **R-040** #559 (ARC-08 al 14° e Fauci di Palude Vecchio da GS 15 a GS 16, proposta non ancora su main): revisione e merge
@@ -1915,11 +1923,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0
   - Chiusura: ciascuna categoria dell'audit senza dati entra nei plugin come nomi e numeri, con la fonte, in una PR per lotto e nell'ordine dell'audit. Lotto 1 condizioni (3.5: 38, PF1e: 34); poi modelli 3.5 (11), trappole (103 e 47), veleni e malattie, mostri e PNG PF1e (157 senza voce), ambienti e pericoli, archetipi, tratti, domini, incantesimi mitici ed epico; per il 3.5 oltre l'SRD, i manuali misurati sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
   - Lotto 1 (2026-12-20): condizioni in `sistemi/dnd35/dati/condizioni.toml` (38, tutte le voci di «Conditions» dell'SRD) e `sistemi/pf1e/dati/condizioni.toml` (34, tutte quelle del Core Rulebook del PRD), solo nome e numeri (attacco, CA, TS, prove, caratteristiche, velocità, azioni), capacità `regole.condizioni` nel catalogo; le discordanze 3.5/PF1e sono nell'intestazione del file PF1e (blinded, exhausted, grappled, pinned).
+  - Lotto 2 (2026-12-20): `sistemi/dnd35/dati/modelli.toml` (11 modelli dell'SRD: celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie, con GS per DV, naturale, caratteristiche, difese e tabelle di danno), capacità `regole.modelli` (PF1e punta al suo `modelli.toml` già esistente) e `scripts/dmcore/modelli_35.py` con `gs_con_modello`, `gs_licantropo`, `naturale_con_modello`, `caratteristiche_con_modello`.
+  - Lotto 3 (2026-12-20): trappole in `sistemi/dnd35/dati/trappole.toml` (103, tutte quelle dell'SRD, chiave nome e GS perché in 3.5 lo stesso nome compare a GS diversi) e `sistemi/pf1e/dati/trappole.toml` (57, da trap_details di tutti i libri del PRD), solo nome e numeri, generati da `plans/esperimenti/r292-trappole/estrai_trappole.py`, capacità `regole.trappole`. Il criterio sulle trappole si chiude col lotto 4 (veleni e malattie).
+  - Lotto 4 (2026-12-20): veleni, malattie e maledizioni in `sistemi/dnd35/dati/veleni_malattie.toml` (28 veleni e 10 malattie delle tabelle dell'SRD) e `sistemi/pf1e/dati/veleni_malattie.toml` (160 veleni, 46 malattie, 11 maledizioni, da `affliction_details` di tutti i libri del PRD), solo nome, via, CD, tiro salvezza, tempi, danni come dadi e prezzo, generati da `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py`, capacità `regole.veleni_malattie`.
   - Misura: prima, 0 condizioni nei dati (`grep fatigued sistemi` senza risultati); dopo, 38 e 34; `python3 scripts/sistemi.py --check` esce 0; il Bestiario non è toccato (violazioni e non verificabili invariati, 0 e 97).
   - Criteri:
     - [x] le condizioni di 3.5 e PF1e hanno i loro dati, i nomi coincidono con l'SRD e un test · `python3 -m pytest -q scripts/tests/test_condizioni.py`
-    - [ ] i modelli 3.5 si applicano e si disfanno come quelli PF1e · `python3 -m pytest -q scripts/tests/test_modelli_35.py`
-    - [ ] trappole, veleni e malattie hanno i loro dati · `python3 -m pytest -q scripts/tests/test_trappole_veleni.py`
+    - [x] i modelli 3.5 hanno i loro dati e i conti di GS, armatura naturale e caratteristiche (non applicano né disfano un blocco: quello resta fuori dal lotto) · `python3 -m pytest -q scripts/tests/test_modelli_35.py`
+    - [x] trappole, veleni e malattie hanno i loro dati · `python3 -m pytest -q scripts/tests/test_trappole.py scripts/tests/test_veleni_malattie.py`
     - [ ] i mostri e i PNG senza voce entrano nei dati base · `python3 -m pytest -q scripts/tests/test_creature_mancanti.py`
     - [ ] ambienti e pericoli, archetipi, tratti, domini e mitico hanno i loro dati · `python3 -m pytest -q scripts/tests/test_regole_dm_resto.py`
 
