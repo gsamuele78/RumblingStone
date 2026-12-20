@@ -39,3 +39,4 @@
 "bonus.cumulo" = "il cumulo dei bonus per tipo e le sorgenti (oggetti, talenti, razze) che una scheda può dichiarare sui tiri salvezza e sull'attacco (ADR-0126)"
 "stampa.etichette" = "le sigle meccaniche stampate nel riquadro della creatura (CA, pf, TS, Vel, GS, Iniziativa, Sensi)"
 "regole.condizioni" = "le condizioni (accecato, spaventato, in lotta…) come numeri che cambiano un tiro: attacco, CA, TS, prove, caratteristiche, velocità, azioni (R-292, lotto 1)"
+"regole.modelli" = "i modelli (templates) di creatura come numeri: GS, armatura naturale, caratteristiche, difese; solo nome e numeri (R-292, lotto 2)"
