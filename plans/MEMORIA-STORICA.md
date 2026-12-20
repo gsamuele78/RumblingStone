@@ -5833,3 +5833,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il libro non è nel repo: due fonti concordi non provano la stampa, e un potere assente da entrambe manca anche in tabella. I poteri di disciplina del Psion e quelli dei manuali successivi restano senza dati. I punti potere non sono in tabella, quindi chi vorrà un costo dovrà cercarlo a parte. Con questo lotto R-221 ha 6 criteri su 6; la chiusura del nodo, col suo «Visto», spetta al merge.
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
+
+### MS-0482 · 2026-12-20 · Set d'oro degli agenti: casi della W50 e caso 1 della W51, il modello resta sotto la baseline
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0154
+- **Nodo:** R-159
+- **Temi:** instradamento agenti, set d'oro, routine del lunedì
+- **Origine:** coordinatore 20/12 13:41: Jfs ha scelto la consigliata su tutte le card tra le 13:36 e le 13:40 UTC. Voci di origine in coda, `audit-settimanale-pr-e-decisioni.md`.
+- **Testo:** `raccogli_casi_agenti.py applica` porta nel set undici casi della W50 (sviluppatore 2, autore-master 2, regolista 2, piattaforma 2, custode-canone, autore-prosa-gioco, nessuno) e il caso 1 della W51 (autore-master), tutti «tieni», 0 tolti, tetto rimesso, hook invariato. Il set passa da 42 a 54 casi.
+- **Misura:** test prima/dopo: giusti 5/28 → 7/33, macro-F1 1205/8568 → 1363/8619 (0,141 → 0,158); dev 4/14 → 5/21; tutto 9/42 → 12/54. La classe maggioritaria del dev passa da piattaforma a sviluppatore e la baseline sul test fa 11/33 giusti: il classificatore dell'hook (7/33) resta sotto la baseline più banale. La misura dice dove guardare, con n=33 non dimostra.
+- **Questioni aperte:** il richiamo sui casi di autore-master (0 su 6) e regolista (0 su 5) è il punto debole da affrontare prima del modello su menu chiuso del nodo R-139.
