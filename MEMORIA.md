@@ -87,6 +87,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 4: veleni e malattie dell'SRD 3.5 (28 e 10) e veleni, malattie e ma… | 🟡 Lotto 4 di 8: seguono mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora i dati. |
+| 2026-12-20 | PIANO-RIPRESA (R-296) | Quando una milestone è pronta, `milestone.yml` apre da solo la PR di rilascio i… | 🟡 Scelta di Jfs su card «Sì, PR in bozza»; ADR-0191. Release-please e changesets valutati e non adottati (Conventional Commits, CHANGELOG scritto a mano). Prov… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 3: le trappole dell'SRD 3.5 (103) e del PRD PF1e (57) nei plugin co… | 🟡 Lotto 3 di 8: seguono veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora le trappole. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 2: i 11 modelli dell'SRD 3.5 nei plugin come nomi e numeri (GS per… | 🟡 Lotto 2 di 8: seguono trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento chiama ancora i conti. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-169, la guardia su `text.costs`: `misura_stampa.py --costi` ferma `widow` e… | 🟡 Criteri 5 su 5; il [x] attende il Visto della #965. Passa oggi (nessun `text.costs` nel tema); con `#set text(costs: (widow: 0%))` esce 1. Test nuovi 20 verd… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, correzione dopo il merge del lotto 4: la marca di fonte privata sui dati… | Il revisore automatico ha lasciato due rilievi sulla #954. Il primo era giusto: le tabelle [tob], [ombra], [patto] e… |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 6: i soulmeld del Magic of Incarnum per nome | 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), con la loro chakra (11 distinte; alcuni soulmeld ne han… |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 7: i poteri psionici dell'SRD per nome | 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, tracciatura del nuovo default dei booklet dopo la #658: nota di superame… | 🟡 Solo documentazione. R-169 resta aperto per la guardia su `text.costs`. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 486 voci, l'ultima MS-0486 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 487 voci, l'ultima MS-0487 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
