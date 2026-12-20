@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-169, la guardia su `text.costs`: `misura_stampa.py --costi` ferma `widow` e… | 🟡 Criteri 5 su 5; il [x] attende il Visto della #965. Passa oggi (nessun `text.costs` nel tema); con `#set text(costs: (widow: 0%))` esce 1. Test nuovi 18 verd… |
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-169, la guardia su `text.costs`: `misura_stampa.py --costi` ferma `widow` e… | 🟡 Criteri 5 su 5; il [x] attende il Visto della #965. Passa oggi (nessun `text.costs` nel tema); con `#set text(costs: (widow: 0%))` esce 1. Test nuovi 20 verd… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 1: le condizioni di 3.5 (38) e PF1e (34) nei plugin come nomi e num… | 🟡 Lotto 1 di 8: seguono modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessun codice legge ancora i dati. |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |

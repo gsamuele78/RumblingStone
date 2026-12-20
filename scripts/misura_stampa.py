@@ -517,14 +517,23 @@ def titoli_rovinati(doc) -> list[tuple]:
 #: Le sorgenti che portano typst: il tema, il motore, le stringhe dell'esportatore.
 _COSTI = re.compile(r"\bcosts\s*:\s*\(")
 _ZERO = re.compile(r"\b(widow|orphan)\s*:\s*0+(?:\.0*)?\s*%")
+#: I commenti typst (`// …` non preceduto da `:`, che è un URL, e `/* … */`).
+_COMMENTO = re.compile(r"(?<![:/])//[^\n]*|/\*.*?\*/", re.S)
+
+
+def _senza_commenti(testo: str) -> str:
+    """Il testo coi commenti typst sostituiti da spazi: righe e posizioni restano."""
+    return _COMMENTO.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), testo)
 
 
 def costi_vedove_orfane(testo: str) -> list[str]:
     """Le righe («riga: …») dove un `costs: (...)` porta widow o orphan a 0%.
 
     Con 0% typst non impedisce più vedove e orfane (il default è 100%). Il blocco
-    `costs: (...)` si legge a parentesi bilanciate, anche su più righe.
+    `costs: (...)` si legge a parentesi bilanciate, anche su più righe; un
+    commento typst non conta.
     """
+    testo = _senza_commenti(testo)
     trovate = []
     for m in _COSTI.finditer(testo):
         livello, fine = 1, m.end()

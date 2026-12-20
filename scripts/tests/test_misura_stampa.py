@@ -46,6 +46,16 @@ class TestCostiVedoveOrfane(unittest.TestCase):
     def test_zero_di_altro_costo_passa(self):
         self.assertEqual(ms.costi_vedove_orfane("#set text(costs: (hyphenation: 0%))"), [])
 
+    def test_commento_non_conta(self):
+        t = "#set text(costs: (\n  // widow: 0% spegnerebbe la regola\n  widow: 80%, /* orphan: 0% */\n))\n"
+        self.assertEqual(ms.costi_vedove_orfane(t), [])
+
+    def test_zero_dopo_un_commento_resta(self):
+        t = "#set text(costs: (\n  // nota\n  orphan: 0%,\n))\n"
+        r = ms.costi_vedove_orfane(t)
+        self.assertEqual(len(r), 1)
+        self.assertTrue(r[0].startswith("3:"))
+
     def test_le_sorgenti_del_repo_passano(self):
         self.assertEqual(ms.costi_nelle_sorgenti(), [])
 
