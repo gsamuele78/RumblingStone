@@ -23,6 +23,7 @@ import mcp_server as m  # noqa: E402
 
 FOTO = ROOT / "scripts" / "tests" / "dati" / "uscite-tool-prima.json"
 PRESTO = 3.0
+DIPENDONO_DALLO_STATO = {"check_plans_discipline", "copertura_ci"}   # l'uscita cambia col ramo e coi file del giorno
 TETTO_TESTO = 20_000          # un'uscita piu' lunga non entra nella foto: il repo non cresce
 
 
@@ -58,7 +59,7 @@ def foto(esegui_vero: bool) -> dict:
             voce["argv"] = _rel(m.costruisci(t, argomenti_di_prova(t)))
         except m.Rifiuto as e:
             voce["rifiuto"] = str(e)
-        if esegui_vero and not m._scrive(t) and not any(a.get("required") for a in t.get("args", [])):
+        if esegui_vero and nome not in DIPENDONO_DALLO_STATO and not m._scrive(t) and not any(a.get("required") for a in t.get("args", [])):
             try:
                 argv = m.costruisci(t, {})
                 prima = _porcellana()

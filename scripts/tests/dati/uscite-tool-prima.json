@@ -951,11 +951,6 @@
      "type": "object"
     },
     "name": "check_plans_discipline"
-   },
-   "uscita": {
-    "codice": 0,
-    "isError": false,
-    "testo": "✓ check_plans_discipline: nessun file strutturale nel range — ok\n"
    }
   },
   "ciclo_prosa": {
@@ -1880,11 +1875,6 @@
      "type": "object"
     },
     "name": "copertura_ci"
-   },
-   "uscita": {
-    "codice": 0,
-    "isError": false,
-    "testo": "py    A=118  B=94  E=6\nsh    A=3  E=4  T=38\ntest  A=4  T=1\n"
    }
   },
   "copertura_scene": {
