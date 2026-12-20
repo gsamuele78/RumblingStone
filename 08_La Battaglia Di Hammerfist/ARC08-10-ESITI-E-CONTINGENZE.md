@@ -264,7 +264,7 @@ maturati e si applicano al finale.
 | Obiettivo | Pieno | Parziale | Fallito |
 |---|---|---|---|
 | **Posizioni difensive tenute** (ritirata ordinata al Cuore della Montagna) | La colonna (al più 90, sotto) arriva al finale **in formazione** → cuneo di carica ottimale, +2 morale iniziale | Ritirata caotica → formazione ma senza bonus morale | Rotta → la colonna inizia il finale **shaken** (−2), la carica costa un round in più |
-| **Re Thorek stabilizzato** (Harbek Runaforte lo tiene in vita) | Re Thorek vivo a 8 pf per la riscossa (E6, default) → pronuncia il discorso della carica finale (+4 morale) | Thorek incosciente ma vivo → nessun discorso, +0 | Thorek muore prima della riemersione → **ramo vittoria costosa** (§2) |
+| **Re Thorek stabilizzato** (Harbek Runaforte lo tiene in vita) | Re Thorek vivo, curato da Harbek (98 pf a LI 9, 128 a LI 12, non più esausto) per la riscossa (E6, default) → pronuncia il discorso della carica finale (+4 morale) | Thorek incosciente ma vivo → nessun discorso, +0 | Thorek muore prima della riemersione → **ramo vittoria costosa** (§2) |
 | **Evacuazione dei civili/feriti** (Passaggi Antichi) | Tutti evacuati → nessun ostaggio, i PG combattono liberi | Evacuazione parziale → 1 round del finale speso a proteggere feriti | Evacuazione fallita → il finale ha un obiettivo secondario "proteggi i feriti" sotto pressione |
 
 **Quanti arrivano al Cuore.** Lo dice il Registro (`ARC08-03`): la 3A
@@ -355,7 +355,7 @@ Sul ramo di gruppo l'Arco 08 non è giocato, né le sessioni coi pregen né il P
 (`campaign/state.md` §0). Finché il DM non decide se giocarli, il finale parte
 da qui:
 
-- **Re Thorek stabilizzato**: riga «pieno», cioè il default E6. Re Thorek è a 8 pf per la riscossa.
+- **Re Thorek stabilizzato**: riga «pieno», cioè il default E6. Re Thorek arriva alla riscossa dopo la *guarigione* di Harbek: 98 pf (LI 9) o 128 (LI 12), non più esausto `[INFERRED — i pf dopo la cura e il livello d'incantatore di Harbek aspettano la risposta di Jfs, ARC08-DEF-3 domanda 4; base: SRD Heal, 10 pf per livello d'incantatore]`.
 - **Tutte le altre righe** di §5.1-§5.3: «parziale».
 - **Comandanti logorati**: Grimjaw e Gorthak sono vivi; Grimjaw è quello logorato (−20% pf iniziali).
 - **Cantitrici**: metà, un solo uso di cura.
@@ -457,7 +457,7 @@ di campagna) da aggiungere a
 
 | Esito | Superstiti | Re Thorek | Perdite orda | Custodi/Cerimonia | 150 lance | ARC-09 |
 |---|---|---|---|---|---|---|
-| **Vittoria piena** (default) | 90 al più: la somma dei PFU del Registro (D17, §5.3) `[CANONE — DM 2026-12-16, card «quanti nani al Cuore»]` | Vivo (8 pf) | −900 | Sì | Condizionale (D4) | Baseline E1-E8 |
+| **Vittoria piena** (default) | 90 al più: la somma dei PFU del Registro (D17, §5.3) `[CANONE — DM 2026-12-16, card «quanti nani al Cuore»]` | Vivo (98 o 128 pf dopo la cura di Harbek) | −900 | Sì | Condizionale (D4) | Baseline E1-E8 |
 | **Vittoria costosa** | <50 | Morto | −900 | Sì (officiata da Dana) | Complicate (+CD) | Hook Thorik cambiano tono |
 | **Caduta** | Sparsi | Morto/in fuga | ~−300 | No | Perse | Orda +600 a Rethmar; rinegoziare |
 
