@@ -32,6 +32,11 @@ class CreatureBasePf1e(unittest.TestCase):
         self.assertEqual((a["tipo"], a["fonte"]), ("aberration", "book-ma.db"))
         self.assertIn("dv", a)
 
+    def test_i_punteggi_scritti_in_un_solo_campo(self):
+        c = _creature()
+        self.assertEqual((c["red dragon, young, mythic"]["car"]["sag"], c["red dragon, young, mythic"]["car"]["car"]), (13, 14))
+        self.assertEqual((c["owl, giant"]["car"]["sag"], c["owl, giant"]["car"]["car"]), (17, 9))
+
     def test_le_creature_dei_bestiary_non_cambiano(self):
         c = _creature()
         self.assertEqual((c["aboleth"]["dv"], c["aboleth"]["gs"], c["aboleth"]["naturale"]), (8, 7, 11))
@@ -43,7 +48,9 @@ class CreatureBasePf1e(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("estrai_creature_base", ESTRATTORE)
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
-        self.assertEqual(len(m.creature_prd(Path(prd))), 1220)
+        prodotto = m.creature_prd(Path(prd))
+        self.assertEqual(len(prodotto), 1220)
+        self.assertEqual(prodotto, _creature(), "il toml su disco non è quello che l'estrattore produce")
 
 
 if __name__ == "__main__":

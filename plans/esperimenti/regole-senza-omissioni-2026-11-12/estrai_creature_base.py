@@ -193,6 +193,11 @@ def creature_prd(cartella: Path) -> "dict[str, dict]":
             car = {it: int(r[col]) for col, it in (("strength", "for"), ("dexterity", "des"), ("constitution", "cos"),
                                                    ("intelligence", "int"), ("wisdom", "sag"), ("charisma", "car"))
                    if (r[col] or "").strip().isdigit()}
+            # Un libro scrive «13, Cha 14» nel campo Sag e lascia vuoto Car (Mythic Adventures, drago rosso giovane):
+            # si leggono i due numeri; il testo che non è «N» o «N, Car M» resta scartato come prima.
+            m_sag = re.fullmatch(r"(\d+), Cha (\d+)", (r["wisdom"] or "").strip())
+            if m_sag and "car" not in car:
+                car["sag"], car["car"] = int(m_sag.group(1)), int(m_sag.group(2))
             if car:
                 voce["car"] = car
             att = _attacchi(re.sub(r" ([+-]\d+(?:/[+-]\d+)*) \(", r" \1 melee (", (r["melee"] or "").replace("–", "-")))
