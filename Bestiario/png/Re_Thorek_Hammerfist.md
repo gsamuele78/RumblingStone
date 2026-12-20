@@ -1,6 +1,6 @@
 # Re Thorek Hammerfist [RIMANDO]
 **Role**: ally (re di Hammerfist, comandante dei difensori, Arco 08)
-**Status**: alive; **default** sopravvive alla battaglia (a 8 pf fino alla *guarigione* di Harbek nella Sessione 3, poi 98 o 128 pf [INFERRED]; ARC08-DEF-3 domanda 4); **vittoria costosa** = può morire (B1 §2)
+**Status**: alive; **default** sopravvive alla battaglia (a 8 pf fino alla *guarigione* di Harbek nella Sessione 3, poi 98 o 128 pf [INFERRED — quanti pf dopo la guarigione di Harbek, e a che livello d'incantatore?; base: SRD Heal, 10 pf per livello d'incantatore]); **vittoria costosa** = può morire (B1 §2)
 **Location**: Hammerfist Holds, sala del consiglio di guerra → Cuore della Montagna (finale)
 **Motivation**: salvare il suo popolo e il 13° dominio nanico; ha chiamato i PG per la Corona, li riconosce come Custodi Eterni alla vittoria.
 **CR**: 16 | **Race/Class**: Nano, Guerriero 15 / Nobile 2
