@@ -1244,6 +1244,9 @@
         line(length: 100%, stroke: 0.4pt + seppia.lighten(40%))
       }
     } },
+    // il nastro in basso sta 10 pt più su del numero centrato di prima: validate_corredo
+    // esige 30 pt dal bordo del foglio, e il badge con il suo respiro ne lasciava 29
+    footer-descent: if con-fregio and VARIANTE.fregio == "lunga" { 18% } else { 30% },
     footer: if con-fregio and VARIANTE.fregio == "lunga" { nastro-lunga() } else { context {
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
