@@ -5921,3 +5921,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nessuno strumento legge ancora i dati; mancano addiction (9), insanity (6) e infestation (3) del PRD.
 - **Trovato nel repo:** `sistemi/dnd35/dati/veleni_malattie.toml` · `sistemi/pf1e/dati/veleni_malattie.toml` · `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py` · `scripts/tests/test_veleni_malattie.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0488 · 2026-12-20 · R-169 chiuso: INDEX e CHANGELOG dopo il Visto
+
+- **Data:** 2026-12-20
+- **PR:** #976 (Visto), questa PR
+- **ADR:** ADR-0187
+- **Nodo:** R-169
+- **Temi:** r-169 visto index changelog piano-yml regola-d-oro
+- **Origine:** rilievo P1 di Codex sulla #976: il Visto scritto da `piano.yml` mette `[x]` nel piano ma lascia la riga di R-169 in `plans/INDEX.md` a 🟡 e quella del 2026-12-20 in `plans/CHANGELOG.md` con «il [x] attende il Visto».
+- **Testo:** la riga di `plans/INDEX.md` passa a ✅ «chiuso il 2026-12-20» e rimanda alla #965 e al Visto della #976 (squash d71d77b3); la cella di stato della riga del CHANGELOG passa a ✅. Nessuna riga nuova nel CHANGELOG. Il ramo dell'action non è stato toccato, come nei Visti precedenti (#947, #960), che cambiano solo il piano.
+- **Verifica:** `check_plans_discipline.py` e `gate_locale.py --pre-push`.
+- **Questioni aperte:** `piano.yml` non sincronizza mai INDEX e CHANGELOG nei Visti, e Codex lo segnalerà a ogni Visto. Correggerlo è lavoro dell'action, fuori da R-169.
+- **Trovato nel repo:** `plans/INDEX.md` · `plans/CHANGELOG.md` · `.github/workflows/piano.yml`
