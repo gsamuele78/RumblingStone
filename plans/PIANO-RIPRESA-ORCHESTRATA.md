@@ -751,6 +751,15 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Criteri:
     - [ ] il rapporto confronta bandit e ruff sugli stessi file e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-bandit.md`
 
+- [ ] **R-292** Il lettore audio e video del tavolo: la scelta fra il player del browser, libVLC e libmpv, con la misura
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `piattaforma`, poi `autore-documenti` · Dip: R-279 · Dal: 2026-12-20 · Fonte: richiesta di Jfs del 16/12 («un plugin integrato per playare e fare streaming di audio e video, VLC? customizzato?»); `docs/audit/ricerca-tavolo-del-dm.md` §10; scelta di Jfs del 16/12 (YouTube per ora fuori, nessun mostro) · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: prima un rapporto in `docs/audit/lettore-audio-video.md` che confronta tre candidati sugli stessi file di prova (mp3, ogg, flac, mp4 h264, webm, un flusso di rete di una radio con licenza che lo permette): formati che suonano, peso aggiunto al repo e all'installazione, licenza letta sul sito del progetto e sul pacchetto, passi per il DM. Candidati: l'elemento `<audio>`/`<video>` del browser (nessuna dipendenza, è quello di R-279), `python-vlc` (LGPL-2.1+, richiede VLC installato) e `python-mpv` (GPL-2.0+ o LGPL-2.1+, richiede libmpv). Il candidato di base è il browser; libVLC o libmpv entrano solo se la misura mostra formati o flussi che il browser non suona e che servono davvero al tavolo, e solo come integrazione accendibile e spegnibile (R-236), mai come dipendenza obbligatoria. Il «plugin integrato» è un pannello nella pagina del tavolo (R-276) con elenco, volume, pausa e scaletta di R-279, non un lettore nostro da mantenere. Resta fuori, dichiarato: scaricare o suonare da YouTube (regole lette in R-279), trasmettere agli schermi dei giocatori e trasmettere in diretta dal tavolo. Un file o un flusso senza licenza dichiarata nel registro di R-279 non parte. <!-- validate-docs: futuro -->
+  - Misura: `non verificabile:` il valore del confronto si giudica dal rapporto; i criteri controllano che sia scritto e che il divieto regga.
+  - Criteri:
+    - [ ] il rapporto confronta i tre candidati sugli stessi file e chiude con una decisione · `grep -q "^Decisione:" docs/audit/lettore-audio-video.md`
+    - [ ] nessun estrattore né scaricatore di flussi di YouTube entra nel repo · `! grep -rIl "yt_dlp\|youtube_dl\|pytube" scripts/ interfacce/ --include=*.py --include=*.toml`
+    - [ ] un candidato diverso dal browser è un'integrazione spenta per difetto · `grep -q "enabled = false" docs/audit/lettore-audio-video.md`
+
 ## 7. Ondata E · ARC-08 e gioco
 
 - [ ] **R-040** #559 (ARC-08 al 14° e Fauci di Palude Vecchio da GS 15 a GS 16, proposta non ancora su main): revisione e merge

@@ -132,4 +132,10 @@ Scartate dopo la lettura, con il motivo: `mkdocs-material` (la documentazione è
 
 Il perimetro del ripiego è deciso il 16/12: pagina minimale nostra, A+B solo in testing e dopo A stabile. Il perimetro di YouTube è deciso il 16/12: solo file con licenza e un link; il lettore incorporato entra solo se resta piccolo e non fa crescere il repo, e per ora YouTube resta fuori. Jfs ha chiesto di usare le soluzioni minime delle liste awesome che risolvono il problema (sezioni 6 e 7).
 
+## 10. Il lettore audio e video (richiesta di Jfs del 16/12, dopo la ricerca)
+
+Jfs chiede un plugin integrato per riprodurre audio e video e fare streaming, citando VLC «customizzato». Letto il 20/12: `python-vlc` 3.0.21203 è LGPL-2.1+ (PyPI, caricato il 2024-10-07) ed è un legame verso VLC, che va installato a parte; `python-mpv` 1.0.8 è GPL-2.0+ o LGPL-2.1+ (PyPI, 2025-04-25); `mpv` è GPL-2.0+ per difetto e LGPL-2.1+ se compilato con `-Dgpl=false` ([README](https://github.com/mpv-player/mpv)). Nel repo non entrano né binari né sorgenti di questi lettori: al più una dipendenza facoltativa dichiarata. Lo standard di partenza resta l'elemento audio e video del browser, che R-279 usa già e non aggiunge peso. Un VLC «customizzato» sarebbe un lettore nostro da mantenere: va contro «senza creare un mostro». Il confronto sugli stessi file è il nodo R-292.
+
+«Streaming» ha due letture diverse: suonare un flusso di rete con licenza (una radio che lo permette) oppure trasmettere il tavolo ai giocatori. La prima entra in R-292; la seconda è fuori, come lo schermo dei giocatori in R-281.
+
 Documentazione da aggiornare: `plans/PIANO-RIPRESA-ORCHESTRATA.md` (nodi R-274..R-277), `plans/CHANGELOG.md`, `plans/MEMORIA-STORICA.md` (voce nuova), `docs/INDEX.md`, `docs/reference/RIFERIMENTO-MAPPE.md` (`stato_scena`, quando R-274 è su main), `scripts/tools.manifest.json` (tool dei dadi, con R-275), e la guida sulle integrazioni (`integrazioni.toml`) quando arriva l'audio (R-279).
