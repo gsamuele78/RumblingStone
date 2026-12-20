@@ -23,6 +23,7 @@ skill = []
 "creature.armi" = { eredita = "dnd35", motivo = "stesse tabelle" }
 "creature.invocazioni" = { eredita = "dnd35", motivo = "stesse invocazioni" }
 "creature.psionici" = { eredita = "dnd35", motivo = "stessi poteri psionici" }
+"regole.condizioni" = { eredita = "dnd35", motivo = "stesse condizioni" }
 "creature.incantatori" = { eredita = "dnd35", motivo = "stesse tabelle" }
 "creature.prestigio" = { eredita = "dnd35", motivo = "stessi requisiti" }
 "creature.base" = { eredita = "dnd35", motivo = "stesse creature base" }

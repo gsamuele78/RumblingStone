@@ -482,7 +482,7 @@ L'esito si segna con le etichette della Scena 11 («Esito del duello»). La tabe
 | **UCCISO** | 0 pf | trionfo, e un imbarazzo | «nessuna pietà» | ramo luminoso | −10% pf e Presenza ridotta contro i portatori |
 | **FERITO GRAVE** | fugge alla soglia: **112 pf**, un terzo di 337 | mestiere: si conta chi manca | «dovere» | ramo luminoso | perde un uso del soffio |
 | **FUGGITO** | i PG scelgono di salvarsi o non lo intaccano; la Catena spezzata è una vittoria | sollievo con un'ombra | «vigile» | **meno luminoso** se i PG si sono ritirati o non l'hanno intaccato; luminoso se hanno spezzato la Catena | +2 iniziativa, ma fugge prima |
-| **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile: Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia e dovere»; nessuna ferita ancestrale | **meno luminoso** | da decidere al tavolo: a) la riga di FUGGITO; b) nessun effetto, Fauci a piena forza  |
+| **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile: Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia e dovere»; nessuna ferita ancestrale | **meno luminoso** | nessun effetto: Fauci a piena forza  |
 
 Le righe di «IX-bis · Lo strappo fra le ere (il box d'arrivo)» vengono da «Il Ritorno a Hammerfist» §0-bis, «I due rami dell'arrivo»;
 quelle di Fauci da cap. VII §2. Se i
@@ -2095,8 +2095,8 @@ Dalla **Scena 11 di cap. III**, il duello, si registrano due dati (nel vecchio P
 
 1. **Esito del duello**: `UCCISO` / `FERITO GRAVE` / `FUGGITO` / `VINTO SPORCO`.
    Col vinto sporco gli avi ricacciano il drago e non si registra nessuna ferita
-   ancestrale (cap. III §6). Quale riga del §2 vale per Fauci, in quel caso, è da
-   decidere al tavolo: a) quella di `FUGGITO`; b) nessuna. 
+   ancestrale (cap. III §6). Per Fauci, in quel caso, non vale nessuna riga del §2:
+   resta a piena forza. 
 2. **Ferite ancestrali segnate** (`N`): numero di colpi di **Aegis Fang**
    andati a segno su Skullcrusher durante il duello (la "Cicatrice della
    Forgia"), **N ≤ 3** ai fini del bonus. I colpi del re, del resto del

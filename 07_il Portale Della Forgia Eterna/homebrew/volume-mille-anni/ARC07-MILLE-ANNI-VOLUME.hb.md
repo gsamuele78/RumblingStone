@@ -5534,8 +5534,8 @@ Dalla **Scena 11 di cap. I**, il duello, si registrano due dati (nel vecchio P5 
 
 1. **Esito del duello**: `UCCISO` / `FERITO GRAVE` / `FUGGITO` / `VINTO SPORCO`.
    Col vinto sporco gli avi ricacciano il drago e non si registra nessuna ferita
-   ancestrale (cap. I §6). Quale riga del §2 vale per Fauci, in quel caso, è da
-   decidere al tavolo: a) quella di `FUGGITO`; b) nessuna. 
+   ancestrale (cap. I §6). Per Fauci, in quel caso, non vale nessuna riga del §2:
+   resta a piena forza. 
 2. **Ferite ancestrali segnate** (`N`): numero di colpi di **Aegis Fang**
    andati a segno su Skullcrusher durante il duello (la "Cicatrice della
    Forgia"), **N ≤ 3** ai fini del bonus. I colpi del re, del resto del

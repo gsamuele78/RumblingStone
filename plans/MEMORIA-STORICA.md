@@ -5879,7 +5879,22 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
 
-### MS-0482 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
+### MS-0482 · 2026-12-20 · R-292, primo lotto: le condizioni di 3.5 e PF1e nei dati
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 condizioni srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`) e richiesta di Jfs «completare tutto quello che manca»; nodo aperto col via del coordinatore.
+- **Testo:** i plugin sono tabelle di verifica, non un compendio. L'audit ha misurato i buchi del lato DM contro SRD 3.5 e PRD PF1e: condizioni 0 su 38 e 0 su 34, trappole 0 su 103 e 0 su 47, modelli 3.5 0 su 11, veleni e malattie quasi 0, ambienti 0, e PF1e archetipi 20 su 318, tratti 5 su 225, domini 0 su 99. Il lotto 1 porta le condizioni: `sistemi/dnd35/dati/condizioni.toml` (38) e `sistemi/pf1e/dati/condizioni.toml` (34), solo nome e numeri che cambiano un tiro, e la capacità `regole.condizioni`.
+- **Decisioni:** niente descrizioni (come nei sottosistemi di R-221): la regola per esteso si cerca con `riscontro_srd.py regola`. Le discordanze 3.5/PF1e restano due voci distinte: in PF1e blinded non dimezza la velocità, exhausted non fa correre, grappled e pinned sono condizioni a sé, dazzled tocca solo le prove di vista. Gli ordini dei lotti seguono l'audit; il 3.5 oltre l'SRD si misura sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
+- **Verifica:** `pytest scripts/tests/test_condizioni.py` con `RS_SRD_CACHE` sulla cache dell'SRD: 4 passati (i 38 nomi coincidono con quelli dell'SRD); senza cache 3 passati e 1 saltato. `sistemi.py --check` esce 0. Il Bestiario non è toccato.
+- **Questioni aperte:** nessun codice legge ancora le condizioni: i dati sono pronti per un verificatore o un generatore, non lo sono per sé. I numeri condizionali (prone contro mischia o distanza) sono in chiavi dedicate; le altre regole non numeriche (tabella del confuso, durate) restano all'SRD.
+- **Trovato nel repo:** `sistemi/dnd35/dati/condizioni.toml` · `sistemi/pf1e/dati/condizioni.toml` · `sistemi/catalogo.toml` · `scripts/tests/test_condizioni.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0483 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
 
 - **Data:** 2026-12-04
 - **PR:** #633
@@ -5889,9 +5904,9 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** canone del DM del 3/12 passato dal coordinatore: Hella è viva, risorta al rito del 2026-09-25; Abithriax è un drago rosso giovane adulto.
 - **Testo:** sul ramo `campaign-group-rumblingstone` (20ebb7c25) quattro test di `pytest -k state` erano rossi perché codificavano ancora Hella morta. Si è corretto il test, non il canone. `test_hella_e_morta_e_il_canone_dice_che_torna` diventa `test_hella_e_tornata_e_il_dato_lo_dice`: Hella `attivo`, senza `reversibile` (R9 lo chiede solo fuori da `attivo`), «risorta» e «Ibrido Treant» nella prosa. La reversibilità nella vista si prova su una copia dei dati con un PG morto reversibile e uno definitivo, perché il file vero non ha più un morto che torna. Le ancore della regione party cercano «risorta» e «Ibrido Treant» invece di «morta». I conteggi di `ATTESI` vengono da `state.yaml`: echi 8 (E-08a) e villain 15 (Zog'tar e Balvar), non solo gli echi. L'etichetta di Abithriax passa da adulto a giovane adulto in `state.md` (riga fuori dalle regioni `gen:state`: non è in `state.yaml`), nelle due tabelle delle Armate e nella proposta dei doni; GS 15, Enorme, 19 DV e 237 pf restano com'erano, coerenti con RC-002; nella scheda `arbitrax-drago-rosso-cr15.md` cambia solo la r.57, che citava l'etichetta «Red adult». Il verificatore ha trovato anche `campaign/lore/campaign-chronicle.md` che dava Hella morta al presente: corretta. Il test di reversibilità ora controlla la sola cella dello stato di Hella.
 - **Verifica:** `pytest -q -k state --ignore=converters` da 4 falliti e 84 passati a 0 falliti e 88 passati; `render_state.py --check` e `validate_state.py` verdi.
-- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Numero MS riverificato al riallineo del 2026-12-05: MS-0318 era già preso su main, la voce diventa MS-0332; al riallineo del 2026-12-12 con main (86fd7438) MS-0385 era di R-224, la voce diventa MS-0482.
+- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Numero MS riverificato al riallineo del 2026-12-05: MS-0318 era già preso su main, la voce diventa MS-0332; al riallineo del 2026-12-12 con main (86fd7438) MS-0385 era di R-224, la voce diventa MS-0483.
 
-### MS-0483 · 2026-12-12 · R-225: l'Avatar della Radice di Hella senza i Guanti, e il fascicolo SALTO-DM che era il capitolo VI
+### MS-0484 · 2026-12-12 · R-225: l'Avatar della Radice di Hella senza i Guanti, e il fascicolo SALTO-DM che era il capitolo VI
 
 - **Data:** 2026-12-12
 - **PR:** #879
@@ -5903,7 +5918,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `validate_booklets.py` 23 manifest ok, `validate_state.py` ok, pre-push 61 passi.
 - **Questioni aperte:** Multiattack di Durik; DES nella CA dell'Avatar (+0 o −1); DV 13 nella CD del Travolgere; i numeri dell'Avatar in SPECCHIETTO r.22-30 e Semi Eterni r.64 non sono verificati; eccezione «due Treant all'alba» mancante in DEF-3. Numero MS provvisorio: si rinumera al riallineo se main lo ha preso.
 
-### MS-0484 · 2026-12-12 · R-225: correzioni della lettura a freddo di DEF-4, con le misure lasciate senza fonte
+### MS-0485 · 2026-12-12 · R-225: correzioni della lettura a freddo di DEF-4, con le misure lasciate senza fonte
 
 - **Data:** 2026-12-12
 - **PR:** #885
@@ -5915,7 +5930,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `validate_booklets.py` 23 manifest ok; `misura_stampa.py --check` su 4 booklet entro i tetti; `test_misure_in_prova.py` 16 passed.
 - **Questioni aperte:** (1) tacca dell'orologio della notte: 12 ore per 8 tacche (circa 1 ora e mezza), 8 ore di sonno = 6 tacche, ma nel testo convivono «circa un'ora» e «mezz'ora scarsa»: nessuna è fonte univoca, non scelta; (2) Hobgoblin della pattuglia: Ascoltare/Osservare +2 (squadrone, Scena 6) contro −1/−1 (blocco A.6): nessuna fonte nel Bestiario; (3) Presenza del 20 naturale su TS: il riferimento SRD in cache dice che il 20 naturale riesce sempre solo per attacchi e abilità; il TS non è nominato, da confermare; (4) gravi di Brynja: il testo dice che sono doni del re, ma tre sono comprate; (5) Neutralizza veleno: SRD druido 3°, chierico 4°; prezzo 700 mo di pergamena da 3° non torna con i prezzi SRD. Numero MS provvisorio.
 
-### MS-0485 · 2026-12-12 · R-225: guardie reali come Guerriero 11, con la fonte di ogni numero
+### MS-0486 · 2026-12-12 · R-225: guardie reali come Guerriero 11, con la fonte di ogni numero
 
 - **Data:** 2026-12-12
 - **PR:** #886
@@ -5926,9 +5941,9 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** scheda di Guerriero 11 nano con armatura e scudo senza bonus +N: CA 22 (10+8 completa, +2 scudo pesante, +1 Destrezza, +1 Schivare), contatto 12, impreparato 20. Pf 109 (11d10+33 con il primo dado al massimo, +11 di Robustezza); la media statistica è 104,5. Tempra +12 (+14 contro veleni e incantesimi), Riflessi +4, Volontà +6, iniziativa +5 (Iniziativa Migliorata). Attacco ascia da guerra nanica +16/+11/+6, 1d10+5, 19-20/×3. Build: Des 13 per Schivare; Riflessi e Combattere alla Cieca sostituiti da Critico Migliorato e Arma Focalizzata Superiore. Mura esterne a 10 m con camminamento a 4,5 m sopra il cortile. Il drago entra a 45 m e la sua quota di gioco sopra il cortile è 19,5 m. Tolto il consiglio tattico su come sfalsare le posizioni. Natural 20 su TS = successo automatico, natural 1 = fallimento (SRD, Combat Statistics), in core-mechanics.md r.27-28.
 - **Verifica:** `build_booklet_html.py --format both` su tre manifest; `validate_booklets.py` 21 ok, 2 errori già su main (notte-e-alba, duello, manifest non toccati); `misura_stampa.py --check` senza booklet sopra i tetti; `test_misure_in_prova.py` 16 passed.
 - **Chiuso con fonte** (secondo giro, stessa voce del CHANGELOG): Mithral DES max +3, SRD «Materiali speciali», mithral +2 sopra la base, piastra completa base +1; orologio della notte 8 tacche dal consiglio all'alba, le dodici ore sono dall'arrivo (CANONE 2026-10-12, D71), sosta e sonno a parte; sensi hobgoblin e goblin di 1° SRD, Ascoltare e Osservare +2, scurovisione 60 piedi = 18 m; pozioni di Brynja tenute come nel conto degli acquisti (la scorta di invisibilità in banco è 5, ne sono comprate 2), la pozione «di CFC» è corretta a «una in più delle quattro» della scorta del re; neutralizza veleno 280 come servizio (4 × LI 7 × 10 mo, metodo di KIT-ANTI-IMPROVVISAZIONE-VALLE), 700 la pergamena (4 × 7 × 25 mo, SRD).
-- **Questioni aperte:** due card per il DM, da lunedì. (1) Balista B1/B2 «a 12 m»: non toccate, lavoro del cartografo su M7-B. (2) Resistenza dell'orso a Brynja: non compare nel cache SRD 3.5 (è un incantesimo di manuale, non verificato sulla lista del chierico del manuale dell'utente); il lancio e i 173 pf restano com'erano, da confermare sul manuale dell'utente. INFERRED: scelta dei talenti, equipaggiamento senza fonte, Des 13. Errore corretto: «98 in media» diceva il primo dado al massimo; la media è 104,5. Il punto 3 di MS-0484 sul Natural 20 è chiuso: l'SRD lo dà per i TS.
+- **Questioni aperte:** due card per il DM, da lunedì. (1) Balista B1/B2 «a 12 m»: non toccate, lavoro del cartografo su M7-B. (2) Resistenza dell'orso a Brynja: non compare nel cache SRD 3.5 (è un incantesimo di manuale, non verificato sulla lista del chierico del manuale dell'utente); il lancio e i 173 pf restano com'erano, da confermare sul manuale dell'utente. INFERRED: scelta dei talenti, equipaggiamento senza fonte, Des 13. Errore corretto: «98 in media» diceva il primo dado al massimo; la media è 104,5. Il punto 3 di MS-0485 sul Natural 20 è chiuso: l'SRD lo dà per i TS.
 
-### MS-0486 · 2026-12-12 · R-225: argani di M7-B nella griglia, con la discesa di 6,5 m per argano
+### MS-0487 · 2026-12-12 · R-225: argani di M7-B nella griglia, con la discesa di 6,5 m per argano
 
 - **Data:** 2026-12-12
 - **PR:** #887
@@ -5938,7 +5953,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** thread «Fare la tattica del re e chiarire il salto» (R-225), lettura a freddo di DEF-4
 - **Testo:** La mappa M7-B del cortile interno porta fosse, argani e Durik in griglia (fosse C-E 9-11, T-V 9-11, N-P 14-16; argani D10, U10, O15; Durik U16) in DEF-4 App. D, nel master delle mappe, nel contratto JSON e negli SVG; la legenda dice «quota = 19,5 m - 6,5 m x vittorie (13 / 6,5 / a terra)». Misure: validate_maps ok (73 SVG, 47 master), qualità del cortile 98, pytest sulle mappe 230 passed. Limiti aperti: 🏗 vale gru e argano (ambiguo); anello M15 e baliste B1-B3 senza simbolo; balista «a 12 m» non decisa (card solo se tocca lunedì); il PNG tracciato è un artefatto locale.
 
-### MS-0487 · 2026-12-12 · R-225: la serata di lunedì finisce dopo il Salto del Rubino
+### MS-0488 · 2026-12-12 · R-225: la serata di lunedì finisce dopo il Salto del Rubino
 
 - **Data:** 2026-12-12
 - **PR:** #888
@@ -5950,7 +5965,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** booklet rigenerati con `build_booklet_html.py --format both`; vedi i controlli della PR.
 - **Questioni aperte:** il passaggio dal primo ariete al booklet del duello assume la continuità con la serata del 20/11 (Atto 0, «Dove siamo»): da leggere a freddo prima della stampa. DEF-4 r.100 («Ci si ferma sull'esito del duello… circa tre ore») riguarda la sessione del duello da sola. Soglia di fuga 112 (card di Jfs 17:32): applicata in una PR a parte.
 
-### MS-0488 · 2026-12-12 · R-225: il voto cieco SCHEDA-2 di Jfs applicato nella Scena 13 di DEF-4
+### MS-0489 · 2026-12-12 · R-225: il voto cieco SCHEDA-2 di Jfs applicato nella Scena 13 di DEF-4
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5961,7 +5976,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** Nella Scena 13 di DEF-4 entrano i testi di Jfs: la chiusa di Moradin («l'incudine, 3 di 3: la voce»), i tre box della caduta e i quattro del corpo nuovo (Thorik, Tordek, Hella, Artemis, «testo 1» della scheda). La prosa è canone di Jfs: corretti solo refusi e punteggiatura (`>>` chiuso con `»`, «mure» in «mura», «ad circa» in «a circa», «Il il» in «Il», «cosi» in «così», virgola in «più rosso, ognuno ha un colore suo»). Le sei gemme e la regia dei dieci passi non sono toccate. Allineati l'apparato (indice dei read-aloud), l'estratto del box di Moradin in `PROMPT-IMMAGINI-07ILP.md` e i quattro booklet che contengono la scena (resurrezione, duello e rubino, notte e alba, volume mille anni), HTML e hb.md rigenerati. Misure: `validate_prosa` nessun tic oltre soglia, `validate_lingua` nessun refuso, `validate_booklets` ok; `cricchetto_prosa` segnala `metratura_nella_voce_narrante` 0 in 1 per «a circa 100 metri di altezza» (box 2 della caduta); il DM (via coordinatore) decide che il testo di Jfs vince sui gate: attesi P1 22 in 24 (ATTESI del test e riga 2C di STATO-E-ORDINE) per «Sentite» e «Vedete».
 - **Questioni aperte:** per Jfs, nessuna applicata. Metratura nel box (caduta 2 di 3): Jfs ha scelto su card del 12/12 18:43 di sostituirla con un paragone di scala; testo originale «a circa 100 metri di altezza», ora «più in alto di ogni cima». Il paragone è dell'autore (non di Jfs) e Jfs può cambiarlo; «torre» evitato perché due righe sotto sale già «Una torre». Ritocchi proposti: «una incudine» in «un'incudine»; «incudine» ripetuta nella chiusa di Moradin, nella caduta (2 di 3) e in Thorik; «iniziando a pulsare» e «inizia a cambiare» a distanza di poche righe; «la luce e la sua forza ardente vi ingloba» (soggetto doppio, verbo singolare); virgola dopo «Poi sospinti a circa 100 metri di altezza»; «Te ti tiene» (Artemis) senza virgola dopo «Te»; «Ti tiene su un muro» (Tordek) ambiguo; «il fuoco del Rubino è speso» ripetuto con «il potere della gemma rossa»; box 1 della caduta a 12 righe e box 3 a 11 (al tetto).
 
-### MS-0489 · 2026-12-12 · R-225: schede della Corona S3 e di Aegis Fang S1 corrette per la stampa del 13/12
+### MS-0490 · 2026-12-12 · R-225: schede della Corona S3 e di Aegis Fang S1 corrette per la stampa del 13/12
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5973,7 +5988,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_versioni_artefatti` 5 passed, `validate_specchietti --richiedi-tutti` 0 errori; SRD Commune: 10 minuti, 1 domanda per livello, 100 PE.
 - **Questioni aperte:** per Jfs, aura della Forgia Eterna dopo la prima volta (azione e durata); Comunione (numero di domande e costo 100 PE); Mente Vuota con Volontà Adamantina (ridondanza); poteri del Manto RD «epico e male» (D7) contro «5/epico» di DEF-4; specchietto della Corona con la marca INFERRED sull'Aura.
 
-### MS-0490 · 2026-12-12 · R-225: lettura a freddo sulle schede Corona S3 e Aegis S1
+### MS-0491 · 2026-12-12 · R-225: lettura a freddo sulle schede Corona S3 e Aegis S1
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5981,11 +5996,11 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-225
 - **Temi:** corona aegis lettura-a-freddo ca-netta rd-manto
 - **Origine:** rilievi del lettore a freddo sul commit 4da4fd235, verificati sui file e sul canone.
-- **Testo:** CA netta del dono scritta su Corona 03 (giocatore, DM) e specchietto: deflessione +2, -1 CA a parte, +1 netto (state.md r.91 e r.406). Rubino speso nel Salto al 1372, non nella battaglia di mille anni fa (specchietto e state.md r.418). RD del Manto «5/epico e malvagio»: la modifica a DEF-4 è stata poi ritirata (MS-0500). Aura della Forgia: azione standard e durata scritte sul foglio giocatore senza INFERRED, in attesa della scelta di Jfs. Valore della Mente Vuota (120.000 mo, audit §10) dichiarato su Corona 03. Aegis S1: tolto il valore in mo dal foglio giocatore, Bane «1/incontro». Blocchi «NOTE PER IL DM» spostati dagli specchietti ai master DM. Corona S3 r9, Aegis S1 r6. Il ramo «Ho rifiutato» non è stato aggiunto: il dono è canone (state.md r.91).
+- **Testo:** CA netta del dono scritta su Corona 03 (giocatore, DM) e specchietto: deflessione +2, -1 CA a parte, +1 netto (state.md r.91 e r.406). Rubino speso nel Salto al 1372, non nella battaglia di mille anni fa (specchietto e state.md r.418). RD del Manto «5/epico e malvagio»: la modifica a DEF-4 è stata poi ritirata (MS-0501). Aura della Forgia: azione standard e durata scritte sul foglio giocatore senza INFERRED, in attesa della scelta di Jfs. Valore della Mente Vuota (120.000 mo, audit §10) dichiarato su Corona 03. Aegis S1: tolto il valore in mo dal foglio giocatore, Bane «1/incontro». Blocchi «NOTE PER IL DM» spostati dagli specchietti ai master DM. Corona S3 r9, Aegis S1 r6. Il ramo «Ho rifiutato» non è stato aggiunto: il dono è canone (state.md r.91).
 - **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** scelte per Jfs: azione dell'Aura, Comunione (1 round o 10 minuti), azione di Intuito di Moradin, CD 15 di Comando, allineamento di Aegis, LI di Cura ferite e Resistere all'energia, sovrapposizioni Corona/Aegis. Le pagine S0 di Aegis sono superate e non sono state toccate.
 
-### MS-0491 · 2026-12-12 · R-225: seconda lettura a freddo, Corona S3 r10, S2 r7 e Aegis S1 r8
+### MS-0492 · 2026-12-12 · R-225: seconda lettura a freddo, Corona S3 r10, S2 r7 e Aegis S1 r8
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5993,11 +6008,11 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-225
 - **Temi:** corona aegis lettura-a-freddo dono smeraldo
 - **Origine:** seconda lettura a freddo sul commit 5b3238f20, verificata sui file e su `campaign/state.md`.
-- **Testo:** Dragondoom con +4 e danni sacri; Bane contro Fauci sempre attivo, solo lo scosso 1/scontro. Dono di Thorik trattato come fatto sulle pagine giocatore, nel master DM i rami restano storia con la riga «al tavolo: ha donato». Smeraldo: 1.000 mo a ogni uso. Tolti dai fogli giocatore il banner «Non stampare», le note da redazione e le caselle. Il piede di pagina di Corona e Aegis è ora confrontato dal test con la matrice. Rinumerate MS-0489 e MS-0490 per la collisione con MS-0488 (#889).
+- **Testo:** Dragondoom con +4 e danni sacri; Bane contro Fauci sempre attivo, solo lo scosso 1/scontro. Dono di Thorik trattato come fatto sulle pagine giocatore, nel master DM i rami restano storia con la riga «al tavolo: ha donato». Smeraldo: 1.000 mo a ogni uso. Tolti dai fogli giocatore il banner «Non stampare», le note da redazione e le caselle. Il piede di pagina di Corona e Aegis è ora confrontato dal test con la matrice. Rinumerate MS-0490 e MS-0491 per la collisione con MS-0489 (#889).
 - **Verifica:** test_versioni_artefatti (6), validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** scelte per Jfs sulla Corona (cosa cerca, durata del +4 dell'Aura, uso settimanale alla prima attivazione, Chiave del Tempo, tipo del bonus di deviazione) e su Aegis (disarmo del Ritornante, LI delle cure, Dragondoom con il Bane, arco e sensi).
 
-### MS-0492 · 2026-12-12 · R-225: terza lettura a freddo, Corona S3 r11, S2 r8 e Aegis S1 r9
+### MS-0493 · 2026-12-12 · R-225: terza lettura a freddo, Corona S3 r11, S2 r8 e Aegis S1 r9
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6009,7 +6024,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: Ritornante (torna in mano o cade), caselle dell'esito del duello, cosa cerca la Guida di Moradin, livello di incantatore del Condotto Divino, somme contro un drago con Dragondoom e Bane, Mente Vuota contro gli effetti mentali dell'Aura, durata del +4 di morale e distanza di «ti vede».
 
-### MS-0493 · 2026-12-12 · R-225: quarta lettura a freddo, Corona S3 r12, S2 r9 e Aegis S1 r10
+### MS-0494 · 2026-12-12 · R-225: quarta lettura a freddo, Corona S3 r12, S2 r9 e Aegis S1 r10
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6021,7 +6036,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** il commento NOTE PER IL DM nello specchietto della Corona non si toglie (lo richiede validate_specchietti); effetto al TS fallito del Giudizio della Montagna e coerenza del Bastione 9 m/140 m3 non sono in SRD; LI delle cure di Aegis a Jfs.
 
-### MS-0494 · 2026-12-12 · R-225: quinta lettura a freddo, Corona S3 r13, S2 r10 e Aegis S1 r11
+### MS-0495 · 2026-12-12 · R-225: quinta lettura a freddo, Corona S3 r13, S2 r10 e Aegis S1 r11
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6033,7 +6048,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: LI delle cure di Aegis, prova di Ego 20 contro Thorik e suo bonus di Volontà, cosa cerca la Guida di Moradin con tre gemme, Ritornante dopo uno spostamento.
 
-### MS-0495 · 2026-12-12 · R-225: sesta lettura a freddo, Corona S3 r14, S2 r11 e Aegis S1 r12
+### MS-0496 · 2026-12-12 · R-225: sesta lettura a freddo, Corona S3 r14, S2 r11 e Aegis S1 r12
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6045,7 +6060,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: durata del +4 e dello scosso dell'Aura, esito del fallimento al Giudizio della Montagna, prova di Ego 20 e bonus di Volontà di Thorik, Ritornante dopo uno spostamento, Quaternità nelle pagine giocatore di Tordek e del Ring.
 
-### MS-0496 · 2026-12-12 · R-225: settima lettura a freddo, Corona S3 r15, S2 r12 e Aegis S1 r13
+### MS-0497 · 2026-12-12 · R-225: settima lettura a freddo, Corona S3 r15, S2 r12 e Aegis S1 r13
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6057,7 +6072,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: Eco del Custode con Thorik stesso protetto o adiacente, Colpo dell'Alba Oscura (chi riceve lo schivare, azione), durata del +4 morale, Giudizio della Montagna, Ego, Ritornante. Il validatore degli specchietti confronta ancora con la scheda 00 superata (solo avvisi).
 
-### MS-0497 · 2026-12-12 · R-225: ottava lettura a freddo, Corona S3 r16, S2 r13 e Aegis S1 r14
+### MS-0498 · 2026-12-12 · R-225: ottava lettura a freddo, Corona S3 r16, S2 r13 e Aegis S1 r14
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6069,7 +6084,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: Bastione (14 m³, Muro di pietra o 140 confermato), esito del TS del Giudizio, raggio, Eco del Custode, Ego 20, Colpo e +1 schivare, durata del +4 morale, Benedizione [Mentale] contro Mente Vuota, Ritornante dopo uno spostamento, LI delle cure, Quaternità nelle pagine di Tordek e del Ring. S2 non si ristampa per Comando, Trinità e −1 CA a parte.
 
-### MS-0498 · 2026-12-12 · R-225: nona lettura a freddo, Corona S3 r17, S2 r14 e Aegis S1 r15
+### MS-0499 · 2026-12-12 · R-225: nona lettura a freddo, Corona S3 r17, S2 r14 e Aegis S1 r15
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6081,7 +6096,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: le dieci card del master Corona (nuova: Forgia della Vita, ora, azione standard o un'ora) e la card 2 di Aegis. Il commento NOTE PER IL DM resta negli specchietti perché il validatore lo richiede.
 
-### MS-0499 · 2026-12-12 · R-225: due scelte di Jfs, Forgia della Vita e cure dell'ascia (Corona S3 r18, S2 r15, Aegis S1 r16)
+### MS-0500 · 2026-12-12 · R-225: due scelte di Jfs, Forgia della Vita e cure dell'ascia (Corona S3 r18, S2 r15, Aegis S1 r16)
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6093,7 +6108,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, gate_locale --pre-push.
 - **Questioni aperte:** nessuna su queste due card.
 
-### MS-0500 · 2026-12-12 · R-225: DEF-4, DEF-5 e i booklet d'arco tornano al ramo base
+### MS-0501 · 2026-12-12 · R-225: DEF-4, DEF-5 e i booklet d'arco tornano al ramo base
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6101,11 +6116,11 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-225
 - **Temi:** corona aegis booklet apparato
 - **Origine:** CI rossa su #890 (`validate_booklets`: rilievo «A decisione del repo» in stampa, tetto 0).
-- **Testo:** le modifiche di MS-0490, MS-0491 e della seconda lettura a `ARC07-DEF-4` (RD del Manto «epico e malvagio» in r.4124, Ego 20 nella battuta di Aegis) e a `ARC07-DEF-5` (CA netta +1) sono ritirate con `git checkout` dal ramo base, insieme ai cinque booklet d'arco. Restano solo Corona e Aegis. `campaign/state.md` (Rubino speso nel Salto) e i tre script degli specchietti (azione «Veloce», test del piede di pagina) restano perché servono a #890.
+- **Testo:** le modifiche di MS-0491, MS-0492 e della seconda lettura a `ARC07-DEF-4` (RD del Manto «epico e malvagio» in r.4124, Ego 20 nella battuta di Aegis) e a `ARC07-DEF-5` (CA netta +1) sono ritirate con `git checkout` dal ramo base, insieme ai cinque booklet d'arco. Restano solo Corona e Aegis. `campaign/state.md` (Rubino speso nel Salto) e i tre script degli specchietti (azione «Veloce», test del piede di pagina) restano perché servono a #890.
 - **Verifica:** validate_booklets, gate_locale --pre-push.
 - **Questioni aperte:** se la RD del Manto e la CA netta vanno in DEF-4 e DEF-5, serve una PR a parte, con il rilievo scritto come apparato marcato.
 
-### MS-0501 · 2026-12-12 · R-225: seconda verifica dei sei pregen ARC08, con la fonte di ogni numero
+### MS-0502 · 2026-12-12 · R-225: seconda verifica dei sei pregen ARC08, con la fonte di ogni numero
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6117,7 +6132,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `gate_locale.py --pre-push` (esito nel rapporto del thread).
 - **Questioni aperte:** dieci scelte per il DM (vedi riga del CHANGELOG); `comunione` di Harbek è citata in ARC08-DEF-1 e DEF-2 ma non è più sulla carta.
 
-### MS-0502 · 2026-12-12 · R-225: terza verifica dei sei pregen ARC08, i rilievi della lettura a freddo
+### MS-0503 · 2026-12-12 · R-225: terza verifica dei sei pregen ARC08, i rilievi della lettura a freddo
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6135,7 +6150,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `gate_locale.py --pre-push` (esito nel rapporto del thread).
 - **Questioni aperte:** `comunione` di Harbek nelle scene DEF-1 e DEF-2; TS di Dara non ricostruibili; +1 naturale di Dara e Nala; terzo incantesimo di 3° di Nala; Frantumare o Silenzio da togliere.
 
-### MS-0503 · 2026-12-12 · R-225: la serata di ripresa parte dal duello avanzato, con Tordek accanto a Thorik
+### MS-0504 · 2026-12-12 · R-225: la serata di ripresa parte dal duello avanzato, con Tordek accanto a Thorik
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -6155,7 +6170,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Il pegno di Artemis (decisione di Jfs, 13/12, versione leggera):** il riposo della caduta, che vale come una notte di sonno, non toglie il livello negativo del pegno; sparisce da solo all'alba successiva all'arrivo, senza il TS delle 24 ore e senza perdita di livello `[CANONE — DM 2026-12-13]`. Nel salto Artemis sale al 14° con livello effettivo 13. Scritto in DEF-4 Scena 13-bis punto 3 e §8 A, nella regia del duello §5 e in DEF-5 §8 e §8 A, con la ragione solo per il DM (la forza ardente del Rubino). Testo di regola letto dal regolista sull'SRD 3.5 («Energy Drain and Negative Levels», *Restoration*). Restano aperti, non scritti come canone: se il salto toglie l'affaticato del pegno (DEF-5 dice otto ore e alba; Thorik perde l'affaticato della Benedizione nel salto), quale slot perde il Warlock (tabella in Complete Arcane), se il −5 pf tocca i massimi, il talento del 14° con un livello negativo (DMG non riscontrato). Le righe di scala «gruppo di 14°» di DEF-4 non contraddicono la regola e restano.
 - **Questioni aperte:** per Jfs: (1) i tre round di Tordek giocano prima dell'iniziativa con gli altri fermi (consigliata, come state.md r.92) o nell'ordine normale uno per turno; (2) «Sulle mura» di DEF-4 dice camminamento sud, regia, foglio e state dicono est; (3) Cintura contro cariche, DEF-4 r.3352 e r.3770 contro state.md r.408; (4) formule del Salto Fiammeggiante in 05b (tabella ×3 m contro sezione C) e livello 13°; (5) livello al 14°: regia §1 e §7 «primo riposo» contro b.803 «nel salto»; (6) G8: DEF-4 «Chi non vola» e r.3512-3521 assegnano ruoli ai PG, contro la regola del 9/12 per cui il DM non suggerisce come combattere; (7) il «−2 senza Balvar» resta, ma la sua ragione (la soglia spostata) è caduta.
 
-### MS-0504 · 2026-12-13 · R-225: il salto normale obliquo sale un quarto, il Fiammeggiante la metà
+### MS-0505 · 2026-12-13 · R-225: il salto normale obliquo sale un quarto, il Fiammeggiante la metà
 
 - **Data:** 2026-12-13
 - **PR:** #892
@@ -6167,33 +6182,33 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** in `05b_Bracieri_Salto_Fiammeggiante.md` la regola del normale passa al quarto, per difetto al quadretto: sotto i 4 quadretti in avanti (6 m, tiro sotto 20) non si sale di un quadretto intero. La colonna del normale obliquo diventa: tiro 15 meno di 1,5 m / 4,5 m; 20 1,5/6; 25 1,5/7,5; 30 1,5/9; 35 1,5/10,5; 40 3/12 (prima 1,5/3/3/4,5/4,5/6 m su). La sezione C e il caso del 13° erano rimasti ai tre quarti: ora 5 punti 7,5/15 m, 6 punti 9/18, 7 punti 10,5/21, 8 punti 12/24 (prima 4,5/10,5; 6/13,5; 7,5/15; 9/18). Nota DM 4 nuova con la storia. In `05c` l'esempio del normale a tiro 25 passa da 3 m a 1,5 m su; la nota 4 dice la regola nuova con la storia. In `05` la regola del Fiammeggiante porta anche il tag del 13/12.
 - **Questioni aperte:** la tabella di confronto di 05b usa lo stesso tiro per il normale (che contiene il +10 dei Bracieri) e per il Fiammeggiante (che non lo contiene): a parità di dado i due totali differiscono di 10. Va deciso se la tabella resta «a parità di tiro» o passa a parità di dado.
 
-### MS-0505 · 2026-12-13 · R-225: la sequenza del Rubino dopo il drago
+### MS-0506 · 2026-12-13 · R-225: la sequenza del Rubino dopo il drago
 
 - **Data:** 2026-12-13
 - **PR:** #894
 - **ADR:** —
 - **Nodo:** R-225
 - **Temi:** rubino sequenza-rubino orda forgia vento voce-di-moradin salto ritorno def-5 pregen
-- **Origine:** messaggio di Jfs del 13/12/2026 riportato dal coordinatore: il Rubino non si attiva subito alla fuga o alla morte del drago, e il repo lo diceva in più punti. La sequenza è quella già canone del 13/12 (05:36, 05:41, 05:43, card 06:04-06:06, MS-0503): drago caduto o fuggito, rito della Scena 12 (il Rubino compare sulla Corona di Thorik, torque, Aura), poi in testa alla Scena 13 la forgia dal cuore della montagna, il vento caldo verso fuori, le tre battute, la voce di Moradin nella valle; solo allora l'orda fugge; poi il salto (13-bis). Marcatore `[CANONE — DM 2026-12-13, sequenza Rubino]`.
+- **Origine:** messaggio di Jfs del 13/12/2026 riportato dal coordinatore: il Rubino non si attiva subito alla fuga o alla morte del drago, e il repo lo diceva in più punti. La sequenza è quella già canone del 13/12 (05:36, 05:41, 05:43, card 06:04-06:06, MS-0504): drago caduto o fuggito, rito della Scena 12 (il Rubino compare sulla Corona di Thorik, torque, Aura), poi in testa alla Scena 13 la forgia dal cuore della montagna, il vento caldo verso fuori, le tre battute, la voce di Moradin nella valle; solo allora l'orda fugge; poi il salto (13-bis). Marcatore `[CANONE — DM 2026-12-13, sequenza Rubino]`.
 - **Testo:** frasi per il DM corrette, nessuna prosa tagliata. `ARC07-DEF-4`: «Quando si gioca», il canone in testa, «Come si chiude», Scena 12 Momento 1 («motore fermo nell'incasso, che aspetta la Scena 13» al posto di «motore acceso»), §6 righe «evitano il duello» e «vinto sporco», §9 «Ponte» (salto e tre serate coi pregen); nota nuova «Dal drago alla forgia» sotto il «Quando» della Scena 12. `ARC07-DEF-5`: «Quando si gioca» (dopo il salto e le tre serate coi pregen, come la Scena 1 e il canone del 30/11; prima diceva «subito dopo la vittoria»), «La serata in tre frasi», «Dove siete», §3 e la sua «Meccanica». `ARC07-DEF-2` (portale del Tempo, A6), `ARC07-00-INDICE` riga 4, `ARC08-11-PONTE-ARRIVO` (riga Corona e «Il motore»). Regia del duello: §0 atto III, §3 «Cosa cambia in tutti i rami» (l'orda fugge alla voce, non alla caduta del drago), §4 Scena 13 (forgia e vento, tre box, voce). Foglio della serata: la riga del Rubino, a parole invariate (520, il tetto). Booklet ARC07 rigenerati con `build_booklet_html.py --format both`.
 - **Verifica:** `validate_modules`, `validate_docs --sorgenti`, `validate_corredo`, `validate_booklets` ok; `cricchetto_prosa` 0 peggiorati; `lessico_regole controlla` sconosciuti 0 prima e dopo; box 80, 0 oltre 12 righe, 0 con parentesi, prima e dopo.
 - **Questioni aperte:** per Jfs, da applicare solo col suo sì: (1) `ARC08-DEF-1` «Quando si gioca» dice ancora «subito dopo il box dello strappo di `ARC07-DEF-5` (Scena 1)» `[CANONE — DM 2026-10-21]`, contro il canone del 30/11 (pregen dopo il salto, Scena 1 dopo le tre serate); (2) testi detti ai giocatori: Scena 12 di DEF-4, righe del DM «poi si accende la pietra» e «La pietra si accende uguale», e box della caduta 1 di 3 «si materializza», dove la gemma è già comparsa; (3) appendice giocatore `98-APPENDICE-TERRE-DI-HAMMERFIST.md` «si accende a duello finito»; (4) scheda giocatore della Corona «si è acceso una volta, alla vittoria»; (5) `ARC08-11` dice che l'Aura la prima volta dura «fino all'alba della battaglia antica», DEF-5 §0-bis e la regia dicono fino all'alba del 1372.
 
-### MS-0506 · 2026-12-13 · R-225: schede della Corona e di Aegis Fang, i pezzi che mancavano
+### MS-0507 · 2026-12-13 · R-225: schede della Corona e di Aegis Fang, i pezzi che mancavano
 
 - **Data:** 2026-12-13
 - **PR:** —
 - **ADR:** —
 - **Temi:** corona aegis-fang schede-artefatti tema-html quaternita radici-della-memoria registro-rituali ritornante richiamo-ancestrale aura r-225
 - **Origine:** messaggio di Jfs del 13/12/2026 (10:11) riportato dal coordinatore: lo stile della Corona e di Aegis Fang sembrava diverso dalle versioni date ai giocatori, e nelle schede generate mancavano dei pezzi.
-- **Numero:** MS-0506, dopo la MS-0505 della #894 (unita sul ramo di gruppo, 280f7a7dc).
+- **Numero:** MS-0507, dopo la MS-0506 della #894 (unita sul ramo di gruppo, 280f7a7dc).
 - **Misura:** il tema HTML è lo stesso dal 25/09 (CSS `be9176e1` nella Corona, `20bc5b14` in Aegis S0). Il 30/11 le schede date ai giocatori erano `corona · S2 · r6` e `aegis · S0 · r8` con quel tema, rese con Chrome headless. La differenza che Jfs vede viene dal contenuto: sezioni tolte da #890 e riquadri nuovi.
 - **Decisione (Jfs):** l'Aura la prima volta dura fino all'alba del 1372; Ritornante nella scheda giocatore: «torna appena prima del tuo turno successivo; la riprendi con un'azione gratuita»; Quaternità e Radici della Memoria restano solo nelle pagine DM di Tordek e del Ring.
 - **Testo:** ripristinati verbatim dalla versione del 30/11: Richiamo Ancestrale «(disarmato, l'ascia ti torna in mano da 30 m)» in Aegis S1 (giocatore e DM); il riquadro DM «Il Rituale 3, già deciso» in `03_Corona_3_Gemme_DM.html`. Corona giocatore: Quaternità e Radici (C2), Registro con Rituali 1-3 e Smeraldo acceso 2026-07-31 (C7) e il guardiano del Nodo (C8) tornano come erano, in attesa di Jfs. Versioni: Corona S3 r19, Aegis S1 r17.
 - **Verifica:** `validate_modules`, `validate_corredo`, `validate_booklets`, `validate_docs --sorgenti`, `cricchetto_prosa`, `check_plans_discipline`, `memoria.py --check`, `memoria_storica --check`, test di versioni e specchietti ok.
 - **Questioni aperte:** per Jfs, C2, C7, C8; per il regolista, C3, C4, C9, C10, C11 (elenco con riga in `confronto.md` della consegna).
 
-### MS-0507 · 2026-12-13 · R-225: il booklet del duello parte dal duello, con il ritorno a Hammerfist in coda
+### MS-0508 · 2026-12-13 · R-225: il booklet del duello parte dal duello, con il ritorno a Hammerfist in coda
 
 - **Data:** 2026-12-13
 - **PR:** —
@@ -6204,7 +6219,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** ordine nuovo del manifest: foglio, riferimento rapido, I regia, II duello con Skullcrusher, III mappa M7-B, IV cast, V chi c'è stanotte, VI rituale, VII Rubino e salto, VIII ferite, IX PX ed echi, X ritorno a Hammerfist 1372, X-bis box dello strappo, appendici. I rimandi «capitolo VI» di regia e intro passano a VII. «In tre righe» entra in DEF-4 alle Scene 12, 13 e 13-bis, senza i segni senza-scheda perché quelle scene non hanno la scheda da tavolo e i segni le farebbero sparire. Nuove immagini con provenienza nota: Re Thorek I e Thorgrim (Scena 12), il portale del Tempo (Scena 13-bis). Passo 3: letto da DM tutto il PDF (101 pagine); tolti da DEF-4 il testo di lavorazione (tabella «Le card aperte di A.5», «bozza», «card 13, chiusa») e rifatte le frasi degli argani, che dipendevano da un apparato non stampato. Il rimando «cap. VII, p. 58» è giusto: il titolo della Scena 13-bis sta in fondo a p. 58.
 - **Questioni aperte:** `misura_ordine` conta difetti (R2 e R6) perché il duello, che è gioco, viene prima del cast e di «Chi c'è», che sono preparazione: scelta del coordinatore. Le immagini sono 9, non 10: i sei ritratti dei pregen non hanno provenienza nel repo e non passano il gate d'uscita. M7-R non è nell'appendice mappe.
 
-### MS-0508 · 2026-12-13 · R-225: gli artefatti si separano nello standard dei manuali
+### MS-0509 · 2026-12-13 · R-225: gli artefatti si separano nello standard dei manuali
 
 - **Data:** 2026-12-13
 - **PR:** #895
@@ -6218,7 +6233,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Solo qui:** il foglio Interazioni non ha versione propria nel registro delle versioni.
 - **Questioni aperte (card):** Bastione 140 o 14 m³; la Ghianda in Interazioni giocatore; la durata del +4 dell'Aura; l'azione dei poteri indicati senza azione.
 
-### MS-0509 · 2026-12-14 · R-225: rilettura del booklet con un modello più forte e distanza dalle AP
+### MS-0510 · 2026-12-14 · R-225: rilettura del booklet con un modello più forte e distanza dalle AP
 
 - **Data:** 2026-12-14
 - **PR:** #895
