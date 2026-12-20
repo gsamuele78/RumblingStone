@@ -20,23 +20,14 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 |---|---|---|
 | In lungo | punti × 3 m | 21 m |
 | In alto | punti × 1,5 m | 10,5 m |
-| Obliquo, avanti | tre quarti dell'in lungo, per difetto al quadretto | 15 m |
-| Obliquo, su | tre quarti dell'in alto, per difetto al quadretto | 7,5 m |
+| Obliquo, su | (punti − punti ÷ 4 arrotondato per eccesso) × 1,5 m | (7 − 2) × 1,5 = 7,5 m |
+| Obliquo, avanti | (punti + punti ÷ 2 arrotondato per difetto) × 1,5 m | (7 + 3) × 1,5 = 15 m |
 
-**La formula dell'obliquo, passo per passo.** Si conta in quadretti da 1,5 m.
-
-1. In lungo: punti × 2 quadretti. In alto: punti × 1 quadretto.
-2. Obliquo avanti: i tre quarti dei quadretti in lungo, per difetto.
-3. Obliquo su: i tre quarti dei quadretti in alto, per difetto.
-4. Ogni quadretto vale 1,5 m.
-
-*Esempio a 7 punti.* In lungo 14 quadretti (21 m), in alto 7 quadretti (10,5 m). Avanti: 14 × ¾ = 10,5, per difetto **10 quadretti, 15 m**. Su: 7 × ¾ = 5,25, per difetto **5 quadretti, 7,5 m**. Lo schema qui sotto è lo stesso conto a 6 punti: 12 quadretti in lungo, 9 avanti (12 × ¾), 6 in alto, 4 su (6 × ¾ = 4,5, per difetto): 13,5 m avanti e 6 m su.
-
-![Il salto obliquo a 6 punti: 13,5 m avanti, 6 m su, quadretti da 1,5 m](05b_schema_salto_obliquo.svg)
+*Nota.* Il salto obliquo è il salto in alto e il salto in lungo fatti insieme: si sale di tre quarti dell'alto e si avanza di tre quarti del lungo, arrotondando per difetto al quadretto (scelta di Jfs, 16/12). Le due formule fanno questo conto direttamente sui punti. «Meno di 1,5 m» vuol dire che il salto non sale di un quadretto intero.
 
 | Punti | In lungo | In alto | Obliquo su | Obliquo avanti |
 |---|---|---|---|---|
-| 1 | 3 m | 1,5 m | 0 m | 1,5 m |
+| 1 | 3 m | 1,5 m | non si muove | non si muove |
 | 2 | 6 m | 3 m | 1,5 m | 4,5 m |
 | 3 | 9 m | 4,5 m | 3 m | 6 m |
 | 4 | 12 m | 6 m | 4,5 m | 9 m |
@@ -84,7 +75,7 @@ Il Salto Fiammeggiante non entra in una carica. Funziona così per come è fatto
 |---|---|
 | In lungo | 1 quadretto ogni 5 punti del tiro, mai oltre la propria velocità |
 | In alto | 1 quadretto ogni 20 punti del tiro |
-| Obliquo | avanti tre quarti del lungo, su tre quarti dell'alto, per difetto al quadretto; meno di 1,5 m vuol dire che non si sale di un quadretto intero |
+| Obliquo | tre quarti dei quadretti dell'alto e tre quarti di quelli del lungo, per difetto (scelta di Jfs, 16/12: i tre quarti valgono anche per il Fiammeggiante) |
 
 Il confronto, a parità di tiro, per un portatore con Saggezza +3 e velocità 15 m. Il salto normale si ferma a 15 m in lungo.
 
@@ -114,10 +105,9 @@ Le differenze che contano:
 <!--
 NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 
-1. Gradi massimi: SRD, Skills Summary: abilità di classe livello + 3, fuori classe la metà. Saltare è di classe per il monaco (SRD, Monk). Al 13° il massimo è 16.
+1. Gradi massimi: SRD, Skills Summary: abilità di classe livello + 3, fuori classe la metà. Saltare è di classe per il monaco (SRD, Monk). Al 14° il massimo è 17.
 2. Punto: 3 m in lungo e 1,5 m in alto (card di Jfs, 1/12 11:17Z: «3 m, come il PDF del giocatore»). L'esempio della scheda dei Bracieri chiamava «monaco 10» un personaggio da 15 m, che torna solo come nano (6 m) con il +9 m del monaco: corretto nel .md il 2026-12-01 (si corregge l'esempio, non la formula).
-3. Obliquo (Jfs, 13/12, opzione A su card): avanti = tre quarti del lungo, su = tre quarti dell'alto, per difetto al quadretto (formula del foglio del 1/12, card 11:23Z). Storia: il 5/12 la metà, il 13/12 07:57 un quarto/metà; superati il 13/12 sera. Formule: avanti = p + ⌊p/2⌋ quadretti, su = p − ⌈p/4⌉; per il normale ⌊¾·lungo⌋ e ⌊¾·alto⌋. L'SRD non definisce il salto obliquo: è una scelta di casa.
-4. Il normale e il Fiammeggiante usano la stessa regola: cambiano solo lungo e alto.
+3. Obliquo (Jfs, 16/12, risposta alla card sul «sostituisce i tre quarti»): valgono i tre quarti della card del 1/12 (11:23Z), per il Fiammeggiante e per il salto normale: su = (punti − ⌈punti/4⌉) × 1,5 m, avanti = (punti + ⌊punti/2⌋) × 1,5 m, per difetto al quadretto. La metà del 5/12 è superata e non si usa. Con 1 punto il salto non sale di un quadretto intero.
 5. Salto normale in quadretti: SRD Jump, lungo = tanti piedi quanto il tiro, alto = tiro ÷ 4 piedi (cioè ⌊tiro/5⌋ e ⌊tiro/20⌋ quadretti); rincorsa 6 m o CD doppia; la distanza conta contro il movimento del round.
 6. Passo di Brace (+3 m) e movimento veloce del monaco sono bonus di potenziamento alla velocità: non si sommano, vale il più alto (SRD, Monk, «Fast Movement»; Basics, bonus dello stesso tipo).
 7. +10 a Saltare: nelle schede HTML (r.762 e r.918 della Completa); aggiunto al .md il 2026-12-01. Vale solo nel salto normale.

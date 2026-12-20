@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-14 | PIANO-RIPRESA-ORCHESTRATA | R-225, booklet del Duello riletto con un modello più forte (43 difetti, 3 blocc… | `test_misure_in_prova` 16 passati; `misura_stampa --check` del Duello verde sui tetti; distanza dalle AP invariata |
-| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, artefatti separati nello standard dei manuali per richiesta di Jfs: Coro… | Controllo voci: 1255 frasi, 0 mancanti; `test_versioni_artefatti` 6 passati. Aperte su card: Bastione 140/14 m³, Ghianda in Interazioni G, durata +4 dell'Aura,… |
-| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, schede Corona e Aegis rimesse come erano ai giocatori dove mancavano pez… | Limiti: C2, C7, C8 e le voci per il regolista in `confronto.md` |
-| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, sequenza del Rubino: le righe per il DM che facevano accendere il Rubino… | Nessun box toccato; ritocchi a testi giocatore e `ARC08-DEF-1` «Quando si gioca» elencati per Jfs |
-| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, booklet del duello, passo 2: il duello subito dopo la regia, la mappa M7… | PDF 98 pagine, 9 immagini; `difetti_ordine` sale perché il gioco precede la preparazione per scelta del coordinatore; restano domande per Jfs e richieste per i… |
-| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, salto obliquo dei Bracieri (regola di Jfs, 13/12 07:57): il normale sale… | Corretti: colonna del normale obliquo (tiro 15-40), sezione C (5-7 punti), 13° (8 punti), esempio di 05c a tiro 25. Aperto: tabella di confronto a parità di ti… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, nono giro dei sei pregen ARC08 (lettura a freddo): domanda «Da decidere… | MS-0467 |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, ottavo giro dei sei pregen ARC08 (sesta lettura a freddo, seconda parte) | Baseline degli INFERRED aggiornata nello stesso commit; scelte per Jfs aperte nel rapporto; PR — |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, settimo giro dei sei pregen ARC08 (sesta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, sesto giro dei sei pregen ARC08 (quinta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quinto giro dei sei pregen ARC08 (quarta lettura a freddo) | Le scelte per Jfs restano aperte nel rapporto; Spia Maestra, Senza Tracce e kit di Nala marcati INFERRED; PR — |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quarta verifica dei sei pregen ARC08 (terza lettura a freddo): iniziativ… | Le scelte per Jfs restano aperte; Nala (capacità di prestigio) e Benedizione di Massa non si inventano. |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, correzione dopo il merge del lotto 4: la marca di fonte privata sui dati… | Il revisore automatico ha lasciato due rilievi sulla #954. Il primo era giusto: le tabelle [tob], [ombra], [patto] e… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 6: i soulmeld del Magic of Incarnum per nome | 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), con la loro chakra (11 distinte; alcuni soulmeld ne han… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 7: i poteri psionici dell'SRD per nome | 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (… |
+| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, tracciatura del nuovo default dei booklet dopo la #658: nota di superame… | 🟡 Solo documentazione. R-169 resta aperto per la guardia su `text.costs`. |
+| 2026-12-18 | PIANO-RIPRESA (R-291) | Le tabelle dei booklet seguono gli AP: da una a tre colonne restano in colonna,… | ✅ Scelta di Jfs su card («Come gli AP, con guardia 12 cm»); ADR-0188 supera in parte ADR-0185. Nel tema tolte `TABELLA-SOGLIA` e `TABELLA-COLONNE-LARGHE`. Volu… |
+| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
+| 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
+| 2026-12-18 | PIANO-RIPRESA (R-287) | I booklet portano nel margine esterno la linguetta della sezione e del capitolo… | ✅ Nel tema typst `fregio-margine`: linguetta di 19 pt per il 36 % dell'altezza, a 5 mm dal bordo, con il titolo del volume ruotato e il numero del capitolo in… |
+| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-222: i nove manuali di dndtools in 404, riprovati e con la seconda fonte | Tutte e nove ancora 404 e fuori dalla sitemap. PCGen, già letto dall'estrattore dei manuali, copre sette libri (548 voci con lista, 0 senza lista nei dati) e F… |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 474 voci, l'ultima MS-0474 del 2026-12-14 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 509 voci, l'ultima MS-0481 del 2026-12-19 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -156,7 +156,7 @@ I valori sono il massimo: puoi saltare meno. Fonte: foglio 05b, tabella fino a 1
 
 ## Quando gli artefatti si parlano: la Trinità
 
-- **Fa:** 1 volta al giorno, per cinque round, con Corona e Anello tutti e tre entro 9 m: ciascuno spende un'azione di movimento. Sei immune a paura e charme, +4 sacro ai TS, +2 sacro alla CA, i tuoi colpi superano la RD come se fossero Buoni e Legali, e hai Aura di Soggezione CD 20.
+- **Fa:** 1 volta al giorno, per cinque round, quando tu e i portatori di Corona e Anello siete tutti e tre entro 9 m: ciascuno spende un'azione di movimento. Sei immune a paura e charme, +4 sacro ai TS, +2 sacro alla CA, i tuoi colpi superano la RD come se fossero Buoni e Legali, e hai Aura di Soggezione CD 20.
 - **Non fa:** non vale se uno dei tre è oltre 9 m.
 - **Tipo di azione e usi:** Movimento a testa · 1/giorno, per cinque round.
 - **Dopo l'uso:** nulla da spendere.
@@ -200,8 +200,8 @@ Fonti di ogni numero e regola.
 Casi dubbi, da portare a Jfs (CARD per Jfs):
 1. Salto Fiammeggiante, colpo in cima (scelta di Jfs, 5/12): l'attacco arriva dopo l'atterraggio, mai in cima al salto. Nessuna card aperta.
 2. Caduta dopo il salto (scelta di Jfs, 5/12): nessun danno da caduta. Nessuna card aperta. Storia: (danno da caduta o no). Il foglio 05b tace; la scheda 05 dice «nessun danno da caduta» nella vecchia versione 1 (riga Dettagli). Consigliata: nessun danno da caduta, per coerenza con il foglio 05b, ma serve una risposta esplicita.
-3. Obliquo (Jfs, 13/12, opzione A su card): avanti tre quarti del lungo, su tre quarti dell'alto, per difetto al quadretto; formula del foglio dell'1/12. Supera la metà del 5/12 e il quarto del 13/12 mattina. Nessuna card aperta.
-4. Salto normale obliquo: stessa regola del Fiammeggiante, tre quarti del lungo e tre quarti dell'alto. Nessuna card aperta.
+3. Obliquo (scelta di Jfs, 16/12, risposta alla card sul «sostituisce i tre quarti»): valgono i tre quarti della card del 1/12: su (punti − ⌈punti/4⌉) × 1,5 m, avanti (punti + ⌊punti/2⌋) × 1,5 m. La metà del 5/12 è superata.
+4. Salto normale obliquo (scelta di Jfs, 16/12): i tre quarti anche lì, come nel Fiammeggiante. Nessuna card aperta.
 5. CARD per Jfs: Cariche di Devastazione doppie. La scheda 05 dà 4 cariche (3 più la Benedizione) con crescendo +2d6/+3d6/+4d6. La Cintura (00_Cintura) dà 4 cariche a +2d6 fisso, con la stessa origine (Devastation Gauntlets). Lettura prudente: non si sommano, e lo specchietto di Tordek vale per la scheda 05; la Cintura ha il suo file. Riga: 05 §Cariche; Cintura §Poteri.
 6. Ricarica delle cariche (scelta di Jfs, 5/12): vale solo con 18-20 naturale e critico confermato, e recuperi 1 carica. Una sola regola; la carica gratuita della Benedizione è stata allineata. Nessuna card aperta.
 7. CARD per Jfs: Diventare una Collina (scheda 05 §7, `[SBLOCCATO — Terros abbattuto, 2026-07-31]`), tenuta fuori dal foglio del giocatore. Il potere: per 1 minuto taglia Grande; FOR +2, DES −2, portata e spazio ×2; −1 al TxC e alla CA; +4 al modificatore di taglia per spinta, lotta e sgambetto; danno senz'armi di un dado in più; −4 a Nascondersi. Prima volta automatica (scontro contro creatura Enorme o più grande che porta sotto metà pf); poi 1/giorno, azione di movimento, solo con una delle tre condizioni (creatura Enorme o più grande, un compagno a 0 pf o meno, Tordek sotto metà pf). La scheda 05 dice di non anticiparlo al giocatore. state.md non registra la prima attivazione: da registrare quando scatta.
