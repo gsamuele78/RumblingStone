@@ -5834,7 +5834,65 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
 
-### MS-0482 · 2026-12-20 · R-296, la PR di rilascio si apre da sola in bozza
+### MS-0482 · 2026-12-20 · R-292, primo lotto: le condizioni di 3.5 e PF1e nei dati
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 condizioni srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`) e richiesta di Jfs «completare tutto quello che manca»; nodo aperto col via del coordinatore.
+- **Testo:** i plugin sono tabelle di verifica, non un compendio. L'audit ha misurato i buchi del lato DM contro SRD 3.5 e PRD PF1e: condizioni 0 su 38 e 0 su 34, trappole 0 su 103 e 0 su 47, modelli 3.5 0 su 11, veleni e malattie quasi 0, ambienti 0, e PF1e archetipi 20 su 318, tratti 5 su 225, domini 0 su 99. Il lotto 1 porta le condizioni: `sistemi/dnd35/dati/condizioni.toml` (38) e `sistemi/pf1e/dati/condizioni.toml` (34), solo nome e numeri che cambiano un tiro, e la capacità `regole.condizioni`.
+- **Decisioni:** niente descrizioni (come nei sottosistemi di R-221): la regola per esteso si cerca con `riscontro_srd.py regola`. Le discordanze 3.5/PF1e restano due voci distinte: in PF1e blinded non dimezza la velocità, exhausted non fa correre, grappled e pinned sono condizioni a sé, dazzled tocca solo le prove di vista. Gli ordini dei lotti seguono l'audit; il 3.5 oltre l'SRD si misura sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
+- **Verifica:** `pytest scripts/tests/test_condizioni.py` con `RS_SRD_CACHE` sulla cache dell'SRD: 4 passati (i 38 nomi coincidono con quelli dell'SRD); senza cache 3 passati e 1 saltato. `sistemi.py --check` esce 0. Il Bestiario non è toccato.
+- **Questioni aperte:** nessun codice legge ancora le condizioni: i dati sono pronti per un verificatore o un generatore, non lo sono per sé. I numeri condizionali (prone contro mischia o distanza) sono in chiavi dedicate; le altre regole non numeriche (tabella del confuso, durate) restano all'SRD.
+- **Trovato nel repo:** `sistemi/dnd35/dati/condizioni.toml` · `sistemi/pf1e/dati/condizioni.toml` · `sistemi/catalogo.toml` · `scripts/tests/test_condizioni.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0483 · 2026-12-20 · R-169: la guardia su `text.costs` per vedove e orfane
+
+- **Data:** 2026-12-20
+- **PR:** #965
+- **ADR:** ADR-0187
+- **Nodo:** R-169
+- **Temi:** r-169 booklet impaginazione typst vedove orfane guardia misura-stampa
+- **Origine:** ultimo criterio aperto di R-169; la ricerca del 5/12 aveva misurato 0 vedove e 0 orfane sui due booklet dell'arco 07 e lasciato da fare la guardia.
+- **Testo:** typst 0.15 impedisce vedove e orfane con ogni valore di `text.costs` diverso da `0%`. `misura_stampa.py --costi` legge i sorgenti (`scripts/typst/*.typ`, `export_booklet_typst.py`, `varianti_stampa.py`) ed esce 1 se `widow` o `orphan` stanno a `0%`; gira anche dentro `--check` prima della compilazione, quindi nel job CI «Misure di stampa dei booklet», e non chiede PyMuPDF. Oggi passa, perché il tema non porta nessun `costs`. Provata a mano con `#set text(costs: (widow: 0%))` nel tema: exit 1. Il manifest degli strumenti ha l'opzione e `docs/tools/` è rigenerato.
+- **Verifica:** `TestCostiVedoveOrfane` in `scripts/tests/test_misura_stampa.py`, 20 test verdi (due sui commenti typst, che non contano). `stato_compito.py calcola R-169 --esegui` dà 100% (5/5).
+- **Questioni aperte:** la guardia è testuale e non vede un valore preso da una variabile. La misura di vedove e orfane sul PDF compilato resta fuori. Con questo lotto i criteri di R-169 sono 5 su 5; il nodo resta `[ ]` finché non c'è la PR, perché il `[x]` vale solo con un Visto (#PR o SHA), che arriva dopo il merge.
+- **Trovato nel repo:** `scripts/misura_stampa.py` · `scripts/tests/test_misura_stampa.py` · `scripts/tools.manifest.json` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
+### MS-0484 · 2026-12-20 · R-292, secondo lotto: i modelli dell'SRD 3.5 come numeri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 modelli templates srd-3.5 plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: modelli 3.5 0 su 11; seguito del lotto 1 (MS-0482).
+- **Testo:** `sistemi/dnd35/dati/modelli.toml` raccoglie gli 11 modelli dell'SRD (celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie) con GS per dadi vita, armatura naturale, caratteristiche, difese e tabelle di danno. `scripts/dmcore/modelli_35.py` dà `gs_con_modello`, `gs_licantropo`, `naturale_con_modello` e `caratteristiche_con_modello`, leggendo la capacità `regole.modelli`; PF1e la dichiara sul suo `modelli.toml` già esistente.
+- **Decisioni:** il lotto dà i conti, non applica né disfa un blocco di statistiche: il criterio del nodo è stato riformulato così. Niente descrizioni, solo nome e numeri.
+- **Verifica:** `pytest scripts/tests/test_modelli_35.py` 9 passati; con i test dei plugin e del riferimento, 120 passati e 2 saltati; `sistemi.py --check` esce 0.
+- **Questioni aperte:** nessuno strumento chiama ancora i conti; applicare un modello a una scheda resta da fare.
+- **Trovato nel repo:** `sistemi/dnd35/dati/modelli.toml` · `scripts/dmcore/modelli_35.py` · `scripts/tests/test_modelli_35.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0485 · 2026-12-20 · R-292, terzo lotto: le trappole di 3.5 e PF1e come numeri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 trappole srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: trappole 0 su 103 (3.5) e 0 su 47 (PF1e); seguito dei lotti 1 e 2 (MS-0482, MS-0484).
+- **Testo:** `sistemi/dnd35/dati/trappole.toml` (103 trappole dell'SRD) e `sistemi/pf1e/dati/trappole.toml` (57, dalla tabella trap_details di tutti i libri del PRD, più delle 47 dell'audit che contava solo il Core), solo nome e numeri, generati da `plans/esperimenti/r292-trappole/estrai_trappole.py` (`--scrivi`, `--check`). Capacità `regole.trappole`.
+- **Decisioni:** in 3.5 lo stesso nome compare a GS diversi, quindi l'unicità è su (nome, GS). Niente descrizioni, come per i lotti precedenti.
+- **Verifica:** `pytest scripts/tests/test_trappole.py` con la cache dell'SRD e del PRD; con i test dei plugin, del riferimento e della copertura CI, 122 passati e 2 saltati.
+- **Questioni aperte:** nessuno strumento legge ancora le trappole; la cifra 57 contro 47 dell'audit viene dal contare tutti i libri.
+- **Trovato nel repo:** `sistemi/dnd35/dati/trappole.toml` · `sistemi/pf1e/dati/trappole.toml` · `plans/esperimenti/r292-trappole/estrai_trappole.py` · `scripts/tests/test_trappole.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0486 · 2026-12-20 · R-296, la PR di rilascio si apre da sola in bozza
 
 - **Data:** 2026-12-20
 - **PR:** —
@@ -5845,6 +5903,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** il job `rilascio` di `milestone.yml` prende la più bassa fra le versioni di `milestone_pronte.py --pronte`, prepara il ramo `rilascio/vX.Y.Z` con `release_plan.py --prepara` (CHANGELOG e `__version__`) e apre la PR in bozza con il token della GitHub App di `piano.yml`. Una PR alla volta; nessuna se il ramo ha già una PR in qualunque stato.
 - **Decisioni:** release-please letto sul README: lavora su Conventional Commits e mantiene una Release PR aggiornata; qui il CHANGELOG è scritto a mano, i titoli sono «R-nnn: …» e il momento lo dà la milestone, quindi non si adotta (ADR-0100 lo aveva già scartato). changesets pensato per npm. Si tiene la forma: una PR, ramo fisso, bozza. Una PR chiusa senza unire non si riapre.
 - **Verifica:** `pytest scripts/tests/test_rilascio.py`: 35 passati, 7 eseguono il passo del workflow con milestone finta, `gh` finto e remoto locale (apre una volta; PR aperta; PR chiusa; già rilasciata; corsa interrotta; due corse; più milestone).
-- **Questioni aperte:** mai provato su GitHub: da vedere al primo rilascio il token dell'App e i controlli richiesti. La PR non si aggiorna dopo l'apertura, a differenza di release-please. Numero ADR 0191 e MS-0482 provvisori: rinumero al via se un'altra PR li ha presi.
+- **Questioni aperte:** mai provato su GitHub: da vedere al primo rilascio il token dell'App e i controlli richiesti. La PR non si aggiorna dopo l'apertura, a differenza di release-please. Numero ADR 0191 e MS-0486 provvisori: rinumero al via se un'altra PR li ha presi.
 - **Trovato nel repo:** `.github/workflows/milestone.yml` · `scripts/release_plan.py` · `scripts/tests/test_rilascio.py` · `docs/how-to/RILASCIO.md`
 - **Solo qui:** ADR-0152 §3 e §5 dicevano «Aprirebbe la issue»; per il rilascio li supera ADR-0191.
