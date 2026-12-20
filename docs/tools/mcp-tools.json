@@ -5282,6 +5282,57 @@
       "deterministic": true
     },
     {
+      "name": "milestone_pr",
+      "description": "«Quale milestone ha questa PR, e quante ne mancano?»\n\nDà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Le PR senza nodo o con nodo continuo vanno in un elenco per Jfs. Legge e scrive solo con gh api (ADR-0189, canale testing).",
+      "use_case": "«Quale milestone ha questa PR, e quante ne mancano?»",
+      "invocation": "python3 scripts/milestone_pr.py --prova",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prova": {
+            "type": "boolean",
+            "description": "Prova a secco: non scrive niente."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Assegna le milestone con PATCH, a lotti."
+          },
+          "tsv": {
+            "type": "string",
+            "description": "File dove scrivere la prova (numero, stato, milestone, regola)."
+          },
+          "da": {
+            "type": "integer",
+            "description": "Prima PR del lotto."
+          },
+          "a": {
+            "type": "integer",
+            "description": "Ultima PR del lotto."
+          },
+          "pr": {
+            "type": "integer",
+            "description": "Una PR sola (il workflow al merge)."
+          },
+          "descrizioni": {
+            "type": "boolean",
+            "description": "Avanzamento del piano nella descrizione delle milestone."
+          },
+          "stati": {
+            "type": "string",
+            "description": "Uscita di milestone_pronte.py --json."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro (qualunque sia lo stato delle milestone)",
+        "2": "registro rotto o errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "milestone_pronte",
       "description": "«Quale milestone è pronta per il rilascio?»\n\nValuta i criteri d'uscita delle milestone della roadmap registrati in plans/milestone.json (comando che esce 0, regex che compaiono o mancano in un file, conferma del DM con data e luogo) e dice per ognuna pronta, non pronta (con gli id dei criteri falsi) o rilasciata; pronta vuol dire tutto vero tranne fatto-changelog, fatto-versione e fatto-tag. Esce 2 se il registro è rotto. Misura, non scrive niente (ADR-0099, canale testing).",
       "use_case": "«Quale milestone è pronta per il rilascio?»",

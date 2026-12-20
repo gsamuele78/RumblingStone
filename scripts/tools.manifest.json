@@ -17437,6 +17437,128 @@
       ]
     },
     {
+      "id": "milestone_pr",
+      "path": "scripts/milestone_pr.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/milestone_pr.py --prova",
+      "summary": "Dà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Le PR senza nodo o con nodo continuo vanno in un elenco per Jfs. Legge e scrive solo con gh api (ADR-0189, canale testing).",
+      "use_case": "«Quale milestone ha questa PR, e quante ne mancano?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "gh"
+      ],
+      "args": [
+        {
+          "name": "--prova",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Prova a secco: non scrive niente."
+        },
+        {
+          "name": "--scrivi",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Assegna le milestone con PATCH, a lotti."
+        },
+        {
+          "name": "--tsv",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "File dove scrivere la prova (numero, stato, milestone, regola)."
+        },
+        {
+          "name": "--da",
+          "type": "int",
+          "required": false,
+          "default": 0,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Prima PR del lotto."
+        },
+        {
+          "name": "--a",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Ultima PR del lotto."
+        },
+        {
+          "name": "--pr",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Una PR sola (il workflow al merge)."
+        },
+        {
+          "name": "--descrizioni",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Avanzamento del piano nella descrizione delle milestone."
+        },
+        {
+          "name": "--stati",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita di milestone_pronte.py --json."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/milestone.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro (qualunque sia lo stato delle milestone)",
+        "2": "registro rotto o errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "dipende dall'albero e dai tag del clone; --github dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/milestone_pronte.py --check --solo-integrita",
+      "tests": [
+        "scripts/tests/test_milestone_pronte.py"
+      ],
+      "docs": [
+        "plans/milestone.json",
+        ".github/workflows/milestone.yml"
+      ]
+    },
+    {
       "id": "piano_corse",
       "path": "scripts/piano_corse.py",
       "category": "G-orchestration-governance",

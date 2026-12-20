@@ -1,0 +1,47 @@
+name: Milestone alla PR
+
+# ADR-0189: ogni PR ha una milestone di GitHub, come fa la community. Qui la
+# mette da sola: a ogni apertura, modifica del corpo e unione. La regola è in
+# scripts/milestone_pr.py (unita prima del 23/10 → v1.0.0, fino al 5/12 →
+# v1.1.0, dopo → la milestone del suo nodo nel piano). Una PR che ha già una
+# milestone non si tocca; una PR senza nodo, o con un nodo `continuo` o
+# `da-collocare`, resta senza e finisce nel riepilogo, per Jfs.
+#
+# pull_request_target: serve il permesso di scrittura anche sulle PR da rami
+# del repo con token di sola lettura. Il codice che gira è quello di main, mai
+# quello della PR, e il corpo e il titolo della PR (testo di altri) si leggono
+# con `gh api`, non si interpolano nella shell.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited, closed]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: milestone-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  assegna:
+    name: Assegna la milestone alla PR
+    if: github.event.action != 'closed' || github.event.pull_request.merged == true
+    runs-on: ubuntu-24.04
+    steps:
+      # Il ramo di default, non il ramo della PR (pull_request_target lo fa già).
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Mette la milestone
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          python3 scripts/milestone_pr.py --pr "$PR" | tee -a "$GITHUB_STEP_SUMMARY"
