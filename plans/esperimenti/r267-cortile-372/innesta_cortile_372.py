@@ -186,7 +186,6 @@ def main() -> int:
     if a.mappa == "H3-1":
         DCOL, DRIG, CORTILE = 24, 0, (6, 3, 66, 23)
     path = MAPPE[a.mappa]
-    s372 = json.loads(C372.read_text(encoding="utf-8"))
     spec = json.loads(path.read_text(encoding="utf-8"))
     statua_x = m(11 + DCOL)
     if any(s.get("type") == "🗿" and s["rect"][0] == statua_x for s in spec["structures"]):
