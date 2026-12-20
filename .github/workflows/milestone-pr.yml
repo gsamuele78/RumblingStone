@@ -33,7 +33,15 @@ jobs:
     if: github.event.action != 'closed' || github.event.pull_request.merged == true
     runs-on: ubuntu-24.04
     steps:
+      # Il codice che gira col token di scrittura è quello della base (main), non quello
+      # della PR: una PR non può cambiare scripts/milestone_pr.py e farlo girare qui.
+      # Resta il file di workflow, che con `pull_request` viene dal ramo della PR: chi può
+      # spingere un ramo del repo può già scrivere un workflow suo, e le PR da fork non
+      # hanno il token di scrittura (rilievo P1 di Codex sulla #981).
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
 
       - uses: actions/setup-python@v7
         with:
