@@ -27,6 +27,7 @@ Lo standard della comunità, dalle fonti già lette per ADR-0177 il 9/12 (non ri
 - **Il contenuto è un'approssimazione.** La regola dei file è una lista di percorsi: una PR che tocca regole e booklet insieme va dove ha più file, e una PR di soli registri va in piattaforma. Il TSV dice la regola usata per ognuna, e una correzione è un PATCH.
 - **`continuo` ha la barra.** Il lavoro che non blocca un rilascio (automatismi, contesto, campagna) conta sulla barra della versione che lo contiene, ma non nella prontezza: `nodi-fatti` legge solo i nodi con quella `Milestone:`.
 - **Una milestone rilasciata non riceve PR nuove da questo workflow**, ma `v1.0.0` e `v1.1.0` sì per le PR storiche: l'eccezione è dichiarata e riguarda solo la data di unione.
+- **Rischio che resta.** Il workflow gira su `pull_request` e lo script si prende dalla base (main), non dal ramo della PR (rilievo P1 di Codex sulla #981). Il file di workflow però viene dal ramo della PR: chi può spingere un ramo del repo può scriverne uno suo con `issues: write` e `pull-requests: write`. È lo stesso rischio di chi ha già il permesso di push, e non cresce. Le PR da fork non hanno il token di scrittura. Deciso dal coordinatore il 20/12, senza scelta di Jfs.
 - **Costo**: un job a PR, una scrittura per PR; gli errori di scrittura non fermano la CI (il workflow non è un controllo bloccante).
 
 **Da rivedere se**: dopo un mese più di una PR su dieci va corretta a mano (allora i percorsi si rivedono, o il nodo diventa obbligatorio), o esce la 1.2.0 (la prossima versione non rilasciata cambia).
