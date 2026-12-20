@@ -45,4 +45,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          python3 scripts/milestone_pr.py --pr "$PR" | tee -a "$GITHUB_STEP_SUMMARY"
+          # L'errore va in un'annotazione, che si legge anche da fuori (i log delle Actions no).
+          if ! out=$(python3 scripts/milestone_pr.py --pr "$PR" 2>&1); then
+            echo "::error title=Milestone alla PR::$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-400)"
+            printf '%s\n' "$out" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          printf '%s\n' "$out" | tee -a "$GITHUB_STEP_SUMMARY"
