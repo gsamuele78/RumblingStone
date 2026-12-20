@@ -539,12 +539,14 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
 
 - [ ] **R-184** Ogni nodo dichiara la sua milestone, e la milestone si calcola dai nodi (ADR-0177)
   - Padre: D · Canale: unstable · Resp: coordinatore con `autore-documenti` · Dip: — · Dal: 2026-12-09 · Fonte: card di Jfs del 9/12 (opzione D, thread «Legare le milestone al piano master»), PROPOSTA-MILESTONE-E-PIANO · Budget: 30 · Milestone: continuo
-  - Chiusura: il campo `Milestone:` (una versione del registro, `continuo` o `da-collocare`) è su tutti i nodi; `milestone.json` ha il criterio `piano` `nodi-fatti` per v1.2.0..v1.5.0; `piano_ripresa.py --check` boccia un nodo aperto senza campo, un valore fuori dal registro e un nodo del ramo campagna su un rilascio; `--milestone [--stati FILE]` dà avanzamento e prontezza per milestone, separati, e le eccezioni (aperti su una milestone rilasciata, da collocare). Scelte di Jfs del 9/12: ondata H in v1.5.0, C e F continuo, G e I continuo (la consigliata, finché la card non ha risposta). Resta fuori, per R-105 e per «Far avanzare il piano in automatico»: il cruscotto del README e il giro della sveglia che legge `--milestone`.
-  - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e `python3 -m pytest -q scripts/tests/test_piano_ripresa.py scripts/tests/test_milestone_pronte.py` passa; `python3 scripts/piano_ripresa.py --milestone --stati <uscita di milestone_pronte.py --json>` elenca R-031 e R-036 come aperti su v1.1.0, già rilasciata.
+  - Chiusura: il campo `Milestone:` (una versione del registro, `continuo` o `da-collocare`) è su tutti i nodi; `milestone.json` ha il criterio `piano` `nodi-fatti` per v1.2.0..v1.5.0; `piano_ripresa.py --check` boccia un nodo aperto senza campo, un valore fuori dal registro e un nodo del ramo campagna su un rilascio; `--milestone [--stati FILE]` dà avanzamento e prontezza per milestone, separati, e le eccezioni (aperti su una milestone rilasciata, da collocare). Scelte di Jfs del 9/12: ondata H in v1.5.0, C e F continuo, G e I continuo (la consigliata, finché la card non ha risposta). Resta fuori, per R-105 e per «Far avanzare il piano in automatico»: il cruscotto del README e il giro della sveglia che legge `--milestone`. Dal 20/12 (ADR-0190, che supera il punto 5 di ADR-0177 solo per le PR, Jfs 20/12): ogni PR ha una milestone di GitHub, messa da `scripts/milestone_pr.py` (unita prima del 23/10 `v1.0.0`, fino al 5/12 `v1.1.0`, dopo la milestone del suo nodo; senza una versione dal nodo, la versione che la contiene scelta dal contenuto) e dal workflow `milestone-pr.yml` per le PR nuove; l'avanzamento del piano sta nella descrizione di ogni milestone (`--descrizioni`, in `milestone.yml`).
+  - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e `python3 -m pytest -q scripts/tests/test_piano_ripresa.py scripts/tests/test_milestone_pronte.py scripts/tests/test_milestone_pr.py` passa; `python3 scripts/piano_ripresa.py --milestone --stati <uscita di milestone_pronte.py --json>` elenca R-031 e R-036 come aperti su v1.1.0, già rilasciata.
   - Criteri:
     - [ ] ogni nodo non fatto ha il campo · `python3 scripts/piano_ripresa.py --check`
     - [ ] il criterio `piano` è nel registro e lo script lo valuta · `python3 scripts/milestone_pronte.py --check --solo-integrita`
     - [ ] le prove del campo, del riepilogo e del criterio passano · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py scripts/tests/test_milestone_pronte.py`
+    - [ ] la regola che dà la milestone a una PR è provata · `python3 -m pytest -q scripts/tests/test_milestone_pr.py`
+    - [ ] il workflow al merge e la descrizione delle milestone ci sono · `grep -q "milestone_pr.py --pr" .github/workflows/milestone-pr.yml && grep -q "milestone_pr.py --descrizioni" .github/workflows/milestone.yml`
 
 ### Interfaccia del DM separata dal motore (ADR-0181)
 
@@ -1237,6 +1239,15 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
     - [x] il set d'oro non peggiora · `python3 scripts/instradamento_agenti.py --check`
     - [x] la misura sul set d'oro gira · `python3 scripts/catena_agenti.py --misura`
 
+- [ ] **R-295** ARCHITETTURA.md in pari con gli ADR 0174-0183 e con quelli di stampa 0185-0188, diagrammi compresi, e indice e README con i numeri veri
+  - Padre: H · Resp: `autore-documenti` · Dip: R-182 · Dal: 2026-12-20 · Fonte: audit settimanale (`documentazione_allineata.py --attiva`, regola c: ARCHITETTURA indietro di 3 ADR); richieste del coordinatore del 14/12 e del 16/12 · Budget: 15 · Milestone: v1.5.0
+  - Chiusura: `docs/explanation/ARCHITETTURA.md` cita ognuno degli ADR 0174-0188 (0186 non esiste) con ciò che decidono, ha i diagrammi nuovi (§10.7 il giudice che resta fuori dal flusso, §14.3 dalla richiesta al nodo, alla milestone, alla sveglia, §19.4 la porta del motore e le interfacce), e README e `docs/INDEX.md` dichiarano il numero di diagrammi che il disco ha. Si chiude con il Visto della PR.
+  - Misura: ADR del 0174-0188 citati in ARCHITETTURA.md: 1 su 14 su `main` (solo 0184), 14 su 14 con il nodo; diagrammi 33 su `main`, 36 con il nodo; `python3 scripts/documentazione_allineata.py --attiva --json` dà `attiva: true` (regola c) su `main` e `attiva: false` con il nodo.
+  - Criteri:
+    - [ ] ogni ADR da 0174 a 0188 è citato in ARCHITETTURA.md · `for n in 0174 0175 0176 0177 0178 0179 0180 0181 0182 0183 0184 0185 0187 0188; do grep -q "ADR-$n" docs/explanation/ARCHITETTURA.md || echo manca $n; done`
+    - [ ] README e indice dicono i numeri veri · `python3 scripts/validate_docs.py --readme-fatti`
+    - [ ] la regola (c) della routine non scatta · `python3 scripts/documentazione_allineata.py --attiva --json`
+
 ## 9-quater. Ondata I · Gli automatismi del grafo e i messaggi di rientro
 
 Richiesta di Jfs del 2026-12-02: il piano si regge da solo, e dove il lavoro può deviare l'automatismo manda un
@@ -1926,12 +1937,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Lotto 2 (2026-12-20): `sistemi/dnd35/dati/modelli.toml` (11 modelli dell'SRD: celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie, con GS per DV, naturale, caratteristiche, difese e tabelle di danno), capacità `regole.modelli` (PF1e punta al suo `modelli.toml` già esistente) e `scripts/dmcore/modelli_35.py` con `gs_con_modello`, `gs_licantropo`, `naturale_con_modello`, `caratteristiche_con_modello`.
   - Lotto 3 (2026-12-20): trappole in `sistemi/dnd35/dati/trappole.toml` (103, tutte quelle dell'SRD, chiave nome e GS perché in 3.5 lo stesso nome compare a GS diversi) e `sistemi/pf1e/dati/trappole.toml` (57, da trap_details di tutti i libri del PRD), solo nome e numeri, generati da `plans/esperimenti/r292-trappole/estrai_trappole.py`, capacità `regole.trappole`. Il criterio sulle trappole si chiude col lotto 4 (veleni e malattie).
   - Lotto 4 (2026-12-20): veleni, malattie e maledizioni in `sistemi/dnd35/dati/veleni_malattie.toml` (28 veleni e 10 malattie delle tabelle dell'SRD) e `sistemi/pf1e/dati/veleni_malattie.toml` (160 veleni, 46 malattie, 11 maledizioni, da `affliction_details` di tutti i libri del PRD), solo nome, via, CD, tiro salvezza, tempi, danni come dadi e prezzo, generati da `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py`, capacità `regole.veleni_malattie`.
+  - Lotto 5 (2026-12-20): `creature_base.toml` di PF1e passa da 1.138 a 1.220 creature: l'estrattore legge ora tutti i `book-*.db` con `creature_details` e non solo i Bestiary 1-4, quindi entrano 43 voci di Mythic Adventures (le varianti «, mythic»), 30 del Monster Codex e 9 di Ultimate Magic. Le voci di prima non cambiano, salvo il gufo gigante (Sag 17 e Car 9, letti dal campo «Sag, Cha» che un libro scrive in un solo campo). Restano fuori, per scelta dichiarata, le creature con livelli di classe o razza superiore (653 voci, i PNG tipo come guardia, bandito e mago da strada: sono personaggi, non creature base) e 13 voci senza dadi vita leggibili (gli elementali generici e l'hobgoblin bombardiere).
   - Misura: prima, 0 condizioni nei dati (`grep fatigued sistemi` senza risultati); dopo, 38 e 34; `python3 scripts/sistemi.py --check` esce 0; il Bestiario non è toccato (violazioni e non verificabili invariati, 0 e 97).
   - Criteri:
     - [x] le condizioni di 3.5 e PF1e hanno i loro dati, i nomi coincidono con l'SRD e un test · `python3 -m pytest -q scripts/tests/test_condizioni.py`
     - [x] i modelli 3.5 hanno i loro dati e i conti di GS, armatura naturale e caratteristiche (non applicano né disfano un blocco: quello resta fuori dal lotto) · `python3 -m pytest -q scripts/tests/test_modelli_35.py`
     - [x] trappole, veleni e malattie hanno i loro dati · `python3 -m pytest -q scripts/tests/test_trappole.py scripts/tests/test_veleni_malattie.py`
-    - [ ] i mostri e i PNG senza voce entrano nei dati base · `python3 -m pytest -q scripts/tests/test_creature_mancanti.py`
+    - [x] le creature base dei libri del PRD entrano nei dati base (lotto 5: da 1.138 a 1.220) · `python3 -m pytest -q scripts/tests/test_creature_base_pf1e_libri.py`
+    - [ ] i PNG con livelli di classe (653 voci del PRD) entrano nei dati dei PNG · `python3 -m pytest -q scripts/tests/test_png_con_livelli.py`
     - [ ] ambienti e pericoli, archetipi, tratti, domini e mitico hanno i loro dati · `python3 -m pytest -q scripts/tests/test_regole_dm_resto.py`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`

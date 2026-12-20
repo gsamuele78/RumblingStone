@@ -5921,8 +5921,78 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nessuno strumento legge ancora i dati; mancano addiction (9), insanity (6) e infestation (3) del PRD.
 - **Trovato nel repo:** `sistemi/dnd35/dati/veleni_malattie.toml` · `sistemi/pf1e/dati/veleni_malattie.toml` · `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py` · `scripts/tests/test_veleni_malattie.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
+### MS-0488 · 2026-12-20 · Set d'oro degli agenti: casi della W50 e caso 1 della W51, il modello resta sotto la baseline
 
-### MS-0488 · 2026-12-20 · R-169 chiuso: INDEX e CHANGELOG dopo il Visto
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0154
+- **Nodo:** R-159
+- **Temi:** instradamento agenti, set d'oro, routine del lunedì
+- **Origine:** coordinatore 20/12 13:41: Jfs ha scelto la consigliata su tutte le card tra le 13:36 e le 13:40 UTC. Voci di origine in coda, `audit-settimanale-pr-e-decisioni.md`.
+- **Testo:** `raccogli_casi_agenti.py applica` porta nel set undici casi della W50 (sviluppatore 2, autore-master 2, regolista 2, piattaforma 2, custode-canone, autore-prosa-gioco, nessuno) e il caso 1 della W51 (autore-master), tutti «tieni», 0 tolti, tetto rimesso, hook invariato. Il set passa da 42 a 54 casi.
+- **Misura:** test prima/dopo: giusti 5/28 → 7/33, macro-F1 1205/8568 → 1363/8619 (0,141 → 0,158); dev 4/14 → 5/21; tutto 9/42 → 12/54. La classe maggioritaria del dev passa da piattaforma a sviluppatore e la baseline sul test fa 11/33 giusti: il classificatore dell'hook (7/33) resta sotto la baseline più banale. La misura dice dove guardare, con n=33 non dimostra.
+- **Questioni aperte:** il richiamo sui casi di autore-master (0 su 6) e regolista (0 su 5) è il punto debole da affrontare prima del modello su menu chiuso del nodo R-139.
+
+### MS-0489 · 2026-12-20 · R-295, ARCHITETTURA.md in pari con gli ADR 0174-0188
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0174 ADR-0175 ADR-0176 ADR-0177 ADR-0178 ADR-0179 ADR-0180 ADR-0181 ADR-0182 ADR-0183 ADR-0185 ADR-0187 ADR-0188
+- **Nodo:** R-295
+- **Temi:** r-295 architettura documentazione diagrammi mermaid readme indice
+- **Origine:** audit settimanale (`documentazione_allineata.py --attiva`, regola c) e richieste del coordinatore del 14/12 e del 16/12; riga del 2026-12-20 in `plans/CHANGELOG.md`.
+- **Testo:** `docs/explanation/ARCHITETTURA.md` cita ora ogni ADR da 0174 a 0188 (0186 non esiste). Nuovi: §10.7 (il giudice automatico della prosa resta fuori dal flusso, ADR-0174), §14.3 (dalla richiesta al nodo, alla milestone, alla sveglia, con ADR-0177, 0178, 0180 e 0183), §19.4 (la porta del motore e le interfacce, ADR-0181), §19.5 (il libro letto in memoria, ADR-0182); righe in §12 per ADR-0185, 0187 e 0188; la catena composta (ADR-0175) in §14.1; il cancello dei fatti del README (ADR-0176) in §17; la regola della fonte letta (ADR-0179) in testa; tre righe in §21.
+- **Decisioni:** il numero di diagrammi sale da 33 a 36 e README e `docs/INDEX.md` lo dicono. Lo stato di ogni ADR è quello del file: 0175, 0178, 0180 e 0183 sono «proposta», e il testo lo dichiara. Per ADR-0181 il testo dice che la porta in `dmcore/` e l'API non esistono ancora (nessuna cartella `interfacce/` sul disco): è la direzione accettata, non il codice.
+- **Verifica:** misura prima e dopo: ADR da 0174 a 0188 citati 1 su 14 (solo 0184) contro 14 su 14; `documentazione_allineata.py --attiva --json` attiva (regola c) contro non attiva; `validate_docs.py --readme-fatti` verde con 36 diagrammi e 18 skill.
+- **Questioni aperte:** i tre diagrammi nuovi non sono stati compilati con mermaid-cli (non c'è nel container): la sintassi è controllata a occhio e dal rendering di GitHub nella PR. Le numerazioni MS e R-nnn sono provvisorie fino al via del coordinatore (R-292, R-293 e R-294 sono già delle #962, #963 e #964).
+- **Trovato nel repo:** `docs/explanation/ARCHITETTURA.md` · `docs/INDEX.md` · `README.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Solo qui:** l'audit dava «ultimo citato 0184»: dal 0174 al 0183 nessun ADR era citato, ma la regola (c) guarda solo l'ultimo, quindi la misura vera (1 su 14) si è calcolata a mano con un grep per ADR.
+
+### MS-0490 · 2026-12-20 · R-184, ogni PR ha la sua milestone di GitHub
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0190 ADR-0177
+- **Nodo:** R-184
+- **Temi:** r-184 milestone pr github percentuale-completamento adr-0189
+- **Origine:** richiesta di Jfs del 20/12 13:45 e 13:47 nel thread «Mettere la milestone su tutte le PR»; riga del 2026-12-20 in `plans/CHANGELOG.md`.
+- **Testo:** ogni PR ha una milestone di GitHub. Unita prima del 23/10/2026 va in `v1.0.0` (milestone creata chiusa), dal 23/10 al 5/12 in `v1.1.0`, dopo nella milestone del suo nodo (`Nodo: R-nnn` nel corpo o prefisso del titolo). Senza una versione dal nodo (senza nodo, `continuo`, `da-collocare`, non ancora nel piano) la PR prende la versione che la contiene (Jfs 20/12 14:24, pratica della community): fino al 7/12 `v1.1.0`, poi quella che i file toccati sostengono (regole `v1.2.0`, volume e booklet `v1.3.0`, piattaforma `v1.5.0`). Una PR con milestone già assegnata non si tocca. Il workflow `milestone-pr.yml` copre le PR nuove; `milestone_pr.py --descrizioni` scrive in ogni milestone il blocco con i nodi fatti su nodi.
+- **Decisioni:** la regola supera il punto 5 di ADR-0177 solo per le PR. La barra di GitHub misura il lavoro fatto e la prontezza resta `piano_ripresa.py --milestone`: v1.2.0 ha 33 nodi su 33 fatti e non è pronta.
+- **Verifica:** prova a secco in `/mnt/project-files/milestone-pr-2026-12-20/prova-a-secco.tsv` (966 PR lette, 594 da assegnare, poi 143 per contenuto o per data), poi PATCH a lotti. `pytest scripts/tests/test_milestone_pr.py`: 11 passati.
+- **Questioni aperte:** la scelta per contenuto è un'approssimazione di percorsi, e una correzione è un PATCH; il workflow è nuovo e non ha ancora girato su una PR vera.
+- **Solo qui:** l'elenco completo è in `/mnt/project-files/milestone-pr-2026-12-20/elenco-per-jfs.tsv`.
+
+### MS-0491 · 2026-12-20 · R-184, correzione: il workflow milestone-pr passa a pull_request
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0190
+- **Nodo:** R-184
+- **Temi:** r-184 milestone-pr workflow startup-failure pull-request-target
+- **Origine:** riga del 2026-12-20 in `plans/CHANGELOG.md`; la #971 è stata unita alle 19:55 UTC e la corsa del workflow nuovo è finita in `startup_failure`.
+- **Testo:** il workflow `milestone-pr.yml` della #971 girava su `pull_request_target`. Le due corse del 20/12 (chiusura della #971 alle 19:55:22 e modifica del suo corpo alle 19:56:01) sono finite in `startup_failure`, e il container non legge i log delle Actions (l'API risponde 403 dal proxy). Passa a `pull_request`, che gira dal ramo e quindi si prova sulla PR della correzione.
+- **Decisioni:** `pull_request` al posto di `pull_request_target`: i rami del progetto sono nel repo e il token scrive; una PR da fork non avrebbe la milestone dal workflow ma da `milestone_pr.py --pr N` a mano.
+- **Verifica:** la corsa sulla PR della correzione dice se il difetto era l'evento; non eseguita al momento della scrittura.
+- **Questioni aperte:** la causa di `startup_failure` non è letta, solo ipotizzata dal cambio di evento.
+- **Solo qui:** niente.
+
+### MS-0492 · 2026-12-20 · R-292, quinto lotto: le creature base di PF1e da tutti i libri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 creature mostri mitico prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: mostri PF1e 1.642 su 1.799 per nome, 157 senza voce; per la verifica sui dati le voci mancanti sono di tre tipi, misurati qui.
+- **Testo:** `estrai_creature_base.py` leggeva solo `book-b1…b4.db`. Ora legge ogni `book-*.db` con `creature_details`: `creature_base.toml` passa da 1.138 a 1.220 creature, 82 in più (43 da Mythic Adventures, che sono le varianti «, mythic»; 30 dal Monster Codex; 9 da Ultimate Magic). Le 1.138 di prima non cambiano, salvo il gufo gigante, che prende Sag 17 e Car 9: un libro scrive «13, Cha 14» nel campo Sag e lascia vuoto Car, e l'estrattore ora legge i due numeri (lo stesso vale per il drago rosso giovane mitico, Sag 13 e Car 14).
+- **Decisioni:** restano fuori le voci con livelli di classe o razza superiore (653: i PNG tipo, guardia, bandito, mago da strada), perché sono personaggi con una classe e non creature base: il loro posto è il lotto sui PNG con livelli. Restano fuori anche 13 voci senza dadi vita leggibili nel campo `hp` (gli elementali generici e l'hobgoblin bombardiere). I conti dell'audit per nome e questi per voce non coincidono: l'audit contava anche i nomi collettivi.
+- **Verifica:** `pytest scripts/tests/test_creature_base_pf1e_libri.py` 4 passati con la cache del PRD; 61 test su creature, impronte e verifica schede passati; `verifica_scheda` sul Bestiario prima e dopo: 148 schede, 3 violazioni, 257 non verificabili, 21 verificate sul libro, identici; l'impronta delle creature è identica.
+- **Questioni aperte:** i PNG con livelli di classe (653 voci) e le 13 voci senza dadi vita; nessuna scheda del Bestiario usa ancora le 82 voci nuove, quindi la misura sulle schede non migliora.
+- **Trovato nel repo:** `sistemi/pf1e/dati/creature_base.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/estrai_creature_base.py` · `scripts/tests/test_creature_base_pf1e_libri.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+
+### MS-0493 · 2026-12-20 · R-169 chiuso: INDEX e CHANGELOG dopo il Visto
 
 - **Data:** 2026-12-20
 - **PR:** #976 (Visto), questa PR

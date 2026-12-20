@@ -40,6 +40,7 @@ concurrency:
 
 permissions:
   contents: read
+  issues: write   # solo per scrivere l'avanzamento nella descrizione delle milestone (ADR-0190)
 
 jobs:
   milestone:
@@ -91,6 +92,17 @@ jobs:
           [ -s pronte.txt ] || echo "Nessuna milestone pronta." >> "$GITHUB_STEP_SUMMARY"
           # La più bassa per prima: una PR di rilascio alla volta.
           echo "pronte=$(grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' pronte.txt | sort -V | tr '\n' ' ' | sed 's/ $//')" >> "$GITHUB_OUTPUT"
+
+      # ADR-0190: la percentuale di completamento del piano sta nella descrizione di ogni
+      # milestone di GitHub, in un blocco fra marcatori; il resto del testo non si tocca.
+      # Se il permesso manca o la rete cade, il passo avvisa e non ferma la corsa.
+      - name: Avanzamento del piano nella descrizione delle milestone
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 scripts/milestone_pr.py --descrizioni --stati milestone.json | tee -a "$GITHUB_STEP_SUMMARY" \
+            || echo "::warning title=Milestone::descrizioni non aggiornate"
 
       - uses: actions/upload-artifact@v7
         if: always()
