@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 3: le trappole dell'SRD 3.5 (103) e del PRD PF1e (57) nei plugin co… | 🟡 Lotto 3 di 8: seguono veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora le trappole. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 2: i 11 modelli dell'SRD 3.5 nei plugin come nomi e numeri (GS per… | 🟡 Lotto 2 di 8: seguono trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento chiama ancora i conti. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-169, la guardia su `text.costs`: `misura_stampa.py --costi` ferma `widow` e… | 🟡 Criteri 5 su 5; il [x] attende il Visto della #965. Passa oggi (nessun `text.costs` nel tema); con `#set text(costs: (widow: 0%))` esce 1. Test nuovi 20 verd… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 1: le condizioni di 3.5 (38) e PF1e (34) nei plugin come nomi e num… | 🟡 Lotto 1 di 8: seguono modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessun codice legge ancora i dati. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 7: i poteri psionici dell'SRD per nome | 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (… |
 | 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, tracciatura del nuovo default dei booklet dopo la #658: nota di superame… | 🟡 Solo documentazione. R-169 resta aperto per la guardia su `text.costs`. |
 | 2026-12-18 | PIANO-RIPRESA (R-291) | Le tabelle dei booklet seguono gli AP: da una a tre colonne restano in colonna,… | ✅ Scelta di Jfs su card («Come gli AP, con guardia 12 cm»); ADR-0188 supera in parte ADR-0185. Nel tema tolte `TABELLA-SOGLIA` e `TABELLA-COLONNE-LARGHE`. Volu… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 484 voci, l'ultima MS-0484 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 485 voci, l'ultima MS-0485 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

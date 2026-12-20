@@ -32,6 +32,7 @@ skill = ["dnd-35-srd", "dnd-35-rules", "npc-villain-boosting"]
 "lessico.italiano" = { dati = ["scripts/lessico_it_35.tsv"] }
 "regole.condizioni" = { dati = ["sistemi/dnd35/dati/condizioni.toml"], nota = "SRD 3.5, «Conditions»: solo nome e numeri; R-292 lotto 1" }
 "regole.modelli" = { dati = ["sistemi/dnd35/dati/modelli.toml"], nota = "SRD 3.5, voci dei modelli del Monster Manual: solo nome e numeri; R-292 lotto 2" }
+"regole.trappole" = { dati = ["sistemi/dnd35/dati/trappole.toml"], nota = "SRD 3.5, Traps (103 trappole d'esempio); generato da estrai_trappole.py; R-292 lotto 3" }
 "fonti.regole" = { dati = ["sistemi/dnd35/dati/fonti.toml"], nota = "F1 di ADR-0112: repo, commit, licenza e sha256 delle fonti scaricate; li legge riscontro_srd.py" }
 "pe.soglie" = { dati = ["sistemi/dnd35/dati/pe.toml"] }
 "tesoro.per_livello" = { dati = ["scripts/loot_tables.yaml", "scripts/magic_items_srd.yaml"] }
