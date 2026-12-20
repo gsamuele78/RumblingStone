@@ -27,6 +27,7 @@ skill = []
 "regole.modelli" = { eredita = "dnd35", motivo = "stessi modelli" }
 "regole.trappole" = { eredita = "dnd35", motivo = "stesse trappole" }
 "regole.veleni_malattie" = { eredita = "dnd35", motivo = "stessi veleni e malattie" }
+"regole.ambienti" = { eredita = "dnd35", motivo = "stessi ambienti e pericoli" }
 "creature.incantatori" = { eredita = "dnd35", motivo = "stesse tabelle" }
 "creature.prestigio" = { eredita = "dnd35", motivo = "stessi requisiti" }
 "creature.base" = { eredita = "dnd35", motivo = "stesse creature base" }

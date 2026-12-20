@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 6: ambienti e pericoli in `sistemi/dnd35/dati/ambienti.toml` (16 ta… | 🟡 Lotto 6 di 8: restano i PNG con livelli di classe, archetipi, tratti, domini e mitico ed epico. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 5: le creature base di PF1e passano da 1.138 a 1.220, perché l'estr… | 🟡 Lotto 5 di 8: restano i PNG con livelli di classe e 13 voci senza dadi vita; seguono ambienti, archetipi e il resto. |
 | 2026-12-20 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: undici casi della W50 e il caso 1 della W51 | ✅ `plans/instradamento/agenti-oro.json` 42 → 54 casi (12 entrati, 0 tolti, tutti «tieni» su card di Jfs del 20/12). Cambia il set, non l'hook. Test sul set: gi… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 4: veleni e malattie dell'SRD 3.5 (28 e 10) e veleni, malattie e ma… | 🟡 Lotto 4 di 8: seguono mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora i dati. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-184, ogni PR ha la sua milestone (ADR-0190) | Su richiesta di Jfs ogni PR, unita o aperta, ha una milestone di GitHub: unita prima del 23/10 `v1.0.0` (milestone nuova, chiusa), fino al 5/12 `v1.1.0`, dopo… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-295: ARCHITETTURA.md in pari con gli ADR 0174-0188 | ADR citati nella mappa da 1 su 14 a 14 su 14; diagrammi da 33 a 36 (§10.7, §14.3, §19.4); README e indice dicono 36; `documentazione_allineata.py --attiva` da… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-184, correzione dopo il merge: il workflow milestone-pr passa a `pull_request` | La prima corsa del workflow `milestone-pr.yml` su `pull_request_target`, alle 19:55 UTC del 20/12 (merge della #971 e una modifica del corpo), è finita in… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 493 voci, l'ultima MS-0493 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 494 voci, l'ultima MS-0494 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

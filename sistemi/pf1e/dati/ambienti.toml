@@ -1,0 +1,403 @@
+# sistemi/pf1e/dati/ambienti.toml — ambienti e pericoli
+#
+# GENERATO da plans/esperimenti/r292-ambienti/estrai_ambienti.py da PRD PF1e, Core Rulebook, Environment (devonjones/PSRD-Data@76ea4784, Open Game Content, OGL 1.0a).
+# Non si corregge a mano. Solo nome e numeri; nessuna descrizione (R-292, lotto 6).
+# Le tabelle (muri, porte, vento, tempo...) sono solo nel file del 3.5: il PRD non le ha in forma di dati. Ogni pericolo ha il suo valore confermato dal testo della sezione.
+
+[[pericoli]]
+nome = "Acid Effects"
+effetto = "esposizione"
+danno = "1d6"
+per = "round"
+tipo_danno = "acid"
+
+[[pericoli]]
+nome = "Acid Effects"
+effetto = "immersione totale"
+danno = "10d6"
+per = "round"
+tipo_danno = "acid"
+
+[[pericoli]]
+nome = "Acid Effects"
+effetto = "vapori a ogni round"
+ts = "fortitude"
+cd = 13
+danno_cos = "1"
+per = "round"
+
+[[pericoli]]
+nome = "Cold Dangers"
+effetto = "freddo"
+sotto_f = 40
+ogni_minuti = 60
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Cold Dangers"
+effetto = "freddo severo"
+sotto_f = 0
+ogni_minuti = 10
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Cold Dangers"
+effetto = "freddo estremo"
+sotto_f = -20
+ogni_minuti = 1
+danno = "1d6"
+tipo_danno = "lethal"
+
+[[pericoli]]
+nome = "Cold Dangers"
+effetto = "freddo estremo, tiro salvezza"
+sotto_f = -20
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d4"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Ice Effects"
+effetto = "ghiaccio"
+costo_movimento = 2
+mod_cd_prove = 5
+
+[[pericoli]]
+nome = "Darkness"
+effetto = "cieco dal buio, mancanza"
+manca_pct = 50
+
+[[pericoli]]
+nome = "Darkness"
+effetto = "cieco dal buio, tastare"
+manca_pct = 50
+
+[[pericoli]]
+nome = "Falling"
+effetto = "caduta"
+danno = "1d6"
+per_piedi = 10
+danno_max = "20d6"
+
+[[pericoli]]
+nome = "Falling"
+effetto = "salto volontario o prova di Jump/Acrobatics"
+cd = 15
+primi_piedi_nessun_danno = 10
+successivi_piedi_non_letali = 10
+
+[[pericoli]]
+nome = "Falling"
+effetto = "superficie cedevole"
+primo_d6_non_letale = true
+
+[[pericoli]]
+nome = "Falling"
+effetto = "in acqua"
+acqua_min_piedi = 10
+nessun_danno_piedi = 20
+non_letali_piedi = 20
+danno_non_letale = "1d3"
+danno_oltre = "1d6"
+
+[[pericoli]]
+nome = "Falling"
+effetto = "incantare in caduta"
+cd_base = 20
+cd_per_livello_incantesimo = 1
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo"
+sopra_f = 90
+ogni_minuti = 60
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d4"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo severo"
+sopra_f = 110
+ogni_minuti = 10
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d4"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo, armatura o vestiti pesanti"
+mod_ts = -4
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo estremo"
+sopra_f = 140
+ogni_minuti = 1
+danno = "1d6"
+tipo_danno = "lethal"
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo estremo, tiro salvezza"
+sopra_f = 140
+ogni_minuti = 5
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d4"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "acqua bollente"
+danno = "1d6"
+danno_immersione = "10d6"
+per = "round"
+
+[[pericoli]]
+nome = "Catching on Fire"
+effetto = "prendere fuoco"
+ts = "reflex"
+cd = 15
+danno = "1d6"
+
+[[pericoli]]
+nome = "Catching on Fire"
+effetto = "spegnersi rotolando"
+ts = "reflex"
+cd = 15
+mod_ts = 4
+
+[[pericoli]]
+nome = "Lava Effects"
+effetto = "lava"
+danno = "2d6"
+danno_immersione = "20d6"
+per = "round"
+
+[[pericoli]]
+nome = "Lava Effects"
+effetto = "lava, dopo il contatto"
+dopo_round = "1d3"
+frazione_danno = 0.5
+
+[[pericoli]]
+nome = "Smoke Effects"
+effetto = "fumo"
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+round_di_fila = 2
+danno = "1d6"
+tipo_danno = "nonlethal"
+manca_pct = 20
+
+[[pericoli]]
+nome = "Starvation and Thirst"
+effetto = "sete"
+senza_giorni = 1
+piu_ore_per_cos = 1
+ogni_minuti = 60
+prova = "costituzione"
+cd = 10
+cd_per_prova = 1
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Starvation and Thirst"
+effetto = "fame"
+senza_giorni = 3
+ogni_minuti = 1440
+prova = "costituzione"
+cd = 10
+cd_per_prova = 1
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Suffocation"
+effetto = "trattenere il respiro"
+round_per_cos = 2
+prova = "costituzione"
+cd = 10
+cd_per_prova = 1
+
+[[pericoli]]
+nome = "Suffocation"
+effetto = "soffocamento lento"
+ore_aria = 6
+camera_piedi = 10
+ogni_minuti = 15
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Drowning"
+effetto = "annegamento"
+round_per_cos = 2
+prova = "costituzione"
+cd = 10
+cd_per_prova = 1
+
+[[pericoli]]
+nome = "Water Dangers"
+effetto = "pressione in profondità"
+danno = "1d6"
+ogni_minuti = 1
+per_piedi = 100
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+
+[[pericoli]]
+nome = "Water Dangers"
+effetto = "acqua gelida"
+danno = "1d6"
+tipo_danno = "nonlethal"
+ogni_minuti = 1
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "crollo, zona di seppellimento"
+zona = "seppellimento"
+danno = "8d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "meta"
+raggio_piedi = 15
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "crollo, zona di scivolamento"
+zona = "scivolamento"
+danno = "3d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "annulla"
+larghezza_piedi = 10
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "sepolto"
+danno = "1d6"
+ogni_minuti = 1
+tipo_danno = "nonlethal"
+prova = "costituzione"
+cd = 15
+danno_incosciente = "1d6"
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "liberarsi"
+prova = "forza"
+cd = 25
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "soffitto instabile"
+cd = 20
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, zona di seppellimento"
+zona = "seppellimento"
+danno = "8d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "meta"
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, zona di scivolamento"
+zona = "scivolamento"
+danno = "3d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "annulla"
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, velocità"
+piedi_round_neve = 500
+piedi_round_roccia = 250
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, avvistamento e udito"
+avvistamento_piedi = "1d10x500"
+cd_avvistare = 20
+udito_piedi = "1d6x500"
+cd_udire = 15
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, ampiezza"
+larghezza_piedi = "1d6x100"
+
+[[pericoli]]
+nome = "Forest Fires"
+effetto = "incendio, avanzata"
+piedi_round = 120
+dura_minuti = "2d4x10"
+
+[[pericoli]]
+nome = "Forest Fires"
+effetto = "incendio, avvistamento"
+avvistamento_piedi = "2d6x100"
+
+[[pericoli]]
+nome = "Sandstorms"
+effetto = "tempesta di sabbia"
+visibilita_piedi = "1d10x5"
+mod_prove = -4
+danno = "1d3"
+tipo_danno = "nonlethal"
+ogni_minuti = 60
+
+[[pericoli]]
+nome = "Floods"
+effetto = "piena"
+sale_piedi = "1d10+10"
+larghezza_pct = "1d4x50"
+categorie_nuoto_in_piu = 1
+velocita_pct = 50
+
+[[pericoli]]
+nome = "Aquatic Terrain"
+effetto = "corrente veloce"
+piedi_round_min = 10
+piedi_round_max = 40
+rapide_piedi_round_min = 60
+rapide_piedi_round_max = 90
+cd_nuoto_mosso = 15
+cd_nuoto_rapide = 20
+
+[[pericoli]]
+nome = "Aquatic Terrain"
+effetto = "travolti dalla corrente"
+da_piedi_round = 60
+cd = 20
+prove_per_uscire = 3
+
+[[pericoli]]
+nome = "Aquatic Terrain"
+effetto = "acqua ferma"
+cd_calma = 10
+cd_mossa = 15
+cd_tempesta = 20

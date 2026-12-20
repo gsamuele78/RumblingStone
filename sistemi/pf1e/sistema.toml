@@ -34,6 +34,7 @@ skill = ["pathfinder-1e-srd"]
 "regole.modelli" = { dati = ["sistemi/pf1e/dati/modelli.toml"], nota = "PRD Bestiary, modelli semplici; già lotto J, dichiarato qui da R-292 lotto 2" }
 "regole.trappole" = { dati = ["sistemi/pf1e/dati/trappole.toml"], nota = "PRD PF1e, trap_details di tutti i libri (57); generato da estrai_trappole.py; R-292 lotto 3" }
 "regole.veleni_malattie" = { dati = ["sistemi/pf1e/dati/veleni_malattie.toml"], nota = "PRD PF1e, affliction_details di tutti i libri (160 veleni, 46 malattie, 11 maledizioni); generato da estrai_veleni_malattie.py; R-292 lotto 4" }
+"regole.ambienti" = { dati = ["sistemi/pf1e/dati/ambienti.toml"], nota = "PRD PF1e, Core Rulebook Environment (50 pericoli; senza tabelle); generato da estrai_ambienti.py; R-292 lotto 6" }
 "fonti.regole" = { dati = ["sistemi/pf1e/dati/fonti.toml"], nota = "F1 di ADR-0112: repo, commit, licenza e sha256 delle fonti scaricate; li legge riscontro_srd.py" }
 "pe.soglie" = { dati = ["sistemi/pf1e/dati/pe.toml"], nota = "tre tracce; la scelta è opzioni.pf1e.traccia_pe" }
 "tesoro.per_livello" = { dati = ["sistemi/pf1e/dati/tesoro.toml"], nota = "mo per incontro per APL a tre velocità; la scelta è opzioni.pf1e.velocita_tesoro" }

@@ -6004,3 +6004,19 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `check_plans_discipline.py` e `gate_locale.py --pre-push`.
 - **Questioni aperte:** `piano.yml` non sincronizza mai INDEX e CHANGELOG nei Visti, e Codex lo segnalerà a ogni Visto. Correggerlo è lavoro dell'action, fuori da R-169.
 - **Trovato nel repo:** `plans/INDEX.md` · `plans/CHANGELOG.md` · `.github/workflows/piano.yml`
+
+### MS-0494 · 2026-12-20 · R-292, sesto lotto: ambienti e pericoli in due sistemi
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 ambienti pericoli srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: «ambienti e pericoli, circa 30 voci, solo 3.5, 0 nei dati».
+- **Testo:** nuova capacità `regole.ambienti`. Il 3.5 ha 16 tabelle e 62 pericoli, il PF1e 50 pericoli. Le tabelle (muri, porte, terreni, vento, tempo, scontro sott'acqua, assedio, edifici, oggetti che cadono, perdersi) sono lette cella per cella dall'SRD. I pericoli sono scritti nell'estrattore con le espressioni regolari che devono ritrovarsi nel testo della sezione: una voce entra in un sistema solo se il testo di quel sistema la conferma, quindi i numeri che SRD e PRD scrivono diversi diventano due voci (vapori d'acido: una volta più un secondo tiro dopo un minuto in 3.5, a ogni round in PF1e) e quelli che un sistema non ha restano fuori (melme e muffe, caduta in acqua, oggetti che cadono nel PRD).
+- **Decisioni:** i dadi di danno entrano come numeri («1d6», «8d6»), a differenza delle trappole del lotto 3, perché in un pericolo il dado è la regola e non un effetto da descrivere. Le tabelle del PF1e non ci sono: il PRD le ha come testo o immagine e non come dati. Il testo delle fonti perde le lineette lunghe e i segni di moltiplicazione (si leggono «-» e «x»), mai nei numeri.
+- **Verifica:** `pytest scripts/tests/test_ambienti.py` 5 passati con le cache e 1 saltato senza; `estrai_ambienti.py --check` esce 0, 0 avvisi; `sistemi.py --check`, `copertura_ci.py --check`, `test_riferimento_plugin` e `test_sistemi*` passano; il Bestiario non è toccato.
+- **Questioni aperte:** nessuno strumento legge ancora la capacità; le descrizioni e i terreni del PF1e (clima, mare, sotterraneo del Core Rulebook fuori da Environment) restano fuori.
+- **Trovato nel repo:** `sistemi/dnd35/dati/ambienti.toml` · `sistemi/pf1e/dati/ambienti.toml` · `plans/esperimenti/r292-ambienti/estrai_ambienti.py` · `scripts/tests/test_ambienti.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
