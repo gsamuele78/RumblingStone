@@ -5834,12 +5834,12 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
 
-### MS-0482 · 2026-12-20 · R-292, il lettore audio e video del tavolo: il browser è la base, VLC e mpv si misurano
+### MS-0482 · 2026-12-20 · R-294, il lettore audio e video del tavolo: il browser è la base, VLC e mpv si misurano
 
 - **Data:** 2026-12-20
 - **PR:** —
 - **ADR:** ADR-0181
-- **Nodo:** R-292
+- **Nodo:** R-294
 - **Temi:** tavolo-del-dm audio video vlc mpv
 - **Origine:** Jfs, 16/12 («un plugin integrato per playare e fare streaming di audio e video (vlc? customizzato?)»).
 - **Testo:** il lettore è un pannello nella pagina del tavolo; il candidato di base è l'elemento audio e video del browser, che R-279 usa già. `python-vlc` (LGPL-2.1+) e `python-mpv` (GPL-2.0+ o LGPL-2.1+) entrano solo se la misura mostra formati o flussi che il browser non suona. Un VLC personalizzato è un lettore nostro da mantenere e non si fa.

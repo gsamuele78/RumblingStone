@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292: il lettore audio e video del tavolo (richiesta di Jfs del 16/12): confro… | Il nodo non adotta nulla: apre la misura. Fuori: YouTube, la trasmissione ai giocatori. Lettura di «streaming» da confermare con Jfs. |
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-294: il lettore audio e video del tavolo (richiesta di Jfs del 16/12): confro… | Il nodo non adotta nulla: apre la misura. Fuori: YouTube, la trasmissione ai giocatori. Lettura di «streaming» da confermare con Jfs. |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
