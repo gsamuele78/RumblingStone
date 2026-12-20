@@ -41,3 +41,4 @@
 "regole.condizioni" = "le condizioni (accecato, spaventato, in lotta…) come numeri che cambiano un tiro: attacco, CA, TS, prove, caratteristiche, velocità, azioni (R-292, lotto 1)"
 "regole.modelli" = "i modelli (templates) di creatura come numeri: GS, armatura naturale, caratteristiche, difese; solo nome e numeri (R-292, lotto 2)"
 "regole.trappole" = "le trappole come nomi e numeri: CR, tipo, innesco, ripristino, attacco, CD del tiro salvezza, CD di Cercare e Disattivare, prezzo (R-292, lotto 3)"
+"regole.veleni_malattie" = "veleni, malattie e maledizioni come nomi e numeri: via di contagio, CD e tiro salvezza, insorgenza, frequenza, danni come dadi, cura, prezzo (R-292, lotto 4)"
