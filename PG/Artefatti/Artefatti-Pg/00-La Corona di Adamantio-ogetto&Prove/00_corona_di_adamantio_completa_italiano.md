@@ -97,7 +97,7 @@ Permette al portatore di **Riavvolgere il Tempo e lo Spazio**, trasportando sé 
 ### 2️⃣ **Gem: Gem of True Earth (Gemma della Vera Terra) (Smeraldo)**
 **Potere (Mag., 1/settimana):**
 Permette di scegliere uno dei seguenti effetti (azione standard):
-*   **Earth's Bastion (Bastione della Terra):** Crea un *Muro di Montagna* istantaneo (come *Muro di Pietra*, LI 20, spesso 9m, fino a 140 metri cubi) [INFERRED: SRD Muro di Pietra dà spessore di 1 pollice ogni 4 livelli; 9 m e 140 m³ sono estensione d'artefatto].
+*   **Earth's Bastion (Bastione della Terra):** Crea un *Muro di Montagna* istantaneo (come *Muro di Pietra*, LI 20, spesso 9m, fino a 140 metri cubi) [CANONE — DM 2026-12-14: 140 m³, estensione d'artefatto sull'SRD Muro di Pietra].
 *   **Forge of Life (Forgia della Vita):** Ripristina la fertilità di miniere o terre (agisce come *Santificare* o *Consacrare*, raggio 30m, permanente su pietra).
 *   **Mountain's Judgment (Giudizio della Montagna):** Evoca un *Terremoto Localizzato* (come l'incantesimo, LI 20, raggio 15m, CD Riflessi 22) che risparmia nani e architetture naniche.
 *   **Costo:** Devi seppellire una gemma o un'arma di qualità superiore del valore di almeno 1.000 mo nel terreno come offerta.

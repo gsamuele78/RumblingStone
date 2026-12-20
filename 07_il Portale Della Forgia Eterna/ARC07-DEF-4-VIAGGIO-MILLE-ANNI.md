@@ -5218,7 +5218,7 @@ D10, il cavo ancorato alla gru B10; argano 2 in T-V 9-11 con B2 in U10,
 ancorato alla gru W10; argano 3 in N-P 14-16 con B3 in O15, ancorato
 all'anello del selciato M15. I balestrieri stanno sul camminamento nord.
 Il pozzo T8 è sul lato est, accanto all'argano 2, e sopra la cisterna
-(Scena 11). Le posizioni vengono dalla mappa M7-B<!-- apparato --> (`Immagini/mappa-argani-m7b.png`)<!-- /apparato -->.<!-- apparato -->`[INFERRED — Gli argani, le baliste e il re stanno dove li mette la mappa?; base: griglia M7-B e lavagna del 30/11, che ha un altro sistema di coordinate]`<!-- /apparato -->
+(Scena 11). Le posizioni vengono dalla mappa M7-B<!-- apparato --> (`Immagini/mappa-argani-m7b.png`)<!-- /apparato -->.<!-- apparato -->`[CANONE — DM 2026-12-14, 11:03: i PG partono dalle posizioni dell'immagine M7-B]`<!-- /apparato -->
 Tre baliste con il rampino agganciano il drago quando picchia
 sul re. Agganciato, il drago non sale oltre il tetto dei cavi: parte dai 19,5 m
 della lavagna e scende di 6,5 m per ogni argano vinto, quindi a 13 m con uno,
@@ -5764,7 +5764,7 @@ Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
 C-E 9-11 (B1 in D10, ancorato alla gru B10), T-V 9-11 (B2 in U10, ancorato
 alla gru W10), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
 resta sul lato est, sopra la cisterna. La griglia qui sopra li segna: 💀 le
-fosse, 🏗 le gru e gli argani.<!-- storico -->Fino al 2026-12-12 qui si leggeva che la griglia non li segnava ancora e rimandava a `Immagini/mappa-argani-m7b.png`.<!-- /storico --><!-- apparato -->`[INFERRED — Gli argani, le baliste e il re stanno dove li mette la mappa?; base: griglia M7-B]`<!-- /apparato -->
+fosse, 🏗 le gru e gli argani.<!-- storico -->Fino al 2026-12-12 qui si leggeva che la griglia non li segnava ancora e rimandava a `Immagini/mappa-argani-m7b.png`.<!-- /storico --><!-- apparato -->`[CANONE — DM 2026-12-14, 11:03: i PG partono dalle posizioni dell'immagine M7-B]`<!-- /apparato -->
 
 Il cortile sta a +100 m sulla piana dell'orda. Dal camminamento sud, sopra la porta, si guarda
 giù: la spianata degli arieti 20 m più in basso, nuda, e oltre il ciglio la
