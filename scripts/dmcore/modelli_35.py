@@ -48,11 +48,12 @@ def gs_licantropo(gs_base, dv_animale: int) -> Fraction:
 
 def naturale_con_modello(modello: str, base: int, taglia: str | None = None) -> int:
     """L'armatura naturale dopo il modello: somma (mezzi celesti e demoni, mezzo drago, vampiro,
-    licantropo), massimo con 5 (lich) o tabella per taglia (scheletro, zombi)."""
+    licantropo, zombi con la tabella per taglia), massimo con 5 (lich) o tabella per taglia che sostituisce (scheletro)."""
     m = _modelli()[modello]
     if "naturale_per_taglia" in m:
         chiave = {"Fine": "Tiny_o_meno", "Diminutive": "Tiny_o_meno", "Tiny": "Tiny_o_meno"}.get(taglia, taglia)
-        return base + m["naturale_per_taglia"][chiave]
+        valore = m["naturale_per_taglia"][chiave]
+        return valore if m.get("naturale_sostituisce") else base + valore
     if m.get("naturale_modo") == "minimo":
         return max(base, m["naturale"])
     return base + m.get("naturale", 0)

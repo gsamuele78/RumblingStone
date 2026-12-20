@@ -61,6 +61,7 @@ class Conti(unittest.TestCase):
 
     def test_armatura_naturale(self):
         self.assertEqual(M.naturale_con_modello("skeleton", 0, "Medium"), 2)
+        self.assertEqual(M.naturale_con_modello("skeleton", 5, "Large"), 2)  # sostituisce, non somma
         self.assertEqual(M.naturale_con_modello("zombie", 0, "Large"), 3)
         self.assertEqual(M.naturale_con_modello("zombie", 2, "Huge"), 6)
         self.assertEqual(M.naturale_con_modello("vampire", 2), 8)
