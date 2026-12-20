@@ -555,7 +555,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dettaglio", action="store_true")
     ap.add_argument("--check", action="store_true", help="nessun booklet sopra i suoi tetti")
     ap.add_argument("--aggiorna", action="store_true", help="riscrive il registro, tetti solo verso il basso")
-    ap.add_argument("--costi", action="store_true", help="solo la guardia: né widow né orphan a 0% nel typst")
+    ap.add_argument("--costi", action="store_true", help="solo la guardia: né widow né orphan a 0%% nel typst")
     a = ap.parse_args(argv)
     if a.costi or a.check:
         cattivi = costi_nelle_sorgenti()
