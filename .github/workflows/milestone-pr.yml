@@ -21,7 +21,7 @@ on:
 permissions:
   contents: read
   issues: write
-  pull-requests: read
+  pull-requests: write   # l'assegnazione di una milestone a una PR chiede questo permesso, non solo issues
 
 concurrency:
   group: milestone-pr-${{ github.event.pull_request.number }}
