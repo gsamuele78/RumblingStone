@@ -978,7 +978,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco:** *Stocco Affilato +1* +14/+9 in mischia (1d6+3/15-20)
 **Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
-*   3° (CD 17): *Velocità*, *Dissolvi Magie*, *Immagine Maggiore* `[INFERRED — Quale terzo incantesimo di 3° conosce Nala?; base: tabella Bard Spells Known SRD (3 conosciuti di 3° all'8° livello) e lista Brd 3 SRD: Immagine Maggiore, per una spia che inganna con le illusioni]`
+*   3° (CD 17): *Velocità*, *Dissolvi Magie*, *Immagine Maggiore* <!-- apparato -->`[CANONE — DM 2026-12-20: Nala conosce tutti e tre, 3 incantesimi di 3° conosciuti all'8° livello (tabella bardo SRD), tutti nella lista Brd 3]`<!-- /apparato -->
 *   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Suggestione* (Brd 2, SRD)
 *   1° (CD 15): *Charme su Persone*, *Identificare*, *Immagine Silenziosa*, *Cura Ferite Leggere*
 *   0°: *Suono Fantasma*, *Prestidigitazione*, *Individuazione del Magico*, *Lettura del Magico*, *Mano Magica*, *Messaggio*

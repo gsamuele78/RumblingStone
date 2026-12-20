@@ -39,7 +39,7 @@ Media · Neutrale Buono · compagno di Hella
 | **Caratteristiche** | FOR 22 · DES 15 · COS 17 · INT 4 · SAG 14 · CAR 8 |
 
 <!-- apparato -->
-> `[INFERRED — Durik ha il talento Multiattack, che porta il −5 degli artigli a −2?; base: SRD, attacchi secondari −5, −2 con Multiattack, danno a ½ FOR. Senza il talento gli artigli sono +10]
+> `[CANONE — DM 2026-12-20: Durik ha il talento Multiattacco (SRD mostri, prerequisito tre attacchi naturali; ne ha tre: morso e due artigli); gli artigli secondari sono a −2 invece di −5, quindi +13 contro il morso +15]`
 <!-- /apparato -->
 
 <!-- storico -->

@@ -25,8 +25,8 @@ Dalla **Scena 11 di `ARC07-DEF-4`**, il duello, si registrano due dati (nel vecc
 
 1. **Esito del duello**: `UCCISO` / `FERITO GRAVE` / `FUGGITO` / `VINTO SPORCO`.
    Col vinto sporco gli avi ricacciano il drago e non si registra nessuna ferita
-   ancestrale (`DEF-4` §6). Quale riga del §2 vale per Fauci, in quel caso, è da
-   decidere al tavolo: a) quella di `FUGGITO`; b) nessuna. <!-- apparato -->`[INFERRED — Con il vinto sporco, quale effetto ha il duello sullo statblock di Fauci? (a) quello di FUGGITO; (b) nessuno; base: il master dice solo che col vinto sporco non si registrano ferite ancestrali, e la tabella del carry-over non ha la riga]`<!-- /apparato -->
+   ancestrale (`DEF-4` §6). Per Fauci, in quel caso, non vale nessuna riga del §2:
+   resta a piena forza. <!-- apparato -->`[CANONE — DM 2026-12-20: col vinto sporco il duello non cambia lo statblock di Fauci]`<!-- /apparato -->
 2. **Ferite ancestrali segnate** (`N`): numero di colpi di **Aegis Fang**
    andati a segno su Skullcrusher durante il duello (la "Cicatrice della
    Forgia"), **N ≤ 3** ai fini del bonus. I colpi del re, del resto del

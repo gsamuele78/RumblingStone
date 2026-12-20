@@ -263,7 +263,7 @@ L'esito si segna con le etichette della Scena 11 («Esito del duello»). La tabe
 | **UCCISO** | 0 pf | trionfo, e un imbarazzo | «nessuna pietà» | ramo luminoso | −10% pf e Presenza ridotta contro i portatori |
 | **FERITO GRAVE** | fugge alla soglia: **112 pf**, un terzo di 337 | mestiere: si conta chi manca | «dovere» | ramo luminoso | perde un uso del soffio |
 | **FUGGITO** | i PG scelgono di salvarsi o non lo intaccano; la Catena spezzata è una vittoria | sollievo con un'ombra | «vigile» | **meno luminoso** se i PG si sono ritirati o non l'hanno intaccato; luminoso se hanno spezzato la Catena | +2 iniziativa, ma fugge prima |
-| **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile: Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia e dovere»; nessuna ferita ancestrale | **meno luminoso** | da decidere al tavolo: a) la riga di FUGGITO; b) nessun effetto, Fauci a piena forza <!-- apparato -->`[INFERRED — Con il vinto sporco, quale effetto ha il duello sullo statblock di Fauci? (a) quello di FUGGITO; (b) nessuno; base: il master dice solo che col vinto sporco non si registrano ferite ancestrali, e la tabella del carry-over non ha la riga]`<!-- /apparato --> |
+| **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile: Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia e dovere»; nessuna ferita ancestrale | **meno luminoso** | nessun effetto: Fauci a piena forza <!-- apparato -->`[CANONE — DM 2026-12-20: col vinto sporco il duello non cambia lo statblock di Fauci]`<!-- /apparato --> |
 
 Le righe di `DEF-5` vengono da `DEF-5` §0-bis, «I due rami dell'arrivo»;
 quelle di Fauci da `PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md` §2. Se i
