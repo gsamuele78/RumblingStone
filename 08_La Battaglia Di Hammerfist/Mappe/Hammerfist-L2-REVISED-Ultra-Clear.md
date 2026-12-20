@@ -219,14 +219,10 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone BG74-BJ78 ; Ponte levatoio: 6 × 7,5 m, scavalca il fossato di 6 m, 80 pf
 @zone AA68-AF73 ; Torre Ovest (Porta Ovest): 9 × 9 m, +20 m, 2 baliste, 10 balestrieri
 @zone CK68-CP73 ; Torre Est: 9 × 9 m, +20 m, 2 baliste, 10 balestrieri
-@zone BH22-BI23 ; Statua del Re Antenato: 4 m, base 3 × 3 m, appoggiata al muro nord del nucleo del 372; dietro, il tunnel di fuga
-@zone BJ21-BM21 ; Porta dell'atrio della cittadella (6 m): cade il Giorno 3
-@zone BO21-BP21 ; torre nord del 372: la torre vecchia, inglobata nel muro nord del nucleo, con le campane
-@zone AW21-BT35 ; Nucleo del 372: il cortile interno della fortezza del 372 (24 × 18 celle) con fucina, incudine, pozzo, gru, postierla e torre est, sull'asse della Porta Interna
-@zone AG22-AT25 ; Caserma ovest: quartieri e armeria, 21 × 6 m, porta sul cortile
-@zone BW22-CJ25 ; Caserma est: magazzino e quartieri, 21 × 6 m, porta sul cortile
-@zone AG29-AK38 ; Sala lunga ovest: la cappella, 7,5 × 15 m, porta verso il nucleo
-@zone BY30-CJ37 ; Tettoia est con le tende: 18 × 12 m, aperta sul cortile
+@zone BH22-BI23 ; Statua del Re Antenato: 4 m, tunnel a ovest
+@zone BJ21-BM21 ; Porta dell'atrio (6 m): cade il Giorno 3
+@zone BO21-BP21 ; torre nord del 372, inglobata nel muro, con le campane
+@zone AW21-BT35 ; Nucleo del 372: fucina, pozzo, gru, torre est
 @zone AM43-BF44 ; Scala ovest della scarpa: 30 m di rampa, sale di 20 m dal cortile esterno (+80) al pianerottolo della Porta Interna (+100)
 @zone BK43-CD44 ; Scala est della scarpa, gemella della ovest
 @zone BG43-BJ44 ; Pianerottolo davanti alla Porta Interna, +100 m
