@@ -211,7 +211,8 @@ class TestGliStandardRedazionaliScrittiEMaiApplicati(unittest.TestCase):
             testo, _, _ = MC.carica(MC.BERSAGLI[nome])
             if conta("regia di round (una battuta per attore)", testo):
                 con.append(nome)
-        self.assertEqual(sorted(con), ["DEF-1 Piano della Terra",
+        self.assertEqual(sorted(con), ["ARC-08 Hammerfist",
+                                       "DEF-1 Piano della Terra",
                                        "DEF-3 Resurrezione Hella",
                                        "DEF-4 Viaggio 1.000 anni",
                                        "DEF-5 Ritorno Hammerfist"],
@@ -328,9 +329,11 @@ class TestIDueCongegniDiMercer(unittest.TestCase):
         invenzioni assorbite, ognuna con la sua complicazione)."""
         attesi = {
             "[HDYWTDT] il finisher al giocatore": [
+                "ARC-08 Hammerfist",  # dal 2026-12-20: ARC08-DEF-3
                 "DEF-1 Piano della Terra", "DEF-3 Resurrezione Hella",
                 "DEF-4 Viaggio 1.000 anni", "DEF-5 Ritorno Hammerfist"],
             "assorbi e rilancia (yes-and with teeth)": [
+                "ARC-08 Hammerfist",  # dal 2026-12-20: ARC08-DEF-3
                 "DEF-1 Piano della Terra", "DEF-2 Ritorno e affreschi",
                 "DEF-3 Resurrezione Hella", "DEF-4 Viaggio 1.000 anni",
                 "DEF-5 Ritorno Hammerfist"],
@@ -360,7 +363,7 @@ class TestIBersagliNonSiCampionanoInSilenzio(unittest.TestCase):
     def test_ogni_bersaglio_pesca_i_file_che_dice(self):
         atteso = {"★ Palio di Channathgate": 15, "ARC-09 Torneo di Dauth": 22,
                   "ARC-09 Torre di Zalkatar": 12, "ARC-09 Battaglia Finale": 16,
-                  "ARC-08 Hammerfist": 18}  # 16 dal 2026-10-21: ARC08-18 e ARC08-19, la battaglia campale; 17 con ARC08-DEF-1; 18 dal 2026-10-22 con ARC08-DEF-2
+                  "ARC-08 Hammerfist": 19}  # 19 dal 2026-12-20 con ARC08-DEF-3; 16 dal 2026-10-21: ARC08-18 e ARC08-19, la battaglia campale; 17 con ARC08-DEF-1; 18 dal 2026-10-22 con ARC08-DEF-2
         for nome, n in atteso.items():
             with self.subTest(bersaglio=nome):
                 self.assertEqual(len(MC.espandi(MC.BERSAGLI[nome])), n)
