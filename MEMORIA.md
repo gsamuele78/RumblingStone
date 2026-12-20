@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 1: le condizioni di 3.5 (38) e PF1e (34) nei plugin come nomi e num… | 🟡 Lotto 1 di 8: seguono modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessun codice legge ancora i dati. |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
 | 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
 | 2026-12-18 | PIANO-RIPRESA (R-287) | I booklet portano nel margine esterno la linguetta della sezione e del capitolo… | ✅ Nel tema typst `fregio-margine`: linguetta di 19 pt per il 36 % dell'altezza, a 5 mm dal bordo, con il titolo del volume ruotato e il numero del capitolo in… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-222: i nove manuali di dndtools in 404, riprovati e con la seconda fonte | Tutte e nove ancora 404 e fuori dalla sitemap. PCGen, già letto dall'estrattore dei manuali, copre sette libri (548 voci con lista, 0 senza lista nei dati) e F… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 481 voci, l'ultima MS-0481 del 2026-12-19 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 482 voci, l'ultima MS-0482 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
