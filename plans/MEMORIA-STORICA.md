@@ -2961,7 +2961,7 @@ repo scritto con altre parole.
 ### MS-0262 · 2026-12-01 · Il salto del Rubino vale come una notte e il Salto Fiammeggiante ha il suo foglio
 
 - **Data:** 2026-12-01
-- **PR:** —
+- **PR:** #558
 - **ADR:** ADR-0109 ADR-0146
 - **Temi:** arc07 arc08 salto rubino notte riposo livello 14 px bracieri salto-fiammeggiante diagonale tordek tre-quarti
 - **Origine:** riga del 2026-12-01 «Il salto del Rubino vale come una notte di sonno» in `plans/CHANGELOG.md`
@@ -3985,7 +3985,7 @@ repo scritto con altre parole.
 - **Nodo:** R-179
 - **Temi:** incantesimi nomi lessico ufficiale arc08 salvatore abbathor giusto-potere grido-superiore domini verificatore residui
 - **Origine:** seguito di PR #543 e di MS-0255, che elencava questi nomi in «Solo qui»; scelte di Jfs su card del 29/11.
-- **Testo:** Jfs ha risposto sì a tutte e tre le domande. ARC-08: «Sì, ovunque in ARC-08». Salvatore: «Sì, con lo stesso livello». Abbathor: «Invisibilità e visione falsa», poi il 5/12 «Inganno: anti-individuazione, confusione» per il 3° e il 4°. In ARC-08 *Potere della Giustizia* diventa *Giusto Potere* (Righteous Might) in ARC08-01 r.508, 525 e 898, in ARC08-02 r.431, nell'handout ARC08-15 r.274 e nel libretto ARC08-18 r.164 (in minuscolo, come il contesto); *Urlo Superiore* diventa *Grido Superiore* (Shout, Greater) in ARC08-01 r.579 e ARC08-02 r.473. Correzione a MS-0255: il lessico ha «Grido superiore» (`lessico_it_35.tsv`), quindi la frase «che il lessico non ha» era sbagliata. In Salvatore: 0 livello, Ammaliare Animali → Ninna Nanna e Nota Dissonante → Frastornare; 2°, Luogo Silenzioso → Suono Dirompente; 3°, Leggere il Futuro → Chiaroudienza/Chiaroveggenza. Il regolista ha controllato che ognuno stia nella lista del bardo SRD a quel livello. In Abbathor gli slot di dominio (D) cambiano così: 2° allineamento imperscrutabile → invisibilità, 5° visione del vero → visione falsa, che sono gli incantesimi di 2° e 5° del dominio Inganno. Fin qui cambiano solo i nomi. Poi, su indicazione del coordinatore (i dubbi che una fonte SRD chiude si chiudono secondo ADR-0118, con la fonte, e si dichiarano), tre residui di sotto sono chiusi nella stessa PR. Carta di Harbek, ARC08-15 r.274: con *giusto potere* (SRD, Righteous Might: +8 For e +4 Cos di taglia, +4 all'armatura naturale, taglia Grande con −1 a CA e attacchi, RD 5/male, 10 dal 12° livello di incantatore) sulla base della scheda ARC08-02 (For 16, Cos 20, BAB +8, martello +2, CA 22, 12 DV, LI 12) i numeri diventano martello +16 (era +15), danni 2d6+9 (era 2d6+7: mancava il +2 dell'arma), CA 25 (era 23), +24 pf non temporanei (era +12), RD 10/male (era 6/male, valore che la SRD non ha), Combattere +16. *Grido superiore* in ARC08-01 r.579 e ARC08-02 r.473 ora dice il tiro salvezza (Tempra CD 20 parziale) e gli effetti SRD (10d6 sonori, stordito 1 round, assordato 4d6 round; il TS dimezza danni e sordità e annulla lo stordimento). Il Collezionista r.30 passa da «urlo superiore» a «grido superiore». Il glossario §6 punto 4 ora rimanda al lessico ufficiale (ADR-0110) invece dell'inglese corsivo.
+- **Testo:** Jfs ha risposto sì a tutte e tre le domande. ARC-08: «Sì, ovunque in ARC-08». Salvatore: «Sì, con lo stesso livello». Abbathor: «Invisibilità e visione falsa», poi il 5/12 «Inganno: anti-individuazione, confusione» per il 3° e il 4°. In ARC-08 *Potere della Giustizia* diventa *Giusto Potere* (Righteous Might) in ARC08-01 r.508, 525 e 898, in ARC08-02 r.431, nell'handout ARC08-15 r.274 e nel libretto ARC08-18 r.164 (in minuscolo, come il contesto); *Urlo Superiore* diventa *Grido Superiore* (Shout, Greater) in ARC08-01 r.579 e ARC08-02 r.473. Correzione a MS-0255: il lessico ha «Grido superiore» (`lessico_it_35.tsv`), quindi la frase «che il lessico non ha» era sbagliata. In Salvatore: 0 livello, Ammaliare Animali → Ninna Nanna e Nota Dissonante → Frastornare; 2°, Luogo Silenzioso → Suono Dirompente; 3°, Leggere il Futuro → Chiaroudienza/Chiaroveggenza. Il regolista ha controllato che ognuno stia nella lista del bardo SRD a quel livello. In Abbathor gli slot di dominio (D) cambiano così: 2° allineamento imperscrutabile → invisibilità, 5° visione del vero → visione falsa, che sono gli incantesimi di 2° e 5° del dominio Inganno. Fin qui cambiano solo i nomi. Poi, su indicazione del coordinatore (i dubbi che una fonte SRD chiude si chiudono secondo ADR-0118, con la fonte, e si dichiarano), tre residui di sotto sono chiusi nella stessa PR. Carta di Harbek, ARC08-15 r.274: con *giusto potere* (SRD, Righteous Might: +8 For e +4 Cos di taglia, +4 all'armatura naturale, taglia Grande con −1 a CA e attacchi, RD 5/male, 10 dal 12° livello di incantatore) sulla base della scheda ARC08-02 (For 16, Cos 20, BAB +8, martello +2, CA 22, 12 DV, LI 12) i numeri diventano martello +16 (era +15), danni 2d6+9 (era 2d6+7: mancava il +2 dell'arma), CA 25 (era 23), +24 pf non temporanei (era +12), RD 10/male (era 6/male, valore che la SRD non ha), Combattere +16. *[Corretto il 16/12 da MS-0455: la SRD 3.5, Righteous Might, dà For +4, Cos +2, armatura naturale +2 e RD 3/male che a 12° è 6/male, quindi +14/+9, 2d6+7, CA 23, +12 pf, RD 6/male; i numeri di questa riga usavano +8/+4.]* *Grido superiore* in ARC08-01 r.579 e ARC08-02 r.473 ora dice il tiro salvezza (Tempra CD 20 parziale) e gli effetti SRD (10d6 sonori, stordito 1 round, assordato 4d6 round; il TS dimezza danni e sordità e annulla lo stordimento). Il Collezionista r.30 passa da «urlo superiore» a «grido superiore». Il glossario §6 punto 4 ora rimanda al lessico ufficiale (ADR-0110) invece dell'inglese corsivo.
 - **Verifica:** `python3 scripts/verifica_scheda.py Bestiario 0*/ --json`, main 508971fe contro il ramo, 152 schede: non verificabili 343 → 337, `incantesimo.nome` 27 → 21, violazioni 3 → 3 (`numero.incantesimi.cd` 2, `numero.CA.sprovvista` 1, invariate). Il custode del canone non trova sessione giocata, `state.md` o handout consegnato con i vecchi nomi: ARC-08 e Salvatore non sono stati giocati. `coerenza_campagna` sui fatti di ARC-08: 0 contraddizioni.
 - **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` · `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` · `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md` · `Bestiario/villain/Salvatore/Salvatore.md` · `Bestiario/villain/abbathor-cleric11-cr11.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md` · `Bestiario/villain/Il_Collezionista_Rakshasa/Il_Collezionista_Rakshasa.md` · `campaign/GLOSSARIO-E-LOCALIZZAZIONE.md`
 - **Solo qui:** (1) gli slot di dominio di 3° e 4° di Abbathor, che erano animare morti e veleno, fuori dai domini Inganno e Male, sono chiusi dalla card del 5/12 nel Testo qui sopra. (2), (3) e (4), cioè la RD 6/male di Harbek, il tiro salvezza di *grido superiore*, «urlo superiore» del Collezionista e il glossario §6, sono chiusi nel Testo qui sopra. Per Harbek restano due ipotesi dichiarate del regolista: la CA 25 suppone che armatura e scudo ingranditi tengano lo stesso bonus (la SRD non lo dice), e LI 12 viene dalla scheda, perché la progressione del Sacerdote delle Rune è fonte privata non verificata; con LI 10 la RD sarebbe 5/male e la durata 10 round. Anche (1) è chiuso: sulla card del 5/12 Jfs ha scelto «Inganno: anti-individuazione, confusione», quindi gli slot di dominio di Abbathor diventano *anti-individuazione* al 3° (era *animare morti*) e *confusione* al 4° (era *veleno*), r.41-42; tutti i suoi slot D ora sono del dominio Inganno. (5) I rami `campaign-group-rumblingstone` e `campaign-group-dm-gianfranco` hanno i vecchi nomi nelle copie, da propagare alla prossima sincronizzazione. (6) Restano i file elencati in MS-0255: Tempestas, Zin'thara, Ghaurush e gli altri.
@@ -5481,3 +5481,355 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 · `ARC08-01-GUIDA-DM.md` §8 · `plans/PIANO-RIPRESA-ORCHESTRATA.md` R-264.
 - **Misura:** incantesimi oltre gli slot nella carta di Harbek, 3 → 0; schede giocatore senza riga Equipaggiamento, 6 → 0.
 - **Questioni aperte:** tabella del bardo di Nala (3.5 dà 3/4/4/2, la tabella PF1e del repo darebbe 5/5/3), livello d'incantatore di Dara (SRD: metà del ranger = 4; PF1e: 5 con 2/2), TS di Harbek e Nala (dipendono dalle tabelle private di Sacerdote delle Rune e Spia Maestra), CA e riduzione del danno di Giusto Potere (la carta dice 10/male, l'SRD 6/male a 12°), Tiro Multiplo a +15 non riscontrato, DMC di Yrsa 32 contro 30 calcolato dall'agente (da ricontrollare: l'agente ha dimenticato bonus di oggetti nei TS di Yrsa). Il rapporto del regolista ha sbagliato i TS di Yrsa (ignorava il mantello +3 e Volontà di Ferro): non si fida di quello senza ricalcolo.
+
+### MS-0456 · 2026-12-16 · R-264: Potere Divino e Giusto Potere valgono insieme al gesto, e MS-0343 è corretta sui numeri SRD
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 giusto-potere potere-divino libretto gesto srd
+- **Origine:** Jfs sulle card del 16/12 («Potere Divino di Harbek: lanciarlo costa il gesto del round?», «La regola del gesto vale per ogni incantesimo di 3° o più?»), dopo il giro playtester sui sei PDF stampati.
+- **Testo:** Il libretto ARC08-18 §5 dice che *potere divino* e *giusto potere* valgono per il round in cui si lanciano «insieme al gesto Combattere». Jfs aveva scelto prima la regola generale dal 3° (lanciarli è il gesto Incantesimo); sulla card del 16/12, che rimetteva la domanda dopo una premessa mia sbagliata sul libretto, ha scelto «Insieme al gesto (come il libretto)». Le carte e l'introduzione di ARC08-15 tornano a quel testo (#900 e #903 avevano la regola del gesto). MS-0343 dava Giusto Potere a +16/+11, 2d6+9, +24 pf, RD 10/male: la SRD 3.5 (Righteous Might) dà For +4, Cos +2, armatura naturale +2 e RD 3/male che a 12° diventa 6/male, quindi +14/+9, 2d6+7, CA 23, +12 pf, RD 6/male. La riga di MS-0343 porta una nota di correzione; il criterio di R-179 era già stato invertito.
+- **Decisioni:** vale il testo del libretto (insieme al gesto Combattere); la regola del gesto dal 3° scritta nelle carte il 16/12 mattina è superata dalla card delle 11:09.
+- **Verifica:** `grep -c "in quel round non fai Combattere"` nell'handout = 0; `grep -c "10/male"` = 0.
+- **Questioni aperte:** TS di Dara e BAB di Nala restano su card (classi non SRD).
+
+### MS-0457 · 2026-12-16 · Audit di ARC-08: mancano DEF-3 e DEF-4, e il cortile del 1372 non riprende quello del 372
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-265
+- **Temi:** arc08 hammerfist 372 1372 mappe def-3 def-4 coerenza-epoche
+- **Origine:** Jfs 16/12 (portare l'ARC-08 al livello delle AP, mappe coerenti fra il 372 e il 1372); la riga del 16/12 in `plans/CHANGELOG.md`.
+- **Testo:** `ARC08-DEF-3` e `ARC08-DEF-4` non esistono: le Sessioni 3 e 4 vivono nella Guida DM. Nelle mappe del 1372 la porta del 372 (Porta Interna) e la statua non stanno più sullo stesso asse (6 colonne, 9 m), «B2 è la torre nord del 372» sta a 57 m dalla statua mentre nel 372 la torre è a 10,5 m, e sette oggetti su otto del cortile del 372 non compaiono in nessun file del 1372. Nessuna decisione datata di Jfs conferma «B2 = torre del 372»: nella ZONE è `[INFERRED]`. I verificatori di mappe danno 0 errori e voto medio 97 ma non confrontano le epoche.
+- **Trovato nel repo:** `plans/esperimenti/arc08-def-2026-12-16/AUDIT-E-PIANO-ARC08.md` · `plans/esperimenti/a3-arc08/ZONE-HAMMERFIST-372-1372.md` · `08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md` · `07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md` (M7-B).
+- **Misura:** oggetti del cortile del 372 presenti nel 1372, 1 su 8; scarto porta-statua, 9 m.
+- **Questioni aperte:** card S1 (dove sta il nucleo del 372) e S2 (quali oggetti restano) a Jfs; S3 (dove stanno 3Y e 3Z rispetto a M7-E e M7-F) dopo la PR del thread sul fronte sotterraneo.
+
+### MS-0458 · 2026-12-16 · R-266: il confronto fra il cortile del 372 e quello del 1372 diventa una misura
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-266
+- **Temi:** arc08 hammerfist 372 1372 mappe verificatore sovrapposizione
+- **Origine:** Jfs 16/12 (mappe del 1372 coerenti col 372); la riga del 16/12 in `plans/CHANGELOG.md`.
+- **Testo:** `qualita_mappe.py` e `collaudo_mappe.py` giudicano ogni mappa da sola e non vedono che il cortile del 1372 non riprende quello del 372. Il nuovo verificatore legge le ancore di M7-B e le confronta con 2A e H3-1. Baseline di main: 1 oggetto su 8 presente, asse porta-statua a 6 colonne (9 m), torre nord a 38 colonne dalla statua invece di 7, atrio a 3 colonne e largo 4 invece di 2. Le tolleranze (asse 1 colonna, torre nord 4, atrio 2 e 1) sono proposte e aspettano Jfs. Il test sul corpus fissa gli id dei rilievi, non i numeri: si aggiorna con il lotto L2.
+- **Trovato nel repo:** `scripts/sovrapposizione_372_1372.py` · `plans/sovrapposizione-372-1372.json` · `scripts/tests/test_sovrapposizione_372_1372.py` · `.github/workflows/ci.yml`.
+- **Misura:** oggetti presenti 1/8; scarti 3/3.
+- **Questioni aperte:** le tolleranze e il passaggio da testing a stable (R-129).
+
+### MS-0459 · 2026-12-16 · R-274..R-285, il tavolo del DM: lo stato della scena è dato nostro, il resto si prende dalla community
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-274
+- **Temi:** tavolo-del-dm stato-scena dadi audio youtube foundry dungeon-revealer maptool
+- **Origine:** Jfs, 16/12 (caricare una mappa, salvare posizione, quota e iniziativa invece delle foto; dadi con modificatori semplici; audio con playlist ed effetti da eventi dei token; spunto da MapTool; riusare ciò che esiste).
+- **Testo:** Foundry resta il tavolo e le sue posizioni, quote, iniziativa e dadi non si riscrivono; il ripiego locale ha una pagina minimale (scelta A di Jfs). Owlbear 2.0 è un servizio ospitato (SDK MIT, app non autoospitabile) e non è un ripiego. Dungeon Revealer (ISC, attivo) non ha tracker, quota né iniziativa documentati: prova A+B solo in testing e dopo A stabile (R-281). MapTool (AGPL-3.0, Java) è spunto per l'interfaccia, non componente. L'unico pezzo scritto da noi è `stato_scena` con il suo verificatore (R-274), condiviso con il thread ARC-08; i numeri R-270..R-273 erano prenotati da ARC-08. YouTube: le Developer Policies letti il 16/12 vietano di scaricare, tenere offline e suonare da un lettore non visibile; NewPipe e yt-dlp non entrano nel repo. Perimetro di YouTube su card.
+- **Decisioni:** pagina minimale nostra; regola dei tipi dei modificatori spenta per difetto (somma in chiaro) e accesa dai dati del sistema; la semplicità si misura in passi contro Foundry, Fantasy Grounds e MapTool, con Fantasy Grounds ancora non letto.
+- **Verifica:** `piano_ripresa.py --check` integro a 217 punti; `validate_docs.py --sorgenti` e `validate_prosa.py --documenti` verdi sulla ricerca.
+- **Questioni aperte:** card su YouTube; il PRD del PF1e per la regola dei modificatori; la specifica Universal VTT; Fantasy Grounds e il formato dati di Dungeon Revealer non letti.
+
+### MS-0460 · 2026-12-16 · ARC-08 DEF-2: le analisi esterne verificate e il fronte sotterraneo dalle gallerie di Zeth
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-286
+- **Temi:** arc08 hammerfist def-2 gallerie-zeth mina railroad nani-al-cuore camera-di-mina
+- **Origine:** richiesta di Jfs del 15/12 («analizza e integra correggendo gli errori nell'ARC-08 per eliminare il railroad»), le sue card del 15 e 16/12, e la riga del 16/12 in `plans/CHANGELOG.md`.
+- **Testo:** Le quattro analisi esterne sono dati, non canone, e sono state confrontate col repo riga per riga (`/mnt/project-files/arc08-analisi-esterne-2026-12-15/VERIFICA-ANALISI.md`). Il report definitivo era corretto nei difetti (90 nani contro 82 all'incrocio, commento HTML su Grimjaw, capitano al posto di Grimjaw, Dara, default del flashback, «colpo a segno» contro RD e RI, battente ovest) anche se citava file con nomi sbagliati; le altre tre analisi poggiavano su un modulo che non è il nostro («il Salto del Rubino» come luogo, Re Thrain, Ugar, un secondo contatore di Punti Difesa). Si è salvata l'idea di una mina sotto le torri, riscritta con le gallerie di Zeth del 372 DR e con il Morale della rocca come unico contatore. In `ARC08-DEF-2` Scena 5 è entrato il fronte sotterraneo: i guastatori vengono da una frattura sotto lo sfiato di drenaggio murato sul fianco nord-ovest; la rete è mista (tratti di Zeth e rami nanici scavati dopo il 372); la mina scatta nella notte del Giorno 2 e nessun esito è scritto prima dei dadi. L'ogre Frantumapietra passa da 77 a 80 pf (100 in ira) in `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md`.
+- **Decisioni:** D23-D27 del piano master (tabella `decisioni-dm`, eco del 15 e del 16/12); `[CANONE — DM 2026-12-15]` per «fronte sotterraneo» e «il +1 al morale per il drago ferito»; `[CANONE — DM 2026-12-16]` per le scelte sul fronte, per «posizione della camera di mina» e per «quanti nani al Cuore».
+- **Misura:** `ARC08-DEF-2` 2.846 → 3.428 righe; marche `[INFERRED —` 0 → 36 in DEF-2 e 0 in `ARC08-10`; `validate_modules.py` 0 errori prima e dopo; `conformita_statblocchi.py --master` 0 conti che non tornano prima e dopo; `coerenza_campagna.py fatti` su `08_La Battaglia Di Hammerfist` 0 contraddizioni prima e dopo, con 85 → 89 entità e 350 → 360 occorrenze.
+- **Questioni aperte:** il master resta alfa: manca il lettore a freddo sul testo definitivo e il voto cieco di Jfs sul box (ADR-0075, ADR-0093); le 36 marche aperte (la frattura, la scala dei livelli, i rimandi alle griglie); G1 e G2 delle griglie da rifare con R-268.
+- **Solo qui:** la scelta A su «posizione della camera di mina» (camera subito sotto le fondamenta, scala murata dalla cantina) e su «quanti nani al Cuore» (somma dei PFU del Registro, 90 solo massimo) è del 16/12 12:54 (ora di Roma), thread ARC-08; il criterio di R-286 sul testo fuori dallo storico perché «bocca nascosta» sta nei blocchi storici.
+
+### MS-0461 · 2026-12-16 · Specchietti degli artefatti: i tre quarti battono la metà, e tre risposte di Jfs
+
+- **Data:** 2026-12-16
+- **PR:** #902
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietti, Bracieri, salto obliquo, Durik, pegno del Topazio
+- **Origine:** quattro risposte di Jfs del 16/12 (08:05-08:07 UTC) alle card nate dal lettore a freddo dopo la #664.
+- **Testo:** il salto obliquo torna ai tre quarti (su = (punti − ⌈punti/4⌉) × 1,5 m, avanti = (punti + ⌊punti/2⌋) × 1,5 m; 7 punti: 7,5 m su, 15 m avanti), anche nel salto normale; supera la metà scelta il 5/12 in 05b, 05c e scheda 05. Durik distrutto è polvere, solo il Seme III lo richiama per 1 ora. Il pegno del Topazio vale per chi non è «fedele di Moradin». La Trinità dei Bracieri vale per chi la porta con Corona e Anello entro 9 m.
+- **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori; `validate_prosa` senza tic.
+- **Questioni aperte:** la card sul «click» di Durik (Collana r.99) non ha risposta.
+
+- **Questioni aperte:** «utilizzare congegni magici» e «utilizzare oggetti magici» sono entrambe in `sistemi/dnd35/dati/abilita.toml` (righe 17 e 24), lasciate così per non toccare `validate_prosa`. Dove il criterio si misura serve la cache: senza `riscontro_srd.py scarica` esce 1.
+
+### MS-0462 · 2026-12-01 · ARC-08 al 14° e Fauci di Palude drago Vecchio, GS 16
+
+- **Data:** 2026-12-01
+- **PR:** #559
+- **ADR:** ADR-0109 ADR-0146
+- **Temi:** arc08 arc09 fauci drago-nero vecchio gs16 wbl tesoro livello-14 livello-15 el apl diagonale 05b gemme classi lotta deflagrazione coerenza-residui px
+- **Origine:** riga del 2026-12-01 «ARC-08 al 14° e Fauci di Palude versione A» in `plans/CHANGELOG.md`
+- **Testo:** Scelte di Jfs del 1/12 su card. Con 1 punto la diagonale del Salto Fiammeggiante (`05b`) non si muove; superata il 16/12 dalla regola dell'obliquo di MS-0461, che al riallineo vince in `05b`. Dopo la battaglia per Thorik, Tordek e Artemis il 15° viene al primo riposo; Hella no. Il WBL di `ARC08-13` si misura sul 14° (DMG: 13° 110.000 mo, 14° 150.000, 15° 200.000 per PG); la versione al 13° resta fra i marcatori storici. La Guida agli Scontri (3B e 4A) ha una riga «Controllo EL (solo verifica, non dichiarato)» con APL 14 e tetto 18, perché l'EL non è ancora marcato. Fauci passa da adulto avanzato (GS 15) a Vecchio pieno (GS 16), con CA 36 e 40 solo con armatura magica: soffio 16d4, RI 22, tattiche fuori portata. Motivo del Boost log: il gruppo fa circa 55 danni a round e ha Bane e Dragondoom, e con la fuga a 112 pf la scheda vecchia arrivava alla soglia in 3 round. EL 16 contro APL 14 (+2), sotto il tetto 18. La scheda fino al 2026-11-30 sta nei blocchi storici di `ARC08-01`, `ARC08-02` e del Bestiario; `ERRATA-ARC08-35-Verification.md` §2 ha quella ancora precedente al corredo (CA 28). Classi dei PG al 14°/15°, scelte da Jfs su card il 2026-12-05 e marcate `[CANONE]` in `ARC08-01`, `ARC08-02` e nella Guida agli Scontri: Thorik guerriero 14, Hella ranger 1 / druida 13, Tordek guerriero 4 / monaco 10, Artemis warlock 14. Ne seguono i numeri. La Lotta di Thorik è +19 (attacco base +14, FOR 20 da `PG/schede/thorik.yaml`): la presa di Fauci riesce 83 volte su 100 (erano 86), la fuga 21 su 100 (erano 18) e 31 con lo *Scosso* (erano 26), e i totali di danno sono circa 120 e circa 145 (stretta 19 invece di 20). La Lotta di Tordek ingrandito è +25 (attacco base +11); la CD del Pugno stordente è 17 + mod. di Sag. La Deflagrazione di Artemis è 6d6: la tabella del warlock (`sistemi/dnd35/dati/invocazioni.toml`) dà 6d6 dall'11° al 13° e 7d6 al 14°, meno 1d6 per il Dono del 2026-09-25 (scelta di Jfs del 9/12, MS-0365, che su main dà 5d6 al 13°); senza il Dono 7d6. Fino al riallineo del 16/12 questa PR scriveva 7d6, contando un dado in più al 13°. Pelle coriacea di Hella resta a +5, tetto raggiunto dal 12° livello. PX di Hammerfist (Jfs 2026-12-06, a parole sulla card): al −1000 i PG sono al 13°, nel presente al 14°, il livello passa durante il salto del Rubino; i PE del 3B e della Sessione 4 si ricalcolano a GS costante con il fattore 14/13×2^(−1/2) della tabella 2-6 del DMG: 2.600 → 1.980, 4.600 → 3.504, totale 5.484 (1.371 per PG); il passaggio al 15° di Thorik, Tordek e Artemis non cambia. Talenti di Thorik al 14° e 15°: Jfs li lascia da confermare (card del 2026-12-06).
+- **Verifica:** box read-aloud 602 → 600 con `misura_craft --box` (residui 21; tolte due note di verifica in blockquote), 607 → 605 dopo il riallineo del 16/12 (residui 22); attesa del 2C in `STATO-E-ORDINE` aggiornata; catalogo a 391 voci, `validate_bestiario` ok; il cancello dei numeri non dà scarti nuovi; il gate pre-push è verde tranne «Plans discipline», che questa voce e la riga del CHANGELOG chiudono. Con le classi al 14°: tolti due `[INFERRED]` sui numeri di Artemis e Thorik, baseline 33.
+- **Questioni aperte:** (1) `ARC08-DEF-2`, Giorno 3: EL circa 16,3 contro il tetto 16 dei pregen. Deciso da Jfs il 2026-12-01 (card «Come riporto il Giorno 3 del DEF-2 sotto il tetto?», opzione C): si lascia EL 16,3, eccezione al tetto voluta dal DM. (2) La ricchezza in ingresso dei PG non è nel repo: `ARC08-13` §2 resta `[INFERRED]` a 60-80.000 per PG. (3) Gemme di Re Thorek: 30.000 per PG (A), 50.000 (B) o la terza opzione (C), da scegliere. (4) La fuga di Fauci: deciso da Jfs il 2026-12-01 (card «A quanti pf fugge Fauci?», opzione A), 112 pf, un terzo dei 337 della versione A; `state.md` sul ramo di gruppo dice ancora «sotto 50 pf» e va corretto lì. (5) ARC-09 assume APL 13 e ingresso al 13°, ma il gruppo ci arriva al 14° e poi al 15°: il WBL di `09_…/Arco-Post-Hammerfist-TESORO-WBL-AUDIT.md` §1.2 è da rifare dal suo autore. Il 15° del WBL non è verificato sul libro. (6) Residuo di coerenza dichiarato in `plans/coerenza-residui.json` per Tordek (`classi`): `ARC07-DEF-1` (Terros) è prima del salto del Rubino e lo ha monaco 9, ed è giusto così; la riga si toglie quando il rilevatore distingue gli archi.
+- **Trovato nel repo:** `Bestiario/villain/Fauci_di_Palude.md` · `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` · `08_La Battaglia Di Hammerfist/ARC08-13-TESORO-WBL-AUDIT.md` · `08_La Battaglia Di Hammerfist/ERRATA-ARC08-35-Verification.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` · `scripts/monster_catalog.yaml`
+- **Fuori dal repo:** card di Jfs del 2026-12-01 («A · Vecchio pieno (GS 16)», «CA 40, solo armatura magica», «prendono il 15°?»)
+- **Solo qui:** rinumerata da MS-0263 a MS-0339, MS-0340, MS-0345 e infine MS-0462 ai riallinei con main del 2026-12-05, del 2026-12-06 e del 2026-12-16, dopo MS-0461. Al riallineo del 16/12 Fauci tiene la versione A (CA 36/40, RI 22) contro la CA 33/41 con *scudo* che main aveva in `ARC08-DEF-2`, e prende da main il CANONE del 9/12 sulla fuga sotto ~230, il morale del 15/12 e la Disintegrazione riscritta.
+
+### MS-0463 · 2026-12-17 · R-030: dm.py regole e la guardia sull'aiuto degli estrattori
+
+- **Data:** 2026-12-17
+- **PR:** #933
+- **ADR:** ADR-0099 ADR-0126
+- **Temi:** r-030 v1.2.0 fatto-guide dm-py regole estrattori verifica-scheda
+- **Origine:** riga del 2026-12-17 «R-030: `dm.py regole`» in `plans/CHANGELOG.md`
+- **Testo:** Il criterio `fatto-guide` della v1.2.0 chiede un comando dm.py per gli strumenti nuovi. Jfs ha scelto su card «Colma prima, poi confermo» (17/12 06:24 UTC). `dm.py regole` ha tre azioni (`verifica`, `estrai-classi`, `estrai-liste`) e inoltra gli argomenti agli script, che restano in `plans/esperimenti/` (ADR-0099). Senza azione elenca le azioni ed esce 2.
+- **Verifica:** test nuovo rosso prima del codice (6 falliti, 3 passati), poi verde; `pytest` sui test `dm_*` 42 passati; `tools_manifest.py --check` 183 conformi; `validate_docs.py --sorgenti` verde; `gate_locale.py --pre-push` 61 passi, 0 rossi.
+- **Questioni aperte:** gli estrattori veri non sono stati lanciati via dm.py perché riscrivono i dati; la suite pytest completa non è stata eseguita in locale. La conferma di `fatto-guide` è di Jfs.
+- **Trovato nel repo:** `scripts/dm.py` · `scripts/tests/test_dm_regole.py` · `scripts/tools.manifest.json` · `scripts/README-automation.md`
+- **Solo qui:** gli estrattori non hanno `--help`: passato come primo argomento è letto come percorso e ha riscritto `classi_manuali.toml` e `liste_incantesimi_dndtools.toml` a zero voci (ripristinati con git checkout, fuori dal diff). Per questo `dm.py regole estrai-* -h` stampa l'uso ed esce 2 senza lanciarli.
+
+### MS-0464 · 2026-12-17 · R-168: anche il 14B pareggia la linea di base e non la supera, il giudice resta fuori
+
+- **Data:** 2026-12-17
+- **PR:** #935
+- **ADR:** ADR-0174
+- **Nodo:** R-168
+- **Temi:** giudice automatico prosa, Qwen3-14B, Kaggle, linea di base spaCy, kappa, bias di posizione
+- **Origine:** card di Jfs del 15/12 «Rilancio adesso il 14B su Kaggle?», scelta «Rilancia ora» il 16/12; R-168 aspettava solo questa misura.
+- **Testo:** la v4 del kernel `rs-r168-giudice` era stata annullata in coda senza girare. La v5, identica (nf4, `device_map={"": 0}`), è partita il 16/12 alle 08:02 UTC ed è finita alle 17:07: carico 258 s, diretto 131, rubrica 177, fewshot 450, cot 4.413, cot5 27.278. Sul sottoinsieme qualità, diretto 0,661 [0,534; 0,769] κ 0,333; cot 0,661 con 35 pari su 59; cot5 0,644; rubrica 0,627; fewshot 0,576. Il diretto sceglie A nel 13,6% dei casi e la coerenza fra ordini è 0,271: il verdetto segue più la posizione che il testo.
+- **Decisioni:** ADR-0174 scarta anche il 14B; il nodo R-168 si chiude con esito negativo. Dal 4B al 14B l'accordo sale di 0,017 e il κ di 0,047: la taglia, nella stessa famiglia, non basta.
+- **Misura:** `misura.py` sui cinque jsonl, set sha256 `d97003cd…2dc4ca`; `tabella.py` rigenera `RISULTATI.md`.
+- **Questioni aperte:** le strade del punto 6 di ADR-0174 (giudice Claude via API, reward model) restano chiuse finché il DM non vota altre coppie.
+
+### MS-0465 · 2026-12-17 · R-030: fatto-guide della v1.2.0 confermato, estrattori rieseguiti
+
+- **Data:** 2026-12-17
+- **PR:** #936
+- **ADR:** ADR-0099 ADR-0126
+- **Temi:** r-030 v1.2.0 fatto-guide estrattori dndtools pcgen
+- **Origine:** riga del 2026-12-17 «R-030: `fatto-guide`» in `plans/CHANGELOG.md`
+- **Testo:** Su card Jfs ha scelto «a+b»: confermare la guida e rieseguire gli estrattori (17/12 15:18 UTC). Gli estrattori sono stati lanciati in modalità `--check`, senza scrivere, con le pagine scaricate in una cartella fuori dal repo (338 pagine di classi, 24 di incantesimi) e un clone di PCGen: i due file di dati risultano aggiornati.
+- **Verifica:** `estrai_classi.py PAGINE --pcgen CLONE --check` «classi_manuali.toml aggiornato»; `estrai_liste_dndtools.py PAGINE --check` «liste_incantesimi_dndtools.toml aggiornato»; `milestone_pronte.py` per la 1.2.0 resta con `nodi-fatti` da chiudere.
+- **Questioni aperte:** la scelta c (rendere i diagrammi con mmdc) non è stata presa; i diagrammi restano non resi.
+- **Trovato nel repo:** `plans/milestone.json`
+- **Solo qui:** il download delle pagine ha avuto un timeout su una pagina di classi (curl, 40 s) al primo giro e nessuno al secondo; github.com via curl dà 403 ma `git clone` funziona.
+
+### MS-0466 · 2026-12-17 · Specchietto della Collana: il click di Durik vuol dire «il bersaglio è sotto»
+
+- **Data:** 2026-12-17
+- **PR:** #940
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietti, Collana, Durik, percezione tellurica
+- **Origine:** scelta di Jfs del 17/12 sulla card del click di Durik, opzione consigliata, riferita dal coordinatore.
+- **Testo:** nello specchietto della Collana di Hella (r.99) il click di Durik è scritto «Durik ti avvisa con un click: il bersaglio è sotto». Chiude la quinta e ultima card nata dal lettore a freddo dopo la #664.
+- **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori.
+- **Questioni aperte:** nessuna su questo punto.
+
+### MS-0467 · 2026-12-16 · R-264: Nala ha BAB +9, la Spia Maestra è lo Spymaster del Complete Adventurer
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 nala spia-maestra bab spymaster
+- **Origine:** Jfs sulle card del 16/12 («Ricalcolo dalle classi») e alle 15:03 («devi usare i siti web per controllare quelle classi di prestigio»).
+- **Testo:** La Spia Maestra di Nala è lo Spymaster del *Complete Adventurer* p. 76 (variante a 7 livelli, dnd.arkalseif.info, controllato il 16/12): al 4° livello dà BAB +3, Tempra +1, Riflessi +4, Volontà +1, furtivo +1d6 dal 3°. Con Bardo 8 (+6) il BAB è +9, non +8: stocco +14/+9, Lotta +11, Combattere +14. I tiri salvezza +7/+14/+9 erano già giusti con quei numeri. L'altra tabella (realmshelps.net, Spymaster a 10 livelli di *Song and Silence*) dà Volontà +4 e furtivo dal 1°: non è quella della scheda.
+- **Decisioni:** vale la variante del *Complete Adventurer* p. 76; ARC08-01, -02, -15, -18, DEF-1 e DEF-2 allineati.
+- **Verifica:** `grep` di «+13» accanto a Nala nei file ARC08 senza risultati; test del simulatore 11/11, `validate_bestiario` ok.
+- **Questioni aperte:** Mountain Warrior e le capacità del Cragtop Archer sono risolte il 18/12 (vedi sotto); Mountain Skin è del 5° livello e Dara ne ha quattro.
+- **Dara, 17/12:** card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?», Jfs sceglie **Cragtop Archer**. Classe di prestigio di Races of Stone (5 livelli; al 4° BAB +4, Tempra +4, Riflessi +1, Volontà +1, realmshelps.net); non dà Nemico Prescelto, i +6/+4/+2 restano canone del 25/11. Con ranger 8° dell'SRD (BAB +8, Tempra +6, Riflessi +6, Volontà +2) e Cos 18, Des 18, Sag 14: BAB +12, Tempra +14, Riflessi +11, Volontà +5 (erano +11, +12/+14/+9). Ogni bonus d'attacco di Dara +1 (arco +20/+15/+10, Lotta +15). Il simulatore degli scontri epici usava ancora Nala +13/+8: rifatto con Nala +14/+9 e Dara nuova, esiti e righe di ARC08-DEF-2 aggiornati (es. Borin con Dara: Gorthak fugge 88 → 84 su cento). Sul ramo di gruppo: #938.
+- **Dara, 18/12:** Jfs sulle due card (consigliate): il Cragtop Archer chiede Mountain Warrior (Sopravvivenza 5 gradi, BAB +3), Dara lo prende al posto di Schivare (CA 21 → 20, contatto 14); capacità del 4° livello applicate (Scalatrice Abile, Vista Lontana −1 per incremento, Colpo dall'Alto +2 danni da posizione più alta, Tiro ad Arco, Tiro all'Orizzonte; Mountain Warrior +1 a colpire da posizione più alta). Nel simulatore Dara spara dalla torre: Gorthak fugge meno spesso (Borin con Dara 84 → 62 su cento, a 0 pf 16 → 38). Sul gruppo: #941, MS-0473.
+
+### MS-0468 · 2026-12-18 · R-287: il fregio del margine esterno dei booklet e il carattere misurato contro gli AP
+
+- **Data:** 2026-12-18
+- **PR:** #942
+- **ADR:** ADR-0184
+- **Nodo:** R-287
+- **Temi:** booklet, impaginazione, fregio, carattere, leggibilità, AP, tema typst
+- **Origine:** richiesta di Jfs del 18/12 06:13-06:17 («il carattere scelto è leggibile […] misurandolo con gli AP Paizo e Wizards», fregio delle pagine destre degli AP «applicarlo con uno stile nostro, misurando»).
+- **Testo:** negli AP il fregio c'è ma è di due tipi. Paizo (Burnt Offerings): linguetta piena d'angolo, 31 × 45 pt, senza testo, un colore per sezione del libro, solo sulle pagine destre; il nome della sezione sta nella testatina. Wizards (Red Hand of Doom): etichetta ruotata «PART I / THE WITCHWOOD» a un quinto dell'altezza, su tutte le pagine. Nessuno dei due ha il numero del capitolo nella linguetta. Il nostro tema (`fregio-margine`) fa una linguetta nel margine con titolo del volume ruotato e numero del capitolo in arabe; `fregio=destra|entrambe|nessuno`. Il carattere (EB Garamond) resta: x 4,2 pt contro 3,12 e 3,96, interlinea 1,27 contro 1,33 e 1,10, 61 caratteri per riga contro 65 e 61, contrasto 14,5 contro 20,8 e 16,4.
+- **Misura:** `misura_fregio.py --base main --check` esce 0 su volume ARC07 (303 = 303 pagine) e serata (152 = 152), testo orizzontale identico; `misura_stampa` stessi numeri di main (0 sotto 7 pt, 0 fuori margine). PDF/UA-1 e PDF/A-2a restano validi.
+- **Questioni aperte:** Jfs ha scelto il 18/12 su card «solo destre» (il default, come Paizo); resta aperto il nome in linguetta; se il fregio aiuti a ritrovarsi lo dice il DM alla cieca (R-169), non lo script. Fonti non aperte per la rete chiusa: testo di Legge e Bigelow 2011, WCAG 2.1 SC 1.4.3, Bringhurst di prima mano.
+
+### MS-0469 · 2026-12-18 · R-289: una tabella che sta in una colonna non si spezza fra due colonne
+
+- **Data:** 2026-12-18
+- **PR:** #945
+- **ADR:** ADR-0185
+- **Nodo:** R-289
+- **Temi:** booklet, impaginazione, tabelle, colonne, tema typst, voto cieco
+- **Origine:** Jfs, voto cieco del 18/12 sul fascicolo R-169: coppia 1 («la tabella chi sgancia su 2 colonne invece che 1») e coppia 24 («tabella su due colonne invece che su una»).
+- **Testo:** la causa era che una tabella in colonna era un blocco spezzabile e finiva metà in una colonna e metà nell'altra. Jfs ha scelto su card (18/12 15:17) «a tutta pagina se sono larghe»: da tre colonne in su la tabella scavalca; a due colonne, se in colonna è più alta di 12 cm e a tutta pagina ci sta, scavalca. Un blocco non spezzabile era stato provato e tolto: al Giardino di Sale e Calce p. 37 usciva dalla pagina.
+- **Misura:** volume dell'arco 07: 303 pagine prima e dopo, 34 pagine rifatte, `misura_stampa` sotto i tetti; il test `test_tabella_colonna.py` fallisce con il tema di main e passa con il nuovo.
+- **Questioni aperte:** la tabella più alta di 20 cm a tutta pagina si spezza ancora; Jfs deve rivedere le pagine rifatte; le tabelle di due colonne basse possono ancora spezzarsi fra colonne.
+
+### MS-0470 · 2026-12-18 · R-222: nove manuali di dndtools in 404, la seconda fonte è PCGen
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126
+- **Temi:** r-222 dndtools pcgen manuali incantesimi non-raggiungibili fiendish-codex
+- **Origine:** riga del 2026-12-18 «R-222» in `plans/CHANGELOG.md`
+- **Testo:** Le nove pagine `spellsca`, `cadv`, `cc`, `cdiv`, `cmage`, `cscou`, `cwar`, `fc1`, `fc2` rispondono ancora 404 e non sono nella sitemap (al primo giro tre davano errore di rete o 522, al secondo tutte 404). PCGen ha gli incantesimi di sette libri e del Fiendish Codex II; nessun file per il Fiendish Codex I.
+- **Verifica:** nomi degli incantesimi con lista di classe o dominio nei file `*_spells.lst` di PCGen, senza le righe `.MOD`, confrontati con le tre liste dei dati: Complete Arcane 99, Adventurer 70, Champion 52, Divine 131, Mage 160, Scoundrel 28, Warrior 8, Fiendish Codex II 18; 0 senza lista. `estrai_liste_dndtools.py --check` «aggiornato»; `pytest test_liste_dndtools.py` 14 passati.
+- **Questioni aperte:** Fiendish Codex I (`fc1`) non misurato da nessuna fonte; le classi dei nove libri non riscontrate; il confronto è per nome, non per livello.
+- **Trovato nel repo:** `plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py` · `scripts/tests/test_liste_dndtools.py` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il confronto è stato fatto con uno script temporaneo, non committato; la prima versione contava anche le righe `.MOD` e le invocazioni di Complete Arcane come «mancanti» (420 su 567), un falso allarme: le invocazioni non hanno liste di classe.
+
+### MS-0471 · 2026-12-18 · R-221, primo lotto: le manovre dei Tome of Battle per nome
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 manovre tome-of-battle dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa (residui dichiarati da ADR-0126 il 2026-12-10); riga del 2026-12-18 in `plans/CHANGELOG.md`.
+- **Testo:** il file `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 204 manovre in 9 discipline, con nome, disciplina, tipo e livello. 200 voci hanno due fonti concordi (le pagine di srd.dndtools.org e `tob_abilities.lst` di PCGen), 4 ne hanno una sola (due coppie di probabile stesso nome: Absolute Steel / Absolute Steel Stance, e War Leader's Charge sotto Tiger Claw per dndtools e White Raven per PCGen) e lo dichiarano nel campo `fonti`. Per disciplina: Desert Wind 27, Devoted Spirit 26, Stone Dragon 24, Tiger Claw 24, Diamond Mind 22, Iron Heart 21, Shadow Hand 21, Setting Sun 20, White Raven 19. Una voce è esclusa perché le fonti discordano: Bloodletting Strike (Shadow Hand), Boost di 5° livello per dndtools, Strike di 5° per PCGen. Il file ha solo nomi e numeri, nessuna descrizione: le fonti non sono OGL.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 10 passati, rosso prima con 10 errori per file mancante. `sistemi.py --check` 0 problemi. `misura_plugin_regole.py --check` esce 0 e non cambia (3.5: 791/791 giuste, PF1e: 1059/1059). `verifica_scheda.py Bestiario --json`: 129 schede, 0 violazioni, 97 non verificabili, 21 verificate sul libro, identico prima e dopo.
+- **Questioni aperte:** R-221 resta aperto e il criterio non è spuntato: il test copre solo le manovre. Mancano truename (l'elenco dei nomi non è nelle pagine dndtools lette), patto, magia delle ombre, incarnum, poteri psionici per nome, le manovre per classe (livello di accesso, numero di conosciute e pronte) e le varianti «Novice». La discordanza su Bloodletting Strike si risolve solo con il libro. Nessuna regola del verificatore legge ancora il file: finché non lo legge, il Bestiario non cambia.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0471 è libero su main e su questo ramo (il controllo di sequenza lo esige), ma è già preso sui rami `origin/claude/r225-booklet-livello-notte-alba-1213-2` (0471-0474) e `origin/campaign-group-rumblingstone` (0471-0473). Chi fa il merge per secondo deve rinumerare la propria voce, e con essa i riferimenti nella riga del CHANGELOG e nel piano.
+- **Correzione (2026-12-18, lotto 2):** i conti iniziali (219 voci, 185 con due fonti, 34 con una) erano gonfiati da 15 voci false: l'estrattore tagliava come titolo di disciplina il primo termine di nomi che iniziano come una disciplina (Iron Guard's Glare, Shadow Garrote, Shadow Noose) e dei nomi che seguivano un titolo non letto. Rilievo di Codex sulla #948, verificato: ora l'estrattore tiene intero il nome se PCGen lo conosce. Conti corretti: 204 voci, 200 con due fonti, 4 con una, 1 discordanza.
+
+### MS-0472 · 2026-12-18 · R-221: la correzione del lotto 1, 204 manovre e non 219
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 manovre tome-of-battle estrattore codex regressione
+- **Origine:** riga del 2026-12-18 «R-221, correzione del lotto 1» in `plans/CHANGELOG.md`
+- **Testo:** Il rilievo di Codex sulla #948 (P2, arrivato dopo il merge) era vero: l'estrattore trattava come titolo di disciplina il primo termine di un nome che iniziava come una disciplina e produceva «Guard's Glare», «Garrote», «Noose», più voci doppie sotto la disciplina sbagliata (Martial Spirit e Vanguard Strike sotto Iron Heart). La regola nuova tiene intero il nome se siamo dentro un blocco già aperto e PCGen conosce il nome intero. I conti di MS-0471 erano gonfiati di 15 voci.
+- **Verifica:** `estrai_sottosistemi.py` rilanciato su cache: 204 voci, 200 con due fonti, 4 con una, 1 discordanza. Prova nuova rossa sul file dati vecchio e verde sul nuovo; `pytest test_sottosistemi_residui.py` 11 passati.
+- **Questioni aperte:** le 4 voci con una sola fonte sono due coppie di probabile stesso nome (Absolute Steel / Absolute Steel Stance; War Leader's Charge sotto Tiger Claw per dndtools e White Raven per PCGen): non si uniscono a mano senza il libro.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `scripts/tests/test_sottosistemi_residui.py`
+- **Solo qui:** il rapporto del regolista sul lotto 1 dava i conti sbagliati e non se ne è accorto; un controllo per nome contro PCGen sul file generato l'avrebbe visto. Lo stesso confronto vale per i lotti seguenti.
+
+### MS-0473 · 2026-12-05 · R-169: un misuratore automatico dei booklet esiste solo per la parte che si conta
+
+- **Data:** 2026-12-05
+- **PR:** #658
+- **ADR:** ADR-0187
+- **Nodo:** R-169
+- **Temi:** booklet impaginazione giudice vlm vedove orfane text-costs riempimento cieco typst
+- **Origine:** ADR-0187, scritto il 18/12 dopo la scelta di Jfs (la prima proposta in forma ADR sta in `RICERCA.md` §4, senza numero). Domanda di Jfs del 5/12: un misuratore dello standard editoriale dei booklet di stampa, come quello della prosa (R-168).
+- **Testo:** per la parte che si conta il repo ne ha già uno; per il giudizio (gerarchia, equilibrio, densità) esiste solo il metodo del giudice visione-linguaggio a coppie, e non si può ancora calibrare. I voti ciechi di Jfs sull'impaginazione, del 29/10, sono 8 coppie, e solo 4 hanno un esito netto: leggi-colore base 4, variante 0; interlinea 2 a 2. Con 8 coppie l'intervallo di Wilson di un giudice perfetto è 0,68-1 (8 su 8), quindi non si distingue da uno mediocre fortunato. Typst 0.15 ha `text.costs` a 100% per default, e `widow` e `orphan` a `0%` sono l'unico valore che le permette (documentazione di typst letta il 5/12): vedove e orfane sono quindi già impedite, e basta una guardia sul tema. Proposta: guardia su `text.costs`; giudice VLM in canale unstable con doppio ordine e maggioranza; prova a verità nota di 20 coppie (soglia 16 su 20) prima di chiedere tempo a Jfs; poi fascicolo cieco nuovo di almeno 40 coppie, e testing solo con limite basso di Wilson sopra 0,6.
+- **Verifica:** vedove e orfane 0 e 0 su SERATA v3 e VOLUME v1.4 dell'arco 07. Rilevatore provato su 8 PDF sintetici: con i costi di default 0 casi veri e 0 trovati; con `widow` e `orphan` a 0% 5 orfane e 12 vedove vere, tutte trovate, 0 falsi positivi (rifatto il 5/12 dalla copia nel repo). Riempimento della pagina: mediana 0,75 in tutti e due i booklet; pagine sotto il 40%: 20 su 180 (SERATA) e 45 su 291 (VOLUME). Trovati 37 segni `>` di blockquote non convertiti nei PDF (SERATA p. 12, VOLUME p. 37, 38 e 264), una sola pagina controllata a vista.
+- **Questioni aperte:** (1) Jfs ha scelto su card il 5/12 alle 12:03 UTC di votare il fascicolo cieco di 40 coppie dopo la prova a verità nota: la prova va fatta prima; (2) la guardia su `text.costs` non c'è; (3) `varianti_stampa.py` non sa fare una variante peggiorata di proposito, serve una variante di prova marcata; (4) i segni `>` vanno a un nodo a parte, perché sono un controllo di testo e non di impaginazione.
+- **Seguito del 18/12:** il giudice VLM (Qwen3-VL 8B, poi 27B) fallisce la prova a verità nota (13/20 diretto, 8/20 affiancate, bias di posizione); le misure fisse da sole danno ragione a Jfs in 13 coppie su 23 (κ 0,16). Il giudice diventa a tre strati: misure fisse come guardia, regole di leggibilità con fonte, voto cieco di Jfs. Nel fascicolo cieco 3 (22 coppie) la variante più leggibile vince 16 a 4, con 2 pari (Wilson 0,58-0,92). Jfs sceglie su card il default corpo 10,8 pt e box in tondo: pagine da 1.355 a 1.430 sui 23 manifest, volume d'arco da 294 a 316, fuori margine 181 = 181. Col corpo più grande la scheda di Terros oscillava sulla soglia dei riquadri lunghi e il volume d'arco non convergeva (soglia da 0,33 a 0,25), e il Treant di Adamantio si spezzava fra due pagine nel modo «qui» (ora su una pagina a una colonna si spezza solo oltre il 92% della colonna, con test). Il box in tondo resta a 10 pt: combinazione non votata. `parole_ripetute`, in prova, sale in 10 volumi.
+
+### MS-0474 · 2026-12-18 · R-291: le tabelle seguono gli AP, con una guardia di 12 cm
+
+- **Data:** 2026-12-18
+- **PR:** #951
+- **ADR:** ADR-0188
+- **Nodo:** R-291
+- **Temi:** booklet, impaginazione, tabelle, colonne, tema typst, AP, Burnt Offerings, Red Hand of Doom, guardia
+- **Origine:** Jfs, card del 18/12 «Quale regola per mettere le tabelle a tutta pagina?», scelta «Come gli AP, con guardia 12 cm» (l'opzione consigliata). Prima, il voto cieco del fascicolo R-169 (coppie 1 e 24); poi la richiesta di Jfs di ricavare dagli AP lo standard per le tabelle e di ridurre la distanza.
+- **Testo:** nella funzione `tabella` del tema: da quattro colonne in su a tutta pagina; da una a tre in colonna; in colonna oltre 12 cm (`TABELLA-INTERA-IN-COLONNA`) scavalca se a tutta pagina non supera 20 cm (`TABELLA-FLOAT-MAX`), altrimenti scorre in colonna. `<!-- tabella: larga|colonna -->` vince sempre; una pagina a una colonna non scavalca. Tolte `TABELLA-SOGLIA` (rapporto 1,8 della #169) e `TABELLA-COLONNE-LARGHE` (da tre colonne, di ADR-0185). Supera in parte ADR-0185. Scartate: la regola di Jfs alla lettera (59 tabelle in colonna sopra i 12 cm), «come gli AP» senza guardia, la regola di ADR-0185.
+- **Misura:** AP letti, campione piccolo (sei pagine a occhio per volume, `find_tables` di PyMuPDF legge male le tabelle trasposte): *Burnt Offerings*, 100 pp., nel corpo nessuna tabella dati, solo il sommario a tre colonne in mezza pagina; *Red Hand of Doom* pp. 7-117, 9 tabelle dati su 6 pagine, tutte in colonna (circa 37 % della pagina), 2-3 colonne, 2-14 righe, celle corte. Le nostre celle sono prosa (206 delle 208 tabelle da 2-3 colonne hanno una cella su più di 4 righe). Volume ARC07, 271 tabelle, 241 misurate in due colonne: a tutta pagina 214 prima e 128 dopo, in colonna 27 prima e 113 dopo, 86 cambiano, tutte da tutta pagina a colonna; pagine 325 → 322. `misura_stampa.py --tutti --check` esce 0 (22 booklet), `validate_booklets.py --stampa` esce 0 (22 compilati), 84 prove passate con pytest e con unittest.
+- **Questioni aperte:** (1) 10 tabelle, prima e dopo, restano in colonna e più alte di una colonna (oltre 25,6 cm): sono quelle oltre i 20 cm a tutta pagina, scorrono e si spezzano fra le colonne; la guardia non le risolve e i tagli sono di Jfs. (2) Il confronto prima di implementare prevedeva 155 a tutta pagina e 116 in colonna, il conto sul volume compilato è 128 e 113: la differenza non è spiegata. (3) Le contingenze (coppia 24) restano in colonna e si spezzano fra le due colonne dentro una riga: le rivede Jfs, insieme alle altre pagine rifatte. (4) Il confronto con gli AP vale fino a un certo punto: celle brevi da loro, in prosa da noi.
+
+### MS-0475 · 2026-12-18 · R-169: dove si legge il nuovo default dei booklet
+
+- **Data:** 2026-12-18
+- **PR:** #658
+- **ADR:** ADR-0187, ADR-0122
+- **Nodo:** R-169
+- **Temi:** booklet impaginazione corpo tema typst documentazione
+- **Origine:** la #658 ha cambiato il default del tema (corpo da 10,2 a 10,8 pt, box read-aloud in tondo) senza toccare ADR-0122, che dice ancora «10,2 pt», né il CHANGELOG della radice né `plans/INDEX.md`.
+- **Testo:** ADR-0122 porta una nota di superamento che rimanda ad ADR-0187 e lascia intatta la decisione del 10 novembre. Il CHANGELOG della radice ha la voce «Cambiato» con le misure della MS-0473 (pagine 1.355 → 1.430, fuori margine 181 = 181, pagine corte 5 → 6). `plans/INDEX.md` ha la riga di R-169 accanto a quella di R-168.
+- **Questioni aperte:** la guardia su `text.costs` (vedove e orfane) non c'è, e R-169 resta aperto per quella. Il box in tondo a 10 pt è una combinazione non votata.
+
+### MS-0476 · 2026-12-19 · R-221, terzo lotto: la magia delle ombre del Tome of Magic per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 magia-delle-ombre tome-of-magic dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[ombra]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 69 misteri con nome, categoria, percorso, livello e fonti: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. L'estrattore ha tre funzioni nuove (`misteri_dndtools`, `misteri_pcgen`, `unisci_misteri`): la prima legge `magic/shadowMagic/mysteries.html` di srd.dndtools.org, la seconda le voci «Shadow Mystery ~ Nome» di `tm_spells.lst` in PCGen. Il confronto fra le fonti dà 69 voci con due fonti, 0 con una, 0 presenti solo in PCGen, 0 discordanze. Il confronto ignora maiuscole e punteggiatura: 64 nomi combaciano uguali e 5 solo dopo la normalizzazione (PCGen scrive «Flesh Fails (Greater)» dove il sito scrive «Flesh Fails, Greater», e lo stesso per Life Fades, Shadow Evocation e Shadows Fade, più «Reflections of things to Come»); i 5 sono contati a parte nel toml, e la differenza è sulla chiave di PCGen (sul nome visibile ne differisce uno solo) (`nome_riscontrato_dopo_normalizzazione`). La voce «A Dummy Entry» di PCGen è un segnaposto e viene scartata. Il file ha solo nomi e numeri, nessuna descrizione di regola.
+- **Decisioni:** si tiene la stessa forma del lotto 1 (campo `fonti`, nessun testo di regola), così il verificatore potrà leggere le due tabelle allo stesso modo. Le manovre non sono state toccate: restano 204.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py -k ombra`: 5 passati. `misura_plugin_regole.py --check` esce 0 e non cambia. Il Bestiario non è toccato.
+- **Questioni aperte:** il confronto è solo per nome. PCGen non porta percorso né livello, quindi questi due dati vengono da una sola fonte, dndtools, e non hanno una verifica indipendente: chi li userà in una regola dovrà riscontrarli sul libro. Restano da fare truenaming, patto, incarnum e i poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0476 è libero su main al 19/12; chi fa il merge per secondo rinumera la voce e i rimandi nel CHANGELOG e nel piano.
+
+### MS-0477 · 2026-12-19 · R-221, quarto lotto: il patto del Tome of Magic per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 patto vestigi tome-of-magic dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[patto]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 51 vestigi con nome, livello, CD di legame, requisito e fonti. I livelli da 1 a 8 hanno 5, 5, 6, 10, 5, 9, 3 e 4 voci; i 4 epici (Amun-her Khepeshef, Gaia, Tkhaluuljin, Zuriel) non hanno CD di legame. L'estrattore ha tre funzioni nuove (`vestigi_dndtools`, `vestigi_pcgen`, `unisci_vestigi`): la prima legge `magic/pactMagic/vestiges.html` di srd.dndtools.org, la seconda le voci «Vestige ~ Nome» di `tm_abilities.lst` in PCGen. Il confronto dà 32 vestigi con due fonti che concordano su livello, CD e requisito, 0 discordanze, 0 presenti solo in PCGen. I 19 restanti hanno la sola dndtools, e il campo `fonti` lo dice: The Green Lady, Ahazu, Primus, Arete, i due Astaroth, Cabiri, Kas, Desharis, The Triad, Vanus, Zceryll, Ansitif, Abysm, Ashardalon e i 4 epici. I due Astaroth hanno lo stesso nome nella tabella e si distinguono dal titolo della scheda: «Astaroth, Diabolus of Baator» (CD 20, requisito sì) e «Astaroth, the Unjustly Fallen» (CD 22, requisito no). Nessuna descrizione di regola è copiata.
+- **Decisioni:** stessa forma dei lotti 1 e 3 (campo `fonti`, solo nomi e numeri). Un epico presente in PCGen conta come discordanza, perché PCGen non li porta; la CD vuota è ammessa solo per gli epici. Il verificatore indipendente ha trovato questi due difetti nel confronto, latenti e già corretti, con prove nuove su `unisci_vestigi`. Il regolista ha riletto i dati dalle fonti: 0 errori.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 29 passati, di cui 12 con `-k patto` (classi `SottosistemiResiduiPatto` e `ConfrontoVestigi`). `misura_plugin_regole.py --check` esce 0 e non cambia. [manovre] resta 204 e [ombra] 69. Il Bestiario non è toccato.
+- **Questioni aperte:** il libro non è nel repo. Un accordo fra dndtools e PCGen mostra che le due trascrizioni coincidono, non che la stampa dica lo stesso; i 19 vestigi a fonte unica non hanno nemmeno quel riscontro, e chi li userà in una regola dovrà guardare il libro. Restano da fare truenaming, incarnum e i poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0477 è libero su main al 19/12; chi fa il merge per secondo rinumera la voce e i rimandi nel CHANGELOG e nel piano.
+
+### MS-0478 · 2026-12-19 · R-221, quinto lotto: il truenaming del Tome of Magic per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 truenaming enunciati tome-of-magic dndtools sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[truename]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 65 enunciati con nome, lessico, livello e fonti. Evolving Mind ne ha 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Crafted Tool 10 (2 per livello da 1 a 5), Perfected Map 12 (3 per livello da 1 a 4). L'estrattore ha la funzione nuova `enunciati_dndtools`, che legge `magic/truenameMagic/utterances.html` di srd.dndtools.org. Ogni voce ha la sola dndtools, e il campo `fonti` lo dice. Il livello dell'elenco è riscontrato per nome con la scheda di dettaglio della stessa pagina: 65 su 65 senza differenze. È un controllo interno, non una seconda fonte. Nessuna descrizione di regola è copiata.
+- **Decisioni:** fonte unica dichiarata, come consente il criterio del nodo R-221 («o una sola dichiarata») con ADR-0126 D-D, perché PCGen non elenca gli enunciati e ha solo i privilegi di classe del Truenamer (Utterances, Speak unto the Masses). La pagina serve l'apostrofo dei possessivi come carattere di sostituzione; nei dati torna «'» per inferenza dal modello lettera, carattere, s, e riguarda tre nomi: Knight's Puissance, Archer's Eye e Knight's Puissance, Greater. «Master of the Four Winds» ha nella scheda della stessa pagina il titolo «Master the Four Winds»: si tiene il nome dell'elenco e la discordanza interna è dichiarata nella nota del toml. Il regolista ha riletto la pagina: 0 errori, conti tutti confermati. Il verificatore indipendente ha trovato 0 problemi gravi; i suoi rilievi minori (riscontro per nome, prove del parser, nota sull'apostrofo, Master of the Four Winds) sono risolti nel codice e nei test.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 36 passati, di cui 8 con `-k truename` (classe `SottosistemiResiduiTruename`). `misura_plugin_regole.py --check` esce 0 e non cambia. [manovre] resta 204, [ombra] 69, [patto] 51. Il Bestiario non è toccato.
+- **Questioni aperte:** il libro non è nel repo. I conti per lessico vengono dalla pagina: se il libro ne ha di più, la pagina è incompleta e la tabella con lei. Con la fonte unica, nome e livello non hanno un riscontro indipendente; chi li userà in una regola dovrà guardare il libro. Restano da fare l'incarnum e i poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0478 è libero su main al 19/12; chi fa il merge per secondo rinumera la voce e i rimandi nel CHANGELOG e nel piano.
+
+### MS-0479 · 2026-12-19 · R-221, correzione dopo il merge: la marca di fonte privata e un rilievo falso
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-221
+- **Temi:** r-221 marca private-source guida-marcature codex revisione tome-of-battle tome-of-magic sottosistemi
+- **Origine:** due rilievi inline del revisore automatico Codex sulla #954, arrivati dopo il merge; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** il primo rilievo (P1) era vero. Le tabelle [tob], [ombra], [patto] e [truename] di `sistemi/dnd35/dati/sottosistemi_residui.toml` vengono dal Tome of Battle e dal Tome of Magic, che non sono SRD, e non portavano la marca «[Private source — …]» che `docs/reference/GUIDA-MARCATURE.md` (riga 23) prescrive per i manuali fuori SRD. Il precedente è `gs.toml`, riga 5. Ora il toml e l'estrattore `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` scrivono in testa due righe di commento: «[Private source — Tome of Battle e Tome of Magic (D&D 3.5), solo nomi e numeri]», con la precisazione che vale per le quattro tabelle. Il secondo rilievo (P2) era falso: Codex scriveva che l'estrattore dà «Amun-herKhepeshef», ma dà «Amun-her Khepeshef». Riletto dal regolista e da un verificatore indipendente (review:bug-hunter), e la rigenerazione del toml è identica byte per byte a quella su disco.
+- **Decisioni:** la marca va nell'intestazione del file, come in `gs.toml`, e non in una riga per voce: il file è un'unica tabella di fonte dichiarata e le voci sono solo nome e numero. Niente numero di pagina, perché il dato per nome e livello viene da una pagina web e da PCGen, non da un'edizione stampata che qui si possa citare con una pagina. Il regolista non è stato chiamato: nessun dato cambia, solo una marca. Il P2 non porta a nessuna modifica del codice; la prova del dato giusto c'era già nei test del lotto 4.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 37 passati, uno in più dei 36 del lotto 5 (classe nuova `MarcaFuoriSrd`, che legge la testa del file prima di `[tob]` e controlla che ci siano la marca e le quattro tabelle). Dati invariati: [manovre] 204, [ombra] 69, [patto] 51, [truename] 65. `misura_plugin_regole.py --check` non cambia. Il Bestiario non è toccato.
+- **Questioni aperte:** nessuna nuova. R-221 resta al 67% (4 su 6): restano l'incarnum e i poteri psionici per nome. La marca dice che la fonte è privata, non che il dato sia stato riscontrato sul libro: il libro non c'è nel repo.
+- **Lezione:** il revisore automatico arriva dopo il merge, quando la PR è già chiusa e non compare più fra quelle da guardare. Prima di dare per chiuso un lotto, si leggono i commenti inline delle PR unite (`gh api repos/{o}/{r}/pulls/N/comments`) e si verifica ogni rilievo contro il codice e contro i dati: uno su due, qui, era sbagliato, e correggerlo a occhio avrebbe cambiato un dato giusto.
+- **Trovato nel repo:** `docs/reference/GUIDA-MARCATURE.md` · `sistemi/dnd35/dati/gs.toml` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `scripts/tests/test_sottosistemi_residui.py`
+
+### MS-0480 · 2026-12-19 · R-221, sesto lotto: i soulmeld del Magic of Incarnum per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 incarnum soulmeld magic-of-incarnum pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[incarnum]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti: Incarnate 47, Soulborn 32, Totemist 38. Ogni voce ha nome, classe e chakra (11 chakra distinte). Alcuni soulmeld hanno due chakra, e il Totemist ha in più la chakra del totem. L'estrattore ha la funzione nuova `soulmeld_pcgen`, che legge `magic_of_incarnum/moi_abilities.lst` di PCGen e tiene le sole voci base di tipo SpecialQuality.Soulmeld. Nessuna descrizione di regola è copiata.
+- **Decisioni:** fonte unica dichiarata, come consente il criterio del nodo R-221 con ADR-0126 D-D. srd.dndtools.org non ha un elenco dei soulmeld: le pagine delle classi di baseMoi non li elencano, e `powersMoi.html` ha solo quattro poteri psionici (Open Chakra Psionic, Soul Crystal, Incarnum Fusion e la lista PSION/WILDER e PSYCHIC WARRIOR), che sono materia del criterio sui poteri psionici per nome. Altri siti non hanno dato un secondo riscontro. Perimetro: le tre classi del libro; Necrocarnate, Totem Giant e le altre classi di prestigio o razze restano fuori. Le 301 varianti «(Feet)» e «(Unbound)» sono escluse, perché sono forme dello stesso soulmeld. Il token spurio TotemistChakraXyX di PCGen non è una chakra e si scarta. Il regolista ha riletto il .lst in modo indipendente: 117 voci su 117, 0 errori. Il verificatore indipendente (review:bug-hunter) ha trovato 0 problemi gravi.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 41 passati, di cui 5 con `-k incarnum` (classe `SottosistemiResiduiIncarnum`). `misura_plugin_regole.py --check` esce 0 e non cambia. [manovre] resta 204, [ombra] 69, [patto] 51, [truename] 65. Il Bestiario non è toccato.
+- **Questioni aperte:** il libro non è nel repo e non si sa se PCGen è completo, quindi un soulmeld mancante nel .lst manca anche nella tabella. Con la fonte unica, nome e chakra non hanno un riscontro indipendente: chi li userà in una regola dovrà guardare il libro. Essentia, legami e poteri non sono in tabella. Resta da fare il criterio dei poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** la #956 (MS-0479) è unita; questa voce segue con MS-0480. Il toml porta anche la marca «[Private source — Magic of Incarnum …]» per la tabella [incarnum], come la #956 ha fatto per i due Tome.
+
+### MS-0481 · 2026-12-19 · R-221, settimo lotto: i poteri psionici dell'SRD per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 poteri-psionici expanded-psionics-handbook dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa, ultimo criterio; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[poteri]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (livelli 1-6 con 34, 23, 16, 11, 5 e 5). Ogni voce ha nome, lista, livello e fonti; nessuna descrizione e nessun costo in punti. L'estrattore ha tre funzioni nuove: `poteri_dndtools` (da `magic/psionics/powers/powersAllCore.html`, liste per livello), `poteri_pcgen` (da `expanded_psionics_handbook/xph_spells.lst`, campo CLASSES incondizionato, dove Wilder vale la lista Psion/Wilder) e `unisci_poteri`. La classe di test è `SottosistemiResiduiPoteri`.
+- **Decisioni:** due fonti per tutti e 255, come chiede ADR-0126 D-D. Il confronto è per nome normalizzato: 0 discordanze di livello o di lista, 0 voci solo in PCGen. Due nomi differiscono dopo la normalizzazione, «Déjà Vu» contro «Deja Vu» e «Insanity» contro «Insanity, Psionic», e si tiene il nome dell'SRD (conto in `nome_riscontrato_dopo_normalizzazione`). Perimetro: restano fuori i poteri di disciplina del Psion (88 voci PCGen con condizione PREVARGTEQ) e quelli dei manuali oltre l'Expanded Psionics Handbook (Complete Psionic, Storm Front e altri), dichiarati in `[[non_coperti]]` come `poteri_psionici_oltre_eph`. Il Psion usa la lista Psion/Wilder: in PCGen ogni Psion incondizionato ha il Wilder gemello allo stesso livello. Il regolista ha trovato 255 su 255 su dndtools con 0 discordanze. Un suo rilievo rosso sulle 11 voci Psychic Warrior era un falso positivo: nella riga PCGen il campo `CLASSES:Psychic Warrior=N` è separato da quello `Psion=N[PREVARGTEQ…]` ed è incondizionato; la dimostrazione è stata confermata dal verificatore. Il verificatore (review:bug-hunter) ha dato 0 problemi gravi e ha trovato un difetto latente: un campo con pipe e condizione veniva scartato per intero. Ora si scarta la singola parte, con un test nuovo.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 51 passati, di cui 8 con `-k poteri`. Il rilievo P2 di Codex sulla #958 era vero: `soulmeld_pcgen` ora ferma l'estrattore se i conti per classe non sono 47, 32 e 38, con un test. `misura_plugin_regole.py --check` esce 0. [tob] 204, [ombra] 69, [patto] 51, [truename] 65 e [incarnum] 117 invariate; la rigenerazione del toml è identica byte per byte. Il Bestiario non è toccato.
+- **Questioni aperte:** il libro non è nel repo: due fonti concordi non provano la stampa, e un potere assente da entrambe manca anche in tabella. I poteri di disciplina del Psion e quelli dei manuali successivi restano senza dati. I punti potere non sono in tabella, quindi chi vorrà un costo dovrà cercarlo a parte. Con questo lotto R-221 ha 6 criteri su 6; la chiusura del nodo, col suo «Visto», spetta al merge.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.

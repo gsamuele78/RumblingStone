@@ -162,15 +162,129 @@
 #let VARIANTE = (
   // l'interlinea del testo, come `leading` di Typst: 0.62em dà 1,30 volte il corpo
   interlinea: sys.inputs.at("interlinea", default: "0.62em"),
-  // «riquadro»: il box sul fondo colorato; «colore»: corsivo colorato nel testo,
-  // senza riquadro, come fanno WotC e Paizo
-  leggi: sys.inputs.at("leggi", default: "riquadro"),
+  // «tondo» (il default dal 18/12, voto cieco di Jfs nel fascicolo 3 di R-169):
+  // il box sul fondo colorato col testo in tondo a 10 pt, perché il corsivo
+  // regge l'enfasi, non un brano intero letto ad alta voce; «riquadro»: lo
+  // stesso box in corsivo a 9,4 pt, il libro fino al 18/12; «colore»: corsivo
+  // colorato nel testo, senza riquadro, come fanno WotC e Paizo
+  leggi: sys.inputs.at("leggi", default: "tondo"),
+  // Le varianti plausibili del fascicolo cieco di R-169, tutte scelte che un
+  // manuale stampato fa davvero; il default è il libro di sempre.
+  // «ampi»: la gabbia più stretta, con margini vicini a quelli delle AP Paizo
+  margini: sys.inputs.at("margini", default: "base"),
+  // il corpo del testo su A4, per esempio «9.6pt»; «base» tiene 10,8 pt (dal
+  // 18/12, voto cieco di Jfs; prima 10,2: occhio 1,61 mm contro 1,52, R-169)
+  corpo: sys.inputs.at("corpo", default: "base"),
+  // «grandi»: titoli di un gradino più grandi; «ariosi»: più spazio sopra e sotto
+  titoli: sys.inputs.at("titoli", default: "base"),
+  // «si»: testo a bandiera, non giustificato
+  bandiera: sys.inputs.at("bandiera", default: "no"),
+  // «no»: paragrafi senza rientro, separati da uno spazio
+  rientro: sys.inputs.at("rientro", default: "si"),
+  // Solo per la prova a verità nota del giudice d'impaginazione (R-169): una
+  // pagina peggiorata di proposito, che nessun libro vero usa. «margini»: gabbia
+  // quasi al bordo; «titoli»: titoli al corpo del testo, senza colore né peso;
+  // «riquadro»: il box da leggere senza fondo né filetto, confuso col testo.
+  // `varianti_stampa.py --prova` è l'unico che la passa.
+  prova: sys.inputs.at("prova", default: "nessuna"),
+  // il fregio del margine esterno (vedi `fregio-margine`): «destra» solo sulle
+  // pagine destre, come Paizo; «entrambe» anche a sinistra, come Wizards;
+  // «nessuno» è il libro di prima
+  fregio: sys.inputs.at("fregio", default: "destra"),
 )
 #let inchiostroLeggi = rgb("#5b3417")
 
+// Il fregio del margine esterno: la linguetta che dice dove sei prima che si
+// legga una riga. La misura sugli AP (2026-12-18, plans/esperimenti/fregio-margine-2026-12-18/):
+// Paizo (*Burnt Offerings*) ha sulle sole pagine destre una linguetta piena nell'angolo in
+// alto del margine esterno, 31 x 45 pt su 603 x 783, di un colore per sezione
+// del libro (marrone avventura, azzurro Sandpoint, rosso Thassilon), e il nome
+// della sezione nella testatina; Wizards (*Red Hand of Doom*) ha su tutte le
+// pagine, a destra e a sinistra, un'etichetta ruotata «PART I / THE WITCHWOOD»
+// nel margine esterno a un quinto dell'altezza. Questa unisce le due: la
+// linguetta parte dall'angolo in alto, porta il nome della sezione ruotato e
+// sotto il numero del capitolo in cifre arabe (1, 2, 3…) in un medaglione; il colore cambia a ogni
+// capitolo.
+//
+// Sta TUTTA nel margine esterno e dentro l'area che una stampante di casa
+// riesce a stampare (5 mm dal bordo), quindi non cambia lo spazio del testo.
+#let _fregio-colori = (rosso, seppia, rgb("#3b5a3a"), rgb("#2d4a62"), rgb("#55375c"))
+#let _fregio-romano = regex("^([IVXL]+)\s*[·.\-–—]\s*")
+#let fregio-margine(titolo: "", capitolo: "") = context {
+  let pag = here().page()
+  if pag == 1 or VARIANTE.fregio == "nessuno" { return }
+  // con rilegatura a sinistra le pagine dispari sono le destre
+  let destra = calc.odd(pag)
+  if not destra and VARIANTE.fregio != "entrambe" { return }
+  let qui = query(selector(heading.where(level: 1, outlined: true)).before(here()))
+  let n = qui.len()
+  let romano = ""
+  if n > 0 {
+    let m = to-string(qui.last().body).match(_fregio-romano)
+    if m != none { romano = m.captures.at(0) }
+  }
+  // il colore segue il NUMERO del capitolo (I, II, ...), non la posizione fra
+  // i titoli: un titolo di livello 1 senza numero non sposta la tavolozza
+  let valori = (I: 1, V: 5, X: 10, L: 50)
+  let numero = 0
+  let prec = 0
+  for c in romano.rev().clusters() {
+    let v = valori.at(c, default: 0)
+    if v < prec { numero -= v } else { numero += v; prec = v }
+  }
+  let colore = if numero == 0 { seppia } else { _fregio-colori.at(calc.rem(numero - 1, _fregio-colori.len())) }
+  let W = 19pt            // larghezza della linguetta
+  let sbalzo = 0.5cm      // dal bordo: dentro l'area stampabile
+  let H = page.height * 0.36
+  let etichetta = upper(if titolo != "" { titolo } else { capitolo })
+  let giro = if destra { 90deg } else { -90deg }
+  let dx = if destra { -sbalzo } else { sbalzo }
+  // decorazione: un artefatto, fuori dall'albero dei tag (PDF/UA-1)
+  pdf.artifact(place(top + (if destra { right } else { left }), dx: dx, dy: 0pt)[
+    #block(width: W, height: H, fill: colore, radius: (bottom-left: 2pt, bottom-right: 2pt), clip: true)[
+      #set text(font: TITOLI, fill: avorio, weight: 600, hyphenate: false)
+      // 7 pt come minimo (misura_stampa: nessun testo sotto 7 pt): se il nome
+      // della sezione non ci sta si accorcia, non si rimpicciolisce
+      #let provo(t) = text(size: 7pt, tracking: 0.9pt)[#t]
+      #let disponibile = H - 10pt - if numero > 0 { 24pt } else { 0pt }
+      #let testo = {
+        let t = etichetta
+        if measure(provo(t)).width > disponibile {
+          let parole = t.split(" ")
+          while parole.len() > 1 and measure(provo(parole.join(" ") + "…")).width > disponibile {
+            parole = parole.slice(0, parole.len() - 1)
+          }
+          t = parole.join(" ") + "…"
+        }
+        t
+      }
+      #align(center + top)[
+        #v(7pt)
+        #rotate(giro, reflow: true)[#box(width: disponibile)[#align(if destra { left } else { right })[#provo(testo)]]]
+      ]
+    ]
+    #if numero > 0 {
+      place(top + center, dy: H - 20pt)[
+        #box(fill: avorio, stroke: 1pt + colore, radius: 8pt, inset: (x: 3pt, y: 2pt))[
+          #text(font: TITOLI, size: 7pt, weight: 700, fill: colore, tracking: 0pt)[#numero]
+        ]
+      ]
+    }
+  ])
+}
+
+
 // Read-aloud: il testo che si legge ad alta voce al tavolo.
 // Il segnaposto <leggi> dice in che pagine stanno i box (scripts/varianti_stampa.py).
-#let leggi(body) = [#metadata("leggi") <leggi>] + if VARIANTE.leggi == "colore" {
+#let leggi(body) = [#metadata("leggi") <leggi>] + if VARIANTE.prova == "riquadro" {
+  block(width: 100%, breakable: true, text(size: 10.2pt)[#body])
+} else if VARIANTE.leggi == "tondo" {
+  block(
+    width: 100%, fill: boxLeggi, inset: (x: 9pt, y: 8pt), radius: 2pt,
+    stroke: (left: 2pt + seppia),
+    breakable: true,
+  )[#text(size: 10pt, fill: inchiostro)[#body]]
+} else if VARIANTE.leggi == "colore" {
   block(width: 100%, inset: (left: 0.6em), above: 0.9em, below: 0.9em, breakable: true,
     text(style: "italic", size: 9.8pt, fill: inchiostroLeggi)[#body])
 } else {
@@ -356,20 +470,31 @@
 // Chi decide:
 // - `larga: true` / `false`: l'autore, con `<!-- tabella: larga -->` o
 //   `<!-- tabella: colonna -->` sopra la tabella nel master;
-// - `auto`: la misura. Da quattro colonne in su scavalca sempre; sotto,
-//   scavalca se in colonna diventa più alta di `TABELLA-SOGLIA` volte quanto
-//   sarebbe a tutta pagina. Misurato sui tre volumi della #169: 125 tabelle in
-//   colonna, e 100 erano alte il doppio o quasi, cioè andavano a capo in ogni
-//   cella.
-// - una tabella da due o tre colonne più alta di `TABELLA-FLOAT-MAX` a tutta
-//   pagina resta in colonna, dove scorre: un float non si spezza. Da quattro
-//   colonne in su scavalca comunque, perché in colonna le celle si
-//   sovrappongono (l'Abbazia, pagina 26, provato il 2026-09-25); oltre le 30
-//   righe l'esportatore la manda su una pagina A4.
+// - `auto`: la misura. Da quattro colonne in su scavalca sempre, perché in
+//   colonna le celle si sovrappongono (l'Abbazia, pagina 26, provato il
+//   2026-09-25). Da una a tre colonne resta in colonna, come le tabelle dei
+//   volumi di Burnt Offerings e Red Hand of Doom, salvo la guardia dell'altezza
+//   sotto. Oltre le 30 righe l'esportatore la manda su una pagina A4.
+// - una tabella da una a tre colonne più alta di `TABELLA-INTERA-IN-COLONNA` in
+//   colonna scavalca, se a tutta pagina ci sta come float (non oltre
+//   `TABELLA-FLOAT-MAX`): in una colonna non ci sta senza spezzarsi. Oltre
+//   `TABELLA-FLOAT-MAX` a tutta pagina scorre in colonna, perché un float non si
+//   spezza.
 // `pagina`: la tabella sta già su un foglio a una colonna, e lì non scavalca
 // niente (l'indice delle 48 aree dell'Abbazia si stampava sopra se stesso).
-#let TABELLA-SOGLIA = 1.8
+// Origine della regola (ADR-0185 superata in parte, card di Jfs del 18/12 «Come
+// gli AP, con guardia 12 cm»): le tabelle larghe stanno in colonna come negli AP
+// (Burnt Offerings, Red Hand of Doom), e scavalcano solo se in colonna sono
+// alte più di 12 cm. Non scavalcano più da tre colonne in su, né per rapporto.
 #let TABELLA-FLOAT-MAX = 20cm
+// Una tabella in colonna più alta di questo non ci sta in una colonna A4 senza
+// spezzarsi fra le due colonne (una colonna è alta circa 24 cm, e un titolo e
+// un po' di testo le stanno sopra): una tabella a metà colonna e a metà nella
+// vicina non si legge (Jfs, voto cieco 18/12, coppie 1 e 24). Sopra questa
+// altezza, se a tutta pagina è un float che ci sta, scavalca. Un blocco che non
+// si spezza (`breakable: false`) fu provato e scartato: dietro una catena di
+// titoli sticky esce dalla pagina (Giardino di Sale e Calce, p. 37).
+#let TABELLA-INTERA-IN-COLONNA = 12cm
 #let TABELLA-COLONNA = 8.1cm
 #let TABELLA-PAGINA = 17.5cm
 // `sezione`: il titolo della sezione in cui la tabella è citata. Un float sale
@@ -399,24 +524,41 @@
   // Skullcrusher Vecchio finiva 3 righe dentro il float in fondo (Notte e
   // Alba p. 114, Resurrezione p. 128; validate_corredo, 98 difetti).
   let dove = top
-  let scavalca = place(dove, float: true, scope: "parent", clearance: 18pt, block(width: 100%)[
+  let dentro = [
     #if sezione != none [
       #text(font: TITOLI, size: 7.5pt, fill: seppia, tracking: 0.3pt)[#upper(sezione)]
       #v(-4pt)
     ]
     #griglia
-  ])
+  ]
+  let scavalca = place(dove, float: true, scope: "parent", clearance: 18pt, block(width: 100%, dentro))
+  // Un float non si spezza: una tabella che scavalca ma è più alta della
+  // pagina utile esce dal margine in fondo. Succedeva a corpo o interlinea
+  // maggiori (R-169, fascicolo cieco 3: la tabella delle tattiche round per
+  // round di Zog'tar, ARC07, 6 righe sotto il bordo). Allora va su una pagina
+  // a una colonna, dove scorre, come quelle oltre le 30 righe.
+  // Si misura il float com'è, con la riga della sezione, contro l'altezza
+  // utile (la pagina meno i margini, come in `appendice-creature`): la tabella
+  // delle tattiche di Zog'tar nella base ci sta con 1,5 pt di avanzo, e resta
+  // dov'è. Nella base cambia una tabella sola, quella forzata larga di «Dove
+  // sono i PG all'alba» (cap. VI), che sforava di 8 pt nel margine in fondo:
+  // ora va su una pagina sua, e il volume passa da 293 a 294 pagine.
+  let su-pagina = page(columns: 1, block(width: 100%, breakable: true, dentro))
+  let alto-float() = measure(block(width: TABELLA-PAGINA, dentro)).height
+  let utile() = page.height - if page.width < 16cm { 2.9cm } else { 4.1cm }
+  let troppo-alta() = alto-float() > utile()
   if pagina or larga == false { corpo }
-  else if larga == true { context if page.columns < 2 { corpo } else { scavalca } }
+  else if larga == true { context if page.columns < 2 { corpo }
+    else { if troppo-alta() { su-pagina } else { scavalca } } }
   else {
     context {
       // una pagina a una colonna (A5, appendici A4) non ha niente da scavalcare
       if page.columns < 2 { return corpo }
       let alta = measure(griglia, width: TABELLA-PAGINA).height
       let stretta = measure(griglia, width: TABELLA-COLONNA).height
-      if n >= 4 { scavalca }
+      if n >= 4 { if troppo-alta() { su-pagina } else { scavalca } }
       else if alta > TABELLA-FLOAT-MAX { corpo }
-      else if stretta > TABELLA-SOGLIA * alta { scavalca }
+      else if stretta > TABELLA-INTERA-IN-COLONNA { scavalca }
       else { corpo }
     }
   }
@@ -674,15 +816,23 @@
       // Se non entra nello spazio che resta nella colonna, va a capo colonna
       // da sé: sotto un float Typst 0.15 sbaglia lo spazio che resta, e un
       // blocco che non si spezza finirebbe sopra il piede.
-      if (modo != "entrambe" and modo != "prima-volta") or larga {
-        let corpo = intero(tattiche, spezzabile: true)
-        if larga { place(top, float: true, scope: "parent", clearance: 10pt, corpo) } else { corpo }
-        return
-      }
       let a5 = page.width < 16cm
       let larghezza = if page.columns > 1 { TABELLA-COLONNA } else { page.width - if a5 { 2.6cm } else { 3.5cm } }
       let colonna = page.height - if a5 { 2.9cm } else { 4.1cm }
       let fondo-col = page.height - if a5 { 1.4cm } else { 2.0cm }
+      if (modo != "entrambe" and modo != "prima-volta") or larga {
+        // Su una pagina a una colonna la scheda che sta in una pagina non si
+        // spezza nemmeno con «qui»: col corpo a 10,8 il Treant di Adamantio
+        // nella scheda di Hella (volume dei giocatori della serata) cominciava
+        // in fondo a p. 11 e finiva a p. 12 (R-169). È la regola già usata
+        // sotto per «entrambe», che converge.
+        let spezza = if page.columns < 2 and not larga {
+          measure(intero(tattiche, spezzabile: false), width: larghezza).height >= colonna * 0.92
+        } else { true }
+        let corpo = intero(tattiche, spezzabile: spezza)
+        if larga { place(top, float: true, scope: "parent", clearance: 10pt, corpo) } else { corpo }
+        return
+      }
       let alto = measure(intero(tattiche, spezzabile: false), width: larghezza).height
       // Su una pagina a una colonna (l'appendice A4 delle statistiche) non
       // c'è una colonna accanto né una pagina girata da evitare: il riquadro
@@ -742,7 +892,12 @@
           let due = page.columns > 1 and alto < colonna * 1.9
           if due and destra { colbreak() }
           else if due and alto > qui + colonna - 12pt { colbreak(); colbreak() }
-          else if qui < colonna * 0.33 and destra { colbreak() }
+          // Un quarto di colonna, non un terzo: con il corpo a 10,8 la scheda
+          // di Terros (DEF-1, Scena 8) cadeva a 239,4 pt dalla soglia di
+          // 239,5, e a ogni giro andava a capo e tornava indietro: il volume
+          // d'arco non convergeva più (R-169). Sotto un quarto resta davvero
+          // poco più del titolo.
+          else if qui < colonna * 0.25 and destra { colbreak() }
           intero(tattiche, spezzabile: true)
         }
       }
@@ -901,7 +1056,9 @@
     paper: if a5 { "a5" } else { "a4" },
     // Margini SPECULARI: rilegato o pinzato, il margine interno finisce nella
     // piega. `inside`/`outside` è ciò che distingue un libro da una risma.
-    margin: if a5 { (inside: 1.5cm, outside: 1.1cm, top: 1.5cm, bottom: 1.4cm) }
+    margin: if VARIANTE.prova == "margini" { (inside: 0.45cm, outside: 0.4cm, top: 1.1cm, bottom: 0.9cm) }
+            else if VARIANTE.margini == "ampi" and not a5 { (inside: 2.4cm, outside: 1.9cm, top: 2.4cm, bottom: 2.3cm) }
+            else if a5 { (inside: 1.5cm, outside: 1.1cm, top: 1.5cm, bottom: 1.4cm) }
             else { (inside: 2.0cm, outside: 1.5cm, top: 2.1cm, bottom: 2.0cm) },
     binding: left,
     fill: fondo,
@@ -923,10 +1080,14 @@
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
     },
+    // Il fregio del margine esterno: vedi `fregio-margine`. Sta nel margine,
+    // fuori dall'area del testo: non toglie una riga.
+    foreground: fregio-margine(titolo: titolo, capitolo: capitolo),
   )
-  set text(font: SERIF, size: if a5 { 9.6pt } else { 10.2pt },
+  set text(font: SERIF, size: if VARIANTE.corpo != "base" and not a5 { eval(VARIANTE.corpo) } else if a5 { 9.6pt } else { 10.8pt },
            fill: inchiostro, lang: "it")
-  set par(justify: true, leading: eval(VARIANTE.interlinea), first-line-indent: 1.1em)
+  set par(justify: VARIANTE.bandiera != "si", leading: eval(VARIANTE.interlinea), first-line-indent: 1.1em)
+  set par(first-line-indent: 0pt, spacing: 0.9em) if VARIANTE.rientro == "no"
 
   // Il § nei TITOLI diventa un numero dentro un medaglione — la stessa cornice
   // circolare dei fregi di capitolo, così il libro ha un segno solo invece di
@@ -951,15 +1112,17 @@
     // export_booklet_typst.titoli_annidati, ADR-0145) e la pagina resta uguale.
     // I titoli con `level` esplicito (capitolo, carta, scheda) portano già la
     // loro forma nel corpo.
+    if VARIANTE.prova == "titoli" { return text(size: 10.2pt)[#it.body] }
     let livello = if etichetta == <come-2> { 2 } else if etichetta == <come-3> { 3 } else if etichetta == <come-4> { 4 } else { it.depth }
     set text(font: TITOLI, fill: if livello == 1 { rosso } else { seppia })
-    if livello == 1 { text(size: 15pt, weight: 600)[#it.body] }
+    let grandi = VARIANTE.titoli == "grandi"
+    if livello == 1 { text(size: if grandi { 18pt } else { 15pt }, weight: 600)[#it.body] }
     else {
       // «§3 · Titolo» → medaglione(3) + Titolo. Se il titolo non comincia con
       // un §, resta esattamente com'è.
       let grezzo = to-string(it.body)
       let m = grezzo.match(regex("^§\s*([0-9]+(?:[-–][a-z]+)?)\s*(?:·|-|—)?\s*(.*)$"))
-      let dim = if livello == 2 { 11.5pt } else { 10pt }
+      let dim = if livello == 2 { if grandi { 13.5pt } else { 11.5pt } } else { if grandi { 11.5pt } else { 10pt } }
       if m != none {
         text(size: dim, weight: 600)[#medaglione(m.captures.at(0))~#m.captures.at(1)]
       } else {
@@ -967,6 +1130,12 @@
       }
     }
   }
+  // «ariosi» (fascicolo cieco di R-169): più aria sopra e sotto il titolo. La
+  // regola sopra disegna il titolo come testo, e il `set block` non lo
+  // raggiunge (misurato: stessa posizione con e senza): serve un blocco suo.
+  show heading: it => if VARIANTE.titoli == "ariosi" {
+    block(above: 1.9em, below: 0.9em, sticky: true, it)
+  } else { it }
   show strong: set text(fill: rgb("#4a2c12"), weight: 600)
   show raw: set text(font: MONO, size: 9pt)
   // Un percorso in `codice` è una parola sola: senza punti di rottura esce
