@@ -1920,6 +1920,18 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] una tabella da tre colonne bassa resta in colonna, una da due o tre colonne in colonna più alta di 12 cm scavalca, e il tema di main fallisce questi test · `python3 -m pytest -q scripts/tests/test_booklets.py scripts/tests/test_tabella_colonna.py`
     - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
+- [ ] **R-292** Regole lato DM complete: condizioni, modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi, tratti, domini, mitico ed epico
+  - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0
+  - Chiusura: ciascuna categoria dell'audit senza dati entra nei plugin come nomi e numeri, con la fonte, in una PR per lotto e nell'ordine dell'audit. Lotto 1 condizioni (3.5: 38, PF1e: 34); poi modelli 3.5 (11), trappole (103 e 47), veleni e malattie, mostri e PNG PF1e (157 senza voce), ambienti e pericoli, archetipi, tratti, domini, incantesimi mitici ed epico; per il 3.5 oltre l'SRD, i manuali misurati sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
+  - Lotto 1 (2026-12-20): condizioni in `sistemi/dnd35/dati/condizioni.toml` (38, tutte le voci di «Conditions» dell'SRD) e `sistemi/pf1e/dati/condizioni.toml` (34, tutte quelle del Core Rulebook del PRD), solo nome e numeri (attacco, CA, TS, prove, caratteristiche, velocità, azioni), capacità `regole.condizioni` nel catalogo; le discordanze 3.5/PF1e sono nell'intestazione del file PF1e (blinded, exhausted, grappled, pinned).
+  - Misura: prima, 0 condizioni nei dati (`grep fatigued sistemi` senza risultati); dopo, 38 e 34; `python3 scripts/sistemi.py --check` esce 0; il Bestiario non è toccato (violazioni e non verificabili invariati, 0 e 97).
+  - Criteri:
+    - [x] le condizioni di 3.5 e PF1e hanno i loro dati, i nomi coincidono con l'SRD e un test · `python3 -m pytest -q scripts/tests/test_condizioni.py`
+    - [ ] i modelli 3.5 si applicano e si disfanno come quelli PF1e · `python3 -m pytest -q scripts/tests/test_modelli_35.py`
+    - [ ] trappole, veleni e malattie hanno i loro dati · `python3 -m pytest -q scripts/tests/test_trappole_veleni.py`
+    - [ ] i mostri e i PNG senza voce entrano nei dati base · `python3 -m pytest -q scripts/tests/test_creature_mancanti.py`
+    - [ ] ambienti e pericoli, archetipi, tratti, domini e mitico hanno i loro dati · `python3 -m pytest -q scripts/tests/test_regole_dm_resto.py`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.
