@@ -92,7 +92,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-20 | PIANO-RIPRESA (R-296) | Quando una milestone è pronta, `milestone.yml` apre da solo la PR di rilascio i… | 🟡 Scelta di Jfs su card «Sì, PR in bozza»; ADR-0191. Release-please e changesets valutati e non adottati (Conventional Commits, CHANGELOG scritto a mano). Prov… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 3: le trappole dell'SRD 3.5 (103) e del PRD PF1e (57) nei plugin co… | 🟡 Lotto 3 di 8: seguono veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora le trappole. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 2: i 11 modelli dell'SRD 3.5 nei plugin come nomi e numeri (GS per… | 🟡 Lotto 2 di 8: seguono trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento chiama ancora i conti. |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-169, la guardia su `text.costs`: `misura_stampa.py --costi` ferma `widow` e… | 🟡 Criteri 5 su 5; il [x] attende il Visto della #965. Passa oggi (nessun `text.costs` nel tema); con `#set text(costs: (widow: 0%))` esce 1. Test nuovi 20 verd… |
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-169, la guardia su `text.costs`: `misura_stampa.py --costi` ferma `widow` e… | ✅ Criteri 5 su 5; [x] col Visto della #976 (nodo chiuso, MS-0493). Passa oggi (nessun `text.costs` nel tema); con `#set text(costs: (widow: 0%))` esce 1. Test… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 1: le condizioni di 3.5 (38) e PF1e (34) nei plugin come nomi e num… | 🟡 Lotto 1 di 8: seguono modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessun codice legge ancora i dati. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-184, ogni PR ha la sua milestone (ADR-0190) | Su richiesta di Jfs ogni PR, unita o aperta, ha una milestone di GitHub: unita prima del 23/10 `v1.0.0` (milestone nuova, chiusa), fino al 5/12 `v1.1.0`, dopo… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-295: ARCHITETTURA.md in pari con gli ADR 0174-0188 | ADR citati nella mappa da 1 su 14 a 14 su 14; diagrammi da 33 a 36 (§10.7, §14.3, §19.4); README e indice dicono 36; `documentazione_allineata.py --attiva` da… |
@@ -102,7 +102,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 492 voci, l'ultima MS-0492 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 493 voci, l'ultima MS-0493 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
