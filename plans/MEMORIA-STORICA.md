@@ -5961,3 +5961,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** prova a secco in `/mnt/project-files/milestone-pr-2026-12-20/prova-a-secco.tsv` (966 PR lette, 594 da assegnare, poi 143 per contenuto o per data), poi PATCH a lotti. `pytest scripts/tests/test_milestone_pr.py`: 11 passati.
 - **Questioni aperte:** la scelta per contenuto è un'approssimazione di percorsi, e una correzione è un PATCH; il workflow è nuovo e non ha ancora girato su una PR vera.
 - **Solo qui:** l'elenco completo è in `/mnt/project-files/milestone-pr-2026-12-20/elenco-per-jfs.tsv`.
+
+### MS-0491 · 2026-12-20 · R-184, correzione: il workflow milestone-pr passa a pull_request
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0190
+- **Nodo:** R-184
+- **Temi:** r-184 milestone-pr workflow startup-failure pull-request-target
+- **Origine:** riga del 2026-12-20 in `plans/CHANGELOG.md`; la #971 è stata unita alle 19:55 UTC e la corsa del workflow nuovo è finita in `startup_failure`.
+- **Testo:** il workflow `milestone-pr.yml` della #971 girava su `pull_request_target`. Le due corse del 20/12 (chiusura della #971 alle 19:55:22 e modifica del suo corpo alle 19:56:01) sono finite in `startup_failure`, e il container non legge i log delle Actions (l'API risponde 403 dal proxy). Passa a `pull_request`, che gira dal ramo e quindi si prova sulla PR della correzione.
+- **Decisioni:** `pull_request` al posto di `pull_request_target`: i rami del progetto sono nel repo e il token scrive; una PR da fork non avrebbe la milestone dal workflow ma da `milestone_pr.py --pr N` a mano.
+- **Verifica:** la corsa sulla PR della correzione dice se il difetto era l'evento; non eseguita al momento della scrittura.
+- **Questioni aperte:** la causa di `startup_failure` non è letta, solo ipotizzata dal cambio di evento.
+- **Solo qui:** niente.
+
