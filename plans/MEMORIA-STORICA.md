@@ -5876,3 +5876,19 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nessuno strumento chiama ancora i conti; applicare un modello a una scheda resta da fare.
 - **Trovato nel repo:** `sistemi/dnd35/dati/modelli.toml` · `scripts/dmcore/modelli_35.py` · `scripts/tests/test_modelli_35.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0485 · 2026-12-20 · R-292, terzo lotto: le trappole di 3.5 e PF1e come numeri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 trappole srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: trappole 0 su 103 (3.5) e 0 su 47 (PF1e); seguito dei lotti 1 e 2 (MS-0482, MS-0484).
+- **Testo:** `sistemi/dnd35/dati/trappole.toml` (103 trappole dell'SRD) e `sistemi/pf1e/dati/trappole.toml` (57, dalla tabella trap_details di tutti i libri del PRD, più delle 47 dell'audit che contava solo il Core), solo nome e numeri, generati da `plans/esperimenti/r292-trappole/estrai_trappole.py` (`--scrivi`, `--check`). Capacità `regole.trappole`.
+- **Decisioni:** in 3.5 lo stesso nome compare a GS diversi, quindi l'unicità è su (nome, GS). Niente descrizioni, come per i lotti precedenti.
+- **Verifica:** `pytest scripts/tests/test_trappole.py` con la cache dell'SRD e del PRD; con i test dei plugin, del riferimento e della copertura CI, 122 passati e 2 saltati.
+- **Questioni aperte:** nessuno strumento legge ancora le trappole; la cifra 57 contro 47 dell'audit viene dal contare tutti i libri.
+- **Trovato nel repo:** `sistemi/dnd35/dati/trappole.toml` · `sistemi/pf1e/dati/trappole.toml` · `plans/esperimenti/r292-trappole/estrai_trappole.py` · `scripts/tests/test_trappole.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
