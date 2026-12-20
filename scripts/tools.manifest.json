@@ -3069,7 +3069,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "errore del sottocomando",
+        "1": "errore del sottocomando; per doctor, almeno un avviso (con --ci non fallisce)",
         "2": "errore uso"
       },
       "determinism": {
