@@ -5833,3 +5833,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il libro non è nel repo: due fonti concordi non provano la stampa, e un potere assente da entrambe manca anche in tabella. I poteri di disciplina del Psion e quelli dei manuali successivi restano senza dati. I punti potere non sono in tabella, quindi chi vorrà un costo dovrà cercarlo a parte. Con questo lotto R-221 ha 6 criteri su 6; la chiusura del nodo, col suo «Visto», spetta al merge.
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
+
+### MS-0482 · 2026-12-20 · R-169: la guardia su `text.costs` per vedove e orfane
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0187
+- **Nodo:** R-169
+- **Temi:** r-169 booklet impaginazione typst vedove orfane guardia misura-stampa
+- **Origine:** ultimo criterio aperto di R-169; la ricerca del 5/12 aveva misurato 0 vedove e 0 orfane sui due booklet dell'arco 07 e lasciato da fare la guardia.
+- **Testo:** typst 0.15 impedisce vedove e orfane con ogni valore di `text.costs` diverso da `0%`. `misura_stampa.py --costi` legge i sorgenti (`scripts/typst/*.typ`, `export_booklet_typst.py`, `varianti_stampa.py`) ed esce 1 se `widow` o `orphan` stanno a `0%`; gira anche dentro `--check` prima della compilazione, quindi nel job CI «Misure di stampa dei booklet», e non chiede PyMuPDF. Oggi passa, perché il tema non porta nessun `costs`. Provata a mano con `#set text(costs: (widow: 0%))` nel tema: exit 1. Il manifest degli strumenti ha l'opzione e `docs/tools/` è rigenerato.
+- **Verifica:** `TestCostiVedoveOrfane` in `scripts/tests/test_misura_stampa.py`, 18 test verdi. `stato_compito.py calcola R-169 --esegui` dà 100% (5/5).
+- **Questioni aperte:** la guardia è testuale e non vede un valore preso da una variabile. La misura di vedove e orfane sul PDF compilato resta fuori. Con questo lotto i criteri di R-169 sono 5 su 5; il nodo resta `[ ]` finché non c'è la PR, perché il `[x]` vale solo con un Visto (#PR o SHA), che arriva dopo il merge.
+- **Trovato nel repo:** `scripts/misura_stampa.py` · `scripts/tests/test_misura_stampa.py` · `scripts/tools.manifest.json` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`

@@ -23,6 +23,33 @@ except ImportError:  # pragma: no cover
     pymupdf = None
 
 
+class TestCostiVedoveOrfane(unittest.TestCase):
+    """La guardia statica: typst impedisce vedove e orfane solo con un costo diverso da 0%."""
+
+    def test_testo_pulito(self):
+        self.assertEqual(ms.costi_vedove_orfane("#set text(size: 10pt)\n"), [])
+
+    def test_widow_a_zero(self):
+        r = ms.costi_vedove_orfane("#set text(costs: (widow: 0%))\n")
+        self.assertEqual(len(r), 1)
+        self.assertIn("widow", r[0])
+
+    def test_orphan_a_zero_su_piu_righe(self):
+        t = "#let t = text.with(\n  costs: (\n    hyphenation: 50%,\n    orphan: 0.0 %,\n  ),\n)\n"
+        r = ms.costi_vedove_orfane(t)
+        self.assertEqual(len(r), 1)
+        self.assertTrue(r[0].startswith("4:"))
+
+    def test_valore_non_zero_passa(self):
+        self.assertEqual(ms.costi_vedove_orfane("#set text(costs: (widow: 50%, orphan: 100%))"), [])
+
+    def test_zero_di_altro_costo_passa(self):
+        self.assertEqual(ms.costi_vedove_orfane("#set text(costs: (hyphenation: 0%))"), [])
+
+    def test_le_sorgenti_del_repo_passano(self):
+        self.assertEqual(ms.costi_nelle_sorgenti(), [])
+
+
 class TestSegnaposti(unittest.TestCase):
 
     def test_coppie_e_riquadro_spezzato(self):
