@@ -866,6 +866,7 @@ Riferimenti: [ADR-0105](../../plans/adr/ADR-0105-ogni-creatura-esce-nello-stesso
 [ADR-0108](../../plans/adr/ADR-0108-i-cancelli-deterministici-stanno-in-ogni-skill.md) (cricchetti e distanza in pagine),
 [ADR-0122](../../plans/adr/ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md) (lo standard del volume),
 [ADR-0184](../../plans/adr/ADR-0184-il-booklet-ha-un-fregio-nel-margine-esterno.md) (il fregio del margine e il carattere misurato),
+[ADR-0189](../../plans/adr/ADR-0189-ogni-pr-ha-la-sua-milestone-e-la-barra-misura-il-lavoro-fatto.md) (la milestone su ogni PR),
 [GUIDA-BOOKLET-E-PDF](../how-to/GUIDA-BOOKLET-E-PDF.md).
 
 ## 13. La catena delle skill
