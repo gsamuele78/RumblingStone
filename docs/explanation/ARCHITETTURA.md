@@ -901,6 +901,7 @@ Riferimenti: [ADR-0105](../../plans/adr/ADR-0105-ogni-creatura-esce-nello-stesso
 [ADR-0185](../../plans/adr/ADR-0185-le-tabelle-larghe-stanno-a-tutta-pagina.md) (le tabelle larghe a tutta pagina, con la guardia dei 12 e 20 cm),
 [ADR-0187](../../plans/adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md) (il giudice dell'impaginazione a tre strati),
 [ADR-0188](../../plans/adr/ADR-0188-le-tabelle-seguono-gli-ap-con-una-guardia-sull-altezza.md) (le tabelle seguono gli AP, con una guardia sull'altezza; supera le soglie di ADR-0185),
+[ADR-0190](../../plans/adr/ADR-0190-ogni-pr-ha-la-sua-milestone-e-la-barra-misura-il-lavoro-fatto.md) (la milestone su ogni PR),
 [GUIDA-BOOKLET-E-PDF](../how-to/GUIDA-BOOKLET-E-PDF.md).
 
 ## 13. La catena delle skill

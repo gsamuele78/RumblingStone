@@ -5947,3 +5947,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** i tre diagrammi nuovi non sono stati compilati con mermaid-cli (non c'è nel container): la sintassi è controllata a occhio e dal rendering di GitHub nella PR. Le numerazioni MS e R-nnn sono provvisorie fino al via del coordinatore (R-292, R-293 e R-294 sono già delle #962, #963 e #964).
 - **Trovato nel repo:** `docs/explanation/ARCHITETTURA.md` · `docs/INDEX.md` · `README.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
 - **Solo qui:** l'audit dava «ultimo citato 0184»: dal 0174 al 0183 nessun ADR era citato, ma la regola (c) guarda solo l'ultimo, quindi la misura vera (1 su 14) si è calcolata a mano con un grep per ADR.
+
+### MS-0490 · 2026-12-20 · R-184, ogni PR ha la sua milestone di GitHub
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0190 ADR-0177
+- **Nodo:** R-184
+- **Temi:** r-184 milestone pr github percentuale-completamento adr-0189
+- **Origine:** richiesta di Jfs del 20/12 13:45 e 13:47 nel thread «Mettere la milestone su tutte le PR»; riga del 2026-12-20 in `plans/CHANGELOG.md`.
+- **Testo:** ogni PR ha una milestone di GitHub. Unita prima del 23/10/2026 va in `v1.0.0` (milestone creata chiusa), dal 23/10 al 5/12 in `v1.1.0`, dopo nella milestone del suo nodo (`Nodo: R-nnn` nel corpo o prefisso del titolo). Senza una versione dal nodo (senza nodo, `continuo`, `da-collocare`, non ancora nel piano) la PR prende la versione che la contiene (Jfs 20/12 14:24, pratica della community): fino al 7/12 `v1.1.0`, poi quella che i file toccati sostengono (regole `v1.2.0`, volume e booklet `v1.3.0`, piattaforma `v1.5.0`). Una PR con milestone già assegnata non si tocca. Il workflow `milestone-pr.yml` copre le PR nuove; `milestone_pr.py --descrizioni` scrive in ogni milestone il blocco con i nodi fatti su nodi.
+- **Decisioni:** la regola supera il punto 5 di ADR-0177 solo per le PR. La barra di GitHub misura il lavoro fatto e la prontezza resta `piano_ripresa.py --milestone`: v1.2.0 ha 33 nodi su 33 fatti e non è pronta.
+- **Verifica:** prova a secco in `/mnt/project-files/milestone-pr-2026-12-20/prova-a-secco.tsv` (966 PR lette, 594 da assegnare, poi 143 per contenuto o per data), poi PATCH a lotti. `pytest scripts/tests/test_milestone_pr.py`: 11 passati.
+- **Questioni aperte:** la scelta per contenuto è un'approssimazione di percorsi, e una correzione è un PATCH; il workflow è nuovo e non ha ancora girato su una PR vera.
+- **Solo qui:** l'elenco completo è in `/mnt/project-files/milestone-pr-2026-12-20/elenco-per-jfs.tsv`.
