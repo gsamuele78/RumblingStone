@@ -74,10 +74,10 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 
 ## Come funziona
 
-Il disegno completo, con trentatré diagrammi (infrastruttura, integrazione fra
+Il disegno completo, con trentasei diagrammi (infrastruttura, integrazione fra
 strumenti e fonti, casi d'uso, la catena della prosa, la serata, il giro
 delle letture, le mappe e i booklet in stampa, i rilasci, il motore delle
-regole e i suoi plugin, da dove viene un numero),
+regole con la sua porta, dalla richiesta alla milestone, da dove viene un numero),
 sta in **[docs/explanation/ARCHITETTURA.md](docs/explanation/ARCHITETTURA.md)**. In breve:
 
 ```mermaid

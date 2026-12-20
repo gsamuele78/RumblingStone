@@ -5932,3 +5932,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `raccogli_casi_agenti.py applica` porta nel set undici casi della W50 (sviluppatore 2, autore-master 2, regolista 2, piattaforma 2, custode-canone, autore-prosa-gioco, nessuno) e il caso 1 della W51 (autore-master), tutti «tieni», 0 tolti, tetto rimesso, hook invariato. Il set passa da 42 a 54 casi.
 - **Misura:** test prima/dopo: giusti 5/28 → 7/33, macro-F1 1205/8568 → 1363/8619 (0,141 → 0,158); dev 4/14 → 5/21; tutto 9/42 → 12/54. La classe maggioritaria del dev passa da piattaforma a sviluppatore e la baseline sul test fa 11/33 giusti: il classificatore dell'hook (7/33) resta sotto la baseline più banale. La misura dice dove guardare, con n=33 non dimostra.
 - **Questioni aperte:** il richiamo sui casi di autore-master (0 su 6) e regolista (0 su 5) è il punto debole da affrontare prima del modello su menu chiuso del nodo R-139.
+
+### MS-0489 · 2026-12-20 · R-295, ARCHITETTURA.md in pari con gli ADR 0174-0188
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0174 ADR-0175 ADR-0176 ADR-0177 ADR-0178 ADR-0179 ADR-0180 ADR-0181 ADR-0182 ADR-0183 ADR-0185 ADR-0187 ADR-0188
+- **Nodo:** R-295
+- **Temi:** r-295 architettura documentazione diagrammi mermaid readme indice
+- **Origine:** audit settimanale (`documentazione_allineata.py --attiva`, regola c) e richieste del coordinatore del 14/12 e del 16/12; riga del 2026-12-20 in `plans/CHANGELOG.md`.
+- **Testo:** `docs/explanation/ARCHITETTURA.md` cita ora ogni ADR da 0174 a 0188 (0186 non esiste). Nuovi: §10.7 (il giudice automatico della prosa resta fuori dal flusso, ADR-0174), §14.3 (dalla richiesta al nodo, alla milestone, alla sveglia, con ADR-0177, 0178, 0180 e 0183), §19.4 (la porta del motore e le interfacce, ADR-0181), §19.5 (il libro letto in memoria, ADR-0182); righe in §12 per ADR-0185, 0187 e 0188; la catena composta (ADR-0175) in §14.1; il cancello dei fatti del README (ADR-0176) in §17; la regola della fonte letta (ADR-0179) in testa; tre righe in §21.
+- **Decisioni:** il numero di diagrammi sale da 33 a 36 e README e `docs/INDEX.md` lo dicono. Lo stato di ogni ADR è quello del file: 0175, 0178, 0180 e 0183 sono «proposta», e il testo lo dichiara. Per ADR-0181 il testo dice che la porta in `dmcore/` e l'API non esistono ancora (nessuna cartella `interfacce/` sul disco): è la direzione accettata, non il codice.
+- **Verifica:** misura prima e dopo: ADR da 0174 a 0188 citati 1 su 14 (solo 0184) contro 14 su 14; `documentazione_allineata.py --attiva --json` attiva (regola c) contro non attiva; `validate_docs.py --readme-fatti` verde con 36 diagrammi e 18 skill.
+- **Questioni aperte:** i tre diagrammi nuovi non sono stati compilati con mermaid-cli (non c'è nel container): la sintassi è controllata a occhio e dal rendering di GitHub nella PR. Le numerazioni MS e R-nnn sono provvisorie fino al via del coordinatore (R-292, R-293 e R-294 sono già delle #962, #963 e #964).
+- **Trovato nel repo:** `docs/explanation/ARCHITETTURA.md` · `docs/INDEX.md` · `README.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Solo qui:** l'audit dava «ultimo citato 0184»: dal 0174 al 0183 nessun ADR era citato, ma la regola (c) guarda solo l'ultimo, quindi la misura vera (1 su 14) si è calcolata a mano con un grep per ADR.

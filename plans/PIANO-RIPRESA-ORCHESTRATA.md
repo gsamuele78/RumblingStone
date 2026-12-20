@@ -1237,6 +1237,15 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
     - [x] il set d'oro non peggiora · `python3 scripts/instradamento_agenti.py --check`
     - [x] la misura sul set d'oro gira · `python3 scripts/catena_agenti.py --misura`
 
+- [ ] **R-295** ARCHITETTURA.md in pari con gli ADR 0174-0183 e con quelli di stampa 0185-0188, diagrammi compresi, e indice e README con i numeri veri
+  - Padre: H · Resp: `autore-documenti` · Dip: R-182 · Dal: 2026-12-20 · Fonte: audit settimanale (`documentazione_allineata.py --attiva`, regola c: ARCHITETTURA indietro di 3 ADR); richieste del coordinatore del 14/12 e del 16/12 · Budget: 15 · Milestone: v1.5.0
+  - Chiusura: `docs/explanation/ARCHITETTURA.md` cita ognuno degli ADR 0174-0188 (0186 non esiste) con ciò che decidono, ha i diagrammi nuovi (§10.7 il giudice che resta fuori dal flusso, §14.3 dalla richiesta al nodo, alla milestone, alla sveglia, §19.4 la porta del motore e le interfacce), e README e `docs/INDEX.md` dichiarano il numero di diagrammi che il disco ha. Si chiude con il Visto della PR.
+  - Misura: ADR del 0174-0188 citati in ARCHITETTURA.md: 1 su 14 su `main` (solo 0184), 14 su 14 con il nodo; diagrammi 33 su `main`, 36 con il nodo; `python3 scripts/documentazione_allineata.py --attiva --json` dà `attiva: true` (regola c) su `main` e `attiva: false` con il nodo.
+  - Criteri:
+    - [ ] ogni ADR da 0174 a 0188 è citato in ARCHITETTURA.md · `for n in 0174 0175 0176 0177 0178 0179 0180 0181 0182 0183 0184 0185 0187 0188; do grep -q "ADR-$n" docs/explanation/ARCHITETTURA.md || echo manca $n; done`
+    - [ ] README e indice dicono i numeri veri · `python3 scripts/validate_docs.py --readme-fatti`
+    - [ ] la regola (c) della routine non scatta · `python3 scripts/documentazione_allineata.py --attiva --json`
+
 ## 9-quater. Ondata I · Gli automatismi del grafo e i messaggi di rientro
 
 Richiesta di Jfs del 2026-12-02: il piano si regge da solo, e dove il lavoro può deviare l'automatismo manda un

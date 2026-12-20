@@ -17,7 +17,7 @@
 | [`README.md`](../README.md) | Panoramica del repo |
 | [`AGENTS.md`](../AGENTS.md) | Regole operative per agenti/collaboratori (canone, no-invenzione, struttura) |
 | **questo file** (`docs/INDEX.md`) | Indice maestro della documentazione |
-| [`docs/explanation/ARCHITETTURA.md`](explanation/ARCHITETTURA.md) | **Architettura** in 33 diagrammi Mermaid: infrastruttura software, integrazione fra strumenti e fonti, casi d'uso per attore, rami, la serata, il ciclo del master e il giro delle letture, la catena della prosa con i suoi casi d'uso in sequenza e le dipendenze fra gli script, mappe, booklet, skill, PR, decisioni, canali, rilascio, flusso della qualità, il motore delle regole con i plugin dei sistemi (§19), da dove viene un fatto, un termine, un numero (§20) |
+| [`docs/explanation/ARCHITETTURA.md`](explanation/ARCHITETTURA.md) | **Architettura** in 36 diagrammi Mermaid: infrastruttura software, integrazione fra strumenti e fonti, casi d'uso per attore, rami, la serata, il ciclo del master e il giro delle letture, la catena della prosa con i suoi casi d'uso in sequenza, le dipendenze fra gli script e il giudice automatico che resta fuori dal flusso (§10.7), mappe, booklet, skill, PR con il giro dalla richiesta al nodo e alla milestone (§14.3), decisioni, canali, rilascio, flusso della qualità, il motore delle regole con i plugin dei sistemi (§19) e la porta del motore con le interfacce (§19.4), da dove viene un fatto, un termine, un numero (§20) |
 | [`CHANGELOG.md`](../CHANGELOG.md) · [`docs/how-to/RILASCIO.md`](how-to/RILASCIO.md) | Versioni del progetto e come si rilascia (ADR-0100) |
 
 ## 2. Tool & script (automazione DM)
@@ -132,7 +132,7 @@ un compito a chi sa già, un **riferimento** descrive com'è fatta una cosa, una
 
 | Documento | Cos'è |
 |---|---|
-| [`docs/explanation/ARCHITETTURA.md`](explanation/ARCHITETTURA.md) | **Architettura** in 33 diagrammi (vedi §1) |
+| [`docs/explanation/ARCHITETTURA.md`](explanation/ARCHITETTURA.md) | **Architettura** in 36 diagrammi (vedi §1) |
 | [`docs/explanation/GUIDA-FLUSSO-LOCALE.md`](explanation/GUIDA-FLUSSO-LOCALE.md) | **Come far lavorare insieme tutti i tool**: le quattro famiglie e cosa fa ognuna, la regola «il markdown è la verità», il flusso di una serata prima/al tavolo/dopo, le **due catene dei booklet** (schermo e stampa), la catena delle immagini, e cosa il repo **non** fa e perché |
 | [`docs/explanation/CONDIVISIONE-IP-PERCHE.md`](explanation/CONDIVISIONE-IP-PERCHE.md) | **Perché la condivisione ha regole diverse**: i tre corpi di materiale del repo (SRD/OGL, prodotti altrui, materiale nostro) e cosa ne segue |
 | [`docs/explanation/LEGENDA-FUNZIONALE-PERCHE.md`](explanation/LEGENDA-FUNZIONALE-PERCHE.md) | **Perché la legenda funzionale è fatta così**: la geometria neutra e i numeri per sistema, e la storia misurata della divergenza fra SVG e UVTT |
