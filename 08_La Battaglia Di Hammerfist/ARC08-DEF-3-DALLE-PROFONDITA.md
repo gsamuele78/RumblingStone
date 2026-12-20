@@ -1385,6 +1385,6 @@ tre che cambiano la serata (1, 2 e 4, con la 20) sono anche in §0.
 dice ai giocatori che i loro personaggi trovano nel finale quello che i
 quattro ottengono: va contro la cornice di questo master, dove ai
 giocatori non si dice chi sta arrivando. Il regolista chiede di
-ricontrollare sulla scheda di Harbek il livello di *giusto potere* e il BAB
-di *potere divino* (`ARC08-15`), e i 12 riquadri del suo *muro di pietra*:
+ricontrollare sulla scheda di Harbek il livello di *giusto potere* e il bonus
+di attacco di *potere divino* (`ARC08-15`), e i 12 riquadri del suo *muro di pietra*:
 questo master non li cita.
