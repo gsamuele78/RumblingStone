@@ -5892,3 +5892,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `sistemi/dnd35/dati/trappole.toml` · `sistemi/pf1e/dati/trappole.toml` · `plans/esperimenti/r292-trappole/estrai_trappole.py` · `scripts/tests/test_trappole.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
 
+### MS-0486 · 2026-12-20 · R-292, quarto lotto: veleni, malattie e maledizioni come numeri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 veleni malattie maledizioni srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: veleni PF1e 1 su 160, malattie 0 su 46, maledizioni 0 su 11; seguito dei lotti 1-3.
+- **Testo:** `sistemi/dnd35/dati/veleni_malattie.toml` (28 veleni e 10 malattie dalle tabelle «Poisons» e «Diseases» dell'SRD) e `sistemi/pf1e/dati/veleni_malattie.toml` (160 veleni, 46 malattie e 11 maledizioni da `affliction_details` di tutti i libri del PRD), solo nome, via di contagio, CD e tiro salvezza, tempi, danni come dadi, cura e prezzo; generati da `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py` (`--scrivi`, `--check`). Capacità `regole.veleni_malattie`.
+- **Decisioni:** il 3.5 ha le sole voci d'esempio delle tabelle dell'SRD (non i veleni dei manuali, che sono lotto 11). Niente descrizioni. Dipendenze e dipendenze da droga (addiction), follia e infestazioni del PRD restano fuori da questo lotto.
+- **Verifica:** `pytest scripts/tests/test_veleni_malattie.py` con le cache dell'SRD e del PRD (4 passati); con i test dei plugin e del riferimento 112 passati e 1 saltato; l'estrattore con `--check` dice «identici».
+- **Questioni aperte:** nessuno strumento legge ancora i dati; mancano addiction (9), insanity (6) e infestation (3) del PRD.
+- **Trovato nel repo:** `sistemi/dnd35/dati/veleni_malattie.toml` · `sistemi/pf1e/dati/veleni_malattie.toml` · `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py` · `scripts/tests/test_veleni_malattie.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
