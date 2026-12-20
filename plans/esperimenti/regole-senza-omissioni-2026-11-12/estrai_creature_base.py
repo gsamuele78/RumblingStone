@@ -171,10 +171,10 @@ def draghi_per_eta(cartella: Path) -> "dict[str, dict]":
 
 
 def creature_prd(cartella: Path) -> "dict[str, dict]":
-    """Le creature dei Bestiary PF1e (PSRD-Data, tabella `creature_details` di book-b1…b4.db)."""
+    """Le creature dei Bestiary PF1e (PSRD-Data, tabella `creature_details` di tutti i book-*.db: Bestiary, Mythic Adventures, Monster Codex, Ultimate Magic)."""
     import sqlite3
     out: dict[str, dict] = {}
-    for f in sorted(cartella.glob("book-b[1-4].db")):
+    for f in sorted(cartella.glob("book-*.db")):
         con = sqlite3.connect(f"file:{f}?mode=ro", uri=True)
         con.row_factory = sqlite3.Row
         for r in con.execute("select s.name as nome, d.* from creature_details d "
@@ -234,7 +234,7 @@ def main(argv: "list[str]") -> int:
           + ("dell'SRD 3.5" if srd else "dei Bestiary PF1e") + " (ADR-0126, lotto 5)")
     print("#\n# GENERATO da plans/esperimenti/regole-senza-omissioni-2026-11-12/estrai_creature_base.py")
     print("# sui blocchi di statistiche di monsters/*.md dell'SRD 3.5 (OGL). Non si corregge a mano." if srd else
-          "# sulla tabella creature_details di book-b1…b4.db di PSRD-Data (PRD PF1e, OGL). Non si corregge a mano.")
+          "# sulla tabella creature_details di tutti i book-*.db di PSRD-Data (PRD PF1e, OGL). Non si corregge a mano.")
     print("# dv/dado = dadi vita razziali; naturale = bonus di armatura naturale; attacchi = attacchi")
     print("# naturali col dado della creatura e quanti; mdl = modificatore di livello; gs = grado di sfida.")
     if not srd:
