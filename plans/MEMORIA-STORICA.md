@@ -5837,7 +5837,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0482 · 2026-12-20 · R-169: la guardia su `text.costs` per vedove e orfane
 
 - **Data:** 2026-12-20
-- **PR:** —
+- **PR:** #965
 - **ADR:** ADR-0187
 - **Nodo:** R-169
 - **Temi:** r-169 booklet impaginazione typst vedove orfane guardia misura-stampa
