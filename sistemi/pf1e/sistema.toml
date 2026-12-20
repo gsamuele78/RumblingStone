@@ -35,6 +35,9 @@ skill = ["pathfinder-1e-srd"]
 "regole.trappole" = { dati = ["sistemi/pf1e/dati/trappole.toml"], nota = "PRD PF1e, trap_details di tutti i libri (57); generato da estrai_trappole.py; R-292 lotto 3" }
 "regole.veleni_malattie" = { dati = ["sistemi/pf1e/dati/veleni_malattie.toml"], nota = "PRD PF1e, affliction_details di tutti i libri (160 veleni, 46 malattie, 11 maledizioni); generato da estrai_veleni_malattie.py; R-292 lotto 4" }
 "regole.ambienti" = { dati = ["sistemi/pf1e/dati/ambienti.toml"], nota = "PRD PF1e, Core Rulebook Environment (16 tabelle, 50 pericoli); generato da estrai_ambienti.py; R-292 lotto 6" }
+"regole.archetipi" = { dati = ["sistemi/pf1e/dati/archetipi.toml"], nota = "PRD PF1e, class_archetype di tutti i libri (323 archetipi, 1800 capacità); generato da estrai_opzioni_classe.py; R-292 lotto 7" }
+"regole.tratti" = { dati = ["sistemi/pf1e/dati/tratti.toml"], nota = "PRD PF1e, trait di Advanced Player's Guide e Ultimate Campaign (298 tratti, 216 con bonus); generato da estrai_opzioni_classe.py; R-292 lotto 7" }
+"regole.domini" = { dati = ["sistemi/pf1e/dati/domini.toml"], nota = "PRD PF1e, 33 domini del chierico, 66 sottodomini e 13 domini del druido; generato da estrai_opzioni_classe.py; R-292 lotto 7" }
 "fonti.regole" = { dati = ["sistemi/pf1e/dati/fonti.toml"], nota = "F1 di ADR-0112: repo, commit, licenza e sha256 delle fonti scaricate; li legge riscontro_srd.py" }
 "pe.soglie" = { dati = ["sistemi/pf1e/dati/pe.toml"], nota = "tre tracce; la scelta è opzioni.pf1e.traccia_pe" }
 "tesoro.per_livello" = { dati = ["sistemi/pf1e/dati/tesoro.toml"], nota = "mo per incontro per APL a tre velocità; la scelta è opzioni.pf1e.velocita_tesoro" }

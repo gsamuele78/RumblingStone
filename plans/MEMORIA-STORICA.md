@@ -6020,3 +6020,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `sistemi/dnd35/dati/ambienti.toml` · `sistemi/pf1e/dati/ambienti.toml` · `plans/esperimenti/r292-ambienti/estrai_ambienti.py` · `scripts/tests/test_ambienti.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
 
+### MS-0495 · 2026-12-21 · R-292, settimo lotto: archetipi, tratti e domini di PF1e
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 archetipi tratti domini sottodomini prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: archetipi 298 mancanti, tratti 220, domini e sottodomini 99, solo per PF1e.
+- **Testo:** tre file nuovi in `sistemi/pf1e/dati/`, scritti da `estrai_opzioni_classe.py` leggendo tutti i `book-*.db` del PRD. Archetipi: 323 voci (l'audit ne contava 318 per nome), 1.800 capacità con livello quando il testo dice «at Nth level» e i nomi di ciò che sostituiscono o modificano (le frasi «replaces X and Y» tagliate al nome; 1.105 capacità ne hanno). Tratti: 298 (APG 78 e Ultimate Campaign 220), 216 con il bonus letto da «+N trait bonus». Domini: 33 del chierico (Core Rulebook), 66 sottodomini e 13 domini del druido, con dominio associato, poteri con livello e incantesimi per livello da 1 a 9 (le note tra parentesi come «air only» sono tolte). Capacità `regole.archetipi`, `regole.tratti`, `regole.domini`; il 3.5 le dichiara non supportate.
+- **Decisioni:** in alcuni libri le capacità di un archetipo sono sezioni di tipo `section` e non `ability`: entrano anch'esse, tranne gli elenchi di opzioni che «complement» l'archetipo (scoperte, poteri dell'ira). I due contenitori Totem Warrior ed Ex-Antipaladins restano senza capacità proprie. I 13 domini del druido (Ultimate Magic) non erano nel conto dell'audit e sono stati aggiunti. I nomi sono quelli del PRD, in inglese.
+- **Verifica:** `pytest scripts/tests/test_opzioni_classe_pf1e.py` 8 passati con la cache del PRD; `estrai_opzioni_classe.py --check` esce 0; `sistemi.py --check`, `test_riferimento_plugin` e `test_sistemi*` passano; il Bestiario non è toccato.
+- **Questioni aperte:** i 22 domini dell'SRD 3.5 non hanno un file; le varianti di classe del 3.5; 82 tratti senza bonus dichiarato in forma «+N trait bonus» (hanno altri effetti); nessuno strumento legge ancora le tre capacità.
+- **Trovato nel repo:** `sistemi/pf1e/dati/archetipi.toml` · `sistemi/pf1e/dati/tratti.toml` · `sistemi/pf1e/dati/domini.toml` · `plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py` · `scripts/tests/test_opzioni_classe_pf1e.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
