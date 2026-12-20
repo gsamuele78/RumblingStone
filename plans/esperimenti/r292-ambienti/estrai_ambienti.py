@@ -100,6 +100,73 @@ def tabelle_srd(srd_dir: Path) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- tabelle del PRD PF1e
+NOMI_PRD = {"Category of Forest": "Forest Terrain Features", "Marsh Category": "Marsh Terrain Features",
+            "Hills Category": "Hills Terrain Features", "Mountain Category": "Mountain Terrain Features",
+            "Desert Category": "Desert Terrain Features", "Plains Category": "Plains Terrain Features",
+            "Terrain": "Getting Lost"}
+FUORI_PRD = ("Table: CR Modifiers", "Table: Cost Modifiers", "Table: Craft DCs", "Spell")   # sono delle trappole
+
+
+def _celle(tr: str) -> list[tuple[str, str, int, int]]:
+    out = []
+    for tag, attr, x in re.findall(r"<(t[dh])([^>]*)>(.*?)</t[dh]>", tr, flags=re.S):
+        cs = re.search(r'colspan="(\d+)"', attr)
+        rs = re.search(r'rowspan="(\d+)"', attr)
+        out.append((tag, _norm(x), int(cs.group(1)) if cs else 1, int(rs.group(1)) if rs else 1))
+    return out
+
+
+def _colonne_prd(righe_th: list) -> list[str]:
+    ultima = [c[1] for c in righe_th[-1]]
+    if len(righe_th) == 1:
+        return ultima
+    cols, sub = [], iter(ultima)
+    for _, testo, cs, rs in righe_th[0]:
+        if rs > 1:
+            cols.append(testo)
+        elif cs > 1 and not cols:
+            cols += [testo] + [next(sub) for _ in range(cs)]
+        elif cs > 1:
+            cols += [f"{testo} {next(sub)}" for _ in range(cs)]
+        else:
+            cols.append(testo)
+    if not cols[0]:
+        cols[0] = "Terrain"
+    return cols
+
+
+def tabelle_prd(prd_dir: Path) -> list[dict]:
+    c = sqlite3.connect(str(prd_dir / "book-cr.db"))
+    lft, rgt = c.execute("select lft, rgt from sections where name='Environment' and parent_id=2658").fetchone()
+    out = []
+    for nome, corpo in c.execute("select name, body from sections where lft>=? and rgt<=? and type='table' order by lft", (lft, rgt)):
+        if nome.startswith(FUORI_PRD):
+            continue
+        nome = NOMI_PRD.get(nome.removeprefix("Table: "), nome.removeprefix("Table: "))
+        trs = [_celle(t) for t in re.findall(r"<tr[^>]*>(.*?)</tr>", corpo, flags=re.S)]
+        corrente, intest, righe = None, [], []
+
+        def chiudi():
+            if intest and righe:
+                out.append({"nome": corrente, "colonne": _colonne_prd(intest), "righe": list(righe)})
+        i = 0
+        while i < len(trs):
+            if trs[i] and all(t == "th" for t, *_ in trs[i]):
+                chiudi()
+                intest, righe = [], []
+                while i < len(trs) and trs[i] and all(t == "th" for t, *_ in trs[i]):
+                    intest.append(trs[i])
+                    i += 1
+                corrente = nome if corrente is None else f"{nome}, {intest[-1][0][1].strip()}"
+                continue
+            if len(trs[i]) >= 2:
+                righe.append([x for _, x, _, _ in trs[i]])
+            i += 1
+        chiudi()
+    return out
+
+
 # ---------------------------------------------------------------- i pericoli (valori + riscontro)
 def E(sez, effetto, v, **campi):
     return {"sez": sez, "effetto": effetto, "v": v, **campi}
@@ -278,8 +345,8 @@ def scrivi_toml(intestazione: str, tabelle: list[dict], voci: list[dict]) -> str
 def intestazione(sistema: str, con_tabelle: bool) -> str:
     fonte = (f"SRD 3.5, Wilderness, Weather, and Environment ({SRD}, Open Game Content, OGL 1.0a)" if sistema == "dnd35"
              else f"PRD PF1e, Core Rulebook, Environment ({PRD}, Open Game Content, OGL 1.0a)")
-    tab = ("Le tabelle sono lette cella per cella dall'SRD." if con_tabelle
-           else "Le tabelle (muri, porte, vento, tempo...) sono solo nel file del 3.5: il PRD non le ha in forma di dati.")
+    tab = ("Le tabelle sono lette cella per cella dall'SRD." if sistema == "dnd35"
+           else "Le tabelle sono lette cella per cella dalle sezioni «table» del Core Rulebook; quelle delle trappole sono in trappole.toml.")
     return (f"# sistemi/{sistema}/dati/ambienti.toml — ambienti e pericoli\n#\n"
             f"# GENERATO da plans/esperimenti/r292-ambienti/estrai_ambienti.py da {fonte}.\n"
             f"# Non si corregge a mano. Solo nome e numeri; nessuna descrizione (R-292, lotto 6).\n"
@@ -288,13 +355,13 @@ def intestazione(sistema: str, con_tabelle: bool) -> str:
 
 def costruisci(srd_dir: Path, prd_dir: Path):
     s35, s1e = sezioni_srd(srd_dir), sezioni_prd(prd_dir)
-    tab = tabelle_srd(srd_dir)
+    tab, tab1e = tabelle_srd(srd_dir), tabelle_prd(prd_dir)
     d35, d1e, avvisi = pericoli(s35, s1e)
     lost = next(t for t in tab if t["nome"] == "Getting Lost")
     letti = {r[0]: r[1] for r in lost["righe"]} | {r[2]: r[3] for r in lost["righe"] if len(r) >= 4}
     if letti != PERDERSI_ATTESO:
         avvisi.append(f"tabella «perdersi» diversa dall'atteso: {letti}")
-    return tab, d35, d1e, avvisi
+    return tab, tab1e, d35, d1e, avvisi
 
 
 def main(argv: list[str]) -> int:
@@ -302,12 +369,12 @@ def main(argv: list[str]) -> int:
     if len(args) != 2:
         print(__doc__)
         return 2
-    tab, d35, d1e, avvisi = costruisci(Path(args[0]), Path(args[1]))
-    print(f"3.5: {len(tab)} tabelle, {len(d35)} voci di pericolo · PF1e: {len(d1e)} voci di pericolo")
+    tab, tab1e, d35, d1e, avvisi = costruisci(Path(args[0]), Path(args[1]))
+    print(f"3.5: {len(tab)} tabelle, {len(d35)} voci di pericolo · PF1e: {len(tab1e)} tabelle, {len(d1e)} voci di pericolo")
     for a in avvisi:
         print("  AVVISO:", a)
     testi = {ROOT / "sistemi/dnd35/dati/ambienti.toml": scrivi_toml(intestazione("dnd35", True), tab, d35),
-             ROOT / "sistemi/pf1e/dati/ambienti.toml": scrivi_toml(intestazione("pf1e", False), [], d1e)}
+             ROOT / "sistemi/pf1e/dati/ambienti.toml": scrivi_toml(intestazione("pf1e", True), tab1e, d1e)}
     if "--scrivi" in argv:
         for p, t in testi.items():
             p.write_text(t, encoding="utf-8")

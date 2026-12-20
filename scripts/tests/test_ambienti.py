@@ -1,4 +1,4 @@
-"""R-292 lotto 6: ambienti e pericoli dell'SRD 3.5 (16 tabelle, 62 pericoli) e del PRD PF1e (50 pericoli)."""
+"""R-292 lotto 6: ambienti e pericoli dell'SRD 3.5 (16 tabelle, 62 pericoli) e del PRD PF1e (16 tabelle, 50 pericoli)."""
 from __future__ import annotations
 
 import importlib.util
@@ -49,7 +49,7 @@ class Ambienti(unittest.TestCase):
         self.assertEqual(len(_dati("dnd35")["tabelle"]), 16)
         self.assertEqual(len(_dati("dnd35")["pericoli"]), 62)
         self.assertEqual(len(_dati("pf1e")["pericoli"]), 50)
-        self.assertNotIn("tabelle", _dati("pf1e"))
+        self.assertEqual(len(_dati("pf1e")["tabelle"]), 16)
 
     def test_chiavi_e_nessuna_descrizione(self):
         for s in ("dnd35", "pf1e"):
@@ -78,6 +78,16 @@ class Ambienti(unittest.TestCase):
         self.assertEqual(len(t["Damage from Falling Objects"]["righe"]), 6)
         self.assertEqual(t["Mountain Terrain Features"]["colonne"][1:], ["Alpine Meadow", "Rugged", "Forbidding"])
 
+    def test_le_tabelle_del_pf1e_non_sono_quelle_del_3_5(self):
+        t5 = {x["nome"]: x for x in _dati("dnd35")["tabelle"]}
+        t1 = {x["nome"]: x for x in _dati("pf1e")["tabelle"]}
+        self.assertEqual({r[0]: r[-1] for r in t5["Walls"]["righe"]}["Masonry"], "15")
+        self.assertEqual({r[0]: r[-1] for r in t1["Walls"]["righe"]}["Masonry"], "20")     # CD di Scalare, PRD
+        self.assertEqual({r[0]: r[1] for r in t1["Getting Lost"]["righe"]}["Forest"], "16")  # 3.5: 15
+        self.assertEqual(t1["Doors"]["colonne"][-2:], ["break DC Stuck", "break DC Locked"])
+        self.assertEqual(t1["Wind Effects"]["righe"][-2][0], "Hurricane")
+        self.assertEqual(t1["Wind Effects"]["colonne"][-1], "Fly Penalty")
+
     def test_numeri_noti(self):
         c = _pericolo("dnd35", "Cold Dangers", "freddo")
         self.assertEqual((c["sotto_f"], c["ts"], c["cd"], c["danno"], c["tipo_danno"]), (40, "fortitude", 15, "1d6", "nonlethal"))
@@ -102,8 +112,8 @@ class Ambienti(unittest.TestCase):
         if not (srd and prd):
             self.skipTest("cache SRD e PRD non impostate (RS_SRD_CACHE, RS_PRD_CACHE)")
         e = _estrattore()
-        tab, d35, d1e, avvisi = e.costruisci(Path(srd), Path(prd))
-        self.assertEqual((len(tab), len(d35), len(d1e), avvisi), (16, 62, 50, []))
+        tab, tab1e, d35, d1e, avvisi = e.costruisci(Path(srd), Path(prd))
+        self.assertEqual((len(tab), len(tab1e), len(d35), len(d1e), avvisi), (16, 16, 62, 50, []))
         self.assertEqual(e.main([srd, prd, "--check"]), 0)
 
 

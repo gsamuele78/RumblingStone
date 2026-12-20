@@ -2,7 +2,189 @@
 #
 # GENERATO da plans/esperimenti/r292-ambienti/estrai_ambienti.py da PRD PF1e, Core Rulebook, Environment (devonjones/PSRD-Data@76ea4784, Open Game Content, OGL 1.0a).
 # Non si corregge a mano. Solo nome e numeri; nessuna descrizione (R-292, lotto 6).
-# Le tabelle (muri, porte, vento, tempo...) sono solo nel file del 3.5: il PRD non le ha in forma di dati. Ogni pericolo ha il suo valore confermato dal testo della sezione.
+# Le tabelle sono lette cella per cella dalle sezioni «table» del Core Rulebook; quelle delle trappole sono in trappole.toml. Ogni pericolo ha il suo valore confermato dal testo della sezione.
+
+[[tabelle]]
+nome = "Walls"
+colonne = ["Wall Type", "Typical Thickness", "break DC", "Hardness", "Hit Points", "Climb DC"]
+righe = [
+  ["Masonry", "1 ft.", "35", "8", "90 hp", "20"],
+  ["Superior masonry", "1 ft.", "35", "8", "90 hp", "25"],
+  ["Reinforced masonry", "1 ft.", "45", "8", "180 hp", "20"],
+  ["Hewn stone", "3 ft.", "50", "8", "540 hp", "25"],
+  ["Unworked stone", "5 ft.", "65", "8", "900 hp", "15"],
+  ["Iron", "3 in.", "30", "10", "90 hp", "25"],
+  ["Paper", "Paper-thin", "1", "-", "1 hp", "30"],
+  ["Wooden", "6 in.", "20", "5", "60 hp", "21"],
+  ["Magically treated", "-", "+20", "x2", "x2", "-"],
+]
+
+[[tabelle]]
+nome = "Doors"
+colonne = ["Door Type", "Typical Thickness", "Hardness", "Hit Points", "break DC Stuck", "break DC Locked"]
+righe = [
+  ["Simple wooden", "1 in.", "5", "10 hp", "13", "15"],
+  ["Good wooden", "1-1/2 in.", "5", "15 hp", "16", "18"],
+  ["Strong wooden", "2 in.", "5", "20 hp", "23", "25"],
+  ["Stone", "4 in.", "8", "60 hp", "28", "28"],
+  ["Iron", "2 in.", "10", "60 hp", "28", "28"],
+  ["Portcullis, wooden", "3 in", "5", "30 hp", "25", "25"],
+  ["Portcullis, iron", "2 in.", "10", "60 hp", "25", "25"],
+  ["Lock", "-", "15", "30 hp", "-", "-"],
+  ["Hinge", "-", "10", "30 hp", "-", "-"],
+]
+
+[[tabelle]]
+nome = "Getting Lost"
+colonne = ["Terrain", "Survival DC"]
+righe = [
+  ["Desert or plains", "14"],
+  ["Forest", "16"],
+  ["Moor or hill", "10"],
+  ["Mountain", "12"],
+  ["Open sea", "18"],
+  ["Urban, ruins, or dungeon", "8"],
+]
+
+[[tabelle]]
+nome = "Getting Lost, Situation"
+colonne = ["Situation", "Check Modifier"]
+righe = [
+  ["Proper navigational tools (map, sextant)", "+4"],
+  ["Poor visibility", "-4"],
+]
+
+[[tabelle]]
+nome = "Forest Terrain Features"
+colonne = ["Terrain", "Category of Forest Sparse", "Category of Forest Medium", "Category of Forest Dense"]
+righe = [
+  ["Typical trees", "50%", "70%", "80%"],
+  ["Massive trees", "-", "10%", "20%"],
+  ["Light undergrowth", "50%", "70%", "50%"],
+  ["Heavy undergrowth", "-", "20%", "50%"],
+]
+
+[[tabelle]]
+nome = "Marsh Terrain Features"
+colonne = ["Terrain", "Marsh Category Moor", "Marsh Category Swamp"]
+righe = [
+  ["Shallow bog", "20%", "40%"],
+  ["Deep bog", "5%", "20%"],
+  ["Light undergrowth", "30%", "20%"],
+  ["Heavy undergrowth", "10%", "20%"],
+]
+
+[[tabelle]]
+nome = "Hills Terrain Features"
+colonne = ["Terrain", "Hills Category Gentle Hills", "Hills Category Rugged Hills"]
+righe = [
+  ["Gradual slope", "75%", "40%"],
+  ["Steep slope", "20%", "50%"],
+  ["Cliff", "5%", "10%"],
+  ["Light undergrowth", "15%", "15%"],
+]
+
+[[tabelle]]
+nome = "Mountain Terrain Features"
+colonne = ["Terrain", "Mountain Category Alpine Meadow", "Mountain Category Rugged", "Mountain Category Forbidding"]
+righe = [
+  ["Gradual slope", "50%", "25%", "15%"],
+  ["Steep slope", "40%", "55%", "55%"],
+  ["Cliff", "10%", "15%", "20%"],
+  ["Chasm", "-", "5%", "10%"],
+  ["Light undergrowth", "20%", "10%", "-"],
+  ["Scree", "-", "20%", "30%"],
+  ["Dense rubble", "-", "20%", "30%"],
+]
+
+[[tabelle]]
+nome = "Desert Terrain Features"
+colonne = ["Terrain", "Desert Category Tundra", "Desert Category Rocky", "Desert Category Sandy"]
+righe = [
+  ["Light undergrowth", "15%", "5%", "5%"],
+  ["Ice sheet", "25%", "-", "-"],
+  ["Light rubble", "5%", "30%", "10%"],
+  ["Dense rubble", "-", "30%", "5%"],
+  ["Sand dunes", "-", "-", "50%"],
+]
+
+[[tabelle]]
+nome = "Plains Terrain Features"
+colonne = ["Terrain", "Plains Category Farm", "Plains Category Grassland", "Plains Category Battlefield"]
+righe = [
+  ["Light undergrowth", "40%", "20%", "10%"],
+  ["Heavy undergrowth", "-", "10%", "-"],
+  ["Light rubble", "-", "-", "10%"],
+  ["Trench", "5%", "-", "5%"],
+  ["Berm", "-", "-", "5%"],
+]
+
+[[tabelle]]
+nome = "Combat Adjustments Underwater"
+colonne = ["Condition", "Attack/Damage Slashing or Bludgeoning", "Attack/Damage Piercing", "Movement", "Off Balance?"]
+righe = [
+  ["Freedom of movement", "normal/normal", "normal/normal", "normal", "No"],
+  ["Has a swim speed", "-2/half", "normal", "normal", "No"],
+  ["Successful Swim check", "-2/half", "normal", "quarter or half", "No"],
+  ["Firm footing", "-2/half", "normal", "half", "No"],
+  ["None of the above", "-2/half", "-2/half", "normal", "Yes"],
+]
+
+[[tabelle]]
+nome = "Siege Engines"
+colonne = ["Item", "Cost", "Damage", "Critical Range", "Increment", "Typical Crew"]
+righe = [
+  ["Catapult, heavy", "800 gp", "6d6", "-", "200 ft. (100 ft. minimum)", "4"],
+  ["Catapult, light", "550 gp", "4d6", "-", "150 ft. (100 ft. minimum)", "2"],
+  ["Ballista", "500 gp", "3d8", "19-20", "120 ft.", "1"],
+  ["Ram", "1,000 gp", "3d6", "-", "-", "10"],
+  ["Siege tower", "2,000 gp", "-", "-", "-", "20"],
+]
+
+[[tabelle]]
+nome = "Catapult Attack Modifiers"
+colonne = ["Condition", "Modifier"]
+righe = [
+  ["No line of sight to target square", "-6"],
+  ["Successive shots (crew can see where most recent misses landed)", "Cumulative +2 per previous miss (maximum +10)"],
+  ["Successive shots (crew can't see where most recent misses landed, but observer is providing feedback)", "Cumulative +1 per previous miss (maximum +5)"],
+]
+
+[[tabelle]]
+nome = "Random Weather"
+colonne = ["d%", "Weather", "Cold Climate", "Temperate Climate", "Desert"]
+righe = [
+  ["01-70", "Normal weather", "Cold, calm", "Normal for season", "Hot, calm"],
+  ["71-80", "Abnormal weather", "Heat wave (01-30) orcold snap (31-100)", "Heat wave (01-50) orcold snap (51-100)", "Hot, windy"],
+  ["81-90", "Inclement weather", "Precipitation (snow)", "Precipitation (normal for season)", "Hot, windy"],
+  ["91-99", "Storm", "Snowstorm", "Thunderstorm, snowstorm", "Duststorm"],
+  ["100", "Powerful storm", "Blizzard", "Windstorm, blizzard, hurricane, tornado", "Downpour"],
+]
+
+[[tabelle]]
+nome = "Wind Effects"
+colonne = ["Wind Force", "Wind Speed", "Ranged Attacks Normal/Siege Weapons", "Checked Size", "Blown Away Size", "Fly Penalty"]
+righe = [
+  ["Light", "0-10 mph", "-/-", "-", "-", "-"],
+  ["Moderate", "11-20 mph", "-/-", "-", "-", "-"],
+  ["Strong", "21-30 mph", "-2/-", "Tiny", "-", "-2"],
+  ["Severe", "31-50 mph", "-4/-", "Small", "Tiny", "-4"],
+  ["Windstorm", "51-74 mph", "Impossible/-4", "Medium", "Small", "-8"],
+  ["Hurricane", "75-174 mph", "Impossible/-8", "Large", "Medium", "-12"],
+  ["Tornado", "175-300 mph", "Impossible/impossible", "Huge", "Large", "-16"],
+]
+
+[[tabelle]]
+nome = "Damage from Falling Objects"
+colonne = ["Object Size", "Damage"]
+righe = [
+  ["Small", "2d6"],
+  ["Medium", "3d6"],
+  ["Large", "4d6"],
+  ["Huge", "6d6"],
+  ["Gargantuan", "8d6"],
+  ["Colossal", "10d6"],
+]
 
 [[pericoli]]
 nome = "Acid Effects"
