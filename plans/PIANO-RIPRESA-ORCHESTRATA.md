@@ -1943,7 +1943,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] le condizioni di 3.5 e PF1e hanno i loro dati, i nomi coincidono con l'SRD e un test · `python3 -m pytest -q scripts/tests/test_condizioni.py`
     - [x] i modelli 3.5 hanno i loro dati e i conti di GS, armatura naturale e caratteristiche (non applicano né disfano un blocco: quello resta fuori dal lotto) · `python3 -m pytest -q scripts/tests/test_modelli_35.py`
     - [x] trappole, veleni e malattie hanno i loro dati · `python3 -m pytest -q scripts/tests/test_trappole.py scripts/tests/test_veleni_malattie.py`
-    - [ ] i mostri e i PNG senza voce entrano nei dati base (lotto 5 fatto per le creature base; restano i PNG con livelli di classe) · `python3 -m pytest -q scripts/tests/test_creature_base_pf1e_libri.py`
+    - [x] le creature base dei libri del PRD entrano nei dati base (lotto 5: da 1.138 a 1.220) · `python3 -m pytest -q scripts/tests/test_creature_base_pf1e_libri.py`
+    - [ ] i PNG con livelli di classe (653 voci del PRD) entrano nei dati dei PNG · `python3 -m pytest -q scripts/tests/test_png_con_livelli.py`
     - [ ] ambienti e pericoli, archetipi, tratti, domini e mitico hanno i loro dati · `python3 -m pytest -q scripts/tests/test_regole_dm_resto.py`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
