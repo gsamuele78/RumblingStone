@@ -5833,3 +5833,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il libro non è nel repo: due fonti concordi non provano la stampa, e un potere assente da entrambe manca anche in tabella. I poteri di disciplina del Psion e quelli dei manuali successivi restano senza dati. I punti potere non sono in tabella, quindi chi vorrà un costo dovrà cercarlo a parte. Con questo lotto R-221 ha 6 criteri su 6; la chiusura del nodo, col suo «Visto», spetta al merge.
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
+
+### MS-0482 · 2026-12-20 · R-269: ARC08-DEF-3, la Sessione 3 come master e 23 domande per Jfs
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-269
+- **Temi:** arc08 def-3 sessione-3 grimjaw re-thorek apparizione mappa-5 canone
+- **Origine:** Jfs 16/12 (DEF dell'ARC-08 al livello delle AP); l'audit di R-265 (MS-0457).
+- **Testo:** `ARC08-DEF-3` non esisteva: la Sessione 3 viveva nella Guida DM. La prima stesura è passata da regolista (4 correzioni: Intimidire è prova contrapposta), custode del canone (20 errori: PX del 3B 1.980 e non 2.600; Grimjaw ha due rami, 97 pf se inabile e 113 se rianimato; i novanta stanno in linea, non in cerchio; Hella al 14°; eroi del 1372 e non di mille anni fa) e lettore a freddo (ordine del round 9, CD dell'Apparizione, barricata, elenco di lettura, tagli per scena).
+- **Decisioni:** nessuna di canone: le scelte aperte sono le domande 1-23 della sezione «Decisioni per il DM» con la consigliata.
+- **Misura:** `validate_modules.py` 0 errori su 8 master; `verifica_rimandi.py` 66 rimandi, 0 violazioni; box 6, nessuno oltre 500 caratteri.
+- **Questioni aperte:** il box della sfera aspetta il voto cieco; i posti della MAPPA 5 sono a 4,5-15 m dall'altare e non a 30 (lotto mappe); l'Handout 0 di ARC08-15 dice ai giocatori del finale; ARC08-11 §3.2 e DEF-2 A.10 vanno allineati dopo le risposte di Jfs.
