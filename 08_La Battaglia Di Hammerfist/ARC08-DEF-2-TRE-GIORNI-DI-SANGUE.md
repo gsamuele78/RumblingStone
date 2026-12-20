@@ -875,7 +875,7 @@ del muro.
 ### ZONA 5 — Il cortile interno e la statua del Re Antenato
 
 Il box è nella **Scena 7**. 90 × 30 m. La statua (BH-BI, righe 22-23) è alta
-4 m e sta appoggiata al muro nord del nucleo del 372, sull'asse della Porta Interna; dietro, il tunnel di fuga (BH21) che nessuno ha mai aperto. Le lanterne
+4 m e sta appoggiata al muro nord del nucleo del 372, sull'asse della Porta Interna; dietro, il tunnel di fuga (BG21) che nessuno ha mai aperto. Le lanterne
 della Sessione 1 bruciano ancora alla base: le hanno accese i nani, da soli,
 la notte dei fuochi.
 
@@ -2802,7 +2802,7 @@ una via da tenere, o resta col Re.
 |---|---|---|
 | **1** (round 1-6) | ~40 orchi per lato dalle scale della scarpa; dal round 4, ~120 dalla Porta Interna | la scala est, la scala ovest, l'arco sud della Porta Interna |
 | **2** (round 7-12) | gli stessi, di più | le stesse tre |
-| **3** (round 13-18) | tutti, contro la bocca del tunnel | una sola: il chokepoint (AE05 sulla H3-1); gli altri dentro con la colonna |
+| **3** (round 13-18) | tutti, contro la bocca del tunnel | una sola: il chokepoint (AI05 sulla H3-1); gli altri dentro con la colonna |
 
 **Come si tiene una via** `[CANONE — DM 2026-10-22]`. Una prova
 per fase per ogni via tenuta da un pregen: d20 + il suo bonus Combattere

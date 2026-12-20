@@ -38,6 +38,177 @@
     90.0,
     16.5
    ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    37.5,
+    6.0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    42.0,
+    6.0,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    36.0,
+    4.5,
+    21.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    60.0,
+    4.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    66.0,
+    4.5,
+    6.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    36.0,
+    6.0,
+    1.5,
+    21.0
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    70.5,
+    6.0,
+    1.5,
+    19.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    37.5,
+    25.5,
+    15.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    55.5,
+    25.5,
+    13.5,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🟦",
+   "rect": [
+    64.5,
+    10.5,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    12.0,
+    6.0,
+    21.0,
+    6.0
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    75.0,
+    6.0,
+    21.0,
+    6.0
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    12.0,
+    16.5,
+    7.5,
+    15.0
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    78.0,
+    18.0,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    78.0,
+    25.5,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    84.0,
+    18.0,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    84.0,
+    25.5,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    90.0,
+    18.0,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    90.0,
+    25.5,
+    6.0,
+    4.5
+   ]
   }
  ],
  "structures": [
@@ -104,7 +275,7 @@
     9.0,
     12.0
    ],
-   "label": "Bastione Nord B2, terrazza a +120 m: la torre nord del 372"
+   "label": "Bastione Nord B2, terrazza a +120 m: la torre di espansione del 1372"
   },
   {
    "type": "🧱",
@@ -155,33 +326,6 @@
    "label": "BRECCIA EST nella cinta (macerie, terreno difficile)"
   },
   {
-   "type": "🗿",
-   "rect": [
-    42.0,
-    6.0,
-    3.0,
-    3.0
-   ],
-   "label": "Statua del Re Antenato (4 m; base spingibile For CD 20 / Storia CD 15: rivela il tunnel)"
-  },
-  {
-   "type": "❔",
-   "at": [
-    42.0,
-    3.0
-   ]
-  },
-  {
-   "type": "🔒",
-   "rect": [
-    51.0,
-    3.0,
-    6.0,
-    1.5
-   ],
-   "label": "Porta dell'atrio, sbarrata: gli orchi la sfondano dopo la ritirata"
-  },
-  {
    "type": "💀",
    "at": [
     24.0,
@@ -191,8 +335,8 @@
   {
    "type": "💀",
    "at": [
-    66.0,
-    18.0
+    57.0,
+    19.5
    ]
   },
   {
@@ -248,6 +392,186 @@
     1.5
    ],
    "label": "Scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100)"
+  },
+  {
+   "type": "⚒",
+   "at": [
+    39.0,
+    9.0
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    37.5,
+    13.5
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    69.0,
+    13.5
+   ]
+  },
+  {
+   "type": "🏮",
+   "rect": [
+    39.0,
+    6.0,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🔔",
+   "at": [
+    64.5,
+    4.5
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    63.0,
+    4.5
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    70.5,
+    25.5
+   ]
+  },
+  {
+   "type": "🗿",
+   "rect": [
+    52.5,
+    6.0,
+    3.0,
+    3.0
+   ],
+   "label": "Statua del Re Antenato (4 m; base spingibile For CD 20 / Storia CD 15: rivela il tunnel); sta appoggiata al muro nord del nucleo, sull'asse della Porta Interna"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    52.5,
+    25.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    69.0,
+    25.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    42.0,
+    7.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    42.0,
+    16.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    61.5,
+    7.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    61.5,
+    16.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "❔",
+   "at": [
+    51.0,
+    4.5
+   ]
+  },
+  {
+   "type": "🔒",
+   "rect": [
+    55.5,
+    4.5,
+    6.0,
+    1.5
+   ],
+   "label": "Porta dell'atrio, sbarrata: gli orchi la sfondano dopo la ritirata"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    36.0,
+    18.0,
+    1.5,
+    4.5
+   ],
+   "label": "BRECCIA OVEST nel muro del nucleo del 372 (macerie, terreno difficile)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    70.5,
+    18.0,
+    1.5,
+    4.5
+   ],
+   "label": "BRECCIA EST nel muro del nucleo del 372 (macerie, terreno difficile)"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    22.5,
+    10.5,
+    3.0,
+    1.5
+   ],
+   "label": "Caserma ovest: quartieri e armeria (porta sul cortile)"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    84.0,
+    10.5,
+    3.0,
+    1.5
+   ],
+   "label": "Caserma est: magazzino e quartieri (porta sul cortile)"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    18.0,
+    22.5,
+    1.5,
+    3.0
+   ],
+   "label": "Sala lunga ovest: cappella (porta sul cortile)"
   }
  ],
  "hazards": [
@@ -279,7 +603,7 @@
    "token": "🔵",
    "area": {
     "rect": [
-     39.0,
+     45.0,
      12.0,
      18.0,
      4.5
@@ -293,10 +617,10 @@
    "token": "🔵",
    "area": {
     "rect": [
-     33.0,
-     9.0,
+     39.0,
+     10.5,
      3.0,
-     12.0
+     10.5
     ]
    },
    "quantity": 15
@@ -307,10 +631,10 @@
    "token": "🔵",
    "area": {
     "rect": [
-     60.0,
-     9.0,
+     66.0,
+     10.5,
      3.0,
-     12.0
+     10.5
     ]
    },
    "quantity": 15
@@ -321,7 +645,7 @@
    "token": "🔵",
    "area": {
     "rect": [
-     36.0,
+     42.0,
      21.0,
      18.0,
      3.0
@@ -334,7 +658,7 @@
    "name": "Re Thorek XIII (barella) (8 PF, morente)",
    "token": "🔵",
    "at": [
-    46.5,
+    52.5,
     13.5
    ]
   },
@@ -343,7 +667,7 @@
    "name": "Harbek Runaforte (Clr)",
    "token": "🔵",
    "at": [
-    48.0,
+    54.0,
     13.5
    ]
   },
@@ -352,7 +676,7 @@
    "name": "Borin Giuraferro (Ftr)",
    "token": "🔵",
    "at": [
-    45.0,
+    51.0,
     6.0
    ]
   },
@@ -361,7 +685,7 @@
    "name": "Dara Occhiolesto (Rgr)",
    "token": "🔵",
    "at": [
-    43.5,
+    54.0,
     6.0
    ]
   },
@@ -370,8 +694,8 @@
    "name": "Nala Cantapietre (Brd)",
    "token": "🔵",
    "at": [
-    40.5,
-    4.5
+    49.5,
+    6.0
    ]
   },
   {
@@ -434,16 +758,16 @@
      39.0
     ],
     [
-     52.5,
+     54.0,
      39.0
     ],
     [
-     52.5,
+     54.0,
      36.0
     ],
     [
-     48.0,
-     24.0
+     54.0,
+     25.5
     ]
    ],
    "color": "#d62828"
@@ -460,8 +784,16 @@
      22.5
     ],
     [
-     63.0,
-     18.0
+     73.5,
+     22.5
+    ],
+    [
+     73.5,
+     19.5
+    ],
+    [
+     70.5,
+     19.5
     ]
    ],
    "color": "#d62828"
@@ -478,8 +810,20 @@
      22.5
     ],
     [
+     7.5,
+     13.5
+    ],
+    [
      33.0,
-     18.0
+     13.5
+    ],
+    [
+     33.0,
+     19.5
+    ],
+    [
+     36.0,
+     19.5
     ]
    ],
    "color": "#d62828"
@@ -488,16 +832,16 @@
    "name": "Evacuazione nani → tunnel dietro la statua (NORD)",
    "path": [
     [
-     46.5,
+     52.5,
      13.5
     ],
     [
-     45.0,
-     4.5
+     51.0,
+     6.0
     ],
     [
-     42.0,
-     3.0
+     51.0,
+     4.5
     ]
    ],
    "color": "#2c8c3c"

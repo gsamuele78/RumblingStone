@@ -71,9 +71,9 @@
 <circle cx="676" cy="654" r="12.88" fill="#efe4c9" opacity="0.75" filter="url(#softblur)"/>
 <ellipse cx="677.0" cy="657.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
 <use href="#pr_lowwall" x="662" y="640" width="28" height="28"/>
-<circle cx="1712" cy="654" r="12.88" fill="#efe4c9" opacity="0.75" filter="url(#softblur)"/>
-<ellipse cx="1713.0" cy="657.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
-<use href="#pr_secretdoor" x="1698" y="640" width="28" height="28"/>
+<circle cx="1684" cy="654" r="12.88" fill="#efe4c9" opacity="0.75" filter="url(#softblur)"/>
+<ellipse cx="1685.0" cy="657.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
+<use href="#pr_secretdoor" x="1670" y="640" width="28" height="28"/>
 <circle cx="1768" cy="654" r="12.88" fill="#efe4c9" opacity="0.75" filter="url(#softblur)"/>
 <ellipse cx="1769.0" cy="657.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
 <use href="#pr_door" x="1754" y="640" width="28" height="28"/>
@@ -2429,10 +2429,10 @@
 <text x="1674" y="1269" font-size="10.5" font-weight="bold" fill="#2c2313">Pianerottolo davanti alla Porta Interna, +100 m</text>
 <rect x="1138" y="1312" width="1176" height="28" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="1142" y="1325" font-size="10.5" font-weight="bold" fill="#2c2313">Scarpa di 20 m fra il cortile esterno (+80) e il cortile interno (+100)</text>
-<path d="M1712 1578L1124 1410L1124 1298L1712 1298L1712 1242L1712 934L1712 766L1712 682L1712 654" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1712 1578L1124 1410L1124 1298L1712 1298L1712 1242L1712 934L1712 766L1712 682L1712 654" fill="none" stroke="#2c8c3c" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1712 1578L1124 1410L1124 1298L1712 1298L1712 1242L1712 934L1684 766L1684 682L1684 654" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1712 1578L1124 1410L1124 1298L1712 1298L1712 1242L1712 934L1684 766L1684 682L1684 654" fill="none" stroke="#2c8c3c" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1712" cy="1578" r="3.4" fill="#2c8c3c" stroke="#ffffff" stroke-width="1"/>
-<path d="M1712 654L1715.5 660.06L1708.5 660.06Z" fill="#2c8c3c"/>
+<path d="M1684 654L1687.5 660.06L1680.5 660.06Z" fill="#2c8c3c"/>
 <path d="M1712 2306L1712 2166" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1712 2306L1712 2166" fill="none" stroke="#d62828" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1712" cy="2306" r="3.4" fill="#d62828" stroke="#ffffff" stroke-width="1"/>
@@ -2533,7 +2533,7 @@
 <text x="68" y="2631" font-size="11" fill="#3b2e1e">BX57 — Riserva del cortile esterno: 2 unità di balestrieri e 1 di veterani</text>
 <line x1="46" y1="2642" x2="62" y2="2642" stroke="#2c8c3c" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 2642L59.67 2644.5L59.67 2639.5Z" fill="#2c8c3c"/>
-<text x="70" y="2646" font-size="11" fill="#3b2e1e">Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel): BH54 → AM48 → AM44 → BH44 → BH42 → BH31 → BH25 → BH22 → BH21</text>
+<text x="70" y="2646" font-size="11" fill="#3b2e1e">Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel): BH54 → AM48 → AM44 → BH44 → BH42 → BH31 → BG25 → BG22 → BG21</text>
 <line x1="46" y1="2657" x2="62" y2="2657" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 2657L59.67 2659.5L59.67 2654.5Z" fill="#d62828"/>
 <text x="70" y="2661" font-size="11" fill="#3b2e1e">Approccio Mano Rossa (da SUD): BH80 → BH75</text>

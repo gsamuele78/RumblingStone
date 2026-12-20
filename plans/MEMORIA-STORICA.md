@@ -5846,3 +5846,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** nessuna nuova: S1, S2, edifici e «libero vicino» sono le scelte di Jfs. Il portone dell'atrio resta da 6 m (4 celle contro le 2 del 372): lo scarto di larghezza si dichiara nel lotto della H3-1.
 - **Misura:** `sovrapposizione_372_1372.py`: la 2A non ha più oggetti mancanti né asse fuori tolleranza (asse 0 colonne); unità spostate 0 su 17; `qualita_mappe.py` 0 errori, voto medio 97; `test_contratti_mappe.py` e `test_sovrapposizione_372_1372.py` 36 passati.
 - **Questioni aperte:** H3-1 (altra PR) con 7 oggetti, asse a +6 e torre nord a +38; la torre nord del 372 sta nel muro nord (BO21) e B2 resta torre di espansione; i testi che dicono «Re a 8 pf» e «statua a 31,5 m» fuori da DEF-2 (ARC08-10, ARC08-11, Guida) da allineare.
+
+### MS-0483 · 2026-12-20 · R-267: il cortile del 372 sulla H3-1, con brecce nel nucleo e il tunnel a fianco della statua
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0117
+- **Nodo:** R-267
+- **Temi:** arc08 mappa-h3-1 cortile-372 sovrapposizione brecce tunnel
+- **Origine:** Jfs 16/12 (S1, S2, edifici); card sulla H3-1 del 20/12 (muri del nucleo: brecce o regge).
+- **Testo:** la H3-1 è lo stesso cortile della 2A spostato di 24 colonne e 17 righe, quindi la stessa stampa del nucleo vale per entrambe. Con i muri del 372 pieni i fiancheggiatori delle brecce della cinta non avrebbero raggiunto l'anello e i tre fronti sarebbero diventati uno solo: due brecce di macerie nei muri ovest ed est del nucleo, alla stessa riga di quelle della cinta, tengono la tattica e i tempi (card a Jfs, consigliata). Nani e PG sono attorno alla statua e alla porta del nucleo; la pozza d'acido che cadeva sotto l'arco est è stata spostata. Il ❔ del tunnel sta ora nel muro a ovest della statua, in una cella con un lato percorribile: `collaudo_mappe` lo dava «murato» quando era dietro la statua. Stessa correzione sulla 2A. La larghezza dell'atrio (4 celle contro 2) è dichiarata in `plans/sovrapposizione-372-1372.json` con la decisione.
+- **Decisioni:** dipende dalla card di Jfs sulle brecce: se sceglie «Il nucleo regge» va riscritta la tattica di H3-1.
+- **Misura:** `sovrapposizione_372_1372.py --strict`: 8 oggetti su 8, 0 rilievi; H3-1 `qualita_mappe` voto 96, `collaudo_mappe` 0 errori; 36 test passati (il test della baseline R-266 è aggiornato di proposito).
+- **Questioni aperte:** il testo di DEF-2 e della Guida che parla della H3-1 per il tempo di evacuazione non è cambiato; i posti degli edifici sono [INFERRED].

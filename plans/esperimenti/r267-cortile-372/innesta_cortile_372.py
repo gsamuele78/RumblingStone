@@ -13,8 +13,8 @@ nucleo traslato e i quattro edifici, sposta sul libero vicino le unità che
 cadono su una cella occupata e scrive l'elenco «da → a». Non tocca la griglia
 del master: la griglia si ridipinge con `compile_map_json.py` dal contratto.
 
-    python3 plans/esperimenti/r267-cortile-372/innesta_cortile_372.py            # stampa le modifiche
-    python3 plans/esperimenti/r267-cortile-372/innesta_cortile_372.py --scrivi   # riscrive il contratto
+    python3 plans/esperimenti/r267-cortile-372/innesta_cortile_372.py [--mappa 2A|H3-1]           # stampa
+    python3 plans/esperimenti/r267-cortile-372/innesta_cortile_372.py [--mappa 2A|H3-1] --scrivi  # riscrive
 """
 from __future__ import annotations
 
@@ -25,12 +25,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 C372 = ROOT / "07_il Portale Della Forgia Eterna/Mappe/contratti-json/ARC07-CORTILE-INTERNO.json"
-C2A = ROOT / "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-2A-fortezza.json"
+MAPPE = {
+    "2A": ROOT / "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-2A-fortezza.json",
+    "H3-1": ROOT / "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-H3-1-cortile-sfondato.json",
+}
 SC = 1.5
-DCOL, DRIG = 48, 17  # traslazione del nucleo, in celle (colonne, righe)
-# cortile interno della 2A, in celle (colonne 30-89, righe 20-39)
+DCOL, DRIG = 48, 17  # traslazione del nucleo, in celle (colonne, righe); main() la cambia per la H3-1
+# cortile interno, in celle (col0, riga0, col1, riga1): 2A colonne 30-89, righe 20-39
 CORTILE = (30, 20, 90, 40)
-NUOVA_STATUA = [59 * SC, 21 * SC, 2 * SC, 2 * SC]
 
 
 def m(v):  # celle -> metri
@@ -71,18 +73,19 @@ def nucleo_372(spec372):
     return regioni, strutture
 
 
-def edifici():
-    """I quattro edifici del cortile allargato (Jfs 16/12, «Sì, nel cortile allargato»)."""
+def edifici(oc=0, orr=0):
+    """I quattro edifici del cortile allargato (Jfs 16/12, «Sì, nel cortile allargato»).
+    Le coordinate sono quelle della 2A; `oc` e `orr` le portano sull'altra mappa."""
     def box(c, r, w, h):
-        return {"terrain": "⬛", "rect": [m(c), m(r), m(w), m(h)]}
+        return {"terrain": "⬛", "rect": [m(c + oc), m(r + orr), m(w), m(h)]}
 
     def porta(c, r, w, h, nome):
-        return {"type": "🚪", "rect": [m(c), m(r), m(w), m(h)], "label": nome}
+        return {"type": "🚪", "rect": [m(c + oc), m(r + orr), m(w), m(h)], "label": nome}
 
     reg = [box(32, 21, 14, 4), box(74, 21, 14, 4), box(32, 28, 5, 10)]
     for c in (76, 80, 84):
         for r in (29, 34):
-            reg.append({"terrain": "🎪", "rect": [m(c), m(r), m(4), m(3)]})
+            reg.append({"terrain": "🎪", "rect": [m(c + oc), m(r + orr), m(4), m(3)]})
     st = [porta(39, 24, 2, 1, "Caserma ovest: quartieri e armeria (porta sul cortile)"),
           porta(80, 24, 2, 1, "Caserma est: magazzino e quartieri (porta sul cortile)"),
           porta(36, 32, 1, 2, "Sala lunga ovest: cappella (porta sul cortile)")]
@@ -106,47 +109,112 @@ def libere_vicino(cella, occupate, centri):
     return mig[1]
 
 
+def porta_atrio_e_tunnel(spec, col, riga, w=4):
+    """Il portone dell'atrio (6 m) e il ❔ del tunnel nel muro nord del nucleo."""
+    return [{"type": "❔", "at": [m(col - 1), m(riga)]},  # nel muro, a fianco della statua: ha un lato percorribile
+            {"type": "🚪", "rect": [m(col + 2), m(riga), m(w), m(1)],
+             "label": "Porta dell'atrio della cittadella (6 m): cade il Giorno 3"}]
+
+
+def innesta_2a(spec):
+    vecchi = [s for s in spec["structures"]
+              if s["type"] in ("🗿", "❔") or (s["type"] == "🚪" and s["rect"][1] == 28.5)]
+    spec["structures"] = [s for s in spec["structures"] if s not in vecchi]
+    reg, st = nucleo_372(json.loads(C372.read_text(encoding="utf-8")))
+    ereg, est = edifici()
+    st += porta_atrio_e_tunnel(spec, 59, 20)
+    for mv in spec["movements"]:
+        if mv["name"].startswith("Ritirata"):
+            mv["path"] = [[88.5, 79.5], [57.75, 70.5], [57.75, 64.5], [88.5, 64.5], [88.5, 61.5],
+                          [88.5, 45.0], [87.0, 36.0], [87.0, 31.5], [87.0, 30.75]]
+    return reg, st, ereg, est, len(vecchi), {}
+
+
+def innesta_h31(spec):
+    """H3-1: il cortile è lo stesso della 2A, spostato di 24 colonne e 17 righe (6, 3 invece di 30, 20)."""
+    vecchi = [s for s in spec["structures"] if s["type"] in ("🗿", "❔", "🔒")]
+    spec["structures"] = [s for s in spec["structures"] if s not in vecchi]
+    reg, st = nucleo_372(json.loads(C372.read_text(encoding="utf-8")))
+    ereg, est = edifici(-24, -17)
+    st += [{"type": "❔", "at": [m(34), m(3)]},  # nel muro, a fianco della statua: ha un lato percorribile
+           {"type": "🔒", "rect": [m(37), m(3), m(4), m(1)],
+            "label": "Porta dell'atrio, sbarrata: gli orchi la sfondano dopo la ritirata"}]
+    # statua: la 2A la dà alta 4 m su una base di 3 × 3 m (2 × 2 celle); qui conserva la sua regola di gioco
+    for s in st:
+        if s["type"] == "🗿":
+            s["label"] = ("Statua del Re Antenato (4 m; base spingibile For CD 20 / Storia CD 15: rivela il "
+                          "tunnel); sta appoggiata al muro nord del nucleo, sull'asse della Porta Interna")
+    # brecce nei muri del nucleo, allineate a quelle della cinta (card di Jfs sulla H3-1)
+    for nome, col in (("OVEST", 24), ("EST", 47)):
+        st.append({"type": "🪨", "rect": [m(col), m(12), m(1), m(3)],
+                   "label": f"BRECCIA {nome} nel muro del nucleo del 372 (macerie, terreno difficile)"})
+    # la pozza d'acido a (44, 12) cadrebbe sotto l'arco est: va nella cella libera fra il nucleo e l'arco sud
+    for s in spec["structures"]:
+        if s["type"] == "💀" and s["at"] == [66.0, 18.0]:
+            s["at"] = [m(38), m(13)]
+    # i nani si dispongono attorno alla statua e alla porta del nucleo
+    nuove = {"Nucleo": {"rect": [m(30), m(8), m(12), m(3)]},
+             "Anello difensivo — arco OVEST": {"rect": [m(26), m(7), m(2), m(7)]},
+             "Anello difensivo — arco EST": {"rect": [m(44), m(7), m(2), m(7)]},
+             "Anello difensivo — arco SUD": {"rect": [m(28), m(14), m(12), m(2)]}}
+    for u in spec["units"]:
+        for k, a in nuove.items():
+            if u["name"].startswith(k):
+                u["area"] = a
+        for k, (c, r) in {"Re Thorek": (35, 9), "Harbek": (36, 9), "Borin": (34, 4),
+                          "Dara": (36, 4), "Nala": (33, 4)}.items():
+            if u["name"].startswith(k):
+                u["at"] = [m(c), m(r)]
+    for mv in spec["movements"]:
+        if mv["name"].startswith("Assalto orchi su per la scala ovest"):
+            mv["path"] = [[45.0, 46.5], [22.5, 42.0], [22.5, 39.0], [54.0, 39.0], [54.0, 36.0], [54.0, 25.5]]
+        elif mv["name"].startswith("Assalto orchi dalla BRECCIA EST"):
+            mv["path"] = [[106.5, 22.5], [99.0, 22.5], [73.5, 22.5], [73.5, 19.5], [70.5, 19.5]]
+        elif mv["name"].startswith("Assalto orchi dalla BRECCIA OVEST"):
+            mv["path"] = [[0.0, 22.5], [7.5, 22.5], [7.5, 13.5], [33.0, 13.5], [33.0, 19.5], [36.0, 19.5]]
+        elif mv["name"].startswith("Evacuazione"):
+            mv["path"] = [[52.5, 13.5], [51.0, 6.0], [51.0, 4.5]]
+    return reg, st, ereg, est, len(vecchi), {}
+
+
 def main() -> int:
+    global DCOL, DRIG, CORTILE
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--scrivi", action="store_true", help="riscrive il contratto della 2A")
+    ap.add_argument("--mappa", choices=sorted(MAPPE), default="2A")
+    ap.add_argument("--scrivi", action="store_true", help="riscrive il contratto della mappa")
     a = ap.parse_args()
+    if a.mappa == "H3-1":
+        DCOL, DRIG, CORTILE = 24, 0, (6, 3, 66, 23)
+    path = MAPPE[a.mappa]
     s372 = json.loads(C372.read_text(encoding="utf-8"))
-    spec = json.loads(C2A.read_text(encoding="utf-8"))
-    if any(s.get("type") == "🗿" and s["rect"][0] == NUOVA_STATUA[0] for s in spec["structures"]):
+    spec = json.loads(path.read_text(encoding="utf-8"))
+    statua_x = m(11 + DCOL)
+    if any(s.get("type") == "🗿" and s["rect"][0] == statua_x for s in spec["structures"]):
         print("già innestato: niente da fare")
         return 0
-
-    # 1. toglie vecchia statua, vecchio portone dell'atrio e il suo ❔
-    vecchi = [s for s in spec["structures"]
-              if s["type"] == "🗿" or s["type"] == "❔" or (s["type"] == "🚪" and s["rect"][1] == 28.5)]
-    spec["structures"] = [s for s in spec["structures"] if s not in vecchi]
-
-    # 2. il nucleo e gli edifici
-    reg, st = nucleo_372(s372)
-    ereg, est = edifici()
+    reg, st, ereg, est, tolte, _ = (innesta_2a if a.mappa == "2A" else innesta_h31)(spec)
+    for s in spec["structures"]:  # B2 è la torre di espansione del 1372, non la torre nord del 372
+        if "label" in s and "la torre nord del 372" in s["label"]:
+            s["label"] = s["label"].replace("la torre nord del 372", "la torre di espansione del 1372")
     spec["regions"] += reg + ereg
-    # portone dell'atrio del 1372: 6 m, centrato sull'atrio del 372 (+3 colonne dalla statua)
-    st.append({"type": "🚪", "rect": [m(61), m(20), m(4), m(1)],
-               "label": "Porta dell'atrio della cittadella (6 m): cade il Giorno 3"})
-    st.append({"type": "❔", "at": [m(59), m(20)]})
     spec["structures"] += st + est
 
-    # 3. unità sulle celle occupate
+    # le unità che cadono su una cella occupata vanno sulla più vicina libera
     occ = set()
-    for r in spec["regions"][-len(reg) - len(ereg):]:
+    for r in reg + ereg:
         if r["terrain"] in ("🏰", "⬛", "🟦", "🎪"):
             occ |= celle(r["rect"])
     for s in st + est:
-        if "rect" in s and s["type"] in ("🗿", "⚒", "🏮", "🏗", "🔔", "🗼", "🪨", "🚪"):
+        if "rect" in s and s["type"] in ("🗿", "⚒", "🏮", "🏗", "🔔", "🗼", "🪨", "🚪", "🔒"):
             occ |= celle(s["rect"])
         elif "at" in s and s["type"] in ("⚒", "🏗", "🔔", "🗼", "🪨", "❔"):
             occ.add((int(s["at"][0] // SC), int(s["at"][1] // SC)))
-    centri = [(60, 40), (59, 21)]  # centro della Porta Interna e della statua
+    centri = [(60 - 48 + DCOL, 40 - 17 + DRIG), (59 - 48 + DCOL, 21 - 17 + DRIG)]
     spostate, bloccate = [], []
     for u in spec["units"]:
         if "at" in u:
             c = (int(u["at"][0] // SC), int(u["at"][1] // SC))
-            if c in occ:
+            if c in occ and not (a.mappa == "H3-1" and u["name"].startswith("Dara")):  # Dara sta sulla statua
                 n = libere_vicino(c, occ, centri)
                 u["at"] = [m(n[0]), m(n[1])]
                 spostate.append((u["name"], c, n))
@@ -154,20 +222,15 @@ def main() -> int:
             cs = celle(u["area"]["rect"])
             if cs & occ:
                 bloccate.append((u["name"], sorted(cs & occ)[:6]))
-    # 4. la ritirata finisce sulla statua e sull'uscita nascosta
-    for mv in spec["movements"]:
-        if mv["name"].startswith("Ritirata"):
-            mv["path"] = [[88.5, 79.5], [57.75, 70.5], [57.75, 64.5], [88.5, 64.5], [88.5, 61.5],
-                          [88.5, 45.0], [88.5, 36.0], [88.5, 31.5], [88.5, 30.75]]
 
-    print(f"regioni +{len(reg) + len(ereg)}, strutture +{len(st) + len(est)} (tolte {len(vecchi)})")
+    print(f"{a.mappa}: regioni +{len(reg) + len(ereg)}, strutture +{len(st) + len(est)} (tolte {tolte})")
     for nome, da, a_ in spostate:
         print(f"  sposta {nome}: {da} → {a_}")
     for nome, cs in bloccate:
         print(f"  ⚠ area su celle occupate: {nome} {cs}")
     if a.scrivi:
-        C2A.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"scritto {C2A.relative_to(ROOT)}")
+        path.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"scritto {path.relative_to(ROOT)}")
     return 1 if bloccate else 0
 
 

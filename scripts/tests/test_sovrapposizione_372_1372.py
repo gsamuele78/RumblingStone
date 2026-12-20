@@ -370,8 +370,9 @@ class TestBaselineR266(unittest.TestCase):
     rapporto sia ben formato e che i rilievi siano quelli noti.
     """
 
-    OGGETTI_NOTI_MANCANTI = {"fucina", "incudine", "pozzo", "campane", "gru", "postierla", "torre-est"}
-    SCARTI_NOTI = {"asse", "torre-nord", "atrio"}
+    # R-267 (2026-12-20): il nucleo del 372 sta nella 2A e nella H3-1; resta dichiarata solo la larghezza dell'atrio
+    OGGETTI_NOTI_MANCANTI = set()
+    SCARTI_NOTI = set()
 
     @classmethod
     def setUpClass(cls):
@@ -401,7 +402,9 @@ class TestBaselineR266(unittest.TestCase):
         self.assertEqual(mancanti, self.OGGETTI_NOTI_MANCANTI)
         self.assertEqual(scarti, self.SCARTI_NOTI)
         presenti = {o["id"] for o in self.rap["oggetti"] if o["stato"] == "presente"}
-        self.assertEqual(presenti, {"statua"})
+        self.assertEqual(presenti, {o["id"] for o in self.dati["oggetti"]})
+        dichiarati = {s["id"] for s in self.rap["scarti"] if s["stato"] == "dichiarato"}
+        self.assertEqual(dichiarati, {"atrio"})
 
     def test_la_misura_non_scrive_niente(self):
         prima = S.DATI.read_bytes()
