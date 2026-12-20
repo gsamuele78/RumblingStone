@@ -209,13 +209,13 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: intestazione del piano, riga di `INDEX.md` e riga di `CHANGELOG.md` dicono ✅ nello stesso commit.
   - Misura: `python3 scripts/check_plans_discipline.py` esce 0 e `grep -n "✅" plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` trova l'intestazione.
 
-- [ ] **R-169** Un misuratore automatico della qualità editoriale dei booklet, accanto al cieco di Jfs e mai al suo posto
-  - Padre: B · Canale: unstable · Resp: `sviluppatore` con `autore-documenti`, Jfs per il fascicolo cieco · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 11:35, «un misuratore automatico di standard editoriale per i booklet di stampa nello stesso modo del misuratore automatico della qualità della prosa»; ricerca in `plans/esperimenti/giudice-impaginazione-2026-12-05/RICERCA.md` · Card: cmsg_019sykApdKEBBe8D8NJyiFEGQsJWDhcCidGQWWk7eRjmQP, Jfs 5/12 12:03 «Sì, dopo la prova a verità nota» · Budget: 30 · Milestone: v1.5.0
-  - Chiusura: il giudice ha tre strati (ADR-0187): la guardia di `scripts/misura_stampa.py` con i suoi tetti in CI (fuori margine, schede spezzate, pagine corte, sovrapposizioni), i vincoli di leggibilità con fonte (occhio ≥ 1,46 mm, interlinea 1,20-1,45 e ≥ 3 volte l'occhio, 45-66 caratteri per riga, contrasto ≥ 7:1) e il voto cieco di Jfs fra le composizioni che passano i primi due; il modello visivo non decide mai. Resta da fare la guardia su `text.costs` di `widow` e `orphan` (typst 0.15 le impedisce con ogni valore diverso da `0%`; 0 e 0 sui due booklet dell'arco 07, misurati il 5/12).
-  - Misura: `python3 scripts/misura_stampa.py --tutti --check` esce 0 sul tema col default nuovo (corpo 10,8 pt, box in tondo); la guardia su `text.costs` non c'è (`grep -n costs scripts/typst/tema-rumblingstone.typ` non trova niente).
+- [x] **R-169** Un misuratore automatico della qualità editoriale dei booklet, accanto al cieco di Jfs e mai al suo posto
+  - Padre: B · Canale: unstable · Resp: `sviluppatore` con `autore-documenti`, Jfs per il fascicolo cieco · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 11:35, «un misuratore automatico di standard editoriale per i booklet di stampa nello stesso modo del misuratore automatico della qualità della prosa»; ricerca in `plans/esperimenti/giudice-impaginazione-2026-12-05/RICERCA.md` · Card: cmsg_019sykApdKEBBe8D8NJyiFEGQsJWDhcCidGQWWk7eRjmQP, Jfs 5/12 12:03 «Sì, dopo la prova a verità nota» · Budget: 30 · Thread: Misurare in automatico la qualità editoriale dei booklet · Milestone: v1.5.0 · Visto: #965 · 9846d2f5 · 2026-12-20 · azione piano
+  - Chiusura: il giudice ha tre strati (ADR-0187): la guardia di `scripts/misura_stampa.py` con i suoi tetti in CI (fuori margine, schede spezzate, pagine corte, sovrapposizioni), i vincoli di leggibilità con fonte (occhio ≥ 1,46 mm, interlinea 1,20-1,45 e ≥ 3 volte l'occhio, 45-66 caratteri per riga, contrasto ≥ 7:1) e il voto cieco di Jfs fra le composizioni che passano i primi due; il modello visivo non decide mai. La quarta guardia, su `text.costs` di `widow` e `orphan` (typst 0.15 le impedisce con ogni valore diverso da `0%`; 0 e 0 sui due booklet dell'arco 07, misurati il 5/12), è in `misura_stampa.py --costi` e gira dentro `--check` prima della compilazione. Soddisfatta nel codice: manca solo la PR, e con lei il Visto per il [x].
+  - Misura: `python3 scripts/misura_stampa.py --tutti --check` esce 0 sul tema col default nuovo (corpo 10,8 pt, box in tondo); `python3 scripts/misura_stampa.py --costi` esce 0 sul tema (nessun `text.costs`) e con `#set text(costs: (widow: 0%))` nel tema esce 1. Limiti: la guardia è testuale e non vede un valore preso da una variabile; la misura di vedove e orfane sul PDF resta fuori.
   - Criteri:
     - [x] la ricerca con le misure sui booklet dell'arco 07 è nel repo · `test -f plans/esperimenti/giudice-impaginazione-2026-12-05/RICERCA.md`
-    - [ ] una guardia fallisce se tema o motore portano `text.costs` di `widow` o `orphan` a `0%` · `grep -n "costs" scripts/misura_stampa.py`
+    - [x] una guardia fallisce se tema o motore portano `text.costs` di `widow` o `orphan` a `0%` · `python3 scripts/misura_stampa.py --costi`
     - [x] superato dal giudice a tre strati: il giudice VLM a 16 coppie su 20 della prova a verità nota è fallito ed è abbandonato (Qwen3-VL-8B 13/20, 8/20 e 11/20; 27B in media 9/20; bias di posizione), sostituito dal giudice a tre strati · `test -f plans/adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md`
     - [x] il fascicolo cieco 3 (22 coppie, 18/12) è votato da Jfs e il default nuovo scelto su card: variante più leggibile 16 a 4 con 2 pari · `grep -n "Fascicolo cieco 3" plans/esperimenti/giudice-impaginazione-2026-12-05/RICERCA.md`
     - [x] la guardia è verde sui 23 manifest col default nuovo: la esegue il job «Misure di stampa dei booklet» della CI, che supera il tempo di un criterio (120 s); qui il test della scheda che la faceva fallire · `python3 -m pytest -q scripts/tests/test_scheda_due_colonne.py`
@@ -753,6 +753,14 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Criteri:
     - [ ] il rapporto confronta bandit e ruff sugli stessi file e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-bandit.md`
 
+- [ ] **R-296** Quando una milestone è pronta, `milestone.yml` apre da solo la PR di rilascio in bozza, senza mai doppioni
+  - Padre: D · Canale: testing · Resp: `piattaforma`, `sviluppatore`, `autore-documenti` · Dip: — · Dal: 2026-12-20 · Fonte: card di Jfs 20/12 «Sì, PR in bozza» (cmsg_019sykApdKEBBe8D8NJyiFEGCHMKa15kUyC3J6YmcbEMQ8), ADR-0100, ADR-0152 · Budget: 20 · Milestone: continuo · Thread: Aprire da sola la PR di rilascio
+  - Chiusura: il job `rilascio` di `milestone.yml` prepara `rilascio/vX.Y.Z` con `release_plan.py --prepara` e apre la PR in bozza; una alla volta, nessuna se ce n'è una aperta, se il ramo ha già una PR (anche chiusa) o se la versione ha già tag o sezione. Release-please e changesets sono valutati e non adottati (ADR-0191).
+  - Misura: `python3 -m pytest -q scripts/tests/test_rilascio.py`: 35 test, di cui 7 eseguono il passo del workflow con una milestone finta, un `gh` finto e un remoto git locale. Non provato su GitHub.
+  - Criteri:
+    - [x] decisione, preparazione e passo del workflow provati a secco, con i sette casi senza doppioni · `python3 -m pytest -q scripts/tests/test_rilascio.py`
+    - [ ] al primo rilascio vero la PR si apre in bozza e i controlli richiesti partono · `non verificabile: serve una milestone pronta su GitHub`
+
 ## 7. Ondata E · ARC-08 e gioco
 
 - [ ] **R-040** #559 (ARC-08 al 14° e Fauci di Palude Vecchio da GS 15 a GS 16, proposta non ancora su main): revisione e merge
@@ -1230,6 +1238,15 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
     - [x] la misura separa richiamo e precisione e la confidenza ha regole fisse · `python3 -m pytest -q scripts/tests/test_catena_agenti.py`
     - [x] il set d'oro non peggiora · `python3 scripts/instradamento_agenti.py --check`
     - [x] la misura sul set d'oro gira · `python3 scripts/catena_agenti.py --misura`
+
+- [ ] **R-295** ARCHITETTURA.md in pari con gli ADR 0174-0183 e con quelli di stampa 0185-0188, diagrammi compresi, e indice e README con i numeri veri
+  - Padre: H · Resp: `autore-documenti` · Dip: R-182 · Dal: 2026-12-20 · Fonte: audit settimanale (`documentazione_allineata.py --attiva`, regola c: ARCHITETTURA indietro di 3 ADR); richieste del coordinatore del 14/12 e del 16/12 · Budget: 15 · Milestone: v1.5.0
+  - Chiusura: `docs/explanation/ARCHITETTURA.md` cita ognuno degli ADR 0174-0188 (0186 non esiste) con ciò che decidono, ha i diagrammi nuovi (§10.7 il giudice che resta fuori dal flusso, §14.3 dalla richiesta al nodo, alla milestone, alla sveglia, §19.4 la porta del motore e le interfacce), e README e `docs/INDEX.md` dichiarano il numero di diagrammi che il disco ha. Si chiude con il Visto della PR.
+  - Misura: ADR del 0174-0188 citati in ARCHITETTURA.md: 1 su 14 su `main` (solo 0184), 14 su 14 con il nodo; diagrammi 33 su `main`, 36 con il nodo; `python3 scripts/documentazione_allineata.py --attiva --json` dà `attiva: true` (regola c) su `main` e `attiva: false` con il nodo.
+  - Criteri:
+    - [ ] ogni ADR da 0174 a 0188 è citato in ARCHITETTURA.md · `for n in 0174 0175 0176 0177 0178 0179 0180 0181 0182 0183 0184 0185 0187 0188; do grep -q "ADR-$n" docs/explanation/ARCHITETTURA.md || echo manca $n; done`
+    - [ ] README e indice dicono i numeri veri · `python3 scripts/validate_docs.py --readme-fatti`
+    - [ ] la regola (c) della routine non scatta · `python3 scripts/documentazione_allineata.py --attiva --json`
 
 ## 9-quater. Ondata I · Gli automatismi del grafo e i messaggi di rientro
 
@@ -1917,11 +1934,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: D · Resp: thread «Verificare la copertura delle regole 3.5 e PF1e» con `regolista` · Thread: Verificare la copertura delle regole 3.5 e PF1e · Dip: R-221 · Dal: 2026-12-20 · Fonte: audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`); richiesta di Jfs del 20/12 «completare tutto quello che manca»; via del coordinatore · Milestone: v1.2.0
   - Chiusura: ciascuna categoria dell'audit senza dati entra nei plugin come nomi e numeri, con la fonte, in una PR per lotto e nell'ordine dell'audit. Lotto 1 condizioni (3.5: 38, PF1e: 34); poi modelli 3.5 (11), trappole (103 e 47), veleni e malattie, mostri e PNG PF1e (157 senza voce), ambienti e pericoli, archetipi, tratti, domini, incantesimi mitici ed epico; per il 3.5 oltre l'SRD, i manuali misurati sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
   - Lotto 1 (2026-12-20): condizioni in `sistemi/dnd35/dati/condizioni.toml` (38, tutte le voci di «Conditions» dell'SRD) e `sistemi/pf1e/dati/condizioni.toml` (34, tutte quelle del Core Rulebook del PRD), solo nome e numeri (attacco, CA, TS, prove, caratteristiche, velocità, azioni), capacità `regole.condizioni` nel catalogo; le discordanze 3.5/PF1e sono nell'intestazione del file PF1e (blinded, exhausted, grappled, pinned).
+  - Lotto 2 (2026-12-20): `sistemi/dnd35/dati/modelli.toml` (11 modelli dell'SRD: celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie, con GS per DV, naturale, caratteristiche, difese e tabelle di danno), capacità `regole.modelli` (PF1e punta al suo `modelli.toml` già esistente) e `scripts/dmcore/modelli_35.py` con `gs_con_modello`, `gs_licantropo`, `naturale_con_modello`, `caratteristiche_con_modello`.
+  - Lotto 3 (2026-12-20): trappole in `sistemi/dnd35/dati/trappole.toml` (103, tutte quelle dell'SRD, chiave nome e GS perché in 3.5 lo stesso nome compare a GS diversi) e `sistemi/pf1e/dati/trappole.toml` (57, da trap_details di tutti i libri del PRD), solo nome e numeri, generati da `plans/esperimenti/r292-trappole/estrai_trappole.py`, capacità `regole.trappole`. Il criterio sulle trappole si chiude col lotto 4 (veleni e malattie).
+  - Lotto 4 (2026-12-20): veleni, malattie e maledizioni in `sistemi/dnd35/dati/veleni_malattie.toml` (28 veleni e 10 malattie delle tabelle dell'SRD) e `sistemi/pf1e/dati/veleni_malattie.toml` (160 veleni, 46 malattie, 11 maledizioni, da `affliction_details` di tutti i libri del PRD), solo nome, via, CD, tiro salvezza, tempi, danni come dadi e prezzo, generati da `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py`, capacità `regole.veleni_malattie`.
   - Misura: prima, 0 condizioni nei dati (`grep fatigued sistemi` senza risultati); dopo, 38 e 34; `python3 scripts/sistemi.py --check` esce 0; il Bestiario non è toccato (violazioni e non verificabili invariati, 0 e 97).
   - Criteri:
     - [x] le condizioni di 3.5 e PF1e hanno i loro dati, i nomi coincidono con l'SRD e un test · `python3 -m pytest -q scripts/tests/test_condizioni.py`
-    - [ ] i modelli 3.5 si applicano e si disfanno come quelli PF1e · `python3 -m pytest -q scripts/tests/test_modelli_35.py`
-    - [ ] trappole, veleni e malattie hanno i loro dati · `python3 -m pytest -q scripts/tests/test_trappole_veleni.py`
+    - [x] i modelli 3.5 hanno i loro dati e i conti di GS, armatura naturale e caratteristiche (non applicano né disfano un blocco: quello resta fuori dal lotto) · `python3 -m pytest -q scripts/tests/test_modelli_35.py`
+    - [x] trappole, veleni e malattie hanno i loro dati · `python3 -m pytest -q scripts/tests/test_trappole.py scripts/tests/test_veleni_malattie.py`
     - [ ] i mostri e i PNG senza voce entrano nei dati base · `python3 -m pytest -q scripts/tests/test_creature_mancanti.py`
     - [ ] ambienti e pericoli, archetipi, tratti, domini e mitico hanno i loro dati · `python3 -m pytest -q scripts/tests/test_regole_dm_resto.py`
 

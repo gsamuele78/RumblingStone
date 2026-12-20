@@ -5728,6 +5728,15 @@
           "desc": "Esce 1 se un booklet supera un suo tetto o non è registrato."
         },
         {
+          "name": "--costi",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Solo la guardia statica: né widow né orphan a 0% nel typst del tema, del motore e delle varianti; gira anche dentro --check."
+        },
+        {
           "name": "--aggiorna",
           "type": "bool",
           "required": false,

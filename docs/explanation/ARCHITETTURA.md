@@ -6,6 +6,10 @@ Come è fatto il repo e come girano le sue catene, con un diagramma per
 ognuna. I diagrammi sono in Mermaid: GitHub li disegna da solo, e in locale
 li mostra qualunque editor con l'anteprima Markdown.
 
+Una scelta che si rifà a uno standard cita la fonte letta, con indirizzo e
+data di lettura ([ADR-0179](../../plans/adr/ADR-0179-le-decisioni-su-uno-standard-citano-la-fonte-letta.md)):
+gli ADR citati qui la riportano, e questa pagina rimanda a loro.
+
 Chi cerca **perché** una cosa è fatta così trova la decisione negli ADR
 ([`plans/adr/`](../../plans/adr/)), citati sotto ogni diagramma. Chi cerca
 **come si usa** uno strumento parte dal
@@ -29,6 +33,7 @@ Chi cerca **perché** una cosa è fatta così trova la decisione negli ADR
 14. [Il giro di una modifica: dal thread al merge](#14-il-giro-di-una-modifica-dal-thread-al-merge)
     - 14.1 [Agenti, hook e cancelli del thread](#141-agenti-hook-e-cancelli-del-thread)
     - 14.2 [Il registro dei nodi, il consumo e la sveglia del coordinatore](#142-il-registro-dei-nodi-il-consumo-e-la-sveglia-del-coordinatore)
+    - 14.3 [Dalla richiesta al nodo, alla milestone, alla sveglia](#143-dalla-richiesta-al-nodo-alla-milestone-alla-sveglia)
 15. [Le decisioni del DM](#15-le-decisioni-del-dm)
 16. [La piattaforma e i suoi tre canali](#16-la-piattaforma-e-i-suoi-tre-canali)
 17. [Il rilascio](#17-il-rilascio)
@@ -769,6 +774,31 @@ master e lo schema dei fronti (`scripts/schemas/fronti_orologi.schema.json`).
 | Stanza contro spaCy (PR #270) | non vince | resta spaCy |
 | coerenza fra ARC-07 e ARC-08 | contraddizioni vere, 4 residui dichiarati | cancello in CI |
 
+### 10.7 Il giudice automatico non entra nel flusso
+
+Un secondo parere automatico sulla qualità della prosa costerebbe quasi niente,
+ma farebbe passare per buono un testo che non lo è se sbaglia. Per questo il
+giudice è un candidato e non un passo ([ADR-0174](../../plans/adr/ADR-0174-il-giudice-automatico-della-prosa-non-entra-nel-flusso-finche-non-batte-la-linea-di-base.md)).
+La verità a cui si misura sono le 83 coppie votate alla cieca dal DM (59 di
+qualità, 24 di ritmo); la linea da battere è il modello a tratti con spaCy, 39
+coppie su 59 (0,661, Wilson 95% [0,534; 0,769]). Con Qwen3-4B su CPU nessuna
+configurazione la batte: il diretto fa 0,644 e ogni pratica aggiunta
+(rubrica, esempi, ragionamento) peggiora, per il bias di posizione. Il giudice
+resta fuori dalla catena finché non supera quella soglia e κ 0,60 col DM
+([ADR-0089](../../plans/adr/ADR-0089-un-llm-locale-per-la-prosa-si-misura-prima.md)); l'ultima parola
+resta il voto cieco ([ADR-0093](../../plans/adr/ADR-0093-la-prosa-migliora-se-la-sceglie-il-dm-alla-cieca.md)).
+
+```mermaid
+flowchart LR
+    SET["83 coppie votate alla cieca dal DM<br/>59 qualità, 24 ritmo"] --> BASE["linea di base<br/>modello a tratti con spaCy: 0,661"]
+    SET --> GIU["giudice automatico<br/>Qwen3-4B, 5 configurazioni"]
+    BASE --> CFR{"il giudice batte la base<br/>e κ ≥ 0,60 col DM?"}
+    GIU --> CFR
+    CFR -- "oggi no (diretto 0,644)" --> FUORI["resta fuori dalla catena<br/>unstable, solo misura"]
+    CFR -- "se sì" --> AIUTO["aiuto prima del voto,<br/>testing poi stable (ADR-0099)"]
+    AIUTO --> VOTO["voto cieco del DM<br/>ultima parola (ADR-0093)"]
+```
+
 ## 11. La catena delle mappe
 
 Una mappa nasce come griglia o contratto JSON e se ne ricavano tutte le
@@ -857,6 +887,8 @@ booklet; Terros resta fuori perché la misura peggiorava.
 | `misura_stampa --tutti --check` | corpo sotto 7 pt, testo oltre la gabbia, immagini sotto 300 dpi, riquadri spezzati, font | job `stampa-misurata`, tetti in `docs/audit/stampa-booklet.json` |
 | `misura_standard_tavolo` | per capitolo e persona: numeri, aspetto, ritratto, chi è, cosa vuole, tattica, mappa; note di lavoro in stampa | cricchetto nei test sulle note di lavoro |
 | `misura_fregio --base main --check` | la linguetta del margine esterno (ADR-0184): 5 mm dal bordo, contrasto ≥ 4,5, nulla sotto, testo del corpo uguale a main; `misura_carattere` misura corpo, x-height e contrasto contro gli AP | passo non bloccante nel job `stampa-misurata` |
+| `misura_stampa` sulle tabelle (ADR-0185, ADR-0188) | da quattro colonne in su la tabella sta a tutta pagina; da una a tre sta in colonna, e se in colonna è più alta di 12 cm scavalca, purché a tutta pagina non superi i 20 cm (oltre, scorre in colonna: un float non si spezza). `<!-- tabella: larga -->` e `<!-- tabella: colonna -->` vincono sempre | cancello di stampa, la guardia sull'altezza è nel tema |
+| il giudice dell'impaginazione (ADR-0187) | tre strati in ordine: guardia (le misure fisse di `misura_stampa`, che scartano prima del voto), leggibilità (occhio ≥ 1,46 mm, interlinea 1,20-1,45 e ≥ 3 volte l'occhio, 45-66 caratteri per riga, contrasto ≥ 7:1), voto cieco di Jfs. Il modello visivo è solo un segnalatore facoltativo | guardia in CI; il voto cieco resta del DM |
 | `misura_distanza_pagine` | sul PDF, le pagine fra dove una persona agisce e la pagina con CA e pf | indicatore, a mano |
 | `misura_distanza_pagine --volume` | lo standard del volume (ADR-0122): introduzione di capitolo (S1), chiavi d'area testo ↔ mappa (S2), mappa entro una pagina (S3), appendice regione e PNG (S4), ritratto dei PNG principali (S5), con le soglie prese da *Burnt Offerings* e *Red Hand of Doom* in `docs/audit/volume-booklet.json` | job `stampa-misurata`, passo non bloccante (testing) |
 
@@ -866,6 +898,9 @@ Riferimenti: [ADR-0105](../../plans/adr/ADR-0105-ogni-creatura-esce-nello-stesso
 [ADR-0108](../../plans/adr/ADR-0108-i-cancelli-deterministici-stanno-in-ogni-skill.md) (cricchetti e distanza in pagine),
 [ADR-0122](../../plans/adr/ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md) (lo standard del volume),
 [ADR-0184](../../plans/adr/ADR-0184-il-booklet-ha-un-fregio-nel-margine-esterno.md) (il fregio del margine e il carattere misurato),
+[ADR-0185](../../plans/adr/ADR-0185-le-tabelle-larghe-stanno-a-tutta-pagina.md) (le tabelle larghe a tutta pagina, con la guardia dei 12 e 20 cm),
+[ADR-0187](../../plans/adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md) (il giudice dell'impaginazione a tre strati),
+[ADR-0188](../../plans/adr/ADR-0188-le-tabelle-seguono-gli-ap-con-una-guardia-sull-altezza.md) (le tabelle seguono gli AP, con una guardia sull'altezza; supera le soglie di ADR-0185),
 [ADR-0190](../../plans/adr/ADR-0190-ogni-pr-ha-la-sua-milestone-e-la-barra-misura-il-lavoro-fatto.md) (la milestone su ogni PR),
 [GUIDA-BOOKLET-E-PDF](../how-to/GUIDA-BOOKLET-E-PDF.md).
 
@@ -974,6 +1009,7 @@ flowchart LR
 | `vincolo_skill.py` (PreToolUse su Edit e Write) | la prosa di gioco scritta senza `rumblingstone-narrative-style` | ADR-0146 |
 | `instradamento_agenti.py --prompt`, `--stop` | niente: suggerisce e misura | ADR-0146 |
 | `instradamento_agenti.py --cancello` | push e PR finché manca un agente della riga «Catena:», letta dal registro o, per il messaggio di avvio del thread, dalla trascrizione; agenti chiamati e deroghe, se la trascrizione non c'è più, dal registro per sessione; il canone fuori dal ramo di gruppo | ADR-0146, ADR-0149, ADR-0153 |
+| `catena_agenti.py` (ADR-0175) | niente: per una richiesta mista compone la catena a strati, prima i produttori (il master prima della prosa), poi i verificatori (`custode-canone`, `lettore-a-freddo`), poi `autore-documenti` una volta; dichiara la confidenza (alta, media, bassa); il cancello avvisa degli agenti che il diff chiede e la sessione non ha chiamato, senza bloccare | ADR-0175 |
 | `cricchetto_prosa.py` in CI | una norma di prosa che peggiora sui file di gioco cambiati | ADR-0146 |
 | `verifica_px.py`, `verifica_rimandi.py`, `.claude/agent-evals/` in CI | somme di PX e rimandi sbagliati; un agente che non passa i suoi tre casi | ADR-0148 |
 | `documentazione_allineata.py` in CI | un agente, uno script, un workflow, un hook, una cartella di primo livello o un modulo di `10-stand-alone/` aggiunto senza la riga nel suo indice (le cartelle, nel README); il debito vecchio sta sotto un tetto che scende | ADR-0153, ADR-0173 |
@@ -1034,6 +1070,51 @@ mettere in pausa i thread non urgenti (ADR-0163, rivisto da ADR-0166).
 e stampa le azioni da compiere (risolvere, riprendere dopo il reset, attendere,
 fermare); propone e non esegue. Entrambi sono file unici in sola libreria
 standard, che il coordinatore, senza il repo, installa con `--installa`.
+
+### 14.3 Dalla richiesta al nodo, alla milestone, alla sveglia
+
+Una richiesta nuova deve entrare nel piano sotto un'ondata, e il suo nodo deve
+dire a quale rilascio punta. `piano_ripresa.py --colloca` dà l'ondata come la
+media di dieci voti con librerie standard (Complement Naive Bayes, kNN con
+BM25, LinearSVC, regressione logistica, embedding multilingue); senza librerie
+o modelli ripiega sul modo base (BM25 e Naive Bayes in sola libreria standard),
+dichiara il motivo e la fiducia, e sotto la soglia del suo modo apre una card
+invece di collocare ([ADR-0180](../../plans/adr/ADR-0180-la-collocazione-delle-richieste-e-la-media-di-dieci-voti-standard-con-il-modo-base-come-ripiego.md),
+spiegazione in [COLLOCAZIONE-DELLE-RICHIESTE-PERCHE](COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md)).
+Ogni nodo ha il campo `Milestone:` (`v1.1.0`…`v1.5.0`, `continuo` o
+`da-collocare`) e la prontezza di una milestone si calcola dai nodi più i
+criteri di uscita, non dai contatori di GitHub
+([ADR-0177](../../plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)).
+La sveglia del coordinatore chiude un'azione con la prova dell'effetto:
+`--eseguite CHIAVE=PROVA` rifiuta una chiave senza prova (`msg:`, `stato:`,
+`pr:`, `nodo:`, `visto:` o `salto:`), e il giro dopo verifica che l'effetto ci
+sia ([ADR-0178](../../plans/adr/ADR-0178-la-sveglia-chiude-con-la-prova-dell-effetto.md)).
+Il riallineo del README del piano cede il posto alla coda dei merge: con una PR
+non bozza e auto-merge acceso fuori da `piano/readme` il job non apre niente, e
+`piano-readme-cede.yml` spegne l'auto-merge del riallineo se una PR vi entra
+dopo ([ADR-0183](../../plans/adr/ADR-0183-il-riallineo-del-readme-cede-alla-coda.md)).
+
+Al 20/12 gli ADR 0175, 0178, 0180 e 0183 sono ancora «proposta» e girano nel canale
+unstable (ADR-0099); gli ADR 0177 e 0179 sono accettati.
+
+```mermaid
+flowchart TD
+    RICH["richiesta nuova<br/>(thread, PR, messaggio)"] --> COL["piano_ripresa.py --colloca<br/>media di 10 voti, o modo base"]
+    COL --> SOGLIA{"fiducia sopra la soglia<br/>del suo modo?"}
+    SOGLIA -- no --> CARD["card a Jfs<br/>con l'ondata consigliata"]
+    SOGLIA -- sì --> NODO["nodo R-nnn sotto l'ondata<br/>con Milestone: (ADR-0177)"]
+    CARD --> NODO
+    NODO --> MIL["--milestone<br/>nodi fatti + criteri di uscita"]
+    NODO --> PR["PR con «Nodo: R-nnn»<br/>hook sul push, --diff-nodo in CI"]
+    PR --> MERGE["coda dei merge<br/>auto-merge, uno alla volta"]
+    MERGE --> RDM{"PR non bozza fuori da piano/readme<br/>con auto-merge acceso? (ADR-0183)"}
+    RDM -- sì --> ATT["il riallineo del README aspetta<br/>piano-readme-cede.yml lo spegne"]
+    RDM -- no --> RAL["riallineo del README<br/>piano/readme"]
+    MERGE --> SV["sveglia del coordinatore<br/>propone le azioni"]
+    SV --> PROVA["--eseguite CHIAVE=PROVA<br/>msg, stato, pr, nodo, visto, salto"]
+    PROVA --> GIRO["il giro dopo cerca l'effetto<br/>(ADR-0178)"]
+    GIRO -- "effetto assente" --> SV
+```
 
 ## 15. Le decisioni del DM
 
@@ -1109,6 +1190,17 @@ sequenceDiagram
     REL->>GHR: tag vX.Y.Z, archivio, note dal CHANGELOG
     note over REL,GHR: a ogni push che tocca il CHANGELOG<br/>le note pubblicate si riallineano
 ```
+
+Il tag non parte con i fatti del README sbagliati
+([ADR-0176](../../plans/adr/ADR-0176-la-release-non-si-tagga-con-i-fatti-del-readme-sbagliati.md)):
+`validate_docs.py --readme-fatti` confronta con il disco i diagrammi che README
+e `docs/INDEX.md` dichiarano (i blocchi mermaid di questo file) e le skill del
+README, in cifre o in lettere, e gira nel controllo predefinito e quindi nel
+rilascio, che riesegue `ci.yml` sul commit da taggare. Il passo «revisione
+della documentazione» di [RILASCIO](../how-to/RILASCIO.md) aggiunge
+`--readme-adr`, `documentazione_allineata.py --debito --check` e la lettura a
+mano di README, indice, diagrammi, roadmap e milestone, con la misura prima e
+dopo nella voce MS.
 
 A ogni release stable il workflow `.github/workflows/distribuzione.yml` apre
 una PR su EarlRagnar78/Rumblingstone, con auto-merge in squash, che porta
@@ -1472,11 +1564,67 @@ il Lord of Tides in `classi_manuali.toml`, poi 152 incantesimi che né l'SRD né
 PCGen nominano in `liste_incantesimi_dndtools.toml`. Come si ripete lo si legge
 nella [guida per aggiungere regole](../how-to/GUIDA-AGGIUNGERE-REGOLE.md).
 
+### 19.4 Il motore ha una porta sola, e le interfacce sono adattatori
+
+Il motore del DM ha una porta sola: l'esecutore del manifest esce da
+`mcp_server.py` e va in `dmcore/` (nodo R-235), applica le sei difese già in
+vigore (S-1 allowlist, S-2 niente shell, S-3 schema, S-4 percorsi, S-5 sola
+lettura, S-6 tempo e taglia) e restituisce una busta JSON con versione. Ogni
+interfaccia è un adattatore che chiama la porta e non ha logica propria: la riga
+di comando `dm.py`, il server MCP per gli agenti e l'API REST (contratto
+OpenAPI 3.1 generato dal manifest, server a libreria standard su `127.0.0.1` con
+token e in sola lettura per difetto); sopra l'API e mai dentro il motore stanno
+l'interfaccia locale (pagine htmx, che disegna i moduli dagli schemi del
+contratto) e il modulo di Foundry VTT, l'interfaccia principale al tavolo, che
+importa le scene dall'esportazione UVTT. Le integrazioni che si accendono e si
+spengono (ComfyUI, Homebrewery, Kaggle, Canva, l'esportazione per Foundry) le
+dichiara `integrazioni.toml`, nello stesso formato TOML di `sistemi.toml`. Lo
+stato è «accettata» e il codice arriva per nodi (R-235…R-239): oggi esiste il
+server MCP, non la porta in `dmcore/` né l'API
+([ADR-0181](../../plans/adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md)).
+
+```mermaid
+flowchart TB
+    subgraph ADATT["Adattatori, senza logica propria"]
+        CLI["dm.py<br/>riga di comando (ADR-0002)"]
+        MCP["server MCP<br/>per gli agenti (ADR-0030)"]
+        REST["API REST, contratto OpenAPI 3.1<br/>127.0.0.1 con token, sola lettura (R-237)"]
+    end
+    subgraph SOPRA["Sopra l'API, mai dentro il motore"]
+        LOC["interfaccia locale htmx<br/>ripiego senza Foundry (R-238)"]
+        FVTT["modulo Foundry VTT<br/>scene UVTT, handout (principale al tavolo)"]
+    end
+    REST --> LOC
+    REST --> FVTT
+    CLI --> PORTA
+    MCP --> PORTA
+    REST --> PORTA
+    PORTA["porta del motore in dmcore/ (R-235)<br/>nome del tool + parametri → busta JSON<br/>difese S-1…S-6"] --> MAN["manifest dei tool<br/>scripts/tools.manifest.json"]
+    MAN --> SCR["script e plugin di sistema<br/>sistemi/&lt;id&gt;/"]
+    INT["integrazioni.toml (R-236)<br/>ComfyUI, Homebrewery, Kaggle, Canva, Foundry"] -. "accese o spente" .-> PORTA
+    SEL["motore: srd35, dnd35, pf1e, rumblingstone (R-239)"] -.-> REST
+```
+
+### 19.5 Il libro letto in memoria
+
+`scripts/riscontro_libro.py` confronta le schede con i blocchi delle appendici
+di *Red Hand of Doom* (pp. 112-125 stampate) aprendo il PDF in memoria (percorso
+in `RHOD_PDF`): non scrive testo del libro su disco e non stampa i numeri, salvo
+con `--mostra`, solo in locale. Nel repo resta l'esito, in
+`sistemi/dnd35/dati/libro_rhod.toml`: nome del blocco, pagina, ricetta e, per
+ogni campo, `torna`, `potenziato` (più livelli o DV del blocco: il numero cambia
+per regola) o `scarto` (stessi livelli, numero diverso, da guardare).
+`verifica_scheda.py` chiude con quel registro le voci su velocità, dado dei
+colpi e grado di sfida; un GS sopra la regola non è un'eccezione solo perché il
+libro ha un altro numero ([ADR-0182](../../plans/adr/ADR-0182-il-libro-si-legge-in-memoria-e-nel-repo-resta-l-esito.md)).
+
 Riferimenti: [ADR-0111](../../plans/adr/ADR-0111-il-sistema-di-gioco-e-un-plugin-di-dati.md),
 [ADR-0112](../../plans/adr/ADR-0112-il-motore-e-agnostico-e-le-regole-d20-sono-dati-e-formule.md),
 [ADR-0124](../../plans/adr/ADR-0124-le-regole-si-verificano-in-python-e-l-llm-riceve-regola-e-controesempio.md),
 [ADR-0125](../../plans/adr/ADR-0125-la-coerenza-della-storia-si-verifica-contro-state-yaml-solo-sui-fatti-strutturati.md),
 [ADR-0126](../../plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md),
+[ADR-0181](../../plans/adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md),
+[ADR-0182](../../plans/adr/ADR-0182-il-libro-si-legge-in-memoria-e-nel-repo-resta-l-esito.md),
 [GUIDA-SISTEMI-DI-GIOCO](../how-to/GUIDA-SISTEMI-DI-GIOCO.md) (uso),
 [RIFERIMENTO-PLUGIN-DI-SISTEMA](../reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md) (chi scrive un plugin).
 
@@ -1567,6 +1715,9 @@ Riferimenti: [ADR-0109](../../plans/adr/ADR-0109-una-marcatura-sola-e-il-dm-deci
 | il nome ufficiale di una regola | `scripts/lessico_it_35.tsv`, `scripts/lessico_it_pf1.tsv`, `python3 scripts/lessico_regole.py` (ADR-0110) |
 | come si marca chi ha deciso un fatto | [`reference/GUIDA-MARCATURE.md`](../reference/GUIDA-MARCATURE.md) (ADR-0109) |
 | i comandi che verificano una skill | la sezione «Cancelli deterministici» del suo `SKILL.md` (ADR-0108) |
+| se una scheda del Bestiario torna col blocco del libro | `python3 scripts/riscontro_libro.py` (ADR-0182) |
+| come si colloca una richiesta nel piano | `python3 scripts/piano_ripresa.py --colloca "testo"` (ADR-0180) |
+| la milestone di un nodo e quanto è pronta | campo `Milestone:` del nodo, `piano_ripresa.py --milestone` (ADR-0177) |
 | i tetti delle misure di stampa | `docs/audit/stampa-booklet.json`, `docs/audit/statblocchi-booklet.json` |
 | perché una cosa è fatta così | [`plans/adr/`](../../plans/adr/), indice in [`docs/INDEX.md`](../INDEX.md) §4 |
 | cosa resta da fare | [`plans/INDEX.md`](../../plans/INDEX.md), [`plans/STATO-E-ORDINE-DEI-PIANI.md`](../../plans/STATO-E-ORDINE-DEI-PIANI.md) |

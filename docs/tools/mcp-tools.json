@@ -2310,6 +2310,10 @@
             "type": "boolean",
             "description": "Esce 1 se un booklet supera un suo tetto o non è registrato."
           },
+          "costi": {
+            "type": "boolean",
+            "description": "Solo la guardia statica: né widow né orphan a 0% nel typst del tema, del motore e delle varianti; gira anche dentro --check."
+          },
           "aggiorna": {
             "type": "boolean",
             "description": "Riscrive il registro; i tetti scendono soltanto."
