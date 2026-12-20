@@ -328,6 +328,24 @@ class Grafo(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
         self.assertNotIn("Traceback", r.stderr)
 
+    def test_thread_tsv_del_piano_titolo_stato_ultimo_movimento(self):
+        # R-140: il coordinatore esporta thread.tsv (titolo, stato, ultimo movimento)
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
+            f.write("titolo\tstato\tultimo movimento\n"
+                    "Un thread che non c'è\tworking\t2026-12-20T13:19:00Z\n"
+                    "Un thread già chiuso\tdone\t2026-12-01T10:00:00Z\n\n")
+        r = esegui(dag(), "--check", "--thread", f.name)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Un thread che non c'è", r.stdout + r.stderr)
+        self.assertNotIn("già chiuso", r.stdout + r.stderr)
+        self.assertNotIn("«titolo»", r.stdout + r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+
+    def test_thread_tsv_con_soli_thread_chiusi_passa(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
+            f.write("Un thread già chiuso\tdone\t2026-12-01T10:00:00Z\n")
+        self.assertEqual(esegui(dag(), "--check", "--thread", f.name).returncode, 0)
+
     def test_thread_non_elenco_di_stringhe_esce_2(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
             json.dump([{"titolo": "a"}], f)

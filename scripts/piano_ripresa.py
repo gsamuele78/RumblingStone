@@ -336,6 +336,29 @@ def thread_non_agganciati(titoli: list[str], punti: list[dict], fonti: dict[str,
     return [t for t in titoli if t.lower() not in agganciati and t.lower() not in dichiarati]
 
 
+STATI_THREAD_CHIUSI = {"done", "resolved", "risolto", "chiuso"}
+
+
+def leggi_thread(testo, nome=""):
+    """I titoli dei thread aperti, da un elenco JSON o dal thread.tsv di R-140.
+
+    Il TSV ha le colonne titolo, stato, ultimo movimento (intestazione
+    facoltativa); le righe con uno stato chiuso si scartano, perché il criterio
+    chiede un nodo per ogni thread *aperto*.
+    """
+    if not str(nome).endswith(".tsv") and testo.lstrip().startswith(("[", "{")):
+        return json.loads(testo)
+    titoli = []
+    for riga in testo.splitlines():
+        colonne = [c.strip() for c in riga.split("\t")]
+        if not colonne[0] or colonne[0].lower() == "titolo":
+            continue
+        if len(colonne) > 1 and colonne[1].lower() in STATI_THREAD_CHIUSI:
+            continue
+        titoli.append(colonne[0])
+    return titoli
+
+
 def fonti_thread(dati) -> dict[str, str] | None:
     """Da `--thread-fonti`: o {titolo: fonte} o l'uscita JSON della sveglia (`fermi` con `nodi` e `fonte_nodo`).
     Un thread senza nodi non entra. None se la forma non si riconosce."""
@@ -2461,7 +2484,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--corse", type=int, default=None, help="corse verdi su main, per la promozione a stable")
     ap.add_argument("--blocchi", default="", help="nodi con un 🔴, un bug o una misura peggiore, separati da virgola")
     ap.add_argument("--rientro", action="store_true", help="elenca le deviazioni e come riportarle nel piano")
-    ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
+    ap.add_argument("--thread", default=None, help="thread.tsv del piano (titolo, stato, ultimo movimento; le righe chiuse si scartano) o JSON con i titoli dei thread aperti")
     ap.add_argument("--colloca", default=None, metavar="TESTO",
                     help="dove entra una richiesta nuova: ondata, tipo, fiducia (modo base o completo, soglia misurata; R-139). Esce 0 sopra la soglia, 3 sotto")
     ap.add_argument("--colloca-card", action="store_true",
@@ -2521,12 +2544,12 @@ def main(argv: list[str] | None = None) -> int:
     titoli = None
     if a.thread:
         try:
-            titoli = json.loads(Path(a.thread).read_text(encoding="utf-8"))
+            titoli = leggi_thread(Path(a.thread).read_text(encoding="utf-8"), a.thread)
         except (OSError, ValueError) as e:
             print(f"piano_ripresa: --thread illeggibile: {e}", file=sys.stderr)
             return 2
         if not isinstance(titoli, list) or not all(isinstance(t, str) for t in titoli):
-            print("piano_ripresa: --thread vuole un elenco JSON di titoli (stringhe)", file=sys.stderr)
+            print("piano_ripresa: --thread vuole un elenco JSON di titoli (stringhe) o il thread.tsv del piano", file=sys.stderr)
             return 2
         fonti = None
         if a.thread_fonti:

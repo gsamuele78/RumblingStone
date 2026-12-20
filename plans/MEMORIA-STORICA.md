@@ -5833,3 +5833,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il libro non è nel repo: due fonti concordi non provano la stampa, e un potere assente da entrambe manca anche in tabella. I poteri di disciplina del Psion e quelli dei manuali successivi restano senza dati. I punti potere non sono in tabella, quindi chi vorrà un costo dovrà cercarlo a parte. Con questo lotto R-221 ha 6 criteri su 6; la chiusura del nodo, col suo «Visto», spetta al merge.
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
+
+### MS-0482 · 2026-12-20 · R-140: `--thread` legge il thread.tsv del piano
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** r-140 thread thread-tsv piano-ripresa thread-fermi routine-lunedi
+- **Origine:** domanda di Jfs del 20/12 sui thread inattivi, passata dal coordinatore al nodo R-140; riga del 2026-12-20 in `plans/CHANGELOG.md`.
+- **Testo:** Chiusura e Misura di R-140 dicono che il coordinatore esporta `thread.tsv` (titolo, stato, ultimo movimento) in `/mnt/project-files/` e che `piano_ripresa.py --thread` lo confronta col piano. Lo script leggeva solo un elenco JSON: con il TSV usciva 2, quindi il criterio come scritto non poteva passare. La funzione nuova `leggi_thread` accetta il JSON di prima e il TSV; nel TSV salta l'intestazione `titolo` e le righe con stato chiuso (`done`, `resolved`, `risolto`, `chiuso`).
+- **Decisioni:** il formato si riconosce dall'estensione `.tsv` o, senza, dal primo carattere (`[` o `{` vuol dire JSON). Lo stato `done` conta come chiuso anche se il thread non è ancora risolto, perché il lavoro è finito. Il testo di R-140 non cambia: era il codice a non seguire il piano.
+- **Verifica:** `pytest scripts/tests/test_piano_ripresa.py`: 199 passati, 7 saltati, con i due test `-k tsv` rossi prima del codice. Sul `thread.tsv` del 20/12 13:25 UTC (13 thread non risolti) main esce 2, il ramo esce 1 con 8 «thread non agganciato».
+- **Questioni aperte:** degli 8 thread non agganciati, 7 hanno un nodo (R-169, R-289, R-225, R-138, R-072, R-288, R-292) ma non il campo `Thread:`: per la regola 10 ognuno lo scrive nella PR del proprio nodo. «Aggiornare la documentazione di architettura» non ha un nodo: lo assegna il coordinatore. Il TSV lo scrive ancora un thread a mano da `list_threads`; il coordinatore non lo esporta da solo.
+- **Trovato nel repo:** `scripts/piano_ripresa.py` · `scripts/tests/test_piano_ripresa.py` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Solo qui:** la stima del 14/12 che `--thread` uscisse 0 su un file mancante era sbagliata: l'rc 0 veniva dalla pipe. Esce 2.
