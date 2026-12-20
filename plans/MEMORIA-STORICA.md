@@ -5976,3 +5976,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la causa di `startup_failure` non è letta, solo ipotizzata dal cambio di evento.
 - **Solo qui:** niente.
 
+### MS-0492 · 2026-12-20 · R-292, quinto lotto: le creature base di PF1e da tutti i libri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 creature mostri mitico prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: mostri PF1e 1.642 su 1.799 per nome, 157 senza voce; per la verifica sui dati le voci mancanti sono di tre tipi, misurati qui.
+- **Testo:** `estrai_creature_base.py` leggeva solo `book-b1…b4.db`. Ora legge ogni `book-*.db` con `creature_details`: `creature_base.toml` passa da 1.138 a 1.220 creature, 82 in più (43 da Mythic Adventures, che sono le varianti «, mythic»; 30 dal Monster Codex; 9 da Ultimate Magic). Le 1.138 di prima non cambiano, salvo il gufo gigante, che prende Sag 17 e Car 9: un libro scrive «13, Cha 14» nel campo Sag e lascia vuoto Car, e l'estrattore ora legge i due numeri (lo stesso vale per il drago rosso giovane mitico, Sag 13 e Car 14).
+- **Decisioni:** restano fuori le voci con livelli di classe o razza superiore (653: i PNG tipo, guardia, bandito, mago da strada), perché sono personaggi con una classe e non creature base: il loro posto è il lotto sui PNG con livelli. Restano fuori anche 13 voci senza dadi vita leggibili nel campo `hp` (gli elementali generici e l'hobgoblin bombardiere). I conti dell'audit per nome e questi per voce non coincidono: l'audit contava anche i nomi collettivi.
+- **Verifica:** `pytest scripts/tests/test_creature_base_pf1e_libri.py` 4 passati con la cache del PRD; 61 test su creature, impronte e verifica schede passati; `verifica_scheda` sul Bestiario prima e dopo: 148 schede, 3 violazioni, 257 non verificabili, 21 verificate sul libro, identici; l'impronta delle creature è identica.
+- **Questioni aperte:** i PNG con livelli di classe (653 voci) e le 13 voci senza dadi vita; nessuna scheda del Bestiario usa ancora le 82 voci nuove, quindi la misura sulle schede non migliora.
+- **Trovato nel repo:** `sistemi/pf1e/dati/creature_base.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/estrai_creature_base.py` · `scripts/tests/test_creature_base_pf1e_libri.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
