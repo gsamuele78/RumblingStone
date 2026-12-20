@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CHIAVI = {
     "attacco", "ts", "prove", "ca", "ca_extra", "for", "des", "danni", "iniziativa", "prove_fisiche",
-    "prove_vista", "prove_reazione", "attacco_mischia", "ca_mischia", "ca_distanza", "mischia_contro",
+    "prove_vista", "ca_contro_altri", "prove_percezione_contrasto", "prove_reazione", "attacco_mischia", "ca_mischia", "ca_distanza", "mischia_contro",
     "for_effettiva", "des_effettiva", "fallimento_incantesimi_verbali", "perde_des_ca",
     "perde_des_ca_contro_altri", "velocita", "azioni", "non_corre", "indifeso", "privo_di_sensi",
     "ferita", "rotto", "fonte",

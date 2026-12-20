@@ -5,6 +5,7 @@
 # Le chiavi sono quelle di sistemi/dnd35/dati/condizioni.toml (un numero assente vale 0), più:
 #   ca_extra          modificatore alla CA in più oltre alla perdita del bonus di Des (pinned)
 #   danni_per_turno   danno a inizio turno (bleed: dipende dall'effetto, quindi solo il flag `ferita`)
+#   prove_percezione_contrasto   modificatore alle prove di Percezione contrapposte (blinded, deafened)
 #   rotto             condizione degli oggetti (broken)
 # Dove il PRD e l'SRD 3.5 discordano la voce dice il numero del PRD: blinded non dimezza la velocità,
 # exhausted non fa correre, grappled/pinned sono condizioni a sé, dazzled tocca solo le prove di vista.
@@ -16,6 +17,7 @@ fonte = "Conditions"
 ca = -2
 perde_des_ca = true
 prove_fisiche = -4
+prove_percezione_contrasto = -4
 fonte = "Conditions"
 [condizioni."broken"]
 rotto = true
@@ -39,6 +41,7 @@ fonte = "Conditions"
 [condizioni."deafened"]
 iniziativa = -4
 fallimento_incantesimi_verbali = 20
+prove_percezione_contrasto = -4
 fonte = "Conditions"
 [condizioni."disabled"]
 velocita = "meta"
@@ -49,6 +52,9 @@ azioni = "nessuna"
 privo_di_sensi = true
 fonte = "Conditions"
 [condizioni."energy drained"]
+attacco = -1
+ts = -1
+prove = -1
 fonte = "Conditions"
 [condizioni."entangled"]
 attacco = -2

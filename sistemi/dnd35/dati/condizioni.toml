@@ -13,6 +13,7 @@
 #   fallimento_incantesimi_verbali   % di fallimento con componente verbale
 #   perde_des_ca_contro_altri   perde il bonus di Des solo contro chi non sta lottando con lei
 #   iniziativa, prove_fisiche, prove_vista, prove_reazione   modificatori su un sottoinsieme di prove
+#   ca_contro_altri         modificatore alla CA contro chi non sta bloccando la creatura (pinned)
 #   perde_des_ca            la creatura perde il bonus di Des alla CA
 #   velocita                "meta" | "zero" (assente = invariata)
 #   azioni                  "nessuna" | "una" (una sola azione di movimento o standard)
@@ -132,6 +133,7 @@ indifeso = true
 privo_di_sensi = true
 fonte = "Conditions"
 [condizioni."pinned"]
+ca_contro_altri = -4
 fonte = "Conditions"
 [condizioni."prone"]
 attacco_mischia = -4
