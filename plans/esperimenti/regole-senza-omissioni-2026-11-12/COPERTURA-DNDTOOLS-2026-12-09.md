@@ -16,8 +16,8 @@ misura sono in `/tmp` e non nel repo: vanno riscritti da un nodo se la misura de
 | Talenti | non misurato | 2.193 + 363 | ? | la pagina `featsAll` è un indice di 110 categorie, non l'elenco: servono le pagine per manuale |
 | Invocazioni (nomi e gradi) | 8 pagine | 0 | tutte | solo i numeri di classe (questo lotto); nessun nome (es. Eldritch Spear assente) |
 | Manovre e stanze (Tome of Battle) | 2 pagine | 0 | tutte | solo le tabelle di classe, a una fonte |
-| Poteri psionici (nomi, livello, punti) | 20 pagine | parziale | da misurare | i nomi stanno nelle liste dei manuali, senza costo in punti |
-| Truename, patto, ombra | 6 pagine | 0 | tutte | nessuna scheda del Bestiario li usa |
+| Poteri psionici (nomi, livello, punti) | 20 pagine | 255 poteri dell'Expanded Psionics Handbook (lotto 7) | nome, lista e livello a due fonti concordi; punti potere non coperti | fuori i poteri di disciplina del Psion e dei manuali oltre l'Expanded Psionics Handbook; costo in punti non in tabella |
+| Truename, patto, ombra | 6 pagine | ombra: 69 misteri (lotto 3); patto: 51 vestigi (lotto 4); truename: 65 enunciati (lotto 5) | ombra: nome per due fonti, percorso e livello da una; patto: 32 a due fonti, 19 a una; truename: una sola fonte | nessuna scheda del Bestiario li usa |
 | Mostri | 8 pagine + indice | `mostri/` del repo | non misurato | fuori dalle regole dei plugin |
 | Oggetti magici | ~14 pagine | `oggetti.toml` (9 tabelle di prezzo) | non misurato | |
 
@@ -69,4 +69,24 @@ Esito: armi e armature sono coperte. Condizioni, combattimento e magia generale 
 
 Il lotto B (manovre per nome) è fatto per i Tome of Battle: `sistemi/dnd35/dati/sottosistemi_residui.toml` ha 204 manovre in 9 discipline, scritte da `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` dalle pagine di dndtools e da `tob_abilities.lst` di PCGen. 200 voci hanno le due fonti concordi su nome, disciplina, tipo e livello; 4 ne hanno una sola e lo dicono (conti corretti il 18/12: i primi, 219 e 185/34, includevano 15 voci false da nomi tagliati). Una voce è esclusa per discordanza (Bloodletting Strike, Shadow Hand: Boost di 5° per dndtools, Strike di 5° per PCGen). Per disciplina: Desert Wind 27, Devoted Spirit 26, Stone Dragon 24, Tiger Claw 24, Diamond Mind 22, Iron Heart 21, Shadow Hand 21, Setting Sun 20, White Raven 19. Solo nomi e numeri: le fonti non sono OGL.
 
-Il lotto B non è chiuso. Restano fuori i poteri psionici per nome, il truename (l'elenco dei nomi non è nelle pagine dndtools lette), il patto, la magia delle ombre e l'incarnum, le manovre per classe (livello di accesso, numero di conosciute e pronte) e le varianti «Novice». Nessuna regola del verificatore legge ancora il file nuovo, e infatti `verifica_scheda.py Bestiario --json` dà lo stesso risultato prima e dopo (129 schede, 0 violazioni, 97 non verificabili, 21 verificate sul libro).
+Il lotto B non è chiuso. Restano fuori i poteri psionici per nome, l'incarnum, le manovre per classe (livello di accesso, numero di conosciute e pronte) e le varianti «Novice». Nessuna regola del verificatore legge ancora il file nuovo, e infatti `verifica_scheda.py Bestiario --json` dà lo stesso risultato prima e dopo (129 schede, 0 violazioni, 97 non verificabili, 21 verificate sul libro).
+
+## Aggiornamento del 2026-12-19 (R-221, lotto 3)
+
+La magia delle ombre è fatta: la tabella `[ombra]` di `sottosistemi_residui.toml` ha 69 misteri (9 fondamentali, 21 da apprendista, 21 da iniziato, 18 da maestro), letti dalla pagina `magic/shadowMagic/mysteries.html` di dndtools e dalle voci «Shadow Mystery ~ Nome» di `tm_spells.lst` di PCGen. Tutti e 69 hanno le due fonti, nessuno ne ha una, nessuno sta solo in PCGen, nessuna discordanza. Il confronto vale per il nome: PCGen non porta percorso né livello, che vengono dalla sola dndtools. Restano fuori truename, patto, incarnum e i poteri psionici per nome.
+
+## Aggiornamento del 2026-12-19 (R-221, lotto 4)
+
+Il patto è fatto: la tabella `[patto]` di `sottosistemi_residui.toml` ha 51 vestigi, letti dalla pagina `magic/pactMagic/vestiges.html` di dndtools (livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame) e dalle voci «Vestige ~ Nome» di `tm_abilities.lst` di PCGen. PCGen ne ha 32, e per tutti livello, CD e requisito concordano; i 19 restanti hanno la sola dndtools e lo dichiarano. Il libro non è nel repo, quindi l'accordo fra le due fonti non prova la stampa. Restano fuori truename, incarnum e i poteri psionici per nome.
+
+## Aggiornamento del 2026-12-19 (R-221, lotto 5)
+
+Il truenaming è fatto: la tabella `[truename]` di `sottosistemi_residui.toml` ha 65 enunciati, letti dalla pagina `magic/truenameMagic/utterances.html` di dndtools, in tre lessici (Evolving Mind 43, Crafted Tool 10, Perfected Map 12). L'elenco dei nomi c'era: le pagine lette in precedenza non lo avevano. PCGen non elenca gli enunciati, ha solo i privilegi di classe del Truenamer, quindi ogni voce ha la sola dndtools e lo dichiara. Il livello dell'elenco combacia per nome con la scheda di dettaglio della stessa pagina in 65 casi su 65, ma è un controllo interno. Il libro non è nel repo: se ha più enunciati della pagina, la pagina è incompleta. Restano fuori l'incarnum e i poteri psionici per nome.
+
+## Aggiornamento del 2026-12-19 (R-221, lotto 6)
+
+L'incarnum è fatto per i soulmeld: la tabella `[incarnum]` di `sottosistemi_residui.toml` ha 117 voci, una per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), ciascuna con la sua chakra. Vengono dalle voci base di `moi_abilities.lst` di PCGen. Su dndtools non c'è un elenco dei soulmeld: le pagine delle classi di baseMoi non li nominano e `powersMoi.html` ha solo quattro poteri psionici, che passano al criterio dei poteri per nome. La fonte è una sola e lo dichiara. Il libro non è nel repo e non si sa se PCGen è completo. Restano fuori essentia, legami e poteri, i soulmeld delle classi di prestigio e delle razze, e i poteri psionici per nome.
+
+## Aggiornamento del 2026-12-19 (R-221, lotto 7)
+
+I poteri psionici dell'SRD sono fatti per nome: la tabella `[poteri]` di `sottosistemi_residui.toml` ha 255 voci dell'Expanded Psionics Handbook, 161 della lista Psion/Wilder (livelli 1-9) e 94 della lista Psychic Warrior (livelli 1-6), con nome, lista e livello. Le fonti sono due e concordano su tutte: la pagina `magic/psionics/powers/powersAllCore.html` di dndtools e `xph_spells.lst` di PCGen, dove il Wilder dà la lista Psion/Wilder. Due nomi si riscontrano solo dopo la normalizzazione («Déjà Vu»/«Deja Vu», «Insanity»/«Insanity, Psionic») e si tiene quello dell'SRD. Restano fuori i poteri di disciplina del Psion e quelli dei manuali oltre l'Expanded Psionics Handbook, dichiarati come `poteri_psionici_oltre_eph`. Il costo in punti potere non è in tabella: la riga della tabella sopra lo dice, e non c'è un lotto che lo copra. Il libro non è nel repo, quindi l'accordo fra le due fonti non prova la stampa. Con questo lotto l'elenco dei residui di R-221 è chiuso.
