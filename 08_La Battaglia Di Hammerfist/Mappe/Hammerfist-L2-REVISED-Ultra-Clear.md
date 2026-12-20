@@ -222,7 +222,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone BH22-BI23 ; Statua del Re Antenato: 4 m, tunnel a ovest
 @zone BJ21-BM21 ; Porta dell'atrio (6 m): cade il Giorno 3
 @zone BO21-BP21 ; torre nord del 372, inglobata nel muro, con le campane
-@zone AW21-BT35 ; Nucleo del 372: fucina, pozzo, gru, torre est
+@zone AW21-BT35 ; Nucleo del 372: fucina, incudine, pozzo, gru, postierla, torre est
 @zone AM43-BF44 ; Scala ovest della scarpa: 30 m di rampa, sale di 20 m dal cortile esterno (+80) al pianerottolo della Porta Interna (+100)
 @zone BK43-CD44 ; Scala est della scarpa, gemella della ovest
 @zone BG43-BJ44 ; Pianerottolo davanti alla Porta Interna, +100 m
