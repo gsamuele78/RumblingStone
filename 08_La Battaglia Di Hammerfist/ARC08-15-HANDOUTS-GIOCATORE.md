@@ -55,10 +55,10 @@
 > *Sei la migliore esploratrice di Hammerfist, occhi acuti come lame.
 > Agisci dalle ombre, eliminando i bersagli prioritari da lontano.*
 
-- **PF** 102 · **CA** 20 (Cuoio Borchiato +2, Des +4, Naturale +1) · **Velocità** 9m (ignori terreno difficile in montagna)
+- **PF** 102 · **Iniziativa** +4 · **CA** 20, contatto 14, colto alla sprovvista 16 (10 + 5 Cuoio Borchiato +2 + 4 Des + 1 *Amuleto dell'Armatura Naturale +1*) · **Velocità** 6 m (ignori terreno difficile in montagna)
 - **TS**: Tempra +14, Riflessi +11, Volontà +5
 - **Attacco a distanza** +20/+15/+10 — *Arco Lungo Composito +3* (1d8+6, ×3)
-- **Mischia** +17/+12 — *Asce Gemelle +2* (1d6+5); con due asce +15/+10 e +15 (1d6+3)
+- **Mischia** +17/+12/+7 — *Ascia da Mano +2* (1d6+5), l'altra mano libera; con due asce, senza il talento per combattere con due armi: principale +13/+8/+3 (1d6+5), secondaria +9 (1d6+3)
 - **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10
 - **Abilità**: Osservare **+18**, Ascoltare **+18** (tutte e due +24 contro
   gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi
@@ -103,7 +103,7 @@
 
 - **PF** 90 · **Iniziativa** +4 · **CA** 20, contatto 15, colto alla sprovvista 15 (10 + 4 Armatura di Cuoio +2 + 4 Des + 1 *Amuleto dell'Armatura Naturale +1* + 1 Schivare) · **Velocità** 6 m
 - **TS**: Tempra +7, Riflessi +14, Volontà +9
-- **Attacco** +14/+9 in mischia — *Stocco Affilato +1* (1d6+3, 15-20/×2)
+- **Attacco** +14/+9 in mischia — *Stocco Affilato +1* (1d6+3, 15-20/×2) · **Lotta** +11
 - **Attacco Furtivo** +1d6 (bersagli colti alla sprovvista o fiancheggiati)
 - **For** 14, **Des** 18, **Cos** 18, **Int** 14, **Sag** 10, **Car** 18
 - **Abilità**: Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto)
@@ -197,21 +197,23 @@
 
 ### Carta di Dara — l'arco e tre incantesimi da ranger
 
-> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge. Si somma al Nemico Prescelto: contro gli orchi in tutto +7 sul +19 di base.
+> **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge. Si somma al Nemico Prescelto: contro gli orchi in tutto +7 sul +20 di base.
 
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
-| **Arco** | sempre | +20/+15/+10, danni 1d8+6 (×3); entro 9 m **+21/+16/+11**, danni 1d8+7. Da posizione più alta del bersaglio: +1 a colpire e +2 ai danni; −1 per incremento di gittata invece di −2 | Combattere +20 |
+| **Arco** | sempre | +20/+15/+10, danni 1d8+6 (×3); entro 9 m **+21/+16/+11**, danni 1d8+7. Incremento di gittata 49,5 m, −1 per ogni incremento in più. Da posizione più alta del bersaglio: +1 a colpire e +2 ai danni | Combattere +20 |
+| **Tiro Preciso** | sempre | niente −4 quando tiri su un nemico in mischia con un alleato | no |
+| **Frecce +2** (20) | sempre | il bonus non si somma a quello dell'arco +3: vale il più alto, +3 | no |
 | **Tiro Rapido** | in un attacco completo | una freccia in più: **+18/+18/+13/+8** | no |
-| **Tiro Multiplo** | azione standard | due frecce con un tiro solo a **+16**, ognuna 1d8+6 | no |
-| **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (arco +26, 1d8+12), giganti +4 (+24, 1d8+10), draghi +2 (+22, 1d8+8) | Combattere **+26** contro un reparto d'orchi |
+| **Tiro Multiplo** | azione standard, solo entro 9 m | tre frecce con un tiro solo a **+15** (+21 entro 9 m, −6 per tre frecce), ognuna 1d8+7 | no |
+| **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (arco +26, +27 col +1 dei nani; nel gesto Combattere resta +26; 1d8+12), giganti +4 (+24, 1d8+10), draghi +2 (+22, 1d8+8) | Combattere **+26** contro un reparto d'orchi |
 | **Frecce Anatema degli Orchi** (10) | contro un orco | **+2d6** danni | no |
-| **Frecce Ricercanti** (5) | quando il bersaglio è al riparo | ignorano la copertura, tranne quella totale | no |
+| **Frecce Ricercanti** (5) | quando il bersaglio è occultato (buio, nebbia, immagini) | annullano la probabilità di mancare dovuta all'occultamento; la copertura conta ancora | no |
 | **Capacità del Cragtop Archer** (Colpo dall'Alto, Vista Lontana, Tiro ad Arco, Tiro all'Orizzonte, Scalatrice Abile) | sempre | +2 ai danni con un attacco a distanza da posizione più alta; −1 per incremento di gittata invece di −2; con 12 m liberi sopra di te la gittata massima è di quindici incrementi invece di dieci; **Tiro all'Orizzonte**: azione a round completo, un solo attacco senza penalità di gittata; scalando tieni la Destrezza alla CA. **Mountain Warrior**: +1 a colpire da posizione più alta | no |
 | **Comando Balestrieri** | azione standard, entro 18 m | **+4** al colpire di un'unità di tiratori per un round | vale come Comandare |
 | ***Passare senza Tracce*** (1°) | una volta al giorno, tocchi fino a 4 creature, tu compresa | per 4 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Non vi nasconde a chi vi passa vicino: un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento | no: è per l'avvistamento |
 | ***Intralciare*** (1°) | una volta al giorno, fino a 168 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti | no |
-| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12**, Tiro Rapido +20/+20/+15/+10, CA 22, Riflessi +13 | Combattere **+22** (+28 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
+| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12**, Tiro Rapido +20/+20/+15/+10, CA 21 (il cuoio borchiato ferma il bonus di Destrezza a +5), Riflessi +13 | Combattere **+22** (+28 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
 
 Dara ha due incantesimi di 1° e uno di 2° al giorno, al 4° livello d'incantatore: due per l'avvistamento e uno per l'arco.
 
@@ -283,8 +285,8 @@ Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** 
 | **Suggestione** (musica) | su una creatura affascinata; non conta fra i tuoi usi di musica | le fai fare una cosa ragionevole (TS Volontà CD 18) | no |
 | **Affascinare** (musica) | un uso, fino a 3 creature che ti sentono entro 27 m | restano fermi ad ascoltarti finché canti, al massimo 8 round; il TS Volontà ha come CD il risultato della tua prova di Intrattenere (d20 + 16) | nell'inganno dell'avanguardia, CD **18** |
 | **Attacco Furtivo** | contro chi è colto alla sprovvista o fiancheggiato | **+1d6** danni (in media 3,5) | no |
-| ***Velocità*** (3°) | fino a 13,5 m, dura 8 round | fino a 8 alleati a non più di 9 m fra loro: un attacco in più nell'attacco completo, **+1** a colpire, CA e Riflessi, **+9 m** di velocità | **+1** ai tuoi reparti per il giorno |
-| ***Suggestione*** (3°) | fino a 13,5 m | come quella del canto, TS Volontà CD 17, dura 8 ore | no |
+| **Pugnali da Lancio +1** (8) | azione standard, gittata 3 m per incremento | **+14** a colpire, 1d4+3; con il furtivo +1d6 | no |
+| ***Velocità*** (3°) | fino a 13,5 m, dura 8 round | fino a 8 alleati a non più di 9 m fra loro: un attacco in più nell'attacco completo, **+1** a colpire, CA e Riflessi, **+6 m** di velocità (12 m in tutto: al massimo il doppio della velocità normale) | **+1** ai tuoi reparti per il giorno |
 | ***Dissolvi Magie*** (3°) | fino a 54 m | tira 1d20+8 contro 11 + livello dell'incantatore nemico | no |
 | ***Immagine Maggiore*** (3°) | fino a 216 m, finché ti concentri e 3 round dopo | come l'immagine silenziosa, con in più suoni, odori e calore; sparisce se la colpiscono, a meno che tu non la faccia reagire (TS Volontà CD 17 per chi la tocca) | no |
 | ***Invisibilità*** (2°) | tocco, dura 8 minuti | una creatura invisibile finché chi la porta non attacca; per quattro compagni servono quattro incantesimi di 2° | no |
@@ -487,116 +489,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 > Schivare: nella CA di Borin e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
 
-> Dara, attacco base e TS: ricalcolati sul Cragtop Archer di Races of Stone (4°: BAB +4, Tempra +4, Riflessi +1, Volontà +1) più il ranger 8° dell'SRD: BAB +12, Tempra +14, Riflessi +11, Volontà +5 `[CANONE — DM 2026-12-17, card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?»: Cragtop Archer]`; tutti i bonus d'attacco di Dara salgono di +1 (arco +20/+15/+10). I conti: ranger 8° (BAB +8, Tempra +6, Riflessi +6, Volontà +2) più Cragtop Archer 4°, con Cos 18, Des 18, Sag 14. Il Cragtop Archer chiede il talento Mountain Warrior: Dara lo prende al posto di Schivare (CA 21 → 20, contatto 14) e porta le capacità del 4° livello `[CANONE — DM 2026-12-18, card «Dara: talento per Mountain Warrior» e «Dara: capacità del Cragtop Archer»]`.
-
-## Handout 5
-> **Quando darlo**: alla **Cerimonia delle 100 Asce**, Atto 3 (Day 21),
-> quando Re Thorek riconosce i 4 PG. Un handout fisico per ciascun PG
-> reale (Thorik, Tordek, Artemis, Hella).
-
-> *Una runa di pietra scura, larga cinque centimetri, incisa con il
-> simbolo del martello e dell'incudine di Hammerfist. Pende da un
-> cordone di cuoio intrecciato. Al tatto è calda, come se la pietra
-> ricordasse la forgia. Chi la porta è, per i nani, uno
-> dei quattro che tornarono quando le porte si
-> spezzavano.*
-
-**Effetto (regola):**
-- **+2 di circostanza a Diplomazia** con i nani del Vale (e con chi
-  riconosce il titolo) mentre la runa è portata a vista.
-- **Ospitalità a Hammerfist**: vitto, alloggio, accesso all'armeria e
-  alle fucine a costo nullo.
-- **Riconoscimento** da PNG nanici.
-- **Non** è un oggetto magico: nessun bonus in combattimento, non
-  commerciabile.
-
-
----
-
-## HANDOUT 6 — Il Canto della Cantillazione
-
-> *Ricordato.*
-> *Ricordato.*
-> *Ricordato.*
->
-> **"Per i centodiciotto. Per i novantadue. Per i nove di Drellin's
-> Ferry. Camminiamo."**
-
----
-
-# PAGINA DM — non stampare, non dare ai giocatori
-
-> Qui stanno le note che prima erano dentro gli handout: quando darli, marche
-> di canone, nomi dei PG reali, segreti della mappa. Le regole degli handout
-> sopra non cambiano.
-
-## Handout 0
-> **Il +1 dei nani nel gesto Combattere** `[INFERRED — il +1 razziale dei nani contro orchi e goblinoidi conta nel gesto Combattere della battaglia?; base: il libretto §5 dà il bonus d'attacco della scheda e non lo dice]`: sulle carte e nel libretto si è scritto che non si aggiunge, per non alzare i bonus. Scelta di Jfs.
->
-> **Scopo dei fogli** (era in testa al file, non è per il giocatore): i documenti che i giocatori ricevono e usano fisicamente nell'arco, stampabili. Regola: nessun handout rivela informazioni lato DM; i sei pregen sono giocabili senza aprire i file 00_/ARC08-01/02. Stato: canonico (handout; piano ARC-08 C4). Ultima revisione 2026-12-12. Verifica meccanica: `ERRATA-ARC08-35-Verification.md` §3. Gemello: `09_.../Arco-Post-Hammerfist-HANDOUTS.md`.
->
-> **Scaletta delle regole** (era nel foglio del giocatore): se un eroe muore il giocatore passa al capitano (libretto, §9, modo C). Trenta secondi in apertura; più tardi, subito prima della scaramuccia, dieci-quindici minuti sui paragrafi 1, 3 e 4 (con Scavare), sul gesto Combattere e Comandare del 5, sulla tacca del 7 e sulle regole del pendio del 13, e poi un primo round giocato piano come l'esempio del 10. Il morale, la notte e i modi di gioco (paragrafi 6, 8 e 9), con la tabella «Chi tiene cosa», all'inizio della Sessione 2.
->
-> **Quando darlo**: in apertura della Sessione 1, dopo che la sera del
-> duello i giocatori hanno scelto le gemme e ricevuto le schede
-> (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`,
-> Scena 13-bis). Fino al 30/11 il flashback era presentato come una visione
-> della Corona `[CANONE — DM 2026-10-21]`; dal 30/11 è il salto del Rubino:
-> l'ultimo fuoco della pietra si divide in sei gemme, e l'essenza di ogni PG
-> entra nel corpo del nano della gemma che ha scelto `[CANONE — DM 2026-11-30]`.
-> Il box della visione non si legge più: i testi della caduta, delle gemme e
-> dei corpi nuovi sono nella Scena 13-bis.
-
-
-> **Nota DM (non da dare)**
-> - **Dove sta nel tempo.** Fra il salto della sera del duello (`ARC07-DEF-4`,
->   Scena 13-bis) e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
->   `[CANONE — DM 2026-11-30]`.
->   Per il mondo lo strappo dura un istante; per il tavolo dura le tre
->   serate dei pregen. Il tempo è auto-coerente (`ARC07-DEF-5` §6, «è già
->   accaduto così»): quello che il tavolo fa con i pregen è quello che è
->   accaduto, e gli esiti restano aperti finché non si giocano. Si esce
->   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
->   `ARC08-11-PONTE-ARRIVO.md` §3.
-> - **La Mente Vuota di Thorik** non c'entra col salto: non è una visione della Corona ma il passaggio del Rubino `[CANONE — DM 2026-11-30]`.
->   <!-- storico -->Fino al 2026-11-30 la visione veniva dalla Corona e la Mente Vuota non la bloccava `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.<!-- /storico -->
-> - **Chi gioca chi.** Proposta: Borin a chi gioca Thorik, Harbek
->   Runaforte a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
->   Artemis. Ognuno resta vicino al ruolo che sa già giocare.
-> - **I nomi che si somigliano** (Thorek e Thorik; Dara e Dana) sono
->   canone e non si cambiano. Al tavolo e nei box il re è «il Re» o «Thorek
->   Hammerfist», Dana è «la Madre Superiora», il pregen è «Runaforte».
-> - **La posta, in numeri**, sta in `ARC08-10-ESITI-E-CONTINGENZE.md` §5:
->   non va data ai giocatori. Se il tavolo non vuole i pregen, vale il
->   ripiego dello stesso file, §5.5.
-
-## Handout 1-4b
-> Il punto eroe non si spende nella ricognizione né nella serata contro il sergente.
->
-> **Quando darli**: ogni giocatore riceve scheda e carta del suo pregen insieme.
-> La carta dice per ogni potere cosa vale nella battaglia campale
-> (`ARC08-18`).
-
-> Dara: la scheda originale non elenca gli incantesimi. Un ranger di 8° con
-> Saggezza 14 ne ha due di 1° e uno di 2° al giorno, al 4° livello
-> d'incantatore, scelti dalla lista del ranger dell'SRD 3.5: due per
-> l'avvistamento e uno per l'arco, la versione più forte di una cecchina.
-
-> Compagni: nessuna delle sei schede dà un compagno animale o un famiglio.
-> Dara è ranger di 8° (un compagno da druido di 4° le spetterebbe a regola) e
-> Ragnhild una maga (potrebbe avere un famiglio): è una scelta del DM, non
-> scritta in nessuna fonte del repo. Il cavallo da guerra di Yrsa resta nelle
-> stalle (`ARC08-01`, Yrsa).
-
-> Yrsa, Attacco Poderoso: la riga usa la regola 3.5 per un'arma a una mano
-> (SRD Power Attack); la scheda è PF1e: scelta del DM in attesa.
-> Yrsa è una Cavaliera di Pathfinder 1e: classe PF1e (era nel titolo del foglio).
-
-> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM `[INFERRED — Quali capacità dà la Spia Maestra a Nala a questo livello?; base: la classe non è nell'SRD]`. L'armatura «Senza Tracce» e il *Kit da Scasso Perfetto* sono tolti dalla scheda: nessuna regola SRD li descrive (esiste solo l'armatura *Silent Moves*) e Nala non ha Scassinare `[INFERRED — Che effetto ha l'armatura «Senza Tracce» e vale ancora il kit?; base: nome fuori dall'SRD]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
-
-> Schivare: nella CA di Borin, Dara e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
-
-> Dara, TS (+12/+14/+9): la progressione dell'Esploratrice dei Picchi non sta nel repo; la domanda a Jfs è in `ARC08-01`, scheda di Dara fra i PNG giocabili, «Verifica 3.5»; non ricalcolati.
+> Dara, attacco base e TS: ricalcolati sul Cragtop Archer di Races of Stone (4°: BAB +4, Tempra +4, Riflessi +1, Volontà +1) più il ranger 8° dell'SRD: BAB +12, Tempra +14, Riflessi +11, Volontà +5 `[CANONE — DM 2026-12-17, card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?»: Cragtop Archer]`; tutti i bonus d'attacco di Dara salgono di +1 (arco +20/+15/+10). Il Cragtop Archer chiede il talento Mountain Warrior: Dara lo prende al posto di Schivare (CA 21 → 20, contatto 14) e porta le capacità del 4° livello `[CANONE — DM 2026-12-17, card «Dara: talento per Mountain Warrior» e «Dara: capacità del Cragtop Archer»]`. I conti sono in `ARC08-01`, scheda di Dara, «Verifica 3.5».
 
 ## Handout 5
 > **Quando darlo**: alla **Cerimonia delle 100 Asce**, Atto 3 (Day 21),

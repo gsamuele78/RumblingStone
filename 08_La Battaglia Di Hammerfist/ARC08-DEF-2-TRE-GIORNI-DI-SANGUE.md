@@ -1242,14 +1242,13 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 drago, al posto del gesto del round.
 
 - **Dara**: arco +22 con Nemico Prescelto (draghi), −1 per il secondo
-  incremento (Vista Lontana): +21 contro Fauci. Contro CA **40** (con *armatura magica*,
-  lanciata ore prima e durata 7 ore) colpisce col 19 o più, cioè 10%. Senza
-  l'*armatura magica* (CA **36**, col corredo) col 15 o più, cioè 30%; senza
-  il corredo (CA **32**) col 11 o più, cioè 50%. Danni 1d8+8 ×3 al critico.
-- **Harbek**: *colpo infuocato* (12d6, Riflessi CD 21 dimezza) contro RI 22:
-  1d20+12 contro 22. Oppure *dissolvi magie* mirato (d20 + 10 contro CD 18,
-  uno per incantesimo) sull'*armatura magica*: CA **36** col corredo, **32** senza. Il
-  drago non la rilancia in questo passaggio.
+  incremento (Vista Lontana), contro CA **41** (Fauci lancia *armatura magica* all'alba, che
+  dura 7 ore, e *scudo* prima di ogni passaggio, che ne dura 7 minuti):
+  colpisce solo col 20 naturale. Danni 1d8+8 ×3 al critico.
+- **Harbek**: *colpo infuocato* (12d6, Riflessi CD 21 dimezza) contro RI 21:
+  1d20+12 contro 21. Oppure *dissolvi magie* mirato (d20 + 10 contro CD 18,
+  uno per incantesimo): senza *scudo* Fauci ha CA 37, senza i due 33. Il
+  drago non li rilancia in questo passaggio.
 - **Nala**: *dissolvi magie* come Harbek, con d20 + 8; o Ispirare Coraggio,
   che dà +2 ai TS contro la paura a chi la sente (+3 ai nani), cioè contro la Presenza; o
   un'*immagine silenziosa* (216 m) di una balista che si alza sull'altra
@@ -3345,15 +3344,15 @@ Fino al 2026-11-26: orog Guerriero 10 / Signore della Guerra 3 · GS 14 · Iniz 
 
 Fauci con e senza il corredo, per le scene 2 e 6. La CA si legge così: con *armatura magica* / col corredo normale / senza il corredo (ring e amuleto tolti). «20» vuol dire solo il 20 naturale.
 
-| | con *armatura magica* (40) | col corredo (36) | senza il corredo (32) |
-|---|---|---|---|
-| CA | 40 | 36 | 32 |
-| contatto | 10 | 10 | 8 |
-| Tempra · Riflessi · Volontà | +24 · +19 · +22 | +24 · +19 · +22 | +21 · +16 · +19 |
-| Dara nella Scena 2 (arco +20 a 45 m), tiro minimo | 20 | 16 | 12 |
-| Dara nella Scena 6 (arco +19 a 80 m), tiro minimo | 20 | 17 | 13 |
-| baliste (+16), tiro minimo | 20 | 20 | 16 |
-| *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
+| | con il corredo | senza |
+|---|---|---|
+| CA | 41 / 37 / 33 | 37 / 33 / 29 |
+| contatto | 10 | 8 |
+| Tempra · Riflessi · Volontà | +24 · +19 · +22 | +21 · +16 · +19 |
+| Dara nella Scena 2 (arco +20 a 45 m) | 20 / 17 / 13 | 17 / 13 / 9 |
+| Dara nella Scena 6 (arco +19 a 80 m) | 20 / 18 / 14 | 18 / 14 / 10 |
+| baliste (+16) | 20 / 20 / 17 | 20 / 17 / 13 |
+| *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 
 **A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 6 / Guardia Nera 4 · GS 10 · CA **23**, pf **95** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +16/+11 (1d8+7, ×3; in carica in sella danni tripli con Carica Devastante) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola.
@@ -3373,9 +3372,9 @@ in `ARC08-15`.
 
 | Pregen | pf | CA | Riflessi | Tempra | Volontà | Combattere | Le carte che contano stasera |
 |---|---|---|---|---|---|---|---|
-| **Borin** | 142 | 26 | +6 | +13 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva (For 24, +26 pf); Presenza Comandante (+2 ai TS entro 9 m) |
+| **Borin** | 142 | 26 | +5 | +15 | +8 | **+21** | Colpo Devastante 3/giorno (+4d6); Postura Difensiva 2/giorno (azione gratuita; For 22, Cos 24, +26 pf, +2 TS tutti, +4 CA schivare); Presenza Comandante (+2 ai TS entro 9 m) |
 | **Dara** | 102 | 20 | +11 | +14 | +5 | **+20** (+26 orchi, +24 giganti, +22 draghi) | Tiro Rapido; *grazia del gatto* (+22, Riflessi +13); Comando Balestrieri |
-| **Harbek** | 114 | 22 | +7 | +13 | +16 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
+| **Harbek** | 114 | 22 | +5 | +14 | +17 | **+13** | *guarigione*, *barriera di lame*, *pelle di pietra*, *colpo infuocato*, *protezione dall'energia*, *preghiera*, *rianimare morti* |
 | **Nala** | 90 | 20 | +14 | +7 | +9 | **+14** | Ispirare Coraggio; *velocità*; *immagine silenziosa*; *immagine speculare*; furtivo +1d6 |
 | **Ragnhild** | 84 | 18 | +9 | +11 | +14 | **+5** | *palla di fuoco ritardata* (13d6, CD 26, una; due pergamene, CD 20); *palla di fuoco* rapida (10d6, CD 22; una); *muro di forza*, *di pietra*, *di fuoco*; *disintegrazione*; *dissolvi magie superiore*; *porta dimensionale*; *volare*; *Bastone del Fuoco* (*palla di fuoco* 10d6, CD 22) |
 | **Yrsa** (PF1e, ⚠️ non SRD 3.5) | 114 | 32 | +8 | +14 | +10 | **+23**; con Attacco Poderoso +19/+14/+9 (con lo scudo niente Concentrazione Furiosa: `ARC08-01`) | Sfida 4/giorno (+18 ai danni, +4 a colpire agli alleati, −2 alla CA del bersaglio contro gli altri); Tattico 3/giorno (un talento di squadra per uso: Scena 8); Strategia; lo stendardo (+3 ai TS contro la paura entro 18 m) |

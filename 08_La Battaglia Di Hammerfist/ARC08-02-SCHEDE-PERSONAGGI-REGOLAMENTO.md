@@ -704,13 +704,13 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **102** | |
-| **CA** | **20** | (Cuoio Borchiato +2, Des +4, Naturale +1) |
-| **Velocità** | 9m | Ignori terreno difficile in montagna |
-| **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | |
-| **Attacco Base** | +12 | |
-| **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
-| **Attacco Melee** | +16/+11, o +14/+9 e +14 con due asce | *Asce Gemelle +2* (1d6+5; la seconda 1d6+3) |
-| **For** 16, **Des** 18, **Cos** 18 | | |
+| **CA** | **20** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 *Amuleto dell'Armatura Naturale +1*. Contatto 14, colto alla sprovvista 16 |
+| **Iniziativa** | +4 | Des +4 |
+| **Velocità** | 6 m | Ignori terreno difficile in montagna |
+| **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | Ranger 8° più Cragtop Archer 4°: vedi `ARC08-01`, scheda di Dara fra i PNG giocabili, «Verifica 3.5» |
+| **Attacco Base** | +12 | Lotta +15 |
+| **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −1 per ogni incremento in più (Vista Lontana); le Frecce +2 non si sommano al +3 dell'arco |
+| **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
 
 **Abilità:** Osservare **+18**, Ascoltare **+18** (+24 contro gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi Silenziosamente **+19**, Sopravvivenza **+17** (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 · cannocchiale: senza, le CD per contare l'orda salgono di 10.
 **Lingue:** Comune, Nanico, Gigante.
@@ -718,12 +718,12 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 **Incantesimi da ranger** (LI 4°, Sag 14, CD 10 + livello + 2): al giorno 2 di 1° e 1 di 2°. Li hai già scelti: *Passare senza Tracce* e *Intralciare* (1°), *Grazia del Gatto* (2°); i numeri stanno nella tua carta dei poteri `[CANONE — DM 2026-10-21]`.
 
 **ABILITÀ PRINCIPALI:**
-*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)**.
+*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)** (a colpire e ai danni).
 *   **Capacità del Cragtop Archer 4°:** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1.
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
     *   **5 Frecce Ricercanti:** Annullano la probabilità di mancare dovuta all'occultamento; la copertura conta ancora.
-*   **Talenti (6):** Tiro Ravvicinato; Tiro Preciso; Resistenza Fisica (bonus del Ranger al 3°); Arma Focalizzata (Arco Lungo Composito); Schivare; Tiro Lontano.
+*   **Talenti (6):** Tiro Ravvicinato; Tiro Preciso; Resistenza Fisica (bonus del Ranger al 3°); Arma Focalizzata (Arco Lungo Composito); Mountain Warrior; Tiro Lontano.
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18 m per 1 round.
 
 ---
@@ -774,7 +774,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6 m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +9 | |
+| **Attacco Base** | +9 | Lotta +11 |
 | **Attacco Melee** | **+14/+9** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |

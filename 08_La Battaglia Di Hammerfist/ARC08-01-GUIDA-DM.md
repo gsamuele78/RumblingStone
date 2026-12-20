@@ -854,17 +854,17 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > *"Dara è la migliore esploratrice di Hammerfist, una nana dai capelli corvini e occhi acuti come lame. Preferisce agire dalle ombre, ma quando è necessario sa comandare con autorità glaciale. È il cecchino del gruppo, specializzata nell'eliminare i bersagli prioritari."*
 
 **Iniziativa:** +4; 
-**Sensi:** Scurovisione 18m; Ascoltare +18, Osservare +18
-**CA:** 20 (+5 armatura, +4 Des, +1 naturale), contatto 14, colto alla sprovvista 16
+**Sensi:** Scurovisione 18 m; Ascoltare +18, Osservare +18
+**CA:** 20 (+5 armatura, +4 Des, +1 naturale dall'*Amuleto dell'Armatura Naturale +1*), contatto 14, colto alla sprovvista 16
 **PF:** 102 (12d8+48)
-**TS:** Tempra +14, Riflessi +11, Volontà +5
-**Velocità:** 9m
+**TS:** Tempra +14, Riflessi +11, Volontà +5 (Ranger 8° dell'SRD più Cragtop Archer 4°: vedi la «Verifica 3.5» sotto)
+**Velocità:** 6 m (scelta del DM per i pregen nani: il foglio non ne scrive un'altra)
 **Attacco Base:** +12; 
 **Lotta:** +15
 **Attacco:** *Arco Lungo Composito Potente (+3) +3* +20 a distanza (1d8+6/x3)
-**Attacco Completo:** *Arco Lungo Composito +3* +20/+15/+10 a distanza (1d8+6/x3), o *Asce Gemelle +2* +16/+11 (1d6+5) con una, +14/+9 (1d6+5) e +14 (1d6+3) con due
-**Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni), Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo), Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
-**Capacità del Cragtop Archer 4° (Races of Stone):** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1. `[CANONE — DM 2026-12-18, card «Dara: talento per Mountain Warrior» e «Dara: capacità del Cragtop Archer»]`
+**Attacco Completo:** *Arco Lungo Composito +3* +20/+15/+10 a distanza (1d8+6/x3),
+**Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni) [PF1e: Ranger, Favored Enemy; SRD 3.5 dà +2 solo ai danni e ad Ascoltare, Osservare, Percepire Intenzioni, Sopravvivenza, Bluff: lettura PF1e scelta dal DM, 2026-11-25], Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo) [Private source], Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18 m).
+**Capacità del Cragtop Archer 4° (Races of Stone):** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1. `[CANONE — DM 2026-12-17, card «Dara: talento per Mountain Warrior» e «Dara: capacità del Cragtop Archer»]`
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
 **Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Mountain Warrior (Races of Stone, prerequisito del Cragtop Archer: Sopravvivenza 5 gradi e BAB +3), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) (`[CANONE — DM 2026-12-16, card «Dara: Tiro Lontano»]`: occupa lo spazio generale che Resistenza Fisica lasciava libero; porta l'incremento di gittata dell'arco lungo composito a 49,5 m, come scrivono carta e ARC08-02). Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Mountain Warrior, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
 **Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
@@ -880,12 +880,12 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > **Verifica 3.5 (versione più forte)**: l'armatura di cuoio borchiato +2 vale
 > +5 (CA 20 senza Schivare, che ha lasciato il posto a Mountain Warrior). 12d8+36 non arriva a 98: Cos 18 dà 102. Bonus d'attacco con
 > l'arco +12 BAB, +4 Des, +3 arco, +1 Arma Focalizzata = +20.
-> Talenti: cinque a scelta, quanti ne ha un 12° livello (1°, 3°, 6°, 9°, 12°, SRD); Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19); Schivare esce per Mountain Warrior, richiesto dal Cragtop Archer (scelta del DM, 2026-12-18).
+> Talenti: sei, di cui cinque a scelta (quanti ne ha un 12° livello: 1°, 3°, 6°, 9°, 12°, SRD) più Resistenza Fisica; Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19); Schivare esce per Mountain Warrior, richiesto dal Cragtop Archer (scelta del DM, 2026-12-17).
 > <!-- storico: fino al 2026-11-19 «Non SRD (DM 2026-10-18, vince la versione più forte): Tiro in Corsa resta, con Mobilità aggiunta come suo prerequisito SRD», due talenti oltre il conto -->
 > PF1e: il ranger del 12° ha nove talenti (sei di livello e tre di stile), e i suoi sei ci stanno: in PF1e la scheda è legale. Il terzo nemico prescelto e i
 > bonus +6/+4/+2 vengono dall'Esploratrice dei Picchi, classe non dell'SRD
 > [Private source — classe della campagna]. Restano come la scheda li dà.
-> Tiri salvezza: `[INFERRED — i tiri salvezza di Tempra e Volontà di Dara, come sono scritti, tornano con la progressione dell'Esploratrice dei Picchi?; base: il ranger con le basi dell'SRD e la classe di prestigio, che non è nell'SRD e non sta nel repo, non li danno; i Riflessi tornano]`.
+> Tiri salvezza e attacco base: l'Esploratrice dei Picchi è il **Cragtop Archer** di Races of Stone (classe di prestigio a 5 livelli; al 4° BAB +4, Tempra +4, Riflessi +1, Volontà +1) `[CANONE — DM 2026-12-17, card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?»: Cragtop Archer]`. Col ranger 8° dell'SRD (BAB +8, Tempra +6, Riflessi +6, Volontà +2) e Cos 18, Des 18, Sag 14: BAB +12, Tempra +14, Riflessi +11, Volontà +5. Il Cragtop non dà Nemico Prescelto: i +6/+4/+2 restano canone `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`. Requisiti del Cragtop Archer: BAB +6 (ha +8 da ranger), Scalare 10 gradi, Osservare 5, Sopravvivenza 5, Tiro Lontano e Mountain Warrior; le capacità del 4° livello sono sulla scheda (Mountain Skin è del 5° livello, che Dara non ha).
 > Il bonus vale a colpire e ai danni: è la lettura di PF1e (Ranger, Favored
 > Enemy), ⚠️ non SRD 3.5, che lo dà ai danni e a cinque abilità e non ai
 > tiri per colpire (ADR-0118). Fra le letture legali il DM tiene la più
@@ -971,12 +971,12 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Sensi:** Scurovisione 18 m; Ascoltare +15, Osservare +15
 **CA:** 20 (+4 armatura, +4 Des, +1 naturale dall'*Amuleto dell'Armatura Naturale +1*, +1 schivare), contatto 15, colto alla sprovvista 15
 **PF:** 90 (12d6+48)
-**TS:** Tempra +7, Riflessi +14, Volontà +9
-**Velocità:** 9m
+**TS:** Tempra +7, Riflessi +14, Volontà +9 `[CANONE — DM 2026-12-16, card «Dara TS e BAB di Nala» (ricalcolo dalle classi); Spia Maestra = Spymaster, Complete Adventurer p. 76 (7 livelli): BAB +3, Tempra +1, Riflessi +4, Volontà +1 al 4° livello, dnd.arkalseif.info]` [Spia Maestra 4: Tempra +1, Riflessi +4, Volontà +1 su 4 livelli; Bardo 8 SRD: Tempra scarsa 2 + Cos 4 = 6, Riflessi buona 6 + Des 4 = 10, Volontà buona 6 + Volontà di Ferro 2 + Sag 0 = 8]
+**Velocità:** 6 m (scelta del DM per i pregen nani: il foglio non ne scrive un'altra)
 **Attacco Base:** +9 `[CANONE — DM 2026-12-16, card «Dara TS e BAB di Nala» (ricalcolo dalle classi): Bardo 8 SRD +6 e Spia Maestra 4 +3, Spymaster del Complete Adventurer p. 76, dnd.arkalseif.info]`; 
 **Lotta:** +11
 **Attacco:** *Stocco Affilato +1* +14/+9 in mischia (1d6+3/15-20)
-**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
+**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (per i nani alleati Ispirare Coraggio vale +3 invece di +2, a colpire, ai danni e ai TS contro paura e charme; non si somma, sostituisce) `[CANONE — DM 2026-12-12, card «Canto di Guerra Nanico»; regola della casa, non SRD: Ispirare Coraggio SRD dà +2 all'8° livello di bardo e +3 al 14°]`, Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
 *   3° (CD 17): *Velocità*, *Dissolvi Magie*, *Immagine Maggiore* <!-- apparato -->`[CANONE — DM 2026-12-20: Nala conosce tutti e tre, 3 incantesimi di 3° conosciuti all'8° livello (tabella bardo SRD), tutti nella lista Brd 3]`<!-- /apparato -->
 *   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Suggestione* (Brd 2, SRD)
@@ -3148,13 +3148,13 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **102** | |
-| **CA** | **20** | (Cuoio Borchiato +2, Des +4, Naturale +1) |
-| **Velocità** | 9m | Ignori terreno difficile in montagna |
-| **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | |
-| **Attacco Base** | +12 | |
-| **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
-| **Attacco Melee** | +16/+11, o +14/+9 e +14 con due asce | *Asce Gemelle +2* (1d6+5; la seconda 1d6+3) |
-| **For** 16, **Des** 18, **Cos** 18 | | |
+| **CA** | **20** | 10 + 5 Cuoio Borchiato +2 + 4 Des + 1 *Amuleto dell'Armatura Naturale +1*. Contatto 14, colto alla sprovvista 16 |
+| **Iniziativa** | +4 | Des +4 |
+| **Velocità** | 6 m | Ignori terreno difficile in montagna |
+| **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | Ranger 8° più Cragtop Archer 4°: vedi la «Verifica 3.5» nella scheda di Dara fra i PNG giocabili, sopra in questo file |
+| **Attacco Base** | +12 | Lotta +15 |
+| **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3); incremento di gittata 49,5 m, −1 per ogni incremento in più (Vista Lontana); le Frecce +2 non si sommano al +3 dell'arco |
+| **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10 | | |
 
 **ABILITÀ PRINCIPALI:**
 *   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)**.
@@ -3162,7 +3162,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
     *   **5 Frecce Ricercanti:** Annullano la probabilità di mancare dovuta all'occultamento; la copertura conta ancora.
-*   **Talenti (6):** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica (bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare, Tiro Lontano.
+*   **Talenti (6):** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica (bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Mountain Warrior, Tiro Lontano.
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18 m per 1 round.
 
 **Tratti nanici:** Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
@@ -3215,7 +3215,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **Iniziativa** | +4 | Des +4 |
 | **Velocità** | 6 m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +9 | |
+| **Attacco Base** | +9 | Lotta +11 |
 | **Attacco Melee** | **+14/+9** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Incantesimi al giorno** | 0° 3 · 1° 4 · 2° 4 · 3° 2 | Bardo di 8° livello, Carisma 18; CD 14 + livello dell'incantesimo |
