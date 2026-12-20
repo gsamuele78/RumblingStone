@@ -109,3 +109,16 @@ def test_json_dm_stdout_di_soli_dati(comando):
         assert dati["versione"] == 1 and isinstance(dati["controlli"], list) and dati["controlli"]
     if comando[0] == "bestiario":
         assert "estrai" in dati["azioni"]
+
+
+# -- le annotazioni di sola lettura dicono il vero ---------------------------
+SCRIVONO_FILE = ["build_emoji_noto", "dm_dossier", "hype_homebrew", "next_session",
+                 "session_recap", "update_xp"]
+
+
+@pytest.mark.parametrize("nome", SCRIVONO_FILE)
+def test_scrittura_di_file_misurata_e_dichiarata(nome):
+    """Sei tool che lanciati senza argomenti scrivevano file erano marcati di sola lettura."""
+    assert e._scrive(CATALOGO[nome]), nome
+    assert e.chiama(CATALOGO, nome, {})["errore"] == "rifiuto"
+    assert e.descrittore(nome, CATALOGO[nome])["annotations"]["readOnlyHint"] is False

@@ -431,10 +431,10 @@
      "destructiveHint": false,
      "idempotentHint": true,
      "openWorldHint": true,
-     "readOnlyHint": true,
+     "readOnlyHint": false,
      "title": "build_emoji_noto"
     },
-    "description": "Il ripiego per le emoji locali delle mappe (ADR-0085): per ogni emoji che una griglia usa e la legenda universale non conosce, scarica l'SVG di Noto Emoji (Apache-2.0, commit fissato), rinomina gli id interni e lo scrive in scripts/emoji-noto/, con licenza e crediti accanto. Il renderer lo incorpora al posto del font di sistema. --check non usa la rete.",
+    "description": "Il ripiego per le emoji locali delle mappe (ADR-0085): per ogni emoji che una griglia usa e la legenda universale non conosce, scarica l'SVG di Noto Emoji (Apache-2.0, commit fissato), rinomina gli id interni e lo scrive in scripts/emoji-noto/, con licenza e crediti accanto. Il renderer lo incorpora al posto del font di sistema. --check non usa la rete.  ⚠️ Scrive contenuto del repo: parte solo se il server è stato avviato con --allow-write.",
     "inputSchema": {
      "additionalProperties": false,
      "properties": {
@@ -2190,10 +2190,10 @@
      "destructiveHint": false,
      "idempotentHint": true,
      "openWorldHint": false,
-     "readOnlyHint": true,
+     "readOnlyHint": false,
      "title": "dm_dossier"
     },
-    "description": "SOLO DM: fotografia di tutte le trame da state.md (sezioni 0-7) in veste Homebrewery V3, contenuto estratto alla lettera.",
+    "description": "SOLO DM: fotografia di tutte le trame da state.md (sezioni 0-7) in veste Homebrewery V3, contenuto estratto alla lettera.  ⚠️ Scrive contenuto del repo: parte solo se il server è stato avviato con --allow-write.",
     "inputSchema": {
      "additionalProperties": false,
      "properties": {
@@ -3079,10 +3079,10 @@
      "destructiveHint": false,
      "idempotentHint": true,
      "openWorldHint": false,
-     "readOnlyHint": true,
+     "readOnlyHint": false,
      "title": "hype_homebrew"
     },
-    "description": "Impagina recap o handout in layout Homebrewery V3, senza mai duplicare il filtro spoiler di session_recap.",
+    "description": "Impagina recap o handout in layout Homebrewery V3, senza mai duplicare il filtro spoiler di session_recap.  ⚠️ Scrive contenuto del repo: parte solo se il server è stato avviato con --allow-write.",
     "inputSchema": {
      "additionalProperties": false,
      "properties": {
@@ -5399,10 +5399,10 @@
      "destructiveHint": false,
      "idempotentHint": true,
      "openWorldHint": false,
-     "readOnlyHint": true,
+     "readOnlyHint": false,
      "title": "next_session"
     },
-    "description": "Aggregatore deterministico: brief DM (SOLO DM) + teaser player spoiler-safe per la prossima sessione. Non inventa nulla (AGENTS.md).",
+    "description": "Aggregatore deterministico: brief DM (SOLO DM) + teaser player spoiler-safe per la prossima sessione. Non inventa nulla (AGENTS.md).  ⚠️ Scrive contenuto del repo: parte solo se il server è stato avviato con --allow-write.",
     "inputSchema": {
      "additionalProperties": false,
      "properties": {
@@ -6644,10 +6644,10 @@
      "destructiveHint": false,
      "idempotentHint": true,
      "openWorldHint": false,
-     "readOnlyHint": true,
+     "readOnlyHint": false,
      "title": "session_recap"
     },
-    "description": "Recap italiano spoiler-safe (tono R.A. Salvatore) dagli ultimi N session log; taglia sempre le note private DM.",
+    "description": "Recap italiano spoiler-safe (tono R.A. Salvatore) dagli ultimi N session log; taglia sempre le note private DM.  ⚠️ Scrive contenuto del repo: parte solo se il server è stato avviato con --allow-write.",
     "inputSchema": {
      "additionalProperties": false,
      "properties": {
@@ -7491,10 +7491,10 @@
      "destructiveHint": false,
      "idempotentHint": true,
      "openWorldHint": false,
-     "readOnlyHint": true,
+     "readOnlyHint": false,
      "title": "update_xp"
     },
-    "description": "Registro XP cumulativo per PG dai blocchi '## XP awarded' dei session log; scrive campaign/pg/xp-ledger.md.",
+    "description": "Registro XP cumulativo per PG dai blocchi '## XP awarded' dei session log; scrive campaign/pg/xp-ledger.md.  ⚠️ Scrive contenuto del repo: parte solo se il server è stato avviato con --allow-write.",
     "inputSchema": {
      "additionalProperties": false,
      "properties": {

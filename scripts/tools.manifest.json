@@ -811,10 +811,10 @@
         "notes": "commit di Noto fissato"
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
         "network": true,
-        "notes": "solo senza --check: raw.githubusercontent.com"
+        "notes": "solo senza --check: raw.githubusercontent.com Misurato il 20/12/2026 (R-235): lanciato senza argomenti riscrive scripts/emoji-noto/indice.json; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -3143,9 +3143,10 @@
         "notes": "Contenuto estratto alla lettera da state.md; l'header stampa la data di generazione (timbro wall-clock)."
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "Misurato il 20/12/2026 (R-235): lanciato senza argomenti riscrive campaign/DM-DOSSIER.hb.md; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4229,9 +4230,10 @@
         "notes": ""
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "Misurato il 20/12/2026 (R-235): lanciato senza argomenti riscrive campaign/recaps/homebrew/00-CRONOLOGIA.hb.md; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -6180,10 +6182,10 @@
         "notes": "Aggregatore puro; nomi file e intestazioni includono la data corrente (timbro wall-clock)."
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive artefatti generati sotto next/, non canone."
+        "notes": "Scrive artefatti generati sotto next/, non canone. Misurato il 20/12/2026 (R-235): lanciato senza argomenti crea campaign/next/; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -6937,9 +6939,10 @@
         "notes": "Con --seed il corpo e' riproducibile; il nome file e l'header includono la data corrente."
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "Misurato il 20/12/2026 (R-235): lanciato senza argomenti crea un file campaign/recaps/recap-AAAA-MM-GG.md; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -8027,10 +8030,10 @@
         "notes": ""
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
         "network": false,
-        "notes": "xp-ledger e' un file derivato, non canone editato a mano."
+        "notes": "xp-ledger e' un file derivato, non canone editato a mano. Misurato il 20/12/2026 (R-235): lanciato senza argomenti crea campaign/pg/; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "sistema": {
