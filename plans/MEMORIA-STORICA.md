@@ -5848,3 +5848,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nessun codice legge ancora le condizioni: i dati sono pronti per un verificatore o un generatore, non lo sono per sé. I numeri condizionali (prone contro mischia o distanza) sono in chiavi dedicate; le altre regole non numeriche (tabella del confuso, durate) restano all'SRD.
 - **Trovato nel repo:** `sistemi/dnd35/dati/condizioni.toml` · `sistemi/pf1e/dati/condizioni.toml` · `sistemi/catalogo.toml` · `scripts/tests/test_condizioni.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0483 · 2026-12-20 · R-292, secondo lotto: i modelli dell'SRD 3.5 come numeri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 modelli templates srd-3.5 plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: modelli 3.5 0 su 11; seguito del lotto 1 (MS-0482).
+- **Testo:** `sistemi/dnd35/dati/modelli.toml` raccoglie gli 11 modelli dell'SRD (celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie) con GS per dadi vita, armatura naturale, caratteristiche, difese e tabelle di danno. `scripts/dmcore/modelli_35.py` dà `gs_con_modello`, `gs_licantropo`, `naturale_con_modello` e `caratteristiche_con_modello`, leggendo la capacità `regole.modelli`; PF1e la dichiara sul suo `modelli.toml` già esistente.
+- **Decisioni:** il lotto dà i conti, non applica né disfa un blocco di statistiche: il criterio del nodo è stato riformulato così. Niente descrizioni, solo nome e numeri.
+- **Verifica:** `pytest scripts/tests/test_modelli_35.py` 9 passati; con i test dei plugin e del riferimento, 120 passati e 2 saltati; `sistemi.py --check` esce 0.
+- **Questioni aperte:** nessuno strumento chiama ancora i conti; applicare un modello a una scheda resta da fare.
+- **Trovato nel repo:** `sistemi/dnd35/dati/modelli.toml` · `scripts/dmcore/modelli_35.py` · `scripts/tests/test_modelli_35.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
