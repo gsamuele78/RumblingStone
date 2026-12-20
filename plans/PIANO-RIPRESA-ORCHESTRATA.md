@@ -1729,6 +1729,18 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] il comando riporta la baseline · `python3 scripts/sovrapposizione_372_1372.py | grep -q "oggetti 1/8 presenti"`
     - [ ] il manifest degli strumenti è allineato · `python3 scripts/tools_manifest.py --check`
     - [ ] le tolleranze (asse 1 colonna, torre nord 4, atrio 2 e 1) sono confermate da Jfs · `non verificabile: la risposta sta nella chat`
+- [ ] **R-267** Il cortile del 1372 sulla 2A riprende il cortile del 372: il nucleo sull'asse della Porta Interna, tutti gli oggetti e i quattro edifici
+  - Padre: E · Ordine: 94 · Milestone: continuo
+  - Resp: `cartografo` con `sviluppatore`, `custode-canone` e `autore-documenti` · Dip: R-266 · Dal: 2026-12-20 · Fonte: Jfs 16/12 (le mappe del 1372 riprendono la mappa e gli oggetti del 372; card S1 «Sull'asse della Porta Interna», S2 «Restano tutti», «Sì, nel cortile allargato») e 20/12 (card «Spostali sul libero vicino») · Budget: 30 · Thread: Rendere giocabile l'ARC-08 a livello AP
+  - Chiusura: `plans/esperimenti/r267-cortile-372/innesta_cortile_372.py` stampa sul contratto della 2A il cortile del 372 (`ARC07-CORTILE-INTERNO.json`, 24 × 18 celle) traslato di 48 colonne e 17 righe, così che la porta del nucleo e la statua stiano sull'asse della Porta Interna e il muro nord del nucleo sul bordo della roccia. Aggiunge i quattro edifici del cortile allargato (due caserme a nord, una sala lunga a ovest, una tettoia con tende a est), sposta sul libero vicino le unità che cadono su una cella occupata (a elenco «da → a») e rifà la ritirata. La griglia si ricompila dal contratto; SVG, direttive e rimandi di DEF-2 seguono. La H3-1 è il lotto dopo, in una PR a parte.
+  - Misura: `python3 scripts/sovrapposizione_372_1372.py` sulla 2A: otto oggetti su otto, asse 0 colonne, atrio a +3 colonne come nel 372; resta da dichiarare la larghezza dell'atrio (4 celle contro 2: il portone da 6 m del 1372) e tutto ciò che riguarda la H3-1. Unità spostate: 0 su 17 (nessuna sta su una cella occupata). `qualita_mappe.py` 0 errori, voto medio 97.
+  - Criteri:
+    - [ ] il contratto e la griglia della 2A coincidono · `python3 -m pytest -q scripts/tests/test_contratti_mappe.py`
+    - [ ] i test del verificatore passano · `python3 -m pytest -q scripts/tests/test_sovrapposizione_372_1372.py`
+    - [ ] la 2A non ha oggetti mancanti né asse fuori tolleranza · `! python3 scripts/sovrapposizione_372_1372.py | grep -E "asse/scarto.*in 2A"`
+    - [ ] lo script è idempotente · `python3 plans/esperimenti/r267-cortile-372/innesta_cortile_372.py | grep -q "già innestato"`
+    - [ ] i quattro edifici e la posizione delle unità sono confermati da Jfs · `non verificabile: la risposta sta nella chat`
+
 - [ ] **R-286** ARC-08 DEF-2 senza railroad: il fronte sotterraneo dalle gallerie di Zeth, le correzioni del report esterno e le scelte di Jfs del 15 e 16/12
   - Padre: E · Ordine: 93 · Milestone: continuo
   - Resp: thread dell'arco con `autore-master`, `regolista`, `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, `autore-documenti` · Dip: R-265 · Dal: 2026-12-16 · Fonte: Jfs 15/12 («analizza e integra correggendo gli errori nell'ARC-08 per eliminare il railroad») e 16/12 (card: gallerie di Zeth, Morale della rocca come unico contatore, mina nella notte del Giorno 2, frattura sotto lo sfiato murato, rete mista, +1 al morale solo con danno effettivo); coordinatore 16/12 12:28

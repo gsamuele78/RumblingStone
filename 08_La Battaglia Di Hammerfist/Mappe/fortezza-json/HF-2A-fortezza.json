@@ -57,6 +57,177 @@
     3.0
    ],
    "label": "Strada a tornanti: dal ponte scende di 80 m fino alla piana (MAPPA 1)"
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    73.5,
+    31.5,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    78.0,
+    31.5,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    72.0,
+    30.0,
+    21.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    96.0,
+    30.0,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    102.0,
+    30.0,
+    6.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    72.0,
+    31.5,
+    1.5,
+    21.0
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    106.5,
+    31.5,
+    1.5,
+    19.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    73.5,
+    51.0,
+    15.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    91.5,
+    51.0,
+    13.5,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🟦",
+   "rect": [
+    100.5,
+    36.0,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    48.0,
+    31.5,
+    21.0,
+    6.0
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    111.0,
+    31.5,
+    21.0,
+    6.0
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    48.0,
+    42.0,
+    7.5,
+    15.0
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    114.0,
+    43.5,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    114.0,
+    51.0,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    120.0,
+    43.5,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    120.0,
+    51.0,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    126.0,
+    43.5,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    126.0,
+    51.0,
+    6.0,
+    4.5
+   ]
   }
  ],
  "structures": [
@@ -417,33 +588,6 @@
    ]
   },
   {
-   "type": "🗿",
-   "rect": [
-    78.0,
-    31.5,
-    3.0,
-    3.0
-   ],
-   "label": "Statua del Re Antenato: 4 m, base 3 × 3 m, a 1,5 m dalla roccia; dietro, il tunnel di fuga"
-  },
-  {
-   "type": "❔",
-   "at": [
-    78.0,
-    28.5
-   ]
-  },
-  {
-   "type": "🚪",
-   "rect": [
-    87.0,
-    28.5,
-    6.0,
-    1.5
-   ],
-   "label": "Porta dell'atrio della cittadella (6 m): cade il Giorno 3"
-  },
-  {
    "type": "🪜",
    "rect": [
     57.0,
@@ -482,6 +626,166 @@
     1.5
    ],
    "label": "Scarpa di 20 m fra il cortile esterno (+80) e il cortile interno (+100)"
+  },
+  {
+   "type": "⚒",
+   "at": [
+    75.0,
+    34.5
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    73.5,
+    39.0
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    105.0,
+    39.0
+   ]
+  },
+  {
+   "type": "🏮",
+   "rect": [
+    75.0,
+    31.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🔔",
+   "at": [
+    100.5,
+    30.0
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    99.0,
+    30.0
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    106.5,
+    51.0
+   ]
+  },
+  {
+   "type": "🗿",
+   "rect": [
+    88.5,
+    31.5,
+    3.0,
+    3.0
+   ],
+   "label": "Statua del Re Antenato: la statua del 372, alta 4 m, base 3 × 3 m, appoggiata al muro nord del nucleo e sull'asse della Porta Interna; dietro, il tunnel di fuga"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    88.5,
+    51.0,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    105.0,
+    51.0
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    78.0,
+    33.0,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    78.0,
+    42.0,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    97.5,
+    33.0,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    97.5,
+    42.0,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    91.5,
+    30.0,
+    6.0,
+    1.5
+   ],
+   "label": "Porta dell'atrio della cittadella (6 m): cade il Giorno 3"
+  },
+  {
+   "type": "❔",
+   "at": [
+    88.5,
+    30.0
+   ]
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    58.5,
+    36.0,
+    3.0,
+    1.5
+   ],
+   "label": "Caserma ovest: quartieri e armeria (porta sul cortile)"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    120.0,
+    36.0,
+    3.0,
+    1.5
+   ],
+   "label": "Caserma est: magazzino e quartieri (porta sul cortile)"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    54.0,
+    48.0,
+    1.5,
+    3.0
+   ],
+   "label": "Sala lunga ovest: cappella (porta sul cortile)"
   }
  ],
  "units": [
@@ -740,16 +1044,16 @@
      45.0
     ],
     [
-     81.0,
-     33.0
+     88.5,
+     36.0
     ],
     [
-     81.0,
-     30.0
+     88.5,
+     31.5
     ],
     [
-     78.0,
-     28.5
+     88.5,
+     30.75
     ]
    ],
    "color": "#2c8c3c"

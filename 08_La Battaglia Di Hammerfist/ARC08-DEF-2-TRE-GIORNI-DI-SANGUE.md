@@ -874,8 +874,8 @@ del muro.
 
 ### ZONA 5 — Il cortile interno e la statua del Re Antenato
 
-Il box è nella **Scena 7**. 90 × 30 m. La statua (BA-BB, righe 22-23) è alta
-4 m; dietro, il tunnel di fuga (BA20) che nessuno ha mai aperto. Le lanterne
+Il box è nella **Scena 7**. 90 × 30 m. La statua (BH-BI, righe 22-23) è alta
+4 m e sta appoggiata al muro nord del nucleo del 372, sull'asse della Porta Interna; dietro, il tunnel di fuga (BH21) che nessuno ha mai aperto. Le lanterne
 della Sessione 1 bruciano ancora alla base: le hanno accese i nani, da soli,
 la notte dei fuochi.
 

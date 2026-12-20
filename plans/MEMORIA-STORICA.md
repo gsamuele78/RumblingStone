@@ -5833,3 +5833,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il libro non è nel repo: due fonti concordi non provano la stampa, e un potere assente da entrambe manca anche in tabella. I poteri di disciplina del Psion e quelli dei manuali successivi restano senza dati. I punti potere non sono in tabella, quindi chi vorrà un costo dovrà cercarlo a parte. Con questo lotto R-221 ha 6 criteri su 6; la chiusura del nodo, col suo «Visto», spetta al merge.
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
+
+### MS-0482 · 2026-12-20 · R-267: il cortile del 372 dentro la 2A, con uno script e senza unità da spostare
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0117
+- **Nodo:** R-267
+- **Temi:** arc08 mappa-2a cortile-372 sovrapposizione statua atrio edifici
+- **Origine:** Jfs 16/12 (le mappe del 1372 riprendono mappa e oggetti del 372; card S1, S2 e «Sì, nel cortile allargato») e 20/12 (card «Spostali sul libero vicino»).
+- **Testo:** `plans/esperimenti/r267-cortile-372/innesta_cortile_372.py` legge `ARC07-CORTILE-INTERNO.json` e lo stampa sul contratto della 2A, traslato di 48 colonne e 17 righe: il muro nord del nucleo cade sul bordo della roccia (riga 21), la statua e la porta del nucleo stanno sull'asse della Porta Interna (colonne BH-BI) e l'atrio a +3 colonne come nel 372. La prima idea del cartografo, +23 righe, metteva il nucleo in mezzo al cortile e staccava la statua dalla roccia e dal tunnel; con +17 restano ferme la statua sulle righe 22-23, il tunnel dietro (ora BH21) e tutte le unità. Quattro edifici nel cortile allargato (caserme AG22-AT25 e BW22-CJ25, sala lunga AG29-AK38, tettoia con tende BY30-CJ37): posti [INFERRED] dentro la fascia libera ai lati del nucleo. Griglia, SVG e directive ricompilati dal contratto; DEF-2 riga 877-878 allineata.
+- **Decisioni:** nessuna nuova: S1, S2, edifici e «libero vicino» sono le scelte di Jfs. Il portone dell'atrio resta da 6 m (4 celle contro le 2 del 372): lo scarto di larghezza si dichiara nel lotto della H3-1.
+- **Misura:** `sovrapposizione_372_1372.py`: la 2A non ha più oggetti mancanti né asse fuori tolleranza (asse 0 colonne); unità spostate 0 su 17; `qualita_mappe.py` 0 errori, voto medio 97; `test_contratti_mappe.py` e `test_sovrapposizione_372_1372.py` 36 passati.
+- **Questioni aperte:** H3-1 (altra PR) con 7 oggetti, asse a +6 e torre nord a +38; la torre nord del 372 sta nel muro nord (BO21) e B2 resta torre di espansione; i testi che dicono «Re a 8 pf» e «statua a 31,5 m» fuori da DEF-2 (ARC08-10, ARC08-11, Guida) da allineare.
