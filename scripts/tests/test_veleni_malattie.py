@@ -44,6 +44,8 @@ class VeleniMalattie(unittest.TestCase):
         self.assertEqual((v["Nitharit"]["via"], v["Nitharit"]["cd"], v["Nitharit"]["prezzo_mo"]), ("contact", 13, 650))
         m = {x["nome"].lower(): x for x in _dati("dnd35")["malattie"]}
         self.assertEqual(m["blinding sickness"]["cd"], 16)
+        self.assertIn("devil chills", m)  # senza il rimando di nota 3
+        self.assertEqual(m["demon fever"]["danno"], "1d6 Con")
 
     def test_il_toml_e_quello_che_l_estrattore_produce(self):
         srd, prd = os.environ.get("RS_SRD_CACHE"), os.environ.get("RS_PRD_CACHE")

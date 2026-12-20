@@ -232,7 +232,7 @@ nome = "Blinding sickness"
 via = "ingested"
 cd = 16
 incubazione = "1d3 days"
-danno = "1d4 Str1"
+danno = "1d4 Str"
 
 [[malattie]]
 nome = "Cackle fever"
@@ -246,10 +246,10 @@ nome = "Demon fever"
 via = "injury"
 cd = 18
 incubazione = "1 day"
-danno = "1d6 Con2"
+danno = "1d6 Con"
 
 [[malattie]]
-nome = "Devil chills3"
+nome = "Devil chills"
 via = "injury"
 cd = 14
 incubazione = "1d4 days"
@@ -270,7 +270,7 @@ incubazione = "1 day"
 danno = "1d4 Int"
 
 [[malattie]]
-nome = "Mummy rot4"
+nome = "Mummy rot"
 via = "contact"
 cd = 20
 incubazione = "1 day"
@@ -295,4 +295,4 @@ nome = "Slimy doom"
 via = "contact"
 cd = 14
 incubazione = "1 day"
-danno = "1d4 Con2"
+danno = "1d4 Con"

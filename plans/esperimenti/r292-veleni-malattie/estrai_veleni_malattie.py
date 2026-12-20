@@ -23,6 +23,7 @@ TIPI_PF1E = {"poison": "veleni", "disease": "malattie", "curse": "maledizioni"}
 
 
 def _pulisci(s: str) -> str:
+    s = re.sub(r"<sup>.*?</sup>", "", s)
     s = re.sub(r"<[^>]+>", "", s)
     return re.sub(r"\s+", " ", re.sub(r"[_*]", "", s)).strip()
 
