@@ -279,6 +279,10 @@ class TestMilestoneYmlApreLaPrSenzaDoppioni(unittest.TestCase):
         self.assertNotIn("contents: write", prima)
         self.assertIn("contents: write", dopo)
         self.assertIn("pull-requests: write", dopo)
+        self.assertIn("actions: write", dopo)  # il ripiego lancia ci.yml
+
+    def test_il_job_di_rilascio_parte_solo_da_main(self):
+        self.assertIn("github.ref == 'refs/heads/main'", self.testo.split("  rilascio:\n", 1)[1])
 
 
 class TestProvaASeccoDelWorkflow(unittest.TestCase):

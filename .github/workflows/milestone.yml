@@ -102,7 +102,7 @@ jobs:
   rilascio:
     name: PR di rilascio in bozza
     needs: milestone
-    if: needs.milestone.outputs.pronte != '' && vars.RILASCIO_PR_OFF != '1' && github.repository == 'gsamuele78/RumblingStone'
+    if: needs.milestone.outputs.pronte != '' && vars.RILASCIO_PR_OFF != '1' && github.repository == 'gsamuele78/RumblingStone' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     environment: piano
     concurrency:
@@ -111,6 +111,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write   # il ripiego senza App lancia ci.yml sul ramo (gh workflow run)
     env:
       PRONTE: ${{ needs.milestone.outputs.pronte }}
     steps:
