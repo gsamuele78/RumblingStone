@@ -207,5 +207,52 @@ class TestFregioCompilato(unittest.TestCase):
         self.assertLessEqual(len(con), len(senza))
 
 
+class TestFregioLungo(unittest.TestCase):
+    """La linguetta lunga (fregio=lunga, ADR-0189): a destra e a sinistra, col numero del capitolo,
+    un quadratino per parte del capitolo e il nastro in basso col numero di pagina."""
+
+    CORPO = ("= I · Uno\n== Prima parte\n\nTesto uno.\n#pagebreak()\n== Seconda parte\n\nTesto due.\n"
+             "#pagebreak()\n== Terza parte\n\nTesto tre.\n#pagebreak()\nAltro testo.\n")
+
+    def setUp(self):
+        self.t = TestFregioCompilato()
+        self.doc = self.t._pdf(self.CORPO, "lunga")
+
+    def test_linguetta_su_destre_e_sinistre(self):
+        lati = {lg["lato"] for p in list(self.doc)[1:] for lg in misura_fregio._linguette(p, "nostro")}
+        self.assertEqual(lati, {"destra", "sinistra"})
+
+    def test_un_quadratino_per_parte(self):
+        p = self.doc[3]   # pagina 4: la seconda parte (la 2 è l'indice)
+        lg = misura_fregio._linguette(p, "nostro")[0]["rect"]
+        numeri = sorted(w[4] for w in p.get_text("words") if pymupdf.Rect(w[:4]).intersects(lg) and w[4] in "123")
+        # il medaglione del capitolo è un altro «1»: i quadratini sono 1, 2, 3
+        self.assertEqual(numeri, ["1", "1", "2", "3"])
+
+    def test_la_parte_corrente_e_in_negativo(self):
+        """Il quadratino della parte corrente ha il fondo chiaro (avorio) dentro la linguetta, gli altri no."""
+        p = self.doc[3]
+        lg = misura_fregio._linguette(p, "nostro")[0]["rect"]
+        pieni = [d for d in p.get_drawings() if d.get("fill") and d["rect"].width < 12
+                 and 8 < d["rect"].height < 12 and lg.contains(d["rect"])]
+        self.assertEqual(len(pieni), 1, pieni)
+        # è il quadratino del «2»: il suo testo sta dentro
+        num = [w[4] for w in p.get_text("words") if pymupdf.Rect(w[:4]).intersects(pieni[0]["rect"])]
+        self.assertEqual(num, ["2"])
+
+    def test_il_nastro_ha_il_numero_di_pagina_e_il_sottocapitolo(self):
+        p = self.doc[3]
+        basso = " ".join(w[4] for w in p.get_text("words") if w[1] > p.rect.height - 60)
+        self.assertIn("4", basso)
+        self.assertIn("SECONDA PARTE", basso.upper())
+
+    def test_il_testo_non_cambia_rispetto_a_nessuno(self):
+        senza = self.t._pdf(self.CORPO, "nessuno")
+        def parole(d):
+            return [w[4] for p in d for w in p.get_text("words") if p.rect.height * 0.1 < w[1] < p.rect.height - 60]
+        self.assertEqual([w for w in parole(self.doc) if w.isalpha() and w.lower() in ("testo", "uno", "due", "tre", "altro")],
+                         [w for w in parole(senza) if w.isalpha() and w.lower() in ("testo", "uno", "due", "tre", "altro")])
+
+
 if __name__ == "__main__":
     unittest.main()
