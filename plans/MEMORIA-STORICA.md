@@ -5834,7 +5834,22 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
 
-### MS-0482 · 2026-12-20 · R-169: la guardia su `text.costs` per vedove e orfane
+### MS-0482 · 2026-12-20 · R-292, primo lotto: le condizioni di 3.5 e PF1e nei dati
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 condizioni srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`) e richiesta di Jfs «completare tutto quello che manca»; nodo aperto col via del coordinatore.
+- **Testo:** i plugin sono tabelle di verifica, non un compendio. L'audit ha misurato i buchi del lato DM contro SRD 3.5 e PRD PF1e: condizioni 0 su 38 e 0 su 34, trappole 0 su 103 e 0 su 47, modelli 3.5 0 su 11, veleni e malattie quasi 0, ambienti 0, e PF1e archetipi 20 su 318, tratti 5 su 225, domini 0 su 99. Il lotto 1 porta le condizioni: `sistemi/dnd35/dati/condizioni.toml` (38) e `sistemi/pf1e/dati/condizioni.toml` (34), solo nome e numeri che cambiano un tiro, e la capacità `regole.condizioni`.
+- **Decisioni:** niente descrizioni (come nei sottosistemi di R-221): la regola per esteso si cerca con `riscontro_srd.py regola`. Le discordanze 3.5/PF1e restano due voci distinte: in PF1e blinded non dimezza la velocità, exhausted non fa correre, grappled e pinned sono condizioni a sé, dazzled tocca solo le prove di vista. Gli ordini dei lotti seguono l'audit; il 3.5 oltre l'SRD si misura sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
+- **Verifica:** `pytest scripts/tests/test_condizioni.py` con `RS_SRD_CACHE` sulla cache dell'SRD: 4 passati (i 38 nomi coincidono con quelli dell'SRD); senza cache 3 passati e 1 saltato. `sistemi.py --check` esce 0. Il Bestiario non è toccato.
+- **Questioni aperte:** nessun codice legge ancora le condizioni: i dati sono pronti per un verificatore o un generatore, non lo sono per sé. I numeri condizionali (prone contro mischia o distanza) sono in chiavi dedicate; le altre regole non numeriche (tabella del confuso, durate) restano all'SRD.
+- **Trovato nel repo:** `sistemi/dnd35/dati/condizioni.toml` · `sistemi/pf1e/dati/condizioni.toml` · `sistemi/catalogo.toml` · `scripts/tests/test_condizioni.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0483 · 2026-12-20 · R-169: la guardia su `text.costs` per vedove e orfane
 
 - **Data:** 2026-12-20
 - **PR:** #965
