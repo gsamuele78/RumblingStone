@@ -151,6 +151,18 @@
       "maximum": 3,
       "description": "Quanti livelli di titoli stampa l'indice in testa al volume (predefinito 3). ADR-0145: il volume d'arco di ARC-07 aveva un indice di otto pagine; un AP lo stampa in una, e i segnalibri del PDF restano completi. Catene: stampa."
     },
+    "appendice_mappe": {
+      "type": "boolean",
+      "description": "Con `false` il PDF non stampa l'appendice delle mappe: le mappe restano nel volume d'arco e i rimandi lo dicono. Catena: typst."
+    },
+    "appendice_mappe_prima_di": {
+      "type": "string",
+      "description": "Titolo del capitolo davanti al quale va l'appendice delle mappe (predefinito: in fondo al volume). Catena: typst."
+    },
+    "appendice_creature": {
+      "type": "boolean",
+      "description": "Con `false` il PDF non ripete le schede nell'appendice delle creature in fondo: ogni creatura ha una scheda sola, nel capitolo dove compare. Catena: typst."
+    },
     "guida_righe_finali": {
       "type": "array",
       "items": {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3},

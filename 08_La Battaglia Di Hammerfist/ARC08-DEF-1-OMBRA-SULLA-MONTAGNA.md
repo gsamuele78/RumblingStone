@@ -198,7 +198,7 @@ e dove l'SRD direbbe altro c'è scritto.
 | il morale delle truppe (Nala) | Diplomazia **CD 16** | Scena 6 |
 | far paura all'orda (Borin) | Intimidire **CD 20** | Scena 6 |
 | la Presenza terrificante del drago | Volontà **CD 25**, o scossi 4d6 round (+2 entro 9 m da Borin) | Scena 7 |
-| il soffio del drago | Riflessi **CD 29** dimezza 14d4 acido | Scena 7 |
+| il soffio del drago | Riflessi **CD 29** dimezza 16d4 acido | Scena 7 |
 | i presagi | Conoscenze (religione) **CD 15** (Harbek); Sopravvivenza **CD 15** (Dara); Ascoltare **CD 18** (Nala) | Scena 9 |
 
 ### I nemici in una riga (numeri completi in Appendice A)
@@ -209,9 +209,9 @@ e dove l'SRD direbbe altro c'è scritto.
 | worg | 3 | 14 | 51 | +7 / +7, **fiuto** | col cavaliere a terra, scappa |
 | hobgoblin regolare | 9 (6 con tre pregen) | 19 | 23 | +2 / +3 | quando cade il sergente, chi può corre al campo |
 | il sergente | 1 | 21 (23 con Borin o Yrsa fra gli eroi: §0-bis) | 50 (62) | +1 / +1 (+3 / +3) | sotto i **25 pf** (31) fugge, e suona il corno se può |
-| Fauci di Palude | 1 | 33 | 337 | — | non scende: risponde una volta, poi se ne va |
+| Fauci di Palude | 1 | 36 | 337 | — | non scende: risponde una volta, poi se ne va |
 
-La CA 33 di Fauci conta l'anello e l'amuleto del suo corredo; senza, 29 (A.5).
+La CA 36 di Fauci conta l'anello e l'amuleto del suo corredo; senza, 32 (A.5).
 
 **EL**: la pattuglia **9**, gli scout col sergente **9** circa, tutti e due
 insieme **11** circa; il conto è in A.2 e A.4-bis. Il gruppo è di quattro eroi su sei, di
@@ -1122,8 +1122,8 @@ coi fatti: le baliste lo colpiscono e non succede niente.
   **CD 25**, o è **scosso** per 4d6 round (Borin +8, +10 in Postura
   Difensiva; Dara +5; Nala +11; Harbek +16). La Presenza Comandante di Borin
   dà **+2** a chi gli sta entro 9 m sulle mura. Il raggio di 90 m è un
-  potenziamento della scheda di Fauci, non SRD: l'SRD dà 63 m all'adulto
-  maturo, la categoria di Fauci (9 m per categoria d'età).
+  potenziamento della scheda di Fauci, non SRD: l'SRD dà 72 m al Vecchio,
+  la categoria di Fauci (9 m per categoria d'età).
 - **Le baliste** non servono: i dardi non sono magici, e la RD 10/magia se
   li mangia tutti.
 - **Si può colpire.** Dara a 60 m è al secondo incremento (−1 con Vista Lontana), con il nemico
@@ -1132,17 +1132,17 @@ coi fatti: le baliste lo colpiscono e non succede niente.
   infuocato* di Harbek (66 m) lo raggiunge, e la RI 21 si supera con d20 +12.
 - **La risposta.** Se qualcuno lo colpisce, Fauci risponde **una volta**:
   scende a 30 m e soffia in linea sulla postazione da cui è partito il colpo,
-    **14d4 acido**, Riflessi **CD 29** dimezza. Poi se ne va, in due round.
+    **16d4 acido**, Riflessi **CD 29** dimezza. Poi se ne va, in due round.
 - **Il fumo.** Sulla postazione colpita l'acido scioglie la pietra e alza un
   fumo che morde la gola: chi resta entro 3 m tira Tempra **CD 15**, o è
   nauseato per 1 round `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`.
-- **Il corredo.** La CA 33 conta l'anello e l'amuleto della scheda. Le pergamene
+- **Il corredo.** La CA 36 conta l'anello e l'amuleto della scheda. Le pergamene
   e le pozioni le porta, ma qui non le usa: è una dimostrazione di forza, risponde
   una volta e se ne va, e le schede in `ARC08-02` §1 mettono *invisibilità
   superiore* e *nebbia acida* contro le mura e contro Thorik (con o senza corredo: A.5).
 - **Per chi non vola.** Di Borin, Dara, Harbek e Nala nessuno vola, e non
   serve: il drago non si combatte. Ragnhild ha *volare*, e in aria è sola
-  davanti al soffio (Riflessi +9 contro CD 29, 14d4 d'acido, e 84 pf): il
+  davanti al soffio (Riflessi +9 contro CD 29, 16d4 d'acido, e 84 pf): il
   DM lo dice prima che salga. Da terra arriva a Fauci solo se supera la RI
   21. Yrsa non ha armi che lo raggiungano: il suo posto è coi nani, e lo
   stendardo dà +3 ai TS contro la paura entro 18 m. Chi resta a terra ha le armi a distanza e gli incantesimi
@@ -1153,7 +1153,7 @@ coi fatti: le baliste lo colpiscono e non succede niente.
 | Opzione | Cosa succede | Il morale della rocca |
 |---|---|---|
 | tutti | la Presenza del drago sulle mura | **−1** |
-| **Attaccare**, con un colpo a segno | il drago soffia sulla postazione, e se ne va | **+2** (netto +1) |
+| **Attaccare**, con almeno 1 danno effettivo: un'arma deve superare RD 10/magia, un incantesimo la RI 22 `[CANONE — DM 2026-12-15, card «il +1 al morale per il drago ferito»]` <!-- storico -->fino al 2026-12-15: «Attaccare, con un colpo a segno», dal P16 del 2026-11-04<!-- /storico --> | il drago soffia sulla postazione, e se ne va | **+2** (netto +1) |
 | **Rispondere con la magia**: un incantesimo di 3° o più, che si veda dalle mura | il drago guarda, e se ne va. L'incantesimo è speso: non c'è nella Scena 8 | **+1** (netto 0) |
 | **Ignorarlo**: le truppe restano al riparo e si torna a lavorare | il drago se ne va | resta il −1; chi lo ha proposto, nel round 1 della Scena 8, fa Comandare **in più** del suo gesto |
 
@@ -1243,8 +1243,7 @@ pregen del capitano).
 L'eccezione è Dara: se nessuno ha preso la gemma viola, va in ricognizione
 come guida, mossa dal DM `[CANONE — DM 2026-11-30]`. Non ruba la scena: le
 prove di furtività restano quelle dei quattro eroi scelti, e Dara non tira
-`[INFERRED — domanda: Dara guida tira anche lei le prove di gruppo? base: le
-prove della Scena 4 sono contate su quattro eroi]`.
+`[CANONE — DM 2026-12-09, card]`.
 I loro posti nell'assedio sono in `ARC08-DEF-2`, §0-bis.
 
 Nella battaglia campale Yrsa combatte a **+23**, il suo bonus senza Attacco
@@ -1751,7 +1750,7 @@ da **+1**; le leve di morale si sommano, tetto ±5, sui dadi ±2.
 | 1B-2 · Intimidire CD 20 (Borin) | round 1 del Giorno 1: −1 AU all'orda in tutti i settori | |
 | 1B-2 · Sapienza Magica CD 22, *rune di potere*, o un incantesimo di 3° o più | +1 al bianco nel settore di chi lo fa, round 1 del Giorno 1 | |
 | 1C · la Presenza del drago | morale **−1** | |
-| 1C · Attaccare, con un colpo a segno | morale **+2** (netto +1); il drago soffia sulla postazione | |
+| 1C · Attaccare, con almeno 1 danno effettivo (oltre RD 10/magia o RI 22) `[CANONE — DM 2026-12-15, card «il +1 al morale per il drago ferito»]` <!-- storico -->fino al 2026-12-15: «1C · Attaccare, con un colpo a segno», dal P16 del 2026-11-04<!-- /storico --> | morale **+2** (netto +1); il drago soffia sulla postazione | |
 | 1C · Rispondere con la magia (3° o più, visibile) | morale **+1** (netto 0); l'incantesimo è speso per la Scena 8 | |
 | 1C · Ignorare | resta il −1; chi lo ha proposto fa Comandare in più nel round 1 della Scena 8 | |
 | 1D · le trappole portate a casa | ognuna annulla una tacca **del Giorno 1 o del Giorno 2**, nel settore scelto | §5.1 Difese preparate: 6 o più «pieno», 3-5 «parziale», meno di 3 «fallito» |
@@ -1775,7 +1774,7 @@ Sessione 2. Fino ad allora la scheda resta al DM.
 
 | Se i pregen… | Risposta |
 |---|---|
-| **vogliono scendere al campo** dell'orda, di notte, a sabotare | il campo è a 400 m dal torrione, e ha novecento paia d'occhi. Il DM lo dice in chiaro: chi scende è visto, e la ricognizione finisce «visti ma via», qualunque cosa fosse prima. Se insistono, scendono, e tornano feriti con una sola cosa vista in più: il box del gradino 30, la palude e il drago, che non dà leve. Il gradino di Dara resta quello che ha tirato |
+| **vogliono scendere al campo** dell'orda, di notte, a sabotare | il campo è a 400 m dal torrione, e ha novecento paia d'occhi. Il DM lo dice prima che scendano: è difficile, e se va male costa la ricognizione. Chi scende tira Nascondersi e Muoversi Silenziosamente contro l'Osservare e l'Ascoltare delle sentinelle del campo; basta che uno fallisca. Le sentinelle sono hobgoblin regolari come gli scout (A.3): Osservare +2 e Ascoltare +3, che prendendo 10 fanno CD 12 e CD 13. Se il DM le vuole combattenti di 4° con Allerta e i gradi massimi, sono +4 e CD 14, e lo dichiara prima che scendano. L'*invisibilità* dà il suo +20 a Nascondersi in movimento `[INFERRED — Le sentinelle del campo sono regolari come gli scout di A.3, e il +4 vale solo se il DM le dichiara combattenti di 4° con Allerta?; base: A.3 (Ascoltare +3, Osservare +2); combattente di 4° con Allerta: Saggezza 9 (−1), gradi fuori classe al massimo (4+3)/2 = 3, Allerta +2, cioè +4, il massimo legale; il +8 di una stesura precedente non si costruiva con nessuna scheda del repo; il guastatore di combattente 4° di ARC08-DEF-2, A.12, ha +2: Saggezza −1, Allerta +2 e un grado fuori classe]`. <!-- storico -->Fino al 2026-12-15: «Il DM lo dice in chiaro: chi scende è visto, e la ricognizione finisce "visti ma via", qualunque cosa fosse prima. Se insistono, scendono, e tornano feriti con una sola cosa vista in più.»<!-- /storico --> Se riescono tutti, tornano non visti con una cosa in più: il box del gradino 30, la palude e il drago, che non dà leve, e la ricognizione resta com'era. Se uno fallisce, il campo dà l'allarme: la ricognizione diventa «visti ma via» se era «pulito», e chi è sceso torna con 2d6 danni a testa dalle frecce del ritorno. Il gradino di Dara resta quello che ha tirato |
 | **attaccano gli scout per prenderli tutti** | si può, ed è facile: EL 9 circa. Il problema è il sergente, che fugge sotto i 25 pf (31 nella versione più dura) col corno. Se lo fermano prima che suoni, «scontro aperto»; se suona dopo che Dara ha contato, «visti ma via»; se suona prima che Dara sia in cima, «allarme, e niente vista» (§3, «Come finisce la ricognizione») |
 | **vogliono uccidere il drago** | non scende sotto i 30 m e se ne va in due round. Lo si può ferire, ed è una leva di morale (Scena 7), non una vittoria. Se insistono con tutto quello che hanno, il drago soffia una volta di più, sulla postazione più vicina, e se ne va comunque |
 | **non si ritirano dal pendio** | dal round 6 la scena non finisce da sola: ogni round è un reparto di hobgoblin in più. Il DM ricorda il conto («quanto restare»), una volta. Poi lascia decidere |
@@ -1909,11 +1908,11 @@ Boost log: 2026-11-25 — archetipo semplice Avanzato di PF1e sul sergente, e du
 
 Gli scout col sergente: **EL** circa 9 (9,4). Pattuglia e scout insieme: **EL** circa 11 (11,2).
 
-**A.5 · Fauci di Palude, per la Scena 7** · non si ricopia: statblocco completo in `ARC08-01`, PNG nemici. Per la scena servono: CA **33** (con l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2* della scheda `[CANONE — DM 2026-11-21, card]`), pf **337**, RD 10/magia, RI **21**, volare 45 m (scarsa), soffio in linea di 30 m **14d4** acido (Riflessi **CD 29** dimezza), Presenza terrificante **90 m**, Volontà **CD 25** (⚠️ potenziamento non SRD: 63 m nell'SRD per l'adulto maturo).
+**A.5 · Fauci di Palude, per la Scena 7** · non si ricopia: statblocco completo in `ARC08-01`, PNG nemici. Per la scena servono: CA **36** (con l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2* della scheda `[CANONE — DM 2026-11-21, card]`), pf **337**, RD 10/magia, RI **22**, volare 45 m (scarsa), soffio in linea di 30 m **16d4** acido (Riflessi **CD 29** dimezza), Presenza terrificante **90 m**, Volontà **CD 25** (⚠️ potenziamento non SRD: 72 m nell'SRD per il Vecchio).
 
 | Fauci nella Scena 7 | con il corredo | senza |
 |---|---|---|
-| CA | 33 | 29 |
+| CA | 36 | 32 |
 | contatto | 10 | 8 |
 | Tempra · Riflessi · Volontà | +24 · +19 · +22 | +21 · +16 · +19 |
 | Dara (arco +21 a 60 m) | 12 | 8 |

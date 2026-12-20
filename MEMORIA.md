@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 2: i 11 modelli dell'SRD 3.5 nei plugin come nomi e numeri (GS per… | 🟡 Lotto 2 di 8: seguono trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento chiama ancora i conti. |
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-169, la guardia su `text.costs`: `misura_stampa.py --costi` ferma `widow` e… | 🟡 Criteri 5 su 5; il [x] attende il Visto della #965. Passa oggi (nessun `text.costs` nel tema); con `#set text(costs: (widow: 0%))` esce 1. Test nuovi 20 verd… |
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 1: le condizioni di 3.5 (38) e PF1e (34) nei plugin come nomi e num… | 🟡 Lotto 1 di 8: seguono modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessun codice legge ancora i dati. |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, correzione dopo il merge del lotto 4: la marca di fonte privata sui dati… | Il revisore automatico ha lasciato due rilievi sulla #954. Il primo era giusto: le tabelle [tob], [ombra], [patto] e… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 6: i soulmeld del Magic of Incarnum per nome | 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), con la loro chakra (11 distinte; alcuni soulmeld ne han… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 7: i poteri psionici dell'SRD per nome | 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (… |
 | 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-264: Dara, Mountain Warrior al posto di Schivare (CA 20) e capacità del Cragt… | Scelta di Jfs del 18/12 (due card, consigliate): talento richiesto dal Cragtop Archer al posto di Schivare, capacità del 4° livello applicate. Dara dalla torre… |
-| 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-264: Dara BAB +12 e TS +14/+11/+5 dal Cragtop Archer (Races of Stone), simula… | Scelta di Jfs del 17/12 (card «Cragtop Archer»): ranger 8 SRD più Cragtop Archer 4, BAB +12, Tempra +14, Riflessi +11, Volontà +5, arco +20/+15/+10. L'impronta… |
-| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, schede Corona e Aegis rimesse come erano ai giocatori dove mancavano pez… | Limiti: C2, C7, C8 e le voci per il regolista in `confronto.md` |
-| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, sequenza del Rubino: le righe per il DM che facevano accendere il Rubino… | Nessun box toccato; ritocchi a testi giocatore e `ARC08-DEF-1` «Quando si gioca» elencati per Jfs |
-| 2026-12-13 | PIANO-RIPRESA-ORCHESTRATA | R-225, salto obliquo dei Bracieri (regola di Jfs, 13/12 07:57): il normale sale… | Corretti: colonna del normale obliquo (tiro 15-40), sezione C (5-7 punti), 13° (8 punti), esempio di 05c a tiro 25. Aperto: tabella di confronto a parità di ti… |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, nono giro dei sei pregen ARC08 (lettura a freddo): domanda «Da decidere… | MS-0467 |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, ottavo giro dei sei pregen ARC08 (sesta lettura a freddo, seconda parte) | Baseline degli INFERRED aggiornata nello stesso commit; scelte per Jfs aperte nel rapporto; PR — |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, settimo giro dei sei pregen ARC08 (sesta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, sesto giro dei sei pregen ARC08 (quinta lettura a freddo) | Scelte per Jfs aperte nel rapporto; PR — |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quinto giro dei sei pregen ARC08 (quarta lettura a freddo) | Le scelte per Jfs restano aperte nel rapporto; Spia Maestra, Senza Tracce e kit di Nala marcati INFERRED; PR — |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, quarta verifica dei sei pregen ARC08 (terza lettura a freddo): iniziativ… | Le scelte per Jfs restano aperte; Nala (capacità di prestigio) e Benedizione di Massa non si inventano. |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-225, terza verifica dei sei pregen ARC08 (rilievi della lettura a freddo): Su… | verificato, gate nel rapporto |
+| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, tracciatura del nuovo default dei booklet dopo la #658: nota di superame… | 🟡 Solo documentazione. R-169 resta aperto per la guardia su `text.costs`. |
+| 2026-12-18 | PIANO-RIPRESA (R-291) | Le tabelle dei booklet seguono gli AP: da una a tre colonne restano in colonna,… | ✅ Scelta di Jfs su card («Come gli AP, con guardia 12 cm»); ADR-0188 supera in parte ADR-0185. Nel tema tolte `TABELLA-SOGLIA` e `TABELLA-COLONNE-LARGHE`. Volu… |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 473 voci, l'ultima MS-0473 del 2026-12-18 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 514 voci, l'ultima MS-0514 del 2026-12-18 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

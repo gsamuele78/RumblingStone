@@ -285,7 +285,7 @@ def _inline(s: str) -> str:
 # I rimandi a un capitolo del volume con il numero di pagina (ADR-0144): il
 # manifest lo chiede con `"pagine_nei_rimandi": true`. Il numero lo calcola
 # Typst (`rif-pagina` nel tema), qui si marca solo dove va.
-_ROM = r"(?P<rom>[IVXLC]+)\b"
+_ROM = r"(?P<rom>[IVXLC]+)\b(?!-)"  # «X-bis» non è «X» + «-bis»
 _CHIAVE = (r"(?P<key>§\d+(?:\.\d+)?(?:-(?:bis|ter))?|Scen[ae]\s+\d+(?:\s*(?:e|-|–)\s*\d+)?"
            r"|[Aa]ppendice\s+[A-Z](?:\.\d+)?|«[^»\n]{3,60}»)")
 _RIF_CAPITOLO = re.compile(
@@ -367,7 +367,7 @@ def numera_rimandi(typ: str, romani: bool = False) -> str:
                    lambda m: segna(m, m.group("rom"), m.group("key") or ""), t)
         if romani:
             t = _RIF_ROMANO_NUDO.sub(lambda m: segna(m, m.group("rom"), m.group("key") or ""), t)
-        # «appendice delle mappe, in fondo» (sigle_d_appendice): la pagina dell'appendice
+        # «appendice delle mappe» (sigle_d_appendice): la pagina dell'appendice
         t = re.sub(r"appendice delle (mappe|creature),? in fondo(?!#rif)",
                    lambda m: segna(m, "", f"Appendice: le {m.group(1)}"), t)
         # «statistiche in A.6»: la sigla d'appendice senza capitolo (non nei titoli)
@@ -516,6 +516,16 @@ def e_griglia_mappa(blocco: list[str], titolo: str = "") -> bool:
     return fitte >= 3
 
 
+def _mappa_a_pagina_dopo(righe: list[str], i: int, base: Path) -> bool:
+    """La prima riga non vuota da `i` è una mappa verticale, quindi su pagina A4."""
+    while i < len(righe) and not righe[i].strip():
+        i += 1
+    if i >= len(righe):
+        return False
+    m = _IMG.fullmatch(righe[i].strip())
+    return bool(m) and e_mappa(m.group(1), m.group(2)) and not _orizzontale(base / m.group(2))
+
+
 def e_mappa(alt: str, src: str) -> bool:
     """Un'immagine è una mappa se sta in `Mappe/`, se è un render di mappa o se lo dice l'alt."""
     return bool(re.search(r"(^|/)Mappe/|_map\d|\bmapp[ae]\b|\bpianta\b", f"{src} {alt}", re.I))
@@ -629,7 +639,14 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 # direbbe il contrario
                 forza_tabella = "true" if d.group(1).endswith("larga") else "false"
             elif d.group(1) == "nuova-pagina":
-                out.append("#pagebreak(weak: true)")
+                # Una mappa a pagina intera che segue la direttiva apre la sua
+                # pagina A4 DA QUI, e si porta dietro il titolo e il testo che
+                # la precedono: un pagebreak li lasciava soli su una pagina,
+                # con la mappa sulla successiva (M7-H, passo 3, p. 52).
+                if not aperte and base is not None and _mappa_a_pagina_dopo(righe, i + 1, base):
+                    _su_a4("una mappa dopo «nuova pagina»")
+                else:
+                    out.append("#pagebreak(weak: true)")
             elif d.group(1) == "/pagina":
                 if aperte:
                     out.append("]")
@@ -791,6 +808,10 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 "#capolettera(" + json.dumps(testo[0], ensure_ascii=False)
                 + ", [" + testo[1:] + "])"
             )
+    # Il fregio di fine capitolo, lasciato in coda, finiva da solo in una pagina
+    # (p. 68 del duello): una pagina con il solo ornamento non si stampa.
+    while out and (not out[-1].strip() or out[-1] == "#fregio()"):
+        out.pop()
     # Una pagina a una colonna lasciata aperta chiude col capitolo: Typst
     # altrimenti muore con «unclosed delimiter» in fondo al volume.
     out.extend("]" * aperte)
@@ -1090,7 +1111,7 @@ CHIAVI_NOTE = {
     "player_footer", "front_matter", "cover_image", "cover_tag", "intro_md",
     "out", "chapters", "carta", "capolettera", "fregio", "colophon", "formato",
     "schede", "chi_si_incontra", "pagine_nei_rimandi", "indice_analitico",
-    "guida_righe_finali", "indice_profondita",
+    "guida_righe_finali", "indice_profondita", "appendice_mappe", "appendice_mappe_prima_di", "appendice_creature",
     # Non le compone nessuna delle due catene: le legge misura_ordine.py
     # (ADR-0145), e il manifest è il loro posto perché stanno accanto ai
     # capitoli che giudicano.
@@ -1292,7 +1313,10 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
     predefinito = bool(man.get("capolettera", True))
     # «prima-volta» (ADR-0122): chi è presentato e le mappe stampate, capitolo
     # per capitolo, perché il corpo li stampi una volta sola
-    volume = {"capitolo": "", "persone": {}, "mappe": {}, "native": {}} \
+    volume = {"capitolo": "", "persone": {}, "mappe": {}, "native": {},
+              # `"appendice_mappe": false`: le mappe non stampate nei capitoli
+              # restano nel volume d'arco, senza appendice in fondo
+              "senza_appendice_mappe": man.get("appendice_mappe") is False} \
         if modo == "prima-volta" and indice is not None else None
     if volume is not None:
         for cap, titolo, f in elenco:
@@ -1336,18 +1360,48 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
         if cap.get("sezioni"):
             md = fondi_contratto_e_scheda(md)
         if volume is not None:
-            md = sigle_d_appendice(md)
+            md = sigle_d_appendice(md, senza_mappe=bool(volume and volume.get("senza_appendice_mappe")),
+                                   senza_creature=man.get("appendice_creature") is False)
         corpo = md_to_typ(md, f.parent,
                           capolettera=bool(cap.get("capolettera", predefinito)))
         corpo = re.sub(r"\A\s*=\s[^\n]*\n", "", corpo)   # il titolo lo dà il manifest
         if man.get("pagine_nei_rimandi"):
             corpo = numera_rimandi(corpo, romani=bool(cap.get("rimandi_romani")))
+        # Un capitolo che comincia con `<!-- pagina: una-colonna -->` apriva una
+        # pagina A4 DOPO il titolo, e il titolo restava solo su una pagina
+        # vuota (p. 61 del booklet della serata, 2026-12-14). Il titolo entra
+        # nella pagina a una colonna: l'apertura passa davanti a lui.
+        apre = "#page(columns: 1)["
+        if corpo.lstrip().startswith(apre):
+            k = max(j for j, x in enumerate(parti) if x.startswith("#capitolo-aperto("))
+            parti.insert(k, apre)
+            parti[k + 1] = parti[k + 1][:-1] + ", salto: false)"
+            corpo = corpo.lstrip()[len(apre):]
         parti.append(corpo)
         parti.append("")
-    if appendice:
+    # `"appendice_creature": false`: una scheda per creatura, nel capitolo dove
+    # si incontra la prima volta; l'appendice in fondo non ne ripete nessuna
+    if appendice and man.get("appendice_creature") is not False:
         parti.append("#appendice-creature()")
-    if volume is not None and volume["mappe"] and indice is not None:
-        parti.append(appendice_mappe(volume["mappe"], indice, base))
+    if (volume is not None and volume["mappe"] and indice is not None
+            and not volume.get("senza_appendice_mappe")):
+        mp = appendice_mappe(volume["mappe"], indice, base)
+        # `"appendice_mappe_prima_di": "<titolo>"`: l'appendice delle mappe sta
+        # davanti all'appendice che il manifest nomina, non in fondo al volume
+        # Standard (ADR-0122, ordine delle appendici come le AP: regione, poi
+        # creature, poi tesori e numeri): senza la chiave, la mappa sta davanti
+        # al primo capitolo che si intitola «Appendice…»; senza capitoli così, in fondo.
+        prima = man.get("appendice_mappe_prima_di") or next(
+            (c.get("title") for c in man.get("chapters", [])
+             if str(c.get("title", "")).startswith("Appendice")), None)
+        k = next((j for j, x in enumerate(parti)
+                  if prima and x.startswith("#capitolo-aperto(" + json.dumps(prima, ensure_ascii=False))), None)
+        if k is None:
+            parti.append(mp)
+        else:
+            if k and parti[k - 1].startswith("#page(columns: 1)["):
+                k -= 1
+            parti.insert(k, mp)
     testo = "\n".join(parti)
     # L'indice analitico e' opt-in dal manifest: non tutti i volumi lo vogliono
     # (un teaser di due pagine con un indice analitico e' una presa in giro).
@@ -1480,7 +1534,7 @@ def titoli_annidati(src: str) -> str:
 
 
 def compila(motore: str, typ: Path, pdf: Path,
-            esito_completo: list | None = None) -> tuple[subprocess.CompletedProcess, bool]:
+            esito_completo: list | None = None, ingressi: dict[str, str] | None = None) -> tuple[subprocess.CompletedProcess, bool]:
     """Un `typst compile` (ADR-0116), col ripiego sui tag PDF dichiarato dal chiamante.
 
     Typst 0.15.1 ha un bug interno nella costruzione dell'albero dei tag PDF
@@ -1494,7 +1548,7 @@ def compila(motore: str, typ: Path, pdf: Path,
     # come misura_stampa e varianti_stampa: emoji e simboli non cadono più su
     # un font della macchina che compila (ADR-0130).
     e = typst_motore.compila(typ, pdf, root=ROOT, font=FONTS, pacchetti=PACCHETTI,
-                             solo_font_del_repo=True, pdfua=True, pdfa=PDFA)
+                             solo_font_del_repo=True, pdfua=True, pdfa=PDFA, ingressi=ingressi)
     if esito_completo is not None:
         esito_completo.append(e)
     return subprocess.CompletedProcess([motore, "compile", str(typ)], 0 if e.ok else 1, "", e.errore), e.senza_tag
@@ -1552,6 +1606,10 @@ def main() -> int:
                     help="«a5» compone il libretto a una colonna (9.6 pt): si impone poi "
                          "due pagine per foglio A4 con «dm volume --imposto», e il corpo "
                          "resta leggibile invece di scendere al 71%%")
+    ap.add_argument("--fregio", choices=("destra", "entrambe", "nessuno"), default=None,
+                    help="la linguetta del margine esterno (ADR-0184): «destra» solo sulle "
+                         "pagine destre (default del tema, come Paizo), «entrambe» anche a "
+                         "sinistra (come Wizards), «nessuno» il libro di prima")
     ap.add_argument("--per-scheda", action="store_true",
                     help="in più, un PDF per ogni scheda in schede/ (da mandare a un giocatore solo)")
     args = ap.parse_args()
@@ -1573,6 +1631,7 @@ def main() -> int:
     # La regola di degradazione pulita sta in `binari.py` (ADR-0027): se manca,
     # dice come installarlo ed esce con 2 — prima di aprire qualunque file.
     binario = typst_motore.esigi()
+    ingressi = {"fregio": args.fregio} if args.fregio else None
 
     typ = base / f"{mp.stem.replace('.manifest', '')}.typ"
     pdf = base / f"{mp.stem.replace('.manifest', '')}-STAMPA.pdf"
@@ -1589,7 +1648,7 @@ def main() -> int:
     typ.write_text(src, encoding="utf-8")
 
     completo: list = []
-    esito, degradato = compila(binario, typ, pdf, completo)
+    esito, degradato = compila(binario, typ, pdf, completo, ingressi)
 
     if not args.keep_typ:
         typ.unlink(missing_ok=True)

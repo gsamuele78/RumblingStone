@@ -106,13 +106,17 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Per le s
 - **Fa:** 1 volta al mese, da un Nodo Terrestre, con un rituale di 1 ora: porta te e fino a 8 creature consenzienti in un punto di forgiatura del passato. Sempre: Percezione del Tempo (sai sempre quanto tempo passa). A volte: Visione Temporale (rivedi un evento grosso del passato, nel luogo dove è successo).
 - **Non fa:** non si attiva fuori da un Nodo Terrestre. Non si fa in meno di 1 ora. Non è gratuito: a ogni viaggio invecchi di 1d10 anni, permanenti. Non porta chi non è consenziente.
 - **Tipo di azione e usi:** Minuti · rituale di 1 ora, 1/mese, solo da un Nodo Terrestre.
-- **Dopo l'uso:** l'invecchiamento arriva subito ed è permanente. L'uso si ricarica con il mese. Pegno per chi non è nano né fedele di Moradin: scegli insieme un punto permanente di Costituzione, un tesoro da almeno 5.000 mo, o un servizio futuro e vincolante. Se il pegno non si paga, chi non è benedetto fa un TS Tempra CD 25, oppure resta in parte pietrificato (−3 m di velocità, −2 DES) finché non lo guarisce una cura adatta (la sceglie il DM).
+- **Dopo l'uso:** l'invecchiamento arriva subito ed è permanente. L'uso si ricarica con il mese.
+  - Pegno per chi non è fedele di Moradin: scegli insieme un punto permanente di Costituzione, un tesoro da almeno 5.000 mo, o un servizio futuro e vincolante.
+  - Se il pegno non si paga, chi non è fedele di Moradin fa un TS Tempra CD 25.
+  - Se fallisce, resta in parte pietrificato: −3 m di velocità, −2 DES.
+  - Resta così finché non lo curano.
 - **Chiedi al DM:** quale pegno si paga, e come vale il viaggio per un gruppo di soli nani.
 
 ## Smeraldo — Vera Terra (acceso)
 
 - **Fa:** 1 volta alla settimana, con un'azione standard, scegli uno di tre effetti:
-  - **Bastione della Terra:** un muro di pietra spesso 9 m, fino a 140 m cubi (la misura la decide il DM) [INFERRED: SRD Muro di Pietra dà spessore di 1 pollice ogni 4 livelli, circa 5 pollici a LI 20; 9 m e 140 m³ sono estensione d'artefatto].
+  - **Bastione della Terra:** un muro di pietra spesso 9 m, fino a 140 m cubi (la misura la decide il DM) [CANONE — DM 2026-12-14: 140 m³, estensione d'artefatto sull'SRD Muro di Pietra].
   - **Forgia della Vita:** la terra torna fertile per 30 m di raggio, e resta consacrata (permanente).
   - **Giudizio della Montagna:** terremoto in un raggio di 15 metri, centrato in un punto che vedi; Riflessi CD 22; che cosa succede a chi fallisce e a chi supera lo decide il DM. Risparmia i nani che designi e le loro opere.
 - **Non fa:** il Giudizio risparmia solo i nani che designi: gli altri nell'area fanno il TS Riflessi CD 22 come tutti. Ogni uso è uno solo dei tre effetti: Bastione, Forgia o Giudizio.

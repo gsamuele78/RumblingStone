@@ -176,7 +176,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 7 | il primo incontro, 1 di 3, poi FERMATI | Andor lead | 5 |
 | SCENA 7 | 2 di 3, dopo che qualcuno ha reagito | Andor lead | 3 |
 | SCENA 7 | 3 di 3, solo quando il silenzio diventa scomodo | Andor lead | 3 |
-| SCENA 7 | Tre rune nane, tutte spezzate a metà dallo | Salvatore | 3 |
+| SCENA 7 | Tre rune nane, tutte spezzate a metà dallo | Salvatore lead | 3 |
 | SCENA 8 | la tenda, il seggio | Salvatore lead | 6 |
 | SCENA 9 | fra le tende, l'incontro che non capiscono | Andor lead | 6 |
 | SCENA 9 | l'anello | Andor lead | 2 |
@@ -187,13 +187,14 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 11 | la runa sotto la scaglia | Salvatore lead | 4 |
 | SCENA 11 | la sfida del re | Mercer lead, Casa di Davide support | 10 |
 | SCENA 11 | la picchiata | Salvatore lead | 2 |
+| SCENA 11 | «Com'è che lo fai?»*, e aspetta. È il momento più grosso della campagn | — | 2 |
 | SCENA 12 | l'incudine, e l'incasso che si chiude | LotR lead | 10 |
 | SCENA 12 | l'ascia prende la parola | Mercer lead | 4 |
 | SCENA 12 | l'aura | LotR lead | 6 |
 | SCENA 12 | il torque | Casa di Davide lead | 5 |
-| SCENA 13 | l'incudine: la forgia e il vento | LotR lead | 6 |
+| SCENA 13 | l'incudine: la forgia e il vento | LotR lead | 7 |
 | SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 4 |
-| SCENA 13 | l'incudine, 2 di 3: il canto | Salvatore | 7 |
+| SCENA 13 | l'incudine, 2 di 3: il canto | Salvatore lead | 7 |
 | SCENA 13 | l'incudine, 3 di 3: la voce | LotR lead | 7 |
 | SCENA 13 | la voce nella valle | LotR lead | 7 |
 | SCENA 13 | la caduta, 1 di 3: la piena | LotR lead | 12 |

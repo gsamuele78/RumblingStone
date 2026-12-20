@@ -458,16 +458,21 @@ def arricchisci(md: str, f: Path, idx: Indice, pg: set[str] = frozenset(),
             j = i
             while j + 1 < len(righe) and righe[j + 1].strip():
                 j += 1
-            inserimenti.append((j, ["", f"*La mappa {c} è nel {nativa}, e intera "
-                                        f"nell'appendice delle mappe in fondo.*"]))
+            fine = "." if volume.get("senza_appendice_mappe") else ", e intera nell'appendice delle mappe."
+            inserimenti.append((j, ["", f"*La mappa {c} è nel {nativa}{fine}*"]))
             fatto.append(f"mappa {c}: rimando al {nativa}")
+            continue
+        if volume is not None and volume.get("senza_appendice_mappe") and c not in stampata_a:
+            # niente appendice delle mappe: una mappa che il volume non stampa
+            # nel suo capitolo resta nel volume d'arco, e il testo non la rimanda
+            fatto.append(f"mappa {c}: non stampata nel volume (resta nel volume d'arco)")
             continue
         if volume is not None and c in volume["mappe"] and c not in stampata_a:
             j = i
             while j + 1 < len(righe) and righe[j + 1].strip():
                 j += 1
             inserimenti.append((j, ["", f"*La mappa {c} è nel {volume['mappe'][c]}, e intera "
-                                        f"nell'appendice delle mappe in fondo.*"]))
+                                        f"nell'appendice delle mappe.*"]))
             fatto.append(f"mappa {c}: rimando al {volume['mappe'][c]}")
             continue
         if volume is not None:

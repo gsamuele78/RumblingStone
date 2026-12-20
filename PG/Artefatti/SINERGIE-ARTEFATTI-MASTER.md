@@ -8,6 +8,12 @@
 > Stato corrente dei singoli artefatti: `campaign/state.md` §6 (⚠️ due
 > tempi — vedi `ARTEFATTI-MATRICE-VERSIONI.md` [T4-a]).
 > Fonte meccanica consolidata: `skills/rumblingstone-campaign/references/campaign-artifacts.md`.
+>
+> **Fogli per il tavolo (2026-12-13).** Le interazioni stanno anche nel foglio
+> «Interazioni tra artefatti» (`Artefatti-Pg/Interazioni_Artefatti.html` per i
+> giocatori, `Interazioni_Artefatti_DM.html` con la sezione «Solo DM»), e i poteri
+> di ogni artefatto nelle schede della Corona e di Aegis Fang. Se i numeri
+> divergono, si corregge qui e si rigenerano i fogli.
 
 **Regola generale**: le sinergie si attivano con i portatori entro **9 m**
 (30 ft) l'uno dall'altro, salvo dove indicato.

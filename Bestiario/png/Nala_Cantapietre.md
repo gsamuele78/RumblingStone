@@ -18,4 +18,4 @@ Boost log (2026-12-12, seconda verifica): velocità 6 m (nana, scelta DM). Incan
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 18, PF 84 (12d6+36), Tempra +7, stocco 18-20, incantesimi 3/4/3/1 e *Sonno* fra i conosciuti, Competenza nelle Armi Esotiche (Stocco).
 <!-- /storico -->
-Boost log (2026-12-12, terza verifica): attacco +13/+8 (BAB +8); furtivo +1d6; conosciuti 6/4/4/3 (tabella bardo SRD), Frantumare tolto per fare posto a Suggestione fra i 2°, il terzo incantesimo di 3° conosciuto non è scelto `[INFERRED — Quale terzo incantesimo di 3° conosce Nala?; base: tabella Bard Spells Known SRD, 3 all'8° livello]`.
+Boost log (2026-12-12, terza verifica): attacco +13/+8 (BAB +8); furtivo +1d6; conosciuti 6/4/4/3 (tabella bardo SRD), Frantumare tolto per fare posto a Suggestione fra i 2°, i tre conosciuti di 3° sono *Velocità*, *Dissolvi Magie* e *Immagine Maggiore*, tutti nella lista del bardo SRD `[CANONE — DM 2026-12-20: tre conosciuti di 3° all'8° livello, scelta di Jfs]`.

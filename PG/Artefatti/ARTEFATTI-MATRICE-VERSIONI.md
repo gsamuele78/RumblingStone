@@ -39,6 +39,11 @@
 > che si scrive sul ramo del gruppo (ADR-0007). Qui c'è quale pagina stampare
 > per ogni stadio. L'audit che ha fissato le versioni `r1`/`r2` è
 > `ARTEFATTI-AUDIT-POTERI-2026-09-25.md`.
+>
+> **Il foglio delle interazioni.** `Artefatti-Pg/Interazioni_Artefatti.html` e
+> `Interazioni_Artefatti_DM.html` (dal 2026-12-13) non hanno una versione propria
+> e non stanno nella tabella: non sono lo stadio di un artefatto. Seguono le
+> sinergie di `SINERGIE-ARTEFATTI-MASTER.md`.
 
 <!-- versioni-artefatti -->
 | Artefatto | Stadio | Pagina giocatore | Pagina DM | Versione | Stato |

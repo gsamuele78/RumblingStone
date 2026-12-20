@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interazioni tra artefatti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <style>
+        @page { size: A4; margin: 0.5in; }
+        body { font-family: 'Times New Roman', serif; font-size: 11pt; line-height: 1.4; color: #2c1810; margin: 0; padding: 20px; background: linear-gradient(135deg, #f8f6f0 0%, #ede8dc 100%); }
+        .header { text-align: center; border-bottom: 3px solid #b8860b; padding-bottom: 10px; margin-bottom: 20px; }
+        .class-title { font-size: 24pt; font-weight: bold; color: #4b5320; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        .subtitle { font-size: 14pt; font-style: italic; color: #5d4e37; margin: 5px 0; }
+        .quote { font-style: italic; text-align: center; color: #5d4e37; font-size: 11pt; margin: 15px 0; padding: 10px; border-left: 3px solid #daa520; background: rgba(218, 165, 32, 0.1); }
+        .dwarven { font-family: 'Cinzel Decorative', cursive; font-size: 12pt; color: #8B4513; text-shadow: 0 0 2px #daa520; font-weight: bold; font-style: normal; letter-spacing: 1px; text-align: center; margin-top: 5px; }
+        h2 { color: #4b5320; font-size: 14pt; font-weight: bold; border-bottom: 2px solid #daa520; padding-bottom: 3px; margin: 15px 0 10px 0; text-transform: uppercase; }
+        .power-block { background: rgba(255, 255, 255, 0.6); border: 1px solid #daa520; margin-bottom: 10px; padding: 10px; border-radius: 5px; }
+        .power-header { font-weight: bold; font-size: 12pt; color: #8B0000; border-bottom: 1px dashed #daa520; padding-bottom: 4px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+        .mechanic { font-family: "Courier New", monospace; font-size: 9.5pt; color: #333; background: #e9e9e9; padding: 2px 4px; border-radius: 3px; border: 1px solid #ccc; margin-bottom: 5px; display: inline-block; }
+        .desc-text { padding-top: 5px; }
+        .requirements { background: rgba(139, 69, 19, 0.05); border: 2px solid #8B4513; padding: 10px; margin: 15px 0; border-radius: 5px; font-size: 10pt;}
+        ul { margin-top: 5px; margin-bottom: 5px; }
+        li { margin-bottom: 4px; }
+        .nuovo { background: #4b5320; color: #f8f6f0; font-size: 8.5pt; font-weight: bold; letter-spacing: 1px; padding: 2px 7px; border-radius: 3px; text-transform: uppercase; }
+        .block-nuovo { border: 2px solid #4b5320; background: rgba(75, 83, 32, 0.07); }
+        .spento { background: rgba(120, 120, 120, 0.12); border: 1px dashed #999; color: #555; }
+        .spento .power-header { color: #777; }
+        .attesa { border: 2px dashed #8B0000; background: rgba(139, 0, 0, 0.03); }
+        .incisione { text-align: center; font-family: 'Cinzel Decorative', cursive; color: #8B4513; font-size: 10.5pt; margin: 18px 0 6px 0; letter-spacing: 1px; }
+        table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 10pt; }
+        th { background: linear-gradient(135deg, #4b5320, #6b4a2e); color: white; padding: 5px 4px; border: 1px solid #654321; }
+        td { padding: 4px 6px; border: 1px solid #c9a55a; background: rgba(248, 246, 240, 0.8); vertical-align: top; }
+        tr:nth-child(even) td { background: rgba(237, 232, 220, 0.8); }
+        td.c { text-align: center; }
+        .grigio { background: rgba(220, 220, 220, 0.4); border-color: #888; margin-top: 12px; }
+        .grigio .power-header { color: #666; font-size: 11pt; }
+        .grigio .corpo { font-size: 9.5pt; color: #444; }
+        .conferma { font-family: "Courier New", monospace; font-size: 8.5pt; color: #8B0000; background: #f6e6e6; border: 1px solid #d9b0b0; padding: 1px 4px; border-radius: 3px; font-style: normal; white-space: nowrap; }
+        .dm { background: rgba(139, 0, 0, 0.04); border: 2px solid #8B0000; padding: 12px 14px; margin: 14px 0; border-radius: 5px; }
+        .dm h3 { color: #8B0000; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 1px; font-size: 12pt; }
+        .banner { margin-top: 8px; display: inline-block; background: #8B0000; color: #f8f6f0; font-size: 9pt; font-weight: bold; letter-spacing: 2px; padding: 3px 14px; border-radius: 3px; }
+        @media print {
+            body { padding: 0; background: none; }
+            .power-block, .requirements, .dm, table, .quote { break-inside: avoid; page-break-inside: avoid; }
+            h2, .incisione { break-after: avoid; page-break-after: avoid; }
+            .solo-dm { break-before: auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1 class="class-title">Interazioni tra artefatti</h1>
+        <div class="subtitle">Corona di Adamantio · Aegis Fang · Anello · Bracieri · Hella</div>
+    </div>
+
+    <div class="requirements">
+        Le schede degli artefatti riportano solo i poteri di ciascuno. Questo foglio raccoglie quello che succede quando due o più artefatti si trovano insieme.
+    </div>
+
+    <h2>Le interazioni, in una tabella</h2>
+    <table>
+        <tr><th>Interazione</th><th>Chi</th><th>Tipo · azione</th><th>Usi</th><th>Misura</th></tr>
+        <tr><td><strong>Risonanza</strong></td><td>Corona e Aegis Fang</td><td>Mag · passiva (costante)</td><td>sempre</td><td>+2 sacro TS · +1d6 sacri contro caotici o malvagi</td></tr>
+        <tr><td><strong>Richiamo Ancestrale</strong></td><td>Corona e Aegis Fang</td><td>Mag · azione gratuita</td><td>1/giorno</td><td>30 m</td></tr>
+        <tr><td><strong>+1 schivare</strong> contro i Legali</td><td>Corona e Anello</td><td>Mag · passiva (costante)</td><td>sempre</td><td>entro 3 m</td></tr>
+        <tr><td><strong>Visione Planare</strong> e <em>dissolvi illusioni</em></td><td>Corona e Anello</td><td>Mag · azione veloce</td><td>1/giorno</td><td>9 m</td></tr>
+        <tr><td><strong>Colpo dell'Alba Oscura</strong></td><td>Corona, Aegis Fang e Anello</td><td>Mag · azione standard di Artemis + attacco di Thorik, nello stesso round</td><td>1/giorno</td><td>+2 · +2d6 sacri · 9 m</td></tr>
+        <tr><td><strong>Trinità Divina</strong></td><td>Corona, Anello e Bracieri</td><td>Mag · azione di movimento ciascuno</td><td>1/giorno, 5 round</td><td>9 m · +4 sacro TS · +2 sacro CA · Soggezione CD 20</td></tr>
+        <tr><td><strong>Scudo del Custode</strong></td><td>Hella, col dono della Corona</td><td>Mag · azione immediata</td><td>1/giorno</td><td>9 m · danno dimezzato</td></tr>
+        <tr><td><strong>Eco del Custode</strong></td><td>Thorik, quando Hella usa lo Scudo</td><td>Mag · passiva (si innesca con lo Scudo)</td><td>a ogni Scudo</td><td>accelerato 3 round</td></tr>
+        <tr><td>La deviazione resa</td><td>Hella a Thorik</td><td>Mag · azione immediata di Hella</td><td>una volta sola</td><td>una scena · la Corona torna a +3</td></tr>
+        <tr><td>Aegis Fang e il rito di Hella</td><td>Aegis Fang</td><td>Mag · passiva (costante)</td><td>fino alla fine della Battaglia di Hammerfist</td><td>niente opposizione</td></tr>
+    </table>
+
+    <h2>Corona e Aegis Fang</h2>
+    <div class="power-block">
+        <div class="power-header">Con Aegis Fang in mano — la Risonanza <span>sempre</span></div>
+        <div class="mechanic">Sempre attiva finché porti entrambe | Thorik solo</div>
+        <div class="desc-text">
+            La Corona e l'ascia vengono dalla stessa mano, e da quando le porti insieme lo sanno: <ul><li><strong>+2 sacro a tutti i tiri salvezza.</strong></li><li>L'ascia fa <strong>+1d6 danni sacri</strong> contro le creature caotiche o malvagie.</li><li><strong>Richiamo Ancestrale</strong>, 1/giorno, azione gratuita: se sei disarmato e l'ascia è entro 30 m, ti torna in mano subito, senza attacchi d'opportunità.</li></ul>
+        </div>
+    </div>
+
+    <h2>Corona e Anello</h2>
+    <div class="power-block">
+        <div class="power-header">Con l'Anello di Artemis <span>sempre · 1/giorno</span></div>
+        <div class="mechanic">+1 schivare entro 3 m | Visione Planare: 1/giorno, azione veloce, 9 m</div>
+        <div class="desc-text">
+            Con l'<strong>Anello</strong> di Artemis: entro 3 metri <strong>+1 schivare</strong> alla CA contro i Legali (sempre; a chi spetta lo decide il DM); 1/giorno, con un'azione veloce, <strong>Visione Planare</strong> (vedi attraverso i portali elementali) più <em>dissolvi illusioni</em> in 9 metri.
+        </div>
+    </div>
+
+    <h2>Corona, Aegis Fang e Anello</h2>
+    <div class="power-block">
+        <div class="power-header">Il Colpo dell'Alba Oscura <span>1/giorno</span></div>
+        <div class="mechanic">1/giorno | azione standard di Artemis + attacco di Thorik, stesso round | Artemis entro 9 m | +2 · +2d6 sacri</div>
+        <div class="desc-text">
+            Con <strong>Aegis Fang</strong> e l'Anello: il <strong>Colpo dell'Alba Oscura</strong>, 1/giorno, nello stesso round e con Artemis entro 9 metri da te: Artemis lancia la <em>Luce di Lathander</em> (il suo incantesimo) e tu colpisci lo stesso bersaglio con +2 e +2d6 sacri.
+        </div>
+    </div>
+
+    <h2>Corona, Anello e Bracieri</h2>
+    <div class="power-block">
+        <div class="power-header">La Trinità Divina <span>1/giorno</span></div>
+        <div class="mechanic">1/giorno | 5 round | tutti e tre entro 9 m | Aura di Soggezione CD 20</div>
+        <div class="desc-text">
+            Con Anello e <strong>Bracieri</strong>: la <strong>Trinità Divina</strong>, 1/giorno per cinque round, quando siete tutti e tre entro 9 metri e ognuno spende un'azione di movimento: immunità a paura e charme, +4 sacro ai tiri salvezza, +2 sacro alla CA, i colpi superano la riduzione del danno come armi buone e legali, e c'è l'Aura di Soggezione, CD 20 (gli effetti li descrive il DM quando scatta).
+        </div>
+    </div>
+
+    <h2>Corona e Hella</h2>
+    <div class="power-block">
+        <div class="power-header">Lo Scudo del Custode <span>1/giorno</span></div>
+        <div class="mechanic">1/giorno | azione immediata | alleato entro 9 m | danno dimezzato</div>
+        <div class="desc-text">
+            <strong>Con Hella.</strong> Lo <strong>Scudo del Custode</strong> di lei è 1/giorno, azione immediata, e prende su di sé il danno destinato a un alleato entro 9 m, dimezzato.
+        </div>
+    </div>
+
+    <div class="power-block">
+        <div class="power-header">L'Eco del Custode <span>a ogni Scudo</span></div>
+        <div class="mechanic">accelerato (come Velocità) 3 round</div>
+        <div class="desc-text">
+            Ogni volta che lo usa sei accelerato (come <em>Velocità</em>) 3 round, e in quei round ti muovi verso chi ha protetto: almeno un'azione di movimento per round che accorci la distanza, o l'accelerazione si spegne; il passo di 1,5 m non conta. Questo è l'<strong>Eco del Custode</strong>.
+        </div>
+    </div>
+
+    <div class="power-block">
+        <div class="power-header">La deviazione resa <span>una volta sola</span></div>
+        <div class="mechanic">una scena | la Corona torna a +3</div>
+        <div class="desc-text">
+            Una volta sola, nel momento del bisogno, Hella può renderti il punto di deviazione per una scena intera: in quella scena la Corona torna a +3. Il −1 alla CA del dono si conta a parte.
+        </div>
+    </div>
+
+    <h2>Aegis Fang e il rito di Hella</h2>
+    <div class="power-block">
+        <div class="power-header">Quello che ha visto al rito di Hella</div>
+        <div class="desc-text">
+            Fino alla fine della Battaglia di Hammerfist non tira l'opposizione contro di te.
+        </div>
+    </div>
+
+
+    <div class="requirements" style="font-size: 10pt;">
+        Quelle attive si dichiarano prima, e ognuna costa l'azione scritta nella tabella. Il Colpo dell'Alba Oscura costa l'azione standard di Artemis (la Luce) e l'attacco di Thorik, nello stesso round.
+    </div>
+
+</body>
+
+</html>

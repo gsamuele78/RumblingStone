@@ -991,6 +991,7 @@ repo scritto con altre parole.
 - **Testo:** Prima tecnica della richiesta del DM del 2026-11-13 (document AI, explainable AI, AI generativa con standard e librerie standard di fatto, misurate). veraPDF 1.28.2 profilo ua1 sui 19 booklet: main 837876d6 0/19 conformi e 132 controlli falliti (7.3-1 ×78 figure senza alt, 7.4.2-1 ×9 titoli che saltano un livello, 5-1 ×19 e 7.1-10 ×19 di typst, 7.21.5-1 ×7 font); ramo 17/19 e 7. Misure di stampa identiche su tutte le chiavi, pagine identiche al pixel salvo 4 pagine d'indice in 3 booklet.
 - **Trovato nel repo:** `plans/esperimenti/pdfua-2026-11-13/MISURE.md` · `plans/adr/ADR-0129-il-volume-da-stampa-e-pdf-ua-1.md`
 - **Solo qui:** `hide(heading(...))` toglie il titolo dall'albero dei tag e typst con ua-1 si ferma su «the first heading must be of level 1»; la prima prova col titolo trasparente passava PDF/UA ma metteva il testo due volte (fuori_margine 0 → 6 nelle schede PG, titolo doppio nel testo estratto), quindi è stata scartata; la testatina interrogava ogni titolo di livello 1 e con il titolo visibile taggato mostrava il titolo grande in rosso, da qui `outlined: true` nella query. repo1.maven.org ha risposto 429, lo specchio repo.maven.apache.org no. I glifi su Unifont dipendono dai font della macchina: su un'altra il 7.21.5-1 può cambiare.
+
 ### MS-0084 · 2026-11-12 · Standard del volume, booklet di serata, taglia spazio e portata
 
 - **Data:** 2026-11-12
@@ -1023,6 +1024,7 @@ repo scritto con altre parole.
 - **Testo:** Il DM, vista la serata di 125 pagine, ha chiesto se c'erano ripetizioni non misurate. C'erano. `misura_stampa.parole_ripetute` conta le parole che stanno in un passo di almeno 8 parole già stampato prima (w-shingling, lo standard di fatto per i quasi-duplicati), dalla seconda volta e senza le testatine. È in prova: avvisa e non ferma. Serata «La Notte e l'Alba» 12,3% (8.842 parole su 72.041) contro l'1,2% di *Burnt Offerings* e lo 0,5% dell'estratto di *Red Hand of Doom*. Nella serata 3.665 parole sono le copie in appendice (schede e mappe), 5.177 stanno nel corpo: le schede d'entrata «in breve» ristampate a ogni scena, pezzi delle schede del capitolo II ridetti nelle scene, la legenda delle mappe a ogni mappa. Dei 20 booklet tre superano il 10%, tredici stanno sopra il 5%.
 - **Trovato nel repo:** `scripts/misura_stampa.py` · `docs/audit/stampa-booklet.json` · `docs/audit/volume-booklet.json` (riferimenti S6) · `scripts/tests/test_misure_in_prova.py`
 - **Solo qui:** nessuna soglia, perché una parte delle copie è voluta e il confronto con gli AP non è alla pari (gli AP non ristampano le schede in appendice); tolte tutte le copie del corpo la serata scenderebbe a circa il 5%, non all'1%; i passi sotto le 22 parole pesano 3.906 parole su 5.177 del corpo e sono in gran parte righe di statistiche, non prosa; quali copie togliere lo decide il DM.
+
 ### MS-0087 · 2026-11-13 · S8: le tattiche di una scheda contro la scheda
 
 - **Data:** 2026-11-13
@@ -1044,6 +1046,7 @@ repo scritto con altre parole.
 - **Testo:** Prima parte del lotto 5 del programma «regole senza omissioni». Capacità `creature.base` nel plugin 3.5: 409 creature dell'SRD con dadi vita razziali, armatura naturale, attacchi naturali col dado, modificatore di livello; più la tabella dei draghi veri per taglia. `verifica_scheda` confronta dadi vita razziali, armatura naturale e dado degli attacchi naturali con la base, solo dove la scheda la dichiara nella fonte. Bestiario: non verificabili 321 → 297, violazioni 72 → 73.
 - **Trovato nel repo:** `ADR-0126` → `plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
 - **Solo qui:** i blocchi dell'SRD in cache sono tabelle HTML dentro il Markdown: con più colonne i nomi stanno nella prima riga, con una creatura sola la tabella parte dal tipo e il nome è il titolo sopra (senza questo caso se ne leggevano 157 su 409). Dedurre la base dal sottotipo dava due violazioni false sul flind, che è «umanoide (gnoll)». Il colore del drago deve stare accanto alla parola «drago»: la lucertola del tuono «progenie azzurra di Tiamat (drago)» è di tipo drago ma non è un drago vero, e con il colore sciolto veniva presa. Le righe `tipo:` in italiano («Drago Enorme … drago nero») vanno lette prima di tradurre il tipo, altrimenti «drago nero» diventa «dragon nero» e non si riconosce. Nel conto del danno il nome `base` era già una variabile locale: il parametro si chiama `creatura`. Il test `test_nessuna_capacita_pf1e_resta_non_supportata` non lascia dichiarare `non_supportato` in PF1e, e i sistemi di prova in `scripts/tests/dati/` devono coprire ogni capacità del catalogo: per questo i dati PF1e (1138 creature dei Bestiary 1-4 di PSRD-Data) sono entrati nella stessa PR.
+
 ### MS-0089 · 2026-11-13 · ADR-0130: le emoji del volume vengono dal repo
 
 - **Data:** 2026-11-13
@@ -1221,6 +1224,7 @@ repo scritto con altre parole.
 - **Testo:** `oggetti.toml` ha le capacità speciali di armi, armature e scudi e i prezzi delle pergamene; la verifica `ricchezza` legge i nomi italiani dal lessico e conta capacità speciali, pozioni, pergamene e bacchette con le cariche scritte. Misura: violazioni 37 → 37; valore riconosciuto nel Bestiario 224.000 → 267.830 mo; banco, seconda prova: 41 → 57 su 125.
 - **Trovato nel repo:** `ADR-0126` → `plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
 - **Solo qui:** la prima versione cercava le capacità in tutto il tratto fino alla virgola e prendeva «Cerchio Sacro» (il nome di un arco di Lythiel) per la capacità «sacra»: 2.000 mo diventavano 18.000. Per questo una capacità conta solo se sta attaccata al nome dell'arma o al bonus. La somma deve restare un minimo sicuro: nel dubbio non si conta.
+
 ### MS-0105 · 2026-11-13 · ADR-0126: RI del Collezionista 38 e tratti dei non morti a tre schede
 
 - **Data:** 2026-11-13
@@ -1231,6 +1235,7 @@ repo scritto con altre parole.
 - **Testo:** il DM ha scelto sulle card la RI 38 dell'SRD per il Collezionista (27 del rakshasa + 11 livelli di classe) e la riga «Tratti dei non morti» per deathlock, leone spettrale e leone crudele scheletrico. Le quattro schede sono corrette e `IN_ATTESA` di `test_difese.py` è vuoto. Misura: violazioni 37 → 33.
 - **Trovato nel repo:** `ADR-0126` → `plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
 - **Solo qui:** le due card erano rimaste aperte dalle PR dei lotti 7 seconda e terza parte; le schede non si toccano senza la risposta del DM, quindi fino a oggi stavano nell'elenco in attesa. La RI 27 era quella del rakshasa base: la regola dell'SRD la alza di uno per livello di classe.
+
 ### MS-0106 · 2026-11-13 · ADR-0131: il volume da stampa è anche PDF/A-2a
 
 - **Data:** 2026-11-13
@@ -1263,6 +1268,7 @@ repo scritto con altre parole.
 - **Testo:** `oggetti.toml` ha il costo in più di adamantio e mithral per categoria; la verifica `ricchezza` lo somma al potenziamento e conta i bastoni con le cariche scritte. Misura: violazioni 33 → 33, non verificabili 374 → 375; banco, terza prova: 1 → 52 su 125. Nella stessa PR le risposte di Jfs a cinque card del 13/11 (thread dell'audit): duergar con classi da PG a GS 2 e 8 con i file rinominati, goblin combattente di 1° a GS 1/3, tre righe di Balvar rimesse intere (Jfs non ha scelto la consigliata «tieni i tagli»), Terros 348 pf, «Virare» al posto di «Virata».
 - **Trovato nel repo:** `ADR-0126` → `plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
 - **Solo qui:** «scudo pesante» sta anche fra le armi del plugin: la prima versione contava uno «scudo pesante di adamantio» come un'arma di adamantio (3.000 mo), ma la tabella dell'SRD non prezza uno scudo di adamantio. Un nome che è anche scudo o armatura non prende il prezzo dell'arma. Il bastone del fuoco di Ghaurush (10 cariche, 3.550 mo) porta la sua scheda sopra la tabella di 1.300 mo: resta non verificabile perché la razza non ha un modificatore di livello noto.
+
 ### MS-0109 · 2026-11-13 · Piano di recupero: D5 chiusa e lotto L4, il registro delle adozioni prende i lotti interni
 
 - **Data:** 2026-11-13
@@ -1427,6 +1433,7 @@ repo scritto con altre parole.
 - **Testo:** `velocita`, `linguaggi` e `abilita` giudicano scheda per scheda i file con più schede, con la stessa funzione di `ricchezza` (`_scheda_per_scheda`). Violazioni 30 → 30, non verificabili 383 → 384. Nei 5 master con più recinti `velocita` legge 11 schede (prima 0), `linguaggi` 3 (prima 0), `abilita` 11 (prima 5).
 - **Trovato nel repo:** `ADR-0126` → `plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
 - **Solo qui:** il guadagno è piccolo e va detto: nessuna violazione nuova, e 13 schede su 30 dei master non si leggono perché il recinto non ha attributi o GS. Per misurare contro la versione di prima serve un worktree pulito: `git worktree add` su una cartella rimasta da una prova vecchia non la aggiorna, e la prima misura confrontava con un commit di giorni fa (54 violazioni invece di 30).
+
 ### MS-0124 · 2026-11-14 · ADR-0134: il corredo delle schede PCGen e i Codex come complemento
 
 - **Data:** 2026-11-14
@@ -1701,6 +1708,7 @@ repo scritto con altre parole.
 - **Testo:** terzo lotto del dossier delle tattiche di ARC-09. La tattica scritta di Karruk per il duello sui gradini della breccia (Carta 13) è risultata la migliore di tre: entrare in ira solo quando il campione lo ferisce e usare l'Attacco Poderoso solo contro una CA sotto 25. Non si cambia; nella scheda entra un avviso per il DM, perché il duello così è quasi sempre mortale per il campione. Due incoerenze sono andate al DM su card e il 15/11 sera ha scelto le consigliate: Zarim non estrae il cervello a Tordek e non lo ammalia, perché Xal'thor lo vuole vivo; Karruk non prova a spezzare Aegis Fang, perché un artefatto non si spezza coi mezzi normali.
 - **Trovato nel repo:** `Bestiario/villain/Wyrmlord_Karruk/wyrmlord-karruk-cr13.md` (Tattiche, Misura) · `Bestiario/villain/Zarim/zarim-illithid-luogotenente-cr12.md` (Round 2 e 3, Cosa sa dei PG, Misura) · `plans/esperimenti/tattiche-2026-11-15/duelli_arc09.py` (duello di Karruk) · `plans/esperimenti/tattiche-2026-11-15/profili_villain.py` (scontro `zarim-torneo`)
 - **Solo qui:** 20.000 prove per riga, seme 1372, campioni coi numeri della carta del 05/11, senza la scorta e senza il razorfiend. Contro Thorik il campione muore nel 79% dei duelli con la tattica scritta e con l'ira al primo turno, nel 57% con l'Attacco Poderoso sempre a −5; Karruk ripiega nel 5%. Contro Tordek il campione muore nel 76-77% in tutte e tre. Zarim senza le ondate è ucciso nel 54-55% dei casi e non uccide nessun PG, sia che salti Tordek sia che no: la scelta su Tordek è di coerenza, non di forza.
+
 ### MS-0149 · 2026-11-15 · Eroi di Hammerfist: rosa a sei, eroe al DM sullo sfondo, Cantitrici e capi con nome
 
 - **Data:** 2026-11-15
@@ -1755,6 +1763,7 @@ repo scritto con altre parole.
 - **Testo:** alla domanda aperta delle MS-0143 e 0145 il DM ha risposto che Artemis vede l'invisibile, ma che non tutti i draghi lo sanno, e ha chiesto di adeguare le tattiche. L'invocazione è *See the Unseen* (`07_il Portale Della Forgia Eterna/PortaleForgia-P1-REVISED-Corretta.md` r.249, con *Voidsense*). Fra i draghi usano l'invisibilità solo Tyrgarun e Ozyrrandion. Tyrgarun non lo sa e lo scopre in battaglia; lo sa dall'inizio solo se Ozyrrandion è fuggito dalla Torre e combatte con lui. Ozyrrandion lo sa da Zalkatar solo se Sethrax è fuggito dal Torneo col seme, come dice il blocco di Zalkatar (`P2A-Torre-PARTE4-STATBLOCCHI-Zalkatar.md` r.67); altrimenti lo scopre al primo colpo. Fauci non usa l'invisibilità, e l'invocazione non attraversa la sua oscurità.
 - **Trovato nel repo:** `Bestiario/villain/Tyrgarun/tyrgarun-blue-very-old-cr19.md` (Tattiche, Fasi 1-3) · `Bestiario/villain/ozyrrandion-drago-verde-cr14.md` (Il tentatore) · `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §1
 - **Solo qui:** chi sa che cosa è dedotto da questa revisione, non scritto dal DM caso per caso: per Tyrgarun che i suoi informatori di Hammerfist non abbiano visto Artemis contro un invisibile; per Ozyrrandion che Zalkatar, quando sa del gruppo, gli passi anche questo. La condizione su Sethrax l'ha segnalata il thread dei villain. La frase canone del 15/11 («Zalkatar ha studiato l'Anello di Artemis») andrebbe letta con la stessa condizione: non l'ho toccata, è una scelta del DM. Arbitrax, Regiarix, il drago di Vaereth e l'Avatar non usano l'invisibilità, quindi per loro non cambia nulla. Skullcrusher ha il suo thread. Il testo di *See the Unseen* (Complete Arcane) non è SRD: vale la descrizione del repo (scurovisione, invisibili, eterei).
+
 ### MS-0154 · 2026-11-15 · ADR-0134: il corredo di sette schede (Dovil, Drow Assassina, Duergar mago/ladro, Maewen, Varis, Tempestas, Therysol)
 
 - **Data:** 2026-11-15
@@ -1820,6 +1829,7 @@ repo scritto con altre parole.
 - **Testo:** ultimo lotto del dossier delle tattiche di ARC-09. Per i villain che non si misurano col simulatore si è controllato il cancello delle tattiche e si sono riempiti i punti dello schema che mancavano. Il Collezionista aveva gli esiti `[DA SCRIVERE]`: il DM ha scelto sulla card del 17/11 di scriverli dai quattro patti di §Con i PG. Il Ghostlord e i sicari di Sonjak al Palio hanno ora cosa sanno dei PG. Valerius l'aveva già.
 - **Trovato nel repo:** `Bestiario/villain/Il_Collezionista_Rakshasa/Il_Collezionista_Rakshasa.md` §Esiti possibili · `Bestiario/villain/Ghostlord/Ghostlord.md` §Cosa sa dei PG · `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2D-PALIO-STATBLOCCHI.md` §3.1, §3.2
 - **Solo qui:** i patti del Collezionista sono scritti per l'anno −1000, mentre il dossier lo mette nel master DEF-04/05 del Torneo. Gli esiti valgono per la scena dei patti; il loro peso al Torneo va deciso quando si fonde quel master. Il ratchet degli `[INFERRED]` era rosso su main da prima (10 contro 7) per le marche nude dei lotti 3-4: qui tutte le marche delle tattiche hanno domanda e base, e la baseline sale a 16 di proposito (14 nei sorgenti, 2 copie nel booklet del Palio generato, dove stanno in un commento e non si stampano).
+
 ### MS-0160 · 2026-11-17 · Regole: il segugio infernale rifatto mezzo-immondo dall'SRD
 
 - **Data:** 2026-11-17
@@ -2126,6 +2136,7 @@ repo scritto con altre parole.
 - **Testo:** residuo dichiarato in MS-0185. L'hobgoblin regolare usciva fra gli «uguali alla fonte» con Vol +1≠3. La scheda è giusta: Warrior 3 base Vol +1, Sag 9 −1, mantello della resistenza +1, totale +1. Lo strumento contava anche la Volontà di Ferro, scritta solo nella riga della variante «Combattente GS2» («Volontà di Ferro al posto di Arma Focalizzata»). `talenti()` ora salta le righe di variante. Lo stesso talento falso arrivava a `genera_attributi` da `tetti_dai_ts` e produceva sulla scheda l'avviso «Sag al più 5 ricavata da Vol +1 (base +4)»; con `--rigenera` la riga `[GENERATO]` perde l'avviso, le caratteristiche non cambiano. Il coordinatore ha chiesto la correzione come PR a parte dopo la #476, con un test che fallisce su main.
 - **Trovato nel repo:** `scripts/dmcore/lettura_creatura.py` (`talenti`, `VARIANTE`) · `scripts/tests/test_conformita_statblocchi.py` (`test_il_talento_di_una_variante_non_e_della_scheda`)
 - **Solo qui:** la CI ha fermato la prima testa su `test_impronta_creature`: la fixture va rigenerata in un commit suo che dice le chiavi (18, tutte dell'hobgoblin regolare o dei riepiloghi; taratura sulle fonti 1,24 → 1,21, Sag 1,38 → 1,19). In locale quel test non era stato lanciato. Provata e scartata la strada più larga, togliere le righe di variante in `senza_note()`: faceva comparire un falso «da correggere» su Ghaurush Cenerevento (CA della variante «Cenere Piena», +22≠26), perché altri lettori usano quella riga. Le righe di variante nel Bestiario sono 5 (Koth, Ghaurush, Kulkorzhul war adept, duergar mago-ladro, hobgoblin regolare); solo quella dell'hobgoblin nomina un talento che il conto conosce.
+
 ### MS-0188 · 2026-11-18 · ADR-0134: ricontrollo del corredo di dieci schede, quattro note corrette
 
 - **Data:** 2026-11-18
@@ -2191,6 +2202,7 @@ repo scritto con altre parole.
 - **Testo:** il DM ha trovato l'indice della memoria delle sessioni a 16.878 byte, oltre il limite di 16.384, e ha chiesto perché la memoria storica non l'avesse evitato. Causa: ADR-0127 e ADR-0137 obbligano ad archiviare prima di togliere ma non a togliere, e nessun controllo misurava i byte; i thread chiudevano aggiungendo una riga «unita il …» invece di togliere la loro riga di stato (8 KB il 12/11, +8,8 KB in sette giorni). Indice riscritto a 11.255 byte dopo aver verificato che le 18 PR citate hanno tutte una voce; `memoria_storica.py --tetto-memoria DIR` esce 1 sopra i 12 KB e mostra le righe più lunghe, lanciato dalla routine del lunedì e dal coordinatore dopo ogni modifica dell'indice (scelta del DM sulla card del 19/11)
 - **Trovato nel repo:** `scripts/memoria_storica.py` · `scripts/tests/test_memoria_storica.py` · `plans/adr/ADR-0139-la-memoria-corta-ha-un-tetto-misurato.md`
 - **Solo qui:** le righe tolte senza un posto nel repo sono nella coda del thread («riportare-la-memoria-sotto-il-limite.md»): numerazione MS del 13/11 ormai superata, coda dei merge del 13/11, card sulle copie del booklet della serata forse superata da MS-0097 ma di chiusura non vista. Il controllo non parte da solo e non misura le note
+
 ### MS-0194 · 2026-11-19 · La configurazione Claude del repo non arrivava nei thread del progetto
 
 - **Data:** 2026-11-19
@@ -2278,6 +2290,7 @@ repo scritto con altre parole.
 - **Testo:** il DM ha chiesto (19/11) che uscita, errori e avvisi di tutti gli strumenti del kit restino recuperabili dopo un giro. Su main restavano solo `kit.tsv` (id, codice, minuti), il log di Ollama e i log che immagini, Drappo e trascrizione scrivevano da sé; l'uscita di `kit.sh`, di `installa.sh` e delle altre prove si perdeva. Scelto lo standard di fatto: `exec` con `tee` in Bash, `Start-Transcript` in PowerShell, niente librerie. Misura con una prova finta: righe salvate da 0/32 a 32/32. `stty sane` ora guarda il terminale salvato su un descrittore a parte (fd 9), perché dietro `tee` `[ -t 1 ]` è falso. Il kit dietro `tee` non dà più un terminale alle prove: `distrobox enter` parte senza tty e le barre di avanzamento escono come righe semplici.
 - **Trovato nel repo:** `scripts/prove-4050/comune.sh` · `scripts/tests/test_prove_4050_log.py` · `docs/how-to/GUIDA-PROVE-PORTATILE-4050.md`
 - **Solo qui:** il transcript di Windows PowerShell 5.1 non prende lo stderr di `wsl.exe` (si evita `2>&1` per via di `ErrorActionPreference=Stop`); non provato, nessun PowerShell nel container. I log oltre 64 MB restano fuori dall'archivio.
+
 ### MS-0202 · 2026-11-19 · ADR-0134: danno entro 9 m della Drow Assassina e tabella di Varis
 
 - **Data:** 2026-11-19
@@ -2366,6 +2379,7 @@ repo scritto con altre parole.
 - **Testo:** domanda di Jfs del 19/11: lo standard della prosa si allinea a Paizo, Wizards e alla community, e quanto se ne discosta da diventare caratteristica del repo? Criterio di Jfs: entrano solo le differenze peculiari e ovviamente migliorative. Misura su main e5339cee contro il corpus (2.335 box italiani, 118 Paizo): frasi del repo a 11-15 parole contro 16-18, -mente da 0 a 2,7‰ contro 5,9-8,3‰ (ARC-08 era a 5,8‰ il 23/10), «Che fate?» o domanda in chiusura nel 16-18% dei box contro il 2-5%; i box sono il 5,6% delle parole dei master di ARC-07. Scelte del DM sulle card: tecniche 1 (sensi) e 2 (chiusa) entrano come caratteristiche, tecnica 4 (voce per l'orecchio) prima al cieco, etichette dei pilastri tolte da tutte le stampe; tecnica 3 e ordine dei cieco A, B, C aperti.
 - **Trovato nel repo:** `plans/RICERCA-PROSA-PECULIARE-2026-11.md` · `skills/rumblingstone-narrative-style/references/editorial-standards.md` §4-bis
 - **Solo qui:** la checklist chiedeva ancora di togliere «la frase che spiega» dal 22/10, contro il voto; la regola 3 del §2-ter non era nel registro. Le etichette dei pilastri nel booklet della serata v4.1 erano 18 intestazioni e 24 richiami; il filtro nel renderer spetta al thread dei booklet. Gli esempi con e senza mostrati a Jfs vengono da giro2 coppie 2 e 3 e dalla riscrittura del 22/10, B14 e B16.
+
 ### MS-0210 · 2026-11-19 · Typst converge sul volume d'arco, e il controllo di convergenza vede di nuovo
 
 - **Data:** 2026-11-19
@@ -2420,6 +2434,7 @@ repo scritto con altre parole.
 - **Testo:** Il primo conteggio delle schede senza corredo diceva 29, ma veniva da un grep grezzo: con il lettore di `verifica_scheda.py` sono 6. Su quattro di queste la riga «Equipaggiamento» stava nella prosa delle Statistiche senza grassetto, e `_righe_dell_equipaggiamento` non la legge: il loro valore non era mai stato controllato contro la Tabella 4-23. Messe nel recinto, quattro risultano sopra il tetto. Il DM ha scelto sulle card una per una: orog e duergar tengono il corredo e lo dichiarano; lo Spezzamente perde la fascia +4 e tutte le CD di ammaliamento scendono di 2; per la Furia è stato il DM a proporre i guanti dell'orco +2 al posto della cintura +4, che costano 12.000 mo in meno e un punto di attacco e danni. L'hobgoblin regular 4 ha mostrato un difetto diverso: il .pcg salva le caratteristiche prima dei modificatori razziali, e `genera_attributi.py` le copia così. La scheda esce dalla marca del generatore, come Karruk nel 2026-09.
 - **Trovato nel repo:** `Bestiario/mostri/furia-della-mano-cr10.md` · `Bestiario/mostri/spezzamente-kulkor-zhul-cr12.md` · `Bestiario/mostri/hobgoblin-regular-warrior4-cr3.md` · `scripts/genera_attributi.py`
 - **Solo qui:** il difetto del .pcg può toccare altre schede «solo .pcg» (orco regular 4, Karkilan, koth, doom-hand); non è verificato ed è del thread delle regole
+
 ### MS-0215 · 2026-11-20 · L'orco regular senza la razza, Karkilan e l'orco berserk con l'ira dentro i numeri base
 
 - **Data:** 2026-11-20
@@ -2464,6 +2479,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `Bestiario/villain/Fauci_di_Palude.md` · `Bestiario/villain/Tyrgarun/tyrgarun-blue-very-old-cr19.md` · `Bestiario/villain/ozyrrandion-drago-verde-cr14.md` · `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` · `plans/esperimenti/tattiche-draghi-2026-11-15/LEGGIMI.md`
 - **Fuori dal repo:** `/mnt/project-files/draghi-corredo-2026-11-21/INVENTARIO-E-PROPOSTE.md` · `/mnt/project-files/draghi-corredo-2026-11-21/misura_fauci.py` · `/mnt/project-files/draghi-corredo-2026-11-21/misura_tyr.py`
 - **Solo qui:** questioni aperte fuori da questa PR: `campaign/state.md` r.220 dice ancora «flees under 50 hp» per Fauci (canone 112, si corregge sul ramo di gruppo, ADR-0007); `ERRATA-ARC08-35-Verification.md` r.61 dà CA 29 (archivio, non si tocca); GS 18 o 19 di Tyrgarun (il blocco dice 19 dal 2026-11-14, il Boost log e il benchmark lo tengono a 18); «draghi rossi» al plurale nei file del Torneo; Tordek Monaco 9 (`state.md` r.94) o Barbaro 9 (carta INFERRED); il simulatore non ha i numeri nuovi (i profili sono del 15/11 e non modellano pergamene né pozioni); il corredo di Skullcrusher arriva con la PR del thread del booklet di ARC-07. Il numero MS-0214 è anche quello delle bozze #505-#509: chi entra dopo rinumera
+
 ### MS-0219 · 2026-11-21 · Skullcrusher arriva al duello con i suoi oggetti, e la runa del martello di Balvar
 
 - **Data:** 2026-11-21
@@ -2485,6 +2501,7 @@ repo scritto con altre parole.
 - **Testo:** S2 dello standard del volume chiede che i codici d'area dei titoli del testo stiano anche sulla mappa. Nel booklet della serata non ce n'era nessuno (0/0): le zone delle piante avevano lettere minuscole («a», «b»), che nessun titolo usa. La chiave entra come ultima parte di `@zone`. Nell'anteprima del 19/11 la chiave era «la terza parte», e così sedici SVG di Hammerfist, del Giardino e del Drappo cambiavano lettera: le loro descrizioni contengono già un «;» (per esempio «+4 CA; riparo per Nascondersi»). Lo ha trovato `validate_maps.py`, che confronta ogni SVG col suo master. Ora la chiave vale solo se ha la forma `[A-Z]{1,2}\d{1,2}`. Per far misurare le chiavi serve un `<!-- nuova-pagina -->` prima di ogni pianta, altrimenti i titoli finiscono sulla pagina della mappa, che S2 esclude. La pianta del duello, M7-B, non ha zone e non ha preso chiavi.
 - **Trovato nel repo:** `scripts/render_map_svg.py` · `scripts/tests/test_chiavi_area.py` · `07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/02-CHI-CE-STANOTTE.md`
 - **Solo qui:** il testo delle voci C1-C6 e H1 è un montaggio nuovo di frasi già nel repo e aspetta la lettura del DM sulla PR; i codici stanno nel JSON delle due piante (chiave `codice` degli oggetti, letta da `compile_map_json.py`), perché i master M7-C e M7-H sono generati: la prima spinta li aveva scritti a mano nel master e `test_master_generati` l'ha bocciata
+
 ### MS-0221 · 2026-11-20 · Le skill di prosa si caricano per vincolo: hook, dodici agenti e cricchetto
 
 - **Data:** 2026-11-20
@@ -2529,6 +2546,7 @@ repo scritto con altre parole.
 - **Testo:** Nell'anteprima del 19/11 l'appendice era una pagina sola, ripresa da DEF-4 §2. Jfs l'ha trovata striminzita e ha chiesto le stesse informazioni che danno le appendici di regione degli AP Paizo e Wizards, ma prese dal repo e non dai loro libri. Lo schema seguito è quello delle appendici degli AP: la regione in breve, la storia, la geografia, i luoghi, chi la abita, le fazioni, i PNG, le voci. In più c'è una tabella che hanno solo i viaggi nel tempo: che cosa del 372 resta nel 1372. Due scelte. Le voci sono frasi che i PNG del master dicono davvero, e non circolano le cose che sa solo il DM (la Catena, Vatore, Zeth): le voci false di un AP sarebbero state contenuto nuovo. Le date in DR sono contate all'indietro dal 372 e portano il segno ≈. Con il tema di stampa le tabelle vanno in testa alla pagina, con il titolo della sezione per didascalia; senza una riga di testo, i titoli delle sezioni restavano da soli in fondo alla colonna, quindi ogni sezione ha una frase d'apertura. Con i segnalibri annidati della #502 i `##` dell'appendice non diventano capitoli, e S4 resta giusta. Poi Jfs ha chiesto anche una mappa della regione, le lore e gli agganci. La mappa M7-R è uno schema generato da `render_schemi.py`, come M7-A, perché il repo non ha una mappa della valle del 372: le quote vengono dalle piante, le direzioni che le piante non danno (valichi a nord, orda da sud) non sono disegnate: la proposta sta nell'apparato. Il test completo ha poi trovato due cose. Le marche INFERRED in stampa rompevano il cricchetto delle note di lavoro (tetto 1 per la serata): abitanti, popoli, allineamento, conto dei difensori e pendio sono usciti dalla stampa e stanno come proposte nell'apparato. E `misura_standard_tavolo` contava anche l'apparato, che l'esportatore toglie: ora toglie apparato e storico prima di contare, con un test che fallisce senza la correzione. Gli agganci partono tutti da un fatto già scritto nel master; nessuno introduce un PNG nuovo. Al terzo giro Jfs ha chiesto meno tabelle e più profondità sui personaggi, confrontando con le appendici pubblicate. La misura sul PDF di *Burnt Offerings* (pp. 58-71) dice che il gazetteer di Sandpoint è quasi tutto prosa: 50 voci di luogo da 171 parole in media, 45 PNG presentati nel testo con razza e classe fra parentesi, tabelle solo nel blocco d'insediamento. L'appendice era al 69% di parole in tabella; ora è al 16%, con 14 PNG in prosa (114 parole in media) e gli agganci dentro le voci. Restano tabelle dove servono a tirare o a confrontare: in breve, mercato, voci 1d8, ieri e domani, i sensi. Poi i due ciechi del 20/11 sull'apertura e sulla storia. Jfs ha trovato la storia «un racconto puntuale» e ha chiesto di prendere a metro le voci di regione del manuale dei Forgotten Realms: la storia ora va a epoche datate, ognuna con una svolta, e l'apertura parte dai sensi di chi arriva, le forge sotto i piedi prima delle mura. Il secondo giro ha vinto tutte e due le coppie. Jfs ha anche chiesto di non nominare mai i PG del tavolo, perché un modulo così non lo gioca un altro gruppo: undici nomi sono diventati «gli eroi» o l'oggetto che lega l'aggancio.
 - **Trovato nel repo:** `07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/98-APPENDICE-TERRE-DI-HAMMERFIST.md` · `scripts/render_schemi.py` · `07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`
 - **Solo qui:** sulle sei proposte INFERRED del 20/11 il DM ha deciso su card: entrano i difensori (800 + 200), i nani dello scudo, legale buono e il pendio del 1372; restano fuori gli abitanti (circa duemila) e i valichi a nord; le percentuali per razza (nani dello scudo 99%, altri 1%) sono una stima che il DM ha approvato su card. Il 21/11 il DM ha letto l'appendice intera e ha deciso su dieci card, una per sezione, scegliendo sempre la soluzione consigliata. Prima delle card il custode del canone e il lettore a freddo (ADR-0146) avevano trovato quattro errori di canone: il pendio riferito al tratto sbagliato (anche nella legenda M7-R), Grask dentro la tenda, il Rubino «solo alla vittoria», l'orda uguale alla Mano Rossa. Avevano trovato anche fazioni e reliquie che ripetevano «Chi conta». Dopo la riscrittura, un secondo giro dei due verificatori ha corretto altri nove punti di canone. Ogni fatto ora sta in una sezione sola: le reliquie in «stirpi e reliquie», le eco del 1372 in «Ieri e domani». Le dicerie segnano ciò che è vero e ciò che è vero a metà. Parole delle dieci sezioni: da 4.090 a 3.900. Dalle righe «Documentazione da aggiornare» dei verificatori: M7-R dichiarata nell'Appendice D di DEF-4. Il lettore a freddo e il registro delle norme ora dicono che `misura_craft` non accetta un file e che `misura_craft` e `punteggio_mqm` saltano in silenzio `homebrew/`, con lo snippet che misura un file a mano. Restano aperti il nome PF1e della qualità «devota» e le eco della sezione 2, che il DM ha chiesto di non toccare; S4 riconosce ancora l'appendice dal titolo e non dal `ruolo: riferimento` Il 25/11, su card, il DM ha deciso che Frostcleaver e Aegis Fang sono due asce distinte: la scheda `Bestiario/png/re-thorek-i-cr16.md` la diceva «antenata» di Aegis Fang, contro DEF-2 e l'appendice, ed è stata corretta. Codex, sulla testa f7e84528, ha visto nel booklet della resurrezione una voce d'elenco spezzata in «. È una regola…»: una marca `[CANONE …]` che apre la riga e chiude la frase, tolta, lasciava il punto a colonna 0. Il difetto c'era già su main (#514) e in altri cinque booklet e nel volume d'arco, dove a volte si perdeva anche testo; `togli_storico` ora riporta il segno in coda alla riga di prima (`_MARCA_A_CAPO`: 81 casi nel repo, letti a mano, tutti frasi chiuse dalla marca; la riga di prima vuota o già chiusa da un segno resta esclusa), con un test che con il codice di prima fallisce.
+
 ### MS-0225 · 2026-11-25 · `.claudeignore` copre anche le cartelle `rendered-*` dei temi delle mappe
 
 - **Data:** 2026-11-25
@@ -2550,6 +2568,7 @@ repo scritto con altre parole.
 - **Testo:** thread «Valutare le tecniche di prosa del repo»; Jfs ha scelto su card il 25/11 che i file di gioco usino i nomi della tabella di conversione (`campaign/lore/house-rules.md`, `fr-cannath-vale.md`): Rhest → Lhesper, Blackfens → Lhespenbog, Brindol → Rethmar. Il «Lake Rhest» delle note era un ibrido fra lago e città: diventa *Lake Lhespen* dove si parla del lago, *Lhesper* dove si parla della città. Rinominati gli otto file `Arco-Post-Hammerfist-P2-RHEST-*` in `P2-LHESPER-*`; `FASE1-ARRIVO-BLACKFENS` → `FASE1-ARRIVO-LHESPENBOG`, `FASE3-INTRUSIONE-EDIFICI-RHEST` → `-EDIFICI-LHESPER`. Rimandi aggiornati nei piani attivi (`PIANO-REVISIONE-ARC09-COERENZA-E-QUALITA`, `PIANO-RIPRESA-PR-ABBANDONATE` e l'aggregato di `STATO-E-ORDINE`), in ADR-0053, in `docs/audit/numeri-baseline.json` e in `scripts/misura_craft.py` (gruppo «ARC-09 Lhesper»). `state.md` rigenerato da `state.yaml` con `render_state.py`, più r.188 e r.218 a mano, fuori dalle regioni generate; dossier, `monster_catalog.yaml` e pianta di Rethmar (`scripts/piante/rethmar.py`) rigenerati. Correzione di canone emersa: `fr-cannath-vale.md` r.80 e r.142 davano Lhesper a Wyrmlord Koth, che nel libro sta a Vraath; ora Saarvith e Regiarix, come `state.md`. Il glossario (§5) fissa il genere: *la Lhesper*, *il Lhespenbog*, *sulla Lhesper Trail*. Misure con `git grep -w` su tutto il repo, prima: Rhest 358 e RHEST 135 occorrenze in 89 e 46 file, Blackfens 63 e 8, Brindol 167 in 36 file. Dopo, restano solo in archivi e storia (`plans/`, `campaign/misure`, CHANGELOG), nei log di sessione e nei recap del 05/2026, in `state-changelog`, nella guida inglese della community (`campaign/lore/dm-guide-to-be-adapted-tips&tricks.md`), nelle tabelle di conversione di `house-rules.md` e `fr-cannath-vale.md`, nell'audit IP, nelle fixture dei test e in 15 citazioni esplicite del libro («Battle of Brindol», la Brindol del libro, l'archetipo Brindol). Verifiche: `validate_docs --sorgenti` 1.641 documenti e 0 percorsi rotti prima e dopo, `validate_modules` 0 errori, `validate_state`, `render_state --check`, `misura_box_telecomando` e `validate_prosa` verdi; pytest 3.271 passate e 1 rosso intermittente (`test_validate_pg` TestDeriva, file `ZZZ-prova` in `plans/adr`) che passa da solo, il rosso noto dei test che scrivono nel repo. Nessun box congelato contiene i tre nomi; un solo box toccato, `FASE1-ARRIVO-LHESPENBOG` r.18 (articolo e verbo) e r.156 («al centro del lago» → «della laguna»), misure dei box invariate. Catena: autore-master, custode-canone, lettore-a-freddo, autore dei documenti; regolista saltato perché nessun numero né scheda è cambiato
 - **Trovato nel repo:** `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2-LHESPER-OVERVIEW.md` · `campaign/GLOSSARIO-E-LOCALIZZAZIONE.md` §5 · `skills/forgotten-realms-lore/references/fr-cannath-vale.md` · `campaign/lore/house-rules.md` (tabella di conversione)
 - **Solo qui:** sulle 15 citazioni del libro c'è una card aperta a Jfs, consigliata «restano». `ARC07-VOLUME-ARCO.html`, generato e non leggibile dagli agenti, dice ancora «Blackfens» fino alla prossima build del volume. Restano aperti, per Jfs o per un secondo lotto: altri nomi del libro nei file di gioco (Thornwaste in circa 11 file, Elsir circa 20, Witchwood circa 13, Dennovar 3, Marth Fen 7; «Elsir Crossroads / Channath Crocevia» in `state.yaml` r.637 contro *Cannathcross*); `skills/rumblingstone-campaign/references/dm-expansion-toolkit.md` r.121, 207-211 e 432 mettono Koth nella palude; Starsong Hill sta fra Shaarcah Forest e il margine del Lhespenbog (`INDICE-GENERALE-COMPLETO-CAMPAGNA.md` r.347, `house-rules.md` r.23); l'età di Regiarix non coincide fra le fonti; recap e log della sessione 3 coi nomi vecchi, log canonico non toccato; `house-rules.md` r.122 «Lhespenbog (Lhespenbog equivalent)», intestazione rimasta tautologica dopo la sostituzione. Numero MS-0226, il primo libero su `main` a 98f0b506: chi entra dopo con lo stesso numero rinumera
+
 ### MS-0227 · 2026-11-25 · Le caratteristiche dei PNG dentro una regola: .pcg, acquisto a punti o serie della DMG
 
 - **Data:** 2026-11-25
@@ -2607,6 +2626,7 @@ repo scritto con altre parole.
 - **Testo:** cieco A della ricerca sulle tecniche proprie: la frase breve del repo (mediana 11) contro il ritmo delle case (16), su 24 coppie di ARC-08 e ARC-09 riscritte tutte e due. Il DM ha votato il 25 e il 26/11: sulle 20 non di controllo breve 13, lunga 7, Wilson 0,43-0,82, soglia 14 non raggiunta, quindi nessun cambiamento. Controlli 2 su 4: nelle coppie 1 e 7 il DM ha scelto la versione con un senso in meno. Card del 19/11: tecnica 3 (monologo) resta uso della casa; dei cieco si fa solo A. Card del 25/11: i luoghi si chiamano come nella Cannath Vale (Lhesper, Lhespenbog, Rethmar), sostituzione a un thread a parte.
 - **Trovato nel repo:** `plans/esperimenti/prosa-cieco/ESITO-RITMO-2026-11-26.md` · `plans/esperimenti/prosa-cieco/ritmo-2026-11-19/` · `plans/RICERCA-PROSA-PECULIARE-2026-11.md` §8
 - **Solo qui:** `cieco_versioni.py esito` conta i controlli nel totale e scrive «nuova 9 · vecchia 15 su 24, soglia 17»: il conto valido è sulle 20 non di controllo. `verdetto_misurato` decide già con un solo senso di differenza, e i due controlli smentiti dicono che è troppo fiducioso: da rivedere con un cieco apposta, non ora. Il DM ha trovato oscure due frasi dei master, «marciano anche da fermi» (ARC08-DEF-1 Fase 3) e «prende la luce delle torce e la tiene» (ARC08-DEF-2 Scena 9), da correggere una per una col suo sì. Rhest compare 255 volte in 48 file, Blackfens 43 in 17, Brindol 122 in 22 (conteggio del 25/11).
+
 ### MS-0232 · 2026-11-21 · Il giocato arriva sul ramo di gruppo con un agente e una misura: sincronia_giocato, il registro dei rami, il cancello del canone
 
 - **Data:** 2026-11-21
@@ -2665,6 +2685,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/P2D-Palio-Allegati/mappe/stalla-assalto-drow.svg` · `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2D-PALIO-MAPPE.md` · `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/homebrew/PALIO-BOOKLET.hb.md`
 - **Fuori dal repo:** `/mnt/project-files/regole-razze-dv-2026-11-20/SCELTE-CARD-2026-11-26.md`
 - **Solo qui:** Restano aperti per il DM, come in MS-0233: se il rapimento dei rivali (GIORNO2 §3.2) e quello dei drow (§3.3) si escludono, e che cosa vuol dire «fantino di riserva» quando il fantino è un PG. Il custode del canone aggiunge che se il fantino ha ceduto alla corruzione o è già stato rapito dai rivali (GIORNO2 §3.2) quella notte non è nella stalla, e che `Arco-Post-Hammerfist-P2D-PALIO-DM-MASTER-REFERENCE.md` r.150-151 mette corruzione e assalto drow nell'ordine inverso rispetto a GIORNO2. Card del 2026-11-27 alle 06:23 UTC, «Ordine di GIORNO2»: la griglia dei milestone del DM-MASTER-REFERENCE ora mette la corruzione alla Cena e l'assalto drow nella notte. E se il fantino è un PG, «dorme nella stalla» decide per il giocatore (AVVENTURA r.263, STATBLOCCHI r.158). MAPPE r.83 resta assoluta finché il DM non sceglie.
+
 ### MS-0237 · 2026-11-27 · La documentazione segue la struttura, e il cancello della catena legge la trascrizione
 
 - **Data:** 2026-11-27
@@ -2675,6 +2696,7 @@ repo scritto con altre parole.
 - **Testo:** L'audit del 27/11 ha guardato le 14 PR unite dopo la #510. Quattro aggiungevano struttura (#508, #510, #512, #515) e gli indici non l'avevano seguita: `AGENTS.md` non nominava nessuno dei 13 agenti, `docs/INDEX.md` non nominava tre script della #510 né i workflow, `ARCHITETTURA.md` si fermava ad ADR-0126, `scripts/README.md` diceva «five skills». `autore-documenti` è dichiarato nel corpo di 9 PR su 14 (#512 #515 #516 #517 #518 #520 #521 #522 #524), non in #507 #508 #523 #525 #526, con 0 deroghe; i registri `.claude/.uso-*.jsonl` sono in `.gitignore` e muoiono con il container, quindi nessuna prova resta. La causa per cui il blocco della riga «Catena:» non fermava niente: il messaggio di avvio del thread, con la nota del coordinatore e la catena, è nella trascrizione una riga `type: "user"` con `isMeta: true`, non un prompt inviato, e UserPromptSubmit non scatta; il registro resta vuoto e `git push --dry-run` passava con «nessuna catena scritta nelle istruzioni». Dalla #510 il cancello non ha mai potuto fermare un thread avviato così. Ora `decidi_cancello` usa il registro, poi la trascrizione (solo testo dei messaggi utente, `isMeta` compresi, mai `tool_result` né `isSidechain`). Il secondo pezzo è `documentazione_allineata.py`: agente → `AGENTS.md`, script di primo livello e workflow → `docs/INDEX.md`, script di un hook → `GUIDA-CONFIGURAZIONE-CLAUDE.md`, ADR tramite `validate_docs.indice_adr()`. In CI sulle PR boccia l'elemento nuovo non citato; `--debito --check` tiene il resto sotto un tetto che scende. Prova retroattiva: #510 15 elementi scoperti (12 agenti e i tre script), rossa; #512 0, verde; #515 2 (`sincronizzatore-giocato`, `sincronia-giocato.yml`), rossa. Debito da 127 su main 076a74d1 (109 script, 13 agenti, 4 workflow, 1 hook, 0 ADR) a 106, tutti script vecchi; tetto da 127 a 106. Per gli script la scelta è stata tenere `docs/INDEX.md` come indice di quelli nuovi e lasciare i vecchi al cricchetto; l'alternativa, misurare contro il registro generato `docs/tools/README.md`, avrebbe dato debito 18 subito ma non avrebbe preso i tre script della #510, che il registro cita in automatico dal manifest. Poi Jfs ha scelto sulla card l'opzione B, «CI più routine settimanale», attivata in modo smart e con il costo misurato. La A da sola non bastava: vede gli elementi nuovi non citati, non un documento che resta indietro, e `ARCHITETTURA.md` era ferma ad ADR-0126 mentre entravano 22 ADR senza che nessuna PR aggiungesse un elemento da citare lì. `--attiva --json` gira in circa 0,35 s nella routine del lunedì «Audit settimanale PR e decisioni», che c'era già; solo se `attiva` è vero la routine chiede al coordinatore un thread «Aggiornare la documentazione» con `Catena: autore-documenti` e la lista `lavoro`. Regole: (a) debito oltre il tetto, (b) agente, workflow o hook scoperto, (c) ARCHITETTURA indietro di 3 ADR o di uno con più di 14 giorni, (d) indice fermo da 30 giorni mentre entrano elementi del suo tipo. Sul ramo dà false; su main 076a74d1, con il tetto a 106, true per (a), (b) e (c), e il lavoro elencato per (b) è quello fatto in questa PR (13 agenti, 4 workflow, l'hook). Il costo di un'attivazione grossa, misurato su questa PR: 174.239 token di sottoagente, 45 chiamate, 6 min 19 s.
 - **Trovato nel repo:** `scripts/instradamento_agenti.py` · `scripts/documentazione_allineata.py` · `scripts/tests/test_documentazione_allineata.py` · `scripts/tests/test_instradamento_agenti.py` · `plans/debito-documentazione.json` · `/mnt/project-files/agenti-2026-11-20/GUIDA-COORDINATORE.md` · `/mnt/project-files/documentazione-automatica-2026-11-27/AUDIT.md`
 - **Solo qui:** nessuna sessione programmata nuova e nessun workflow nuovo (`milestone.yml` di ADR-0152 arriva con la #528); il costo di un'attivazione piccola non è misurato; in un clone shallow (d) non giudica gli hook; (c) guarda solo il numero di ADR più alto citato, quindi §14.1 la spegne pur citando sei ADR su 22; il cancello controlla che un elemento sia citato, non che la descrizione sia buona; la correzione della catena è provata su una sola trascrizione reale; in CI non ci sono agenti, il messaggio rosso dice al thread di chiamare `autore-documenti`; i 106 script vecchi restano debito; ADR-0151 (custode della memoria) e ADR-0152 (`milestone.yml`, che leggerà `--debito --json`) sono in thread paralleli e i numeri 0150-0152 non sono prenotati in `plans/adr-prenotati.json`; voce rinumerata da MS-0236 a MS-0237 dopo il merge della #527
+
 ### MS-0238 · 2026-11-27 · La memoria del progetto ha uno specchio e un custode
 
 - **Data:** 2026-11-27
@@ -2697,6 +2719,7 @@ repo scritto con altre parole.
 - **Testo:** Jfs ha chiesto il 27/11 se l'agente `piattaforma` scatta da solo quando una milestone è raggiunta. Audit: le cinque milestone (v1.1.0…v1.5.0, tutte aperte) esistono solo su GitHub, con i criteri in prosa nella descrizione e in uno specchio della roadmap fuori dal repo; nessuno script li misura; l'agente parte solo se il messaggio contiene parole come «rilascio» o «roadmap» (`PAROLE_AGENTE` in `scripts/instradamento_agenti.py`); le dieci PR unite dal 25/11 (#516-#526) non hanno milestone. Scartato un hook: gira solo in una sessione, non vede un merge fatto fuori né un criterio che diventa vero senza merge, e non apre un altro thread. Scelta: registro versionato `plans/milestone.json`, rilevatore `scripts/milestone_pronte.py`, workflow `.github/workflows/milestone.yml` su push a main e lunedì 06:35 UTC. Il segnale arriva alla routine «Audit settimanale PR e decisioni» (lunedì 08:47 ora di Roma), che lancia `--pronte` e chiede al coordinatore un thread `piattaforma` → `sviluppatore` → `autore-documenti` per ogni versione pronta; la scelta è su card a Jfs (routine del lunedì consigliata, controllo giornaliero, solo hook). Esito del 27/11: nessuna milestone pronta; v1.1.0 ferma su `readme-adr` (README 123 ADR, sul disco 145), `fatto-guide` (conferma del DM), `fatto-adr-stato` (ADR-0119, 0120, 0121 «proposta»). Misura: 2,6 s, `--check --solo-integrita` 0,06 s; test raccolti 3.579 → 3.605. Catena: `piattaforma` (audit e criteri di promozione), `sviluppatore` (script, test, workflow), `autore-documenti`; la voce del manifest l'ha incollata il thread.
 - **Trovato nel repo:** `plans/milestone.json` · `scripts/milestone_pronte.py` · `scripts/tests/test_milestone_pronte.py` · `.github/workflows/milestone.yml` · `plans/adr/ADR-0152-la-milestone-pronta-si-misura-su-main.md` · `docs/how-to/RILASCIO.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` P12
 - **Solo qui:** il numero ADR-0152 non è in `plans/adr-prenotati.json` (0150 della #519, 0151 del thread del custode della memoria, nessuno su main): va dichiarato nella PR. Il prompt della routine del lunedì lo cambia il coordinatore dopo il sì di Jfs, fuori dal repo. Quali ADR in quale milestone l'ha dedotto `piattaforma` dalle PR assegnate. Le regex sui passi di `ci.yml` dipendono dal nome del passo; `comando` gira con `shlex` senza shell. Misure da costruire per i criteri `dm`: il numero di ADR del README in `validate_docs`, un `--check` con soglia in `misura_plugin_regole.py`, il test di `render_map_svg` senza `--strict`, il campo «del tavolo» nelle decisioni; «documentazione completa» potrà usare `documentazione_allineata.py --debito --json` (ADR-0153) quando sarà su main. Criteri di stable proposti da `piattaforma`: 14 giorni, 10 run su main, zero falsi allarmi, determinismo, idempotenza, mutazione, durata sotto 2 minuti; poi `issues: write` e una issue per versione. Il paragrafo «Roadmap» di `.claude/agents/piattaforma.md` va aggiornato da chi tocca `.claude/`. `impronte.py --confronta` è rosso su main il 27/11 (suggest_encounter, derive_statblocks, validate_modules), prima di questa PR. Il commento di `milestone.yml` dice «routine delle 06:47» in UTC: con l'ora solare 08:47 a Roma sono le 07:47 UTC, il workflow resta comunque prima. Il numero MS va rinumerato da chi entra dopo.
+
 ### MS-0240 · 2026-11-27 · L'instradamento degli agenti misurato su messaggi veri fa peggio di una costante
 
 - **Data:** 2026-11-27
@@ -2708,6 +2731,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `plans/instradamento/agenti-oro.json` · `scripts/eval_metriche.py` · `scripts/instradamento_agenti.py` · `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` · `plans/adr/ADR-0154-l-instradamento-degli-agenti-si-misura-su-messaggi-veri.md` · `plans/adr/ADR-0037-stdlib-only-e-le-sue-eccezioni.md` · `requirements-dev.txt`
 - **Fuori dal repo:** `/mnt/project-files/agenti-eval-2026-11-27/AUDIT.md`
 - **Solo qui:** ADR-0154 non è prenotato in `plans/adr-prenotati.json` (il ramo non scrive su main); la voce era MS-0236, è diventata MS-0237 al riallineo con la #527 (2b1c4c4b) e MS-0240 al riallineo con la #528 (77748c5b); nel set d'oro i testi lunghi con un articolo incollato tengono solo la parte scritta da Jfs; le etichette le ha confermate Jfs su card il pomeriggio del 27/11 (D1 chiusa: cinque cambiate, «Sì grazie» tolto, 28 casi, tetto rimesso a test 3/17 e macro-F1 73/924; kappa dopo la conferma 0,91 ma non indipendente); al riallineo con #528 il cricchetto è scattato per custode-memoria (#529) e Jfs ha rietichettato il caso della memoria oltre il limite: tetto 4/17, 41/252; la scelta contro Keras e TensorFlow è del thread e non ha una riga fra le decisioni del DM; l'audit fuori dal repo dice ancora «stdlib» al suo §5; nessun modello di M3-bis è stato provato sulla 4050.
+
 ### MS-0241 · 2026-11-27 · Il fantino dorme nella stalla solo se è un PNG ancora lì
 
 - **Data:** 2026-11-27
@@ -2719,6 +2743,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2D-PALIO-MAPPE.md` · `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2D-PALIO-GIORNO2-PARTITI-CENA-SABOTAGGI.md` · `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/homebrew/PALIO-BOOKLET.hb.md`
 - **Fuori dal repo:** —
 - **Solo qui:** Restano aperti al DM, come in MS-0233: se il rapimento dei rivali e quello dei drow si escludono, e che cosa vuol dire «fantino di riserva» quando il fantino è un PG. Il custode del canone aggiunge tre punti, messi su card a Jfs: se il fantino non c'è i drow puntano solo al cavallo, e la F stampata si ignora (scelto da Jfs il 2026-11-27 alle 08:40 UTC, «Sì, solo il cavallo», applicato in MAPPE); chi corre e dove dorme la riserva se il fantino è fuggito o rapito dai rivali (scelto da Jfs il 2026-11-27 alle 08:40 UTC, «La riserva, come per i drow»: posta nuova in GIORNO2 §3.2, la riserva dorme nella stalla al posto del fantino). Con la riserva nella stalla la F resta e i drow puntano al cavallo o al fantino; «solo il cavallo» vale quando nella stalla non dorme nessun fantino.
+
 ### MS-0242 · 2026-11-27 · L'hook dei prompt tace sulle buste e i trigger non scattano sugli omonimi
 
 - **Data:** 2026-11-27
@@ -2729,6 +2754,7 @@ repo scritto con altre parole.
 - **Testo:** M2 del piano, due tecniche in due commit sopra main `4f713551`. Tecnica 1 (`32b48545`): `testo_di_lavoro()` in `instradamento_agenti.py` restituisce il testo su cui instradare, vuoto se il messaggio non chiede lavoro. Tace su un tocco di card («Chose "…" on the decision card», `<wake reason="decision-chosen">`), su `<relay>` e `<coordinator-relay>`, sulle notifiche di sistema e dei task, su «Another Claude session sent a message:», sui resoconti dei sottoagenti (almeno due segni su cinque: «Ho + participio» in testa, «Documentazione da aggiornare:», «niente commit/push», titoli, etichette in grassetto) e sui via libera di al più 12 parole con un assenso e nessun verbo di lavoro; di una busta `<wake>` legge solo i `<message trust="principal">`, e toglie il `<session-context>` del primo messaggio. Tecnica 2 (`7cee6d8d`): `OMONIMI` in `instradamento_skill.py`, per trigger una regex degli usi da togliere e una del contesto che spegne il trigger nel messaggio; l'estensione `.png` dei nomi di file non è una parola. I test sono stati scritti prima del codice: 8 rossi per la tecnica 1, 13 per la 2. Set d'oro, test n=17: esatti 4/17 prima e dopo, indulgenti 4/17, macro-F1 da 41/252 ≈ 0,163 a 58/315 ≈ 0,184, solo per la tecnica 2; la tecnica 1 sul set d'oro non muove niente perché il set tiene il testo nudo, non la busta che l'hook riceve. Dev: esatti 4/11 invariati. Tetto alzato a 58/315. Prompt veri del thread, 103, dalla trascrizione della sessione: suggerimenti su main 57, sul ramo 1; tocchi sulle card 36/39 → 0/39, messaggi di Jfs 3/10 → 1/10, e quello rimasto è una richiesta vera di lavoro. `instradamento_skill.py --check` invariato, 17 omissioni su 50 e 1 violazione. 116 test verdi su `test_instradamento_agenti`, `test_instradamento_skill`, `test_eval_metriche`.
 - **Trovato nel repo:** `scripts/instradamento_agenti.py` · `scripts/instradamento_skill.py` · `scripts/tests/test_instradamento_agenti.py` · `plans/instradamento/agenti-oro.json` · `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` M2 · `plans/adr/ADR-0154-l-instradamento-degli-agenti-si-misura-su-messaggi-veri.md` (emendamento «M2»)
 - **Solo qui:** la misura sui 103 prompt veri l'ha fatta il thread con uno script nello scratchpad, non nel repo, e non si riproduce da qui; proposta: un set di prompt grezzi, con le buste, raccolto con la raccolta settimanale, perché la tecnica 1 abbia un cricchetto. Gli errori che restano nel dev sono vocabolario che manca ai trigger («tattiche» per regolista, «immagini» e «pose» per art-director), non omonimi. Ogni `<relay>` del coordinatore ora tace anche quando apre lavoro; la riga «Catena:» scritta la legge ancora il cancello del push dalla trascrizione (ADR-0153). Le regex degli omonimi sono euristiche, con i falsi positivi possibili scritti nei commenti; «avventura», fra gli omonimi elencati da M1, non è trattata. Nata come MS-0241 su main `4f713551`, è diventata MS-0242 al riallineo su `faf84e6a`, dove la #532 ha preso MS-0241.
+
 ### MS-0243 · 2026-11-27 · Il custode chiude i buchi della #529: Bash, link, RISERVATI e il suo posto in AGENTS.md
 
 - **Data:** 2026-11-27
@@ -2752,6 +2778,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `scripts/raccogli_casi_agenti.py` · `scripts/tests/test_raccogli_casi_agenti.py` · `scripts/tools.manifest.json` · `docs/tools/` · `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` M2-bis · `plans/adr/ADR-0154-l-instradamento-degli-agenti-si-misura-su-messaggi-veri.md` (emendamento «raccolta settimanale e annotatore cieco»)
 - **Fuori dal repo:** `/mnt/project-files/instradamento-coda/` · `/mnt/project-files/agenti-eval-2026-11-27/GUIDA-AGENTI-E-CASCATE.md`
 - **Solo qui:** 24 su 27 sopravvaluta l'accordo: B ha etichettato prima della conferma di Jfs, e in parte le consigliate delle card di Jfs venivano da B. L'annotatore cieco è un agente Claude a cui si passano solo `CIECO-*.tsv` e la guida delle cascate: la cecità dipende dalla disciplina di chi lo lancia, nessun controllo la garantisce. Con n piccolo lo split per hash può sbilanciare dev e test. Il tetto di dieci casi per componente a settimana non è nel codice, lo tiene la routine. La routine del lunedì non chiama ancora lo script: lo chiederà il thread al coordinatore dopo il merge. I messaggi esportati vivono in `/mnt/project-files/instradamento-coda/`, mai nel repo. Il set conserva ancora il testo nudo e non la busta, quindi la tecnica 1 di M2 resta senza cricchetto. Dopo `applica` i numeri di `test_oro_del_repo_numeri_di_oggi` si aggiornano a mano. La scelta di Jfs del 27/11 non ha una riga nella tabella delle decisioni del piano. Il numero è il successivo a MS-0243 di main `21906369` (#533); se un'altra PR entra prima, si rinumera.
+
 ### MS-0245 · 2026-11-27 · Al Palio un solo rapimento del fantino a notte
 
 - **Data:** 2026-11-27
@@ -2776,6 +2803,7 @@ repo scritto con altre parole.
   Lo stesso giorno il DM ha chiuso la tecnica 4 (un solo nome proprio nuovo per box, `read-aloud-adulti.md` §1, regola 1) con la card «Chiudi senza cieco»: la regola resta com'è, senza prova, e non diventa caratteristica dello standard. Il campione di `cieco_versioni.py campione`, seme 20261127, 8 box per file da DEF-1 e DEF-2 di ARC-08 e da cinque file Lhesper di ARC-09, dà 24 box, 15 mai usati nel cieco A. Su quei 15 solo 3 reggono una versione con tre nomi propri nuovi e veri nel canone, e tutti e 3 aggiungono le stesse due torri di Hammerfist; negli altri i nomi sono già noti al tavolo o sono informazioni dietro una prova (Tiamat dietro la CD 23 di Harbek in `ARC08-DEF-1`:871, Razorfiend dietro Conoscenze CD 18), e inventarne non si può. La prima scelta sulla card era «Allargo ai file del Palio»: il campione lì, stesso seme e 5 box per file su sette file, ne dà 4, e la scelta è stata ritirata e sostituita dalla card che ha deciso. Nessun box del repo viola la regola, quindi un voto non avrebbe cambiato nessun testo. Riga in `plans/RICERCA-PROSA-PECULIARE-2026-11.md` §8.
 - **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md` · `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md` · `plans/esperimenti/prosa-cieco/ESITO-RITMO-2026-11-26.md` («Che cosa ha visto il DM») · `plans/RICERCA-PROSA-PECULIARE-2026-11.md`
 - **Solo qui:** non controllate la fedeltà con NLI e le ripetizioni con embedding, perché nel container mancano torch e sentence-transformers. Il numero MS va rinumerato al merge se altri thread aggiungono voci.
+
 ### MS-0247 · 2026-11-27 · I prompt media descrivono lo stile invece di nominare opere protette
 
 - **Data:** 2026-11-27
@@ -2812,6 +2840,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` · `07_il Portale Della Forgia Eterna/APPARATO-ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` · `07_il Portale Della Forgia Eterna/ERRATA-ARC07-35-Verification.md` · `07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/09-M7B-CORTILE.md` · `plans/adr/ADR-0156-il-giocato-sta-sul-ramo-di-gruppo-e-main-resta-rigiocabile.md`
 - **Fuori dal repo:** `/mnt/project-files/serata-2026-11-30/DOMANDE-AL-DM.md`
 - **Solo qui:** Il fast-play C.3 contro CA 43 dà «fuggito» nel 99,9% dei casi secondo il conto del regolista, fatto nel thread e non nel repo: il problema è dichiarato e resta finché il DM non sceglie la regola (card nel thread). Jfs ha risposto il 27/11 alle sedici domande della serata; quelle che toccano main entrano con la marca `[CANONE — DM 2026-11-27, serata-30-11 n. N]`: la runa contro i draghi vale per un colpo solo e per quel colpo il dardo supera la RD/magia (5); con Balvar morto si sposta tutta la soglia, a metà dei pf (7); il «vinto sporco» dà metà dei PX del drago, 1.950 col Vecchio e 730 con l'Adulto (11); i 1.000 PX del ritorno vanno tutti alla Scena 2 di DEF-5 (13); il blocco «Il gruppo di oggi» di DEF-4 §8 A e la frase su Hella di DEF-5 lasciano il posto alla sola regola, un livello alla volta e D90 (14); alla prima paura il Vecchio si ferma entro 15 m (16). *Immagine speculare* si lancia al round 2 (card chiusa). La balestra «nel torrione ovest» di DEF-4 r.1121 era giocato e contraddiceva la risposta 1 (torre nord, sul ramo): ora la runa sta «su un'arma delle mura che sceglie il gruppo». Restano su main, residui di ADR-0156 non toccati: DEF-4 r.29 («Da dove riparte il gruppo di oggi»), il box «La vostra serata» e i «stasera» della regia, DEF-5 r.246 e r.313; e `campaign/REGISTRO-PX.md`, fermo al 2026-11-05 con una nota d'apparato, perché lo leggono `verifica_px.py` e i suoi test. Il cancello vuole la sequenza su main, quindi questa voce è MS-0249, dopo MS-0244-MS-0248 entrate su main con la #535, la #536, la #538, la #540 e la #545. L'ADR prende 0156 (0155 è del registro dei componenti) senza prenotazione in `plans/adr-prenotati.json`.
+
 ### MS-0250 · 2026-11-27 · Il contesto dei thread si compatta a 200.000 token
 
 - **Data:** 2026-11-27
@@ -2834,6 +2863,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `scripts/memoria_custode.py` · `scripts/tests/test_memoria_custode.py` · `plans/memoria-progetto/custode-memoria.md` · `plans/adr/ADR-0158-il-modello-parte-dal-minimo-misurato-e-il-contesto-si-misura.md` · `scripts/misura_contesto.py` · `scripts/scala_modelli.py` · `plans/contesto/tetto.json` · `.claude/agents/*.md` · `.claude/settings.json` · `scripts/claude-progetto.sh` · `docs/how-to/GUIDA-CONFIGURAZIONE-CLAUDE.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` · `scripts/README-automation.md` · `skills/rumblingstone-plans/SKILL.md`
 - **Fuori dal repo:** `/mnt/project-files/contesto-2026-11-27/` (`prove-agenti-per-modello.tsv`, `RISPARMIO-STIMATO.md`, `thread.tsv`, `thread-classi.tsv`)
 - **Solo qui:** i risparmi sono una stima su 89 thread e circa 74.200 chiamate (−2,44 miliardi di lettura su 13,84, 18%; scrittura −8%), con 5.500 token a chiamata per le skill doppie, mentre il commento di `claude-progetto.sh` ne misura 8.420; la stima della #546 diceva −22% per la sola compattazione e questa −15%, perché i modelli semplificati sono diversi. Il campione dei modelli è piccolo (da 8 a 44 esecuzioni) e la differenza fra 0,92 e 0,95 non è significativa. `scala_modelli.py` non cambia il modello: serve a misurare se la scala servirebbe. `misura_contesto.py` va promosso non prima di 14 giorni dal merge (2026-12-13 se il merge è del 29/11) con l'ok di Jfs. Lo stdout dei due hook di compattazione non è verificato dal vivo: ci si basa su https://code.claude.com/docs/en/hooks, e se Claude Code non lo inietta resta l'archiviazione senza il promemoria.
+
 ### MS-0252 · 2026-11-27 · I box di rimando del ramo del rifiuto seguono i Doni v4-bis
 
 - **Data:** 2026-11-27
@@ -2961,7 +2991,7 @@ repo scritto con altre parole.
 ### MS-0262 · 2026-12-01 · Il salto del Rubino vale come una notte e il Salto Fiammeggiante ha il suo foglio
 
 - **Data:** 2026-12-01
-- **PR:** —
+- **PR:** #558
 - **ADR:** ADR-0109 ADR-0146
 - **Temi:** arc07 arc08 salto rubino notte riposo livello 14 px bracieri salto-fiammeggiante diagonale tordek tre-quarti
 - **Origine:** riga del 2026-12-01 «Il salto del Rubino vale come una notte di sonno» in `plans/CHANGELOG.md`
@@ -3001,6 +3031,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** R-128 elencava il riscontro SRD come primo caso; `# canale: testing dal 2026-10-23` era l'unico commento di canale con data oltre a quello dei convertitori su 3.14.
 - **Fuori dal repo:** `/mnt/project-files/memoria-storica-coda/scrivere-il-piano-di-ripresa-unificato.md`
 - **Solo qui:** il numero segue MS-0263; si rinumera al merge se un'altra PR lo prende prima.
+
 ### MS-0265 · 2026-12-02 · La guida di riferimento al piano di ripresa
 
 - **Data:** 2026-12-02
@@ -3066,6 +3097,7 @@ repo scritto con altre parole.
 - **Testo:** `git rev-list --count HEAD..FETCH_HEAD` dà 15 e `FETCH_HEAD..HEAD` dà 1.255 (1.254 commit più un merge). I commit in più sono di gsamuele78. La PR di allineamento mette l'albero del tag sopra il `main` di EarlRagnar78: quello che lassù si perde sono i suoi 15 commit e lo stato attuale. Il job crea quindi `archivio/pre-allineamento` su EarlRagnar78 prima della prima PR e si ferma se non ci riesce.
 - **Verifica:** i due conteggi rifatti oggi con `git fetch`.
 - **Questioni aperte:** la card a Jfs va riaperta con il testo giusto; la configurazione dell'App resta di Jfs.
+
 ### MS-0270 · 2026-12-02 · Il cancello degli agenti chiede la riga «Nodo:»
 
 - **Data:** 2026-12-02
@@ -3196,6 +3228,7 @@ repo scritto con altre parole.
 - **Testo:** `piano_ripresa.py`, l'hook del Nodo e `piano.yml` stanno in unstable dal 2026-12-02, merge della #560. Il job `controlli` blocca già la PR: il periodo di prova conta i falsi allarmi e non tiene spento il controllo; l'interruttore è `PIANO_OFF`.
 - **Verifica:** `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale unstable. `gh run list --workflow piano.yml --branch main --limit 10` al 3/12 alle 07:35 UTC: nove corse verdi e una rossa, la manuale 47054628196 («Issues has been disabled in this repository», HTTP 410, in `piano_issue.sh`). Sulla #581 il controllo «Registro, README e nodo della PR» è rosso una volta, giustamente: la PR cambiava R-144 e dichiarava R-146.
 - **Questioni aperte:** la conta dei falsi allarmi parte oggi da zero e non ha ancora una misura mensile (R-114). Le issue disattivate rompono due passi di `piano.yml` finché Jfs non risponde alla card.
+
 ### MS-0281 · 2026-11-30 · Il lavoro rimasto dopo E2 ha un elenco solo
 
 - **Data:** 2026-11-30
@@ -3231,6 +3264,7 @@ repo scritto con altre parole.
 - **Testo:** la #519 proponeva ADR-0150 (didascalie in prosa per FLUX.2 klein) e la norma P1-P9. L'ADR chiedeva, per diventare «accettata», che le immagini nuove battessero quelle del 21/11. Il cieco del 3/12 dice il contrario. Sei fogli, tre tavole del Drappo (ritratto di Vanna, la Ruota, il Drappo) a semi 0 e 1, tre immagini per foglio: il prompt composto del 21/11, la didascalia A e la didascalia B del 25/11, con lo stesso FLUX.2 klein 4B, lo stesso T4, gli stessi semi e dimensioni e nessun metadato di prompt nei fogli. Voto del DM, sciolto con la chiave: Vanna seme 0 preferito il composto, scartata A; Vanna seme 1 preferito il composto, scartata A; Ruota seme 0 preferito il composto, scartata B; Ruota seme 1, Drappo seme 0 e Drappo seme 1 scartate tutte e tre. Le didascalie non sono mai state preferite; il composto lo è stato in tre fogli su tre decisi. Decisione: la #519 si chiude, ADR-0150 e P1-P9 non entrano nel repo, entra solo il fix dei pesi. Il fix: `PESI_VIETATI` in `scripts/comfyui_batch.py` nomina anche `klein-base-9b` e `klein_base_9b`, perché il [klein] base 9B gira sotto la FLUX Non-Commercial License come il 9B e il cancello non lo fermava. Il test `test_klein_base_9b_e_nei_pesi_vietati` fallisce senza la riga e passa con.
 - **Verifica:** cieco su sei fogli, vedi sopra; `python3 -m pytest scripts/tests/test_comfyui_batch.py -q` per il fix. Fonte della voce: `/mnt/project-files/memoria-storica-coda/cieco-didascalie-contro-prompt-composti-adr-0150.md`. Chiave in `/mnt/project-files/chiave-cieco-prompt-adr0150-2026-12-03/` (`chiave.json`), fogli in `/mnt/project-files/cieco-prompt-adr0150-2026-12-03/`.
 - **Questioni aperte:** il cieco ha un giudice, due semi, tre tavole e un modello: smentisce la condizione di ADR-0150, non prova che le didascalie siano peggiori in generale. Sulla Ruota seme 1 e sul Drappo nessuna variante regge: il difetto non è nella forma del prompt ma nella composizione che klein non tiene, e lì l'immagine guida di Gemini (MISURA-DICHIARATA del 27/11) resta la sola tecnica che ha funzionato, a costo di ricalcare. Il numero MS-0279 è provvisorio: le PR aperte potrebbero prenderlo, e chi unisce dopo rinumera.
+
 ### MS-0284 · 2026-12-03 · La D2 del Drappo si chiude con A: restano le Gemini
 
 - **Data:** 2026-12-03
@@ -3463,6 +3497,7 @@ repo scritto con altre parole.
 - **Questioni aperte:** il dono versato (DEF-4 r.3797-3798 e log della sessione 4 dicono sì, `campaign/state.md` r.380 no); requisito di attacco dei Bracieri con BAB +10 (Guerriero 4/Monaco 9) contro +11; Rihan, ex githzerai o umano della cella Zhentarim di Dauth; l'offerta di Varis contro il requisito della fede (sigillo); chi ha letto Xal'thor; Clock dell'Orbe e orologio della Chiave, un contatore o due; chi prende l'orologio in ARC-10, che non ha ancora un file. Le incongruenze fuori perimetro sono nel file di coda `memoria-storica-coda/Allineare la scheda della Corona allo stadio 3.md`.
 - **Trovato nel repo:** `PG/Artefatti/Artefatti-Pg/Tordek/_ARCHIVIO/duplicati-05-2026-12-03/` · `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md`
 - **Solo qui:** il confronto dei duplicati con la «Completa» (58 righe diverse per «Final», 843 per «copy 2») è stato fatto nel thread; il numero MS è provvisorio fino al merge della #618, che usa MS-0295 già occupato su main.
+
 ### MS-0303 · 2026-12-03 · R-154: `--stato` e `--ordine` nominano lo stesso prossimo nodo
 
 - **Data:** 2026-12-03
@@ -3521,6 +3556,7 @@ repo scritto con altre parole.
 - **Verifica:** 438 trascrizioni locali di questa sandbox. Prima della correzione dell'attribuzione la classifica era sovrastimata: `sveglia_coordinatore` 266.000 caratteri, tutti da `cat` del sorgente (ora fuori dai primi quindici), `verifica_px` da 162.000 a 58.000. Primi dieci corretti: `memoria_custode` 195.898, `fase1` 151.005, `coerenza_campagna` 123.482, `validate_docs` 77.002, `memoria_storica` 76.897, `sincronia_giocato` 66.695, `misura_craft` 60.571, `verifica_px` 58.150, `tools_manifest` 43.796, `gate_locale` 33.169. `memoria_custode cerca tetto` 14.069 → 3.344 caratteri; `coerenza_campagna fatti` 10.990 → 4.683. 153 test passati nei tre file di test; `tools_manifest.py --check` verde.
 - **Decisioni:** il tetto riguarda l'uscita in testo; dove un agente legge il JSON, il JSON resta intero. Nessun ADR nuovo: l'aggiornamento resta nell'ADR-0127.
 - **Questioni aperte:** lo split dei comandi è testuale e non un parser di shell; `xargs`, `find -exec` e `-m` non sono riconosciuti; una catena è attribuita intera al primo script. La misura viene da una sola sandbox, non da trascrizioni di tavolo. Senza tetto restano `fase1`, `validate_docs`, `sincronia_giocato` e `misura_craft` (lotto 3); R-117 resta `[ ]`. Il primo lotto è MS-0300 (PR #617, su main).
+
 ### MS-0308 · 2026-12-03 · R-152, secondo seguito: rami, card e registro dei giri, con una Action che controlla la sveglia
 
 - **Data:** 2026-12-03
@@ -3585,6 +3621,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `campaign/ai-media-prompts/` · `skills/REGISTRO-NORME-EDITORIALI.md` · `plans/PIANO-LEVEL-DESIGN-E-INQUADRATURA-SCENICA.md` D4
 - **Solo qui:** restano in vigore ADR-0015 §5 riga 93 («mai `by <nome>` né in the style of <artista vivente>»), `skills/rumblingstone-art-direction/SKILL.md` riga 70 e `skills/rumblingstone-mapmaking/references/stile-illustrazione-handout.md` riga 71, preesistenti a D4: non toccate, da decidere con Jfs se vanno allentate.
 - **Questioni aperte:** la prova a occhio che motivava D4 (resa dei prompt riscritti) cade con l'annullamento. Il numero MS è definitivo dopo il riallineo a main.
+
 ### MS-0313 · 2026-12-03 · ADR-0160 è superata in parte da ADR-0168
 
 - **Data:** 2026-12-03
@@ -3660,6 +3697,7 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest scripts/tests/test_piano_corse.py -q` (12 test: già riuscita, riuscita solo nella corsa corrente, fallita, riuscita ieri, lancio a mano, lunedì in un altro giorno, conteggio della misura, oggi escluso, uscite per `$GITHUB_OUTPUT`, API muta). La prova vera è zero giorni saltati nella misura dopo il merge.
 - **Decisioni:** nodo nuovo invece di riaprire R-119, chiuso in testing (scelta del coordinatore); quattro cron e non un ciclo di riprova dentro il job, perché il job scartato non parte affatto (nota del coordinatore 07:23); con l'API muta il turno fa girare i job: meglio una corsa in più che una saltata.
 - **Questioni aperte:** ADR-0149 dice ancora 06:30 per la sincronia: è il testo della decisione e non si riscrive. Due tentativi che si sovrappongono (uno in ritardo che parte mentre l'altro gira) passano entrambi il turno: la promozione gira due volte, senza danno, e la misura conta le doppie. Il lunedì la riconciliazione può partire alle 05:17. Se anche i quattro tentativi saltano, la segnalazione arriva il giorno dopo e il rilancio resta a mano. `sincronia-giocato.yml` ha un solo cron e nessun turno. Dopo la revisione di Sourcery: `turno` e l'apertura delle PR di promozione girano con `pipefail` (un errore non passa per riuscita, e il turno salterebbe i tentativi seguenti); un ramo di promozione già spinto senza PR aperta si vede assegnare la PR; `promozioni` parte dopo `lunedi` nella stessa corsa, così il gruppo comune `piano-issue` non scarta un `lunedi` in coda con una promozione; le corse si leggono a pagine; la sincronia va a `23 6 * * 1`, prima di `milestone.yml` (06:35).
+
 ### MS-0319 · 2026-12-05 · R-155, primo seguito: ogni quanto guardare un kernel Kaggle
 
 - **Data:** 2026-12-05
@@ -3925,6 +3963,7 @@ repo scritto con altre parole.
 - **Testo:** il run ha superato Decisione, token della seconda App e checkout, poi `albero_allineato` è fallito: `git rm -r --cached .github` sull'indice temporaneo letto dal tag diceva che `.github/pull_request_template.md`, `ci.yml` e `piano.yml` avevano contenuto in indice diverso dal file e da HEAD, perché il working tree del runner è main e non il tag. Con `--force` la rimozione riesce; il test nuovo ricrea un checkout di main diverso dal tag e fallisce senza la correzione. `scrive` era false: nessuna scrittura su EarlRagnar78.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (48 test). Il nuovo run a secco su GitHub è ancora da fare.
 - **Questioni aperte:** dopo la correzione restano da vedere sul run vero i passi successivi (fetch della destinazione, PR, auto-merge); il nodo R-138 resta aperto fino a `behind_by` 0.
+
 ### MS-0339 · 2026-12-05 · R-032: la misura dei plugin ha un `--check` e il criterio della v1.2.0 è vero
 
 - **Data:** 2026-12-05
@@ -3985,7 +4024,7 @@ repo scritto con altre parole.
 - **Nodo:** R-179
 - **Temi:** incantesimi nomi lessico ufficiale arc08 salvatore abbathor giusto-potere grido-superiore domini verificatore residui
 - **Origine:** seguito di PR #543 e di MS-0255, che elencava questi nomi in «Solo qui»; scelte di Jfs su card del 29/11.
-- **Testo:** Jfs ha risposto sì a tutte e tre le domande. ARC-08: «Sì, ovunque in ARC-08». Salvatore: «Sì, con lo stesso livello». Abbathor: «Invisibilità e visione falsa», poi il 5/12 «Inganno: anti-individuazione, confusione» per il 3° e il 4°. In ARC-08 *Potere della Giustizia* diventa *Giusto Potere* (Righteous Might) in ARC08-01 r.508, 525 e 898, in ARC08-02 r.431, nell'handout ARC08-15 r.274 e nel libretto ARC08-18 r.164 (in minuscolo, come il contesto); *Urlo Superiore* diventa *Grido Superiore* (Shout, Greater) in ARC08-01 r.579 e ARC08-02 r.473. Correzione a MS-0255: il lessico ha «Grido superiore» (`lessico_it_35.tsv`), quindi la frase «che il lessico non ha» era sbagliata. In Salvatore: 0 livello, Ammaliare Animali → Ninna Nanna e Nota Dissonante → Frastornare; 2°, Luogo Silenzioso → Suono Dirompente; 3°, Leggere il Futuro → Chiaroudienza/Chiaroveggenza. Il regolista ha controllato che ognuno stia nella lista del bardo SRD a quel livello. In Abbathor gli slot di dominio (D) cambiano così: 2° allineamento imperscrutabile → invisibilità, 5° visione del vero → visione falsa, che sono gli incantesimi di 2° e 5° del dominio Inganno. Fin qui cambiano solo i nomi. Poi, su indicazione del coordinatore (i dubbi che una fonte SRD chiude si chiudono secondo ADR-0118, con la fonte, e si dichiarano), tre residui di sotto sono chiusi nella stessa PR. Carta di Harbek, ARC08-15 r.274: con *giusto potere* (SRD, Righteous Might: +8 For e +4 Cos di taglia, +4 all'armatura naturale, taglia Grande con −1 a CA e attacchi, RD 5/male, 10 dal 12° livello di incantatore) sulla base della scheda ARC08-02 (For 16, Cos 20, BAB +8, martello +2, CA 22, 12 DV, LI 12) i numeri diventano martello +16 (era +15), danni 2d6+9 (era 2d6+7: mancava il +2 dell'arma), CA 25 (era 23), +24 pf non temporanei (era +12), RD 10/male (era 6/male, valore che la SRD non ha), Combattere +16. *Grido superiore* in ARC08-01 r.579 e ARC08-02 r.473 ora dice il tiro salvezza (Tempra CD 20 parziale) e gli effetti SRD (10d6 sonori, stordito 1 round, assordato 4d6 round; il TS dimezza danni e sordità e annulla lo stordimento). Il Collezionista r.30 passa da «urlo superiore» a «grido superiore». Il glossario §6 punto 4 ora rimanda al lessico ufficiale (ADR-0110) invece dell'inglese corsivo.
+- **Testo:** Jfs ha risposto sì a tutte e tre le domande. ARC-08: «Sì, ovunque in ARC-08». Salvatore: «Sì, con lo stesso livello». Abbathor: «Invisibilità e visione falsa», poi il 5/12 «Inganno: anti-individuazione, confusione» per il 3° e il 4°. In ARC-08 *Potere della Giustizia* diventa *Giusto Potere* (Righteous Might) in ARC08-01 r.508, 525 e 898, in ARC08-02 r.431, nell'handout ARC08-15 r.274 e nel libretto ARC08-18 r.164 (in minuscolo, come il contesto); *Urlo Superiore* diventa *Grido Superiore* (Shout, Greater) in ARC08-01 r.579 e ARC08-02 r.473. Correzione a MS-0255: il lessico ha «Grido superiore» (`lessico_it_35.tsv`), quindi la frase «che il lessico non ha» era sbagliata. In Salvatore: 0 livello, Ammaliare Animali → Ninna Nanna e Nota Dissonante → Frastornare; 2°, Luogo Silenzioso → Suono Dirompente; 3°, Leggere il Futuro → Chiaroudienza/Chiaroveggenza. Il regolista ha controllato che ognuno stia nella lista del bardo SRD a quel livello. In Abbathor gli slot di dominio (D) cambiano così: 2° allineamento imperscrutabile → invisibilità, 5° visione del vero → visione falsa, che sono gli incantesimi di 2° e 5° del dominio Inganno. Fin qui cambiano solo i nomi. Poi, su indicazione del coordinatore (i dubbi che una fonte SRD chiude si chiudono secondo ADR-0118, con la fonte, e si dichiarano), tre residui di sotto sono chiusi nella stessa PR. Carta di Harbek, ARC08-15 r.274: con *giusto potere* (SRD, Righteous Might: +8 For e +4 Cos di taglia, +4 all'armatura naturale, taglia Grande con −1 a CA e attacchi, RD 5/male, 10 dal 12° livello di incantatore) sulla base della scheda ARC08-02 (For 16, Cos 20, BAB +8, martello +2, CA 22, 12 DV, LI 12) i numeri diventano martello +16 (era +15), danni 2d6+9 (era 2d6+7: mancava il +2 dell'arma), CA 25 (era 23), +24 pf non temporanei (era +12), RD 10/male (era 6/male, valore che la SRD non ha), Combattere +16. *[Corretto il 16/12 da MS-0455: la SRD 3.5, Righteous Might, dà For +4, Cos +2, armatura naturale +2 e RD 3/male che a 12° è 6/male, quindi +14/+9, 2d6+7, CA 23, +12 pf, RD 6/male; i numeri di questa riga usavano +8/+4.]* *Grido superiore* in ARC08-01 r.579 e ARC08-02 r.473 ora dice il tiro salvezza (Tempra CD 20 parziale) e gli effetti SRD (10d6 sonori, stordito 1 round, assordato 4d6 round; il TS dimezza danni e sordità e annulla lo stordimento). Il Collezionista r.30 passa da «urlo superiore» a «grido superiore». Il glossario §6 punto 4 ora rimanda al lessico ufficiale (ADR-0110) invece dell'inglese corsivo.
 - **Verifica:** `python3 scripts/verifica_scheda.py Bestiario 0*/ --json`, main 508971fe contro il ramo, 152 schede: non verificabili 343 → 337, `incantesimo.nome` 27 → 21, violazioni 3 → 3 (`numero.incantesimi.cd` 2, `numero.CA.sprovvista` 1, invariate). Il custode del canone non trova sessione giocata, `state.md` o handout consegnato con i vecchi nomi: ARC-08 e Salvatore non sono stati giocati. `coerenza_campagna` sui fatti di ARC-08: 0 contraddizioni.
 - **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` · `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` · `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md` · `Bestiario/villain/Salvatore/Salvatore.md` · `Bestiario/villain/abbathor-cleric11-cr11.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md` · `Bestiario/villain/Il_Collezionista_Rakshasa/Il_Collezionista_Rakshasa.md` · `campaign/GLOSSARIO-E-LOCALIZZAZIONE.md`
 - **Solo qui:** (1) gli slot di dominio di 3° e 4° di Abbathor, che erano animare morti e veleno, fuori dai domini Inganno e Male, sono chiusi dalla card del 5/12 nel Testo qui sopra. (2), (3) e (4), cioè la RD 6/male di Harbek, il tiro salvezza di *grido superiore*, «urlo superiore» del Collezionista e il glossario §6, sono chiusi nel Testo qui sopra. Per Harbek restano due ipotesi dichiarate del regolista: la CA 25 suppone che armatura e scudo ingranditi tengano lo stesso bonus (la SRD non lo dice), e LI 12 viene dalla scheda, perché la progressione del Sacerdote delle Rune è fonte privata non verificata; con LI 10 la RD sarebbe 5/male e la durata 10 round. Anche (1) è chiuso: sulla card del 5/12 Jfs ha scelto «Inganno: anti-individuazione, confusione», quindi gli slot di dominio di Abbathor diventano *anti-individuazione* al 3° (era *animare morti*) e *confusione* al 4° (era *veleno*), r.41-42; tutti i suoi slot D ora sono del dominio Inganno. (5) I rami `campaign-group-rumblingstone` e `campaign-group-dm-gianfranco` hanno i vecchi nomi nelle copie, da propagare alla prossima sincronizzazione. (6) Restano i file elencati in MS-0255: Tempestas, Zin'thara, Ghaurush e gli altri.
@@ -4043,6 +4082,7 @@ repo scritto con altre parole.
 - **Decisioni:** si segue il riepilogo di GitHub sulla PR, che conta l'ultimo run per check; la chiave include l'app perché due app possono avere un check con lo stesso nome. Seguito delle 01:32 (coordinatore): una PR `dirty` non riceve mai il via (`mergeable_state` letto da `pulls/N`) e una CI di soli check `skipped` o `neutral` vale `SALTATI`, non verde; prima la sveglia proponeva il via alla #559, dirty.
 - **Seguito dei rilievi di Sourcery (02:42):** corretti quattro difetti, ciascuno con il suo test: un rilancio in coda senza `started_at` vince sui run finiti; elenchi di PR e check letti con `--paginate --slurp` (oltre 100 voci); la distanza si misura da `main` anche per una PR su un altro ramo; la sveglia accetta `{"rami": []}`. Non corretti, con il motivo: gli stati legacy dei commit (il repo usa solo check run di Actions); il via solo su `clean` (le PR `behind` si allineano al via, `blocked` qui è CI in corso); il cambio di testa durante il giro (la fotografia è un consiglio, il merge rilegge la testa); `--repo` esposto via MCP (il server è in sola lettura e usa le credenziali di chi lo lancia); `riavvia` su una PR dirty (il thread deve comunque unire main).
 - **Questioni aperte:** un rilancio che salta il job dopo un rosso conta come verde, come su GitHub.
+
 ### MS-0348 · 2026-12-05 · R-167: i prompt media in un albero per arco, con un indice generato
 
 - **Data:** 2026-12-05
@@ -4056,6 +4096,7 @@ repo scritto con altre parole.
 - **Verifica:** prima, su main 0a10f40f: 11 video tutti da 15-30 secondi contro i 3-10 di Omni, 0 note di musica con tempo, durata e «no vocals», ARC07 con 5 immagini mentre l'indice vecchio ne diceva 6. Dopo: `indice_prompt.py --check` esce 0 (24 file), `verifica_rimandi.py --check` 0 (649 file, 1811 rimandi, 0 violazioni), `tools_manifest` 172 conformi, debito di `documentazione_allineata.py` entro il tetto 106.
 - **Decisioni:** il registro invece di spostare i file letti dagli script; il front matter invece di un database; canale testing per lo strumento (promozione a stable dopo 14 giorni e 10 esecuzioni su main, con l'ok del DM).
 - **Questioni aperte:** nessun prompt di video o musica è stato eseguito su Gemini o sui motori aperti, quindi nessuno è `provato`. `07_…/homebrew/ARC07-BOOKLET-FASCICOLO-1-P1-P2.hb.md` r.32 cita ancora il vecchio percorso `08_ARC07…`: è un file generato, si rigenera.
+
 ### MS-0349 · 2026-12-05 · R-170: le citazioni rientrate sotto un elenco non stampano più il segno `>`
 
 - **Data:** 2026-12-05
@@ -4151,6 +4192,7 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa (225 test). Sul giro delle 05:53 del 6/12: 16 thread senza nodo dichiarati, 2 con un nodo suggerito (R-015, R-051) e 14 da proporre come nodi nuovi. `--check-nodi` sul registro reale esce 0, perché nessuna riga dei giri ha ancora il campo.
 - **Decisioni:** la sveglia suggerisce e non scrive nel piano: collegare un thread a un nodo, o aprirne uno, resta una PR sul piano. La soglia 0,45 è tarata sul giro di oggi e non su una storia. Il controllo morde dal secondo giro scritto con la versione nuova; fino ad allora esce 0.
 - **Questioni aperte:** il passo `--check-nodi $C/giri.jsonl` va aggiunto a `CONTROLLO-PROGRAMMATO.md` dopo la sveglia (testo preparato, non scritto). I 14 nodi nuovi da proporre aspettano la scelta di Jfs su quali thread meritano un nodo. La misura delle 05:30 (13 senza nodo, 4 proposte) è di prima della verifica: tre collegamenti venivano da righe Origine che citavano un altro thread, e la correzione li toglie; quella delle 05:53 (16, 2 proposte) è la versione unita, e il piano le riporta tutte e due.
+
 ### MS-0356 · 2026-12-06 · R-010: il canale di ogni pacchetto Python sta nel registro, e un cancello lo confronta col piano
 
 - **Data:** 2026-12-06
@@ -4191,6 +4233,7 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+
 ### MS-0359 · 2026-12-05 · R-007 lotto A: la catena composta a strati e il cancello che legge il diff
 
 - **Data:** 2026-12-05
@@ -4229,6 +4272,7 @@ repo scritto con altre parole.
 - **Decisioni:** opzione D (campo sul nodo, criterio derivato) contro lo stato di prima, l'assegnazione di PR e issue, un campo di GitHub Projects sincronizzato dal piano e la generazione di `milestone.json` dal piano. Ondata H in v1.5.0; A e B in v1.5.0; C, F ed E (campagna) `continuo`; G e I `continuo`, che è la consigliata e la card non ha risposta; ondata D e lotti di regole per titolo, le regole in v1.2.0. Le PR non si assegnano alle milestone: il legame PR→nodo resta «Nodo:» e «Chiude:». Il criterio non è su v1.1.0, rilasciata.
 - **Verifica:** 151 nodi tutti col campo: 113 `continuo`, 2 su v1.1.0, 7 su v1.2.0, 1 su v1.3.0, 1 su v1.4.0, 27 su v1.5.0. `--milestone --stati`: avanzamento 0/2, 0/7, 0/1, 0/1, 6/27 (22,2%); criteri veri 13/13, 6/12, 5/14, 3/11, 3/15. Criteri falsi su v1.2.0..v1.5.0 da 2, 5, 4, 8 a 3, 6, 5, 9 (ognuno guadagna `nodi-fatti`). `piano_ripresa.py --check` esce 0; `--milestone --stati --check` esce 1 per due eccezioni.
 - **Questioni aperte:** la card su G e I `continuo` non ha risposta (se cambia, una riga per nodo). R-031 e R-036 restano aperti su v1.1.0, già rilasciata: vanno spostati alla milestone dopo o chiusi, finché `--milestone --check` esce 1. Fuori da questo lavoro: il cruscotto del README con le percentuali per milestone (R-105) e la lettura di `--milestone` nel giro della sveglia (thread «Far avanzare il piano in automatico»); `--colloca` di R-139 non propone ancora la milestone ai nodi nuovi. La mappa nodo→milestone è un'ipotesi su lavoro che cambierà: si rivede dopo tre rilasci.
+
 ### MS-0362 · 2026-12-09 · R-187: il cancello del push ritrova la storia dal registro quando la trascrizione manca
 
 - **Data:** 2026-12-09
@@ -4988,6 +5032,7 @@ repo scritto con altre parole.
 - **Verifica:** `--check` dei tre estrattori a 0; test velocita, mdl, linguaggi e riferimento verdi (23).
 - **Esito del regolista a freddo:** non fatto: cambia una sola velocità, derivata da due voci del PRD, e nessuna scheda la usa.
 - **Questioni aperte:** per i linguaggi servono i nomi di scheda delle lingue (in italiano da Golarion o dal wiki), da fissare con Jfs se una scheda di quelle razze entra nel repo.
+
 ### MS-0421 · 2026-12-10 · R-139: `--colloca` dice dove entra una richiesta, in due modi: base (BM25 e Naive Bayes, stdlib) e completo (dieci voti standard, unstable)
 
 - **Data:** 2026-12-10
@@ -5105,6 +5150,7 @@ repo scritto con altre parole.
 - **Decisioni:** (1) solo il critico dell'SRD, nessun altro numero cambia. (2) Le pagine .html del modulo seguono i .md, perché ne ripetono il testo.
 - **Verifica:** `verifica_scheda.py` sulla cartella: 0 violazioni (prima 5); `validate_standalone.py` verde.
 - **Questioni aperte:** nessuna.
+
 ### MS-0428 · 2026-12-11 · R-139: l'hook di collocazione arriva ai thread già avviati, il registro ha chi lo committa e l'esito si scrive al Visto
 
 - **Data:** 2026-12-11
@@ -5367,7 +5413,515 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `verifica_scheda.py Bestiario --json` contro main (2baf91a4): non verificabili 100 → 97, violazioni 0 e 0, verificate sul libro 21 e 21. `test_colpo_del_monaco.py`: 4 passati, con tre prove a contrario (dado 1d10 al 7°, Forza +4 con For 16, pugni potenti +2 con l'amuleto +1); `test_danno*.py`: 66 passati.
 - **Questioni aperte:** il bonus di attacco della raffica (−1/−1 al 5°-8°, nessun malus dal 9°) non è controllato qui: Maewen ha ancora una voce `numero.attacco` («attacco 8, la regola dà 7»), da leggere a parte. Restano le armi che la tabella non ha (scudo, spuntone dello scudo, balista, tre righe senza nome).
 
-### MS-0447 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
+### MS-0447 · 2026-12-14 · Dependabot: il gruppo pip-settimanale, 11 aggiornamenti in una PR
+
+- **Data:** 2026-12-14
+- **PR:** #897
+- **ADR:** ADR-0099
+- **Nodo:** —
+- **Temi:** dependabot pip requirements pymupdf ruff scikit-learn aggiornamenti
+- **Origine:** coordinatore 14/12 06:12 UTC: via alla #897 da sola, con la riga di CHANGELOG e la voce storica; la #898 (convertitori-settimanale) solo dopo, con un via separato.
+- **Testo:** Dependabot ha aperto la #897 con un commit solo (a6b2660a) su tre file di requisiti. `requirements.txt`: pyyaml 6.0.3 → 6.0.4, markdown-it-py 4.2.0 → 4.3.0. `requirements-dev.txt`: pytest ≥9.1.1 → ≥9.2.0, pymupdf ≥1.28.2 → ≥2.2, tcod 21.2.1 → 21.2.5, numpy 2.5.3 → 2.5.5, scikit-learn 1.9.1 → 1.10.0, fonttools 4.66.1 → 4.69.1, scikit-image ≥0.25 → ≥0.26.0, ruff 0.16.9 → 0.17.7. `requirements-completo.txt`: spacy ≥3.8 → ≥3.8.21. Come per le #207-#212, la riga di CHANGELOG e questa voce si scrivono sul ramo di Dependabot prima del merge, perché il cancello le esige.
+- **Decisioni:** si fonde una alla volta, come ogni PR di Dependabot; la #898 aspetta il suo via.
+- **Misura:** CI della #897 verde sul commit a6b2660a (compreso «Test sulle versioni minime»), mergeable clean il 14/12 alle 06:10 UTC.
+- **Questioni aperte:** pymupdf passa di versione maggiore (1.x → 2.x) e ruff di minore (0.16 → 0.17, che può portare regole nuove): la CI verde li copre per quello che i test toccano, non per i convertitori usati a mano.
+
+### MS-0448 · 2026-12-14 · Dependabot: il gruppo convertitori-settimanale, e la riga «Nodo:» che il push di un umano rende obbligatoria
+
+- **Data:** 2026-12-14
+- **PR:** #898
+- **ADR:** ADR-0099
+- **Nodo:** —
+- **Temi:** dependabot pip convertitori requirements piano nodo actor corpo
+- **Origine:** coordinatore 14/12 06:33 UTC: via alla #898 dopo il merge della #897 (7e478777), con riallineo a main, riga di CHANGELOG, voce storica e riga «Nodo:» nel corpo.
+- **Testo:** Dependabot ha aperto la #898 con un commit solo (2273e51f) su `converters/pdf-to-md-engine/`: `requirements.txt` lxml ≥6.1.3 → ≥6.2.1; `ai_requirements.txt` transformers ≥5.24.1 → ≥5.27.0, spacy ≥3.8.18 → ≥3.8.21, ollama ≥0.6.3 → ≥0.6.5, scikit-learn ≥1.9.1 → ≥1.10.0. Sulla #897 il job «Registro, README e nodo della PR» è fallito dopo il push della riga di CHANGELOG: il passo «Il corpo dichiara il nodo» salta solo se `github.actor` è `dependabot[bot]`, e un push di un altro rende actor chi ha spinto. Il corpo di Dependabot non ha «Nodo:», quindi si aggiunge «Nodo: nessuno (aggiornamento di Dependabot, PI-3)» in fondo al corpo, prima del push. Sulla #897 il corpo era già al tetto di 65.536 caratteri e per fare posto si è tolto l'ultimo elenco dei commit (scikit-learn), già troncato da Dependabot.
+- **Decisioni:** il workflow non si tocca: allentare il cancello (per esempio guardare l'autore della PR invece dell'actor) è una scelta che chiede il sì di Jfs.
+- **Misura:** #897: job fallito alle 06:17, verde alle 06:18 dopo la modifica del corpo (evento edited), unita alle 06:33 in 7e478777. #898: CI verde sul commit di Dependabot 2273e51f prima del riallineo.
+- **Questioni aperte:** ogni PR di Dependabot che riceve la riga di CHANGELOG avrà lo stesso inciampo; chi la prende in carico aggiunge la riga «Nodo:» al corpo prima del push.
+
+### MS-0449 · 2026-12-16 · Set d'oro degli agenti: otto casi della W51, la misura scende di poco
+
+- **Data:** 2026-12-16
+- **PR:** #901
+- **ADR:** ADR-0154
+- **Nodo:** R-159
+- **Temi:** instradamento agenti, set d'oro, routine del lunedì
+- **Origine:** coordinatore 16/12 07:05: applicare `SCELTE-2026-W51.tsv` (otto casi, tutti «tieni»; il caso 1 manca perché Jfs non ha risposto). Card del 14/12, vedi MS del 14/12 nella coda.
+- **Testo:** `raccogli_casi_agenti.py applica` porta nel set otto casi (piattaforma 2, sviluppatore 2, autore-documenti 2, integratore-dm 1, nessuno 1), 0 tolti, tetto rimesso con l'hook invariato. Il set passa da 34 a 42 casi.
+- **Misura:** test prima/dopo: giusti 4/22 → 5/28, macro-F1 358/2145 → 1205/8568 (0,167 → 0,141); dev 4/12 → 4/14; tutto 8/34 → 9/42. Con n=28 sul test la differenza non è significativa: il limite della misura resta n.
+- **Questioni aperte:** il caso 1 della W51 resta in coda finché Jfs non risponde.
+
+### MS-0450 · 2026-12-09 · R-072: tre piani di mappe e script chiusi con la prova, AUTOMAZIONE-STATO-SESSIONI resta aperto
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0117
+- **Nodo:** R-072
+- **Temi:** chiusura piani render-mappe import-ultraclear audit-scripts automazione-stato-sessioni milestone-1.5.0
+- **Origine:** il coordinatore, 9/12, sul nodo R-072 dell'audit del 30/11.
+- **Testo:** PIANO-RENDER-MAPPE-FEDELTA-DETTAGLI, PIANO-IMPORT-ULTRACLEAR-ASCII-TO-JSON e PIANO-AUDIT-SCRIPTS-QUALITA-E-CONTRATTI passano a «✅ completo» in testa al piano, in INDEX (100%) e in CHANGELOG. I residui sono condizioni scritte, non lavoro aperto: i callout ancorati di RENDER aspettano «un caso vero» (Jfs, 13/11); il gancio `--json-report` di IMPORT è dell'editor visuale (PIANO-EDITOR-VISUALE-MAPPE, §8 ed E5); shellcheck bloccante e convertitori con i test di AUDIT sono criteri della milestone v1.5.0 (`shellcheck-bloccante`, `convertitori-test` in `plans/milestone.json`).
+- **Decisioni:** PIANO-AUTOMAZIONE-STATO-SESSIONI non si chiude: manca il collaudo di `dm.py session end` su una sessione vera, e l'ultima sessione sul ramo di gruppo è la 6 del 20/11, niente del 30/11. Il nodo R-072 resta `[ ]` con la nota «3 piani su 4». Le voci ⬜ del gancio e della migrazione in INDEX (IMPORT) sono passate a ✅ con la data, non cancellate.
+- **Verifica:** il 9/12 `render_map_svg.py --strict --tutti-i-master` esce 0; `validate_maps.py` dà 73 SVG in 10 cartelle e 47 master, tutti allineati; `tools_manifest.py --check` dà 176 tool conformi, 0 warning; pytest su `test_import_ultraclear.py`, `test_contratti_mappe.py` e `test_tools_manifest.py` 32 passati; `test_tools_manifest.py` e `test_determinism.py` 11 passati. Il «70/70 test» del 24/7 non si è potuto riprodurre come cifra e non è stato ripetuto come misura attuale.
+- **Questioni aperte:** AUTOMAZIONE-STATO-SESSIONI aspetta il collaudo di `session end`: Jfs il 10/12 ha scelto di farlo alla fine della prossima sessione giocata (la serata del 30/11 non ha un resoconto). In CI shellcheck resta non bloccante (`.github/workflows/ci.yml`, righe 79-81 e 970-972) fino alla 1.5.0. `validate_maps.py` non ha `--strict`: il controllo rigido sta in `render_map_svg.py`.
+
+### MS-0451 · 2026-12-09 · #695 entrata senza riga in changelog: Salto Fiammeggiante dopo l'atterraggio, poteri dei guanti sulla Cintura
+
+- **Data:** 2026-12-09
+- **PR:** #695
+- **ADR:** —
+- **Nodo:** R-147
+- **Temi:** tordek artefatti salto-fiammeggiante bracieri cintura guanti canone
+- **Origine:** audit del 7/12 del coordinatore: la #695 non aveva né riga in `plans/CHANGELOG.md` né voce qui (il corpo diceva `MS: MS-NNNN`).
+- **Testo:** La #695 è entrata il 6/12. Il foglio `05b` riscrive la sezione sul Salto Fiammeggiante e la carica, calcolata sul monaco di Tordek (Guerriero 4 / Monaco 8, Forza 20). Due scelte di Jfs: l'attacco viene dopo l'atterraggio, senza caduta; il Salto Fiammeggiante non entra in una carica (si carica con Attacco in Salto). Canone di Jfs del 6/12: i poteri dei Guanti dell'Ogre (+2 Forza) e le cariche dei Guanti della Devastazione stanno sulla Cintura, lo slot Mani resta ai Bracieri. Allineate le schede `05`, `00` e `02`.
+- **Verifica:** `conformita_statblocchi.py --cancello-numeri` senza scarti nuovi; calcoli riletti da un verificatore indipendente. Non verificati sul libro: testi di Attacco in Salto, Calcio Volante e Calcio Rotante; bonus di potenziamento dei Bracieri sui colpi; colonna del 13°.
+- **Questioni aperte:** le cariche si spendono alla conferma del critico (scheda `05`), la PCGen le dichiara prima del tiro; restano le conferme di Roberto e il ramo di gruppo con il sincronizzatore.
+
+### MS-0452 · 2026-12-09 · R-138: la milestone «pronta» non si dice su un clone senza tag
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0152
+- **Nodo:** R-138
+- **Temi:** milestone rilascio tag falso-positivo rilevatore
+- **Origine:** audit del 7/12 del coordinatore: `milestone_pronte.py --pronte` dà un falso positivo perché non guarda i tag.
+- **Testo:** `fatto-tag` è `git rev-parse refs/tags/vX.Y.Z`: in un clone senza tag è falso anche per una versione già uscita, e una milestone rilasciata risultava «pronta». Ora, se la radice è un repo git senza alcun tag, lo stato è «tag non letti», `--pronte` la esclude e scrive un avviso su stderr. Il caso era dedotto dal codice e non riprodotto: il workflow `milestone.yml` prende i tag (`fetch-tags`), e i suoi run del 7/12 sono verdi; il rischio è nella routine del lunedì o in un clone locale che lancia `--pronte` senza tag.
+- **Decisioni:** conservativo: un clone senza tag con una milestone davvero pronta non la segnala finché non prende i tag. Fuori da un repo git (le prove) il comportamento non cambia.
+- **Verifica:** 28 test di `test_milestone_pronte.py` passati, 2 nuovi.
+- **Questioni aperte:** se il falso positivo visto dall'audit era un altro (per esempio una versione con tag ma con il criterio `fatto-changelog` falso), va detto e si corregge qui. La milestone 1 (v1.1.0) su GitHub resta aperta: chiuderla è una scrittura su GitHub che aspetta il sì di Jfs.
+
+### MS-0453 · 2026-12-10 · R-082: il taglio del README in due passi
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0179, ADR-0123
+- **Nodo:** R-082
+- **Temi:** readme documentazione taglio cruscotto campagna diataxis
+- **Origine:** Jfs, card del 2026-12-09 «Sì, taglio in due passi»; via del coordinatore il 2026-12-10 dopo l'unione della #726 (R-081).
+- **Testo:** passo 1: il blocco generato `piano:inizio/fine` si sposta da `README.md` a `docs/reference/LAVORO-RIMASTO.md`; `piano_ripresa.py` ha la costante `CRUSCOTTO` e il suo link al piano è relativo alla nuova pagina (`../../plans/...`); i nomi dei modi (`--aggiorna-readme`, `--check-readme`) e il job «Blocco del README» di `piano.yml` restano, per non toccare hook e workflow. Passo 2: le schede dei personaggi e dei PNG vanno in `docs/reference/LA-CAMPAGNA.md`; la tabella degli archi, per scelta di Jfs su card (2026-12-10, «Sì, sposto gli archi e il controllo»), passa anch'essa in `docs/reference/LA-CAMPAGNA.md`, e `documentazione_allineata.py` cerca le cartelle d'arco anche lì (`INDICE_CARTELLE_EXTRA`, un test nuovo). Nel README, un rimando per ogni parte e uno alle milestone (`milestone_pronte.py`). Testo spostato com'era, nessuna riga cancellata.
+- **Verifica:** `misura_documentazione.py`: README da 304 a 228 righe (da 329 originali), 4 badge, link rotti 0, debito di struttura 105 su tetto 106; `validate_docs` (sorgenti, readme-fatti, readme-adr) verdi; 116 test di `piano_ripresa` e 12 di `misura_documentazione` passano; `piano_ripresa.py --check-readme` allineato. Tetto di `plans/misura-documentazione.json` abbassato a 228.
+- **Decisioni:** card sugli archi a Jfs, scelta «Sì, sposto gli archi e il controllo» (2026-12-10 08:35 UTC). Prima del cambio il debito saliva da 105 a 115, perché il controllo vuole il nome di ogni cartella d'arco nel README; ora legge anche la pagina che il README rimanda, e il debito resta 105.
+- **Questioni aperte:** il README (228 righe) non arriva alle circa 150 della card: la stima di 150-170 data a Jfs sulla card degli archi era sbagliata. Per scendere ancora servirebbe il taglio di «Cosa c'è dentro» e «Per iniziare», da portare a Jfs su card. Il job «Blocco del README» non è mai girato sul nuovo percorso: `git commit -a` prende il file già tracciato, ma la prova è il primo push su main dopo il merge. Lettore a freddo del 2026-12-10: «non passa» al primo giro. Corretti nel commit successivo: il percorso di una serata (una riga con `dm.py session next` e il Playbook §2), la definizione di milestone con il link a `plans/milestone.json`, i messaggi del job che nominavano «il blocco del README», il gergo Diátaxis in apertura delle due pagine. Restano fuori da questa PR: `plans/INDEX.md` riga 18 dice 140 punti e il cruscotto 158; in `LA-CAMPAGNA.md` Hella senza livelli e con il rinoceronte come compagno: corretti il 2026-12-10 dopo il messaggio di Jfs (viva nello state del gruppo `rumblingstone`, risorta il 2026-09-25; Ranger 1 / Druido 12; Durik è un cane rifatto Guardiano di pietra, il rinoceronte è la sua forma selvatica); resta da allineare `campaign/state.md` di `main`, che la dà ancora morta alle righe 20-27, 55-56 e 95 (compito del sincronizzatore, non toccato); PNG senza descrizione (Therysol, Lorana, Consiglio). Secondo giro (2026-12-10, testa 2707c63c): «non passa» per il percorso della serata; corretti nel commit successivo la checklist del Playbook §2 (rimandava a `campaign/sessions/ultima-sessione.md`, che non esiste, e a `state.md` §5 invece di §1), la riga della serata nel README con il link diretto a §2 e alla guida di setup, la definizione di milestone (una versione con criteri misurabili, con ADR-0177), il link alla pagina degli archi, la colonna «alla radice del repo» e la stringa del generatore (`--aggiorna-readme`). Fatti di Hella verificati contro il ramo del gruppo: giusti. Non corretti, fuori da questa PR: `dm.py session next` non ha un help suo (stampa quello di `session`); la data «Last updated: 2026-09-25» di `campaign/state.md` del ramo di gruppo è vecchia; Zeth in `LA-CAMPAGNA.md` («lich druido del Thornwaste») è da controllare contro lo state del gruppo. Il lettore non ha cronometrato i due minuti: sono un conto di clic. Terzo giro (testa d4b43db9): ancora «non passa», con rilievi più piccoli. Corretti: glossario di tre parole (punto, ondata, milestone) in `LAVORO-RIMASTO.md`, `--pronte` e il campo `Milestone:` nel README, il percorso delle schede nella §2 del Playbook. Zeth: nessuna discordanza reale, la pagina e la scheda `Bestiario/villain/Ghostlord/` dicono lo stesso (lich druido del Thornwaste) e lo state del gruppo parla della sua origine come Mastro Costruttore; aggiunta quella frase e il link alla scheda, senza card. Quarto giro chiesto da Jfs su card (2026-12-10 09:07 UTC), con correzione dei residui: la §2 del Playbook ha i link (state.md, sessions/, Bestiario/, coerenza, arco corrente); le etichette del diagramma non sono più troncate (`_corto` a 60 caratteri); `plans/INDEX.md` riga 18 ha 16 di 158 punti, 10%, con il rimando al cruscotto; i nomi degli archi in `LA-CAMPAGNA.md` sono link; `dm.py session --help` ha l'elenco delle azioni. «173 ADR» è giusto: la cartella ha 174 file `ADR-*.md`, ma uno è il modello `ADR-0000` che il cancello `readme-adr` esclude. Il quarto giro ha dato ancora «non passa»: il percorso della serata, degli ADR e delle milestone si trova in due o tre clic, i difetti erano tre frasi. Corretti nel commit successivo: il teaser di `session next` è per i giocatori (brief per il DM), `continuo` e `da-collocare` non sono l'assenza del campo ma due valori (ADR-0177), «pronta» è definita nel README (con `--pronte` vuoto vuol dire nessuna), la legenda dei colori e una sezione «Come si rigenera» in `LAVORO-RIMASTO.md`, i link alle schede in `LA-CAMPAGNA.md`, il conto dei minuti della §2. Non cambiato: `milestone_pronte.py --pronte` stampa niente quando non ce ne sono, perché lo leggono i workflow, una riga per versione. Quinto giro, chiesto da Jfs su card (2026-12-10 09:22 UTC): **passa**, nessun difetto bloccante (serata, ADR e milestone in due o tre clic; 116 link e anchor senza rotture). Facoltativo non fatto: una riga che dica che `session next` lavora sul ramo `campaign-group-<nome>` (su `main` risponde «gruppo configurato: (nessuno)»), e la definizione di `continuo` e `da-collocare` anche in `LAVORO-RIMASTO.md`. Restano fuori: la data «Last updated» dello state del ramo di gruppo. Ogni giro ha trovato difetti nuovi più piccoli: il criterio del lettore si chiude con il giudizio di Jfs, non con un quarto giro.
+
+### MS-0454 · 2026-12-09 · R-048 lotto 1: Fauci e il Signore della Guerra di Grimjaw, sei scelte chiuse
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0109
+- **Nodo:** R-048
+- **Temi:** inferred Fauci invisibilità sasso nebbia Grimjaw Signore della Guerra tiri salvezza punti abilità
+- **Origine:** sei card di Jfs del 9/12 (18:02-18:03 UTC), portate dal coordinatore nel thread «Chiudere gli INFERRED di altri archi e Fauci».
+- **Testo:** nessuno dei 23 INFERRED aperti aveva una risposta già data (cercato in memoria, memoria storica, coda, decisioni-schede, canone-tavolo). Jfs ha scelto la consigliata su tutte e sei: Fauci tiene la seconda invisibilità per dove Artemis non vede, come Tyrgarun; copre il sasso con l'Oscurità finché è invisibile e lo scopre dopo; coi PG protetti dall'acido tiene la nebbia e sposta il soffio su chi non lo è; in Sessione 2 non usa pergamene né pozioni; il Signore della Guerra dà 2 + Int punti abilità per livello (minimo 1, abilità del guerriero) e Tempra buona +3/+1/+1. I 13 marcatori diventano CANONE in ARC08-01, ARC08-02, ARC08-DEF-2 e Generale_Grimjaw. Lotto 2, sei card di Jfs sempre sulla consigliata: Ur-Vrax sta nella terza linea coi sacerdoti, la gemma all'occhio è solo aspetto, Vreek entra nella ritirata dei nani della Sessione 3, Xilthra risponde a Sonjak e sa della Corona e di Hella, il +2 ai TS di Re Thorek è la stessa runa della RI, Annientatore vale come Disruption dell'SRD; sulla card del martello Jfs ha scelto +2, Ritornante e Annientatore (+5 equivalenti, circa 50.300 mo, legale): Re Thorek passa da attacco +26 a +25 e da 1d8+12 a 1d8+11 (ARC08-01, ARC08-02, DEF-2 r.1162 e A.10, catalogo oggetti). Ur-Vrax non è una copia di Zog'tar (classe, scheda e era diverse). Altre sette card sulla consigliata: Dara non tira le prove di gruppo della Scena 4 (solo i quattro eroi); Sonjak sa solo il mandante e non chi guarda la stalla; la chierica sa che Hella cura solo se l'ha vista alla Tratta o alla Cena; il resto del tesoro di Regiarix sta nella tana sommersa; il grosso del tesoro di Lhesper nelle rovine e non è del drago; Azarr Kul non ha visto la Corona chiudere la mente di Thorik (scoperto alla prima magia fallita: testo scritto da me sul canone «non l'ha visto», da rileggere); il Ghostlord sa dei PG solo ciò che il lair gli mostra. Ultime quattro: Xal'thor passa a Zarim ciò che sa dei PG; Krusk entra all'Incontro 2A al cancello; il Collezionista è un mastermind manipolatore da rakshasa: colleziona ciò che gli allieta il piano e chi lo serve (anime, talenti, persone rare), con tattiche subdole e diaboliche, mai frontali (parole di Jfs, nessuna opzione le rispecchiava; ispirazione generica del collezionista di esseri rari, nessun elemento di opere protette); i due martelli restano due armi distinte, Antenati +3 di Thorek e Avi +2 di Borin (la card «stessa arma» è superata dal chiarimento). Booklet del Palio rigenerato con `dm.py booklet --format hb`.
+- **Verifica:** `inventory_inferred.py --check`: 4 aperti, baseline da 30 a 0. Grimjaw: 14 punti dal Guerriero 11 con Int 8 più 3 della classe, 17 gradi, quanti ne spende la scheda (Intimidire 14, Cavalcare 3); nessun numero di scheda cambia.
+- **Fuori dal repo:** `/mnt/project-files/r048-inferred-2026-12-09/SCELTE-DA-PORTARE-A-JFS.md`
+- **Questioni aperte:** nessun INFERRED aperto nel perimetro di R-048. Da verificare: Annientatore come Disruption (costo equivalente +2) contro il «+3 ritornante» del martello di ThorekIl 16/12 Jfs ha chiuso su card anche le due domande dei prestigi arrivate da R-244: Abbathor incontrò un barbazu (patto dell'avidità), Vreek uccise un rivale aspirante nel sonno. Numero MS provvisorio, si rinumera al merge.
+
+### MS-0455 · 2026-12-15 · Schede dei pregen di ARC-08: la carta di Harbek era più grande degli slot, e le schede giocatore non avevano l'equipaggiamento
+
+- **Data:** 2026-12-15
+- **PR:** —
+- **ADR:** ADR-0118 ADR-0126
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 harbek nala dara incantesimi slot equipaggiamento punto eroe carta
+- **Origine:** Jfs 15/12 («mi sembra che manchino gli incantesimi per giorno e magari altre cose»); la riga del 15/12 in `plans/CHANGELOG.md`.
+- **Testo:** Le schede giocatore di ARC08-02 §3 non hanno mai avuto incantesimi al giorno né equipaggiamento (verificato sulla prima versione del 2/7); i conti stavano nelle carte dei poteri di ARC08-15 e negli statblock di ARC08-01. La carta di Harbek era rimasta al dominio Guerra dopo la scelta del 19/11 (Arma Magica, Arma Spirituale, Potere Divino e Colpo Infuocato marcati come dominio, Comunione, nessun Santuario né Muro di Pietra) e aveva Cura Moderate ×3, Gravi ×2 e Critiche ×2: 8, 7 e 6 incantesimi su 7, 6 e 5 slot. Corretti con Protezione e Terra. Potere Divino: BAB 12 e For +6 dall'SRD (d20srd.org, Divine Power): +20/+15/+10, non +21/+16. Giusto Potere: For +4 e Cos +2 di taglia (SRD): +14 e 2d6+7, +12 pf. Handout di Harbek +14 → +13 (martello senza Arma Focalizzata). Furtivo di Nala nella carta +3d6 → +1d6 (canone del 19/11). Borin: Tempra +15 e Riflessi +5 (Guerriero 10 + Difensore Nanico 3, Cos 20), Postura Difensiva Tempra +17. Aggiunti: righe Equipaggiamento in ARC08-02 §3 e negli handout, incantesimi al giorno e CD di Harbek e Nala, incantesimi di Dara.
+- **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §3 · `ARC08-01-GUIDA-DM.md` §8 · `plans/PIANO-RIPRESA-ORCHESTRATA.md` R-264.
+- **Misura:** incantesimi oltre gli slot nella carta di Harbek, 3 → 0; schede giocatore senza riga Equipaggiamento, 6 → 0.
+- **Questioni aperte:** tabella del bardo di Nala (3.5 dà 3/4/4/2, la tabella PF1e del repo darebbe 5/5/3), livello d'incantatore di Dara (SRD: metà del ranger = 4; PF1e: 5 con 2/2), TS di Harbek e Nala (dipendono dalle tabelle private di Sacerdote delle Rune e Spia Maestra), CA e riduzione del danno di Giusto Potere (la carta dice 10/male, l'SRD 6/male a 12°), Tiro Multiplo a +15 non riscontrato, DMC di Yrsa 32 contro 30 calcolato dall'agente (da ricontrollare: l'agente ha dimenticato bonus di oggetti nei TS di Yrsa). Il rapporto del regolista ha sbagliato i TS di Yrsa (ignorava il mantello +3 e Volontà di Ferro): non si fida di quello senza ricalcolo.
+
+### MS-0456 · 2026-12-16 · R-264: Potere Divino e Giusto Potere valgono insieme al gesto, e MS-0343 è corretta sui numeri SRD
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 giusto-potere potere-divino libretto gesto srd
+- **Origine:** Jfs sulle card del 16/12 («Potere Divino di Harbek: lanciarlo costa il gesto del round?», «La regola del gesto vale per ogni incantesimo di 3° o più?»), dopo il giro playtester sui sei PDF stampati.
+- **Testo:** Il libretto ARC08-18 §5 dice che *potere divino* e *giusto potere* valgono per il round in cui si lanciano «insieme al gesto Combattere». Jfs aveva scelto prima la regola generale dal 3° (lanciarli è il gesto Incantesimo); sulla card del 16/12, che rimetteva la domanda dopo una premessa mia sbagliata sul libretto, ha scelto «Insieme al gesto (come il libretto)». Le carte e l'introduzione di ARC08-15 tornano a quel testo (#900 e #903 avevano la regola del gesto). MS-0343 dava Giusto Potere a +16/+11, 2d6+9, +24 pf, RD 10/male: la SRD 3.5 (Righteous Might) dà For +4, Cos +2, armatura naturale +2 e RD 3/male che a 12° diventa 6/male, quindi +14/+9, 2d6+7, CA 23, +12 pf, RD 6/male. La riga di MS-0343 porta una nota di correzione; il criterio di R-179 era già stato invertito.
+- **Decisioni:** vale il testo del libretto (insieme al gesto Combattere); la regola del gesto dal 3° scritta nelle carte il 16/12 mattina è superata dalla card delle 11:09.
+- **Verifica:** `grep -c "in quel round non fai Combattere"` nell'handout = 0; `grep -c "10/male"` = 0.
+- **Questioni aperte:** TS di Dara e BAB di Nala restano su card (classi non SRD).
+
+### MS-0457 · 2026-12-16 · Audit di ARC-08: mancano DEF-3 e DEF-4, e il cortile del 1372 non riprende quello del 372
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-265
+- **Temi:** arc08 hammerfist 372 1372 mappe def-3 def-4 coerenza-epoche
+- **Origine:** Jfs 16/12 (portare l'ARC-08 al livello delle AP, mappe coerenti fra il 372 e il 1372); la riga del 16/12 in `plans/CHANGELOG.md`.
+- **Testo:** `ARC08-DEF-3` e `ARC08-DEF-4` non esistono: le Sessioni 3 e 4 vivono nella Guida DM. Nelle mappe del 1372 la porta del 372 (Porta Interna) e la statua non stanno più sullo stesso asse (6 colonne, 9 m), «B2 è la torre nord del 372» sta a 57 m dalla statua mentre nel 372 la torre è a 10,5 m, e sette oggetti su otto del cortile del 372 non compaiono in nessun file del 1372. Nessuna decisione datata di Jfs conferma «B2 = torre del 372»: nella ZONE è `[INFERRED]`. I verificatori di mappe danno 0 errori e voto medio 97 ma non confrontano le epoche.
+- **Trovato nel repo:** `plans/esperimenti/arc08-def-2026-12-16/AUDIT-E-PIANO-ARC08.md` · `plans/esperimenti/a3-arc08/ZONE-HAMMERFIST-372-1372.md` · `08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md` · `07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md` (M7-B).
+- **Misura:** oggetti del cortile del 372 presenti nel 1372, 1 su 8; scarto porta-statua, 9 m.
+- **Questioni aperte:** card S1 (dove sta il nucleo del 372) e S2 (quali oggetti restano) a Jfs; S3 (dove stanno 3Y e 3Z rispetto a M7-E e M7-F) dopo la PR del thread sul fronte sotterraneo.
+
+### MS-0458 · 2026-12-16 · R-266: il confronto fra il cortile del 372 e quello del 1372 diventa una misura
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-266
+- **Temi:** arc08 hammerfist 372 1372 mappe verificatore sovrapposizione
+- **Origine:** Jfs 16/12 (mappe del 1372 coerenti col 372); la riga del 16/12 in `plans/CHANGELOG.md`.
+- **Testo:** `qualita_mappe.py` e `collaudo_mappe.py` giudicano ogni mappa da sola e non vedono che il cortile del 1372 non riprende quello del 372. Il nuovo verificatore legge le ancore di M7-B e le confronta con 2A e H3-1. Baseline di main: 1 oggetto su 8 presente, asse porta-statua a 6 colonne (9 m), torre nord a 38 colonne dalla statua invece di 7, atrio a 3 colonne e largo 4 invece di 2. Le tolleranze (asse 1 colonna, torre nord 4, atrio 2 e 1) sono proposte e aspettano Jfs. Il test sul corpus fissa gli id dei rilievi, non i numeri: si aggiorna con il lotto L2.
+- **Trovato nel repo:** `scripts/sovrapposizione_372_1372.py` · `plans/sovrapposizione-372-1372.json` · `scripts/tests/test_sovrapposizione_372_1372.py` · `.github/workflows/ci.yml`.
+- **Misura:** oggetti presenti 1/8; scarti 3/3.
+- **Questioni aperte:** le tolleranze e il passaggio da testing a stable (R-129).
+
+### MS-0459 · 2026-12-16 · R-274..R-285, il tavolo del DM: lo stato della scena è dato nostro, il resto si prende dalla community
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-274
+- **Temi:** tavolo-del-dm stato-scena dadi audio youtube foundry dungeon-revealer maptool
+- **Origine:** Jfs, 16/12 (caricare una mappa, salvare posizione, quota e iniziativa invece delle foto; dadi con modificatori semplici; audio con playlist ed effetti da eventi dei token; spunto da MapTool; riusare ciò che esiste).
+- **Testo:** Foundry resta il tavolo e le sue posizioni, quote, iniziativa e dadi non si riscrivono; il ripiego locale ha una pagina minimale (scelta A di Jfs). Owlbear 2.0 è un servizio ospitato (SDK MIT, app non autoospitabile) e non è un ripiego. Dungeon Revealer (ISC, attivo) non ha tracker, quota né iniziativa documentati: prova A+B solo in testing e dopo A stabile (R-281). MapTool (AGPL-3.0, Java) è spunto per l'interfaccia, non componente. L'unico pezzo scritto da noi è `stato_scena` con il suo verificatore (R-274), condiviso con il thread ARC-08; i numeri R-270..R-273 erano prenotati da ARC-08. YouTube: le Developer Policies letti il 16/12 vietano di scaricare, tenere offline e suonare da un lettore non visibile; NewPipe e yt-dlp non entrano nel repo. Perimetro di YouTube su card.
+- **Decisioni:** pagina minimale nostra; regola dei tipi dei modificatori spenta per difetto (somma in chiaro) e accesa dai dati del sistema; la semplicità si misura in passi contro Foundry, Fantasy Grounds e MapTool, con Fantasy Grounds ancora non letto.
+- **Verifica:** `piano_ripresa.py --check` integro a 217 punti; `validate_docs.py --sorgenti` e `validate_prosa.py --documenti` verdi sulla ricerca.
+- **Questioni aperte:** card su YouTube; il PRD del PF1e per la regola dei modificatori; la specifica Universal VTT; Fantasy Grounds e il formato dati di Dungeon Revealer non letti.
+
+### MS-0460 · 2026-12-16 · ARC-08 DEF-2: le analisi esterne verificate e il fronte sotterraneo dalle gallerie di Zeth
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-286
+- **Temi:** arc08 hammerfist def-2 gallerie-zeth mina railroad nani-al-cuore camera-di-mina
+- **Origine:** richiesta di Jfs del 15/12 («analizza e integra correggendo gli errori nell'ARC-08 per eliminare il railroad»), le sue card del 15 e 16/12, e la riga del 16/12 in `plans/CHANGELOG.md`.
+- **Testo:** Le quattro analisi esterne sono dati, non canone, e sono state confrontate col repo riga per riga (`/mnt/project-files/arc08-analisi-esterne-2026-12-15/VERIFICA-ANALISI.md`). Il report definitivo era corretto nei difetti (90 nani contro 82 all'incrocio, commento HTML su Grimjaw, capitano al posto di Grimjaw, Dara, default del flashback, «colpo a segno» contro RD e RI, battente ovest) anche se citava file con nomi sbagliati; le altre tre analisi poggiavano su un modulo che non è il nostro («il Salto del Rubino» come luogo, Re Thrain, Ugar, un secondo contatore di Punti Difesa). Si è salvata l'idea di una mina sotto le torri, riscritta con le gallerie di Zeth del 372 DR e con il Morale della rocca come unico contatore. In `ARC08-DEF-2` Scena 5 è entrato il fronte sotterraneo: i guastatori vengono da una frattura sotto lo sfiato di drenaggio murato sul fianco nord-ovest; la rete è mista (tratti di Zeth e rami nanici scavati dopo il 372); la mina scatta nella notte del Giorno 2 e nessun esito è scritto prima dei dadi. L'ogre Frantumapietra passa da 77 a 80 pf (100 in ira) in `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md`.
+- **Decisioni:** D23-D27 del piano master (tabella `decisioni-dm`, eco del 15 e del 16/12); `[CANONE — DM 2026-12-15]` per «fronte sotterraneo» e «il +1 al morale per il drago ferito»; `[CANONE — DM 2026-12-16]` per le scelte sul fronte, per «posizione della camera di mina» e per «quanti nani al Cuore».
+- **Misura:** `ARC08-DEF-2` 2.846 → 3.428 righe; marche `[INFERRED —` 0 → 36 in DEF-2 e 0 in `ARC08-10`; `validate_modules.py` 0 errori prima e dopo; `conformita_statblocchi.py --master` 0 conti che non tornano prima e dopo; `coerenza_campagna.py fatti` su `08_La Battaglia Di Hammerfist` 0 contraddizioni prima e dopo, con 85 → 89 entità e 350 → 360 occorrenze.
+- **Questioni aperte:** il master resta alfa: manca il lettore a freddo sul testo definitivo e il voto cieco di Jfs sul box (ADR-0075, ADR-0093); le 36 marche aperte (la frattura, la scala dei livelli, i rimandi alle griglie); G1 e G2 delle griglie da rifare con R-268.
+- **Solo qui:** la scelta A su «posizione della camera di mina» (camera subito sotto le fondamenta, scala murata dalla cantina) e su «quanti nani al Cuore» (somma dei PFU del Registro, 90 solo massimo) è del 16/12 12:54 (ora di Roma), thread ARC-08; il criterio di R-286 sul testo fuori dallo storico perché «bocca nascosta» sta nei blocchi storici.
+
+### MS-0461 · 2026-12-16 · Specchietti degli artefatti: i tre quarti battono la metà, e tre risposte di Jfs
+
+- **Data:** 2026-12-16
+- **PR:** #902
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietti, Bracieri, salto obliquo, Durik, pegno del Topazio
+- **Origine:** quattro risposte di Jfs del 16/12 (08:05-08:07 UTC) alle card nate dal lettore a freddo dopo la #664.
+- **Testo:** il salto obliquo torna ai tre quarti (su = (punti − ⌈punti/4⌉) × 1,5 m, avanti = (punti + ⌊punti/2⌋) × 1,5 m; 7 punti: 7,5 m su, 15 m avanti), anche nel salto normale; supera la metà scelta il 5/12 in 05b, 05c e scheda 05. Durik distrutto è polvere, solo il Seme III lo richiama per 1 ora. Il pegno del Topazio vale per chi non è «fedele di Moradin». La Trinità dei Bracieri vale per chi la porta con Corona e Anello entro 9 m.
+- **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori; `validate_prosa` senza tic.
+- **Questioni aperte:** la card sul «click» di Durik (Collana r.99) non ha risposta.
+
+- **Questioni aperte:** «utilizzare congegni magici» e «utilizzare oggetti magici» sono entrambe in `sistemi/dnd35/dati/abilita.toml` (righe 17 e 24), lasciate così per non toccare `validate_prosa`. Dove il criterio si misura serve la cache: senza `riscontro_srd.py scarica` esce 1.
+
+### MS-0462 · 2026-12-01 · ARC-08 al 14° e Fauci di Palude drago Vecchio, GS 16
+
+- **Data:** 2026-12-01
+- **PR:** #559
+- **ADR:** ADR-0109 ADR-0146
+- **Temi:** arc08 arc09 fauci drago-nero vecchio gs16 wbl tesoro livello-14 livello-15 el apl diagonale 05b gemme classi lotta deflagrazione coerenza-residui px
+- **Origine:** riga del 2026-12-01 «ARC-08 al 14° e Fauci di Palude versione A» in `plans/CHANGELOG.md`
+- **Testo:** Scelte di Jfs del 1/12 su card. Con 1 punto la diagonale del Salto Fiammeggiante (`05b`) non si muove; superata il 16/12 dalla regola dell'obliquo di MS-0461, che al riallineo vince in `05b`. Dopo la battaglia per Thorik, Tordek e Artemis il 15° viene al primo riposo; Hella no. Il WBL di `ARC08-13` si misura sul 14° (DMG: 13° 110.000 mo, 14° 150.000, 15° 200.000 per PG); la versione al 13° resta fra i marcatori storici. La Guida agli Scontri (3B e 4A) ha una riga «Controllo EL (solo verifica, non dichiarato)» con APL 14 e tetto 18, perché l'EL non è ancora marcato. Fauci passa da adulto avanzato (GS 15) a Vecchio pieno (GS 16), con CA 36 e 40 solo con armatura magica: soffio 16d4, RI 22, tattiche fuori portata. Motivo del Boost log: il gruppo fa circa 55 danni a round e ha Bane e Dragondoom, e con la fuga a 112 pf la scheda vecchia arrivava alla soglia in 3 round. EL 16 contro APL 14 (+2), sotto il tetto 18. La scheda fino al 2026-11-30 sta nei blocchi storici di `ARC08-01`, `ARC08-02` e del Bestiario; `ERRATA-ARC08-35-Verification.md` §2 ha quella ancora precedente al corredo (CA 28). Classi dei PG al 14°/15°, scelte da Jfs su card il 2026-12-05 e marcate `[CANONE]` in `ARC08-01`, `ARC08-02` e nella Guida agli Scontri: Thorik guerriero 14, Hella ranger 1 / druida 13, Tordek guerriero 4 / monaco 10, Artemis warlock 14. Ne seguono i numeri. La Lotta di Thorik è +19 (attacco base +14, FOR 20 da `PG/schede/thorik.yaml`): la presa di Fauci riesce 83 volte su 100 (erano 86), la fuga 21 su 100 (erano 18) e 31 con lo *Scosso* (erano 26), e i totali di danno sono circa 120 e circa 145 (stretta 19 invece di 20). La Lotta di Tordek ingrandito è +25 (attacco base +11); la CD del Pugno stordente è 17 + mod. di Sag. La Deflagrazione di Artemis è 6d6: la tabella del warlock (`sistemi/dnd35/dati/invocazioni.toml`) dà 6d6 dall'11° al 13° e 7d6 al 14°, meno 1d6 per il Dono del 2026-09-25 (scelta di Jfs del 9/12, MS-0365, che su main dà 5d6 al 13°); senza il Dono 7d6. Fino al riallineo del 16/12 questa PR scriveva 7d6, contando un dado in più al 13°. Pelle coriacea di Hella resta a +5, tetto raggiunto dal 12° livello. PX di Hammerfist (Jfs 2026-12-06, a parole sulla card): al −1000 i PG sono al 13°, nel presente al 14°, il livello passa durante il salto del Rubino; i PE del 3B e della Sessione 4 si ricalcolano a GS costante con il fattore 14/13×2^(−1/2) della tabella 2-6 del DMG: 2.600 → 1.980, 4.600 → 3.504, totale 5.484 (1.371 per PG); il passaggio al 15° di Thorik, Tordek e Artemis non cambia. Talenti di Thorik al 14° e 15°: Jfs li lascia da confermare (card del 2026-12-06).
+- **Verifica:** box read-aloud 602 → 600 con `misura_craft --box` (residui 21; tolte due note di verifica in blockquote), 607 → 605 dopo il riallineo del 16/12 (residui 22); attesa del 2C in `STATO-E-ORDINE` aggiornata; catalogo a 391 voci, `validate_bestiario` ok; il cancello dei numeri non dà scarti nuovi; il gate pre-push è verde tranne «Plans discipline», che questa voce e la riga del CHANGELOG chiudono. Con le classi al 14°: tolti due `[INFERRED]` sui numeri di Artemis e Thorik, baseline 33.
+- **Questioni aperte:** (1) `ARC08-DEF-2`, Giorno 3: EL circa 16,3 contro il tetto 16 dei pregen. Deciso da Jfs il 2026-12-01 (card «Come riporto il Giorno 3 del DEF-2 sotto il tetto?», opzione C): si lascia EL 16,3, eccezione al tetto voluta dal DM. (2) La ricchezza in ingresso dei PG non è nel repo: `ARC08-13` §2 resta `[INFERRED]` a 60-80.000 per PG. (3) Gemme di Re Thorek: 30.000 per PG (A), 50.000 (B) o la terza opzione (C), da scegliere. (4) La fuga di Fauci: deciso da Jfs il 2026-12-01 (card «A quanti pf fugge Fauci?», opzione A), 112 pf, un terzo dei 337 della versione A; `state.md` sul ramo di gruppo dice ancora «sotto 50 pf» e va corretto lì. (5) ARC-09 assume APL 13 e ingresso al 13°, ma il gruppo ci arriva al 14° e poi al 15°: il WBL di `09_…/Arco-Post-Hammerfist-TESORO-WBL-AUDIT.md` §1.2 è da rifare dal suo autore. Il 15° del WBL non è verificato sul libro. (6) Residuo di coerenza dichiarato in `plans/coerenza-residui.json` per Tordek (`classi`): `ARC07-DEF-1` (Terros) è prima del salto del Rubino e lo ha monaco 9, ed è giusto così; la riga si toglie quando il rilevatore distingue gli archi.
+- **Trovato nel repo:** `Bestiario/villain/Fauci_di_Palude.md` · `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` · `08_La Battaglia Di Hammerfist/ARC08-13-TESORO-WBL-AUDIT.md` · `08_La Battaglia Di Hammerfist/ERRATA-ARC08-35-Verification.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` · `scripts/monster_catalog.yaml`
+- **Fuori dal repo:** card di Jfs del 2026-12-01 («A · Vecchio pieno (GS 16)», «CA 40, solo armatura magica», «prendono il 15°?»)
+- **Solo qui:** rinumerata da MS-0263 a MS-0339, MS-0340, MS-0345 e infine MS-0462 ai riallinei con main del 2026-12-05, del 2026-12-06 e del 2026-12-16, dopo MS-0461. Al riallineo del 16/12 Fauci tiene la versione A (CA 36/40, RI 22) contro la CA 33/41 con *scudo* che main aveva in `ARC08-DEF-2`, e prende da main il CANONE del 9/12 sulla fuga sotto ~230, il morale del 15/12 e la Disintegrazione riscritta.
+
+### MS-0463 · 2026-12-17 · R-030: dm.py regole e la guardia sull'aiuto degli estrattori
+
+- **Data:** 2026-12-17
+- **PR:** #933
+- **ADR:** ADR-0099 ADR-0126
+- **Temi:** r-030 v1.2.0 fatto-guide dm-py regole estrattori verifica-scheda
+- **Origine:** riga del 2026-12-17 «R-030: `dm.py regole`» in `plans/CHANGELOG.md`
+- **Testo:** Il criterio `fatto-guide` della v1.2.0 chiede un comando dm.py per gli strumenti nuovi. Jfs ha scelto su card «Colma prima, poi confermo» (17/12 06:24 UTC). `dm.py regole` ha tre azioni (`verifica`, `estrai-classi`, `estrai-liste`) e inoltra gli argomenti agli script, che restano in `plans/esperimenti/` (ADR-0099). Senza azione elenca le azioni ed esce 2.
+- **Verifica:** test nuovo rosso prima del codice (6 falliti, 3 passati), poi verde; `pytest` sui test `dm_*` 42 passati; `tools_manifest.py --check` 183 conformi; `validate_docs.py --sorgenti` verde; `gate_locale.py --pre-push` 61 passi, 0 rossi.
+- **Questioni aperte:** gli estrattori veri non sono stati lanciati via dm.py perché riscrivono i dati; la suite pytest completa non è stata eseguita in locale. La conferma di `fatto-guide` è di Jfs.
+- **Trovato nel repo:** `scripts/dm.py` · `scripts/tests/test_dm_regole.py` · `scripts/tools.manifest.json` · `scripts/README-automation.md`
+- **Solo qui:** gli estrattori non hanno `--help`: passato come primo argomento è letto come percorso e ha riscritto `classi_manuali.toml` e `liste_incantesimi_dndtools.toml` a zero voci (ripristinati con git checkout, fuori dal diff). Per questo `dm.py regole estrai-* -h` stampa l'uso ed esce 2 senza lanciarli.
+
+### MS-0464 · 2026-12-17 · R-168: anche il 14B pareggia la linea di base e non la supera, il giudice resta fuori
+
+- **Data:** 2026-12-17
+- **PR:** #935
+- **ADR:** ADR-0174
+- **Nodo:** R-168
+- **Temi:** giudice automatico prosa, Qwen3-14B, Kaggle, linea di base spaCy, kappa, bias di posizione
+- **Origine:** card di Jfs del 15/12 «Rilancio adesso il 14B su Kaggle?», scelta «Rilancia ora» il 16/12; R-168 aspettava solo questa misura.
+- **Testo:** la v4 del kernel `rs-r168-giudice` era stata annullata in coda senza girare. La v5, identica (nf4, `device_map={"": 0}`), è partita il 16/12 alle 08:02 UTC ed è finita alle 17:07: carico 258 s, diretto 131, rubrica 177, fewshot 450, cot 4.413, cot5 27.278. Sul sottoinsieme qualità, diretto 0,661 [0,534; 0,769] κ 0,333; cot 0,661 con 35 pari su 59; cot5 0,644; rubrica 0,627; fewshot 0,576. Il diretto sceglie A nel 13,6% dei casi e la coerenza fra ordini è 0,271: il verdetto segue più la posizione che il testo.
+- **Decisioni:** ADR-0174 scarta anche il 14B; il nodo R-168 si chiude con esito negativo. Dal 4B al 14B l'accordo sale di 0,017 e il κ di 0,047: la taglia, nella stessa famiglia, non basta.
+- **Misura:** `misura.py` sui cinque jsonl, set sha256 `d97003cd…2dc4ca`; `tabella.py` rigenera `RISULTATI.md`.
+- **Questioni aperte:** le strade del punto 6 di ADR-0174 (giudice Claude via API, reward model) restano chiuse finché il DM non vota altre coppie.
+
+### MS-0465 · 2026-12-17 · R-030: fatto-guide della v1.2.0 confermato, estrattori rieseguiti
+
+- **Data:** 2026-12-17
+- **PR:** #936
+- **ADR:** ADR-0099 ADR-0126
+- **Temi:** r-030 v1.2.0 fatto-guide estrattori dndtools pcgen
+- **Origine:** riga del 2026-12-17 «R-030: `fatto-guide`» in `plans/CHANGELOG.md`
+- **Testo:** Su card Jfs ha scelto «a+b»: confermare la guida e rieseguire gli estrattori (17/12 15:18 UTC). Gli estrattori sono stati lanciati in modalità `--check`, senza scrivere, con le pagine scaricate in una cartella fuori dal repo (338 pagine di classi, 24 di incantesimi) e un clone di PCGen: i due file di dati risultano aggiornati.
+- **Verifica:** `estrai_classi.py PAGINE --pcgen CLONE --check` «classi_manuali.toml aggiornato»; `estrai_liste_dndtools.py PAGINE --check` «liste_incantesimi_dndtools.toml aggiornato»; `milestone_pronte.py` per la 1.2.0 resta con `nodi-fatti` da chiudere.
+- **Questioni aperte:** la scelta c (rendere i diagrammi con mmdc) non è stata presa; i diagrammi restano non resi.
+- **Trovato nel repo:** `plans/milestone.json`
+- **Solo qui:** il download delle pagine ha avuto un timeout su una pagina di classi (curl, 40 s) al primo giro e nessuno al secondo; github.com via curl dà 403 ma `git clone` funziona.
+
+### MS-0466 · 2026-12-17 · Specchietto della Collana: il click di Durik vuol dire «il bersaglio è sotto»
+
+- **Data:** 2026-12-17
+- **PR:** #940
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietti, Collana, Durik, percezione tellurica
+- **Origine:** scelta di Jfs del 17/12 sulla card del click di Durik, opzione consigliata, riferita dal coordinatore.
+- **Testo:** nello specchietto della Collana di Hella (r.99) il click di Durik è scritto «Durik ti avvisa con un click: il bersaglio è sotto». Chiude la quinta e ultima card nata dal lettore a freddo dopo la #664.
+- **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori.
+- **Questioni aperte:** nessuna su questo punto.
+
+### MS-0467 · 2026-12-16 · R-264: Nala ha BAB +9, la Spia Maestra è lo Spymaster del Complete Adventurer
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 nala spia-maestra bab spymaster
+- **Origine:** Jfs sulle card del 16/12 («Ricalcolo dalle classi») e alle 15:03 («devi usare i siti web per controllare quelle classi di prestigio»).
+- **Testo:** La Spia Maestra di Nala è lo Spymaster del *Complete Adventurer* p. 76 (variante a 7 livelli, dnd.arkalseif.info, controllato il 16/12): al 4° livello dà BAB +3, Tempra +1, Riflessi +4, Volontà +1, furtivo +1d6 dal 3°. Con Bardo 8 (+6) il BAB è +9, non +8: stocco +14/+9, Lotta +11, Combattere +14. I tiri salvezza +7/+14/+9 erano già giusti con quei numeri. L'altra tabella (realmshelps.net, Spymaster a 10 livelli di *Song and Silence*) dà Volontà +4 e furtivo dal 1°: non è quella della scheda.
+- **Decisioni:** vale la variante del *Complete Adventurer* p. 76; ARC08-01, -02, -15, -18, DEF-1 e DEF-2 allineati.
+- **Verifica:** `grep` di «+13» accanto a Nala nei file ARC08 senza risultati; test del simulatore 11/11, `validate_bestiario` ok.
+- **Questioni aperte:** Mountain Warrior e le capacità del Cragtop Archer sono risolte il 18/12 (vedi sotto); Mountain Skin è del 5° livello e Dara ne ha quattro.
+- **Dara, 17/12:** card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?», Jfs sceglie **Cragtop Archer**. Classe di prestigio di Races of Stone (5 livelli; al 4° BAB +4, Tempra +4, Riflessi +1, Volontà +1, realmshelps.net); non dà Nemico Prescelto, i +6/+4/+2 restano canone del 25/11. Con ranger 8° dell'SRD (BAB +8, Tempra +6, Riflessi +6, Volontà +2) e Cos 18, Des 18, Sag 14: BAB +12, Tempra +14, Riflessi +11, Volontà +5 (erano +11, +12/+14/+9). Ogni bonus d'attacco di Dara +1 (arco +20/+15/+10, Lotta +15). Il simulatore degli scontri epici usava ancora Nala +13/+8: rifatto con Nala +14/+9 e Dara nuova, esiti e righe di ARC08-DEF-2 aggiornati (es. Borin con Dara: Gorthak fugge 88 → 84 su cento). Sul ramo di gruppo: #938.
+- **Dara, 18/12:** Jfs sulle due card (consigliate): il Cragtop Archer chiede Mountain Warrior (Sopravvivenza 5 gradi, BAB +3), Dara lo prende al posto di Schivare (CA 21 → 20, contatto 14); capacità del 4° livello applicate (Scalatrice Abile, Vista Lontana −1 per incremento, Colpo dall'Alto +2 danni da posizione più alta, Tiro ad Arco, Tiro all'Orizzonte; Mountain Warrior +1 a colpire da posizione più alta). Nel simulatore Dara spara dalla torre: Gorthak fugge meno spesso (Borin con Dara 84 → 62 su cento, a 0 pf 16 → 38). Sul gruppo: #941, MS-0473.
+
+### MS-0468 · 2026-12-18 · R-287: il fregio del margine esterno dei booklet e il carattere misurato contro gli AP
+
+- **Data:** 2026-12-18
+- **PR:** #942
+- **ADR:** ADR-0184
+- **Nodo:** R-287
+- **Temi:** booklet, impaginazione, fregio, carattere, leggibilità, AP, tema typst
+- **Origine:** richiesta di Jfs del 18/12 06:13-06:17 («il carattere scelto è leggibile […] misurandolo con gli AP Paizo e Wizards», fregio delle pagine destre degli AP «applicarlo con uno stile nostro, misurando»).
+- **Testo:** negli AP il fregio c'è ma è di due tipi. Paizo (Burnt Offerings): linguetta piena d'angolo, 31 × 45 pt, senza testo, un colore per sezione del libro, solo sulle pagine destre; il nome della sezione sta nella testatina. Wizards (Red Hand of Doom): etichetta ruotata «PART I / THE WITCHWOOD» a un quinto dell'altezza, su tutte le pagine. Nessuno dei due ha il numero del capitolo nella linguetta. Il nostro tema (`fregio-margine`) fa una linguetta nel margine con titolo del volume ruotato e numero del capitolo in arabe; `fregio=destra|entrambe|nessuno`. Il carattere (EB Garamond) resta: x 4,2 pt contro 3,12 e 3,96, interlinea 1,27 contro 1,33 e 1,10, 61 caratteri per riga contro 65 e 61, contrasto 14,5 contro 20,8 e 16,4.
+- **Misura:** `misura_fregio.py --base main --check` esce 0 su volume ARC07 (303 = 303 pagine) e serata (152 = 152), testo orizzontale identico; `misura_stampa` stessi numeri di main (0 sotto 7 pt, 0 fuori margine). PDF/UA-1 e PDF/A-2a restano validi.
+- **Questioni aperte:** Jfs ha scelto il 18/12 su card «solo destre» (il default, come Paizo); resta aperto il nome in linguetta; se il fregio aiuti a ritrovarsi lo dice il DM alla cieca (R-169), non lo script. Fonti non aperte per la rete chiusa: testo di Legge e Bigelow 2011, WCAG 2.1 SC 1.4.3, Bringhurst di prima mano.
+
+### MS-0469 · 2026-12-18 · R-289: una tabella che sta in una colonna non si spezza fra due colonne
+
+- **Data:** 2026-12-18
+- **PR:** #945
+- **ADR:** ADR-0185
+- **Nodo:** R-289
+- **Temi:** booklet, impaginazione, tabelle, colonne, tema typst, voto cieco
+- **Origine:** Jfs, voto cieco del 18/12 sul fascicolo R-169: coppia 1 («la tabella chi sgancia su 2 colonne invece che 1») e coppia 24 («tabella su due colonne invece che su una»).
+- **Testo:** la causa era che una tabella in colonna era un blocco spezzabile e finiva metà in una colonna e metà nell'altra. Jfs ha scelto su card (18/12 15:17) «a tutta pagina se sono larghe»: da tre colonne in su la tabella scavalca; a due colonne, se in colonna è più alta di 12 cm e a tutta pagina ci sta, scavalca. Un blocco non spezzabile era stato provato e tolto: al Giardino di Sale e Calce p. 37 usciva dalla pagina.
+- **Misura:** volume dell'arco 07: 303 pagine prima e dopo, 34 pagine rifatte, `misura_stampa` sotto i tetti; il test `test_tabella_colonna.py` fallisce con il tema di main e passa con il nuovo.
+- **Questioni aperte:** la tabella più alta di 20 cm a tutta pagina si spezza ancora; Jfs deve rivedere le pagine rifatte; le tabelle di due colonne basse possono ancora spezzarsi fra colonne.
+
+### MS-0470 · 2026-12-18 · R-222: nove manuali di dndtools in 404, la seconda fonte è PCGen
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126
+- **Temi:** r-222 dndtools pcgen manuali incantesimi non-raggiungibili fiendish-codex
+- **Origine:** riga del 2026-12-18 «R-222» in `plans/CHANGELOG.md`
+- **Testo:** Le nove pagine `spellsca`, `cadv`, `cc`, `cdiv`, `cmage`, `cscou`, `cwar`, `fc1`, `fc2` rispondono ancora 404 e non sono nella sitemap (al primo giro tre davano errore di rete o 522, al secondo tutte 404). PCGen ha gli incantesimi di sette libri e del Fiendish Codex II; nessun file per il Fiendish Codex I.
+- **Verifica:** nomi degli incantesimi con lista di classe o dominio nei file `*_spells.lst` di PCGen, senza le righe `.MOD`, confrontati con le tre liste dei dati: Complete Arcane 99, Adventurer 70, Champion 52, Divine 131, Mage 160, Scoundrel 28, Warrior 8, Fiendish Codex II 18; 0 senza lista. `estrai_liste_dndtools.py --check` «aggiornato»; `pytest test_liste_dndtools.py` 14 passati.
+- **Questioni aperte:** Fiendish Codex I (`fc1`) non misurato da nessuna fonte; le classi dei nove libri non riscontrate; il confronto è per nome, non per livello.
+- **Trovato nel repo:** `plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py` · `scripts/tests/test_liste_dndtools.py` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il confronto è stato fatto con uno script temporaneo, non committato; la prima versione contava anche le righe `.MOD` e le invocazioni di Complete Arcane come «mancanti» (420 su 567), un falso allarme: le invocazioni non hanno liste di classe.
+
+### MS-0471 · 2026-12-18 · R-221, primo lotto: le manovre dei Tome of Battle per nome
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 manovre tome-of-battle dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa (residui dichiarati da ADR-0126 il 2026-12-10); riga del 2026-12-18 in `plans/CHANGELOG.md`.
+- **Testo:** il file `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 204 manovre in 9 discipline, con nome, disciplina, tipo e livello. 200 voci hanno due fonti concordi (le pagine di srd.dndtools.org e `tob_abilities.lst` di PCGen), 4 ne hanno una sola (due coppie di probabile stesso nome: Absolute Steel / Absolute Steel Stance, e War Leader's Charge sotto Tiger Claw per dndtools e White Raven per PCGen) e lo dichiarano nel campo `fonti`. Per disciplina: Desert Wind 27, Devoted Spirit 26, Stone Dragon 24, Tiger Claw 24, Diamond Mind 22, Iron Heart 21, Shadow Hand 21, Setting Sun 20, White Raven 19. Una voce è esclusa perché le fonti discordano: Bloodletting Strike (Shadow Hand), Boost di 5° livello per dndtools, Strike di 5° per PCGen. Il file ha solo nomi e numeri, nessuna descrizione: le fonti non sono OGL.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 10 passati, rosso prima con 10 errori per file mancante. `sistemi.py --check` 0 problemi. `misura_plugin_regole.py --check` esce 0 e non cambia (3.5: 791/791 giuste, PF1e: 1059/1059). `verifica_scheda.py Bestiario --json`: 129 schede, 0 violazioni, 97 non verificabili, 21 verificate sul libro, identico prima e dopo.
+- **Questioni aperte:** R-221 resta aperto e il criterio non è spuntato: il test copre solo le manovre. Mancano truename (l'elenco dei nomi non è nelle pagine dndtools lette), patto, magia delle ombre, incarnum, poteri psionici per nome, le manovre per classe (livello di accesso, numero di conosciute e pronte) e le varianti «Novice». La discordanza su Bloodletting Strike si risolve solo con il libro. Nessuna regola del verificatore legge ancora il file: finché non lo legge, il Bestiario non cambia.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0471 è libero su main e su questo ramo (il controllo di sequenza lo esige), ma è già preso sui rami `origin/claude/r225-booklet-livello-notte-alba-1213-2` (0471-0474) e `origin/campaign-group-rumblingstone` (0471-0473). Chi fa il merge per secondo deve rinumerare la propria voce, e con essa i riferimenti nella riga del CHANGELOG e nel piano.
+- **Correzione (2026-12-18, lotto 2):** i conti iniziali (219 voci, 185 con due fonti, 34 con una) erano gonfiati da 15 voci false: l'estrattore tagliava come titolo di disciplina il primo termine di nomi che iniziano come una disciplina (Iron Guard's Glare, Shadow Garrote, Shadow Noose) e dei nomi che seguivano un titolo non letto. Rilievo di Codex sulla #948, verificato: ora l'estrattore tiene intero il nome se PCGen lo conosce. Conti corretti: 204 voci, 200 con due fonti, 4 con una, 1 discordanza.
+
+### MS-0472 · 2026-12-18 · R-221: la correzione del lotto 1, 204 manovre e non 219
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 manovre tome-of-battle estrattore codex regressione
+- **Origine:** riga del 2026-12-18 «R-221, correzione del lotto 1» in `plans/CHANGELOG.md`
+- **Testo:** Il rilievo di Codex sulla #948 (P2, arrivato dopo il merge) era vero: l'estrattore trattava come titolo di disciplina il primo termine di un nome che iniziava come una disciplina e produceva «Guard's Glare», «Garrote», «Noose», più voci doppie sotto la disciplina sbagliata (Martial Spirit e Vanguard Strike sotto Iron Heart). La regola nuova tiene intero il nome se siamo dentro un blocco già aperto e PCGen conosce il nome intero. I conti di MS-0471 erano gonfiati di 15 voci.
+- **Verifica:** `estrai_sottosistemi.py` rilanciato su cache: 204 voci, 200 con due fonti, 4 con una, 1 discordanza. Prova nuova rossa sul file dati vecchio e verde sul nuovo; `pytest test_sottosistemi_residui.py` 11 passati.
+- **Questioni aperte:** le 4 voci con una sola fonte sono due coppie di probabile stesso nome (Absolute Steel / Absolute Steel Stance; War Leader's Charge sotto Tiger Claw per dndtools e White Raven per PCGen): non si uniscono a mano senza il libro.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `scripts/tests/test_sottosistemi_residui.py`
+- **Solo qui:** il rapporto del regolista sul lotto 1 dava i conti sbagliati e non se ne è accorto; un controllo per nome contro PCGen sul file generato l'avrebbe visto. Lo stesso confronto vale per i lotti seguenti.
+
+### MS-0473 · 2026-12-05 · R-169: un misuratore automatico dei booklet esiste solo per la parte che si conta
+
+- **Data:** 2026-12-05
+- **PR:** #658
+- **ADR:** ADR-0187
+- **Nodo:** R-169
+- **Temi:** booklet impaginazione giudice vlm vedove orfane text-costs riempimento cieco typst
+- **Origine:** ADR-0187, scritto il 18/12 dopo la scelta di Jfs (la prima proposta in forma ADR sta in `RICERCA.md` §4, senza numero). Domanda di Jfs del 5/12: un misuratore dello standard editoriale dei booklet di stampa, come quello della prosa (R-168).
+- **Testo:** per la parte che si conta il repo ne ha già uno; per il giudizio (gerarchia, equilibrio, densità) esiste solo il metodo del giudice visione-linguaggio a coppie, e non si può ancora calibrare. I voti ciechi di Jfs sull'impaginazione, del 29/10, sono 8 coppie, e solo 4 hanno un esito netto: leggi-colore base 4, variante 0; interlinea 2 a 2. Con 8 coppie l'intervallo di Wilson di un giudice perfetto è 0,68-1 (8 su 8), quindi non si distingue da uno mediocre fortunato. Typst 0.15 ha `text.costs` a 100% per default, e `widow` e `orphan` a `0%` sono l'unico valore che le permette (documentazione di typst letta il 5/12): vedove e orfane sono quindi già impedite, e basta una guardia sul tema. Proposta: guardia su `text.costs`; giudice VLM in canale unstable con doppio ordine e maggioranza; prova a verità nota di 20 coppie (soglia 16 su 20) prima di chiedere tempo a Jfs; poi fascicolo cieco nuovo di almeno 40 coppie, e testing solo con limite basso di Wilson sopra 0,6.
+- **Verifica:** vedove e orfane 0 e 0 su SERATA v3 e VOLUME v1.4 dell'arco 07. Rilevatore provato su 8 PDF sintetici: con i costi di default 0 casi veri e 0 trovati; con `widow` e `orphan` a 0% 5 orfane e 12 vedove vere, tutte trovate, 0 falsi positivi (rifatto il 5/12 dalla copia nel repo). Riempimento della pagina: mediana 0,75 in tutti e due i booklet; pagine sotto il 40%: 20 su 180 (SERATA) e 45 su 291 (VOLUME). Trovati 37 segni `>` di blockquote non convertiti nei PDF (SERATA p. 12, VOLUME p. 37, 38 e 264), una sola pagina controllata a vista.
+- **Questioni aperte:** (1) Jfs ha scelto su card il 5/12 alle 12:03 UTC di votare il fascicolo cieco di 40 coppie dopo la prova a verità nota: la prova va fatta prima; (2) la guardia su `text.costs` non c'è; (3) `varianti_stampa.py` non sa fare una variante peggiorata di proposito, serve una variante di prova marcata; (4) i segni `>` vanno a un nodo a parte, perché sono un controllo di testo e non di impaginazione.
+- **Seguito del 18/12:** il giudice VLM (Qwen3-VL 8B, poi 27B) fallisce la prova a verità nota (13/20 diretto, 8/20 affiancate, bias di posizione); le misure fisse da sole danno ragione a Jfs in 13 coppie su 23 (κ 0,16). Il giudice diventa a tre strati: misure fisse come guardia, regole di leggibilità con fonte, voto cieco di Jfs. Nel fascicolo cieco 3 (22 coppie) la variante più leggibile vince 16 a 4, con 2 pari (Wilson 0,58-0,92). Jfs sceglie su card il default corpo 10,8 pt e box in tondo: pagine da 1.355 a 1.430 sui 23 manifest, volume d'arco da 294 a 316, fuori margine 181 = 181. Col corpo più grande la scheda di Terros oscillava sulla soglia dei riquadri lunghi e il volume d'arco non convergeva (soglia da 0,33 a 0,25), e il Treant di Adamantio si spezzava fra due pagine nel modo «qui» (ora su una pagina a una colonna si spezza solo oltre il 92% della colonna, con test). Il box in tondo resta a 10 pt: combinazione non votata. `parole_ripetute`, in prova, sale in 10 volumi.
+
+### MS-0474 · 2026-12-18 · R-291: le tabelle seguono gli AP, con una guardia di 12 cm
+
+- **Data:** 2026-12-18
+- **PR:** #951
+- **ADR:** ADR-0188
+- **Nodo:** R-291
+- **Temi:** booklet, impaginazione, tabelle, colonne, tema typst, AP, Burnt Offerings, Red Hand of Doom, guardia
+- **Origine:** Jfs, card del 18/12 «Quale regola per mettere le tabelle a tutta pagina?», scelta «Come gli AP, con guardia 12 cm» (l'opzione consigliata). Prima, il voto cieco del fascicolo R-169 (coppie 1 e 24); poi la richiesta di Jfs di ricavare dagli AP lo standard per le tabelle e di ridurre la distanza.
+- **Testo:** nella funzione `tabella` del tema: da quattro colonne in su a tutta pagina; da una a tre in colonna; in colonna oltre 12 cm (`TABELLA-INTERA-IN-COLONNA`) scavalca se a tutta pagina non supera 20 cm (`TABELLA-FLOAT-MAX`), altrimenti scorre in colonna. `<!-- tabella: larga|colonna -->` vince sempre; una pagina a una colonna non scavalca. Tolte `TABELLA-SOGLIA` (rapporto 1,8 della #169) e `TABELLA-COLONNE-LARGHE` (da tre colonne, di ADR-0185). Supera in parte ADR-0185. Scartate: la regola di Jfs alla lettera (59 tabelle in colonna sopra i 12 cm), «come gli AP» senza guardia, la regola di ADR-0185.
+- **Misura:** AP letti, campione piccolo (sei pagine a occhio per volume, `find_tables` di PyMuPDF legge male le tabelle trasposte): *Burnt Offerings*, 100 pp., nel corpo nessuna tabella dati, solo il sommario a tre colonne in mezza pagina; *Red Hand of Doom* pp. 7-117, 9 tabelle dati su 6 pagine, tutte in colonna (circa 37 % della pagina), 2-3 colonne, 2-14 righe, celle corte. Le nostre celle sono prosa (206 delle 208 tabelle da 2-3 colonne hanno una cella su più di 4 righe). Volume ARC07, 271 tabelle, 241 misurate in due colonne: a tutta pagina 214 prima e 128 dopo, in colonna 27 prima e 113 dopo, 86 cambiano, tutte da tutta pagina a colonna; pagine 325 → 322. `misura_stampa.py --tutti --check` esce 0 (22 booklet), `validate_booklets.py --stampa` esce 0 (22 compilati), 84 prove passate con pytest e con unittest.
+- **Questioni aperte:** (1) 10 tabelle, prima e dopo, restano in colonna e più alte di una colonna (oltre 25,6 cm): sono quelle oltre i 20 cm a tutta pagina, scorrono e si spezzano fra le colonne; la guardia non le risolve e i tagli sono di Jfs. (2) Il confronto prima di implementare prevedeva 155 a tutta pagina e 116 in colonna, il conto sul volume compilato è 128 e 113: la differenza non è spiegata. (3) Le contingenze (coppia 24) restano in colonna e si spezzano fra le due colonne dentro una riga: le rivede Jfs, insieme alle altre pagine rifatte. (4) Il confronto con gli AP vale fino a un certo punto: celle brevi da loro, in prosa da noi.
+
+### MS-0475 · 2026-12-18 · R-169: dove si legge il nuovo default dei booklet
+
+- **Data:** 2026-12-18
+- **PR:** #658
+- **ADR:** ADR-0187, ADR-0122
+- **Nodo:** R-169
+- **Temi:** booklet impaginazione corpo tema typst documentazione
+- **Origine:** la #658 ha cambiato il default del tema (corpo da 10,2 a 10,8 pt, box read-aloud in tondo) senza toccare ADR-0122, che dice ancora «10,2 pt», né il CHANGELOG della radice né `plans/INDEX.md`.
+- **Testo:** ADR-0122 porta una nota di superamento che rimanda ad ADR-0187 e lascia intatta la decisione del 10 novembre. Il CHANGELOG della radice ha la voce «Cambiato» con le misure della MS-0473 (pagine 1.355 → 1.430, fuori margine 181 = 181, pagine corte 5 → 6). `plans/INDEX.md` ha la riga di R-169 accanto a quella di R-168.
+- **Questioni aperte:** la guardia su `text.costs` (vedove e orfane) non c'è, e R-169 resta aperto per quella. Il box in tondo a 10 pt è una combinazione non votata.
+
+### MS-0476 · 2026-12-19 · R-221, terzo lotto: la magia delle ombre del Tome of Magic per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 magia-delle-ombre tome-of-magic dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[ombra]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 69 misteri con nome, categoria, percorso, livello e fonti: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. L'estrattore ha tre funzioni nuove (`misteri_dndtools`, `misteri_pcgen`, `unisci_misteri`): la prima legge `magic/shadowMagic/mysteries.html` di srd.dndtools.org, la seconda le voci «Shadow Mystery ~ Nome» di `tm_spells.lst` in PCGen. Il confronto fra le fonti dà 69 voci con due fonti, 0 con una, 0 presenti solo in PCGen, 0 discordanze. Il confronto ignora maiuscole e punteggiatura: 64 nomi combaciano uguali e 5 solo dopo la normalizzazione (PCGen scrive «Flesh Fails (Greater)» dove il sito scrive «Flesh Fails, Greater», e lo stesso per Life Fades, Shadow Evocation e Shadows Fade, più «Reflections of things to Come»); i 5 sono contati a parte nel toml, e la differenza è sulla chiave di PCGen (sul nome visibile ne differisce uno solo) (`nome_riscontrato_dopo_normalizzazione`). La voce «A Dummy Entry» di PCGen è un segnaposto e viene scartata. Il file ha solo nomi e numeri, nessuna descrizione di regola.
+- **Decisioni:** si tiene la stessa forma del lotto 1 (campo `fonti`, nessun testo di regola), così il verificatore potrà leggere le due tabelle allo stesso modo. Le manovre non sono state toccate: restano 204.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py -k ombra`: 5 passati. `misura_plugin_regole.py --check` esce 0 e non cambia. Il Bestiario non è toccato.
+- **Questioni aperte:** il confronto è solo per nome. PCGen non porta percorso né livello, quindi questi due dati vengono da una sola fonte, dndtools, e non hanno una verifica indipendente: chi li userà in una regola dovrà riscontrarli sul libro. Restano da fare truenaming, patto, incarnum e i poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0476 è libero su main al 19/12; chi fa il merge per secondo rinumera la voce e i rimandi nel CHANGELOG e nel piano.
+
+### MS-0477 · 2026-12-19 · R-221, quarto lotto: il patto del Tome of Magic per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 patto vestigi tome-of-magic dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[patto]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 51 vestigi con nome, livello, CD di legame, requisito e fonti. I livelli da 1 a 8 hanno 5, 5, 6, 10, 5, 9, 3 e 4 voci; i 4 epici (Amun-her Khepeshef, Gaia, Tkhaluuljin, Zuriel) non hanno CD di legame. L'estrattore ha tre funzioni nuove (`vestigi_dndtools`, `vestigi_pcgen`, `unisci_vestigi`): la prima legge `magic/pactMagic/vestiges.html` di srd.dndtools.org, la seconda le voci «Vestige ~ Nome» di `tm_abilities.lst` in PCGen. Il confronto dà 32 vestigi con due fonti che concordano su livello, CD e requisito, 0 discordanze, 0 presenti solo in PCGen. I 19 restanti hanno la sola dndtools, e il campo `fonti` lo dice: The Green Lady, Ahazu, Primus, Arete, i due Astaroth, Cabiri, Kas, Desharis, The Triad, Vanus, Zceryll, Ansitif, Abysm, Ashardalon e i 4 epici. I due Astaroth hanno lo stesso nome nella tabella e si distinguono dal titolo della scheda: «Astaroth, Diabolus of Baator» (CD 20, requisito sì) e «Astaroth, the Unjustly Fallen» (CD 22, requisito no). Nessuna descrizione di regola è copiata.
+- **Decisioni:** stessa forma dei lotti 1 e 3 (campo `fonti`, solo nomi e numeri). Un epico presente in PCGen conta come discordanza, perché PCGen non li porta; la CD vuota è ammessa solo per gli epici. Il verificatore indipendente ha trovato questi due difetti nel confronto, latenti e già corretti, con prove nuove su `unisci_vestigi`. Il regolista ha riletto i dati dalle fonti: 0 errori.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 29 passati, di cui 12 con `-k patto` (classi `SottosistemiResiduiPatto` e `ConfrontoVestigi`). `misura_plugin_regole.py --check` esce 0 e non cambia. [manovre] resta 204 e [ombra] 69. Il Bestiario non è toccato.
+- **Questioni aperte:** il libro non è nel repo. Un accordo fra dndtools e PCGen mostra che le due trascrizioni coincidono, non che la stampa dica lo stesso; i 19 vestigi a fonte unica non hanno nemmeno quel riscontro, e chi li userà in una regola dovrà guardare il libro. Restano da fare truenaming, incarnum e i poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0477 è libero su main al 19/12; chi fa il merge per secondo rinumera la voce e i rimandi nel CHANGELOG e nel piano.
+
+### MS-0478 · 2026-12-19 · R-221, quinto lotto: il truenaming del Tome of Magic per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 truenaming enunciati tome-of-magic dndtools sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[truename]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 65 enunciati con nome, lessico, livello e fonti. Evolving Mind ne ha 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Crafted Tool 10 (2 per livello da 1 a 5), Perfected Map 12 (3 per livello da 1 a 4). L'estrattore ha la funzione nuova `enunciati_dndtools`, che legge `magic/truenameMagic/utterances.html` di srd.dndtools.org. Ogni voce ha la sola dndtools, e il campo `fonti` lo dice. Il livello dell'elenco è riscontrato per nome con la scheda di dettaglio della stessa pagina: 65 su 65 senza differenze. È un controllo interno, non una seconda fonte. Nessuna descrizione di regola è copiata.
+- **Decisioni:** fonte unica dichiarata, come consente il criterio del nodo R-221 («o una sola dichiarata») con ADR-0126 D-D, perché PCGen non elenca gli enunciati e ha solo i privilegi di classe del Truenamer (Utterances, Speak unto the Masses). La pagina serve l'apostrofo dei possessivi come carattere di sostituzione; nei dati torna «'» per inferenza dal modello lettera, carattere, s, e riguarda tre nomi: Knight's Puissance, Archer's Eye e Knight's Puissance, Greater. «Master of the Four Winds» ha nella scheda della stessa pagina il titolo «Master the Four Winds»: si tiene il nome dell'elenco e la discordanza interna è dichiarata nella nota del toml. Il regolista ha riletto la pagina: 0 errori, conti tutti confermati. Il verificatore indipendente ha trovato 0 problemi gravi; i suoi rilievi minori (riscontro per nome, prove del parser, nota sull'apostrofo, Master of the Four Winds) sono risolti nel codice e nei test.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 36 passati, di cui 8 con `-k truename` (classe `SottosistemiResiduiTruename`). `misura_plugin_regole.py --check` esce 0 e non cambia. [manovre] resta 204, [ombra] 69, [patto] 51. Il Bestiario non è toccato.
+- **Questioni aperte:** il libro non è nel repo. I conti per lessico vengono dalla pagina: se il libro ne ha di più, la pagina è incompleta e la tabella con lei. Con la fonte unica, nome e livello non hanno un riscontro indipendente; chi li userà in una regola dovrà guardare il libro. Restano da fare l'incarnum e i poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0478 è libero su main al 19/12; chi fa il merge per secondo rinumera la voce e i rimandi nel CHANGELOG e nel piano.
+
+### MS-0479 · 2026-12-19 · R-221, correzione dopo il merge: la marca di fonte privata e un rilievo falso
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-221
+- **Temi:** r-221 marca private-source guida-marcature codex revisione tome-of-battle tome-of-magic sottosistemi
+- **Origine:** due rilievi inline del revisore automatico Codex sulla #954, arrivati dopo il merge; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** il primo rilievo (P1) era vero. Le tabelle [tob], [ombra], [patto] e [truename] di `sistemi/dnd35/dati/sottosistemi_residui.toml` vengono dal Tome of Battle e dal Tome of Magic, che non sono SRD, e non portavano la marca «[Private source — …]» che `docs/reference/GUIDA-MARCATURE.md` (riga 23) prescrive per i manuali fuori SRD. Il precedente è `gs.toml`, riga 5. Ora il toml e l'estrattore `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` scrivono in testa due righe di commento: «[Private source — Tome of Battle e Tome of Magic (D&D 3.5), solo nomi e numeri]», con la precisazione che vale per le quattro tabelle. Il secondo rilievo (P2) era falso: Codex scriveva che l'estrattore dà «Amun-herKhepeshef», ma dà «Amun-her Khepeshef». Riletto dal regolista e da un verificatore indipendente (review:bug-hunter), e la rigenerazione del toml è identica byte per byte a quella su disco.
+- **Decisioni:** la marca va nell'intestazione del file, come in `gs.toml`, e non in una riga per voce: il file è un'unica tabella di fonte dichiarata e le voci sono solo nome e numero. Niente numero di pagina, perché il dato per nome e livello viene da una pagina web e da PCGen, non da un'edizione stampata che qui si possa citare con una pagina. Il regolista non è stato chiamato: nessun dato cambia, solo una marca. Il P2 non porta a nessuna modifica del codice; la prova del dato giusto c'era già nei test del lotto 4.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 37 passati, uno in più dei 36 del lotto 5 (classe nuova `MarcaFuoriSrd`, che legge la testa del file prima di `[tob]` e controlla che ci siano la marca e le quattro tabelle). Dati invariati: [manovre] 204, [ombra] 69, [patto] 51, [truename] 65. `misura_plugin_regole.py --check` non cambia. Il Bestiario non è toccato.
+- **Questioni aperte:** nessuna nuova. R-221 resta al 67% (4 su 6): restano l'incarnum e i poteri psionici per nome. La marca dice che la fonte è privata, non che il dato sia stato riscontrato sul libro: il libro non c'è nel repo.
+- **Lezione:** il revisore automatico arriva dopo il merge, quando la PR è già chiusa e non compare più fra quelle da guardare. Prima di dare per chiuso un lotto, si leggono i commenti inline delle PR unite (`gh api repos/{o}/{r}/pulls/N/comments`) e si verifica ogni rilievo contro il codice e contro i dati: uno su due, qui, era sbagliato, e correggerlo a occhio avrebbe cambiato un dato giusto.
+- **Trovato nel repo:** `docs/reference/GUIDA-MARCATURE.md` · `sistemi/dnd35/dati/gs.toml` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `scripts/tests/test_sottosistemi_residui.py`
+
+### MS-0480 · 2026-12-19 · R-221, sesto lotto: i soulmeld del Magic of Incarnum per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 incarnum soulmeld magic-of-incarnum pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[incarnum]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti: Incarnate 47, Soulborn 32, Totemist 38. Ogni voce ha nome, classe e chakra (11 chakra distinte). Alcuni soulmeld hanno due chakra, e il Totemist ha in più la chakra del totem. L'estrattore ha la funzione nuova `soulmeld_pcgen`, che legge `magic_of_incarnum/moi_abilities.lst` di PCGen e tiene le sole voci base di tipo SpecialQuality.Soulmeld. Nessuna descrizione di regola è copiata.
+- **Decisioni:** fonte unica dichiarata, come consente il criterio del nodo R-221 con ADR-0126 D-D. srd.dndtools.org non ha un elenco dei soulmeld: le pagine delle classi di baseMoi non li elencano, e `powersMoi.html` ha solo quattro poteri psionici (Open Chakra Psionic, Soul Crystal, Incarnum Fusion e la lista PSION/WILDER e PSYCHIC WARRIOR), che sono materia del criterio sui poteri psionici per nome. Altri siti non hanno dato un secondo riscontro. Perimetro: le tre classi del libro; Necrocarnate, Totem Giant e le altre classi di prestigio o razze restano fuori. Le 301 varianti «(Feet)» e «(Unbound)» sono escluse, perché sono forme dello stesso soulmeld. Il token spurio TotemistChakraXyX di PCGen non è una chakra e si scarta. Il regolista ha riletto il .lst in modo indipendente: 117 voci su 117, 0 errori. Il verificatore indipendente (review:bug-hunter) ha trovato 0 problemi gravi.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 41 passati, di cui 5 con `-k incarnum` (classe `SottosistemiResiduiIncarnum`). `misura_plugin_regole.py --check` esce 0 e non cambia. [manovre] resta 204, [ombra] 69, [patto] 51, [truename] 65. Il Bestiario non è toccato.
+- **Questioni aperte:** il libro non è nel repo e non si sa se PCGen è completo, quindi un soulmeld mancante nel .lst manca anche nella tabella. Con la fonte unica, nome e chakra non hanno un riscontro indipendente: chi li userà in una regola dovrà guardare il libro. Essentia, legami e poteri non sono in tabella. Resta da fare il criterio dei poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** la #956 (MS-0479) è unita; questa voce segue con MS-0480. Il toml porta anche la marca «[Private source — Magic of Incarnum …]» per la tabella [incarnum], come la #956 ha fatto per i due Tome.
+
+### MS-0481 · 2026-12-19 · R-221, settimo lotto: i poteri psionici dell'SRD per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 poteri-psionici expanded-psionics-handbook dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa, ultimo criterio; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[poteri]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (livelli 1-6 con 34, 23, 16, 11, 5 e 5). Ogni voce ha nome, lista, livello e fonti; nessuna descrizione e nessun costo in punti. L'estrattore ha tre funzioni nuove: `poteri_dndtools` (da `magic/psionics/powers/powersAllCore.html`, liste per livello), `poteri_pcgen` (da `expanded_psionics_handbook/xph_spells.lst`, campo CLASSES incondizionato, dove Wilder vale la lista Psion/Wilder) e `unisci_poteri`. La classe di test è `SottosistemiResiduiPoteri`.
+- **Decisioni:** due fonti per tutti e 255, come chiede ADR-0126 D-D. Il confronto è per nome normalizzato: 0 discordanze di livello o di lista, 0 voci solo in PCGen. Due nomi differiscono dopo la normalizzazione, «Déjà Vu» contro «Deja Vu» e «Insanity» contro «Insanity, Psionic», e si tiene il nome dell'SRD (conto in `nome_riscontrato_dopo_normalizzazione`). Perimetro: restano fuori i poteri di disciplina del Psion (88 voci PCGen con condizione PREVARGTEQ) e quelli dei manuali oltre l'Expanded Psionics Handbook (Complete Psionic, Storm Front e altri), dichiarati in `[[non_coperti]]` come `poteri_psionici_oltre_eph`. Il Psion usa la lista Psion/Wilder: in PCGen ogni Psion incondizionato ha il Wilder gemello allo stesso livello. Il regolista ha trovato 255 su 255 su dndtools con 0 discordanze. Un suo rilievo rosso sulle 11 voci Psychic Warrior era un falso positivo: nella riga PCGen il campo `CLASSES:Psychic Warrior=N` è separato da quello `Psion=N[PREVARGTEQ…]` ed è incondizionato; la dimostrazione è stata confermata dal verificatore. Il verificatore (review:bug-hunter) ha dato 0 problemi gravi e ha trovato un difetto latente: un campo con pipe e condizione veniva scartato per intero. Ora si scarta la singola parte, con un test nuovo.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 51 passati, di cui 8 con `-k poteri`. Il rilievo P2 di Codex sulla #958 era vero: `soulmeld_pcgen` ora ferma l'estrattore se i conti per classe non sono 47, 32 e 38, con un test. `misura_plugin_regole.py --check` esce 0. [tob] 204, [ombra] 69, [patto] 51, [truename] 65 e [incarnum] 117 invariate; la rigenerazione del toml è identica byte per byte. Il Bestiario non è toccato.
+- **Questioni aperte:** il libro non è nel repo: due fonti concordi non provano la stampa, e un potere assente da entrambe manca anche in tabella. I poteri di disciplina del Psion e quelli dei manuali successivi restano senza dati. I punti potere non sono in tabella, quindi chi vorrà un costo dovrà cercarlo a parte. Con questo lotto R-221 ha 6 criteri su 6; la chiusura del nodo, col suo «Visto», spetta al merge.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
+
+### MS-0482 · 2026-12-20 · R-292, primo lotto: le condizioni di 3.5 e PF1e nei dati
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 condizioni srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`) e richiesta di Jfs «completare tutto quello che manca»; nodo aperto col via del coordinatore.
+- **Testo:** i plugin sono tabelle di verifica, non un compendio. L'audit ha misurato i buchi del lato DM contro SRD 3.5 e PRD PF1e: condizioni 0 su 38 e 0 su 34, trappole 0 su 103 e 0 su 47, modelli 3.5 0 su 11, veleni e malattie quasi 0, ambienti 0, e PF1e archetipi 20 su 318, tratti 5 su 225, domini 0 su 99. Il lotto 1 porta le condizioni: `sistemi/dnd35/dati/condizioni.toml` (38) e `sistemi/pf1e/dati/condizioni.toml` (34), solo nome e numeri che cambiano un tiro, e la capacità `regole.condizioni`.
+- **Decisioni:** niente descrizioni (come nei sottosistemi di R-221): la regola per esteso si cerca con `riscontro_srd.py regola`. Le discordanze 3.5/PF1e restano due voci distinte: in PF1e blinded non dimezza la velocità, exhausted non fa correre, grappled e pinned sono condizioni a sé, dazzled tocca solo le prove di vista. Gli ordini dei lotti seguono l'audit; il 3.5 oltre l'SRD si misura sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
+- **Verifica:** `pytest scripts/tests/test_condizioni.py` con `RS_SRD_CACHE` sulla cache dell'SRD: 4 passati (i 38 nomi coincidono con quelli dell'SRD); senza cache 3 passati e 1 saltato. `sistemi.py --check` esce 0. Il Bestiario non è toccato.
+- **Questioni aperte:** nessun codice legge ancora le condizioni: i dati sono pronti per un verificatore o un generatore, non lo sono per sé. I numeri condizionali (prone contro mischia o distanza) sono in chiavi dedicate; le altre regole non numeriche (tabella del confuso, durate) restano all'SRD.
+- **Trovato nel repo:** `sistemi/dnd35/dati/condizioni.toml` · `sistemi/pf1e/dati/condizioni.toml` · `sistemi/catalogo.toml` · `scripts/tests/test_condizioni.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0483 · 2026-12-20 · R-169: la guardia su `text.costs` per vedove e orfane
+
+- **Data:** 2026-12-20
+- **PR:** #965
+- **ADR:** ADR-0187
+- **Nodo:** R-169
+- **Temi:** r-169 booklet impaginazione typst vedove orfane guardia misura-stampa
+- **Origine:** ultimo criterio aperto di R-169; la ricerca del 5/12 aveva misurato 0 vedove e 0 orfane sui due booklet dell'arco 07 e lasciato da fare la guardia.
+- **Testo:** typst 0.15 impedisce vedove e orfane con ogni valore di `text.costs` diverso da `0%`. `misura_stampa.py --costi` legge i sorgenti (`scripts/typst/*.typ`, `export_booklet_typst.py`, `varianti_stampa.py`) ed esce 1 se `widow` o `orphan` stanno a `0%`; gira anche dentro `--check` prima della compilazione, quindi nel job CI «Misure di stampa dei booklet», e non chiede PyMuPDF. Oggi passa, perché il tema non porta nessun `costs`. Provata a mano con `#set text(costs: (widow: 0%))` nel tema: exit 1. Il manifest degli strumenti ha l'opzione e `docs/tools/` è rigenerato.
+- **Verifica:** `TestCostiVedoveOrfane` in `scripts/tests/test_misura_stampa.py`, 20 test verdi (due sui commenti typst, che non contano). `stato_compito.py calcola R-169 --esegui` dà 100% (5/5).
+- **Questioni aperte:** la guardia è testuale e non vede un valore preso da una variabile. La misura di vedove e orfane sul PDF compilato resta fuori. Con questo lotto i criteri di R-169 sono 5 su 5; il nodo resta `[ ]` finché non c'è la PR, perché il `[x]` vale solo con un Visto (#PR o SHA), che arriva dopo il merge.
+- **Trovato nel repo:** `scripts/misura_stampa.py` · `scripts/tests/test_misura_stampa.py` · `scripts/tools.manifest.json` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
+### MS-0484 · 2026-12-20 · R-292, secondo lotto: i modelli dell'SRD 3.5 come numeri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 modelli templates srd-3.5 plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: modelli 3.5 0 su 11; seguito del lotto 1 (MS-0482).
+- **Testo:** `sistemi/dnd35/dati/modelli.toml` raccoglie gli 11 modelli dell'SRD (celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie) con GS per dadi vita, armatura naturale, caratteristiche, difese e tabelle di danno. `scripts/dmcore/modelli_35.py` dà `gs_con_modello`, `gs_licantropo`, `naturale_con_modello` e `caratteristiche_con_modello`, leggendo la capacità `regole.modelli`; PF1e la dichiara sul suo `modelli.toml` già esistente.
+- **Decisioni:** il lotto dà i conti, non applica né disfa un blocco di statistiche: il criterio del nodo è stato riformulato così. Niente descrizioni, solo nome e numeri.
+- **Verifica:** `pytest scripts/tests/test_modelli_35.py` 9 passati; con i test dei plugin e del riferimento, 120 passati e 2 saltati; `sistemi.py --check` esce 0.
+- **Questioni aperte:** nessuno strumento chiama ancora i conti; applicare un modello a una scheda resta da fare.
+- **Trovato nel repo:** `sistemi/dnd35/dati/modelli.toml` · `scripts/dmcore/modelli_35.py` · `scripts/tests/test_modelli_35.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+### MS-0485 · 2026-12-04 · I test di state tornano al canone: Hella risorta, Abithriax giovane adulto
 
 - **Data:** 2026-12-04
 - **PR:** #633
@@ -5377,9 +5931,9 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** canone del DM del 3/12 passato dal coordinatore: Hella è viva, risorta al rito del 2026-09-25; Abithriax è un drago rosso giovane adulto.
 - **Testo:** sul ramo `campaign-group-rumblingstone` (20ebb7c25) quattro test di `pytest -k state` erano rossi perché codificavano ancora Hella morta. Si è corretto il test, non il canone. `test_hella_e_morta_e_il_canone_dice_che_torna` diventa `test_hella_e_tornata_e_il_dato_lo_dice`: Hella `attivo`, senza `reversibile` (R9 lo chiede solo fuori da `attivo`), «risorta» e «Ibrido Treant» nella prosa. La reversibilità nella vista si prova su una copia dei dati con un PG morto reversibile e uno definitivo, perché il file vero non ha più un morto che torna. Le ancore della regione party cercano «risorta» e «Ibrido Treant» invece di «morta». I conteggi di `ATTESI` vengono da `state.yaml`: echi 8 (E-08a) e villain 15 (Zog'tar e Balvar), non solo gli echi. L'etichetta di Abithriax passa da adulto a giovane adulto in `state.md` (riga fuori dalle regioni `gen:state`: non è in `state.yaml`), nelle due tabelle delle Armate e nella proposta dei doni; GS 15, Enorme, 19 DV e 237 pf restano com'erano, coerenti con RC-002; nella scheda `arbitrax-drago-rosso-cr15.md` cambia solo la r.57, che citava l'etichetta «Red adult». Il verificatore ha trovato anche `campaign/lore/campaign-chronicle.md` che dava Hella morta al presente: corretta. Il test di reversibilità ora controlla la sola cella dello stato di Hella.
 - **Verifica:** `pytest -q -k state --ignore=converters` da 4 falliti e 84 passati a 0 falliti e 88 passati; `render_state.py --check` e `validate_state.py` verdi.
-- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Numero MS riverificato al riallineo del 2026-12-05: MS-0318 era già preso su main, la voce diventa MS-0332; al riallineo del 2026-12-12 con main (86fd7438) MS-0385 era di R-224, la voce diventa MS-0447.
+- **Questioni aperte:** nelle tabelle in inglese l'etichetta è «Red young adult», come Regiarix accanto. Numero MS riverificato al riallineo del 2026-12-05: MS-0318 era già preso su main, la voce diventa MS-0332; al riallineo del 2026-12-12 con main (86fd7438) MS-0385 era di R-224, la voce diventa MS-0485.
 
-### MS-0448 · 2026-12-12 · R-225: l'Avatar della Radice di Hella senza i Guanti, e il fascicolo SALTO-DM che era il capitolo VI
+### MS-0486 · 2026-12-12 · R-225: l'Avatar della Radice di Hella senza i Guanti, e il fascicolo SALTO-DM che era il capitolo VI
 
 - **Data:** 2026-12-12
 - **PR:** #879
@@ -5391,7 +5945,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `validate_booklets.py` 23 manifest ok, `validate_state.py` ok, pre-push 61 passi.
 - **Questioni aperte:** Multiattack di Durik; DES nella CA dell'Avatar (+0 o −1); DV 13 nella CD del Travolgere; i numeri dell'Avatar in SPECCHIETTO r.22-30 e Semi Eterni r.64 non sono verificati; eccezione «due Treant all'alba» mancante in DEF-3. Numero MS provvisorio: si rinumera al riallineo se main lo ha preso.
 
-### MS-0449 · 2026-12-12 · R-225: correzioni della lettura a freddo di DEF-4, con le misure lasciate senza fonte
+### MS-0487 · 2026-12-12 · R-225: correzioni della lettura a freddo di DEF-4, con le misure lasciate senza fonte
 
 - **Data:** 2026-12-12
 - **PR:** #885
@@ -5403,7 +5957,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `validate_booklets.py` 23 manifest ok; `misura_stampa.py --check` su 4 booklet entro i tetti; `test_misure_in_prova.py` 16 passed.
 - **Questioni aperte:** (1) tacca dell'orologio della notte: 12 ore per 8 tacche (circa 1 ora e mezza), 8 ore di sonno = 6 tacche, ma nel testo convivono «circa un'ora» e «mezz'ora scarsa»: nessuna è fonte univoca, non scelta; (2) Hobgoblin della pattuglia: Ascoltare/Osservare +2 (squadrone, Scena 6) contro −1/−1 (blocco A.6): nessuna fonte nel Bestiario; (3) Presenza del 20 naturale su TS: il riferimento SRD in cache dice che il 20 naturale riesce sempre solo per attacchi e abilità; il TS non è nominato, da confermare; (4) gravi di Brynja: il testo dice che sono doni del re, ma tre sono comprate; (5) Neutralizza veleno: SRD druido 3°, chierico 4°; prezzo 700 mo di pergamena da 3° non torna con i prezzi SRD. Numero MS provvisorio.
 
-### MS-0450 · 2026-12-12 · R-225: guardie reali come Guerriero 11, con la fonte di ogni numero
+### MS-0488 · 2026-12-12 · R-225: guardie reali come Guerriero 11, con la fonte di ogni numero
 
 - **Data:** 2026-12-12
 - **PR:** #886
@@ -5414,9 +5968,9 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** scheda di Guerriero 11 nano con armatura e scudo senza bonus +N: CA 22 (10+8 completa, +2 scudo pesante, +1 Destrezza, +1 Schivare), contatto 12, impreparato 20. Pf 109 (11d10+33 con il primo dado al massimo, +11 di Robustezza); la media statistica è 104,5. Tempra +12 (+14 contro veleni e incantesimi), Riflessi +4, Volontà +6, iniziativa +5 (Iniziativa Migliorata). Attacco ascia da guerra nanica +16/+11/+6, 1d10+5, 19-20/×3. Build: Des 13 per Schivare; Riflessi e Combattere alla Cieca sostituiti da Critico Migliorato e Arma Focalizzata Superiore. Mura esterne a 10 m con camminamento a 4,5 m sopra il cortile. Il drago entra a 45 m e la sua quota di gioco sopra il cortile è 19,5 m. Tolto il consiglio tattico su come sfalsare le posizioni. Natural 20 su TS = successo automatico, natural 1 = fallimento (SRD, Combat Statistics), in core-mechanics.md r.27-28.
 - **Verifica:** `build_booklet_html.py --format both` su tre manifest; `validate_booklets.py` 21 ok, 2 errori già su main (notte-e-alba, duello, manifest non toccati); `misura_stampa.py --check` senza booklet sopra i tetti; `test_misure_in_prova.py` 16 passed.
 - **Chiuso con fonte** (secondo giro, stessa voce del CHANGELOG): Mithral DES max +3, SRD «Materiali speciali», mithral +2 sopra la base, piastra completa base +1; orologio della notte 8 tacche dal consiglio all'alba, le dodici ore sono dall'arrivo (CANONE 2026-10-12, D71), sosta e sonno a parte; sensi hobgoblin e goblin di 1° SRD, Ascoltare e Osservare +2, scurovisione 60 piedi = 18 m; pozioni di Brynja tenute come nel conto degli acquisti (la scorta di invisibilità in banco è 5, ne sono comprate 2), la pozione «di CFC» è corretta a «una in più delle quattro» della scorta del re; neutralizza veleno 280 come servizio (4 × LI 7 × 10 mo, metodo di KIT-ANTI-IMPROVVISAZIONE-VALLE), 700 la pergamena (4 × 7 × 25 mo, SRD).
-- **Questioni aperte:** due card per il DM, da lunedì. (1) Balista B1/B2 «a 12 m»: non toccate, lavoro del cartografo su M7-B. (2) Resistenza dell'orso a Brynja: non compare nel cache SRD 3.5 (è un incantesimo di manuale, non verificato sulla lista del chierico del manuale dell'utente); il lancio e i 173 pf restano com'erano, da confermare sul manuale dell'utente. INFERRED: scelta dei talenti, equipaggiamento senza fonte, Des 13. Errore corretto: «98 in media» diceva il primo dado al massimo; la media è 104,5. Il punto 3 di MS-0449 sul Natural 20 è chiuso: l'SRD lo dà per i TS.
+- **Questioni aperte:** due card per il DM, da lunedì. (1) Balista B1/B2 «a 12 m»: non toccate, lavoro del cartografo su M7-B. (2) Resistenza dell'orso a Brynja: non compare nel cache SRD 3.5 (è un incantesimo di manuale, non verificato sulla lista del chierico del manuale dell'utente); il lancio e i 173 pf restano com'erano, da confermare sul manuale dell'utente. INFERRED: scelta dei talenti, equipaggiamento senza fonte, Des 13. Errore corretto: «98 in media» diceva il primo dado al massimo; la media è 104,5. Il punto 3 di MS-0487 sul Natural 20 è chiuso: l'SRD lo dà per i TS.
 
-### MS-0451 · 2026-12-12 · R-225: argani di M7-B nella griglia, con la discesa di 6,5 m per argano
+### MS-0489 · 2026-12-12 · R-225: argani di M7-B nella griglia, con la discesa di 6,5 m per argano
 
 - **Data:** 2026-12-12
 - **PR:** #887
@@ -5426,7 +5980,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** thread «Fare la tattica del re e chiarire il salto» (R-225), lettura a freddo di DEF-4
 - **Testo:** La mappa M7-B del cortile interno porta fosse, argani e Durik in griglia (fosse C-E 9-11, T-V 9-11, N-P 14-16; argani D10, U10, O15; Durik U16) in DEF-4 App. D, nel master delle mappe, nel contratto JSON e negli SVG; la legenda dice «quota = 19,5 m - 6,5 m x vittorie (13 / 6,5 / a terra)». Misure: validate_maps ok (73 SVG, 47 master), qualità del cortile 98, pytest sulle mappe 230 passed. Limiti aperti: 🏗 vale gru e argano (ambiguo); anello M15 e baliste B1-B3 senza simbolo; balista «a 12 m» non decisa (card solo se tocca lunedì); il PNG tracciato è un artefatto locale.
 
-### MS-0452 · 2026-12-12 · R-225: la serata di lunedì finisce dopo il Salto del Rubino
+### MS-0490 · 2026-12-12 · R-225: la serata di lunedì finisce dopo il Salto del Rubino
 
 - **Data:** 2026-12-12
 - **PR:** #888
@@ -5438,7 +5992,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** booklet rigenerati con `build_booklet_html.py --format both`; vedi i controlli della PR.
 - **Questioni aperte:** il passaggio dal primo ariete al booklet del duello assume la continuità con la serata del 20/11 (Atto 0, «Dove siamo»): da leggere a freddo prima della stampa. DEF-4 r.100 («Ci si ferma sull'esito del duello… circa tre ore») riguarda la sessione del duello da sola. Soglia di fuga 112 (card di Jfs 17:32): applicata in una PR a parte.
 
-### MS-0453 · 2026-12-12 · R-225: il voto cieco SCHEDA-2 di Jfs applicato nella Scena 13 di DEF-4
+### MS-0491 · 2026-12-12 · R-225: il voto cieco SCHEDA-2 di Jfs applicato nella Scena 13 di DEF-4
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5448,7 +6002,8 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** voto cieco SCHEDA-2 (ponte ARC07-ARC08, 25/11/2026), risposte di Jfs del 12/12/2026
 - **Testo:** Nella Scena 13 di DEF-4 entrano i testi di Jfs: la chiusa di Moradin («l'incudine, 3 di 3: la voce»), i tre box della caduta e i quattro del corpo nuovo (Thorik, Tordek, Hella, Artemis, «testo 1» della scheda). La prosa è canone di Jfs: corretti solo refusi e punteggiatura (`>>` chiuso con `»`, «mure» in «mura», «ad circa» in «a circa», «Il il» in «Il», «cosi» in «così», virgola in «più rosso, ognuno ha un colore suo»). Le sei gemme e la regia dei dieci passi non sono toccate. Allineati l'apparato (indice dei read-aloud), l'estratto del box di Moradin in `PROMPT-IMMAGINI-07ILP.md` e i quattro booklet che contengono la scena (resurrezione, duello e rubino, notte e alba, volume mille anni), HTML e hb.md rigenerati. Misure: `validate_prosa` nessun tic oltre soglia, `validate_lingua` nessun refuso, `validate_booklets` ok; `cricchetto_prosa` segnala `metratura_nella_voce_narrante` 0 in 1 per «a circa 100 metri di altezza» (box 2 della caduta); il DM (via coordinatore) decide che il testo di Jfs vince sui gate: attesi P1 22 in 24 (ATTESI del test e riga 2C di STATO-E-ORDINE) per «Sentite» e «Vedete».
 - **Questioni aperte:** per Jfs, nessuna applicata. Metratura nel box (caduta 2 di 3): Jfs ha scelto su card del 12/12 18:43 di sostituirla con un paragone di scala; testo originale «a circa 100 metri di altezza», ora «più in alto di ogni cima». Il paragone è dell'autore (non di Jfs) e Jfs può cambiarlo; «torre» evitato perché due righe sotto sale già «Una torre». Ritocchi proposti: «una incudine» in «un'incudine»; «incudine» ripetuta nella chiusa di Moradin, nella caduta (2 di 3) e in Thorik; «iniziando a pulsare» e «inizia a cambiare» a distanza di poche righe; «la luce e la sua forza ardente vi ingloba» (soggetto doppio, verbo singolare); virgola dopo «Poi sospinti a circa 100 metri di altezza»; «Te ti tiene» (Artemis) senza virgola dopo «Te»; «Ti tiene su un muro» (Tordek) ambiguo; «il fuoco del Rubino è speso» ripetuto con «il potere della gemma rossa»; box 1 della caduta a 12 righe e box 3 a 11 (al tetto).
-### MS-0454 · 2026-12-12 · R-225: schede della Corona S3 e di Aegis Fang S1 corrette per la stampa del 13/12
+
+### MS-0492 · 2026-12-12 · R-225: schede della Corona S3 e di Aegis Fang S1 corrette per la stampa del 13/12
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5460,7 +6015,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_versioni_artefatti` 5 passed, `validate_specchietti --richiedi-tutti` 0 errori; SRD Commune: 10 minuti, 1 domanda per livello, 100 PE.
 - **Questioni aperte:** per Jfs, aura della Forgia Eterna dopo la prima volta (azione e durata); Comunione (numero di domande e costo 100 PE); Mente Vuota con Volontà Adamantina (ridondanza); poteri del Manto RD «epico e male» (D7) contro «5/epico» di DEF-4; specchietto della Corona con la marca INFERRED sull'Aura.
 
-### MS-0455 · 2026-12-12 · R-225: lettura a freddo sulle schede Corona S3 e Aegis S1
+### MS-0493 · 2026-12-12 · R-225: lettura a freddo sulle schede Corona S3 e Aegis S1
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5468,11 +6023,11 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-225
 - **Temi:** corona aegis lettura-a-freddo ca-netta rd-manto
 - **Origine:** rilievi del lettore a freddo sul commit 4da4fd235, verificati sui file e sul canone.
-- **Testo:** CA netta del dono scritta su Corona 03 (giocatore, DM) e specchietto: deflessione +2, -1 CA a parte, +1 netto (state.md r.91 e r.406). Rubino speso nel Salto al 1372, non nella battaglia di mille anni fa (specchietto e state.md r.418). RD del Manto «5/epico e malvagio»: la modifica a DEF-4 è stata poi ritirata (MS-0465). Aura della Forgia: azione standard e durata scritte sul foglio giocatore senza INFERRED, in attesa della scelta di Jfs. Valore della Mente Vuota (120.000 mo, audit §10) dichiarato su Corona 03. Aegis S1: tolto il valore in mo dal foglio giocatore, Bane «1/incontro». Blocchi «NOTE PER IL DM» spostati dagli specchietti ai master DM. Corona S3 r9, Aegis S1 r6. Il ramo «Ho rifiutato» non è stato aggiunto: il dono è canone (state.md r.91).
+- **Testo:** CA netta del dono scritta su Corona 03 (giocatore, DM) e specchietto: deflessione +2, -1 CA a parte, +1 netto (state.md r.91 e r.406). Rubino speso nel Salto al 1372, non nella battaglia di mille anni fa (specchietto e state.md r.418). RD del Manto «5/epico e malvagio»: la modifica a DEF-4 è stata poi ritirata (MS-0503). Aura della Forgia: azione standard e durata scritte sul foglio giocatore senza INFERRED, in attesa della scelta di Jfs. Valore della Mente Vuota (120.000 mo, audit §10) dichiarato su Corona 03. Aegis S1: tolto il valore in mo dal foglio giocatore, Bane «1/incontro». Blocchi «NOTE PER IL DM» spostati dagli specchietti ai master DM. Corona S3 r9, Aegis S1 r6. Il ramo «Ho rifiutato» non è stato aggiunto: il dono è canone (state.md r.91).
 - **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** scelte per Jfs: azione dell'Aura, Comunione (1 round o 10 minuti), azione di Intuito di Moradin, CD 15 di Comando, allineamento di Aegis, LI di Cura ferite e Resistere all'energia, sovrapposizioni Corona/Aegis. Le pagine S0 di Aegis sono superate e non sono state toccate.
 
-### MS-0456 · 2026-12-12 · R-225: seconda lettura a freddo, Corona S3 r10, S2 r7 e Aegis S1 r8
+### MS-0494 · 2026-12-12 · R-225: seconda lettura a freddo, Corona S3 r10, S2 r7 e Aegis S1 r8
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5480,11 +6035,11 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-225
 - **Temi:** corona aegis lettura-a-freddo dono smeraldo
 - **Origine:** seconda lettura a freddo sul commit 5b3238f20, verificata sui file e su `campaign/state.md`.
-- **Testo:** Dragondoom con +4 e danni sacri; Bane contro Fauci sempre attivo, solo lo scosso 1/scontro. Dono di Thorik trattato come fatto sulle pagine giocatore, nel master DM i rami restano storia con la riga «al tavolo: ha donato». Smeraldo: 1.000 mo a ogni uso. Tolti dai fogli giocatore il banner «Non stampare», le note da redazione e le caselle. Il piede di pagina di Corona e Aegis è ora confrontato dal test con la matrice. Rinumerate MS-0454 e MS-0455 per la collisione con MS-0453 (#889).
+- **Testo:** Dragondoom con +4 e danni sacri; Bane contro Fauci sempre attivo, solo lo scosso 1/scontro. Dono di Thorik trattato come fatto sulle pagine giocatore, nel master DM i rami restano storia con la riga «al tavolo: ha donato». Smeraldo: 1.000 mo a ogni uso. Tolti dai fogli giocatore il banner «Non stampare», le note da redazione e le caselle. Il piede di pagina di Corona e Aegis è ora confrontato dal test con la matrice. Rinumerate MS-0492 e MS-0493 per la collisione con MS-0491 (#889).
 - **Verifica:** test_versioni_artefatti (6), validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** scelte per Jfs sulla Corona (cosa cerca, durata del +4 dell'Aura, uso settimanale alla prima attivazione, Chiave del Tempo, tipo del bonus di deviazione) e su Aegis (disarmo del Ritornante, LI delle cure, Dragondoom con il Bane, arco e sensi).
 
-### MS-0457 · 2026-12-12 · R-225: terza lettura a freddo, Corona S3 r11, S2 r8 e Aegis S1 r9
+### MS-0495 · 2026-12-12 · R-225: terza lettura a freddo, Corona S3 r11, S2 r8 e Aegis S1 r9
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5496,7 +6051,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, validate_specchietti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: Ritornante (torna in mano o cade), caselle dell'esito del duello, cosa cerca la Guida di Moradin, livello di incantatore del Condotto Divino, somme contro un drago con Dragondoom e Bane, Mente Vuota contro gli effetti mentali dell'Aura, durata del +4 di morale e distanza di «ti vede».
 
-### MS-0458 · 2026-12-12 · R-225: quarta lettura a freddo, Corona S3 r12, S2 r9 e Aegis S1 r10
+### MS-0496 · 2026-12-12 · R-225: quarta lettura a freddo, Corona S3 r12, S2 r9 e Aegis S1 r10
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5508,7 +6063,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** il commento NOTE PER IL DM nello specchietto della Corona non si toglie (lo richiede validate_specchietti); effetto al TS fallito del Giudizio della Montagna e coerenza del Bastione 9 m/140 m3 non sono in SRD; LI delle cure di Aegis a Jfs.
 
-### MS-0459 · 2026-12-12 · R-225: quinta lettura a freddo, Corona S3 r13, S2 r10 e Aegis S1 r11
+### MS-0497 · 2026-12-12 · R-225: quinta lettura a freddo, Corona S3 r13, S2 r10 e Aegis S1 r11
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5520,7 +6075,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: LI delle cure di Aegis, prova di Ego 20 contro Thorik e suo bonus di Volontà, cosa cerca la Guida di Moradin con tre gemme, Ritornante dopo uno spostamento.
 
-### MS-0460 · 2026-12-12 · R-225: sesta lettura a freddo, Corona S3 r14, S2 r11 e Aegis S1 r12
+### MS-0498 · 2026-12-12 · R-225: sesta lettura a freddo, Corona S3 r14, S2 r11 e Aegis S1 r12
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5532,7 +6087,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: durata del +4 e dello scosso dell'Aura, esito del fallimento al Giudizio della Montagna, prova di Ego 20 e bonus di Volontà di Thorik, Ritornante dopo uno spostamento, Quaternità nelle pagine giocatore di Tordek e del Ring.
 
-### MS-0461 · 2026-12-12 · R-225: settima lettura a freddo, Corona S3 r15, S2 r12 e Aegis S1 r13
+### MS-0499 · 2026-12-12 · R-225: settima lettura a freddo, Corona S3 r15, S2 r12 e Aegis S1 r13
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5544,7 +6099,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: Eco del Custode con Thorik stesso protetto o adiacente, Colpo dell'Alba Oscura (chi riceve lo schivare, azione), durata del +4 morale, Giudizio della Montagna, Ego, Ritornante. Il validatore degli specchietti confronta ancora con la scheda 00 superata (solo avvisi).
 
-### MS-0462 · 2026-12-12 · R-225: ottava lettura a freddo, Corona S3 r16, S2 r13 e Aegis S1 r14
+### MS-0500 · 2026-12-12 · R-225: ottava lettura a freddo, Corona S3 r16, S2 r13 e Aegis S1 r14
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5556,7 +6111,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: Bastione (14 m³, Muro di pietra o 140 confermato), esito del TS del Giudizio, raggio, Eco del Custode, Ego 20, Colpo e +1 schivare, durata del +4 morale, Benedizione [Mentale] contro Mente Vuota, Ritornante dopo uno spostamento, LI delle cure, Quaternità nelle pagine di Tordek e del Ring. S2 non si ristampa per Comando, Trinità e −1 CA a parte.
 
-### MS-0463 · 2026-12-12 · R-225: nona lettura a freddo, Corona S3 r17, S2 r14 e Aegis S1 r15
+### MS-0501 · 2026-12-12 · R-225: nona lettura a freddo, Corona S3 r17, S2 r14 e Aegis S1 r15
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5568,7 +6123,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, incorpora_immagini_artefatti, gate_locale --pre-push.
 - **Questioni aperte:** per Jfs: le dieci card del master Corona (nuova: Forgia della Vita, ora, azione standard o un'ora) e la card 2 di Aegis. Il commento NOTE PER IL DM resta negli specchietti perché il validatore lo richiede.
 
-### MS-0464 · 2026-12-12 · R-225: due scelte di Jfs, Forgia della Vita e cure dell'ascia (Corona S3 r18, S2 r15, Aegis S1 r16)
+### MS-0502 · 2026-12-12 · R-225: due scelte di Jfs, Forgia della Vita e cure dell'ascia (Corona S3 r18, S2 r15, Aegis S1 r16)
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5580,7 +6135,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** test_versioni_artefatti, test_validate_specchietti, validate_specchietti --richiedi-tutti, gate_locale --pre-push.
 - **Questioni aperte:** nessuna su queste due card.
 
-### MS-0465 · 2026-12-12 · R-225: DEF-4, DEF-5 e i booklet d'arco tornano al ramo base
+### MS-0503 · 2026-12-12 · R-225: DEF-4, DEF-5 e i booklet d'arco tornano al ramo base
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5588,11 +6143,11 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-225
 - **Temi:** corona aegis booklet apparato
 - **Origine:** CI rossa su #890 (`validate_booklets`: rilievo «A decisione del repo» in stampa, tetto 0).
-- **Testo:** le modifiche di MS-0455, MS-0456 e della seconda lettura a `ARC07-DEF-4` (RD del Manto «epico e malvagio» in r.4124, Ego 20 nella battuta di Aegis) e a `ARC07-DEF-5` (CA netta +1) sono ritirate con `git checkout` dal ramo base, insieme ai cinque booklet d'arco. Restano solo Corona e Aegis. `campaign/state.md` (Rubino speso nel Salto) e i tre script degli specchietti (azione «Veloce», test del piede di pagina) restano perché servono a #890.
+- **Testo:** le modifiche di MS-0493, MS-0494 e della seconda lettura a `ARC07-DEF-4` (RD del Manto «epico e malvagio» in r.4124, Ego 20 nella battuta di Aegis) e a `ARC07-DEF-5` (CA netta +1) sono ritirate con `git checkout` dal ramo base, insieme ai cinque booklet d'arco. Restano solo Corona e Aegis. `campaign/state.md` (Rubino speso nel Salto) e i tre script degli specchietti (azione «Veloce», test del piede di pagina) restano perché servono a #890.
 - **Verifica:** validate_booklets, gate_locale --pre-push.
 - **Questioni aperte:** se la RD del Manto e la CA netta vanno in DEF-4 e DEF-5, serve una PR a parte, con il rilievo scritto come apparato marcato.
 
-### MS-0466 · 2026-12-12 · R-225: seconda verifica dei sei pregen ARC08, con la fonte di ogni numero
+### MS-0504 · 2026-12-12 · R-225: seconda verifica dei sei pregen ARC08, con la fonte di ogni numero
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5604,7 +6159,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `gate_locale.py --pre-push` (esito nel rapporto del thread).
 - **Questioni aperte:** dieci scelte per il DM (vedi riga del CHANGELOG); `comunione` di Harbek è citata in ARC08-DEF-1 e DEF-2 ma non è più sulla carta.
 
-### MS-0467 · 2026-12-12 · R-225: terza verifica dei sei pregen ARC08, i rilievi della lettura a freddo
+### MS-0505 · 2026-12-12 · R-225: terza verifica dei sei pregen ARC08, i rilievi della lettura a freddo
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5622,7 +6177,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `gate_locale.py --pre-push` (esito nel rapporto del thread).
 - **Questioni aperte:** `comunione` di Harbek nelle scene DEF-1 e DEF-2; TS di Dara non ricostruibili; +1 naturale di Dara e Nala; terzo incantesimo di 3° di Nala; Frantumare o Silenzio da togliere.
 
-### MS-0468 · 2026-12-12 · R-225: la serata di ripresa parte dal duello avanzato, con Tordek accanto a Thorik
+### MS-0506 · 2026-12-12 · R-225: la serata di ripresa parte dal duello avanzato, con Tordek accanto a Thorik
 
 - **Data:** 2026-12-12
 - **PR:** —
@@ -5642,7 +6197,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Il pegno di Artemis (decisione di Jfs, 13/12, versione leggera):** il riposo della caduta, che vale come una notte di sonno, non toglie il livello negativo del pegno; sparisce da solo all'alba successiva all'arrivo, senza il TS delle 24 ore e senza perdita di livello `[CANONE — DM 2026-12-13]`. Nel salto Artemis sale al 14° con livello effettivo 13. Scritto in DEF-4 Scena 13-bis punto 3 e §8 A, nella regia del duello §5 e in DEF-5 §8 e §8 A, con la ragione solo per il DM (la forza ardente del Rubino). Testo di regola letto dal regolista sull'SRD 3.5 («Energy Drain and Negative Levels», *Restoration*). Restano aperti, non scritti come canone: se il salto toglie l'affaticato del pegno (DEF-5 dice otto ore e alba; Thorik perde l'affaticato della Benedizione nel salto), quale slot perde il Warlock (tabella in Complete Arcane), se il −5 pf tocca i massimi, il talento del 14° con un livello negativo (DMG non riscontrato). Le righe di scala «gruppo di 14°» di DEF-4 non contraddicono la regola e restano.
 - **Questioni aperte:** per Jfs: (1) i tre round di Tordek giocano prima dell'iniziativa con gli altri fermi (consigliata, come state.md r.92) o nell'ordine normale uno per turno; (2) «Sulle mura» di DEF-4 dice camminamento sud, regia, foglio e state dicono est; (3) Cintura contro cariche, DEF-4 r.3352 e r.3770 contro state.md r.408; (4) formule del Salto Fiammeggiante in 05b (tabella ×3 m contro sezione C) e livello 13°; (5) livello al 14°: regia §1 e §7 «primo riposo» contro b.803 «nel salto»; (6) G8: DEF-4 «Chi non vola» e r.3512-3521 assegnano ruoli ai PG, contro la regola del 9/12 per cui il DM non suggerisce come combattere; (7) il «−2 senza Balvar» resta, ma la sua ragione (la soglia spostata) è caduta.
 
-### MS-0469 · 2026-12-13 · R-225: il salto normale obliquo sale un quarto, il Fiammeggiante la metà
+### MS-0507 · 2026-12-13 · R-225: il salto normale obliquo sale un quarto, il Fiammeggiante la metà
 
 - **Data:** 2026-12-13
 - **PR:** #892
@@ -5654,33 +6209,71 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** in `05b_Bracieri_Salto_Fiammeggiante.md` la regola del normale passa al quarto, per difetto al quadretto: sotto i 4 quadretti in avanti (6 m, tiro sotto 20) non si sale di un quadretto intero. La colonna del normale obliquo diventa: tiro 15 meno di 1,5 m / 4,5 m; 20 1,5/6; 25 1,5/7,5; 30 1,5/9; 35 1,5/10,5; 40 3/12 (prima 1,5/3/3/4,5/4,5/6 m su). La sezione C e il caso del 13° erano rimasti ai tre quarti: ora 5 punti 7,5/15 m, 6 punti 9/18, 7 punti 10,5/21, 8 punti 12/24 (prima 4,5/10,5; 6/13,5; 7,5/15; 9/18). Nota DM 4 nuova con la storia. In `05c` l'esempio del normale a tiro 25 passa da 3 m a 1,5 m su; la nota 4 dice la regola nuova con la storia. In `05` la regola del Fiammeggiante porta anche il tag del 13/12.
 - **Questioni aperte:** la tabella di confronto di 05b usa lo stesso tiro per il normale (che contiene il +10 dei Bracieri) e per il Fiammeggiante (che non lo contiene): a parità di dado i due totali differiscono di 10. Va deciso se la tabella resta «a parità di tiro» o passa a parità di dado.
 
-### MS-0470 · 2026-12-13 · R-225: la sequenza del Rubino dopo il drago
+### MS-0508 · 2026-12-13 · R-225: la sequenza del Rubino dopo il drago
 
 - **Data:** 2026-12-13
 - **PR:** #894
 - **ADR:** —
 - **Nodo:** R-225
 - **Temi:** rubino sequenza-rubino orda forgia vento voce-di-moradin salto ritorno def-5 pregen
-- **Origine:** messaggio di Jfs del 13/12/2026 riportato dal coordinatore: il Rubino non si attiva subito alla fuga o alla morte del drago, e il repo lo diceva in più punti. La sequenza è quella già canone del 13/12 (05:36, 05:41, 05:43, card 06:04-06:06, MS-0468): drago caduto o fuggito, rito della Scena 12 (il Rubino compare sulla Corona di Thorik, torque, Aura), poi in testa alla Scena 13 la forgia dal cuore della montagna, il vento caldo verso fuori, le tre battute, la voce di Moradin nella valle; solo allora l'orda fugge; poi il salto (13-bis). Marcatore `[CANONE — DM 2026-12-13, sequenza Rubino]`.
+- **Origine:** messaggio di Jfs del 13/12/2026 riportato dal coordinatore: il Rubino non si attiva subito alla fuga o alla morte del drago, e il repo lo diceva in più punti. La sequenza è quella già canone del 13/12 (05:36, 05:41, 05:43, card 06:04-06:06, MS-0506): drago caduto o fuggito, rito della Scena 12 (il Rubino compare sulla Corona di Thorik, torque, Aura), poi in testa alla Scena 13 la forgia dal cuore della montagna, il vento caldo verso fuori, le tre battute, la voce di Moradin nella valle; solo allora l'orda fugge; poi il salto (13-bis). Marcatore `[CANONE — DM 2026-12-13, sequenza Rubino]`.
 - **Testo:** frasi per il DM corrette, nessuna prosa tagliata. `ARC07-DEF-4`: «Quando si gioca», il canone in testa, «Come si chiude», Scena 12 Momento 1 («motore fermo nell'incasso, che aspetta la Scena 13» al posto di «motore acceso»), §6 righe «evitano il duello» e «vinto sporco», §9 «Ponte» (salto e tre serate coi pregen); nota nuova «Dal drago alla forgia» sotto il «Quando» della Scena 12. `ARC07-DEF-5`: «Quando si gioca» (dopo il salto e le tre serate coi pregen, come la Scena 1 e il canone del 30/11; prima diceva «subito dopo la vittoria»), «La serata in tre frasi», «Dove siete», §3 e la sua «Meccanica». `ARC07-DEF-2` (portale del Tempo, A6), `ARC07-00-INDICE` riga 4, `ARC08-11-PONTE-ARRIVO` (riga Corona e «Il motore»). Regia del duello: §0 atto III, §3 «Cosa cambia in tutti i rami» (l'orda fugge alla voce, non alla caduta del drago), §4 Scena 13 (forgia e vento, tre box, voce). Foglio della serata: la riga del Rubino, a parole invariate (520, il tetto). Booklet ARC07 rigenerati con `build_booklet_html.py --format both`.
 - **Verifica:** `validate_modules`, `validate_docs --sorgenti`, `validate_corredo`, `validate_booklets` ok; `cricchetto_prosa` 0 peggiorati; `lessico_regole controlla` sconosciuti 0 prima e dopo; box 80, 0 oltre 12 righe, 0 con parentesi, prima e dopo.
 - **Questioni aperte:** per Jfs, da applicare solo col suo sì: (1) `ARC08-DEF-1` «Quando si gioca» dice ancora «subito dopo il box dello strappo di `ARC07-DEF-5` (Scena 1)» `[CANONE — DM 2026-10-21]`, contro il canone del 30/11 (pregen dopo il salto, Scena 1 dopo le tre serate); (2) testi detti ai giocatori: Scena 12 di DEF-4, righe del DM «poi si accende la pietra» e «La pietra si accende uguale», e box della caduta 1 di 3 «si materializza», dove la gemma è già comparsa; (3) appendice giocatore `98-APPENDICE-TERRE-DI-HAMMERFIST.md` «si accende a duello finito»; (4) scheda giocatore della Corona «si è acceso una volta, alla vittoria»; (5) `ARC08-11` dice che l'Aura la prima volta dura «fino all'alba della battaglia antica», DEF-5 §0-bis e la regia dicono fino all'alba del 1372.
 
-### MS-0471 · 2026-12-13 · R-225: schede della Corona e di Aegis Fang, i pezzi che mancavano
+### MS-0509 · 2026-12-13 · R-225: schede della Corona e di Aegis Fang, i pezzi che mancavano
 
 - **Data:** 2026-12-13
 - **PR:** —
 - **ADR:** —
 - **Temi:** corona aegis-fang schede-artefatti tema-html quaternita radici-della-memoria registro-rituali ritornante richiamo-ancestrale aura r-225
 - **Origine:** messaggio di Jfs del 13/12/2026 (10:11) riportato dal coordinatore: lo stile della Corona e di Aegis Fang sembrava diverso dalle versioni date ai giocatori, e nelle schede generate mancavano dei pezzi.
-- **Numero:** MS-0471, dopo la MS-0470 della #894 (unita sul ramo di gruppo, 280f7a7dc).
+- **Numero:** MS-0509, dopo la MS-0508 della #894 (unita sul ramo di gruppo, 280f7a7dc).
 - **Misura:** il tema HTML è lo stesso dal 25/09 (CSS `be9176e1` nella Corona, `20bc5b14` in Aegis S0). Il 30/11 le schede date ai giocatori erano `corona · S2 · r6` e `aegis · S0 · r8` con quel tema, rese con Chrome headless. La differenza che Jfs vede viene dal contenuto: sezioni tolte da #890 e riquadri nuovi.
 - **Decisione (Jfs):** l'Aura la prima volta dura fino all'alba del 1372; Ritornante nella scheda giocatore: «torna appena prima del tuo turno successivo; la riprendi con un'azione gratuita»; Quaternità e Radici della Memoria restano solo nelle pagine DM di Tordek e del Ring.
 - **Testo:** ripristinati verbatim dalla versione del 30/11: Richiamo Ancestrale «(disarmato, l'ascia ti torna in mano da 30 m)» in Aegis S1 (giocatore e DM); il riquadro DM «Il Rituale 3, già deciso» in `03_Corona_3_Gemme_DM.html`. Corona giocatore: Quaternità e Radici (C2), Registro con Rituali 1-3 e Smeraldo acceso 2026-07-31 (C7) e il guardiano del Nodo (C8) tornano come erano, in attesa di Jfs. Versioni: Corona S3 r19, Aegis S1 r17.
 - **Verifica:** `validate_modules`, `validate_corredo`, `validate_booklets`, `validate_docs --sorgenti`, `cricchetto_prosa`, `check_plans_discipline`, `memoria.py --check`, `memoria_storica --check`, test di versioni e specchietti ok.
 - **Questioni aperte:** per Jfs, C2, C7, C8; per il regolista, C3, C4, C9, C10, C11 (elenco con riga in `confronto.md` della consegna).
 
-### MS-0472 · 2026-12-17 · R-264: Dara con il Cragtop Archer di Races of Stone, BAB +12 e TS +14/+11/+5
+### MS-0510 · 2026-12-13 · R-225: il booklet del duello parte dal duello, con il ritorno a Hammerfist in coda
+
+- **Data:** 2026-12-13
+- **PR:** —
+- **ADR:** ADR-0107, ADR-0122, ADR-0145, ADR-0147
+- **Nodo:** R-225
+- **Temi:** booklet duello ordine-capitoli in-tre-righe ritorno-hammerfist pregen immagini
+- **Origine:** compito del coordinatore del 13/12/2026 per la serata del 14/12: portare il booklet del duello al livello di Notte e Alba.
+- **Testo:** ordine nuovo del manifest: foglio, riferimento rapido, I regia, II duello con Skullcrusher, III mappa M7-B, IV cast, V chi c'è stanotte, VI rituale, VII Rubino e salto, VIII ferite, IX PX ed echi, X ritorno a Hammerfist 1372, X-bis box dello strappo, appendici. I rimandi «capitolo VI» di regia e intro passano a VII. «In tre righe» entra in DEF-4 alle Scene 12, 13 e 13-bis, senza i segni senza-scheda perché quelle scene non hanno la scheda da tavolo e i segni le farebbero sparire. Nuove immagini con provenienza nota: Re Thorek I e Thorgrim (Scena 12), il portale del Tempo (Scena 13-bis). Passo 3: letto da DM tutto il PDF (101 pagine); tolti da DEF-4 il testo di lavorazione (tabella «Le card aperte di A.5», «bozza», «card 13, chiusa») e rifatte le frasi degli argani, che dipendevano da un apparato non stampato. Il rimando «cap. VII, p. 58» è giusto: il titolo della Scena 13-bis sta in fondo a p. 58.
+- **Questioni aperte:** `misura_ordine` conta difetti (R2 e R6) perché il duello, che è gioco, viene prima del cast e di «Chi c'è», che sono preparazione: scelta del coordinatore. Le immagini sono 9, non 10: i sei ritratti dei pregen non hanno provenienza nel repo e non passano il gate d'uscita. M7-R non è nell'appendice mappe.
+
+### MS-0511 · 2026-12-13 · R-225: gli artefatti si separano nello standard dei manuali
+
+- **Data:** 2026-12-13
+- **PR:** #895
+- **ADR:** —
+- **Nodo:** R-225
+- **Temi:** corona aegis-fang interazioni-artefatti schede-artefatti registro-sblocchi r-225
+- **Origine:** richiesta di Jfs del 13/12/2026 alle 22:03 riportata dal coordinatore: separare le schede degli artefatti nello standard dei manuali.
+- **Testo:** Decisione di Jfs: Corona di Adamantio e Aegis Fang hanno una scheda giocatore e una DM con tutti i poteri attuali, senza cronologia; le interazioni stanno in un foglio a parte, «Interazioni tra artefatti», giocatore e DM, con la sezione «Solo DM». I pezzi tolti dalle schede stanno nei «Registri degli sblocchi» delle schede DM.
+- **Scelta di lavoro:** dove il ramo e il madre divergono vince HEAD. Bane e Dragondoom si sommano solo contro i draghi. Nella Corona giocatore il titolo «Protezione» dice +2, netto +1 alla CA.
+- **Verifica:** controllo voci 1255 frasi, 0 mancanti; `test_versioni_artefatti` 6 passati.
+- **Solo qui:** il foglio Interazioni non ha versione propria nel registro delle versioni.
+- **Questioni aperte (card):** Bastione 140 o 14 m³; la Ghianda in Interazioni giocatore; la durata del +4 dell'Aura; l'azione dei poteri indicati senza azione.
+
+### MS-0512 · 2026-12-14 · R-225: rilettura del booklet con un modello più forte e distanza dalle AP
+
+- **Data:** 2026-12-14
+- **PR:** #895
+- **ADR:** —
+- **Nodo:** R-225
+- **Temi:** booklet duello rilettura-modello-forte distanza-ap misura-stampa r-225
+- **Origine:** richieste di Jfs del 14/12/2026 alle 07:47 e 08:07 (rileggere con un modello più forte se la misura migliora, scrivere il metodo, misurare la distanza da Paizo e Wizards), con la deroga alla soglia di quota delle 08:03.
+- **Testo:** Riordino dei capitoli scelto da Jfs, tetti di misura_stampa dichiarati (Duello 31, Notte e Alba 69, Serata 56, Mille anni 54). Lettore a freddo con modello opus sul testo estratto (101 pagine): 43 difetti, 3 bloccanti e 40 fastidi. Corretti i tre bloccanti: il drago ha −2 a tutto dopo la morte di Balvar, la soglia di fuga è 112 pf, la legenda M7-B del re. Scheda Scena 11 a 720 parole, foglio della serata a 520. Metodo e tabella della distanza dalle AP in `plans/esperimenti/rilettura-modello-forte-duello-2026-12-14/METODO-E-DISTANZA-AP.md`.
+- **Verifica:** `test_misure_in_prova` 16 passati; `misura_stampa --check` del Duello verde sui tetti (101 pagine, corpo 10,0, 0 sotto 7 pt); `misura_distanza_pagine` identica prima e dopo.
+- **Solo qui:** il miglioramento misurato vale per i tre bloccanti; manca una seconda lettura che lo dimostri sul resto.
+- **Questioni aperte:** 40 fastidi (livello 14° detto in più modi, rimandi «p. 67-bis» e «del master», «attraverso la Catena»); tagli di schede duplicate e di pagine su PNG fuori scena, che sono di Jfs.
+
+### MS-0513 · 2026-12-17 · R-264: Dara con il Cragtop Archer di Races of Stone, BAB +12 e TS +14/+11/+5
 
 - **Data:** 2026-12-17
 - **PR:** #938
@@ -5692,7 +6285,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** test del simulatore 11/11; l'impronta delle creature cambia in due chiavi, quelle di Dara (derivati ts → [], scrivibile true → false: lo scritto ora coincide col calcolo).
 - **Questioni aperte:** Dara non ha Mountain Warrior, requisito del Cragtop Archer, e le capacità della classe non sono applicate: due card a Jfs. PDF di Nala e Dara da rigenerare dopo il merge.
 
-### MS-0473 · 2026-12-18 · R-264: Dara prende Mountain Warrior al posto di Schivare e porta le capacità del Cragtop Archer
+### MS-0514 · 2026-12-18 · R-264: Dara prende Mountain Warrior al posto di Schivare e porta le capacità del Cragtop Archer
 
 - **Data:** 2026-12-18
 - **PR:** —

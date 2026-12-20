@@ -37,9 +37,9 @@
 > vive per la battaglia. Grida "Seguitemi!" e gettati per primo nella
 > mischia. Il tuo compito è tenere la linea e proteggere il Re.*
 
-- **PF** 142 · **Iniziativa** +1 · **CA** 26, contatto 13, colto alla sprovvista 26 (10 + 10 Armatura Completa Nanica +2 + 3 Scudo Pesante +1 + 1 Des + 1 Schivare + 1 Schivare da Campione Nanico) · **Velocità** 6 m
+- **PF** 142 · **CA** 25 (Arm. Completa +2, Scudo Pesante +1, Des +1, Schivare +1) · **Velocità** 6m
 - **TS**: Tempra +15, Riflessi +5, Volontà +8
-- **Attacco** +21/+16/+11 in mischia — *Martello da Guerra degli Avi +2* (1d8+9, ×3) · **Lotta** +18
+- **Attacco** +21/+16/+11 in mischia — *Martello da Guerra degli Avi +2* (1d8+9, ×3)
 - **For** 20, **Des** 13, **Cos** 20, **Int** 10, **Sag** 10, **Car** 12
 - **Abilità**: Intimidire **+17**, Artigianato (pietra) **+12**, Ascoltare +2,
   Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0,
@@ -66,6 +66,7 @@
   tracce degli orchi all'aperto), Scalare **+18**, Conoscenze (natura) **+18**,
   Percepire Intenzioni +2, Diplomazia +0, Intimidire +0
 - **Lingue**: Comune, Nanico, Gigante
+- **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, *Asce Naniche Gemelle +2*, *Mantello Elfico*, cannocchiale
 - **Cannocchiale**: quello che guardi si vede due volte più grande. Senza,
   le CD per contare l'orda dal crinale salgono di 10.
 - **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Mountain Warrior, Tiro Lontano, Tiro Rapido, Tiro Multiplo
@@ -78,9 +79,9 @@
 > *Sei un anziano saggio, fede in Moradin che brucia come lava.
 > Consigliere spirituale del Re, custode delle rune.*
 
-- **PF** 114 · **Iniziativa** +1 · **CA** 22, contatto 11, colto alla sprovvista 21 (10 + 8 Armatura a Bande +2 + 3 Scudo Pesante +1 + 1 Des) · **Velocità** 6 m
+- **PF** 114 · **CA** 22 (Armatura a Bande +2, Scudo Pesante +1, Des +1) · **Velocità** 6m
 - **TS**: Tempra +14, Riflessi +5, Volontà +17
-- **Attacco** +13/+8 in mischia — *Martello da Guerra Sacro +2* (1d8+5, ×3) · **Lotta** +11
+- **Attacco** +13 in mischia — *Martello da Guerra Sacro +2* (1d8+5)
 - **For** 16, **Des** 12, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15
 - **Abilità**: Concentrazione **+20**, Conoscenze (religione) **+8**,
   Sapienza Magica **+16**, Ascoltare +6, Osservare +6, Percepire Intenzioni
@@ -189,11 +190,8 @@
 | **Attacco base** | sempre | +21/+16/+11, danni 1d8+9 (×3 sul critico) | Combattere +21 |
 | **Attacco Poderoso** | prima di tirare, a ogni attacco del turno | togli 3: +18/+13/+8, danni 1d8+12 · togli 6: +15/+10/+5, danni 1d8+15 · togli 10: +11/+6/+1, danni 1d8+19 | no |
 | **Colpo Devastante** | 3 volte al giorno, azione gratuita, lo dichiari prima di attaccare | se colpisci, **+4d6** danni (in media 14) | no |
-| **Postura Difensiva** | 2 volte al giorno, azione gratuita, dura 10 round | For 22 e Cos 24: attacco +22/+17/+12, danni 1d8+10, **+26 pf** (168 in tutto), CA 30, Tempra +19, Riflessi +7, Volontà +10. Non ti puoi spostare dal posto che difendi. Alla fine sei senza fiato: −2 For fino a fine scontro, e i 26 pf in più si perdono | no: dura meno di un round di battaglia |
-| **Incalzare** e **Incalzare Potenziato** | quando un tuo attacco manda un nemico a 0 pf o sotto | subito un attacco in più, con lo stesso bonus, contro un altro nemico a portata; con Incalzare Potenziato non c'è un massimo per round (senza, una volta sola). Niente passo di 1,5 m prima | no |
-| **Riflessi in Combattimento** | quando provochi un attacco di opportunità | quando un nemico ti offre un attacco di opportunità, ne fai fino a 2 per round (1 più il bonus di Destrezza +1), anche da colto alla sprovvista | no |
-| **Spezzare Migliorato** | quando attacchi l'arma o lo scudo di un nemico | non provochi attacchi di opportunità e hai **+4** al tiro | no |
-| **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** morale ai tiri salvezza | è già dentro il gesto Comandare |
+| **Postura Difensiva** | 3 volte al giorno, azione standard, dura 3 round | For e Cos 24: attacco +23/+18/+13, danni 1d8+11, **+26 pf** (168 in tutto), Tempra +17, Volontà +10 | no: dura meno di un round di battaglia |
+| **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** ai tiri salvezza | è già dentro il gesto Comandare |
 
 > **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro). Spenderlo non costa un'azione, e in un round se ne spende al più uno. Gli eroi mossi dal DM non spendono il punto.
 
@@ -229,9 +227,13 @@ Harbek prega ogni mattina gli incantesimi sotto. **Al giorno**: 6 trucchetti,
 8 di 1°, 7 di 2°, 6 di 3°, 5 di 4°, 5 di 5°, 4 di 6°, di cui uno per livello di
 dominio (Protezione e Terra). CD del tiro salvezza
 **16 + livello** dell'incantesimo. Gli attacchi di contatto in mischia
-(*Ferire*, le cure su un non morto) si tirano a **+11**.
-**Conversione spontanea**: puoi sciogliere un incantesimo preparato che non sia di
-dominio per lanciare al suo posto una *cura* di livello uguale o inferiore.
+(*Ferire*, le cure su un non morto) si tirano a **+11**. Il talento
+Incantesimi Potenziati fa +50% a tutti i dadi, ma occupa uno spazio di due
+livelli più alto: si può fare solo con incantesimi fino al 4°.
+Al giorno (con Sag 22 e i domini Protezione e Terra, uno slot di dominio per
+livello, segnato (dominio)): **6** trucchetti, **8** di 1°, **7** di 2°,
+**6** di 3°, **5** di 4°, **5** di 5°, **4** di 6°. I conti qui sotto stanno in
+questi slot e non oltre.
 
 | Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
@@ -242,8 +244,8 @@ dominio per lanciare al suo posto una *cura* di livello uguale o inferiore.
 | ***Cura Ferite Leggere di Massa*** (5°) | fino a 16,5 m | cura **1d8+12** (in media 16,5) a 12 creature a non più di 9 m l'una dall'altra | **+1d4 PFU** a un reparto |
 | ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+14/+9**, danni **2d6+7**, CA 23, +12 pf (dalla Costituzione, non temporanei), riduzione del danno 6/male | Combattere +14 nel round di battaglia in cui lo lanci, insieme al gesto |
 | ***Rianimare Morti*** (5°) | tocco | riporta in vita un morto da non più di 12 giorni; serve un diamante da 5.000 mo | no |
-| ***Muro di Pietra*** (5°, dominio) | fino a 66 m | un muro di roccia di 12 quadrati da 1,5 m (spesso 7,5 cm; ognuno ha 45 pf e durezza 8), che si salda alla pietra intorno: chiude una breccia nel muro della fortezza o un passaggio | no |
 | ***Colpo Infuocato*** (5°) | fino a 66 m | colonna di fuoco sacro di 3 m di raggio e 12 m d'altezza: **12d6** (in media 42; TS Riflessi CD 21, metà) | **1d4+1 PFU** a un reparto |
+| ***Muro di Pietra*** (5°, dominio) | fino a 66 m, permanente | 12 riquadri da 1,5 m di pietra spessa 7,5 cm (o il doppio della superficie, spessa la metà): chiude una breccia | no |
 | ***Cura Ferite Critiche*** (4°) | tocco | cura **4d8+12** (in media 30) | no |
 | ***Immunità agli Incantesimi*** (4°, dominio) | tocco, dura 120 minuti | il bersaglio ignora **3** incantesimi di 4° livello o meno, scelti da te | no |
 | ***Libertà di Movimento*** (4°) | tocco, dura 120 minuti | niente lotta, paralisi, ragnatele né rallentamenti | no |
@@ -258,18 +260,15 @@ dominio per lanciare al suo posto una *cura* di livello uguale o inferiore.
 | ***Cura Ferite Moderate*** (2°) | tocco | cura **2d8+10** (in media 19) | no |
 | ***Forza del Toro*** (2°, ×2) | tocco, dura 12 minuti | **+4 Forza**: un guerriero colpisce a +2 e fa +2 danni | no |
 | ***Resistenza dell'Orso*** (2°) | tocco, dura 12 minuti | **+4 Costituzione**: +2 pf per livello e +2 Tempra | no |
-| ***Silenzio*** (2°) | fino a 264 m, dura 12 minuti | nessun suono in 6 m di raggio: lì nessuno lancia incantesimi con parole (TS Volontà CD 18 se lo metti su una creatura) | no |
+| ***Silenzio*** (2°) | fino a 264 m, dura 12 round | nessun suono in 6 m di raggio: lì nessuno lancia incantesimi con parole (TS Volontà CD 18 se lo metti su una creatura) | no |
 | ***Arma Spirituale*** (2°) | fino a 66 m, dura 12 round | un martello di forza attacca da solo a **+14/+9**, danni 1d8+4 | no |
-| ***Scudo su Altri*** (2°, dominio) | fino a 16,5 m, dura 12 ore | il bersaglio ha +1 alla CA e +1 ai TS e subisce metà dei danni; l'altra metà li prendi tu. Finisce se vi allontanate oltre la portata. Serve la coppia di anelli di platino | no |
+| ***Scudo su Altri*** (2°, dominio) | tocco, dura 12 ore | il bersaglio ha **+1** alla CA e ai tiri salvezza, e tu subisci metà dei danni che prende (se sei a 0 pf cade l'incantesimo) | no |
 | ***Cura Ferite Leggere*** (1°, ×4) | tocco | cura **1d8+5** (in media 9,5) | no |
 | ***Benedizione*** (1°, ×2) | alleati entro 15 m, dura 12 minuti | **+1** a colpire e ai TS contro la paura | no |
 | ***Favore Divino*** (1°) | su di te, dura 1 minuto | **+3** a colpire e ai danni | no |
-| ***Santuario*** (1°, dominio) | tocco, dura 12 round | chi vuole colpire il bersaglio tira un TS Volontà (CD 17): se fallisce perde l'attacco. Non protegge dagli incantesimi ad area; l'effetto finisce se il bersaglio attacca | no |
-| Orazioni | 6 al giorno: i sei preparati, una volta l'uno | *Guida* (+1 a un tiro), *Resistenza* (+1 ai TS), *Virtù* (1 pf temporaneo), *Luce*, *Riparare*, *Individuazione del Magico* | no |
-| **Scudo Pesante Runico +1** | sempre, finché lo imbracci | **RI 15**: chi ti lancia contro un incantesimo deve tirare 1d20 + il suo livello d'incantatore e fare almeno 15, o l'incantesimo non ti tocca. Ferma anche gli incantesimi dei tuoi alleati, finché non l'abbassi (azione standard) | no |
-| **Protezione** (dominio) | una volta al giorno, tocco | il bersaglio ha **+9** di resistenza al prossimo tiro salvezza, per 1 ora | no |
-| **Benedizione di Massa** | una volta al giorno (capacità di classe) | alleati entro 18 m: **+1** morale per 10 minuti | no |
-| **Scacciare Non Morti** | 9 volte al giorno | prova 1d20+4 (Carisma +2, +2 da Conoscenze religione); danni di scacciare 2d6+11 (9 di livello di chierico, +2 Carisma) | no |
+| ***Santuario*** (1°, dominio) | tocco, dura 12 round | chi lo riceve non è attaccato da chi non supera un TS Volontà CD 17; cade se attacca | no |
+| Trucchetti | a volontà fra i 6 preparati | *Guida* (+1 a un tiro), *Resistenza* (+1 ai TS), *Virtù* (1 pf temporaneo), *Luce*, *Riparare*, *Individuazione del Magico* | no |
+| **Scacciare Non Morti** | 9 volte al giorno | prova 1d20+4 (Carisma +2, +2 da Conoscenze religione); danni di scacciare 2d6+14 | no |
 | **Rune di Potere** | 3 volte al giorno, round completo | un'arma ottiene +1 per un'ora | no |
 
 > **Punto eroe** (uno per tutto l'assedio, da spendere dall'alba del Giorno 1). Spendilo in una di queste forme: **+8** a un tiro se lo dichiari prima di tirare, o **+4** dopo; **ripeti** un tiro e tieni il secondo, anche se è peggiore; **azione in più** nel tuo turno, standard o di movimento (chi compra il movimento per arrivare sul nemico attacca una volta sola); **agisci fuori turno**: fai subito il tuo turno, con una sola azione, standard o di movimento; **richiama**: riprendi un incantesimo già lanciato o un uso di un potere a usi giornalieri; **ispirazione**: chiedi al DM un indizio; **speciale**: tenta una cosa quasi impossibile, a giudizio del DM. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima di tirare, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Spenderlo non costa un'azione, e in un round se ne spende al più uno. Gli eroi mossi dal DM non spendono il punto.

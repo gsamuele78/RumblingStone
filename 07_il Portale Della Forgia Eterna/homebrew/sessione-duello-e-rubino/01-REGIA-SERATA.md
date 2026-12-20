@@ -39,12 +39,12 @@
 **Totale**: circa **2 ore e 25** nella colonna «tre ore», **3 ore e 15** in quella
 intera. I minuti del salto sono una stima: sei frasi lette al primo, tre al
 quarto, e quattro box del corpo nuovo. Il margine serve al duello, che con gli hobgoblin ancora sul
-camminamento può durare più dei 60-75 minuti del master. Per stare nelle tre
+camminamento può durare più dei 60-75 minuti previsti. Per stare nelle tre
 ore si taglia una cosa sola: il duello in tre scambi (`DEF-4` Appendice C.3).
-Con il re in campo il duello ha più pezzi da muovere del master: la guardia,
+Con il re in campo il duello ha più pezzi da muovere del duello base: la guardia,
 le baliste, gli argani e i tre round di Tordek. Se a 75 minuti il drago non è
 ancora alla soglia, il taglio resta lo stesso, il duello in tre scambi; e per
-la guardia non si tira (`DEF-4` A.5, round 2).
+la guardia non si tira (A.5, round 2).
 **La Scena 12 non si taglia**: se salta, il torque del re finisce murato
 nell'incudine, ed è un'eco più debole del gesto (`DEF-4` Scena 12, Momento 5).
 
@@ -66,12 +66,12 @@ ne tiene la stessa copia.
 | | Com'è |
 |---|---|
 | **Il duello** | già avanzato: Skullcrusher entra a **230 pf**, soglia di fuga **112** `[CANONE — DM 2026-12-12, 19:24]` `[CANONE — DM 2026-12-12, 17:32]` |
-| **Le posizioni** | quelle scritte qui sotto, re compreso; solo Tordek cambia: sul camminamento, accanto a Thorik, con tre round suoi `[CANONE — DM 2026-12-12, 19:24]` |
+| **Le posizioni** | quelle dell'immagine M7-B: i PG nel cortile, il drago in V1 con 230 pf rimasti, il re con circa 20 pf in meno per un attacco del drago subito prima; solo Tordek cambia: sul camminamento, accanto a Thorik, con tre round suoi `[CANONE — DM 2026-12-12, 19:24]` `[CANONE — DM 2026-12-14, 11:03]` |
 | **Il round in corso, e chi ha già agito** | da decidere al tavolo: a) un round nuovo, e nessuno ha ancora agito; b) si riprende il round interrotto, e chi aveva già agito aspetta <!-- apparato -->`[INFERRED — Da dove riparte l'ordine dei turni? (a) da un round nuovo, nessuno ha ancora agito; (b) dal round interrotto, e chi aveva già agito aspetta; (c) lo decide il DM al tavolo; base: il canone di dicembre dice «duello già avanzato» e non nomina il round]`<!-- /apparato --> |
 | **Il primo turno del drago** | da decidere al tavolo: a) non l'ha ancora fatto, e lo fa adesso; b) l'ha fatto nella serata di prova, e la Presenza è già tirata <!-- apparato -->`[INFERRED — Il drago ha già fatto il suo primo turno, la Presenza e il soffio sul re? (a) no, lo fa adesso; (b) sì, nella serata di prova, e la Presenza è già tirata; base: il canone di novembre sulla ripartenza dice che non aveva ancora agito, quello di dicembre dice che il duello è già avanzato]`<!-- /apparato --> |
 | **Le wyvern** | da decidere al tavolo: a) sono già nel combattimento; b) entrano al prossimo turno del drago <!-- apparato -->`[INFERRED — Le wyvern sono già nel combattimento o ancora di scorta? (a) già dentro; (b) entrano al prossimo turno del drago; base: il master le fa entrare dal secondo round del drago, e il canone non dice a che round è il duello]`<!-- /apparato --> |
 | **L'iniziativa** | da decidere al tavolo: a) si tiene l'ordine della serata di prova; b) si ritira <!-- apparato -->`[INFERRED — Si tiene l'ordine d'iniziativa della serata di prova o si ritira? (a) si tiene; (b) si ritira, e il malus del drago vale solo se è la prima iniziativa del duello; base: il canone dice che le posizioni restano, e non parla dell'ordine dei turni]`<!-- /apparato --> |
-| **La quota del drago e delle wyvern** | il drago: 19,5 m se ha chiuso la passata, circa 45 m se non è ancora sceso (`DEF-4` Scena 11, «PG che volano o saltano»); sotto i 9 m scende solo per mordere. Le wyvern: alla quota della lavagna di Artemis, 10,5 m (`DEF-4` A.5). Da decidere al tavolo: a) ha chiuso la passata; b) non è ancora sceso. La casella si segna su M7-B <!-- apparato -->`[INFERRED — A che quota e sopra quale casella riparte il drago, e a che quota stanno le wyvern? (a) il drago alla quota di gioco sopra il cortile, le wyvern alla quota scritta sulla lavagna di Artemis; (b) il drago ancora alla quota d'ingresso, con le wyvern accanto; (c) lo decide il DM al tavolo, e la casella la segna su M7-B; base: il master dà una quota d'ingresso e una di gioco, la lavagna della serata di prova una terza per le wyvern, e il canone di dicembre dice solo che le posizioni restano]`<!-- /apparato --> |
+| **La quota del drago e delle wyvern** | il drago parte da V1, la posizione dell'immagine M7-B, a 45 m; dalla prima passata in poi chiude ogni turno a 19,5 m, e scende sotto i 9 m solo per mordere `[CANONE — DM 2026-12-14, 11:03]`. Le wyvern: alla quota della lavagna di Artemis, 10,5 m (A.5) |
 | ***Immagine speculare*** | da decidere al tavolo: a) non l'ha ancora lanciata; b) l'ha lanciata nei round giocati, e le immagini rimaste si contano adesso <!-- apparato -->`[INFERRED — Il drago l'ha già lanciata nei round giocati? (a) no; (b) sì, e le immagini rimaste si contano adesso; base: al tavolo del venti novembre non c'era, e il master la fa lanciare dal secondo round, al primo turno senza soffio]`<!-- /apparato --> |
 
 **Cosa leggere prima, in quarantacinque minuti.**
@@ -80,8 +80,8 @@ ne tiene la stessa copia.
 |---:|---|
 | 10 | questa regia, per intero |
 | 10 | `DEF-4` Scena 11: la scheda da tavolo, le tattiche round per round, «Dove sono i PG all'alba», «Chi non vola», l'esito |
-| 5 | `DEF-4` Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
-| 5 | `DEF-4` Appendice A.5 e, nella Scena 11, «Ordine di scena col re»: il re in campo, Brynja, la guardia, le baliste coi rampini e gli argani |
+| 5 | Appendice A.1-bis e A.1-ter: il Vecchio con gli oggetti, e i numeri che contano al tavolo |
+| 5 | Appendice A.5 e, nella Scena 11, «Ordine di scena col re»: il re in campo, Brynja, la guardia, le baliste coi rampini e gli argani |
 | 5 | `DEF-4` Scene 12 e 13: i cinque momenti e i tre box |
 | 5 | `DEF-4` §6 (l'ultima riga, il vinto sporco) e §7 (il tono del Rubino) |
 | 5 | `DEF-4` Scena 13-bis, o il capitolo VI del booklet: i dieci passi del salto. Da preparare: sei pietre di vetro, una per colore, e le sei schede con le carte dei nani (`08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md`) |
@@ -90,17 +90,19 @@ ne tiene la stessa copia.
 sul ramo del gruppo)<!-- /apparato --> `[CANONE GIOCATO 2026-11-20]`. L'ultima colonna dice
 cosa chiedere al tavolo, dove il log tace.
 
+<!-- tabella: larga -->
+
 | | Com'è | Da chiedere o da fissare |
 |---|---|---|
-| **La partenza** | Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e tutte le posizioni restano quelle scritte. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]`. | come si giocano i tre round di Tordek (§2, punto 0). Da decidere al tavolo: a) prima dell'iniziativa, con gli altri fermi; b) dentro l'ordine normale, uno per turno <!-- apparato -->`[INFERRED — I tre round di Tordek si giocano prima dell'iniziativa, con gli altri fermi, o dentro l'ordine normale, uno per turno? (a) prima, gli altri fermi; (b) nell'ordine normale; (c) lo decide il DM al tavolo; base: il canone dice solo «tre round per fare altro»; state.md r.92 aggiunge «prima che si rientri nella sequenza normale», lettura del coordinatore da confermare col DM]`<!-- /apparato --> |
-| **I PG** | sul camminamento est, vicino al torrione di sinistra, che su M7-B è la torre est (X18, sopra la postierla); il torrione di destra è la torre nord (S04), a circa 22 m in linea d'aria e 28 a piedi | chi vola e chi no, chi è invisibile. La balestra con la runa sta nella torre più lontana dal camminamento, la torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]` |
-| **Skullcrusher** | entrato a circa 45 m; sopra il cortile gioca a 19,5 m (`DEF-4` Scena 11, M7-B); da che quota riparte, 19,5 m o circa 45: «Stato alla ripresa», qui sopra; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112** `[CANONE — DM 2026-12-12, 17:32]`, CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]` | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
+| **La partenza** | Si parte dal duello già avanzato: Skullcrusher entra a 230 pf, con la soglia di fuga a 112, e i PG partono dalle posizioni dell'immagine M7-B, nel cortile. Solo Tordek cambia: parte sul camminamento, accanto a Thorik, e ha tre round suoi per fare altro `[CANONE — DM 2026-12-12, 19:24]` `[CANONE — DM 2026-12-14, 11:03]`. | come si giocano i tre round di Tordek (§2, punto 0). Da decidere al tavolo: a) prima dell'iniziativa, con gli altri fermi; b) dentro l'ordine normale, uno per turno <!-- apparato -->`[INFERRED — I tre round di Tordek si giocano prima dell'iniziativa, con gli altri fermi, o dentro l'ordine normale, uno per turno? (a) prima, gli altri fermi; (b) nell'ordine normale; (c) lo decide il DM al tavolo; base: il canone dice solo «tre round per fare altro»; state.md r.92 aggiunge «prima che si rientri nella sequenza normale», lettura del coordinatore da confermare col DM]`<!-- /apparato --> |
+| **I PG** | nel cortile, dove li mette l'immagine M7-B: Thorik in D16, Artemis in Q16, Hella in T16 con Durik in U16; solo Tordek è sul camminamento, vicino a Thorik, in G16 `[CANONE — DM 2026-12-14, 11:03]`. La torre nord è alta 20 m sul cortile, le torri d'angolo 15 m, le mura 10 m, il camminamento 4,5 m | chi vola e chi no, chi è invisibile. La balestra con la runa sta nella torre più lontana dal camminamento, la torre nord `[CANONE — DM 2026-11-27, serata-30-11 n. 1]` |
+| **Skullcrusher** | riparte da V1, la posizione dell'immagine M7-B, a 45 m, con 230 pf rimasti `[CANONE — DM 2026-12-14, 11:03]`; il Vecchio di A.1-bis, 337 pf, ma entra a **230** (337 meno i tre colpi di Artemis: 21, 52, 34), soglia di fuga **112** `[CANONE — DM 2026-12-12, 17:32]`, CA 39, 43 con *armatura magica*, contatto 13 `[CANONE — DM 2026-11-21]`; con Balvar morto (−2): CA 37, 41 con *armatura magica* | se *armatura magica* è già addosso (A.1-bis la dà «come al duello») |
 | **Le wyvern** | due, con lui, alla quota della lavagna di Artemis: «Stato alla ripresa», qui sopra | se hanno già attaccato: «Stato alla ripresa», qui sopra |
 | **Gli hobgoblin** | sulle scale e sul camminamento; una parte è passata | quanti ne restano accanto ai PG: il log non lo dice, è un numero tuo |
 | **L'ariete** | batte il portone | — |
-| **Re Thorek I** | in campo, come esca (`DEF-4` A.5). Nella serata di prova è avanzato da L17 a L13 dopo i tre colpi di Artemis, e lì resta `[CANONE — DM 2026-12-09, 17:40]` `[CANONE — DM 2026-12-12, 19:24]`. Sorella Brynja gli sta 3 m dietro; 15 guardie reali e 2 sergenti sono in fila ai lati; le tre baliste coi rampini e gli argani stanno nelle fosse coperte del cortile (A.5, «Ordine di scena col re») | i suoi pf, se la prova delle mura è già stata tirata (Scena 10, «Successi su 4») |
+| **Re Thorek I** | in campo, come esca (A.5). Nella serata di prova è avanzato da L17 a L13 dopo i tre colpi di Artemis, e lì resta `[CANONE — DM 2026-12-09, 17:40]` `[CANONE — DM 2026-12-12, 19:24]`; parte con circa 20 pf in meno (circa 123 su 143) per un attacco del drago subito prima `[CANONE — DM 2026-12-14, 11:03]`. Sorella Brynja gli sta 3 m dietro; 15 guardie reali e 2 sergenti sono in fila ai lati; le tre baliste coi rampini e gli argani stanno nelle fosse coperte del cortile (A.5, «Ordine di scena col re») | i suoi pf, se la prova delle mura è già stata tirata (Scena 10, «Successi su 4») |
 | **Hrodgar e Hald** | sul camminamento est (`DEF-4` Scena 10) | — |
-| **Il primo turno del drago** | uno solo, il round 1 di `DEF-4` A.5 («Ordine di scena col re»): picchia sul re e soffia su di lui, e la protezione dall'acido di Brynja assorbe; la Presenza si tira prima di risolvere l'attacco; le baliste tirano i rampini, la guardia le balestre, il re prepara un attacco. Le altre righe sul primo turno, qui e nel master, rimandano a questa | se l'ha già fatto: «Stato alla ripresa», qui sopra. I tre colpi di Artemis sono già nei 230 pf |
+| **Il primo turno del drago** | uno solo, il round 1 di A.5 («Ordine di scena col re»): picchia sul re e soffia su di lui, e la protezione dall'acido di Brynja assorbe; la Presenza si tira prima di risolvere l'attacco; le baliste tirano i rampini, la guardia le balestre, il re prepara un attacco. Le altre righe sul primo turno, qui e nel master, rimandano a questa | se l'ha già fatto: «Stato alla ripresa», qui sopra. I tre colpi di Artemis sono già nei 230 pf |
 | **La Presenza** | raggio 72 m, Volontà CD 26; Thorik non tira | per regola è già scattata, ma non si è tirata: si tira al primo turno del drago, quando attacca, prima di risolvere l'attacco `[CANONE — DM 2026-11-27, serata-30-11 n. 3]` `[SRD: Frightful Presence]` |
 | **La prova delle mura** | vale il ramo con Zog'tar morto: nessuna riga «Zog'tar vivo»; il boato del barile resta un successo in meno (Scena 10, «Dalla notte») | se il combattimento sul camminamento ha preso il posto della prova collettiva. Il log del 20/11 racconta un combattimento sul camminamento e non nomina né la via scelta né i successi: se la prova collettiva si tira ancora o il combattimento la sostituisce, lo decide il DM al tavolo. |
 
@@ -108,13 +110,13 @@ cosa chiedere al tavolo, dove il log tace.
 
 | Cosa | Com'è | Quando conta |
 |---|---|---|
-| **La runa contro i draghi** | +2 al tiro per colpire contro i draghi, **per un colpo solo**, sulla balestra nascosta nella torre nord, S04 su M7-B `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`<!-- storico --> (fino al 2026-11-27: «nel torrione ovest», dal log del 20/11; M7-B non ha una torre ovest)<!-- /storico -->. Regola della casa, non SRD (`DEF-4` Scena 5). Il dardo supera la RD 10/magia, e la runa vale un colpo solo `[CANONE — DM 2026-11-27, serata-30-11 n. 5]` | chi la va a prendere: dalla torre est alla base della torre nord sono circa 22 m in linea d'aria sulla griglia di M7-B (5 quadretti verso ovest, 14 verso nord, da X18 a S04), circa 28 m a piedi lungo il camminamento est e quello nord, con gli hobgoblin in mezzo, o un volo. La torre nord non è una delle torri d'angolo da 15 m (`DEF-4` A.5). S04 è la base della torre nord e della sua scala, che sale di 20 m dentro la pietra fino al gradone di +120 (M7-A, «La torre nord»). Dove sulla salita stia la balestra, il DM lo decide al tavolo. |
+| **La runa contro i draghi** | +2 al tiro per colpire contro i draghi, **per un colpo solo**, sulla balestra nascosta nella torre nord, S04 su M7-B `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`<!-- storico --> (fino al 2026-11-27: «nel torrione ovest», dal log del 20/11; M7-B non ha una torre ovest)<!-- /storico -->. Regola della casa, non SRD (`DEF-4` Scena 5). Il dardo supera la RD 10/magia, e la runa vale un colpo solo `[CANONE — DM 2026-11-27, serata-30-11 n. 5]` | chi la va a prendere: dalla torre est alla base della torre nord sono circa 22 m in linea d'aria sulla griglia di M7-B (5 quadretti verso ovest, 14 verso nord, da X18 a S04), circa 28 m a piedi lungo il camminamento est e quello nord, con gli hobgoblin in mezzo, o un volo. La torre nord non è una delle torri d'angolo da 15 m (A.5). S04 è la base della torre nord e della sua scala, che sale di 20 m dentro la pietra fino al gradone di +120 (M7-A, «La torre nord»). Dove sulla salita stia la balestra, il DM lo decide al tavolo. |
 | **La runa d'acido rimasta** | *resistere all'energia*, acido 20, azione standard per attivarla, dura 70 minuti (`DEF-4`, la tabella delle risorse) | *protezione dall'energia* e *resistere all'energia* non si sommano: su chi le ha tutte e due, la protezione assorbe per prima finché non è esaurita `[SRD: Protection from Energy]` |
 | **Durik** | la prima runa d'acido è attiva su di lui `[CANONE GIOCATO 2026-11-20]`. Prende +50% dall'acido: con la runa prima il +50%, poi −20 (`DEF-4` §1, Hella) | il soffio: la riga 4-bis della regia dei primi round, Scena 11 |
 | **Hella** | *protezione dall'energia* (acido) addosso `[CANONE GIOCATO 2026-11-20]`: assorbe 12 punti per livello d'incantatore, fino a 120, e poi si scarica `[SRD: Protection from Energy]` | il soffio, 16d4 (in media 40) con Riflessi CD 31, e l'acido impregnante del round dopo |
 | **Gli usi del giorno** | i PG hanno dormito: gli usi giornalieri sono pieni. *Dragondoom* di Aegis Fang 3 al giorno; lo *Scudo del Custode* di Hella 1 al giorno; il Salto Fiammeggiante di Tordek 3 al giorno | `DEF-4` Scena 11, «Artefatti» e «Chi non vola». La Cintura di Tordek rifiuta; i Bracieri no. All'alba Hella non ha chiamato nessuno; Hella ha usato uno dei tre semi della Collana, da cui nasce un Treant (`DEF-4` Scena 5, «I Treant») nella battaglia con Zog'tar, ma poi hanno dormito 8 ore `[CANONE — DM 2026-11-27, serata-30-11 n. 10]`: all'alba i semi sono tornati tutti e tre, e le tre cariche della Collana sono intere (`DEF-4` Scena 5, D65) |
-| **Il livello** | il sonno del 372 **non** dà il 14°: lo dà il salto del Rubino, che vale come una notte di sonno (`DEF-5` §8) `[CANONE — DM 2026-12-01]`. Stasera, nel duello, si combatte al 13°<!-- storico --> (fino al 2026-12-01: al primo riposo dopo la battaglia di Hammerfist, D90)<!-- /storico --> | §7 |
-| **La benedizione dei chierici e le Benedizioni della Sala** | +2 morale al colpire e ai danni per 12 ore dal consiglio; le Benedizioni per 24 ore vissute dalla preghiera (`DEF-4` §0-bis, Scena 4) | **non attive** stasera: i PG hanno dormito, e all'alba sono finite tutte e due `[CANONE — DM 2026-11-27, serata-30-11 n. 6]` |
+| **Il livello** | stasera, nel duello, si combatte al 13°; il 14° si prende nel Salto del Rubino, che vale come una notte di sonno (cap. IX, «Il riposo e il livello»)<!-- storico --> (fino al 2026-12-01: al primo riposo dopo la battaglia di Hammerfist, D90)<!-- /storico --> | §7 |
+| **La benedizione dei chierici e le Benedizioni della Sala** | +2 morale al colpire e ai danni per 12 ore dal consiglio; le Benedizioni per 24 ore vissute dalla preghiera (`DEF-4` §0-bis, Scena 4) | la benedizione dei chierici stasera **non c'è più**: le 12 ore sono passate nel sonno. Le Benedizioni della Sala ci sono finché non sono passate 24 ore vissute dalla preghiera all'Altare: se il gruppo ha pregato all'ingresso nella Sala, di solito all'alba ci sono ancora (`DEF-4` §0-bis) `[CANONE — DM 2026-10-19, giro 4 n. 3]`<!-- storico --> (fino al 2026-12-14: «all'alba sono finite tutte e due», `[CANONE — DM 2026-11-27, serata-30-11 n. 6]`; vale la regola delle 24 ore)<!-- /storico --> |
 | **Il resto dell'inventario** | pozioni, pergamene, bacchette: la tabella della regia della notte, §1 | quello che hanno bevuto o letto il 20/11 lo sanno loro |
 
 **Cosa è stato speso** `[CANONE GIOCATO 2026-11-20]`: il martello runico di
@@ -166,27 +168,28 @@ riga «Il primo turno del drago» del §1.
 
 **1 · Le soglie, con Balvar morto.** Balvar è morto nel fuoco
 `[CANONE GIOCATO 2026-11-20]`: la Catena regge, perché le rune sopravvivono al
-runaio, ma il drago combatte a **−2** `[CANONE — DM 2026-11-27, serata-30-11 n. 7]`.
+runaio, ma il drago ha **−2 a tutto** (tiri per colpire, CA, tiri salvezza e prove): la difesa scende a 37 (41 con *armatura magica*), il morso colpisce a +32 e il resto a +27, le salvezze fanno +22, +19 e +21 `[CANONE — DM 2026-11-27, serata-30-11 n. 7]`.
 La soglia di fuga resta **112 pf**, un terzo di 337: da 230 ne restano **118**
 da perdere `[CANONE — DM 2026-12-12, 17:32]` <!-- storico -->(fino al 2026-12-12: a metà dei pf, circa 168)<!-- /storico -->.
 Alla soglia vengono la prima paura, il drago fermo in aria per un round senza
 attaccare, e la clausola dei due colpi che lo trattiene un round in più; l'esito
 è **FERITO GRAVE** (`DEF-4` Scena 11, «La soglia» e «Le soglie»).
 
-**2 · Il camminamento.** I PG sono sulle mura, non nel cortile: vale la riga
-«Sulle mura» di «Dove sono i PG all'alba» (Scena 11). Senza il re in campo:
-la prima passata il drago la fa lungo il camminamento est, se i PG ci stanno
-in fila: è largo un quadretto, e la linea di 30 m del soffio li prende tutti.
-Poi va alla porta. Con il re vale il round 1 di `DEF-4` A.5; la passata sul
-camminamento è dal round 2. I PG scelgono se restare in alto, con la gittata, o scendere
+**2 · Il camminamento.** Stasera i PG sono nel cortile, come su M7-B, e solo Tordek sta
+sul camminamento `[CANONE — DM 2026-12-14, 11:03]`: per chi è nel cortile vale la riga «Nel cortile, col re»
+di «Dove sono i PG all'alba» (Scena 11), per Tordek la riga «Sulle mura». Senza il re in campo:
+la prima passata il drago la fa lungo il camminamento est, se ci stanno
+in fila dei PG: è largo un quadretto, e la linea di 30 m del soffio li prende tutti.
+Poi va alla porta. Con il re vale il round 1 di A.5; la passata sul
+camminamento è dal round 2. Chi sta sul camminamento (stasera Tordek) sceglie se restare in alto, con la gittata, o scendere
 nel cortile per la scala di 4,5 m: da lì vale M7-B. Con il re in campo, al
 posto delle corde delle gru valgono le baliste coi rampini e gli argani nelle
-fosse del cortile (`DEF-4` A.5, «Quale aggancio vale»): i due congegni non si
+fosse del cortile (A.5, «Quale aggancio vale»): i due congegni non si
 sommano.
 
 Gli hobgoblin sul camminamento restano un problema dei PG. Quanti sono lo
 decidi tu, come il 20/11; i numeri del singolo hobgoblin sono quelli della
-pattuglia di `DEF-4` A.6 (guerriero di 4° livello, GS 4). Chi tira con le balestre o
+pattuglia di A.6 (guerriero di 4° livello, GS 4). Chi tira con le balestre o
 suona le campane, il drago lo fa tacere con la coda solo nei round in cui
 nessun PG lo chiama (Scena 11, «Chi sceglie»).
 
@@ -226,8 +229,8 @@ Scena 11, «Per tutti, tre cose SRD»). Alla
   su chi tiene la corda); il veleno è Tempra CD
   17 (A.6). Fuggono quando fugge o muore il drago;
 - **la Catena**: leggerla è un'azione di movimento entro 9 m; il primo colpo a
-  segno la spezza e il drago se ne va. Con gli oggetti la Catena è a **CA 47**;
-  i rampini delle baliste vanno contro il contatto **13** (`DEF-4` A.5), e
+  segno la spezza e il drago se ne va. Con gli oggetti la Catena è a **CA 47** (**45** con Balvar morto);
+  i rampini delle baliste vanno contro il contatto **13** (A.5), e
   senza il re lo stesso vale per il gancio delle corde (Scena 11);
 - **le ferite**: segnale nella tabella della Forgia **quando succedono**, e
   segna se Aegis Fang ha colpito in volo.
@@ -244,28 +247,23 @@ Scena 11, «Per tutti, tre cose SRD»). Alla
 - se Thorik tiene Aegis Fang in mano, la **visione della Corona** e l'ascia che
   urla (Scena 11, il secondo box, solo per lui).
 
-Il finisher, se il drago muore, **va al giocatore** (`[HDYWTDT]`, Scena 11,
+Il finisher, se il drago muore, **va al giocatore** (Scena 11,
 «Esito del duello»): *«Com'è che lo fai?»*, e aspetta.
 
 ---
 
 ## §3 · I rami dell'esito, e cosa cambiano
 
-L'esito si segna con le etichette del master (Scena 11, «Esito del duello», e
-§6). La tabella dice dove pesa, stasera e dopo.
+L'esito si segna con le etichette della Scena 11 («Esito del duello»). La tabella dice dove pesa, stasera e dopo.
+
+<!-- tabella: larga -->
 
 | Esito | Quando | Scena 12, la voce del rito | Il Rubino (§7) | `DEF-5` | Fauci nel 1372 (B4) |
 |---|---|---|---|---|---|
 | **UCCISO** | 0 pf | trionfo, e un imbarazzo | «nessuna pietà» | ramo luminoso | −10% pf e Presenza ridotta contro i portatori |
 | **FERITO GRAVE** | fugge alla soglia: **112 pf**, un terzo di 337 | mestiere: si conta chi manca | «dovere» | ramo luminoso | perde un uso del soffio |
 | **FUGGITO** | i PG scelgono di salvarsi o non lo intaccano; la Catena spezzata è una vittoria | sollievo con un'ombra | «vigile» | **meno luminoso** se i PG si sono ritirati o non l'hanno intaccato; luminoso se hanno spezzato la Catena | +2 iniziativa, ma fugge prima |
-| **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile (stasera: qui sotto): Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia e dovere»; nessuna ferita ancestrale | **meno luminoso** | da decidere al tavolo: a) la riga di FUGGITO; b) nessun effetto, Fauci a piena forza <!-- apparato -->`[INFERRED — Con il vinto sporco, quale effetto ha il duello sullo statblock di Fauci? (a) quello di FUGGITO; (b) nessuno; base: il master dice solo che col vinto sporco non si registrano ferite ancestrali, e la tabella del carry-over non ha la riga]`<!-- /apparato --> |
-
-**Ritirarsi dal cortile, stasera.** I PG partono dal camminamento est, non
-dal cortile. Che cosa vale come ritirata, da decidere al tavolo: a) il gruppo
-lascia il camminamento e le mura e scende nella fortezza; b) il gruppo smette
-di combattere il drago e si mette al riparo, ovunque stia. Chi si mette al
-riparo restando sulle mura, con (a), è nel ramo FUGGITO. <!-- apparato -->`[INFERRED — Stasera i PG partono dal camminamento est e non dal cortile: che cosa vale «il gruppo si ritira dal cortile», che porta al vinto sporco? (a) il gruppo lascia il camminamento e le mura e scende nella fortezza; (b) il gruppo smette di combattere il drago e si mette al riparo, ovunque stia; base: il canone di settembre misura la ritirata dal cortile, e il canone di dicembre mette i PG sul camminamento; con (b) la ritirata si confonde con FUGGITO, dove i PG scelgono di salvarsi]`<!-- /apparato -->
+| **VINTO SPORCO** | due PG a terra nello stesso round, o il gruppo si ritira dal cortile: Thorgrim chiama gli avi (§6) | misericordia e dovere | «misericordia e dovere»; nessuna ferita ancestrale | **meno luminoso** | nessun effetto: Fauci a piena forza <!-- apparato -->`[CANONE — DM 2026-12-20: col vinto sporco il duello non cambia lo statblock di Fauci]`<!-- /apparato --> |
 
 Le righe di `DEF-5` vengono da `DEF-5` §0-bis, «I due rami dell'arrivo»;
 quelle di Fauci da `PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md` §2. Se i
@@ -290,7 +288,7 @@ l'ha rifiutata, perché la prima frase di Aegis Fang cambia.
 2. La pietra entra nell'incasso, la Corona tace: resta a +2 finché il Rubino
    non è speso.
 3. Aegis Fang si sveglia. La prima frase dell'ascia allo Stage 1 la dice il
-   giocatore (`[HDYWTDT]`), davanti a ottocento nani: scrivila.
+   giocatore, davanti a ottocento nani: scrivila.
 4. L'Aura della Forgia Eterna: la tabella di chi riceve cosa, e il box. Dura
    fino all'alba del giorno dopo, e l'alba è quella del 1372 (`DEF-5` §0-bis).
 5. Il torque: il re lo toglie con le sue mani e lo chiude al collo di Thorik.
@@ -308,18 +306,10 @@ scelta di Hella: la sua forma d'aquila sopra il campo, per esempio, o la
 regia passo per passo è nella scena, e in stampa nel capitolo VI del booklet, «Il Rubino e il salto». Qui
 solo i due tiri:
 
-- **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: affaticato
-  comunque; fallita, anche un livello negativo. Tutti e due si segnano sulla
-  scheda di Artemis, quella coperta, e durano fino all'alba successiva
-  all'arrivo `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM 2026-11-30]`.
-  Il livello negativo dà −1 ai tiri per colpire, ai TS e alle prove, 5 pf in
-  meno, −1 al livello effettivo e un incantesimo o uno slot del livello più
-  alto in meno `[SRD: Energy Drained]`. Nel salto Artemis sale al 14°: livello
-  reale 14, livello effettivo 13. Il riposo della caduta non lo toglie: sparisce
-  all'alba, senza il TS delle 24 ore e senza perdere livelli
-  `[CANONE — DM 2026-12-13]`; *ristorare* lo toglie prima `[SRD: Restoration]`.
-  Ai giocatori si dice solo che Artemis è stanco. Il perché, per il DM: la
-  forza ardente del Rubino quasi soffoca la sua essenza nel corpo;
+- **Tempra CD 20 per Artemis**, il pegno di carne, alla partenza: l'esito si
+  segna sulla sua scheda, quella coperta. Che cosa pesa e fino a quando sta
+  in un posto solo, `DEF-5` Scena 1 (nel booklet, cap. IX-bis). Ai giocatori
+  si dice solo che Artemis è stanco;
 - **l'iniziativa**, per l'ordine di scelta delle gemme: Thorik non tira e
   sceglie per primo.
 
@@ -356,7 +346,7 @@ Si trascrive **sul ramo del gruppo**<!-- apparato --> (`python3 scripts/dm.py se
 | ☐ | La Tempra di Artemis: livello negativo sì o no (affaticato comunque), segnato sulla sua scheda | |
 | ☐ | Cosa resta di incantesimi, usi e cariche: è la tabella di `DEF-5` §0 | |
 | ☐ | I PX di Hella (§7) | |
-| ☐ | Il livello: il 14° si prende nel salto del Rubino, con i pf di una notte (§7), e si segna sulle schede | |
+| ☐ | Il livello: il 14° si segna sulle schede (cap. IX, «Il riposo e il livello») | |
 
 **Echi da armare**, se il tavolo li ha prodotti (proposte: il DM decide quali
 e con che sigla): la frase del finisher; la prima frase dell'ascia, che a
@@ -368,7 +358,7 @@ hanno parlato dello zio; la runa nata dal martello di Balvar, se ha colpito.
 ## §6 · Il salto verso l'ARC-08
 
 La prosa del salto (le sei gemme, la scelta al tavolo, il corpo nuovo) è
-quella votata alla cieca dal DM il 25/11, ed è in `DEF-4` Scena 13-bis; in
+in `DEF-4` Scena 13-bis; in
 stampa, il capitolo VI del booklet. La serata si chiude lì (§4, «Lo stop»).
 `DEF-5` Scena 1, lo strappo, apre la serata dopo le tre coi nani delle gemme.
 
@@ -384,13 +374,9 @@ della serata, per loro, non contano. Hella è a **91.066** dopo la sessione 6
 91.000. Al duello tutti e quattro sono di **13°**; il 14° arriva nel salto del
 Rubino `[CANONE — DM 2026-12-13, card del livello]`.
 
-**Quando si prende il livello.** Il 14° si prende nel **salto del Rubino**,
-che vale come una notte di sonno: all'arrivo nel Cuore della Montagna, con i
-pf di una notte sola (`DEF-5` §8, `ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`.
-La notte dormita nel 372 non conta: stasera, nel duello, si combatte al 13°, e
-il livello si segna a fine serata, col salto. Vale la regola 3.5 di un livello
-alla volta: chi supera anche la soglia del 15° si ferma a un PX sotto, cioè a
-104.999.<!-- storico --> Fino al 2026-12-01: «Il 14° si prende al primo riposo dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (`DEF-5` §8 e §6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
+**Quando si prende il livello.** Nel Salto del Rubino, che vale come una notte di sonno: le regole stanno in un posto
+solo, il cap. IX, «Il riposo e il livello». Stasera, nel duello, si combatte
+al 13°.<!-- storico --> Fino al 2026-12-01: «Il 14° si prende al primo riposo dopo la battaglia di Hammerfist `[CANONE — DM 2026-10-15, D90]`. Se dormono nel Cuore della Montagna, quello è il primo riposo e il livello si prende lì, al prezzo della breccia (`DEF-5` §8 e §6) `[CANONE — DM 2026-10-18]`.»<!-- /storico -->
 
 **I PX della serata, per Hella**, dal master (`DEF-4` §8 A):
 
@@ -406,7 +392,7 @@ vinto sporco: 91.066 + 1.950 + 800 = **93.816**, 93.976 se i PG uccidono le
 wyvern, e 600 in più con le mura. Tutti i
 conti stanno sotto i 104.999: per Hella stasera non c'è un tetto da applicare.
 I numeri esatti li dà la tabella dei PX della DMG sul giocato, come nel log
-della sessione 6; i «≈» del master valgono per un gruppo di quattro di 13°.
+della sessione 6; i «≈» dei conti valgono per un gruppo di quattro di 13°.
 
 I PX di `DEF-5` (1.000 per il ritorno e la Manifestazione, 2.000 per il
 completamento dell'arco) non si danno stasera: la Manifestazione è la Scena

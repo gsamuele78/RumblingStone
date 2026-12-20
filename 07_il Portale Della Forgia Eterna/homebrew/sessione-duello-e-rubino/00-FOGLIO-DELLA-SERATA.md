@@ -6,10 +6,10 @@
 
 **Le scene possibili, nell'ordine**
 
-- **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago combatte a −2.
+- **Il duello, ripreso a metà** (`DEF-4` Scena 11; A.1-bis, A.6): Skullcrusher il Vecchio e due wyvern, EL 17. Balvar è morto: il drago ha −2.
 - **Il Rituale della Forgia Eterna** (Scena 12): il Rubino sulla Corona e il torque del re.
 - **Il Rubino** (Scena 13): forgia, tre box, voce: l'orda fugge.
-- **Il salto** (Scena 13-bis, booklet VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui `[CANONE — DM 2026-11-30]`.
+- **Il salto** (Scena 13-bis, capitolo VI): Tempra CD 20 di Artemis, tre box, sei gemme. La serata si chiude qui `[CANONE — DM 2026-11-30]`.
 - **Lo strappo** (`DEF-5` Scena 1): non stasera.
 
 **Segreti e indizi: escono solo se i PG li cercano**
@@ -22,9 +22,9 @@
 6. Ogni ferita che Aegis Fang fa al drago, la Forgia la ricorda contro Fauci di Palude, nel 1372 (B4). Le altre no `[CANONE — DM 2026-12-09, 17:49]`.
 7. Il Rubino non lo porta nessuno: compare sulla Corona.
 
-**I luoghi**: mappa M7-B, in `../sessione-notte-e-alba/09-M7B-CORTILE.md`. I PG sono sul camminamento est, presso la torre est; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Sopra il cortile il drago gioca a 19,5 m; da dove riparte, regia §1. Il re è in L13, gli hobgoblin sulle scale, l'ariete al portone.
+**I luoghi**: mappa M7-B. I PG partono dall'immagine M7-B; solo Tordek è sul camminamento, accanto a Thorik; la torre nord, con la balestra runica, è a circa 22 m in linea d'aria e 28 a piedi `[CANONE — DM 2026-11-27, serata-30-11 n. 1]`. Il drago parte da V1, a 45 m, poi a 19,5 m. Il re è in L17 (poi L13), gli hobgoblin sulle scale, l'ariete al portone.
 
-**Chi c'è**: Skullcrusher e due wyvern; Re Thorek I, esca, con Brynja e le guardie (`DEF-4` A.5); Hrodgar e Hald; Durik; Aegis Fang, che urla nel cranio di Thorik.
+**Chi c'è**: Skullcrusher e due wyvern; Re Thorek I, esca, con Brynja e le guardie (A.5); Hrodgar e Hald; Durik; Aegis Fang, che urla nel cranio di Thorik.
 
 **Il tesoro**: la scaglia del Primo Nero (circa 1.500 mo), solo se il drago muore; il torque del re alla Scena 12.
 
