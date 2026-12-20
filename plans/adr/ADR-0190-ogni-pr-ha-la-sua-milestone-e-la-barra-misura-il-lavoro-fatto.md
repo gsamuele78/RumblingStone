@@ -1,4 +1,4 @@
-# ADR-0189 — Ogni PR ha la sua milestone, e la barra di GitHub misura il lavoro fatto
+# ADR-0190 — Ogni PR ha la sua milestone, e la barra di GitHub misura il lavoro fatto
 
 **Stato**: accettata (2026-12-20, richiesta di Jfs nel thread «Mettere la milestone su tutte le PR»)
 **Data**: 2026-12-20

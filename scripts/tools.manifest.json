@@ -17442,7 +17442,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/milestone_pr.py --prova",
-      "summary": "Dà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Le PR senza nodo o con nodo continuo vanno in un elenco per Jfs. Legge e scrive solo con gh api (ADR-0189, canale testing).",
+      "summary": "Dà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Le PR senza nodo o con nodo continuo vanno in un elenco per Jfs. Legge e scrive solo con gh api (ADR-0190, canale testing).",
       "use_case": "«Quale milestone ha questa PR, e quante ne mancano?»",
       "stability": "beta",
       "stdlib_only": true,

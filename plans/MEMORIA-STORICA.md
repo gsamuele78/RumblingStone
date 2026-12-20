@@ -5838,7 +5838,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 - **Data:** 2026-12-20
 - **PR:** —
-- **ADR:** ADR-0189 ADR-0177
+- **ADR:** ADR-0190 ADR-0177
 - **Nodo:** R-184
 - **Temi:** r-184 milestone pr github percentuale-completamento adr-0189
 - **Origine:** richiesta di Jfs del 20/12 13:45 e 13:47 nel thread «Mettere la milestone su tutte le PR»; riga del 2026-12-20 in `plans/CHANGELOG.md`.

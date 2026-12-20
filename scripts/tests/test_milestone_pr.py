@@ -1,4 +1,4 @@
-"""milestone_pr.py: la regola che dà una milestone a una PR (ADR-0189).
+"""milestone_pr.py: la regola che dà una milestone a una PR (ADR-0190).
 
 Prova solo `decidi` e `nodi_della_pr`, che sono funzioni pure: niente rete, niente `gh`.
 Solo `unittest`, perché la parità dei due corridori lo chiede (test_i_test_girano_in_ci).

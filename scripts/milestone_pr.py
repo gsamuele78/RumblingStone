@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""milestone_pr.py — a quale milestone di GitHub va una PR? (ADR-0189)
+"""milestone_pr.py — a quale milestone di GitHub va una PR? (ADR-0190)
 
 Regola, nell'ordine; una PR che ha già una milestone non si tocca mai:
 
@@ -134,7 +134,7 @@ def blocco_avanzamento(voce: dict) -> str:
         righe.append("Piano di ripresa: nessun nodo dichiarato per questa milestone.")
     if voce.get("criteri_veri") is not None:
         righe.append(f"Prontezza al rilascio: {voce['criteri_veri']} criteri d'uscita veri su {voce['criteri']} ({voce['stato']}).")
-    righe.append("Misure: `python3 scripts/piano_ripresa.py --milestone --stati FILE` (ADR-0189).")
+    righe.append("Misure: `python3 scripts/piano_ripresa.py --milestone --stati FILE` (ADR-0190).")
     return "<!-- piano:inizio -->\n" + "\n".join(righe) + "\n<!-- piano:fine -->"
 
 
@@ -175,7 +175,7 @@ def assicura_v100(ms: dict[str, tuple[int, str]], scrivi: bool) -> None:
     if "v1.0.0" in ms or not scrivi:
         return
     out = gh("api", "-X", "POST", "repos/{owner}/{repo}/milestones", "-f", f"title={TITOLO_V100}", "-f", "state=closed",
-             "-f", "description=Le PR unite prima del tag v1.0.0 (2026-10-23). Chiusa: il lavoro è fatto e non cresce (ADR-0189).")
+             "-f", "description=Le PR unite prima del tag v1.0.0 (2026-10-23). Chiusa: il lavoro è fatto e non cresce (ADR-0190).")
     n = json.loads(out)
     ms["v1.0.0"] = (n["number"], n["title"])
 
