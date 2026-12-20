@@ -1911,6 +1911,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] una tabella da tre colonne bassa resta in colonna, una da due o tre colonne in colonna più alta di 12 cm scavalca, e il tema di main fallisce questi test · `python3 -m pytest -q scripts/tests/test_booklets.py scripts/tests/test_tabella_colonna.py`
     - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
+- [ ] **R-293** Figlio di R-225, standard minimo dei booklet: struttura, apertura, riquadri, schede, mappe, tabelle, rimandi e appendici allineati alle AP Paizo e Wizards, misurati e applicati ai manifest
+  - Padre: B · Canale: testing · Resp: `impaginatore` con `autore-documenti` · Dip: R-291 · Dal: 2026-12-20 · Fonte: Jfs 14/12 15:10 e 15/12 15:28; ordine appendici scelto da Jfs 14/12 13:06 («Regione, creature, tesori e numeri»); relay del coordinatore 14/12 15:10 e 15/12 15:31 · Budget: 4 · Milestone: v1.5.0
+  - Chiusura: le chiavi di manifest e i default del generatore fissano il livello minimo (il booklet della serata v8) per tutto il booklet; `validate_booklets.py` boccia l'ordine sbagliato delle appendici; la distanza dalle AP si misura prima e dopo sui 23 manifest (soglie in `docs/audit/volume-booklet.json`); i PDF si rigenerano per ultimi. Le misure d'aspetto restano del nodo R-169 (`misura_stampa.py`, tema); questo nodo copre la struttura. Dei due libri legali si registrano solo numeri, mai testo.
+  - Misura: prima e dopo su 23 manifest con `misura_distanza_pagine.py --volume`, `misura_stampa.py --tutti --check` e `validate_booklets.py`; limite dichiarato: solo due AP di paragone, la bellezza si giudica solo col voto cieco di Jfs.
+  - Criteri:
+    - [ ] il validatore boccia un manifest con le appendici fuori ordine · `python3 -m pytest -q scripts/tests/test_booklets.py`
+    - [ ] i 23 manifest passano il validatore · `python3 scripts/validate_booklets.py`
+    - [ ] nessun booklet sopra i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [ ] Jfs rivede il booklet della serata rigenerato · `non verificabile: la rilettura sta a Jfs`
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.
