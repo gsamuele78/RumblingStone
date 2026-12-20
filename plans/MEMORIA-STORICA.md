@@ -5921,3 +5921,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nessuno strumento legge ancora i dati; mancano addiction (9), insanity (6) e infestation (3) del PRD.
 - **Trovato nel repo:** `sistemi/dnd35/dati/veleni_malattie.toml` · `sistemi/pf1e/dati/veleni_malattie.toml` · `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py` · `scripts/tests/test_veleni_malattie.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
+### MS-0488 · 2026-12-20 · Set d'oro degli agenti: casi della W50 e caso 1 della W51, il modello resta sotto la baseline
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0154
+- **Nodo:** R-159
+- **Temi:** instradamento agenti, set d'oro, routine del lunedì
+- **Origine:** coordinatore 20/12 13:41: Jfs ha scelto la consigliata su tutte le card tra le 13:36 e le 13:40 UTC. Voci di origine in coda, `audit-settimanale-pr-e-decisioni.md`.
+- **Testo:** `raccogli_casi_agenti.py applica` porta nel set undici casi della W50 (sviluppatore 2, autore-master 2, regolista 2, piattaforma 2, custode-canone, autore-prosa-gioco, nessuno) e il caso 1 della W51 (autore-master), tutti «tieni», 0 tolti, tetto rimesso, hook invariato. Il set passa da 42 a 54 casi.
+- **Misura:** test prima/dopo: giusti 5/28 → 7/33, macro-F1 1205/8568 → 1363/8619 (0,141 → 0,158); dev 4/14 → 5/21; tutto 9/42 → 12/54. La classe maggioritaria del dev passa da piattaforma a sviluppatore e la baseline sul test fa 11/33 giusti: il classificatore dell'hook (7/33) resta sotto la baseline più banale. La misura dice dove guardare, con n=33 non dimostra.
+- **Questioni aperte:** il richiamo sui casi di autore-master (0 su 6) e regolista (0 su 5) è il punto debole da affrontare prima del modello su menu chiuso del nodo R-139.

@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-20 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: undici casi della W50 e il caso 1 della W51 | ✅ `plans/instradamento/agenti-oro.json` 42 → 54 casi (12 entrati, 0 tolti, tutti «tieni» su card di Jfs del 20/12). Cambia il set, non l'hook. Test sul set: gi… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 4: veleni e malattie dell'SRD 3.5 (28 e 10) e veleni, malattie e ma… | 🟡 Lotto 4 di 8: seguono mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora i dati. |
 | 2026-12-20 | PIANO-RIPRESA (R-296) | Quando una milestone è pronta, `milestone.yml` apre da solo la PR di rilascio i… | 🟡 Scelta di Jfs su card «Sì, PR in bozza»; ADR-0191. Release-please e changesets valutati e non adottati (Conventional Commits, CHANGELOG scritto a mano). Prov… |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 3: le trappole dell'SRD 3.5 (103) e del PRD PF1e (57) nei plugin co… | 🟡 Lotto 3 di 8: seguono veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora le trappole. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, correzione dopo il merge del lotto 4: la marca di fonte privata sui dati… | Il revisore automatico ha lasciato due rilievi sulla #954. Il primo era giusto: le tabelle [tob], [ombra], [patto] e… |
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 6: i soulmeld del Magic of Incarnum per nome | 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), con la loro chakra (11 distinte; alcuni soulmeld ne han… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 7: i poteri psionici dell'SRD per nome | 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 487 voci, l'ultima MS-0487 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 488 voci, l'ultima MS-0488 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
