@@ -42,6 +42,7 @@ SCRIVE_COMANDI: dict[str, tuple[bool, str]] = {
     "handout": (True, "scrive handout Homebrewery"),
     "hype": (True, "avvia Homebrewery e può scrivere file e container"),
     "maps": (True, "scrive SVG e piante accanto ai sorgenti"),
+    "integrazioni": (True, "abilita e disabilita riscrivono integrazioni.toml"),
     "plugin": (False, "valida plugin.toml e stampa lo schema"),
     "post": (True, "aggiorna gli XP e prepara lo stato di sessione"),
     "prep": (True, "con --refresh rigenera il catalogo dei mostri"),

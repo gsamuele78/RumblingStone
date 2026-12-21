@@ -6521,3 +6521,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `mcp_server.py` e `dmcore/esecutore.py` importano `mcp_key` da `tools_manifest`. Con `jsonschema` importato in testa al modulo, un ambiente senza le dipendenze del progetto faceva uscire il server MCP con 2 prima di servire. L'import ora sta dentro `validate`, che esce con 2 e il messaggio di prima.
 - **Misura:** prima, l'import di `tools_manifest` con jsonschema bloccato usciva con 2; ora si importa e `validate` esce con 2. 44 test passano.
 - **Trovato nel repo:** `scripts/tools_manifest.py` · `scripts/tests/test_tools_manifest.py`
+
+### MS-0532 · 2026-12-21 · R-236, i plugin si accendono da integrazioni.toml e il caricatore è chiuso sui percorsi
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-236
+- **Temi:** integrazioni plugin pluggy importlib vendor caricatore ostile
+- **Origine:** Jfs, 21/12 13:52 e 13:54: elenco in `integrazioni.toml` con un manifest per plugin; entry point solo come evoluzione futura.
+- **Testo:** `integrazioni.toml` ha una tabella `[plugin.NOME]` con `attivo` e `cartella`, validata da `scripts/schemas/integrazioni.schema.json` con file e riga. `scripts/dmcore/integrazioni.py` carica con `importlib.util.spec_from_file_location` solo i plugin elencati e accesi, da `plugins/` o `plugin-esempio/`; pluggy 1.6.0 sta in `scripts/dmcore/_vendor/pluggy/` (sha256 per file in `LIBRERIE.toml`) e gestisce gli hook `dm_registra`, `dm_verifica`, `dm_su_sessione_chiusa`. `dm.py integrazioni elenca|abilita|disabilita|--check`. Le voci dei plugin accesi entrano nel registro da `plugin.toml`, senza eseguire codice.
+- **Decisioni:** `attivo` vale solo come booleano `true` (la revisione trovò che la stringa `"no"` accendeva il plugin); il pluggy vendorizzato è importato come `dmcore._vendor.pluggy`, perché quello di pytest è già in `sys.modules`; `integrazioni` è dichiarato `True` nei permessi perché `abilita` e `disabilita` scrivono; `abilita` riscrive solo la riga `attivo`, ricontrolla lo schema e scrive con `os.replace`; il nome `nucleo` è riservato.
+- **Verifica:** test in `test_integrazioni.py` (librerie, ostile, abilita, hook); sha256 dei nove file di pluggy uguali a quelli della wheel; `registro --check` 214 voci; gate locale senza rossi.
+- **Questioni aperte:** i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 (serve decidere come un comando di plugin raggiunge l'esecutore); `dm_verifica` non è ancora in `doctor` (R-313); un plugin acceso gira con tutti i privilegi di `dm.py`; finestra TOCTOU fra controllo ed esecuzione.

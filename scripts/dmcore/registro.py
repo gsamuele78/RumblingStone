@@ -190,11 +190,15 @@ def voci_di_comandi(ap: argparse.ArgumentParser, plugin: str = PLUGIN_NUCLEO) ->
 # --------------------------------------------------------------------------
 # Il registro del nucleo e il suo controllo
 # --------------------------------------------------------------------------
-def costruisci(ap: argparse.ArgumentParser, tools: Iterable[dict] | None = None) -> Registro:
+def costruisci(ap: argparse.ArgumentParser, tools: Iterable[dict] | None = None,
+               voci_plugin: Iterable[dict] | None = None) -> Registro:
+    """Il registro: tool del manifest, comandi di dm.py e, se date, le voci dei plugin accesi (R-236)."""
     r = Registro()
     for t in (tool_del_manifest() if tools is None else tools):
         r.aggiungi(voce_di_tool(t))
     for v in voci_di_comandi(ap):
+        r.aggiungi(v)
+    for v in (voci_plugin or ()):
         r.aggiungi(v)
     return r
 
@@ -208,7 +212,8 @@ def verifica(r: Registro, ap: argparse.ArgumentParser,
     attesi = {t["id"]: t for t in tools}
     comandi, _ = _sottoparser(ap)
     attese_chiavi = set(attesi) | {f"dm {n}" for n in comandi}
-    presenti = {v["chiave"] for v in r.voci()}
+    # le voci dei plugin accesi non sono nel manifest né nel parser: le controlla il plugin (R-313)
+    presenti = {v["chiave"] for v in r.voci() if v["plugin"] == PLUGIN_NUCLEO}
     for k in sorted(attese_chiavi - presenti):
         errori.append(f"manca nel registro: «{k}»")
     for k in sorted(presenti - attese_chiavi):

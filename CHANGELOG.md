@@ -19,6 +19,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ### Aggiunto
 - `dm.py registro --check-interfacce` e `--emit-openapi` (R-315, ADR-0193): il catalogo MCP e il contratto OpenAPI 3.1 in `docs/tools/openapi.json` nascono dal registro dei comandi, e il controllo entra nella CI.
+- `integrazioni.toml` dice quali plugin di `dm.py` sono accesi, e `dm.py integrazioni` li elenca, li accende, li spegne e li controlla (`--check`, con file e riga di ogni difetto); un plugin spento o non elencato non esegue codice, e il caricamento accetta solo le cartelle `plugins/` e `plugin-esempio/`. Gli hook `dm_registra`, `dm_verifica` e `dm_su_sessione_chiusa` passano da pluggy 1.6.0, portato in `scripts/dmcore/_vendor/` con sha256 per file (R-236, ADR-0193).
 - `dm.py --sola-lettura` rifiuta (codice 2) ogni sottocomando che scrive o non dichiara se scrive; ogni sottocomando dichiara `scrive` in `scripts/dmcore/permessi.py` e `dm.py registro --check` boccia quelli che mancano (R-314, ADR-0193).
 - `dm.py plugin --schema` stampa lo schema di `plugin.toml` e `dm.py plugin --check CARTELLA` lo valida con file e riga di ogni difetto (R-312, ADR-0193); l'esempio commentato è in `plugin-esempio/`.
 - `dm.py registro` stampa con `--json` il registro unico dei comandi (R-311, ADR-0193): una voce per ognuno dei 189 tool del manifest e dei comandi di `dm.py` (24 con `plugin`), con schema di ingresso e di uscita; con `--check` esce 1 se registro, manifest e parser non coincidono.
