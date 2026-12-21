@@ -190,6 +190,10 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
   generato, `docs/tools/openapi.json` e i sottocomandi di `dm.py` non coincidono col
   registro; `--emit-openapi` riscrive `openapi.json`. Una voce nuova del registro
   compare in MCP e in REST senza altro codice.
+- `integrazioni [elenca|abilita NOME|disabilita NOME] [--check] [--json]`: i plugin che
+  `integrazioni.toml` accende (R-236). `--check` esce 1 con file e riga di ogni difetto;
+  `abilita` e `disabilita` riscrivono il file e `--sola-lettura` li rifiuta (codice 2).
+  Riferimento in `docs/reference/RIFERIMENTO-PLUGIN-DM.md`.
 - `plugin (--schema | --check CARTELLA [--json])`: il contratto di `plugin.toml`
   (R-312). `--schema` stampa lo schema JSON; `--check` valida la cartella e dice
   file e riga di ogni difetto, uscendo 1 se ce ne sono. Esempio commentato in

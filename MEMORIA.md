@@ -87,6 +87,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 3: pericoli, malattie e maledizioni di PF2e dall'indice di Archives… | MS-0532 (provvisoria) |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-236 (primo lotto): `integrazioni.toml` con schema e… | 🟡 17+ test, 4 ostili; restano i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 e `dm_verifica` dentro `doctor` (R-313) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302, correzione: `tools_manifest` importa `jsonschema` solo dentro `validate`… | 🟢 Prova eseguita, 44 test passano; il nuovo test blocca jsonschema e controlla import e uscita 2 di `validate`. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-315: REST, MCP e riga di comando nascono dal registro. Il catalogo MCP del se… | 🟡 Il server MCP elenca i tool dal registro e il banco prima/dopo dà uscite identiche (46 test del server e dell'esecutore passano, catalogo uguale al manifest… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302: il manifest dei tool si valida con `jsonschema` (scelta di Jfs, ruote co… | 🟡 `jsonschema` è in testing con un cancello bloccante che lo usa: promozione a stable da fare. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-300: censimento delle soluzioni nostre contro lo standard della community (24… | 🟡 Censimento in sola lettura; R-305 aggiunge il server MCP con SDK (`scripts/mcp_server_sdk.py`, `scripts/misura_mcp_sdk.py`, job `mcp-sdk` in testing, non blo… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-312: il contratto del plugin. `plugin.toml` ha uno schema JSON, un esempio co… | 🟢 Contratto in piedi. Otto chiavi (nome, versione, descrizione, canale, modulo, capacita, dipendenze_esterne, comandi), ogni comando con riassunto, `scrive`, s… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319 lotto 2: «Critico Potente» diventa «Critico Poderoso» (nome italiano di P… | 🟡 Parziale: restano i prerequisiti PCGen. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 2: i 14 veleni dell'SRD 5.2.1 di D&D 5e come nomi e numeri (via, pr… | MS-0522 |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 532 voci, l'ultima MS-0532 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 533 voci, l'ultima MS-0533 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
