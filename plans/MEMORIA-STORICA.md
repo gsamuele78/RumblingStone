@@ -6426,3 +6426,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Limiti dichiarati:** (1) prerequisiti PCGen di Strong Soul e Initiate of Nature non valutati: la scheda di Avarthel dichiara Druido 9 e Silvanus, il lettore non lo dimostra. (2) Pagina non nota per Strong Soul e Initiate of Nature (realmshelps e Mephit danno il manuale, Player's Guide to Faerûn, senza pagina): resta da dare. (3) Shield Specialization chiede Shield Proficiency: Bothor Malvur è Fighter 6, e il Fighter sa usare tutti gli scudi (SRD 3.5, Fighter, Weapon and Armor Proficiency), quindi il prerequisito è dato dalla classe e non serve il talento in elenco (verificato sull'SRD, d20srd.org, classes/fighter).
 - **Questioni aperte:** il lettore non valuta i prerequisiti PCGen di Strong Soul e Initiate of Nature (livello da chierico o druido 5, divinità): un lavoro a sé per ridurre il totale. Il +4 alla conferma di Power Critical non è scritto nella scheda dell'hobgoblin.
 - **Trovato nel repo:** `Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md` · `scripts/lessico_it_35.tsv` · `scripts/tests/fixtures/impronta-creature.json`
+
+### MS-0524 · 2026-12-21 · R-312, il contratto di plugin.toml ha uno schema, un esempio e un validatore con la riga
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-312
+- **Temi:** plugin dm-py plugin-toml json-schema validatore tomllib
+- **Origine:** Jfs, 21/12 07:09 e 13:54 («Ok procedi»): un plugin ha un manifest che dice cosa fa, e tutto è documentato per la prova in locale con i limiti.
+- **Testo:** `scripts/schemas/plugin.schema.json` dichiara le chiavi di `plugin.toml`; `scripts/dmcore/plugin_manifest.py` lo valida e per ogni difetto dà file e riga (la riga viene da una scansione del testo, perché `tomllib` non la dà); `dm.py plugin --schema` e `--check CARTELLA` lo espongono; `plugin-esempio/` è l'esempio commentato; `docs/reference/RIFERIMENTO-PLUGIN-DM.md` dice cosa il validatore non vede.
+- **Decisioni:** il validatore è un sottoinsieme di JSON Schema scritto da noi, non `jsonschema` né `fastjsonschema`, perché nessuno dei due dà la riga in un file TOML e `fastjsonschema` non è ancora nel pacchetto; il test di parità con `jsonschema` gira quando c'è. Il manifest dichiara i comandi ma non li carica: il registro li prende da lì in R-236 e R-315.
+- **Verifica:** 18 test in `test_plugin_manifest.py` (12 ostili: chiave sconosciuta, tipo sbagliato, valori fuori formato, chiavi mancanti, TOML rotto, modulo assente o collegamento simbolico, nome di comando, seconda dipendenza sbagliata, stringa su più righe, chiave puntata, a capo finale, file non UTF-8); parità con `jsonschema` su 5 casi; `dm.py plugin --check plugin-esempio` esce 0; copertura 96%.
+- **Questioni aperte:** `ingresso` e `uscita` sono controllati solo come oggetti con `type`, non come schemi validi; la riga di un difetto dentro una tabella in linea è quella della chiave che la contiene; R-299 deve migrare a questo contratto se parte prima di R-236.

@@ -1039,6 +1039,13 @@ def costruisci_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true", help="un solo oggetto JSON su stdout")
     p.add_argument("--check", action="store_true",
                    help="esce 1 se il registro non coincide col manifest e col parser")
+
+    p = sub.add_parser("plugin", help="il contratto di plugin.toml: lo schema e il validatore (R-312, ADR-0193)")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--schema", action="store_true", help="stampa lo schema JSON di plugin.toml")
+    g.add_argument("--check", metavar="CARTELLA",
+                   help="valida CARTELLA/plugin.toml: ogni difetto con file e riga; esce 1 se ce ne sono")
+    p.add_argument("--json", action="store_true", help="con --check: un solo oggetto JSON su stdout")
     return ap
 
 
@@ -1066,6 +1073,24 @@ def cmd_registro(args, extra) -> int:
     return 1 if esito is not None and esito["errori"] else 0
 
 
+def cmd_plugin(args, extra) -> int:
+    """Lo schema di `plugin.toml` e il suo validatore (R-312)."""
+    from dmcore import plugin_manifest as pm
+    if args.schema:
+        print(json.dumps(pm.schema(), ensure_ascii=False, indent=2))
+        return 0
+    difetti = pm.controlla(args.check)
+    if args.json:
+        print(json.dumps({"versione": 1, "cartella": args.check, "ok": not difetti,
+                          "difetti": difetti}, ensure_ascii=False, indent=2))
+    elif difetti:
+        for x in difetti:
+            print(f"{x['file']}:{x['riga']}: {x['messaggio']}")
+    else:
+        print(f"✓ {args.check}: plugin.toml rispetta il contratto")
+    return 1 if difetti else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args, extra = costruisci_parser().parse_known_args(argv)
     return {
@@ -1074,7 +1099,7 @@ def main(argv: list[str] | None = None) -> int:
         "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "regole": cmd_regole, "regola": cmd_regola, "ambiente": cmd_ambiente,
         "sistemi": cmd_sistemi,
         "session": cmd_session, "asset": cmd_asset, "volume": cmd_volume, "corredo": cmd_corredo, "skills": cmd_skills, "doctor": cmd_doctor,
-        "gruppo": cmd_gruppo, "registro": cmd_registro,
+        "gruppo": cmd_gruppo, "registro": cmd_registro, "plugin": cmd_plugin,
     }[args.cmd](args, extra)
 
 
