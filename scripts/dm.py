@@ -867,7 +867,8 @@ def _versione() -> str:
     return m.group(1) if m else "?"
 
 
-def main(argv: list[str] | None = None) -> int:
+def costruisci_parser() -> argparse.ArgumentParser:
+    """Il parser di `dm.py`: lo legge anche il registro dei comandi (R-311)."""
     ap = argparse.ArgumentParser(
         prog="dm.py",
         description="CLI unica del DM RumblingStone — orchestra gli script di scripts/ "
@@ -1034,14 +1035,46 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true",
                    help="un solo oggetto JSON su stdout (versione, ok, avvisi, controlli)")
 
-    args, extra = ap.parse_known_args(argv)
+    p = sub.add_parser("registro", help="il registro unico dei comandi (R-311, ADR-0193)")
+    p.add_argument("--json", action="store_true", help="un solo oggetto JSON su stdout")
+    p.add_argument("--check", action="store_true",
+                   help="esce 1 se il registro non coincide col manifest e col parser")
+    return ap
+
+
+def cmd_registro(args, extra) -> int:
+    """Il registro unico: elenco, `--json`, `--check` (R-311)."""
+    from dmcore import registro as reg
+    ap = costruisci_parser()
+    r = reg.costruisci(ap)
+    esito = reg.verifica(r, ap) if args.check else None
+    if args.json:
+        dati = reg.come_dati(r)
+        if esito is not None:
+            dati = {"versione": reg.VERSIONE_REGISTRO, "ok": not esito["errori"],
+                    "n_voci": len(r), **esito}
+        print(json.dumps(dati, ensure_ascii=False, indent=2))
+    else:
+        tool = sum(1 for v in r.voci() if v["tipo"] == "tool")
+        print(f"registro: {len(r)} voci ({tool} tool del manifest, {len(r) - tool} comandi di dm.py)")
+        for riga in (esito["errori"] if esito else []):
+            print(f"  ✗ {riga}")
+        for riga in (esito["avvisi"] if esito else []):
+            print(f"  ⚠ {riga}")
+        if esito is not None and not esito["errori"]:
+            print("  ✓ il registro coincide col manifest e col parser")
+    return 1 if esito is not None and esito["errori"] else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    args, extra = costruisci_parser().parse_known_args(argv)
     return {
         "prep": cmd_prep, "maps": cmd_maps, "post": cmd_post, "recap": cmd_recap,
         "handout": cmd_handout, "hype": cmd_hype, "dossier": cmd_dossier,
         "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "regole": cmd_regole, "regola": cmd_regola, "ambiente": cmd_ambiente,
         "sistemi": cmd_sistemi,
         "session": cmd_session, "asset": cmd_asset, "volume": cmd_volume, "corredo": cmd_corredo, "skills": cmd_skills, "doctor": cmd_doctor,
-        "gruppo": cmd_gruppo,
+        "gruppo": cmd_gruppo, "registro": cmd_registro,
     }[args.cmd](args, extra)
 
 

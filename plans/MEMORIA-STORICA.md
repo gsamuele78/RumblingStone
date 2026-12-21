@@ -6371,3 +6371,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py` (33 passati); `RS_PROVA_CACHE=<cartella> python3 plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
 - **Questioni aperte:** L'intestazione «57 voci» senza spiegazione, che somigliava al vecchio conto sbagliato, è chiusa nel codice: `dm.py regola condizioni --sistema pf2e` stampa «44 voci in condizioni 42, legacy 1, avventura_per_fonte 1» (`scripts/regola_consulta.py`, prova in `test_regola_consulta.py`). Restano i lotti 2 e 3 (abilità e veleni per 5.x; abilità, pericoli e afflizioni per PF2e).
 - **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `sistemi/pf2e/dati/condizioni.toml` · `scripts/regola_consulta.py` · `scripts/tests/test_prova_nuovi_sistemi.py` · `scripts/tests/test_regola_consulta.py`
+
+
+
+### MS-0520 · 2026-12-21 · R-311, il registro unico dei comandi nasce dal manifest e dal parser, non da una terza lista
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193, ADR-0181
+- **Nodo:** R-311
+- **Temi:** registro dm-py plugin manifest parser schema-json
+- **Origine:** Jfs, 21/12 07:09 e 13:54 («Ok procedi»): `dm.py` a plugin, con registro unico da cui nascono le interfacce.
+- **Testo:** `scripts/dmcore/registro.py` costruisce le voci dei tool dal manifest (descrittore di R-235) e quelle dei comandi dal parser di `dm.py`, che per questo esce da `main()` in `costruisci_parser()`. Ogni voce ha chiave, tipo, plugin («nucleo»), riassunto, schema di ingresso e di uscita, `scrive` ed `esponibile_mcp`. `dm.py registro --json` stampa 212 voci (189 tool, 23 comandi); `--check` esce 0 se registro, manifest e parser coincidono. I sottocomandi con `add_help=False` inoltrano i flag allo script e lo dicono con `x-inoltra`.
+- **Decisioni:** il registro si deriva, non si scrive a mano, finché i plugin non hanno il loro `plugin.toml` (R-312); un comando senza `scrive` dichiarato è un avviso e non un errore, perché i permessi li chiude R-314; lo schema di uscita dei tool è la busta versione 1 di R-235.
+- **Verifica:** `dm.py registro --check` esce 0; 18 test in `test_registro.py` (3 ostili: voce doppia, senza schema, `scrive` non booleano); banco `cattura_uscite_tool.py` «uguali», con `dm` cambiato dopo la foto e dichiarato; copertura di `registro.py` 96%.
+- **Questioni aperte:** i 23 comandi di `dm.py` restano con `scrive` ignoto fino a R-314; gli schemi dei comandi vengono da argparse e descrivono i tipi semplici, non i vincoli fra argomenti.
