@@ -26,7 +26,7 @@
 | `regole.ambienti` | `ambienti.toml` (78) | `ambienti.toml` (66) | `r292-ambienti` |
 | `regole.archetipi` | non supportato | `archetipi.toml` (2.123) | `r292-archetipi-tratti-domini` |
 | `regole.tratti` | non supportato | `tratti.toml` (298) | stesso |
-| `regole.domini` | non supportato (22 domini SRD aperti) | `domini.toml` (269) | stesso |
+| `regole.domini` | `domini.toml` (22) | `domini.toml` (269) | `r292-domini-35` e `r292-archetipi-tratti-domini` |
 | `regole.epico` | `epico.toml` (85: 46 incantesimi, 24 semi, 15 classi) | non supportato | `r292-mitico-epico` |
 | `regole.mitico` | non supportato | `incantesimi_mitici.toml` (276) | stesso |
 | `regole.tabelle_gioco` | `regole_gioco.toml` (25 tabelle) | 24 tabelle | `r292-regole-gioco` |
@@ -42,7 +42,7 @@ I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabi
 
 ## Limiti noti
 
-- Il 3.5 non ha dati per archetipi (varianti di classe dei manuali), domini SRD, tratti e mitico: i primi due sono lavoro aperto in R-292.
+- Il 3.5 non ha dati per archetipi (varianti di classe dei manuali), tratti e mitico: gli archetipi sono lavoro aperto in R-292. I domini del 3.5 sono i 22 dell'SRD, senza i 13 di «Divine Domains and Spells».
 - Combattimento e magia in prosa (manovre, regole non tabellari) non sono dati: restano criterio aperto.
 - Le abilità e le CD dei libri oltre il Core PF1e non sono coperte.
 - Epico: mancano classi di prestigio, mostri e oggetti epici del 3.5 e il livello epico PF1e.
