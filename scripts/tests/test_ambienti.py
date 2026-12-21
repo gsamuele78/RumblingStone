@@ -48,7 +48,7 @@ class Ambienti(unittest.TestCase):
     def test_conti(self):
         self.assertEqual(len(_dati("dnd35")["tabelle"]), 16)
         self.assertEqual(len(_dati("dnd35")["pericoli"]), 62)
-        self.assertEqual(len(_dati("pf1e")["pericoli"]), 50)
+        self.assertEqual(len(_dati("pf1e")["pericoli"]), 53)
         self.assertEqual(len(_dati("pf1e")["tabelle"]), 16)
 
     def test_chiavi_e_nessuna_descrizione(self):
@@ -105,7 +105,11 @@ class Ambienti(unittest.TestCase):
         self.assertEqual(_pericolo("pf1e", "Acid Effects", "vapori a ogni round")["per"], "round")
         self.assertEqual(_pericolo("pf1e", "Falling", "incantare in caduta")["cd_base"], 20)    # solo nel PRD
         pf = {(p["nome"], p["effetto"]) for p in _dati("pf1e")["pericoli"]}
-        self.assertNotIn(("Slimes, Molds, and Fungi", "green slime"), pf)                  # il PRD non le ha
+        self.assertIn(("Slimes, Molds, and Fungi", "green slime"), pf)                     # il PRD le ha, senza GS nel testo
+        y = _pericolo("pf1e", "Slimes, Molds, and Fungi", "yellow mold")
+        self.assertEqual((y["danno_cos"], y["round_di_fila"], y["cd"], "cr" in y), ("1d3", 5, 15, False))  # 3.5: 1d6, GS 6
+        self.assertEqual(_pericolo("dnd35", "Slimes, Molds, and Fungi", "yellow mold")["danno_cos"], "1d6")
+        self.assertEqual(_pericolo("pf1e", "Slimes, Molds, and Fungi", "brown mold")["raggio_freddo_piedi"], 30)
 
     def test_il_toml_e_quello_che_l_estrattore_produce(self):
         srd, prd = os.environ.get("RS_SRD_CACHE"), os.environ.get("RS_PRD_CACHE")
@@ -113,7 +117,7 @@ class Ambienti(unittest.TestCase):
             self.skipTest("cache SRD e PRD non impostate (RS_SRD_CACHE, RS_PRD_CACHE)")
         e = _estrattore()
         tab, tab1e, d35, d1e, avvisi = e.costruisci(Path(srd), Path(prd))
-        self.assertEqual((len(tab), len(tab1e), len(d35), len(d1e), avvisi), (16, 16, 62, 50, []))
+        self.assertEqual((len(tab), len(tab1e), len(d35), len(d1e), avvisi), (16, 16, 62, 53, []))
         self.assertEqual(e.main([srd, prd, "--check"]), 0)
 
 

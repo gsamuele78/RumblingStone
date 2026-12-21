@@ -6270,7 +6270,58 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** colmare le lacune per manuale (parte da Eberron e Forgotten Realms), con una seconda fonte per i numeri; una fonte completa dei mostri dei manuali.
 - **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd-nomi/conta_per_nome.py` · `plans/esperimenti/r292-oltre-srd-nomi/misura.toml`
 
-### MS-0512 · 2026-12-21 · ADR-0193: dm.py a plugin, con registro unico, accensione da file e verificatore per plugin
+### MS-0512 · 2026-12-21 · R-292 lotto 20: le regole in prosa di combattimento e di magia del 3.5
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 regole prosa combattimento magia attacchi speciali portata durata srd 3.5
+- **Origine:** criterio aperto di R-292: le tabelle di combattimento e magia c'erano (lotto 9), le regole scritte in prosa no.
+- **Testo:** `estrai_regole_prosa_35.py` legge «Special Attacks» di Combat II e il Magic Overview dell'SRD e scrive `regole_prosa.toml`: 13 attacchi speciali con tipo d'azione, attacco di opportunità citato e modificatori; le portate Close, Medium e Long con base e incremento; 8 etichette di durata, 4 di bersaglio, 4 tempi di lancio. Solo numeri e etichette.
+- **Decisioni:** il file è fra i dati di `regole.tabelle_gioco`, senza capacità nuova: i lettori futuri (R-297) la leggono con quella. Il tipo d'azione si legge solo nel primo capoverso e resta vuoto dove non c'è: meglio vuoto che sbagliato. `testo_cita_aoo` dice che la frase c'è nel testo, non che la regola provochi.
+- **Verifica:** `test_regole_prosa_35.py` (11 test, 1 con cache `RS_SRD_CACHE`), `test_riferimento_plugin.py`, `dm.py sistemi --check`.
+- **Questioni aperte:** PF1e (Core Rulebook) non è fatto; durata e bersagli sono le etichette in grassetto delle sezioni (comprese «Subjects, Effects, and Areas» e «Line of Effect»), non il testo delle regole; nelle liste di modificatori di Grapple, Disarm e Two-Weapon Fighting più regole stanno nello stesso elenco ordinato.
+- **Trovato nel repo:** `plans/esperimenti/r292-regole-prosa/estrai_regole_prosa_35.py` · `sistemi/dnd35/dati/regole_prosa.toml`
+
+### MS-0513 · 2026-12-21 · R-292 lotto 21: correzioni ai dati di trappole ed epico dai rilievi di Codex
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 trappole epico incantesimi talenti bonus estrattore correzioni rilievi codex srd 3.5
+- **Origine:** i rilievi di Codex sulle PR #977 (trappole) e #985 (mitico ed epico), più un rilievo del revisore sul primo giro di correzioni.
+- **Testo:** nelle trappole l'estrattore saltava le due Fire Trap (GS 3 e GS 5) perché il nome era in corsivo: le voci passano da 103 a 105. Il tipo magico vale anche per «spell»; l'innesco si prende dopo il tipo e si ripulisce da `_` e parentesi, con valori ammessi location, proximity, spell, timed, touch e visual (prima 4 «mechanical» sbagliati e residui come «proximity _(alarm)»). La CD di Cercare si legge dalla trappola giusta: 7 CD corrette (Deeper Pit Trap da 25 a 20) e 105 voci su 105 con `cerca_cd`. Tre tipi passano da meccanico a magico (Glyph of Warding (Blast) GS 4, Sepia Snake Sigil Trap GS 4 e un'altra). Nell'epico `_clausole_scuola` separa le clausole: Damnation ha i descrittori Teleportation e Mind-Affecting come due voci, Demise Unseen ha sottoscuola «Death, Evil» e `scuole_in_piu` Illusion (Figment), Pestilence e Soul Dominion, prima senza scuola, ora l'hanno. La lista dei talenti bonus si ferma al primo punto seguito da spazio: Fighter, Rogue e Wizard non portano più prosa.
+- **Decisioni:** la CD si cerca dentro la trappola e non con una regex ancorata a «; », che ne perdeva 2 (trovato dal revisore e corretto nello stesso lotto). «Spell Penetration Spell Stowaway» è un refuso della fonte SRD (virgola mancante): l'estrattore lo spezza in due talenti con una tabella chiusa di un solo refuso (`FUSI`), e il Wizard epico passa da 32 a 33 voci. Una regola generale «nome più nome noto» è scartata, perché scambierebbe per fusioni voci vere come «Epic Spell Focus».
+- **Verifica:** `test_trappole.py` (7 test) e `test_mitico_epico.py` (11 test); 103→105 voci, 105 su 105 con `cerca_cd`.
+- **Questioni aperte:** PF1e e archetipi (#984), Green Slime, Brown Mold e Yellow Mold (#983), #982, #991 e #993 restano per i lotti successivi.
+- **Trovato nel repo:** `plans/esperimenti/r292-trappole/estrai_trappole.py` · `plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py` · `sistemi/dnd35/dati/trappole.toml` · `sistemi/dnd35/dati/epico.toml`
+
+### MS-0514 · 2026-12-21 · R-292 lotto 22: rilievi di Codex sui dati PF1e e sugli strumenti
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 archetipi ambienti pericoli audit pcgen png livelli pf1e rilievi codex
+- **Origine:** i rilievi di Codex sulle PR #982, #983, #984, #991, #993 e #997, chiusi in un lotto solo; la catena è sviluppatore e `review:code-reviewer` (nessun 🔴).
+- **Testo:** Archetipi PF1e (#984): `sostituisce` non porta più i valori (+2, +4, +6) né «as well as»; 9 record corretti (Greater Beastform Mutagen passa da [poison resistance +2, +4, +6, as well as poison immunity] a [poison resistance, poison immunity]), 323 archetipi e 1.800 capacità invariati. Ambienti PF1e (#983): Green Slime, Yellow Mold e Brown Mold ora hanno un record, con i riscontri propri (campi `v1e` e `c1e`): i pericoli PF1e passano da 50 a 53, e il test che fissava l'omissione è ribaltato. Il PRD scrive Yellow Mold e Green Slime diversi dal 3.5 (CD 15, 1d3 Cos a round per 5 round, non 1d6 e senza GS), e i dati seguono il PRD. #982: già a posto su main (Saggezza 13 e Carisma 14 del drago rosso giovane mitico nel toml, test che confronta l'estrattore col toml); nessuna modifica, verificato con test. Audit (#991): `audit_usabilita.py --sistemi=dnd35,pf1e,dnd5e,pf2e` stampa il quadro con una colonna per sistema senza toccare il rapporto su disco (40 capacità, 28 con lettore, 12 senza, invariato); con `--check` o `--scrivi` e sistemi non predefiniti esce 2, dove prima dava un falso verde (difetto trovato dallo sviluppatore). PCGen (#993): `chiave()` unisce le etichette dello stesso manuale (Player's Handbook II, players_handbook_2, 3.5 Players Handbook 2); in `misura.toml` cambia solo «players handbook 2»: talenti nel repo da 95 a 109, classi da 0 a 4, 0 collisioni fra manuali diversi. PNG PF1e (#997): l'archetipo tra parentesi («bugbear ranger (trapper) 8») non fa più perdere le classi: PNG con classi da 575 a 596 su 655.
+- **Decisioni:** per i tre pericoli l'estrattore segue il PRD e non l'SRD 3.5, anche dove i valori differiscono. L'audit rifiuta i sistemi non predefiniti con `--check` e `--scrivi` piuttosto che scrivere un rapporto parziale.
+- **Verifica:** `test_opzioni_classe_pf1e`, `test_ambienti`, `test_audit_usabilita` (7), `test_pcgen_per_manuale` e `test_png_con_livelli`: 36 passati.
+- **Questioni aperte:** negli archetipi restano frammenti di livello («3rd», «9th», «15th levels») nelle capacità sostituite, limite noto e fuori dal lotto; il caso positivo di `main --sistemi` non è coperto da un test.
+- **Trovato nel repo:** `plans/esperimenti/r292-ambienti/estrai_ambienti.py` · `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` · `plans/esperimenti/r292-png-livelli/estrai_png_livelli.py` · `sistemi/pf1e/dati/ambienti.toml` · `sistemi/pf1e/dati/archetipi.toml` · `sistemi/pf1e/dati/png_livelli.toml`
+### MS-0515 · 2026-12-21 · R-297: `dm.py regola`, le regole dei dati si consultano in sola lettura
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-297
+- **Temi:** r-297 regola consulta lettore capacita audit usabilita esecutore manifest sola lettura
+- **Origine:** l'audit di usabilità del lotto 12 (MS-0500) contava 11 capacità con dati e senza lettore; il lotto 17 ne ha aggiunta una (`creature.png_livelli`), quindi il conto di partenza è 12. Numero provvisorio, si rinumera al merge: la PR #1007 porta un altro MS-0515 e non è ancora su main (il gate locale non accetta il salto a MS-0515).
+- **Testo:** il comando `python3 scripts/dm.py regola [capacità [chiave]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]` legge le 12 capacità in sola lettura e passa dall'esecutore di R-235 (busta JSON con versione). Senza argomenti elenca capacità e sistemi, con la sola capacità i nomi, con la chiave la voce (nome senza maiuscole, anche parziale se univoco). Uscite 0, 1, 2 e 3; la 3 vuol dire che il sistema non ha la capacità. Lo strumento `regola_consulta` è nel manifest (187 tool) con `sistema.capacita` per tutte e 12. Misura dell'audit: capacità senza lettore da 12 a 0, con lettore da 28 a 40 su 40. Test: 153 passati su nove file esistenti e 47 sui tre nuovi.
+- **Decisioni:** il rimando dalle schede e dai moduli al comando è chiuso solo come misura: 0 rimandi in 553 file (307 di moduli), e nessun abbinamento automatico regge senza inventare la capacità giusta per ogni passo. Il test fa altro: le guide rimandano al comando, e ogni rimando che si scriverà in futuro deve nominare una capacità vera. Il revisore non ha trovato rossi; due difetti corretti nello stesso lotto, la chiave vuota (ora rifiutata) e le parentesi nei nomi (ora esplicite).
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_regola_consulta.py scripts/tests/test_regola_manifest.py scripts/tests/test_regola_rimandi.py scripts/tests/test_audit_usabilita.py` (47 passati); `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` (40 capacità, 40 con lettore, 0 senza); `stato_compito.py calcola R-297`: 80%.
+- **Questioni aperte:** «lettore» nell'audit vuol dire che il comando esiste, non che qualcuno lo usi. La prova di un giocatore e un DM al tavolo resta a Jfs e tiene aperto il nodo. I rimandi dalle schede e dai moduli sono zero.
+- **Trovato nel repo:** `scripts/regola_consulta.py` · `scripts/dmcore/consulta_regole.py` · `scripts/tests/test_regola_consulta.py` · `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`
+
+### MS-0516 · 2026-12-21 · ADR-0193: dm.py a plugin, con registro unico, accensione da file e verificatore per plugin
 
 - **Data:** 2026-12-21
 - **PR:** —

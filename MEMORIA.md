@@ -86,6 +86,10 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-297: `dm.py regola`, la consultazione in sola lettura delle 12 capacità di re… | 🟡 in corso: prova al tavolo a Jfs |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 22: correzioni dai rilievi di Codex su dati PF1e e strumenti. Arche… | 🟢 36 test passati; restano i frammenti di livello negli archetipi. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 21: correzioni ai dati dalle revisioni di Codex. Trappole da 103 a… | 🟢 Dati corretti e rigenerati; restano PF1e e archetipi (#984), le muffe e melme (#983), #982, #991 e #993. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 20: le regole in prosa di combattimento e di magia del 3.5 come nom… | 🟢 13 attacchi speciali e le tre portate con i valori attesi letti a mano sul testo (il riscontro automatico controlla solo i conti); PF1e no. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 19: il 3.5 oltre l'SRD contato per nome (talenti 2.787, incantesimi… | 🟢 conti per nome per quattro liste; per i mostri la fonte è corta. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 18: l'indice dei manuali 3.5 letto in tutte le pagine (91 manuali,… | 🟢 91 manuali contati con le pagine dell'indice; il conto per nome è il lotto dopo. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 prova della guida: sistemi minimi dnd5e e pf2e (solo condizioni, 15 e 57… | 🟡 Prova minima fatta; resta il giudizio di Jfs. |
@@ -94,15 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 16: i 22 domini dell'SRD 3.5 come nomi e numeri, con i nove incante… | 🟢 22 su 22 con riscontro per conto. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 lotto 14: guida per estendere il motore a D&D 5.x e Pathfinder 2e e rifer… | 🟡 Guida scritta; la prova con un sistema vero manca. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 15: conti per manuale di talenti e classi dal clone PCGen in sola l… | 🟡 Conto grezzo; incantesimi e mostri restano aperti. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-297: nodo figlio di R-292 per l'adozione delle regole, un comando di consulta… | 🟡 Solo il nodo: il comando parte dopo R-235. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 12: audit di completezza e usabilità dei plugin per giocatore e DM… | 🟡 Lotto 12 di 14: i dati sono completi ma 11 capacità non hanno un lettore; seguono il lotto 13 (adozione e lettori), il clone PCGen per il conto per nome e il… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 11: il 3.5 oltre l'SRD misurato per manuale (62 manuali in cinque e… | 🟡 Lotto 11 di 14: restano il conto per nome del 3.5, le regole in prosa, i PNG con livelli di classe e i domini 3.5; seguono i lotti 12-14. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 10: abilità (36 per il 3.5, 26 per PF1e) con caratteristica chiave,… | 🟡 Lotto 10 di 14: restano le regole in prosa, i PNG con livelli di classe e i domini 3.5; seguono i lotti 11-14. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 512 voci, l'ultima MS-0512 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 516 voci, l'ultima MS-0516 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

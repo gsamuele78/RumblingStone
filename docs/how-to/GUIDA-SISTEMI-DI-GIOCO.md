@@ -104,6 +104,17 @@ con regole diverse **salta il file e dice quali regole mancano**, invece di
 contarlo con le regole sbagliate. La tabella «Cosa sa fare ogni strumento con
 ogni sistema attivo» di `dm.py sistemi` dice in anticipo dove succede.
 
+### Consultare le regole al tavolo
+
+Le regole che i plugin hanno nei dati (condizioni, trappole, veleni e malattie,
+ambienti, archetipi, tratti, domini, epico, mitico, tabelle di gioco, abilità e CD,
+PNG con livelli) si leggono in sola lettura con
+`python3 scripts/dm.py regola <capacità> [chiave] [--sistema S]`. Senza argomenti
+elenca le capacità e i sistemi che le hanno; con la sola capacità elenca i nomi; con
+la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco).
+Esempi: `dm.py regola condizioni blinded`, `dm.py regola trappole "basic arrow" --sistema pf1e`.
+Dove il sistema non ha la capacità esce con 3 e dice perché.
+
 ## 4 · Accendere o spegnere un sistema
 
 Spegnere vuol dire togliere l'id da `[progetto] attivi` (e da `rinforzo`, se

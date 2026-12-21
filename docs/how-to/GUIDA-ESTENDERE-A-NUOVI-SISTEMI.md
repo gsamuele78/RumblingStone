@@ -60,7 +60,7 @@ Nel dubbio una capacità resta `non_supportato`: un lettore che risponde «quest
 4. **Un test per estrattore** con il riscontro per conto; senza cache il test si salta, con cache fallisce se il conto cambia.
 5. **Capacità nuove** (non nel catalogo): sei punti da toccare insieme: `sistemi/catalogo.toml`, il `sistema.toml` di ogni sistema, quello di prova in `scripts/tests/dati/prova-d20/sistema.toml`, la riga a cinque colonne nel §5 del riferimento dei plugin, e, se PF1e la dichiara `non_supportato`, il set `dichiarate` di `scripts/tests/test_sistemi_pf1e.py`.
 6. **Attivare** il sistema e far girare `python3 scripts/dm.py sistemi --check`.
-7. **Misura di usabilità.** `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` dice quali capacità hanno dati e nessun lettore.
+7. **Misura di usabilità.** `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` dice quali capacità hanno dati e nessun lettore. Il rapporto su disco copre `dnd35` e `pf1e`; per il sistema nuovo lancia lo stesso script con `--sistemi=dnd35,pf1e,<id>` e legge la tabella a video: una colonna per sistema, senza toccare il rapporto.
 8. **Documenti.** Un ADR breve (contesto, decisione, conseguenze), la card del sistema, la riga in `plans/CHANGELOG.md` e la voce di memoria storica.
 
 ## 6 · Prova svolta: sistemi minimi per 5e e PF2e

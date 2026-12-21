@@ -21,9 +21,9 @@
 |---|---|---|---|
 | `regole.condizioni` | `condizioni.toml` | `condizioni.toml` | nessuno: file scritto dalla fonte, prova in `test_condizioni.py` (lotto 1) |
 | `regole.modelli` | `modelli.toml` | `modelli.toml` (3 voci) | nessuno: file scritto dalla fonte (lotto 2) |
-| `regole.trappole` | `trappole.toml` (103) | `trappole.toml` (57) | `r292-trappole` |
+| `regole.trappole` | `trappole.toml` (105) | `trappole.toml` (57) | `r292-trappole` |
 | `regole.veleni_malattie` | 38 (28 veleni, 10 malattie) | 217 | `r292-veleni-malattie` |
-| `regole.ambienti` | `ambienti.toml` (78) | `ambienti.toml` (66) | `r292-ambienti` |
+| `regole.ambienti` | `ambienti.toml` (78) | `ambienti.toml` (69: 16 tabelle e 53 pericoli) | `r292-ambienti` |
 | `regole.archetipi` | non supportato | `archetipi.toml` (2.123) | `r292-archetipi-tratti-domini` |
 | `regole.tratti` | non supportato | `tratti.toml` (298) | stesso |
 | `regole.domini` | `domini.toml` (22) | `domini.toml` (269) | `r292-domini-35` e `r292-archetipi-tratti-domini` |
@@ -31,7 +31,7 @@
 | `regole.mitico` | non supportato | `incantesimi_mitici.toml` (276) | stesso |
 | `regole.tabelle_gioco` | `regole_gioco.toml` (25 tabelle) | 24 tabelle | `r292-regole-gioco` |
 | `regole.abilita_usi` | 36 abilità, 40 tabelle | 26 abilità, 33 tabelle | `r292-abilita-usi` |
-| `creature.png_livelli` | non supportato | `png_livelli.toml` (655, 575 con classi) | `r292-png-livelli` |
+| `creature.png_livelli` | non supportato | `png_livelli.toml` (655, 596 con classi) | `r292-png-livelli` |
 
 I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabilita.py`.
 
@@ -48,4 +48,4 @@ I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabi
 - Le abilità e le CD dei libri oltre il Core PF1e non sono coperte.
 - Epico: mancano classi di prestigio, mostri e oggetti epici del 3.5 e il livello epico PF1e.
 - PNG con livelli di classe: i 655 del PRD sono dati (lotto 17); il 3.5 non ha una tabella equivalente nell'SRD.
-- Lettori: le 11 capacità `regole.*` con dati e senza lettore (tutte tranne `regole.modelli`) hanno il loro nodo, R-297.
+- Lettori: le dodici capacità senza lettore (le 11 `regole.*` con dati, più `creature.png_livelli`) si leggono con `python3 scripts/dm.py regola <capacità> [chiave]` (R-297). «Lettore» vuol dire che il comando esiste, non che qualcuno lo usi: la prova al tavolo resta a Jfs.

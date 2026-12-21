@@ -50,6 +50,7 @@ LACUNE = [
     "PF1e: abilità e CD dei soli libri base per `regole.abilita_usi`; archetipi, tratti e domini sì di tutti i libri.",
     "Epico 3.5: mancano classi di prestigio, mostri e oggetti epici; PF1e: manca il livello epico, mancano le creature mitiche.",
     "Varianti di classe del 3.5 (Unearthed Arcana) senza una capacità propria.",
+    "Consultazione: `dm.py regola` legge tutte le capacità (R-297), ma 0 schede e 0 moduli rimandano al comando (553 file letti); i nomi delle regole nei testi sono in italiano o troppo comuni per un abbinamento automatico senza inventare, e il rimando si aggiunge dove serve. La prova con un giocatore e un DM veri resta a Jfs.",
 ]
 
 
@@ -72,9 +73,9 @@ def lettori_nel_codice(root: Path, cat: list[str]) -> dict[str, list[str]]:
     return out
 
 
-def quadro(root: Path = ROOT) -> dict:
+def quadro(root: Path = ROOT, sistemi: tuple = SISTEMI) -> dict:
     cat = _toml(root / "sistemi" / "catalogo.toml")["capacita"]
-    sist = {s: _toml(root / "sistemi" / s / "sistema.toml")["capacita"] for s in SISTEMI}
+    sist = {s: _toml(root / "sistemi" / s / "sistema.toml")["capacita"] for s in sistemi}
     uso: dict[str, list[str]] = defaultdict(list)
     for t in json.loads((root / "scripts" / "tools.manifest.json").read_text(encoding="utf-8"))["tools"]:
         for c in (t.get("sistema") or {}).get("capacita", []):
@@ -82,9 +83,9 @@ def quadro(root: Path = ROOT) -> dict:
     nel_codice = lettori_nel_codice(root, list(cat))
     righe = []
     for c in cat:
-        modi = {s: (next(iter(sist[s][c])) if c in sist[s] else "assente") for s in SISTEMI}
+        modi = {s: (next(iter(sist[s][c])) if c in sist[s] else "assente") for s in sistemi}
         righe.append({"capacita": c, "pubblico": PUBBLICO.get(c, "?"), "modi": modi, "strumenti": sorted(uso.get(c, [])), "moduli": nel_codice[c]})
-    return {"righe": righe}
+    return {"righe": righe, "sistemi": tuple(sistemi)}
 
 
 def sintesi(q: dict) -> dict:
@@ -112,16 +113,25 @@ def testo(q: dict) -> str:
            "GENERATO da `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`. Non si corregge a mano: si cambia la fonte (catalogo, plugin o manifest) e si rigenera.", "",
            "## Sintesi", "",
            f"- Capacità nel catalogo: {s['capacita']}. Con dati, codice o eredità in almeno un sistema: {s['con_dati']}.",
-           f"- Con almeno uno strumento del manifest o un modulo del codice che la legge: {s['con_lettore']}. Senza nessuno: {len(s['senza_lettore'])} ({', '.join('`' + x + '`' for x in s['senza_lettore'])}).",
+           f"- Con almeno uno strumento del manifest o un modulo del codice che la legge: {s['con_lettore']}. Senza nessuno: {len(s['senza_lettore'])}"
+           + (f" ({', '.join('`' + x + '`' for x in s['senza_lettore'])})." if s["senza_lettore"] else "."),
            f"- Dichiarate «non supportato» in un sistema e con dati nell'altro: {len(s['asimmetriche'])} ({', '.join('`' + x + '`' for x in s['asimmetriche'])}).",
            "", "## Per chi serve", "", "| Pubblico | Capacità | Senza lettore |", "|---|---|---|"]
     out += [f"| {k} | {v['capacita']} | {v['senza_lettore']} |" for k, v in p.items()]
-    solo_regole = all(c.startswith("regole.") for c in s["senza_lettore"])
-    out += ["", "Lettura: un dato senza lettore è completo sulla carta ma al tavolo non si raggiunge se non aprendo il file. "
-            f"Le {len(s['senza_lettore'])} capacità senza lettore sono "
-            + ("tutte `regole.*`, aggiunte dal nodo R-292" if solo_regole else "di più famiglie")
-            + ": nessuno strumento del manifest le chiede e nessun modulo le nomina. Mancano tre cose per usarle al tavolo: "
-            "un comando di consultazione per il DM e per il giocatore, i riferimenti dalle schede e dai moduli, e la misura che ogni capacità con dati abbia un lettore.", "",
+    if s["senza_lettore"]:
+        solo_regole = all(c.startswith("regole.") for c in s["senza_lettore"])
+        lettura = ("Lettura: un dato senza lettore è completo sulla carta ma al tavolo non si raggiunge se non aprendo il file. "
+                   f"Le {len(s['senza_lettore'])} capacità senza lettore sono "
+                   + ("tutte `regole.*`, aggiunte dal nodo R-292" if solo_regole else "di più famiglie")
+                   + ": nessuno strumento del manifest le chiede e nessun modulo le nomina. Mancano tre cose per usarle al tavolo: "
+                   "un comando di consultazione per il DM e per il giocatore, i riferimenti dalle schede e dai moduli, "
+                   "e la misura che ogni capacità con dati abbia un lettore.")
+    else:
+        lettura = ("Lettura: ogni capacità con dati ha un lettore. Le dodici che prima non ne avevano (le undici `regole.*` e "
+                   "`creature.png_livelli`) si consultano con `python3 scripts/dm.py regola <capacità> [chiave] [--sistema S]` "
+                   "(R-297, strumento `regola_consulta` del manifest, in sola lettura, dall'esecutore di R-235); "
+                   "il test `test_audit_usabilita.py -k senza_lettore_zero` tiene il conto a zero.")
+    out += ["", lettura, "",
             "## Quadro per capacità", "", "| Capacità | Pubblico | 3.5 | PF1e | Strumenti che la leggono | Moduli che la nominano |", "|---|---|---|---|---|---|"]
     for x in q["righe"]:
         st = ", ".join(f"`{t}`" for t in x["strumenti"]) or "**nessuno**"
@@ -133,7 +143,42 @@ def testo(q: dict) -> str:
     return "\n".join(out)
 
 
+NOMI_COLONNA = {"dnd35": "3.5", "pf1e": "PF1e"}
+
+
+def tabella(q: dict) -> str:
+    """Il quadro per capacità con una colonna per sistema: serve a chi aggiunge un sistema (guida R-298)."""
+    sis = q["sistemi"]
+    out = ["| Capacità | " + " | ".join(NOMI_COLONNA.get(s, s) for s in sis) + " | Strumenti | Moduli |",
+           "|---|" + "---|" * (len(sis) + 2)]
+    for x in q["righe"]:
+        out.append(f"| `{x['capacita']}` | " + " | ".join(x["modi"][s] for s in sis) + " | "
+                   + (", ".join(x["strumenti"]) or "nessuno") + " | " + (", ".join(x["moduli"]) or "-") + " |")
+    return "\n".join(out)
+
+
+def _sistemi_da_argv(argv: list[str]) -> tuple:
+    for a in argv:
+        if a.startswith("--sistemi="):
+            ids = tuple(x for x in a.split("=", 1)[1].split(",") if x)
+            if not ids:
+                raise SystemExit("--sistemi= senza nomi: indica almeno un sistema (es. --sistemi=dnd35,pf1e,dnd5e)")
+            for i in ids:
+                if not (ROOT / "sistemi" / i / "sistema.toml").is_file():
+                    raise SystemExit(f"sistema sconosciuto: {i} (manca sistemi/{i}/sistema.toml)")
+            return ids
+    return SISTEMI
+
+
 def main(argv: list[str]) -> int:
+    sis = _sistemi_da_argv(argv)
+    if sis != SISTEMI:
+        if "--check" in argv or "--scrivi" in argv:
+            print("--check e --scrivi valgono per il rapporto dei due sistemi: con --sistemi= diverso si stampa soltanto", file=sys.stderr)
+            return 2
+        # un sistema nuovo (dnd5e, pf2e): il quadro si stampa e non tocca il rapporto su disco, che resta quello dei due sistemi
+        print(tabella(quadro(sistemi=sis)))
+        return 0
     q = quadro()
     s = sintesi(q)
     print(f"capacità {s['capacita']} · con dati {s['con_dati']} · con lettore {s['con_lettore']} · senza lettore {len(s['senza_lettore'])}")
