@@ -46,7 +46,10 @@ class TestProvaNuoviSistemi(unittest.TestCase):
         # Burnt Othur Fumes: 3d6 al primo tiro fallito, 1d6 a ogni tiro fallito successivo
         othur = next(x for x in v if x["nome"] == "Burnt Othur Fumes")
         self.assertEqual((othur["danni"], othur["danni_successivi"]), ("3d6", "1d6"))
-        self.assertEqual([x["nome"] for x in v if "danni_successivi" in x], ["Burnt Othur Fumes"])
+        # Pale Tincture: 1d6 al primo tiro fallito e 1d6 a ogni tiro ripetuto ogni 24 ore
+        pale = next(x for x in v if x["nome"] == "Pale Tincture")
+        self.assertEqual((pale["danni"], pale["danni_successivi"], pale["ogni_ore"]), ("1d6", "1d6", 24))
+        self.assertEqual(sorted(x["nome"] for x in v if "danni_successivi" in x), ["Burnt Othur Fumes", "Pale Tincture"])
 
     def test_estrattore_veleni_5e_legge_il_testo_e_rifiuta_un_api_cambiata(self):
         """Il lotto 2 estrae CD, dadi e durata dal testo; se l'API cambia forma si ferma, non scrive a metà."""
