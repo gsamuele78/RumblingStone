@@ -48,4 +48,4 @@ I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabi
 - Le abilità e le CD dei libri oltre il Core PF1e non sono coperte.
 - Epico: mancano classi di prestigio, mostri e oggetti epici del 3.5 e il livello epico PF1e.
 - PNG con livelli di classe: i 655 del PRD sono dati (lotto 17); il 3.5 non ha una tabella equivalente nell'SRD.
-- Lettori: le 11 capacità `regole.*` con dati e senza lettore (tutte tranne `regole.modelli`) hanno il loro nodo, R-297.
+- Lettori: le dodici capacità senza lettore (le 11 `regole.*` con dati, più `creature.png_livelli`) si leggono con `python3 scripts/dm.py regola <capacità> [chiave]` (R-297). «Lettore» vuol dire che il comando esiste, non che qualcuno lo usi: la prova al tavolo resta a Jfs.

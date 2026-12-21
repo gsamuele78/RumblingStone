@@ -23,6 +23,7 @@ python3 scripts/dm.py handout --tipo profezia --da <file> --sezione "HANDOUT 1"
 python3 scripts/dm.py maps validate               # or: maps render <file.md>
 python3 scripts/dm.py bestiario creatura --gs 7 --ruolo bruto   # or: estrai/deriva/attributi/conformita
 python3 scripts/dm.py regole verifica Bestiario --check        # or: estrai-classi/estrai-liste
+python3 scripts/dm.py regola condizioni "blinded"   # consulta le regole nei dati (sola lettura); senza argomenti l'elenco; --sistema pf1e
 python3 scripts/dm.py dossier                     # ⚠️ SOLO DM: dossier trame → DM-DOSSIER.hb.md
 python3 scripts/dm.py hype setup && dm.py hype start   # Homebrewery locale (localhost:8000)
 python3 scripts/dm.py skills build --no-deploy    # rebuild pacchetti skill multi-agente
