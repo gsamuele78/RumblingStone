@@ -28,12 +28,12 @@ Lette per intero la pagina indicata, non a memoria.
 
 | Prova | importlib da cartella | pluggy sopra importlib | entry point |
 |---|---|---|---|
-| carica 10 plugin | 2,6 ms | 1,4 ms | 118,7 ms (a freddo) |
-| carica 50 plugin | 10,5 ms | 5,9 ms | 36,3 ms |
+| carica 10 plugin | 2,4 ms | 1,3 ms | 37,5 ms |
+| carica 50 plugin | 7,6 ms | 5,1 ms | 27,2 ms |
 | plugin trovati in un clone senza installazione | 10/10 | 10/10 | **0** |
 | voce che punta a `os:system` | rifiutata dal controllo di percorso | rifiutata | **caricata** |
 
-I tempi sono tutti sotto la soglia che un DM nota e non decidono niente; il primo giro dell'entry point paga la scansione dei metadati, e l'ordine delle prove sposta qualche millisecondo, quindi non si legge come vantaggio di pluggy. Decidono le due righe in grassetto. Dove il motore gira (la skill, un clone fresco) non c'è un `pip install` da fare, e la decisione D1 di `PIANO-MOTORE-AGNOSTICO-D20` (ADR-0112) vuole le librerie portate dentro il pacchetto: un entry point, per esistere, richiede proprio quell'installazione. E accetta qualunque riferimento senza chiedere da dove viene.
+I tempi sono tutti sotto la soglia che un DM nota e non decidono niente; i valori sono quelli del file `risultati.txt` della cartella dell'esperimento; una prova a freddo fatta a mano ha dato per gli entry point fino a 118 ms su 10 plugin, segno che i millisecondi cambiano da una corsa all'altra e non si leggono come vantaggio di una strada sull'altra. Decidono le due righe in grassetto. Dove il motore gira (la skill, un clone fresco) non c'è un `pip install` da fare, e la decisione D1 di `PIANO-MOTORE-AGNOSTICO-D20` (ADR-0112) vuole le librerie portate dentro il pacchetto: un entry point, per esistere, richiede proprio quell'installazione. E accetta qualunque riferimento senza chiedere da dove viene.
 
 **Limite della misura:** carica plugin finti di poche righe. Non misura un plugin vero con dipendenze pesanti (un lettore audio, un renderer), dove il costo sta nel plugin e non nel caricatore. Non prova la concorrenza.
 
