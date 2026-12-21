@@ -58,6 +58,16 @@ class TestServerCheMuore(unittest.TestCase):
         self.assertEqual(r["risposte"].get(1), {})
         self.assertNotIn(10, r["risposte"])
 
+    def test_una_risposta_mancante_non_e_mai_uguale(self):
+        """Se uno dei due server muore, la parità lo dice: nessuna chiamata risulta «uguale»."""
+        from unittest import mock
+        morto = {"risposte": {}, "stderr": "", "init_s": 0.0}
+        with mock.patch.object(M, "_sessione", return_value=morto):
+            r = M.parita()
+        self.assertFalse(any(v["uguale"] for v in r["chiamate"]))
+        self.assertFalse(r["nomi_uguali"])
+        self.assertLess(r["parita"], M.SOGLIE["parita_min"])
+
     def test_i_rifiuti_sono_tre_e_si_confrontano_con_codice_e_messaggio(self):
         self.assertEqual(M._forma({"error": {"code": -32602, "message": "x"}}),
                          {"errore": True, "codice": -32602, "messaggio": "x"})

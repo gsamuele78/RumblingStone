@@ -72,6 +72,9 @@ import sys
 from pathlib import Path
 from collections import Counter
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore import gh  # noqa: E402
+
 NOMI_JOB = {
     "promozioni": "Promozione dei canali",
     "lunedi": "Riconciliazione del lunedì",
@@ -150,10 +153,7 @@ def misura_md(m: dict) -> str:
 
 
 def gh_json(percorso: str) -> dict:
-    out = subprocess.run(["gh", "api", percorso], capture_output=True, text=True, timeout=60)
-    if out.returncode != 0:
-        raise RuntimeError(out.stderr.strip() or f"gh api {percorso}: uscita {out.returncode}")
-    return json.loads(out.stdout)
+    return gh.api(percorso)
 
 
 def scarica(repo: str, dal: dt.date) -> list[dict]:
@@ -268,10 +268,7 @@ def misura_readme_md(m: dict, ore: int) -> str:
 
 
 def gh_lista(percorso: str) -> list:
-    out = subprocess.run(["gh", "api", "--paginate", percorso], capture_output=True, text=True, timeout=120)
-    if out.returncode != 0:
-        raise RuntimeError(out.stderr.strip() or f"gh api {percorso}: uscita {out.returncode}")
-    return json.loads(out.stdout.replace("][", ","))
+    return gh.api(percorso, paginate=True, timeout=120)
 
 
 def scarica_readme(repo: str, dal: dt.datetime) -> dict:
@@ -381,8 +378,7 @@ def main_readme(a: argparse.Namespace) -> int:
             with open(a.da_file, encoding="utf-8") as f:
                 dati = json.load(f)
         elif a.quiete_readme:
-            commit = json.loads(subprocess.run(["gh", "api", f"repos/{a.repo}/commits/main"], capture_output=True,
-                                               text=True, timeout=60, check=True).stdout)
+            commit = gh.api(f"repos/{a.repo}/commits/main")
             dati = {"ultimo": commit["commit"]["committer"]["date"]}
         elif a.coda_readme:
             dati = gh_lista(f"repos/{a.repo}/pulls?state=open&per_page=100")
@@ -424,8 +420,7 @@ def main_serve_readme(a: argparse.Namespace) -> int:
             with open(a.da_file, encoding="utf-8") as f:
                 dati = json.load(f)
         else:
-            commit = json.loads(subprocess.run(["gh", "api", f"repos/{a.repo}/commits/main"], capture_output=True,
-                                               text=True, timeout=60, check=True).stdout)
+            commit = gh.api(f"repos/{a.repo}/commits/main")
             proprietario = a.repo.split("/")[0]
             prs = gh_lista(f"repos/{a.repo}/pulls?state=all&head={proprietario}:{RAMO_README}&per_page=100")
             radice = Path(__file__).resolve().parents[1]

@@ -104,6 +104,50 @@ def _riga(testo: str, campo: str) -> "int | None":
 SEVERO = True
 
 
+#: R-319. Le classi di prestigio che la lettura non conosce contano zero in BAB e
+#: tiri salvezza: se la scheda scrive i loro valori **con la fonte**
+#: («Cantore delle tempeste 3 Temp +1, Rifl +3, Vol +3 `[Private source — …]`»), lo
+#: scarto che la lettura vede si controlla contro quella somma. Nessuna tabella
+#: nostra: il numero è quello della scheda, la verifica è che la somma torni.
+#: Il BAB si scrive «BAB di classe +1»: un «BAB +1» nudo lo leggerebbe la lettura come
+#: il BAB della creatura (`BAB_SCRITTO`).
+_VALORI_CLASSE = re.compile(r"(?P<v>(?:(?:BAB di classe|Temp|Rifl|Vol)\s*[+-]\d+\s*,?\s*)+)")
+_FONTE_DICHIARATA = re.compile(r"\[(?:Private source|Fonte|SRD|PRD)[^\]]*\]", re.I)
+#: «amuleto dei pugni possenti +1» (3.5: *amulet of mighty fists*; la scheda di Maewen scrive anche
+#: «potenti»): potenziamento ai colpi senz'armi, e solo a quelli.
+_AMULETO_PUGNI = re.compile(r"(?:amulet of mighty fists|amuleto dei pugni (?:possenti|potenti))\s*\+(\d)", re.I)
+_COLPO_SENZ_ARMI = re.compile(r"\b(?:colpo senz['’]armi|senz['’]armi|unarmed strike|pugno|pugni)\b", re.I)
+
+
+def _prestigio_dichiarato(testo: str, tipo: str, sistema: str) -> "dict[str, int]":
+    """{campo: bonus} che le classi del `tipo` ignote alla lettura portano, se dichiarati con la fonte."""
+    import conformita_statblocchi as C
+    regole = C.regole_conformita(sistema)
+    fuori: "dict[str, int]" = {}
+    for pezzo in re.split(r"[/,]", tipo.split("·")[0]):
+        m = re.match(r"^\s*(?P<nome>[^\d]+?)\s+(?P<liv>\d+)\s*$", pezzo)
+        if not m or C._livelli_di_classe(pezzo, regole):
+            continue        # non è una classe, o la lettura la conta già
+        nome, liv = m.group("nome").strip(), m.group("liv")
+        for clausola in re.split(r"[;\n]", testo):
+            q = re.search(rf"(?<!\w){re.escape(nome)}\s+{liv}\s+{_VALORI_CLASSE.pattern}(?P<resto>[^;\n]*)",
+                          clausola, re.I)
+            if not q or not _FONTE_DICHIARATA.search(q.group("resto")):
+                continue
+            for campo, v in re.findall(r"(BAB|Temp|Rifl|Vol)(?: di classe)?\s*([+-]\d+)", q.group("v")):
+                fuori[campo] = fuori.get(campo, 0) + int(v)
+            break
+    return fuori
+
+
+def _potenziamento_a_mani_nude(testo: str, mischia: str) -> int:
+    """Il bonus dell'amuleto dei pugni dichiarato, se il primo attacco è un colpo senz'armi."""
+    m = _AMULETO_PUGNI.search(testo)
+    if not m or not _COLPO_SENZ_ARMI.search(re.split(r"[+-]\d", mischia, maxsplit=1)[0]):
+        return 0
+    return int(m.group(1))
+
+
 def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
     """(violazioni, non verificabili) dei numeri di una scheda."""
     import conformita_statblocchi as C
@@ -122,7 +166,12 @@ def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
     if not g["verificabile"]:
         nv.append({"file": g["file"], "riga": None, "verifica": "numeri", "regola": "lettura",
                    "testo": "dadi vita o caratteristiche non leggibili: nessun conto parte", "fonte": "srd"})
+    prestigio = _prestigio_dichiarato(L.senza_note(s.testo), s.tipo, VT.sistema_di(p, s.testo))
     for campo, (scritto, atteso, scarto) in g["scarti"].items():
+        if isinstance(scarto, int) and scarto and (
+                scarto == prestigio.get(campo)
+                or (campo == "attacco" and scarto == _potenziamento_a_mani_nude(L.senza_note(s.testo), s.mischia))):
+            continue        # lo scarto è tutto del bonus che la scheda dichiara con la sua fonte
         voce = {"file": g["file"], "riga": _riga(s.testo, campo), "verifica": "numeri",
                 "regola": f"numero.{campo}", "atteso": atteso, "ha": scritto,
                 "testo": f"{campo} {scritto}, la regola dà {atteso} (scarto {scarto:+d})"

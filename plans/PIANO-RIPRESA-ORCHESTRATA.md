@@ -257,11 +257,13 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 - [ ] **R-303** Un solo helper per GitHub (`gh api`) negli undici script che lo chiamano ognuno a modo suo
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
-  - Chiusura: i punti di chiamata a GitHub (`urllib` in `lavoro_in_corso.py`, `gh` in `piano_corse`, `rami_git`, `milestone_pr`, `distribuzione_allinea`, `sveglia_coordinatore` e gli altri) passano da `dmcore/gitio.py`, con paginazione ed errori in un posto solo; i test usano un `gh` finto come oggi. `PyGithub` non entra (licenza LGPL).
-  - Misura: `python3 -m pytest -q scripts/tests` passa e il conto dei punti di chiamata a GitHub scende da undici script a uno.
+  - Chiusura: i punti di chiamata a GitHub (`urllib` in `lavoro_in_corso.py`, `gh` in `piano_corse`, `rami_git`, `milestone_pr`, `distribuzione_allinea`, `sveglia_coordinatore` e gli altri) passano da `dmcore/gh.py` (`gitio.py` resta per git), con paginazione ed errori in un posto solo; i test usano un `gh` finto come oggi. `PyGithub` non entra (licenza LGPL).
+  - Misura: `python3 -m pytest -q scripts/tests` passa e il conto dei punti di chiamata a GitHub scende da dieci script (otto con `gh api`, due con `urllib`) a uno, `dmcore/gh.py`; fuori restano `release_notes.py` (usa `gh release`, non `gh api`) e la fonte di terzi in `gpu_orchestra.py`.
   - Criteri:
-    - [ ] il conto dei punti di chiamata è nel repo prima della modifica · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/chiamate-github-prima.txt`
-    - [ ] nessun `urllib.request` verso GitHub fuori dall'helper · `! grep -ln "api.github.com" scripts/*.py | grep -v gitio`
+    - [x] il conto dei punti di chiamata è nel repo prima della modifica · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/chiamate-github-prima.txt`
+    - [x] nessun `urllib.request` verso GitHub fuori dall'helper · `! grep -ln "api.github.com" scripts/*.py | grep -v gpu_orchestra` (resta solo la fonte di terzi skypilot di `gpu_orchestra.py`, che non è una nostra chiamata a GitHub)
+    - [x] nessuna chiamata `gh api` fuori dall'helper · `! grep -rn '"gh", "api"' scripts --include=*.py | grep -v "tests/\|dmcore/gh.py"`
+    - [x] l'helper è provato con un `gh` finto · `python3 -m pytest -q scripts/tests/test_gh.py`
 
 - [ ] **R-304** Mutazioni con `mutmut` su formule e parser, al posto della convenzione a mano (le proprietà con `hypothesis` restano R-282)
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
@@ -2167,6 +2169,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il conto prima/dopo per regola è nella PR e nell'audit · `python3 scripts/verifica_scheda.py Bestiario/png/druid-bear-ally-cr12.md`
     - [x] ogni lettore nuovo ha il suo test, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py scripts/tests/test_danno_naturale.py`
     - [x] i 4 talenti con nome italiano (Critico Poderoso, Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) si abbinano al nome inglese: il primo dal Mephit, gli altri tre dalla fonte data da Jfs il 21/12; restano da valutare i prerequisiti PCGen e la pagina di due manuali · `python3 scripts/verifica_scheda.py Bestiario/png/bothor-malvur-cr6.md`
+    - [x] classi di prestigio e amuleto letti: i bonus di BAB e tiri salvezza di una classe di prestigio dichiarati dalla scheda con la fonte (solo se la classe è nel `tipo:` e la somma coincide) e il +N dell'amuleto dei pugni possenti per il colpo senz'armi; 129 schede, violazioni 0, non verificabili da 95 a 87 · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k ClasseDiPrestigio`
     - [ ] i dadi e i GS mancanti entrano nei dati con la pagina del manuale, o la riga resta dichiarata · `non verificabile: manca la pagina del manuale per i dadi e i GS`
     - [ ] gli scarti oggi non verificabili (Tempestas, Myconid Sovereign, Maewen) si chiudono con una build legale, su card di Jfs se cambiano numeri · `non verificabile: la build legale la decide Jfs su card`
 - [ ] **R-320** I dati di D&D 5.x e Pathfinder 2e oltre le condizioni, a lotti, solo nomi e numeri
@@ -2177,6 +2180,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] lotto 1: le condizioni PF2e sono i 42 nomi di Player Core, senza rimandi nel testo, con legacy e avventura a parte · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py`
     - [x] lotto 2: i 14 veleni dell'SRD 5.2.1 per 5.x (nome, via, prezzo, CD, tiro salvezza, danni, se la riuscita li dimezza, durata); l'attribuzione CC-BY-4.0 sta in `LICENSES.md`; le abilità di 5.x non entrano, perché `lessico.abilita` è il lessico italiano dei termini ufficiali (ADR-0110) e un elenco inglese lo falserebbe · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k 5e_veleni`
     - [x] lotto 3: pericoli, malattie e maledizioni per PF2e, con i d'avventura solo come conto per fonte; le abilità restano aperte e entrano solo con i nomi italiani · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k pf2e_pericoli`
+    - [x] lotto 4: le abilità di 5.x (18) e PF2e (17 di Player Core, 17 legacy, 16 d'avventura come conto) come `regole.abilita_usi`, nome e caratteristica chiave, non come `lessico.abilita` · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k abilita`
     - [ ] una prova di 5.x o PF2e al tavolo · `non verificabile: la prova sta a Jfs`
 
 - [ ] **R-299** Standard di pipeline per ogni mappa e ogni immagine: un plugin di dm.py con manifest dichiarativo, un lanciatore generico per Kaggle e la guida per rifarla in locale
