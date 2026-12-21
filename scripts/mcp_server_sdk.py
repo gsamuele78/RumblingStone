@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""mcp_server_sdk.py — il server MCP con l'SDK ufficiale, accanto a quello a mano (R-305).
+
+Stessa porta, stesse sei difese: il catalogo, le difese S-1/S-5/S-7, la
+costruzione dell'argv e l'esecuzione stanno in `dmcore/esecutore.py` e questo
+file non ne ha una copia. Cambia solo il protocollo: JSON-RPC, handshake,
+versioni e trasporto li gestisce l'SDK `mcp` (PyPI, MIT, repo
+modelcontextprotocol/python-sdk).
+
+È in canale unstable (ADR-0099). Non sostituisce `mcp_server.py` finché la
+misura di `misura_mcp_sdk.py` e i run di CI non dicono di sì (ADR-0192, R-305).
+
+    python3 scripts/mcp_server_sdk.py                 # sola lettura (difetto)
+    python3 scripts/mcp_server_sdk.py --allow-write   # abilita i tool che scrivono canone
+    python3 scripts/mcp_server_sdk.py --self-check    # verifica l'SDK e il catalogo, non parla il protocollo
+
+stdout è il canale del protocollo: la diagnostica va su stderr.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from dmcore import __version__ as VERSIONE_PROGETTO  # noqa: E402
+from dmcore.esecutore import (  # noqa: E402
+    TIMEOUT, Rifiuto, a_mcp, carica, controlla, costruisci, descrittore, esegui,
+)
+
+NOME = "rumblingstone-tools"
+PARAMETRI = -32602   # JSON-RPC «invalid params», lo stesso codice del server a mano
+
+
+def istruzioni(scrittura: bool) -> str:
+    """Lo stesso testo del server a mano: la parità si misura anche qui."""
+    return ("I tool di RumblingStone, dal manifest di ADR-0012. "
+            "Girano dalla radice del repo. Chi scrive contenuto o fa "
+            "commit è marcato e " +
+            ("è abilitato (--allow-write)." if scrittura else
+             "NON parte: il server è read-only."))
+
+
+def costruisci_server(catalogo: dict[str, dict], scrittura: bool = False,
+                      timeout: int = TIMEOUT):
+    """Il `Server` dell'SDK con i due gestori che servono: elenco e chiamata."""
+    from mcp import types
+    from mcp.server import Server
+    from mcp.shared.exceptions import MCPError
+
+    async def elenca(_ctx, _params) -> types.ListToolsResult:
+        return types.ListToolsResult(tools=[
+            types.Tool(**descrittore(n, t)) for n, t in sorted(catalogo.items())])
+
+    async def chiama(_ctx, params: types.CallToolRequestParams) -> types.CallToolResult:
+        try:
+            t = controlla(catalogo, params.name, params.arguments or {}, scrittura)
+            argv = costruisci(t, params.arguments or {})
+        except Rifiuto as e:                     # come il server a mano: errore del protocollo, -32602
+            raise MCPError(PARAMETRI, str(e)) from e
+        import anyio.to_thread          # il tool gira in un thread: il ciclo dell'SDK serve ping e cancellazioni
+        r = a_mcp(await anyio.to_thread.run_sync(esegui, t, argv, timeout))
+        r.pop("_codice", None)
+        r.pop("_durata", None)
+        return types.CallToolResult(
+            isError=r["isError"],
+            content=[types.TextContent(type="text", text=c["text"]) for c in r["content"]])
+
+    return Server(NOME, version=VERSIONE_PROGETTO, instructions=istruzioni(scrittura),
+                  on_list_tools=elenca, on_call_tool=chiama)
+
+
+async def gira(server) -> None:
+    from mcp.server.stdio import stdio_server
+    async with stdio_server() as (lettura, scrittura):
+        await server.run(lettura, scrittura, server.create_initialization_options())
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--allow-write", action="store_true")
+    ap.add_argument("--self-check", action="store_true")
+    ap.add_argument("--timeout", type=int, default=TIMEOUT)
+    a = ap.parse_args(argv)
+    try:
+        import mcp  # noqa: F401
+    except ImportError:
+        print("mcp_server_sdk: manca l'SDK `mcp` (pip install mcp)", file=sys.stderr)
+        return 2
+    catalogo = carica()
+    server = costruisci_server(catalogo, a.allow_write, a.timeout)
+    if a.self_check:
+        print(f"ok · {len(catalogo)} tool · SDK mcp {getattr(mcp, '__version__', '?')}")
+        return 0
+    import anyio
+    anyio.run(gira, server)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

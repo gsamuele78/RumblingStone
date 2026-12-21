@@ -98,6 +98,7 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | fonttools | ≥ 4.66.1 | font delle mappe | **stable** |
 | shapely | = 2.2.0 | piante delle città, `scripts/piante/` (ADR-0102) | **stable** dal 2026-12-03 (#550; scelta di Jfs sulla card del 27/11): misura del 29/11, 263 run su `main` dal 23/10 con il passo attivo, 263 allineati, 0 rossi del passo, passo 11 s su 751 s di job ([misura](esperimenti/promozioni-2026-11-27/MISURE.md)); in testing dal 2026-10-23 |
 | scikit-learn | = 1.9.1 | metriche dei classificatori (`eval_metriche.py`) e baseline statistica di M3 (ADR-0154); porta joblib, threadpoolctl (BSD-3-Clause) e narwhals (MIT). BSD-3-Clause. Import a freddo 1,2 s, solo fuori dall'hook | **testing** dal 2026-11-27 (Jfs: «le librerie standard de facto della community») |
+| mcp | = 2.4.0 | SDK ufficiale del server MCP, accanto al server a mano (R-305, ADR-0192): `requirements-mcp-sdk.txt`, solo nel job `mcp-sdk` della CI. MIT. Parità 8 su 8, avvio 0,6 s contro 0,04 s, 28 ruote e 10,1 MB, 4 compilate | **testing** dal 2026-12-21 (Jfs, 14:03Z: banco di prova, poi stable al posto del server a mano) |
 | bpy, torch, piq | `requirements-completo.txt` | 3D e seconda misura della resa, fuori CI | **testing** locale (non girano in CI: ADR-0084) |
 | spaCy, Stanza | — | `misura_sintassi` (PR #264, #270) | **unstable** |
 | it_core_news_md | `==` 3.8.0 (URL) | modello italiano di spaCy | **unstable** |
@@ -143,7 +144,7 @@ tutti i componenti che la fanno passare in CI.
 | skill: build, validazione, scanner | Python, pyyaml, tiktoken, bash | stable |
 | agenti: instradamento misurato (`--eval`, `--check`) | Python, scikit-learn, scipy | testing |
 | piani e documenti | Python, git | stable |
-| server MCP | Python | stable |
+| server del DM su stdio (`mcp_server.py`, a mano) | Python | stable |
 | `converters/` | PyMuPDF, docling, torch, EasyOCR, magika | **stable** dal 2026-11-08 (D6, P9): Python 3.13, ruff, Dependabot, import di ogni modulo in CI; in testing dal 2026-10-23 |
 
 ## §3 · Lotti

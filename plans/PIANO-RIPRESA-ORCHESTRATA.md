@@ -226,6 +226,96 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: o la PR è riallineata, con titolo e numero concordi (ADR-0159 è già su main con un altro testo), e unita con la misura di ADR-0160, oppure è chiusa con la voce di coda che dice perché.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/548 --jq '.state+" "+(.merged|tostring)'` non risponde più «open false».
 
+### Standard della community al posto del fatto in casa (richiesta di Jfs del 21/12)
+
+- [ ] **R-300** Dove c'è uno standard della community maturo, lo si adotta: censimento, classifica e una PR per sostituzione
+  - Padre: B · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 40 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: il rapporto con 24 componenti classificati (sostituire, misurare, tenere) è letto da Jfs; ogni figlio R-301…R-310 è chiuso con la sua misura prima/dopo, oppure superato con la riga che dice da cosa. Una soluzione nostra resta solo con il motivo misurato nell'ADR-0192 (proposta) e le fonti citate. Il rapporto è solo lettura: nessuna sostituzione parte prima della scelta di Jfs.
+  - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e i dieci figli sono nel piano.
+  - Criteri:
+    - [ ] i dieci figli sono nel piano · `test "$(grep -c '^- \[.\] \*\*R-30[1-9]\*\*\|^- \[.\] \*\*R-310\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md)" = 10`
+    - [ ] l'ADR-0192 esiste con le alternative e le fonti · `grep -q "Alternative considerate" plans/adr/ADR-0192-*.md`
+    - [ ] il rapporto è nel repo con la data delle fonti · `test -s docs/audit/standard-vs-custom-2026-12-21.md`
+
+- [[ ]] **R-301** PyYAML al posto dei due parser YAML scritti a mano (`dmcore/config.py`, `suggest_map.py`)
+  - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `_parse_kv` e `parse_yaml_doc` non ci sono più, `config.py` e `suggest_map.py` leggono con `yaml.safe_load`, e i file `group.yaml` e `map_templates/*.yaml` danno lo stesso risultato di prima su tutti gli esempi del repo.
+  - Misura: `python3 -m pytest -q scripts/tests -k "config or suggest_map"` passa e il confronto prima/dopo sui template dà zero differenze.
+  - Criteri:
+    - [ ] nessun parser a mano rimasto · `! grep -rnE "def (_parse_kv|parse_yaml_doc)" scripts/dmcore scripts/suggest_map.py`
+    - [ ] i template di mappa si leggono identici · `python3 -m pytest -q scripts/tests -k suggest_map`
+
+- [[ ]] **R-302** Il manifest dei tool si valida con lo schema (fastjsonschema, già adottato da ADR-0112), restano a mano solo i controlli semantici
+  - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `tools_manifest.validate` applica `schemas/tool_manifest.schema.json` con lo stesso validatore del resto del repo; il controllo che il `use_case` sia una domanda e i campi di `sistema` restano codice; il numero di difetti presi sul banco con difetti iniettati non scende.
+  - Misura: `python3 scripts/tools_manifest.py --check` esce 0 (155 conformi oggi) e il banco con i difetti iniettati prende almeno quanto prima.
+  - Criteri:
+    - [ ] il banco con difetti iniettati prende almeno quanto prima · `python3 -m pytest -q scripts/tests/test_tools_manifest.py`
+    - [ ] le regole sugli enum non sono più copiate nel codice · `! grep -n "cat_enum\|lang_enum\|stab_enum" scripts/tools_manifest.py`
+
+- [[ ]] **R-303** Un solo helper per GitHub (`gh api`) negli undici script che lo chiamano ognuno a modo suo
+  - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: i punti di chiamata a GitHub (`urllib` in `lavoro_in_corso.py`, `gh` in `piano_corse`, `rami_git`, `milestone_pr`, `distribuzione_allinea`, `sveglia_coordinatore` e gli altri) passano da `dmcore/gitio.py`, con paginazione ed errori in un posto solo; i test usano un `gh` finto come oggi. `PyGithub` non entra (licenza LGPL).
+  - Misura: `python3 -m pytest -q scripts/tests` passa e il conto dei punti di chiamata a GitHub scende da undici script a uno.
+  - Criteri:
+    - [ ] il conto dei punti di chiamata è nel repo prima della modifica · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/chiamate-github-prima.txt`
+    - [ ] nessun `urllib.request` verso GitHub fuori dall'helper · `! grep -ln "api.github.com" scripts/*.py | grep -v gitio`
+
+- [[ ]] **R-304** Mutazioni con `mutmut` su formule e parser, al posto della convenzione a mano (le proprietà con `hypothesis` restano R-282)
+  - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `mutmut` gira su `dmcore/formule.py` e sui parser dei due nodi precedenti; i mutanti sopravvissuti sono contati prima e dopo e quelli che contano diventano test; lo strumento sta fra le dipendenze di sviluppo con il suo canale.
+  - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`: il file esiste ed è letto da Jfs.
+  - Criteri:
+    - [ ] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
+    - [ ] il canale di `mutmut` è nel registro · `grep -q mutmut plans/canali.toml || grep -rq mutmut requirements-dev.txt`
+
+- [ ] **R-305** Server MCP con l'SDK ufficiale accanto a quello a mano: banco di prova in CI, canale testing, poi stable al posto del server a mano
+  - Padre: R-300 · Canale: testing · Resp: `piattaforma` → `integratore-dm` → `review:code-reviewer` → `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12, 14:01 e 14:03Z (card …WJ8e… chiusa su «misurare prima il bundle»); rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 60 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `scripts/mcp_server_sdk.py` (SDK `mcp==2.4.0`, `requirements-mcp-sdk.txt`) serve gli stessi tool dello stesso `dmcore.esecutore` del server a mano; il job `mcp-sdk` della CI misura parità, avvio e costo, e il job `mcp-sdk-bundle` scarica le ruote per quattro piattaforme (manylinux x86_64 e aarch64, macOS arm64, Windows) e conta numero, peso e ruote compilate; tutto non bloccante (canale testing, ADR-0099, `binari.CANALI`).
+  - Soglie (scritte prima del passaggio e uguali per ogni run): parità 1,0 su 8 chiamate (5 di sola lettura e 3 rifiuti con codice -32602); avvio dell'SDK fino a `initialize` sotto 1,5 s (mediana di 5); al massimo 4 ruote compilate e 15 MB per piattaforma; nessun peggioramento oltre il 5% di avvio e peso fra run. Il rapporto con il server a mano (16 volte il 21/12: 0,6 s contro 0,04 s) si riporta e non decide: la soglia di 3 volte, fissata prima della misura, è fallita e la sostituisco con quella assoluta, dichiarandolo qui.
+  - N: stable al posto del server a mano dopo 10 run verdi consecutivi su main e almeno 14 giorni (ADR-0099), senza falsi allarmi; non prima del 2027-01-05. A quel punto il thread manda al coordinatore testa e misura per il via, e solo dopo cambia il comando in `.mcp.json` e nel manifest e toglie `mcp_server.py` (o lo tiene come ripiego dichiarato). Prima di allora il server a mano resta l'unico stable.
+  - Misura: `python3 scripts/misura_mcp_sdk.py tutto --prove 5` esce 0, e `python3 -m pytest -q scripts/tests/test_mcp_sdk.py scripts/tests/test_canali.py` passa.
+  - Criteri:
+    - [ ] il server con SDK, i requisiti e la voce di canale esistono · `test -f scripts/mcp_server_sdk.py && test -f requirements-mcp-sdk.txt && grep -q '"mcp"' scripts/binari.py`
+    - [ ] la misura passa le soglie · `python3 scripts/misura_mcp_sdk.py tutto --prove 3`
+    - [ ] i test del banco e del registro passano · `python3 -m pytest -q scripts/tests/test_mcp_sdk.py scripts/tests/test_canali.py`
+    - [ ] dieci run verdi su main in 14 giorni, poi via del coordinatore e sostituzione · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mcp-sdk-run.md`
+
+- [[ ]] **R-306** Lockfile con hash (uv) contro il bundle attuale: confronto, poi decisione
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `uv pip compile --generate-hashes` produce il lock dei requisiti e il confronto con `bundle_offline.py` e `LIBRERIE.toml` dice cosa copre e cosa no; la PEP 751 (`pylock.toml`) è già letta: il confronto dice se `uv` la produce e cosa cambia per il bundle.
+  - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`: il file esiste ed è letto da Jfs.
+  - Criteri:
+    - [ ] il confronto è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`
+
+- [[ ]] **R-307** `skills-ref validate` come controllo in più sulle skill, non bloccante
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: il validatore di riferimento della specifica Agent Skills gira sulle 18 skill accanto a `validate_skills.py`, con l'elenco delle differenze fra i due e la specifica (letta il 21/12) è il metro: campi `name`, `description`, `compatibility` e cartelle ammesse.
+  - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`: il file esiste ed è letto da Jfs.
+  - Criteri:
+    - [ ] l'elenco delle differenze è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`
+
+- [[ ]] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: per i circa 8.500 righe di `piano_ripresa.py`, `sveglia_coordinatore.py`, `instradamento_agenti.py`, `colloca_ml.py` e `catena_agenti.py` il rapporto dice, funzione per funzione, se la piattaforma o uno strumento diffuso la copre, con le fonti lette; nessuna sostituzione si propone senza una misura.
+  - Misura: `ls docs/audit | grep -qi orchestrazione`: il rapporto sull'orchestrazione è in `docs/audit/`.
+  - Criteri:
+    - [ ] il rapporto ha una riga per funzione e una fonte per riga · `test -s docs/audit/orchestrazione-standard.md`
+
+- [ ] **R-309** Plugin: configurazione e adesione alla prassi della community (pluggy, hookspec, controllo delle firme, test di contratto)
+  - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-236 · Dal: 2026-12-21 · Fonte: scelta di Jfs del 21/12 sulla card dei plugin («Ok procedi»: tenere l'elenco e adottare il resto della prassi); richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: la scelta di Jfs (si tiene l'elenco di `integrazioni.toml`, gli entry point restano come evoluzione futura da allowlist) è registrata in ADR-0181 dalla #1003, e R-236 applica la prassi scelta: nomi degli hook col marcatore del progetto, controllo delle firme alla registrazione, test di contratto per ogni plugin, `dm.py doctor`. Non tocca il lavoro del thread UX: gli passa le righe.
+  - Misura: `python3 scripts/dm.py integrazioni --check` esce 0 e `grep -q "entry point" plans/adr/ADR-0181-*.md`.
+  - Criteri:
+    - [ ] l'esito è scritto in ADR-0181 · `grep -qi "entry point" plans/adr/ADR-0181-*.md`
+
+- [!] **R-310** Numerazione degli ADR: contare le collisioni vere e, se Jfs lo sceglie, il formato a data per i nuovi
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 20 · Milestone: continuo · Card: cmsg_019sykApdKEBBe8D8NJyiFEGWxAwzwhHuSYoESY5BdTX3S · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: le collisioni di numero fra rami sono contate dal log (ADR-0180 era già doppio) e Jfs sceglie fra prenotazione e nome a data; se sceglie la data, `validate_docs.py` accetta il formato nuovo senza rinumerare i 185 vecchi.
+  - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/collisioni-adr.md`: il file esiste ed è letto da Jfs.
+  - Criteri:
+    - [ ] il conto delle collisioni è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/collisioni-adr.md`
+
 ## 5. Ondata C · Contesto
 
 - [ ] **R-020** Lotto 3 effort del thread «Ridurre il consumo di contesto nei thread»
