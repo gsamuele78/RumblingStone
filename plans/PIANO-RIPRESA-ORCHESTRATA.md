@@ -2047,7 +2047,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] trappole, veleni e malattie hanno i loro dati · `python3 -m pytest -q scripts/tests/test_trappole.py scripts/tests/test_veleni_malattie.py`
     - [x] le creature base dei libri del PRD entrano nei dati base (lotto 5: da 1.138 a 1.220) · `python3 -m pytest -q scripts/tests/test_creature_base_pf1e_libri.py`
     - [x] l'audit di completezza e usabilità per giocatore e DM è misurato e committato (lotto 12: 39 capacità, 28 con lettore, 11 senza) · `python3 -m pytest -q scripts/tests/test_audit_usabilita.py`
-    - [ ] i PNG con livelli di classe (653 voci del PRD) entrano nei dati dei PNG · `python3 -m pytest -q scripts/tests/test_png_con_livelli.py`
+    - [x] i PNG con livelli di classe del PRD entrano nei dati dei PNG (lotto 17: 655 voci, 575 con classi leggibili; capacità `creature.png_livelli`, senza lettore: R-297 ne copre 12) · `python3 -m pytest -q scripts/tests/test_png_con_livelli.py`
     - [x] ambienti e pericoli hanno i loro dati (lotto 6: 16 tabelle per sistema, 62 e 50 pericoli) · `python3 -m pytest -q scripts/tests/test_ambienti.py`
     - [x] archetipi, tratti e domini PF1e hanno i loro dati (lotto 7: 323, 298 e 112) · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py`
     - [x] incantesimi mitici ed epico 3.5 hanno i loro dati (lotto 8: 276, 46, 24 e 15) · `python3 -m pytest -q scripts/tests/test_mitico_epico.py`
