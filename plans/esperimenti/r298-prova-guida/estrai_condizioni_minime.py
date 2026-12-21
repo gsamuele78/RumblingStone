@@ -10,7 +10,8 @@ PF2e, lotto 1 (21/12): la prima prova leggeva i link della pagina HTML e prendev
 15 in minuscolo o con valore («clumsy 1», «wounded 1»): rimandi nel testo, non condizioni. L'indice
 ne dà 98 voci: 42 di Core Rulebook (legacy), 42 di Player Core (Remaster) e 14 di Kingmaker (condizioni
 dell'esercito, d'avventura). I nomi veri sono i 42 di Player Core; «Flat-Footed» è solo legacy (nel
-Remaster è «Off-Guard») e le 14 dell'avventura stanno a parte.
+Remaster è «Off-Guard») e le 14 dell'avventura non entrano come nomi: il Product Identity di Paizo comprende anche i nomi propri
+e il repo è pubblico, quindi resta solo il conto per fonte.
 """
 from __future__ import annotations
 import json, os, re, sys, urllib.request
@@ -51,7 +52,7 @@ def voci_pf2e() -> list[dict]:
 
 
 def nomi_pf2e() -> dict[str, list[str]]:
-    """Tre liste di nomi: Player Core (attuali), solo legacy, d'avventura."""
+    """Due liste di nomi (Player Core attuali, solo legacy) e il conto per fonte delle condizioni d'avventura."""
     per = {}
     for v in voci_pf2e():
         fonti = v.get("source") or []
@@ -64,8 +65,8 @@ def nomi_pf2e() -> dict[str, list[str]]:
         raise SystemExit("indice PF2e: nessuna condizione di Player Core, la fonte è cambiata")
     attuali = per["Player Core"]
     legacy = per.get("Core Rulebook", set()) - attuali
-    avventura = set().union(*(n for f, n in per.items() if f not in ("Player Core", "Core Rulebook")))
-    return {"condizioni": sorted(attuali), "legacy": sorted(legacy), "avventura": sorted(avventura - attuali - legacy)}
+    avventura = {f: len(n - attuali - legacy) for f, n in sorted(per.items()) if f not in ("Player Core", "Core Rulebook")}
+    return {"condizioni": sorted(attuali), "legacy": sorted(legacy), "avventura_per_fonte": avventura}
 
 
 def testo(sistema: str, fonte: str, nomi: dict[str, list[str]] | list[str]) -> str:
@@ -74,7 +75,10 @@ def testo(sistema: str, fonte: str, nomi: dict[str, list[str]] | list[str]) -> s
     righe = [f"# sistemi/{sistema}/dati/condizioni.toml: i nomi delle condizioni (prova R-298, solo nomi)",
              f"# Fonte: {fonte}. Generato da plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py.", ""]
     for chiave, lista in nomi.items():
-        righe += [f"{chiave} = ["] + [f'  "{n}",' for n in lista] + ["]", ""]
+        if isinstance(lista, dict):
+            righe += [f"[{chiave}]"] + [f"{json.dumps(k, ensure_ascii=False)} = {n}" for k, n in lista.items()] + [""]
+        else:
+            righe += [f"{chiave} = ["] + [f'  "{n}",' for n in lista] + ["]", ""]
     return "\n".join(righe)
 
 

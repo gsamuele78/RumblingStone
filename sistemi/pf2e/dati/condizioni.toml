@@ -50,19 +50,5 @@ legacy = [
   "Flat-Footed",
 ]
 
-avventura = [
-  "Concealed (Army)",
-  "Defeated",
-  "Destroyed",
-  "Distant",
-  "Efficient",
-  "Engaged",
-  "Fortified",
-  "Lost",
-  "Mired",
-  "Outflanked",
-  "Pinned",
-  "Routed",
-  "Shaken",
-  "Weary",
-]
+[avventura_per_fonte]
+"Kingmaker Adventure Path" = 14

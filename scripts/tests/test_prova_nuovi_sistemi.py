@@ -30,10 +30,10 @@ class TestProvaNuoviSistemi(unittest.TestCase):
         for n in d["condizioni"]:
             self.assertTrue(n[0].isupper() and not any(c.isdigit() for c in n), n)
         self.assertEqual(d["legacy"], ["Flat-Footed"])
-        self.assertEqual(len(d["avventura"]), 14)
-        self.assertFalse(set(d["condizioni"]) & set(d["avventura"]))
+        # Product Identity: i nomi d'avventura non entrano in un repo pubblico, solo il conto per fonte
+        self.assertEqual(d["avventura_per_fonte"], {"Kingmaker Adventure Path": 14})
+        self.assertNotIn("avventura", d)
         self.assertFalse(set(d["condizioni"]) & set(d["legacy"]))
-        self.assertFalse(set(d["legacy"]) & set(d["avventura"]))
 
 
 if __name__ == "__main__":

@@ -148,7 +148,7 @@ class TestComando(unittest.TestCase):
         """PF2e ha tre liste (42, 1, 14): l'intestazione le dice, non mostra un 57 senza spiegazione."""
         rc, out, _ = lancia("condizioni", "--sistema", "pf2e")
         self.assertEqual(rc, 0)
-        self.assertIn("57 voci in condizioni 42, legacy 1, avventura 14", out.splitlines()[0])
+        self.assertIn("44 voci in condizioni 42, legacy 1, avventura_per_fonte 1", out.splitlines()[0])
         rc, out, _ = lancia("condizioni", "--sistema", "dnd5e")
         self.assertNotIn(" in ", out.splitlines()[0])
 
