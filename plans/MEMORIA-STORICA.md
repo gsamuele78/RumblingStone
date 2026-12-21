@@ -6372,7 +6372,35 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** L'intestazione «57 voci» senza spiegazione, che somigliava al vecchio conto sbagliato, è chiusa nel codice: `dm.py regola condizioni --sistema pf2e` stampa «44 voci in condizioni 42, legacy 1, avventura_per_fonte 1» (`scripts/regola_consulta.py`, prova in `test_regola_consulta.py`). Restano i lotti 2 e 3 (abilità e veleni per 5.x; abilità, pericoli e afflizioni per PF2e).
 - **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `sistemi/pf2e/dati/condizioni.toml` · `scripts/regola_consulta.py` · `scripts/tests/test_prova_nuovi_sistemi.py` · `scripts/tests/test_regola_consulta.py`
 
-### MS-0520 · 2026-12-21 · R-320 lotto 2: i veleni di 5e dall'SRD 5.2.1, le abilità no
+
+
+### MS-0520 · 2026-12-21 · R-311, il registro unico dei comandi nasce dal manifest e dal parser, non da una terza lista
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193, ADR-0181
+- **Nodo:** R-311
+- **Temi:** registro dm-py plugin manifest parser schema-json
+- **Origine:** Jfs, 21/12 07:09 e 13:54 («Ok procedi»): `dm.py` a plugin, con registro unico da cui nascono le interfacce.
+- **Testo:** `scripts/dmcore/registro.py` costruisce le voci dei tool dal manifest (descrittore di R-235) e quelle dei comandi dal parser di `dm.py`, che per questo esce da `main()` in `costruisci_parser()`. Ogni voce ha chiave, tipo, plugin («nucleo»), riassunto, schema di ingresso e di uscita, `scrive` ed `esponibile_mcp`. `dm.py registro --json` stampa 212 voci (189 tool, 23 comandi); `--check` esce 0 se registro, manifest e parser coincidono. I sottocomandi con `add_help=False` inoltrano i flag allo script e lo dicono con `x-inoltra`.
+- **Decisioni:** il registro si deriva, non si scrive a mano, finché i plugin non hanno il loro `plugin.toml` (R-312); un comando senza `scrive` dichiarato è un avviso e non un errore, perché i permessi li chiude R-314; lo schema di uscita dei tool è la busta versione 1 di R-235.
+- **Verifica:** `dm.py registro --check` esce 0; 18 test in `test_registro.py` (3 ostili: voce doppia, senza schema, `scrive` non booleano); banco `cattura_uscite_tool.py` «uguali», con `dm` cambiato dopo la foto e dichiarato; copertura di `registro.py` 96%.
+- **Questioni aperte:** i 23 comandi di `dm.py` restano con `scrive` ignoto fino a R-314; gli schemi dei comandi vengono da argparse e descrivono i tipi semplici, non i vincoli fra argomenti.
+
+### MS-0521 · 2026-12-21 · R-320: l'estrattore delle condizioni PF2e non scrive liste monche
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 pf2e condizioni estrattore archives of nethys fonti attese codex
+- **Origine:** rilievo P2 di Codex sulla #1010: se l'indice di Archives of Nethys perde o rinomina «Core Rulebook» o la fonte d'avventura, la guardia sulle sole fonti nuove passava e `--scrivi` sovrascriveva i dati con una lista legacy vuota o un conto mancante. Numero provvisorio, si rinumera al merge.
+- **Testo:** `nomi_pf2e` ora pretende tutte le fonti attese (Player Core, Core Rulebook, Kingmaker Adventure Path) e si ferma con un messaggio che nomina quella che manca; accetta un elenco di voci, così si prova senza rete. Il test copre la tolta di ciascun gruppo e una fonte mai vista.
+- **Decisioni:** la correzione è una PR a parte, piccola, perché la #1010 aveva già la conferma della testa; Jfs (21/12 17:10) ha chiesto «una PR piccola» per il problema segnalato.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py` (4 passati); `RS_PROVA_CACHE=<cartella> python3 plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py --check` (esce 0).
+- **Questioni aperte:** la PR dipende dalla #1010 finché non entra.
+- **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `scripts/tests/test_prova_nuovi_sistemi.py`
+
+### MS-0522 · 2026-12-21 · R-320 lotto 2: i veleni di 5e dall'SRD 5.2.1, le abilità no
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** —
@@ -6385,4 +6413,3 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py scripts/tests/test_audit_usabilita.py scripts/tests/test_prova_non_d20.py` (60 passati, col nuovo test dell'estrattore: `veleno()` su un testo con CD, dadi e durata, e due record che devono fermarsi, senza prezzo e con prezzo storto); `RS_5X_CACHE=<cartella> python3 plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
 - **Questioni aperte:** le abilità di 5.x e PF2e; i pericoli e le afflizioni di PF2e (lotto 3); la prova al tavolo.
 - **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`
-

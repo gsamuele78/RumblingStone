@@ -726,7 +726,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-311** Il registro unico dei comandi: nome, schema, uscita e se scrive, da cui nascono tutte le interfacce
   - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: `dmcore/registro.py` ha una voce per ogni comando di `dm.py` e per ogni tool del manifest (nome, schema di ingresso, schema di uscita, `scrive`, plugin di appartenenza); parte dal manifest di R-235 e nessun comando ha due voci. `dm.py registro --json` lo stampa e `dm.py registro --check` esce 0 se il registro e il manifest coincidono. Misura prima e dopo con il banco prima/dopo di R-235: le uscite dei tool restano identiche.  <!-- validate-docs: futuro -->
+  - Chiusura: `dmcore/registro.py` ha una voce per ogni comando di `dm.py` e per ogni tool del manifest (nome, schema di ingresso, schema di uscita, `scrive`, plugin di appartenenza); parte dal manifest di R-235 e nessun comando ha due voci. `dm.py registro --json` lo stampa e `dm.py registro --check` esce 0 se il registro e il manifest coincidono. Misura prima e dopo con il banco prima/dopo di R-235: le uscite dei tool restano identiche.
   - Misura: `python3 scripts/dm.py registro --check` esce 0 e `python3 -m pytest -q scripts/tests/test_registro.py` passa.
   - Criteri:
     - [ ] ogni comando di dm.py e ogni tool del manifest è nel registro, una volta sola · `python3 scripts/dm.py registro --check`

@@ -5,6 +5,15 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+ESTRATTORE = ROOT / "plans" / "esperimenti" / "r298-prova-guida" / "estrai_condizioni_minime.py"
+
+
+def carica_estrattore():
+    """Il modulo dell'esperimento si carica nel test che lo usa: se la cartella si archivia, gli altri test restano."""
+    spec = importlib.util.spec_from_file_location("estrai_condizioni_minime", ESTRATTORE)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 CAT = set(tomllib.loads((ROOT / "sistemi" / "catalogo.toml").read_text(encoding="utf-8"))["capacita"])
 
 
@@ -53,6 +62,26 @@ class TestProvaNuoviSistemi(unittest.TestCase):
             v.veleno({"name": "Senza prezzo", "type": "injury", "description": "x"})
         with self.assertRaises(SystemExit):
             v.veleno({"name": "Prezzo storto", "type": "injury", "cost": "150", "description": "x"})
+
+    def test_estrattore_pf2e_rifiuta_un_indice_che_perde_un_gruppo_atteso(self):
+        """Rilievo di Codex (P2) sulla #1010: senza Core Rulebook o senza la fonte d'avventura `--scrivi` non scrive liste monche."""
+        if not ESTRATTORE.exists():
+            self.skipTest("esperimento archiviato")
+        EST = carica_estrattore()
+        base = [{"name": "Blinded", "source": ["Player Core"]}, {"name": "Blinded", "source": ["Core Rulebook"]},
+                {"name": "Off-Guard", "source": ["Player Core"]}, {"name": "Flat-Footed", "source": ["Core Rulebook"]},
+                {"name": "Routed", "source": ["Kingmaker Adventure Path"]}]
+        ok = EST.nomi_pf2e(base)
+        self.assertEqual(ok["condizioni"], ["Blinded", "Off-Guard"])
+        self.assertEqual(ok["legacy"], ["Flat-Footed"])
+        self.assertEqual(ok["avventura_per_fonte"], {"Kingmaker Adventure Path": 1})
+        for tolta in ("Core Rulebook", "Kingmaker Adventure Path", "Player Core"):
+            voci = [v for v in base if tolta not in v["source"]]
+            with self.assertRaises(SystemExit, msg=tolta) as e:
+                EST.nomi_pf2e(voci)
+            self.assertIn(tolta, str(e.exception))
+        with self.assertRaises(SystemExit):  # una fonte mai vista non finisce fra le condizioni d'avventura
+            EST.nomi_pf2e(base + [{"name": "X", "source": ["GM Core"]}])
 
     def test_pf2e(self):
         self.prova("pf2e", 42)
