@@ -50,9 +50,10 @@ def _livello(testo: str):
 def _frasi(testo: str, verbo: str) -> list[str]:
     out = []
     for m in re.finditer(rf"\b(?:{verbo})\s+(?:the\s+)?(.+?)(?:\.|;|$)", testo, re.I):
-        for p in re.split(r",\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+", m.group(1)):
-            p = re.sub(r"^(?:the|a|an|her|his|its|their|your)\s+", "", p.strip(), flags=re.I).strip(" .")
-            if 2 <= len(p) <= 60:
+        for p in re.split(r",\s*(?:and\s+|or\s+)?|\s+(?:as well as|and|or)\s+", m.group(1)):
+            p = re.sub(r"^(?:as well as\s+)?(?:(?:the|a|an|her|his|its|their|your)\s+)?", "", p.strip(), flags=re.I).strip(" .")
+            p = re.sub(r"\s+[+-]\d+$", "", p)  # «poison resistance +2» e' il nome con il valore; «+4», «+6» soli non sono nomi
+            if 2 <= len(p) <= 60 and not re.match(r"^[+-]\d", p):
                 out.append(p)
     return out
 
