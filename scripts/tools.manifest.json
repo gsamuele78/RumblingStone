@@ -18675,6 +18675,181 @@
       "docs": [
         "plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md"
       ]
+    },
+    {
+      "id": "mcp_server_sdk",
+      "path": "scripts/mcp_server_sdk.py",
+      "invocation": "python3 scripts/mcp_server_sdk.py --self-check",
+      "summary": "Lo stesso server MCP di mcp_server.py, costruito con l'SDK ufficiale `mcp` (R-305, canale testing, ADR-0099): stesso catalogo, stessa porta dmcore.esecutore, stesse difese. Gira accanto a quello a mano finche' le soglie del nodo R-305 non lo promuovono. Senza l'SDK esce 2.",
+      "use_case": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»",
+      "stdlib_only": false,
+      "external_deps": [
+        "mcp"
+      ],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--allow-write",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Abilita i tool che scrivono contenuto o fanno commit."
+        },
+        {
+          "name": "--self-check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Costruisce il server, conta i tool e esce."
+        },
+        {
+          "name": "--timeout",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Secondi massimi per chiamata."
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "stdin chiuso, uscita pulita (o --self-check senza guasti)",
+        "2": "SDK `mcp` non installato"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "il catalogo dipende solo dal manifest"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "stability": "beta",
+      "inputs": [],
+      "consumes_schema": null,
+      "produces_schema": null,
+      "idempotent": true,
+      "docs": [
+        "plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md"
+      ],
+      "tests": [
+        "scripts/tests/test_mcp_sdk.py"
+      ]
+    },
+    {
+      "id": "misura_mcp_sdk",
+      "path": "scripts/misura_mcp_sdk.py",
+      "invocation": "python3 scripts/misura_mcp_sdk.py tutto --prove 5",
+      "summary": "Misura il server MCP con l'SDK contro quello a mano: parita' tool per tool, tempo di avvio, e il bundle (numero, peso e ruote compilate di `pip download` per una piattaforma). Esce 1 se non rispetta le soglie del nodo R-305.",
+      "use_case": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»",
+      "stdlib_only": true,
+      "external_deps": [],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "comando",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": [
+            "parita",
+            "avvio",
+            "bundle",
+            "tutto"
+          ],
+          "repeatable": false,
+          "desc": "parita, avvio, bundle o tutto."
+        },
+        {
+          "name": "--prove",
+          "type": "int",
+          "required": false,
+          "default": 5,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Prove di avvio (mediana)."
+        },
+        {
+          "name": "--piattaforma",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Piattaforma pip del bundle, es. manylinux2014_x86_64."
+        },
+        {
+          "name": "--python",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Versione di Python del bundle."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Una riga sola."
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "soglie rispettate",
+        "1": "almeno una soglia non rispettata (solo `tutto`)"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "tempi e scarico dipendono dalla macchina e dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "stability": "beta",
+      "inputs": [],
+      "consumes_schema": null,
+      "produces_schema": null,
+      "idempotent": true,
+      "docs": [
+        "plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md"
+      ],
+      "tests": [
+        "scripts/tests/test_mcp_sdk.py"
+      ]
     }
   ]
 }
