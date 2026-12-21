@@ -1,6 +1,6 @@
 # ADR-0193 — `dm.py` è un nucleo piccolo con un registro, e i plugin si accendono da un file e si verificano uno per uno
 
-**Stato**: proposta (2026-12-21)
+**Stato**: accettata (2026-12-21, scelta di Jfs: «Ok procedi» sul caricamento con elenco in `integrazioni.toml` e un manifest per plugin)
 **Data**: 2026-12-21
 **Decisione-fonte**: Jfs, 2026-12-21, nel thread «Progettare la UX del DM separata dal motore». Vuole che `dm.py` si estenda con plugin, che ogni plugin aggiunga le sue API a quelle di `dm.py`, che si accendano e si spengano da un file di configurazione spiegato con esempi, che ognuno abbia un verificatore che dice a `dm.py` se funziona e dove sono gli errori, e che tutto sia documentato per la prova in locale con i limiti dichiarati. Adotta «il meglio» dell'idea con le correzioni e le verifiche, e vuole la soluzione verificata, testata e integrata nel piano.
 **Glossario**: il registro è l'elenco unico dei comandi che `dm.py` sa eseguire (nome, schema di ingresso, schema di uscita, se scrive); il manifest di un plugin è il file che dichiara che cosa il plugin aggiunge al registro; il verificatore è la funzione che ogni plugin espone per dire se sta in piedi; la busta è l'uscita JSON versionata dell'esecutore (R-235); un entry point è la voce con cui un pacchetto Python installato dichiara un oggetto da caricare.
@@ -19,6 +19,7 @@ Lette per intero la pagina indicata, non a memoria.
 - Flutter, «Flutter CLI reference» (docs.flutter.dev/reference/flutter-cli): `flutter doctor` «show information about the installed tooling».
 - Homebrew, «Manpage» (docs.brew.sh/Manpage): `brew doctor` «check your system for potential problems» ed esce con stato diverso da zero se ne trova; `--list-checks` fa girare i controlli uno alla volta.
 - Home Assistant, azione `homeassistant.check_config` (home-assistant.io/actions/homeassistant.check_config/): controlla i file di configurazione senza applicarli. Letta solo nell'estratto della ricerca, la pagina intera non è stata aperta.
+- MkDocs, «Plugins» (www.mkdocs.org/dev-guide/plugins/) e «Configuration» (www.mkdocs.org/user-guide/configuration/): i plugin sono pacchetti che si registrano con un entry point del gruppo `mkdocs.plugins`, ma non partono per il solo fatto di essere installati: devono stare nell'elenco `plugins:` del file di configurazione, ogni plugin ha l'opzione booleana `enabled` (dalla 1.6) e `plugins: []` li spegne tutti. La stessa pagina avverte che installare un plugin significa eseguire il codice che l'autore ha messo nel pacchetto, «there's no attempt at sandboxing».
 - ADR-0112 I3 e il suo rapporto di novembre: gli entry point accettavano `os:system` e facevano collidere i nomi in `sys.modules`; `importlib.util.spec_from_file_location` ne rifiutava 12 su 12 con un controllo di percorso.
 
 ## Misura
@@ -55,6 +56,10 @@ I tempi sono tutti sotto la soglia che un DM nota e non decidono niente; il prim
 8. **Test di contratto per ogni plugin**, nello stesso schema: il manifest è valido, i comandi dichiarati stanno nel registro, il verificatore gira e restituisce la forma giusta, i comandi non dichiarati come scriventi non toccano file, il plugin spento non lascia comandi nel registro.
 9. **Prova locale documentata, con i limiti.** Una guida dice come accendere un plugin, come provarlo senza Foundry né rete, che cosa il verificatore non vede (per esempio un servizio remoto che risponde ma sbaglia), e quali plugin esistono solo come dichiarazione.
 
+## L'evoluzione prevista, non da costruire ora
+
+Se un giorno i plugin si distribuiranno come pacchetti, gli entry point diventano una seconda fonte di scoperta sul modello di MkDocs, con una regola che non cambia: si accendono solo i plugin nominati in `integrazioni.toml`, e un pacchetto installato ma non elencato non parte. Così la scoperta può allargarsi senza che il file di configurazione smetta di essere l'unico interruttore. Oggi non c'è nessun pacchetto da distribuire, quindi nessun codice per gli entry point viene scritto; la decisione va riaperta con una nuova misura quando il caso si presenta.
+
 ## Le conseguenze
 
 Quello che si guadagna: un solo posto dove una capacità nuova entra; REST, MCP e riga di comando che non possono divergere perché nascono dalla stessa voce; un plugin spento che sparisce davvero; un `doctor` che dice dove si rompe invece di un traceback; un'estensione a R-299 (mappe e immagini) che non tocca il nucleo.
@@ -65,7 +70,7 @@ Quello che si paga:
 - **Una dipendenza in più,** pluggy (MIT), portata dentro il pacchetto come vuole la D1 di `PIANO-MOTORE-AGNOSTICO-D20`, con versione e checksum fissati. È il costo di non riscrivere il coordinamento degli hook.
 - **Una superficie da difendere.** Caricare codice da cartelle del repo vale finché il repo è fidato. Un plugin è codice che gira con i permessi di chi lancia `dm.py`: il controllo di percorso e il flag `scrive` limitano gli errori, non fermano un plugin ostile messo apposta nel repo. Il limite resta scritto nella guida.
 - **Un verificatore può mentire per omissione.** Dice che cosa ha controllato, non che tutto vada bene; per questo l'esito riporta anche i controlli saltati.
-- **Gli entry point restano bocciati finché i plugin non diventano pacchetti.** Se un giorno qualcuno ne vorrà distribuire uno fuori dal repo, la decisione si riapre con una nuova misura.
+- **Gli entry point restano fuori finché i plugin non diventano pacchetti.** Se un giorno qualcuno ne vorrà distribuire uno fuori dal repo, entrano come seconda fonte secondo la sezione precedente, con una nuova misura.
 
 ## Piano in tre fasi
 
