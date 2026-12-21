@@ -1963,6 +1963,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il 3.5 oltre l'SRD è misurato per manuale sui siti raggiungibili (lotto 11: 62 manuali, 30 con dati nel repo) · `python3 -m pytest -q scripts/tests/test_35_oltre_srd.py`
     - [ ] il 3.5 oltre l'SRD è misurato per nome (talenti, incantesimi, mostri, classi), serve un indice completo raggiungibile dal container · `non verificabile: nessun sito 3.5 raggiungibile dà liste intere (arkalseif ignora ?page=, gli altri danno 403); servirebbe il clone dei dati PCGen, fuori dal perimetro di questa sessione`
 
+- [ ] **R-297** Le regole di R-292 si consultano al tavolo: un comando di sola lettura le legge per il DM e per il giocatore
+  - Padre: R-292 · Canale: unstable · Resp: `integratore-dm` con `regolista`, poi `autore-documenti` · Dip: R-292, R-235 · Dal: 2026-12-21 · Fonte: audit di usabilità del lotto 12 (`plans/esperimenti/r292-audit-usabilita/AUDIT-USABILITA.md`, MS-0500); richiesta di Jfs del 20/12 («misuriamo quanto sono davvero utilizzabili e ci coordiniamo col piano per merge e adozione»); via del coordinatore del 21/12 · Budget: 60 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
+  - Chiusura: le 11 capacità `regole.*` che oggi nessuno legge (condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, tabelle di regole, abilità e CD) hanno un lettore. Un comando di consultazione in sola lettura, `dm.py regola <capacità> [chiave]` e lo strumento corrispondente nel manifest, passa dall'esecutore unico di R-235 (`dmcore/esecutore.py`, busta JSON con versione) e non ne duplica la logica: legge i dati con `dmcore.sistemi.dati` e dichiara «non supportato» dove il sistema non ha la capacità. Le schede e i moduli rimandano al comando (la condizione, la CD, la trappola citata si ritrovano con una riga). Il test dell'audit pretende zero capacità con dati e senza lettore. Parte solo quando R-235 ha l'esecutore in `dmcore`. La prova con un giocatore e un DM veri resta a Jfs.
+  - Misura: `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`: capacità senza lettore da 11 a 0, prima e dopo dichiarate nella PR.
+  - Criteri:
+    - [ ] `dm.py regola` esiste, legge le 11 capacità e passa dall'esecutore di R-235 · `python3 -m pytest -q scripts/tests/test_regola_consulta.py`
+    - [ ] lo strumento è nel manifest con `sistema.capacita` per tutte e 11 · `python3 scripts/tools_manifest.py --check`
+    - [ ] nessuna capacità con dati resta senza lettore · `python3 -m pytest -q scripts/tests/test_audit_usabilita.py -k senza_lettore_zero`
+    - [ ] il rimando dalle schede e dai moduli al comando è misurato · `python3 -m pytest -q scripts/tests/test_regola_rimandi.py`
+    - [ ] un giocatore e un DM provano il comando al tavolo · `non verificabile: la prova sta a Jfs`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.

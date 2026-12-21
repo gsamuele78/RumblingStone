@@ -6110,3 +6110,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** comando di consultazione per il DM e per il giocatore; riferimenti dalle schede e dai moduli; il conto per nome del 3.5 (clone PCGen in sola lettura, via del coordinatore, lotto a parte dopo il 12); la prova con un giocatore e un DM veri resta a Jfs.
 - **Trovato nel repo:** `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` · `plans/esperimenti/r292-audit-usabilita/AUDIT-USABILITA.md` · `scripts/tests/test_audit_usabilita.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0501 · 2026-12-21 · R-297: il nodo per consultare al tavolo le regole di R-292
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-297
+- **Temi:** r-297 r-292 adozione consultazione regole lettori esecutore r-235 plugin-regole
+- **Origine:** audit di usabilità del lotto 12 (MS-0500): 11 capacità `regole.*` hanno dati e nessun lettore. Il coordinatore ha chiesto di aprire il nodo per l'adozione e di collegarlo alla porta del motore R-235 e R-236.
+- **Testo:** nodo R-297, figlio di R-292, dipende da R-292 e R-235. Un comando di sola lettura `dm.py regola <capacità> [chiave]` e lo strumento nel manifest, che passano dall'esecutore unico di R-235 e non ne duplicano la logica. Criteri: il comando legge le 11 capacità, il manifest le dichiara, nessuna capacità con dati resta senza lettore, il rimando dalle schede e dai moduli è misurato, la prova con un giocatore e un DM veri sta a Jfs.
+- **Decisioni:** la consultazione non nasce come strumento a parte nel server MCP: aspetta l'esecutore di R-235, così la busta JSON e le difese sono quelle di tutti gli altri strumenti. R-236 (integrazioni accendibili) non è una dipendenza: il comando non è un'integrazione, è un tool del motore. Questa PR scrive solo il nodo, nessun codice.
+- **Verifica:** `piano_ripresa.py --check`, `memoria.py --check` e `memoria_storica.py --check` passano.
+- **Questioni aperte:** nome e forma del comando, che spetta a `integratore-dm`; come i moduli rimandano alle regole senza ripeterne il testo; il conto per nome del 3.5 col clone PCGen resta un lotto a parte.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md` · `plans/esperimenti/r292-audit-usabilita/AUDIT-USABILITA.md`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
