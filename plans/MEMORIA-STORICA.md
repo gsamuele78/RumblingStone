@@ -6295,3 +6295,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_trappole.py` (7 test) e `test_mitico_epico.py` (11 test); 103→105 voci, 105 su 105 con `cerca_cd`.
 - **Questioni aperte:** PF1e e archetipi (#984), Green Slime, Brown Mold e Yellow Mold (#983), #982, #991 e #993 restano per i lotti successivi.
 - **Trovato nel repo:** `plans/esperimenti/r292-trappole/estrai_trappole.py` · `plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py` · `sistemi/dnd35/dati/trappole.toml` · `sistemi/dnd35/dati/epico.toml`
+
+### MS-0514 · 2026-12-21 · R-297: `dm.py regola`, le regole dei dati si consultano in sola lettura
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-297
+- **Temi:** r-297 regola consulta lettore capacita audit usabilita esecutore manifest sola lettura
+- **Origine:** l'audit di usabilità del lotto 12 (MS-0500) contava 11 capacità con dati e senza lettore; il lotto 17 ne ha aggiunta una (`creature.png_livelli`), quindi il conto di partenza è 12. Numero provvisorio, si rinumera al merge: la PR #1007 porta un altro MS-0514 e non è ancora su main (il gate locale non accetta il salto a MS-0515).
+- **Testo:** il comando `python3 scripts/dm.py regola [capacità [chiave]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]` legge le 12 capacità in sola lettura e passa dall'esecutore di R-235 (busta JSON con versione). Senza argomenti elenca capacità e sistemi, con la sola capacità i nomi, con la chiave la voce (nome senza maiuscole, anche parziale se univoco). Uscite 0, 1, 2 e 3; la 3 vuol dire che il sistema non ha la capacità. Lo strumento `regola_consulta` è nel manifest (187 tool) con `sistema.capacita` per tutte e 12. Misura dell'audit: capacità senza lettore da 12 a 0, con lettore da 28 a 40 su 40. Test: 153 passati su nove file esistenti e 47 sui tre nuovi.
+- **Decisioni:** il rimando dalle schede e dai moduli al comando è chiuso solo come misura: 0 rimandi in 553 file (307 di moduli), e nessun abbinamento automatico regge senza inventare la capacità giusta per ogni passo. Il test fa altro: le guide rimandano al comando, e ogni rimando che si scriverà in futuro deve nominare una capacità vera. Il revisore non ha trovato rossi; due difetti corretti nello stesso lotto, la chiave vuota (ora rifiutata) e le parentesi nei nomi (ora esplicite).
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_regola_consulta.py scripts/tests/test_regola_manifest.py scripts/tests/test_regola_rimandi.py scripts/tests/test_audit_usabilita.py` (47 passati); `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` (40 capacità, 40 con lettore, 0 senza); `stato_compito.py calcola R-297`: 80%.
+- **Questioni aperte:** «lettore» nell'audit vuol dire che il comando esiste, non che qualcuno lo usi. La prova di un giocatore e un DM al tavolo resta a Jfs e tiene aperto il nodo. I rimandi dalle schede e dai moduli sono zero.
+- **Trovato nel repo:** `scripts/regola_consulta.py` · `scripts/dmcore/consulta_regole.py` · `scripts/tests/test_regola_consulta.py` · `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`
