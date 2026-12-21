@@ -121,5 +121,57 @@ class TestFormaSelvatica(unittest.TestCase):
             self.assertIsNotNone(V._forma_selvatica(sb, "dnd35"))
 
 
+SCHEDA_AVANZATA = """# Myconid Guard (guardia) [TRANSCRIBED — homebrew 3.5]
+**Faction**: aberration | **CR**: 6 | **Source**: Myconid Guard, Monster Manual II (OGL, non SRD), avanzato a 8 DV e taglia Grande con Improving Monsters dell'SRD | **Status**: transcribed
+
+```statblocco
+gs: 6
+tipo: {tipo}
+taglia: {taglia}
+ca: 12
+ca-dettaglio: ({ca})
+pf: 68
+pf-dado: 8d8+32
+ts: Temp +10, Rifl +2, Vol +4
+attributi: For 22 Des 10 Cos 19 Int 11 Sag 15 Car 14
+attacchi:
+  - Mischia schianto +11 ({dado}+6)
+```
+"""
+
+
+def avanzata(**campi) -> "dict[str, list[dict]]":
+    """(violazioni, non verificabili) di danno e di armatura naturale per una guardia Myconid avanzata."""
+    dati = dict(tipo="Large plant, 8d8+32", taglia="Grande", ca="-1 taglia, +3 naturale", dado="1d8")
+    dati.update(campi)
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "prova.md"
+        p.write_text(SCHEDA_AVANZATA.format(**dati), encoding="utf-8")
+        vd, nd = V.danno(p)
+        vc, nc = V.creatura_base(p)
+    return {"viol": vd + vc, "nv": [x for x in nd + nc if x["regola"] in ("numero.danno", "numero.CA.naturale")]}
+
+
+class TestAvanzataDiUnaTaglia(unittest.TestCase):
+    """Medium → Large (SRD, Improving Monsters): il dado dell'attacco naturale sale di un passo, l'armatura naturale di +2."""
+
+    def test_i_numeri_giusti_passano(self):
+        r = avanzata()
+        self.assertEqual(([x["regola"] for x in r["viol"]], r["nv"]), ([], []))
+
+    def test_il_dado_della_base_non_scalato_e_uno_scarto(self):
+        r = avanzata(dado="1d6")
+        self.assertEqual([(x["regola"], x["atteso"], x["ha"]) for x in r["viol"]], [("numero.danno.dado", "1d8", "1d6")])
+
+    def test_l_armatura_naturale_della_base_senza_il_passo_e_uno_scarto(self):
+        r = avanzata(ca="-1 taglia, +1 naturale")
+        self.assertEqual([(x["regola"], x["atteso"], x["ha"]) for x in r["viol"]], [("numero.CA.naturale", 3, 1)])
+
+    def test_due_passi_restano_non_verificabili(self):
+        r = avanzata(tipo="Huge plant, 8d8+32", taglia="Enorme", ca="-2 taglia, +8 naturale", dado="2d6")
+        self.assertEqual(r["viol"], [])
+        self.assertEqual([x["regola"] for x in r["nv"]], ["numero.danno"])
+
+
 if __name__ == "__main__":
     unittest.main()
