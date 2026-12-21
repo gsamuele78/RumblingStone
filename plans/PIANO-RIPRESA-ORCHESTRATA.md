@@ -2074,7 +2074,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] il conto prima/dopo per regola è nella PR e nell'audit · `python3 scripts/verifica_scheda.py Bestiario/png/druid-bear-ally-cr12.md`
     - [x] ogni lettore nuovo ha il suo test, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py scripts/tests/test_danno_naturale.py`
-    - [ ] i 4 talenti con nome italiano (Critico Potente, Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) si abbinano al nome inglese con la fonte italiana ufficiale · `non verificabile: manca la fonte italiana per tre nomi su quattro`
+    - [x] i 4 talenti con nome italiano (Critico Poderoso, Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) si abbinano al nome inglese: il primo dal Mephit, gli altri tre dalla fonte data da Jfs il 21/12; restano da valutare i prerequisiti PCGen e la pagina di due manuali · `python3 scripts/verifica_scheda.py Bestiario/png/bothor-malvur-cr6.md`
     - [ ] i dadi e i GS mancanti entrano nei dati con la pagina del manuale, o la riga resta dichiarata · `non verificabile: manca la pagina del manuale per i dadi e i GS`
     - [ ] gli scarti oggi non verificabili (Tempestas, Myconid Sovereign, Maewen) si chiudono con una build legale, su card di Jfs se cambiano numeri · `non verificabile: la build legale la decide Jfs su card`
 - [ ] **R-299** Standard di pipeline per ogni mappa e ogni immagine: un plugin di dm.py con manifest dichiarativo, un lanciatore generico per Kaggle e la guida per rifarla in locale
