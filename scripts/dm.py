@@ -210,6 +210,10 @@ def cmd_ambiente(args: argparse.Namespace, extra: list[str]) -> int:
 
 
 def cmd_bestiario(args: argparse.Namespace, extra: list[str]) -> int:
+    if not args.action and "--json" in extra:
+        # R-235: le azioni come dato, per chi non vuole leggere l'elenco a righe
+        print(json.dumps({"versione": 1, "azioni": BESTIARIO}, ensure_ascii=False, indent=1))
+        return 0
     if not args.action:
         print("[dm] uso: dm.py bestiario <azione> [flag dello script]")
         for azione, script in BESTIARIO.items():
@@ -632,6 +636,28 @@ def cmd_skills(args: argparse.Namespace, extra: list[str]) -> int:
 
 
 def cmd_doctor(args: argparse.Namespace, extra: list[str]) -> int:
+    """`doctor` a righe per chi legge; con `--json` (R-235) un solo oggetto JSON su stdout.
+
+    I controlli sono le righe che il doctor gia' stampa (`✓` ok, `⚠` avviso, `○`
+    nota): con `--json` si raccolgono invece di scriversi, e il codice di uscita
+    resta quello di sempre.
+    """
+    if not args.json:
+        return _doctor_testo(args, extra)
+    import contextlib
+    import io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = _doctor_testo(args, extra)
+    stati = {"✓": "ok", "⚠": "avviso", "○": "nota"}
+    controlli = [{"stato": stati[r.strip()[0]], "testo": r.strip()[1:].strip()}
+                 for r in buf.getvalue().splitlines() if r.strip()[:1] in stati]
+    print(json.dumps({"versione": 1, "ok": rc == 0, "avvisi": sum(c["stato"] == "avviso" for c in controlli),
+                      "controlli": controlli}, ensure_ascii=False, indent=1))
+    return rc
+
+
+def _doctor_testo(args: argparse.Namespace, extra: list[str]) -> int:
     problems = 0
 
     def ok(label: str) -> None:
@@ -970,6 +996,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("doctor", help="diagnosi ambiente")
     p.add_argument("--ci", action="store_true", help="in CI: gli avvisi non falliscono")
+    p.add_argument("--json", action="store_true",
+                   help="un solo oggetto JSON su stdout (versione, ok, avvisi, controlli)")
 
     args, extra = ap.parse_known_args(argv)
     return {

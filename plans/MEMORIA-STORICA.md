@@ -6230,3 +6230,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_prova_nuovi_sistemi.py`, `dm.py sistemi --check`, `validate_prosa.py --documenti`.
 - **Questioni aperte:** giudizio di Jfs sulla guida; un sistema non d20 vero richiede codice nuovo.
 - **Trovato nel repo:** `docs/how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md` · `sistemi/pf1e/sistema.toml`
+
+### MS-0509 · 2026-12-20 · R-235, la porta del motore: l'esecutore esce dal server MCP e parla una busta JSON
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-235
+- **Temi:** porta-del-motore esecutore mcp busta-json banco-prima-dopo
+- **Origine:** Jfs, 20/12 («perche non fare del codice per la parte del codice che serve misurando il miglioramento e seguendo le best pratices della community?»).
+- **Testo:** `scripts/dmcore/esecutore.py` contiene le sei difese, `esegui()` che restituisce la busta (`versione` 1) e `a_mcp()` che la rende nella forma del protocollo; `mcp_server.py` le importa e passa da 437 a 203 righe. La foto delle uscite prima del refactoring non può includere i tool che scrivono file anche se il manifest li dice di lettura: il banco ne ha scartati alcuni (`build_emoji_noto`, `dm_dossier`, `hype_homebrew`, `next_session`, `session_recap`, `update_xp`, tra gli altri) e rimette a posto i file che toccano. I sei che scrivevano file (su 159 provati) sono ora marcati come scrittura nel manifest, e il server MCP non li lascia partire in sola lettura.
+- **Decisioni:** la condizione «`motore` nel server MCP» di R-235 è soddisfatta dal manifest, che espone `motore_scheda`; `grep motore scripts/mcp_server.py` dà 0 perché il server legge il catalogo dal manifest. `doctor --json` raccoglie le righe che il doctor già scrive; `bestiario --json` elenca le azioni.
+- **Verifica:** banco `cattura_uscite_tool.py` «uguali» su 174 tool; `test_mcp_server.py` 33 passati prima e dopo, con tre chiamate a `esegui` adattate a `a_mcp(esegui(...))`; confronto fra il codice vecchio di main e il nuovo sul manifest di oggi: 175 tool, 0 differenze; `test_esecutore.py` 20 passati, con un campione che confronta l esecutore col lancio a mano; la foto porta l'impronta della voce di manifest di ogni tool, e due voci cambiate su main dopo la foto (`misura_stampa`, `milestone_pr` nuovo) non si confrontano; `tools_manifest.py --check` verde.
+- **Questioni aperte:** la misura ha provato solo i tool senza argomenti obbligatori (159 tool di sola lettura): quelli con argomenti obbligatori non sono misurati; la foto pesa circa 370 KB.
+
