@@ -6281,4 +6281,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il file è fra i dati di `regole.tabelle_gioco`, senza capacità nuova: i lettori futuri (R-297) la leggono con quella. Il tipo d'azione si legge solo nel primo capoverso e resta vuoto dove non c'è: meglio vuoto che sbagliato. `testo_cita_aoo` dice che la frase c'è nel testo, non che la regola provochi.
 - **Verifica:** `test_regole_prosa_35.py` (7 test, 1 con cache `RS_SRD_CACHE`), `test_riferimento_plugin.py`, `dm.py sistemi --check`.
 - **Questioni aperte:** PF1e (Core Rulebook) non è fatto; durata e bersagli sono etichette, non il testo delle regole.
-- **Trovato nel repo:** `plans/esperimenti/r292-regole-gioco/estrai_regole_gioco.py` · `sistemi/dnd35/dati/regole_gioco.toml`
+- **Trovato nel repo:** `plans/esperimenti/r292-regole-prosa/estrai_regole_prosa_35.py` · `sistemi/dnd35/dati/regole_prosa.toml`
