@@ -14,11 +14,11 @@ senza_dati = ["Monster Manual v.3.5"]
 
 ["supplementals-35--5"]
 edizione = "Supplementals (3.5)"
-libri = 20
-con_dati = 16
-voci_nei_dati = 998
+libri = 49
+con_dati = 33
+voci_nei_dati = 1595
 voci_con_etichetta_di_edizione = 0
-senza_dati = ["Dungeon Master's Guide II", "Elder Evils", "Exemplars of Evil", "Fiendish Codex I: Hordes of the Abyss"]
+senza_dati = ["Dungeon Master's Guide II", "Elder Evils", "Exemplars of Evil", "Fiendish Codex I: Hordes of the Abyss", "Fiendish Codex II: Tyrants of the Nine Hells", "Libris Mortis: The Book of Undead", "Magic Item Compendium", "Monster Manual II", "Monster Manual II (3.5 Update)", "Monster Manual III", "Monster Manual IV", "Monster Manual V", "Rules Compendium", "Spell Compendium", "Tome of Battle: The Book of Nine Swords", "Web 3.5"]
 
 ["eberron-35--3"]
 edizione = "Eberron (3.5)"

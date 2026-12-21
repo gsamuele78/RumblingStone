@@ -6230,3 +6230,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_prova_nuovi_sistemi.py`, `dm.py sistemi --check`, `validate_prosa.py --documenti`.
 - **Questioni aperte:** giudizio di Jfs sulla guida; un sistema non d20 vero richiede codice nuovo.
 - **Trovato nel repo:** `docs/how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md` · `sistemi/pf1e/sistema.toml`
+
+### MS-0509 · 2026-12-21 · R-292 lotto 18: l'indice dei manuali 3.5 letto intero, e il conto per nome è raggiungibile
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 oltre srd manuali arkalseif paginazione rilievo codex 988
+- **Origine:** rilievo P1 di Codex sulla #988: gli indici con più di 20 voci erano letti a una pagina sola.
+- **Testo:** `index.html?page=N` del sito ignora il parametro, ma `index.html%3Fpage=N` rende la pagina N. L'indice dei manuali ha 91 voci, non 62 (Core 3, Supplementals 49 in tre pagine, Eberron 19, Forgotten Realms 19, Dragonlance 1): 47 hanno dati nel repo (prima 30 su 62), 44 no. Lo script legge `<edizione>.p2.html`, `.p3.html` secondo i link di paginazione e si ferma se una pagina manca.
+- **Decisioni:** la frase «le liste per nome danno solo 20 nomi, il conto per nome non è misurabile» era falsa e sta corretta nel piano e nello script. Le liste per nome (talenti: 182 pagine) si leggono allo stesso modo: il criterio «incantesimi e mostri per nome» passa da non verificabile a lotto da fare.
+- **Verifica:** `test_35_oltre_srd.py` (6 test, 1 con cache `RS_ARK_CACHE`; il nuovo prova la lettura di tutte le pagine e l'errore se ne manca una).
+- **Questioni aperte:** il conto per nome del 3.5 oltre l'SRD, lettura delle liste paginate (solo nomi e numeri, ADR-0126).
+- **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd/misura_35_oltre_srd.py` · `plans/esperimenti/r292-oltre-srd/misura.toml`

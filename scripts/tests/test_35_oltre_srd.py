@@ -30,7 +30,8 @@ class Misura(unittest.TestCase):
         self.assertEqual(set(d), {"core-35--1", "supplementals-35--5", "eberron-35--3", "forgotten-realms-35--4", "dragonlance--9"})
         for slug, r in d.items():
             self.assertEqual(r["libri"], r["con_dati"] + len(r["senza_dati"]), slug)
-        self.assertEqual(sum(r["libri"] for r in d.values()), 62)
+        self.assertEqual(sum(r["libri"] for r in d.values()), 91)
+        self.assertEqual(d["supplementals-35--5"]["libri"], 49)
 
     def test_normalizzazione_dei_titoli(self):
         m = _misura()
@@ -50,6 +51,20 @@ class Misura(unittest.TestCase):
             self.assertEqual(x["libri"], 2, slug)
             self.assertEqual(x["senza_dati"], ["Libro Inesistente"], slug)
             self.assertGreater(x["voci_nei_dati"], 0, slug)
+
+    def test_tutte_le_pagine_dell_indice_sono_lette(self):
+        m = _misura()
+        riga = '<tr><td><a href="x--{n}/index.html">Libro {n}</a></td></tr>'
+        with tempfile.TemporaryDirectory() as t:
+            for slug in m.EDIZIONI:
+                (Path(t) / f"{slug}.html").write_text("".join(riga.format(n=n) for n in (1, 2)), encoding="utf-8")
+            sup = Path(t) / "supplementals-35--5.html"
+            sup.write_text(sup.read_text() + '<a href="index.html?page=2" class="page">2</a><a href="index.html?page=3" class="page">3</a>', encoding="utf-8")
+            (Path(t) / "supplementals-35--5.p2.html").write_text(riga.format(n=3), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                m.libri_sito(Path(t))
+            (Path(t) / "supplementals-35--5.p3.html").write_text(riga.format(n=4), encoding="utf-8")
+            self.assertEqual(m.libri_sito(Path(t))["supplementals-35--5"], ["Libro 1", "Libro 2", "Libro 3", "Libro 4"])
 
     def test_il_repo_ha_voci_dei_manuali_piu_usati(self):
         c = _misura().libri_repo()

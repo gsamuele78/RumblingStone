@@ -2,17 +2,20 @@
 """R-292 lotto 11: quanto del 3.5 oltre l'SRD e' nei dati del repo, misurato per manuale.
 
 Uso: misura_35_oltre_srd.py ARK_DIR [--scrivi]
-  ARK_DIR  le cinque pagine d'indice dei manuali di dnd.arkalseif.info, una per edizione:
+  ARK_DIR  le pagine d'indice dei manuali di dnd.arkalseif.info, una o piu' per edizione:
            core-35--1.html, supplementals-35--5.html, eberron-35--3.html,
            forgotten-realms-35--4.html, dragonlance--9.html
-           (https://dnd.arkalseif.info/rulebooks/<edizione>/index.html)
+           (https://dnd.arkalseif.info/rulebooks/<edizione>/index.html), e per le edizioni con piu'
+           pagine anche <edizione>.p2.html, <edizione>.p3.html... (index.html%3Fpage=N, vedi sotto).
 Senza --scrivi stampa i conti; con --scrivi riscrive misura.toml accanto allo script; con --check
 esce 1 se misura.toml non e' quello che la misura produce da queste pagine.
 
-Che cosa misura, e che cosa no. L'indice dei manuali dell'indice esterno e' l'unica parte che il
-container raggiunge intera: le liste per nome (talenti, incantesimi, mostri, classi, oggetti, abilita')
-sono paginate con `?page=N`, e quel sito e' una copia statica che ignora il parametro, quindi dalle
-liste arrivano solo i primi 20 nomi. Gli altri siti 3.5 (srd.dndtools.org, d20srd.org, fandom,
+Che cosa misura, e che cosa no. L'indice dei manuali e' paginato a 20 voci. Sul sito, copia statica,
+`index.html?page=N` ignora il parametro e rende sempre la prima pagina; la pagina N si legge con la
+virgola del parametro codificata, `index.html%3Fpage=N` (verificato il 21/12/2026: Supplementals ha tre
+pagine, 20+20+9 manuali). La prima versione di questo file leggeva solo la prima pagina e contava 62
+manuali invece di 91 (rilievo P1 di Codex sulla #988). Le liste per nome (talenti, incantesimi, mostri,
+classi, oggetti, abilita') hanno la stessa paginazione e non sono ancora lette. Gli altri siti 3.5 (srd.dndtools.org, d20srd.org, fandom,
 rpgcrossing) rispondono 403 dal proxy del container (verificato il 21/12/2026). Il conto per nome
 non e' quindi misurabile da qui, e questo file non lo finge. Misura invece, per ogni manuale
 dell'indice, se nei dati del repo (talenti_manuali.toml e classi_manuali.toml, che portano il campo
@@ -54,8 +57,16 @@ def norm(t: str) -> str:
 def libri_sito(ark: Path) -> dict[str, list[str]]:
     out = {}
     for slug in EDIZIONI:
-        t = (ark / f"{slug}.html").read_text(encoding="utf-8", errors="replace")
-        out[slug] = [html.unescape(x).strip() for x in re.findall(r'<td><a href="[^"]*--\d+/index\.html">([^<]*)</a>', t)]
+        prima = (ark / f"{slug}.html").read_text(encoding="utf-8", errors="replace")
+        pagine = max([1] + [int(n) for n in re.findall(r"index\.html\?page=(\d+)", prima)])
+        testi = [prima]
+        for n in range(2, pagine + 1):
+            f = ark / f"{slug}.p{n}.html"
+            if not f.exists():
+                raise SystemExit(f"manca la pagina {n} di {pagine} dell'indice {slug}: {f.name}")
+            testi.append(f.read_text(encoding="utf-8", errors="replace"))
+        out[slug] = [html.unescape(x).strip() for t in testi
+                     for x in re.findall(r'<td><a href="[^"]*--\d+/index\.html">([^<]*)</a>', t)]
     return out
 
 
