@@ -282,6 +282,17 @@ LIBRERIE = (
         ripiego="nessuno: `instradamento_agenti.py --eval` e `raccogli_casi_agenti.py` "
                 "non misurano senza; l'hook dei prompt gira lo stesso.",
     ),
+    # R-305 (ADR-0192): il server MCP con l'SDK ufficiale, accanto a quello a mano,
+    # canale testing (ADR-0099), fissata in requirements-mcp-sdk.txt.
+    Libreria(
+        nome="mcp", modulo="mcp",
+        a_cosa_serve="il server MCP con l'SDK ufficiale (`mcp_server_sdk.py`) e la sua misura "
+                     "contro quello a mano (`misura_mcp_sdk.py`)",
+        installa="  pip install -r requirements-mcp-sdk.txt",
+        obbligatoria=False,
+        ripiego="il server a mano `mcp_server.py`, stable e senza dipendenze: "
+                "`mcp_server_sdk.py` esce con 2 senza l'SDK.",
+    ),
     # R-139 (ADR-0180): il modo completo di `piano_ripresa.py --colloca`, canale
     # unstable (ADR-0099), versioni fissate in requirements-completo.txt.
     Libreria(
