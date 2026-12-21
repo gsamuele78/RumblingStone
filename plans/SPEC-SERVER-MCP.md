@@ -157,5 +157,5 @@ Il banco che tiene fermo il comportamento è `scripts/tests/cattura_uscite_tool.
 con la sua foto `scripts/tests/dati/uscite-tool-prima.json` (descrittori e righe di
 comando di tutti i tool, e l'uscita vera dei tool di lettura che due lanci di fila
 danno uguale): `python3 scripts/tests/cattura_uscite_tool.py` esce 0 se nulla è
-cambiato. Un tool che cambia di proposito rifà la foto con `--scrivi`.
+cambiato. Ogni voce della foto porta l'impronta della sua voce di manifest: se il manifest cambia dopo la foto, quel tool non si confronta, perché è l'evoluzione del manifest e non una regressione dell'esecutore. Un tool che cambia di proposito rifà la foto con `--scrivi`.
 

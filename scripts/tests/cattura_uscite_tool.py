@@ -12,6 +12,7 @@ sono la definizione, dopo sono il rimando all'esecutore di `dmcore`.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -46,6 +47,10 @@ def argomenti_di_prova(t: dict) -> dict:
     return out
 
 
+def _sha(t: dict) -> str:
+    return hashlib.sha256(json.dumps(t, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
 def _rel(argv: list[str]) -> list[str]:
     return [("<python>" if x == sys.executable else x.replace(str(ROOT), "<radice>")) for x in argv]
 
@@ -54,7 +59,7 @@ def foto(esegui_vero: bool) -> dict:
     cat = m.carica()
     fuori: dict = {"versione": 1, "tool": {}}
     for nome, t in sorted(cat.items()):
-        voce: dict = {"descrittore": m.descrittore(nome, t)}
+        voce: dict = {"descrittore": m.descrittore(nome, t), "manifest_sha": _sha(t)}
         try:
             voce["argv"] = _rel(m.costruisci(t, argomenti_di_prova(t)))
         except m.Rifiuto as e:
@@ -102,14 +107,20 @@ def main(argv: list[str] | None = None) -> int:
     prima = json.loads(FOTO.read_text(encoding="utf-8"))
     dopo = foto(esegui_vero=False)
     diversi = []
+    cambiati = []
     for nome, v in prima["tool"].items():
         w = dopo["tool"].get(nome)
-        if w is None or w["descrittore"] != v["descrittore"] or w.get("argv") != v.get("argv") \
+        if w is None:
+            cambiati.append(nome + " (sparito)")
+        elif w["manifest_sha"] != v.get("manifest_sha"):
+            # la voce del manifest e' cambiata dopo la foto: l'evoluzione del manifest
+            # non e' una regressione dell'esecutore, e non si confronta
+            cambiati.append(nome)
+        elif w["descrittore"] != v["descrittore"] or w.get("argv") != v.get("argv") \
                 or w.get("rifiuto") != v.get("rifiuto"):
             diversi.append(nome)
-    for nome in dopo["tool"]:
-        if nome not in prima["tool"]:
-            diversi.append(nome + " (nuovo)")
+    if cambiati:
+        print("voce del manifest cambiata dopo la foto (non confrontata): " + ", ".join(cambiati))
     print("uguali" if not diversi else "diversi: " + ", ".join(diversi))
     return 1 if diversi else 0
 

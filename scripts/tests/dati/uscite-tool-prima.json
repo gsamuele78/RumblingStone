@@ -27,6 +27,7 @@
     },
     "name": "adozioni_in_attesa"
    },
+   "manifest_sha": "2bab37183184c450",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -80,7 +81,8 @@
      "type": "object"
     },
     "name": "asset_2mtt"
-   }
+   },
+   "manifest_sha": "3223de55e1efdd46"
   },
   "avvia_languagetool": {
    "argv": [
@@ -107,7 +109,8 @@
      "type": "object"
     },
     "name": "avvia_languagetool"
-   }
+   },
+   "manifest_sha": "275f520a98a64bfe"
   },
   "azzera_partita": {
    "argv": [
@@ -135,7 +138,8 @@
      "type": "object"
     },
     "name": "azzera_partita"
-   }
+   },
+   "manifest_sha": "c740a9c9a8eeec19"
   },
   "banco_prosa_locale": {
    "argv": [
@@ -262,6 +266,7 @@
     },
     "name": "banco_prosa_locale"
    },
+   "manifest_sha": "aabb380ce25020dd",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -297,7 +302,8 @@
      "type": "object"
     },
     "name": "blender_costruisci_mappa"
-   }
+   },
+   "manifest_sha": "8cbba7f82ac84bd2"
   },
   "blender_rendi_oggetti": {
    "argv": [
@@ -329,7 +335,8 @@
      "type": "object"
     },
     "name": "blender_rendi_oggetti"
-   }
+   },
+   "manifest_sha": "a205a05b6ddd4f9a"
   },
   "build_booklet_html": {
    "argv": [
@@ -374,7 +381,8 @@
      "type": "object"
     },
     "name": "build_booklet_html"
-   }
+   },
+   "manifest_sha": "bda544701d15860e"
   },
   "build_chapter_marks": {
    "argv": [
@@ -415,6 +423,7 @@
     },
     "name": "build_chapter_marks"
    },
+   "manifest_sha": "d6e12d24f608a0d8",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -447,7 +456,8 @@
      "type": "object"
     },
     "name": "build_emoji_noto"
-   }
+   },
+   "manifest_sha": "5123beb99b75f6a2"
   },
   "build_font_mappe": {
    "argv": [
@@ -475,7 +485,8 @@
      "type": "object"
     },
     "name": "build_font_mappe"
-   }
+   },
+   "manifest_sha": "34c3596a3806f83c"
   },
   "build_image_derivatives": {
    "argv": [
@@ -515,7 +526,8 @@
      "type": "object"
     },
     "name": "build_image_derivatives"
-   }
+   },
+   "manifest_sha": "3fb4bc113095355a"
   },
   "build_legend": {
    "argv": [
@@ -544,6 +556,7 @@
     },
     "name": "build_legend"
    },
+   "manifest_sha": "5aad877290bde006",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -577,6 +590,7 @@
     },
     "name": "build_legenda_skill"
    },
+   "manifest_sha": "e21dd68f8ac02ffa",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -614,6 +628,7 @@
     },
     "name": "build_monster_catalog"
    },
+   "manifest_sha": "eaa4ecbafac7f020",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -675,6 +690,7 @@
     },
     "name": "build_oggetti_cc0"
    },
+   "manifest_sha": "f586cc6fed4c2591",
    "uscita": {
     "codice": 1,
     "isError": true,
@@ -718,7 +734,8 @@
      "type": "object"
     },
     "name": "build_skills"
-   }
+   },
+   "manifest_sha": "98227640dcb7259f"
   },
   "build_texture_cc0": {
    "argv": [
@@ -751,6 +768,7 @@
     },
     "name": "build_texture_cc0"
    },
+   "manifest_sha": "85f67e6b052ae90e",
    "uscita": {
     "codice": 1,
     "isError": true,
@@ -828,7 +846,8 @@
      "type": "object"
     },
     "name": "bundle_offline"
-   }
+   },
+   "manifest_sha": "cb3b96975d6e19dc"
   },
   "campaign_branch": {
    "argv": [
@@ -868,7 +887,8 @@
      "type": "object"
     },
     "name": "campaign_branch"
-   }
+   },
+   "manifest_sha": "f10f204e1bb5c371"
   },
   "catena_agenti": {
    "argv": [
@@ -915,7 +935,8 @@
      "type": "object"
     },
     "name": "catena_agenti"
-   }
+   },
+   "manifest_sha": "d96d0b3f17d8833b"
   },
   "check_plans_discipline": {
    "argv": [
@@ -951,7 +972,8 @@
      "type": "object"
     },
     "name": "check_plans_discipline"
-   }
+   },
+   "manifest_sha": "4ebe0891a3b62aa2"
   },
   "ciclo_prosa": {
    "argv": [
@@ -1024,6 +1046,7 @@
     },
     "name": "ciclo_prosa"
    },
+   "manifest_sha": "a553bad576daa704",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -1065,6 +1088,7 @@
     },
     "name": "cieco_versioni"
    },
+   "manifest_sha": "d21c0fb45d58495a",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -1096,7 +1120,8 @@
      "type": "object"
     },
     "name": "claude_progetto"
-   }
+   },
+   "manifest_sha": "2221534445d3a8ba"
   },
   "claudeignore_deny": {
    "argv": [
@@ -1125,6 +1150,7 @@
     },
     "name": "claudeignore_deny"
    },
+   "manifest_sha": "0c504cecbd30b130",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -1213,7 +1239,8 @@
      "type": "object"
     },
     "name": "coerenza_campagna"
-   }
+   },
+   "manifest_sha": "b0f950a1654f808a"
   },
   "collaudo_mappe": {
    "argv": [
@@ -1265,7 +1292,8 @@
      "type": "object"
     },
     "name": "collaudo_mappe"
-   }
+   },
+   "manifest_sha": "b7a7fa0da40be306"
   },
   "comfyui_batch": {
    "argv": [
@@ -1379,6 +1407,7 @@
     },
     "name": "comfyui_batch"
    },
+   "manifest_sha": "b3a7ff1f9eb0dd2f",
    "uscita": {
     "codice": 1,
     "isError": true,
@@ -1420,6 +1449,7 @@
     },
     "name": "compile_map_json"
    },
+   "manifest_sha": "ccd9859164ebd806",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -1469,6 +1499,7 @@
     },
     "name": "componenti"
    },
+   "manifest_sha": "69c5ffc37cf61e3f",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -1514,7 +1545,8 @@
      "type": "object"
     },
     "name": "compress_skills"
-   }
+   },
+   "manifest_sha": "d870f9f37bc41c4e"
   },
   "conformita_statblocchi": {
    "argv": [
@@ -1570,7 +1602,8 @@
      "type": "object"
     },
     "name": "conformita_statblocchi"
-   }
+   },
+   "manifest_sha": "b55c7a1c13974b63"
   },
   "confronta_mappe": {
    "argv": [
@@ -1651,6 +1684,7 @@
     },
     "name": "confronta_mappe"
    },
+   "manifest_sha": "0038717945df8abe",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -1740,6 +1774,7 @@
     },
     "name": "contatore_token"
    },
+   "manifest_sha": "329df42bb17e1b35",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -1800,7 +1835,8 @@
      "type": "object"
     },
     "name": "contenuti_nei_rami"
-   }
+   },
+   "manifest_sha": "ab06054452749005"
   },
   "controlla_marche": {
    "argv": [
@@ -1835,7 +1871,8 @@
      "type": "object"
     },
     "name": "controlla_marche"
-   }
+   },
+   "manifest_sha": "9b453d35a2d0443b"
   },
   "copertura_ci": {
    "argv": [
@@ -1875,7 +1912,8 @@
      "type": "object"
     },
     "name": "copertura_ci"
-   }
+   },
+   "manifest_sha": "d18dee7f13baecb8"
   },
   "copertura_scene": {
    "argv": [
@@ -1912,6 +1950,7 @@
     },
     "name": "copertura_scene"
    },
+   "manifest_sha": "db3f64595699848f",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -1945,6 +1984,7 @@
     },
     "name": "cricchetto_prosa"
    },
+   "manifest_sha": "afaaa8fa74ce04ca",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -1982,6 +2022,7 @@
     },
     "name": "decisioni_dm"
    },
+   "manifest_sha": "6875bfb473745c9a",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -2034,7 +2075,8 @@
      "type": "object"
     },
     "name": "derive_statblocks"
-   }
+   },
+   "manifest_sha": "2050f9cad39eb342"
   },
   "distribuzione_allinea": {
    "argv": [
@@ -2077,7 +2119,8 @@
      "type": "object"
     },
     "name": "distribuzione_allinea"
-   }
+   },
+   "manifest_sha": "65a4851f9e7d8f92"
   },
   "distribuzione_dry_run": {
    "argv": [
@@ -2110,6 +2153,7 @@
     },
     "name": "distribuzione_dry_run"
    },
+   "manifest_sha": "89d9555672b9a46e",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -2168,7 +2212,8 @@
      "type": "object"
     },
     "name": "dm"
-   }
+   },
+   "manifest_sha": "999fe712bce0e9da"
   },
   "dm_dossier": {
    "argv": [
@@ -2196,7 +2241,8 @@
      "type": "object"
     },
     "name": "dm_dossier"
-   }
+   },
+   "manifest_sha": "c10c14a89899af81"
   },
   "documentazione_allineata": {
    "argv": [
@@ -2241,6 +2287,7 @@
     },
     "name": "documentazione_allineata"
    },
+   "manifest_sha": "8be369f3e5c68904",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -2282,6 +2329,7 @@
     },
     "name": "domande_developer"
    },
+   "manifest_sha": "44dc2893d0fe7d6a",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -2319,6 +2367,7 @@
     },
     "name": "eco_decisioni"
    },
+   "manifest_sha": "a76f9146af3d1d45",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -2367,7 +2416,8 @@
      "type": "object"
     },
     "name": "eval_componenti"
-   }
+   },
+   "manifest_sha": "3d04b84b463f1cf3"
   },
   "export_booklet_pdf": {
    "argv": [
@@ -2431,7 +2481,8 @@
      "type": "object"
     },
     "name": "export_booklet_pdf"
-   }
+   },
+   "manifest_sha": "405aaf7b11479a6a"
   },
   "export_booklet_typst": {
    "argv": [
@@ -2487,7 +2538,8 @@
      "type": "object"
     },
     "name": "export_booklet_typst"
-   }
+   },
+   "manifest_sha": "133db027ce8c7549"
   },
   "export_map_png": {
    "argv": [
@@ -2544,7 +2596,8 @@
      "type": "object"
     },
     "name": "export_map_png"
-   }
+   },
+   "manifest_sha": "47e6a01d725e73a2"
   },
   "export_uvtt": {
    "argv": [
@@ -2594,6 +2647,7 @@
     },
     "name": "export_uvtt"
    },
+   "manifest_sha": "1e28d1a069587883",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -2638,7 +2692,8 @@
      "type": "object"
     },
     "name": "extract_scene_prompts"
-   }
+   },
+   "manifest_sha": "b4e8c6cb999173b1"
   },
   "extract_statblocks": {
    "argv": [
@@ -2679,6 +2734,7 @@
     },
     "name": "extract_statblocks"
    },
+   "manifest_sha": "e6a052aa47fc7bc6",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -2731,7 +2787,8 @@
      "type": "object"
     },
     "name": "fase1"
-   }
+   },
+   "manifest_sha": "b3f0f1df8e953935"
   },
   "gate_locale": {
    "argv": [
@@ -2787,7 +2844,8 @@
      "type": "object"
     },
     "name": "gate_locale"
-   }
+   },
+   "manifest_sha": "9e846b941af35bf5"
   },
   "genera_attributi": {
    "argv": [
@@ -2827,7 +2885,8 @@
      "type": "object"
     },
     "name": "genera_attributi"
-   }
+   },
+   "manifest_sha": "af1ff8d7c91c27c4"
   },
   "genera_creatura": {
    "argv": [
@@ -2914,7 +2973,8 @@
      "type": "object"
     },
     "name": "genera_creatura"
-   }
+   },
+   "manifest_sha": "ad1a77cf72b87d3c"
   },
   "genera_pianta_citta": {
    "argv": [
@@ -2960,6 +3020,7 @@
     },
     "name": "genera_pianta_citta"
    },
+   "manifest_sha": "680106a601a8e621",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -3017,6 +3078,7 @@
     },
     "name": "gpu_orchestra"
    },
+   "manifest_sha": "8f54afcf70c03f11",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -3057,7 +3119,8 @@
      "type": "object"
     },
     "name": "gruppo_nuovo"
-   }
+   },
+   "manifest_sha": "1768f3087ba28851"
   },
   "hype_homebrew": {
    "argv": [
@@ -3101,7 +3164,8 @@
      "type": "object"
     },
     "name": "hype_homebrew"
-   }
+   },
+   "manifest_sha": "7372075e00ae5c42"
   },
   "import_html_module": {
    "argv": [
@@ -3145,7 +3209,8 @@
      "type": "object"
     },
     "name": "import_html_module"
-   }
+   },
+   "manifest_sha": "eb098b810302ade0"
   },
   "import_ultraclear": {
    "argv": [
@@ -3193,7 +3258,8 @@
      "type": "object"
     },
     "name": "import_ultraclear"
-   }
+   },
+   "manifest_sha": "354e4f59d674674a"
   },
   "import_watabou": {
    "argv": [
@@ -3233,7 +3299,8 @@
      "type": "object"
     },
     "name": "import_watabou"
-   }
+   },
+   "manifest_sha": "d3484e16807c1450"
   },
   "importa_gemini": {
    "argv": [
@@ -3285,7 +3352,8 @@
      "type": "object"
     },
     "name": "importa_gemini"
-   }
+   },
+   "manifest_sha": "26ca9140e151ea2c"
   },
   "impronta_creature": {
    "argv": [
@@ -3317,7 +3385,8 @@
      "type": "object"
     },
     "name": "impronta_creature"
-   }
+   },
+   "manifest_sha": "bffd6c58f0d39267"
   },
   "incorpora_immagini_artefatti": {
    "argv": [
@@ -3346,6 +3415,7 @@
     },
     "name": "incorpora_immagini_artefatti"
    },
+   "manifest_sha": "cfda76792a2e4b52",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -3393,7 +3463,8 @@
      "type": "object"
     },
     "name": "index_skills"
-   }
+   },
+   "manifest_sha": "5034b4b3876babec"
   },
   "indice_prompt": {
    "argv": [
@@ -3434,6 +3505,7 @@
     },
     "name": "indice_prompt"
    },
+   "manifest_sha": "2fda59125c576321",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -3471,6 +3543,7 @@
     },
     "name": "indice_references"
    },
+   "manifest_sha": "85968b5b9e6252b6",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -3498,6 +3571,7 @@
     },
     "name": "install_git_hooks"
    },
+   "manifest_sha": "07b3aa8e719343a3",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -3567,6 +3641,7 @@
     },
     "name": "instradamento_agenti"
    },
+   "manifest_sha": "a3af0164b9d25bce",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -3616,6 +3691,7 @@
     },
     "name": "instradamento_skill"
    },
+   "manifest_sha": "537e85817285d7eb",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -3665,6 +3741,7 @@
     },
     "name": "inventory_inferred"
    },
+   "manifest_sha": "a9cff196fd833e5e",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -3714,6 +3791,7 @@
     },
     "name": "kaggle_attesa"
    },
+   "manifest_sha": "83d7220bbf6292c0",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -3774,7 +3852,8 @@
      "type": "object"
     },
     "name": "lavoro_in_corso"
-   }
+   },
+   "manifest_sha": "6c28bc2da9b53e99"
   },
   "lessico_regole": {
    "argv": [
@@ -3824,7 +3903,8 @@
      "type": "object"
     },
     "name": "lessico_regole"
-   }
+   },
+   "manifest_sha": "b6ad5b05ae114f8f"
   },
   "lettura_a_scene": {
    "argv": [
@@ -3865,7 +3945,8 @@
      "type": "object"
     },
     "name": "lettura_a_scene"
-   }
+   },
+   "manifest_sha": "5992ac0b0ebb86c6"
   },
   "mcp_server": {
    "argv": [
@@ -3906,6 +3987,7 @@
     },
     "name": "mcp_server"
    },
+   "manifest_sha": "8b7886eb45d34142",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -3947,6 +4029,7 @@
     },
     "name": "measure_tokens"
    },
+   "manifest_sha": "4d33b81c937116bc",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -3980,6 +4063,7 @@
     },
     "name": "memoria"
    },
+   "manifest_sha": "d0ef162f78e565a6",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -4052,7 +4136,8 @@
      "type": "object"
     },
     "name": "memoria_coda"
-   }
+   },
+   "manifest_sha": "eec4adde66be7b32"
   },
   "memoria_custode": {
    "argv": [
@@ -4120,6 +4205,7 @@
     },
     "name": "memoria_custode"
    },
+   "manifest_sha": "56258e48e6e90410",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -4212,7 +4298,8 @@
      "type": "object"
     },
     "name": "memoria_storica"
-   }
+   },
+   "manifest_sha": "e12afe79df479003"
   },
   "migliora_prosa": {
    "argv": [
@@ -4265,11 +4352,69 @@
     },
     "name": "migliora_prosa"
    },
+   "manifest_sha": "e749b2d45b2aa53b",
    "uscita": {
     "codice": 2,
     "isError": true,
     "testo": "[migliora_prosa: uscita 2]\n— stderr —\nusage: migliora_prosa.py [-h]\n                         {dataset,modello,scegli,migliora,languagetool,campione,esito} ...\nmigliora_prosa.py: error: the following arguments are required: cmd\n"
    }
+  },
+  "milestone_pr": {
+   "argv": [
+    "<python>",
+    "<radice>/scripts/milestone_pr.py"
+   ],
+   "descrittore": {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": true,
+     "readOnlyHint": true,
+     "title": "milestone_pr"
+    },
+    "description": "Dà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Senza una versione dal nodo la PR prende la versione che la contiene, scelta dal contenuto. Legge e scrive solo con gh api (ADR-0190, canale testing).",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "a": {
+       "description": "Ultima PR del lotto.",
+       "type": "integer"
+      },
+      "da": {
+       "description": "Prima PR del lotto.",
+       "type": "integer"
+      },
+      "descrizioni": {
+       "description": "Avanzamento del piano nella descrizione delle milestone.",
+       "type": "boolean"
+      },
+      "pr": {
+       "description": "Una PR sola (il workflow al merge).",
+       "type": "integer"
+      },
+      "prova": {
+       "description": "Prova a secco: non scrive niente.",
+       "type": "boolean"
+      },
+      "scrivi": {
+       "description": "Assegna le milestone con PATCH, a lotti.",
+       "type": "boolean"
+      },
+      "stati": {
+       "description": "Uscita di milestone_pronte.py --json.",
+       "type": "string"
+      },
+      "tsv": {
+       "description": "File dove scrivere la prova (numero, stato, milestone, regola).",
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "name": "milestone_pr"
+   },
+   "manifest_sha": "3c2a6484eb0a8da4"
   },
   "milestone_pronte": {
    "argv": [
@@ -4325,7 +4470,8 @@
      "type": "object"
     },
     "name": "milestone_pronte"
-   }
+   },
+   "manifest_sha": "c7182dd0b1911e26"
   },
   "misura_box_telecomando": {
    "argv": [
@@ -4370,6 +4516,7 @@
     },
     "name": "misura_box_telecomando"
    },
+   "manifest_sha": "b3a164f51238dc2f",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -4416,7 +4563,8 @@
      "type": "object"
     },
     "name": "misura_carattere"
-   }
+   },
+   "manifest_sha": "0f3a7309dccef763"
   },
   "misura_contesto": {
    "argv": [
@@ -4485,6 +4633,7 @@
     },
     "name": "misura_contesto"
    },
+   "manifest_sha": "7f9916fb13705d78",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -4550,6 +4699,7 @@
     },
     "name": "misura_craft"
    },
+   "manifest_sha": "f01b5d8bc83dce4c",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -4594,7 +4744,8 @@
      "type": "object"
     },
     "name": "misura_derivazione"
-   }
+   },
+   "manifest_sha": "df13edc329152e91"
   },
   "misura_distanza_pagine": {
    "argv": [
@@ -4675,6 +4826,7 @@
     },
     "name": "misura_distanza_pagine"
    },
+   "manifest_sha": "7c0149649f73ea10",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -4711,7 +4863,8 @@
      "type": "object"
     },
     "name": "misura_documentazione"
-   }
+   },
+   "manifest_sha": "610c9b8b1fe81032"
   },
   "misura_fedelta_nli": {
    "argv": [
@@ -4771,7 +4924,8 @@
      "type": "object"
     },
     "name": "misura_fedelta_nli"
-   }
+   },
+   "manifest_sha": "c5d35fb13d9afca0"
   },
   "misura_fregio": {
    "argv": [
@@ -4823,7 +4977,8 @@
      "type": "object"
     },
     "name": "misura_fregio"
-   }
+   },
+   "manifest_sha": "2a3d8c027a7c4584"
   },
   "misura_mappe_schede": {
    "argv": [
@@ -4876,6 +5031,7 @@
     },
     "name": "misura_mappe_schede"
    },
+   "manifest_sha": "3a7f8a91eb1da943",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -4922,7 +5078,8 @@
      "type": "object"
     },
     "name": "misura_ordine"
-   }
+   },
+   "manifest_sha": "ce5f8bbf34948bad"
   },
   "misura_resa": {
    "argv": [
@@ -5015,6 +5172,7 @@
     },
     "name": "misura_resa"
    },
+   "manifest_sha": "0e5f47d3788f5701",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -5057,7 +5215,8 @@
      "type": "object"
     },
     "name": "misura_resa_appresa"
-   }
+   },
+   "manifest_sha": "b6b246b6bfe288b9"
   },
   "misura_ripetizioni_frasi": {
    "argv": [
@@ -5094,6 +5253,7 @@
     },
     "name": "misura_ripetizioni_frasi"
    },
+   "manifest_sha": "ccffdedf5d12a8ad",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -5147,6 +5307,7 @@
     },
     "name": "misura_sintassi"
    },
+   "manifest_sha": "6d63a9eb3851e4fd",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -5176,6 +5337,10 @@
       },
       "check": {
        "description": "Esce 1 se un booklet supera un suo tetto o non è registrato.",
+       "type": "boolean"
+      },
+      "costi": {
+       "description": "Solo la guardia statica: né widow né orphan a 0% nel typst del tema, del motore e delle varianti; gira anche dentro --check.",
        "type": "boolean"
       },
       "dettaglio": {
@@ -5212,6 +5377,7 @@
     },
     "name": "misura_stampa"
    },
+   "manifest_sha": "209f6cfb7ee2bc22",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -5260,7 +5426,8 @@
      "type": "object"
     },
     "name": "misura_standard_tavolo"
-   }
+   },
+   "manifest_sha": "5398597915a3332f"
   },
   "misura_statblocchi_booklet": {
    "argv": [
@@ -5305,6 +5472,7 @@
     },
     "name": "misura_statblocchi_booklet"
    },
+   "manifest_sha": "a56e2bfe57748a01",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -5338,6 +5506,7 @@
     },
     "name": "motore_scheda"
    },
+   "manifest_sha": "01a25af889c42c07",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -5377,7 +5546,8 @@
      "type": "object"
     },
     "name": "new_campaign_group"
-   }
+   },
+   "manifest_sha": "cbdfb76167878c13"
   },
   "next_session": {
    "argv": [
@@ -5409,7 +5579,8 @@
      "type": "object"
     },
     "name": "next_session"
-   }
+   },
+   "manifest_sha": "25f4a17e1213bee5"
   },
   "piano_corse": {
    "argv": [
@@ -5478,6 +5649,7 @@
     },
     "name": "piano_corse"
    },
+   "manifest_sha": "fa15a84db3a7a33f",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -5505,6 +5677,7 @@
     },
     "name": "piano_issue"
    },
+   "manifest_sha": "0acb271d8ac3b560",
    "uscita": {
     "codice": 1,
     "isError": true,
@@ -5558,6 +5731,7 @@
     },
     "name": "piano_ripresa"
    },
+   "manifest_sha": "8c949acbdc1bc2ff",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -5704,7 +5878,8 @@
      "type": "object"
     },
     "name": "prove_skill"
-   }
+   },
+   "manifest_sha": "531ebba088270cff"
   },
   "provenienza_immagini": {
    "argv": [
@@ -5757,6 +5932,7 @@
     },
     "name": "provenienza_immagini"
    },
+   "manifest_sha": "a50b92d9fe66416d",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -5825,7 +6001,8 @@
      "type": "object"
     },
     "name": "punteggio_mqm"
-   }
+   },
+   "manifest_sha": "05fd954ba186cb59"
   },
   "qualita_mappe": {
    "argv": [
@@ -5885,7 +6062,8 @@
      "type": "object"
     },
     "name": "qualita_mappe"
-   }
+   },
+   "manifest_sha": "9a9551f86fd9b3e2"
   },
   "quiz_lettura": {
    "argv": [
@@ -5930,6 +6108,7 @@
     },
     "name": "quiz_lettura"
    },
+   "manifest_sha": "6f7288b299e77311",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -5996,7 +6175,8 @@
      "type": "object"
     },
     "name": "raccogli_casi_agenti"
-   }
+   },
+   "manifest_sha": "8597cbe23c848076"
   },
   "rami_git": {
    "argv": [
@@ -6028,7 +6208,8 @@
      "type": "object"
     },
     "name": "rami_git"
-   }
+   },
+   "manifest_sha": "8bace4056f89d45c"
   },
   "registro_letture": {
    "argv": [
@@ -6069,6 +6250,7 @@
     },
     "name": "registro_letture"
    },
+   "manifest_sha": "4813186e9e95936c",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -6118,6 +6300,7 @@
     },
     "name": "regole_claude"
    },
+   "manifest_sha": "69be95d7bc53206f",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -6158,7 +6341,8 @@
      "type": "object"
     },
     "name": "release_notes"
-   }
+   },
+   "manifest_sha": "ae131dcbad7aea94"
   },
   "release_plan": {
    "argv": [
@@ -6191,6 +6375,7 @@
     },
     "name": "release_plan"
    },
+   "manifest_sha": "b3d55c9ca115c3cb",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -6271,7 +6456,8 @@
      "type": "object"
     },
     "name": "render_map_blender"
-   }
+   },
+   "manifest_sha": "75e229102e9388fd"
   },
   "render_map_svg": {
    "argv": [
@@ -6340,6 +6526,7 @@
     },
     "name": "render_map_svg"
    },
+   "manifest_sha": "61fae774d883d104",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -6373,6 +6560,7 @@
     },
     "name": "render_pg"
    },
+   "manifest_sha": "6647280f821ce3da",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -6406,6 +6594,7 @@
     },
     "name": "render_schemi"
    },
+   "manifest_sha": "7284aa454155eb00",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -6442,7 +6631,8 @@
      "type": "object"
     },
     "name": "render_state"
-   }
+   },
+   "manifest_sha": "9099b75007931d4b"
   },
   "ricordo_lettura": {
    "argv": [
@@ -6479,7 +6669,8 @@
      "type": "object"
     },
     "name": "ricordo_lettura"
-   }
+   },
+   "manifest_sha": "73924d34e3475ff4"
   },
   "riscontro_libro": {
    "argv": [
@@ -6520,6 +6711,7 @@
     },
     "name": "riscontro_libro"
    },
+   "manifest_sha": "b51f11cef6fe7969",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -6569,7 +6761,8 @@
      "type": "object"
     },
     "name": "riscontro_srd"
-   }
+   },
+   "manifest_sha": "25b851c368d39112"
   },
   "scala_modelli": {
    "argv": [
@@ -6618,6 +6811,7 @@
     },
     "name": "scala_modelli"
    },
+   "manifest_sha": "8126a0d4f79e1c6c",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -6666,7 +6860,8 @@
      "type": "object"
     },
     "name": "session_recap"
-   }
+   },
+   "manifest_sha": "7ff40948b479a1ec"
   },
   "session_wizard": {
    "argv": [
@@ -6702,7 +6897,8 @@
      "type": "object"
     },
     "name": "session_wizard"
-   }
+   },
+   "manifest_sha": "92dbdd97c1296de4"
   },
   "sincronia_giocato": {
    "argv": [
@@ -6803,6 +6999,7 @@
     },
     "name": "sincronia_giocato"
    },
+   "manifest_sha": "eb481f821d14f14c",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -6848,6 +7045,7 @@
     },
     "name": "sistemi"
    },
+   "manifest_sha": "de31f8364ed642d9",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -6892,7 +7090,8 @@
      "type": "object"
     },
     "name": "skill_scanner"
-   }
+   },
+   "manifest_sha": "2e19f2c1f3fd8b15"
   },
   "sovrapposizione_372_1372": {
    "argv": [
@@ -6933,6 +7132,7 @@
     },
     "name": "sovrapposizione_372_1372"
    },
+   "manifest_sha": "594b7e8ab56388b7",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -6981,7 +7181,8 @@
      "type": "object"
     },
     "name": "state_apply"
-   }
+   },
+   "manifest_sha": "bbbd03722426f34f"
   },
   "state_sync": {
    "argv": [
@@ -7014,6 +7215,7 @@
     },
     "name": "state_sync"
    },
+   "manifest_sha": "f0eb581e66a4edea",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -7129,7 +7331,8 @@
      "type": "object"
     },
     "name": "stato_compito"
-   }
+   },
+   "manifest_sha": "5574757cba9712d7"
   },
   "suggest_encounter": {
    "argv": [
@@ -7193,7 +7396,8 @@
      "type": "object"
     },
     "name": "suggest_encounter"
-   }
+   },
+   "manifest_sha": "b7b9b127ac8da238"
   },
   "suggest_loot": {
    "argv": [
@@ -7245,7 +7449,8 @@
      "type": "object"
     },
     "name": "suggest_loot"
-   }
+   },
+   "manifest_sha": "838e5d4ead79ca41"
   },
   "suggest_map": {
    "argv": [
@@ -7286,6 +7491,7 @@
     },
     "name": "suggest_map"
    },
+   "manifest_sha": "bfd3b3f78a622633",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -7389,7 +7595,8 @@
      "type": "object"
     },
     "name": "sveglia_coordinatore"
-   }
+   },
+   "manifest_sha": "01cd1701c8c49a26"
   },
   "sync_skills": {
    "argv": [
@@ -7420,7 +7627,8 @@
      "type": "object"
     },
     "name": "sync_skills"
-   }
+   },
+   "manifest_sha": "6941e9b836a2f296"
   },
   "tools_manifest": {
    "argv": [
@@ -7465,6 +7673,7 @@
     },
     "name": "tools_manifest"
    },
+   "manifest_sha": "f9c4501806a2a4a7",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -7497,7 +7706,8 @@
      "type": "object"
     },
     "name": "update_xp"
-   }
+   },
+   "manifest_sha": "527be571af471d26"
   },
   "validate_bestiario": {
    "argv": [
@@ -7530,6 +7740,7 @@
     },
     "name": "validate_bestiario"
    },
+   "manifest_sha": "d5d097f9682826ac",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -7579,6 +7790,7 @@
     },
     "name": "validate_booklets"
    },
+   "manifest_sha": "2b31ffda9e0b14eb",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -7640,6 +7852,7 @@
     },
     "name": "validate_corredo"
    },
+   "manifest_sha": "35e9b8441c030728",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -7705,6 +7918,7 @@
     },
     "name": "validate_docs"
    },
+   "manifest_sha": "dfce3ab95a7b1206",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -7757,7 +7971,8 @@
      "type": "object"
     },
     "name": "validate_lingua"
-   }
+   },
+   "manifest_sha": "33c4e6a22855a678"
   },
   "validate_maps": {
    "argv": [
@@ -7789,7 +8004,8 @@
      "type": "object"
     },
     "name": "validate_maps"
-   }
+   },
+   "manifest_sha": "adc001b1a0e2497c"
   },
   "validate_modules": {
    "argv": [
@@ -7826,6 +8042,7 @@
     },
     "name": "validate_modules"
    },
+   "manifest_sha": "b43d64a121f6596e",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -7863,6 +8080,7 @@
     },
     "name": "validate_norme_editoriali"
    },
+   "manifest_sha": "f563e914905ce60d",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -7900,6 +8118,7 @@
     },
     "name": "validate_pg"
    },
+   "manifest_sha": "4fc9e09335fce22f",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -7968,7 +8187,8 @@
      "type": "object"
     },
     "name": "validate_prosa"
-   }
+   },
+   "manifest_sha": "afb20e6a295de615"
   },
   "validate_skills": {
    "argv": [
@@ -8001,6 +8221,7 @@
     },
     "name": "validate_skills"
    },
+   "manifest_sha": "119975730da5ff11",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -8042,6 +8263,7 @@
     },
     "name": "validate_specchietti"
    },
+   "manifest_sha": "f9cf5b6fbcb5d8d4",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -8075,6 +8297,7 @@
     },
     "name": "validate_standalone"
    },
+   "manifest_sha": "b8c9442b913dcc71",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -8112,6 +8335,7 @@
     },
     "name": "validate_state"
    },
+   "manifest_sha": "5e4fa3c0e6224b2b",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -8171,6 +8395,7 @@
     },
     "name": "validate_tipografia"
    },
+   "manifest_sha": "b027b3c7260a2417",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -8221,7 +8446,8 @@
      "type": "object"
     },
     "name": "varianti_stampa"
-   }
+   },
+   "manifest_sha": "2b98e3ae99827c60"
   },
   "verifica_px": {
    "argv": [
@@ -8258,6 +8484,7 @@
     },
     "name": "verifica_px"
    },
+   "manifest_sha": "26083a0ba583b8d8",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -8310,7 +8537,8 @@
      "type": "object"
     },
     "name": "verifica_rimandi"
-   }
+   },
+   "manifest_sha": "0788eb156404a58d"
   },
   "verifica_scheda": {
    "argv": [
@@ -8376,7 +8604,8 @@
      "type": "object"
     },
     "name": "verifica_scheda"
-   }
+   },
+   "manifest_sha": "c96ae2e1f1751a61"
   },
   "verifica_sezione6": {
    "argv": [
@@ -8404,7 +8633,8 @@
      "type": "object"
     },
     "name": "verifica_sezione6"
-   }
+   },
+   "manifest_sha": "b528873b822fceba"
   },
   "verifica_talenti": {
    "argv": [
@@ -8453,6 +8683,7 @@
     },
     "name": "verifica_talenti"
    },
+   "manifest_sha": "7f0ac1c4f574a0de",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -8510,6 +8741,7 @@
     },
     "name": "vincolo_skill"
    },
+   "manifest_sha": "6a0b01e791a616d6",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -8550,7 +8782,8 @@
      "type": "object"
     },
     "name": "vista_di_chi_scorre"
-   }
+   },
+   "manifest_sha": "07f20c007fb14b81"
   },
   "voto_scrittura": {
    "argv": [
@@ -8595,6 +8828,7 @@
     },
     "name": "voto_scrittura"
    },
+   "manifest_sha": "4867e35907beb6c0",
    "uscita": {
     "codice": 0,
     "isError": false,
@@ -8640,7 +8874,8 @@
      "type": "object"
     },
     "name": "watabou_citta"
-   }
+   },
+   "manifest_sha": "29974e21f48a1aa8"
   }
  },
  "versione": 1
