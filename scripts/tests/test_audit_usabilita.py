@@ -27,6 +27,14 @@ class Audit(unittest.TestCase):
             a._sistemi_da_argv(["--sistemi=dnd35,inesistente"])
         self.assertEqual(a._sistemi_da_argv([]), a.SISTEMI)
 
+    def test_sistemi_vuoto_e_flag_ignorati_non_passano_in_silenzio(self):
+        a = _audit()
+        with self.assertRaises(SystemExit):
+            a._sistemi_da_argv(["--sistemi="])
+        # --check/--scrivi non valgono per un quadro con altri sistemi: exit 2, non un falso verde
+        for flag in ("--check", "--scrivi"):
+            self.assertEqual(a.main(["--sistemi=pf1e", flag]), 2)
+
     def test_ogni_capacita_del_catalogo_ha_un_pubblico(self):
         a = _audit()
         self.assertEqual(a.sintesi(a.quadro())["non_classificate"], [])

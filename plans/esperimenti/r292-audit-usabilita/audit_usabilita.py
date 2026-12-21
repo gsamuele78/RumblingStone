@@ -151,6 +151,8 @@ def _sistemi_da_argv(argv: list[str]) -> tuple:
     for a in argv:
         if a.startswith("--sistemi="):
             ids = tuple(x for x in a.split("=", 1)[1].split(",") if x)
+            if not ids:
+                raise SystemExit("--sistemi= senza nomi: indica almeno un sistema (es. --sistemi=dnd35,pf1e,dnd5e)")
             for i in ids:
                 if not (ROOT / "sistemi" / i / "sistema.toml").is_file():
                     raise SystemExit(f"sistema sconosciuto: {i} (manca sistemi/{i}/sistema.toml)")
@@ -161,6 +163,9 @@ def _sistemi_da_argv(argv: list[str]) -> tuple:
 def main(argv: list[str]) -> int:
     sis = _sistemi_da_argv(argv)
     if sis != SISTEMI:
+        if "--check" in argv or "--scrivi" in argv:
+            print("--check e --scrivi valgono per il rapporto dei due sistemi: con --sistemi= diverso si stampa soltanto", file=sys.stderr)
+            return 2
         # un sistema nuovo (dnd5e, pf2e): il quadro si stampa e non tocca il rapporto su disco, che resta quello dei due sistemi
         print(tabella(quadro(sistemi=sis)))
         return 0
