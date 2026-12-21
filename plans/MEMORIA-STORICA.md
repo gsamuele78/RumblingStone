@@ -6241,7 +6241,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** Jfs, 20/12 («perche non fare del codice per la parte del codice che serve misurando il miglioramento e seguendo le best pratices della community?»).
 - **Testo:** `scripts/dmcore/esecutore.py` contiene le sei difese, `esegui()` che restituisce la busta (`versione` 1) e `a_mcp()` che la rende nella forma del protocollo; `mcp_server.py` le importa e passa da 437 a 203 righe. La foto delle uscite prima del refactoring non può includere i tool che scrivono file anche se il manifest li dice di lettura: il banco ne ha scartati alcuni (`build_emoji_noto`, `dm_dossier`, `hype_homebrew`, `next_session`, `session_recap`, `update_xp`, tra gli altri) e rimette a posto i file che toccano. I sei che scrivevano file (su 159 provati) sono ora marcati come scrittura nel manifest, e il server MCP non li lascia partire in sola lettura.
 - **Decisioni:** la condizione «`motore` nel server MCP» di R-235 è soddisfatta dal manifest, che espone `motore_scheda`; `grep motore scripts/mcp_server.py` dà 0 perché il server legge il catalogo dal manifest. `doctor --json` raccoglie le righe che il doctor già scrive; `bestiario --json` elenca le azioni.
-- **Verifica:** banco `cattura_uscite_tool.py` «uguali» su 174 tool; `test_mcp_server.py` 33 passati prima e dopo, con tre chiamate a `esegui` adattate a `a_mcp(esegui(...))`; confronto fra il codice vecchio di main e il nuovo sul manifest di oggi: 175 tool, 0 differenze; `test_esecutore.py` 20 passati, con un campione che confronta l esecutore col lancio a mano; la foto porta l'impronta della voce di manifest di ogni tool, e due voci cambiate su main dopo la foto (`misura_stampa`, `milestone_pr` nuovo) non si confrontano; `tools_manifest.py --check` verde.
+- **Verifica:** banco `cattura_uscite_tool.py` «uguali» su 174 tool; `test_mcp_server.py` 33 passati prima e dopo, con tre chiamate a `esegui` adattate a `a_mcp(esegui(...))`; confronto fra il codice vecchio di main e il nuovo sul manifest di oggi: 175 tool, 0 differenze; `test_esecutore.py` 13 test passati (20 casi con le sottoprove, in unittest come esige il cancello dei due corridori), con un campione che confronta l esecutore col lancio a mano; la foto porta l'impronta della voce di manifest di ogni tool, e due voci cambiate su main dopo la foto (`misura_stampa`, `milestone_pr` nuovo) non si confrontano; `tools_manifest.py --check` verde.
 - **Questioni aperte:** la misura ha provato solo i tool senza argomenti obbligatori (159 tool di sola lettura): quelli con argomenti obbligatori non sono misurati; la foto pesa circa 370 KB.
 
 ### MS-0510 · 2026-12-21 · R-292 lotto 18: l'indice dei manuali 3.5 letto intero, e il conto per nome è raggiungibile
@@ -6320,7 +6320,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_regola_consulta.py scripts/tests/test_regola_manifest.py scripts/tests/test_regola_rimandi.py scripts/tests/test_audit_usabilita.py` (47 passati); `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` (40 capacità, 40 con lettore, 0 senza); `stato_compito.py calcola R-297`: 80%.
 - **Questioni aperte:** «lettore» nell'audit vuol dire che il comando esiste, non che qualcuno lo usi. La prova di un giocatore e un DM al tavolo resta a Jfs e tiene aperto il nodo. I rimandi dalle schede e dai moduli sono zero.
 - **Trovato nel repo:** `scripts/regola_consulta.py` · `scripts/dmcore/consulta_regole.py` · `scripts/tests/test_regola_consulta.py` · `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`
-### MS-0516 · 2026-12-21 · R-319: le schede non verificabili, che cosa è lettore e che cosa è dato
+
+### MS-0516 · 2026-12-21 · ADR-0193: dm.py a plugin, con registro unico, accensione da file e verificatore per plugin
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193, ADR-0181, ADR-0112
+- **Nodo:** R-236, R-311..R-318
+- **Temi:** plugin dm-py registro pluggy entry-point importlib doctor integrazioni-toml
+- **Origine:** Jfs, 21/12 07:09, 07:12 e 07:16 (plugin che estendono le API di `dm.py`, accensione da un file con parti spiegate, verificatore per plugin, tutto documentato per la prova in locale con i limiti).
+- **Testo:** `dm.py` diventa un nucleo piccolo (registro, esecutore, lettura della configurazione, controllo di salute); REST, MCP e riga di comando si generano dal registro. Un plugin è una cartella con `plugin.toml`, un modulo con hook pluggy e un verificatore; si carica con `importlib` solo da cartelle del repo e si accende da `integrazioni.toml` con schema. Gli entry point restano bocciati.
+- **Decisioni:** gli entry point non si usano perché in un clone senza installazione ne trovano 0 su 10 e accettano `os:system` (misura in `plans/esperimenti/plugin-dm-2026-12-21/`); pluggy gestisce gli hook (`dm_registra`, `dm_verifica`, `dm_su_sessione_chiusa`) e non la scoperta; `doctor` sul modello di `brew doctor` esce diverso da zero se trova un errore. Il numero è 0193 perché 0192 è già su un ramo. Piano: R-236 riscritto, nodi nuovi R-311 (registro), R-312 (contratto), R-313 (verificatore e doctor), R-314 (permessi di scrittura), R-315 (interfacce generate), R-316 (test di contratto), R-317 (migrazione a lotti), R-318 (guida di prova locale).
+- **Verifica:** `misura.py` eseguito con 10 e 50 plugin su Python 3.13 e pluggy 1.6.0; `piano_ripresa.py --check` integro a 243 punti; `validate_prosa.py --documenti` senza tic oltre soglia.
+- **Questioni aperte:** la misura usa plugin finti e non prova un plugin vero con dipendenze pesanti né la concorrenza; il tempo a freddo degli entry point dipende dall'ordine delle prove; la pagina di Home Assistant su `check_config` è stata letta solo nell'estratto; l'ADR è una proposta finché Jfs non la accetta, e restano aperte le card sul caricamento dei plugin e sull'SDK MCP.
+### MS-0517 · 2026-12-21 · R-319: le schede non verificabili, che cosa è lettore e che cosa è dato
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** —
