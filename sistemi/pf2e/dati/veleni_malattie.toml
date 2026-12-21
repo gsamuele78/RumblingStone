@@ -3,7 +3,7 @@
 # GENERATO da plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py dall'indice di Archives of
 # Nethys (Community Use Policy di Paizo, OGL 1.0a). Non si corregge a mano. Solo nomi e numeri.
 # `legacy`: stesso nome in un manuale più recente (deduzione per data di uscita). `*_avventura_per_fonte`:
-# Product Identity di Paizo, solo il conto per fonte, nessun nome.
+# Product Identity di Paizo: solo il conto per titolo di prodotto, nessun nome di pericolo, malattia o maledizione.
 
 [[malattie]]
 nome = "Addiction"
@@ -1035,5 +1035,5 @@ tratti = ["Abjuration", "Curse", "Magical"]
 "Pathfinder #194: Cult of the Cave Worm" = 1
 "Pathfinder #197: Let the Leaves Fall" = 1
 "Pathfinder #199: To Bloom Below the Web" = 1
-"Pathfinder #217: Death Sails a Wine-Dark Sea\r\n" = 2
+"Pathfinder #217: Death Sails a Wine-Dark Sea" = 2
 "Season of Ghosts (Hardcover)" = 2

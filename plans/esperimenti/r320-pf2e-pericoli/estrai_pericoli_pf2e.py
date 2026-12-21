@@ -24,19 +24,33 @@ AON = "https://elasticsearch.aonprd.com/aon/_search"
 UA = {"User-Agent": "Mozilla/5.0", "Content-Type": "application/json"}
 REGOLA = {"Rulebooks", "Lost Omens"}
 AVVENTURA = {"Adventure Paths", "Adventures", "Blog Posts"}
+# Fonti che l'indice deve avere per ogni categoria: se una manca, l'indice è monco e `--scrivi` non scrive.
+ATTESE = {"hazard": {"Core Rulebook", "GM Core"}, "disease": {"Gamemastery Guide", "GM Core"},
+          "curse": {"Gamemastery Guide", "GM Core"}}
 
 
 def indice(categoria: str) -> list[dict]:
     d = os.environ.get("RS_PF2E_CACHE")
-    if d and (Path(d) / f"{categoria}.json").exists():
-        t = (Path(d) / f"{categoria}.json").read_text(encoding="utf-8")
+    if d:  # cache dichiarata: mai in rete, e un file mancante è un errore, non un ripiego
+        f = Path(d) / f"{categoria}.json"
+        if not f.exists():
+            raise SystemExit(f"RS_PF2E_CACHE={d}: manca {f.name}")
+        t = f.read_text(encoding="utf-8")
     else:
         corpo = json.dumps({"size": 1000, "query": {"term": {"category": categoria}}})
-        t = urllib.request.urlopen(urllib.request.Request(AON, data=corpo.encode(), headers=UA), timeout=90).read().decode()
-    r = json.loads(t)["hits"]
-    if r["total"]["value"] > len(r["hits"]):
-        raise SystemExit(f"indice PF2e {categoria}: {r['total']['value']} voci, lette {len(r['hits'])}: alzare `size`")
-    return [h["_source"] for h in r["hits"]]
+        try:
+            t = urllib.request.urlopen(urllib.request.Request(AON, data=corpo.encode(), headers=UA), timeout=90).read().decode()
+        except OSError as e:
+            raise SystemExit(f"indice PF2e {categoria}: rete o risposta HTTP non riuscita ({e})")
+    try:
+        r = json.loads(t)["hits"]
+        totale = r["total"]["value"]
+        hits = r["hits"]
+    except (KeyError, TypeError, ValueError):
+        raise SystemExit(f"indice PF2e {categoria}: la risposta non ha la forma attesa (hits, total): l'indice ha cambiato forma")
+    if totale > len(hits):
+        raise SystemExit(f"indice PF2e {categoria}: {totale} voci, lette {len(hits)}: alzare `size`")
+    return [h["_source"] for h in hits]
 
 
 def numero(x: object) -> int | None:
@@ -45,7 +59,7 @@ def numero(x: object) -> int | None:
 
 
 def record(v: dict) -> dict:
-    r = {"nome": v["name"].strip(), "fonte": v.get("primary_source", ""), "rarita": v.get("rarity", "")}
+    r = {"nome": v["name"].strip(), "fonte": v.get("primary_source", "").strip(), "rarita": v.get("rarity", "")}
     for k, d in (("level", "livello"),):
         n = numero(v.get(k))
         if n is not None:
@@ -65,8 +79,11 @@ def record(v: dict) -> dict:
     return r
 
 
-def classifica(voci: list[dict]) -> dict[str, list[dict]]:
+def classifica(voci: list[dict], attese: set[str] = frozenset()) -> dict[str, list[dict]]:
     """regola / legacy / avventura. Fra i manuali di regole, a parità di nome vale l'uscita più recente."""
+    mancano = sorted(attese - {(v.get("primary_source") or "").strip() for v in voci})
+    if mancano:
+        raise SystemExit(f"indice PF2e monco: mancano le fonti attese {mancano}")
     per_nome: dict[str, list[dict]] = {}
     for v in voci:
         if v.get("primary_source_category") in REGOLA:
@@ -78,7 +95,7 @@ def classifica(voci: list[dict]) -> dict[str, list[dict]]:
         if c in REGOLA:
             out["regola" if attuale[v["name"].strip()] == v["id"] else "legacy"].append(record(v))
         elif c in AVVENTURA:
-            f = v.get("primary_source") or "(senza fonte)"
+            f = (v.get("primary_source") or "").strip() or "(senza fonte)"  # alcune fonti hanno \r\n nell'indice
             out["avventura"][f] = out["avventura"].get(f, 0) + 1
         else:
             raise SystemExit(f"categoria di fonte nuova da classificare: {c!r} ({v['name']})")
@@ -97,7 +114,7 @@ def testo(titolo: str, gruppi: dict[str, list[dict]]) -> str:
              "# GENERATO da plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py dall'indice di Archives of",
              "# Nethys (Community Use Policy di Paizo, OGL 1.0a). Non si corregge a mano. Solo nomi e numeri.",
              "# `legacy`: stesso nome in un manuale più recente (deduzione per data di uscita). `*_avventura_per_fonte`:",
-             "# Product Identity di Paizo, solo il conto per fonte, nessun nome.", ""]
+             "# Product Identity di Paizo: solo il conto per titolo di prodotto, nessun nome di pericolo, malattia o maledizione.", ""]
     for chiave, voci in gruppi.items():
         if isinstance(voci, dict):
             righe += [f"[{chiave}]"] + [f"{json.dumps(k, ensure_ascii=False)} = {n}" for k, n in voci.items()] + [""]
@@ -110,9 +127,9 @@ def testo(titolo: str, gruppi: dict[str, list[dict]]) -> str:
 
 
 def lavori() -> dict[str, str]:
-    h = classifica(indice("hazard"))
-    d = classifica(indice("disease"))
-    c = classifica(indice("curse"))
+    h = classifica(indice("hazard"), ATTESE["hazard"])
+    d = classifica(indice("disease"), ATTESE["disease"])
+    c = classifica(indice("curse"), ATTESE["curse"])
     trappole = {"_desc": [{"d": "i pericoli (trappole, infestazioni, ambientali)"}],
                 "pericoli": h["regola"], "pericoli_legacy": h["legacy"], "pericoli_avventura_per_fonte": h["avventura"]}
     afflizioni = {"_desc": [{"d": "malattie e maledizioni (i veleni sono oggetti)"}],
@@ -122,6 +139,9 @@ def lavori() -> dict[str, str]:
 
 
 def main() -> int:
+    if "--scrivi" in sys.argv and "--check" in sys.argv:
+        print("usa --scrivi oppure --check, non insieme", file=sys.stderr)
+        return 2
     rc = 0
     for nome, t in lavori().items():
         p = ROOT / "sistemi" / "pf2e" / "dati" / nome
