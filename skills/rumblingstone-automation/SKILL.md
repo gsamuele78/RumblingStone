@@ -180,6 +180,10 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
   ingresso e di uscita, `scrive` e plugin di appartenenza. `--json` lo stampa;
   `--check` esce 0 se registro, manifest e parser coincidono e 1 se no, e
   segnala come avviso i comandi che non dichiarano ancora se scrivono (R-314).
+- `plugin (--schema | --check CARTELLA [--json])`: il contratto di `plugin.toml`
+  (R-312). `--schema` stampa lo schema JSON; `--check` valida la cartella e dice
+  file e riga di ogni difetto, uscendo 1 se ce ne sono. Esempio commentato in
+  `plugin-esempio/`, riferimento in `docs/reference/RIFERIMENTO-PLUGIN-DM.md`.
 - `prosa <azione> [flag]`: la catena della prosa (ADR-0101) da un solo
   ingresso, nell'ordine d'uso. `misura` → `misura_craft`, `ciclo` →
   `ciclo_prosa`, `mqm` → `punteggio_mqm`, `sintassi` → `misura_sintassi`

@@ -6386,3 +6386,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il registro si deriva, non si scrive a mano, finché i plugin non hanno il loro `plugin.toml` (R-312); un comando senza `scrive` dichiarato è un avviso e non un errore, perché i permessi li chiude R-314; lo schema di uscita dei tool è la busta versione 1 di R-235.
 - **Verifica:** `dm.py registro --check` esce 0; 18 test in `test_registro.py` (3 ostili: voce doppia, senza schema, `scrive` non booleano); banco `cattura_uscite_tool.py` «uguali», con `dm` cambiato dopo la foto e dichiarato; copertura di `registro.py` 96%.
 - **Questioni aperte:** i 23 comandi di `dm.py` restano con `scrive` ignoto fino a R-314; gli schemi dei comandi vengono da argparse e descrivono i tipi semplici, non i vincoli fra argomenti.
+
+### MS-0521 · 2026-12-21 · R-312, il contratto di plugin.toml ha uno schema, un esempio e un validatore con la riga
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-312
+- **Temi:** plugin dm-py plugin-toml json-schema validatore tomllib
+- **Origine:** Jfs, 21/12 07:09 e 13:54 («Ok procedi»): un plugin ha un manifest che dice cosa fa, e tutto è documentato per la prova in locale con i limiti.
+- **Testo:** `scripts/schemas/plugin.schema.json` dichiara le chiavi di `plugin.toml`; `scripts/dmcore/plugin_manifest.py` lo valida e per ogni difetto dà file e riga (la riga viene da una scansione del testo, perché `tomllib` non la dà); `dm.py plugin --schema` e `--check CARTELLA` lo espongono; `plugin-esempio/` è l'esempio commentato; `docs/reference/RIFERIMENTO-PLUGIN-DM.md` dice cosa il validatore non vede.
+- **Decisioni:** il validatore è un sottoinsieme di JSON Schema scritto da noi, non `jsonschema` né `fastjsonschema`, perché nessuno dei due dà la riga in un file TOML e `fastjsonschema` non è ancora nel pacchetto; il test di parità con `jsonschema` gira quando c'è. Il manifest dichiara i comandi ma non li carica: il registro li prende da lì in R-236 e R-315.
+- **Verifica:** 18 test in `test_plugin_manifest.py` (12 ostili: chiave sconosciuta, tipo sbagliato, valori fuori formato, chiavi mancanti, TOML rotto, modulo assente o collegamento simbolico, nome di comando, seconda dipendenza sbagliata, stringa su più righe, chiave puntata, a capo finale, file non UTF-8); parità con `jsonschema` su 5 casi; `dm.py plugin --check plugin-esempio` esce 0; copertura 96%.
+- **Questioni aperte:** `ingresso` e `uscita` sono controllati solo come oggetti con `type`, non come schemi validi; la riga di un difetto dentro una tabella in linea è quella della chiave che la contiene; R-299 deve migrare a questo contratto se parte prima di R-236.

@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-312: il contratto del plugin. `plugin.toml` ha uno schema JSON, un esempio co… | 🟢 Contratto in piedi. Otto chiavi (nome, versione, descrizione, canale, modulo, capacita, dipendenze_esterne, comandi), ogni comando con riassunto, `scrive`, s… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-311: il registro unico dei comandi. `scripts/dmcore/registro.py` ha una voce… | 🟢 Registro e verifica in piedi. Il registro parte dal manifest di R-235 e dal parser di `dm.py` (ora in `costruisci_parser()`), non da una terza lista: 212 voc… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 1: le condizioni PF2e passano da 57 stringhe (15 erano rimandi nel… | MS-0519 |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-300: censimento delle soluzioni nostre contro lo standard della community (24… | 🟡 Censimento in sola lettura; R-305 aggiunge il server MCP con SDK (`scripts/mcp_server_sdk.py`, `scripts/misura_mcp_sdk.py`, job `mcp-sdk` in testing, non blo… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 19: il 3.5 oltre l'SRD contato per nome (talenti 2.787, incantesimi… | 🟢 conti per nome per quattro liste; per i mostri la fonte è corta. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 18: l'indice dei manuali 3.5 letto in tutte le pagine (91 manuali,… | 🟢 91 manuali contati con le pagine dell'indice; il conto per nome è il lotto dopo. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 prova della guida: sistemi minimi dnd5e e pf2e (solo condizioni, 15 e 57… | 🟡 Prova minima fatta; resta il giudizio di Jfs. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 17: i PNG tipo con livelli di classe del PRD PF1e (655 voci, 575 co… | 🟢 655 su 655 con riscontro per conto; senza lettore (12 capacità in tutto). |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 520 voci, l'ultima MS-0520 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 521 voci, l'ultima MS-0521 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
