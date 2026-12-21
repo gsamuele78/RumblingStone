@@ -3010,7 +3010,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/dm.py",
-      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.",
+      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi/mappa-dipinta). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «mappa-dipinta» (ADR-0186) passa a scripts/mappa_dipinta.py: piano, prepara, pittura (stampa il comando Kaggle, spinge solo con --lancia e a regola delle 4 ore rispettata), cpu, misure.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
       "stability": "stable",
       "stdlib_only": true,
@@ -3019,7 +3019,7 @@
       ],
       "args": [
         {
-          "name": "prep|post|session|recap|handout|maps|hype|dossier|skills|doctor|volume|corredo|bestiario|prosa|regole|asset|ambiente|booklet|prompts|gruppo|sistemi",
+          "name": "prep|post|session|recap|handout|maps|hype|dossier|skills|doctor|volume|corredo|bestiario|prosa|regole|asset|ambiente|booklet|prompts|gruppo|sistemi|mappa-dipinta",
           "type": "subcommand",
           "required": true,
           "default": null,
@@ -3044,7 +3044,8 @@
             "booklet",
             "prompts",
             "gruppo",
-            "sistemi"
+            "sistemi",
+            "mappa-dipinta"
           ],
           "repeatable": false,
           "desc": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check."
@@ -18227,6 +18228,279 @@
       ],
       "docs": [
         "plans/PIANO-RIPRESA-ORCHESTRATA.md"
+      ]
+    },
+    {
+      "id": "mappa_dipinta",
+      "path": "scripts/mappa_dipinta.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/mappa_dipinta.py [--parametri F] (piano | prepara --pianta PNG --uscita DIR | pittura [--kernel v3|v5] [--lancia] [--registro F] | cpu --dettaglio PNG --colore PNG [--muri PNG] [--contratto JSON] --uscita DIR [--stile S] | misure --pittura PNG [--contratto JSON] [--pagine-ap DIR] [--controllo])",
+      "summary": "La pipeline ibrida delle mappe dipinte (R-288, ADR-0186) rifacibile con i parametri di PARAMETRI-P4.json: piano dei passi e di ciò che non fa; ritaglio e Canny della pianta, con confronto col Canny dei kernel; la pittura su Kaggle (stampa `kaggle kernels push -p`, spinge solo con --lancia e solo se l'ultima richiesta di qualunque kernel del progetto ha più di 4 ore, e registra il lancio); i quattro passi sulla CPU (colore della v3 sulla luminosità della v5, celle muro dalla v3, CLAHE e nitidezza, strati con griglia marcata, coordinate, chiavi, scala e bussola); le misure contro gli AP, il gate sulla posizione degli oggetti e muri contro pavimento. Non dipinge, non vota, non passa il gate d'uscita sulle licenze (unstable: OpenCV è in canale testing).",
+      "use_case": "«Come rifaccio la mappa dipinta standard della Stanza della Corona, o di un'altra mappa con lo stesso contratto, dalla pianta alle misure?»",
+      "stability": "internal",
+      "stdlib_only": false,
+      "external_bins": [
+        "kaggle"
+      ],
+      "external_deps": [
+        "opencv-python-headless",
+        "Pillow",
+        "scikit-image"
+      ],
+      "optional_deps": [
+        "opencv-python-headless",
+        "scikit-image"
+      ],
+      "args": [
+        {
+          "name": "--parametri",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "PARAMETRI-P4.json (predefinito: quello di plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18)."
+        },
+        {
+          "name": "--pianta",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "prepara: PNG del render a pianta, fuori dal repo."
+        },
+        {
+          "name": "--uscita",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "prepara e cpu: cartella delle immagini prodotte (fuori dal repo)."
+        },
+        {
+          "name": "--kernel",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": [
+            "v3",
+            "v5"
+          ],
+          "repeatable": false,
+          "desc": "pittura: v3 o v5; senza, stampa i comandi di tutti e due."
+        },
+        {
+          "name": "--lancia",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "pittura: spinge davvero, solo a regola delle 4 ore rispettata; senza non spinge mai."
+        },
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "pittura: registro dei lanci (predefinito quello di kaggle_attesa.py)."
+        },
+        {
+          "name": "--dettaglio",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu: pittura v5, da cui viene la luminosità."
+        },
+        {
+          "name": "--colore",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu: pittura v3, da cui vengono il colore e, senza --muri, le celle muro."
+        },
+        {
+          "name": "--muri",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu: pittura da cui prendere le celle muro."
+        },
+        {
+          "name": "--contratto",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu e misure: contratto JSON della mappa (predefinito: Stanza della Corona)."
+        },
+        {
+          "name": "--stile",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": [
+            "marcata",
+            "ciano",
+            "ap"
+          ],
+          "repeatable": false,
+          "desc": "cpu: stile della griglia."
+        },
+        {
+          "name": "--pittura",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "misure: la sola scacchiera senza margini (3-contrasto.png)."
+        },
+        {
+          "name": "--pagine-ap",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "misure: cartella dei ritagli PNG delle pagine AP, che stanno solo in /mnt; se mancano il passo si salta."
+        },
+        {
+          "name": "--controllo",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "misure: anche il controllo negativo del gate (oggetti spostati: deve bocciare)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/PARAMETRI-P4.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "07_il Portale Della Forgia Eterna/Mappe/contratti-json/ARC07-STANZA-DELLA-CORONA.json",
+          "kind": "json",
+          "required": false,
+          "schema": "scripts/schemas/tactical_map.schema.json"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<--uscita>/*.png",
+          "kind": "png",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        },
+        {
+          "path": "/mnt/project-files/consumi/kaggle-attesa.jsonl",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "regola delle 4 ore non rispettata con --lancia, push fallito, gate sugli oggetti non superato, Canny diverso da quello dei kernel",
+        "2": "uso errato o file mancante",
+        "3": "manca una libreria facoltativa (il messaggio dice quale)"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "i passi sulla CPU sono deterministici a parità di versione di OpenCV; la pittura su Kaggle non è qui"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/mappa_dipinta.py piano",
+      "tests": [
+        "scripts/tests/test_mappa_dipinta.py"
+      ],
+      "docs": [
+        "docs/how-to/GUIDA-MAPPA-DIPINTA.md",
+        "plans/adr/ADR-0186-la-mappa-si-dipinge-dalla-pianta-e-la-griglia-si-disegna-dal-json.md",
+        "skills/rumblingstone-mapmaking/references/hero-map-comfyui.md"
+      ]
+    },
+    {
+      "id": "mappa_dipinta_passi",
+      "path": "scripts/mappa_dipinta_passi.py",
+      "category": "lib",
+      "language": "python",
+      "invocation": "python3 scripts/mappa_dipinta_passi.py",
+      "summary": "I passi sulla CPU della pipeline ibrida delle mappe dipinte come funzioni su array e parametri (ritaglio e Canny, trasferimento del colore, unione dei muri, CLAHE e nitidezza, strati, misure contro gli AP, gate sugli oggetti, muri e pavimento), pensati per provarsi su pitture sintetiche; le librerie (OpenCV, numpy, Pillow, scikit-image) si importano dentro le funzioni e `LibreriaMancante` dice cosa installare. Lo usa mappa_dipinta.py.",
+      "use_case": "«Posso avere un passo della pipeline dipinta come funzione, senza file né riga di comando?»",
+      "stability": "library",
+      "stdlib_only": false,
+      "external_bins": [],
+      "external_deps": [
+        "opencv-python-headless",
+        "Pillow",
+        "scikit-image"
+      ],
+      "optional_deps": [
+        "opencv-python-headless",
+        "Pillow",
+        "scikit-image"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "funzioni pure su array"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_mappa_dipinta.py"
+      ],
+      "docs": [
+        "docs/how-to/GUIDA-MAPPA-DIPINTA.md",
+        "skills/rumblingstone-mapmaking/references/hero-map-comfyui.md"
       ]
     },
     {

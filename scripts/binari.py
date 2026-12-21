@@ -270,6 +270,16 @@ LIBRERIE = (
         ripiego="nessuno: `misura_resa.py` esce con 2 e la CI lo installa. Le mappe "
                 "si disegnano e si renderizzano senza.",
     ),
+    # R-288 (ADR-0186): fissata in requirements-dev.txt (canale testing, ADR-0099).
+    Libreria(
+        nome="opencv-python-headless", modulo="cv2",
+        a_cosa_serve="i passi sulla CPU delle mappe dipinte (`mappa_dipinta.py`): "
+                     "colore, CLAHE, Canny, unione dei muri",
+        installa="  pip install -r requirements-dev.txt",
+        obbligatoria=False,
+        ripiego="`dm.py mappa-dipinta piano` e `pittura` funzionano; `prepara`, `cpu` e "
+                "`misure` escono con 3 e dicono cosa installare.",
+    ),
     # ADR-0154: le metriche dell'instradamento (F1, kappa, baseline) sono di
     # scikit-learn, fissata in requirements-dev.txt (canale testing, ADR-0099).
     Libreria(
@@ -422,6 +432,7 @@ CATENE = {
     "mappe PNG": ("chromium",),
     "collaudo mappe": ("tcod", "scipy"),
     "misura della resa": ("scikit-image", "chromium"),
+    "mappe dipinte (passi CPU)": ("opencv-python-headless", "scikit-image"),
     "recap in PDF": ("pandoc", "xelatex"),
     "skill per gli agenti": ("pyyaml",),
     "prosa misurata (misura, ciclo, mqm, cieco)": (),
@@ -530,6 +541,7 @@ CANALI = {
     "tcod": ("stable", None, "collaudo delle mappe"),
     "numpy": ("stable", None, "collaudo delle mappe"),
     "scipy": ("stable", None, "collaudo delle mappe"),
+    "opencv-python-headless": ("testing", "2026-12-21", "passi CPU delle mappe dipinte (R-288, ADR-0186), ==5.1.0.95"),
     "scikit-learn": ("testing", "2026-11-27", "metriche dei classificatori (ADR-0154)"),
     "shapely": ("stable", "2026-12-03", "piante delle citta' (ADR-0102, #550)"),
     "fonttools": ("stable", None, "font delle mappe"),

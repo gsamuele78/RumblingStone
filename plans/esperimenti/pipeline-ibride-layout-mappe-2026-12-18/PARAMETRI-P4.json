@@ -286,6 +286,204 @@
    "metriche_dentro_su_6": 3
   },
   "scarto_dichiarato": "RMS 0,250 oltre 0,22 e bordi 0,257 oltre 0,15 (grana del filtro); Otsu 0,204 sotto 0,21 di poco. Tre post-elaborazioni sulla CPU (colore, unione dei muri, filtro forte): nessuna è pittura del modello. Una sola mappa, un solo seme.",
-  "limite": "il trasferimento di colore e l'unione dei muri vanno rifatti per ogni mappa; il confine dei muri viene dal JSON, quindi vale solo dove le due pitture hanno la stessa pianta"
+  "limite": "il trasferimento di colore e l'unione dei muri vanno rifatti per ogni mappa; il confine dei muri viene dal JSON, quindi vale solo dove le due pitture hanno la stessa pianta",
+  "eseguibile": {
+   "_cos_e": "Parametri letti da scripts/mappa_dipinta.py (dm.py mappa-dipinta). Ogni numero viene dagli script di questa cartella; se lo cambi cambia la pipeline, e va scritto il perché.",
+   "pittura": {
+    "kernel_dettaglio": {
+     "cartella": "kaggle/v5-1024",
+     "nome": "v5"
+    },
+    "kernel_colore": {
+     "cartella": "kaggle/v4-1024",
+     "nome": "v4",
+     "_nota": "la v4 dà immagini identiche pixel per pixel a quelle della v3 usate per lo standard (RICERCA §19), con prompt senza il nome dell'editore e ControlNet originale diffusers; la v3 resta in kaggle/v3-1024 come prova"
+    },
+    "scala": 0.6,
+    "seme": 0,
+    "file_uscita": "corona-b-s{scala}-seme{seme}.png",
+    "cartella_uscita_kernel": "/kaggle/working/p4",
+    "intervallo_ore_fra_richieste": 4,
+    "regola": "una richiesta Kaggle ogni 4 ore per tutto il progetto (ADR-0186); il registro è quello di kaggle_attesa.py"
+   },
+   "ingresso": {
+    "ritaglio_scacchiera_px": [
+     476,
+     160,
+     1044,
+     895
+    ],
+    "dimensione_px": [
+     1024,
+     1328
+    ],
+    "dimensione_base_rosa_px": [
+     768,
+     992
+    ],
+    "rosa_dei_venti_a_768": [
+     28,
+     142,
+     636,
+     760
+    ],
+    "canny": [
+     100,
+     200
+    ],
+    "sfocatura_gaussiana": 3
+   },
+   "colore": {
+    "modo": "locale",
+    "sigma_px": 6.0
+   },
+   "muri": {
+    "terreno": "🏰"
+   },
+   "contrasto": {
+    "modo": "forte",
+    "forte": {
+     "clahe_clip": 2.5,
+     "clahe_griglia": [
+      8,
+      8
+     ],
+     "unsharp": {
+      "peso": 1.6,
+      "peso_sfocata": -0.6,
+      "sigma": 2.0
+     }
+    },
+    "morbido": {
+     "bilaterale": [
+      7,
+      25,
+      5
+     ],
+     "clahe_clip": 1.5,
+     "clahe_griglia": [
+      8,
+      8
+     ]
+    }
+   },
+   "strati": {
+    "stile": "marcata",
+    "stili": {
+     "marcata": {
+      "scuro": [
+       15,
+       8,
+       4,
+       235,
+       5
+      ],
+      "chiaro": [
+       255,
+       244,
+       205,
+       215,
+       2
+      ]
+     },
+     "ciano": {
+      "scuro": [
+       10,
+       14,
+       18,
+       235,
+       6
+      ],
+      "chiaro": [
+       70,
+       225,
+       235,
+       235,
+       3
+      ]
+     },
+     "ap": {
+      "scuro": [
+       25,
+       20,
+       15,
+       34,
+       3
+      ],
+      "chiaro": null
+     }
+    },
+    "_formato_stili": "[R, G, B, alfa, larghezza_px_a_768]: le larghezze si scalano con larghezza_immagine/768",
+    "contorno_muri": [
+     10,
+     5,
+     2,
+     255,
+     9
+    ],
+    "margine_px": 54,
+    "carattere": "/usr/share/fonts/truetype/dejavu/DejaVuSans"
+   },
+   "misure": {
+    "ap_finestra_interna": 0.84,
+    "ap_larghezza_px": 768,
+    "riferimento_ap": {
+     "RHoD-75": {
+      "saturazione": 0.141,
+      "valore": 0.768,
+      "rms": 0.199,
+      "colori_90": 56,
+      "bordi": 0.0911,
+      "otsu": 0.252
+     },
+     "RHoD-106": {
+      "saturazione": 0.096,
+      "valore": 0.646,
+      "rms": 0.217,
+      "colori_90": 74,
+      "bordi": 0.1457,
+      "otsu": 0.214
+     },
+     "RHoD-111": {
+      "saturazione": 0.111,
+      "valore": 0.665,
+      "rms": 0.21,
+      "colori_90": 92,
+      "bordi": 0.1007,
+      "otsu": 0.236
+     },
+     "BO-44": {
+      "saturazione": 0.282,
+      "valore": 0.534,
+      "rms": 0.166,
+      "colori_90": 66,
+      "bordi": 0.0755,
+      "otsu": 0.207
+     },
+     "BO-52": {
+      "saturazione": 0.483,
+      "valore": 0.493,
+      "rms": 0.189,
+      "colori_90": 87,
+      "bordi": 0.0762,
+      "otsu": 0.247
+     }
+    },
+    "_riferimento_ap": "numeri misurati con misura_mappa_ap.py su cinque ritagli a 200 dpi (RHoD pp. 75, 106, 111; Burnt Offerings pp. 44, 52). Le pagine non stanno nel repo; qui solo i numeri",
+    "gate_oggetti": {
+     "soglia_auc": 0.8,
+     "soglia_richiamo": 0.6,
+     "controllo_spostamento_celle": [
+      3,
+      4
+     ],
+     "lato_cella_px": 96,
+     "margine_cella_px": 14
+    },
+    "muri_pavimento": {
+     "margine_relativo": 0.15
+    }
+   }
+  }
  }
 }

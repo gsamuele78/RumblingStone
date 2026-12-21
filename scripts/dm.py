@@ -34,6 +34,9 @@ Sottocomandi (fase del Playbook tra parentesi):
     sistemi   (tutte) i sistemi di gioco (ADR-0111): quali sono attivi, il sistema
                      di un file (--di), la matrice strumenti × sistemi, il
                      cancello (--check); i flag passano a scripts/sistemi.py
+    mappa-dipinta (prep) la pipeline ibrida delle mappe dipinte (ADR-0186): piano,
+                     prepara, pittura (stampa il comando Kaggle; spinge solo con
+                     --lancia e a regola delle 4 ore rispettata), cpu, misure
     skills    (manutenzione) build/sync pipeline skill multi-agente
     doctor    (tutte) diagnosi ambiente e freschezza del catalogo
 
@@ -209,6 +212,16 @@ def cmd_ambiente(args: argparse.Namespace, extra: list[str]) -> int:
     return run("ambiente.py", args.action, *extra)
 
 
+#: `dm.py mappa-dipinta <azione>` → `mappa_dipinta.py <azione>` (ADR-0186, R-288).
+MAPPA_DIPINTA = {
+    "piano": "i passi in ordine, i parametri e ciò che il comando non fa",
+    "prepara": "pianta → ritaglio e Canny, e confronto col Canny dei kernel",
+    "pittura": "il comando Kaggle; spinge solo con --lancia e a regola delle 4 ore rispettata",
+    "cpu": "colore, muri, contrasto, strati sulla CPU",
+    "misure": "contro gli AP, gate sugli oggetti, muri e pavimento",
+}
+
+
 def cmd_bestiario(args: argparse.Namespace, extra: list[str]) -> int:
     if not args.action:
         print("[dm] uso: dm.py bestiario <azione> [flag dello script]")
@@ -227,6 +240,16 @@ def cmd_prosa(args: argparse.Namespace, extra: list[str]) -> int:
         print("[dm] i flag passano allo script: `dm.py prosa <azione> --help`")
         return 2
     return run(PROSA[args.action], *extra)
+
+
+def cmd_mappa_dipinta(args: argparse.Namespace, extra: list[str]) -> int:
+    if not args.action:
+        print("[dm] uso: dm.py mappa-dipinta <azione> [flag dello script]")
+        for azione, cosa in MAPPA_DIPINTA.items():
+            print(f"      {azione:9} {cosa}")
+        print("[dm] i flag passano allo script: `dm.py mappa-dipinta <azione> --help`")
+        return 2
+    return run("mappa_dipinta.py", args.action, *extra)
 
 
 def cmd_regole(args: argparse.Namespace, extra: list[str]) -> int:
@@ -850,6 +873,11 @@ def main(argv: list[str] | None = None) -> int:
                             "conformita (i flag passano allo script)")
     p.add_argument("action", nargs="?", choices=list(BESTIARIO))
 
+    p = sub.add_parser("mappa-dipinta", add_help=False,
+                       help="la pipeline ibrida delle mappe dipinte (ADR-0186): piano / prepara / "
+                            "pittura / cpu / misure (i flag passano allo script)")
+    p.add_argument("action", nargs="?", choices=list(MAPPA_DIPINTA))
+
     p = sub.add_parser("regole", add_help=False,
                        help="il lavoro sulle regole: verifica / estrai-classi / estrai-liste "
                             "(i flag passano allo script)")
@@ -976,7 +1004,7 @@ def main(argv: list[str] | None = None) -> int:
         "prep": cmd_prep, "maps": cmd_maps, "post": cmd_post, "recap": cmd_recap,
         "handout": cmd_handout, "hype": cmd_hype, "dossier": cmd_dossier,
         "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "regole": cmd_regole, "ambiente": cmd_ambiente,
-        "sistemi": cmd_sistemi,
+        "sistemi": cmd_sistemi, "mappa-dipinta": cmd_mappa_dipinta,
         "session": cmd_session, "asset": cmd_asset, "volume": cmd_volume, "corredo": cmd_corredo, "skills": cmd_skills, "doctor": cmd_doctor,
         "gruppo": cmd_gruppo,
     }[args.cmd](args, extra)
