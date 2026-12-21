@@ -4,20 +4,20 @@ GENERATO da `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`. Non si 
 
 ## Sintesi
 
-- Capacità nel catalogo: 39. Con dati, codice o eredità in almeno un sistema: 39.
-- Con almeno uno strumento del manifest o un modulo del codice che la legge: 28. Senza nessuno: 11 (`regole.condizioni`, `regole.trappole`, `regole.veleni_malattie`, `regole.ambienti`, `regole.archetipi`, `regole.tratti`, `regole.domini`, `regole.epico`, `regole.mitico`, `regole.tabelle_gioco`, `regole.abilita_usi`).
-- Dichiarate «non supportato» in un sistema e con dati nell'altro: 7 (`creature.invocazioni`, `creature.psionici`, `regole.archetipi`, `regole.tratti`, `regole.domini`, `regole.epico`, `regole.mitico`).
+- Capacità nel catalogo: 40. Con dati, codice o eredità in almeno un sistema: 40.
+- Con almeno uno strumento del manifest o un modulo del codice che la legge: 28. Senza nessuno: 12 (`creature.png_livelli`, `regole.condizioni`, `regole.trappole`, `regole.veleni_malattie`, `regole.ambienti`, `regole.archetipi`, `regole.tratti`, `regole.domini`, `regole.epico`, `regole.mitico`, `regole.tabelle_gioco`, `regole.abilita_usi`).
+- Dichiarate «non supportato» in un sistema e con dati nell'altro: 8 (`creature.png_livelli`, `creature.invocazioni`, `creature.psionici`, `regole.archetipi`, `regole.tratti`, `regole.domini`, `regole.epico`, `regole.mitico`).
 
 ## Per chi serve
 
 | Pubblico | Capacità | Senza lettore |
 |---|---|---|
 | PG | 3 | 3 |
-| DM | 13 | 3 |
+| DM | 14 | 4 |
 | entrambi | 15 | 5 |
 | motore | 8 | 0 |
 
-Lettura: un dato senza lettore è completo sulla carta ma al tavolo non si raggiunge se non aprendo il file. Le 11 capacità senza lettore sono tutte `regole.*`, aggiunte dal nodo R-292: nessuno strumento del manifest le chiede e nessun modulo le nomina. Mancano tre cose per usarle al tavolo: un comando di consultazione per il DM e per il giocatore, i riferimenti dalle schede e dai moduli, e la misura che ogni capacità con dati abbia un lettore.
+Lettura: un dato senza lettore è completo sulla carta ma al tavolo non si raggiunge se non aprendo il file. Le 12 capacità senza lettore sono di più famiglie: nessuno strumento del manifest le chiede e nessun modulo le nomina. Mancano tre cose per usarle al tavolo: un comando di consultazione per il DM e per il giocatore, i riferimenti dalle schede e dai moduli, e la misura che ogni capacità con dati abbia un lettore.
 
 ## Quadro per capacità
 
@@ -46,6 +46,7 @@ Lettura: un dato senza lettore è completo sulla carta ma al tavolo non si raggi
 | `creature.incantatori` | entrambi | dati | dati | `verifica_scheda` | `dmcore/magia.py` |
 | `creature.prestigio` | entrambi | dati | dati | `verifica_scheda` | `dmcore/prestigio.py` |
 | `creature.base` | DM | dati | dati | `riscontro_libro`, `verifica_scheda` | `dmcore/creature_base.py`, `verifica_scheda.py` |
+| `creature.png_livelli` | DM | non_supportato | dati | **nessuno** | — |
 | `creature.invocazioni` | entrambi | dati | non_supportato | `verifica_scheda` | `verifica_scheda.py` |
 | `creature.psionici` | entrambi | dati | non_supportato | `verifica_scheda` | `verifica_scheda.py` |
 | `bonus.cumulo` | entrambi | eredita | eredita | `verifica_scheda` | `dmcore/bonus.py` |
