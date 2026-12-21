@@ -222,7 +222,7 @@ Tempestas, prima di partire (mattina del Giorno 22), lascia ai PG una piccola fi
 *Contatto 14 / Colto alla sprovvista 17*
 
 **Tiri Salvezza:** Tempra +8, Riflessi +16, Volontà +13 (+2 contro ammaliamento, immune al *sonno* magico, per il sangue elfico)
-*Base: bardo 12 Temp +4, Rifl +8, Vol +8; Cantore delle tempeste 3 Temp +1, Rifl +3, Vol +3 `[Private source — Frostburn, p. 70, verificato su dnd.arkalseif.info il 2026-11-19]`; Riflessi Fulminei +2.*
+*Base: bardo 12 Temp +4, Rifl +8, Vol +8; Cantore delle tempeste 3 BAB di classe +1, Temp +1, Rifl +3, Vol +3 `[Private source — Frostburn, p. 70, verificato su dnd.arkalseif.info il 2026-11-19]`; Riflessi Fulminei +2.*
 <!-- storico: fino al 2026-11-19 Riflessi +13, senza il +3 del Cantore delle tempeste, che ha Riflessi e Volontà buoni -->
 
 **RI:** —
