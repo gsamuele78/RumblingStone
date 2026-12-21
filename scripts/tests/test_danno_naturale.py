@@ -89,6 +89,14 @@ class TestFormaSelvatica(unittest.TestCase):
         viol, nv = danno(attacco=att, **dict(self.FORMA, tipo="Large animal (forma selvatica: orso bruno), Druido 8"))
         self.assertEqual((viol, nv), ([], []))
 
+    def test_i_dv_della_forma_non_superano_il_livello_da_druido(self):
+        """Dire bear: Large, 12 DV. A Druido 8 la taglia c'è ma i dadi vita no (SRD 3.5, Wild Shape)."""
+        att = "Mischia morso +14 (2d8+8)"
+        _, nv = danno(attacco=att, **dict(self.FORMA, tipo="Large animal (forma selvatica: dire bear), Druido 8"))
+        self.assertTrue(nv)
+        viol, nv = danno(attacco=att, **dict(self.FORMA, tipo="Large animal (forma selvatica: dire bear), Druido 12"))
+        self.assertEqual((viol, nv), ([], []))
+
     def test_senza_livello_da_druido_resta_non_verificabile(self):
         _, nv = danno(attacco="Mischia morso +14 (2d6+8)",
                       **dict(self.FORMA, tipo="Large animal (forma selvatica: orso bruno)"))

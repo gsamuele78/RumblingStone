@@ -1353,6 +1353,9 @@ def _forma_selvatica(sb, sistema: str) -> "tuple[str, dict, bool] | None":
     minimo = _LIVELLO_FORMA.get(voce.get("taglia", ""))
     if not liv or minimo is None or int(liv.group(1)) < minimo:
         return None
+    # e i dadi vita dell'animale non superano il livello da druido (SRD 3.5, Wild Shape)
+    if not isinstance(voce.get("dv"), int) or voce["dv"] > int(liv.group(1)):
+        return None
     dove = ((sb.taglia or "") + " " + (sb.tipo or "")).lower()
     taglia = next((en for it, en in _TAGLIE_IT.items() if re.search(rf"\b{it}\b", dove)), None) or next(
         (en for en in _TAGLIE_IT.values() if re.search(rf"\b{en.lower()}\b", dove)), None)
