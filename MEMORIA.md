@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 4: le abilità di 5e (18) e di PF2e (17 di Player Core, 17 legacy, 1… | MS-0534 (provvisoria) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 3: pericoli, malattie e maledizioni di PF2e dall'indice di Archives… | MS-0532 (provvisoria) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-236 (primo lotto): `integrazioni.toml` con schema e… | 🟡 17+ test, 4 ostili; restano i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 e `dm_verifica` dentro `doctor` (R-313) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302, correzione: `tools_manifest` importa `jsonschema` solo dentro `validate`… | 🟢 Prova eseguita, 44 test passano; il nuovo test blocca jsonschema e controlla import e uscita 2 di `validate`. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-301: PyYAML al posto dei due parser YAML a mano (`dmcore/config.py`,… | 🟢 Prova eseguita, 60 test passano. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-300: censimento delle soluzioni nostre contro lo standard della community (24… | 🟡 Censimento in sola lettura; R-305 aggiunge il server MCP con SDK (`scripts/mcp_server_sdk.py`, `scripts/misura_mcp_sdk.py`, job `mcp-sdk` in testing, non blo… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-312: il contratto del plugin. `plugin.toml` ha uno schema JSON, un esempio co… | 🟢 Contratto in piedi. Otto chiavi (nome, versione, descrizione, canale, modulo, capacita, dipendenze_esterne, comandi), ogni comando con riassunto, `scrive`, s… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319 lotto 2: «Critico Potente» diventa «Critico Poderoso» (nome italiano di P… | 🟡 Parziale: restano i prerequisiti PCGen. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 533 voci, l'ultima MS-0533 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 534 voci, l'ultima MS-0534 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
