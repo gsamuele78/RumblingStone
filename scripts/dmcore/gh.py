@@ -19,10 +19,11 @@ class GhError(RuntimeError):
     """`gh api` è uscito con un errore, non c'è `gh`, o non ha risposto in tempo."""
 
 
-def _lancia(cmd: list[str], etichetta: str, token: str | None, timeout: int, input: str | None) -> str:
+def _lancia(cmd: list[str], etichetta: str, token: str | None, timeout: int, input: str | None,
+            cwd: "str | os.PathLike | None" = None) -> str:
     env = {**os.environ, "GH_TOKEN": token} if token else None
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, input=input, env=env)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, input=input, env=env, cwd=cwd)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
     except FileNotFoundError as e:
         raise GhError("gh non è installato") from e
     except subprocess.TimeoutExpired as e:
@@ -51,8 +52,16 @@ def api_args(args: list[str], *, corpo: dict | None = None, token: str | None = 
     return {} if dati is None else dati
 
 
+def esegui(*args: str, ingresso: str | None = None, token: str | None = None,
+           timeout: int = TIMEOUT, cwd: "str | os.PathLike | None" = None) -> str:
+    """`gh <args>` e il suo stdout come testo (per i comandi con `-f`, `-H` o una risposta che
+    non è JSON, come un file in forma grezza). Un guasto è una `GhError`."""
+    return _lancia(["gh", *args], " ".join(args[:2]), token, timeout, ingresso, cwd)
+
+
 def api(percorso: str, *, paginate: bool = False, token: str | None = None,
-        timeout: int = TIMEOUT, input: str | None = None, metodo: str | None = None):
+        timeout: int = TIMEOUT, input: str | None = None, metodo: str | None = None,
+        cwd: "str | os.PathLike | None" = None):
     """Il JSON di `gh api <percorso>`.
 
     `paginate=True` legge tutte le pagine e le unisce in una lista (`--paginate --slurp`,
@@ -66,7 +75,7 @@ def api(percorso: str, *, paginate: bool = False, token: str | None = None,
     if input is not None:
         cmd += ["--input", "-"]
     cmd.append(percorso)
-    dati = _json(_lancia(cmd, percorso, token, timeout, input), percorso)
+    dati = _json(_lancia(cmd, percorso, token, timeout, input, cwd), percorso)
     if paginate and isinstance(dati, list):
         piatta: list = []
         for pagina in dati:
