@@ -106,14 +106,14 @@ nel testo, non nel lavoro. Dal 13/11 sono entrati [ADR-0145](adr/ADR-0145-l-ordi
 ADR-0184 (carattere e fregio), ADR-0188 (tabelle come gli AP) e
 [ADR-0187](adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md)
 (giudice dell'impaginazione, corpo 10,8 pt, box «leggi» in tondo), che decide
-il voto cieco rimasto aperto in I6.
+il voto cieco di I6.
 
 Misura di partenza di oggi, su main `b78e2818`:
 
 | Misura | Esito |
 |---|---|
 | `misura_stampa.py --tutti --check` | verde, 22 booklet sotto i tetti; pagine ARC-07: volume d'arco 322, serata Notte e Alba 165 |
-| `misura_distanza_pagine.py --volume --tutti --check` (testing) | **rosso: 46 misure sotto le soglie, in 11 booklet su 22** |
+| `misura_distanza_pagine.py --volume --tutti --check` (testing) | **rosso: 46 misure sotto le soglie, in 12 booklet su 22** |
 | Delle 46, per misura | S1 introduzioni di capitolo 14 · S2 chiavi del testo sulla mappa 9 · S3 descrizioni vicine alla mappa 10 · S4 appendice sulla regione 12 · S5 ritratto del PNG 1 |
 | Serata Notte e Alba, la stampa del tavolo | 2 sotto soglia: S1 10 capitoli su 17 con introduzione, S3 nome 5% |
 
