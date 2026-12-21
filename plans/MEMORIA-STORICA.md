@@ -6095,3 +6095,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il conto per nome di talenti, incantesimi, mostri e classi del 3.5; i 32 manuali senza voci (le «Eberron» e «Dragonlance» sono dentro etichette d'edizione, quindi non si può dire quali manuali singoli manchino); gli oggetti e le abilità fuori SRD.
 - **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd/misura_35_oltre_srd.py` · `plans/esperimenti/r292-oltre-srd/misura.toml` · `scripts/tests/test_35_oltre_srd.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge. Le pagine dei manuali scaricate stanno in /tmp e non sono nel repo.
+
+### MS-0500 · 2026-12-21 · R-292, dodicesimo lotto: audit di completezza e usabilità dei plugin
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 audit usabilita completezza giocatore dm plugin-regole lettori manifest
+- **Origine:** richiesta di Jfs del 20/12: dopo il lotto 11 un audit completo di giocatore e DM per misurare quanto è davvero utilizzabile, poi coordinarsi col piano per merge e adozione.
+- **Testo:** `audit_usabilita.py` incrocia le 39 capacità del catalogo con i modi dichiarati dai due plugin, con gli strumenti del manifest che le chiedono e con i moduli di `scripts/` che le nominano fra virgolette. Esito: 28 hanno un lettore, 11 no, e le 11 sono `regole.*` aggiunte dal nodo R-292 (la dodicesima, `regole.modelli`, ha già un modulo che la nomina). Per pubblico: giocatore 3 capacità (tutte senza lettore), DM 13 (3 senza), entrambi 15 (5 senza), motore 8 (tutte lette). Sette asimmetrie fra 3.5 e PF1e.
+- **Decisioni:** «usabile» vuol dire raggiungibile da uno strumento o da un modulo, non da una persona che apre un file. Il pubblico di ogni capacità è una tabella nello script e il test boccia una capacità nuova non classificata. Il test non pretende l'uguaglianza riga per riga del file, perché un altro nodo può aggiungere uno strumento: pretende che le capacità senza lettore non superino 11 e che quelle con lettore non scendano sotto 28. Il rimedio è il lotto 13, non una correzione qui.
+- **Verifica:** `pytest scripts/tests/test_audit_usabilita.py` 5 passati; `audit_usabilita.py --check` esce 0; `memoria.py --check`, `memoria_storica.py --check`, `piano_ripresa.py --check` passano; il Bestiario non è toccato.
+- **Questioni aperte:** comando di consultazione per il DM e per il giocatore; riferimenti dalle schede e dai moduli; il conto per nome del 3.5 (clone PCGen in sola lettura, via del coordinatore, lotto a parte dopo il 12); la prova con un giocatore e un DM veri resta a Jfs.
+- **Trovato nel repo:** `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` · `plans/esperimenti/r292-audit-usabilita/AUDIT-USABILITA.md` · `scripts/tests/test_audit_usabilita.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
