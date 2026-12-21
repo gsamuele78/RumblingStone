@@ -1325,6 +1325,43 @@ def _nome_del_titolo(testo: str) -> str:
     return re.split(r"\s*(?:[(\[]|\s[—–-]\s)", primo, maxsplit=1)[0].strip().lower()
 
 
+#: «Large animal (forma selvatica: orso bruno), Druido 10»: la scheda è la forma dell'animale
+_FORMA_SELVATICA = re.compile(r"forma selvatica\s*:\s*([^),;]+)", re.I)
+
+
+#: SRD 3.5, «Druid», Wild Shape: livello da druido minimo per la taglia dell'animale
+_LIVELLO_FORMA = {"Small": 5, "Medium": 5, "Large": 8, "Tiny": 11, "Huge": 15}
+
+
+def _forma_selvatica(sb, sistema: str) -> "tuple[str, dict, bool] | None":
+    """La creatura che il `tipo` dichiara come forma selvatica del druido, o None.
+
+    SRD 3.5, «Druid», Wild Shape: chi la assume prende gli attacchi naturali della forma, e il dado è
+    quello dell'animale. La forma deve essere un nome che la tabella conosce per intero, mai una parte."""
+    from dmcore import creature_base as CB
+    m = _FORMA_SELVATICA.search(sb.tipo or "")
+    if not m:
+        return None
+    nome = m.group(1).strip().lower()
+    chiave = next((k for c, k in CB._nomi(sistema) if nome in (c, c + "s")), None)
+    voce = CB.tabella(sistema).get(chiave) if chiave else None
+    if not voce or voce.get("tipo") != "animal":
+        return None
+    # SRD 3.5, «Druid», Wild Shape: la taglia della forma dipende dal livello da druido; sotto la soglia
+    # (o per una taglia che la tabella qui sotto non ha) la forma non è legale o non si sa: non verificabile
+    liv = re.search(r"\b(?:druido|druid)\s+(\d+)\b", sb.tipo or "", re.I)
+    minimo = _LIVELLO_FORMA.get(voce.get("taglia", ""))
+    if not liv or minimo is None or int(liv.group(1)) < minimo:
+        return None
+    # e i dadi vita dell'animale non superano il livello da druido (SRD 3.5, Wild Shape)
+    if not isinstance(voce.get("dv"), int) or voce["dv"] > int(liv.group(1)):
+        return None
+    dove = ((sb.taglia or "") + " " + (sb.tipo or "")).lower()
+    taglia = next((en for it, en in _TAGLIE_IT.items() if re.search(rf"\b{it}\b", dove)), None) or next(
+        (en for en in _TAGLIE_IT.values() if re.search(rf"\b{en.lower()}\b", dove)), None)
+    return chiave, voce, taglia == voce["taglia"]
+
+
 def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str,
                      dal_titolo: bool = False, col_modello: bool = False) -> "tuple[str, dict, bool] | None":
     """(nome, voce, stessa taglia) della creatura base che la scheda dichiara, o None.
@@ -1873,7 +1910,11 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
             riga = next((n + 1 for n in range(b["riga"] - 1, min(len(righe), b["riga"] + 60))
                          if att.strip()[:40] in righe[n]), b["riga"])
             base = {"file": VT_rel(p), "riga": riga, "verifica": "numeri", "fonte": "srd"}
-            trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis, dal_titolo=True)
+            # la forma selvatica dichiarata nel tipo vince su titolo e fonte: la forma non è la razza,
+            # serve solo ai dadi degli attacchi, e i DV e il GS restano al druido
+            trovata = _forma_selvatica(sb, sis) if len(blocchi) == 1 else None
+            if trovata is None:
+                trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis, dal_titolo=True)
             if trovata is None and len(blocchi) == 1:
                 trovata = _base_col_modello_di_attacchi(p, testo, sb, sis)
             scarti, non = D.giudica(att, mod_for, sb.tipo or "", intorno, scudo, sb.ca_dettaglio or "", sis,
