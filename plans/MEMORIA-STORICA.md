@@ -6176,3 +6176,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_domini_35.py` (5 test, 4 senza cache `RS_SRD_CACHE`), `dm.py sistemi --check`, `test_riferimento_plugin.py`.
 - **Questioni aperte:** i poteri concessi non sono dati; il lettore di `regole.domini` è R-297.
 - **Trovato nel repo:** `sistemi/pf1e/dati/domini.toml` · `plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py`
+
+### MS-0505 · 2026-12-21 · R-300: soluzioni nostre contro standard della community, censimento
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-300
+- **Temi:** standard community custom sostituire mcp pluggy yaml jsonschema gh adr numerazione
+- **Origine:** richiesta di Jfs del 21/12: configurazione, progettazione e adesione dei plugin seguono la prassi della community, e dove c'è un equivalente ben provato si adotta.
+- **Testo:** censiti 24 componenti: 4 da sostituire (due parser YAML a mano, validatore del manifest, accesso a GitHub, mutazioni), il resto da misurare o da tenere con motivo. Rileggendo la storia sono emerse tre scelte già prese che il primo giro non vedeva: ADR-0191 (release-please e changesets scartati), ADR-0137 e MS-0166 (Lychee solo se il DM lo chiede), ADR-0084 e R-282 (`hypothesis`).
+- **Misura:** l'SDK `mcp` 2.4.0 ha 14 dipendenze, fra cui `pydantic` compilato, `starlette`, `uvicorn` e `pyjwt[crypto]` (PyPI, 21/12); ADR-0181 aveva scartato FastAPI per lo stesso motivo. Il pacchetto PyPI `ccusage` è un altro progetto da quello npm.
+- **Decisioni:** tre card a Jfs: caricamento dei plugin (consigliato: tenere l'elenco), server MCP (consigliato: SDK come client di prova), numerazione ADR (consigliato: prima contare le collisioni).
+- **Questioni aperte:** adozione non misurata (pypistats e GitHub non raggiungibili); PEP 751 e specifica delle Agent Skills non lette; la superficie di orchestrazione (circa 8.500 righe) non è stata confrontata con la piattaforma GitHub (R-308). Numeri MS e ADR provvisori: rinumero al via.
+- **Trovato nel repo:** `docs/audit/standard-vs-custom-2026-12-21.md` · `plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md`
+- **Fuori dal repo:** `/mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md`
