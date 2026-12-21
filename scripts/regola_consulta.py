@@ -75,7 +75,11 @@ def main(argv: "list[str] | None" = None) -> int:
                 nomi.setdefault(x.collezione, []).append(x.nome)
             print(json.dumps({**base, "elenco": nomi}, ensure_ascii=False, indent=1))
         else:
-            print(f"{c.breve(completo)} · {sis} · {len(v)} voci\n")
+            per: dict[str, int] = {}
+            for x in v:
+                per[x.collezione] = per.get(x.collezione, 0) + 1
+            dettaglio = (" in " + ", ".join(f"{k} {n}" for k, n in per.items())) if len(per) > 1 else ""
+            print(f"{c.breve(completo)} · {sis} · {len(v)} voci{dettaglio}\n")
             print(c.elenco(v))
         return 0
 
