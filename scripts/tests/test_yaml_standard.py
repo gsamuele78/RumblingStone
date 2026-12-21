@@ -29,6 +29,14 @@ class TestGroupYaml(unittest.TestCase):
         config.write_group(d, "altro")
         self.assertEqual(config.load_group(d), "altro")
 
+    def test_un_nome_che_yaml_leggerebbe_come_altro_tipo_resta_una_stringa(self):
+        # il nome passa la regex di gruppo_nuovo: true, null, 123 e 1e3 non devono cambiare tipo
+        for nome in ("true", "null", "123", "1e3", "no"):
+            with self.subTest(nome=nome):
+                d = Path(tempfile.mkdtemp())
+                config.write_group(d, nome)
+                self.assertEqual(config.load_group(d), nome)
+
     def test_senza_file_e_none(self):
         self.assertIsNone(config.load_group(Path(tempfile.mkdtemp())))
 
