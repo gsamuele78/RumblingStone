@@ -30,8 +30,7 @@ mostra la forma e basta.
 Ogni comando ha `riassunto`, `scrive` (booleano), `ingresso` e `uscita`.
 `ingresso` è uno schema con `type = "object"`; `uscita` è uno schema con `type`
 fra `object`, `array` e `string`. `scrive = true` vuol dire che il comando
-scrive file: l'esecutore lo rifiuterà in sola lettura quando R-314 applicherà
-la dichiarazione. Una chiave che lo
+scrive file: `dm.py --sola-lettura` lo rifiuta (sezione «I permessi di scrittura»). Una chiave che lo
 schema non conosce è un errore.
 
 ## Come si prova, in locale
@@ -71,3 +70,23 @@ commento che la spiega.
 `minProperties`, `propertyNames`). Lo scrive il repo, e non `jsonschema`,
 perché serve la riga del difetto in un file TOML; un test confronta l'esito
 con `jsonschema` quando è installato.
+
+## I permessi di scrittura (R-314)
+
+Ogni comando dichiara se scrive. Per i sottocomandi di `dm.py` la dichiarazione
+è la tabella `SCRIVE_COMANDI` in `scripts/dmcore/permessi.py`: `True` vuol dire
+che almeno un modo del comando scrive file, `False` che nessun modo scrive.
+Nel dubbio è `True`, perché un falso `True` costa un comando rifiutato in sola
+lettura e un falso `False` costa canone scritto di nascosto. Oggi dichiarano di
+non scrivere `doctor`, `plugin`, `regola`, `registro` e `sistemi`.
+
+- **Si applica**: `python3 scripts/dm.py --sola-lettura <sottocomando>` esce 2 e
+  dice perché se il sottocomando scrive o non dichiara se scrive. Il flag vale
+  anche messo dopo il sottocomando e abbreviato (`--sola`).
+- **Si prova**: `test_permessi_plugin.py` fotografa i file prima e dopo, lancia
+  i comandi che dichiarano di non scrivere e fa fallire il test se uno tocca un
+  file. Un comando di un plugin che dichiara `scrive = false` entra nella stessa
+  prova quando R-316 la estenderà ai plugin.
+- **Non si vede**: una scrittura fuori dal repo, un file che git ignora, un modo del comando che il test
+  non lancia, e una scrittura che lascia il file uguale. Per questo la prova gira
+  solo sui comandi dichiarati `False` e con gli argomenti che il test sceglie.
