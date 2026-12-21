@@ -6244,7 +6244,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** banco `cattura_uscite_tool.py` «uguali» su 174 tool; `test_mcp_server.py` 33 passati prima e dopo, con tre chiamate a `esegui` adattate a `a_mcp(esegui(...))`; confronto fra il codice vecchio di main e il nuovo sul manifest di oggi: 175 tool, 0 differenze; `test_esecutore.py` 13 test passati (20 casi con le sottoprove, in unittest come esige il cancello dei due corridori), con un campione che confronta l esecutore col lancio a mano; la foto porta l'impronta della voce di manifest di ogni tool, e due voci cambiate su main dopo la foto (`misura_stampa`, `milestone_pr` nuovo) non si confrontano; `tools_manifest.py --check` verde.
 - **Questioni aperte:** la misura ha provato solo i tool senza argomenti obbligatori (159 tool di sola lettura): quelli con argomenti obbligatori non sono misurati; la foto pesa circa 370 KB.
 
-### MS-0510 · 2026-12-21 · ADR-0193: dm.py a plugin, con registro unico, accensione da file e verificatore per plugin
+### MS-0510 · 2026-12-21 · R-292 lotto 18: l'indice dei manuali 3.5 letto intero, e il conto per nome è raggiungibile
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 oltre srd manuali arkalseif paginazione rilievo codex 988
+- **Origine:** rilievo P1 di Codex sulla #988: gli indici con più di 20 voci erano letti a una pagina sola.
+- **Testo:** `index.html?page=N` del sito ignora il parametro, ma `index.html%3Fpage=N` rende la pagina N. L'indice dei manuali ha 91 voci, non 62 (Core 3, Supplementals 49 in tre pagine, Eberron 19, Forgotten Realms 19, Dragonlance 1): 47 hanno dati nel repo (prima 30 su 62), 44 no. Lo script legge `<edizione>.p2.html`, `.p3.html` secondo i link di paginazione e si ferma se una pagina manca.
+- **Decisioni:** la frase «le liste per nome danno solo 20 nomi, il conto per nome non è misurabile» era falsa e sta corretta nel piano e nello script. Le liste per nome (talenti: 182 pagine) si leggono allo stesso modo: il motivo «non misurabile da qui» cade; il criterio «incantesimi e mostri per nome» del piano resta aperto, e la sua nota «non verificabile» riguarda solo i mostri di PCGen (lotto 15), non la paginazione.
+- **Verifica:** `test_35_oltre_srd.py` (6 test, 1 con cache `RS_ARK_CACHE`; il nuovo prova la lettura di tutte le pagine e l'errore se ne manca una).
+- **Questioni aperte:** il conto per nome del 3.5 oltre l'SRD, lettura delle liste paginate (solo nomi e numeri, ADR-0126).
+- **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd/misura_35_oltre_srd.py` · `plans/esperimenti/r292-oltre-srd/misura.toml`
+
+### MS-0512 · 2026-12-21 · ADR-0193: dm.py a plugin, con registro unico, accensione da file e verificatore per plugin
 
 - **Data:** 2026-12-21
 - **PR:** —
