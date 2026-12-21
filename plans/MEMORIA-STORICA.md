@@ -6386,3 +6386,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il registro si deriva, non si scrive a mano, finché i plugin non hanno il loro `plugin.toml` (R-312); un comando senza `scrive` dichiarato è un avviso e non un errore, perché i permessi li chiude R-314; lo schema di uscita dei tool è la busta versione 1 di R-235.
 - **Verifica:** `dm.py registro --check` esce 0; 18 test in `test_registro.py` (3 ostili: voce doppia, senza schema, `scrive` non booleano); banco `cattura_uscite_tool.py` «uguali», con `dm` cambiato dopo la foto e dichiarato; copertura di `registro.py` 96%.
 - **Questioni aperte:** i 23 comandi di `dm.py` restano con `scrive` ignoto fino a R-314; gli schemi dei comandi vengono da argparse e descrivono i tipi semplici, non i vincoli fra argomenti.
+
+### MS-0521 · 2026-12-21 · R-320: l'estrattore delle condizioni PF2e non scrive liste monche
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 pf2e condizioni estrattore archives of nethys fonti attese codex
+- **Origine:** rilievo P2 di Codex sulla #1010: se l'indice di Archives of Nethys perde o rinomina «Core Rulebook» o la fonte d'avventura, la guardia sulle sole fonti nuove passava e `--scrivi` sovrascriveva i dati con una lista legacy vuota o un conto mancante. Numero provvisorio, si rinumera al merge.
+- **Testo:** `nomi_pf2e` ora pretende tutte le fonti attese (Player Core, Core Rulebook, Kingmaker Adventure Path) e si ferma con un messaggio che nomina quella che manca; accetta un elenco di voci, così si prova senza rete. Il test copre la tolta di ciascun gruppo e una fonte mai vista.
+- **Decisioni:** la correzione è una PR a parte, piccola, perché la #1010 aveva già la conferma della testa; Jfs (21/12 17:10) ha chiesto «una PR piccola» per il problema segnalato.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py` (4 passati); `RS_PROVA_CACHE=<cartella> python3 plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py --check` (esce 0).
+- **Questioni aperte:** la PR dipende dalla #1010 finché non entra.
+- **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `scripts/tests/test_prova_nuovi_sistemi.py`

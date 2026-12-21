@@ -51,18 +51,22 @@ def voci_pf2e() -> list[dict]:
     return [h["_source"] for h in r["hits"]]
 
 
-def nomi_pf2e() -> dict[str, list[str]]:
+FONTI_ATTESE = {"Player Core", "Core Rulebook"} | FONTI_AVVENTURA
+
+
+def nomi_pf2e(voci: list[dict] | None = None) -> dict[str, list[str]]:
     """Due liste di nomi (Player Core attuali, solo legacy) e il conto per fonte delle condizioni d'avventura."""
-    per = {}
-    for v in voci_pf2e():
+    per: dict[str, set[str]] = {}
+    for v in (voci if voci is not None else voci_pf2e()):
         fonti = v.get("source") or []
         for f in ([fonti] if isinstance(fonti, str) else fonti):
             per.setdefault(f, set()).add(v["name"].strip())
     nuove = set(per) - {"Player Core", "Core Rulebook"} - FONTI_AVVENTURA
     if nuove:  # una fonte mai vista non finisce in silenzio fra le condizioni d'avventura
         raise SystemExit(f"fonti PF2e nuove da classificare: {sorted(nuove)}")
-    if not per.get("Player Core"):
-        raise SystemExit("indice PF2e: nessuna condizione di Player Core, la fonte è cambiata")
+    perse = FONTI_ATTESE - set(per)
+    if perse:  # un gruppo che sparisce o cambia nome darebbe liste vuote o conti mancanti, e `--scrivi` li scriverebbe
+        raise SystemExit(f"indice PF2e: mancano le fonti attese {sorted(perse)}, la fonte è cambiata")
     attuali = per["Player Core"]
     legacy = per.get("Core Rulebook", set()) - attuali
     avventura = {f: len(n - attuali - legacy) for f, n in sorted(per.items()) if f not in ("Player Core", "Core Rulebook")}
