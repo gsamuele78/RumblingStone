@@ -6080,3 +6080,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** abilità dei libri oltre il Core Rulebook; gli esiti in prosa di successo e fallimento; nessuno strumento legge ancora la capacità.
 - **Trovato nel repo:** `sistemi/dnd35/dati/abilita_usi.toml` · `sistemi/pf1e/dati/abilita_usi.toml` · `plans/esperimenti/r292-abilita-usi/estrai_abilita_usi.py` · `scripts/tests/test_abilita_usi.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0499 · 2026-12-21 · R-292, undicesimo lotto: il 3.5 oltre l'SRD, misurato per manuale
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 oltre-srd 3-5 manuali dndtools arkalseif copertura misura lato-dm
+- **Origine:** richiesta di Jfs del 20/12: considerare per il 3.5 tutto ciò che manca oltre l'SRD, sui siti esterni.
+- **Testo:** prova di raggiungibilità dal container il 21/12/2026: realmshelps.net 200 (solo Forgotten Realms, nessuna lista per categoria), dnd.arkalseif.info 200, d20pfsrd.com 200 (PF1e), srd.dndtools.org, d20srd.org, dungeons.fandom.com e rpgcrossing.com 403, 5e.tools bloccato. L'indice di arkalseif è una copia statica che ignora `?page=N` (le liste per nome danno 20 righe, anche per singolo manuale), quindi il conto per nome non è possibile. Si misura il livello dei manuali: 62 manuali (Core 3, Supplementals 20, Eberron 19, Forgotten Realms 19, Dragonlance 1) contro il campo `libro` di `talenti_manuali.toml` e `classi_manuali.toml`: 30 manuali hanno voci (1.357, più 140 con l'etichetta d'edizione di Eberron e Dragonlance), 32 no.
+- **Decisioni:** nessuna capacità nuova e nessun dato di gioco copiato: `misura.toml` ha solo conti e titoli dei manuali. Il conto per nome resta un criterio aperto e non verificabile da qui; la strada è il clone dei dati PCGen (già usato il 12/11 per talenti, classi e incantesimi), che è un altro repository e quindi fuori dal perimetro di questa sessione senza il via del coordinatore. La percentuale del nodo non sale per questo.
+- **Verifica:** `pytest scripts/tests/test_35_oltre_srd.py` 5 passati con le pagine in cache, 4 senza; `misura_35_oltre_srd.py --check` esce 0; `memoria.py --check`, `memoria_storica.py --check`, `piano_ripresa.py --check` passano; il Bestiario non è toccato.
+- **Questioni aperte:** il conto per nome di talenti, incantesimi, mostri e classi del 3.5; i 32 manuali senza voci (le «Eberron» e «Dragonlance» sono dentro etichette d'edizione, quindi non si può dire quali manuali singoli manchino); gli oggetti e le abilità fuori SRD.
+- **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd/misura_35_oltre_srd.py` · `plans/esperimenti/r292-oltre-srd/misura.toml` · `scripts/tests/test_35_oltre_srd.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge. Le pagine dei manuali scaricate stanno in /tmp e non sono nel repo.
