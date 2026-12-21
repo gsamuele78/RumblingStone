@@ -7,14 +7,11 @@ resta solo se una misura lo boccia, con il motivo nell'ADR e le fonti citate).
 
 ## 0. Cosa mi manca e cosa ho assunto
 
-**Mancava** (e perciò sta tra i limiti, non tra i fatti):
-- `peps.python.org` e `agentskills.io` non sono raggiungibili da questa sessione: PEP 751 (lockfile) e la
-  specifica delle Agent Skills non sono state lette direttamente. Per le skill uso solo ciò che riporta una
-  ricerca web; per il lockfile non cito la PEP.
-- GitHub fuori dal repo è chiuso (403): stelle, ultimi commit e issue dei progetti candidati **non** sono letti.
-  Come misura di manutenzione ho PyPI (data della prima e dell'ultima versione, numero di rilasci, licenza,
-  dipendenze). Il numero di scaricamenti (`pypistats.org`) non è raggiungibile: **l'adozione non è misurata**, la
-  desumo solo da chi li usa quando una fonte letta lo dice.
+**Mancava, e ora c'è.** Jfs ha allargato la rete il 21/12 (pypistats.org, agentskills.io, peps.python.org) e le tre fonti sono state lette lo stesso giorno: scaricamenti degli ultimi 30 giorni (§2-bis), PEP 751 e la specifica delle Agent Skills.
+
+**Resta fuori** (e perciò sta tra i limiti, non tra i fatti):
+- GitHub fuori dal repo è chiuso (403): stelle, ultimi commit e issue dei progetti candidati **non** sono letti. Come misura di manutenzione ho PyPI (data della prima e dell'ultima versione, numero di rilasci, licenza, dipendenze).
+- Gli scaricamenti includono CI, specchi e dipendenze transitive: dicono che un pacchetto è diffuso, non che qualcuno lo sceglie. `jsonschema` e `pluggy` hanno cifre alte anche perché li porta `pytest`, `mcp` o altri.
 - Non ho eseguito esperimenti di sostituzione: tutte le colonne «costo» e «rischio» sono stime dal codice letto.
 
 **Ho assunto** che: il DM esegue gli strumenti offline con un bundle di wheel (ADR-0037, ADR-0116,
@@ -59,9 +56,9 @@ verificabile). «Righe» è il conto del file oggi.
 | 7 | `gate_locale.py` (183) | Legge i `run:` del job `validate` di `ci.yml` e li esegue in locale | `act` (esegue i workflow in locale, richiede Docker) o i soli hook di `pre-commit` | medio · medio | **TENERE**: legge il file vero della CI, quindi non si scosta (ADR-0143, misura: 7 rossi su 12 presi in 45 s). L'esecutore è già `pre-commit` |
 | 8 | `validate_docs.py` (970) | Verifica che i percorsi citati nei documenti esistano, i numeri degli ADR, gli alberi | `lychee` (verifica i link, anche file locali con `--offline`; fonte: pagina del progetto letta in ricerca). Binario Rust, non su PyPI | medio · medio | **TENERE, già deciso**: Jfs ha stabilito che Lychee entra «solo se il DM la chiede» (ADR-0137 e MS-0166). Il resto di `validate_docs` (ADR, alberi) non ha equivalente |
 | 9 | ADR: numerazione e prenotazione (`adr-prenotati.json`, `--prossimo-adr`) | Numeri progressivi con prenotazione a mano; MS-0401 registra ADR-0180 preso da due rami | MADR e adr-tools usano numeri progressivi; **log4brains** ha cambiato il nome file in `YYYYMMDD-nome` «per evitare i conflitti nei merge di Git» (fonte letta) | alto se si rinumera il passato (185 file citati ovunque), basso solo per i nuovi | **MISURARE**: contare le collisioni vere nel log; l'opzione «data per i nuovi ADR» è una scelta vera, card |
-| 10 | `requirements*.txt` con `>=`, `LIBRERIE.toml`, `bundle_offline.py` (159) | Pin a soglia, sha256 delle librerie portate dentro, bundle di wheel | `uv` è già in CI (0.14.0 su PyPI; la CI è fissata a 0.11.32); lockfile con hash | medio · basso | **MISURARE**: `uv pip compile --generate-hashes` contro il bundle attuale. PEP 751 **non letta** |
+| 10 | `requirements*.txt` con `>=`, `LIBRERIE.toml`, `bundle_offline.py` (159) | Pin a soglia, sha256 delle librerie portate dentro, bundle di wheel | `uv` è già in CI (0.14.0 su PyPI; la CI è fissata a 0.11.32); lockfile con hash | medio · basso | **MISURARE**: lo standard dei lockfile è `pylock.toml` della PEP 751 (letta il 21/12: il file deve chiamarsi `pylock.toml` o `pylock.<nome>.toml`, formato TOML, hash dei file con almeno un algoritmo sicuro, sha256 consigliato; cita fra gli ispiratori PDM, Poetry e uv). Da provare: `uv` che lo produce, contro il bundle attuale |
 | 11 | Test dei parser e delle formule | Mutazioni «per convenzione» e test su input fissi; PRATICHE ammette il buco «proprietà e fuzz sui parser: 3 file su 87» | `mutmut` (PyPI: BSD-3, 3.10.0, 2026-12-02) per le mutazioni; `hypothesis` (MPL-2.0, 6.177.1, 2026-12-17) per le proprietà | basso · basso (solo sviluppo) | **SOSTITUIRE** le mutazioni a mano con `mutmut` su formule e parser. `hypothesis` **ha già un nodo**: R-282 (e ADR-0084 lo aveva misurato per le mappe: stessi 3 mutanti su 4 di un generatore a seme fisso, quindi fuori lì): non lo duplico |
-| 12 | `validate_skills.py` e `build/sync/compress_skills` | Controllo delle skill contro il formato Agent Skills | `skills-ref` (PyPI 0.1.1, Apache-2.0, **2 rilasci in tutto**, gennaio 2026). La ricerca dice che la specifica lo propone come validatore, e un porting lo definisce «reference implementation meant for demonstration and tooling» | basso · basso | **MISURARE**: aggiungerlo come controllo in più, non bloccante. Non sostituisce: il nostro valida anche i `references/` e il canone |
+| 12 | `validate_skills.py` e `build/sync/compress_skills` | Controllo delle skill contro il formato Agent Skills | `skills-ref` (PyPI 0.1.1, Apache-2.0, **2 rilasci in tutto**, gennaio 2026). La ricerca dice che la specifica lo propone come validatore, e un porting lo definisce «reference implementation meant for demonstration and tooling» | basso · basso | **MISURARE**: aggiungerlo come controllo in più, non bloccante. La specifica (letta il 21/12) chiede `name` (≤64, minuscole, numeri e trattini) e `description` (≤1024), più `license`, `compatibility` (≤500), `metadata`, `allowed-tools`, e le cartelle `scripts/`, `references/`, `assets/`; `skills-ref validate` controlla frontmatter e nomi. Non sostituisce: il nostro valida anche i `references/` e il canone. Da misurare: se il nostro tetto di `compatibility` e i campi opzionali coincidono |
 | 13 | `kaggle_attesa.py` (397), `gpu_orchestra.py` (766), `comfyui_batch.py`, `distribuzione_allinea.py`: attese e ripetizioni | `time.sleep` e backoff scritti in ciascuno | `tenacity` (PyPI: Apache-2.0, 9.2.1, ultima 2026-10-07); `backoff` è fermo dal 2022 | basso · basso | **TENERE** `kaggle_attesa` (l'intervallo viene dai tempi misurati, non da un backoff); **MISURARE** il resto: sono pochi `sleep` |
 | 14 | `contatore_token.py` (933) | Consumo e finestre a partire dagli istantanee di `get_session` e dall'evento `rate_limit_event` | `ccusage` (npm): legge solo i JSONL locali di Claude Code (ricerca web) | n/d | **TENERE**: l'ingresso è diverso (il coordinatore non ha i log locali dei thread). Il pacchetto PyPI di nome `ccusage` è un altro progetto: non è questo |
 | 15 | `memoria_storica.py` (489), `memoria_custode.py` (1.151), `memoria_coda.py` (241), `memoria.py` | Memoria del progetto a tre livelli, con cancello di merge | Nessuno standard: è la memoria del lavoro con l'IA, specifica del progetto | n/d | **TENERE** la struttura. **MISURARE** solo la ricerca per parole, che può usare `bm25s` (già nei requisiti) o SQLite FTS5 |
@@ -74,6 +71,28 @@ verificabile). «Righe» è il conto del file oggi.
 | 22 | `ambiente.py` (445), `binari.py` (628), `avvia_languagetool.sh` | Installazione con registro e rollback | Il dev container o `uv`; ADR-0113 provò `mise` e fu superata da PyPI | medio · medio | **MISURARE** soltanto se un thread ne ha bisogno: nessun difetto misurato oggi |
 | 23 | `.claude/settings.json` e hook | Hook di Claude Code (PreToolUse, Stop, …) | È il meccanismo ufficiale | n/d | **TENERE** |
 | 24 | Dependabot e i 12 workflow | Aggiornamenti e CI | Dependabot è lo standard di GitHub | n/d | **TENERE** |
+
+## 2-bis. Adozione: scaricamenti da PyPI negli ultimi 30 giorni (pypistats.org, 21/12/2026)
+
+| Pacchetto | Scaricamenti | Nota |
+|---|---|---|
+| pyyaml | 1.455 miliardi | già nei requisiti |
+| pluggy | 1.349 miliardi | lo porta anche pytest |
+| click | 1.148 miliardi | contro `typer` 324 milioni |
+| jsonschema | 748 milioni | 5,6 volte `fastjsonschema` (133 milioni); lo porta anche `mcp` |
+| tenacity | 433 milioni | |
+| mcp | 389 milioni | SDK ufficiale |
+| networkx | 310 milioni | |
+| pre-commit | 153 milioni | |
+| hypothesis | 83,7 milioni | |
+| simpleeval | 12,6 milioni | già portato dentro il repo |
+| mutmut | 10,5 milioni | |
+| bm25s | 1,85 milioni | già nei requisiti |
+| python-semantic-release | 1,85 milioni | |
+| skills-ref | 0,50 milioni | 2 rilasci in tutto: giovane |
+| git-cliff | 0,42 milioni | |
+
+Letture: `mutmut` ha un'adozione un ordine di grandezza sotto `hypothesis` ma è lo strumento più usato per le mutazioni in Python fra quelli provati qui. Per il validatore di schema `jsonschema` è molto più diffuso di `fastjsonschema`, ma ADR-0112 I2 ha scelto il secondo con una misura (492 difetti su 503, binario non necessario): la regola chiede di battere lo standard con una misura, e quella c'è. Si tiene `fastjsonschema`.
 
 ## 3. Come leggere la classifica
 
@@ -134,6 +153,7 @@ sul main può averne di nuovi (R-299 è della #998). Le catene sono quelle di `G
 
 ## 7. Fonti lette
 
+- pypistats.org (API `recent`), PEP 751 (`peps.python.org/pep-0751`) e la specifica Agent Skills (`agentskills.io/specification`), tutte e tre lette il 21/12/2026 dopo che Jfs ha aperto i tre host.
 - PyPI JSON API del 21/12/2026 (versione, date, licenza, dipendenze) per: mcp, pluggy, pyyaml, ruamel.yaml,
   python-frontmatter, jsonschema, fastjsonschema, tenacity, backoff, click, typer, python-semantic-release,
   git-cliff, pre-commit, hypothesis, mutmut, cosmic-ray, pygithub, kaggle, kagglehub, skypilot, networkx,

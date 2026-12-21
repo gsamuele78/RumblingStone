@@ -23,11 +23,11 @@ Il repo ha circa 85.500 righe in `scripts/`, 10.500 in `dmcore` e 167 script con
 2. Quattro sostituzioni sono proposte subito: PyYAML al posto dei due parser (R-301), lo schema vero per il manifest (R-302), un solo helper per GitHub (R-303), `mutmut` per le mutazioni (R-304).
 3. Un'adozione che aggiunge una dipendenza compilata o un binario va a Jfs su card: l'SDK MCP porta `pydantic` e altri tredici pacchetti, e ADR-0181 aveva già scartato FastAPI per lo stesso motivo.
 4. Prima di ogni nodo si cerca con `memoria_storica.py` una decisione più recente: il primo giro di questo censimento non aveva visto ADR-0191, ADR-0137 e ADR-0084, e le righe corrispondenti sono state corrette.
-5. Ogni ADR di sostituzione cita le pagine lette con la data. Dove una fonte non è raggiungibile lo dice: PEP 751 e la specifica delle Agent Skills non sono state lette.
+5. Ogni ADR di sostituzione cita le pagine lette con la data. Dove una fonte non è raggiungibile lo dice. Il 21/12, dopo l'apertura dei tre host da parte di Jfs, sono state lette PEP 751, la specifica delle Agent Skills e gli scaricamenti di pypistats.
 
 ## Le conseguenze
 
 - La parte più grande del codice proprio (orchestrazione, memoria, mappe, booklet, circa 8.500 righe solo per piano e sveglia) non ha un equivalente della community. Il nodo R-308 la guarda funzione per funzione, ma non garantisco una sostituzione.
 - Le quattro sostituzioni toccano meno di 700 righe. Il guadagno è nella qualità dei parser e dei validatori, non nel volume.
-- L'adozione non è misurata: PyPI dà date e rilasci, non scaricamenti, e GitHub non era leggibile. Lo dice il rapporto.
+- L'adozione è misurata con gli scaricamenti degli ultimi 30 giorni, che includono CI e dipendenze transitive; GitHub esterno non è leggibile, quindi stelle e ultimi commit mancano. Lo dice il rapporto.
 - Tre scelte aspettano Jfs: plugin (elenco o entry point), server MCP (SDK come server o come client di prova), numerazione degli ADR. I nodi R-309, R-305 e R-310 restano `[!]` fino alla risposta.
