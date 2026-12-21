@@ -38,6 +38,8 @@ skill = ["pathfinder-1e-srd"]
 "regole.archetipi" = { dati = ["sistemi/pf1e/dati/archetipi.toml"], nota = "PRD PF1e, class_archetype di tutti i libri (323 archetipi, 1800 capacità); generato da estrai_opzioni_classe.py; R-292 lotto 7" }
 "regole.tratti" = { dati = ["sistemi/pf1e/dati/tratti.toml"], nota = "PRD PF1e, trait di Advanced Player's Guide e Ultimate Campaign (298 tratti, 216 con bonus); generato da estrai_opzioni_classe.py; R-292 lotto 7" }
 "regole.domini" = { dati = ["sistemi/pf1e/dati/domini.toml"], nota = "PRD PF1e, 33 domini del chierico, 66 sottodomini e 13 domini del druido; generato da estrai_opzioni_classe.py; R-292 lotto 7" }
+"regole.epico" = { non_supportato = "il livello epico è del 3.5: il PF1e ha il mitico, in regole.mitico" }
+"regole.mitico" = { dati = ["sistemi/pf1e/dati/incantesimi_mitici.toml"], nota = "PRD PF1e, mythic_spell_details di Mythic Adventures (276 versioni mitiche); generato da estrai_mitico_epico.py; R-292 lotto 8" }
 "fonti.regole" = { dati = ["sistemi/pf1e/dati/fonti.toml"], nota = "F1 di ADR-0112: repo, commit, licenza e sha256 delle fonti scaricate; li legge riscontro_srd.py" }
 "pe.soglie" = { dati = ["sistemi/pf1e/dati/pe.toml"], nota = "tre tracce; la scelta è opzioni.pf1e.traccia_pe" }
 "tesoro.per_livello" = { dati = ["sistemi/pf1e/dati/tesoro.toml"], nota = "mo per incontro per APL a tre velocità; la scelta è opzioni.pf1e.velocita_tesoro" }

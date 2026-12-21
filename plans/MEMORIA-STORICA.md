@@ -6035,3 +6035,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `sistemi/pf1e/dati/archetipi.toml` · `sistemi/pf1e/dati/tratti.toml` · `sistemi/pf1e/dati/domini.toml` · `plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py` · `scripts/tests/test_opzioni_classe_pf1e.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
 
+### MS-0496 · 2026-12-21 · R-292, ottavo lotto: il livello epico del 3.5 e gli incantesimi mitici di PF1e
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 epico mitico incantesimi-epici classi-epiche srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: incantesimi epici circa 3 su circa 46, classi epiche 0 su 11, incantesimi mitici 0 su 268.
+- **Testo:** due capacità nuove. `regole.epico` (3.5, `epico.toml`): 46 incantesimi epici con CD di Spellcraft, costo di sviluppo (mo, giorni, PE), semi con la loro CD, variazioni di CD dei fattori e moltiplicatori («permanent, x5 DC»); 24 semi; 15 classi epiche (le 11 base e le 4 psioniche) con dado vita, punti abilità, ogni quanti livelli arriva il talento bonus e il primo livello, la lista dei talenti bonus e la tabella dal 21 al 30. `regole.mitico` (PF1e, `incantesimi_mitici.toml`): le 276 versioni mitiche di Mythic Adventures con i moltiplicatori di tier che il testo cita (71 voci) e gli usi di potere mitico in più (4 voci).
+- **Decisioni:** l'audit contava 268 mitici e 11 classi epiche: le sezioni nel PRD sono 276 (268 `mythic_spell`, 7 `spell` e 1 voce di intestazione) e le classi epiche con le psioniche sono 15, e sono tutte entrate. Gli incantesimi epici sono 46, i rituali 4. I fattori di sviluppo restano come variazioni di CD, senza il testo. Per i mitici non si copiano i bonus dentro la prosa (+2 e simili): sono effetto, non regola numerica a tabella.
+- **Verifica:** `pytest scripts/tests/test_mitico_epico.py` 7 passati con le cache; `estrai_mitico_epico.py --check` esce 0; `sistemi.py --check`, `test_riferimento_plugin`, `test_sistemi*` (con `regole.epico` aggiunta alle capacità del PF1e dichiarate non supportate) e `copertura_ci.py --check` passano; il Bestiario non è toccato.
+- **Questioni aperte:** classi di prestigio epiche, mostri e oggetti epici del 3.5; il livello epico del PF1e e le creature mitiche; nessuno strumento legge ancora le due capacità.
+- **Trovato nel repo:** `sistemi/dnd35/dati/epico.toml` · `sistemi/pf1e/dati/incantesimi_mitici.toml` · `plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py` · `scripts/tests/test_mitico_epico.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
