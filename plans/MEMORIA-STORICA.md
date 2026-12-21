@@ -6346,3 +6346,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Limiti noti** (il lettore della forma selvatica non li verifica): il livello minimo del druido per la taglia della forma (Large dall'8°, Huge dal 15°, SRD 3.5 «Druid»); la Forza della forma, che non si confronta con quella della scheda; Improved Natural Attack, che alza il dado dell'attacco naturale; gli usi giornalieri della forma selvatica. Il lettore controlla solo che l'animale sia nella tabella, che la taglia coincida e che il dado sia quello dell'animale.
 - **Questioni aperte:** per scendere ancora servono dati nuovi con fonte legale (dadi degli attacchi di Myconid Guard e Abishai azzurro, GS delle razze fuori SRD) o un conto dei modelli avanzati; ogni voce va decisa con Jfs su card. I PG (`PG/schede`) restano fuori dai lettori.
 - **Trovato nel repo:** `scripts/verifica_scheda.py` · `scripts/tests/test_danno_naturale.py` · `sistemi/dnd35/dati/gs.toml` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+### MS-0518 · 2026-12-21 · R-319 lotto 2: un talento con nome italiano abbinato alla fonte, tre no
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-319
+- **Temi:** r-319 talenti nomi italiani lessico mephit critico poderoso verifica scheda
+- **Origine:** scelta di Jfs del 21/12 su card: abbinare i quattro talenti con nome italiano al nome inglese solo se la fonte italiana ufficiale lo conferma. Numero provvisorio, si rinumera al merge.
+- **Testo:** il lessico del Mephit (`scripts/lessico_it_35.tsv`) traduce Power Critical con «Critico Poderoso». La scheda dell'hobgoblin veterano scriveva «Critico Potente»: rinominata, e la scheda ora ha 0 violazioni e 0 righe non verificabili. Gli altri tre nomi (Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) non compaiono nel lessico né nella pagina indice del 5° Clone, e la ricerca sul web non ha dato fonti: restano non verificabili.
+- **Decisioni:** nessun abbinamento a memoria. Per i tre nomi serve una fonte italiana (l'indice di un manuale cartaceo di Jfs, o la scheda del 5° Clone per talento).
+- **Verifica:** `python3 scripts/verifica_scheda.py Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md` (0 violazioni, 0 non verificabili); `python3 scripts/validate_bestiario.py` (194 statblock validi); `python3 scripts/impronta_creature.py --scrivi`.
+- **Questioni aperte:** tre nomi senza fonte italiana (Avarthel e Bothor Malvur).
+- **Trovato nel repo:** `Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md` · `scripts/lessico_it_35.tsv` · `scripts/tests/fixtures/impronta-creature.json`
