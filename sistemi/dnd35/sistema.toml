@@ -40,6 +40,7 @@ skill = ["dnd-35-srd", "dnd-35-rules", "npc-villain-boosting"]
 "regole.domini" = { non_supportato = "i 22 domini dell'SRD 3.5 non hanno ancora un file di dati: il lotto 7 di R-292 è del PF1e e il 3.5 resta lavoro aperto" }
 "regole.epico" = { dati = ["sistemi/dnd35/dati/epico.toml"], nota = "SRD 3.5, Epic Spells e Epic Class Progressions (46 incantesimi, 24 semi, 15 classi); generato da estrai_mitico_epico.py; R-292 lotto 8" }
 "regole.mitico" = { non_supportato = "il mitico è di PF1e (Mythic Adventures): il 3.5 ha il livello epico, in regole.epico" }
+"regole.tabelle_gioco" = { dati = ["sistemi/dnd35/dati/regole_gioco.toml"], nota = "SRD 3.5, Combat I e II, Carrying Movement and Exploration, Magic Overview (25 tabelle); generato da estrai_regole_gioco.py; R-292 lotto 9" }
 "fonti.regole" = { dati = ["sistemi/dnd35/dati/fonti.toml"], nota = "F1 di ADR-0112: repo, commit, licenza e sha256 delle fonti scaricate; li legge riscontro_srd.py" }
 "pe.soglie" = { dati = ["sistemi/dnd35/dati/pe.toml"] }
 "tesoro.per_livello" = { dati = ["scripts/loot_tables.yaml", "scripts/magic_items_srd.yaml"] }
