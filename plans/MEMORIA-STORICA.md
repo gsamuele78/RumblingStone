@@ -6218,7 +6218,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il lettore è R-297; i sistemi minimi dnd5e e pf2e (#995) vanno aggiornati con la nuova capacità; 25 voci senza punti ferita e 5 senza GS.
 - **Trovato nel repo:** `plans/esperimenti/regole-senza-omissioni-2026-11-12/estrai_creature_base.py` · `sistemi/pf1e/dati/creature_base.toml`
 
-### MS-0508 · 2026-12-20 · R-235, la porta del motore: l'esecutore esce dal server MCP e parla una busta JSON
+### MS-0508 · 2026-12-21 · R-298: la prova della guida con due sistemi minimi
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-298
+- **Temi:** r-298 prova guida dnd5e pf2e licenze siti sistemi-minimi
+- **Origine:** Jfs deve giudicare la guida (21/12) e ha chiesto di provarla con 5e e PF2e e di verificare i siti di riferimento.
+- **Testo:** siti verificati il 21/12 dopo che Jfs ha consentito cinque host: SRD 5.2.1 in PDF su media.dndbeyond.com (CC-BY-4.0, attribuzione obbligatoria con il testo del PDF), dndbeyond.com/srd, dnd5eapi.co (SRD 5.1, MIT sul codice e OGL 1.0a sul contenuto secondo il suo README), Archives of Nethys su 2e.aonprd.com (la pagina Licenses mostra il testo dell'OGL 1.0a e la Paizo Community Use Policy: usa marchi e diritti di Paizo, non può far pagare l'accesso, non è approvato da Paizo; nessuna menzione dell'ORC nella pagina). Costruiti `sistemi/dnd5e` e `sistemi/pf2e`, spenti, con la sola capacità `regole.condizioni` (15 e 57 nomi) e le altre 38 `non_supportato`; `dm.py sistemi --check` passa. Quattro lacune della guida corrette nella sua §6.
+- **Decisioni:** la guida dichiara che `famiglia = "d20"` per 5e e PF2e non è provata. L'ORC per il Remaster non è confermata da Archives of Nethys: da riverificare sul testo di Paizo.
+- **Verifica:** `test_prova_nuovi_sistemi.py`, `dm.py sistemi --check`, `validate_prosa.py --documenti`.
+- **Questioni aperte:** giudizio di Jfs sulla guida; un sistema non d20 vero richiede codice nuovo.
+- **Trovato nel repo:** `docs/how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md` · `sistemi/pf1e/sistema.toml`
+
+### MS-0509 · 2026-12-20 · R-235, la porta del motore: l'esecutore esce dal server MCP e parla una busta JSON
 
 - **Data:** 2026-12-20
 - **PR:** —

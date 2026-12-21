@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 prova della guida: sistemi minimi dnd5e e pf2e (solo condizioni, 15 e 57… | 🟡 Prova minima fatta; resta il giudizio di Jfs. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 17: i PNG tipo con livelli di classe del PRD PF1e (655 voci, 575 co… | 🟢 655 su 655 con riscontro per conto; senza lettore (12 capacità in tutto). |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-299: nodo per lo standard di pipeline di ogni mappa e di ogni immagine, che p… | 🟡 Solo il nodo: parte dopo R-235 e dopo il merge della #943 di R-288, di cui la dipendenza si aggiunge allora. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 16: i 22 domini dell'SRD 3.5 come nomi e numeri, con i nove incante… | 🟢 22 su 22 con riscontro per conto. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 10: abilità (36 per il 3.5, 26 per PF1e) con caratteristica chiave,… | 🟡 Lotto 10 di 14: restano le regole in prosa, i PNG con livelli di classe e i domini 3.5; seguono i lotti 11-14. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 9: tabelle di combattimento, magia ed esplorazione (25 per il 3.5,… | 🟡 Lotto 9 di 14: restano le regole in prosa di combattimento e magia, i PNG con livelli di classe e i domini 3.5; seguono i lotti 10-14. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 8: il livello epico del 3.5 (46 incantesimi, 24 semi, 15 classi) e… | 🟡 Lotto 8 di 8: restano i PNG con livelli di classe e i domini 3.5; seguono i lotti 9-14. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 7: archetipi (323), tratti (298) e domini (112) di PF1e come nomi e… | 🟡 Lotto 7 di 8: restano i PNG con livelli di classe, mitico ed epico e i domini 3.5. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 508 voci, l'ultima MS-0508 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 509 voci, l'ultima MS-0509 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
