@@ -31,6 +31,7 @@ skill = []
 "formule.regole" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "creature.armi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "creature.incantatori" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.png_livelli" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "creature.prestigio" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "creature.base" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "creature.invocazioni" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }

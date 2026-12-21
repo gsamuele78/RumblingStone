@@ -33,7 +33,7 @@ PUBBLICO = {
     "creature.regole_di_tipo": "DM", "creature.conformita": "motore", "creature.talenti": "entrambi",
     "creature.gradi": "entrambi", "creature.liste_incantesimi": "entrambi", "statblocco.campi": "DM",
     "statblocco.taglie": "DM", "formule.regole": "motore", "creature.armi": "entrambi", "creature.incantatori": "entrambi",
-    "creature.prestigio": "entrambi", "creature.base": "DM", "creature.invocazioni": "entrambi",
+    "creature.prestigio": "entrambi", "creature.base": "DM", "creature.png_livelli": "DM", "creature.invocazioni": "entrambi",
     "creature.psionici": "entrambi", "bonus.cumulo": "entrambi", "stampa.etichette": "motore",
     "regole.condizioni": "entrambi", "regole.modelli": "DM", "regole.trappole": "DM", "regole.veleni_malattie": "DM",
     "regole.ambienti": "DM", "regole.archetipi": "PG", "regole.tratti": "PG", "regole.domini": "PG",

@@ -6164,7 +6164,61 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nessun sistema non d20 è implementato: il motore resta della famiglia d20; il conto per nome del 3.5 col clone PCGen è un lotto a parte.
 - **Trovato nel repo:** `docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md` · `docs/reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md`
 
-### MS-0504 · 2026-12-21 · R-298: la prova della guida con due sistemi minimi
+### MS-0504 · 2026-12-21 · R-292 lotto 16: i 22 domini dell'SRD 3.5
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 domini 3.5 srd chierico regole.domini
+- **Origine:** criterio aperto di R-292 («i 22 domini dell'SRD 3.5 hanno i loro dati»); ordine voluto da Jfs il 21/12: prima chiudere i lotti d20, poi l'audit.
+- **Testo:** i 22 domini del chierico stanno nella sezione «Cleric Domains» di `spells/spell-list-i.md` della copia olimot/srd-v3.5-md@c7f30a0c, non nel file «divine»: quello ha altri 13 domini (Artifice, Charm, Community, Creation, Darkness, Glory, Liberation, Madness, Nobility, Repose, Rune, Scalykind, Weather) che non entrano in questo lotto. `estrai_domini_35.py` scrive nome e nove incantesimi per livello in `sistemi/dnd35/dati/domini.toml`, senza potere né descrizione; riscontro per conto 22 su 22 e nove livelli per dominio. `regole.domini` passa da `non_supportato` a dati nel 3.5.
+- **Decisioni:** i 13 domini extra restano fuori finché Jfs non li vuole: il criterio dice 22.
+- **Verifica:** `test_domini_35.py` (5 test, 4 senza cache `RS_SRD_CACHE`), `dm.py sistemi --check`, `test_riferimento_plugin.py`.
+- **Questioni aperte:** i poteri concessi non sono dati; il lettore di `regole.domini` è R-297.
+- **Trovato nel repo:** `sistemi/pf1e/dati/domini.toml` · `plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py`
+
+### MS-0505 · 2026-12-20 · R-294, il lettore audio e video del tavolo: il browser è la base, VLC e mpv si misurano
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-294
+- **Temi:** tavolo-del-dm audio video vlc mpv
+- **Origine:** Jfs, 16/12 («un plugin integrato per playare e fare streaming di audio e video (vlc? customizzato?)»).
+- **Testo:** il lettore è un pannello nella pagina del tavolo; il candidato di base è l'elemento audio e video del browser, che R-279 usa già. `python-vlc` (LGPL-2.1+) e `python-mpv` (GPL-2.0+ o LGPL-2.1+) entrano solo se la misura mostra formati o flussi che il browser non suona. Un VLC personalizzato è un lettore nostro da mantenere e non si fa.
+- **Decisioni:** YouTube resta fuori (scelta di Jfs del 16/12); trasmettere ai giocatori resta fuori.
+- **Verifica:** licenze lette su PyPI e nel README di mpv il 20/12; il confronto sui file di prova è il nodo.
+- **Questioni aperte:** che cosa intende Jfs per «streaming» (flusso di rete in ingresso o trasmissione ai giocatori); la licenza dei pacchetti letta solo su PyPI, non sui siti dei progetti.
+### MS-0506 · 2026-12-21 · R-299: il nodo per lo standard di pipeline di ogni mappa e di ogni immagine
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-299
+- **Temi:** r-299 r-288 r-235 pipeline mappe immagini kaggle standard
+- **Origine:** Jfs il 21/12 alle 06:29 (cmsg_019sykApdKEBBe8D8NJyiFEGQmNnqDiCdyJyJDzDQYso6t): lo schema della mappa dipinta vale per ogni mappa creata e per ogni immagine generata, anche su Kaggle; vede se creare un nodo a parte con Milestone. Il coordinatore ha chiesto un nodo in una PR separata che tocchi solo il piano, e Jfs ha dato il permesso del ramo su card.
+- **Testo:** nodo R-299, Milestone v1.6.0, dipende da R-235; allargato il 21/12 alle 07:09 dopo il sì di Jfs (plugin di dm.py che estendono le API, buone pratiche della community): plugin con manifest dichiarativo registrato dalla porta di R-235, lanciatore Kaggle generico, guida per rifarlo in locale, sette criteri a-g. Primo testo: `dm.py mappa-dipinta` su una seconda mappa ARC; parametri, semi e sha256 nello stesso formato per le immagini di R-050 e di ogni altro filone, con il registro dei lanci Kaggle; nessuna mappa dipinta né immagine senza `PROVENIENZA.txt` e senza il gate d'uscita di `rumblingstone-edizione`.
+- **Decisioni:** la dipendenza da R-288 non è scritta nel campo `Dip`, perché R-288 esiste solo nel ramo della #943 e il controllo del piano rifiuta un nodo mancante su main; si aggiunge al merge di quella PR. Questa PR scrive solo il nodo, nessun codice.
+- **Verifica:** `piano_ripresa.py --check`, `memoria.py --check` e `memoria_storica.py --check` passano.
+- **Questioni aperte:** quale delle immagini di R-050 passa per prima dallo schema; se l'esecutore di R-235 espone anche il registro dei lanci Kaggle.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+
+### MS-0507 · 2026-12-21 · R-292 lotto 17: i PNG con livelli di classe del PRD PF1e
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 png livelli classe prd pf1e creature.png_livelli
+- **Origine:** criterio aperto di R-292 («PNG con livelli di classe, 653 voci del PRD»), lasciato fuori dal lotto 5 per scelta dichiarata. Jfs vuole prima chiusi tutti i lotti d20 e poi l'audit.
+- **Testo:** `estrai_png_livelli.py` legge `creature_details` di tutti i book-*.db di PSRD-Data@76ea4784 e prende le righe con `level` o `super_race`: 655 voci (non 653: il conto del lotto 5 escludeva due righe senza dadi vita leggibili). Nei libri l'informazione «razza e classi» sta in `super_race` («human fighter 10/duelist 7»), non in `level`: 575 voci hanno un profilo che si legge come classi con livello (nella prima parte l'ultima parola è la classe e il resto la razza), le altre 80 sono draghi per età, mezzi-draghi e simili e restano col solo profilo. Nuova capacità `creature.png_livelli` (PF1e dati, 3.5 non supportato: l'SRD 3.5 non ha una tabella di PNG tipo). Il nome si ripete in 41 voci: la chiave ha il libro fra parentesi.
+- **Decisioni:** capacità nuova invece di allargare `creature.base`, perché i lettori di `creature_base.toml` non si aspettano voci con classi. Il test dell'audit sale a «al più 12 senza lettore»; l'audit è rigenerato.
+- **Verifica:** `test_png_con_livelli.py` (7 test, 1 con cache `RS_PRD_CACHE`), `test_audit_usabilita.py`, `dm.py sistemi --check`, `test_riferimento_plugin.py`.
+- **Questioni aperte:** il lettore è R-297; i sistemi minimi dnd5e e pf2e (#995) vanno aggiornati con la nuova capacità; 25 voci senza punti ferita e 5 senza GS.
+- **Trovato nel repo:** `plans/esperimenti/regole-senza-omissioni-2026-11-12/estrai_creature_base.py` · `sistemi/pf1e/dati/creature_base.toml`
+
+### MS-0508 · 2026-12-21 · R-298: la prova della guida con due sistemi minimi
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** ADR-0126

@@ -24,6 +24,7 @@ skill = ["dnd-35-srd", "dnd-35-rules", "npc-villain-boosting"]
 "creature.incantatori" = { dati = ["sistemi/dnd35/dati/incantatori.toml"], nota = "SRD 3.5, tabelle delle classi e «Table: Ability Modifiers and Bonus Spells»; scritto da estrai_incantatori.py" }
 "creature.prestigio" = { dati = ["sistemi/dnd35/dati/prestigio.toml"], nota = "SRD 3.5 (Prestige Classes) e, per le classi dei manuali, i tag PRE di PCGen; scritto da estrai_prestigio.py. Solo nomi e numeri: i requisiti speciali sono contati, non copiati" }
 "creature.base" = { dati = ["sistemi/dnd35/dati/creature_base.toml", "sistemi/dnd35/dati/creature_base_dndtools.toml"], nota = "SRD 3.5, blocchi di statistiche di monsters/*.md; scritto da estrai_creature_base.py. 409 creature; i draghi veri (tabelle per età) e i mostri dei manuali non ci sono. Più le creature di srd.dndtools.org che l'SRD del repo non ha (mind flayer), a una fonte sola (R-218)" }
+"creature.png_livelli" = { non_supportato = "l'SRD 3.5 non ha una tabella di PNG tipo con livelli: i PNG d'esempio del DMG non sono nell'SRD e le «N°-Level Classe» dei mostri sono già scartate da creature_base.toml (R-292)" }
 "creature.invocazioni" = { dati = ["sistemi/dnd35/dati/invocazioni.toml"], nota = "Warlock (Complete Arcane) con due fonti concordi e Swordsage (Tome of Battle) con una; scritto da estrai_invocazioni.py. Solo numeri" }
 "creature.psionici" = { dati = ["sistemi/dnd35/dati/psionici.toml"], nota = "SRD 3.5 psionico, tabelle di Psion, Wilder e Psychic Warrior e «Table: Ability Modifiers and Bonus Power Points»; scritto da estrai_psionici.py. Solo numeri" }
 "bonus.cumulo" = { eredita = "d20", motivo = "il cumulo dei bonus per tipo è lo stesso in 3.5 e PF1e (SRD e PRD, «Bonus Types»)" }
@@ -37,7 +38,7 @@ skill = ["dnd-35-srd", "dnd-35-rules", "npc-villain-boosting"]
 "regole.ambienti" = { dati = ["sistemi/dnd35/dati/ambienti.toml"], nota = "SRD 3.5, Wilderness, Weather, and Environment (16 tabelle, 62 pericoli); generato da estrai_ambienti.py; R-292 lotto 6" }
 "regole.archetipi" = { non_supportato = "gli archetipi di classe sono del PF1e: il 3.5 ha le varianti di classe dei manuali, che non hanno ancora i loro dati (R-292)" }
 "regole.tratti" = { non_supportato = "i tratti (traits) sono del PF1e: il 3.5 non li ha" }
-"regole.domini" = { non_supportato = "i 22 domini dell'SRD 3.5 non hanno ancora un file di dati: il lotto 7 di R-292 è del PF1e e il 3.5 resta lavoro aperto" }
+"regole.domini" = { dati = ["sistemi/dnd35/dati/domini.toml"], nota = "SRD 3.5, Cleric Domains (22 domini, 9 incantesimi ciascuno); generato da estrai_domini_35.py; R-292 lotto 16" }
 "regole.epico" = { dati = ["sistemi/dnd35/dati/epico.toml"], nota = "SRD 3.5, Epic Spells e Epic Class Progressions (46 incantesimi, 24 semi, 15 classi); generato da estrai_mitico_epico.py; R-292 lotto 8" }
 "regole.mitico" = { non_supportato = "il mitico è di PF1e (Mythic Adventures): il 3.5 ha il livello epico, in regole.epico" }
 "regole.tabelle_gioco" = { dati = ["sistemi/dnd35/dati/regole_gioco.toml"], nota = "SRD 3.5, Combat I e II, Carrying Movement and Exploration, Magic Overview (25 tabelle); generato da estrai_regole_gioco.py; R-292 lotto 9" }

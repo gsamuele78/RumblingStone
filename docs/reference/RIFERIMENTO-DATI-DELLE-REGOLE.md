@@ -1,6 +1,6 @@
 # Riferimento: i dati delle regole `regole.*`
 
-> Forma: **riferimento** (Diátaxis). Elenca le dodici capacità `regole.*` che
+> Forma: **riferimento** (Diátaxis). Elenca le capacità `regole.*` e `creature.png_livelli` che
 > R-292 ha portato nei plugin `dnd35` e `pf1e`: file, contenuto, conteggi,
 > estrattore e fonte. Come si aggiunge un sistema nuovo sta nella
 > [guida per estendere a nuovi sistemi](../how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md);
@@ -15,7 +15,7 @@
 - Ogni file, tranne condizioni e modelli, è generato da un estrattore in `plans/esperimenti/r292-*/`, con `--scrivi` per rigenerare e `--check` per confrontare. Un file generato non si modifica a mano.
 - Ogni estrattore ha un riscontro per conto: le voci attese sono contate sulla fonte e il test fallisce se il numero cambia. I dati delle fonti si leggono da una cache locale indicata da variabile d'ambiente (`RS_SRD_CACHE`, `RS_PRD_CACHE`, `RS_ARK_CACHE`); senza cache i test che la richiedono si saltano.
 
-## Le dodici capacità
+## Le tredici capacità
 
 | Capacità | D&D 3.5 | Pathfinder 1e | Estrattore |
 |---|---|---|---|
@@ -26,11 +26,12 @@
 | `regole.ambienti` | `ambienti.toml` (78) | `ambienti.toml` (66) | `r292-ambienti` |
 | `regole.archetipi` | non supportato | `archetipi.toml` (2.123) | `r292-archetipi-tratti-domini` |
 | `regole.tratti` | non supportato | `tratti.toml` (298) | stesso |
-| `regole.domini` | non supportato (22 domini SRD aperti) | `domini.toml` (269) | stesso |
+| `regole.domini` | `domini.toml` (22) | `domini.toml` (269) | `r292-domini-35` e `r292-archetipi-tratti-domini` |
 | `regole.epico` | `epico.toml` (85: 46 incantesimi, 24 semi, 15 classi) | non supportato | `r292-mitico-epico` |
 | `regole.mitico` | non supportato | `incantesimi_mitici.toml` (276) | stesso |
 | `regole.tabelle_gioco` | `regole_gioco.toml` (25 tabelle) | 24 tabelle | `r292-regole-gioco` |
 | `regole.abilita_usi` | 36 abilità, 40 tabelle | 26 abilità, 33 tabelle | `r292-abilita-usi` |
+| `creature.png_livelli` | non supportato | `png_livelli.toml` (655, 575 con classi) | `r292-png-livelli` |
 
 I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabilita.py`.
 
@@ -42,9 +43,9 @@ I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabi
 
 ## Limiti noti
 
-- Il 3.5 non ha dati per archetipi (varianti di classe dei manuali), domini SRD, tratti e mitico: i primi due sono lavoro aperto in R-292.
+- Il 3.5 non ha dati per archetipi (varianti di classe dei manuali), tratti e mitico: gli archetipi sono lavoro aperto in R-292. I domini del 3.5 sono i 22 dell'SRD, senza i 13 di «Divine Domains and Spells».
 - Combattimento e magia in prosa (manovre, regole non tabellari) non sono dati: restano criterio aperto.
 - Le abilità e le CD dei libri oltre il Core PF1e non sono coperte.
 - Epico: mancano classi di prestigio, mostri e oggetti epici del 3.5 e il livello epico PF1e.
-- PNG con livelli di classe (653 voci del PRD) non sono ancora dati.
+- PNG con livelli di classe: i 655 del PRD sono dati (lotto 17); il 3.5 non ha una tabella equivalente nell'SRD.
 - Lettori: le 11 capacità `regole.*` con dati e senza lettore (tutte tranne `regole.modelli`) hanno il loro nodo, R-297.

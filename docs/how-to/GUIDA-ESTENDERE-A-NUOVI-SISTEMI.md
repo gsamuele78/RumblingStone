@@ -8,7 +8,7 @@
 
 ## 1 · Il limite di partenza
 
-Il catalogo ha 39 capacità e il motore è agnostico solo dentro la **famiglia d20**: BAB, gradi di abilità, tiri salvezza a tre voci, CA e GS sono ipotesi che 3.5 e PF1e condividono. Un sistema non d20 oggi vive solo come prova nei test (`scripts/tests/test_prova_non_d20.py`). D&D 5.x e Pathfinder 2e escono da quella famiglia in punti precisi, elencati sotto: prima di scrivere dati si decide quali capacità restano valide e quali richiedono codice nuovo.
+Il catalogo ha 40 capacità e il motore è agnostico solo dentro la **famiglia d20**: BAB, gradi di abilità, tiri salvezza a tre voci, CA e GS sono ipotesi che 3.5 e PF1e condividono. Un sistema non d20 oggi vive solo come prova nei test (`scripts/tests/test_prova_non_d20.py`). D&D 5.x e Pathfinder 2e escono da quella famiglia in punti precisi, elencati sotto: prima di scrivere dati si decide quali capacità restano valide e quali richiedono codice nuovo.
 
 ## 2 · Licenze: cosa si può leggere
 
@@ -55,7 +55,7 @@ Nel dubbio una capacità resta `non_supportato`: un lettore che risponde «quest
 ## 5 · Procedura
 
 1. **Misura prima.** Conta sulla fonte che cosa esiste (manuali, voci, tabelle) e tieni il conto: sarà il riscontro per conto.
-2. **Cartella del sistema.** `sistemi/<id>/sistema.toml` con la famiglia e le 39 capacità, ciascuna con il suo modo. Riparti da `sistemi/pf1e/sistema.toml`.
+2. **Cartella del sistema.** `sistemi/<id>/sistema.toml` con la famiglia e le 40 capacità, ciascuna con il suo modo. Riparti da `sistemi/pf1e/sistema.toml`.
 3. **Un estrattore per capacità** in `plans/esperimenti/r292-<tema>/` (o il nodo nuovo): legge la fonte da una cache indicata da una variabile d'ambiente, scrive solo nomi e numeri con la marca della fonte, ha `--scrivi` e `--check`.
 4. **Un test per estrattore** con il riscontro per conto; senza cache il test si salta, con cache fallisce se il conto cambia.
 5. **Capacità nuove** (non nel catalogo): sei punti da toccare insieme: `sistemi/catalogo.toml`, il `sistema.toml` di ogni sistema, quello di prova in `scripts/tests/dati/prova-d20/sistema.toml`, la riga a cinque colonne nel §5 del riferimento dei plugin, e, se PF1e la dichiara `non_supportato`, il set `dichiarate` di `scripts/tests/test_sistemi_pf1e.py`.
@@ -65,7 +65,7 @@ Nel dubbio una capacità resta `non_supportato`: un lettore che risponde «quest
 
 ## 6 · Prova svolta: sistemi minimi per 5e e PF2e
 
-Il 21/12/2026 la guida è stata seguita da capo per costruire `sistemi/dnd5e` e `sistemi/pf2e` con una sola capacità con dati, `regole.condizioni` (solo i nomi: 15 per la 5e dall'SRD 5.1, 57 per PF2e da Archives of Nethys), e le altre 38 dichiarate `non_supportato`. L'estrattore sta in `plans/esperimenti/r298-prova-guida/`. `dm.py sistemi --check` ha chiuso con zero problemi; i sistemi restano spenti.
+Il 21/12/2026 la guida è stata seguita da capo per costruire `sistemi/dnd5e` e `sistemi/pf2e` con una sola capacità con dati, `regole.condizioni` (solo i nomi: 15 per la 5e dall'SRD 5.1, 57 per PF2e da Archives of Nethys), e le altre 39 dichiarate `non_supportato`. L'estrattore sta in `plans/esperimenti/r298-prova-guida/`. `dm.py sistemi --check` ha chiuso con zero problemi; i sistemi restano spenti.
 
 Dove la guida non bastava, e ora lo dice:
 
