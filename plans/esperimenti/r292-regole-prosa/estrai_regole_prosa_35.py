@@ -40,9 +40,13 @@ def attacchi(testo: str) -> list[dict]:
         primo = _pulisci(corpo.strip().split("\n\n", 1)[0])
         corpo = _pulisci(corpo)
         # il tipo d'azione si legge solo nel primo capoverso: più avanti compaiono azioni di altre manovre
-        azione = next((m.group(1) for m in re.finditer(r"\b(full-round|standard|move|free|swift|immediate) action", primo)), "")
-        provoca = bool(re.search(r"provokes? an attack of opportunity", corpo)) and not corpo.startswith("does not provoke")
-        modificatori = re.findall(r"(?<![\w.])([+-]\d+)(?!\d*\s*(?:feet|ft))", corpo)
+        # un capoverso che comincia con un'etichetta in grassetto è una regola a sé (Mounted Combat), non la frase sull'attacco
+        azione = "" if primo.startswith("**") else next(
+            (m.group(1) for m in re.finditer(r"\b(full-round|standard|move|free|swift|immediate) action", primo)), "")
+        provoca = bool(re.search(r"provokes? an attack of opportunity", corpo))
+        # «you don't take the -4 penalty» nega il modificatore: non è un numero della regola
+        senza_negati = re.sub(r"\b(?:don't|do not|doesn't) take the [+-]\d+", " ", corpo)
+        modificatori = re.findall(r"(?<![\w.])([+-]\d+)(?!\d*\s*(?:feet|ft))", senza_negati)
         out.append({"nome": nome.strip(), "azione": azione, "testo_cita_aoo": provoca, "modificatori": modificatori})
     return out
 
@@ -53,16 +57,21 @@ def magia(testo: str) -> dict:
     portate = {}
     for nome in ("Close", "Medium", "Long"):
         m = re.search(rf"{nome}: The spell reaches as far as (\d+) feet", t)
+        if not m:
+            raise ValueError(f"portata {nome}: frase non trovata")
         base = int(m.group(1))
         resto = t[m.end():m.end() + 140]
         m2 = re.match(r"(?: away from you)?\. The maximum range increases by (\d+) feet for every two full caster levels", resto)
         m3 = re.match(r" \+ (\d+) feet per caster level", resto)
+        if not (m2 or m3):
+            raise ValueError(f"portata {nome}: incremento per livello non trovato")
         inc, ogni = (int(m2.group(1)), 2) if m2 else (int(m3.group(1)), 1)
         portate[nome.lower()] = {"base_piedi": base, "piedi_per_incremento": inc, "livelli_per_incremento": ogni}
     durata = re.findall(r"\*\*([^*:]+):\*\*", testo.split("### Duration", 1)[1].split("### Saving Throw", 1)[0])
     bersagli = re.findall(r"\*\*([^*:]+):\*\*", testo.split("### Aiming a Spell", 1)[1].split("### Duration", 1)[0])
-    tempi = {"standard": "most spells have a casting time of 1 standard action" in t.lower() or "1 standard action" in t,
-             "round": "1 round" in t, "minute": "1 minute" in t, "free": "1 free action" in t}
+    # solo la sezione «Casting Time»: «1 round» e «1 minute» compaiono anche nelle durate
+    ct = _pulisci(testo.split("### Casting Time", 1)[1].split("### Range", 1)[0]) if "### Casting Time" in testo else ""
+    tempi = {"standard": "1 standard action" in ct, "round": "1 round" in ct, "minute": "1 minute" in ct, "free": "1 free action" in ct}
     return {"portate": portate, "durate": [d.strip() for d in durata], "bersagli": [b.strip() for b in bersagli],
             "tempi_di_lancio": [k for k, v in tempi.items() if v]}
 

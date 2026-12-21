@@ -40,7 +40,7 @@ modificatori = ["+16", "+12", "+8", "+4", "+0", "-4", "-8", "-12", "-16", "-4", 
 
 [[attacchi_speciali]]
 nome = "Mounted Combat"
-azione = "move"
+azione = ""
 testo_cita_aoo = false
 modificatori = ["+1", "-4", "-8"]
 
@@ -60,7 +60,7 @@ modificatori = ["+4", "-4", "+4"]
 nome = "Throw Splash Weapon"
 azione = ""
 testo_cita_aoo = false
-modificatori = ["-4"]
+modificatori = []
 
 [[attacchi_speciali]]
 nome = "Trip"
