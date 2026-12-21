@@ -44,19 +44,25 @@ condizioni = [
   "Unfriendly",
   "Unnoticed",
   "Wounded",
-  "blinded",
-  "clumsy 1",
-  "concealed",
-  "dazzled",
-  "dying",
-  "grabbed",
-  "hidden",
-  "immobilized",
-  "observed",
-  "off-guard",
-  "prone",
-  "slowed",
-  "unconscious",
-  "undetected",
-  "wounded 1",
+]
+
+legacy = [
+  "Flat-Footed",
+]
+
+avventura = [
+  "Concealed (Army)",
+  "Defeated",
+  "Destroyed",
+  "Distant",
+  "Efficient",
+  "Engaged",
+  "Fortified",
+  "Lost",
+  "Mired",
+  "Outflanked",
+  "Pinned",
+  "Routed",
+  "Shaken",
+  "Weary",
 ]

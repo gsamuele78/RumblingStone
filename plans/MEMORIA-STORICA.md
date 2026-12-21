@@ -6320,3 +6320,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_regola_consulta.py scripts/tests/test_regola_manifest.py scripts/tests/test_regola_rimandi.py scripts/tests/test_audit_usabilita.py` (47 passati); `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` (40 capacità, 40 con lettore, 0 senza); `stato_compito.py calcola R-297`: 80%.
 - **Questioni aperte:** «lettore» nell'audit vuol dire che il comando esiste, non che qualcuno lo usi. La prova di un giocatore e un DM al tavolo resta a Jfs e tiene aperto il nodo. I rimandi dalle schede e dai moduli sono zero.
 - **Trovato nel repo:** `scripts/regola_consulta.py` · `scripts/dmcore/consulta_regole.py` · `scripts/tests/test_regola_consulta.py` · `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`
+
+### MS-0516 · 2026-12-21 · R-320 lotto 1: le condizioni di PF2e sono 42 nomi veri, non 57 stringhe
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 r-298 pf2e condizioni archives of nethys indice player core legacy avventura licenza srd 5.2.1
+- **Origine:** la prova minima di R-298 leggeva i link della pagina `Conditions.aspx` e dava 57 voci per PF2e; la prova estesa del 21/12 trovò l'indice di Archives of Nethys con 98 voci e uno scarto da spiegare. Numero provvisorio: si rinumera al merge se un'altra PR entra prima su main.
+- **Testo:** le 98 voci dell'indice sono 42 di Core Rulebook (legacy), 42 di Player Core (Remaster) e 14 di Kingmaker (condizioni dell'esercito, d'avventura). I 57 del repo erano i 42 nomi di Player Core più 15 stringhe in minuscolo o con valore («clumsy 1», «wounded 1»), che sono rimandi nel testo e non condizioni. `sistemi/pf2e/dati/condizioni.toml` ora ha `condizioni` (42), `legacy` (Flat-Footed, che nel Remaster è Off-Guard) e `avventura` (14). L'estrattore legge l'indice, con cache `RS_PROVA_CACHE`. 5.x resta a 15 condizioni, invariate.
+- **Decisioni:** le condizioni d'avventura (Product Identity di Paizo) stanno in una lista a parte e non fra quelle di regola. Licenze lette alla fonte il 21/12: l'SRD 5.2.1 è sotto CC-BY-4.0 con obbligo di attribuzione (PDF, pagina «Legal Information»); Archives of Nethys cita la Community Use Policy di Paizo e riporta l'OGL 1.0a, senza una riga «ORC» sulla pagina.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py` (32 passati); `RS_PROVA_CACHE=<cartella> python3 plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
+- **Questioni aperte:** `dm.py regola condizioni --sistema pf2e` conta 57 voci perché somma le tre liste (42+1+14), non perché il vecchio conto fosse giusto. Restano i lotti 2 e 3 (abilità e veleni per 5.x; abilità, pericoli e afflizioni per PF2e).
+- **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `sistemi/pf2e/dati/condizioni.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`

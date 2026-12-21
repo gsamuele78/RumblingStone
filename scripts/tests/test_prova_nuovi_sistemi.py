@@ -21,7 +21,19 @@ class TestProvaNuoviSistemi(unittest.TestCase):
         self.prova("dnd5e", 15)
 
     def test_pf2e(self):
-        self.prova("pf2e", 40)
+        self.prova("pf2e", 42)
+
+    def test_pf2e_nomi_veri(self):
+        """Lotto 1: la prima prova prendeva 57 stringhe, 15 in minuscolo o con valore («clumsy 1»): rimandi, non condizioni."""
+        d = tomllib.loads((ROOT / "sistemi" / "pf2e" / "dati" / "condizioni.toml").read_text(encoding="utf-8"))
+        self.assertEqual(len(d["condizioni"]), 42)
+        for n in d["condizioni"]:
+            self.assertTrue(n[0].isupper() and not any(c.isdigit() for c in n), n)
+        self.assertEqual(d["legacy"], ["Flat-Footed"])
+        self.assertEqual(len(d["avventura"]), 14)
+        self.assertFalse(set(d["condizioni"]) & set(d["avventura"]))
+        self.assertFalse(set(d["condizioni"]) & set(d["legacy"]))
+        self.assertFalse(set(d["legacy"]) & set(d["avventura"]))
 
 
 if __name__ == "__main__":

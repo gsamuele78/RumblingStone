@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """estrai_condizioni_minime.py: i nomi delle condizioni di D&D 5e e PF2e (prova della guida R-298).
 
-5e: SRD 5.1 via dnd5eapi.co (CC-BY-4.0). PF2e: Archives of Nethys, Conditions.aspx.
+5e: SRD 5.1 via dnd5eapi.co (CC-BY-4.0). PF2e: indice di Archives of Nethys (categoria `condition`).
 Solo nomi (ADR-0126): nessuna descrizione. `--scrivi` scrive i due file, `--check` confronta.
-Con RS_PROVA_CACHE=cartella le pagine si leggono da lì (conditions-5e.json, conditions-pf2e.html);
+Con RS_PROVA_CACHE=cartella i dati si leggono da lì (conditions-5e.json, conditions-pf2e.json);
 senza, dalla rete.
+
+PF2e, lotto 1 (21/12): la prima prova leggeva i link della pagina HTML e prendeva 57 stringhe, di cui
+15 in minuscolo o con valore («clumsy 1», «wounded 1»): rimandi nel testo, non condizioni. L'indice
+ne dà 98 voci: 42 di Core Rulebook (legacy), 42 di Player Core (Remaster) e 14 di Kingmaker (condizioni
+dell'esercito, d'avventura). I nomi veri sono i 42 di Player Core; «Flat-Footed» è solo legacy (nel
+Remaster è «Off-Guard») e le 14 dell'avventura stanno a parte.
 """
 from __future__ import annotations
 import json, os, re, sys, urllib.request
@@ -26,17 +32,44 @@ def nomi_5e() -> list[str]:
     return sorted(r["name"] for r in d["results"])
 
 
-def nomi_pf2e() -> list[str]:
-    t = leggi("conditions-pf2e.html", "https://2e.aonprd.com/Conditions.aspx")
-    nomi = set(re.findall(r'Conditions\.aspx\?ID=\d+"[^>]*>(?:<[^>]+>)*([^<]+)<', t))
-    return sorted(n.strip() for n in nomi if n.strip())
+FONTI_AVVENTURA = {"Kingmaker Adventure Path"}
+AON = "https://elasticsearch.aonprd.com/aon/_search"
+CORPO = json.dumps({"size": 200, "_source": ["name", "source"], "query": {"term": {"category": "condition"}}})
 
 
-def testo(sistema: str, fonte: str, nomi: list[str]) -> str:
+def voci_pf2e() -> list[dict]:
+    d = os.environ.get("RS_PROVA_CACHE")
+    if d and (Path(d) / "conditions-pf2e.json").exists():
+        t = (Path(d) / "conditions-pf2e.json").read_text(encoding="utf-8")
+    else:
+        rich = urllib.request.Request(AON, data=CORPO.encode(), headers={**UA, "Content-Type": "application/json"})
+        t = urllib.request.urlopen(rich, timeout=60).read().decode()
+    return [h["_source"] for h in json.loads(t)["hits"]["hits"]]
+
+
+def nomi_pf2e() -> dict[str, list[str]]:
+    """Tre liste di nomi: Player Core (attuali), solo legacy, d'avventura."""
+    per = {}
+    for v in voci_pf2e():
+        fonti = v.get("source") or []
+        for f in ([fonti] if isinstance(fonti, str) else fonti):
+            per.setdefault(f, set()).add(v["name"].strip())
+    nuove = set(per) - {"Player Core", "Core Rulebook"} - FONTI_AVVENTURA
+    if nuove:  # una fonte mai vista non finisce in silenzio fra le condizioni d'avventura
+        raise SystemExit(f"fonti PF2e nuove da classificare: {sorted(nuove)}")
+    attuali = per.get("Player Core", set())
+    legacy = per.get("Core Rulebook", set()) - attuali
+    avventura = set().union(*(n for f, n in per.items() if f not in ("Player Core", "Core Rulebook")))
+    return {"condizioni": sorted(attuali), "legacy": sorted(legacy), "avventura": sorted(avventura - attuali - legacy)}
+
+
+def testo(sistema: str, fonte: str, nomi: dict[str, list[str]] | list[str]) -> str:
+    if isinstance(nomi, list):
+        nomi = {"condizioni": nomi}
     righe = [f"# sistemi/{sistema}/dati/condizioni.toml: i nomi delle condizioni (prova R-298, solo nomi)",
-             f"# Fonte: {fonte}. Generato da plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py.", "",
-             "condizioni = [" ]
-    righe += [f'  "{n}",' for n in nomi] + ["]", ""]
+             f"# Fonte: {fonte}. Generato da plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py.", ""]
+    for chiave, lista in nomi.items():
+        righe += [f"{chiave} = ["] + [f'  "{n}",' for n in lista] + ["]", ""]
     return "\n".join(righe)
 
 
@@ -48,7 +81,7 @@ def main() -> int:
         p = ROOT / "sistemi" / s / "dati" / "condizioni.toml"
         t = testo(s, f, n)
         if "--scrivi" in sys.argv:
-            p.write_text(t, encoding="utf-8"); print(f"{s}: {len(n)} condizioni")
+            p.write_text(t, encoding="utf-8"); print(f"{s}: {len(n['condizioni'] if isinstance(n, dict) else n)} condizioni")
         elif "--check" in sys.argv:
             if not p.exists() or p.read_text(encoding="utf-8") != t:
                 print(f"{s}: non coincide", file=sys.stderr); rc = 1
