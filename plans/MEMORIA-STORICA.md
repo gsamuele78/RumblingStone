@@ -6346,7 +6346,74 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Limiti noti** (il lettore della forma selvatica non li verifica): il livello minimo del druido per la taglia della forma (Large dall'8°, Huge dal 15°, SRD 3.5 «Druid»); la Forza della forma, che non si confronta con quella della scheda; Improved Natural Attack, che alza il dado dell'attacco naturale; gli usi giornalieri della forma selvatica. Il lettore controlla solo che l'animale sia nella tabella, che la taglia coincida e che il dado sia quello dell'animale.
 - **Questioni aperte:** per scendere ancora servono dati nuovi con fonte legale (dadi degli attacchi di Myconid Guard e Abishai azzurro, GS delle razze fuori SRD) o un conto dei modelli avanzati; ogni voce va decisa con Jfs su card. I PG (`PG/schede`) restano fuori dai lettori.
 - **Trovato nel repo:** `scripts/verifica_scheda.py` · `scripts/tests/test_danno_naturale.py` · `sistemi/dnd35/dati/gs.toml` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
-### MS-0518 · 2026-12-21 · R-319 lotto 2: un talento con nome italiano abbinato alla fonte, tre no
+### MS-0518 · 2026-12-21 · R-300: soluzioni nostre contro standard della community, censimento
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-300
+- **Temi:** standard community custom sostituire mcp pluggy yaml jsonschema gh adr numerazione
+- **Origine:** richiesta di Jfs del 21/12: configurazione, progettazione e adesione dei plugin seguono la prassi della community, e dove c'è un equivalente ben provato si adotta.
+- **Testo:** censiti 24 componenti: 4 da sostituire (due parser YAML a mano, validatore del manifest, accesso a GitHub, mutazioni), il resto da misurare o da tenere con motivo. Rileggendo la storia sono emerse tre scelte già prese che il primo giro non vedeva: ADR-0191 (release-please e changesets scartati), ADR-0137 e MS-0166 (Lychee solo se il DM lo chiede), ADR-0084 e R-282 (`hypothesis`).
+- **Misura:** primo giro del banco R-305: 176 tool con nomi e schemi identici, parità 8 su 8 chiamate (5 di sola lettura, 3 rifiuti con stesso codice e messaggio), avvio 0,55 s contro 0,043 s, 28 ruote e 10 MB su quattro piattaforme (4 compilate); il server con SDK perde le risposte se lo stdin si chiude subito. La soglia di 3 volte sull'avvio è fallita ed è stata sostituita da 1,5 s assoluti. L'SDK `mcp` 2.4.0 ha 14 dipendenze, fra cui `pydantic` compilato, `starlette`, `uvicorn` e `pyjwt[crypto]` (PyPI, 21/12); ADR-0181 aveva scartato FastAPI per lo stesso motivo. Il pacchetto PyPI `ccusage` è un altro progetto da quello npm.
+- **Decisioni:** tre card a Jfs; plugin decisa il 21/12 (si tiene l'elenco); server MCP deciso a parole il 21/12 (14:01 e 14:03Z): non si sceglie, si tiene il server a mano e l'SDK 2.4.0 entra in canale testing accanto, con banco di prova in CI e stable dopo 10 run verdi su main in 14 giorni (R-305); resta la numerazione ADR (consigliato: prima contare le collisioni).
+- **Questioni aperte:** adozione misurata con gli scaricamenti di pypistats del 21/12 (includono CI e dipendenze transitive), PEP 751 e specifica delle Agent Skills lette il 21/12; GitHub esterno resta chiuso; la superficie di orchestrazione (circa 8.500 righe) non è stata confrontata con la piattaforma GitHub (R-308). Numeri MS e ADR provvisori: rinumero al via.
+- **Trovato nel repo:** `docs/audit/standard-vs-custom-2026-12-21.md` · `plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md`
+- **Fuori dal repo:** `/mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md`
+### MS-0519 · 2026-12-21 · R-320 lotto 1: le condizioni di PF2e sono 42 nomi veri, non 57 stringhe
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 r-298 pf2e condizioni archives of nethys indice player core legacy avventura licenza srd 5.2.1
+- **Origine:** la prova minima di R-298 leggeva i link della pagina `Conditions.aspx` e dava 57 voci per PF2e; la prova estesa del 21/12 trovò l'indice di Archives of Nethys con 98 voci e uno scarto da spiegare.
+- **Testo:** le 98 voci dell'indice sono 42 di Core Rulebook (legacy), 42 di Player Core (Remaster) e 14 d'avventura (Kingmaker, condizioni dell'esercito). I 57 del repo erano i 42 nomi di Player Core più 15 stringhe in minuscolo o con valore («clumsy 1», «wounded 1»), che sono rimandi nel testo e non condizioni. `sistemi/pf2e/dati/condizioni.toml` ora ha `condizioni` (42), `legacy` (Flat-Footed, che nel Remaster è Off-Guard) e la tabella `[avventura_per_fonte]` col solo conto («Kingmaker Adventure Path» = 14), senza i nomi. L'estrattore legge l'indice, con cache `RS_PROVA_CACHE`. 5.x resta a 15 condizioni, invariate.
+- **Decisioni:** i nomi delle condizioni d'avventura non entrano nel repo: è pubblico e sotto l'OGL la Product Identity esclude anche i nomi propri (decisione del coordinatore, 21/12). Restano i conti per fonte in `avventura_per_fonte`. Licenze lette alla fonte il 21/12: l'SRD 5.2.1 è sotto CC-BY-4.0 con obbligo di attribuzione (PDF, pagina «Legal Information»); Archives of Nethys cita la Community Use Policy di Paizo e riporta l'OGL 1.0a, senza una riga «ORC» sulla pagina.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py` (33 passati); `RS_PROVA_CACHE=<cartella> python3 plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
+- **Questioni aperte:** L'intestazione «57 voci» senza spiegazione, che somigliava al vecchio conto sbagliato, è chiusa nel codice: `dm.py regola condizioni --sistema pf2e` stampa «44 voci in condizioni 42, legacy 1, avventura_per_fonte 1» (`scripts/regola_consulta.py`, prova in `test_regola_consulta.py`). Restano i lotti 2 e 3 (abilità e veleni per 5.x; abilità, pericoli e afflizioni per PF2e).
+- **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `sistemi/pf2e/dati/condizioni.toml` · `scripts/regola_consulta.py` · `scripts/tests/test_prova_nuovi_sistemi.py` · `scripts/tests/test_regola_consulta.py`
+
+
+
+### MS-0520 · 2026-12-21 · R-311, il registro unico dei comandi nasce dal manifest e dal parser, non da una terza lista
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193, ADR-0181
+- **Nodo:** R-311
+- **Temi:** registro dm-py plugin manifest parser schema-json
+- **Origine:** Jfs, 21/12 07:09 e 13:54 («Ok procedi»): `dm.py` a plugin, con registro unico da cui nascono le interfacce.
+- **Testo:** `scripts/dmcore/registro.py` costruisce le voci dei tool dal manifest (descrittore di R-235) e quelle dei comandi dal parser di `dm.py`, che per questo esce da `main()` in `costruisci_parser()`. Ogni voce ha chiave, tipo, plugin («nucleo»), riassunto, schema di ingresso e di uscita, `scrive` ed `esponibile_mcp`. `dm.py registro --json` stampa 212 voci (189 tool, 23 comandi); `--check` esce 0 se registro, manifest e parser coincidono. I sottocomandi con `add_help=False` inoltrano i flag allo script e lo dicono con `x-inoltra`.
+- **Decisioni:** il registro si deriva, non si scrive a mano, finché i plugin non hanno il loro `plugin.toml` (R-312); un comando senza `scrive` dichiarato è un avviso e non un errore, perché i permessi li chiude R-314; lo schema di uscita dei tool è la busta versione 1 di R-235.
+- **Verifica:** `dm.py registro --check` esce 0; 18 test in `test_registro.py` (3 ostili: voce doppia, senza schema, `scrive` non booleano); banco `cattura_uscite_tool.py` «uguali», con `dm` cambiato dopo la foto e dichiarato; copertura di `registro.py` 96%.
+- **Questioni aperte:** i 23 comandi di `dm.py` restano con `scrive` ignoto fino a R-314; gli schemi dei comandi vengono da argparse e descrivono i tipi semplici, non i vincoli fra argomenti.
+
+### MS-0521 · 2026-12-21 · R-320: l'estrattore delle condizioni PF2e non scrive liste monche
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 pf2e condizioni estrattore archives of nethys fonti attese codex
+- **Origine:** rilievo P2 di Codex sulla #1010: se l'indice di Archives of Nethys perde o rinomina «Core Rulebook» o la fonte d'avventura, la guardia sulle sole fonti nuove passava e `--scrivi` sovrascriveva i dati con una lista legacy vuota o un conto mancante. Numero provvisorio, si rinumera al merge.
+- **Testo:** `nomi_pf2e` ora pretende tutte le fonti attese (Player Core, Core Rulebook, Kingmaker Adventure Path) e si ferma con un messaggio che nomina quella che manca; accetta un elenco di voci, così si prova senza rete. Il test copre la tolta di ciascun gruppo e una fonte mai vista.
+- **Decisioni:** la correzione è una PR a parte, piccola, perché la #1010 aveva già la conferma della testa; Jfs (21/12 17:10) ha chiesto «una PR piccola» per il problema segnalato.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py` (4 passati); `RS_PROVA_CACHE=<cartella> python3 plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py --check` (esce 0).
+- **Questioni aperte:** la PR dipende dalla #1010 finché non entra.
+- **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `scripts/tests/test_prova_nuovi_sistemi.py`
+
+### MS-0522 · 2026-12-21 · R-320 lotto 2: i veleni di 5e dall'SRD 5.2.1, le abilità no
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 dnd5e veleni srd 5.2.1 dnd5eapi cc-by abilita lessico
+- **Origine:** il lotto 2 previsto era «abilità e veleni» per 5.x; si sono rivelate due cose diverse. Numero provvisorio, si rinumera al merge.
+- **Testo:** `sistemi/dnd5e/dati/veleni_malattie.toml` ha i 14 veleni dell'API `2024/poisons` (SRD 5.2.1, CC-BY-4.0): nome, via (ingerito, inalato, a contatto, ferita), prezzo in monete d'oro, CD e tiro salvezza (tutti Costituzione) e, dove il testo li dà, danni e tipo (dadi fra parentesi), `meta_danni_se_riesce` (la riuscita li dimezza) e durata dello stato avvelenato (`durata`, `unita_durata`: 8 veleni su 14 hanno la durata, 7 i danni). Nessuna descrizione. L'API 2014 (SRD 5.1) non ha veleni, quindi la capacità è dell'SRD 5.2.1; le malattie non sono voci dell'SRD. Estrattore `--scrivi`/`--check`: con `RS_5X_CACHE` dichiarata non va in rete (manca un file, errore), e se l'API cambia forma (campo assente, prezzo non numerico, elenco senza `results`) si ferma con un messaggio. Audit a quattro sistemi: `dnd5e` da 1 a 2 capacità con dati su 40.
+- **Decisioni:** le abilità di 5.x non entrano come `lessico.abilita`: in 3.5 e in PF1e quella capacità è il lessico italiano dei termini ufficiali (ADR-0110) che `validate_prosa` e `domande_developer` leggono; un elenco inglese di 18 nomi la falserebbe. Entreranno con i nomi italiani del lessico, o con una capacità propria se Jfs la vuole.
+- **Decisioni (attribuzione):** il regolista ha visto che la frase che CC-BY-4.0 richiede non stava nel repo; è in `LICENSES.md`, sottosezione «L'SRD 5.2.1 di D&D 5e sta sotto CC-BY-4.0», e il file dei dati rimanda lì. Wizards chiede di non aggiungere altri riferimenti a suo nome.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py scripts/tests/test_audit_usabilita.py scripts/tests/test_prova_non_d20.py` (60 passati, col nuovo test dell'estrattore: `veleno()` su un testo con CD, dadi e durata, e due record che devono fermarsi, senza prezzo e con prezzo storto); `RS_5X_CACHE=<cartella> python3 plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
+- **Questioni aperte:** le abilità di 5.x e PF2e; i pericoli e le afflizioni di PF2e (lotto 3); la prova al tavolo.
+- **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`
+### MS-0523 · 2026-12-21 · R-319 lotto 2: un talento con nome italiano abbinato alla fonte, tre no
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** —

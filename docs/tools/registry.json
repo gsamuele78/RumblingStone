@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 187,
+  "tool_count": 189,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -10636,7 +10636,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/dm.py",
-      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.",
+      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
       "stability": "stable",
       "stdlib_only": true,
@@ -10645,7 +10645,7 @@
       ],
       "args": [
         {
-          "name": "prep|post|session|recap|handout|maps|hype|dossier|skills|doctor|volume|corredo|bestiario|prosa|regole|asset|ambiente|booklet|prompts|gruppo|sistemi|regola",
+          "name": "prep|post|session|recap|handout|maps|hype|dossier|skills|doctor|volume|corredo|bestiario|prosa|regole|asset|ambiente|booklet|prompts|gruppo|sistemi|regola|registro",
           "type": "subcommand",
           "required": true,
           "default": null,
@@ -10671,7 +10671,8 @@
             "prompts",
             "gruppo",
             "sistemi",
-            "regola"
+            "regola",
+            "registro"
           ],
           "repeatable": false,
           "desc": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check. «regola» consulta in sola lettura le regole nei dati dei sistemi (R-297) e passa dall'esecutore di R-235 allo strumento regola_consulta."
@@ -12636,6 +12637,83 @@
       "idempotent": true
     },
     {
+      "id": "mcp_server_sdk",
+      "path": "scripts/mcp_server_sdk.py",
+      "invocation": "python3 scripts/mcp_server_sdk.py --self-check",
+      "summary": "Lo stesso server MCP di mcp_server.py, costruito con l'SDK ufficiale `mcp` (R-305, canale testing, ADR-0099): stesso catalogo, stessa porta dmcore.esecutore, stesse difese. Gira accanto a quello a mano finche' le soglie del nodo R-305 non lo promuovono. Senza l'SDK esce 2.",
+      "use_case": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»",
+      "stdlib_only": false,
+      "external_deps": [
+        "mcp"
+      ],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--allow-write",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Abilita i tool che scrivono contenuto o fanno commit."
+        },
+        {
+          "name": "--self-check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Costruisce il server, conta i tool e esce."
+        },
+        {
+          "name": "--timeout",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Secondi massimi per chiamata."
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "stdin chiuso, uscita pulita (o --self-check senza guasti)",
+        "2": "SDK `mcp` non installato"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "il catalogo dipende solo dal manifest"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "stability": "beta",
+      "inputs": [],
+      "consumes_schema": null,
+      "produces_schema": null,
+      "idempotent": true,
+      "docs": [
+        "plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md"
+      ],
+      "tests": [
+        "scripts/tests/test_mcp_sdk.py"
+      ]
+    },
+    {
       "id": "memoria",
       "path": "scripts/memoria.py",
       "category": "G-orchestration-governance",
@@ -14003,6 +14081,104 @@
       ],
       "docs": [
         "docs/INDEX.md"
+      ]
+    },
+    {
+      "id": "misura_mcp_sdk",
+      "path": "scripts/misura_mcp_sdk.py",
+      "invocation": "python3 scripts/misura_mcp_sdk.py tutto --prove 5",
+      "summary": "Misura il server MCP con l'SDK contro quello a mano: parita' tool per tool, tempo di avvio, e il bundle (numero, peso e ruote compilate di `pip download` per una piattaforma). Esce 1 se non rispetta le soglie del nodo R-305.",
+      "use_case": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»",
+      "stdlib_only": true,
+      "external_deps": [],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "comando",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": [
+            "parita",
+            "avvio",
+            "bundle",
+            "tutto"
+          ],
+          "repeatable": false,
+          "desc": "parita, avvio, bundle o tutto."
+        },
+        {
+          "name": "--prove",
+          "type": "int",
+          "required": false,
+          "default": 5,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Prove di avvio (mediana)."
+        },
+        {
+          "name": "--piattaforma",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Piattaforma pip del bundle, es. manylinux2014_x86_64."
+        },
+        {
+          "name": "--python",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Versione di Python del bundle."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Una riga sola."
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "soglie rispettate",
+        "1": "almeno una soglia non rispettata (solo `tutto`)"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "tempi e scarico dipendono dalla macchina e dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "stability": "beta",
+      "inputs": [],
+      "consumes_schema": null,
+      "produces_schema": null,
+      "idempotent": true,
+      "docs": [
+        "plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md"
+      ],
+      "tests": [
+        "scripts/tests/test_mcp_sdk.py"
       ]
     },
     {

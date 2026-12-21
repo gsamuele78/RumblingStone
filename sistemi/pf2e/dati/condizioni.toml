@@ -1,5 +1,5 @@
 # sistemi/pf2e/dati/condizioni.toml: i nomi delle condizioni (prova R-298, solo nomi)
-# Fonte: Archives of Nethys, Conditions. Generato da plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py.
+# Fonte: Archives of Nethys, indice (categoria condition). Generato da plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py.
 
 condizioni = [
   "Blinded",
@@ -44,19 +44,11 @@ condizioni = [
   "Unfriendly",
   "Unnoticed",
   "Wounded",
-  "blinded",
-  "clumsy 1",
-  "concealed",
-  "dazzled",
-  "dying",
-  "grabbed",
-  "hidden",
-  "immobilized",
-  "observed",
-  "off-guard",
-  "prone",
-  "slowed",
-  "unconscious",
-  "undetected",
-  "wounded 1",
 ]
+
+legacy = [
+  "Flat-Footed",
+]
+
+[avventura_per_fonte]
+"Kingmaker Adventure Path" = 14
