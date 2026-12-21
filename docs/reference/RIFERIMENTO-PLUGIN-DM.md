@@ -9,10 +9,53 @@
 ## Che cosa è un plugin
 
 Una cartella del repo con un file `plugin.toml`, un modulo Python con gli hook
-e, più avanti, un verificatore. Oggi esiste il contratto e il suo validatore;
-il caricatore, `integrazioni.toml` e `dm.py doctor` per plugin arrivano con
-R-236 e R-313. Un plugin non è ancora caricato da nessuno: `plugin-esempio/`
-mostra la forma e basta.
+e, più avanti, un verificatore. Esistono il contratto e il suo validatore (R-312),
+l'elenco `integrazioni.toml` e il caricatore (R-236); `dm.py doctor` per plugin
+arriva con R-313. Un plugin si carica solo se `integrazioni.toml` lo elenca con
+`attivo = true`; `plugin-esempio/` mostra la forma ed è spento.
+
+## Accendere un plugin: `integrazioni.toml` (R-236)
+
+Ogni tabella `[plugin.NOME]` ha `attivo` (booleano) e `cartella` (relativa alla
+radice del repo, solo `plugins/NOME` o `plugin-esempio`). `NOME` coincide col
+`nome` del `plugin.toml`; `nucleo` è riservato al motore. Lo schema è
+`scripts/schemas/integrazioni.schema.json`; il file ha ogni chiave spiegata da un
+commento. Un plugin spento o non elencato non esegue una riga del suo codice: i
+suoi comandi entrano nel registro leggendo `plugin.toml`, che è un dato, e solo
+se il plugin è acceso. `attivo` vale solo come booleano `true`: una stringa come
+`"no"` non accende niente e `integrazioni --check` la segnala.
+
+```
+python3 scripts/dm.py integrazioni                    # elenco
+python3 scripts/dm.py integrazioni abilita esempio    # o disabilita
+python3 scripts/dm.py integrazioni --check [--json]   # esce 1 con file e riga di ogni difetto
+```
+
+`abilita` e `disabilita` riscrivono solo la riga `attivo`, lasciano commenti e
+terminatori di riga, ricontrollano il testo con lo schema prima di scrivere e
+scrivono con un file temporaneo e `os.replace`.
+
+## Il caricamento (R-236)
+
+- `importlib.util.spec_from_file_location`, solo per un plugin elencato e acceso,
+  con la cartella nel formato dello schema e sotto `plugins/` o `plugin-esempio/`;
+  `..`, percorsi assoluti e collegamenti simbolici (anche di una cartella
+  intermedia) sono rifiutati, e il modulo deve essere un file della cartella.
+- Gli entry point non si usano (ADR-0193: in un clone senza installazione ne
+  trovano 0 su 10 e accettano `os:system`).
+- pluggy 1.6.0 sta in `scripts/dmcore/_vendor/pluggy/` con versione e sha256 per
+  file in `LIBRERIE.toml` (un test li ricontrolla) e gestisce solo gli hook
+  `dm_registra`, `dm_verifica` e `dm_su_sessione_chiusa`. Il pluggy del sistema
+  (quello di pytest) è un altro pacchetto e non si mescola.
+- Il modulo ha il nome `dm_plugin_NOME` in `sys.modules`. Un modulo che lancia
+  un errore diventa un errore di caricamento che nomina il plugin.
+
+Limiti dichiarati. Il percorso del file è chiuso, il contenuto no: un plugin
+acceso gira con tutti i privilegi di `dm.py` e può importare i moduli di
+`scripts/`. Fra il controllo del percorso e l'esecuzione c'è una finestra
+(TOCTOU) che conta solo per chi può già scrivere nel repo. `dm_verifica` non è
+ancora chiamato da `dm.py doctor` (R-313), e i piloti ComfyUI e Homebrewery non
+passano ancora da qui.
 
 ## Il file `plugin.toml`
 
@@ -30,8 +73,7 @@ mostra la forma e basta.
 Ogni comando ha `riassunto`, `scrive` (booleano), `ingresso` e `uscita`.
 `ingresso` è uno schema con `type = "object"`; `uscita` è uno schema con `type`
 fra `object`, `array` e `string`. `scrive = true` vuol dire che il comando
-scrive file: l'esecutore lo rifiuterà in sola lettura quando R-314 applicherà
-la dichiarazione. Una chiave che lo
+scrive file: `dm.py --sola-lettura` lo rifiuta (sezione «I permessi di scrittura»). Una chiave che lo
 schema non conosce è un errore.
 
 ## Come si prova, in locale
@@ -60,8 +102,8 @@ commento che la spiega.
   euristico: salta le stringhe su più righe e gli elenchi aperti, e dove non
   capisce il TOML ricade sulla riga dell'antenato più vicino.
 - Non segue il percorso fuori dalla cartella: rifiuta `modulo` con un
-  collegamento simbolico, ma il controllo di percorso vero è del caricatore
-  (R-236).
+  collegamento simbolico; il controllo di percorso vero è del caricatore
+  (sezione sul caricamento).
 
 ## Il validatore
 
@@ -71,3 +113,47 @@ commento che la spiega.
 `minProperties`, `propertyNames`). Lo scrive il repo, e non `jsonschema`,
 perché serve la riga del difetto in un file TOML; un test confronta l'esito
 con `jsonschema` quando è installato.
+
+## I permessi di scrittura (R-314)
+
+Ogni comando dichiara se scrive. Per i sottocomandi di `dm.py` la dichiarazione
+è la tabella `SCRIVE_COMANDI` in `scripts/dmcore/permessi.py`: `True` vuol dire
+che almeno un modo del comando scrive file, `False` che nessun modo scrive.
+Nel dubbio è `True`, perché un falso `True` costa un comando rifiutato in sola
+lettura e un falso `False` costa canone scritto di nascosto. Oggi dichiarano di
+non scrivere `doctor`, `plugin`, `regola`, `registro` e `sistemi`; `integrazioni` è `True` perché `abilita` e `disabilita` riscrivono `integrazioni.toml`.
+
+- **Si applica**: `python3 scripts/dm.py --sola-lettura <sottocomando>` esce 2 e
+  dice perché se il sottocomando scrive o non dichiara se scrive. Il flag vale
+  anche messo dopo il sottocomando e abbreviato (`--sola`).
+- **Si prova**: `test_permessi_plugin.py` fotografa i file prima e dopo, lancia
+  i comandi che dichiarano di non scrivere e fa fallire il test se uno tocca un
+  file. Un comando di un plugin che dichiara `scrive = false` entra nella stessa
+  prova quando R-316 la estenderà ai plugin.
+- **Non si vede**: una scrittura fuori dal repo, un file che git ignora, un modo del comando che il test
+  non lancia, e una scrittura che lascia il file uguale. Per questo la prova gira
+  solo sui comandi dichiarati `False` e con gli argomenti che il test sceglie.
+
+## Le interfacce generate dal registro (R-315)
+
+Il server MCP, il contratto dell'API REST e la riga di comando nascono dal
+registro dei comandi, e nessuno li scrive a mano.
+
+| Interfaccia | Da dove nasce | Dove sta |
+|---|---|---|
+| MCP | `interfacce.catalogo_mcp(registro)`: un descrittore per voce esponibile | `mcp_server.py`, `tools/list` |
+| REST | `interfacce.openapi(registro)`: una rotta `POST /v1/tool/<nome>` per voce esponibile, OpenAPI 3.1 | `docs/tools/openapi.json` |
+| Riga di comando | il parser di `dm.py` (`costruisci_parser()`), letto dal registro | `dm.py <sottocomando>` |
+
+`python3 scripts/dm.py registro --check-interfacce` esce 1 se le tre cose non
+coincidono più con il registro; `--emit-openapi` riscrive `openapi.json` e va
+rilanciato quando cambia il manifest o il registro (`tools_manifest.py --emit-all`
+non lo rigenera), e non parte con `--sola-lettura`. Il server REST non c'è
+ancora: R-237 lo scriverà leggendo `openapi.json`, e il contratto è verificato
+ma non servito. Il controllo confronta il catalogo MCP col solo nucleo del
+manifest; i sottocomandi li confronta col parser da cui il registro nasce.
+
+Aggiungere un comando è aggiungere una voce al registro: compare nel catalogo
+MCP e in `openapi.json` senza altro codice (prova: `test_interfacce.py -k voce_nuova`).
+La voce di un tool porta `nome_mcp`, `descrizione` e `annotazioni`: MCP e REST le leggono da lì.
+Le voci che arrivano dai plugin compariranno quando R-236 caricherà i plugin.

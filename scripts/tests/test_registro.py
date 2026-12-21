@@ -48,13 +48,12 @@ class TestCoincidenza(unittest.TestCase):
         for t in TOOLS:
             self.assertIs(self.r.get(t["id"])["scrive"], e._scrive(t), t["id"])
 
-    def test_i_comandi_non_dichiarano_scrive_e_il_check_lo_dice_come_avviso(self):
+    def test_i_comandi_dichiarano_scrive_e_il_check_non_ha_avvisi(self):
         for v in self.r.voci():
             if v["tipo"] == "comando":
-                self.assertIsNone(v["scrive"], v["chiave"])
+                self.assertIn(v["scrive"], (True, False), v["chiave"])
         esito = reg.verifica(self.r, AP, TOOLS)
-        self.assertEqual(len(esito["avvisi"]), 1)
-        self.assertIn("R-314", esito["avvisi"][0])
+        self.assertEqual((esito["errori"], esito["avvisi"]), ([], []))
 
     def test_un_sottocomando_che_inoltra_i_flag_lo_dichiara(self):
         self.assertTrue(self.r.get("dm asset")["schema_ingresso"].get("x-inoltra"))

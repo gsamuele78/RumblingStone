@@ -68,6 +68,13 @@ jobs:
       - name: Tool manifest conformance gate (ADR-0012)
         run: python scripts/tools_manifest.py --check
 
+      # R-311 e R-315 (ADR-0193): il registro dei comandi coincide col manifest e col
+      # parser di dm.py; il catalogo MCP e docs/tools/openapi.json nascono dal registro.
+      - name: Registro dei comandi e interfacce generate (dm.py registro)
+        run: |
+          python scripts/dm.py registro --check
+          python scripts/dm.py registro --check-interfacce
+
       # ADR-0124 e ADR-0099: un verificatore (un --check, o uno che dichiara il
       # canale testing o stable) deve stare in un workflow o in
       # plans/eval/componenti.json, o avere in ESENTI_CI la sua ragione. Testing:

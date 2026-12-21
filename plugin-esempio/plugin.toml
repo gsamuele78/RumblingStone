@@ -3,6 +3,7 @@
 #   python3 scripts/dm.py plugin --check la-tua-cartella
 # Lo schema è scripts/schemas/plugin.schema.json (`dm.py plugin --schema`).
 # Ogni difetto esce con file e riga. Una chiave che non c'è nello schema è un errore.
+# Per accenderlo: python3 scripts/dm.py integrazioni abilita esempio (integrazioni.toml, R-236).
 
 # Identificatore: minuscole, cifre e trattino basso, da 2 a 32 caratteri. È anche
 # il nome della tabella [plugin.<nome>] di integrazioni.toml (R-236).
