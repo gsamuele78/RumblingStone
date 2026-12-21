@@ -6497,3 +6497,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** banco con 22 difetti iniettati: 19 prima, 22 dopo (il vecchio validatore andava in crash su `args` non lista). Il manifest vero aveva 28 non conformità allo schema che il validatore a mano non vedeva, corrette (12 voci di valori di riposo e il campo `mcp_vietati`, che il server MCP usa e lo schema non conosceva). `--check` 2,75 s prima, 2,96 s dopo. Bundle: 5 ruote, 574 KB, una compilata.
 - **Questioni aperte:** `jsonschema` è in canale testing ma il cancello `tools_manifest --check` è bloccante: ADR-0099 vuole che un passo bloccante dipenda da componenti stable, e `test_canali.py` non lo vede. Promozione con 10 run e 14 giorni.
 - **Trovato nel repo:** `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md` · `scripts/tests/test_manifest_banco.py`
+
+### MS-0530 · 2026-12-21 · R-302, jsonschema si importa dentro validate e non in testa al modulo
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-302
+- **Temi:** jsonschema import mcp server dipendenze regressione
+- **Origine:** rilievo P2 di Codex sulla #1020, verificato.
+- **Testo:** `mcp_server.py` e `dmcore/esecutore.py` importano `mcp_key` da `tools_manifest`. Con `jsonschema` importato in testa al modulo, un ambiente senza le dipendenze del progetto faceva uscire il server MCP con 2 prima di servire. L'import ora sta dentro `validate`, che esce con 2 e il messaggio di prima.
+- **Misura:** prima, l'import di `tools_manifest` con jsonschema bloccato usciva con 2; ora si importa e `validate` esce con 2. 44 test passano.
+- **Trovato nel repo:** `scripts/tools_manifest.py` · `scripts/tests/test_tools_manifest.py`
