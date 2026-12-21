@@ -87,6 +87,9 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302: il manifest dei tool si valida con `jsonschema` (scelta di Jfs, ruote co… | 🟡 `jsonschema` è in testing con un cancello bloccante che lo usa: promozione a stable da fare. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-314: i permessi di scrittura si dichiarano, si applicano e si provano.… | 🟢 I 24 comandi di `dm.py` dichiarano `scrive`: 5 `False` (doctor, plugin, regola, registro, sistemi), 19 `True`; l'avviso di R-311 diventa errore. In sola lett… |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-301, correzione: `write_group` scrive il nome del gruppo con `yaml.safe_dump`… | 🟢 Prova eseguita, 10 test passano; senza la correzione il nuovo test fallisce su 4 nomi. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320: i veleni di 5e registrano anche il danno ricorrente di Pale Tincture (… | MS-0526 |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-301: PyYAML al posto dei due parser YAML a mano (`dmcore/config.py`,… | 🟢 Prova eseguita, 60 test passano. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-300: censimento delle soluzioni nostre contro lo standard della community (24… | 🟡 Censimento in sola lettura; R-305 aggiunge il server MCP con SDK (`scripts/mcp_server_sdk.py`, `scripts/misura_mcp_sdk.py`, job `mcp-sdk` in testing, non blo… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-312: il contratto del plugin. `plugin.toml` ha uno schema JSON, un esempio co… | 🟢 Contratto in piedi. Otto chiavi (nome, versione, descrizione, canale, modulo, capacita, dipendenze_esterne, comandi), ogni comando con riassunto, `scrive`, s… |
@@ -95,14 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320: l'estrattore delle condizioni PF2e rifiuta un indice che perde un gruppo… | MS-0521 |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-311: il registro unico dei comandi. `scripts/dmcore/registro.py` ha una voce… | 🟢 Registro e verifica in piedi. Il registro parte dal manifest di R-235 e dal parser di `dm.py` (ora in `costruisci_parser()`), non da una terza lista: 212 voc… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 1: le condizioni PF2e passano da 57 stringhe (15 erano rimandi nel… | MS-0519 |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-300: censimento delle soluzioni nostre contro lo standard della community (24… | 🟡 Censimento in sola lettura; R-305 aggiunge il server MCP con SDK (`scripts/mcp_server_sdk.py`, `scripts/misura_mcp_sdk.py`, job `mcp-sdk` in testing, non blo… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319: nodo figlio di R-292 per le schede «non verificabili» di… | 🟡 Parziale: il resto dipende da dati che le fonti non hanno. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-297: `dm.py regola`, la consultazione in sola lettura delle 12 capacità di re… | 🟡 in corso: prova al tavolo a Jfs |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 526 voci, l'ultima MS-0526 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 529 voci, l'ultima MS-0529 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

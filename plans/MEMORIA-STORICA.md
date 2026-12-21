@@ -6451,7 +6451,42 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** su 11 template il parser a mano dava 23 differenze con PyYAML, tutte di due tipi: la legenda conservava le virgolette delle chiavi quotate (`"#"` invece di `#`, `":"` rotto in `swamp-islands`) e il blocco `grid` porta l'a-capo finale (tolto in `leggi_template`). `--env forest` prima e dopo: cambiano solo le virgolette nella legenda.
 - **Trovato nel repo:** `scripts/tests/test_yaml_standard.py` · `scripts/suggest_map.py` · `scripts/dmcore/config.py`
 
-### MS-0526 · 2026-12-21 · R-302: il manifest dei tool si valida con jsonschema
+### MS-0526 · 2026-12-21 · R-320: i veleni di 5e hanno anche il danno ricorrente di Pale Tincture
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 dnd5e veleni pale tincture danni successivi codex regolista
+- **Origine:** dopo il rilievo di Codex su Burnt Othur Fumes (#1014), il regolista ha trovato lo stesso vuoto in Pale Tincture, che ripete il tiro ogni 24 ore con 1d6 su un tiro fallito. Il coordinatore ha chiesto i dati completi sui danni, non solo dichiarati.
+- **Testo:** l'estrattore legge anche «repeats the save every N hours, taking X (dice) damage» e scrive `danni_successivi` e `ogni_ore`; Pale Tincture ha 1d6 ogni 24 ore. I veleni con `danni_successivi` sono due, Burnt Othur Fumes e Pale Tincture, e nessun altro testo ha la clausola.
+- **Decisioni:** le clausole non numeriche (incoscienza di Spider's Sting, velocità dimezzata di Torpor, paralisi di Crawler Mucus, tiri riusciti che chiudono il veleno) restano fuori dai dati: sono scelte di «solo nomi e numeri» (ADR-0126), dichiarate nella guida.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py` (36 passati); `--check` dell'estrattore pulito sulla cache.
+- **Questioni aperte:** il lotto 3 (pericoli e afflizioni di PF2e); la prova al tavolo.
+- **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`
+### MS-0527 · 2026-12-21 · R-301, il nome del gruppo si scrive con yaml.safe_dump
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-301
+- **Temi:** yaml pyyaml group config regressione
+- **Origine:** rilievo P2 di Codex sulla #1016, verificato.
+- **Testo:** `write_group` scriveva `group: {nome}` senza virgolette. La regex di `gruppo_nuovo` ammette `true`, `null`, `no`, `123`, `1e3`: PyYAML li rilegge come booleano, null o numero e `load_group` alza `ConfigError`. Il parser a mano non aveva il difetto. Ora il valore passa da `yaml.safe_dump`.
+- **Misura:** il test sui cinque nomi fallisce su 4 senza la correzione e passa con essa.
+- **Trovato nel repo:** `scripts/dmcore/config.py` · `scripts/tests/test_yaml_standard.py`
+
+### MS-0528 · 2026-12-21 · R-314, ogni comando dichiara se scrive e la dichiarazione si applica e si prova
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-314
+- **Temi:** permessi sola-lettura dm-py registro scrive prova-di-contratto
+- **Origine:** Jfs, 21/12 07:09: plugin con permessi che l'esecutore applica; R-235 aveva trovato sei tool che dichiaravano di sola lettura e scrivevano.
+- **Testo:** `scripts/dmcore/permessi.py` ha la tabella `SCRIVE_COMANDI` (24 sottocomandi: 19 scrivono in almeno un modo, 5 no), `rifiuto_sola_lettura()`, e gli attrezzi della prova (`istantanea`, `toccati`, `misura_comando`, `controlla_dichiarazione`). `dm.py --sola-lettura SOTTOCOMANDO` esce 2 per ciò che scrive o non dichiara. Il registro prende `scrive` dalla tabella e `registro --check` dà errore, non più avviso, per un comando senza dichiarazione o per una voce della tabella che non è un sottocomando.
+- **Decisioni:** nel dubbio `True` (un falso `True` costa un comando rifiutato, un falso `False` canone scritto di nascosto); `prep` è `True` perché con `--refresh` rigenera il catalogo; la prova gira solo sui `False`, con argomenti scelti dal test, e usa `git status` come foto sul repo.
+- **Verifica:** 14 test in `test_permessi_plugin.py` (il flag vale anche dopo il sottocomando; la foto di git legge i nomi con accenti; colgono un file scritto, uno modificato, uno cancellato; i 5 comandi veri non toccano niente); `test_registro` aggiornato (nessun avviso); `dm.py registro --check` senza avvisi; banco prima/dopo «uguali»; copertura 96%.
+- **Questioni aperte:** la foto di git non vede una scrittura che lascia il contenuto uguale né file ignorati da git; una scrittura fuori dal repo non si vede; i comandi dei plugin entrano nella prova con R-316.
+### MS-0529 · 2026-12-21 · R-302: il manifest dei tool si valida con jsonschema
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** ADR-0192

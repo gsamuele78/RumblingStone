@@ -56,7 +56,7 @@ def write_group(repo: Path, group: str) -> Path:
         "# Gruppo di campagna attivo in questa working copy.\n"
         "# Il canone vive sul branch campaign-group-<group> (ADR-0007;\n"
         "# vedi campaign/DM-CAMPAIGN-PLAYBOOK.md §7).\n"
-        f"group: {group}\n",
+        + yaml.safe_dump({"group": group}, default_flow_style=False),
         encoding="utf-8",
     )
     return path
