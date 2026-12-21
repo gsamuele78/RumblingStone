@@ -51,6 +51,9 @@ def veleno(j: dict) -> dict:
         m = re.search(r"successive failed save[^.]*?\((\d+d\d+)\) \w+ damage", t)
         if m:
             r["danni_successivi"] = m.group(1)
+        m = re.search(r"repeats the save every (\d+) hours?, taking \d+ \((\d+d\d+)\) \w+ damage", t)
+        if m:
+            r["ogni_ore"], r["danni_successivi"] = int(m.group(1)), m.group(2)
     m = re.search(r"Poisoned condition for (\d+d\d+|\d+) (hour|minute)s?\b", t)
     if m:
         r["durata"], r["unita_durata"] = m.group(1), m.group(2)
