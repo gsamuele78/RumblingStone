@@ -3010,7 +3010,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/dm.py",
-      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto.",
+      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
       "stability": "stable",
       "stdlib_only": true,
@@ -7879,7 +7879,7 @@
       "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json. Con --ci dice quali verificatori non girano in CI né nel registro delle misure.",
       "use_case": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»",
       "stability": "stable",
-      "stdlib_only": true,
+      "stdlib_only": false,
       "external_bins": [],
       "args": [
         {
@@ -7983,6 +7983,9 @@
       ],
       "docs": [
         "docs/reference/TOOL-AUTHORING-STANDARD.md"
+      ],
+      "external_deps": [
+        "jsonschema"
       ]
     },
     {
@@ -11422,7 +11425,9 @@
         {
           "path": "plans/letture-a-freddo.json",
           "kind": "json",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -11529,7 +11534,9 @@
         {
           "path": "plans/scrittura/voti.json",
           "kind": "json",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -11942,14 +11949,17 @@
         {
           "path": "*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "required": true
         }
       ],
       "outputs": [
         {
           "path": "REVISIONE-*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -12015,14 +12025,17 @@
         {
           "path": "skills/*/references/*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "required": true
         }
       ],
       "outputs": [
         {
           "path": "skills/*/references/*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -15748,8 +15761,9 @@
         {
           "path": "**/*.md",
           "kind": "markdown",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -16181,26 +16195,30 @@
         {
           "path": "<uscita>/piano.json",
           "kind": "json",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": "<piano>/ESITO.md",
           "kind": "markdown",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": ".claude/agent-evals/ESITI.jsonl",
           "kind": "json",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": "<uscita>/<caso>/ (risposta.md, trace.jsonl, files/, cli.txt)",
           "kind": "directory",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {

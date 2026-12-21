@@ -245,13 +245,15 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [x] nessun parser a mano rimasto · `! grep -rnE "def (_parse_kv|parse_yaml_doc)" scripts/dmcore scripts/suggest_map.py`
     - [x] i template di mappa si leggono come prima, tranne le virgolette delle chiavi della legenda (era un difetto) · `python3 -m pytest -q scripts/tests/test_yaml_standard.py`
 
-- [ ] **R-302** Il manifest dei tool si valida con lo schema (fastjsonschema, già adottato da ADR-0112), restano a mano solo i controlli semantici
-  - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
-  - Chiusura: `tools_manifest.validate` applica `schemas/tool_manifest.schema.json` con lo stesso validatore del resto del repo; il controllo che il `use_case` sia una domanda e i campi di `sistema` restano codice; il numero di difetti presi sul banco con difetti iniettati non scende.
-  - Misura: `python3 scripts/tools_manifest.py --check` esce 0 (155 conformi oggi) e il banco con i difetti iniettati prende almeno quanto prima.
+- [ ] **R-302** Il manifest dei tool si valida contro lo schema con `jsonschema` (scelta di Jfs 21/12), restano a mano solo i controlli semantici
+  - Padre: R-300 · Canale: testing · Resp: `integratore-dm`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; card cmsg_019sykApdKEBBe8D8NJyiFEG5vynKabRmswZqyLrTP11iE (risposta: jsonschema, tutte le dipendenze nel bundle, ruote compilate incluse); rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `tools_manifest.validate` applica `scripts/schemas/tool_manifest.schema.json` con `jsonschema` (Draft 7); restano codice id unici, `use_case` che sia una domanda e il file del tool; il banco con 22 difetti iniettati prende 22 su 22 (prima 19); `jsonschema` sta in `requirements.txt`, nel registro dei canali (testing) e nel bundle offline.
+  - Misura: `python3 -m pytest -q scripts/tests/test_manifest_banco.py scripts/tests/test_tools_manifest.py` passa; misure prima e dopo in `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md`.
   - Criteri:
-    - [ ] il banco con difetti iniettati prende almeno quanto prima · `python3 -m pytest -q scripts/tests/test_tools_manifest.py`
-    - [ ] le regole sugli enum non sono più copiate nel codice · `! grep -n "cat_enum\|lang_enum\|stab_enum" scripts/tools_manifest.py`
+    - [x] il banco con difetti iniettati prende almeno quanto prima (19) · `python3 -m pytest -q scripts/tests/test_manifest_banco.py`
+    - [x] le regole sugli enum non sono più copiate nel codice · `! grep -n "cat_enum\|lang_enum\|stab_enum" scripts/tools_manifest.py`
+    - [x] il manifest vero conforma allo schema · `python3 scripts/tools_manifest.py --check`
+    - [ ] `jsonschema` è promosso a stable (10 run su main e 14 giorni, ADR-0099) · `grep -q '"jsonschema": ("stable"' scripts/binari.py`
 
 - [ ] **R-303** Un solo helper per GitHub (`gh api`) negli undici script che lo chiamano ognuno a modo suo
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
@@ -753,7 +755,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-314** I permessi di scrittura dei plugin si applicano e si provano
   - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: un comando che scrive ha `scrive: true` nel registro; l'esecutore lo rifiuta in sola lettura e il test di contratto lancia il comando e confronta i file toccati con la dichiarazione, come ha fatto R-235 sui sei tool trovati marcati di sola lettura. Chi scrive canone passa sempre da `dm.py` (ADR-0007) e non da un plugin diretto.  <!-- validate-docs: futuro -->
+  - Chiusura: un comando che scrive ha `scrive: true` nel registro; l'esecutore lo rifiuta in sola lettura e il test di contratto lancia il comando e confronta i file toccati con la dichiarazione, come ha fatto R-235 sui sei tool trovati marcati di sola lettura. Chi scrive canone passa sempre da `dm.py` (ADR-0007) e non da un plugin diretto.
   - Misura: `python3 -m pytest -q scripts/tests/test_permessi_plugin.py` passa.
   - Criteri:
     - [ ] un comando che dichiara di non scrivere e scrive fa fallire il test · `python3 -m pytest -q scripts/tests/test_permessi_plugin.py -k dichiarazione_falsa`
@@ -761,11 +763,11 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-315** REST, MCP e riga di comando generati dal registro, senza endpoint scritti a mano
   - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `sviluppatore`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: il server MCP, l'API REST (R-237) e i sottocomandi di `dm.py` si generano dal registro; un cancello in CI boccia il disallineamento fra registro, `openapi.json` e catalogo MCP. Il nodo porta anche R-237 a dipendere dal registro (Dip e testo del contratto: generato dal registro e non dal manifest). Nessuna rotta e nessun tool scritti a mano: aggiungere una voce al registro li fa comparire tutti. Misura prima e dopo: tool e sottocomandi identici alla foto di R-235.  <!-- validate-docs: futuro -->
+  - Chiusura: il server MCP, il contratto dell'API REST (il server è R-237) e i sottocomandi di `dm.py` si generano dal registro; un cancello in CI boccia il disallineamento fra registro, `openapi.json` e catalogo MCP. Il Dip e il testo di R-237 (contratto generato dal registro e non dal manifest) cambiano in una PR sua: un nodo per PR. Nessuna rotta e nessun tool scritti a mano: aggiungere una voce al registro li fa comparire tutti. Misura prima e dopo: tool e sottocomandi identici alla foto di R-235.
   - Misura: `python3 scripts/dm.py registro --check-interfacce` esce 0.
   - Criteri:
     - [ ] REST, MCP e CLI coincidono col registro · `python3 scripts/dm.py registro --check-interfacce`
-    - [ ] una voce nuova del registro compare nelle tre interfacce senza altro codice · `python3 -m pytest -q scripts/tests/test_registro.py -k voce_nuova`
+    - [ ] una voce nuova del registro compare nelle tre interfacce senza altro codice · `python3 -m pytest -q scripts/tests/test_interfacce.py -k voce_nuova`
 
 - [ ] **R-316** Il test di contratto di ogni plugin: una suite sola, parametrica sui plugin accesi
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-312, R-313, R-314 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
@@ -2174,7 +2176,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] lotto 1: le condizioni PF2e sono i 42 nomi di Player Core, senza rimandi nel testo, con legacy e avventura a parte · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py`
     - [x] lotto 2: i 14 veleni dell'SRD 5.2.1 per 5.x (nome, via, prezzo, CD, tiro salvezza, danni, se la riuscita li dimezza, durata); l'attribuzione CC-BY-4.0 sta in `LICENSES.md`; le abilità di 5.x non entrano, perché `lessico.abilita` è il lessico italiano dei termini ufficiali (ADR-0110) e un elenco inglese lo falserebbe · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k 5e_veleni`
-    - [ ] lotto 3: pericoli e afflizioni per PF2e (le abilità solo con il lessico italiano) · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k pf2e_pericoli`
+    - [x] lotto 3: pericoli, malattie e maledizioni per PF2e, con i d'avventura solo come conto per fonte; le abilità restano aperte e entrano solo con i nomi italiani · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k pf2e_pericoli`
     - [x] lotto 4: le abilità di 5.x (18) e PF2e (17 di Player Core, 17 legacy, 16 d'avventura come conto) come `regole.abilita_usi`, nome e caratteristica chiave, non come `lessico.abilita` · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k abilita`
     - [ ] una prova di 5.x o PF2e al tavolo · `non verificabile: la prova sta a Jfs`
 

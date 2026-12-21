@@ -30,8 +30,7 @@ mostra la forma e basta.
 Ogni comando ha `riassunto`, `scrive` (booleano), `ingresso` e `uscita`.
 `ingresso` è uno schema con `type = "object"`; `uscita` è uno schema con `type`
 fra `object`, `array` e `string`. `scrive = true` vuol dire che il comando
-scrive file: l'esecutore lo rifiuterà in sola lettura quando R-314 applicherà
-la dichiarazione. Una chiave che lo
+scrive file: `dm.py --sola-lettura` lo rifiuta (sezione «I permessi di scrittura»). Una chiave che lo
 schema non conosce è un errore.
 
 ## Come si prova, in locale
@@ -71,3 +70,47 @@ commento che la spiega.
 `minProperties`, `propertyNames`). Lo scrive il repo, e non `jsonschema`,
 perché serve la riga del difetto in un file TOML; un test confronta l'esito
 con `jsonschema` quando è installato.
+
+## I permessi di scrittura (R-314)
+
+Ogni comando dichiara se scrive. Per i sottocomandi di `dm.py` la dichiarazione
+è la tabella `SCRIVE_COMANDI` in `scripts/dmcore/permessi.py`: `True` vuol dire
+che almeno un modo del comando scrive file, `False` che nessun modo scrive.
+Nel dubbio è `True`, perché un falso `True` costa un comando rifiutato in sola
+lettura e un falso `False` costa canone scritto di nascosto. Oggi dichiarano di
+non scrivere `doctor`, `plugin`, `regola`, `registro` e `sistemi`.
+
+- **Si applica**: `python3 scripts/dm.py --sola-lettura <sottocomando>` esce 2 e
+  dice perché se il sottocomando scrive o non dichiara se scrive. Il flag vale
+  anche messo dopo il sottocomando e abbreviato (`--sola`).
+- **Si prova**: `test_permessi_plugin.py` fotografa i file prima e dopo, lancia
+  i comandi che dichiarano di non scrivere e fa fallire il test se uno tocca un
+  file. Un comando di un plugin che dichiara `scrive = false` entra nella stessa
+  prova quando R-316 la estenderà ai plugin.
+- **Non si vede**: una scrittura fuori dal repo, un file che git ignora, un modo del comando che il test
+  non lancia, e una scrittura che lascia il file uguale. Per questo la prova gira
+  solo sui comandi dichiarati `False` e con gli argomenti che il test sceglie.
+
+## Le interfacce generate dal registro (R-315)
+
+Il server MCP, il contratto dell'API REST e la riga di comando nascono dal
+registro dei comandi, e nessuno li scrive a mano.
+
+| Interfaccia | Da dove nasce | Dove sta |
+|---|---|---|
+| MCP | `interfacce.catalogo_mcp(registro)`: un descrittore per voce esponibile | `mcp_server.py`, `tools/list` |
+| REST | `interfacce.openapi(registro)`: una rotta `POST /v1/tool/<nome>` per voce esponibile, OpenAPI 3.1 | `docs/tools/openapi.json` |
+| Riga di comando | il parser di `dm.py` (`costruisci_parser()`), letto dal registro | `dm.py <sottocomando>` |
+
+`python3 scripts/dm.py registro --check-interfacce` esce 1 se le tre cose non
+coincidono più con il registro; `--emit-openapi` riscrive `openapi.json` e va
+rilanciato quando cambia il manifest o il registro (`tools_manifest.py --emit-all`
+non lo rigenera), e non parte con `--sola-lettura`. Il server REST non c'è
+ancora: R-237 lo scriverà leggendo `openapi.json`, e il contratto è verificato
+ma non servito. Il controllo confronta il catalogo MCP col solo nucleo del
+manifest; i sottocomandi li confronta col parser da cui il registro nasce.
+
+Aggiungere un comando è aggiungere una voce al registro: compare nel catalogo
+MCP e in `openapi.json` senza altro codice (prova: `test_interfacce.py -k voce_nuova`).
+La voce di un tool porta `nome_mcp`, `descrizione` e `annotazioni`: MCP e REST le leggono da lì.
+Le voci che arrivano dai plugin compariranno quando R-236 caricherà i plugin.

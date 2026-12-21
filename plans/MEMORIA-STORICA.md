@@ -6463,8 +6463,79 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py` (36 passati); `--check` dell'estrattore pulito sulla cache.
 - **Questioni aperte:** il lotto 3 (pericoli e afflizioni di PF2e); la prova al tavolo.
 - **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`
+### MS-0527 · 2026-12-21 · R-301, il nome del gruppo si scrive con yaml.safe_dump
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-301
+- **Temi:** yaml pyyaml group config regressione
+- **Origine:** rilievo P2 di Codex sulla #1016, verificato.
+- **Testo:** `write_group` scriveva `group: {nome}` senza virgolette. La regex di `gruppo_nuovo` ammette `true`, `null`, `no`, `123`, `1e3`: PyYAML li rilegge come booleano, null o numero e `load_group` alza `ConfigError`. Il parser a mano non aveva il difetto. Ora il valore passa da `yaml.safe_dump`.
+- **Misura:** il test sui cinque nomi fallisce su 4 senza la correzione e passa con essa.
+- **Trovato nel repo:** `scripts/dmcore/config.py` · `scripts/tests/test_yaml_standard.py`
 
-### MS-0527 · 2026-12-21 · R-320 lotto 4: le abilità di 5e e PF2e come regole, non come lessico
+### MS-0528 · 2026-12-21 · R-314, ogni comando dichiara se scrive e la dichiarazione si applica e si prova
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-314
+- **Temi:** permessi sola-lettura dm-py registro scrive prova-di-contratto
+- **Origine:** Jfs, 21/12 07:09: plugin con permessi che l'esecutore applica; R-235 aveva trovato sei tool che dichiaravano di sola lettura e scrivevano.
+- **Testo:** `scripts/dmcore/permessi.py` ha la tabella `SCRIVE_COMANDI` (24 sottocomandi: 19 scrivono in almeno un modo, 5 no), `rifiuto_sola_lettura()`, e gli attrezzi della prova (`istantanea`, `toccati`, `misura_comando`, `controlla_dichiarazione`). `dm.py --sola-lettura SOTTOCOMANDO` esce 2 per ciò che scrive o non dichiara. Il registro prende `scrive` dalla tabella e `registro --check` dà errore, non più avviso, per un comando senza dichiarazione o per una voce della tabella che non è un sottocomando.
+- **Decisioni:** nel dubbio `True` (un falso `True` costa un comando rifiutato, un falso `False` canone scritto di nascosto); `prep` è `True` perché con `--refresh` rigenera il catalogo; la prova gira solo sui `False`, con argomenti scelti dal test, e usa `git status` come foto sul repo.
+- **Verifica:** 14 test in `test_permessi_plugin.py` (il flag vale anche dopo il sottocomando; la foto di git legge i nomi con accenti; colgono un file scritto, uno modificato, uno cancellato; i 5 comandi veri non toccano niente); `test_registro` aggiornato (nessun avviso); `dm.py registro --check` senza avvisi; banco prima/dopo «uguali»; copertura 96%.
+- **Questioni aperte:** la foto di git non vede una scrittura che lascia il contenuto uguale né file ignorati da git; una scrittura fuori dal repo non si vede; i comandi dei plugin entrano nella prova con R-316.
+### MS-0529 · 2026-12-21 · R-302: il manifest dei tool si valida con jsonschema
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-302
+- **Temi:** jsonschema fastjsonschema manifest validazione schema bundle rpds
+- **Origine:** card su R-302 (fastjsonschema, jsonschema o nessuna dipendenza); Jfs 21/12 16:24: «Usa jsonschema e importa tutte le dipendenze mi sembra la soluzione piu stabile nel tempo», 16:25 «Va benissimo importa tutto ciò che serve», 16:26 «Ovviamente fai le misure prima e dopo».
+- **Testo:** `tools_manifest.validate` applica lo schema con `jsonschema`; ADR-0112 aveva scelto fastjsonschema per i dati di gioco di una skill, qui prevale la diffusione (748 mln di scarichi in 30 giorni contro 133) e la scelta esplicita di Jfs sul bundle con le ruote compilate (`rpds-py`).
+- **Misura:** banco con 22 difetti iniettati: 19 prima, 22 dopo (il vecchio validatore andava in crash su `args` non lista). Il manifest vero aveva 28 non conformità allo schema che il validatore a mano non vedeva, corrette (12 voci di valori di riposo e il campo `mcp_vietati`, che il server MCP usa e lo schema non conosceva). `--check` 2,75 s prima, 2,96 s dopo. Bundle: 5 ruote, 574 KB, una compilata.
+- **Questioni aperte:** `jsonschema` è in canale testing ma il cancello `tools_manifest --check` è bloccante: ADR-0099 vuole che un passo bloccante dipenda da componenti stable, e `test_canali.py` non lo vede. Promozione con 10 run e 14 giorni.
+- **Trovato nel repo:** `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md` · `scripts/tests/test_manifest_banco.py`
+
+
+### MS-0530 · 2026-12-21 · R-315, MCP e REST nascono dal registro e un cancello boccia il disallineamento
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-315
+- **Temi:** registro mcp rest openapi interfacce generate cancello
+- **Origine:** Jfs, 21/12 07:09: le API di `dm.py` si estendono con plugin e REST, MCP e riga di comando si generano dal registro.
+- **Testo:** `scripts/dmcore/interfacce.py` genera `catalogo_mcp(registro)` e `openapi(registro)`; il server MCP elenca i tool da lì e `docs/tools/openapi.json` è il contratto OpenAPI 3.1 della futura API REST (una rotta `POST /v1/tool/<nome>` per tool esponibile). `dm.py registro --check-interfacce` esce 1 se registro, catalogo MCP vivo, `openapi.json` e sottocomandi non coincidono; `--emit-openapi` riscrive il file. La voce di un tool porta ora anche `nome_mcp`, `descrizione` e `annotazioni`. Il controllo è un passo della CI.
+- **Decisioni:** `--emit-openapi` scrive un file e quindi non parte con `--sola-lettura` (trovato dalla revisione: il comando `registro` è dichiarato di sola lettura); il confronto col manifest vale per le sole voci del nucleo, così le voci dei plugin (R-236) non lo rompono; una sola regola per il nome MCP (`tools_manifest.mcp_nome`) e un errore se due voci ne hanno lo stesso; il contratto REST si genera ora e si verifica, ma nessun server lo serve (R-237); la riga di comando resta il parser di `dm.py` e il registro la legge; `openapi.json` pesa circa 590 KB perché ogni rotta porta il suo schema intero, senza `$ref`.
+- **Verifica:** catalogo generato uguale a quello costruito dal manifest su 178 tool; 46 test di server MCP ed esecutore passano; banco `cattura_uscite_tool.py` «uguali»; `mcp_server.py --self-check` 178/178; 15 test in `test_interfacce.py`, copertura 99%.
+- **Questioni aperte:** il Dip di R-237 dal registro non è ritoccato (un nodo per PR); i plugin non portano voci finché R-236 non li carica; senza `$ref` il file è grande; il controllo `--check-interfacce` confronta i sottocomandi con il parser da cui il registro nasce, quindi non vede una deriva fra manifest e parser; `tools/list` ricostruisce il registro a ogni chiamata (0,9 contro 2,6 ms).
+### MS-0531 · 2026-12-21 · R-302, jsonschema si importa dentro validate e non in testa al modulo
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-302
+- **Temi:** jsonschema import mcp server dipendenze regressione
+- **Origine:** rilievo P2 di Codex sulla #1020, verificato.
+- **Testo:** `mcp_server.py` e `dmcore/esecutore.py` importano `mcp_key` da `tools_manifest`. Con `jsonschema` importato in testa al modulo, un ambiente senza le dipendenze del progetto faceva uscire il server MCP con 2 prima di servire. L'import ora sta dentro `validate`, che esce con 2 e il messaggio di prima.
+- **Misura:** prima, l'import di `tools_manifest` con jsonschema bloccato usciva con 2; ora si importa e `validate` esce con 2. 44 test passano.
+- **Trovato nel repo:** `scripts/tools_manifest.py` · `scripts/tests/test_tools_manifest.py`
+
+### MS-0532 · 2026-12-21 · R-320 lotto 3: pericoli, malattie e maledizioni di PF2e, senza i nomi d'avventura
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 pf2e pericoli trappole malattie maledizioni archives of nethys product identity legacy
+- **Origine:** terzo lotto del nodo R-320 dopo la prova estesa su PF2e. Il coordinatore ha chiesto di separare i dati per fonte. Numero provvisorio, si rinumera al merge.
+- **Testo:** `sistemi/pf2e/dati/trappole.toml` ha 111 pericoli di regola, 53 legacy e il conto dei 627 d'avventura per fonte (117 fonti); `veleni_malattie.toml` ha le malattie (22 di regola, 14 legacy, 9 d'avventura) e le maledizioni (54, 29, 17), su 45 malattie e 100 maledizioni dell'indice. I veleni di PF2e sono oggetti con tratto Poison e restano fuori.
+- **Decisioni:** a parità di nome nei manuali di regole vale il più recente per data di uscita (deduzione dichiarata: l'indice lega i doppioni con `remaster_id` e `legacy_id` solo in parte: le 14 malattie doppie non hanno alcun legame, per pericoli e maledizioni i legami ci sono e concordano con la data). I nomi d'avventura non entrano nel repo (Product Identity, repo pubblico, regola del coordinatore): solo il conto per fonte. I titoli dei prodotti restano come attribuzione della fonte. L'estrattore si ferma se all'indice manca una fonte attesa (Core Rulebook e GM Core per i pericoli; Gamemastery Guide e GM Core per malattie e maledizioni), come già per le condizioni, e per le stesse ragioni di `r320-5x-veleni`: `--scrivi` con `--check` esce 2, una cache dichiarata con un file mancante è un errore e mai un ripiego sulla rete, una risposta di forma nuova o un errore di rete danno un messaggio. Il regolista ha trovato due fonti con `\r\n` nel nome nell'indice (Pathfinder #217 e #218): le chiavi dei conti si puliscono. I titoli dei prodotti d'avventura restano come chiave dei conti (approvati dal coordinatore come attribuzione della fonte).
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py` (8 passati, col test della guardia, di `--scrivi --check`, della cache incompleta e delle chiavi senza a capo); il regolista ha confrontato 283 record con l'indice, 96 doppioni e i nomi d'avventura contro i due file: nessun errore dopo la pulizia delle chiavi; `--check` dell'estrattore pulito sulla cache; suite intera e audit a quattro sistemi nel corpo della PR.
+- **Questioni aperte:** le abilità di 5.x e PF2e, che entrano solo con i nomi italiani o con una capacità propria; la prova al tavolo.
+- **Trovato nel repo:** `plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py` · `sistemi/pf2e/dati/trappole.toml` · `sistemi/pf2e/dati/veleni_malattie.toml` · `sistemi/pf2e/sistema.toml`
+
+### MS-0533 · 2026-12-21 · R-320 lotto 4: le abilità di 5e e PF2e come regole, non come lessico
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** —

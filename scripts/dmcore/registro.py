@@ -9,10 +9,9 @@ descrive. L'esecuzione resta di `dmcore.esecutore` (R-235).
 Il registro parte dal manifest e dal parser di `dm.py`: non ripete a mano quello
 che già dicono, lo legge. `verifica()` dice se i due coincidono ancora.
 
-Limite dichiarato: per i sottocomandi di `dm.py` il campo `scrive` vale `None`
-(non dichiarato), perché né il parser né il manifest dicono sottocomando per
-sottocomando che cosa scrive. Le dichiarazioni vere e la prova che reggono sono
-di R-314; finché non ci sono, `verifica()` le conta come avvisi e non le inventa.
+Il campo `scrive` dei sottocomandi di `dm.py` viene da `dmcore.permessi` (R-314):
+dichiarato per ognuno, applicato da `dm.py --sola-lettura` e provato dal test di
+contratto sui comandi che dichiarano di non scrivere.
 """
 from __future__ import annotations
 
@@ -22,6 +21,7 @@ import sys
 from typing import Any, Iterable
 
 from . import esecutore as e
+from . import permessi
 
 VERSIONE_REGISTRO = 1
 PLUGIN_NUCLEO = "nucleo"
@@ -114,6 +114,9 @@ def voce_di_tool(t: dict, plugin: str = PLUGIN_NUCLEO) -> dict:
         "riassunto": t["summary"],
         "schema_ingresso": d["inputSchema"], "schema_uscita": SCHEMA_USCITA_BUSTA,
         "scrive": e._scrive(t), "esponibile_mcp": e.mcp_eseguibile(t),
+        # quello che MCP e REST mostrano di un tool: le interfacce lo leggono da qui (R-315)
+        "nome_mcp": e.mcp_nome(t["id"]),
+        "descrizione": d["description"], "annotazioni": d["annotations"],
     }
 
 
@@ -180,7 +183,7 @@ def voci_di_comandi(ap: argparse.ArgumentParser, plugin: str = PLUGIN_NUCLEO) ->
         "chiave": f"dm {nome}", "tipo": "comando", "plugin": plugin,
         "riassunto": aiuti.get(nome) or f"sottocomando «{nome}» di dm.py",
         "schema_ingresso": schema_di_sottoparser(p), "schema_uscita": SCHEMA_USCITA_BUSTA,
-        "scrive": None,
+        "scrive": permessi.scrive_di(nome),
     } for nome, p in sorted(parser.items())]
 
 
@@ -228,10 +231,13 @@ def verifica(r: Registro, ap: argparse.ArgumentParser,
     if set(busta) - set(SCHEMA_USCITA_BUSTA["properties"]):
         errori.append("la busta ha campi che lo schema di uscita non descrive: "
                       + ", ".join(sorted(set(busta) - set(SCHEMA_USCITA_BUSTA["properties"]))))
-    senza = sorted(v["chiave"] for v in r.voci() if v["scrive"] is None)
+    senza = sorted(v["chiave"] for v in r.voci() if v["tipo"] == "comando" and v["scrive"] is None)
     if senza:
-        avvisi.append(f"{len(senza)} comandi di dm.py senza «scrive» dichiarato (R-314): "
+        errori.append(f"{len(senza)} comandi di dm.py senza «scrive» dichiarato (dmcore/permessi.py): "
                       + ", ".join(k.removeprefix("dm ") for k in senza))
+    esistenti = {v["chiave"].removeprefix("dm ") for v in r.voci() if v["tipo"] == "comando"}
+    for nome in sorted(set(permessi.SCRIVE_COMANDI) - esistenti):
+        errori.append(f"dmcore/permessi.py dichiara «{nome}», che non è un sottocomando di dm.py")
     return {"errori": errori, "avvisi": avvisi}
 
 
