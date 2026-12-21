@@ -965,6 +965,10 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Resp: Jfs dà il sì, poi thread «Chiusura piano…» con `impaginatore` · Dip: — · Dal: 2026-11-30 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §4 punto 1
   - Chiusura: intestazione, `INDEX.md` e `CHANGELOG.md` dicono ✅ nello stesso commit, o il piano dichiara cosa resta.
   - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (oggi ~40% e fermo dal 13/11).
+  - Criteri:
+    - [x] il piano dichiara cosa resta, con le misure del 2026-12-21 · `grep -q "Cosa resta il 2026-12-21" plans/PIANO-STANDARD-STAMPA.md`
+    - [ ] Jfs risponde alle tre card (ADR-0133, D2/I1/I5, V3) e il piano le recepisce · non verificabile: dipende da una risposta non scritta
+    - [ ] le 46 misure del volume sotto soglia hanno un nodo con `autore-prosa-gioco` · non verificabile: il nodo non esiste ancora
 
 - [x] **R-057** TRASVERSALE: la percentuale misurata è ~98 (98,5%, non ~96; conto del 9/12) e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
   - Padre: F · Ordine: 35 · Milestone: continuo · Visto: #739 · f41665dc · 2026-12-10 · azione piano

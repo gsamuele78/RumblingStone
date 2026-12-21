@@ -1,6 +1,6 @@
 # PIANO — Uno standard solo per i dati delle creature e per la stampa dei booklet
 
-> **Stato**: 🟡 in corso (2026-10-29). Audit A1-A3 fatti, misura registrata e in CI. D5 decisa (appendice), I3 fatto, I6 e I7 in parte; primo cieco di I6 votato (box nel riquadro, interlinea non decisa) · **Classe**: C per il codice, K per i master da convertire
+> **Stato**: 🟡 quasi chiuso (riconciliato il 2026-12-21, nodo R-056). Fatti: A1-A3, I2, I3, I6 (chiuso dal giudice dell'impaginazione, [ADR-0187](adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md)), VOL-1 a VOL-3, la misura in CI di 22 booklet. In attesa di card a Jfs: ADR-0133 (prova scaduta il 28/11), D2/I1/I5, V3. Residui dichiarati in «Cosa resta il 2026-12-21» · **Classe**: C per il codice, K per i master da convertire
 > **Nasce da**: la richiesta del DM del 2026-10-29, dopo la PR #295: *«uniformare tutti i master nel miglior template possibile […] e poi il miglior layout possibile per la stampa usando questo master di dati […] in una pipeline che azzera i glitch […] e sia misurabile e registri il miglioramento […] creando delle pipeline std e dei test concreti e reali e professionali che verifichino la correttezza, il miglioramento e l'aderenza agli standard professionali dell'editoria»*. Poi, sulla scheda di decisione: la #295 non si unisce, si rifà dentro questo standard (scelta B, «Fermarla»), e il layout si confronta con quello degli AP 3.5 e PF1e più apprezzati dalla community.
 > **Decisioni collegate**: [ADR-0105](adr/ADR-0105-ogni-creatura-esce-nello-stesso-riquadro.md) (il riquadro unico, proposta, nella #295); [ADR-0020](adr/ADR-0020-edizione-da-stampa-su-un-secondo-binario.md) (la catena Typst); [ADR-0070](adr/ADR-0070-l-apparato-di-lavoro-non-va-in-stampa-e-ogni-pagina-si-stampa-una-volta.md) (l'apparato non va in stampa).
 > **Misura riproducibile**: `python3 scripts/misura_stampa.py --tutti`, registro in [`docs/audit/stampa-booklet.json`](../docs/audit/stampa-booklet.json).
@@ -97,6 +97,41 @@ Le 4 colonne che restano sotto il 60% sono colonne di destra seguite da una
 scheda che non ci sta: continuarla nella pagina dopo vorrebbe dire
 spezzarla a pagina girata, che il criterio WotC esclude. Le toglierebbe solo
 un ordine diverso dall'alfabetico.
+
+## Cosa resta il 2026-12-21
+
+Riconciliazione dopo cinque settimane di fermo apparente: il piano era fermo
+nel testo, non nel lavoro. Dal 13/11 sono entrati [ADR-0145](adr/ADR-0145-l-ordine-del-booklet-della-serata-si-misura.md)
+(ordine e ruoli come cancello, segnalibri annidati, convergenza di typst),
+ADR-0184 (carattere e fregio), ADR-0188 (tabelle come gli AP) e
+[ADR-0187](adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md)
+(giudice dell'impaginazione, corpo 10,8 pt, box «leggi» in tondo), che decide
+il voto cieco rimasto aperto in I6.
+
+Misura di partenza di oggi, su main `b78e2818`:
+
+| Misura | Esito |
+|---|---|
+| `misura_stampa.py --tutti --check` | verde, 22 booklet sotto i tetti; pagine ARC-07: volume d'arco 322, serata Notte e Alba 165 |
+| `misura_distanza_pagine.py --volume --tutti --check` (testing) | **rosso: 46 misure sotto le soglie, in 11 booklet su 22** |
+| Delle 46, per misura | S1 introduzioni di capitolo 14 · S2 chiavi del testo sulla mappa 9 · S3 descrizioni vicine alla mappa 10 · S4 appendice sulla regione 12 · S5 ritratto del PNG 1 |
+| Serata Notte e Alba, la stampa del tavolo | 2 sotto soglia: S1 10 capitoli su 17 con introduzione, S3 nome 5% |
+
+Non si chiude con un ✅: 46 misure sotto soglia sono lavoro vero, e le
+introduzioni e le appendici sono prosa di gioco (`autore-prosa-gioco` con la
+skill di stile), non impaginazione. Il piano dichiara quindi cosa resta e dove
+va, invece di tenere caselle vecchie.
+
+| Voce | Stato | Dove va |
+|---|---|---|
+| ADR-0133, scheda a due colonne | prova scaduta il 28/11 senza risposta scritta | card a Jfs (consigliata: tenere) |
+| D2, I1, I5 (layout unico per tre renderer) | mai iniziati; la stampa passa solo da Typst | card a Jfs (consigliata: chiudere) |
+| V3, stampa di prova su carta | gesto di Jfs | card a Jfs (consigliata: a suo carico, piano chiuso) |
+| A4, censimento dei tre renderer | si fa solo se D2/I1/I5 restano | segue la card di D2 |
+| I4, schema delle creature | lo schema c'è (`statblock.schema.json`, ADR-0021) e l'esportatore genera la parte leggibile (`accosta_parte_leggibile`); la migrazione di tutto il Bestiario non è misurata | da misurare, non dichiarata fatta |
+| I7, schede PG nel tema comune | `scheda-pg.typ` importa il tema; margini e corpo propri | residuo minore, fuori dalla stampa a breve (Drappo non si stampa, Jfs 27/11) |
+| VOL-4, booklet centrato sulla serata | consegnato (Notte e Alba 165 pp.), 2 misure sotto soglia | prosa di gioco: nodo con `autore-prosa-gioco` |
+| VOL-5, promozione a stable | **non si può**: il passo del volume è rosso | dopo le 46 misure, 14 giorni e 10 corse |
 
 ## Decisioni proposte
 
@@ -199,7 +234,7 @@ un ordine diverso dall'alfabetico.
   Migrazione a lotti: ARC-07 e il Bestiario, poi il resto.
 - [ ] **I5** Rappresentazione intermedia e renderer unici, un elemento alla
   volta, con il confronto visivo delle pagine.
-- [~] **I6** Varianti di layout e scelta alla cieca del DM. Dal confronto
+- [x] **I6** _(chiuso il 2026-12-18 da ADR-0187: voto cieco del fascicolo 3, default corpo 10,8 pt e box «leggi» in tondo, scelto da Jfs su card; la scheda in colonna e le tabelle da ADR-0133 e ADR-0188)_ Varianti di layout e scelta alla cieca del DM. Dal confronto
   di A3: il corpo resta a 10 pt; si provano le schede a 9 pt e l'interlinea
   a 1,35-1,4; `pagine_con_immagine` resta registrata senza tetto, con
   obiettivo ≥ 0,3. Dal lato WotC: una variante «scheda in colonna», un
@@ -236,9 +271,9 @@ schede in appendice come *Red Hand of Doom***. [ADR-0122](adr/ADR-0122-il-volume
 - [x] **VOL-3** Card al DM: dove va ogni contenuto dei booklet di oggi nella
   struttura nuova, prima di togliere qualcosa (richiesta del 2026-11-10).
   Le quattro card hanno la risposta del DM dal 2026-11-10 (prima opzione).
-- [ ] **VOL-4** Una versione del booklet centrata sulla serata, che tiene il
+- [~] **VOL-4** _(consegnato come booklet di serata, ADR-0145 e le PR S1-S4 del 20/11; il 2026-12-21 Notte e Alba è a 2 misure sotto soglia)_ Una versione del booklet centrata sulla serata, che tiene il
   buono dell'attuale, misurata con S1-S5 e `misura_stampa` contro l'attuale.
-- [ ] **VOL-5** Promozione a stable dopo le scelte del DM, 14 giorni e 10 corse.
+- [ ] **VOL-5** _(bloccato: il passo del volume è rosso, 46 misure)_ Promozione a stable dopo le scelte del DM, 14 giorni e 10 corse.
 
 ## Fase 3 — Validazione
 
