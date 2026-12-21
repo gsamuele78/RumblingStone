@@ -6257,7 +6257,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il conto per nome del 3.5 oltre l'SRD, lettura delle liste paginate (solo nomi e numeri, ADR-0126).
 - **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd/misura_35_oltre_srd.py` · `plans/esperimenti/r292-oltre-srd/misura.toml`
 
-### MS-0511 · 2026-12-21 · ADR-0193: dm.py a plugin, con registro unico, accensione da file e verificatore per plugin
+### MS-0511 · 2026-12-21 · R-292 lotto 19: il 3.5 oltre l'SRD contato per nome
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 oltre srd nomi talenti incantesimi classi arkalseif paginazione
+- **Origine:** la scoperta del lotto 18: le liste per nome del sito si leggono tutte con `index.html%3Fpage=N`; il criterio «incantesimi e mostri per nome» era segnato non verificabile.
+- **Testo:** `conta_per_nome.py` legge le pagine delle liste (talenti 182, incantesimi 255, classi 52), tiene le edizioni 3.5 e confronta il nome normalizzato con i dati del repo. Talenti 2.787 voci, 2.211 con nome nel repo; incantesimi 4.105 e 3.781; classi 760 e 510. Le lacune maggiori: Eberron (talenti 121 su 356, incantesimi 52 su 200, classi 23 su 75) e Forgotten Realms (228 su 354 incantesimi, 58 su 127 classi). `misura.toml` porta solo conti e titoli di manuali.
+- **Decisioni:** il conto per edizione somma le voci di ogni manuale, quindi lo stesso nome in due manuali conta due volte; nomi scritti in un altro ordine («Acid Orb, Lesser») non si riconoscono e il conto per nome sottostima. I mostri si confrontano solo con le creature base (`creature_base`, `creature_base_dndtools`), non con il Bestiario; fra le 250 classi mancanti ci sono le undici «Epic ...» della DMG. Il confronto è per nome, non per testo: dice che una voce manca, non che una presente sia giusta. La pagina 1 si legge con `index.html`, perché `%3Fpage=1` rende una pagina d'errore. I mostri entrano con un limite: la lista del sito ha tre pagine e 47 voci 3.5 (17 con nome nelle creature base: Core 17 su 18, Eberron 0 su 9, Supplementals 0 su 20), perché D&D Tools ne ha trascritti pochi; per i mostri dei manuali non c'è una fonte per nome completa.
+- **Verifica:** `test_35_per_nome.py` (10 test, 1 con cache `RS_ARK_LISTE`).
+- **Questioni aperte:** colmare le lacune per manuale (parte da Eberron e Forgotten Realms), con una seconda fonte per i numeri; una fonte completa dei mostri dei manuali.
+- **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd-nomi/conta_per_nome.py` · `plans/esperimenti/r292-oltre-srd-nomi/misura.toml`
+
+### MS-0512 · 2026-12-21 · ADR-0193: dm.py a plugin, con registro unico, accensione da file e verificatore per plugin
 
 - **Data:** 2026-12-21
 - **PR:** —
