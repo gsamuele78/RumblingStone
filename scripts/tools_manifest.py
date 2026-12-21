@@ -33,12 +33,6 @@ import re
 import sys
 from pathlib import Path
 
-try:
-    from jsonschema import Draft7Validator
-except ImportError:           # il manifest si valida con jsonschema (R-302, requirements.txt)
-    print("[tools_manifest] manca jsonschema: pip install -r requirements.txt", file=sys.stderr)
-    raise SystemExit(2)
-
 REPO = Path(__file__).resolve().parent.parent
 SCRIPTS = REPO / "scripts"
 MANIFEST = SCRIPTS / "tools.manifest.json"
@@ -102,6 +96,11 @@ def validate(manifest: dict, schema: dict) -> list[str]:
     `jsonschema` sullo schema di `scripts/schemas/`; qui restano le regole che uno
     schema non dice: id unici, `use_case` che e' una domanda e non il `summary`,
     il file del tool che esiste."""
+    try:                       # solo qui: il server MCP importa questo modulo e resta senza dipendenze
+        from jsonschema import Draft7Validator
+    except ImportError:        # il manifest si valida con jsonschema (R-302, requirements.txt)
+        print("[tools_manifest] manca jsonschema: pip install -r requirements.txt", file=sys.stderr)
+        raise SystemExit(2)
     errors: list[str] = []
     validatore = Draft7Validator(schema)
     seen_ids: set[str] = set()

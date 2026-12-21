@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302, correzione: `tools_manifest` importa `jsonschema` solo dentro `validate`… | 🟢 Prova eseguita, 44 test passano; il nuovo test blocca jsonschema e controlla import e uscita 2 di `validate`. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-315: REST, MCP e riga di comando nascono dal registro. Il catalogo MCP del se… | 🟡 Il server MCP elenca i tool dal registro e il banco prima/dopo dà uscite identiche (46 test del server e dell'esecutore passano, catalogo uguale al manifest… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302: il manifest dei tool si valida con `jsonschema` (scelta di Jfs, ruote co… | 🟡 `jsonschema` è in testing con un cancello bloccante che lo usa: promozione a stable da fare. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-314: i permessi di scrittura si dichiarano, si applicano e si provano.… | 🟢 I 24 comandi di `dm.py` dichiarano `scrive`: 5 `False` (doctor, plugin, regola, registro, sistemi), 19 `True`; l'avviso di R-311 diventa errore. In sola lett… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319 lotto 2: «Critico Potente» diventa «Critico Poderoso» (nome italiano di P… | 🟡 Parziale: restano i prerequisiti PCGen. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 2: i 14 veleni dell'SRD 5.2.1 di D&D 5e come nomi e numeri (via, pr… | MS-0522 |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320: l'estrattore delle condizioni PF2e rifiuta un indice che perde un gruppo… | MS-0521 |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-311: il registro unico dei comandi. `scripts/dmcore/registro.py` ha una voce… | 🟢 Registro e verifica in piedi. Il registro parte dal manifest di R-235 e dal parser di `dm.py` (ora in `costruisci_parser()`), non da una terza lista: 212 voc… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 530 voci, l'ultima MS-0530 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 531 voci, l'ultima MS-0531 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

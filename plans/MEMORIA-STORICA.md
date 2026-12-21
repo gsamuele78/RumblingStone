@@ -6511,3 +6511,13 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** `--emit-openapi` scrive un file e quindi non parte con `--sola-lettura` (trovato dalla revisione: il comando `registro` è dichiarato di sola lettura); il confronto col manifest vale per le sole voci del nucleo, così le voci dei plugin (R-236) non lo rompono; una sola regola per il nome MCP (`tools_manifest.mcp_nome`) e un errore se due voci ne hanno lo stesso; il contratto REST si genera ora e si verifica, ma nessun server lo serve (R-237); la riga di comando resta il parser di `dm.py` e il registro la legge; `openapi.json` pesa circa 590 KB perché ogni rotta porta il suo schema intero, senza `$ref`.
 - **Verifica:** catalogo generato uguale a quello costruito dal manifest su 178 tool; 46 test di server MCP ed esecutore passano; banco `cattura_uscite_tool.py` «uguali»; `mcp_server.py --self-check` 178/178; 15 test in `test_interfacce.py`, copertura 99%.
 - **Questioni aperte:** il Dip di R-237 dal registro non è ritoccato (un nodo per PR); i plugin non portano voci finché R-236 non li carica; senza `$ref` il file è grande; il controllo `--check-interfacce` confronta i sottocomandi con il parser da cui il registro nasce, quindi non vede una deriva fra manifest e parser; `tools/list` ricostruisce il registro a ogni chiamata (0,9 contro 2,6 ms).
+### MS-0531 · 2026-12-21 · R-302, jsonschema si importa dentro validate e non in testa al modulo
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-302
+- **Temi:** jsonschema import mcp server dipendenze regressione
+- **Origine:** rilievo P2 di Codex sulla #1020, verificato.
+- **Testo:** `mcp_server.py` e `dmcore/esecutore.py` importano `mcp_key` da `tools_manifest`. Con `jsonschema` importato in testa al modulo, un ambiente senza le dipendenze del progetto faceva uscire il server MCP con 2 prima di servire. L'import ora sta dentro `validate`, che esce con 2 e il messaggio di prima.
+- **Misura:** prima, l'import di `tools_manifest` con jsonschema bloccato usciva con 2; ora si importa e `validate` esce con 2. 44 test passano.
+- **Trovato nel repo:** `scripts/tools_manifest.py` · `scripts/tests/test_tools_manifest.py`
