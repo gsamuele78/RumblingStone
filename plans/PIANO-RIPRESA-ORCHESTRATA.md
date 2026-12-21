@@ -735,7 +735,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-312** Il contratto del plugin: `plugin.toml` con schema, esempio e validatore
   - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: un plugin è una cartella con `plugin.toml` (nome, versione, capacità, comandi con schema di ingresso e di uscita, legge o scrive, dipendenze esterne, canale). Lo schema JSON del manifest e un plugin di esempio commentato stanno nella documentazione di riferimento e in `plugin-esempio/`; `dm.py plugin --check CARTELLA` dice per ogni difetto file e riga. Il primo plugin esterno vero, R-299, usa questo contratto; se R-299 parte prima, migra a questo alla sua chiusura.  <!-- validate-docs: futuro -->
+  - Chiusura: un plugin è una cartella con `plugin.toml` (nome, versione, capacità, comandi con schema di ingresso e di uscita, legge o scrive, dipendenze esterne, canale). Lo schema JSON sta in `scripts/schemas/plugin.schema.json`, `docs/reference/RIFERIMENTO-PLUGIN-DM.md` ne descrive le chiavi e il plugin di esempio commentato è in `plugin-esempio/`; `dm.py plugin --check CARTELLA` dice per ogni difetto file e riga. Il primo plugin esterno vero, R-299, usa questo contratto; se R-299 parte prima, migra a questo alla sua chiusura.
   - Misura: `python3 -m pytest -q scripts/tests/test_plugin_manifest.py` passa, compresa la prova ostile.
   - Criteri:
     - [ ] lo schema del manifest esiste ed è valido · `python3 scripts/dm.py plugin --schema | python3 -c 'import json,sys; json.load(sys.stdin)'`
@@ -2164,7 +2164,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] il conto prima/dopo per regola è nella PR e nell'audit · `python3 scripts/verifica_scheda.py Bestiario/png/druid-bear-ally-cr12.md`
     - [x] ogni lettore nuovo ha il suo test, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py scripts/tests/test_danno_naturale.py`
-    - [ ] i 4 talenti con nome italiano (Critico Potente, Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) si abbinano al nome inglese con la fonte italiana ufficiale · `non verificabile: manca la fonte italiana per tre nomi su quattro`
+    - [x] i 4 talenti con nome italiano (Critico Poderoso, Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) si abbinano al nome inglese: il primo dal Mephit, gli altri tre dalla fonte data da Jfs il 21/12; restano da valutare i prerequisiti PCGen e la pagina di due manuali · `python3 scripts/verifica_scheda.py Bestiario/png/bothor-malvur-cr6.md`
     - [ ] i dadi e i GS mancanti entrano nei dati con la pagina del manuale, o la riga resta dichiarata · `non verificabile: manca la pagina del manuale per i dadi e i GS`
     - [ ] gli scarti oggi non verificabili (Tempestas, Myconid Sovereign, Maewen) si chiudono con una build legale, su card di Jfs se cambiano numeri · `non verificabile: la build legale la decide Jfs su card`
 - [ ] **R-320** I dati di D&D 5.x e Pathfinder 2e oltre le condizioni, a lotti, solo nomi e numeri

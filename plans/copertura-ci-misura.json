@@ -72,6 +72,7 @@
   "scripts/dmcore/modelli.py": 94.2,
   "scripts/dmcore/modelli_35.py": 96.0,
   "scripts/dmcore/partita.py": 100.0,
+  "scripts/dmcore/plugin_manifest.py": 96.0,
   "scripts/dmcore/prestigio.py": 97.4,
   "scripts/dmcore/progressione.py": 100.0,
   "scripts/dmcore/regions.py": 93.6,
