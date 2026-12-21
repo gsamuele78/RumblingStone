@@ -65,6 +65,7 @@ from dmcore.esecutore import (  # noqa: E402,F401  (ri-esportati: chi importava 
     MANIFEST, ROOT, TETTO_OUTPUT, TIMEOUT, Rifiuto, _path_sicuro, _scrive, _tronca,
     _valida, a_mcp, carica, controlla, costruisci, descrittore, esegui,
 )
+from dmcore.interfacce import catalogo_mcp, registro_di_catalogo  # noqa: E402
 
 
 # --------------------------------------------------------------------------
@@ -93,7 +94,8 @@ class Server:
                      "NON parte: il server è read-only."))}
 
     def tools_list(self, _p: dict) -> dict:
-        return {"tools": [descrittore(n, t) for n, t in sorted(self.catalogo.items())]}
+        # il catalogo nasce dal registro (R-315): nessun descrittore scritto a mano qui
+        return {"tools": catalogo_mcp(registro_di_catalogo(self.catalogo))}
 
     def tools_call(self, p: dict) -> dict:
         nome = p.get("name")

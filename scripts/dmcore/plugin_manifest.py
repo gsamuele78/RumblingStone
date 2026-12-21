@@ -106,7 +106,7 @@ def righe_del_toml(testo: str) -> dict[tuple, int]:
     return righe
 
 
-def _riga(righe: dict[tuple, int], perc: tuple) -> int:
+def riga_di(righe: dict[tuple, int], perc: tuple) -> int:
     """La riga del percorso, o del suo antenato più vicino, o 1."""
     p = tuple(perc)
     while p:
@@ -151,7 +151,8 @@ def _valida(v: Any, s: dict, perc: tuple, out: list[tuple[tuple, str]]) -> None:
                 _valida(x, extra, perc + (k,), out)
 
 
-def controlla_testo(testo: str, nome_file: str = FILE, cartella: Path | None = None) -> list[dict]:
+def controlla_testo(testo: str, nome_file: str = FILE, cartella: Path | None = None,
+                    schema_dato: dict | None = None) -> list[dict]:
     """I difetti di un `plugin.toml` come testo: `[{file, riga, percorso, messaggio}]`."""
     def d(riga: int, perc: str, msg: str) -> dict:
         return {"file": nome_file, "riga": riga, "percorso": perc, "messaggio": msg}
@@ -163,15 +164,15 @@ def controlla_testo(testo: str, nome_file: str = FILE, cartella: Path | None = N
         return [d(int(m.group(1)) if m else 1, "", f"TOML non valido: {e}")]
     righe = righe_del_toml(testo)
     brutti: list[tuple[tuple, str]] = []
-    _valida(dati, schema(), (), brutti)
-    out = [d(_riga(righe, p), ".".join(str(x) for x in p), m) for p, m in brutti]
+    _valida(dati, schema_dato if schema_dato is not None else schema(), (), brutti)
+    out = [d(riga_di(righe, p), ".".join(str(x) for x in p), m) for p, m in brutti]
     if cartella is not None and isinstance(dati.get("modulo"), str):
         mod = cartella / dati["modulo"]
         if mod.is_symlink():
-            out.append(d(_riga(righe, ("modulo",)), "modulo",
+            out.append(d(riga_di(righe, ("modulo",)), "modulo",
                          f"«{dati['modulo']}» è un collegamento simbolico: il modulo deve stare nella cartella"))
         elif not mod.is_file():
-            out.append(d(_riga(righe, ("modulo",)), "modulo",
+            out.append(d(riga_di(righe, ("modulo",)), "modulo",
                          f"il file «{dati['modulo']}» non c'è nella cartella del plugin"))
     return sorted(out, key=lambda x: (x["riga"], x["percorso"]))
 
@@ -188,3 +189,6 @@ def controlla(cartella: str | Path) -> list[dict]:
     except (OSError, UnicodeDecodeError) as e:
         return [{"file": str(f), "riga": 1, "percorso": "", "messaggio": f"non si legge: {e}"}]
     return controlla_testo(testo, str(f), c)
+
+
+_riga = riga_di  # nome vecchio, per chi lo importava

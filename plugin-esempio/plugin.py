@@ -1,7 +1,9 @@
 """Plugin di esempio (R-312): gli hook pluggy che il contratto prevede.
 
-Non si carica da nessuna parte finché R-236 non costruisce il caricatore: serve
-a mostrare la forma. Un hook che il plugin non implementa non è un errore.
+Si carica solo con `attivo = true` nella tabella `[plugin.esempio]` di
+`integrazioni.toml` (R-236), che nel repo è spenta: serve a mostrare la forma.
+Le funzioni `dm_*` non hanno bisogno di decoratori, il caricatore le marca.
+Un hook che il plugin non implementa non è un errore.
 """
 from __future__ import annotations
 

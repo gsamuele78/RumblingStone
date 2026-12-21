@@ -875,6 +875,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
                     "per fase del Playbook (prep / post / recap / handout).",
     )
     ap.add_argument("--version", action="version", version=f"%(prog)s {_versione()}")
+    ap.add_argument("--sola-lettura", action="store_true",
+                    help="rifiuta ogni sottocomando che scrive o che non dichiara se scrive "
+                         "(R-314, dmcore/permessi.py); vale anche se messo dopo il sottocomando")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("prep", help="Playbook §2: proposte incontro+mappa+loot")
@@ -1039,6 +1042,19 @@ def costruisci_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true", help="un solo oggetto JSON su stdout")
     p.add_argument("--check", action="store_true",
                    help="esce 1 se il registro non coincide col manifest e col parser")
+    p.add_argument("--check-interfacce", action="store_true",
+                   help="esce 1 se registro, catalogo MCP, openapi.json e sottocomandi non coincidono (R-315)")
+    p.add_argument("--emit-openapi", action="store_true",
+                   help="scrive docs/tools/openapi.json dal registro (R-315); non parte con --sola-lettura")
+
+    p = sub.add_parser("integrazioni",
+                       help="i plugin di dm.py: elenco, accensione e controllo di integrazioni.toml (R-236, ADR-0193)")
+    p.add_argument("azione", nargs="?", choices=["elenca", "abilita", "disabilita"], default="elenca",
+                   help="elenca (predefinito), abilita NOME o disabilita NOME (riscrivono integrazioni.toml)")
+    p.add_argument("nome", nargs="?", help="il plugin, per abilita e disabilita")
+    p.add_argument("--check", action="store_true",
+                   help="esce 1 se integrazioni.toml o un plugin elencato non rispetta il contratto")
+    p.add_argument("--json", action="store_true", help="un solo oggetto JSON su stdout")
 
     p = sub.add_parser("plugin", help="il contratto di plugin.toml: lo schema e il validatore (R-312, ADR-0193)")
     g = p.add_mutually_exclusive_group(required=True)
@@ -1053,7 +1069,51 @@ def cmd_registro(args, extra) -> int:
     """Il registro unico: elenco, `--json`, `--check` (R-311)."""
     from dmcore import registro as reg
     ap = costruisci_parser()
-    r = reg.costruisci(ap)
+    if args.emit_openapi and (args.check or args.check_interfacce or args.json):
+        print("[dm] registro: --emit-openapi non si combina con --check, --check-interfacce o --json",
+              file=sys.stderr)
+        return 2
+    if args.emit_openapi and getattr(args, "sola_lettura", False):
+        print("[dm] «registro --emit-openapi» scrive docs/tools/openapi.json: in sola lettura non parte.",
+              file=sys.stderr)
+        return 2
+    from dmcore import integrazioni
+    try:
+        r = reg.costruisci(ap, voci_plugin=integrazioni.voci_di_plugin())
+    except (integrazioni.ErroreCaricamento, reg.VoceNonValida) as e:
+        print(f"[dm] registro: i plugin accesi non entrano: {e}", file=sys.stderr)
+        return 1
+    if args.check and args.check_interfacce:
+        # due controlli chiesti insieme partono entrambi: nessuno resta «non eseguito» in silenzio
+        from dmcore import interfacce
+        errori = reg.verifica(r, ap)["errori"] + interfacce.controlla(r, ap)
+        for riga in errori:
+            print(f"  ✗ {riga}")
+        if not errori:
+            print("✓ registro e interfacce coincidono")
+        return 1 if errori else 0
+    if args.emit_openapi or args.check_interfacce:
+        from dmcore import interfacce
+        if args.emit_openapi:
+            interfacce.OPENAPI_FILE.write_text(interfacce.openapi_testo(r), encoding="utf-8")
+            print(f"✓ scritto {interfacce.OPENAPI_FILE.relative_to(REPO)} "
+                  f"({len(interfacce.openapi(r)['paths'])} rotte)")
+            return 0
+        errori = interfacce.controlla(r, ap)
+        if args.json:
+            print(json.dumps({"versione": 1, "ok": not errori, "errori": errori,
+                              "mcp": len(interfacce.catalogo_mcp(r)),
+                              "rotte": len(interfacce.openapi(r)["paths"]),
+                              "sottocomandi": sum(v["tipo"] == "comando" for v in r.voci())},
+                             ensure_ascii=False, indent=2))
+        else:
+            for riga in errori:
+                print(f"  ✗ {riga}")
+            if not errori:
+                print(f"✓ interfacce: {len(interfacce.catalogo_mcp(r))} tool MCP, "
+                      f"{len(interfacce.openapi(r)['paths'])} rotte REST e "
+                      f"{sum(v['tipo'] == 'comando' for v in r.voci())} sottocomandi coincidono col registro")
+        return 1 if errori else 0
     esito = reg.verifica(r, ap) if args.check else None
     if args.json:
         dati = reg.come_dati(r)
@@ -1091,15 +1151,74 @@ def cmd_plugin(args, extra) -> int:
     return 1 if difetti else 0
 
 
+def cmd_integrazioni(args, extra) -> int:
+    """`dm.py integrazioni`: elenca, abilita, disabilita, `--check` (R-236)."""
+    from dmcore import integrazioni as ig
+    try:
+        return _integrazioni(args, ig)
+    except ig.ErroreCaricamento as e:
+        print(f"[dm] {e}", file=sys.stderr)
+        return 1
+
+
+def _integrazioni(args, ig) -> int:
+    if args.check:
+        difetti = ig.controlla()
+        if args.json:
+            print(json.dumps({"versione": 1, "ok": not difetti, "difetti": difetti}, ensure_ascii=False, indent=2))
+        elif difetti:
+            for x in difetti:
+                print(f"{x['file']}:{x['riga']}: {x['messaggio']}")
+        else:
+            print(f"✓ {ig.FILE}: {len(ig.leggi())} plugin elencati, tutti rispettano il contratto")
+        return 1 if difetti else 0
+    if args.azione in ("abilita", "disabilita"):
+        if getattr(args, "sola_lettura", False):
+            print(f"[dm] «integrazioni {args.azione}» riscrive {ig.FILE}: in sola lettura non parte.",
+                  file=sys.stderr)
+            return 2
+        if not args.nome:
+            print(f"[dm] integrazioni {args.azione}: serve il nome del plugin", file=sys.stderr)
+            return 2
+        print(ig.imposta(ig.ROOT, args.nome, args.azione == "abilita"))
+        return 0
+    if args.nome:
+        print("[dm] integrazioni elenca: il nome si usa solo con abilita e disabilita", file=sys.stderr)
+        return 2
+    elenco = ig.leggi()
+    if args.json:
+        print(json.dumps({"versione": 1, "plugin": elenco}, ensure_ascii=False, indent=2))
+    else:
+        for n, v in sorted(elenco.items()):
+            print(f"{'●' if v['attivo'] else '○'} {n:<14} {v['cartella']}")
+        if not elenco:
+            print(f"nessun plugin in {ig.FILE}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args, extra = costruisci_parser().parse_known_args(argv)
+    def _sola(x: str) -> bool:
+        return x.startswith("--so") and "--sola-lettura".startswith(x.split("=")[0])
+
+    if any(_sola(x) for x in extra):
+        # messo dopo il sottocomando il flag non è del parser radice: vale lo stesso
+        # (un guard che si spegne sbagliando posizione non è un guard)
+        args.sola_lettura = True
+        extra = [x for x in extra if not _sola(x)]
+    if args.sola_lettura:
+        from dmcore import permessi
+        rifiuto = permessi.rifiuto_di_sottocomando(args.cmd)
+        if rifiuto:
+            print(f"[dm] {rifiuto}", file=sys.stderr)
+            return 2
     return {
         "prep": cmd_prep, "maps": cmd_maps, "post": cmd_post, "recap": cmd_recap,
         "handout": cmd_handout, "hype": cmd_hype, "dossier": cmd_dossier,
         "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "regole": cmd_regole, "regola": cmd_regola, "ambiente": cmd_ambiente,
         "sistemi": cmd_sistemi,
         "session": cmd_session, "asset": cmd_asset, "volume": cmd_volume, "corredo": cmd_corredo, "skills": cmd_skills, "doctor": cmd_doctor,
-        "gruppo": cmd_gruppo, "registro": cmd_registro, "plugin": cmd_plugin,
+        "gruppo": cmd_gruppo, "registro": cmd_registro, "plugin": cmd_plugin, "integrazioni": cmd_integrazioni,
     }[args.cmd](args, extra)
 
 

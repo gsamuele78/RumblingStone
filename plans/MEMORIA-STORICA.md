@@ -6473,16 +6473,103 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `write_group` scriveva `group: {nome}` senza virgolette. La regex di `gruppo_nuovo` ammette `true`, `null`, `no`, `123`, `1e3`: PyYAML li rilegge come booleano, null o numero e `load_group` alza `ConfigError`. Il parser a mano non aveva il difetto. Ora il valore passa da `yaml.safe_dump`.
 - **Misura:** il test sui cinque nomi fallisce su 4 senza la correzione e passa con essa.
 - **Trovato nel repo:** `scripts/dmcore/config.py` · `scripts/tests/test_yaml_standard.py`
-### MS-0528 · 2026-12-21 · R-319 lotto 3: classi di prestigio e amuleto letti, scelte di Jfs sulle schede
+
+### MS-0528 · 2026-12-21 · R-314, ogni comando dichiara se scrive e la dichiarazione si applica e si prova
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-314
+- **Temi:** permessi sola-lettura dm-py registro scrive prova-di-contratto
+- **Origine:** Jfs, 21/12 07:09: plugin con permessi che l'esecutore applica; R-235 aveva trovato sei tool che dichiaravano di sola lettura e scrivevano.
+- **Testo:** `scripts/dmcore/permessi.py` ha la tabella `SCRIVE_COMANDI` (24 sottocomandi: 19 scrivono in almeno un modo, 5 no), `rifiuto_sola_lettura()`, e gli attrezzi della prova (`istantanea`, `toccati`, `misura_comando`, `controlla_dichiarazione`). `dm.py --sola-lettura SOTTOCOMANDO` esce 2 per ciò che scrive o non dichiara. Il registro prende `scrive` dalla tabella e `registro --check` dà errore, non più avviso, per un comando senza dichiarazione o per una voce della tabella che non è un sottocomando.
+- **Decisioni:** nel dubbio `True` (un falso `True` costa un comando rifiutato, un falso `False` canone scritto di nascosto); `prep` è `True` perché con `--refresh` rigenera il catalogo; la prova gira solo sui `False`, con argomenti scelti dal test, e usa `git status` come foto sul repo.
+- **Verifica:** 14 test in `test_permessi_plugin.py` (il flag vale anche dopo il sottocomando; la foto di git legge i nomi con accenti; colgono un file scritto, uno modificato, uno cancellato; i 5 comandi veri non toccano niente); `test_registro` aggiornato (nessun avviso); `dm.py registro --check` senza avvisi; banco prima/dopo «uguali»; copertura 96%.
+- **Questioni aperte:** la foto di git non vede una scrittura che lascia il contenuto uguale né file ignorati da git; una scrittura fuori dal repo non si vede; i comandi dei plugin entrano nella prova con R-316.
+### MS-0529 · 2026-12-21 · R-302: il manifest dei tool si valida con jsonschema
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-302
+- **Temi:** jsonschema fastjsonschema manifest validazione schema bundle rpds
+- **Origine:** card su R-302 (fastjsonschema, jsonschema o nessuna dipendenza); Jfs 21/12 16:24: «Usa jsonschema e importa tutte le dipendenze mi sembra la soluzione piu stabile nel tempo», 16:25 «Va benissimo importa tutto ciò che serve», 16:26 «Ovviamente fai le misure prima e dopo».
+- **Testo:** `tools_manifest.validate` applica lo schema con `jsonschema`; ADR-0112 aveva scelto fastjsonschema per i dati di gioco di una skill, qui prevale la diffusione (748 mln di scarichi in 30 giorni contro 133) e la scelta esplicita di Jfs sul bundle con le ruote compilate (`rpds-py`).
+- **Misura:** banco con 22 difetti iniettati: 19 prima, 22 dopo (il vecchio validatore andava in crash su `args` non lista). Il manifest vero aveva 28 non conformità allo schema che il validatore a mano non vedeva, corrette (12 voci di valori di riposo e il campo `mcp_vietati`, che il server MCP usa e lo schema non conosceva). `--check` 2,75 s prima, 2,96 s dopo. Bundle: 5 ruote, 574 KB, una compilata.
+- **Questioni aperte:** `jsonschema` è in canale testing ma il cancello `tools_manifest --check` è bloccante: ADR-0099 vuole che un passo bloccante dipenda da componenti stable, e `test_canali.py` non lo vede. Promozione con 10 run e 14 giorni.
+- **Trovato nel repo:** `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md` · `scripts/tests/test_manifest_banco.py`
+
+
+### MS-0530 · 2026-12-21 · R-315, MCP e REST nascono dal registro e un cancello boccia il disallineamento
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-315
+- **Temi:** registro mcp rest openapi interfacce generate cancello
+- **Origine:** Jfs, 21/12 07:09: le API di `dm.py` si estendono con plugin e REST, MCP e riga di comando si generano dal registro.
+- **Testo:** `scripts/dmcore/interfacce.py` genera `catalogo_mcp(registro)` e `openapi(registro)`; il server MCP elenca i tool da lì e `docs/tools/openapi.json` è il contratto OpenAPI 3.1 della futura API REST (una rotta `POST /v1/tool/<nome>` per tool esponibile). `dm.py registro --check-interfacce` esce 1 se registro, catalogo MCP vivo, `openapi.json` e sottocomandi non coincidono; `--emit-openapi` riscrive il file. La voce di un tool porta ora anche `nome_mcp`, `descrizione` e `annotazioni`. Il controllo è un passo della CI.
+- **Decisioni:** `--emit-openapi` scrive un file e quindi non parte con `--sola-lettura` (trovato dalla revisione: il comando `registro` è dichiarato di sola lettura); il confronto col manifest vale per le sole voci del nucleo, così le voci dei plugin (R-236) non lo rompono; una sola regola per il nome MCP (`tools_manifest.mcp_nome`) e un errore se due voci ne hanno lo stesso; il contratto REST si genera ora e si verifica, ma nessun server lo serve (R-237); la riga di comando resta il parser di `dm.py` e il registro la legge; `openapi.json` pesa circa 590 KB perché ogni rotta porta il suo schema intero, senza `$ref`.
+- **Verifica:** catalogo generato uguale a quello costruito dal manifest su 178 tool; 46 test di server MCP ed esecutore passano; banco `cattura_uscite_tool.py` «uguali»; `mcp_server.py --self-check` 178/178; 15 test in `test_interfacce.py`, copertura 99%.
+- **Questioni aperte:** il Dip di R-237 dal registro non è ritoccato (un nodo per PR); i plugin non portano voci finché R-236 non li carica; senza `$ref` il file è grande; il controllo `--check-interfacce` confronta i sottocomandi con il parser da cui il registro nasce, quindi non vede una deriva fra manifest e parser; `tools/list` ricostruisce il registro a ogni chiamata (0,9 contro 2,6 ms).
+### MS-0531 · 2026-12-21 · R-302, jsonschema si importa dentro validate e non in testa al modulo
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-302
+- **Temi:** jsonschema import mcp server dipendenze regressione
+- **Origine:** rilievo P2 di Codex sulla #1020, verificato.
+- **Testo:** `mcp_server.py` e `dmcore/esecutore.py` importano `mcp_key` da `tools_manifest`. Con `jsonschema` importato in testa al modulo, un ambiente senza le dipendenze del progetto faceva uscire il server MCP con 2 prima di servire. L'import ora sta dentro `validate`, che esce con 2 e il messaggio di prima.
+- **Misura:** prima, l'import di `tools_manifest` con jsonschema bloccato usciva con 2; ora si importa e `validate` esce con 2. 44 test passano.
+- **Trovato nel repo:** `scripts/tools_manifest.py` · `scripts/tests/test_tools_manifest.py`
+
+### MS-0532 · 2026-12-21 · R-320 lotto 3: pericoli, malattie e maledizioni di PF2e, senza i nomi d'avventura
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 pf2e pericoli trappole malattie maledizioni archives of nethys product identity legacy
+- **Origine:** terzo lotto del nodo R-320 dopo la prova estesa su PF2e. Il coordinatore ha chiesto di separare i dati per fonte. Numero provvisorio, si rinumera al merge.
+- **Testo:** `sistemi/pf2e/dati/trappole.toml` ha 111 pericoli di regola, 53 legacy e il conto dei 627 d'avventura per fonte (117 fonti); `veleni_malattie.toml` ha le malattie (22 di regola, 14 legacy, 9 d'avventura) e le maledizioni (54, 29, 17), su 45 malattie e 100 maledizioni dell'indice. I veleni di PF2e sono oggetti con tratto Poison e restano fuori.
+- **Decisioni:** a parità di nome nei manuali di regole vale il più recente per data di uscita (deduzione dichiarata: l'indice lega i doppioni con `remaster_id` e `legacy_id` solo in parte: le 14 malattie doppie non hanno alcun legame, per pericoli e maledizioni i legami ci sono e concordano con la data). I nomi d'avventura non entrano nel repo (Product Identity, repo pubblico, regola del coordinatore): solo il conto per fonte. I titoli dei prodotti restano come attribuzione della fonte. L'estrattore si ferma se all'indice manca una fonte attesa (Core Rulebook e GM Core per i pericoli; Gamemastery Guide e GM Core per malattie e maledizioni), come già per le condizioni, e per le stesse ragioni di `r320-5x-veleni`: `--scrivi` con `--check` esce 2, una cache dichiarata con un file mancante è un errore e mai un ripiego sulla rete, una risposta di forma nuova o un errore di rete danno un messaggio. Il regolista ha trovato due fonti con `\r\n` nel nome nell'indice (Pathfinder #217 e #218): le chiavi dei conti si puliscono. I titoli dei prodotti d'avventura restano come chiave dei conti (approvati dal coordinatore come attribuzione della fonte).
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py` (8 passati, col test della guardia, di `--scrivi --check`, della cache incompleta e delle chiavi senza a capo); il regolista ha confrontato 283 record con l'indice, 96 doppioni e i nomi d'avventura contro i due file: nessun errore dopo la pulizia delle chiavi; `--check` dell'estrattore pulito sulla cache; suite intera e audit a quattro sistemi nel corpo della PR.
+- **Questioni aperte:** le abilità di 5.x e PF2e, che entrano solo con i nomi italiani o con una capacità propria; la prova al tavolo.
+- **Trovato nel repo:** `plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py` · `sistemi/pf2e/dati/trappole.toml` · `sistemi/pf2e/dati/veleni_malattie.toml` · `sistemi/pf2e/sistema.toml`
+
+### MS-0533 · 2026-12-21 · R-236, i plugin si accendono da integrazioni.toml e il caricatore è chiuso sui percorsi
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-236
+- **Temi:** integrazioni plugin pluggy importlib vendor caricatore ostile
+- **Origine:** Jfs, 21/12 13:52 e 13:54: elenco in `integrazioni.toml` con un manifest per plugin; entry point solo come evoluzione futura.
+- **Testo:** `integrazioni.toml` ha una tabella `[plugin.NOME]` con `attivo` e `cartella`, validata da `scripts/schemas/integrazioni.schema.json` con file e riga. `scripts/dmcore/integrazioni.py` carica con `importlib.util.spec_from_file_location` solo i plugin elencati e accesi, da `plugins/` o `plugin-esempio/`; pluggy 1.6.0 sta in `scripts/dmcore/_vendor/pluggy/` (sha256 per file in `LIBRERIE.toml`) e gestisce gli hook `dm_registra`, `dm_verifica`, `dm_su_sessione_chiusa`. `dm.py integrazioni elenca|abilita|disabilita|--check`. Le voci dei plugin accesi entrano nel registro da `plugin.toml`, senza eseguire codice.
+- **Decisioni:** `attivo` vale solo come booleano `true` (la revisione trovò che la stringa `"no"` accendeva il plugin); il pluggy vendorizzato è importato come `dmcore._vendor.pluggy`, perché quello di pytest è già in `sys.modules`; `integrazioni` è dichiarato `True` nei permessi perché `abilita` e `disabilita` scrivono; `abilita` riscrive solo la riga `attivo`, ricontrolla lo schema e scrive con `os.replace`; il nome `nucleo` è riservato.
+- **Verifica:** test in `test_integrazioni.py` (librerie, ostile, abilita, hook); sha256 dei nove file di pluggy uguali a quelli della wheel; `registro --check` 214 voci; gate locale senza rossi.
+- **Questioni aperte:** i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 (serve decidere come un comando di plugin raggiunge l'esecutore); `dm_verifica` non è ancora in `doctor` (R-313); un plugin acceso gira con tutti i privilegi di `dm.py`; finestra TOCTOU fra controllo ed esecuzione.
+
+### MS-0534 · 2026-12-21 · R-320 lotto 4: le abilità di 5e e PF2e come regole, non come lessico
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 abilita abilita_usi lessico dnd5e pf2e dnd5eapi archives of nethys trappole
+- **Origine:** il coordinatore ha chiesto il lotto successivo di R-320 con abilità e trappole. Le abilità erano questione aperta dal lotto 2. Numero provvisorio, si rinumera al merge.
+- **Testo:** `sistemi/dnd5e/dati/abilita_usi.toml` ha le 18 abilità dell'API 2024 (SRD 5.2.1, CC-BY-4.0) con la caratteristica chiave: nessuna usa Costituzione. `sistemi/pf2e/dati/abilita_usi.toml` ha le 17 di Player Core, le 17 legacy di Core Rulebook e il conto delle 16 abilità dell'esercito di Kingmaker, senza nomi (Product Identity). Un solo estrattore per i due sistemi (il regolista ha confrontato tutte le caratteristiche con le fonti: nessun errore; lo sviluppatore ha fatto aggiungere i test della cache, della mappa delle caratteristiche e del rifiuto di una voce legacy senza omonimo in Player Core), con cache `RS_5X_CACHE` e `RS_PF2E_CACHE`.
+- **Decisioni:** entrano come `regole.abilita_usi`, la capacità di 3.5 e PF1e, e non come `lessico.abilita`: quello è il lessico italiano dei termini ufficiali (ADR-0110) che `validate_prosa` e `domande_developer` leggono, e un elenco inglese lo falserebbe. «Solo addestrate» e «penalità di armatura» non entrano perché né l'API di 5e né l'indice di PF2e li danno per abilità. Le trappole di 5e non hanno fonte: l'API 2024 non ha un endpoint delle trappole, e quelle di PF2e sono nel lotto 3.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py scripts/tests/test_audit_usabilita.py`; `--check` dell'estrattore sulle due cache; `dm.py regola abilita-usi --sistema dnd5e` e `--sistema pf2e`.
+- **Questioni aperte:** la voce di Archives of Nethys in `LICENSES.md` (Community Use Policy di Paizo, OGL 1.0a) manca per tutti i lotti PF2e, da passare dal gate d'uscita di `rumblingstone-edizione`; la penalità di armatura delle abilità di PF2e non è nell'indice e non è stata verificata; i nomi italiani delle abilità di 5e e PF2e per `lessico.abilita`, se Jfs li vuole; gli usi e le CD delle abilità (le tabelle) non sono nei dati; la prova al tavolo.
+- **Trovato nel repo:** `plans/esperimenti/r320-abilita-5x-pf2e/estrai_abilita_5x_pf2e.py` · `sistemi/dnd5e/dati/abilita_usi.toml` · `sistemi/pf2e/dati/abilita_usi.toml`
+### MS-0535 · 2026-12-21 · R-319 lotto 3: classi di prestigio e amuleto letti, scelte di Jfs sulle schede
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** —
 - **Nodo:** R-319
-- **Temi:** r-319 verifica scheda classe di prestigio amuleto pugni possenti myconid guardia sovereign tempestas maewen
-- **Origine:** richiesta di Jfs del 21/12 (via thread padre) di ridurre ancora le righe non verificabili, e le card risolte lo stesso giorno. Numero provvisorio, si rinumera al merge.
+- **Temi:** r-319 verifica scheda classe di prestigio amuleto pugni potenti myconid guardia sovereign tempestas maewen
+- **Origine:** richiesta di Jfs del 21/12 (via thread padre) di ridurre ancora le righe non verificabili, e le card risolte lo stesso giorno.
 - **Testo:** misura su `python3 scripts/verifica_scheda.py --json Bestiario` (129 schede): prima (main e1720e85) 0 violazioni e 95 non verificabili, dopo 0 violazioni e 87. Il verificatore (+50 righe circa, 8 prove nuove in `ClasseDiPrestigioEOggetto`) legge i bonus di BAB e tiri salvezza di una classe di prestigio dichiarati dalla scheda con la fonte, nella forma `<Classe> <liv> BAB di classe +n, Temp +a, Rifl +b, Vol +c [Private source|Fonte|SRD|PRD …]`, solo se la classe è nel `tipo:` e la somma coincide esattamente; e il +N di un amuleto dei pugni possenti o potenti per il colpo senz'armi. Righe tolte: Tempestas (BAB, Temp, Rifl, Vol) e Maewen (attacco). Scelte di Jfs su card: (a) la guardia Myconid a 8 DV è Grande, GS 6 (era 5, con numeri non ricostruibili): For 22, Des 10, Cos 19, Int 11, Sag 15, Car 14, CA 12 (-1 taglia, +3 naturale), Temp +10, Rifl +2, Vol +4, schianto +11 (1d8+6), lotta +16, spazio e portata 3 m; il file diventa `myconid-guard-cr6.md`, con catalogo e impronta rigenerati e la riga della guardia tolta dalle tabelle di eccezione CR di `validate_bestiario.py` e `extract_statblocks.py`; i dati della base stanno in `sistemi/dnd35/dati/creature_base_dndtools.toml` (naturale +1, schianto 1d6 ×2, da realmshelps.net, Myconid_Guard). (b) Myconid Sovereign a 14 DV (Cos 18, Des 10, Sag 16, Tempra Possente e Volontà di Ferro): tiri salvezza da Temp +14, Rifl +5, Vol +8 a Temp +15, Rifl +4, Vol +9. (c) La cronaca (`campaign/lore/campaign-chronicle.md`, riga 352) scrive Tempestas «Bard 12/Stormsinger 3, CR 15», come la scheda (scelta del DM del 19/11).
 - **Decisioni:** la dichiarazione di una classe di prestigio vale solo con la fonte scritta accanto e con la classe nel `tipo:`: senza, la riga resta non verificabile. Le schede che non si provano da fonte legale non si toccano: githyanki (3), orog, loxo e abishai azzurro restano com'erano.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k ClasseDiPrestigio` (8 prove); `python3 scripts/verifica_scheda.py --json Bestiario` (violazioni 0, non verificabili 87).
 - **Limiti dichiarati:** (1) è una coerenza interna: il valore dichiarato non si confronta con la fonte. Chi scrive il valore uguale allo scarto ottiene un verde falso per costruzione, e il controllo resta convenzione di revisione. (2) Il verificatore non conosce il cambio di taglia: le due righe della guardia (dado dello schianto e CA naturale) restano non verificabili, senza violazioni. (3) Il GS 9 del Myconid Sovereign a 14 DV non si ricostruisce: la regola dell'avanzamento è quella del repo e non è riscontrata alla fonte. (4) Non provabili da fonte legale: i tre githyanki, l'orog e il loxo (la regola «Monsters with class levels» non è stata trovata alla fonte, d20srd dà 404; il cavaliere githyanki dichiara 6 livelli e scrive 10d10; il loxo ha 3 DV contro i 5 della base e GS di base 2 contro 4); l'abishai azzurro, i cui dadi si leggono solo in una scansione non legale del Fiendish Codex II. (5) La base della guardia è Monster Manual II, non SRD.
-- **Questioni aperte:** per Jfs: (1) la CD dei Riflessi nella scheda di Tempestas, riga 250, è «19» contro 10+3+4=17 con la formula scritta. (2) «Amuleto dei pugni possenti» (`Maewen.md`, righe 178 e 246, e il file dei banchi) contro «potenti» del lessico (`scripts/lessico_it_35.tsv`). (3) L'incontro di origine della guardia va ricalibrato: CA 12 invece di 17, attacco +11 invece di +12. (4) Tempestas e Maewen avevano lo scarto per un limite del verificatore, non della scheda.
+- **Questioni aperte:** nessuna per Jfs: le due domande sono chiuse con le card del 21/12 (CD dei Riflessi di Tempestas a 17 come la formula, «amuleto dei pugni potenti» come il lessico, applicati in `Tempestas.md`, `Maewen.md` e nel file dei banchi). L'incontro di origine della guardia non si ricalibra nel repo: nessun modulo la usa e la fonte è un archivio di sola lettura. Il cambio di taglia nel lettore è un seguito di R-319, in una PR a parte.
 - **Trovato nel repo:** `scripts/verifica_scheda.py` · `scripts/tests/test_verifica_scheda.py` · `Bestiario/mostri/myconid-guard-cr6.md` · `Bestiario/mostri/myconid-sovereign-cr7.md` · `Bestiario/png/Tempestas/Tempestas.md` · `campaign/lore/campaign-chronicle.md` · `sistemi/dnd35/dati/creature_base_dndtools.toml`
