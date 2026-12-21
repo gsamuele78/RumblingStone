@@ -45,6 +45,18 @@ skill = []
 "creature.prestigio" = { eredita = "dnd35", motivo = "stessi requisiti" }
 "creature.base" = { eredita = "dnd35", motivo = "stesse creature base" }
 "bonus.cumulo" = { eredita = "d20", motivo = "famiglia" }
+"creature.png_livelli" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.abilita_usi" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.ambienti" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.archetipi" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.condizioni" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.domini" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.epico" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.mitico" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.tabelle_gioco" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.trappole" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.tratti" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.veleni_malattie" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
 
 [moduli]
 piu_forte = "incontri:piu_forte"
