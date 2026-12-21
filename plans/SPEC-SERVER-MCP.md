@@ -140,3 +140,22 @@ d'uscita, byte troncati.
 - **La concorrenza** non è gestita: una chiamata alla volta. Due
   `build_monster_catalog` insieme si pesterebbero i piedi, e il server non è il
   posto giusto per il lock — lo è il tool.
+
+## 10. Dove vivono le difese dal 20/12/2026
+
+Le sei difese e il lancio dei programmi stanno in `scripts/dmcore/esecutore.py`
+([R-235](PIANO-RIPRESA-ORCHESTRATA.md), [ADR-0181](adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md) §1):
+il server MCP chiama l'esecutore e non ne ha una copia, e ogni interfaccia futura
+(l'API locale di R-237, la pagina del tavolo) passa dallo stesso punto. `esegui()`
+restituisce una **busta** JSON con `versione`: `ok`, `codice`, `stdout`, `stderr`,
+`durata_s`, `troncato`, `senso_codice` (cosa vuole dire quel codice secondo il
+manifest) ed `errore` (`timeout`, `eseguibile_mancante` o `rifiuto`). Un campo nuovo
+non cambia la versione; uno tolto o cambiato di senso la alza. La forma MCP
+(`isError` e testo) è `a_mcp(busta)`.
+
+Il banco che tiene fermo il comportamento è `scripts/tests/cattura_uscite_tool.py`
+con la sua foto `scripts/tests/dati/uscite-tool-prima.json` (descrittori e righe di
+comando di tutti i tool, e l'uscita vera dei tool di lettura che due lanci di fila
+danno uguale): `python3 scripts/tests/cattura_uscite_tool.py` esce 0 se nulla è
+cambiato. Ogni voce della foto porta l'impronta della sua voce di manifest: se il manifest cambia dopo la foto, quel tool non si confronta, perché è l'evoluzione del manifest e non una regressione dell'esecutore. Un tool che cambia di proposito rifà la foto con `--scrivi`.
+
