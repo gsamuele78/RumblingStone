@@ -6050,3 +6050,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `sistemi/dnd35/dati/epico.toml` · `sistemi/pf1e/dati/incantesimi_mitici.toml` · `plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py` · `scripts/tests/test_mitico_epico.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
 
+
+### MS-0497 · 2026-12-21 · R-292, nono lotto: tabelle di combattimento, magia ed esplorazione
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 combattimento magia esplorazione tabelle srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** richiesta di Jfs del 20/12: «le regole del combattimento, della magia e dell'esplorazione le includi?». Il repo aveva solo velocità a terra, carico e forza/distanza.
+- **Testo:** capacità `regole.tabelle_gioco` con `regole_gioco.toml` per sistema: 25 tabelle dell'SRD 3.5 (combat-i, combat-ii, carrying-movement-and-exploration, magic-overview) e 24 del Core Rulebook PF1e (capitoli Combat, Magic, Additional Rules), lette cella per cella con il lettore di `estrai_ambienti.py`. Righe di sezione in una colonna «Gruppo», celle a cavallo ripetute.
+- **Decisioni:** il riscontro è il conto di tabelle e righe, non un valore per valore come nel lotto 6, perché qui non ci sono pericoli scritti a mano. Escluse le tabelle di età, altezza e peso e quelle senza intestazione (diagrammi di esempio, immagine delle aree, passi di allineamento). Il 3.5 ha una sola tabella di magia nel file letto: la CD di concentrazione dell'SRD è in prosa e non è coperta.
+- **Verifica:** `pytest scripts/tests/test_azioni_regole.py` 6 passati con le cache; `estrai_regole_gioco.py --check` esce 0 (25 su 25 e 24 su 24); `sistemi.py --check`, `test_riferimento_plugin` e `test_sistemi*` passano; il Bestiario non è toccato.
+- **Questioni aperte:** le regole in prosa (manovre in combattimento, azioni speciali, durata, portata e bersagli degli incantesimi) hanno un criterio aperto nel nodo; la CD di concentrazione del 3.5; nessuno strumento legge ancora la capacità.
+- **Trovato nel repo:** `sistemi/dnd35/dati/regole_gioco.toml` · `sistemi/pf1e/dati/regole_gioco.toml` · `plans/esperimenti/r292-regole-gioco/estrai_regole_gioco.py` · `scripts/tests/test_azioni_regole.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
