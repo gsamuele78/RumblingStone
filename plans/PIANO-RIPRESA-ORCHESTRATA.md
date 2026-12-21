@@ -1969,7 +1969,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura: `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`: capacità senza lettore da 11 a 0, prima e dopo dichiarate nella PR.
   - Criteri:
     - [ ] `dm.py regola` esiste, legge le 11 capacità e passa dall'esecutore di R-235 · `python3 -m pytest -q scripts/tests/test_regola_consulta.py`
-    - [ ] lo strumento è nel manifest con `sistema.capacita` per tutte e 11 · `python3 scripts/tools_manifest.py --check`
+    - [ ] lo strumento è nel manifest con `sistema.capacita` per tutte e 11 · `python3 -m pytest -q scripts/tests/test_regola_manifest.py`
     - [ ] nessuna capacità con dati resta senza lettore · `python3 -m pytest -q scripts/tests/test_audit_usabilita.py -k senza_lettore_zero`
     - [ ] il rimando dalle schede e dai moduli al comando è misurato · `python3 -m pytest -q scripts/tests/test_regola_rimandi.py`
     - [ ] un giocatore e un DM provano il comando al tavolo · `non verificabile: la prova sta a Jfs`
