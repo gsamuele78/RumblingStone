@@ -143,10 +143,11 @@ class TestRigaDiComando(unittest.TestCase):
         dati = json.loads(self._dm("--json", "--check").stdout)
         self.assertTrue(dati["ok"])
         self.assertEqual(dati["errori"], [])
+        self.assertIsInstance(dati["n_voci"], int)
 
 
 class TestSchemaDelleOpzioni(unittest.TestCase):
-    def _schema(self, **kw):
+    def _schema(self):
         import argparse
         p = argparse.ArgumentParser(add_help=False)
         p.add_argument("--dato", action="append")
@@ -160,14 +161,3 @@ class TestSchemaDelleOpzioni(unittest.TestCase):
         self.assertEqual(pr["dato"]["x-flag"], ["--dato"])
         self.assertEqual(pr["vivo"]["type"], "boolean")
         self.assertEqual(pr["n"]["type"], "integer")
-
-    def test_json_con_check_conta_le_voci_in_una_chiave_a_parte(self):
-        out = subprocess.run([sys.executable, str(ROOT / "scripts" / "dm.py"), "registro", "--json", "--check"],
-                             capture_output=True, text=True, check=True).stdout
-        dati = json.loads(out)
-        self.assertIsInstance(dati["n_voci"], int)
-        self.assertTrue(dati["ok"])
-
-
-if __name__ == "__main__":
-    unittest.main()
