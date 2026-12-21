@@ -6535,7 +6535,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** le abilità di 5.x e PF2e, che entrano solo con i nomi italiani o con una capacità propria; la prova al tavolo.
 - **Trovato nel repo:** `plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py` · `sistemi/pf2e/dati/trappole.toml` · `sistemi/pf2e/dati/veleni_malattie.toml` · `sistemi/pf2e/sistema.toml`
 
-### MS-0534 · 2026-12-21 · R-236, i plugin si accendono da integrazioni.toml e il caricatore è chiuso sui percorsi
+### MS-0533 · 2026-12-21 · R-236, i plugin si accendono da integrazioni.toml e il caricatore è chiuso sui percorsi
 
 - **Data:** 2026-12-21
 - **PR:** —
