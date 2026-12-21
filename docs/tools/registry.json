@@ -5253,8 +5253,9 @@
         {
           "path": "**/*.md",
           "kind": "markdown",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -8050,26 +8051,30 @@
         {
           "path": "<uscita>/piano.json",
           "kind": "json",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": "<piano>/ESITO.md",
           "kind": "markdown",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": ".claude/agent-evals/ESITI.jsonl",
           "kind": "json",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": "<uscita>/<caso>/ (risposta.md, trace.jsonl, files/, cli.txt)",
           "kind": "directory",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -9290,14 +9295,17 @@
         {
           "path": "*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "required": true
         }
       ],
       "outputs": [
         {
           "path": "REVISIONE-*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -11635,14 +11643,17 @@
         {
           "path": "skills/*/references/*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "required": true
         }
       ],
       "outputs": [
         {
           "path": "skills/*/references/*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -15187,7 +15198,9 @@
         {
           "path": "plans/letture-a-freddo.json",
           "kind": "json",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -16717,7 +16730,7 @@
       "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json. Con --ci dice quali verificatori non girano in CI né nel registro delle misure.",
       "use_case": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»",
       "stability": "stable",
-      "stdlib_only": true,
+      "stdlib_only": false,
       "external_bins": [],
       "args": [
         {
@@ -16821,6 +16834,9 @@
       ],
       "docs": [
         "docs/reference/TOOL-AUTHORING-STANDARD.md"
+      ],
+      "external_deps": [
+        "jsonschema"
       ]
     },
     {
@@ -18161,7 +18177,9 @@
         {
           "path": "plans/scrittura/voti.json",
           "kind": "json",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
