@@ -1,4 +1,5 @@
 """R-298: i sistemi minimi della prova della guida (5e e PF2e) restano coerenti."""
+import importlib.util
 import tomllib
 import unittest
 from pathlib import Path
@@ -33,6 +34,25 @@ class TestProvaNuoviSistemi(unittest.TestCase):
             self.assertIn("cd", x, x["nome"])
             self.assertEqual(x["ts"], "constitution", x["nome"])
             self.assertFalse({"descrizione", "description", "testo"} & set(x), x["nome"])
+
+    def test_estrattore_veleni_5e_legge_il_testo_e_rifiuta_un_api_cambiata(self):
+        """Il lotto 2 estrae CD, dadi e durata dal testo; se l'API cambia forma si ferma, non scrive a metà."""
+        spec = importlib.util.spec_from_file_location(
+            "estrai_veleni_5x", ROOT / "plans" / "esperimenti" / "r320-5x-veleni" / "estrai_veleni_5x.py")
+        if spec is None or not Path(spec.origin).exists():
+            self.skipTest("esperimento archiviato")
+        v = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(v)
+        r = v.veleno({"name": "Prova", "type": "injury", "cost": 150, "description":
+                      "A creature makes a DC 13 Constitution saving throw, taking 6 (1d12) Poison damage on a failed save or half as much damage "
+                      "on a successful one, and has the Poisoned condition for 2 hours."})
+        self.assertEqual(r, {"nome": "Prova", "via": "injury", "prezzo_mo": 150, "cd": 13, "ts": "constitution",
+                             "danni": "1d12", "tipo_danni": "poison", "meta_danni_se_riesce": True,
+                             "durata": "2", "unita_durata": "hour"})
+        with self.assertRaises(SystemExit):
+            v.veleno({"name": "Senza prezzo", "type": "injury", "description": "x"})
+        with self.assertRaises(SystemExit):
+            v.veleno({"name": "Prezzo storto", "type": "injury", "cost": "150", "description": "x"})
 
     def test_pf2e(self):
         self.prova("pf2e", 42)
