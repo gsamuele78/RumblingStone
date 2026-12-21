@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ESTRATTORE = ROOT / "plans" / "esperimenti" / "r298-prova-guida" / "estrai_condizioni_minime.py"
+ABILITA = ROOT / "plans" / "esperimenti" / "r320-abilita-5x-pf2e" / "estrai_abilita_5x_pf2e.py"
 
 
 def carica_estrattore():
@@ -22,13 +23,13 @@ class TestProvaNuoviSistemi(unittest.TestCase):
         s = tomllib.loads((ROOT / "sistemi" / sid / "sistema.toml").read_text(encoding="utf-8"))
         self.assertEqual(set(s["capacita"]), CAT)
         con_dati = [c for c, v in s["capacita"].items() if "dati" in v]
-        self.assertEqual(con_dati, sorted(con_dati_attesi))
+        self.assertEqual(sorted(con_dati), sorted(con_dati_attesi))
         d = tomllib.loads((ROOT / "sistemi" / sid / "dati" / "condizioni.toml").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(d["condizioni"]), minimo)
         self.assertEqual(len(d["condizioni"]), len(set(d["condizioni"])))
 
     def test_dnd5e(self):
-        self.prova("dnd5e", 15, ("regole.condizioni", "regole.veleni_malattie"))
+        self.prova("dnd5e", 15, ("regole.abilita_usi", "regole.condizioni", "regole.veleni_malattie"))
 
     def test_5e_veleni(self):
         """R-320 lotto 2: i 14 veleni dell'SRD 5.2.1, con CD e tiro salvezza su tutti; nessuna descrizione."""
@@ -90,8 +91,72 @@ class TestProvaNuoviSistemi(unittest.TestCase):
         with self.assertRaises(SystemExit):  # una fonte mai vista non finisce fra le condizioni d'avventura
             EST.nomi_pf2e(base + [{"name": "X", "source": ["GM Core"]}])
 
+    def test_abilita_5e_e_pf2e(self):
+        """R-320 lotto 4: `regole.abilita_usi` per 5e (18) e PF2e (17 di Player Core, 17 legacy, 16 d'avventura solo come conto)."""
+        d5 = tomllib.loads((ROOT / "sistemi" / "dnd5e" / "dati" / "abilita_usi.toml").read_text(encoding="utf-8"))
+        d2 = tomllib.loads((ROOT / "sistemi" / "pf2e" / "dati" / "abilita_usi.toml").read_text(encoding="utf-8"))
+        self.assertEqual(set(d5), {"abilita"})
+        self.assertEqual(len(d5["abilita"]), 18)
+        self.assertEqual({x["caratteristica"] for x in d5["abilita"]}, {"Str", "Dex", "Int", "Wis", "Cha"})  # nessuna abilità di 5e usa Costituzione
+        self.assertEqual(next(x for x in d5["abilita"] if x["nome"] == "Sleight of Hand")["caratteristica"], "Dex")
+        self.assertEqual(set(d2), {"abilita", "abilita_legacy", "abilita_avventura_per_fonte"})
+        self.assertEqual((len(d2["abilita"]), len(d2["abilita_legacy"])), (17, 17))
+        self.assertEqual(d2["abilita_avventura_per_fonte"], {"Kingmaker Adventure Path": 16})
+        self.assertEqual({x["fonte"] for x in d2["abilita"]}, {"Player Core"})
+        self.assertEqual(next(x for x in d2["abilita"] if x["nome"] == "Athletics")["caratteristica"], "Str")
+        for d in (d5, d2):  # nessuna descrizione, nessun nome d'avventura (Product Identity)
+            for x in d["abilita"]:
+                self.assertFalse({"descrizione", "description", "testo", "text"} & set(x), x["nome"])
+        self.assertNotIn("Warfare", {x["nome"] for x in d2["abilita"] + d2["abilita_legacy"]})
+
+    def test_estrattore_abilita_rifiuta_un_indice_monco_o_un_api_cambiata(self):
+        """R-320 lotto 4: fonti attese, caratteristica illeggibile, fonte nuova, API con un numero diverso di voci, `--scrivi --check`."""
+        if not ABILITA.exists():
+            self.skipTest("esperimento archiviato")
+        import json, os, sys, tempfile
+        spec = importlib.util.spec_from_file_location("estrai_abilita_5x_pf2e", ABILITA)
+        EST = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(EST)
+        v = lambda n, f, a=("Dexterity",): {"name": n, "primary_source": f, "attribute": list(a)}  # noqa: E731
+        base = [v("Acrobatics", "Player Core"), v("Acrobatics", "Core Rulebook"), v("Warfare", "Kingmaker Adventure Path", ())]
+        ok = EST.abilita_pf2e(base)
+        self.assertEqual([x["nome"] for x in ok["abilita"]], ["Acrobatics"])
+        self.assertEqual([x["fonte"] for x in ok["legacy"]], ["Core Rulebook"])
+        self.assertEqual(ok["avventura"], {"Kingmaker Adventure Path": 1})
+        for tolta in ("Player Core", "Core Rulebook", "Kingmaker Adventure Path"):
+            with self.assertRaises(SystemExit, msg=tolta) as e:
+                EST.abilita_pf2e([x for x in base if x["primary_source"] != tolta])
+            self.assertIn(tolta, str(e.exception))
+        with self.assertRaises(SystemExit):  # caratteristica non leggibile
+            EST.abilita_pf2e(base + [v("Rotta", "Player Core", ())])
+        with self.assertRaises(SystemExit):  # fonte nuova
+            EST.abilita_pf2e(base + [v("X", "GM Core")])
+        self.assertEqual(EST.abilita_pf2e(base + [v("Y", "Player Core\r\n")])["abilita"][-1]["nome"], "Y")  # a capo ripulito
+        vecchio = os.environ.get("RS_5X_CACHE")
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                os.environ["RS_5X_CACHE"] = d
+                with self.assertRaises(SystemExit) as e:  # cache dichiarata e vuota: errore, mai la rete
+                    EST.abilita_5e()
+                self.assertIn("skills.json", str(e.exception))
+                (Path(d) / "skills.json").write_text(json.dumps({"count": 1, "results": [{"index": "a", "url": "/x"}]}), encoding="utf-8")
+                with self.assertRaises(SystemExit) as e:  # un numero di voci diverso da 18 si guarda, non si scrive
+                    EST.abilita_5e()
+                self.assertIn("18", str(e.exception))
+        finally:
+            if vecchio is None:
+                os.environ.pop("RS_5X_CACHE", None)
+            else:
+                os.environ["RS_5X_CACHE"] = vecchio
+        vecchi = sys.argv
+        try:
+            sys.argv = ["estrai_abilita_5x_pf2e.py", "--scrivi", "--check"]
+            self.assertEqual(EST.main(), 2)
+        finally:
+            sys.argv = vecchi
+
     def test_pf2e(self):
-        self.prova("pf2e", 42)
+        self.prova("pf2e", 42, ("regole.abilita_usi", "regole.condizioni"))
 
     def test_pf2e_nomi_veri(self):
         """Lotto 1: la prima prova prendeva 57 stringhe, 15 in minuscolo o con valore («clumsy 1»): rimandi, non condizioni."""
