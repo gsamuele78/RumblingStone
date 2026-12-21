@@ -1329,6 +1329,10 @@ def _nome_del_titolo(testo: str) -> str:
 _FORMA_SELVATICA = re.compile(r"forma selvatica\s*:\s*([^),;]+)", re.I)
 
 
+#: SRD 3.5, «Druid», Wild Shape: livello da druido minimo per la taglia dell'animale
+_LIVELLO_FORMA = {"Small": 5, "Medium": 5, "Large": 8, "Tiny": 11, "Huge": 15}
+
+
 def _forma_selvatica(sb, sistema: str) -> "tuple[str, dict, bool] | None":
     """La creatura che il `tipo` dichiara come forma selvatica del druido, o None.
 
@@ -1342,6 +1346,12 @@ def _forma_selvatica(sb, sistema: str) -> "tuple[str, dict, bool] | None":
     chiave = next((k for c, k in CB._nomi(sistema) if nome in (c, c + "s")), None)
     voce = CB.tabella(sistema).get(chiave) if chiave else None
     if not voce or voce.get("tipo") != "animal":
+        return None
+    # SRD 3.5, «Druid», Wild Shape: la taglia della forma dipende dal livello da druido; sotto la soglia
+    # (o per una taglia che la tabella qui sotto non ha) la forma non è legale o non si sa: non verificabile
+    liv = re.search(r"\b(?:druido|druid)\s+(\d+)\b", sb.tipo or "", re.I)
+    minimo = _LIVELLO_FORMA.get(voce.get("taglia", ""))
+    if not liv or minimo is None or int(liv.group(1)) < minimo:
         return None
     dove = ((sb.taglia or "") + " " + (sb.tipo or "")).lower()
     taglia = next((en for it, en in _TAGLIE_IT.items() if re.search(rf"\b{it}\b", dove)), None) or next(

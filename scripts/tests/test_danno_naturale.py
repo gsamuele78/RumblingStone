@@ -81,6 +81,19 @@ class TestFormaSelvatica(unittest.TestCase):
         _, nv = danno(attacco="Mischia morso +14 (2d6+8)", **dict(self.FORMA, tipo="Medium animal (forma selvatica: orso bruno), Druido 10"))
         self.assertTrue(nv)
 
+    def test_sotto_il_livello_minimo_per_la_taglia_resta_non_verificabile(self):
+        """Large dall'8° livello da druido (SRD 3.5): a Druido 7 la forma non è legale e non si legge."""
+        att = "Mischia morso +14 (2d6+8)"
+        _, nv = danno(attacco=att, **dict(self.FORMA, tipo="Large animal (forma selvatica: orso bruno), Druido 7"))
+        self.assertTrue(nv)
+        viol, nv = danno(attacco=att, **dict(self.FORMA, tipo="Large animal (forma selvatica: orso bruno), Druido 8"))
+        self.assertEqual((viol, nv), ([], []))
+
+    def test_senza_livello_da_druido_resta_non_verificabile(self):
+        _, nv = danno(attacco="Mischia morso +14 (2d6+8)",
+                      **dict(self.FORMA, tipo="Large animal (forma selvatica: orso bruno)"))
+        self.assertTrue(nv)
+
     def test_la_forma_vince_sul_titolo_col_nome_della_creatura(self):
         viol, nv = danno(attacco="Mischia morso +14 (2d6+8)", **dict(self.FORMA, titolo="Brown Bear [SRD]"))
         self.assertEqual(([x["regola"] for x in viol], nv), ([], []))
