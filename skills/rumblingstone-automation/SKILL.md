@@ -175,6 +175,11 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
   chiave, la voce. Passa dall'esecutore di R-235 e non scrive niente. Esce 0
   se trova, 1 se la chiave non c'è, 2 se l'uso è sbagliato, 3 se il sistema non
   ha quella capacità.
+- `registro [--json] [--check]`: il registro unico dei comandi (R-311), una voce
+  per ogni tool del manifest e per ogni comando di `dm.py`, con schema di
+  ingresso e di uscita, `scrive` e plugin di appartenenza. `--json` lo stampa;
+  `--check` esce 0 se registro, manifest e parser coincidono e 1 se no, e
+  segnala come avviso i comandi che non dichiarano ancora se scrivono (R-314).
 - `prosa <azione> [flag]`: la catena della prosa (ADR-0101) da un solo
   ingresso, nell'ordine d'uso. `misura` → `misura_craft`, `ciclo` →
   `ciclo_prosa`, `mqm` → `punteggio_mqm`, `sintassi` → `misura_sintassi`
