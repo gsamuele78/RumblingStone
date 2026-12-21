@@ -6189,8 +6189,23 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** YouTube resta fuori (scelta di Jfs del 16/12); trasmettere ai giocatori resta fuori.
 - **Verifica:** licenze lette su PyPI e nel README di mpv il 20/12; il confronto sui file di prova è il nodo.
 - **Questioni aperte:** che cosa intende Jfs per «streaming» (flusso di rete in ingresso o trasmissione ai giocatori); la licenza dei pacchetti letta solo su PyPI, non sui siti dei progetti.
+### MS-0506 · 2026-12-21 · R-299: il nodo per lo standard di pipeline di ogni mappa e di ogni immagine
 
-### MS-0506 · 2026-12-20 · R-235, la porta del motore: l'esecutore esce dal server MCP e parla una busta JSON
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-299
+- **Temi:** r-299 r-288 r-235 pipeline mappe immagini kaggle standard
+- **Origine:** Jfs il 21/12 alle 06:29 (cmsg_019sykApdKEBBe8D8NJyiFEGQmNnqDiCdyJyJDzDQYso6t): lo schema della mappa dipinta vale per ogni mappa creata e per ogni immagine generata, anche su Kaggle; vede se creare un nodo a parte con Milestone. Il coordinatore ha chiesto un nodo in una PR separata che tocchi solo il piano, e Jfs ha dato il permesso del ramo su card.
+- **Testo:** nodo R-299, Milestone v1.6.0, dipende da R-235; allargato il 21/12 alle 07:09 dopo il sì di Jfs (plugin di dm.py che estendono le API, buone pratiche della community): plugin con manifest dichiarativo registrato dalla porta di R-235, lanciatore Kaggle generico, guida per rifarlo in locale, sette criteri a-g. Primo testo: `dm.py mappa-dipinta` su una seconda mappa ARC; parametri, semi e sha256 nello stesso formato per le immagini di R-050 e di ogni altro filone, con il registro dei lanci Kaggle; nessuna mappa dipinta né immagine senza `PROVENIENZA.txt` e senza il gate d'uscita di `rumblingstone-edizione`.
+- **Decisioni:** la dipendenza da R-288 non è scritta nel campo `Dip`, perché R-288 esiste solo nel ramo della #943 e il controllo del piano rifiuta un nodo mancante su main; si aggiunge al merge di quella PR. Questa PR scrive solo il nodo, nessun codice.
+- **Verifica:** `piano_ripresa.py --check`, `memoria.py --check` e `memoria_storica.py --check` passano.
+- **Questioni aperte:** quale delle immagini di R-050 passa per prima dallo schema; se l'esecutore di R-235 espone anche il registro dei lanci Kaggle.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+
+### MS-0507 · 2026-12-20 · R-235, la porta del motore: l'esecutore esce dal server MCP e parla una busta JSON
 
 - **Data:** 2026-12-20
 - **PR:** —
