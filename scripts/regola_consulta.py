@@ -43,7 +43,12 @@ def main(argv: "list[str] | None" = None) -> int:
 
     plug = [s for s in sistemi.carica()[2] if s != "d20"]
     if a.capacita is None:
-        print(_quadro(plug))
+        if a.json:
+            elenco = {breve: [x for x in plug if sistemi.capacita(x, completo).modo == "dati"]
+                      for breve, completo in c.CAPACITA.items()}
+            print(json.dumps({"capacita": elenco, "sistemi": plug}, ensure_ascii=False, indent=1))
+        else:
+            print(_quadro(plug))
         return 0
     completo = c.risolvi(a.capacita)
     if completo is None:

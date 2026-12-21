@@ -228,6 +228,15 @@ class TestDmPassaDall_Esecutore(unittest.TestCase):
                             "archetipi", "--sistema", "dnd35"], capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(r.returncode, 3)
 
+    def test_json_senza_argomenti_elenca_le_capacita(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "dm.py"), "regola", "--json"],
+                           capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        d = json.loads(r.stdout)
+        self.assertEqual(len(d["capacita"]), 12)
+        self.assertIn("dnd35", d["capacita"]["trappole"])
+        self.assertNotIn("dnd5e", d["capacita"]["trappole"])
+
     def test_una_chiave_vuota_non_diventa_l_elenco_in_silenzio(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "dm.py"), "regola", "condizioni", ""],
                            capture_output=True, text=True, cwd=ROOT)
