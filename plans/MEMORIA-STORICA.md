@@ -6413,3 +6413,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py scripts/tests/test_audit_usabilita.py scripts/tests/test_prova_non_d20.py` (60 passati, col nuovo test dell'estrattore: `veleno()` su un testo con CD, dadi e durata, e due record che devono fermarsi, senza prezzo e con prezzo storto); `RS_5X_CACHE=<cartella> python3 plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
 - **Questioni aperte:** le abilità di 5.x e PF2e; i pericoli e le afflizioni di PF2e (lotto 3); la prova al tavolo.
 - **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`
+
+### MS-0523 · 2026-12-21 · R-320: i veleni di 5e hanno anche il danno ricorrente di Pale Tincture
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 dnd5e veleni pale tincture danni successivi codex regolista
+- **Origine:** dopo il rilievo di Codex su Burnt Othur Fumes (#1014), il regolista ha trovato lo stesso vuoto in Pale Tincture, che ripete il tiro ogni 24 ore con 1d6 su un tiro fallito. Il coordinatore ha chiesto i dati completi sui danni, non solo dichiarati. Numero provvisorio, si rinumera al merge.
+- **Testo:** l'estrattore legge anche «repeats the save every N hours, taking X (dice) damage» e scrive `danni_successivi` e `ogni_ore`; Pale Tincture ha 1d6 ogni 24 ore. I veleni con `danni_successivi` sono due, Burnt Othur Fumes e Pale Tincture, e nessun altro testo ha la clausola.
+- **Decisioni:** le clausole non numeriche (incoscienza di Spider's Sting, velocità dimezzata di Torpor, paralisi di Crawler Mucus, tiri riusciti che chiudono il veleno) restano fuori dai dati: sono scelte di «solo nomi e numeri» (ADR-0126), dichiarate nella guida.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py` (36 passati); `--check` dell'estrattore pulito sulla cache.
+- **Questioni aperte:** il lotto 3 (pericoli e afflizioni di PF2e); la prova al tavolo.
+- **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`

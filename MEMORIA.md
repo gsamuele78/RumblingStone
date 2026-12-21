@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320: i veleni di 5e registrano anche il danno ricorrente di Pale Tincture (… | MS-0523 (provvisoria) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 2: i 14 veleni dell'SRD 5.2.1 di D&D 5e come nomi e numeri (via, pr… | MS-0522 |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320: l'estrattore delle condizioni PF2e rifiuta un indice che perde un gruppo… | MS-0521 |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-311: il registro unico dei comandi. `scripts/dmcore/registro.py` ha una voce… | 🟢 Registro e verifica in piedi. Il registro parte dal manifest di R-235 e dal parser di `dm.py` (ora in `costruisci_parser()`), non da una terza lista: 212 voc… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 21: correzioni ai dati dalle revisioni di Codex. Trappole da 103 a… | 🟢 Dati corretti e rigenerati; restano PF1e e archetipi (#984), le muffe e melme (#983), #982, #991 e #993. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 20: le regole in prosa di combattimento e di magia del 3.5 come nom… | 🟢 13 attacchi speciali e le tre portate con i valori attesi letti a mano sul testo (il riscontro automatico controlla solo i conti); PF1e no. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 19: il 3.5 oltre l'SRD contato per nome (talenti 2.787, incantesimi… | 🟢 conti per nome per quattro liste; per i mostri la fonte è corta. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 18: l'indice dei manuali 3.5 letto in tutte le pagine (91 manuali,… | 🟢 91 manuali contati con le pagine dell'indice; il conto per nome è il lotto dopo. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 522 voci, l'ultima MS-0522 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 523 voci, l'ultima MS-0523 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
