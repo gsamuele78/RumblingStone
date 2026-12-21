@@ -90,6 +90,19 @@ class TestProvaNuoviSistemi(unittest.TestCase):
         with self.assertRaises(SystemExit):  # una fonte mai vista non finisce fra le condizioni d'avventura
             EST.nomi_pf2e(base + [{"name": "X", "source": ["GM Core"]}])
 
+    def test_licenze_e_limiti_dei_dati_5x_e_pf2e(self):
+        """R-321: la licenza di Archives of Nethys è in LICENSES.md e le trappole di 5e dicono il loro motivo vero."""
+        lic = (ROOT / "LICENSES.md").read_text(encoding="utf-8")
+        for parola in ("Archives of Nethys", "Community Use Policy", "Open Game License", "Product Identity", "Section 15"):
+            self.assertIn(parola, lic)
+        ogl = (ROOT / "OGL.txt").read_text(encoding="utf-8")
+        for voce in ("The Archives of Nethys", "Pathfinder Core Rulebook (Second Edition)", "Pathfinder GM Core", "Pathfinder Player Core", "Pathfinder Gamemastery Guide"):
+            self.assertIn(voce, ogl)
+        s = tomllib.loads((ROOT / "sistemi" / "dnd5e" / "sistema.toml").read_text(encoding="utf-8"))
+        motivo = s["capacita"]["regole.trappole"]["non_supportato"]
+        self.assertIn("endpoint", motivo)
+        self.assertNotIn("sistema minimo", motivo)
+
     def test_pf2e(self):
         self.prova("pf2e", 42)
 

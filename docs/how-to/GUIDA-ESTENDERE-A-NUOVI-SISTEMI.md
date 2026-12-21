@@ -76,6 +76,8 @@ Dove la guida non bastava, e ora lo dice:
 
 Il lotto 2 di R-320 aggiunge a `dnd5e` la seconda capacità con dati, `regole.veleni_malattie`: i 14 veleni dell'SRD 5.2.1 (l'API dell'SRD 5.1 non ne ha), solo nomi e numeri. Ogni veleno ha via, prezzo, CD e tiro salvezza; dove il testo li dà, anche i danni come dadi, se la riuscita li dimezza (`meta_danni_se_riesce`), i danni dei tiri falliti successivi (`danni_successivi`, per Burnt Othur Fumes e per Pale Tincture, che li ripete ogni 24 ore: `ogni_ore`; le clausole non numeriche, come l'incoscienza di Spider's Sting, restano fuori dai dati) e la durata dello stato avvelenato (`durata`, `unita_durata`). L'estrattore, in `plans/esperimenti/r320-5x-veleni/`, si ferma con un errore chiaro se l'API cambia forma, e con `RS_5X_CACHE` dichiarata non va mai in rete. L'SRD 5.2.1 è sotto CC-BY-4.0 e chiede una frase di attribuzione: sta in `LICENSES.md`, e chi fa uscire questi dati dal repo la porta con sé. Le abilità di 5.x restano fuori finché non ci sono i nomi italiani del lessico (ADR-0110), perché `lessico.abilita` è quel lessico e non un elenco inglese.
 
+I limiti noti dei dati di 5.x e PF2e (R-321): la licenza di Archives of Nethys sta in `LICENSES.md` e il gate d'uscita di `rumblingstone-edizione` va passato prima che qualcosa esca dal repo; le trappole di 5e non hanno dati perché l'API 2024 non ha un endpoint delle trappole; la penalità di armatura delle abilità di PF2e non è nell'indice e non è nei dati.
+
 ## 7 · Errori già visti
 
 - Un numero «dell'SRD» scritto a memoria: con i mirror una prova ha trovato nove discrepanze vere.

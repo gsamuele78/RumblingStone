@@ -6473,3 +6473,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `write_group` scriveva `group: {nome}` senza virgolette. La regex di `gruppo_nuovo` ammette `true`, `null`, `no`, `123`, `1e3`: PyYAML li rilegge come booleano, null o numero e `load_group` alza `ConfigError`. Il parser a mano non aveva il difetto. Ora il valore passa da `yaml.safe_dump`.
 - **Misura:** il test sui cinque nomi fallisce su 4 senza la correzione e passa con essa.
 - **Trovato nel repo:** `scripts/dmcore/config.py` · `scripts/tests/test_yaml_standard.py`
+
+### MS-0528 · 2026-12-21 · R-321: i limiti dei dati di 5e e PF2e scritti dove si leggono
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-321
+- **Temi:** r-321 licenza archives of nethys paizo community use policy ogl trappole dnd5e penalita armatura pf2e
+- **Origine:** Jfs, 21/12 20:16 (cmsg_019sykApdKEBBe8D8NJyiFEGHtPfKGb452J3msDBH8SDou): i problemi trovati nei lotti vanno in una PR nuova coordinata col thread padre, con un nodo nuovo se serve. Numero provvisorio, si rinumera al merge.
+- **Testo:** `LICENSES.md` ha la voce di Archives of Nethys, letta dalla pagina `Licenses.aspx` il 21/12/2026: marchi e diritti di Paizo sotto la Community Use Policy (vieta di farsi pagare; non pubblicato né approvato da Paizo) e il testo dell'OGL (intestato 1.0a, la Section 15 scrive «v 1.0»), nessuna riga ORC. La pagina ha una Section 15 di 866 righe: `OGL.txt` ne riporta le cinque voci dei libri da cui il repo legge (Archives of Nethys, Core Rulebook, Gamemastery Guide, GM Core, Player Core). I nomi d'avventura restano fuori (Product Identity). `regole.trappole` di `dnd5e` dice che l'API 2024 non ha un endpoint delle trappole.
+- **Decisioni:** Pathfinder 2e è la terza fonte OGC in `LICENSES.md`; il divieto di farsi pagare è dichiarato dall'Archives, la Community Use Policy non è stata letta su paizo.com; prima di far uscire dati PF2e dal repo va passato il gate di `rumblingstone-edizione`, ed è di Jfs. La penalità di armatura delle abilità di PF2e non è nell'indice (compare solo nelle tabelle degli oggetti): resta fuori dai dati e non verificata, da leggere sul Player Core.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k licenze_e_limiti`; suite intera nel corpo della PR.
+- **Questioni aperte:** il gate d'uscita sui dati PF2e; la penalità di armatura sul Player Core; la prova al tavolo.
+- **Trovato nel repo:** `LICENSES.md` · `sistemi/dnd5e/sistema.toml` · `docs/how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md`
