@@ -1111,6 +1111,9 @@ jobs:
           pip install "uv==0.11.32"
           uv pip install --system -r requirements-dev.txt -r requirements-mcp-sdk.txt
 
+      - name: Il server con SDK costruisce il catalogo (--self-check)
+        run: python scripts/mcp_server_sdk.py --self-check
+
       - name: Misura (parita', avvio, ruote, peso) e verdetto contro le soglie
         shell: bash
         run: |
