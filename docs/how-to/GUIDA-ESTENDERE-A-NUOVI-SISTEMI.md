@@ -74,6 +74,8 @@ Dove la guida non bastava, e ora lo dice:
 - Per accendere il sistema si va alla guida dei sistemi, §4: la prova non lo ha acceso.
 - Resta non provato che `famiglia = "d20"` sia giusta per 5e e PF2e: nessun cancello lo misura, e le loro regole (vantaggio, gradi di successo) non stanno nelle formule d20.
 
+Il lotto 2 di R-320 aggiunge a `dnd5e` la seconda capacità con dati, `regole.veleni_malattie`: i 14 veleni dell'SRD 5.2.1 (l'API dell'SRD 5.1 non ne ha), solo nomi e numeri. Le abilità di 5.x restano fuori finché non ci sono i nomi italiani del lessico (ADR-0110), perché `lessico.abilita` è quel lessico e non un elenco inglese. L'estrattore sta in `plans/esperimenti/r320-5x-veleni/`.
+
 ## 7 · Errori già visti
 
 - Un numero «dell'SRD» scritto a memoria: con i mirror una prova ha trovato nove discrepanze vere.

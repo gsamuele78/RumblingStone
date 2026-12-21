@@ -8,17 +8,31 @@ CAT = set(tomllib.loads((ROOT / "sistemi" / "catalogo.toml").read_text(encoding=
 
 
 class TestProvaNuoviSistemi(unittest.TestCase):
-    def prova(self, sid, minimo):
+    def prova(self, sid, minimo, con_dati_attesi=("regole.condizioni",)):
         s = tomllib.loads((ROOT / "sistemi" / sid / "sistema.toml").read_text(encoding="utf-8"))
         self.assertEqual(set(s["capacita"]), CAT)
         con_dati = [c for c, v in s["capacita"].items() if "dati" in v]
-        self.assertEqual(con_dati, ["regole.condizioni"])
+        self.assertEqual(con_dati, sorted(con_dati_attesi))
         d = tomllib.loads((ROOT / "sistemi" / sid / "dati" / "condizioni.toml").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(d["condizioni"]), minimo)
         self.assertEqual(len(d["condizioni"]), len(set(d["condizioni"])))
 
     def test_dnd5e(self):
-        self.prova("dnd5e", 15)
+        self.prova("dnd5e", 15, ("regole.condizioni", "regole.veleni_malattie"))
+
+    def test_5e_veleni(self):
+        """R-320 lotto 2: i 14 veleni dell'SRD 5.2.1, con CD e tiro salvezza su tutti; nessuna descrizione."""
+        d = tomllib.loads((ROOT / "sistemi" / "dnd5e" / "dati" / "veleni_malattie.toml").read_text(encoding="utf-8"))
+        self.assertEqual(set(d), {"veleni"})
+        v = d["veleni"]
+        self.assertEqual(len(v), 14)
+        self.assertEqual(len({x["nome"] for x in v}), 14)
+        for x in v:
+            self.assertIn(x["via"], {"ingested", "inhaled", "contact", "injury"}, x["nome"])
+            self.assertGreater(x["prezzo_mo"], 0, x["nome"])
+            self.assertIn("cd", x, x["nome"])
+            self.assertEqual(x["ts"], "constitution", x["nome"])
+            self.assertFalse({"descrizione", "description", "testo"} & set(x), x["nome"])
 
     def test_pf2e(self):
         self.prova("pf2e", 42)

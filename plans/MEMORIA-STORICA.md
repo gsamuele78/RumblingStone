@@ -6371,3 +6371,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py` (33 passati); `RS_PROVA_CACHE=<cartella> python3 plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
 - **Questioni aperte:** L'intestazione «57 voci» senza spiegazione, che somigliava al vecchio conto sbagliato, è chiusa nel codice: `dm.py regola condizioni --sistema pf2e` stampa «44 voci in condizioni 42, legacy 1, avventura_per_fonte 1» (`scripts/regola_consulta.py`, prova in `test_regola_consulta.py`). Restano i lotti 2 e 3 (abilità e veleni per 5.x; abilità, pericoli e afflizioni per PF2e).
 - **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `sistemi/pf2e/dati/condizioni.toml` · `scripts/regola_consulta.py` · `scripts/tests/test_prova_nuovi_sistemi.py` · `scripts/tests/test_regola_consulta.py`
+
+### MS-0520 · 2026-12-21 · R-320 lotto 2: i veleni di 5e dall'SRD 5.2.1, le abilità no
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 dnd5e veleni srd 5.2.1 dnd5eapi cc-by abilita lessico
+- **Origine:** il lotto 2 previsto era «abilità e veleni» per 5.x; si sono rivelate due cose diverse. Numero provvisorio, si rinumera al merge.
+- **Testo:** `sistemi/dnd5e/dati/veleni_malattie.toml` ha i 14 veleni dell'API `2024/poisons` (SRD 5.2.1, CC-BY-4.0): nome, via (ingerito, inalato, a contatto, ferita), prezzo in monete d'oro, CD e tiro salvezza (tutti Costituzione) e, dove il testo dà dadi fra parentesi, danni e tipo. Nessuna descrizione. L'API 2014 (SRD 5.1) non ha veleni, quindi la capacità è dell'SRD 5.2.1; le malattie non sono voci dell'SRD. Estrattore `--scrivi`/`--check` con cache `RS_5X_CACHE`. Audit a quattro sistemi: `dnd5e` da 1 a 2 capacità con dati su 40.
+- **Decisioni:** le abilità di 5.x non entrano come `lessico.abilita`: in 3.5 e in PF1e quella capacità è il lessico italiano dei termini ufficiali (ADR-0110) che `validate_prosa` e `domande_developer` leggono; un elenco inglese di 18 nomi la falserebbe. Entreranno con i nomi italiani del lessico, o con una capacità propria se Jfs la vuole.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py scripts/tests/test_audit_usabilita.py scripts/tests/test_prova_non_d20.py` (60 passati); `RS_5X_CACHE=<cartella> python3 plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
+- **Questioni aperte:** le abilità di 5.x e PF2e; i pericoli e le afflizioni di PF2e (lotto 3); la prova al tavolo.
+- **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`
+

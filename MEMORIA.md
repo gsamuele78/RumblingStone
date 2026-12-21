@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 2: i 14 veleni dell'SRD 5.2.1 di D&D 5e come nomi e numeri (via, pr… | MS-0520 |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 1: le condizioni PF2e passano da 57 stringhe (15 erano rimandi nel… | MS-0519 |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-300: censimento delle soluzioni nostre contro lo standard della community (24… | 🟡 Censimento in sola lettura; R-305 aggiunge il server MCP con SDK (`scripts/mcp_server_sdk.py`, `scripts/misura_mcp_sdk.py`, job `mcp-sdk` in testing, non blo… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319: nodo figlio di R-292 per le schede «non verificabili» di… | 🟡 Parziale: il resto dipende da dati che le fonti non hanno. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 18: l'indice dei manuali 3.5 letto in tutte le pagine (91 manuali,… | 🟢 91 manuali contati con le pagine dell'indice; il conto per nome è il lotto dopo. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 prova della guida: sistemi minimi dnd5e e pf2e (solo condizioni, 15 e 57… | 🟡 Prova minima fatta; resta il giudizio di Jfs. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 17: i PNG tipo con livelli di classe del PRD PF1e (655 voci, 575 co… | 🟢 655 su 655 con riscontro per conto; senza lettore (12 capacità in tutto). |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-299: nodo per lo standard di pipeline di ogni mappa e di ogni immagine, che p… | 🟡 Solo il nodo: parte dopo R-235 e dopo il merge della #943 di R-288, di cui la dipendenza si aggiunge allora. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 519 voci, l'ultima MS-0519 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 520 voci, l'ultima MS-0520 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
