@@ -28,7 +28,7 @@ bpy>=5.2; python_version == "3.13"
 --extra-index-url https://download.pytorch.org/whl/cpu
 # 2026-12-10 (R-139): fissata a 2.15.0+cpu, la wheel verificata sull'indice CPU
 # (sha256 0f6f6970…, 209 MB). Era un pavimento >=2.5.
-torch==2.15.0+cpu
+torch==2.16.0+cpu
 piq>=0.8
 
 # R-139 (ADR-0180), canale UNSTABLE (ADR-0099). Il modo completo di `--colloca`.
