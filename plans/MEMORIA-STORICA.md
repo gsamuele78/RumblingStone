@@ -6163,3 +6163,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `validate_prosa.py --documenti` e `validate_docs.py` passano.
 - **Questioni aperte:** nessun sistema non d20 è implementato: il motore resta della famiglia d20; il conto per nome del 3.5 col clone PCGen è un lotto a parte.
 - **Trovato nel repo:** `docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md` · `docs/reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md`
+
+### MS-0504 · 2026-12-21 · R-299: il nodo per lo standard di pipeline di ogni mappa e di ogni immagine
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-299
+- **Temi:** r-299 r-288 r-235 pipeline mappe immagini kaggle standard
+- **Origine:** Jfs il 21/12 alle 06:29 (cmsg_019sykApdKEBBe8D8NJyiFEGQmNnqDiCdyJyJDzDQYso6t): lo schema della mappa dipinta vale per ogni mappa creata e per ogni immagine generata, anche su Kaggle; vede se creare un nodo a parte con Milestone. Il coordinatore ha chiesto un nodo in una PR separata che tocchi solo il piano, e Jfs ha dato il permesso del ramo su card.
+- **Testo:** nodo R-299, Milestone v1.6.0, dipende da R-235. Criteri: `dm.py mappa-dipinta` su una seconda mappa ARC; parametri, semi e sha256 nello stesso formato per le immagini di R-050 e di ogni altro filone, con il registro dei lanci Kaggle; nessuna mappa dipinta né immagine senza `PROVENIENZA.txt` e senza il gate d'uscita di `rumblingstone-edizione`.
+- **Decisioni:** la dipendenza da R-288 non è scritta nel campo `Dip`, perché R-288 esiste solo nel ramo della #943 e il controllo del piano rifiuta un nodo mancante su main; si aggiunge al merge di quella PR. Questa PR scrive solo il nodo, nessun codice.
+- **Verifica:** `piano_ripresa.py --check`, `memoria.py --check` e `memoria_storica.py --check` passano.
+- **Questioni aperte:** quale delle immagini di R-050 passa per prima dallo schema; se l'esecutore di R-235 espone anche il registro dei lanci Kaggle.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
