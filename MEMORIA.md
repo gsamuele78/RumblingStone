@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 lotto 14: guida per estendere il motore a D&D 5.x e Pathfinder 2e e rifer… | 🟡 Guida scritta; la prova con un sistema vero manca. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 15: conti per manuale di talenti e classi dal clone PCGen in sola l… | 🟡 Conto grezzo; incantesimi e mostri restano aperti. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-297: nodo figlio di R-292 per l'adozione delle regole, un comando di consulta… | 🟡 Solo il nodo: il comando parte dopo R-235. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 12: audit di completezza e usabilità dei plugin per giocatore e DM… | 🟡 Lotto 12 di 14: i dati sono completi ma 11 capacità non hanno un lettore; seguono il lotto 13 (adozione e lettori), il clone PCGen per il conto per nome e il… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 6: ambienti e pericoli in `sistemi/dnd35/dati/ambienti.toml` (16 ta… | 🟡 Lotto 6 di 8: restano i PNG con livelli di classe, archetipi, tratti, domini e mitico ed epico. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 5: le creature base di PF1e passano da 1.138 a 1.220, perché l'estr… | 🟡 Lotto 5 di 8: restano i PNG con livelli di classe e 13 voci senza dadi vita; seguono ambienti, archetipi e il resto. |
 | 2026-12-20 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: undici casi della W50 e il caso 1 della W51 | ✅ `plans/instradamento/agenti-oro.json` 42 → 54 casi (12 entrati, 0 tolti, tutti «tieni» su card di Jfs del 20/12). Cambia il set, non l'hook. Test sul set: gi… |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 4: veleni e malattie dell'SRD 3.5 (28 e 10) e veleni, malattie e ma… | 🟡 Lotto 4 di 8: seguono mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora i dati. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 502 voci, l'ultima MS-0502 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 503 voci, l'ultima MS-0503 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

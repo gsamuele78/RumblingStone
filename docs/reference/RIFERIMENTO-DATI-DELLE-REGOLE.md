@@ -1,0 +1,50 @@
+# Riferimento: i dati delle regole `regole.*`
+
+> Forma: **riferimento** (Diátaxis). Elenca le dodici capacità `regole.*` che
+> R-292 ha portato nei plugin `dnd35` e `pf1e`: file, contenuto, conteggi,
+> estrattore e fonte. Come si aggiunge un sistema nuovo sta nella
+> [guida per estendere a nuovi sistemi](../how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md);
+> il formato del `sistema.toml` nel [riferimento dei plugin](RIFERIMENTO-PLUGIN-DI-SISTEMA.md).
+> Lo stato di lettura (quali capacità hanno un lettore) lo dice
+> `plans/esperimenti/r292-audit-usabilita/AUDIT-USABILITA.md`.
+
+## Regole comuni
+
+- I file contengono **nomi e numeri**, mai il testo del manuale (ADR-0126). Ogni voce porta la marca della fonte.
+- Si leggono con `dmcore.sistemi.dati(sistema, "regole.x")`. Una capacità che il sistema non ha è dichiarata `non_supportato` con il motivo.
+- Ogni file, tranne condizioni e modelli, è generato da un estrattore in `plans/esperimenti/r292-*/`, con `--scrivi` per rigenerare e `--check` per confrontare. Un file generato non si modifica a mano.
+- Ogni estrattore ha un riscontro per conto: le voci attese sono contate sulla fonte e il test fallisce se il numero cambia. I dati delle fonti si leggono da una cache locale indicata da variabile d'ambiente (`RS_SRD_CACHE`, `RS_PRD_CACHE`, `RS_ARK_CACHE`); senza cache i test che la richiedono si saltano.
+
+## Le dodici capacità
+
+| Capacità | D&D 3.5 | Pathfinder 1e | Estrattore |
+|---|---|---|---|
+| `regole.condizioni` | `condizioni.toml` | `condizioni.toml` | nessuno: file scritto dalla fonte, prova in `test_condizioni.py` (lotto 1) |
+| `regole.modelli` | `modelli.toml` | `modelli.toml` (3 voci) | nessuno: file scritto dalla fonte (lotto 2) |
+| `regole.trappole` | `trappole.toml` (103) | `trappole.toml` (57) | `r292-trappole` |
+| `regole.veleni_malattie` | 38 (28 veleni, 10 malattie) | 217 | `r292-veleni-malattie` |
+| `regole.ambienti` | `ambienti.toml` (78) | `ambienti.toml` (66) | `r292-ambienti` |
+| `regole.archetipi` | non supportato | `archetipi.toml` (2.123) | `r292-archetipi-tratti-domini` |
+| `regole.tratti` | non supportato | `tratti.toml` (298) | stesso |
+| `regole.domini` | non supportato (22 domini SRD aperti) | `domini.toml` (269) | stesso |
+| `regole.epico` | `epico.toml` (85: 46 incantesimi, 24 semi, 15 classi) | non supportato | `r292-mitico-epico` |
+| `regole.mitico` | non supportato | `incantesimi_mitici.toml` (276) | stesso |
+| `regole.tabelle_gioco` | `regole_gioco.toml` (25 tabelle) | 24 tabelle | `r292-regole-gioco` |
+| `regole.abilita_usi` | 36 abilità, 40 tabelle | 26 abilità, 33 tabelle | `r292-abilita-usi` |
+
+I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabilita.py`.
+
+## Fonti e licenza
+
+- 3.5: SRD d20 (OGL 1.0a), letto dalla copia in Markdown `olimot/srd-v3.5-md` fissata a un commit; per il 3.5 oltre l'SRD, solo conti per manuale (`r292-oltre-srd`), nessun dato di gioco.
+- PF1e: Pathfinder Reference Document (OGL 1.0a), letto dal database `devonjones/PSRD-Data` fissato a un commit.
+- Prima di dichiarare un numero «dell'SRD» lo si misura sulla fonte (ADR-0121).
+
+## Limiti noti
+
+- Il 3.5 non ha dati per archetipi (varianti di classe dei manuali), domini SRD, tratti e mitico: i primi due sono lavoro aperto in R-292.
+- Combattimento e magia in prosa (manovre, regole non tabellari) non sono dati: restano criterio aperto.
+- Le abilità e le CD dei libri oltre il Core PF1e non sono coperte.
+- Epico: mancano classi di prestigio, mostri e oggetti epici del 3.5 e il livello epico PF1e.
+- PNG con livelli di classe (653 voci del PRD) non sono ancora dati.
+- Lettori: le 11 capacità `regole.*` con dati e senza lettore (tutte tranne `regole.modelli`) hanno il loro nodo, R-297.

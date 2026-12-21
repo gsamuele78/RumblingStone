@@ -6140,3 +6140,26 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** licenza dei dati: nel clone non c'è un file di licenza per i dati WotC (ci sono OGL.txt solo per set di terzi), quindi i dati restano di terzi, letti soltanto per contare; da riverificare alla fonte. Il confronto per talenti dell'Epic Level Handbook, Complete Champion e Expanded Psionics va letto a mano.
 - **Trovato nel repo:** `plans/esperimenti/talenti-manuali-35-2026-11-12/estrai_pcgen.py` · `sistemi/dnd35/dati/talenti_manuali.toml` · `sistemi/dnd35/dati/classi_manuali.toml`
 - **Solo qui:** il numero MS è provvisorio fino al merge; anche la #991 ha MS-0502 provvisorio: chi unisce dopo rinumera.
+
+### MS-0503 · 2026-12-21 · R-298: la guida per estendere il motore a nuovi sistemi
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 pcgen conti manuali 3.5 talenti classi sola-lettura licenza
+- **Origine:** il lotto 11 non poteva contare per nome i manuali 3.5 perché nessun sito raggiungibile dà liste intere. Il coordinatore ha dato il via al clone di BahamutDragon/pcgen in sola lettura, solo per contare, come il 12/11.
+- **Testo:** `misura_pcgen_per_manuale.py` conta i nomi distinti di talenti (`*_feats.lst`) e di classi (righe `CLASS:` di `*_classes.lst`) per manuale e li confronta con le voci di `talenti_manuali.toml` e `classi_manuali.toml` per campo `libro`. Esito: 69 manuali, 2.686 talenti in PCGen contro 2.067 nel repo, 724 classi contro 496. Il confronto è grezzo: i nomi dell'SRD stanno nei file core e il repo li tiene altrove, e alcuni manuali hanno nome diverso fra le fonti (cartella `campaign`, Tome of Battle con 127 contro 66, Epic Level Handbook 159 contro 7, Complete Champion 42 contro 1). Il conto indica dove guardare, non dice cosa manca.
+- **Decisioni:** nessun nome né testo di PCGen entra nel repo: `misura.toml` tiene solo numeri. Il test con il clone si salta senza `RS_PCGEN_CACHE`. Incantesimi e mostri per nome restano aperti: i mostri di PCGen sono razze e non si confrontano per manuale con il Bestiario.
+- **Verifica:** `test_pcgen_per_manuale.py` (4 test, 3 senza clone); `--check` coincide con il clone d353e9b.
+- **Questioni aperte:** licenza dei dati: nel clone non c'è un file di licenza per i dati WotC (ci sono OGL.txt solo per set di terzi), quindi i dati restano di terzi, letti soltanto per contare; da riverificare alla fonte. Il confronto per talenti dell'Epic Level Handbook, Complete Champion e Expanded Psionics va letto a mano.
+- **Trovato nel repo:** `plans/esperimenti/talenti-manuali-35-2026-11-12/estrai_pcgen.py` · `sistemi/dnd35/dati/talenti_manuali.toml` · `sistemi/dnd35/dati/classi_manuali.toml`
+- **Solo qui:** il numero MS è provvisorio fino al merge; anche la #991 ha MS-0502 provvisorio: chi unisce dopo rinumera.
+- **Nodo:** R-298
+- **Temi:** r-298 r-292 guida nuovi-sistemi dnd5e pathfinder2e licenze regole
+- **Origine:** richiesta di Jfs del 20/12: documentazione dettagliata del lavoro di R-292 e come espandere a D&D 5.x e Pathfinder 2e.
+- **Testo:** due documenti: la guida pratica per estendere il motore (limite della famiglia d20, differenze di 5.x e PF2e, mappa dei modi delle 39 capacità, procedura in otto passi, errori già visti) e il riferimento delle dodici capacità `regole.*` con file, conteggi, estrattori, fonti e limiti. Indicizzati in `docs/INDEX.md`; corretto «20 del catalogo» in 39 nella guida dei sistemi.
+- **Decisioni:** nel dubbio una capacità di un sistema nuovo resta `non_supportato` con il motivo. Le licenze (SRD 5.1 e 5.2.1 CC-BY-4.0; PF2e OGL e ORC) sono verificate solo da ricerca web del 21/12 e dichiarate da riverificare alla fonte; la fonte di PF2e non è stata verificata.
+- **Verifica:** `validate_prosa.py --documenti` e `validate_docs.py` passano.
+- **Questioni aperte:** nessun sistema non d20 è implementato: il motore resta della famiglia d20; il conto per nome del 3.5 col clone PCGen è un lotto a parte.
+- **Trovato nel repo:** `docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md` · `docs/reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md`
