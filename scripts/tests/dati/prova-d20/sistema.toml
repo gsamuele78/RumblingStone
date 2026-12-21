@@ -38,6 +38,7 @@ skill = []
 "creature.incantatori" = { eredita = "dnd35", motivo = "stesse tabelle" }
 "creature.prestigio" = { eredita = "dnd35", motivo = "stessi requisiti" }
 "creature.base" = { eredita = "dnd35", motivo = "stesse creature base" }
+"creature.png_livelli" = { non_supportato = "come il 3.5: i PNG con livelli non hanno dati" }
 "bonus.cumulo" = { eredita = "d20", motivo = "famiglia" }
 "stampa.etichette" = { eredita = "d20", motivo = "famiglia" }
 "lessico.abilita" = { eredita = "dnd35", motivo = "stesse abilità" }

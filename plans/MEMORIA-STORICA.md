@@ -6163,3 +6163,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `validate_prosa.py --documenti` e `validate_docs.py` passano.
 - **Questioni aperte:** nessun sistema non d20 è implementato: il motore resta della famiglia d20; il conto per nome del 3.5 col clone PCGen è un lotto a parte.
 - **Trovato nel repo:** `docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md` · `docs/reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md`
+
+### MS-0504 · 2026-12-21 · R-292 lotto 17: i PNG con livelli di classe del PRD PF1e
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 png livelli classe prd pf1e creature.png_livelli
+- **Origine:** criterio aperto di R-292 («PNG con livelli di classe, 653 voci del PRD»), lasciato fuori dal lotto 5 per scelta dichiarata. Jfs vuole prima chiusi tutti i lotti d20 e poi l'audit.
+- **Testo:** `estrai_png_livelli.py` legge `creature_details` di tutti i book-*.db di PSRD-Data@76ea4784 e prende le righe con `level` o `super_race`: 655 voci (non 653: il conto del lotto 5 escludeva due righe senza dadi vita leggibili). Nei libri l'informazione «razza e classi» sta in `super_race` («human fighter 10/duelist 7»), non in `level`: 575 voci hanno un profilo che si legge come classi con livello (nella prima parte l'ultima parola è la classe e il resto la razza), le altre 80 sono draghi per età, mezzi-draghi e simili e restano col solo profilo. Nuova capacità `creature.png_livelli` (PF1e dati, 3.5 non supportato: l'SRD 3.5 non ha una tabella di PNG tipo). Il nome si ripete in 41 voci: la chiave ha il libro fra parentesi.
+- **Decisioni:** capacità nuova invece di allargare `creature.base`, perché i lettori di `creature_base.toml` non si aspettano voci con classi. Il test dell'audit sale a «al più 12 senza lettore»; l'audit è rigenerato.
+- **Verifica:** `test_png_con_livelli.py` (7 test, 1 con cache `RS_PRD_CACHE`), `test_audit_usabilita.py`, `dm.py sistemi --check`, `test_riferimento_plugin.py`.
+- **Questioni aperte:** il lettore è R-297; i sistemi minimi dnd5e e pf2e (#995) vanno aggiornati con la nuova capacità; 25 voci senza punti ferita e 5 senza GS.
+- **Trovato nel repo:** `plans/esperimenti/regole-senza-omissioni-2026-11-12/estrai_creature_base.py` · `sistemi/pf1e/dati/creature_base.toml`
