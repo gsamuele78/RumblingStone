@@ -286,9 +286,9 @@ repo_classi = 0
 
 ["players handbook 2"]
 pcgen_talenti = 101
-repo_talenti = 95
+repo_talenti = 109
 pcgen_classi = 4
-repo_classi = 0
+repo_classi = 4
 
 ["races of destiny"]
 pcgen_talenti = 35

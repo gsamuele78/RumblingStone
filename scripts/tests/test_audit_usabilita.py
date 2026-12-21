@@ -17,6 +17,16 @@ def _audit():
 
 
 class Audit(unittest.TestCase):
+    def test_un_sistema_nuovo_entra_con_la_sua_colonna(self):
+        a = _audit()
+        q = a.quadro(sistemi=("dnd35", "pf1e", "dnd5e"))
+        self.assertEqual(q["sistemi"], ("dnd35", "pf1e", "dnd5e"))
+        self.assertTrue(all(set(r["modi"]) == {"dnd35", "pf1e", "dnd5e"} for r in q["righe"]))
+        self.assertIn("dnd5e", a.tabella(q).splitlines()[0])
+        with self.assertRaises(SystemExit):
+            a._sistemi_da_argv(["--sistemi=dnd35,inesistente"])
+        self.assertEqual(a._sistemi_da_argv([]), a.SISTEMI)
+
     def test_ogni_capacita_del_catalogo_ha_un_pubblico(self):
         a = _audit()
         self.assertEqual(a.sintesi(a.quadro())["non_classificate"], [])
