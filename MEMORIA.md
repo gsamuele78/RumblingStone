@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-299: nodo per lo standard di pipeline di ogni mappa e di ogni immagine, che e… | 🟡 Solo il nodo: parte dopo R-235 e dopo il merge della #943 di R-288, di cui la dipendenza si aggiunge allora. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-299: nodo per lo standard di pipeline di ogni mappa e di ogni immagine, che p… | 🟡 Solo il nodo: parte dopo R-235 e dopo il merge della #943 di R-288, di cui la dipendenza si aggiunge allora. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 lotto 14: guida per estendere il motore a D&D 5.x e Pathfinder 2e e rifer… | 🟡 Guida scritta; la prova con un sistema vero manca. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 15: conti per manuale di talenti e classi dal clone PCGen in sola l… | 🟡 Conto grezzo; incantesimi e mostri restano aperti. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-297: nodo figlio di R-292 per l'adozione delle regole, un comando di consulta… | 🟡 Solo il nodo: il comando parte dopo R-235. |
