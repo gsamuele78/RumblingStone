@@ -65,15 +65,24 @@ def conta_pcgen(clone: Path) -> dict[str, dict[str, int]]:
     return {m: {t: len(v) for t, v in d.items()} for m, d in sorted(ris.items())}
 
 
+ROMANI = {"ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6"}
+
+
+def chiave(nome: str) -> str:
+    """Una sola chiave per le etichette dello stesso manuale: «Player's Handbook II» = «players_handbook_2»."""
+    n = re.sub(r"^3\.5 ", "", nome.strip().lower()).replace("'", "").replace("\u2019", "")
+    return " ".join(ROMANI.get(t, t) for t in re.split(r"[^a-z0-9]+", n) if t)
+
+
 def conta_repo() -> dict[str, dict[str, int]]:
     """Per libro: voci di `talenti_manuali.toml` e `classi_manuali.toml` (nome del libro in minuscolo)."""
     ris: dict[str, dict[str, int]] = defaultdict(lambda: {"talenti": 0, "classi": 0})
     t = tomllib.loads((DATI / "talenti_manuali.toml").read_text(encoding="utf-8"))
     for v in t["talenti_manuali"].values():
-        ris[re.sub(r"^3\.5 ", "", v.get("libro", "")).lower()]["talenti"] += 1
+        ris[chiave(v.get("libro", ""))]["talenti"] += 1
     c = tomllib.loads((DATI / "classi_manuali.toml").read_text(encoding="utf-8"))
     for v in c["classi_manuali"].values():
-        ris[re.sub(r"^3\.5 ", "", v.get("libro", "")).lower()]["classi"] += 1
+        ris[chiave(v.get("libro", ""))]["classi"] += 1
     return dict(ris)
 
 
@@ -81,7 +90,7 @@ def misura(clone: Path) -> dict:
     pc, rp = conta_pcgen(clone), conta_repo()
     righe = {}
     for man, d in pc.items():
-        r = rp.get(man.replace("_", " "), {"talenti": 0, "classi": 0})
+        r = rp.get(chiave(man), {"talenti": 0, "classi": 0})
         righe[man] = {"pcgen_talenti": d["talenti"], "repo_talenti": r["talenti"],
                       "pcgen_classi": d["classi"], "repo_classi": r["classi"]}
     return {"manuali": righe}

@@ -24,10 +24,17 @@ def _estrattore():
 
 
 class TestPngConLivelli(unittest.TestCase):
+    def test_l_archetipo_tra_parentesi_non_fa_perdere_le_classi(self):
+        spec = importlib.util.spec_from_file_location("estrai_png_livelli", ROOT / "plans" / "esperimenti" / "r292-png-livelli" / "estrai_png_livelli.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        self.assertEqual(m.classi("bugbear ranger (trapper) 8"), ("bugbear", {"ranger": 8}))
+        self.assertEqual(m.classi("human fighter (polearm master) 4/wizard 2"), ("human", {"fighter": 4, "wizard": 2}))
+
     def test_conti(self):
         d = _png()
         self.assertEqual(len(d), 655)
-        self.assertEqual(sum("classi" in v for v in d.values()), 575)
+        self.assertEqual(sum("classi" in v for v in d.values()), 596)
 
     def test_un_png_noto(self):
         v = _png()["iron duelist"]

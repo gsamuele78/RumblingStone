@@ -42,6 +42,16 @@ class Archetipi(unittest.TestCase):
         self.assertEqual(b["capacita"][0], {"nome": "Destructive", "sostituisce": ["fast movement"]})
         self.assertEqual(b["capacita"][1]["livello"], 3)
 
+    def test_sostituisce_non_porta_valori_ne_connettivi(self):
+        for x in _dati("archetipi", "archetipi"):
+            for c in x.get("capacita", []):
+                for f in c.get("sostituisce", []):
+                    self.assertNotRegex(f, r"^[+-]\d", (x["nome"], c["nome"]))
+                    self.assertNotRegex(f, r"^as well as\b", (x["nome"], c["nome"]))
+                    self.assertNotRegex(f, r"\s[+-]\d+$", (x["nome"], c["nome"]))
+        g = next(c for x in _dati("archetipi", "archetipi") for c in x.get("capacita", []) if c["nome"] == "Greater Beastform Mutagen")
+        self.assertEqual(g["sostituisce"], ["poison resistance", "poison immunity"])
+
     def test_le_capacita_in_sezione_entrano_e_gli_elenchi_di_opzioni_no(self):
         b = next(x for x in _dati("archetipi", "archetipi") if x["nome"] == "Beastmorph")    # capacità come «section»
         self.assertEqual([c["nome"] for c in b["capacita"]][:2], ["Beastform Mutagen", "Improved Beastform Mutagen"])
