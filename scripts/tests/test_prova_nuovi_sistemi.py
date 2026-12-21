@@ -1,9 +1,14 @@
 """R-298: i sistemi minimi della prova della guida (5e e PF2e) restano coerenti."""
+import importlib.util
 import tomllib
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+_SPEC = importlib.util.spec_from_file_location(
+    "estrai_condizioni_minime", ROOT / "plans" / "esperimenti" / "r298-prova-guida" / "estrai_condizioni_minime.py")
+EST = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(EST)
 CAT = set(tomllib.loads((ROOT / "sistemi" / "catalogo.toml").read_text(encoding="utf-8"))["capacita"])
 
 
@@ -19,6 +24,21 @@ class TestProvaNuoviSistemi(unittest.TestCase):
 
     def test_dnd5e(self):
         self.prova("dnd5e", 15)
+
+    def test_estrattore_pf2e_rifiuta_un_indice_che_perde_un_gruppo_atteso(self):
+        """Rilievo di Codex (P2) sulla #1010: senza Core Rulebook o senza la fonte d'avventura `--scrivi` non scrive liste monche."""
+        base = [{"name": "Blinded", "source": ["Player Core"]}, {"name": "Blinded", "source": ["Core Rulebook"]},
+                {"name": "Routed", "source": ["Kingmaker Adventure Path"]}]
+        ok = EST.nomi_pf2e(base)
+        self.assertEqual(ok["condizioni"], ["Blinded"])
+        self.assertEqual(ok["avventura_per_fonte"], {"Kingmaker Adventure Path": 1})
+        for tolta in ("Core Rulebook", "Kingmaker Adventure Path", "Player Core"):
+            voci = [v for v in base if tolta not in v["source"]]
+            with self.assertRaises(SystemExit, msg=tolta) as e:
+                EST.nomi_pf2e(voci)
+            self.assertIn(tolta, str(e.exception))
+        with self.assertRaises(SystemExit):  # una fonte mai vista non finisce fra le condizioni d'avventura
+            EST.nomi_pf2e(base + [{"name": "X", "source": ["GM Core"]}])
 
     def test_pf2e(self):
         self.prova("pf2e", 42)
