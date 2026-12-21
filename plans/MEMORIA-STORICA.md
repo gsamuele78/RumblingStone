@@ -5834,7 +5834,337 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il difetto del campo con pipe e condizione non aveva toccato i dati di questo lotto: lo ha trovato la lettura del codice, non una discordanza. Il rilievo falso del regolista ricorda che un rosso va riprodotto sulla riga di partenza prima di toccare il codice.
 
-### MS-0482 · 2026-12-20 · R-294, il lettore audio e video del tavolo: il browser è la base, VLC e mpv si misurano
+### MS-0482 · 2026-12-20 · R-292, primo lotto: le condizioni di 3.5 e PF1e nei dati
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 condizioni srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12 (`/mnt/project-files/regole-copertura-2026-12-20/AUDIT-COPERTURA-REGOLE.md`) e richiesta di Jfs «completare tutto quello che manca»; nodo aperto col via del coordinatore.
+- **Testo:** i plugin sono tabelle di verifica, non un compendio. L'audit ha misurato i buchi del lato DM contro SRD 3.5 e PRD PF1e: condizioni 0 su 38 e 0 su 34, trappole 0 su 103 e 0 su 47, modelli 3.5 0 su 11, veleni e malattie quasi 0, ambienti 0, e PF1e archetipi 20 su 318, tratti 5 su 225, domini 0 su 99. Il lotto 1 porta le condizioni: `sistemi/dnd35/dati/condizioni.toml` (38) e `sistemi/pf1e/dati/condizioni.toml` (34), solo nome e numeri che cambiano un tiro, e la capacità `regole.condizioni`.
+- **Decisioni:** niente descrizioni (come nei sottosistemi di R-221): la regola per esteso si cerca con `riscontro_srd.py regola`. Le discordanze 3.5/PF1e restano due voci distinte: in PF1e blinded non dimezza la velocità, exhausted non fa correre, grappled e pinned sono condizioni a sé, dazzled tocca solo le prove di vista. Gli ordini dei lotti seguono l'audit; il 3.5 oltre l'SRD si misura sui siti esterni raggiungibili (richiesta di Jfs del 20/12).
+- **Verifica:** `pytest scripts/tests/test_condizioni.py` con `RS_SRD_CACHE` sulla cache dell'SRD: 4 passati (i 38 nomi coincidono con quelli dell'SRD); senza cache 3 passati e 1 saltato. `sistemi.py --check` esce 0. Il Bestiario non è toccato.
+- **Questioni aperte:** nessun codice legge ancora le condizioni: i dati sono pronti per un verificatore o un generatore, non lo sono per sé. I numeri condizionali (prone contro mischia o distanza) sono in chiavi dedicate; le altre regole non numeriche (tabella del confuso, durate) restano all'SRD.
+- **Trovato nel repo:** `sistemi/dnd35/dati/condizioni.toml` · `sistemi/pf1e/dati/condizioni.toml` · `sistemi/catalogo.toml` · `scripts/tests/test_condizioni.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0483 · 2026-12-20 · R-169: la guardia su `text.costs` per vedove e orfane
+
+- **Data:** 2026-12-20
+- **PR:** #965
+- **ADR:** ADR-0187
+- **Nodo:** R-169
+- **Temi:** r-169 booklet impaginazione typst vedove orfane guardia misura-stampa
+- **Origine:** ultimo criterio aperto di R-169; la ricerca del 5/12 aveva misurato 0 vedove e 0 orfane sui due booklet dell'arco 07 e lasciato da fare la guardia.
+- **Testo:** typst 0.15 impedisce vedove e orfane con ogni valore di `text.costs` diverso da `0%`. `misura_stampa.py --costi` legge i sorgenti (`scripts/typst/*.typ`, `export_booklet_typst.py`, `varianti_stampa.py`) ed esce 1 se `widow` o `orphan` stanno a `0%`; gira anche dentro `--check` prima della compilazione, quindi nel job CI «Misure di stampa dei booklet», e non chiede PyMuPDF. Oggi passa, perché il tema non porta nessun `costs`. Provata a mano con `#set text(costs: (widow: 0%))` nel tema: exit 1. Il manifest degli strumenti ha l'opzione e `docs/tools/` è rigenerato.
+- **Verifica:** `TestCostiVedoveOrfane` in `scripts/tests/test_misura_stampa.py`, 20 test verdi (due sui commenti typst, che non contano). `stato_compito.py calcola R-169 --esegui` dà 100% (5/5).
+- **Questioni aperte:** la guardia è testuale e non vede un valore preso da una variabile. La misura di vedove e orfane sul PDF compilato resta fuori. Con questo lotto i criteri di R-169 sono 5 su 5; il nodo resta `[ ]` finché non c'è la PR, perché il `[x]` vale solo con un Visto (#PR o SHA), che arriva dopo il merge.
+- **Trovato nel repo:** `scripts/misura_stampa.py` · `scripts/tests/test_misura_stampa.py` · `scripts/tools.manifest.json` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
+### MS-0484 · 2026-12-20 · R-292, secondo lotto: i modelli dell'SRD 3.5 come numeri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 modelli templates srd-3.5 plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: modelli 3.5 0 su 11; seguito del lotto 1 (MS-0482).
+- **Testo:** `sistemi/dnd35/dati/modelli.toml` raccoglie gli 11 modelli dell'SRD (celestial, fiendish, half-celestial, half-fiend, half-dragon, ghost, lich, lycanthrope, skeleton, vampire, zombie) con GS per dadi vita, armatura naturale, caratteristiche, difese e tabelle di danno. `scripts/dmcore/modelli_35.py` dà `gs_con_modello`, `gs_licantropo`, `naturale_con_modello` e `caratteristiche_con_modello`, leggendo la capacità `regole.modelli`; PF1e la dichiara sul suo `modelli.toml` già esistente.
+- **Decisioni:** il lotto dà i conti, non applica né disfa un blocco di statistiche: il criterio del nodo è stato riformulato così. Niente descrizioni, solo nome e numeri.
+- **Verifica:** `pytest scripts/tests/test_modelli_35.py` 9 passati; con i test dei plugin e del riferimento, 120 passati e 2 saltati; `sistemi.py --check` esce 0.
+- **Questioni aperte:** nessuno strumento chiama ancora i conti; applicare un modello a una scheda resta da fare.
+- **Trovato nel repo:** `sistemi/dnd35/dati/modelli.toml` · `scripts/dmcore/modelli_35.py` · `scripts/tests/test_modelli_35.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0485 · 2026-12-20 · R-292, terzo lotto: le trappole di 3.5 e PF1e come numeri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 trappole srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: trappole 0 su 103 (3.5) e 0 su 47 (PF1e); seguito dei lotti 1 e 2 (MS-0482, MS-0484).
+- **Testo:** `sistemi/dnd35/dati/trappole.toml` (103 trappole dell'SRD) e `sistemi/pf1e/dati/trappole.toml` (57, dalla tabella trap_details di tutti i libri del PRD, più delle 47 dell'audit che contava solo il Core), solo nome e numeri, generati da `plans/esperimenti/r292-trappole/estrai_trappole.py` (`--scrivi`, `--check`). Capacità `regole.trappole`.
+- **Decisioni:** in 3.5 lo stesso nome compare a GS diversi, quindi l'unicità è su (nome, GS). Niente descrizioni, come per i lotti precedenti.
+- **Verifica:** `pytest scripts/tests/test_trappole.py` con la cache dell'SRD e del PRD; con i test dei plugin, del riferimento e della copertura CI, 122 passati e 2 saltati.
+- **Questioni aperte:** nessuno strumento legge ancora le trappole; la cifra 57 contro 47 dell'audit viene dal contare tutti i libri.
+- **Trovato nel repo:** `sistemi/dnd35/dati/trappole.toml` · `sistemi/pf1e/dati/trappole.toml` · `plans/esperimenti/r292-trappole/estrai_trappole.py` · `scripts/tests/test_trappole.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0486 · 2026-12-20 · R-296, la PR di rilascio si apre da sola in bozza
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0191 ADR-0100 ADR-0152 ADR-0099
+- **Nodo:** R-296
+- **Temi:** r-296 rilascio milestone release-please pr-di-rilascio milestone-yml
+- **Origine:** card di Jfs del 20/12 «Sì, PR in bozza»; nodo R-296 del piano di ripresa.
+- **Testo:** il job `rilascio` di `milestone.yml` prende la più bassa fra le versioni di `milestone_pronte.py --pronte`, prepara il ramo `rilascio/vX.Y.Z` con `release_plan.py --prepara` (CHANGELOG e `__version__`) e apre la PR in bozza con il token della GitHub App di `piano.yml`. Una PR alla volta; nessuna se il ramo ha già una PR in qualunque stato.
+- **Decisioni:** release-please letto sul README: lavora su Conventional Commits e mantiene una Release PR aggiornata; qui il CHANGELOG è scritto a mano, i titoli sono «R-nnn: …» e il momento lo dà la milestone, quindi non si adotta (ADR-0100 lo aveva già scartato). changesets pensato per npm. Si tiene la forma: una PR, ramo fisso, bozza. Una PR chiusa senza unire non si riapre.
+- **Verifica:** `pytest scripts/tests/test_rilascio.py`: 35 passati, 7 eseguono il passo del workflow con milestone finta, `gh` finto e remoto locale (apre una volta; PR aperta; PR chiusa; già rilasciata; corsa interrotta; due corse; più milestone).
+- **Questioni aperte:** mai provato su GitHub: da vedere al primo rilascio il token dell'App e i controlli richiesti. La PR non si aggiorna dopo l'apertura, a differenza di release-please. Numero ADR 0191 e MS-0486 provvisori: rinumero al via se un'altra PR li ha presi.
+- **Trovato nel repo:** `.github/workflows/milestone.yml` · `scripts/release_plan.py` · `scripts/tests/test_rilascio.py` · `docs/how-to/RILASCIO.md`
+- **Solo qui:** ADR-0152 §3 e §5 dicevano «Aprirebbe la issue»; per il rilascio li supera ADR-0191.
+
+### MS-0487 · 2026-12-20 · R-292, quarto lotto: veleni, malattie e maledizioni come numeri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 veleni malattie maledizioni srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: veleni PF1e 1 su 160, malattie 0 su 46, maledizioni 0 su 11; seguito dei lotti 1-3.
+- **Testo:** `sistemi/dnd35/dati/veleni_malattie.toml` (28 veleni e 10 malattie dalle tabelle «Poisons» e «Diseases» dell'SRD) e `sistemi/pf1e/dati/veleni_malattie.toml` (160 veleni, 46 malattie e 11 maledizioni da `affliction_details` di tutti i libri del PRD), solo nome, via di contagio, CD e tiro salvezza, tempi, danni come dadi, cura e prezzo; generati da `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py` (`--scrivi`, `--check`). Capacità `regole.veleni_malattie`.
+- **Decisioni:** il 3.5 ha le sole voci d'esempio delle tabelle dell'SRD (non i veleni dei manuali, che sono lotto 11). Niente descrizioni. Dipendenze e dipendenze da droga (addiction), follia e infestazioni del PRD restano fuori da questo lotto.
+- **Verifica:** `pytest scripts/tests/test_veleni_malattie.py` con le cache dell'SRD e del PRD (4 passati); con i test dei plugin e del riferimento 112 passati e 1 saltato; l'estrattore con `--check` dice «identici».
+- **Questioni aperte:** nessuno strumento legge ancora i dati; mancano addiction (9), insanity (6) e infestation (3) del PRD.
+- **Trovato nel repo:** `sistemi/dnd35/dati/veleni_malattie.toml` · `sistemi/pf1e/dati/veleni_malattie.toml` · `plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py` · `scripts/tests/test_veleni_malattie.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+### MS-0488 · 2026-12-20 · Set d'oro degli agenti: casi della W50 e caso 1 della W51, il modello resta sotto la baseline
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0154
+- **Nodo:** R-159
+- **Temi:** instradamento agenti, set d'oro, routine del lunedì
+- **Origine:** coordinatore 20/12 13:41: Jfs ha scelto la consigliata su tutte le card tra le 13:36 e le 13:40 UTC. Voci di origine in coda, `audit-settimanale-pr-e-decisioni.md`.
+- **Testo:** `raccogli_casi_agenti.py applica` porta nel set undici casi della W50 (sviluppatore 2, autore-master 2, regolista 2, piattaforma 2, custode-canone, autore-prosa-gioco, nessuno) e il caso 1 della W51 (autore-master), tutti «tieni», 0 tolti, tetto rimesso, hook invariato. Il set passa da 42 a 54 casi.
+- **Misura:** test prima/dopo: giusti 5/28 → 7/33, macro-F1 1205/8568 → 1363/8619 (0,141 → 0,158); dev 4/14 → 5/21; tutto 9/42 → 12/54. La classe maggioritaria del dev passa da piattaforma a sviluppatore e la baseline sul test fa 11/33 giusti: il classificatore dell'hook (7/33) resta sotto la baseline più banale. La misura dice dove guardare, con n=33 non dimostra.
+- **Questioni aperte:** il richiamo sui casi di autore-master (0 su 6) e regolista (0 su 5) è il punto debole da affrontare prima del modello su menu chiuso del nodo R-139.
+
+### MS-0489 · 2026-12-20 · R-295, ARCHITETTURA.md in pari con gli ADR 0174-0188
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0174 ADR-0175 ADR-0176 ADR-0177 ADR-0178 ADR-0179 ADR-0180 ADR-0181 ADR-0182 ADR-0183 ADR-0185 ADR-0187 ADR-0188
+- **Nodo:** R-295
+- **Temi:** r-295 architettura documentazione diagrammi mermaid readme indice
+- **Origine:** audit settimanale (`documentazione_allineata.py --attiva`, regola c) e richieste del coordinatore del 14/12 e del 16/12; riga del 2026-12-20 in `plans/CHANGELOG.md`.
+- **Testo:** `docs/explanation/ARCHITETTURA.md` cita ora ogni ADR da 0174 a 0188 (0186 non esiste). Nuovi: §10.7 (il giudice automatico della prosa resta fuori dal flusso, ADR-0174), §14.3 (dalla richiesta al nodo, alla milestone, alla sveglia, con ADR-0177, 0178, 0180 e 0183), §19.4 (la porta del motore e le interfacce, ADR-0181), §19.5 (il libro letto in memoria, ADR-0182); righe in §12 per ADR-0185, 0187 e 0188; la catena composta (ADR-0175) in §14.1; il cancello dei fatti del README (ADR-0176) in §17; la regola della fonte letta (ADR-0179) in testa; tre righe in §21.
+- **Decisioni:** il numero di diagrammi sale da 33 a 36 e README e `docs/INDEX.md` lo dicono. Lo stato di ogni ADR è quello del file: 0175, 0178, 0180 e 0183 sono «proposta», e il testo lo dichiara. Per ADR-0181 il testo dice che la porta in `dmcore/` e l'API non esistono ancora (nessuna cartella `interfacce/` sul disco): è la direzione accettata, non il codice.
+- **Verifica:** misura prima e dopo: ADR da 0174 a 0188 citati 1 su 14 (solo 0184) contro 14 su 14; `documentazione_allineata.py --attiva --json` attiva (regola c) contro non attiva; `validate_docs.py --readme-fatti` verde con 36 diagrammi e 18 skill.
+- **Questioni aperte:** i tre diagrammi nuovi non sono stati compilati con mermaid-cli (non c'è nel container): la sintassi è controllata a occhio e dal rendering di GitHub nella PR. Le numerazioni MS e R-nnn sono provvisorie fino al via del coordinatore (R-292, R-293 e R-294 sono già delle #962, #963 e #964).
+- **Trovato nel repo:** `docs/explanation/ARCHITETTURA.md` · `docs/INDEX.md` · `README.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Solo qui:** l'audit dava «ultimo citato 0184»: dal 0174 al 0183 nessun ADR era citato, ma la regola (c) guarda solo l'ultimo, quindi la misura vera (1 su 14) si è calcolata a mano con un grep per ADR.
+
+### MS-0490 · 2026-12-20 · R-184, ogni PR ha la sua milestone di GitHub
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0190 ADR-0177
+- **Nodo:** R-184
+- **Temi:** r-184 milestone pr github percentuale-completamento adr-0189
+- **Origine:** richiesta di Jfs del 20/12 13:45 e 13:47 nel thread «Mettere la milestone su tutte le PR»; riga del 2026-12-20 in `plans/CHANGELOG.md`.
+- **Testo:** ogni PR ha una milestone di GitHub. Unita prima del 23/10/2026 va in `v1.0.0` (milestone creata chiusa), dal 23/10 al 5/12 in `v1.1.0`, dopo nella milestone del suo nodo (`Nodo: R-nnn` nel corpo o prefisso del titolo). Senza una versione dal nodo (senza nodo, `continuo`, `da-collocare`, non ancora nel piano) la PR prende la versione che la contiene (Jfs 20/12 14:24, pratica della community): fino al 7/12 `v1.1.0`, poi quella che i file toccati sostengono (regole `v1.2.0`, volume e booklet `v1.3.0`, piattaforma `v1.5.0`). Una PR con milestone già assegnata non si tocca. Il workflow `milestone-pr.yml` copre le PR nuove; `milestone_pr.py --descrizioni` scrive in ogni milestone il blocco con i nodi fatti su nodi.
+- **Decisioni:** la regola supera il punto 5 di ADR-0177 solo per le PR. La barra di GitHub misura il lavoro fatto e la prontezza resta `piano_ripresa.py --milestone`: v1.2.0 ha 33 nodi su 33 fatti e non è pronta.
+- **Verifica:** prova a secco in `/mnt/project-files/milestone-pr-2026-12-20/prova-a-secco.tsv` (966 PR lette, 594 da assegnare, poi 143 per contenuto o per data), poi PATCH a lotti. `pytest scripts/tests/test_milestone_pr.py`: 11 passati.
+- **Questioni aperte:** la scelta per contenuto è un'approssimazione di percorsi, e una correzione è un PATCH; il workflow è nuovo e non ha ancora girato su una PR vera.
+- **Solo qui:** l'elenco completo è in `/mnt/project-files/milestone-pr-2026-12-20/elenco-per-jfs.tsv`.
+
+### MS-0491 · 2026-12-20 · R-184, correzione: il workflow milestone-pr passa a pull_request
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0190
+- **Nodo:** R-184
+- **Temi:** r-184 milestone-pr workflow startup-failure pull-request-target
+- **Origine:** riga del 2026-12-20 in `plans/CHANGELOG.md`; la #971 è stata unita alle 19:55 UTC e la corsa del workflow nuovo è finita in `startup_failure`.
+- **Testo:** il workflow `milestone-pr.yml` della #971 girava su `pull_request_target`. Le due corse del 20/12 (chiusura della #971 alle 19:55:22 e modifica del suo corpo alle 19:56:01) sono finite in `startup_failure`, e il container non legge i log delle Actions (l'API risponde 403 dal proxy). Passa a `pull_request`, che gira dal ramo e quindi si prova sulla PR della correzione.
+- **Decisioni:** `pull_request` al posto di `pull_request_target`: i rami del progetto sono nel repo e il token scrive; una PR da fork non avrebbe la milestone dal workflow ma da `milestone_pr.py --pr N` a mano.
+- **Verifica:** la corsa sulla PR della correzione dice se il difetto era l'evento; non eseguita al momento della scrittura.
+- **Questioni aperte:** la causa di `startup_failure` non è letta, solo ipotizzata dal cambio di evento.
+- **Solo qui:** niente.
+
+### MS-0492 · 2026-12-20 · R-292, quinto lotto: le creature base di PF1e da tutti i libri
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 creature mostri mitico prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: mostri PF1e 1.642 su 1.799 per nome, 157 senza voce; per la verifica sui dati le voci mancanti sono di tre tipi, misurati qui.
+- **Testo:** `estrai_creature_base.py` leggeva solo `book-b1…b4.db`. Ora legge ogni `book-*.db` con `creature_details`: `creature_base.toml` passa da 1.138 a 1.220 creature, 82 in più (43 da Mythic Adventures, che sono le varianti «, mythic»; 30 dal Monster Codex; 9 da Ultimate Magic). Le 1.138 di prima non cambiano, salvo il gufo gigante, che prende Sag 17 e Car 9: un libro scrive «13, Cha 14» nel campo Sag e lascia vuoto Car, e l'estrattore ora legge i due numeri (lo stesso vale per il drago rosso giovane mitico, Sag 13 e Car 14).
+- **Decisioni:** restano fuori le voci con livelli di classe o razza superiore (653: i PNG tipo, guardia, bandito, mago da strada), perché sono personaggi con una classe e non creature base: il loro posto è il lotto sui PNG con livelli. Restano fuori anche 13 voci senza dadi vita leggibili nel campo `hp` (gli elementali generici e l'hobgoblin bombardiere). I conti dell'audit per nome e questi per voce non coincidono: l'audit contava anche i nomi collettivi.
+- **Verifica:** `pytest scripts/tests/test_creature_base_pf1e_libri.py` 4 passati con la cache del PRD; 61 test su creature, impronte e verifica schede passati; `verifica_scheda` sul Bestiario prima e dopo: 148 schede, 3 violazioni, 257 non verificabili, 21 verificate sul libro, identici; l'impronta delle creature è identica.
+- **Questioni aperte:** i PNG con livelli di classe (653 voci) e le 13 voci senza dadi vita; nessuna scheda del Bestiario usa ancora le 82 voci nuove, quindi la misura sulle schede non migliora.
+- **Trovato nel repo:** `sistemi/pf1e/dati/creature_base.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/estrai_creature_base.py` · `scripts/tests/test_creature_base_pf1e_libri.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+
+### MS-0493 · 2026-12-20 · R-169 chiuso: INDEX e CHANGELOG dopo il Visto
+
+- **Data:** 2026-12-20
+- **PR:** #976 (Visto), questa PR
+- **ADR:** ADR-0187
+- **Nodo:** R-169
+- **Temi:** r-169 visto index changelog piano-yml regola-d-oro
+- **Origine:** rilievo P1 di Codex sulla #976: il Visto scritto da `piano.yml` mette `[x]` nel piano ma lascia la riga di R-169 in `plans/INDEX.md` a 🟡 e quella del 2026-12-20 in `plans/CHANGELOG.md` con «il [x] attende il Visto».
+- **Testo:** la riga di `plans/INDEX.md` passa a ✅ «chiuso il 2026-12-20» e rimanda alla #965 e al Visto della #976 (squash d71d77b3); la cella di stato della riga del CHANGELOG passa a ✅. Nessuna riga nuova nel CHANGELOG. Il ramo dell'action non è stato toccato, come nei Visti precedenti (#947, #960), che cambiano solo il piano.
+- **Verifica:** `check_plans_discipline.py` e `gate_locale.py --pre-push`.
+- **Questioni aperte:** `piano.yml` non sincronizza mai INDEX e CHANGELOG nei Visti, e Codex lo segnalerà a ogni Visto. Correggerlo è lavoro dell'action, fuori da R-169.
+- **Trovato nel repo:** `plans/INDEX.md` · `plans/CHANGELOG.md` · `.github/workflows/piano.yml`
+
+### MS-0494 · 2026-12-20 · R-292, sesto lotto: ambienti e pericoli in due sistemi
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 ambienti pericoli srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: «ambienti e pericoli, circa 30 voci, solo 3.5, 0 nei dati».
+- **Testo:** nuova capacità `regole.ambienti`. Il 3.5 ha 16 tabelle e 62 pericoli, il PF1e 16 tabelle e 50 pericoli. Le tabelle (muri, porte, terreni, vento, tempo, scontro sott'acqua, assedio, edifici, oggetti che cadono, perdersi) sono lette cella per cella dall'SRD. I pericoli sono scritti nell'estrattore con le espressioni regolari che devono ritrovarsi nel testo della sezione: una voce entra in un sistema solo se il testo di quel sistema la conferma, quindi i numeri che SRD e PRD scrivono diversi diventano due voci (vapori d'acido: una volta più un secondo tiro dopo un minuto in 3.5, a ogni round in PF1e) e quelli che un sistema non ha restano fuori (melme e muffe, caduta in acqua, oggetti che cadono nel PRD).
+- **Decisioni:** i dadi di danno entrano come numeri («1d6», «8d6»), a differenza delle trappole del lotto 3, perché in un pericolo il dado è la regola e non un effetto da descrivere. Le tabelle del PF1e sono le sezioni «table» del Core Rulebook nel PRD (prima versione di questo lotto le aveva escluse per errore, dicendo che non erano dati: Jfs ha chiesto e la cache le ha). Non coincidono con quelle dell'SRD (Scalare muro in muratura 20 contro 15, perdersi in foresta 16 contro 15, il vento ha altre colonne), quindi restano due file. Il testo delle fonti perde le lineette lunghe e i segni di moltiplicazione (si leggono «-» e «x»), mai nei numeri.
+- **Verifica:** `pytest scripts/tests/test_ambienti.py` 5 passati con le cache e 1 saltato senza; `estrai_ambienti.py --check` esce 0, 0 avvisi; `sistemi.py --check`, `copertura_ci.py --check`, `test_riferimento_plugin` e `test_sistemi*` passano; il Bestiario non è toccato.
+- **Questioni aperte:** nessuno strumento legge ancora la capacità; le descrizioni, il resto del Core Rulebook fuori da Environment e i pericoli della Gamemastery Guide restano fuori; le tabelle delle trappole del PRD (4) sono dei dati delle trappole, non di questo lotto.
+- **Trovato nel repo:** `sistemi/dnd35/dati/ambienti.toml` · `sistemi/pf1e/dati/ambienti.toml` · `plans/esperimenti/r292-ambienti/estrai_ambienti.py` · `scripts/tests/test_ambienti.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0495 · 2026-12-21 · R-292, settimo lotto: archetipi, tratti e domini di PF1e
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 archetipi tratti domini sottodomini prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: archetipi 298 mancanti, tratti 220, domini e sottodomini 99, solo per PF1e.
+- **Testo:** tre file nuovi in `sistemi/pf1e/dati/`, scritti da `estrai_opzioni_classe.py` leggendo tutti i `book-*.db` del PRD. Archetipi: 323 voci (l'audit ne contava 318 per nome), 1.800 capacità con livello quando il testo dice «at Nth level» e i nomi di ciò che sostituiscono o modificano (le frasi «replaces X and Y» tagliate al nome; 1.105 capacità ne hanno). Tratti: 298 (APG 78 e Ultimate Campaign 220), 216 con il bonus letto da «+N trait bonus». Domini: 33 del chierico (Core Rulebook), 66 sottodomini e 13 domini del druido, con dominio associato, poteri con livello e incantesimi per livello da 1 a 9 (le note tra parentesi come «air only» sono tolte). Capacità `regole.archetipi`, `regole.tratti`, `regole.domini`; il 3.5 le dichiara non supportate.
+- **Decisioni:** in alcuni libri le capacità di un archetipo sono sezioni di tipo `section` e non `ability`: entrano anch'esse, tranne gli elenchi di opzioni che «complement» l'archetipo (scoperte, poteri dell'ira). I due contenitori Totem Warrior ed Ex-Antipaladins restano senza capacità proprie. I 13 domini del druido (Ultimate Magic) non erano nel conto dell'audit e sono stati aggiunti. I nomi sono quelli del PRD, in inglese.
+- **Verifica:** `pytest scripts/tests/test_opzioni_classe_pf1e.py` 8 passati con la cache del PRD; `estrai_opzioni_classe.py --check` esce 0; `sistemi.py --check`, `test_riferimento_plugin` e `test_sistemi*` passano; il Bestiario non è toccato.
+- **Questioni aperte:** i 22 domini dell'SRD 3.5 non hanno un file; le varianti di classe del 3.5; 82 tratti senza bonus dichiarato in forma «+N trait bonus» (hanno altri effetti); nessuno strumento legge ancora le tre capacità.
+- **Trovato nel repo:** `sistemi/pf1e/dati/archetipi.toml` · `sistemi/pf1e/dati/tratti.toml` · `sistemi/pf1e/dati/domini.toml` · `plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py` · `scripts/tests/test_opzioni_classe_pf1e.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0496 · 2026-12-21 · R-292, ottavo lotto: il livello epico del 3.5 e gli incantesimi mitici di PF1e
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 epico mitico incantesimi-epici classi-epiche srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** audit di copertura del 20/12: incantesimi epici circa 3 su circa 46, classi epiche 0 su 11, incantesimi mitici 0 su 268.
+- **Testo:** due capacità nuove. `regole.epico` (3.5, `epico.toml`): 46 incantesimi epici con CD di Spellcraft, costo di sviluppo (mo, giorni, PE), semi con la loro CD, variazioni di CD dei fattori e moltiplicatori («permanent, x5 DC»); 24 semi; 15 classi epiche (le 11 base e le 4 psioniche) con dado vita, punti abilità, ogni quanti livelli arriva il talento bonus e il primo livello, la lista dei talenti bonus e la tabella dal 21 al 30. `regole.mitico` (PF1e, `incantesimi_mitici.toml`): le 276 versioni mitiche di Mythic Adventures con i moltiplicatori di tier che il testo cita (71 voci) e gli usi di potere mitico in più (4 voci).
+- **Decisioni:** l'audit contava 268 mitici e 11 classi epiche: le sezioni nel PRD sono 276 (268 `mythic_spell`, 7 `spell` e 1 voce di intestazione) e le classi epiche con le psioniche sono 15, e sono tutte entrate. Gli incantesimi epici sono 46, i rituali 4. I fattori di sviluppo restano come variazioni di CD, senza il testo. Per i mitici non si copiano i bonus dentro la prosa (+2 e simili): sono effetto, non regola numerica a tabella.
+- **Verifica:** `pytest scripts/tests/test_mitico_epico.py` 7 passati con le cache; `estrai_mitico_epico.py --check` esce 0; `sistemi.py --check`, `test_riferimento_plugin`, `test_sistemi*` (con `regole.epico` aggiunta alle capacità del PF1e dichiarate non supportate) e `copertura_ci.py --check` passano; il Bestiario non è toccato.
+- **Questioni aperte:** classi di prestigio epiche, mostri e oggetti epici del 3.5; il livello epico del PF1e e le creature mitiche; nessuno strumento legge ancora le due capacità.
+- **Trovato nel repo:** `sistemi/dnd35/dati/epico.toml` · `sistemi/pf1e/dati/incantesimi_mitici.toml` · `plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py` · `scripts/tests/test_mitico_epico.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+
+### MS-0497 · 2026-12-21 · R-292, nono lotto: tabelle di combattimento, magia ed esplorazione
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 combattimento magia esplorazione tabelle srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** richiesta di Jfs del 20/12: «le regole del combattimento, della magia e dell'esplorazione le includi?». Il repo aveva solo velocità a terra, carico e forza/distanza.
+- **Testo:** capacità `regole.tabelle_gioco` con `regole_gioco.toml` per sistema: 25 tabelle dell'SRD 3.5 (combat-i, combat-ii, carrying-movement-and-exploration, magic-overview) e 24 del Core Rulebook PF1e (capitoli Combat, Magic, Additional Rules), lette cella per cella con il lettore di `estrai_ambienti.py`. Righe di sezione in una colonna «Gruppo», celle a cavallo ripetute.
+- **Decisioni:** il riscontro è il conto di tabelle e righe, non un valore per valore come nel lotto 6, perché qui non ci sono pericoli scritti a mano. Escluse le tabelle di età, altezza e peso e quelle senza intestazione (diagrammi di esempio, immagine delle aree, passi di allineamento). Il 3.5 ha una sola tabella di magia nel file letto: la CD di concentrazione dell'SRD è in prosa e non è coperta.
+- **Verifica:** `pytest scripts/tests/test_azioni_regole.py` 6 passati con le cache; `estrai_regole_gioco.py --check` esce 0 (25 su 25 e 24 su 24); `sistemi.py --check`, `test_riferimento_plugin` e `test_sistemi*` passano; il Bestiario non è toccato.
+- **Questioni aperte:** le regole in prosa (manovre in combattimento, azioni speciali, durata, portata e bersagli degli incantesimi) hanno un criterio aperto nel nodo; la CD di concentrazione del 3.5; nessuno strumento legge ancora la capacità.
+- **Trovato nel repo:** `sistemi/dnd35/dati/regole_gioco.toml` · `sistemi/pf1e/dati/regole_gioco.toml` · `plans/esperimenti/r292-regole-gioco/estrai_regole_gioco.py` · `scripts/tests/test_azioni_regole.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0498 · 2026-12-21 · R-292, decimo lotto: abilità e CD dei loro usi
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 abilita skill cd tabelle srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** richiesta di Jfs del 20/12: «le skill e le azioni delle skill le includi nelle regole?». Il repo aveva solo i nomi italiani delle abilità (`abilita.toml`).
+- **Testo:** capacità `regole.abilita_usi` con `abilita_usi.toml` per sistema. 3.5: 36 abilità dalle intestazioni di Skills I e II e 40 tabelle. PF1e: 26 abilità da `skill_attributes` e 33 tabelle (3 di «Using Skills» e 30 dentro le sezioni delle abilità). Ogni tabella ha il campo `abilita` (34 e 30 legate, le altre generali).
+- **Decisioni:** il lettore di tabelle del lotto 9 diventa `tabelle_in(c, cat, lft, rgt)` e si riusa. Il riscontro è il conto (tabelle e abilità attese). Solo il Core Rulebook per PF1e: le abilità degli altri libri (Linguistics ampliata, nuove CD) restano fuori. Il nome «Balance (2)» distingue le tabelle di una stessa abilità.
+- **Verifica:** `pytest scripts/tests/test_abilita_usi.py` 7 passati con le cache; `estrai_abilita_usi.py --check` esce 0; `estrai_regole_gioco.py --check` ancora 0 dopo il refactoring; `sistemi.py --check`, `test_riferimento_plugin` e `test_sistemi*` passano; il Bestiario non è toccato.
+- **Questioni aperte:** abilità dei libri oltre il Core Rulebook; gli esiti in prosa di successo e fallimento; nessuno strumento legge ancora la capacità.
+- **Trovato nel repo:** `sistemi/dnd35/dati/abilita_usi.toml` · `sistemi/pf1e/dati/abilita_usi.toml` · `plans/esperimenti/r292-abilita-usi/estrai_abilita_usi.py` · `scripts/tests/test_abilita_usi.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0499 · 2026-12-21 · R-292, undicesimo lotto: il 3.5 oltre l'SRD, misurato per manuale
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 oltre-srd 3-5 manuali dndtools arkalseif copertura misura lato-dm
+- **Origine:** richiesta di Jfs del 20/12: considerare per il 3.5 tutto ciò che manca oltre l'SRD, sui siti esterni.
+- **Testo:** prova di raggiungibilità dal container il 21/12/2026: realmshelps.net 200 (solo Forgotten Realms, nessuna lista per categoria), dnd.arkalseif.info 200, d20pfsrd.com 200 (PF1e), srd.dndtools.org, d20srd.org, dungeons.fandom.com e rpgcrossing.com 403, 5e.tools bloccato. L'indice di arkalseif è una copia statica che ignora `?page=N` (le liste per nome danno 20 righe, anche per singolo manuale), quindi il conto per nome non è possibile. Si misura il livello dei manuali: 62 manuali (Core 3, Supplementals 20, Eberron 19, Forgotten Realms 19, Dragonlance 1) contro il campo `libro` di `talenti_manuali.toml` e `classi_manuali.toml`: 30 manuali hanno voci (1.357, più 140 con l'etichetta d'edizione di Eberron e Dragonlance), 32 no.
+- **Decisioni:** nessuna capacità nuova e nessun dato di gioco copiato: `misura.toml` ha solo conti e titoli dei manuali. Il conto per nome resta un criterio aperto e non verificabile da qui; la strada è il clone dei dati PCGen (già usato il 12/11 per talenti, classi e incantesimi), che è un altro repository e quindi fuori dal perimetro di questa sessione senza il via del coordinatore. La percentuale del nodo non sale per questo.
+- **Verifica:** `pytest scripts/tests/test_35_oltre_srd.py` 5 passati con le pagine in cache, 4 senza; `misura_35_oltre_srd.py --check` esce 0; `memoria.py --check`, `memoria_storica.py --check`, `piano_ripresa.py --check` passano; il Bestiario non è toccato.
+- **Questioni aperte:** il conto per nome di talenti, incantesimi, mostri e classi del 3.5; i 32 manuali senza voci (le «Eberron» e «Dragonlance» sono dentro etichette d'edizione, quindi non si può dire quali manuali singoli manchino); gli oggetti e le abilità fuori SRD.
+- **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd/misura_35_oltre_srd.py` · `plans/esperimenti/r292-oltre-srd/misura.toml` · `scripts/tests/test_35_oltre_srd.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge. Le pagine dei manuali scaricate stanno in /tmp e non sono nel repo.
+
+### MS-0500 · 2026-12-21 · R-292, dodicesimo lotto: audit di completezza e usabilità dei plugin
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 audit usabilita completezza giocatore dm plugin-regole lettori manifest
+- **Origine:** richiesta di Jfs del 20/12: dopo il lotto 11 un audit completo di giocatore e DM per misurare quanto è davvero utilizzabile, poi coordinarsi col piano per merge e adozione.
+- **Testo:** `audit_usabilita.py` incrocia le 39 capacità del catalogo con i modi dichiarati dai due plugin, con gli strumenti del manifest che le chiedono e con i moduli di `scripts/` che le nominano fra virgolette. Esito: 28 hanno un lettore, 11 no, e le 11 sono `regole.*` aggiunte dal nodo R-292 (la dodicesima, `regole.modelli`, ha già un modulo che la nomina). Per pubblico: giocatore 3 capacità (tutte senza lettore), DM 13 (3 senza), entrambi 15 (5 senza), motore 8 (tutte lette). Sette asimmetrie fra 3.5 e PF1e.
+- **Decisioni:** «usabile» vuol dire raggiungibile da uno strumento o da un modulo, non da una persona che apre un file. Il pubblico di ogni capacità è una tabella nello script e il test boccia una capacità nuova non classificata. Il test non pretende l'uguaglianza riga per riga del file, perché un altro nodo può aggiungere uno strumento: pretende che le capacità senza lettore non superino 11 e che quelle con lettore non scendano sotto 28. Il rimedio è il lotto 13, non una correzione qui.
+- **Verifica:** `pytest scripts/tests/test_audit_usabilita.py` 5 passati; `audit_usabilita.py --check` esce 0; `memoria.py --check`, `memoria_storica.py --check`, `piano_ripresa.py --check` passano; il Bestiario non è toccato.
+- **Questioni aperte:** comando di consultazione per il DM e per il giocatore; riferimenti dalle schede e dai moduli; il conto per nome del 3.5 (clone PCGen in sola lettura, via del coordinatore, lotto a parte dopo il 12); la prova con un giocatore e un DM veri resta a Jfs.
+- **Trovato nel repo:** `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` · `plans/esperimenti/r292-audit-usabilita/AUDIT-USABILITA.md` · `scripts/tests/test_audit_usabilita.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0501 · 2026-12-21 · R-297: il nodo per consultare al tavolo le regole di R-292
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-297
+- **Temi:** r-297 r-292 adozione consultazione regole lettori esecutore r-235 plugin-regole
+- **Origine:** audit di usabilità del lotto 12 (MS-0500): 11 capacità `regole.*` hanno dati e nessun lettore. Il coordinatore ha chiesto di aprire il nodo per l'adozione e di collegarlo alla porta del motore R-235 e R-236.
+- **Testo:** nodo R-297, figlio di R-292, dipende da R-292 e R-235. Un comando di sola lettura `dm.py regola <capacità> [chiave]` e lo strumento nel manifest, che passano dall'esecutore unico di R-235 e non ne duplicano la logica. Criteri: il comando legge le 11 capacità, il manifest le dichiara, nessuna capacità con dati resta senza lettore, il rimando dalle schede e dai moduli è misurato, la prova con un giocatore e un DM veri sta a Jfs.
+- **Decisioni:** la consultazione non nasce come strumento a parte nel server MCP: aspetta l'esecutore di R-235, così la busta JSON e le difese sono quelle di tutti gli altri strumenti. R-236 (integrazioni accendibili) non è una dipendenza: il comando non è un'integrazione, è un tool del motore. Questa PR scrive solo il nodo, nessun codice.
+- **Verifica:** `piano_ripresa.py --check`, `memoria.py --check` e `memoria_storica.py --check` passano.
+- **Questioni aperte:** nome e forma del comando, che spetta a `integratore-dm`; come i moduli rimandano alle regole senza ripeterne il testo; il conto per nome del 3.5 col clone PCGen resta un lotto a parte.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md` · `plans/esperimenti/r292-audit-usabilita/AUDIT-USABILITA.md`
+- **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0502 · 2026-12-21 · R-292 lotto 15: i conti per manuale del 3.5 dal clone PCGen
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 pcgen conti manuali 3.5 talenti classi sola-lettura licenza
+- **Origine:** il lotto 11 non poteva contare per nome i manuali 3.5 perché nessun sito raggiungibile dà liste intere. Il coordinatore ha dato il via al clone di BahamutDragon/pcgen in sola lettura, solo per contare, come il 12/11.
+- **Testo:** `misura_pcgen_per_manuale.py` conta i nomi distinti di talenti (`*_feats.lst`) e di classi (righe `CLASS:` di `*_classes.lst`) per manuale e li confronta con le voci di `talenti_manuali.toml` e `classi_manuali.toml` per campo `libro`. Esito: 69 manuali, 2.686 talenti in PCGen contro 2.067 nel repo, 724 classi contro 496. Il confronto è grezzo: i nomi dell'SRD stanno nei file core e il repo li tiene altrove, e alcuni manuali hanno nome diverso fra le fonti (cartella `campaign`, Tome of Battle con 127 contro 66, Epic Level Handbook 159 contro 7, Complete Champion 42 contro 1). Il conto indica dove guardare, non dice cosa manca.
+- **Decisioni:** nessun nome né testo di PCGen entra nel repo: `misura.toml` tiene solo numeri. Il test con il clone si salta senza `RS_PCGEN_CACHE`. Incantesimi e mostri per nome restano aperti: i mostri di PCGen sono razze e non si confrontano per manuale con il Bestiario.
+- **Verifica:** `test_pcgen_per_manuale.py` (4 test, 3 senza clone); `--check` coincide con il clone d353e9b.
+- **Questioni aperte:** licenza dei dati: nel clone non c'è un file di licenza per i dati WotC (ci sono OGL.txt solo per set di terzi), quindi i dati restano di terzi, letti soltanto per contare; da riverificare alla fonte. Il confronto per talenti dell'Epic Level Handbook, Complete Champion e Expanded Psionics va letto a mano.
+- **Trovato nel repo:** `plans/esperimenti/talenti-manuali-35-2026-11-12/estrai_pcgen.py` · `sistemi/dnd35/dati/talenti_manuali.toml` · `sistemi/dnd35/dati/classi_manuali.toml`
+- **Solo qui:** il numero MS è provvisorio fino al merge; anche la #991 ha MS-0502 provvisorio: chi unisce dopo rinumera.
+
+### MS-0503 · 2026-12-21 · R-298: la guida per estendere il motore a nuovi sistemi
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 pcgen conti manuali 3.5 talenti classi sola-lettura licenza
+- **Origine:** il lotto 11 non poteva contare per nome i manuali 3.5 perché nessun sito raggiungibile dà liste intere. Il coordinatore ha dato il via al clone di BahamutDragon/pcgen in sola lettura, solo per contare, come il 12/11.
+- **Testo:** `misura_pcgen_per_manuale.py` conta i nomi distinti di talenti (`*_feats.lst`) e di classi (righe `CLASS:` di `*_classes.lst`) per manuale e li confronta con le voci di `talenti_manuali.toml` e `classi_manuali.toml` per campo `libro`. Esito: 69 manuali, 2.686 talenti in PCGen contro 2.067 nel repo, 724 classi contro 496. Il confronto è grezzo: i nomi dell'SRD stanno nei file core e il repo li tiene altrove, e alcuni manuali hanno nome diverso fra le fonti (cartella `campaign`, Tome of Battle con 127 contro 66, Epic Level Handbook 159 contro 7, Complete Champion 42 contro 1). Il conto indica dove guardare, non dice cosa manca.
+- **Decisioni:** nessun nome né testo di PCGen entra nel repo: `misura.toml` tiene solo numeri. Il test con il clone si salta senza `RS_PCGEN_CACHE`. Incantesimi e mostri per nome restano aperti: i mostri di PCGen sono razze e non si confrontano per manuale con il Bestiario.
+- **Verifica:** `test_pcgen_per_manuale.py` (4 test, 3 senza clone); `--check` coincide con il clone d353e9b.
+- **Questioni aperte:** licenza dei dati: nel clone non c'è un file di licenza per i dati WotC (ci sono OGL.txt solo per set di terzi), quindi i dati restano di terzi, letti soltanto per contare; da riverificare alla fonte. Il confronto per talenti dell'Epic Level Handbook, Complete Champion e Expanded Psionics va letto a mano.
+- **Trovato nel repo:** `plans/esperimenti/talenti-manuali-35-2026-11-12/estrai_pcgen.py` · `sistemi/dnd35/dati/talenti_manuali.toml` · `sistemi/dnd35/dati/classi_manuali.toml`
+- **Solo qui:** il numero MS è provvisorio fino al merge; anche la #991 ha MS-0502 provvisorio: chi unisce dopo rinumera.
+- **Nodo:** R-298
+- **Temi:** r-298 r-292 guida nuovi-sistemi dnd5e pathfinder2e licenze regole
+- **Origine:** richiesta di Jfs del 20/12: documentazione dettagliata del lavoro di R-292 e come espandere a D&D 5.x e Pathfinder 2e.
+- **Testo:** due documenti: la guida pratica per estendere il motore (limite della famiglia d20, differenze di 5.x e PF2e, mappa dei modi delle 39 capacità, procedura in otto passi, errori già visti) e il riferimento delle dodici capacità `regole.*` con file, conteggi, estrattori, fonti e limiti. Indicizzati in `docs/INDEX.md`; corretto «20 del catalogo» in 39 nella guida dei sistemi.
+- **Decisioni:** nel dubbio una capacità di un sistema nuovo resta `non_supportato` con il motivo. Le licenze (SRD 5.1 e 5.2.1 CC-BY-4.0; PF2e OGL e ORC) sono verificate solo da ricerca web del 21/12 e dichiarate da riverificare alla fonte; la fonte di PF2e non è stata verificata.
+- **Verifica:** `validate_prosa.py --documenti` e `validate_docs.py` passano.
+- **Questioni aperte:** nessun sistema non d20 è implementato: il motore resta della famiglia d20; il conto per nome del 3.5 col clone PCGen è un lotto a parte.
+- **Trovato nel repo:** `docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md` · `docs/reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md`
+
+### MS-0504 · 2026-12-20 · R-294, il lettore audio e video del tavolo: il browser è la base, VLC e mpv si misurano
 
 - **Data:** 2026-12-20
 - **PR:** —

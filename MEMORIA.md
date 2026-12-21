@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-294: il lettore audio e video del tavolo (richiesta di Jfs del 16/12): confro… | Il nodo non adotta nulla: apre la misura. Fuori: YouTube, la trasmissione ai giocatori. Lettura di «streaming» da confermare con Jfs. |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, correzione dopo il merge del lotto 4: la marca di fonte privata sui dati… | Il revisore automatico ha lasciato due rilievi sulla #954. Il primo era giusto: le tabelle [tob], [ombra], [patto] e… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 6: i soulmeld del Magic of Incarnum per nome | 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), con la loro chakra (11 distinte; alcuni soulmeld ne han… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 7: i poteri psionici dell'SRD per nome | 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, tracciatura del nuovo default dei booklet dopo la #658: nota di superame… | 🟡 Solo documentazione. R-169 resta aperto per la guardia su `text.costs`. |
-| 2026-12-18 | PIANO-RIPRESA (R-291) | Le tabelle dei booklet seguono gli AP: da una a tre colonne restano in colonna,… | ✅ Scelta di Jfs su card («Come gli AP, con guardia 12 cm»); ADR-0188 supera in parte ADR-0185. Nel tema tolte `TABELLA-SOGLIA` e `TABELLA-COLONNE-LARGHE`. Volu… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
-| 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
-| 2026-12-18 | PIANO-RIPRESA (R-287) | I booklet portano nel margine esterno la linguetta della sezione e del capitolo… | ✅ Nel tema typst `fregio-margine`: linguetta di 19 pt per il 36 % dell'altezza, a 5 mm dal bordo, con il titolo del volume ruotato e il numero del capitolo in… |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 lotto 14: guida per estendere il motore a D&D 5.x e Pathfinder 2e e rifer… | 🟡 Guida scritta; la prova con un sistema vero manca. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 15: conti per manuale di talenti e classi dal clone PCGen in sola l… | 🟡 Conto grezzo; incantesimi e mostri restano aperti. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-297: nodo figlio di R-292 per l'adozione delle regole, un comando di consulta… | 🟡 Solo il nodo: il comando parte dopo R-235. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 12: audit di completezza e usabilità dei plugin per giocatore e DM… | 🟡 Lotto 12 di 14: i dati sono completi ma 11 capacità non hanno un lettore; seguono il lotto 13 (adozione e lettori), il clone PCGen per il conto per nome e il… |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 11: il 3.5 oltre l'SRD misurato per manuale (62 manuali in cinque e… | 🟡 Lotto 11 di 14: restano il conto per nome del 3.5, le regole in prosa, i PNG con livelli di classe e i domini 3.5; seguono i lotti 12-14. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 10: abilità (36 per il 3.5, 26 per PF1e) con caratteristica chiave,… | 🟡 Lotto 10 di 14: restano le regole in prosa, i PNG con livelli di classe e i domini 3.5; seguono i lotti 11-14. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 9: tabelle di combattimento, magia ed esplorazione (25 per il 3.5,… | 🟡 Lotto 9 di 14: restano le regole in prosa di combattimento e magia, i PNG con livelli di classe e i domini 3.5; seguono i lotti 10-14. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 8: il livello epico del 3.5 (46 incantesimi, 24 semi, 15 classi) e… | 🟡 Lotto 8 di 8: restano i PNG con livelli di classe e i domini 3.5; seguono i lotti 9-14. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 7: archetipi (323), tratti (298) e domini (112) di PF1e come nomi e… | 🟡 Lotto 7 di 8: restano i PNG con livelli di classe, mitico ed epico e i domini 3.5. |
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 6: ambienti e pericoli in `sistemi/dnd35/dati/ambienti.toml` (16 ta… | 🟡 Lotto 6 di 8: restano i PNG con livelli di classe, archetipi, tratti, domini e mitico ed epico. |
+| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 5: le creature base di PF1e passano da 1.138 a 1.220, perché l'estr… | 🟡 Lotto 5 di 8: restano i PNG con livelli di classe e 13 voci senza dadi vita; seguono ambienti, archetipi e il resto. |
+| 2026-12-20 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: undici casi della W50 e il caso 1 della W51 | ✅ `plans/instradamento/agenti-oro.json` 42 → 54 casi (12 entrati, 0 tolti, tutti «tieni» su card di Jfs del 20/12). Cambia il set, non l'hook. Test sul set: gi… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 482 voci, l'ultima MS-0482 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 504 voci, l'ultima MS-0504 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

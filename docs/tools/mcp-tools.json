@@ -2310,6 +2310,10 @@
             "type": "boolean",
             "description": "Esce 1 se un booklet supera un suo tetto o non è registrato."
           },
+          "costi": {
+            "type": "boolean",
+            "description": "Solo la guardia statica: né widow né orphan a 0% nel typst del tema, del motore e delle varianti; gira anche dentro --check."
+          },
           "aggiorna": {
             "type": "boolean",
             "description": "Riscrive il registro; i tetti scendono soltanto."
@@ -5278,6 +5282,57 @@
       ],
       "exit_codes": {
         "0": "ok"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "milestone_pr",
+      "description": "«Quale milestone ha questa PR, e quante ne mancano?»\n\nDà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Senza una versione dal nodo la PR prende la versione che la contiene, scelta dal contenuto. Legge e scrive solo con gh api (ADR-0190, canale testing).",
+      "use_case": "«Quale milestone ha questa PR, e quante ne mancano?»",
+      "invocation": "python3 scripts/milestone_pr.py --prova",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prova": {
+            "type": "boolean",
+            "description": "Prova a secco: non scrive niente."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Assegna le milestone con PATCH, a lotti."
+          },
+          "tsv": {
+            "type": "string",
+            "description": "File dove scrivere la prova (numero, stato, milestone, regola)."
+          },
+          "da": {
+            "type": "integer",
+            "description": "Prima PR del lotto."
+          },
+          "a": {
+            "type": "integer",
+            "description": "Ultima PR del lotto."
+          },
+          "pr": {
+            "type": "integer",
+            "description": "Una PR sola (il workflow al merge)."
+          },
+          "descrizioni": {
+            "type": "boolean",
+            "description": "Avanzamento del piano nella descrizione delle milestone."
+          },
+          "stati": {
+            "type": "string",
+            "description": "Uscita di milestone_pronte.py --json."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro (qualunque sia lo stato delle milestone)",
+        "2": "registro rotto o errore d'uso"
       },
       "deterministic": true
     },
