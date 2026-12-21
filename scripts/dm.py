@@ -875,6 +875,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
                     "per fase del Playbook (prep / post / recap / handout).",
     )
     ap.add_argument("--version", action="version", version=f"%(prog)s {_versione()}")
+    ap.add_argument("--sola-lettura", action="store_true",
+                    help="rifiuta ogni sottocomando che scrive o che non dichiara se scrive "
+                         "(R-314, dmcore/permessi.py); vale anche se messo dopo il sottocomando")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("prep", help="Playbook §2: proposte incontro+mappa+loot")
@@ -1093,6 +1096,20 @@ def cmd_plugin(args, extra) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args, extra = costruisci_parser().parse_known_args(argv)
+    def _sola(x: str) -> bool:
+        return x.startswith("--so") and "--sola-lettura".startswith(x.split("=")[0])
+
+    if any(_sola(x) for x in extra):
+        # messo dopo il sottocomando il flag non è del parser radice: vale lo stesso
+        # (un guard che si spegne sbagliando posizione non è un guard)
+        args.sola_lettura = True
+        extra = [x for x in extra if not _sola(x)]
+    if args.sola_lettura:
+        from dmcore import permessi
+        rifiuto = permessi.rifiuto_di_sottocomando(args.cmd)
+        if rifiuto:
+            print(f"[dm] {rifiuto}", file=sys.stderr)
+            return 2
     return {
         "prep": cmd_prep, "maps": cmd_maps, "post": cmd_post, "recap": cmd_recap,
         "handout": cmd_handout, "hype": cmd_hype, "dossier": cmd_dossier,

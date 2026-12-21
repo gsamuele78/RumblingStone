@@ -180,6 +180,11 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
   ingresso e di uscita, `scrive` e plugin di appartenenza. `--json` lo stampa;
   `--check` esce 0 se registro, manifest e parser coincidono e 1 se no, e
   segnala come avviso i comandi che non dichiarano ancora se scrivono (R-314).
+- `--sola-lettura` (R-314, anche dopo il sottocomando): rifiuta con codice 2 ogni
+  sottocomando che scrive o che non dichiara se scrive. Le dichiarazioni sono in
+  `scripts/dmcore/permessi.py` e `dm.py registro --check` boccia un comando
+  che ne manca. Nel dubbio una dichiarazione è `True`: un comando che scrive in
+  almeno un modo non parte in sola lettura.
 - `plugin (--schema | --check CARTELLA [--json])`: il contratto di `plugin.toml`
   (R-312). `--schema` stampa lo schema JSON; `--check` valida la cartella e dice
   file e riga di ogni difetto, uscendo 1 se ce ne sono. Esempio commentato in

@@ -6473,3 +6473,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `write_group` scriveva `group: {nome}` senza virgolette. La regex di `gruppo_nuovo` ammette `true`, `null`, `no`, `123`, `1e3`: PyYAML li rilegge come booleano, null o numero e `load_group` alza `ConfigError`. Il parser a mano non aveva il difetto. Ora il valore passa da `yaml.safe_dump`.
 - **Misura:** il test sui cinque nomi fallisce su 4 senza la correzione e passa con essa.
 - **Trovato nel repo:** `scripts/dmcore/config.py` · `scripts/tests/test_yaml_standard.py`
+
+### MS-0528 · 2026-12-21 · R-314, ogni comando dichiara se scrive e la dichiarazione si applica e si prova
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-314
+- **Temi:** permessi sola-lettura dm-py registro scrive prova-di-contratto
+- **Origine:** Jfs, 21/12 07:09: plugin con permessi che l'esecutore applica; R-235 aveva trovato sei tool che dichiaravano di sola lettura e scrivevano.
+- **Testo:** `scripts/dmcore/permessi.py` ha la tabella `SCRIVE_COMANDI` (24 sottocomandi: 19 scrivono in almeno un modo, 5 no), `rifiuto_sola_lettura()`, e gli attrezzi della prova (`istantanea`, `toccati`, `misura_comando`, `controlla_dichiarazione`). `dm.py --sola-lettura SOTTOCOMANDO` esce 2 per ciò che scrive o non dichiara. Il registro prende `scrive` dalla tabella e `registro --check` dà errore, non più avviso, per un comando senza dichiarazione o per una voce della tabella che non è un sottocomando.
+- **Decisioni:** nel dubbio `True` (un falso `True` costa un comando rifiutato, un falso `False` canone scritto di nascosto); `prep` è `True` perché con `--refresh` rigenera il catalogo; la prova gira solo sui `False`, con argomenti scelti dal test, e usa `git status` come foto sul repo.
+- **Verifica:** 14 test in `test_permessi_plugin.py` (il flag vale anche dopo il sottocomando; la foto di git legge i nomi con accenti; colgono un file scritto, uno modificato, uno cancellato; i 5 comandi veri non toccano niente); `test_registro` aggiornato (nessun avviso); `dm.py registro --check` senza avvisi; banco prima/dopo «uguali»; copertura 96%.
+- **Questioni aperte:** la foto di git non vede una scrittura che lascia il contenuto uguale né file ignorati da git; una scrittura fuori dal repo non si vede; i comandi dei plugin entrano nella prova con R-316.

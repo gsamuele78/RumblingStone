@@ -21,6 +21,7 @@ python3 scripts/dm.py post                        # XP ledger + state.md diff pr
 python3 scripts/dm.py recap --hype                # player recap + Homebrewery V3 version
 python3 scripts/dm.py handout --tipo profezia --da <file> --sezione "HANDOUT 1"
 python3 scripts/dm.py maps validate               # or: maps render <file.md>
+python3 scripts/dm.py --sola-lettura <sottocomando>   # esce 2 se scrive o non dichiara (R-314)
 python3 scripts/dm.py bestiario creatura --gs 7 --ruolo bruto   # or: estrai/deriva/attributi/conformita
 python3 scripts/dm.py regole verifica Bestiario --check        # or: estrai-classi/estrai-liste
 python3 scripts/dm.py regola condizioni "blinded"   # consulta le regole nei dati (sola lettura); senza argomenti l'elenco; --sistema pf1e
