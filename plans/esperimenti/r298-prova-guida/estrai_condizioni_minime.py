@@ -44,7 +44,10 @@ def voci_pf2e() -> list[dict]:
     else:
         rich = urllib.request.Request(AON, data=CORPO.encode(), headers={**UA, "Content-Type": "application/json"})
         t = urllib.request.urlopen(rich, timeout=60).read().decode()
-    return [h["_source"] for h in json.loads(t)["hits"]["hits"]]
+    r = json.loads(t)["hits"]
+    if r["total"]["value"] > len(r["hits"]):  # `size` troncherebbe in silenzio
+        raise SystemExit(f"indice PF2e: {r['total']['value']} condizioni, lette {len(r['hits'])}: alzare `size`")
+    return [h["_source"] for h in r["hits"]]
 
 
 def nomi_pf2e() -> dict[str, list[str]]:
@@ -57,7 +60,9 @@ def nomi_pf2e() -> dict[str, list[str]]:
     nuove = set(per) - {"Player Core", "Core Rulebook"} - FONTI_AVVENTURA
     if nuove:  # una fonte mai vista non finisce in silenzio fra le condizioni d'avventura
         raise SystemExit(f"fonti PF2e nuove da classificare: {sorted(nuove)}")
-    attuali = per.get("Player Core", set())
+    if not per.get("Player Core"):
+        raise SystemExit("indice PF2e: nessuna condizione di Player Core, la fonte è cambiata")
+    attuali = per["Player Core"]
     legacy = per.get("Core Rulebook", set()) - attuali
     avventura = set().union(*(n for f, n in per.items() if f not in ("Player Core", "Core Rulebook")))
     return {"condizioni": sorted(attuali), "legacy": sorted(legacy), "avventura": sorted(avventura - attuali - legacy)}
@@ -75,7 +80,7 @@ def testo(sistema: str, fonte: str, nomi: dict[str, list[str]] | list[str]) -> s
 
 def main() -> int:
     lavori = [("dnd5e", "SRD 5.1 (dnd5eapi.co, CC-BY-4.0)", nomi_5e()),
-              ("pf2e", "Archives of Nethys, Conditions", nomi_pf2e())]
+              ("pf2e", "Archives of Nethys, indice (categoria condition)", nomi_pf2e())]
     rc = 0
     for s, f, n in lavori:
         p = ROOT / "sistemi" / s / "dati" / "condizioni.toml"

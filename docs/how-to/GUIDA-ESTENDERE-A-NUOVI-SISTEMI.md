@@ -65,7 +65,7 @@ Nel dubbio una capacità resta `non_supportato`: un lettore che risponde «quest
 
 ## 6 · Prova svolta: sistemi minimi per 5e e PF2e
 
-Il 21/12/2026 la guida è stata seguita da capo per costruire `sistemi/dnd5e` e `sistemi/pf2e` con una sola capacità con dati, `regole.condizioni` (solo i nomi: 15 per la 5e dall'SRD 5.1, 42 per PF2e dall'indice di Archives of Nethys, categoria `condition`: la prima prova ne contava 57 leggendo i link della pagina, 15 dei quali erano rimandi nel testo come «clumsy 1», e l'indice dà 98 voci perché tiene 42 di Core Rulebook, 42 di Player Core e 14 d'avventura), e le altre 39 dichiarate `non_supportato`. L'estrattore sta in `plans/esperimenti/r298-prova-guida/`. `dm.py sistemi --check` ha chiuso con zero problemi; i sistemi restano spenti.
+Il 21/12/2026 la guida è stata seguita da capo per costruire `sistemi/dnd5e` e `sistemi/pf2e` con una sola capacità con dati, `regole.condizioni` (solo i nomi: 15 per la 5e dall'SRD 5.1, 42 per PF2e dall'indice di Archives of Nethys, categoria `condition`: la prima prova ne contava 57 leggendo i link della pagina, 15 dei quali erano rimandi nel testo come «clumsy 1», e l'indice dà 98 voci perché tiene 42 di Core Rulebook, 42 di Player Core e 14 d'avventura). Il file di PF2e ha tre liste (42 attuali, 1 legacy, 14 d'avventura) e `dm.py regola condizioni --sistema pf2e` lo dice nell'intestazione: «57 voci in condizioni 42, legacy 1, avventura 14». Le altre 39 dichiarate `non_supportato`. L'estrattore sta in `plans/esperimenti/r298-prova-guida/`. `dm.py sistemi --check` ha chiuso con zero problemi; i sistemi restano spenti.
 
 Dove la guida non bastava, e ora lo dice:
 

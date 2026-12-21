@@ -19,7 +19,7 @@
 
 | Capacità | D&D 3.5 | Pathfinder 1e | Estrattore |
 |---|---|---|---|
-| `regole.condizioni` | `condizioni.toml` | `condizioni.toml` | nessuno: file scritto dalla fonte, prova in `test_condizioni.py` (lotto 1) |
+| `regole.condizioni` | `condizioni.toml` | `condizioni.toml` | nessuno: file scritto dalla fonte, prova in `test_condizioni.py` (lotto 1); PF2e ha tre liste (`condizioni` 42, `legacy` 1, `avventura` 14) |
 | `regole.modelli` | `modelli.toml` | `modelli.toml` (3 voci) | nessuno: file scritto dalla fonte (lotto 2) |
 | `regole.trappole` | `trappole.toml` (105) | `trappole.toml` (57) | `r292-trappole` |
 | `regole.veleni_malattie` | 38 (28 veleni, 10 malattie) | 217 | `r292-veleni-malattie` |

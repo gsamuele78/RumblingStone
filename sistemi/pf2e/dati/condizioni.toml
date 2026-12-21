@@ -1,5 +1,5 @@
 # sistemi/pf2e/dati/condizioni.toml: i nomi delle condizioni (prova R-298, solo nomi)
-# Fonte: Archives of Nethys, Conditions. Generato da plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py.
+# Fonte: Archives of Nethys, indice (categoria condition). Generato da plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py.
 
 condizioni = [
   "Blinded",
