@@ -6282,3 +6282,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_regole_prosa_35.py` (11 test, 1 con cache `RS_SRD_CACHE`), `test_riferimento_plugin.py`, `dm.py sistemi --check`.
 - **Questioni aperte:** PF1e (Core Rulebook) non è fatto; durata e bersagli sono le etichette in grassetto delle sezioni (comprese «Subjects, Effects, and Areas» e «Line of Effect»), non il testo delle regole; nelle liste di modificatori di Grapple, Disarm e Two-Weapon Fighting più regole stanno nello stesso elenco ordinato.
 - **Trovato nel repo:** `plans/esperimenti/r292-regole-prosa/estrai_regole_prosa_35.py` · `sistemi/dnd35/dati/regole_prosa.toml`
+
+### MS-0513 · 2026-12-21 · R-292 lotto 21: correzioni ai dati di trappole ed epico dai rilievi di Codex
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 trappole epico incantesimi talenti bonus estrattore correzioni rilievi codex srd 3.5
+- **Origine:** i rilievi di Codex sulle PR #977 (trappole) e #985 (mitico ed epico), più un rilievo del revisore sul primo giro di correzioni.
+- **Testo:** nelle trappole l'estrattore saltava le due Fire Trap (GS 3 e GS 5) perché il nome era in corsivo: le voci passano da 103 a 105. Il tipo magico vale anche per «spell»; l'innesco si prende dopo il tipo e si ripulisce da `_` e parentesi, con valori ammessi location, proximity, spell, timed, touch e visual (prima 4 «mechanical» sbagliati e residui come «proximity _(alarm)»). La CD di Cercare si legge dalla trappola giusta: 7 CD corrette (Deeper Pit Trap da 25 a 20) e 105 voci su 105 con `cerca_cd`. Tre tipi passano da meccanico a magico (Glyph of Warding (Blast) GS 4, Sepia Snake Sigil Trap GS 4 e un'altra). Nell'epico `_clausole_scuola` separa le clausole: Damnation ha i descrittori Teleportation e Mind-Affecting come due voci, Demise Unseen ha sottoscuola «Death, Evil» e `scuole_in_piu` Illusion (Figment), Pestilence e Soul Dominion, prima senza scuola, ora l'hanno. La lista dei talenti bonus si ferma al primo punto seguito da spazio: Fighter, Rogue e Wizard non portano più prosa.
+- **Decisioni:** la CD si cerca dentro la trappola e non con una regex ancorata a «; », che ne perdeva 2 (trovato dal revisore e corretto nello stesso lotto). «Spell Penetration Spell Stowaway» resta nel Wizard epico: è un refuso della fonte SRD, e correggerlo vorrebbe dire scostarsi dalla fonte.
+- **Verifica:** `test_trappole.py` (7 test) e `test_mitico_epico.py` (10 test); 103→105 voci, 105 su 105 con `cerca_cd`.
+- **Questioni aperte:** PF1e e archetipi (#984), Green Slime, Brown Mold e Yellow Mold (#983), #982, #991 e #993 restano per i lotti successivi.
+- **Trovato nel repo:** `plans/esperimenti/r292-trappole/estrai_trappole.py` · `plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py` · `sistemi/dnd35/dati/trappole.toml` · `sistemi/dnd35/dati/epico.toml`

@@ -83,7 +83,7 @@ rituale = false
 nome = "Damnation"
 scuola = "Enchantment"
 sottoscuola = "Compulsion"
-descrittori = ["Teleportation] [Mind-Affecting"]
+descrittori = ["Teleportation", "Mind-Affecting"]
 cd_spellcraft = 97
 tiro_salvezza = "Will negates (see text)"
 ri = true
@@ -98,7 +98,8 @@ rituale = false
 [[incantesimi]]
 nome = "Demise Unseen"
 scuola = "Necromancy"
-sottoscuola = "Death, Evil), Illusion (Figment"
+sottoscuola = "Death, Evil"
+scuole_in_piu = ["Illusion (Figment)"]
 cd_spellcraft = 80
 tiro_salvezza = "Fort negates"
 ri = true
@@ -479,6 +480,8 @@ rituale = false
 
 [[incantesimi]]
 nome = "Pestilence"
+scuola = "Conjuration"
+scuole_in_piu = ["Necromancy"]
 cd_spellcraft = 104
 tiro_salvezza = "Fortitude negates"
 ri = true
@@ -551,6 +554,9 @@ rituale = false
 
 [[incantesimi]]
 nome = "Soul Dominion"
+scuola = "Divination"
+scuole_in_piu = ["Enchantment (Compulsion)"]
+descrittori = ["Mind-Affecting"]
 cd_spellcraft = 72
 tiro_salvezza = "Will negates (see text)"
 ri = false
@@ -955,7 +961,7 @@ punti_abilita = 2
 talento_bonus_ogni = 2
 talento_bonus_oltre = 20
 talento_bonus_primo = 22
-talenti_bonus = ["Armor Skin", "Combat Archery", "Damage Reduction", "Devastating Critical", "Dire Charge", "Distant Shot", "Energy Resistance", "Epic Endurance", "Epic Leadership", "Epic Prowess", "Epic Toughness", "Epic Weapon Focus", "Epic Weapon Specialization", "Exceptional Deflection", "Improved Combat Reflexes", "Improved Manyshot", "Improved Stunning Fist", "Improved Whirlwind Attack", "Infinite Deflection", "Instant Reload", "Legendary Commander", "Legendary Rider", "Legendary Wrestler", "Overwhelming Critical", "Penetrate Damage Reduction", "Perfect Two-Weapon Fighting", "Reflect Arrows", "Spellcasting Harrier", "Storm of Throws", "Superior Initiative", "Swarm of Arrows", "Two-Weapon Rend", "Uncanny Accuracy. In addition to the feats on this list", "the fighter may treat any feat designated as a fighter bonus feat", "but not listed here", "as being on his or her bonus feat list"]
+talenti_bonus = ["Armor Skin", "Combat Archery", "Damage Reduction", "Devastating Critical", "Dire Charge", "Distant Shot", "Energy Resistance", "Epic Endurance", "Epic Leadership", "Epic Prowess", "Epic Toughness", "Epic Weapon Focus", "Epic Weapon Specialization", "Exceptional Deflection", "Improved Combat Reflexes", "Improved Manyshot", "Improved Stunning Fist", "Improved Whirlwind Attack", "Infinite Deflection", "Instant Reload", "Legendary Commander", "Legendary Rider", "Legendary Wrestler", "Overwhelming Critical", "Penetrate Damage Reduction", "Perfect Two-Weapon Fighting", "Reflect Arrows", "Spellcasting Harrier", "Storm of Throws", "Superior Initiative", "Swarm of Arrows", "Two-Weapon Rend", "Uncanny Accuracy"]
 colonne = ["Fighter Level", "Special"]
 righe = [
   ["21st", "-"],
@@ -1043,7 +1049,7 @@ punti_abilita = 8
 talento_bonus_ogni = 4
 talento_bonus_oltre = 20
 talento_bonus_primo = 24
-talenti_bonus = ["Blinding Speed", "Combat Archery", "Dexterous Fortitude", "Dexterous Will", "Epic Dodge", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Improved Combat Reflexes", "Improved Sneak Attack", "Legendary Climber", "Lingering Damage", "Self-Concealment", "Sneak Attack of Opportunity", "Spellcasting Harrier", "Superior Initiative", "Trap Sense", "Uncanny Accuracy. The rogue may choose a special rogue abilityinstead of a bonus feat"]
+talenti_bonus = ["Blinding Speed", "Combat Archery", "Dexterous Fortitude", "Dexterous Will", "Epic Dodge", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Improved Combat Reflexes", "Improved Sneak Attack", "Legendary Climber", "Lingering Damage", "Self-Concealment", "Sneak Attack of Opportunity", "Spellcasting Harrier", "Superior Initiative", "Trap Sense", "Uncanny Accuracy"]
 colonne = ["Rogue Level", "Special"]
 righe = [
   ["21st", "Sneak attack +11d6 , trap sense +7"],
@@ -1087,7 +1093,7 @@ punti_abilita = 2
 talento_bonus_ogni = 3
 talento_bonus_oltre = 20
 talento_bonus_primo = 23
-talenti_bonus = ["Augmented Alchemy", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Combat Casting", "Craft Epic Magic Arms and Armor", "Craft Epic Rod", "Craft Epic Staff", "Craft Epic Wondrous Item", "Efficient Item Creation", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Familiar Spell", "Forge Epic Ring", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Multispell", "Permanent Emanation", "Scribe Epic Scroll", "Spell Focus", "Spell Knowledge", "Spell Mastery", "Spell Penetration Spell Stowaway", "Spell Opportunity", "Spontaneous Spell", "Tenacious Magic. In addition to the feats on this list", "the wizard may select any item creation feat or metamagic feat not listed here"]
+talenti_bonus = ["Augmented Alchemy", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Combat Casting", "Craft Epic Magic Arms and Armor", "Craft Epic Rod", "Craft Epic Staff", "Craft Epic Wondrous Item", "Efficient Item Creation", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Familiar Spell", "Forge Epic Ring", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Multispell", "Permanent Emanation", "Scribe Epic Scroll", "Spell Focus", "Spell Knowledge", "Spell Mastery", "Spell Penetration Spell Stowaway", "Spell Opportunity", "Spontaneous Spell", "Tenacious Magic"]
 colonne = ["Wizard Level", "Special"]
 righe = [
   ["21st", "-"],

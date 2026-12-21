@@ -64,6 +64,28 @@ class Epico(unittest.TestCase):
         self.assertIn("Epic Prowess", c["Epic Monk"]["talenti_bonus"])
 
 
+class ClausoleScuola(unittest.TestCase):
+    def test_parentesi_e_quadre_non_si_mescolano(self):
+        m = _estrattore()
+        self.assertEqual(m._clausole_scuola("Enchantment (Compulsion) [Teleportation] [Mind-Affecting]"),
+                         [("Enchantment", "Compulsion", ["Teleportation", "Mind-Affecting"])])
+        self.assertEqual(m._clausole_scuola("Necromancy (Death, Evil), Illusion (Figment)"),
+                         [("Necromancy", "Death, Evil", []), ("Illusion", "Figment", [])])
+
+    def test_nel_toml_nessun_residuo_di_parentesi(self):
+        e = _epico()
+        for v in e["incantesimi"]:
+            for campo in ("sottoscuola", "scuola"):
+                self.assertNotRegex(v.get(campo, ""), r"[()\[\]]", v["nome"])
+            for d in v.get("descrittori", []):
+                self.assertNotRegex(d, r"[\[\]]", v["nome"])
+
+    def test_i_talenti_bonus_non_portano_prosa(self):
+        for c in _epico()["classi"]:
+            for t in c.get("talenti_bonus", []):
+                self.assertNotIn(". ", t)
+
+
 class Mitico(unittest.TestCase):
     def test_conti_e_chiavi(self):
         m = _mitici()

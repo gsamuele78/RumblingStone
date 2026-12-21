@@ -21,7 +21,7 @@
 |---|---|---|---|
 | `regole.condizioni` | `condizioni.toml` | `condizioni.toml` | nessuno: file scritto dalla fonte, prova in `test_condizioni.py` (lotto 1) |
 | `regole.modelli` | `modelli.toml` | `modelli.toml` (3 voci) | nessuno: file scritto dalla fonte (lotto 2) |
-| `regole.trappole` | `trappole.toml` (103) | `trappole.toml` (57) | `r292-trappole` |
+| `regole.trappole` | `trappole.toml` (105) | `trappole.toml` (57) | `r292-trappole` |
 | `regole.veleni_malattie` | 38 (28 veleni, 10 malattie) | 217 | `r292-veleni-malattie` |
 | `regole.ambienti` | `ambienti.toml` (78) | `ambienti.toml` (66) | `r292-ambienti` |
 | `regole.archetipi` | non supportato | `archetipi.toml` (2.123) | `r292-archetipi-tratti-domini` |
