@@ -148,6 +148,36 @@ class TestProvaNuoviSistemi(unittest.TestCase):
                 os.environ.pop("RS_5X_CACHE", None)
             else:
                 os.environ["RS_5X_CACHE"] = vecchio
+        # la mappa delle caratteristiche e il percorso dalla cache dell'indice (forma, size troncato, file mancante)
+        tutte = [v(n, "Player Core", (a,)) for n, a in (("A", "Strength"), ("B", "Dexterity"), ("C", "Constitution"),
+                 ("D", "Intelligence"), ("E", "Wisdom"), ("F", "Charisma"))] + [v("Warfare", "Kingmaker Adventure Path", ()), v("A", "Core Rulebook", ("Strength",))]
+        self.assertEqual([x["caratteristica"] for x in EST.abilita_pf2e(tutte)["abilita"]], ["Str", "Dex", "Con", "Int", "Wis", "Cha"])
+        with self.assertRaises(SystemExit) as e:  # in Core Rulebook ma non in Player Core: non è legacy
+            EST.abilita_pf2e(base + [v("Orfana", "Core Rulebook")])
+        self.assertIn("Orfana", str(e.exception))
+        vecchio = os.environ.get("RS_PF2E_CACHE")
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                os.environ["RS_PF2E_CACHE"] = d
+                with self.assertRaises(SystemExit) as e:
+                    EST.abilita_pf2e()
+                self.assertIn("skill.json", str(e.exception))
+                caso = lambda corpo: (Path(d) / "skill.json").write_text(json.dumps(corpo), encoding="utf-8")  # noqa: E731
+                caso({"hits": {"total": {"value": 9}, "hits": [{"_source": x} for x in base]}})
+                with self.assertRaises(SystemExit) as e:  # size troncato
+                    EST.abilita_pf2e()
+                self.assertIn("size", str(e.exception))
+                caso({"hits": {}})
+                with self.assertRaises(SystemExit) as e:  # forma della risposta cambiata
+                    EST.abilita_pf2e()
+                self.assertIn("forma", str(e.exception))
+                caso({"hits": {"total": {"value": 3}, "hits": [{"_source": x} for x in base]}})
+                self.assertEqual(EST.abilita_pf2e()["avventura"], {"Kingmaker Adventure Path": 1})
+        finally:
+            if vecchio is None:
+                os.environ.pop("RS_PF2E_CACHE", None)
+            else:
+                os.environ["RS_PF2E_CACHE"] = vecchio
         vecchi = sys.argv
         try:
             sys.argv = ["estrai_abilita_5x_pf2e.py", "--scrivi", "--check"]

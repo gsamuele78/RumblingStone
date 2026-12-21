@@ -35,8 +35,8 @@ def rete(url: str, corpo: bytes | None = None) -> dict:
     try:
         req = urllib.request.Request(url, data=corpo, headers=UA)
         return json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
-    except OSError as e:
-        raise SystemExit(f"{url}: {e}")
+    except (OSError, ValueError) as e:
+        raise SystemExit(f"{url}: rete, risposta HTTP o JSON non riusciti ({e})")
 
 
 def da_cache(variabile: str, nome: str, url: str, corpo: bytes | None = None) -> dict:
@@ -64,7 +64,7 @@ def abilita_5e() -> list[dict]:
     for r in elenco["results"]:
         j = da_cache("RS_5X_CACHE", f"skills-{r['index']}.json", BASE + r["url"])
         for k in ("name", "ability_score"):
-            if k not in j:
+            if k not in j or (k == "ability_score" and not isinstance(j[k], dict)):
                 raise SystemExit(f"abilità 5e: campo «{k}» assente in {r['index']!r}: l'API ha cambiato forma")
         ab = CARATT5.get(str(j["ability_score"].get("index")))
         if not ab:
@@ -102,13 +102,18 @@ def abilita_pf2e(voci: list[dict] | None = None) -> dict:
         else:
             raise SystemExit(f"abilità PF2e: fonte nuova da classificare: {f!r} ({v['name']})")
     for k in ("abilita", "legacy"):
-        out[k].sort(key=lambda r: r["nome"])
+        out[k].sort(key=lambda r: (r["nome"], r["fonte"]))
+    attuali = {r["nome"] for r in out["abilita"]}
+    orfane = sorted(r["nome"] for r in out["legacy"] if r["nome"] not in attuali)
+    if orfane:  # «legacy» vuol dire: stesso nome in un manuale più recente
+        raise SystemExit(f"abilità PF2e: in Core Rulebook ma non in Player Core, non sono legacy: {orfane}")
     return out
 
 
-def testo(sistema: str, fonte: str, gruppi: dict) -> str:
+def testo(sistema: str, fonte: str, nota_licenza: str, gruppi: dict) -> str:
     righe = [f"# sistemi/{sistema}/dati/abilita_usi.toml: le abilità di {fonte} come nome e caratteristica chiave (R-320, lotto 4)", "#",
              "# GENERATO da plans/esperimenti/r320-abilita-5x-pf2e/estrai_abilita_5x_pf2e.py. Non si corregge a mano.",
+             f"# {nota_licenza}",
              "# Solo nome e numeri; nessuna descrizione. Non è `lessico.abilita`: quello è il lessico italiano (ADR-0110).", ""]
     for chiave, voci in gruppi.items():
         if isinstance(voci, dict):
@@ -124,8 +129,10 @@ def testo(sistema: str, fonte: str, gruppi: dict) -> str:
 def lavori() -> dict[str, str]:
     p = abilita_pf2e()
     return {
-        "dnd5e": testo("dnd5e", "D&D 5e (SRD 5.2.1, CC-BY-4.0)", {"abilita": abilita_5e()}),
+        "dnd5e": testo("dnd5e", "D&D 5e (SRD 5.2.1, CC-BY-4.0)",
+                       "Attribuzione richiesta da CC-BY-4.0: vedi LICENSES.md, sezione sull'SRD 5.2.1.", {"abilita": abilita_5e()}),
         "pf2e": testo("pf2e", "Pathfinder 2e (Archives of Nethys)",
+                      "Fonte: indice di Archives of Nethys (Community Use Policy di Paizo, OGL 1.0a); la voce in LICENSES.md è una questione aperta.",
                       {"abilita": p["abilita"], "abilita_legacy": p["legacy"], "abilita_avventura_per_fonte": p["avventura"]}),
     }
 
