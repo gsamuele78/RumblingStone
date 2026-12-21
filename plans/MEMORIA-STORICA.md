@@ -6164,7 +6164,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nessun sistema non d20 è implementato: il motore resta della famiglia d20; il conto per nome del 3.5 col clone PCGen è un lotto a parte.
 - **Trovato nel repo:** `docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md` · `docs/reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md`
 
-### MS-0504 · 2026-12-21 · R-292 lotto 17: i PNG con livelli di classe del PRD PF1e
+### MS-0504 · 2026-12-21 · R-292 lotto 16: i 22 domini dell'SRD 3.5
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 domini 3.5 srd chierico regole.domini
+- **Origine:** criterio aperto di R-292 («i 22 domini dell'SRD 3.5 hanno i loro dati»); ordine voluto da Jfs il 21/12: prima chiudere i lotti d20, poi l'audit.
+- **Testo:** i 22 domini del chierico stanno nella sezione «Cleric Domains» di `spells/spell-list-i.md` della copia olimot/srd-v3.5-md@c7f30a0c, non nel file «divine»: quello ha altri 13 domini (Artifice, Charm, Community, Creation, Darkness, Glory, Liberation, Madness, Nobility, Repose, Rune, Scalykind, Weather) che non entrano in questo lotto. `estrai_domini_35.py` scrive nome e nove incantesimi per livello in `sistemi/dnd35/dati/domini.toml`, senza potere né descrizione; riscontro per conto 22 su 22 e nove livelli per dominio. `regole.domini` passa da `non_supportato` a dati nel 3.5.
+- **Decisioni:** i 13 domini extra restano fuori finché Jfs non li vuole: il criterio dice 22.
+- **Verifica:** `test_domini_35.py` (5 test, 4 senza cache `RS_SRD_CACHE`), `dm.py sistemi --check`, `test_riferimento_plugin.py`.
+- **Questioni aperte:** i poteri concessi non sono dati; il lettore di `regole.domini` è R-297.
+- **Trovato nel repo:** `sistemi/pf1e/dati/domini.toml` · `plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py`
+
+### MS-0505 · 2026-12-21 · R-292 lotto 17: i PNG con livelli di classe del PRD PF1e
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** ADR-0126
