@@ -6065,3 +6065,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** le regole in prosa (manovre in combattimento, azioni speciali, durata, portata e bersagli degli incantesimi) hanno un criterio aperto nel nodo; la CD di concentrazione del 3.5; nessuno strumento legge ancora la capacità.
 - **Trovato nel repo:** `sistemi/dnd35/dati/regole_gioco.toml` · `sistemi/pf1e/dati/regole_gioco.toml` · `plans/esperimenti/r292-regole-gioco/estrai_regole_gioco.py` · `scripts/tests/test_azioni_regole.py`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0498 · 2026-12-21 · R-292, decimo lotto: abilità e CD dei loro usi
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 abilita skill cd tabelle srd-3.5 prd-pf1e plugin-regole copertura lato-dm
+- **Origine:** richiesta di Jfs del 20/12: «le skill e le azioni delle skill le includi nelle regole?». Il repo aveva solo i nomi italiani delle abilità (`abilita.toml`).
+- **Testo:** capacità `regole.abilita_usi` con `abilita_usi.toml` per sistema. 3.5: 36 abilità dalle intestazioni di Skills I e II e 40 tabelle. PF1e: 26 abilità da `skill_attributes` e 33 tabelle (3 di «Using Skills» e 30 dentro le sezioni delle abilità). Ogni tabella ha il campo `abilita` (34 e 30 legate, le altre generali).
+- **Decisioni:** il lettore di tabelle del lotto 9 diventa `tabelle_in(c, cat, lft, rgt)` e si riusa. Il riscontro è il conto (tabelle e abilità attese). Solo il Core Rulebook per PF1e: le abilità degli altri libri (Linguistics ampliata, nuove CD) restano fuori. Il nome «Balance (2)» distingue le tabelle di una stessa abilità.
+- **Verifica:** `pytest scripts/tests/test_abilita_usi.py` 7 passati con le cache; `estrai_abilita_usi.py --check` esce 0; `estrai_regole_gioco.py --check` ancora 0 dopo il refactoring; `sistemi.py --check`, `test_riferimento_plugin` e `test_sistemi*` passano; il Bestiario non è toccato.
+- **Questioni aperte:** abilità dei libri oltre il Core Rulebook; gli esiti in prosa di successo e fallimento; nessuno strumento legge ancora la capacità.
+- **Trovato nel repo:** `sistemi/dnd35/dati/abilita_usi.toml` · `sistemi/pf1e/dati/abilita_usi.toml` · `plans/esperimenti/r292-abilita-usi/estrai_abilita_usi.py` · `scripts/tests/test_abilita_usi.py`
+- **Solo qui:** il numero MS è provvisorio fino al merge.

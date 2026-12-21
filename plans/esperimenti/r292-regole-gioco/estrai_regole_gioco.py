@@ -54,34 +54,43 @@ def tabelle_srd(srd_dir: Path) -> tuple[list[dict], int]:
     return out, attese
 
 
+def tabelle_in(c: sqlite3.Connection, cat: str, lft: int, rgt: int) -> tuple[list[dict], int]:
+    """le sezioni «table» con intestazione dentro un intervallo lft/rgt del PRD."""
+    out, attese = [], 0
+    for nome, corpo, parent in c.execute(
+            "select s.name, s.body, (select p.name from sections p where p.section_id=s.parent_id) "
+            "from sections s where s.lft>=? and s.rgt<=? and s.type='table' order by s.lft", (lft, rgt)):
+        nome = (nome or "").removeprefix("Table: ").strip() or (parent or "").removeprefix("Table: ")
+        if nome in FUORI_PRD or "<th" not in (corpo or ""):
+            continue                 # senza intestazione sono diagrammi o immagini, non tabelle di regole
+        attese += 1
+        trs = [amb._celle(t) for t in re.findall(r"<tr[^>]*>(.*?)</tr>", corpo or "", flags=re.S)]
+        intest, righe, i = [], [], 0
+        while i < len(trs) and trs[i] and all(t == "th" for t, *_ in trs[i]):
+            if intest and len(trs[i]) == 1 and len(intest[0]) > 1:
+                break                                        # titolo di sezione subito sotto l'intestazione
+            intest.append(trs[i])
+            i += 1
+        for tr in trs[i:]:
+            if len(tr) == 1 and tr[0][0] == "th":
+                righe.append({"sez": tr[0][1]})              # riga di sezione, non una nuova intestazione
+            elif len(tr) >= 2:
+                righe.append([x for _, x, _, _ in tr])
+        if intest and righe:
+            cols = amb._colonne_prd(intest)
+            out.append({"categoria": cat, "nome": nome, "colonne": [x or "Voce" for x in cols], "righe": righe})
+    return out, attese
+
+
 def tabelle_prd(prd_dir: Path) -> tuple[list[dict], int]:
     c = sqlite3.connect(str(prd_dir / "book-cr.db"))
     out, attese = [], 0
     for cat in CATEGORIE:
         lft, rgt = c.execute("select lft, rgt from sections where name=? and parent_id=2658",
                              (CAPITOLI_PRD[cat],)).fetchone()
-        for nome, corpo, parent in c.execute(
-                "select s.name, s.body, (select p.name from sections p where p.section_id=s.parent_id) "
-                "from sections s where s.lft>=? and s.rgt<=? and s.type='table' order by s.lft", (lft, rgt)):
-            nome = (nome or "").removeprefix("Table: ").strip() or (parent or "").removeprefix("Table: ")
-            if nome in FUORI_PRD or "<th" not in (corpo or ""):
-                continue                 # senza intestazione sono diagrammi o immagini, non tabelle di regole
-            attese += 1
-            trs = [amb._celle(t) for t in re.findall(r"<tr[^>]*>(.*?)</tr>", corpo or "", flags=re.S)]
-            intest, righe, i = [], [], 0
-            while i < len(trs) and trs[i] and all(t == "th" for t, *_ in trs[i]):
-                if intest and len(trs[i]) == 1 and len(intest[0]) > 1:
-                    break                                        # titolo di sezione subito sotto l'intestazione
-                intest.append(trs[i])
-                i += 1
-            for tr in trs[i:]:
-                if len(tr) == 1 and tr[0][0] == "th":
-                    righe.append({"sez": tr[0][1]})          # riga di sezione, non una nuova intestazione
-                elif len(tr) >= 2:
-                    righe.append([x for _, x, _, _ in tr])
-            if intest and righe:
-                cols = amb._colonne_prd(intest)
-                out.append({"categoria": cat, "nome": nome, "colonne": [x or "Voce" for x in cols], "righe": righe})
+        t, a = tabelle_in(c, cat, lft, rgt)
+        out += t
+        attese += a
     return out, attese
 
 
@@ -128,7 +137,7 @@ def pulisci(tabs: list[dict]) -> tuple[list[dict], list[str], int]:
         t["righe"] = [r if ha_gruppi else r[1:] for r in nuove]
         if not ha_gruppi:
             t["colonne"] = t["colonne"][1:]
-        k = (t["categoria"], t["nome"])
+        k = (t["categoria"], t.get("abilita", ""), t["nome"])
         visti[k] = visti.get(k, 0) + 1
         if visti[k] > 1:
             t["nome"] = f"{t['nome']} ({visti[k]})"
