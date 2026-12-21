@@ -6522,7 +6522,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** prima, l'import di `tools_manifest` con jsonschema bloccato usciva con 2; ora si importa e `validate` esce con 2. 44 test passano.
 - **Trovato nel repo:** `scripts/tools_manifest.py` · `scripts/tests/test_tools_manifest.py`
 
-### MS-0532 · 2026-12-21 · R-236, i plugin si accendono da integrazioni.toml e il caricatore è chiuso sui percorsi
+### MS-0532 · 2026-12-21 · R-320 lotto 3: pericoli, malattie e maledizioni di PF2e, senza i nomi d'avventura
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 pf2e pericoli trappole malattie maledizioni archives of nethys product identity legacy
+- **Origine:** terzo lotto del nodo R-320 dopo la prova estesa su PF2e. Il coordinatore ha chiesto di separare i dati per fonte. Numero provvisorio, si rinumera al merge.
+- **Testo:** `sistemi/pf2e/dati/trappole.toml` ha 111 pericoli di regola, 53 legacy e il conto dei 627 d'avventura per fonte (117 fonti); `veleni_malattie.toml` ha le malattie (22 di regola, 14 legacy, 9 d'avventura) e le maledizioni (54, 29, 17), su 45 malattie e 100 maledizioni dell'indice. I veleni di PF2e sono oggetti con tratto Poison e restano fuori.
+- **Decisioni:** a parità di nome nei manuali di regole vale il più recente per data di uscita (deduzione dichiarata: l'indice lega i doppioni con `remaster_id` e `legacy_id` solo in parte: le 14 malattie doppie non hanno alcun legame, per pericoli e maledizioni i legami ci sono e concordano con la data). I nomi d'avventura non entrano nel repo (Product Identity, repo pubblico, regola del coordinatore): solo il conto per fonte. I titoli dei prodotti restano come attribuzione della fonte. L'estrattore si ferma se all'indice manca una fonte attesa (Core Rulebook e GM Core per i pericoli; Gamemastery Guide e GM Core per malattie e maledizioni), come già per le condizioni, e per le stesse ragioni di `r320-5x-veleni`: `--scrivi` con `--check` esce 2, una cache dichiarata con un file mancante è un errore e mai un ripiego sulla rete, una risposta di forma nuova o un errore di rete danno un messaggio. Il regolista ha trovato due fonti con `\r\n` nel nome nell'indice (Pathfinder #217 e #218): le chiavi dei conti si puliscono. I titoli dei prodotti d'avventura restano come chiave dei conti (approvati dal coordinatore come attribuzione della fonte).
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py` (8 passati, col test della guardia, di `--scrivi --check`, della cache incompleta e delle chiavi senza a capo); il regolista ha confrontato 283 record con l'indice, 96 doppioni e i nomi d'avventura contro i due file: nessun errore dopo la pulizia delle chiavi; `--check` dell'estrattore pulito sulla cache; suite intera e audit a quattro sistemi nel corpo della PR.
+- **Questioni aperte:** le abilità di 5.x e PF2e, che entrano solo con i nomi italiani o con una capacità propria; la prova al tavolo.
+- **Trovato nel repo:** `plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py` · `sistemi/pf2e/dati/trappole.toml` · `sistemi/pf2e/dati/veleni_malattie.toml` · `sistemi/pf2e/sistema.toml`
+
+### MS-0533 · 2026-12-21 · R-236, i plugin si accendono da integrazioni.toml e il caricatore è chiuso sui percorsi
 
 - **Data:** 2026-12-21
 - **PR:** —
