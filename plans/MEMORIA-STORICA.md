@@ -6521,3 +6521,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `mcp_server.py` e `dmcore/esecutore.py` importano `mcp_key` da `tools_manifest`. Con `jsonschema` importato in testa al modulo, un ambiente senza le dipendenze del progetto faceva uscire il server MCP con 2 prima di servire. L'import ora sta dentro `validate`, che esce con 2 e il messaggio di prima.
 - **Misura:** prima, l'import di `tools_manifest` con jsonschema bloccato usciva con 2; ora si importa e `validate` esce con 2. 44 test passano.
 - **Trovato nel repo:** `scripts/tools_manifest.py` · `scripts/tests/test_tools_manifest.py`
+
+### MS-0532 · 2026-12-21 · R-303, un solo helper per GitHub negli script
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-303
+- **Temi:** gh api github helper urllib subprocess script
+- **Origine:** R-300, richiesta di Jfs del 21/12: lo standard di fatto, un solo punto per le chiamate.
+- **Testo:** `scripts/dmcore/gh.py` ha `api` (JSON, con `paginate` e `cwd`), `api_args` (scritture con corpo) ed `esegui` (stdout come testo), con un solo errore, `GhError`. Nove script lo usano al posto del proprio `subprocess.run(["gh", "api", ...])` o `urllib`. `PyGithub` escluso per licenza LGPL. `rami_git.py` gira con `python3 -I` e mette la cartella degli script nel path a mano. `lavoro_in_corso.py` leggeva le PR con `urllib`: ora usa `gh api` e quindi richiede `gh`.
+- **Misura:** conto prima in `chiamate-github-prima.txt`: dieci script (otto con `gh api`, due con `urllib`). Dopo: `grep '"gh", "api"'` fuori dall'helper e dai test non trova niente; resta `api.github.com` solo nella fonte skypilot di `gpu_orchestra.py`. Test: `test_gh.py` con un `gh` finto sul PATH e i test dei nove script.
+- **Trovato nel repo:** `scripts/dmcore/gh.py` · `scripts/tests/test_gh.py`

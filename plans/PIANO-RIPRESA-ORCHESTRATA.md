@@ -257,11 +257,13 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 - [ ] **R-303** Un solo helper per GitHub (`gh api`) negli undici script che lo chiamano ognuno a modo suo
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
-  - Chiusura: i punti di chiamata a GitHub (`urllib` in `lavoro_in_corso.py`, `gh` in `piano_corse`, `rami_git`, `milestone_pr`, `distribuzione_allinea`, `sveglia_coordinatore` e gli altri) passano da `dmcore/gitio.py`, con paginazione ed errori in un posto solo; i test usano un `gh` finto come oggi. `PyGithub` non entra (licenza LGPL).
-  - Misura: `python3 -m pytest -q scripts/tests` passa e il conto dei punti di chiamata a GitHub scende da undici script a uno.
+  - Chiusura: i punti di chiamata a GitHub (`urllib` in `lavoro_in_corso.py`, `gh` in `piano_corse`, `rami_git`, `milestone_pr`, `distribuzione_allinea`, `sveglia_coordinatore` e gli altri) passano da `dmcore/gh.py` (`gitio.py` resta per git), con paginazione ed errori in un posto solo; i test usano un `gh` finto come oggi. `PyGithub` non entra (licenza LGPL).
+  - Misura: `python3 -m pytest -q scripts/tests` passa e il conto dei punti di chiamata a GitHub scende da dieci script (otto con `gh api`, due con `urllib`) a uno, `dmcore/gh.py`; fuori restano `release_notes.py` (usa `gh release`, non `gh api`) e la fonte di terzi in `gpu_orchestra.py`.
   - Criteri:
-    - [ ] il conto dei punti di chiamata è nel repo prima della modifica · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/chiamate-github-prima.txt`
-    - [ ] nessun `urllib.request` verso GitHub fuori dall'helper · `! grep -ln "api.github.com" scripts/*.py | grep -v gitio`
+    - [x] il conto dei punti di chiamata è nel repo prima della modifica · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/chiamate-github-prima.txt`
+    - [x] nessun `urllib.request` verso GitHub fuori dall'helper · `! grep -ln "api.github.com" scripts/*.py | grep -v gpu_orchestra` (resta solo la fonte di terzi skypilot di `gpu_orchestra.py`, che non è una nostra chiamata a GitHub)
+    - [x] nessuna chiamata `gh api` fuori dall'helper · `! grep -rn '"gh", "api"' scripts --include=*.py | grep -v "tests/\|dmcore/gh.py"`
+    - [x] l'helper è provato con un `gh` finto · `python3 -m pytest -q scripts/tests/test_gh.py`
 
 - [ ] **R-304** Mutazioni con `mutmut` su formule e parser, al posto della convenzione a mano (le proprietà con `hypothesis` restano R-282)
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
