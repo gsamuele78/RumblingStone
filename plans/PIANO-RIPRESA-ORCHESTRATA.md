@@ -1956,7 +1956,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] ambienti e pericoli hanno i loro dati (lotto 6: 16 tabelle per sistema, 62 e 50 pericoli) · `python3 -m pytest -q scripts/tests/test_ambienti.py`
     - [x] archetipi, tratti e domini PF1e hanno i loro dati (lotto 7: 323, 298 e 112) · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py`
     - [x] incantesimi mitici ed epico 3.5 hanno i loro dati (lotto 8: 276, 46, 24 e 15) · `python3 -m pytest -q scripts/tests/test_mitico_epico.py`
-    - [ ] i 22 domini dell'SRD 3.5 hanno i loro dati · `python3 -m pytest -q scripts/tests/test_domini_35.py`
+    - [x] i 22 domini dell'SRD 3.5 hanno i loro dati (lotto 16: 22 domini, nove incantesimi ciascuno) · `python3 -m pytest -q scripts/tests/test_domini_35.py`
     - [x] le tabelle di combattimento, magia ed esplorazione hanno i loro dati (lotto 9: 25 e 24) · `python3 -m pytest -q scripts/tests/test_azioni_regole.py`
     - [ ] le regole di combattimento e di magia scritte in prosa (manovre in combattimento, azioni speciali, durata e bersagli degli incantesimi) hanno i loro dati come nomi e numeri · `python3 -m pytest -q scripts/tests/test_manovre_regole.py`
     - [x] usi e CD delle abilità hanno i loro dati (lotto 10: 36 e 26 abilità, 40 e 33 tabelle) · `python3 -m pytest -q scripts/tests/test_abilita_usi.py`
