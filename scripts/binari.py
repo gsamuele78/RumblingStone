@@ -530,6 +530,7 @@ CANALI = {
     "tcod": ("stable", None, "collaudo delle mappe"),
     "numpy": ("stable", None, "collaudo delle mappe"),
     "scipy": ("stable", None, "collaudo delle mappe"),
+    "mcp": ("testing", "2026-12-21", "SDK ufficiale del server MCP accanto a quello a mano (R-305, ADR-0192), non bloccante"),
     "scikit-learn": ("testing", "2026-11-27", "metriche dei classificatori (ADR-0154)"),
     "shapely": ("stable", "2026-12-03", "piante delle citta' (ADR-0102, #550)"),
     "fonttools": ("stable", None, "font delle mappe"),

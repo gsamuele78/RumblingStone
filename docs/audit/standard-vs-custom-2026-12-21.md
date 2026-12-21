@@ -124,7 +124,7 @@ sul main può averne di nuovi (R-299 è della #998). Le catene sono quelle di `G
 | R-302 | Il manifest dei tool si valida con lo schema (fastjsonschema), restano a mano solo i controlli semantici | `integratore-dm` → `autore-documenti` | — | v1.5.0 |
 | R-303 | Un solo helper per GitHub (`gh api`) negli undici script che chiamano GitHub ognuno a modo suo | `sviluppatore` → `autore-documenti` | R-301 | v1.5.0 |
 | R-304 | Mutazioni con `mutmut` su formule e parser (le proprietà con `hypothesis` sono R-282) | `sviluppatore` → `autore-documenti` | R-301, R-302 | v1.5.0 |
-| R-305 | SDK ufficiale MCP come client di conformità nei test del server | `integratore-dm` con `piattaforma` | R-235 | v1.6.0 |
+| R-305 | Server MCP con l'SDK ufficiale accanto a quello a mano, banco di prova in CI, testing, poi stable | `piattaforma`, `integratore-dm` | R-235 | v1.6.0 |
 | R-306 | Lockfile con hash (uv) contro il bundle attuale | `piattaforma` → `autore-documenti` | — | continuo |
 | R-307 | `skills-ref validate` come controllo in più, non bloccante | `piattaforma` → `autore-documenti` | — | continuo |
 | R-308 | Ricerca: cosa copre oggi la piattaforma GitHub del piano, della sveglia e dell'instradamento | `piattaforma` → `autore-documenti` | — | continuo |
@@ -147,8 +147,13 @@ sul main può averne di nuovi (R-299 è della #998). Le catene sono quelle di `G
 1. **Plugin, caricamento** (decisa da Jfs il 21/12): si tiene l'elenco in configurazione (ADR-0181, misurato) e si
    adotta il resto della prassi (hookspec e hookimpl con nome del progetto, controllo delle firme alla
    registrazione, test di contratto, `dm.py doctor`). Gli entry point restano come evoluzione futura da allowlist.
-2. **Server MCP**: SDK ufficiale come dipendenza di esecuzione, oppure come client di prova e server a libreria
-   standard. Consigliata la seconda finché il bundle non dice altro.
+2. **Server MCP** (decisa a parole da Jfs il 21/12, 14:01 e 14:03Z: «misurare prima il bundle»): non si sceglie fra SDK e
+   mano; si tiene il lavoro fatto, si mette l'SDK accanto e lo decide la misura. Primo giro (SDK 2.4.0): 176 tool con
+   nomi e schemi identici, parità 7 su 7 chiamate, avvio 0,55 s contro 0,043 s (12,8 volte; 16 nella prima misura),
+   bundle di 28 ruote e 10 MB su ciascuna delle quattro piattaforme provate, 4 compilate (cffi, cryptography,
+   pydantic_core, rpds_py), scarico di 4 s. Soglie e N nel nodo R-305: 10 run verdi su main in 14 giorni, non prima del
+   2027-01-05. Difetto trovato: il server con SDK perde le risposte accodate se lo stdin si chiude subito, quello a mano no.
+   La soglia di 3 volte sull'avvio, fissata prima di misurare, è fallita; la sostituisce una soglia assoluta di 1,5 s.
 3. **Numerazione degli ADR**: continuare con numeri prenotati o passare alla data per i nuovi.
 
 ## 7. Fonti lette

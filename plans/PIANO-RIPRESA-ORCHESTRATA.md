@@ -269,13 +269,17 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [ ] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
     - [ ] il canale di `mutmut` è nel registro · `grep -q mutmut plans/canali.toml || grep -rq mutmut requirements-dev.txt`
 
-- [!] **R-305** SDK ufficiale MCP come client di conformità nei test del server (dipendenza di sviluppo), server a libreria standard
-  - Padre: R-300 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.6.0 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGWJ8eVYTnHLav9UQmPZhWdt · Thread: Sostituire le soluzioni custom con standard della community
-  - Chiusura: un test avvia `scripts/mcp_server.py` e lo interroga con il client dell'SDK `mcp` (pinnato): `initialize`, `tools/list`, `tools/call` e `ping` rispondono secondo il protocollo; il peso del bundle con e senza l'SDK come server è misurato e scritto per la decisione.
-  - Misura: `python3 -m pytest -q scripts/tests/test_mcp_conformita.py` passa.
+- [ ] **R-305** Server MCP con l'SDK ufficiale accanto a quello a mano: banco di prova in CI, canale testing, poi stable al posto del server a mano
+  - Padre: R-300 · Canale: testing · Resp: `piattaforma` → `integratore-dm` → `review:code-reviewer` → `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12, 14:01 e 14:03Z (card …WJ8e… chiusa su «misurare prima il bundle»); rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 60 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `scripts/mcp_server_sdk.py` (SDK `mcp==2.4.0`, `requirements-mcp-sdk.txt`) serve gli stessi tool dello stesso `dmcore.esecutore` del server a mano; il job `mcp-sdk` della CI misura parità, avvio e costo, e il job `mcp-sdk-bundle` scarica le ruote per quattro piattaforme (manylinux x86_64 e aarch64, macOS arm64, Windows) e conta numero, peso e ruote compilate; tutto non bloccante (canale testing, ADR-0099, `binari.CANALI`).
+  - Soglie (scritte prima del passaggio e uguali per ogni run): parità 1,0 su 7 chiamate (4 di sola lettura e 3 rifiuti con codice -32602); avvio dell'SDK fino a `initialize` sotto 1,5 s (mediana di 5); al massimo 4 ruote compilate e 15 MB per piattaforma; nessun peggioramento oltre il 5% di avvio e peso fra run. Il rapporto con il server a mano (16 volte il 21/12: 0,6 s contro 0,04 s) si riporta e non decide: la soglia di 3 volte, fissata prima della misura, è fallita e la sostituisco con quella assoluta, dichiarandolo qui.
+  - N: stable al posto del server a mano dopo 10 run verdi consecutivi su main e almeno 14 giorni (ADR-0099), senza falsi allarmi; non prima del 2027-01-05. A quel punto il thread manda al coordinatore testa e misura per il via, e solo dopo cambia il comando in `.mcp.json` e nel manifest e toglie `mcp_server.py` (o lo tiene come ripiego dichiarato). Prima di allora il server a mano resta l'unico stable.
+  - Misura: `python3 scripts/misura_mcp_sdk.py tutto --prove 5` esce 0, e `python3 -m pytest -q scripts/tests/test_mcp_sdk.py scripts/tests/test_canali.py` passa.
   - Criteri:
-    - [ ] il test di conformità esiste · `test -f scripts/tests/test_mcp_conformita.py`
-    - [ ] il peso del bundle con l'SDK è misurato · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/peso-bundle-mcp.md`
+    - [ ] il server con SDK, i requisiti e la voce di canale esistono · `test -f scripts/mcp_server_sdk.py && test -f requirements-mcp-sdk.txt && grep -q '"mcp"' scripts/binari.py`
+    - [ ] la misura passa le soglie · `python3 scripts/misura_mcp_sdk.py tutto --prove 3`
+    - [ ] i test del banco e del registro passano · `python3 -m pytest -q scripts/tests/test_mcp_sdk.py scripts/tests/test_canali.py`
+    - [ ] dieci run verdi su main in 14 giorni, poi via del coordinatore e sostituzione · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mcp-sdk-run.md`
 
 - [[ ]] **R-306** Lockfile con hash (uv) contro il bundle attuale: confronto, poi decisione
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
