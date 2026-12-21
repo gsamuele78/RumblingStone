@@ -31,3 +31,7 @@ Il repo ha circa 85.500 righe in `scripts/`, 10.500 in `dmcore` e 167 script con
 - Le quattro sostituzioni toccano meno di 700 righe. Il guadagno è nella qualità dei parser e dei validatori, non nel volume.
 - L'adozione è misurata con gli scaricamenti degli ultimi 30 giorni, che includono CI e dipendenze transitive; GitHub esterno non è leggibile, quindi stelle e ultimi commit mancano. Lo dice il rapporto.
 - Una scelta è presa: plugin, si tiene l'elenco e si adotta il resto della prassi (R-309 è aperto). Il server MCP lo decide la misura (Jfs, 21/12: si tiene il server a mano, l'SDK entra in canale testing con un banco di prova in CI e sale a stable dopo 10 run verdi su main in 14 giorni; soglie e N in R-305). Resta la numerazione degli ADR; R-310 resta `[!]` fino alla risposta.
+
+## Aggiornamento del 21/12 (R-302): jsonschema e non fastjsonschema
+
+ADR-0112 aveva scelto `fastjsonschema` per i dati di gioco di una skill. Per il manifest dei tool Jfs ha scelto `jsonschema` sulla card: è il più diffuso (748 mln di scarichi in 30 giorni contro 133), e porta con sé quattro pacchetti, fra cui una ruota compilata (`rpds-py`), che il bundle offline scarica per piattaforma. Misura prima e dopo in `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md`: 22 difetti iniettati su 22 presi contro 19, e 28 non conformità del manifest vero che il validatore a mano non vedeva. Resta una incoerenza dichiarata: il componente è in canale testing e il cancello che lo usa è bloccante.

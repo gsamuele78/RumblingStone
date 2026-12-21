@@ -6450,3 +6450,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `dmcore/config.py` e `suggest_map.py` leggono con `yaml.safe_load`; `_parse_kv` e `parse_yaml_doc` sono tolti. PyYAML è già in `requirements.txt` (stable).
 - **Misura:** su 11 template il parser a mano dava 23 differenze con PyYAML, tutte di due tipi: la legenda conservava le virgolette delle chiavi quotate (`"#"` invece di `#`, `":"` rotto in `swamp-islands`) e il blocco `grid` porta l'a-capo finale (tolto in `leggi_template`). `--env forest` prima e dopo: cambiano solo le virgolette nella legenda.
 - **Trovato nel repo:** `scripts/tests/test_yaml_standard.py` · `scripts/suggest_map.py` · `scripts/dmcore/config.py`
+
+### MS-0526 · 2026-12-21 · R-302: il manifest dei tool si valida con jsonschema
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-302
+- **Temi:** jsonschema fastjsonschema manifest validazione schema bundle rpds
+- **Origine:** card su R-302 (fastjsonschema, jsonschema o nessuna dipendenza); Jfs 21/12 16:24: «Usa jsonschema e importa tutte le dipendenze mi sembra la soluzione piu stabile nel tempo», 16:25 «Va benissimo importa tutto ciò che serve», 16:26 «Ovviamente fai le misure prima e dopo».
+- **Testo:** `tools_manifest.validate` applica lo schema con `jsonschema`; ADR-0112 aveva scelto fastjsonschema per i dati di gioco di una skill, qui prevale la diffusione (748 mln di scarichi in 30 giorni contro 133) e la scelta esplicita di Jfs sul bundle con le ruote compilate (`rpds-py`).
+- **Misura:** banco con 22 difetti iniettati: 19 prima, 22 dopo (il vecchio validatore andava in crash su `args` non lista). Il manifest vero aveva 28 non conformità allo schema che il validatore a mano non vedeva, corrette (12 voci di valori di riposo e il campo `mcp_vietati`, che il server MCP usa e lo schema non conosceva). `--check` 2,75 s prima, 2,96 s dopo. Bundle: 5 ruote, 574 KB, una compilata.
+- **Questioni aperte:** `jsonschema` è in canale testing ma il cancello `tools_manifest --check` è bloccante: ADR-0099 vuole che un passo bloccante dipenda da componenti stable, e `test_canali.py` non lo vede. Promozione con 10 run e 14 giorni.
+- **Trovato nel repo:** `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md` · `scripts/tests/test_manifest_banco.py`

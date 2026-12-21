@@ -245,13 +245,15 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [x] nessun parser a mano rimasto · `! grep -rnE "def (_parse_kv|parse_yaml_doc)" scripts/dmcore scripts/suggest_map.py`
     - [x] i template di mappa si leggono come prima, tranne le virgolette delle chiavi della legenda (era un difetto) · `python3 -m pytest -q scripts/tests/test_yaml_standard.py`
 
-- [ ] **R-302** Il manifest dei tool si valida con lo schema (fastjsonschema, già adottato da ADR-0112), restano a mano solo i controlli semantici
-  - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
-  - Chiusura: `tools_manifest.validate` applica `schemas/tool_manifest.schema.json` con lo stesso validatore del resto del repo; il controllo che il `use_case` sia una domanda e i campi di `sistema` restano codice; il numero di difetti presi sul banco con difetti iniettati non scende.
-  - Misura: `python3 scripts/tools_manifest.py --check` esce 0 (155 conformi oggi) e il banco con i difetti iniettati prende almeno quanto prima.
+- [ ] **R-302** Il manifest dei tool si valida contro lo schema con `jsonschema` (scelta di Jfs 21/12), restano a mano solo i controlli semantici
+  - Padre: R-300 · Canale: testing · Resp: `integratore-dm`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; card cmsg_019sykApdKEBBe8D8NJyiFEG5vynKabRmswZqyLrTP11iE (risposta: jsonschema, tutte le dipendenze nel bundle, ruote compilate incluse); rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `tools_manifest.validate` applica `scripts/schemas/tool_manifest.schema.json` con `jsonschema` (Draft 7); restano codice id unici, `use_case` che sia una domanda e il file del tool; il banco con 22 difetti iniettati prende 22 su 22 (prima 19); `jsonschema` sta in `requirements.txt`, nel registro dei canali (testing) e nel bundle offline.
+  - Misura: `python3 -m pytest -q scripts/tests/test_manifest_banco.py scripts/tests/test_tools_manifest.py` passa; misure prima e dopo in `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md`.
   - Criteri:
-    - [ ] il banco con difetti iniettati prende almeno quanto prima · `python3 -m pytest -q scripts/tests/test_tools_manifest.py`
-    - [ ] le regole sugli enum non sono più copiate nel codice · `! grep -n "cat_enum\|lang_enum\|stab_enum" scripts/tools_manifest.py`
+    - [x] il banco con difetti iniettati prende almeno quanto prima (19) · `python3 -m pytest -q scripts/tests/test_manifest_banco.py`
+    - [x] le regole sugli enum non sono più copiate nel codice · `! grep -n "cat_enum\|lang_enum\|stab_enum" scripts/tools_manifest.py`
+    - [x] il manifest vero conforma allo schema · `python3 scripts/tools_manifest.py --check`
+    - [ ] `jsonschema` è promosso a stable (10 run su main e 14 giorni, ADR-0099) · `grep -q '"jsonschema": ("stable"' scripts/binari.py`
 
 - [ ] **R-303** Un solo helper per GitHub (`gh api`) negli undici script che lo chiamano ognuno a modo suo
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
