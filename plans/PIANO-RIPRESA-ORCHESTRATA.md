@@ -240,10 +240,10 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 - [[ ]] **R-301** PyYAML al posto dei due parser YAML scritti a mano (`dmcore/config.py`, `suggest_map.py`)
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `_parse_kv` e `parse_yaml_doc` non ci sono più, `config.py` e `suggest_map.py` leggono con `yaml.safe_load`, e i file `group.yaml` e `map_templates/*.yaml` danno lo stesso risultato di prima su tutti gli esempi del repo.
-  - Misura: `python3 -m pytest -q scripts/tests -k "config or suggest_map"` passa e il confronto prima/dopo sui template dà zero differenze.
+  - Misura: `python3 -m pytest -q scripts/tests/test_yaml_standard.py` passa; il confronto prima/dopo sugli 11 template dà una sola differenza, ed è una correzione: le chiavi quotate della legenda non portano più le virgolette.
   - Criteri:
-    - [ ] nessun parser a mano rimasto · `! grep -rnE "def (_parse_kv|parse_yaml_doc)" scripts/dmcore scripts/suggest_map.py`
-    - [ ] i template di mappa si leggono identici · `python3 -m pytest -q scripts/tests -k suggest_map`
+    - [x] nessun parser a mano rimasto · `! grep -rnE "def (_parse_kv|parse_yaml_doc)" scripts/dmcore scripts/suggest_map.py`
+    - [x] i template di mappa si leggono come prima, tranne le virgolette delle chiavi della legenda (era un difetto) · `python3 -m pytest -q scripts/tests/test_yaml_standard.py`
 
 - [[ ]] **R-302** Il manifest dei tool si valida con lo schema (fastjsonschema, già adottato da ADR-0112), restano a mano solo i controlli semantici
   - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community

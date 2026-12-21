@@ -6413,3 +6413,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py scripts/tests/test_audit_usabilita.py scripts/tests/test_prova_non_d20.py` (60 passati, col nuovo test dell'estrattore: `veleno()` su un testo con CD, dadi e durata, e due record che devono fermarsi, senza prezzo e con prezzo storto); `RS_5X_CACHE=<cartella> python3 plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
 - **Questioni aperte:** le abilità di 5.x e PF2e; i pericoli e le afflizioni di PF2e (lotto 3); la prova al tavolo.
 - **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`
+
+### MS-0523 · 2026-12-21 · R-301: PyYAML al posto dei due parser a mano
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-301
+- **Temi:** yaml pyyaml parser template mappe group config
+- **Origine:** R-300, richiesta di Jfs del 21/12: dove c'è uno standard maturo non si reinventa.
+- **Testo:** `dmcore/config.py` e `suggest_map.py` leggono con `yaml.safe_load`; `_parse_kv` e `parse_yaml_doc` sono tolti. PyYAML è già in `requirements.txt` (stable).
+- **Misura:** su 11 template il parser a mano dava 23 differenze con PyYAML, tutte di due tipi: la legenda conservava le virgolette delle chiavi quotate (`"#"` invece di `#`, `":"` rotto in `swamp-islands`) e il blocco `grid` porta l'a-capo finale (tolto in `leggi_template`). `--env forest` prima e dopo: cambiano solo le virgolette nella legenda.
+- **Trovato nel repo:** `scripts/tests/test_yaml_standard.py` · `scripts/suggest_map.py` · `scripts/dmcore/config.py`
