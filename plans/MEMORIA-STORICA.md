@@ -6372,6 +6372,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** L'intestazione «57 voci» senza spiegazione, che somigliava al vecchio conto sbagliato, è chiusa nel codice: `dm.py regola condizioni --sistema pf2e` stampa «44 voci in condizioni 42, legacy 1, avventura_per_fonte 1» (`scripts/regola_consulta.py`, prova in `test_regola_consulta.py`). Restano i lotti 2 e 3 (abilità e veleni per 5.x; abilità, pericoli e afflizioni per PF2e).
 - **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `sistemi/pf2e/dati/condizioni.toml` · `scripts/regola_consulta.py` · `scripts/tests/test_prova_nuovi_sistemi.py` · `scripts/tests/test_regola_consulta.py`
 
+
 ### MS-0520 · 2026-12-21 · R-320: l'estrattore delle condizioni PF2e non scrive liste monche
 - **Data:** 2026-12-21
 - **PR:** —
