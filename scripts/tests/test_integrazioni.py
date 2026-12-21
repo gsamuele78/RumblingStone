@@ -1,0 +1,268 @@
+"""R-236: integrazioni.toml, il caricatore di plugin e gli hook pluggy."""
+from __future__ import annotations
+
+import hashlib
+import shutil
+import sys
+import tempfile
+import tomllib
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import dm  # noqa: E402
+from dmcore import integrazioni as ig  # noqa: E402
+from dmcore import registro as reg  # noqa: E402
+
+VENDOR = ROOT / "scripts" / "dmcore" / "_vendor"
+
+
+def _radice(attivo: bool = False, extra: str = "") -> Path:
+    """Una radice finta con integrazioni.toml e una copia del plugin di esempio."""
+    t = Path(tempfile.mkdtemp())
+    shutil.copytree(ROOT / "plugin-esempio", t / "plugin-esempio", ignore=shutil.ignore_patterns("__pycache__"))
+    (t / ig.FILE).write_text(
+        f'[plugin.esempio]\nattivo = {"true" if attivo else "false"}  # interruttore\n'
+        f'cartella = "plugin-esempio"\n{extra}', encoding="utf-8")
+    return t
+
+
+class TestLibrerie(unittest.TestCase):
+    def test_librerie_pluggy_e_fissato_con_sha256_per_file(self):
+        dati = tomllib.loads((VENDOR / "LIBRERIE.toml").read_text(encoding="utf-8"))
+        voce = dati["pluggy"]
+        self.assertEqual(voce["versione"], "1.6.0")
+        self.assertEqual(voce["licenza"], "MIT")
+        self.assertTrue((VENDOR / voce["file_licenza"]).is_file())
+        self.assertGreaterEqual(len(voce["file"]), 8)
+        for rel, sha in voce["file"].items():
+            f = VENDOR / rel
+            self.assertTrue(f.is_file(), rel)
+            self.assertEqual(hashlib.sha256(f.read_bytes()).hexdigest(), sha, f"{rel} non è quello fissato")
+
+    def test_librerie_ogni_file_di_pluggy_e_elencato(self):
+        voce = tomllib.loads((VENDOR / "LIBRERIE.toml").read_text(encoding="utf-8"))["pluggy"]
+        veri = {f"pluggy/{p.name}" for p in (VENDOR / "pluggy").iterdir() if p.is_file()}
+        self.assertEqual(veri, set(voce["file"]))
+
+
+class TestElenco(unittest.TestCase):
+    def test_il_file_del_repo_rispetta_lo_schema(self):
+        self.assertEqual(ig.controlla(ROOT), [])
+
+    def test_chiave_sconosciuta_tipo_sbagliato_e_cartella_mancante_hanno_la_riga(self):
+        r = _radice(extra='colore = "blu"\n')
+        d = ig.controlla(r)
+        self.assertTrue(any("sconosciuta" in x["messaggio"] and x["riga"] == 4 for x in d), d)
+        (r / ig.FILE).write_text('[plugin.esempio]\nattivo = "si"\ncartella = "plugin-esempio"\n', encoding="utf-8")
+        self.assertTrue(any("boolean" in x["messaggio"] and x["riga"] == 2 for x in ig.controlla(r)))
+        (r / ig.FILE).write_text('[plugin.esempio]\nattivo = true\ncartella = "plugins/non-c-e"\n', encoding="utf-8")
+        self.assertTrue(any("non c'è" in x["messaggio"] for x in ig.controlla(r)))
+
+    def test_il_nome_in_elenco_deve_essere_quello_del_plugin_toml(self):
+        r = _radice()
+        (r / ig.FILE).write_text('[plugin.altro]\nattivo = false\ncartella = "plugin-esempio"\n', encoding="utf-8")
+        self.assertTrue(any("non «altro»" in x["messaggio"] for x in ig.controlla(r)))
+
+
+class TestOstile(unittest.TestCase):
+    def test_ostile_un_percorso_fuori_dalle_cartelle_ammesse_non_si_carica(self):
+        r = _radice(attivo=True)
+        for cart in ("..", "../fuori", "/etc", "Bestiario", "scripts/dmcore", "plugin-esempio/../scripts"):
+            with self.assertRaises(ig.ErroreCaricamento, msg=cart):
+                ig.cartella_del_plugin(r, cart)
+
+    def test_ostile_il_modulo_fuori_dalla_cartella_o_collegamento_non_si_carica(self):
+        r = _radice(attivo=True)
+        (r / "fuori.py").write_text("RISULTATO = 'caricato'\n", encoding="utf-8")
+        p = r / "plugin-esempio"
+        toml = (p / "plugin.toml").read_text(encoding="utf-8")
+        (p / "plugin.toml").write_text(toml.replace('modulo = "plugin.py"', 'modulo = "../fuori.py"'),
+                                       encoding="utf-8")
+        with self.assertRaises(ig.ErroreCaricamento):
+            ig.carica_modulo(r, "esempio", ig.leggi(r)["esempio"])
+        (p / "plugin.toml").write_text(toml, encoding="utf-8")
+        (p / "plugin.py").unlink()
+        (p / "plugin.py").symlink_to(r / "fuori.py")
+        with self.assertRaises(ig.ErroreCaricamento):
+            ig.carica_modulo(r, "esempio", ig.leggi(r)["esempio"])
+
+    def test_ostile_un_plugin_spento_o_non_in_elenco_non_esegue_codice(self):
+        r = _radice(attivo=False)
+        (r / "plugin-esempio" / "plugin.py").write_text(
+            f"open({str(r / 'segno')!r}, 'w').write('eseguito')\n", encoding="utf-8")
+        ig.gestore(r)
+        self.assertFalse((r / "segno").exists())
+        with self.assertRaises(ig.ErroreCaricamento):
+            ig.carica_modulo(r, "esempio", ig.leggi(r)["esempio"])
+        # un plugin con cartella ma senza voce in elenco non si trova nemmeno
+        (r / ig.FILE).write_text("[plugin]\n", encoding="utf-8")
+        ig.gestore(r)
+        self.assertFalse((r / "segno").exists())
+
+    def test_ostile_il_modulo_ha_un_nome_proprio_e_non_sostituisce_un_modulo_vero(self):
+        r = _radice(attivo=True)
+        (r / "plugin-esempio" / "plugin.py").write_text("import os\nX = 1\n", encoding="utf-8")
+        prima = {k: sys.modules.get(k) for k in ("os", "json", "dm", "dmcore")}
+        ig.gestore(r)
+        self.assertEqual({k: sys.modules.get(k) for k in prima}, prima)
+        self.assertIn("dm_plugin_esempio", sys.modules)
+        sys.modules.pop("dm_plugin_esempio", None)
+
+    def test_ostile_attivo_con_un_tipo_sbagliato_non_accende_niente(self):
+        r = _radice()
+        (r / "plugin-esempio" / "plugin.py").write_text(
+            f"open({str(r / 'segno')!r}, 'w').write('eseguito')\n", encoding="utf-8")
+        for valore in ('"no"', '"false"', "1", "[]"):
+            (r / ig.FILE).write_text(f'[plugin.esempio]\nattivo = {valore}\ncartella = "plugin-esempio"\n',
+                                     encoding="utf-8")
+            ig.gestore(r)
+            self.assertEqual(ig.voci_di_plugin(r), [], valore)
+            with self.assertRaises(ig.ErroreCaricamento):
+                ig.carica_modulo(r, "esempio", ig.leggi(r)["esempio"])
+            self.assertFalse((r / "segno").exists(), valore)
+            self.assertTrue(ig.controlla(r), valore)
+
+    def test_ostile_il_nome_riservato_nucleo_e_la_cartella_fuori_formato_si_rifiutano(self):
+        r = _radice()
+        (r / ig.FILE).write_text('[plugin.nucleo]\nattivo = false\ncartella = "plugin-esempio"\n', encoding="utf-8")
+        self.assertTrue(any("nucleo" in x["messaggio"] for x in ig.controlla(r)))
+        for cart in ("plugins/./ev", "plugins//ev", "plugins/ev/", "plugins/évè", "plugins/a/b"):
+            with self.assertRaises(ig.ErroreCaricamento, msg=cart):
+                ig.cartella_del_plugin(r, cart)
+
+    def test_ostile_un_modulo_che_lancia_un_errore_diventa_un_errore_di_caricamento(self):
+        r = _radice(attivo=True)
+        (r / "plugin-esempio" / "plugin.py").write_text("raise RuntimeError('rotto')\n", encoding="utf-8")
+        with self.assertRaises(ig.ErroreCaricamento):
+            ig.gestore(r)
+        self.assertNotIn("dm_plugin_esempio", sys.modules)
+
+    def test_ostile_un_modulo_con_dataclass_e_annotazioni_rinviate_si_carica(self):
+        r = _radice(attivo=True)
+        (r / "plugin-esempio" / "plugin.py").write_text(
+            "from __future__ import annotations\nfrom dataclasses import dataclass\n"
+            "@dataclass\nclass D:\n    x: int = 1\n", encoding="utf-8")
+        ig.gestore(r)
+        sys.modules.pop("dm_plugin_esempio", None)
+
+
+class TestAbilita(unittest.TestCase):
+    def test_abilita_e_disabilita_mettono_e_tolgono_i_comandi_dal_registro(self):
+        r = _radice(attivo=False)
+        ap = dm.costruisci_parser()
+        spento = reg.costruisci(ap, voci_plugin=ig.voci_di_plugin(r))
+        self.assertNotIn("esempio/saluta", spento)
+        ig.imposta(r, "esempio", True)
+        acceso = reg.costruisci(ap, voci_plugin=ig.voci_di_plugin(r))
+        self.assertIn("esempio/saluta", acceso)
+        self.assertEqual(acceso.get("esempio/saluta")["plugin"], "esempio")
+        ig.imposta(r, "esempio", False)
+        self.assertNotIn("esempio/saluta", reg.costruisci(ap, voci_plugin=ig.voci_di_plugin(r)))
+
+    def test_abilita_lascia_commenti_e_resto_del_file(self):
+        r = _radice(attivo=False)
+        ig.imposta(r, "esempio", True)
+        testo = (r / ig.FILE).read_text(encoding="utf-8")
+        self.assertIn("attivo = true  # interruttore", testo)
+        self.assertEqual(ig.controlla(r), [])
+        with self.assertRaises(ig.ErroreCaricamento):
+            ig.imposta(r, "inesistente", True)
+
+    def test_abilita_scrittura_atomica_crlf_e_file_non_valido(self):
+        r = _radice(attivo=False)
+        f = r / ig.FILE
+        f.write_bytes(f.read_bytes().replace(b"\n", b"\r\n"))
+        ig.imposta(r, "esempio", True)
+        self.assertIn(b"attivo = true  # interruttore\r\n", f.read_bytes())
+        self.assertEqual([p.name for p in r.iterdir() if p.name.startswith(".integrazioni-")], [])
+        f.write_text("[plugin.esempio]\nattivo = true\ncartella = \"fuori\"\n", encoding="utf-8")
+        with self.assertRaises(ig.ErroreCaricamento):
+            ig.imposta(r, "esempio", False)
+        self.assertIn("attivo = true", f.read_text(encoding="utf-8"))
+        f.write_text("[plugin.esempio]\ncartella = \"plugin-esempio\"\n", encoding="utf-8")
+        with self.assertRaises(ig.ErroreCaricamento):
+            ig.imposta(r, "esempio", True)
+        f.unlink()
+        with self.assertRaises(ig.ErroreCaricamento):
+            ig.imposta(r, "esempio", True)
+
+    def test_abilita_non_parte_in_sola_lettura(self):
+        self.assertEqual(dm.main(["--sola-lettura", "integrazioni", "abilita", "esempio"]), 2)
+        self.assertEqual(dm.main(["integrazioni", "abilita", "esempio", "--sola-lettura"]), 2)
+
+    def test_abilita_gli_hook_di_un_plugin_acceso_rispondono(self):
+        r = _radice(attivo=True)
+        esiti = ig.gestore(r).hook.dm_verifica()
+        self.assertEqual(len(esiti), 1)
+        self.assertEqual(esiti[0][0]["controllo"], "esempio.sempre_ok")
+        self.assertEqual(ig.gestore(_radice(attivo=False)).hook.dm_verifica(), [])
+
+
+class TestHook(unittest.TestCase):
+    """pluggy portato in _vendor fa quello che ci serve: più plugin, wrapper, errore di un hook."""
+
+    def _gestore(self):
+        pm = ig.pluggy.PluginManager("dm")
+        pm.add_hookspecs(ig.Specifiche)
+        return pm
+
+    def test_hook_piu_plugin_rispondono_in_ordine_e_un_wrapper_vede_l_esito(self):
+        visti = []
+
+        class A:
+            @ig.hookimpl
+            def dm_verifica(self):
+                return ["a"]
+
+        class B:
+            @ig.hookimpl(tryfirst=True)
+            def dm_verifica(self):
+                return ["b"]
+
+        class W:
+            @ig.hookimpl(wrapper=True)
+            def dm_verifica(self):
+                esito = yield
+                visti.append(list(esito))
+                return esito
+
+        pm = self._gestore()
+        for n, o in (("a", A()), ("b", B()), ("w", W())):
+            pm.register(o, name=n)
+        self.assertEqual(pm.hook.dm_verifica(), [["b"], ["a"]])
+        self.assertEqual(visti, [[["b"], ["a"]]])
+
+    def test_hook_un_errore_in_un_plugin_arriva_a_chi_chiama(self):
+        class Rotto:
+            @ig.hookimpl
+            def dm_su_sessione_chiusa(self, esito):
+                raise RuntimeError("plugin rotto")
+
+        pm = self._gestore()
+        pm.register(Rotto(), name="rotto")
+        with self.assertRaises(RuntimeError):
+            pm.hook.dm_su_sessione_chiusa(esito={})
+
+    def test_hook_un_argomento_che_la_specifica_non_ha_e_rifiutato(self):
+        class Sbagliato:
+            @ig.hookimpl
+            def dm_registra(self, inesistente):
+                return None
+
+        pm = self._gestore()
+        with self.assertRaises(ig.pluggy.PluginValidationError):
+            pm.register(Sbagliato(), name="sbagliato")
+            pm.check_pending()
+
+
+class TestRiga(unittest.TestCase):
+    def test_il_comando_del_repo_esce_0(self):
+        self.assertEqual(dm.main(["integrazioni", "--check"]), 0)
+        self.assertEqual(dm.main(["integrazioni"]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -40,8 +40,8 @@ skill = []
 "stampa.etichette" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.condizioni" = { dati = ["sistemi/pf2e/dati/condizioni.toml"], nota = "Archives of Nethys, Conditions: solo i nomi; prova R-298" }
 "regole.modelli" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
-"regole.trappole" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
-"regole.veleni_malattie" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.trappole" = { dati = ["sistemi/pf2e/dati/trappole.toml"], nota = "Archives of Nethys, indice: 791 pericoli (111 di regola, 53 legacy; i 627 d'avventura solo come conto per fonte); solo nomi e numeri; R-320 lotto 3" }
+"regole.veleni_malattie" = { dati = ["sistemi/pf2e/dati/veleni_malattie.toml"], nota = "Archives of Nethys, indice: 45 malattie e 100 maledizioni in liste di regola e legacy, d'avventura solo il conto per fonte; i veleni sono oggetti e non entrano; R-320 lotto 3" }
 "regole.ambienti" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.archetipi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.tratti" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
@@ -49,4 +49,4 @@ skill = []
 "regole.epico" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.mitico" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.tabelle_gioco" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
-"regole.abilita_usi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.abilita_usi" = { dati = ["sistemi/pf2e/dati/abilita_usi.toml"], nota = "Archives of Nethys: 17 abilità di Player Core e 17 legacy di Core Rulebook con la caratteristica chiave, più il conto delle 16 d'avventura per fonte (Product Identity, senza nomi); generato da estrai_abilita_5x_pf2e.py; R-320 lotto 4" }

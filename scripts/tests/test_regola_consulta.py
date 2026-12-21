@@ -134,7 +134,7 @@ class TestComando(unittest.TestCase):
 
     def test_non_supportato_anche_per_i_sistemi_minimi(self):
         for s in ("dnd5e", "pf2e"):
-            rc, _, err = lancia("trappole", "--sistema", s)
+            rc, _, err = lancia("ambienti", "--sistema", s)
             self.assertEqual(rc, 3, s)
             self.assertIn("non supportat", err)
 

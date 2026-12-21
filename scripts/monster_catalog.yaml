@@ -107,13 +107,6 @@ monsters:
     role: melee-heavy
     environment: underdark
     source_file: "Bestiario/mostri/grimlock-ceremorfo-cr5.md"
-  - id: myconid-guard-guardia-2382a2
-    name: "Myconid Guard (guardia)"
-    cr: 5.0
-    faction: aberration
-    role: melee-heavy
-    environment: underdark
-    source_file: "Bestiario/mostri/myconid-guard-cr4.md"
   - id: stanza-celebromorfosi-fc73d2
     name: "Stanza Celebromorfosi"
     cr: 5.0
@@ -142,6 +135,13 @@ monsters:
     role: generalist
     environment: dungeon
     source_file: "04_tomba_di_Belkram/02_Celebromorfosi/stanza_celebromorfosi.md"
+  - id: myconid-guard-guardia-cc5921
+    name: "Myconid Guard (guardia)"
+    cr: 6.0
+    faction: aberration
+    role: melee-heavy
+    environment: underdark
+    source_file: "Bestiario/mostri/myconid-guard-cr6.md"
   - id: grell-necromante-bab2ee
     name: "Grell Necromante"
     cr: 7.0
