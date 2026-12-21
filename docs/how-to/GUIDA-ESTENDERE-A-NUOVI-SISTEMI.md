@@ -1,0 +1,71 @@
+# Guida: estendere il motore a un nuovo sistema (D&D 5.x, Pathfinder 2e)
+
+> Forma: **guida pratica** (Diátaxis). Parte dal punto in cui
+> [la guida ai sistemi](GUIDA-SISTEMI-DI-GIOCO.md) si ferma. Il formato del
+> plugin è nel [riferimento dei plugin](../reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md),
+> i dati già presenti per 3.5 e PF1e nel [riferimento dei dati delle regole](../reference/RIFERIMENTO-DATI-DELLE-REGOLE.md).
+> Le scelte di metodo: ADR-0111, ADR-0112, ADR-0121, ADR-0126.
+
+## 1 · Il limite di partenza
+
+Il catalogo ha 39 capacità e il motore è agnostico solo dentro la **famiglia d20**: BAB, gradi di abilità, tiri salvezza a tre voci, CA e GS sono ipotesi che 3.5 e PF1e condividono. Un sistema non d20 oggi vive solo come prova nei test (`scripts/tests/test_prova_non_d20.py`). D&D 5.x e Pathfinder 2e escono da quella famiglia in punti precisi, elencati sotto: prima di scrivere dati si decide quali capacità restano valide e quali richiedono codice nuovo.
+
+## 2 · Licenze: cosa si può leggere
+
+Verificate il 21/12/2026 con ricerca web; da riverificare alla fonte prima di usarle (ADR-0121).
+
+| Sistema | Testo | Licenza | Attenzione |
+|---|---|---|---|
+| D&D 5e (2014) | SRD 5.1 | CC-BY-4.0 | attribuzione obbligatoria |
+| D&D 5e (2024) | SRD 5.2.1 | CC-BY-4.0 | esclude il contenuto non incluso nell'SRD |
+| Pathfinder 2e prima del Remaster | Pathfinder Reference | meccaniche sotto OGL 1.0a | i nomi di prodotto non sono aperti |
+| Pathfinder 2e Remaster | regole Paizo | licenza ORC | la fonte da leggere (Archives of Nethys) non è stata verificata: andare alla licenza ufficiale |
+
+Per l'uscita dal repo vale il gate di `rumblingstone-edizione`.
+
+## 3 · Dove i due sistemi differiscono dal d20 di oggi
+
+**D&D 5.x**
+- Niente BAB né gradi: bonus di competenza per livello, competenza in abilità e tiri salvezza.
+- Vantaggio e svantaggio al posto dei modificatori che si sommano.
+- Incantesimi con slot e concentrazione; niente tabelle di incantatore per livello di classe come in 3.5.
+- GS (CR) esiste, ma l'incontro si misura con il budget di PE per livello.
+
+**Pathfinder 2e**
+- Rango di competenza (addestrato, esperto, maestro, leggendario) più il livello: sostituisce gradi e BAB.
+- Quattro gradi di successo (critico, successo, fallimento, fallimento critico).
+- Tre azioni e una reazione per round.
+- Incontri a budget di minacce, non a GS.
+
+## 4 · Mappa delle capacità
+
+Per ogni capacità del catalogo si sceglie un modo: `dati`, `codice`, `eredita` o `non_supportato`.
+
+| Gruppo | In 5.x e PF2e |
+|---|---|
+| Dati puri (`regole.condizioni`, `trappole`, `veleni_malattie`, `ambienti`, `tabelle_gioco`, `abilita_usi`, `domini`) | dati nuovi con lo stesso schema; nessun codice |
+| `regole.archetipi`, `tratti`, `mitico`, `epico` | `non_supportato` con motivo, finché il sistema non ha il concetto (PF2e ha archetipi e talenti di classe: dati nuovi) |
+| Creature e statblock (`statblocco.*`, `gs`, `incontri`) | `codice`: il calcolo dei punti ferita, della CA e del budget cambia |
+| Progressione (`classi`, `bab`, `tiri_salvezza`, `gradi`) | `codice`: competenza e rango non sono una tabella BAB |
+| Incantesimi | dati nuovi; `codice` per slot e concentrazione |
+| Verifica delle schede, cancelli | `codice` per le formule; i dati passano dai cancelli di ADR-0121 |
+
+Nel dubbio una capacità resta `non_supportato`: un lettore che risponde «questo sistema non lo ha» costa meno di un numero sbagliato.
+
+## 5 · Procedura
+
+1. **Misura prima.** Conta sulla fonte che cosa esiste (manuali, voci, tabelle) e tieni il conto: sarà il riscontro per conto.
+2. **Cartella del sistema.** `sistemi/<id>/sistema.toml` con la famiglia e le 39 capacità, ciascuna con il suo modo. Riparti da `sistemi/pf1e/sistema.toml`.
+3. **Un estrattore per capacità** in `plans/esperimenti/r292-<tema>/` (o il nodo nuovo): legge la fonte da una cache indicata da una variabile d'ambiente, scrive solo nomi e numeri con la marca della fonte, ha `--scrivi` e `--check`.
+4. **Un test per estrattore** con il riscontro per conto; senza cache il test si salta, con cache fallisce se il conto cambia.
+5. **Capacità nuove** (non nel catalogo): sei punti da toccare insieme: `sistemi/catalogo.toml`, il `sistema.toml` di ogni sistema, quello di prova in `scripts/tests/dati/prova-d20/sistema.toml`, la riga a cinque colonne nel §5 del riferimento dei plugin, e, se PF1e la dichiara `non_supportato`, il set `dichiarate` di `scripts/tests/test_sistemi_pf1e.py`.
+6. **Attivare** il sistema e far girare `python3 scripts/dm.py sistemi --check`.
+7. **Misura di usabilità.** `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` dice quali capacità hanno dati e nessun lettore.
+8. **Documenti.** Un ADR breve (contesto, decisione, conseguenze), la card del sistema, la riga in `plans/CHANGELOG.md` e la voce di memoria storica.
+
+## 6 · Errori già visti
+
+- Un numero «dell'SRD» scritto a memoria: con i mirror una prova ha trovato nove discrepanze vere.
+- Liste per nome su siti statici che ignorano `?page=N`: restituiscono sempre la prima pagina; si misura a livello di manuale.
+- Righe di sezione dentro le tabelle HTML lette come dati: servono una colonna «Gruppo» e il rilevamento del titolo.
+- Un test che confronta il file dell'audit riga per riga blocca le PR altrui: si confrontano soglie.

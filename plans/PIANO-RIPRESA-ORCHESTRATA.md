@@ -1974,6 +1974,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] il rimando dalle schede e dai moduli al comando è misurato · `python3 -m pytest -q scripts/tests/test_regola_rimandi.py`
     - [ ] un giocatore e un DM provano il comando al tavolo · `non verificabile: la prova sta a Jfs`
 
+- [ ] **R-298** Estendere il motore a nuovi sistemi: la guida per D&D 5.x e Pathfinder 2e e il riferimento dei dati delle regole di R-292
+  - Padre: R-292 · Canale: unstable · Resp: `autore-documenti` con `regolista` · Dip: R-292 · Dal: 2026-12-21 · Fonte: richiesta di Jfs del 20/12 (documentazione dettagliata e come espandere a D&D 5.x e Pathfinder 2e); via del coordinatore · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
+  - Chiusura: la guida `docs/how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md` dice dove 5.x e PF2e escono dalla famiglia d20, quali licenze valgono (da riverificare alla fonte), quale modo ha ognuna delle 39 capacità e la procedura in otto passi; `docs/reference/RIFERIMENTO-DATI-DELLE-REGOLE.md` elenca le dodici capacità `regole.*` con file, conteggi, estrattori, fonti e limiti. Entrambi sono nell'indice dei documenti.
+  - Misura: `validate_prosa.py --documenti` senza tic oltre soglia sui due file; `validate_docs.py` senza percorsi inesistenti.
+  - Criteri:
+    - [ ] i due documenti passano la misura della prosa · `python3 scripts/validate_prosa.py --documenti docs/how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md docs/reference/RIFERIMENTO-DATI-DELLE-REGOLE.md`
+    - [ ] nessun percorso inesistente nei documenti · `python3 scripts/validate_docs.py`
+    - [ ] una prova di D&D 5.x o PF2e al tavolo seguendo la guida · `non verificabile: la prova sta a Jfs`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.

@@ -6125,3 +6125,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** nome e forma del comando, che spetta a `integratore-dm`; come i moduli rimandano alle regole senza ripeterne il testo; il conto per nome del 3.5 col clone PCGen resta un lotto a parte.
 - **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md` · `plans/esperimenti/r292-audit-usabilita/AUDIT-USABILITA.md`
 - **Solo qui:** il numero MS è provvisorio fino al merge.
+
+### MS-0502 · 2026-12-21 · R-298: la guida per estendere il motore a nuovi sistemi
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-298
+- **Temi:** r-298 r-292 guida nuovi-sistemi dnd5e pathfinder2e licenze regole
+- **Origine:** richiesta di Jfs del 20/12: documentazione dettagliata del lavoro di R-292 e come espandere a D&D 5.x e Pathfinder 2e.
+- **Testo:** due documenti: la guida pratica per estendere il motore (limite della famiglia d20, differenze di 5.x e PF2e, mappa dei modi delle 39 capacità, procedura in otto passi, errori già visti) e il riferimento delle dodici capacità `regole.*` con file, conteggi, estrattori, fonti e limiti. Indicizzati in `docs/INDEX.md`; corretto «20 del catalogo» in 39 nella guida dei sistemi.
+- **Decisioni:** nel dubbio una capacità di un sistema nuovo resta `non_supportato` con il motivo. Le licenze (SRD 5.1 e 5.2.1 CC-BY-4.0; PF2e OGL e ORC) sono verificate solo da ricerca web del 21/12 e dichiarate da riverificare alla fonte; la fonte di PF2e non è stata verificata.
+- **Verifica:** `validate_prosa.py --documenti` e `validate_docs.py` passano.
+- **Questioni aperte:** nessun sistema non d20 è implementato: il motore resta della famiglia d20; il conto per nome del 3.5 col clone PCGen è un lotto a parte.
+- **Trovato nel repo:** `docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md` · `docs/reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md`
