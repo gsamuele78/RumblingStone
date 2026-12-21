@@ -583,3 +583,28 @@ effetto = "acqua ferma"
 cd_calma = 10
 cd_mossa = 15
 cd_tempesta = 20
+
+[[pericoli]]
+nome = "Slimes, Molds, and Fungi"
+effetto = "green slime"
+danno_cos = "1d6"
+per = "round"
+danno_legno_metallo = "2d6"
+
+[[pericoli]]
+nome = "Slimes, Molds, and Fungi"
+effetto = "yellow mold"
+raggio_piedi = 10
+ts = "fortitude"
+cd = 15
+danno_cos = "1d3"
+per = "round"
+round_di_fila = 5
+
+[[pericoli]]
+nome = "Slimes, Molds, and Fungi"
+effetto = "brown mold"
+raggio_piedi = 5
+danno = "3d6"
+tipo_danno = "nonlethal cold"
+raggio_freddo_piedi = 30
