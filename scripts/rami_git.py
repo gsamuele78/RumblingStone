@@ -13,25 +13,28 @@ neutral): non è una CI verde, è una CI che non è girata.
 import argparse, json, re, shutil, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # con -I la cartella dello script non è nel path
+from dmcore import gh as _gh  # noqa: E402
+
 # la riga «Nodo: R-nnn» da sola, nella forma di piano_ripresa.py (hook del push): il nodo che la PR prenota.
 # Solo id R-nnn: con un id_nodo_regex diverso nella sveglia questo campo resta vuoto.
 RE_NODO = re.compile(r"(?m)^[ \t]*Nodo:[ \t]*(R-\d+)[ \t]*\r?$")
 
 
 def gh(percorso):
-    r = subprocess.run(["gh", "api", percorso], capture_output=True, text=True)
-    if r.returncode:
-        raise SystemExit(f"gh api {percorso}: {r.stderr.strip()}")
-    return json.loads(r.stdout)
+    try:
+        return _gh.api(percorso)
+    except _gh.GhError as e:
+        raise SystemExit(f"gh api {percorso}: {e}")
 
 
 def gh_pagine(percorso):
     """Tutte le pagine di un elenco (`--paginate --slurp`): oltre i 100 elementi
-    una PR o un check rosso non deve sparire dal giro."""
-    r = subprocess.run(["gh", "api", "--paginate", "--slurp", percorso], capture_output=True, text=True)
-    if r.returncode:
-        raise SystemExit(f"gh api {percorso}: {r.stderr.strip()}")
-    return json.loads(r.stdout)
+    una PR o un check rosso non deve sparire dal giro. Restituisce l'elenco delle pagine."""
+    try:
+        return _gh.api_args(["--paginate", "--slurp", percorso])
+    except _gh.GhError as e:
+        raise SystemExit(f"gh api {percorso}: {e}")
 
 
 def ultimi_per_nome(runs):
