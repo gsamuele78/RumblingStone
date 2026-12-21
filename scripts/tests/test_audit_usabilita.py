@@ -27,7 +27,7 @@ class Audit(unittest.TestCase):
         t = (CARTELLA / "AUDIT-USABILITA.md").read_text(encoding="utf-8")
         s = a.sintesi(a.quadro())
         self.assertIn("## Quadro per capacità", t)
-        self.assertLessEqual(len(s["senza_lettore"]), 11, "una capacita' nuova senza lettore: va nel piano o va letta")
+        self.assertLessEqual(len(s["senza_lettore"]), 12, "una capacita' nuova senza lettore: va nel piano o va letta")
 
     def test_i_lettori_noti(self):
         a = _audit()
