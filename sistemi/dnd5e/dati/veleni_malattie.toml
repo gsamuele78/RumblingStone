@@ -83,6 +83,8 @@ ts = "constitution"
 danni = "1d6"
 tipo_danni = "poison"
 meta_danni_se_riesce = false
+ogni_ore = 24
+danni_successivi = "1d6"
 
 [[veleni]]
 nome = "Purple Worm Poison"
