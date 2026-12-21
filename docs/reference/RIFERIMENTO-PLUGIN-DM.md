@@ -90,3 +90,27 @@ non scrivere `doctor`, `plugin`, `regola`, `registro` e `sistemi`.
 - **Non si vede**: una scrittura fuori dal repo, un file che git ignora, un modo del comando che il test
   non lancia, e una scrittura che lascia il file uguale. Per questo la prova gira
   solo sui comandi dichiarati `False` e con gli argomenti che il test sceglie.
+
+## Le interfacce generate dal registro (R-315)
+
+Il server MCP, il contratto dell'API REST e la riga di comando nascono dal
+registro dei comandi, e nessuno li scrive a mano.
+
+| Interfaccia | Da dove nasce | Dove sta |
+|---|---|---|
+| MCP | `interfacce.catalogo_mcp(registro)`: un descrittore per voce esponibile | `mcp_server.py`, `tools/list` |
+| REST | `interfacce.openapi(registro)`: una rotta `POST /v1/tool/<nome>` per voce esponibile, OpenAPI 3.1 | `docs/tools/openapi.json` |
+| Riga di comando | il parser di `dm.py` (`costruisci_parser()`), letto dal registro | `dm.py <sottocomando>` |
+
+`python3 scripts/dm.py registro --check-interfacce` esce 1 se le tre cose non
+coincidono più con il registro; `--emit-openapi` riscrive `openapi.json` e va
+rilanciato quando cambia il manifest o il registro (`tools_manifest.py --emit-all`
+non lo rigenera), e non parte con `--sola-lettura`. Il server REST non c'è
+ancora: R-237 lo scriverà leggendo `openapi.json`, e il contratto è verificato
+ma non servito. Il controllo confronta il catalogo MCP col solo nucleo del
+manifest; i sottocomandi li confronta col parser da cui il registro nasce.
+
+Aggiungere un comando è aggiungere una voce al registro: compare nel catalogo
+MCP e in `openapi.json` senza altro codice (prova: `test_interfacce.py -k voce_nuova`).
+La voce di un tool porta `nome_mcp`, `descrizione` e `annotazioni`: MCP e REST le leggono da lì.
+Le voci che arrivano dai plugin compariranno quando R-236 caricherà i plugin.

@@ -32,7 +32,7 @@ MANIFEST = ROOT / "scripts" / "tools.manifest.json"
 
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
-from tools_manifest import mcp_eseguibile, mcp_key  # noqa: E402  (le regole, condivise)
+from tools_manifest import mcp_eseguibile, mcp_key, mcp_nome  # noqa: E402  (le regole, condivise)
 
 VERSIONE_BUSTA = 1
 TIMEOUT = 120          # S-6
@@ -49,7 +49,7 @@ def carica(manifest: Path = MANIFEST) -> dict[str, dict]:
     for t in dati["tools"]:
         if not mcp_eseguibile(t):
             continue
-        fuori[t["id"].replace("/", "_").replace("-", "_")] = t
+        fuori[mcp_nome(t["id"])] = t
     return fuori
 
 

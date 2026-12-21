@@ -29,6 +29,7 @@ Contratto macchina e vista umana — **generati** dal manifest, sempre allineati
 | [`docs/tools/README.md`](tools/README.md) | **Registro dei tool** categorizzato (A–J), leggibile — generato |
 | [`docs/tools/registry.json`](tools/registry.json) | Registro **machine-readable** per orchestratori/altri tool |
 | [`docs/tools/mcp-tools.json`](tools/mcp-tools.json) | Vista in stile **MCP tool-definitions** |
+| [`docs/tools/openapi.json`](tools/openapi.json) | Contratto **OpenAPI 3.1** generato dal registro (R-315); lo scrive `dm.py registro --emit-openapi` |
 | [`scripts/tools.manifest.json`](../scripts/tools.manifest.json) | **Fonte di verità** dei contratti per-tool |
 | [`scripts/schemas/tool_manifest.schema.json`](../scripts/schemas/tool_manifest.schema.json) | JSON Schema del manifest |
 | [`scripts/README-automation.md`](../scripts/README-automation.md) | Guida discorsiva al toolkit DM + CLI `dm.py` |
@@ -50,6 +51,7 @@ Contratto macchina e vista umana — **generati** dal manifest, sempre allineati
 | [`scripts/dmcore/registro.py`](../scripts/dmcore/registro.py) | Il registro unico dei comandi (R-311, ADR-0193): una voce per ogni tool del manifest e per ogni comando di `dm.py`, con schema di ingresso e di uscita e `scrive`; `dm.py registro --json` lo stampa, `--check` lo confronta con manifest e parser |
 | [`scripts/dmcore/plugin_manifest.py`](../scripts/dmcore/plugin_manifest.py) | Legge `plugin.toml`, lo confronta con `scripts/schemas/plugin.schema.json` e dice per ogni difetto file e riga (esempio in `plugin-esempio/`, schema in `scripts/schemas/plugin.schema.json`); `dm.py plugin --schema` e `--check CARTELLA` (R-312) |
 | [`scripts/dmcore/permessi.py`](../scripts/dmcore/permessi.py) | I permessi di scrittura di `dm.py` (R-314, ADR-0193): la tabella `SCRIVE_COMANDI` dichiara per ogni sottocomando se scrive, `dm.py --sola-lettura` rifiuta quelli che scrivono o non dichiarano, e gli attrezzi della prova confrontano i file toccati con la dichiarazione |
+| [`scripts/dmcore/interfacce.py`](../scripts/dmcore/interfacce.py) | Genera dal registro il catalogo MCP e il contratto OpenAPI 3.1 (`docs/tools/openapi.json`) e controlla che coincidano con registro, manifest e sottocomandi di `dm.py` (R-315, ADR-0193) |
 | [`scripts/validate_specchietti.py`](../scripts/validate_specchietti.py) | Cancello della CI sugli specchietti lato giocatore degli artefatti dei PG (formato, azioni, copertura; R-172) |
 | [`scripts/catena_agenti.py`](../scripts/catena_agenti.py) | La catena degli agenti per una richiesta mista: `segnali(prompt, percorsi)` e `componi(segnali)` a strati, regole come dati; il contesto dell'hook la mostra quando la catena ha più di due agenti (ADR-0175) |
 | [`scripts/raccogli_casi_agenti.py`](../scripts/raccogli_casi_agenti.py) | Raccolta settimanale dei casi per il set d'oro degli agenti: propone i messaggi esportati dalla routine, li passa a un annotatore cieco per la consigliata delle card, porta nel set i casi confermati da Jfs e rimette il tetto (ADR-0154, M2-bis) |

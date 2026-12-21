@@ -50,7 +50,7 @@ SCRIVE_COMANDI: dict[str, tuple[bool, str]] = {
     "recap": (True, "scrive il recap di sessione"),
     "regola": (False, "consulta i dati dei sistemi in sola lettura"),
     "regole": (True, "gli estrattori riscrivono i dati dei plugin di sistema"),
-    "registro": (False, "stampa e verifica il registro"),
+    "registro": (False, "stampa e verifica il registro; --emit-openapi è rifiutato in sola lettura da dm.py"),
     "session": (True, "chiude la sessione e scrive canone"),
     "sistemi": (False, "elenca e controlla i sistemi di gioco"),
     "skills": (True, "ricostruisce e sincronizza le skill"),
