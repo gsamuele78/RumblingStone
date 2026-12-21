@@ -6386,3 +6386,43 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il registro si deriva, non si scrive a mano, finché i plugin non hanno il loro `plugin.toml` (R-312); un comando senza `scrive` dichiarato è un avviso e non un errore, perché i permessi li chiude R-314; lo schema di uscita dei tool è la busta versione 1 di R-235.
 - **Verifica:** `dm.py registro --check` esce 0; 18 test in `test_registro.py` (3 ostili: voce doppia, senza schema, `scrive` non booleano); banco `cattura_uscite_tool.py` «uguali», con `dm` cambiato dopo la foto e dichiarato; copertura di `registro.py` 96%.
 - **Questioni aperte:** i 23 comandi di `dm.py` restano con `scrive` ignoto fino a R-314; gli schemi dei comandi vengono da argparse e descrivono i tipi semplici, non i vincoli fra argomenti.
+
+### MS-0521 · 2026-12-21 · R-320: l'estrattore delle condizioni PF2e non scrive liste monche
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 pf2e condizioni estrattore archives of nethys fonti attese codex
+- **Origine:** rilievo P2 di Codex sulla #1010: se l'indice di Archives of Nethys perde o rinomina «Core Rulebook» o la fonte d'avventura, la guardia sulle sole fonti nuove passava e `--scrivi` sovrascriveva i dati con una lista legacy vuota o un conto mancante. Numero provvisorio, si rinumera al merge.
+- **Testo:** `nomi_pf2e` ora pretende tutte le fonti attese (Player Core, Core Rulebook, Kingmaker Adventure Path) e si ferma con un messaggio che nomina quella che manca; accetta un elenco di voci, così si prova senza rete. Il test copre la tolta di ciascun gruppo e una fonte mai vista.
+- **Decisioni:** la correzione è una PR a parte, piccola, perché la #1010 aveva già la conferma della testa; Jfs (21/12 17:10) ha chiesto «una PR piccola» per il problema segnalato.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py` (4 passati); `RS_PROVA_CACHE=<cartella> python3 plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py --check` (esce 0).
+- **Questioni aperte:** la PR dipende dalla #1010 finché non entra.
+- **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `scripts/tests/test_prova_nuovi_sistemi.py`
+
+### MS-0522 · 2026-12-21 · R-320 lotto 2: i veleni di 5e dall'SRD 5.2.1, le abilità no
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-320
+- **Temi:** r-320 dnd5e veleni srd 5.2.1 dnd5eapi cc-by abilita lessico
+- **Origine:** il lotto 2 previsto era «abilità e veleni» per 5.x; si sono rivelate due cose diverse. Numero provvisorio, si rinumera al merge.
+- **Testo:** `sistemi/dnd5e/dati/veleni_malattie.toml` ha i 14 veleni dell'API `2024/poisons` (SRD 5.2.1, CC-BY-4.0): nome, via (ingerito, inalato, a contatto, ferita), prezzo in monete d'oro, CD e tiro salvezza (tutti Costituzione) e, dove il testo li dà, danni e tipo (dadi fra parentesi), `meta_danni_se_riesce` (la riuscita li dimezza) e durata dello stato avvelenato (`durata`, `unita_durata`: 8 veleni su 14 hanno la durata, 7 i danni). Nessuna descrizione. L'API 2014 (SRD 5.1) non ha veleni, quindi la capacità è dell'SRD 5.2.1; le malattie non sono voci dell'SRD. Estrattore `--scrivi`/`--check`: con `RS_5X_CACHE` dichiarata non va in rete (manca un file, errore), e se l'API cambia forma (campo assente, prezzo non numerico, elenco senza `results`) si ferma con un messaggio. Audit a quattro sistemi: `dnd5e` da 1 a 2 capacità con dati su 40.
+- **Decisioni:** le abilità di 5.x non entrano come `lessico.abilita`: in 3.5 e in PF1e quella capacità è il lessico italiano dei termini ufficiali (ADR-0110) che `validate_prosa` e `domande_developer` leggono; un elenco inglese di 18 nomi la falserebbe. Entreranno con i nomi italiani del lessico, o con una capacità propria se Jfs la vuole.
+- **Decisioni (attribuzione):** il regolista ha visto che la frase che CC-BY-4.0 richiede non stava nel repo; è in `LICENSES.md`, sottosezione «L'SRD 5.2.1 di D&D 5e sta sotto CC-BY-4.0», e il file dei dati rimanda lì. Wizards chiede di non aggiungere altri riferimenti a suo nome.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py scripts/tests/test_audit_usabilita.py scripts/tests/test_prova_non_d20.py` (60 passati, col nuovo test dell'estrattore: `veleno()` su un testo con CD, dadi e durata, e due record che devono fermarsi, senza prezzo e con prezzo storto); `RS_5X_CACHE=<cartella> python3 plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
+- **Questioni aperte:** le abilità di 5.x e PF2e; i pericoli e le afflizioni di PF2e (lotto 3); la prova al tavolo.
+- **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`
+### MS-0523 · 2026-12-21 · R-319 lotto 2: un talento con nome italiano abbinato alla fonte, tre no
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-319
+- **Temi:** r-319 talenti nomi italiani lessico mephit critico poderoso verifica scheda
+- **Origine:** scelta di Jfs del 21/12 su card: abbinare i quattro talenti con nome italiano al nome inglese solo se la fonte italiana ufficiale lo conferma. Numero provvisorio, si rinumera al merge.
+- **Testo:** il lessico del Mephit (`scripts/lessico_it_35.tsv`) traduce Power Critical con «Critico Poderoso». La scheda dell'hobgoblin veterano scriveva «Critico Potente»: rinominata, e la scheda ora ha 0 violazioni e 0 righe non verificabili. Gli altri tre nomi (Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) non erano in nessuna fonte che il thread raggiungeva; Jfs ha dato gli abbinamenti il 21/12 (Shield Specialization, Player's Handbook II; Strong Soul e Initiate of Nature, Player's Guide to Faerûn) e sono entrati nel lessico con abbinamento «dm». Misura: le righe «nome» non verificabili passano da 4 a 0, ma ne compaiono 4 sui prerequisiti in formato PCGen (PRECLASS, PREDEITY, PREMULT) che il lettore non valuta: il totale resta 95, violazioni 0.
+- **Decisioni:** nessun abbinamento a memoria: i tre nomi entrano solo con la fonte dichiarata da Jfs. Il lessico dice che ogni inglese è un titolo dell'SRD: queste tre righe sono talenti di manuali, marcate «dm» (fonte unica, non incrociata).
+- **Verifica:** `python3 scripts/verifica_scheda.py Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md` (0 violazioni, 0 non verificabili); `python3 scripts/validate_bestiario.py` (194 statblock validi); `python3 scripts/impronta_creature.py --scrivi`.
+- **Limiti dichiarati:** (1) prerequisiti PCGen di Strong Soul e Initiate of Nature non valutati: la scheda di Avarthel dichiara Druido 9 e Silvanus, il lettore non lo dimostra. (2) Pagina non nota per Strong Soul e Initiate of Nature (realmshelps e Mephit danno il manuale, Player's Guide to Faerûn, senza pagina): resta da dare. (3) Shield Specialization chiede Shield Proficiency: Bothor Malvur è Fighter 6, e il Fighter sa usare tutti gli scudi (SRD 3.5, Fighter, Weapon and Armor Proficiency), quindi il prerequisito è dato dalla classe e non serve il talento in elenco (verificato sull'SRD, d20srd.org, classes/fighter).
+- **Questioni aperte:** il lettore non valuta i prerequisiti PCGen di Strong Soul e Initiate of Nature (livello da chierico o druido 5, divinità): un lavoro a sé per ridurre il totale. Il +4 alla conferma di Power Critical non è scritto nella scheda dell'hobgoblin.
+- **Trovato nel repo:** `Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md` · `scripts/lessico_it_35.tsv` · `scripts/tests/fixtures/impronta-creature.json`

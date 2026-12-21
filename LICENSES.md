@@ -68,6 +68,20 @@ Le fonti OGC sono **due**, e per un po' questo file ne dichiarava una sola:
 > [`docs/how-to/GUIDA-CONDIVISIONE-IP.md`](docs/how-to/GUIDA-CONDIVISIONE-IP.md) §7.
 > Il file c'è perché quel cancello si possa **passare**, invece che solo citare.
 
+#### L'SRD 5.2.1 di D&D 5e sta sotto CC-BY-4.0, con una frase da riportare
+
+I dati del plugin `dnd5e` (`sistemi/dnd5e/dati/`) vengono dall'SRD 5.2.1, che Wizards of the
+Coast rilascia sotto **Creative Commons Attribution 4.0 International** (letto dal PDF dell'SRD,
+pagina «Legal Information», il 21/12/2026). La licenza chiede questa attribuzione, e Wizards
+chiede di non aggiungerne altre a suo nome:
+
+> This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the
+> Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative
+> Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Chi fa uscire dal repo dati o testi dell'SRD 5.2.1 porta con sé la frase. Si può scrivere
+«compatibile con la quinta edizione» (o «5E compatible»), senza altri riferimenti a Wizards.
+
 ### 2. I marchi altrui non si licenziano perché si nominano
 
 *Dungeons & Dragons*, *Forgotten Realms*, i nomi di divinità e luoghi dei Reami e
