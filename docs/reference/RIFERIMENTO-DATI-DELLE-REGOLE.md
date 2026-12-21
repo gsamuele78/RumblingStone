@@ -31,7 +31,7 @@
 | `regole.mitico` | non supportato | `incantesimi_mitici.toml` (276) | stesso |
 | `regole.tabelle_gioco` | `regole_gioco.toml` (25 tabelle) | 24 tabelle | `r292-regole-gioco` |
 | `regole.abilita_usi` | 36 abilità, 40 tabelle | 26 abilità, 33 tabelle | `r292-abilita-usi` |
-| `creature.png_livelli` | non supportato | `png_livelli.toml` (655, 575 con classi) | `r292-png-livelli` |
+| `creature.png_livelli` | non supportato | `png_livelli.toml` (655, 596 con classi) | `r292-png-livelli` |
 
 I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabilita.py`.
 
