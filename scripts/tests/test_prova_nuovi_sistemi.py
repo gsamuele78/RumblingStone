@@ -18,17 +18,54 @@ CAT = set(tomllib.loads((ROOT / "sistemi" / "catalogo.toml").read_text(encoding=
 
 
 class TestProvaNuoviSistemi(unittest.TestCase):
-    def prova(self, sid, minimo):
+    def prova(self, sid, minimo, con_dati_attesi=("regole.condizioni",)):
         s = tomllib.loads((ROOT / "sistemi" / sid / "sistema.toml").read_text(encoding="utf-8"))
         self.assertEqual(set(s["capacita"]), CAT)
         con_dati = [c for c, v in s["capacita"].items() if "dati" in v]
-        self.assertEqual(con_dati, ["regole.condizioni"])
+        self.assertEqual(con_dati, sorted(con_dati_attesi))
         d = tomllib.loads((ROOT / "sistemi" / sid / "dati" / "condizioni.toml").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(d["condizioni"]), minimo)
         self.assertEqual(len(d["condizioni"]), len(set(d["condizioni"])))
 
     def test_dnd5e(self):
-        self.prova("dnd5e", 15)
+        self.prova("dnd5e", 15, ("regole.condizioni", "regole.veleni_malattie"))
+
+    def test_5e_veleni(self):
+        """R-320 lotto 2: i 14 veleni dell'SRD 5.2.1, con CD e tiro salvezza su tutti; nessuna descrizione."""
+        d = tomllib.loads((ROOT / "sistemi" / "dnd5e" / "dati" / "veleni_malattie.toml").read_text(encoding="utf-8"))
+        self.assertEqual(set(d), {"veleni"})
+        v = d["veleni"]
+        self.assertEqual(len(v), 14)
+        self.assertEqual(len({x["nome"] for x in v}), 14)
+        for x in v:
+            self.assertIn(x["via"], {"ingested", "inhaled", "contact", "injury"}, x["nome"])
+            self.assertGreater(x["prezzo_mo"], 0, x["nome"])
+            self.assertIn("cd", x, x["nome"])
+            self.assertEqual(x["ts"], "constitution", x["nome"])
+            self.assertFalse({"descrizione", "description", "testo"} & set(x), x["nome"])
+        # Burnt Othur Fumes: 3d6 al primo tiro fallito, 1d6 a ogni tiro fallito successivo
+        othur = next(x for x in v if x["nome"] == "Burnt Othur Fumes")
+        self.assertEqual((othur["danni"], othur["danni_successivi"]), ("3d6", "1d6"))
+        self.assertEqual([x["nome"] for x in v if "danni_successivi" in x], ["Burnt Othur Fumes"])
+
+    def test_estrattore_veleni_5e_legge_il_testo_e_rifiuta_un_api_cambiata(self):
+        """Il lotto 2 estrae CD, dadi e durata dal testo; se l'API cambia forma si ferma, non scrive a metà."""
+        spec = importlib.util.spec_from_file_location(
+            "estrai_veleni_5x", ROOT / "plans" / "esperimenti" / "r320-5x-veleni" / "estrai_veleni_5x.py")
+        if spec is None or not Path(spec.origin).exists():
+            self.skipTest("esperimento archiviato")
+        v = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(v)
+        r = v.veleno({"name": "Prova", "type": "injury", "cost": 150, "description":
+                      "A creature makes a DC 13 Constitution saving throw, taking 6 (1d12) Poison damage on a failed save or half as much damage "
+                      "on a successful one, and has the Poisoned condition for 2 hours."})
+        self.assertEqual(r, {"nome": "Prova", "via": "injury", "prezzo_mo": 150, "cd": 13, "ts": "constitution",
+                             "danni": "1d12", "tipo_danni": "poison", "meta_danni_se_riesce": True,
+                             "durata": "2", "unita_durata": "hour"})
+        with self.assertRaises(SystemExit):
+            v.veleno({"name": "Senza prezzo", "type": "injury", "description": "x"})
+        with self.assertRaises(SystemExit):
+            v.veleno({"name": "Prezzo storto", "type": "injury", "cost": "150", "description": "x"})
 
     def test_estrattore_pf2e_rifiuta_un_indice_che_perde_un_gruppo_atteso(self):
         """Rilievo di Codex (P2) sulla #1010: senza Core Rulebook o senza la fonte d'avventura `--scrivi` non scrive liste monche."""

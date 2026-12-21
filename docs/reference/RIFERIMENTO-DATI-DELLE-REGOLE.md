@@ -35,10 +35,13 @@
 
 I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabilita.py`.
 
+`dnd5e` ha `regole.veleni_malattie` con i 14 veleni dell'SRD 5.2.1: nome, via, prezzo, CD, tiro salvezza e, dove il testo li dà, danni come dadi, se la riuscita li dimezza e durata. Nessuna malattia. Estrattore `r320-5x-veleni` (R-320, lotto 2).
+
 ## Fonti e licenza
 
 - 3.5: SRD d20 (OGL 1.0a), letto dalla copia in Markdown `olimot/srd-v3.5-md` fissata a un commit; per il 3.5 oltre l'SRD, solo conti per manuale (`r292-oltre-srd`), nessun dato di gioco.
 - PF1e: Pathfinder Reference Document (OGL 1.0a), letto dal database `devonjones/PSRD-Data` fissato a un commit.
+- 5e: SRD 5.2.1 (CC-BY-4.0), letto dall'API dnd5eapi.co; la frase di attribuzione sta in `LICENSES.md`.
 - Prima di dichiarare un numero «dell'SRD» lo si misura sulla fonte (ADR-0121).
 
 ## Limiti noti
