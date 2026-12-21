@@ -5,7 +5,7 @@ Uso: conta_per_nome.py LISTE_DIR [--scrivi|--check]
   LISTE_DIR  le pagine delle liste di dnd.arkalseif.info, una per pagina: feats.N.html, spells.N.html,
              classes.N.html, monsters.N.html, dove N e' il numero di pagina. La pagina N si legge con
              https://dnd.arkalseif.info/<lista>/index.html%3Fpage=N (la forma `?page=N` rende sempre la
-             prima: il lotto 18 ha corretto cosi' il lotto 11). Il numero di pagine e' il piu' alto
+             prima: il lotto 18 ha corretto cosi' il lotto 11). La pagina 1 si legge con `index.html` (`%3Fpage=1` rende una pagina d'errore). Il numero di pagine e' il piu' alto
              link `page=` della prima pagina (feats 182, spells 255, classes 52, monsters 3 il 21/12/2026: la lista dei mostri del sito e' corta,
              una cinquantina di voci, perche' D&D Tools ne ha trascritti pochi).
 
@@ -13,7 +13,7 @@ Che cosa misura. Per ogni voce delle liste che appartiene a un'edizione 3.5 (cor
 eberron, forgotten realms, dragonlance, adventures: le edizioni 3.0 e Oriental Adventures si
 scartano) dice se il suo nome, normalizzato, e' fra i nomi dei dati del repo. Il conto e' per nome e per
 edizione, e per manuale; nessun nome di regola dell'indice e' copiato nel repo, solo conti e titoli dei
-manuali. Un nome presente in piu' manuali conta una volta per manuale. Il confronto non guarda il testo:
+manuali. Un nome presente in piu' manuali conta una volta per manuale. Il confronto non guarda il testo; i mostri si confrontano solo con le creature base del repo (`creature_base` e `creature_base_dndtools`), che non sono una fonte completa; le classi core mancanti includono le undici «Epic ...» della DMG:
 dice se il nome c'e', non se i numeri sono giusti.
 """
 from __future__ import annotations
@@ -82,6 +82,8 @@ def voci(cartella: Path, lista: str):
             # il link del manuale ha un segmento in piu' di quello dell'edizione: rulebooks/<ed>/<manuale>/...
             libro = [(m.group(1), html.unescape(m.group(2)).strip()) for c in celle[1:]
                      for m in re.finditer(r'href="[^"]*rulebooks/([^/"]+)/[^/"]+/[^"]*"[^>]*>([^<]*)', c)]
+            if len(libro) > 1:
+                raise SystemExit(f"la riga «{nome}» della pagina {p} di {lista} ha {len(libro)} link di manuale: il formato e' cambiato")
             if nome and libro:
                 righe.append((nome, libro[0][0], libro[0][1]))
         if not righe:

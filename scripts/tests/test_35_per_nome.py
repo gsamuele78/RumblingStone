@@ -33,6 +33,11 @@ class ConPerNome(unittest.TestCase):
             self.assertGreater(totale, 40 if lista == "mostri" else 700, lista)
             self.assertLessEqual(dentro, totale, lista)
         self.assertGreater(sum(v["voci"] for k, v in d.items() if k.startswith("talenti.")), 2500)
+        # il conto per edizione e' la somma di quello per manuale
+        for lista in ("talenti", "incantesimi", "classi", "mostri"):
+            for ed in {k.split(".", 1)[1] for k in d if k.startswith(lista + ".")}:
+                voci = sum(v[0] for k, v in d[lista + "_per_manuale"].items() if k.startswith(ed + "|"))
+                self.assertEqual(voci, d[f"{lista}.{ed}"]["voci"], f"{lista} {ed}")
 
     def test_pagine_sintetiche_edizioni_30_scartate(self):
         c = _conta()
@@ -98,6 +103,15 @@ class ConPerNome(unittest.TestCase):
         self.assertIn("powerattack", n["talenti"])
         self.assertIn("fireball", n["incantesimi"])
         self.assertIn("fighter", n["classi"])
+
+    def test_riga_con_due_link_di_manuale_ferma_la_misura(self):
+        c = _conta()
+        riga = ('<tr><td><a href="x--1/y--2/index.html">A</a></td><td>d</td>'
+                '<td><a href="../rulebooks/core-35--1/b--3/index.html">B</a><a href="../rulebooks/core-35--1/c--4/index.html">C</a></td></tr>')
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "feats.1.html").write_text(riga, encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                list(c.voci(Path(t), "feats"))
 
     def test_misura_toml_e_quello_che_la_misura_produce(self):
         cartella = os.environ.get("RS_ARK_LISTE")
