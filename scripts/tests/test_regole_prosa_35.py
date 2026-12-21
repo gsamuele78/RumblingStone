@@ -30,7 +30,7 @@ class Regole(unittest.TestCase):
         for atteso in ("Aid Another", "Bull Rush", "Charge", "Disarm", "Feint", "Grapple", "Overrun", "Sunder", "Trip"):
             self.assertIn(atteso, nomi)
 
-    def test_valori_noti_verificati_sul_testo(self):
+    def test_valori_attesi_nel_toml_letti_a_mano_sul_testo(self):
         per_nome = {a["nome"]: a for a in _dati()["attacchi_speciali"]}
         self.assertEqual(per_nome["Aid Another"]["azione"], "standard")
         self.assertEqual(per_nome["Aid Another"]["modificatori"], ["+2", "+2"])
@@ -40,7 +40,7 @@ class Regole(unittest.TestCase):
         self.assertEqual(per_nome["Feint"]["azione"], "standard")
         self.assertTrue(per_nome["Bull Rush"]["testo_cita_aoo"])
 
-    def test_portate_standard(self):
+    def test_portate_attese_nel_toml(self):
         p = _dati()["portate"]
         self.assertEqual((p["close"]["base_piedi"], p["close"]["piedi_per_incremento"], p["close"]["livelli_per_incremento"]), (25, 5, 2))
         self.assertEqual((p["medium"]["base_piedi"], p["medium"]["piedi_per_incremento"]), (100, 10))

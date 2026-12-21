@@ -1,6 +1,9 @@
 # sistemi/dnd35/dati/regole_prosa.toml — generato da plans/esperimenti/r292-regole-prosa/estrai_regole_prosa_35.py
 # da SRD 3.5, olimot/srd-v3.5-md@c7f30a0c (Open Game Content, OGL 1.0a). Non si corregge a mano.
-# Solo nomi e numeri: tipo di azione, attacco di opportunità e modificatori citati dal testo (R-292, lotto 20).
+# Solo nomi e numeri: tipo d'azione, attacco di opportunità e modificatori citati dal testo (R-292, lotto 20).
+# `modificatori` sono le menzioni numeriche in ordine, non regole distinte: lo stesso valore può comparire due volte.
+# `testo_cita_aoo` è la presenza della frase affermativa nel testo, non un giudizio sulla regola.
+# `durate` e `bersagli` sono le etichette in grassetto delle sezioni Duration e Aiming a Spell, non tipi in senso stretto.
 
 [[attacchi_speciali]]
 nome = "Aid Another"

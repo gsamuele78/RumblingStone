@@ -5,7 +5,7 @@ Uso: estrai_regole_prosa_35.py SRD35_DIR [--scrivi] [--check]
   SRD35_DIR  la cache di olimot/srd-v3.5-md (basic-rules-and-legal/combat-ii-...md e spells/magic-overview.md)
 
 Il tipo d'azione si legge solo nel primo capoverso della sezione e resta vuoto se quel capoverso non lo dice
-(Disarm, Grapple). Dal capitolo «Special Attacks» di Combat II, per ognuno dei 13 attacchi speciali (i 12 della tabella
+(Disarm, Grapple e altri). Dal capitolo «Special Attacks» di Combat II, per ognuno dei 13 attacchi speciali (i 12 della tabella
 del capitolo più Mounted Combat): il tipo di azione, se il testo dice che l'attacco provoca un attacco di opportunità (`testo_cita_aoo`: è la presenza della frase nel testo, non un giudizio sulla regola) e i
 modificatori numerici che il testo cita, nell'ordine. Dal «Magic Overview»: le tre portate standard con
 base e incremento per livello, i tipi di durata, i tipi di bersaglio e i tempi di lancio. Nessuna frase
@@ -101,7 +101,10 @@ def _j(s) -> str:
 def testo(d: dict) -> str:
     r = ["# sistemi/dnd35/dati/regole_prosa.toml — generato da plans/esperimenti/r292-regole-prosa/estrai_regole_prosa_35.py",
          f"# da SRD 3.5, {SRD} (Open Game Content, OGL 1.0a). Non si corregge a mano.",
-         "# Solo nomi e numeri: tipo di azione, attacco di opportunità e modificatori citati dal testo (R-292, lotto 20).", ""]
+         "# Solo nomi e numeri: tipo d'azione, attacco di opportunità e modificatori citati dal testo (R-292, lotto 20).",
+         "# `modificatori` sono le menzioni numeriche in ordine, non regole distinte: lo stesso valore può comparire due volte.",
+         "# `testo_cita_aoo` è la presenza della frase affermativa nel testo, non un giudizio sulla regola.",
+         "# `durate` e `bersagli` sono le etichette in grassetto delle sezioni Duration e Aiming a Spell, non tipi in senso stretto.", ""]
     for a in d["attacchi"]:
         r += ["[[attacchi_speciali]]", f"nome = {_j(a['nome'])}", f"azione = {_j(a['azione'])}",
               f"testo_cita_aoo = {str(a['testo_cita_aoo']).lower()}", f"modificatori = {_j(a['modificatori'])}", ""]
