@@ -41,6 +41,7 @@ skill = ["pathfinder-1e-srd"]
 "regole.epico" = { non_supportato = "il livello epico è del 3.5: il PF1e ha il mitico, in regole.mitico" }
 "regole.mitico" = { dati = ["sistemi/pf1e/dati/incantesimi_mitici.toml"], nota = "PRD PF1e, mythic_spell_details di Mythic Adventures (276 versioni mitiche); generato da estrai_mitico_epico.py; R-292 lotto 8" }
 "regole.tabelle_gioco" = { dati = ["sistemi/pf1e/dati/regole_gioco.toml"], nota = "PRD PF1e, Core Rulebook, Combat, Magic e Additional Rules (24 tabelle); generato da estrai_regole_gioco.py; R-292 lotto 9" }
+"regole.abilita_usi" = { dati = ["sistemi/pf1e/dati/abilita_usi.toml"], nota = "PRD PF1e, Core Rulebook (26 abilità, 33 tabelle); generato da estrai_abilita_usi.py; R-292 lotto 10" }
 "fonti.regole" = { dati = ["sistemi/pf1e/dati/fonti.toml"], nota = "F1 di ADR-0112: repo, commit, licenza e sha256 delle fonti scaricate; li legge riscontro_srd.py" }
 "pe.soglie" = { dati = ["sistemi/pf1e/dati/pe.toml"], nota = "tre tracce; la scelta è opzioni.pf1e.traccia_pe" }
 "tesoro.per_livello" = { dati = ["sistemi/pf1e/dati/tesoro.toml"], nota = "mo per incontro per APL a tre velocità; la scelta è opzioni.pf1e.velocita_tesoro" }

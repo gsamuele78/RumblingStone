@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 10: abilità (36 per il 3.5, 26 per PF1e) con caratteristica chiave,… | 🟡 Lotto 10 di 14: restano le regole in prosa, i PNG con livelli di classe e i domini 3.5; seguono i lotti 11-14. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 9: tabelle di combattimento, magia ed esplorazione (25 per il 3.5,… | 🟡 Lotto 9 di 14: restano le regole in prosa di combattimento e magia, i PNG con livelli di classe e i domini 3.5; seguono i lotti 10-14. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 8: il livello epico del 3.5 (46 incantesimi, 24 semi, 15 classi) e… | 🟡 Lotto 8 di 8: restano i PNG con livelli di classe e i domini 3.5; seguono i lotti 9-14. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 7: archetipi (323), tratti (298) e domini (112) di PF1e come nomi e… | 🟡 Lotto 7 di 8: restano i PNG con livelli di classe, mitico ed epico e i domini 3.5. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 3: le trappole dell'SRD 3.5 (103) e del PRD PF1e (57) nei plugin co… | 🟡 Lotto 3 di 8: seguono veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora le trappole. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 2: i 11 modelli dell'SRD 3.5 nei plugin come nomi e numeri (GS per… | 🟡 Lotto 2 di 8: seguono trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento chiama ancora i conti. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-169, la guardia su `text.costs`: `misura_stampa.py --costi` ferma `widow` e… | ✅ Criteri 5 su 5; [x] col Visto della #976 (nodo chiuso, MS-0493). Passa oggi (nessun `text.costs` nel tema); con `#set text(costs: (widow: 0%))` esce 1. Test… |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 1: le condizioni di 3.5 (38) e PF1e (34) nei plugin come nomi e num… | 🟡 Lotto 1 di 8: seguono modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessun codice legge ancora i dati. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 497 voci, l'ultima MS-0497 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 498 voci, l'ultima MS-0498 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
