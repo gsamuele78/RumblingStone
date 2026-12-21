@@ -24,11 +24,11 @@ SCRIVONO_FILE = ["build_emoji_noto", "dm_dossier", "hype_homebrew", "next_sessio
 
 
 class TestBancoPrimaDopo(unittest.TestCase):
-    def test_descrittori_e_righe_di_comando_come_nella_foto(self):
+    def test_invarianza_descrittori_e_righe_di_comando_come_nella_foto(self):
         """I descrittori MCP e le righe di comando sono quelli della foto di prima."""
         self.assertEqual(cattura.main([]), 0)
 
-    def test_l_esecutore_riproduce_il_lancio_nudo(self):
+    def test_invarianza_l_esecutore_riproduce_il_lancio_nudo(self):
         """La busta ha l'uscita e il codice che si avrebbero lanciando la riga a mano.
 
         La foto di prima (`uscite-tool-prima.json`) e' la prova una tantum che il
@@ -46,7 +46,7 @@ class TestBancoPrimaDopo(unittest.TestCase):
                 self.assertEqual(b["stdout"], nudo.stdout)
                 self.assertEqual(b["stderr"], nudo.stderr)
 
-    def test_il_server_non_ha_una_copia(self):
+    def test_invarianza_il_server_non_ha_una_copia(self):
         testo = (ROOT / "scripts" / "mcp_server.py").read_text(encoding="utf-8")
         self.assertNotIn("\ndef esegui", testo)
         self.assertNotIn("\ndef costruisci", testo)
@@ -116,7 +116,7 @@ class TestDifese(unittest.TestCase):
 
 
 class TestJsonDm(unittest.TestCase):
-    def test_stdout_di_soli_dati(self):
+    def test_json_dm_stdout_di_soli_dati(self):
         for comando in COMANDI_JSON:
             with self.subTest(comando=comando):
                 r = subprocess.run([sys.executable, str(ROOT / "scripts" / "dm.py"), *comando],
