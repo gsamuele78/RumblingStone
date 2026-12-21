@@ -37,7 +37,8 @@ def classi(profilo: str) -> tuple[str, dict[str, int]]:
     """
     out, razza = {}, ""
     for i, parte in enumerate(profilo.lower().split("/")):
-        m = re.fullmatch(r"([a-z][a-z' -]*?)\s+(\d+)", parte.strip())
+        # «bugbear ranger (trapper) 8»: l'archetipo tra parentesi non e' la classe e non deve far perdere i livelli
+        m = re.fullmatch(r"([a-z][a-z' -]*?)(?:\s*\([^)]*\))?\s+(\d+)", parte.strip())
         if not m:
             return "", {}
         nome = m.group(1).strip()

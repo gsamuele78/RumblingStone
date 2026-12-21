@@ -285,11 +285,18 @@ PERICOLI = [
     E("Aquatic Terrain", "acqua ferma", [r"DC 10 in calm water, DC 15 in rough water, DC 20 in stormy water"], cd_calma=10, cd_mossa=15, cd_tempesta=20),
     # --- muffe e melme (3.5)
     E("Slimes, Molds, and Fungi", "green slime", [r"Green Slime \(CR 4\)", r"1d6 points of Constitution damage per round", r"2d6 points of damage per round"],
-      cr=4, danno_cos="1d6", per="round", danno_legno_metallo="2d6"),
+      cr=4, danno_cos="1d6", per="round", danno_legno_metallo="2d6",
+      v1e=[r"1d6 points of Constitution damage per round", r"2d6 points of damage per round"],
+      c1e=dict(danno_cos="1d6", per="round", danno_legno_metallo="2d6")),
     E("Slimes, Molds, and Fungi", "yellow mold", [r"Yellow Mold \(CR 6\)", r"All within 10 feet of the mold must make a DC 15 Fortitude save or take 1d6 points of Constitution damage", r"2d6 points of Constitution damage"],
-      cr=6, raggio_piedi=10, ts="fortitude", cd=15, danno_cos="1d6", danno_cos_secondo="2d6", dopo_minuti=1),
+      cr=6, raggio_piedi=10, ts="fortitude", cd=15, danno_cos="1d6", danno_cos_secondo="2d6", dopo_minuti=1,
+      v1e=[r"All within 10 feet of the mold must make a DC 15 Fortitude save or take 1d3 points of Constitution damage",
+           r"once per round for the next 5 rounds"],
+      c1e=dict(raggio_piedi=10, ts="fortitude", cd=15, danno_cos="1d3", per="round", round_di_fila=5)),
     E("Slimes, Molds, and Fungi", "brown mold", [r"Brown Mold \(CR 2\)", r"within 5 feet of it take 3d6 points of nonlethal cold damage", r"cold in a 30-foot radius"],
-      cr=2, raggio_piedi=5, danno="3d6", tipo_danno="nonlethal cold", raggio_freddo_piedi=30),
+      cr=2, raggio_piedi=5, danno="3d6", tipo_danno="nonlethal cold", raggio_freddo_piedi=30,
+      v1e=[r"within 5 feet of it take 3d6 points of nonlethal cold damage", r"cold in a 30-foot radius"],
+      c1e=dict(raggio_piedi=5, danno="3d6", tipo_danno="nonlethal cold", raggio_freddo_piedi=30)),
 ]
 
 # la tabella «perdersi» non ha didascalia: i valori vengono dalla tabella letta, il riscontro qui sotto
@@ -301,12 +308,15 @@ def pericoli(sez35: dict, sez1e: dict) -> tuple[list[dict], list[dict], list[str
     """(voci 3.5, voci PF1e, messaggi di ciò che il riscontro non conferma)."""
     d35, d1e, avvisi = [], [], []
     for e in PERICOLI:
-        campi = {k: v for k, v in e.items() if k not in ("sez", "effetto", "v")}
+        campi = {k: v for k, v in e.items() if k not in ("sez", "effetto", "v", "v1e", "c1e")}
         voce = {"nome": e["sez"], "effetto": e["effetto"], **campi}
+        # dove il PRD scrive diverso (niente GS nel testo, un altro dado) la voce PF1e ha i suoi valori e i suoi riscontri
+        voce1e = {"nome": e["sez"], "effetto": e["effetto"], **e["c1e"]} if "c1e" in e else voce
         trovata = False
-        for sistema, testo, dest in (("3.5", (sez35.get(e["sez"]) or ("", None))[0], d35), ("PF1e", sez1e.get(e["sez"], ""), d1e)):
-            if testo and all(re.search(rx, testo, re.I) for rx in e["v"]):
-                dest.append(dict(voce))
+        for sistema, testo, dest, rx_voce, v in (("3.5", (sez35.get(e["sez"]) or ("", None))[0], d35, voce, e["v"]),
+                                                 ("PF1e", sez1e.get(e["sez"], ""), d1e, voce1e, e.get("v1e", e["v"]))):
+            if testo and all(re.search(rx, testo, re.I) for rx in v):
+                dest.append(dict(rx_voce))
                 trovata = True
         if not trovata:
             avvisi.append(f"nessun sistema conferma «{e['sez']} / {e['effetto']}»")

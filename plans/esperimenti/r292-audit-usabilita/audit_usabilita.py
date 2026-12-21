@@ -73,9 +73,9 @@ def lettori_nel_codice(root: Path, cat: list[str]) -> dict[str, list[str]]:
     return out
 
 
-def quadro(root: Path = ROOT) -> dict:
+def quadro(root: Path = ROOT, sistemi: tuple = SISTEMI) -> dict:
     cat = _toml(root / "sistemi" / "catalogo.toml")["capacita"]
-    sist = {s: _toml(root / "sistemi" / s / "sistema.toml")["capacita"] for s in SISTEMI}
+    sist = {s: _toml(root / "sistemi" / s / "sistema.toml")["capacita"] for s in sistemi}
     uso: dict[str, list[str]] = defaultdict(list)
     for t in json.loads((root / "scripts" / "tools.manifest.json").read_text(encoding="utf-8"))["tools"]:
         for c in (t.get("sistema") or {}).get("capacita", []):
@@ -83,9 +83,9 @@ def quadro(root: Path = ROOT) -> dict:
     nel_codice = lettori_nel_codice(root, list(cat))
     righe = []
     for c in cat:
-        modi = {s: (next(iter(sist[s][c])) if c in sist[s] else "assente") for s in SISTEMI}
+        modi = {s: (next(iter(sist[s][c])) if c in sist[s] else "assente") for s in sistemi}
         righe.append({"capacita": c, "pubblico": PUBBLICO.get(c, "?"), "modi": modi, "strumenti": sorted(uso.get(c, [])), "moduli": nel_codice[c]})
-    return {"righe": righe}
+    return {"righe": righe, "sistemi": tuple(sistemi)}
 
 
 def sintesi(q: dict) -> dict:
@@ -143,7 +143,42 @@ def testo(q: dict) -> str:
     return "\n".join(out)
 
 
+NOMI_COLONNA = {"dnd35": "3.5", "pf1e": "PF1e"}
+
+
+def tabella(q: dict) -> str:
+    """Il quadro per capacità con una colonna per sistema: serve a chi aggiunge un sistema (guida R-298)."""
+    sis = q["sistemi"]
+    out = ["| Capacità | " + " | ".join(NOMI_COLONNA.get(s, s) for s in sis) + " | Strumenti | Moduli |",
+           "|---|" + "---|" * (len(sis) + 2)]
+    for x in q["righe"]:
+        out.append(f"| `{x['capacita']}` | " + " | ".join(x["modi"][s] for s in sis) + " | "
+                   + (", ".join(x["strumenti"]) or "nessuno") + " | " + (", ".join(x["moduli"]) or "-") + " |")
+    return "\n".join(out)
+
+
+def _sistemi_da_argv(argv: list[str]) -> tuple:
+    for a in argv:
+        if a.startswith("--sistemi="):
+            ids = tuple(x for x in a.split("=", 1)[1].split(",") if x)
+            if not ids:
+                raise SystemExit("--sistemi= senza nomi: indica almeno un sistema (es. --sistemi=dnd35,pf1e,dnd5e)")
+            for i in ids:
+                if not (ROOT / "sistemi" / i / "sistema.toml").is_file():
+                    raise SystemExit(f"sistema sconosciuto: {i} (manca sistemi/{i}/sistema.toml)")
+            return ids
+    return SISTEMI
+
+
 def main(argv: list[str]) -> int:
+    sis = _sistemi_da_argv(argv)
+    if sis != SISTEMI:
+        if "--check" in argv or "--scrivi" in argv:
+            print("--check e --scrivi valgono per il rapporto dei due sistemi: con --sistemi= diverso si stampa soltanto", file=sys.stderr)
+            return 2
+        # un sistema nuovo (dnd5e, pf2e): il quadro si stampa e non tocca il rapporto su disco, che resta quello dei due sistemi
+        print(tabella(quadro(sistemi=sis)))
+        return 0
     q = quadro()
     s = sintesi(q)
     print(f"capacità {s['capacita']} · con dati {s['con_dati']} · con lettore {s['con_lettore']} · senza lettore {len(s['senza_lettore'])}")
