@@ -5,19 +5,19 @@ GENERATO da `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`. Non si 
 ## Sintesi
 
 - Capacità nel catalogo: 40. Con dati, codice o eredità in almeno un sistema: 40.
-- Con almeno uno strumento del manifest o un modulo del codice che la legge: 28. Senza nessuno: 12 (`creature.png_livelli`, `regole.condizioni`, `regole.trappole`, `regole.veleni_malattie`, `regole.ambienti`, `regole.archetipi`, `regole.tratti`, `regole.domini`, `regole.epico`, `regole.mitico`, `regole.tabelle_gioco`, `regole.abilita_usi`).
-- Dichiarate «non supportato» in un sistema e con dati nell'altro: 8 (`creature.png_livelli`, `creature.invocazioni`, `creature.psionici`, `regole.archetipi`, `regole.tratti`, `regole.domini`, `regole.epico`, `regole.mitico`).
+- Con almeno uno strumento del manifest o un modulo del codice che la legge: 40. Senza nessuno: 0.
+- Dichiarate «non supportato» in un sistema e con dati nell'altro: 7 (`creature.png_livelli`, `creature.invocazioni`, `creature.psionici`, `regole.archetipi`, `regole.tratti`, `regole.epico`, `regole.mitico`).
 
 ## Per chi serve
 
 | Pubblico | Capacità | Senza lettore |
 |---|---|---|
-| PG | 3 | 3 |
-| DM | 14 | 4 |
-| entrambi | 15 | 5 |
+| PG | 3 | 0 |
+| DM | 14 | 0 |
+| entrambi | 15 | 0 |
 | motore | 8 | 0 |
 
-Lettura: un dato senza lettore è completo sulla carta ma al tavolo non si raggiunge se non aprendo il file. Le 12 capacità senza lettore sono di più famiglie: nessuno strumento del manifest le chiede e nessun modulo le nomina. Mancano tre cose per usarle al tavolo: un comando di consultazione per il DM e per il giocatore, i riferimenti dalle schede e dai moduli, e la misura che ogni capacità con dati abbia un lettore.
+Lettura: ogni capacità con dati ha un lettore. Le dodici che prima non ne avevano (le undici `regole.*` e `creature.png_livelli`) si consultano con `python3 scripts/dm.py regola <capacità> [chiave] [--sistema S]` (R-297, strumento `regola_consulta` del manifest, in sola lettura, dall'esecutore di R-235); il test `test_audit_usabilita.py -k senza_lettore_zero` tiene il conto a zero.
 
 ## Quadro per capacità
 
@@ -46,30 +46,30 @@ Lettura: un dato senza lettore è completo sulla carta ma al tavolo non si raggi
 | `creature.incantatori` | entrambi | dati | dati | `verifica_scheda` | `dmcore/magia.py` |
 | `creature.prestigio` | entrambi | dati | dati | `verifica_scheda` | `dmcore/prestigio.py` |
 | `creature.base` | DM | dati | dati | `riscontro_libro`, `verifica_scheda` | `dmcore/creature_base.py`, `verifica_scheda.py` |
-| `creature.png_livelli` | DM | non_supportato | dati | **nessuno** | — |
+| `creature.png_livelli` | DM | non_supportato | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
 | `creature.invocazioni` | entrambi | dati | non_supportato | `verifica_scheda` | `verifica_scheda.py` |
 | `creature.psionici` | entrambi | dati | non_supportato | `verifica_scheda` | `verifica_scheda.py` |
 | `bonus.cumulo` | entrambi | eredita | eredita | `verifica_scheda` | `dmcore/bonus.py` |
 | `stampa.etichette` | motore | eredita | eredita | `build_booklet_html`, `export_booklet_typst` | — |
-| `regole.condizioni` | entrambi | dati | dati | **nessuno** | — |
+| `regole.condizioni` | entrambi | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
 | `regole.modelli` | DM | dati | dati | **nessuno** | `dmcore/modelli_35.py` |
-| `regole.trappole` | DM | dati | dati | **nessuno** | — |
-| `regole.veleni_malattie` | DM | dati | dati | **nessuno** | — |
-| `regole.ambienti` | DM | dati | dati | **nessuno** | — |
-| `regole.archetipi` | PG | non_supportato | dati | **nessuno** | — |
-| `regole.tratti` | PG | non_supportato | dati | **nessuno** | — |
-| `regole.domini` | PG | non_supportato | dati | **nessuno** | — |
-| `regole.epico` | entrambi | dati | non_supportato | **nessuno** | — |
-| `regole.mitico` | entrambi | non_supportato | dati | **nessuno** | — |
-| `regole.tabelle_gioco` | entrambi | dati | dati | **nessuno** | — |
-| `regole.abilita_usi` | entrambi | dati | dati | **nessuno** | — |
+| `regole.trappole` | DM | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.veleni_malattie` | DM | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.ambienti` | DM | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.archetipi` | PG | non_supportato | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.tratti` | PG | non_supportato | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.domini` | PG | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.epico` | entrambi | dati | non_supportato | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.mitico` | entrambi | non_supportato | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.tabelle_gioco` | entrambi | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.abilita_usi` | entrambi | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
 
 ## Lacune di contenuto note (non misurabili con questo script)
 
-- PNG con livelli di classe del PRD (653 voci) e circa 13 creature senza dadi vita (lotto 5): criterio aperto.
-- I 22 domini dell'SRD 3.5 non hanno dati: `regole.domini` è solo PF1e.
+- PNG con livelli di classe del PRD: 655 voci nei dati (lotto 17), ma 25 senza punti ferita e 5 senza GS; circa 13 creature senza voce.
 - Regole in prosa di combattimento e di magia (manovre, azioni speciali, durata, portata e bersagli degli incantesimi): le tabelle ci sono (lotto 9), le regole scritte no.
-- Il 3.5 oltre l'SRD si misura per manuale (62, 30 con dati) e non per nome: nessun indice completo è raggiungibile dal container.
+- Il 3.5 oltre l'SRD si misura per manuale (91, 47 con dati, lotto 18) e non ancora per nome: le liste per nome del sito arkalseif sono raggiungibili con `index.html%3Fpage=N` e non sono ancora lette.
 - PF1e: abilità e CD dei soli libri base per `regole.abilita_usi`; archetipi, tratti e domini sì di tutti i libri.
 - Epico 3.5: mancano classi di prestigio, mostri e oggetti epici; PF1e: manca il livello epico, mancano le creature mitiche.
 - Varianti di classe del 3.5 (Unearthed Arcana) senza una capacità propria.
+- Consultazione: `dm.py regola` legge tutte le capacità (R-297), ma 0 schede e 0 moduli rimandano al comando (553 file letti); i nomi delle regole nei testi sono in italiano o troppo comuni per un abbinamento automatico senza inventare, e il rimando si aggiunge dove serve. La prova con un giocatore e un DM veri resta a Jfs.

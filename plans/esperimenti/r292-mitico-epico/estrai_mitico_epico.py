@@ -72,19 +72,47 @@ def _sviluppo(d: str):
     return semi, delta, molt
 
 
+def _clausole_scuola(riga: str) -> list:
+    """«Necromancy (Death, Evil), Illusion (Figment)» e «Enchantment (Compulsion) [A] [B, C]» in
+    [(scuola, sottoscuola, [descrittori])], una per scuola: le virgole dentro (...) e [...] non separano."""
+    pezzi, prof, cur = [], 0, ""
+    for ch in riga:
+        if ch in "([":
+            prof += 1
+        elif ch in ")]":
+            prof -= 1
+        if ch == "," and prof == 0:
+            pezzi.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    pezzi.append(cur)
+    out = []
+    for p in pezzi:
+        m = re.match(r"^\s*([A-Za-z]+)\s*(?:\(([^)]*)\))?\s*((?:\[[^\]]*\]\s*)*)$", p)
+        if not m:
+            continue
+        ds = [d for blocco in re.findall(r"\[([^\]]*)\]", m.group(3)) for d in blocco.split(",") if d.strip()]
+        out.append((m.group(1), (m.group(2) or "").strip(), ds))
+    return out
+
+
 def _scheda(nome: str, righe: list[str]) -> dict:
     nome = re.sub(r"\s*<small>\((.+?)\)</small>", "", nome)
     rituale = "<small>(Ritual)</small>" in nome or False
     v = {"nome": re.sub(r"^Seed:\s*", "", _norm(nome))}
     righe = [r for r in righe if r.strip()]
     scuola = _norm(righe[0]) if righe and not righe[0].startswith("**") else ""
-    m = re.match(r"^([A-Za-z]+)(?: \((.+?)\))?(?: \[(.+?)\])?$", scuola)
-    if m:
-        v["scuola"] = m.group(1)
-        if m.group(2):
-            v["sottoscuola"] = m.group(2)
-        if m.group(3):
-            v["descrittori"] = [d.strip() for d in m.group(3).split(",")]
+    clausole = _clausole_scuola(scuola)
+    if clausole:
+        v["scuola"] = clausole[0][0]
+        if clausole[0][1]:
+            v["sottoscuola"] = clausole[0][1]
+        if len(clausole) > 1:
+            v["scuole_in_piu"] = [s + (f" ({sub})" if sub else "") for s, sub, _ in clausole[1:]]
+        desc = [d.strip() for _, _, ds in clausole for d in ds]
+        if desc:
+            v["descrittori"] = desc
     campi = {}
     for r in righe:
         mm = re.match(r"^\*\*(.+?):\*\*\s*(.*)$", r)
@@ -141,14 +169,26 @@ def classi_epiche(srd_dir: Path) -> list[dict]:
         elif m := re.search(r"\*\*Bonus Feats?:\*\*.*?at (\d+)(?:st|nd|rd|th) level and every (\w+) levels? thereafter", blocco):
             v["talento_bonus_ogni"] = {"two": 2, "three": 3, "four": 4, "five": 5}[m.group(2)]
             v["talento_bonus_primo"] = int(m.group(1))
-        if m := re.search(r"Bonus Feat List:?\*?\*?_?\s*(.+?)\.\s*$", blocco, re.M):
+        if m := re.search(r"Bonus Feat List:?\*?\*?_?\s*(.+?)\.(?:\s|$)", blocco):
             v["talenti_bonus"] = [x.strip() for x in _norm(m.group(1)).split(",") if x.strip()]
         tab = re.search(r"<table.*?</table>", blocco, re.S)
         if tab:
             righe_t = [[_norm(x) for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)] for tr in re.findall(r"<tr>(.*?)</tr>", tab.group(0), re.S)]
             v["colonne"], v["righe"] = righe_t[0], righe_t[1:]
         out.append(v)
-    return out
+    return _spezza_fusi(out)
+
+
+# Refusi della fonte: due talenti uniti senza virgola. Tabella chiusa: una regola generale
+# («nome + nome noto») scambierebbe per fusioni voci vere come «Epic Spell Focus».
+FUSI = {"Spell Penetration Spell Stowaway": ["Spell Penetration", "Spell Stowaway"]}
+
+
+def _spezza_fusi(classi: list[dict]) -> list[dict]:
+    for c in classi:
+        if "talenti_bonus" in c:
+            c["talenti_bonus"] = [x for t in c["talenti_bonus"] for x in FUSI.get(t, [t])]
+    return classi
 
 
 # ---------------------------------------------------------------- PF1e: incantesimi mitici

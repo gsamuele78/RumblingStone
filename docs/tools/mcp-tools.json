@@ -4235,7 +4235,7 @@
         "properties": {
           "comando": {
             "type": "string",
-            "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check.",
+            "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check. «regola» consulta in sola lettura le regole nei dati dei sistemi (R-297) e passa dall'esecutore di R-235 allo strumento regola_consulta.",
             "enum": [
               "prep",
               "post",
@@ -4257,7 +4257,8 @@
               "booklet",
               "prompts",
               "gruppo",
-              "sistemi"
+              "sistemi",
+              "regola"
             ]
           }
         },
@@ -4271,7 +4272,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "errore del sottocomando",
+        "1": "errore del sottocomando; per doctor, almeno un avviso (con --ci non fallisce)",
         "2": "errore uso"
       },
       "deterministic": true
@@ -5998,6 +5999,65 @@
         "0": "ok o avviso",
         "1": "un master sotto cancello ha una lettura da rifare",
         "2": "registro malformato"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "regola_consulta",
+      "description": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»\n\nConsulta in sola lettura le regole che i plugin di sistema hanno nei dati (R-297): condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli. Senza argomenti elenca le dodici capacità e i sistemi che le hanno; con la capacità elenca i nomi; con la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco; se ambiguo elenca i candidati). Dove il sistema non ha la capacità dice «non supportata» col motivo del plugin ed esce 3. Legge con dmcore.sistemi.dati, non scrive nulla. Dal DM: `python3 scripts/dm.py regola ...`, che passa dall'esecutore di R-235.",
+      "use_case": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»",
+      "invocation": "python3 scripts/regola_consulta.py [CAPACITA [CHIAVE]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "capacita": {
+            "type": "string",
+            "description": "La capacità da consultare (senza: l'elenco delle capacità e dei sistemi che le hanno).",
+            "enum": [
+              "condizioni",
+              "trappole",
+              "veleni-malattie",
+              "ambienti",
+              "archetipi",
+              "tratti",
+              "domini",
+              "epico",
+              "mitico",
+              "tabelle-gioco",
+              "abilita-usi",
+              "png-livelli"
+            ]
+          },
+          "chiave": {
+            "type": "string",
+            "description": "Il nome da cercare, senza maiuscole; parziale se univoco. Senza: l'elenco delle voci."
+          },
+          "sistema": {
+            "type": "string",
+            "description": "Il sistema di gioco (predefinito: quello di sistemi.toml).",
+            "enum": [
+              "dnd35",
+              "dnd5e",
+              "pf1e",
+              "pf2e"
+            ]
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita JSON."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "la chiave non trova voci, o ne trova più d'una (e le elenca)",
+        "2": "uso: capacità o sistema sconosciuti",
+        "3": "la capacità non è supportata in quel sistema (col motivo del plugin)"
       },
       "deterministic": true
     },

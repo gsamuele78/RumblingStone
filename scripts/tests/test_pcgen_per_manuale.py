@@ -27,6 +27,12 @@ class TestPcgenPerManuale(unittest.TestCase):
         self.assertGreater(rp["complete mage"]["talenti"], 50)
         self.assertGreater(rp["complete mage"]["classi"], 10)
 
+    def test_alias_dello_stesso_manuale_hanno_una_chiave(self):
+        self.assertEqual(mod.chiave("Player's Handbook II"), mod.chiave("players_handbook_2"))
+        self.assertEqual(mod.chiave("3.5 Complete Mage"), mod.chiave("complete mage"))
+        self.assertEqual(mod.chiave("Players\u2019 Handbook"), "players handbook")
+        self.assertNotEqual(mod.chiave("Player's Handbook"), mod.chiave("Player's Handbook II"))
+
     def test_senza_clone_esce_con_2(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("RS_PCGEN_CACHE", None)

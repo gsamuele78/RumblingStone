@@ -60,10 +60,21 @@ Nel dubbio una capacità resta `non_supportato`: un lettore che risponde «quest
 4. **Un test per estrattore** con il riscontro per conto; senza cache il test si salta, con cache fallisce se il conto cambia.
 5. **Capacità nuove** (non nel catalogo): sei punti da toccare insieme: `sistemi/catalogo.toml`, il `sistema.toml` di ogni sistema, quello di prova in `scripts/tests/dati/prova-d20/sistema.toml`, la riga a cinque colonne nel §5 del riferimento dei plugin, e, se PF1e la dichiara `non_supportato`, il set `dichiarate` di `scripts/tests/test_sistemi_pf1e.py`.
 6. **Attivare** il sistema e far girare `python3 scripts/dm.py sistemi --check`.
-7. **Misura di usabilità.** `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` dice quali capacità hanno dati e nessun lettore.
+7. **Misura di usabilità.** `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` dice quali capacità hanno dati e nessun lettore. Il rapporto su disco copre `dnd35` e `pf1e`; per il sistema nuovo lancia lo stesso script con `--sistemi=dnd35,pf1e,<id>` e legge la tabella a video: una colonna per sistema, senza toccare il rapporto.
 8. **Documenti.** Un ADR breve (contesto, decisione, conseguenze), la card del sistema, la riga in `plans/CHANGELOG.md` e la voce di memoria storica.
 
-## 6 · Errori già visti
+## 6 · Prova svolta: sistemi minimi per 5e e PF2e
+
+Il 21/12/2026 la guida è stata seguita da capo per costruire `sistemi/dnd5e` e `sistemi/pf2e` con una sola capacità con dati, `regole.condizioni` (solo i nomi: 15 per la 5e dall'SRD 5.1, 57 per PF2e da Archives of Nethys), e le altre 39 dichiarate `non_supportato`. L'estrattore sta in `plans/esperimenti/r298-prova-guida/`. `dm.py sistemi --check` ha chiuso con zero problemi; i sistemi restano spenti.
+
+Dove la guida non bastava, e ora lo dice:
+
+- L'intestazione del `sistema.toml` ha nove campi obbligatori (`id`, `nome`, `tipo`, `famiglia`, `licenza`, `fonti`, `riconosci`, `skill`, più `[capacita]`): si copiano da `sistemi/pf1e/sistema.toml`.
+- Un `non_supportato` vuole un motivo scritto, e il cancello controlla che ogni file di dati dichiarato esista: il suo errore dice quale manca.
+- Per accendere il sistema si va alla guida dei sistemi, §4: la prova non lo ha acceso.
+- Resta non provato che `famiglia = "d20"` sia giusta per 5e e PF2e: nessun cancello lo misura, e le loro regole (vantaggio, gradi di successo) non stanno nelle formule d20.
+
+## 7 · Errori già visti
 
 - Un numero «dell'SRD» scritto a memoria: con i mirror una prova ha trovato nove discrepanze vere.
 - Liste per nome su siti statici che ignorano `?page=N`: restituiscono sempre la prima pagina; si misura a livello di manuale.

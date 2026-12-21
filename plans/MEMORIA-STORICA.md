@@ -6218,7 +6218,110 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il lettore è R-297; i sistemi minimi dnd5e e pf2e (#995) vanno aggiornati con la nuova capacità; 25 voci senza punti ferita e 5 senza GS.
 - **Trovato nel repo:** `plans/esperimenti/regole-senza-omissioni-2026-11-12/estrai_creature_base.py` · `sistemi/pf1e/dati/creature_base.toml`
 
-### MS-0508 · 2026-12-21 · R-300: soluzioni nostre contro standard della community, censimento
+### MS-0508 · 2026-12-21 · R-298: la prova della guida con due sistemi minimi
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-298
+- **Temi:** r-298 prova guida dnd5e pf2e licenze siti sistemi-minimi
+- **Origine:** Jfs deve giudicare la guida (21/12) e ha chiesto di provarla con 5e e PF2e e di verificare i siti di riferimento.
+- **Testo:** siti verificati il 21/12 dopo che Jfs ha consentito cinque host: SRD 5.2.1 in PDF su media.dndbeyond.com (CC-BY-4.0, attribuzione obbligatoria con il testo del PDF), dndbeyond.com/srd, dnd5eapi.co (SRD 5.1, MIT sul codice e OGL 1.0a sul contenuto secondo il suo README), Archives of Nethys su 2e.aonprd.com (la pagina Licenses mostra il testo dell'OGL 1.0a e la Paizo Community Use Policy: usa marchi e diritti di Paizo, non può far pagare l'accesso, non è approvato da Paizo; nessuna menzione dell'ORC nella pagina). Costruiti `sistemi/dnd5e` e `sistemi/pf2e`, spenti, con la sola capacità `regole.condizioni` (15 e 57 nomi) e le altre 38 `non_supportato`; `dm.py sistemi --check` passa. Quattro lacune della guida corrette nella sua §6.
+- **Decisioni:** la guida dichiara che `famiglia = "d20"` per 5e e PF2e non è provata. L'ORC per il Remaster non è confermata da Archives of Nethys: da riverificare sul testo di Paizo.
+- **Verifica:** `test_prova_nuovi_sistemi.py`, `dm.py sistemi --check`, `validate_prosa.py --documenti`.
+- **Questioni aperte:** giudizio di Jfs sulla guida; un sistema non d20 vero richiede codice nuovo.
+- **Trovato nel repo:** `docs/how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md` · `sistemi/pf1e/sistema.toml`
+
+### MS-0509 · 2026-12-20 · R-235, la porta del motore: l'esecutore esce dal server MCP e parla una busta JSON
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-235
+- **Temi:** porta-del-motore esecutore mcp busta-json banco-prima-dopo
+- **Origine:** Jfs, 20/12 («perche non fare del codice per la parte del codice che serve misurando il miglioramento e seguendo le best pratices della community?»).
+- **Testo:** `scripts/dmcore/esecutore.py` contiene le sei difese, `esegui()` che restituisce la busta (`versione` 1) e `a_mcp()` che la rende nella forma del protocollo; `mcp_server.py` le importa e passa da 437 a 203 righe. La foto delle uscite prima del refactoring non può includere i tool che scrivono file anche se il manifest li dice di lettura: il banco ne ha scartati alcuni (`build_emoji_noto`, `dm_dossier`, `hype_homebrew`, `next_session`, `session_recap`, `update_xp`, tra gli altri) e rimette a posto i file che toccano. I sei che scrivevano file (su 159 provati) sono ora marcati come scrittura nel manifest, e il server MCP non li lascia partire in sola lettura.
+- **Decisioni:** la condizione «`motore` nel server MCP» di R-235 è soddisfatta dal manifest, che espone `motore_scheda`; `grep motore scripts/mcp_server.py` dà 0 perché il server legge il catalogo dal manifest. `doctor --json` raccoglie le righe che il doctor già scrive; `bestiario --json` elenca le azioni.
+- **Verifica:** banco `cattura_uscite_tool.py` «uguali» su 174 tool; `test_mcp_server.py` 33 passati prima e dopo, con tre chiamate a `esegui` adattate a `a_mcp(esegui(...))`; confronto fra il codice vecchio di main e il nuovo sul manifest di oggi: 175 tool, 0 differenze; `test_esecutore.py` 20 passati, con un campione che confronta l esecutore col lancio a mano; la foto porta l'impronta della voce di manifest di ogni tool, e due voci cambiate su main dopo la foto (`misura_stampa`, `milestone_pr` nuovo) non si confrontano; `tools_manifest.py --check` verde.
+- **Questioni aperte:** la misura ha provato solo i tool senza argomenti obbligatori (159 tool di sola lettura): quelli con argomenti obbligatori non sono misurati; la foto pesa circa 370 KB.
+
+### MS-0510 · 2026-12-21 · R-292 lotto 18: l'indice dei manuali 3.5 letto intero, e il conto per nome è raggiungibile
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 oltre srd manuali arkalseif paginazione rilievo codex 988
+- **Origine:** rilievo P1 di Codex sulla #988: gli indici con più di 20 voci erano letti a una pagina sola.
+- **Testo:** `index.html?page=N` del sito ignora il parametro, ma `index.html%3Fpage=N` rende la pagina N. L'indice dei manuali ha 91 voci, non 62 (Core 3, Supplementals 49 in tre pagine, Eberron 19, Forgotten Realms 19, Dragonlance 1): 47 hanno dati nel repo (prima 30 su 62), 44 no. Lo script legge `<edizione>.p2.html`, `.p3.html` secondo i link di paginazione e si ferma se una pagina manca.
+- **Decisioni:** la frase «le liste per nome danno solo 20 nomi, il conto per nome non è misurabile» era falsa e sta corretta nel piano e nello script. Le liste per nome (talenti: 182 pagine) si leggono allo stesso modo: il motivo «non misurabile da qui» cade; il criterio «incantesimi e mostri per nome» del piano resta aperto, e la sua nota «non verificabile» riguarda solo i mostri di PCGen (lotto 15), non la paginazione.
+- **Verifica:** `test_35_oltre_srd.py` (6 test, 1 con cache `RS_ARK_CACHE`; il nuovo prova la lettura di tutte le pagine e l'errore se ne manca una).
+- **Questioni aperte:** il conto per nome del 3.5 oltre l'SRD, lettura delle liste paginate (solo nomi e numeri, ADR-0126).
+- **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd/misura_35_oltre_srd.py` · `plans/esperimenti/r292-oltre-srd/misura.toml`
+
+### MS-0511 · 2026-12-21 · R-292 lotto 19: il 3.5 oltre l'SRD contato per nome
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 oltre srd nomi talenti incantesimi classi arkalseif paginazione
+- **Origine:** la scoperta del lotto 18: le liste per nome del sito si leggono tutte con `index.html%3Fpage=N`; il criterio «incantesimi e mostri per nome» era segnato non verificabile.
+- **Testo:** `conta_per_nome.py` legge le pagine delle liste (talenti 182, incantesimi 255, classi 52), tiene le edizioni 3.5 e confronta il nome normalizzato con i dati del repo. Talenti 2.787 voci, 2.211 con nome nel repo; incantesimi 4.105 e 3.781; classi 760 e 510. Le lacune maggiori: Eberron (talenti 121 su 356, incantesimi 52 su 200, classi 23 su 75) e Forgotten Realms (228 su 354 incantesimi, 58 su 127 classi). `misura.toml` porta solo conti e titoli di manuali.
+- **Decisioni:** il conto per edizione somma le voci di ogni manuale, quindi lo stesso nome in due manuali conta due volte; nomi scritti in un altro ordine («Acid Orb, Lesser») non si riconoscono e il conto per nome sottostima. I mostri si confrontano solo con le creature base (`creature_base`, `creature_base_dndtools`), non con il Bestiario; fra le 250 classi mancanti ci sono le undici «Epic ...» della DMG. Il confronto è per nome, non per testo: dice che una voce manca, non che una presente sia giusta. La pagina 1 si legge con `index.html`, perché `%3Fpage=1` rende una pagina d'errore. I mostri entrano con un limite: la lista del sito ha tre pagine e 47 voci 3.5 (17 con nome nelle creature base: Core 17 su 18, Eberron 0 su 9, Supplementals 0 su 20), perché D&D Tools ne ha trascritti pochi; per i mostri dei manuali non c'è una fonte per nome completa.
+- **Verifica:** `test_35_per_nome.py` (10 test, 1 con cache `RS_ARK_LISTE`).
+- **Questioni aperte:** colmare le lacune per manuale (parte da Eberron e Forgotten Realms), con una seconda fonte per i numeri; una fonte completa dei mostri dei manuali.
+- **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd-nomi/conta_per_nome.py` · `plans/esperimenti/r292-oltre-srd-nomi/misura.toml`
+
+### MS-0512 · 2026-12-21 · R-292 lotto 20: le regole in prosa di combattimento e di magia del 3.5
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 regole prosa combattimento magia attacchi speciali portata durata srd 3.5
+- **Origine:** criterio aperto di R-292: le tabelle di combattimento e magia c'erano (lotto 9), le regole scritte in prosa no.
+- **Testo:** `estrai_regole_prosa_35.py` legge «Special Attacks» di Combat II e il Magic Overview dell'SRD e scrive `regole_prosa.toml`: 13 attacchi speciali con tipo d'azione, attacco di opportunità citato e modificatori; le portate Close, Medium e Long con base e incremento; 8 etichette di durata, 4 di bersaglio, 4 tempi di lancio. Solo numeri e etichette.
+- **Decisioni:** il file è fra i dati di `regole.tabelle_gioco`, senza capacità nuova: i lettori futuri (R-297) la leggono con quella. Il tipo d'azione si legge solo nel primo capoverso e resta vuoto dove non c'è: meglio vuoto che sbagliato. `testo_cita_aoo` dice che la frase c'è nel testo, non che la regola provochi.
+- **Verifica:** `test_regole_prosa_35.py` (11 test, 1 con cache `RS_SRD_CACHE`), `test_riferimento_plugin.py`, `dm.py sistemi --check`.
+- **Questioni aperte:** PF1e (Core Rulebook) non è fatto; durata e bersagli sono le etichette in grassetto delle sezioni (comprese «Subjects, Effects, and Areas» e «Line of Effect»), non il testo delle regole; nelle liste di modificatori di Grapple, Disarm e Two-Weapon Fighting più regole stanno nello stesso elenco ordinato.
+- **Trovato nel repo:** `plans/esperimenti/r292-regole-prosa/estrai_regole_prosa_35.py` · `sistemi/dnd35/dati/regole_prosa.toml`
+
+### MS-0513 · 2026-12-21 · R-292 lotto 21: correzioni ai dati di trappole ed epico dai rilievi di Codex
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 trappole epico incantesimi talenti bonus estrattore correzioni rilievi codex srd 3.5
+- **Origine:** i rilievi di Codex sulle PR #977 (trappole) e #985 (mitico ed epico), più un rilievo del revisore sul primo giro di correzioni.
+- **Testo:** nelle trappole l'estrattore saltava le due Fire Trap (GS 3 e GS 5) perché il nome era in corsivo: le voci passano da 103 a 105. Il tipo magico vale anche per «spell»; l'innesco si prende dopo il tipo e si ripulisce da `_` e parentesi, con valori ammessi location, proximity, spell, timed, touch e visual (prima 4 «mechanical» sbagliati e residui come «proximity _(alarm)»). La CD di Cercare si legge dalla trappola giusta: 7 CD corrette (Deeper Pit Trap da 25 a 20) e 105 voci su 105 con `cerca_cd`. Tre tipi passano da meccanico a magico (Glyph of Warding (Blast) GS 4, Sepia Snake Sigil Trap GS 4 e un'altra). Nell'epico `_clausole_scuola` separa le clausole: Damnation ha i descrittori Teleportation e Mind-Affecting come due voci, Demise Unseen ha sottoscuola «Death, Evil» e `scuole_in_piu` Illusion (Figment), Pestilence e Soul Dominion, prima senza scuola, ora l'hanno. La lista dei talenti bonus si ferma al primo punto seguito da spazio: Fighter, Rogue e Wizard non portano più prosa.
+- **Decisioni:** la CD si cerca dentro la trappola e non con una regex ancorata a «; », che ne perdeva 2 (trovato dal revisore e corretto nello stesso lotto). «Spell Penetration Spell Stowaway» è un refuso della fonte SRD (virgola mancante): l'estrattore lo spezza in due talenti con una tabella chiusa di un solo refuso (`FUSI`), e il Wizard epico passa da 32 a 33 voci. Una regola generale «nome più nome noto» è scartata, perché scambierebbe per fusioni voci vere come «Epic Spell Focus».
+- **Verifica:** `test_trappole.py` (7 test) e `test_mitico_epico.py` (11 test); 103→105 voci, 105 su 105 con `cerca_cd`.
+- **Questioni aperte:** PF1e e archetipi (#984), Green Slime, Brown Mold e Yellow Mold (#983), #982, #991 e #993 restano per i lotti successivi.
+- **Trovato nel repo:** `plans/esperimenti/r292-trappole/estrai_trappole.py` · `plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py` · `sistemi/dnd35/dati/trappole.toml` · `sistemi/dnd35/dati/epico.toml`
+
+### MS-0514 · 2026-12-21 · R-292 lotto 22: rilievi di Codex sui dati PF1e e sugli strumenti
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 archetipi ambienti pericoli audit pcgen png livelli pf1e rilievi codex
+- **Origine:** i rilievi di Codex sulle PR #982, #983, #984, #991, #993 e #997, chiusi in un lotto solo; la catena è sviluppatore e `review:code-reviewer` (nessun 🔴).
+- **Testo:** Archetipi PF1e (#984): `sostituisce` non porta più i valori (+2, +4, +6) né «as well as»; 9 record corretti (Greater Beastform Mutagen passa da [poison resistance +2, +4, +6, as well as poison immunity] a [poison resistance, poison immunity]), 323 archetipi e 1.800 capacità invariati. Ambienti PF1e (#983): Green Slime, Yellow Mold e Brown Mold ora hanno un record, con i riscontri propri (campi `v1e` e `c1e`): i pericoli PF1e passano da 50 a 53, e il test che fissava l'omissione è ribaltato. Il PRD scrive Yellow Mold e Green Slime diversi dal 3.5 (CD 15, 1d3 Cos a round per 5 round, non 1d6 e senza GS), e i dati seguono il PRD. #982: già a posto su main (Saggezza 13 e Carisma 14 del drago rosso giovane mitico nel toml, test che confronta l'estrattore col toml); nessuna modifica, verificato con test. Audit (#991): `audit_usabilita.py --sistemi=dnd35,pf1e,dnd5e,pf2e` stampa il quadro con una colonna per sistema senza toccare il rapporto su disco (40 capacità, 28 con lettore, 12 senza, invariato); con `--check` o `--scrivi` e sistemi non predefiniti esce 2, dove prima dava un falso verde (difetto trovato dallo sviluppatore). PCGen (#993): `chiave()` unisce le etichette dello stesso manuale (Player's Handbook II, players_handbook_2, 3.5 Players Handbook 2); in `misura.toml` cambia solo «players handbook 2»: talenti nel repo da 95 a 109, classi da 0 a 4, 0 collisioni fra manuali diversi. PNG PF1e (#997): l'archetipo tra parentesi («bugbear ranger (trapper) 8») non fa più perdere le classi: PNG con classi da 575 a 596 su 655.
+- **Decisioni:** per i tre pericoli l'estrattore segue il PRD e non l'SRD 3.5, anche dove i valori differiscono. L'audit rifiuta i sistemi non predefiniti con `--check` e `--scrivi` piuttosto che scrivere un rapporto parziale.
+- **Verifica:** `test_opzioni_classe_pf1e`, `test_ambienti`, `test_audit_usabilita` (7), `test_pcgen_per_manuale` e `test_png_con_livelli`: 36 passati.
+- **Questioni aperte:** negli archetipi restano frammenti di livello («3rd», «9th», «15th levels») nelle capacità sostituite, limite noto e fuori dal lotto; il caso positivo di `main --sistemi` non è coperto da un test.
+- **Trovato nel repo:** `plans/esperimenti/r292-ambienti/estrai_ambienti.py` · `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` · `plans/esperimenti/r292-png-livelli/estrai_png_livelli.py` · `sistemi/pf1e/dati/ambienti.toml` · `sistemi/pf1e/dati/archetipi.toml` · `sistemi/pf1e/dati/png_livelli.toml`
+### MS-0515 · 2026-12-21 · R-297: `dm.py regola`, le regole dei dati si consultano in sola lettura
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-297
+- **Temi:** r-297 regola consulta lettore capacita audit usabilita esecutore manifest sola lettura
+- **Origine:** l'audit di usabilità del lotto 12 (MS-0500) contava 11 capacità con dati e senza lettore; il lotto 17 ne ha aggiunta una (`creature.png_livelli`), quindi il conto di partenza è 12. Numero provvisorio, si rinumera al merge: la PR #1007 porta un altro MS-0515 e non è ancora su main (il gate locale non accetta il salto a MS-0515).
+- **Testo:** il comando `python3 scripts/dm.py regola [capacità [chiave]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]` legge le 12 capacità in sola lettura e passa dall'esecutore di R-235 (busta JSON con versione). Senza argomenti elenca capacità e sistemi, con la sola capacità i nomi, con la chiave la voce (nome senza maiuscole, anche parziale se univoco). Uscite 0, 1, 2 e 3; la 3 vuol dire che il sistema non ha la capacità. Lo strumento `regola_consulta` è nel manifest (187 tool) con `sistema.capacita` per tutte e 12. Misura dell'audit: capacità senza lettore da 12 a 0, con lettore da 28 a 40 su 40. Test: 153 passati su nove file esistenti e 47 sui tre nuovi.
+- **Decisioni:** il rimando dalle schede e dai moduli al comando è chiuso solo come misura: 0 rimandi in 553 file (307 di moduli), e nessun abbinamento automatico regge senza inventare la capacità giusta per ogni passo. Il test fa altro: le guide rimandano al comando, e ogni rimando che si scriverà in futuro deve nominare una capacità vera. Il revisore non ha trovato rossi; due difetti corretti nello stesso lotto, la chiave vuota (ora rifiutata) e le parentesi nei nomi (ora esplicite).
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_regola_consulta.py scripts/tests/test_regola_manifest.py scripts/tests/test_regola_rimandi.py scripts/tests/test_audit_usabilita.py` (47 passati); `python3 plans/esperimenti/r292-audit-usabilita/audit_usabilita.py` (40 capacità, 40 con lettore, 0 senza); `stato_compito.py calcola R-297`: 80%.
+- **Questioni aperte:** «lettore» nell'audit vuol dire che il comando esiste, non che qualcuno lo usi. La prova di un giocatore e un DM al tavolo resta a Jfs e tiene aperto il nodo. I rimandi dalle schede e dai moduli sono zero.
+- **Trovato nel repo:** `scripts/regola_consulta.py` · `scripts/dmcore/consulta_regole.py` · `scripts/tests/test_regola_consulta.py` · `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`
+
+### MS-0516 · 2026-12-21 · R-300: soluzioni nostre contro standard della community, censimento
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** ADR-0192
@@ -6227,7 +6330,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** richiesta di Jfs del 21/12: configurazione, progettazione e adesione dei plugin seguono la prassi della community, e dove c'è un equivalente ben provato si adotta.
 - **Testo:** censiti 24 componenti: 4 da sostituire (due parser YAML a mano, validatore del manifest, accesso a GitHub, mutazioni), il resto da misurare o da tenere con motivo. Rileggendo la storia sono emerse tre scelte già prese che il primo giro non vedeva: ADR-0191 (release-please e changesets scartati), ADR-0137 e MS-0166 (Lychee solo se il DM lo chiede), ADR-0084 e R-282 (`hypothesis`).
 - **Misura:** l'SDK `mcp` 2.4.0 ha 14 dipendenze, fra cui `pydantic` compilato, `starlette`, `uvicorn` e `pyjwt[crypto]` (PyPI, 21/12); ADR-0181 aveva scartato FastAPI per lo stesso motivo. Il pacchetto PyPI `ccusage` è un altro progetto da quello npm.
-- **Decisioni:** tre card a Jfs: caricamento dei plugin (consigliato: tenere l'elenco), server MCP (consigliato: SDK come client di prova), numerazione ADR (consigliato: prima contare le collisioni).
+- **Decisioni:** tre card a Jfs; plugin decisa il 21/12 (si tiene l'elenco); restano due. Erano: caricamento dei plugin (consigliato: tenere l'elenco), server MCP (consigliato: SDK come client di prova), numerazione ADR (consigliato: prima contare le collisioni).
 - **Questioni aperte:** adozione misurata con gli scaricamenti di pypistats del 21/12 (includono CI e dipendenze transitive), PEP 751 e specifica delle Agent Skills lette il 21/12; GitHub esterno resta chiuso; la superficie di orchestrazione (circa 8.500 righe) non è stata confrontata con la piattaforma GitHub (R-308). Numeri MS e ADR provvisori: rinumero al via.
 - **Trovato nel repo:** `docs/audit/standard-vs-custom-2026-12-21.md` · `plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md`
 - **Fuori dal repo:** `/mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md`

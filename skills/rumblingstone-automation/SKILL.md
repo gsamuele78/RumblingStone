@@ -167,6 +167,14 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
   `creatura` → `genera_creatura`, `conformita` → `conformita_statblocchi`.
   `dm.py bestiario creatura --help` stampa l'aiuto dello script, e il codice
   d'uscita è quello dello script. Gli script restano invocabili per nome.
+- `regola [capacità [chiave]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]`:
+  consulta in sola lettura le dodici capacità di regole che i plugin hanno nei
+  dati (condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti,
+  domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli). Senza
+  argomenti elenca capacità e sistemi; con la sola capacità, i nomi; con la
+  chiave, la voce. Passa dall'esecutore di R-235 e non scrive niente. Esce 0
+  se trova, 1 se la chiave non c'è, 2 se l'uso è sbagliato, 3 se il sistema non
+  ha quella capacità.
 - `prosa <azione> [flag]`: la catena della prosa (ADR-0101) da un solo
   ingresso, nell'ordine d'uso. `misura` → `misura_craft`, `ciclo` →
   `ciclo_prosa`, `mqm` → `punteggio_mqm`, `sintassi` → `misura_sintassi`

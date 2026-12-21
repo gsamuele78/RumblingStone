@@ -1,4 +1,4 @@
-"""R-292 lotto 3: le trappole dell'SRD 3.5 (103) e del PRD PF1e (57) come nomi e numeri."""
+"""R-292 lotto 3: le trappole dell'SRD 3.5 (105) e del PRD PF1e (57) come nomi e numeri."""
 from __future__ import annotations
 
 import importlib.util
@@ -27,7 +27,7 @@ def _estrattore():
 
 class Trappole(unittest.TestCase):
     def test_conti(self):
-        self.assertEqual(len(_dati("dnd35")), 103)
+        self.assertEqual(len(_dati("dnd35")), 105)
         self.assertEqual(len(_dati("pf1e")), 57)
 
     def test_chiavi_e_nessuna_descrizione(self):
@@ -46,12 +46,31 @@ class Trappole(unittest.TestCase):
         self.assertEqual(t["Camouflaged Pit Trap"]["cd_ts"], 20)
         self.assertEqual(t["Camouflaged Pit Trap"]["ts"], "reflex")
 
+    def test_le_trappole_a_incantesimo_sono_magiche(self):
+        t = {(x["nome"], x["cr"]): x for x in _dati("dnd35")}
+        for chiave in (("Glyph of Warding (Blast)", 4), ("Sepia Snake Sigil Trap", 4), ("Fire Trap", 3), ("Fire Trap", 5)):
+            self.assertEqual(t[chiave]["tipo"], "magic", chiave)
+
+    def test_innesco_dopo_il_tipo_e_cd_di_cercare_della_trappola(self):
+        t = {(x["nome"], x["cr"]): x for x in _dati("dnd35")}
+        self.assertEqual(t[("Deeper Pit Trap", 1)]["innesco"], "location")
+        self.assertEqual(t[("Deeper Pit Trap", 1)]["cerca_cd"], 20)  # 25 e' la CD del congegno nascosto
+        self.assertNotIn("mechanical", {x.get("innesco") for x in _dati("dnd35")})
+
+    def test_ogni_trappola_ha_cd_di_cercare_e_innesco_pulito(self):
+        t = {(x["nome"], x["cr"]): x for x in _dati("dnd35")}
+        self.assertEqual(t[("Summon Monster VI Trap", 7)]["cerca_cd"], 31)
+        self.assertEqual(t[("Power Word Stun Trap", 8)]["cerca_cd"], 32)
+        self.assertEqual([k for k, x in t.items() if "cerca_cd" not in x], [])
+        self.assertLessEqual({x.get("innesco") for x in t.values()},
+                             {None, "location", "proximity", "spell", "timed", "touch", "visual"})
+
     def test_il_toml_e_quello_che_l_estrattore_produce(self):
         srd, prd = os.environ.get("RS_SRD_CACHE"), os.environ.get("RS_PRD_CACHE")
         if not (srd and prd):
             self.skipTest("cache SRD e PRD non impostate (RS_SRD_CACHE, RS_PRD_CACHE)")
         e = _estrattore()
-        self.assertEqual(len(e.trappole_35(Path(srd))), 103)
+        self.assertEqual(len(e.trappole_35(Path(srd))), 105)
         self.assertEqual(len(e.trappole_pf1e(Path(prd))), 57)
 
 
