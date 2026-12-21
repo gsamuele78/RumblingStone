@@ -42,6 +42,26 @@ class Audit(unittest.TestCase):
         self.assertIn("lotto 12", piano.lower())
         self.assertGreaterEqual(a.sintesi(a.quadro())["con_lettore"], 28)
 
+    def test_senza_lettore_zero(self):
+        """R-297: nessuna capacita' con dati resta senza lettore (strumento del manifest o modulo del codice)."""
+        a = _audit()
+        s = a.sintesi(a.quadro())
+        self.assertEqual(s["senza_lettore"], [], "una capacita' con dati senza lettore: leggerla (dm.py regola) o dichiararla")
+        self.assertEqual(s["con_lettore"], s["con_dati"])
+
+    def test_il_testo_dell_audit_senza_lettori_mancanti_non_parla_di_mancanze(self):
+        a = _audit()
+        q = a.quadro()
+        t = a.testo(q)
+        self.assertNotIn("Mancano tre cose", t)
+        self.assertNotIn("Le 0 capacità", t)
+        self.assertIn("Senza nessuno: 0", t)
+
+    def test_il_file_dell_audit_su_disco_e_quello_della_misura(self):
+        a = _audit()
+        t = (CARTELLA / "AUDIT-USABILITA.md").read_text(encoding="utf-8")
+        self.assertEqual(t, a.testo(a.quadro()), "rigenera: audit_usabilita.py --scrivi")
+
     def test_sintesi_su_un_quadro_sintetico(self):
         a = _audit()
         q = {"righe": [

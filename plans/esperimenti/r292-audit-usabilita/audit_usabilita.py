@@ -50,6 +50,7 @@ LACUNE = [
     "PF1e: abilità e CD dei soli libri base per `regole.abilita_usi`; archetipi, tratti e domini sì di tutti i libri.",
     "Epico 3.5: mancano classi di prestigio, mostri e oggetti epici; PF1e: manca il livello epico, mancano le creature mitiche.",
     "Varianti di classe del 3.5 (Unearthed Arcana) senza una capacità propria.",
+    "Consultazione: `dm.py regola` legge tutte le capacità (R-297), ma 0 schede e 0 moduli rimandano al comando (553 file letti); i nomi delle regole nei testi sono in italiano o troppo comuni per un abbinamento automatico senza inventare, e il rimando si aggiunge dove serve. La prova con un giocatore e un DM veri resta a Jfs.",
 ]
 
 
@@ -112,16 +113,25 @@ def testo(q: dict) -> str:
            "GENERATO da `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`. Non si corregge a mano: si cambia la fonte (catalogo, plugin o manifest) e si rigenera.", "",
            "## Sintesi", "",
            f"- Capacità nel catalogo: {s['capacita']}. Con dati, codice o eredità in almeno un sistema: {s['con_dati']}.",
-           f"- Con almeno uno strumento del manifest o un modulo del codice che la legge: {s['con_lettore']}. Senza nessuno: {len(s['senza_lettore'])} ({', '.join('`' + x + '`' for x in s['senza_lettore'])}).",
+           f"- Con almeno uno strumento del manifest o un modulo del codice che la legge: {s['con_lettore']}. Senza nessuno: {len(s['senza_lettore'])}"
+           + (f" ({', '.join('`' + x + '`' for x in s['senza_lettore'])})." if s["senza_lettore"] else "."),
            f"- Dichiarate «non supportato» in un sistema e con dati nell'altro: {len(s['asimmetriche'])} ({', '.join('`' + x + '`' for x in s['asimmetriche'])}).",
            "", "## Per chi serve", "", "| Pubblico | Capacità | Senza lettore |", "|---|---|---|"]
     out += [f"| {k} | {v['capacita']} | {v['senza_lettore']} |" for k, v in p.items()]
-    solo_regole = all(c.startswith("regole.") for c in s["senza_lettore"])
-    out += ["", "Lettura: un dato senza lettore è completo sulla carta ma al tavolo non si raggiunge se non aprendo il file. "
-            f"Le {len(s['senza_lettore'])} capacità senza lettore sono "
-            + ("tutte `regole.*`, aggiunte dal nodo R-292" if solo_regole else "di più famiglie")
-            + ": nessuno strumento del manifest le chiede e nessun modulo le nomina. Mancano tre cose per usarle al tavolo: "
-            "un comando di consultazione per il DM e per il giocatore, i riferimenti dalle schede e dai moduli, e la misura che ogni capacità con dati abbia un lettore.", "",
+    if s["senza_lettore"]:
+        solo_regole = all(c.startswith("regole.") for c in s["senza_lettore"])
+        lettura = ("Lettura: un dato senza lettore è completo sulla carta ma al tavolo non si raggiunge se non aprendo il file. "
+                   f"Le {len(s['senza_lettore'])} capacità senza lettore sono "
+                   + ("tutte `regole.*`, aggiunte dal nodo R-292" if solo_regole else "di più famiglie")
+                   + ": nessuno strumento del manifest le chiede e nessun modulo le nomina. Mancano tre cose per usarle al tavolo: "
+                   "un comando di consultazione per il DM e per il giocatore, i riferimenti dalle schede e dai moduli, "
+                   "e la misura che ogni capacità con dati abbia un lettore.")
+    else:
+        lettura = ("Lettura: ogni capacità con dati ha un lettore. Le dodici che prima non ne avevano (le undici `regole.*` e "
+                   "`creature.png_livelli`) si consultano con `python3 scripts/dm.py regola <capacità> [chiave] [--sistema S]` "
+                   "(R-297, strumento `regola_consulta` del manifest, in sola lettura, dall'esecutore di R-235); "
+                   "il test `test_audit_usabilita.py -k senza_lettore_zero` tiene il conto a zero.")
+    out += ["", lettura, "",
             "## Quadro per capacità", "", "| Capacità | Pubblico | 3.5 | PF1e | Strumenti che la leggono | Moduli che la nominano |", "|---|---|---|---|---|---|"]
     for x in q["righe"]:
         st = ", ".join(f"`{t}`" for t in x["strumenti"]) or "**nessuno**"

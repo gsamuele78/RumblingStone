@@ -149,6 +149,10 @@ i numeri in un file d'incontro.
 
 ## §3 — During-session: live tracker leggero
 
+> Una regola da ritrovare al volo (una condizione, la CD di una trappola, i poteri di un dominio):
+> `python3 scripts/dm.py regola condizioni frightened` non scrive niente; `dm.py regola` senza
+> argomenti elenca cosa si può consultare, e `--sistema pf1e` cambia sistema.
+
 **Non modificare file grossi al tavolo.** Usa un file scratch temporaneo:
 
 📄 `campaign/sessions/_draft-in-corso.md`

@@ -249,6 +249,29 @@ def cmd_regole(args: argparse.Namespace, extra: list[str]) -> int:
     return run(REGOLE[args.action], *extra)
 
 
+def cmd_regola(args: argparse.Namespace, extra: list[str]) -> int:
+    """R-297: consulta in sola lettura le regole nei dati dei plugin di sistema.
+
+    Passa dall'esecutore unico di R-235 (allowlist, schema, busta): qui si traducono
+    solo gli argomenti e si riportano uscita e codice dello strumento `regola_consulta`.
+    """
+    from dmcore import esecutore
+    argomenti: dict = {k: v for k, v in (("capacita", args.capacita), ("chiave", args.chiave),
+                                         ("sistema", args.sistema)) if v}
+    if args.json:
+        argomenti["json"] = True
+    if extra:
+        print(f"[dm] regola: argomenti non previsti: {' '.join(extra)}", file=sys.stderr)
+        return 2
+    busta = esecutore.chiama(esecutore.carica(), "regola_consulta", argomenti)
+    if busta["errore"]:
+        print(f"[dm] regola: {busta['messaggio']}", file=sys.stderr)
+        return 2
+    sys.stdout.write(busta["stdout"])
+    sys.stderr.write(busta["stderr"])
+    return busta["codice"]
+
+
 def cmd_sistemi(args: argparse.Namespace, extra: list[str]) -> int:
     # nessuna azione: i flag (--di, --check, --json, --skill, …) sono di
     # sistemi.py, e `dm.py sistemi --help` stampa il suo aiuto (ADR-0111)
@@ -886,6 +909,15 @@ def main(argv: list[str] | None = None) -> int:
                             "coerenza / domande / migliora / cieco / banco / voto")
     p.add_argument("action", nargs="?", choices=list(PROSA))
 
+    p = sub.add_parser("regola",
+                       help="consulta le regole nei dati dei sistemi, in sola lettura (R-297): "
+                            "regola <capacità> [chiave] [--sistema S] [--json]; senza argomenti l'elenco")
+    p.add_argument("capacita", nargs="?", help="condizioni, trappole, veleni-malattie, ambienti, archetipi, "
+                                              "tratti, domini, epico, mitico, tabelle-gioco, abilita-usi, png-livelli")
+    p.add_argument("chiave", nargs="?", help="il nome, senza maiuscole; parziale se univoco")
+    p.add_argument("--sistema", help="dnd35, pf1e, dnd5e o pf2e (predefinito: quello di sistemi.toml)")
+    p.add_argument("--json", action="store_true", help="uscita JSON")
+
     sub.add_parser("sistemi", add_help=False,
                    help="i sistemi di gioco (ADR-0111): attivi, il sistema di un file "
                         "(--di FILE), la matrice strumenti × sistemi, --check (i flag "
@@ -1003,7 +1035,7 @@ def main(argv: list[str] | None = None) -> int:
     return {
         "prep": cmd_prep, "maps": cmd_maps, "post": cmd_post, "recap": cmd_recap,
         "handout": cmd_handout, "hype": cmd_hype, "dossier": cmd_dossier,
-        "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "regole": cmd_regole, "ambiente": cmd_ambiente,
+        "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "regole": cmd_regole, "regola": cmd_regola, "ambiente": cmd_ambiente,
         "sistemi": cmd_sistemi,
         "session": cmd_session, "asset": cmd_asset, "volume": cmd_volume, "corredo": cmd_corredo, "skills": cmd_skills, "doctor": cmd_doctor,
         "gruppo": cmd_gruppo,
