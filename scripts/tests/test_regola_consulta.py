@@ -144,6 +144,14 @@ class TestComando(unittest.TestCase):
             self.assertEqual(rc, 0, s)
             self.assertIn("Blinded", out)
 
+    def test_l_intestazione_non_somma_collezioni_in_silenzio(self):
+        """PF2e ha tre liste (42, 1, 14): l'intestazione le dice, non mostra un 57 senza spiegazione."""
+        rc, out, _ = lancia("condizioni", "--sistema", "pf2e")
+        self.assertEqual(rc, 0)
+        self.assertIn("57 voci in condizioni 42, legacy 1, avventura 14", out.splitlines()[0])
+        rc, out, _ = lancia("condizioni", "--sistema", "dnd5e")
+        self.assertNotIn(" in ", out.splitlines()[0])
+
     def test_json_e_una_sola_struttura(self):
         rc, out, _ = lancia("trappole", "basic arrow", "--json")
         self.assertEqual(rc, 0)
