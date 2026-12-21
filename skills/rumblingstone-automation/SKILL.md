@@ -185,6 +185,11 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
   `scripts/dmcore/permessi.py` e `dm.py registro --check` boccia un comando
   che ne manca. Nel dubbio una dichiarazione è `True`: un comando che scrive in
   almeno un modo non parte in sola lettura.
+- `registro --check-interfacce [--json]` e `registro --emit-openapi` (R-315): le tre
+  interfacce nascono dal registro. `--check-interfacce` esce 1 se il catalogo MCP
+  generato, `docs/tools/openapi.json` e i sottocomandi di `dm.py` non coincidono col
+  registro; `--emit-openapi` riscrive `openapi.json`. Una voce nuova del registro
+  compare in MCP e in REST senza altro codice.
 - `plugin (--schema | --check CARTELLA [--json])`: il contratto di `plugin.toml`
   (R-312). `--schema` stampa lo schema JSON; `--check` valida la cartella e dice
   file e riga di ogni difetto, uscendo 1 se ce ne sono. Esempio commentato in

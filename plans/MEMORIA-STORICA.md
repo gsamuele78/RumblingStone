@@ -6498,7 +6498,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** `jsonschema` è in canale testing ma il cancello `tools_manifest --check` è bloccante: ADR-0099 vuole che un passo bloccante dipenda da componenti stable, e `test_canali.py` non lo vede. Promozione con 10 run e 14 giorni.
 - **Trovato nel repo:** `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md` · `scripts/tests/test_manifest_banco.py`
 
-### MS-0530 · 2026-12-21 · R-302, jsonschema si importa dentro validate e non in testa al modulo
+
+### MS-0530 · 2026-12-21 · R-315, MCP e REST nascono dal registro e un cancello boccia il disallineamento
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-315
+- **Temi:** registro mcp rest openapi interfacce generate cancello
+- **Origine:** Jfs, 21/12 07:09: le API di `dm.py` si estendono con plugin e REST, MCP e riga di comando si generano dal registro.
+- **Testo:** `scripts/dmcore/interfacce.py` genera `catalogo_mcp(registro)` e `openapi(registro)`; il server MCP elenca i tool da lì e `docs/tools/openapi.json` è il contratto OpenAPI 3.1 della futura API REST (una rotta `POST /v1/tool/<nome>` per tool esponibile). `dm.py registro --check-interfacce` esce 1 se registro, catalogo MCP vivo, `openapi.json` e sottocomandi non coincidono; `--emit-openapi` riscrive il file. La voce di un tool porta ora anche `nome_mcp`, `descrizione` e `annotazioni`. Il controllo è un passo della CI.
+- **Decisioni:** `--emit-openapi` scrive un file e quindi non parte con `--sola-lettura` (trovato dalla revisione: il comando `registro` è dichiarato di sola lettura); il confronto col manifest vale per le sole voci del nucleo, così le voci dei plugin (R-236) non lo rompono; una sola regola per il nome MCP (`tools_manifest.mcp_nome`) e un errore se due voci ne hanno lo stesso; il contratto REST si genera ora e si verifica, ma nessun server lo serve (R-237); la riga di comando resta il parser di `dm.py` e il registro la legge; `openapi.json` pesa circa 590 KB perché ogni rotta porta il suo schema intero, senza `$ref`.
+- **Verifica:** catalogo generato uguale a quello costruito dal manifest su 178 tool; 46 test di server MCP ed esecutore passano; banco `cattura_uscite_tool.py` «uguali»; `mcp_server.py --self-check` 178/178; 15 test in `test_interfacce.py`, copertura 99%.
+- **Questioni aperte:** il Dip di R-237 dal registro non è ritoccato (un nodo per PR); i plugin non portano voci finché R-236 non li carica; senza `$ref` il file è grande; il controllo `--check-interfacce` confronta i sottocomandi con il parser da cui il registro nasce, quindi non vede una deriva fra manifest e parser; `tools/list` ricostruisce il registro a ogni chiamata (0,9 contro 2,6 ms).
+### MS-0531 · 2026-12-21 · R-302, jsonschema si importa dentro validate e non in testa al modulo
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** ADR-0192

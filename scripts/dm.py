@@ -1042,6 +1042,10 @@ def costruisci_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true", help="un solo oggetto JSON su stdout")
     p.add_argument("--check", action="store_true",
                    help="esce 1 se il registro non coincide col manifest e col parser")
+    p.add_argument("--check-interfacce", action="store_true",
+                   help="esce 1 se registro, catalogo MCP, openapi.json e sottocomandi non coincidono (R-315)")
+    p.add_argument("--emit-openapi", action="store_true",
+                   help="scrive docs/tools/openapi.json dal registro (R-315); non parte con --sola-lettura")
 
     p = sub.add_parser("plugin", help="il contratto di plugin.toml: lo schema e il validatore (R-312, ADR-0193)")
     g = p.add_mutually_exclusive_group(required=True)
@@ -1056,7 +1060,46 @@ def cmd_registro(args, extra) -> int:
     """Il registro unico: elenco, `--json`, `--check` (R-311)."""
     from dmcore import registro as reg
     ap = costruisci_parser()
+    if args.emit_openapi and (args.check or args.check_interfacce or args.json):
+        print("[dm] registro: --emit-openapi non si combina con --check, --check-interfacce o --json",
+              file=sys.stderr)
+        return 2
+    if args.emit_openapi and getattr(args, "sola_lettura", False):
+        print("[dm] «registro --emit-openapi» scrive docs/tools/openapi.json: in sola lettura non parte.",
+              file=sys.stderr)
+        return 2
     r = reg.costruisci(ap)
+    if args.check and args.check_interfacce:
+        # due controlli chiesti insieme partono entrambi: nessuno resta «non eseguito» in silenzio
+        from dmcore import interfacce
+        errori = reg.verifica(r, ap)["errori"] + interfacce.controlla(r, ap)
+        for riga in errori:
+            print(f"  ✗ {riga}")
+        if not errori:
+            print("✓ registro e interfacce coincidono")
+        return 1 if errori else 0
+    if args.emit_openapi or args.check_interfacce:
+        from dmcore import interfacce
+        if args.emit_openapi:
+            interfacce.OPENAPI_FILE.write_text(interfacce.openapi_testo(r), encoding="utf-8")
+            print(f"✓ scritto {interfacce.OPENAPI_FILE.relative_to(REPO)} "
+                  f"({len(interfacce.openapi(r)['paths'])} rotte)")
+            return 0
+        errori = interfacce.controlla(r, ap)
+        if args.json:
+            print(json.dumps({"versione": 1, "ok": not errori, "errori": errori,
+                              "mcp": len(interfacce.catalogo_mcp(r)),
+                              "rotte": len(interfacce.openapi(r)["paths"]),
+                              "sottocomandi": sum(v["tipo"] == "comando" for v in r.voci())},
+                             ensure_ascii=False, indent=2))
+        else:
+            for riga in errori:
+                print(f"  ✗ {riga}")
+            if not errori:
+                print(f"✓ interfacce: {len(interfacce.catalogo_mcp(r))} tool MCP, "
+                      f"{len(interfacce.openapi(r)['paths'])} rotte REST e "
+                      f"{sum(v['tipo'] == 'comando' for v in r.voci())} sottocomandi coincidono col registro")
+        return 1 if errori else 0
     esito = reg.verifica(r, ap) if args.check else None
     if args.json:
         dati = reg.come_dati(r)

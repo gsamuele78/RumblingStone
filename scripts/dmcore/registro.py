@@ -114,6 +114,9 @@ def voce_di_tool(t: dict, plugin: str = PLUGIN_NUCLEO) -> dict:
         "riassunto": t["summary"],
         "schema_ingresso": d["inputSchema"], "schema_uscita": SCHEMA_USCITA_BUSTA,
         "scrive": e._scrive(t), "esponibile_mcp": e.mcp_eseguibile(t),
+        # quello che MCP e REST mostrano di un tool: le interfacce lo leggono da qui (R-315)
+        "nome_mcp": e.mcp_nome(t["id"]),
+        "descrizione": d["description"], "annotazioni": d["annotations"],
     }
 
 

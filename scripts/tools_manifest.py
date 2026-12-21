@@ -307,6 +307,16 @@ def mcp_eseguibile(t: dict, root: Path | None = None) -> bool:
     return ((root or REPO) / t["path"]).is_file()
 
 
+def mcp_nome(chiave: str) -> str:
+    """Il nome MCP di un tool: `^[A-Za-z0-9_]{1,64}$`. Una regola, per tutti (R-315).
+
+    Era scritta in tre posti (manifest, esecutore, registro) e con una variante in piu':
+    una che cambia da sola fa nascere due nomi per lo stesso tool.
+    """
+    import re
+    return re.sub(r"[^A-Za-z0-9_]", "_", chiave)[:64]
+
+
 def mcp_key(nome_arg: str) -> str:
     """Il nome che un argomento CLI prende dentro l'`inputSchema` MCP.
 
@@ -346,7 +356,7 @@ def emit_mcp(manifest: dict) -> str:
             if a.get("required"):
                 required.append(key)
         tools.append({
-            "name": t["id"].replace("/", "_").replace("-", "_"),
+            "name": mcp_nome(t["id"]),
             # Il caso d'uso viene prima: chi sceglie fra 46 tool ha bisogno di
             # sapere a quale domanda rispondono, non di come sono fatti.
             "description": f'{t["use_case"]}\n\n{t["summary"]}',
