@@ -72,6 +72,18 @@ nel_repo = 58
 voci = 486
 nel_repo = 381
 
+["mostri.core-35--1"]
+voci = 18
+nel_repo = 17
+
+["mostri.eberron-35--3"]
+voci = 9
+nel_repo = 0
+
+["mostri.supplementals-35--5"]
+voci = 20
+nel_repo = 0
+
 [talenti_per_manuale]
 "adventures-35--11|Expedition to Castle Ravenloft" = [3, 3]
 "adventures-35--11|Expedition to the Demonweb Pits" = [3, 3]
@@ -284,3 +296,11 @@ nel_repo = 381
 "supplementals-35--5|Unearthed Arcana" = [50, 17]
 "supplementals-35--5|Weapons of Legacy" = [1, 1]
 "supplementals-35--5|Web 3.5" = [2, 1]
+
+[mostri_per_manuale]
+"core-35--1|Monster Manual v.3.5" = [18, 17]
+"eberron-35--3|Eberron Campaign Setting" = [6, 0]
+"eberron-35--3|Magic of Eberron" = [3, 0]
+"supplementals-35--5|Book of Exalted Deeds" = [15, 0]
+"supplementals-35--5|Libris Mortis: The Book of Undead" = [2, 0]
+"supplementals-35--5|Player's Handbook II" = [3, 0]

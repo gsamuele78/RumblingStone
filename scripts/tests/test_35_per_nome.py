@@ -27,10 +27,10 @@ class ConPerNome(unittest.TestCase):
     def test_misura_commessa_e_coerente(self):
         with open(CARTELLA / "misura.toml", "rb") as f:
             d = tomllib.load(f)
-        for lista in ("talenti", "incantesimi", "classi"):
+        for lista in ("talenti", "incantesimi", "classi", "mostri"):
             totale = sum(v["voci"] for k, v in d.items() if k.startswith(lista + "."))
             dentro = sum(v["nel_repo"] for k, v in d.items() if k.startswith(lista + "."))
-            self.assertGreater(totale, 700, lista)
+            self.assertGreater(totale, 40 if lista == "mostri" else 700, lista)
             self.assertLessEqual(dentro, totale, lista)
         self.assertGreater(sum(v["voci"] for k, v in d.items() if k.startswith("talenti.")), 2500)
 

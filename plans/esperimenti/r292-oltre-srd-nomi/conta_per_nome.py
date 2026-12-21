@@ -3,10 +3,11 @@
 
 Uso: conta_per_nome.py LISTE_DIR [--scrivi|--check]
   LISTE_DIR  le pagine delle liste di dnd.arkalseif.info, una per pagina: feats.N.html, spells.N.html,
-             classes.N.html, dove N e' il numero di pagina. La pagina N si legge con
+             classes.N.html, monsters.N.html, dove N e' il numero di pagina. La pagina N si legge con
              https://dnd.arkalseif.info/<lista>/index.html%3Fpage=N (la forma `?page=N` rende sempre la
              prima: il lotto 18 ha corretto cosi' il lotto 11). Il numero di pagine e' il piu' alto
-             link `page=` della prima pagina (feats 182, spells 255, classes 52 il 21/12/2026).
+             link `page=` della prima pagina (feats 182, spells 255, classes 52, monsters 3 il 21/12/2026: la lista dei mostri del sito e' corta,
+             una cinquantina di voci, perche' D&D Tools ne ha trascritti pochi).
 
 Che cosa misura. Per ogni voce delle liste che appartiene a un'edizione 3.5 (core, supplementals,
 eberron, forgotten realms, dragonlance, adventures: le edizioni 3.0 e Oriental Adventures si
@@ -28,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DATI = ROOT / "sistemi" / "dnd35" / "dati"
-LISTE = {"feats": "talenti", "spells": "incantesimi", "classes": "classi"}
+LISTE = {"feats": "talenti", "spells": "incantesimi", "classes": "classi", "monsters": "mostri"}
 EDIZIONI_35 = ("core-35--1", "supplementals-35--5", "eberron-35--3", "forgotten-realms-35--4", "dragonlance--9", "adventures-35--11")
 FONTE = "dnd.arkalseif.info (copia statica di D&D Tools)"
 BASE = ("barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "wizard",
@@ -55,7 +56,8 @@ def nomi_repo() -> dict[str, set[str]]:
         for per_livello in man[gruppo].values():
             for nomi in per_livello.values():
                 inc |= set(nomi)
-    return {"talenti": {norm(n) for n in talenti}, "incantesimi": {norm(n) for n in inc}, "classi": {norm(n) for n in classi}}
+    mostri = set(_toml("creature_base.toml")["creature_base"]) | set(_toml("creature_base_dndtools.toml")["creature_base_dndtools"])
+    return {"mostri": {norm(n) for n in mostri}, "talenti": {norm(n) for n in talenti}, "incantesimi": {norm(n) for n in inc}, "classi": {norm(n) for n in classi}}
 
 
 def voci(cartella: Path, lista: str):
