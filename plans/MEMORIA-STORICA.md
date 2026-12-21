@@ -6256,3 +6256,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_35_oltre_srd.py` (6 test, 1 con cache `RS_ARK_CACHE`; il nuovo prova la lettura di tutte le pagine e l'errore se ne manca una).
 - **Questioni aperte:** il conto per nome del 3.5 oltre l'SRD, lettura delle liste paginate (solo nomi e numeri, ADR-0126).
 - **Trovato nel repo:** `plans/esperimenti/r292-oltre-srd/misura_35_oltre_srd.py` · `plans/esperimenti/r292-oltre-srd/misura.toml`
+
+### MS-0511 · 2026-12-21 · R-292 lotto 20: le regole in prosa di combattimento e di magia del 3.5
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-292
+- **Temi:** r-292 regole prosa combattimento magia attacchi speciali portata durata srd 3.5
+- **Origine:** criterio aperto di R-292: le tabelle di combattimento e magia c'erano (lotto 9), le regole scritte in prosa no.
+- **Testo:** `estrai_regole_prosa_35.py` legge «Special Attacks» di Combat II e il Magic Overview dell'SRD e scrive `regole_prosa.toml`: 13 attacchi speciali con tipo d'azione, attacco di opportunità citato e modificatori; le portate Close, Medium e Long con base e incremento; 8 durate, 4 bersagli, 4 tempi di lancio. Solo numeri e etichette.
+- **Decisioni:** il file è fra i dati di `regole.tabelle_gioco`, senza capacità nuova: i lettori futuri (R-297) la leggono con quella. Il tipo d'azione si legge solo nel primo capoverso e resta vuoto dove non c'è: meglio vuoto che sbagliato. `testo_cita_aoo` dice che la frase c'è nel testo, non che la regola provochi.
+- **Verifica:** `test_regole_prosa_35.py` (7 test, 1 con cache `RS_SRD_CACHE`), `test_riferimento_plugin.py`, `dm.py sistemi --check`.
+- **Questioni aperte:** PF1e (Core Rulebook) non è fatto; durata e bersagli sono etichette, non il testo delle regole.
+- **Trovato nel repo:** `plans/esperimenti/r292-regole-gioco/estrai_regole_gioco.py` · `sistemi/dnd35/dati/regole_gioco.toml`
