@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
+import unittest
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -16,120 +16,130 @@ from dmcore import esecutore as e  # noqa: E402
 import cattura_uscite_tool as cattura  # noqa: E402
 
 CATALOGO = e.carica()
-
-
-# -- il banco prima/dopo ------------------------------------------------------
-def test_invarianza_descrittori_e_righe_di_comando():
-    """I 174 descrittori MCP e le righe di comando sono quelli della foto di prima."""
-    assert cattura.main([]) == 0
-
-
 CAMPIONE = ["build_legend", "claudeignore_deny", "componenti", "indice_prompt",
             "regole_claude", "validate_norme_editoriali"]
-
-
-def test_invarianza_l_esecutore_riproduce_il_lancio_nudo():
-    """La busta ha l'uscita e il codice che si avrebbero lanciando la riga di comando a mano.
-
-    La foto di prima (`uscite-tool-prima.json`) e' la prova una tantum che il refactoring
-    non ha cambiato le uscite; qui si tiene viva la proprieta' che conta, senza
-    congelare testi che cambiano quando cambia il contenuto del repo.
-    """
-    for nome in CAMPIONE:
-        t = CATALOGO[nome]
-        argv = e.costruisci(t, {})
-        nudo = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True,
-                              env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
-        b = e.esegui(t, argv)
-        assert b["codice"] == nudo.returncode, nome
-        assert b["stdout"] == nudo.stdout, nome
-        assert b["stderr"] == nudo.stderr, nome
-
-
-def test_invarianza_il_server_non_ha_una_copia():
-    testo = (ROOT / "scripts" / "mcp_server.py").read_text(encoding="utf-8")
-    assert "\ndef esegui" not in testo and "\ndef costruisci" not in testo
-    assert "dmcore.esecutore" in testo
-
-
-# -- la busta -----------------------------------------------------------------
-def test_busta_ha_versione_e_campi():
-    b = e.chiama(CATALOGO, "sistemi", {})
-    assert b["versione"] == e.VERSIONE_BUSTA == 1
-    assert {"tool", "ok", "codice", "stdout", "stderr", "durata_s", "troncato",
-            "senso_codice", "errore", "messaggio"} <= set(b)
-    assert b["ok"] is True and b["codice"] == 0 and b["errore"] is None
-    json.dumps(b)  # e' JSON puro
-
-
-def test_busta_un_codice_diverso_da_zero_e_un_risultato():
-    t = {"id": "falso", "exit_codes": {"3": "nessuna proposta"}}
-    b = e.esegui(t, [sys.executable, "-c", "import sys; print('x'); sys.exit(3)"])
-    assert b["ok"] is False and b["codice"] == 3 and b["senso_codice"] == "nessuna proposta"
-    assert e.a_mcp(b)["content"][0]["text"].startswith("[falso: uscita 3 — nessuna proposta]")
-
-
-# -- le sei difese ------------------------------------------------------------
-def test_s1_tool_sconosciuto_e_rifiutato_in_busta():
-    b = e.chiama(CATALOGO, "rm_rf", {})
-    assert b["errore"] == "rifiuto" and "sconosciuto" in b["messaggio"] and b["codice"] is None
-
-
-def test_s2_niente_shell():
-    b = e.esegui({"id": "t"}, [sys.executable, "-c", "import sys; print(sys.argv[1:])", "a; echo $HOME"])
-    assert "a; echo $HOME" in b["stdout"] and "/root" not in b["stdout"]
-
-
-def test_s3_chiave_sconosciuta_e_rifiutata():
-    b = e.chiama(CATALOGO, "sistemi", {"inventata": 1})
-    assert b["errore"] == "rifiuto" and "non previsti" in b["messaggio"]
-
-
-def test_s4_percorso_fuori_dal_repo_e_rifiutato():
-    con_path = next(n for n, t in CATALOGO.items() if any(a["type"] == "path" for a in t.get("args", []))
-                    and not e._scrive(t))
-    t = CATALOGO[con_path]
-    chiave = next(e.mcp_key(a["name"]) for a in t["args"] if a["type"] == "path")
-    with pytest.raises(e.Rifiuto):
-        e.costruisci(t, {**{e.mcp_key(a["name"]): "x" for a in t["args"] if a.get("required")},
-                         chiave: "/etc/passwd"})
-
-
-def test_s5_chi_scrive_non_parte_in_sola_lettura():
-    scrivente = next(n for n, t in sorted(CATALOGO.items()) if e._scrive(t))
-    b = e.chiama(CATALOGO, scrivente, {}, scrittura=False)
-    assert b["errore"] == "rifiuto" and "sola lettura" in b["messaggio"]
-
-
-def test_s6_timeout_e_taglia():
-    b = e.esegui({"id": "lento"}, [sys.executable, "-c", "import time; time.sleep(5)"], timeout=1)
-    assert b["errore"] == "timeout" and b["codice"] is None
-    b = e.esegui({"id": "lungo"}, [sys.executable, "-c", "print('x' * 5000)"], tetto=100)
-    assert b["troncato"] is True and len(b["stdout"]) < 400
-
-
-# -- dm.py --json -------------------------------------------------------------
-@pytest.mark.parametrize("comando", [["sistemi", "--json"], ["doctor", "--json", "--ci"],
-                                     ["bestiario", "--json"]])
-def test_json_dm_stdout_di_soli_dati(comando):
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "dm.py"), *comando],
-                       capture_output=True, text=True, cwd=ROOT, timeout=120)
-    dati = json.loads(r.stdout)            # se c'e' una riga di troppo, qui cade
-    assert isinstance(dati, dict) and r.returncode in (0, 1)
-    if comando[0] == "doctor":
-        assert dati["versione"] == 1 and isinstance(dati["controlli"], list) and dati["controlli"]
-    if comando[0] == "bestiario":
-        assert "estrai" in dati["azioni"]
-
-
-# -- le annotazioni di sola lettura dicono il vero ---------------------------
+COMANDI_JSON = [["sistemi", "--json"], ["doctor", "--json", "--ci"], ["bestiario", "--json"]]
 SCRIVONO_FILE = ["build_emoji_noto", "dm_dossier", "hype_homebrew", "next_session",
                  "session_recap", "update_xp"]
 
 
-@pytest.mark.parametrize("nome", SCRIVONO_FILE)
-def test_scrittura_di_file_misurata_e_dichiarata(nome):
-    """Sei tool che lanciati senza argomenti scrivevano file erano marcati di sola lettura."""
-    assert e._scrive(CATALOGO[nome]), nome
-    assert e.chiama(CATALOGO, nome, {})["errore"] == "rifiuto"
-    assert e.descrittore(nome, CATALOGO[nome])["annotations"]["readOnlyHint"] is False
+class TestBancoPrimaDopo(unittest.TestCase):
+    def test_descrittori_e_righe_di_comando_come_nella_foto(self):
+        """I descrittori MCP e le righe di comando sono quelli della foto di prima."""
+        self.assertEqual(cattura.main([]), 0)
+
+    def test_l_esecutore_riproduce_il_lancio_nudo(self):
+        """La busta ha l'uscita e il codice che si avrebbero lanciando la riga a mano.
+
+        La foto di prima (`uscite-tool-prima.json`) e' la prova una tantum che il
+        refactoring non ha cambiato le uscite; qui si tiene viva la proprieta' che
+        conta, senza congelare testi che cambiano col contenuto del repo.
+        """
+        for nome in CAMPIONE:
+            with self.subTest(nome):
+                t = CATALOGO[nome]
+                argv = e.costruisci(t, {})
+                nudo = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True,
+                                      env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+                b = e.esegui(t, argv)
+                self.assertEqual(b["codice"], nudo.returncode)
+                self.assertEqual(b["stdout"], nudo.stdout)
+                self.assertEqual(b["stderr"], nudo.stderr)
+
+    def test_il_server_non_ha_una_copia(self):
+        testo = (ROOT / "scripts" / "mcp_server.py").read_text(encoding="utf-8")
+        self.assertNotIn("\ndef esegui", testo)
+        self.assertNotIn("\ndef costruisci", testo)
+        self.assertIn("dmcore.esecutore", testo)
+
+
+class TestBusta(unittest.TestCase):
+    def test_versione_e_campi(self):
+        b = e.chiama(CATALOGO, "sistemi", {})
+        self.assertEqual(b["versione"], e.VERSIONE_BUSTA)
+        self.assertEqual(e.VERSIONE_BUSTA, 1)
+        self.assertLessEqual({"tool", "ok", "codice", "stdout", "stderr", "durata_s", "troncato",
+                              "senso_codice", "errore", "messaggio"}, set(b))
+        self.assertTrue(b["ok"])
+        self.assertEqual(b["codice"], 0)
+        self.assertIsNone(b["errore"])
+        json.dumps(b)  # e' JSON puro
+
+    def test_un_codice_diverso_da_zero_e_un_risultato(self):
+        t = {"id": "falso", "exit_codes": {"3": "nessuna proposta"}}
+        b = e.esegui(t, [sys.executable, "-c", "import sys; print('x'); sys.exit(3)"])
+        self.assertFalse(b["ok"])
+        self.assertEqual(b["codice"], 3)
+        self.assertEqual(b["senso_codice"], "nessuna proposta")
+        self.assertTrue(e.a_mcp(b)["content"][0]["text"].startswith("[falso: uscita 3 — nessuna proposta]"))
+
+
+class TestDifese(unittest.TestCase):
+    def test_s1_tool_sconosciuto_e_rifiutato_in_busta(self):
+        b = e.chiama(CATALOGO, "rm_rf", {})
+        self.assertEqual(b["errore"], "rifiuto")
+        self.assertIn("sconosciuto", b["messaggio"])
+        self.assertIsNone(b["codice"])
+
+    def test_s2_niente_shell(self):
+        b = e.esegui({"id": "t"}, [sys.executable, "-c", "import sys; print(sys.argv[1:])", "a; echo $HOME"])
+        self.assertIn("a; echo $HOME", b["stdout"])
+        self.assertNotIn("/root", b["stdout"])
+
+    def test_s3_chiave_sconosciuta_e_rifiutata(self):
+        b = e.chiama(CATALOGO, "sistemi", {"inventata": 1})
+        self.assertEqual(b["errore"], "rifiuto")
+        self.assertIn("non previsti", b["messaggio"])
+
+    def test_s4_percorso_fuori_dal_repo_e_rifiutato(self):
+        con_path = next(n for n, t in CATALOGO.items()
+                        if any(a["type"] == "path" for a in t.get("args", [])) and not e._scrive(t))
+        t = CATALOGO[con_path]
+        chiave = next(e.mcp_key(a["name"]) for a in t["args"] if a["type"] == "path")
+        with self.assertRaises(e.Rifiuto):
+            e.costruisci(t, {**{e.mcp_key(a["name"]): "x" for a in t["args"] if a.get("required")},
+                             chiave: "/etc/passwd"})
+
+    def test_s5_chi_scrive_non_parte_in_sola_lettura(self):
+        scrivente = next(n for n, t in sorted(CATALOGO.items()) if e._scrive(t))
+        b = e.chiama(CATALOGO, scrivente, {}, scrittura=False)
+        self.assertEqual(b["errore"], "rifiuto")
+        self.assertIn("sola lettura", b["messaggio"])
+
+    def test_s6_timeout_e_taglia(self):
+        b = e.esegui({"id": "lento"}, [sys.executable, "-c", "import time; time.sleep(5)"], timeout=1)
+        self.assertEqual(b["errore"], "timeout")
+        self.assertIsNone(b["codice"])
+        b = e.esegui({"id": "lungo"}, [sys.executable, "-c", "print('x' * 5000)"], tetto=100)
+        self.assertTrue(b["troncato"])
+        self.assertLess(len(b["stdout"]), 400)
+
+
+class TestJsonDm(unittest.TestCase):
+    def test_stdout_di_soli_dati(self):
+        for comando in COMANDI_JSON:
+            with self.subTest(comando=comando):
+                r = subprocess.run([sys.executable, str(ROOT / "scripts" / "dm.py"), *comando],
+                                   capture_output=True, text=True, cwd=ROOT, timeout=120)
+                dati = json.loads(r.stdout)  # se c'e' una riga di troppo, qui cade
+                self.assertIsInstance(dati, dict)
+                self.assertIn(r.returncode, (0, 1))
+                if comando[0] == "doctor":
+                    self.assertEqual(dati["versione"], 1)
+                    self.assertTrue(dati["controlli"])
+                if comando[0] == "bestiario":
+                    self.assertIn("estrai", dati["azioni"])
+
+
+class TestAnnotazioniDiScrittura(unittest.TestCase):
+    def test_scrittura_di_file_misurata_e_dichiarata(self):
+        """Sei tool che lanciati senza argomenti scrivevano file erano marcati di sola lettura."""
+        for nome in SCRIVONO_FILE:
+            with self.subTest(nome):
+                self.assertTrue(e._scrive(CATALOGO[nome]))
+                self.assertEqual(e.chiama(CATALOGO, nome, {})["errore"], "rifiuto")
+                self.assertIs(e.descrittore(nome, CATALOGO[nome])["annotations"]["readOnlyHint"], False)
+
+
+if __name__ == "__main__":
+    unittest.main()
