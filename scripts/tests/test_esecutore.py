@@ -24,15 +24,26 @@ def test_invarianza_descrittori_e_righe_di_comando():
     assert cattura.main([]) == 0
 
 
-def test_invarianza_uscite_vere():
-    """Un campione delle uscite vere della foto di prima esce uguale dall'esecutore."""
-    prima = json.loads(cattura.FOTO.read_text(encoding="utf-8"))["tool"]
-    con_uscita = sorted(n for n, v in prima.items() if "uscita" in v)
-    assert len(con_uscita) >= 20, "la foto ha troppo poche uscite vere per essere un banco"
-    for nome in con_uscita[:12]:
-        r = e.a_mcp(e.chiama(CATALOGO, nome, {}))
-        assert r["content"][0]["text"] == prima[nome]["uscita"]["testo"], nome
-        assert r["_codice"] == prima[nome]["uscita"]["codice"], nome
+CAMPIONE = ["build_legend", "claudeignore_deny", "componenti", "indice_prompt",
+            "regole_claude", "validate_norme_editoriali"]
+
+
+def test_invarianza_l_esecutore_riproduce_il_lancio_nudo():
+    """La busta ha l'uscita e il codice che si avrebbero lanciando la riga di comando a mano.
+
+    La foto di prima (`uscite-tool-prima.json`) e' la prova una tantum che il refactoring
+    non ha cambiato le uscite; qui si tiene viva la proprieta' che conta, senza
+    congelare testi che cambiano quando cambia il contenuto del repo.
+    """
+    for nome in CAMPIONE:
+        t = CATALOGO[nome]
+        argv = e.costruisci(t, {})
+        nudo = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True,
+                              env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
+        b = e.esegui(t, argv)
+        assert b["codice"] == nudo.returncode, nome
+        assert b["stdout"] == nudo.stdout, nome
+        assert b["stderr"] == nudo.stderr, nome
 
 
 def test_invarianza_il_server_non_ha_una_copia():
