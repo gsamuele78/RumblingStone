@@ -51,7 +51,7 @@ def nomi_repo() -> dict[str, set[str]]:
     classi = set(_toml("classi_manuali.toml")["classi_manuali"]) | set(_toml("prestigio.toml")["prestigio"]) | set(BASE)
     inc = set(_toml("liste_incantesimi.toml")["scuole"]) | set(_toml("liste_incantesimi_dndtools.toml")["scuole_dndtools"])
     man = _toml("liste_incantesimi_manuali.toml")
-    inc |= set(man["liste_prese"])
+    # `liste_prese` ha per chiave il nome di una classe o di una creatura, non di un incantesimo: non entra.
     for gruppo in ("liste_manuali", "domini_manuali"):
         for per_livello in man[gruppo].values():
             for nomi in per_livello.values():
@@ -64,20 +64,36 @@ def voci(cartella: Path, lista: str):
     """(nome, edizione, titolo del manuale) di ogni voce della lista, in tutte le pagine."""
     prima = (cartella / f"{lista}.1.html").read_text(encoding="utf-8", errors="replace")
     n = max([1] + [int(x) for x in re.findall(r"page=(\d+)", prima)])
+    visti: set = set()
+    prima_pagina = None
     for p in range(1, n + 1):
         f = cartella / f"{lista}.{p}.html"
         if not f.exists():
             raise SystemExit(f"manca la pagina {p} di {n} della lista {lista}: {f.name}")
         t = f.read_text(encoding="utf-8", errors="replace")
+        if any(int(x) > n for x in re.findall(r"page=(\d+)", t)):
+            raise SystemExit(f"la pagina {p} della lista {lista} rimanda oltre la pagina {n}: il numero di pagine e' sbagliato")
+        righe = []
         for riga in re.findall(r"<tr>\s*(.*?)</tr>", t, re.S):
             celle = re.findall(r"<td[^>]*>(.*?)</td>", riga, re.S)
             if len(celle) < 2:
                 continue
             nome = html.unescape(re.sub(r"<[^>]+>", "", celle[0])).strip()
+            # il link del manuale ha un segmento in piu' di quello dell'edizione: rulebooks/<ed>/<manuale>/...
             libro = [(m.group(1), html.unescape(m.group(2)).strip()) for c in celle[1:]
-                     for m in re.finditer(r'href="[^"]*rulebooks/([^/"]+)/[^"]*"[^>]*>([^<]*)', c)]
+                     for m in re.finditer(r'href="[^"]*rulebooks/([^/"]+)/[^/"]+/[^"]*"[^>]*>([^<]*)', c)]
             if nome and libro:
-                yield nome, libro[0][0], libro[0][1]
+                righe.append((nome, libro[0][0], libro[0][1]))
+        if not righe:
+            raise SystemExit(f"la pagina {p} della lista {lista} non ha voci: {f.name}")
+        if p == 1:
+            prima_pagina = righe
+        elif righe == prima_pagina:
+            raise SystemExit(f"la pagina {p} della lista {lista} e' uguale alla prima: la copia ignora il numero di pagina")
+        for r in righe:
+            if r not in visti:  # la stessa voce nello stesso manuale due volte conta una
+                visti.add(r)
+                yield r
 
 
 def misura(cartella: Path) -> dict:

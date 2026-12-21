@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 19: il 3.5 oltre l'SRD contato per nome (talenti 2.788, incantesimi… | 🟢 conti per nome per quattro liste; per i mostri la fonte è corta. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 19: il 3.5 oltre l'SRD contato per nome (talenti 2.787, incantesimi… | 🟢 conti per nome per quattro liste; per i mostri la fonte è corta. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 18: l'indice dei manuali 3.5 letto in tutte le pagine (91 manuali,… | 🟢 91 manuali contati con le pagine dell'indice; il conto per nome è il lotto dopo. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 prova della guida: sistemi minimi dnd5e e pf2e (solo condizioni, 15 e 57… | 🟡 Prova minima fatta; resta il giudizio di Jfs. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 17: i PNG tipo con livelli di classe del PRD PF1e (655 voci, 575 co… | 🟢 655 su 655 con riscontro per conto; senza lettore (12 capacità in tutto). |

@@ -9,8 +9,8 @@ voci = 8
 nel_repo = 8
 
 ["talenti.core-35--1"]
-voci = 137
-nel_repo = 137
+voci = 136
+nel_repo = 136
 
 ["talenti.dragonlance--9"]
 voci = 13
@@ -88,7 +88,7 @@ nel_repo = 0
 "adventures-35--11|Expedition to Castle Ravenloft" = [3, 3]
 "adventures-35--11|Expedition to the Demonweb Pits" = [3, 3]
 "adventures-35--11|Red Hand of Doom" = [2, 2]
-"core-35--1|Dungeon Master's Guide v.3.5" = [15, 15]
+"core-35--1|Dungeon Master's Guide v.3.5" = [14, 14]
 "core-35--1|Monster Manual v.3.5" = [13, 13]
 "core-35--1|Player's Handbook v.3.5" = [109, 109]
 "dragonlance--9|Dragonlance Campaign Setting" = [13, 12]
