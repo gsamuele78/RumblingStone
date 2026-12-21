@@ -6384,4 +6384,3 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py` (4 passati); `RS_PROVA_CACHE=<cartella> python3 plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py --check` (esce 0).
 - **Questioni aperte:** la PR dipende dalla #1010 finché non entra.
 - **Trovato nel repo:** `plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py` · `scripts/tests/test_prova_nuovi_sistemi.py`
-
