@@ -133,7 +133,70 @@
   "strati": "strati_da_mappa.py stile marcata, tratti scalati con K = larghezza/768",
   "misure": "RICERCA §15"
  },
- "standard_mappe_dipinte": {
+ "chiavi_d_area": {
+  "script": "chiavi_da_json.py; strati_da_mappa.py ... --json CONTRATTO.json",
+  "nota": "9 chiavi dal JSON (gruppi di simboli, testo da simboli_locali o legenda universale) al posto delle 5 scritte a mano"
+ },
+ "gate_uscita": {
+  "documento": "GATE-USCITA-LICENZE.md",
+  "esito": "le immagini dipinte non escono; due caselle aperte (prompt con «Paizo adventure path style», mirror del ControlNet)"
+ },
+ "v4_1024": {
+  "lanciata": "2026-12-19T16:28Z, completa prima delle 18:01Z",
+  "cartella": "kaggle/v4-1024",
+  "cambia": "prompt senza «Paizo adventure path style»; ControlNet originale diffusers/controlnet-canny-sdxl-1.0 (revisione eb115a19, licenza openrail++) da dataset privato gianfrancosamuele/rs-r288-controlnet-canny-sdxl, fp16 sha256 b2e7d3921058a442cc80430d1ec8847f42599c705e2451c95e77cf4dcf8d6c25 (lfs.oid dell'originale)",
+  "sha_kernel": {
+   "controlnet": true,
+   "unet": true,
+   "text_encoder_2": true
+  },
+  "esito": "9 immagini pixel per pixel identiche alla v3 (differenza massima 0)",
+  "perche": "il prompt ha 109 token CLIP e il limite è 77: da «dark solid rock walls» in poi, compreso «Paizo adventure path style», non è mai stato letto; i pesi del mirror e dell'originale hanno lo stesso sha256",
+  "misure_standard_invariate": [
+   0.357,
+   0.515,
+   0.233,
+   93,
+   0.2691,
+   0.152
+  ]
+ },
+ "v5_1024": {
+  "lanciata": "2026-12-19T20:32Z, completa prima delle 21:18Z",
+  "cartella": "kaggle/v5-1024",
+  "cambia": "solo il prompt: 77 token CLIP (la v3 e la v4 ne avevano 109, letti 77); stessi pesi della v4, semi 0-2, scale 0,6/0,8/1,0",
+  "sha_kernel": {
+   "controlnet": true,
+   "unet": true,
+   "text_encoder_2": true
+  },
+  "misure_seme0_scala0.6_filtro_forte_strati": {
+   "v3_standard": [
+    0.357,
+    0.515,
+    0.233,
+    93,
+    0.2691,
+    0.152
+   ],
+   "v5": [
+    0.402,
+    0.515,
+    0.248,
+    91,
+    0.2534,
+    0.205
+   ],
+   "distanza": {
+    "v3": 1.37,
+    "v5": 1.06
+   }
+  },
+  "gate_oggetti": "5/5 passano (AUC 0,95-0,99, richiamo 0,82-0,91)",
+  "voto_cieco": "in attesa di Jfs; chiave in /mnt/project-files/pipeline-ibride-2026-12-18/p4/uscite-v5/CHIAVE-NON-MOSTRARE.json",
+  "stato": "lo standard resta la v3 finché Jfs non sceglie"
+ },
+ "standard_mappe_dipinte_precedente_v3": {
   "scelto_da": "Jfs, 19/12 06:58 UTC: «usa tutto quello che è servito per fare la parte sx e mettiamola come standard»",
   "pittura": "v3_1024, ControlNet 0,6, seme 0 (la B del voto cieco del 18/12)",
   "post_elaborazione": "post_contrasto_locale.py SRC DST forte (CLAHE clip 2,5 8x8 su L di Lab, unsharp 1,6/-0,6 sigma 2)",
@@ -203,67 +266,26 @@
    }
   }
  },
- "chiavi_d_area": {
-  "script": "chiavi_da_json.py; strati_da_mappa.py ... --json CONTRATTO.json",
-  "nota": "9 chiavi dal JSON (gruppi di simboli, testo da simboli_locali o legenda universale) al posto delle 5 scritte a mano"
- },
- "gate_uscita": {
-  "documento": "GATE-USCITA-LICENZE.md",
-  "esito": "le immagini dipinte non escono; due caselle aperte (prompt con «Paizo adventure path style», mirror del ControlNet)"
- },
- "v4_1024": {
-  "lanciata": "2026-12-19T16:28Z, completa prima delle 18:01Z",
-  "cartella": "kaggle/v4-1024",
-  "cambia": "prompt senza «Paizo adventure path style»; ControlNet originale diffusers/controlnet-canny-sdxl-1.0 (revisione eb115a19, licenza openrail++) da dataset privato gianfrancosamuele/rs-r288-controlnet-canny-sdxl, fp16 sha256 b2e7d3921058a442cc80430d1ec8847f42599c705e2451c95e77cf4dcf8d6c25 (lfs.oid dell'originale)",
-  "sha_kernel": {
-   "controlnet": true,
-   "unet": true,
-   "text_encoder_2": true
+ "standard_mappe_dipinte": {
+  "scelto_da": "Jfs, 21/12 06:26 UTC, sul confronto a pannelli: «mi piace il pannello a destra» (la v5 con i colori della v3 e gli angoli in alto della v3). Sostituisce lo standard del 19/12 (v3), che resta in standard_mappe_dipinte_precedente_v3",
+  "pittura": "v5_1024 (prompt da 77 token, kaggle/v5-1024, ControlNet 0,6, seme 0) e v3_1024 (kaggle/v3-1024, stesso seme e scala) per colore e angoli",
+  "passi": [
+   "trasferisci_colore.py DETTAGLIO=v5 COLORE=v3 loc6.png locale 6 (luminosità v5, canali a e b della v3 sfocati di 6 px)",
+   "composita_muri.py loc6.png v3.png CONTRATTO.json comp.png (celle muro del JSON dalla v3)",
+   "post_contrasto_locale.py comp.png comp-f.png forte",
+   "strati_da_mappa.py comp-f.png MASTER.md USCITA.png marcata --json CONTRATTO.json"
+  ],
+  "misure_contro_5_ap": {
+   "saturazione": 0.353,
+   "valore": 0.532,
+   "rms": 0.25,
+   "colori_90": 90,
+   "bordi": 0.2567,
+   "otsu": 0.204,
+   "distanza_somma_scarti_normalizzati": 1.11,
+   "metriche_dentro_su_6": 3
   },
-  "esito": "9 immagini pixel per pixel identiche alla v3 (differenza massima 0)",
-  "perche": "il prompt ha 109 token CLIP e il limite è 77: da «dark solid rock walls» in poi, compreso «Paizo adventure path style», non è mai stato letto; i pesi del mirror e dell'originale hanno lo stesso sha256",
-  "misure_standard_invariate": [
-   0.357,
-   0.515,
-   0.233,
-   93,
-   0.2691,
-   0.152
-  ]
- },
- "v5_1024": {
-  "lanciata": "2026-12-19T20:32Z, completa prima delle 21:18Z",
-  "cartella": "kaggle/v5-1024",
-  "cambia": "solo il prompt: 77 token CLIP (la v3 e la v4 ne avevano 109, letti 77); stessi pesi della v4, semi 0-2, scale 0,6/0,8/1,0",
-  "sha_kernel": {
-   "controlnet": true,
-   "unet": true,
-   "text_encoder_2": true
-  },
-  "misure_seme0_scala0.6_filtro_forte_strati": {
-   "v3_standard": [
-    0.357,
-    0.515,
-    0.233,
-    93,
-    0.2691,
-    0.152
-   ],
-   "v5": [
-    0.402,
-    0.515,
-    0.248,
-    91,
-    0.2534,
-    0.205
-   ],
-   "distanza": {
-    "v3": 1.37,
-    "v5": 1.06
-   }
-  },
-  "gate_oggetti": "5/5 passano (AUC 0,95-0,99, richiamo 0,82-0,91)",
-  "voto_cieco": "in attesa di Jfs; chiave in /mnt/project-files/pipeline-ibride-2026-12-18/p4/uscite-v5/CHIAVE-NON-MOSTRARE.json",
-  "stato": "lo standard resta la v3 finché Jfs non sceglie"
+  "scarto_dichiarato": "RMS 0,250 oltre 0,22 e bordi 0,257 oltre 0,15 (grana del filtro); Otsu 0,204 sotto 0,21 di poco. Tre post-elaborazioni sulla CPU (colore, unione dei muri, filtro forte): nessuna è pittura del modello. Una sola mappa, un solo seme.",
+  "limite": "il trasferimento di colore e l'unione dei muri vanno rifatti per ogni mappa; il confine dei muri viene dal JSON, quindi vale solo dove le due pitture hanno la stessa pianta"
  }
 }
