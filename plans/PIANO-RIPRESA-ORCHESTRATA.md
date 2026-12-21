@@ -2176,7 +2176,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] lotto 1: le condizioni PF2e sono i 42 nomi di Player Core, senza rimandi nel testo, con legacy e avventura a parte · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py`
     - [x] lotto 2: i 14 veleni dell'SRD 5.2.1 per 5.x (nome, via, prezzo, CD, tiro salvezza, danni, se la riuscita li dimezza, durata); l'attribuzione CC-BY-4.0 sta in `LICENSES.md`; le abilità di 5.x non entrano, perché `lessico.abilita` è il lessico italiano dei termini ufficiali (ADR-0110) e un elenco inglese lo falserebbe · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k 5e_veleni`
-    - [ ] lotto 3: pericoli e afflizioni per PF2e (le abilità solo con il lessico italiano) · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k pf2e_pericoli`
+    - [x] lotto 3: pericoli, malattie e maledizioni per PF2e, con i d'avventura solo come conto per fonte; le abilità restano aperte e entrano solo con i nomi italiani · `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k pf2e_pericoli`
     - [ ] una prova di 5.x o PF2e al tavolo · `non verificabile: la prova sta a Jfs`
 
 - [ ] **R-299** Standard di pipeline per ogni mappa e ogni immagine: un plugin di dm.py con manifest dichiarativo, un lanciatore generico per Kaggle e la guida per rifarla in locale

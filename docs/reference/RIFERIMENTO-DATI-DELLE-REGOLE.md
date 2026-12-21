@@ -37,6 +37,8 @@ I conteggi sono quelli dei file al merge del lotto 12 e li rimisura `audit_usabi
 
 `dnd5e` ha `regole.veleni_malattie` con i 14 veleni dell'SRD 5.2.1: nome, via, prezzo, CD, tiro salvezza e, dove il testo li dà, danni come dadi, se la riuscita li dimezza e durata. Nessuna malattia. Estrattore `r320-5x-veleni` (R-320, lotto 2).
 
+`pf2e` ha `regole.trappole` e `regole.veleni_malattie` dall'indice di Archives of Nethys (R-320, lotto 3): pericoli, malattie e maledizioni dei manuali di regole in una lista `regola` e, per lo stesso nome in un manuale più recente, in una lista `legacy` (vale la data di uscita: deduzione dichiarata, perché l'indice lega i doppioni con `remaster_id` e `legacy_id` solo in parte). Quelli d'avventura sono Product Identity di Paizo e restano come conto per fonte (`*_avventura_per_fonte`), senza nomi. L'estrattore `r320-pf2e-pericoli` si ferma se all'indice manca una fonte attesa. Nessuna descrizione di regola.
+
 ## Fonti e licenza
 
 - 3.5: SRD d20 (OGL 1.0a), letto dalla copia in Markdown `olimot/srd-v3.5-md` fissata a un commit; per il 3.5 oltre l'SRD, solo conti per manuale (`r292-oltre-srd`), nessun dato di gioco.
