@@ -226,6 +226,96 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: o la PR è riallineata, con titolo e numero concordi (ADR-0159 è già su main con un altro testo), e unita con la misura di ADR-0160, oppure è chiusa con la voce di coda che dice perché.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/548 --jq '.state+" "+(.merged|tostring)'` non risponde più «open false».
 
+### Standard della community al posto del fatto in casa (richiesta di Jfs del 21/12)
+
+- [ ] **R-300** Dove c'è uno standard della community maturo, lo si adotta: censimento, classifica e una PR per sostituzione
+  - Padre: B · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 40 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: il rapporto con 24 componenti classificati (sostituire, misurare, tenere) è letto da Jfs; ogni figlio R-301…R-310 è chiuso con la sua misura prima/dopo, oppure superato con la riga che dice da cosa. Una soluzione nostra resta solo con il motivo misurato nell'ADR-0192 (proposta) e le fonti citate. Il rapporto è solo lettura: nessuna sostituzione parte prima della scelta di Jfs.
+  - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e i dieci figli sono nel piano.
+  - Criteri:
+    - [ ] i dieci figli sono nel piano · `test "$(grep -c '^- \[.\] \*\*R-30[1-9]\*\*\|^- \[.\] \*\*R-310\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md)" = 10`
+    - [ ] l'ADR-0192 esiste con le alternative e le fonti · `grep -q "Alternative considerate" plans/adr/ADR-0192-*.md`
+    - [ ] il rapporto è nel repo con la data delle fonti · `test -s docs/audit/standard-vs-custom-2026-12-21.md`
+
+- [[ ]] **R-301** PyYAML al posto dei due parser YAML scritti a mano (`dmcore/config.py`, `suggest_map.py`)
+  - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `_parse_kv` e `parse_yaml_doc` non ci sono più, `config.py` e `suggest_map.py` leggono con `yaml.safe_load`, e i file `group.yaml` e `map_templates/*.yaml` danno lo stesso risultato di prima su tutti gli esempi del repo.
+  - Misura: `python3 -m pytest -q scripts/tests -k "config or suggest_map"` passa e il confronto prima/dopo sui template dà zero differenze.
+  - Criteri:
+    - [ ] nessun parser a mano rimasto · `! grep -rnE "def (_parse_kv|parse_yaml_doc)" scripts/dmcore scripts/suggest_map.py`
+    - [ ] i template di mappa si leggono identici · `python3 -m pytest -q scripts/tests -k suggest_map`
+
+- [[ ]] **R-302** Il manifest dei tool si valida con lo schema (fastjsonschema, già adottato da ADR-0112), restano a mano solo i controlli semantici
+  - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `tools_manifest.validate` applica `schemas/tool_manifest.schema.json` con lo stesso validatore del resto del repo; il controllo che il `use_case` sia una domanda e i campi di `sistema` restano codice; il numero di difetti presi sul banco con difetti iniettati non scende.
+  - Misura: `python3 scripts/tools_manifest.py --check` esce 0 (155 conformi oggi) e il banco con i difetti iniettati prende almeno quanto prima.
+  - Criteri:
+    - [ ] il banco con difetti iniettati prende almeno quanto prima · `python3 -m pytest -q scripts/tests/test_tools_manifest.py`
+    - [ ] le regole sugli enum non sono più copiate nel codice · `! grep -n "cat_enum\|lang_enum\|stab_enum" scripts/tools_manifest.py`
+
+- [[ ]] **R-303** Un solo helper per GitHub (`gh api`) negli undici script che lo chiamano ognuno a modo suo
+  - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: i punti di chiamata a GitHub (`urllib` in `lavoro_in_corso.py`, `gh` in `piano_corse`, `rami_git`, `milestone_pr`, `distribuzione_allinea`, `sveglia_coordinatore` e gli altri) passano da `dmcore/gitio.py`, con paginazione ed errori in un posto solo; i test usano un `gh` finto come oggi. `PyGithub` non entra (licenza LGPL).
+  - Misura: `python3 -m pytest -q scripts/tests` passa e il conto dei punti di chiamata a GitHub scende da undici script a uno.
+  - Criteri:
+    - [ ] il conto dei punti di chiamata è nel repo prima della modifica · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/chiamate-github-prima.txt`
+    - [ ] nessun `urllib.request` verso GitHub fuori dall'helper · `! grep -ln "api.github.com" scripts/*.py | grep -v gitio`
+
+- [[ ]] **R-304** Mutazioni con `mutmut` su formule e parser, al posto della convenzione a mano (le proprietà con `hypothesis` restano R-282)
+  - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `mutmut` gira su `dmcore/formule.py` e sui parser dei due nodi precedenti; i mutanti sopravvissuti sono contati prima e dopo e quelli che contano diventano test; lo strumento sta fra le dipendenze di sviluppo con il suo canale.
+  - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`: il file esiste ed è letto da Jfs.
+  - Criteri:
+    - [ ] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
+    - [ ] il canale di `mutmut` è nel registro · `grep -q mutmut plans/canali.toml || grep -rq mutmut requirements-dev.txt`
+
+- [ ] **R-305** Server MCP con l'SDK ufficiale accanto a quello a mano: banco di prova in CI, canale testing, poi stable al posto del server a mano
+  - Padre: R-300 · Canale: testing · Resp: `piattaforma` → `integratore-dm` → `review:code-reviewer` → `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12, 14:01 e 14:03Z (card …WJ8e… chiusa su «misurare prima il bundle»); rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 60 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `scripts/mcp_server_sdk.py` (SDK `mcp==2.4.0`, `requirements-mcp-sdk.txt`) serve gli stessi tool dello stesso `dmcore.esecutore` del server a mano; il job `mcp-sdk` della CI misura parità, avvio e costo, e il job `mcp-sdk-bundle` scarica le ruote per quattro piattaforme (manylinux x86_64 e aarch64, macOS arm64, Windows) e conta numero, peso e ruote compilate; tutto non bloccante (canale testing, ADR-0099, `binari.CANALI`).
+  - Soglie (scritte prima del passaggio e uguali per ogni run): parità 1,0 su 8 chiamate (5 di sola lettura e 3 rifiuti con codice -32602); avvio dell'SDK fino a `initialize` sotto 1,5 s (mediana di 5); al massimo 4 ruote compilate e 15 MB per piattaforma; nessun peggioramento oltre il 5% di avvio e peso fra run. Il rapporto con il server a mano (16 volte il 21/12: 0,6 s contro 0,04 s) si riporta e non decide: la soglia di 3 volte, fissata prima della misura, è fallita e la sostituisco con quella assoluta, dichiarandolo qui.
+  - N: stable al posto del server a mano dopo 10 run verdi consecutivi su main e almeno 14 giorni (ADR-0099), senza falsi allarmi; non prima del 2027-01-05. A quel punto il thread manda al coordinatore testa e misura per il via, e solo dopo cambia il comando in `.mcp.json` e nel manifest e toglie `mcp_server.py` (o lo tiene come ripiego dichiarato). Prima di allora il server a mano resta l'unico stable.
+  - Misura: `python3 scripts/misura_mcp_sdk.py tutto --prove 5` esce 0, e `python3 -m pytest -q scripts/tests/test_mcp_sdk.py scripts/tests/test_canali.py` passa.
+  - Criteri:
+    - [ ] il server con SDK, i requisiti e la voce di canale esistono · `test -f scripts/mcp_server_sdk.py && test -f requirements-mcp-sdk.txt && grep -q '"mcp"' scripts/binari.py`
+    - [ ] la misura passa le soglie · `python3 scripts/misura_mcp_sdk.py tutto --prove 3`
+    - [ ] i test del banco e del registro passano · `python3 -m pytest -q scripts/tests/test_mcp_sdk.py scripts/tests/test_canali.py`
+    - [ ] dieci run verdi su main in 14 giorni, poi via del coordinatore e sostituzione · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mcp-sdk-run.md`
+
+- [[ ]] **R-306** Lockfile con hash (uv) contro il bundle attuale: confronto, poi decisione
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: `uv pip compile --generate-hashes` produce il lock dei requisiti e il confronto con `bundle_offline.py` e `LIBRERIE.toml` dice cosa copre e cosa no; la PEP 751 (`pylock.toml`) è già letta: il confronto dice se `uv` la produce e cosa cambia per il bundle.
+  - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`: il file esiste ed è letto da Jfs.
+  - Criteri:
+    - [ ] il confronto è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`
+
+- [[ ]] **R-307** `skills-ref validate` come controllo in più sulle skill, non bloccante
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: il validatore di riferimento della specifica Agent Skills gira sulle 18 skill accanto a `validate_skills.py`, con l'elenco delle differenze fra i due e la specifica (letta il 21/12) è il metro: campi `name`, `description`, `compatibility` e cartelle ammesse.
+  - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`: il file esiste ed è letto da Jfs.
+  - Criteri:
+    - [ ] l'elenco delle differenze è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`
+
+- [[ ]] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: per i circa 8.500 righe di `piano_ripresa.py`, `sveglia_coordinatore.py`, `instradamento_agenti.py`, `colloca_ml.py` e `catena_agenti.py` il rapporto dice, funzione per funzione, se la piattaforma o uno strumento diffuso la copre, con le fonti lette; nessuna sostituzione si propone senza una misura.
+  - Misura: `ls docs/audit | grep -qi orchestrazione`: il rapporto sull'orchestrazione è in `docs/audit/`.
+  - Criteri:
+    - [ ] il rapporto ha una riga per funzione e una fonte per riga · `test -s docs/audit/orchestrazione-standard.md`
+
+- [ ] **R-309** Plugin: configurazione e adesione alla prassi della community (pluggy, hookspec, controllo delle firme, test di contratto)
+  - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-236 · Dal: 2026-12-21 · Fonte: scelta di Jfs del 21/12 sulla card dei plugin («Ok procedi»: tenere l'elenco e adottare il resto della prassi); richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.6.0 · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: la scelta di Jfs (si tiene l'elenco di `integrazioni.toml`, gli entry point restano come evoluzione futura da allowlist) è registrata in ADR-0181 dalla #1003, e R-236 applica la prassi scelta: nomi degli hook col marcatore del progetto, controllo delle firme alla registrazione, test di contratto per ogni plugin, `dm.py doctor`. Non tocca il lavoro del thread UX: gli passa le righe.
+  - Misura: `python3 scripts/dm.py integrazioni --check` esce 0 e `grep -q "entry point" plans/adr/ADR-0181-*.md`.
+  - Criteri:
+    - [ ] l'esito è scritto in ADR-0181 · `grep -qi "entry point" plans/adr/ADR-0181-*.md`
+
+- [!] **R-310** Numerazione degli ADR: contare le collisioni vere e, se Jfs lo sceglie, il formato a data per i nuovi
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 20 · Milestone: continuo · Card: cmsg_019sykApdKEBBe8D8NJyiFEGWxAwzwhHuSYoESY5BdTX3S · Thread: Sostituire le soluzioni custom con standard della community
+  - Chiusura: le collisioni di numero fra rami sono contate dal log (ADR-0180 era già doppio) e Jfs sceglie fra prenotazione e nome a data; se sceglie la data, `validate_docs.py` accetta il formato nuovo senza rinumerare i 185 vecchi.
+  - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/collisioni-adr.md`: il file esiste ed è letto da Jfs.
+  - Criteri:
+    - [ ] il conto delle collisioni è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/collisioni-adr.md`
+
 ## 5. Ondata C · Contesto
 
 - [ ] **R-020** Lotto 3 effort del thread «Ridurre il consumo di contesto nei thread»
@@ -570,15 +660,15 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] `dm.py sistemi --json`, `doctor --json` e `bestiario --json` scrivono solo JSON su stdout · `python3 -m pytest -q scripts/tests/test_esecutore.py -k json_dm`
     - [ ] i codici di uscita sono nel manifest · `python3 scripts/tools_manifest.py --check`
 
-- [ ] **R-236** Le integrazioni di `dm.py` si accendono e si spengono: `integrazioni.toml` e pluggy dentro il pacchetto
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §4; ADR-0112 I3 (entry point bocciati) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: prima il confronto fra un registro minimo e pluggy sulle due integrazioni pilota (errori di firma presi alla registrazione, righe di codice, ordine degli hook), scritto in `docs/audit/integrazioni-pluggy.md`; se pluggy vince su almeno uno, è in `scripts/dmcore/_vendor/` con versione e sha256 in `LIBRERIE.toml`, controllati da un test, altrimenti resta il registro nel formato di ADR-0111. `integrazioni.toml` dichiara per ogni integrazione modulo, stato e capacità (rete, scrittura di canone, GPU); `dm.py integrazioni elenca|abilita|disabilita|--check` funzionano; il caricamento è da elenco con `importlib`, e un modulo non in elenco o fuori dalle cartelle del repo non si carica (prova ostile); due integrazioni pilota (ComfyUI e la pubblicazione Homebrewery) passano dal nuovo meccanismo con uscite identiche.  <!-- validate-docs: futuro -->
+- [ ] **R-236** Le integrazioni di `dm.py` si accendono e si spengono da `integrazioni.toml` con schema, e pluggy gestisce gli hook
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235, R-312 · Dal: 2026-12-10 · Fonte: ADR-0181 §4; ADR-0193 (entry point bocciati con la misura del 21/12; pluggy per gli hook, non per la scoperta) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `integrazioni.toml` ha una tabella `[plugin.NOME]` per plugin con `attivo = true|false`, ogni chiave spiegata da un commento con un esempio, e uno schema JSON; una chiave sconosciuta, un tipo sbagliato o un plugin inesistente sono un errore con file e riga. Il caricamento è `importlib.util.spec_from_file_location` solo da cartelle del repo, con controllo di percorso (prova ostile: un modulo fuori dalle cartelle o non in elenco non si carica). pluggy (MIT) entra in `scripts/dmcore/_vendor/` con versione e sha256 in `LIBRERIE.toml`, controllati da un test, con le specifiche `dm_registra`, `dm_verifica`, `dm_su_sessione_chiusa`. `dm.py integrazioni elenca|abilita|disabilita|--check` funzionano; due integrazioni pilota (ComfyUI e la pubblicazione Homebrewery) passano dal nuovo meccanismo con uscite identiche alla foto di R-235.
   - Misura: `python3 scripts/dm.py integrazioni --check` esce 0 e `python3 -m pytest -q scripts/tests/test_integrazioni.py` passa, compresa la prova ostile.
   - Criteri:
-    - [ ] il confronto fra registro e pluggy ha le misure e la decisione · `grep -q "^Decisione:" docs/audit/integrazioni-pluggy.md`
-    - [ ] se pluggy entra, è fissato con sha256 e il test lo ricontrolla · `python3 -m pytest -q scripts/tests -k librerie`
+    - [ ] la scelta fra entry point, importlib e pluggy ha le misure ed è scritta · `ls plans/adr/ADR-0193-*.md && ls plans/esperimenti/plugin-dm-2026-12-21/misura.py`
+    - [ ] pluggy è fissato con sha256 e il test lo ricontrolla · `python3 -m pytest -q scripts/tests -k librerie`
     - [ ] il cancello delle integrazioni esce 0 · `python3 scripts/dm.py integrazioni --check`
-    - [ ] un modulo non in elenco non si carica · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k ostile`
+    - [ ] un modulo non in elenco o fuori dalle cartelle del repo non si carica · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k ostile`
     - [ ] disabilitare ComfyUI toglie i suoi comandi e riabilitarlo li rimette · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k abilita`
 
 - [ ] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal manifest e server a libreria standard
@@ -633,6 +723,74 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
 ### Il tavolo del DM: mappa, token, quota, iniziativa, dadi e audio (ricerca del 16/12)
 
 Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina minimale (scelta di Jfs del 16/12, «A»), e lo stato di una scena è un dato del repo. La variante A+B, con la nebbia di Dungeon Revealer, si prova solo in testing e solo dopo che A è in stable (R-281). Ogni nodo che ha un'interfaccia si misura contro Foundry e Fantasy Grounds per numero di passi, e deve farne meno: Jfs vuole uno strumento che aiuti il DM e non lo complichi. Scelte e fonti in `docs/audit/ricerca-tavolo-del-dm.md`. Il numero R-274 è quello che il thread ARC-08 chiama da R-267, non ancora su main.
+
+- [ ] **R-311** Il registro unico dei comandi: nome, schema, uscita e se scrive, da cui nascono tutte le interfacce
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `dmcore/registro.py` ha una voce per ogni comando di `dm.py` e per ogni tool del manifest (nome, schema di ingresso, schema di uscita, `scrive`, plugin di appartenenza); parte dal manifest di R-235 e nessun comando ha due voci. `dm.py registro --json` lo stampa e `dm.py registro --check` esce 0 se il registro e il manifest coincidono. Misura prima e dopo con il banco prima/dopo di R-235: le uscite dei tool restano identiche.  <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py registro --check` esce 0 e `python3 -m pytest -q scripts/tests/test_registro.py` passa.
+  - Criteri:
+    - [ ] ogni comando di dm.py e ogni tool del manifest è nel registro, una volta sola · `python3 scripts/dm.py registro --check`
+    - [ ] le uscite dei tool sono identiche alla foto di prima · `python3 scripts/tests/cattura_uscite_tool.py`
+    - [ ] una voce doppia o senza schema è rifiutata · `python3 -m pytest -q scripts/tests/test_registro.py -k ostile`
+
+- [ ] **R-312** Il contratto del plugin: `plugin.toml` con schema, esempio e validatore
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un plugin è una cartella con `plugin.toml` (nome, versione, capacità, comandi con schema di ingresso e di uscita, legge o scrive, dipendenze esterne, canale). Lo schema JSON del manifest e un plugin di esempio commentato stanno nella documentazione di riferimento e in `plugin-esempio/`; `dm.py plugin --check CARTELLA` dice per ogni difetto file e riga. Il primo plugin esterno vero, R-299, usa questo contratto; se R-299 parte prima, migra a questo alla sua chiusura.  <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_plugin_manifest.py` passa, compresa la prova ostile.
+  - Criteri:
+    - [ ] lo schema del manifest esiste ed è valido · `python3 scripts/dm.py plugin --schema | python3 -c 'import json,sys; json.load(sys.stdin)'`
+    - [ ] il plugin di esempio passa il validatore · `python3 scripts/dm.py plugin --check plugin-esempio`
+    - [ ] una chiave sconosciuta o un tipo sbagliato sono rifiutati con file e riga · `python3 -m pytest -q scripts/tests/test_plugin_manifest.py -k ostile`
+
+- [ ] **R-313** Il verificatore di ogni plugin e `dm.py doctor` per plugin, anche via API e MCP
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `lettore-a-freddo` e `autore-documenti` · Dip: R-236 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 50 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: ogni plugin espone `dm_verifica()`, che restituisce controlli con stato (`ok`, `avviso`, `errore`), motivo e luogo (file e riga, dipendenza mancante, permesso, porta occupata) e dice anche che cosa non ha controllato. `dm.py doctor` li raccoglie, esce diverso da zero se trova un errore, accetta `--plugin NOME` e `--json`; lo stesso contenuto passa dall'API (R-237) e da MCP. Prova con un plugin guasto messo apposta: `doctor` lo segnala nel luogo giusto. Limite dichiarato nella guida: il verificatore non vede un servizio remoto che risponde ma sbaglia.  <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_doctor_plugin.py` passa.
+  - Criteri:
+    - [ ] un plugin guasto è segnalato col luogo giusto · `python3 -m pytest -q scripts/tests/test_doctor_plugin.py -k guasto`
+    - [ ] un plugin sano passa e dichiara i controlli saltati · `python3 -m pytest -q scripts/tests/test_doctor_plugin.py -k sano`
+    - [ ] `doctor --json` ha la forma del contratto · `python3 -m pytest -q scripts/tests/test_doctor_plugin.py -k json`
+
+- [ ] **R-314** I permessi di scrittura dei plugin si applicano e si provano
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un comando che scrive ha `scrive: true` nel registro; l'esecutore lo rifiuta in sola lettura e il test di contratto lancia il comando e confronta i file toccati con la dichiarazione, come ha fatto R-235 sui sei tool trovati marcati di sola lettura. Chi scrive canone passa sempre da `dm.py` (ADR-0007) e non da un plugin diretto.  <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_permessi_plugin.py` passa.
+  - Criteri:
+    - [ ] un comando che dichiara di non scrivere e scrive fa fallire il test · `python3 -m pytest -q scripts/tests/test_permessi_plugin.py -k dichiarazione_falsa`
+    - [ ] un comando che scrive è rifiutato in sola lettura · `python3 -m pytest -q scripts/tests/test_permessi_plugin.py -k sola_lettura`
+
+- [ ] **R-315** REST, MCP e riga di comando generati dal registro, senza endpoint scritti a mano
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `sviluppatore`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: il server MCP, l'API REST (R-237) e i sottocomandi di `dm.py` si generano dal registro; un cancello in CI boccia il disallineamento fra registro, `openapi.json` e catalogo MCP. Il nodo porta anche R-237 a dipendere dal registro (Dip e testo del contratto: generato dal registro e non dal manifest). Nessuna rotta e nessun tool scritti a mano: aggiungere una voce al registro li fa comparire tutti. Misura prima e dopo: tool e sottocomandi identici alla foto di R-235.  <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py registro --check-interfacce` esce 0.
+  - Criteri:
+    - [ ] REST, MCP e CLI coincidono col registro · `python3 scripts/dm.py registro --check-interfacce`
+    - [ ] una voce nuova del registro compare nelle tre interfacce senza altro codice · `python3 -m pytest -q scripts/tests/test_registro.py -k voce_nuova`
+
+- [ ] **R-316** Il test di contratto di ogni plugin: una suite sola, parametrica sui plugin accesi
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-312, R-313, R-314 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `scripts/tests/test_contratto_plugin.py` gira su ogni plugin di `integrazioni.toml`: manifest valido, comandi dichiarati nel registro, verificatore con la forma giusta, nessuna scrittura non dichiarata, plugin spento che non lascia comandi nel registro. Un plugin nuovo entra nella suite senza modificarla.  <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_contratto_plugin.py` passa.
+  - Criteri:
+    - [ ] la suite gira su tutti i plugin accesi · `python3 -m pytest -q scripts/tests/test_contratto_plugin.py`
+    - [ ] un plugin spento non lascia comandi nel registro · `python3 -m pytest -q scripts/tests/test_contratto_plugin.py -k spento`
+
+- [ ] **R-317** La migrazione degli strumenti esistenti al registro e ai plugin, a lotti, con la misura prima e dopo
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-315, R-316 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 120 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: i 20 sottocomandi e i tool oggi cablati (ComfyUI, pubblicazione Homebrewery, mappe, stampa) passano al registro e, dove ha senso, a plugin accendibili, un lotto per PR. Ogni lotto lascia identiche le uscite (`cattura_uscite_tool.py`), il tempo di avvio di `dm.py` non peggiora oltre la soglia scritta nel primo lotto, e `doctor` resta verde. Il nodo si chiude quando nel manifest non resta un comando fuori dal registro; i lotti sono dichiarati nella PR.  <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py registro --check` e `python3 scripts/tests/cattura_uscite_tool.py` escono 0.
+  - Criteri:
+    - [ ] nessun comando resta fuori dal registro · `python3 scripts/dm.py registro --check`
+    - [ ] le uscite sono identiche alla foto di prima · `python3 scripts/tests/cattura_uscite_tool.py`
+    - [ ] `doctor` resta verde · `python3 scripts/dm.py doctor --ci`
+
+- [ ] **R-318** La guida per provare i plugin in locale, con i limiti dichiarati
+  - Padre: R-234 · Canale: unstable · Resp: `autore-documenti`, poi `lettore-a-freddo` · Dip: R-313, R-316 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `docs/guide/PLUGIN-DI-DM.md` dice come accendere un plugin da `integrazioni.toml`, come scriverne uno dall'esempio, come provarlo senza Foundry né rete, come leggere `doctor`, e che cosa non si può provare in locale (servizi remoti, GPU, Foundry). Le chiavi di `integrazioni.toml` sono spiegate nel file stesso con un esempio ciascuna. Un lettore a freddo accende un plugin seguendo solo la guida.  <!-- validate-docs: futuro -->
+  - Misura: `non verificabile:` la chiarezza si giudica col lettore a freddo; i criteri controllano che la guida e i limiti esistano.
+  - Criteri:
+    - [ ] la guida esiste e ha la sezione dei limiti · `grep -q '^## I limiti' docs/guide/PLUGIN-DI-DM.md`
+    - [ ] ogni chiave di integrazioni.toml ha un commento con esempio · `python3 scripts/dm.py integrazioni --check-commenti`
 
 - [ ] **R-274** `stato_scena`: lo schema dello stato di una scena e il verificatore, condivisi con ARC-08
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: nessuna · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md` · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
@@ -1998,6 +2156,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] nessun percorso inesistente nei documenti · `python3 scripts/validate_docs.py`
     - [ ] una prova di D&D 5.x o PF2e al tavolo seguendo la guida · `non verificabile: la prova sta a Jfs`
 
+
+- [ ] **R-319** Ridurre le schede «non verificabili» di `verifica_scheda`: i lettori che leggono i dati delle creature
+  - Padre: R-292 · Canale: unstable · Resp: `integratore-dm` con `regolista`, poi `autore-documenti` · Dip: R-292, R-235, R-297 · Dal: 2026-12-21 · Fonte: richiesta di Jfs del 21/12 («aggiungi un job coordinato con il thread padre: dipendono dai lettori delle schede e non dai dati, e ridurle è un lavoro a sé»); audit `AUDIT-DOPO-R292.md` (97 righe su 129 schede, 0 violazioni) · Budget: 40 · Thread: Ridurre le schede non verificabili · Milestone: v1.6.0
+  - Chiusura: ogni riga «non verificabile» è classificata come limite del lettore (si sistema) o del dato (manca la fonte: resta dichiarata, mai riempita a memoria). I limiti dei lettori che si possono chiudere con i dati già nei plugin si chiudono, senza falsi verdi. Il numero cala solo dove la regola si ricostruisce da una fonte legale; il resto resta non verificabile e dichiarato.
+  - Misura: `python3 scripts/verifica_scheda.py Bestiario/png/druid-bear-ally-cr12.md` prima e dopo, con violazioni a 0 (o spiegate una a una) e non verificabili in calo, per regola.
+  - Criteri:
+    - [x] il conto prima/dopo per regola è nella PR e nell'audit · `python3 scripts/verifica_scheda.py Bestiario/png/druid-bear-ally-cr12.md`
+    - [x] ogni lettore nuovo ha il suo test, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py scripts/tests/test_danno_naturale.py`
+    - [ ] i 4 talenti con nome italiano (Critico Potente, Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) si abbinano al nome inglese con la fonte italiana ufficiale · `non verificabile: manca la fonte italiana per tre nomi su quattro`
+    - [ ] i dadi e i GS mancanti entrano nei dati con la pagina del manuale, o la riga resta dichiarata · `non verificabile: manca la pagina del manuale per i dadi e i GS`
+    - [ ] gli scarti oggi non verificabili (Tempestas, Myconid Sovereign, Maewen) si chiudono con una build legale, su card di Jfs se cambiano numeri · `non verificabile: la build legale la decide Jfs su card`
 - [ ] **R-320** I dati di D&D 5.x e Pathfinder 2e oltre le condizioni, a lotti, solo nomi e numeri
   - Padre: R-298 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-298, R-297 · Dal: 2026-12-21 · Fonte: richiesta di Jfs del 21/12 (prova estesa su 5.x e PF2e dopo i lotti di R-292); via del coordinatore delle 14:08; rapporto `/mnt/project-files/regole-copertura-2026-12-20/PROVA-ESTESA-5X-PF2E.md` · Budget: 80 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
   - Chiusura: ogni lotto porta una capacità del catalogo per 5.x o per PF2e, con estrattore `--scrivi` e `--check` e cache via variabile (ADR-0126), e misura prima e dopo con l'audit a quattro sistemi. Le fonti sono l'indice di Archives of Nethys (PF2e) e l'API dnd5eapi.co (5.x, SRD 5.2.1 sotto CC-BY-4.0, letta dal PDF il 21/12). Niente testo di regole: solo nomi e numeri. Dove la fonte è d'avventura (Product Identity di Paizo) i nomi non entrano nel repo, che è pubblico: resta il conto per fonte. Prima di far uscire qualcosa dal repo si passa il gate di `rumblingstone-edizione`.

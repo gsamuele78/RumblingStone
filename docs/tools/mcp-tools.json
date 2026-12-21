@@ -5027,6 +5027,39 @@
       "deterministic": true
     },
     {
+      "name": "mcp_server_sdk",
+      "description": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»\n\nLo stesso server MCP di mcp_server.py, costruito con l'SDK ufficiale `mcp` (R-305, canale testing, ADR-0099): stesso catalogo, stessa porta dmcore.esecutore, stesse difese. Gira accanto a quello a mano finche' le soglie del nodo R-305 non lo promuovono. Senza l'SDK esce 2.",
+      "use_case": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»",
+      "invocation": "python3 scripts/mcp_server_sdk.py --self-check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "allow-write": {
+            "type": "boolean",
+            "description": "Abilita i tool che scrivono contenuto o fanno commit."
+          },
+          "self-check": {
+            "type": "boolean",
+            "description": "Costruisce il server, conta i tool e esce."
+          },
+          "timeout": {
+            "type": "integer",
+            "description": "Secondi massimi per chiamata."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "stdin chiuso, uscita pulita (o --self-check senza guasti)",
+        "2": "SDK `mcp` non installato"
+      },
+      "deterministic": true
+    },
+    {
       "name": "memoria",
       "description": "«Sono in una sessione nuova: cosa aspetta il DM, da dove riparto, cosa è stato fatto, senza perdere niente di quello che le sessioni prima hanno deciso?»\n\nADR-0087: la memoria del lavoro in un posto solo. Genera MEMORIA.md nella radice leggendo le fonti che hanno già la loro casa: le decisioni aperte (decisioni_dm), la lista viva di STATO-E-ORDINE §0, le revisioni della prosa ancora da approvare, il CHANGELOG recente, il registro dei miglioramenti. Nessuna data e nessuna rete: lo stesso repo dà lo stesso file, e --check in CI lo boccia quando resta indietro.",
       "use_case": "«Sono in una sessione nuova: cosa aspetta il DM, da dove riparto, cosa è stato fatto, senza perdere niente di quello che le sessioni prima hanno deciso?»",
@@ -5571,6 +5604,55 @@
         "2": "errore d'uso (revisione inesistente, git assente, tetto illeggibile)"
       },
       "deterministic": true
+    },
+    {
+      "name": "misura_mcp_sdk",
+      "description": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»\n\nMisura il server MCP con l'SDK contro quello a mano: parita' tool per tool, tempo di avvio, e il bundle (numero, peso e ruote compilate di `pip download` per una piattaforma). Esce 1 se non rispetta le soglie del nodo R-305.",
+      "use_case": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»",
+      "invocation": "python3 scripts/misura_mcp_sdk.py tutto --prove 5",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "comando": {
+            "type": "string",
+            "description": "parita, avvio, bundle o tutto.",
+            "enum": [
+              "parita",
+              "avvio",
+              "bundle",
+              "tutto"
+            ]
+          },
+          "prove": {
+            "type": "integer",
+            "description": "Prove di avvio (mediana)."
+          },
+          "piattaforma": {
+            "type": "string",
+            "description": "Piattaforma pip del bundle, es. manylinux2014_x86_64."
+          },
+          "python": {
+            "type": "string",
+            "description": "Versione di Python del bundle."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Una riga sola."
+          }
+        },
+        "required": [
+          "comando"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "soglie rispettate",
+        "1": "almeno una soglia non rispettata (solo `tutto`)"
+      },
+      "deterministic": false
     },
     {
       "name": "misura_sintassi",

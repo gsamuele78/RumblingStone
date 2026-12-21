@@ -60,5 +60,66 @@ class TestDannoNaturaleDalTitolo(unittest.TestCase):
         self.assertTrue(nv)
 
 
+class TestFormaSelvatica(unittest.TestCase):
+    """La forma selvatica del druido dà il dado dell'animale (SRD 3.5, Druid, Wild Shape)."""
+    FORMA = dict(titolo="Orso druidico", tipo="Large animal (forma selvatica: orso bruno), Druido 10",
+                 ca="-1 taglia, +5 naturale", dadi="10d8+40")
+
+    def test_il_dado_giusto_passa(self):
+        viol, nv = danno(attacco="Mischia 2 artigli +14 (1d8+8) e morso +9 (2d6+4)", **self.FORMA)
+        self.assertEqual(([x["regola"] for x in viol], nv), ([], []))
+
+    def test_il_dado_sbagliato_e_uno_scarto(self):
+        viol, _ = danno(attacco="Mischia morso +14 (1d6+8)", **self.FORMA)
+        self.assertEqual([x["regola"] for x in viol], ["numero.danno.dado"])
+
+    def test_una_forma_sconosciuta_resta_non_verificabile(self):
+        _, nv = danno(attacco="Mischia morso +14 (2d6+8)", **dict(self.FORMA, tipo="Large animal (forma selvatica: grifone rosa), Druido 10"))
+        self.assertIn("il dado viene dalla creatura", nv[0]["testo"])
+
+    def test_una_taglia_diversa_resta_non_verificabile(self):
+        _, nv = danno(attacco="Mischia morso +14 (2d6+8)", **dict(self.FORMA, tipo="Medium animal (forma selvatica: orso bruno), Druido 10"))
+        self.assertTrue(nv)
+
+    def test_sotto_il_livello_minimo_per_la_taglia_resta_non_verificabile(self):
+        """Large dall'8° livello da druido (SRD 3.5): a Druido 7 la forma non è legale e non si legge."""
+        att = "Mischia morso +14 (2d6+8)"
+        _, nv = danno(attacco=att, **dict(self.FORMA, tipo="Large animal (forma selvatica: orso bruno), Druido 7"))
+        self.assertTrue(nv)
+        viol, nv = danno(attacco=att, **dict(self.FORMA, tipo="Large animal (forma selvatica: orso bruno), Druido 8"))
+        self.assertEqual((viol, nv), ([], []))
+
+    def test_i_dv_della_forma_non_superano_il_livello_da_druido(self):
+        """Dire bear: Large, 12 DV. A Druido 8 la taglia c'è ma i dadi vita no (SRD 3.5, Wild Shape)."""
+        att = "Mischia morso +14 (2d8+8)"
+        _, nv = danno(attacco=att, **dict(self.FORMA, tipo="Large animal (forma selvatica: dire bear), Druido 8"))
+        self.assertTrue(nv)
+        viol, nv = danno(attacco=att, **dict(self.FORMA, tipo="Large animal (forma selvatica: dire bear), Druido 12"))
+        self.assertEqual((viol, nv), ([], []))
+
+    def test_senza_livello_da_druido_resta_non_verificabile(self):
+        _, nv = danno(attacco="Mischia morso +14 (2d6+8)",
+                      **dict(self.FORMA, tipo="Large animal (forma selvatica: orso bruno)"))
+        self.assertTrue(nv)
+
+    def test_la_forma_vince_sul_titolo_col_nome_della_creatura(self):
+        viol, nv = danno(attacco="Mischia morso +14 (2d6+8)", **dict(self.FORMA, titolo="Brown Bear [SRD]"))
+        self.assertEqual(([x["regola"] for x in viol], nv), ([], []))
+
+    def test_la_forma_non_diventa_la_base_dei_dv_e_del_gs(self):
+        """Il druido in forma d'orso non ha i 6 DV razziali dell'orso: solo i dadi degli attacchi si leggono."""
+        import io, contextlib
+        import conformita_statblocchi as C
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "prova.md"
+            p.write_text(SCHEDA.format(**dict(titolo="Orso druidico", tipo=self.FORMA["tipo"], ca=self.FORMA["ca"],
+                                              dadi="10d8+2d12", attacco="Mischia morso +14 (2d6+8)")), encoding="utf-8")
+            testo = p.read_text(encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()):
+                sb = list(C._recinti_del_master(testo))[0]["sb"]
+            self.assertIsNone(V._base_del_blocco(testo, sb, True, "dnd35", dal_titolo=True))
+            self.assertIsNotNone(V._forma_selvatica(sb, "dnd35"))
+
+
 if __name__ == "__main__":
     unittest.main()
