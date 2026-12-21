@@ -570,20 +570,20 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] `dm.py sistemi --json`, `doctor --json` e `bestiario --json` scrivono solo JSON su stdout · `python3 -m pytest -q scripts/tests/test_esecutore.py -k json_dm`
     - [ ] i codici di uscita sono nel manifest · `python3 scripts/tools_manifest.py --check`
 
-- [ ] **R-236** Le integrazioni di `dm.py` si accendono e si spengono: `integrazioni.toml` e pluggy dentro il pacchetto
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §4; ADR-0112 I3 (entry point bocciati) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: prima il confronto fra un registro minimo e pluggy sulle due integrazioni pilota (errori di firma presi alla registrazione, righe di codice, ordine degli hook), scritto in `docs/audit/integrazioni-pluggy.md`; se pluggy vince su almeno uno, è in `scripts/dmcore/_vendor/` con versione e sha256 in `LIBRERIE.toml`, controllati da un test, altrimenti resta il registro nel formato di ADR-0111. `integrazioni.toml` dichiara per ogni integrazione modulo, stato e capacità (rete, scrittura di canone, GPU); `dm.py integrazioni elenca|abilita|disabilita|--check` funzionano; il caricamento è da elenco con `importlib`, e un modulo non in elenco o fuori dalle cartelle del repo non si carica (prova ostile); due integrazioni pilota (ComfyUI e la pubblicazione Homebrewery) passano dal nuovo meccanismo con uscite identiche.  <!-- validate-docs: futuro -->
+- [ ] **R-236** Le integrazioni di `dm.py` si accendono e si spengono da `integrazioni.toml` con schema, e pluggy gestisce gli hook
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235, R-312 · Dal: 2026-12-10 · Fonte: ADR-0181 §4; ADR-0193 (entry point bocciati con la misura del 21/12; pluggy per gli hook, non per la scoperta) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `integrazioni.toml` ha una tabella `[plugin.NOME]` per plugin con `attivo = true|false`, ogni chiave spiegata da un commento con un esempio, e uno schema JSON; una chiave sconosciuta, un tipo sbagliato o un plugin inesistente sono un errore con file e riga. Il caricamento è `importlib.util.spec_from_file_location` solo da cartelle del repo, con controllo di percorso (prova ostile: un modulo fuori dalle cartelle o non in elenco non si carica). pluggy (MIT) entra in `scripts/dmcore/_vendor/` con versione e sha256 in `LIBRERIE.toml`, controllati da un test, con le specifiche `dm_registra`, `dm_verifica`, `dm_su_sessione_chiusa`. `dm.py integrazioni elenca|abilita|disabilita|--check` funzionano; due integrazioni pilota (ComfyUI e la pubblicazione Homebrewery) passano dal nuovo meccanismo con uscite identiche alla foto di R-235.  <!-- validate-docs: futuro -->
   - Misura: `python3 scripts/dm.py integrazioni --check` esce 0 e `python3 -m pytest -q scripts/tests/test_integrazioni.py` passa, compresa la prova ostile.
   - Criteri:
-    - [ ] il confronto fra registro e pluggy ha le misure e la decisione · `grep -q "^Decisione:" docs/audit/integrazioni-pluggy.md`
-    - [ ] se pluggy entra, è fissato con sha256 e il test lo ricontrolla · `python3 -m pytest -q scripts/tests -k librerie`
+    - [ ] la scelta fra entry point, importlib e pluggy ha le misure ed è scritta · `ls plans/adr/ADR-0193-*.md && ls plans/esperimenti/plugin-dm-2026-12-21/misura.py`
+    - [ ] pluggy è fissato con sha256 e il test lo ricontrolla · `python3 -m pytest -q scripts/tests -k librerie`
     - [ ] il cancello delle integrazioni esce 0 · `python3 scripts/dm.py integrazioni --check`
-    - [ ] un modulo non in elenco non si carica · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k ostile`
+    - [ ] un modulo non in elenco o fuori dalle cartelle del repo non si carica · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k ostile`
     - [ ] disabilitare ComfyUI toglie i suoi comandi e riabilitarlo li rimette · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k abilita`
 
-- [ ] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal manifest e server a libreria standard
-  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: `dm.py api` serve su `127.0.0.1` con token, in sola lettura per difetto; il file OpenAPI 3.1 è generato dal manifest e committato, e un cancello in CI boccia il disallineamento; un lavoro lungo risponde 202 con un identificativo e si interroga; un tool che scrive canone è rifiutato; il contratto sta in `interfacce/api/openapi.json`; le soglie di ADR-0181 (`wc -l` di `scripts/api_rotte.py` entro 400, lo script `scripts/tests/carico_api.py` a 20 richieste al secondo per 10 secondi con mediana sotto 200 ms, nessun caso vero che chieda WebSocket) sono misurate e riportate nella PR. Se una fallisce, il nodo propone Starlette con uvicorn con una card. <!-- validate-docs: futuro -->
+- [ ] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal registro e server a libreria standard
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235, R-311 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `dm.py api` serve su `127.0.0.1` con token, in sola lettura per difetto; il file OpenAPI 3.1 è generato dal registro di R-311 e committato (nessuna rotta scritta a mano), e un cancello in CI boccia il disallineamento; un lavoro lungo risponde 202 con un identificativo e si interroga; un tool che scrive canone è rifiutato; il contratto sta in `interfacce/api/openapi.json`; le soglie di ADR-0181 (`wc -l` di `scripts/api_rotte.py` entro 400, lo script `scripts/tests/carico_api.py` a 20 richieste al secondo per 10 secondi con mediana sotto 200 ms, nessun caso vero che chieda WebSocket) sono misurate e riportate nella PR. Se una fallisce, il nodo propone Starlette con uvicorn con una card. <!-- validate-docs: futuro -->
   - Misura: `python3 scripts/dm.py api --check` esce 0 e `python3 -m pytest -q scripts/tests/test_api.py` passa.
   - Criteri:
     - [ ] il contratto è generato e allineato al manifest · `python3 scripts/dm.py api --check`
@@ -633,6 +633,74 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
 ### Il tavolo del DM: mappa, token, quota, iniziativa, dadi e audio (ricerca del 16/12)
 
 Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina minimale (scelta di Jfs del 16/12, «A»), e lo stato di una scena è un dato del repo. La variante A+B, con la nebbia di Dungeon Revealer, si prova solo in testing e solo dopo che A è in stable (R-281). Ogni nodo che ha un'interfaccia si misura contro Foundry e Fantasy Grounds per numero di passi, e deve farne meno: Jfs vuole uno strumento che aiuti il DM e non lo complichi. Scelte e fonti in `docs/audit/ricerca-tavolo-del-dm.md`. Il numero R-274 è quello che il thread ARC-08 chiama da R-267, non ancora su main.
+
+- [ ] **R-311** Il registro unico dei comandi: nome, schema, uscita e se scrive, da cui nascono tutte le interfacce
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `dmcore/registro.py` ha una voce per ogni comando di `dm.py` e per ogni tool del manifest (nome, schema di ingresso, schema di uscita, `scrive`, plugin di appartenenza); parte dal manifest di R-235 e nessun comando ha due voci. `dm.py registro --json` lo stampa e `dm.py registro --check` esce 0 se il registro e il manifest coincidono. Misura prima e dopo con `scripts/tests/cattura_uscite_tool.py`: le uscite dei tool restano identiche.  <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py registro --check` esce 0 e `python3 -m pytest -q scripts/tests/test_registro.py` passa.
+  - Criteri:
+    - [ ] ogni comando di dm.py e ogni tool del manifest è nel registro, una volta sola · `python3 scripts/dm.py registro --check`
+    - [ ] le uscite dei tool sono identiche alla foto di prima · `python3 scripts/tests/cattura_uscite_tool.py`
+    - [ ] una voce doppia o senza schema è rifiutata · `python3 -m pytest -q scripts/tests/test_registro.py -k ostile`
+
+- [ ] **R-312** Il contratto del plugin: `plugin.toml` con schema, esempio e validatore
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un plugin è una cartella con `plugin.toml` (nome, versione, capacità, comandi con schema di ingresso e di uscita, legge o scrive, dipendenze esterne, canale). Lo schema JSON del manifest e un plugin di esempio commentato stanno in `docs/reference/` e `plugin-esempio/`; `dm.py plugin --check CARTELLA` dice per ogni difetto file e riga. Il primo plugin esterno vero, R-299, usa questo contratto; se R-299 parte prima, migra a questo alla sua chiusura.  <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_plugin_manifest.py` passa, compresa la prova ostile.
+  - Criteri:
+    - [ ] lo schema del manifest esiste ed è valido · `python3 scripts/dm.py plugin --schema | python3 -c 'import json,sys; json.load(sys.stdin)'`
+    - [ ] il plugin di esempio passa il validatore · `python3 scripts/dm.py plugin --check plugin-esempio`
+    - [ ] una chiave sconosciuta o un tipo sbagliato sono rifiutati con file e riga · `python3 -m pytest -q scripts/tests/test_plugin_manifest.py -k ostile`
+
+- [ ] **R-313** Il verificatore di ogni plugin e `dm.py doctor` per plugin, anche via API e MCP
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `lettore-a-freddo` e `autore-documenti` · Dip: R-236 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 50 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: ogni plugin espone `dm_verifica()`, che restituisce controlli con stato (`ok`, `avviso`, `errore`), motivo e luogo (file e riga, dipendenza mancante, permesso, porta occupata) e dice anche che cosa non ha controllato. `dm.py doctor` li raccoglie, esce diverso da zero se trova un errore, accetta `--plugin NOME` e `--json`; lo stesso contenuto passa dall'API (R-237) e da MCP. Prova con un plugin guasto messo apposta: `doctor` lo segnala nel luogo giusto. Limite dichiarato nella guida: il verificatore non vede un servizio remoto che risponde ma sbaglia.  <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_doctor_plugin.py` passa.
+  - Criteri:
+    - [ ] un plugin guasto è segnalato col luogo giusto · `python3 -m pytest -q scripts/tests/test_doctor_plugin.py -k guasto`
+    - [ ] un plugin sano passa e dichiara i controlli saltati · `python3 -m pytest -q scripts/tests/test_doctor_plugin.py -k sano`
+    - [ ] `doctor --json` ha la forma del contratto · `python3 -m pytest -q scripts/tests/test_doctor_plugin.py -k json`
+
+- [ ] **R-314** I permessi di scrittura dei plugin si applicano e si provano
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un comando che scrive ha `scrive: true` nel registro; l'esecutore lo rifiuta in sola lettura e il test di contratto lancia il comando e confronta i file toccati con la dichiarazione, come ha fatto R-235 sui sei tool trovati marcati di sola lettura. Chi scrive canone passa sempre da `dm.py` (ADR-0007) e non da un plugin diretto.  <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_permessi_plugin.py` passa.
+  - Criteri:
+    - [ ] un comando che dichiara di non scrivere e scrive fa fallire il test · `python3 -m pytest -q scripts/tests/test_permessi_plugin.py -k dichiarazione_falsa`
+    - [ ] un comando che scrive è rifiutato in sola lettura · `python3 -m pytest -q scripts/tests/test_permessi_plugin.py -k sola_lettura`
+
+- [ ] **R-315** REST, MCP e riga di comando generati dal registro, senza endpoint scritti a mano
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `sviluppatore`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: il server MCP, l'API REST (R-237) e i sottocomandi di `dm.py` si generano dal registro; un cancello in CI boccia il disallineamento fra registro, `openapi.json` e catalogo MCP. Nessuna rotta e nessun tool scritti a mano: aggiungere una voce al registro li fa comparire tutti. Misura prima e dopo: tool e sottocomandi identici alla foto di R-235.  <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py registro --check-interfacce` esce 0.
+  - Criteri:
+    - [ ] REST, MCP e CLI coincidono col registro · `python3 scripts/dm.py registro --check-interfacce`
+    - [ ] una voce nuova del registro compare nelle tre interfacce senza altro codice · `python3 -m pytest -q scripts/tests/test_registro.py -k voce_nuova`
+
+- [ ] **R-316** Il test di contratto di ogni plugin: una suite sola, parametrica sui plugin accesi
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-312, R-313, R-314 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `scripts/tests/test_contratto_plugin.py` gira su ogni plugin di `integrazioni.toml`: manifest valido, comandi dichiarati nel registro, verificatore con la forma giusta, nessuna scrittura non dichiarata, plugin spento che non lascia comandi nel registro. Un plugin nuovo entra nella suite senza modificarla.  <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_contratto_plugin.py` passa.
+  - Criteri:
+    - [ ] la suite gira su tutti i plugin accesi · `python3 -m pytest -q scripts/tests/test_contratto_plugin.py`
+    - [ ] un plugin spento non lascia comandi nel registro · `python3 -m pytest -q scripts/tests/test_contratto_plugin.py -k spento`
+
+- [ ] **R-317** La migrazione degli strumenti esistenti al registro e ai plugin, a lotti, con la misura prima e dopo
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-315, R-316 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 120 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: i 20 sottocomandi e i tool oggi cablati (ComfyUI, pubblicazione Homebrewery, mappe, stampa) passano al registro e, dove ha senso, a plugin accendibili, un lotto per PR. Ogni lotto lascia identiche le uscite (`cattura_uscite_tool.py`), il tempo di avvio di `dm.py` non peggiora oltre la soglia scritta nel primo lotto, e `doctor` resta verde. Il nodo si chiude quando nel manifest non resta un comando fuori dal registro; i lotti sono dichiarati nella PR.  <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py registro --check` e `python3 scripts/tests/cattura_uscite_tool.py` escono 0.
+  - Criteri:
+    - [ ] nessun comando resta fuori dal registro · `python3 scripts/dm.py registro --check`
+    - [ ] le uscite sono identiche alla foto di prima · `python3 scripts/tests/cattura_uscite_tool.py`
+    - [ ] `doctor` resta verde · `python3 scripts/dm.py doctor --ci`
+
+- [ ] **R-318** La guida per provare i plugin in locale, con i limiti dichiarati
+  - Padre: R-234 · Canale: unstable · Resp: `autore-documenti`, poi `lettore-a-freddo` · Dip: R-313, R-316 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `docs/guide/PLUGIN-DI-DM.md` dice come accendere un plugin da `integrazioni.toml`, come scriverne uno dall'esempio, come provarlo senza Foundry né rete, come leggere `doctor`, e che cosa non si può provare in locale (servizi remoti, GPU, Foundry). Le chiavi di `integrazioni.toml` sono spiegate nel file stesso con un esempio ciascuna. Un lettore a freddo accende un plugin seguendo solo la guida.  <!-- validate-docs: futuro -->
+  - Misura: `non verificabile:` la chiarezza si giudica col lettore a freddo; i criteri controllano che la guida e i limiti esistano.
+  - Criteri:
+    - [ ] la guida esiste e ha la sezione dei limiti · `grep -q '^## I limiti' docs/guide/PLUGIN-DI-DM.md`
+    - [ ] ogni chiave di integrazioni.toml ha un commento con esempio · `python3 scripts/dm.py integrazioni --check-commenti`
 
 - [ ] **R-274** `stato_scena`: lo schema dello stato di una scena e il verificatore, condivisi con ARC-08
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: nessuna · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md` · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
