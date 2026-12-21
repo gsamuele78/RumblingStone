@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-300: censimento delle soluzioni nostre contro lo standard della community (24… | 🟡 Solo lettura: nessuna sostituzione eseguita, tre card a Jfs. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 16: i 22 domini dell'SRD 3.5 come nomi e numeri, con i nove incante… | 🟢 22 su 22 con riscontro per conto. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 lotto 14: guida per estendere il motore a D&D 5.x e Pathfinder 2e e rifer… | 🟡 Guida scritta; la prova con un sistema vero manca. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 15: conti per manuale di talenti e classi dal clone PCGen in sola l… | 🟡 Conto grezzo; incantesimi e mostri restano aperti. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 8: il livello epico del 3.5 (46 incantesimi, 24 semi, 15 classi) e… | 🟡 Lotto 8 di 8: restano i PNG con livelli di classe e i domini 3.5; seguono i lotti 9-14. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 7: archetipi (323), tratti (298) e domini (112) di PF1e come nomi e… | 🟡 Lotto 7 di 8: restano i PNG con livelli di classe, mitico ed epico e i domini 3.5. |
 | 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 6: ambienti e pericoli in `sistemi/dnd35/dati/ambienti.toml` (16 ta… | 🟡 Lotto 6 di 8: restano i PNG con livelli di classe, archetipi, tratti, domini e mitico ed epico. |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 5: le creature base di PF1e passano da 1.138 a 1.220, perché l'estr… | 🟡 Lotto 5 di 8: restano i PNG con livelli di classe e 13 voci senza dadi vita; seguono ambienti, archetipi e il resto. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 504 voci, l'ultima MS-0504 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 505 voci, l'ultima MS-0505 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

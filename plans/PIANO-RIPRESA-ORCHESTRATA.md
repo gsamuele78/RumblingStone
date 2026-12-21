@@ -264,7 +264,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 - [[ ]] **R-304** Mutazioni con `mutmut` su formule e parser, al posto della convenzione a mano (le proprietà con `hypothesis` restano R-282)
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `mutmut` gira su `dmcore/formule.py` e sui parser dei due nodi precedenti; i mutanti sopravvissuti sono contati prima e dopo e quelli che contano diventano test; lo strumento sta fra le dipendenze di sviluppo con il suo canale.
-  - Misura: `mutmut run` sui moduli indicati esce con il conto dei sopravvissuti scritto in `plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`.
+  - Misura: `mutmut run` sui moduli indicati esce con il conto dei sopravvissuti scritto in `plans/esperimenti/standard-vs-custom-2026-12-21/` (file mutmut.md).
   - Criteri:
     - [ ] il conto prima e dopo è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`
     - [ ] il canale di `mutmut` è nel registro · `grep -q mutmut plans/canali.toml || grep -rq mutmut requirements-dev.txt`
@@ -280,21 +280,21 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 - [[ ]] **R-306** Lockfile con hash (uv) contro il bundle attuale: confronto, poi decisione
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `uv pip compile --generate-hashes` produce il lock dei requisiti e il confronto con `bundle_offline.py` e `LIBRERIE.toml` dice cosa copre e cosa no; la PEP 751 è letta alla fonte prima di citarla.
-  - Misura: il confronto è in `plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md` con peso, tempi e differenze.
+  - Misura: il confronto è in `plans/esperimenti/standard-vs-custom-2026-12-21/` (file lockfile.md) con peso, tempi e differenze.
   - Criteri:
     - [ ] il confronto è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`
 
 - [[ ]] **R-307** `skills-ref validate` come controllo in più sulle skill, non bloccante
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: il validatore di riferimento della specifica Agent Skills gira sulle 18 skill accanto a `validate_skills.py`, con l'elenco delle differenze fra i due; la specifica è letta alla fonte (agentskills.io), cosa che questa ricerca non ha potuto fare.
-  - Misura: l'elenco delle differenze è in `plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`.
+  - Misura: l'elenco delle differenze è in `plans/esperimenti/standard-vs-custom-2026-12-21/` (file skills-ref.md).
   - Criteri:
     - [ ] l'elenco delle differenze è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`
 
 - [[ ]] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: per i circa 8.500 righe di `piano_ripresa.py`, `sveglia_coordinatore.py`, `instradamento_agenti.py`, `colloca_ml.py` e `catena_agenti.py` il rapporto dice, funzione per funzione, se la piattaforma o uno strumento diffuso la copre, con le fonti lette; nessuna sostituzione si propone senza una misura.
-  - Misura: il rapporto è in `docs/audit/orchestrazione-standard.md`.
+  - Misura: il rapporto sull'orchestrazione è nella cartella `docs/audit/` (nome da fissare dal thread).
   - Criteri:
     - [ ] il rapporto ha una riga per funzione e una fonte per riga · `test -s docs/audit/orchestrazione-standard.md`
 
@@ -308,7 +308,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 - [!] **R-310** Numerazione degli ADR: contare le collisioni vere e, se Jfs lo sceglie, il formato a data per i nuovi
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 20 · Milestone: continuo · Card: cmsg_019sykApdKEBBe8D8NJyiFEGWxAwzwhHuSYoESY5BdTX3S · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: le collisioni di numero fra rami sono contate dal log (ADR-0180 era già doppio) e Jfs sceglie fra prenotazione e nome a data; se sceglie la data, `validate_docs.py` accetta il formato nuovo senza rinumerare i 185 vecchi.
-  - Misura: il conto è in `plans/esperimenti/standard-vs-custom-2026-12-21/collisioni-adr.md`.
+  - Misura: il conto delle collisioni è nella cartella degli esperimenti di questo nodo.
   - Criteri:
     - [ ] il conto delle collisioni è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/collisioni-adr.md`
 
