@@ -20,8 +20,31 @@ class TestProvaNuoviSistemi(unittest.TestCase):
     def test_dnd5e(self):
         self.prova("dnd5e", 15)
 
+    def test_pf2e_pericoli_e_afflizioni(self):
+        """R-320 lotto 3: pericoli, malattie e maledizioni di PF2e in regola e legacy; d'avventura solo il conto per fonte."""
+        t = tomllib.loads((ROOT / "sistemi" / "pf2e" / "dati" / "trappole.toml").read_text(encoding="utf-8"))
+        a = tomllib.loads((ROOT / "sistemi" / "pf2e" / "dati" / "veleni_malattie.toml").read_text(encoding="utf-8"))
+        conto = lambda v: len(v) if isinstance(v, list) else sum(v.values())  # noqa: E731
+        self.assertEqual({k: conto(v) for k, v in t.items()},
+                         {"pericoli": 111, "pericoli_legacy": 53, "pericoli_avventura_per_fonte": 627})
+        self.assertEqual(sum(conto(v) for v in a.values()), 145)
+        for base, tot in (("malattie", 45), ("maledizioni", 100)):
+            self.assertEqual(conto(a[base]) + conto(a[base + "_legacy"]) + conto(a[base + "_avventura_per_fonte"]), tot)
+        for d in (t, a):
+            for lista, voci in d.items():
+                if lista.endswith("_avventura_per_fonte"):  # Product Identity: nessun nome, solo conti
+                    self.assertIsInstance(voci, dict, lista)
+                    self.assertTrue(all(isinstance(n, int) for n in voci.values()), lista)
+                    continue
+                for x in voci:
+                    self.assertFalse({"descrizione", "description", "testo", "text"} & set(x), x["nome"])
+                    self.assertIn("fonte", x)
+        for lista, fonte in (("pericoli", t), ("malattie", a), ("maledizioni", a)):
+            nomi = [x["nome"] for x in fonte[lista]]
+            self.assertEqual(len(nomi), len(set(nomi)), lista)
+
     def test_pf2e(self):
-        self.prova("pf2e", 42)
+        self.prova("pf2e", 42, ("regole.condizioni", "regole.trappole", "regole.veleni_malattie"))
 
     def test_pf2e_nomi_veri(self):
         """Lotto 1: la prima prova prendeva 57 stringhe, 15 in minuscolo o con valore («clumsy 1»): rimandi, non condizioni."""
