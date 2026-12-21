@@ -256,6 +256,9 @@ def cmd_regola(args: argparse.Namespace, extra: list[str]) -> int:
     solo gli argomenti e si riportano uscita e codice dello strumento `regola_consulta`.
     """
     from dmcore import esecutore
+    if args.chiave is not None and not args.chiave.strip():
+        print("[dm] regola: la chiave e' vuota (senza chiave si elencano le voci)", file=sys.stderr)
+        return 2
     argomenti: dict = {k: v for k, v in (("capacita", args.capacita), ("chiave", args.chiave),
                                          ("sistema", args.sistema)) if v}
     if args.json:

@@ -228,6 +228,12 @@ class TestDmPassaDall_Esecutore(unittest.TestCase):
                             "archetipi", "--sistema", "dnd35"], capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(r.returncode, 3)
 
+    def test_una_chiave_vuota_non_diventa_l_elenco_in_silenzio(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "dm.py"), "regola", "condizioni", ""],
+                           capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("vuota", r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

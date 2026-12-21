@@ -119,7 +119,7 @@ def formatta(voce: Voce) -> str:
     righe = [testa]
     colonne, tabella = v.get("colonne"), v.get("righe")
     for k, x in v.items():
-        if k == "nome" or k in ("colonne", "righe") and colonne is not None:
+        if k == "nome" or (k in ("colonne", "righe") and colonne is not None):
             continue
         if x in ("", None, [], {}):
             continue
