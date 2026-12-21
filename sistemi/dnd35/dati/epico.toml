@@ -1093,7 +1093,7 @@ punti_abilita = 2
 talento_bonus_ogni = 3
 talento_bonus_oltre = 20
 talento_bonus_primo = 23
-talenti_bonus = ["Augmented Alchemy", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Combat Casting", "Craft Epic Magic Arms and Armor", "Craft Epic Rod", "Craft Epic Staff", "Craft Epic Wondrous Item", "Efficient Item Creation", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Familiar Spell", "Forge Epic Ring", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Multispell", "Permanent Emanation", "Scribe Epic Scroll", "Spell Focus", "Spell Knowledge", "Spell Mastery", "Spell Penetration Spell Stowaway", "Spell Opportunity", "Spontaneous Spell", "Tenacious Magic"]
+talenti_bonus = ["Augmented Alchemy", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Combat Casting", "Craft Epic Magic Arms and Armor", "Craft Epic Rod", "Craft Epic Staff", "Craft Epic Wondrous Item", "Efficient Item Creation", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Familiar Spell", "Forge Epic Ring", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Multispell", "Permanent Emanation", "Scribe Epic Scroll", "Spell Focus", "Spell Knowledge", "Spell Mastery", "Spell Penetration", "Spell Stowaway", "Spell Opportunity", "Spontaneous Spell", "Tenacious Magic"]
 colonne = ["Wizard Level", "Special"]
 righe = [
   ["21st", "-"],

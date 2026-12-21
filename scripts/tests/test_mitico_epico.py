@@ -85,6 +85,16 @@ class ClausoleScuola(unittest.TestCase):
             for t in c.get("talenti_bonus", []):
                 self.assertNotIn(". ", t)
 
+    def test_nessun_talento_e_la_fusione_di_due_altri(self):
+        # la fonte del Mago scrive «Spell Penetration Spell Stowaway» senza virgola: sono due talenti
+        tutti = {t for c in _epico()["classi"] for t in c.get("talenti_bonus", [])}
+        for t in tutti:
+            for altro in tutti - {t}:
+                if t.startswith(altro + " ") and t[len(altro) + 1:] in tutti:
+                    self.fail(f"{t!r} e' {altro!r} + {t[len(altro) + 1:]!r}")
+        mago = next(c for c in _epico()["classi"] if c["nome"] == "Epic Wizard")["talenti_bonus"]
+        self.assertEqual(mago[mago.index("Spell Penetration") + 1], "Spell Stowaway")
+
 
 class Mitico(unittest.TestCase):
     def test_conti_e_chiavi(self):

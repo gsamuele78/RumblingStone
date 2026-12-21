@@ -176,7 +176,19 @@ def classi_epiche(srd_dir: Path) -> list[dict]:
             righe_t = [[_norm(x) for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)] for tr in re.findall(r"<tr>(.*?)</tr>", tab.group(0), re.S)]
             v["colonne"], v["righe"] = righe_t[0], righe_t[1:]
         out.append(v)
-    return out
+    return _spezza_fusi(out)
+
+
+# Refusi della fonte: due talenti uniti senza virgola. Tabella chiusa: una regola generale
+# («nome + nome noto») scambierebbe per fusioni voci vere come «Epic Spell Focus».
+FUSI = {"Spell Penetration Spell Stowaway": ["Spell Penetration", "Spell Stowaway"]}
+
+
+def _spezza_fusi(classi: list[dict]) -> list[dict]:
+    for c in classi:
+        if "talenti_bonus" in c:
+            c["talenti_bonus"] = [x for t in c["talenti_bonus"] for x in FUSI.get(t, [t])]
+    return classi
 
 
 # ---------------------------------------------------------------- PF1e: incantesimi mitici
