@@ -48,6 +48,9 @@ def veleno(j: dict) -> dict:
     if m:
         r["danni"], r["tipo_danni"] = m.group(1), m.group(2).lower()
         r["meta_danni_se_riesce"] = "half as much damage" in t
+        m = re.search(r"successive failed save[^.]*?\((\d+d\d+)\) \w+ damage", t)
+        if m:
+            r["danni_successivi"] = m.group(1)
     m = re.search(r"Poisoned condition for (\d+d\d+|\d+) (hour|minute)s?\b", t)
     if m:
         r["durata"], r["unita_durata"] = m.group(1), m.group(2)

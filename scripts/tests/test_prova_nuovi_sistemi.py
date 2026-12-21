@@ -43,6 +43,10 @@ class TestProvaNuoviSistemi(unittest.TestCase):
             self.assertIn("cd", x, x["nome"])
             self.assertEqual(x["ts"], "constitution", x["nome"])
             self.assertFalse({"descrizione", "description", "testo"} & set(x), x["nome"])
+        # Burnt Othur Fumes: 3d6 al primo tiro fallito, 1d6 a ogni tiro fallito successivo
+        othur = next(x for x in v if x["nome"] == "Burnt Othur Fumes")
+        self.assertEqual((othur["danni"], othur["danni_successivi"]), ("3d6", "1d6"))
+        self.assertEqual([x["nome"] for x in v if "danni_successivi" in x], ["Burnt Othur Fumes"])
 
     def test_estrattore_veleni_5e_legge_il_testo_e_rifiuta_un_api_cambiata(self):
         """Il lotto 2 estrae CD, dadi e durata dal testo; se l'API cambia forma si ferma, non scrive a metà."""
