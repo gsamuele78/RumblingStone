@@ -149,7 +149,7 @@ sul main può averne di nuovi (R-299 è della #998). Le catene sono quelle di `G
    registrazione, test di contratto, `dm.py doctor`). Gli entry point restano come evoluzione futura da allowlist.
 2. **Server MCP** (decisa a parole da Jfs il 21/12, 14:01 e 14:03Z: «misurare prima il bundle»): non si sceglie fra SDK e
    mano; si tiene il lavoro fatto, si mette l'SDK accanto e lo decide la misura. Primo giro (SDK 2.4.0): 176 tool con
-   nomi e schemi identici, parità 7 su 7 chiamate, avvio 0,55 s contro 0,043 s (12,8 volte; 16 nella prima misura),
+   nomi e schemi identici, parità 8 su 8 chiamate (5 di sola lettura, 3 rifiuti con lo stesso codice e messaggio), avvio 0,55 s contro 0,043 s (12,8 volte; 16 nella prima misura),
    bundle di 28 ruote e 10 MB su ciascuna delle quattro piattaforme provate, 4 compilate (cffi, cryptography,
    pydantic_core, rpds_py), scarico di 4 s. Soglie e N nel nodo R-305: 10 run verdi su main in 14 giorni, non prima del
    2027-01-05. Difetto trovato: il server con SDK perde le risposte accodate se lo stdin si chiude subito, quello a mano no.

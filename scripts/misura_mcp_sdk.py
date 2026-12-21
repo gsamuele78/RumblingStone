@@ -50,6 +50,7 @@ CHIAMATE = [
     ("regola_consulta", {"capacita": "domini", "json": True}),
     ("nome_che_non_esiste", {}),
     ("state_apply", {}),
+    ("tools_manifest", {"argomento_che_non_esiste": 1}),   # argomento fuori schema: va rifiutato
 ]
 
 
@@ -91,13 +92,20 @@ def _sessione(cmd: list[str], chiamate: list[tuple[str, dict]], timeout: int = 9
                 return {"_inquinata": riga[:200]}
 
     scade = t0 + timeout
-    p.stdin.write(json.dumps(msgs[0]) + "\n")
-    p.stdin.flush()
-    prima = prossima(scade) or {}
+    def scrivi(testo: str) -> bool:
+        """False se il server e' gia' uscito (per esempio senza l'SDK): la misura riporta il guasto."""
+        try:
+            p.stdin.write(testo)
+            p.stdin.flush()
+            return True
+        except (BrokenPipeError, OSError):
+            return False
+
+    vivo = scrivi(json.dumps(msgs[0]) + "\n")
+    prima = (prossima(scade) if vivo else None) or {}
     t_init = time.monotonic() - t0
-    for m in msgs[1:]:
-        p.stdin.write(json.dumps(m) + "\n")
-    p.stdin.flush()
+    if prima:
+        scrivi("".join(json.dumps(m) + "\n" for m in msgs[1:]))
     risposte = {1: prima}
     attese = len(msgs) - 2   # tutti tranne initialize e la notifica
     while len(risposte) < attese + 1:
@@ -106,7 +114,10 @@ def _sessione(cmd: list[str], chiamate: list[tuple[str, dict]], timeout: int = 9
             break
         if "id" in r and r["id"] not in risposte:
             risposte[r["id"]] = r
-    p.stdin.close()
+    try:
+        p.stdin.close()
+    except (BrokenPipeError, OSError):
+        pass
     try:
         p.wait(timeout=5)
     except subprocess.TimeoutExpired:
@@ -118,7 +129,8 @@ def _sessione(cmd: list[str], chiamate: list[tuple[str, dict]], timeout: int = 9
 def _forma(r: dict) -> dict:
     """Ciò che deve essere uguale fra i due server: l'esito, non i dettagli del protocollo."""
     if "error" in r:
-        return {"errore": True}
+        e = r["error"]
+        return {"errore": True, "codice": e.get("code"), "messaggio": e.get("message")}
     res = r.get("result", {})
     return {"isError": bool(res.get("isError")),
             "testo": "".join(c.get("text", "") for c in res.get("content", []))}

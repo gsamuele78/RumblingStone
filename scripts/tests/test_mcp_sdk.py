@@ -52,6 +52,20 @@ class TestServerConSdk(unittest.TestCase):
         self.assertEqual(r["parita"], 1.0, r)
 
 
+class TestServerCheMuore(unittest.TestCase):
+    def test_un_server_che_esce_subito_non_da_un_traceback(self):
+        r = M._sessione([sys.executable, "-c", "import sys; sys.exit(2)"], M.CHIAMATE, timeout=10)
+        self.assertEqual(r["risposte"].get(1), {})
+        self.assertNotIn(10, r["risposte"])
+
+    def test_i_rifiuti_sono_tre_e_si_confrontano_con_codice_e_messaggio(self):
+        self.assertEqual(M._forma({"error": {"code": -32602, "message": "x"}}),
+                         {"errore": True, "codice": -32602, "messaggio": "x"})
+        self.assertNotEqual(M._forma({"error": {"code": -32603, "message": "x"}}),
+                            M._forma({"error": {"code": -32602, "message": "x"}}))
+        self.assertEqual(len(M.CHIAMATE), 8)
+
+
 class TestSenzaSdk(unittest.TestCase):
     @unittest.skipIf(HA_SDK, "l'SDK c'e'")
     def test_esce_con_2_senza_sdk(self):
