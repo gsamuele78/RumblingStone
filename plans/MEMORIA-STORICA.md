@@ -6176,7 +6176,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `test_domini_35.py` (5 test, 4 senza cache `RS_SRD_CACHE`), `dm.py sistemi --check`, `test_riferimento_plugin.py`.
 - **Questioni aperte:** i poteri concessi non sono dati; il lettore di `regole.domini` è R-297.
 - **Trovato nel repo:** `sistemi/pf1e/dati/domini.toml` · `plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py`
-### MS-0505 · 2026-12-21 · R-299: il nodo per lo standard di pipeline di ogni mappa e di ogni immagine
+
+### MS-0505 · 2026-12-20 · R-294, il lettore audio e video del tavolo: il browser è la base, VLC e mpv si misurano
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-294
+- **Temi:** tavolo-del-dm audio video vlc mpv
+- **Origine:** Jfs, 16/12 («un plugin integrato per playare e fare streaming di audio e video (vlc? customizzato?)»).
+- **Testo:** il lettore è un pannello nella pagina del tavolo; il candidato di base è l'elemento audio e video del browser, che R-279 usa già. `python-vlc` (LGPL-2.1+) e `python-mpv` (GPL-2.0+ o LGPL-2.1+) entrano solo se la misura mostra formati o flussi che il browser non suona. Un VLC personalizzato è un lettore nostro da mantenere e non si fa.
+- **Decisioni:** YouTube resta fuori (scelta di Jfs del 16/12); trasmettere ai giocatori resta fuori.
+- **Verifica:** licenze lette su PyPI e nel README di mpv il 20/12; il confronto sui file di prova è il nodo.
+- **Questioni aperte:** che cosa intende Jfs per «streaming» (flusso di rete in ingresso o trasmissione ai giocatori); la licenza dei pacchetti letta solo su PyPI, non sui siti dei progetti.
+### MS-0506 · 2026-12-21 · R-299: il nodo per lo standard di pipeline di ogni mappa e di ogni immagine
 
 - **Data:** 2026-12-21
 - **PR:** —
