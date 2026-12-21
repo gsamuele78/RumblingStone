@@ -237,15 +237,15 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [ ] l'ADR-0192 esiste con le alternative e le fonti · `grep -q "Alternative considerate" plans/adr/ADR-0192-*.md`
     - [ ] il rapporto è nel repo con la data delle fonti · `test -s docs/audit/standard-vs-custom-2026-12-21.md`
 
-- [[ ]] **R-301** PyYAML al posto dei due parser YAML scritti a mano (`dmcore/config.py`, `suggest_map.py`)
+- [ ] **R-301** PyYAML al posto dei due parser YAML scritti a mano (`dmcore/config.py`, `suggest_map.py`)
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `_parse_kv` e `parse_yaml_doc` non ci sono più, `config.py` e `suggest_map.py` leggono con `yaml.safe_load`, e i file `group.yaml` e `map_templates/*.yaml` danno lo stesso risultato di prima su tutti gli esempi del repo.
-  - Misura: `python3 -m pytest -q scripts/tests -k "config or suggest_map"` passa e il confronto prima/dopo sui template dà zero differenze.
+  - Misura: `python3 -m pytest -q scripts/tests/test_yaml_standard.py` passa; il confronto prima/dopo sugli 11 template dà una sola differenza, ed è una correzione: le chiavi quotate della legenda non portano più le virgolette.
   - Criteri:
-    - [ ] nessun parser a mano rimasto · `! grep -rnE "def (_parse_kv|parse_yaml_doc)" scripts/dmcore scripts/suggest_map.py`
-    - [ ] i template di mappa si leggono identici · `python3 -m pytest -q scripts/tests -k suggest_map`
+    - [x] nessun parser a mano rimasto · `! grep -rnE "def (_parse_kv|parse_yaml_doc)" scripts/dmcore scripts/suggest_map.py`
+    - [x] i template di mappa si leggono come prima, tranne le virgolette delle chiavi della legenda (era un difetto) · `python3 -m pytest -q scripts/tests/test_yaml_standard.py`
 
-- [[ ]] **R-302** Il manifest dei tool si valida con lo schema (fastjsonschema, già adottato da ADR-0112), restano a mano solo i controlli semantici
+- [ ] **R-302** Il manifest dei tool si valida con lo schema (fastjsonschema, già adottato da ADR-0112), restano a mano solo i controlli semantici
   - Padre: R-300 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `tools_manifest.validate` applica `schemas/tool_manifest.schema.json` con lo stesso validatore del resto del repo; il controllo che il `use_case` sia una domanda e i campi di `sistema` restano codice; il numero di difetti presi sul banco con difetti iniettati non scende.
   - Misura: `python3 scripts/tools_manifest.py --check` esce 0 (155 conformi oggi) e il banco con i difetti iniettati prende almeno quanto prima.
@@ -253,7 +253,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [ ] il banco con difetti iniettati prende almeno quanto prima · `python3 -m pytest -q scripts/tests/test_tools_manifest.py`
     - [ ] le regole sugli enum non sono più copiate nel codice · `! grep -n "cat_enum\|lang_enum\|stab_enum" scripts/tools_manifest.py`
 
-- [[ ]] **R-303** Un solo helper per GitHub (`gh api`) negli undici script che lo chiamano ognuno a modo suo
+- [ ] **R-303** Un solo helper per GitHub (`gh api`) negli undici script che lo chiamano ognuno a modo suo
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: i punti di chiamata a GitHub (`urllib` in `lavoro_in_corso.py`, `gh` in `piano_corse`, `rami_git`, `milestone_pr`, `distribuzione_allinea`, `sveglia_coordinatore` e gli altri) passano da `dmcore/gitio.py`, con paginazione ed errori in un posto solo; i test usano un `gh` finto come oggi. `PyGithub` non entra (licenza LGPL).
   - Misura: `python3 -m pytest -q scripts/tests` passa e il conto dei punti di chiamata a GitHub scende da undici script a uno.
@@ -261,7 +261,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [ ] il conto dei punti di chiamata è nel repo prima della modifica · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/chiamate-github-prima.txt`
     - [ ] nessun `urllib.request` verso GitHub fuori dall'helper · `! grep -ln "api.github.com" scripts/*.py | grep -v gitio`
 
-- [[ ]] **R-304** Mutazioni con `mutmut` su formule e parser, al posto della convenzione a mano (le proprietà con `hypothesis` restano R-282)
+- [ ] **R-304** Mutazioni con `mutmut` su formule e parser, al posto della convenzione a mano (le proprietà con `hypothesis` restano R-282)
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `mutmut` gira su `dmcore/formule.py` e sui parser dei due nodi precedenti; i mutanti sopravvissuti sono contati prima e dopo e quelli che contano diventano test; lo strumento sta fra le dipendenze di sviluppo con il suo canale.
   - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mutmut.md`: il file esiste ed è letto da Jfs.
@@ -281,21 +281,21 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [ ] i test del banco e del registro passano · `python3 -m pytest -q scripts/tests/test_mcp_sdk.py scripts/tests/test_canali.py`
     - [ ] dieci run verdi su main in 14 giorni, poi via del coordinatore e sostituzione · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mcp-sdk-run.md`
 
-- [[ ]] **R-306** Lockfile con hash (uv) contro il bundle attuale: confronto, poi decisione
+- [ ] **R-306** Lockfile con hash (uv) contro il bundle attuale: confronto, poi decisione
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: `uv pip compile --generate-hashes` produce il lock dei requisiti e il confronto con `bundle_offline.py` e `LIBRERIE.toml` dice cosa copre e cosa no; la PEP 751 (`pylock.toml`) è già letta: il confronto dice se `uv` la produce e cosa cambia per il bundle.
   - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`: il file esiste ed è letto da Jfs.
   - Criteri:
     - [ ] il confronto è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`
 
-- [[ ]] **R-307** `skills-ref validate` come controllo in più sulle skill, non bloccante
+- [ ] **R-307** `skills-ref validate` come controllo in più sulle skill, non bloccante
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: il validatore di riferimento della specifica Agent Skills gira sulle 18 skill accanto a `validate_skills.py`, con l'elenco delle differenze fra i due e la specifica (letta il 21/12) è il metro: campi `name`, `description`, `compatibility` e cartelle ammesse.
   - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`: il file esiste ed è letto da Jfs.
   - Criteri:
     - [ ] l'elenco delle differenze è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`
 
-- [[ ]] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
+- [ ] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
   - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
   - Chiusura: per i circa 8.500 righe di `piano_ripresa.py`, `sveglia_coordinatore.py`, `instradamento_agenti.py`, `colloca_ml.py` e `catena_agenti.py` il rapporto dice, funzione per funzione, se la piattaforma o uno strumento diffuso la copre, con le fonti lette; nessuna sostituzione si propone senza una misura.
   - Misura: `ls docs/audit | grep -qi orchestrazione`: il rapporto sull'orchestrazione è in `docs/audit/`.
@@ -735,7 +735,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-312** Il contratto del plugin: `plugin.toml` con schema, esempio e validatore
   - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-311 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: un plugin è una cartella con `plugin.toml` (nome, versione, capacità, comandi con schema di ingresso e di uscita, legge o scrive, dipendenze esterne, canale). Lo schema JSON del manifest e un plugin di esempio commentato stanno nella documentazione di riferimento e in `plugin-esempio/`; `dm.py plugin --check CARTELLA` dice per ogni difetto file e riga. Il primo plugin esterno vero, R-299, usa questo contratto; se R-299 parte prima, migra a questo alla sua chiusura.  <!-- validate-docs: futuro -->
+  - Chiusura: un plugin è una cartella con `plugin.toml` (nome, versione, capacità, comandi con schema di ingresso e di uscita, legge o scrive, dipendenze esterne, canale). Lo schema JSON sta in `scripts/schemas/plugin.schema.json`, `docs/reference/RIFERIMENTO-PLUGIN-DM.md` ne descrive le chiavi e il plugin di esempio commentato è in `plugin-esempio/`; `dm.py plugin --check CARTELLA` dice per ogni difetto file e riga. Il primo plugin esterno vero, R-299, usa questo contratto; se R-299 parte prima, migra a questo alla sua chiusura.
   - Misura: `python3 -m pytest -q scripts/tests/test_plugin_manifest.py` passa, compresa la prova ostile.
   - Criteri:
     - [ ] lo schema del manifest esiste ed è valido · `python3 scripts/dm.py plugin --schema | python3 -c 'import json,sys; json.load(sys.stdin)'`
