@@ -28,7 +28,12 @@ Scopo
     creatura_base  dadi vita razziali e armatura naturale della creatura base
              che la fonte della scheda dichiara («SRD *Ogre* + …»), e il dado
              dei suoi attacchi naturali nel conto del danno (capacità
-             `creature.base`; ADR-0126, lotto 5)
+             `creature.base`; ADR-0126, lotto 5). Una scheda di taglia uguale
+             alla base si giudica com'è; un passo in su (Medium fino a
+             Colossal) aggiunge l'incremento di armatura naturale delle taglie
+             e scala il dado dell'attacco naturale, anche se la fonte scrive
+             «avanzato». Due passi o più, e un passo in giù, restano non
+             verificabili
     grado_di_sfida  il grado di sfida scritto contro livelli di classe (da PG o
              da PNG), eccezioni di razza e creatura base (tabella `[gs]` della
              capacità `creature.costruzione`; ADR-0126, lotto 5)
