@@ -6535,7 +6535,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** le abilità di 5.x e PF2e, che entrano solo con i nomi italiani o con una capacità propria; la prova al tavolo.
 - **Trovato nel repo:** `plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py` · `sistemi/pf2e/dati/trappole.toml` · `sistemi/pf2e/dati/veleni_malattie.toml` · `sistemi/pf2e/sistema.toml`
 
-### MS-0533 · 2026-12-21 · R-320 lotto 4: le abilità di 5e e PF2e come regole, non come lessico
+### MS-0533 · 2026-12-21 · R-236, i plugin si accendono da integrazioni.toml e il caricatore è chiuso sui percorsi
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-236
+- **Temi:** integrazioni plugin pluggy importlib vendor caricatore ostile
+- **Origine:** Jfs, 21/12 13:52 e 13:54: elenco in `integrazioni.toml` con un manifest per plugin; entry point solo come evoluzione futura.
+- **Testo:** `integrazioni.toml` ha una tabella `[plugin.NOME]` con `attivo` e `cartella`, validata da `scripts/schemas/integrazioni.schema.json` con file e riga. `scripts/dmcore/integrazioni.py` carica con `importlib.util.spec_from_file_location` solo i plugin elencati e accesi, da `plugins/` o `plugin-esempio/`; pluggy 1.6.0 sta in `scripts/dmcore/_vendor/pluggy/` (sha256 per file in `LIBRERIE.toml`) e gestisce gli hook `dm_registra`, `dm_verifica`, `dm_su_sessione_chiusa`. `dm.py integrazioni elenca|abilita|disabilita|--check`. Le voci dei plugin accesi entrano nel registro da `plugin.toml`, senza eseguire codice.
+- **Decisioni:** `attivo` vale solo come booleano `true` (la revisione trovò che la stringa `"no"` accendeva il plugin); il pluggy vendorizzato è importato come `dmcore._vendor.pluggy`, perché quello di pytest è già in `sys.modules`; `integrazioni` è dichiarato `True` nei permessi perché `abilita` e `disabilita` scrivono; `abilita` riscrive solo la riga `attivo`, ricontrolla lo schema e scrive con `os.replace`; il nome `nucleo` è riservato.
+- **Verifica:** test in `test_integrazioni.py` (librerie, ostile, abilita, hook); sha256 dei nove file di pluggy uguali a quelli della wheel; `registro --check` 214 voci; gate locale senza rossi.
+- **Questioni aperte:** i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 (serve decidere come un comando di plugin raggiunge l'esecutore); `dm_verifica` non è ancora in `doctor` (R-313); un plugin acceso gira con tutti i privilegi di `dm.py`; finestra TOCTOU fra controllo ed esecuzione.
+
+### MS-0534 · 2026-12-21 · R-320 lotto 4: le abilità di 5e e PF2e come regole, non come lessico
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** —

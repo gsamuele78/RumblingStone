@@ -5621,7 +5621,8 @@
            "sistemi",
            "regola",
            "registro",
-           "plugin"
+           "plugin",
+           "integrazioni"
           ],
           "type": "string"
          }
@@ -5719,7 +5720,7 @@
       "description": "Il comando scrive e il server è avviato in sola lettura (S-5)."
      }
     },
-    "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto.",
+    "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml e con `--check` ne verifica il contratto; `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`.",
     "tags": [
      "nucleo"
     ],
