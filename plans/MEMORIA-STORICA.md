@@ -6413,14 +6413,51 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py scripts/tests/test_audit_usabilita.py scripts/tests/test_prova_non_d20.py` (60 passati, col nuovo test dell'estrattore: `veleno()` su un testo con CD, dadi e durata, e due record che devono fermarsi, senza prezzo e con prezzo storto); `RS_5X_CACHE=<cartella> python3 plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py --check` (esce 0); `dm.py sistemi --check` (0 problemi).
 - **Questioni aperte:** le abilità di 5.x e PF2e; i pericoli e le afflizioni di PF2e (lotto 3); la prova al tavolo.
 - **Trovato nel repo:** `plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py` · `sistemi/dnd5e/dati/veleni_malattie.toml` · `scripts/tests/test_prova_nuovi_sistemi.py`
+### MS-0523 · 2026-12-21 · R-319 lotto 2: un talento con nome italiano abbinato alla fonte, tre no
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-319
+- **Temi:** r-319 talenti nomi italiani lessico mephit critico poderoso verifica scheda
+- **Origine:** scelta di Jfs del 21/12 su card: abbinare i quattro talenti con nome italiano al nome inglese solo se la fonte italiana ufficiale lo conferma. Numero provvisorio, si rinumera al merge.
+- **Testo:** il lessico del Mephit (`scripts/lessico_it_35.tsv`) traduce Power Critical con «Critico Poderoso». La scheda dell'hobgoblin veterano scriveva «Critico Potente»: rinominata, e la scheda ora ha 0 violazioni e 0 righe non verificabili. Gli altri tre nomi (Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) non erano in nessuna fonte che il thread raggiungeva; Jfs ha dato gli abbinamenti il 21/12 (Shield Specialization, Player's Handbook II; Strong Soul e Initiate of Nature, Player's Guide to Faerûn) e sono entrati nel lessico con abbinamento «dm». Misura: le righe «nome» non verificabili passano da 4 a 0, ma ne compaiono 4 sui prerequisiti in formato PCGen (PRECLASS, PREDEITY, PREMULT) che il lettore non valuta: il totale resta 95, violazioni 0.
+- **Decisioni:** nessun abbinamento a memoria: i tre nomi entrano solo con la fonte dichiarata da Jfs. Il lessico dice che ogni inglese è un titolo dell'SRD: queste tre righe sono talenti di manuali, marcate «dm» (fonte unica, non incrociata).
+- **Verifica:** `python3 scripts/verifica_scheda.py Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md` (0 violazioni, 0 non verificabili); `python3 scripts/validate_bestiario.py` (194 statblock validi); `python3 scripts/impronta_creature.py --scrivi`.
+- **Limiti dichiarati:** (1) prerequisiti PCGen di Strong Soul e Initiate of Nature non valutati: la scheda di Avarthel dichiara Druido 9 e Silvanus, il lettore non lo dimostra. (2) Pagina non nota per Strong Soul e Initiate of Nature (realmshelps e Mephit danno il manuale, Player's Guide to Faerûn, senza pagina): resta da dare. (3) Shield Specialization chiede Shield Proficiency: Bothor Malvur è Fighter 6, e il Fighter sa usare tutti gli scudi (SRD 3.5, Fighter, Weapon and Armor Proficiency), quindi il prerequisito è dato dalla classe e non serve il talento in elenco (verificato sull'SRD, d20srd.org, classes/fighter).
+- **Questioni aperte:** il lettore non valuta i prerequisiti PCGen di Strong Soul e Initiate of Nature (livello da chierico o druido 5, divinità): un lavoro a sé per ridurre il totale. Il +4 alla conferma di Power Critical non è scritto nella scheda dell'hobgoblin.
+- **Trovato nel repo:** `Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md` · `scripts/lessico_it_35.tsv` · `scripts/tests/fixtures/impronta-creature.json`
 
-### MS-0523 · 2026-12-21 · R-320: i veleni di 5e hanno anche il danno ricorrente di Pale Tincture
+### MS-0524 · 2026-12-21 · R-312, il contratto di plugin.toml ha uno schema, un esempio e un validatore con la riga
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-312
+- **Temi:** plugin dm-py plugin-toml json-schema validatore tomllib
+- **Origine:** Jfs, 21/12 07:09 e 13:54 («Ok procedi»): un plugin ha un manifest che dice cosa fa, e tutto è documentato per la prova in locale con i limiti.
+- **Testo:** `scripts/schemas/plugin.schema.json` dichiara le chiavi di `plugin.toml`; `scripts/dmcore/plugin_manifest.py` lo valida e per ogni difetto dà file e riga (la riga viene da una scansione del testo, perché `tomllib` non la dà); `dm.py plugin --schema` e `--check CARTELLA` lo espongono; `plugin-esempio/` è l'esempio commentato; `docs/reference/RIFERIMENTO-PLUGIN-DM.md` dice cosa il validatore non vede.
+- **Decisioni:** il validatore è un sottoinsieme di JSON Schema scritto da noi, non `jsonschema` né `fastjsonschema`, perché nessuno dei due dà la riga in un file TOML e `fastjsonschema` non è ancora nel pacchetto; il test di parità con `jsonschema` gira quando c'è. Il manifest dichiara i comandi ma non li carica: il registro li prende da lì in R-236 e R-315.
+- **Verifica:** 18 test in `test_plugin_manifest.py` (12 ostili: chiave sconosciuta, tipo sbagliato, valori fuori formato, chiavi mancanti, TOML rotto, modulo assente o collegamento simbolico, nome di comando, seconda dipendenza sbagliata, stringa su più righe, chiave puntata, a capo finale, file non UTF-8); parità con `jsonschema` su 5 casi; `dm.py plugin --check plugin-esempio` esce 0; copertura 96%.
+- **Questioni aperte:** `ingresso` e `uscita` sono controllati solo come oggetti con `type`, non come schemi validi; la riga di un difetto dentro una tabella in linea è quella della chiave che la contiene; R-299 deve migrare a questo contratto se parte prima di R-236.
+
+### MS-0525 · 2026-12-21 · R-301: PyYAML al posto dei due parser a mano
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-301
+- **Temi:** yaml pyyaml parser template mappe group config
+- **Origine:** R-300, richiesta di Jfs del 21/12: dove c'è uno standard maturo non si reinventa.
+- **Testo:** `dmcore/config.py` e `suggest_map.py` leggono con `yaml.safe_load`; `_parse_kv` e `parse_yaml_doc` sono tolti. PyYAML è già in `requirements.txt` (stable).
+- **Misura:** su 11 template il parser a mano dava 23 differenze con PyYAML, tutte di due tipi: la legenda conservava le virgolette delle chiavi quotate (`"#"` invece di `#`, `":"` rotto in `swamp-islands`) e il blocco `grid` porta l'a-capo finale (tolto in `leggi_template`). `--env forest` prima e dopo: cambiano solo le virgolette nella legenda.
+- **Trovato nel repo:** `scripts/tests/test_yaml_standard.py` · `scripts/suggest_map.py` · `scripts/dmcore/config.py`
+
+### MS-0526 · 2026-12-21 · R-320: i veleni di 5e hanno anche il danno ricorrente di Pale Tincture
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** —
 - **Nodo:** R-320
 - **Temi:** r-320 dnd5e veleni pale tincture danni successivi codex regolista
-- **Origine:** dopo il rilievo di Codex su Burnt Othur Fumes (#1014), il regolista ha trovato lo stesso vuoto in Pale Tincture, che ripete il tiro ogni 24 ore con 1d6 su un tiro fallito. Il coordinatore ha chiesto i dati completi sui danni, non solo dichiarati. Numero provvisorio, si rinumera al merge.
+- **Origine:** dopo il rilievo di Codex su Burnt Othur Fumes (#1014), il regolista ha trovato lo stesso vuoto in Pale Tincture, che ripete il tiro ogni 24 ore con 1d6 su un tiro fallito. Il coordinatore ha chiesto i dati completi sui danni, non solo dichiarati.
 - **Testo:** l'estrattore legge anche «repeats the save every N hours, taking X (dice) damage» e scrive `danni_successivi` e `ogni_ore`; Pale Tincture ha 1d6 ogni 24 ore. I veleni con `danni_successivi` sono due, Burnt Othur Fumes e Pale Tincture, e nessun altro testo ha la clausola.
 - **Decisioni:** le clausole non numeriche (incoscienza di Spider's Sting, velocità dimezzata di Torpor, paralisi di Crawler Mucus, tiri riusciti che chiudono il veleno) restano fuori dai dati: sono scelte di «solo nomi e numeri» (ADR-0126), dichiarate nella guida.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py scripts/tests/test_regola_consulta.py` (36 passati); `--check` dell'estrattore pulito sulla cache.
