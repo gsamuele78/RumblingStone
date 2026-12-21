@@ -281,6 +281,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
     - [ ] il server con SDK, i requisiti e la voce di canale esistono · `test -f scripts/mcp_server_sdk.py && test -f requirements-mcp-sdk.txt && grep -q '"mcp"' scripts/binari.py`
     - [ ] la misura passa le soglie · `python3 scripts/misura_mcp_sdk.py tutto --prove 3`
     - [ ] i test del banco e del registro passano · `python3 -m pytest -q scripts/tests/test_mcp_sdk.py scripts/tests/test_canali.py`
+    - [x] con stdin chiuso subito il server con SDK dà tutte le risposte (python-sdk #2678) · `python3 plans/esperimenti/standard-vs-custom-2026-12-21/banco_stdin.py --giri 10`
     - [ ] dieci run verdi su main in 14 giorni, poi via del coordinatore e sostituzione · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/mcp-sdk-run.md`
 
 - [ ] **R-306** Lockfile con hash (uv) contro il bundle attuale: confronto, poi decisione

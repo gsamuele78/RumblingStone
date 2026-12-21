@@ -66,6 +66,17 @@ class TestServerCheMuore(unittest.TestCase):
         self.assertEqual(len(M.CHIAMATE), 8)
 
 
+@unittest.skipUnless(HA_SDK, "serve il pacchetto `mcp`")
+class TestStdinChiusoSubito(unittest.TestCase):
+    """python-sdk #2678: se il client scrive tutto e chiude stdin, l'SDK perde le risposte in volo.
+    `con_drain` le aspetta: tutte le 9 risposte devono arrivare, giro dopo giro."""
+
+    def test_tutte_le_risposte_arrivano_con_stdin_chiuso_subito(self):
+        banco = REPO / "plans" / "esperimenti" / "standard-vs-custom-2026-12-21" / "banco_stdin.py"
+        r = subprocess.run([sys.executable, str(banco), "--giri", "3"], capture_output=True, text=True, timeout=240)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
 class TestSenzaSdk(unittest.TestCase):
     @unittest.skipIf(HA_SDK, "l'SDK c'e'")
     def test_esce_con_2_senza_sdk(self):

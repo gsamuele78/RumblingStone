@@ -6547,3 +6547,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** `attivo` vale solo come booleano `true` (la revisione trovò che la stringa `"no"` accendeva il plugin); il pluggy vendorizzato è importato come `dmcore._vendor.pluggy`, perché quello di pytest è già in `sys.modules`; `integrazioni` è dichiarato `True` nei permessi perché `abilita` e `disabilita` scrivono; `abilita` riscrive solo la riga `attivo`, ricontrolla lo schema e scrive con `os.replace`; il nome `nucleo` è riservato.
 - **Verifica:** test in `test_integrazioni.py` (librerie, ostile, abilita, hook); sha256 dei nove file di pluggy uguali a quelli della wheel; `registro --check` 214 voci; gate locale senza rossi.
 - **Questioni aperte:** i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 (serve decidere come un comando di plugin raggiunge l'esecutore); `dm_verifica` non è ancora in `doctor` (R-313); un plugin acceso gira con tutti i privilegi di `dm.py`; finestra TOCTOU fra controllo ed esecuzione.
+
+### MS-0533 · 2026-12-21 · R-305, il server con SDK aspetta le risposte alla fine di stdin
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-305
+- **Temi:** mcp sdk stdio stdin eof risposte perse python-sdk 2678
+- **Origine:** domanda di Jfs del 21/12: la correzione proposta a monte risolve il nostro bug, e se no la adattiamo.
+- **Testo:** python-sdk #2678 (aperta) è il nostro difetto: alla fine di stdin l'SDK chiude lettura e scrittura insieme e cancella i gestori in volo. La #2680 (aperta, circa 1.000 righe) non si applica pulita alla 2.4.0 (6 blocchi su 13 falliscono). Adattamento nostro, circa 40 righe: `con_drain` fra il trasporto e il server tiene aperta la lettura finché ogni richiesta letta ha risposta, con un massimo di 5 s. Con un tool che risponde dopo 0,2 s il difetto non si vede, per questo il banco non se n'era accorto.
+- **Misura:** `banco_stdin.py`, 9 richieste con risposta, stdin chiuso subito. SDK 2.3.0 senza: 4-5 su 9; con: 9 su 9 in 10 giri su 10. SDK 2.4.0 senza: 3-5 su 9; con: 9 su 9 in 8 giri su 8.
+- **Trovato nel repo:** `scripts/mcp_server_sdk.py` · `plans/esperimenti/standard-vs-custom-2026-12-21/banco_stdin.py`
