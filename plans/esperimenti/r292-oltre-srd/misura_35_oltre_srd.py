@@ -11,13 +11,13 @@ Senza --scrivi stampa i conti; con --scrivi riscrive misura.toml accanto allo sc
 esce 1 se misura.toml non e' quello che la misura produce da queste pagine.
 
 Che cosa misura, e che cosa no. L'indice dei manuali e' paginato a 20 voci. Sul sito, copia statica,
-`index.html?page=N` ignora il parametro e rende sempre la prima pagina; la pagina N si legge con la
-virgola del parametro codificata, `index.html%3Fpage=N` (verificato il 21/12/2026: Supplementals ha tre
+`index.html?page=N` ignora il parametro e rende sempre la prima pagina; la pagina N si legge con
+il punto interrogativo codificato, `index.html%3Fpage=N` (verificato il 21/12/2026: Supplementals ha tre
 pagine, 20+20+9 manuali). La prima versione di questo file leggeva solo la prima pagina e contava 62
 manuali invece di 91 (rilievo P1 di Codex sulla #988). Le liste per nome (talenti, incantesimi, mostri,
-classi, oggetti, abilita') hanno la stessa paginazione e non sono ancora lette. Gli altri siti 3.5 (srd.dndtools.org, d20srd.org, fandom,
-rpgcrossing) rispondono 403 dal proxy del container (verificato il 21/12/2026). Il conto per nome
-non e' quindi misurabile da qui, e questo file non lo finge. Misura invece, per ogni manuale
+classi, oggetti, abilita') hanno la stessa paginazione e non sono ancora lette da questo file. Gli altri
+siti 3.5 (srd.dndtools.org, d20srd.org, fandom, rpgcrossing) rispondono 403 dal proxy del container
+(verificato il 21/12/2026). Il conto per nome non e' qui: questo file misura, per ogni manuale
 dell'indice, se nei dati del repo (talenti_manuali.toml e classi_manuali.toml, che portano il campo
 `libro`) c'e' almeno una voce di quel manuale, e quante. Nessun nome di regola dell'indice e'
 copiato: solo i titoli dei manuali, che sono dati bibliografici.
@@ -58,13 +58,21 @@ def libri_sito(ark: Path) -> dict[str, list[str]]:
     out = {}
     for slug in EDIZIONI:
         prima = (ark / f"{slug}.html").read_text(encoding="utf-8", errors="replace")
-        pagine = max([1] + [int(n) for n in re.findall(r"index\.html\?page=(\d+)", prima)])
         testi = [prima]
-        for n in range(2, pagine + 1):
+        n = 2
+        # il numero di pagine si legge dai link di ogni pagina gia' letta: un indice che ne mostra solo
+        # una finestra (1 2 3 ... 12) non fa fermare la lettura alla piu' alta del primo elenco
+        ultima = lambda: max([1] + [int(x) for t in testi for x in re.findall(r"index\.html\?page=(\d+)", t)])
+        while n <= ultima():
             f = ark / f"{slug}.p{n}.html"
             if not f.exists():
-                raise SystemExit(f"manca la pagina {n} di {pagine} dell'indice {slug}: {f.name}")
+                raise SystemExit(f"manca la pagina {n} dell'indice {slug}: {f.name}")
             testi.append(f.read_text(encoding="utf-8", errors="replace"))
+            nuovi = re.findall(r'<td><a href="[^"]*--\d+/index\.html">([^<]*)</a>', testi[-1])
+            visti = {x for t in testi[:-1] for x in re.findall(r'<td><a href="[^"]*--\d+/index\.html">([^<]*)</a>', t)}
+            if not nuovi or set(nuovi) <= visti:
+                raise SystemExit(f"la pagina {n} dell'indice {slug} non porta titoli nuovi (e' un'altra pagina ripetuta?): {f.name} non e' index.html%3Fpage={n}")
+            n += 1
         out[slug] = [html.unescape(x).strip() for t in testi
                      for x in re.findall(r'<td><a href="[^"]*--\d+/index\.html">([^<]*)</a>', t)]
     return out

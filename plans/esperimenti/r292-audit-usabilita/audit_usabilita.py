@@ -44,10 +44,9 @@ PUBBLICO = {
 
 # lacune che il nodo R-292 ha dichiarato e che nessun conto di capacita' vede (fonte: piano R-292 e MS-0482..MS-0499)
 LACUNE = [
-    "PNG con livelli di classe del PRD (653 voci) e circa 13 creature senza dadi vita (lotto 5): criterio aperto.",
-    "I 22 domini dell'SRD 3.5 non hanno dati: `regole.domini` è solo PF1e.",
+    "PNG con livelli di classe del PRD: 655 voci nei dati (lotto 17), ma 25 senza punti ferita e 5 senza GS; circa 13 creature senza voce.",
     "Regole in prosa di combattimento e di magia (manovre, azioni speciali, durata, portata e bersagli degli incantesimi): le tabelle ci sono (lotto 9), le regole scritte no.",
-    "Il 3.5 oltre l'SRD si misura per manuale (62, 30 con dati) e non per nome: nessun indice completo è raggiungibile dal container.",
+    "Il 3.5 oltre l'SRD si misura per manuale (91, 47 con dati, lotto 18) e non ancora per nome: le liste per nome del sito arkalseif sono raggiungibili con `index.html%3Fpage=N` e non sono ancora lette.",
     "PF1e: abilità e CD dei soli libri base per `regole.abilita_usi`; archetipi, tratti e domini sì di tutti i libri.",
     "Epico 3.5: mancano classi di prestigio, mostri e oggetti epici; PF1e: manca il livello epico, mancano le creature mitiche.",
     "Varianti di classe del 3.5 (Unearthed Arcana) senza una capacità propria.",
