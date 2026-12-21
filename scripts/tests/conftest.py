@@ -35,6 +35,10 @@ SCRIVONO_NEL_REPO = {
     "test_booklets.py",
     # TestLeInclusioni scrive in build/ se manca, e il modulo scandisce il repo
     "test_componenti.py",
+    # fotografa il repo con `git status` prima e dopo: i file che gli altri test
+    # creano e tolgono nello stesso istante sarebbero «toccati» da un comando di
+    # sola lettura (R-314). Gira in serie.
+    "test_permessi_plugin.py",
 }
 
 

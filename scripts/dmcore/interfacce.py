@@ -1,0 +1,147 @@
+"""dmcore.interfacce — MCP, REST e riga di comando nascono dal registro (R-315, ADR-0193).
+
+Nessun tool e nessuna rotta si scrive a mano: una voce del registro (R-311) basta
+perché compaia nel catalogo MCP e nel contratto OpenAPI. La riga di comando di
+`dm.py` è già generata dal parser, e il registro la legge: `controlla()` dice se
+i tre elenchi coincidono ancora.
+
+    catalogo_mcp(registro)     la lista `tools/list` del server MCP
+    openapi(registro)          il contratto OpenAPI 3.1 della futura API REST (R-237)
+    controlla(registro, ap)    registro, catalogo MCP vivo, `openapi.json` e parser coincidono?
+
+Il server REST non c'è ancora: R-237 lo scriverà leggendo `openapi()`, non il
+manifest. Qui si genera e si verifica solo il contratto.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+from . import esecutore as e
+from . import registro as reg
+
+ROOT = Path(__file__).resolve().parents[2]
+OPENAPI_FILE = ROOT / "docs" / "tools" / "openapi.json"
+
+
+def nome_mcp(voce: dict) -> str:
+    return voce.get("nome_mcp") or e.mcp_nome(voce["chiave"])
+
+
+def _descrizione(voce: dict) -> str:
+    if voce.get("descrizione"):
+        return voce["descrizione"]
+    d = voce.get("riassunto") or voce["chiave"]
+    if voce["scrive"]:
+        d += "  ⚠️ Scrive contenuto del repo: parte solo se il server è stato avviato con --allow-write."
+    return d
+
+
+def _annotazioni(voce: dict) -> dict[str, Any]:
+    if voce.get("annotazioni"):
+        return voce["annotazioni"]
+    return {"title": voce["chiave"], "readOnlyHint": not voce["scrive"], "destructiveHint": False,
+            "idempotentHint": False, "openWorldHint": False}
+
+
+def esposte(r: reg.Registro) -> list[dict]:
+    """Le voci che MCP e REST mostrano: quelle esponibili, in ordine di nome."""
+    return sorted((v for v in r.voci() if v.get("esponibile_mcp")), key=nome_mcp)
+
+
+def catalogo_mcp(r: reg.Registro) -> list[dict]:
+    """La lista `tools/list`: un descrittore per voce esponibile."""
+    return [{"name": nome_mcp(v), "description": _descrizione(v),
+             "inputSchema": v["schema_ingresso"], "annotations": _annotazioni(v)}
+            for v in esposte(r)]
+
+
+def registro_di_catalogo(catalogo: dict[str, dict]) -> reg.Registro:
+    """Il registro dei soli tool di un catalogo (come lo tiene il server MCP)."""
+    r = reg.Registro()
+    for chiave, t in sorted(catalogo.items()):
+        # il nome che `tools/call` cerca è la chiave del catalogo: l'elenco mostra lo stesso
+        r.aggiungi({**reg.voce_di_tool(t), "nome_mcp": chiave})
+    return r
+
+
+def openapi(r: reg.Registro) -> dict[str, Any]:
+    """Il contratto OpenAPI 3.1 dell'API REST: una rotta POST per voce esponibile."""
+    paths: dict[str, Any] = {}
+    for v in esposte(r):
+        n = nome_mcp(v)
+        if f"/v1/tool/{n}" in paths:
+            raise reg.VoceNonValida(f"due voci con lo stesso nome MCP «{n}»: «{v['chiave']}» e un'altra")
+        risposte: dict[str, Any] = {"200": {
+            "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`.",
+            "content": {"application/json": {"schema": v["schema_uscita"]}}}}
+        if v["scrive"]:
+            risposte["403"] = {"description": "Il comando scrive e il server è avviato in sola lettura (S-5)."}
+        paths[f"/v1/tool/{n}"] = {"post": {
+            "operationId": n, "summary": v.get("riassunto") or v["chiave"], "tags": [v["plugin"]],
+            "x-scrive": v["scrive"],
+            "requestBody": {"required": True,
+                            "content": {"application/json": {"schema": v["schema_ingresso"]}}},
+            "responses": risposte}}
+    return {"openapi": "3.1.0",
+            "info": {"title": "dm.py: API locale del motore del DM",
+                     "version": str(reg.VERSIONE_REGISTRO),
+                     "description": "Generata dal registro dei comandi (R-315): non si scrive a mano. "
+                                    "Il server che la serve è R-237."},
+            "paths": dict(sorted(paths.items()))}
+
+
+def openapi_testo(r: reg.Registro) -> str:
+    return json.dumps(openapi(r), ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+
+
+def _nome(f: Path) -> str:
+    try:
+        return str(f.relative_to(ROOT))
+    except ValueError:
+        return str(f)
+
+
+def controlla(r: reg.Registro, ap: argparse.ArgumentParser, file_openapi: Path = OPENAPI_FILE) -> list[str]:
+    """I disallineamenti fra registro, MCP, REST e riga di comando: vuoto se coincidono."""
+    errori: list[str] = []
+    # MCP: il catalogo generato = quello che il server costruisce dal manifest, voce per voce
+    # solo le voci del nucleo: quelle dei plugin non sono nel manifest (R-236)
+    nucleo = reg.Registro()
+    for v in r.voci():
+        if v["plugin"] == reg.PLUGIN_NUCLEO:
+            nucleo.aggiungi(v)
+    vivo = [e.descrittore(n, t) for n, t in sorted(e.carica().items())]
+    gen = catalogo_mcp(nucleo)
+    nomi = [nome_mcp(v) for v in esposte(r)]
+    for dup in sorted({n for n in nomi if nomi.count(n) > 1}):
+        errori.append(f"due voci esponibili con lo stesso nome MCP «{dup}»")
+    if gen != vivo:
+        nomi_g, nomi_v = {d["name"] for d in gen}, {d["name"] for d in vivo}
+        errori.append("il catalogo MCP generato dal registro non coincide con quello del manifest: "
+                      f"{len(gen)} contro {len(vivo)} tool"
+                      + (f"; solo nel registro: {sorted(nomi_g - nomi_v)[:5]}" if nomi_g - nomi_v else "")
+                      + (f"; solo nel manifest: {sorted(nomi_v - nomi_g)[:5]}" if nomi_v - nomi_g else "")
+                      + ("" if nomi_g != nomi_v else "; stessi nomi, descrittori diversi"))
+    # REST: openapi.json deve essere quello che il registro genera, e coprire le stesse voci di MCP
+    try:
+        atteso = openapi_testo(r)
+        if not file_openapi.is_file():
+            errori.append(f"manca {_nome(file_openapi)}: `dm.py registro --emit-openapi` lo scrive")
+        elif file_openapi.read_text(encoding="utf-8") != atteso:
+            errori.append(f"{_nome(file_openapi)} non coincide col registro: "
+                          "`dm.py registro --emit-openapi` lo rigenera")
+        rotte = {p.rsplit("/", 1)[1] for p in openapi(r)["paths"]}
+        if rotte != set(nomi):
+            errori.append("le rotte REST e i tool MCP non sono le stesse voci")
+    except reg.VoceNonValida:
+        pass  # già detto sopra: il duplicato
+    # CLI: ogni sottocomando del parser ha la sua voce e viceversa
+    parser, _ = reg._sottoparser(ap)
+    voci_cli = {v["chiave"].removeprefix("dm ") for v in r.voci() if v["tipo"] == "comando"}
+    if voci_cli != set(parser):
+        errori.append("i sottocomandi di dm.py e le voci «comando» del registro non coincidono: "
+                      f"{sorted(voci_cli ^ set(parser))}")
+    return errori
