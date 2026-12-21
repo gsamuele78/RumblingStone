@@ -6486,8 +6486,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** nel dubbio `True` (un falso `True` costa un comando rifiutato, un falso `False` canone scritto di nascosto); `prep` è `True` perché con `--refresh` rigenera il catalogo; la prova gira solo sui `False`, con argomenti scelti dal test, e usa `git status` come foto sul repo.
 - **Verifica:** 14 test in `test_permessi_plugin.py` (il flag vale anche dopo il sottocomando; la foto di git legge i nomi con accenti; colgono un file scritto, uno modificato, uno cancellato; i 5 comandi veri non toccano niente); `test_registro` aggiornato (nessun avviso); `dm.py registro --check` senza avvisi; banco prima/dopo «uguali»; copertura 96%.
 - **Questioni aperte:** la foto di git non vede una scrittura che lascia il contenuto uguale né file ignorati da git; una scrittura fuori dal repo non si vede; i comandi dei plugin entrano nella prova con R-316.
+### MS-0529 · 2026-12-21 · R-302: il manifest dei tool si valida con jsonschema
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-302
+- **Temi:** jsonschema fastjsonschema manifest validazione schema bundle rpds
+- **Origine:** card su R-302 (fastjsonschema, jsonschema o nessuna dipendenza); Jfs 21/12 16:24: «Usa jsonschema e importa tutte le dipendenze mi sembra la soluzione piu stabile nel tempo», 16:25 «Va benissimo importa tutto ciò che serve», 16:26 «Ovviamente fai le misure prima e dopo».
+- **Testo:** `tools_manifest.validate` applica lo schema con `jsonschema`; ADR-0112 aveva scelto fastjsonschema per i dati di gioco di una skill, qui prevale la diffusione (748 mln di scarichi in 30 giorni contro 133) e la scelta esplicita di Jfs sul bundle con le ruote compilate (`rpds-py`).
+- **Misura:** banco con 22 difetti iniettati: 19 prima, 22 dopo (il vecchio validatore andava in crash su `args` non lista). Il manifest vero aveva 28 non conformità allo schema che il validatore a mano non vedeva, corrette (12 voci di valori di riposo e il campo `mcp_vietati`, che il server MCP usa e lo schema non conosceva). `--check` 2,75 s prima, 2,96 s dopo. Bundle: 5 ruote, 574 KB, una compilata.
+- **Questioni aperte:** `jsonschema` è in canale testing ma il cancello `tools_manifest --check` è bloccante: ADR-0099 vuole che un passo bloccante dipenda da componenti stable, e `test_canali.py` non lo vede. Promozione con 10 run e 14 giorni.
+- **Trovato nel repo:** `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md` · `scripts/tests/test_manifest_banco.py`
 
-### MS-0529 · 2026-12-21 · R-315, MCP e REST nascono dal registro e un cancello boccia il disallineamento
+
+### MS-0530 · 2026-12-21 · R-315, MCP e REST nascono dal registro e un cancello boccia il disallineamento
 
 - **Data:** 2026-12-21
 - **PR:** —
