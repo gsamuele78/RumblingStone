@@ -2366,7 +2366,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-335** I booklet hanno il piè di pagina scelto da Jfs: targa col numero, filo d'oro, booklet a sinistra e capitolo a destra, una tinta per capitolo
   - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: R-345 · Dal: 2026-12-22 · Fonte: scelte di Jfs del 22/12 sulle prove (variante C, targa antica, bandella col filo d'oro) · Budget: 10 · Milestone: v1.5.0
   - Chiusura: `fregio=piede` è il default del tema (ADR-0197): linguetta solo sulle destre, numero nella colonna del fregio, una tinta per capitolo su linguetta, bandella e targa; `misura_stampa` esige il piè (`pagine_senza_pie`, tetto 0).
-  - Misura: sui 22 manifest il piè c'è dalla pagina 2, tranne le carte da tavolo e le schede PG del Drappo, che hanno un modello proprio; contrasto del testo sulla tinta almeno 7,09:1. In bianco e nero le tinte non si distinguono.
+  - Misura: `python3 scripts/misura_stampa.py --tutti --check`; sui 22 manifest il piè c'è dalla pagina 2, tranne le carte da tavolo e le schede PG del Drappo, che hanno un modello proprio; contrasto del testo sulla tinta almeno 7,09:1. In bianco e nero le tinte non si distinguono.
   - Criteri:
     - [ ] il numero sta nella targa e il piè si riconosce · `python3 -m pytest -q scripts/tests/test_misura_fregio.py`
     - [ ] nessun booklet senza piè o sopra i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
