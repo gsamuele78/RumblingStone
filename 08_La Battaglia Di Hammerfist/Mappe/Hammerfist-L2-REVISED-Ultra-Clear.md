@@ -723,7 +723,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 **Quando si usa:** Giorno 3, round speciale (guida: `../ARC08-01-GUIDA-DM.md` § Incontro 2B/2E e "MAPPA 2B-CORRETTA")
 **Dove sta nella 2A:** è il tratto centrale del fronte sud, colonne AO-CB e righe 53-78 della 2A (colonna 2B = colonna 2A − 40, riga 2B = riga 2A − 52). Nord in alto: il cortile esterno sopra, il fossato e l'orda sotto.
 
-### 🎯 COMPRENSIONE: i bastioni G1 e G2 e la piattaforma sopra il cancello, visti dall'alto nel round della picchiata. Al corno del drago il Re è salito sul cancello per tenere i nani ai loro posti, e il soffio lo prende lì: lo prende lui, per scelta del DM. Il drago arriva da sud, dal fossato; il cono rosso è l'area del soffio centrata su Re Thorek. Chi è nel cono decide ADESSO (opzioni PNG sotto).
+### 🎯 COMPRENSIONE: i bastioni G1 e G2 e la piattaforma sopra il cancello, visti dall'alto nel round della picchiata. Al corno del drago il Re è salito sul cancello per tenere i nani ai loro posti, e il soffio lo prende lì: lo prende lui, per scelta del DM. Il drago arriva da sud, dal fossato; il cono rosso è l'area del soffio, che parte dal drago e va verso il Re. Chi è nel cono decide ADESSO (opzioni PNG sotto).
 
 ### VISTA 1: GRIGLIA COMPLETA CON CONO DEL SOFFIO (40×26)
 
@@ -741,17 +741,17 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 08 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 09 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 10 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-11 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-12 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-13 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-14 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-15 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-16 🟫 🟫 🟫 🔵 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-17 🟫 🟫 🟫 🪜 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟫 🟫 🟫 🟫 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🪜 🟫 🟫 🟫
-18 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🟥 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟥 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
-19 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🔵 🔵 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
-20 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🎯 🔳 🔳 🎯 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🎯 🔳 🔳 🎯 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
-21 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱
+11 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟥 🟥 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+12 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟥 🟥 🟥 🟥 🟥 🟥 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+13 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+14 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🪜 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🪜 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+15 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+16 🟫 🟫 🟫 🔵 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔵 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
+17 🟫 🟫 🟫 🪜 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🪜 🟫 🟫 🟫
+18 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
+19 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🔵 🔵 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
+20 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🎯 🔳 🔳 🎯 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🎯 🔳 🔳 🎯 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
+21 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🟥 🟥 🟥 🟥 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱
 22 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🪵 🪵 🪵 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 23 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 24 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
@@ -785,7 +785,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 ### ⚡ MECCANICA DEL SOFFIO (round 4 della sequenza della guida):
 - **Arrivo di Fauci sulla griglia:** l'ingombro 3×3 è S-U 23-25, con il centro su **T24** (il segnalino). Il percorso di picchiata finisce su T24: con il centro su V24 il drago occuperebbe U-W 23-25, fuori dal segnalino.
-- **Area:** cono di acido 18 m centrato su **Re Thorek (T19)**: copre la piattaforma sopra il cancello e il bordo interno dei due bastioni (N-AA, righe 17-21)
+- **Area:** cono di acido 18 m che parte dal drago (vertice fra T e U, sul bordo nord del drago, fra le righe 22 e 23) e va verso il Re (T19), in sagoma di 12 quadretti: copre la piattaforma sopra il cancello e il bordo interno dei due bastioni (M-AB, righe 11-21). **Limite:** la sagoma è in pianta. Con il drago 15 m sopra la piattaforma, in tre dimensioni i 18 m arrivano al piano della piattaforma solo fino a circa 10 m dalla sua verticale (riga 16 circa); il testo non fissa la quota nell'istante del soffio, e il disegno non è corretto per questo.
 - **Danni:** 16d4 acido (media 40) · **TS:** Riflessi **CD 29** dimezza (scheda del Bestiario)
 - **Bersagli tipici:** Re Thorek + Borin + 12 Guardie Reali sulla piattaforma (6-8 guardie KO probabili)
 - **Effetti collaterali:** armature 1d4 danni permanenti CA; armi metalliche 25% corrose; quadretti colpiti = terreno difficile (acido residuo, 10 min)
@@ -803,7 +803,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Piattaforma sopra il cancello, 15 m sul cortile esterno (615 m s.l.m.) | S-V, righe 18-20 | il cancello è sotto, già sfondato; qui stanno il Re e la guardia: il Re ci è salito al corno del drago per tenere i nani ai posti (MAPPA 2A, posizioni del Giorno 3) |
 | Camminamento della cinta +12 m | A-H e AG-AN, righe 18-20 (largo 4,5 m) | collega i bastioni alle torri, fuori mappa |
 | Merlature 🧱 | riga 21 | copertura 3/4 SOLO vs attacchi dal basso — inutili contro il cono |
-| Cono del soffio 🟥 | N-AA, righe 17-21 | vedi meccanica sopra |
+| Cono del soffio 🟥 | M-AB, righe 11-21 (vertice fra T e U, riga 22) | vedi meccanica sopra |
 | Scale 🪜 | M14 e AB14 (bastioni), D17 e AK17 (camminamento) | discesa al cortile esterno (−15 m dai bastioni, −12 m dal camminamento) in 1 round |
 | Fossato 🟦 e relitto del ponte 🪵 | righe 22-25; relitto S-V | Fauci (Enorme, 3 × 3 q, S-U 23-25) si libra 15 m sopra il fossato |
 
