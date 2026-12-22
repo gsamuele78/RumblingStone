@@ -6674,3 +6674,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** carico 20 richieste al secondo per 10 s, 0 errori: `GET /v1/salute` mediana 1,1 ms, `POST /v1/tool/regole_claude` mediana 31–40 ms, p95 47 ms; il contratto passa da 594 a 662 KB; Starlette non entra (nessuna soglia fallita).
 - **Questioni aperte:** un filo per connessione, nessun HTTPS, lavori solo in memoria, processi figli non fermati allo spegnimento (il token non è più stampato); nessuna prova da un client reale (R-238, R-240); i comandi dei plugin senza esecutore.
 
+
+### MS-0544 · 2026-12-22 · R-322, schede non verificabili: lotto 1
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-322
+- **Temi:** verifica_scheda non verificabili dado naturale scudo taglia
+- **Origine:** Jfs, 22/12: le schede non verificabili non scendono a zero.
+- **Testo:** elenco per causa delle 86 righe (24 dadi naturali, 5 armi fuori tabella, 32 GS, 11 talenti, 14 altre); `verifica_scheda` scala il dado naturale lungo la catena 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 3d6, 4d6, 6d6 anche in giù; la scala delle armi dava 2d6 → 1d10 per i naturali, sbagliato.
+- **Decisioni:** Jfs: base Guardia Myconid per la Guardia scelta; senza fonte legale (githyanki, orog, loxo, abishai azzurro) opzione A, accettate con motivo.
+- **Misura:** 86 → 81 non verificabili, violazioni 0 dopo la scheda della Guardia.
+- **Questioni aperte:** Guardia scelta Myconid a GS 7 (card su Grande a 12 DV); rocce dei giganti senza fonte raggiungibile.
