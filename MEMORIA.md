@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-238 lotto 1: l'interfaccia locale generica (moduli dagli schemi del contratto… | 🟡 22 test verdi (tool finto, senza rete, Host e Origin, escape, confine d'importazione); prova a mano contro l'API vera: elenco, modulo e uscita di… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-238 lotto 1: l'interfaccia locale generica (moduli dagli schemi del contratto… | 🟡 28 test verdi (tool finto, senza rete, Host e Origin, escape, confine d'importazione, errori mostrati con htmx); prova a mano contro l'API vera: elenco, modu… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 3: i plugin «asset_cc0» e «prosa_locale», quattro tool | 🟡 spenti i due plugin escono 4 voci (212 contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; nodo aperto: 11 candidati |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata; aperture senza `formats=`: 13 prima, 0 dopo. 🟡 L'esclusione nasconde il… |

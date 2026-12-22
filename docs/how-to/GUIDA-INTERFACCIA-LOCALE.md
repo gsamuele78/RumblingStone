@@ -55,11 +55,12 @@ caratteri.
 
 1. L'elenco dei tool ha una casella di ricerca che filtra per nome e descrizione.
 2. Un tool ha un modulo. I campi seguono lo schema: testo, numero (intero o decimale), casella da
-   spuntare, menu per i valori ammessi, una riga per voce dove il parametro è una lista, JSON dove è
-   un oggetto. Un asterisco segna i campi obbligatori.
+   spuntare, menu per i valori ammessi, una riga per voce dove il parametro è una lista o si può
+   ripetere (un menu a scelta multipla, se i valori sono fissi), JSON dove è un oggetto. Un asterisco segna i campi obbligatori.
 3. «Esegui» manda il modulo e mostra stato, durata, codice di uscita e uscita del tool. Con htmx si
    sostituisce solo il riquadro sotto il modulo; senza JavaScript il modulo parte come un form normale
-   e la pagina si ricarica con l'esito.
+   e la pagina si ricarica con l'esito. Anche un errore
+   compare lì: campo sbagliato, tool sconosciuto, modulo troppo grande.
 
 La barra in alto dice se l'API è in sola lettura. I tool che scrivono canone partono solo se l'API è
 stata avviata con `--allow-write`, e il DM tiene l'occhio sopra (ADR-0007).

@@ -6776,16 +6776,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** restano nel nucleo i candidati che altri tool importano (lessico_regole da cinque, piano_ripresa da instradamento_agenti, sincronia_giocato da campaign_branch, build_oggetti_cc0 da misura_resa) e migliora_prosa, che usa LanguageTool solo come lettore facoltativo.
 - **Misura:** spenti i due plugin escono 4 voci (212 contro 216); foto delle uscite «uguali»; 11 candidati rimasti.
 - **Questioni aperte:** per gli 11 serve o spostare insieme anche il tool che li importa o togliere l'import; non si forza.
+
 ### MS-0552 · 2026-12-22 · R-238, lotto 1: l'interfaccia locale generica
 
 - **Data:** 2026-12-22
-- **PR:** —
+- **PR:** #1049
 - **ADR:** ADR-0181
 - **Nodo:** R-238
 - **Temi:** interfaccia locale htmx moduli schema api loopback origin csp lotto
 - **Origine:** il coordinatore, mentre la #1042 aspettava in coda.
 - **Testo:** `interfacce/locale/` è un server `http.server` su 127.0.0.1 che parla solo con l'API (`client.py`, solo loopback), disegna il modulo di ogni tool dallo schema (`moduli.py`, funzioni pure) e mostra la busta (`pagine.py`). htmx 2.0.4 (0BSD) è portato dentro con sha256 in `interfacce/locale/LIBRERIE.toml`, preso dal pacchetto npm perché unpkg.com non è raggiungibile dal sandbox e il registro npm sì.
 - **Decisioni:** il token dell'API resta sul server dell'interfaccia e non va al browser; un POST è accettato solo con Origin e Host propri (altrimenti un altro sito aperto nello stesso browser farebbe eseguire un tool); CSP `default-src 'self'` con htmx senza `allowEval`; senza JavaScript il modulo parte come form normale. Il percorso del contratto è `docs/tools/openapi.json`, non la cartella `api` di `interfacce` come diceva l'ADR-0181 §2: l'interfaccia non lo legge, usa `GET /v1/tool`.
-- **Misura:** 22 test verdi in 1,8 s (dopo il rilievo del revisore di sicurezza: tre Low chiusi, Content-Length ostile, redirect con il token, CSP senza base-uri); prova a mano contro l'API vera di `dm.py api`: elenco, modulo di `suggest_loot` (7 campi) e uscita di `regole_claude` (ok, 0,05 s); `! grep -rq dmcore interfacce/locale/` passa.
+- **Misura:** 28 test verdi (e 35 sottocasi) in 3,3 s. Chiusi prima della consegna: tre Low del revisore di sicurezza (Content-Length ostile, redirect con il token, CSP senza base-uri); un avviso alto di CodeQL sul percorso dei file statici, che ora vengono da una tabella fissa; i rilievi di `integratore-dm` (con htmx gli errori 4xx e 5xx restavano invisibili, i parametri ripetibili mandavano un solo valore, una porta che non parla HTTP dava una traccia, 404 e 413 tornavano come pagina intera dentro il riquadro dell'esito); prova a mano contro l'API vera di `dm.py api`: elenco, modulo di `suggest_loot` (7 campi) e uscita di `regole_claude` (ok, 0,05 s); `! grep -rq dmcore interfacce/locale/` passa.
 - **Questioni aperte:** le schermate curate dei sei gruppi di funzioni essenziali (preparare la serata, cercare una scheda, leggere stato e §0, chiudere la sessione a domande, recap-handout-booklet, rendere una mappa) e la prova con risposte registrate; il lavoro lungo (`Prefer: respond-async`) non è ancora usato dall'interfaccia, un tool che dura oltre il timeout dà un errore; l'aspetto nel browser non è provato da un browser.
 

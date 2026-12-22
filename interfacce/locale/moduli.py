@@ -26,6 +26,11 @@ def _tipo(s: dict) -> str:
     return t or "string"
 
 
+def _ripetibile(s: dict) -> bool:
+    """Lo schema di un parametro ripetibile: `oneOf` fra il valore singolo e la lista."""
+    return any(r.get("type") == "array" for r in s.get("oneOf", []))
+
+
 def _attr(nome: str, **kw: str) -> str:
     return " ".join([f'name="{html.escape(nome, quote=True)}"'] +
                     [f'{k}="{html.escape(v, quote=True)}"' for k, v in kw.items() if v != ""])
@@ -33,6 +38,7 @@ def _attr(nome: str, **kw: str) -> str:
 
 def campo(nome: str, s: dict, richiesto: bool) -> str:
     """Il controllo HTML di un parametro, con etichetta e descrizione."""
+    molti = _ripetibile(s)
     if "oneOf" in s and "type" not in s:
         s = {**s["oneOf"][0], "description": s.get("description", "")}
     t = _tipo(s)
@@ -43,13 +49,13 @@ def campo(nome: str, s: dict, richiesto: bool) -> str:
     elif t == "enum":
         ops = "".join(f'<option value="{html.escape(str(v), quote=True)}">{html.escape(str(v))}</option>'
                       for v in s["enum"])
-        vuota = "" if richiesto else '<option value="">(nessuno)</option>'
-        ctrl = f'<select {_attr(nome)} {req}>{vuota}{ops}</select>'
+        vuota = "" if richiesto or molti else '<option value="">(nessuno)</option>'
+        ctrl = f'<select {_attr(nome)}{" multiple" if molti else ""} {req}>{vuota}{ops}</select>'
+    elif t == "array" or molti:
+        ctrl = f'<textarea rows="3" {_attr(nome, placeholder="uno per riga")} {req}></textarea>'
     elif t in ("integer", "number"):
         passo = "1" if t == "integer" else "any"
         ctrl = f'<input type="number" step="{passo}" {_attr(nome)} {req}>'
-    elif t == "array":
-        ctrl = f'<textarea rows="3" {_attr(nome, placeholder="uno per riga")} {req}></textarea>'
     elif t == "object":
         ctrl = f'<textarea rows="4" {_attr(nome, placeholder="JSON")} {req}></textarea>'
     else:
@@ -71,6 +77,8 @@ def modulo(schema: dict, azione: str) -> str:
 
 
 def _converti(nome: str, grezzo: str, s: dict) -> Any:
+    if _ripetibile(s):  # una riga (o una scelta) per valore, ognuno del tipo del ramo singolo
+        return [_converti(nome, r.strip(), s["oneOf"][0]) for r in grezzo.splitlines() if r.strip()]
     if "oneOf" in s and "type" not in s:
         s = {**s["oneOf"][0]}
     t = _tipo(s)

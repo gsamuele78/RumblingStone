@@ -6,7 +6,9 @@ import json
 
 from . import moduli
 
-CONFIG = '{"includeIndicatorStyles":false,"allowEval":false,"allowScriptTags":false}'
+# htmx 2 per difetto non sostituisce il riquadro su 4xx/5xx: senza `responseHandling` un errore resta muto.
+CONFIG = ('{"includeIndicatorStyles":false,"allowEval":false,"allowScriptTags":false,"responseHandling":['
+          '{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"[45]..","swap":true,"error":true}]}')
 
 
 def esc(x: object) -> str:

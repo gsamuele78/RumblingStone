@@ -5,6 +5,7 @@ così l'interfaccia non esce mai dalla macchina (funziona senza rete).
 """
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.request
@@ -59,7 +60,7 @@ class Client:
             except (ValueError, AttributeError):
                 msg = exc.reason
             raise ErroreApi(exc.code, str(msg)) from None
-        except (urllib.error.URLError, OSError, ValueError) as exc:
+        except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:
             raise ErroreApi(0, f"l'API non risponde: {exc}") from None
 
     def salute(self) -> dict:

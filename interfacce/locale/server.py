@@ -64,6 +64,12 @@ class Gestore(BaseHTTPRequestHandler):
     def _pagina(self, stato: int, titolo: str, corpo: str) -> None:
         self._risposta(stato, pagine.pagina(titolo, corpo, self.server.sola_lettura))
 
+    def _errore_post(self, stato: int, messaggio: str) -> None:
+        """Con htmx torna il solo frammento: una pagina intera finirebbe dentro il riquadro dell'esito."""
+        if self.headers.get("HX-Request") == "true":
+            return self._risposta(stato, pagine.errore(messaggio))
+        self._pagina(stato, "Errore", pagine.errore(messaggio))
+
     def _host_ammesso(self) -> bool:
         host = (self.headers.get("Host") or "").lower()
         return host in (f"{HOST}:{self.server.porta}", f"localhost:{self.server.porta}")
@@ -113,14 +119,14 @@ class Gestore(BaseHTTPRequestHandler):
         if not m or n < 0 or n > TETTO_CORPO or "Transfer-Encoding" in self.headers:
             self.close_connection = True  # i byte rimasti non devono passare per una richiesta
             stato = 404 if not m else 413 if n > TETTO_CORPO else 400
-            return self._pagina(stato, "Errore", pagine.errore("Richiesta non valida."))
-        dati = {k: v[0] for k, v in parse_qs(self.rfile.read(n).decode("utf-8", "replace"),
+            return self._errore_post(stato, "Richiesta non valida.")
+        dati = {k: "\n".join(v) for k, v in parse_qs(self.rfile.read(n).decode("utf-8", "replace"),
                                              keep_blank_values=True).items()}
         frammento = self.headers.get("HX-Request") == "true"
         try:
             t = self._tool(m["nome"])
             if t is None:
-                return self._pagina(404, "Non trovato", pagine.errore("Tool sconosciuto."))
+                return self._errore_post(404, "Tool sconosciuto.")
             args = moduli.argomenti(t.get("inputSchema", {}), dati)
             corpo = pagine.esito(self.server.client.esegui(t["name"], args))
             stato = 200

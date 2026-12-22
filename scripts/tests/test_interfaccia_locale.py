@@ -12,7 +12,9 @@ import hashlib
 import http.client
 import http.server
 import io
+import json
 import os
+import socket
 import sys
 import tempfile
 import threading
@@ -107,11 +109,29 @@ class TestToolFinto(Base):
         self.assertIn("Thorik", corpo)
         self.assertIn("13", corpo)
 
+    def test_tool_finto_parametro_ripetibile_manda_piu_valori(self):
+        _, corpo, _ = self.chiedi("GET", "/tool/tool_finto")
+        self.assertIn('<textarea rows="3" name="tag"', corpo)
+        st, corpo, _ = self.chiedi("POST", "/tool/tool_finto", {"nome": "x", "tag": "uno\r\ndue"},
+                                   {"Origin": f"http://127.0.0.1:{self.ui.porta}"})
+        self.assertEqual(st, 200)
+        self.assertIn("--tag=uno", corpo)
+        self.assertIn("--tag=due", corpo)
+
     def test_tool_finto_htmx_riceve_solo_il_frammento(self):
         _, corpo, _ = self.chiedi("POST", "/tool/tool_finto", {"nome": "x"},
                                   {"HX-Request": "true", "Origin": f"http://127.0.0.1:{self.ui.porta}"})
         self.assertNotIn("<html", corpo)
         self.assertIn("<pre>", corpo)
+
+    def test_tool_finto_htmx_anche_gli_errori_sono_frammenti(self):
+        intest = {"HX-Request": "true", "Origin": f"http://127.0.0.1:{self.ui.porta}"}
+        for percorso, corpo_inviato, atteso in (("/tool/non_esiste", {}, 404),
+                                                ("/tool/tool_finto", {"nome": "x" * 300_000}, 413)):
+            with self.subTest(stato=atteso):
+                st, corpo, _ = self.chiedi("POST", percorso, corpo_inviato, intest)
+                self.assertEqual(st, atteso)
+                self.assertNotIn("<html", corpo)
 
     def test_tool_finto_campo_numerico_sbagliato_e_400(self):
         st, corpo, _ = self.chiedi("POST", "/tool/tool_finto", {"nome": "x", "livello": "tredici"},
@@ -196,6 +216,20 @@ class TestSenzaRete(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_senza_rete_una_porta_che_non_parla_http_da_un_errore_chiaro(self):
+        ascolto = socket.create_server(("127.0.0.1", 0))
+
+        def rispondi():
+            c, _ = ascolto.accept()
+            with c:
+                c.recv(4096)
+                c.sendall(b"SSH-2.0-altro\r\n")
+
+        threading.Thread(target=rispondi, daemon=True).start()
+        with ascolto, self.assertRaises(client.ErroreApi) as cm:
+            client.Client(f"http://127.0.0.1:{ascolto.getsockname()[1]}", TOKEN, timeout=3).salute()
+        self.assertEqual(cm.exception.stato, 0)
+
     def test_senza_rete_api_spenta_da_un_errore_chiaro(self):
         c = client.Client("http://127.0.0.1:1", TOKEN, timeout=2)
         with self.assertRaises(client.ErroreApi) as cm:
@@ -213,6 +247,18 @@ class TestAvvio(Base):
 
 
 class TestModuli(unittest.TestCase):
+    def test_una_scelta_ripetibile_e_una_selezione_multipla(self):
+        ramo = {"type": "string", "enum": ["a", "b", "c"]}
+        schema = {"properties": {"solo": {"oneOf": [ramo, {"type": "array", "items": ramo}]}}}
+        self.assertIn('<select name="solo" multiple', moduli.modulo(schema, "/tool/x"))
+        self.assertEqual(moduli.argomenti(schema, {"solo": "a\nc"}), {"solo": ["a", "c"]})
+
+    def test_htmx_mostra_anche_gli_errori_4xx_e_5xx(self):
+        """htmx 2 per difetto non sostituisce il riquadro su 4xx/5xx: l'errore resterebbe muto."""
+        conf = json.loads(pagine.CONFIG)
+        regole = {r["code"]: r for r in conf["responseHandling"]}
+        self.assertTrue(regole["[45].."]["swap"])
+
     def test_argomenti_converte_nel_tipo_dello_schema(self):
         schema = {"properties": {"n": {"type": "integer"}, "x": {"type": ["number", "null"]},
                                  "l": {"type": "array"}, "o": {"type": "object"}, "b": {"type": "boolean"},
