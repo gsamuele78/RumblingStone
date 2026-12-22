@@ -6898,7 +6898,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** nessuna nuova; valgono quelle di MS-0557.
 - **Questioni aperte:** promozione di `jsonschema` non prima del 2027-01-04, con i criteri di ADR-0099; poi la verifica diventa bloccante e la parte doppia si toglie. Resta lo scarto di `tools_manifest.py --check`, già bloccante.
 
-### MS-0561 · 2026-12-22 · R-338, le mura di Hammerfist nel 372 a 10,5 m e le quote a colpo d'occhio
+### MS-0561 · 2026-12-22 · R-011, la misura della piattaforma e la lettura ripetuta dei TOML
+
+- **Data:** 2026-12-22
+- **PR:** #1047
+- **ADR:** ADR-0099
+- **Nodo:** R-011
+- **Temi:** piattaforma ci pytest misura sistemi cache toml
+- **Origine:** P2 di `PIANO-PIATTAFORMA-DI-SVILUPPO.md`; la quadruplicazione del passo pytest di novembre era rimasta senza causa (promozioni del 25/11).
+- **Testo:** `scripts/misura_piattaforma.py` in canale testing dal 22/12, con un passo non bloccante in `ci.yml`. **Problema trovato e non corretto, per `integratore-dm`:** `dmcore/sistemi.dati()` rilegge e rianalizza i TOML dei plugin a ogni chiamata e `genera_creatura.tratti_del_tipo` la chiama per ogni creatura dal 10/11 (677724ec). Con una cache temporanea su `_leggi`, provata fuori dal repo, l'impronta delle creature scende da circa 135 s a 42 s, identica alla fixture.
+- **Misura:** mediane di 10 run di `main`, dall'8/11 e fino al 21/11: passo pytest 257 s e 1.127,5 s, prove 2.513 e 3.395, secondi per prova 0,102 e 0,329; 6.770 letture di TOML in 60 s. Il 22/12 run 51018577961: 5.784 prove, passo 632 s; `--check` esce 0 con tre esecuzioni della suite; 19 test.
+- **Decisioni:** la cache non entra in questo lotto, perché `dmcore` è il motore e il nodo è una misura. Revisione dell'agente `sviluppatore`: 5 rilievi rossi e 5 gialli, corretti; i limiti restano scritti in `plans/esperimenti/piattaforma-2026-12-22/MISURE.md`.
+- **Questioni aperte:** la routine settimanale non lancia il comando; R-010 è aperto, quindi R-011 resta `[ ]`; due blocchi lenti su tre senza causa; `--check` non conta `strategy.matrix`, `release.yml` né un `pytest` senza percorso; 6.770, 42 s e 135 s vengono da script temporanei non salvati. Il numero MS-0550 è provvisorio: tre rami remoti usano già lo stesso, e chi unisce dopo rinumera.
+
+### MS-0562 · 2026-12-22 · R-338, le mura di Hammerfist nel 372 a 10,5 m e le quote a colpo d'occhio
 
 - **Data:** 2026-12-22
 - **PR:** —

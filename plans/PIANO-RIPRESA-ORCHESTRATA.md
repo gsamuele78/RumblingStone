@@ -184,6 +184,12 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Resp: stesso thread, stessa catena · Dip: R-010 · Dal: 2026-11-25 · Fonte: DIMENTICATI punto 5
   - Chiusura: lo script misura i canali e i passi della CI e dice perché pytest gira quattro volte.
   - Misura: `python3 scripts/misura_piattaforma.py --check` esce 0 dopo la sua introduzione (script oggi assente).
+  - Stato 2026-12-22: il comando c'è, in canale testing e non bloccante in CI; `--check` esce 0 (tre esecuzioni della suite, nessun doppione). Di novembre è spiegata la parte dovuta al tempo per prova, con la causa trovata per un blocco su tre ([misura](esperimenti/piattaforma-2026-12-22/MISURE.md)). Resta la routine settimanale; R-010 è aperto.
+  - Criteri:
+    - [x] `--check` dice quante volte i workflow eseguono la suite e perché, ed esce 0 · `python3 scripts/misura_piattaforma.py --check`
+    - [x] il comando ha i suoi test · `python3 -m pytest -q scripts/tests/test_misura_piattaforma.py`
+    - [x] la misura sul passo pytest di novembre è nel repo, con i suoi limiti · `test -f plans/esperimenti/piattaforma-2026-12-22/MISURE.md`
+    - [ ] la routine settimanale lancia il comando sull'ultimo run di `main` e lo confronta col precedente · `non verificabile: la routine settimanale non lo lancia ancora`
 
 - [ ] **R-012** P6: una sola Python, controllata (con A2 del piano AMBIENTE)
   - Padre: B · Ordine: 44 · Milestone: v1.5.0
