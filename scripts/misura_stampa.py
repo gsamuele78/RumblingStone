@@ -34,8 +34,10 @@ tema mette in ogni `#statblocco`; si leggono con `typst eval`.
 
 Le mappe e le griglie vettoriali non contano come immagini (sono
 disegni, non raster): `pagine_con_immagine` dice quanta illustrazione c'è,
-non quante mappe. Vedove e orfane, il rapporto fra titoli e testo, la bellezza. Le prime due
-chiedono di ricostruire i paragrafi dal PDF, e lo farà un passo successivo.
+non quante mappe. Il rapporto fra titoli e testo, la bellezza. Vedove e orfane: il tema le
+lascia a typst, che le impedisce finché `text.costs` non porta `widow` o
+`orphan` a `0%`; la guardia statica `--costi` ferma chi le riaccende così, ma
+la loro misura sul PDF resta fuori (chiede di ricostruire i paragrafi).
 La bellezza la giudica il DM, alla cieca, fra versioni che queste misure
 dichiarano senza errori.
 
@@ -45,6 +47,7 @@ dichiarano senza errori.
     python3 scripts/misura_stampa.py --tutti --json            # ogni booklet, in JSON
     python3 scripts/misura_stampa.py MANIFEST --dettaglio      # cosa sfora, pagina per pagina
     python3 scripts/misura_stampa.py --tutti --check           # nessun booklet sopra i suoi tetti (CI)
+    python3 scripts/misura_stampa.py --costi                   # guardia statica: né widow né orphan a 0% (senza PyMuPDF)
     python3 scripts/misura_stampa.py --tutti --aggiorna        # riscrive il registro, tetti solo in giù
 
 Il registro è `docs/audit/stampa-booklet.json`: per ogni booklet il tetto di
@@ -359,13 +362,20 @@ def rimandi_sbagliati(doc) -> list[tuple]:
     testi = [_piano(p.get_text()) for p in doc]
     sbagliati = []
     for n, pagina in enumerate(doc, 1):
+        prima = ""   # il primo pezzo del blocco precedente
         for blocco in pagina.get_text("dict")["blocks"]:
             righe = [[s["text"] for s in r["spans"] if s["text"].strip()] for r in blocco.get("lines", [])]
+            righe = [r for r in righe if r]
             for parti in righe:
                 testo = _piano(" ".join(parti))
                 if m := re.search(r"scheda a pagina (\d+)", testo):
                     # Il nome apre la riga dell'incontro: è il primo pezzo del blocco.
+                    # Quando il nome è lungo e va a capo da solo, PyMuPDF 2.3 lo
+                    # mette in un blocco suo, e questo comincia da «GS N» o dal
+                    # rimando: allora il nome è il blocco di prima.
                     nome, dove = _piano(righe[0][0]), int(m.group(1))
+                    if re.fullmatch(r"(GS \S+|scheda a pagina \d+)", nome) and prima:
+                        nome = prima
                     # senza trattini né spazi: «mezzo-immondo» spezzato a fine riga
                     # nel titolo della scheda torna dal PDF come «mezzo- immondo»
                     stretto = lambda t: re.sub(r"[-\s]", "", t)  # noqa: E731
@@ -377,6 +387,8 @@ def rimandi_sbagliati(doc) -> list[tuple]:
                         sbagliati.append((n, "", f"continua a pagina {dove}"))
                 elif "continua nella colonna accanto" in testo and "(segue)" not in testi[n - 1]:
                     sbagliati.append((n, "", "continua nella colonna accanto"))
+            if righe:
+                prima = _piano(righe[0][0])
     return sbagliati
 
 
@@ -502,6 +514,48 @@ def titoli_rovinati(doc) -> list[tuple]:
     return rovinati
 
 
+#: Le sorgenti che portano typst: il tema, il motore, le stringhe dell'esportatore.
+_COSTI = re.compile(r"\bcosts\s*:\s*\(")
+_ZERO = re.compile(r"\b(widow|orphan)\s*:\s*0+(?:\.0*)?\s*%")
+#: I commenti typst (`// …` non preceduto da `:`, che è un URL, e `/* … */`).
+_COMMENTO = re.compile(r"(?<![:/])//[^\n]*|/\*.*?\*/", re.S)
+
+
+def _senza_commenti(testo: str) -> str:
+    """Il testo coi commenti typst sostituiti da spazi: righe e posizioni restano."""
+    return _COMMENTO.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), testo)
+
+
+def costi_vedove_orfane(testo: str) -> list[str]:
+    """Le righe («riga: …») dove un `costs: (...)` porta widow o orphan a 0%.
+
+    Con 0% typst non impedisce più vedove e orfane (il default è 100%). Il blocco
+    `costs: (...)` si legge a parentesi bilanciate, anche su più righe; un
+    commento typst non conta.
+    """
+    testo = _senza_commenti(testo)
+    trovate = []
+    for m in _COSTI.finditer(testo):
+        livello, fine = 1, m.end()
+        while fine < len(testo) and livello:
+            livello += {"(": 1, ")": -1}.get(testo[fine], 0)
+            fine += 1
+        blocco = testo[m.end():fine]
+        for z in _ZERO.finditer(blocco):
+            riga = testo.count("\n", 0, m.end() + z.start()) + 1
+            trovate.append(f"{riga}: {z.group(0)}")
+    return trovate
+
+
+def costi_nelle_sorgenti() -> list[str]:
+    """`file:riga: costo` per ogni sorgente del repo che spegne vedove o orfane."""
+    sorgenti = sorted(p for p in (ROOT / "scripts" / "typst").glob("*.typ"))
+    sorgenti += [ROOT / "scripts" / "export_booklet_typst.py", ROOT / "scripts" / "varianti_stampa.py"]
+    return [f"{p.relative_to(ROOT).as_posix()}:{r}"
+            for p in sorgenti if p.is_file()
+            for r in costi_vedove_orfane(p.read_text(encoding="utf-8"))]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("manifest", nargs="*", type=Path)
@@ -510,7 +564,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dettaglio", action="store_true")
     ap.add_argument("--check", action="store_true", help="nessun booklet sopra i suoi tetti")
     ap.add_argument("--aggiorna", action="store_true", help="riscrive il registro, tetti solo verso il basso")
+    ap.add_argument("--costi", action="store_true", help="solo la guardia: né widow né orphan a 0%% nel typst")
     a = ap.parse_args(argv)
+    if a.costi or a.check:
+        cattivi = costi_nelle_sorgenti()
+        for c in cattivi:
+            print(f"✗ {c}: vedove/orfane riaccese con 0% (typst le impedisce con ogni altro valore)", file=sys.stderr)
+        if cattivi:
+            return 1
+        if a.costi:
+            print("✓ nessun text.costs porta widow o orphan a 0%")
+            return 0
     try:
         import pymupdf  # noqa: F401
     except ImportError:

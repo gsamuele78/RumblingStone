@@ -228,11 +228,13 @@ _NATURALE_MIGLIORATO = re.compile(r"improved natural attack|attacco naturale mig
 
 def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "", scudo: bool = True,
             ca_dettaglio: str = "", sistema: str = "dnd35",
-            creatura: "tuple[str, dict] | None" = None) -> "tuple[list[dict], list[dict]]":
+            creatura: "tuple[str, dict] | None" = None, passi_dalla_base: int = 0) -> "tuple[list[dict], list[dict]]":
     """(scarti, non verificabili) degli attacchi con un'arma della tabella.
 
     Con una `creatura` base (nome, voce di `creature.base`) della stessa taglia
-    della scheda, anche il dado degli attacchi naturali che la base ha."""
+    della scheda, anche il dado degli attacchi naturali che la base ha; se la scheda è più grande
+    della base di `passi_dalla_base` passi, il dado è quello del passo di taglia (SRD, *Improving
+    Monsters*). Solo i passi che la tabella dei dadi ha: oltre il suo bordo resta non verificabile."""
     from dmcore import creature_base as CB
     scarti, nv = [], []
     t = tabella(sistema)
@@ -253,6 +255,12 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
             if nat is None:
                 nv.append({"campo": "danno", "nota": f"«{a.nome.strip()}»: attacco naturale, il dado viene dalla creatura"})
                 continue
+            if passi_dalla_base:
+                scalato = dado_per_taglia(nat["dado"], passi_dalla_base, sistema)
+                if scalato is None:
+                    nv.append({"campo": "danno", "nota": f"«{a.nome.strip()}»: attacco naturale, il dado per taglia non è nella tabella"})
+                    continue
+                nat = dict(nat, dado=scalato, nome=f"{nat['nome']} ({passi_dalla_base:+d} di taglia)")
             leciti = {nat["dado"]}
             if _NATURALE_MIGLIORATO.search(talenti):      # il dado sale come per una taglia in più
                 leciti.add(dado_per_taglia(nat["dado"], 1, sistema) or nat["dado"])

@@ -101,7 +101,7 @@ corretto dopo.
 | 6 | **Ogni capitolo apre una pagina** | il tema, `capitolo-aperto` | automatico |
 | 7 | **Un'immagine** fuori da una pagina dedicata resta sotto i 16 cm, su una pagina A4 sotto i 21, **misurando** l'immagine | §4.5 | `TestFiguraSuPaginaCompilata` |
 | 8 | **Niente esce dalla colonna**: codice in linea, righe da compilare e tabelle lunghe si sistemano da soli | §4.5 | `TestCioCheEsceDallaColonna` |
-| 8-bis | **Una tabella che in colonna va a capo in ogni cella scavalca le due colonne**, da sola; l'autore la forza con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` | §2, §4.7 | `TestTabelleLargheCompilate` |
+| 8-bis | **Una tabella alta in colonna (oltre 12 cm) scavalca le due colonne**, da sola, se a tutta pagina ci sta; l'autore la forza con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` | §2, §4.7 | `TestTabelleLargheCompilate` |
 | 9 | **Prima di consegnare**: `validate_booklets --stampa`, poi il controllo a vista prima e dopo | §4, «Il controllo a vista» | chi consegna |
 | 10 | **Il booklet non esce da solo**: è un pezzo del corredo della serata, con il volume dei fogli ✉, gli echi, le carte e i prompt. «Genera il booklet» vuol dire `dm.py corredo <SERATA>.corredo.json --stampa` | `rumblingstone-automation`, «Il corredo della serata» | `validate_corredo.py`, che misura anche il PDF (sovrapposizioni, margini, box ≤ 12 righe) |
 
@@ -118,11 +118,12 @@ Non si ridiscutono a ogni volume. Se una serve diversa, si cambia **il tema**.
 
 | Elemento | Regola | Perché |
 |---|---|---|
-| **Tabella** | scavalca le due colonne, in cima o in fondo alla pagina dove è citata, se ha ≥ 3 colonne (scelta di Jfs 18/12) **o** se in colonna diventa più alta di 1,8 volte quanto sarebbe a tutta pagina (lo misura il tema), **o** se in colonna è alta più di 12 cm e a tutta pagina ci sta come float. (ADR-0185, voto cieco di Jfs 18/12). Porta con sé il titolo della sezione. L'autore decide con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` sopra la tabella | in una colonna da 8 cm una tabella a due o tre colonne con frasi va a capo in ogni cella: nei volumi della #169 erano 100 su 125 |
+| **Tabella** | da quattro colonne in su scavalca le due colonne, in cima o in fondo alla pagina dove è citata; da una a tre colonne sta in colonna, come negli AP, e scavalca solo se in colonna è alta più di 12 cm e a tutta pagina ci sta come float (non oltre 20 cm). Oltre i 20 cm scorre in colonna. (ADR-0188, card di Jfs 18/12; ADR-0185 superata in parte). Porta con sé il titolo della sezione. L'autore decide con `<!-- tabella: larga -->` o `<!-- tabella: colonna -->` sopra la tabella | negli AP letti (Burnt Offerings, Red Hand of Doom) le tabelle di dati stanno in colonna, ma hanno celle corte; le nostre sono prosa, e per questo la guardia dei 12 cm |
 | **Immagine** | orizzontale (larghezza ≥ 1.25 × altezza) → piena larghezza; verticale → dentro la colonna | un'illustrazione ridotta a francobollo non è un'illustrazione |
 | **Mappa** | entra in colonna (≤ 48 celle) o va su una **pagina A4 a una colonna**, col suo titolo. Mai a capo, mai rimpicciolita dentro la colonna. Vale per la griglia e per la mappa disegnata verticale | una mappa che va a capo è una fila di simboli; in una colonna da 8 cm una pianta non si legge |
 | **Schema o comando largo** | non è una mappa: scende di corpo in colonna fino a 5,5 pt, oltre le 78 celle scavalca le due colonne | una pagina A4 per una riga di `bash` lascia mezza colonna vuota |
-| **Riquadro** | `#leggi` = si legge ad alta voce · `#nota` = regia del DM · `#riquadro` = regola opzionale | tre casi diversi che a occhio nudo devono restare diversi |
+| **Corpo del testo** | 10,8 pt, interlinea 1,27 (ADR-0187; prima 10,2 pt) | voto cieco di Jfs 18/12: la variante più leggibile vince 16 a 4; costa il 5,5% di pagine (1.355 → 1.430 sui 23 manifest) |
+| **Riquadro** | `#leggi` = si legge ad alta voce, testo in tondo a 10 pt (prima corsivo a 9,4; ADR-0187) · `#nota` = regia del DM · `#riquadro` = regola opzionale | tre casi diversi che a occhio nudo devono restare diversi |
 | **Titolo** | `sticky`: non resta in fondo alla colonna senza il suo testo | è il difetto che si nota per primo sfogliando |
 | **Apertura di capitolo** | fregio + titolo a piena larghezza, e un **versale** sul primo paragrafo | dice dove sei prima che tu legga il titolo |
 | **Statistiche** | `#statblocco()`, mai prosa (ADR-0021) | a metà combattimento la CA non si cerca dentro un paragrafo |
@@ -235,8 +236,11 @@ I primi da cercare quando «il PDF viene male».
 7. **La tabella che in colonna va a capo in ogni cella.** Una tabella da due o
    tre colonne con frasi nelle celle, in 8 cm, diventava alta il doppio: nei
    tre volumi della #169 **100 su 125** (la peggiore: 22,8 cm in colonna, 6,3
-   a tutta pagina). → il tema la misura in colonna e a tutta pagina, e se il
-   rapporto supera 1,8 la fa scavalcare. Nel punto esatto non si può: Typst
+   a tutta pagina). → il tema la misura in colonna e a tutta pagina; fino
+   al 18/12 la faceva scavalcare se il rapporto superava 1,8 o da tre
+   colonne in su (ADR-0185), poi da una a tre colonne resta in colonna e
+   scavalca solo oltre i 12 cm di altezza in colonna (ADR-0188, gli AP letti
+   le tengono in colonna). Nel punto esatto non si può: Typst
    0.15 non bilancia le colonne, e un blocco a due colonne interrotto a metà
    pagina riempie solo quella di sinistra. Va quindi in cima o in fondo alla
    pagina (`auto`), come in un manuale stampato, con una riga col titolo della
@@ -275,6 +279,14 @@ fregio è un artefatto del PDF (`pdf.artifact`) e `misura_stampa` e
 `validate_corredo` ne escludono il testo.
 
 ### Il controllo a vista, prima di consegnare
+
+**Chi giudica fra due composizioni** (ADR-0187): tre strati, in ordine. La
+guardia di `scripts/misura_stampa.py` scarta i difetti grossi (fuori margine,
+schede spezzate, pagine corte, sovrapposizioni). Poi i vincoli di leggibilità
+con fonte, che valgono insieme: occhio ≥ 1,46 mm, interlinea 1,20-1,45 e ≥ 3
+volte l'occhio, 45-66 caratteri per riga, contrasto ≥ 7:1. Fra ciò che resta
+decide il voto cieco di Jfs. Le misure fisse da sole concordano con lui in 13
+coppie su 23: non scelgono la bellezza. Un modello visivo non decide.
 
 Un PDF che compila non è un PDF giusto: il difetto 4 compilava. Prima di
 mandare un volume si guardano **le pagine con le mappe**. Le trova Typst: una

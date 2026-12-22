@@ -21,12 +21,21 @@ python3 scripts/dm.py post                        # XP ledger + state.md diff pr
 python3 scripts/dm.py recap --hype                # player recap + Homebrewery V3 version
 python3 scripts/dm.py handout --tipo profezia --da <file> --sezione "HANDOUT 1"
 python3 scripts/dm.py maps validate               # or: maps render <file.md>
+python3 scripts/dm.py api                    # local REST API on 127.0.0.1, token, read-only by default (R-237)
+python3 scripts/dm.py integrazioni --check   # plugin elencati e contratto (R-236)
+python3 scripts/dm.py integrazioni --check-commenti   # every key of the file has an example comment (R-318)
+python3 scripts/dm.py --sola-lettura <sottocomando>   # esce 2 se scrive o non dichiara (R-314)
+python3 scripts/dm.py registro --check-interfacce   # esce 1 se MCP, openapi.json e sottocomandi non coincidono col registro (R-315)
+python3 scripts/dm.py registro --emit-openapi       # riscrive docs/tools/openapi.json (non parte con --sola-lettura)
 python3 scripts/dm.py bestiario creatura --gs 7 --ruolo bruto   # or: estrai/deriva/attributi/conformita
 python3 scripts/dm.py regole verifica Bestiario --check        # or: estrai-classi/estrai-liste
+python3 scripts/dm.py regola condizioni "blinded"   # consulta le regole nei dati (sola lettura); senza argomenti l'elenco; --sistema pf1e
 python3 scripts/dm.py dossier                     # ⚠️ SOLO DM: dossier trame → DM-DOSSIER.hb.md
 python3 scripts/dm.py hype setup && dm.py hype start   # Homebrewery locale (localhost:8000)
 python3 scripts/dm.py skills build --no-deploy    # rebuild pacchetti skill multi-agente
-python3 scripts/dm.py doctor                      # environment diagnosis
+python3 scripts/dm.py doctor                      # environment diagnosis + plugin checks
+python3 scripts/dm.py doctor --plugin NOME        # one plugin's dm_verifica, exit 1 on error (R-313)
+python3 -m pytest -q scripts/tests/test_contratto_plugin.py   # contract suite over every plugin in integrazioni.toml (R-316)
 ```
 
 > 📘 **Vuoi la procedura completa dai master ai PDF in mano ai giocatori?**
@@ -58,7 +67,7 @@ python3 scripts/dm.py doctor                      # environment diagnosis
 | `prompts` | `<arco>` (obbl.) · `-o <file>` · `--list` | `extract_scene_prompts` | prep (prompt immagine dell'arco, ADR-0015) |
 | `booklet` | `<manifest.json>` (obbl.) · `--out <file>` · `--format html\|hb\|both` · `--pdf` (pagine ✉) · `--pdf-all` (TUTTE le schede, prefissi pg-/dm-) | `build_booklet_html` (+ `export_booklet_pdf`) | prep (booklet pergamena, ADR-0013: HTML autonomo e/o `.hb.md` per il self-hosted/Docker; PDF A4 per scheda) |
 | `skills` | `build`\|`sync` · `--no-deploy` | `build-skills.sh` / `sync-skills.sh` | infra |
-| `doctor` | `--ci` (avvisi non fatali) | diagnosi ambiente | infra |
+| `doctor` | `--ci` (avvisi non fatali) · `--json` · `--plugin NOME` | diagnosi ambiente e controlli dei plugin (R-313) | infra |
 
 ## Tool map
 

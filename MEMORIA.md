@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-18 | PIANO-RIPRESA (R-288) | Pipeline ibride per impaginazione e mappe: P1 scartata, P3 chiusa, P4 provata s… | ✅ P1: embedding visivi 11 su 20 contro soglia 16, scartata. P3: nessun modello Typst con una dimensione AP che manchi al tema. P4: SDXL più ControlNet canny su… |
-| 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
-| 2026-12-18 | PIANO-RIPRESA (R-287) | I booklet portano nel margine esterno la linguetta della sezione e del capitolo… | ✅ Nel tema typst `fregio-margine`: linguetta di 19 pt per il 36 % dell'altezza, a 5 mm dal bordo, con il titolo del volume ruotato e il numero del capitolo in… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-222: i nove manuali di dndtools in 404, riprovati e con la seconda fonte | Tutte e nove ancora 404 e fuori dalla sitemap. PCGen, già letto dall'estrattore dei manuali, copre sette libri (548 voci con lista, 0 senza lista nei dati) e F… |
-| 2026-12-17 | PIANO-RIPRESA (R-172) | Specchietto della Collana: il click di Durik vuol dire «il bersaglio è sotto» | ✅ Scelta di Jfs del 17/12 applicata alla riga 99 dello specchietto di Hella; chiude l'ultima card dei cinque dubbi di regola. `validate_specchietti` 5/5, 0 err… |
-| 2026-12-17 | PIANO-RIPRESA (R-168) | Giudice automatico della prosa: il 14B misurato su Kaggle e scartato, nodo chiu… | ✅ Qwen3-14B nf4, v5 del kernel (16/12, circa 9 ore su due T4), 83 coppie: qualità al più 0,661 [0,534; 0,769] (diretto e cot), κ al più 0,333, coerenza fra ord… |
-| 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-030: `dm.py regole`, un ingresso unico per `verifica_scheda.py` e i due estra… | Azioni `verifica`, `estrai-classi`, `estrai-liste` che inoltrano a script e estrattori senza logica nuova; `-h` sugli estrattori stampa l'uso e non li lancia.… |
-| 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-030: `fatto-guide` della v1.2.0 confermato da Jfs | Jfs ha confermato la guida completa (scelta a+b, 17/12 15:18 UTC). Estrattori delle classi e delle liste rieseguiti con `--check` su pagine scaricate da dndtoo… |
-| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: il BAB di Nala è +9 (Bardo 8 + Spia Maestra 4), attacco +14/+9; Dara BAB… | Scelta di Jfs («Ricalcolo dalle classi»): la Spia Maestra è lo Spymaster del Complete Adventurer p. 76 (BAB +3, Tempra +1, Riflessi +4, Volontà +1 al 4°; dnd.a… |
-| 2026-12-16 | PIANO-RIPRESA (R-172) | Specchietti degli artefatti: salto obliquo ai tre quarti e tre risposte di Jfs | ✅ 05, 05b, 05c e html tornano ai tre quarti (7 punti: 7,5 m su, 15 m avanti); Durik polvere e Seme III; pegno del Topazio «fedele di Moradin»; Trinità con Coro… |
-| 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
-| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: Potere Divino e Giusto Potere valgono insieme al gesto Combattere (come… | Scelta di Jfs del 16/12 (card): *potere divino* e *giusto potere* valgono per il round in cui si lanciano, insieme al gesto Combattere, come dice il libretto A… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 primo lotto: `strumenti` nel plugin, criterio della divisione verificato,… | 🟡 spento il plugin escono 3 tool (213 voci contro 216); `integrazioni --check` boccia 4 violazioni di prova; avvio `dm.py --help` 52 ms contro 61 ms su main (s… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-237: `dm.py api`, l'API REST locale a libreria standard (127.0.0.1, token, so… | 🟡 23 test; api_rotte.py 307 righe su 400; carico 20 rps × 10 s, mediana 1,1 ms e 31–40 ms, 0 errori; limiti dichiarati: un filo per connessione, nessun HTTPS,… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-318: la guida per accendere, scrivere e provare un plugin in locale con i lim… | 🟡 lettura a freddo fatta da un agente che ha seguito solo la guida (accensione, plugin nuovo, doctor, errore provocato); non è un DM umano; la guida percorre… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-316: una suite di contratto per ogni plugin di `integrazioni.toml` (più l'ese… | 🟡 9 test, tre plugin rotti rilevati e uno nuovo che entra da solo; limiti dichiarati: la scrittura si guarda solo nella cartella del plugin e nei file di primo… |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-305: `con_drain` in `mcp_server_sdk.py` tiene aperta la lettura, alla fine di… | 🟢 Prova eseguita. 🟡 Parziale: provato sul caso della pipe chiusa subito; resta un adattamento nostro finché l'SDK non corregge. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319, seguito: il lettore conosce un passo di taglia in su da Medium a Colossa… | 🟢 Prova eseguita, 80 test passano (4 nuovi in `TestAvanzataDiUnaTaglia`). Due passi o più e un passo in giù restano non verificabili. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-321: i limiti trovati nei lotti di R-320 scritti dove si leggono.… | MS-0538 (provvisoria) |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-303: un solo helper per GitHub, `dmcore/gh.py` (`api`, `api_args`, `esegui`;… | 🟢 Prova eseguita: i test dei nove script passano. 🟡 Parziale: `release_notes.py` (`gh release`) e la fonte skypilot di `gpu_orchestra.py` restano fuori. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319 lotto 3: `verifica_scheda` legge i bonus di BAB e tiri salvezza di una cl… | 🟡 Parziale: restano dadi e GS senza pagina del manuale, la ricalibrazione dell'incontro della guardia e le schede senza fonte legale. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 4: le abilità di 5e (18) e di PF2e (17 di Player Core, 17 legacy, 1… | MS-0534 (provvisoria) |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-313: `dm.py doctor` raccoglie `dm_verifica` di ogni plugin acceso (stati `ok`… | 🟡 16 test (guasto, sano, json); la prova da REST attende R-237; limiti dichiarati: il doctor esegue il codice dei plugin, senza timeout né isolamento, e non ri… |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-236 (primo lotto): `integrazioni.toml` con schema e… | 🟡 17+ test, 4 ostili; restano i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 e `dm_verifica` dentro `doctor` (R-313) |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 471 voci, l'ultima MS-0471 del 2026-12-18 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 545 voci, l'ultima MS-0545 del 2026-12-18 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
