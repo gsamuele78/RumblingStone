@@ -3883,7 +3883,7 @@ finché l'assalto è aperto: il tesoro è lì.
 
 | Nel cortile c'è | Se qualcuno lo usa |
 |---|---|
-| **Le corde delle gru sulle mura**, tese e bagnate `[CANONE — DM 2026-10-07, Q33]` | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani `[CANONE — DM 2026-10-12, D74]`. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve `[CANONE — DM, D18]` |
+| **Le corde delle gru sul ciglio del cortile**, tese e bagnate `[CANONE — DM 2026-10-07, Q33]` | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani `[CANONE — DM 2026-10-12, D74]`. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve `[CANONE — DM, D18]` |
 | **La fucina originale**, accesa da stanotte | ci si può spingere dentro qualcosa. Il drago è **immune all'acido, non al calore della forgia**: 4d6 e — più utile — il fumo gli toglie l'olfatto per 1d4 round |
 | **La cisterna sotto il pozzo** | l'acido colpisce l'acqua e **ribolle**: nuvola che oscura, −4 agli attacchi di tutti. Danneggia i PG quanto lui. È una **scelta**, non un trucco |
 | **Le campane della torre nord** | il suono nell'aria fredda copre il battito d'ali: con le campane suonate il drago **perde il round di sorpresa** della picchiata: Ascoltare CD 20 per sentirlo arrivare `[CANONE — DM 2026-09-30, D25]` (e chi le suona si fa **bersagliare**) |
@@ -3935,7 +3935,7 @@ Per tutti, tre cose SRD:
   nello stesso momento**, con azioni preparate sullo stesso innesco: *«quando
   il drago picchia sotto i 9 m»*, cioè ogni volta che scende a mordere qualcuno
   nel cortile. I ruoli:
-  - **chi lancia il gancio** (sul camminamento, accanto alla gru): attacco di
+  - **chi lancia il gancio** (nel cortile, accanto alla gru): attacco di
     contatto a distanza, incremento 3 m, contro la CA di contatto del drago (**13** col Vecchio, che ha l'anello di protezione `[CANONE — DM 2026-11-21]`; **10** con l'Adulto)<!-- storico --> (fino al 2026-11-21: 10 per entrambi)<!-- /storico -->.
     È un'arma da lancio, quindi arriva a cinque incrementi, 15 m, con −2 al
     tiro per ogni incremento intero di distanza (SRD, gittata): dalle gru in
@@ -5101,8 +5101,8 @@ scelta generica di chierico, non legata al drago.
 **Il congegno** `[CANONE — DM 2026-12-05, scelta A: esca, tre cavi, drago a terra ma libero]`.
 Il re fa da esca nel cortile (dove sta e quando avanza: Scena 11, «Ordine di
 scena col re»). Ogni argano sta in una fossa coperta di
-assi, con la sua balista accanto: argano 1 in C-E 9-11 con la balista B1 in
-D10, il cavo ancorato alla gru C10; argano 2 in T-V 9-11 con B2 in U10,
+assi, con la sua balista accanto: argano 1 in D-F 9-11 con la balista B1 in
+D10, il cavo ancorato alla gru C10; argano 2 in S-U 9-11 con B2 in U10,
 ancorato alla gru V10; argano 3 in N-P 14-16 con B3 in O15, ancorato
 all'anello del selciato M15. I balestrieri stanno sul camminamento nord.
 Il pozzo T8 è sul lato est, accanto all'argano 2, e sopra la cisterna
@@ -5615,7 +5615,7 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 07    🏰🏰⚒🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰   C l'incudine del rito (Scena 12)
 08    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🟫🏰🏰   T il pozzo: sotto c'è la cisterna
 09    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰   impronta del drago, 4,5 m
-10    🏰🏰🏗🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰🏰   C e V le gru: dal camminamento la corda scende qui
+10    🏰🏰🏗🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰🏰   C e V le gru: sul ciglio del cortile, con le corde
 11    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
 12    🏰🏰🟫🟫🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🟫🟫🏰🏰   macerie: copertura +4 CA
 13    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
@@ -5659,11 +5659,11 @@ prende tutti. Il re è alle loro spalle, a L17.
 
 Se il re esce come esca (A.5), va da L17 a L13; il drago atterra in K-M 9-11.
 Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
-C-E 9-11 (B1 in D10, ancorato alla gru C10), T-V 9-11 (B2 in U10, ancorato
+D-F 9-11 (B1 in D10, ancorato alla gru C10), S-U 9-11 (B2 in U10, ancorato
 alla gru V10), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
 resta sul lato est, sopra la cisterna. La griglia qui sopra non li segna
 ancora: la pianta con gli argani è
-<!-- apparato -->`Immagini/mappa-argani-m7b.png`<!-- /apparato -->, e va
+<!-- apparato -->`Immagini/mappa-argani-m7b.png` (li disegna ancora in C-E e T-V, sopra le gru: vale il testo)<!-- /apparato -->, e va
 portata nella griglia di M7-B prima della stampa.<!-- apparato -->`[INFERRED — Gli argani, le baliste e il re stanno dove li mette la mappa?; base: griglia M7-B]`<!-- /apparato -->
 
 Il cortile sta a +100 m sulla piana dell'orda. Dal camminamento sud si guarda

@@ -670,7 +670,7 @@ Skullcrusher entra dall'alto sul cortile interno → M7-B.
 - **Evoluzione**: raggiunto il cortile all'alba → **Skullcrusher** entra dall'alto → M7-B.
 - **Riferimento**: DEF-4 Scene 2-9; la tenda del comando è la mappa M7-C (`ARC07-MAPPE-M7C-TENDA-DEL-COMANDO.md`).
 
-## MAPPA M7-B — L'ARENA DEL DUELLO: SKULLCRUSHER IL NERO (tattica BOSS · GS 14)
+## MAPPA M7-B — L'ARENA DEL DUELLO: SKULLCRUSHER IL NERO (tattica BOSS · EL 17)
 
 ```
 ════════════════════════════════════════════════════════════════════════
@@ -687,7 +687,7 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 07    🏰🏰⚒🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰   C l'incudine del rito (Scena 12)
 08    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🟫🏰🏰   T il pozzo: sotto c'è la cisterna
 09    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰   impronta del drago, 4,5 m
-10    🏰🏰🏗🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰🏰   C e V le gru: dal camminamento la corda scende qui
+10    🏰🏰🏗🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰🏰   C e V le gru: sul ciglio del cortile, con le corde
 11    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
 12    🏰🏰🟫🟫🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🟫🟫🏰🏰   macerie: copertura +4 CA
 13    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
@@ -723,8 +723,9 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 @quota 620 m ; s.l.m. [CANONE — DM 2026-11-04: piana a 520 m, come nel 1372 di ARC-08]
 @dislivello +100 m ; sulla piana dell'orda, a sud
 ```
-- **Tipo / scala**: tattica BOSS, 24×18. **Skullcrusher il Nero, GS 14** (capostipite
-  di Fauci di Palude). Cielo aperto.
+- **Tipo / scala**: tattica BOSS, 24×18. **Skullcrusher il Nero** (capostipite
+  di Fauci di Palude): col Vecchio GS 17, con le 2 wyvern **EL 17**; con
+  l'Adulto GS 14, EL 14. Cielo aperto.
 - **Quota** `[CANONE — DM 2026-10-22]`: il cortile e la porta stanno a **+100 m** sulla
   piana dell'orda, la torre nord a +120 (M7-A, «Le quote»). Dal camminamento
   sud si guarda giù: la spianata degli arieti 30,5 m più in basso, nuda, e oltre
@@ -738,14 +739,14 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
   forgia accesa a C-D05, che è la prima forgia della fortezza (D45); davanti,
   l'**incudine del rito** a C07 (Scena 12); il **pozzo** a T08, sopra la
   cisterna; le **campane** della torre nord a T04; le due **gru** a C10 e V10,
-  con le corde che scendono dal camminamento; la **statua del re** a L-M05 (la
+  con le corde sul ciglio del cortile; la **statua del re** a L-M05 (la
   sola, Scena 3); la **porta principale** con la targa a L-M18, la **postierla**
   a W18 sotto la torre est (D44); la porta che entra nella montagna a O-P04.
   Distanze utili: dall'impronta del drago (K-M 09-11) la forgia è a ~12 m, il
   pozzo a ~10 m. **Le gru non sono alla pari**: il gancio arriva a 15 m contando
   la quota; da C10 il bordo dell'impronta è a 12 m in piano (prima 13,5 m da B10), quindi il gancio
-  prende il drago posato o a un paio di metri d'altezza; da V10 è a 13,5 m in
-  piano (prima 15 m da W10), e il gancio arriva solo se il drago picchia verso il muro est.
+  prende il drago posato o fino a 9 m di quota; da V10 è a 13,5 m in
+  piano (prima 15 m da W10), e il gancio lo prende fino a 6,5 m di quota.
   Le gru ora stanno sul ciglio interno del cortile, non sul camminamento.
 - **Nel 1372** (D46, D48): questo cortile è il nucleo del cortile interno di
   ARC-08 (D46), ingrandito nei secoli; la statua del re è la **statua del Re
