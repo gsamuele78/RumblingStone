@@ -174,8 +174,9 @@ def controlla(r: reg.Registro, ap: argparse.ArgumentParser, file_openapi: Path =
     # MCP: il catalogo generato = quello che il server costruisce dal manifest, voce per voce
     # solo le voci del nucleo: quelle dei plugin non sono nel manifest (R-236)
     nucleo = reg.Registro()
+    ids = {t["id"] for t in reg.tool_del_manifest()}
     for v in r.voci():
-        if v["plugin"] == reg.PLUGIN_NUCLEO:
+        if reg.e_del_manifest(v, ids):
             nucleo.aggiungi(v)
     vivo = [e.descrittore(n, t) for n, t in sorted(e.carica().items())]
     gen = catalogo_mcp(nucleo)

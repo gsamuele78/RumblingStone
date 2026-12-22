@@ -166,6 +166,8 @@ def controlla_testo(testo: str, nome_file: str = FILE, cartella: Path | None = N
     brutti: list[tuple[tuple, str]] = []
     _valida(dati, schema_dato if schema_dato is not None else schema(), (), brutti)
     out = [d(riga_di(righe, p), ".".join(str(x) for x in p), m) for p, m in brutti]
+    if isinstance(dati.get("nome"), str) and not dati.get("comandi") and not dati.get("strumenti"):
+        out.append(d(1, "comandi", "un plugin ha almeno un comando in [comandi.NOME] o un tool del manifest in «strumenti»"))
     if cartella is not None and isinstance(dati.get("modulo"), str):
         mod = cartella / dati["modulo"]
         if mod.is_symlink():

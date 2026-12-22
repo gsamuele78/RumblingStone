@@ -1244,7 +1244,15 @@ def _integrazioni(args, ig) -> int:
         if not args.nome:
             print(f"[dm] integrazioni {args.azione}: serve il nome del plugin", file=sys.stderr)
             return 2
-        print(ig.imposta(ig.ROOT, args.nome, args.azione == "abilita"))
+        accende = args.azione == "abilita"
+        avvisi = []
+        if not accende:                     # il plugin è ancora acceso: può chiudere ciò che ha aperto (R-317)
+            avvisi.append(ig.al_cambio_di_stato(ig.ROOT, args.nome, "dm_su_spegnimento"))
+        print(ig.imposta(ig.ROOT, args.nome, accende))
+        if accende:                         # ora è acceso: può ripartire da zero
+            avvisi.append(ig.al_cambio_di_stato(ig.ROOT, args.nome, "dm_su_accensione"))
+        for a in filter(None, avvisi):
+            print(f"[dm] avviso: {a}", file=sys.stderr)
         return 0
     if args.nome:
         print("[dm] integrazioni elenca: il nome si usa solo con abilita e disabilita", file=sys.stderr)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import shutil
 import sys
 import tempfile
@@ -291,3 +292,82 @@ class TestCommentiConEsempio(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSpegniERiaccendi(unittest.TestCase):
+    """Spegnere e riaccendere un plugin riporta il registro com'era (R-317, domanda di Jfs del 22/12)."""
+
+    def test_spegni_e_riaccendi_riporta_il_registro_identico(self):
+        r = _radice(attivo=True)
+        ap = dm.costruisci_parser()
+        prima = reg.costruisci(ap, voci_plugin=ig.voci_di_plugin(r)).voci()
+        testo_toml = (r / "plugin-esempio" / "plugin.toml").read_text(encoding="utf-8")
+        ig.imposta(r, "esempio", False)
+        ig.imposta(r, "esempio", True)
+        dopo = reg.costruisci(ap, voci_plugin=ig.voci_di_plugin(r)).voci()
+        self.assertEqual(prima, dopo)
+        self.assertEqual(testo_toml, (r / "plugin-esempio" / "plugin.toml").read_text(encoding="utf-8"))
+
+    def test_spegni_chiama_l_hook_di_spegnimento_e_un_guasto_non_ferma_l_interruttore(self):
+        r = _radice(attivo=True)
+        py = r / "plugin-esempio" / "plugin.py"
+        py.write_text(py.read_text(encoding="utf-8") + "\n\ndef dm_su_spegnimento():\n    raise RuntimeError('boom')\n"
+                      "\n\ndef dm_su_accensione():\n    pass\n", encoding="utf-8")
+        avviso = ig.al_cambio_di_stato(r, "esempio", "dm_su_spegnimento")
+        self.assertIn("boom", avviso)
+        ig.imposta(r, "esempio", False)
+        self.assertFalse(ig.acceso(ig.leggi(r)["esempio"]))
+        self.assertIsNone(ig.al_cambio_di_stato(r, "esempio", "dm_su_accensione"))   # spento: niente
+
+    def test_strumenti_spenti_escono_dal_registro_e_dal_catalogo(self):
+        ap = dm.costruisci_parser()
+        con = reg.costruisci(ap, appartenenza={"sistemi": ("immagini", True)})
+        senza = reg.costruisci(ap, appartenenza={"sistemi": ("immagini", False)})
+        self.assertEqual(con.get("sistemi")["plugin"], "immagini")
+        self.assertNotIn("sistemi", senza)
+        self.assertEqual(len(con) - len(senza), 1)
+
+
+class TestDivisioneInPlugin(unittest.TestCase):
+    """Il criterio con cui i tool stanno in un plugin si verifica (R-317, domanda di Jfs del 22/12)."""
+
+    @staticmethod
+    def _radice_con_tool(strumenti: list[str], importa: dict[str, str] | None = None,
+                         rete: dict[str, bool] | None = None) -> Path:
+        t = Path(tempfile.mkdtemp())
+        (t / "scripts").mkdir()
+        (t / "plugins" / "p").mkdir(parents=True)
+        tools = []
+        for n in ("a", "b", "c"):
+            corpo = f"import {importa[n]}\n" if importa and n in importa else "pass\n"
+            (t / "scripts" / f"{n}.py").write_text(corpo, encoding="utf-8")
+            tools.append({"id": n, "path": f"scripts/{n}.py", "external_bins": [],
+                          "side_effects": {"network": bool((rete or {}).get(n, True))}})
+        (t / "scripts" / "tools.manifest.json").write_text(json.dumps({"tools": tools}), encoding="utf-8")
+        elenco = ", ".join(f'"{x}"' for x in strumenti)
+        (t / "plugins" / "p" / "plugin.toml").write_text(
+            'nome = "p"\nversione = "0.1.0"\ndescrizione = "Plugin di prova per il criterio."\n'
+            f'canale = "unstable"\nmodulo = "plugin.py"\nstrumenti = [{elenco}]\n', encoding="utf-8")
+        (t / "plugins" / "p" / "plugin.py").write_text("", encoding="utf-8")
+        (t / ig.FILE).write_text('[plugin.p]\nattivo = true\ncartella = "plugins/p"\n', encoding="utf-8")
+        return t
+
+    def test_un_plugin_coerente_non_ha_errori_e_i_candidati_sono_i_tool_con_la_stessa_ragione(self):
+        r = ig.controlla_divisione(self._radice_con_tool(["a", "b"]))
+        self.assertEqual(r["errori"], [])
+        self.assertEqual(r["candidati"], ["c"])
+
+    def test_un_tool_importato_da_fuori_dal_plugin_e_un_errore(self):
+        r = ig.controlla_divisione(self._radice_con_tool(["a"], importa={"c": "a"}))
+        self.assertTrue(any("«c» importa «a»" in e and "si rompe" in e for e in r["errori"]), r)
+
+    def test_un_tool_senza_ragione_per_stare_nel_plugin_e_un_errore(self):
+        r = ig.controlla_divisione(self._radice_con_tool(["a", "b"], rete={"b": False}))
+        self.assertTrue(any("«b» non usa la rete" in e for e in r["errori"]), r)
+
+    def test_un_tool_che_non_c_e_nel_manifest_e_un_errore(self):
+        r = ig.controlla_divisione(self._radice_con_tool(["a", "fantasma"]))
+        self.assertTrue(any("«fantasma»" in e and "non è nel manifest" in e for e in r["errori"]), r)
+
+    def test_il_repo_rispetta_il_criterio(self):
+        self.assertEqual(ig.controlla_divisione()["errori"], [])

@@ -29,14 +29,14 @@ python3 scripts/dm.py registro --json | grep esempio/   # la chiave esempio/salu
 
 ## 2 · Scriverne uno dall'esempio
 
-1. Crea la cartella `plugins/` se non c'è (`mkdir -p plugins`) e copia `plugin-esempio/` in
-   `plugins/NOME/`, senza `__pycache__`. Sono ammesse solo `plugins/` e `plugin-esempio/`: un
+1. Copia `plugin-esempio/` in `plugins/<nome>/`, senza `__pycache__` (un plugin vero e finito è
+   `plugins/immagini/`). Sono ammesse solo `plugins/` e `plugin-esempio/`: un
    percorso fuori da lì è un errore.
-2. In `plugins/NOME/plugin.toml` cambia `nome` (minuscole, cifre e `_`, da 2 a 32 caratteri), la
+2. In `plugins/<nome>/plugin.toml` cambia `nome` (minuscole, cifre e `_`, da 2 a 32 caratteri), la
    `versione`, la `descrizione`, `capacita` e i comandi; togli o aggiorna `[[dipendenze_esterne]]`,
    che nell'esempio dice ComfyUI. Un comando che scrive file dichiara `scrive = true`.
-3. In `plugins/NOME/plugin.py` tieni gli hook che ti servono: `dm_registra`, `dm_verifica`,
-   `dm_su_sessione_chiusa`. Un hook che manca non è un errore. Rinomina anche il controllo
+3. In `plugins/<nome>/plugin.py` tieni gli hook che ti servono: `dm_registra`, `dm_verifica`,
+   `dm_su_sessione_chiusa`, `dm_su_spegnimento`, `dm_su_accensione`. Un hook che manca non è un errore. Rinomina anche il controllo
    dell'esempio (`esempio.sempre_ok`), che altrimenti compare con il nome sbagliato.
 4. Aggiungi la tabella a `integrazioni.toml`, spenta:
 
@@ -72,6 +72,14 @@ Tutto ciò che segue è locale e non apre connessioni.
 La suite di contratto prende da sola i plugin di `integrazioni.toml`: un plugin nuovo ci entra
 senza modificarla. Per provare in sicurezza un plugin non tuo, lascialo spento: `plugin --check`,
 `integrazioni --check` e la suite sul plugin spento non eseguono il suo codice.
+
+## Spegnere e riaccendere
+
+`python3 scripts/dm.py integrazioni disabilita NOME` riscrive solo la riga `attivo`. Da quel momento i tool del plugin non sono nel registro, nel catalogo MCP e nell'API, e nessuna riga del suo codice si carica. `abilita NOME` li riporta come erano: `plugin.toml` e il resto di `integrazioni.toml` non cambiano, e il registro torna identico (c'è un test che lo prova). I file che il plugin ha scritto restano.
+
+Un plugin che tiene risorse sue può definire `dm_su_spegnimento()`, che parte prima dello spegnimento, e `dm_su_accensione()`, che parte dopo l'accensione. Se falliscono si vede un avviso e l'interruttore scatta lo stesso. Un server MCP o un'API già avviati non si accorgono del cambio: si riavviano.
+
+I tool del manifest che un plugin possiede si dichiarano in `strumenti` di `plugin.toml`. `dm.py integrazioni --check` boccia un tool importato da un altro script, un tool in due plugin e un tool che non usa né la rete né un eseguibile esterno.
 
 ## 4 · Leggere `doctor`
 
