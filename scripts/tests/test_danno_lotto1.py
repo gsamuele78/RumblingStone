@@ -27,6 +27,9 @@ class TestScudoSenzaSpecie(unittest.TestCase):
         self.assertEqual(D.scudo_generico("spuntone dello scudo", "(+2 scudo pesante chiodato)")["nome"],
                          "Spiked shield, heavy")
 
+    def test_le_punte_dette_solo_dalla_ca(self):
+        self.assertEqual(D.scudo_generico("scudo", "(+2 scudo pesante chiodato)")["nome"], "Spiked shield, heavy")
+
     def test_senza_voce_o_senza_peso_resta_non_verificabile(self):
         self.assertIsNone(D.scudo_generico("scudo", "(+7 mezza piastra)"))
         self.assertIsNone(D.scudo_generico("scudo", "(+2 scudo)"))

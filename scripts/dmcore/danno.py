@@ -135,7 +135,7 @@ def scudo_generico(nome: str, ca_dettaglio: str, sistema: str = "dnd35") -> "dic
     pesante = bool(_SCUDO_PESANTE.search(voce.group(0)))
     if not pesante and not _SCUDO_LEGGERO.search(voce.group(0)):
         return None
-    punte = bool(_SPUNTONE.search(nome))
+    punte = bool(_SPUNTONE.search(nome) or _SPUNTONE.search(voce.group(0)))
     chiave = ("Spiked shield, " if punte else "Shield, ") + ("heavy" if pesante else "light")
     return next((a for a in tabella(sistema)["nomi"].values() if a["nome"] == chiave), None)
 
