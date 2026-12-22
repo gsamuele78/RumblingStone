@@ -66,7 +66,17 @@
         if fregio != none { pdf.artifact(image(fregio, width: 1.5cm)) } else { [] },
         // un titolo di capitolo non va a capo con il trattino: «read-» sporgeva
         // di 4 pt dal margine e toccava la linguetta del fregio (ADR-0184)
-        titolo-visibile(1, text(font: TITOLI, size: 17pt, weight: 600, fill: rosso, hyphenate: false)[#titolo], segnalibro: true))
+        // il sottotitolo sta sulla sua riga, più piccolo e senza il trattino
+        // lungo (Jfs, 2026-12-22): l'indice e il piè usano il titolo intero.
+        titolo-visibile(1, {
+          let parti = titolo.split(" — ")
+          set text(font: TITOLI, weight: 600, fill: rosso, hyphenate: false)
+          text(size: 17pt, parti.first())
+          if parti.len() > 1 {
+            linebreak()
+            text(size: 12.5pt, parti.slice(1).join(" — "))
+          }
+        }, segnalibro: true))
       #v(5pt)
       #line(length: 100%, stroke: 0.6pt + seppia)
     ]

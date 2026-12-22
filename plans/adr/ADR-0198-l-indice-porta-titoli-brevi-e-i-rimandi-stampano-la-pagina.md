@@ -45,6 +45,8 @@ livelli.
 La Sentinella Silenziosa aveva `gs: —`. Prende `gs: 11` dal «CR ~11» che il
 master già scrive: è una scelta di chi ha implementato, detta al DM.
 
+Nella pagina d'apertura il sottotitolo del capitolo (ciò che segue « — ») va sulla seconda riga, più piccolo e senza trattino (Jfs, 2026-12-22). Indice, piè e testatina usano il titolo com'era.
+
 ## Alternative
 
 - **Titoli brevi ricavati solo in automatico.** Il taglio automatico resta per
