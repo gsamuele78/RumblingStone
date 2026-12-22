@@ -139,7 +139,7 @@ def _raster(svg: str, browser: str, np, trasparente: bool = False):
         if r.returncode != 0 or not out.exists():
             raise RuntimeError(f"rasterizzazione fallita: {r.stderr.strip()[-300:]}")
         modo = "RGBA" if trasparente else "RGB"
-        return np.asarray(Image.open(out).convert(modo), dtype=np.float64) / 255.0
+        return np.asarray(Image.open(out, formats=("PNG", "JPEG", "WEBP")).convert(modo), dtype=np.float64) / 255.0
 
 
 def _solo_figure(svg: str) -> str:
