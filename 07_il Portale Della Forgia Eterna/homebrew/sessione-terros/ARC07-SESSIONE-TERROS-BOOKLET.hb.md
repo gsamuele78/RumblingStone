@@ -2216,7 +2216,7 @@ golem (~5.000 mo di frammenti di mithral).
 
 ---
 
-## §8 — BOSS: TERROS L'ANTICO (CR 15 · «Hard Mode» voluto) — economia d'azione 3.5
+## §8 — BOSS: TERROS L'ANTICO («Hard Mode» voluto) — economia d'azione 3.5
 
 ### SCENA 8 — Terros l'Antico
 
