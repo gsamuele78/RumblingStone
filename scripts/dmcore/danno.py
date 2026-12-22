@@ -26,8 +26,8 @@ from dmcore import sistemi as S
 __all__ = ["Attacco", "tabella", "arma_di", "passi_di_taglia", "dado_per_taglia", "leggi", "giudica"]
 
 _ATTACCO = re.compile(
-    r"(?P<prima>[^;()]*?)(?P<bonus>[+-]\d+(?:\s*/\s*[+-]\d+)*)\s*"
-    r"(?:in mischia|a distanza|mischia|distanza|melee|ranged)?\s*\((?P<danno>[^()]*)\)", re.I)
+    r"(?P<prima>(?:[^;()]|\((?:For|Str)\s*[+\d][^()]*\))*?)(?P<bonus>[+-]\d+(?:\s*/\s*[+-]\d+)*)\s*"
+    r"(?:in mischia|a distanza|mischia|distanza|melee|ranged)?\s*\((?!\s*(?:For|Str)\b)(?P<danno>[^()]*)\)", re.I)
 _DADO = re.compile(r"^\s*(\d+d\d+|\d+)\s*([+-]\s*\d+)?")
 _CRITICO = re.compile(r"(?:(\d+)\s*-\s*20)\s*(?:/?\s*[x×]\s*(\d))?|[x×]\s*(\d)")
 _CONDIZIONE = re.compile(
@@ -116,6 +116,30 @@ def arma_di(nome: str, sistema: str = "dnd35") -> "dict | None":
     return t["nomi"][m.group(1).lower()] if m else None
 
 
+_SCUDO = re.compile(r"\bscud[oi]\b|\bshield\b", re.I)
+_SPUNTONE = re.compile(r"spuntone|spuntoni|chiodat|spiked", re.I)
+_SCUDO_PESANTE = re.compile(r"pesante|heavy", re.I)
+_SCUDO_LEGGERO = re.compile(r"leggero|light", re.I)
+
+
+def scudo_generico(nome: str, ca_dettaglio: str, sistema: str = "dnd35") -> "dict | None":
+    """L'arma-scudo di un attacco che nomina «scudo» o «spuntone dello scudo» senza dire quale.
+
+    Quale scudo è lo dice la voce di scudo della CA («+2 scudo pesante chiodato»): SRD 3.5,
+    *Table: Weapons*, scudo leggero 1d3, pesante 1d4, con le punte 1d4 e 1d6. Senza voce nella CA, None."""
+    if not _SCUDO.search(nome):
+        return None
+    voce = re.search(r"[^,()]*(?:scud[oi]|shield)[^,()]*", ca_dettaglio or "", re.I)
+    if not voce:
+        return None
+    pesante = bool(_SCUDO_PESANTE.search(voce.group(0)))
+    if not pesante and not _SCUDO_LEGGERO.search(voce.group(0)):
+        return None
+    punte = bool(_SPUNTONE.search(nome) or _SPUNTONE.search(voce.group(0)))
+    chiave = ("Spiked shield, " if punte else "Shield, ") + ("heavy" if pesante else "light")
+    return next((a for a in tabella(sistema)["nomi"].values() if a["nome"] == chiave), None)
+
+
 _TAGLIA_IN_CA = re.compile(r"([+-]\d+)\s*(?:taglia|size)", re.I)
 _PASSI_DA_CA = {8: -4, 4: -3, 2: -2, 1: -1, -1: 1, -2: 2, -4: 3, -8: 4}
 
@@ -137,6 +161,20 @@ def dado_per_taglia(dado: str, passi: int, sistema: str = "dnd35") -> "str | Non
         if dado is None:
             return None
     return dado
+
+
+def dado_naturale_per_taglia(dado: str, passi: int, sistema: str = "dnd35") -> "str | None":
+    """Il dado di un attacco naturale per `passi` di taglia, sulla catena dei dadi singoli della tabella
+    delle armi (SRD, *Tiny and Large Weapon Damage*): 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 3d6, 4d6, 6d6.
+    Fuori catena (1d10, 2d8, 1d12, 2d4) o oltre il bordo: None, il dado non si giudica."""
+    su = tabella(sistema)["scala"]["su"]
+    catena = ["1d2"]
+    while catena[-1] in su and su[catena[-1]] not in catena:
+        catena.append(su[catena[-1]])
+    if dado not in catena:
+        return None
+    i = catena.index(dado) + passi
+    return catena[i] if 0 <= i < len(catena) else None
 
 
 def leggi(riga: str) -> "list[Attacco]":
@@ -228,11 +266,13 @@ _NATURALE_MIGLIORATO = re.compile(r"improved natural attack|attacco naturale mig
 
 def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "", scudo: bool = True,
             ca_dettaglio: str = "", sistema: str = "dnd35",
-            creatura: "tuple[str, dict] | None" = None) -> "tuple[list[dict], list[dict]]":
+            creatura: "tuple[str, dict] | None" = None, passi_dalla_base: int = 0) -> "tuple[list[dict], list[dict]]":
     """(scarti, non verificabili) degli attacchi con un'arma della tabella.
 
     Con una `creatura` base (nome, voce di `creature.base`) della stessa taglia
-    della scheda, anche il dado degli attacchi naturali che la base ha."""
+    della scheda, anche il dado degli attacchi naturali che la base ha; se la scheda è più grande
+    della base di `passi_dalla_base` passi, il dado è quello del passo di taglia (SRD, *Improving
+    Monsters*). Solo i passi che la tabella dei dadi ha: oltre il suo bordo resta non verificabile."""
     from dmcore import creature_base as CB
     scarti, nv = [], []
     t = tabella(sistema)
@@ -241,7 +281,7 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
     for a in leggi(riga):
         if a.nome.startswith("\0"):
             continue
-        arma = arma_di(a.nome, sistema)
+        arma = arma_di(a.nome, sistema) or scudo_generico(a.nome, ca_dettaglio, sistema)
         if arma is None and _RAFFICA.search(a.nome) and _MONACO.search(tipo):
             _colpo_senz_armi_del_monaco(a, a.nome.strip(), tipo, mod_for, talenti, passi, sistema, scarti, nv)
             continue
@@ -253,6 +293,12 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
             if nat is None:
                 nv.append({"campo": "danno", "nota": f"«{a.nome.strip()}»: attacco naturale, il dado viene dalla creatura"})
                 continue
+            if passi_dalla_base:
+                scalato = dado_naturale_per_taglia(nat["dado"], passi_dalla_base, sistema)
+                if scalato is None:
+                    nv.append({"campo": "danno", "nota": f"«{a.nome.strip()}»: attacco naturale, il dado per taglia non è nella tabella"})
+                    continue
+                nat = dict(nat, dado=scalato, nome=f"{nat['nome']} ({passi_dalla_base:+d} di taglia)")
             leciti = {nat["dado"]}
             if _NATURALE_MIGLIORATO.search(talenti):      # il dado sale come per una taglia in più
                 leciti.add(dado_per_taglia(nat["dado"], 1, sistema) or nat["dado"])

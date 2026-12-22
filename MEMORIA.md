@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-20 | PIANO-RIPRESA (R-290) | Il fregio dei booklet diventa una linguetta lunga a destra e a sinistra (numero… | 🟡 Scelta di Jfs del 19/12 su card e a voce; ADR-0189 supera in parte ADR-0184. Volume ARC07 320 pagine contro 322 di main con `fregio=nessuno`, testo uguale, 0… |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 1: le condizioni di 3.5 (38) e PF1e (34) nei plugin come nomi e num… | 🟡 Lotto 1 di 8: seguono modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessun codice legge ancora i dati. |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, correzione dopo il merge del lotto 4: la marca di fonte privata sui dati… | Il revisore automatico ha lasciato due rilievi sulla #954. Il primo era giusto: le tabelle [tob], [ombra], [patto] e… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 6: i soulmeld del Magic of Incarnum per nome | 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), con la loro chakra (11 distinte; alcuni soulmeld ne han… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 7: i poteri psionici dell'SRD per nome | 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, tracciatura del nuovo default dei booklet dopo la #658: nota di superame… | 🟡 Solo documentazione. R-169 resta aperto per la guardia su `text.costs`. |
-| 2026-12-18 | PIANO-RIPRESA (R-291) | Le tabelle dei booklet seguono gli AP: da una a tre colonne restano in colonna,… | ✅ Scelta di Jfs su card («Come gli AP, con guardia 12 cm»); ADR-0188 supera in parte ADR-0185. Nel tema tolte `TABELLA-SOGLIA` e `TABELLA-COLONNE-LARGHE`. Volu… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
-| 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
+| 2026-12-22 | PIANO-PIATTAFORMA-DI-SVILUPPO | P2 a metà (R-011): `misura_piattaforma.py` misura un run di `ci.yml` e dice qua… | 🟡 mediane di 10 run, prima e dopo: passo 257 s e 1.127,5 s, prove 2.513 e 3.395, secondi per prova 0,102 e 0,329; `--check` esce 0 con tre esecuzioni e nessun… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-337: due misure di level design senza soglia nelle metriche profonde,… | 🟡 uscita testuale identica, JSON identico salvo le due chiavi, voto medio 97; sulle 39 mappe fuori da `plans/` con PG e nemici la seconda via manca su 4 e non… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 1: `verifica_scheda` scala il dado degli attacchi naturali di tagli… | 🟡 6 righe chiuse su 86 |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: dieci baliste in guida DM, schede, registro perdite, segreti, MAPPA 2 e… | 🟡 contro CA 32 le baliste passano dal 25% al 5%; con 10 baliste servono tutti i 40 ingegneri; il libretto resta a una balista per torre |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-266: una decisione nulla nel file dati non vale più come decisione di Jfs, el… | 🟡 49 prove, uscita sul repo invariata; la negazione in zone ed etichette resta un limite dichiarato |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-274: lo stato di scena (schema, esempio) e il verificatore `stato_scena.py`,… | 🟡 33 prove con 54 sotto-casi, 7 criteri su 7 passano, passo CI non bloccante; letta la descrizione Universal VTT di Arkenforge: unità in quadretti, schema inva… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 3: i plugin «asset_cc0» e «prosa_locale», quattro tool | 🟡 spenti i due plugin escono 4 voci (212 contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; nodo aperto: 11 candidati |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: la mappa 2A di Hammerfist ha il piano di calpestio delle due torri, le b… | 🟡 collaudo: avvisi 88 → 87, errori 2 → 2; contratto identico. La torre Est era sul lato sbagliato (trovato dal custode del canone) ed è stata spostata. Aperto:… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata; aperture senza `formats=`: 13 prima, 0 dopo. 🟡 L'esclusione nasconde il… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-323..R-329: sette nodi nuovi sotto R-292 dall'audit regole PG e DM su tutti i… | 🟡 solo registrazione: `piano_ripresa.py --check` integro, 264 punti; nessun dato né codice toccato; i sette nodi sono tutti aperti |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 483 voci, l'ultima MS-0483 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 562 voci, l'ultima MS-0563 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

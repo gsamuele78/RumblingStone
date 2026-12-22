@@ -540,5 +540,11 @@
   "D48 (DM, 2026-10-08): le gallerie di Zeth sono i passaggi antichi della ritirata del Giorno 3 (ARC-08: H3-1 → 3Y ponte sospeso → 3Z incrocio silenzioso → MAPPA 5).",
   "Le rune nel 1372 sono le difese del Ghostlord (D30): glifi di interdizione dell'SRD legati alla razza, che esplodono su chi non è nano (D48). Zeth le scrisse da incantatore di 9° (Q5): 4d8, Riflessi CD 14 come per una pergamena, un'esplosione per runa. Nella ritirata colpiscono gli inseguitori; nella riconquista anche i PG che non sono nani.",
   "I leoni di pietra sono la promessa di Zeth nella Scena 5 («i miei leoni di pietra proteggeranno queste gallerie per sempre»), e sono vuoti: gli spiriti sono andati con lui, e in ARC-09 sono i leoni spettrali del Ghostlord. Chi li esamina trova il segno di Zeth."
+ ],
+ "deroghe": [
+  {
+   "codice": "percorso/solo-nel-pericolo",
+   "motivo": "il varco dei tre 🔴 e' sbarrato dal glifo ⚡ (Runa di Zeth, 4d8 su chi non e' nano): la runa custodisce il passaggio ed e' voluta"
+  }
  ]
 }

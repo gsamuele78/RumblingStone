@@ -58,6 +58,7 @@ oltre una fossa o una creatura), una creatura Grande occupa 2×2 e un'Enorme 3×
 | `posa/verso-illeggibile` | E | una direttiva `@verso` che non si legge, o che punta a una cella senza chiusura |
 | `posa/asse-ambiguo` | A | una chiusura con muri e passaggi su tutti e due gli assi: si disegna est-ovest finché il DM non scrive `@verso` |
 | `posa/verso-contro-muri` | A | `@verso` dice un asse, i muri intorno l'altro: vince la direttiva, ma forse è un errore di battitura |
+| `percorso/solo-a-nuoto` · `percorso/solo-nel-pericolo` · `percorso/solo-nel-folto` · `percorso/solo-sul-ciglio` | A | unità o obiettivi che i PG raggiungono solo nuotando, attraverso un pericolo `major` o `lethal`, nel folto (`move_cost` da 4) o camminando sul ciglio di un vuoto in cui si cade. Si toglie quel terreno dal grafo e si guarda chi resta fuori; vale anche per le mappe strategiche. Un fossato o una vasca possono essere voluti: si deroga con `@deroga <codice> ; <motivo>` (ADR-0194) |
 | `m1/copertura` · `m2/vuoto` · `m4/esposizione` | A | poche coperture, troppo campo aperto, troppo visibile da ovunque (M4 esatta con `tcod`, su tutte le celle; soglie euristiche, non calibrate) |
 
 Gli **errori** (E) pesano nella *distanza dalla giocabilità*, la somma che il

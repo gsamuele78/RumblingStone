@@ -269,5 +269,71 @@ class Incantesimi(unittest.TestCase):
         self.assertIn("Fireball", pf["liste"]["wizard"]["3"])
 
 
+class ClasseDiPrestigioEOggetto(unittest.TestCase):
+    """R-319: BAB e TS di una classe di prestigio e potenziamento dell'oggetto, se la scheda li dichiara con la fonte."""
+
+    TEMPESTAS = ROOT / "Bestiario" / "png" / "Tempestas" / "Tempestas.md"
+    MAEWEN = ROOT / "Bestiario" / "png" / "Maewen" / "Maewen.md"
+
+    def _numeri(self, testo: str, nome: str):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / nome
+            d.mkdir()
+            p = d / f"{nome}.md"
+            p.write_text(testo, encoding="utf-8")
+            viol, nv = V.numeri(p)
+        return viol, {x["regola"] for x in nv}
+
+    def test_ts_del_cantore_dichiarati_con_la_fonte_tornano(self):
+        _, nv = self._numeri(self.TEMPESTAS.read_text(encoding="utf-8"), "Tempestas")
+        self.assertFalse({"numero.Temp", "numero.Rifl", "numero.Vol"} & nv)
+
+    def test_ts_senza_fonte_restano_non_verificabili(self):
+        testo = self.TEMPESTAS.read_text(encoding="utf-8")
+        testo = re.sub(r"`\[Private source — Frostburn, p\. 70, verificato[^`]*`", "", testo)
+        _, nv = self._numeri(testo, "Tempestas")
+        self.assertTrue({"numero.Temp", "numero.Rifl", "numero.Vol"} <= nv)
+
+    def test_ts_che_non_sommano_non_diventano_verdi(self):
+        testo = self.TEMPESTAS.read_text(encoding="utf-8").replace("Rifl +3, Vol +3 `[Private", "Rifl +2, Vol +3 `[Private")
+        _, nv = self._numeri(testo, "Tempestas")
+        self.assertIn("numero.Rifl", nv)
+        self.assertNotIn("numero.Vol", nv)
+
+    def test_bab_dichiarato_dalla_classe_di_prestigio(self):
+        testo = self.TEMPESTAS.read_text(encoding="utf-8")
+        self.assertIn("Cantore delle tempeste 3 BAB di classe +1, Temp +1", testo)
+        _, nv = self._numeri(testo, "Tempestas")
+        self.assertNotIn("numero.BAB", nv)
+        senza = testo.replace("BAB di classe +1, ", "")
+        _, nv = self._numeri(senza, "Tempestas")
+        self.assertIn("numero.BAB", nv)        # senza il BAB dichiarato lo scarto resta
+        sbagliato = testo.replace("BAB di classe +1, ", "BAB di classe +2, ")
+        _, nv = self._numeri(sbagliato, "Tempestas")
+        self.assertIn("numero.BAB", nv)
+
+    def test_una_classe_che_non_e_nel_tipo_non_conta(self):
+        testo = self.TEMPESTAS.read_text(encoding="utf-8").replace("Cantore delle tempeste 3 BAB di classe +1, Temp +1", "Mietitore di nubi 3 BAB di classe +1, Temp +1")
+        _, nv = self._numeri(testo, "Tempestas")
+        self.assertIn("numero.Temp", nv)
+
+    def test_amuleto_dei_pugni_nel_colpo_senz_armi(self):
+        _, nv = self._numeri(self.MAEWEN.read_text(encoding="utf-8"), "Maewen")
+        self.assertNotIn("numero.attacco", nv)
+
+    def test_senza_amuleto_l_attacco_resta_non_verificabile(self):
+        testo = self.MAEWEN.read_text(encoding="utf-8").replace("amuleto dei pugni potenti +1", "amuleto di legno").replace(
+            "amuleto dei pugni possenti +1", "amuleto di legno")
+        _, nv = self._numeri(testo, "Maewen")
+        self.assertIn("numero.attacco", nv)
+
+    def test_amuleto_non_spiega_un_attacco_con_un_arma(self):
+        testo = self.MAEWEN.read_text(encoding="utf-8").replace(
+            "Mischia colpo senz'armi +8/+3", "Mischia bastone da viaggio +8/+3", 1)
+        _, nv = self._numeri(testo, "Maewen")
+        self.assertIn("numero.attacco", nv)
+
+
+
 if __name__ == "__main__":
     unittest.main()

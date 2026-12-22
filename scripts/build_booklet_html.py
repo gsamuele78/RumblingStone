@@ -328,7 +328,7 @@ def img_html(alt: str, src: str, base: Path) -> str:
 
                 from PIL import Image
 
-                im = Image.open(p).convert("RGB")
+                im = Image.open(p, formats=("PNG", "JPEG", "WEBP")).convert("RGB")
                 im.thumbnail((1400, 1400), Image.LANCZOS)
                 buf = io.BytesIO()
                 im.save(buf, "JPEG", quality=82, optimize=True)

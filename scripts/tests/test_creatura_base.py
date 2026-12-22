@@ -260,7 +260,7 @@ class TestGiudizi(unittest.TestCase):
         self.assertEqual((v["ha"], v["atteso"]), (7, 5))
 
     def test_taglia_diversa_resta_dubbio(self):
-        viol, nv = giudica(tipo="Huge giant, CE", ca="-2 taglia, +8 naturale")
+        viol, nv = giudica(tipo="Gargantuan giant, CE", ca="-4 taglia, +13 naturale")
         self.assertNotIn("numero.CA.naturale", regole(viol))
         self.assertIn("numero.CA.naturale", regole(nv))
 

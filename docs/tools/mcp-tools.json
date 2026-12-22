@@ -764,6 +764,95 @@
       "deterministic": true
     },
     {
+      "name": "mappa_dipinta",
+      "description": "«Come rifaccio la mappa dipinta standard della Stanza della Corona, o di un'altra mappa con lo stesso contratto, dalla pianta alle misure?»\n\nLa pipeline ibrida delle mappe dipinte (R-288, ADR-0186) rifacibile con i parametri di PARAMETRI-P4.json: piano dei passi e di ciò che non fa; ritaglio e Canny della pianta, con confronto col Canny dei kernel; la pittura su Kaggle (stampa `kaggle kernels push -p`, spinge solo con --lancia e solo se l'ultima richiesta di qualunque kernel del progetto ha più di 4 ore, e registra il lancio); i quattro passi sulla CPU (colore della v3 sulla luminosità della v5, celle muro dalla v3, CLAHE e nitidezza, strati con griglia marcata, coordinate, chiavi, scala e bussola); le misure contro gli AP, il gate sulla posizione degli oggetti e muri contro pavimento. Non dipinge, non vota, non passa il gate d'uscita sulle licenze (unstable: OpenCV è in canale testing).",
+      "use_case": "«Come rifaccio la mappa dipinta standard della Stanza della Corona, o di un'altra mappa con lo stesso contratto, dalla pianta alle misure?»",
+      "invocation": "python3 scripts/mappa_dipinta.py [--parametri F] (piano | prepara --pianta PNG --uscita DIR | pittura [--kernel v3|v5] [--lancia] [--registro F] | cpu --dettaglio PNG --colore PNG [--muri PNG] [--contratto JSON] --uscita DIR [--stile S] | misure --pittura PNG [--contratto JSON] [--pagine-ap DIR] [--controllo])",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parametri": {
+            "type": "string",
+            "description": "PARAMETRI-P4.json (predefinito: quello di plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18)."
+          },
+          "pianta": {
+            "type": "string",
+            "description": "prepara: PNG del render a pianta, fuori dal repo."
+          },
+          "uscita": {
+            "type": "string",
+            "description": "prepara e cpu: cartella delle immagini prodotte (fuori dal repo)."
+          },
+          "kernel": {
+            "type": "string",
+            "description": "pittura: v3 o v5; senza, stampa i comandi di tutti e due.",
+            "enum": [
+              "v3",
+              "v5"
+            ]
+          },
+          "lancia": {
+            "type": "boolean",
+            "description": "pittura: spinge davvero, solo a regola delle 4 ore rispettata; senza non spinge mai."
+          },
+          "registro": {
+            "type": "string",
+            "description": "pittura: registro dei lanci (predefinito quello di kaggle_attesa.py)."
+          },
+          "dettaglio": {
+            "type": "string",
+            "description": "cpu: pittura v5, da cui viene la luminosità."
+          },
+          "colore": {
+            "type": "string",
+            "description": "cpu: pittura v3, da cui vengono il colore e, senza --muri, le celle muro."
+          },
+          "muri": {
+            "type": "string",
+            "description": "cpu: pittura da cui prendere le celle muro."
+          },
+          "contratto": {
+            "type": "string",
+            "description": "cpu e misure: contratto JSON della mappa (predefinito: Stanza della Corona)."
+          },
+          "stile": {
+            "type": "string",
+            "description": "cpu: stile della griglia.",
+            "enum": [
+              "marcata",
+              "ciano",
+              "ap"
+            ]
+          },
+          "pittura": {
+            "type": "string",
+            "description": "misure: la sola scacchiera senza margini (3-contrasto.png)."
+          },
+          "pagine-ap": {
+            "type": "string",
+            "description": "misure: cartella dei ritagli PNG delle pagine AP, che stanno solo in /mnt; se mancano il passo si salta."
+          },
+          "controllo": {
+            "type": "boolean",
+            "description": "misure: anche il controllo negativo del gate (oggetti spostati: deve bocciare)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<--uscita>/*.png",
+        "/mnt/project-files/consumi/kaggle-attesa.jsonl"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "regola delle 4 ore non rispettata con --lancia, push fallito, gate sugli oggetti non superato, Canny diverso da quello dei kernel",
+        "2": "uso errato o file mancante",
+        "3": "manca una libreria facoltativa (il messaggio dice quale)"
+      },
+      "deterministic": true
+    },
+    {
       "name": "misura_resa",
       "description": "«Questa tessera, questa texture, questa modifica al renderer migliora davvero la mappa o la peggiora, e di quanto?»\n\nLa resa delle mappe misurata simbolo per simbolo e terreno per terreno (R8 di RESA-ASSET, D23-D26, ADR-0086): ogni simbolo-oggetto posato su un banco di prova reso dal renderer vero, nei due temi e su due terreni, rasterizzato con Chrome; contrasto del contorno (WCAG 1.4.11), bordo, SSIM col vicino, ΔE dalla tavolozza; per i terreni ΔE dal vicino, griglia, segnalino. Confronta i candidati coi glifi, prepara la pagina di scelta del DM (oggetti fra glifo e più fonti di tessere, terreni fra le texture; alla cieca o aperta, con «nessuna va bene» e «non vedo differenze», senza opzioni identiche) e ne registra i voti rivelando le fonti, tara alone e velature del tema texture; --check boccia ogni misura peggiorata oltre il 5% rispetto a scripts/scheda-resa.json; affianca mostra una mappa com'era a una revisione git e com'è sul disco, con la quota di pixel cambiati.",
       "use_case": "«Questa tessera, questa texture, questa modifica al renderer migliora davvero la mappa o la peggiora, e di quanto?»",
@@ -1109,7 +1198,45 @@
       "exit_codes": {
         "0": "rapporto prodotto, anche con rilievi",
         "1": "rilievi non dichiarati con --strict",
-        "2": "errore d'uso, dati o master illeggibili"
+        "2": "errore d'uso; dati, master o contratti illeggibili o malformati; --json non scrivibile"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "stato_scena",
+      "description": "«Questo schieramento è possibile su questa mappa, e l'arciere vede il mago?»\n\nControlla uno stato di scena (dove sono i token) contro il contratto JSON della mappa: cella dentro la mappa e fuori dagli ostacoli, nessuna sovrapposizione, raggiungibile da un ingresso, quota in metri, quadratura dell'immagine; dice se fra due token la vista è libera. R-274, canale unstable.",
+      "use_case": "«Questo schieramento è possibile su questa mappa, e l'arciere vede il mago?»",
+      "invocation": "python3 scripts/stato_scena.py STATO.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "stati": {
+            "type": "string",
+            "description": "File di stato di scena (JSON)."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Controlla gli esempi di scripts/schemas/esempi/."
+          },
+          "immagine": {
+            "type": "string",
+            "description": "Boccia un'immagine con celle non quadrate oltre il 2%."
+          },
+          "vista": {
+            "type": "string",
+            "description": "Due id di token: dice se la linea di vista è libera (un solo stato)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "nessun errore",
+        "1": "almeno un errore",
+        "2": "un file non si legge o uso errato"
       },
       "deterministic": true
     },
@@ -2309,6 +2436,10 @@
           "check": {
             "type": "boolean",
             "description": "Esce 1 se un booklet supera un suo tetto o non è registrato."
+          },
+          "costi": {
+            "type": "boolean",
+            "description": "Solo la guardia statica: né widow né orphan a 0% nel typst del tema, del motore e delle varianti; gira anche dentro --check."
           },
           "aggiorna": {
             "type": "boolean",
@@ -4223,7 +4354,7 @@
     },
     {
       "name": "dm",
-      "description": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»\n\nEntrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.",
+      "description": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»\n\nEntrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi/mappa-dipinta). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml, con `--check` ne verifica il contratto e con `--check-commenti` che ogni chiave del file abbia un commento con un esempio (R-318); `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`. «api» (R-237) serve l'API REST locale su 127.0.0.1 con token, in sola lettura per difetto (`--allow-write` come il server MCP, non con `--sola-lettura`), e con `--check` verifica che il contratto OpenAPI coincida col registro e con le rotte del server. «doctor» (R-313) raccoglie anche i controlli `dm_verifica` di ogni plugin acceso (ne esegue il codice): `--plugin NOME` limita il rapporto a uno e `--json` aggiunge la chiave `plugin`; esce 1 se un plugin ha un errore.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
       "invocation": "python3 scripts/dm.py",
       "inputSchema": {
@@ -4231,7 +4362,7 @@
         "properties": {
           "comando": {
             "type": "string",
-            "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check.",
+            "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check. «regola» consulta in sola lettura le regole nei dati dei sistemi (R-297) e passa dall'esecutore di R-235 allo strumento regola_consulta.",
             "enum": [
               "prep",
               "post",
@@ -4253,7 +4384,13 @@
               "booklet",
               "prompts",
               "gruppo",
-              "sistemi"
+              "sistemi",
+              "mappa-dipinta",
+              "regola",
+              "registro",
+              "api",
+              "plugin",
+              "integrazioni"
             ]
           }
         },
@@ -4267,7 +4404,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "errore del sottocomando",
+        "1": "errore del sottocomando; per doctor, almeno un avviso (con --ci non fallisce) o un errore di un plugin (R-313)",
         "2": "errore uso"
       },
       "deterministic": true
@@ -5022,6 +5159,39 @@
       "deterministic": true
     },
     {
+      "name": "mcp_server_sdk",
+      "description": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»\n\nLo stesso server MCP di mcp_server.py, costruito con l'SDK ufficiale `mcp` (R-305, canale testing, ADR-0099): stesso catalogo, stessa porta dmcore.esecutore, stesse difese. Gira accanto a quello a mano finche' le soglie del nodo R-305 non lo promuovono. Senza l'SDK esce 2.",
+      "use_case": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»",
+      "invocation": "python3 scripts/mcp_server_sdk.py --self-check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "allow-write": {
+            "type": "boolean",
+            "description": "Abilita i tool che scrivono contenuto o fanno commit."
+          },
+          "self-check": {
+            "type": "boolean",
+            "description": "Costruisce il server, conta i tool e esce."
+          },
+          "timeout": {
+            "type": "integer",
+            "description": "Secondi massimi per chiamata."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "stdin chiuso, uscita pulita (o --self-check senza guasti)",
+        "2": "SDK `mcp` non installato"
+      },
+      "deterministic": true
+    },
+    {
       "name": "memoria",
       "description": "«Sono in una sessione nuova: cosa aspetta il DM, da dove riparto, cosa è stato fatto, senza perdere niente di quello che le sessioni prima hanno deciso?»\n\nADR-0087: la memoria del lavoro in un posto solo. Genera MEMORIA.md nella radice leggendo le fonti che hanno già la loro casa: le decisioni aperte (decisioni_dm), la lista viva di STATO-E-ORDINE §0, le revisioni della prosa ancora da approvare, il CHANGELOG recente, il registro dei miglioramenti. Nessuna data e nessuna rete: lo stesso repo dà lo stesso file, e --check in CI lo boccia quando resta indietro.",
       "use_case": "«Sono in una sessione nuova: cosa aspetta il DM, da dove riparto, cosa è stato fatto, senza perdere niente di quello che le sessioni prima hanno deciso?»",
@@ -5282,6 +5452,57 @@
       "deterministic": true
     },
     {
+      "name": "milestone_pr",
+      "description": "«Quale milestone ha questa PR, e quante ne mancano?»\n\nDà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Senza una versione dal nodo la PR prende la versione che la contiene, scelta dal contenuto. Legge e scrive solo con gh api (ADR-0190, canale testing).",
+      "use_case": "«Quale milestone ha questa PR, e quante ne mancano?»",
+      "invocation": "python3 scripts/milestone_pr.py --prova",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prova": {
+            "type": "boolean",
+            "description": "Prova a secco: non scrive niente."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Assegna le milestone con PATCH, a lotti."
+          },
+          "tsv": {
+            "type": "string",
+            "description": "File dove scrivere la prova (numero, stato, milestone, regola)."
+          },
+          "da": {
+            "type": "integer",
+            "description": "Prima PR del lotto."
+          },
+          "a": {
+            "type": "integer",
+            "description": "Ultima PR del lotto."
+          },
+          "pr": {
+            "type": "integer",
+            "description": "Una PR sola (il workflow al merge)."
+          },
+          "descrizioni": {
+            "type": "boolean",
+            "description": "Avanzamento del piano nella descrizione delle milestone."
+          },
+          "stati": {
+            "type": "string",
+            "description": "Uscita di milestone_pronte.py --json."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro (qualunque sia lo stato delle milestone)",
+        "2": "registro rotto o errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "milestone_pronte",
       "description": "«Quale milestone è pronta per il rilascio?»\n\nValuta i criteri d'uscita delle milestone della roadmap registrati in plans/milestone.json (comando che esce 0, regex che compaiono o mancano in un file, conferma del DM con data e luogo) e dice per ognuna pronta, non pronta (con gli id dei criteri falsi) o rilasciata; pronta vuol dire tutto vero tranne fatto-changelog, fatto-versione e fatto-tag. Esce 2 se il registro è rotto. Misura, non scrive niente (ADR-0099, canale testing).",
       "use_case": "«Quale milestone è pronta per il rilascio?»",
@@ -5513,6 +5734,96 @@
         "0": "niente di nuovo scoperto, o debito entro il tetto; con --attiva sempre",
         "1": "un elemento nuovo non citato, o debito oltre il tetto",
         "2": "errore d'uso (revisione inesistente, git assente, tetto illeggibile)"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "misura_mcp_sdk",
+      "description": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»\n\nMisura il server MCP con l'SDK contro quello a mano: parita' tool per tool, tempo di avvio, e il bundle (numero, peso e ruote compilate di `pip download` per una piattaforma). Esce 1 se non rispetta le soglie del nodo R-305.",
+      "use_case": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»",
+      "invocation": "python3 scripts/misura_mcp_sdk.py tutto --prove 5",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "comando": {
+            "type": "string",
+            "description": "parita, avvio, bundle o tutto.",
+            "enum": [
+              "parita",
+              "avvio",
+              "bundle",
+              "tutto"
+            ]
+          },
+          "prove": {
+            "type": "integer",
+            "description": "Prove di avvio (mediana)."
+          },
+          "piattaforma": {
+            "type": "string",
+            "description": "Piattaforma pip del bundle, es. manylinux2014_x86_64."
+          },
+          "python": {
+            "type": "string",
+            "description": "Versione di Python del bundle."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Una riga sola."
+          }
+        },
+        "required": [
+          "comando"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "soglie rispettate",
+        "1": "almeno una soglia non rispettata (solo `tutto`)"
+      },
+      "deterministic": false
+    },
+    {
+      "name": "misura_piattaforma",
+      "description": "«Perché la CI è diventata più lenta? Il passo pytest ha più prove o ogni prova costa di più?»\n\nMisura della piattaforma (P2): di un run di ci.yml dà secondi per job e passo, prove, rilievi di ruff e pacchetti fuori versione; con --check dice quante volte i workflow eseguono la suite e perché.",
+      "use_case": "«Perché la CI è diventata più lenta? Il passo pytest ha più prove o ogni prova costa di più?»",
+      "invocation": "python3 scripts/misura_piattaforma.py --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "integer",
+            "description": "Il run di ci.yml da misurare (posizionale)"
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Quante volte gira la suite e perché; esce 1 su un doppione"
+          },
+          "da-file": {
+            "type": "string",
+            "description": "Il grezzo di un run già scaricato, al posto dell'API"
+          },
+          "confronta": {
+            "type": "string",
+            "description": "La misura precedente: divide il tempo fra prove e secondi per prova"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository owner/nome"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "--check: un doppione o nessuna esecuzione della suite",
+        "2": "errore d'uso",
+        "3": "l'API non risponde"
       },
       "deterministic": true
     },
@@ -5943,6 +6254,65 @@
         "0": "ok o avviso",
         "1": "un master sotto cancello ha una lettura da rifare",
         "2": "registro malformato"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "regola_consulta",
+      "description": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»\n\nConsulta in sola lettura le regole che i plugin di sistema hanno nei dati (R-297): condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli. Senza argomenti elenca le dodici capacità e i sistemi che le hanno; con la capacità elenca i nomi; con la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco; se ambiguo elenca i candidati). Dove il sistema non ha la capacità dice «non supportata» col motivo del plugin ed esce 3. Legge con dmcore.sistemi.dati, non scrive nulla. Dal DM: `python3 scripts/dm.py regola ...`, che passa dall'esecutore di R-235.",
+      "use_case": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»",
+      "invocation": "python3 scripts/regola_consulta.py [CAPACITA [CHIAVE]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "capacita": {
+            "type": "string",
+            "description": "La capacità da consultare (senza: l'elenco delle capacità e dei sistemi che le hanno).",
+            "enum": [
+              "condizioni",
+              "trappole",
+              "veleni-malattie",
+              "ambienti",
+              "archetipi",
+              "tratti",
+              "domini",
+              "epico",
+              "mitico",
+              "tabelle-gioco",
+              "abilita-usi",
+              "png-livelli"
+            ]
+          },
+          "chiave": {
+            "type": "string",
+            "description": "Il nome da cercare, senza maiuscole; parziale se univoco. Senza: l'elenco delle voci."
+          },
+          "sistema": {
+            "type": "string",
+            "description": "Il sistema di gioco (predefinito: quello di sistemi.toml).",
+            "enum": [
+              "dnd35",
+              "dnd5e",
+              "pf1e",
+              "pf2e"
+            ]
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita JSON."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "la chiave non trova voci, o ne trova più d'una (e le elenca)",
+        "2": "uso: capacità o sistema sconosciuti",
+        "3": "la capacità non è supportata in quel sistema (col motivo del plugin)"
       },
       "deterministic": true
     },
