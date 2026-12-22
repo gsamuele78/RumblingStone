@@ -6724,3 +6724,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** spento il plugin escono 8 voci (208 contro 216); foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su main, `registro --json` 121 contro 131 ms (stessa macchina, rumore alto).
 - **Questioni aperte:** 15 candidati (ambiente, avvia_languagetool, banco_prosa_locale, build_*, bundle_offline, lessico_regole, migliora_prosa, misura_mcp_sdk, misura_resa_appresa, piano_ripresa, prove_skill, riscontro_srd, sincronia_giocato) da raggruppare per servizio nei lotti seguenti.
 
+### MS-0548 · 2026-12-22 · R-317, lotto 3: i plugin «asset_cc0» e «prosa_locale»
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-317
+- **Temi:** plugin asset cc0 languagetool prosa locale lotto criterio candidati
+- **Origine:** il coordinatore, in attesa del via di #1039.
+- **Testo:** `plugins/asset_cc0` possiede build_texture_cc0 (Poly Haven) e build_emoji_noto (Noto Emoji): scaricano asset CC0 per le mappe. `plugins/prosa_locale` possiede avvia_languagetool e banco_prosa_locale: un server locale per leggere o riscrivere la prosa.
+- **Decisioni:** restano nel nucleo i candidati che altri tool importano (lessico_regole da cinque, piano_ripresa da instradamento_agenti, sincronia_giocato da campaign_branch, build_oggetti_cc0 da misura_resa) e migliora_prosa, che usa LanguageTool solo come lettore facoltativo.
+- **Misura:** spenti i due plugin escono 4 voci (212 contro 216); foto delle uscite «uguali»; 11 candidati rimasti.
+- **Questioni aperte:** per gli 11 serve o spostare insieme anche il tool che li importa o togliere l'import; non si forza.
+

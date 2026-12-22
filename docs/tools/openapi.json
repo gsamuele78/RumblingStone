@@ -668,7 +668,7 @@
     },
     "summary": "Avvia un server LanguageTool 6.8 locale (solo 127.0.0.1) per il secondo lettore di `ciclo_prosa.py segnala --languagetool`; scarica i jar da Maven Central in ~/.cache la prima volta.",
     "tags": [
-     "nucleo"
+     "prosa_locale"
     ],
     "x-scrive": false
    }
@@ -1024,7 +1024,7 @@
     },
     "summary": "ADR-0089 (I2, 2026-10-10): un modello locale sugli stessi dieci casi delle skill di scrittura. `corsa` chiama un endpoint compatibile OpenAI (llama-server, Ollama, vLLM) e scrive plans/scrittura/corse/L-<etichetta>-<n>/ con corsa.json (modello, parametri, tempi), che voto_scrittura vota come le altre corse; senza servizio esce 3 e non scrive niente (ADR-0067). `coppie` prepara un foglio alla cieca per il DM con la chiave a parte; `esito` dà la quota di preferenze con l'intervallo di Wilson e, con --giudice, il κ di Cohen e l'accordo grezzo.",
     "tags": [
-     "nucleo"
+     "prosa_locale"
     ],
     "x-scrive": false
    }
@@ -1700,7 +1700,7 @@
     },
     "summary": "Il ripiego per le emoji locali delle mappe (ADR-0085): per ogni emoji che una griglia usa e la legenda universale non conosce, scarica l'SVG di Noto Emoji (Apache-2.0, commit fissato), rinomina gli id interni e lo scrive in scripts/emoji-noto/, con licenza e crediti accanto. Il renderer lo incorpora al posto del font di sistema. --check non usa la rete.",
     "tags": [
-     "nucleo"
+     "asset_cc0"
     ],
     "x-scrive": true
    }
@@ -2790,7 +2790,7 @@
     },
     "summary": "Le texture CC0 dei terreni per il tema texture delle mappe (D13-D15 di RESA-ASSET): scarica da Poly Haven la diffusa 1k di 11 texture fissate, ne controlla l'MD5 contro l'API, la riduce a una tessera webp da 256 px e scrive scripts/texture-cc0/ con l'indice. --check non usa la rete.",
     "tags": [
-     "nucleo"
+     "asset_cc0"
     ],
     "x-scrive": false
    }
