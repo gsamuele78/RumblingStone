@@ -1,6 +1,6 @@
 # PIANO — Uno standard solo per i dati delle creature e per la stampa dei booklet
 
-> **Stato**: 🟡 quasi chiuso (riconciliato il 2026-12-21, nodo R-056). Fatti: A1-A3, I2, I3, I6 (chiuso dal giudice dell'impaginazione, [ADR-0187](adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md)), VOL-1 a VOL-3, la misura in CI di 22 booklet. In attesa di card a Jfs: ADR-0133 (prova scaduta il 28/11), D2/I1/I5, V3. Residui dichiarati in «Cosa resta il 2026-12-21» · **Classe**: C per il codice, K per i master da convertire
+> **Stato**: 🟡 quasi chiuso (riconciliato il 2026-12-21, nodo R-056). Fatti: A1-A3, I2, I3, I6 (chiuso dal giudice dell'impaginazione, [ADR-0187](adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md)), VOL-1 a VOL-3, la misura in CI di 22 booklet. ADR-0133 accettata il 2026-12-22. In attesa di card a Jfs: D2/I1/I5, V3. Residui dichiarati in «Cosa resta il 2026-12-21» · **Classe**: C per il codice, K per i master da convertire
 > **Nasce da**: la richiesta del DM del 2026-10-29, dopo la PR #295: *«uniformare tutti i master nel miglior template possibile […] e poi il miglior layout possibile per la stampa usando questo master di dati […] in una pipeline che azzera i glitch […] e sia misurabile e registri il miglioramento […] creando delle pipeline std e dei test concreti e reali e professionali che verifichino la correttezza, il miglioramento e l'aderenza agli standard professionali dell'editoria»*. Poi, sulla scheda di decisione: la #295 non si unisce, si rifà dentro questo standard (scelta B, «Fermarla»), e il layout si confronta con quello degli AP 3.5 e PF1e più apprezzati dalla community.
 > **Decisioni collegate**: [ADR-0105](adr/ADR-0105-ogni-creatura-esce-nello-stesso-riquadro.md) (il riquadro unico, proposta, nella #295); [ADR-0020](adr/ADR-0020-edizione-da-stampa-su-un-secondo-binario.md) (la catena Typst); [ADR-0070](adr/ADR-0070-l-apparato-di-lavoro-non-va-in-stampa-e-ogni-pagina-si-stampa-una-volta.md) (l'apparato non va in stampa).
 > **Misura riproducibile**: `python3 scripts/misura_stampa.py --tutti`, registro in [`docs/audit/stampa-booklet.json`](../docs/audit/stampa-booklet.json).
@@ -124,7 +124,7 @@ va, invece di tenere caselle vecchie.
 
 | Voce | Stato | Dove va |
 |---|---|---|
-| ADR-0133, scheda a due colonne | prova scaduta il 28/11 senza risposta scritta | card a Jfs (consigliata: tenere) |
+| ADR-0133, scheda a due colonne | **accettata il 2026-12-22**: Jfs sceglie «Tenere» dopo la stampa di prova | chiuso |
 | D2, I1, I5 (layout unico per tre renderer) | mai iniziati; la stampa passa solo da Typst | card a Jfs (consigliata: chiudere) |
 | V3, stampa di prova su carta | gesto di Jfs | card a Jfs (consigliata: a suo carico, piano chiuso) |
 | A4, censimento dei tre renderer | si fa solo se D2/I1/I5 restano | segue la card di D2 |

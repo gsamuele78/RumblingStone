@@ -6217,4 +6217,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `check_plans_discipline.py` passa; le due misure sopra sono rilanciabili con i comandi citati
 - **Questioni aperte:** le 46 misure del volume (nodo con `autore-prosa-gioco`); I4, la migrazione del Bestiario allo schema, non è misurata
 - **Trovato nel repo:** `plans/PIANO-STANDARD-STAMPA.md` · `docs/audit/volume-booklet.json` · `docs/audit/stampa-booklet.json`
-- **Solo qui:** la cifra ~47% è 9 caselle su 19, conteggio mio; il numero MS è provvisorio fino al merge
+- **Solo qui:** la cifra ~47% è 9 caselle su 19, conteggio mio; il numero MS è provvisorio fino al merge. Il 2026-12-22 Jfs sceglie sulla card «Tenere: ADR-0133 accettata», dopo la stampa di prova affiancata in `/mnt/project-files/stampa-prova-adr0133/`
