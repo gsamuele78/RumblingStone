@@ -266,6 +266,32 @@ capitoli**. Tutti i percorsi sono relativi alla cartella del manifest.
 
 ---
 
+### 3-bis. L'indice e i rimandi
+
+In stampa (catena Typst) l'indice porta capitoli e sezioni con titoli brevi, le
+creature dell'appendice, le mappe e le lettere ai giocatori; i titoli escono
+senza «§N» e ogni rimando «§N» diventa un numero di pagina
+([ADR-0198](../../plans/adr/ADR-0198-l-indice-porta-titoli-brevi-e-i-rimandi-stampano-la-pagina.md)).
+I sorgenti tengono il «§». Con `"indice_profondita": 1` l'indice si ferma ai
+capitoli. La catena HTML toglie le direttive e lascia i «§».
+
+Le direttive sono commenti scritti sotto il titolo, fra righe vuote o altri
+commenti:
+
+| Direttiva | Che cosa fa |
+|---|---|
+| `<!-- breve: Titolo breve -->` | il titolo che leggono indice e rimandi; `-` tiene il titolo fuori dall'indice. Senza, il titolo si ricava da quello intero |
+| `<!-- livello: EL 13 -->` | il livello dell'incontro, stampato accanto al titolo nella pagina: non entra in indice né nei segnalibri |
+| `<!-- rimandi: master 1 -->` | i «§» di questa sezione sono del master 1; al posto di `master n` va anche un nome dichiarato con `detto` |
+| `<!-- detto: supplemento -->` | sotto il primo titolo: «supplemento, §10» punta a questo capitolo |
+
+Un rimando si risolve nel capitolo che lo contiene, poi nel suo master, poi
+nell'unico master che ha quella sezione. Con due candidati l'esportazione si
+ferma (`RimandoAmbiguo`). Un documento fuori dal volume esce come «sezione N»,
+senza pagina.
+
+---
+
 ## 8-bis. La tipografia: cosa fa il tema da solo, e cosa puoi chiedergli
 
 Il tema (`scripts/typst/tema-rumblingstone.typ`) **si tocca lì**, mai nel `.typ`

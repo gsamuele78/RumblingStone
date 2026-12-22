@@ -192,6 +192,24 @@ python3 scripts/export_booklet_pdf.py <manifest> --outdir /tmp/pdf --browser /us
 
 ---
 
+## 5-bis. Un titolo nuovo o un rimando che ferma l'esportazione
+
+1. Sotto il titolo di sezione scrivi `<!-- breve: … -->`, con parole che stanno
+   anche nel titolo, così chi segue un rimando lo ritrova in pagina.
+2. Se la sezione è un incontro, aggiungi `<!-- livello: EL N -->` e togli il
+   livello dal titolo.
+3. Compila con `python3 scripts/export_booklet_typst.py MANIFEST.json --all` e
+   leggi la riga «rimandi convertiti».
+4. Se esce «rimandi ambigui», il messaggio nomina il capitolo e il numero:
+   metti `<!-- rimandi: master N -->` sotto il titolo di quella sezione e
+   ricompila.
+5. Guarda l'indice e le pagine dei rimandi «senza pagina»: sono quelli che
+   puntano fuori dal volume.
+
+Le quattro direttive: [RIFERIMENTO-BOOKLET §3-bis](../reference/RIFERIMENTO-BOOKLET.md#3-bis-lindice-e-i-rimandi).
+
+---
+
 ## 6. PDF senza script: dal browser
 
 Funziona sempre, anche senza Chromium installato a riga di comando:

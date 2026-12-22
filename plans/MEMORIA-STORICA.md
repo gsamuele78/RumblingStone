@@ -6871,3 +6871,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** Jfs: base Guardia Myconid per la Guardia scelta; senza fonte legale (githyanki, orog, loxo, abishai azzurro) opzione A, accettate con motivo.
 - **Misura:** 86 → 80 non verificabili, violazioni 0 su 129 schede. La Guardia scelta Myconid è Grande, 12 DV, GS 7 calcolato (card di Jfs del 22/12), base «Monster Manual II, Myconid Guard».
 - **Questioni aperte:** rocce dei giganti senza fonte raggiungibile; `loxo-warrior3` dichiara «MM II» e ha 3 DV razziali contro i 5 di dndtools: riconoscere quella forma apre una violazione, da decidere nel lotto 3.
+
+### MS-0559 · 2026-12-22 · R-336, indice a titoli brevi e rimandi senza «§»
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0198, ADR-0144, ADR-0145
+- **Nodo:** R-336
+- **Temi:** indice sommario booklet stampa rimandi paragrafo pagina EL GS segnalibri typst titoli-brevi
+- **Origine:** Jfs, 22/12, thread «Chiudere il piano standard stampa»: indice in una pagina a due livelli; poi «togli el dall inidice ma mettilo nella pagina»; poi ok a togliere «CR 15» dal titolo di Terros.
+- **Testo:** `scripts/dmcore/indice_stampa.py` e `scripts/typst/indice-stampa.typ` compongono l'indice e trasformano ogni «§» in pagina; i sorgenti tengono il «§» e le direttive `breve`, `livello`, `rimandi`, `detto`; un rimando ambiguo ferma l'esportazione. Piè di pagina e testatina non toccati (li sostituisce R-335).
+- **Decisioni:** EL fuori da indice e segnalibri, accanto al titolo nella pagina; GS nelle schede. GS 11 alla Sentinella Silenziosa dal «CR ~11» del master: scelta di chi ha implementato, detta al DM. Il volume d'arco tiene `indice_profondita: 1`.
+- **Misura:** prima → dopo: Terros 68 → 67 pagine, indice 3 → 1; volume ARC-07 322 → 325; Drappo DM 91 → 88, indice 6 → 3; «§» nel testo del PDF 378 → 1, 899 → 2, 398 → 0 (i tre rimasti stanno nelle mappe). 22 manifest compilati senza rimandi ambigui. Dal resoconto di chi ha implementato, non rifatto: rimandi controllati in Terros 168 e Drappo 188 senza sbagli, volume 360 link di cui 9 dell'indice analitico non leggibili dallo script; il controllo prova che il numero porta a un titolo, non che sia quello giusto.
+- **Questioni aperte:** `misura_stampa.py --tutti --check` esce 1 (difetti d'ordine: serata «La notte e l'alba» 1, volume d'arco 5, prima 0 e 0): i ruoli dei manifest e la guida letta da `misura_ordine.py` non reggono i titoli nuovi. `build_monster_catalog.py --check` esce 1: senza «CR 15» nel titolo di Terros il master DEF-1 entra nel catalogo come un mostro di CR 12 (col titolo di prima il catalogo torna allineato). La catena HTML stampa ancora i «§»; A5 non provato; pagine interne non rilette tutte; «sezione N» verso fuori volume senza pagina; l'indice del Drappo DM è di tre pagine; nel Drappo il titolo del §6 è separato da un'immagine (c'era già). Il numero di questa voce è provvisorio e si rinumera al merge.
