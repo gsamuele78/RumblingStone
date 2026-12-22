@@ -19,6 +19,12 @@ Scopo
   si conosce: per questo le violazioni di livello d'incantatore o di classe
   vanno lette con la scheda accanto.
 
+  I gradi di abilità e i prerequisiti `PRECLASS` e `PREDEITY` vengono dal
+  `.pcg` che la scheda cita in testa (se cita l'export `.htm`, si legge il
+  `.pcg` con lo stesso nome). L'export vale solo se i suoi livelli di classe
+  sono quelli della scheda. Gradi e divinità si prendono per buoni dal `.pcg`
+  di quella build; il nome del personaggio non è confrontato.
+
 Uso
   python3 scripts/verifica_talenti.py                       # tutto il Bestiario
   python3 scripts/verifica_talenti.py Bestiario/png/x.md    # una scheda o una cartella
@@ -239,17 +245,37 @@ def leggi_pcgen(testo: str) -> "dict | None":
     pcg = ROOT / (m.group(1).rsplit(".", 1)[0] + ".pcg")
     if not pcg.is_file():
         return None
-    gradi: dict[str, float] = {}
+    righe = pcg.read_text(encoding="utf-8", errors="replace").splitlines()
     divinita = None
-    for riga in pcg.read_text(encoding="utf-8", errors="replace").splitlines():
-        if riga.startswith("SKILL:"):
-            nome = riga[len("SKILL:"):].split("|", 1)[0].strip()
-            ranghi = sum(float(x) for x in re.findall(r"RANKS:([\d.]+)", riga))
-            if ranghi > 0:
-                gradi[nome.lower()] = ranghi
-        elif riga.startswith("DEITY:") and divinita is None:
+    classi: dict[str, int] = {}
+    for riga in righe:
+        if riga.startswith("DEITY:") and divinita is None:
             divinita = riga[len("DEITY:"):].split("|", 1)[0].strip()
-    return {"gradi": gradi, "divinita": divinita}
+        c = re.match(r"CLASS:([^|]+)\|(?:.*\|)?LEVEL:(\d+)", riga)
+        if c:
+            classi[c.group(1).strip().lower()] = int(c.group(2))
+    return {"gradi": gradi_pcgen(righe), "divinita": divinita, "classi": classi}
+
+
+def gradi_pcgen(righe: "list[str]") -> "dict[str, float]":
+    """I gradi positivi per abilità; righe ripetute si sommano, `PRERANKS:` non è un grado."""
+    gradi: dict[str, float] = {}
+    for riga in righe:
+        if riga.startswith("SKILL:"):
+            nome = riga[len("SKILL:"):].split("|", 1)[0].strip().lower()
+            ranghi = sum(float(x) for x in re.findall(r"(?<![A-Z])RANKS:([\d.]+)", riga))
+            if ranghi > 0:
+                gradi[nome] = gradi.get(nome, 0) + ranghi
+    return gradi
+
+
+def pcgen_della_scheda(pcgen: "dict | None", livelli: "dict[str, int]") -> "dict | None":
+    """L'export vale solo se i suoi livelli di classe sono quelli della scheda: se no è un'altra build."""
+    if not pcgen or not pcgen.get("classi"):
+        return None
+    if any(livelli.get(c) != n for c, n in pcgen["classi"].items()):
+        return None
+    return pcgen
 
 
 def giudica_gradi(atteso: dict, pcgen: "dict | None") -> bool:
@@ -475,14 +501,15 @@ def verifica(f: dict) -> "tuple[list[dict], list[dict]]":
         # fatto solo di classi nessuna regola lo dà
         if r.get("bonus") and (f["dv"] or 0) > sum((f["livelli"] or {}).values()):
             continue
+        pcgen = pcgen_della_scheda(f.get("pcgen"), f["livelli"])
         for v in T.violazioni(sis, en, st):
             if v["regola"] == "bab" and f["bab"] is None:
                 continue
             # i gradi e i prerequisiti PCGen si leggono dal .pcg che la scheda cita (R-322)
-            if v["regola"] == "gradi" and giudica_gradi(v["atteso"], f.get("pcgen")):
+            if v["regola"] == "gradi" and giudica_gradi(v["atteso"], pcgen):
                 continue
-            if v["regola"] == "altro" and f.get("pcgen"):
-                esito = giudica_pcgen(str(v["atteso"]), f["pcgen"], f["livelli"])
+            if v["regola"] == "altro" and pcgen:
+                esito = giudica_pcgen(str(v["atteso"]), pcgen, f["livelli"])
                 if esito is not None:
                     if esito[0]:
                         continue

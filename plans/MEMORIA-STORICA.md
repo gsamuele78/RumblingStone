@@ -6964,3 +6964,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** l'SRD non ha una riga sul grado di chi è in forma selvatica; la regola discende da due righe che ci sono: la forma alternativa conserva livelli e privilegi di classe, e il grado di un personaggio viene dai livelli (3.5: livello; PF1e: livello meno 1).
 - **Misura:** `verifica_scheda.py --json Bestiario` su `origin/main` e sul ramo: non verificabili 74 → 73 su 129 schede, violazioni 0 e 0; cambia solo quella riga. Impronta delle creature identica. Il controllo a freddo ha trovato due falsi verdi (classe non druido, razza fuori fonte), corretti con un test visto rosso.
 - **Questioni aperte:** senza fonte restano non verificabili githyanki, orog, Krusk (gigante), gnoll in sella, ogre micelio e Azarr Kul; Lorana e Varis aspettano la scelta del DM.
+
+### MS-0566 · 2026-12-22 · R-322, schede non verificabili: lotto 4
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-322
+- **Temi:** verifica_talenti non verificabili gradi abilità prerequisiti PCGen pcg preclass predeity
+- **Origine:** lotto 4 di R-322 (Jfs, 22/12: le schede non verificabili non scendono a zero); PR da aprire.
+- **Testo:** `scripts/verifica_talenti.py` legge il `.pcg` che la scheda cita in testa; se la scheda cita l'export `.htm`, legge il `.pcg` con lo stesso nome. Ne prende i gradi di abilità, che chiudono un prerequisito solo se positivi e sufficienti, e la divinità per `PREDEITY`; `PRECLASS` si giudica coi livelli di classe.
+- **Decisioni:** l'export vale solo se i suoi livelli di classe sono quelli della scheda, altrimenti è un'altra build e non si usa. Un grado mancante nell'export non diventa una violazione: la riga resta non verificabile. Le righe che cambierebbero numeri o talenti di una scheda (Des, Shield Proficiency, Improved Unarmed Strike) non si toccano in questo lotto.
+- **Misura:** `verifica_scheda.py --json Bestiario`: non verificabili 73 → 69 su 129 schede, violazioni 0. Chiuse Mounted Archery e Mounted Combat del goblin worg raider e i prerequisiti di classe e divinità di Initiate of Nature di Avarthel; nessuna scheda cambia. `test_verifica_talenti_pcgen.py`: 10 passati.
+- **Questioni aperte:** restano i `PREMULT` annidati di Strong Soul, il gnoll senza export PCGen nel repo e i casi Des, Shield Proficiency e Improved Unarmed Strike. Limite dichiarato: divinità e gradi si fidano del `.pcg` della stessa build; `CHARACTERNAME` non è confrontato.
+

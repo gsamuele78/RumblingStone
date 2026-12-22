@@ -60,6 +60,18 @@ class GradiEPrerequisitiPcgen(unittest.TestCase):
         strong = [n for n in nv if n["talento"] == "Strong Soul"]
         self.assertTrue(strong)
 
+    def test_pcg_con_livelli_diversi_dalla_scheda_non_vale(self):
+        f = V.leggi(GOBLIN)
+        f["pcgen"] = dict(f["pcgen"], classi={"fighter": 3})
+        _, nv = V.verifica(f)
+        self.assertTrue(any(n["regola"] == "gradi" and n["talento"] == "Mounted Combat" for n in nv))
+
+    def test_gradi_righe_doppie_si_sommano_e_preranks_non_conta(self):
+        g = V.gradi_pcgen(["SKILL:Ride|CLASSBOUGHT:[CLASS:Fighter|RANKS:2.0]",
+                           "SKILL:Ride|CLASSBOUGHT:[CLASS:Rogue|RANKS:1.5]",
+                           "SKILL:Climb|PRERANKS:1,Climb"])
+        self.assertEqual(g, {"ride": 3.5})
+
     def test_gnoll_senza_pcg_resta_non_verificabile(self):
         f = V.leggi(GNOLL)
         self.assertIsNone(f["pcgen"])
