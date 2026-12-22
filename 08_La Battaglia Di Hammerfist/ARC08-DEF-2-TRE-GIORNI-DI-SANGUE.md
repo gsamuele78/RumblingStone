@@ -1288,8 +1288,8 @@ quindi −2 a 45 m; la balista pesante di PF1e, 54 m senza penalità, non si usa
 Le due baliste della torre che il drago sorvola tirano una volta a testa: +8
 (il +10 del mastro artigliere, ADR-0118, −2) contro CA **40**, 36 o 32,
 3d8+2: in tutti e tre i casi solo col 20 naturale (5%) `[CANONE — DM
-2026-12-22]`. Con 4 serventi ricaricano in un round, e al passaggio dopo sono
-di nuovo pronte; con 2 ne servono due (`ARC08-02`). La nota delle mappe
+2026-12-22]`. La ricarica segue `ARC08-02` (un round
+con 4 serventi, due con 2) e qui non conta: il passaggio è uno solo. La nota delle mappe
 («sorvoli a 45 m, fuori gittata baliste») è superata.
 
 <!-- storico -->
@@ -3356,7 +3356,7 @@ Fauci con e senza il corredo, per le scene 2 e 6. La CA si legge così: con *arm
 | Tempra · Riflessi · Volontà | +24 · +19 · +22 | +24 · +19 · +22 | +21 · +16 · +19 |
 | Dara nella Scena 2 (arco +20 a 45 m), tiro minimo | 20 | 16 | 12 |
 | Dara nella Scena 6 (arco +19 a 80 m), tiro minimo | 20 | 17 | 13 |
-| baliste (+8), tiro minimo | 20 | 20 | 20 |
+| baliste (+8 a 45 m), tiro minimo | 20 | 20 | 20 |
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 
