@@ -198,6 +198,16 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
   (R-312). `--schema` stampa lo schema JSON; `--check` valida la cartella e dice
   file e riga di ogni difetto, uscendo 1 se ce ne sono. Esempio commentato in
   `plugin-esempio/`, riferimento in `docs/reference/RIFERIMENTO-PLUGIN-DM.md`.
+- `mappa-dipinta <azione> [flag]`: la pipeline ibrida delle mappe dipinte
+  (ADR-0186) da un solo ingresso. `piano` stampa i passi, i parametri e ciò
+  che il comando non fa; `prepara` ritaglia la pianta e rifà il Canny;
+  `pittura` stampa il comando `kaggle kernels push` e spinge solo con
+  `--lancia`, a quattro ore dall'ultima richiesta Kaggle di qualunque kernel
+  del progetto; `cpu` fa colore, muri, contrasto e strati; `misure` dà le
+  metriche contro gli AP, il gate sugli oggetti e muri contro pavimento. I
+  numeri stanno in `PARAMETRI-P4.json` (`standard_mappe_dipinte.eseguibile`).
+  Non dipinge, non vota, non passa il gate sulle licenze. Guida:
+  `docs/how-to/GUIDA-MAPPA-DIPINTA.md`.
 - `prosa <azione> [flag]`: la catena della prosa (ADR-0101) da un solo
   ingresso, nell'ordine d'uso. `misura` → `misura_craft`, `ciclo` →
   `ciclo_prosa`, `mqm` → `punteggio_mqm`, `sintassi` → `misura_sintassi`
