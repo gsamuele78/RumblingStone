@@ -20,7 +20,11 @@ from .client import Client, ErroreApi
 
 HOST = "127.0.0.1"
 AQUI = Path(__file__).resolve().parent
-STATICI = {"htmx.min.js": "text/javascript; charset=utf-8", "locale.css": "text/css; charset=utf-8"}
+#: I soli file statici serviti: il percorso viene da qui, mai dalla richiesta (CodeQL path-injection).
+STATICI = {
+    "htmx.min.js": (AQUI / "static" / "htmx.min.js", "text/javascript; charset=utf-8"),
+    "locale.css": (AQUI / "static" / "locale.css", "text/css; charset=utf-8"),
+}
 TETTO_CORPO = 256 * 1024
 NOME = re.compile(r"^/tool/(?P<nome>[A-Za-z0-9_.-]+)$")
 INTESTAZIONI = {
@@ -79,10 +83,11 @@ class Gestore(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         try:
             if u.path.startswith("/static/"):
-                nome = u.path[len("/static/"):]
-                if nome not in STATICI:
+                voce = STATICI.get(u.path[len("/static/"):])
+                if voce is None:
                     return self._pagina(404, "Non trovato", pagine.errore("File sconosciuto."))
-                return self._risposta(200, (AQUI / "static" / nome).read_bytes(), STATICI[nome])
+                percorso, tipo = voce
+                return self._risposta(200, percorso.read_bytes(), tipo)
             if u.path == "/":
                 q = parse_qs(u.query).get("q", [""])[0]
                 return self._pagina(200, "I tool del DM", pagine.elenco(self.server.client.tool(), q))
