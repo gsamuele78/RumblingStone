@@ -21,12 +21,21 @@ python3 scripts/dm.py post                        # XP ledger + state.md diff pr
 python3 scripts/dm.py recap --hype                # player recap + Homebrewery V3 version
 python3 scripts/dm.py handout --tipo profezia --da <file> --sezione "HANDOUT 1"
 python3 scripts/dm.py maps validate               # or: maps render <file.md>
+python3 scripts/dm.py api                    # local REST API on 127.0.0.1, token, read-only by default (R-237)
+python3 scripts/dm.py integrazioni --check   # plugin elencati e contratto (R-236)
+python3 scripts/dm.py integrazioni --check-commenti   # every key of the file has an example comment (R-318)
+python3 scripts/dm.py --sola-lettura <sottocomando>   # esce 2 se scrive o non dichiara (R-314)
+python3 scripts/dm.py registro --check-interfacce   # esce 1 se MCP, openapi.json e sottocomandi non coincidono col registro (R-315)
+python3 scripts/dm.py registro --emit-openapi       # riscrive docs/tools/openapi.json (non parte con --sola-lettura)
 python3 scripts/dm.py bestiario creatura --gs 7 --ruolo bruto   # or: estrai/deriva/attributi/conformita
 python3 scripts/dm.py regole verifica Bestiario --check        # or: estrai-classi/estrai-liste
+python3 scripts/dm.py regola condizioni "blinded"   # consulta le regole nei dati (sola lettura); senza argomenti l'elenco; --sistema pf1e
 python3 scripts/dm.py dossier                     # ⚠️ SOLO DM: dossier trame → DM-DOSSIER.hb.md
 python3 scripts/dm.py hype setup && dm.py hype start   # Homebrewery locale (localhost:8000)
 python3 scripts/dm.py skills build --no-deploy    # rebuild pacchetti skill multi-agente
-python3 scripts/dm.py doctor                      # environment diagnosis
+python3 scripts/dm.py doctor                      # environment diagnosis + plugin checks
+python3 scripts/dm.py doctor --plugin NOME        # one plugin's dm_verifica, exit 1 on error (R-313)
+python3 -m pytest -q scripts/tests/test_contratto_plugin.py   # contract suite over every plugin in integrazioni.toml (R-316)
 ```
 
 > 📘 **Vuoi la procedura completa dai master ai PDF in mano ai giocatori?**
@@ -52,12 +61,13 @@ python3 scripts/dm.py doctor                      # environment diagnosis
 | `bestiario` | `estrai`\|`deriva`\|`attributi`\|`creatura`\|`conformita` + i flag dello script (anche `--help`) | `extract_statblocks` / `derive_statblocks` / `genera_attributi` / `genera_creatura` / `conformita_statblocchi` | prep (creature; il codice d'uscita è quello dello script) |
 | `regole` | `verifica`\|`estrai-classi`\|`estrai-liste` + i flag dello script (`verifica --help` sì; gli estrattori non hanno `--help` e scrivono i dati, quindi `dm.py` lo rifiuta) | `verifica_scheda` / `estrai_classi` / `estrai_liste_dndtools` (gli ultimi due in `plans/esperimenti/`, ADR-0099) | prep (lavoro sulle regole, [`GUIDA-AGGIUNGERE-REGOLE`](../docs/how-to/GUIDA-AGGIUNGERE-REGOLE.md); il codice d'uscita è quello dello script) |
 | `sistemi` | i flag di `sistemi.py` (anche `--help`): nessuno = sistemi attivi e matrice strumenti × sistemi · `--di FILE` · `--check` · `--json` · `--skill` · `--skill-escluse` | `sistemi` | tutte (ADR-0111; guida in [`GUIDA-SISTEMI-DI-GIOCO`](../docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md)) |
+| `mappa-dipinta` | `piano`\|`prepara`\|`pittura`\|`cpu`\|`misure` + i flag dello script (`--pianta`, `--kernel v3\|v5`, `--lancia`, `--dettaglio`, `--colore`, `--contratto`, `--uscita`, `--pittura`, `--controllo`) | `mappa_dipinta` (+ `mappa_dipinta_passi`; parametri in `PARAMETRI-P4.json`) | prep (la mappa dipinta, ADR-0186, [`GUIDA-MAPPA-DIPINTA`](../docs/how-to/GUIDA-MAPPA-DIPINTA.md)): `pittura` stampa il comando Kaggle e spinge solo con `--lancia`, a 4 ore dall'ultima richiesta del progetto; `prepara`, `cpu` e `misure` vogliono OpenCV (canale testing, `requirements-dev.txt`) |
 | `hype` | `setup`\|`start`\|`docker`\|`docker-stop` | wrapper `homebrew-local/*.sh` | prep |
 | `dossier` | *(nessuno)* | `dm_dossier` | §4 (solo DM) |
 | `prompts` | `<arco>` (obbl.) · `-o <file>` · `--list` | `extract_scene_prompts` | prep (prompt immagine dell'arco, ADR-0015) |
 | `booklet` | `<manifest.json>` (obbl.) · `--out <file>` · `--format html\|hb\|both` · `--pdf` (pagine ✉) · `--pdf-all` (TUTTE le schede, prefissi pg-/dm-) | `build_booklet_html` (+ `export_booklet_pdf`) | prep (booklet pergamena, ADR-0013: HTML autonomo e/o `.hb.md` per il self-hosted/Docker; PDF A4 per scheda) |
 | `skills` | `build`\|`sync` · `--no-deploy` | `build-skills.sh` / `sync-skills.sh` | infra |
-| `doctor` | `--ci` (avvisi non fatali) | diagnosi ambiente | infra |
+| `doctor` | `--ci` (avvisi non fatali) · `--json` · `--plugin NOME` | diagnosi ambiente e controlli dei plugin (R-313) | infra |
 
 ## Tool map
 
@@ -86,6 +96,7 @@ Gli script Python usano solo stdlib; ognuno con argparse espone anche
 | `collaudo_mappe.py` | **Collaudo delle mappe come grafo** (ADR-0082): simboli ignoti, legende locali che rovesciano un universale, nord obbligatorio nelle tattiche, porte nel muro, scale con la loro gemella (`@collega`), porte segrete fuori dalla vista dei giocatori (`@vista giocatori`), unità e obiettivi raggiungibili con le regole SRD (niente diagonale oltre l'angolo di un muro), ingombro dei Grandi (`@taglia`), l'asse di porte, grate e sbarre (ADR-0083, `@verso` per i casi ambigui), M1, M2 e M4 esatta come avvisi. Classi E (errore) e A (avviso), `@tipo` e `@deroga` nella griglia. Richiede `tcod` (`requirements-dev.txt`, ADR-0084) | *files…* (default: il corpus) · `--json <out>` · `--strict` · `--solo-errori` | markdown con griglie emoji + `scripts/legend.json` | rapporto testo o JSON (`scripts/schemas/map_findings.schema.json`); exit 0/1/2, sola lettura |
 | `confronta_mappe.py` | **Due o più versioni delle stesse mappe, misurate cella per cella**: celle cambiate (simboli e classi), Jaccard per classe di cella, transizioni di classe, NCD, voto di `qualita_mappe.py` prima e dopo con i rilievi spariti e comparsi, dimensioni, scala e quote. Con `--versioni` estrae i master da git e abbina le mappe per titolo, codice o posizione; SVG affiancato con le celle cambiate cerchiate. Richiede `tcod` | *VECCHIA.md[:N] NUOVA.md[:N]* · `--json <out>` · `--svg <out>` · oppure `--versioni A=REF … --base A --out <dir> [--estrai <dir>] FILE…` · `--strict` | markdown con griglie emoji, ref git | JSON a chiavi ordinate + SVG; exit 0/1/2, non tocca le mappe |
 | `validate_maps.py` | Gate CI: coerenza griglie-emoji ↔ SVG renderizzati | `--repo-root <dir>` (default `.`) | markdown `*MAPPE*` + `rendered/*.svg` | exit 0/1 (gira in `.github/workflows/ci.yml`) |
+| `stato_scena.py` | Controlla uno **stato di scena** (dove sono i token) contro il contratto JSON della mappa (R-274, canale `unstable`; usa `jsonschema` e Pillow). Uso e limiti in `docs/reference/RIFERIMENTO-MAPPE.md` §5.6 | *stato.json* · `--check` · `--vista ID_A ID_B` · `--immagine <png>` | stato JSON + contratto della mappa | stdout; exit 0/1/2 |
 
 ### Post-sessione (canone: XP · state.md)
 

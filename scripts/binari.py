@@ -270,6 +270,16 @@ LIBRERIE = (
         ripiego="nessuno: `misura_resa.py` esce con 2 e la CI lo installa. Le mappe "
                 "si disegnano e si renderizzano senza.",
     ),
+    # R-288 (ADR-0186): fissata in requirements-dev.txt (canale testing, ADR-0099).
+    Libreria(
+        nome="opencv-python-headless", modulo="cv2",
+        a_cosa_serve="i passi sulla CPU delle mappe dipinte (`mappa_dipinta.py`): "
+                     "colore, CLAHE, Canny, unione dei muri",
+        installa="  pip install -r requirements-dev.txt",
+        obbligatoria=False,
+        ripiego="`dm.py mappa-dipinta piano` e `pittura` funzionano; `prepara`, `cpu` e "
+                "`misure` escono con 3 e dicono cosa installare.",
+    ),
     # ADR-0154: le metriche dell'instradamento (F1, kappa, baseline) sono di
     # scikit-learn, fissata in requirements-dev.txt (canale testing, ADR-0099).
     Libreria(
@@ -281,6 +291,28 @@ LIBRERIE = (
         obbligatoria=False,
         ripiego="nessuno: `instradamento_agenti.py --eval` e `raccogli_casi_agenti.py` "
                 "non misurano senza; l'hook dei prompt gira lo stesso.",
+    ),
+    # R-302 (ADR-0192): il manifest dei tool si valida contro lo schema con jsonschema,
+    # in requirements.txt e quindi nel bundle offline, con le sue quattro dipendenze.
+    Libreria(
+        nome="jsonschema", modulo="jsonschema",
+        a_cosa_serve="la validazione di `scripts/tools.manifest.json` contro lo schema "
+                     "(`tools_manifest.py --check`, gate bloccante della CI)",
+        installa="  pip install -r requirements.txt",
+        obbligatoria=False,
+        ripiego="nessuno: `tools_manifest.py --check` esce con 2 senza; la CI la installa "
+                "da requirements.txt, e le altre strade del DM non la usano.",
+    ),
+    # R-305 (ADR-0192): il server MCP con l'SDK ufficiale, accanto a quello a mano,
+    # canale testing (ADR-0099), fissata in requirements-mcp-sdk.txt.
+    Libreria(
+        nome="mcp", modulo="mcp",
+        a_cosa_serve="il server MCP con l'SDK ufficiale (`mcp_server_sdk.py`) e la sua misura "
+                     "contro quello a mano (`misura_mcp_sdk.py`)",
+        installa="  pip install -r requirements-mcp-sdk.txt",
+        obbligatoria=False,
+        ripiego="il server a mano `mcp_server.py`, stable e senza dipendenze: "
+                "`mcp_server_sdk.py` esce con 2 senza l'SDK.",
     ),
     # R-139 (ADR-0180): il modo completo di `piano_ripresa.py --colloca`, canale
     # unstable (ADR-0099), versioni fissate in requirements-completo.txt.
@@ -422,6 +454,7 @@ CATENE = {
     "mappe PNG": ("chromium",),
     "collaudo mappe": ("tcod", "scipy"),
     "misura della resa": ("scikit-image", "chromium"),
+    "mappe dipinte (passi CPU)": ("opencv-python-headless", "scikit-image"),
     "recap in PDF": ("pandoc", "xelatex"),
     "skill per gli agenti": ("pyyaml",),
     "prosa misurata (misura, ciclo, mqm, cieco)": (),
@@ -530,6 +563,9 @@ CANALI = {
     "tcod": ("stable", None, "collaudo delle mappe"),
     "numpy": ("stable", None, "collaudo delle mappe"),
     "scipy": ("stable", None, "collaudo delle mappe"),
+    "opencv-python-headless": ("testing", "2026-12-21", "passi CPU delle mappe dipinte (R-288, ADR-0186), ==5.1.0.95"),
+    "jsonschema": ("testing", "2026-12-21", "validazione del manifest dei tool contro lo schema (R-302, ADR-0192); porta rpds-py compilata"),
+    "mcp": ("testing", "2026-12-21", "SDK ufficiale del server MCP accanto a quello a mano (R-305, ADR-0192), non bloccante"),
     "scikit-learn": ("testing", "2026-11-27", "metriche dei classificatori (ADR-0154)"),
     "shapely": ("stable", "2026-12-03", "piante delle citta' (ADR-0102, #550)"),
     "fonttools": ("stable", None, "font delle mappe"),

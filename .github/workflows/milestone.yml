@@ -13,11 +13,14 @@ name: Milestone pronte
 # schedule, e aggiungerlo farebbe girare di lunedì tutti i suoi job. Così non
 # gira sulle PR e non le blocca mai.
 #
-# Non apre ancora issue: milestone_pronte.py è in testing (ADR-0099), e qui
-# scrive soltanto nel riepilogo «Aprirebbe la issue: …». Quando sale a stable
-# (14 giorni e 10 run su main, con l'ok del DM) si aggiunge `issues: write` e
-# un passo che apre la issue per l'agente piattaforma, una per versione e
-# senza doppioni.
+# Quando una milestone è pronta il job «rilascio» apre da solo la PR di
+# rilascio in bozza (R-296, ADR-0191; scelta di Jfs del 20/12 sulla card «Sì,
+# PR in bozza»): sposta «Non rilasciato» sotto `## [X.Y.Z]`, alza `__version__`
+# e lascia a Jfs il merge. Il resto lo fa release.yml (ADR-0100). Mai due PR per
+# la stessa versione: una sola alla volta (ramo fisso `rilascio/vX.Y.Z`, nessuna
+# se ce n'è già una aperta, né se una PR di quel ramo è stata chiusa senza unire:
+# chi l'ha chiusa non la vuole riaperta da un bot). Si spegne con la variabile di
+# repository RILASCIO_PR_OFF=1. milestone_pronte.py resta in testing (ADR-0099).
 #
 # I comandi dei criteri (dm.py sistemi, validate_docs, decisioni_dm,
 # release_plan, git) girano con la sola stdlib, misurato il 2026-11-27 in un
@@ -32,15 +35,19 @@ on:
 
 concurrency:
   group: milestone-${{ github.ref }}
-  cancel-in-progress: true
+  # Non si annulla una corsa a metà: potrebbe lasciare il ramo di rilascio senza PR.
+  cancel-in-progress: false
 
 permissions:
   contents: read
+  issues: write   # solo per scrivere l'avanzamento nella descrizione delle milestone (ADR-0190)
 
 jobs:
   milestone:
     name: Milestone pronte per il rilascio
     runs-on: ubuntu-24.04
+    outputs:
+      pronte: ${{ steps.pronte.outputs.pronte }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -67,6 +74,7 @@ jobs:
           fi
 
       - name: milestone_pronte.py (solo stdlib e git)
+        id: pronte
         run: |
           python3 scripts/milestone_pronte.py --json > milestone.json
           {
@@ -78,10 +86,23 @@ jobs:
           python3 scripts/milestone_pronte.py --pronte > pronte.txt
           while read -r versione; do
             if [ -n "$versione" ]; then
-              echo "Aprirebbe la issue: milestone v$versione pronta" | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "Milestone v$versione pronta." | tee -a "$GITHUB_STEP_SUMMARY"
             fi
           done < pronte.txt
           [ -s pronte.txt ] || echo "Nessuna milestone pronta." >> "$GITHUB_STEP_SUMMARY"
+          # La più bassa per prima: una PR di rilascio alla volta.
+          echo "pronte=$(grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' pronte.txt | sort -V | tr '\n' ' ' | sed 's/ $//')" >> "$GITHUB_OUTPUT"
+
+      # ADR-0190: la percentuale di completamento del piano sta nella descrizione di ogni
+      # milestone di GitHub, in un blocco fra marcatori; il resto del testo non si tocca.
+      # Se il permesso manca o la rete cade, il passo avvisa e non ferma la corsa.
+      - name: Avanzamento del piano nella descrizione delle milestone
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 scripts/milestone_pr.py --descrizioni --stati milestone.json | tee -a "$GITHUB_STEP_SUMMARY" \
+            || echo "::warning title=Milestone::descrizioni non aggiornate"
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -89,3 +110,117 @@ jobs:
           name: milestone
           path: milestone.json
           if-no-files-found: warn
+
+  rilascio:
+    name: PR di rilascio in bozza
+    needs: milestone
+    if: needs.milestone.outputs.pronte != '' && vars.RILASCIO_PR_OFF != '1' && github.repository == 'gsamuele78/RumblingStone' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: piano
+    concurrency:
+      group: rilascio-pr
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write   # il ripiego senza App lancia ci.yml sul ramo (gh workflow run)
+    env:
+      PRONTE: ${{ needs.milestone.outputs.pronte }}
+    steps:
+      # Come in piano.yml (ADR-0161, regola 18): le PR del bot si aprono con il token di
+      # una GitHub App, così il loro push fa partire i controlli richiesti. Senza App
+      # il passo non ferma il job e resta il ripiego: lancio di ci.yml sul ramo.
+      - name: Token della GitHub App
+        id: app
+        if: (vars.PIANO_APP_CLIENT_ID || vars.PIANO_APP_ID) != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.PIANO_APP_CLIENT_ID || vars.PIANO_APP_ID }}
+          private-key: ${{ secrets.PIANO_APP_PRIVATE_KEY }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          token: ${{ steps.app.outputs.token || github.token }}
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+
+      - name: Apre la PR di rilascio, una sola e mai doppia
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          CON_APP: ${{ steps.app.outputs.token != '' }}
+        run: |
+          # 1. Una PR di rilascio aperta basta: la prossima versione aspetta il suo merge.
+          aperte=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '[.[] | select(.head.ref | startswith("rilascio/"))] | length')
+          if [ "$aperte" != "0" ]; then
+            echo "Una PR di rilascio è già aperta: la prossima versione (pronte: $PRONTE) parte dopo il suo merge." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # 2. Si prova la più bassa fra le pronte che il CHANGELOG e i tag non hanno già.
+          versione=""
+          for v in $PRONTE; do
+            rc=0
+            python3 scripts/release_plan.py --decidi "$v" > "$RUNNER_TEMP/decisione.txt" || rc=$?
+            [ "$rc" = "0" ] || { cat "$RUNNER_TEMP/decisione.txt"; exit "$rc"; }
+            motivo=$(sed -n 's/^motivo=//p' "$RUNNER_TEMP/decisione.txt")
+            if grep -q '^azione=apri$' "$RUNNER_TEMP/decisione.txt"; then
+              versione="$v"
+              break
+            fi
+            echo "v$v: nessuna PR. $motivo" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          [ -n "$versione" ] || exit 0
+          ramo="rilascio/v$versione"
+          # 3. Il ramo ha già una PR, aperta, unita o chiusa senza unire? Allora non se ne apre un'altra.
+          #    Una PR chiusa senza unire vuol dire che chi l'ha chiusa non la vuole: il bot non la riapre.
+          esistenti=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=all&head=${GITHUB_REPOSITORY_OWNER}:${ramo}&per_page=100" --jq 'length')
+          if [ "$esistenti" != "0" ]; then
+            echo "Il ramo $ramo ha già una PR ($esistenti): non ne apro un'altra." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # 4. Il ramo c'è e la PR no (una corsa interrotta fra push e apertura): si apre la PR sul ramo.
+          if git ls-remote --exit-code --heads origin "$ramo" >/dev/null 2>&1; then
+            echo "Il ramo $ramo esiste senza PR: la apro su quello." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -q -b "$ramo"
+            python3 scripts/release_plan.py --prepara "$versione" --data "$(date -u +%F)"
+            git commit -qam "Rilascio $versione: «Non rilasciato» sotto ## [$versione] e __version__" \
+              -m "Aperta in automatico da milestone.yml quando la milestone v$versione è pronta (R-296, ADR-0191)."
+            git push origin "$ramo"
+          fi
+          corpo="## Cosa fa
+          Prepara il rilascio $versione: sposta le righe di «Non rilasciato» sotto \`## [$versione]\` in \`CHANGELOG.md\` e alza \`__version__\` in \`scripts/dmcore/__init__.py\`. Nient'altro.
+
+          ## Perché
+          La milestone v$versione è pronta: \`milestone_pronte.py\` dà vero a tutti i criteri tranne i tre del rilascio. Questa PR li rende veri; il merge è il rilascio (ADR-0100) e a Jfs resta solo quello.
+
+          ## Parte del progetto
+          Rilascio: \`CHANGELOG.md\`, \`scripts/dmcore/__init__.py\`. Il tag, i pacchetti delle skill e le note le fa \`release.yml\` dopo il merge.
+
+          ## Come si verifica
+          Prima di toglierla dalla bozza:
+          - \`python3 -m pytest scripts/tests/test_rilascio.py -q\` (CHANGELOG e versione d'accordo);
+          - la revisione della documentazione di docs/how-to/RILASCIO.md (R-080): \`validate_docs.py --readme-adr\`, \`--readme-fatti\`, \`documentazione_allineata.py --debito --check\`, e a mano la tabella delle cartelle del README e \`docs/INDEX.md\`;
+          - leggere le righe sotto \`## [$versione]\`: se sono troppe o ne manca una, correggerle qui, sullo stesso ramo.
+
+          ## Rischi e limiti
+          La data è quella di apertura (UTC), non del merge: se passano giorni, correggerla. Le righe di \`## [Non rilasciato]\` finiscono tutte nel rilascio, anche quelle scritte dopo l'apertura della PR se la bozza viene aggiornata a mano. Se la milestone non va rilasciata, si chiude la PR: il bot non la riapre. Si spegne con la variabile di repository RILASCIO_PR_OFF=1.
+
+          ---
+          Nodo: nessuno (rilascio automatico, ADR-0100, R-296)
+          Chiude: no
+          <!-- release-bot: milestone v$versione -->"
+          gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Rilascio $versione" \
+            -f head="$ramo" -f base=main -F draft=true -f body="$corpo" --jq '.html_url' | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$CON_APP" != "true" ]; then
+            gh workflow run ci.yml --ref "$ramo" </dev/null \
+              && echo "Senza token dell'App ho lanciato ci.yml sul ramo $ramo: i controlli richiesti partono, ma imposta PIANO_APP_ID e PIANO_APP_PRIVATE_KEY." | tee -a "$GITHUB_STEP_SUMMARY" \
+              || echo "Senza token dell'App il lancio di ci.yml su $ramo è fallito: la PR resta con i controlli in attesa." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

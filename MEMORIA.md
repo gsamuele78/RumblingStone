@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-267: il cortile del 372 sulla mappa 2A del 1372 | Il cortile del 372 (24 × 18 celle) sta ora nel cortile interno della 2A, con la porta e la statua sull'asse della Porta Interna e tutti gli otto oggetti; intor… |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-267, seconda parte: il cortile del 372 sulla mappa H3-1 (cortile sfondato) | Il verificatore 372/1372 passa da 1 oggetto su 8 e 3 scarti a 8 su 8 e 0 rilievi non dichiarati su 2A e H3-1 (resta dichiarata la larghezza dell'atrio, portone… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, correzione dopo il merge del lotto 4: la marca di fonte privata sui dati… | Il revisore automatico ha lasciato due rilievi sulla #954. Il primo era giusto: le tabelle [tob], [ombra], [patto] e… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 6: i soulmeld del Magic of Incarnum per nome | 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), con la loro chakra (11 distinte; alcuni soulmeld ne han… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 7: i poteri psionici dell'SRD per nome | 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, tracciatura del nuovo default dei booklet dopo la #658: nota di superame… | 🟡 Solo documentazione. R-169 resta aperto per la guardia su `text.costs`. |
-| 2026-12-18 | PIANO-RIPRESA (R-291) | Le tabelle dei booklet seguono gli AP: da una a tre colonne restano in colonna,… | ✅ Scelta di Jfs su card («Come gli AP, con guardia 12 cm»); ADR-0188 supera in parte ADR-0185. Nel tema tolte `TABELLA-SOGLIA` e `TABELLA-COLONNE-LARGHE`. Volu… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
-| 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-274: lo stato di scena (schema, esempio) e il verificatore `stato_scena.py`,… | 🟡 33 prove con 54 sotto-casi, 7 criteri su 7 passano, passo CI non bloccante; letta la descrizione Universal VTT di Arkenforge: unità in quadretti, schema inva… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 3: i plugin «asset_cc0» e «prosa_locale», quattro tool | 🟡 spenti i due plugin escono 4 voci (212 contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; nodo aperto: 11 candidati |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: la mappa 2A di Hammerfist ha il piano di calpestio delle due torri, le b… | 🟡 collaudo: avvisi 88 → 87, errori 2 → 2; contratto identico. La torre Est era sul lato sbagliato (trovato dal custode del canone) ed è stata spostata. Aperto:… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata; aperture senza `formats=`: 13 prima, 0 dopo. 🟡 L'esclusione nasconde il… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-323..R-329: sette nodi nuovi sotto R-292 dall'audit regole PG e DM su tutti i… | 🟡 solo registrazione: `piano_ripresa.py --check` integro, 264 punti; nessun dato né codice toccato; i sette nodi sono tutti aperti |
+| 2026-12-22 | PIANO-COLLAUDO-E-GENERAZIONE-MAPPE | R-331: il collaudo delle mappe segnala con quattro avvisi (… | 🟡 corpus di 104 mappe: errori E 4 e 4, avvisi da 87 a 94, voto medio da 96,404 a 96,337, sette mappe a meno un punto; 11 test nuovi; non è verificato se le set… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… | 🟢 Solo documento: la soglia era già nel nodo R-305. |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 primo lotto: `strumenti` nel plugin, criterio della divisione verificato,… | 🟡 spento il plugin escono 3 tool (213 voci contro 216); `integrazioni --check` boccia 4 violazioni di prova; avvio `dm.py --help` 52 ms contro 61 ms su main (s… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-237: `dm.py api`, l'API REST locale a libreria standard (127.0.0.1, token, so… | 🟡 23 test; api_rotte.py 307 righe su 400; carico 20 rps × 10 s, mediana 1,1 ms e 31–40 ms, 0 errori; limiti dichiarati: un filo per connessione, nessun HTTPS,… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-318: la guida per accendere, scrivere e provare un plugin in locale con i lim… | 🟡 lettura a freddo fatta da un agente che ha seguito solo la guida (accensione, plugin nuovo, doctor, errore provocato); non è un DM umano; la guida percorre… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 483 voci, l'ultima MS-0483 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 556 voci, l'ultima MS-0556 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

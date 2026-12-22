@@ -44,9 +44,15 @@ jobs:
       # 2026-10-24, poi si decide cosa blocca: pip-audit non filtra per
       # gravita', e «bloccante sulle alte» va tradotto in `--ignore-vuln`
       # dichiarati uno per uno.
+      # GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, ImageMath, SIGFPE): escluso il
+      # 2026-12-22 perche' PyPI non ha una versione corretta e il repo non usa
+      # ImageMath; in piu' ogni Image.open dichiara i formati (test_formati_immagini.py)
+      # e il TIFF non si apre. L'esclusione resta: pip-audit guarda la versione del
+      # pacchetto, non come la usiamo. Si toglie appena esce un Pillow corretto, e comunque da rivedere
+      # entro il 2027-01-22.
       - name: Dipendenze — vulnerabilita' note (pip-audit, non bloccante)
         continue-on-error: true
-        run: pip-audit -r requirements-dev.txt
+        run: pip-audit -r requirements-dev.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
       # ADR-0099: ruff e' STABLE dal 2026-11-08 (P3 di PIANO-PIATTAFORMA) e
       # blocca. 81 run di main dal 23/10: 76 puliti, 5 rossi il 7/11 per due
@@ -68,6 +74,13 @@ jobs:
       - name: Tool manifest conformance gate (ADR-0012)
         run: python scripts/tools_manifest.py --check
 
+      # R-311 e R-315 (ADR-0193): il registro dei comandi coincide col manifest e col
+      # parser di dm.py; il catalogo MCP e docs/tools/openapi.json nascono dal registro.
+      - name: Registro dei comandi e interfacce generate (dm.py registro)
+        run: |
+          python scripts/dm.py registro --check
+          python scripts/dm.py registro --check-interfacce
+
       # ADR-0124 e ADR-0099: un verificatore (un --check, o uno che dichiara il
       # canale testing o stable) deve stare in un workflow o in
       # plans/eval/componenti.json, o avere in ESENTI_CI la sua ragione. Testing:
@@ -75,6 +88,12 @@ jobs:
       - name: Verificatori fuori da CI e dal registro (tools_manifest --ci) — testing, non bloccante
         continue-on-error: true
         run: python scripts/tools_manifest.py --ci
+
+      # R-274, canale unstable (ADR-0099): l'esempio di stato di scena contro il
+      # contratto della sua mappa. Non ferma: i test dello stesso verificatore sì.
+      - name: Stato di scena (stato_scena.py --check) — unstable, non bloccante
+        continue-on-error: true
+        run: python scripts/stato_scena.py --check
 
       - name: Shell scripts lint (shellcheck) — non-blocking
         continue-on-error: true
@@ -1058,6 +1077,11 @@ jobs:
       - name: Test fuori da scripts/tests (esperimento degli scontri epici)
         run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
 
+      # R-307 (unstable): skills-ref non è installato qui, le due prove che lo
+      # chiedono saltano; le altre provano il confronto con un riferimento finto.
+      - name: Test fuori da scripts/tests (confronto con skills-ref, R-307)
+        run: python -m pytest plans/esperimenti/standard-vs-custom-2026-12-21/test_confronto_skills_ref.py -q -o addopts=""
+
       - name: Nessun file nuovo senza prova di esecuzione (copertura_ci --check)
         run: |
           set -o pipefail
@@ -1090,6 +1114,85 @@ jobs:
       - name: Registro delle forme ibride (motore_scheda, ADR-0126 D-B-ter)
         if: always()
         run: python scripts/motore_scheda.py
+
+  # R-305, ADR-0099 e ADR-0192, canale testing: il server MCP con l'SDK ufficiale
+  # accanto a quello a mano. Misura parita', avvio, ruote, peso e costo della CI
+  # (durata del job, scritta nel riepilogo); non blocca. Stable al posto del server
+  # a mano solo con le soglie e le N run del nodo R-305 del piano.
+  mcp-sdk:
+    name: Server MCP con SDK ufficiale (R-305, testing)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Installa uv e l'SDK (requirements-mcp-sdk.txt)
+        run: |
+          pip install "uv==0.11.32"
+          uv pip install --system -r requirements-dev.txt -r requirements-mcp-sdk.txt
+
+      - name: Il server con SDK costruisce il catalogo (--self-check)
+        run: python scripts/mcp_server_sdk.py --self-check
+
+      - name: Misura (parita', avvio, ruote, peso) e verdetto contro le soglie
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/misura_mcp_sdk.py tutto --prove 5 | tee mcp-sdk-misura.json
+          {
+            echo "### Server MCP con SDK (R-305)"
+            echo '```json'
+            cat mcp-sdk-misura.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test del server con SDK
+        if: always()
+        run: python -m pytest scripts/tests/test_mcp_sdk.py -q
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mcp-sdk-misura
+          path: mcp-sdk-misura.json
+
+  mcp-sdk-bundle:
+    name: Bundle di prova dell'SDK (${{ matrix.piattaforma }})
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        piattaforma:
+          - manylinux2014_x86_64
+          - manylinux2014_aarch64
+          - macosx_11_0_arm64
+          - win_amd64
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Ruote per la piattaforma (peso, numero, compilate)
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/misura_mcp_sdk.py bundle --piattaforma "${{ matrix.piattaforma }}" --python 3.13 | tee bundle.json
+          python - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "scripts")
+          from misura_mcp_sdk import SOGLIE
+          r = json.load(open("bundle.json"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### Bundle ${{ matrix.piattaforma }}: {r}\n")
+          sys.exit(0 if "errore" not in r and r["compilate"] <= SOGLIE["ruote_compilate_max"] and r["peso_mb"] <= SOGLIE["peso_max_mb"] else 1)
+          PY
 
   build:
     name: Build skill packages

@@ -1,0 +1,62 @@
+name: Milestone alla PR
+
+# ADR-0190: ogni PR ha una milestone di GitHub, come fa la community. Qui la
+# mette da sola: a ogni apertura, modifica del corpo e unione. La regola è in
+# scripts/milestone_pr.py (unita prima del 23/10 → v1.0.0, fino al 5/12 →
+# v1.1.0, dopo → la milestone del suo nodo nel piano). Una PR che ha già una
+# milestone non si tocca; una PR senza nodo, o con un nodo `continuo` o
+# `da-collocare`, resta senza e finisce nel riepilogo, per Jfs.
+#
+# Gira su `pull_request` e non su `pull_request_target` (il 20/12 la prima forma
+# è finita in startup_failure alla prima corsa, senza log leggibili dal container):
+# il token ha il permesso di scrittura sulle PR dei rami del repo, che sono tutte
+# quelle del progetto; su una PR da fork il passo fallisce e la milestone la mette
+# lo script a mano. Titolo e corpo della PR (testo di altri) si leggono con
+# `gh api`, mai interpolati nella shell.
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, closed]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write   # l'assegnazione di una milestone a una PR chiede questo permesso, non solo issues
+
+concurrency:
+  group: milestone-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  assegna:
+    name: Assegna la milestone alla PR
+    if: github.event.action != 'closed' || github.event.pull_request.merged == true
+    runs-on: ubuntu-24.04
+    steps:
+      # Il codice che gira col token di scrittura è quello della base (main), non quello
+      # della PR: una PR non può cambiare scripts/milestone_pr.py e farlo girare qui.
+      # Resta il file di workflow, che con `pull_request` viene dal ramo della PR: chi può
+      # spingere un ramo del repo può già scrivere un workflow suo, e le PR da fork non
+      # hanno il token di scrittura (rilievo P1 di Codex sulla #981).
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Mette la milestone
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          # L'errore va in un'annotazione, che si legge anche da fuori (i log delle Actions no).
+          if ! out=$(python3 scripts/milestone_pr.py --pr "$PR" 2>&1); then
+            echo "::error title=Milestone alla PR::$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-400)"
+            printf '%s\n' "$out" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          printf '%s\n' "$out" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -138,6 +138,8 @@ import sys
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore import gh as ghapi  # noqa: E402
 PIANO = Path("plans") / "PIANO-RIPRESA-ORCHESTRATA.md"
 LAVORO = Path("plans") / "lavoro-in-corso.json"
 WIP = 1
@@ -760,18 +762,11 @@ def pr_citate(testo: str) -> set[int]:
 def deriva(testo: str, github: bool) -> dict:
     citate = pr_citate(testo)
     if github:
-        gh = shutil.which("gh")
-        if not gh:
-            return {"fonte": "gh", "misurata": False, "motivo": "gh assente"}
         try:
-            r = subprocess.run(
-                [gh, "api", "repos/{owner}/{repo}/pulls?state=open&per_page=100", "--jq", ".[].number"],
-                capture_output=True, text=True, timeout=60, cwd=RADICE)
-        except (OSError, subprocess.TimeoutExpired) as e:
-            return {"fonte": "gh", "misurata": False, "motivo": str(e)}
-        if r.returncode != 0:
-            return {"fonte": "gh", "misurata": False, "motivo": r.stderr.strip()[:200]}
-        aperte = {int(x) for x in r.stdout.split()}
+            pagine = ghapi.api("repos/{owner}/{repo}/pulls?state=open&per_page=100", paginate=True, cwd=RADICE)
+            aperte = {int(p["number"]) for p in pagine}
+        except ghapi.GhError as e:
+            return {"fonte": "gh", "misurata": False, "motivo": str(e)[:200]}
         fonte = "gh"
     else:
         f = RADICE / LAVORO
