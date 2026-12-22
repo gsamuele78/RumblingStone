@@ -55,9 +55,11 @@ class TestDannoNaturaleDalTitolo(unittest.TestCase):
         _, nv = danno(titolo="Bebilith Skullcrusher [TRANSCRIBED — web]")
         self.assertIn("il dado viene dalla creatura", nv[0]["testo"])
 
-    def test_la_taglia_diversa_resta_dubbio(self):
-        _, nv = danno(tipo="Large outsider, CE")
-        self.assertTrue(nv)
+    def test_la_taglia_diversa_scala_il_dado_della_base(self):
+        """Bebilith è Huge: un morso Large ha il dado di un passo sotto (SRD, Improving Monsters)."""
+        viol, nv = danno(tipo="Large outsider, CE")
+        self.assertEqual(nv, [])
+        self.assertEqual([(x["regola"], x["ha"], x["atteso"]) for x in viol][0][0], "numero.danno.dado")
 
 
 class TestFormaSelvatica(unittest.TestCase):
@@ -77,9 +79,13 @@ class TestFormaSelvatica(unittest.TestCase):
         _, nv = danno(attacco="Mischia morso +14 (2d6+8)", **dict(self.FORMA, tipo="Large animal (forma selvatica: grifone rosa), Druido 10"))
         self.assertIn("il dado viene dalla creatura", nv[0]["testo"])
 
-    def test_una_taglia_diversa_resta_non_verificabile(self):
-        _, nv = danno(attacco="Mischia morso +14 (2d6+8)", **dict(self.FORMA, tipo="Medium animal (forma selvatica: orso bruno), Druido 10"))
-        self.assertTrue(nv)
+    def test_una_taglia_diversa_scala_il_dado(self):
+        """Orso bruno Large, morso 2d6: a taglia Media il morso è 1d8 (un passo giù, SRD)."""
+        forma = dict(self.FORMA, tipo="Medium animal (forma selvatica: orso bruno), Druido 10")
+        viol, nv = danno(attacco="Mischia morso +14 (1d8+8)", **forma)
+        self.assertEqual(([x["regola"] for x in viol], nv), ([], []))
+        viol, _ = danno(attacco="Mischia morso +14 (2d6+8)", **forma)
+        self.assertEqual([(x["regola"], x["atteso"]) for x in viol], [("numero.danno.dado", "1d8")])
 
     def test_sotto_il_livello_minimo_per_la_taglia_resta_non_verificabile(self):
         """Large dall'8° livello da druido (SRD 3.5): a Druido 7 la forma non è legale e non si legge."""
@@ -167,10 +173,14 @@ class TestAvanzataDiUnaTaglia(unittest.TestCase):
         r = avanzata(ca="-1 taglia, +1 naturale")
         self.assertEqual([(x["regola"], x["atteso"], x["ha"]) for x in r["viol"]], [("numero.CA.naturale", 3, 1)])
 
-    def test_due_passi_restano_non_verificabili(self):
+    def test_due_passi_scalano_il_dado_sulla_catena(self):
+        """Medium → Huge: il dado sale di due passi lungo la catena dei dadi singoli (1d6 → 1d8 → 2d6)."""
         r = avanzata(tipo="Huge plant, 8d8+32", taglia="Enorme", ca="-2 taglia, +8 naturale", dado="2d6")
-        self.assertEqual(r["viol"], [])
-        self.assertEqual([x["regola"] for x in r["nv"]], ["numero.danno"])
+        self.assertEqual([x["regola"] for x in r["nv"]], [])
+        self.assertEqual([x["regola"] for x in r["viol"] if x["regola"] == "numero.danno.dado"], [])
+        r = avanzata(tipo="Huge plant, 8d8+32", taglia="Enorme", ca="-2 taglia, +8 naturale", dado="2d8")
+        self.assertEqual([(x["regola"], x["atteso"]) for x in r["viol"] if x["regola"] == "numero.danno.dado"],
+                         [("numero.danno.dado", "2d6")])
 
 
 if __name__ == "__main__":

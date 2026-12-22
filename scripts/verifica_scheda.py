@@ -30,10 +30,10 @@ Scopo
              dei suoi attacchi naturali nel conto del danno (capacità
              `creature.base`; ADR-0126, lotto 5). Una scheda di taglia uguale
              alla base si giudica com'è; un passo in su (Medium fino a
-             Colossal) aggiunge l'incremento di armatura naturale delle taglie
-             e scala il dado dell'attacco naturale, anche se la fonte scrive
-             «avanzato». Due passi o più, e un passo in giù, restano non
-             verificabili
+             Colossal) aggiunge l'incremento di armatura naturale delle taglie;
+             per l'armatura naturale due passi o più, e un passo in giù, restano
+             non verificabili. Il dado dell'attacco naturale segue invece la
+             taglia in su e in giù, lungo la catena dei dadi singoli
     grado_di_sfida  il grado di sfida scritto contro livelli di classe (da PG o
              da PNG), eccezioni di razza e creatura base (tabella `[gs]` della
              capacità `creature.costruzione`; ADR-0126, lotto 5)
@@ -1996,9 +1996,14 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
             if trovata is None and len(blocchi) == 1:
                 trovata = _base_col_modello_di_attacchi(p, testo, sb, sis)
             passo = _passo_dalla_base(trovata, sb, sis)
+            # il dado di un attacco naturale segue la taglia in su e in giù, sulla scala intera
+            passi_dado = None
+            if trovata and "taglia" in trovata[1]:
+                from dmcore import creature_base as CB
+                passi_dado = CB.passi_tra(trovata[1]["taglia"], _taglia_del_blocco(sb) or "")
             scarti, non = D.giudica(att, mod_for, sb.tipo or "", intorno, scudo, sb.ca_dettaglio or "", sis,
-                                    creatura=trovata[:2] if trovata and (trovata[2] or passo) else None,
-                                    passi_dalla_base=passo["passi"] if passo else 0)
+                                    creatura=trovata[:2] if trovata and (trovata[2] or passo or passi_dado is not None) else None,
+                                    passi_dalla_base=passi_dado if passi_dado is not None else (passo["passi"] if passo else 0))
             for x in scarti:
                 viol.append(dict(base, regola=f"numero.{x['campo']}", atteso=x["atteso"], ha=x["scritto"],
                                  testo=f"{x['campo']} {x['scritto']}, la regola dà {x['atteso']} ({x['nota']})"))

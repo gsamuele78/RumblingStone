@@ -12035,8 +12035,9 @@
      "array elite del Manuale del DM (creatura)",
      "variazione a seme fisso: Des +1, Sag −1",
      "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 7) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
      "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
-     "Cos 18 **ricavata da pf 85 su 10 DV** — il vincolo batte l'array",
+     "Cos 18 **ricavata da pf 105 su 12 DV** — il vincolo batte l'array",
      "For 24 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
    ],
@@ -12045,41 +12046,41 @@
     "decisione": null,
     "esito": {
      "BAB": [
-      7,
-      7,
+      9,
+      9,
       0
      ],
      "Rifl": [
-      5,
-      5,
+      6,
+      6,
       0
      ],
      "Temp": [
-      11,
-      11,
+      12,
+      12,
       0
      ],
      "Vol": [
-      6,
-      6,
+      7,
+      7,
       0
      ],
      "attacco": [
-      14,
-      14,
+      15,
+      15,
       0
      ],
      "lotta": [
-      14,
-      14,
+      20,
+      20,
       0
      ],
      "pf": [
-      85,
-      "50-120",
+      105,
+      "63-147",
       0
      ],
-     "pf_media": 85
+     "pf_media": 105
     },
     "file": "Bestiario/mostri/myconid-elite-guard-cr5.md",
     "provenienza": "trascritte",
@@ -12097,7 +12098,7 @@
         "temp"
        ],
        "dado": 8,
-       "n": 10,
+       "n": 12,
        "nome": "plant"
       }
      ],
@@ -12105,18 +12106,18 @@
     ],
     "dadi_di_pf": [
      [
-      10,
+      12,
       8
      ]
     ],
     "dadi_vita": [
      [
       [
-       10,
+       12,
        8
       ]
      ],
-     40,
+     51,
      "pf-dado"
     ],
     "dalla_fonte": [
@@ -12131,7 +12132,7 @@
      "trascritta da `Fight_fungi_colony-formatted.txt`, sotto l'intestazione che porta il suo nome"
     ],
     "dalla_scheda": null,
-    "dv_totali": 10,
+    "dv_totali": 12,
     "iniziativa_ambigua": null,
     "numeri_della_fonte": {
      "BAB": 10,
@@ -12144,7 +12145,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1270,
+    "senza_note": 1405,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt",
@@ -12212,7 +12213,7 @@
       ]
      ]
     ],
-    "taglia": 0,
+    "taglia": -1,
     "talenti": {
      "Vol": 1,
      "init": 4
@@ -12221,21 +12222,21 @@
     "tetti_dai_ts": {
      "Cos": [
       4,
-      "ricavata da Temp +11 (base +7)"
+      "ricavata da Temp +12 (base +8)"
      ],
      "Des": [
       2,
-      "ricavata da Rifl +5 (base +3)"
+      "ricavata da Rifl +6 (base +4)"
      ],
      "Sag": [
       2,
-      "ricavata da Vol +6 (base +4)"
+      "ricavata da Vol +7 (base +5)"
      ]
     },
     "vincoli": {
      "cos_da_pf": [
       18,
-      "ricavata da pf 85 su 10 DV"
+      "ricavata da pf 105 su 12 DV"
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
@@ -12250,19 +12251,19 @@
    },
    "pf_dado_corretto": null,
    "pf_dado_corretto_forzato": {
-    "bonus": "da Cos 18",
+    "bonus": "da Cos 18 e Robustezza",
     "dadi": "dalle classi del `tipo` coi dadi SRD e dai DV razziali dichiarati",
     "fascia": [
-     50,
-     120
+     63,
+     147
     ],
     "file": "Bestiario/mostri/myconid-elite-guard-cr5.md",
     "legale": true,
-    "media": 85,
+    "media": 105,
     "motivo": null,
-    "nuovo": "10d8+40",
-    "pf": 85,
-    "vecchio": "10d8+40"
+    "nuovo": "12d8+51",
+    "pf": 105,
+    "vecchio": "12d8+51"
    },
    "scheda": {
     "attributi": {
@@ -12273,7 +12274,7 @@
      "Int": 10,
      "Sag": 14
     },
-    "bab": 7,
+    "bab": 9,
     "composizione_nota": true,
     "gruppi": [
      {
@@ -12282,20 +12283,20 @@
        "temp"
       ],
       "dado": 8,
-      "n": 10,
+      "n": 12,
       "nome": "plant"
      }
     ],
     "gs": 7.0,
-    "lotta": 14,
-    "mischia": "schianto +14 (1d8+7)",
-    "pf": 85,
+    "lotta": 20,
+    "mischia": "schianto +15 (1d8+7)",
+    "pf": 105,
     "provenienza": "trascritte",
-    "tipo": "Medium plant, 10d8+40",
+    "tipo": "Large plant, 12d8+51",
     "ts": [
-     11,
-     5,
-     6
+     12,
+     6,
+     7
     ]
    }
   },
@@ -13315,7 +13316,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 1771,
+    "senza_note": 1773,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {},
