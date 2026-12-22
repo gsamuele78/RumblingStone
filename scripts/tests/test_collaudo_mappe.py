@@ -225,6 +225,92 @@ class TestCollaudo(unittest.TestCase):
         self.assertEqual(C.main([str(p), "--strict"]), 1)
         self.assertEqual(C.main([str(self.tmp / "non-esiste.md")]), 2)
 
+class TestPercorsiDifficili(unittest.TestCase):
+    """percorso/solo-*: il bersaglio si raggiunge solo nuotando, nel pericolo, nel folto o sul ciglio."""
+
+    MURO = "🏰🏰🏰🏰🏰🏰🏰"
+    CODICI = ("percorso/solo-a-nuoto", "percorso/solo-nel-pericolo",
+              "percorso/solo-nel-folto", "percorso/solo-sul-ciglio")
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def _stretto(self, mezzo: str, sotto: str | None = None) -> list[str]:
+        """Corridoio largo uno da 🔵 a 🔴 con `mezzo` (3 celle) in mezzo."""
+        return [self.MURO, "🏰🔵" + mezzo + "🔴🏰", sotto or self.MURO] + \
+               ([self.MURO] if sotto else [])
+
+    def _largo(self, mezzo: str) -> list[str]:
+        """Stessa stanza ma con una riga di pavimento libero: la via a terra c'e'."""
+        return [self.MURO, "🏰🔵" + mezzo + "🔴🏰", "🏰⬜⬜⬜⬜⬜🏰", self.MURO]
+
+    def _nuovi(self, righe, direttive=()):
+        p = _master(self.tmp, "p.md", righe, ["@north N", *direttive])
+        return [c for c in _codici(p) if c.startswith("percorso/")]
+
+    def test_la_legenda_dice_quello_che_il_collaudo_assume(self):
+        self.assertEqual(C.F["🌲"]["move_cost"], 4)
+        self.assertGreaterEqual(C.F["🌲"]["move_cost"], C.COSTO_FOLTO)
+        self.assertTrue(C.F["🕳"]["blocks_movement"])
+        self.assertEqual(C.F["🕳"]["hazard"]["kind"], "fall")
+        self.assertTrue(C.F["🟦"]["swim"])
+        self.assertEqual(C.F["🔥"]["hazard"]["severity"], "major")
+        self.assertEqual(C.F["🟥"]["hazard"]["severity"], "lethal")
+
+    def test_solo_a_nuoto_morde_e_con_una_via_a_terra_tace(self):
+        self.assertEqual(self._nuovi(self._stretto("⬜🟦⬜")), ["percorso/solo-a-nuoto"])
+        self.assertEqual(self._nuovi(self._largo("⬜🟦⬜")), [])
+
+    def test_solo_nel_pericolo_morde_con_fuoco_e_con_zona_letale(self):
+        for glifo in ("🔥", "🟥"):
+            with self.subTest(glifo=glifo):
+                self.assertEqual(self._nuovi(self._stretto("⬜" + glifo + "⬜")),
+                                 ["percorso/solo-nel-pericolo"])
+
+    def test_solo_nel_pericolo_tace_con_una_via_a_terra(self):
+        for glifo in ("🔥", "🟥"):
+            with self.subTest(glifo=glifo):
+                self.assertEqual(self._nuovi(self._largo("⬜" + glifo + "⬜")), [])
+
+    def test_solo_nel_folto_morde_e_con_una_via_a_terra_tace(self):
+        self.assertEqual(self._nuovi(self._stretto("⬜🌲⬜")), ["percorso/solo-nel-folto"])
+        self.assertEqual(self._nuovi(self._largo("⬜🌲⬜")), [])
+
+    def test_solo_sul_ciglio_morde_e_con_una_via_lontana_dal_dirupo_tace(self):
+        stretto = self._stretto("⬜⬜⬜", sotto="🏰🏰🕳🕳🕳🏰🏰")
+        self.assertEqual(self._nuovi(stretto), ["percorso/solo-sul-ciglio"])
+        largo = [self.MURO, "🏰🔵⬜⬜⬜🔴🏰", "🏰⬜⬜⬜⬜⬜🏰", "🏰⬜🕳🕳🕳⬜🏰", self.MURO]
+        self.assertEqual(self._nuovi(largo), [])
+
+    def test_un_obiettivo_conta_come_un_bersaglio(self):
+        righe = [self.MURO, "🏰🔵⬜🟦⬜⭐🏰", self.MURO]
+        self.assertEqual(self._nuovi(righe), ["percorso/solo-a-nuoto"])
+
+    def test_senza_pg_nessun_rilievo(self):
+        for mezzo in ("⬜🟦⬜", "⬜🔥⬜", "⬜🌲⬜"):
+            with self.subTest(mezzo=mezzo):
+                righe = [self.MURO, "🏰⬜" + mezzo + "🔴🏰", self.MURO]
+                self.assertEqual(self._nuovi(righe), [])
+        righe = [self.MURO, "🏰⬜⬜⬜⬜🔴🏰", "🏰🏰🕳🕳🕳🏰🏰", self.MURO]
+        self.assertEqual(self._nuovi(righe), [])
+
+    def test_una_deroga_motivata_sospende_il_rilievo(self):
+        righe = self._stretto("⬜🟦⬜")
+        motivo = "il fossato e' voluto: si passa a nuoto"
+        self.assertGreaterEqual(len(motivo), C.MOTIVO_MINIMO)
+        self.assertEqual(self._nuovi(righe, [f"@deroga percorso/solo-a-nuoto ; {motivo}"]), [])
+
+    def test_una_deroga_troppo_breve_non_vale(self):
+        righe = self._stretto("⬜🟦⬜")
+        self.assertEqual(self._nuovi(righe, ["@deroga percorso/solo-a-nuoto ; boh"]),
+                         ["percorso/solo-a-nuoto"])
+
+    def test_sono_avvisi_di_classe_a_e_non_errori(self):
+        for codice in self.CODICI:
+            self.assertEqual(C.CLASSE[codice], "A")
+        p = _master(self.tmp, "a.md", self._stretto("⬜🟦⬜"), ["@north N"])
+        self.assertEqual(C.main([str(p), "--strict"]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
