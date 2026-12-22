@@ -6910,3 +6910,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** mediane di 10 run di `main`, dall'8/11 e fino al 21/11: passo pytest 257 s e 1.127,5 s, prove 2.513 e 3.395, secondi per prova 0,102 e 0,329; 6.770 letture di TOML in 60 s. Il 22/12 run 51018577961: 5.784 prove, passo 632 s; `--check` esce 0 con tre esecuzioni della suite; 19 test.
 - **Decisioni:** la cache non entra in questo lotto, perché `dmcore` è il motore e il nodo è una misura. Revisione dell'agente `sviluppatore`: 5 rilievi rossi e 5 gialli, corretti; i limiti restano scritti in `plans/esperimenti/piattaforma-2026-12-22/MISURE.md`.
 - **Questioni aperte:** la routine settimanale non lancia il comando; R-010 è aperto, quindi R-011 resta `[ ]`; due blocchi lenti su tre senza causa; `--check` non conta `strategy.matrix`, `release.yml` né un `pytest` senza percorso; 6.770, 42 s e 135 s vengono da script temporanei non salvati. Il numero MS-0550 è provvisorio: tre rami remoti usano già lo stesso, e chi unisce dopo rinumera.
+
+### MS-0562 · 2026-12-22 · R-322, schede non verificabili: lotto 2
+
+- **Data:** 2026-12-22
+- **PR:** #1056
+- **ADR:** —
+- **Nodo:** R-322
+- **Temi:** verifica_scheda non verificabili grado di sfida dadi vita base loxo skullcrusher miconidi dovil variante DM
+- **Origine:** Jfs, 22/12: le schede non verificabili non scendono a zero; per il loxo, regola del DM del 10/12 (build legale fino al GS).
+- **Testo:** la base «ogre skullcrusher» entra in `creature_base_dndtools.toml` da realmshelps (scheda invariata); un titolo che è il nome esatto di una base la dichiara; la variante di GS decisa dal DM vale anche dove la base manca; runecaster dovil e guardia miconide scrivono la composizione. Il loxo guerriero passa da Warrior 3 a Warrior 4 sui 5 DV della base: pf 51 → 67, BAB +6 → +9, lotta +15 → +18, mazza +11 (2d6+6) → +14/+9 a due mani (2d6+7), schianto +6 → +8, TS +7/+4/+6 → +8/+5/+7, un talento in più, CA e GS 4 invariati, titolo «Loxo Warrior 4», file invariato, riga aggiornata nella tabella delle armate.
+- **Decisioni:** il GS 4 del loxo si tiene alzando i livelli di Warrior. Il titolo dichiara la base solo col nome intero: nomi propri e archetipi no. La variante del DM senza base è verde senza verifica della base, ed è un limite dichiarato. Chiude la questione di MS-0558 sul loxo.
+- **Misura:** `verifica_scheda.py --json Bestiario`, rimisurato su `origin/main` e sul ramo: non verificabili 80 → 74 su 129 schede, violazioni 0 e 0. Il controllo a freddo ha trovato un test rosso e il danno della mazza, entrambi corretti.
+- **Questioni aperte:** dal controllo a freddo, gialli: attributi del loxo non derivati dalla base; talenti dello skullcrusher; fonti discordi sullo skullcrusher (Monster Manual III contro Races of Faerûn). Scelte del DM non in questa PR: Guardia scelta, Collezionista, operaio. La base dello skullcrusher ha una fonte sola.
