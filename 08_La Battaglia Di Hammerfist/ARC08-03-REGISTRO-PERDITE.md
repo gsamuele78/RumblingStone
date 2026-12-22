@@ -246,21 +246,25 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
     *   Unità 3: `[ ]`
     *   Unità 4: `[ ]`
 
-**Baliste Pesanti Naniche (6 Macchine)**
+**Baliste Pesanti Naniche (10 Macchine)**
 
 > Uno contro uno: `Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md`
 
 **AU:** +10 | **Danno:** 3d8+2 (ignora durezza con la regola opzionale)
-*Richiede un'unità di Ingegneri per operare e un round completo per ricaricare.*
+*Quattro serventi per balista ricaricano in 1 round, due in 2 round (`ARC08-02`). I 40 ingegneri bastano per tutte e dieci, e nessuno resta libero.*
 
-| # | Stato | Note (Assegnata a Unità Ingegneri #) |
-| :- | :--- | :--- |
-| **1** | Operativa / Danneggiata / Distrutta | |
-| **2** | Operativa / Danneggiata / Distrutta | |
-| **3** | Operativa / Danneggiata / Distrutta | |
-| **4** | Operativa / Danneggiata / Distrutta | |
-| **5** | Operativa / Danneggiata / Distrutta | |
-| **6** | Operativa / Danneggiata / Distrutta | |
+| # | Postazione | Stato | Note (Assegnata a Unità Ingegneri #) |
+| :- | :--- | :--- | :--- |
+| **1** | Torre Ovest | Operativa / Danneggiata / Distrutta | |
+| **2** | Torre Ovest | Operativa / Danneggiata / Distrutta | |
+| **3** | Torre Est | Operativa / Danneggiata / Distrutta | |
+| **4** | Torre Est | Operativa / Danneggiata / Distrutta | |
+| **5** | Bastione Sud G1 | Operativa / Danneggiata / Distrutta | |
+| **6** | Bastione Sud G1 | Operativa / Danneggiata / Distrutta | |
+| **7** | Bastione Sud G2 | Operativa / Danneggiata / Distrutta | |
+| **8** | Bastione Sud G2 | Operativa / Danneggiata / Distrutta | |
+| **9** | Bastione Nord B1 | Operativa / Danneggiata / Distrutta | |
+| **10** | Bastione Nord B2 | Operativa / Danneggiata / Distrutta | |
 
 ---
 <div style="page-break-before:always"></div>
