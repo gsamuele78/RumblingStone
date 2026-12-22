@@ -40,7 +40,7 @@ spazio di manovra, mai la porta o il muro. Le decisioni del DM sono in
 | Piattaforma sopra il cancello | 15 m sul cortile esterno (615 m s.l.m.), fra i bastioni G1 e G2: il posto del Re il Giorno 3 | BG-BJ, sopra l'androne | — |
 | Fossato | largo 6 m, profondo 3 m, al piede del muro | W-CT, righe 74-77 | L-AW, righe 03-04 |
 | Ponte levatoio | 6 × 7,5 m, 80 pf: scavalca il fossato e poggia 1,5 m sulla riva | BG-BJ, righe 74-78 | AD-AE, righe 03-04 |
-| Porta Interna (il muro del 372, con la targa) | muro spesso 3 m, alto 10,5 m con camminamento di 3 m in cima (2 quadretti) `[INFERRED — domanda al DM: l'altezza del muro del 372 vale anche per il muro della Porta Interna del 1372, e il parapetto sporge dai 3 m?; base: DM 2026-12-22 sulle mura del 372]`, porta larga 6 m, 90 pf, chiusa fino al round 4 nella H3-1; scale interne 🪜 BE39-BF40 e BK39-BL40 salgono al camminamento; sta in cima alla scarpa di 20 m, soglia a +100 m | muro AE-CL righe 41-42, porta BG-BJ | — |
+| Porta Interna (il muro del 372, con la targa) | muro spesso 3 m, alto 10,5 m con camminamento di 3 m in cima (2 quadretti) `[INFERRED — domanda al DM: l'altezza del muro del 372 vale anche per il muro della Porta Interna del 1372, e il parapetto sporge dai 3 m?; base: DM 2026-12-22 sulle mura del 372]`, porta larga 6 m, 90 pf, chiusa fino al round 4 nella H3-1; scale interne 🪜 AX40-BF40 e BK40-BS40, rampe di 13,5 m lungo il muro, salgono al camminamento; sta in cima alla scarpa di 20 m, soglia a +100 m | muro AE-CL righe 41-42, porta BG-BJ | — |
 | Scarpa e scale | scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100); due scale di 30 m larghe 3 m che salgono al pianerottolo davanti alla porta (30 m = i 20 quadretti AM-BF) | scarpa AN-CC riga 45; scale AM-BF e BK-CD, righe 43-44; pianerottolo BG-BJ 43-44 | — |
 | Cortile interno | 90 × 30 m | AE-CL, righe 21-40 | — |
 | Cortile esterno | 90 × 40,5 m | AE-CL, righe 43-69 | — |
@@ -146,22 +146,22 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 36 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 ⬜ 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 37 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 38 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-39 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 ⬜ ⬜ ⬜ ⬜ 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-40 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 ⬜ ⬜ ⬜ ⬜ 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+39 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+40 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🗼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 41 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🚪 🚪 🚪 🚪 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 42 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🚪 🚪 🚪 🚪 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 43 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 44 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-45 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-46 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-47 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-48 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-49 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-50 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-51 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-52 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-53 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-54 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+45 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+46 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+47 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+48 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+49 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+50 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+51 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+52 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+53 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+54 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 55 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 56 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 57 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
@@ -174,9 +174,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 64 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 65 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 66 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔵 🔳 🪜 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🪜 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-67 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-68 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🗼 🗼 🗼 🗼 🗼 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🗼 🗼 🗼 🗼 🗼 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-69 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 ⬜ ⬜ 🔵 ⬜ ⬜ 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+67 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+68 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🗼 🗼 🗼 🗼 🗼 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🗼 🗼 🗼 🗼 🗼 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+69 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 ⬜ ⬜ 🔵 ⬜ ⬜ 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 70 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🔵 🔵 🔵 🔵 🔵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔵 🔵 🔵 🔵 🔵 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 71 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🔵 🔵 🔵 🔵 🔵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔵 🔵 🔵 🔵 🔵 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 72 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔳 🎯 🔳 🔳 🎯 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🎯 🔳 🔳 🎯 🔳 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
@@ -214,6 +214,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 17 ; BX57 ; Riserva del cortile esterno: 2 unità di balestrieri e 1 di veterani; il DM la manda dove si apre la breccia (GS 3-4)
 @path Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel) ; BH54 AM48 AM44 BH44 BH42 BH31 BG25 BG22 BG21 ; #2c8c3c
 @path Approccio Mano Rossa (da SUD) ; BH80 BH75 ; #d62828
+@zone AE44-AE54 ; Rampa della cinta ovest: da +80 a +92 m, rampa di 16,5 m
+@zone CL44-CL54 ; Rampa della cinta est: da +80 a +92 m, rampa di 16,5 m
+@zone AS67-AV69 ; Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m
+@zone BV67-BY69 ; Rampa piegata della cinta sud, est: da +80 a +92 m, rampa di 16,5 m
+@zone AG67-AJ69 ; Rampa piegata della Torre Ovest: da +80 a +92 m, rampa di 16,5 m
+@zone CG67-CJ69 ; Rampa piegata della Torre Est: da +80 a +92 m, rampa di 16,5 m
 @zone BG41-BJ42 ; PORTA INTERNA: la porta del 372 con la targa; luce 6 m, muro 3 m, in cima alla scarpa di 20 m (cortile interno a +100), 90 pf
 @zone W21-AD28 ; Bastione Nord B1: 12 × 12 m, terrazza a +120 m, 30 nani + 1 balista
 @zone CM21-CT28 ; Bastione Nord B2: 12 × 12 m, terrazza a +120 m (la torre di espansione del 1372), 30 nani + 1 balista
@@ -235,9 +241,14 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone AB69-AF72 ; Piano della Torre Ovest
 @zone CK69-CO72 ; Piano della Torre Est
 @zone AN45-CC45 ; Scarpa di 20 m fra il cortile esterno (+80) e il cortile interno (+100)
-@zone AE41-CL42 ; Muro della Porta Interna, 10,5 m
-@zone BE39-BF40 ; Salita O
-@zone BK39-BL40 ; Salita E
+@zone AE41-CL42 ; Camminamento del muro della Porta Interna, 3 m, a 10,5 m, merlatura a sud
+@zone AB29-AD67 ; Camminamento della cinta ovest, 4,5 m, merlatura a ovest
+@zone CM29-CO67 ; Camminamento della cinta est, 4,5 m, merlatura a est
+@zone AG70-AV72 ; Camminamento della cinta sud, 4,5 m, merlatura a sud
+@zone BG70-BJ72 ; Camminamento sopra il cancello, merlatura a sud
+@zone BU70-CJ72 ; Camminamento della cinta sud, 4,5 m, merlatura a sud
+@zone AX40-BF40 ; Salita O: rampa lungo il muro, sale a est al camminamento
+@zone BK40-BS40 ; Salita E: rampa lungo il muro, sale a ovest al camminamento
 @mark 18 ; BH74 ; GORTHAK il Trifronte, sul ponte davanti al battente (BH-BI 74-75) (Boss)
 @mark 19 ; BG76 ; Troll dell'ariete, lato sinistro (BG-BH 76-77)
 @mark 20 ; BI76 ; Troll dell'ariete, lato destro (BI-BJ 76-77)
@@ -745,9 +756,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 12 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟥 🟥 🟥 🟥 🟥 🟥 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 13 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
 14 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🪜 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🪜 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-15 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-16 🟫 🟫 🟫 🔵 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔵 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫
-17 🟫 🟫 🟫 🪜 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🪜 🟫 🟫 🟫
+15 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫
+16 🟫 🟫 🟫 🔵 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔵 🔳 🔳 🔳 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫
+17 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫
 18 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
 19 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟥 🟥 🔵 🔵 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
 20 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🎯 🔳 🔳 🎯 🔳 🔳 🔳 🔳 🟥 🟥 🟥 🟥 🟥 🟥 🔳 🔳 🔳 🔳 🎯 🔳 🔳 🎯 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
@@ -776,8 +787,13 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
 @path Picchiata di Fauci (60→30 m di quota, round prec.), da sud ; AI26 T24 ; #1d6fd8
 @path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 M14 M1 ; #2c8c3c
+@zone E15-H17 ; Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m
+@zone AH15-AK17 ; Rampa piegata della cinta sud, est: da +80 a +92 m, rampa di 16,5 m
 @zone I14-R21 ; Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m
 @zone W14-AF21 ; Bastione G2, 15 m sul cortile esterno: 15 × 12 m
+@zone A18-H20 ; Camminamento della cinta sud, 4,5 m, merlatura a sud
+@zone AG18-AN20 ; Camminamento della cinta sud, 4,5 m, merlatura a sud
+@zone S18-V21 ; Camminamento sopra il cancello: piano del corpo di guardia a +95 m, unisce i bastioni G1 e G2, merlatura a sud; sotto, il passaggio del cancello sfondato
 @zone S18-V20 ; Sopra il cancello, 15 m sul cortile esterno: il cancello è sotto, sfondato
 @zone S22-V25 ; Relitto del ponte levatoio nel fossato (crollato il Giorno 2)
 @zone N18-AA19 ; Cono del soffio, 18 m: acido 16d4, Riflessi CD 29 dimezza
@@ -794,7 +810,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - **BORIN (S19, nel cono)** — A: al round 5 si mette davanti alla lancia (il soffio non si para col corpo: DM 2026-11-04, DEF-2 Scena 6) · B: spinge via il Re (For CD 25; entrambi +2 TS; 1d6 da caduta) · C: AdO col martello sulla picchiata (−4; se colpisce, Concentrazione o soffio perso)
 - **DARA (Torre Ovest, ~45 m FUORI MAPPA a ovest)** — il Tiro Impossibile: round 2 mira (+1), round 3 tiro in picchiata CD 25; freccia *Slaying Dragons*: Tempra CD 20 o morte, altrimenti 6d6+1
 - **HARBEK (AC16, sul Bastione G2, fuori dal cono)** — *Heal* preparato su Thorek · *Spell Immunity: Acido* round 1 · *Mass Cure Critical* round 4 · Invocazione a Moradin (Car CD 22: +4 sacro ai TS di tutti / fallita: −2)
-- **NALA (D16, ai piedi della scala ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 17 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
+- **NALA (D16, ai piedi della rampa ovest)** — round 1 *Immagine Silenziosa* (drago illusorio sul fianco: Volontà CD 17 o −2 att) · round 2 *Frantumare* sulla sella del cavaliere · round 3 Ispirare Coraggio +2
 
 ### 🌍 AMBIENTE
 | Elemento | Dove | Effetto |
@@ -804,7 +820,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Camminamento della cinta +12 m | A-H e AG-AN, righe 18-20 (largo 4,5 m) | collega i bastioni alle torri, fuori mappa |
 | Merlature 🧱 | riga 21 | copertura 3/4 SOLO vs attacchi dal basso — inutili contro il cono |
 | Cono del soffio 🟥 | M-AB, righe 11-21 (vertice fra T e U, riga 22) | vedi meccanica sopra |
-| Scale 🪜 | M14 e AB14 (bastioni), D17 e AK17 (camminamento) | discesa al cortile esterno (−15 m dai bastioni, −12 m dal camminamento) in 1 round |
+| Scale 🪜 | M14 e AB14 (bastioni), E15-H17 e AH15-AK17 (camminamento) | dai bastioni al cortile esterno (−15 m) in 1 round; dal camminamento (−12 m) per le rampe piegate E15-H17 e AH15-AK17, 16,5 m: 3 round (2 col doppio movimento) |
 | Fossato 🟦 e relitto del ponte 🪵 | righe 22-25; relitto S-V | Fauci (Enorme, 3 × 3 q, S-U 23-25) si libra 15 m sopra il fossato |
 
 ### ⚔️ TATTICHE (Fauci di Palude)

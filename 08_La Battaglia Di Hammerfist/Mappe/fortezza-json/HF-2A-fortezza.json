@@ -318,22 +318,22 @@
   {
    "type": "🪜",
    "rect": [
-    84.0,
-    57.0,
-    3.0,
-    3.0
+    73.5,
+    58.5,
+    13.5,
+    1.5
    ],
-   "label": "Scala interna ovest del muro del 372: dal cortile interno al camminamento (+110,5 m)"
+   "label": "Scala interna ovest: rampa di 13,5 m lungo il muro, dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
   },
   {
    "type": "🪜",
    "rect": [
     93.0,
-    57.0,
-    3.0,
-    3.0
+    58.5,
+    13.5,
+    1.5
    ],
-   "label": "Scala interna est del muro del 372: dal cortile interno al camminamento (+110,5 m)"
+   "label": "Scala interna est: rampa di 13,5 m lungo il muro, dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
   },
   {
    "type": "🚪",
@@ -608,45 +608,63 @@
   },
   {
    "type": "🪜",
-   "at": [
+   "rect": [
     45.0,
-    64.5
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    133.5,
-    64.5
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    48.0,
-    100.5
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    130.5,
-    100.5
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
     64.5,
-    102.0
-   ]
+    1.5,
+    16.5
+   ],
+   "label": "Rampa della cinta ovest: da +80 a +92 m, rampa di 16,5 m"
   },
   {
    "type": "🪜",
-   "at": [
-    114.0,
-    102.0
-   ]
+   "rect": [
+    133.5,
+    64.5,
+    1.5,
+    16.5
+   ],
+   "label": "Rampa della cinta est: da +80 a +92 m, rampa di 16,5 m"
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    48.0,
+    99.0,
+    6.0,
+    4.5
+   ],
+   "label": "Rampa piegata della Torre Ovest: da +80 a +92 m, rampa di 16,5 m"
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    126.0,
+    99.0,
+    6.0,
+    4.5
+   ],
+   "label": "Rampa piegata della Torre Est: da +80 a +92 m, rampa di 16,5 m"
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    66.0,
+    99.0,
+    6.0,
+    4.5
+   ],
+   "label": "Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m"
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    109.5,
+    99.0,
+    6.0,
+    4.5
+   ],
+   "label": "Rampa piegata della cinta sud, est: da +80 a +92 m, rampa di 16,5 m"
   },
   {
    "type": "🪜",

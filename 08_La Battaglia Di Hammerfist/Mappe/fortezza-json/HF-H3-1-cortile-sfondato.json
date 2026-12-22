@@ -291,22 +291,22 @@
   {
    "type": "🪜",
    "rect": [
-    48.0,
-    31.5,
-    3.0,
-    3.0
+    37.5,
+    33.0,
+    13.5,
+    1.5
    ],
-   "label": "Scala interna ovest: dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
+   "label": "Scala interna ovest: rampa di 13,5 m lungo il muro, dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
   },
   {
    "type": "🪜",
    "rect": [
     57.0,
-    31.5,
-    3.0,
-    3.0
+    33.0,
+    13.5,
+    1.5
    ],
-   "label": "Scala interna est: dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
+   "label": "Scala interna est: rampa di 13,5 m lungo il muro, dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
   },
   {
    "type": "💀",
@@ -618,17 +618,23 @@
   },
   {
    "type": "🪜",
-   "at": [
+   "rect": [
     9.0,
-    39.0
-   ]
+    39.0,
+    1.5,
+    15.0
+   ],
+   "label": "Rampa della cinta ovest: da +80 a +92 m, rampa di 16,5 m"
   },
   {
    "type": "🪜",
-   "at": [
+   "rect": [
     97.5,
-    39.0
-   ]
+    39.0,
+    1.5,
+    15.0
+   ],
+   "label": "Rampa della cinta est: da +80 a +92 m, rampa di 16,5 m"
   },
   {
    "type": "🎯",
