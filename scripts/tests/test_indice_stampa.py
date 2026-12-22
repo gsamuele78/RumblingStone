@@ -131,26 +131,35 @@ class TestIndiceStampa(unittest.TestCase):
 
     def test_sezione_con_rimandi_dichiarati_fuori_dal_volume(self):
         e = _converti("=== Il Ritorno\n(§8)", direttive={ix.norma("Il Ritorno"): ix.Direttiva(rimandi=2)})
-        assert _ultima(e) == "(sezione 8)"
+        assert _ultima(e) == "(sez.~8)"
         assert e.senza_pagina
 
     def test_riga_di_tabella_qualificata_dal_master(self):
         e = _converti('#tabella(2,\n  [cap. II],\n  [Hella (§9)],\n  [«Altrove»],\n  [gli occhi (§8)],\n)')
         righe = e.typ.rstrip("\n").split("\n")
         assert "#rs-p((" in righe[-4]          # in tabella la forma breve
-        assert righe[-2] == "  [gli occhi (sezione 8)],"
+        assert righe[-2] == "  [gli occhi (sez.~8)],"
+
+    def test_il_titolo_si_aggiunge_solo_la_prima_volta_e_se_porta_altrove(self):
+        typ = ('#capitolo-aperto("I · Uno", none)\n== §1 — GLI XORN\nleggi il §1 oggi.\n'
+               '#capitolo-aperto("II · Due", none)\nleggi il §1 oggi.\ne al §1 domani.\n')
+        e = ix.applica_a(typ, {"I · Uno": ix.Capitolo("I · Uno", master=1)})
+        righe = [r for r in e.typ.split("\n") if "leggi" in r or "domani" in r]
+        assert "«" not in righe[0] and "#rs-p((" in righe[0]      # stesso capitolo
+        assert "«Gli " in righe[1]                               # altrove, prima volta
+        assert righe[2].startswith("e a #rs-p((")                  # già detto
 
     def test_in_tabella_il_rimando_e_solo_p_n(self):
         e = _converti("#tabella(2,\n  [provano a fermarlo → §9, poi §8 B],\n  [vedi il §2 «Ingresso»],\n)")
         righe = e.typ.rstrip("\n").split("\n")
         assert "#rs-p((" in righe[-3] and "«" not in righe[-3] and "vedi" not in righe[-3]
-        assert "punto B" in righe[-3]
+        assert "));~B" in righe[-3]
         assert "#rs-pag" in righe[-2]          # il titolo c'è già: resta la forma piena
 
     def test_documento_esterno_senza_pagina(self):
         e = _converti("vale l'ADR-0014 §2, il mostro")
-        assert _ultima(e) == "vale l'ADR-0014 sezione 2, il mostro"
-        assert _riga("la scheda dei Bracieri, al §9") == "la scheda dei Bracieri, alla sezione 9"
+        assert _ultima(e) == "vale l'ADR-0014 sez.~2, il mostro"
+        assert _riga("la scheda dei Bracieri, al §9") == "la scheda dei Bracieri, alla sez.~9"
 
     def test_sottosezione_senza_titolo_ripiega_sulla_madre(self):
         e = _converti("(§8b)")
@@ -211,7 +220,7 @@ class TestIndiceStampa(unittest.TestCase):
 
     def test_un_file_del_repo_resta_senza_pagina(self):
         e = _converti('vedi (#raw("ARC08-11") §9)')
-        assert _ultima(e) == 'vedi (#raw("ARC08-11") sezione 9)'
+        assert _ultima(e) == 'vedi (#raw("ARC08-11") sez.~9)'
 
     def test_un_titolo_con_le_virgolette_non_le_raddoppia(self):
         typ = '== §9 — «La Forgia ricorda»\n\nvedi §9 e basta\n'
@@ -336,7 +345,8 @@ class TestDiChiEIlRimando(unittest.TestCase):
 
     def test_il_rimando_usa_il_titolo_che_sta_in_pagina(self):
         typ = ('#capitolo-aperto("I · Uno", none)\n== §1 — HIGHLIGHT PER PG\n'
-               '== §2 — GLI XORN DELLA FORESTA\nleggi §1 e poi §2.\n')
+               '== §2 — GLI XORN DELLA FORESTA\n'
+               '#capitolo-aperto("II · Due", none)\nleggi il §1 e poi vedi §2.\n')
         capitoli = {"I · Uno": ix.Capitolo("I · Uno", master=1, direttive={
             ix.norma("§1 — HIGHLIGHT PER PG"): ix.Direttiva(breve="Il momento di ogni PG"),
             ix.norma("§2 — GLI XORN DELLA FORESTA"): ix.Direttiva(breve="Gli Xorn")})}

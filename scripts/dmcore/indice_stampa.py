@@ -26,7 +26,10 @@ Un rimando si risolve nel capitolo che lo contiene (anche se numera le sezioni
 senza «§»), poi nel suo master, poi nell'unico master che ha quella sezione. Se
 i master sono due o più l'esportazione si ferma. Se il rimando punta a un
 documento fuori dal volume (ADR, scheda, master non stampato) esce
-«sezione N», senza pagina: un numero non si inventa.
+«sez. N», senza pagina: un numero non si inventa.
+
+Il titolo accompagna il numero di pagina solo se il rimando porta a un altro
+capitolo che non l'ha ancora nominato, e mai in tabella: altrove è «p. N».
 """
 from __future__ import annotations
 
@@ -241,6 +244,7 @@ class Esito:
     senza_pagina: list = field(default_factory=list)  # (capitolo, riga)
     ripieghi: dict = field(default_factory=dict)      # chiave chiesta → usata
     ambigui: list = field(default_factory=list)       # (capitolo, chiave, candidati)
+    titolati: set = field(default_factory=set)        # (capitolo, id) col titolo già dato
 
 
 _CHIAVE = (r"(?:MAPPE\b|\d+(?:[a-z](?![a-z]))?(?:-\d+[a-z]?(?![a-z]))?(?:-(?:bis|ter))?(?:\.\d+)?"
@@ -255,7 +259,7 @@ _PREPOSIZIONI = {
     "dal": "da", "dallo": "da", "dalla": "da", "dall’": "da",
     "sul": "su", "sulla": "su", "col": "con", "il": "", "lo": "", "la": "", "l’": "",
 }
-# davanti a «sezione N», dove non c'è un titolo fra virgolette
+# davanti a «sez. N», dove non c'è un titolo fra virgolette
 _FEMMINILI = {
     "del": "della", "al": "alla", "nel": "nella", "dal": "dalla", "sul": "sulla",
     "il": "la", "lo": "la", "col": "con la",
@@ -395,6 +399,8 @@ class _Volume:
 
 
 def _conta(esito: Esito, forma: str, quanti: int) -> None:
+    if not quanti:
+        return
     esito.forme[forma] = esito.forme.get(forma, 0) + quanti
 
 
@@ -403,6 +409,8 @@ def _lista(ids) -> str:
 
 
 _ELENCO = re.compile(r"(?:\s|,|\+|→|\be\b|\\?\((?:[^()]|\([^()]*\))*?\\?\)|#strong\[|#emph\[|\])*")
+# qui «p. 34» aprirebbe la frase in minuscolo
+_INIZIO_FRASE = re.compile(r"(?:^\s*\[?|[.!?]\s+)(?:#strong\[|#emph\[|\s)*$")
 # «§10 del supplemento»: il documento è scritto dopo il rimando
 _DOPO = re.compile(r"^\s+del(?:lo|la)?\s+(?:\#(?:strong|emph)\[)?(supplemento)\b")
 
@@ -441,7 +449,7 @@ def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str 
         prep = _PREP.search(testa)
 
         if esterno or not all(ancore):
-            parola = "sezione " if len(chiavi) == 1 else "sezioni "
+            parola = "sez.~" if len(chiavi) == 1 else "sezz.~"
             nuovo = parola + " e ".join(chiavi)
             if prep:
                 p = prep.group(1)
@@ -461,6 +469,8 @@ def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str 
             coda, dopo = c.group(1).strip(), dopo[c.end():]
         elif c := re.match(r"\s+([A-D])(?=[.,;)\]]|$)", dopo):
             coda, dopo = f"punto {c.group(1)}", dopo[c.end():]
+        # «p. 234 B»: nella forma breve la lettera sta accanto al numero
+        breve = f"~{coda[6:]}" if coda.startswith("punto ") else f", {coda}" if coda else ""
 
         if _in_stringa(prima):
             nuovo = " e ".join(f"«{t}»" for t in titoli)
@@ -477,7 +487,7 @@ def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str 
                 if prep.group(1)[:1].isupper():
                     p = p[:1].upper() + p[1:]
                 testa = testa[:prep.start()] + (p + " " if p else "")
-            nuovo = f"#rs-p{_lista(ids)};" + (f", {coda}" if coda else "")
+            nuovo = f"#rs-p{_lista(ids)};" + breve
             coda = ""
             _conta(esito, "in tabella, p. N", len(ids))
         elif _in_parentesi(prima):
@@ -492,8 +502,16 @@ def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str 
             dopo = q.group(2) + f", #rs-pag{_lista(ids)};" + dopo[q.end():]
             _conta(esito, "titolo già scritto", len(ids))
         else:
+            # il titolo si aggiunge quando porta altrove e il capitolo non l'ha
+            # ancora dato; se no il testo si allunga senza dire di più (nel
+            # volume d'arco, pagine in più). In testa alla frase resta: «p. 34»
+            # la aprirebbe in minuscolo
+            solo_pagina = [not _INIZIO_FRASE.search(testa[:prep.start()] if prep else testa)
+                           and (a.cap == qui or (qui, a.ident) in esito.titolati) for a in ancore]
             if prep:
                 p = _PREPOSIZIONI[prep.group(1).lower()]
+                if all(solo_pagina) and p in ("in", "su"):
+                    p = "a"
                 if prep.group(1)[:1].isupper():
                     p = p[:1].upper() + p[1:]
                 testa = testa[:prep.start()] + (p + " " if p else "")
@@ -506,11 +524,14 @@ def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str 
                     nuovo = nuovo.lstrip(", ")
                     testa += ", "
             else:
-                pezzi = [f"«{t}»" + (f", {coda}" if coda else "") + f", #rs-pag{_lista([i])};"
-                         for t, i in zip(titoli, ids)]
+                pezzi = [f"#rs-p{_lista([i])};" + breve if solo else
+                         f"«{t}»" + (f", {coda}" if coda else "") + f", #rs-pag{_lista([i])};"
+                         for t, i, solo in zip(titoli, ids, solo_pagina)]
                 nuovo = " e ".join(pezzi)
                 coda = ""
-                _conta(esito, "titolo, pagina", len(ids))
+                _conta(esito, "titolo, pagina", solo_pagina.count(False))
+                _conta(esito, "stesso capitolo o già detto, p. N", solo_pagina.count(True))
+                esito.titolati.update((qui, i) for i in ids)
         if coda:
             nuovo += " " + coda
         riga = testa + aperture + nuovo + dopo
