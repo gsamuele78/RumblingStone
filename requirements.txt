@@ -70,7 +70,8 @@ pdfimpose==2.10.0
 
 # ── il manifest dei tool (R-302, ADR-0192) ───────────────────────────────
 # tools_manifest.py valida scripts/tools.manifest.json contro lo schema con
-# jsonschema (Draft 7), al posto di un validatore scritto a mano. Porta attrs,
+# jsonschema (Draft 7), e validate_skills.py il frontmatter delle skill contro lo
+# schema pubblicato (Draft 2020-12, R-307), al posto di validatori a mano. Porta attrs,
 # jsonschema-specifications, referencing e rpds-py (compilata, una per piattaforma):
 # il bundle offline le scarica tutte, perché parte da questo file. Canale testing.
 jsonschema>=4.26.0

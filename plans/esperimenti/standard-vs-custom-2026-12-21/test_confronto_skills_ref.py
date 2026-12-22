@@ -40,6 +40,10 @@ class Confronto(unittest.TestCase):
         self.assertTrue(righe["minima"].nostro)
         self.assertFalse(righe["descrizione-oltre-1024"].nostro)
         self.assertTrue(righe["campo-sconosciuto"].nostro)
+        self.assertFalse(righe["compatibilita-vuota"].nostro)
+        self.assertFalse(righe["nome-accentato"].nostro)  # lo schema vuole ASCII
+        self.assertFalse(righe["nome-accentato"].blocca)  # ma avvisa soltanto
+        self.assertTrue(righe["descrizione-oltre-1024"].blocca)
 
     def test_la_differenza_e_fra_i_due_esiti_non_con_la_specifica(self):
         riga = conf.Riga("x", "r", spec=True, nostro=False, riferimento=False)
@@ -72,7 +76,7 @@ class SkillVere(unittest.TestCase):
             scrivi_skill(radice, "b", "---\nname: altro\ndescription: x\n---\n")
             vere = conf.skill_vere(lambda c: ["no"] if c.name == "a" else [], radice)
         testo = conf.rapporto([], vere, "0")
-        self.assertIn("Bocciate da `check_skills`: 1.", testo)
+        self.assertIn("Bloccate da `check_skills`: 1.", testo)
         self.assertIn("Bocciate da skills-ref: 1.", testo)
         self.assertIn("- `a`: no", testo)
 
@@ -86,6 +90,15 @@ class SkillVere(unittest.TestCase):
         self.assertIn("bocciate dal nostro: nessuna.", testo)
         self.assertIn("bocciate da skills-ref: `severa`.", testo)
         self.assertIn("| muta | r | non lo dice | valida | valida |", testo)
+
+    def test_il_rapporto_dice_che_cosa_blocca_e_che_cosa_avvisa(self):
+        righe = [conf.Riga("ferma", "r", False, False, False, blocca=True),
+                 conf.Riga("dice", "r", False, False, False)]
+        testo = conf.rapporto(righe, [], "0")
+        self.assertIn("| ferma | r | non valida | non valida (blocca) |", testo)
+        self.assertIn("| dice | r | non valida | non valida (avvisa) |", testo)
+        self.assertIn("blocca (1): `ferma`.", testo)
+        self.assertIn("avvisa soltanto (1): `dice`.", testo)
 
     def test_i_limiti_di_lunghezza_hanno_la_sonda_ai_due_lati(self):
         spec = {s.id: s.spec for s in conf.SONDE}
