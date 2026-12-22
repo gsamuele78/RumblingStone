@@ -2808,7 +2808,7 @@ SCALA: Ogni carattere ~ 5 metri
 
 #### **A) Vista dall'Alto (Top-Down View) Corretta**
 
-> ⚠️ **Schema superato nelle misure.** Il cancello è largo 6 m (non 10) e il ponte levatoio è 6 × 7,5 m (non 15 m): valgono `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`, tabella delle misure. Lo schema resta per la disposizione.
+> ⚠️ **Schema superato nelle misure.** Il cancello è largo 6 m (non 10) e il ponte levatoio è 6 × 7,5 m (non 15 m): valgono `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`, tabella delle misure. Lo schema resta per la disposizione. Dai bastioni sud G1 e G2 (+95) si scende al cortile per una scala chiusa nel bastione (27 m di gradini, 5 round) `[CANONE — DM 2026-12-22, card «discesa dai bastioni sud»]`.
 ```
 SCALA: Ogni quadrato (##) ~ 3x3 metri
                  

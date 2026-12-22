@@ -127,20 +127,8 @@
     28.5
    ]
   },
-  {
-   "type": "🪜",
-   "at": [
-    18.0,
-    19.5
-   ]
-  },
-  {
-   "type": "🪜",
-   "at": [
-    40.5,
-    19.5
-   ]
-  },
+  {"type": "🪜", "at": [18.0, 19.5], "label": "Scala chiusa nel bastione G1: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro"},
+  {"type": "🪜", "at": [40.5, 19.5], "label": "Scala chiusa nel bastione G2: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro"},
   {
    "type": "🪜",
    "rect": [

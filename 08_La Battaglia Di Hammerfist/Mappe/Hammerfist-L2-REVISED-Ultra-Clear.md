@@ -214,6 +214,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 17 ; BX57 ; Riserva del cortile esterno: 2 unità di balestrieri e 1 di veterani; il DM la manda dove si apre la breccia (GS 3-4)
 @path Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel) ; BH54 AM48 AM44 BH44 BH42 BH31 BG25 BG22 BG21 ; #2c8c3c
 @path Approccio Mano Rossa (da SUD) ; BH80 BH75 ; #d62828
+@zone BA66-BA66 ; Scala chiusa nel bastione G1: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
+@zone BP66-BP66 ; Scala chiusa nel bastione G2: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
 @zone AT70-AV72 ; Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
 @zone BU70-BW72 ; Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
 @zone AB72-AB72 ; Scala a chiocciola interna della Torre Ovest: da +80 a +100 m, 36 m di gradini, 6 round in discesa (3 col doppio movimento), 12 in salita
@@ -791,6 +793,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
 @path Picchiata di Fauci (60→30 m di quota, round prec.), da sud ; AI26 T24 ; #1d6fd8
 @path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 M14 M1 ; #2c8c3c
+@zone M14-M14 ; Scala chiusa nel bastione G1: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
+@zone AB14-AB14 ; Scala chiusa nel bastione G2: 15 m, 27 m di gradini, 5 round (3 col doppio movimento); dentro non si è sotto tiro
 @zone F18-H20 ; Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
 @zone AG18-AI20 ; Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
 @zone E15-H17 ; Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m
@@ -826,7 +830,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Camminamento della cinta +12 m | A-H e AG-AN, righe 18-20 (largo 4,5 m) | collega i bastioni alle torri, fuori mappa |
 | Merlature 🧱 | riga 21 | copertura (+4 CA, +2 ai TS su Riflessi) SOLO vs attacchi dal basso — inutili contro il cono |
 | Cono del soffio | 18 m, M-AB righe 11-22 in pianta (vertice fra T e U sul bordo nord del drago) | disegnato dalla riga «@zone Cono del soffio»; vedi meccanica sopra |
-| Scale 🪜 | M14 e AB14 (bastioni), E15-H17 e AH15-AK17 (camminamento) | dai bastioni al cortile esterno (−15 m) in 1 round; dal camminamento (−12 m) per le rampe piegate E15-H17 e AH15-AK17, 16,5 m: 3 round (2 col doppio movimento) |
+| Scale 🪜 | M14 e AB14 (bastioni), E15-H17 e AH15-AK17 (camminamento) | dai bastioni al cortile esterno (−15 m) per la scala chiusa nel bastione, 27 m di gradini: **5 round** (3 col doppio movimento), circa 5 col Re in barella; dentro non si è sotto tiro né nel cono `[CANONE — DM 2026-12-22, card «discesa dai bastioni sud»]`; dal camminamento (−12 m) per le rampe piegate E15-H17 e AH15-AK17, 16,5 m: 3 round (2 col doppio movimento) |
 | Fossato 🟦 e relitto del ponte 🪵 | righe 22-25; relitto S-V | Fauci (Enorme, 3 × 3 q, S-U 23-25) si libra 15 m sopra il fossato |
 
 ### ⚔️ TATTICHE (Fauci di Palude)
@@ -839,7 +843,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 |---|---|---|---|
 | A — Picchiata | com'è disegnata | — | opzioni PNG round 1-3 |
 | B — Soffio | round 4 | nel cono resta acido (terreno difficile); 6-8 guardie a terra | Re −80 PF circa, Cos ridotta |
-| C — Conseguenze | round 5-6 | evacuazione: scala di G1 (M14), poi 45 m di cortile esterno fino alla Porta Interna, il cortile interno e la statua; morale nanico −4 per 24h | trigger Ritirata Disperata → `Hammerfist-L3-REVISED-Ultra-Clear.md` MAPPA H3-1 |
+| C — Conseguenze | round 5-6 | evacuazione: scala chiusa di G1 (M14, circa 5 round con la barella), poi 45 m di cortile esterno fino alla Porta Interna, il cortile interno e la statua; morale nanico −4 per 24h | trigger Ritirata Disperata → `Hammerfist-L3-REVISED-Ultra-Clear.md` MAPPA H3-1 |
 | C′ — Re morto | se Thorek muore | crollo morale totale | resa immediata — vedi `../ARC08-10-ESITI-E-CONTINGENZE.md` PRIMA di permetterlo |
 
 ---

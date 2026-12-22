@@ -2740,12 +2740,14 @@ all'incrocio (Scena 8, «Chi sono i dieci»).
 > combattere, e guardano lui. Che fate?*
 
 **Dopo la lancia**, round 6 e 7 della sequenza: il drago risale, o atterra su
-un bastione se ha preso più di 50 danni. Il Re va portato giù: la scala di
-G1 (M14), poi 45 m di cortile esterno fino alla Porta Interna, la scala
-della scarpa (30 m) e il cortile interno fino alla statua. **Due
-portatori**, a metà velocità: sono 110-120 m, a 6 m a round col doppio
-movimento circa **20 round di griglia**, che stanno dentro i round 3 e 4 di
-battaglia. Sono anche 20 round di acido (Scena 6, «Il conto del Re»): chi
+un bastione se ha preso più di 50 danni. Il Re va portato giù: la scala
+chiusa di G1 (M14, 27 m di gradini, circa 5 round con la barella)
+`[CANONE — DM 2026-12-22, card «discesa dai bastioni sud»]`, poi 45 m di
+cortile esterno fino alla Porta Interna, la scala della scarpa (30 m, a
+gradini rotti: costa come 60) e il cortile interno fino alla statua. **Due
+portatori**, a metà velocità: sono circa 155 m di cammino, a 6 m a round col
+doppio movimento circa **26 round di griglia**, che stanno dentro i round 3 e
+4 di battaglia. Sono anche 26 round di acido (Scena 6, «Il conto del Re»): chi
 lo cura lungo la strada lo dice al DM round per round. Si torna al libretto: round 3 e 4 del Giorno 3.
 
 <!-- storico -->
