@@ -281,8 +281,10 @@ def pcgen_della_scheda(pcgen: "dict | None", livelli: "dict[str, int]") -> "dict
     """L'export vale solo se i suoi livelli di classe sono quelli della scheda: se no è un'altra build."""
     if not pcgen or not pcgen.get("classi"):
         return None
-    if any(livelli.get(c) != n for c, n in pcgen["classi"].items()):
-        return None
+    # R-322 revisione: le classi coincidono nei due versi: una classe in più da una parte è un'altra build
+    for c in set(pcgen["classi"]) | {k for k, v in livelli.items() if v}:
+        if livelli.get(c, 0) != pcgen["classi"].get(c, 0):
+            return None
     return pcgen
 
 
@@ -302,18 +304,19 @@ def giudica_pcgen(prerequisito: str, pcgen: dict, livelli: "dict[str, int]") -> 
     m = re.fullmatch(r"PRECLASS:1,(.+)", t)
     if m:
         ammessi = [x.split("=") for x in m.group(1).split(",")]
-        if not all(len(x) == 2 and x[1].isdigit() for x in ammessi):
-            return None
+        if not all(len(x) == 2 and x[1].isdigit() and re.fullmatch(r"[A-Za-z][A-Za-z ]*", x[0])
+                   for x in ammessi):
+            return None                              # jolly («Classe%»), SPELLCASTER(.Arcane): non si leggono
         ha = {c.lower(): livelli.get(c.lower(), 0) for c, _ in ammessi}
         ok = any(ha[c.lower()] >= int(n) for c, n in ammessi)
         return ok, "livelli " + ", ".join(f"{c} {v}" for c, v in ha.items())
     m = re.fullmatch(r"PREDEITY:1,(.+)", t)
     if m:
-        if not pcgen or not pcgen.get("divinita"):
+        ha = _dato(pcgen.get("divinita")) if pcgen else None
+        if ha is None:
             return None
-        ammesse = {x.strip().lower() for x in m.group(1).split(",")}
-        ha = pcgen["divinita"]
-        return ha.lower() in ammesse, "divinità " + ha
+        ammesse = {_norma(x) for x in m.group(1).split(",")}
+        return _norma(ha) in ammesse, "divinità " + ha
     if t.startswith("PREMULT:"):
         esito = _premult(t, pcgen)
         if esito is None:
@@ -365,6 +368,19 @@ def _premult(termine: str, pcgen: "dict | None") -> "bool | None":
     return sum(1 for e in esiti if e) >= int(m.group(1))
 
 
+def _dato(x: "str | None") -> "str | None":
+    """Un dato del .pcg, o None se è assente («None» o vuoto)."""
+    if x is None or not x.strip() or x.strip().lower() == "none":
+        return None
+    return x.strip()
+
+
+def _norma(nome: str) -> str:
+    """Un nome per il confronto: minuscole, senza l'articolo iniziale («The North» è «North»)."""
+    n = nome.strip().lower()
+    return n[4:] if n.startswith("the ") else n
+
+
 def _premult_voce(voce: str, pcgen: dict) -> "bool | None":
     v = voce.strip()
     if v.startswith("[") and v.endswith("]"):
@@ -373,10 +389,20 @@ def _premult_voce(voce: str, pcgen: dict) -> "bool | None":
         return _premult(v, pcgen)
     m = re.fullmatch(r"PRERACE:1,(.+)", v)
     if m:
-        return bool(pcgen.get("razza")) and pcgen["razza"].lower() == m.group(1).strip().lower()
+        nomi = [x.strip() for x in m.group(1).split(",")]
+        if any("%" in x or "(" in x for x in nomi):
+            return None                              # jolly e sottotipi nella richiesta: non si leggono
+        razza = _dato(pcgen.get("razza"))
+        if razza is None:
+            return None
+        base = re.sub(r"\s*\(.*\)\s*$", "", razza)   # «Dwarf (Shield)» è un Dwarf
+        return any(_norma(n) in {_norma(razza), _norma(base)} for n in nomi)
     m = re.fullmatch(r"PREREGION:(.+)", v)
     if m:
-        return bool(pcgen.get("regione")) and pcgen["regione"].lower() == m.group(1).strip().lower()
+        regione = _dato(pcgen.get("regione"))
+        if regione is None or "%" in m.group(1):
+            return None
+        return _norma(regione) == _norma(m.group(1))
     return None
 
 
@@ -579,16 +605,6 @@ def verifica(f: dict) -> "tuple[list[dict], list[dict]]":
             # i gradi e i prerequisiti PCGen si leggono dal .pcg che la scheda cita (R-322)
             if v["regola"] == "gradi" and giudica_gradi(v["atteso"], pcgen):
                 continue
-            if v["regola"] == "altro" and pcgen:
-                esito = giudica_pcgen(str(v["atteso"]), pcgen, f["livelli"])
-                if esito is not None:
-                    if esito[0]:
-                        continue
-                    viol.append({"file": f["file"], "riga": f["riga"], "talento": en,
-                                 "talento_it": T.italiano(sis, en), **v, "regola": "pcgen",
-                                 "ha": esito[1], "testo": f"{v['atteso']} (ha: {esito[1]})",
-                                 "fonte": r["fonte"]})
-                    continue
             voce = {"file": f["file"], "riga": f["riga"], "talento": en,
                     "talento_it": T.italiano(sis, en), **v, "fonte": r["fonte"]}
             ignote = f.get("classi_ignote") or []
@@ -601,6 +617,14 @@ def verifica(f: dict) -> "tuple[list[dict], list[dict]]":
                 # PCGen e la tabella del manuale non danno gli stessi prerequisiti (ADR-0124 §6)
                 nv.append({**voce, "nota": "le due fonti del manuale divergono su questo talento: rileggere sul libro"})
                 continue
+            if v["regola"] == "altro" and pcgen and f.get("livelli") and not senza_classe:
+                esito = giudica_pcgen(str(v["atteso"]), pcgen, f["livelli"])
+                if esito is not None:
+                    if esito[0]:
+                        continue
+                    viol.append({**voce, "regola": "pcgen", "ha": esito[1],
+                                 "testo": f"{v['atteso']} (ha: {esito[1]})"})
+                    continue
             if v["regola"] == "altro" and f.get("fisici"):
                 esito = giudica_altro(str(v["atteso"]), f["fisici"])
                 if esito is not None:

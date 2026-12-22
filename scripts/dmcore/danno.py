@@ -111,6 +111,8 @@ def tabella(sistema: str = "dnd35") -> dict:
 
 
 _BALISTA = re.compile(r"\b(?:balista|ballista)\b", re.I)
+#: le balliste di altri manuali o le varianti («leggera», a ripetizione): non sono la balista dell'SRD
+_BALISTA_VARIANTE = re.compile(r"leggera|light|ripetent|repeating|a mano|da mano|scorpio|doppia", re.I)
 
 
 def arma_di(nome: str, sistema: str = "dnd35") -> "dict | None":
@@ -120,7 +122,7 @@ def arma_di(nome: str, sistema: str = "dnd35") -> "dict | None":
         return t["nomi"][m.group(1).lower()]
     # R-322, lotto 5: la balista è la «Ballista» della tabella delle macchine d'assedio (SRD 3.5, Siege Engines),
     # che non è nella tabella delle armi: 3d8, critico 19-20 (×2), gittata 120 piedi, con la mano del lanciatore
-    if _BALISTA.search(nome):
+    if _BALISTA.search(nome) and not _BALISTA_VARIANTE.search(nome):
         return _balista_d_assedio(sistema)
     return None
 
@@ -336,6 +338,11 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
             continue
         # dado
         atteso = dado_per_taglia(arma["dado"], passi, sistema)
+        if atteso is None and passi:
+            # la taglia cambia il dado ma la tabella non ha il passo: non è né un conto né un'assenza
+            nv.append({"campo": "danno", "nota": f"«{chi}»: {arma['nome']} {arma['dado']} per taglia, "
+                       f"{passi:+d} passi: il passo di dado non è nella tabella"})
+            continue
         if atteso and a.dado != atteso:
             scarti.append({"parentesi": a.testo, "campo": "danno.dado", "scritto": a.dado, "atteso": atteso,
                            "nota": f"«{chi}»: {arma['nome']} {arma['dado']} per taglia Media"
