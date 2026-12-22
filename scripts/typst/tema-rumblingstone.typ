@@ -422,6 +422,11 @@
   let modo = VARIANTE.fregio
   let testo = if modo == "piede-a" or (modo == "piede-b" and not destra) { d.capitolo }
               else if d.sotto != "" { d.sotto } else { d.capitolo }
+  // il numero del capitolo è già in testa alla linguetta, e il § è un numero
+  // da redazione: nella bandella resta il nome (Jfs 22/12)
+  if modo in _PIEDE {
+    testo = testo.replace(_fregio-romano, "").replace(regex("^§\s*[0-9]+[a-z]?(-[a-z]+)?\s*[—–·.\-]*\s*"), "")
+  }
   let badge = if modo in _PIEDE { none } else {
     box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
       #text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#pag]]
