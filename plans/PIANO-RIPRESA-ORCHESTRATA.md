@@ -2270,6 +2270,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] f. la guida per rifare la pipeline in locale esiste e un lettore a freddo la segue fino a una mappa · `non verificabile: la prova la fa un lettore a freddo dopo la guida`
     - [ ] g. nessuna mappa dipinta e nessuna immagine esce dal repo senza `PROVENIENZA.txt` e senza il gate d'uscita di `rumblingstone-edizione` · `non verificabile: il gate lo passa chi consegna, con l'ok di Jfs`
 
+- [ ] **R-288** Pipeline ibride per impaginazione e mappe: le prove che riducono la distanza dagli AP Paizo e Wizards
+  - Padre: B · Canale: unstable · Resp: `impaginatore` con `cartografo` e `autore-documenti` · Dip: — · Dal: 2026-12-18 · Fonte: Jfs 18/12 06:29 («la community usa pipeline ibride per il layout e per le mappe: ha senso provarle?») e card risolte il 18/12 09:07-09:08 · Budget: 40 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: continuo
+  - Chiusura: ogni prova scelta da Jfs ha il suo esito misurato in `plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`: P1 embedding visivi (esito: scartata, 11 su 20 contro soglia 16), P2 varianti di struttura su un capitolo (S3 oggi 0% contro 54%, dopo il cieco di R-169 e d'accordo con R-225), P3 confronto coi modelli Typst della community, P4 hero map con ControlNet e gate di fedeltà dei muri. Una prova resta nel repo solo se batte main oltre lo spread e passa il voto cieco di Jfs.
+  - Misura: `python3 scripts/misura_distanza_pagine.py --volume --manifest "07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/ARC07-NOTTE-E-ALBA-BOOKLET.manifest.json"` dà la partenza del 18/12 (S3 0%, S1 2/8, S4 0/4); per P4 la fedeltà dei muri (IoU) e il voto cieco, da scrivere.
+  - Criteri:
+    - [x] P1 provata sulle 20 coppie e scartata con l'esito scritto · `grep -q "Esito di P1" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
+    - [ ] P2: le varianti di un capitolo alzano S3 oltre lo spread con 0 schede spezzate · `non verificabile: parte dopo il voto cieco di Jfs sul fascicolo di R-169`
+    - [x] P3: il confronto coi modelli Typst ha le licenze lette alla fonte e l'esito scritto · `grep -q "Esito di P3" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
+    - [x] P4: una hero map provata su Kaggle, con l'esito scritto (gate dei muri fallito, voto di Jfs del 18/12: preferisce la dipinta) · `grep -q "Esito di P4" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.

@@ -8,12 +8,6 @@
       "dal": "2026-11-14"
     },
     {
-      "numero": "0186",
-      "slug": "la-mappa-si-dipinge-dalla-pianta-e-la-griglia-si-disegna-dal-json",
-      "chi": "PR #943 (ramo claude/project-thread-v5fu6e)",
-      "dal": "2026-12-18"
-    },
-    {
       "numero": "0194",
       "slug": "il-collaudo-del-pathfinding-e-pesato",
       "chi": "PR #1041 (nodo R-331, thread del pathfinding)",
