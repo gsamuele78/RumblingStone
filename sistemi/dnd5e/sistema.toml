@@ -40,7 +40,7 @@ skill = []
 "stampa.etichette" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.condizioni" = { dati = ["sistemi/dnd5e/dati/condizioni.toml"], nota = "SRD 5.2.1, Rules Glossary: solo i nomi; prova R-298" }
 "regole.modelli" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
-"regole.trappole" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.trappole" = { non_supportato = "l'API dnd5eapi.co 2024 (SRD 5.2.1) non ha un endpoint delle trappole: nessuna fonte aperta da cui leggerle (R-321)" }
 "regole.veleni_malattie" = { dati = ["sistemi/dnd5e/dati/veleni_malattie.toml"], nota = "SRD 5.2.1 via dnd5eapi.co: 14 veleni (nome, via, prezzo, CD, tiro salvezza, danni); nessuna malattia nell'SRD; R-320 lotto 2" }
 "regole.ambienti" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.archetipi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }

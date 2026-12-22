@@ -6597,7 +6597,34 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** 16 test in `test_doctor_plugin.py` (guasto, sano, json, hook ostili); gate locale senza rossi.
 - **Questioni aperte:** il doctor esegue il codice dei plugin senza isolarlo (nessun timeout, nessun rilevamento di scritture: serve un sottoprocesso); la prova del contenuto da REST con R-237; i piloti di R-236.
 
-### MS-0538 · 2026-12-22 · R-316, una suite di contratto per ogni plugin
+### MS-0538 · 2026-12-21 · R-321: i limiti dei dati di 5e e PF2e scritti dove si leggono
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-321
+- **Temi:** r-321 licenza archives of nethys paizo community use policy ogl trappole dnd5e penalita armatura pf2e
+- **Origine:** Jfs, 21/12 20:16 (cmsg_019sykApdKEBBe8D8NJyiFEGHtPfKGb452J3msDBH8SDou): i problemi trovati nei lotti vanno in una PR nuova coordinata col thread padre, con un nodo nuovo se serve. Numero provvisorio, si rinumera al merge.
+- **Testo:** `LICENSES.md` ha la voce di Archives of Nethys, letta dalla pagina `Licenses.aspx` il 21/12/2026: marchi e diritti di Paizo sotto la Community Use Policy (vieta di farsi pagare; non pubblicato né approvato da Paizo) e il testo dell'OGL (intestato 1.0a, la Section 15 scrive «v 1.0»), nessuna riga ORC. La pagina ha una Section 15 di 866 righe: `OGL.txt` ne riporta le cinque voci dei libri da cui il repo legge (Archives of Nethys, Core Rulebook, Gamemastery Guide, GM Core, Player Core). I nomi d'avventura restano fuori (Product Identity). `regole.trappole` di `dnd5e` dice che l'API 2024 non ha un endpoint delle trappole.
+- **Decisioni:** Pathfinder 2e è la terza fonte OGC in `LICENSES.md`; il divieto di farsi pagare è dichiarato dall'Archives, la Community Use Policy non è stata letta su paizo.com; prima di far uscire dati PF2e dal repo va passato il gate di `rumblingstone-edizione`, ed è di Jfs. La penalità di armatura delle abilità di PF2e non è nell'indice (compare solo nelle tabelle degli oggetti): resta fuori dai dati e non verificata, da leggere sul Player Core.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k licenze_e_limiti`; suite intera nel corpo della PR.
+- **Questioni aperte:** il gate d'uscita sui dati PF2e; la penalità di armatura sul Player Core; la prova al tavolo.
+- **Trovato nel repo:** `LICENSES.md` · `sistemi/dnd5e/sistema.toml` · `docs/how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md`
+
+### MS-0539 · 2026-12-21 · R-319 seguito: il lettore conosce un passo di taglia
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-319
+- **Temi:** r-319 verifica scheda cambio di taglia armatura naturale passo di taglia myconid guardia avanzato
+- **Origine:** il limite (2) di MS-0535: il verificatore non conosceva il cambio di taglia e le due righe della guardia Myconid restavano non verificabili.
+- **Testo:** misura su `python3 scripts/verifica_scheda.py --json Bestiario` (129 schede): prima (main 926bd2d5) 0 violazioni e 87 non verificabili, dopo 0 e 86; sparisce il dado dello schianto di `myconid-guard-cr6.md`. `passo_di_taglia` in `scripts/dmcore/creature_base.py` dice se la scheda sta un passo sopra la base, da Medium a Colossal, e con quale incremento di armatura naturale: le taglie stanno in `creature.toml` (Medium→Large +2, Large→Huge +3, Huge→Gargantuan +4, Gargantuan→Colossal +5, uguali a Improving Monsters dell'SRD). `giudica` di `scripts/dmcore/danno.py` ha il parametro `passi_dalla_base`: il dado dell'attacco naturale della base si scala con `dado_per_taglia`. In `verifica_scheda.py` la CA naturale attesa è base più incremento anche quando la fonte scrive «avanzato»: prima `_ARCHETIPO` lo scambiava per un modello e il controllo saltava.
+- **Decisioni:** il lettore giudica solo un passo in su; il resto resta non verificabile e dichiarato. Il cambio di taglia non tocca schede.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_danno_naturale.py -k AvanzataDiUnaTaglia` (4 prove); con `test_creatura_base.py` 80 prove passano.
+- **Limiti dichiarati:** (1) due o più passi e un passo in giù restano non verificabili. (2) Falso rosso possibile: una scheda un passo sopra la base con un bonus extra di CA naturale non dichiarato con `_VARIANTE_NATURALE`. (3) Falso verde minore se un modello cambia la taglia. (4) Mancano le prove per Large→Huge e per Attacco naturale migliorato insieme al dado scalato. (5) La guardia Myconid non si ricalibra: nessun modulo la usa e la fonte è un archivio di sola lettura.
+- **Questioni aperte:** nessuna per Jfs.
+- **Trovato nel repo:** `scripts/dmcore/creature_base.py` · `scripts/dmcore/danno.py` · `scripts/verifica_scheda.py` · `scripts/tests/test_danno_naturale.py` · `scripts/tests/test_creatura_base.py` · `Bestiario/mostri/myconid-guard-cr6.md`
+
+### MS-0540 · 2026-12-22 · R-316, una suite di contratto per ogni plugin
 
 - **Data:** 2026-12-22
 - **PR:** —
@@ -6609,4 +6636,3 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** la suite non nomina i plugin, quindi uno nuovo entra senza modificarla; l'esempio acceso è in copia temporanea perché nel repo l'elenco ha solo plugin spenti; la scrittura si misura con l'hash del contenuto dalla prima riga, import compreso. La revisione trovò un controllo di scrittura che partiva dopo la prima esecuzione degli hook, un'uguaglianza che confrontava l'elenco con se stesso, «nessun codice eseguito» non provato e directory temporanee non pulite: corretti.
 - **Verifica:** 9 test, tre plugin rotti rilevati, uno nuovo che entra da solo; `-k spento` ne seleziona 3.
 - **Questioni aperte:** la scrittura fuori dalla cartella del plugin e dalla radice non si vede; gli hook girano con argomenti finti e senza limite di tempo; il confronto `scrive` manifest/registro nasce dalla stessa fonte; i comandi dei plugin non si eseguono ancora (R-237); R-317 migra gli strumenti a lotti.
-
