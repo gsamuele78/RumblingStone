@@ -31,7 +31,8 @@ python3 scripts/dm.py regola condizioni "blinded"   # consulta le regole nei dat
 python3 scripts/dm.py dossier                     # ⚠️ SOLO DM: dossier trame → DM-DOSSIER.hb.md
 python3 scripts/dm.py hype setup && dm.py hype start   # Homebrewery locale (localhost:8000)
 python3 scripts/dm.py skills build --no-deploy    # rebuild pacchetti skill multi-agente
-python3 scripts/dm.py doctor                      # environment diagnosis
+python3 scripts/dm.py doctor                      # environment diagnosis + plugin checks
+python3 scripts/dm.py doctor --plugin NOME        # one plugin's dm_verifica, exit 1 on error (R-313)
 ```
 
 > 📘 **Vuoi la procedura completa dai master ai PDF in mano ai giocatori?**
@@ -62,7 +63,7 @@ python3 scripts/dm.py doctor                      # environment diagnosis
 | `prompts` | `<arco>` (obbl.) · `-o <file>` · `--list` | `extract_scene_prompts` | prep (prompt immagine dell'arco, ADR-0015) |
 | `booklet` | `<manifest.json>` (obbl.) · `--out <file>` · `--format html\|hb\|both` · `--pdf` (pagine ✉) · `--pdf-all` (TUTTE le schede, prefissi pg-/dm-) | `build_booklet_html` (+ `export_booklet_pdf`) | prep (booklet pergamena, ADR-0013: HTML autonomo e/o `.hb.md` per il self-hosted/Docker; PDF A4 per scheda) |
 | `skills` | `build`\|`sync` · `--no-deploy` | `build-skills.sh` / `sync-skills.sh` | infra |
-| `doctor` | `--ci` (avvisi non fatali) | diagnosi ambiente | infra |
+| `doctor` | `--ci` (avvisi non fatali) · `--json` · `--plugin NOME` | diagnosi ambiente e controlli dei plugin (R-313) | infra |
 
 ## Tool map
 

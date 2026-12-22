@@ -6583,3 +6583,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `scripts/dmcore/gh.py` ha `api` (JSON, con `paginate` e `cwd`), `api_args` (scritture con corpo) ed `esegui` (stdout come testo), con un solo errore, `GhError`. Nove script lo usano al posto del proprio `subprocess.run(["gh", "api", ...])` o `urllib`. `PyGithub` escluso per licenza LGPL. `rami_git.py` gira con `python3 -I` e mette la cartella degli script nel path a mano. `lavoro_in_corso.py` leggeva le PR con `urllib`: ora usa `gh api` e quindi richiede `gh`.
 - **Misura:** conto prima in `chiamate-github-prima.txt`: dieci script (otto con `gh api`, due con `urllib`). Dopo: `grep '"gh", "api"'` fuori dall'helper e dai test non trova niente; resta `api.github.com` solo nella fonte skypilot di `gpu_orchestra.py`. Test: `test_gh.py` con un `gh` finto sul PATH e i test dei nove script.
 - **Trovato nel repo:** `scripts/dmcore/gh.py` · `scripts/tests/test_gh.py`
+
+### MS-0537 · 2026-12-21 · R-313, doctor raccoglie la salute di ogni plugin
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-313
+- **Temi:** doctor plugin dm_verifica verificatore saltato
+- **Origine:** Jfs, 21/12 07:12: un verificatore per plugin che dice a `dm` dove sono gli errori.
+- **Testo:** `scripts/dmcore/doctor_plugin.py` raccoglie `dm_verifica` dai plugin accesi con quattro stati (`ok`, `avviso`, `errore`, `saltato`); `dm.py doctor` li stampa prima del verdetto, ha `--plugin NOME` e la chiave `plugin` in `--json`, ed esce 1 se un plugin ha un errore.
+- **Decisioni:** un hook che lancia, un `SystemExit`, un controllo malformato o un `plugin.toml` fuori contratto sono errori del plugin e non un crollo del doctor; `saltato` esiste perché un verificatore che tace sui controlli non fatti mente per omissione, e un plugin con soli controlli saltati ha stato `saltato`; ciò che l'hook stampa si scarta con un avviso, perché `--json` resti un oggetto; il verdetto «tutto ok» viene dopo i plugin (la revisione trovò «tutto ok» seguito da un errore). Gli avvisi dei plugin non fanno uscire 1.
+- **Verifica:** 16 test in `test_doctor_plugin.py` (guasto, sano, json, hook ostili); gate locale senza rossi.
+- **Questioni aperte:** il doctor esegue il codice dei plugin senza isolarlo (nessun timeout, nessun rilevamento di scritture: serve un sottoprocesso); la prova del contenuto da REST con R-237; i piloti di R-236.
