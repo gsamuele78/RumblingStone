@@ -91,6 +91,40 @@ doctor), non rileva un hook che scrive file e scarta ciò che l'hook stampa,
 segnalandolo con un avviso, perché `--json` resti un solo oggetto. Non vede un
 servizio remoto che risponde ma sbaglia.
 
+## Il test di contratto (R-316)
+
+`scripts/tests/test_contratto_plugin.py` è una suite sola, che non conosce i plugin per nome:
+prende tutti quelli elencati in `integrazioni.toml`, più una copia accesa di `plugin-esempio/`
+(nel repo l'elenco può avere solo plugin spenti, e una suite senza un plugin acceso non prova
+niente). Aggiungere un plugin all'elenco lo fa entrare nella suite senza toccarla.
+
+A ogni plugin acceso chiede: il `plugin.toml` rispetta lo schema; i comandi dichiarati stanno nel
+registro con il `scrive` del manifest; `dm_verifica` risponde con `{controllo, stato, motivo,
+luogo}` e uno `stato` previsto, senza errori; gli hook (`dm_registra`, `dm_verifica`,
+`dm_su_sessione_chiusa`) non cambiano nessun file della cartella del plugin né quelli di primo
+livello di una radice di prova. A ogni plugin spento, quelli dell'elenco
+compresi: nessuna voce nel registro, nessun plugin nel gestore e nessun modulo in `sys.modules`;
+che nessun codice parta lo prova una copia spenta con un `plugin.py` che scriverebbe un file e
+lancerebbe un errore.
+
+```bash
+python3 -m pytest -q scripts/tests/test_contratto_plugin.py          # tutta la suite
+python3 -m pytest -q scripts/tests/test_contratto_plugin.py -k spento # solo i plugin spenti
+```
+
+Tre plugin rotti (manifest fuori contratto, hook che scrive, stato inventato) e uno nuovo che
+entra da solo sono provati nella stessa suite: una suite che non sa fallire non prova niente.
+
+Limiti dichiarati. La scrittura si guarda con l'hash del contenuto nella cartella del plugin
+(escluso `__pycache__`) e nei file di primo livello della radice di prova; non nelle sottocartelle,
+in `/tmp`, in `$HOME` o nel cwd. Gli hook girano con argomenti finti (un registro vuoto, `{}` come
+esito di sessione): un hook che scrive solo con dati veri di sessione non si vede. Non c'è un
+limite di tempo: un hook che si blocca blocca la suite, e un plugin acceso del repo vero viene
+provato con il suo codice, anche se è lento o usa la rete. I comandi dei plugin non hanno ancora
+un esecutore, quindi si prova il registro e non l'esecuzione (R-237); il confronto fra `scrive` del
+manifest e del registro nasce dalla stessa fonte, e vale come guardia contro una regressione del
+caricatore, non come prova che il comando non scriva.
+
 ## Il file `plugin.toml`
 
 | Chiave | Tipo | Obbligatoria | Regola |
@@ -127,8 +161,9 @@ commento che la spiega.
 - Non importa il modulo: non sa se `dm_registra` esiste né se funziona.
 - Non guarda se `ingresso` e `uscita` sono schemi JSON validi dentro: controlla
   solo che siano oggetti con `type`.
-- Non sa se un comando che dichiara `scrive = false` scrive davvero: lo
-  misurano i test di contratto (R-316).
+- Non sa se un comando che dichiara `scrive = false` scrive davvero: non lo
+  misura nemmeno il test di contratto (R-316), che confronta manifest e registro; l'esecuzione
+  dei comandi arriva con R-237.
 - Non controlla le dipendenze esterne: dire se un servizio risponde è il
   verificatore del plugin (sezione «Il verificatore e `doctor`»).
 - La riga di un difetto è quella della chiave o della tabella; in una tabella
@@ -162,8 +197,8 @@ non scrivere `doctor`, `plugin`, `regola`, `registro` e `sistemi`; `integrazioni
   anche messo dopo il sottocomando e abbreviato (`--sola`).
 - **Si prova**: `test_permessi_plugin.py` fotografa i file prima e dopo, lancia
   i comandi che dichiarano di non scrivere e fa fallire il test se uno tocca un
-  file. Un comando di un plugin che dichiara `scrive = false` entra nella stessa
-  prova quando R-316 la estenderà ai plugin.
+  file. Un comando di un plugin che dichiara `scrive = false` non entra
+  ancora nella stessa prova: i comandi dei plugin non hanno un esecutore (R-237).
 - **Non si vede**: una scrittura fuori dal repo, un file che git ignora, un modo del comando che il test
   non lancia, e una scrittura che lascia il file uguale. Per questo la prova gira
   solo sui comandi dichiarati `False` e con gli argomenti che il test sceglie.

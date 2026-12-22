@@ -33,6 +33,7 @@ python3 scripts/dm.py hype setup && dm.py hype start   # Homebrewery locale (loc
 python3 scripts/dm.py skills build --no-deploy    # rebuild pacchetti skill multi-agente
 python3 scripts/dm.py doctor                      # environment diagnosis + plugin checks
 python3 scripts/dm.py doctor --plugin NOME        # one plugin's dm_verifica, exit 1 on error (R-313)
+python3 -m pytest -q scripts/tests/test_contratto_plugin.py   # contract suite over every plugin in integrazioni.toml (R-316)
 ```
 
 > 📘 **Vuoi la procedura completa dai master ai PDF in mano ai giocatori?**
