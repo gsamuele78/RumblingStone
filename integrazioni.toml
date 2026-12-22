@@ -31,3 +31,10 @@ cartella = "plugin-esempio"
 [plugin.immagini]
 attivo = true
 cartella = "plugins/immagini"
+
+# Il plugin «github»: i tool che parlano con GitHub, con la CLI gh o con la REST (R-317, lotto 2).
+# Acceso nel repo: le uscite dei suoi tool sono identiche a prima.
+# Esempio: attivo = true
+[plugin.github]
+attivo = true
+cartella = "plugins/github"
