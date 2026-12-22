@@ -19,6 +19,7 @@ stdout è il canale del protocollo: la diagnostica va su stderr.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import sys
 from pathlib import Path
 
@@ -72,10 +73,56 @@ def costruisci_server(catalogo: dict[str, dict], scrittura: bool = False,
                   on_list_tools=elenca, on_call_tool=chiama)
 
 
+ATTESA_RISPOSTE = 5.0   #: secondi di margine, alla fine di stdin, per le risposte ancora dovute
+
+
+@contextlib.asynccontextmanager
+async def con_drain(lettura, scrittura, attesa: float = ATTESA_RISPOSTE):
+    """Fra il trasporto stdio dell'SDK e il server: alla fine di stdin la lettura resta
+    aperta finché ogni richiesta letta ha la sua risposta scritta, o scade `attesa`.
+
+    Senza, l'SDK (2.3.0 e 2.4.0, python-sdk #2678) tratta la fine di stdin come chiusura
+    immediata e perde le risposte ancora in volo: un client che scrive tutto e chiude
+    (`printf ... | server`) ne riceve 3 o 5 su 7. Sul nostro carico: 4 o 5 su 7 senza,
+    7 su 7 con (misure in `plans/esperimenti/standard-vs-custom-2026-12-21/`)."""
+    import anyio
+    import mcp_types as types
+    from mcp.shared.message import SessionMessage
+
+    in_volo: set = set()
+    server_in, server_in_rx = anyio.create_memory_object_stream[SessionMessage | Exception](64)
+    out_tx, server_out = anyio.create_memory_object_stream[SessionMessage](64)
+
+    async def avanti():
+        async with server_in:
+            async for m in lettura:
+                if isinstance(m, SessionMessage) and isinstance(m.message, types.JSONRPCRequest):
+                    in_volo.add(m.message.id)
+                await server_in.send(m)
+            with anyio.move_on_after(attesa):          # fine di stdin: aspetta le risposte, non oltre
+                while in_volo:
+                    await anyio.sleep(0.01)
+
+    async def indietro():
+        async with scrittura:
+            async for m in server_out:
+                await scrittura.send(m)
+                msg = getattr(m, "message", None)
+                if isinstance(msg, (types.JSONRPCResponse, types.JSONRPCError)):
+                    in_volo.discard(msg.id)
+
+    async with anyio.create_task_group() as tg:
+        tg.start_soon(avanti)
+        tg.start_soon(indietro)
+        yield server_in_rx, out_tx
+        await out_tx.aclose()
+
+
 async def gira(server) -> None:
     from mcp.server.stdio import stdio_server
     async with stdio_server() as (lettura, scrittura):
-        await server.run(lettura, scrittura, server.create_initialization_options())
+        async with con_drain(lettura, scrittura) as (lettura2, scrittura2):
+            await server.run(lettura2, scrittura2, server.create_initialization_options())
 
 
 def main(argv: list[str] | None = None) -> int:

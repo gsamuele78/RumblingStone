@@ -6637,7 +6637,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** 9 test, tre plugin rotti rilevati, uno nuovo che entra da solo; `-k spento` ne seleziona 3.
 - **Questioni aperte:** la scrittura fuori dalla cartella del plugin e dalla radice non si vede; gli hook girano con argomenti finti e senza limite di tempo; il confronto `scrive` manifest/registro nasce dalla stessa fonte; i comandi dei plugin non si eseguono ancora (R-237); R-317 migra gli strumenti a lotti.
 
-### MS-0541 · 2026-12-22 · R-318, la guida per provare i plugin in locale
+### MS-0541 · 2026-12-21 · R-305, il server con SDK aspetta le risposte alla fine di stdin
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-305
+- **Temi:** mcp sdk stdio stdin eof risposte perse python-sdk 2678
+- **Origine:** domanda di Jfs del 21/12: la correzione proposta a monte risolve il nostro bug, e se no la adattiamo.
+- **Testo:** python-sdk #2678 (aperta) è il nostro difetto: alla fine di stdin l'SDK chiude lettura e scrittura insieme e cancella i gestori in volo. La #2680 (aperta, circa 1.000 righe) non si applica pulita alla 2.4.0 (6 blocchi su 13 falliscono). Adattamento nostro, circa 40 righe: `con_drain` fra il trasporto e il server tiene aperta la lettura finché ogni richiesta letta ha risposta, con un massimo di 5 s. Con un tool che risponde dopo 0,2 s il difetto non si vede, per questo il banco non se n'era accorto.
+- **Misura:** `banco_stdin.py`, 9 richieste con risposta, stdin chiuso subito. SDK 2.3.0 senza: 4-5 su 9; con: 9 su 9 in 10 giri su 10. SDK 2.4.0 senza: 3-5 su 9; con: 9 su 9 in 8 giri su 8.
+- **Trovato nel repo:** `scripts/mcp_server_sdk.py` · `plans/esperimenti/standard-vs-custom-2026-12-21/banco_stdin.py`
+
+### MS-0542 · 2026-12-22 · R-318, la guida per provare i plugin in locale
 
 - **Data:** 2026-12-22
 - **PR:** —
@@ -6649,4 +6660,3 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** la guida sta in `docs/how-to/` (Diátaxis, la cartella che il repo ha) e non in `docs/guide/` come scriveva il piano, che si corregge; la chiave nuova dello schema senza commento fa fallire il controllo, così la spiegazione resta nel file che si modifica. Un lettore a freddo (un agente) ha seguito solo la guida: accendere l'esempio, scrivere un plugin, rompere il manifest; ha trovato la cartella `plugins/` da creare, `capacita` e `dipendenze_esterne` dell'esempio da cambiare e un comando di ricerca senza filtro: corretti.
 - **Verifica:** 5 test sui commenti; il controllo esce 0 sul file del repo; lettura a freddo con esito completo dopo le correzioni.
 - **Questioni aperte:** la lettura a freddo l'ha fatta un agente, non una persona: la prova umana resta a Jfs; il nodo non si chiude da solo finché non c'è.
-
