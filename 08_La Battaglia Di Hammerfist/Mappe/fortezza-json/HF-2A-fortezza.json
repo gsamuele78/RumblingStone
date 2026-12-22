@@ -284,17 +284,17 @@
     7.5,
     6.0
    ],
-   "label": "Piano di calpestio della Torre Ovest: le baliste e i balestrieri stanno qui"
+   "label": "Piano di calpestio della Torre Ovest: i balestrieri stanno qui, le baliste sono sul bordo sud"
   },
   {
    "type": "⬜",
    "rect": [
-    133.5,
+    132.0,
     102.0,
     7.5,
     6.0
    ],
-   "label": "Piano di calpestio della Torre Est: le baliste e i balestrieri stanno qui"
+   "label": "Piano di calpestio della Torre Est: i balestrieri stanno qui, le baliste sono sul bordo sud"
   },
   {
    "type": "🎯",
@@ -636,7 +636,7 @@
    "token": "🔵",
    "area": {
     "rect": [
-     133.5,
+     132.0,
      103.5,
      7.5,
      3.0

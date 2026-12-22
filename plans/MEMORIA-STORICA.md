@@ -6773,7 +6773,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-333
 - **Temi:** mappe hammerfist 2a torri baliste percorso collaudo correzione
 - **Origine:** Jfs, 22/12, thread «Verificare il pathfinding nelle mappe»: «Correggi le mappe ovviamente se non hanno senso»; card sui sette avvisi, scelta «Correggi 2A, deroga le altre 6».
-- **Testo:** le baliste 🎯 della mappa 2A stavano su torri disegnate come blocchi 🗼 senza pavimento, e nessun servente poteva raggiungerle a piedi. Aggiunte due piattaforme ⬜ di 7,5 × 6 m (AB69-AF72 e CL69-CP72) in `HF-2A-fortezza.json`; il master ricompilato cambia le righe 69 e 72 e aggiunge due `@zone`.
+- **Testo:** le baliste 🎯 della mappa 2A stavano su torri disegnate come blocchi 🗼 senza pavimento, e nessun servente poteva raggiungerle a piedi. Aggiunte due piattaforme ⬜ di 7,5 × 6 m (AB69-AF72 e CK69-CO72, la Est sul lato interno come la Ovest: il custode del canone ha trovato la prima versione sul lato sbagliato, senza accesso dal cortile) in `HF-2A-fortezza.json`; il master ricompilato cambia le righe 69 e 72 e aggiunge due `@zone`.
 - **Decisioni:** correzione nel JSON e nel master, contratto identico; prima e dopo visivi in `/mnt/project-files/pathfinding-mappe-2026-12-22/prima-dopo/`.
 - **Misura:** collaudo su 104 mappe: avvisi da 88 a 87, errori E da 2 a 2; test del contratto e `validate_maps.py` verdi.
 - **Questioni aperte:** dieci rilievi di sovrapposizione 372/1372 (sette oggetti del cortile del 372 assenti nel 1372, tre scarti di misura), con le scelte di canone su card a Jfs.
