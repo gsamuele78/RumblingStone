@@ -6844,3 +6844,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** ricarica in 1 round con 4 serventi e in 2 con 2, marcata INFERRED in `ARC08-02`: la base è la tabella delle macchine d'assedio di Heroes of Battle, che non è OGL, e la pagina SRD non è stata letta. Contro il drago vale `[CANONE — DM 2026-12-22]`.
 - **Misura:** contro il drago senza il corredo (CA 32) si colpiva con 16 o più (25%), ora solo col 20 naturale (5%); contro CA 40 e 36 era già solo col 20.
 - **Questioni aperte:** con 10 baliste a 4 serventi servono tutti i 40 ingegneri; il libretto della battaglia resta a una balista per torre; non è deciso se i mastri artiglieri stanno dentro i 300 nani; il talento Tiro Lontano del mastro artigliere toglierebbe il −2 a 45 m, ma la card P16 lo fissa; anche la #975 tocca `ARC08-DEF-2`.
+
+### MS-0557 · 2026-12-22 · R-334, ridondanza delle vie e controllo d'area nelle metriche profonde
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-334
+- **Temi:** mappe level design jaquays liapis seconda via controllo d'area qualita_mappe profonde
+- **Origine:** richiesta di Jfs del 22/12 di usare le prassi della community se migliorano; confronto in /mnt/project-files/pathfinding-mappe-2026-12-22/LEVEL-DESIGN-COMMUNITY.md.
+- **Testo:** `qualita_mappe.py --json --profonde` scrive per le tattiche `ridondanza_vie` (costo della seconda via diviso la prima, `null` se non esiste) e `controllo_pg` (quota delle celle raggiunte più vicine ai PG). Lo standard delle mappe dice quando le chiavi mancano.
+- **Decisioni:** nessun voto, avviso o soglia: non c'è un esito di gioco che li giustifichi. Il corridoio di 2 celle è una scelta del repo. Se la prima via non ha celle da vietare la chiave è assente, perché la «seconda» sarebbe la prima.
+- **Misura:** 104 mappe: uscita testuale identica a main, JSON identico salvo le due chiavi, 60 test verdi. Sulle 39 fuori da `plans/` con PG e nemici: seconda via misurata su 14 (mediana 1,23), assente su 7, non misurabile su 18. La mediana 1,00 del prototipo contava quei 18 casi come 1,0.
+- **Questioni aperte:** un playtest o una lettura a freddo sulle mappe senza seconda via; il conto del corpus intero include le mappe generate sotto `plans/esperimenti`.
