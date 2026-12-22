@@ -6768,7 +6768,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0551 · 2026-12-22 · R-011, la misura della piattaforma e la lettura ripetuta dei TOML
 
 - **Data:** 2026-12-22
-- **PR:** —
+- **PR:** #1047
 - **ADR:** ADR-0099
 - **Nodo:** R-011
 - **Temi:** piattaforma ci pytest misura sistemi cache toml
