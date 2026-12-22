@@ -22,6 +22,7 @@ python3 scripts/dm.py recap --hype                # player recap + Homebrewery V
 python3 scripts/dm.py handout --tipo profezia --da <file> --sezione "HANDOUT 1"
 python3 scripts/dm.py maps validate               # or: maps render <file.md>
 python3 scripts/dm.py integrazioni --check   # plugin elencati e contratto (R-236)
+python3 scripts/dm.py integrazioni --check-commenti   # every key of the file has an example comment (R-318)
 python3 scripts/dm.py --sola-lettura <sottocomando>   # esce 2 se scrive o non dichiara (R-314)
 python3 scripts/dm.py registro --check-interfacce   # esce 1 se MCP, openapi.json e sottocomandi non coincidono col registro (R-315)
 python3 scripts/dm.py registro --emit-openapi       # riscrive docs/tools/openapi.json (non parte con --sola-lettura)

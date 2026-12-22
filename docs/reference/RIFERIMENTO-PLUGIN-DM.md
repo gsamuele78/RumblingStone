@@ -10,7 +10,7 @@
 
 Una cartella del repo con un file `plugin.toml`, un modulo Python con gli hook
 e un verificatore. Esistono il contratto e il suo validatore (R-312), l'elenco
-`integrazioni.toml` con il caricatore (R-236) e `dm.py doctor` per plugin (R-313).
+`integrazioni.toml` con il caricatore (R-236) e `dm.py doctor` per plugin (R-313). Per accendere, scrivere e provare un plugin passo per passo c'è la [guida](../how-to/GUIDA-PLUGIN-DI-DM.md) (R-318).
 Un plugin si carica solo se `integrazioni.toml` lo elenca con
 `attivo = true`; `plugin-esempio/` mostra la forma ed è spento.
 
@@ -29,6 +29,7 @@ se il plugin è acceso. `attivo` vale solo come booleano `true`: una stringa com
 python3 scripts/dm.py integrazioni                    # elenco
 python3 scripts/dm.py integrazioni abilita esempio    # o disabilita
 python3 scripts/dm.py integrazioni --check [--json]   # esce 1 con file e riga di ogni difetto
+python3 scripts/dm.py integrazioni --check-commenti   # esce 1 se una chiave del file non ha «Esempio: chiave = …» (R-318)
 ```
 
 `abilita` e `disabilita` riscrivono solo la riga `attivo`, lasciano commenti e

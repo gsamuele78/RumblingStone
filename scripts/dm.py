@@ -1074,6 +1074,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     p.add_argument("nome", nargs="?", help="il plugin, per abilita e disabilita")
     p.add_argument("--check", action="store_true",
                    help="esce 1 se integrazioni.toml o un plugin elencato non rispetta il contratto")
+    p.add_argument("--check-commenti", action="store_true",
+                   help="esce 1 se una chiave di integrazioni.toml non ha un commento con un esempio (R-318)")
     p.add_argument("--json", action="store_true", help="un solo oggetto JSON su stdout")
 
     p = sub.add_parser("plugin", help="il contratto di plugin.toml: lo schema e il validatore (R-312, ADR-0193)")
@@ -1182,6 +1184,16 @@ def cmd_integrazioni(args, extra) -> int:
 
 
 def _integrazioni(args, ig) -> int:
+    if args.check_commenti:
+        difetti = ig.controlla_commenti()
+        if args.json:
+            print(json.dumps({"versione": 1, "ok": not difetti, "difetti": difetti}, ensure_ascii=False, indent=2))
+        elif difetti:
+            for x in difetti:
+                print(f"{x['file']}:{x['riga']}: {x['messaggio']}")
+        else:
+            print(f"✓ {ig.FILE}: ogni chiave ({', '.join(ig.chiavi_dello_schema())}) ha un commento con un esempio")
+        return 1 if difetti else 0
     if args.check:
         difetti = ig.controlla()
         if args.json:

@@ -791,10 +791,10 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-318** La guida per provare i plugin in locale, con i limiti dichiarati
   - Padre: R-234 · Canale: unstable · Resp: `autore-documenti`, poi `lettore-a-freddo` · Dip: R-313, R-316 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: `docs/guide/PLUGIN-DI-DM.md` dice come accendere un plugin da `integrazioni.toml`, come scriverne uno dall'esempio, come provarlo senza Foundry né rete, come leggere `doctor`, e che cosa non si può provare in locale (servizi remoti, GPU, Foundry). Le chiavi di `integrazioni.toml` sono spiegate nel file stesso con un esempio ciascuna. Un lettore a freddo accende un plugin seguendo solo la guida.  <!-- validate-docs: futuro -->
+  - Chiusura: `docs/how-to/GUIDA-PLUGIN-DI-DM.md` dice come accendere un plugin da `integrazioni.toml`, come scriverne uno dall'esempio, come provarlo senza Foundry né rete, come leggere `doctor`, e che cosa non si può provare in locale (servizi remoti, GPU, Foundry). Le chiavi di `integrazioni.toml` sono spiegate nel file stesso con un esempio ciascuna. Un lettore a freddo accende un plugin seguendo solo la guida.
   - Misura: `non verificabile:` la chiarezza si giudica col lettore a freddo; i criteri controllano che la guida e i limiti esistano.
   - Criteri:
-    - [ ] la guida esiste e ha la sezione dei limiti · `grep -q '^## I limiti' docs/guide/PLUGIN-DI-DM.md`
+    - [ ] la guida esiste e ha la sezione dei limiti · `grep -q '^## I limiti' docs/how-to/GUIDA-PLUGIN-DI-DM.md`
     - [ ] ogni chiave di integrazioni.toml ha un commento con esempio · `python3 scripts/dm.py integrazioni --check-commenti`
 
 - [ ] **R-274** `stato_scena`: lo schema dello stato di una scena e il verificatore, condivisi con ARC-08

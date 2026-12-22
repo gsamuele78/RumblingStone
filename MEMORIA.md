@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-318: la guida per accendere, scrivere e provare un plugin in locale con i lim… | 🟡 lettura a freddo fatta da un agente che ha seguito solo la guida (accensione, plugin nuovo, doctor, errore provocato); non è un DM umano; la guida percorre… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-316: una suite di contratto per ogni plugin di `integrazioni.toml` (più l'ese… | 🟡 9 test, tre plugin rotti rilevati e uno nuovo che entra da solo; limiti dichiarati: la scrittura si guarda solo nella cartella del plugin e nei file di primo… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-305: `con_drain` in `mcp_server_sdk.py` tiene aperta la lettura, alla fine di… | 🟢 Prova eseguita. 🟡 Parziale: provato sul caso della pipe chiusa subito; resta un adattamento nostro finché l'SDK non corregge. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319, seguito: il lettore conosce un passo di taglia in su da Medium a Colossa… | 🟢 Prova eseguita, 80 test passano (4 nuovi in `TestAvanzataDiUnaTaglia`). Due passi o più e un passo in giù restano non verificabili. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-236 (primo lotto): `integrazioni.toml` con schema e… | 🟡 17+ test, 4 ostili; restano i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 e `dm_verifica` dentro `doctor` (R-313) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 3: pericoli, malattie e maledizioni di PF2e dall'indice di Archives… | MS-0532 (provvisoria) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-236 (primo lotto): `integrazioni.toml` con schema e… | 🟡 17+ test, 4 ostili; restano i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 e `dm_verifica` dentro `doctor` (R-313) |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302, correzione: `tools_manifest` importa `jsonschema` solo dentro `validate`… | 🟢 Prova eseguita, 44 test passano; il nuovo test blocca jsonschema e controlla import e uscita 2 di `validate`. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 541 voci, l'ultima MS-0541 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 542 voci, l'ultima MS-0542 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
