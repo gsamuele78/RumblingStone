@@ -87,6 +87,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata. 🟡 L'esclusione nasconde il difetto finché non si toglie. |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-323..R-329: sette nodi nuovi sotto R-292 dall'audit regole PG e DM su tutti i… | 🟡 solo registrazione: `piano_ripresa.py --check` integro, 264 punti; nessun dato né codice toccato; i sette nodi sono tutti aperti |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… | 🟢 Solo documento: la soglia era già nel nodo R-305. |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 primo lotto: `strumenti` nel plugin, criterio della divisione verificato,… | 🟡 spento il plugin escono 3 tool (213 voci contro 216); `integrazioni --check` boccia 4 violazioni di prova; avvio `dm.py --help` 52 ms contro 61 ms su main (s… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319, seguito: il lettore conosce un passo di taglia in su da Medium a Colossa… | 🟢 Prova eseguita, 80 test passano (4 nuovi in `TestAvanzataDiUnaTaglia`). Due passi o più e un passo in giù restano non verificabili. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-321: i limiti trovati nei lotti di R-320 scritti dove si leggono.… | MS-0538 (provvisoria) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-303: un solo helper per GitHub, `dmcore/gh.py` (`api`, `api_args`, `esegui`;… | 🟢 Prova eseguita: i test dei nove script passano. 🟡 Parziale: `release_notes.py` (`gh release`) e la fonte skypilot di `gpu_orchestra.py` restano fuori. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319 lotto 3: `verifica_scheda` legge i bonus di BAB e tiri salvezza di una cl… | 🟡 Parziale: restano dadi e GS senza pagina del manuale, la ricalibrazione dell'incontro della guardia e le schede senza fonte legale. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 547 voci, l'ultima MS-0547 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 548 voci, l'ultima MS-0548 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
