@@ -6938,3 +6938,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** i numeri nei quadratini contano le parti del capitolo e non coincidono con i § del testo; i sottotitoli lunghi si accorciano con «…» nel nastro; l'A5 non è misurato; non è misurato se il fregio aiuti a ritrovarsi (voto cieco del DM, R-169); non è contato quanti capitoli superino 12 sottocapitoli.
 - **Trovato nel repo:** `scripts/typst/tema-rumblingstone.typ` · `scripts/misura_fregio.py` · `scripts/misura_stampa.py` · `scripts/tests/test_misura_fregio.py` · `plans/esperimenti/fregio-margine-2026-12-18/MISURE.md`
 - **Solo qui:** le foto di Jfs dei due libri non entrano nel repo; le descrizioni sono quelle che Jfs ha dato nel thread.
+
+### MS-0564 · 2026-12-22 · R-340, la verifica standard delle mappe è un comando solo
+
+- **Data:** 2026-12-22
+- **PR:** #1058
+- **ADR:** ADR-0196
+- **Nodo:** R-340
+- **Temi:** mappe collaudo qualita sovrapposizione verifica_mappe ci gate deroga
+- **Origine:** richiesta di Jfs del 22/12: «magari diventa la verifica standard per le mappe?».
+- **Testo:** `scripts/verifica_mappe.py` chiama collaudo, qualità e sovrapposizione 372-1372 sul corpus senza `plans/` e decide che cosa blocca. In CI è un passo bloccante.
+- **Decisioni:** blocca solo ciò che oggi è a zero (rilievi E, quattro `percorso/*`, errori di qualità); un avviso si promuove con 14 giorni, 10 corse su main, zero falsi allarmi non spiegati, e solo se a zero. Exit 2 per un file passato a mano senza mappe e per una riga di griglia non raccolta.
+- **Misura:** 72 mappe in 1288 file, 0 bloccanti, 107 avvisi; senza seconda via M7C, M7-D, M7-E, GSC-1.
+- **Questioni aperte:** ADR proposta; porte chiuse contate aperte, telo 🎪 contato muro, volo non modellato.
