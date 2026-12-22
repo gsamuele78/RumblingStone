@@ -102,18 +102,18 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone C13-F18 ; BRECCIA OVEST nella cinta (macerie, terreno difficile)
 @zone BO13-BR18 ; BRECCIA EST nella cinta (macerie, terreno difficile)
 @zone AJ5-AK6 ; Statua del Re Antenato (4 m; base spingibile For CD 20 / Storia CD 15: rivela il tunnel)
-@zone AL4-AO4 ; Porta dell'atrio, sbarrata: gli orchi la sfondano dopo la ritirata
-@zone AQ4-AR4 ; torre nord del 372: la torre vecchia, inglobata nel muro nord del nucleo, con le campane
-@zone Y4-AV18 ; Nucleo del 372: il cortile interno della fortezza del 372 (24 × 18 celle) con fucina, incudine, pozzo, gru, postierla e torre est, sull'asse della Porta Interna
+@zone AL4-AO4 ; Porta dell'atrio
+@zone AQ4-AR4 ; torre nord del 372, con le campane
+@zone Y4-AV18 ; Nucleo: fucina, incudine, pozzo, gru, postierla, torre est
 @zone Y13-Y15 ; BRECCIA OVEST nel muro del nucleo del 372 (macerie, terreno difficile)
-@zone AV13-AV15 ; BRECCIA EST nel muro del nucleo del 372 (macerie, terreno difficile)
+@zone AV13-AV15 ; BRECCIA EST (macerie)
 @zone I5-V8 ; Caserma ovest: quartieri e armeria, 21 × 6 m
 @zone AY5-BL8 ; Caserma est: magazzino e quartieri, 21 × 6 m
 @zone I12-M21 ; Sala lunga ovest: la cappella, 7,5 × 15 m
 @zone BA13-BL20 ; Tettoia est con le tende: 18 × 12 m
-@zone O26-AH27 ; Scala ovest della scarpa: 30 m di rampa, sale di 20 m dal cortile esterno (+80) al pianerottolo (+100)
-@zone AM26-BF27 ; Scala est della scarpa, gemella della ovest
-@zone AI26-AL27 ; Pianerottolo davanti alla Porta Interna, +100 m
+@zone O26-AH27 ; Scala ovest della scarpa: 30 m, da +80 a +100 m
+@zone AM26-BF27 ; Scala est, gemella della ovest
+@zone AI26-AL27 ; Pianerottolo
 @zone P28-BE28 ; Scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100)
 @zone AE21-AH22 ; Incendi ai lati della Porta Interna
 ```

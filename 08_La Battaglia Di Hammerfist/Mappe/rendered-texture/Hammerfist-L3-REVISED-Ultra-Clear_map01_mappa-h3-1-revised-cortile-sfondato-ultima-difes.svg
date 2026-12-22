@@ -1579,15 +1579,15 @@
 <rect x="1026" y="192" width="56" height="56" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="1030" y="205" font-size="10.5" font-weight="bold" fill="#2c2313">Statua del Re Antenato (4 m</text>
 <rect x="1082" y="164" width="112" height="28" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="1086" y="177" font-size="10.5" font-weight="bold" fill="#2c2313">Porta dell'atrio, sbarrata: gli orchi la sfondano dopo la ritirata</text>
+<text x="1086" y="177" font-size="10.5" font-weight="bold" fill="#2c2313">Porta dell'atrio</text>
 <rect x="1222" y="164" width="56" height="28" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="1226" y="177" font-size="10.5" font-weight="bold" fill="#2c2313">torre nord del 372: la torre vecchia, inglobata nel muro nord del nucleo, con le campane</text>
+<text x="1226" y="177" font-size="10.5" font-weight="bold" fill="#2c2313">torre nord del 372, con le campane</text>
 <rect x="718" y="164" width="672" height="420" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="722" y="177" font-size="10.5" font-weight="bold" fill="#2c2313">Nucleo del 372: il cortile interno della fortezza del 372 (24 × 18 celle) con fucina, incudine, pozzo, gru, postierla e torre est, sull'asse della Porta Interna</text>
+<text x="722" y="177" font-size="10.5" font-weight="bold" fill="#2c2313">Nucleo: fucina, incudine, pozzo, gru, postierla, torre est</text>
 <rect x="718" y="416" width="28" height="84" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="722" y="429" font-size="10.5" font-weight="bold" fill="#2c2313">BRECCIA OVEST nel muro del nucleo del 372 (macerie, terreno difficile)</text>
 <rect x="1362" y="416" width="28" height="84" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="1366" y="429" font-size="10.5" font-weight="bold" fill="#2c2313">BRECCIA EST nel muro del nucleo del 372 (macerie, terreno difficile)</text>
+<text x="1366" y="429" font-size="10.5" font-weight="bold" fill="#2c2313">BRECCIA EST (macerie)</text>
 <rect x="270" y="192" width="392" height="112" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="274" y="205" font-size="10.5" font-weight="bold" fill="#2c2313">Caserma ovest: quartieri e armeria, 21 × 6 m</text>
 <rect x="1446" y="192" width="392" height="112" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
@@ -1597,11 +1597,11 @@
 <rect x="1502" y="416" width="336" height="224" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="1506" y="429" font-size="10.5" font-weight="bold" fill="#2c2313">Tettoia est con le tende: 18 × 12 m</text>
 <rect x="438" y="780" width="560" height="56" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="442" y="793" font-size="10.5" font-weight="bold" fill="#2c2313">Scala ovest della scarpa: 30 m di rampa, sale di 20 m dal cortile esterno (+80) al pianerottolo (+100)</text>
+<text x="442" y="793" font-size="10.5" font-weight="bold" fill="#2c2313">Scala ovest della scarpa: 30 m, da +80 a +100 m</text>
 <rect x="1110" y="780" width="560" height="56" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="1114" y="793" font-size="10.5" font-weight="bold" fill="#2c2313">Scala est della scarpa, gemella della ovest</text>
+<text x="1114" y="793" font-size="10.5" font-weight="bold" fill="#2c2313">Scala est, gemella della ovest</text>
 <rect x="998" y="780" width="112" height="56" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="1002" y="793" font-size="10.5" font-weight="bold" fill="#2c2313">Pianerottolo davanti alla Porta Interna, +100 m</text>
+<text x="1002" y="793" font-size="10.5" font-weight="bold" fill="#2c2313">Pianerottolo</text>
 <rect x="466" y="836" width="1176" height="28" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="470" y="849" font-size="10.5" font-weight="bold" fill="#2c2313">Scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100)</text>
 <rect x="886" y="640" width="112" height="56" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
@@ -1716,15 +1716,15 @@
 <rect x="46" y="1463" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
 <text x="68" y="1474" font-size="11" fill="#3b2e1e">AJ5–AK6 — Statua del Re Antenato (4 m</text>
 <rect x="46" y="1478" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="1489" font-size="11" fill="#3b2e1e">AL4–AO4 — Porta dell'atrio, sbarrata: gli orchi la sfondano dopo la ritirata</text>
+<text x="68" y="1489" font-size="11" fill="#3b2e1e">AL4–AO4 — Porta dell'atrio</text>
 <rect x="46" y="1493" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="1504" font-size="11" fill="#3b2e1e">AQ4–AR4 — torre nord del 372: la torre vecchia, inglobata nel muro nord del nucleo, con le campane</text>
+<text x="68" y="1504" font-size="11" fill="#3b2e1e">AQ4–AR4 — torre nord del 372, con le campane</text>
 <rect x="46" y="1508" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="1519" font-size="11" fill="#3b2e1e">Y4–AV18 — Nucleo del 372: il cortile interno della fortezza del 372 (24 × 18 celle) con fucina, incudine, pozzo, gru, postierla e torre est, sull'asse della Porta Interna</text>
+<text x="68" y="1519" font-size="11" fill="#3b2e1e">Y4–AV18 — Nucleo: fucina, incudine, pozzo, gru, postierla, torre est</text>
 <rect x="46" y="1523" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
 <text x="68" y="1534" font-size="11" fill="#3b2e1e">Y13–Y15 — BRECCIA OVEST nel muro del nucleo del 372 (macerie, terreno difficile)</text>
 <rect x="46" y="1538" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="1549" font-size="11" fill="#3b2e1e">AV13–AV15 — BRECCIA EST nel muro del nucleo del 372 (macerie, terreno difficile)</text>
+<text x="68" y="1549" font-size="11" fill="#3b2e1e">AV13–AV15 — BRECCIA EST (macerie)</text>
 <rect x="46" y="1553" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
 <text x="68" y="1564" font-size="11" fill="#3b2e1e">I5–V8 — Caserma ovest: quartieri e armeria, 21 × 6 m</text>
 <rect x="46" y="1568" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
@@ -1734,11 +1734,11 @@
 <rect x="46" y="1598" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
 <text x="68" y="1609" font-size="11" fill="#3b2e1e">BA13–BL20 — Tettoia est con le tende: 18 × 12 m</text>
 <rect x="46" y="1613" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="1624" font-size="11" fill="#3b2e1e">O26–AH27 — Scala ovest della scarpa: 30 m di rampa, sale di 20 m dal cortile esterno (+80) al pianerottolo (+100)</text>
+<text x="68" y="1624" font-size="11" fill="#3b2e1e">O26–AH27 — Scala ovest della scarpa: 30 m, da +80 a +100 m</text>
 <rect x="46" y="1628" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="1639" font-size="11" fill="#3b2e1e">AM26–BF27 — Scala est della scarpa, gemella della ovest</text>
+<text x="68" y="1639" font-size="11" fill="#3b2e1e">AM26–BF27 — Scala est, gemella della ovest</text>
 <rect x="46" y="1643" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="1654" font-size="11" fill="#3b2e1e">AI26–AL27 — Pianerottolo davanti alla Porta Interna, +100 m</text>
+<text x="68" y="1654" font-size="11" fill="#3b2e1e">AI26–AL27 — Pianerottolo</text>
 <rect x="46" y="1658" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
 <text x="68" y="1669" font-size="11" fill="#3b2e1e">P28–BE28 — Scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100)</text>
 <rect x="46" y="1673" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>

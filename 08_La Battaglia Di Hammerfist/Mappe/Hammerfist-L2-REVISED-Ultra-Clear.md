@@ -213,19 +213,19 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone BG41-BJ42 ; PORTA INTERNA: la porta del 372 con la targa; luce 6 m, muro 3 m, in cima alla scarpa di 20 m (cortile interno a +100), 90 pf
 @zone W21-AD28 ; Bastione Nord B1: 12 × 12 m, terrazza a +120 m, 30 nani + 1 balista
 @zone CM21-CT28 ; Bastione Nord B2: 12 × 12 m, terrazza a +120 m (la torre di espansione del 1372), 30 nani + 1 balista
-@zone AW66-BF73 ; Bastione Sud G1 (Porta Ovest): 15 × 12 m, 15 m sul cortile esterno, 40 nani + 2 baliste
-@zone BK66-BT73 ; Bastione Sud G2: 15 × 12 m, 15 m sul cortile esterno, 40 nani + 2 baliste
+@zone AW66-BF73 ; Bastione Sud G1 (Porta Ovest): 40 nani + 2 baliste
+@zone BK66-BT73 ; Bastione Sud G2: 40 nani + 2 baliste
 @zone BG73-BJ73 ; CANCELLO PRINCIPALE: luce 6 m, alto 8 m, 200 pf; soglia a +80 m sulla piana (600 m s.l.m.)
 @zone BG74-BJ78 ; Ponte levatoio: 6 × 7,5 m, scavalca il fossato di 6 m, 80 pf
 @zone AA68-AF73 ; Torre Ovest (Porta Ovest): 9 × 9 m, +20 m, 2 baliste, 10 balestrieri
 @zone CK68-CP73 ; Torre Est: 9 × 9 m, +20 m, 2 baliste, 10 balestrieri
 @zone BH22-BI23 ; Statua del Re Antenato: 4 m, tunnel a ovest
-@zone BJ21-BM21 ; Porta dell'atrio (6 m): cade il Giorno 3
-@zone BO21-BP21 ; torre nord del 372, inglobata nel muro, con le campane
-@zone AW21-BT35 ; Nucleo del 372: fucina, incudine, pozzo, gru, postierla, torre est
-@zone AM43-BF44 ; Scala ovest della scarpa: 30 m di rampa, sale di 20 m dal cortile esterno (+80) al pianerottolo della Porta Interna (+100)
-@zone BK43-CD44 ; Scala est della scarpa, gemella della ovest
-@zone BG43-BJ44 ; Pianerottolo davanti alla Porta Interna, +100 m
+@zone BJ21-BM21 ; Porta dell'atrio (6 m)
+@zone BO21-BP21 ; torre nord del 372, con le campane
+@zone AW21-BT35 ; Nucleo: fucina, incudine, pozzo, gru, postierla, torre est
+@zone AM43-BF44 ; Scala ovest della scarpa: 30 m, da +80 a +100 m
+@zone BK43-CD44 ; Scala est, gemella della ovest
+@zone BG43-BJ44 ; Pianerottolo
 @zone AN45-CC45 ; Scarpa di 20 m fra il cortile esterno (+80) e il cortile interno (+100)
 ```
 
