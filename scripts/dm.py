@@ -668,8 +668,16 @@ def cmd_doctor(args: argparse.Namespace, extra: list[str]) -> int:
     nota): con `--json` si raccolgono invece di scriversi, e il codice di uscita
     resta quello di sempre.
     """
+    from dmcore import doctor_plugin as dp
+    if args.plugin:
+        rapporto = dp.raccogli(solo=args.plugin)
+        if args.json:
+            print(json.dumps(rapporto, ensure_ascii=False, indent=1))
+        else:
+            print("\n".join(dp.testo(rapporto)))
+        return 0 if rapporto["ok"] else 1
     if not args.json:
-        return _doctor_testo(args, extra)
+        return _doctor_testo(args, extra, dp.raccogli())
     import contextlib
     import io
     buf = io.StringIO()
@@ -678,12 +686,15 @@ def cmd_doctor(args: argparse.Namespace, extra: list[str]) -> int:
     stati = {"✓": "ok", "⚠": "avviso", "○": "nota"}
     controlli = [{"stato": stati[r.strip()[0]], "testo": r.strip()[1:].strip()}
                  for r in buf.getvalue().splitlines() if r.strip()[:1] in stati]
-    print(json.dumps({"versione": 1, "ok": rc == 0, "avvisi": sum(c["stato"] == "avviso" for c in controlli),
-                      "controlli": controlli}, ensure_ascii=False, indent=1))
+    rapporto = dp.raccogli()
+    rc = rc or (0 if rapporto["ok"] else 1)
+    print(json.dumps({"versione": 1, "ok": rc == 0,
+                      "avvisi": sum(c["stato"] == "avviso" for c in controlli),
+                      "controlli": controlli, "plugin": rapporto["plugin"]}, ensure_ascii=False, indent=1))
     return rc
 
 
-def _doctor_testo(args: argparse.Namespace, extra: list[str]) -> int:
+def _doctor_testo(args: argparse.Namespace, extra: list[str], plugin: dict | None = None) -> int:
     problems = 0
 
     def ok(label: str) -> None:
@@ -849,6 +860,13 @@ def _doctor_testo(args: argparse.Namespace, extra: list[str]) -> int:
     except Exception as exc:  # doctor non deve mai crashare
         warn(f"check asset di terzi fallito: {exc}")
 
+    if plugin is not None and plugin["plugin"]:
+        from dmcore import doctor_plugin as dp
+        print("  (il doctor esegue il codice dei plugin accesi)")
+        print("\n".join(dp.testo(plugin)))
+    if plugin is not None and not plugin["ok"]:
+        print(f"[dm] doctor: {plugin['errori']} errori di plugin")
+        return 1
     if problems:
         print(f"[dm] doctor: {problems} avvisi")
         return 0 if args.ci else 1
@@ -1036,7 +1054,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("doctor", help="diagnosi ambiente")
     p.add_argument("--ci", action="store_true", help="in CI: gli avvisi non falliscono")
     p.add_argument("--json", action="store_true",
-                   help="un solo oggetto JSON su stdout (versione, ok, avvisi, controlli)")
+                   help="un solo oggetto JSON su stdout (versione, ok, avvisi, controlli, plugin)")
+    p.add_argument("--plugin", metavar="NOME",
+                   help="solo i controlli di questo plugin (R-313): esce 1 se trova un errore. Il doctor esegue il codice dei plugin accesi")
 
     p = sub.add_parser("registro", help="il registro unico dei comandi (R-311, ADR-0193)")
     p.add_argument("--json", action="store_true", help="un solo oggetto JSON su stdout")

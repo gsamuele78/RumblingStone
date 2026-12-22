@@ -83,6 +83,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eval_metriche as em  # noqa: E402
 import instradamento_skill as isk  # noqa: E402
 import catena_agenti as ca  # noqa: E402
+from dmcore import gh  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRO = ROOT / ".claude" / ".uso-agenti.jsonl"
@@ -789,13 +790,10 @@ def cancello_github(strumento: str, inp: dict) -> "str | None":
 def _rami_della_pr(numero: int, owner: str, repo: str) -> "tuple[str, str] | None":
     """(base, head) di una PR letti con `gh api`, o None se non si leggono."""
     try:
-        r = subprocess.run(["gh", "api", f"repos/{owner}/{repo}/pulls/{int(numero)}", "--jq",
-                            '.base.ref + " " + .head.ref'], capture_output=True, text=True,
-                           timeout=5)  # sotto i 10 s dell'hook
-    except (OSError, subprocess.SubprocessError, ValueError):
+        pr = gh.api(f"repos/{owner}/{repo}/pulls/{int(numero)}", timeout=5)  # sotto i 10 s dell'hook
+        return (pr["base"]["ref"], pr["head"]["ref"])
+    except (gh.GhError, OSError, ValueError, KeyError, TypeError):
         return None
-    parti = r.stdout.split()
-    return (parti[0], parti[1]) if r.returncode == 0 and len(parti) == 2 else None
 
 
 def cancello_pr(strumento: str, inp: dict) -> "str | None":

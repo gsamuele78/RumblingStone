@@ -42,7 +42,7 @@ dalla **Open Game License 1.0a**, non da CC BY-NC-SA. Le due cose convivono
 nello stesso repo perché riguardano **porzioni diverse** del materiale: la prosa
 originale è nostra e va sotto CC; ciò che deriva dall'SRD resta OGC.
 
-Le fonti OGC sono **due**, e per un po' questo file ne dichiarava una sola:
+Le fonti OGC sono **tre** (le prime due da sempre, Pathfinder 2e dal 21/12/2026, sotto):
 
 | Fonte | Cosa ne viene | Dove sta |
 |---|---|---|
@@ -81,6 +81,29 @@ chiede di non aggiungerne altre a suo nome:
 
 Chi fa uscire dal repo dati o testi dell'SRD 5.2.1 porta con sé la frase. Si può scrivere
 «compatibile con la quinta edizione» (o «5E compatible»), senza altri riferimenti a Wizards.
+
+#### I dati di Pathfinder 2e vengono da Archives of Nethys, sotto la Community Use Policy di Paizo e l'OGL
+
+`sistemi/pf2e/dati/` contiene nomi e numeri letti dall'indice di Archives of Nethys (2e.aonprd.com): oggi le
+condizioni; i pericoli, le malattie e le maledizioni arrivano col lotto 3 di R-320 (#1018), le abilità col lotto 4
+(#1022). La pagina `Licenses.aspx` dell'Archives (letta il 21/12/2026) dice che il sito usa marchi e diritti di
+Paizo Inc. sotto la **Community Use Policy** (paizo.com/licenses/communityuse), che non è pubblicato né approvato da
+Paizo e che non può farsi pagare, e riporta il testo dell'**Open Game License** (la pagina lo intesta 1.0a, la sua
+Section 15 lo scrive «v 1.0»). In fondo ha una **Section 15** con i titolari dei diritti di ogni libro. Non c'è
+nessuna riga ORC.
+
+- **Terza fonte OGC.** Pathfinder 2e si aggiunge alle due della tabella sopra. Le voci della Section 15 che
+  riguardano i libri da cui il repo legge (Archives of Nethys, Core Rulebook, Gamemastery Guide, GM Core, Player
+  Core) sono in [`OGL.txt`](OGL.txt), copiate da quella pagina, come chiede la catena sopra.
+- **Nomi d'avventura.** I nomi dei pericoli, delle malattie, delle maledizioni, delle condizioni e delle abilità che
+  esistono solo in un'avventura non entrano nel repo, che è pubblico: per prudenza li trattiamo come
+  Product Identity, anche se le meccaniche, di per sé, rientrano nell'Open Game Content. Restano solo come conto per fonte
+  (`*_avventura_per_fonte`). I titoli dei prodotti compaiono come chiave di quei conti, come attribuzione della fonte.
+- **Uso.** Il repo non vende nulla. Il divieto di farsi pagare è dichiarato dall'Archives sulla propria pagina: la
+  Community Use Policy non è stata letta su paizo.com.
+- **Prima che qualcosa esca dal repo** il gate d'uscita di `rumblingstone-edizione` va passato sui dati PF2e: tocca a
+  Jfs. Non si aggiungono diciture a nome di Paizo: «not published, endorsed, or specifically approved by Paizo» vale
+  anche per questo repo.
 
 ### 2. I marchi altrui non si licenziano perché si nominano
 

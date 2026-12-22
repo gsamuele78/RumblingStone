@@ -5,7 +5,7 @@ Tre misure, tutte su processi veri che parlano il protocollo su stdio:
 
   parita   stesso elenco di tool e stesso esito, tool per tool, su una serie
            di chiamate di sola lettura e di rifiuti (tool sconosciuto, tool che
-           scrive senza --allow-write)
+           scrive senza --allow-write, argomento fuori schema)
   avvio    tempo dall'avvio del processo alla risposta di `initialize`, mediana
            di N prove, per ciascuno dei due server
   bundle   le ruote che servono a `mcp`, per una piattaforma: numero, peso,
@@ -41,7 +41,7 @@ CON_SDK = ROOT / "scripts" / "mcp_server_sdk.py"
 SOGLIE = {"parita_min": 1.0, "avvio_assoluto_max_s": 1.5,
           "ruote_compilate_max": 4, "peso_max_mb": 15.0}
 
-#: Chiamate di prova. Il primo tool è uno che esiste e non scrive; gli ultimi due devono essere rifiutati.
+#: Chiamate di prova. Il primo tool è uno che esiste e non scrive; gli ultimi tre devono essere rifiutati.
 CHIAMATE = [
     ("tools_manifest", {"check": True}),
     ("sistemi", {"check": True}),

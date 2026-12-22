@@ -78,6 +78,10 @@ Il lotto 2 di R-320 aggiunge a `dnd5e` la seconda capacità con dati, `regole.ve
 
 Il lotto 3 di R-320 porta a `pf2e` i pericoli, le malattie e le maledizioni (`regole.trappole` e `regole.veleni_malattie`), letti dall'indice di Archives of Nethys con `plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py`. I manuali di regole vanno in `regola` e `legacy` (a parità di nome vale l'uscita più recente), le avventure solo come conto per fonte perché i loro nomi sono Product Identity; i veleni di PF2e sono oggetti e restano fuori. Come per le condizioni, l'estrattore rifiuta un indice senza Core Rulebook, GM Core o Gamemastery Guide.
 
+Il lotto 4 di R-320 porta a `dnd5e` e a `pf2e` le abilità come `regole.abilita_usi` (nome e caratteristica chiave), con `plans/esperimenti/r320-abilita-5x-pf2e/estrai_abilita_5x_pf2e.py`: 18 abilità dall'API 2024 per 5e (nessuna usa Costituzione), 17 di Player Core, 17 legacy di Core Rulebook e il conto delle 16 d'avventura per PF2e, senza nomi. Non sono `lessico.abilita`: in 3.5 e in PF1e quella capacità è il lessico italiano dei termini ufficiali (ADR-0110), letto da `validate_prosa` e `domande_developer`, e un elenco inglese lo falserebbe. Né 5e né PF2e danno nei dati «solo addestrate» o «penalità di armatura» per abilità, quindi mancano. Le trappole di 5e non hanno fonte: l'API 2024 non ha un endpoint delle trappole.
+
+I limiti noti dei dati di 5.x e PF2e (R-321): la licenza di Archives of Nethys sta in `LICENSES.md` e il gate d'uscita di `rumblingstone-edizione` va passato prima che qualcosa esca dal repo; le trappole di 5e non hanno dati perché l'API 2024 non ha un endpoint delle trappole; la penalità di armatura delle abilità di PF2e non è nell'indice e non è nei dati.
+
 ## 7 · Errori già visti
 
 - Un numero «dell'SRD» scritto a memoria: con i mirror una prova ha trovato nove discrepanze vere.

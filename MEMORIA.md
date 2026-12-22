@@ -87,22 +87,22 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-305: `con_drain` in `mcp_server_sdk.py` tiene aperta la lettura, alla fine di… | 🟢 Prova eseguita. 🟡 Parziale: provato sul caso della pipe chiusa subito; resta un adattamento nostro finché l'SDK non corregge. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319, seguito: il lettore conosce un passo di taglia in su da Medium a Colossa… | 🟢 Prova eseguita, 80 test passano (4 nuovi in `TestAvanzataDiUnaTaglia`). Due passi o più e un passo in giù restano non verificabili. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-321: i limiti trovati nei lotti di R-320 scritti dove si leggono.… | MS-0538 (provvisoria) |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-303: un solo helper per GitHub, `dmcore/gh.py` (`api`, `api_args`, `esegui`;… | 🟢 Prova eseguita: i test dei nove script passano. 🟡 Parziale: `release_notes.py` (`gh release`) e la fonte skypilot di `gpu_orchestra.py` restano fuori. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319 lotto 3: `verifica_scheda` legge i bonus di BAB e tiri salvezza di una cl… | 🟡 Parziale: restano dadi e GS senza pagina del manuale, la ricalibrazione dell'incontro della guardia e le schede senza fonte legale. |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 4: le abilità di 5e (18) e di PF2e (17 di Player Core, 17 legacy, 1… | MS-0534 (provvisoria) |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-313: `dm.py doctor` raccoglie `dm_verifica` di ogni plugin acceso (stati `ok`… | 🟡 16 test (guasto, sano, json); la prova da REST attende R-237; limiti dichiarati: il doctor esegue il codice dei plugin, senza timeout né isolamento, e non ri… |
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-236 (primo lotto): `integrazioni.toml` con schema e… | 🟡 17+ test, 4 ostili; restano i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 e `dm_verifica` dentro `doctor` (R-313) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 3: pericoli, malattie e maledizioni di PF2e dall'indice di Archives… | MS-0532 (provvisoria) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-236 (primo lotto): `integrazioni.toml` con schema e… | 🟡 17+ test, 4 ostili; restano i piloti ComfyUI e Homebrewery con uscite identiche alla foto di R-235 e `dm_verifica` dentro `doctor` (R-313) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302, correzione: `tools_manifest` importa `jsonschema` solo dentro `validate`… | 🟢 Prova eseguita, 44 test passano; il nuovo test blocca jsonschema e controlla import e uscita 2 di `validate`. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-315: REST, MCP e riga di comando nascono dal registro. Il catalogo MCP del se… | 🟡 Il server MCP elenca i tool dal registro e il banco prima/dopo dà uscite identiche (46 test del server e dell'esecutore passano, catalogo uguale al manifest… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302: il manifest dei tool si valida con `jsonschema` (scelta di Jfs, ruote co… | 🟡 `jsonschema` è in testing con un cancello bloccante che lo usa: promozione a stable da fare. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-314: i permessi di scrittura si dichiarano, si applicano e si provano.… | 🟢 I 24 comandi di `dm.py` dichiarano `scrive`: 5 `False` (doctor, plugin, regola, registro, sistemi), 19 `True`; l'avviso di R-311 diventa errore. In sola lett… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-301, correzione: `write_group` scrive il nome del gruppo con `yaml.safe_dump`… | 🟢 Prova eseguita, 10 test passano; senza la correzione il nuovo test fallisce su 4 nomi. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320: i veleni di 5e registrano anche il danno ricorrente di Pale Tincture (… | MS-0526 |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-301: PyYAML al posto dei due parser YAML a mano (`dmcore/config.py`,… | 🟢 Prova eseguita, 60 test passano. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-300: censimento delle soluzioni nostre contro lo standard della community (24… | 🟡 Censimento in sola lettura; R-305 aggiunge il server MCP con SDK (`scripts/mcp_server_sdk.py`, `scripts/misura_mcp_sdk.py`, job `mcp-sdk` in testing, non blo… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-312: il contratto del plugin. `plugin.toml` ha uno schema JSON, un esempio co… | 🟢 Contratto in piedi. Otto chiavi (nome, versione, descrizione, canale, modulo, capacita, dipendenze_esterne, comandi), ogni comando con riassunto, `scrive`, s… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 534 voci, l'ultima MS-0534 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 540 voci, l'ultima MS-0540 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
