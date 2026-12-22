@@ -73,13 +73,6 @@ Quello che si paga:
   il titolo giusto. L'implementazione ha contato 168 rimandi in Terros e 188
   nel Drappo senza sbagli, e 360 link nel volume, di cui 9 dell'indice
   analitico che lo script non legge;
-- `misura_ordine.py` leggeva i ruoli dai titoli con il «§»: con i titoli nuovi
-  `misura_stampa.py --tutti --check` segna 1 difetto d'ordine nella serata «La
-  notte e l'alba» e 5 nel volume d'arco, con tetto 0. Prima erano 0 e 0. Il
-  job di CI «Misure di stampa» resta rosso finché non si correggono;
-- senza «CR 15» nel titolo di Terros, `build_monster_catalog.py` prende il master
-  DEF-1 per un mostro di CR 12 e il controllo del Bestiario è rosso: si
-  corregge nello script, non rigenerando il catalogo;
 - la catena HTML e Homebrewery stampa ancora i «§»;
 - il formato A5 non è provato, e le pagine interne non sono state rilette
   tutte a occhio;

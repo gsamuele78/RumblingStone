@@ -211,7 +211,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 - [ ] **R-336** Indice di una pagina e rimandi senza «§» nei booklet da stampa
   - Padre: B · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: Jfs 22/12 nel thread «Chiudere il piano standard stampa» (cmsg_019sykApdKEBBe8D8NJyiFEGKPorvi1roQxoGoYWZxExnE, cmsg_019sykApdKEBBe8D8NJyiFEGNgvvz7d8fLkW11bGeB2PXH, cmsg_019sykApdKEBBe8D8NJyiFEGHSGHfjYQBqJutJ6bMynZZJ) · Budget: 40 · Thread: Chiudere il piano standard stampa · Milestone: v1.6.0
-  - Chiusura: l'indice dei booklet porta titoli brevi su due livelli, senza EL né GS; il livello sta accanto al titolo nella pagina; in stampa i rimandi danno la pagina al posto del «§», che resta nei sorgenti (ADR-0198). Il volume d'arco tiene `indice_profondita: 1`. Aperto: `misura_ordine.py` non riconosce i titoli nuovi e il job «Misure di stampa» segna 1 e 5 difetti d'ordine contro un tetto di 0; il catalogo dei mostri prende il master DEF-1 per un mostro da quando il titolo di Terros ha perso «CR 15».
+  - Chiusura: l'indice dei booklet porta titoli brevi su due livelli, senza EL né GS; il livello sta accanto al titolo nella pagina; in stampa i rimandi danno la pagina al posto del «§», che resta nei sorgenti (ADR-0198). Il volume d'arco tiene `indice_profondita: 1`.
   - Misura: `python3 scripts/misura_stampa.py --tutti --check`; PDF composti prima e dopo il 22/12. Sessione di Terros 68 → 67 pagine e indice 3 → 1; volume d'arco ARC-07 322 → 325; Drappo del DM 91 → 88 e indice 6 → 3.
   - Criteri:
     - [x] la conversione ha i suoi test, con il rimando ambiguo che si segnala · `python3 -m pytest -q scripts/tests/test_indice_stampa.py`

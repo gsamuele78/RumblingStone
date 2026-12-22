@@ -3,6 +3,7 @@
 Il modulo è `dmcore.indice_stampa`: lavora sul sorgente Typst già generato,
 quindi qui bastano pezzi di Typst scritti a mano, senza compilare niente.
 """
+import json
 import re
 import sys
 import unittest
@@ -181,8 +182,9 @@ class TestIndiceStampa(unittest.TestCase):
         assert "Il quadro" in voci and "Sotto" not in voci
 
     def test_il_volume_che_cita_i_capitoli_tiene_il_numero_romano(self):
-        typ = '#capitolo-aperto("II · Master", none)\n'
-        cap = {"II · Master": ix.Capitolo("II · Master", breve="Il Piano")}
+        nome = "II · Il Piano della Terra"
+        typ = f'#capitolo-aperto("{nome}", none)\n'
+        cap = {nome: ix.Capitolo(nome, breve="Il Piano")}
         assert 't: "II · Il Piano"' in ix.applica_a(typ, cap, romani=True).typ
         assert 't: "Il Piano"' in ix.applica_a(typ, cap).typ
 
@@ -334,6 +336,27 @@ class TestDiChiEIlRimando(unittest.TestCase):
         e = ix.applica_a(typ, capitoli, corpus="Il highlight per i PG.")
         self.assertIn("«Highlight per PG»", _ultima(e))
         self.assertIn("«Gli Xorn»", _ultima(e))
+
+
+class TestIlCancelloDellOrdine(unittest.TestCase):
+    """`misura_ordine` legge l'indice e i segnalibri, che non hanno più il «§»."""
+
+    def test_un_capitolo_numerato_tiene_il_nome_del_manifest(self):
+        capitoli = {"III · Il cast: chi c'è": ix.Capitolo("III · Il cast: chi c'è", breve="La cassetta del DM"),
+                    "IV · La cassetta del DM: cast": ix.Capitolo("IV · La cassetta del DM: cast",
+                                                               breve="La cassetta del DM")}
+        typ = "".join(f'#capitolo-aperto({json.dumps(c, ensure_ascii=False)}, none)\n== Sezione\n'
+                      for c in capitoli)
+        voci = ix.applica_a(typ, capitoli, romani=True).typ
+        self.assertIn('t: "III · Il cast: chi c\'è"', voci)
+        self.assertIn('t: "IV · La cassetta del DM"', voci)
+
+    def test_le_regole_dei_ruoli_non_cercano_il_segno(self):
+        radice = Path(__file__).resolve().parents[2]
+        con_segno = [f"{m.name}: {r['titolo']}" for m in radice.glob("**/*.manifest.json")
+                     for r in json.loads(m.read_text(encoding="utf-8")).get("ruoli_sezioni", [])
+                     if "§" in r["titolo"] + r.get("riassume", "")]
+        self.assertEqual(con_segno, [])
 
 
 class TestTitoliEDirettive(unittest.TestCase):

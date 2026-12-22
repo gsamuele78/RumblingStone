@@ -581,7 +581,12 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
             cap = capitoli.get(qui) or Capitolo(qui)
             breve = cap.breve or re.sub(r"^[^\w«]+", "", qui)
             if romani and cap.breve and (n := re.match(r"[IVXL]+ · ", qui)):
-                breve = n.group(0) + breve
+                # accanto al numero sta il nome del capitolo: un breve che ne
+                # porta un altro (il manifest ha ribattezzato il file) non vale
+                # (le prime due parole, come le confronta R8 di `misura_ordine`)
+                sue = re.findall(r"\w+", cap.breve.lower())[:2]
+                stesso = re.findall(r"\w+", qui[n.end():].lower())[:len(sue)] == sue
+                breve = n.group(0) + cap.breve if stesso else qui
             fuori.append(_voce("lettera" if cap.lettera and profondita >= 2 else "capitolo", breve))
             fuori.append(riga)
             continue
