@@ -267,6 +267,16 @@
   (numero: numero, colore: colore, capitolo: riga-capitolo, parti: parti, corrente: corrente,
    sotto: if corrente >= 0 { to-string(parti.at(corrente).body) } else { "" })
 }
+// Le prove del piè di pagina (Jfs 22/12), non ancora decise. «piede-a»: nastro col
+// solo capitolo e numero di pagina in uno scudo nell'angolo basso esterno.
+// «piede-b»: nastro col capitolo sulle sinistre e la sezione sulle destre, solo
+// il numero sulle aperture di capitolo, linguetta che scende a ogni capitolo.
+#let _PIEDE = ("piede-a", "piede-b")
+#let _scudo(colore, numero) = box(width: 24pt, height: 19pt)[
+  #place(polygon(fill: colore, stroke: 0.8pt + seppia,
+    (0pt, 0pt), (24pt, 0pt), (24pt, 11pt), (12pt, 19pt), (0pt, 11pt)))
+  #place(top + center, dy: 3pt)[#text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#numero]]
+]
 #let fregio-lunga(titolo) = context {
   let pag = here().page()
   if pag == 1 { return }
@@ -293,7 +303,11 @@
     }
     parole.join(" ") + "…"
   }
-  pdf.artifact(place(top + (if destra { right } else { left }), dx: if destra { -0.5cm } else { 0.5cm }, dy: 0.5cm)[
+  // variante b: la linguetta scende di un gradino a ogni capitolo (indice a unghia)
+  let dy = if VARIANTE.fregio == "piede-b" {
+    0.5cm + (page.height - H - 1cm - 2.0cm) * calc.rem(calc.max(d.numero - 1, 0), 8) / 7
+  } else { 0.5cm }
+  pdf.artifact(place(top + (if destra { right } else { left }), dx: if destra { -0.5cm } else { 0.5cm }, dy: dy)[
     #block(width: W, height: H, fill: d.colore, radius: (bottom-left: 2pt, bottom-right: 2pt), clip: true)[
       #set text(font: TITOLI, fill: avorio, weight: 600, hyphenate: false)
       #align(center + top)[
@@ -328,9 +342,16 @@
   let destra = calc.odd(pag)
   if here().page() == 1 { return align(center)[#text(size: 9pt, fill: seppia)[#text(size: 7pt)[⬦]~#pag~#text(size: 7pt)[⬦]]] }
   let d = _lunga-dati()
-  let testo = if d.sotto != "" { d.sotto } else { d.capitolo }
-  let badge = box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
-    #text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#pag]]
+  let modo = VARIANTE.fregio
+  let testo = if modo == "piede-a" or (modo == "piede-b" and not destra) { d.capitolo }
+              else if d.sotto != "" { d.sotto } else { d.capitolo }
+  let badge = if modo in _PIEDE { _scudo(d.colore, pag) } else {
+    box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
+      #text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#pag]]
+  }
+  // apertura di capitolo (b): solo il numero, il titolo è già in testa alla pagina
+  let apre = modo == "piede-b" and query(heading.where(level: 1, outlined: true))
+    .any(h => h.location().page() == here().page())
   let larg = page.width - 3.5cm - 30pt
   let provo(s) = text(font: TITOLI, size: 7pt, tracking: 0.5pt, fill: avorio)[#s]
   let testo-fit = {
@@ -344,11 +365,12 @@
   }
   let band = box(width: 1fr, fill: d.colore, radius: 2pt, inset: (x: 6pt, y: 3pt))[
     #align(if destra { left } else { right })[#provo(upper(testo-fit))]]
+  if apre { return align(if destra { right } else { left })[#badge] }
   grid(columns: if destra { (1fr, auto) } else { (auto, 1fr) }, column-gutter: 4pt, align: horizon,
     ..if destra { (band, badge) } else { (badge, band) })
 }
 #let fregio-margine(titolo: "", capitolo: "") = context {
-  if VARIANTE.fregio == "lunga" { return fregio-lunga(titolo) }
+  if VARIANTE.fregio == "lunga" or VARIANTE.fregio in _PIEDE { return fregio-lunga(titolo) }
   let pag = here().page()
   if pag == 1 or VARIANTE.fregio == "nessuno" { return }
   // con rilegatura a sinistra le pagine dispari sono le destre
@@ -1232,7 +1254,8 @@
   // notte; 1,9 converge su tutti e due.
   // L'A5 non ha il fregio: il margine esterno è 1,1 cm e la linguetta, a 5 mm
   // dal bordo, ci sporgerebbe nel testo.
-  let con-fregio = not a5 and VARIANTE.fregio in ("destra", "entrambe", "lunga")
+  let con-fregio = not a5 and VARIANTE.fregio in ("destra", "entrambe", "lunga") + _PIEDE
+  let lungo = VARIANTE.fregio == "lunga" or VARIANTE.fregio in _PIEDE
   set page(
     paper: if a5 { "a5" } else { "a4" },
     // Margini SPECULARI: rilegato o pinzato, il margine interno finisce nella
@@ -1259,8 +1282,8 @@
     } },
     // il nastro in basso sta 10 pt più su del numero centrato di prima: validate_corredo
     // esige 30 pt dal bordo del foglio, e il badge con il suo respiro ne lasciava 29
-    footer-descent: if con-fregio and VARIANTE.fregio == "lunga" { 18% } else { 30% },
-    footer: if con-fregio and VARIANTE.fregio == "lunga" { nastro-lunga() } else { context {
+    footer-descent: if con-fregio and lungo { 18% } else { 30% },
+    footer: if con-fregio and lungo { nastro-lunga() } else { context {
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
     } },
