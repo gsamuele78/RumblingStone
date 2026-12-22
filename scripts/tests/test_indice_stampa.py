@@ -156,6 +156,21 @@ class TestIndiceStampa(unittest.TestCase):
         assert "));~B" in righe[-3]
         assert "#rs-pag" in righe[-2]          # il titolo c'è già: resta la forma piena
 
+    def test_in_tabella_la_preposizione_si_accorda_col_numero(self):
+        e = _converti("#tabella(2,\n  [Nel §9 si chiude; torna],\n  [quello del §11 basta],\n)")
+        righe = e.typ.rstrip("\n").split("\n")
+        assert righe[-3].startswith("  [A #rs-p((")          # «Nel p. 9» non si legge
+        assert righe[-2].startswith("  [quello di #rs-p((")
+
+    def test_master_senza_numero_con_due_master_va_dove_la_sezione_e_una_sola(self):
+        typ = ('#capitolo-aperto("I · Uno", none)\n== §1 — A\n'
+               '#capitolo-aperto("II · Due", none)\n== §2 — B\n'
+               '#capitolo-aperto("III · Tre", none)\nnel master §1 sta tutto.\n')
+        e = ix.applica_a(typ, {"I · Uno": ix.Capitolo("I · Uno", master=1),
+                               "II · Due": ix.Capitolo("II · Due", master=2),
+                               "III · Tre": ix.Capitolo("III · Tre")})
+        assert '#rs-pag(("rs-a-1", ));' in _ultima(e)
+
     def test_documento_esterno_senza_pagina(self):
         e = _converti("vale l'ADR-0014 §2, il mostro")
         assert _ultima(e) == "vale l'ADR-0014 sez.~2, il mostro"
