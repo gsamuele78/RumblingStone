@@ -2963,7 +2963,7 @@ COL →  A  B  C  D  E  F  G  H  I  J  K  L  M  N  O  P  Q  R
 LEGENDA · 🔷 = Cristallo Gigante (copertura totale, indistruttibile)
         🟫 = roccia frastagliata (difficile) · 🌱 = punto d'emersione Xorn
         🟣 = Fauci di Diamante (élite, Grande: 2×2) · 💠 = base corrosa del pilastro · 🛡️ Thorik · 🥋 Tordek · 🌙 Artemis
-        🌫 = fenditura larga 3 m, profonda 18 m (caduta 6d10, risalita Scalare CD 20)
+        🌫 = fenditura larga 3 m, profonda 18 m (caduta 6d10, risalita Scalare CD 20) ·
         💚 = geode di cristallo alto 3-5 m (copertura totale, PF 80, Durezza 8, si spacca)
         Chi emerge e morde resta in superficie fino al suo turno: Earth Glide (§5)
 ════════════════════════════════════════════════════════════════════════
