@@ -2807,6 +2807,8 @@ SCALA: Ogni carattere ~ 5 metri
 > 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 2A REVISED (VISTA 1/3/4)
 
 #### **A) Vista dall'Alto (Top-Down View) Corretta**
+
+> ⚠️ **Schema superato nelle misure.** Il cancello è largo 6 m (non 10) e il ponte levatoio è 6 × 7,5 m (non 15 m): valgono `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`, tabella delle misure. Lo schema resta per la disposizione.
 ```
 SCALA: Ogni quadrato (##) ~ 3x3 metri
                  

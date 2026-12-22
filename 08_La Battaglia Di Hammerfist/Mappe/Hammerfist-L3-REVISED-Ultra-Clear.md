@@ -108,7 +108,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone BO9-BO9 ; Scala chiusa nella roccia al bastione B2: 20 m, 6 round (3 col doppio movimento)
 @zone AJ5-AK6 ; Statua del Re Antenato
 @zone AL4-AO4 ; Porta dell'atrio
-@zone AQ4-AR4 ; torre nord del 372, con le campane
+@zone AQ4-AR4 ; torre nord del 372, con le campane: inglobata nel muro nord, senza accesso
 @zone Y19-AV24 ; Lato sud del cortile del 372: torre est e postierla
 @zone AA7-AA7 ; Incudine del 372
 @zone AR8-AR8 ; Pozzo del 372

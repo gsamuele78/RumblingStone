@@ -179,7 +179,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 69 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 ⬜ ⬜ 🔵 ⬜ ⬜ 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 70 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🔵 🔵 🔵 🔵 🔵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🟫 🟫 🟫 🟫 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔵 🔵 🔵 🔵 🔵 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 71 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🔵 🔵 🔵 🔵 🔵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔵 🔵 🔵 🔵 🔵 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
-72 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔳 🎯 🔳 🔳 🎯 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🎯 🔳 🔳 🎯 🔳 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
+72 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🪜 ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🔳 🎯 🔳 🔳 🎯 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🎯 🔳 🔳 🎯 🔳 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ 🪜 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 73 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🗼 🗼 🎯 🗼 🎯 🗼 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🚪 🚪 🚪 🚪 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🗼 🎯 🗼 🎯 🗼 🗼 🟩 🟩 🟩 🟩 🟩 🟩 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨 🪨
 74 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🌉 🌉 🌉 🌉 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
 75 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🌉 🌉 🌉 🌉 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩
@@ -214,6 +214,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 17 ; BX57 ; Riserva del cortile esterno: 2 unità di balestrieri e 1 di veterani; il DM la manda dove si apre la breccia (GS 3-4)
 @path Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel) ; BH54 AM48 AM44 BH44 BH42 BH31 BG25 BG22 BG21 ; #2c8c3c
 @path Approccio Mano Rossa (da SUD) ; BH80 BH75 ; #d62828
+@zone AB72-AB72 ; Scala a chiocciola interna della Torre Ovest: da +80 a +100 m, 36 m di gradini, 6 round in discesa (3 col doppio movimento), 12 in salita
+@zone CO72-CO72 ; Scala a chiocciola interna della Torre Est: da +80 a +100 m, 36 m di gradini, 6 round in discesa (3 col doppio movimento), 12 in salita
 @zone AE44-AE54 ; Rampa della cinta ovest: da +80 a +92 m, rampa di 16,5 m
 @zone CL44-CL54 ; Rampa della cinta est: da +80 a +92 m, rampa di 16,5 m
 @zone AS67-AV69 ; Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m

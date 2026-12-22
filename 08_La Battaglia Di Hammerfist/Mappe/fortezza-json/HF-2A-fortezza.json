@@ -961,7 +961,9 @@
     42.0
    ],
    "label": "Ghiaione ripido sotto il fianco est"
-  }
+  },
+  {"type": "🪜", "at": [40.5, 106.5], "label": "Scala a chiocciola interna della Torre Ovest: da +80 a +100 m, 36 m di gradini, 6 round in discesa (3 col doppio movimento), 12 in salita"},
+  {"type": "🪜", "at": [138.0, 106.5], "label": "Scala a chiocciola interna della Torre Est: da +80 a +100 m, 36 m di gradini, 6 round in discesa (3 col doppio movimento), 12 in salita"}
  ],
  "units": [
   {
