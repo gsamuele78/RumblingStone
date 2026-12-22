@@ -418,7 +418,7 @@ Il read-aloud apre la **Scena 10**, ed è quello su cui si chiude la prima delle
 sessioni del viaggio<!-- storico --> (la serata del 2026-09-25)<!-- /storico -->.
 
 **Terreno (callout):** camminamento in cima alle mura (+10,5 m,
-largo 3 m, con scale e rampe dal cortile: su M7-B in Q04-Q05 a nord e J16-J17 a sud) `[CANONE — DM 2026-12-22]`; brecce dove gli
+largo 3 m, con scale dal cortile: su M7-B due rampe lungo le facce interne, C08-C16 a ovest e V06-V14 a est) `[CANONE — DM 2026-12-22]`; brecce dove gli
 arieti mordono; scale d'assedio (Forza per rovesciarle); il cortile interno
 dove, alla fine, Skullcrusher cala. Vedi M7-B (arena del duello).
 
@@ -3820,7 +3820,7 @@ duello. Le wyvern no: non vedono gli invisibili, li fiutano entro 9 m.
 | Dove sono i PG | Dove cala | Come combatte |
 |---|---|---|
 | **Nel cortile, col re** | il cortile, M7-B | come scritto qui sopra |
-| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo due quadretti, e la linea di 30 m del soffio prende tutta la fila. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal camminamento), o scendere nel cortile (10,5 m di scala). Da lì vale M7-B |
+| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo due quadretti, e la linea di 30 m del soffio prende tutta la fila. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal camminamento), o scendere nel cortile (10,5 m di dislivello, 13,5 m di scala). Da lì vale M7-B |
 | **Fuori dalle mura** | la spianata davanti alla porta | come «Se il duello comincia fuori dalle mura», più sopra |
 | **In volo, visibili** | dove sono loro, se lo intercettano prima della fortezza; altrimenti la porta | **La quota è sua.** Vola a 45 m, loro a 18 (12 in armatura media o pesante): decide lui quando ingaggiare, e sta sempre più in alto. **Il soffio** in linea sui volanti allineati. ***Dissolvi magie* ad area**, solo su chi in aria lo minaccia: chi lancia incantesimi o deflagra, chi porta un barile. I nani in volo che non lo raggiungono li lascia stare, perché a terra tornerebbero utili `[CANONE — DM 2026-11-15, dalla simulazione del duello]`. Raggio 6 m, gittata 51 m, prova d20+7: contro il *volare* della pozione (CD 16) riesce 6 volte su 10, contro l'invisibilità comprata (CD 14) 7 su 10, contro quella del re (incantatore di 12°, CD 23) 1 su 4. La forma selvatica di Hella è soprannaturale e non si dissolve; per le Ali d'Ombra dell'Anello di Artemis decide il DM, perché la scheda dell'Anello non lo dice. **Chi perde il volo** scende di 18 m a round per 1d6 round e atterra illeso se tocca terra in tempo; altrimenti cade per il resto, 1d6 ogni 3 m (SRD, *volare*). Sopra la piana scende in mezzo all'orda. ***Lentezza*** (Volontà CD 17, gittata 12 m) su chi lo insegue. ***Virare*** per tornare sulla stessa linea. Le **wyvern** su chi vola, come scritto. Non si ferma in aria: *Fluttuare* resta per la prima paura |
 | **In volo, invisibili** | come sopra | con *vedere invisibilità* già addosso li vede come visibili, e vale la riga sopra. Il nome gridato li trova comunque: *colpo accurato* ignora l'occultamento |
@@ -3938,8 +3938,7 @@ Per tutti, tre cose SRD:
   - **chi lancia il gancio** (nel cortile, accanto alla gru): attacco di
     contatto a distanza, incremento 3 m, contro la CA di contatto del drago (**13** col Vecchio, che ha l'anello di protezione `[CANONE — DM 2026-11-21]`; **10** con l'Adulto)<!-- storico --> (fino al 2026-11-21: 10 per entrambi)<!-- /storico -->.
     È un'arma da lancio, quindi arriva a cinque incrementi, 15 m, con −2 al
-    tiro per ogni incremento intero di distanza (SRD, gittata): dalle gru in
-    C10 e V10 il gancio prende il drago quando picchia entro 15 m da una
+    tiro per ogni incremento intero di distanza (SRD, gittata): dalle gru in D12 e U12 il gancio prende il drago quando picchia entro 15 m da una
     delle due, contando anche la quota;
   - **chi tira** (a terra, alla corda): se il gancio prende, **Forza CD 25**
     subito, nella stessa azione preparata; chi tira insieme aiuta, +2 a testa
@@ -5102,8 +5101,8 @@ scelta generica di chierico, non legata al drago.
 Il re fa da esca nel cortile (dove sta e quando avanza: Scena 11, «Ordine di
 scena col re»). Ogni argano sta in una fossa coperta di
 assi, con la sua balista accanto: argano 1 in D-F 9-11 con la balista B1 in
-D10, il cavo ancorato alla gru C10; argano 2 in S-U 9-11 con B2 in U10,
-ancorato alla gru V10; argano 3 in N-P 14-16 con B3 in O15, ancorato
+D10, il cavo ancorato alla gru D12; argano 2 in S-U 9-11 con B2 in U10,
+ancorato alla gru U12; argano 3 in N-P 14-16 con B3 in O15, ancorato
 all'anello del selciato M15. I balestrieri stanno sul camminamento nord.
 Il pozzo T8 è sul lato est, accanto all'argano 2, e sopra la cisterna
 (Scena 11). Le posizioni vengono dalla mappa
@@ -5608,28 +5607,29 @@ La griglia ASCII da cui è generata la pianta (si modifica la griglia, poi si ri
 COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 01    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️⚫☁️☁️   Skullcrusher in quota, circa 45 m (V1)
 02    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️   zona aerea: serve volo o gittata
-03    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰
-04    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🪜🏰🗼🔔🏰🏰🏰🏰   camminamento +10,5 m (righe 03-04) · O-P porta alla montagna · Q scala nord · S torre nord, T campane
-05    🏰⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🪜🟫🟫🟫🟫🟫🏰🏰   B-E fucina originale (C-D forgia) · L-M la statua del re
-06    🏰⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🟫🏰🏰   macerie: copertura +4 CA
-07    🏰🏰⚒🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰   C l'incudine del rito (Scena 12)
-08    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🟫🏰🏰   T il pozzo: sotto c'è la cisterna
-09    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰   impronta del drago, 4,5 m
-10    🏰🏰🏗🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰🏰   C e V le gru: sul ciglio del cortile, con le corde
-11    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
-12    🏰🏰🟫🟫🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🟫🟫🏰🏰   macerie: copertura +4 CA
-13    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
-14    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
-15    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
-16    🏰🏰🟫🔵🟫🟫🔵🟫🟫🪜🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🟫🟫🏰🏰   i 4 PG
-17    🏰🏰🏰🏰🏰🏰🏰🏰🏰🪜🏰🔵⬜🏰🏰🏰🏰🏰🏰🏰🏰⬜⬜🏰   Re Thorek I, alle spalle dei PG
-18    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
+03    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳
+04    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🗼🔔🔳🔳🔳🔳   camminamento +10,5 m (righe 03-04) · O-P porta alla montagna · S torre nord, T campane
+05    🔳⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫⬜🔳🔳   B-E fucina originale (C-D forgia) · L-M la statua del re
+06    🔳⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🪜🔳🔳   macerie: copertura +4 CA
+07    🔳🔳⬜⚒🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D l'incudine del rito (Scena 12)
+08    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🪜🔳🔳   T il pozzo: sotto c'è la cisterna
+09    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   impronta del drago, 4,5 m
+10    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D e U le gru, con le corde; C e V le scale
+11    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+12    🔳🔳🪜🏗🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🏗🪜🔳🔳   macerie: copertura +4 CA
+13    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+14    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+15    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🔳🔳
+16    🔳🔳🪜🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🔵🟫🔳🔳   i 4 PG
+17    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔵⬜🔳🔳🔳🔳🔳🔳🔳🔳⬜⬜🔳   Re Thorek I, alle spalle dei PG
+18    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
 ════════════════════════════════════════════════════════════════════════
 LEGENDA · ☁️ zona aerea, righe 01-02 (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
 principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
-🏰 mura e camminamento sul colmo (+10,5 m, 2 quadretti, arcieri nani) · 🪜 scala da cortile a camminamento · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
+🔳 camminamento sul colmo delle mura (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
+dal cortile al camminamento (pianerottoli in C07 e V05) · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
 @north N
@@ -5644,8 +5644,12 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 @mark 9 ; T4 ; Le campane della torre nord
 @mark 10 ; W18 ; La postierla
 @mark 11 ; U16 ; Durik, accanto a Hella
-@mark 12 ; W2 ; Wyvern 1, di scorta: entra dal round 2
-@mark 13 ; X2 ; Wyvern 2, di scorta: entra dal round 2
+@mark 12 ; N2 ; Wyvern 1, di scorta: entra dal round 2
+@mark 13 ; O2 ; Wyvern 2, di scorta: entra dal round 2
+@zone A03-X04 ; CAMMINAMENTO +10,5 m
+@zone A17-X18 ; CAMMINAMENTO +10,5 m
+@zone A08-B16 ; +10,5 m
+@zone W05-X16 ; +10,5 m
 @tipo tattica esterno
 @luogo Hammerfist ≈372 DR, il cortile interno e la porta principale
 @quota 620 m ; s.l.m. [CANONE — DM 2026-11-04: piana a 520 m, come nel 1372 di ARC-08]
@@ -5659,8 +5663,8 @@ prende tutti. Il re è alle loro spalle, a L17.
 
 Se il re esce come esca (A.5), va da L17 a L13; il drago atterra in K-M 9-11.
 Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
-D-F 9-11 (B1 in D10, ancorato alla gru C10), S-U 9-11 (B2 in U10, ancorato
-alla gru V10), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
+D-F 9-11 (B1 in D10, ancorato alla gru D12), S-U 9-11 (B2 in U10, ancorato
+alla gru U12), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
 resta sul lato est, sopra la cisterna. La griglia qui sopra non li segna
 ancora: la pianta con gli argani è
 <!-- apparato -->`Immagini/mappa-argani-m7b.png` (li disegna ancora in C-E e T-V, sopra le gru: vale il testo)<!-- /apparato -->, e va

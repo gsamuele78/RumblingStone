@@ -680,28 +680,29 @@ Skullcrusher entra dall'alto sul cortile interno → M7-B.
 COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 01    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️⚫☁️☁️   Skullcrusher in quota, circa 45 m (V1)
 02    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️   zona aerea: serve volo o gittata
-03    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰
-04    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🪜🏰🗼🔔🏰🏰🏰🏰   camminamento +10,5 m (righe 03-04) · O-P porta alla montagna · Q scala nord · S torre nord, T campane
-05    🏰⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🪜🟫🟫🟫🟫🟫🏰🏰   B-E fucina originale (C-D forgia) · L-M la statua del re
-06    🏰⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🟫🏰🏰   macerie: copertura +4 CA
-07    🏰🏰⚒🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰   C l'incudine del rito (Scena 12)
-08    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🟫🏰🏰   T il pozzo: sotto c'è la cisterna
-09    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰   impronta del drago, 4,5 m
-10    🏰🏰🏗🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰🏰   C e V le gru: sul ciglio del cortile, con le corde
-11    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
-12    🏰🏰🟫🟫🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🟫🟫🏰🏰   macerie: copertura +4 CA
-13    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
-14    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
-15    🏰🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰🏰
-16    🏰🏰🟫🔵🟫🟫🔵🟫🟫🪜🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🟫🟫🏰🏰   i 4 PG
-17    🏰🏰🏰🏰🏰🏰🏰🏰🏰🪜🏰🔵⬜🏰🏰🏰🏰🏰🏰🏰🏰⬜⬜🏰   Re Thorek I, alle spalle dei PG
-18    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
+03    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳
+04    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🗼🔔🔳🔳🔳🔳   camminamento +10,5 m (righe 03-04) · O-P porta alla montagna · S torre nord, T campane
+05    🔳⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫⬜🔳🔳   B-E fucina originale (C-D forgia) · L-M la statua del re
+06    🔳⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🪜🔳🔳   macerie: copertura +4 CA
+07    🔳🔳⬜⚒🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D l'incudine del rito (Scena 12)
+08    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🪜🔳🔳   T il pozzo: sotto c'è la cisterna
+09    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   impronta del drago, 4,5 m
+10    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D e U le gru, con le corde; C e V le scale
+11    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+12    🔳🔳🪜🏗🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🏗🪜🔳🔳   macerie: copertura +4 CA
+13    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+14    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+15    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🔳🔳
+16    🔳🔳🪜🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🔵🟫🔳🔳   i 4 PG
+17    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔵⬜🔳🔳🔳🔳🔳🔳🔳🔳⬜⬜🔳   Re Thorek I, alle spalle dei PG
+18    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
 ════════════════════════════════════════════════════════════════════════
 LEGENDA · ☁️ zona aerea, righe 01-02 (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
 principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
-🏰 mura e camminamento sul colmo (+10,5 m, 2 quadretti, arcieri nani) · 🪜 scala da cortile a camminamento · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
+🔳 camminamento sul colmo delle mura (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
+dal cortile al camminamento (pianerottoli in C07 e V05) · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
 @north N
@@ -716,9 +717,12 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 @mark 9 ; T4 ; Le campane della torre nord
 @mark 10 ; W18 ; La postierla
 @mark 11 ; U16 ; Durik, accanto a Hella
-@mark 12 ; W2 ; Wyvern 1, di scorta: entra dal round 2
-@mark 13 ; X2 ; Wyvern 2, di scorta: entra dal round 2
-@mark 14 ; H17 ; Camminamento in cima alle mura: +10,5 m, largo 3 m
+@mark 12 ; N2 ; Wyvern 1, di scorta: entra dal round 2
+@mark 13 ; O2 ; Wyvern 2, di scorta: entra dal round 2
+@zone A03-X04 ; CAMMINAMENTO +10,5 m
+@zone A17-X18 ; CAMMINAMENTO +10,5 m
+@zone A08-B16 ; +10,5 m
+@zone W05-X16 ; +10,5 m
 @tipo tattica esterno
 @luogo Hammerfist ≈372 DR, il cortile interno e la porta principale
 @quota 620 m ; s.l.m. [CANONE — DM 2026-11-04: piana a 520 m, come nel 1372 di ARC-08]
@@ -732,22 +736,28 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
   sud si guarda giù: la spianata degli arieti 30,5 m più in basso, nuda, e oltre
   il ciglio la piana, circa 110 m sotto, con le tende fino all'orizzonte.
 - **Terreno & altitudini**: **zona aerea** ☁️ (righe 01-02, quota; il drago vi resta:
-  serve **volo o gittata**); **camminamento sul colmo +10,5 m** 🏰 (arcieri nani, copertura e
+  serve **volo o gittata**); **camminamento sul colmo +10,5 m** 🔳 (arcieri nani, copertura e
   altezza; il colmo ovest è interrotto dalla fucina in B05-B06, il cui muro fa da secondo quadretto); **macerie** 🪨 (copertura +4 CA) al suolo; **impronta d'atterraggio** ⚔
   (dove il drago Enorme si posa se scende).
+- **Spazio utile**: fra le due scale (colonne D-U, righe 05-16) restano 27 m
+  × 18 m, meno fucina, statua e pozzo.
+- **Le due scale**: C08-C16 (pianerottolo in C07) e V06-V14 (pianerottolo in
+  V05), 9 quadretti ciascuna, 13,5 m di rampa per 10,5 m di dislivello. In salita
+  ogni quadretto ne costa 2 di movimento<!-- apparato --> `[INFERRED — Quanto costa salire le scale del cortile?; base: l'SRD dà 2 quadretti per il pendio ripido, non per le scale]`<!-- /apparato -->:
+  con velocità 6 m tutta la scala chiede tre azioni di movimento, due round.
 - **Cosa c'è nel cortile** (la tabella «IL CORTILE» della Scena 11, sulla
   griglia dal 2026-10-08, lotto D28): la **fucina originale** a B-E05, con la
   forgia accesa a C-D05, che è la prima forgia della fortezza (D45); davanti,
-  l'**incudine del rito** a C07 (Scena 12); il **pozzo** a T08, sopra la
-  cisterna; le **campane** della torre nord a T04; le due **gru** a C10 e V10,
+  l'**incudine del rito** a D07 (Scena 12); il **pozzo** a T08, sopra la
+  cisterna; le **campane** della torre nord a T04; le due **gru** a D12 e U12,
   con le corde sul ciglio del cortile; la **statua del re** a L-M05 (la
   sola, Scena 3); la **porta principale** con la targa a L-M18, la **postierla**
   a W18 sotto la torre est (D44); la porta che entra nella montagna a O-P04.
   Distanze utili: dall'impronta del drago (K-M 09-11) la forgia è a ~12 m, il
   pozzo a ~10 m. **Le gru non sono alla pari**: il gancio arriva a 15 m contando
-  la quota; da C10 il bordo dell'impronta è a 12 m in piano (prima 13,5 m da B10), quindi il gancio
-  prende il drago posato o fino a 9 m di quota; da V10 è a 13,5 m in
-  piano (prima 15 m da W10), e il gancio lo prende fino a 6,5 m di quota.
+  la quota; da D12 il bordo dell'impronta è a 10,5 m
+  in piano, quindi il gancio prende il drago posato o fino a 10,5 m di quota; da
+  U12 è a 12 m in piano, e il gancio lo prende fino a 9 m di quota.
   Le gru ora stanno sul ciglio interno del cortile, non sul camminamento.
 - **Nel 1372** (D46, D48): questo cortile è il nucleo del cortile interno di
   ARC-08 (D46), ingrandito nei secoli; la statua del re è la **statua del Re
@@ -758,7 +768,7 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
   sfalsale su due righe, perché una linea di 30 m lungo la riga 16 li prende tutti.
   Skullcrusher a V1, quota ~45 m: il soffio è una linea
   di 30 m, quindi al round 1 prima scende entro 30 m dai PG (movimento), poi
-  soffia (azione standard). Le 2 wyvern di scorta (W2, X2) entrano dal round 2
+  soffia (azione standard). Le 2 wyvern di scorta (N2, O2) entrano dal round 2
   (Scena 11, sidebar di scala). I Treant dell'alba, se uno viene richiamato,
   entrano dalla porta principale L-M18.
   **Nota DM [INFERRED]**. Domanda: nel 372 c'è un passaggio segreto dietro la statua del

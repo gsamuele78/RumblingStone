@@ -25,10 +25,10 @@
   ],
   "ancore372": {
     "fucina": {"celle": ["B05-E05"], "simboli": ["⬛", "🏮"]},
-    "incudine": {"celle": ["C07"], "simboli": ["⚒"]},
+    "incudine": {"celle": ["D07"], "simboli": ["⚒"]},
     "pozzo": {"celle": ["T08"], "simboli": ["🟦"]},
     "campane": {"celle": ["T04"], "simboli": ["🔔"]},
-    "gru": {"celle": ["C10", "V10"], "simboli": ["🏗"]},
+    "gru": {"celle": ["D12", "U12"], "simboli": ["🏗"]},
     "postierla": {"celle": ["W18"], "simboli": ["🚪"]},
     "torre-est": {"celle": ["X18"], "simboli": ["🗼"]},
     "statua": {"celle": ["L05-M05"], "simboli": ["🗿"]},
