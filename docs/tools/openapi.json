@@ -22140,6 +22140,159 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/stato_scena": {
+   "post": {
+    "operationId": "stato_scena",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "check": {
+          "description": "Controlla gli esempi di scripts/schemas/esempi/.",
+          "type": "boolean"
+         },
+         "immagine": {
+          "description": "Boccia un'immagine con celle non quadrate oltre il 2%.",
+          "type": "string"
+         },
+         "stati": {
+          "description": "File di stato di scena (JSON).",
+          "oneOf": [
+           {
+            "description": "File di stato di scena (JSON).",
+            "type": "string"
+           },
+           {
+            "items": {
+             "description": "File di stato di scena (JSON).",
+             "type": "string"
+            },
+            "type": "array"
+           }
+          ]
+         },
+         "vista": {
+          "description": "Due id di token: dice se la linea di vista è libera (un solo stato).",
+          "type": "string"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Controlla uno stato di scena (dove sono i token) contro il contratto JSON della mappa: cella dentro la mappa e fuori dagli ostacoli, nessuna sovrapposizione, raggiungibile da un ingresso, quota in metri, quadratura dell'immagine; dice se fra due token la vista è libera. R-274, canale unstable.",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/suggest_encounter": {
    "post": {
     "operationId": "suggest_encounter",
