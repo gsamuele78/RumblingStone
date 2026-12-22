@@ -25,6 +25,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ### Cambiato
 - I booklet escono con un corpo più grande: 10,8 pt invece di 10,2 (A5 a 9,6 pt), e il riquadro read-aloud è in tondo invece che in corsivo, ancora a 10 pt (R-169, ADR-0187, #658). Lo ha scelto Jfs sul fascicolo cieco 3: su 22 coppie la variante più leggibile vince 16 a 4, con 2 pari. Sui 23 manifest le pagine passano da 1.355 a 1.430 (+5,5%), le righe fuori margine restano 181 e le pagine corte vanno da 5 a 6. La soglia dei riquadri lunghi nel tema scende da 0,33 a 0,25, perché col corpo nuovo il volume d'arco non convergeva. Chi stampa vecchi manifest trova più pagine. Resta aperta la guardia su `text.costs` (vedove e orfane).
+- Le mappe di Hammerfist **2A** (fortezza) e **H3-1** (cortile sfondato) sono cambiate, con i loro contratti JSON `HF-2A-fortezza.json` e `HF-H3-1-cortile-sfondato.json` (R-267, #975). Il cortile del 372 sta nel cortile interno di entrambe. La H3-1 è ricavata dalla 2A: cinta intatta, 200 orchi con un segnalino per individuo, mura della Porta Interna alte 10,5 m e scale che salgono al camminamento; `scripts/tests/test_h31_finestra_2a.py` la confronta con la 2A cella per cella. La mappa L2 e l'Atlante usano i punti ferita del cancello di DEF-2 (da 200 a 120 a fine Giorno 1, +20 per notte, 80 all'alba del Giorno 3), e la piattaforma sopra il cancello è a 15 m. Chi ha stampato le due mappe o ne usa il JSON in un VTT deve rigenerarle.
 
 ## [1.1.2] - 2026-12-06
 

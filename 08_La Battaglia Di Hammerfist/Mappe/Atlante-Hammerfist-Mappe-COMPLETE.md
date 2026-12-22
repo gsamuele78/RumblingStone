@@ -520,7 +520,7 @@ Mappa schematica mostra DOVE ogni unità nanica posizionata all'inizio Giorno 1.
 
 **INGEGNERI (40):**
 - 4 Unit Ingegneri Guerra
-- Funzione: Riparano strutture (1d4 PF/round), Baliste, Trappole improvvisate
+- Funzione: Riparano il cancello (+20 pf per notte), Baliste, Trappole improvvisate
 - Posizione: Sparsi Cortile Interno (Ready emergenze)
 
 **Modifiche Durante Battaglia:**
@@ -603,7 +603,7 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
   - Target priorità: Concentrazioni difensori, baliste crew
 
 **Risultato Fase 2:**
-- Cancello: -60 PF totali (80 rimanenti, critico!)
+- Cancello: -80 PF totali (120 rimanenti)
 - Breccia possibile: 20% chance creata mura Est
 - Difensori: 30-40 nani KO (ondate combattimento)
 - Orchi: 50+ KO (frecce/baliste massacro)
@@ -617,7 +617,7 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 - Nemici si ritirano agli accampamenti della piana, a 500 m-1 km (fuori tiro d'arco lungo, ~330 m); sul pendio restano pattuglie e giganti
 - Mantengono pressione: Adepti lanciano durante notte
 - Giganti working overnight: Creano rampa macerie verso breccia
-- Nani: Riparano CRITICAL (Cancello priority, Ingegneri 1d4 PF/round)
+- Nani: Riparano CRITICAL (Cancello priority, Ingegneri, +20 pf per notte)
 
 **Giorno 2 Escalation:**
 - Grimjaw personalmente guida assalto breccia
@@ -657,7 +657,7 @@ Tre schizzi side-by-side mostrano progressivo collasso difese Hammerfist durante
 
 **Stato Strutture:**
 - **Mura Est:** Crepe visibili (-30 PF), polvere cade
-- **Cancello Principale:** Porte scheggiate (-40 PF), ferro deformato
+- **Cancello Principale:** Porte scheggiate (-80 PF, a 120), ferro deformato
 - **Torre Est:** Danni minori (-20 PF), merlature crollate parziali
 - **Ponte Levatoio:** Scricchiolii (-25 PF), catene danneggiate
 
