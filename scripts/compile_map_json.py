@@ -294,9 +294,10 @@ def validate(spec: dict) -> tuple[int, int]:
 
     nomi = spec.get("nomi_in_legenda") or {}
     if not (isinstance(nomi, dict)
-            and all(k in SYMBOLS and isinstance(v, str) and v.strip() and ";" not in v
+            and all(k in SYMBOLS and isinstance(v, str) and v.strip()
+                    and not set(";·\r\n") & set(v)
                     for k, v in nomi.items())):
-        errors.append("'nomi_in_legenda': {simbolo universale: nome}, nome non vuoto e senza «;».")
+        errors.append("'nomi_in_legenda': {simbolo universale: nome}, nome non vuoto, senza «;», «·» né a capo.")
 
     def check_symbol(sym, where, want_fill=False, want_unit=False):
         if isinstance(sym, str) and sym in locali and not want_unit and sym != base:

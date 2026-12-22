@@ -1043,7 +1043,7 @@
 <use href="#pr_bell" x="44" y="967" width="20" height="20"/>
 <text x="70" y="982" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Allarme / trappola sonora</text>
 <rect x="46" y="990" width="16" height="13" fill="#d9c48f" stroke="#2e2316" stroke-width="0.8"/>
-<text x="70" y="1001" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Dais / pedana rialzata</text>
+<text x="70" y="1001" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Camminamento sulle mura, +10,5 m</text>
 <circle cx="390" cy="844.5" r="7" fill="url(#g_1d6fd8)" stroke="#2e2316"/>
 <text x="406" y="849" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">PG / alleati</text>
 <use href="#pr_tower" x="380" y="853" width="20" height="20"/>

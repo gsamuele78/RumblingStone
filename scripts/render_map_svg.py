@@ -1015,7 +1015,8 @@ def parse_annotations(raw_lines: list[str]) -> dict:
             if c:
                 ann["marks"].append({"n": parts[0], "coord": c, "text": parts[2]})
         elif kind == "nome" and len(parts) >= 2 and parts[0] and parts[1]:
-            ann["nomi"][parts[0]] = parts[1]
+            # senza U+FE0F, come le celle della griglia
+            ann["nomi"][parts[0].replace("\ufe0f", "")] = parts[1]
         elif kind == "zone" and len(parts) >= 2:
             ends = parts[0].split("-")
             if len(ends) == 2:
@@ -2007,7 +2008,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 out.append(f'<text x="{lx}" y="{y}" font-size="14">{emoji}</text>')
             # in stampa l'emoji esce come un quadratino vuoto: basta il disegno a sinistra
             voce = label if stampa else f"{emoji} — {label}"
-            out.append(f'<text x="{lx + 27}" y="{y}" font-size="11" fill="{INK}">{voce}</text>')
+            out.append(f'<text x="{lx + 27}" y="{y}" font-size="11" fill="{INK}">{_esc(voce)}</text>')
     if sola_legenda:
         out.append("</g>")
 

@@ -495,10 +495,11 @@
     },
     "nomi_in_legenda": {
       "type": "object",
-      "description": "Nome che un simbolo della legenda universale prende nella legenda di questa sola mappa (direttiva «@nome 🔳 ; …» nella griglia). Il disegno non cambia. Chiave: l'emoji; valore: il nome, senza «;».",
+      "description": "Nome che un simbolo della legenda universale prende nella legenda di questa sola mappa (direttiva «@nome 🔳 ; …» nella griglia). Il disegno non cambia. Chiave: l'emoji; valore: il nome, senza «;», «·» né a capo.",
       "additionalProperties": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "^[^;·\\r\\n]+$"
       }
     },
     "simboli_locali": {
