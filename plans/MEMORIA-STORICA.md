@@ -6687,7 +6687,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 213 voci con il plugin spento contro 216; 125 test verdi sui file toccati; `cattura_uscite_tool.py` «uguali» con la foto rifatta; avvio `dm.py --help` 52 ms contro 61 ms su main, `registro --json` 114 contro 127 ms (stessa macchina, rumore alto).
 - **Trappola:** `cattura_uscite_tool.py --scrivi` rimette a posto con `git checkout` i file che un tool «di lettura» tocca e, con modifiche non committate nell'albero, cancellava anche quelle: perse a metà lavoro e rifatte. Ora il comando si rifiuta con l'albero sporco. Lo script era inoltre rotto da R-235 (`KeyError: 'content'`): corretto con `a_mcp`.
 - **Questioni aperte:** 23 candidati nel nucleo con rete o eseguibili; lo spegnimento a caldo dei server avviati; hype_homebrew andrà con le stampe e l'editoria.
-
 ### MS-0545 · 2026-12-22 · R-305, la soglia di avvio dell'SDK è un tetto da 1,5 s
 
 - **Data:** 2026-12-22
@@ -6698,7 +6697,50 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** Jfs, 22/12: «va bene 1.5s max».
 - **Testo:** La soglia di 3 volte il server a mano, fissata prima di misurare, è fallita (16 volte: 0,6 s contro 0,04 s). Dopo la misura è stata sostituita da un tetto assoluto di 1,5 s fino a `initialize`, dichiarato nell'aggiornamento del 22/12 di ADR-0192. Il tetto è del test: il server con SDK si usa appena risponde, senza attese.
 
-### MS-0546 · 2026-12-22 · R-332: il nodo per le mappe staccabili senza etichette
+### MS-0546 · 2026-12-22 · R-323..R-329, i nodi dell'audit delle regole su PG e DM
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-323, R-324, R-325, R-326, R-327, R-328, R-329
+- **Temi:** audit regole pg dm non verificabili pregen pf1e regole prosa 5e 2014 pf2e deroga creature incontri 3.5 oltre srd
+- **Origine:** audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` del 22/12, §4; Jfs, via coordinatore: derogare PF2e per ora, capire perché le schede non verificabili non scendono a zero.
+- **Testo:** sette nodi sotto R-292, nel posto fisico di R-321. Scelte di Jfs del 22/12: R-323 (le righe che nessuna fonte legale prova: si cerca la fonte per ciascuna e dove manca si accetta la riga con il motivo) e R-326 (la 5e 2014 si aggiunge accanto alla 2024, contro la proposta di lasciarla fuori). Lavoro: R-324 (le sei pregenerate PF1e lette come sei schede), R-325 (regole in prosa PF1e, come il lotto 20 del 3.5), R-327 (creature, incontri, tesoro e PX per 5e e PF2e), R-328 (classi, specie, talenti e incantesimi di 5e e PF2e), R-329 (3.5 oltre l'SRD, per nome).
+- **Decisioni:** il collocatore (`--colloca`, modo base) dà l'ondata D con fiducia 0,68, foglia nuova sotto D; i nodi hanno come padre R-292, come chiesto, e quindi stanno in D. Numeri R-323..R-329 liberi nel piano e non prenotati dalle PR aperte (le otto che portano un nodo R-nnn nel titolo lette sul diff del piano, e i rami remoti: nessun R-32x). R-322 non è creato: è del thread delle non verificabili, e nessun nodo lo cita nelle dipendenze. PF2e si deroga: R-327 e R-328 hanno R-326 e R-317 (o R-321) fra le dipendenze e non partono prima. Milestone: v1.6.0 per R-323..R-325, `continuo` per gli altri quattro, che non bloccano un rilascio. R-323 e R-326 restano `[ ]` e non `[!]`: manca l'id della card, e un `[!]` senza `Card` è un nodo dimenticato.
+- **Misura:** `piano_ripresa.py --check`: integro, 264 punti (257 prima); `verifica_scheda.py` sul file delle pregenerate PF1e: 1 scheda, 0 violazioni, 3 voci non verificabili (la misura di partenza di R-324); `validate_pg.py`: 4 schede coerenti.
+- **Questioni aperte:** l'id della card di R-323, da registrare quando Jfs risponde; i numeri dell'audit sulle 86 righe e sul 3.5 oltre l'SRD non sono rimisurati qui (il secondo ha un giorno di età); la prova al tavolo di `dm.py regola` resta di Jfs (R-297).
+
+### MS-0547 · 2026-12-22 · R-317, lotto 2: il plugin «github»
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-317
+- **Temi:** plugin github gh rest milestone rami distribuzione lotto criterio
+- **Origine:** il coordinatore, dopo l'unione del lotto 1 (#1036).
+- **Testo:** `plugins/github` possiede milestone_pr, milestone_pronte, piano_corse, rami_git, release_notes, lavoro_in_corso, distribuzione_dry_run e distribuzione_allinea. Scelti fra i 23 candidati per un servizio in comune letto negli script (chiamate a `gh`, GET della REST di GitHub, repo di distribuzione), e perché nessuno script fuori dal gruppo li importa (distribuzione_allinea importa distribuzione_dry_run, che sta nello stesso plugin).
+- **Decisioni:** restano nel nucleo i tool che i candidati importano da fuori (piano_ripresa è importato da instradamento_agenti, sincronia_giocato da campaign_branch) e quelli senza un servizio in comune: il criterio ha dato 15 candidati, non da spostare a forza.
+- **Misura:** spento il plugin escono 8 voci (208 contro 216); foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su main, `registro --json` 121 contro 131 ms (stessa macchina, rumore alto).
+- **Questioni aperte:** 15 candidati (ambiente, avvia_languagetool, banco_prosa_locale, build_*, bundle_offline, lessico_regole, migliora_prosa, misura_mcp_sdk, misura_resa_appresa, piano_ripresa, prove_skill, riscontro_srd, sincronia_giocato) da raggruppare per servizio nei lotti seguenti.
+
+### MS-0548 · 2026-12-18 · R-288: pipeline ibride per impaginazione e mappe, esiti di P1, P3 e P4
+
+- **Data:** 2026-12-18
+- **PR:** #943
+- **ADR:** ADR-0186
+- **Nodo:** R-288
+- **Temi:** pipeline ibride, hero map, ControlNet, embedding, Kaggle, mappe, AP
+- **Origine:** richiesta di Jfs del 18/12 06:29 e card risolte 09:07-09:08 (sì a P1, P2, P3, P4); voto su P4 del 18/12 17:14-17:17.
+- **Testo:** P1 scartata, gli embedding visivi (DINOv2 piccolo e base) non riconoscono la pagina peggiorata: 11 su 20 al meglio, soglia 16, caso 10. P3 chiusa: dragonling MIT, pf2e-style MIT-0, owlbear AGPL escluso; nessuna dimensione AP in più del nostro tema. P4: SDXL base e ControlNet canny su Kaggle (pesi verificati con sha256 contro gli originali HF), 8 immagini della Stanza della Corona. Primo invio fermo per il percorso dei pesi (`/kaggle/input/models/<autore>/<slug>/...`). Voto di Jfs: preferisce la dipinta, vuole la griglia da 1,5 m sopra e il flusso JSON, pianta, pittura, griglia.
+- **Misura:** gate dei bordi fallito (IoU muri 0,17-0,29 in sette su otto, richiamo bordi 0,02-0,14), non ritarato dopo il fatto; disposizione degli oggetti tenuta a vista. Partenza S1-S5 del 18/12: S3 0 %, S1 2/8, S4 0/4.
+- **Voto cieco (18/12 23:50):** Jfs sceglie la v3 (1024×1328, 40 passi, ControlNet 0,6, seme 0) con CLAHE e nitidezza fra quattro; secondo giro Kaggle lanciato 18:22 UTC, non più vicino agli AP sulle misure, il filtro CPU sì ma amplifica il rumore (bordi 0,25 contro 0,08-0,15). Griglia marcata predefinita, stile AP opzionale.
+- **Questioni aperte:** una sola mappa; muri sottili e scale non provati; licenza SDXL RAIL++-M e mirror di terzi del ControlNet da passare al gate di `rumblingstone-edizione`; gate sulla posizione degli oggetti da scrivere; P2 aperta; distanza della dipinta dagli AP da misurare.
+- **Attuazione (21/12):** Jfs sceglie a vista il pannello a destra (la v5 con colore e angoli della v3, 06:26 UTC) e chiede di documentare le tecniche e di lasciare la pipeline eseguibile da `dm.py`. Nasce `dm.py mappa-dipinta` (piano, prepara, pittura, cpu, misure; `scripts/mappa_dipinta.py` e `mappa_dipinta_passi.py`, 38 test), con parametri in `PARAMETRI-P4.json` (`standard_mappe_dipinte.eseguibile`) e guida `docs/how-to/GUIDA-MAPPA-DIPINTA.md`. La pittura resta manuale: `pittura --lancia` spinge solo a quattro ore dall'ultima richiesta di qualunque kernel del progetto, e lo registra solo a push riuscito.
+- **Misura contro gli script (21/12, OpenCV 5.1.0.95):** colore, muri, contrasto e strati del comando danno gli stessi byte degli script dell'esperimento sulle pitture v5 e v3 del 19/12 (differenza massima 0). Le misure storiche dello standard (saturazione 0,353, valore 0,532, RMS 0,250, colori 90, bordi 0,2567, Otsu 0,204) escono uguali sull'immagine con gli strati ritagliata di 54 px per lato; `misure` su `3-contrasto.png` dà 0,354, 0,542, 0,230, 94, 0,2354, 0,212 (gli script originali, sulla stessa immagine, danno lo stesso 0,212). La differenza segnalata dall'integratore viene quindi dall'immagine misurata, non dalla versione di OpenCV. Gate sugli oggetti della composita: AUC 0,849 richiamo 0,62 su `3-contrasto.png`, 0,865 e 0,71 sul ritaglio con gli strati, controllo negativo bocciato (0,502); sulle pitture pure era 0,92-0,998.
+- **Fatti da non perdere:** il prompt della v3 era di 109 token e ne venivano letti 77 (il nome dell'editore non è mai arrivato al modello); la v4, con ControlNet originale e prompt pulito, è identica alla v3 pixel per pixel; la v5 prende il ControlNet originale dal dataset privato, la v3 il mirror di terzi.
+- **Aperte dopo il 21/12:** OpenCV è in canale testing e serve l'ok del DM sulla PR #943; il comando non ritaglia gli strati per la misura (si fa a mano, vedi la guida); la v3 dello standard porta ancora il nome dell'editore nel prompt e il mirror di terzi, e la v4 darebbe le stesse immagini (da decidere con Jfs); una sola mappa e un solo seme; il gate d'uscita sulle licenze non è passato per nessuna immagine.
+
+### MS-0549 · 2026-12-22 · R-332: il nodo per le mappe staccabili senza etichette
 
 - **Data:** 2026-12-22
 - **PR:** —

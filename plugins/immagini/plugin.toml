@@ -10,7 +10,7 @@ modulo = "plugin.py"
 capacita = ["immagini.comfyui", "immagini.gpu"]
 
 # I tool del manifest che appartengono a questo plugin. Gli id sono quelli di scripts/tools.manifest.json.
-strumenti = ["comfyui_batch", "gpu_orchestra", "kaggle_attesa"]
+strumenti = ["comfyui_batch", "gpu_orchestra", "kaggle_attesa", "mappa_dipinta"]
 
 [[dipendenze_esterne]]
 nome = "ComfyUI"
