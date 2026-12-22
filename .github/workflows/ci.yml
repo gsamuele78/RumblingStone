@@ -1071,6 +1071,11 @@ jobs:
       - name: Test fuori da scripts/tests (esperimento degli scontri epici)
         run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
 
+      # R-307 (unstable): skills-ref non è installato qui, le due prove che lo
+      # chiedono saltano; le altre provano il confronto con un riferimento finto.
+      - name: Test fuori da scripts/tests (confronto con skills-ref, R-307)
+        run: python -m pytest plans/esperimenti/standard-vs-custom-2026-12-21/test_confronto_skills_ref.py -q -o addopts=""
+
       - name: Nessun file nuovo senza prova di esecuzione (copertura_ci --check)
         run: |
           set -o pipefail
