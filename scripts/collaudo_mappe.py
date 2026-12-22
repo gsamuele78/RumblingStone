@@ -675,7 +675,10 @@ class Collaudo:
 def bersagli(argomenti: list[str]) -> list[Path]:
     if argomenti:
         return [Path(a).resolve() for a in argomenti]
-    return sorted(p for p in REPO.rglob("*.md") if not any(s in str(p) for s in ESCLUSI))
+    # il filtro guarda il percorso dentro il repo: un checkout sotto /docs/ o
+    # /build/ non deve svuotare il corpus
+    return sorted(p for p in REPO.rglob("*.md")
+                  if not any(s in "/" + p.relative_to(REPO).as_posix() for s in ESCLUSI))
 
 
 def main(argv=None) -> int:

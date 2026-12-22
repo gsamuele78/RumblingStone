@@ -471,6 +471,15 @@ jobs:
         continue-on-error: true
         run: python scripts/sovrapposizione_372_1372.py --strict
 
+      # La verifica standard delle mappe, BLOCCANTE: rilievi E del collaudo, i
+      # quattro percorso/* ed errori di qualita' non derogati, sul corpus senza
+      # plans/. M1, M2, M4 e la sovrapposizione 372-1372 avvisano soltanto. E'
+      # uno script del repo sopra gli altri tre, non un componente di terzi:
+      # i canali di ADR-0099 non si applicano. I tre passi sopra restano come
+      # rapporto per intero.
+      - name: Verifica standard delle mappe (bloccante)
+        run: python scripts/verifica_mappe.py
+
       # D23 di RESA-ASSET: la resa delle mappe si misura simbolo per simbolo e
       # terreno per terreno, e nessuna misura peggiora oltre il 5% rispetto a
       # scripts/scheda-resa.json senza che la scheda sia stata riscritta (e
@@ -495,6 +504,7 @@ jobs:
           python scripts/collaudo_mappe.py --help > /dev/null
           python scripts/qualita_mappe.py --help > /dev/null
           python scripts/sovrapposizione_372_1372.py --help > /dev/null
+          python scripts/verifica_mappe.py --help > /dev/null
           python scripts/update_xp.py --check > /dev/null
           python scripts/hype_homebrew.py --help > /dev/null
           python scripts/dm_dossier.py --help > /dev/null

@@ -18,6 +18,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ## [Non rilasciato]
 
 ### Aggiunto
+- `verifica_mappe.py` è la verifica standard delle mappe: un comando solo che ferma la CI sui rilievi E del collaudo, sui quattro `percorso/*` e sugli errori di qualità, e per il resto avvisa. Un verde non copre porte chiuse, teli 🎪 e volo (R-340, ADR-0196).
 - `verifica_scheda` scala il dado degli attacchi naturali di taglia in su e in giù lungo la catena dei dadi singoli, riconosce lo scudo senza specie dalla voce di CA e il «(For N)» nel nome di un arco, e legge «Monster Manual II, Nome» come base. La guardia scelta dei miconidi cresce di taglia (R-322).
 - `qualita_mappe.py --json --profonde` dice per ogni mappa tattica quanto costa una seconda via dai PG al nemico più vicino (`ridondanza_vie`) e quale quota delle celle sta più vicina ai PG (`controllo_pg`). Sono misure senza soglia: il voto e gli avvisi non cambiano (R-337).
 - `scripts/stato_scena.py` controlla dove sono i token di una scena contro il contratto JSON della mappa (dentro la mappa, fuori dagli ostacoli, senza sovrapposizioni, raggiungibili da un ingresso, quota in metri) e dice se fra due token la vista è libera; lo schema è `scripts/schemas/stato_scena.schema.json`. Canale `unstable` (R-274).

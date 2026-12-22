@@ -90,7 +90,11 @@ funzione disegna un luogo in cui poi si combatte.
 
 ## Le regole misurabili
 
-Il comando:
+La verifica standard di una mappa è `python3 scripts/verifica_mappe.py [FILE.md]`
+([ADR-0196](../../../plans/adr/ADR-0196-la-verifica-standard-delle-mappe-e-un-comando-solo.md)):
+di questo standard blocca solo gli errori, gli avvisi restano avvisi.
+
+Per metriche e voto:
 
 ```bash
 python3 scripts/qualita_mappe.py FILE.md            # metriche, rilievi e voto
