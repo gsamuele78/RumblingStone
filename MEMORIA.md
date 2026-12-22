@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-274: lo stato di scena (schema, esempio) e il verificatore `stato_scena.py`,… | 🟡 33 prove con 54 sotto-casi, 7 criteri su 7 passano, passo CI non bloccante; letta la descrizione Universal VTT di Arkenforge: unità in quadretti, schema inva… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 3: i plugin «asset_cc0» e «prosa_locale», quattro tool | 🟡 spenti i due plugin escono 4 voci (212 contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; nodo aperto: 11 candidati |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata; aperture senza `formats=`: 13 prima, 0 dopo. 🟡 L'esclusione nasconde il… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-237: `dm.py api`, l'API REST locale a libreria standard (127.0.0.1, token, so… | 🟡 23 test; api_rotte.py 307 righe su 400; carico 20 rps × 10 s, mediana 1,1 ms e 31–40 ms, 0 errori; limiti dichiarati: un filo per connessione, nessun HTTPS,… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-318: la guida per accendere, scrivere e provare un plugin in locale con i lim… | 🟡 lettura a freddo fatta da un agente che ha seguito solo la guida (accensione, plugin nuovo, doctor, errore provocato); non è un DM umano; la guida percorre… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-316: una suite di contratto per ogni plugin di `integrazioni.toml` (più l'ese… | 🟡 9 test, tre plugin rotti rilevati e uno nuovo che entra da solo; limiti dichiarati: la scrittura si guarda solo nella cartella del plugin e nei file di primo… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-305: `con_drain` in `mcp_server_sdk.py` tiene aperta la lettura, alla fine di… | 🟢 Prova eseguita. 🟡 Parziale: provato sul caso della pipe chiusa subito; resta un adattamento nostro finché l'SDK non corregge. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 551 voci, l'ultima MS-0551 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 552 voci, l'ultima MS-0552 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
