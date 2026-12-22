@@ -2077,7 +2077,7 @@ artisti viventi]
 - **Stato**: ⬜ prompt da scrivere
 
 > *Estratto sorgente (da cui ricavare il prompt — non è il prompt):*
-> Il camminamento è largo quanto un tavolo da pranzo e lungo quanto la fortezza. Sotto, l'orda non urla più: ha smesso quando ha cominciato a salire, e il silenzio che ha lasciato è peggio. Un uncino morde la pietra a tre passi da voi, poi un altro, poi sei insieme. Il capitano delle mura guarda voi, non i suoi. Che fate?
+> Il camminamento è largo due nani, spalla a spalla, e lungo quanto la fortezza. Sotto, l'orda non urla più: ha smesso quando ha cominciato a salire, e il silenzio che ha lasciato è peggio. Un uncino morde la pietra a tre passi da voi, poi un altro, poi sei insieme. Il capitano delle mura guarda voi, non i suoi. Che fate?
 
 **Prompt (EN)**
 ```text

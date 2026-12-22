@@ -420,12 +420,13 @@ nello stesso round o se il gruppo si ritira.
 passa alla regia veloce, cap. VI Appendice C.3, tre scambi. Le ferite si
 registrano lo stesso.
 
-**Gli scontri senza griglia.** Zog'tar sulla breccia (Scena 10) si gioca su un
-camminamento che nessuna mappa disegna: traccia una striscia larga un
-quadretto e lunga dodici, con il bordo e la caduta di 4,5 m. È il tratto est:
+**Gli scontri senza griglia.** Zog'tar sulla breccia (Scena 10) si gioca sul
+camminamento, largo due quadretti: è sul lato est di M7-B, oppure traccia una
+striscia lunga dodici, con il bordo e la caduta di 10,5 m (3d6). Le macerie
+della breccia stringono il passo, e Zog'tar si stringe. È il tratto est:
 dal muro sud, sul ciglio del gradone, chi cade fuori arriva sulla spianata,
-24,5 m più in basso. Il duello sulla spianata, se il tavolo ha sabotato gli
-arieti, non usa M7-B: basta un campo aperto, con le mura 24,5 m più in alto e
+30,5 m più in basso (10d6). Il duello sulla spianata, se il tavolo ha sabotato gli
+arieti, non usa M7-B: basta un campo aperto, con le mura 30,5 m più in alto e
 la rampa della porta che sale a nord. Il cortile del duello è a +100 m: dal
 camminamento sud si vedono la spianata, 20 m sotto, e la piana, 100 m sotto.
 
@@ -2695,15 +2696,17 @@ un'orda. La tenda del comando è un padiglione a tre pali,
 Il read-aloud apre la **Scena 10**, ed è quello su cui si chiude la prima delle due
 sessioni del viaggio.
 
-**Terreno (callout):** camminamenti sopraelevati (+4,5 m); brecce dove gli
+**Terreno (callout):** camminamento in cima alle mura (+10,5 m,
+largo 3 m, con scale e rampe dal cortile); brecce dove gli
 arieti mordono; scale d'assedio (Forza per rovesciarle); il cortile interno
 dove, alla fine, Skullcrusher cala. Vedi M7-B (arena del duello).
 
 **Dove sale l'assalto**. Gli arieti si
 montano sulla spianata degli arieti, a +80, e salgono alla porta, a +100, per
-una rampa addossata al gradone. Le scale salgono sul tratto est, dove il fianco
-della montagna arriva al piede delle mura; sul fronte sud le mura stanno sul
-ciglio, 24,5 m sopra la spianata, e le scale non ci arrivano.
+una rampa addossata al gradone. Le scale, di circa 11 m, salgono sul tratto est, dove il fianco
+della montagna arriva al piede delle mura; alle torri d'angolo, alte 15 m, si
+arriva solo con una torre d'assedio. Sul fronte sud la cima delle mura sta
+30,5 m sopra la spianata, e le scale non ci arrivano.
 
 ---
 
@@ -5282,7 +5285,7 @@ Poi, quando le prime scale arrivano in cima, arriva il capitano delle mura.
 | **Zog'tar Deatheye, se è vivo all'alba** | il generale mezzo-ogre, l'ascia in mano e la pietra nera al posto dell'occhio destro, che guida l'orda sotto le mura; con 0-1 successi sale sulla breccia (la tattica sul camminamento è sotto la tabella «Dalla notte», la scheda d'entrata nella Scena 7) | conta, sempre: *«due file», «tre ore», «cento»*. In ira: *«A ME, CANI! ABBATTETE LE OMBRE!»* |
 
 > **Read-aloud — il camminamento.** *Il camminamento è largo
-> quanto un tavolo da pranzo e lungo quanto la fortezza. Sotto, l'orda non
+> due nani, spalla a spalla, e lungo quanto la fortezza. Sotto, l'orda non
 > urla più: ha smesso quando ha cominciato a salire, e il silenzio che ha
 > lasciato è peggio. Un uncino morde la pietra a tre passi da voi, poi un
 > altro, poi sei insieme. Il capitano delle mura guarda voi, non i suoi.*
@@ -5331,9 +5334,9 @@ tiene: Schivare Prodigioso Migliorato (Appendice A.2) non lo lascia colto alla
 sprovvista nemmeno contro un invisibile.
 
 **Come combatte sulla breccia**. Il
-camminamento è largo quanto un tavolo da pranzo: ci si sta in uno, al massimo
-in due. Zog'tar è Grande e arriva a 3 m, quindi colpisce oltre il primo nano. Lassù
-**si stringe** (SRD): −4 al colpire e −4 alla CA finché resta sul camminamento,
+camminamento è largo 3 m, due nani affiancati, ma sulla breccia le macerie
+stringono il passo. Zog'tar è Grande e arriva a 3 m, quindi colpisce oltre il primo nano. Lassù
+**si stringe** (SRD): −4 al colpire e −4 alla CA finché resta fra le macerie,
 ed è per questo che vuole buttare giù chi ha davanti.
 
 **Che cosa sa all'alba.** Il generale che sale sulla breccia non è quello della
@@ -5356,27 +5359,27 @@ Sale lo stesso: ai suoi ha detto che chi ha attraversato il fuoco vince (BARILE
 - **Round 2 e dopo: separa e finisce**. Se i
   due nani gli stanno davanti, il **Colpo Terrificante** (Appendice A.2) butta
   **Thorik** giù dal camminamento: è quello che non si piega, e senza di lui
-  Tordek resta solo. Con Thorik nel cortile (due round per rialzarsi e
-  risalire la scala), l'**attacco completo** con Attacco Poderoso −5/+10 su chi
+  Tordek resta solo. Con Thorik nel cortile (quattro round per rialzarsi e
+  risalire la scala, cinque dalla rampa), l'**attacco completo** con Attacco Poderoso −5/+10 su chi
   resta davanti, Tordek se è in piedi. Quando Thorik torna in linea, lo butta
   giù di nuovo. **Spingere Migliorato** solo se il bersaglio è già al bordo. Thorik e Tordek hanno la stabilità dei nani,
   +4 contro la spinta (SRD). Sul camminamento non c'è dove arretrare, e un PG
   scagliato oltre il bordo cade nel cortile o fuori, fra l'orda: le mura sono
-  alte **4,5 m** (mappa M7-B), cioè 1d6 di caduta (SRD). Fa poco male; il
+  alte **10,5 m** (mappa M7-B), cioè 3d6 di caduta (SRD). Fa poco male; il
   guaio è dove si atterra. Chi cade fuori ha un round per rialzarsi, e intorno
   ci sono scale e uncini. Vale per il tratto est, dove fuori c'è il pendio. Dal
-  muro sud, che sta sul ciglio del gradone, si cade sulla spianata, 24,5 m più
-  in basso: 8d6.
+  muro sud, che sta sul ciglio del gradone, si cade sulla spianata, 30,5 m più
+  in basso (i 20 del gradone e i 10,5 delle mura): 10d6 (SRD).
 - **Contro chi vola**: i giavellotti, come nella tenda. Non lascia la breccia
   per inseguire nessuno: la breccia è sua.
 - **Quanto dura, misurato** (20.000 prove, PG della carta del 05/11, bonus
   d'attacco dei nani stimati). Stretto
   a CA 20, con Artemis e Hella che lo colpiscono dall'alto, Zog'tar muore
-  **quasi sempre, in circa 3 round**. Con «separa e finisce» e i 283 pf delle
-  due pozioni un PG muore in una prova su tre (35%); con 264 pf ai PG
-  restava circa il 76% dei pf per il drago; con il
-  solo Colpo su chi ha davanti era l'11% e l'81%. **Se combatte fuori dal
-  camminamento**, dove non si stringe, le morti salgono al 69%: sulla breccia
+  **quasi sempre, in 3-4 round**. Con «separa e finisce» e i 283 pf delle
+  due pozioni un PG muore in una prova su tre (36%); con 264 pf ai PG
+  restava circa il 75% dei pf per il drago; con il
+  solo Colpo su chi ha davanti era il 9% e l'80%. **Se combatte fuori dalle
+  macerie**, dove non si stringe, le morti salgono al 70%: sulla breccia
   il generale è forte quanto lo spazio che ha.
 - **Sotto il 30% dei pf** fa come nella tenda: cerca di portarsi via qualcuno.
 - **Se il drago cala mentre lui è vivo**, Zog'tar scende dalla scala e resta
@@ -5489,7 +5492,7 @@ tattiche qui sotto valgono per tutti e due; dove i numeri cambiano, il primo
 dal campo).
 M7-B non serve: si gioca sulla spianata davanti alla porta, aperta e senza
 copertura, con le carcasse degli arieti come unico riparo. I nani sono sulle
-mura, a 18 m e 24,5 m più in alto (i 20 m del gradone e i 4,5 delle mura), e
+mura, a 18 m e 30,5 m più in alto (i 20 m del gradone e i 10,5 delle mura), e
 le balestre tirano da lì. La fucina, la cisterna e le campane
 della tabella del cortile qui sotto non ci sono; le corde sì, quelle degli arieti
 rovesciati, con la stessa prova.
@@ -5861,7 +5864,7 @@ duello. Le wyvern no: non vedono gli invisibili, li fiutano entro 9 m.
 | Dove sono i PG | Dove cala | Come combatte |
 |---|---|---|
 | **Nel cortile, col re** | il cortile, M7-B | come scritto qui sopra |
-| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo un quadretto, e la linea di 30 m del soffio li prende tutti. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal camminamento), o scendere nel cortile (4,5 m di scala). Da lì vale M7-B |
+| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo due quadretti, e la linea di 30 m del soffio prende tutta la fila. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal camminamento), o scendere nel cortile (10,5 m di scala). Da lì vale M7-B |
 | **Fuori dalle mura** | la spianata davanti alla porta | come «Se il duello comincia fuori dalle mura», più sopra |
 | **In volo, visibili** | dove sono loro, se lo intercettano prima della fortezza; altrimenti la porta | **La quota è sua.** Vola a 45 m, loro a 18 (12 in armatura media o pesante): decide lui quando ingaggiare, e sta sempre più in alto. **Il soffio** in linea sui volanti allineati. ***Dissolvi magie* ad area**, solo su chi in aria lo minaccia: chi lancia incantesimi o deflagra, chi porta un barile. I nani in volo che non lo raggiungono li lascia stare, perché a terra tornerebbero utili. Raggio 6 m, gittata 51 m, prova d20+7: contro il *volare* della pozione (CD 16) riesce 6 volte su 10, contro l'invisibilità comprata (CD 14) 7 su 10, contro quella del re (incantatore di 12°, CD 23) 1 su 4. La forma selvatica di Hella è soprannaturale e non si dissolve; per le Ali d'Ombra dell'Anello di Artemis decide il DM, perché la scheda dell'Anello non lo dice. **Chi perde il volo** scende di 18 m a round per 1d6 round e atterra illeso se tocca terra in tempo; altrimenti cade per il resto, 1d6 ogni 3 m (SRD, *volare*). Sopra la piana scende in mezzo all'orda. ***Lentezza*** (Volontà CD 17, gittata 12 m) su chi lo insegue. ***Virare*** per tornare sulla stessa linea. Le **wyvern** su chi vola, come scritto. Non si ferma in aria: *Fluttuare* resta per la prima paura |
 | **In volo, invisibili** | come sopra | con *vedere invisibilità* già addosso li vede come visibili, e vale la riga sopra. Il nome gridato li trova comunque: *colpo accurato* ignora l'occultamento |
@@ -5980,7 +5983,7 @@ Per tutti, tre cose SRD:
     contatto a distanza, incremento 3 m, contro la CA di contatto del drago (**13** col Vecchio, che ha l'anello di protezione; **10** con l'Adulto).
     È un'arma da lancio, quindi arriva a cinque incrementi, 15 m, con −2 al
     tiro per ogni incremento intero di distanza (SRD, gittata): dalle gru in
-    B10 e W10 il gancio prende il drago quando picchia entro 15 m da una
+    C10 e V10 il gancio prende il drago quando picchia entro 15 m da una
     delle due, contando anche la quota;
   - **chi tira** (a terra, alla corda): se il gancio prende, **Forza CD 25**
     subito, nella stessa azione preparata; chi tira insieme aiuta, +2 a testa
@@ -7035,8 +7038,8 @@ scelta generica di chierico, non legata al drago.
 Il re fa da esca nel cortile (dove sta e quando avanza: Scena 11, «Ordine di
 scena col re»). Ogni argano sta in una fossa coperta di
 assi, con la sua balista accanto: argano 1 in C-E 9-11 con la balista B1 in
-D10, il cavo ancorato alla gru B10; argano 2 in T-V 9-11 con B2 in U10,
-ancorato alla gru W10; argano 3 in N-P 14-16 con B3 in O15, ancorato
+D10, il cavo ancorato alla gru C10; argano 2 in T-V 9-11 con B2 in U10,
+ancorato alla gru V10; argano 3 in N-P 14-16 con B3 in O15, ancorato
 all'anello del selciato M15. I balestrieri stanno sul camminamento nord.
 Il pozzo T8 è sul lato est, accanto all'argano 2, e sopra la cisterna
 (Scena 11). Le posizioni vengono dalla mappa
@@ -7050,7 +7053,7 @@ delle gru.
 
 **Le quote dei luoghi**. Dalla lavagna del 5/12: le
 torri agli angoli sono alte **15 m**, la balista dentro la montagna sta a **12 m**,
-le mura a **10 m**: Jfs aveva detto 10,5 «mi sembra» e poi ha rimandato alla foto della lavagna, dove accanto al tratto di mura c'è scritto «H 10», senza mezzo metro (il «10.5» scritto è solo quello di Artemis e delle viverne). La balista a 12 m è una delle tre, non una quarta: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest.
+le mura a **10,5 m**, con il camminamento in cima largo 3 m. La balista a 12 m è una delle tre, non una quarta: sulla lavagna è quella disegnata a sinistra («BALL 3», H 12 m), e nella mappa M7-B è la B1 in D10, la più a ovest.
 
 | Pezzo | Numeri | Base |
 |---|---|---|
@@ -7501,8 +7504,8 @@ prende tutti. Il re è alle loro spalle, a L17.
 
 Se il re esce come esca (A.5), va da L17 a L13; il drago atterra in K-M 9-11.
 Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
-C-E 9-11 (B1 in D10, ancorato alla gru B10), T-V 9-11 (B2 in U10, ancorato
-alla gru W10), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
+C-E 9-11 (B1 in D10, ancorato alla gru C10), T-V 9-11 (B2 in U10, ancorato
+alla gru V10), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
 resta sul lato est, sopra la cisterna. La griglia qui sopra non li segna
 ancora: la pianta con gli argani è
 , e va

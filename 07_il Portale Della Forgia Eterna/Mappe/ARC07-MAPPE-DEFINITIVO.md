@@ -642,7 +642,7 @@ Skullcrusher entra dall'alto sul cortile interno → M7-B.
   addossata al gradone sotto il muro sud. Gli arieti si montano sulla spianata
   e si spingono su per la rampa, sotto il tiro del camminamento, fino al
   battente. Le scale d'assedio sul fronte sud non arrivano, perché lì le mura
-  stanno sul ciglio, 24,5 m sopra la spianata: salgono sul tratto est, dove il
+  stanno sul ciglio, e la cima è 30,5 m sopra la spianata: salgono sul tratto est, dove il
   fianco della montagna arriva al piede delle mura. È il camminamento est di
   Hrodgar (DEF-4 Scena 10).
 - **La torre nord** `[CANONE — DM 2026-11-04, P16, già risolta, quote del 2026-10-22]`. Sta sul gradone di
