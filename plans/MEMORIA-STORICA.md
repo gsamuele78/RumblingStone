@@ -6765,7 +6765,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** corpus di 104 mappe, contro main: errori E da 4 a 4, avvisi da 87 a 94 (3 a nuoto, 2 nel pericolo, 2 nel folto, 0 sul ciglio), voto medio di `qualita_mappe` da 96,404 a 96,337; sette mappe a meno un punto e ancora «buone» (M7-E-gallerie-1372 A16, Hammerfist-L2 mappa 2A AC73, Foresta in Fiamme P1B X09, GSC-2 e QM-2 E18, GSC-5 e QM-5 Q14); 11 test nuovi, 83 verdi nei quattro file mappe.
 - **Questioni aperte:** se le sette mappe siano difetti o scelte volute (il fossato di Hammerfist e la vasca del Santuario di Sale sembrano volute, non verificato); l'avviso sul ciglio non scatta su nessuna mappa vera; il lotto B, le opere d'assedio temporanee come costo nel grafo (richiesta di Jfs del 22/12), è un nodo separato e parte dopo una misura; larghezza dei passaggi per le armate e quota per cella restano senza controllo.
 
-### MS-0551 · 2026-12-22 · R-333, la mappa 2A di Hammerfist ha il piano di calpestio delle torri
+### MS-0551 · 2026-12-22 · R-317, lotto 3: i plugin «asset_cc0» e «prosa_locale»
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-317
+- **Temi:** plugin asset cc0 languagetool prosa locale lotto criterio candidati
+- **Origine:** il coordinatore, in attesa del via di #1039.
+- **Testo:** `plugins/asset_cc0` possiede build_texture_cc0 (Poly Haven) e build_emoji_noto (Noto Emoji): scaricano asset CC0 per le mappe. `plugins/prosa_locale` possiede avvia_languagetool e banco_prosa_locale: un server locale per leggere o riscrivere la prosa.
+- **Decisioni:** restano nel nucleo i candidati che altri tool importano (lessico_regole da cinque, piano_ripresa da instradamento_agenti, sincronia_giocato da campaign_branch, build_oggetti_cc0 da misura_resa) e migliora_prosa, che usa LanguageTool solo come lettore facoltativo.
+- **Misura:** spenti i due plugin escono 4 voci (212 contro 216); foto delle uscite «uguali»; 11 candidati rimasti.
+- **Questioni aperte:** per gli 11 serve o spostare insieme anche il tool che li importa o togliere l'import; non si forza.
+
+### MS-0552 · 2026-12-22 · R-333, la mappa 2A di Hammerfist ha il piano di calpestio delle torri
 
 - **Data:** 2026-12-22
 - **PR:** —
