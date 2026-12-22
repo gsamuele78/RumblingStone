@@ -25,7 +25,8 @@ ATTESE = 9
 def giro(senza_drain: bool, python: str) -> int:
     codice = "import sys; sys.argv=['x']; sys.path.insert(0, %r); import mcp_server_sdk as S;" % str(ROOT / "scripts")
     if senza_drain:
-        codice += ("import contextlib\n@contextlib.asynccontextmanager\nasync def passa(l, s, attesa=0):\n    yield l, s\n"
+        codice += ("import contextlib\n"
+                   "@contextlib.asynccontextmanager\nasync def passa(l, s, attesa=0):\n    yield l, s\n"
                    "S.con_drain = passa\n")
     codice += "S.main([])"
     dati = ("\n".join(json.dumps(m) for m in CARICO) + "\n").encode()
