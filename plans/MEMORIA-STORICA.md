@@ -6687,6 +6687,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 213 voci con il plugin spento contro 216; 125 test verdi sui file toccati; `cattura_uscite_tool.py` «uguali» con la foto rifatta; avvio `dm.py --help` 52 ms contro 61 ms su main, `registro --json` 114 contro 127 ms (stessa macchina, rumore alto).
 - **Trappola:** `cattura_uscite_tool.py --scrivi` rimette a posto con `git checkout` i file che un tool «di lettura» tocca e, con modifiche non committate nell'albero, cancellava anche quelle: perse a metà lavoro e rifatte. Ora il comando si rifiuta con l'albero sporco. Lo script era inoltre rotto da R-235 (`KeyError: 'content'`): corretto con `a_mcp`.
 - **Questioni aperte:** 23 candidati nel nucleo con rete o eseguibili; lo spegnimento a caldo dei server avviati; hype_homebrew andrà con le stampe e l'editoria.
+### MS-0545 · 2026-12-22 · R-305, la soglia di avvio dell'SDK è un tetto da 1,5 s
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-305
+- **Temi:** sdk mcp avvio soglia tetto misura
+- **Origine:** Jfs, 22/12: «va bene 1.5s max».
+- **Testo:** La soglia di 3 volte il server a mano, fissata prima di misurare, è fallita (16 volte: 0,6 s contro 0,04 s). Dopo la misura è stata sostituita da un tetto assoluto di 1,5 s fino a `initialize`, dichiarato nell'aggiornamento del 22/12 di ADR-0192. Il tetto è del test: il server con SDK si usa appena risponde, senza attese.
+
 ### MS-0546 · 2026-12-18 · R-288: pipeline ibride per impaginazione e mappe, esiti di P1, P3 e P4
 
 - **Data:** 2026-12-18
@@ -6703,13 +6713,3 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura contro gli script (21/12, OpenCV 5.1.0.95):** colore, muri, contrasto e strati del comando danno gli stessi byte degli script dell'esperimento sulle pitture v5 e v3 del 19/12 (differenza massima 0). Le misure storiche dello standard (saturazione 0,353, valore 0,532, RMS 0,250, colori 90, bordi 0,2567, Otsu 0,204) escono uguali sull'immagine con gli strati ritagliata di 54 px per lato; `misure` su `3-contrasto.png` dà 0,354, 0,542, 0,230, 94, 0,2354, 0,212 (gli script originali, sulla stessa immagine, danno lo stesso 0,212). La differenza segnalata dall'integratore viene quindi dall'immagine misurata, non dalla versione di OpenCV. Gate sugli oggetti della composita: AUC 0,849 richiamo 0,62 su `3-contrasto.png`, 0,865 e 0,71 sul ritaglio con gli strati, controllo negativo bocciato (0,502); sulle pitture pure era 0,92-0,998.
 - **Fatti da non perdere:** il prompt della v3 era di 109 token e ne venivano letti 77 (il nome dell'editore non è mai arrivato al modello); la v4, con ControlNet originale e prompt pulito, è identica alla v3 pixel per pixel; la v5 prende il ControlNet originale dal dataset privato, la v3 il mirror di terzi.
 - **Aperte dopo il 21/12:** OpenCV è in canale testing e serve l'ok del DM sulla PR #943; il comando non ritaglia gli strati per la misura (si fa a mano, vedi la guida); la v3 dello standard porta ancora il nome dell'editore nel prompt e il mirror di terzi, e la v4 darebbe le stesse immagini (da decidere con Jfs); una sola mappa e un solo seme; il gate d'uscita sulle licenze non è passato per nessuna immagine.
-
-### MS-0545 · 2026-12-22 · R-305, la soglia di avvio dell'SDK è un tetto da 1,5 s
-
-- **Data:** 2026-12-22
-- **PR:** —
-- **ADR:** ADR-0192
-- **Nodo:** R-305
-- **Temi:** sdk mcp avvio soglia tetto misura
-- **Origine:** Jfs, 22/12: «va bene 1.5s max».
-- **Testo:** La soglia di 3 volte il server a mano, fissata prima di misurare, è fallita (16 volte: 0,6 s contro 0,04 s). Dopo la misura è stata sostituita da un tetto assoluto di 1,5 s fino a `initialize`, dichiarato nell'aggiornamento del 22/12 di ADR-0192. Il tetto è del test: il server con SDK si usa appena risponde, senza attese.
