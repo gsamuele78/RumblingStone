@@ -650,7 +650,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 
 ### 🌍 AMBIENTE / ⚔️ TATTICHE / 🔄 EVOLUZIONE (MAPPA 1+3)
 - **Ambiente:** pendio ~27% dalle mura alla piana (righe 05-100; fuori strada metà velocità, Equilibrio CD 12 di corsa), la strada a tornanti larga 6 m è l'unico tratto a velocità piena; fossato 6 m (Nuotare CD 15, 2 round per attraversarlo); sul pendio solo sterpi, massi e qualche pino — poca copertura per gli attaccanti fino alle mura.
-- **Tattiche:** le 3 fasi sopra; priorità di tiro nanica: capi visibili > giganti sulla strada > ondate (baliste +10, 3d8+2, incremento di gittata 36 m, ricarica 1 round con 4 serventi e 2 con 2, `ARC08-02` `[CANONE — regola, ADR-0118: il +18 non si ricostruiva; +10 è il mastro artigliere, Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md]`).
+- **Tattiche:** le 3 fasi sopra; priorità di tiro nanica: capi visibili > giganti sulla strada > ondate (baliste +10, 3d8+2, incremento di gittata 36 m `[CANONE — regola, ADR-0118: il +18 non si ricostruiva; +10 è il mastro artigliere, Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md]`; ricarica 1 round con 4 serventi e 2 con 2, regola marcata INFERRED in `ARC08-02`).
 - **Evoluzione:** | A — schieramento (com'è disegnata) | B — round 6+: fanteria a contatto, ariete al cancello | C — notte 1: ritirata agli accampamenti (500 m-1 km) + rampa macerie | D — Giorno 2: assalto alla breccia (stati B/C/D di MAPPA 2A REVISED) |
 
 ---
@@ -670,7 +670,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 | Cortile Interno — comando | AW-BT, righe 32-39 | 2 un. Guardie Reali (20), veterani scelti | **Re Thorek** (BH34) · **Madre Dana** (BI36) · **Harbek** (BG36) · **5 Cantitrici** (BD-BH32) |
 | Bastione Nord B1 (+120 m) | W-AD, righe 21-28 | 2 un. veterani + 1 un. balestrieri (30) + 1 balista | — |
 | Bastione Nord B2 (+120 m, la torre nord del 372) | CM-CT, righe 21-28 | 2 un. veterani + 1 un. balestrieri (30) + 1 balista | — |
-| Ingegneri da Guerra | cortile interno, AE-AH righe 39-40 e dove serve | 4 unità (40) — riparano 1d4 PF/round | — |
+| Ingegneri da Guerra | cortile interno, AE-AH righe 39-40 e dove serve | 4 unità (40): servono le 10 baliste; chi si stacca ripara 1d4 PF/round | — |
 
 **Il conto fa 300** (DM, 2026-10-22): 30 unità da 10. Veterani 13 (130, di cui 2 sono le Guardie Reali), balestrieri 8 (80), élite 5 (50), ingegneri 4 (40). Alle postazioni ne stanno 270: le torri 10 ciascuna, i bastioni sud 40, i nord 30, l'élite 50, le Guardie 20, gli ingegneri 40. I 30 che non hanno posto sono la **riserva** nel cortile esterno: il DM la manda dove si apre la breccia, e lì si combatte con quei 30 in più.
 
