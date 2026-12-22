@@ -32,23 +32,5 @@ class TestTestataDellaTabella(unittest.TestCase):
                       TEMA.read_text(encoding="utf-8"))
 
 
-
-class TestTitoloConLaTabella(unittest.TestCase):
-    """Il titolo attaccato a una tabella viaggia con lei (R-345)."""
-
-    TABELLA = "| a | b |\n|---|---|\n| 1 | 2 |\n"
-
-    def test_il_titolo_entra_nella_tabella(self):
-        typ = str(md_to_typ("### Chi sta dalla vostra\n\n" + self.TABELLA))
-        dentro = typ.index("titolo: [")
-        self.assertLess(typ.index("#tabella("), dentro)
-        self.assertLess(dentro, typ.index("Chi sta dalla vostra\n"))
-        self.assertEqual(typ.count("=== Chi sta dalla vostra"), 1)
-
-    def test_un_titolo_con_del_testo_in_mezzo_resta_dov_e(self):
-        typ = str(md_to_typ("### Cast\n\nDue righe.\n\n" + self.TABELLA))
-        self.assertNotIn("titolo: [", typ)
-
-
 if __name__ == "__main__":
     unittest.main()

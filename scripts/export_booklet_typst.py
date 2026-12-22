@@ -693,16 +693,6 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             if ultimo_titolo:
                 forza += " sezione: " + json.dumps(_testo_semplice(ultimo_titolo), ensure_ascii=False) + ","
             forza_tabella = None
-            # Un titolo attaccato a una tabella viaggia con lei: la tabella che
-            # scavalca è un float, e il titolo rimasto nel flusso resterebbe solo
-            # in fondo alla colonna (R-345). I titoli di capitolo no: aprono la pagina.
-            titoli = []
-            while not aperte and out and (not out[-1].strip() or re.match(r"={2,} ", out[-1])):
-                riga = out.pop()
-                if riga.strip():
-                    titoli.insert(0, riga)
-            if titoli:
-                forza += " titolo: [\n" + "\n".join(titoli) + "\n],"
             out.append(f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}")
             out += [f"  [*{inline(h)}*]," if h.strip() else "  []," for h in testa]
             for r in corpo:

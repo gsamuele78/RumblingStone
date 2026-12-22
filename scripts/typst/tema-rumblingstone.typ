@@ -659,7 +659,7 @@
 // `sezione`: il titolo della sezione in cui la tabella è citata. Un float sale
 // in cima alla pagina e può finire sopra il suo titolo, o nella pagina dopo;
 // scavalcando porta con sé una riga che dice a quale sezione appartiene.
-#let tabella(n, pagina: false, larga: auto, sezione: none, titolo: none, ..celle) = {
+#let tabella(n, pagina: false, larga: auto, sezione: none, ..celle) = {
   let griglia = table(
     columns: n,
     stroke: none,
@@ -686,11 +686,8 @@
   // Skullcrusher Vecchio finiva 3 righe dentro il float in fondo (Notte e
   // Alba p. 114, Resurrezione p. 128; validate_corredo, 98 difetti).
   let dove = top
-  // il titolo che precede la tabella sta dove sta la tabella (R-345): in
-  // colonna resta sopra di lei, nel float e nella pagina A4 va con lei, e
-  // allora l'occhiello della sezione ripeterebbe il titolo
   let dentro = [
-    #if titolo != none { titolo } else if sezione != none [
+    #if sezione != none [
       #text(font: TITOLI, size: 7.5pt, fill: seppia, tracking: 0.3pt)[#upper(sezione)]
       #v(-4pt)
     ]
@@ -712,22 +709,19 @@
   let alto-float() = measure(block(width: TABELLA-PAGINA, dentro)).height
   let utile() = page.height - if page.width < 16cm { 2.9cm } else { 4.1cm }
   let troppo-alta() = alto-float() > utile()
-  // `sticky`: il titolo ridisegnato dal tema non è un blocco suo, e da solo
-  // restava in fondo alla colonna con la tabella in quella dopo
-  let in-colonna = { if titolo != none { block(width: 100%, sticky: true, titolo) }; corpo }
-  if pagina or larga == false { in-colonna }
-  else if larga == true { context if page.columns < 2 { in-colonna }
+  if pagina or larga == false { corpo }
+  else if larga == true { context if page.columns < 2 { corpo }
     else { if troppo-alta() { su-pagina } else { scavalca } } }
   else {
     context {
       // una pagina a una colonna (A5, appendici A4) non ha niente da scavalcare
-      if page.columns < 2 { return in-colonna }
+      if page.columns < 2 { return corpo }
       let alta = measure(griglia, width: TABELLA-PAGINA).height
       let stretta = measure(griglia, width: TABELLA-COLONNA).height
       if n >= 4 { if troppo-alta() { su-pagina } else { scavalca } }
-      else if alta > TABELLA-FLOAT-MAX { in-colonna }
+      else if alta > TABELLA-FLOAT-MAX { corpo }
       else if stretta > TABELLA-INTERA-IN-COLONNA { scavalca }
-      else { in-colonna }
+      else { corpo }
     }
   }
 }
