@@ -29,13 +29,17 @@ livelli.
 - **Il livello dell'incontro** si legge accanto al titolo nella pagina, fuori
   dai segnalibri; il GS resta nelle schede.
 - **In stampa niente «§»**: il titolo esce senza numero di sezione e il
-  rimando diventa «titolo, pagina N» o «vedi pagina N», con il numero calcolato
-  da Typst.
+  rimando diventa un numero di pagina calcolato da Typst. Il titolo lo
+  accompagna («titolo», pagina N) solo se il rimando porta a un altro capitolo
+  che non l'ha ancora nominato; fra parentesi diventa «vedi pagina N», altrove e
+  in tabella «p. N» (la forma breve di ADR-0144). La prima stesura metteva il
+  titolo più spesso: contro main il volume d'arco prendeva pagine in più per i
+  soli rimandi, con una pagina quasi vuota.
 - **I sorgenti tengono il «§».** Li guidano quattro commenti sotto il titolo:
   `breve`, `livello`, `rimandi`, `detto`
   ([Riferimento dei booklet §3-bis](../../docs/reference/RIFERIMENTO-BOOKLET.md#3-bis-lindice-e-i-rimandi)).
 - **Un rimando ambiguo ferma l'esportazione** e dice quale direttiva
-  aggiungere. Un documento fuori dal volume esce come «sezione N», senza
+  aggiungere. Un documento fuori dal volume esce come «sez. N», senza
   pagina.
 - Il lavoro sta in `scripts/dmcore/indice_stampa.py` e
   `scripts/typst/indice-stampa.typ`; il tema non cambia.
@@ -59,17 +63,20 @@ Nella pagina d'apertura il sottotitolo del capitolo (ciò che segue « — ») v
 
 ## Le conseguenze
 
-Misure del 22/12, PDF composti prima (merge-base con main) e dopo, prima che
-il ramo ricevesse il fregio nuovo (#967):
+Misure del 22/12, PDF composti da main (e44404ab) e dal ramo con lo stesso
+main dentro:
 
 | Booklet | Pagine | Pagine d'indice | «§» nel testo del PDF |
 |---|---|---|---|
-| Sessione di Terros | 68 → 67 | 3 → 1 | 378 → 1 |
-| Volume d'arco ARC-07 | 322 → 325 | 1 → 1 | 899 → 2 |
-| Drappo, booklet del DM | 91 → 88 | 6 → 3 | 398 → 0 |
+| Sessione di Terros | 68 → 66 | 3 → 1 | 421 → 1 |
+| Volume d'arco ARC-07 | 320 → 320 | 1 → 1 | 1087 → 2 |
+| Drappo, booklet del DM | 91 → 87 | 6 → 3 | 465 → 0 |
 
-I tre «§» rimasti stanno dentro i blocchi delle mappe. I 22 manifest del repo
-compilano senza rimandi ambigui.
+Il volume d'arco ha le stesse pagine in ogni capitolo e le stesse pagine con
+poche parole di main. Terros perde le due pagine d'indice. Il Drappo perde le
+tre d'indice e una nel capitolo VIII, dove main mandava 54 parole su un'ottava
+pagina. I tre «§» rimasti stanno dentro i blocchi delle mappe. I 22 manifest
+del repo compilano senza rimandi ambigui.
 
 Quello che si paga:
 
@@ -77,9 +84,11 @@ Quello che si paga:
   altrimenti l'indice dice il vecchio;
 - il Drappo del DM non sta in una pagina (tre), oltre il «una o due» di V2;
 - il controllo dei rimandi prova che il numero porta a un titolo, non che sia
-  il titolo giusto. L'implementazione ha contato 168 rimandi in Terros e 188
-  nel Drappo senza sbagli, e 360 link nel volume, di cui 9 dell'indice
-  analitico che lo script non legge;
+  il titolo giusto. Contati 167 link a pagina in Terros e 188 nel Drappo senza
+  sbagli, e 369 nel volume, di cui 9 dell'indice analitico che lo script non
+  legge;
+- un documento fuori dal volume resta un numero senza pagina: nel booklet del
+  Drappo per il DM sono 131 rimandi su 237;
 - la catena HTML e Homebrewery stampa ancora i «§»;
 - il formato A5 non è provato, e le pagine interne non sono state rilette
   tutte a occhio;

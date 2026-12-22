@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-336: indice dei booklet a titoli brevi senza EL né GS, livello accanto al tit… | 🟡 Terros 68→67 pagine e indice 3→1, volume ARC-07 322→325, Drappo DM 91→88 e indice 6→3 |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-336: indice dei booklet a titoli brevi senza EL né GS, livello accanto al tit… | 🟡 Terros 68→66 pagine e indice 3→1, volume ARC-07 320→320, Drappo DM 91→87 e indice 6→3 |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-345: le tabelle dentro le citazioni si impaginano come tabelle e la testata n… | ✅ testate sole 37 → 0, pagine con barre 5 → 1, 1446 pagine invariate; `misura_stampa --tutti --check` |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 3: un druido in forma selvatica con soli livelli da PG ha il grado… | 🟡 non verificabili da 74 a 73 su 129 schede, violazioni 0, nessuna scheda cambiata; nodo aperto |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 2: base dell'ogre skullcrusher, base dichiarata dal titolo col nome… | 🟡 non verificabili da 80 a 74 su 129 schede, violazioni 0; restano aperti attributi del loxo, talenti dello skullcrusher e la fonte discordante sullo skullcrus… |

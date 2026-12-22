@@ -287,8 +287,12 @@ commenti:
 
 Un rimando si risolve nel capitolo che lo contiene, poi nel suo master, poi
 nell'unico master che ha quella sezione. Con due candidati l'esportazione si
-ferma (`RimandoAmbiguo`). Un documento fuori dal volume esce come «sezione N»,
+ferma (`RimandoAmbiguo`). Un documento fuori dal volume esce come «sez. N»,
 senza pagina.
+
+Il rimando risolto porta il numero di pagina. Il titolo lo accompagna solo se
+porta a un altro capitolo che non l'ha ancora nominato; fra parentesi è «vedi
+pagina N», altrove e in tabella «p. N».
 
 ---
 
