@@ -6848,7 +6848,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0557 · 2026-12-22 · R-334, ridondanza delle vie e controllo d'area nelle metriche profonde
 
 - **Data:** 2026-12-22
-- **PR:** —
+- **PR:** #1054
 - **ADR:** —
 - **Nodo:** R-334
 - **Temi:** mappe level design jaquays liapis seconda via controllo d'area qualita_mappe profonde
