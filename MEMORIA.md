@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-321: i limiti trovati nei lotti di R-320 scritti dove si leggono.… | MS-0538 (provvisoria) |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-303: un solo helper per GitHub, `dmcore/gh.py` (`api`, `api_args`, `esegui`;… | 🟢 Prova eseguita: i test dei nove script passano. 🟡 Parziale: `release_notes.py` (`gh release`) e la fonte skypilot di `gpu_orchestra.py` restano fuori. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319 lotto 3: `verifica_scheda` legge i bonus di BAB e tiri salvezza di una cl… | 🟡 Parziale: restano dadi e GS senza pagina del manuale, la ricalibrazione dell'incontro della guardia e le schede senza fonte legale. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-320 lotto 4: le abilità di 5e (18) e di PF2e (17 di Player Core, 17 legacy, 1… | MS-0534 (provvisoria) |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-315: REST, MCP e riga di comando nascono dal registro. Il catalogo MCP del se… | 🟡 Il server MCP elenca i tool dal registro e il banco prima/dopo dà uscite identiche (46 test del server e dell'esecutore passano, catalogo uguale al manifest… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-302: il manifest dei tool si valida con `jsonschema` (scelta di Jfs, ruote co… | 🟡 `jsonschema` è in testing con un cancello bloccante che lo usa: promozione a stable da fare. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-314: i permessi di scrittura si dichiarano, si applicano e si provano.… | 🟢 I 24 comandi di `dm.py` dichiarano `scrive`: 5 `False` (doctor, plugin, regola, registro, sistemi), 19 `True`; l'avviso di R-311 diventa errore. In sola lett… |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-301, correzione: `write_group` scrive il nome del gruppo con `yaml.safe_dump`… | 🟢 Prova eseguita, 10 test passano; senza la correzione il nuovo test fallisce su 4 nomi. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 537 voci, l'ultima MS-0537 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 538 voci, l'ultima MS-0538 del 2026-12-21 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
