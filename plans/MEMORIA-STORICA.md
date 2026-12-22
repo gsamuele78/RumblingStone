@@ -6660,3 +6660,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** la guida sta in `docs/how-to/` (Diátaxis, la cartella che il repo ha) e non in `docs/guide/` come scriveva il piano, che si corregge; la chiave nuova dello schema senza commento fa fallire il controllo, così la spiegazione resta nel file che si modifica. Un lettore a freddo (un agente) ha seguito solo la guida: accendere l'esempio, scrivere un plugin, rompere il manifest; ha trovato la cartella `plugins/` da creare, `capacita` e `dipendenze_esterne` dell'esempio da cambiare e un comando di ricerca senza filtro: corretti.
 - **Verifica:** 5 test sui commenti; il controllo esce 0 sul file del repo; lettura a freddo con esito completo dopo le correzioni.
 - **Questioni aperte:** la lettura a freddo l'ha fatta un agente, non una persona: la prova umana resta a Jfs; il nodo non si chiude da solo finché non c'è.
+
+### MS-0543 · 2026-12-22 · R-237, l'API REST locale a libreria standard
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0181, ADR-0193
+- **Nodo:** R-237
+- **Temi:** api rest openapi token loopback lavori 202 prefer respond-async carico
+- **Origine:** ADR-0181 §3; Jfs, 21/12: adozione completa, interfacce generate dal registro.
+- **Testo:** `scripts/api_rotte.py` (`http.server`, 307 righe) serve `GET /v1/salute`, `GET /v1/tool`, `POST /v1/tool/{nome}` e `GET /v1/lavori/{id}` sopra l'esecutore di `dmcore`; `dm.py api [--porta] [--allow-write] [--check]`; il contratto `docs/tools/openapi.json` (R-315) ha ora il token Bearer, il 202 e le rotte fisse, con le risposte comuni in `components`.
+- **Decisioni:** il lavoro lungo si chiede con `Prefer: respond-async` (RFC 7240 §4.1, letto) e si risponde 202 con `Location`; il rifiuto di un tool che scrive arriva prima del lavoro; l'Host è controllato (rebinding) e un errore chiude la connessione, perché un corpo non letto non sporchi la richiesta dopo. La revisione di sicurezza trovò un `Content-Length` negativo che bloccava un filo, la coda dei lavori senza tetto, nessun timeout sul socket, `Prefer` con parametri non riconosciuto, un lucchetto mancante sulla tabella dei lavori e il token da ambiente senza lunghezza minima: corretti con test. CodeQL (2 alti sulla #1035) segnalò il token stampato su stderr e il percorso di `_path_sicuro` ora raggiungibile da HTTP: il server non genera né stampa più il token (serve `DM_API_TOKEN`) e `_path_sicuro` usa `realpath` più prefisso. `api_rotte` è una voce `lib` del manifest: lo scopre `tools_manifest` ma non esce come tool MCP.
+- **Misura:** carico 20 richieste al secondo per 10 s, 0 errori: `GET /v1/salute` mediana 1,1 ms, `POST /v1/tool/regole_claude` mediana 31–40 ms, p95 47 ms; il contratto passa da 594 a 662 KB; Starlette non entra (nessuna soglia fallita).
+- **Questioni aperte:** un filo per connessione, nessun HTTPS, lavori solo in memoria, processi figli non fermati allo spegnimento (il token non è più stampato); nessuna prova da un client reale (R-238, R-240); i comandi dei plugin senza esecutore.
+

@@ -34,7 +34,8 @@ class TestGenerazione(unittest.TestCase):
     def test_openapi_ha_una_rotta_per_tool_esposto_con_busta_e_schema(self):
         doc = ifc.openapi(R)
         self.assertEqual(doc["openapi"], "3.1.0")
-        self.assertEqual(len(doc["paths"]), len(ifc.catalogo_mcp(R)))
+        self.assertEqual(sum(p.startswith("/v1/tool/") for p in doc["paths"]), len(ifc.catalogo_mcp(R)))
+        self.assertEqual(set(ifc.PERCORSI_FISSI) - set(doc["paths"]), set())
         rotta = doc["paths"]["/v1/tool/state_apply"]["post"]
         self.assertIs(rotta["x-scrive"], True)
         self.assertIn("403", rotta["responses"])
@@ -55,7 +56,7 @@ class TestGenerazione(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         dati = json.loads(r.stdout)
         self.assertTrue(dati["ok"])
-        self.assertEqual(dati["mcp"], dati["rotte"])
+        self.assertEqual(dati["mcp"], dati["rotte_tool"])
 
 
 class TestVoceNuova(unittest.TestCase):

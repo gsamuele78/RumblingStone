@@ -57,6 +57,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -1067,6 +1068,15 @@ def costruisci_parser() -> argparse.ArgumentParser:
     p.add_argument("--emit-openapi", action="store_true",
                    help="scrive docs/tools/openapi.json dal registro (R-315); non parte con --sola-lettura")
 
+    p = sub.add_parser("api", help="l'API REST locale del motore: 127.0.0.1, token, sola lettura per difetto (R-237)")
+    p.add_argument("--porta", type=int, default=8765, help="porta su 127.0.0.1 (0: la sceglie il sistema)")
+    p.add_argument("--allow-write", action="store_true",
+                   help="lascia partire anche i tool che scrivono canone (come il server MCP); non con --sola-lettura")
+    p.add_argument("--timeout", type=int, default=120, help="secondi massimi per un tool (S-6)")
+    p.add_argument("--verbose", action="store_true", help="una riga per richiesta su stderr")
+    p.add_argument("--check", action="store_true",
+                   help="esce 1 se il contratto OpenAPI non coincide col registro o con le rotte del server")
+
     p = sub.add_parser("integrazioni",
                        help="i plugin di dm.py: elenco, accensione e controllo di integrazioni.toml (R-236, ADR-0193)")
     p.add_argument("azione", nargs="?", choices=["elenca", "abilita", "disabilita"], default="elenca",
@@ -1126,6 +1136,7 @@ def cmd_registro(args, extra) -> int:
             print(json.dumps({"versione": 1, "ok": not errori, "errori": errori,
                               "mcp": len(interfacce.catalogo_mcp(r)),
                               "rotte": len(interfacce.openapi(r)["paths"]),
+                              "rotte_tool": sum(p.startswith("/v1/tool/") for p in interfacce.openapi(r)["paths"]),
                               "sottocomandi": sum(v["tipo"] == "comando" for v in r.voci())},
                              ensure_ascii=False, indent=2))
         else:
@@ -1153,6 +1164,27 @@ def cmd_registro(args, extra) -> int:
         if esito is not None and not esito["errori"]:
             print("  ✓ il registro coincide col manifest e col parser")
     return 1 if esito is not None and esito["errori"] else 0
+
+
+def cmd_api(args, extra) -> int:
+    """`dm.py api`: il server REST locale, o `--check` del contratto (R-237)."""
+    import api_rotte
+    from dmcore import integrazioni, interfacce
+    from dmcore import registro as reg
+    if args.check:
+        ap = costruisci_parser()
+        r = reg.costruisci(ap, voci_plugin=integrazioni.voci_di_plugin())
+        errori = interfacce.controlla(r, ap) + api_rotte.controlla_rotte()
+        for riga in errori:
+            print(f"  ✗ {riga}")
+        if not errori:
+            print(f"✓ api: il contratto ({len(interfacce.openapi(r)['paths'])} rotte) coincide col registro "
+                  f"e con le rotte di {Path(api_rotte.__file__).name}")
+        return 1 if errori else 0
+    if args.allow_write and getattr(args, "sola_lettura", False):
+        print("[dm] «api --allow-write» abilita i tool che scrivono: con --sola-lettura non parte.", file=sys.stderr)
+        return 2
+    return api_rotte.serve(args.porta, args.allow_write, os.environ.get("DM_API_TOKEN"), args.timeout, args.verbose)
 
 
 def cmd_plugin(args, extra) -> int:
@@ -1250,7 +1282,7 @@ def main(argv: list[str] | None = None) -> int:
         "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "regole": cmd_regole, "regola": cmd_regola, "ambiente": cmd_ambiente,
         "sistemi": cmd_sistemi,
         "session": cmd_session, "asset": cmd_asset, "volume": cmd_volume, "corredo": cmd_corredo, "skills": cmd_skills, "doctor": cmd_doctor,
-        "gruppo": cmd_gruppo, "registro": cmd_registro, "plugin": cmd_plugin, "integrazioni": cmd_integrazioni,
+        "gruppo": cmd_gruppo, "registro": cmd_registro, "api": cmd_api, "plugin": cmd_plugin, "integrazioni": cmd_integrazioni,
     }[args.cmd](args, extra)
 
 
