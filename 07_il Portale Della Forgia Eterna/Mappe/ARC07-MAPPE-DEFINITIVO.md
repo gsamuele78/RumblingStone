@@ -702,10 +702,12 @@ d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
 principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
 🔳 camminamento sul colmo delle mura (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
-dal cortile al camminamento (pianerottoli in C16 e V05) · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
+dal cortile al camminamento (pianerottoli in C16 e V05, a +10,5 m;
+salita con 6 m: ovest 1 round, est 2; con 9 m: 1 round) · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
 @nome 🔳 ; Camminamento sulle mura, +10,5 m
+@nome 🪜 ; Scale a +10,5 m · 6 m: ovest 1 round, est 2 · 9 m: 1 round
 @north N
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
@@ -745,10 +747,12 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 - **Le due scale**, non simmetriche: a ovest C08-C15 (8 quadretti, 12 m di
   rampa), che sale a sud dal piede in C08, lontano dalla porta, al pianerottolo
   in C16 accanto al colmo; a est V06-V14 (9 quadretti, 13,5 m), che sale a nord
-  fino al pianerottolo in V05. Il dislivello è di 10,5 m per tutte e due,
-  sotto i 45°: salirle non costa movimento in più (SRD), e chi attacca in
-  mischia un nemico più in basso ha +1. Con velocità 6 m la scala
-  ovest chiede due azioni di movimento, un round; la est tre, due round.
+  fino al pianerottolo in V05. I due pianerottoli sono a quota **+10,5 m**. Le
+  rampe stanno sotto i 45° (circa 41° e 38°): per l'SRD sono scale non ripide,
+  che non costano movimento in più, e chi attacca in mischia un nemico più in
+  basso ha +1. Dal primo gradino al pianerottolo, con due azioni di movimento
+  se serve: **con 6 m** ovest un round, est due round; **con 9 m** un round per
+  tutte e due.
 - **Cosa c'è nel cortile** (la tabella «IL CORTILE» della Scena 11, sulla
   griglia dal 2026-10-08, lotto D28): la **fucina originale** a B-E05, con la
   forgia accesa a C-D05, che è la prima forgia della fortezza (D45); davanti,

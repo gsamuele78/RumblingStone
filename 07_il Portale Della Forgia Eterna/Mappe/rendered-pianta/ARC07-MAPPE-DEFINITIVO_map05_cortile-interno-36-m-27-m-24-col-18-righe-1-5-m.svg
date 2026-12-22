@@ -1057,7 +1057,7 @@
 <rect x="382" y="933" width="16" height="13" fill="#cfb98d" stroke="#2e2316" stroke-width="0.8"/>
 <text x="406" y="944" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Terra battuta / sentiero</text>
 <use href="#pr_stairs" x="380" y="948" width="20" height="20"/>
-<text x="406" y="963" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Scale / rampa</text>
+<text x="406" y="963" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Scale a +10,5 m · 6 m: ovest 1 round, est 2 · 9…</text>
 <use href="#pr_rocks" x="380" y="967" width="20" height="20"/>
 <text x="406" y="982" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Rocce/macerie</text>
 <use href="#nt_2601" x="382" y="988" width="16" height="16"/>
