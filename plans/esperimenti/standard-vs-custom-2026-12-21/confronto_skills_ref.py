@@ -3,7 +3,9 @@
 
 Fa girare sulle skill del repo, e su una batteria di sonde sul frontmatter, il
 riferimento e il controllo del frontmatter di `validate_skills.py`
-(`check_skills`). Le sonde seguono i vincoli della specifica Agent Skills (letta
+(`check_skills`, che valida lo schema pubblicato con `jsonschema`). Per «nostro»
+una skill è non valida se ha un errore, che blocca, o un avviso `schema (avviso)`,
+che non blocca. Le sonde seguono i vincoli della specifica Agent Skills (letta
 il 2026-12-22 su agentskills.io/specification) e i punti in cui un parser YAML
 può cambiare l'esito. Scrive l'elenco delle differenze in `skills-ref.md`.
 
@@ -17,7 +19,7 @@ Uso:
     python3 confronto_skills_ref.py --scrivi   # riscrive skills-ref.md
     python3 confronto_skills_ref.py --check    # 1 se skills-ref.md è vecchio
 
-Esce 3 se `skills-ref` non è installato.
+Esce 3 se `skills-ref` o `jsonschema` non sono installati.
 """
 from __future__ import annotations
 
@@ -53,6 +55,7 @@ class Riga:
     nostro: bool
     riferimento: bool
     motivo: str = ""
+    blocca: bool = False  # il nostro ha un errore, non solo un avviso
 
     @property
     def diverge(self) -> bool:
@@ -64,6 +67,7 @@ class Skill:
     nome: str
     errori_nostri: list[str] = field(default_factory=list)
     errori_riferimento: list[str] = field(default_factory=list)
+    avvisi_nostri: list[str] = field(default_factory=list)
 
 
 def _sonda(id_: str, spec: bool | None, regola: str, *, nome: str | None = None,
@@ -151,6 +155,14 @@ def _riferimento(validate, cartella: Path) -> list[str]:
         return [f"{type(e).__name__}: {e}"]
 
 
+def _di_schema(avvisi: list[str]) -> list[str]:
+    return [a for a in avvisi if f": {validate_skills.AVVISO_SCHEMA}" in a]
+
+
+def _del_percorso(voci: list[str], cartella: Path) -> list[str]:
+    return [v for v in voci if Path(v.split(":", 1)[0]) in (cartella, cartella / "SKILL.md")]
+
+
 def confronta(validate, sonde: tuple[Sonda, ...] = SONDE) -> list[Riga]:
     righe = []
     for s in sonde:
@@ -158,21 +170,22 @@ def confronta(validate, sonde: tuple[Sonda, ...] = SONDE) -> list[Riga]:
             cartella = Path(d) / "skills" / s.cartella
             cartella.mkdir(parents=True)
             (cartella / "SKILL.md").write_text(s.testo, encoding="utf-8")
-            nostri, _ = validate_skills.check_skills(Path(d))
+            errori, avvisi = validate_skills.check_skills(Path(d))
             suoi = _riferimento(validate, cartella)
         motivo = suoi[0].splitlines()[0] if suoi else ""
-        righe.append(Riga(s.id, s.regola, s.spec, not nostri, not suoi, motivo))
+        righe.append(Riga(s.id, s.regola, s.spec, not (errori or _di_schema(avvisi)),
+                          not suoi, motivo, blocca=bool(errori)))
     return righe
 
 
 def skill_vere(validate, radice: Path = RADICE) -> list[Skill]:
-    nostri, _ = validate_skills.check_skills(radice)
+    errori, avvisi = validate_skills.check_skills(radice)
     esiti = []
     for cartella in sorted(d for d in (radice / "skills").iterdir() if d.is_dir()):
         chiave = Path("skills") / cartella.name
-        suoi_nostri = [e for e in nostri
-                       if Path(e.split(":", 1)[0]) in (chiave, chiave / "SKILL.md")]
-        esiti.append(Skill(cartella.name, suoi_nostri, _riferimento(validate, cartella)))
+        esiti.append(Skill(cartella.name, _del_percorso(errori, chiave),
+                           _riferimento(validate, cartella),
+                           _del_percorso(_di_schema(avvisi), chiave)))
     return esiti
 
 
@@ -191,7 +204,10 @@ def rapporto(righe: list[Riga], vere: list[Skill], versione: str) -> str:
     lascia_rif = [r.id for r in righe if r.spec is False and r.riferimento]
     boccia = [r.id for r in righe if r.spec is True and not r.nostro]
     boccia_rif = [r.id for r in righe if r.spec is True and not r.riferimento]
-    bocciate_nostro = sum(bool(s.errori_nostri) for s in vere)
+    bloccate = sum(bool(s.errori_nostri) for s in vere)
+    avvisate = sum(bool(s.avvisi_nostri) and not s.errori_nostri for s in vere)
+    ferma = [r.id for r in righe if r.spec is False and r.blocca]
+    dice = [r.id for r in righe if r.spec is False and not r.nostro and not r.blocca]
     bocciate_rif = sum(bool(s.errori_riferimento) for s in vere)
 
     def elenco(nomi: list[str]) -> str:
@@ -203,16 +219,23 @@ def rapporto(righe: list[Riga], vere: list[Skill], versione: str) -> str:
         f"Generato da `confronto_skills_ref.py --scrivi` con skills-ref {versione}. Non si",
         "modifica a mano. Specifica: agentskills.io/specification, letta il 2026-12-22.",
         "",
-        "«Nostro» è `check_skills`, la parte di `validate_skills.py` che legge le skill. Gli",
-        "altri controlli dello script non entrano nel confronto.",
+        "«Nostro» è `check_skills`, la parte di `validate_skills.py` che legge le skill: il",
+        "frontmatter passa dallo schema di `scripts/schemas/skill_frontmatter.schema.json` con",
+        "`jsonschema`. Gli altri controlli dello script non entrano nel confronto.",
+        "",
+        "Blocca (exit 1): frontmatter assente o illeggibile, alias YAML, chiave ripetuta,",
+        "`name` diverso dalla cartella, `description` assente, non testuale, vuota o oltre",
+        "1024 caratteri. Avvisa (exit 0): il resto dello schema e le chiavi di `metadata`,",
+        "finché `jsonschema` è nel canale testing (ADR-0099).",
         "",
         "## Sulle skill del repo",
         "",
-        f"Skill esaminate: {len(vere)}. Bocciate da `check_skills`: {bocciate_nostro}.",
+        f"Skill esaminate: {len(vere)}. Bloccate da `check_skills`: {bloccate}.",
+        f"Con solo avvisi dello schema: {avvisate}.",
         f"Bocciate da skills-ref: {bocciate_rif}.",
     ]
     for s in vere:
-        for e in s.errori_nostri + s.errori_riferimento:
+        for e in s.errori_nostri + s.avvisi_nostri + s.errori_riferimento:
             out.append(f"- `{s.nome}`: {_cella(e.splitlines()[0])}")
     out += [
         "",
@@ -225,13 +248,18 @@ def rapporto(righe: list[Riga], vere: list[Skill], versione: str) -> str:
     ]
     for r in righe:
         segno = f"**{r.id}**" if r.diverge else r.id
-        out.append(f"| {segno} | {_cella(r.regola)} | {_esito(r.spec)} | {_esito(r.nostro)} "
+        nostro = _esito(r.nostro)
+        if not r.nostro:
+            nostro += " (blocca)" if r.blocca else " (avvisa)"
+        out.append(f"| {segno} | {_cella(r.regola)} | {_esito(r.spec)} | {nostro} "
                    f"| {_esito(r.riferimento)} | {_cella(r.motivo)} |")
     out += [
         "",
         "## Contro la specifica",
         "",
         f"- Non valide per la specifica e accettate dal nostro: {elenco(lascia)}.",
+        f"- Non valide per la specifica che il nostro blocca ({len(ferma)}): {elenco(ferma)}.",
+        f"- Non valide per la specifica per cui il nostro avvisa soltanto ({len(dice)}): {elenco(dice)}.",
         f"- Non valide per la specifica e accettate da skills-ref: {elenco(lascia_rif)}.",
         f"- Valide per la specifica e bocciate dal nostro: {elenco(boccia)}.",
         f"- Valide per la specifica e bocciate da skills-ref: {elenco(boccia_rif)}.",
@@ -260,6 +288,9 @@ def main(argv: list[str] | None = None) -> int:
     caricato = carica_riferimento()
     if caricato is None:
         print(f"skills-ref non installato: pip install skills-ref=={VERSIONE}", file=sys.stderr)
+        return 3
+    if validate_skills._validatore() is None:
+        print("jsonschema non installato: pip install -r requirements.txt", file=sys.stderr)
         return 3
     validate, versione = caricato
     testo = rapporto(confronta(validate), skill_vere(validate), versione)
