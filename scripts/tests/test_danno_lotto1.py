@@ -46,5 +46,11 @@ class TestDadoNaturale(unittest.TestCase):
         self.assertIsNone(D.dado_naturale_per_taglia("1d2", -2))      # oltre il bordo
 
 
+class TestFonteConVolumeRomano(unittest.TestCase):
+    def test_monster_manual_ii_dichiara_la_base(self):
+        trovata = CB.dichiarata("Monster Manual II, Myconid Guard (OGL, non SRD)")
+        self.assertEqual(trovata[0], "myconid guard")
+
+
 if __name__ == "__main__":
     unittest.main()

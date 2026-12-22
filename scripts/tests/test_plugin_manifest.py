@@ -27,7 +27,7 @@ class TestSchemaEsempio(unittest.TestCase):
     def test_lo_schema_e_json_con_le_chiavi_del_contratto(self):
         s = pm.schema()
         self.assertEqual(s["type"], "object")
-        for k in ("nome", "versione", "canale", "modulo", "comandi"):
+        for k in ("nome", "versione", "canale", "modulo"):
             self.assertIn(k, s["required"])
 
     def test_il_plugin_di_esempio_passa_il_validatore(self):
@@ -98,7 +98,8 @@ class TestOstile(unittest.TestCase):
         self.assertTrue(any("manca la chiave obbligatoria «scrive»" in x["messaggio"] for x in d))
         d = self._difetti("nome = \"solo_questo\"\n")
         mancanti = {x["messaggio"].split("«")[1].rstrip("»") for x in d if "manca" in x["messaggio"]}
-        self.assertEqual(mancanti, {"versione", "descrizione", "canale", "modulo", "comandi"})
+        self.assertEqual(mancanti, {"versione", "descrizione", "canale", "modulo"})
+        self.assertTrue(any("almeno un comando" in x["messaggio"] for x in d))
 
     def test_ostile_toml_rotto_dice_la_riga(self):
         d = self._difetti('nome = "a"\nversione = \n')

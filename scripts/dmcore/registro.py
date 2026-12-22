@@ -47,6 +47,11 @@ SCHEMA_USCITA_BUSTA: dict[str, Any] = {
 }
 
 
+def e_del_manifest(v: dict, id_del_manifest: Iterable[str]) -> bool:
+    """La voce nasce da un tool del manifest (anche se ne è proprietario un plugin, R-317), non da un comando di plugin."""
+    return v["plugin"] == PLUGIN_NUCLEO or v["chiave"] in set(id_del_manifest)
+
+
 class VoceNonValida(ValueError):
     """La voce non entra nel registro: il messaggio dice quale e perché."""
 
@@ -190,12 +195,28 @@ def voci_di_comandi(ap: argparse.ArgumentParser, plugin: str = PLUGIN_NUCLEO) ->
 # --------------------------------------------------------------------------
 # Il registro del nucleo e il suo controllo
 # --------------------------------------------------------------------------
+def appartenenza_dei_tool() -> dict[str, tuple[str, bool]]:
+    """`{tool: (plugin, acceso)}` letta da `integrazioni.toml` e dai `plugin.toml` (R-317)."""
+    from . import integrazioni
+    return integrazioni.appartenenza()
+
+
 def costruisci(ap: argparse.ArgumentParser, tools: Iterable[dict] | None = None,
-               voci_plugin: Iterable[dict] | None = None) -> Registro:
-    """Il registro: tool del manifest, comandi di dm.py e, se date, le voci dei plugin accesi (R-236)."""
+               voci_plugin: Iterable[dict] | None = None,
+               appartenenza: dict[str, tuple[str, bool]] | None = None) -> Registro:
+    """Il registro: tool del manifest, comandi di dm.py e, se date, le voci dei plugin accesi (R-236).
+
+    Un tool che un plugin dichiara in `strumenti` ha quel plugin come proprietario; se il plugin
+    è spento il tool non c'è (R-317). Con `tools` dato a mano non si applica nessuna appartenenza,
+    a meno che non la si passi.
+    """
     r = Registro()
+    if appartenenza is None:
+        appartenenza = appartenenza_dei_tool() if tools is None else {}
     for t in (tool_del_manifest() if tools is None else tools):
-        r.aggiungi(voce_di_tool(t))
+        plugin, on = appartenenza.get(t["id"], (PLUGIN_NUCLEO, True))
+        if on:
+            r.aggiungi(voce_di_tool(t, plugin))
     for v in voci_di_comandi(ap):
         r.aggiungi(v)
     for v in (voci_plugin or ()):
@@ -206,14 +227,17 @@ def costruisci(ap: argparse.ArgumentParser, tools: Iterable[dict] | None = None,
 def verifica(r: Registro, ap: argparse.ArgumentParser,
              tools: Iterable[dict] | None = None) -> dict[str, list[str]]:
     """Il registro coincide col manifest e col parser? Restituisce `errori` e `avvisi`."""
+    tools_del_repo = tools is None
     tools = list(tool_del_manifest() if tools is None else tools)
     errori: list[str] = []
     avvisi: list[str] = []
     attesi = {t["id"]: t for t in tools}
     comandi, _ = _sottoparser(ap)
-    attese_chiavi = set(attesi) | {f"dm {n}" for n in comandi}
-    # le voci dei plugin accesi non sono nel manifest né nel parser: le controlla il plugin (R-313)
-    presenti = {v["chiave"] for v in r.voci() if v["plugin"] == PLUGIN_NUCLEO}
+    spenti = {t for t, (_, on) in (appartenenza_dei_tool() if tools_del_repo else {}).items() if not on}
+    attese_chiavi = (set(attesi) - spenti) | {f"dm {n}" for n in comandi}
+    # le voci dei plugin accesi non sono nel manifest né nel parser: le controlla il plugin (R-313);
+    # i tool del manifest che un plugin ha in «strumenti» ci sono lo stesso, con il suo nome (R-317)
+    presenti = {v["chiave"] for v in r.voci() if e_del_manifest(v, attesi)}
     for k in sorted(attese_chiavi - presenti):
         errori.append(f"manca nel registro: «{k}»")
     for k in sorted(presenti - attese_chiavi):

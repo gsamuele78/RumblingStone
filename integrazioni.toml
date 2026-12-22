@@ -24,3 +24,29 @@
 [plugin.esempio]
 attivo = false
 cartella = "plugin-esempio"
+
+# Il plugin «immagini»: i tool che generano immagini con ComfyUI o con una GPU in prestito (R-317). Acceso nel repo:
+# le uscite dei suoi tool sono identiche a prima. Spento, quei tool escono da registro, MCP e API.
+# Esempio: attivo = true
+[plugin.immagini]
+attivo = true
+cartella = "plugins/immagini"
+
+# Il plugin «github»: i tool che parlano con GitHub, con la CLI gh o con la REST (R-317, lotto 2).
+# Acceso nel repo: le uscite dei suoi tool sono identiche a prima.
+# Esempio: attivo = true
+[plugin.github]
+attivo = true
+cartella = "plugins/github"
+
+# Il plugin «asset_cc0»: i tool che scaricano texture ed emoji CC0 per le mappe (R-317, lotto 3).
+# Esempio: attivo = true
+[plugin.asset_cc0]
+attivo = true
+cartella = "plugins/asset_cc0"
+
+# Il plugin «prosa_locale»: i tool che avviano o interrogano un server locale di prosa (R-317, lotto 3).
+# Esempio: attivo = true
+[plugin.prosa_locale]
+attivo = true
+cartella = "plugins/prosa_locale"

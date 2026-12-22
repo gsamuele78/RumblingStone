@@ -35,3 +35,9 @@ Il repo ha circa 85.500 righe in `scripts/`, 10.500 in `dmcore` e 167 script con
 ## Aggiornamento del 21/12 (R-302): jsonschema e non fastjsonschema
 
 ADR-0112 aveva scelto `fastjsonschema` per i dati di gioco di una skill. Per il manifest dei tool Jfs ha scelto `jsonschema` sulla card: è il più diffuso (748 mln di scarichi in 30 giorni contro 133), e porta con sé quattro pacchetti, fra cui una ruota compilata (`rpds-py`), che il bundle offline scarica per piattaforma. Misura prima e dopo in `plans/esperimenti/standard-vs-custom-2026-12-21/MISURE-R302.md`: 22 difetti iniettati su 22 presi contro 19, e 28 non conformità del manifest vero che il validatore a mano non vedeva. Resta una incoerenza dichiarata: il componente è in canale testing e il cancello che lo usa è bloccante.
+
+## Aggiornamento del 22/12 (R-305): la soglia di avvio dell'SDK è cambiata dopo la misura
+
+La soglia fissata prima di misurare, avvio dell'SDK entro 3 volte quello del server a mano, è fallita: 0,6 s contro 0,04 s, 16 volte. Il rapporto non decide più e si riporta soltanto. Al suo posto vale un tetto assoluto di 1,5 s fino a `initialize` (mediana di 5), cambiato dopo la misura e dichiarato qui. Jfs il 22/12: «va bene 1.5s max».
+
+Il tetto è una soglia del test, non un'attesa: il server con SDK si usa appena risponde a `initialize` e non aspetta nessun tempo. Se parte in 0,6 s, il client lavora a 0,6 s.

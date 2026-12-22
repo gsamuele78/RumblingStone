@@ -46,8 +46,12 @@ def carica(manifest: Path = MANIFEST) -> dict[str, dict]:
     """I tool esponibili, indicizzati per nome MCP. **S-1: questa e' l'allowlist.**"""
     dati = json.loads(manifest.read_text(encoding="utf-8"))
     fuori = {}
+    spenti: set[str] = set()
+    if manifest == MANIFEST:                     # R-317: il tool di un plugin spento non è nel catalogo
+        from . import integrazioni
+        spenti = integrazioni.tool_spenti()
     for t in dati["tools"]:
-        if not mcp_eseguibile(t):
+        if not mcp_eseguibile(t) or t["id"] in spenti:
             continue
         fuori[mcp_nome(t["id"])] = t
     return fuori
