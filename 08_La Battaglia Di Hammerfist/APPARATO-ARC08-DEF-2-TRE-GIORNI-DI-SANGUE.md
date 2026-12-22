@@ -32,6 +32,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Prova | CD |
 |---|---|---:|
+| SCENA 2 | nel fossato si nuota | 15 |
 | SCENA 2 | con un Riflessi per la barriera | 22 |
 | SCENA 2 | Gorthak tira Volontà | 15 |
 | SCENA 2 | corda annodata contro il muro (Scalare | 0 |
