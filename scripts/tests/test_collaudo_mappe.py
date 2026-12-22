@@ -305,8 +305,8 @@ class TestPercorsiDifficili(unittest.TestCase):
         self.assertEqual(self._nuovi(righe, ["@deroga percorso/solo-a-nuoto ; boh"]),
                          ["percorso/solo-a-nuoto"])
 
-    def _spessori(self, righe):
-        p = _master(self.tmp, "s.md", righe, ["@north N"])
+    def _spessori(self, righe, *altre):
+        p = _master(self.tmp, "s.md", righe, ["@north N", *altre])
         out = self.tmp / "s.json"
         C.main([str(p), "--json", str(out)])
         dati = json.loads(out.read_text(encoding="utf-8"))
@@ -325,6 +325,11 @@ class TestPercorsiDifficili(unittest.TestCase):
                     self.assertEqual(r["codice"], codice)
                     self.assertIn(": " + testo + ";", r["messaggio"])
                     self.assertEqual(r["spessore"], {"celle": celle, "metri": celle * 1.5})
+
+    def test_i_metri_seguono_la_scala_della_griglia(self):
+        [r] = self._spessori(self._stretto("🟦🟦🟦"), "GRIGLIA 7 colonne × 3 righe · 3 m/quadretto")
+        self.assertEqual(r["spessore"], {"celle": 3, "metri": 9})
+        self.assertIn("almeno 3 quadretti, 9 m;", r["messaggio"])
 
     def test_lo_spessore_del_ciglio_conta_le_celle_lungo_il_dirupo(self):
         [r] = self._spessori(self._stretto("⬜⬜⬜", sotto="🏰🏰🕳🕳🕳🏰🏰"))

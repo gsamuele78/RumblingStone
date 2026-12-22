@@ -598,7 +598,7 @@ class Collaudo:
             x, y, _ = persi[0]
             simboli = "".join(sorted({c for _, _, c in persi}))
             celle = min(dist[(px, py)] for px, py, _ in persi)
-            metri = celle * legenda.METRI_PER_QUADRETTO
+            metri = celle * (self.G.g.get("scale_m") or legenda.METRI_PER_QUADRETTO)
             quadretti = "quadretto" if celle == 1 else "quadretti"
             self.rileva(codice, (x, y),
                         f"{len(persi)} bersagli ({simboli}) {dicitura}: almeno {celle} {quadretti}, "

@@ -70,7 +70,7 @@ Gli **errori** (E) pesano nella *distanza dalla giocabilità*, la somma che il
 rapporto stampa per ogni mappa; una mappa nuova esce a zero. Gli **avvisi** (A)
 qui non fanno uscire 1: un ponte stretto sul vuoto viola M1 e M2 di proposito.
 Fanno eccezione i `percorso/*`, che la verifica standard blocca (ADR-0196).
-Il loro spessore conta celle (1,5 m l'una), non il movimento speso: un fossato di 1 e uno di 4 quadretti chiedono opere diverse.
+Il loro spessore conta celle (in metri alla scala della griglia, 1,5 m se non la dichiara), non il movimento speso: un fossato di 1 e uno di 4 quadretti chiedono opere diverse.
 
 ## Le direttive nella griglia
 
