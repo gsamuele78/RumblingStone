@@ -3010,7 +3010,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/dm.py",
-      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml e con `--check` ne verifica il contratto; `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`.",
+      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml e con `--check` ne verifica il contratto; `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`. «doctor» (R-313) raccoglie anche i controlli `dm_verifica` di ogni plugin acceso (ne esegue il codice): `--plugin NOME` limita il rapporto a uno e `--json` aggiunge la chiave `plugin`; esce 1 se un plugin ha un errore.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
       "stability": "stable",
       "stdlib_only": true,
@@ -3073,7 +3073,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "errore del sottocomando; per doctor, almeno un avviso (con --ci non fallisce)",
+        "1": "errore del sottocomando; per doctor, almeno un avviso (con --ci non fallisce) o un errore di un plugin (R-313)",
         "2": "errore uso"
       },
       "determinism": {

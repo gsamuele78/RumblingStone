@@ -257,11 +257,13 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 - [ ] **R-303** Un solo helper per GitHub (`gh api`) negli undici script che lo chiamano ognuno a modo suo
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
-  - Chiusura: i punti di chiamata a GitHub (`urllib` in `lavoro_in_corso.py`, `gh` in `piano_corse`, `rami_git`, `milestone_pr`, `distribuzione_allinea`, `sveglia_coordinatore` e gli altri) passano da `dmcore/gitio.py`, con paginazione ed errori in un posto solo; i test usano un `gh` finto come oggi. `PyGithub` non entra (licenza LGPL).
-  - Misura: `python3 -m pytest -q scripts/tests` passa e il conto dei punti di chiamata a GitHub scende da undici script a uno.
+  - Chiusura: i punti di chiamata a GitHub (`urllib` in `lavoro_in_corso.py`, `gh` in `piano_corse`, `rami_git`, `milestone_pr`, `distribuzione_allinea`, `sveglia_coordinatore` e gli altri) passano da `dmcore/gh.py` (`gitio.py` resta per git), con paginazione ed errori in un posto solo; i test usano un `gh` finto come oggi. `PyGithub` non entra (licenza LGPL).
+  - Misura: `python3 -m pytest -q scripts/tests` passa e il conto dei punti di chiamata a GitHub scende da dieci script (otto con `gh api`, due con `urllib`) a uno, `dmcore/gh.py`; fuori restano `release_notes.py` (usa `gh release`, non `gh api`) e la fonte di terzi in `gpu_orchestra.py`.
   - Criteri:
-    - [ ] il conto dei punti di chiamata è nel repo prima della modifica · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/chiamate-github-prima.txt`
-    - [ ] nessun `urllib.request` verso GitHub fuori dall'helper · `! grep -ln "api.github.com" scripts/*.py | grep -v gitio`
+    - [x] il conto dei punti di chiamata è nel repo prima della modifica · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/chiamate-github-prima.txt`
+    - [x] nessun `urllib.request` verso GitHub fuori dall'helper · `! grep -ln "api.github.com" scripts/*.py | grep -v gpu_orchestra` (resta solo la fonte di terzi skypilot di `gpu_orchestra.py`, che non è una nostra chiamata a GitHub)
+    - [x] nessuna chiamata `gh api` fuori dall'helper · `! grep -rn '"gh", "api"' scripts --include=*.py | grep -v "tests/\|dmcore/gh.py"`
+    - [x] l'helper è provato con un `gh` finto · `python3 -m pytest -q scripts/tests/test_gh.py`
 
 - [ ] **R-304** Mutazioni con `mutmut` su formule e parser, al posto della convenzione a mano (le proprietà con `hypothesis` restano R-282)
   - Padre: R-300 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-301, R-302 · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: v1.5.0 · Thread: Sostituire le soluzioni custom con standard della community
@@ -746,7 +748,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-313** Il verificatore di ogni plugin e `dm.py doctor` per plugin, anche via API e MCP
   - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `lettore-a-freddo` e `autore-documenti` · Dip: R-236 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 50 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: ogni plugin espone `dm_verifica()`, che restituisce controlli con stato (`ok`, `avviso`, `errore`), motivo e luogo (file e riga, dipendenza mancante, permesso, porta occupata) e dice anche che cosa non ha controllato. `dm.py doctor` li raccoglie, esce diverso da zero se trova un errore, accetta `--plugin NOME` e `--json`; lo stesso contenuto passa dall'API (R-237) e da MCP. Prova con un plugin guasto messo apposta: `doctor` lo segnala nel luogo giusto. Limite dichiarato nella guida: il verificatore non vede un servizio remoto che risponde ma sbaglia.  <!-- validate-docs: futuro -->
+  - Chiusura: ogni plugin espone `dm_verifica()`, che restituisce controlli con stato (`ok`, `avviso`, `errore`), motivo e luogo (file e riga, dipendenza mancante, permesso, porta occupata) e dice anche che cosa non ha controllato. `dm.py doctor` li raccoglie, esce diverso da zero se trova un errore, accetta `--plugin NOME` e `--json`; il contenuto è nel registro, quindi lo ereditano le interfacce generate (R-315); la prova da REST arriva con R-237. Prova con un plugin guasto messo apposta: `doctor` lo segnala nel luogo giusto. Limite dichiarato nella guida: il verificatore non vede un servizio remoto che risponde ma sbaglia, e il doctor esegue il codice dei plugin accesi senza isolarlo.
   - Misura: `python3 -m pytest -q scripts/tests/test_doctor_plugin.py` passa.
   - Criteri:
     - [ ] un plugin guasto è segnalato col luogo giusto · `python3 -m pytest -q scripts/tests/test_doctor_plugin.py -k guasto`
@@ -2167,6 +2169,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il conto prima/dopo per regola è nella PR e nell'audit · `python3 scripts/verifica_scheda.py Bestiario/png/druid-bear-ally-cr12.md`
     - [x] ogni lettore nuovo ha il suo test, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py scripts/tests/test_danno_naturale.py`
     - [x] i 4 talenti con nome italiano (Critico Poderoso, Specializzazione nello Scudo, Anima Forte, Iniziato della Natura) si abbinano al nome inglese: il primo dal Mephit, gli altri tre dalla fonte data da Jfs il 21/12; restano da valutare i prerequisiti PCGen e la pagina di due manuali · `python3 scripts/verifica_scheda.py Bestiario/png/bothor-malvur-cr6.md`
+    - [x] classi di prestigio e amuleto letti: i bonus di BAB e tiri salvezza di una classe di prestigio dichiarati dalla scheda con la fonte (solo se la classe è nel `tipo:` e la somma coincide) e il +N dell'amuleto dei pugni possenti per il colpo senz'armi; 129 schede, violazioni 0, non verificabili da 95 a 87 · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k ClasseDiPrestigio`
     - [ ] i dadi e i GS mancanti entrano nei dati con la pagina del manuale, o la riga resta dichiarata · `non verificabile: manca la pagina del manuale per i dadi e i GS`
     - [ ] gli scarti oggi non verificabili (Tempestas, Myconid Sovereign, Maewen) si chiudono con una build legale, su card di Jfs se cambiano numeri · `non verificabile: la build legale la decide Jfs su card`
 - [ ] **R-320** I dati di D&D 5.x e Pathfinder 2e oltre le condizioni, a lotti, solo nomi e numeri

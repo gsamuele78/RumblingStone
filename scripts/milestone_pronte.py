@@ -62,6 +62,9 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore import gh  # noqa: E402
+
 RADICE = Path(__file__).resolve().parent.parent
 REGISTRO = Path("plans") / "milestone.json"
 RILASCIO = ("fatto-changelog", "fatto-versione", "fatto-tag")
@@ -293,17 +296,10 @@ def confronta_github(reg: dict, radice: Path) -> dict:
     if shutil.which("gh") is None:
         return {"esito": "non misurato", "motivo": "gh non è installato"}
     try:
-        p = subprocess.run(["gh", "api", "--paginate", "--jq", ".[] | {number, title}",
-                            "repos/{owner}/{repo}/milestones?state=all&per_page=100"],
-                           cwd=radice, capture_output=True, text=True, timeout=60)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        return {"esito": "non misurato", "motivo": str(e)}
-    if p.returncode != 0:
-        return {"esito": "non misurato", "motivo": (p.stderr.strip() or f"exit {p.returncode}")[:200]}
-    try:
-        # --jq: un oggetto per riga, su tutte le pagine
-        su_gh = {g["number"]: g["title"]
-                 for g in map(json.loads, p.stdout.splitlines()) if g}
+        pagine = gh.api("repos/{owner}/{repo}/milestones?state=all&per_page=100", paginate=True, cwd=radice)
+        su_gh = {g["number"]: g["title"] for g in pagine if g}
+    except gh.GhError as e:
+        return {"esito": "non misurato", "motivo": str(e)[:200]}
     except (ValueError, KeyError, TypeError) as e:
         return {"esito": "non misurato", "motivo": f"risposta illeggibile: {e}"}
     rilievi = []
