@@ -493,6 +493,14 @@
         "type": "string"
       }
     },
+    "nomi_in_legenda": {
+      "type": "object",
+      "description": "Nome che un simbolo della legenda universale prende nella legenda di questa sola mappa (direttiva «@nome 🔳 ; …» nella griglia). Il disegno non cambia. Chiave: l'emoji; valore: il nome, senza «;».",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "simboli_locali": {
       "type": "object",
       "description": "Simboli fuori dalla legenda universale che la mappa usa e spiega nella sua legenda (la riga «LEGENDA · 🧲 pareti magnetiche · …» dentro la griglia, letta da render_map_svg). Chiave: l'emoji; valore: la descrizione. Un simbolo locale si usa in structures, hazards e regions come uno universale.",

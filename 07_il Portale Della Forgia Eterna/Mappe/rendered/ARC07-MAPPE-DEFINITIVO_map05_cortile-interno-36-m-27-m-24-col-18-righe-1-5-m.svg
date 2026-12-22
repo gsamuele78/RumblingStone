@@ -417,7 +417,7 @@
 <rect x="46" y="935" width="19" height="15" fill="url(#t_deep)" stroke="#7a6a50" stroke-width="0.7"/>
 <text x="73" y="947" font-size="11" fill="#3b2e1e">🟦 — Acqua profonda</text>
 <rect x="46" y="957" width="19" height="15" fill="url(#t_dais)" stroke="#7a6a50" stroke-width="0.7"/>
-<text x="73" y="969" font-size="11" fill="#3b2e1e">🔳 — Dais / pedana rialzata (ci si sale sopra: NON e' un muro)</text>
+<text x="73" y="969" font-size="11" fill="#3b2e1e">🔳 — Camminamento sulle mura, +10,5 m</text>
 <rect x="46" y="979" width="19" height="15" fill="url(#t_struct)" stroke="#7a6a50" stroke-width="0.7"/>
 <text x="73" y="991" font-size="11" fill="#3b2e1e">⬛ — Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)</text>
 <rect x="46" y="1001" width="19" height="15" fill="url(#t_floor)" stroke="#7a6a50" stroke-width="0.7"/>

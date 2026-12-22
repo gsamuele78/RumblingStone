@@ -957,6 +957,7 @@ def col_label(i: int) -> str:
 #   @path  <label> ; <c1 c2 c3 ...[ loop]> ; [#rrggbb]
 #   @mark  <n> ; <coord> ; <text>
 #   @zone  <c1-c2> ; <text>            (c1 top-left, c2 bottom-right)
+#   @nome  <emoji> ; <text>            legend name of a symbol on this map only
 # ---------------------------------------------------------------------------
 _COORD_RE = re.compile(r"^([A-Za-z]+)(\d{1,3})$")
 _DIR_DEG = {"N": 0, "NE": 45, "E": 90, "SE": 135,
@@ -984,7 +985,7 @@ _CHIAVE_AREA = re.compile(r"[A-Z]{1,2}\d{1,2}")
 
 
 def parse_annotations(raw_lines: list[str]) -> dict:
-    ann = {"north": 0, "paths": [], "marks": [], "zones": []}
+    ann = {"north": 0, "paths": [], "marks": [], "zones": [], "nomi": {}}
     for line in raw_lines:
         s = line.strip()
         if not s.startswith("@"):
@@ -1013,6 +1014,8 @@ def parse_annotations(raw_lines: list[str]) -> dict:
             c = coord_to_cell(parts[1])
             if c:
                 ann["marks"].append({"n": parts[0], "coord": c, "text": parts[2]})
+        elif kind == "nome" and len(parts) >= 2 and parts[0] and parts[1]:
+            ann["nomi"][parts[0]] = parts[1]
         elif kind == "zone" and len(parts) >= 2:
             ends = parts[0].split("-")
             if len(ends) == 2:
@@ -1386,8 +1389,11 @@ def _testi_indicazioni(ann: dict) -> list[str]:
     return testi
 
 
-def _etichetta(emoji: str, local_legend: dict) -> str:
-    """Il nome di un simbolo nella LEGENDA."""
+def _etichetta(emoji: str, local_legend: dict, nomi: "dict | None" = None) -> str:
+    """Il nome di un simbolo nella LEGENDA. `@nome` vale per la sola mappa che
+    lo dichiara e batte il nome universale: il disegno resta lo stesso."""
+    if nomi and emoji in nomi:
+        return nomi[emoji]
     spec = SYMBOLS.get(emoji)
     return (spec["it"] if spec and spec["it"] else "") or local_legend.get(emoji) \
         or "(simbolo locale — vedi legenda del file sorgente)"
@@ -1472,7 +1478,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         leg_ox, leg_destra = 14, larga_v - 14
         # le voci che non entrano in mezza riga vanno in fondo, a tutta riga
         mezza = (leg_destra - leg_ox) / 2 - 27
-        corti = [e for e in ordine_leg if len(_etichetta(e, local_legend)) * 5.5 <= mezza]
+        corti = [e for e in ordine_leg if len(_etichetta(e, local_legend, ann["nomi"])) * 5.5 <= mezza]
         ordine_leg = corti + [e for e in ordine_leg if e not in corti]
         n_corti = len(corti)
         two_cols = n_corti > 1
@@ -1970,7 +1976,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         col_w = (destra - ox) / 2 if two_cols else destra - ox
         for i, emoji in enumerate(ordine_leg):
             spec = SYMBOLS.get(emoji)
-            label = _etichetta(emoji, local_legend)
+            label = _etichetta(emoji, local_legend, ann["nomi"])
             if i < n_corti:
                 col = i // legend_rows if two_cols else 0
                 row_i = i % legend_rows if two_cols else i

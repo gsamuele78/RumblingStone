@@ -292,6 +292,12 @@ def validate(spec: dict) -> tuple[int, int]:
             errors.append(f"simboli_locali: '{k}' è già nella legenda universale, "
                           f"non va ridichiarato.")
 
+    nomi = spec.get("nomi_in_legenda") or {}
+    if not (isinstance(nomi, dict)
+            and all(k in SYMBOLS and isinstance(v, str) and v.strip() and ";" not in v
+                    for k, v in nomi.items())):
+        errors.append("'nomi_in_legenda': {simbolo universale: nome}, nome non vuoto e senza «;».")
+
     def check_symbol(sym, where, want_fill=False, want_unit=False):
         if isinstance(sym, str) and sym in locali and not want_unit and sym != base:
             return  # simbolo locale, spiegato dalla legenda della mappa
@@ -579,6 +585,10 @@ def _annotation_lines(spec: dict) -> list[str]:
     # le soglie non rispettate di proposito, con la ragione
     for d in spec.get("deroghe", []) or []:
         lines.append(f"@deroga {d['codice'].strip()} ; {d['motivo'].strip()}")
+
+    # il nome che un simbolo universale prende nella legenda di questa mappa
+    for emoji, nome in (spec.get("nomi_in_legenda") or {}).items():
+        lines.append(f"@nome {emoji} ; {nome.strip()}")
 
     # le gemelle delle tessere fra livelli (D12): il collaudo le segue
     for obj in spec.get("structures", []) or []:

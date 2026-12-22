@@ -705,6 +705,7 @@ principale alla statua, alla porta della montagna e alla postierla ·
 dal cortile al camminamento (pianerottoli in C07 e V05) · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
+@nome 🔳 ; Camminamento sulle mura, +10,5 m
 @north N
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
@@ -742,9 +743,10 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 - **Spazio utile**: fra le due scale (colonne D-U, righe 05-16) restano 27 m
   × 18 m, meno fucina, statua e pozzo.
 - **Le due scale**: C08-C16 (pianerottolo in C07) e V06-V14 (pianerottolo in
-  V05), 9 quadretti ciascuna, 13,5 m di rampa per 10,5 m di dislivello. In salita
-  ogni quadretto ne costa 2 di movimento<!-- apparato --> `[INFERRED — Quanto costa salire le scale del cortile?; base: l'SRD dà 2 quadretti per il pendio ripido, non per le scale]`<!-- /apparato -->:
-  con velocità 6 m tutta la scala chiede tre azioni di movimento, due round.
+  V05), 9 quadretti ciascuna, 13,5 m di rampa per 10,5 m di dislivello. Sono
+  sotto i 45°: salirle non costa movimento in più (SRD), e chi attacca in
+  mischia un nemico più in basso ha +1. Con velocità 6 m tutta la scala chiede
+  tre azioni di movimento, due round.
 - **Cosa c'è nel cortile** (la tabella «IL CORTILE» della Scena 11, sulla
   griglia dal 2026-10-08, lotto D28): la **fucina originale** a B-E05, con la
   forgia accesa a C-D05, che è la prima forgia della fortezza (D45); davanti,

@@ -948,6 +948,7 @@
     "Canone DM 2026-12-22: cinta alta 10,5 m; camminamento sul colmo largo 3 m = 2 quadretti (🔳). Due scale di 9 quadretti (13,5 m, circa 38°) lungo le facce interne: C08-C16 con pianerottolo C07, V06-V14 con pianerottolo V05. Varchi a terra: M17 sotto la porta principale, V17-W17 per la postierla; la fucina in B05-B06 interrompe il colmo ovest.",
     "Passaggio segreto non disegnato: nota DM [INFERRED] accanto alla statua (L-M05), fonte ARC08-DEF-2 r.878 (mai aperto nel 1372), decide il DM."
   ],
+  "nomi_in_legenda": {"🔳": "Camminamento sulle mura, +10,5 m"},
   "simboli_locali": {
     "☁️": "zona aerea: serve volo o gittata"
   }
