@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… |  |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… | 🟢 Solo documento: la soglia era già nel nodo R-305. |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-237: `dm.py api`, l'API REST locale a libreria standard (127.0.0.1, token, so… | 🟡 23 test; api_rotte.py 307 righe su 400; carico 20 rps × 10 s, mediana 1,1 ms e 31–40 ms, 0 errori; limiti dichiarati: un filo per connessione, nessun HTTPS,… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-318: la guida per accendere, scrivere e provare un plugin in locale con i lim… | 🟡 lettura a freddo fatta da un agente che ha seguito solo la guida (accensione, plugin nuovo, doctor, errore provocato); non è un DM umano; la guida percorre… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-316: una suite di contratto per ogni plugin di `integrazioni.toml` (più l'ese… | 🟡 9 test, tre plugin rotti rilevati e uno nuovo che entra da solo; limiti dichiarati: la scrittura si guarda solo nella cartella del plugin e nei file di primo… |
