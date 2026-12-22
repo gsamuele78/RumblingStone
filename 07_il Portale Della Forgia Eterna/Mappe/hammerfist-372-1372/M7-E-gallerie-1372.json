@@ -444,7 +444,7 @@
     2
    ],
    "label": "Puntelli crollati",
-   "effect": "la via delle miniere è ingombra: terreno difficile, si passa a metà velocità"
+   "effect": "la via delle miniere è ingombra: terreno difficile, si passa a metà velocità; questo ramo non porta al Cuore `[INFERRED — La via delle miniere è ingombra o chiusa?; base: sulla griglia le macerie si attraversano; la prima stesura di questa mappa la dava chiusa]`"
   }
  ],
  "units": [
@@ -474,8 +474,8 @@
      1
     ]
    },
-   "quantity": 10,
-   "cr": "GS ½"
+   "quantity": 30,
+   "cr": "GS 2"
   }
  ],
  "movements": [
@@ -543,17 +543,17 @@
   }
  ],
  "tattiche": [
-  "**Disposizione iniziale**: la colonna è in H10–L10, ha già passato il gomito di G10 e cammina verso est sulla via della ritirata (P10, P19, AH19). Gli inseguitori sono in A16–C16, nel tunnel della statua, con la prima runa (D16) un passo davanti a loro. Fra C16 e la coda della colonna, in H10, ci sono undici quadretti: 16,5 m. La galleria è larga 1,5 m, quindi si passa e si combatte uno alla volta.",
-  "**Round 1-2**: gli inseguitori corrono dietro ai nani, e il primo che entra in D16 fa esplodere la runa su di sé e su chi lo segue da vicino, entro 1,5 m `[SRD: Glyph of Warding]` `[INFERRED — Gli orchi non sanno delle rune?; base: nessuna fonte dice che le conoscano]`. La colonna non si gira. Passano cinque nani per round, diciotto round per tutti e novanta, e per loro le rune non scattano.",
-  "**Round 3+**: chi resta in piedi raggiunge la coda e attacca l'ultimo nano, uno contro uno. La seconda runa (I10) aspetta gli orchi appena la coda l'ha passata. Dopo due esplosioni gli orchi smettono di correre: ne va avanti uno solo, e gli altri lo seguono a due quadretti, fuori dallo scoppio. Così la terza runa (Q19) ne prende uno `[INFERRED — Dopo due rune gli orchi si distanziano?; base: scelta tattica; lo scoppio arriva a 1,5 m]`. La runa di W10 non è sulla strada dell'inseguimento.",
-  "**Morale**: gli inseguitori tornano verso A16 quando restano in cinque su dieci `[INFERRED — Si ritirano a metà delle perdite?; base: scelta tattica, nessuna fonte dà una soglia a questa unità]`. La colonna non si ferma e non si arrende: cammina finché l'ultimo è uscito da AH19. Da lì la scena passa al ponte sospeso (3Y)."
+  "**Disposizione iniziale**: la colonna è in H10–L10, ha già passato il gomito di G10 e segue la via della ritirata: P10, P19, Z19 e giù per la scala di AA22, verso la fucina grande (M7-F). Gli inseguitori ci sono solo se nella fase 3 della Scena 7 nessuno ha tenuto la bocca del tunnel (`ARC08-DEF-2`): trenta orchi, scheda A.9. I primi sono in A16–C16, gli altri in fila dietro, fuori dalla griglia, e la prima runa (D16) è un passo davanti a loro. Fra C16 e la coda della colonna, in H10, ci sono undici quadretti: 16,5 m. La galleria è larga 1,5 m, quindi si passa e si combatte uno alla volta.",
+  "**Round 1-2**: gli orchi corrono dietro ai nani, e il primo che entra in D16 fa esplodere la runa su di sé e su chi lo segue da vicino, entro 1,5 m `[SRD: Glyph of Warding]` `[INFERRED — Gli orchi sanno delle rune?; base: la notte del Giorno 2 una runa di Zeth ha preso un guastatore hobgoblin alla giunzione con queste gallerie, e i suoi lo hanno visto (ARC08-DEF-2, Scena 5); che lo abbiano detto agli orchi non è scritto, e qui non lo sanno]`. La colonna non si gira, e per i nani le rune non scattano.",
+  "**Round 3+**: gli orchi scavalcano i caduti e continuano a correre. La seconda runa (I10) li aspetta appena la coda l'ha passata, la terza è in Q19; quella di W10 non è sulla loro strada. Chi raggiunge la coda attacca l'ultimo nano, uno contro uno `[INFERRED — Gli orchi raggiungono la coda già in queste gallerie?; base: ARC08-DEF-2 li fa arrivare sulla colonna all'incrocio, al round 4 della Scena 8]`.",
+  "**Morale**: nessuna resa e nessuna ritirata, come nel cortile (H3-1, «Bloodlust»): gli orchi inseguono finché uno è in piedi. La colonna non si ferma: scende da AA22 alla fucina grande (M7-F), e da lì va al ponte sospeso (3Y)."
  ],
  "evoluzione": [
   {
    "stato": "B · La ritirata",
    "trigger": "la statua del cortile è aperta e la colonna entra nel tunnel (ARC-08, H3-1)",
-   "griglia": "i 🔵 seguono la via verde fino ad AH19; i 🔴 entrano da A16",
-   "effetto": "diciotto round per far passare tutti; le rune fermano solo chi insegue `[INFERRED — Gli inseguitori sono questi dieci (GS ½) o i trenta orchi di ARC08-DEF-2 (GS 2)?; base: la tabella Forze dà 10; la Scena 7 ne fa passare trenta se nessuno tiene la bocca del tunnel]`"
+   "griglia": "i 🔵 vanno per P10, P19 e Z19 e scendono da AA22; i 🔴 entrano da A16, se nella fase 3 nessuno ha tenuto la bocca del tunnel",
+   "effetto": "le rune fermano solo chi insegue `[INFERRED — Gli orchi caduti sulle rune si tolgono dai trenta della Scena 8?; base: ARC08-DEF-2 ne conta trenta al round 4 dell'incrocio e non parla delle rune]`"
   },
   {
    "stato": "C · Una runa esplode",
@@ -563,8 +563,8 @@
   },
   {
    "stato": "D · La riconquista",
-   "trigger": "i PG entrano da AH19 e risalgono verso Z02",
-   "griglia": "la via blu, con le rune di Q19 e W10 se nessuno le ha già fatte esplodere",
+   "trigger": "i PG salgono dalla fucina grande (M7-F) per la scala di AA22, verso Z02",
+   "griglia": "la via blu da Z19 in poi, con le rune di Q19 e W10 se nessuno le ha già fatte esplodere",
    "effetto": "un PG che non è nano le fa scattare come nello stato C; I10 e D16 restano fuori da questa strada"
   },
   {

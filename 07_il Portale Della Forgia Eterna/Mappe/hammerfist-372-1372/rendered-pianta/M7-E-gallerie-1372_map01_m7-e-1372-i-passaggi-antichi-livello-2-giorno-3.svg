@@ -586,7 +586,7 @@
 <text x="68" y="848" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Colonna dei novanta, cinque per round</text>
 <circle cx="371.3" cy="844" r="8" fill="#7a1f1f"/>
 <text x="371.3" y="847.5" font-size="9.5" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">2</text>
-<text x="385.3" y="848" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Inseguitori dal tunnel della statua (GS ½)</text>
+<text x="385.3" y="848" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Inseguitori dal tunnel della statua (GS 2)</text>
 <text x="46" y="881" font-size="13.5" text-anchor="start" fill="#2e2316" font-weight="bold" font-style="normal">Legenda</text>
 <use href="#pr_bolt" x="44" y="888" width="20" height="20"/>
 <text x="70" y="903" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Energia / pericolo magico</text>
