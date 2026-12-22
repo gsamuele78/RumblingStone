@@ -16,10 +16,11 @@ Sulle stampe di ADR-0189 Jfs ha trovato il numero di pagina poco visibile, il ti
 3. **Linguetta** solo sulle destre, sempre alla stessa altezza, col numero del capitolo nel medaglione in alto e il titolo del volume; i quadratini non ci sono.
 4. **Tinte**: dodici toni scuri, uno per capitolo, per linguetta, bandella e targa. Contrasto dell'avorio sul fondo almeno 7:1 (minimo misurato 7,09). L'undicesimo è il grigio, perché il rosso del primo gli era vicino.
 5. `fregio=piede` è il default; `lunga`, `destra`, `entrambe` e `nessuno` restano.
-6. `misura_stampa.py` non conta come fuori margine il numero nella targa: solo cifre, nell'angolo basso esterno, fra 5 mm e la larghezza della targa.
+6. `misura_stampa.py --check` esige il piè (`pagine_senza_pie`, tetto 0, fuori l'A5 e i booklet di sole schede o carte): un booklet nuovo che esce senza fallisce in CI.
+7. `misura_stampa.py` non conta come fuori margine il numero nella targa: solo cifre, nell'angolo basso esterno, fra 5 mm e la larghezza della targa.
 
 ## Le conseguenze
 
 Il nome del capitolo non compare più sulle pagine sinistre, dove c'è il nome del booklet. In bianco e nero le tinte non si distinguono: il capitolo si riconosce dal numero e dal titolo. Nei capitoli VIII e IX del volume dell'arco 07 le tinte sono le più vicine fra loro (ΔE00 7,8). La tinta grigia e quella rossa spostata cambiano l'ordine rispetto a quello visto nelle prime stampe.
 
-Misure: `misura_stampa.py --tutti --check` senza booklet sopra i tetti (22). Le bandelle alternative sono state viste solo sul volume dell'arco 07. L'A5 non ha il fregio.
+Misure: `misura_stampa.py --tutti --check` senza booklet sopra i tetti (22). Le bandelle alternative sono state viste solo sul volume dell'arco 07. Restano senza il piè l'A5, le carte da tavolo e le schede dei PG del Drappo (modelli propri) e le versioni HTML e Homebrewery, che sono pagine web con un piede loro.

@@ -19,6 +19,7 @@ quello che un controllo di prestampa misura, più le schede delle creature:
 | `testi_sotto_minimo` | righe con testo sotto 7 pt (i numeri soli esclusi), etichette delle mappe comprese | 0 |
 | `corpo_mediano_pt` | il corpo più frequente del testo | 9,5-11 pt (C8 di RIFERIMENTI-AP) |
 | `fuori_margine` | righe che escono dall'area di stampa | 0 |
+| `pagine_senza_pie` | pagine dalla 2 senza il piè del tema (ADR-0197); fuori l'A5 e i booklet di sole schede o carte | 0 |
 | `immagini_sotto_300dpi` | immagini sotto 300 dpi alla dimensione stampata | 0 |
 | `immagini_tagliate` | immagini che escono dal foglio oltre la smarginatura di 3 mm, quindi tagliate in stampa | 0 |
 | `schede_spezzate` | riquadri di creatura che cominciano su una pagina e finiscono su un'altra | 0 |
@@ -82,7 +83,7 @@ REGISTRO = ROOT / "docs" / "audit" / "stampa-booklet.json"
 #: Le misure con un tetto: si scende soltanto. Le altre si registrano e basta.
 CON_TETTO = ("testi_sotto_minimo", "fuori_margine", "immagini_sotto_300dpi",
              "schede_spezzate", "font_non_incorporati", "rimandi_sbagliati",
-             "immagini_tagliate", "difetti_ordine")
+             "immagini_tagliate", "difetti_ordine", "pagine_senza_pie")
 REGISTRATE = ("pagine", "corpo_mediano_pt", "corpo_minimo_pt", "schede", "pagine_con_immagine",
               "pagine_con_immagine_decimo", "parole", "quota_parole_ripetute")
 #: Le misure in prova (canale testing, ADR-0099): nate dal giro di lettura del
@@ -267,6 +268,30 @@ def _numero_nella_targa(testo: str, bbox, pagina) -> bool:
     x0, x1 = bbox[0], bbox[2]
     nel_lato = (da <= x0 and x1 <= fino) or (w - fino <= x0 and x1 <= w - da)
     return nel_lato and h - 72 <= bbox[1] and bbox[3] <= h - 24
+
+
+#: Il filo d'oro della bandella (tema, `_oro`): è il segno che il piè c'è.
+ORO_PIE = (184, 146, 74)
+
+
+def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int]:
+    """Le pagine dalla 2 in poi senza il piè di pagina del tema (ADR-0197).
+
+    Restano fuori per scelta l'A5, che non ha il fregio, e i booklet fatti solo
+    di schede o di carte, che hanno un modello loro."""
+    capitoli = manifest.get("chapters", [])
+    if formato == "a5" or (capitoli and all(c.get("layout") in ("schede", "carte") for c in capitoli)):
+        return []
+    import pymupdf
+    senza = []
+    with pymupdf.open(pdf) as doc:
+        for n, pagina in enumerate(doc, 1):
+            if n > 1 and not any(
+                    d.get("color") and tuple(round(c * 255) for c in d["color"]) == ORO_PIE
+                    and d["rect"].y0 > pagina.rect.height - 70 and d["rect"].width > 200
+                    for d in pagina.get_drawings()):
+                senza.append(n)
+    return senza
 
 
 def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
@@ -616,6 +641,8 @@ def main(argv: list[str] | None = None) -> int:
         pdf, schede, formato = compila_misurabile(mp)
         v = misura_pdf(pdf, schede, formato)
         v["difetti_ordine"], v["dettaglio"]["ordine"] = difetti_ordine(mp, pdf)
+        senza = pagine_senza_pie(json.loads(mp.read_text(encoding="utf-8")), pdf, formato)
+        v["pagine_senza_pie"], v["dettaglio"]["senza_pie"] = len(senza), senza[:30]
         risultati[mp.relative_to(ROOT).as_posix()] = v
     if a.json:
         print(json.dumps(risultati, ensure_ascii=False, indent=2))

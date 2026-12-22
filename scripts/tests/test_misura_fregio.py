@@ -266,6 +266,24 @@ class TestNumeroNellaTarga(unittest.TestCase):
         self.assertFalse(f("31", (560, 825, 572, 838), p))   # troppo in basso
 
 
+@unittest.skipIf(pymupdf is None or not typst_motore.disponibile(), "PyMuPDF o typst assenti")
+class TestCancelloDelPie(unittest.TestCase):
+    """Un booklet che esce senza il piè del tema supera il tetto di misura_stampa."""
+
+    def test_conta_le_pagine_senza_pie(self):
+        import misura_stampa
+        CORPO = "= I · Uno\n\nTesto.\n#pagebreak()\nDue.\n#pagebreak()\nTre.\n"
+        uno = {"chapters": [{}]}
+        for modo, attese in (("piede", []), ("nessuno", [2, 3, 4])):
+            with tempfile.TemporaryDirectory(dir=REPO) as d:
+                pdf = Path(d) / "t.pdf"
+                doc = TestFregioCompilato()._pdf(CORPO, modo)
+                doc.save(pdf)
+                self.assertEqual(misura_stampa.pagine_senza_pie(uno, pdf)[:3], attese[:len(doc) - 1], modo)
+                self.assertEqual(misura_stampa.pagine_senza_pie({"chapters": [{"layout": "carte"}]}, pdf), [])
+        self.assertIn("pagine_senza_pie", misura_stampa.CON_TETTO)
+
+
 class TestPiede(unittest.TestCase):
     """Il piè di pagina scelto da Jfs il 22/12 (fregio=piede, default del tema)."""
 
