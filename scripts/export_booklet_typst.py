@@ -59,6 +59,7 @@ from dmcore.testo import (  # noqa: E402
 )
 from dmcore.schede import Scheda, SchedaError, leggi_schede  # noqa: E402
 from dmcore import carte_tavolo  # noqa: E402
+from dmcore import indice_stampa  # noqa: E402
 from dmcore.statblock import (  # noqa: E402
     StatblockError, accosta_parte_leggibile, etichetta_gs, caratteristiche, ingombro, leggi as leggi_statblocco,
     sezioni_leggibili, senza_caratteristiche,
@@ -1364,7 +1365,10 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
             print("  · indice analitico chiesto ma nessun nome del glossario "
                   "compare in questo volume: la pagina non si aggiunge",
                   file=sys.stderr)
-    return testo
+    # R-336: indice di una pagina e «§» convertiti in numeri di pagina
+    esito = indice_stampa.applica(testo, man, base, elenco, ROOT)
+    print(f"  · {indice_stampa.riassunto(esito)}", file=sys.stderr)
+    return esito.typ
 
 
 def appendice_mappe(mappe: dict, indice, base: Path) -> str:

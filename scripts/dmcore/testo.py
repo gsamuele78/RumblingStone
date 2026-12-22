@@ -178,6 +178,9 @@ def riscala_link(testo: str, da_cartella, a_cartella) -> str:
 # file un master è stato fuso, il suo stato di consolidamento, «MASTER
 # DEFINITIVO», i promemoria di sistema («MAI 5e», «CD non DC»), i nomi di file.
 # Servono a chi lavora sul repo; la versione a ritroso la tiene git.
+# I titoli brevi dell'indice (`dmcore.indice_stampa`, R-336) non sono testo: se
+# ne va la riga intera, così l'uscita HTML e Homebrewery resta com'era.
+_DIRETTIVE_INDICE = re.compile(r"^[ \t]*<!--\s*(?:breve|rimandi):.*?-->[ \t]*\n", re.M)
 _STORICO_RIGHE = re.compile(
     r"^[ \t>]*<!--\s*(storico|consegna|apparato)\s*-->[ \t]*\n.*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
     re.S | re.M)
@@ -249,6 +252,7 @@ _CITAZIONE_FONTI = re.compile(r"[ \t]*\*\(Font[ei]:[^()]*?(?:\([^()]*\)[^()]*?)*
 def togli_blocchi_storici(md: str) -> str:
     """Solo la prima metà: i blocchi e le righe segnati a mano, non le attribuzioni."""
     md = _METADATI_BESTIARIO.sub("", md)
+    md = _DIRETTIVE_INDICE.sub("", md)
     md = _STORICO_RIGA.sub("", md)
     md = _STORICO_RIGHE.sub("", md)
     return _STORICO_IN_LINEA.sub("", md)

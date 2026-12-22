@@ -1,0 +1,567 @@
+"""L'indice dei booklet e i rimandi senza «§» in stampa (R-336).
+
+I sorgenti tengono il «§»: lo leggono script e memoria. Lo toglie questo
+modulo, che lavora sul sorgente Typst già composto da
+`export_booklet_typst.sorgente` e fa tre cose:
+
+* i titoli escono senza «§N —», con un'ancora invisibile accanto;
+* ogni rimando «§N» diventa un numero di pagina, che calcola Typst
+  (`scripts/typst/indice-stampa.typ`);
+* l'indice si compone dalle voci scelte qui: capitoli, sezioni, creature,
+  mappe e lettere ai giocatori.
+
+Tre commenti nei sorgenti, subito sotto un titolo, lo guidano:
+
+* ``<!-- breve: Titolo breve -->``  il titolo che vanno a leggere indice e rimandi
+  (``-`` tiene il titolo fuori dall'indice);
+* ``<!-- rimandi: master 1 -->``    i «§» di questa sezione sono del master 1
+  (non «DEF-1», che l'esportatore traduce in «cap. II»).
+
+Un rimando si risolve nel capitolo che lo contiene, poi nel master. Se punta a
+un documento fuori dal volume (ADR, scheda, master non stampato) esce
+«sezione N», senza pagina: un numero non si inventa.
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from dmcore.testo import (capitoli_del_volume, leggi_per_la_stampa,
+                          titolo_del_master)
+
+TYP = Path(__file__).resolve().parent.parent / "typst" / "indice-stampa.typ"
+
+
+# ── direttive e titoli ──────────────────────────────────────────────────────
+
+@dataclass
+class Direttiva:
+    breve: str = ""
+    rimandi: int = 0          # il master n a cui appartengono i «§» della sezione
+    livello: int = 0
+
+
+@dataclass
+class Capitolo:
+    titolo: str
+    breve: str = ""
+    master: int = 0           # n di ARC*-DEF-n, 0 se non è un master
+    nome_master: str = ""     # il titolo del master, per i rimandi «Titolo» §N
+    lettera: bool = False     # pagina ✉ da consegnare
+    direttive: dict = field(default_factory=dict)
+
+
+_COMANDI = re.compile(r"#(?:rif-pagina\([^)]*\);|strong\[|emph\[|voce-indice\[|link\([^)]*\)\[|raw\(\"|h?box\[)")
+
+
+def norma(titolo: str) -> str:
+    """Il titolo ridotto a lettere e cifre: uguale nel markdown e nel Typst.
+
+    >>> norma("## **§5** — Gli `Xorn` (grigio)") == norma("§5 — Gli #raw(\\"Xorn\\") \\\\(grigio\\\\)")
+    True
+    """
+    return "".join(c for c in _COMANDI.sub("", titolo).lower() if c.isalnum())
+
+
+_TITOLO_MD = re.compile(r"^(#{1,4})\s+(.*?)\s*$")
+_DIRETTIVA = re.compile(r"^\s*<!--\s*(breve|rimandi):\s*(.*?)\s*-->\s*$")
+
+
+def leggi_direttive(md: str) -> "dict[str, Direttiva]":
+    """Le direttive scritte sotto i titoli (fra righe vuote e altri commenti)."""
+    fuori: dict[str, Direttiva] = {}
+    titolo, livello = None, 0
+    for riga in md.split("\n"):
+        if m := _TITOLO_MD.match(riga):
+            titolo, livello = m.group(2), len(m.group(1))
+        elif m := _DIRETTIVA.match(riga):
+            if titolo is None:
+                continue
+            d = fuori.setdefault(norma(titolo), Direttiva(livello=livello))
+            if m.group(1) == "breve":
+                d.breve = m.group(2)
+            elif n := re.search(r"master (\d+)", m.group(2)):
+                d.rimandi = int(n.group(1))
+        elif riga.strip() and not riga.strip().startswith("<!--"):
+            titolo = None
+    return fuori
+
+
+def _piano(titolo: str) -> str:
+    """Un titolo Typst come testo semplice, per l'indice e per i rimandi."""
+    t = _COMANDI.sub("", titolo)
+    t = re.sub(r"\\(.)", r"\1", t)
+    t = re.sub(r"(?<!\w)\"\)|[\[\]]", "", t)
+    return re.sub(r"[*_`;]+(?=\s|$)|[*_`]", "", t).strip()
+
+
+_SEZIONE = re.compile(
+    r"^\s*(?P<segno>§\s?)?(?P<key>MAPPE\b|\d+[a-z]?(?:-\d+[a-z]?)?(?:-(?:bis|ter))?(?:\.\d+)?)"
+    r"(?(segno)|[.)](?=\s|$))")
+
+
+def chiave_sezione(titolo: str) -> "tuple[str | None, bool]":
+    """La chiave di un titolo («§8 — …», «7a. …») e se è scritta col «§».
+
+    >>> chiave_sezione("§11-bis — PX"), chiave_sezione("MAPPE"), chiave_sezione("2026")
+    (('11-bis', True), ('MAPPE', True), (None, False))
+    """
+    if titolo.startswith("MAPPE"):
+        return "MAPPE", True
+    m = _SEZIONE.match(titolo)
+    if not m:
+        return None, False
+    return m.group("key"), bool(m.group("segno"))
+
+
+_ROMANI = re.compile(r"^(?=[IVX])(?:XL|X{0,3})(?:IX|IV|V?I{0,3})$")
+
+
+_CORTE = frozenset("a ai al che col da dal dei del di e gli i il in l la le lo ma ne né non o per su sul tra un uno una".split())
+
+
+def _sgrida(testo: str, corpus: str) -> str:
+    """Le parole gridate tornano come il testo le scrive altrove."""
+    forme: dict[str, dict[str, int]] = {}
+    for w in re.findall(r"[^\W\d_]+", corpus):
+        if not (w.isupper() and len(w) > 1):
+            d = forme.setdefault(w.lower(), {})
+            d[w] = d.get(w, 0) + 1
+
+    def parola(m: "re.Match") -> str:
+        w = m.group(0)
+        if not w.isupper() or (_ROMANI.match(w) and len(w) > 1):
+            return w
+        if len(w) == 1 and any(c.islower() for c in testo):
+            return w                                        # «Pista A»
+        note = forme.get(w.lower())
+        if note:
+            return max(note, key=note.get)
+        sigla = len(w) <= 3 and w.lower() not in _CORTE      # DM, PG, GS
+        return w if sigla else w.lower()
+
+    lettere = [c for c in testo if c.isalpha()]
+    if not lettere:
+        return testo
+    nuovo = re.sub(r"[^\W\d_]+", parola, testo)
+    return re.sub(r"^(\W*)(\w)", lambda m: m.group(1) + m.group(2).upper(), nuovo)
+
+
+def titolo_breve_auto(titolo: str, corpus: str) -> str:
+    """Il titolo breve quando il sorgente non ne dichiara uno.
+
+    Via icone, «§N —», numero di sezione, note fra parentesi, «INCONTRO 1:»,
+    maiuscolo gridato; se resta lungo, ci si ferma al primo « — ».
+    """
+    t = _piano(titolo)
+    t = re.sub(r"^[^\w«§(]+", "", t)
+    t = re.sub(r"^§\s?[\w.-]+\s*(?:[·—–-]\s*)?", "", t)
+    t = re.sub(r"^\d+[a-z]?(?:-\d+[a-z]?)?[.)]\s+", "", t)
+    t = re.sub(r"^[^\w«]+", "", t)
+    t = re.sub(r"\s*\((?:[^()]|\([^()]*\))*\)", "", t)
+    t = re.sub(r"(?i)^incontro \d+\s*:\s*", "", t)
+    if len(t) > 45:
+        testa = re.split(r"\s+[—–]\s+|:\s+", t)[0]
+        if len(testa) >= 8:
+            t = testa
+    return _sgrida(t, corpus).strip(" .·—–-")
+
+
+def _senza_el(titolo: str) -> str:
+    return re.sub(r"\s*\((?:EL|GS)\s[^)]*\)\s*$", "", titolo)
+
+
+# ── la conversione ──────────────────────────────────────────────────────────
+
+@dataclass
+class Ancora:
+    ident: str
+    cap: str
+    chiave: str
+    segno: bool
+    titolo: str
+
+
+@dataclass
+class Esito:
+    typ: str
+    chiavi: dict = field(default_factory=dict)        # «capitolo:chiave» → id
+    forme: dict = field(default_factory=dict)         # forma → quanti
+    senza_pagina: list = field(default_factory=list)  # (capitolo, riga)
+    ripieghi: dict = field(default_factory=dict)      # chiave chiesta → usata
+
+
+_CHIAVE = (r"(?:MAPPE\b|\d+(?:[a-z](?![a-z]))?(?:-\d+[a-z]?(?![a-z]))?(?:-(?:bis|ter))?(?:\.\d+)?"
+           r"(?:-(?:bis|ter))?)")
+_REF = r"§\s?" + _CHIAVE
+_GRUPPO = re.compile(_REF + r"(?:(?:\s*[,/→–-]\s*|\s+e\s+)" + _REF + r")*")
+
+_PREPOSIZIONI = {
+    "del": "di", "dello": "di", "della": "di", "dei": "di", "degli": "di", "delle": "di", "dell’": "di",
+    "al": "in", "allo": "in", "alla": "in", "all’": "in", "ai": "in",
+    "nel": "in", "nello": "in", "nella": "in", "nell’": "in", "nei": "in",
+    "dal": "da", "dallo": "da", "dalla": "da", "dall’": "da",
+    "sul": "su", "sulla": "su", "col": "con", "il": "", "lo": "", "la": "", "l’": "",
+}
+# davanti a «sezione N», dove non c'è un titolo fra virgolette
+_FEMMINILI = {
+    "del": "della", "al": "alla", "nel": "nella", "dal": "dalla", "sul": "sulla",
+    "il": "la", "lo": "la", "col": "con la",
+}
+_PREP = re.compile(r"(?<![\w’])(" + "|".join(sorted(map(re.escape, _PREPOSIZIONI), key=len, reverse=True))
+                   + r")(\s+|(?<=’))$", re.I)
+_APERTURE = r"(?:(?:#strong\[|#emph\[)\s*)*"
+_NOME_GIA = re.compile(
+    r"(?:\bmaster|\bstatblocc?o?\b|Quick-Reference|\bContingenze|\bScena \d+|Echo Ledger|»(?![)])|\bcap\. [IVXL]+|\bcapitolo [IVXL]+"
+    r"|\bDEF-\d+)[\s,`\]\*#\"\);]*$", re.I)
+_ESTERNO = re.compile(
+    r"(?:ADR-\d+|\bSRD\b|\bERRATA\b|\.md\b|\b[Ss]cheda (?:dei|del|della|di) [^§.;()|]{0,25}|#raw\(\"[^\"]*\"\)|\bPDF\b)[\s,`\"\);\\]*$")
+_CODA = re.compile(r"^(\s+(?:[Ff]ase \d+|Opzione [A-Z]))(?![\w-])")
+
+
+def _in_parentesi(prima: str) -> bool:
+    """Il rimando apre la parentesi, o le sta dentro dopo «;» o «→»."""
+    p = re.sub(r"(?:#strong\[|#emph\[)+$", "", prima).rstrip()
+    if p.endswith(("(", "\\(")):
+        return True
+    return p.endswith((";", "→")) and p.count("(") > p.count(")")
+
+
+def _in_stringa(prima: str) -> bool:
+    return (prima.count('"') - prima.count('\\"')) % 2 == 1
+
+
+class _Volume:
+    def __init__(self, ancore: "list[Ancora]", capitoli: "dict[str, Capitolo]", esito: Esito):
+        self.capitoli, self.esito = capitoli, esito
+        self.per_cap: dict[str, dict[str, list[Ancora]]] = {}
+        for a in ancore:
+            self.per_cap.setdefault(a.cap, {}).setdefault(a.chiave, []).append(a)
+
+    def cerca(self, chiave: str, qui: str, solo: "str | None", proprio: bool) -> "Ancora | None":
+        """Il capitolo stesso, poi il master; una sottosezione che non ha titolo
+        ripiega sulla sezione madre (e si dice)."""
+        varianti = [chiave]
+        k = chiave
+        for taglio in (r"-\d+[a-z]?$", r"\.\d+$", r"(?<=\d)[a-z]$"):
+            nuovo = re.sub(taglio, "", k)
+            if nuovo != k:
+                varianti.append(nuovo)
+                k = nuovo
+        masters = [c for c, cap in self.capitoli.items() if cap.master]
+        for v in varianti:
+            if solo is not None:
+                ordine = [(solo, False)]
+            else:
+                ordine = [(qui, not proprio)] + [(c, False) for c in masters if c != qui] \
+                    + [(qui, False)] + [(c, False) for c in self.per_cap]
+            for cap, solo_segno in ordine:
+                for a in self.per_cap.get(cap, {}).get(v, []):
+                    if not solo_segno or a.segno:
+                        if v != chiave:
+                            self.esito.ripieghi[chiave] = v
+                        return a
+        return None
+
+    def capitolo_citato(self, prima: str) -> "tuple[bool, str | None]":
+        """(c'è un capitolo scritto davanti, quale titolo o None se fuori volume)."""
+        coda = r"[\s,`\]\)\"\*;\\]*$"
+        if m := re.search(r"(?:\bcap\.|\bcapitolo)\s+([IVXL]+)\b(?:#rif-pagina\([^)]*\))?" + coda, prima):
+            return True, next((t for t in self.capitoli if re.match(m.group(1) + r"\s*·", t)), None)
+        # fra «Titolo» e «§» niente parentesi: «(«I due rami»), §6» cita altro
+        if m := re.search(r"«([^«»]+)»" + r"[\s`\]\"\*\\]*,?\s*$", prima):
+            nome = norma(m.group(1))
+            for t, c in self.capitoli.items():
+                senza_numero = norma(re.sub(r"^[IVXL]+ · ", "", t))
+                if nome in (norma(c.nome_master), norma(c.breve), norma(t)) \
+                        or (len(nome) > 8 and senza_numero.startswith(nome)):
+                    return True, t
+            # «Titolo» che non è un capitolo: un master lasciato fuori dal volume
+            return (True, None) if m.group(1)[:1].isupper() else (False, None)
+        if m := re.search(r"\b(?:ARC\d+-)?DEF-(\d+)" + coda, prima):
+            return True, next((t for t, c in self.capitoli.items() if c.master == int(m.group(1))), None)
+        if re.search(r"\bmaster(?:\s+\\?#\d)?" + coda, prima):
+            return True, next((t for t, c in self.capitoli.items() if c.master), None)
+        return False, None
+
+
+def _conta(esito: Esito, forma: str, quanti: int) -> None:
+    esito.forme[forma] = esito.forme.get(forma, 0) + quanti
+
+
+def _lista(ids) -> str:
+    return "((" + "".join(f'"{i}", ' for i in ids) + "))"
+
+
+def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str | None]") -> str:
+    esito = vol.esito
+    pos = 0
+    while m := _GRUPPO.search(riga, pos):
+        prima, dopo = riga[:m.start()], riga[m.end():]
+        chiavi = [c.strip() for c in re.findall(r"§\s?(" + _CHIAVE + ")", m.group(0))]
+        aperture = re.search(r"(?:#strong\[|#emph\[)*$", prima).group(0)
+        testa = prima[:len(prima) - len(aperture)]
+        citato, cap = vol.capitolo_citato(prima)
+        if not citato and forzato[0]:
+            citato, cap = forzato
+        esterno = bool(_ESTERNO.search(testa)) or (citato and cap is None)
+        proprio = bool(re.match(r"\s*qui (?:sotto|sopra)\b", dopo))
+        ancore = [] if esterno else [vol.cerca(c, qui, cap if citato else None, proprio) for c in chiavi]
+        prep = _PREP.search(testa)
+
+        if esterno or not all(ancore):
+            parola = "sezione " if len(chiavi) == 1 else "sezioni "
+            nuovo = parola + " e ".join(chiavi)
+            if prep:
+                p = prep.group(1)
+                forma = _FEMMINILI.get(p.lower(), p)
+                testa = testa[:prep.start()] + (forma[:1].upper() + forma[1:] if p[:1].isupper() else forma) + " "
+            esito.senza_pagina.append((qui, riga.strip()))
+            _conta(esito, "senza pagina", len(chiavi))
+            riga = testa + aperture + nuovo + dopo
+            pos = len(testa + aperture + nuovo)
+            continue
+
+        # un titolo che ha già le sue virgolette non ne prende altre
+        titoli = [_senza_el(a.titolo).strip("«»").replace("«", "“").replace("»", "”") for a in ancore]
+        ids = [a.ident for a in ancore]
+        coda = ""
+        if c := _CODA.match(dopo):
+            coda, dopo = c.group(1).strip(), dopo[c.end():]
+        elif c := re.match(r"\s+([A-D])(?=[.,;)\]]|$)", dopo):
+            coda, dopo = f"punto {c.group(1)}", dopo[c.end():]
+
+        if _in_stringa(prima):
+            nuovo = " e ".join(f"«{t}»" for t in titoli)
+            _conta(esito, "solo titolo (in una stringa)", len(ids))
+        elif re.fullmatch(r"\s*\[" + _APERTURE, prima) and re.match(r"\]*,\s*$", dopo):
+            nuovo = f"#rs-num{_lista(ids)};"
+            _conta(esito, "cella (numero)", len(ids))
+        elif _in_parentesi(prima):
+            nuovo = "vedi " + f"#rs-pag{_lista(ids)};" + (f", {coda}" if coda else "")
+            coda = ""
+            _conta(esito, "vedi pagina", len(ids))
+        elif q := re.match(r"(\]*\s+)(«[^»]*»)", dopo):
+            # il titolo è già scritto lì accanto
+            if prep and _PREPOSIZIONI[prep.group(1).lower()] == "":
+                testa = testa[:prep.start()]
+                nuovo = ""
+                dopo = q.group(2) + f", #rs-pag{_lista(ids)};" + dopo[q.end():]
+                if aperture:
+                    dopo = dopo.replace("]", "", 0)
+            else:
+                nuovo = ""
+                dopo = q.group(2) + f", #rs-pag{_lista(ids)};" + dopo[q.end():]
+            _conta(esito, "titolo già scritto", len(ids))
+        else:
+            if prep:
+                p = _PREPOSIZIONI[prep.group(1).lower()]
+                if prep.group(1)[:1].isupper():
+                    p = p[:1].upper() + p[1:]
+                testa = testa[:prep.start()] + (p + " " if p else "")
+            if not prep and _NOME_GIA.search(testa):
+                testa = testa.rstrip()
+                virgola = "" if testa.endswith(",") else ","
+                nuovo = f"{virgola} #rs-pag{_lista(ids)};"
+                _conta(esito, "nome già scritto, pagina", len(ids))
+                if aperture:
+                    nuovo = nuovo.lstrip(", ")
+                    testa += ", "
+            else:
+                pezzi = [f"«{t}»" + (f", {coda}" if coda else "") + f", #rs-pag{_lista([i])};"
+                         for t, i in zip(titoli, ids)]
+                nuovo = " e ".join(pezzi)
+                coda = ""
+                _conta(esito, "titolo, pagina", len(ids))
+        if coda:
+            nuovo += " " + coda
+        riga = testa + aperture + nuovo + dopo
+        pos = len(testa + aperture + nuovo)
+    return riga
+
+
+_CELLA_CITA = re.compile(r"^  \[\W*(?:cap\. [IVXL]+|«[^»]+»|(?:ARC\d+-)?DEF-\d+)\W*$")
+_TITOLO_TABELLA = re.compile(r'(sezione: ")§\s?[\w.-]+(?<![.-])\s*(?:[·—–-]\s*)?')
+_APRE = re.compile(r'^#capitolo-aperto\(("(?:[^"\\]|\\.)*")')
+_TITOLO = re.compile(r"^(=+)\s+(.*)$")
+_TABELLA = re.compile(r"^#tabella\((\d+),")
+_FUORI_INDICE = re.compile(r"(?i)^(?:indice (?:del|dei) |chi si incontra|mappe\b)")
+_MAPPA = re.compile(r"^\W*MAPPA\s+([A-Z]+[-0-9][\w-]*)\s*[—–·:-]?\s*(.*)$")
+_RIF_PAGINA_SEZ = re.compile(r'#rif-pagina\("[IVXL]*", "§[^"]*"\);')
+
+
+def _voce(gruppo: str, titolo: str) -> str:
+    return f"#metadata((g: {json.dumps(gruppo)}, t: {json.dumps(titolo, ensure_ascii=False)})) <rs-voce>"
+
+
+def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
+              corpus: str = "", romani: bool = False) -> Esito:
+    """Il sorgente Typst senza «§», con ancore e voci d'indice.
+
+    `romani`: il volume cita «cap. V», quindi l'indice tiene i numeri."""
+    esito = Esito(typ="")
+    corpus = corpus or typ
+    typ = _RIF_PAGINA_SEZ.sub("", typ)
+    righe = typ.split("\n")
+
+    # primo giro: capitoli, titoli, ancore
+    ancore: list[Ancora] = []
+    info: dict[int, tuple] = {}
+    minimo: dict[str, int] = {}
+    qui = ""
+    for i, riga in enumerate(righe):
+        if m := _APRE.match(riga):
+            qui = json.loads(m.group(1))
+            continue
+        m = _TITOLO.match(riga)
+        if not m:
+            continue
+        cap = capitoli.get(qui) or Capitolo(qui)
+        lvl, corpo = len(m.group(1)), m.group(2)
+        piano = _piano(corpo)
+        d = cap.direttive.get(norma(corpo))
+        chiave, segno = chiave_sezione(re.sub(r"^[^\w§]+", "", piano))
+        breve = d.breve if d and d.breve else titolo_breve_auto(corpo, corpus)
+        mappa = _MAPPA.match(piano)
+        if mappa and not (d and d.breve):
+            breve = f"{mappa.group(1)} · {_sgrida(titolo_breve_auto(mappa.group(2), corpus), corpus)}"
+        ident = ""
+        if chiave:
+            ident = f"rs-a-{len(ancore) + 1}"
+            ancore.append(Ancora(ident, qui, chiave, segno, breve))
+            esito.chiavi.setdefault(f"{qui}:{chiave}", ident)
+        escluso = bool(_FUORI_INDICE.match(re.sub(r"^\W+", "", piano)))
+        if not mappa and not escluso:
+            minimo[qui] = min(lvl, minimo.get(qui, 9))
+        info[i] = (qui, lvl, ident, breve, bool(mappa), escluso, d)
+
+    for a in ancore:
+        capitoli.setdefault(a.cap, Capitolo(a.cap))
+    vol = _Volume(ancore, capitoli, esito)
+    fuori: list[str] = []
+    qui = ""
+    forzato: tuple[bool, "str | None"] = (False, None)
+    livello_forzato = 0
+    colonne, cella, riga_citata = 0, 0, (False, None)
+    for i, riga in enumerate(righe):
+        if m := _APRE.match(riga):
+            qui = json.loads(m.group(1))
+            forzato = (False, None)
+            cap = capitoli.get(qui) or Capitolo(qui)
+            breve = cap.breve or re.sub(r"^[^\w«]+", "", qui)
+            if romani and cap.breve and (n := re.match(r"[IVXL]+ · ", qui)):
+                breve = n.group(0) + breve
+            fuori.append(_voce("lettera" if cap.lettera and profondita >= 2 else "capitolo", breve))
+            fuori.append(riga)
+            continue
+        if i in info:
+            qui_, lvl, ident, breve, mappa, escluso, d = info[i]
+            cap = capitoli.get(qui_) or Capitolo(qui_)
+            if forzato[0] and lvl <= livello_forzato:
+                forzato = (False, None)
+            if d and d.rimandi:
+                forzato = (True, next((t for t, c in capitoli.items() if c.master == d.rimandi), None))
+                livello_forzato = lvl
+            corpo = _TITOLO.match(riga).group(2)
+            # «breve: -» tiene il titolo fuori dall'indice (un sottotitolo)
+            escluso = escluso or breve == "-"
+            # prima del primo capitolo c'è solo l'introduzione del manifest
+            if not qui_:
+                if lvl == 1:
+                    fuori.append(_voce("capitolo", breve))
+            elif profondita >= 2 and not cap.lettera and not escluso and breve:
+                if mappa:
+                    fuori.append(_voce("mappa", breve))
+                elif lvl == minimo.get(qui_):
+                    fuori.append(_voce("voce", breve))
+            if ident:
+                fuori.append(f"#metadata(none) <{ident}>")
+            corpo = re.sub(r"\s*\\?\([^()]*§[^()]*?\\?\)", "", corpo)
+            corpo = re.sub(r"^((?:#strong\[|#emph\[|\W)*?)§\s?[\w.-]+(?<![.-])\s*(?:[·—–:-]\s*)?",
+                           r"\1", corpo)
+            corpo = _GRUPPO.sub(lambda g: g.group(0).replace("§", "sezione "), corpo)
+            # un titolo fatto del solo numero non può restare vuoto
+            fuori.append("=" * lvl + " " + (corpo.strip() or f"sezione {chiave_sezione(_piano(_TITOLO.match(riga).group(2)) + '.')[0] or ''}"))
+            continue
+        if t := _TABELLA.match(riga):
+            colonne, cella, riga_citata = int(t.group(1)), 0, (False, None)
+        elif colonne and riga == ")":
+            colonne = 0
+        elif colonne and riga.startswith("  ["):
+            if cella % colonne == 0:
+                riga_citata = (False, None)
+            elif _CELLA_CITA.match(riga_citata_testo) and (c := vol.capitolo_citato(riga_citata_testo))[0]:
+                riga_citata = c
+            riga_citata_testo = riga.rstrip(",")
+            cella += 1
+            if riga in ("  [*§*],", "  [§],"):
+                riga = "  [*Pag.*],"
+        if "§" in riga:
+            riga = _TITOLO_TABELLA.sub(r"\1", riga)
+            riga, n = re.subn(r"§\s?(?=[«A-Za-zÀ-ÿ])(?!MAPPE\b)", "sezione ", riga)
+            if n:
+                _conta(esito, "senza pagina (nome)", n)
+            vincolo = forzato
+            if colonne and riga_citata[0]:
+                vincolo = riga_citata
+            riga = _converti_riga(riga, qui, vol, vincolo)
+        fuori.append(riga)
+    esito.typ = "\n".join(fuori)
+    return esito
+
+
+# ── l'aggancio all'esportatore ──────────────────────────────────────────────
+
+def _capitoli(man: dict, base: Path, elenco) -> "tuple[dict[str, Capitolo], str]":
+    nel_volume = capitoli_del_volume(base, man)
+    fuori: dict[str, Capitolo] = {}
+    corpus = []
+    for cap, titolo, f in elenco:
+        md = leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))
+        corpus.append(md)
+        direttive = leggi_direttive(md)
+        h1 = re.search(r"^#\s+(.*?)\s*$", md, re.M)
+        d = direttive.get(norma(h1.group(1))) if h1 else None
+        n = re.search(r"-DEF-(\d+)", f.name)
+        nome = re.search(r"^# (?:ARC-\d+ · )?DEFINITIVO #\d+ — (.+)$", md, re.M)
+        fuori[titolo] = Capitolo(
+            titolo, breve=d.breve if d else "", master=int(n.group(1)) if n else 0,
+            nome_master=titolo_del_master(nome.group(1)) if nome else "",
+            lettera=titolo.startswith("✉"), direttive=direttive)
+    return fuori, "\n".join(corpus)
+
+
+def applica(typ: str, man: dict, base: Path, elenco, radice: Path) -> Esito:
+    """L'unico aggancio di `export_booklet_typst.sorgente`."""
+    capitoli, corpus = _capitoli(man, base, elenco)
+    # l'introduzione del manifest non è un capitolo, ma ha il suo titolo breve
+    intro = man.get("intro_md")
+    if intro and (base / intro).is_file():
+        md = leggi_per_la_stampa(base / intro, capitoli_del_volume(base, man))
+        capitoli[""] = Capitolo("", direttive=leggi_direttive(md))
+        corpus += "\n" + md
+    profondita = 1 if man.get("indice_profondita") == 1 else 2
+    esito = applica_a(typ, capitoli, profondita, corpus,
+                    romani=bool(man.get("pagine_nei_rimandi")))
+
+    gs = {}
+    for blocco in re.findall(r"#statblocco\(\n(.*?)\n\)", esito.typ, re.S):
+        nome = re.search(r'^\s*nome: ("(?:[^"\\]|\\.)*")', blocco, re.M)
+        g = re.search(r"^\s*gs: \[(.*?)\],?$", blocco, re.M)
+        if nome and g:
+            gs.setdefault(json.loads(nome.group(1)), _piano(g.group(1)))
+    dizionario = "".join(f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}, "
+                         for k, v in gs.items()) or ":"
+    percorso = "/" + TYP.relative_to(radice).as_posix()
+    testa = (f'#import "{percorso}": rs-pag, rs-num, rs-indice\n'
+             f"#show outline: _ => rs-indice(gs: ({dizionario}), creature: {'true' if profondita >= 2 else 'false'})")
+    esito.typ = esito.typ.replace("#show: libro.with(", testa + "\n#show: libro.with(", 1)
+    return esito
+
+
+def riassunto(esito: Esito) -> str:
+    forme = " · ".join(f"{k}: {v}" for k, v in sorted(esito.forme.items()))
+    ripieghi = ", ".join(f"§{k}→§{v}" for k, v in sorted(esito.ripieghi.items()))
+    return f"rimandi convertiti — {forme or 'nessuno'}" + (f" · ripieghi: {ripieghi}" if ripieghi else "")

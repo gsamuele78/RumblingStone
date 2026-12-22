@@ -1,0 +1,249 @@
+"""R-336: titoli brevi dell'indice e rimandi «§» convertiti in numeri di pagina.
+
+Il modulo è `dmcore.indice_stampa`: lavora sul sorgente Typst già generato,
+quindi qui bastano pezzi di Typst scritti a mano, senza compilare niente.
+"""
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from dmcore import indice_stampa as ix  # noqa: E402
+
+
+# ── titoli brevi ─────────────────────────────────────────────────────────────
+
+def test_breve_dichiarato_sotto_il_titolo():
+    md = "## §5 — INCONTRO 1: GLI XORN\n<!-- breve: Gli Xorn (EL 13) -->\n\ntesto\n"
+    titoli = ix.leggi_direttive(md)
+    assert titoli[ix.norma("§5 — INCONTRO 1: GLI XORN")].breve == "Gli Xorn (EL 13)"
+
+
+def test_breve_lontano_dal_titolo_non_conta():
+    md = "## Titolo\n\ntesto\n<!-- breve: No -->\n"
+    assert ix.norma("Titolo") not in ix.leggi_direttive(md)
+
+
+def test_rimandi_dichiarati_per_la_sezione():
+    md = "### Il Ritorno\n<!-- rimandi: master 2 -->\n"
+    assert ix.leggi_direttive(md)[ix.norma("Il Ritorno")].rimandi == 2
+
+
+def test_breve_automatico_niente_maiuscolo_gridato():
+    corpus = "Gli Xorn stanno nella foresta, e la foresta canta. Il Tempio di Mithral."
+    assert ix.titolo_breve_auto("§5 — INCONTRO 1: GLI XORN DELLA FORESTA (grigio, ma DURO)",
+                                corpus) == "Gli Xorn della foresta"
+    assert ix.titolo_breve_auto("§6-bis — IL TEMPIO DI MITHRAL", corpus) == "Il Tempio di Mithral"
+
+
+def test_breve_automatico_senza_icone_e_numero():
+    assert ix.titolo_breve_auto("✉ Hint — Thorik", "") == "Hint — Thorik"
+    assert ix.titolo_breve_auto("0. Fotografia della vigilia (canone)", "") == "Fotografia della vigilia"
+
+
+# ── chiavi di sezione ────────────────────────────────────────────────────────
+
+def test_chiave_del_titolo():
+    assert ix.chiave_sezione("§0-bis — QUICK") == ("0-bis", True)
+    assert ix.chiave_sezione("7a. Raggiungere il Tempio") == ("7a", False)
+    assert ix.chiave_sezione("8c-2b. La lotta") == ("8c-2b", False)
+    assert ix.chiave_sezione("MAPPE (scala 1,5 m)") == ("MAPPE", True)
+    assert ix.chiave_sezione("Il momento") == (None, False)
+
+
+# ── rimandi ──────────────────────────────────────────────────────────────────
+
+MASTER = """#capitolo-aperto("II · Master", none)
+== §2 — INGRESSO
+== §8 — BOSS: TERROS
+=== 8c. Manuale
+== §9 — IL RITUALE
+== §11 — ECHI
+"""
+
+
+def _converti(regia: str, altro: str = "", direttive=None):
+    typ = MASTER + '#capitolo-aperto("I · Regia", none)\n== 0. Fotografia\n== 4. Canone nuovo\n' + regia + "\n" + altro
+    capitoli = {"II · Master": ix.Capitolo("II · Master", master=1),
+                "I · Regia": ix.Capitolo("I · Regia", direttive=direttive or {})}
+    esito = ix.applica_a(typ, capitoli, profondita=2)
+    return esito
+
+
+def _ultima(e) -> str:
+    return [r for r in e.typ.split("\n") if r.strip()][-1]
+
+
+def _riga(testo: str, **kw) -> str:
+    """La riga convertita, con i segni di pagina ridotti a P<chiave>."""
+    e = _converti(testo, **kw)
+    ultima = _ultima(e)
+    ids = {v: k for k, v in e.chiavi.items()}
+
+    def nome(m):
+        chiavi = [ids.get(i, i).split(":")[1] for i in re.findall(r'"(rs-a-\d+)"', m.group(2))]
+        return {"pag": "PAG", "num": "NUM"}[m.group(1)] + "<" + ",".join(chiavi) + ">"
+
+    return re.sub(r"#rs-(pag|num)\(\(([^)]*)\)\);", nome, ultima)
+
+
+def test_fra_parentesi_diventa_vedi():
+    assert _riga("Terros (§8); poi") == "Terros (vedi PAG<8>); poi"
+    assert _riga("(§8, Contingenze).") == "(vedi PAG<8>, Contingenze)."
+
+
+def test_gruppo_fra_parentesi():
+    assert _riga("vedi (§8/§9)") == "vedi (vedi PAG<8,9>)"
+
+
+def test_senza_parentesi_titolo_e_pagina():
+    assert _riga("Si legge §9 stasera") == "Si legge «Il rituale», PAG<9> stasera"
+
+
+def test_preposizioni():
+    assert _riga("il rito del §9 parte") == "il rito di «Il rituale», PAG<9> parte"
+    assert _riga("come al §9") == "come in «Il rituale», PAG<9>"
+    assert _riga("sta nel §9") == "sta in «Il rituale», PAG<9>"
+    assert _riga("torna dal §9") == "torna da «Il rituale», PAG<9>"
+    assert _riga("copri il §9 della") == "copri «Il rituale», PAG<9> della"
+    assert _riga("Nel §9 succede") == "In «Il rituale», PAG<9> succede"
+    assert _riga("la tabella del #strong[§9]") == "la tabella di #strong[«Il rituale», PAG<9>]"
+
+
+def test_il_nome_c_e_gia():
+    assert _riga("master §8 qui") == "master, PAG<8> qui"
+    assert _riga("Echo Ledger §11.") == "Echo Ledger, PAG<11>."
+
+
+def test_titolo_fra_virgolette_dopo_il_rimando():
+    assert _riga("Tieni aperto il §8c «Manuale del guardiano»") == \
+        "Tieni aperto «Manuale del guardiano», PAG<8c>"
+
+
+def test_fase_dopo_il_rimando():
+    assert _riga("sulla scelta del §9 Fase 1.") == "sulla scelta di «Il rituale», Fase 1, PAG<9>."
+
+
+def test_cella_sola():
+    assert _riga("  [§8],") == "  [NUM<8>],"
+    assert _riga("  [#strong[§8c]],") == "  [#strong[NUM<8c>]],"
+
+
+def test_ambiguita_prima_il_capitolo_poi_il_master():
+    # «§4 qui sotto» è il 4 della regia; «§0» della regia non esiste come «§»
+    assert _riga("leggi la (§4 qui sotto)") == "leggi la (vedi PAG<4> qui sotto)"
+    assert _converti("x (§4 qui sotto)").chiavi["I · Regia:4"] in _converti("x (§4 qui sotto)").typ
+    # il capitolo ha la sua sezione «§»: vince sul master
+    e = _converti("x (§2)", altro="== §2 — LA MIA\n(§2)")
+    assert "I · Regia:2" in e.chiavi
+    assert e.chiavi["I · Regia:2"] in _ultima(e)
+
+
+def test_sezione_con_rimandi_dichiarati_fuori_dal_volume():
+    e = _converti("=== Il Ritorno\n(§8)", direttive={ix.norma("Il Ritorno"): ix.Direttiva(rimandi=2)})
+    assert _ultima(e) == "(sezione 8)"
+    assert e.senza_pagina
+
+
+def test_riga_di_tabella_qualificata_dal_master():
+    e = _converti('#tabella(2,\n  [cap. II],\n  [Hella (§9)],\n  [«Altrove»],\n  [gli occhi (§8)],\n)')
+    righe = e.typ.rstrip("\n").split("\n")
+    assert "#rs-pag" in righe[-4]
+    assert righe[-2] == "  [gli occhi (sezione 8)],"
+
+
+def test_documento_esterno_senza_pagina():
+    e = _converti("vale l'ADR-0014 §2, il mostro")
+    assert _ultima(e) == "vale l'ADR-0014 sezione 2, il mostro"
+    assert _riga("la scheda dei Bracieri, al §9") == "la scheda dei Bracieri, alla sezione 9"
+
+
+def test_sottosezione_senza_titolo_ripiega_sulla_madre():
+    e = _converti("(§8b)")
+    assert e.ripieghi == {"8b": "8"}
+
+
+def test_dentro_una_stringa_solo_il_titolo():
+    assert _ultima(_converti('#griglia("vedi §9 qui")')) == '#griglia("vedi «Il rituale» qui")'
+
+
+def test_titoli_stampati_senza_segno():
+    e = _converti("=== MAPPA T-2 — AGGUATO (§9, tattica)")
+    assert "§" not in e.typ
+    assert re.search(r"^== Boss: Terros|^== BOSS: TERROS", e.typ, re.M)
+
+
+def test_il_rif_pagina_di_prima_se_ne_va():
+    assert "rif-pagina" not in _converti('(cap. II §9#rif-pagina("II", "§9");)').typ
+
+
+def test_indice_voci_e_gruppi():
+    typ = MASTER + '=== MAPPA T-1 — PIANO\n=== Sotto sezione\n#capitolo-aperto("✉ Hint — Thorik", none)\n== Cosa\n'
+    capitoli = {"II · Master": ix.Capitolo("II · Master", master=1),
+                "✉ Hint — Thorik": ix.Capitolo("✉ Hint — Thorik", lettera=True, breve="Per Thorik")}
+    typ_fuori = ix.applica_a(typ, capitoli, profondita=2).typ
+    voci = re.findall(r'#metadata\(\(g: "(\w+)", t: "([^"]*)"\)\) <rs-voce>', typ_fuori)
+    assert ("mappa", "T-1 · Piano") in voci
+    assert ("lettera", "Per Thorik") in voci
+    assert ("voce", "Ingresso") in voci
+    assert not any(t in ("Manuale", "Cosa", "Sotto sezione") for _, t in voci)
+    solo = ix.applica_a(typ, capitoli, profondita=1).typ
+    assert '"voce"' not in solo and '"mappa"' not in solo
+
+
+def test_rimandi_a_un_nome_e_non_a_un_numero():
+    assert _riga("vedi §Echo e §«Il dono»") == "vedi sezione Echo e sezione «Il dono»"
+
+
+def test_dell_introduzione_entra_solo_il_titolo():
+    typ = "= Il quadro\n== Sotto\n" + MASTER
+    voci = re.findall(r't: "([^"]*)"', ix.applica_a(typ, {}).typ)
+    assert "Il quadro" in voci and "Sotto" not in voci
+
+
+def test_il_volume_che_cita_i_capitoli_tiene_il_numero_romano():
+    typ = '#capitolo-aperto("II · Master", none)\n'
+    cap = {"II · Master": ix.Capitolo("II · Master", breve="Il Piano")}
+    assert 't: "II · Il Piano"' in ix.applica_a(typ, cap, romani=True).typ
+    assert 't: "Il Piano"' in ix.applica_a(typ, cap).typ
+
+
+def test_un_nome_fra_virgolette_non_e_un_documento():
+    assert _riga("(il ramo «I due rami»), §9.") == "(il ramo «I due rami»), «Il rituale», PAG<9>."
+    assert _riga("La sua scheda è nel Piano, §9.") == "La sua scheda è nel Piano, «Il rituale», PAG<9>."
+
+
+def test_il_capitolo_citato_per_titolo():
+    typ = ('#capitolo-aperto("V · Il barile sulla tenda di Zog", none)\n== §10 — Dopo\n'
+           '#capitolo-aperto("VI · La tenda", none)\nvedi «Il barile sulla tenda» §10.\n')
+    e = ix.applica_a(typ, {})
+    assert "«Il barile sulla tenda», #rs-pag" in e.typ and not e.senza_pagina
+
+
+def test_il_titolo_di_una_tabella_perde_il_numero():
+    assert 'sezione: "Come si pronunciano"' in _converti(
+        '#tabella(2, sezione: "§2 · Come si pronunciano",\n)').typ
+
+
+def test_un_file_del_repo_resta_senza_pagina():
+    e = _converti('vedi (#raw("ARC08-11") §9)')
+    assert _ultima(e) == 'vedi (#raw("ARC08-11") sezione 9)'
+
+
+def test_un_titolo_con_le_virgolette_non_le_raddoppia():
+    typ = '== §9 — «La Forgia ricorda»\n\nvedi §9 e basta\n'
+    assert "««" not in ix.applica_a(typ, {}).typ
+
+
+def test_la_lettera_dopo_il_rimando():
+    assert _riga("cosa diventa, §11 C. Se") == "cosa diventa, «Echi», punto C, PAG<11>. Se"
+
+
+def test_un_titolo_fatto_del_solo_numero_non_resta_vuoto():
+    e = ix.applica_a(MASTER + "== §6\n", {})
+    assert "== sezione 6" in e.typ and 't: ""' not in e.typ
+
+
+def test_la_lettera_di_una_pista_resta_maiuscola():
+    assert ix.titolo_breve_auto("Pista A — la mano che paga", "") == "Pista A — la mano che paga"
