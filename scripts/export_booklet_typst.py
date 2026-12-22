@@ -1578,7 +1578,7 @@ def main() -> int:
                          "entrambe le facciate (ADR-0189); «destra» e «entrambe» la linguetta a tre righe (solo "
                          "sulle destre, o anche a sinistra); «nessuno» il libro di prima")
     ap.add_argument("--bandella", choices=("piatta", "filo", "coda", "cartiglio"), default=None,
-                    help="la forma della bandella in basso col fregio «piede» (default del tema: piatta)")
+                    help="la forma della bandella in basso col fregio «piede» (default del tema: filo, con le cuspidi e il filo d'oro)")
     ap.add_argument("--per-scheda", action="store_true",
                     help="in più, un PDF per ogni scheda in schede/ (da mandare a un giocatore solo)")
     args = ap.parse_args()

@@ -275,6 +275,14 @@ class TestPiede(unittest.TestCase):
         clip = pymupdf.Rect(0, pagina.rect.height - 60, pagina.rect.width, pagina.rect.height)
         return pagina.get_text("text", clip=clip).upper()
 
+    def test_la_bandella_predefinita_ha_il_filo_d_oro(self):
+        doc = TestFregioCompilato()._pdf(self.CORPO, "piede")
+        p = doc[2]
+        oro = [d for d in p.get_drawings()
+               if d.get("color") and d["rect"].y0 > p.rect.height - 60 and d["rect"].width > 300
+               and [round(c * 255) for c in d["color"]] == [184, 146, 74]]
+        self.assertTrue(oro)
+
     def test_linguetta_solo_sulle_destre(self):
         doc = TestFregioCompilato()._pdf(self.CORPO, "piede")
         lati = {lg["lato"] for p in list(doc)[1:] for lg in misura_fregio._linguette(p, "nostro")}

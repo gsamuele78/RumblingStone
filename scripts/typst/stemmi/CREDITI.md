@@ -15,11 +15,11 @@ Lo stemma primario è la targa antica, disegnata nel tema. Questi si scelgono co
 
 I file sono ricolorati (`currentColor`) rispetto agli originali.
 
-## Bandelle in confronto (`--bandella`)
+## Bandelle alternative (`--bandella`)
 
 | File | Opera | Autore | Licenza | Fonte |
 |---|---|---|---|---|
 | bandella-coda.svg | Ribbon | ENTREPRENEUR | CC0 1.0 | https://openclipart.org/detail/235029 |
 | bandella-cartiglio.svg | Elaborate Banner | ivak | CC0 1.0 | https://openclipart.org/detail/28923 |
 
-La bandella «filo» è disegnata nel tema.
+La bandella predefinita, «filo», è disegnata nel tema.

@@ -208,8 +208,9 @@
   // la forma che contiene il numero di pagina col fregio «piede»: la targa antica,
   // o una delle alternative (stemmi/CREDITI.md)
   sigillo: sys.inputs.at("sigillo", default: "antica"),
-  // la forma della bandella in basso: «piatta» (default), «filo», «coda», «cartiglio»
-  bandella: sys.inputs.at("bandella", default: "piatta"),
+  // la forma della bandella in basso: «filo» (default, scelta di Jfs del 22/12),
+  // «piatta», «coda», «cartiglio»
+  bandella: sys.inputs.at("bandella", default: "filo"),
 )
 #let inchiostroLeggi = rgb("#5b3417")
 
@@ -430,7 +431,7 @@
     ]
   ])
 }
-// Le bandelle in confronto (Jfs 22/12, `--input bandella=`): «filo» è disegno
+// La forma della bandella (`--input bandella=`; Jfs 22/12 ha scelto «filo»): «filo» è disegno
 // nostro, con le cuspidi e il filo d'oro della targa antica; «coda» e «cartiglio»
 // vengono da Openclipart, CC0 (stemmi/CREDITI.md). Le code restano in scala, si
 // allunga solo il tratto piano, dove sta la scritta.
@@ -489,7 +490,7 @@
     box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
       #text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#pag]]
   }
-  let larg = page.width - 3.5cm - 30pt - (if VARIANTE.bandella == "piatta" { 0pt } else { 130pt })
+  let larg = page.width - 3.5cm - 30pt - (if VARIANTE.bandella == "piatta" { 0pt } else if VARIANTE.bandella == "filo" { 24pt } else { 130pt })
   // col piè la scritta è più grande (Jfs 22/12: a 7 pt si legge poco)
   let grande = modo in _PIEDE
   let provo(s) = text(font: TITOLI, size: if grande { 9.5pt } else { 7pt },
