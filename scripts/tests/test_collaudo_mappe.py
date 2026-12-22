@@ -305,6 +305,51 @@ class TestPercorsiDifficili(unittest.TestCase):
         self.assertEqual(self._nuovi(righe, ["@deroga percorso/solo-a-nuoto ; boh"]),
                          ["percorso/solo-a-nuoto"])
 
+    def _spessori(self, righe):
+        p = _master(self.tmp, "s.md", righe, ["@north N"])
+        out = self.tmp / "s.json"
+        C.main([str(p), "--json", str(out)])
+        dati = json.loads(out.read_text(encoding="utf-8"))
+        return [r for r in dati["mappe"][0]["rilievi"] if r["codice"].startswith("percorso/")]
+
+    def test_dice_quanto_e_spesso_l_ostacolo_nel_messaggio_e_nel_json(self):
+        muro9 = "🏰" * 9
+        casi = (("percorso/solo-a-nuoto", "🟦"), ("percorso/solo-nel-pericolo", "🔥"),
+                ("percorso/solo-nel-folto", "🌲"))
+        for codice, glifo in casi:
+            for celle, testo in ((1, "almeno 1 quadretto, 1,5 m"), (3, "almeno 3 quadretti, 4,5 m"),
+                                 (4, "almeno 4 quadretti, 6 m")):
+                with self.subTest(codice=codice, celle=celle):
+                    mezzo = "⬜" + glifo * celle + "⬜" * (4 - celle)
+                    [r] = self._spessori([muro9, "🏰🔵" + mezzo + "🔴🏰", muro9])
+                    self.assertEqual(r["codice"], codice)
+                    self.assertIn(": " + testo + ";", r["messaggio"])
+                    self.assertEqual(r["spessore"], {"celle": celle, "metri": celle * 1.5})
+
+    def test_lo_spessore_del_ciglio_conta_le_celle_lungo_il_dirupo(self):
+        [r] = self._spessori(self._stretto("⬜⬜⬜", sotto="🏰🏰🕳🕳🕳🏰🏰"))
+        self.assertEqual(r["codice"], "percorso/solo-sul-ciglio")
+        self.assertEqual(r["spessore"], {"celle": 3, "metri": 4.5})
+
+    def test_lo_spessore_e_quello_della_via_piu_sottile_non_della_piu_corta(self):
+        righe = [self.MURO, "🏰🔵🟦🟦🟦🔴🏰", "🏰⬜🏰🏰🏰⬜🏰", "🏰⬜⬜🟦⬜⬜🏰", self.MURO]
+        [r] = self._spessori(righe)
+        self.assertEqual(r["spessore"]["celle"], 1)
+
+    def test_con_piu_bersagli_vale_il_minimo_e_la_cella_resta_la_prima(self):
+        # ⭐ dietro due celle d'acqua, 🔴 dietro una: la cella e' la prima in ordine di riga
+        righe = [self.MURO, "🏰⭐🟦🟦🔵🏰🏰", "🏰🏰🏰🏰🟦🏰🏰", "🏰🏰🏰🏰🔴🏰🏰", self.MURO]
+        [r] = self._spessori(righe)
+        self.assertEqual(r["cella"], "B02")
+        self.assertEqual(r["spessore"]["celle"], 1)
+
+    def test_gli_altri_rilievi_non_hanno_spessore(self):
+        p = _master(self.tmp, "n.md", self._stretto("⬜🟦⬜"))
+        esito = C.Collaudo(p, 1, C.R.extract_maps(p.read_text(encoding="utf-8"))[0], {}).esegui()
+        altri = [r for r in esito.rilievi if not r["codice"].startswith("percorso/")]
+        self.assertTrue(altri)
+        self.assertFalse(any("spessore" in r for r in altri))
+
     def test_sono_avvisi_di_classe_a_e_non_errori(self):
         for codice in self.CODICI:
             self.assertEqual(C.CLASSE[codice], "A")

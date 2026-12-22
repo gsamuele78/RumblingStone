@@ -272,8 +272,26 @@ class Collaudo:
             k += 1
         return comp
 
+    def _meno_celle(self, perc, partenze, conta) -> dict:
+        """0-1 BFS: per ogni cella raggiunta, il minimo di celle con ``conta(p)``
+        vero in cui bisogna entrare partendo da ``partenze``."""
+        dist = {p: 0 for p in partenze}
+        coda = deque(partenze)
+        while coda:
+            a = coda.popleft()
+            for b in self.vicini(*a, perc):
+                peso = int(conta(b))
+                if b not in dist or dist[a] + peso < dist[b]:
+                    dist[b] = dist[a] + peso
+                    if peso:
+                        coda.append(b)
+                    else:
+                        coda.appendleft(b)
+        return dist
+
     # --- rilievi ---------------------------------------------------------------
-    def rileva(self, codice: str, cella, messaggio: str):
+    def rileva(self, codice: str, cella, messaggio: str, **dati):
+        """``dati``: campi in piu' del rilievo nel JSON, per i codici che li hanno."""
         if codice in TATTICI and not self.tattica:
             return
         motivo = self.d["deroghe"].get(codice)
@@ -283,6 +301,7 @@ class Collaudo:
             "cella": a1(*cella, self.G.righe) if cella else None,
             "messaggio": messaggio,
             "deroga": motivo if derogato else None,
+            **dati,
         })
 
     def esegui(self) -> "Collaudo":
@@ -541,11 +560,13 @@ class Collaudo:
     def _percorsi_difficili(self, perc, comp, base, pg):
         """Cio' che si raggiunge solo nuotando, nel pericolo, nel folto o lungo un dirupo.
 
-        Il collaudo dice se ci si arriva; qui si dice a che prezzo. Si tolgono dal
-        grafo le celle di quel terreno (salvo la cella di partenza dei PG e quella
-        del bersaglio) e si guarda chi resta fuori dalla zona dei PG. Stesso BFS di
-        ``componenti``, stesse regole di movimento: nessun grafo nuovo. Avvisi, mai
-        errori: un fossato o una vasca possono essere voluti, e allora si deroga.
+        Il collaudo dice se ci si arriva; qui si dice a che prezzo. Per ogni terreno
+        si conta il minimo di celle in cui bisogna entrare per arrivare dai PG
+        (salvo le celle di partenza dei PG e dei bersagli): chi ne ha almeno una
+        resta fuori se quel terreno si toglie. Il rilievo porta lo spessore del
+        bersaglio piu' facile da raggiungere. Stesse regole di movimento di
+        ``componenti``: nessun grafo nuovo. Avvisi, mai errori: un fossato o una
+        vasca possono essere voluti, e allora si deroga.
         """
         if not pg:
             return
@@ -567,20 +588,22 @@ class Collaudo:
              "si raggiungono solo camminando sul ciglio di un dirupo"),
         )
         liberi = {(x, y) for x, y, _ in bersagli} | set(pg)
+        partenze = [p for p in pg if p in perc]
         for codice, tolto, dicitura in regole:
-            resto = {p for p in perc if p in liberi or not tolto(p)}
-            if len(resto) == len(perc):
-                continue
-            zona = self.componenti(resto)
-            partenze = {zona[p] for p in pg if p in zona}
-            persi = [(x, y, c) for x, y, c in bersagli if zona.get((x, y)) not in partenze]
+            dist = self._meno_celle(perc, partenze, lambda p: p not in liberi and tolto(p))
+            persi = [(x, y, c) for x, y, c in bersagli if dist[(x, y)]]
             if not persi:
                 continue
             persi.sort(key=lambda t: (t[1], t[0]))
             x, y, _ = persi[0]
             simboli = "".join(sorted({c for _, _, c in persi}))
+            celle = min(dist[(px, py)] for px, py, _ in persi)
+            metri = celle * legenda.METRI_PER_QUADRETTO
+            quadretti = "quadretto" if celle == 1 else "quadretti"
             self.rileva(codice, (x, y),
-                        f"{len(persi)} bersagli ({simboli}) {dicitura}: se e' voluto, @deroga {codice} ; <motivo>")
+                        f"{len(persi)} bersagli ({simboli}) {dicitura}: almeno {celle} {quadretti}, "
+                        f"{f'{metri:g}'.replace('.', ',')} m; se e' voluto, @deroga {codice} ; <motivo>",
+                        spessore={"celle": celle, "metri": metri})
 
     def _taglie(self, perc, base, comp):
         G = self.G
