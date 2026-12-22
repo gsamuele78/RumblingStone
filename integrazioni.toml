@@ -5,8 +5,10 @@
 #
 #   attivo   = true o false. true: il plugin si carica e i suoi comandi entrano nel
 #              registro. false: resta elencato, ma niente codice parte.
+#              Esempio: attivo = true
 #   cartella = dove sta il plugin, relativa alla radice del repo. Solo sotto
 #              plugins/ o plugin-esempio/: un percorso fuori da lì è un errore.
+#              Esempio: cartella = "plugins/immagini"
 #
 # NOME è il «nome» del plugin.toml della cartella. Una chiave che non c'è nello
 # schema (scripts/schemas/integrazioni.schema.json), un tipo sbagliato o una

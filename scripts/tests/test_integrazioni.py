@@ -264,5 +264,30 @@ class TestRiga(unittest.TestCase):
         self.assertEqual(dm.main(["integrazioni"]), 0)
 
 
+class TestCommentiConEsempio(unittest.TestCase):
+    """R-318: ogni chiave di integrazioni.toml ha un commento con un esempio."""
+
+    def test_commenti_il_file_del_repo_spiega_ogni_chiave(self):
+        self.assertEqual(ig.controlla_commenti(ROOT), [])
+        self.assertEqual(ig.chiavi_dello_schema(), ["attivo", "cartella"])
+
+    def test_commenti_una_chiave_senza_esempio_esce_con_il_suo_nome(self):
+        r = _radice()
+        testo = (r / ig.FILE).read_text(encoding="utf-8")
+        self.assertEqual([d["percorso"] for d in ig.controlla_commenti(r)], ["attivo", "cartella"])
+        (r / ig.FILE).write_text("# Esempio: attivo = true\n" + testo, encoding="utf-8")
+        difetti = ig.controlla_commenti(r)
+        self.assertEqual([d["percorso"] for d in difetti], ["cartella"])
+        self.assertIn("«cartella»", difetti[0]["messaggio"])
+
+    def test_commenti_un_esempio_che_non_e_un_assegnamento_non_vale(self):
+        r = _radice()
+        (r / ig.FILE).write_text("# Esempio: attivo\n# Esempio: cartella = \n", encoding="utf-8")
+        self.assertEqual(len(ig.controlla_commenti(r)), 2)
+
+    def test_commenti_da_riga_di_comando_esce_0_e_1(self):
+        self.assertEqual(dm.main(["integrazioni", "--check-commenti"]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

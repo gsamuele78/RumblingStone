@@ -6636,3 +6636,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** la suite non nomina i plugin, quindi uno nuovo entra senza modificarla; l'esempio acceso è in copia temporanea perché nel repo l'elenco ha solo plugin spenti; la scrittura si misura con l'hash del contenuto dalla prima riga, import compreso. La revisione trovò un controllo di scrittura che partiva dopo la prima esecuzione degli hook, un'uguaglianza che confrontava l'elenco con se stesso, «nessun codice eseguito» non provato e directory temporanee non pulite: corretti.
 - **Verifica:** 9 test, tre plugin rotti rilevati, uno nuovo che entra da solo; `-k spento` ne seleziona 3.
 - **Questioni aperte:** la scrittura fuori dalla cartella del plugin e dalla radice non si vede; gli hook girano con argomenti finti e senza limite di tempo; il confronto `scrive` manifest/registro nasce dalla stessa fonte; i comandi dei plugin non si eseguono ancora (R-237); R-317 migra gli strumenti a lotti.
+
+### MS-0541 · 2026-12-22 · R-318, la guida per provare i plugin in locale
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-318
+- **Temi:** plugin guida prova locale limiti integrazioni commenti
+- **Origine:** Jfs, 21/12 07:16: tutto documentato per la prova in locale, con i limiti.
+- **Testo:** `docs/how-to/GUIDA-PLUGIN-DI-DM.md` (accendere, scrivere dall'esempio, provare senza Foundry né rete, leggere `doctor`, sezione «I limiti»); `dm.py integrazioni --check-commenti` esige per ogni chiave dello schema una riga «Esempio: chiave = …» in `integrazioni.toml`.
+- **Decisioni:** la guida sta in `docs/how-to/` (Diátaxis, la cartella che il repo ha) e non in `docs/guide/` come scriveva il piano, che si corregge; la chiave nuova dello schema senza commento fa fallire il controllo, così la spiegazione resta nel file che si modifica. Un lettore a freddo (un agente) ha seguito solo la guida: accendere l'esempio, scrivere un plugin, rompere il manifest; ha trovato la cartella `plugins/` da creare, `capacita` e `dipendenze_esterne` dell'esempio da cambiare e un comando di ricerca senza filtro: corretti.
+- **Verifica:** 5 test sui commenti; il controllo esce 0 sul file del repo; lettura a freddo con esito completo dopo le correzioni.
+- **Questioni aperte:** la lettura a freddo l'ha fatta un agente, non una persona: la prova umana resta a Jfs; il nodo non si chiude da solo finché non c'è.
+

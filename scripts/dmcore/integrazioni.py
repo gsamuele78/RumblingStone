@@ -137,6 +137,32 @@ def controlla(radice: Path = ROOT) -> list[dict]:
     return sorted(difetti, key=lambda x: (x["file"], x["riga"], x["percorso"]))
 
 
+def chiavi_dello_schema() -> list[str]:
+    """Le chiavi di una tabella [plugin.NOME], dallo schema: l'elenco che i commenti devono spiegare."""
+    voce = schema()["properties"]["plugin"]["additionalProperties"]
+    return sorted(voce["properties"])
+
+
+def controlla_commenti(radice: Path = ROOT) -> list[dict]:
+    """Ogni chiave di una tabella [plugin.NOME] ha nel file un commento con un esempio (R-318).
+
+    L'esempio è una riga di commento «Esempio: chiave = valore». Una chiave nuova nello schema senza
+    commento fa uscire il difetto: la spiegazione sta nel file che si modifica, non in una guida
+    che invecchia.
+    """
+    f = Path(radice) / FILE
+    if not f.is_file():
+        return [_difetto(str(f), 1, "", f"manca {FILE} nella radice del repo")]
+    commenti = [r.lstrip()[1:].strip() for r in f.read_text(encoding="utf-8").splitlines() if r.lstrip().startswith("#")]
+    difetti = []
+    for chiave in chiavi_dello_schema():
+        if not any(re.match(rf"Esempio:?\s+{re.escape(chiave)}\s*=\s*\S", c) for c in commenti):
+            difetti.append(_difetto(FILE, 1, chiave,
+                                    f"la chiave «{chiave}» non ha un commento con un esempio "
+                                    f"(una riga «# Esempio: {chiave} = …» sopra le tabelle)"))
+    return difetti
+
+
 def _manifest(cart: Path) -> dict | None:
     import tomllib
     try:
