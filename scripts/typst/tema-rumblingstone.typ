@@ -269,7 +269,7 @@
     let v = valori.at(c, default: 0)
     if v < prec { numero -= v } else { numero += v; prec = v }
   }
-  let tinte = if VARIANTE.fregio in ("piede-a", "piede-b") { _fregio-tinte } else { _fregio-colori }
+  let tinte = if VARIANTE.fregio in ("piede-a", "piede-b", "piede-c") { _fregio-tinte } else { _fregio-colori }
   let colore = if numero == 0 { seppia } else { tinte.at(calc.rem(numero - 1, tinte.len())) }
   (numero: numero, colore: colore, capitolo: riga-capitolo, parti: parti, corrente: corrente,
    sotto: if corrente >= 0 { to-string(parti.at(corrente).body) } else { "" })
@@ -278,7 +278,7 @@
 // solo capitolo e numero di pagina in uno scudo nell'angolo basso esterno.
 // «piede-b»: nastro col capitolo sulle sinistre e la sezione sulle destre, solo
 // il numero sulle aperture di capitolo, linguetta che scende a ogni capitolo.
-#let _PIEDE = ("piede-a", "piede-b")
+#let _PIEDE = ("piede-a", "piede-b", "piede-c")
 // Il contenitore del numero (Jfs 22/12): grande, nella colonna della linguetta,
 // tre forme in prova (`--input sigillo=`). Disegni nostri; dagli AP viene solo
 // l'idea (numero in un sigillo nell'angolo esterno, RHoD; in una targa, Paizo).
@@ -415,13 +415,15 @@
 // Il nastro in basso della linguetta lunga: capitolo e sottocapitolo, col numero
 // di pagina in un badge sul lato esterno (a destra sulle destre, a sinistra sulle
 // sinistre). Sta nel piede della pagina, dove c'era il numero.
-#let nastro-lunga() = context {
+#let nastro-lunga(titolo: "") = context {
   let pag = counter(page).get().first()
   let destra = calc.odd(pag)
   if here().page() == 1 { return align(center)[#text(size: 9pt, fill: seppia)[#text(size: 7pt)[⬦]~#pag~#text(size: 7pt)[⬦]]] }
   let d = _lunga-dati()
   let modo = VARIANTE.fregio
-  let testo = if modo == "piede-a" or (modo == "piede-b" and not destra) { d.capitolo }
+  // «piede-c» (Jfs 22/12): a sinistra il nome del booklet, a destra il capitolo
+  let testo = if modo == "piede-c" { if destra { d.capitolo } else { titolo } }
+              else if modo == "piede-a" or (modo == "piede-b" and not destra) { d.capitolo }
               else if d.sotto != "" { d.sotto } else { d.capitolo }
   // il numero del capitolo è già in testa alla linguetta, e il § è un numero
   // da redazione: nella bandella resta il nome (Jfs 22/12)
@@ -1372,7 +1374,7 @@
     // il nastro in basso sta 10 pt più su del numero centrato di prima: validate_corredo
     // esige 30 pt dal bordo del foglio, e il badge con il suo respiro ne lasciava 29
     footer-descent: if con-fregio and lungo { 18% } else { 30% },
-    footer: if con-fregio and lungo { nastro-lunga() } else { context {
+    footer: if con-fregio and lungo { nastro-lunga(titolo: titolo) } else { context {
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
     } },

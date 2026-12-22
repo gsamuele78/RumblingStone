@@ -1571,7 +1571,7 @@ def main() -> int:
                          "resta leggibile invece di scendere al 71%%")
     ap.add_argument("--sigillo", choices=("sigillo", "scudo", "runa", "antica", "drago"), default=None,
                     help="la forma del numero di pagina nelle prove del piè (piede-a, piede-b)")
-    ap.add_argument("--fregio", choices=("destra", "entrambe", "lunga", "nessuno", "piede-a", "piede-b"), default=None,
+    ap.add_argument("--fregio", choices=("destra", "entrambe", "lunga", "nessuno", "piede-a", "piede-b", "piede-c"), default=None,
                     help="il fregio del margine esterno (ADR-0189): «lunga» (default del tema) la "
                          "linguetta lunga a destra e a sinistra con le parti del capitolo e il "
                          "nastro in basso; «destra» e «entrambe» la linguetta a tre righe (solo "
