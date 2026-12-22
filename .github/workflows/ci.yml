@@ -83,6 +83,12 @@ jobs:
         continue-on-error: true
         run: python scripts/tools_manifest.py --ci
 
+      # R-274, canale unstable (ADR-0099): l'esempio di stato di scena contro il
+      # contratto della sua mappa. Non ferma: i test dello stesso verificatore sì.
+      - name: Stato di scena (stato_scena.py --check) — unstable, non bloccante
+        continue-on-error: true
+        run: python scripts/stato_scena.py --check
+
       - name: Shell scripts lint (shellcheck) — non-blocking
         continue-on-error: true
         run: shellcheck -S warning scripts/*.sh || true
