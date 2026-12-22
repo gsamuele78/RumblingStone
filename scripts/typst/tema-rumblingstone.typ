@@ -225,6 +225,10 @@
 // riesce a stampare (5 mm dal bordo, anche dall'alto): quindi non cambia lo
 // spazio del testo, e la gabbia è la stessa su ogni pagina.
 #let _fregio-colori = (rosso, seppia, rgb("#3b5a3a"), rgb("#2d4a62"), rgb("#55375c"))
+// nelle prove del piè la linguetta sta ferma in alto e il capitolo si riconosce
+// dalla tinta: dodici toni scuri, tutti leggibili col testo avorio (Jfs 22/12)
+#let _fregio-tinte = ("#7d2b1f", "#8a4b12", "#6b5a14", "#3b5a1f", "#1f5a3c", "#14565a",
+                     "#1f4a70", "#2b3478", "#4a2d78", "#6e2568", "#7d1f45", "#4a4a4a").map(h => rgb(h))
 #let _fregio-romano = regex("^([IVXL]+)\s*[·.\-–—]\s*")
 // «lunga» (Jfs 19/12): la linguetta lunga a destra e a sinistra, con il numero
 // del capitolo in un medaglione, il titolo del volume e l'elenco delle parti del
@@ -265,7 +269,8 @@
     let v = valori.at(c, default: 0)
     if v < prec { numero -= v } else { numero += v; prec = v }
   }
-  let colore = if numero == 0 { seppia } else { _fregio-colori.at(calc.rem(numero - 1, _fregio-colori.len())) }
+  let tinte = if VARIANTE.fregio in ("piede-a", "piede-b") { _fregio-tinte } else { _fregio-colori }
+  let colore = if numero == 0 { seppia } else { tinte.at(calc.rem(numero - 1, tinte.len())) }
   (numero: numero, colore: colore, capitolo: riga-capitolo, parti: parti, corrente: corrente,
    sotto: if corrente >= 0 { to-string(parti.at(corrente).body) } else { "" })
 }
@@ -380,11 +385,7 @@
     }
     parole.join(" ") + "…"
   }
-  // variante b: la linguetta scende di un gradino a ogni capitolo (indice a unghia)
-  let dy = if VARIANTE.fregio == "piede-b" {
-    0.5cm + (page.height - H - 1cm - 2.0cm) * calc.rem(calc.max(d.numero - 1, 0), 8) / 7
-  } else { 0.5cm }
-  pdf.artifact(place(top + (if destra { right } else { left }), dx: if destra { -0.5cm } else { 0.5cm }, dy: dy)[
+  pdf.artifact(place(top + (if destra { right } else { left }), dx: if destra { -0.5cm } else { 0.5cm }, dy: 0.5cm)[
     #block(width: W, height: H, fill: d.colore, radius: (bottom-left: 2pt, bottom-right: 2pt), clip: true)[
       #set text(font: TITOLI, fill: avorio, weight: 600, hyphenate: false)
       #align(center + top)[
