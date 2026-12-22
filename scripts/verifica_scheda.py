@@ -1933,6 +1933,10 @@ def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
     esito = GS.atteso(livelli, dv_razziali, voce, dove, tabella, dichiarata=trovata is not None,
                       stessa_taglia=trovata[2] if trovata else None)
     if "perche" in esito:
+        # la variante che il DM ha deciso (riga «Grado di sfida diverso dalla regola: N», DM-canon) vale
+        # anche dove la regola non ha la base: il numero è la decisione, non un conto da rifare
+        if _variante_del_dm(_VARIANTE_GS, s.testo, GS.scritto(ha)):
+            return [], []
         return [], [dict(base, regola="numero.gs", testo=esito["perche"])]
     if esito["min"] <= ha <= esito["max"] or _variante_del_dm(_VARIANTE_GS, s.testo, GS.scritto(ha)):
         return [], []
