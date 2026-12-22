@@ -167,6 +167,18 @@ def attacco_naturale(nome: str, base: dict) -> "dict | None":
 _TAGLIE_SU = ("Medium", "Large", "Huge", "Gargantuan", "Colossal")
 
 
+_TAGLIE_TUTTE = ("Fine", "Diminutive", "Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan", "Colossal")
+
+
+def passi_tra(da: str, a: str) -> "int | None":
+    """Quanti passi di taglia separano `da` da `a` (positivo se `a` è più grande), su tutta la scala
+    dell'SRD da Fine a Colossal. Serve al dado degli attacchi naturali, che segue la taglia in
+    entrambe le direzioni (SRD, *Improving Monsters*). None se una delle due taglie non si legge."""
+    if da not in _TAGLIE_TUTTE or a not in _TAGLIE_TUTTE:
+        return None
+    return _TAGLIE_TUTTE.index(a) - _TAGLIE_TUTTE.index(da)
+
+
 def passo_di_taglia(da: str, a: str, sistema: str = "dnd35") -> "dict | None":
     """Il passo di taglia di una creatura avanzata (SRD, *Improving Monsters*, «Size Increases»).
 

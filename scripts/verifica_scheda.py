@@ -1996,9 +1996,14 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
             if trovata is None and len(blocchi) == 1:
                 trovata = _base_col_modello_di_attacchi(p, testo, sb, sis)
             passo = _passo_dalla_base(trovata, sb, sis)
+            # il dado di un attacco naturale segue la taglia in su e in giù, sulla scala intera
+            passi_dado = None
+            if trovata and "taglia" in trovata[1]:
+                from dmcore import creature_base as CB
+                passi_dado = CB.passi_tra(trovata[1]["taglia"], _taglia_del_blocco(sb) or "")
             scarti, non = D.giudica(att, mod_for, sb.tipo or "", intorno, scudo, sb.ca_dettaglio or "", sis,
-                                    creatura=trovata[:2] if trovata and (trovata[2] or passo) else None,
-                                    passi_dalla_base=passo["passi"] if passo else 0)
+                                    creatura=trovata[:2] if trovata and (trovata[2] or passo or passi_dado is not None) else None,
+                                    passi_dalla_base=passi_dado if passi_dado is not None else (passo["passi"] if passo else 0))
             for x in scarti:
                 viol.append(dict(base, regola=f"numero.{x['campo']}", atteso=x["atteso"], ha=x["scritto"],
                                  testo=f"{x['campo']} {x['scritto']}, la regola dà {x['atteso']} ({x['nota']})"))
