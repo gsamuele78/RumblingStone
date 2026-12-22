@@ -30,10 +30,10 @@ Scopo
              dei suoi attacchi naturali nel conto del danno (capacità
              `creature.base`; ADR-0126, lotto 5). Una scheda di taglia uguale
              alla base si giudica com'è; un passo in su (Medium fino a
-             Colossal) aggiunge l'incremento di armatura naturale delle taglie
-             e scala il dado dell'attacco naturale, anche se la fonte scrive
-             «avanzato». Due passi o più, e un passo in giù, restano non
-             verificabili
+             Colossal) aggiunge l'incremento di armatura naturale delle taglie;
+             per l'armatura naturale due passi o più, e un passo in giù, restano
+             non verificabili. Il dado dell'attacco naturale segue invece la
+             taglia in su e in giù, lungo la catena dei dadi singoli
     grado_di_sfida  il grado di sfida scritto contro livelli di classe (da PG o
              da PNG), eccezioni di razza e creatura base (tabella `[gs]` della
              capacità `creature.costruzione`; ADR-0126, lotto 5)
