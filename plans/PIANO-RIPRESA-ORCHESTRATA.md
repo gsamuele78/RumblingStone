@@ -774,7 +774,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 
 - [ ] **R-316** Il test di contratto di ogni plugin: una suite sola, parametrica sui plugin accesi
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-312, R-313, R-314 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
-  - Chiusura: `scripts/tests/test_contratto_plugin.py` gira su ogni plugin di `integrazioni.toml`: manifest valido, comandi dichiarati nel registro, verificatore con la forma giusta, nessuna scrittura non dichiarata, plugin spento che non lascia comandi nel registro. Un plugin nuovo entra nella suite senza modificarla.  <!-- validate-docs: futuro -->
+  - Chiusura: `scripts/tests/test_contratto_plugin.py` gira su ogni plugin di `integrazioni.toml`: manifest valido, comandi dichiarati nel registro, verificatore con la forma giusta, nessuna scrittura non dichiarata, plugin spento che non lascia comandi nel registro. Un plugin nuovo entra nella suite senza modificarla.
   - Misura: `python3 -m pytest -q scripts/tests/test_contratto_plugin.py` passa.
   - Criteri:
     - [ ] la suite gira su tutti i plugin accesi · `python3 -m pytest -q scripts/tests/test_contratto_plugin.py`
