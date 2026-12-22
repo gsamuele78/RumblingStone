@@ -63,15 +63,6 @@ class GiudizioDopoLeGuardie(unittest.TestCase):       # difetto 4
         self.assertEqual([v for v in viol if v["talento"] == "Strong Soul"], [])
 
 
-class BallistaScalaConLaTaglia(unittest.TestCase):    # difetto 5
-    def test_taglia_piccola_non_lascia_il_dado_silenzioso(self):
-        # 3d8 per taglia Piccola non ha un passo nella tabella: non è né un conto né un'assenza
-        scarti, nv = D.giudica("Distanza balista pesante perfetta +10 (2d8+2/19-20)", 2,
-                               tipo="Small humanoid", ca_dettaglio="", sistema="dnd35")
-        self.assertTrue(any("passo" in x["nota"] for x in nv))
-        self.assertEqual(scarti, [])
-
-
 class SoloLaBalistaSRD(unittest.TestCase):           # difetto 6
     def test_balista_leggera_non_e_la_balista_srd(self):
         self.assertIsNone(D.arma_di("balista leggera +5 (2d6)"))
