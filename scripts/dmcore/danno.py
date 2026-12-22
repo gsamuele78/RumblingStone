@@ -110,10 +110,34 @@ def tabella(sistema: str = "dnd35") -> dict:
             "taglie_re": taglie, "sorgenti": sorgenti}
 
 
+_BALISTA = re.compile(r"\b(?:balista|ballista)\b", re.I)
+
+
 def arma_di(nome: str, sistema: str = "dnd35") -> "dict | None":
     t = tabella(sistema)
     m = t["schema"].search(nome)
-    return t["nomi"][m.group(1).lower()] if m else None
+    if m:
+        return t["nomi"][m.group(1).lower()]
+    # R-322, lotto 5: la balista è la «Ballista» della tabella delle macchine d'assedio (SRD 3.5, Siege Engines),
+    # che non è nella tabella delle armi: 3d8, critico 19-20 (×2), gittata 120 piedi, con la mano del lanciatore
+    if _BALISTA.search(nome):
+        return _balista_d_assedio(sistema)
+    return None
+
+
+def _balista_d_assedio(sistema: str) -> "dict | None":
+    from dmcore import sistemi as S
+    try:
+        tab = S.dati(sistema, "regole.ambienti").get("tabelle", [])
+    except S.ErroreSistemi:
+        return None
+    riga = next((r for t in tab if t.get("nome") == "Siege Engines" for r in t.get("righe", [])
+                 if r and r[0] == "Ballista"), None)
+    if riga is None:
+        return None
+    return {"nome": "Ballista", "nomi": ["ballista", "balista"], "dado": riga[2],
+            "minaccia": 19, "moltiplicatore": 2, "impugnatura": "distanza", "gittata": "120 ft.",
+            "forza_distanza": "nessuna"}
 
 
 _SCUDO = re.compile(r"\bscud[oi]\b|\bshield\b", re.I)
