@@ -6688,3 +6688,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trappola:** `cattura_uscite_tool.py --scrivi` rimette a posto con `git checkout` i file che un tool «di lettura» tocca e, con modifiche non committate nell'albero, cancellava anche quelle: perse a metà lavoro e rifatte. Ora il comando si rifiuta con l'albero sporco. Lo script era inoltre rotto da R-235 (`KeyError: 'content'`): corretto con `a_mcp`.
 - **Questioni aperte:** 23 candidati nel nucleo con rete o eseguibili; lo spegnimento a caldo dei server avviati; hype_homebrew andrà con le stampe e l'editoria.
 
+### MS-0545 · 2026-12-22 · R-317, lotto 2: il plugin «github»
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-317
+- **Temi:** plugin github gh rest milestone rami distribuzione lotto criterio
+- **Origine:** il coordinatore, dopo l'unione del lotto 1 (#1036).
+- **Testo:** `plugins/github` possiede milestone_pr, milestone_pronte, piano_corse, rami_git, release_notes, lavoro_in_corso, distribuzione_dry_run e distribuzione_allinea. Scelti fra i 23 candidati per un servizio in comune letto negli script (chiamate a `gh`, GET della REST di GitHub, repo di distribuzione), e perché nessuno script fuori dal gruppo li importa (distribuzione_allinea importa distribuzione_dry_run, che sta nello stesso plugin).
+- **Decisioni:** restano nel nucleo i tool che i candidati importano da fuori (piano_ripresa è importato da instradamento_agenti, sincronia_giocato da campaign_branch) e quelli senza un servizio in comune: il criterio ha dato 15 candidati, non da spostare a forza.
+- **Misura:** spento il plugin escono 8 voci (208 contro 216); foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su main, `registro --json` 121 contro 131 ms (stessa macchina, rumore alto).
+- **Questioni aperte:** 15 candidati (ambiente, avvia_languagetool, banco_prosa_locale, build_*, bundle_offline, lessico_regole, migliora_prosa, misura_mcp_sdk, misura_resa_appresa, piano_ripresa, prove_skill, riscontro_srd, sincronia_giocato) da raggruppare per servizio nei lotti seguenti.
+
