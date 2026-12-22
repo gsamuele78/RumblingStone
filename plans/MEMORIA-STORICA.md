@@ -6951,3 +6951,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** blocca solo ciò che oggi è a zero (rilievi E, quattro `percorso/*`, errori di qualità); un avviso si promuove con 14 giorni, 10 corse su main, zero falsi allarmi non spiegati, e solo se a zero. Exit 2 per un file passato a mano senza mappe e per una riga di griglia non raccolta.
 - **Misura:** 72 mappe in 1288 file, 0 bloccanti, 107 avvisi; senza seconda via M7C, M7-D, M7-E, GSC-1.
 - **Questioni aperte:** ADR proposta; porte chiuse contate aperte, telo 🎪 contato muro, volo non modellato.
+
+### MS-0565 · 2026-12-22 · R-322, schede non verificabili: lotto 3
+
+- **Data:** 2026-12-22
+- **PR:** #1060
+- **ADR:** —
+- **Nodo:** R-322
+- **Temi:** verifica_scheda non verificabili grado di sfida druido forma selvatica razze fuori fonte
+- **Origine:** lotto 3 di R-322 (Jfs, 22/12: le schede non verificabili non scendono a zero).
+- **Testo:** nuova regola `gs.forma_selvatica` in `scripts/dmcore/gs.py`: con la forma selvatica scritta, almeno un livello da druido e nessun livello di classe da PNG, il grado di sfida è quello dei livelli da PG. Sta dopo il controllo delle razze fuori fonte. Chiude la riga di `druid-bear-ally-cr12.md`, senza toccare la scheda.
+- **Decisioni:** l'SRD non ha una riga sul grado di chi è in forma selvatica; la regola discende da due righe che ci sono: la forma alternativa conserva livelli e privilegi di classe, e il grado di un personaggio viene dai livelli (3.5: livello; PF1e: livello meno 1).
+- **Misura:** `verifica_scheda.py --json Bestiario` su `origin/main` e sul ramo: non verificabili 74 → 73 su 129 schede, violazioni 0 e 0; cambia solo quella riga. Impronta delle creature identica. Il controllo a freddo ha trovato due falsi verdi (classe non druido, razza fuori fonte), corretti con un test visto rosso.
+- **Questioni aperte:** senza fonte restano non verificabili githyanki, orog, Krusk (gigante), gnoll in sella, ogre micelio e Azarr Kul; Lorana e Varis aspettano la scelta del DM.
