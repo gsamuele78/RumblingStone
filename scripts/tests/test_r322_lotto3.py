@@ -34,6 +34,14 @@ class TestForma_selvatica(unittest.TestCase):
         self.assertEqual(r["min"], r["max"])
         self.assertEqual(r["min"], 12)
 
+    def test_senza_livelli_da_druido_o_con_razza_fuori_fonte_non_vale(self):
+        import tomllib
+        tab = tomllib.loads((ROOT / "sistemi/dnd35/dati/gs.toml").read_text(encoding="utf-8"))["gs"]
+        for livelli, dove in (({"fighter": 5}, "Large animal (forma selvatica: lupo), Guerriero 5"),
+                              ({"druid": 6}, "Medium orog (forma selvatica: lupo), Druido 6")):
+            r = G.atteso(livelli, 0, None, dove, tab)
+            self.assertIn("perche", r, dove)
+
     def test_le_razze_senza_regola_restano_non_verificabili(self):
         for p in ("Bestiario/mostri/githyanki-warrior3-cr4.md", "Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md"):
             d = _verifica(p)

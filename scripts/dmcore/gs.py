@@ -168,15 +168,16 @@ def atteso(livelli: "dict[str, int]", dv_razziali: int, base: "dict | None", dov
             return {"perche": "né livelli di classe né creatura base: il grado di sfida non ha un conto"}
         if l_pg and l_png:
             return {"perche": "classi da PG e da PNG insieme: la fonte non scrive come si sommano"}
-        # SRD 3.5, «Druid», Wild Shape: la forma animale non cambia il grado di chi la assume, che è quello
-        # dei suoi livelli da PG (la razza è quella di un PG: nessun dado vita razziale in più)
-        if l_pg and not l_png and re.search(r"forma selvatica\s*:", dove, re.I):
-            g = _gradino(tot, tabella["gradini"])
-            return {"min": g, "max": g, "regola": "gs.forma_selvatica",
-                    "conto": f"{tot} livelli da PG: la forma selvatica non cambia il grado di sfida"}
         fuori = next((n for n in tabella.get("fuori_fonte", []) if re.search(rf"\b{n}\b", dove, re.I)), None)
         if fuori:
             return {"perche": f"«{fuori}»: razza fuori dalla fonte, la sua regola del grado di sfida non è nei dati"}
+        # La forma selvatica del druido non cambia i suoi livelli, quindi nemmeno il grado di chi ha solo livelli
+        # da PG (lettura nostra: l'SRD dà la forma selvatica, non una riga sul grado di sfida). Vale dopo le razze
+        # fuori dalla fonte e solo con livelli da druido.
+        if livelli.get("druid") and not l_png and re.search(r"forma selvatica\s*:", dove, re.I):
+            g = _gradino(tot, tabella["gradini"])
+            return {"min": g, "max": g, "regola": "gs.forma_selvatica",
+                    "conto": f"{tot} livelli da PG: la forma selvatica non cambia il grado di sfida"}
         if not any(re.search(rf"\b{n}\b", dove, re.I) for n in tabella.get("razze_fonte", [])):
             return {"perche": "razza non riconosciuta fra quelle da un dado vita della fonte: il grado di sfida non si ricostruisce"}
         r = razza(dove, tabella)
