@@ -6623,3 +6623,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Limiti dichiarati:** (1) due o più passi e un passo in giù restano non verificabili. (2) Falso rosso possibile: una scheda un passo sopra la base con un bonus extra di CA naturale non dichiarato con `_VARIANTE_NATURALE`. (3) Falso verde minore se un modello cambia la taglia. (4) Mancano le prove per Large→Huge e per Attacco naturale migliorato insieme al dado scalato. (5) La guardia Myconid non si ricalibra: nessun modulo la usa e la fonte è un archivio di sola lettura.
 - **Questioni aperte:** nessuna per Jfs.
 - **Trovato nel repo:** `scripts/dmcore/creature_base.py` · `scripts/dmcore/danno.py` · `scripts/verifica_scheda.py` · `scripts/tests/test_danno_naturale.py` · `scripts/tests/test_creatura_base.py` · `Bestiario/mostri/myconid-guard-cr6.md`
+
+### MS-0540 · 2026-12-22 · R-316, una suite di contratto per ogni plugin
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-316
+- **Temi:** plugin contratto test suite parametrica spento
+- **Origine:** Jfs, 21/12 07:16: tutto documentato e provato «completamente e non parzialmente».
+- **Testo:** `scripts/tests/test_contratto_plugin.py` prova ogni plugin di `integrazioni.toml` più una copia accesa dell'esempio: manifest, comandi nel registro col `scrive` giusto, forma del verificatore, hook che non scrivono, plugin spento senza comandi né codice eseguito.
+- **Decisioni:** la suite non nomina i plugin, quindi uno nuovo entra senza modificarla; l'esempio acceso è in copia temporanea perché nel repo l'elenco ha solo plugin spenti; la scrittura si misura con l'hash del contenuto dalla prima riga, import compreso. La revisione trovò un controllo di scrittura che partiva dopo la prima esecuzione degli hook, un'uguaglianza che confrontava l'elenco con se stesso, «nessun codice eseguito» non provato e directory temporanee non pulite: corretti.
+- **Verifica:** 9 test, tre plugin rotti rilevati, uno nuovo che entra da solo; `-k spento` ne seleziona 3.
+- **Questioni aperte:** la scrittura fuori dalla cartella del plugin e dalla radice non si vede; gli hook girano con argomenti finti e senza limite di tempo; il confronto `scrive` manifest/registro nasce dalla stessa fonte; i comandi dei plugin non si eseguono ancora (R-237); R-317 migra gli strumenti a lotti.
