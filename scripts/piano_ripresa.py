@@ -31,8 +31,8 @@ Il registro è un **DAG a due livelli** (ADR-0161, regola 8). Ogni punto ha
 `Dip:` sono gli archi fra punti: possono attraversare i rami, mai chiudersi in
 un ciclo. Un punto `x` vale solo con `Visto: #PR o SHA · data · chi` (la prova).
 Lo stato di una ondata si calcola dai figli; non si scrive. Un thread entra nel
-piano col campo `Thread:` di un punto: `--thread FILE.json` (elenco dei titoli
-dei thread) rifiuta i thread non agganciati; `--thread-fonti FILE.json` (con `--check`: uscita della
+piano col campo `Thread:` di un punto: `--thread FILE` (il `thread.tsv` di R-140,
+o un elenco JSON dei titoli) rifiuta i thread non agganciati; `--thread-fonti FILE.json` (con `--check`: uscita della
 sveglia o {titolo: fonte}) conta come agganciato un thread col nodo nel corpo di una PR aperta o nella coda.
 
     python3 scripts/piano_ripresa.py --mermaid      # il grafo, da incollare nella documentazione
@@ -109,8 +109,8 @@ Il seguito di R-139 (tre pezzi; solo l'hook, e solo in modalità «soglia», scr
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
-`--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile
-o che non sia una lista di stringhe esce 2.
+`--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile,
+un TSV senza righe di dati o un JSON che non sia una lista di stringhe esce 2.
 
 Exit: 0 registro integro (anche con punti aperti: è una misura) · 1 registro
 rotto sotto `--check` · 2 errore d'uso (file mancante, o `--colloca-modo completo` senza librerie e modelli). Stdlib;
@@ -340,23 +340,24 @@ STATI_THREAD_CHIUSI = {"done", "resolved", "risolto", "chiuso"}
 
 
 def leggi_thread(testo, nome=""):
-    """I titoli dei thread aperti, da un elenco JSON o dal thread.tsv di R-140.
+    """I titoli dei thread aperti: da un `.tsv` (titolo, stato, ultimo movimento), altrimenti da un elenco JSON.
 
-    Il TSV ha le colonne titolo, stato, ultimo movimento (intestazione
-    facoltativa); le righe con uno stato chiuso si scartano, perché il criterio
-    chiede un nodo per ogni thread *aperto*.
+    Nel TSV l'intestazione è facoltativa e le righe con uno stato chiuso si
+    scartano, perché R-140 chiede un nodo per ogni thread *aperto*. Un TSV senza
+    righe di dati, o con una riga senza stato, alza ValueError: un export
+    troncato non deve sembrare «nessun thread senza nodo».
     """
-    if not str(nome).endswith(".tsv") and testo.lstrip().startswith(("[", "{")):
+    if not str(nome).endswith(".tsv"):
         return json.loads(testo)
-    titoli = []
-    for riga in testo.splitlines():
-        colonne = [c.strip() for c in riga.split("\t")]
-        if not colonne[0] or colonne[0].lower() == "titolo":
-            continue
-        if len(colonne) > 1 and colonne[1].lower() in STATI_THREAD_CHIUSI:
-            continue
-        titoli.append(colonne[0])
-    return titoli
+    righe = [[c.strip() for c in r.split("\t")] for r in testo.removeprefix("\ufeff").splitlines() if r.strip()]
+    if righe and [c.lower() for c in righe[0][:2]] == ["titolo", "stato"]:
+        righe = righe[1:]
+    if not righe:
+        raise ValueError("il TSV non ha righe di dati")
+    for r in righe:
+        if len(r) < 2 or not r[0] or not r[1]:
+            raise ValueError(f"riga TSV senza titolo o stato: {' '.join(r)[:80]!r}")
+    return [r[0] for r in righe if r[1].lower() not in STATI_THREAD_CHIUSI]
 
 
 def fonti_thread(dati) -> dict[str, str] | None:

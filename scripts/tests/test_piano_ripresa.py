@@ -346,6 +346,35 @@ class Grafo(unittest.TestCase):
             f.write("Un thread già chiuso\tdone\t2026-12-01T10:00:00Z\n")
         self.assertEqual(esegui(dag(), "--check", "--thread", f.name).returncode, 0)
 
+    def _esito_thread(self, nome, contenuto):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / nome
+            f.write_text(contenuto, encoding="utf-8")
+            r = esegui(dag(), "--check", "--thread", str(f))
+        self.assertNotIn("Traceback", r.stderr)
+        return r
+
+    def test_thread_tsv_senza_righe_di_dati_esce_2(self):
+        # un export troncato non deve passare per «nessun thread senza nodo»
+        for testo in ("", " \n\n", "titolo\tstato\tultimo movimento\n"):
+            with self.subTest(testo=testo):
+                self.assertEqual(self._esito_thread("t.tsv", testo).returncode, 2)
+
+    def test_thread_tsv_senza_tabulazioni_esce_2(self):
+        r = self._esito_thread("t.tsv", "Un thread   working   2026-12-20\n")
+        self.assertEqual(r.returncode, 2)
+
+    def test_thread_tsv_con_bom_e_thread_di_nome_titolo(self):
+        r = self._esito_thread("t.tsv", "\ufefftitolo\tstato\nTitolo\tworking\n")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("«Titolo»", r.stdout + r.stderr)
+        self.assertNotIn("«\ufefftitolo»", r.stdout + r.stderr)
+
+    def test_thread_json_non_valido_esce_2_come_prima(self):
+        for testo in ("", "null", '"abc"', "123", "[rotto", "testo libero"):
+            with self.subTest(testo=testo):
+                self.assertEqual(self._esito_thread("t.json", testo).returncode, 2)
+
     def test_thread_non_elenco_di_stringhe_esce_2(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
             json.dump([{"titolo": "a"}], f)
