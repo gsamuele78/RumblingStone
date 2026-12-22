@@ -124,52 +124,56 @@
 <circle cx="508" cy="292" r="10.1" fill="url(#g_d62828)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="285" cy="351" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="270" y="334" width="28" height="28"/>
-<circle cx="313.2" cy="350" r="10.1" fill="#1d160d" opacity="0.3"/>
-<circle cx="312" cy="348" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
-<circle cx="341.2" cy="350" r="10.1" fill="#1d160d" opacity="0.3"/>
-<circle cx="340" cy="348" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="649" cy="351" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="634" y="334" width="28" height="28"/>
+<circle cx="677.2" cy="350" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="676" cy="348" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
+<circle cx="705.2" cy="350" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="704" cy="348" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="173" cy="379" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_barrel" x="158" y="362" width="28" height="28"/>
 <ellipse cx="285" cy="379" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="270" y="362" width="28" height="28"/>
-<circle cx="313.2" cy="378" r="10.1" fill="#1d160d" opacity="0.3"/>
-<circle cx="312" cy="376" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
-<circle cx="341.2" cy="378" r="10.1" fill="#1d160d" opacity="0.3"/>
-<circle cx="340" cy="376" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="453" cy="379" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_table" x="438" y="362" width="28" height="28"/>
 <ellipse cx="481" cy="379" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_table" x="466" y="362" width="28" height="28"/>
 <ellipse cx="649" cy="379" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="634" y="362" width="28" height="28"/>
+<circle cx="677.2" cy="378" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="676" cy="376" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
+<circle cx="705.2" cy="378" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="704" cy="376" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="817" cy="379" rx="4.5" ry="9" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_door" x="802" y="362" width="28" height="28" transform="rotate(90 816 376)"/>
 <ellipse cx="173" cy="407" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_barrel" x="158" y="390" width="28" height="28"/>
 <ellipse cx="285" cy="407" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="270" y="390" width="28" height="28"/>
-<circle cx="313.2" cy="406" r="10.1" fill="#1d160d" opacity="0.3"/>
-<circle cx="312" cy="404" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
-<circle cx="341.2" cy="406" r="10.1" fill="#1d160d" opacity="0.3"/>
-<circle cx="340" cy="404" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="453" cy="407" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_table" x="438" y="390" width="28" height="28"/>
 <ellipse cx="481" cy="407" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_table" x="466" y="390" width="28" height="28"/>
 <ellipse cx="649" cy="407" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="634" y="390" width="28" height="28"/>
+<circle cx="677.2" cy="406" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="676" cy="404" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
+<circle cx="705.2" cy="406" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="704" cy="404" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="817" cy="407" rx="4.5" ry="9" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_door" x="802" y="390" width="28" height="28" transform="rotate(90 816 404)"/>
 <ellipse cx="285" cy="435" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="270" y="418" width="28" height="28"/>
-<circle cx="313.2" cy="434" r="10.1" fill="#1d160d" opacity="0.3"/>
-<circle cx="312" cy="432" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
-<circle cx="341.2" cy="434" r="10.1" fill="#1d160d" opacity="0.3"/>
-<circle cx="340" cy="432" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="649" cy="435" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="634" y="418" width="28" height="28"/>
+<circle cx="677.2" cy="434" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="676" cy="432" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
+<circle cx="705.2" cy="434" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="704" cy="432" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
+<circle cx="677.2" cy="462" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="676" cy="460" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
+<circle cx="705.2" cy="462" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="704" cy="460" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="201" cy="547" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_anvil" x="186" y="530" width="28" height="28"/>
 <ellipse cx="313" cy="547" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
@@ -200,8 +204,8 @@
 <path d="M872 404L620 404L452 264L452 124" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
 <path d="M872 404L620 404L452 264L452 124" fill="none" stroke="#1d6fd8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M452 124L455.5 130.06L448.5 130.06Z" fill="#1d6fd8"/>
-<circle cx="349" cy="395" r="8.5" fill="#7a1f1f" stroke="#fbf1dc" stroke-width="1.4"/>
-<text x="349" y="398.6" font-size="10" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">1</text>
+<circle cx="713" cy="395" r="8.5" fill="#7a1f1f" stroke="#fbf1dc" stroke-width="1.4"/>
+<text x="713" y="398.6" font-size="10" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">1</text>
 <circle cx="461" cy="283" r="8.5" fill="#7a1f1f" stroke="#fbf1dc" stroke-width="1.4"/>
 <text x="461" y="286.6" font-size="10" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">2</text>
 </g>

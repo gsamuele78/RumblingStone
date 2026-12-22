@@ -19,11 +19,11 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD
 07 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔴 🔴 🔴 🔴 🔴 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰
 08 🏰 🏰 🏰 🏰 ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ 🟪 🔴 🔴 🔴 🔴 🔴 ⬜ 🟪 ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ 🏰 🏰 🏰 🏰
 09 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰
-10 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰
-11 🏰 🏰 🏰 ⬜ 🛢 ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ 🪑 🪑 ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ 🚪 ⬜ ⬜
-12 🏰 🏰 🏰 ⬜ 🛢 ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ 🪑 🪑 ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ 🚪 ⬜ ⬜
-13 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰
-14 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰
+10 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ 🏰 🏰 🏰
+11 🏰 🏰 🏰 ⬜ 🛢 ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ 🪑 🪑 ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ 🚪 ⬜ ⬜
+12 🏰 🏰 🏰 ⬜ 🛢 ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ 🪑 🪑 ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ 🚪 ⬜ ⬜
+13 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ 🏰 🏰 🏰
+14 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ 🏰 🏰 🏰
 15 🏰 🏰 🏰 🏰 ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ 🟪 ⬜ ⬜ ⬜ 🏰 🏰 🏰 🏰
 16 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰
 17 🏰 🏰 🏰 ⬜ ⬜ ⚒ ⬜ ⬜ ⬜ ⚒ ⬜ ⬜ ⬜ ⚒ ⬜ ⬜ ⬜ ⚒ ⬜ ⬜ ⬜ ⚒ ⬜ ⬜ ⬜ ⚒ ⬜ 🏰 🏰 🏰
@@ -36,7 +36,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD
 @north N
 @tipo tattica interni
 @collega O02 ; M7-E-gallerie-1372.md AA22
-@mark 1 ; K12 ; Retroguardia: gli ultimi a scendere al Cuore
+@mark 1 ; X12 ; Retroguardia: gli ultimi a scendere al Cuore
 @mark 2 ; O8 ; Orchi dalla scala delle gallerie, meno gli uccisi dalle rune (GS 2)
 @path Ritirata verso il Cuore della Montagna ; O2 O7 Y11 AD11 ; #2c8c3c
 @path Riconquista: dal Cuore verso le gallerie ; AD12 U12 O7 O2 ; #1d6fd8
@@ -48,7 +48,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD
 |---|---|---|
 | ⚒ Forge spente | F4 | nessuna luce: senza lampade la sala è al buio; nani e orchi vedono fino a 18 m con la scurovisione `[SRD: Darkvision]` |
 | 🟪 Pilastri | H8 | copertura totale per chi ci sta dietro; sono otto, in H, L, S e W, righe 08 e 15 |
-| 🧱 Muro di scudi della retroguardia | I10 | copertura bassa, +4 CA; un secondo muretto è in V10–V13 |
+| 🧱 Muretto della retroguardia | V10 | copertura bassa, +4 CA; un secondo muretto è in I10–I13 |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
@@ -56,12 +56,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD
 
 | Fazione | Unità | Token | Q.tà | GS/EL | Area (coord.) |
 |---|---|---|---|---|---|
-| Hammerfist | Retroguardia: gli ultimi a scendere al Cuore | 🔵 | 12 | — | J10–K13 |
+| Hammerfist | Retroguardia: gli ultimi a scendere al Cuore | 🔵 | 10 | — | W10–X14 |
 | Orda | Orchi dalla scala delle gallerie, meno gli uccisi dalle rune | 🔴 | 30 | GS 2 | M7–Q8 |
 
-- **Disposizione iniziale**: gli orchi sono in M7–Q8, sotto la scala delle gallerie (O02). È la stessa truppa che insegue la colonna nella M7-E, e la stessa che dal round 4 della Scena 8 è all'incrocio: trenta, scheda A.9 di `ARC08-DEF-2`, meno quelli uccisi dalle rune `[CANONE — DM 2026-12-22]`. Ci sono solo se nella fase 3 della Scena 7 nessuno ha tenuto la bocca del tunnel. La colonna esce a est, da AD11–AD12, passate le porte di AB11–AB12, verso il ponte sospeso (3Y). La retroguardia è in J10–K13, accanto al muro di scudi di I10–I13, a 4,5 m dal primo orco `[INFERRED — Chi sono i dodici della retroguardia, e si contano nei novanta?; base: l'unità ne dichiara dodici, la griglia le dà otto quadretti; ARC08-DEF-2, Scena 7, conosce solo «dieci lasciati alla retroguardia» fra gli esiti]`.
-- **Round 1-2**: gli orchi più vicini si buttano sulla retroguardia, gli altri corrono verso l'uscita di AD11–AD12, dietro alla colonna, che raggiungono solo all'incrocio `[INFERRED — Gli orchi si dividono così?; base: la H3-1 dice che puntano il nucleo e i portatori; fra loro e la porta la griglia non mette nessuno]`.
-- **Round 3+**: la sala è larga e si combatte in campo aperto, al contrario delle gallerie. I pilastri (H08, L08, S08, W08 e i quattro della riga 15) danno copertura totale, i muretti di I10–I13 e V10–V13 +4 CA. Il secondo muretto è sulla strada della porta: chi vuole fermare gli orchi si mette lì.
+- **Disposizione iniziale**: gli orchi sono in M7–Q8, sotto la scala delle gallerie (O02). È la stessa truppa che insegue la colonna nella M7-E, e la stessa che dal round 4 della Scena 8 è all'incrocio: trenta, scheda A.9 di `ARC08-DEF-2`, meno quelli uccisi dalle rune `[CANONE — DM 2026-12-22]`. Ci sono solo se nella fase 3 della Scena 7 nessuno ha tenuto la bocca del tunnel. La colonna esce a est, da AD11–AD12, passate le porte di AB11–AB12, verso il ponte sospeso (3Y). La retroguardia è di dieci nani, contati nei novanta: è in W10–X14, dietro al muretto di V10–V13, davanti alla porta `[CANONE — DM 2026-12-22]`. Il primo orco è a 10,5 m. Chi di loro cade si toglie dai novanta, come gli altri caduti della ritirata.
+- **Round 1-2**: la retroguardia è sulla strada dell'uscita, e gli orchi le vanno addosso. Il muretto non chiude la sala: chi non trova posto lo aggira, da nord o da sud, e corre verso AD11–AD12 dietro alla colonna, che raggiunge solo all'incrocio `[INFERRED — Gli orchi aggirano la retroguardia?; base: la H3-1 dice che puntano il nucleo e i portatori; ai lati del muretto la sala è libera]`.
+- **Round 3+**: la sala è larga e si combatte in campo aperto, al contrario delle gallerie. I pilastri (H08, L08, S08, W08 e i quattro della riga 15) danno copertura totale, i muretti di I10–I13 e V10–V13 +4 CA. Quello di V10–V13 è sulla strada della porta: chi vuole fermare gli orchi si mette lì, con la retroguardia.
 - **Morale**: gli orchi non si arrendono e non si ritirano, come nella M7-E. La retroguardia tiene finché l'ultimo della colonna è uscito, poi scende al Cuore `[INFERRED — Quando si sgancia la retroguardia?; base: il nome dell'unità, «gli ultimi a scendere al Cuore»]`.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
