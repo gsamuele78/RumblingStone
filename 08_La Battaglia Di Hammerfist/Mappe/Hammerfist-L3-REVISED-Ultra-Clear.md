@@ -102,6 +102,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @path Evacuazione nani → tunnel dietro la statua (NORD) ; AJ10 AI5 AI4 ; #2c8c3c
 @zone A4-F11 ; Bastione Nord B1, +120 m
 @zone BO4-BT11 ; B2, +120 m
+@zone F9-F9 ; Scala chiusa nella roccia al bastione B1: 20 m, 6 round (3 col doppio movimento)
+@zone BO9-BO9 ; Scala chiusa nella roccia al bastione B2: 20 m, 6 round (3 col doppio movimento)
 @zone AJ5-AK6 ; Statua del Re Antenato
 @zone AL4-AO4 ; Porta dell'atrio
 @zone AQ4-AR4 ; torre nord del 372, con le campane
@@ -182,6 +184,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Fianchi ⛰ 🪨 | A-C e BS-BT / 12-36 | rocce e ghiaione come nella 2A; fuori dalla cinta non si sale |
 | Nucleo del 372 🪨 | Y-AV / 04-23 | nel nucleo restano il muro nord e le tracce degli altri (macerie, terreno difficile) |
 | Bastioni nord B1, B2 🔳 | A-F e BO-BT / 04-11 | +120 m, 20 m sopra il cortile; una balista ciascuno (🎯 B10 e BS10, come nella 2A); B2 è la torre di espansione del 1372 (la torre nord del 372 è inglobata nel muro nord del nucleo, AQ04); i balestrieri rimasti coprono la ritirata e scendono per ultimi |
+| Scale dei bastioni nord 🪜 | F09 e BO09 | l'imbocco di una scala chiusa nella roccia, circa 36 m di gradini per 20 m di quota: un nano sale o scende in **6 round**, **3** col doppio movimento (niente corsa); dentro non si è sotto tiro `[CANONE — DM 2026-12-22, card «salita ai bastioni nord»]` |
 | Scale della scarpa 🪜 | O-AH e AM-BF / 26-27 | 3 m di larghezza; **pendio ripido: metà velocità** (3 quadretti con un movimento, 6 con doppio movimento; niente corsa); chi cade dal lato aperto fa un volo fino a 20 m (1d6 ogni 3 m di caduta, SRD: fino a 6d6 dal punto più alto) |
 | Scarpa 🏰 | P-BE / 28 | parete di 20 m: si scala solo con corde (Scalare CD 25) |
 | Pozze d'acido 💀 | Q10, AM14, Y19, BA17 | 1d6 acido/round; evaporano in ~10 min |

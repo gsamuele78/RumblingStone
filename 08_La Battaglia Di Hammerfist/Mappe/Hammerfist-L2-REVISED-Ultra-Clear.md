@@ -35,7 +35,7 @@ spazio di manovra, mai la porta o il muro. Le decisioni del DM sono in
 | Cinta (ovest, est, sud) | spessa 6 m: merlatura 1,5 m + camminamento 4,5 m; alta 12 m | 4 q: AA-AD, CM-CP, righe 70-73 | 2 righe (01-02) |
 | Torre Ovest, Torre Est | 9 × 9 m, alte 20 m; 2 baliste e 10 balestrieri ciascuna | AA-AF e CK-CP, righe 68-73 | N-P e AS-AU |
 | Bastioni sud G1, G2 | 15 × 12 m (80 q), 15 m sul cortile esterno; 40 nani + 2 baliste ciascuno | AW-BF e BK-BT, righe 66-73 | Y-AC e AF-AJ |
-| Bastioni nord B1, B2 | 12 × 12 m (64 q), terrazza a +120 m (20 m sopra il cortile interno), sporgono 6 m dalla cinta contro la roccia; 30 nani + 1 balista. B2 è la torre di espansione del 1372: la torre nord del 372 è inglobata nel muro nord del nucleo (BO21, campane in BP21) | W-AD e CM-CT, righe 21-28 | — |
+| Bastioni nord B1, B2 | 12 × 12 m (64 q), terrazza a +120 m (20 m sopra il cortile interno), sporgono 6 m dalla cinta contro la roccia; 30 nani + 1 balista. Ci si sale da una scala chiusa nella roccia (🪜 AD26 e CM26, circa 36 m di gradini): 6 round, 3 col doppio movimento `[CANONE — DM 2026-12-22, card «salita ai bastioni nord»]`. B2 è la torre di espansione del 1372: la torre nord del 372 è inglobata nel muro nord del nucleo (BO21, campane in BP21) | W-AD e CM-CT, righe 21-28 | — |
 | Cancello principale | luce 6 m, alto 8 m, **200 pf**; androne profondo 4,5 m | BG-BJ riga 73 (androne 70-72) | AD-AE riga 02 |
 | Piattaforma sopra il cancello | 15 m sul cortile esterno (615 m s.l.m.), fra i bastioni G1 e G2: il posto del Re il Giorno 3 | BG-BJ, sopra l'androne | — |
 | Fossato | largo 6 m, profondo 3 m, al piede del muro | W-CT, righe 74-77 | L-AW, righe 03-04 |
@@ -217,6 +217,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone BG41-BJ42 ; PORTA INTERNA: la porta del 372 con la targa; luce 6 m, muro 3 m, in cima alla scarpa di 20 m (cortile interno a +100), 90 pf
 @zone W21-AD28 ; Bastione Nord B1: 12 × 12 m, terrazza a +120 m, 30 nani + 1 balista
 @zone CM21-CT28 ; Bastione Nord B2: 12 × 12 m, terrazza a +120 m (la torre di espansione del 1372), 30 nani + 1 balista
+@zone AD26-AD26 ; Scala chiusa nella roccia al bastione B1: 20 m, 6 round (3 col doppio movimento)
+@zone CM26-CM26 ; Scala chiusa nella roccia al bastione B2: 20 m, 6 round (3 col doppio movimento)
 @zone AW66-BF73 ; Bastione Sud G1 (Porta Ovest): 40 nani + 2 baliste
 @zone BK66-BT73 ; Bastione Sud G2: 40 nani + 2 baliste
 @zone BG73-BJ73 ; CANCELLO PRINCIPALE: luce 6 m, alto 8 m, 200 pf; soglia a +80 m sulla piana (600 m s.l.m.)
