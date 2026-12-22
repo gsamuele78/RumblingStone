@@ -28,7 +28,12 @@ Scopo
     creatura_base  dadi vita razziali e armatura naturale della creatura base
              che la fonte della scheda dichiara («SRD *Ogre* + …»), e il dado
              dei suoi attacchi naturali nel conto del danno (capacità
-             `creature.base`; ADR-0126, lotto 5)
+             `creature.base`; ADR-0126, lotto 5). Una scheda di taglia uguale
+             alla base si giudica com'è; un passo in su (Medium fino a
+             Colossal) aggiunge l'incremento di armatura naturale delle taglie
+             e scala il dado dell'attacco naturale, anche se la fonte scrive
+             «avanzato». Due passi o più, e un passo in giù, restano non
+             verificabili
     grado_di_sfida  il grado di sfida scritto contro livelli di classe (da PG o
              da PNG), eccezioni di razza e creatura base (tabella `[gs]` della
              capacità `creature.costruzione`; ADR-0126, lotto 5)
@@ -1468,6 +1473,14 @@ def _variante_del_dm(schema: "re.Pattern", testo: str, numero: str) -> bool:
 _NATURALE_SCRITTA = re.compile(r"([+-]?\d+)\s*(?:naturale|natural|nat\b)", re.I)
 
 
+def _passo_dalla_base(trovata, sb, sistema: str) -> "dict | None":
+    """Il passo di taglia (SRD, *Improving Monsters*) fra la creatura base e la scheda, se la tabella lo dà."""
+    from dmcore import creature_base as CB
+    if not trovata or trovata[2] or "taglia" not in trovata[1]:
+        return None
+    return CB.passo_di_taglia(trovata[1]["taglia"], _taglia_del_blocco(sb) or "", sistema)
+
+
 def _taglia_del_blocco(sb) -> "str | None":
     """La taglia del blocco col nome dell'SRD («Large»), dalla riga della taglia o dal tipo."""
     dove = (sb.taglia or "").lower() + " " + (sb.tipo or "").lower()
@@ -1625,33 +1638,41 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
     for b in blocchi:
         sb = b["sb"]
         trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis)
+        solo_ca = False
+        if trovata is None and len(blocchi) == 1:
+            # una scheda avanzata («avanzato a 8 DV e taglia Grande») non dichiara la base nella fonte, ma
+            # la nomina il titolo: vale solo per il passo di taglia, dove i dadi vita non sono quelli della base
+            dal_titolo = _base_del_blocco(testo, sb, True, sis, dal_titolo=True)
+            if dal_titolo and not dal_titolo[2] and _passo_dalla_base(dal_titolo, sb, sis):
+                trovata, solo_ca = dal_titolo, True
         if trovata is None:
             continue
         nome, voce, stessa = trovata
         if "dv" not in voce:
             continue               # un drago vero: dalla taglia vengono solo gli attacchi
         base = {"file": VT_rel(p), "riga": b["riga"], "verifica": "creatura_base", "fonte": "srd"}
-        # dadi vita razziali: «4d8» dell'ogre deve stare nei dadi scritti
-        dadi = " ".join(x for x in (sb.pf_dado or "", sb.tipo or "") if x)
-        scritti = re.findall(r"(\d+)d(\d+)", dadi)
-        if scritti and voce.get("drago") and not any(n == str(voce["dv"]) for n, _ in scritti):
-            # un drago vero cresce di dadi vita dentro la sua età (riga «Advancement»): non è un errore
-            nv.append(dict(base, regola="numero.dv.razziali",
-                           testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)} contro i {voce['dv']}d12 di "
-                                 f"{nome}: avanzato per dadi vita o di un'altra categoria d'età"))
-        elif scritti and isinstance(voce["dv"], int):
-            fonte = _FONTE_SCHEDA.search(testo) if len(blocchi) == 1 else None
-            av = _AVANZAMENTO_DICHIARATO.search(fonte.group(1)) if fonte else None
-            if av and int(av.group(1)) > voce["dv"] and (av.group(1), str(voce["dado"])) in scritti:
-                pass  # la fonte dichiara l'avanzamento («avanzamento a 8 DV») e i dadi scritti sono quelli
-            elif (str(voce["dv"]), str(voce["dado"])) not in scritti:
-                viol.append(dict(base, regola="numero.dv.razziali", atteso=f"{voce['dv']}d{voce['dado']}",
-                                 ha="+".join(f"{n}d{f}" for n, f in scritti),
-                                 testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)}: la creatura base "
-                                       f"{nome} porta {voce['dv']}d{voce['dado']} razziali"))
-        elif not scritti:
-            nv.append(dict(base, regola="numero.dv.razziali",
-                           testo=f"la scheda non scrive i dadi vita: i {voce['dv']}d{voce['dado']} di {nome} non si riscontrano"))
+        if not solo_ca:
+            # dadi vita razziali: «4d8» dell'ogre deve stare nei dadi scritti
+            dadi = " ".join(x for x in (sb.pf_dado or "", sb.tipo or "") if x)
+            scritti = re.findall(r"(\d+)d(\d+)", dadi)
+            if scritti and voce.get("drago") and not any(n == str(voce["dv"]) for n, _ in scritti):
+                # un drago vero cresce di dadi vita dentro la sua età (riga «Advancement»): non è un errore
+                nv.append(dict(base, regola="numero.dv.razziali",
+                               testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)} contro i {voce['dv']}d12 di "
+                                     f"{nome}: avanzato per dadi vita o di un'altra categoria d'età"))
+            elif scritti and isinstance(voce["dv"], int):
+                fonte = _FONTE_SCHEDA.search(testo) if len(blocchi) == 1 else None
+                av = _AVANZAMENTO_DICHIARATO.search(fonte.group(1)) if fonte else None
+                if av and int(av.group(1)) > voce["dv"] and (av.group(1), str(voce["dado"])) in scritti:
+                    pass  # la fonte dichiara l'avanzamento («avanzamento a 8 DV») e i dadi scritti sono quelli
+                elif (str(voce["dv"]), str(voce["dado"])) not in scritti:
+                    viol.append(dict(base, regola="numero.dv.razziali", atteso=f"{voce['dv']}d{voce['dado']}",
+                                     ha="+".join(f"{n}d{f}" for n, f in scritti),
+                                     testo=f"dadi vita {'+'.join(f'{n}d{f}' for n, f in scritti)}: la creatura base "
+                                           f"{nome} porta {voce['dv']}d{voce['dado']} razziali"))
+            elif not scritti:
+                nv.append(dict(base, regola="numero.dv.razziali",
+                               testo=f"la scheda non scrive i dadi vita: i {voce['dv']}d{voce['dado']} di {nome} non si riscontrano"))
         # armatura naturale: la base, se la taglia è la stessa
         if col_modello:
             continue               # l'armatura naturale l'ha giudicata il modello
@@ -1675,6 +1696,14 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
                 viol.append(dict(base, regola="numero.CA.naturale", atteso=voce["naturale"], ha=ha,
                                  testo=f"armatura naturale {ha:+d}: la creatura base {nome} ha {voce['naturale']:+d} "
                                        f"(un bonus in più va dichiarato con la sua sorgente)"))
+        elif nat and (passo := _passo_dalla_base(trovata, sb, sis)):
+            atteso = voce["naturale"] + passo["naturale"]
+            ha = int(nat.group(1))
+            if ha != atteso and not _variante_del_dm(_VARIANTE_NATURALE, testo, f"{ha:+d}"):
+                viol.append(dict(base, regola="numero.CA.naturale", atteso=atteso, ha=ha,
+                                 testo=f"armatura naturale {ha:+d}: la creatura base {nome} ha {voce['naturale']:+d}, "
+                                       f"più {passo['naturale']:+d} per la taglia {_taglia_del_blocco(sb)} "
+                                       f"(SRD, Improving Monsters): {atteso:+d}"))
         elif nat and not stessa:
             nv.append(dict(base, regola="numero.CA.naturale",
                            testo=f"taglia diversa da quella di {nome} ({voce['taglia']}): l'armatura naturale non si riscontra"))
@@ -1966,8 +1995,10 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
                 trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis, dal_titolo=True)
             if trovata is None and len(blocchi) == 1:
                 trovata = _base_col_modello_di_attacchi(p, testo, sb, sis)
+            passo = _passo_dalla_base(trovata, sb, sis)
             scarti, non = D.giudica(att, mod_for, sb.tipo or "", intorno, scudo, sb.ca_dettaglio or "", sis,
-                                    creatura=trovata[:2] if trovata and trovata[2] else None)
+                                    creatura=trovata[:2] if trovata and (trovata[2] or passo) else None,
+                                    passi_dalla_base=passo["passi"] if passo else 0)
             for x in scarti:
                 viol.append(dict(base, regola=f"numero.{x['campo']}", atteso=x["atteso"], ha=x["scritto"],
                                  testo=f"{x['campo']} {x['scritto']}, la regola dà {x['atteso']} ({x['nota']})"))

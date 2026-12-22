@@ -16,7 +16,7 @@ import re
 
 from dmcore import sistemi as S
 
-__all__ = ["tabella", "creatura", "dichiarata", "drago", "attacco_naturale"]
+__all__ = ["tabella", "creatura", "dichiarata", "drago", "attacco_naturale", "passo_di_taglia"]
 
 #: dopo queste parole la fonte nomina la creatura: «SRD», «MM», «MM p.33», «Monster Manual»
 _PRIMA = r"(?:\bsrd(?:\s+3\.5)?|\bmm(?:\s+i)?|\bmonster manual(?:\s+i)?)(?:\s+p\.?\s*\d+)?\s*[:,]?\s*(?:\(\s*)?(?:base\s+)?[*_]{0,2}"
@@ -161,3 +161,23 @@ def attacco_naturale(nome: str, base: dict) -> "dict | None":
         if re.search(schema, nome, re.I):
             return next((dict(attacchi[k], nome=k) for k in chiavi if k in attacchi), None)
     return None
+
+
+#: le taglie dell'SRD dalla più grande di Media in su, nell'ordine di *Improving Monsters*
+_TAGLIE_SU = ("Medium", "Large", "Huge", "Gargantuan", "Colossal")
+
+
+def passo_di_taglia(da: str, a: str, sistema: str = "dnd35") -> "dict | None":
+    """Il passo di taglia di una creatura avanzata (SRD, *Improving Monsters*, «Size Increases»).
+
+    Vale solo per **un** passo in su da Media in poi, che è dove la tabella dà l'armatura naturale:
+    `{"naturale": +2}` per Media → Grande, +3 per Grande → Enorme, e così via (la differenza fra le
+    armature naturali tipiche della taglia, `creature.costruzione`). Per ogni altro caso None: il
+    giudizio resta al DM."""
+    if da not in _TAGLIE_SU or a not in _TAGLIE_SU or _TAGLIE_SU.index(a) != _TAGLIE_SU.index(da) + 1:
+        return None
+    try:
+        taglie = S.dati(sistema, "creature.costruzione")["taglie"]
+        return {"naturale": taglie[a.lower()]["armatura_naturale"] - taglie[da.lower()]["armatura_naturale"], "passi": 1}
+    except (S.ErroreSistemi, KeyError):
+        return None
