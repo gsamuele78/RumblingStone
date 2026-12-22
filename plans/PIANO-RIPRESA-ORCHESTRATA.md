@@ -2363,6 +2363,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le pagine con le tabelle · `non verificabile: la rilettura sta a Jfs`
 
+- [ ] **R-335** I booklet hanno il piè di pagina scelto da Jfs: targa col numero, filo d'oro, booklet a sinistra e capitolo a destra, una tinta per capitolo
+  - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: R-345 · Dal: 2026-12-22 · Fonte: scelte di Jfs del 22/12 sulle prove (variante C, targa antica, bandella col filo d'oro) · Budget: 10 · Milestone: v1.5.0
+  - Chiusura: `fregio=piede` è il default del tema (ADR-0197): linguetta solo sulle destre, numero nella colonna del fregio, una tinta per capitolo su linguetta, bandella e targa; `misura_stampa` esige il piè (`pagine_senza_pie`, tetto 0).
+  - Misura: sui 22 manifest il piè c'è dalla pagina 2, tranne le carte da tavolo e le schede PG del Drappo, che hanno un modello proprio; contrasto del testo sulla tinta almeno 7,09:1. In bianco e nero le tinte non si distinguono.
+  - Criteri:
+    - [ ] il numero sta nella targa e il piè si riconosce · `python3 -m pytest -q scripts/tests/test_misura_fregio.py`
+    - [ ] nessun booklet senza piè o sopra i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [ ] Jfs rivede le pagine stampate · `non verificabile: la rilettura sta a Jfs`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.
