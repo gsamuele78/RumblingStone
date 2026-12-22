@@ -727,8 +727,8 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
   di Fauci di Palude). Cielo aperto.
 - **Quota** `[CANONE — DM 2026-10-22]`: il cortile e la porta stanno a **+100 m** sulla
   piana dell'orda, la torre nord a +120 (M7-A, «Le quote»). Dal camminamento
-  sud si guarda giù: la spianata degli arieti 20 m più in basso, nuda, e oltre
-  il ciglio la piana, 100 m sotto, con le tende fino all'orizzonte.
+  sud si guarda giù: la spianata degli arieti 30,5 m più in basso, nuda, e oltre
+  il ciglio la piana, circa 110 m sotto, con le tende fino all'orizzonte.
 - **Terreno & altitudini**: **zona aerea** ☁️ (righe 01-02, quota; il drago vi resta:
   serve **volo o gittata**); **camminamento sul colmo +10,5 m** 🏰 (arcieri nani, copertura e
   altezza; il colmo ovest è interrotto dalla fucina in B05-B06, il cui muro fa da secondo quadretto); **macerie** 🪨 (copertura +4 CA) al suolo; **impronta d'atterraggio** ⚔

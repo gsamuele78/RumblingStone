@@ -563,7 +563,7 @@ stringe. Dal muro sud, invece, che sta sul ciglio del gradone, chi cade fuori
 arriva sulla spianata, 30,5 m più in basso (10d6). Il duello sulla spianata, se il tavolo ha sabotato gli
 arieti, non usa M7-B: basta un campo aperto, con le mura 30,5 m più in alto e
 la rampa della porta che sale a nord. Il cortile del duello è a +100 m: dal
-camminamento sud si vedono la spianata, 20 m sotto, e la piana, 100 m sotto.
+camminamento sud si vedono la spianata, 30,5 m sotto, e la piana, circa 110 m sotto.
 
 ---
 
@@ -724,7 +724,7 @@ Il read-aloud apre la **Scena 10**, ed è quello su cui si chiude la prima delle
 sessioni del viaggio.
 
 **Terreno (callout):** camminamento in cima alle mura (+10,5 m,
-largo 3 m, con scale e rampe dal cortile); brecce dove gli
+largo 3 m, con scale e rampe dal cortile: su M7-B in Q04-Q05 a nord e J16-J17 a sud); brecce dove gli
 arieti mordono; scale d'assedio (Forza per rovesciarle); il cortile interno
 dove, alla fine, Skullcrusher cala. Vedi M7-B (arena del duello).
 
@@ -4086,7 +4086,7 @@ caricano il fianco dell'orda mentre il primo ariete arriva (Scena 5).
 > **Che fate?**
 
 **Dove sale l'assalto**. Dal camminamento la
-piana si vede tutta, 100 m sotto. Il primo ariete sale dalla spianata alla
+piana si vede tutta, circa 110 m sotto. Il primo ariete sale dalla spianata alla
 porta per la rampa del fronte sud; le scale arrivano sul tratto est, dove il
 fianco della montagna tocca il piede delle mura, ed è lì che sta Hrodgar
  (M7-A, «La rampa della porta»).
@@ -4393,7 +4393,7 @@ tattiche qui sotto valgono per tutti e due; dove i numeri cambiano, il primo
 dal campo).
 M7-B non serve: si gioca sulla spianata davanti alla porta, aperta e senza
 copertura, con le carcasse degli arieti come unico riparo. I nani sono sulle
-mura, a 18 m e 30,5 m più in alto (i 20 m del gradone e i 10,5 delle mura), e
+mura, a 18 m in piano e 30,5 m più in alto (i 20 m del gradone e i 10,5 delle mura), e
 le balestre tirano da lì. La fucina, la cisterna e le campane
 della tabella del cortile qui sotto non ci sono; le corde sì, quelle degli arieti
 rovesciati, con la stessa prova.
