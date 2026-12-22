@@ -8596,7 +8596,8 @@
       "stdlib_only": false,
       "external_bins": [],
       "external_deps": [
-        "pyyaml"
+        "pyyaml",
+        "jsonschema"
       ],
       "args": [
         {
@@ -8623,7 +8624,7 @@
           "path": "skills/**/*.md",
           "kind": "markdown",
           "required": true,
-          "schema": null
+          "schema": "scripts/schemas/skill_frontmatter.schema.json"
         }
       ],
       "outputs": [
