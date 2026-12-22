@@ -293,8 +293,8 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Criteri:
     - [ ] il confronto è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/lockfile.md`
 
-- [ ] **R-307** `skills-ref validate` come controllo in più sulle skill, non bloccante
-  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+- [x] **R-307** `skills-ref validate` come controllo in più sulle skill, non bloccante
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 30 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community · Visto: #1053 · 5e0f11f3 · 2026-12-22 · Jfs
   - Chiusura: il validatore di riferimento della specifica Agent Skills gira sulle 18 skill accanto a `validate_skills.py`, con l'elenco delle differenze fra i due e la specifica (letta il 21/12) è il metro: campi `name`, `description`, `compatibility` e cartelle ammesse.
   - Misura: `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`: il file esiste ed è letto da Jfs.
   - Stato 2026-12-22: la verifica a schema di `validate_skills.py` è un avviso finché `jsonschema` è in testing (ADR-0195, decisione del coordinatore per ADR-0099). Promozione non prima del 2027-01-04; mancano i 14 giorni e i 10 run su `main`, il conto dei falsi allarmi (zero non spiegati), la misura che la piattaforma non peggiora e l'ok del DM. Il passaggio: se i criteri valgono, la verifica diventa bloccante e la parte doppia (il blocco su `description` e simili) si toglie. Scarto aperto da ADR-0099: `tools_manifest.py --check` è già bloccante e dipende da `jsonschema`.
