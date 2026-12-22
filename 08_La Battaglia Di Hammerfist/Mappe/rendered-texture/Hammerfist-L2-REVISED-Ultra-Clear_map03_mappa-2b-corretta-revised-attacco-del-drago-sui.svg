@@ -616,9 +616,9 @@
 <text x="37" y="769.0" font-size="10" text-anchor="end" fill="#7a6a50">25</text>
 <text x="37" y="797.0" font-size="10" text-anchor="end" fill="#7a6a50">26</text>
 <rect x="186" y="556" width="84" height="84" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="190" y="569" font-size="10.5" font-weight="bold" fill="#2c2313">Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena</text>
+<text x="190" y="569" font-size="10.5" font-weight="bold" fill="#2c2313">Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione</text>
 <rect x="942" y="556" width="84" height="84" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="946" y="569" font-size="10.5" font-weight="bold" fill="#2c2313">Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena</text>
+<text x="946" y="569" font-size="10.5" font-weight="bold" fill="#2c2313">Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione</text>
 <rect x="158" y="472" width="112" height="84" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="162" y="485" font-size="10.5" font-weight="bold" fill="#2c2313">Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m</text>
 <rect x="970" y="472" width="112" height="84" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
@@ -713,9 +713,9 @@
 <path d="M64 1040L59.67 1042.5L59.67 1037.5Z" fill="#2c8c3c"/>
 <text x="70" y="1044" font-size="11" fill="#3b2e1e">Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord): T19 → N17 → M14 → M1</text>
 <rect x="46" y="1048" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="1059" font-size="11" fill="#3b2e1e">F18–H20 — Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena</text>
+<text x="68" y="1059" font-size="11" fill="#3b2e1e">F18–H20 — Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione</text>
 <rect x="46" y="1063" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="1074" font-size="11" fill="#3b2e1e">AG18–AI20 — Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena</text>
+<text x="68" y="1074" font-size="11" fill="#3b2e1e">AG18–AI20 — Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione</text>
 <rect x="46" y="1078" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
 <text x="68" y="1089" font-size="11" fill="#3b2e1e">E15–H17 — Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m</text>
 <rect x="46" y="1093" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>

@@ -214,8 +214,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 17 ; BX57 ; Riserva del cortile esterno: 2 unità di balestrieri e 1 di veterani; il DM la manda dove si apre la breccia (GS 3-4)
 @path Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel) ; BH54 AM48 AM44 BH44 BH42 BH31 BG25 BG22 BG21 ; #2c8c3c
 @path Approccio Mano Rossa (da SUD) ; BH80 BH75 ; #d62828
-@zone AT70-AV72 ; Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena
-@zone BU70-BW72 ; Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena
+@zone AT70-AV72 ; Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
+@zone BU70-BW72 ; Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
 @zone AB72-AB72 ; Scala a chiocciola interna della Torre Ovest: da +80 a +100 m, 36 m di gradini, 6 round in discesa (3 col doppio movimento), 12 in salita
 @zone CO72-CO72 ; Scala a chiocciola interna della Torre Est: da +80 a +100 m, 36 m di gradini, 6 round in discesa (3 col doppio movimento), 12 in salita
 @zone AE44-AE54 ; Rampa della cinta ovest: da +80 a +92 m, rampa di 16,5 m
@@ -791,8 +791,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
 @path Picchiata di Fauci (60→30 m di quota, round prec.), da sud ; AI26 T24 ; #1d6fd8
 @path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 M14 M1 ; #2c8c3c
-@zone F18-H20 ; Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena
-@zone AG18-AI20 ; Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena
+@zone F18-H20 ; Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
+@zone AG18-AI20 ; Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena, varco nei merli del bastione
 @zone E15-H17 ; Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m
 @zone AH15-AK17 ; Rampa piegata della cinta sud, est: da +80 a +92 m, rampa di 16,5 m
 @zone I14-R21 ; Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m

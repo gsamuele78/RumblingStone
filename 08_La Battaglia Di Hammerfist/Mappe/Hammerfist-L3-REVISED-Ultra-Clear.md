@@ -66,8 +66,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 26 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
 27 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🪨 🪨
 28 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🪨 🪨
-29 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
-30 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
+29 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🪜 🏰 🏰 🏰 🧱 🟩 🟩
+30 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🪜 🏰 🏰 🏰 🧱 🟩 🟩
 31 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩
 32 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩
 33 🪨 🪨 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩
@@ -158,7 +158,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 **200 ORCHI 🔴 (cortile esterno, scale e coda):**
 - **Colonna OVEST, ~40 orchi:** la testa è già sulla rampa, nella casella **W27** (colonna W, riga 27), **a 12 quadretti dal pianerottolo** (AI-AL). 18 orchi sulla rampa, da O26 a W27 (colonne O-W, righe 26-27); gli altri 22 ai piedi della scala, H-R righe 29-30. Le caselle di rampa X-AH sono vuote davanti alla testa: è il tratto che la colonna percorre nel round 1 e nel round 2.
-- **Colonna EST, ~40 orchi:** gemella. Testa nella casella **AX27**, a 12 quadretti dal pianerottolo (AL è l'ultima colonna del pianerottolo). 18 orchi sulla rampa, da AX26 a BF27; 22 ai piedi, BD-BN righe 29-30.
+- **Colonna EST, ~40 orchi:** gemella. Testa nella casella **AX27**, a 12 quadretti dal pianerottolo (AL è l'ultima colonna del pianerottolo). 18 orchi sulla rampa, da AX26 a BF27; 22 ai piedi, BC-BM righe 29-30.
 - **Coda, ~120 orchi:** nel cortile esterno sotto la scarpa, ~60 per lato (O31-X36 e AX31-BG36). Salgono dietro le due colonne: la porta si apre al round 4, passano prima gli ~80 di testa e poi la coda, **dal round 7 al round 12 della scena** `[INFERRED — domanda al DM: il «dal round 4, ~120 dalla Porta Interna» della Scena 7 è l'inizio del flusso? base: c'è una sola via, le due scale, e sulla griglia la coda non è al varco al round 4]`.
 - **Velocità sulla scala:** i gradini sono rotti dall'assedio (terreno difficile): metà velocità. Un movimento = 3 quadretti, doppio movimento = 6 quadretti per round; niente corsa. Testa → pianerottolo = 12 quadretti = **due round di doppio movimento: pianerottolo al round 2**.
 - **Porta:** la Porta Interna (AI-AL 24-25, 90 pf) è chiusa fino al **round 4**. Dal pianerottolo (AI-AL 26-27, 8 caselle) gli orchi **dal round 2 battono sulla porta**, che cade al round 4.
