@@ -221,6 +221,7 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
 - `maps render|validate`: per il *contenuto* delle mappe caricare
   `rumblingstone-mapmaking` (questa skill copre solo l'invocazione).
 - `skills build|sync`: rebuild dei mirror per-agente (generati, gitignored).
+- `api [--porta N] [--allow-write] [--check]`: l'API REST locale sopra l'esecutore, su 127.0.0.1 con token e in sola lettura per difetto; `--check` verifica il contratto OpenAPI (R-237). Riferimento in `docs/reference/RIFERIMENTO-API-LOCALE.md`.
 - Guida per accendere, scrivere e provare un plugin in locale: `docs/how-to/GUIDA-PLUGIN-DI-DM.md` (R-318); `integrazioni --check-commenti` controlla che ogni chiave di `integrazioni.toml` abbia un commento con un esempio.
 - Il test di contratto dei plugin: `python3 -m pytest -q scripts/tests/test_contratto_plugin.py` (R-316), una suite sola su ogni plugin di `integrazioni.toml`; riferimento nella sezione «Il test di contratto» di `docs/reference/RIFERIMENTO-PLUGIN-DM.md`.
 - `doctor [--ci] [--json] [--plugin NOME]`: diagnosi ambiente e, in coda, i controlli `dm_verifica` di ogni plugin acceso (R-313; il doctor esegue il codice dei plugin). Esce 1 se un plugin ha un errore. Primo comando se qualcosa non va.

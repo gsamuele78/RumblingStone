@@ -31,6 +31,7 @@ from pathlib import Path
 #: Sottocomando di `dm.py` → (scrive?, perché). Aggiornare qui quando ne nasce uno:
 #: `dm.py registro --check` boccia un comando che manca e una voce che non esiste.
 SCRIVE_COMANDI: dict[str, tuple[bool, str]] = {
+    "api": (False, "serve in sola lettura; --allow-write è rifiutato in sola lettura da dm.py"),
     "ambiente": (True, "installa e ripristina l'ambiente di sviluppo"),
     "asset": (True, "costruisce asset e texture nel repo"),
     "bestiario": (True, "estrae, deriva e rigenera schede del Bestiario"),

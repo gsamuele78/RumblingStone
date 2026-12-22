@@ -67,6 +67,64 @@ def registro_di_catalogo(catalogo: dict[str, dict]) -> reg.Registro:
     return r
 
 
+def _risposta(descrizione: str) -> dict[str, Any]:
+    return {"description": descrizione, "content": {"application/json": {"schema": {
+        "type": "object", "properties": {"errore": {"type": "string"}}, "required": ["errore"]}}}}
+
+
+#: Risposte comuni dell'API (R-237), dichiarate una volta in `components.responses`.
+RISPOSTE_COMUNI: dict[str, dict[str, Any]] = {
+    "NonAutorizzato": _risposta("Manca il token, o non è valido (Authorization: Bearer)."),
+    "Vietato": _risposta("Il tool scrive e il server è in sola lettura (S-5), o l'Host non è ammesso."),
+    "NonTrovato": _risposta("Rotta o tool sconosciuto."),
+    "NonElaborabile": _risposta("Gli argomenti non rispettano lo schema del tool (S-3, S-4)."),
+    "Accettato": {
+        "description": "Con `Prefer: respond-async` (RFC 7240): il lavoro è avviato; `Location` dice dove "
+                       "interrogarlo (`/v1/lavori/{id}`).",
+        "headers": {"Location": {"schema": {"type": "string"}}},
+        "content": {"application/json": {"schema": {"type": "object", "properties": {
+            "id": {"type": "string"}, "tool": {"type": "string"}, "stato": {"type": "string"}}}}}},
+}
+
+PARAMETRI_COMUNI: dict[str, dict[str, Any]] = {
+    "Prefer": {"name": "Prefer", "in": "header", "required": False,
+               "schema": {"type": "string", "enum": ["respond-async"]},
+               "description": "`respond-async` (RFC 7240): risponde 202 e si interroga il lavoro."},
+}
+
+
+def _rif(nome: str) -> dict[str, str]:
+    return {"$ref": f"#/components/responses/{nome}"}
+
+
+#: Le rotte fisse dell'API oltre a una per tool: metodo → operazione, per percorso (R-237).
+PERCORSI_FISSI: dict[str, dict[str, Any]] = {
+    "/v1/salute": {"get": {
+        "operationId": "salute", "summary": "Stato del server: versione, sola lettura, numero dei tool.",
+        "tags": ["api"], "responses": {"200": {"description": "Il server risponde.", "content": {
+            "application/json": {"schema": {"type": "object", "properties": {
+                "versione": {"type": "integer"}, "sola_lettura": {"type": "boolean"},
+                "tool": {"type": "integer"}}, "required": ["versione", "sola_lettura", "tool"]}}}},
+            "401": _rif("NonAutorizzato"), "403": _rif("Vietato")}}},
+    "/v1/tool": {"get": {
+        "operationId": "elenco_tool", "summary": "I tool esposti, con lo schema d'ingresso di ciascuno.",
+        "tags": ["api"], "responses": {"200": {"description": "L'elenco (stesso formato di `tools/list` di MCP).",
+                                                "content": {"application/json": {"schema": {"type": "object"}}}},
+                                       "401": _rif("NonAutorizzato"), "403": _rif("Vietato")}}},
+    "/v1/lavori/{id}": {"get": {
+        "operationId": "lavoro", "summary": "Lo stato di un lavoro avviato con `Prefer: respond-async`.",
+        "tags": ["api"],
+        "parameters": [{"name": "id", "in": "path", "required": True, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "`stato` è `in_corso` o `finito`; la busta c'è solo a lavoro finito.",
+                              "content": {"application/json": {"schema": {"type": "object", "properties": {
+                                  "id": {"type": "string"}, "tool": {"type": "string"},
+                                  "stato": {"type": "string", "enum": ["in_corso", "finito"]},
+                                  "busta": {"type": ["object", "null"]}},
+                                  "required": ["id", "tool", "stato", "busta"]}}}},
+                      "401": _rif("NonAutorizzato"), "403": _rif("Vietato"), "404": _rif("NonTrovato")}}},
+}
+
+
 def openapi(r: reg.Registro) -> dict[str, Any]:
     """Il contratto OpenAPI 3.1 dell'API REST: una rotta POST per voce esponibile."""
     paths: dict[str, Any] = {}
@@ -74,14 +132,16 @@ def openapi(r: reg.Registro) -> dict[str, Any]:
         n = nome_mcp(v)
         if f"/v1/tool/{n}" in paths:
             raise reg.VoceNonValida(f"due voci con lo stesso nome MCP «{n}»: «{v['chiave']}» e un'altra")
-        risposte: dict[str, Any] = {"200": {
-            "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`.",
-            "content": {"application/json": {"schema": v["schema_uscita"]}}}}
-        if v["scrive"]:
-            risposte["403"] = {"description": "Il comando scrive e il server è avviato in sola lettura (S-5)."}
+        risposte: dict[str, Any] = {
+            "200": {"description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`.",
+                    "content": {"application/json": {"schema": v["schema_uscita"]}}},
+            "202": _rif("Accettato"),
+            "401": _rif("NonAutorizzato"), "403": _rif("Vietato"),
+            "404": _rif("NonTrovato"), "422": _rif("NonElaborabile")}
         paths[f"/v1/tool/{n}"] = {"post": {
             "operationId": n, "summary": v.get("riassunto") or v["chiave"], "tags": [v["plugin"]],
             "x-scrive": v["scrive"],
+            "parameters": [{"$ref": "#/components/parameters/Prefer"}],
             "requestBody": {"required": True,
                             "content": {"application/json": {"schema": v["schema_ingresso"]}}},
             "responses": risposte}}
@@ -89,8 +149,12 @@ def openapi(r: reg.Registro) -> dict[str, Any]:
             "info": {"title": "dm.py: API locale del motore del DM",
                      "version": str(reg.VERSIONE_REGISTRO),
                      "description": "Generata dal registro dei comandi (R-315): non si scrive a mano. "
-                                    "Il server che la serve è R-237."},
-            "paths": dict(sorted(paths.items()))}
+                                    "Il server che la serve è `scripts/api_rotte.py` (R-237), solo su 127.0.0.1 e con token."},
+            "security": [{"bearer": []}],
+            "components": {"securitySchemes": {"bearer": {"type": "http", "scheme": "bearer"}},
+                           "responses": RISPOSTE_COMUNI,
+                           "parameters": PARAMETRI_COMUNI},
+            "paths": dict(sorted({**PERCORSI_FISSI, **paths}.items()))}
 
 
 def openapi_testo(r: reg.Registro) -> str:
@@ -133,7 +197,7 @@ def controlla(r: reg.Registro, ap: argparse.ArgumentParser, file_openapi: Path =
         elif file_openapi.read_text(encoding="utf-8") != atteso:
             errori.append(f"{_nome(file_openapi)} non coincide col registro: "
                           "`dm.py registro --emit-openapi` lo rigenera")
-        rotte = {p.rsplit("/", 1)[1] for p in openapi(r)["paths"]}
+        rotte = {p.rsplit("/", 1)[1] for p in openapi(r)["paths"] if p.startswith("/v1/tool/")}
         if rotte != set(nomi):
             errori.append("le rotte REST e i tool MCP non sono le stesse voci")
     except reg.VoceNonValida:

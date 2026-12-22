@@ -21,6 +21,7 @@ DICHIARATI_FALSI = sorted(k.removeprefix("dm ") for k, v in
                           if v["tipo"] == "comando" and v["scrive"] is False)
 #: gli argomenti con cui la prova lancia ogni comando che dichiara di non scrivere
 ARGOMENTI_DI_PROVA = {
+    "api": ["api", "--check"],
     "doctor": ["doctor", "--ci"],
     "plugin": ["plugin", "--check", "plugin-esempio"],
     "regola": ["regola"],
