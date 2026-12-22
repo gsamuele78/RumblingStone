@@ -6697,3 +6697,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Temi:** sdk mcp avvio soglia tetto misura
 - **Origine:** Jfs, 22/12: «va bene 1.5s max».
 - **Testo:** La soglia di 3 volte il server a mano, fissata prima di misurare, è fallita (16 volte: 0,6 s contro 0,04 s). Dopo la misura è stata sostituita da un tetto assoluto di 1,5 s fino a `initialize`, dichiarato nell'aggiornamento del 22/12 di ADR-0192. Il tetto è del test: il server con SDK si usa appena risponde, senza attese.
+
+### MS-0546 · 2026-12-22 · R-331, i percorsi difficili nel collaudo delle mappe
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0194
+- **Nodo:** R-331
+- **Temi:** mappe collaudo percorso nuoto pericolo folto dirupo deroga grafo
+- **Origine:** Jfs, 22/12, thread «Verificare il pathfinding nelle mappe»: i percorsi devono essere praticabili per giocatori, PNG, mostri e armate; in un secondo messaggio, che un attacco possa costruire passaggi temporanei.
+- **Testo:** `collaudo_mappe.py` ha quattro avvisi di classe A (`percorso/solo-a-nuoto`, `percorso/solo-nel-pericolo`, `percorso/solo-nel-folto`, `percorso/solo-sul-ciglio`). Ognuno toglie dal grafo un terreno letto dalla legenda (`swim`, `hazard` `major` o `lethal`, `move_cost` da 4, cella accanto a un vuoto con `hazard` `fall`) e conta i bersagli che i PG non raggiungono più. Valgono anche per le mappe strategiche.
+- **Decisioni:** nessuna libreria di grafi per il lotto A, perché basta la BFS del collaudo; `scipy.sparse.csgraph`, già in `requirements-dev.txt`, per il lotto B se i costi entrano nel grafo (62 ms contro 134 ms di NetworkX per costruire il grafo 120×80 sintetico, 4,8 ms contro 50 ms per sorgente); NetworkX solo per punti di articolazione e taglio minimo. Il rapporto proponeva i codici `raggiungibile/solo-...`: tenuti `percorso/` per non confonderli con gli errori E. Il numero ADR-0194 non è prenotato in `plans/adr-prenotati.json`.
+- **Misura:** corpus di 104 mappe, contro main: errori E da 4 a 4, avvisi da 87 a 94 (3 a nuoto, 2 nel pericolo, 2 nel folto, 0 sul ciglio), voto medio di `qualita_mappe` da 96,404 a 96,337; sette mappe a meno un punto e ancora «buone» (M7-E-gallerie-1372 A16, Hammerfist-L2 mappa 2A AC73, Foresta in Fiamme P1B X09, GSC-2 e QM-2 E18, GSC-5 e QM-5 Q14); 11 test nuovi, 83 verdi nei quattro file mappe.
+- **Questioni aperte:** se le sette mappe siano difetti o scelte volute (il fossato di Hammerfist e la vasca del Santuario di Sale sembrano volute, non verificato); l'avviso sul ciglio non scatta su nessuna mappa vera; il lotto B, le opere d'assedio temporanee come costo nel grafo (richiesta di Jfs del 22/12), è un nodo separato e parte dopo una misura; larghezza dei passaggi per le armate e quota per cella restano senza controllo.

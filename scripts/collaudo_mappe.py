@@ -85,6 +85,10 @@ CLASSE.update({
     "posa/asse-ambiguo": "A",
     "posa/verso-contro-muri": "A",
     "m1/copertura": "A",
+    "percorso/solo-a-nuoto": "A",
+    "percorso/solo-nel-pericolo": "A",
+    "percorso/solo-nel-folto": "A",
+    "percorso/solo-sul-ciglio": "A",
     "m2/vuoto": "A",
     "m4/esposizione": "A",
     "tipo/mancante": "A",
@@ -94,6 +98,11 @@ TATTICI = {"nord/mancante", "posa/nel-muro", "posa/recinto", "posa/sul-pavimento
            "raggiungibile/unita", "raggiungibile/obiettivo", "zone/separate",
            "ingombro/grande", "m1/copertura", "m2/vuoto", "m4/esposizione"}
 OBIETTIVI = {"⭐", "🎯", "💎", "🏺", "🧰"}
+# Terreno che si attraversa ma che una creatura o un'armata non prende per strada
+# (lotto A di R-331): nuoto, pericolo grave, folto (move_cost >= 4 della legenda),
+# ciglio di un dirupo. Dati letti dalla legenda funzionale, nessun simbolo qui.
+COSTO_FOLTO = 4
+GRAVITA_GRAVI = ("major", "lethal")
 INGOMBRO = {"grande": 2, "enorme": 3}
 FUORI = "FUORI"
 MOTIVO_MINIMO = 15
@@ -176,6 +185,28 @@ class Griglia:
         for y in range(self.H):
             for x in range(len(self.celle[y])):
                 yield x, y, self.celle[y][x]
+
+
+def nuoto(c) -> bool:
+    return c not in (None, FUORI) and bool(F.get(c, {}).get("swim"))
+
+
+def pericolo_grave(c) -> bool:
+    if c in (None, FUORI):
+        return False
+    return ((F.get(c, {}).get("hazard") or {}).get("severity")) in GRAVITA_GRAVI
+
+
+def folto(c) -> bool:
+    return c not in (None, FUORI) and F.get(c, {}).get("move_cost", 1) >= COSTO_FOLTO
+
+
+def dirupo(c) -> bool:
+    """Un vuoto in cui si cade: blocca il passo e la legenda lo dice una caduta."""
+    if c in (None, FUORI):
+        return False
+    f = F.get(c, {})
+    return bool(f.get("blocks_movement")) and ((f.get("hazard") or {}).get("kind")) == "fall"
 
 
 def porta(c) -> bool:
@@ -338,6 +369,7 @@ class Collaudo:
             else:
                 self.rileva("raggiungibile/obiettivo", (x, y),
                             f"{len(celle)} obiettivi ({simboli}) che non si raggiungono dalla zona dei PG")
+        self._percorsi_difficili(perc, comp, base, pg)
         self._taglie(perc, base, comp)
 
         # metriche dell'audit (solo mappe >= 12x12)
@@ -505,6 +537,50 @@ class Collaudo:
                 x, y = celle[0]
                 self.rileva("posa/recinto", (x, y),
                             "una zona chiusa da sbarre non ha porta ne' grata: cella murata?")
+
+    def _percorsi_difficili(self, perc, comp, base, pg):
+        """Cio' che si raggiunge solo nuotando, nel pericolo, nel folto o lungo un dirupo.
+
+        Il collaudo dice se ci si arriva; qui si dice a che prezzo. Si tolgono dal
+        grafo le celle di quel terreno (salvo la cella di partenza dei PG e quella
+        del bersaglio) e si guarda chi resta fuori dalla zona dei PG. Stesso BFS di
+        ``componenti``, stesse regole di movimento: nessun grafo nuovo. Avvisi, mai
+        errori: un fossato o una vasca possono essere voluti, e allora si deroga.
+        """
+        if not pg:
+            return
+        G = self.G
+        bersagli = [(x, y, c) for x, y, c in G.tutte()
+                    if (x, y) in comp and comp[(x, y)] in base
+                    and ((MODO.get(c) == "unit" and c != "🔵") or c in OBIETTIVI)]
+        if not bersagli:
+            return
+        ciglio = {(x, y) for (x, y) in perc
+                  if any(dirupo(G.at(x + a, y + b)) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+        regole = (
+            ("percorso/solo-a-nuoto", lambda p: nuoto(G.at(*p)), "si raggiungono solo a nuoto"),
+            ("percorso/solo-nel-pericolo", lambda p: pericolo_grave(G.at(*p)),
+             "si raggiungono solo attraverso un pericolo grave"),
+            ("percorso/solo-nel-folto", lambda p: folto(G.at(*p)),
+             f"si raggiungono solo nel folto (costo {COSTO_FOLTO} a cella)"),
+            ("percorso/solo-sul-ciglio", lambda p: p in ciglio,
+             "si raggiungono solo camminando sul ciglio di un dirupo"),
+        )
+        liberi = {(x, y) for x, y, _ in bersagli} | set(pg)
+        for codice, tolto, dicitura in regole:
+            resto = {p for p in perc if p in liberi or not tolto(p)}
+            if len(resto) == len(perc):
+                continue
+            zona = self.componenti(resto)
+            partenze = {zona[p] for p in pg if p in zona}
+            persi = [(x, y, c) for x, y, c in bersagli if zona.get((x, y)) not in partenze]
+            if not persi:
+                continue
+            persi.sort(key=lambda t: (t[1], t[0]))
+            x, y, _ = persi[0]
+            simboli = "".join(sorted({c for _, _, c in persi}))
+            self.rileva(codice, (x, y),
+                        f"{len(persi)} bersagli ({simboli}) {dicitura}: se e' voluto, @deroga {codice} ; <motivo>")
 
     def _taglie(self, perc, base, comp):
         G = self.G
