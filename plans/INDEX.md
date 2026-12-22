@@ -97,6 +97,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(2026-12-22, R-307 chiuso, ADR-0195 accettata: resta la promozione di `jsonschema`, non prima del 2027-01-04; poi la verifica a schema del frontmatter diventa bloccante e la parte doppia si toglie)_
 - ⬜ _(ADR-0161 accettata il 2026-12-02 (#560 unita); canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
 - ⬜ _(2026-12-05, R-172: specchietto giocatore per i cinque artefatti dei PG e `validate_specchietti.py` in CI con `--richiedi-tutti`; si chiude al merge. I conflitti fra scheda e `state.md` che i fogli hanno fatto emergere sono su card a Jfs)_
 - ⬜ _(2026-12-03, R-155, l'orchestratore dei motori GPU gratuiti, ADR-0167: codice e 42 test sul canale unstable; manca la prova su un servizio vero con un token di Jfs, la misura del tempo GPU e il job pianificato del controllo settimanale)_
@@ -108,7 +109,7 @@
 - ⬜ _(2026-12-09, R-173, la tattica del re Thorek I contro Skullcrusher: il master ha la scheda e il congegno in A.5, il Bestiario rimanda; restano le 14 card di A.5 a Jfs, la riconferma del regolista e la lettura a freddo; nodo `[ ]` perché R-144 tiene il `[~]`)_
 
 ### PIANO-PIATTAFORMA-DI-SVILUPPO
-- ⬜ _(P2, R-011, 22/12: la routine settimanale non lancia ancora `misura_piattaforma.py`; la cache su `dmcore/sistemi.dati()` è da affidare a `integratore-dm`, MS-0551 provvisoria)_
+- ⬜ _(P2, R-011, 22/12: la routine settimanale non lancia ancora `misura_piattaforma.py`; la cache su `dmcore/sistemi.dati()` è da affidare a `integratore-dm`, MS-0561)_
 - ✅ _(ADR-0168, 3/12: A/B di Serena fatto, non adottata in Claude Code.)_
 - ⬜ _(ADR-0160, da guardare ancora: la finestra di compattazione effettiva; nel thread di contesto dovrebbe valere 250000 (il 500000 è dell'ambiente del thread di valutazione): `misura_contesto.py --ultima`. La prova della sola frase senza Serena è fatta, #622: nessun effetto affidabile, −1,9%, vedi `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`)_
 - ⬜ _(ADR-0152, card a Jfs chiusa il 2026-11-27: routine del lunedì. Il coordinatore cambia il prompt della routine dopo il merge, fuori dal repo. Promozione di `milestone_pronte.py` a stable non prima di 14 giorni dal merge, con 10 run su main senza falsi allarmi)_
