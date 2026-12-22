@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -141,5 +142,52 @@ class CasiFuoriDalleSonde(unittest.TestCase):
         self.assertEqual(errori, [])
 
 
+class FuoriDalleSonde(unittest.TestCase):
+    """Casi trovati dal revisore fuori dalle sonde."""
+
+    def test_non_validi(self):
+        for testo in (
+            "---\nname: prova\ndescription: ok --- " + "a" * 2000 + "\n---\n",
+            "---\nname: prova\ndescription: x\n# ---\nallowed-tools: [Read]\n---\n",
+            "---\nname: prova\ndescription: ok ---\ndescription: due\n---\n",
+            "---\nname: prova\ndescription: abc --- def\n",
+            "---\nname: prova\ndescription: x\n----\n",
+            "--- {name: prova, description: x}\n---\n",
+            "---\nname: prova\ndescription: x\nmetadata:\n  1: x\n---\n",
+            "---\nname: prova\ndescription: x\nmetadata:\n  true: x\n---\n",
+        ):
+            with self.subTest(testo=testo[:60]):
+                self.assertTrue(esito("prova", testo)[0])
+
+    def test_validi(self):
+        for testo in (
+            "---\nname: prova\ndescription: \"usa --- qui\"\n---\n",
+            "---\nname: prova\n# --- sezione ---\ndescription: x\n---\ncorpo\n",
+        ):
+            with self.subTest(testo=testo):
+                self.assertEqual(esito("prova", testo)[0], [])
+
+
+class FonteDelloSchema(unittest.TestCase):
+    def test_la_copia_dichiara_la_fonte(self):
+        fonte = json.loads(vs.FONTE_SCHEMA.read_text(encoding="utf-8"))
+        self.assertEqual(fonte["sha256_schema"],
+                         hashlib.sha256(vs.SCHEMA_FRONTMATTER.read_bytes()).hexdigest())
+        self.assertTrue(fonte["commit"] and fonte["data_commit"] and fonte["licenza"])
+
+    def test_avvisa_se_la_fonte_cambia(self):
+        fonte = {"sha256_schema": hashlib.sha256(b"S").hexdigest(),
+                 "sha256_specifica": hashlib.sha256(b"P").hexdigest(),
+                 "url": {"pr": "pr", "main": "main", "spec": "spec"}}
+        for pagine, attesi in (
+            ({"pr": b"S", "main": None, "spec": b"P"}, 0),
+            ({"pr": b"S2", "main": None, "spec": b"P"}, 1),
+            ({"pr": b"S", "main": b"S2", "spec": b"P"}, 1),
+            ({"pr": b"S", "main": None, "spec": b"P2"}, 1),
+        ):
+            with self.subTest(pagine=pagine):
+                self.assertEqual(len(vs.avvisi_fonte(fonte, pagine.__getitem__)), attesi)
+
 if __name__ == "__main__":
     unittest.main()
+

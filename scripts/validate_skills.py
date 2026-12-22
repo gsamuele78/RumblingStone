@@ -24,9 +24,12 @@ Usage:  python3 scripts/validate_skills.py [--repo-root PATH]
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 try:
@@ -36,6 +39,9 @@ except ImportError:  # pragma: no cover
     sys.exit(2)
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)")
+
+# i due `---` stanno su una riga intera: dentro un valore non chiudono niente
+FRONTMATTER_RE = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*$", re.S | re.M)
 
 DATA_YAML_GLOBS = [
     "scripts/*.yaml",
@@ -70,13 +76,11 @@ def parse_frontmatter(text: str) -> dict | None:
 
     Solleva `ChiaveRipetuta` se una chiave compare due volte.
     """
-    if not text.startswith("---"):
-        return None
-    parts = text.split("---", 2)
-    if len(parts) < 3:
+    blocco = FRONTMATTER_RE.match(text)
+    if not blocco:
         return None
     try:
-        data = yaml.load(parts[1], Loader=_SenzaDoppioni)
+        data = yaml.load(blocco.group(1), Loader=_SenzaDoppioni)
     except ChiaveRipetuta:
         raise
     except Exception:  # PyYAML lancia anche ValueError o KeyError su scalari rotti
@@ -92,6 +96,50 @@ SCHEMA_FRONTMATTER = Path(__file__).resolve().parent / "schemas" / "skill_frontm
 
 #: I tipi JSON detti a chi legge l'errore.
 TIPI = {"string": "un testo", "object": "una mappa"}
+
+
+#: Commit, data e licenza della copia, e le impronte contro cui confrontarla.
+FONTE_SCHEMA = SCHEMA_FRONTMATTER.with_name("skill_frontmatter.fonte.json")
+
+
+def _scarica(url: str) -> bytes | None:
+    """Il contenuto di `url`, None se non esiste."""
+    try:
+        with urllib.request.urlopen(url, timeout=30) as risposta:
+            return risposta.read()
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+
+
+def avvisi_fonte(fonte: dict, scarica=_scarica) -> list[str]:
+    """Che cosa e' cambiato a monte rispetto alla copia dello schema."""
+    def diverso(chiave: str, impronta: str) -> bool:
+        dati = scarica(fonte["url"][chiave])
+        return dati is not None and hashlib.sha256(dati).hexdigest() != fonte[impronta]
+
+    avvisi = []
+    if diverso("pr", "sha256_schema"):
+        avvisi.append("la PR dello schema e' cambiata dalla copia")
+    if diverso("main", "sha256_schema"):
+        avvisi.append("su main della specifica c'e' uno schema diverso dalla copia")
+    if diverso("spec", "sha256_specifica"):
+        avvisi.append("il testo della specifica e' cambiato: rileggere i vincoli del frontmatter")
+    return avvisi
+
+
+def controlla_fonte() -> int:
+    """Scarica le fonti e avvisa. 0 anche con avvisi; 3 se la rete non risponde."""
+    try:
+        avvisi = avvisi_fonte(json.loads(FONTE_SCHEMA.read_text(encoding="utf-8")))
+    except OSError as e:
+        print(f"WARN  fonte dello schema non raggiungibile: {e}")
+        return 3
+    for a in avvisi:
+        print(f"WARN  {a}")
+    print(f"validate_skills --controlla-fonte: {len(avvisi)} avvisi")
+    return 0
 
 
 def _messaggio(e, campo: str) -> str:
@@ -127,6 +175,11 @@ def errori_schema(fm: dict) -> tuple[list[str], list[str]]:
                        for k in e.instance if k not in schema["properties"]]
         else:
             errori.append(_messaggio(e, campo))
+    # la specifica vuole anche le chiavi di `metadata` testuali; lo schema no
+    metadata = fm.get("metadata")
+    if isinstance(metadata, dict):
+        errori += [f"campo `metadata`: la chiave {k!r} non e' un testo"
+                   for k in metadata if not isinstance(k, str)]
     # `required` da' un errore per campo, e ognuno li elenca tutti
     return list(dict.fromkeys(errori)), avvisi
 
@@ -480,7 +533,11 @@ def main() -> int:
     )
     ap.add_argument("--json", action="store_true",
                     help="emette il report in JSON (opt-in) invece del testo")
+    ap.add_argument("--controlla-fonte", action="store_true",
+                    help="confronta la copia dello schema con la fonte (serve la rete; non in CI)")
     args = ap.parse_args()
+    if args.controlla_fonte:
+        return controlla_fonte()
     root = args.repo_root.resolve()
 
     skill_errors, warnings = check_skills(root)

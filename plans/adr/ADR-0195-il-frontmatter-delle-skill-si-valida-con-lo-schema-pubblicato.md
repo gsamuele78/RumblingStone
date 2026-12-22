@@ -41,11 +41,38 @@ Restano nostri, perché lo schema non li copre:
 
 Un campo che la specifica non elenca è un avviso: scelta del coordinatore, non di Jfs.
 
+Una revisione separata, con casi fuori dalle sonde, ne ha trovati due che
+sbagliavano l'esito, ora corretti con un test ciascuno: i delimitatori `---`
+erano cercati anche dentro i valori (difetto precedente a questo lotto), e le
+chiavi non testuali in `metadata` passavano (lo schema controlla solo i valori,
+quindi il controllo delle chiavi è nostro).
+
 ## Le conseguenze
 
-- Rispetto al primo giro di regole a mano, un nome con lettere accentate e un numero, un vero/falso o una data in `metadata` ora sono errori; `metadata: {1: x}` ora passa.
+- Rispetto al primo giro di regole a mano, un nome con lettere accentate e un numero, un vero/falso o una data in `metadata` ora sono errori.
 
 Quello che si paga:
 
 - Lo schema viene da una PR [aperta e non unita](https://github.com/agentskills/agentskills/pull/169) (sha256 `8f3d7da6389111dd35c161f285f237be0477a9b77479e86c1424f4421bbe28d0`). Se cambia, si ricopia a mano e si aggiorna l'impronta nel test.
 - `jsonschema` è in testing dal 2026-12-21 (ADR-0099) e ora regge un gate bloccante in più, `validate_skills.py`, oltre a `tools_manifest.py --check`. **Da confermare dal coordinatore.**
+
+## La copia dello schema
+
+`scripts/schemas/skill_frontmatter.fonte.json` fissa la fonte: PR #169 di
+`agentskills/agentskills`, commit `ab149fa9` del 2026-03-18, licenza Apache-2.0,
+copiata il 2026-12-22. La CI non scarica niente. `python3 scripts/validate_skills.py
+--controlla-fonte` confronta la copia con la PR, con un eventuale schema su `main`
+e con il testo della specifica, e avvisa se qualcosa è cambiato; va lanciato a
+mano o nel giro del lunedì. **Limite:** finché nessuno lo lancia, un cambio a
+monte non si vede, e lo schema di una PR non unita può non diventare mai quello
+ufficiale.
+
+## Il canale di jsonschema
+
+ADR-0099 chiede 14 giorni e 10 run della CI su `main` per salire a stable.
+`jsonschema` è entrato in testing il 2026-12-21 (#1020): il criterio dei giorni
+non è soddisfatto prima del 2027-01-04, quindi **non si promuove ora**. Un altro
+cancello bloccante ne dipende già, `tools_manifest.py --check`. Questa PR ne
+aggiunge un secondo, contro la regola «testing non blocca»: lo decide chi ordina
+il merge.
+
