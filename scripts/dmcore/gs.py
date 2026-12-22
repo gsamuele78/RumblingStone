@@ -171,13 +171,15 @@ def atteso(livelli: "dict[str, int]", dv_razziali: int, base: "dict | None", dov
         fuori = next((n for n in tabella.get("fuori_fonte", []) if re.search(rf"\b{n}\b", dove, re.I)), None)
         if fuori:
             return {"perche": f"«{fuori}»: razza fuori dalla fonte, la sua regola del grado di sfida non è nei dati"}
-        # La forma selvatica del druido non cambia i suoi livelli, quindi nemmeno il grado di chi ha solo livelli
-        # da PG (lettura nostra: l'SRD dà la forma selvatica, non una riga sul grado di sfida). Vale dopo le razze
-        # fuori dalla fonte e solo con livelli da druido.
+        # Forma selvatica: chi la assume conserva dadi vita, livelli e privilegi di classe (SRD, «Alternate Form»,
+        # su cui la forma selvatica è costruita), e il grado di un personaggio viene dai livelli di classe (SRD,
+        # «Improving Monsters»: PC classes CR = level; PF1e: level − 1). La forma non aggiunge nulla. Vale solo col
+        # druido e dopo le razze fuori dalla fonte.
         if livelli.get("druid") and not l_png and re.search(r"forma selvatica\s*:", dove, re.I):
-            g = _gradino(tot, tabella["gradini"])
-            return {"min": g, "max": g, "regola": "gs.forma_selvatica",
-                    "conto": f"{tot} livelli da PG: la forma selvatica non cambia il grado di sfida"}
+            g = _gradino(tot + tabella["pg"], tabella["gradini"])
+            if g is not None:
+                return {"min": g, "max": g, "regola": "gs.forma_selvatica",
+                        "conto": f"{tot} livelli da PG {tabella['pg']:+d}: la forma selvatica non aggiunge grado di sfida"}
         if not any(re.search(rf"\b{n}\b", dove, re.I) for n in tabella.get("razze_fonte", [])):
             return {"perche": "razza non riconosciuta fra quelle da un dado vita della fonte: il grado di sfida non si ricostruisce"}
         r = razza(dove, tabella)

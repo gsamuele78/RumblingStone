@@ -1,5 +1,5 @@
-"""R-322, lotto 3: il grado di sfida di un druido in forma selvatica (lettura nostra:
-la forma selvatica non cambia i livelli, quindi nemmeno il grado), e le razze che restano non verificabili col loro motivo."""
+"""R-322, lotto 3: il grado di sfida di un druido in forma selvatica (SRD: la forma
+alternativa conserva livelli e privilegi di classe, e il grado di un personaggio viene dai livelli), e le razze che restano non verificabili col loro motivo."""
 from __future__ import annotations
 
 import json
@@ -41,6 +41,13 @@ class TestForma_selvatica(unittest.TestCase):
                               ({"druid": 6}, "Medium orog (forma selvatica: lupo), Druido 6")):
             r = G.atteso(livelli, 0, None, dove, tab)
             self.assertIn("perche", r, dove)
+
+    def test_nel_pf1e_vale_lo_scarto_dei_livelli_da_pg(self):
+        """PF1e: chi ha livelli da PG ha grado «livelli − 1», anche in forma selvatica."""
+        import tomllib
+        tab = tomllib.loads((ROOT / "sistemi/pf1e/dati/gs.toml").read_text(encoding="utf-8"))["gs"]
+        r = G.atteso({"druid": 12}, 0, None, "Large animal (forma selvatica: orso bruno), Druido 12", tab)
+        self.assertEqual(r.get("min"), 11, r)
 
     def test_le_razze_senza_regola_restano_non_verificabili(self):
         for p in ("Bestiario/mostri/githyanki-warrior3-cr4.md", "Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md"):
