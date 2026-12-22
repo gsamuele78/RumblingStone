@@ -521,7 +521,7 @@ Mappa schematica mostra DOVE ogni unità nanica posizionata all'inizio Giorno 1.
 **INGEGNERI (40):**
 - 4 Unit Ingegneri Guerra
 - Funzione: Riparano il cancello (+20 pf per notte), Baliste, Trappole improvvisate
-- Posizione: Sparsi Cortile Interno (Ready emergenze)
+- Posizione: alle 10 baliste (4 serventi l'una); chi si stacca ripara
 
 **Modifiche Durante Battaglia:**
 DM aggiorna posizioni quando:
@@ -597,7 +597,7 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 - Se trovano apertura: Infiltrano cortile (disaster scenario)
 
 **Fauci di Palude:** Inizia sorvoli (Preparazione picchiata Giorno 2)
-- Quota: 45m (Fuori gittata baliste 120m)
+- Quota: 45m (le baliste tirano a −2)
 - Vola sopra bastioni, torri (Intimidazione, Presenza Terrificante CD 25)
 - Soffio occasionale: 1 volta ogni 1d4 round, linea 30m acido, 16d4 danni
   - Target priorità: Concentrazioni difensori, baliste crew
@@ -796,7 +796,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 - **Dara (Torre Ovest):** Crossbow Heavy +1 attack (Extreme range -6, +19 final = +13)
   - Se hit: 1d10+3 danni (Insignificant vs drago PF 337 MA morale boost)
 - **Nala (Nascosta):** Ready action *Suggestione* quando drago vicino (Demoralize attempt)
-- **Baliste Torri:** Crew reload (Next round ready)
+- **Baliste Torri:** ricarica (1 round con 4 serventi, 2 con 2, `ARC08-02`)
 - **Madre Dana:** Cast *Mass Cure Serious Wounds* (8d8+25 healing distributed, salvage survivors)
 
 **Climax Momento:**
