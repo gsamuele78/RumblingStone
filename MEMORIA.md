@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 2: base dell'ogre skullcrusher, base dichiarata dal titolo col nome… | 🟡 non verificabili da 80 a 74 su 129 schede, violazioni 0; restano aperti attributi del loxo, talenti dello skullcrusher e la fonte discordante sullo skullcrus… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 1: `verifica_scheda` scala il dado degli attacchi naturali di tagli… | 🟡 6 righe chiuse su 86 |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: dieci baliste in guida DM, schede, registro perdite, segreti, MAPPA 2 e… | 🟡 contro CA 32 le baliste passano dal 25% al 5%; con 10 baliste servono tutti i 40 ingegneri; il libretto resta a una balista per torre |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-266: una decisione nulla nel file dati non vale più come decisione di Jfs, el… | 🟡 49 prove, uscita sul repo invariata; la negazione in zone ed etichette resta un limite dichiarato |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-323..R-329: sette nodi nuovi sotto R-292 dall'audit regole PG e DM su tutti i… | 🟡 solo registrazione: `piano_ripresa.py --check` integro, 264 punti; nessun dato né codice toccato; i sette nodi sono tutti aperti |
 | 2026-12-22 | PIANO-COLLAUDO-E-GENERAZIONE-MAPPE | R-331: il collaudo delle mappe segnala con quattro avvisi (… | 🟡 corpus di 104 mappe: errori E 4 e 4, avvisi da 87 a 94, voto medio da 96,404 a 96,337, sette mappe a meno un punto; 11 test nuovi; non è verificato se le set… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… | 🟢 Solo documento: la soglia era già nel nodo R-305. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 558 voci, l'ultima MS-0558 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 559 voci, l'ultima MS-0559 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
