@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: nodo per le mappe staccabili senza etichette, una selezione degli incont… | 🟡 Solo il nodo: parte dopo R-299 e la prova P2 di R-288. |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-332: nodo per le mappe staccabili senza etichette, una selezione degli incont… | 🟡 Solo il nodo: parte dopo R-299 e la prova P2 di R-288. |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… | 🟢 Solo documento: la soglia era già nel nodo R-305. |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 primo lotto: `strumenti` nel plugin, criterio della divisione verificato,… | 🟡 spento il plugin escono 3 tool (213 voci contro 216); `integrazioni --check` boccia 4 violazioni di prova; avvio `dm.py --help` 52 ms contro 61 ms su main (s… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-237: `dm.py api`, l'API REST locale a libreria standard (127.0.0.1, token, so… | 🟡 23 test; api_rotte.py 307 righe su 400; carico 20 rps × 10 s, mediana 1,1 ms e 31–40 ms, 0 errori; limiti dichiarati: un filo per connessione, nessun HTTPS,… |
