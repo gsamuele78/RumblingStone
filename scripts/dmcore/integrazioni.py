@@ -57,6 +57,16 @@ class Specifiche:
     def dm_su_sessione_chiusa(self, esito):
         """Chiamato a fine sessione."""
 
+    @hookspec
+    def dm_su_spegnimento(self):
+        """Chiamato da `dm.py integrazioni disabilita`, mentre il plugin è ancora acceso (R-317):
+        chiude ciò che il plugin ha aperto (un processo, un file di blocco). Come `deactivate` di VS Code."""
+
+    @hookspec
+    def dm_su_accensione(self):
+        """Chiamato da `dm.py integrazioni abilita`, dopo che il plugin è acceso (R-317): rifà ciò che
+        serve a ripartire da zero (la configurazione resta nei file, non in memoria)."""
+
 
 def schema() -> dict[str, Any]:
     return json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -134,6 +144,9 @@ def controlla(radice: Path = ROOT) -> list[dict]:
             difetti.append(_difetto(FILE, pm.riga_di(righe, ("plugin", nome)), f"plugin.{nome}",
                                     f"il «nome» di {voce['cartella']}/plugin.toml è «{dati.get('nome')}», "
                                     f"non «{nome}»"))
+    if not difetti:
+        for msg in controlla_divisione(radice)["errori"]:
+            difetti.append(_difetto(FILE, 1, "divisione", msg))
     return sorted(difetti, key=lambda x: (x["file"], x["riga"], x["percorso"]))
 
 
@@ -218,7 +231,7 @@ def _come_oggetto(modulo: Any) -> Any:
     class _P:
         pass
     p = _P()
-    for h in ("dm_registra", "dm_verifica", "dm_su_sessione_chiusa"):
+    for h in ("dm_registra", "dm_verifica", "dm_su_sessione_chiusa", "dm_su_spegnimento", "dm_su_accensione"):
         f = getattr(modulo, h, None)
         if callable(f):
             setattr(p, h, hookimpl(f))
@@ -242,6 +255,132 @@ def voci_di_plugin(radice: Path = ROOT) -> list[dict]:
                 "scrive": bool(c.get("scrive")), "esponibile_mcp": False,
             })
     return voci
+
+
+def appartenenza(radice: Path = ROOT) -> dict[str, tuple[str, bool]]:
+    """`{tool: (plugin, acceso)}` per i tool del manifest che un plugin dichiara in `strumenti` (R-317).
+
+    Si legge solo `plugin.toml` (dati): nessun codice parte. Un plugin che non si legge non
+    reclama nessun tool, e il verificatore (`dm.py integrazioni --check`) ne dice il motivo.
+    """
+    out: dict[str, tuple[str, bool]] = {}
+    try:
+        elenco = leggi(radice)
+    except Exception:  # noqa: BLE001  (un integrazioni.toml rotto lo dice --check, qui non si ferma tutto)
+        return out
+    for nome, voce in sorted(elenco.items()):
+        try:
+            dati = _manifest(cartella_del_plugin(radice, voce["cartella"])) or {}
+        except ErroreCaricamento:
+            continue
+        for t in dati.get("strumenti", []):
+            out.setdefault(t, (nome, acceso(voce)))
+    return out
+
+
+def tool_spenti(radice: Path = ROOT) -> set[str]:
+    """I tool del manifest di un plugin spento: non entrano in registro, MCP e REST."""
+    return {t for t, (_, on) in appartenenza(radice).items() if not on}
+
+
+# Gli eseguibili di sistema che ogni tool usa: non dicono a quale plugin appartiene un tool.
+_BINARI_COMUNI = {"git", "python3", "bash"}
+
+
+def _import_fra_tool(tools: list[dict], radice: Path) -> dict[str, set[str]]:
+    """`{tool: {tool importati}}` fra gli script del manifest, letti con `ast` (niente si esegue)."""
+    import ast
+    per_modulo = {Path(t["path"]).stem: t["id"] for t in tools if t["path"].endswith(".py")}
+    grafo: dict[str, set[str]] = {}
+    for t in tools:
+        f = radice / t["path"]
+        if not t["path"].endswith(".py") or not f.is_file():
+            continue
+        try:
+            albero = ast.parse(f.read_text(encoding="utf-8"))
+        except (SyntaxError, UnicodeDecodeError, OSError):
+            continue
+        usati: set[str] = set()
+        for n in ast.walk(albero):
+            if isinstance(n, ast.Import):
+                nomi = [a.name.split(".")[0] for a in n.names]
+            elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
+                nomi = [n.module.split(".")[0]]
+            else:
+                continue
+            usati |= {per_modulo[x] for x in nomi if x in per_modulo and per_modulo[x] != t["id"]}
+        grafo[t["id"]] = usati
+    return grafo
+
+
+def controlla_divisione(radice: Path = ROOT) -> dict[str, list[str]]:
+    """Il criterio con cui i tool stanno in un plugin (R-317), verificato, non creduto.
+
+    1. **Esistenza**: ogni tool di «strumenti» è nel manifest, e in un plugin solo.
+    2. **Chiusura** (Common Closure / forbidden contract): un tool che sta in un plugin non è importato
+       da uno script che sta fuori da quel plugin; spento il plugin non si rompe nessun altro tool.
+    3. **Coesione** (Common Reuse): ogni tool del plugin ha una ragione dichiarata nel manifest per
+       stare lì, cioè usa la rete o un eseguibile esterno che non sia git, python3 o bash. Il plugin
+       raggruppa chi condivide un servizio, non chi ha un nome simile.
+    Restituisce `errori` (il criterio è violato) e `candidati` (tool con la stessa ragione ancora nel nucleo).
+    """
+    manifest = Path(radice) / "scripts" / "tools.manifest.json"
+    if not manifest.is_file():
+        return {"errori": [], "candidati": []}
+    tools = json.loads(manifest.read_text(encoding="utf-8"))["tools"]
+    per_id = {t["id"]: t for t in tools}
+    errori: list[str] = []
+    proprietario: dict[str, str] = {}
+    for tool, (plugin, _) in sorted(appartenenza(radice).items()):
+        if tool not in per_id:
+            errori.append(f"«{plugin}»: il tool «{tool}» di «strumenti» non è nel manifest")
+            continue
+        proprietario[tool] = plugin
+    # un tool in due plugin: appartenenza() tiene il primo, qui si guarda il file
+    visti: dict[str, str] = {}
+    for nome, voce in sorted(leggi(radice).items()):
+        try:
+            dati = _manifest(cartella_del_plugin(radice, voce["cartella"])) or {}
+        except ErroreCaricamento:
+            continue
+        for t in dati.get("strumenti", []):
+            if t in visti and visti[t] != nome:
+                errori.append(f"il tool «{t}» è in due plugin: «{visti[t]}» e «{nome}»")
+            visti.setdefault(t, nome)
+    grafo = _import_fra_tool(tools, Path(radice))
+    for da, usati in sorted(grafo.items()):
+        for a in sorted(usati):
+            if a in proprietario and proprietario.get(da) != proprietario[a]:
+                errori.append(f"«{da}» importa «{a}», che è del plugin «{proprietario[a]}»: spento il plugin "
+                              f"si rompe «{da}». Metti i due tool nello stesso plugin o togli l'import")
+    for tool, plugin in sorted(proprietario.items()):
+        t = per_id[tool]
+        ragioni = bool(t["side_effects"].get("network")) or bool(set(t["external_bins"]) - _BINARI_COMUNI)
+        if not ragioni:
+            errori.append(f"«{plugin}»: il tool «{tool}» non usa la rete né un eseguibile esterno: nel manifest non c'è "
+                          f"una ragione per stare in un plugin di servizio")
+    candidati = sorted(t["id"] for t in tools
+                       if t["id"] not in proprietario and t["side_effects"].get("network"))
+    return {"errori": errori, "candidati": candidati}
+
+
+def al_cambio_di_stato(radice: Path, nome: str, hook: str) -> str | None:
+    """Chiama `dm_su_spegnimento` o `dm_su_accensione` del plugin `nome` (acceso in quel momento).
+
+    Un plugin che non ha l'hook non è un errore. Un hook che fallisce non ferma l'interruttore: il
+    messaggio torna a chi chiama, che lo mostra come avviso (come `deactivate` di VS Code, che non
+    può impedire lo spegnimento).
+    """
+    voce = leggi(radice).get(nome)
+    if voce is None or not acceso(voce):
+        return None
+    try:
+        f = getattr(carica_modulo(radice, nome, voce), hook, None)
+        if callable(f):
+            f()
+    except Exception as e:  # noqa: BLE001  (il plugin è codice di terzi: qualunque guasto è un avviso)
+        return f"«{nome}»: {hook} non è riuscito: {type(e).__name__}: {e}"
+    return None
 
 
 _RIGA_TABELLA = re.compile(r"^\[plugin\.([A-Za-z0-9_-]+)\]\s*(#.*)?$")

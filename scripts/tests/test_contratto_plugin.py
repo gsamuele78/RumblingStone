@@ -89,7 +89,12 @@ def difetti_di_contratto(radice: Path, nome: str, voce: dict) -> list[str]:
     # i comandi dichiarati entrano nel registro, con il «scrive» del manifest
     attesi = {f"{nome}/{c}": bool(v.get("scrive")) for c, v in dati.get("comandi", {}).items()}
     r = reg.costruisci(dm.costruisci_parser(), voci_plugin=ig.voci_di_plugin(radice))
-    presenti = {v["chiave"]: v["scrive"] for v in r.voci() if v["plugin"] == nome}
+    presenti = {v["chiave"]: v["scrive"] for v in r.voci() if v["plugin"] == nome and "/" in v["chiave"]}
+    # i tool del manifest dichiarati in «strumenti» sono suoi nel registro, con il «scrive» del manifest (R-317)
+    for t in dati.get("strumenti", []):
+        v = r.get(t)
+        if v is None or v["plugin"] != nome:
+            out.append(f"{nome}: il tool «{t}» di «strumenti» non è nel registro come suo")
     if presenti != attesi:
         out.append(f"{nome}: comandi nel registro {sorted(presenti)} ≠ dichiarati {sorted(attesi)} "
                    f"o «scrive» diverso dal manifest")

@@ -17,7 +17,7 @@ Un plugin si carica solo se `integrazioni.toml` lo elenca con
 ## Accendere un plugin: `integrazioni.toml` (R-236)
 
 Ogni tabella `[plugin.NOME]` ha `attivo` (booleano) e `cartella` (relativa alla
-radice del repo, solo `plugins/NOME` o `plugin-esempio`). `NOME` coincide col
+radice del repo, solo `plugins/<nome>` o `plugin-esempio`). `NOME` coincide col
 `nome` del `plugin.toml`; `nucleo` è riservato al motore. Lo schema è
 `scripts/schemas/integrazioni.schema.json`; il file ha ogni chiave spiegata da un
 commento. Un plugin spento o non elencato non esegue una riga del suo codice: i
@@ -46,7 +46,7 @@ scrivono con un file temporaneo e `os.replace`.
   trovano 0 su 10 e accettano `os:system`).
 - pluggy 1.6.0 sta in `scripts/dmcore/_vendor/pluggy/` con versione e sha256 per
   file in `LIBRERIE.toml` (un test li ricontrolla) e gestisce solo gli hook
-  `dm_registra`, `dm_verifica` e `dm_su_sessione_chiusa`. Il pluggy del sistema
+  `dm_registra`, `dm_verifica`, `dm_su_sessione_chiusa`, `dm_su_spegnimento` e `dm_su_accensione` (R-317). La chiave `strumenti` elenca i tool del manifest che il plugin possiede; `comandi` è facoltativa se c'è almeno un tool in `strumenti`. Il pluggy del sistema
   (quello di pytest) è un altro pacchetto e non si mescola.
 - Il modulo ha il nome `dm_plugin_NOME` in `sys.modules`. Un modulo che lancia
   un errore diventa un errore di caricamento che nomina il plugin.
