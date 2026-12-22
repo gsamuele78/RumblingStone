@@ -6791,3 +6791,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Fonte UVTT:** dopo che Jfs ha consentito arkenforge.com (22/12) è stata letta la descrizione del formato pubblicata da Arkenforge (posizioni e misure in quadretti, `map_origin` di solito 0); non è una specifica di Megasploot ed è stata letta dopo lo schema, che non è cambiato.
 - **Misura:** 33 prove `unittest` con 54 sotto-casi (la prima CI era rossa: le prove erano funzioni `pytest` nude, che `unittest discover` non esegue), 7 mutazioni di controllo intercettate (riportate dallo sviluppatore); manifest a 193 tool. Atlante Hammerfist (`Hammerfist_Atlante_Completo_v2.zip`, fuori dal repo): 9 immagini `.dd2vtt` su 12 hanno la cella non quadrata oltre il 2% rispetto a `map_size`. Il thread ARC-08 aveva detto 30 mappe su 34, su un insieme diverso e non nel repo.
 - **Questioni aperte:** non esiste, per quanto trovato, una specifica ufficiale di Megasploot letta: la fonte è quella di un fornitore. Il verificatore assume `map_origin` a zero.
+
+### MS-0553 · 2026-12-22 · R-266: il verificatore 372/1372 dava verde con una decisione nulla
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-266
+- **Temi:** sovrapposizione 372 1372 hammerfist strict decisione nulla dati malformati revisione
+- **Origine:** revisione avversaria fatta per il confronto fra Sonnet 5.5 e 5.6 (rapporto in /mnt/project-files/prova-modelli-2026-12-22/).
+- **Testo:** `scripts/sovrapposizione_372_1372.py --strict` usciva 0 con «decisione»: null (`str(None)` non è vuoto). Ora motivo e decisione devono essere testo; elenchi vuoti, dati o contratti malformati e file non UTF-8 escono 2; le «notes» dei contratti non contano più come presenza.
+- **Decisioni:** ancore e tolleranze non toccate (la #975 sta rifacendo il cortile). Una frase che nega in una zona, un richiamo o un'etichetta conta ancora come presenza: limite dichiarato nel docstring.
+- **Misura:** 49 prove; uscita e JSON sul repo identici a prima. Mutazioni della revisione, riportate dall'agente: da 13 uccise su 37 a 27 su 39.
+- **Questioni aperte:** 12 mutazioni sopravvivono e i 7 rilievi gialli non sono corretti, salvo quelli caduti con la validazione.
+
