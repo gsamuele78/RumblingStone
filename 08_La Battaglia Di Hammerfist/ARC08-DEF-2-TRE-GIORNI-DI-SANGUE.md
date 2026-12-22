@@ -2943,6 +2943,10 @@ Giorno 3 del DEF-2 sotto il tetto?»]`.
 | **4, o dopo** | **30 orchi** dal tunnel sud, solo se nella Scena 7 la fase 3 si è chiusa senza nessuno al chokepoint (lo dice la Scena 7), e solo quando la diversione è caduta: al round 4 se i sette hobgoblin sono già a terra, altrimenti il round dopo l'ultimo. Il round prima si sentono: passi di ferro nel tunnel sud, e chi è all'anello sud lo dice | gli orchi si fermano all'anello sud; ogni round che lo premono è un round «senza ordine» per quel lato |
 | **6+ · La risoluzione** | caduti più di 4 bugbear, gli altri svaniscono nei tunnel (nuova prova di Nascondersi); gli hobgoblin combattono fino all'ultimo | |
 
+**Gli orchi e le rune.** I trenta orchi del round 4 sono meno, se le rune
+di Zeth nelle gallerie (M7-E) ne hanno uccisi: quei morti si tolgono dai
+trenta `[CANONE — DM 2026-12-22]`.
+
 **L'attacco mortale, in chiaro.** L'SRD lo dà solo a un furtivo portato in
 mischia, entro tre round dalla fine dello studio `[SRD: Death Attack]`. Lo
 studio finisce quando parte la diversione: i tre round sono l'1, il 2 e il

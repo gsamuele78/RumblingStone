@@ -561,7 +561,7 @@
    "stato": "B · La ritirata",
    "trigger": "la statua del cortile è aperta e la colonna entra nel tunnel (ARC-08, H3-1)",
    "griglia": "i 🔵 vanno per P10, P19 e Z19 e scendono da AA22; i 🔴 entrano da A16, se nella fase 3 nessuno ha tenuto la bocca del tunnel",
-   "effetto": "le rune fermano solo chi insegue `[INFERRED — Gli orchi caduti sulle rune si tolgono dai trenta della Scena 8?; base: ARC08-DEF-2 ne conta trenta al round 4 dell'incrocio e non parla delle rune]`"
+   "effetto": "le rune colpiscono solo chi insegue, e gli orchi uccisi si tolgono dai trenta della Scena 8 `[CANONE — DM 2026-12-22]`"
   },
   {
    "stato": "C · Una runa esplode",
