@@ -4177,7 +4177,7 @@ Sale lo stesso: ai suoi ha detto che chi ha attraversato il fuoco vince (BARILE
   due nani gli stanno davanti, il **Colpo Terrificante** (Appendice A.2) butta
   **Thorik** giù dal camminamento: è quello che non si piega, e senza di lui
   Tordek resta solo. Con Thorik nel cortile (due round per rialzarsi e
-  risalire la scala se atterra entro 4,5 m dal suo piede, tre se cade più
+  risalire la scala se atterra entro 4,5 m dal primo gradino, tre se cade più
   lontano), l'**attacco completo** con Attacco Poderoso −5/+10 su chi
   resta davanti, Tordek se è in piedi. Quando Thorik torna in linea, lo butta
   giù di nuovo. **Spingere Migliorato** solo se il bersaglio è già al bordo. Thorik e Tordek hanno la stabilità dei nani,
