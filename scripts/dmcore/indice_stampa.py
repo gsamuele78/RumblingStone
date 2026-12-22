@@ -407,7 +407,8 @@ _ELENCO = re.compile(r"(?:\s|,|\+|→|\be\b|\\?\((?:[^()]|\([^()]*\))*?\\?\)|#st
 _DOPO = re.compile(r"^\s+del(?:lo|la)?\s+(?:\#(?:strong|emph)\[)?(supplemento)\b")
 
 
-def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str | None]") -> str:
+def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str | None]",
+                   in_tabella: bool = False) -> str:
     esito = vol.esito
     pos = 0
     ultimo, fine = (False, None), -1        # il documento citato dal rimando prima
@@ -467,6 +468,18 @@ def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str 
         elif re.fullmatch(r"\s*\[" + _APERTURE, prima) and re.match(r"\]*,\s*$", dopo):
             nuovo = f"#rs-num{_lista(ids)};"
             _conta(esito, "cella (numero)", len(ids))
+        elif in_tabella and not re.match(r"\]*\s+«", dopo):
+            # in una colonna stretta il titolo aggiunto e «pagina» per esteso
+            # allungano la tabella di righe intere: resta «p. N» (ADR-0144)
+            if prep:
+                p = _PREPOSIZIONI[prep.group(1).lower()]
+                p = "a" if p in ("in", "su") else p
+                if prep.group(1)[:1].isupper():
+                    p = p[:1].upper() + p[1:]
+                testa = testa[:prep.start()] + (p + " " if p else "")
+            nuovo = f"#rs-p{_lista(ids)};" + (f", {coda}" if coda else "")
+            coda = ""
+            _conta(esito, "in tabella, p. N", len(ids))
         elif _in_parentesi(prima):
             nuovo = "vedi " + f"#rs-pag{_lista(ids)};" + (f", {coda}" if coda else "")
             coda = ""
@@ -648,7 +661,7 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
             vincolo = forzato
             if colonne and riga_citata[0]:
                 vincolo = riga_citata
-            riga = _converti_riga(riga, qui, vol, vincolo)
+            riga = _converti_riga(riga, qui, vol, vincolo, in_tabella=bool(colonne))
         fuori.append(riga)
     esito.typ = "\n".join(fuori)
     return esito
@@ -695,7 +708,7 @@ def applica(typ: str, man: dict, base: Path, elenco, radice: Path) -> Esito:
                              "della sezione:\n  " + "\n  ".join(righe))
 
     percorso = "/" + TYP.relative_to(radice).as_posix()
-    testa = (f'#import "{percorso}": rs-pag, rs-num, rs-indice\n'
+    testa = (f'#import "{percorso}": rs-pag, rs-p, rs-num, rs-indice\n'
              f"#show outline: _ => rs-indice(creature: {'true' if profondita >= 2 else 'false'})")
     esito.typ = esito.typ.replace("#show: libro.with(", testa + "\n#show: libro.with(", 1)
     return esito

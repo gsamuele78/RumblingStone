@@ -32,6 +32,12 @@
   [#if p.len() > 1 [pagine] else [pagina]~#rs-elenco(p.map(x => x.at(1)))]
 }
 
+// «p. 34» · «pp. 22 e 43»: dentro le tabelle, la forma breve di ADR-0144
+#let rs-p(ids) = context {
+  let p = rs-numeri(ids)
+  [#if p.len() > 1 [pp.] else [p.]~#rs-elenco(p.map(x => x.at(1)))]
+}
+
 // Solo il numero, per la cella di una tabella con la colonna «Pag.»
 #let rs-num(ids) = context rs-elenco(rs-numeri(ids).map(x => x.at(1)))
 

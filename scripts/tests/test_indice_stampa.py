@@ -137,8 +137,15 @@ class TestIndiceStampa(unittest.TestCase):
     def test_riga_di_tabella_qualificata_dal_master(self):
         e = _converti('#tabella(2,\n  [cap. II],\n  [Hella (§9)],\n  [«Altrove»],\n  [gli occhi (§8)],\n)')
         righe = e.typ.rstrip("\n").split("\n")
-        assert "#rs-pag" in righe[-4]
+        assert "#rs-p((" in righe[-4]          # in tabella la forma breve
         assert righe[-2] == "  [gli occhi (sezione 8)],"
+
+    def test_in_tabella_il_rimando_e_solo_p_n(self):
+        e = _converti("#tabella(2,\n  [provano a fermarlo → §9, poi §8 B],\n  [vedi il §2 «Ingresso»],\n)")
+        righe = e.typ.rstrip("\n").split("\n")
+        assert "#rs-p((" in righe[-3] and "«" not in righe[-3] and "vedi" not in righe[-3]
+        assert "punto B" in righe[-3]
+        assert "#rs-pag" in righe[-2]          # il titolo c'è già: resta la forma piena
 
     def test_documento_esterno_senza_pagina(self):
         e = _converti("vale l'ADR-0014 §2, il mostro")
