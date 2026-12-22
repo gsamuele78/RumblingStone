@@ -6978,3 +6978,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `verifica_scheda.py --json Bestiario`: non verificabili 73 → 69 su 129 schede, violazioni 0. Chiuse Mounted Archery e Mounted Combat del goblin worg raider e i prerequisiti di classe e divinità di Initiate of Nature di Avarthel; nessuna scheda cambia. `test_verifica_talenti_pcgen.py`: 10 passati.
 - **Questioni aperte:** restano i `PREMULT` annidati di Strong Soul, il gnoll senza export PCGen nel repo e i casi Des, Shield Proficiency e Improved Unarmed Strike. Limite dichiarato: divinità e gradi si fidano del `.pcg` della stessa build; `CHARACTERNAME` non è confrontato.
 
+### MS-0567 · 2026-12-22 · R-322, schede non verificabili: lotto 5
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-322
+- **Temi:** verifica_scheda non verificabili danno balista macchine d'assedio Siege Engines mastro artigliere
+- **Origine:** lotto 5 di R-322 (Jfs, 22/12: le schede non verificabili non scendono a zero); PR da aprire.
+- **Testo:** `arma_di` in `scripts/dmcore/danno.py`, quando il nome non è nella tabella delle armi e contiene «balista» o «ballista», prende la riga Ballista della tabella Siege Engines di `sistemi/dnd35/dati/ambienti.toml`: 3d8, critico 19-20, gittata 120 piedi. Si chiude il danno di `nano-mastro-artigliere-guerriero8-cr8.md`, senza toccare la scheda. La «balista pesante», che nel lotto 1 era fra le righe senza fonte, ne esce.
+- **Decisioni:** il dado si legge dalla tabella del repo; minaccia, moltiplicatore e impugnatura a distanza stanno nel codice.
+- **Misura:** `verifica_scheda.py --json Bestiario`: non verificabili 69 → 68 su 129 schede, violazioni 0. `test_balista_assedio.py`, scritto prima e visto rosso: 1 passato.
+- **Questioni aperte:** delle 68 righe, 24 aspettano una scelta del DM, 41 non hanno una fonte disponibile nel repo o nell'SRD leggibile, 3 sono chiudibili e non fatte: Strong Soul di Avarthel (due righe, serve il lettore dei `PREMULT`) e i gradi in Cavalcare del gnoll.
