@@ -46,7 +46,9 @@ jobs:
       # dichiarati uno per uno.
       # GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, ImageMath, SIGFPE): escluso il
       # 2026-12-22 perche' PyPI non ha una versione corretta e il repo non usa
-      # ImageMath. Si toglie appena esce un Pillow corretto, e comunque da rivedere
+      # ImageMath; in piu' ogni Image.open dichiara i formati (test_formati_immagini.py)
+      # e il TIFF non si apre. L'esclusione resta: pip-audit guarda la versione del
+      # pacchetto, non come la usiamo. Si toglie appena esce un Pillow corretto, e comunque da rivedere
       # entro il 2027-01-22.
       - name: Dipendenze — vulnerabilita' note (pip-audit, non bloccante)
         continue-on-error: true

@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata. 🟡 L'esclusione nasconde il difetto finché non si toglie. |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata; aperture senza `formats=`: 13 prima, 0 dopo. 🟡 L'esclusione nasconde il… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-323..R-329: sette nodi nuovi sotto R-292 dall'audit regole PG e DM su tutti i… | 🟡 solo registrazione: `piano_ripresa.py --check` integro, 264 punti; nessun dato né codice toccato; i sette nodi sono tutti aperti |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… | 🟢 Solo documento: la soglia era già nel nodo R-305. |

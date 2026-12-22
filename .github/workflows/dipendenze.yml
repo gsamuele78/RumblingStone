@@ -63,7 +63,8 @@ jobs:
         run: pip install "pip-audit>=2.10.1"
 
       # GHSA-rr9w-vmjp-9cg9 (Pillow, ImageMath, SIGFPE): escluso il 2026-12-22,
-      # nessuna versione corretta su PyPI e ImageMath non e' usato nel repo.
+      # nessuna versione corretta su PyPI e ImageMath non e' usato nel repo; il TIFF
+      # non si apre (test_formati_immagini.py), ma pip-audit guarda la versione.
       # Da rivedere entro il 2027-01-22 o appena esce un Pillow corretto.
       - name: Vulnerabilita' note — versioni che la CI installa
         run: pip-audit -r requirements-dev.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
