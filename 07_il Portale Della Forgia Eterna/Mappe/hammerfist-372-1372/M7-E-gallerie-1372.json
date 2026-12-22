@@ -444,7 +444,7 @@
     2
    ],
    "label": "Puntelli crollati",
-   "effect": "la via delle miniere è ingombra: terreno difficile, si passa a metà velocità; questo ramo non porta al Cuore `[INFERRED — La via delle miniere è ingombra o chiusa?; base: sulla griglia le macerie si attraversano; la prima stesura di questa mappa la dava chiusa]`"
+   "effect": "la via delle miniere è ingombra `[CANONE — DM 2026-12-22]`: terreno difficile, si passa a metà velocità; questo ramo non porta al Cuore"
   }
  ],
  "units": [

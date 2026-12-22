@@ -55,7 +55,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | ⚡ Runa di Zeth, accesa (glifo di interdizione) | W10 | esplode su chi non è nano: 4d8, Riflessi CD 14 dimezza; Cercare e Disattivare Congegni CD 28 |
 | ⚡ Runa di Zeth, accesa (glifo di interdizione) | Q19 | esplode su chi non è nano: 4d8, Riflessi CD 14 dimezza; Cercare e Disattivare Congegni CD 28 |
 | ⚡ Runa di Zeth, accesa (glifo di interdizione) | D16 | esplode su chi non è nano: 4d8, Riflessi CD 14 dimezza; Cercare e Disattivare Congegni CD 28 |
-| 🪨 Puntelli crollati | G20–G21 | la via delle miniere è ingombra: terreno difficile, si passa a metà velocità; questo ramo non porta al Cuore `[INFERRED — La via delle miniere è ingombra o chiusa?; base: sulla griglia le macerie si attraversano; la prima stesura di questa mappa la dava chiusa]` |
+| 🪨 Puntelli crollati | G20–G21 | la via delle miniere è ingombra `[CANONE — DM 2026-12-22]`: terreno difficile, si passa a metà velocità; questo ramo non porta al Cuore |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
