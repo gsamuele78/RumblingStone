@@ -718,6 +718,7 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 @mark 11 ; U16 ; Durik, accanto a Hella
 @mark 12 ; W2 ; Wyvern 1, di scorta: entra dal round 2
 @mark 13 ; X2 ; Wyvern 2, di scorta: entra dal round 2
+@mark 14 ; H17 ; Camminamento in cima alle mura: +10,5 m, largo 3 m
 @tipo tattica esterno
 @luogo Hammerfist ≈372 DR, il cortile interno e la porta principale
 @quota 620 m ; s.l.m. [CANONE — DM 2026-11-04: piana a 520 m, come nel 1372 di ARC-08]
