@@ -19,7 +19,9 @@ unità UVTT il centro di [c, r] è (c + 0.5, r + 0.5), come le `lights` di
 con il collaudo delle mappe (porte aperte, diagonale fermata da un muro) e i
 muri che fermano la vista con `dmcore.legenda.muri`, gli stessi dell'export
 UVTT, più le porte che fermano la vista (chiuse, come i `portals` esportati; la
-grata 🥅 lascia vedere). La specifica Universal VTT non è stata letta: il formato
+grata 🥅 lascia vedere). La descrizione del formato pubblicata da Arkenforge
+(https://arkenforge.com/universal-vtt-files/, letta il 22/12/2026) conferma che
+posizioni e misure sono in quadretti. Il formato scritto qui
 è quello di `export_uvtt.py` (`format` 0.3, unità di griglia).
 
 `quota_m` è sullo stesso riferimento della `quota` della mappa: un token in volo

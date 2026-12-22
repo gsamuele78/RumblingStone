@@ -484,9 +484,16 @@ salta con un avviso.
 
 **Le celle.** `[colonna, riga]`, intere, da 0, origine in alto a sinistra: la
 convenzione di `at` nel contratto e delle `lights` di `export_uvtt.py`. In
-unità di griglia UVTT il centro di `[c, r]` è `(c + 0.5, r + 0.5)`. La
-convenzione è ricavata da `export_uvtt.py` (`format` 0.3): la specifica
-Universal VTT non è stata letta.
+unità di griglia UVTT il centro di `[c, r]` è `(c + 0.5, r + 0.5)`.
+
+La [descrizione del formato Universal VTT](https://arkenforge.com/universal-vtt-files/)
+pubblicata da Arkenforge (letta il 22/12/2026; il formato è di Megasploot, e
+questa non è una sua specifica) dice che posizioni e misure sono in quadretti:
+`map_size` in quadretti, `pixels_per_grid` intero, muri, porte e luci come punti
+`{x, y}`. La cella `[c, r]` copre quindi il quadretto da `(c, r)` a
+`(c + 1, r + 1)`. Il verificatore assume `map_origin` a zero, come scrive
+`export_uvtt.py`; l'origine in alto a sinistra è la convenzione di
+`export_uvtt.py`, la pagina non la dichiara.
 
 **Limiti:**
 
