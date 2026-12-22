@@ -13,45 +13,45 @@ Bocciate da skills-ref: 0.
 
 ## Sulle sonde
 
-I due validatori danno esiti diversi su 13 sonde su 31.
+I due validatori danno esiti diversi su 7 sonde su 31.
 
 | Sonda | Che cosa prova | Specifica | Nostro | skills-ref | Primo motivo di skills-ref |
 |---|---|---|---|---|---|
 | minima | solo `name` e `description` | valida | valida | valida |  |
 | campi-facoltativi | tutti i campi facoltativi | valida | valida | valida |  |
 | **campo-sconosciuto** | un campo che la specifica non elenca | non lo dice | valida | non valida | Unexpected fields in frontmatter: versione. Only ['allowed-tools', 'compatibility', 'de... |
-| **nome-maiuscolo** | `name` solo minuscole | non valida | valida | non valida | Skill name 'Nome-Maiuscolo' must be lowercase |
-| **nome-trattino-iniziale** | `name` non inizia con un trattino | non valida | valida | non valida | Skill name cannot start or end with a hyphen |
-| **nome-doppio-trattino** | `name` senza `--` | non valida | valida | non valida | Skill name cannot contain consecutive hyphens |
-| **nome-sottolineato** | `name` solo lettere, numeri, trattini | non valida | valida | non valida | Skill name 'con_sottolineato' contains invalid characters. Only letters, digits, and hy... |
+| nome-maiuscolo | `name` solo minuscole | non valida | non valida | non valida | Skill name 'Nome-Maiuscolo' must be lowercase |
+| nome-trattino-iniziale | `name` non inizia con un trattino | non valida | non valida | non valida | Skill name cannot start or end with a hyphen |
+| nome-doppio-trattino | `name` senza `--` | non valida | non valida | non valida | Skill name cannot contain consecutive hyphens |
+| nome-sottolineato | `name` solo lettere, numeri, trattini | non valida | non valida | non valida | Skill name 'con_sottolineato' contains invalid characters. Only letters, digits, and hy... |
 | nome-accentato | lettera accentata (la specifica dice `unicode` e `a-z`) | non lo dice | valida | valida |  |
-| **nome-trattino-finale** | `name` non finisce con un trattino | non valida | valida | non valida | Skill name cannot start or end with a hyphen |
+| nome-trattino-finale | `name` non finisce con un trattino | non valida | non valida | non valida | Skill name cannot start or end with a hyphen |
 | nome-64 | `name` di 64 caratteri | valida | valida | valida |  |
-| **nome-65** | `name` al massimo 64 caratteri | non valida | valida | non valida | Skill name 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' exceeds ... |
+| nome-65 | `name` al massimo 64 caratteri | non valida | non valida | non valida | Skill name 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' exceeds ... |
 | nome-diverso | `name` uguale alla cartella | non valida | non valida | non valida | Directory name 'altra-cartella' must match skill name 'nome-diverso' |
 | nome-mancante | `name` obbligatorio | non valida | non valida | non valida | Missing required field in frontmatter: name |
 | descrizione-mancante | `description` obbligatoria | non valida | non valida | non valida | Missing required field in frontmatter: description |
 | descrizione-vuota | `description` non vuota | non valida | non valida | non valida | Field 'description' must be a non-empty string |
 | descrizione-oltre-1024 | `description` al massimo 1024 caratteri | non valida | non valida | non valida | Description exceeds 1024 character limit (1025 chars) |
 | descrizione-1024 | `description` di 1024 caratteri | valida | valida | valida |  |
-| **descrizione-elenco** | `description` è una stringa | non valida | valida | non valida | Field 'description' must be a non-empty string |
+| descrizione-elenco | `description` è una stringa | non valida | non valida | non valida | Field 'description' must be a non-empty string |
 | compatibilita-500 | `compatibility` di 500 caratteri | valida | valida | valida |  |
-| compatibilita-vuota | `compatibility` ha almeno 1 carattere | non valida | valida | valida |  |
-| **compatibilita-oltre-500** | `compatibility` al massimo 500 caratteri | non valida | valida | non valida | Compatibility exceeds 500 character limit (501 chars) |
-| **compatibilita-elenco** | `compatibility` è una stringa | non valida | valida | non valida | Field 'compatibility' must be a string |
-| metadata-stringa | `metadata` è una mappa | non valida | valida | valida |  |
-| metadata-elenco | `metadata` è una mappa, non un elenco | non valida | valida | valida |  |
-| metadata-annidata | `metadata` ha valori stringa | non valida | valida | valida |  |
+| **compatibilita-vuota** | `compatibility` ha almeno 1 carattere | non valida | non valida | valida |  |
+| compatibilita-oltre-500 | `compatibility` al massimo 500 caratteri | non valida | non valida | non valida | Compatibility exceeds 500 character limit (501 chars) |
+| compatibilita-elenco | `compatibility` è una stringa | non valida | non valida | non valida | Field 'compatibility' must be a string |
+| **metadata-stringa** | `metadata` è una mappa | non valida | non valida | valida |  |
+| **metadata-elenco** | `metadata` è una mappa, non un elenco | non valida | non valida | valida |  |
+| **metadata-annidata** | `metadata` ha valori stringa | non valida | non valida | valida |  |
 | **metadata-in-linea** | `metadata` scritta in linea (`{a: b}`) | valida | valida | non valida | Invalid YAML in frontmatter: While scanning |
-| **strumenti-in-linea** | `allowed-tools` è una stringa, non un elenco | non valida | valida | non valida | Invalid YAML in frontmatter: While scanning |
-| strumenti-elenco | `allowed-tools` è una stringa (elenco a righe) | non valida | valida | valida |  |
-| **chiave-doppia** | chiave ripetuta (YAML la vieta) | non lo dice | valida | non valida | Invalid YAML in frontmatter: While parsing |
+| strumenti-in-linea | `allowed-tools` è una stringa, non un elenco | non valida | non valida | non valida | Invalid YAML in frontmatter: While scanning |
+| **strumenti-elenco** | `allowed-tools` è una stringa (elenco a righe) | non valida | non valida | valida |  |
+| chiave-doppia | chiave ripetuta (YAML la vieta) | non lo dice | non valida | non valida | Invalid YAML in frontmatter: While parsing |
 | senza-frontmatter | il frontmatter è obbligatorio | non valida | non valida | non valida | SKILL.md must start with YAML frontmatter (---) |
 | frontmatter-aperto | il frontmatter si chiude con `---` | non valida | non valida | non valida | SKILL.md frontmatter not properly closed with --- |
 
 ## Contro la specifica
 
-- Non valide per la specifica e accettate dal nostro: `nome-maiuscolo`, `nome-trattino-iniziale`, `nome-doppio-trattino`, `nome-sottolineato`, `nome-trattino-finale`, `nome-65`, `descrizione-elenco`, `compatibilita-vuota`, `compatibilita-oltre-500`, `compatibilita-elenco`, `metadata-stringa`, `metadata-elenco`, `metadata-annidata`, `strumenti-in-linea`, `strumenti-elenco`.
+- Non valide per la specifica e accettate dal nostro: nessuna.
 - Non valide per la specifica e accettate da skills-ref: `compatibilita-vuota`, `metadata-stringa`, `metadata-elenco`, `metadata-annidata`, `strumenti-elenco`.
 - Valide per la specifica e bocciate dal nostro: nessuna.
 - Valide per la specifica e bocciate da skills-ref: `metadata-in-linea`.

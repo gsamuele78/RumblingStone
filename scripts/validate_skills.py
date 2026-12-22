@@ -6,6 +6,8 @@ Checks (hard errors, exit 1):
   1. Every skills/<name>/SKILL.md has YAML frontmatter with:
      - name  == directory name
      - description (non-empty, at most 1024 characters: agentskills.io spec)
+     - name, compatibility, metadata and allowed-tools follow the same spec
+       (R-307); a key written twice is an error, an unknown field a warning
   2. Every markdown link [text](path) in skills/**/*.md that points to a
      relative path resolves to an existing file/dir (repo-relative fallback).
   3. Every data YAML in scripts/ (catalogs, alliances, loot, map templates)
@@ -42,14 +44,42 @@ DATA_YAML_GLOBS = [
 ]
 
 
+class _SenzaDoppioni(yaml.SafeLoader):
+    """SafeLoader che rifiuta una chiave scritta due volte: PyYAML tiene l'ultima e tace."""
+
+
+class ChiaveRipetuta(yaml.YAMLError):
+    pass
+
+
+def _mappa_senza_doppioni(loader, nodo, deep=False):
+    viste = set()
+    for chiave, _ in nodo.value:
+        if not isinstance(chiave, yaml.ScalarNode):
+            continue  # una chiave composta la rifiuta gia' PyYAML
+        if chiave.value in viste:
+            raise ChiaveRipetuta(f"chiave ripetuta: {chiave.value}")
+        viste.add(chiave.value)
+    return yaml.SafeLoader.construct_mapping(loader, nodo, deep=deep)
+
+
+_SenzaDoppioni.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _mappa_senza_doppioni)
+
+
 def parse_frontmatter(text: str) -> dict | None:
+    """Il frontmatter come mappa, None se manca o non si legge.
+
+    Solleva `ChiaveRipetuta` se una chiave compare due volte.
+    """
     if not text.startswith("---"):
         return None
     parts = text.split("---", 2)
     if len(parts) < 3:
         return None
     try:
-        data = yaml.safe_load(parts[1])
+        data = yaml.load(parts[1], Loader=_SenzaDoppioni)
+    except ChiaveRipetuta:
+        raise
     except yaml.YAMLError:
         return None
     return data if isinstance(data, dict) else None
@@ -57,6 +87,42 @@ def parse_frontmatter(text: str) -> dict | None:
 
 #: Il tetto della specifica agentskills.io per il campo `description`.
 TETTO_DESCRIZIONE = 1024
+#: Gli altri limiti e campi della specifica (letta il 2026-12-22, R-307).
+TETTO_NOME = 64
+TETTO_COMPATIBILITA = 500
+CAMPI_SPECIFICA = ("name", "description", "license", "compatibility", "metadata", "allowed-tools")
+
+
+def errori_specifica(fm: dict) -> list[str]:
+    """I vincoli della specifica su `name` e sui campi facoltativi.
+
+    La lettera accentata in `name` passa: la specifica dice sia `unicode` sia `a-z`.
+    Un numero o un vero/falso in `metadata` passa: senza virgolette YAML lo legge
+    così, ma l'autore ha scritto uno scalare.
+    """
+    errori = []
+    nome = fm.get("name")
+    if not isinstance(nome, str):
+        errori.append(f"name deve essere una stringa, non {type(nome).__name__}")
+    else:
+        if len(nome) > TETTO_NOME:
+            errori.append(f"name di {len(nome)} caratteri, oltre i {TETTO_NOME}")
+        if (nome != nome.lower() or not all(c.isalnum() or c == "-" for c in nome)
+                or nome.startswith("-") or nome.endswith("-") or "--" in nome):
+            errori.append(f"name {nome!r}: solo minuscole, numeri e trattini singoli, "
+                          "senza trattino all'inizio o alla fine")
+    if "compatibility" in fm:
+        c = fm["compatibility"]
+        if not isinstance(c, str) or not 1 <= len(c) <= TETTO_COMPATIBILITA:
+            errori.append(f"compatibility deve essere un testo da 1 a {TETTO_COMPATIBILITA} caratteri")
+    if "metadata" in fm:
+        m = fm["metadata"]
+        if not isinstance(m, dict) or not all(
+                isinstance(k, str) and isinstance(v, (str, int, float)) for k, v in m.items()):
+            errori.append("metadata deve essere una mappa da stringa a stringa")
+    if "allowed-tools" in fm and not isinstance(fm["allowed-tools"], str):
+        errori.append("allowed-tools deve essere un testo separato da spazi, non un elenco")
+    return errori
 
 
 def check_skills(root: Path) -> tuple[list[str], list[str]]:
@@ -73,8 +139,12 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
             errors.append(f"{skill.relative_to(root)}: missing SKILL.md")
             continue
         text = skill_md.read_text(encoding="utf-8")
-        fm = parse_frontmatter(text)
         rel = skill_md.relative_to(root)
+        try:
+            fm = parse_frontmatter(text)
+        except ChiaveRipetuta as e:
+            errors.append(f"{rel}: {e}")
+            continue
         if fm is None:
             errors.append(f"{rel}: missing or unparseable YAML frontmatter")
             continue
@@ -82,9 +152,12 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
             errors.append(
                 f"{rel}: frontmatter name {fm.get('name')!r} != directory name {skill.name!r}"
             )
-        descrizione = str(fm.get("description") or "")
-        if not descrizione.strip():
-            errors.append(f"{rel}: frontmatter description missing/empty")
+        errors += [f"{rel}: {e}" for e in errori_specifica(fm)]
+        warnings += [f"{rel}: campo {k!r} fuori dalla specifica agentskills.io"
+                     for k in fm if k not in CAMPI_SPECIFICA]
+        descrizione = fm.get("description") or ""
+        if not isinstance(descrizione, str) or not descrizione.strip():
+            errors.append(f"{rel}: frontmatter description missing/empty or not a string")
         # La specifica agentskills.io fissa la descrizione a 1024 caratteri.
         # Misurato il 2026-09-30 con lo `skill_lint.py` di awesome-llm-apps
         # (PIANO-AGENT-SKILLS-ESTERNE L6): tre skill oltre, 1.068-1.195.
