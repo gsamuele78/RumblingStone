@@ -240,3 +240,126 @@ class TestIndiceStampa(unittest.TestCase):
         self.assertIn("#context [(EL \\~13-14)];", ix.fuori_dai_segnalibri("Duro (EL \\~13-14)"))
         fuori = ix.applica_a('#capitolo-aperto("M", none)\n== Tintore — GS 1/3\n', {}).typ
         self.assertIn('t: "Tintore"', fuori)
+
+class TestDiChiEIlRimando(unittest.TestCase):
+    """Un «§» non casca mai su un documento a caso."""
+
+    def _vol(self, typ: str, capitoli: dict):
+        e = ix.applica_a(typ, capitoli, profondita=2)
+        nomi = {v: k for k, v in e.chiavi.items()}
+        return e, [nomi[i] for i in re.findall(r'"(rs-a-\d+)"', _ultima(e))]
+
+    DUE = ('#capitolo-aperto("I · Uno", none)\n== §2 — PRIMA\n== §7 — SETTE\n'
+           '#capitolo-aperto("II · Due", none)\n== §2 — SECONDA\n== §3 — TERZA\n')
+
+    @staticmethod
+    def _capitoli(**altri):
+        return {"I · Uno": ix.Capitolo("I · Uno", master=1),
+                "II · Due": ix.Capitolo("II · Due", master=2), **altri}
+
+    def test_due_master_senza_direttiva_si_segnala(self):
+        e, dove = self._vol(self.DUE + '#capitolo-aperto("III · Note", none)\nvedi (§2).\n',
+                            self._capitoli())
+        self.assertEqual(e.ambigui, [("III · Note", "2", ["I · Uno", "II · Due"])])
+        self.assertEqual(dove, [])
+
+    def test_un_solo_master_ha_la_sezione(self):
+        e, dove = self._vol(self.DUE + '#capitolo-aperto("III · Note", none)\nvedi (§3).\n',
+                            self._capitoli())
+        self.assertEqual((e.ambigui, dove), ([], ["II · Due:3"]))
+
+    def test_il_paragrafo_nudo_di_un_master_non_va_in_un_altro(self):
+        e, dove = self._vol(self.DUE + 'vedi (§7).\n', self._capitoli())
+        self.assertEqual((dove, len(e.senza_pagina)), ([], 1))
+
+    def test_chi_numera_senza_segno_parla_delle_sue(self):
+        typ = self.DUE + '#capitolo-aperto("III · Supplemento", none)\n== 2. La caduta\nvedi (§2).\n'
+        _, dove = self._vol(typ, self._capitoli())
+        self.assertEqual(dove, ["III · Supplemento:2"])
+
+    def test_un_nome_dichiarato_cita_il_capitolo(self):
+        capitoli = self._capitoli(**{"III · Il barile": ix.Capitolo("III · Il barile", detto="supplemento")})
+        typ = self.DUE + '#capitolo-aperto("III · Il barile", none)\n== 10. Dopo\n' \
+            '#capitolo-aperto("II · Due", none)\n'
+        for frase in ("vedi (supplemento, §10).", "le righe del §10 del supplemento."):
+            _, dove = self._vol(typ + frase + "\n", dict(capitoli))
+            self.assertEqual(dove, ["III · Il barile:10"], frase)
+
+    def test_il_nome_del_file_cita_il_capitolo(self):
+        capitoli = {"I · Regole": ix.Capitolo("I · Regole", file="P2D-PALIO-AVVENTURA"),
+                    "II · Campagna": ix.Capitolo("II · Campagna", file="P2D-PALIO-INTEGRAZIONE")}
+        typ = ('#capitolo-aperto("I · Regole", none)\n== 2. Ruoli\n'
+               '#capitolo-aperto("II · Campagna", none)\n== 2. Consiglio\n'
+               '#capitolo-aperto("I · Regole", none)\nil voto (INTEGRAZIONE §2).\n')
+        _, dove = self._vol(typ, capitoli)
+        self.assertEqual(dove, ["II · Campagna:2"])
+
+    def test_elenco_nella_stessa_riga_resta_nello_stesso_documento(self):
+        typ = self.DUE + '#capitolo-aperto("III · Note", none)\n== §2 — QUI\nleggi DEF-2 §3, §2.\n'
+        _, dove = self._vol(typ, self._capitoli())
+        self.assertEqual(dove, ["II · Due:3", "II · Due:2"])
+
+    def test_riga_di_una_tabella_e_del_capitolo_stesso(self):
+        typ = self.DUE + '#capitolo-aperto("III · Note", none)\nil portale (§2, riga 6).\n'
+        e, dove = self._vol(typ, self._capitoli())
+        self.assertEqual((dove, e.ambigui, len(e.senza_pagina)), ([], [], 1))
+
+    def test_direttiva_con_un_nome(self):
+        capitoli = self._capitoli(**{
+            "III · Il barile": ix.Capitolo("III · Il barile", detto="supplemento"),
+            "IV · Note": ix.Capitolo("IV · Note", direttive={
+                ix.norma("Variante"): ix.Direttiva(rimandi="supplemento")})})
+        typ = self.DUE + ('#capitolo-aperto("III · Il barile", none)\n== 2. La caduta\n'
+                          '#capitolo-aperto("IV · Note", none)\n== Variante\nvedi (§2).\n')
+        _, dove = self._vol(typ, capitoli)
+        self.assertEqual(dove, ["III · Il barile:2"])
+        self.assertEqual(ix.leggi_direttive("## T\n<!-- rimandi: Supplemento -->\n")["t"].rimandi,
+                         "supplemento")
+
+    def test_ripiego_7a_su_7_solo_se_7a_non_ha_titolo(self):
+        typ = ('#capitolo-aperto("I · Uno", none)\n== §7 — SETTE\n=== 7a. Il salto\nvedi (§7a).\n')
+        capitoli = {"I · Uno": ix.Capitolo("I · Uno", master=1)}
+        e, dove = self._vol(typ, capitoli)
+        self.assertEqual((dove, e.ripieghi), (["I · Uno:7a"], {}))
+        e, dove = self._vol(typ.replace("=== 7a. Il salto\n", ""), capitoli)
+        self.assertEqual((dove, e.ripieghi), (["I · Uno:7"], {"7a": "7"}))
+        self.assertIn("§7a→§7", ix.riassunto(e))
+
+    def test_il_rimando_usa_il_titolo_che_sta_in_pagina(self):
+        typ = ('#capitolo-aperto("I · Uno", none)\n== §1 — HIGHLIGHT PER PG\n'
+               '== §2 — GLI XORN DELLA FORESTA\nleggi §1 e poi §2.\n')
+        capitoli = {"I · Uno": ix.Capitolo("I · Uno", master=1, direttive={
+            ix.norma("§1 — HIGHLIGHT PER PG"): ix.Direttiva(breve="Il momento di ogni PG"),
+            ix.norma("§2 — GLI XORN DELLA FORESTA"): ix.Direttiva(breve="Gli Xorn")})}
+        e = ix.applica_a(typ, capitoli, corpus="Il highlight per i PG.")
+        self.assertIn("«Highlight per PG»", _ultima(e))
+        self.assertIn("«Gli Xorn»", _ultima(e))
+
+
+class TestTitoliEDirettive(unittest.TestCase):
+
+    def test_un_titolo_corto_non_si_taglia(self):
+        for titolo in ("Giorno 3 — la Corsa", "Mappa T-1 — il piano", "3.2 · Variante: la lotta"):
+            self.assertIn(titolo.split()[-1], ix.titolo_breve_auto(titolo, ""))
+
+    def test_un_titolo_lunghissimo_si_ferma_solo_se_resta_intero(self):
+        lungo = "Il tramonto sulle mura di Hammerfist — " + "parole " * 8
+        self.assertEqual(ix.titolo_breve_auto(lungo, ""), "Il tramonto sulle mura di Hammerfist")
+        monco = "Giorno 3 — " + "parole " * 12
+        self.assertIn("parole", ix.titolo_breve_auto(monco, ""))
+
+    def test_sigle_e_nomi_delle_mappe_restano(self):
+        corpus = "a 3 m dal png, il pg e la mappa m"
+        self.assertEqual(ix.titolo_breve_auto("PG E PNG SULLA MAPPA M7-A", corpus),
+                         "PG e PNG sulla mappa M7-A")
+
+    def test_una_direttiva_non_fa_di_una_sezione_uno_scontro(self):
+        import domande_developer as dd
+        md = "## 7b. La porta\n<!-- livello: EL 11 -->\n\nUna stanza vuota.\n"
+        self.assertEqual(dd.analizza(md), dd.analizza(md.replace("<!-- livello: EL 11 -->\n", "")))
+
+    def test_una_direttiva_in_fondo_al_file_si_toglie(self):
+        from dmcore.testo import togli_blocchi_storici
+        for nota in ("<!-- breve: X -->", "<!-- detto: supplemento -->", "<!-- livello: EL 3 -->"):
+            self.assertNotIn(nota, togli_blocchi_storici("## Titolo\n" + nota))
+

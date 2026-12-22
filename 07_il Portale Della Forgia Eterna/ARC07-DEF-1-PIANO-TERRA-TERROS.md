@@ -1503,6 +1503,7 @@ centro. Due hazard opzionali, ognuno con il suo esito:
 
 ### 7b. ⚒️ ANTICAMERA DELLA MAGNETITE — La Sentinella (risveglio pieno dei Bracieri)
 <!-- breve: La Sentinella di Mithral -->
+<!-- livello: EL 11 -->
 
 > **Il beat di Tordek.** Stanza esagonale (18 m), pareti di **Magnetite
 > Stellare** (roccia nera venata di viola elettrico). La porta si sigilla con

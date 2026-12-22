@@ -17,10 +17,15 @@ I commenti nei sorgenti, subito sotto un titolo, lo guidano:
 * ``<!-- livello: EL 13 -->``     il livello dell'incontro, stampato accanto al
   titolo nella pagina: non nell'indice né nei segnalibri;
 * ``<!-- rimandi: master 1 -->``    i «§» di questa sezione sono del master 1
-  (non «DEF-1», che l'esportatore traduce in «cap. II»).
+  (non «DEF-1», che l'esportatore traduce in «cap. II»). Al posto di «master n»
+  va anche un nome di `detto`: ``<!-- rimandi: supplemento -->``;
+* ``<!-- detto: supplemento -->``   sotto il primo titolo: «supplemento, §10»
+  punta a questo capitolo.
 
-Un rimando si risolve nel capitolo che lo contiene, poi nel master. Se punta a
-un documento fuori dal volume (ADR, scheda, master non stampato) esce
+Un rimando si risolve nel capitolo che lo contiene (anche se numera le sezioni
+senza «§»), poi nel suo master, poi nell'unico master che ha quella sezione. Se
+i master sono due o più l'esportazione si ferma. Se il rimando punta a un
+documento fuori dal volume (ADR, scheda, master non stampato) esce
 «sezione N», senza pagina: un numero non si inventa.
 """
 from __future__ import annotations
@@ -30,10 +35,18 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from dmcore.schede import SchedaError
 from dmcore.testo import (capitoli_del_volume, leggi_per_la_stampa,
                           titolo_del_master)
 
 TYP = Path(__file__).resolve().parent.parent / "typst" / "indice-stampa.typ"
+
+
+class RimandoAmbiguo(SchedaError):
+    """Un «§» che sta in più documenti: l'esportatore si ferma e lo dice.
+
+    Figlia di `SchedaError` perché l'esportatore la intercetta già.
+    """
 
 
 # ── direttive e titoli ──────────────────────────────────────────────────────
@@ -42,7 +55,8 @@ TYP = Path(__file__).resolve().parent.parent / "typst" / "indice-stampa.typ"
 class Direttiva:
     breve: str = ""
     incontro: str = ""        # «EL 13»: in pagina, non in indice né nei segnalibri
-    rimandi: int = 0          # il master n a cui appartengono i «§» della sezione
+    rimandi: "int | str" = 0  # di chi sono i «§» della sezione: master n o `detto`
+    detto: str = ""           # come il testo chiama il capitolo: «supplemento»
     livello: int = 0
 
 
@@ -53,6 +67,8 @@ class Capitolo:
     master: int = 0           # n di ARC*-DEF-n, 0 se non è un master
     nome_master: str = ""     # il titolo del master, per i rimandi «Titolo» §N
     lettera: bool = False     # pagina ✉ da consegnare
+    detto: str = ""           # «supplemento», «regia»: «supplemento, §10»
+    file: str = ""            # il nome del sorgente: «INTEGRAZIONE §2» lo cita
     direttive: dict = field(default_factory=dict)
 
 
@@ -69,7 +85,7 @@ def norma(titolo: str) -> str:
 
 
 _TITOLO_MD = re.compile(r"^(#{1,4})\s+(.*?)\s*$")
-_DIRETTIVA = re.compile(r"^\s*<!--\s*(breve|livello|rimandi):\s*(.*?)\s*-->\s*$")
+_DIRETTIVA = re.compile(r"^\s*<!--\s*(breve|livello|rimandi|detto):\s*(.*?)\s*-->\s*$")
 
 
 def leggi_direttive(md: str) -> "dict[str, Direttiva]":
@@ -87,8 +103,11 @@ def leggi_direttive(md: str) -> "dict[str, Direttiva]":
                 d.breve = m.group(2)
             elif m.group(1) == "livello":
                 d.incontro = m.group(2)
-            elif n := re.search(r"master (\d+)", m.group(2)):
-                d.rimandi = int(n.group(1))
+            elif m.group(1) == "detto":
+                d.detto = m.group(2)
+            else:                       # «master 3», oppure un nome di `detto`
+                n = re.fullmatch(r"master (\d+)", m.group(2))
+                d.rimandi = int(n.group(1)) if n else m.group(2).lower()
         elif riga.strip() and not riga.strip().startswith("<!--"):
             titolo = None
     return fuori
@@ -143,6 +162,10 @@ _ROMANI = re.compile(r"^(?=[IVX])(?:XL|X{0,3})(?:IX|IV|V?I{0,3})$")
 _CORTE = frozenset("a ai al che col da dal dei del di e gli i il in l la le lo ma ne né non o per su sul tra un uno una".split())
 
 
+# restano maiuscole anche se da qualche parte il testo le scrive diverse
+_SIGLE = frozenset("CA CD CR DM DR EL GS MO PE PF PG PNG PX SRD TS XP".split())
+
+
 def _sgrida(testo: str, corpus: str) -> str:
     """Le parole gridate tornano come il testo le scrive altrove."""
     forme: dict[str, dict[str, int]] = {}
@@ -153,8 +176,10 @@ def _sgrida(testo: str, corpus: str) -> str:
 
     def parola(m: "re.Match") -> str:
         w = m.group(0)
-        if not w.isupper() or (_ROMANI.match(w) and len(w) > 1):
-            return w
+        attorno = m.string[max(0, m.start() - 1):m.start()] + m.string[m.end():m.end() + 1]
+        if not w.isupper() or (_ROMANI.match(w) and len(w) > 1) or w in _SIGLE \
+                or any(c.isdigit() or c == "-" for c in attorno) and len(w) <= 2:
+            return w                                        # «M7-A», «GS»
         if len(w) == 1 and any(c.islower() for c in testo):
             return w                                        # «Pista A»
         note = forme.get(w.lower())
@@ -174,7 +199,8 @@ def titolo_breve_auto(titolo: str, corpus: str) -> str:
     """Il titolo breve quando il sorgente non ne dichiara uno.
 
     Via icone, «§N —», numero di sezione, note fra parentesi, «INCONTRO 1:»,
-    maiuscolo gridato; se resta lungo, ci si ferma al primo « — ».
+    maiuscolo gridato; oltre 70 caratteri ci si ferma al primo « — », se quel
+    che resta ha almeno quattro parole.
     """
     t = _piano(titolo)
     t = re.sub(r"^[^\w«§(]+", "", t)
@@ -183,9 +209,11 @@ def titolo_breve_auto(titolo: str, corpus: str) -> str:
     t = re.sub(r"^[^\w«]+", "", t)
     t = re.sub(r"\s*\((?:[^()]|\([^()]*\))*\)", "", t)
     t = re.sub(r"(?i)^incontro \d+\s*:\s*", "", t)
-    if len(t) > 45:
+    # si taglia solo un titolo davvero lungo, e solo se quel che resta dice
+    # ancora di che parla: un titolo monco non si ritrova in pagina
+    if len(t) > 70:
         testa = re.split(r"\s+[—–]\s+|:\s+", t)[0]
-        if len(testa) >= 8:
+        if len(testa.split()) >= 4:
             t = testa
     return _sgrida(t, corpus).strip(" .·—–-")
 
@@ -212,6 +240,7 @@ class Esito:
     forme: dict = field(default_factory=dict)         # forma → quanti
     senza_pagina: list = field(default_factory=list)  # (capitolo, riga)
     ripieghi: dict = field(default_factory=dict)      # chiave chiesta → usata
+    ambigui: list = field(default_factory=list)       # (capitolo, chiave, candidati)
 
 
 _CHIAVE = (r"(?:MAPPE\b|\d+(?:[a-z](?![a-z]))?(?:-\d+[a-z]?(?![a-z]))?(?:-(?:bis|ter))?(?:\.\d+)?"
@@ -238,7 +267,7 @@ _NOME_GIA = re.compile(
     r"(?:\bmaster|\bstatblocc?o?\b|Quick-Reference|\bContingenze|\bScena \d+|Echo Ledger|»(?![)])|\bcap\. [IVXL]+|\bcapitolo [IVXL]+"
     r"|\bDEF-\d+)[\s,`\]\*#\"\);]*$", re.I)
 _ESTERNO = re.compile(
-    r"(?:ADR-\d+|\bSRD\b|\bERRATA\b|\.md\b|\b[Ss]cheda (?:dei|del|della|di) [^§.;()|]{0,25}|#raw\(\"[^\"]*\"\)|\bPDF\b)[\s,`\"\);\\]*$")
+    r"(?:ADR-\d+|\bv\d+\b|\bSRD\b|\bERRATA\b|\.md\b|\b[Ss]cheda (?:dei|del|della|di) [^§.;()|]{0,25}|#raw\(\"[^\"]*\"\)|\bPDF\b)[\s,`\"\);\\]*$")
 _CODA = re.compile(r"^(\s+(?:[Ff]ase \d+|Opzione [A-Z]))(?![\w-])")
 
 
@@ -255,8 +284,10 @@ def _in_stringa(prima: str) -> bool:
 
 
 class _Volume:
-    def __init__(self, ancore: "list[Ancora]", capitoli: "dict[str, Capitolo]", esito: Esito):
+    def __init__(self, ancore: "list[Ancora]", capitoli: "dict[str, Capitolo]", esito: Esito,
+                 titoli: "dict[str, list[str]] | None" = None):
         self.capitoli, self.esito = capitoli, esito
+        self.titoli = titoli or {}
         self.per_cap: dict[str, dict[str, list[Ancora]]] = {}
         for a in ancore:
             self.per_cap.setdefault(a.cap, {}).setdefault(a.chiave, []).append(a)
@@ -271,25 +302,77 @@ class _Volume:
             if nuovo != k:
                 varianti.append(nuovo)
                 k = nuovo
-        masters = [c for c, cap in self.capitoli.items() if cap.master]
         for v in varianti:
-            if solo is not None:
-                ordine = [(solo, False)]
-            else:
-                ordine = [(qui, not proprio)] + [(c, False) for c in masters if c != qui] \
-                    + [(qui, False)] + [(c, False) for c in self.per_cap]
-            for cap, solo_segno in ordine:
-                for a in self.per_cap.get(cap, {}).get(v, []):
-                    if not solo_segno or a.segno:
-                        if v != chiave:
-                            self.esito.ripieghi[chiave] = v
-                        return a
+            for gruppo, solo_segno in self._ordine(qui, solo, proprio):
+                trovate = []
+                for cap in gruppo:
+                    for a in self.per_cap.get(cap, {}).get(v, []):
+                        if not solo_segno or a.segno:
+                            trovate.append(a)
+                            break
+                if not trovate:
+                    continue
+                # due master diversi (o due capitoli qualunque): non si tira a sorte
+                if len({self._di_chi(a.cap) for a in trovate}) > 1:
+                    self.esito.ambigui.append((qui, chiave, [a.cap for a in trovate]))
+                    return None
+                if v != chiave:
+                    self.esito.ripieghi[chiave] = v
+                return trovate[0]
         return None
+
+    def ha(self, cap: "str | None", chiave: str) -> bool:
+        return chiave in self.per_cap.get(cap or "", {})
+
+    def suo(self, qui: str, chiavi: "list[str]") -> bool:
+        """Il capitolo è di un master, e quel master ha le sezioni chieste."""
+        cap = self.capitoli.get(qui)
+        if not (cap and cap.master):
+            return any(a.segno for c in chiavi for a in self.per_cap.get(qui, {}).get(c, []))
+        return any(self.ha(t, c) for t in self.capitoli
+                   if self._di_chi(t) == self._di_chi(qui) for c in chiavi)
+
+    def nomina(self, cap: "str | None", dopo: str) -> bool:
+        """«§8, «Chi suona il corno»»: il titolo accanto è di quel capitolo."""
+        m = re.match(r",?\s*«([^»]+)»", dopo)
+        return bool(m) and any(t.startswith(norma(m.group(1))) for t in self.titoli.get(cap or "", []))
+
+    def _di_chi(self, cap: str) -> str:
+        """Più capitoli dello stesso master sono un documento solo."""
+        n = self.capitoli[cap].master if cap in self.capitoli else 0
+        return f"master {n}" if n else cap
+
+    def _ordine(self, qui: str, solo: "str | None", proprio: bool):
+        """I gruppi di capitoli in cui cercare, dal più vicino."""
+        if solo is not None:
+            stesso = [c for c in self.capitoli if c != solo and self._di_chi(c) == self._di_chi(solo)]
+            return [([solo], False), (stesso, False)]
+        masters = [c for c, cap in self.capitoli.items() if cap.master]
+        miei = [c for c in masters if self._di_chi(c) == self._di_chi(qui)]
+        # un capitolo che non è un master e numera le sezioni «2.» invece che
+        # «§2» (un supplemento) parla prima di tutto delle sue
+        numerato = qui not in masters and not any(
+            a.segno for ancore in self.per_cap.get(qui, {}).values() for a in ancore)
+        gruppi = [([qui], not (proprio or numerato)), ([c for c in miei if c != qui], False)]
+        if qui in masters:          # il «§» nudo di un master è suo: mai di un altro
+            return gruppi + [([qui], False)]
+        return gruppi + [([c for c in masters if c != qui], False), ([qui], False),
+                         ([c for c in self.per_cap if c != qui], False)]
 
     def capitolo_citato(self, prima: str) -> "tuple[bool, str | None]":
         """(c'è un capitolo scritto davanti, quale titolo o None se fuori volume)."""
         coda = r"[\s,`\]\)\"\*;\\]*$"
-        if m := re.search(r"(?:\bcap\.|\bcapitolo)\s+([IVXL]+)\b(?:#rif-pagina\([^)]*\))?" + coda, prima):
+        if m := re.search(r"\b([A-Z]{4,}(?:\d(?:-\d)?)?|Master)" + coda, prima):
+            # «INTEGRAZIONE §2»: il nome del file cita il documento
+            sigla = m.group(1).upper()
+            dove = [t for t, c in self.capitoli.items() if f"-{sigla}-" in f"-{c.file.upper()}-"]
+            if len(dove) == 1:
+                return True, dove[0]
+        nomi = {c.detto.lower(): t for t, c in self.capitoli.items() if c.detto}
+        for nome in {"supplemento", *nomi}:
+            if re.search(r"(?i)\b" + re.escape(nome) + coda, prima):
+                return True, nomi.get(nome)
+        if m := re.search(r"(?:\bcap\.|\bcapitolo)\s+([IVXL]+)\b(?:#rif-pagina\([^)]*\);?)?\s*(?:\\?\()?" + coda, prima):
             return True, next((t for t in self.capitoli if re.match(m.group(1) + r"\s*·", t)), None)
         # fra «Titolo» e «§» niente parentesi: «(«I due rami»), §6» cita altro
         if m := re.search(r"«([^«»]+)»" + r"[\s`\]\"\*\\]*,?\s*$", prima):
@@ -304,7 +387,10 @@ class _Volume:
         if m := re.search(r"\b(?:ARC\d+-)?DEF-(\d+)" + coda, prima):
             return True, next((t for t, c in self.capitoli.items() if c.master == int(m.group(1))), None)
         if re.search(r"\bmaster(?:\s+\\?#\d)?" + coda, prima):
-            return True, next((t for t, c in self.capitoli.items() if c.master), None)
+            masters = [t for t, c in self.capitoli.items() if c.master]
+            if len({self._di_chi(t) for t in masters}) > 1:
+                return False, None                  # «master» da solo non dice quale
+            return True, next(iter(masters), None)
         return False, None
 
 
@@ -316,17 +402,38 @@ def _lista(ids) -> str:
     return "((" + "".join(f'"{i}", ' for i in ids) + "))"
 
 
+_ELENCO = re.compile(r"(?:\s|,|\+|→|\be\b|\\?\((?:[^()]|\([^()]*\))*?\\?\)|#strong\[|#emph\[|\])*")
+# «§10 del supplemento»: il documento è scritto dopo il rimando
+_DOPO = re.compile(r"^\s+del(?:lo|la)?\s+(?:\#(?:strong|emph)\[)?(supplemento)\b")
+
+
 def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str | None]") -> str:
     esito = vol.esito
     pos = 0
+    ultimo, fine = (False, None), -1        # il documento citato dal rimando prima
     while m := _GRUPPO.search(riga, pos):
         prima, dopo = riga[:m.start()], riga[m.end():]
         chiavi = [c.strip() for c in re.findall(r"§\s?(" + _CHIAVE + ")", m.group(0))]
         aperture = re.search(r"(?:#strong\[|#emph\[)*$", prima).group(0)
         testa = prima[:len(prima) - len(aperture)]
         citato, cap = vol.capitolo_citato(prima)
+        if d := _DOPO.match(dopo):
+            citato, cap = vol.capitolo_citato(d.group(1))
+        # «DEF-2 §7-bis, §4 (A5, A7), §7»: l'elenco resta nello stesso documento
+        # e nella stessa riga un «§» che quel documento ha è ancora suo:
+        # «(GIORNO3-4 §4.1), un evento di giro (d10, §8)». Non se quel numero
+        # è anche di chi scrive, salvo che il titolo accanto dica di chi è
+        if not citato and ultimo[0] and (
+                _ELENCO.fullmatch(riga[fine:m.start()])
+                or vol.nomina(ultimo[1], dopo)
+                or (all(vol.ha(ultimo[1], c) for c in chiavi) and not vol.suo(qui, chiavi))):
+            citato, cap = ultimo
+        if not citato and re.match(r",?\s*riga \d", dopo):
+            citato, cap = True, qui                  # una riga di una tabella di qui
         if not citato and forzato[0]:
             citato, cap = forzato
+        if citato:
+            ultimo = (citato, cap)
         esterno = bool(_ESTERNO.search(testa)) or (citato and cap is None)
         proprio = bool(re.match(r"\s*qui (?:sotto|sopra)\b", dopo))
         ancore = [] if esterno else [vol.cerca(c, qui, cap if citato else None, proprio) for c in chiavi]
@@ -342,7 +449,7 @@ def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str 
             esito.senza_pagina.append((qui, riga.strip()))
             _conta(esito, "senza pagina", len(chiavi))
             riga = testa + aperture + nuovo + dopo
-            pos = len(testa + aperture + nuovo)
+            pos = fine = len(testa + aperture + nuovo)
             continue
 
         # un titolo che ha già le sue virgolette non ne prende altre
@@ -368,13 +475,8 @@ def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str 
             # il titolo è già scritto lì accanto
             if prep and _PREPOSIZIONI[prep.group(1).lower()] == "":
                 testa = testa[:prep.start()]
-                nuovo = ""
-                dopo = q.group(2) + f", #rs-pag{_lista(ids)};" + dopo[q.end():]
-                if aperture:
-                    dopo = dopo.replace("]", "", 0)
-            else:
-                nuovo = ""
-                dopo = q.group(2) + f", #rs-pag{_lista(ids)};" + dopo[q.end():]
+            nuovo = ""
+            dopo = q.group(2) + f", #rs-pag{_lista(ids)};" + dopo[q.end():]
             _conta(esito, "titolo già scritto", len(ids))
         else:
             if prep:
@@ -399,11 +501,11 @@ def _converti_riga(riga: str, qui: str, vol: _Volume, forzato: "tuple[bool, str 
         if coda:
             nuovo += " " + coda
         riga = testa + aperture + nuovo + dopo
-        pos = len(testa + aperture + nuovo)
+        pos = fine = len(testa + aperture + nuovo)
     return riga
 
 
-_CELLA_CITA = re.compile(r"^  \[\W*(?:cap\. [IVXL]+|«[^»]+»|(?:ARC\d+-)?DEF-\d+)\W*$")
+_CELLA_CITA = re.compile(r"^  \[\W*(?:cap\. [IVXL]+(?:#rif-pagina\([^)]*\);)?|«[^»]+»|(?:ARC\d+-)?DEF-\d+)\W*$")
 _TITOLO_TABELLA = re.compile(r'(sezione: ")§\s?[\w.-]+(?<![.-])\s*(?:[·—–-]\s*)?')
 _APRE = re.compile(r'^#capitolo-aperto\(("(?:[^"\\]|\\.)*")')
 _TITOLO = re.compile(r"^(=+)\s+(.*)$")
@@ -431,6 +533,7 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
     ancore: list[Ancora] = []
     info: dict[int, tuple] = {}
     minimo: dict[str, int] = {}
+    titoli_di: dict[str, list[str]] = {}
     qui = ""
     for i, riga in enumerate(righe):
         if m := _APRE.match(riga):
@@ -442,16 +545,20 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
         cap = capitoli.get(qui) or Capitolo(qui)
         lvl, corpo = len(m.group(1)), m.group(2)
         piano = _piano(corpo)
+        titoli_di.setdefault(qui, []).append(norma(piano))
         d = cap.direttive.get(norma(corpo))
         chiave, segno = chiave_sezione(re.sub(r"^[^\w§]+", "", piano))
         breve = _senza_el(d.breve if d and d.breve else titolo_breve_auto(corpo, corpus))
+        # il rimando deve far ritrovare il titolo stampato: il breve solo se
+        # compare tale e quale nel titolo, se no il titolo della pagina
+        citato = breve if norma(breve) in norma(piano) else _senza_el(titolo_breve_auto(corpo, corpus))
         mappa = _MAPPA.match(piano)
         if mappa and not (d and d.breve):
             breve = f"{mappa.group(1)} · {_sgrida(titolo_breve_auto(mappa.group(2), corpus), corpus)}"
         ident = ""
         if chiave:
             ident = f"rs-a-{len(ancore) + 1}"
-            ancore.append(Ancora(ident, qui, chiave, segno, breve))
+            ancore.append(Ancora(ident, qui, chiave, segno, citato))
             esito.chiavi.setdefault(f"{qui}:{chiave}", ident)
         escluso = bool(_FUORI_INDICE.match(re.sub(r"^\W+", "", piano)))
         if not mappa and not escluso:
@@ -460,7 +567,7 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
 
     for a in ancore:
         capitoli.setdefault(a.cap, Capitolo(a.cap))
-    vol = _Volume(ancore, capitoli, esito)
+    vol = _Volume(ancore, capitoli, esito, titoli_di)
     fuori: list[str] = []
     qui = ""
     forzato: tuple[bool, "str | None"] = (False, None)
@@ -484,7 +591,9 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
             if forzato[0] and lvl <= livello_forzato:
                 forzato = (False, None)
             if d and d.rimandi:
-                forzato = (True, next((t for t, c in capitoli.items() if c.master == d.rimandi), None))
+                chi = d.rimandi
+                forzato = (True, next((t for t, c in capitoli.items()
+                                       if chi == (c.master if isinstance(chi, int) else c.detto.lower())), None))
                 livello_forzato = lvl
             corpo = _TITOLO.match(riga).group(2)
             # «breve: -» tiene il titolo fuori dall'indice (un sottotitolo)
@@ -557,7 +666,8 @@ def _capitoli(man: dict, base: Path, elenco) -> "tuple[dict[str, Capitolo], str]
         fuori[titolo] = Capitolo(
             titolo, breve=d.breve if d else "", master=int(n.group(1)) if n else 0,
             nome_master=titolo_del_master(nome.group(1)) if nome else "",
-            lettera=titolo.startswith("✉"), direttive=direttive)
+            lettera=titolo.startswith("✉"), detto=d.detto if d else "", file=f.stem,
+            direttive=direttive)
     return fuori, "\n".join(corpus)
 
 
@@ -573,6 +683,11 @@ def applica(typ: str, man: dict, base: Path, elenco, radice: Path) -> Esito:
     profondita = 1 if man.get("indice_profondita") == 1 else 2
     esito = applica_a(typ, capitoli, profondita, corpus,
                     romani=bool(man.get("pagine_nei_rimandi")))
+    if esito.ambigui:
+        righe = sorted({f"«{q}»: §{k} sta in " + " e in ".join(f"«{c}»" for c in dove)
+                        for q, k, dove in esito.ambigui})
+        raise RimandoAmbiguo("rimandi ambigui, aggiungi <!-- rimandi: master N --> sotto il titolo "
+                             "della sezione:\n  " + "\n  ".join(righe))
 
     percorso = "/" + TYP.relative_to(radice).as_posix()
     testa = (f'#import "{percorso}": rs-pag, rs-num, rs-indice\n'
