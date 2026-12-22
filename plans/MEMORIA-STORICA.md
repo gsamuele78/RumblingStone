@@ -6739,6 +6739,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura contro gli script (21/12, OpenCV 5.1.0.95):** colore, muri, contrasto e strati del comando danno gli stessi byte degli script dell'esperimento sulle pitture v5 e v3 del 19/12 (differenza massima 0). Le misure storiche dello standard (saturazione 0,353, valore 0,532, RMS 0,250, colori 90, bordi 0,2567, Otsu 0,204) escono uguali sull'immagine con gli strati ritagliata di 54 px per lato; `misure` su `3-contrasto.png` dà 0,354, 0,542, 0,230, 94, 0,2354, 0,212 (gli script originali, sulla stessa immagine, danno lo stesso 0,212). La differenza segnalata dall'integratore viene quindi dall'immagine misurata, non dalla versione di OpenCV. Gate sugli oggetti della composita: AUC 0,849 richiamo 0,62 su `3-contrasto.png`, 0,865 e 0,71 sul ritaglio con gli strati, controllo negativo bocciato (0,502); sulle pitture pure era 0,92-0,998.
 - **Fatti da non perdere:** il prompt della v3 era di 109 token e ne venivano letti 77 (il nome dell'editore non è mai arrivato al modello); la v4, con ControlNet originale e prompt pulito, è identica alla v3 pixel per pixel; la v5 prende il ControlNet originale dal dataset privato, la v3 il mirror di terzi.
 - **Aperte dopo il 21/12:** OpenCV è in canale testing e serve l'ok del DM sulla PR #943; il comando non ritaglia gli strati per la misura (si fa a mano, vedi la guida); la v3 dello standard porta ancora il nome dell'editore nel prompt e il mirror di terzi, e la v4 darebbe le stesse immagini (da decidere con Jfs); una sola mappa e un solo seme; il gate d'uscita sulle licenze non è passato per nessuna immagine.
+
 ### MS-0549 · 2026-12-22 · R-128, pip-audit esclude il CVE di Pillow senza versione corretta
 
 - **Data:** 2026-12-22
@@ -6751,7 +6752,47 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `pip-audit -r requirements-dev.txt`: 1 vulnerabilità prima; con l'esclusione «No known vulnerabilities found, 1 ignored». Aperture di immagini senza `formats=`: 13 prima, 0 dopo; il test fallisce sul codice di main e passa sul nuovo.
 - **Questioni aperte:** da rivedere entro il 2027-01-22 o appena esce un Pillow corretto; l'esclusione va tolta allora.
 
-### MS-0550 · 2026-12-22 · R-307, skills-ref accanto a validate_skills.py
+### MS-0550 · 2026-12-22 · R-331, i percorsi difficili nel collaudo delle mappe
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0194
+- **Nodo:** R-331
+- **Temi:** mappe collaudo percorso nuoto pericolo folto dirupo deroga grafo
+- **Origine:** Jfs, 22/12, thread «Verificare il pathfinding nelle mappe»: i percorsi devono essere praticabili per giocatori, PNG, mostri e armate; in un secondo messaggio, che un attacco possa costruire passaggi temporanei.
+- **Testo:** `collaudo_mappe.py` ha quattro avvisi di classe A (`percorso/solo-a-nuoto`, `percorso/solo-nel-pericolo`, `percorso/solo-nel-folto`, `percorso/solo-sul-ciglio`). Ognuno toglie dal grafo un terreno letto dalla legenda (`swim`, `hazard` `major` o `lethal`, `move_cost` da 4, cella accanto a un vuoto con `hazard` `fall`) e conta i bersagli che i PG non raggiungono più. Valgono anche per le mappe strategiche.
+- **Decisioni:** nessuna libreria di grafi per il lotto A, perché basta la BFS del collaudo; `scipy.sparse.csgraph`, già in `requirements-dev.txt`, per il lotto B se i costi entrano nel grafo (62 ms contro 134 ms di NetworkX per costruire il grafo 120×80 sintetico, 4,8 ms contro 50 ms per sorgente); NetworkX solo per punti di articolazione e taglio minimo. Il rapporto proponeva i codici `raggiungibile/solo-...`: tenuti `percorso/` per non confonderli con gli errori E. Il numero ADR-0194 non è prenotato in `plans/adr-prenotati.json`.
+- **Misura:** corpus di 104 mappe, contro main: errori E da 4 a 4, avvisi da 87 a 94 (3 a nuoto, 2 nel pericolo, 2 nel folto, 0 sul ciglio), voto medio di `qualita_mappe` da 96,404 a 96,337; sette mappe a meno un punto e ancora «buone» (M7-E-gallerie-1372 A16, Hammerfist-L2 mappa 2A AC73, Foresta in Fiamme P1B X09, GSC-2 e QM-2 E18, GSC-5 e QM-5 Q14); 11 test nuovi, 83 verdi nei quattro file mappe.
+- **Questioni aperte:** se le sette mappe siano difetti o scelte volute (il fossato di Hammerfist e la vasca del Santuario di Sale sembrano volute, non verificato); l'avviso sul ciglio non scatta su nessuna mappa vera; il lotto B, le opere d'assedio temporanee come costo nel grafo (richiesta di Jfs del 22/12), è un nodo separato e parte dopo una misura; larghezza dei passaggi per le armate e quota per cella restano senza controllo.
+### MS-0551 · 2026-12-22 · R-317, lotto 3: i plugin «asset_cc0» e «prosa_locale»
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-317
+- **Temi:** plugin asset cc0 languagetool prosa locale lotto criterio candidati
+- **Origine:** il coordinatore, in attesa del via di #1039.
+- **Testo:** `plugins/asset_cc0` possiede build_texture_cc0 (Poly Haven) e build_emoji_noto (Noto Emoji): scaricano asset CC0 per le mappe. `plugins/prosa_locale` possiede avvia_languagetool e banco_prosa_locale: un server locale per leggere o riscrivere la prosa.
+- **Decisioni:** restano nel nucleo i candidati che altri tool importano (lessico_regole da cinque, piano_ripresa da instradamento_agenti, sincronia_giocato da campaign_branch, build_oggetti_cc0 da misura_resa) e migliora_prosa, che usa LanguageTool solo come lettore facoltativo.
+- **Misura:** spenti i due plugin escono 4 voci (212 contro 216); foto delle uscite «uguali»; 11 candidati rimasti.
+- **Questioni aperte:** per gli 11 serve o spostare insieme anche il tool che li importa o togliere l'import; non si forza.
+
+
+### MS-0552 · 2026-12-22 · R-274: lo stato di scena e il suo verificatore
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-274
+- **Temi:** stato scena token verificatore mappa linea di vista quota quadratura cella uvtt hammerfist
+- **Origine:** richiesta di Jfs del 16/12 (nodo R-274); il thread ARC-08 lo chiama da R-267.
+- **Testo:** `scripts/stato_scena.py` controlla uno stato di scena contro il contratto JSON della mappa, con schema, esempio e passo CI non bloccante. La griglia viene da `compile_map_json`, i passi da `collaudo_mappe`, i muri da `dmcore.legenda`; celle `[colonna, riga]` da 0, centro UVTT a +0,5. Uso e limiti in `docs/reference/RIFERIMENTO-MAPPE.md` §5.6.
+- **Decisioni:** canale unstable. Dalla revisione avversaria dello sviluppatore: 6 rilievi rossi, tutti corretti, e 9 gialli; diagonale fra sbarre, porte aperte per il passo, bosco trasparente, immagine della sola griglia e riferimento della quota restano limiti dichiarati; «1.200 m» si legge 1,2 m e l'esempio resta senza quota.
+- **Fonte UVTT:** dopo che Jfs ha consentito arkenforge.com (22/12) è stata letta la descrizione del formato pubblicata da Arkenforge (posizioni e misure in quadretti, `map_origin` di solito 0); non è una specifica di Megasploot ed è stata letta dopo lo schema, che non è cambiato.
+- **Misura:** 33 prove `unittest` con 54 sotto-casi (la prima CI era rossa: le prove erano funzioni `pytest` nude, che `unittest discover` non esegue), 7 mutazioni di controllo intercettate (riportate dallo sviluppatore); manifest a 193 tool. Atlante Hammerfist (`Hammerfist_Atlante_Completo_v2.zip`, fuori dal repo): 9 immagini `.dd2vtt` su 12 hanno la cella non quadrata oltre il 2% rispetto a `map_size`. Il thread ARC-08 aveva detto 30 mappe su 34, su un insieme diverso e non nel repo.
+- **Questioni aperte:** non esiste, per quanto trovato, una specifica ufficiale di Megasploot letta: la fonte è quella di un fornitore. Il verificatore assume `map_origin` a zero.
+
+### MS-0553 · 2026-12-22 · R-307, skills-ref accanto a validate_skills.py
 
 - **Data:** 2026-12-22
 - **PR:** —

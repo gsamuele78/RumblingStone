@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 192,
+  "tool_count": 193,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -2939,6 +2939,103 @@
       ],
       "docs": [
         "plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md"
+      ]
+    },
+    {
+      "id": "stato_scena",
+      "path": "scripts/stato_scena.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/stato_scena.py STATO.json",
+      "summary": "Controlla uno stato di scena (dove sono i token) contro il contratto JSON della mappa: cella dentro la mappa e fuori dagli ostacoli, nessuna sovrapposizione, raggiungibile da un ingresso, quota in metri, quadratura dell'immagine; dice se fra due token la vista è libera. R-274, canale unstable.",
+      "use_case": "«Questo schieramento è possibile su questa mappa, e l'arciere vede il mago?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [],
+      "external_deps": [
+        "jsonschema",
+        "pillow"
+      ],
+      "args": [
+        {
+          "name": "stati",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "File di stato di scena (JSON)."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Controlla gli esempi di scripts/schemas/esempi/."
+        },
+        {
+          "name": "--immagine",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Boccia un'immagine con celle non quadrate oltre il 2%."
+        },
+        {
+          "name": "--vista",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Due id di token: dice se la linea di vista è libera (un solo stato)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "scripts/schemas/esempi/stato_scena.json",
+          "kind": "json",
+          "required": true,
+          "schema": "scripts/schemas/stato_scena.schema.json"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "nessun errore",
+        "1": "almeno un errore",
+        "2": "un file non si legge o uso errato"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Aritmetica intera sulla griglia."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": "scripts/schemas/stato_scena.schema.json",
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/stato_scena.py --check",
+      "tests": [
+        "scripts/tests/test_stato_scena.py"
+      ],
+      "docs": [
+        "docs/reference/RIFERIMENTO-MAPPE.md"
       ]
     },
     {
