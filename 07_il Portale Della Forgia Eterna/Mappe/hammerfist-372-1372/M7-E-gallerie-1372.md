@@ -42,8 +42,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @collega AA22 ; M7-F-fucina-grande-1372.md O02
 @mark 1 ; J10 ; Colonna dei novanta, cinque per round
 @mark 2 ; B16 ; Inseguitori dal tunnel della statua (GS 2)
-@path Ritirata: dal tunnel della statua al Cuore ; A16 G16 G10 P10 P19 AH19 ; #2c8c3c
-@path Riconquista: dal Cuore verso la fucina di Gunnvor ; AH19 P19 P10 Z10 Z2 ; #1d6fd8
+@path Ritirata: dal tunnel della statua al Cuore ; A16 G16 G10 P10 P19 AA19 AA22 ; #2c8c3c
+@path Riconquista: dal Cuore verso la fucina di Gunnvor ; AA22 AA19 P19 P10 Z10 Z2 ; #1d6fd8
 @zone G20-G21 ; Puntelli crollati
 ```
 

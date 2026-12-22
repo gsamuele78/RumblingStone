@@ -129,7 +129,7 @@
     7,
     1
    ],
-   "label": "Verso il ponte sospeso (3Y) e il Cuore della Montagna"
+   "label": "Galleria est, fondo cieco sulla pianta"
   },
   {
    "terrain": "🟫",
@@ -503,8 +503,12 @@
      18
     ],
     [
-     33,
+     26,
      18
+    ],
+    [
+     26,
+     21
     ]
    ],
    "color": "#2c8c3c"
@@ -513,7 +517,11 @@
    "name": "Riconquista: dal Cuore verso la fucina di Gunnvor",
    "path": [
     [
-     33,
+     26,
+     21
+    ],
+    [
+     26,
      18
     ],
     [
