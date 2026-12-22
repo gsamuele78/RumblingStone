@@ -68,8 +68,8 @@ def foto(esegui_vero: bool) -> dict:
             try:
                 argv = m.costruisci(t, {})
                 prima = _porcellana()
-                r1 = m.esegui(t, argv, timeout=20)
-                r2 = m.esegui(t, argv, timeout=20)
+                r1 = m.a_mcp(m.esegui(t, argv, timeout=20))
+                r2 = m.a_mcp(m.esegui(t, argv, timeout=20))
                 nuove = set(_porcellana().splitlines()) - set(prima.splitlines())
                 if nuove:
                     # un tool «di lettura» che scrive file non e' un buon testimone:
@@ -99,6 +99,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--senza-esecuzione", action="store_true")
     a = ap.parse_args(argv)
     if a.scrivi:
+        sporco = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if sporco:
+            # il lancio di prova di un tool «di lettura» rimette a posto i file che il tool tocca: con modifiche
+            # non committate nell'albero le cancellerebbe (R-317, visto in pratica). Si parte da un albero pulito.
+            print("[cattura] l'albero di lavoro ha modifiche non committate: --scrivi le rischierebbe. "
+                  "Fai commit o stash, poi rilancia.", file=sys.stderr)
+            return 2
         d = foto(esegui_vero=not a.senza_esecuzione)
         FOTO.write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         n = sum(1 for v in d["tool"].values() if "uscita" in v)

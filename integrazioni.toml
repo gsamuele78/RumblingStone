@@ -24,3 +24,10 @@
 [plugin.esempio]
 attivo = false
 cartella = "plugin-esempio"
+
+# Il plugin «immagini»: i tool che generano immagini con ComfyUI o con una GPU in prestito (R-317). Acceso nel repo:
+# le uscite dei suoi tool sono identiche a prima. Spento, quei tool escono da registro, MCP e API.
+# Esempio: attivo = true
+[plugin.immagini]
+attivo = true
+cartella = "plugins/immagini"

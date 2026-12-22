@@ -72,6 +72,24 @@ Quello che si paga:
 - **Un verificatore può mentire per omissione.** Dice che cosa ha controllato, non che tutto vada bene; per questo l'esito riporta anche i controlli saltati.
 - **Gli entry point restano fuori finché i plugin non diventano pacchetti.** Se un giorno qualcuno ne vorrà distribuire uno fuori dal repo, entrano come seconda fonte secondo la sezione precedente, con una nuova misura.
 
+## Addendum del 22/12/2026 (R-317): come si divide in plugin e che cosa fa lo spegnimento
+
+Jfs ha chiesto con che criterio i tool vanno nei plugin e che cosa succede spegnendo e riaccendendo un plugin. Il criterio non era scritto: il primo plugin («immagini») era stato scelto dal nome del piano, e con «hype_homebrew» dentro era sbagliato. Ora è scritto e si verifica.
+
+**Fonti lette.** Il Common Closure Principle e il Common Reuse Principle di Martin (gli elementi che cambiano per la stessa ragione e si usano insieme stanno insieme), nella raccolta di principles-wiki.net; i contratti `forbidden`, `layers` e `independence` di Import Linter (documentazione 1.2.1 e 2.7), che dicono in modo verificabile quale gruppo di moduli non può importarne un altro. Per spegnere e riaccendere: `PluginManager.unregister`, `set_blocked` e `unblock` di pluggy 1.6 (registrazione e rimozione degli hook, nessun ripristino di stato), e `deactivate` con `context.subscriptions` e `workspaceState` di VS Code (cleanup allo spegnimento, stato che sopravvive in un archivio persistente).
+
+**Decisione, il criterio.** Un tool entra in un plugin se sono vere tre cose, e `dm.py integrazioni --check` le controlla ogni volta:
+
+1. il tool è nel manifest ed è di un plugin solo;
+2. nessun altro script importa quel tool (grafo degli import letto con `ast`, niente si esegue): spento il plugin non si rompe nient'altro;
+3. il manifest dà al tool una ragione per stare in un plugin di servizio: usa la rete o un eseguibile esterno che non sia `git`, `python3` o `bash`.
+
+Import Linter non entra: i contratti chiedono pacchetti importabili e i tool sono script piatti in `scripts/` con `sys.path`; la misura è la stessa (archi fra insiemi di moduli) e sono trenta righe di `ast`. Il controllo non classifica da solo: boccia le scelte sbagliate e elenca i tool che hanno la stessa ragione e sono ancora nel nucleo (23 al primo lotto), che sono i candidati dei lotti seguenti.
+
+**Decisione, spegnere e riaccendere.** Lo stato di un plugin è un interruttore nel file `integrazioni.toml`, non memoria di processo: ogni lancio di `dm.py` rilegge i file. Spento, il plugin non carica codice e i suoi tool escono dal registro, dal catalogo MCP e dall'API. Riacceso, rientrano da `plugin.toml` e dal manifest com'erano, perché `plugin.toml` e la configurazione non si toccano: `imposta` riscrive solo la riga `attivo`. Chi tiene risorse proprie (un processo, un file di blocco) le chiude in `dm_su_spegnimento`, che parte mentre il plugin è ancora acceso, e riparte da zero in `dm_su_accensione`. Un hook che fallisce è un avviso: non impedisce l'interruttore, come `deactivate` in VS Code.
+
+**Quello che si paga.** Un server MCP o un'API già avviati hanno letto il catalogo all'avvio: lo spegnimento vale dal prossimo avvio, come in pluggy e in pytest, e non a caldo come in VS Code. I file che un plugin ha scritto restano dove sono: spegnere non li cancella.
+
 ## Piano in tre fasi
 
 **Audit.** Misurare quanti dei 20 sottocomandi e dei 175 tool hanno già schema, flag di scrittura e codici d'uscita nel manifest; elencare le integrazioni cablate (mappe, immagini, audio e video, Foundry); verificare che R-235 sia unita.

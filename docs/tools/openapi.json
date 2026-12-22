@@ -4505,7 +4505,7 @@
     },
     "summary": "Genera la serie di immagini di un modulo pilotando l'API locale di ComfyUI: legge i prompt annotati dal markdown master, compone look comune e ancora storica, fissa i seed, salva i PNG coi nomi attesi e scrive PROVENIENZA.txt. Rifiuta i pesi non commerciali (ADR-0019).",
     "tags": [
-     "nucleo"
+     "immagini"
     ],
     "x-scrive": false
    }
@@ -9390,7 +9390,7 @@
     },
     "summary": "Sceglie il motore GPU gratuito (Kaggle, ZeroGPU) per VRAM, durata e quota, lancia sul primo adatto e ripiega sul successivo; il controllo settimanale rilegge le pagine di quote e propone su card, senza cambiare niente.",
     "tags": [
-     "nucleo"
+     "immagini"
     ],
     "x-scrive": false
    }
@@ -11651,7 +11651,7 @@
     },
     "summary": "Ogni quanto guardare un kernel Kaggle, dai tempi veri: registro condiviso di lanci e stati, tempo in coda e durata per percentili, intervallo pari al 30% della fine stimata fra 2 e 60 minuti con jitter, 20 minuti fissi finché mancano 3 campioni; `attendi` guarda da sé fino alla fine, `simula` mette a confronto l'adattivo e il controllo fisso (unstable).",
     "tags": [
-     "nucleo"
+     "immagini"
     ],
     "x-scrive": false
    }
