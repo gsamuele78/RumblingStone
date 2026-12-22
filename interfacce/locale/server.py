@@ -140,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         s = Interfaccia(Client(a.api, token), a.porta)
-    except (ValueError, ErroreApi) as exc:
+    except (ValueError, OSError, ErroreApi) as exc:  # OSError: porta già occupata
         print(f"non parto: {exc}", file=sys.stderr)
         return 1
     print(f"interfaccia su http://{HOST}:{s.porta}/ (API {a.api})", file=sys.stderr)

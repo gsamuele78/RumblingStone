@@ -11,17 +11,45 @@ un tool nuovo del manifest compare da solo, con il suo modulo.
 
 ## Come si avvia
 
-Due terminali, dalla radice del repo.
+Due terminali, dalla radice del repo, con lo stesso `DM_API_TOKEN`. Il comando che genera il token
+ne crea uno nuovo ogni volta, quindi eseguilo una volta sola e salvalo in un file leggibile solo da
+te, fuori dal repo:
 
 ```bash
-export DM_API_TOKEN=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')
-python3 scripts/dm.py api                    # l'API su 127.0.0.1:8765, sola lettura
-python3 -m interfacce.locale                 # l'interfaccia su http://127.0.0.1:8766/
+(umask 077; python3 -c 'import secrets; print(secrets.token_urlsafe(32))' > ~/.dm_api_token)
 ```
 
-Nel secondo terminale serve lo stesso `DM_API_TOKEN`. Apri `http://127.0.0.1:8766/` nel browser.
-Con `--api http://127.0.0.1:PORTA` indichi un'API su un'altra porta, con `--porta N` scegli la porta
-dell'interfaccia (0 la lascia al sistema). Un indirizzo che non sia 127.0.0.1 o localhost è rifiutato.
+Primo terminale, l'API:
+
+```bash
+export DM_API_TOKEN=$(cat ~/.dm_api_token)
+python3 scripts/dm.py api                    # 127.0.0.1:8765, sola lettura
+```
+
+Secondo terminale, l'interfaccia:
+
+```bash
+export DM_API_TOKEN=$(cat ~/.dm_api_token)
+python3 -m interfacce.locale                 # http://127.0.0.1:8766/
+```
+
+Apri `http://127.0.0.1:8766/` nel browser. Con `--api http://127.0.0.1:PORTA` indichi un'API su
+un'altra porta, con `--porta N` scegli la porta dell'interfaccia (0 la lascia al sistema, e
+l'indirizzo compare nel terminale). Un indirizzo che non sia 127.0.0.1 o localhost è rifiutato.
+
+## Se non parte
+
+L'interfaccia controlla l'API appena si avvia. Quando esce con «non parto», il resto della riga dice
+perché:
+
+| Messaggio dopo «non parto:» | Che cosa fare |
+|---|---|
+| `serve un token valido` | Il token è diverso da quello dell'API: ripeti l'`export` dal file nel secondo terminale. |
+| `l'API non risponde` | L'API è spenta o sta su un'altra porta: avviala, oppure usa `--api`. |
+| `Address already in use` | La porta 8766 è occupata: aggiungi `--porta 0` o scegline un'altra. |
+
+Se invece compare «manca DM_API_TOKEN», in quel terminale la variabile è vuota o più corta di 16
+caratteri.
 
 ## Come si usa
 
@@ -35,6 +63,9 @@ dell'interfaccia (0 la lascia al sistema). Un indirizzo che non sia 127.0.0.1 o 
 
 La barra in alto dice se l'API è in sola lettura. I tool che scrivono canone partono solo se l'API è
 stata avviata con `--allow-write`, e il DM tiene l'occhio sopra (ADR-0007).
+
+L'interfaccia legge quella modalità solo all'avvio. Se riavvii l'API con `--allow-write`, riavvia anche
+l'interfaccia, altrimenti la barra continua a dire «sola lettura».
 
 ## Che cosa difende
 

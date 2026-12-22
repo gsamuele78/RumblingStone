@@ -7,9 +7,12 @@ catalogo compare senza codice d'interfaccia (`tool_finto`); l'interfaccia non es
 from __future__ import annotations
 
 import ast
+import contextlib
 import hashlib
 import http.client
 import http.server
+import io
+import os
 import sys
 import tempfile
 import threading
@@ -17,13 +20,14 @@ import tomllib
 import unittest
 import urllib.parse
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 import api_rotte  # noqa: E402
-from interfacce.locale import client, moduli, pagine  # noqa: E402
+from interfacce.locale import client, moduli, pagine, server  # noqa: E402
 from interfacce.locale.server import Interfaccia  # noqa: E402
 
 LOCALE = ROOT / "interfacce" / "locale"
@@ -197,6 +201,15 @@ class TestSenzaRete(unittest.TestCase):
         with self.assertRaises(client.ErroreApi) as cm:
             c.salute()
         self.assertEqual(cm.exception.stato, 0)
+
+
+class TestAvvio(Base):
+    def test_porta_occupata_non_lascia_una_traccia(self):
+        api = f"http://127.0.0.1:{self.api.server_address[1]}"
+        with mock.patch.dict(os.environ, {"DM_API_TOKEN": TOKEN}), \
+                contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(server.main(["--api", api, "--porta", str(self.ui.porta)]), 1)
+        self.assertIn("non parto", err.getvalue())
 
 
 class TestModuli(unittest.TestCase):
