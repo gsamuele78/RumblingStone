@@ -12850,6 +12850,10 @@
 <text x="246" y="577.7" font-size="26.7" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">14</text>
 <circle cx="1058" cy="1352" r="18.2" fill="#7a1f1f" stroke="#fbf1dc" stroke-width="1.4"/>
 <text x="1058" y="1361.7" font-size="26.7" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">15</text>
+<circle cx="554" cy="1240" r="18.2" fill="#7a1f1f" stroke="#fbf1dc" stroke-width="1.4"/>
+<text x="554" y="1249.7" font-size="26.7" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">16</text>
+<circle cx="1254" cy="1240" r="18.2" fill="#7a1f1f" stroke="#fbf1dc" stroke-width="1.4"/>
+<text x="1254" y="1249.7" font-size="26.7" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">17</text>
 </g>
 <rect x="55" y="143" width="1680" height="1904" fill="none" stroke="#2e2316" stroke-width="2"/>
 <text x="69" y="134" font-size="26.7" text-anchor="middle" fill="#7a6a50" font-weight="normal" font-style="normal">A</text>

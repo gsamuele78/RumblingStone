@@ -746,9 +746,9 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 
 **Elementi Visibili:**
 
-**FAUCI DI PALUDE (Drago Nero Adulto):**
+**FAUCI DI PALUDE (Drago Nero Vecchio, Enorme):**
 - Wingspan: 20m spread (blocking sky)
-- Body: 18m lunghezza (colossal)
+- Corpo: Enorme, spazio 4,5 × 4,5 m (3 × 3 quadretti)
 - Scaglie: Nero-viola ossidiana (umide, riflettenti)
 - Occhi: Giallo-acido brillanti (hatred focused)
 - Fauci: Spalancate, denti 30cm dripping acid verde
@@ -850,8 +850,8 @@ Cortile Interno ridotto inferno fumante. Pozze acido verde corrosivo steam ovunq
 - Entrance: 200+ Orchi + Hobgoblin streaming through the Porta Interna
   - Distance: 50m iniziale (2 round before reach cortile)
   - Velocity: 30m/round (Aggressive pursuit)
-- **Warchief Orchesco:** Leading charge
-  - Challenge bellow: "Nani codardi fuggire!" (Intimidate CD 18)
+- La Scena 7 non nomina capi nella ritirata: l'orda entra a ondate di orchi (ARC08-DEF-2, Scena 7).
+<!-- storico -->Versione superata: **Warchief Orchesco:** Leading charge, challenge bellow "Nani codardi fuggire!" (Intimidate CD 18).<!-- /storico -->
 
 **Objective:** Evacuate ALL 90 nani attraverso ingresso segreto PRIMA orchi reach.
 
@@ -880,7 +880,7 @@ Cortile Interno ridotto inferno fumante. Pozze acido verde corrosivo steam ovunq
 **NALA (Bardo):**
 - *Glitterdust* pursuing orchi (Blind frontline, CD 16)
 - Bardic Music: Inspire Courage (Morale boost fleeing nani)
-- Hidden *Suggestion* warchief orchesco: "Lascia fuggire, vinci già" (CD 15)
+<!-- storico -->- Hidden *Suggestion* warchief orchesco: "Lascia fuggire, vinci già" (CD 15)<!-- /storico -->
 
 **Outcome Sessione 3 Start:**
 - **Success:** All 90 evacuate, ingresso collapses (Borin trigger mechanism)

@@ -624,7 +624,8 @@ EVACUAZIONE VERSO TUNNELS (Round 5-6)
 **INSEGUITORI NEMICI:**
 - **150 Orchi Berserker:** Velocità 12m, raggiungono tunnel in 3 round
 - **80 Hobgoblin:** Organizzano blocchi stradali nei tunnel
-- **Grimjaw + Élite:** Se ancora vivo, guida caccia sistematica
+<!-- storico -->- **Grimjaw + Élite:** Se ancora vivo, guida caccia sistematica<!-- /storico -->
+- La Scena 7 non mette capi nell'inseguimento; Grimjaw torna nella 3A (round 12, se non è abbattuto) e al finale (ARC08-DEF-2, §0-bis e §9).
 
 ---
 
@@ -1303,7 +1304,7 @@ Fauci resta in aria e logora fino al round 17, e scende quando lo decide lui.
 - **Thorik** non subisce la Presenza terrificante: il *Mind Blank* della Corona la blocca (scheda di Fauci).
 - **Sotto i 112 pf tenta la fuga** `[CANONE — DM 2026-11-15]` (`ARC08-10` §4), e i PG in volo possono inseguirlo.
 
-**Il duello (round 21-23):** Fauci atterra accanto a Thorik caduto, per finirlo, e a terra fa l'attacco completo intero, sei attacchi con le ali. Sotto i 50 pf, il default è che rompa il contatto e decolli verso sud; è **ucciso** solo se i PG lo bloccano oltre quel punto. Si decide al tavolo, e i due rami sono in `ARC08-10` §4. In tutti e due l'orda vede il drago fuori gioco, ed è la rotta.
+**Il duello (round 21-23):** Fauci atterra accanto a Thorik caduto, per finirlo, e a terra fa l'attacco completo intero, sei attacchi con le ali. Sotto i 150 pf beve una pozione di *cura ferite gravi* (scheda) `[CANONE — DM 2026-11-21, card]`. Sotto i 112 pf, il default è che rompa il contatto e decolli verso sud; è **ucciso** solo se i PG lo bloccano oltre quel punto. Si decide al tavolo, e i due rami sono in `ARC08-10` §4. In tutti e due l'orda vede il drago fuori gioco, ed è la rotta.
 
 **Che cosa sa il cavaliere, e se lo divinano:** `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2.
 

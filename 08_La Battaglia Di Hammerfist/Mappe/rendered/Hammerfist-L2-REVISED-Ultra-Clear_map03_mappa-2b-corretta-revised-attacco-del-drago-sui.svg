@@ -377,10 +377,10 @@
 <text x="554" y="681" font-size="10.5" font-weight="bold" fill="#2c2313">Relitto del ponte levatoio nel fossato (crollato il Giorno 2)</text>
 <rect x="410" y="556" width="392" height="56" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="414" y="569" font-size="10.5" font-weight="bold" fill="#2c2313">Cono del soffio, 18 m: acido 16d4, Riflessi CD 29 dimezza</text>
-<path d="M1012 794L648 738" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1012 794L648 738" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1012 794L592 738" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1012 794L592 738" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1012" cy="794" r="3.4" fill="#1d6fd8" stroke="#ffffff" stroke-width="1"/>
-<path d="M648 738L654.52 735.46L653.46 742.38Z" fill="#1d6fd8"/>
+<path d="M592 738L598.47 735.33L597.55 742.27Z" fill="#1d6fd8"/>
 <path d="M592 598L424 542L396 458L396 94" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M592 598L424 542L396 458L396 94" fill="none" stroke="#2c8c3c" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="592" cy="598" r="3.4" fill="#2c8c3c" stroke="#ffffff" stroke-width="1"/>
@@ -446,7 +446,7 @@
 <text x="68" y="1014" font-size="11" fill="#3b2e1e">AF26 — Orchi sulla riva del fossato</text>
 <line x1="46" y1="1025" x2="62" y2="1025" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 1025L59.67 1027.5L59.67 1022.5Z" fill="#1d6fd8"/>
-<text x="70" y="1029" font-size="11" fill="#3b2e1e">Picchiata di Fauci (60→30 m di quota, round prec.), da sud: AI26 → V24</text>
+<text x="70" y="1029" font-size="11" fill="#3b2e1e">Picchiata di Fauci (60→30 m di quota, round prec.), da sud: AI26 → T24</text>
 <line x1="46" y1="1040" x2="62" y2="1040" stroke="#2c8c3c" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 1040L59.67 1042.5L59.67 1037.5Z" fill="#2c8c3c"/>
 <text x="70" y="1044" font-size="11" fill="#3b2e1e">Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord): T19 → N17 → M14 → M1</text>

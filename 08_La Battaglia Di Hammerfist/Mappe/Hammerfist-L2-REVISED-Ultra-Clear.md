@@ -236,7 +236,14 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone AE41-CL42 ; Muro della Porta Interna, 10,5 m
 @zone BE39-BF40 ; Salita O
 @zone BK39-BL40 ; Salita E
+@mark 18 ; BH74 ; GORTHAK il Trifronte, sul ponte davanti al battente (BH-BI 74-75) (Boss)
+@mark 19 ; BG76 ; Troll dell'ariete, lato sinistro (BG-BH 76-77)
+@mark 20 ; BI76 ; Troll dell'ariete, lato destro (BI-BJ 76-77)
+@mark 21 ; AC71 ; Fauci di Palude, Giorno 1 round 4, gira sopra la Torre Ovest a 45 m (casella: posizione suggerita)
+@zone CS60-CT63 ; Giorno 2, all'alba: giganti sulla rampa (posizione suggerita: il testo non dà la casella)
 ```
+
+**Grimjaw e la guardia nera sulle mura (Giorno 2).** Il settore non è una scelta libera: quello che ieri ha preso più tacche; a pari, quello con meno reparti; a pari ancora, la Torre Est, sotto la rampa (ARC08-DEF-2, Scena 4). Le caselle: breccia del Muro Est (CM-CP 59-63, CP61 posizione suggerita), Cancello (camminamento sopra l'androne, BG-BJ 70-72), Torre Ovest (camminamento della cinta a est della torre, AG-AJ 70-73; la torre resta a Dara).
 
 ---
 
@@ -765,7 +772,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 8 ; AA9 ; Cantitrici della Pietra (Clr/Brd)
 @mark 9 ; K26 ; Orchi sulla riva del fossato
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
-@path Picchiata di Fauci (60→30 m di quota, round prec.), da sud ; AI26 V24 ; #1d6fd8
+@path Picchiata di Fauci (60→30 m di quota, round prec.), da sud ; AI26 T24 ; #1d6fd8
 @path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 M14 M1 ; #2c8c3c
 @zone I14-R21 ; Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m
 @zone W14-AF21 ; Bastione G2, 15 m sul cortile esterno: 15 × 12 m
@@ -775,6 +782,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 ```
 
 ### ⚡ MECCANICA DEL SOFFIO (round 4 della sequenza della guida):
+- **Arrivo di Fauci sulla griglia:** l'ingombro 3×3 è S-U 23-25, con il centro su **T24** (il segnalino). Il percorso di picchiata finisce su T24: con il centro su V24 il drago occuperebbe U-W 23-25, fuori dal segnalino.
 - **Area:** cono di acido 18 m centrato su **Re Thorek (T19)**: copre la piattaforma sopra il cancello e il bordo interno dei due bastioni (N-AA, righe 17-21)
 - **Danni:** 16d4 acido (media 40) · **TS:** Riflessi **CD 29** dimezza (scheda del Bestiario)
 - **Bersagli tipici:** Re Thorek + Borin + 12 Guardie Reali sulla piattaforma (6-8 guardie KO probabili)

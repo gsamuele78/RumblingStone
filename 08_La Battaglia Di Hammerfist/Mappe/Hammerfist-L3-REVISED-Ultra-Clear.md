@@ -24,6 +24,8 @@
 **Incontro:** difesa ed evacuazione — 90 nani superstiti vs 200 orchi: ~40 per lato salgono le DUE scale della scarpa (la testa di ogni colonna è sulla rampa, a 12 quadretti dal pianerottolo), e ~120 in coda nel cortile esterno li seguono dalla Porta Interna, che cede al round 4; la cinta est e ovest è intatta
 **Quando si usa:** subito dopo il soffio del drago (guida: `../ARC08-01-GUIDA-DM.md` § "La Ritirata Disperata"); il master narrativo dell'atlante la chiama MAPPA 3X
 **Dove sta nella 2A:** è il cortile interno della MAPPA 2A REVISED (L2) con la Porta Interna e l'inizio del cortile esterno: colonne Y-CR e righe 18-53 della 2A (colonna H3-1 = colonna 2A − 24, riga H3-1 = riga 2A − 17). Le misure sono quelle della tabella MISURE DI RIFERIMENTO in testa a L2.
+**Nota a margine, Fauci:** nessuna pedina su questa mappa. la Scena 7 non dice dov'è Fauci.
+
 **Quote (decise dal DM il 2026-10-22):** il cortile interno sta a +100 m sulla piana (620 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`), il cortile esterno a +80 m; fra i due c'è la scarpa di 20 m (🏰 riga 28) su cui poggia la Porta Interna. Dal cortile esterno si sale per le due scale della scarpa (🪜 O-AH e AM-BF, righe 26-27, 30 m di rampa ciascuna) fino al pianerottolo 🔳 AI-AL 26-27 davanti alla porta. I bastioni nord B1 e B2 stanno a +120 m, contro la roccia.
 
 ### 🎯 COMPRENSIONE: il cortile esterno è perduto. L'orda sale le due scale della scarpa e si ferma sul pianerottolo davanti alla Porta Interna, chiusa fino al round 4 (90 pf); cade al round 4 e l'orda entra dal varco a sud. Fino ad allora i nani del camminamento in cima al muro della Porta Interna (3 m, alto 10,5 m) tengono le due scale tirando giù sulle rampe; dal round 4 tiene l'arco sud davanti al varco. La cinta est e ovest regge, nessuna breccia. I 90 nani sono in ANELLO DIFENSIVO attorno a Re Thorek, fra la porta e la statua del Re Antenato (nord). Bisogna evacuare nella montagna PRIMA di essere travolti. Nord = la statua e il tunnel, che scende nelle viscere della montagna fino al Cuore (MAPPA 5); Sud = Porta Interna sfondata (fronte).
@@ -191,7 +193,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - **Dal camminamento (fino al round 4):** i nani in cima al muro della Porta Interna tirano giù sulle due rampe, da 10,5 m (in cima alla scala) fino a 30 m (ai piedi). Il tiro è sulle colonne ferme sulla rampa: ogni round in cui la testa resta bloccata sulla rampa è un round guadagnato.
 - **Dal round 4 (il varco):** l'arco sud si tiene davanti al varco e l'orda entra dal varco a un solo fronte.
 - **Bloodlust:** nessuna resa, inseguimento aggressivo (30 m/round); puntano il nucleo e i portatori per fermare l'evacuazione.
-- **Contromosse naniche:** crolli di macerie improvvisati (Ingegneria CD 15 → 2d6 area); cecchinaggio dei capi per rallentare l'avanzata; *muro di pietra* di Dana su una via e *barriera di lame* di Harbek su un'altra, a scelta dei pregen (canone, Scena 7).
+- **Contromosse naniche:** crolli di macerie improvvisati (Ingegneria CD 15 → 2d6 area); tiri sugli orchi di testa per rallentare l'avanzata; *muro di pietra* di Dana su una via e *barriera di lame* di Harbek su un'altra, a scelta dei pregen (canone, Scena 7).
 - **Il vero avversario è il tempo,** non i singoli orchi: ogni round guadagnato = 5 nani in salvo.
 - **Capienza dei punti di strozzatura:** il pianerottolo tiene 8 orchi, il varco 8: per quanti siano gli orchi, ne passano pochi per volta. Il resto si accalca sulle due rampe e nel cortile esterno: la pressione sul varco dipende dal ritmo di uscita, non dal numero.
 
@@ -380,8 +382,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 20 ; E4 ; Hobgoblin di diversione, tunnel NORD-OVEST
 @mark 21 ; E3 ; Hobgoblin di diversione, tunnel NORD-OVEST
 @path Round 1: diversione hobgoblin (NO → anello nord) ; E4 I8 M9 ; #e0a100
-@path Round 2: bugbear EST → Re Thorek ; AE17 Z18 U19 R20 ; #d62828
-@path Round 2: bugbear OVEST → comandanti ; C18 H18 N17 ; #d62828
+@path Round 2 (anello) e Round 3 (bersagli): bugbear EST → Re Thorek ; AE17 Z18 U19 R20 ; #d62828
+@path Round 2 (anello) e Round 3 (bersagli): bugbear OVEST → comandanti ; C18 H18 N17 ; #d62828
 @path Round 4 (eventuale): 30 orchi inseguitori dal SUD ; Q33 Q29 Q25 ; #8c2fb8
 @zone P16-R18 ; Pilastro dell'Incrocio, roccia viva incisa di rune: il giro attorno
 ```
@@ -403,7 +405,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 ### ⚔️ SEQUENZA DELL'IMBOSCATA (round per round):
 1. **Round 1 — LA DIVERSIONE:** i 7 hobgoblin caricano urlando da NO (rotta gialla); l'anello nanico si sposta verso la minaccia visibile
-2. **Round 2 — LE LAME NEL BUIO:** gli 8 bugbear emergono simultanei da EST e OVEST (rotte rosse): **Attacco Mortale** (Tempra CD 16 o paralisi 1d6+2) + **Furtivo +4d6** su chiunque sia impreparato — a meno che Osservare CD 25 al round 1 non li abbia rivelati
+2. **Round 2 — LE LAME NEL BUIO:** gli 8 bugbear emergono simultanei da EST e OVEST (rotte rosse) e arrivano all'anello e colpiscono un veterano a testa; sui bersagli calano al **round 3**: **Attacco Mortale** (Tempra CD 16 o paralisi 1d6+2) + **Furtivo +4d6** quando fiancheggiano — a meno che Osservare CD 25 al round 1 non li abbia rivelati
 3. **Round 3-5 — LA MISCHIA NEL CERCHIO:** servono gli **ordini dei PG** (azione gratuita di comando o Ispirare Coraggio) o la formazione si sgretola
 4. **Round 4 (eventuale):** 30 orchi inseguitori dal SUD (rotta viola) se i PG non li hanno rallentati
 5. **Round 6+ — RISOLUZIONE:** con più di 4 bugbear caduti, i superstiti si dileguano (nuova prova di Nascondersi); gli hobgoblin combattono fino alla morte. Costo: 5-15 nani → `../ARC08-03-REGISTRO-PERDITE.md`
@@ -513,7 +515,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 14 ; AH2 ; ONDATA 1 (round 3-4): Orchi Berserker (GS 1/2 (furia +4 For))
 @mark 15 ; AH3 ; ONDATA 2 (round 5-6): Hobgoblin + Sergente (GS 1/2-1)
 @mark 16 ; AH4 ; ONDATA 3 (round 7-8): Bugbear Assassini (GS 9, furtivo +4d6)
-@mark 17 ; AH1 ; GRIMJAW + Guardie Nere orog: corno al round 11, ingresso al round 12
+@mark 17 ; AH1 ; GRIMJAW + Guardie Nere orog: corno al round 11, ingresso al round 12; se Grimjaw è abbattuto, al round 12 entra il capitano minore con le dieci guardie ed esce al round 13 (posizione suggerita: AH1); se è fuggito entra lui, ferito
 @path Rotta d'assalto delle ondate (porta → schieramento) ; AH5 AH13 AH18 ; #d62828
 @path Ondata 3: bugbear in aggiramento ovest ; AF5 Y11 Y18 ; #8c2fb8
 @path Ondata 3: bugbear in aggiramento est ; AJ5 AQ11 AQ18 ; #8c2fb8
@@ -694,6 +696,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 13 ; AE55 ; Giganti, Ettin ed elite residui (ancora formidabili)
 @mark 14 ; G16 ; FAUCI DI PALUDE (in volo, 30-45 m) (PF 337 meno il carry-over)
 @mark 15 ; AJ44 ; GRIMJAW + guardie orog (solo se nel 3B ha suonato la ritirata)
+@mark 16 ; R40 ; Capitani su worg, 2 (posizione suggerita: R40-R41)
+@mark 17 ; AQ40 ; Capitani su worg, 2 (posizione suggerita: AQ40-AQ41)
 @path Carica centrale del cuneo (Thorik in punta) ; AD11 AD37 ; #1d6fd8
 @path Ala sinistra (Tordek + 30) ; Y9 Y37 ; #1d6fd8
 @path Ala destra (Hella + 2 Treant + 30) ; AI9 AI37 ; #1d6fd8
@@ -725,7 +729,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 5. **18-20 La picchiata e la presa:** Fauci scende per scelta su Thorik, sulla linea ⚔ o contro Gorthak, con Attacco in Volo: morso e presa al round 18, salita con lui in bocca al 19, soffio sui compagni e caduta al 20, sulla zona ⚡ (AB30-AG32), alle spalle della punta, a circa 30 m dalla linea (scheda, «La presa di Thorik», una volta). Al round 21 atterra lì per finirlo. Tremore: Equilibrio CD 15 entro 9 m. I PG convergono in 2 round
 6. **21-23 Duello finale:** Thorik + Tordek + Artemis + Hella; Fauci a terra fa l'attacco completo (6 attacchi: morso, 2 artigli, 2 ali, coda; sospeso in volo niente ali, SRD). Se i PG volano con le pozioni, combatte in aria e non fugge. A fine round 23, la vittoria
 
-> **ESITO DRAGO — ramo condizionale, NON un fatto compiuto (D10):** sotto i **50 PF** il default è che Fauci **tenta la fuga** (rompe la lotta di Orion, decollo disperato verso sud — gravemente ferito ma vivo, hook nemesi). È **ucciso** solo se i PG lo bloccano attivamente oltre quel punto (Tordek/Artemis lo tengono a terra mentre Thorik chiude con Aegis-Fang). Si decide al tavolo. In ENTRAMBI i rami: l'orda vede il drago fuori gioco → **rotta completa** dei ~400 superstiti.
+> **ESITO DRAGO — ramo condizionale, NON un fatto compiuto (D10):** sotto i **112 PF** il default è che Fauci **tenta la fuga** (rompe la lotta di Orion, decollo disperato verso sud — gravemente ferito ma vivo, hook nemesi). È **ucciso** solo se i PG lo bloccano attivamente oltre quel punto (Tordek/Artemis lo tengono a terra mentre Thorik chiude con Aegis-Fang). Si decide al tavolo. In ENTRAMBI i rami: l'orda vede il drago fuori gioco → **rotta completa** dei ~400 superstiti. `[CANONE — DM 2026-11-15]`
 > **Gancio Aegis Fang (A12, se P5 giocato):** Thorik +2 di circostanza contro Fauci + preavviso del primo soffio — mappa in `../ARC08-10-ESITI-E-CONTINGENZE.md` §4.1.
 
 ### 📍 IL CAMPO DELLA VITTORIA ("MAPPA 4B" della guida — stato finale di questa griglia):
