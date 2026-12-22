@@ -1569,7 +1569,7 @@ def main() -> int:
                     help="«a5» compone il libretto a una colonna (9.6 pt): si impone poi "
                          "due pagine per foglio A4 con «dm volume --imposto», e il corpo "
                          "resta leggibile invece di scendere al 71%%")
-    ap.add_argument("--sigillo", choices=("sigillo", "scudo", "runa", "antica", "drago"), default=None,
+    ap.add_argument("--sigillo", choices=("sigillo", "scudo", "runa", "antica", "drago", "alloro", "alato", "stendardo"), default=None,
                     help="la forma del numero di pagina nelle prove del piè (piede-a, piede-b)")
     ap.add_argument("--fregio", choices=("destra", "entrambe", "lunga", "nessuno", "piede-a", "piede-b", "piede-c"), default=None,
                     help="il fregio del margine esterno (ADR-0189): «lunga» (default del tema) la "
