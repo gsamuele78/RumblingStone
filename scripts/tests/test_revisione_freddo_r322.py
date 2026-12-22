@@ -88,5 +88,13 @@ class ClassiDueVersi(unittest.TestCase):              # difetto 7
         self.assertIsNone(V.pcgen_della_scheda(dict(PC, classi={"druid": 9, "fighter": 1}), {"druid": 9}))
 
 
+class DadoDellaBalista(unittest.TestCase):
+    def test_il_dado_della_macchina_d_assedio_non_scala_con_il_servente(self):
+        from dmcore import danno
+        for tipo in ("Gigante Grande", "Umanoide Medio", "Umanoide Piccolo"):
+            with self.subTest(tipo=tipo):
+                self.assertEqual(danno.giudica("Distanza balista pesante +0 (3d8/19-20)", 0, tipo=tipo), ([], []))
+
+
 if __name__ == "__main__":
     unittest.main()

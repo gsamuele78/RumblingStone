@@ -139,7 +139,7 @@ def _balista_d_assedio(sistema: str) -> "dict | None":
         return None
     return {"nome": "Ballista", "nomi": ["ballista", "balista"], "dado": riga[2],
             "minaccia": 19, "moltiplicatore": 2, "impugnatura": "distanza", "gittata": "120 ft.",
-            "forza_distanza": "nessuna"}
+            "forza_distanza": "nessuna", "fissa": True}
 
 
 _SCUDO = re.compile(r"\bscud[oi]\b|\bshield\b", re.I)
@@ -276,7 +276,7 @@ def _colpo_senz_armi_del_monaco(a, chi: str, tipo: str, mod_for: "int | None", t
     if a.dado != atteso:
         scarti.append({"parentesi": a.testo, "campo": "danno.dado", "scritto": a.dado, "atteso": atteso,
                        "nota": f"«{chi}»: colpo senz'armi del monaco {liv}° livello, {medio} per taglia Media"
-                               + (f", {passi:+d} di taglia" if passi else "")})
+                               + (f", {passi_dado:+d} di taglia" if passi_dado else "")})
     if mod_for is None:
         nv.append({"campo": "danno", "nota": f"«{chi}»: Forza non leggibile, il bonus non si giudica"})
         return
@@ -337,8 +337,10 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
             _colpo_senz_armi_del_monaco(a, chi, tipo, mod_for, talenti, passi, sistema, scarti, nv)
             continue
         # dado
-        atteso = dado_per_taglia(arma["dado"], passi, sistema)
-        if atteso is None and passi:
+        # una macchina d'assedio ha il suo dado: non cambia con la taglia di chi la serve
+        passi_dado = 0 if arma.get("fissa") else passi
+        atteso = dado_per_taglia(arma["dado"], passi_dado, sistema)
+        if atteso is None and passi_dado:
             # la taglia cambia il dado ma la tabella non ha il passo: non è né un conto né un'assenza
             nv.append({"campo": "danno", "nota": f"«{chi}»: {arma['nome']} {arma['dado']} per taglia, "
                        f"{passi:+d} passi: il passo di dado non è nella tabella"})
@@ -346,7 +348,7 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
         if atteso and a.dado != atteso:
             scarti.append({"parentesi": a.testo, "campo": "danno.dado", "scritto": a.dado, "atteso": atteso,
                            "nota": f"«{chi}»: {arma['nome']} {arma['dado']} per taglia Media"
-                                   + (f", {passi:+d} di taglia" if passi else "")})
+                                   + (f", {passi_dado:+d} di taglia" if passi_dado else "")})
         # critico
         base = arma["minaccia"]
         doppia = 21 - 2 * (21 - base)
