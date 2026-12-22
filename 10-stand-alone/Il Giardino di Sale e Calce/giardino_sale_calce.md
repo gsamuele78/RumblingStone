@@ -248,6 +248,12 @@ Le aree sono numerate per livello: **A** la cripta e la galleria di servizio, **
 
 Nessuno scontro. Tredora apre la porta. **Ascoltare CD 18**: qualcuno trattiene il fiato nella sacrestia bassa. È Fratello Odo (vedi il cast). Scoperto o no, cambia l'allerta della Torre.
 
+**Se la chiave non c'è.** La porta di ferro si può forzare in tre modi.
+
+- **Scassinare CD 25**, solo per chi è addestrato: un'azione di round completo, −2 senza arnesi da scasso `[SRD: Open Lock]` `[INFERRED — La serratura è di qualità media?; base: il modulo non la dice; CD 25 è la serratura media dell'SRD]`.
+- **Buttare giù la porta**: Forza **CD 28**, oppure a colpi, durezza **10** e **60 pf** `[INFERRED — La porta è spessa 5 cm?; base: il modulo non lo dice; sono i numeri della porta di ferro dell'SRD]`.
+- **Colpire solo la serratura** con un'arma: durezza **15** e **30 pf** `[SRD: Attack an Object]`.
+
 **La soglia.** Il sole sull'architrave è una consacrazione permanente del vecchio clero: un non morto che passa sotto prende 2d6 danni (Sapienza Magica CD 20 per riconoscerla). Qui non ci sono non morti; serve se i PG ci portano un nemico.
 
 ### A2 · La galleria di servizio

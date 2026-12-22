@@ -55,7 +55,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | ⚡ Runa di Zeth, accesa (glifo di interdizione) | W10 | esplode su chi non è nano: 4d8, Riflessi CD 14 dimezza; Cercare e Disattivare Congegni CD 28 |
 | ⚡ Runa di Zeth, accesa (glifo di interdizione) | Q19 | esplode su chi non è nano: 4d8, Riflessi CD 14 dimezza; Cercare e Disattivare Congegni CD 28 |
 | ⚡ Runa di Zeth, accesa (glifo di interdizione) | D16 | esplode su chi non è nano: 4d8, Riflessi CD 14 dimezza; Cercare e Disattivare Congegni CD 28 |
-| 🪨 Puntelli crollati | G20–G21 | la via delle miniere è chiusa |
+| 🪨 Puntelli crollati | G20–G21 | la via delle miniere è ingombra: terreno difficile, si passa a metà velocità |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
@@ -66,19 +66,26 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Hammerfist | Colonna dei novanta, cinque per round | 🔵 | 90 | — | H10–L10 |
 | Orda | Inseguitori dal tunnel della statua | 🔴 | 10 | GS ½ | A16–C16 |
 
-- **Disposizione iniziale**: [chi è dove e perché — vedi tabella Forze]
-- **Round 1-2**: [reazione al contatto]
-- **Round 3+**: [piano B, focus-fire, uso del terreno]
-- **Morale**: [soglia di ripiegamento/resa]
+- **Disposizione iniziale**: la colonna è in H10–L10, ha già passato il gomito di G10 e cammina verso est sulla via della ritirata (P10, P19, AH19). Gli inseguitori sono in A16–C16, nel tunnel della statua, con la prima runa (D16) un passo davanti a loro. Fra C16 e la coda della colonna, in H10, ci sono undici quadretti: 16,5 m. La galleria è larga 1,5 m, quindi si passa e si combatte uno alla volta.
+- **Round 1-2**: gli inseguitori corrono dietro ai nani, e il primo che entra in D16 fa esplodere la runa su di sé e su chi lo segue da vicino, entro 1,5 m `[SRD: Glyph of Warding]` `[INFERRED — Gli orchi non sanno delle rune?; base: nessuna fonte dice che le conoscano]`. La colonna non si gira. Passano cinque nani per round, diciotto round per tutti e novanta, e per loro le rune non scattano.
+- **Round 3+**: chi resta in piedi raggiunge la coda e attacca l'ultimo nano, uno contro uno. La seconda runa (I10) aspetta gli orchi appena la coda l'ha passata. Dopo due esplosioni gli orchi smettono di correre: ne va avanti uno solo, e gli altri lo seguono a due quadretti, fuori dallo scoppio. Così la terza runa (Q19) ne prende uno `[INFERRED — Dopo due rune gli orchi si distanziano?; base: scelta tattica; lo scoppio arriva a 1,5 m]`. La runa di W10 non è sulla strada dell'inseguimento.
+- **Morale**: gli inseguitori tornano verso A16 quando restano in cinque su dieci `[INFERRED — Si ritirano a metà delle perdite?; base: scelta tattica, nessuna fonte dà una soglia a questa unità]`. La colonna non si ferma e non si arrende: cammina finché l'ultimo è uscito da AH19. Da lì la scena passa al ponte sospeso (3Y).
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| B | [trigger] | D48 (DM, 2026-10-08): le gallerie di Zeth sono i passaggi antichi della ritirata del Giorno 3 (ARC-08: H3-1 → 3Y ponte sospeso → 3Z incrocio silenzioso → MAPPA 5). | [effetto] |
-| B | [trigger] | Le rune nel 1372 sono le difese del Ghostlord (D30): glifi di interdizione dell'SRD legati alla razza, che esplodono su chi non è nano (D48). Zeth le scrisse da incantatore di 9° (Q5): 4d8, Riflessi CD 14 come per una pergamena, un'esplosione per runa. Nella ritirata colpiscono gli inseguitori; nella riconquista anche i PG che non sono nani. | [effetto] |
-| B | [trigger] | I leoni di pietra sono la promessa di Zeth nella Scena 5 («i miei leoni di pietra proteggeranno queste gallerie per sempre»), e sono vuoti: gli spiriti sono andati con lui, e in ARC-09 sono i leoni spettrali del Ghostlord. Chi li esamina trova il segno di Zeth. | [effetto] |
+| B · La ritirata | la statua del cortile è aperta e la colonna entra nel tunnel (ARC-08, H3-1) | i 🔵 seguono la via verde fino ad AH19; i 🔴 entrano da A16 | diciotto round per far passare tutti; le rune fermano solo chi insegue `[INFERRED — Gli inseguitori sono questi dieci (GS ½) o i trenta orchi di ARC08-DEF-2 (GS 2)?; base: la tabella Forze dà 10; la Scena 7 ne fa passare trenta se nessuno tiene la bocca del tunnel]` |
+| C · Una runa esplode | chi non è nano entra in D16, I10, Q19 o W10 | quella ⚡ diventa 🟫, le altre restano | 4d8, Riflessi CD 14 dimezza, a chi è entrato e a chi gli sta entro 1,5 m; poi la runa è spenta `[SRD: Glyph of Warding]` `[INFERRED — Lo scoppio risparmia i nani vicini?; base: D48, le rune esplodono su chi non è nano; l'SRD colpisce chiunque sia entro 1,5 m]` |
+| D · La riconquista | i PG entrano da AH19 e risalgono verso Z02 | la via blu, con le rune di Q19 e W10 se nessuno le ha già fatte esplodere | un PG che non è nano le fa scattare come nello stato C; I10 e D16 restano fuori da questa strada |
+| E · I leoni esaminati | i PG esaminano un leone, in R09 o in U20 | niente: sono statue vuote | trovano il segno di Zeth `[INFERRED — Serve una prova per trovarlo?; base: la nota sui leoni, qui sotto, non dà una CD]` |
+
+> D48 (DM, 2026-10-08): le gallerie di Zeth sono i passaggi antichi della ritirata del Giorno 3 (ARC-08: H3-1 → 3Y ponte sospeso → 3Z incrocio silenzioso → MAPPA 5).
+
+> Le rune nel 1372 sono le difese del Ghostlord (D30): glifi di interdizione dell'SRD legati alla razza, che esplodono su chi non è nano (D48). Zeth le scrisse da incantatore di 9° (Q5): 4d8, Riflessi CD 14 come per una pergamena, un'esplosione per runa. Nella ritirata colpiscono gli inseguitori; nella riconquista anche i PG che non sono nani.
+
+> I leoni di pietra sono la promessa di Zeth nella Scena 5 («i miei leoni di pietra proteggeranno queste gallerie per sempre»), e sono vuoti: gli spiriti sono andati con lui, e in ARC-09 sono i leoni spettrali del Ghostlord. Chi li esamina trova il segno di Zeth.
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.
 
