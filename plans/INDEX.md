@@ -108,7 +108,7 @@
 - ⬜ _(2026-12-09, R-173, la tattica del re Thorek I contro Skullcrusher: il master ha la scheda e il congegno in A.5, il Bestiario rimanda; restano le 14 card di A.5 a Jfs, la riconferma del regolista e la lettura a freddo; nodo `[ ]` perché R-144 tiene il `[~]`)_
 
 ### PIANO-PIATTAFORMA-DI-SVILUPPO
-- ⬜ _(P2, R-011, 22/12: la routine settimanale non lancia ancora `misura_piattaforma.py`; la cache su `dmcore/sistemi.dati()` è da affidare a `integratore-dm`, MS-0550 provvisoria)_
+- ⬜ _(P2, R-011, 22/12: la routine settimanale non lancia ancora `misura_piattaforma.py`; la cache su `dmcore/sistemi.dati()` è da affidare a `integratore-dm`, MS-0551 provvisoria)_
 - ✅ _(ADR-0168, 3/12: A/B di Serena fatto, non adottata in Claude Code.)_
 - ⬜ _(ADR-0160, da guardare ancora: la finestra di compattazione effettiva; nel thread di contesto dovrebbe valere 250000 (il 500000 è dell'ambiente del thread di valutazione): `misura_contesto.py --ultima`. La prova della sola frase senza Serena è fatta, #622: nessun effetto affidabile, −1,9%, vedi `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`)_
 - ⬜ _(ADR-0152, card a Jfs chiusa il 2026-11-27: routine del lunedì. Il coordinatore cambia il prompt della routine dopo il merge, fuori dal repo. Promozione di `milestone_pronte.py` a stable non prima di 14 giorni dal merge, con 10 run su main senza falsi allarmi)_

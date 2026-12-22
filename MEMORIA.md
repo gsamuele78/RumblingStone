@@ -90,6 +90,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata; aperture senza `formats=`: 13 prima, 0 dopo. 🟡 L'esclusione nasconde il… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-323..R-329: sette nodi nuovi sotto R-292 dall'audit regole PG e DM su tutti i… | 🟡 solo registrazione: `piano_ripresa.py --check` integro, 264 punti; nessun dato né codice toccato; i sette nodi sono tutti aperti |
+| 2026-12-22 | PIANO-COLLAUDO-E-GENERAZIONE-MAPPE | R-331: il collaudo delle mappe segnala con quattro avvisi (… | 🟡 corpus di 104 mappe: errori E 4 e 4, avvisi da 87 a 94, voto medio da 96,404 a 96,337, sette mappe a meno un punto; 11 test nuovi; non è verificato se le set… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-305: ADR-0192 dichiara la soglia di avvio dell'SDK cambiata dopo la misura (d… | 🟢 Solo documento: la soglia era già nel nodo R-305. |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 primo lotto: `strumenti` nel plugin, criterio della divisione verificato,… | 🟡 spento il plugin escono 3 tool (213 voci contro 216); `integrazioni --check` boccia 4 violazioni di prova; avvio `dm.py --help` 52 ms contro 61 ms su main (s… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-237: `dm.py api`, l'API REST locale a libreria standard (127.0.0.1, token, so… | 🟡 23 test; api_rotte.py 307 righe su 400; carico 20 rps × 10 s, mediana 1,1 ms e 31–40 ms, 0 errori; limiti dichiarati: un filo per connessione, nessun HTTPS,… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-316: una suite di contratto per ogni plugin di `integrazioni.toml` (più l'ese… | 🟡 9 test, tre plugin rotti rilevati e uno nuovo che entra da solo; limiti dichiarati: la scrittura si guarda solo nella cartella del plugin e nei file di primo… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-305: `con_drain` in `mcp_server_sdk.py` tiene aperta la lettura, alla fine di… | 🟢 Prova eseguita. 🟡 Parziale: provato sul caso della pipe chiusa subito; resta un adattamento nostro finché l'SDK non corregge. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319, seguito: il lettore conosce un passo di taglia in su da Medium a Colossa… | 🟢 Prova eseguita, 80 test passano (4 nuovi in `TestAvanzataDiUnaTaglia`). Due passi o più e un passo in giù restano non verificabili. |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-321: i limiti trovati nei lotti di R-320 scritti dove si leggono.… | MS-0538 (provvisoria) |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 550 voci, l'ultima MS-0550 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 551 voci, l'ultima MS-0551 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
