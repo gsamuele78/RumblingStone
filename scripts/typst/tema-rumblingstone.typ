@@ -1487,6 +1487,10 @@
       }
     }
   }
+  // La regola sopra ridisegna il titolo come testo, e il `set block` con
+  // `sticky` non lo raggiunge: il titolo restava in fondo alla colonna col suo
+  // contenuto in quella dopo (57 volte sui 22 booklet). Gli si ridà un blocco.
+  show heading: it => block(above: 1.1em, below: 0.65em, sticky: true, it)
   // «ariosi» (fascicolo cieco di R-169): più aria sopra e sotto il titolo. La
   // regola sopra disegna il titolo come testo, e il `set block` non lo
   // raggiunge (misurato: stessa posizione con e senza): serve un blocco suo.
