@@ -6573,8 +6573,44 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Limiti dichiarati:** (1) è una coerenza interna: il valore dichiarato non si confronta con la fonte. Chi scrive il valore uguale allo scarto ottiene un verde falso per costruzione, e il controllo resta convenzione di revisione. (2) Il verificatore non conosce il cambio di taglia: le due righe della guardia (dado dello schianto e CA naturale) restano non verificabili, senza violazioni. (3) Il GS 9 del Myconid Sovereign a 14 DV non si ricostruisce: la regola dell'avanzamento è quella del repo e non è riscontrata alla fonte. (4) Non provabili da fonte legale: i tre githyanki, l'orog e il loxo (la regola «Monsters with class levels» non è stata trovata alla fonte, d20srd dà 404; il cavaliere githyanki dichiara 6 livelli e scrive 10d10; il loxo ha 3 DV contro i 5 della base e GS di base 2 contro 4); l'abishai azzurro, i cui dadi si leggono solo in una scansione non legale del Fiendish Codex II. (5) La base della guardia è Monster Manual II, non SRD.
 - **Questioni aperte:** nessuna per Jfs: le due domande sono chiuse con le card del 21/12 (CD dei Riflessi di Tempestas a 17 come la formula, «amuleto dei pugni potenti» come il lessico, applicati in `Tempestas.md`, `Maewen.md` e nel file dei banchi). L'incontro di origine della guardia non si ricalibra nel repo: nessun modulo la usa e la fonte è un archivio di sola lettura. Il cambio di taglia nel lettore è un seguito di R-319, in una PR a parte.
 - **Trovato nel repo:** `scripts/verifica_scheda.py` · `scripts/tests/test_verifica_scheda.py` · `Bestiario/mostri/myconid-guard-cr6.md` · `Bestiario/mostri/myconid-sovereign-cr7.md` · `Bestiario/png/Tempestas/Tempestas.md` · `campaign/lore/campaign-chronicle.md` · `sistemi/dnd35/dati/creature_base_dndtools.toml`
+### MS-0536 · 2026-12-21 · R-303, un solo helper per GitHub negli script
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-303
+- **Temi:** gh api github helper urllib subprocess script
+- **Origine:** R-300, richiesta di Jfs del 21/12: lo standard di fatto, un solo punto per le chiamate.
+- **Testo:** `scripts/dmcore/gh.py` ha `api` (JSON, con `paginate` e `cwd`), `api_args` (scritture con corpo) ed `esegui` (stdout come testo), con un solo errore, `GhError`. Nove script lo usano al posto del proprio `subprocess.run(["gh", "api", ...])` o `urllib`. `PyGithub` escluso per licenza LGPL. `rami_git.py` gira con `python3 -I` e mette la cartella degli script nel path a mano. `lavoro_in_corso.py` leggeva le PR con `urllib`: ora usa `gh api` e quindi richiede `gh`.
+- **Misura:** conto prima in `chiamate-github-prima.txt`: dieci script (otto con `gh api`, due con `urllib`). Dopo: `grep '"gh", "api"'` fuori dall'helper e dai test non trova niente; resta `api.github.com` solo nella fonte skypilot di `gpu_orchestra.py`. Test: `test_gh.py` con un `gh` finto sul PATH e i test dei nove script.
+- **Trovato nel repo:** `scripts/dmcore/gh.py` · `scripts/tests/test_gh.py`
 
-### MS-0536 · 2026-12-21 · R-319 seguito: il lettore conosce un passo di taglia
+### MS-0537 · 2026-12-21 · R-313, doctor raccoglie la salute di ogni plugin
+
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-313
+- **Temi:** doctor plugin dm_verifica verificatore saltato
+- **Origine:** Jfs, 21/12 07:12: un verificatore per plugin che dice a `dm` dove sono gli errori.
+- **Testo:** `scripts/dmcore/doctor_plugin.py` raccoglie `dm_verifica` dai plugin accesi con quattro stati (`ok`, `avviso`, `errore`, `saltato`); `dm.py doctor` li stampa prima del verdetto, ha `--plugin NOME` e la chiave `plugin` in `--json`, ed esce 1 se un plugin ha un errore.
+- **Decisioni:** un hook che lancia, un `SystemExit`, un controllo malformato o un `plugin.toml` fuori contratto sono errori del plugin e non un crollo del doctor; `saltato` esiste perché un verificatore che tace sui controlli non fatti mente per omissione, e un plugin con soli controlli saltati ha stato `saltato`; ciò che l'hook stampa si scarta con un avviso, perché `--json` resti un oggetto; il verdetto «tutto ok» viene dopo i plugin (la revisione trovò «tutto ok» seguito da un errore). Gli avvisi dei plugin non fanno uscire 1.
+- **Verifica:** 16 test in `test_doctor_plugin.py` (guasto, sano, json, hook ostili); gate locale senza rossi.
+- **Questioni aperte:** il doctor esegue il codice dei plugin senza isolarlo (nessun timeout, nessun rilevamento di scritture: serve un sottoprocesso); la prova del contenuto da REST con R-237; i piloti di R-236.
+
+### MS-0538 · 2026-12-21 · R-321: i limiti dei dati di 5e e PF2e scritti dove si leggono
+- **Data:** 2026-12-21
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-321
+- **Temi:** r-321 licenza archives of nethys paizo community use policy ogl trappole dnd5e penalita armatura pf2e
+- **Origine:** Jfs, 21/12 20:16 (cmsg_019sykApdKEBBe8D8NJyiFEGHtPfKGb452J3msDBH8SDou): i problemi trovati nei lotti vanno in una PR nuova coordinata col thread padre, con un nodo nuovo se serve. Numero provvisorio, si rinumera al merge.
+- **Testo:** `LICENSES.md` ha la voce di Archives of Nethys, letta dalla pagina `Licenses.aspx` il 21/12/2026: marchi e diritti di Paizo sotto la Community Use Policy (vieta di farsi pagare; non pubblicato né approvato da Paizo) e il testo dell'OGL (intestato 1.0a, la Section 15 scrive «v 1.0»), nessuna riga ORC. La pagina ha una Section 15 di 866 righe: `OGL.txt` ne riporta le cinque voci dei libri da cui il repo legge (Archives of Nethys, Core Rulebook, Gamemastery Guide, GM Core, Player Core). I nomi d'avventura restano fuori (Product Identity). `regole.trappole` di `dnd5e` dice che l'API 2024 non ha un endpoint delle trappole.
+- **Decisioni:** Pathfinder 2e è la terza fonte OGC in `LICENSES.md`; il divieto di farsi pagare è dichiarato dall'Archives, la Community Use Policy non è stata letta su paizo.com; prima di far uscire dati PF2e dal repo va passato il gate di `rumblingstone-edizione`, ed è di Jfs. La penalità di armatura delle abilità di PF2e non è nell'indice (compare solo nelle tabelle degli oggetti): resta fuori dai dati e non verificata, da leggere sul Player Core.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_prova_nuovi_sistemi.py -k licenze_e_limiti`; suite intera nel corpo della PR.
+- **Questioni aperte:** il gate d'uscita sui dati PF2e; la penalità di armatura sul Player Core; la prova al tavolo.
+- **Trovato nel repo:** `LICENSES.md` · `sistemi/dnd5e/sistema.toml` · `docs/how-to/GUIDA-ESTENDERE-A-NUOVI-SISTEMI.md`
+
+### MS-0539 · 2026-12-21 · R-319 seguito: il lettore conosce un passo di taglia
 - **Data:** 2026-12-21
 - **PR:** —
 - **ADR:** —
@@ -6585,5 +6621,5 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il lettore giudica solo un passo in su; il resto resta non verificabile e dichiarato. Il cambio di taglia non tocca schede.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_danno_naturale.py -k AvanzataDiUnaTaglia` (4 prove); con `test_creatura_base.py` 80 prove passano.
 - **Limiti dichiarati:** (1) due o più passi e un passo in giù restano non verificabili. (2) Falso rosso possibile: una scheda un passo sopra la base con un bonus extra di CA naturale non dichiarato con `_VARIANTE_NATURALE`. (3) Falso verde minore se un modello cambia la taglia. (4) Mancano le prove per Large→Huge e per Attacco naturale migliorato insieme al dado scalato. (5) La guardia Myconid non si ricalibra: nessun modulo la usa e la fonte è un archivio di sola lettura.
-- **Questioni aperte:** nessuna per Jfs. Il numero MS è provvisorio e si rinumera al merge.
+- **Questioni aperte:** nessuna per Jfs.
 - **Trovato nel repo:** `scripts/dmcore/creature_base.py` · `scripts/dmcore/danno.py` · `scripts/verifica_scheda.py` · `scripts/tests/test_danno_naturale.py` · `scripts/tests/test_creatura_base.py` · `Bestiario/mostri/myconid-guard-cr6.md`

@@ -9,9 +9,9 @@
 ## Che cosa è un plugin
 
 Una cartella del repo con un file `plugin.toml`, un modulo Python con gli hook
-e, più avanti, un verificatore. Esistono il contratto e il suo validatore (R-312),
-l'elenco `integrazioni.toml` e il caricatore (R-236); `dm.py doctor` per plugin
-arriva con R-313. Un plugin si carica solo se `integrazioni.toml` lo elenca con
+e un verificatore. Esistono il contratto e il suo validatore (R-312), l'elenco
+`integrazioni.toml` con il caricatore (R-236) e `dm.py doctor` per plugin (R-313).
+Un plugin si carica solo se `integrazioni.toml` lo elenca con
 `attivo = true`; `plugin-esempio/` mostra la forma ed è spento.
 
 ## Accendere un plugin: `integrazioni.toml` (R-236)
@@ -53,9 +53,43 @@ scrivono con un file temporaneo e `os.replace`.
 Limiti dichiarati. Il percorso del file è chiuso, il contenuto no: un plugin
 acceso gira con tutti i privilegi di `dm.py` e può importare i moduli di
 `scripts/`. Fra il controllo del percorso e l'esecuzione c'è una finestra
-(TOCTOU) che conta solo per chi può già scrivere nel repo. `dm_verifica` non è
-ancora chiamato da `dm.py doctor` (R-313), e i piloti ComfyUI e Homebrewery non
-passano ancora da qui.
+(TOCTOU) che conta solo per chi può già scrivere nel repo. I piloti ComfyUI e
+Homebrewery non passano ancora da qui.
+
+## Il verificatore e `doctor` (R-313)
+
+`dm_verifica()` restituisce una lista di `{controllo, stato, motivo, luogo}`.
+`stato` è `ok`, `avviso`, `errore` o `saltato`: `saltato` è un controllo che il
+plugin dichiara di non aver fatto, col motivo, perché un verificatore che tace
+sui controlli non fatti mente per omissione. `luogo` dice dove guardare (file e
+riga, dipendenza mancante, permesso, porta).
+
+Il doctor aggiunge i suoi controlli: `plugin.toml` fuori contratto (con
+`file:riga`), cartella non ammessa, plugin che non si carica, hook che lancia un
+errore o `SystemExit`, controllo malformato o con stato non previsto. Sono errori
+del plugin, non eccezioni del doctor. Un plugin spento ha un solo controllo
+`saltato` e lo stato `saltato`; uno senza `dm_verifica` ha `saltato`, non errore.
+
+```
+python3 scripts/dm.py doctor                      # diagnosi + plugin, esce 1 se un plugin ha un errore
+python3 scripts/dm.py doctor --plugin esempio     # solo quel plugin (nome fuori elenco: esce 1)
+python3 scripts/dm.py doctor --json               # aggiunge la chiave «plugin»
+```
+
+Il rapporto è `{versione, ok, errori, avvisi, saltati, plugin: {nome: {stato,
+controlli}}}`. Con `doctor --json` le chiavi del doctor di prima restano e si
+aggiunge `plugin`; `doctor --plugin NOME --json` stampa il rapporto intero. Gli
+avvisi dei plugin non fanno uscire 1, nemmeno senza `--ci`; gli errori sì, anche
+con `--ci`. Il contenuto è nel registro (`dm doctor` ha `--plugin` e `--json`
+nello schema d'ingresso), quindi lo ereditano le interfacce generate (R-315); la
+prova da REST arriva con R-237.
+
+Limiti dichiarati. **Il doctor esegue il codice dei plugin accesi**, con tutti i
+privilegi di `dm.py`: avverte con una riga, ma non isola l'hook in un
+sottoprocesso. Non mette un limite di tempo (un hook che si blocca blocca il
+doctor), non rileva un hook che scrive file e scarta ciò che l'hook stampa,
+segnalandolo con un avviso, perché `--json` resti un solo oggetto. Non vede un
+servizio remoto che risponde ma sbaglia.
 
 ## Il file `plugin.toml`
 
@@ -96,7 +130,7 @@ commento che la spiega.
 - Non sa se un comando che dichiara `scrive = false` scrive davvero: lo
   misurano i test di contratto (R-316).
 - Non controlla le dipendenze esterne: dire se un servizio risponde è il
-  verificatore del plugin (R-313).
+  verificatore del plugin (sezione «Il verificatore e `doctor`»).
 - La riga di un difetto è quella della chiave o della tabella; in una tabella
   in linea indica la riga della chiave che la contiene. Il localizzatore è
   euristico: salta le stringhe su più righe e gli elenchi aperti, e dove non
