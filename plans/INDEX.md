@@ -97,6 +97,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(2026-12-22, R-338, mura di Hammerfist nel 372 a 10,5 m e quote a colpo d'occhio: master, mappa M7-B, booklet e simulazione aggiornati; restano le domande per il DM di MS-0561)_
 - ⬜ _(2026-12-22, R-307 chiuso, ADR-0195 accettata: resta la promozione di `jsonschema`, non prima del 2027-01-04; poi la verifica a schema del frontmatter diventa bloccante e la parte doppia si toglie)_
 - ⬜ _(ADR-0161 accettata il 2026-12-02 (#560 unita); canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
 - ⬜ _(2026-12-05, R-172: specchietto giocatore per i cinque artefatti dei PG e `validate_specchietti.py` in CI con `--richiedi-tutti`; si chiude al merge. I conflitti fra scheda e `state.md` che i fogli hanno fatto emergere sono su card a Jfs)_

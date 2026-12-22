@@ -1083,6 +1083,23 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] le sei schede giocatore hanno la riga Talenti · `test "$(grep -c '^- \*\*Talenti\*\*' "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md")" -ge 6`
     - [ ] le card di Jfs sulle scelte di regola hanno risposta · `non verificabile: la risposta sta nella chat`
 
+- [ ] **R-338** Le mura di Hammerfist nel 372 sono alte 10,5 m e le quote si leggono a colpo d'occhio
+  - Padre: E · Ramo: campagna · Resp: `sviluppatore` e `cartografo`, poi `regolista`, `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: Jfs 22/12 nel thread «Chiarire il Salto della Fiamma di Tordek» (le quote delle mura non si vedevano nel booklet e al tavolo ha improvvisato; mura a 10,5 m, camminamento largo 3 m in cima, card «Sì, le macerie stringono il passo» per Zog'tar) · Budget: 60 · Thread: Chiarire il Salto della Fiamma di Tordek · Milestone: continuo
+  - Chiusura: master, mappa M7-B con il suo contratto JSON, booklet e simulazione di Zog'tar dicono le stesse quote: mura 10,5 m, camminamento 3 m con scale e rampe dal cortile. La scelta supera i 10 m del 9/12. Il passo stretto contro Zog'tar è una regola di tavolo del DM, motivata dalle macerie: non è la soglia SRD dello stretto, perché 3 m bastano a una creatura Grande. Le scene di scontro toccate hanno la riga «Quote». Restano a Jfs le domande aperte di MS-0561.
+  - Misura: righe con «**Quote» nei DEF 1, 4 e 5 dell'ARC-07, da 0 su main a 10: `grep -c "\*\*Quote" "07_il Portale Della Forgia Eterna"/ARC07-DEF-[145]-*.md`; booklet e collaudo senza errori. Le lunghezze delle scale (circa 11 m) e il rientro di Thorik (4 round, 5 dalla rampa) sono [INFERRED]; la baseline passa da 68 a 71.
+  - Criteri:
+    - [x] il master del viaggio scrive il camminamento a 10,5 m · `grep -q "camminamento in cima alle mura (+10,5 m" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
+    - [x] la mappa M7-B mette il camminamento a 10,5 m · `grep -q "camminamento sul colmo +10,5 m" "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md"`
+    - [x] i DEF 1, 4 e 5 hanno le righe delle quote · `test "$(grep -h '\*\*Quote' "07_il Portale Della Forgia Eterna/ARC07-DEF-1-PIANO-TERRA-TERROS.md" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md" "07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md" | wc -l)" -ge 10`
+    - [x] la mappa M7-B passa il collaudo · `python3 scripts/collaudo_mappe.py "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md"`
+    - [x] il contratto JSON è identico alla griglia · `python3 -m pytest -q scripts/tests/test_contratti_mappe.py`
+    - [x] il confronto 372/1372 segue le gru spostate · `python3 -m pytest -q scripts/tests/test_sovrapposizione_372_1372.py`
+    - [x] i master restano conformi · `python3 scripts/validate_modules.py`
+    - [x] i manifest dei booklet sono validi · `python3 scripts/validate_booklets.py`
+    - [x] le marche INFERRED tornano con la baseline · `python3 scripts/inventory_inferred.py --check`
+    - [ ] Jfs ha scelto sulle domande aperte (gru, argani, drago a 19,5 m, GS di M7-B, passaggio segreto) · `non verificabile: la risposta sta nella chat`
+    - [ ] le quote si leggono a colpo d'occhio al tavolo · `non verificabile: lo dice Jfs dopo una serata col booklet`
+
 ## 8. Ondata F · Casi in sospeso e disciplina
 
 - [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): attende il cieco A/B
