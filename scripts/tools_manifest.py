@@ -160,6 +160,7 @@ ESENTI_CI: dict[str, str] = {
     "scripts/misura_contesto.py": "serve la tabella di /context di un thread vero (claude -p): su un runner di CI non c'è e un file finto misurerebbe il finto",
     "scripts/contenuti_nei_rami.py": "giudica i rami vivi di origin (--fetch), che cambiano ogni ora: in CI darebbe un esito che non dipende dalla PR; oggi esce 1 su un ramo reale",
     "scripts/build_oggetti_cc0.py": "le tessere degli oggetti non sono ancora fatte: --check esce 0 senza misurare niente, una prova finta; si lancia quando ci sono",
+    "scripts/mappa_dipinta.py": "i passi sulla CPU vogliono opencv-python-headless (canale testing, ADR-0099, requirements-dev) e il lancio spinge un kernel su Kaggle con un token: da CI girano solo i test di piano e di parametri in scripts/tests/test_mappa_dipinta.py; si toglie quando il job installa OpenCV",
     "scripts/misura_ripetizioni_frasi.py": "serve sentence-transformers (canale unstable, ADR-0099): il pacchetto non è in requirements-dev e il job non lo installa",
 }
 

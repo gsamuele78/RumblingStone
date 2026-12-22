@@ -107,6 +107,17 @@ fonttools[woff]>=4.69.1
 # Pavimento 0.25 dal 2026-10-10: la prima con wheel per Python 3.13.
 scikit-image>=0.26.0
 
+# R-288, ADR-0186 (21/12): `scripts/mappa_dipinta.py`, i passi sulla CPU della pipeline
+# ibrida delle mappe dipinte: trasferimento del colore, CLAHE, Canny, unione dei muri
+# (`mappa_dipinta_passi.py`). Canale TESTING di ADR-0099: versione FISSATA, quella con
+# cui il porting e' stato misurato byte per byte contro gli script di
+# plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/. Apache-2.0, nessun
+# componente non libero nella wheel headless. Il guadagno e' nominato nel PR: il DM
+# rifa la mappa con un comando e gli stessi numeri, e non con sette script a mano.
+# Senza la libreria `dm.py mappa-dipinta piano|pittura` funzionano, i passi CPU
+# escono con 3 e dicono cosa installare; le prove saltano dichiarandolo (ADR-0037).
+opencv-python-headless==5.1.0.95
+
 # ADR-0099 (PIANO-PIATTAFORMA P0, 2026-10-23): il linter, in canale stable dal 2026-11-08 (P3).
 # Versione esatta perche' le regole cambiano fra le versioni minori: un
 # aggiornamento di Dependabot che porta rilievi nuovi si legge, non si subisce.
