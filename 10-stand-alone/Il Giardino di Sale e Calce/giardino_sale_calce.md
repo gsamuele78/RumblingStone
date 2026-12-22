@@ -252,7 +252,7 @@ Nessuno scontro. Tredora apre la porta. **Ascoltare CD 18**: qualcuno trattiene 
 
 - **Scassinare CD 30**, solo per chi è addestrato: un'azione di round completo, −2 senza arnesi da scasso `[SRD: Open Lock]`.
 - **A colpi**: durezza **10**, **60 pf**. La serratura è incassata nella porta e non si può colpire da sola `[SRD: Doors]`.
-- **Di forza**: Forza **CD 28** `[INFERRED — Che CD di Forza ha la porta?; base: la porta di ferro dell'SRD, che ha la stessa durezza e gli stessi pf]`.
+- **Di forza**: Forza **CD 28** `[SRD: Doors]`.
 
 **La soglia.** Il sole sull'architrave è una consacrazione permanente del vecchio clero: un non morto che passa sotto prende 2d6 danni (Sapienza Magica CD 20 per riconoscerla). Qui non ci sono non morti; serve se i PG ci portano un nemico.
 

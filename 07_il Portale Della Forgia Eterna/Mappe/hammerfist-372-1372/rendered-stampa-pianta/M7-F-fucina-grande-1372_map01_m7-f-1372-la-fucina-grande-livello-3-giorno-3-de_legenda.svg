@@ -25,7 +25,7 @@
 <text x="38" y="56" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">K12 — Retroguardia: gli ultimi a scendere al Cuore</text>
 <circle cx="22" cy="67" r="8" fill="#7a1f1f"/>
 <text x="22" y="70.5" font-size="9.5" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">2</text>
-<text x="38" y="71" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">O8 — Orchi dalla scala delle gallerie (GS 2)</text>
+<text x="38" y="71" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">O8 — Orchi dalla scala delle gallerie, meno gli uccisi dalle rune (GS 2)</text>
 <line x1="14" y1="82" x2="30" y2="82" stroke="#2c8c3c" stroke-width="2" stroke-dasharray="6 3"/>
 <text x="38" y="86" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Ritirata verso il Cuore della Montagna: O2 → O7 → Y11 → AD11</text>
 <line x1="14" y1="97" x2="30" y2="97" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>

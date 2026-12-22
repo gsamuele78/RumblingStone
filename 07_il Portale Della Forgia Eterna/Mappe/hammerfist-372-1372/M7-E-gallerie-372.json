@@ -335,7 +335,7 @@
     8
    ],
    "label": "Lampada a olio, una ogni dieci passi",
-   "effect": "luce piena per 4,5 m, fioca fino a 9 m `[SRD: Vision and Light]`"
+   "effect": "fa luce per 9 m di raggio, come ogni 🏮 della legenda"
   },
   {
    "type": "🟫",

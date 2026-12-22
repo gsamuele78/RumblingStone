@@ -46,7 +46,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 | Elemento | Dove (coord.) | Effetto meccanico 3.5 |
 |---|---|---|
-| 🏮 Lampada a olio, una ogni dieci passi | M9 | luce piena per 4,5 m, fioca fino a 9 m `[SRD: Vision and Light]` |
+| 🏮 Lampada a olio, una ogni dieci passi | M9 | fa luce per 9 m di raggio, come ogni 🏮 della legenda |
 | 🟫 Gallerie strette | Z10 | larghe 1,5 m: si passa uno alla volta |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
