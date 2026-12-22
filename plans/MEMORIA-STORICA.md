@@ -6750,3 +6750,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** pip-audit era rosso su Pillow 13.0.0 (GHSA-rr9w-vmjp-9cg9, CVE-2026-137940: `ImageMath` divide `INT32_MIN` per -1 e il processo muore con SIGFPE, con un TIFF costruito apposta). PyPI non ha una versione successiva e l'avviso non indica nessuna versione corretta; Dependabot non aveva PR aperte su Pillow. Nel repo `ImageMath` non è usato (nessuna occorrenza nei .py fuori da `_vendor`). L'avviso è escluso con `--ignore-vuln` nei tre passi (`ci.yml`, due in `dipendenze.yml`), con il motivo scritto accanto. Difesa in più, su richiesta di Jfs (22/12): ogni `Image.open` di `scripts/` e `converters/` apre solo PNG, JPEG e WEBP (GIF nei due convertitori di pagine di terzi, perché le pagine salvate ne contengono 24); nel repo non c'è nessun TIFF. L'esclusione in pip-audit resta, perché quello guarda la versione del pacchetto e non come la usiamo. `test_formati_immagini.py` fa il censimento con `ast` e rifiuta un TIFF, anche quello a 32 bit con segno del difetto.
 - **Misura:** `pip-audit -r requirements-dev.txt`: 1 vulnerabilità prima; con l'esclusione «No known vulnerabilities found, 1 ignored». Aperture di immagini senza `formats=`: 13 prima, 0 dopo; il test fallisce sul codice di main e passa sul nuovo.
 - **Questioni aperte:** da rivedere entro il 2027-01-22 o appena esce un Pillow corretto; l'esclusione va tolta allora.
+
+### MS-0550 · 2026-12-22 · R-011, la misura della piattaforma e la lettura ripetuta dei TOML
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-011
+- **Temi:** piattaforma ci pytest misura sistemi cache toml
+- **Origine:** P2 di `PIANO-PIATTAFORMA-DI-SVILUPPO.md`; la quadruplicazione del passo pytest di novembre era rimasta senza causa (promozioni del 25/11).
+- **Testo:** `scripts/misura_piattaforma.py` in canale testing dal 22/12, con un passo non bloccante in `ci.yml`. **Problema trovato e non corretto, per `integratore-dm`:** `dmcore/sistemi.dati()` rilegge e rianalizza i TOML dei plugin a ogni chiamata e `genera_creatura.tratti_del_tipo` la chiama per ogni creatura dal 10/11 (677724ec). Con una cache temporanea su `_leggi`, provata fuori dal repo, l'impronta delle creature scende da circa 135 s a 42 s, identica alla fixture.
+- **Misura:** mediane di 10 run di `main`, dall'8/11 e fino al 21/11: passo pytest 257 s e 1.127,5 s, prove 2.513 e 3.395, secondi per prova 0,102 e 0,329; 6.770 letture di TOML in 60 s. Il 22/12 run 51018577961: 5.784 prove, passo 632 s; `--check` esce 0 con tre esecuzioni della suite; 19 test.
+- **Decisioni:** la cache non entra in questo lotto, perché `dmcore` è il motore e il nodo è una misura. Revisione dell'agente `sviluppatore`: 5 rilievi rossi e 5 gialli, corretti; i limiti restano scritti in `plans/esperimenti/piattaforma-2026-12-22/MISURE.md`.
+- **Questioni aperte:** la routine settimanale non lancia il comando; R-010 è aperto, quindi R-011 resta `[ ]`; due blocchi lenti su tre senza causa; `--check` non conta `strategy.matrix`, `release.yml` né un `pytest` senza percorso; 6.770, 42 s e 135 s vengono da script temporanei non salvati. Il numero MS-0550 è provvisorio: tre rami remoti usano già lo stesso, e chi unisce dopo rinumera.

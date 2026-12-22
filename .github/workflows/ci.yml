@@ -89,6 +89,13 @@ jobs:
         continue-on-error: true
         run: python scripts/tools_manifest.py --ci
 
+      # P2 di PIANO-PIATTAFORMA (R-011): la suite di scripts/tests gira una volta
+      # per job; le altre esecuzioni (3.14, versioni minime) hanno un motivo che il
+      # comando stampa. canale: testing dal 2026-12-22, non bloccante.
+      - name: Piattaforma — quante volte gira la suite, e perché (testing, non bloccante)
+        continue-on-error: true
+        run: python scripts/misura_piattaforma.py --check
+
       - name: Shell scripts lint (shellcheck) — non-blocking
         continue-on-error: true
         run: shellcheck -S warning scripts/*.sh || true

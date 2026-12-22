@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 192,
+  "tool_count": 193,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -14410,6 +14410,96 @@
       ],
       "tests": [
         "scripts/tests/test_mcp_sdk.py"
+      ]
+    },
+    {
+      "id": "misura_piattaforma",
+      "path": "scripts/misura_piattaforma.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/misura_piattaforma.py --check",
+      "summary": "Misura della piattaforma (P2): di un run di ci.yml dà secondi per job e passo, prove, rilievi di ruff e pacchetti fuori versione; con --check dice quante volte i workflow eseguono la suite e perché.",
+      "use_case": "«Perché la CI è diventata più lenta? Il passo pytest ha più prove o ogni prova costa di più?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "gh",
+        "git"
+      ],
+      "args": [
+        {
+          "name": "run_id",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il run di ci.yml da misurare (posizionale)"
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Quante volte gira la suite e perché; esce 1 su un doppione"
+        },
+        {
+          "name": "--da-file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il grezzo di un run già scaricato, al posto dell'API"
+        },
+        {
+          "name": "--confronta",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La misura precedente: divide il tempo fra prove e secondi per prova"
+        },
+        {
+          "name": "--repo",
+          "type": "str",
+          "required": false,
+          "default": "$GITHUB_REPOSITORY",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Repository owner/nome"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "--check: un doppione o nessuna esecuzione della suite",
+        "2": "errore d'uso",
+        "3": "l'API non risponde"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "sullo stesso run dà lo stesso JSON finché GitHub conserva il log; --check e --da-file non usano la rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_misura_piattaforma.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
       ]
     },
     {
