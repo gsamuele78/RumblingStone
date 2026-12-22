@@ -42,6 +42,7 @@ SCRIVE_COMANDI: dict[str, tuple[bool, str]] = {
     "gruppo": (True, "crea i file di un gruppo nuovo"),
     "handout": (True, "scrive handout Homebrewery"),
     "hype": (True, "avvia Homebrewery e può scrivere file e container"),
+    "mappa-dipinta": (True, "prepara e scrive pianta, strati e misure; --lancia spinge un kernel su Kaggle"),
     "maps": (True, "scrive SVG e piante accanto ai sorgenti"),
     "integrazioni": (True, "abilita e disabilita riscrivono integrazioni.toml"),
     "plugin": (False, "valida plugin.toml e stampa lo schema"),

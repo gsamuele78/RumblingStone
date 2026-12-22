@@ -764,6 +764,95 @@
       "deterministic": true
     },
     {
+      "name": "mappa_dipinta",
+      "description": "«Come rifaccio la mappa dipinta standard della Stanza della Corona, o di un'altra mappa con lo stesso contratto, dalla pianta alle misure?»\n\nLa pipeline ibrida delle mappe dipinte (R-288, ADR-0186) rifacibile con i parametri di PARAMETRI-P4.json: piano dei passi e di ciò che non fa; ritaglio e Canny della pianta, con confronto col Canny dei kernel; la pittura su Kaggle (stampa `kaggle kernels push -p`, spinge solo con --lancia e solo se l'ultima richiesta di qualunque kernel del progetto ha più di 4 ore, e registra il lancio); i quattro passi sulla CPU (colore della v3 sulla luminosità della v5, celle muro dalla v3, CLAHE e nitidezza, strati con griglia marcata, coordinate, chiavi, scala e bussola); le misure contro gli AP, il gate sulla posizione degli oggetti e muri contro pavimento. Non dipinge, non vota, non passa il gate d'uscita sulle licenze (unstable: OpenCV è in canale testing).",
+      "use_case": "«Come rifaccio la mappa dipinta standard della Stanza della Corona, o di un'altra mappa con lo stesso contratto, dalla pianta alle misure?»",
+      "invocation": "python3 scripts/mappa_dipinta.py [--parametri F] (piano | prepara --pianta PNG --uscita DIR | pittura [--kernel v3|v5] [--lancia] [--registro F] | cpu --dettaglio PNG --colore PNG [--muri PNG] [--contratto JSON] --uscita DIR [--stile S] | misure --pittura PNG [--contratto JSON] [--pagine-ap DIR] [--controllo])",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parametri": {
+            "type": "string",
+            "description": "PARAMETRI-P4.json (predefinito: quello di plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18)."
+          },
+          "pianta": {
+            "type": "string",
+            "description": "prepara: PNG del render a pianta, fuori dal repo."
+          },
+          "uscita": {
+            "type": "string",
+            "description": "prepara e cpu: cartella delle immagini prodotte (fuori dal repo)."
+          },
+          "kernel": {
+            "type": "string",
+            "description": "pittura: v3 o v5; senza, stampa i comandi di tutti e due.",
+            "enum": [
+              "v3",
+              "v5"
+            ]
+          },
+          "lancia": {
+            "type": "boolean",
+            "description": "pittura: spinge davvero, solo a regola delle 4 ore rispettata; senza non spinge mai."
+          },
+          "registro": {
+            "type": "string",
+            "description": "pittura: registro dei lanci (predefinito quello di kaggle_attesa.py)."
+          },
+          "dettaglio": {
+            "type": "string",
+            "description": "cpu: pittura v5, da cui viene la luminosità."
+          },
+          "colore": {
+            "type": "string",
+            "description": "cpu: pittura v3, da cui vengono il colore e, senza --muri, le celle muro."
+          },
+          "muri": {
+            "type": "string",
+            "description": "cpu: pittura da cui prendere le celle muro."
+          },
+          "contratto": {
+            "type": "string",
+            "description": "cpu e misure: contratto JSON della mappa (predefinito: Stanza della Corona)."
+          },
+          "stile": {
+            "type": "string",
+            "description": "cpu: stile della griglia.",
+            "enum": [
+              "marcata",
+              "ciano",
+              "ap"
+            ]
+          },
+          "pittura": {
+            "type": "string",
+            "description": "misure: la sola scacchiera senza margini (3-contrasto.png)."
+          },
+          "pagine-ap": {
+            "type": "string",
+            "description": "misure: cartella dei ritagli PNG delle pagine AP, che stanno solo in /mnt; se mancano il passo si salta."
+          },
+          "controllo": {
+            "type": "boolean",
+            "description": "misure: anche il controllo negativo del gate (oggetti spostati: deve bocciare)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<--uscita>/*.png",
+        "/mnt/project-files/consumi/kaggle-attesa.jsonl"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "regola delle 4 ore non rispettata con --lancia, push fallito, gate sugli oggetti non superato, Canny diverso da quello dei kernel",
+        "2": "uso errato o file mancante",
+        "3": "manca una libreria facoltativa (il messaggio dice quale)"
+      },
+      "deterministic": true
+    },
+    {
       "name": "misura_resa",
       "description": "«Questa tessera, questa texture, questa modifica al renderer migliora davvero la mappa o la peggiora, e di quanto?»\n\nLa resa delle mappe misurata simbolo per simbolo e terreno per terreno (R8 di RESA-ASSET, D23-D26, ADR-0086): ogni simbolo-oggetto posato su un banco di prova reso dal renderer vero, nei due temi e su due terreni, rasterizzato con Chrome; contrasto del contorno (WCAG 1.4.11), bordo, SSIM col vicino, ΔE dalla tavolozza; per i terreni ΔE dal vicino, griglia, segnalino. Confronta i candidati coi glifi, prepara la pagina di scelta del DM (oggetti fra glifo e più fonti di tessere, terreni fra le texture; alla cieca o aperta, con «nessuna va bene» e «non vedo differenze», senza opzioni identiche) e ne registra i voti rivelando le fonti, tara alone e velature del tema texture; --check boccia ogni misura peggiorata oltre il 5% rispetto a scripts/scheda-resa.json; affianca mostra una mappa com'era a una revisione git e com'è sul disco, con la quota di pixel cambiati.",
       "use_case": "«Questa tessera, questa texture, questa modifica al renderer migliora davvero la mappa o la peggiora, e di quanto?»",
@@ -4227,7 +4316,7 @@
     },
     {
       "name": "dm",
-      "description": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»\n\nEntrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml, con `--check` ne verifica il contratto e con `--check-commenti` che ogni chiave del file abbia un commento con un esempio (R-318); `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`. «api» (R-237) serve l'API REST locale su 127.0.0.1 con token, in sola lettura per difetto (`--allow-write` come il server MCP, non con `--sola-lettura`), e con `--check` verifica che il contratto OpenAPI coincida col registro e con le rotte del server. «doctor» (R-313) raccoglie anche i controlli `dm_verifica` di ogni plugin acceso (ne esegue il codice): `--plugin NOME` limita il rapporto a uno e `--json` aggiunge la chiave `plugin`; esce 1 se un plugin ha un errore.",
+      "description": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»\n\nEntrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi/mappa-dipinta). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml, con `--check` ne verifica il contratto e con `--check-commenti` che ogni chiave del file abbia un commento con un esempio (R-318); `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`. «api» (R-237) serve l'API REST locale su 127.0.0.1 con token, in sola lettura per difetto (`--allow-write` come il server MCP, non con `--sola-lettura`), e con `--check` verifica che il contratto OpenAPI coincida col registro e con le rotte del server. «doctor» (R-313) raccoglie anche i controlli `dm_verifica` di ogni plugin acceso (ne esegue il codice): `--plugin NOME` limita il rapporto a uno e `--json` aggiunge la chiave `plugin`; esce 1 se un plugin ha un errore.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
       "invocation": "python3 scripts/dm.py",
       "inputSchema": {
@@ -4258,6 +4347,7 @@
               "prompts",
               "gruppo",
               "sistemi",
+              "mappa-dipinta",
               "regola",
               "registro",
               "api",
