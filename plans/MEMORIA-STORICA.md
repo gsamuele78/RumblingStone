@@ -6710,3 +6710,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il collocatore (`--colloca`, modo base) dà l'ondata D con fiducia 0,68, foglia nuova sotto D; i nodi hanno come padre R-292, come chiesto, e quindi stanno in D. Numeri R-323..R-329 liberi nel piano e non prenotati dalle PR aperte (le otto che portano un nodo R-nnn nel titolo lette sul diff del piano, e i rami remoti: nessun R-32x). R-322 non è creato: è del thread delle non verificabili, e nessun nodo lo cita nelle dipendenze. PF2e si deroga: R-327 e R-328 hanno R-326 e R-317 (o R-321) fra le dipendenze e non partono prima. Milestone: v1.6.0 per R-323..R-325, `continuo` per gli altri quattro, che non bloccano un rilascio. R-323 e R-326 restano `[ ]` e non `[!]`: manca l'id della card, e un `[!]` senza `Card` è un nodo dimenticato.
 - **Misura:** `piano_ripresa.py --check`: integro, 264 punti (257 prima); `verifica_scheda.py` sul file delle pregenerate PF1e: 1 scheda, 0 violazioni, 3 voci non verificabili (la misura di partenza di R-324); `validate_pg.py`: 4 schede coerenti.
 - **Questioni aperte:** l'id della card di R-323, da registrare quando Jfs risponde; i numeri dell'audit sulle 86 righe e sul 3.5 oltre l'SRD non sono rimisurati qui (il secondo ha un giorno di età); la prova al tavolo di `dm.py regola` resta di Jfs (R-297).
+
+### MS-0547 · 2026-12-22 · R-317, lotto 2: il plugin «github»
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-317
+- **Temi:** plugin github gh rest milestone rami distribuzione lotto criterio
+- **Origine:** il coordinatore, dopo l'unione del lotto 1 (#1036).
+- **Testo:** `plugins/github` possiede milestone_pr, milestone_pronte, piano_corse, rami_git, release_notes, lavoro_in_corso, distribuzione_dry_run e distribuzione_allinea. Scelti fra i 23 candidati per un servizio in comune letto negli script (chiamate a `gh`, GET della REST di GitHub, repo di distribuzione), e perché nessuno script fuori dal gruppo li importa (distribuzione_allinea importa distribuzione_dry_run, che sta nello stesso plugin).
+- **Decisioni:** restano nel nucleo i tool che i candidati importano da fuori (piano_ripresa è importato da instradamento_agenti, sincronia_giocato da campaign_branch) e quelli senza un servizio in comune: il criterio ha dato 15 candidati, non da spostare a forza.
+- **Misura:** spento il plugin escono 8 voci (208 contro 216); foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su main, `registro --json` 121 contro 131 ms (stessa macchina, rumore alto).
+- **Questioni aperte:** 15 candidati (ambiente, avvia_languagetool, banco_prosa_locale, build_*, bundle_offline, lessico_regole, migliora_prosa, misura_mcp_sdk, misura_resa_appresa, piano_ripresa, prove_skill, riscontro_srd, sincronia_giocato) da raggruppare per servizio nei lotti seguenti.
+

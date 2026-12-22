@@ -6574,7 +6574,7 @@
     },
     "summary": "Allinea EarlRagnar78/Rumblingstone alla release stable (R-138, ADR-0162): controlla tag stable e dati personali, costruisce un commit con l'albero del tag (`.github/` resta quello di destinazione), lo spinge su allineamento/<tag>, apre la PR e accende l'auto-merge. Scrive solo su EarlRagnar78 (vincolo di Jfs, 5/12); senza --applica non scrive niente.",
     "tags": [
-     "nucleo"
+     "github"
     ],
     "x-scrive": true
    }
@@ -6707,7 +6707,7 @@
     },
     "summary": "Prova a secco della distribuzione su EarlRagnar78/Rumblingstone (R-138, ADR-0162): con il token della seconda App legge il repo, verifica auto-merge, squash e regole di main, misura commit e file che separano i due alberi. Non scrive niente; esce 1 se una condizione manca.",
     "tags": [
-     "nucleo"
+     "github"
     ],
     "x-scrive": false
    }
@@ -11808,7 +11808,7 @@
     },
     "summary": "L'istantanea dal vivo del lavoro in sviluppo fuori da main, complementare a MEMORIA.md (che resta il cancello deterministico di ciò che è su main). Legge il registro curato plans/lavoro-in-corso.json (filoni con thread, PR, rami, cartelle condivise, che cosa aspettano, il passo dopo), le PR aperte dalla REST di GitHub o da --pr-json (formato REST o gh pr list --json), i rami di origin e le cartelle di primo livello di /mnt/project-files (solo nome, data e primo titolo del LEGGIMI). Attacca una PR a un filone per numero, ramo o thread=cmsg_… nel corpo; segnala PR, rami claude/* recenti e cartelle senza filone, PR del registro non più aperte, PR ferme da oltre 30 giorni e filoni non aggiornati da 14. Conta anche i canali di ADR-0099 (stable, testing, unstable…) dalle tabelle di §2 di plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md, scritte a mano fino al lotto P1, e il campo facoltativo canale dei filoni. Scrive plans/LAVORO-IN-CORSO.md. --check valida solo il registro, offline.",
     "tags": [
-     "nucleo"
+     "github"
     ],
     "x-scrive": false
    }
@@ -13478,7 +13478,7 @@
     },
     "summary": "Dà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Senza una versione dal nodo la PR prende la versione che la contiene, scelta dal contenuto. Legge e scrive solo con gh api (ADR-0190, canale testing).",
     "tags": [
-     "nucleo"
+     "github"
     ],
     "x-scrive": false
    }
@@ -13635,7 +13635,7 @@
     },
     "summary": "Valuta i criteri d'uscita delle milestone della roadmap registrati in plans/milestone.json (comando che esce 0, regex che compaiono o mancano in un file, conferma del DM con data e luogo) e dice per ognuna pronta, non pronta (con gli id dei criteri falsi) o rilasciata; pronta vuol dire tutto vero tranne fatto-changelog, fatto-versione e fatto-tag. Esce 2 se il registro è rotto. Misura, non scrive niente (ADR-0099, canale testing).",
     "tags": [
-     "nucleo"
+     "github"
     ],
     "x-scrive": false
    }
@@ -17095,7 +17095,7 @@
     },
     "summary": "Turno idempotente delle corse programmate di piano.yml (salta i tentativi quando la corsa di oggi è già riuscita) e misura delle corse attese, riuscite e saltate negli ultimi N giorni (R-157).",
     "tags": [
-     "nucleo"
+     "github"
     ],
     "x-scrive": false
    }
@@ -18530,7 +18530,7 @@
     },
     "summary": "Scrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit, distanza da main e i «Nodo: R-nnn» del corpo, letti con gh api REST.",
     "tags": [
-     "nucleo"
+     "github"
     ],
     "x-scrive": false
    }
@@ -19112,7 +19112,7 @@
     },
     "summary": "Le note di rilascio vengono dalla sezione del CHANGELOG.md di progetto (ADR-0100): `notes` la stampa, `sync` riscrive con gh le note pubblicate che non corrispondono più, lasciando il blocco delle impronte.",
     "tags": [
-     "nucleo"
+     "github"
     ],
     "x-scrive": false
    }
