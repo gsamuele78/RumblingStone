@@ -183,7 +183,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Tunnel segreto ❔ | AI04 | 5 nani/round in fila indiana; scende al Cuore |
 | Porta Interna 🚪 | AI-AL/24-25 | chiusa fino al round 4 (90 pf); poi varco da 6 m |
 | Muro della Porta Interna e camminamento | G-BN / 24-25 | alto 10,5 m; camminamento di 3 m in cima (2 quadretti): da lì si tira sulle due rampe fino al round 4 |
-| Salita al camminamento 🪜 | Z-AH e AM-AU / 23 | rampa di 9 quadretti (13,5 m) lungo la faccia nord del muro per salire 10,5 m, pendio ripido: metà velocità; sale verso la porta, con il pianerottolo del camminamento sopra AH e AM |
+| Salita al camminamento 🪜 | Z-AH e AM-AU / 23 | rampa di 9 quadretti (13,5 m) lungo la faccia nord del muro per salire 10,5 m, circa 38°: scala graduale, velocità piena (SRD, Stairs); sale verso la porta, con il pianerottolo del camminamento sopra AH e AM |
 | Scale interne del muro 🪜 | Z-AH e AM-AU / 23 | sul lato nord del muro, ai due lati della porta: portano sul camminamento |
 | Fianchi ⛰ 🪨 | A-C e BS-BT / 12-36 | rocce e ghiaione come nella 2A; fuori dalla cinta non si sale |
 | Nucleo del 372 🪨 | Y-AV / 04-23 | nel nucleo restano il muro nord e le tracce degli altri (macerie, terreno difficile) |
