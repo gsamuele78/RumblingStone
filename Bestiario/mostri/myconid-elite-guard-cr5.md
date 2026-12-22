@@ -28,3 +28,5 @@ Large plant, 12d8+51. **hp 105**; **AC 14** (-1 taglia, +2 Des, +3 naturale), to
 Notes: le guardie d'élite della colonia; tattica spore → mischia con Attacco Poderoso.
 
 > correzione 3.5 da `scripts/verifica_scheda.py` (2026-11-12, scelta del DM «tenere il numero, dichiarare la sorgente»): +1 razziale alla Volontà, bonus razziale di questa creatura fatta in casa, scritto perché il conto senza tolleranza torni. ⚠ **Non SRD**.
+
+> Caratteristiche (2026-12-22, R-322). La regola dà For 24, Des 10, Cos 19, Int 11, Sag 15, Car 14: Myconid Guard (For 14, Des 12, Cos 15, Int 11, Sag 15, Car 14), taglia Media → Grande (For +8, Des −2, Cos +4), più 1 a For agli 8 e ai 12 DV. La scheda tiene Des 14, Cos 18, Int 10, Sag 14 e Car 12 della trascrizione precedente: **non vengono dalla regola** e non sono una scelta del DM; Jfs ha scelto su card solo taglia Grande, 12 DV e GS 7. Da decidere.
