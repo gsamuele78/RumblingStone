@@ -263,6 +263,12 @@ class TestPiedeInProva(unittest.TestCase):
     def _basso(self, pagina):
         return " ".join(w[4] for w in pagina.get_text("words") if w[1] > pagina.rect.height - 60).upper()
 
+    def test_linguetta_solo_sulle_destre(self):
+        for modo in ("piede-a", "piede-b"):
+            doc = TestFregioCompilato()._pdf(self.CORPO, modo)
+            lati = {lg["lato"] for p in list(doc)[1:] for lg in misura_fregio._linguette(p, "nostro")}
+            self.assertEqual(lati, {"destra"}, modo)
+
     def test_a_solo_il_capitolo_su_destre_e_sinistre(self):
         doc = TestFregioCompilato()._pdf(self.CORPO, "piede-a")
         for i in (3, 4):

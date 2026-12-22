@@ -281,6 +281,8 @@
   let pag = here().page()
   if pag == 1 { return }
   let destra = calc.odd(pag)
+  // nelle prove del piè di pagina il nome del booklet sta solo sulle destre (Jfs 22/12)
+  if VARIANTE.fregio in _PIEDE and not destra { return }
   let d = _lunga-dati()
   let W = 22.5pt
   let H = page.height * 0.62
