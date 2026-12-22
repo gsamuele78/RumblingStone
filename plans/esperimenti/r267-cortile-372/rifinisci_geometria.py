@@ -34,10 +34,39 @@ FIANCHI = {
         {"type": "🪨", "rect": [0.0, 67.5, 39.0, 42.0], "label": "Ghiaione ripido sotto il fianco ovest (dal piano a +80 m)"},
         {"type": "🪨", "rect": [150.0, 67.5, 30.0, 42.0], "label": "Ghiaione ripido sotto il fianco est"},
     ],
+    # H3-1 = finestra della 2A (x−36 m, y−25,5 m): fianchi uguali alla 2A nelle righe in vista.
+    # Niente cengie: esistevano solo per le brecce, che qui non ci sono.
     "H3-1": [
-        {"type": "🪨", "rect": [0.0, 16.5, 3.0, 37.5], "label": "Cengia ovest: l'unica salita alla breccia"},
-        {"type": "🪨", "rect": [105.0, 16.5, 3.0, 37.5], "label": "Cengia est: l'unica salita alla breccia"},
+        {"terrain": "⛰", "rect": [0.0, 16.5, 3.0, 10.5]},
+        {"terrain": "⛰", "rect": [105.0, 16.5, 3.0, 10.5]},
+        {"type": "🪨", "rect": [0.0, 42.0, 3.0, 12.0], "label": "Ghiaione ripido sotto il fianco ovest (dal piano a +80 m)"},
     ],
+}
+# Unità e percorsi della H3-1: la cinta è intatta, i Mano Rossa salgono solo le due scale della scarpa
+# (ARC08-DEF-2, Scena 7). 40 per lato, ai piedi delle scale; un percorso per scala, entrambi sul pianerottolo.
+UNITA_H3 = [
+    {"faction": "Nani", "name": "Nucleo (portatori, feriti, leader) (misti)", "token": "🔵", "area": {"rect": [45.0, 12.0, 18.0, 4.5]}, "quantity": 36},
+    {"faction": "Nani", "name": "Anello difensivo — arco OVEST (guerrieri)", "token": "🔵", "area": {"rect": [39.0, 10.5, 3.0, 10.5]}, "quantity": 15},
+    {"faction": "Nani", "name": "Anello difensivo — arco EST (guerrieri)", "token": "🔵", "area": {"rect": [66.0, 10.5, 3.0, 10.5]}, "quantity": 15},
+    {"faction": "Nani", "name": "Anello difensivo — arco SUD (verso la Porta Interna) (guerrieri)", "token": "🔵", "area": {"rect": [42.0, 21.0, 18.0, 3.0]}, "quantity": 24},
+    {"faction": "Nani", "name": "Re Thorek XIII (barella) (8 PF, morente)", "token": "🔵", "at": [52.5, 13.5]},
+    {"faction": "Nani", "name": "Harbek Runaforte (Clr)", "token": "🔵", "at": [54.0, 13.5]},
+    {"faction": "Nani", "name": "Borin Giuraferro (Ftr)", "token": "🔵", "at": [51.0, 6.0]},
+    {"faction": "Nani", "name": "Dara Occhiolesto (Rgr)", "token": "🔵", "at": [54.0, 6.0]},
+    {"faction": "Nani", "name": "Nala Cantapietre (Brd)", "token": "🔵", "at": [49.5, 6.0]},
+    {"faction": "Mano Rossa", "name": "Orda ai piedi della scala OVEST, sale la scarpa (GS 1/2)", "token": "🔴", "area": {"rect": [9.0, 40.5, 12.0, 13.5]}, "quantity": 40},
+    {"faction": "Mano Rossa", "name": "Orda ai piedi della scala EST, sale la scarpa (GS 1/2)", "token": "🔴", "area": {"rect": [87.0, 40.5, 12.0, 13.5]}, "quantity": 40},
+]
+MOVIMENTI_H3 = [
+    {"name": "Assalto orchi su per la scala OVEST, fino al pianerottolo e alla PORTA INTERNA", "path": [[15.0, 46.5], [15.0, 39.0], [51.0, 39.0], [54.0, 36.0], [54.0, 25.5]], "color": "#d62828"},
+    {"name": "Assalto orchi su per la scala EST, fino al pianerottolo e alla PORTA INTERNA", "path": [[93.0, 46.5], [93.0, 39.0], [57.0, 39.0], [54.0, 36.0], [54.0, 25.5]], "color": "#d62828"},
+    {"name": "Evacuazione nani → tunnel dietro la statua (NORD)", "path": [[52.5, 13.5], [51.0, 6.0], [51.0, 4.5]], "color": "#2c8c3c"},
+]
+# Etichette del 372 che il contratto corrente già porta e la sorgente 9d3341d6 non ha.
+ETICHETTE_H3 = {
+    ("🏗", "at", (37.5, 13.5)): "Resti della gru del 372: basamento e anelli di ferro",
+    ("🏗", "at", (69.0, 13.5)): "Resti della gru del 372: basamento e anelli di ferro",
+    ("🏮", "rect", (39.0, 6.0, 3.0, 1.5)): "Fucina originale del 372, spenta, al suo posto",
 }
 
 
@@ -56,15 +85,26 @@ def applica(nome, spec):
             x = {"type": "🧱", "at": [at[0], c["porta"]], "label": "Postierla del 372, murata nella Porta Interna"}
         elif t == "🗼" and at and at == [c["est"], c["sud"]]:
             x = {"type": "🗼", "at": [c["est"], c["porta"] - 1.5], "label": "Torre est del 372: mozzicone nel muro sud"}
-        elif t == "🪨" and x.get("label", "").startswith("BRECCIA") and "nucleo" in x["label"]:
-            continue
+        elif t == "🪨" and x.get("label", "").startswith("BRECCIA"):
+            continue  # brecce nella cinta e nel muro del nucleo: la cinta è intatta (H3-1)
+        if nome == "H3-1":
+            for chiave, lab in ETICHETTE_H3.items():
+                if t == chiave[0] and chiave[1] in x and tuple(x[chiave[1]]) == chiave[2]:
+                    x = {**x, "label": lab}
         s.append(x)
     for y in c["tracce"]:
         for col in (c["ovest"], c["est"]):
             s.append({"type": "🪨", "rect": [col, y, 1.5, 1.5],
                       "label": "Traccia del muro del 372, abbattuto (macerie)"})
+    if nome == "H3-1":  # le quattro scale della 2A, traslate
+        have = {tuple(x["at"]) for x in s if x["type"] == "🪜" and "at" in x}
+        s += [{"type": "🪜", "at": at} for at in ([7.5, 12.0], [99.0, 12.0], [9.0, 39.0], [97.5, 39.0])
+              if tuple(at) not in have]
     spec["regions"] += [f for f in FIANCHI[nome] if "terrain" in f]
     spec["structures"] = s + [f for f in FIANCHI[nome] if "type" in f]
+    if nome == "H3-1":
+        spec["units"] = UNITA_H3
+        spec["movements"] = MOVIMENTI_H3
 
 
 def main():

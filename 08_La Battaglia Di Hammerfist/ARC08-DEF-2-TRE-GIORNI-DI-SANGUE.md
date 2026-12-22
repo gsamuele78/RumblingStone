@@ -3456,7 +3456,7 @@ con gli SVG in `Mappe/rendered/`.
 
 | Duello | Coordinate 2A | Cosa c'è |
 |---|---|---|
-| Gorthak, sul ponte (Scena 2) | ponte BG-BJ righe 74-78; cancello BG-BJ 73; androne 70-72; fossato W-CV 74-77 | il ponte è largo 6 m: Gorthak (3 × 3 m) e due troll lo riempiono. Chi cade nel fossato, 3 m d'acqua, nuota (CD 15, con la penalità d'armatura contata due volte: Borin in armatura completa affonda) e risale in due round se riesce; chi fallisce di 5 o più va a fondo, e trattiene il fiato per un numero di round pari al doppio della Costituzione. Una corda dalle mura lo tira fuori (For CD 10 per chi tira). Lo sportello è nel battente ovest (BG73) `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]` |
+| Gorthak, sul ponte (Scena 2) | ponte BG-BJ righe 74-78; cancello BG-BJ 73; androne 70-72; fossato W-CT 74-77 | il ponte è largo 6 m: Gorthak (3 × 3 m) e due troll lo riempiono. Chi cade nel fossato, 3 m d'acqua, nuota (CD 15, con la penalità d'armatura contata due volte: Borin in armatura completa affonda) e risale in due round se riesce; chi fallisce di 5 o più va a fondo, e trattiene il fiato per un numero di round pari al doppio della Costituzione. Una corda dalle mura lo tira fuori (For CD 10 per chi tira). Lo sportello è nel battente ovest (BG73) `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]` |
 | Grimjaw, alla breccia (Scena 4) | Muro Est CM-CP righe 59-63; camminamento della cinta; cortile esterno sotto | la rampa di macerie sale dall'esterno fino alle merlature; dentro, una caduta di 12 m nel cortile (4d6). Se la carta è in un altro settore, il duello è sul camminamento di quel settore |
 
 <!-- /pagina -->

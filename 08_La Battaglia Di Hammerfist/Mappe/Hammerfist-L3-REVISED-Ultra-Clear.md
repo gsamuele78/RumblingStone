@@ -21,12 +21,12 @@
 
 ## MAPPA H3-1 REVISED: CORTILE SFONDATO - ULTIMA DIFESA ED EVACUAZIONE
 **Dimensioni:** 108m × 54m (72 colonne × 36 righe, 1,5 m/quadretto)
-**Incontro:** difesa ed evacuazione — 90 nani superstiti vs 200+ orchi che sfondano da TRE lati (Porta Interna a sud + brecce est/ovest)
+**Incontro:** difesa ed evacuazione — 90 nani superstiti vs ~80 orchi che salgono le DUE scale della scarpa (~40 per lato) verso la Porta Interna; la cinta est e ovest è intatta
 **Quando si usa:** subito dopo il soffio del drago (guida: `../ARC08-01-GUIDA-DM.md` § "La Ritirata Disperata"); il master narrativo dell'atlante la chiama MAPPA 3X
 **Dove sta nella 2A:** è il cortile interno della MAPPA 2A REVISED (L2) con la Porta Interna e l'inizio del cortile esterno: colonne Y-CR e righe 18-53 della 2A (colonna H3-1 = colonna 2A − 24, riga H3-1 = riga 2A − 17). Le misure sono quelle della tabella MISURE DI RIFERIMENTO in testa a L2.
 **Quote (decise dal DM il 2026-10-22):** il cortile interno sta a +100 m sulla piana (620 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`), il cortile esterno a +80 m; fra i due c'è la scarpa di 20 m (🏰 riga 28) su cui poggia la Porta Interna. Dal cortile esterno si sale per le due scale della scarpa (🪜 O-AH e AM-BF, righe 26-27, 30 m di rampa ciascuna) fino al pianerottolo 🔳 AI-AL 26-27 davanti alla porta. I bastioni nord B1 e B2 stanno a +120 m, contro la roccia.
 
-### 🎯 COMPRENSIONE: il cortile esterno è perduto e la Porta Interna è sfondata. L'orda entra dalla porta a sud e dalle brecce aperte nella cinta est e ovest; i 90 nani sono in ANELLO DIFENSIVO attorno a Re Thorek, fra la porta e la statua del Re Antenato (nord). Bisogna evacuare nella montagna PRIMA di essere travolti. Nord = la statua e il tunnel, che scende nelle viscere della montagna fino al Cuore (MAPPA 5); Sud = Porta Interna sfondata (fronte).
+### 🎯 COMPRENSIONE: il cortile esterno è perduto e la Porta Interna è sfondata. L'orda sale le due scale della scarpa, si ricongiunge sul pianerottolo e entra dalla porta a sud; la cinta est e ovest regge, nessuna breccia. I 90 nani sono in ANELLO DIFENSIVO attorno a Re Thorek, fra la porta e la statua del Re Antenato (nord). Bisogna evacuare nella montagna PRIMA di essere travolti. Nord = la statua e il tunnel, che scende nelle viscere della montagna fino al Cuore (MAPPA 5); Sud = Porta Interna sfondata (fronte).
 
 **SVG**: `rendered/Hammerfist-L3-REVISED-Ultra-Clear_map01_mappa-h3-1-revised-cortile-sfondato-ultima-difes.svg` (rigenerare dopo ogni modifica)
 
@@ -44,34 +44,34 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 06 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬛ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ 🗿 🗿 ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳
 07 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🪨 ⬜ ⚒ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳
 08 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ 🚪 🚪 ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟦 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ 🚪 🚪 ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳
-09 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳
+09 🔳 🔳 🔳 🔳 🔳 🪜 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🔳 🔳 🔳 🔳 🔳
 10 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏗 🔵 🔵 ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ 🔵 🔵 🏗 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳
 11 🧱 🧱 🧱 🧱 🧱 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 🧱 🧱 🧱 🧱 🧱
-12 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨
-13 🔴 🔴 🪨 🪨 🪨 🪨 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🪨 🪨 🪨 🪨 🔴 🔴
-14 🔴 🔴 🪨 🪨 🪨 🪨 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🪨 🪨 🪨 🪨 🔴 🔴
-15 🔴 🔴 🪨 🪨 🪨 🪨 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🪨 🪨 🪨 🪨 🔴 🔴
-16 🔴 🔴 🪨 🪨 🪨 🪨 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ 🚪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 🪨 🪨 🔴 🔴
-17 🔴 🔴 🪨 🪨 🪨 🪨 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ 🚪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 🪨 🪨 🔴 🔴
-18 🔴 🔴 🪨 🪨 🪨 🪨 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🪨 🪨 🪨 🪨 🔴 🔴
-19 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨
-20 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨
-21 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨
-22 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨
-23 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨
-24 🪨 🪨 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🪵 🪵 🪵 🪵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🪨 🪨
-25 🪨 🪨 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🪵 🪵 🪵 🪵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🪨 🪨
-26 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-27 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-28 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-29 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-30 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-31 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-32 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-33 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-34 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-35 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
-36 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨
+12 ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰
+13 ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰
+14 ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰
+15 ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰
+16 ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ 🚪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰
+17 ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ 🚪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰
+18 ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰
+19 🟩 🟩 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 💀 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 🟩 🟩
+20 🟩 🟩 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 🟩 🟩
+21 🟩 🟩 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🟩 🟩
+22 🟩 🟩 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ 🔥 🔥 🔥 🔥 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🟩 🟩
+23 🟩 🟩 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🟩 🟩
+24 🟩 🟩 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🪵 🪵 🪵 🪵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🟩 🟩
+25 🟩 🟩 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🪵 🪵 🪵 🪵 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🟩 🟩
+26 🟩 🟩 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🟩 🟩
+27 🟩 🟩 🧱 🏰 🏰 🏰 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🏰 🏰 🏰 🧱 🟩 🟩
+28 🟩 🟩 🧱 🏰 🏰 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
+29 🪨 🪨 🧱 🏰 🏰 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
+30 🪨 🪨 🧱 🏰 🏰 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
+31 🪨 🪨 🧱 🏰 🏰 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
+32 🪨 🪨 🧱 🏰 🏰 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
+33 🪨 🪨 🧱 🏰 🏰 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
+34 🪨 🪨 🧱 🏰 🏰 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
+35 🪨 🪨 🧱 🏰 🏰 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
+36 🪨 🪨 🧱 🏰 🏰 🏰 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🏰 🏰 🏰 🧱 🟩 🟩
 
 @north N
 @tipo tattica esterno
@@ -89,18 +89,14 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 7 ; AI5 ; Borin Giuraferro (Ftr)
 @mark 8 ; AK5 ; Dara Occhiolesto (Rgr)
 @mark 9 ; AH5 ; Nala Cantapietre (Brd)
-@mark 10 ; AK32 ; Orda salita dalle scale della scarpa (SUD) (GS 1/2)
-@mark 11 ; BT16 ; Fiancheggiatori dalla breccia EST (GS 1/2)
-@mark 12 ; B16 ; Fiancheggiatori dalla breccia OVEST (GS 1/2)
-@path Assalto orchi su per la scala ovest e dentro la PORTA INTERNA sfondata ; AE32 P29 P27 AK27 AK25 AK18 ; #d62828
-@path Assalto orchi dalla BRECCIA EST ; BT36 BT16 BO16 AX16 AX14 AV14 ; #d62828
-@path Assalto orchi dalla BRECCIA OVEST ; A36 A16 G16 G10 W10 W14 Y14 ; #d62828
+@mark 10 ; K32 ; Orda ai piedi della scala OVEST, sale la scarpa (GS 1/2)
+@mark 11 ; BK32 ; Orda ai piedi della scala EST, sale la scarpa (GS 1/2)
+@path Assalto orchi su per la scala OVEST, fino al pianerottolo e alla PORTA INTERNA ; K32 K27 AI27 AK25 AK18 ; #d62828
+@path Assalto orchi su per la scala EST, fino al pianerottolo e alla PORTA INTERNA ; BK32 BK27 AM27 AK25 AK18 ; #d62828
 @path Evacuazione nani → tunnel dietro la statua (NORD) ; AJ10 AI5 AI4 ; #2c8c3c
 @zone A4-F11 ; Bastione Nord B1, +120 m
 @zone BO4-BT11 ; B2, +120 m
 @zone AI24-AL25 ; PORTA INTERNA SFONDATA: le macerie dei battenti, l'orda entra da qui
-@zone C13-F18 ; BRECCIA OVEST nella cinta (macerie, terreno difficile)
-@zone BO13-BR18 ; BRECCIA EST
 @zone AJ5-AK6 ; Statua del Re Antenato
 @zone AL4-AO4 ; Porta dell'atrio
 @zone AQ4-AR4 ; torre nord del 372, con le campane
@@ -125,7 +121,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 **90 NANI IN ANELLO DIFENSIVO 🔵:**
 - Arco SUD (verso la Porta Interna sfondata): ~24 guerrieri, AC-AN righe 15-16, davanti alla Porta Interna
-- Arco EST e OVEST (verso le brecce laterali): ~15 guerrieri ciascuno, AS-AT e AA-AB righe 08-14
+- Arco EST e OVEST (verso i lati del cortile, dietro la cinta): ~15 guerrieri ciascuno, AS-AT e AA-AB righe 08-14
 - Nucleo: portatori, feriti e leader (~36) attorno a Re Thorek, AE-AP righe 09-11, in colonna verso il tunnel
 - **Re Thorek** (AJ10, 8 PF su barella; 4 portatori → ×0,5 velocità)
 
@@ -135,41 +131,41 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 - **Harbek 🔵** (AK10): fianco del Re, lo tiene in vita (*Cura Ferite Serie*)
 - **Nala 🔵** (AH05): instrada i nani nel tunnel, luci e trappole
 
-**200+ ORCHI CHE HANNO SFONDATO 🔴 (tre fronti):**
-- **Porta Interna sfondata** (AI-AL, righe 24-25): avanguardia ~120 dal cortile esterno (AE-AP righe 30-33), che sale per la scala ovest (O27 → AH27, rotta rossa) e per la est; sulla scala si va a metà velocità (terreno 🪜), poi il pianerottolo e la porta. Contatto con l'arco sud ~round 4
-- **Breccia EST** (BO-BR, righe 13-18): ~40 in aggiramento
-- **Breccia OVEST** (C-F, righe 13-18): ~40 in aggiramento
-- **Il nucleo è aperto**: del muro del 372 restano solo tracce a terra (macerie) sui lati ovest ed est; a sud il nucleo finisce contro la Porta Interna. Dalle brecce della cinta gli orchi arrivano all'anello senza altri muri, e ci salgono solo dalle due cenge sotto le brecce. `[INFERRED — i muri ovest, est e sud del nucleo del 372 sono abbattuti e resta aperto sul cortile, con il muro sud coincidente con la Porta Interna?; base: ZONE-HAMMERFIST-372-1372 righe 6, 7 e 11; proposta per il DM]`
+**~80 ORCHI ALLE DUE SCALE 🔴 (~40 per lato, cinta intatta):**
+- **Scala OVEST** (piedi G-N, righe 28-36): ~40 orchi, rotta rossa K32 → K27 → AI27 (scala O27 → AH27) poi il pianerottolo e la porta. Terreno normale: al pianerottolo al round 4 (21 quadretti a 6 per round). Scale difficili: 40 quadretti, porta al round 7 `[INFERRED — domanda: le scale sono terreno difficile? base: ARC08-DEF-2 Scena 7; con scale difficili il round 4 non regge]`
+- **Scala EST** (piedi BG-BN, righe 28-36): ~40 orchi, rotta rossa BK32 → BK27 → AM27 (scala AM27 → BF27) poi il pianerottolo e la porta. Stessa cadenza della scala ovest (21 quadretti fino alla porta)
+- Fianchi: nessun orco sale dalle rocce ai lati; la cinta regge e i fianchi restano rocce e ghiaione uguali alla 2A
+- **Il nucleo è aperto**: del muro del 372 restano solo tracce a terra (macerie) sui lati ovest ed est; a sud il nucleo finisce contro la Porta Interna. Gli orchi arrivano all'anello solo dalla Porta Interna, dalle due scale, senza brecce e senza cenge. `[INFERRED — i muri ovest, est e sud del nucleo del 372 sono abbattuti e resta aperto sul cortile, con il muro sud coincidente con la Porta Interna?; base: ZONE-HAMMERFIST-372-1372 righe 6, 7 e 11; proposta per il DM]`
 
 **PERICOLI RESIDUI (soffio del drago):**
 - **Pozze d'acido 💀** (Q10, AM14, Y19, BA17): 1d6 acido/round ad attraversarle, evaporano in ~10 min
 - **Incendi 🔥** ai lati della Porta Interna (AE-AH e AM-AP, righe 21-22): 1d6 fuoco/round, fumo (occultamento 20% entro 3 m)
-- **Macerie 🪨** alle brecce: terreno difficile, copertura +4 CA
+- **Macerie 🪨** sulle tracce del muro del 372: terreno difficile, copertura +4 CA
 
 ### 🎯 EVACUAZIONE TIMELINE:
 - **90 nani ÷ 5/round = 18 round** minimi alla bocca del tunnel
-- **Orchi a contatto ~round 4** (sud: la scala, poi dalla porta all'arco sud 12 m); i fiancheggiatori (est/ovest) premono dai lati dal round 2
+- **Orchi sulle scale dal round 2, al pianerottolo e alla porta al round 4** (21 quadretti a terreno normale, misurati sulla griglia; con scale difficili, round 7 `[INFERRED — domanda]`)
 - **Servono ~15 round di ritardo** mentre l'evacuazione prosegue
-- **Ruoli:** Borin tiene il chokepoint del tunnel · Dara cecchina i capi dalle brecce · Harbek *Muro di Pietra* per tappare una breccia + tiene vivo il Re · Nala *Polvere Luccicante* e instrada la colonna
+- **Ruoli:** Borin tiene il chokepoint del tunnel · Dara cecchina i capi dalla base della statua · Harbek *Muro di Pietra* per tappare una breccia `[INFERRED — domanda: senza brecce, dove si tappa? base: cinta intatta, due scale]` + tiene vivo il Re · Nala *Polvere Luccicante* e instrada la colonna
 
 ### 🌍 AMBIENTE (companion — regole, non prosa)
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
 | Statua-meccanismo 🗿 | AJ-AK/05-06 | For CD 20 o Storia CD 15 per spingerla → rivela il tunnel |
 | Tunnel segreto ❔ | AI04 | 5 nani/round in fila indiana; scende al Cuore |
-| Porta Interna sfondata 🪵 | AI-AL/24-25 | breccia principale: terreno difficile, l'orda entra qui |
-| Brecce est/ovest 🪨 | BO-BR e C-F / 13-18 | seconde vie d'ingresso: terreno difficile, copertura +4 CA |
-| Nucleo del 372 e fianchi 🪨 | Y-AV / 04-23; cenge A-B e BS-BT / 19-36 | nel nucleo restano il muro nord e le tracce degli altri (macerie, terreno difficile); fuori dalla cinta si sale solo dalle cenge (terreno difficile) |
+| Porta Interna sfondata 🪵 | AI-AL/24-25 | unica via d'ingresso: l'orda entra qui dal pianerottolo |
+| Fianchi ⛰ 🪨 | A-C e BS-BT / 12-36 | rocce e ghiaione come nella 2A; fuori dalla cinta non si sale |
+| Nucleo del 372 🪨 | Y-AV / 04-23 | nel nucleo restano il muro nord e le tracce degli altri (macerie, terreno difficile) |
 | Bastioni nord B1, B2 🔳 | A-F e BO-BT / 04-11 | +120 m, 20 m sopra il cortile; B2 è la torre di espansione del 1372 (la torre nord del 372 è inglobata nel muro nord del nucleo, AQ04); i balestrieri rimasti coprono la ritirata e scendono per ultimi |
-| Scale della scarpa 🪜 | O-AH e AM-BF / 26-27 | 3 m di larghezza, metà velocità; chi cade dal lato aperto fa un volo fino a 20 m (1d6 ogni 3 m di caduta, SRD: fino a 6d6 dal punto più alto) |
+| Scale della scarpa 🪜 | O-AH e AM-BF / 26-27 | 3 m di larghezza; terreno normale per il calcolo dei round `[INFERRED — domanda: le scale sono terreno difficile? base: ARC08-DEF-2 Scena 7]`; chi cade dal lato aperto fa un volo fino a 20 m (1d6 ogni 3 m di caduta, SRD: fino a 6d6 dal punto più alto) |
 | Scarpa 🏰 | P-BE / 28 | parete di 20 m: si scala solo con corde (Scalare CD 25) |
 | Pozze d'acido 💀 | Q10, AM14, Y19, BA17 | 1d6 acido/round; evaporano in ~10 min |
 | Incendi 🔥 | AE-AH e AM-AP / 21-22 | 1d6 fuoco/round; fumo: occultamento 20% entro 3 m |
 
 ### ⚔️ TATTICHE (l'orda che ha sfondato)
-- **Tre fronti simultanei:** la massa dalla Porta Interna (frontale) mentre i fiancheggiatori dalle brecce est/ovest cercano di rompere l'anello e raggiungere il Re/portatori.
+- **Due scale, un solo pianerottolo:** le due ondate salgono dai lati della scarpa e convergono sul pianerottolo davanti alla Porta Interna. Nessun fronte laterale: la pressione arriva solo dalla porta.
 - **Bloodlust:** nessuna resa, inseguimento aggressivo (30 m/round); puntano il nucleo e i portatori per fermare l'evacuazione.
-- **Contromosse naniche:** tappare UNA breccia con *Muro di Pietra*/*Barriera di Lame* dimezza i fronti; crolli di macerie improvvisati (Ingegneria CD 15 → 2d6 area); cecchinaggio dei capi per rallentare l'avanzata.
+- **Contromosse naniche:** crolli di macerie improvvisati (Ingegneria CD 15 → 2d6 area); cecchinaggio dei capi per rallentare l'avanzata. `[INFERRED — domanda: quale contromossa rallenta le due scale, ora che non ci sono brecce da tappare? base: cinta intatta]`
 - **Il vero avversario è il tempo,** non i singoli orchi: ogni round guadagnato = 5 nani in salvo.
 
 ### 🔄 EVOLUZIONE (stati, non copione)
@@ -177,11 +173,11 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 |---|---|---|---|
 | A — Statua chiusa | — | tunnel non ancora aperto | l'anello regge, ma nessuno evacua |
 | B — Tunnel aperto | statua spinta (For 20 / Storia 15) | apertura AI04 attiva | evacuazione a 5/round |
-| C — Sfondamento | round 2-4 | orchi dentro dai tre fronti (dalle brecce al round 2, dalla scala al 4) | difesa dell'anello + brecce |
-| D — Fronte ridotto | *Muro/crollo* su una breccia | una via chiusa | pressione dimezzata, evacuazione prosegue |
+| C — Sfondamento | round 2-4 | orchi sulle due scale dal round 2, sul pianerottolo e alla porta dal round 4 | difesa dell'anello sotto la porta |
+| D — Fronte ridotto | *Muro/crollo* sul pianerottolo o sulla porta `[INFERRED — domanda: quale via si chiude, ora che le brecce non ci sono? base: due scale e una porta]` | una via chiusa | pressione ridotta, evacuazione prosegue |
 | E — Esito | round ~18 | gli orchi sfondano la porta dell'atrio (AL-AO04) e prendono la cittadella vuota | ✅ tutti 90 (Re salvo) · ⚠ 80-89 (10 sacrificati) · ❌ <80 (rischio TPK, campagna a rischio) |
 
-> Esiti aperti (D13): quanti nani si salvano dipende dai dadi e da quanto si rallentano i tre fronti, non da un copione.
+> Esiti aperti (D13): quanti nani si salvano dipende dai dadi e da quanto si rallentano le due scale, non da un copione.
 
 ## MAPPA 3Y REVISED: IL PONTE SOSPESO - ULTRA CHIARA
 **SVG**: `rendered/Hammerfist-L3-REVISED-Ultra-Clear_map02_mappa-3y-revised-il-ponte-sospeso-retroguardia.svg` (rigenerare dopo ogni modifica)

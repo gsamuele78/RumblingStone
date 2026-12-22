@@ -37,7 +37,7 @@ spazio di manovra, mai la porta o il muro. Le decisioni del DM sono in
 | Bastioni sud G1, G2 | 15 × 12 m (80 q), 15 m sul cortile esterno; 40 nani + 2 baliste ciascuno | AW-BF e BK-BT, righe 66-73 | Y-AC e AF-AJ |
 | Bastioni nord B1, B2 | 12 × 12 m (64 q), terrazza a +120 m (20 m sopra il cortile interno), sporgono 6 m dalla cinta contro la roccia; 30 nani + 1 balista. B2 è la torre di espansione del 1372: la torre nord del 372 è inglobata nel muro nord del nucleo (BO21, campane in BP21) | W-AD e CM-CT, righe 21-28 | — |
 | Cancello principale | luce 6 m, alto 8 m, **200 pf**; androne profondo 4,5 m | BG-BJ riga 73 (androne 70-72) | AD-AE riga 02 |
-| Fossato | largo 6 m, profondo 3 m, al piede del muro | W-CV, righe 74-77 | L-AW, righe 03-04 |
+| Fossato | largo 6 m, profondo 3 m, al piede del muro | W-CT, righe 74-77 | L-AW, righe 03-04 |
 | Ponte levatoio | 6 × 7,5 m, 80 pf: scavalca il fossato e poggia 1,5 m sulla riva | BG-BJ, righe 74-78 | AD-AE, righe 03-04 |
 | Porta Interna (il muro del 372, con la targa) | muro spesso 3 m, porta larga 6 m, 90 pf; sta in cima alla scarpa di 20 m, soglia a +100 m | muro AE-CL righe 41-42, porta BG-BJ | — |
 | Scarpa e scale | scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100); due scale di 30 m larghe 3 m che salgono al pianerottolo davanti alla porta (30 m = i 20 quadretti AM-BF) | scarpa AN-CC riga 45; scale AM-BF e BK-CD, righe 43-44; pianerottolo BG-BJ 43-44 | — |
@@ -262,7 +262,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | **Cinta** | AA-AD, CM-CP; sud AA-CP | 21-73; 70-73 | spessa 6 m, alta 12 m | camminamento 4,5 m dietro la merlatura |
 | **Cancello Principale** | BG-BJ | 73 (androne 70-72) | luce 6 m, alto 8 m | **200 pf**, soglia a 600 m s.l.m. (+80 sulla piana) |
 | **Ponte Levatoio** | BG-BJ | 74-78 | 6 m × 7,5 m | 80 pf, abbassato |
-| **Fossato** | W-CV | 74-77 | 114 m × 6 m | profondo 3 m, Nuotare CD 15 |
+| **Fossato** | W-CT | 74-77 | 114 m × 6 m | profondo 3 m, Nuotare CD 15 |
 
 ---
 
@@ -411,7 +411,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
-| Fossato | W-CV, righe 74-77 (6 m largo, 3 m profondo, al piede del muro) | Nuotare CD 15; attraversamento in 2 round (1 nuotare, 1 scalare l'uscita) |
+| Fossato | W-CT, righe 74-77 (6 m largo, 3 m profondo, al piede del muro) | Nuotare CD 15; attraversamento in 2 round (1 nuotare, 1 scalare l'uscita) |
 | Pendio sotto le mura | a sud del fossato (fuori griglia; MAPPA 1 e MAPPA 1D) | ~27%, 80 m di dislivello fino alla piana: fuori strada metà velocità; la strada a tornanti larga 6 m è terreno normale |
 | Elevazione torri | Torre Ovest AA-AF, Torre Est CK-CP, +20 m | copertura totale per gli occupanti da attacchi dal basso; baliste con incremento di gittata 36 m (SRD: 120 piedi) |
 | Bastioni sud G1/G2 | AW-BF e BK-BT, righe 66-73 | piattaforme 15 m sopra il cortile esterno ai lati del cancello; 40 nani + 2 baliste ciascuno |
@@ -696,7 +696,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 ## MAPPA 2B / 2C — VISTE VERTICALI (già coperte in questo file)
 
 - **MAPPA 2B (vista frontale, prospettiva attaccante)** = **VISTA 4** della MAPPA 2A REVISED. Modificatori: attaccanti alla base −2 att; difensori in merlatura +7 CA totali vs attacchi dal basso; baliste +4 att su bersagli in pendio.
-- **MAPPA 2C (sezione laterale sud→nord)** = **VISTA 3** della MAPPA 2A REVISED. Cadute (SRD: 1d6 ogni 3 m): bastioni→cortile esterno 15 m (5d6); torri→fossato 20 m (6d6); mura→fossato 15 m (5d6, poi Nuotare CD 15); scarpa→cortile esterno 20 m (6d6). Linee di vista: i bastioni sud vedono il Cortile Esterno ma NON l'Interno; le torri vedono tutto.
+- **MAPPA 2C (sezione laterale sud→nord)** = **VISTA 3** della MAPPA 2A REVISED. Cadute (SRD: 1d6 ogni 3 m): bastioni→cortile esterno 15 m (5d6); torri→fossato 23 m (7d6); mura→fossato 15 m (5d6, poi Nuotare CD 15); scarpa→cortile esterno 20 m (6d6). Linee di vista: i bastioni sud vedono il Cortile Esterno ma NON l'Interno; le torri vedono tutto.
 - Le versioni narrative/artistiche restano nell'atlante master (`Atlante-Hammerfist-Mappe-COMPLETE.md`, MAPPA 2B/2C).
 
 ---
@@ -788,7 +788,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Camminamento della cinta +12 m | A-H e AG-AN, righe 18-20 (largo 4,5 m) | collega i bastioni alle torri, fuori mappa |
 | Merlature 🧱 | riga 21 | copertura 3/4 SOLO vs attacchi dal basso — inutili contro il cono |
 | Cono del soffio 🟥 | N-AA, righe 17-21 | vedi meccanica sopra |
-| Scale 🪜 | M14 e AB14 (bastioni), D17 e AK17 (camminamento) | discesa al cortile esterno (−15 m) in 1 round |
+| Scale 🪜 | M14 e AB14 (bastioni), D17 e AK17 (camminamento) | discesa al cortile esterno (−15 m dai bastioni, −12 m dal camminamento) in 1 round |
 | Fossato 🟦 e relitto del ponte 🪵 | righe 22-25; relitto S-V | Fauci (Enorme, 3 × 3 q, S-U 23-25) si libra 15 m sopra il fossato |
 
 ### ⚔️ TATTICHE (Fauci di Palude)

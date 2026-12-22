@@ -173,6 +173,24 @@
     6.0,
     4.5
    ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    0.0,
+    16.5,
+    3.0,
+    10.5
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    105.0,
+    16.5,
+    3.0,
+    10.5
+   ]
   }
  ],
  "structures": [
@@ -268,26 +286,6 @@
     3.0
    ],
    "label": "PORTA INTERNA SFONDATA: le macerie dei battenti, l'orda entra da qui"
-  },
-  {
-   "type": "🪨",
-   "rect": [
-    3.0,
-    18.0,
-    6.0,
-    9.0
-   ],
-   "label": "BRECCIA OVEST nella cinta (macerie, terreno difficile)"
-  },
-  {
-   "type": "🪨",
-   "rect": [
-    99.0,
-    18.0,
-    6.0,
-    9.0
-   ],
-   "label": "BRECCIA EST nella cinta (macerie, terreno difficile)"
   },
   {
    "type": "💀",
@@ -577,21 +575,39 @@
    "type": "🪨",
    "rect": [
     0.0,
-    16.5,
+    42.0,
     3.0,
-    37.5
+    12.0
    ],
-   "label": "Cengia ovest: l'unica salita alla breccia"
+   "label": "Ghiaione ripido sotto il fianco ovest (dal piano a +80 m)"
   },
   {
-   "type": "🪨",
-   "rect": [
-    105.0,
-    16.5,
-    3.0,
-    37.5
-   ],
-   "label": "Cengia est: l'unica salita alla breccia"
+   "type": "🪜",
+   "at": [
+    7.5,
+    12.0
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    99.0,
+    12.0
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    9.0,
+    39.0
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    97.5,
+    39.0
+   ]
   }
  ],
  "hazards": [
@@ -720,42 +736,28 @@
   },
   {
    "faction": "Mano Rossa",
-   "name": "Orda salita dalle scale della scarpa (SUD) (GS 1/2)",
+   "name": "Orda ai piedi della scala OVEST, sale la scarpa (GS 1/2)",
    "token": "🔴",
    "area": {
     "rect": [
-     45.0,
-     43.5,
-     18.0,
-     6.0
-    ]
-   },
-   "quantity": 120
-  },
-  {
-   "faction": "Mano Rossa",
-   "name": "Fiancheggiatori dalla breccia EST (GS 1/2)",
-   "token": "🔴",
-   "area": {
-    "rect": [
-     105.0,
-     18.0,
-     3.0,
-     9.0
+     9.0,
+     40.5,
+     12.0,
+     13.5
     ]
    },
    "quantity": 40
   },
   {
    "faction": "Mano Rossa",
-   "name": "Fiancheggiatori dalla breccia OVEST (GS 1/2)",
+   "name": "Orda ai piedi della scala EST, sale la scarpa (GS 1/2)",
    "token": "🔴",
    "area": {
     "rect": [
-     0.0,
-     18.0,
-     3.0,
-     9.0
+     87.0,
+     40.5,
+     12.0,
+     13.5
     ]
    },
    "quantity": 40
@@ -763,22 +765,18 @@
  ],
  "movements": [
   {
-   "name": "Assalto orchi su per la scala ovest e dentro la PORTA INTERNA sfondata",
+   "name": "Assalto orchi su per la scala OVEST, fino al pianerottolo e alla PORTA INTERNA",
    "path": [
     [
-     45.0,
+     15.0,
      46.5
     ],
     [
-     22.5,
-     42.0
-    ],
-    [
-     22.5,
+     15.0,
      39.0
     ],
     [
-     54.0,
+     51.0,
      39.0
     ],
     [
@@ -793,65 +791,27 @@
    "color": "#d62828"
   },
   {
-   "name": "Assalto orchi dalla BRECCIA EST",
+   "name": "Assalto orchi su per la scala EST, fino al pianerottolo e alla PORTA INTERNA",
    "path": [
     [
-     106.5,
-     52.5
+     93.0,
+     46.5
     ],
     [
-     106.5,
-     22.5
+     93.0,
+     39.0
     ],
     [
-     99.0,
-     22.5
+     57.0,
+     39.0
     ],
     [
-     73.5,
-     22.5
+     54.0,
+     36.0
     ],
     [
-     73.5,
-     19.5
-    ],
-    [
-     70.5,
-     19.5
-    ]
-   ],
-   "color": "#d62828"
-  },
-  {
-   "name": "Assalto orchi dalla BRECCIA OVEST",
-   "path": [
-    [
-     0.0,
-     52.5
-    ],
-    [
-     0.0,
-     22.5
-    ],
-    [
-     9.0,
-     22.5
-    ],
-    [
-     9.0,
-     13.5
-    ],
-    [
-     33.0,
-     13.5
-    ],
-    [
-     33.0,
-     19.5
-    ],
-    [
-     36.0,
-     19.5
+     54.0,
+     25.5
     ]
    ],
    "color": "#d62828"

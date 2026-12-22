@@ -313,7 +313,7 @@ Vista dall'alto completa fortezza nanica Hammerfist. Mostra layout strategico da
 - Area mobilitazione truppe
 - 5 Unità Nani d'Elite (Prima linea)
 - Riserva: 3 unità (2 di balestrieri, 1 di veterani), il DM la manda dove si apre la breccia
-- Rampe accesso Bastioni Sud
+- Scale di accesso ai Bastioni Sud
 - Due scale di 30 m salgono la scarpa fino al pianerottolo della Porta Interna
 
 **SUD - DIFESE ESTERNE:**
@@ -345,7 +345,7 @@ Vista dall'alto completa fortezza nanica Hammerfist. Mostra layout strategico da
 
 **Simbologia Mappa:**
 - **S:** Scale chiocciola interne torri
-- **R:** Rampe pietra accesso bastioni
+- **R:** Scale di accesso ai bastioni
 - **⛰:** Montagna impenetrabile
 - **▓:** Strutture fortificate (mura, torri)
 - **░:** Cortili aperti
@@ -811,7 +811,7 @@ Questo è **TURNING POINT** Giorno 2. Soffio drago devastates leadership nanico,
 **Immagine:** [157] `hammerfist-3x.png` — **reale (C3)**: `immagini/08.webp` (mappa evacuazione)
 
 **Tipo:** Escape tactical  
-**Scala:** 1 quadrato = 2 metri  
+**Scala:** 1 quadretto = 1,5 m  
   ⚠️ **[A4: deviazione dalla convenzione repo 1,5m/quadretto]** griglia ASCII originale disegnata a questa scala; non ridisegnata per evitare di alterare posizioni/distanze già usate nel testo (soffio, portate, velocità). DM: non mischiare quadretti di mappe a scale diverse nella stessa sessione.
 **Timing:** Immediatamente post-soffio drago
 
@@ -847,7 +847,7 @@ Cortile Interno ridotto inferno fumante. Pozze acido verde corrosivo steam ovunq
   - Nala: Scouting tunnel (Stealth checking traps)
 
 **SUD - ORCHI INSEGUITORI:**
-- Entrance: 200+ Orchi + Hobgoblin streaming through breccia
+- Entrance: 200+ Orchi + Hobgoblin streaming through the Porta Interna
   - Distance: 50m iniziale (2 round before reach cortile)
   - Velocity: 30m/round (Aggressive pursuit)
 - **Warchief Orchesco:** Leading charge
@@ -858,7 +858,7 @@ Cortile Interno ridotto inferno fumante. Pozze acido verde corrosivo steam ovunq
 **Challenge Setup:**
 - **Capacity:** 5 nani/round attraversano apertura
 - **Time Required:** 90 nani ÷ 5/round = 18 round minimum
-- **Enemy Arrival:** 2 round iniziale + pursuit = Contact Round 8-10
+- **Enemy Arrival:** la porta cade al round 4: contatto dal round 4
 - **Solution:** PG devono DELAY pursuers (Combattimento retroguardia, trappole improvvisate, *Wall* spells)
 
 **Tattiche PG:**
