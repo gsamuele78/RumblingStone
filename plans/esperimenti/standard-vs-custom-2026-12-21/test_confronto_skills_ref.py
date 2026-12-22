@@ -40,6 +40,8 @@ class Confronto(unittest.TestCase):
         self.assertTrue(righe["minima"].nostro)
         self.assertFalse(righe["descrizione-oltre-1024"].nostro)
         self.assertTrue(righe["campo-sconosciuto"].nostro)
+        self.assertFalse(righe["compatibilita-vuota"].nostro)
+        self.assertFalse(righe["nome-accentato"].nostro)  # lo schema vuole ASCII
 
     def test_la_differenza_e_fra_i_due_esiti_non_con_la_specifica(self):
         riga = conf.Riga("x", "r", spec=True, nostro=False, riferimento=False)

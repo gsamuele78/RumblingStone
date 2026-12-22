@@ -3,7 +3,7 @@
 
 Fa girare sulle skill del repo, e su una batteria di sonde sul frontmatter, il
 riferimento e il controllo del frontmatter di `validate_skills.py`
-(`check_skills`). Le sonde seguono i vincoli della specifica Agent Skills (letta
+(`check_skills`, che valida lo schema pubblicato con `jsonschema`). Le sonde seguono i vincoli della specifica Agent Skills (letta
 il 2026-12-22 su agentskills.io/specification) e i punti in cui un parser YAML
 può cambiare l'esito. Scrive l'elenco delle differenze in `skills-ref.md`.
 
@@ -203,8 +203,9 @@ def rapporto(righe: list[Riga], vere: list[Skill], versione: str) -> str:
         f"Generato da `confronto_skills_ref.py --scrivi` con skills-ref {versione}. Non si",
         "modifica a mano. Specifica: agentskills.io/specification, letta il 2026-12-22.",
         "",
-        "«Nostro» è `check_skills`, la parte di `validate_skills.py` che legge le skill. Gli",
-        "altri controlli dello script non entrano nel confronto.",
+        "«Nostro» è `check_skills`, la parte di `validate_skills.py` che legge le skill: il",
+        "frontmatter passa dallo schema di `scripts/schemas/skill_frontmatter.schema.json` con",
+        "`jsonschema`. Gli altri controlli dello script non entrano nel confronto.",
         "",
         "## Sulle skill del repo",
         "",

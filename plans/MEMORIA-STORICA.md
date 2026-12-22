@@ -6819,15 +6819,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** collaudo su 104 mappe: avvisi da 88 a 87, errori E da 2 a 2; test del contratto e `validate_maps.py` verdi.
 - **Questioni aperte:** le 10 baliste disegnate contro le 6 di alcuni testi: scelta di Jfs il 22/12 (10 ovunque), l'allineamento è in una PR a parte; restano i rilievi 372/1372.
 
-### MS-0555 · 2026-12-22 · R-307, il controllo delle skill applica la specifica
+### MS-0555 · 2026-12-22 · R-307, il frontmatter delle skill si valida con lo schema pubblicato
 
 - **Data:** 2026-12-22
-- **PR:** —
-- **ADR:** ADR-0099
+- **PR:** #1053
+- **ADR:** ADR-0195, ADR-0099
 - **Nodo:** R-307
-- **Temi:** skills-ref agent-skills validate_skills frontmatter specifica chiave-ripetuta campo-sconosciuto unstable
-- **Origine:** domanda di Jfs del 22/12: l'errore segnalato dal confronto sta nelle skill o nei controlli delle skill?
-- **Testo:** sta nei controlli. Le 18 skill su main hanno nel frontmatter solo `name` e `description` e rispettano la specifica (verificato a parte); i buchi erano in `check_skills` di `scripts/validate_skills.py`, che ora applica i vincoli su `name`, `compatibility`, `metadata` e `allowed-tools`. I casi sono test fissi in `scripts/tests/test_validate_skills_spec.py`.
-- **Decisioni:** chiave ripetuta errore e campo sconosciuto avviso, dove la specifica non dice: scelta del coordinatore, non di Jfs. La lettera accentata in `name` passa; in `metadata` passano numeri, vero/falso e date, che YAML legge così senza virgolette. `skills-ref` resta affiancato, non bloccante e fuori dai requirements. Risponde alla seconda questione aperta di MS-0553 (portare i vincoli in `validate_skills.py`).
-- **Misura:** 31 sonde: accettate dal nostro benché non valide da 15 a 0; esiti diversi da `skills-ref` da 13 a 7; 18 skill a 0 errori e 0 avvisi; 13 test nel file nuovo. Revisione dell'agente `sviluppatore`: 1 rosso (riga di changelog) e 5 gialli, corretti salvo uno.
-- **Questioni aperte:** il test legge le `SONDE` da `plans/esperimenti/`, dipendenza tenuta per avere una sola lista. Jfs deve leggere il rapporto `skills-ref.md` (misura del nodo); R-307 resta `[ ]`.
+- **Temi:** skills-ref skill-validator agent-skills validate_skills frontmatter jsonschema schema chiave-ripetuta campo-sconosciuto unstable
+- **Origine:** domanda di Jfs del 22/12 (l'errore segnalato dal confronto sta nelle skill o nei controlli delle skill?), poi la richiesta di usare lo standard della community.
+- **Testo:** sta nei controlli: le 18 skill rispettano la specifica, il buco era in `check_skills` di `scripts/validate_skills.py`. Il primo giro aveva scritto i vincoli a mano; ora il frontmatter passa dallo schema della PR #169 di `agentskills/agentskills` (aperta, non unita), copiato in `scripts/schemas/skill_frontmatter.schema.json` e applicato da `jsonschema`.
+- **Decisioni:** scartato il binario Go di `skill-validator` (ADR-0116; serviva a coprire solo il controllo `name` uguale alla cartella) e `yamllint` per la chiave ripetuta (GPL-3.0, dipendenza in più). Campo sconosciuto avviso: scelta del coordinatore, non di Jfs. Lettere accentate in `name` e numeri, vero/falso o date in `metadata` ora sono errori. `skills-ref` resta affiancato, non bloccante e fuori dai requirements. Risponde alla seconda questione aperta di MS-0553.
+- **Misura:** 31 sonde, non validi accettati / validi rifiutati: prima 15/0; regole a mano 0/0; `skills-ref` 0.1.1 5/1; `skill-validator` v1.8.0 (Frontmatter) 3/0; solo schema 1/0; `skills-ref` e schema 0/1; `skill-validator` e schema 0/0; la scelta 0/0. Esiti diversi da `skills-ref` da 13 a 8. 18 skill a 0 errori e 0 avvisi; `skill-validator` vi trova 46 errori, tutti Structure. 18 test nel file delle sonde.
+- **Questioni aperte:** `jsonschema`, in testing dal 2026-12-21, regge un gate bloccante in più: da confermare dal coordinatore. Lo schema va ricopiato se la PR #169 cambia. Il test legge le `SONDE` da `plans/esperimenti/`. Jfs deve leggere il rapporto `skills-ref.md` e ADR-0195; R-307 resta `[ ]`.

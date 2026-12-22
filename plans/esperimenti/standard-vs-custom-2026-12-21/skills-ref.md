@@ -3,8 +3,9 @@
 Generato da `confronto_skills_ref.py --scrivi` con skills-ref 0.1.1. Non si
 modifica a mano. Specifica: agentskills.io/specification, letta il 2026-12-22.
 
-«Nostro» è `check_skills`, la parte di `validate_skills.py` che legge le skill. Gli
-altri controlli dello script non entrano nel confronto.
+«Nostro» è `check_skills`, la parte di `validate_skills.py` che legge le skill: il
+frontmatter passa dallo schema di `scripts/schemas/skill_frontmatter.schema.json` con
+`jsonschema`. Gli altri controlli dello script non entrano nel confronto.
 
 ## Sulle skill del repo
 
@@ -13,7 +14,7 @@ Bocciate da skills-ref: 0.
 
 ## Sulle sonde
 
-I due validatori danno esiti diversi su 7 sonde su 31.
+I due validatori danno esiti diversi su 8 sonde su 31.
 
 | Sonda | Che cosa prova | Specifica | Nostro | skills-ref | Primo motivo di skills-ref |
 |---|---|---|---|---|---|
@@ -24,7 +25,7 @@ I due validatori danno esiti diversi su 7 sonde su 31.
 | nome-trattino-iniziale | `name` non inizia con un trattino | non valida | non valida | non valida | Skill name cannot start or end with a hyphen |
 | nome-doppio-trattino | `name` senza `--` | non valida | non valida | non valida | Skill name cannot contain consecutive hyphens |
 | nome-sottolineato | `name` solo lettere, numeri, trattini | non valida | non valida | non valida | Skill name 'con_sottolineato' contains invalid characters. Only letters, digits, and hy... |
-| nome-accentato | lettera accentata (la specifica dice `unicode` e `a-z`) | non lo dice | valida | valida |  |
+| **nome-accentato** | lettera accentata (la specifica dice `unicode` e `a-z`) | non lo dice | non valida | valida |  |
 | nome-trattino-finale | `name` non finisce con un trattino | non valida | non valida | non valida | Skill name cannot start or end with a hyphen |
 | nome-64 | `name` di 64 caratteri | valida | valida | valida |  |
 | nome-65 | `name` al massimo 64 caratteri | non valida | non valida | non valida | Skill name 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' exceeds ... |

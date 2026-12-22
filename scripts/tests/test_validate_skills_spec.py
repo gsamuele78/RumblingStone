@@ -2,13 +2,16 @@
 
 I casi sono le sonde del confronto con `skills-ref`
 (plans/esperimenti/standard-vs-custom-2026-12-21/), più quelli che le sonde non
-hanno. Qui non serve la libreria.
+hanno. Qui non serve `skills-ref`: serve `jsonschema`, che applica lo schema.
 """
 from __future__ import annotations
 
+import hashlib
+import io
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parents[2]
@@ -53,9 +56,59 @@ class DoveLaSpecificaNonDice(unittest.TestCase):
         self.assertEqual(errori, [])
         self.assertIn("versione", " ".join(avvisi))
 
-    def test_la_lettera_accentata_resta_ammessa(self):
+    def test_la_descrizione_di_soli_spazi_e_un_errore(self):
+        errori, _ = esito("prova", skill(descrizione="'   '"))
+        self.assertEqual(len(errori), 1, errori)
+        self.assertIn("`description`", errori[0])
+
+
+class LoSchema(unittest.TestCase):
+    def test_la_copia_e_byte_per_byte_quella_della_pr_169(self):
+        dati = (RADICE / "scripts" / "schemas" / "skill_frontmatter.schema.json").read_bytes()
+        self.assertEqual(hashlib.sha256(dati).hexdigest(),
+                         "8f3d7da6389111dd35c161f285f237be0477a9b77479e86c1424f4421bbe28d0")
+
+    def test_il_messaggio_e_in_italiano_e_nomina_il_campo(self):
+        casi = (
+            (skill("license: 1\n"), "campo `license`: deve essere un testo"),
+            (skill("metadata: testo\n"), "campo `metadata`: deve essere una mappa"),
+            (skill("metadata:\n  versione: 1.0\n"), "campo `metadata.versione`: deve essere un testo"),
+            (skill("compatibility: ''\n"), "campo `compatibility`: vuoto"),
+            (skill(f"compatibility: {'a' * 501}\n"), "campo `compatibility`: 501 caratteri, oltre i 500"),
+            (skill(nome="Prova"), "campo `name`: 'Prova'"),
+            ("---\nname: prova\n---\n", "campo `description`: manca"),
+        )
+        for testo, atteso in casi:
+            with self.subTest(atteso):
+                errori, _ = esito("prova", testo)
+                self.assertIn(f"skills/prova/SKILL.md: {atteso}", "\n".join(errori))
+
+    def test_due_campi_mancanti_due_errori_senza_doppioni(self):
+        errori, _ = esito("prova", "---\nlicense: MIT\n---\n")
+        self.assertEqual(sum("manca" in e for e in errori), 2, errori)
+
+    def test_il_nome_accentato_lo_schema_non_lo_ammette(self):
         errori, _ = esito("nomè", skill(nome="nomè"))
+        self.assertEqual(len(errori), 1, errori)
+
+    def test_in_metadata_numeri_e_date_non_passano(self):
+        for valore in ("1.0", "true", "2026-02-03"):
+            with self.subTest(valore):
+                errori, _ = esito("prova", skill(f"metadata:\n  v: {valore}\n"))
+                self.assertEqual(len(errori), 1, errori)
+
+    def test_un_campo_radice_non_stringa_e_un_avviso(self):
+        errori, avvisi = esito("prova", skill("1: x\n"))
         self.assertEqual(errori, [])
+        self.assertEqual(len(avvisi), 1, avvisi)
+
+    def test_senza_jsonschema_esce_2_e_dice_come_installare(self):
+        with mock.patch.dict(sys.modules, {"jsonschema": None}), \
+                mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+            with self.assertRaises(SystemExit) as fine:
+                esito("prova", skill())
+        self.assertEqual(fine.exception.code, 2)
+        self.assertIn("pip install -r requirements.txt", err.getvalue())
 
 
 class CasiFuoriDalleSonde(unittest.TestCase):
@@ -64,16 +117,6 @@ class CasiFuoriDalleSonde(unittest.TestCase):
             with self.subTest(riga):
                 errori, _ = esito("prova", skill(riga))
                 self.assertEqual(len(errori), 1, errori)
-
-    def test_un_numero_in_metadata_passa(self):
-        errori, _ = esito("prova", skill("metadata:\n  versione: 1.0\n"))
-        self.assertEqual(errori, [])
-
-    def test_una_data_in_metadata_passa_e_una_chiave_non_stringa_no(self):
-        errori, _ = esito("prova", skill("metadata:\n  aggiornata: 2026-02-03\n"))
-        self.assertEqual(errori, [])
-        errori, _ = esito("prova", skill("metadata:\n  1: x\n"))
-        self.assertTrue(errori)
 
     def test_chiavi_di_tipo_diverso_non_sono_ripetute(self):
         errori, _ = esito("prova", skill("metadata:\n  1: x\n  '1': y\n"))

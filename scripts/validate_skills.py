@@ -3,11 +3,10 @@
 validate_skills.py — CI gate for the RumblingStone skill trees.
 
 Checks (hard errors, exit 1):
-  1. Every skills/<name>/SKILL.md has YAML frontmatter with:
-     - name  == directory name
-     - description (non-empty, at most 1024 characters: agentskills.io spec)
-     - name, compatibility, metadata and allowed-tools follow the same spec
-       (R-307); a key written twice is an error, an unknown field a warning
+  1. Every skills/<name>/SKILL.md has YAML frontmatter that validates against
+     scripts/schemas/skill_frontmatter.schema.json (R-307), applied by
+     `jsonschema`; an unknown field is a warning. On top of the schema: name ==
+     directory name, no key written twice, description not only whitespace.
   2. Every markdown link [text](path) in skills/**/*.md that points to a
      relative path resolves to an existing file/dir (repo-relative fallback).
   3. Every data YAML in scripts/ (catalogs, alliances, loot, map templates)
@@ -28,7 +27,6 @@ import argparse
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 try:
@@ -86,44 +84,51 @@ def parse_frontmatter(text: str) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
-#: Il tetto della specifica agentskills.io per il campo `description`.
-TETTO_DESCRIZIONE = 1024
-#: Gli altri limiti e campi della specifica (letta il 2026-12-22, R-307).
-TETTO_NOME = 64
-TETTO_COMPATIBILITA = 500
-CAMPI_SPECIFICA = ("name", "description", "license", "compatibility", "metadata", "allowed-tools")
+# Lo schema del frontmatter e' copiato byte per byte da agentskills/agentskills
+# (Apache-2.0), PR #169, aperta e non unita quando e' stata presa:
+# https://raw.githubusercontent.com/agentskills/agentskills/refs/pull/169/head/schema/skill.schema.json
+# Non si modifica a mano: si ricopia dalla fonte.
+SCHEMA_FRONTMATTER = Path(__file__).resolve().parent / "schemas" / "skill_frontmatter.schema.json"
+
+#: I tipi JSON detti a chi legge l'errore.
+TIPI = {"string": "un testo", "object": "una mappa"}
 
 
-def errori_specifica(fm: dict) -> list[str]:
-    """I vincoli della specifica su `name` e sui campi facoltativi.
+def _messaggio(e, campo: str) -> str:
+    if e.validator == "type":
+        return (f"campo `{campo}`: deve essere {TIPI.get(e.validator_value, e.validator_value)}, "
+                f"non {type(e.instance).__name__}")
+    if e.validator == "maxLength":
+        return f"campo `{campo}`: {len(e.instance)} caratteri, oltre i {e.validator_value}"
+    if e.validator == "minLength":
+        return f"campo `{campo}`: vuoto"
+    if e.validator == "pattern":
+        return (f"campo `{campo}`: {e.instance!r} non ammesso; solo minuscole ASCII, cifre e "
+                "trattini singoli, senza trattino all'inizio o alla fine")
+    return f"campo `{campo}`: {e.message}"
 
-    La lettera accentata in `name` passa: la specifica dice sia `unicode` sia `a-z`.
-    Un numero, un vero/falso o una data in `metadata` passa: senza virgolette YAML lo legge
-    così, ma l'autore ha scritto uno scalare.
-    """
-    errori = []
-    nome = fm.get("name")
-    if not isinstance(nome, str):
-        errori.append(f"name deve essere una stringa, non {type(nome).__name__}")
-    else:
-        if len(nome) > TETTO_NOME:
-            errori.append(f"name di {len(nome)} caratteri, oltre i {TETTO_NOME}")
-        if (nome != nome.lower() or not all(c.isalnum() or c == "-" for c in nome)
-                or nome.startswith("-") or nome.endswith("-") or "--" in nome):
-            errori.append(f"name {nome!r}: solo minuscole, numeri e trattini singoli, "
-                          "senza trattino all'inizio o alla fine")
-    if "compatibility" in fm:
-        c = fm["compatibility"]
-        if not isinstance(c, str) or not 1 <= len(c) <= TETTO_COMPATIBILITA:
-            errori.append(f"compatibility deve essere un testo da 1 a {TETTO_COMPATIBILITA} caratteri")
-    if "metadata" in fm:
-        m = fm["metadata"]
-        if not isinstance(m, dict) or not all(
-                isinstance(k, str) and isinstance(v, (str, int, float, date)) for k, v in m.items()):
-            errori.append("metadata deve essere una mappa da stringa a stringa")
-    if "allowed-tools" in fm and not isinstance(fm["allowed-tools"], str):
-        errori.append("allowed-tools deve essere un testo separato da spazi, non un elenco")
-    return errori
+
+def errori_schema(fm: dict) -> tuple[list[str], list[str]]:
+    """Errori e avvisi del frontmatter contro lo schema pubblicato."""
+    try:
+        from jsonschema import Draft202012Validator
+    except ImportError:
+        print("ERROR: manca jsonschema: pip install -r requirements.txt", file=sys.stderr)
+        sys.exit(2)
+    schema = json.loads(SCHEMA_FRONTMATTER.read_text(encoding="utf-8"))
+    errori, avvisi = [], []
+    for e in Draft202012Validator(schema).iter_errors(fm):
+        campo = ".".join(str(p) for p in e.path)
+        if e.validator == "required":
+            errori += [f"campo `{k}`: manca" for k in e.validator_value if k not in e.instance]
+        elif e.validator == "additionalProperties" and not campo:
+            # Decisione R-307: un campo che la specifica non elenca si avvisa.
+            avvisi += [f"campo `{k}` fuori dalla specifica agentskills.io"
+                       for k in e.instance if k not in schema["properties"]]
+        else:
+            errori.append(_messaggio(e, campo))
+    # `required` da' un errore per campo, e ognuno li elenca tutti
+    return list(dict.fromkeys(errori)), avvisi
 
 
 def check_skills(root: Path) -> tuple[list[str], list[str]]:
@@ -153,21 +158,13 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
             errors.append(
                 f"{rel}: frontmatter name {fm.get('name')!r} != directory name {skill.name!r}"
             )
-        errors += [f"{rel}: {e}" for e in errori_specifica(fm)]
-        warnings += [f"{rel}: campo {k!r} fuori dalla specifica agentskills.io"
-                     for k in fm if k not in CAMPI_SPECIFICA]
-        descrizione = fm.get("description") or ""
-        if not isinstance(descrizione, str) or not descrizione.strip():
-            errors.append(f"{rel}: frontmatter description missing/empty or not a string")
-        # La specifica agentskills.io fissa la descrizione a 1024 caratteri.
-        # Misurato il 2026-09-30 con lo `skill_lint.py` di awesome-llm-apps
-        # (PIANO-AGENT-SKILLS-ESTERNE L6): tre skill oltre, 1.068-1.195.
-        # Cosa fa ogni agente con una descrizione piu' lunga non e' verificato:
-        # il limite si rispetta perche' i mirror vanno in agenti diversi.
-        elif len(descrizione) > TETTO_DESCRIZIONE:
-            errors.append(
-                f"{rel}: description di {len(descrizione)} caratteri, oltre i "
-                f"{TETTO_DESCRIZIONE} della specifica agentskills.io")
+        errori_fm, avvisi_fm = errori_schema(fm)
+        errors += [f"{rel}: {e}" for e in errori_fm]
+        warnings += [f"{rel}: {a}" for a in avvisi_fm]
+        # `minLength` lascia passare una descrizione di soli spazi
+        descrizione = fm.get("description")
+        if isinstance(descrizione, str) and descrizione and not descrizione.strip():
+            errors.append(f"{rel}: campo `description`: solo spazi")
 
         # Orphaned reference files (warning only)
         refs_dir = skill / "references"
