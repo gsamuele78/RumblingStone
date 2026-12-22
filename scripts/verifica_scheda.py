@@ -1385,7 +1385,7 @@ def _base_dal_titolo_esatto(testo: str, sistema: str) -> "tuple[str, dict] | Non
     «Myconid Sovereign (sovrano miconide)» dichiara «myconid sovereign». Non la dichiara un titolo che
     contiene la base con un nome proprio o un archetipo («Ogre Skullcrusher», «Flind (Gnoll Elite)»),
     né un titolo il cui nome la riga Source fa dire a un'altra base. I livelli di classe nel titolo
-    («Loxo Warrior 3») non sono il nome: si tolgono prima del confronto."""
+    («Loxo Warrior 4») non sono il nome: si tolgono prima del confronto."""
     from dmcore import creature_base as CB
     if CB._ARCHETIPO.search(testo.split("\n", 1)[0]):
         return None
