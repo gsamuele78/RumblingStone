@@ -150,6 +150,16 @@ class TestOggetti(Base):
         codici = {r["codice"] for r in rap["rilievi"]}
         self.assertIn("dichiarazione/non-valida", codici)
 
+    def test_dichiarazione_con_valori_non_testuali_non_vale(self):
+        """`str(None)` non e' vuoto: una decisione nulla passava per una decisione."""
+        motivo = "una scelta di gioco qualsiasi"
+        for dic in ({"motivo": motivo, "decisione": v} for v in (None, False, 0, [], {}, ["x"])):
+            with self.subTest(dic=dic):
+                self.assertFalse(S.dichiarazione_valida(dic))
+        for motivo_falso in (None, [None] * 3, {"a": "lunga quanto serve"}, 10**20):
+            with self.subTest(motivo=motivo_falso):
+                self.assertFalse(S.dichiarazione_valida({"motivo": motivo_falso, "decisione": "Jfs"}))
+
     def test_dichiarato_assente_ma_presente_e_incoerente(self):
         m = self.mondo()
         m.dati["oggetti"][0]["assente_per_scelta"] = {
@@ -205,6 +215,21 @@ class TestOggetti(Base):
         self.assertEqual(statua["mappe"]["X2"]["presente"], False)
 
 
+    def test_una_nota_del_contratto_non_fa_presenza(self):
+        """Una nota non ha un posto: non prova che l'oggetto stia nel cortile."""
+        contratto = {"scale_m_per_square": 1.5,
+                     "notes": ["le campane del 372 non ci sono piu'"]}
+        rap = self.mondo(contratto=contratto).misura()
+        self.assertEqual(_oggetto(rap, "campane")["stato"], "mancante")
+
+    def test_motivo_minimo_al_limite(self):
+        corto = "x" * (S.MOTIVO_MINIMO - 1)
+        self.assertFalse(S.dichiarazione_valida({"motivo": corto, "decisione": "Jfs"}))
+        self.assertFalse(S.dichiarazione_valida({"motivo": f"  {corto}  ", "decisione": "Jfs"}))
+        self.assertTrue(S.dichiarazione_valida({"motivo": corto + "x", "decisione": "Jfs"}))
+        self.assertEqual(S.MOTIVO_MINIMO, 15)
+
+
 class TestAsse(Base):
     def test_asse_dentro_tolleranza(self):
         rap = self.mondo().misura()
@@ -249,6 +274,61 @@ class TestAsse(Base):
         self.assertEqual(s["mappe"]["X1"]["larghezza"], 4)
         self.assertEqual(s["stato"], "scarto")
         self.assertEqual(s["mappe"]["X1"]["fallite"], ["larghezza"])
+
+
+    def test_il_segno_dello_scarto_conta(self):
+        """+7 colonne nel 372 e -7 nel 1372 sono 14 colonne di scarto, non zero."""
+        m = self.mondo(zone1372=["@zone H02-I02 ; Statua del Re Antenato",
+                                 "@zone A08-B08 ; PORTA INTERNA"])
+        m.dati["scarti"][0]["da372"] = "campane"
+        s = _scarto(m.misura(), "asse")
+        self.assertEqual(s["misura372"]["dx"], 7)
+        self.assertEqual(s["mappe"]["X1"]["dx"], -7)
+        self.assertEqual(s["mappe"]["X1"]["scarto_colonne"], 14)
+        self.assertEqual(s["stato"], "scarto")
+
+    def test_larghezza_piu_stretta_e_uno_scarto(self):
+        m = self.mondo(zone1372=["@zone E02-F02 ; Statua del Re Antenato",
+                                 "@zone E08-E08 ; PORTA INTERNA"])
+        m.dati["scarti"][0]["metriche"] = [{"tipo": "larghezza", "tolleranza_colonne": 0}]
+        s = _scarto(m.misura(), "asse")
+        self.assertEqual(s["mappe"]["X1"]["scarto_larghezza"], 1)
+        self.assertEqual(s["mappe"]["X1"]["fallite"], ["larghezza"])
+
+    def test_scarto_nella_sola_seconda_mappa(self):
+        m = self.mondo()
+        m.dati["mappe1372"].append({"id": "X2", "file": "1372b.md", "titolo": "MAPPA X2",
+                                    "cortile": {"righe": [1, 8]}})
+        _master(m.dir, "1372b.md", RIGHE_1372, "MAPPA X2",
+                ["@zone E02-F02 ; Statua del Re Antenato", "@zone H08-I08 ; PORTA INTERNA"])
+        rap = m.misura()
+        s = _scarto(rap, "asse")
+        self.assertEqual(s["stato"], "scarto")
+        self.assertEqual(s["mappe"]["X1"]["fallite"], [])
+        self.assertEqual(s["mappe"]["X2"]["fallite"], ["dx"])
+        messaggio = next(r["messaggio"] for r in rap["rilievi"] if r["codice"] == "asse/scarto")
+        self.assertIn("X2", messaggio)
+        self.assertNotIn("X1", messaggio)
+
+    def test_scarto_con_dichiarazione_non_valida(self):
+        m = self.mondo(zone1372=["@zone E02-F02 ; Statua del Re Antenato",
+                                 "@zone H08-I08 ; PORTA INTERNA"])
+        m.dati["scarti"][0]["dichiarato"] = {"motivo": "si e' spostata con la scarpa"}
+        rap = m.misura()
+        self.assertEqual(_scarto(rap, "asse")["stato"], "scarto")
+        self.assertIsNone(_scarto(rap, "asse")["dichiarato"])
+        per_codice = {(r["codice"], r["id"]): r for r in rap["rilievi"]}
+        self.assertIn(("dichiarazione/non-valida", "asse"), per_codice)
+        self.assertFalse(per_codice[("asse/scarto", "asse")]["dichiarato"])
+
+    def test_scarto_dichiarato_ma_in_tolleranza_e_incoerente(self):
+        m = self.mondo()
+        m.dati["scarti"][0]["dichiarato"] = {
+            "motivo": "la Porta Interna si e' spostata", "decisione": "Jfs, 2026-12-20"}
+        rap = m.misura()
+        self.assertEqual(_scarto(rap, "asse")["stato"], "ok")
+        self.assertIn(("dichiarazione/incoerente", "asse"),
+                      [(r["codice"], r["id"]) for r in rap["rilievi"]])
 
 
 class TestAncore(Base):
@@ -299,6 +379,87 @@ class TestDati(unittest.TestCase):
         S.valida_dati(_dati())
 
 
+    def test_elenchi_vuoti_non_danno_verde(self):
+        for chiave in ("oggetti", "scarti", "mappe1372"):
+            with self.subTest(chiave=chiave):
+                d = _dati()
+                d[chiave] = []
+                with self.assertRaises(S.ErroreDati):
+                    S.valida_dati(d)
+
+    def test_dati_malformati(self):
+        def metti(*passi):
+            *via, ultimo, valore = passi
+
+            def guasta(d):
+                for p in via:
+                    d = d[p]
+                d[ultimo] = valore
+            return guasta
+
+        def togli(*passi):
+            *via, ultimo = passi
+
+            def guasta(d):
+                for p in via:
+                    d = d[p]
+                del d[ultimo]
+            return guasta
+
+        casi = [
+            metti("scala_m", "a"), metti("scala_m", None), metti("scala_m", 0),
+            metti("scala_m", True), metti("scala_m", float("nan")),
+            metti("mappa372", {}), metti("mappa372", "372.md"),
+            metti("mappe1372", "x"), metti("mappe1372", ["x"]), togli("mappe1372", 0, "id"),
+            togli("mappe1372", 0, "cortile"), metti("mappe1372", 0, "cortile", "righe", [1]),
+            metti("mappe1372", 0, "cortile", "righe", ["1", "8"]),
+            metti("mappe1372", 0, "contratto", 3),
+            metti("ancore372", []), togli("ancore372", "statua", "celle"),
+            metti("ancore372", "statua", "celle", []), metti("ancore372", "statua", "celle", [2]),
+            metti("ancore372", "statua", "simboli", 1),
+            metti("ancore1372", "statua", {}), metti("ancore1372", "statua", "zona", "("),
+            metti("oggetti", None), metti("oggetti", ["x"]), togli("oggetti", 0, "id"),
+            metti("oggetti", 0, "id", []), togli("oggetti", 0, "nome"),
+            metti("oggetti", 0, "ancora372", []),
+            metti("oggetti", 0, "cerca1372", {"testo": "statua"}),
+            metti("oggetti", 0, "cerca1372", {"testo": ["("]}),
+            metti("oggetti", 0, "cerca1372", {"simboli": [1]}),
+            metti("oggetti", 0, "mappe", 1),
+            metti("scarti", ["x"]), togli("scarti", 0, "nome"), metti("scarti", 0, "da372", []),
+            metti("scarti", 0, "metriche", ["dx"]), metti("scarti", 0, "metriche", 1),
+            metti("scarti", 0, "metriche", 0, "tolleranza_colonne", True),
+            metti("scarti", 0, "metriche", 0, "tolleranza_colonne", float("inf")),
+        ]
+        for i, guasta in enumerate(casi):
+            with self.subTest(caso=i):
+                d = _dati()
+                guasta(d)
+                with self.assertRaises(S.ErroreDati):
+                    S.valida_dati(d)
+
+
+class TestMasterEContratto(Base):
+    def test_contratto_malformato(self):
+        for testo in (b"[1]", b"\xff\xfe", b"{", b'{"scale_m_per_square": "a"}',
+                      b'{"structures": [{"label": "a", "rect": ["a", 1, 1, 1]}]}',
+                      b'{"structures": [{"label": "a", "area": {"rect": [1, 1, null, 1]}}]}',
+                      b'{"units": [{"name": "a", "at": [1, "b"]}]}',
+                      b'{"structures": [{"label": "a", "path": [[1, 1], [2, "b"]]}]}'):
+            with self.subTest(testo=testo):
+                m = self.mondo()
+                (m.dir / CONTRATTO).write_bytes(testo)
+                with self.assertRaises(S.ErroreDati):
+                    m.misura()
+
+    def test_master_non_utf8(self):
+        for nome in (M372, M1372):
+            with self.subTest(nome=nome):
+                m = self.mondo()
+                (m.dir / nome).write_bytes(b"\xff\xfe\xe8")
+                with self.assertRaises(S.ErroreDati):
+                    m.misura()
+
+
 class TestRiga(Base):
     def test_riepilogo_a_una_riga(self):
         riga = S.riga_riepilogo(self.mondo().misura())
@@ -307,7 +468,7 @@ class TestRiga(Base):
         self.assertTrue(riga.startswith("sovrapposizione 372-1372"))
 
 
-class TestCli(Base):
+class BaseCli(Base):
     def _lancia(self, *argv) -> tuple[int, str]:
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
@@ -319,6 +480,8 @@ class TestCli(Base):
         p.write_text(json.dumps(m.dati), encoding="utf-8")
         return p
 
+
+class TestCli(BaseCli):
     def test_strict_esce_1_con_rilievi(self):
         m = self.mondo()
         p = self._scrivi(m)
@@ -357,6 +520,21 @@ class TestCli(Base):
         m = self.mondo()
         m.dati["mappa372"]["file"] = "non-c-e.md"
         rc, _ = self._lancia("--dati", str(self._scrivi(m)), "--radice", str(m.dir))
+        self.assertEqual(rc, 2)
+
+
+class TestCliErrori(BaseCli):
+    def test_file_dati_non_utf8_esce_2(self):
+        m = self.mondo()
+        p = m.dir / "dati.json"
+        p.write_bytes(b"\xff\xfe\xe8")
+        rc, _ = self._lancia("--dati", str(p), "--radice", str(m.dir))
+        self.assertEqual(rc, 2)
+
+    def test_json_in_cartella_inesistente_esce_2(self):
+        m = self.mondo()
+        rc, _ = self._lancia("--dati", str(self._scrivi(m)), "--radice", str(m.dir),
+                             "--json", str(m.dir / "non" / "c-e.json"))
         self.assertEqual(rc, 2)
 
 
@@ -402,6 +580,11 @@ class TestBaselineR266(unittest.TestCase):
         self.assertEqual(scarti, self.SCARTI_NOTI)
         presenti = {o["id"] for o in self.rap["oggetti"] if o["stato"] == "presente"}
         self.assertEqual(presenti, {"statua"})
+
+    def test_gli_scarti_noti_sulle_due_mappe(self):
+        fallite = {s["id"]: {mid: v["fallite"] for mid, v in s["mappe"].items()} for s in self.rap["scarti"]}
+        attese = {"asse": ["dx"], "torre-nord": ["dx"], "atrio": ["dx", "larghezza"]}
+        self.assertEqual(fallite, {k: {"2A": v, "H3-1": v} for k, v in attese.items()})
 
     def test_la_misura_non_scrive_niente(self):
         prima = S.DATI.read_bytes()
