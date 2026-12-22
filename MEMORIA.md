@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-336: indice dei booklet a titoli brevi senza EL né GS, livello accanto al tit… | 🟡 Terros 68→67 pagine e indice 3→1, volume ARC-07 322→325, Drappo DM 91→88 e indice 6→3; `misura_stampa --tutti --check` rosso sull'ordine (serata 1, volume 5)… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-336: indice dei booklet a titoli brevi senza EL né GS, livello accanto al tit… | 🟡 Terros 68→67 pagine e indice 3→1, volume ARC-07 322→325, Drappo DM 91→88 e indice 6→3 |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 1: `verifica_scheda` scala il dado degli attacchi naturali di tagli… | 🟡 6 righe chiuse su 86 |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: dieci baliste in guida DM, schede, registro perdite, segreti, MAPPA 2 e… | 🟡 contro CA 32 le baliste passano dal 25% al 5%; con 10 baliste servono tutti i 40 ingegneri; il libretto resta a una balista per torre |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-266: una decisione nulla nel file dati non vale più come decisione di Jfs, el… | 🟡 49 prove, uscita sul repo invariata; la negazione in zone ed etichette resta un limite dichiarato |
