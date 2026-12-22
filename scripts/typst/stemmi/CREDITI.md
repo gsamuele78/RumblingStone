@@ -1,0 +1,16 @@
+# Stemmi alternativi per il numero di pagina
+
+Lo stemma primario è la targa antica, disegnata nel tema. Questi si scelgono con
+`--sigillo`; chi ne usa uno CC BY riporta l'attribuzione nel colophon.
+
+| File | Opera | Autore | Licenza | Fonte |
+|---|---|---|---|---|
+| alloro.svg | Laurels | Lorc | CC BY 3.0 | https://game-icons.net/1x1/lorc/laurels.html |
+| alato.svg | Winged shield | Lorc | CC BY 3.0 | https://game-icons.net/1x1/lorc/winged-shield.html |
+| stendardo.svg | Vertical banner | Delapouite | CC BY 3.0 | https://game-icons.net/1x1/delapouite/vertical-banner.html |
+| nastro.svg | Shield And Ribbon | GDJ | CC0 1.0 | https://openclipart.org/detail/231807 |
+| ulivo.svg | Simple frame | GDJ | CC0 1.0 | https://openclipart.org/detail/223583 |
+| cartiglio.svg | Book Decoration, Cartouche | valhalla | CC0 1.0 | https://openclipart.org/detail/300934 |
+
+I file sono ricolorati (`currentColor`) rispetto agli originali.
+L'ouroboros nel tema è di Lorc, game-icons.net, CC BY 3.0.
