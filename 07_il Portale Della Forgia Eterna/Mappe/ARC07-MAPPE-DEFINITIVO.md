@@ -747,8 +747,8 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
   in C16 accanto al colmo; a est V06-V14 (9 quadretti, 13,5 m), che sale a nord
   fino al pianerottolo in V05. Il dislivello è di 10,5 m per tutte e due,
   sotto i 45°: salirle non costa movimento in più (SRD), e chi attacca in
-  mischia un nemico più in basso ha +1. Con velocità 6 m tutta la scala chiede
-  tre azioni di movimento, due round.
+  mischia un nemico più in basso ha +1. Con velocità 6 m la scala
+  ovest chiede due azioni di movimento, un round; la est tre, due round.
 - **Cosa c'è nel cortile** (la tabella «IL CORTILE» della Scena 11, sulla
   griglia dal 2026-10-08, lotto D28): la **fucina originale** a B-E05, con la
   forgia accesa a C-D05, che è la prima forgia della fortezza (D45); davanti,
