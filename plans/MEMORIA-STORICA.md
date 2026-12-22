@@ -6964,3 +6964,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** l'SRD non ha una riga sul grado di chi è in forma selvatica; la regola discende da due righe che ci sono: la forma alternativa conserva livelli e privilegi di classe, e il grado di un personaggio viene dai livelli (3.5: livello; PF1e: livello meno 1).
 - **Misura:** `verifica_scheda.py --json Bestiario` su `origin/main` e sul ramo: non verificabili 74 → 73 su 129 schede, violazioni 0 e 0; cambia solo quella riga. Impronta delle creature identica. Il controllo a freddo ha trovato due falsi verdi (classe non druido, razza fuori fonte), corretti con un test visto rosso.
 - **Questioni aperte:** senza fonte restano non verificabili githyanki, orog, Krusk (gigante), gnoll in sella, ogre micelio e Azarr Kul; Lorana e Varis aspettano la scelta del DM.
+
+### MS-0566 · 2026-12-22 · R-345: tabelle nelle citazioni e testata che non resta sola
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0188
+- **Nodo:** R-345
+- **Temi:** r-345 booklet tabelle citazioni testata typst impaginazione
+- **Origine:** controllo a vista dei PDF del 22/12 dopo ADR-0188: tabelle stampate con le barre e testate sole in fondo alla colonna.
+- **Testo:** le righe di tabella dentro una citazione finivano nel riquadro come testo; ora passano da `md_to_typ`. La testata è `table.header(repeat: true)`, così Typst non la separa dalla prima riga.
+- **Decisioni:** la tabella nel riquadro è di colonna. La tabella spezzata nel sorgente di `09_` resta: si corregge nel testo, che non è impaginazione.
+- **Verifica:** sui PDF dei manifest, contro il tema con la linguetta lunga: testate sole 37 → 0, pagine con barre 5 → 1, 1446 pagine invariate; `pytest scripts/tests/test_tabelle_citazione.py`; `misura_stampa --tutti --check`.
+- **Questioni aperte:** la pagina 57 di PALIO-BOOKLET ha ancora la tabella spezzata nel sorgente. I titoli in fondo alla colonna restano: spostare il titolo col float a tutta pagina è stato provato (commit d95a5a3e) e annullato, perché il titolo finiva dopo il testo della sua sezione (55 segnalibri all'indietro in 12 volumi). Si riprendono in un nodo a parte.
+- **Trovato nel repo:** `scripts/export_booklet_typst.py` · `scripts/typst/tema-rumblingstone.typ` · `scripts/tests/test_tabelle_citazione.py`

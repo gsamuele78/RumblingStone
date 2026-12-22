@@ -2344,6 +2344,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] il testo del volume non cambia e la linguetta non tocca il testo · `python3 scripts/misura_fregio.py VOLUME.pdf --base MAIN.pdf --check` (richiede il PDF: non in CI, vale come misura a mano)
     - [ ] nessun booklet supera i tetti di stampa, e nessun testo del fregio è sotto 7 pt · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le pagine (destra e sinistra, prima pagina di capitolo, capitolo con più di 12 parti, sottocapitolo lungo nel nastro, tabella a tutta pagina) e il voto cieco dice se il fregio aiuta a ritrovarsi · `non verificabile: la rilettura e il voto stanno a Jfs e al DM`
+- [ ] **R-345** Nei booklet le tabelle dentro le citazioni si impaginano come tabelle, e la testata non resta sola in fondo alla colonna
+  - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: — · Dal: 2026-12-22 · Fonte: Jfs 2026-12-18 e 19 (tabelle dei booklet contro gli AP) e controllo del 22/12 sui PDF dei 23 manifest · Budget: 10 · Milestone: v1.5.0
+  - Chiusura: `export_booklet_typst.py` passa da `md_to_typ` le righe di tabella dentro una citazione (resta il riquadro, la tabella è di colonna); il tema ripete la testata (`table.header(repeat: true)`), così Typst non la lascia senza righe. Resta una tabella con le barre in PALIO-BOOKLET, spezzata nel sorgente di `09_` e non in una citazione.
+  - Misura: sui PDF costruiti dai manifest, sopra il tema con la linguetta lunga: pagine con la testata sola 37 → 0, pagine con le barre `|` a vista 5 → 1, pagine totali 1446 invariate; `python3 -m pytest -q scripts/tests/test_tabelle_citazione.py` e `python3 scripts/misura_stampa.py --tutti --check`.
+  - Criteri:
+    - [ ] la tabella dentro una citazione diventa una tabella nel riquadro · `python3 -m pytest -q scripts/tests/test_tabelle_citazione.py`
+    - [ ] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [ ] Jfs rivede le pagine con le tabelle · `non verificabile: la rilettura sta a Jfs`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.
