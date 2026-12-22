@@ -6818,3 +6818,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** correzione nel JSON e nel master, contratto identico; prima e dopo visivi in `/mnt/project-files/pathfinding-mappe-2026-12-22/prima-dopo/`.
 - **Misura:** collaudo su 104 mappe: avvisi da 88 a 87, errori E da 2 a 2; test del contratto e `validate_maps.py` verdi.
 - **Questioni aperte:** le 10 baliste disegnate contro le 6 di alcuni testi: scelta di Jfs il 22/12 (10 ovunque), l'allineamento è in una PR a parte; restano i rilievi 372/1372.
+
+### MS-0555 · 2026-12-22 · R-333, dieci baliste ovunque a Hammerfist e tiro contro il drago
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-333
+- **Temi:** hammerfist baliste ricarica serventi ingegneri drago fauci mastro artigliere heroes of battle
+- **Origine:** Jfs, 22/12: 10 baliste ovunque e allineamento dei testi; su card per il tiro contro il drago, «+8 e ricarica come altrove».
+- **Testo:** la mappa 2A disegnava 10 baliste e alcuni testi ne contavano 6. Guida DM, schede, registro perdite (con la postazione di ogni balista), segreti, MAPPA 2, Atlante e scheda del mastro artigliere ne dicono ora 10. In `ARC08-DEF-2` le due baliste della torre sorvolata tirano a +8 (il +10 del mastro artigliere, meno 2) con 3d8+2; il testo di prima resta in un blocco `storico`.
+- **Decisioni:** ricarica in 1 round con 4 serventi e in 2 con 2, marcata INFERRED in `ARC08-02`: la base è la tabella delle macchine d'assedio di Heroes of Battle, che non è OGL, e la pagina SRD non è stata letta. Contro il drago vale `[CANONE — DM 2026-12-22]`.
+- **Misura:** contro il drago senza il corredo (CA 32) si colpiva con 16 o più (25%), ora solo col 20 naturale (5%); contro CA 40 e 36 era già solo col 20.
+- **Questioni aperte:** con 10 baliste a 4 serventi servono tutti i 40 ingegneri; il libretto della battaglia resta a una balista per torre; non è deciso se i mastri artiglieri stanno dentro i 300 nani; il talento Tiro Lontano del mastro artigliere toglierebbe il −2 a 45 m, ma la card P16 lo fissa; anche la #975 tocca `ARC08-DEF-2`.
