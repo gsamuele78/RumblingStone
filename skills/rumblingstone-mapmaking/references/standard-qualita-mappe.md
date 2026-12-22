@@ -239,7 +239,8 @@ non si può fare. Sulle 39 mappe d'arco, degli stand-alone e d'assedio con PG e
 nemici (2026-12-22, senza `plans/` e archivi, copie comprese) la seconda via si
 misura su 17 (mediana 1,14, da 1,04 a 1,45), manca su 4 e non è misurabile su
 18; `controllo_pg` ha mediana 0,44, da 0,06 a 0,93. Una mappa chiusa per scelta
-(galleria, cripta) dà `null` senza avere un difetto.
+(galleria, cripta) dà `null` senza avere un difetto. La griglia non modella il volo:
+dove i PG arrivano dall'alto, `controllo_pg` li misura chiusi a terra.
 
 Come si leggono, e i limiti:
 
