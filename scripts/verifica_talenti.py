@@ -247,14 +247,22 @@ def leggi_pcgen(testo: str) -> "dict | None":
         return None
     righe = pcg.read_text(encoding="utf-8", errors="replace").splitlines()
     divinita = None
+    razza = None
+    regione = None
     classi: dict[str, int] = {}
     for riga in righe:
         if riga.startswith("DEITY:") and divinita is None:
             divinita = riga[len("DEITY:"):].split("|", 1)[0].strip()
+        # R-322 lotto 6: la razza e la regione del personaggio (PREMULT di PRERACE e PREREGION)
+        if riga.startswith("RACE:") and razza is None:
+            razza = riga[len("RACE:"):].split("|", 1)[0].strip()
+        if riga.startswith("REGION:") and regione is None:
+            regione = riga[len("REGION:"):].split("|", 1)[0].strip()
         c = re.match(r"CLASS:([^|]+)\|(?:.*\|)?LEVEL:(\d+)", riga)
         if c:
             classi[c.group(1).strip().lower()] = int(c.group(2))
-    return {"gradi": gradi_pcgen(righe), "divinita": divinita, "classi": classi}
+    return {"gradi": gradi_pcgen(righe), "divinita": divinita, "razza": razza, "regione": regione,
+            "classi": classi}
 
 
 def gradi_pcgen(righe: "list[str]") -> "dict[str, float]":
@@ -306,6 +314,69 @@ def giudica_pcgen(prerequisito: str, pcgen: dict, livelli: "dict[str, int]") -> 
         ammesse = {x.strip().lower() for x in m.group(1).split(",")}
         ha = pcgen["divinita"]
         return ha.lower() in ammesse, "divinità " + ha
+    if t.startswith("PREMULT:"):
+        esito = _premult(t, pcgen)
+        if esito is None:
+            return None
+        return esito, f"razza {pcgen.get('razza')}, regione {pcgen.get('regione')}"
+    return None
+
+
+def _spezza_di_primo_livello(testo: str) -> "list[str] | None":
+    """Le voci separate da virgole fuori dalle parentesi quadre; None se le parentesi non tornano."""
+    voci, cur, prof = [], "", 0
+    for ch in testo:
+        if ch == "[":
+            prof += 1
+        elif ch == "]":
+            prof -= 1
+            if prof < 0:
+                return None
+        if ch == "," and prof == 0:
+            voci.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    if prof != 0:
+        return None
+    voci.append(cur)
+    return voci
+
+
+def _premult(termine: str, pcgen: "dict | None") -> "bool | None":
+    """PCGen PREMULT:N,[voce],[voce]…: vero se almeno N voci sono vere. None se una voce non si legge.
+
+    Voci lette: PRERACE:1,razza, PREREGION:regione e PREMULT annidati (SRD di PCGen, Strong Soul di PGF).
+    Il resto (PREABILITY, !negazioni) non si legge: resta non verificabile, senza inventare."""
+    if not pcgen:
+        return None
+    t = termine.strip()
+    if t.startswith("[") and t.endswith("]"):
+        return _premult_voce(t[1:-1], pcgen)
+    m = re.fullmatch(r"PREMULT:(\d+),(.+)", t)
+    if not m:
+        return None
+    voci = _spezza_di_primo_livello(m.group(2))
+    if not voci:
+        return None
+    esiti = [_premult_voce(v.strip(), pcgen) for v in voci]
+    if any(e is None for e in esiti):
+        return None
+    return sum(1 for e in esiti if e) >= int(m.group(1))
+
+
+def _premult_voce(voce: str, pcgen: dict) -> "bool | None":
+    v = voce.strip()
+    if v.startswith("[") and v.endswith("]"):
+        return _premult_voce(v[1:-1], pcgen)
+    if v.startswith("PREMULT:"):
+        return _premult(v, pcgen)
+    m = re.fullmatch(r"PRERACE:1,(.+)", v)
+    if m:
+        return bool(pcgen.get("razza")) and pcgen["razza"].lower() == m.group(1).strip().lower()
+    m = re.fullmatch(r"PREREGION:(.+)", v)
+    if m:
+        return bool(pcgen.get("regione")) and pcgen["regione"].lower() == m.group(1).strip().lower()
     return None
 
 
