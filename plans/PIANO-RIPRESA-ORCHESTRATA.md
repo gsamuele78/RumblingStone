@@ -967,7 +967,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (oggi ~40% e fermo dal 13/11).
   - Criteri:
     - [x] il piano dichiara cosa resta, con le misure del 2026-12-21 · `grep -q "Cosa resta il 2026-12-21" plans/PIANO-STANDARD-STAMPA.md`
-    - [ ] Jfs risponde alle card aperte (D2/I1/I5, V3; ADR-0133 accettata il 2026-12-22) e il piano le recepisce · non verificabile: dipende da una risposta non scritta
+    - [x] le tre scelte aperte sono recepite: ADR-0133 da Jfs, D2/I1/I5 e V3 dal coordinatore (2026-12-22, reversibile) · `grep -q "Non perseguiti (scelta del coordinatore" plans/PIANO-STANDARD-STAMPA.md`
     - [ ] le 46 misure del volume sotto soglia hanno un nodo con `autore-prosa-gioco` · non verificabile: il nodo non esiste ancora
   - Nodo proposto (numero da assegnare al coordinatore): «Portare lo standard del volume sotto soglia sui 12 booklet», Resp `autore-prosa-gioco` con la skill di stile (introduzioni S1, descrizioni vicine alle mappe S3, appendici di regione S4), poi `impaginatore` e `lettore-a-freddo`; prima i 2 booklet della serata Notte e Alba (S1 e S3), poi gli altri. Misura: `python3 scripts/misura_distanza_pagine.py --volume --tutti --check` da 46 a 0; prosa passata dal voto cieco (ADR-0093). Sblocca VOL-5.
 

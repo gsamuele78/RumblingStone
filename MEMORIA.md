@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-21 | STANDARD-STAMPA | R-056: il piano si riconcilia con il lavoro fatto dal 13/11 (ADR-0145, ADR-0184… | 🟡 Il piano non è ✅: restano le 46 misure (prosa di gioco e appendici, nodo a parte) e due scelte di Jfs (D2/I1/I5, V3); ADR-0133 accettata il 2026-12-22 dopo u… |
+| 2026-12-21 | STANDARD-STAMPA | R-056: il piano si riconcilia con il lavoro fatto dal 13/11 (ADR-0145, ADR-0184… | 🟡 Il piano non è ✅: restano le 46 misure (prosa di gioco e appendici, nodo a parte); ADR-0133 accettata da Jfs il 2026-12-22 dopo una stampa di prova affiancat… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-299: nodo per lo standard di pipeline di ogni mappa e di ogni immagine, che p… | 🟡 Solo il nodo: parte dopo R-235 e dopo il merge della #943 di R-288, di cui la dipendenza si aggiunge allora. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 16: i 22 domini dell'SRD 3.5 come nomi e numeri, con i nove incante… | 🟢 22 su 22 con riscontro per conto. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-298 lotto 14: guida per estendere il motore a D&D 5.x e Pathfinder 2e e rifer… | 🟡 Guida scritta; la prova con un sistema vero manca. |
