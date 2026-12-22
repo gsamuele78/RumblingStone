@@ -6750,3 +6750,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** pip-audit era rosso su Pillow 13.0.0 (GHSA-rr9w-vmjp-9cg9, CVE-2026-137940: `ImageMath` divide `INT32_MIN` per -1 e il processo muore con SIGFPE, con un TIFF costruito apposta). PyPI non ha una versione successiva e l'avviso non indica nessuna versione corretta; Dependabot non aveva PR aperte su Pillow. Nel repo `ImageMath` non è usato (nessuna occorrenza nei .py fuori da `_vendor`). L'avviso è escluso con `--ignore-vuln` nei tre passi (`ci.yml`, due in `dipendenze.yml`), con il motivo scritto accanto. Difesa in più, su richiesta di Jfs (22/12): ogni `Image.open` di `scripts/` e `converters/` apre solo PNG, JPEG e WEBP (GIF nei due convertitori di pagine di terzi, perché le pagine salvate ne contengono 24); nel repo non c'è nessun TIFF. L'esclusione in pip-audit resta, perché quello guarda la versione del pacchetto e non come la usiamo. `test_formati_immagini.py` fa il censimento con `ast` e rifiuta un TIFF, anche quello a 32 bit con segno del difetto.
 - **Misura:** `pip-audit -r requirements-dev.txt`: 1 vulnerabilità prima; con l'esclusione «No known vulnerabilities found, 1 ignored». Aperture di immagini senza `formats=`: 13 prima, 0 dopo; il test fallisce sul codice di main e passa sul nuovo.
 - **Questioni aperte:** da rivedere entro il 2027-01-22 o appena esce un Pillow corretto; l'esclusione va tolta allora.
+
+### MS-0550 · 2026-12-22 · R-307, skills-ref accanto a validate_skills.py
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-307
+- **Temi:** skills-ref agent-skills validatore frontmatter validate_skills confronto unstable
+- **Origine:** richiesta di Jfs del 21/12 (sostituire le soluzioni custom con standard della community).
+- **Testo:** `plans/esperimenti/standard-vs-custom-2026-12-21/confronto_skills_ref.py` fa girare `skills-ref` 0.1.1 sulle skill del repo e su sonde del frontmatter, accanto a `check_skills` di `validate_skills.py`, e scrive `skills-ref.md`. La colonna «Specifica» di quel rapporto è un giudizio scritto a mano, sonda per sonda.
+- **Decisioni:** canale unstable, quindi `skills-ref` non entra nei requirements e lo script si lancia a mano; un passo di `ci.yml` fa girare i test senza la libreria, con un riferimento finto.
+- **Misura:** 18 skill, 0 bocciate da entrambi; 31 sonde, 13 esiti diversi; 13 test con la libreria, 11 passati e 2 saltati senza. Revisione dell'agente `sviluppatore`: 2 rossi (riga di changelog mancante; rapporto che affermava più della misura), corretti.
+- **Questioni aperte:** Jfs deve leggere il rapporto (misura del nodo) e decidere se portare in `validate_skills.py` i vincoli della specifica sul nome e su `compatibility`; R-307 resta `[ ]`.

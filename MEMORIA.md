@@ -94,15 +94,15 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-237: `dm.py api`, l'API REST locale a libreria standard (127.0.0.1, token, so… | 🟡 23 test; api_rotte.py 307 righe su 400; carico 20 rps × 10 s, mediana 1,1 ms e 31–40 ms, 0 errori; limiti dichiarati: un filo per connessione, nessun HTTPS,… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-318: la guida per accendere, scrivere e provare un plugin in locale con i lim… | 🟡 lettura a freddo fatta da un agente che ha seguito solo la guida (accensione, plugin nuovo, doctor, errore provocato); non è un DM umano; la guida percorre… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-316: una suite di contratto per ogni plugin di `integrazioni.toml` (più l'ese… | 🟡 9 test, tre plugin rotti rilevati e uno nuovo che entra da solo; limiti dichiarati: la scrittura si guarda solo nella cartella del plugin e nei file di primo… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-307 (unstable, resta aperto): `skills-ref` 0.1.1, il validatore di riferiment… | Sulle 18 skill nessuno dei due validatori boccia; su 31 sonde del frontmatter gli esiti differiscono in 13. La libreria non entra nei requirements: un passo nu… |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-305: `con_drain` in `mcp_server_sdk.py` tiene aperta la lettura, alla fine di… | 🟢 Prova eseguita. 🟡 Parziale: provato sul caso della pipe chiusa subito; resta un adattamento nostro finché l'SDK non corregge. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-319, seguito: il lettore conosce un passo di taglia in su da Medium a Colossa… | 🟢 Prova eseguita, 80 test passano (4 nuovi in `TestAvanzataDiUnaTaglia`). Due passi o più e un passo in giù restano non verificabili. |
 | 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-321: i limiti trovati nei lotti di R-320 scritti dove si leggono.… | MS-0538 (provvisoria) |
-| 2026-12-21 | PIANO-RIPRESA-ORCHESTRATA | R-303: un solo helper per GitHub, `dmcore/gh.py` (`api`, `api_args`, `esegui`;… | 🟢 Prova eseguita: i test dei nove script passano. 🟡 Parziale: `release_notes.py` (`gh release`) e la fonte skypilot di `gpu_orchestra.py` restano fuori. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 549 voci, l'ultima MS-0549 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 550 voci, l'ultima MS-0550 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
