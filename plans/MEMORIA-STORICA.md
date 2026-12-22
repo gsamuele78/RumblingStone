@@ -6858,3 +6858,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 31 sonde, non validi accettati / validi rifiutati: prima 15/0; regole a mano 0/0; `skills-ref` 0.1.1 5/1; `skill-validator` v1.8.0 (Frontmatter) 3/0; solo schema 1/0; `skills-ref` e schema 0/1; `skill-validator` e schema 0/0; la scelta 0/0, dove delle 22 non valide 7 danno errore (già bloccate da `main`) e 15 solo avviso. Esiti diversi da `skills-ref` da 13 a 8. 18 skill a 0 errori e 0 avvisi; `skill-validator` vi trova 46 errori, tutti Structure. Il revisore, fuori dalle 31 sonde, ha trovato 2 rossi (delimitatori `---` cercati come sottostringa, chiavi non testuali in `metadata`), corretti.
 - **Questioni aperte:** promozione di `jsonschema` non prima del 2027-01-04 (14 giorni e 10 run su `main`, zero falsi allarmi non spiegati, nessuna misura peggiorata, ok del DM); poi la verifica diventa bloccante e il blocco doppio su `description` si toglie. Scarto da ADR-0099 non cambiato: `tools_manifest.py --check` è già bloccante e dipende da `jsonschema`. La copia è fissata in `skill_frontmatter.fonte.json` (commit ab149fa9, 2026-03-18, Apache-2.0); un cambio a monte si vede solo lanciando `validate_skills.py --controlla-fonte` (non in CI). Il test legge le `SONDE` da `plans/esperimenti/`. Jfs deve leggere il rapporto `skills-ref.md` e ADR-0195; R-307 resta `[ ]`.
 - **Terzo giro:** un revisore separato sulle ultime modifiche ha trovato 4 rossi (intero enorme dentro `jsonschema`, surrogato isolato nella stampa, `jsonschema` o schema rotto, `AGENTS.md` illeggibile), tutti corretti e riverificati; restano gialli presenti anche su main (intero enorme in `name`, link di 5000 caratteri, `evals/` senza permessi).
+
+### MS-0558 · 2026-12-22 · R-322, schede non verificabili: lotto 1
+
+- **Data:** 2026-12-22
+- **PR:** #1050
+- **ADR:** —
+- **Nodo:** R-322
+- **Temi:** verifica_scheda non verificabili dado naturale scudo taglia
+- **Origine:** Jfs, 22/12: le schede non verificabili non scendono a zero.
+- **Testo:** elenco per causa delle 86 righe (24 dadi naturali, 5 armi fuori tabella, 32 GS, 11 talenti, 14 altre); `verifica_scheda` scala il dado naturale lungo la catena 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 3d6, 4d6, 6d6 anche in giù; la scala delle armi dava 2d6 → 1d10 per i naturali, sbagliato.
+- **Decisioni:** Jfs: base Guardia Myconid per la Guardia scelta; senza fonte legale (githyanki, orog, loxo, abishai azzurro) opzione A, accettate con motivo.
+- **Misura:** 86 → 80 non verificabili, violazioni 0 su 129 schede. La Guardia scelta Myconid è Grande, 12 DV, GS 7 calcolato (card di Jfs del 22/12), base «Monster Manual II, Myconid Guard».
+- **Questioni aperte:** rocce dei giganti senza fonte raggiungibile; `loxo-warrior3` dichiara «MM II» e ha 3 DV razziali contro i 5 di dndtools: riconoscere quella forma apre una violazione, da decidere nel lotto 3.
