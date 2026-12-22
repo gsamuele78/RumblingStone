@@ -328,7 +328,7 @@ class TestCioCheEsceDallaColonna(unittest.TestCase):
         tema = (REPO / "scripts" / "typst" / "tema-rumblingstone.typ").read_text(encoding="utf-8")
         tabella = tema.split("#let tabella(", 1)[1].split("\n}\n", 1)[0]
         self.assertIn("pagina: false", tabella)
-        self.assertIn("if pagina or larga == false { corpo }", tabella)
+        self.assertIn("if pagina or larga == false { in-colonna }", tabella)
         self.assertIn("page.columns < 2", tabella)
 
 
