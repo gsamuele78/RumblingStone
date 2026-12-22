@@ -6739,8 +6739,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura contro gli script (21/12, OpenCV 5.1.0.95):** colore, muri, contrasto e strati del comando danno gli stessi byte degli script dell'esperimento sulle pitture v5 e v3 del 19/12 (differenza massima 0). Le misure storiche dello standard (saturazione 0,353, valore 0,532, RMS 0,250, colori 90, bordi 0,2567, Otsu 0,204) escono uguali sull'immagine con gli strati ritagliata di 54 px per lato; `misure` su `3-contrasto.png` dà 0,354, 0,542, 0,230, 94, 0,2354, 0,212 (gli script originali, sulla stessa immagine, danno lo stesso 0,212). La differenza segnalata dall'integratore viene quindi dall'immagine misurata, non dalla versione di OpenCV. Gate sugli oggetti della composita: AUC 0,849 richiamo 0,62 su `3-contrasto.png`, 0,865 e 0,71 sul ritaglio con gli strati, controllo negativo bocciato (0,502); sulle pitture pure era 0,92-0,998.
 - **Fatti da non perdere:** il prompt della v3 era di 109 token e ne venivano letti 77 (il nome dell'editore non è mai arrivato al modello); la v4, con ControlNet originale e prompt pulito, è identica alla v3 pixel per pixel; la v5 prende il ControlNet originale dal dataset privato, la v3 il mirror di terzi.
 - **Aperte dopo il 21/12:** OpenCV è in canale testing e serve l'ok del DM sulla PR #943; il comando non ritaglia gli strati per la misura (si fa a mano, vedi la guida); la v3 dello standard porta ancora il nome dell'editore nel prompt e il mirror di terzi, e la v4 darebbe le stesse immagini (da decidere con Jfs); una sola mappa e un solo seme; il gate d'uscita sulle licenze non è passato per nessuna immagine.
+### MS-0549 · 2026-12-22 · R-128, pip-audit esclude il CVE di Pillow senza versione corretta
 
-### MS-0549 · 2026-12-22 · R-274: lo stato di scena e il suo verificatore
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-128
+- **Temi:** pip-audit pillow cve ignore-vuln scadenza dipendenze
+- **Origine:** Jfs, 22/12, sì sulla card del coordinatore: «si procedi come consigliato».
+- **Testo:** pip-audit era rosso su Pillow 13.0.0 (GHSA-rr9w-vmjp-9cg9, CVE-2026-137940: `ImageMath` divide `INT32_MIN` per -1 e il processo muore con SIGFPE, con un TIFF costruito apposta). PyPI non ha una versione successiva e l'avviso non indica nessuna versione corretta; Dependabot non aveva PR aperte su Pillow. Nel repo `ImageMath` non è usato (nessuna occorrenza nei .py fuori da `_vendor`). L'avviso è escluso con `--ignore-vuln` nei tre passi (`ci.yml`, due in `dipendenze.yml`), con il motivo scritto accanto. Difesa in più, su richiesta di Jfs (22/12): ogni `Image.open` di `scripts/` e `converters/` apre solo PNG, JPEG e WEBP (GIF nei due convertitori di pagine di terzi, perché le pagine salvate ne contengono 24); nel repo non c'è nessun TIFF. L'esclusione in pip-audit resta, perché quello guarda la versione del pacchetto e non come la usiamo. `test_formati_immagini.py` fa il censimento con `ast` e rifiuta un TIFF, anche quello a 32 bit con segno del difetto.
+- **Misura:** `pip-audit -r requirements-dev.txt`: 1 vulnerabilità prima; con l'esclusione «No known vulnerabilities found, 1 ignored». Aperture di immagini senza `formats=`: 13 prima, 0 dopo; il test fallisce sul codice di main e passa sul nuovo.
+- **Questioni aperte:** da rivedere entro il 2027-01-22 o appena esce un Pillow corretto; l'esclusione va tolta allora.
+
+
+### MS-0550 · 2026-12-22 · R-274: lo stato di scena e il suo verificatore
 
 - **Data:** 2026-12-22
 - **PR:** —
