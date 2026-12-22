@@ -410,7 +410,7 @@ Vista from below rende fortezza appear **INESPUGNABILE**. Attaccanti devono:
 
 **Modificatori Tattici Vista:**
 - Attaccanti base mura: -2 att vs difensori (guardano alto)
-- Difensori merlature: +7 AC vs attacchi dal basso (+4 copertura 3/4, +2 elevazione, +1 manovrabilità)
+- Difensori merlature: +7 AC vs attacchi dal basso (+4 copertura, +2 elevazione, +1 manovrabilità)
 - Baliste torrioni: +4 att vs bersagli pendio (elevazione superiore)
 
 ---

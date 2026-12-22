@@ -214,6 +214,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 17 ; BX57 ; Riserva del cortile esterno: 2 unità di balestrieri e 1 di veterani; il DM la manda dove si apre la breccia (GS 3-4)
 @path Ritirata progressiva (cortile esterno → scala ovest della scarpa → Porta Interna → cortile interno → statua e tunnel) ; BH54 AM48 AM44 BH44 BH42 BH31 BG25 BG22 BG21 ; #2c8c3c
 @path Approccio Mano Rossa (da SUD) ; BH80 BH75 ; #d62828
+@zone AT70-AV72 ; Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena
+@zone BU70-BW72 ; Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena
 @zone AB72-AB72 ; Scala a chiocciola interna della Torre Ovest: da +80 a +100 m, 36 m di gradini, 6 round in discesa (3 col doppio movimento), 12 in salita
 @zone CO72-CO72 ; Scala a chiocciola interna della Torre Est: da +80 a +100 m, 36 m di gradini, 6 round in discesa (3 col doppio movimento), 12 in salita
 @zone AE44-AE54 ; Rampa della cinta ovest: da +80 a +92 m, rampa di 16,5 m
@@ -395,7 +397,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 - Dal Cancello (BH73) a Borin (BH54): **28,5 m (19 quadretti)**
 
 **Cortile Esterno → Porta Interna:**
-- Da Borin (BH54) alla Porta Interna (BH42): 18 m in pianta, ma la porta è 20 m più in alto: si va per la scala ovest (AM44) o la est (CD44), **circa 60 m di cammino, 30 dei quali in salita a metà velocità**
+- Da Borin (BH54) alla Porta Interna (BH42): 18 m in pianta, ma la porta è 20 m più in alto: si va per la scala ovest (AM44) o la est (CD44), **circa 60 m di cammino, 30 dei quali in salita a metà velocità (gradini rotti dall'assedio, terreno difficile)**
 
 **Porta Interna → Statua e tunnel:**
 - Dalla Porta Interna (BH41) alla statua (BH23): **27 m (18 quadretti)**
@@ -444,7 +446,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | Elevazione torri | Torre Ovest AA-AF, Torre Est CK-CP, +20 m | copertura totale per gli occupanti da attacchi dal basso; baliste con incremento di gittata 36 m (SRD: 120 piedi) |
 | Bastioni sud G1/G2 | AW-BF e BK-BT, righe 66-73 | piattaforme 15 m sopra il cortile esterno ai lati del cancello; 40 nani + 2 baliste ciascuno |
 | Camminamento della cinta | dietro la merlatura 🧱, largo 4,5 m, +12 m | tre difensori affiancati; scale 🪜 ai piedi delle torri e dei bastioni, e in mezzo ai tratti: ovest AD26 e AE44, est CM26 e CL44, sud AR69, BY69 e sui bastioni BA66, BP66, più le torri AG68 e CJ68. Dieci salite contate sulla griglia 2A: ogni tratto del camminamento ne ha una |
-| Porta interna in cima alla scarpa | BG-BJ, righe 41-42; scale AM-BF e BK-CD righe 43-44 | 20 m sopra il cortile esterno, 6 m larga, 90 pf: chi sfonda il cancello deve salire le scale (metà velocità, 3 m di larghezza) sotto il tiro del muro: ultimo chokepoint prima del cortile interno |
+| Porta interna in cima alla scarpa | BG-BJ, righe 41-42; scale AM-BF e BK-CD righe 43-44 | 20 m sopra il cortile esterno, 6 m larga, 90 pf: chi sfonda il cancello deve salire le scale (gradini rotti dall'assedio: metà velocità; 3 m di larghezza) sotto il tiro del muro: ultimo chokepoint prima del cortile interno |
 | Riserva | BS-CB, righe 56-57 | 30 nani (2 unità di balestrieri, 1 di veterani): il DM la manda dove si apre la breccia |
 | Montagna a nord | righe 01-20, tutte le colonne | roccia viva; l'unico ingresso è il portale dell'atrio (BJ-BM21) |
 | Tunnel di fuga | ❔ BG21, nel muro, a ovest della statua | una fila sola; scende al Cuore della Montagna (L3) |
@@ -761,9 +763,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 15 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫
 16 🟫 🟫 🟫 🔵 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔳 🔳 🔳 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫
 17 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🟫 🟫 🟫 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🟫 🪜 🪜 🪜 🪜 🟫 🟫 🟫
-18 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
-19 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
-20 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🎯 🔳 🔳 🎯 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🎯 🔳 🔳 🎯 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜
+18 ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜
+19 ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔵 🔵 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜
+20 ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 🪜 🔳 🎯 🔳 🔳 🎯 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🔳 🎯 🔳 🔳 🎯 🔳 🪜 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜
 21 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱
 22 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🪵 🪵 🪵 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
 23 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟣 🟣 🟣 🪵 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦 🟦
@@ -789,6 +791,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 10 ; AF26 ; Orchi sulla riva del fossato
 @path Picchiata di Fauci (60→30 m di quota, round prec.), da sud ; AI26 T24 ; #1d6fd8
 @path Evacuazione: scala di G1, poi il cortile esterno fino alla Porta Interna (45 m a nord) ; T19 N17 M14 M1 ; #2c8c3c
+@zone F18-H20 ; Gradini dal camminamento (+92) al bastione G1: 3 m di dislivello, scala graduale, velocità piena
+@zone AG18-AI20 ; Gradini dal camminamento (+92) al bastione G2: 3 m di dislivello, scala graduale, velocità piena
 @zone E15-H17 ; Rampa piegata della cinta sud, ovest: da +80 a +92 m, rampa di 16,5 m
 @zone AH15-AK17 ; Rampa piegata della cinta sud, est: da +80 a +92 m, rampa di 16,5 m
 @zone I14-R21 ; Bastione G1 (Porta Ovest), 15 m sul cortile esterno: 15 × 12 m
@@ -820,7 +824,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | Bastioni G1, G2, 15 m sul cortile esterno | I-R e W-AF, righe 14-21 (15 × 12 m ciascuno) | caduta 15 m = 5d6 (SRD, 1d6 ogni 3 m); nessun riparo dal soffio dall'alto |
 | Piattaforma sopra il cancello, 15 m sul cortile esterno (615 m s.l.m.) | S-V, righe 18-20 | il cancello è sotto, già sfondato; qui stanno il Re e la guardia: il Re ci è salito al corno del drago per tenere i nani ai posti (MAPPA 2A, posizioni del Giorno 3) |
 | Camminamento della cinta +12 m | A-H e AG-AN, righe 18-20 (largo 4,5 m) | collega i bastioni alle torri, fuori mappa |
-| Merlature 🧱 | riga 21 | copertura 3/4 SOLO vs attacchi dal basso — inutili contro il cono |
+| Merlature 🧱 | riga 21 | copertura (+4 CA, +2 ai TS su Riflessi) SOLO vs attacchi dal basso — inutili contro il cono |
 | Cono del soffio | 18 m, M-AB righe 11-22 in pianta (vertice fra T e U sul bordo nord del drago) | disegnato dalla riga «@zone Cono del soffio»; vedi meccanica sopra |
 | Scale 🪜 | M14 e AB14 (bastioni), E15-H17 e AH15-AK17 (camminamento) | dai bastioni al cortile esterno (−15 m) in 1 round; dal camminamento (−12 m) per le rampe piegate E15-H17 e AH15-AK17, 16,5 m: 3 round (2 col doppio movimento) |
 | Fossato 🟦 e relitto del ponte 🪵 | righe 22-25; relitto S-V | Fauci (Enorme, 3 × 3 q, S-U 23-25) si libra 15 m sopra il fossato |

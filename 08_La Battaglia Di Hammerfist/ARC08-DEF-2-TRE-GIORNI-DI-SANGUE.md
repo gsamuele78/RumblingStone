@@ -869,8 +869,8 @@ che tira d20 + 10, e i balestrieri hanno +1 al rosso e al bianco.
 I box sono nelle **Scene 4 e 6**. Il cortile esterno è 90 × 40,5 m a +80;
 la riserva aspetta in BS-CB 56-57. A nord la scarpa di 20 m, con le due
 scale di 30 m larghe 3 m, sale alla Porta Interna (90 pf) e al cortile
-interno a +100. Chi sfonda il cancello deve salire le scale sotto il tiro
-del muro.
+interno a +100. L'assedio ha rotto i gradini (terreno difficile: metà
+velocità, niente corsa): chi sfonda il cancello li sale sotto il tiro del muro.
 
 ### ZONA 5 — Il cortile interno e la statua del Re Antenato
 
