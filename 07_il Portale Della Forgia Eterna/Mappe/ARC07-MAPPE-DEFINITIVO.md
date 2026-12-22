@@ -684,7 +684,7 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 04    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🗼🔔🔳🔳🔳🔳   camminamento +10,5 m (righe 03-04) · O-P porta alla montagna · S torre nord, T campane
 05    🔳⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫⬜🔳🔳   B-E fucina originale (C-D forgia) · L-M la statua del re
 06    🔳⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🪜🔳🔳   macerie: copertura +4 CA
-07    🔳🔳⬜⚒🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D l'incudine del rito (Scena 12)
+07    🔳🔳🟫⚒🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D l'incudine del rito (Scena 12)
 08    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🪜🔳🔳   T il pozzo: sotto c'è la cisterna
 09    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   impronta del drago, 4,5 m
 10    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D e U le gru, con le corde; C e V le scale
@@ -693,7 +693,7 @@ COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 13    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
 14    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
 15    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🔳🔳
-16    🔳🔳🪜🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🔵🟫🔳🔳   i 4 PG
+16    🔳🔳⬜🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🔵🟫🔳🔳   i 4 PG
 17    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔵⬜🔳🔳🔳🔳🔳🔳🔳🔳⬜⬜🔳   Re Thorek I, alle spalle dei PG
 18    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
 ════════════════════════════════════════════════════════════════════════
@@ -702,7 +702,7 @@ d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
 principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
 🔳 camminamento sul colmo delle mura (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
-dal cortile al camminamento (pianerottoli in C07 e V05) · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
+dal cortile al camminamento (pianerottoli in C16 e V05) · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
 @nome 🔳 ; Camminamento sulle mura, +10,5 m
@@ -742,8 +742,10 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
   (dove il drago Enorme si posa se scende).
 - **Spazio utile**: fra le due scale (colonne D-U, righe 05-16) restano 27 m
   × 18 m, meno fucina, statua e pozzo.
-- **Le due scale**: C08-C16 (pianerottolo in C07) e V06-V14 (pianerottolo in
-  V05), 9 quadretti ciascuna, 13,5 m di rampa per 10,5 m di dislivello. Sono
+- **Le due scale**, non simmetriche: a ovest C08-C15 (8 quadretti, 12 m di
+  rampa), che sale a sud dal piede in C08, lontano dalla porta, al pianerottolo
+  in C16 accanto al colmo; a est V06-V14 (9 quadretti, 13,5 m), che sale a nord
+  fino al pianerottolo in V05. Il dislivello è di 10,5 m per tutte e due,
   sotto i 45°: salirle non costa movimento in più (SRD), e chi attacca in
   mischia un nemico più in basso ha +1. Con velocità 6 m tutta la scala chiede
   tre azioni di movimento, due round.
