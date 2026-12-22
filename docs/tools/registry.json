@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 193,
+  "tool_count": 194,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -3119,6 +3119,103 @@
       "tests": [],
       "docs": [
         "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "verifica_mappe",
+      "path": "scripts/verifica_mappe.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/verifica_mappe.py [FILE ...] [--json OUT]",
+      "summary": "La verifica standard delle mappe, un comando solo sopra collaudo_mappe, qualita_mappe e sovrapposizione_372_1372, sul corpus del collaudo senza plans/. Bloccano i rilievi E del collaudo, i quattro percorso/* e gli errori di qualita_mappe non derogati; avvisano soltanto M1, M2, M4, gli altri rilievi, la sovrapposizione 372-1372 e le mappe con ridondanza_vie null. In sola lettura.",
+      "use_case": "«Le mappe passano? Che cosa mi ferma e che cosa e' solo un avviso?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_deps": [
+        "tcod",
+        "scipy"
+      ],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "files",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura)."
+        },
+        {
+          "name": "--json",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Scrive il rapporto in JSON (schema map_check/1)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "**/*.md",
+          "kind": "markdown",
+          "required": false,
+          "schema": null
+        },
+        {
+          "path": "scripts/legend.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "plans/sovrapposizione-372-1372.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false
+        },
+        {
+          "path": "<--json>",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "nessun rilievo bloccante",
+        "1": "almeno un rilievo bloccante",
+        "2": "errore d'uso, file illeggibile o con una griglia non letta, file passato a mano senza mappe, dipendenze mancanti, --json non scrivibile"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Stesso input, stesso rapporto al byte."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/verifica_mappe.py --help",
+      "tests": [
+        "scripts/tests/test_verifica_mappe.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md",
+        "plans/adr/ADR-0196-la-verifica-standard-delle-mappe-e-un-comando-solo.md"
       ]
     },
     {

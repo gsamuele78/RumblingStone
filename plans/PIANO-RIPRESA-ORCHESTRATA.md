@@ -2233,6 +2233,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] le due chiavi hanno i loro test, coi casi in cui mancano · `python3 -m pytest -q scripts/tests/test_qualita_mappe_profonde.py`
     - [x] lo standard delle mappe descrive le due chiavi · `grep -n "ridondanza_vie" skills/rumblingstone-mapmaking/references/standard-qualita-mappe.md`
+- [ ] **R-340** La verifica standard delle mappe: un comando solo, `verifica_mappe.py`, che blocca in CI ciò che oggi è a zero e avvisa il resto
+  - Padre: R-265 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-331 · Dal: 2026-12-22 · Fonte: richiesta di Jfs del 22/12 («magari diventa la verifica standard per le mappe?»); ADR-0196 · Budget: 10 · Thread: Verificare il pathfinding nelle mappe · Milestone: v1.6.0
+  - Chiusura: `python3 scripts/verifica_mappe.py` chiama collaudo, qualità e sovrapposizione 372-1372; blocca i rilievi E del collaudo, i quattro `percorso/*` e gli errori di qualità, avvisa il resto, esce 2 quando non ha guardato; la CI lo esegue come passo bloccante e la skill delle mappe lo indica come verifica standard. La promozione di un avviso a blocco resta fuori (ADR-0196, punto 4).
+  - Misura: `python3 scripts/verifica_mappe.py`. Prima: nessun comando unico, qualità e sovrapposizione senza blocco in CI. Dopo: 72 mappe in 1288 file, 0 bloccanti, 107 avvisi.
+  - Criteri:
+    - [x] corpus, blocchi, avvisi ed exit 2 hanno i loro test · `python3 -m pytest -q scripts/tests/test_verifica_mappe.py`
+    - [x] il corpus passa · `python3 scripts/verifica_mappe.py`
+    - [x] la CI lo esegue come passo bloccante · `grep -n "run: python scripts/verifica_mappe.py$" .github/workflows/ci.yml`
+    - [x] la skill delle mappe lo indica come verifica standard · `grep -n "verifica_mappe" skills/rumblingstone-mapmaking/SKILL.md`
+    - [ ] Jfs ha letto ADR-0196 e le soglie di blocco · `non verificabile: la risposta sta nella chat`
+
 - [ ] **R-323** Le righe «non verificabili» che nessuna fonte legale prova (githyanki, orog, loxo, abishai azzurro): si cerca la fonte per ciascuna, e dove non si trova la riga resta non verificabile con il motivo scritto
   - Padre: R-292 · Canale: unstable · Resp: `Jfs`, con il coordinatore che porta la card · Dip: R-319 · Dal: 2026-12-22 · Fonte: audit `/mnt/project-files/audit-regole-pg-dm-2026-12-22/AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §1 e §4; richiesta di Jfs (via coordinatore, 22/12: perché le schede non verificabili non scendono a zero) · Budget: 10 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
   - Chiusura: scelta di Jfs del 22/12 (messaggio nel thread «Fare l'audit completo lato PG e DM»): per ogni riga che la fonte legale non prova (GS di githyanki, orog e loxo; dadi dell'abishai azzurro) si cerca prima una fonte legale in rete e sui siti; per ognuna che non si trova si accetta la riga come non verificabile con il motivo scritto (soluzione A). Restano da trattare allo stesso modo il lato italiano di tre talenti e gli scarti Tempestas, Myconid Sovereign e Maewen se ancora aperti. Il lavoro lo fa il thread delle non verificabili, dentro R-322 e seguenti; questo nodo registra la scelta e il suo esito riga per riga. Senza una fonte il conteggio delle 86 righe non arriva a zero e il piano non finge che ci arrivi: le righe accettate escono dal conto dei limiti con il motivo dichiarato.

@@ -6884,3 +6884,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** nessun voto, avviso o soglia: non c'è un esito di gioco che li giustifichi. Il corridoio di 2 celle è una scelta del repo. Se la prima via non ha celle da vietare la chiave è assente, perché la «seconda» sarebbe la prima.
 - **Misura:** 104 mappe: uscita testuale identica a main, JSON identico salvo le due chiavi, 61 test verdi. Sulle 39 fuori da `plans/` con PG e nemici: seconda via misurata su 17 (mediana 1,14), assente su 4, non misurabile su 18. La revisione (bug-hunter) ha trovato che il divieto attorno alla prima via passava i muri e dava `null` falsi: corretto, il corridoio ora si allarga sul grafo. La mediana 1,00 del prototipo contava quei 18 casi come 1,0.
 - **Questioni aperte:** un playtest o una lettura a freddo sulle mappe senza seconda via; il conto del corpus intero include le mappe generate sotto `plans/esperimenti`.
+
+### MS-0561 · 2026-12-22 · R-340, la verifica standard delle mappe è un comando solo
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0196
+- **Nodo:** R-340
+- **Temi:** mappe collaudo qualita sovrapposizione verifica_mappe ci gate deroga
+- **Origine:** richiesta di Jfs del 22/12: «magari diventa la verifica standard per le mappe?».
+- **Testo:** `scripts/verifica_mappe.py` chiama collaudo, qualità e sovrapposizione 372-1372 sul corpus senza `plans/` e decide che cosa blocca. In CI è un passo bloccante.
+- **Decisioni:** blocca solo ciò che oggi è a zero (rilievi E, quattro `percorso/*`, errori di qualità); un avviso si promuove con 14 giorni, 10 corse su main, zero falsi allarmi non spiegati, e solo se a zero. Exit 2 per un file passato a mano senza mappe e per una riga di griglia non raccolta.
+- **Misura:** 72 mappe in 1288 file, 0 bloccanti, 107 avvisi; senza seconda via M7C, M7-D, M7-E, GSC-1.
+- **Questioni aperte:** ADR proposta; porte chiuse contate aperte, telo 🎪 contato muro, volo non modellato. Il numero MS-0561 è lo stesso preso dalle PR aperte #1047, #1056 e #1057: chi si unisce dopo rinumera.

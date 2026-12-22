@@ -97,6 +97,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(2026-12-22, R-340, ADR-0196 proposta: `verifica_mappe.py` è la verifica standard delle mappe, bloccante in CI; manca la lettura di Jfs, e nessun avviso si promuove prima di 14 giorni e 10 corse su main)_
 - ⬜ _(ADR-0161 accettata il 2026-12-02 (#560 unita); canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
 - ⬜ _(2026-12-05, R-172: specchietto giocatore per i cinque artefatti dei PG e `validate_specchietti.py` in CI con `--richiedi-tutti`; si chiude al merge. I conflitti fra scheda e `state.md` che i fogli hanno fatto emergere sono su card a Jfs)_
 - ⬜ _(2026-12-03, R-155, l'orchestratore dei motori GPU gratuiti, ADR-0167: codice e 42 test sul canale unstable; manca la prova su un servizio vero con un token di Jfs, la misura del tempo GPU e il job pianificato del controllo settimanale)_
