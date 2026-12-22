@@ -277,6 +277,26 @@
    "label": "Torre Est: 9 × 9 m, +20 m, 2 baliste, 10 balestrieri"
   },
   {
+   "type": "⬜",
+   "rect": [
+    40.5,
+    102.0,
+    7.5,
+    6.0
+   ],
+   "label": "Piano di calpestio della Torre Ovest: le baliste e i balestrieri stanno qui"
+  },
+  {
+   "type": "⬜",
+   "rect": [
+    133.5,
+    102.0,
+    7.5,
+    6.0
+   ],
+   "label": "Piano di calpestio della Torre Est: le baliste e i balestrieri stanno qui"
+  },
+  {
    "type": "🎯",
    "at": [
     42.0,
