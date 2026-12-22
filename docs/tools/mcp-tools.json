@@ -1198,7 +1198,7 @@
       "exit_codes": {
         "0": "rapporto prodotto, anche con rilievi",
         "1": "rilievi non dichiarati con --strict",
-        "2": "errore d'uso, dati o master illeggibili"
+        "2": "errore d'uso; dati, master o contratti illeggibili o malformati; --json non scrivibile"
       },
       "deterministic": true
     },

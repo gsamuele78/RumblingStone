@@ -47,6 +47,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 Correzione di un controllo di distribuzione. Il guardiano di distribuzione avrebbe fermato la 1.1.1 verso EarlRagnar78/Rumblingstone: quattro indirizzi e-mail di prova scritti per intero nei test e in un'ADR risultano ai suoi controlli dati personali (misura sull'albero del tag). La 1.1.2 porta i 3 commit di `main` dopo il tag `v1.1.1` (`git rev-list --count v1.1.1..origin/main` al 2026-12-06, testa 4f0b0998) più questa correzione.
 
 ### Corretto
+- `scripts/sovrapposizione_372_1372.py --strict` non dà più verde con una decisione nulla nel file dati: motivo e decisione devono essere testo. Elenchi vuoti, dati o contratti malformati, file non UTF-8 e un `--json` non scrivibile escono 2, e le note dei contratti non contano come presenza (R-266).
 - La classe base Ninja (Complete Adventurer) è nei dati delle classi dei manuali 3.5 (R-212): `verifica_scheda` ne conosce il dado vita, il BAB e il tiro salvezza buono. Ha una sola fonte, srd.dndtools.org.
 - La classe di prestigio Lord of Tides (Sandstorm) è nei dati delle classi dei manuali 3.5 (R-213): dado vita, BAB e tiri salvezza buoni per `verifica_scheda`. Una sola fonte, srd.dndtools.org; i requisiti di ingresso non sono ancora nei dati.
 - `verifica_scheda` e il generatore conoscono 152 incantesimi 3.5 in più (R-214): nome, scuola e livello per classe o dominio, da srd.dndtools.org, a una sola fonte (PCGen non li ha). Nove pagine di manuali del sito rispondono 404 e restano non coperte.
