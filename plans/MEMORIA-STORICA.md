@@ -6923,3 +6923,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il GS 4 del loxo si tiene alzando i livelli di Warrior. Il titolo dichiara la base solo col nome intero: nomi propri e archetipi no. La variante del DM senza base è verde senza verifica della base, ed è un limite dichiarato. Chiude la questione di MS-0558 sul loxo.
 - **Misura:** `verifica_scheda.py --json Bestiario`, rimisurato su `origin/main` e sul ramo: non verificabili 80 → 74 su 129 schede, violazioni 0 e 0. Il controllo a freddo ha trovato un test rosso e il danno della mazza, entrambi corretti.
 - **Questioni aperte:** dal controllo a freddo, gialli: attributi del loxo non derivati dalla base; talenti dello skullcrusher; fonti discordi sullo skullcrusher (Monster Manual III contro Races of Faerûn). Scelte del DM non in questa PR: Guardia scelta, Collezionista, operaio. La base dello skullcrusher ha una fonte sola.
+
+### MS-0563 · 2026-12-20 · R-290, il fregio diventa una linguetta lunga con le parti del capitolo
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0189 ADR-0184
+- **Nodo:** R-290
+- **Temi:** r-290 fregio linguetta nastro booklet typst margine paizo wizards trono-cremisi stirpi
+- **Origine:** nodo R-290 del piano di ripresa; riga del 2026-12-20 in `plans/CHANGELOG.md`; messaggi di Jfs del 19/12 sul fregio.
+- **Testo:** la prima versione di R-290 metteva tre righe ruotate (titolo, capitolo, sottocapitolo) nella linguetta corta di ADR-0184. Jfs ha guardato due libri, *La maledizione del Trono Cremisi* e un manuale di Stirpi, e ha scelto la linguetta lunga a destra e a sinistra: 22,5 pt, 62 % dell'altezza, numero del capitolo in un medaglione, titolo del volume ruotato, un quadratino numerato per sottocapitolo di livello 2 con il corrente in negativo (finestra mobile oltre 12), cinque colori. In basso un nastro nel piede col sottocapitolo e il numero di pagina in un badge sul lato esterno, specchiato. Default `fregio=lunga`; restano `destra`, `entrambe`, `nessuno`.
+- **Decisioni:** si prende la struttura dei due libri e nessuna grafica. Scartate, con il motivo in ADR-0189: le tre righe ruotate, il modo «testata» (titolo e separatore con capitolo e sottocapitolo in testatina, provato e non scelto), il quadrato d'angolo di Paizo senza testo, le sole pagine destre. Margine alto 1,9 cm in A4 (2,1 senza fregio); A5 senza fregio.
+- **Verifica:** volume ARC07: 320 pagine contro 322 di main con `fregio=nessuno` (le tre righe 320 anch'esse); `misura_fregio --base`: testo uguale, 0 righe perse, 0 pagine con qualcosa sotto la linguetta, 2,3 pt dal testo, 5 mm dal bordo, 5 colori; misura rifatta il 20/12 sul tema finale. `pytest` su `test_misura_fregio.py`, `test_booklets.py`, `test_tabella_colonna.py`: 102 passati. `misura_stampa --tutti --check`: esce 0, nessuno dei 22 sopra i tetti (corsa del 20/12 con il tema a linguetta lunga).
+- **Questioni aperte:** i numeri nei quadratini contano le parti del capitolo e non coincidono con i § del testo; i sottotitoli lunghi si accorciano con «…» nel nastro; l'A5 non è misurato; non è misurato se il fregio aiuti a ritrovarsi (voto cieco del DM, R-169); non è contato quanti capitoli superino 12 sottocapitoli.
+- **Trovato nel repo:** `scripts/typst/tema-rumblingstone.typ` · `scripts/misura_fregio.py` · `scripts/misura_stampa.py` · `scripts/tests/test_misura_fregio.py` · `plans/esperimenti/fregio-margine-2026-12-18/MISURE.md`
+- **Solo qui:** le foto di Jfs dei due libri non entrano nel repo; le descrizioni sono quelle che Jfs ha dato nel thread.

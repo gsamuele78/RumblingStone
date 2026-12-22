@@ -266,12 +266,17 @@ I primi da cercare quando «il PDF viene male».
    stessa riga si stampa in un volume e non in un altro; ogni volume ha il suo
    tetto, col perché, in `scripts/apparato-residui.json`, e il bersaglio è zero.
 
-### Il fregio del margine e il carattere (ADR-0184)
+### Il fregio del margine e il carattere (ADR-0184, ADR-0189)
 
-Il tema disegna una linguetta nel margine esterno delle pagine destre (colore
-per capitolo, nome del volume ruotato, numero di capitolo in pillola), come i
-Paizo. Si regola con l'input `fregio=destra|entrambe|nessuno` (default
-`destra`, scelta di Jfs del 18/12). Si misura con
+Il tema disegna una linguetta lunga nel margine esterno, a destra e a sinistra
+(62 % dell'altezza, 22,5 pt, a 5 mm dal bordo): numero del capitolo in un
+medaglione, titolo del volume ruotato, un quadratino numerato per ogni
+sottocapitolo di livello 2 con quello corrente in negativo, colore per
+capitolo. In basso un nastro nel piede col sottocapitolo e il numero di pagina
+in un badge sul lato esterno; la testatina non c'è e il margine alto è 1,9 cm.
+Si regola con l'input `fregio=lunga|destra|entrambe|nessuno` (default `lunga`,
+scelta di Jfs del 19/12); l'A5 non ha il fregio. I quadratini contano le parti
+del capitolo e non coincidono con i § del testo. Si misura con
 `python3 scripts/misura_fregio.py PDF --base MAIN.pdf --check` (5 mm dal
 bordo, contrasto 4,5, niente sotto, corpo uguale a main) e il carattere con
 `python3 scripts/misura_carattere.py PDF --pagine A-B` contro gli AP. Il
