@@ -6688,7 +6688,30 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trappola:** `cattura_uscite_tool.py --scrivi` rimette a posto con `git checkout` i file che un tool «di lettura» tocca e, con modifiche non committate nell'albero, cancellava anche quelle: perse a metà lavoro e rifatte. Ora il comando si rifiuta con l'albero sporco. Lo script era inoltre rotto da R-235 (`KeyError: 'content'`): corretto con `a_mcp`.
 - **Questioni aperte:** 23 candidati nel nucleo con rete o eseguibili; lo spegnimento a caldo dei server avviati; hype_homebrew andrà con le stampe e l'editoria.
 
-### MS-0545 · 2026-12-22 · R-317, lotto 2: il plugin «github»
+### MS-0545 · 2026-12-22 · R-305, la soglia di avvio dell'SDK è un tetto da 1,5 s
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-305
+- **Temi:** sdk mcp avvio soglia tetto misura
+- **Origine:** Jfs, 22/12: «va bene 1.5s max».
+- **Testo:** La soglia di 3 volte il server a mano, fissata prima di misurare, è fallita (16 volte: 0,6 s contro 0,04 s). Dopo la misura è stata sostituita da un tetto assoluto di 1,5 s fino a `initialize`, dichiarato nell'aggiornamento del 22/12 di ADR-0192. Il tetto è del test: il server con SDK si usa appena risponde, senza attese.
+
+### MS-0546 · 2026-12-22 · R-323..R-329, i nodi dell'audit delle regole su PG e DM
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-323, R-324, R-325, R-326, R-327, R-328, R-329
+- **Temi:** audit regole pg dm non verificabili pregen pf1e regole prosa 5e 2014 pf2e deroga creature incontri 3.5 oltre srd
+- **Origine:** audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` del 22/12, §4; Jfs, via coordinatore: derogare PF2e per ora, capire perché le schede non verificabili non scendono a zero.
+- **Testo:** sette nodi sotto R-292, nel posto fisico di R-321. Scelte di Jfs del 22/12: R-323 (le righe che nessuna fonte legale prova: si cerca la fonte per ciascuna e dove manca si accetta la riga con il motivo) e R-326 (la 5e 2014 si aggiunge accanto alla 2024, contro la proposta di lasciarla fuori). Lavoro: R-324 (le sei pregenerate PF1e lette come sei schede), R-325 (regole in prosa PF1e, come il lotto 20 del 3.5), R-327 (creature, incontri, tesoro e PX per 5e e PF2e), R-328 (classi, specie, talenti e incantesimi di 5e e PF2e), R-329 (3.5 oltre l'SRD, per nome).
+- **Decisioni:** il collocatore (`--colloca`, modo base) dà l'ondata D con fiducia 0,68, foglia nuova sotto D; i nodi hanno come padre R-292, come chiesto, e quindi stanno in D. Numeri R-323..R-329 liberi nel piano e non prenotati dalle PR aperte (le otto che portano un nodo R-nnn nel titolo lette sul diff del piano, e i rami remoti: nessun R-32x). R-322 non è creato: è del thread delle non verificabili, e nessun nodo lo cita nelle dipendenze. PF2e si deroga: R-327 e R-328 hanno R-326 e R-317 (o R-321) fra le dipendenze e non partono prima. Milestone: v1.6.0 per R-323..R-325, `continuo` per gli altri quattro, che non bloccano un rilascio. R-323 e R-326 restano `[ ]` e non `[!]`: manca l'id della card, e un `[!]` senza `Card` è un nodo dimenticato.
+- **Misura:** `piano_ripresa.py --check`: integro, 264 punti (257 prima); `verifica_scheda.py` sul file delle pregenerate PF1e: 1 scheda, 0 violazioni, 3 voci non verificabili (la misura di partenza di R-324); `validate_pg.py`: 4 schede coerenti.
+- **Questioni aperte:** l'id della card di R-323, da registrare quando Jfs risponde; i numeri dell'audit sulle 86 righe e sul 3.5 oltre l'SRD non sono rimisurati qui (il secondo ha un giorno di età); la prova al tavolo di `dm.py regola` resta di Jfs (R-297).
+
+### MS-0547 · 2026-12-22 · R-317, lotto 2: il plugin «github»
 
 - **Data:** 2026-12-22
 - **PR:** —
