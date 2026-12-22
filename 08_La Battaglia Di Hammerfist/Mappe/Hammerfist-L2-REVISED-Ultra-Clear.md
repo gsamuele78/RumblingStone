@@ -37,6 +37,7 @@ spazio di manovra, mai la porta o il muro. Le decisioni del DM sono in
 | Bastioni sud G1, G2 | 15 × 12 m (80 q), 15 m sul cortile esterno; 40 nani + 2 baliste ciascuno | AW-BF e BK-BT, righe 66-73 | Y-AC e AF-AJ |
 | Bastioni nord B1, B2 | 12 × 12 m (64 q), terrazza a +120 m (20 m sopra il cortile interno), sporgono 6 m dalla cinta contro la roccia; 30 nani + 1 balista. B2 è la torre di espansione del 1372: la torre nord del 372 è inglobata nel muro nord del nucleo (BO21, campane in BP21) | W-AD e CM-CT, righe 21-28 | — |
 | Cancello principale | luce 6 m, alto 8 m, **200 pf**; androne profondo 4,5 m | BG-BJ riga 73 (androne 70-72) | AD-AE riga 02 |
+| Piattaforma sopra il cancello | 15 m sul cortile esterno (615 m s.l.m.), fra i bastioni G1 e G2: il posto del Re il Giorno 3 | BG-BJ, sopra l'androne | — |
 | Fossato | largo 6 m, profondo 3 m, al piede del muro | W-CT, righe 74-77 | L-AW, righe 03-04 |
 | Ponte levatoio | 6 × 7,5 m, 80 pf: scavalca il fossato e poggia 1,5 m sulla riva | BG-BJ, righe 74-78 | AD-AE, righe 03-04 |
 | Porta Interna (il muro del 372, con la targa) | muro spesso 3 m, alto 10,5 m con camminamento di 3 m in cima (2 quadretti) `[INFERRED — domanda al DM: l'altezza del muro del 372 vale anche per il muro della Porta Interna del 1372, e il parapetto sporge dai 3 m?; base: DM 2026-12-22 sulle mura del 372]`, porta larga 6 m, 90 pf, chiusa fino al round 4 nella H3-1; scale interne 🪜 BE39-BF40 e BK39-BL40 salgono al camminamento; sta in cima alla scarpa di 20 m, soglia a +100 m | muro AE-CL righe 41-42, porta BG-BJ | — |
@@ -390,8 +391,8 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 
 **1. CANCELLO (BG-BJ73):**
 - PF iniziali: 200
-- Danni al giorno: −80, −80, −40 (ariete + bombardamento)
-- Inizio Giorno 3: 40 PF, cede nel primo assalto = **DISTRUTTO**
+- Danni al giorno: −80 il Giorno 1, −80 il Giorno 2, gli ultimi 80 nel primo assalto del Giorno 3 (ariete + bombardamento)
+- Inizio Giorno 3: 80 PF (con le riparazioni di +20 per notte), cede nel primo assalto = **DISTRUTTO**
 - Conseguenza: varco di 6 m, i nemici entrano nel cortile esterno
 
 **2. MURO EST (CM-CP, righe 59-63):**
@@ -451,7 +452,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A — Giorno 1-2, difesa intatta | — | tutte le strutture ai PF iniziali; difensori alle postazioni sopra | difesa piena |
-| B — Cancello distrutto | −80 PF al giorno per ariete e bombardamento (200 → 40 a fine Giorno 2, 0 nel primo assalto del Giorno 3) | Cancello (BG-BJ73) a 0 PF | Giorno 3: varco di 6 m, nemici nel cortile esterno |
+| B — Cancello distrutto | −80 PF al giorno per ariete e bombardamento (200 → 120 a fine Giorno 1 → 140 dopo la notte → 60 a fine Giorno 2 → 80 all'alba del Giorno 3, 0 nel primo assalto) | Cancello (BG-BJ73) a 0 PF | Giorno 3: varco di 6 m, nemici nel cortile esterno |
 | C — Breccia Muro Est | −120 PF da giganti e catapulte (240 → 120, metà Giorno 2) | breccia di 7,5 m nel Muro Est (CM-CP, righe 59-63) | secondo punto d'ingresso; Bastione G2 preso alle spalle |
 | D — Torre Est crollata | −80 PF di bombardamento continuo (160 → 80, metà Giorno 2) | cima della Torre Est collassa | perse 2 baliste e 10 balestrieri; copertura dimezzata |
 | E — Giorno 3, critico | esito combinato di B+C+D | il cortile esterno cade; l'atrio della cittadella (BJ-BM21) cede; Nala apre il tunnel dietro la statua (BG21); Harbek tiene in vita Re Thorek (BH34) | evacuazione verso il Cuore della Montagna (dettagli: `Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA H3-1) |
@@ -651,7 +652,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 
 **FASE 3 — PRESSIONE CONTINUA (round 11-15 + notte):**
 - Di notte l'orda si ritira agli accampamenti della piana, a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m); restano sul pendio solo pattuglie e i giganti, che costruiscono la **rampa di macerie** verso la breccia; gli adepti salgono la strada a bombardare a turni
-- Nani riparano (ingegneri 1d4 PF/round, priorità Cancello); Giorno 2: Grimjaw guida l'assalto alla breccia
+- Nani riparano (+20 pf al cancello per notte); Giorno 2: Grimjaw guida l'assalto alla breccia
 - Il seguito strutturale è nel blocco 🔄 EVOLUZIONE della MAPPA 2A REVISED (stati B/C/D) e nella MAPPA 4 REVISED sotto
 
 ### 🌍 AMBIENTE / ⚔️ TATTICHE / 🔄 EVOLUZIONE (MAPPA 1+3)
@@ -676,7 +677,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 | Cortile Interno — comando | AW-BT, righe 32-39 | 2 un. Guardie Reali (20), veterani scelti | **Re Thorek** (BH34) · **Madre Dana** (BI36) · **Harbek** (BG36) · **5 Cantitrici** (BD-BH32) |
 | Bastione Nord B1 (+120 m) | W-AD, righe 21-28 | 2 un. veterani + 1 un. balestrieri (30) + 1 balista | — |
 | Bastione Nord B2 (+120 m, la torre di espansione del 1372) | CM-CT, righe 21-28 | 2 un. veterani + 1 un. balestrieri (30) + 1 balista | — |
-| Ingegneri da Guerra | cortile interno, AE-AH righe 39-40 e dove serve | 4 unità (40) — riparano 1d4 PF/round | — |
+| Ingegneri da Guerra | cortile interno, AE-AH righe 39-40 e dove serve | 4 unità (40) — riparano il cancello, +20 pf per notte | — |
 
 **Il conto fa 300** (DM, 2026-10-22): 30 unità da 10. Veterani 13 (130, di cui 2 sono le Guardie Reali), balestrieri 8 (80), élite 5 (50), ingegneri 4 (40). Alle postazioni ne stanno 270: le torri 10 ciascuna, i bastioni sud 40, i nord 30, l'élite 50, le Guardie 20, gli ingegneri 40. I 30 che non hanno posto sono la **riserva** nel cortile esterno: il DM la manda dove si apre la breccia, e lì si combatte con quei 30 in più.
 
@@ -690,8 +691,8 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 
 | Pannello (guida) | Stato 2A | Coordinate sulla griglia 2A | Effetto |
 |---|---|---|---|
-| A — Fine Giorno 1 (70% integrità) | A→B in corso | Mura Est crepe (−30 PF); Cancello −80 PF, a 120 (BG-BJ73); Torre Est −20 PF; Ponte −25 PF | crepe visibili, riparazioni notturne possibili (1d4 PF/round) |
-| B — Metà Giorno 2 (40%) | C + D | **BRECCIA di 7,5 m** nel Muro Est (CM-CP, righe 59-63) con rampa di macerie; Cancello a 40 PF; cima della Torre Est crollata; ponte levatoio crollato nel fossato | 2° punto d'ingresso; G2 preso alle spalle; −2 baliste |
+| A — Fine Giorno 1 (70% integrità) | A→B in corso | Mura Est crepe (−30 PF); Cancello −80 PF, a 120 (BG-BJ73); Torre Est −20 PF; Ponte −25 PF | crepe visibili, riparazioni notturne (+20 pf al cancello) |
+| B — Metà Giorno 2 (40%) | C + D | **BRECCIA di 7,5 m** nel Muro Est (CM-CP, righe 59-63) con rampa di macerie; Cancello a 100 PF; cima della Torre Est crollata; ponte levatoio crollato nel fossato | 2° punto d'ingresso; G2 preso alle spalle; −2 baliste |
 | C — Inizio Giorno 3 (10%) | B pieno + overrun | Cancello DISTRUTTO (0 PF); breccia allargata a 15 m (CM-CP, righe 55-64); Cortile Esterno invaso; Porta Interna ultimo chokepoint; cade l'atrio della cittadella | trigger ritirata → MAPPA 2B-CORRETTA e poi H3-1 |
 
 ---

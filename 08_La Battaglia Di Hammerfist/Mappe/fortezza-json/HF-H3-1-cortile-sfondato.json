@@ -629,6 +629,42 @@
     97.5,
     39.0
    ]
+  },
+  {
+   "type": "🎯",
+   "at": [
+    1.5,
+    13.5
+   ],
+   "label": "Balista del Bastione Nord B1 (come nella 2A)"
+  },
+  {
+   "type": "🎯",
+   "at": [
+    105.0,
+    13.5
+   ],
+   "label": "Balista del Bastione Nord B2 (come nella 2A)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    0.0,
+    27.0,
+    3.0,
+    15.0
+   ],
+   "label": "Cengia ovest: roccia del fianco, come nella 2A (cengia ovest)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    105.0,
+    27.0,
+    3.0,
+    15.0
+   ],
+   "label": "Cengia est: roccia del fianco, come nella 2A (cengia est)"
   }
  ],
  "hazards": [
@@ -761,10 +797,10 @@
    "token": "🔴",
    "area": {
     "rect": [
-     9.0,
-     40.5,
-     12.0,
-     13.5
+     10.5,
+     42.0,
+     16.5,
+     3.0
     ]
    },
    "quantity": 22
@@ -775,10 +811,10 @@
    "token": "🔴",
    "area": {
     "rect": [
-     87.0,
-     40.5,
-     12.0,
-     13.5
+     82.5,
+     42.0,
+     16.5,
+     3.0
     ]
    },
    "quantity": 22
@@ -813,28 +849,28 @@
   },
   {
    "faction": "Mano Rossa",
-   "name": "Coda OVEST, ~60 nel cortile esterno: sale dietro la colonna ed entra dalla Porta Interna dopo il round 4 (GS 1/2)",
+   "name": "Coda OVEST, ~60 nel cortile esterno, dietro la testa (GS 1/2)",
    "token": "🔴",
    "area": {
     "rect": [
      21.0,
-     42.0,
-     30.0,
-     12.0
+     45.0,
+     15.0,
+     9.0
     ]
    },
    "quantity": 60
   },
   {
    "faction": "Mano Rossa",
-   "name": "Coda EST, ~60 nel cortile esterno: sale dietro la colonna ed entra dalla Porta Interna dopo il round 4 (GS 1/2)",
+   "name": "Coda EST, ~60 nel cortile esterno, dietro la testa (GS 1/2)",
    "token": "🔴",
    "area": {
     "rect": [
-     57.0,
-     42.0,
-     30.0,
-     12.0
+     73.5,
+     45.0,
+     15.0,
+     9.0
     ]
    },
    "quantity": 60
