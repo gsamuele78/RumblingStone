@@ -6845,12 +6845,12 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** contro il drago senza il corredo (CA 32) si colpiva con 16 o più (25%), ora solo col 20 naturale (5%); contro CA 40 e 36 era già solo col 20.
 - **Questioni aperte:** con 10 baliste a 4 serventi servono tutti i 40 ingegneri; il libretto della battaglia resta a una balista per torre; non è deciso se i mastri artiglieri stanno dentro i 300 nani; il talento Tiro Lontano del mastro artigliere toglierebbe il −2 a 45 m, ma la card P16 lo fissa; anche la #975 tocca `ARC08-DEF-2`.
 
-### MS-0557 · 2026-12-22 · R-334, ridondanza delle vie e controllo d'area nelle metriche profonde
+### MS-0557 · 2026-12-22 · R-337, ridondanza delle vie e controllo d'area nelle metriche profonde
 
 - **Data:** 2026-12-22
 - **PR:** #1054
 - **ADR:** —
-- **Nodo:** R-334
+- **Nodo:** R-337
 - **Temi:** mappe level design jaquays liapis seconda via controllo d'area qualita_mappe profonde
 - **Origine:** richiesta di Jfs del 22/12 di usare le prassi della community se migliorano; confronto in /mnt/project-files/pathfinding-mappe-2026-12-22/LEVEL-DESIGN-COMMUNITY.md.
 - **Testo:** `qualita_mappe.py --json --profonde` scrive per le tattiche `ridondanza_vie` (costo della seconda via diviso la prima, `null` se non esiste) e `controllo_pg` (quota delle celle raggiunte più vicine ai PG). Lo standard delle mappe dice quando le chiavi mancano.
