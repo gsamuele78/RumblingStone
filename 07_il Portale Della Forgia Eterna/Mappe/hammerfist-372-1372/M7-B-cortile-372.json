@@ -1,0 +1,813 @@
+{
+ "schema_version": "1.0",
+ "title": "M7-B — L'arena del duello: Skullcrusher il Nero (tattica BOSS, ≈372 DR, cortile interno)",
+ "units_in": "squares",
+ "scale_m_per_square": 1.5,
+ "map_size": [
+  24,
+  18
+ ],
+ "base_terrain": "🟫",
+ "north": "N",
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "luogo": "Hammerfist ≈372 DR, il cortile interno e la porta principale",
+ "quota": "620 m s.l.m.",
+ "dislivello": "+100 m; sulla piana dell'orda, a sud",
+ "regions": [
+  {
+   "terrain": "☁️",
+   "rect": [
+    0,
+    0,
+    21,
+    1
+   ]
+  },
+  {
+   "terrain": "☁️",
+   "rect": [
+    22,
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "☁️",
+   "rect": [
+    0,
+    1,
+    24,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    2,
+    14,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    16,
+    2,
+    8,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    3,
+    14,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    17,
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    20,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    1,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    4,
+    4,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    13,
+    4,
+    3,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    5,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    1,
+    5,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    10,
+    5,
+    4,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    5,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    6,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    6,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    6,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    7,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    7,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🟦",
+   "rect": [
+    19,
+    7,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    7,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    8,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    8,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    9,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    9,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    10,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    10,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    11,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    11,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    11,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    12,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    12,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    12,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    13,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    13,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    13,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    14,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    14,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    14,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    15,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    15,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    22,
+    15,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    16,
+    9,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    10,
+    16,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    12,
+    16,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    13,
+    16,
+    8,
+    1
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    21,
+    16,
+    2,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    23,
+    16,
+    1,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    0,
+    17,
+    11,
+    1
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    13,
+    17,
+    9,
+    1
+   ]
+  }
+ ],
+ "structures": [
+  {
+   "type": "⚫",
+   "at": [
+    21,
+    0
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    14,
+    2
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    15,
+    2
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    14,
+    3
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    15,
+    3
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    16,
+    3
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    18,
+    3
+   ]
+  },
+  {
+   "type": "🔔",
+   "at": [
+    19,
+    3
+   ]
+  },
+  {
+   "type": "🏮",
+   "at": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "🏮",
+   "at": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "🗿",
+   "at": [
+    11,
+    4
+   ]
+  },
+  {
+   "type": "🗿",
+   "at": [
+    12,
+    4
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    16,
+    4
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    17,
+    5
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    18,
+    5
+   ]
+  },
+  {
+   "type": "⚒",
+   "at": [
+    2,
+    6
+   ]
+  },
+  {
+   "type": "⚔",
+   "at": [
+    10,
+    8
+   ]
+  },
+  {
+   "type": "⚔",
+   "at": [
+    11,
+    8
+   ]
+  },
+  {
+   "type": "⚔",
+   "at": [
+    12,
+    8
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    2,
+    9
+   ]
+  },
+  {
+   "type": "⚔",
+   "at": [
+    10,
+    9
+   ]
+  },
+  {
+   "type": "⚔",
+   "at": [
+    11,
+    9
+   ]
+  },
+  {
+   "type": "⚔",
+   "at": [
+    12,
+    9
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    21,
+    9
+   ]
+  },
+  {
+   "type": "⚔",
+   "at": [
+    10,
+    10
+   ]
+  },
+  {
+   "type": "⚔",
+   "at": [
+    11,
+    10
+   ]
+  },
+  {
+   "type": "⚔",
+   "at": [
+    12,
+    10
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    4,
+    11
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    5,
+    11
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    17,
+    11
+   ]
+  },
+  {
+   "type": "🪨",
+   "at": [
+    18,
+    11
+   ]
+  },
+  {
+   "type": "🔵",
+   "at": [
+    3,
+    15
+   ]
+  },
+  {
+   "type": "🔵",
+   "at": [
+    6,
+    15
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    9,
+    15
+   ]
+  },
+  {
+   "type": "🔵",
+   "at": [
+    16,
+    15
+   ]
+  },
+  {
+   "type": "🔵",
+   "at": [
+    19,
+    15
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    9,
+    16
+   ]
+  },
+  {
+   "type": "🔵",
+   "at": [
+    11,
+    16
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    11,
+    17
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    12,
+    17
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    22,
+    17
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    23,
+    17
+   ]
+  }
+ ],
+ "notes": [
+  "Canone DM 2026-12-22: cinta alta 10,5 m; camminamento sul colmo largo 3 m = 2 quadretti; rampe di scale (J16-J17 sud, Q04-Q05 nord) per soldati e PG. Varchi a terra: L17 sotto la porta principale, V17 per la postierla W17; fucina B05-B06 interrompe il colmo ovest.",
+  "Passaggio segreto non disegnato: nota DM [INFERRED] accanto alla statua (L-M05), fonte ARC08-DEF-2 r.878 (mai aperto nel 1372), decide il DM."
+ ],
+ "simboli_locali": {
+  "☁️": "zona aerea: serve volo o gittata"
+ }
+}

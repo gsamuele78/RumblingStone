@@ -2560,8 +2560,9 @@ il bivio, ed è **vero** — non una finta scelta con una risposta giusta.
 
 | Scena 6 · EL 10 se arriva la pattuglia | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
-| **Succede** | Dalla postierla alla tenda del generale, al centro del campo, di notte: è la prova di gruppo del viaggio |
 | **Dove** | La postierla · il campo |
+| **Quote** | Postierla a **+100 m** sulla piana, per un pendio ripido. In volo, sopra i **20 m** nessuno li vede. Chi perde il *volare* scende di 18 m a round per 1d6 round, poi cade per il tratto che resta: **1d6 ogni 3 m**, massimo 20d6 (SRD) |
+| **Succede** | Dalla postierla alla tenda del generale, al centro del campo, di notte: è la prova di gruppo del viaggio |
 | **Chi c'è** | L'orda che dorme: cavalieri dei lupi fuori, ronde di orchi, squadroni hobgoblin e vedette goblin dentro. Grask col corno davanti alla tenda. La **pattuglia** di 8 hobgoblin Guerriero 4 (EL 10) solo al terzo fallimento |
 | **Chi vuole cosa** | L'orda dorme e non aspetta nessuno. Grask non lascia il corno; il corridore porta le notizie alla tenda |
 | **Si comincia** | A piedi: cinque blocchi, prova di gruppo; il blocco riesce se riesce almeno metà del gruppo. Invisibili: Muoversi Silenziosamente **CD 20**. Senza: Nascondersi **CD 22**. Le pozioni del re durano 12 minuti: il primo blocco e quasi tutto il secondo, che si tira già a Nascondersi |
@@ -3457,8 +3458,9 @@ Balvar è morto da mille anni comunque vada. Ma:
 
 | Scena 8 · EL 17, 16 senza Balvar | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
-| **Succede** | Lo scontro nella tenda, da quando Zog'tar si alza dal seggio |
 | **Dove** | La tenda |
+| **Quote** | Tenda alta **6 m** al palo centrale e **3 m** ai lati, sulla piana: nessun dislivello. Caduta dal colmo: **2d6** (SRD) |
+| **Succede** | Lo scontro nella tenda, da quando Zog'tar si alza dal seggio |
 | **Chi c'è** | Zog'tar Deatheye: 283 pf, CA 26 (24 in Ira), iniziativa +9, ascia +29/+24/+19 in Ira (3d6+20). Le quattro guardie; il sacerdote dell'orda, che dorme dietro il seggio; Balvar, se non è passato ai PG. **EL 17** con Balvar, 16 senza. Grask è fuori col corno |
 | **Chi vuole cosa** | Zog'tar vuole abbattere chi è entrato, davanti ai suoi. Le guardie lo coprono; Grask non lascia il corno |
 | **Si comincia** | Round di sorpresa per i PG se nessuno li ha visti. Campo pre-allertato o ingresso dalla soglia: niente sorpresa |

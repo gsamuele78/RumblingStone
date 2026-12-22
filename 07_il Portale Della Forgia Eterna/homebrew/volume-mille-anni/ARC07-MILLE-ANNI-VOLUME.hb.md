@@ -935,6 +935,8 @@ il bivio, ed è **vero** — non una finta scelta con una risposta giusta.
 
 **In scena** — Dove: i quartieri ospiti · la cappella · la bottega · le gallerie · la fucina — Chi: Durin · Sorella Brynja · Kettra · Zeth · Gunnvor · il pesatore
 
+**Quote:** quartieri, cappella, bottega, fucina e armeria al livello −1, gallerie di Zeth al −2, fucina grande al −3 (si vede dall'affaccio) · da un livello all'altro si scende per scale · caduta **1d6 ogni 3 m** (SRD)
+
 **Chi si trova qui** *(di notte, mentre la fortezza si prepara all'alba)*
 
 | Ruolo | Chi, e dove |
