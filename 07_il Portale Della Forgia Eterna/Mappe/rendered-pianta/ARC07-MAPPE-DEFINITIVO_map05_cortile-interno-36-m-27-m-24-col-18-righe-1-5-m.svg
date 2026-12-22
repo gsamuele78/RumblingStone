@@ -1049,7 +1049,7 @@
 <use href="#pr_statue" x="380" y="872" width="20" height="20"/>
 <text x="406" y="887" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Statua</text>
 <use href="#pr_door" x="380" y="891" width="20" height="20"/>
-<text x="406" y="906" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Porta / ingresso</text>
+<text x="406" y="906" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">A terra: porta principale, della montagna…</text>
 <rect x="382" y="914" width="16" height="13" fill="#5f97c0" stroke="#2e2316" stroke-width="0.8"/>
 <text x="406" y="925" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Acqua profonda</text>
 <rect x="382" y="933" width="16" height="13" fill="#cfb98d" stroke="#2e2316" stroke-width="0.8"/>

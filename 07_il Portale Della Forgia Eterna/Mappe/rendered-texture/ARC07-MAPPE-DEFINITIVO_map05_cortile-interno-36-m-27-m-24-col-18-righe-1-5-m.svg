@@ -541,7 +541,7 @@
 <use href="#pr_anvil" x="46" y="1154" width="18" height="18"/>
 <text x="73" y="1167" font-size="11" fill="#3b2e1e">⚒ — Incudine e forgia</text>
 <use href="#pr_door" x="46" y="1176" width="18" height="18"/>
-<text x="73" y="1189" font-size="11" fill="#3b2e1e">🚪 — Porta / ingresso</text>
+<text x="73" y="1189" font-size="11" fill="#3b2e1e">🚪 — A terra: porta principale, della montagna, postierla</text>
 <use href="#pr_rocks" x="46" y="1198" width="18" height="18"/>
 <text x="73" y="1211" font-size="11" fill="#3b2e1e">🪨 — Rocce/macerie (copertura +4 CA, terreno difficile)</text>
 <use href="#pr_stairs" x="46" y="1220" width="18" height="18"/>

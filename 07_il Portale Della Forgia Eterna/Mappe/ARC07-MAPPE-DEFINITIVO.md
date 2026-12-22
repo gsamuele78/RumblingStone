@@ -703,11 +703,13 @@ principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
 🔳 camminamento sul colmo delle mura (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
 dal cortile al camminamento (pianerottoli in C16 e V05, a +10,5 m;
-salita con 6 m: ovest 1 round, est 2; con 9 m: 1 round) · 🚪 varco nel camminamento · 🔵 PG e Re Thorek I ·
+salita con 6 m: ovest 1 round, est 2; con 9 m: 1 round) · 🚪 porta principale (L-M18), postierla
+(W18) e porta della montagna (O-P04), tutte a livello del cortile · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
 @nome 🔳 ; Camminamento sulle mura, +10,5 m
 @nome 🪜 ; Scale +10,5 m · 6 m: O 1, E 2 round · 9 m: 1 round
+@nome 🚪 ; A terra: porta principale, della montagna, postierla
 @north N
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
