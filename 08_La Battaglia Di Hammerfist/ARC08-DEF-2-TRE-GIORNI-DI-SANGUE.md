@@ -2944,8 +2944,9 @@ Giorno 3 del DEF-2 sotto il tetto?»]`.
 | **6+ · La risoluzione** | caduti più di 4 bugbear, gli altri svaniscono nei tunnel (nuova prova di Nascondersi); gli hobgoblin combattono fino all'ultimo | |
 
 **Gli orchi e le rune.** I trenta orchi del round 4 sono meno, se le rune
-di Zeth nelle gallerie (M7-E) ne hanno uccisi: quei morti si tolgono dai
-trenta `[CANONE — DM 2026-12-22]`.
+di Zeth nelle gallerie (M7-E) ne hanno uccisi, o se ne sono morti nella
+fucina grande (M7-F): gli uni e gli altri si tolgono dai trenta
+`[CANONE — DM 2026-12-22]`.
 
 **L'attacco mortale, in chiaro.** L'SRD lo dà solo a un furtivo portato in
 mischia, entro tre round dalla fine dello studio `[SRD: Death Attack]`. Lo
