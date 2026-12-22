@@ -217,3 +217,26 @@ class TestIndiceStampa(unittest.TestCase):
 
     def test_la_lettera_di_una_pista_resta_maiuscola(self):
         assert ix.titolo_breve_auto("Pista A — la mano che paga", "") == "Pista A — la mano che paga"
+
+    def test_il_livello_va_in_pagina_e_non_in_indice(self):
+        typ = '#capitolo-aperto("II · Master", none)\n== §5 — GLI XORN\n'
+        d = ix.leggi_direttive("## §5 — GLI XORN\n<!-- breve: Gli Xorn -->\n<!-- livello: EL 13 -->\n")
+        fuori = ix.applica_a(typ, {"II · Master": ix.Capitolo("II · Master", direttive=d)}).typ
+        self.assertIn("== GLI XORN #context [(EL 13)];", fuori)
+        self.assertIn('t: "Gli Xorn"', fuori)
+
+    def test_nessuna_voce_d_indice_porta_el_o_gs(self):
+        d = {ix.norma("Gli Xorn"): ix.Direttiva(breve="Gli Xorn (EL 13)")}
+        fuori = ix.applica_a('#capitolo-aperto("M", none)\n== Gli Xorn\n',
+                             {"M": ix.Capitolo("M", direttive=d)}).typ
+        self.assertIn('t: "Gli Xorn"', fuori)
+
+    def test_la_nota_di_livello_gia_nel_titolo_non_entra_nel_segnalibro(self):
+        fuori = ix.applica_a("== Terros (CR 15 · duro) — boss\n", {}).typ
+        self.assertIn("#context [(CR 15 · duro)];", fuori)
+
+    def test_il_gs_dopo_il_trattino_e_con_la_tilde(self):
+        self.assertEqual(ix.fuori_dai_segnalibri("Tintore — GS 1/3"), "Tintore#context [ — GS 1/3];")
+        self.assertIn("#context [(EL \\~13-14)];", ix.fuori_dai_segnalibri("Duro (EL \\~13-14)"))
+        fuori = ix.applica_a('#capitolo-aperto("M", none)\n== Tintore — GS 1/3\n', {}).typ
+        self.assertIn('t: "Tintore"', fuori)

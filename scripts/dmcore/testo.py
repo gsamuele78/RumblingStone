@@ -180,7 +180,7 @@ def riscala_link(testo: str, da_cartella, a_cartella) -> str:
 # Servono a chi lavora sul repo; la versione a ritroso la tiene git.
 # I titoli brevi dell'indice (`dmcore.indice_stampa`, R-336) non sono testo: se
 # ne va la riga intera, così l'uscita HTML e Homebrewery resta com'era.
-_DIRETTIVE_INDICE = re.compile(r"^[ \t]*<!--\s*(?:breve|rimandi):.*?-->[ \t]*\n", re.M)
+_DIRETTIVE_INDICE = re.compile(r"^[ \t]*<!--\s*(?:breve|livello|rimandi):.*?-->[ \t]*\n", re.M)
 _STORICO_RIGHE = re.compile(
     r"^[ \t>]*<!--\s*(storico|consegna|apparato)\s*-->[ \t]*\n.*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
     re.S | re.M)

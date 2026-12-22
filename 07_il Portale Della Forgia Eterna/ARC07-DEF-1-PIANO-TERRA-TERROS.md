@@ -647,7 +647,8 @@ Vedi **MAPPA T-1** (orizzonte) e **MAPPA T-2** (foresta).
 ---
 
 ## §5 — INCONTRO 1: GLI XORN DELLA FORESTA (grigio, ma DURO)
-<!-- breve: Gli Xorn della foresta (EL 13) -->
+<!-- breve: Gli Xorn della foresta -->
+<!-- livello: EL 13 -->
 
 ### SCENA 3 — La foresta, e gli Xorn al pilastro
 
@@ -905,7 +906,8 @@ non crolla, cioè con le vie B e C; 2 geodi d'ametista (400 mo l'uno) e un grana
 ---
 
 ## §6 — INCONTRO 2 (OPZIONALE): I CRISTALLI VIVENTI — Skill Challenge
-<!-- breve: I Cristalli Viventi (EL 11) -->
+<!-- breve: I Cristalli Viventi -->
+<!-- livello: EL 11 -->
 
 ### SCENA 4 — Il giardino che canta
 
@@ -1380,7 +1382,8 @@ anni prima di lui, e per un mercante non c'è niente di più interessante.
 ---
 
 ## §7 — IL TEMPIO DI MITHRAL: PUZZLE GRAVITAZIONALE + SENTINELLA
-<!-- breve: Il Tempio di Mithral (EL 11) -->
+<!-- breve: Il Tempio di Mithral -->
+<!-- livello: EL 11 -->
 
 ### SCENA 6 — L'oceano di roccia, e il salto verso il Tempio
 
@@ -1576,7 +1579,7 @@ muove, ed è fuori dallo scontro, costretto a guardare.
 
 ```statblocco
 nome: Sentinella Silenziosa (Golem di Mithral)
-gs: —
+gs: 11
 tipo: Costrutto Enorme
 taglia: Enorme
 spazio: 4,5 m
@@ -1709,7 +1712,8 @@ golem (~5.000 mo di frammenti di mithral).
 ---
 
 ## §8 — BOSS: TERROS L'ANTICO (CR 15 · «Hard Mode» voluto) — economia d'azione 3.5
-<!-- breve: Terros l’Antico (EL 15+) -->
+<!-- breve: Terros l’Antico -->
+<!-- livello: EL 15+ -->
 
 ### SCENA 8 — Terros l'Antico
 

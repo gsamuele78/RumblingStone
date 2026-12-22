@@ -1610,7 +1610,7 @@ muove, ed è fuori dallo scontro, costretto a guardare.
 
 {{monster,frame
 ## Sentinella Silenziosa (Golem di Mithral)
-*Costrutto Enorme*
+*Costrutto Enorme* · GS 11
 ___
 **Taglia** Enorme · **Spazio** 4,5 m (3×3 quadretti) · **Portata** 4,5 m (3 quadretti)
 **Iniziativa** +2

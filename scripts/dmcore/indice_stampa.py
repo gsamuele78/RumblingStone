@@ -10,10 +10,12 @@ modulo, che lavora sul sorgente Typst già composto da
 * l'indice si compone dalle voci scelte qui: capitoli, sezioni, creature,
   mappe e lettere ai giocatori.
 
-Tre commenti nei sorgenti, subito sotto un titolo, lo guidano:
+I commenti nei sorgenti, subito sotto un titolo, lo guidano:
 
 * ``<!-- breve: Titolo breve -->``  il titolo che vanno a leggere indice e rimandi
   (``-`` tiene il titolo fuori dall'indice);
+* ``<!-- livello: EL 13 -->``     il livello dell'incontro, stampato accanto al
+  titolo nella pagina: non nell'indice né nei segnalibri;
 * ``<!-- rimandi: master 1 -->``    i «§» di questa sezione sono del master 1
   (non «DEF-1», che l'esportatore traduce in «cap. II»).
 
@@ -39,6 +41,7 @@ TYP = Path(__file__).resolve().parent.parent / "typst" / "indice-stampa.typ"
 @dataclass
 class Direttiva:
     breve: str = ""
+    incontro: str = ""        # «EL 13»: in pagina, non in indice né nei segnalibri
     rimandi: int = 0          # il master n a cui appartengono i «§» della sezione
     livello: int = 0
 
@@ -66,7 +69,7 @@ def norma(titolo: str) -> str:
 
 
 _TITOLO_MD = re.compile(r"^(#{1,4})\s+(.*?)\s*$")
-_DIRETTIVA = re.compile(r"^\s*<!--\s*(breve|rimandi):\s*(.*?)\s*-->\s*$")
+_DIRETTIVA = re.compile(r"^\s*<!--\s*(breve|livello|rimandi):\s*(.*?)\s*-->\s*$")
 
 
 def leggi_direttive(md: str) -> "dict[str, Direttiva]":
@@ -82,6 +85,8 @@ def leggi_direttive(md: str) -> "dict[str, Direttiva]":
             d = fuori.setdefault(norma(titolo), Direttiva(livello=livello))
             if m.group(1) == "breve":
                 d.breve = m.group(2)
+            elif m.group(1) == "livello":
+                d.incontro = m.group(2)
             elif n := re.search(r"master (\d+)", m.group(2)):
                 d.rimandi = int(n.group(1))
         elif riga.strip() and not riga.strip().startswith("<!--"):
@@ -114,6 +119,22 @@ def chiave_sezione(titolo: str) -> "tuple[str | None, bool]":
     if not m:
         return None, False
     return m.group("key"), bool(m.group("segno"))
+
+
+# una nota fra parentesi che dice il livello di un incontro o di una creatura
+_GRADO = r"\b(?:EL|GS|CR)\s?(?:\\?~)?\d"
+_NOTA_LIVELLO = re.compile(
+    r"\\?\((?:[^()]|\([^()]*\))*?" + _GRADO + r"(?:[^()]|\([^()]*\))*?\\?\)"   # «(EL 13)»
+    r"|\s*[—–,·]\s*" + _GRADO + r"(?:[\w/+]|-\d)*")                              # «… — GS 1/3»
+
+
+def fuori_dai_segnalibri(testo: str) -> str:
+    """Typst: il testo di un `context` si vede in pagina e non entra nel segnalibro.
+
+    >>> fuori_dai_segnalibri("Xorn (EL 13)")
+    'Xorn #context [(EL 13)];'
+    """
+    return _NOTA_LIVELLO.sub(lambda m: f"#context [{m.group(0)}];", testo)
 
 
 _ROMANI = re.compile(r"^(?=[IVX])(?:XL|X{0,3})(?:IX|IV|V?I{0,3})$")
@@ -170,7 +191,7 @@ def titolo_breve_auto(titolo: str, corpus: str) -> str:
 
 
 def _senza_el(titolo: str) -> str:
-    return re.sub(r"\s*\((?:EL|GS)\s[^)]*\)\s*$", "", titolo)
+    return _NOTA_LIVELLO.sub("", titolo).strip()
 
 
 # ── la conversione ──────────────────────────────────────────────────────────
@@ -423,7 +444,7 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
         piano = _piano(corpo)
         d = cap.direttive.get(norma(corpo))
         chiave, segno = chiave_sezione(re.sub(r"^[^\w§]+", "", piano))
-        breve = d.breve if d and d.breve else titolo_breve_auto(corpo, corpus)
+        breve = _senza_el(d.breve if d and d.breve else titolo_breve_auto(corpo, corpus))
         mappa = _MAPPA.match(piano)
         if mappa and not (d and d.breve):
             breve = f"{mappa.group(1)} · {_sgrida(titolo_breve_auto(mappa.group(2), corpus), corpus)}"
@@ -487,6 +508,9 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
             if not corpo.strip():
                 numero = chiave_sezione(_piano(_TITOLO.match(riga).group(2)) + ".")[0]
                 corpo = f"sezione {numero or ''}"
+            corpo = fuori_dai_segnalibri(corpo)
+            if d and d.incontro:
+                corpo += f" #context [({d.incontro})];"
             fuori.append("=" * lvl + " " + corpo)
             continue
         if t := _TABELLA.match(riga):
@@ -550,17 +574,9 @@ def applica(typ: str, man: dict, base: Path, elenco, radice: Path) -> Esito:
     esito = applica_a(typ, capitoli, profondita, corpus,
                     romani=bool(man.get("pagine_nei_rimandi")))
 
-    gs = {}
-    for blocco in re.findall(r"#statblocco\(\n(.*?)\n\)", esito.typ, re.S):
-        nome = re.search(r'^\s*nome: ("(?:[^"\\]|\\.)*")', blocco, re.M)
-        g = re.search(r"^\s*gs: \[(.*?)\],?$", blocco, re.M)
-        if nome and g:
-            gs.setdefault(json.loads(nome.group(1)), _piano(g.group(1)))
-    dizionario = "".join(f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}, "
-                         for k, v in gs.items()) or ":"
     percorso = "/" + TYP.relative_to(radice).as_posix()
     testa = (f'#import "{percorso}": rs-pag, rs-num, rs-indice\n'
-             f"#show outline: _ => rs-indice(gs: ({dizionario}), creature: {'true' if profondita >= 2 else 'false'})")
+             f"#show outline: _ => rs-indice(creature: {'true' if profondita >= 2 else 'false'})")
     esito.typ = esito.typ.replace("#show: libro.with(", testa + "\n#show: libro.with(", 1)
     return esito
 

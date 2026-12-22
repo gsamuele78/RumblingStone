@@ -49,7 +49,7 @@
 
 #let rs-gruppo(titolo) = block(above: 0.95em, below: 0pt, sticky: true, text(weight: 700)[#titolo])
 
-#let rs-indice(gs: (:), creature: true) = context {
+#let rs-indice(creature: true) = context {
   set par(first-line-indent: 0pt, justify: false)
   // dopo l'ultima voce può non esserci un titolo (l'indice analitico)
   let dopo(m) = {
@@ -69,7 +69,7 @@
         let intero = s.value.split("|").first()
         // in indice il nome senza la nota fra parentesi
         let nome = intero.replace(regex(" \\([^)]*\\)"), "")
-        rs-riga(2, [#nome#if intero in gs [ (#gs.at(intero))]], s.location())
+        rs-riga(2, nome, s.location())
       }
     }
   }
