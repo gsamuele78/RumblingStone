@@ -69,6 +69,22 @@ class CasiFuoriDalleSonde(unittest.TestCase):
         errori, _ = esito("prova", skill("metadata:\n  versione: 1.0\n"))
         self.assertEqual(errori, [])
 
+    def test_una_data_in_metadata_passa_e_una_chiave_non_stringa_no(self):
+        errori, _ = esito("prova", skill("metadata:\n  aggiornata: 2026-02-03\n"))
+        self.assertEqual(errori, [])
+        errori, _ = esito("prova", skill("metadata:\n  1: x\n"))
+        self.assertTrue(errori)
+
+    def test_chiavi_di_tipo_diverso_non_sono_ripetute(self):
+        errori, _ = esito("prova", skill("metadata:\n  1: x\n  '1': y\n"))
+        self.assertNotIn("chiave ripetuta", " ".join(errori))
+
+    def test_un_yaml_che_fa_saltare_il_parser_diventa_un_errore_col_file(self):
+        for riga in ("license: 2026-13-45\n", "license: !!bool abc\n"):
+            with self.subTest(riga):
+                errori, _ = esito("prova", skill(riga))
+                self.assertIn("skills/prova/SKILL.md", " ".join(errori))
+
     def test_nome_non_stringa_non_fa_saltare_il_validatore(self):
         errori, _ = esito("123", skill(nome="123"))
         self.assertTrue(errori)

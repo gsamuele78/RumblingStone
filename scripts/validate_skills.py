@@ -28,6 +28,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 try:
@@ -57,9 +58,9 @@ def _mappa_senza_doppioni(loader, nodo, deep=False):
     for chiave, _ in nodo.value:
         if not isinstance(chiave, yaml.ScalarNode):
             continue  # una chiave composta la rifiuta gia' PyYAML
-        if chiave.value in viste:
+        if (chiave.tag, chiave.value) in viste:
             raise ChiaveRipetuta(f"chiave ripetuta: {chiave.value}")
-        viste.add(chiave.value)
+        viste.add((chiave.tag, chiave.value))
     return yaml.SafeLoader.construct_mapping(loader, nodo, deep=deep)
 
 
@@ -80,7 +81,7 @@ def parse_frontmatter(text: str) -> dict | None:
         data = yaml.load(parts[1], Loader=_SenzaDoppioni)
     except ChiaveRipetuta:
         raise
-    except yaml.YAMLError:
+    except Exception:  # PyYAML lancia anche ValueError o KeyError su scalari rotti
         return None
     return data if isinstance(data, dict) else None
 
@@ -97,7 +98,7 @@ def errori_specifica(fm: dict) -> list[str]:
     """I vincoli della specifica su `name` e sui campi facoltativi.
 
     La lettera accentata in `name` passa: la specifica dice sia `unicode` sia `a-z`.
-    Un numero o un vero/falso in `metadata` passa: senza virgolette YAML lo legge
+    Un numero, un vero/falso o una data in `metadata` passa: senza virgolette YAML lo legge
     così, ma l'autore ha scritto uno scalare.
     """
     errori = []
@@ -118,7 +119,7 @@ def errori_specifica(fm: dict) -> list[str]:
     if "metadata" in fm:
         m = fm["metadata"]
         if not isinstance(m, dict) or not all(
-                isinstance(k, str) and isinstance(v, (str, int, float)) for k, v in m.items()):
+                isinstance(k, str) and isinstance(v, (str, int, float, date)) for k, v in m.items()):
             errori.append("metadata deve essere una mappa da stringa a stringa")
     if "allowed-tools" in fm and not isinstance(fm["allowed-tools"], str):
         errori.append("allowed-tools deve essere un testo separato da spazi, non un elenco")
