@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """R-307: `skills-ref validate` accanto a `validate_skills.py` (canale unstable).
 
-Fa girare i due validatori sulle skill del repo e su una batteria di sonde, una
-per ogni vincolo della specifica Agent Skills (letta il 2026-12-22 su
-agentskills.io/specification) e per i punti in cui un parser YAML può cambiare
-l'esito. Scrive l'elenco delle differenze in `skills-ref.md`.
+Fa girare sulle skill del repo, e su una batteria di sonde sul frontmatter, il
+riferimento e il controllo del frontmatter di `validate_skills.py`
+(`check_skills`). Le sonde seguono i vincoli della specifica Agent Skills (letta
+il 2026-12-22 su agentskills.io/specification) e i punti in cui un parser YAML
+può cambiare l'esito. Scrive l'elenco delle differenze in `skills-ref.md`.
 
 Non blocca niente: le differenze non sono un errore. La libreria non sta nei
 `requirements*.txt` (ADR-0099, unstable); si installa a mano:
@@ -89,6 +90,9 @@ SONDE: tuple[Sonda, ...] = (
            nome="con_sottolineato"),
     _sonda("nome-accentato", None, "lettera accentata (la specifica dice `unicode` e `a-z`)",
            nome="nomè"),
+    _sonda("nome-trattino-finale", False, "`name` non finisce con un trattino",
+           nome="finale-"),
+    _sonda("nome-64", True, "`name` di 64 caratteri", nome="a" * 64),
     _sonda("nome-65", False, "`name` al massimo 64 caratteri", nome="a" * 65),
     _sonda("nome-diverso", False, "`name` uguale alla cartella", cartella="altra-cartella"),
     _sonda("nome-mancante", False, "`name` obbligatorio",
@@ -98,15 +102,29 @@ SONDE: tuple[Sonda, ...] = (
     _sonda("descrizione-vuota", False, "`description` non vuota", descrizione="''"),
     _sonda("descrizione-oltre-1024", False, "`description` al massimo 1024 caratteri",
            descrizione="a" * 1025),
+    _sonda("descrizione-1024", True, "`description` di 1024 caratteri",
+           descrizione="a" * 1024),
+    _sonda("descrizione-elenco", False, "`description` è una stringa",
+           testo="---\nname: descrizione-elenco\ndescription:\n  - a\n---\n"),
+    _sonda("compatibilita-500", True, "`compatibility` di 500 caratteri",
+           extra=f"compatibility: {'a' * 500}\n"),
+    _sonda("compatibilita-vuota", False, "`compatibility` ha almeno 1 carattere",
+           extra="compatibility: ''\n"),
     _sonda("compatibilita-oltre-500", False, "`compatibility` al massimo 500 caratteri",
            extra=f"compatibility: {'a' * 501}\n"),
     _sonda("compatibilita-elenco", False, "`compatibility` è una stringa",
            extra="compatibility:\n  - a\n"),
     _sonda("metadata-stringa", False, "`metadata` è una mappa", extra="metadata: testo\n"),
+    _sonda("metadata-elenco", False, "`metadata` è una mappa, non un elenco",
+           extra="metadata:\n  - a\n"),
+    _sonda("metadata-annidata", False, "`metadata` ha valori stringa",
+           extra="metadata:\n  autore:\n    nome: x\n"),
     _sonda("metadata-in-linea", True, "`metadata` scritta in linea (`{a: b}`)",
            extra="metadata: {autore: x}\n"),
     _sonda("strumenti-in-linea", False, "`allowed-tools` è una stringa, non un elenco",
            extra="allowed-tools: [Read, Grep]\n"),
+    _sonda("strumenti-elenco", False, "`allowed-tools` è una stringa (elenco a righe)",
+           extra="allowed-tools:\n  - Read\n"),
     _sonda("chiave-doppia", None, "chiave ripetuta (YAML la vieta)",
            extra="description: Seconda.\n"),
     _sonda("senza-frontmatter", False, "il frontmatter è obbligatorio", testo="corpo\n"),
@@ -185,9 +203,12 @@ def rapporto(righe: list[Riga], vere: list[Skill], versione: str) -> str:
         f"Generato da `confronto_skills_ref.py --scrivi` con skills-ref {versione}. Non si",
         "modifica a mano. Specifica: agentskills.io/specification, letta il 2026-12-22.",
         "",
+        "«Nostro» è `check_skills`, la parte di `validate_skills.py` che legge le skill. Gli",
+        "altri controlli dello script non entrano nel confronto.",
+        "",
         "## Sulle skill del repo",
         "",
-        f"Skill esaminate: {len(vere)}. Bocciate da `validate_skills.py`: {bocciate_nostro}.",
+        f"Skill esaminate: {len(vere)}. Bocciate da `check_skills`: {bocciate_nostro}.",
         f"Bocciate da skills-ref: {bocciate_rif}.",
     ]
     for s in vere:
@@ -219,11 +240,12 @@ def rapporto(righe: list[Riga], vere: list[Skill], versione: str) -> str:
         "",
         "## Che cosa resta fuori dal confronto",
         "",
-        "- Il nostro controlla anche i link relativi, i `references/` non citati, i dati YAML,",
-        "  l'instradamento in `AGENTS.md` e gli strati di `ORCHESTRAZIONE.md`. skills-ref no.",
+        "- `validate_skills.py` controlla anche i link relativi, i dati YAML, l'instradamento",
+        "  in `AGENTS.md` e gli strati, le regole e le schede delle skill. skills-ref no.",
         "- La specifica ammette qualunque cartella oltre a `scripts/`, `references/` e",
         "  `assets/`, e nessuno dei due le controlla.",
-        "- Le sonde coprono i vincoli del frontmatter. Non provano tutto il YAML possibile.",
+        "- Le sonde sono casi scelti sul frontmatter: un vincolo senza sonda, o un'altra",
+        "  forma di YAML, può comportarsi diversamente.",
         "",
     ]
     return "\n".join(out)
