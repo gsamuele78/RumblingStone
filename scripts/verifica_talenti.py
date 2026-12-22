@@ -219,7 +219,68 @@ def leggi_testo(t: str, p: Path) -> "dict | None":
             "senza_regole": senza_regole, "ignoti": ignoti, "classi_ignote": ignote,
             "piu_schede": len(L.BLOCCO.findall(s.testo)) > 1,
             "fonte_ufficiale": bool(re.search(r"^# .*\[TRANSCRIBED — (?!PCGen)", s.testo, re.M)),
-            "fisici": fatti_fisici(s)}
+            "fisici": fatti_fisici(s),
+            "pcgen": leggi_pcgen(s.testo)}
+
+
+#: l'export PCGen che la scheda cita in testa (`Bestiario/pregen-pcgen/…/x.htm` o `.pcg`)
+_CITA_PCGEN = re.compile(r"`(Bestiario/pregen-pcgen/[^`]+?\.(?:pcg|htm))`")
+
+
+def leggi_pcgen(testo: str) -> "dict | None":
+    """I fatti del `.pcg` che la scheda cita, nel repo: gradi di abilità (solo i positivi) e divinità.
+
+    Sola lettura. Se la scheda non cita un export, o l'export non è nel repo, restituisce None:
+    allora i gradi e i prerequisiti PCGen restano non verificabili, senza numeri inventati.
+    """
+    m = _CITA_PCGEN.search(testo)
+    if not m:
+        return None
+    pcg = ROOT / (m.group(1).rsplit(".", 1)[0] + ".pcg")
+    if not pcg.is_file():
+        return None
+    gradi: dict[str, float] = {}
+    divinita = None
+    for riga in pcg.read_text(encoding="utf-8", errors="replace").splitlines():
+        if riga.startswith("SKILL:"):
+            nome = riga[len("SKILL:"):].split("|", 1)[0].strip()
+            ranghi = sum(float(x) for x in re.findall(r"RANKS:([\d.]+)", riga))
+            if ranghi > 0:
+                gradi[nome.lower()] = ranghi
+        elif riga.startswith("DEITY:") and divinita is None:
+            divinita = riga[len("DEITY:"):].split("|", 1)[0].strip()
+    return {"gradi": gradi, "divinita": divinita}
+
+
+def giudica_gradi(atteso: dict, pcgen: "dict | None") -> bool:
+    """True solo se l'export dà per ogni abilità richiesta almeno un grado positivo.
+
+    Conservativo: un'abilità senza gradi nell'export non è una violazione, resta non verificabile.
+    """
+    if not pcgen or not isinstance(atteso, dict):
+        return False
+    return all(pcgen["gradi"].get(str(k).lower(), 0) >= float(v) for k, v in atteso.items())
+
+
+def giudica_pcgen(prerequisito: str, pcgen: dict, livelli: "dict[str, int]") -> "tuple[bool, str] | None":
+    """(soddisfatto, che cosa ha la scheda) di PRECLASS e PREDEITY del .pcg, o None se non si sa leggere."""
+    t = prerequisito.strip()
+    m = re.fullmatch(r"PRECLASS:1,(.+)", t)
+    if m:
+        ammessi = [x.split("=") for x in m.group(1).split(",")]
+        if not all(len(x) == 2 and x[1].isdigit() for x in ammessi):
+            return None
+        ha = {c.lower(): livelli.get(c.lower(), 0) for c, _ in ammessi}
+        ok = any(ha[c.lower()] >= int(n) for c, n in ammessi)
+        return ok, "livelli " + ", ".join(f"{c} {v}" for c, v in ha.items())
+    m = re.fullmatch(r"PREDEITY:1,(.+)", t)
+    if m:
+        if not pcgen or not pcgen.get("divinita"):
+            return None
+        ammesse = {x.strip().lower() for x in m.group(1).split(",")}
+        ha = pcgen["divinita"]
+        return ha.lower() in ammesse, "divinità " + ha
+    return None
 
 
 # --- i prerequisiti «fisici»: movimento, taglia, tipo, attacchi naturali (ADR-0124 §9) ---
@@ -417,6 +478,19 @@ def verifica(f: dict) -> "tuple[list[dict], list[dict]]":
         for v in T.violazioni(sis, en, st):
             if v["regola"] == "bab" and f["bab"] is None:
                 continue
+            # i gradi e i prerequisiti PCGen si leggono dal .pcg che la scheda cita (R-322)
+            if v["regola"] == "gradi" and giudica_gradi(v["atteso"], f.get("pcgen")):
+                continue
+            if v["regola"] == "altro" and f.get("pcgen"):
+                esito = giudica_pcgen(str(v["atteso"]), f["pcgen"], f["livelli"])
+                if esito is not None:
+                    if esito[0]:
+                        continue
+                    viol.append({"file": f["file"], "riga": f["riga"], "talento": en,
+                                 "talento_it": T.italiano(sis, en), **v, "regola": "pcgen",
+                                 "ha": esito[1], "testo": f"{v['atteso']} (ha: {esito[1]})",
+                                 "fonte": r["fonte"]})
+                    continue
             voce = {"file": f["file"], "riga": f["riga"], "talento": en,
                     "talento_it": T.italiano(sis, en), **v, "fonte": r["fonte"]}
             ignote = f.get("classi_ignote") or []

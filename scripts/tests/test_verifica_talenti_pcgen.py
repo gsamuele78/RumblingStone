@@ -1,0 +1,71 @@
+"""verifica_talenti: i gradi di abilità e i prerequisiti PCGen si leggono dal .pcg del repo (R-322, lotto 4).
+
+Tre cose:
+- i gradi in Ride del goblin worg raider (Mounted Archery, Mounted Combat) si leggono dall'export PCGen
+  citato in testa alla scheda, e chiudono il prerequisito solo se positivi;
+- PRECLASS e PREDEITY dell'Iniziato della Natura di Avarthel si giudicano con i livelli di classe e la
+  divinità del .pcg; PREMULT annidati restano non verificabili (la regola regionale non è letta);
+- il gnoll, senza export PCGen nel repo, resta non verificabile: nessun numero inventato.
+"""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts"))
+
+import verifica_talenti as V  # noqa: E402
+
+GOBLIN = REPO / "Bestiario/mostri/goblin-worg-raider-ftr5-cr5.md"
+AVARTHEL = REPO / "Bestiario/png/avarthel-druido-cr9.md"
+GNOLL = REPO / "Bestiario/mostri/gnoll-hyenodon-rider-cr4.md"
+
+
+class GradiEPrerequisitiPcgen(unittest.TestCase):
+    def test_goblin_ride_si_legge_dal_pcg(self):
+        f = V.leggi(GOBLIN)
+        self.assertIsNotNone(f["pcgen"])
+        self.assertGreaterEqual(f["pcgen"]["gradi"]["ride"], 1)
+
+    def test_testo_senza_citazione_pcgen_non_ha_fatti(self):
+        self.assertIsNone(V.leggi_pcgen("# Scheda senza fonte PCGen\nTalenti: Tiro Ravvicinato"))
+
+    def test_preclass_giudica_il_livello_di_classe(self):
+        pc = {"gradi": {}, "divinita": "Silvanus"}
+        self.assertTrue(V.giudica_pcgen("PRECLASS:1,Cleric=5,Druid=5", pc, {"druid": 9})[0])
+        self.assertFalse(V.giudica_pcgen("PRECLASS:1,Cleric=5,Druid=5", pc, {"druid": 4})[0])
+
+    def test_predeity_giudica_la_divinita(self):
+        pc = {"gradi": {}, "divinita": "Silvanus"}
+        self.assertTrue(V.giudica_pcgen("PREDEITY:1,Eldath,Mielikki,Silvanus", pc, {})[0])
+        self.assertFalse(V.giudica_pcgen("PREDEITY:1,Tyr", pc, {})[0])
+
+    def test_premult_annidato_non_si_giudica(self):
+        pc = {"gradi": {}, "divinita": "Silvanus"}
+        self.assertIsNone(V.giudica_pcgen("PREMULT:1,[!PREABILITY:1,CATEGORY=FEAT,TYPE=Regional]", pc, {}))
+
+    def test_goblin_ride_chiude_i_due_talenti_senza_violazioni(self):
+        f = V.leggi(GOBLIN)
+        viol, nv = V.verifica(f)
+        self.assertEqual([v for v in viol if v["regola"] == "gradi"], [])
+        self.assertEqual([n for n in nv if n["regola"] == "gradi"], [])
+
+    def test_avarthel_iniziato_della_natura_chiuso_strong_soul_resta(self):
+        f = V.leggi(AVARTHEL)
+        viol, nv = V.verifica(f)
+        ini = [n for n in nv if n["talento"] == "Initiate of Nature"]
+        self.assertEqual(ini, [])
+        strong = [n for n in nv if n["talento"] == "Strong Soul"]
+        self.assertTrue(strong)
+
+    def test_gnoll_senza_pcg_resta_non_verificabile(self):
+        f = V.leggi(GNOLL)
+        self.assertIsNone(f["pcgen"])
+        viol, nv = V.verifica(f)
+        self.assertTrue(any(n["regola"] == "gradi" and n["talento"] == "Mounted Combat" for n in nv))
+
+
+if __name__ == "__main__":
+    unittest.main()
