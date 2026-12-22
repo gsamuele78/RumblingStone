@@ -445,6 +445,7 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
     forzato: tuple[bool, "str | None"] = (False, None)
     livello_forzato = 0
     colonne, cella, riga_citata = 0, 0, (False, None)
+    cella_prima = ""
     for i, riga in enumerate(righe):
         if m := _APRE.match(riga):
             qui = json.loads(m.group(1))
@@ -483,7 +484,10 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
                            r"\1", corpo)
             corpo = _GRUPPO.sub(lambda g: g.group(0).replace("§", "sezione "), corpo)
             # un titolo fatto del solo numero non può restare vuoto
-            fuori.append("=" * lvl + " " + (corpo.strip() or f"sezione {chiave_sezione(_piano(_TITOLO.match(riga).group(2)) + '.')[0] or ''}"))
+            if not corpo.strip():
+                numero = chiave_sezione(_piano(_TITOLO.match(riga).group(2)) + ".")[0]
+                corpo = f"sezione {numero or ''}"
+            fuori.append("=" * lvl + " " + corpo)
             continue
         if t := _TABELLA.match(riga):
             colonne, cella, riga_citata = int(t.group(1)), 0, (False, None)
@@ -492,9 +496,9 @@ def applica_a(typ: str, capitoli: "dict[str, Capitolo]", profondita: int = 2,
         elif colonne and riga.startswith("  ["):
             if cella % colonne == 0:
                 riga_citata = (False, None)
-            elif _CELLA_CITA.match(riga_citata_testo) and (c := vol.capitolo_citato(riga_citata_testo))[0]:
+            elif _CELLA_CITA.match(cella_prima) and (c := vol.capitolo_citato(cella_prima))[0]:
                 riga_citata = c
-            riga_citata_testo = riga.rstrip(",")
+            cella_prima = riga.rstrip(",")
             cella += 1
             if riga in ("  [*§*],", "  [§],"):
                 riga = "  [*Pag.*],"
