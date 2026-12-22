@@ -6818,3 +6818,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** correzione nel JSON e nel master, contratto identico; prima e dopo visivi in `/mnt/project-files/pathfinding-mappe-2026-12-22/prima-dopo/`.
 - **Misura:** collaudo su 104 mappe: avvisi da 88 a 87, errori E da 2 a 2; test del contratto e `validate_maps.py` verdi.
 - **Questioni aperte:** le 10 baliste disegnate contro le 6 di alcuni testi: scelta di Jfs il 22/12 (10 ovunque), l'allineamento è in una PR a parte; restano i rilievi 372/1372.
+
+### MS-0555 · 2026-12-22 · R-266: il verificatore 372/1372 dava verde con una decisione nulla
+
+- **Data:** 2026-12-22
+- **PR:** #1051
+- **ADR:** —
+- **Nodo:** R-266
+- **Temi:** sovrapposizione 372 1372 hammerfist strict decisione nulla dati malformati revisione
+- **Origine:** revisione avversaria fatta per il confronto fra Sonnet 5.5 e 5.6 (rapporto in /mnt/project-files/prova-modelli-2026-12-22/).
+- **Testo:** `scripts/sovrapposizione_372_1372.py --strict` usciva 0 con «decisione»: null (`str(None)` non è vuoto). Ora motivo e decisione devono essere testo; elenchi vuoti, dati o contratti malformati e file non UTF-8 escono 2; le «notes» dei contratti non contano più come presenza.
+- **Decisioni:** ancore e tolleranze non toccate (la #975 sta rifacendo il cortile). Una frase che nega in una zona, un richiamo o un'etichetta conta ancora come presenza: limite dichiarato nel docstring.
+- **Misura:** 49 prove; uscita e JSON sul repo identici a prima. Mutazioni della revisione, riportate dall'agente: da 13 uccise su 37 a 27 su 39.
+- **Questioni aperte:** 12 mutazioni sopravvivono e i 7 rilievi gialli non sono corretti, salvo quelli caduti con la validazione.
+
