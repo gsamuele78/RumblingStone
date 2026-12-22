@@ -205,6 +205,8 @@
   // sulle destre, come Paizo, o anche a sinistra, come Wizards); «nessuno» è il
   // libro di prima
   fregio: sys.inputs.at("fregio", default: "lunga"),
+  // il contenitore del numero nelle prove del piè: «sigillo», «scudo», «runa»
+  sigillo: sys.inputs.at("sigillo", default: "sigillo"),
 )
 #let inchiostroLeggi = rgb("#5b3417")
 
@@ -272,11 +274,58 @@
 // «piede-b»: nastro col capitolo sulle sinistre e la sezione sulle destre, solo
 // il numero sulle aperture di capitolo, linguetta che scende a ogni capitolo.
 #let _PIEDE = ("piede-a", "piede-b")
-#let _scudo(colore, numero) = box(width: 24pt, height: 19pt)[
-  #place(polygon(fill: colore, stroke: 0.8pt + seppia,
-    (0pt, 0pt), (24pt, 0pt), (24pt, 11pt), (12pt, 19pt), (0pt, 11pt)))
-  #place(top + center, dy: 3pt)[#text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#numero]]
-]
+// Il contenitore del numero (Jfs 22/12): grande, nella colonna della linguetta,
+// tre forme in prova (`--input sigillo=`). Disegni nostri; dagli AP viene solo
+// l'idea (numero in un sigillo nell'angolo esterno, RHoD; in una targa, Paizo).
+#let _oro = rgb("#b8924a")
+#let _sigillo(forma, colore, numero) = {
+  let W = 22.5pt
+  let cifre = text(font: TITOLI, size: if numero > 99 { 9.5pt } else { 12pt }, weight: 700, fill: avorio, tracking: 0pt)[#numero]
+  // poligono pieno con bordo d'oro e un secondo filo sottile all'interno
+  let doppio(H, punti, dentro) = {
+    place(polygon(fill: colore, stroke: (paint: _oro, thickness: 1.1pt, join: "round"), ..punti))
+    place(polygon(fill: none, stroke: 0.35pt + _oro, ..dentro))
+  }
+  box(width: W, height: 31pt)[
+    #if forma == "scudo" {
+      place(curve(fill: colore, stroke: (paint: _oro, thickness: 1.1pt, join: "round"),
+        curve.move((0pt, 3pt)), curve.quad((5.6pt, 4.5pt), (11.25pt, 0pt)), curve.quad((16.9pt, 4.5pt), (22.5pt, 3pt)),
+        curve.line((22.5pt, 17pt)), curve.quad((21pt, 26pt), (11.25pt, 31pt)), curve.quad((1.5pt, 26pt), (0pt, 17pt)), curve.close(mode: "straight")))
+      place(curve(fill: none, stroke: 0.35pt + _oro,
+        curve.move((2pt, 5pt)), curve.quad((6.6pt, 6pt), (11.25pt, 2.6pt)), curve.quad((15.9pt, 6pt), (20.5pt, 5pt)),
+        curve.line((20.5pt, 17pt)), curve.quad((19pt, 24.6pt), (11.25pt, 28.6pt)), curve.quad((3.5pt, 24.6pt), (2pt, 17pt)), curve.close(mode: "straight")))
+      place(top + center, dy: 9pt)[#cifre]
+    } else if forma == "runa" {
+      doppio(31pt, ((11.25pt, 0pt), (22.5pt, 8pt), (22.5pt, 23pt), (11.25pt, 31pt), (0pt, 23pt), (0pt, 8pt)),
+             ((11.25pt, 2.6pt), (20.4pt, 9.1pt), (20.4pt, 21.9pt), (11.25pt, 28.4pt), (2.1pt, 21.9pt), (2.1pt, 9.1pt)))
+      for y in (4.6pt, 23.6pt) {
+        place(dx: 9.75pt, dy: y, polygon(fill: _oro, (1.5pt, 0pt), (3pt, 1.5pt), (1.5pt, 3pt), (0pt, 1.5pt)))
+      }
+      place(top + center, dy: 11pt)[#cifre]
+    } else {
+      // sigillo: due nastri a coda di rondine sotto il disco dentellato
+      for x in (3.5pt, 12pt) {
+        place(dx: x, dy: 17pt, polygon(fill: colore, stroke: 0.6pt + _oro,
+          (0pt, 0pt), (7pt, 0pt), (7pt, 14pt), (3.5pt, 10pt), (0pt, 14pt)))
+      }
+      place(circle(radius: 11.25pt, fill: colore, stroke: 1.1pt + _oro))
+      for i in range(24) {
+        let a = i * 15deg
+        place(dx: 11.25pt + 9.3pt * calc.cos(a) - 0.55pt, dy: 11.25pt + 9.3pt * calc.sin(a) - 0.55pt, circle(radius: 0.55pt, fill: _oro))
+      }
+      place(dx: 0pt, dy: 0pt, box(width: W, height: 22.5pt, align(center + horizon, cifre)))
+    }
+  ]
+}
+#let _sigillo-pagina() = context {
+  if here().page() == 1 { return }
+  let pag = counter(page).get().first()
+  let destra = calc.odd(pag)
+  let d = _lunga-dati()
+  // centrato sulla colonna della linguetta: 0,5 cm dal bordo, larga 22,5 pt
+  pdf.artifact(place(bottom + (if destra { right } else { left }), dx: if destra { -0.5cm } else { 0.5cm }, dy: -24pt)[
+    #_sigillo(VARIANTE.sigillo, d.colore, pag)])
+}
 #let fregio-lunga(titolo) = context {
   let pag = here().page()
   if pag == 1 { return }
@@ -347,7 +396,7 @@
   let modo = VARIANTE.fregio
   let testo = if modo == "piede-a" or (modo == "piede-b" and not destra) { d.capitolo }
               else if d.sotto != "" { d.sotto } else { d.capitolo }
-  let badge = if modo in _PIEDE { _scudo(d.colore, pag) } else {
+  let badge = if modo in _PIEDE { none } else {
     box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
       #text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#pag]]
   }
@@ -355,7 +404,10 @@
   let apre = modo == "piede-b" and query(heading.where(level: 1, outlined: true))
     .any(h => h.location().page() == here().page())
   let larg = page.width - 3.5cm - 30pt
-  let provo(s) = text(font: TITOLI, size: 7pt, tracking: 0.5pt, fill: avorio)[#s]
+  // nelle prove del piè la scritta è più grande (Jfs 22/12: a 7 pt si legge poco)
+  let grande = modo in _PIEDE
+  let provo(s) = text(font: TITOLI, size: if grande { 9.5pt } else { 7pt },
+                      weight: if grande { 700 } else { "regular" }, tracking: 0.5pt, fill: avorio)[#s]
   let testo-fit = {
     if measure(provo(testo)).width <= larg { testo } else {
       let parole = testo.split(" ")
@@ -365,14 +417,17 @@
       parole.join(" ") + "…"
     }
   }
-  let band = box(width: 1fr, fill: d.colore, radius: 2pt, inset: (x: 6pt, y: 3pt))[
+  let band = box(width: 1fr, fill: d.colore, radius: 2pt, inset: (x: 6pt, y: if grande { 3.5pt } else { 3pt }))[
     #align(if destra { left } else { right })[#provo(upper(testo-fit))]]
   if apre { return align(if destra { right } else { left })[#badge] }
+  // nelle prove del piè il numero sta nella colonna della linguetta (`_sigillo-pagina`)
+  if modo in _PIEDE { return grid(columns: 1fr, band) }
   grid(columns: if destra { (1fr, auto) } else { (auto, 1fr) }, column-gutter: 4pt, align: horizon,
     ..if destra { (band, badge) } else { (badge, band) })
 }
 #let fregio-margine(titolo: "", capitolo: "") = context {
-  if VARIANTE.fregio == "lunga" or VARIANTE.fregio in _PIEDE { return fregio-lunga(titolo) }
+  if VARIANTE.fregio in _PIEDE { return { fregio-lunga(titolo); _sigillo-pagina() } }
+  if VARIANTE.fregio == "lunga" { return fregio-lunga(titolo) }
   let pag = here().page()
   if pag == 1 or VARIANTE.fregio == "nessuno" { return }
   // con rilegatura a sinistra le pagine dispari sono le destre
