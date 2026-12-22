@@ -6674,8 +6674,22 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** carico 20 richieste al secondo per 10 s, 0 errori: `GET /v1/salute` mediana 1,1 ms, `POST /v1/tool/regole_claude` mediana 31–40 ms, p95 47 ms; il contratto passa da 594 a 662 KB; Starlette non entra (nessuna soglia fallita).
 - **Questioni aperte:** un filo per connessione, nessun HTTPS, lavori solo in memoria, processi figli non fermati allo spegnimento (il token non è più stampato); nessuna prova da un client reale (R-238, R-240); i comandi dei plugin senza esecutore.
 
+### MS-0544 · 2026-12-22 · R-317, il criterio della divisione in plugin e lo spegni e riaccendi
 
-### MS-0544 · 2026-12-22 · R-323..R-329, i nodi dell'audit delle regole su PG e DM
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0193
+- **Nodo:** R-317
+- **Temi:** plugin strumenti divisione criterio coesione chiusura import spegnimento riaccensione hook
+- **Origine:** card di Jfs del 22/12 («Sì, plugin accesi di default») e due domande dello stesso giorno: che cosa succede spegnendo e riaccendendo, e con che criterio si divide.
+- **Testo:** `plugin.toml` ha la chiave `strumenti` (tool del manifest posseduti dal plugin); spento il plugin escono da registro, catalogo MCP e API (`esecutore.carica` e `registro.costruisci` leggono `integrazioni.appartenenza`). `integrazioni --check` verifica il criterio (`controlla_divisione`): tool nel manifest e in un plugin solo, mai importato da un altro script (grafo `ast`), con una ragione di rete o eseguibile esterno. Hook nuovi `dm_su_spegnimento` e `dm_su_accensione`. Il pilota «immagini» aveva anche `hype_homebrew`, scelto dal nome del piano: il controllo l'ha bocciato (non usa rete né eseguibili) e l'ho tolto.
+- **Decisioni:** Import Linter scartato per la struttura piatta degli script (stessa misura in trenta righe); i 23 tool con rete restano candidati dei lotti seguenti, non si spostano senza il criterio. Il server MCP o l'API già avviati non vedono lo spegnimento: valgono dal riavvio, come in pluggy.
+- **Misura:** 213 voci con il plugin spento contro 216; 125 test verdi sui file toccati; `cattura_uscite_tool.py` «uguali» con la foto rifatta; avvio `dm.py --help` 52 ms contro 61 ms su main, `registro --json` 114 contro 127 ms (stessa macchina, rumore alto).
+- **Trappola:** `cattura_uscite_tool.py --scrivi` rimette a posto con `git checkout` i file che un tool «di lettura» tocca e, con modifiche non committate nell'albero, cancellava anche quelle: perse a metà lavoro e rifatte. Ora il comando si rifiuta con l'albero sporco. Lo script era inoltre rotto da R-235 (`KeyError: 'content'`): corretto con `a_mcp`.
+- **Questioni aperte:** 23 candidati nel nucleo con rete o eseguibili; lo spegnimento a caldo dei server avviati; hype_homebrew andrà con le stampe e l'editoria.
+
+
+### MS-0545 · 2026-12-22 · R-323..R-329, i nodi dell'audit delle regole su PG e DM
 
 - **Data:** 2026-12-22
 - **PR:** —

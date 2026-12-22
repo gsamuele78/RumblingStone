@@ -628,12 +628,7 @@
     },
     "name": "build_monster_catalog"
    },
-   "manifest_sha": "eaa4ecbafac7f020",
-   "uscita": {
-    "codice": 0,
-    "isError": false,
-    "testo": "— stderr —\n[catalog] Scanning /home/user/RumblingStone ...\n[catalog] Found 391 monster records.\n[catalog] Wrote /home/user/RumblingStone/scripts/monster_catalog.yaml\n"
-   }
+   "manifest_sha": "eaa4ecbafac7f020"
   },
   "build_oggetti_cc0": {
    "argv": [
@@ -1046,7 +1041,7 @@
     },
     "name": "ciclo_prosa"
    },
-   "manifest_sha": "a553bad576daa704",
+   "manifest_sha": "75bc0572680c1685",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -2174,12 +2169,12 @@
      "readOnlyHint": false,
      "title": "dm"
     },
-    "description": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.  ⚠️ Scrive contenuto del repo e fa commit git: parte solo se il server è stato avviato con --allow-write.",
+    "description": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml, con `--check` ne verifica il contratto e con `--check-commenti` che ogni chiave del file abbia un commento con un esempio (R-318); `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`. «api» (R-237) serve l'API REST locale su 127.0.0.1 con token, in sola lettura per difetto (`--allow-write` come il server MCP, non con `--sola-lettura`), e con `--check` verifica che il contratto OpenAPI coincida col registro e con le rotte del server. «doctor» (R-313) raccoglie anche i controlli `dm_verifica` di ogni plugin acceso (ne esegue il codice): `--plugin NOME` limita il rapporto a uno e `--json` aggiunge la chiave `plugin`; esce 1 se un plugin ha un errore.  ⚠️ Scrive contenuto del repo e fa commit git: parte solo se il server è stato avviato con --allow-write.",
     "inputSchema": {
      "additionalProperties": false,
      "properties": {
       "comando": {
-       "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check.",
+       "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check. «regola» consulta in sola lettura le regole nei dati dei sistemi (R-297) e passa dall'esecutore di R-235 allo strumento regola_consulta.",
        "enum": [
         "prep",
         "post",
@@ -2201,7 +2196,12 @@
         "booklet",
         "prompts",
         "gruppo",
-        "sistemi"
+        "sistemi",
+        "regola",
+        "registro",
+        "api",
+        "plugin",
+        "integrazioni"
        ],
        "type": "string"
       }
@@ -2213,7 +2213,7 @@
     },
     "name": "dm"
    },
-   "manifest_sha": "999fe712bce0e9da"
+   "manifest_sha": "402fc9c68482c6b4"
   },
   "dm_dossier": {
    "argv": [
@@ -3543,7 +3543,7 @@
     },
     "name": "indice_references"
    },
-   "manifest_sha": "85968b5b9e6252b6",
+   "manifest_sha": "d2a63dedddddea96",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -3994,6 +3994,48 @@
     "testo": "[mcp_server: nessun output]"
    }
   },
+  "mcp_server_sdk": {
+   "argv": [
+    "<python>",
+    "<radice>/scripts/mcp_server_sdk.py"
+   ],
+   "descrittore": {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false,
+     "readOnlyHint": true,
+     "title": "mcp_server_sdk"
+    },
+    "description": "Lo stesso server MCP di mcp_server.py, costruito con l'SDK ufficiale `mcp` (R-305, canale testing, ADR-0099): stesso catalogo, stessa porta dmcore.esecutore, stesse difese. Gira accanto a quello a mano finche' le soglie del nodo R-305 non lo promuovono. Senza l'SDK esce 2.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "allow-write": {
+       "description": "Abilita i tool che scrivono contenuto o fanno commit.",
+       "type": "boolean"
+      },
+      "self-check": {
+       "description": "Costruisce il server, conta i tool e esce.",
+       "type": "boolean"
+      },
+      "timeout": {
+       "description": "Secondi massimi per chiamata.",
+       "type": "integer"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "name": "mcp_server_sdk"
+   },
+   "manifest_sha": "5a33ab35e1adea69",
+   "uscita": {
+    "codice": 0,
+    "isError": false,
+    "testo": "[mcp_server_sdk: nessun output]"
+   }
+  },
   "measure_tokens": {
    "argv": [
     "<python>",
@@ -4033,7 +4075,7 @@
    "uscita": {
     "codice": 0,
     "isError": false,
-    "testo": "\nTokenizer: chars/4\nWorst case (load every skill md):  272,128 tokens\n\nPer-skill SKILL.md (routing only):\n  dnd-35-rules                   871 tokens\n  dnd-35-srd                     987 tokens\n  forgotten-realms-lore          926 tokens\n  npc-villain-boosting         1,683 tokens\n  pathfinder-1e-srd            1,299 tokens\n  rumblingstone-art-direction  3,389 tokens\n  rumblingstone-automation     3,890 tokens\n  rumblingstone-campaign       1,473 tokens\n  rumblingstone-debugging      1,624 tokens\n  rumblingstone-editoria       6,012 tokens\n  rumblingstone-edizione       2,005 tokens\n  rumblingstone-indagine       3,100 tokens\n  rumblingstone-mapmaking      4,116 tokens\n  rumblingstone-module-standard 7,553 tokens\n  rumblingstone-narrative-style 4,369 tokens\n  rumblingstone-plans          3,720 tokens\n  rumblingstone-playtest       4,107 tokens\n  rumblingstone-prosa-documenti 1,787 tokens\n\nRepresentative queries (SKILL.md + required preload + matching reference):\n\nQuery                                        Targeted   Preload  Skill Full   vs All %\n----------------------------------------------------------------------------------------\nRules: how does grapple work?                   3,406         0      23,452      98.7%\nRules: spell DC for fireball?                   6,135         0      23,452      97.7%\nLore: who is the god of dwarves?                8,255         0      42,189      97.0%\nLore: where is Menzoberranzan?                  5,517         0      42,189      98.0%\nCampaign: what's Thorik's status?              23,962    17,945      29,822      91.2%\nCampaign: current arc state?                   21,924    17,945      29,822      91.9%\nCampaign: can artifact X be used again?        19,418    17,945      29,822      92.9%\n\nRead this honestly:\n  - 'Targeted' = what an agent loads when it follows the routing table,\n    including the files the skill's SKILL.md says to load first ('Preload').\n  - 'Skill Full' = what an agent loads if it grabs the whole matching skill.\n  - 'vs All %' = savings vs loading every md file in skills/ (the dumb case).\n  These numbers are the actual lever. The README's old 70-85% figure\n  was theoretical; this is measured.\n"
+    "testo": "\nTokenizer: chars/4\nWorst case (load every skill md):  272,936 tokens\n\nPer-skill SKILL.md (routing only):\n  dnd-35-rules                   871 tokens\n  dnd-35-srd                     987 tokens\n  forgotten-realms-lore          926 tokens\n  npc-villain-boosting         1,683 tokens\n  pathfinder-1e-srd            1,299 tokens\n  rumblingstone-art-direction  3,389 tokens\n  rumblingstone-automation     4,698 tokens\n  rumblingstone-campaign       1,473 tokens\n  rumblingstone-debugging      1,624 tokens\n  rumblingstone-editoria       6,012 tokens\n  rumblingstone-edizione       2,005 tokens\n  rumblingstone-indagine       3,100 tokens\n  rumblingstone-mapmaking      4,116 tokens\n  rumblingstone-module-standard 7,553 tokens\n  rumblingstone-narrative-style 4,369 tokens\n  rumblingstone-plans          3,720 tokens\n  rumblingstone-playtest       4,107 tokens\n  rumblingstone-prosa-documenti 1,787 tokens\n\nRepresentative queries (SKILL.md + required preload + matching reference):\n\nQuery                                        Targeted   Preload  Skill Full   vs All %\n----------------------------------------------------------------------------------------\nRules: how does grapple work?                   3,406         0      23,452      98.8%\nRules: spell DC for fireball?                   6,135         0      23,452      97.8%\nLore: who is the god of dwarves?                8,255         0      42,189      97.0%\nLore: where is Menzoberranzan?                  5,517         0      42,189      98.0%\nCampaign: what's Thorik's status?              23,962    17,945      29,822      91.2%\nCampaign: current arc state?                   21,924    17,945      29,822      92.0%\nCampaign: can artifact X be used again?        19,418    17,945      29,822      92.9%\n\nRead this honestly:\n  - 'Targeted' = what an agent loads when it follows the routing table,\n    including the files the skill's SKILL.md says to load first ('Preload').\n  - 'Skill Full' = what an agent loads if it grabs the whole matching skill.\n  - 'vs All %' = savings vs loading every md file in skills/ (the dumb case).\n  These numbers are the actual lever. The README's old 70-85% figure\n  was theoretical; this is measured.\n"
    }
   },
   "memoria": {
@@ -4414,7 +4456,12 @@
     },
     "name": "milestone_pr"
    },
-   "manifest_sha": "3c2a6484eb0a8da4"
+   "manifest_sha": "3c2a6484eb0a8da4",
+   "uscita": {
+    "codice": 2,
+    "isError": true,
+    "testo": "[milestone_pr: uscita 2 — registro rotto o errore d'uso]\n— stderr —\nusage: milestone_pr.py [-h] [--prova] [--scrivi] [--tsv TSV] [--da DA] [--a A]\n                       [--pr PR] [--descrizioni] [--stati STATI]\nmilestone_pr.py: error: serve --prova, --scrivi, --pr N o --descrizioni\n"
+   }
   },
   "milestone_pronte": {
    "argv": [
@@ -4925,7 +4972,7 @@
     },
     "name": "misura_fedelta_nli"
    },
-   "manifest_sha": "c5d35fb13d9afca0"
+   "manifest_sha": "258d3484e0cffff5"
   },
   "misura_fregio": {
    "argv": [
@@ -5037,6 +5084,61 @@
     "isError": false,
     "testo": "56 mappe · unità nemiche con nome proprio 110 · collegate a una scheda 41 · collegamenti rotti 0 · taglie discordi 0 · mappe senza scala 0\n"
    }
+  },
+  "misura_mcp_sdk": {
+   "argv": [
+    "<python>",
+    "<radice>/scripts/misura_mcp_sdk.py",
+    "--",
+    "parita"
+   ],
+   "descrittore": {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": true,
+     "readOnlyHint": true,
+     "title": "misura_mcp_sdk"
+    },
+    "description": "Misura il server MCP con l'SDK contro quello a mano: parita' tool per tool, tempo di avvio, e il bundle (numero, peso e ruote compilate di `pip download` per una piattaforma). Esce 1 se non rispetta le soglie del nodo R-305.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "comando": {
+       "description": "parita, avvio, bundle o tutto.",
+       "enum": [
+        "parita",
+        "avvio",
+        "bundle",
+        "tutto"
+       ],
+       "type": "string"
+      },
+      "json": {
+       "description": "Una riga sola.",
+       "type": "boolean"
+      },
+      "piattaforma": {
+       "description": "Piattaforma pip del bundle, es. manylinux2014_x86_64.",
+       "type": "string"
+      },
+      "prove": {
+       "description": "Prove di avvio (mediana).",
+       "type": "integer"
+      },
+      "python": {
+       "description": "Versione di Python del bundle.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "comando"
+     ],
+     "type": "object"
+    },
+    "name": "misura_mcp_sdk"
+   },
+   "manifest_sha": "3ddde32d6ce54220"
   },
   "misura_ordine": {
    "argv": [
@@ -5735,7 +5837,7 @@
    "uscita": {
     "codice": 0,
     "isError": false,
-    "testo": "Piano di ripresa: 229 punti, 28.4% chiusi\n  fatti 65 · in corso 1 · fermi 21 · aperti 142\n  età dei punti non chiusi: mediana 18 g, massima 38 g, oltre 30 g: 3\n  non verificabili: 30 · fermi su altri: R-016, R-033, R-034, R-042, R-044, R-045, R-046, R-050, R-051, R-052, R-053, R-054, R-055, R-056, R-058, R-063, R-064, R-068, R-070, R-071, R-163\n  pronti a partire: R-004, R-007, R-169, R-020, R-117, R-144, R-031, R-226, R-228, R-184, R-235, R-274, R-284, R-147, R-172, R-173, R-232, R-264, R-060, R-061, R-062, R-065, R-066, R-067, R-069, R-072, R-073, R-091, R-092, R-096, R-081, R-174, R-102, R-106, R-107, R-108, R-109, R-110, R-111, R-113, R-120, R-135, R-122, R-123, R-138, R-139, R-140, R-143, R-153, R-180, R-151, R-243, R-245, R-265, R-266, R-154, R-181, R-156, R-157, R-160, R-158, R-171, R-159, R-161, R-164, R-165, R-170, R-287, R-289\n  in corso: R-144 (limite 1)\n  deriva (lavoro-in-corso.json): PR aperte non citate nel piano: nessuna\nRegistro integro.\n"
+    "testo": "Piano di ripresa: 257 punti, 25.7% chiusi\n  fatti 66 · in corso 1 · fermi 22 · aperti 168\n  età dei punti non chiusi: mediana 19 g, massima 40 g, oltre 30 g: 5\n  non verificabili: 33 · fermi su altri: R-016, R-310, R-033, R-034, R-042, R-044, R-045, R-046, R-050, R-051, R-052, R-053, R-054, R-055, R-056, R-058, R-063, R-064, R-068, R-070, R-071, R-163\n  pronti a partire: R-004, R-007, R-300, R-301, R-302, R-306, R-307, R-308, R-020, R-117, R-144, R-031, R-226, R-228, R-184, R-235, R-274, R-284, R-296, R-147, R-172, R-173, R-232, R-264, R-060, R-061, R-062, R-065, R-066, R-067, R-069, R-072, R-073, R-091, R-092, R-096, R-081, R-174, R-102, R-106, R-107, R-108, R-109, R-110, R-111, R-113, R-120, R-135, R-122, R-123, R-138, R-139, R-140, R-143, R-153, R-180, R-151, R-243, R-245, R-265, R-266, R-154, R-181, R-156, R-157, R-160, R-158, R-171, R-159, R-161, R-164, R-165, R-170, R-287, R-289, R-292\n  in corso: R-144 (limite 1)\n  deriva (lavoro-in-corso.json): PR aperte non citate nel piano: nessuna\nRegistro integro.\n"
    }
   },
   "prove_skill": {
@@ -5879,7 +5981,7 @@
     },
     "name": "prove_skill"
    },
-   "manifest_sha": "531ebba088270cff"
+   "manifest_sha": "5185b9785d990626"
   },
   "provenienza_immagini": {
    "argv": [
@@ -5932,12 +6034,7 @@
     },
     "name": "provenienza_immagini"
    },
-   "manifest_sha": "a50b92d9fe66416d",
-   "uscita": {
-    "codice": 0,
-    "isError": false,
-    "testo": "✓ provenienza_immagini: 52 copie, 28 con master firmato C2PA, 28 con l'etichetta IPTC; 24 senza origine firmata (restano senza)\n"
-   }
+   "manifest_sha": "a50b92d9fe66416d"
   },
   "punteggio_mqm": {
    "argv": [
@@ -6250,11 +6347,77 @@
     },
     "name": "registro_letture"
    },
-   "manifest_sha": "4813186e9e95936c",
+   "manifest_sha": "4602201e4259907c",
    "uscita": {
     "codice": 0,
     "isError": false,
     "testo": "⚠️  ARC07-DEF-1-PIANO-TERRA-TERROS.md            dm: scaduta · lettore: senza impronta · playtester: senza impronta\n⚠️  ARC07-DEF-2-RITORNO-E-AFFRESCHI.md           dm: scaduta · lettore: senza impronta · playtester: senza impronta\n⚠️  ARC07-DEF-3-RESURREZIONE-HELLA.md            dm: scaduta · lettore: senza impronta · playtester: senza impronta\n⚠️  ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md            dm: scaduta · lettore: senza impronta · playtester: senza impronta\n⚠️  ARC07-DEF-5-RITORNO-HAMMERFIST.md            dm: scaduta · lettore: senza impronta · playtester: senza impronta\n⚠️  ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md          dm: nessuna lettura · lettore: nessuna lettura · playtester: nessuna lettura\n⚠️  ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md          dm: nessuna lettura · lettore: nessuna lettura · playtester: nessuna lettura\n\n⚠️  i master senza 🔒 sono in AVVISO: diventano bloccanti da soli quando hanno una lettura con impronta di lettore, playtester e DM a freddo (D4, D9).\n   avviso: 07_il Portale Della Forgia Eterna/ARC07-DEF-1-PIANO-TERRA-TERROS.md: il dm ha letto un testo che non c'e' piu' (lettura del 2026-10-01): serve una lettura nuova, o una voce «sola forma»\n   avviso: 07_il Portale Della Forgia Eterna/ARC07-DEF-2-RITORNO-E-AFFRESCHI.md: il dm ha letto un testo che non c'e' piu' (lettura del 2026-10-01): serve una lettura nuova, o una voce «sola forma»\n   avviso: 07_il Portale Della Forgia Eterna/ARC07-DEF-3-RESURREZIONE-HELLA.md: il dm ha letto un testo che non c'e' piu' (lettura del 2026-10-01): serve una lettura nuova, o una voce «sola forma»\n   avviso: 07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md: il dm ha letto un testo che non c'e' piu' (lettura del 2026-10-12): serve una lettura nuova, o una voce «sola forma»\n   avviso: 07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md: il dm ha letto un testo che non c'e' piu' (lettura del 2026-10-12): serve una lettura nuova, o una voce «sola forma»\n✓ registro_letture: nessun master sotto cancello ha una lettura da rifare\n"
+   }
+  },
+  "regola_consulta": {
+   "argv": [
+    "<python>",
+    "<radice>/scripts/regola_consulta.py"
+   ],
+   "descrittore": {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false,
+     "readOnlyHint": true,
+     "title": "regola_consulta"
+    },
+    "description": "Consulta in sola lettura le regole che i plugin di sistema hanno nei dati (R-297): condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli. Senza argomenti elenca le dodici capacità e i sistemi che le hanno; con la capacità elenca i nomi; con la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco; se ambiguo elenca i candidati). Dove il sistema non ha la capacità dice «non supportata» col motivo del plugin ed esce 3. Legge con dmcore.sistemi.dati, non scrive nulla. Dal DM: `python3 scripts/dm.py regola ...`, che passa dall'esecutore di R-235.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "capacita": {
+       "description": "La capacità da consultare (senza: l'elenco delle capacità e dei sistemi che le hanno).",
+       "enum": [
+        "condizioni",
+        "trappole",
+        "veleni-malattie",
+        "ambienti",
+        "archetipi",
+        "tratti",
+        "domini",
+        "epico",
+        "mitico",
+        "tabelle-gioco",
+        "abilita-usi",
+        "png-livelli"
+       ],
+       "type": "string"
+      },
+      "chiave": {
+       "description": "Il nome da cercare, senza maiuscole; parziale se univoco. Senza: l'elenco delle voci.",
+       "type": "string"
+      },
+      "json": {
+       "description": "Uscita JSON.",
+       "type": "boolean"
+      },
+      "sistema": {
+       "description": "Il sistema di gioco (predefinito: quello di sistemi.toml).",
+       "enum": [
+        "dnd35",
+        "dnd5e",
+        "pf1e",
+        "pf2e"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "name": "regola_consulta"
+   },
+   "manifest_sha": "50cf4b24888e0f3e",
+   "uscita": {
+    "codice": 0,
+    "isError": false,
+    "testo": "Capacità consultabili (`dm.py regola <capacità> [chiave] [--sistema S]`):\n\n  condizioni       regole.condizioni        dati in: dnd35, dnd5e, pf1e, pf2e\n  trappole         regole.trappole          dati in: dnd35, pf1e, pf2e\n  veleni-malattie  regole.veleni_malattie   dati in: dnd35, dnd5e, pf1e, pf2e\n  ambienti         regole.ambienti          dati in: dnd35, pf1e\n  archetipi        regole.archetipi         dati in: pf1e\n  tratti           regole.tratti            dati in: pf1e\n  domini           regole.domini            dati in: dnd35, pf1e\n  epico            regole.epico             dati in: dnd35\n  mitico           regole.mitico            dati in: pf1e\n  tabelle-gioco    regole.tabelle_gioco     dati in: dnd35, pf1e\n  abilita-usi      regole.abilita_usi       dati in: dnd35, dnd5e, pf1e, pf2e\n  png-livelli      creature.png_livelli     dati in: pf1e\n"
    }
   },
   "regole_claude": {
@@ -6711,12 +6874,7 @@
     },
     "name": "riscontro_libro"
    },
-   "manifest_sha": "b51f11cef6fe7969",
-   "uscita": {
-    "codice": 0,
-    "isError": false,
-    "testo": "monaco-pugno-del-destino-cr7.md                p.118 libro: monk 4 → scheda: monk 7 (+3 livelli)  | non tornano: velocita=potenziato ca=regola livelli=potenziato gs=potenziato danno=scarto\nhobgoblin-doom-hand-cleric5-cr5.md             p.118 libro: cleric 3 → scheda: cleric 5 (+2 livelli)  | non tornano: sag=potenziato ca=regola livelli=potenziato gs=potenziato danno=scarto\ngoblin-worg-raider-ftr5-cr5.md                 p.119 libro: fighter 3 → scheda: fighter 5 (+2 livelli)  | non tornano: des=potenziato livelli=potenziato gs=potenziato\nrazorfiend-green-cr9.md                        p.119 libro: 10 DV → scheda: 12 DV (+2 DV)  | non tornano: for=potenziato cos=potenziato int=potenziato sag=potenziato car=potenziato ca=potenziato livelli=potenziato\nhobgoblin-bladebearer-ftr6-cr6.md              p.119 libro: fighter 4 → scheda: fighter 6 (+2 livelli)  | non tornano: ca=regola livelli=potenziato gs=potenziato danno=non_letto\nhobgoblin-regular-warrior3-cr2.md              p.119 libro: warrior 2 → scheda: warrior 3 (+1 livelli)  | non tornano: ca=regola livelli=potenziato gs=potenziato danno=scarto\nhobgoblin-veterans-warrior6-cr5.md             p.120 libro: warrior 4 → scheda: warrior 6 (+2 livelli)  | non tornano: livelli=potenziato gs=potenziato danno=scarto\nkulkorzhul-war-adept-cr7.md                    p.120 libro: sorcerer 6 → scheda: sorcerer 7 (+1 livelli)  | non tornano: ca=regola livelli=potenziato gs=potenziato\nghost-lion-spettrale-cr8.md                    p.121 libro: 8 DV → scheda: 11 DV (+3 DV)  | non tornano: for=non_letto des=potenziato cos=non_letto int=potenziato sag=potenziato car=potenziato velocita=non_letto ca=potenziato livelli=potenziato gs=potenziato danno=scarto\nabishai-azzurro-mano-cr11.md                   p.117 libro: 7 DV → scheda: 14 DV (+7 DV)  | non tornano: for=potenziato des=potenziato cos=potenziato int=potenziato sag=potenziato car=potenziato ca=potenziato livelli=potenziato gs=potenziato danno=scarto\nlucertola-del-tuono-cr10.md                    p.117 libro: 6 DV → scheda: 12 DV (+6 DV)  | non tornano: for=non_letto des=non_letto cos=non_letto int=non_letto sag=non_letto car=non_letto ca=potenziato livelli=potenziato gs=scarto danno=non_letto\ncapitana-lorana-cr7.md                         p.122 libro: fighter 5 → scheda: fighter 6, expert 2 (+3 livelli)  | non tornano: for=potenziato des=potenziato cos=potenziato int=potenziato sag=potenziato velocita=potenziato ca=potenziato livelli=potenziato gs=potenziato danno=scarto\nrethmar-city-guard-cr2.md                      p.125 libro: warrior 1 → scheda: fighter 2 (+1 livelli)  | non tornano: for=potenziato des=potenziato cos=potenziato int=potenziato sag=potenziato car=potenziato velocita=non_letto ca=potenziato livelli=potenziato gs=potenziato danno=non_letto\nrethmar-militia-cr05.md                        p.125 libro: commoner 1 → scheda: warrior 1  | non tornano: for=potenziato des=potenziato int=potenziato sag=potenziato car=potenziato velocita=non_letto ca=potenziato livelli=potenziato gs=potenziato danno=non_letto\nozyrrandion-drago-verde-cr14.md                p.115 libro: 11 DV → scheda: 22 DV (+11 DV)  | non tornano: for=potenziato cos=potenziato int=potenziato sag=potenziato car=potenziato ca=regola livelli=potenziato gs=potenziato danno=scarto\nazarr-kul-final-cr17.md                        p.112 libro: cleric 11 → scheda: cleric 12, fighter 4 (+5 livelli)  | non tornano: des=potenziato cos=potenziato sag=potenziato velocita=potenziato ca=potenziato livelli=potenziato gs=potenziato danno=scarto\nrazorfiend-blue-cr9.md                         p.119 libro: 10 DV → scheda: 12 DV (+2 DV)  | non tornano: for=potenziato des=potenziato cos=potenziato int=potenziato car=potenziato ca=potenziato livelli=potenziato\nrazorfiend-red-cr9.md                          p.119 libro: 10 DV → scheda: 12 DV (+2 DV)  | non tornano: for=potenziato cos=potenziato int=potenziato car=potenziato ca=potenziato livelli=potenziato\nrazorfiend-white-cr9.md                        p.119 libro: 10 DV → scheda: 10 DV  | non tornano: for=potenziato cos=potenziato int=potenziato car=potenziato ca=potenziato\nrazorfiend-blackspawn-alfa-cr13.md             p.119 libro: 10 DV → scheda: 19 DV (+9 DV)  | non tornano: for=potenziato des=potenziato cos=potenziato int=potenziato car=potenziato ca=potenziato livelli=potenziato\n"
-   }
+   "manifest_sha": "b51f11cef6fe7969"
   },
   "riscontro_srd": {
    "argv": [
@@ -7003,7 +7161,7 @@
    "uscita": {
     "codice": 0,
     "isError": false,
-    "testo": "🟡 S2 campaign-group-rumblingstone: mancano 65 commit di main, il più vecchio aspetta da 8 giorni (soglia 14)\n   → git checkout campaign-group-rumblingstone && git merge origin/main (mai rebase, mai push forzato)\n🟡 S4 campaign-group-rumblingstone: 2 campi aperti al DM (2026-09-25_session-4.md 1, state.yaml 1)\n   → domande per il DM tramite il coordinatore: non si riempiono al posto suo\n   campaign-group-rumblingstone @ 7d4838ca: main mancanti 65, ultima sessione 2026-11-20\n   patch del canone 0, fuori canone 0\n✓ sincronia_giocato: nessun rosso (2 gialli)\n"
+    "testo": "🟡 S2 campaign-group-rumblingstone: mancano 128 commit di main, il più vecchio aspetta da 9 giorni (soglia 14)\n   → git checkout campaign-group-rumblingstone && git merge origin/main (mai rebase, mai push forzato)\n🟡 S4 campaign-group-rumblingstone: 2 campi aperti al DM (2026-09-25_session-4.md 1, state.yaml 1)\n   → domande per il DM tramite il coordinatore: non si riempiono al posto suo\n   campaign-group-rumblingstone @ 5d7dff55: main mancanti 128, ultima sessione 2026-11-20\n   patch del canone 0, fuori canone 0\n✓ sincronia_giocato: nessun rosso (2 gialli)\n"
    }
   },
   "sistemi": {
@@ -7049,7 +7207,7 @@
    "uscita": {
     "codice": 0,
     "isError": false,
-    "testo": "Sistemi di gioco (sistemi.toml)\n\n| Sistema | Nome | Tipo | Licenza | Stato | Skill |\n|---|---|---|---|---|---|\n| d20 | Famiglia d20 (3.5 e derivati) | famiglia | OGL 1.0a | famiglia | — |\n| dnd35 | Dungeons & Dragons 3.5 (SRD) | sistema | OGL 1.0a | attivo, rinforzo, predefinito | dnd-35-srd, dnd-35-rules, npc-villain-boosting |\n| pf1e | Pathfinder 1ª edizione (PRD) | sistema | OGL 1.0a | attivo, rinforzo | pathfinder-1e-srd |\n\nModuli con un sistema diverso dal predefinito:\n  10-stand-alone/Il Giardino di Sale e Calce PF1e → pf1e\n  10-stand-alone/Il-Drappo-di-Tarsilia → pf1e\n\nCosa sa fare ogni strumento con ogni sistema attivo\n\n| Strumento | Capacità | dnd35 | pf1e |\n|---|---|---|---|\n| build_booklet_html | stampa.etichette | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| build_monster_catalog | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| coerenza_campagna | lessico.entita | ✅ dati | ✅ dati |\n| conformita_statblocchi | creature.costruzione | ✅ dati | ✅ dati |\n| conformita_statblocchi | creature.regole_di_tipo | ✅ dati | ✅ dati |\n| conformita_statblocchi | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| conformita_statblocchi | creature.conformita | ✅ dati | ✅ dati |\n| derive_statblocks | creature.costruzione | ✅ dati | ✅ dati |\n| derive_statblocks | creature.statistiche_per_gs | ✅ dati ↪ pf1e | ✅ dati |\n| domande_developer | lessico.abilita | ✅ dati | ✅ dati |\n| export_booklet_typst | stampa.etichette | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| extract_statblocks | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| genera_attributi | creature.costruzione | ✅ dati | ✅ dati |\n| genera_creatura | creature.costruzione | ✅ dati | ✅ dati |\n| genera_creatura | creature.incantesimi | ✅ dati | ✅ dati |\n| genera_creatura | creature.liste_incantesimi | ✅ dati | ✅ dati |\n| genera_creatura | creature.statistiche_per_gs | ✅ dati ↪ pf1e | ✅ dati |\n| genera_creatura | creature.talenti | ✅ dati | ✅ dati |\n| genera_creatura | formule.regole | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| genera_creatura | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| impronta_creature | creature.costruzione | ✅ dati | ✅ dati |\n| lessico_regole | lessico.italiano | ✅ dati | ✅ dati |\n| lessico_regole | fonti.regole | ✅ dati | ✅ dati |\n| motore_scheda | creature.talenti | ✅ dati | ✅ dati |\n| motore_scheda | creature.liste_incantesimi | ✅ dati | ✅ dati |\n| riscontro_libro | creature.base | ✅ dati | ✅ dati |\n| riscontro_srd | fonti.regole | ✅ dati | ✅ dati |\n| suggest_encounter | incontri.livello | ✅ dati | ✅ dati |\n| suggest_encounter | creature.costruzione | ✅ dati | ✅ dati |\n| suggest_loot | tesoro.per_livello | ✅ dati | ✅ dati |\n| update_xp | pe.soglie | ✅ dati | ✅ dati |\n| validate_bestiario | creature.statistiche_per_gs | ✅ dati ↪ pf1e | ✅ dati |\n| validate_bestiario | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| validate_modules | termini.vietati | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| validate_prosa | lessico.abilita | ✅ dati | ✅ dati |\n| validate_standalone | termini.vietati | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| verifica_scheda | bonus.cumulo | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| verifica_scheda | creature.armi | ✅ dati | ✅ dati |\n| verifica_scheda | creature.base | ✅ dati | ✅ dati |\n| verifica_scheda | creature.conformita | ✅ dati | ✅ dati |\n| verifica_scheda | creature.costruzione | ✅ dati | ✅ dati |\n| verifica_scheda | creature.gradi | ✅ dati | ✅ dati |\n| verifica_scheda | creature.incantatori | ✅ dati | ✅ dati |\n| verifica_scheda | creature.invocazioni | ✅ dati | ⬜ non supportato |\n| verifica_scheda | creature.liste_incantesimi | ✅ dati | ✅ dati |\n| verifica_scheda | creature.prestigio | ✅ dati | ✅ dati |\n| verifica_scheda | creature.psionici | ✅ dati | ⬜ non supportato |\n| verifica_scheda | creature.regole_di_tipo | ✅ dati | ✅ dati |\n| verifica_scheda | creature.talenti | ✅ dati | ✅ dati |\n| verifica_scheda | fonti.regole | ✅ dati | ✅ dati |\n| verifica_scheda | formule.regole | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| verifica_scheda | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| verifica_talenti | creature.talenti | ✅ dati | ✅ dati |\n\nCapacità del catalogo per sistema (dati · codice · non supportato · mancante)\n  dnd35: 27 · 0 · 0 · 0\n  pf1e: 25 · 0 · 2 · 0\n"
+    "testo": "Sistemi di gioco (sistemi.toml)\n\n| Sistema | Nome | Tipo | Licenza | Stato | Skill |\n|---|---|---|---|---|---|\n| d20 | Famiglia d20 (3.5 e derivati) | famiglia | OGL 1.0a | famiglia | — |\n| dnd35 | Dungeons & Dragons 3.5 (SRD) | sistema | OGL 1.0a | attivo, rinforzo, predefinito | dnd-35-srd, dnd-35-rules, npc-villain-boosting |\n| dnd5e | D&D 5e (SRD 5.2.1) | sistema | CC-BY-4.0 | spento | — |\n| pf1e | Pathfinder 1ª edizione (PRD) | sistema | OGL 1.0a | attivo, rinforzo | pathfinder-1e-srd |\n| pf2e | Pathfinder 2e (Archives of Nethys) | sistema | OGL 1.0a e Paizo Community Use Policy | spento | — |\n\nModuli con un sistema diverso dal predefinito:\n  10-stand-alone/Il Giardino di Sale e Calce PF1e → pf1e\n  10-stand-alone/Il-Drappo-di-Tarsilia → pf1e\n\nCosa sa fare ogni strumento con ogni sistema attivo\n\n| Strumento | Capacità | dnd35 | pf1e |\n|---|---|---|---|\n| build_booklet_html | stampa.etichette | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| build_monster_catalog | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| coerenza_campagna | lessico.entita | ✅ dati | ✅ dati |\n| conformita_statblocchi | creature.costruzione | ✅ dati | ✅ dati |\n| conformita_statblocchi | creature.regole_di_tipo | ✅ dati | ✅ dati |\n| conformita_statblocchi | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| conformita_statblocchi | creature.conformita | ✅ dati | ✅ dati |\n| derive_statblocks | creature.costruzione | ✅ dati | ✅ dati |\n| derive_statblocks | creature.statistiche_per_gs | ✅ dati ↪ pf1e | ✅ dati |\n| domande_developer | lessico.abilita | ✅ dati | ✅ dati |\n| export_booklet_typst | stampa.etichette | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| extract_statblocks | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| genera_attributi | creature.costruzione | ✅ dati | ✅ dati |\n| genera_creatura | creature.costruzione | ✅ dati | ✅ dati |\n| genera_creatura | creature.incantesimi | ✅ dati | ✅ dati |\n| genera_creatura | creature.liste_incantesimi | ✅ dati | ✅ dati |\n| genera_creatura | creature.statistiche_per_gs | ✅ dati ↪ pf1e | ✅ dati |\n| genera_creatura | creature.talenti | ✅ dati | ✅ dati |\n| genera_creatura | formule.regole | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| genera_creatura | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| impronta_creature | creature.costruzione | ✅ dati | ✅ dati |\n| lessico_regole | lessico.italiano | ✅ dati | ✅ dati |\n| lessico_regole | fonti.regole | ✅ dati | ✅ dati |\n| motore_scheda | creature.talenti | ✅ dati | ✅ dati |\n| motore_scheda | creature.liste_incantesimi | ✅ dati | ✅ dati |\n| regola_consulta | creature.png_livelli | ⬜ non supportato | ✅ dati |\n| regola_consulta | regole.abilita_usi | ✅ dati | ✅ dati |\n| regola_consulta | regole.ambienti | ✅ dati | ✅ dati |\n| regola_consulta | regole.archetipi | ⬜ non supportato | ✅ dati |\n| regola_consulta | regole.condizioni | ✅ dati | ✅ dati |\n| regola_consulta | regole.domini | ✅ dati | ✅ dati |\n| regola_consulta | regole.epico | ✅ dati | ⬜ non supportato |\n| regola_consulta | regole.mitico | ⬜ non supportato | ✅ dati |\n| regola_consulta | regole.tabelle_gioco | ✅ dati | ✅ dati |\n| regola_consulta | regole.trappole | ✅ dati | ✅ dati |\n| regola_consulta | regole.tratti | ⬜ non supportato | ✅ dati |\n| regola_consulta | regole.veleni_malattie | ✅ dati | ✅ dati |\n| riscontro_libro | creature.base | ✅ dati | ✅ dati |\n| riscontro_srd | fonti.regole | ✅ dati | ✅ dati |\n| suggest_encounter | incontri.livello | ✅ dati | ✅ dati |\n| suggest_encounter | creature.costruzione | ✅ dati | ✅ dati |\n| suggest_loot | tesoro.per_livello | ✅ dati | ✅ dati |\n| update_xp | pe.soglie | ✅ dati | ✅ dati |\n| validate_bestiario | creature.statistiche_per_gs | ✅ dati ↪ pf1e | ✅ dati |\n| validate_bestiario | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| validate_modules | termini.vietati | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| validate_prosa | lessico.abilita | ✅ dati | ✅ dati |\n| validate_standalone | termini.vietati | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| verifica_scheda | bonus.cumulo | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| verifica_scheda | creature.armi | ✅ dati | ✅ dati |\n| verifica_scheda | creature.base | ✅ dati | ✅ dati |\n| verifica_scheda | creature.conformita | ✅ dati | ✅ dati |\n| verifica_scheda | creature.costruzione | ✅ dati | ✅ dati |\n| verifica_scheda | creature.gradi | ✅ dati | ✅ dati |\n| verifica_scheda | creature.incantatori | ✅ dati | ✅ dati |\n| verifica_scheda | creature.invocazioni | ✅ dati | ⬜ non supportato |\n| verifica_scheda | creature.liste_incantesimi | ✅ dati | ✅ dati |\n| verifica_scheda | creature.prestigio | ✅ dati | ✅ dati |\n| verifica_scheda | creature.psionici | ✅ dati | ⬜ non supportato |\n| verifica_scheda | creature.regole_di_tipo | ✅ dati | ✅ dati |\n| verifica_scheda | creature.talenti | ✅ dati | ✅ dati |\n| verifica_scheda | fonti.regole | ✅ dati | ✅ dati |\n| verifica_scheda | formule.regole | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| verifica_scheda | statblocco.campi | ✅ dati ↪ d20 | ✅ dati ↪ d20 |\n| verifica_talenti | creature.talenti | ✅ dati | ✅ dati |\n\nCapacità del catalogo per sistema (dati · codice · non supportato · mancante)\n  dnd35: 36 · 0 · 4 · 0\n  pf1e: 37 · 0 · 3 · 0\n"
    }
   },
   "skill_scanner": {
@@ -7673,7 +7831,7 @@
     },
     "name": "tools_manifest"
    },
-   "manifest_sha": "f9c4501806a2a4a7",
+   "manifest_sha": "0367c5ef5873d588",
    "uscita": {
     "codice": 2,
     "isError": true,
@@ -7790,12 +7948,7 @@
     },
     "name": "validate_booklets"
    },
-   "manifest_sha": "2b31ffda9e0b14eb",
-   "uscita": {
-    "codice": 0,
-    "isError": false,
-    "testo": "  · 22 avvisi di parità fra le due catene (--spiega per l'elenco)\n✓ validate_booklets: 22 manifest — ok\n"
-   }
+   "manifest_sha": "2b31ffda9e0b14eb"
   },
   "validate_corredo": {
    "argv": [
@@ -8683,12 +8836,7 @@
     },
     "name": "verifica_talenti"
    },
-   "manifest_sha": "7f0ac1c4f574a0de",
-   "uscita": {
-    "codice": 0,
-    "isError": false,
-    "testo": "✓ verifica_talenti: 77 schede con talenti, 0 violazioni in 0 schede, 7 prerequisiti non verificabili, 4 nomi non riconosciuti\n"
-   }
+   "manifest_sha": "7f0ac1c4f574a0de"
   },
   "vincolo_skill": {
    "argv": [
@@ -8828,7 +8976,7 @@
     },
     "name": "voto_scrittura"
    },
-   "manifest_sha": "4867e35907beb6c0",
+   "manifest_sha": "156439a7d5d2abfa",
    "uscita": {
     "codice": 0,
     "isError": false,

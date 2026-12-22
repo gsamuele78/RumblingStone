@@ -784,6 +784,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-315, R-316 · Dal: 2026-12-21 · Fonte: ADR-0193; richiesta di Jfs del 21/12 (cmsg_019sykApdKEBBe8D8NJyiFEGU1hyFFePEftEtkWPBAtrLD, cmsg_019sykApdKEBBe8D8NJyiFEGC2zi3TEM4pAqFG2KWSPyyv) · Budget: 120 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
   - Chiusura: i 20 sottocomandi e i tool oggi cablati (ComfyUI, pubblicazione Homebrewery, mappe, stampa) passano al registro e, dove ha senso, a plugin accendibili, un lotto per PR. Ogni lotto lascia identiche le uscite (`cattura_uscite_tool.py`), il tempo di avvio di `dm.py` non peggiora oltre la soglia scritta nel primo lotto, e `doctor` resta verde. Il nodo si chiude quando nel manifest non resta un comando fuori dal registro; i lotti sono dichiarati nella PR.  <!-- validate-docs: futuro -->
   - Misura: `python3 scripts/dm.py registro --check` e `python3 scripts/tests/cattura_uscite_tool.py` escono 0.
+  - Lotti: 1 (22/12) il meccanismo `strumenti`, il criterio verificato (`integrazioni --check`), la foto rifatta e il plugin «immagini» con comfyui_batch, gpu_orchestra e kaggle_attesa; restano 23 candidati con la stessa ragione (rete o eseguibile esterno), a lotti.
   - Criteri:
     - [ ] nessun comando resta fuori dal registro · `python3 scripts/dm.py registro --check`
     - [ ] le uscite sono identiche alla foto di prima · `python3 scripts/tests/cattura_uscite_tool.py`

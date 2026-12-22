@@ -25,6 +25,11 @@ modulo = "plugin.py"
 # Le capacità che offre, per nome. Facoltativo.
 capacita = ["esempio.saluto"]
 
+# I tool di scripts/tools.manifest.json che appartengono a questo plugin (R-317): spento il plugin,
+# escono dal registro, dal server MCP e dall'API. Vuoto se il plugin ha solo i suoi comandi.
+# Un plugin ha almeno un comando in [comandi.NOME] o un tool qui. Esempio: ["comfyui_batch"]
+strumenti = []
+
 # Ciò che serve fuori dal repo: un pacchetto Python, un binario o un servizio.
 # Facoltativo. `obbligatoria = false` vuol dire che il plugin parte lo stesso.
 [[dipendenze_esterne]]
