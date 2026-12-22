@@ -1,5 +1,5 @@
-"""R-322, lotto 3: il grado di sfida di un druido in forma selvatica (SRD 3.5, «Druid», Wild Shape:
-la forma non cambia il grado del personaggio), e le razze che restano non verificabili col loro motivo."""
+"""R-322, lotto 3: il grado di sfida di un druido in forma selvatica (lettura nostra:
+la forma selvatica non cambia i livelli, quindi nemmeno il grado), e le razze che restano non verificabili col loro motivo."""
 from __future__ import annotations
 
 import json
