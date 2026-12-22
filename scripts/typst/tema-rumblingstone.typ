@@ -208,6 +208,8 @@
   // la forma che contiene il numero di pagina col fregio «piede»: la targa antica,
   // o una delle alternative (stemmi/CREDITI.md)
   sigillo: sys.inputs.at("sigillo", default: "antica"),
+  // la forma della bandella in basso: «piatta» (default), «filo», «coda», «cartiglio»
+  bandella: sys.inputs.at("bandella", default: "piatta"),
 )
 #let inchiostroLeggi = rgb("#5b3417")
 
@@ -228,8 +230,8 @@
 #let _fregio-colori = (rosso, seppia, rgb("#3b5a3a"), rgb("#2d4a62"), rgb("#55375c"))
 // nelle prove del piè la linguetta sta ferma in alto e il capitolo si riconosce
 // dalla tinta: dodici toni scuri, tutti leggibili col testo avorio (Jfs 22/12)
-#let _fregio-tinte = ("#7d2b1f", "#8a4b12", "#6b5a14", "#3b5a1f", "#1f5a3c", "#14565a",
-                     "#1f4a70", "#2b3478", "#4a2d78", "#6e2568", "#7d1f45", "#4a4a4a").map(h => rgb(h))
+#let _fregio-tinte = ("#7d2b1f", "#784110", "#5d4e11", "#39571e", "#1f5a3c", "#14565a",
+                     "#1f4a70", "#2b3478", "#4a2d78", "#6e2568", "#4a4a4a", "#7d1f45").map(h => rgb(h))
 #let _fregio-romano = regex("^([IVXL]+)\s*[·.\-–—]\s*")
 // «lunga» (Jfs 19/12): la linguetta lunga a destra e a sinistra, con il numero
 // del capitolo in un medaglione, il titolo del volume e l'elenco delle parti del
@@ -428,6 +430,44 @@
     ]
   ])
 }
+// Le bandelle in confronto (Jfs 22/12, `--input bandella=`): «filo» è disegno
+// nostro, con le cuspidi e il filo d'oro della targa antica; «coda» e «cartiglio»
+// vengono da Openclipart, CC0 (stemmi/CREDITI.md). Le code restano in scala, si
+// allunga solo il tratto piano, dove sta la scritta.
+#let _bandella(forma, colore, larga, scritta) = {
+  let alta = if forma == "cartiglio" { 15pt } else { 17pt }
+  if forma == "filo" {
+    let p = 9pt
+    box(width: larga, height: alta, {
+      place(polygon(fill: colore, stroke: (paint: _oro, thickness: 1pt, join: "miter"),
+        (0pt, alta / 2), (p, 0pt), (larga - p, 0pt), (larga, alta / 2), (larga - p, alta), (p, alta)))
+      for y in (2.4pt, alta - 2.4pt) {
+        place(dx: p, dy: y, line(length: larga - 2 * p, stroke: 0.4pt + _oro))
+      }
+      for x in (p - 1pt, larga - p - 4pt) {
+        place(dx: x, dy: alta / 2 - 2.5pt, polygon(fill: _oro, (2.5pt, 0pt), (5pt, 2.5pt), (2.5pt, 5pt), (0pt, 2.5pt)))
+      }
+      place(dx: p + 9pt, box(width: larga - 2 * p - 18pt, height: alta, align(horizon, scritta)))
+    })
+  } else {
+    // (file, rapporto altezza/larghezza, inizio e fine del tratto piano in
+    // frazioni dell'altezza, larghezza di una coda in frazione del disegno)
+    let (rapporto, su, giu, coda) = if forma == "coda" {
+      (355 / 2637, 0.0, 0.50, 0.23)
+    } else { (214.31 / 1276.2, 0.345, 0.958, 0.235) }
+    let H = alta / (giu - su)
+    let W = H / rapporto
+    let c = W * coda
+    let img = image(bytes(read("stemmi/bandella-" + forma + ".svg").replace("currentColor", colore.to-hex())),
+                    format: "svg", width: W, height: H)
+    box(width: larga, height: alta, {
+      place(dy: -H * su, box(width: c, height: H, clip: true, img))
+      place(dx: larga - c, dy: -H * su, box(width: c, height: H, clip: true, place(dx: c - W, img)))
+      place(dx: c - 0.5pt, rect(width: larga - 2 * c + 1pt, height: alta, fill: colore))
+      place(dx: c, box(width: larga - 2 * c, height: alta, align(horizon, scritta)))
+    })
+  }
+}
 // Il nastro in basso della linguetta lunga: capitolo e sottocapitolo, col numero
 // di pagina in un badge sul lato esterno (a destra sulle destre, a sinistra sulle
 // sinistre). Sta nel piede della pagina, dove c'era il numero.
@@ -449,7 +489,7 @@
     box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
       #text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#pag]]
   }
-  let larg = page.width - 3.5cm - 30pt
+  let larg = page.width - 3.5cm - 30pt - (if VARIANTE.bandella == "piatta" { 0pt } else { 130pt })
   // col piè la scritta è più grande (Jfs 22/12: a 7 pt si legge poco)
   let grande = modo in _PIEDE
   let provo(s) = text(font: TITOLI, size: if grande { 9.5pt } else { 7pt },
@@ -463,8 +503,14 @@
       parole.join(" ") + "…"
     }
   }
-  let band = box(width: 1fr, fill: d.colore, radius: 2pt, inset: (x: 6pt, y: if grande { 3.5pt } else { 3pt }))[
-    #align(if destra { left } else { right })[#provo(upper(testo-fit))]]
+  let scritta = align(if destra { left } else { right })[#provo(upper(testo-fit))]
+  let band = if VARIANTE.bandella == "piatta" {
+    box(width: 1fr, fill: d.colore, radius: 2pt, inset: (x: 6pt, y: if grande { 3.5pt } else { 3pt }))[#scritta]
+  } else {
+    // le code restano a 5 mm dal bordo e le volute sotto l'ultima riga del corpo
+    let sposta = if VARIANTE.bandella == "coda" { -3pt } else if VARIANTE.bandella == "cartiglio" { 1.5pt } else { 0pt }
+    box(width: 1fr, move(dy: sposta, layout(spazio => _bandella(VARIANTE.bandella, d.colore, spazio.width, scritta))))
+  }
   // col piè il numero sta nella colonna della linguetta (`_sigillo-pagina`)
   if modo in _PIEDE { return grid(columns: 1fr, band) }
   grid(columns: if destra { (1fr, auto) } else { (auto, 1fr) }, column-gutter: 4pt, align: horizon,
