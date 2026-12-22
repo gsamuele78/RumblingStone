@@ -1379,6 +1379,27 @@ def _nome_del_titolo(testo: str) -> str:
     return re.split(r"\s*(?:[(\[]|\s[—–-]\s)", primo, maxsplit=1)[0].strip().lower()
 
 
+def _base_dal_titolo_esatto(testo: str, sistema: str) -> "tuple[str, dict] | None":
+    """La base che il titolo dichiara: solo se il titolo è il suo nome esatto (R-322, lotto B3).
+
+    «Myconid Sovereign (sovrano miconide)» dichiara «myconid sovereign». Non la dichiara un titolo che
+    contiene la base con un nome proprio o un archetipo («Ogre Skullcrusher», «Flind (Gnoll Elite)»),
+    né un titolo il cui nome la riga Source fa dire a un'altra base. I livelli di classe nel titolo
+    («Loxo Warrior 3») non sono il nome: si tolgono prima del confronto."""
+    from dmcore import creature_base as CB
+    if CB._ARCHETIPO.search(testo.split("\n", 1)[0]):
+        return None
+    nome = re.sub(r"\s+[a-zà-ú]+\s+\d+$", "", _nome_del_titolo(testo))
+    chiave = next((k for c, k in CB._nomi(sistema) if nome in (c, c + "s")), None)
+    if chiave is None:
+        return None
+    m = _FONTE_SCHEDA.search(testo)
+    altra = CB.dichiarata(m.group(1), sistema) if m and m.group(1).strip() else None
+    if altra is not None and altra[0] != chiave:
+        return None
+    return chiave, CB.tabella(sistema)[chiave]
+
+
 #: «Large animal (forma selvatica: orso bruno), Druido 10»: la scheda è la forma dell'animale
 _FORMA_SELVATICA = re.compile(r"forma selvatica\s*:\s*([^),;]+)", re.I)
 
@@ -1439,8 +1460,7 @@ def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str,
     if trovata is None and un_blocco and dal_titolo:
         # il titolo è il nome della creatura e basta («Bebilith (guardiano) [SRD]»): vale solo se
         # è proprio il nome di una creatura base, mai se la contiene («Ogre Skullcrusher»)
-        nome = _nome_del_titolo(testo)
-        trovata = next(((k, CB.tabella(sistema)[k]) for c, k in CB._nomi(sistema) if nome in (c, c + "s")), None)
+        trovata = _base_dal_titolo_esatto(testo, sistema)
     if trovata is None and ("dragon" in tipo_ or (not tipo_ and un_blocco)):
         # un drago vero: il colore sta nel tipo o, con un blocco solo, nel titolo della scheda
         trovata = CB.drago((sb.tipo or "") + (" " + testo.split("\n", 1)[0] if un_blocco else ""), taglia, sistema)
@@ -1912,7 +1932,7 @@ def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
     dv_razziali = max(0, dv_razziali - max(0, sum(livelli.values()) - classi_nei_gruppi))
     with contextlib.redirect_stderr(io.StringIO()):
         blocchi = list(C._recinti_del_master(s.testo))
-    trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema) if blocchi else None
+    trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema, dal_titolo=True) if blocchi else None
     if trovata is None and blocchi and "undead" in (blocchi[0]["sb"].tipo or "").lower():     # la base dichiarata accanto a un modello, che qui sa applicare il suo grado
         trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema, col_modello=True)
     dove = " ".join((s.tipo or "", righe[0] if righe else "", p.stem.replace("-", " ")))
@@ -1937,7 +1957,13 @@ def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
         # anche dove la regola non ha la base: il numero è la decisione, non un conto da rifare
         if _variante_del_dm(_VARIANTE_GS, s.testo, GS.scritto(ha)):
             return [], []
-        return [], [dict(base, regola="numero.gs", testo=esito["perche"])]
+        perche = esito["perche"]
+        if trovata is None and "avanzata per dadi vita" in perche:
+            # il titolo non dichiara la base (R-322, lotto B3): nessun avanzamento si conta da una base solo trovata per nome
+            perche = (f"la scheda non dichiara la sua base: il titolo «{_nome_del_titolo(s.testo)}» non è il nome "
+                      f"esatto di una creatura base (archetipo, nome proprio o altra base nella fonte): "
+                      f"il conto dei dadi vita non si fa")
+        return [], [dict(base, regola="numero.gs", testo=perche)]
     if esito["min"] <= ha <= esito["max"] or _variante_del_dm(_VARIANTE_GS, s.testo, GS.scritto(ha)):
         return [], []
     atteso = GS.scritto(esito["min"]) if esito["min"] == esito["max"] else (
