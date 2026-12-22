@@ -104,42 +104,6 @@
    ]
   },
   {
-   "terrain": "🏰",
-   "rect": [
-    72.0,
-    31.5,
-    1.5,
-    21.0
-   ]
-  },
-  {
-   "terrain": "🏰",
-   "rect": [
-    106.5,
-    31.5,
-    1.5,
-    19.5
-   ]
-  },
-  {
-   "terrain": "🏰",
-   "rect": [
-    73.5,
-    51.0,
-    15.0,
-    1.5
-   ]
-  },
-  {
-   "terrain": "🏰",
-   "rect": [
-    91.5,
-    51.0,
-    13.5,
-    1.5
-   ]
-  },
-  {
    "terrain": "🟦",
    "rect": [
     100.5,
@@ -227,6 +191,62 @@
     51.0,
     6.0,
     4.5
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    0.0,
+    30.0,
+    33.0,
+    37.5
+   ],
+   "label": "Parete del fianco ovest (cortile interno, +100 m)"
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    33.0,
+    42.0,
+    3.0,
+    25.5
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    36.0,
+    42.0,
+    3.0,
+    10.5
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    147.0,
+    30.0,
+    33.0,
+    37.5
+   ],
+   "label": "Parete del fianco est (cortile interno, +100 m)"
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    144.0,
+    42.0,
+    3.0,
+    25.5
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    141.0,
+    42.0,
+    3.0,
+    10.5
    ]
   }
  ],
@@ -639,14 +659,16 @@
    "at": [
     73.5,
     39.0
-   ]
+   ],
+   "label": "Resti della gru del 372: basamento e anelli di ferro"
   },
   {
    "type": "🏗",
    "at": [
     105.0,
     39.0
-   ]
+   ],
+   "label": "Resti della gru del 372: basamento e anelli di ferro"
   },
   {
    "type": "🏮",
@@ -655,7 +677,8 @@
     31.5,
     3.0,
     1.5
-   ]
+   ],
+   "label": "Fucina originale del 372, spenta, al suo posto"
   },
   {
    "type": "🔔",
@@ -675,8 +698,9 @@
    "type": "🗼",
    "at": [
     106.5,
-    51.0
-   ]
+    58.5
+   ],
+   "label": "Torre est del 372: mozzicone nel muro sud"
   },
   {
    "type": "🗿",
@@ -689,20 +713,12 @@
    "label": "Statua del Re Antenato: la statua del 372, alta 4 m, base 3 × 3 m, appoggiata al muro nord del nucleo e sull'asse della Porta Interna; dietro, il tunnel di fuga"
   },
   {
-   "type": "🚪",
-   "rect": [
-    88.5,
-    51.0,
-    3.0,
-    1.5
-   ]
-  },
-  {
-   "type": "🚪",
+   "type": "🧱",
    "at": [
     105.0,
-    51.0
-   ]
+    60.0
+   ],
+   "label": "Postierla del 372, murata nella Porta Interna"
   },
   {
    "type": "🪨",
@@ -786,6 +802,106 @@
     3.0
    ],
    "label": "Sala lunga ovest: cappella (porta sul cortile)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    72.0,
+    34.5,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    106.5,
+    34.5,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    72.0,
+    43.5,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    106.5,
+    43.5,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    72.0,
+    54.0,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    106.5,
+    54.0,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    36.0,
+    52.5,
+    3.0,
+    15.0
+   ],
+   "label": "Cengia ovest: l'unica salita alla breccia"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    141.0,
+    52.5,
+    3.0,
+    15.0
+   ],
+   "label": "Cengia est: l'unica salita alla breccia"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    0.0,
+    67.5,
+    39.0,
+    42.0
+   ],
+   "label": "Ghiaione ripido sotto il fianco ovest (dal piano a +80 m)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    150.0,
+    67.5,
+    30.0,
+    42.0
+   ],
+   "label": "Ghiaione ripido sotto il fianco est"
   }
  ],
  "units": [
