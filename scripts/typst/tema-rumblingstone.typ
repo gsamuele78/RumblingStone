@@ -676,7 +676,10 @@
     inset: (x: 6pt, y: 4.5pt),
     fill: (_, row) => if row == 0 { seppia.lighten(60%) }
                       else if calc.odd(row) { boxLato } else { none },
-    ..celle
+    // la prima riga è la testata: Typst non la lascia sola in fondo a una
+    // colonna e la ripete se la tabella continua (R-345)
+    table.header(repeat: true, ..celle.pos().slice(0, n)),
+    ..celle.pos().slice(n),
   )
   let corpo = block(breakable: true, griglia)
   // `clearance` 18pt, non 10: con 10 la riga della `sezione` di un float in
