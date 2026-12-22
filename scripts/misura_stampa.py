@@ -255,6 +255,20 @@ def _testo_fuori_fregio(pagina) -> str:
     return "\n".join(out) + "\n"
 
 
+def _numero_nella_targa(testo: str, bbox, pagina) -> bool:
+    """Il numero di pagina nella targa del piè (tema, fregio «piede»): solo cifre,
+    nell'angolo basso esterno, fra 5 mm e 5 mm + 22,5 pt dal bordo del foglio.
+    Sta fuori dall'area di stampa per scelta (Jfs 22/12), come la linguetta."""
+    if not testo.isdigit() or len(testo) > 4:
+        return False
+    da = 0.5 / 2.54 * 72 - 0.5
+    fino = da + 22.5 + 1
+    w, h = pagina.rect.width, pagina.rect.height
+    x0, x1 = bbox[0], bbox[2]
+    nel_lato = (da <= x0 and x1 <= fino) or (w - fino <= x0 and x1 <= w - da)
+    return nel_lato and h - 72 <= bbox[1] and bbox[3] <= h - 24
+
+
 def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
     import pymupdf
     doc = pymupdf.open(pdf)
@@ -291,7 +305,7 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
                     # giustificata porta con sé lo spazio finale.
                     inchiostro = pymupdf.Rect(min(c["bbox"][0] for c in glifi), min(c["bbox"][1] for c in glifi),
                                               max(c["bbox"][2] for c in glifi), max(c["bbox"][3] for c in glifi))
-                    if not dentro.contains(inchiostro):
+                    if not dentro.contains(inchiostro) and not _numero_nella_targa(testo, inchiostro, pagina):
                         fuori.append((n, testo[:40]))
                 # Si conta la riga, non lo span: un glifo che cade su un font
                 # di sistema spezza lo span, e i font di sistema cambiano da

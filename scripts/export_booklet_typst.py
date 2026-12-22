@@ -1570,11 +1570,12 @@ def main() -> int:
                          "due pagine per foglio A4 con «dm volume --imposto», e il corpo "
                          "resta leggibile invece di scendere al 71%%")
     ap.add_argument("--sigillo", choices=("sigillo", "scudo", "runa", "antica", "drago", "alloro", "alato", "stendardo", "nastro", "ulivo", "cartiglio"), default=None,
-                    help="la forma del numero di pagina nelle prove del piè (piede-a, piede-b)")
-    ap.add_argument("--fregio", choices=("destra", "entrambe", "lunga", "nessuno", "piede-a", "piede-b", "piede-c"), default=None,
-                    help="il fregio del margine esterno (ADR-0189): «lunga» (default del tema) la "
-                         "linguetta lunga a destra e a sinistra con le parti del capitolo e il "
-                         "nastro in basso; «destra» e «entrambe» la linguetta a tre righe (solo "
+                    help="la forma che contiene il numero di pagina col fregio «piede» (default del "
+                         "tema: la targa antica; autori e licenze in typst/stemmi/CREDITI.md)")
+    ap.add_argument("--fregio", choices=("destra", "entrambe", "piede", "lunga", "nessuno"), default=None,
+                    help="il fregio del margine esterno: «piede» (default del tema) linguetta a destra, "
+                         "booklet e capitolo in basso, numero nella targa; «lunga» la linguetta su "
+                         "entrambe le facciate (ADR-0189); «destra» e «entrambe» la linguetta a tre righe (solo "
                          "sulle destre, o anche a sinistra); «nessuno» il libro di prima")
     ap.add_argument("--per-scheda", action="store_true",
                     help="in più, un PDF per ogni scheda in schede/ (da mandare a un giocatore solo)")

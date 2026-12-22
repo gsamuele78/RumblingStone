@@ -254,35 +254,41 @@ class TestFregioLungo(unittest.TestCase):
                          [w for w in parole(senza) if w.isalpha() and w.lower() in ("testo", "uno", "due", "tre", "altro")])
 
 
-class TestPiedeInProva(unittest.TestCase):
-    """Le due prove del piè di pagina (Jfs 22/12), non ancora decise: «piede-a» solo il capitolo nel
-    nastro; «piede-b» capitolo a sinistra, sezione a destra, solo il numero sulle aperture."""
+class TestNumeroNellaTarga(unittest.TestCase):
+    def test_solo_cifre_nell_angolo_basso_esterno(self):
+        import misura_stampa
+        p = type("P", (), {"rect": type("R", (), {"width": 595.0, "height": 842.0})()})()
+        f = misura_stampa._numero_nella_targa
+        self.assertTrue(f("31", (560, 790, 572, 806), p))
+        self.assertTrue(f("32", (20, 790, 32, 806), p))
+        self.assertFalse(f("testo", (20, 790, 32, 806), p))
+        self.assertFalse(f("31", (2, 790, 12, 806), p))      # a meno di 5 mm dal bordo
+        self.assertFalse(f("31", (560, 825, 572, 838), p))   # troppo in basso
+
+
+class TestPiede(unittest.TestCase):
+    """Il piè di pagina scelto da Jfs il 22/12 (fregio=piede, default del tema)."""
 
     CORPO = TestFregioLungo.CORPO
 
     def _basso(self, pagina):
-        return " ".join(w[4] for w in pagina.get_text("words") if w[1] > pagina.rect.height - 60).upper()
+        clip = pymupdf.Rect(0, pagina.rect.height - 60, pagina.rect.width, pagina.rect.height)
+        return pagina.get_text("text", clip=clip).upper()
 
     def test_linguetta_solo_sulle_destre(self):
-        for modo in ("piede-a", "piede-b"):
-            doc = TestFregioCompilato()._pdf(self.CORPO, modo)
-            lati = {lg["lato"] for p in list(doc)[1:] for lg in misura_fregio._linguette(p, "nostro")}
-            self.assertEqual(lati, {"destra"}, modo)
+        doc = TestFregioCompilato()._pdf(self.CORPO, "piede")
+        lati = {lg["lato"] for p in list(doc)[1:] for lg in misura_fregio._linguette(p, "nostro")}
+        self.assertEqual(lati, {"destra"})
 
-    def test_a_solo_il_capitolo_su_destre_e_sinistre(self):
-        doc = TestFregioCompilato()._pdf(self.CORPO, "piede-a")
-        for i in (3, 4):
-            basso = self._basso(doc[i])
-            self.assertIn("UNO", basso)
-            self.assertNotIn("PARTE", basso)
-            self.assertIn(str(i + 1), basso.split())
-
-    def test_b_capitolo_a_sinistra_sezione_a_destra_e_apertura_col_solo_numero(self):
-        doc = TestFregioCompilato()._pdf(self.CORPO, "piede-b")
-        self.assertNotIn("PARTE", self._basso(doc[3]))      # sinistra: capitolo
-        self.assertIn("UNO", self._basso(doc[3]))
-        self.assertIn("TERZA PARTE", self._basso(doc[4]))   # destra: sezione
-        self.assertEqual(self._basso(doc[2]).split(), ["3"])  # apertura di capitolo
+    def test_booklet_a_sinistra_capitolo_a_destra_numero_nella_targa(self):
+        doc = TestFregioCompilato()._pdf(self.CORPO, "piede")
+        sinistra, destra = self._basso(doc[1]), self._basso(doc[2])
+        self.assertIn("PROVA", sinistra)
+        self.assertNotIn("UNO", sinistra)
+        self.assertIn("UNO", destra)
+        self.assertNotIn("I ·", destra)
+        self.assertIn("2", sinistra.split())
+        self.assertIn("3", destra.split())
 
 
 if __name__ == "__main__":
