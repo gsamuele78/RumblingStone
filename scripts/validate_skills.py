@@ -3,10 +3,11 @@
 validate_skills.py — CI gate for the RumblingStone skill trees.
 
 Checks (hard errors, exit 1):
-  1. Every skills/<name>/SKILL.md has YAML frontmatter that validates against
-     scripts/schemas/skill_frontmatter.schema.json (R-307), applied by
-     `jsonschema`; an unknown field is a warning. On top of the schema: name ==
-     directory name, no key written twice, description not only whitespace.
+  1. Every skills/<name>/SKILL.md has readable YAML frontmatter, with no key
+     written twice and no YAML alias, name == directory name, and a description
+     that is text, not empty or only whitespace, at most 1024 characters.
+  A markdown file of skills/ that cannot be read (not UTF-8, a directory, a
+  broken link) is an error too.
   2. Every markdown link [text](path) in skills/**/*.md that points to a
      relative path resolves to an existing file/dir (repo-relative fallback).
   3. Every data YAML in scripts/ (catalogs, alliances, loot, map templates)
@@ -16,6 +17,11 @@ Checks (hard errors, exit 1):
      - every skills/<name>/ cited in AGENTS.md exists on disk
 
 Warnings (printed, exit 0):
+  - `schema (avviso): ...`: the frontmatter does not validate against
+    scripts/schemas/skill_frontmatter.schema.json (R-307), applied by
+    `jsonschema`, or a `metadata` key is not text. A warning while `jsonschema`
+    is in the testing channel (ADR-0099); without it, one warning says so.
+  - a frontmatter field the specification does not list.
   - reference files not mentioned anywhere in their skill's SKILL.md
     (orphaned references an agent would never load).
 
@@ -53,8 +59,18 @@ class _SenzaDoppioni(yaml.SafeLoader):
     """SafeLoader che rifiuta una chiave scritta due volte: PyYAML tiene l'ultima e tace."""
 
 
-class ChiaveRipetuta(yaml.YAMLError):
-    pass
+class FrontmatterRifiutato(yaml.YAMLError):
+    """YAML che si legge ma che il frontmatter di una skill non ammette."""
+
+
+def _componi_senza_alias(loader, parent, index):
+    # un alias ripetuto a strati occupa poco qui e tutta la memoria in chi lo percorre
+    if loader.check_event(yaml.events.AliasEvent):
+        raise FrontmatterRifiutato("alias YAML non ammessi nel frontmatter: scrivi il valore per esteso")
+    return yaml.SafeLoader.compose_node(loader, parent, index)
+
+
+_SenzaDoppioni.compose_node = _componi_senza_alias
 
 
 def _mappa_senza_doppioni(loader, nodo, deep=False):
@@ -63,7 +79,7 @@ def _mappa_senza_doppioni(loader, nodo, deep=False):
         if not isinstance(chiave, yaml.ScalarNode):
             continue  # una chiave composta la rifiuta gia' PyYAML
         if (chiave.tag, chiave.value) in viste:
-            raise ChiaveRipetuta(f"chiave ripetuta: {chiave.value}")
+            raise FrontmatterRifiutato(f"chiave ripetuta: {chiave.value}")
         viste.add((chiave.tag, chiave.value))
     return yaml.SafeLoader.construct_mapping(loader, nodo, deep=deep)
 
@@ -74,14 +90,14 @@ _SenzaDoppioni.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _
 def parse_frontmatter(text: str) -> dict | None:
     """Il frontmatter come mappa, None se manca o non si legge.
 
-    Solleva `ChiaveRipetuta` se una chiave compare due volte.
+    Solleva `FrontmatterRifiutato` per una chiave ripetuta o un alias.
     """
     blocco = FRONTMATTER_RE.match(text)
     if not blocco:
         return None
     try:
         data = yaml.load(blocco.group(1), Loader=_SenzaDoppioni)
-    except ChiaveRipetuta:
+    except FrontmatterRifiutato:
         raise
     except Exception:  # PyYAML lancia anche ValueError o KeyError su scalari rotti
         return None
@@ -156,32 +172,56 @@ def _messaggio(e, campo: str) -> str:
     return f"campo `{campo}`: {e.message}"
 
 
-def errori_schema(fm: dict) -> tuple[list[str], list[str]]:
-    """Errori e avvisi del frontmatter contro lo schema pubblicato."""
+#: La specifica agentskills.io fissa la descrizione a 1024 caratteri.
+TETTO_DESCRIZIONE = 1024
+
+#: Il prefisso degli esiti dello schema, avvisi finche' `jsonschema` e' in testing.
+AVVISO_SCHEMA = "schema (avviso): "
+
+
+def _validatore():
+    """Il validatore dello schema, None se `jsonschema` non e' installato."""
     try:
         from jsonschema import Draft202012Validator
     except ImportError:
-        print("ERROR: manca jsonschema: pip install -r requirements.txt", file=sys.stderr)
-        sys.exit(2)
-    schema = json.loads(SCHEMA_FRONTMATTER.read_text(encoding="utf-8"))
-    errori, avvisi = [], []
-    for e in Draft202012Validator(schema).iter_errors(fm):
+        return None
+    return Draft202012Validator(json.loads(SCHEMA_FRONTMATTER.read_text(encoding="utf-8")))
+
+
+def avvisi_schema(fm: dict, validatore) -> list[str]:
+    """Gli avvisi del frontmatter contro lo schema pubblicato."""
+    schema = validatore.schema
+    fuori, sconosciuti = [], []
+    for e in validatore.iter_errors(fm):
         campo = ".".join(str(p) for p in e.path)
         if e.validator == "required":
-            errori += [f"campo `{k}`: manca" for k in e.validator_value if k not in e.instance]
+            fuori += [f"campo `{k}`: manca" for k in e.validator_value if k not in e.instance]
         elif e.validator == "additionalProperties" and not campo:
-            # Decisione R-307: un campo che la specifica non elenca si avvisa.
-            avvisi += [f"campo `{k}` fuori dalla specifica agentskills.io"
-                       for k in e.instance if k not in schema["properties"]]
+            # Decisione R-307: un campo che la specifica non elenca si avvisa,
+            # senza il prefisso perche' non e' una violazione.
+            sconosciuti += [f"campo `{k}` fuori dalla specifica agentskills.io"
+                            for k in e.instance if k not in schema["properties"]]
         else:
-            errori.append(_messaggio(e, campo))
+            fuori.append(_messaggio(e, campo))
     # la specifica vuole anche le chiavi di `metadata` testuali; lo schema no
     metadata = fm.get("metadata")
     if isinstance(metadata, dict):
-        errori += [f"campo `metadata`: la chiave {k!r} non e' un testo"
-                   for k in metadata if not isinstance(k, str)]
+        fuori += [f"campo `metadata`: la chiave {k!r} non e' un testo"
+                  for k in metadata if not isinstance(k, str)]
     # `required` da' un errore per campo, e ognuno li elenca tutti
-    return list(dict.fromkeys(errori)), avvisi
+    return list(dict.fromkeys([AVVISO_SCHEMA + m for m in fuori] + sconosciuti))
+
+
+def _leggi(f: Path, root: Path, errors: list[str]) -> str | None:
+    """Il testo di `f`, o None con l'errore aggiunto a `errors`."""
+    try:
+        return f.read_text(encoding="utf-8")
+    except UnicodeDecodeError as e:
+        motivo = f"non e' UTF-8 (byte {e.start})"
+    except OSError as e:  # una cartella, un link rotto, un permesso
+        motivo = e.strerror or type(e).__name__
+    errors.append(f"{f.relative_to(root)}: non si legge: {motivo}")
+    return None
 
 
 def check_skills(root: Path) -> tuple[list[str], list[str]]:
@@ -192,16 +232,24 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
     if not skill_dirs:
         return ["no skill directories found under skills/"], warnings
 
+    validatore = _validatore()
+    if validatore is None:
+        warnings.append(
+            f"scripts/schemas/{SCHEMA_FRONTMATTER.name}: {AVVISO_SCHEMA}manca jsonschema, "
+            "frontmatter non confrontato con lo schema: pip install -r requirements.txt")
+
     for skill in skill_dirs:
         skill_md = skill / "SKILL.md"
-        if not skill_md.exists():
+        if not skill_md.exists() and not skill_md.is_symlink():
             errors.append(f"{skill.relative_to(root)}: missing SKILL.md")
             continue
-        text = skill_md.read_text(encoding="utf-8")
+        text = _leggi(skill_md, root, errors)
+        if text is None:
+            continue
         rel = skill_md.relative_to(root)
         try:
             fm = parse_frontmatter(text)
-        except ChiaveRipetuta as e:
+        except FrontmatterRifiutato as e:
             errors.append(f"{rel}: {e}")
             continue
         if fm is None:
@@ -211,13 +259,19 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
             errors.append(
                 f"{rel}: frontmatter name {fm.get('name')!r} != directory name {skill.name!r}"
             )
-        errori_fm, avvisi_fm = errori_schema(fm)
-        errors += [f"{rel}: {e}" for e in errori_fm]
-        warnings += [f"{rel}: {a}" for a in avvisi_fm]
-        # `minLength` lascia passare una descrizione di soli spazi
-        descrizione = fm.get("description")
-        if isinstance(descrizione, str) and descrizione and not descrizione.strip():
-            errors.append(f"{rel}: campo `description`: solo spazi")
+        # come su main: un `description` non testuale lo segnala solo lo schema
+        descrizione = str(fm.get("description") or "")
+        if not descrizione.strip():
+            errors.append(f"{rel}: frontmatter description missing/empty")
+        # La specifica agentskills.io fissa la descrizione a 1024 caratteri.
+        # Misurato il 2026-09-30 con lo `skill_lint.py` di awesome-llm-apps
+        # (PIANO-AGENT-SKILLS-ESTERNE L6): tre skill oltre, 1.068-1.195.
+        elif len(descrizione) > TETTO_DESCRIZIONE:
+            errors.append(
+                f"{rel}: description di {len(descrizione)} caratteri, oltre i "
+                f"{TETTO_DESCRIZIONE} della specifica agentskills.io")
+        if validatore is not None:
+            warnings += [f"{rel}: {a}" for a in avvisi_schema(fm, validatore)]
 
         # Orphaned reference files (warning only)
         refs_dir = skill / "references"
@@ -233,7 +287,9 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
 def check_links(root: Path) -> list[str]:
     errors: list[str] = []
     for md in sorted((root / "skills").rglob("*.md")):
-        text = md.read_text(encoding="utf-8")
+        text = _leggi(md, root, errors)
+        if text is None:
+            continue
         for match in LINK_RE.finditer(text):
             target = match.group(1)
             if re.match(r"^[a-z][a-z0-9+.-]*:", target):  # URL scheme
@@ -313,9 +369,11 @@ def check_orchestrazione(root: Path) -> list[str]:
     """
     errors: list[str] = []
     f = root / "skills" / "ORCHESTRAZIONE.md"
-    if not f.exists():
+    if not f.exists() and not f.is_symlink():
         return ["skills/ORCHESTRAZIONE.md: assente (ADR-0058)"]
-    text = f.read_text(encoding="utf-8")
+    text = _leggi(f, root, errors)
+    if text is None:
+        return errors
 
     def _tabella(marca: str) -> "list[str]":
         i = text.find(marca)
@@ -405,9 +463,11 @@ def check_regole_doro(root: Path) -> list[str]:
     """
     errors: list[str] = []
     f = root / "skills" / "REGOLE-DORO.md"
-    if not f.exists():
+    if not f.exists() and not f.is_symlink():
         return ["skills/REGOLE-DORO.md: assente (ADR-0061)"]
-    text = f.read_text(encoding="utf-8")
+    text = _leggi(f, root, errors)
+    if text is None:
+        return errors
 
     def _tabella(marca: str) -> "list[str]":
         i = text.find(marca)
@@ -501,7 +561,9 @@ def check_schede(root: Path) -> list[str]:
     errori: list[str] = []
     for f in sorted((root / "skills").glob("*/SKILL.md")):
         nome = f.parent.name
-        testo = f.read_text(encoding="utf-8")
+        testo = _leggi(f, root, errori)
+        if testo is None:
+            continue
         m = re.match(r"---\n.*?\n---\n", testo, re.S)
         corpo = testo[m.end():] if m else testo
         titoli = [t.strip() for t in re.findall(r"^## (.+)$", corpo, re.M)]

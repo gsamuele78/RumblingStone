@@ -3440,7 +3440,7 @@
       "exit_codes": {
         "0": "ok",
         "1": "errori di validazione",
-        "2": "pyyaml o jsonschema non installato"
+        "2": "pyyaml non installato"
       },
       "deterministic": true
     },

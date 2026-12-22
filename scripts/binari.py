@@ -298,11 +298,11 @@ LIBRERIE = (
         nome="jsonschema", modulo="jsonschema",
         a_cosa_serve="la validazione contro gli schemi di `scripts/tools.manifest.json` "
                      "(`tools_manifest.py --check`) e del frontmatter delle skill "
-                     "(`validate_skills.py`), gate bloccanti della CI",
+                     "(`validate_skills.py`, solo avviso finché la libreria è in testing)",
         installa="  pip install -r requirements.txt",
         obbligatoria=False,
-        ripiego="nessuno: `tools_manifest.py --check` e `validate_skills.py` escono con 2 "
-                "senza; la CI la installa da requirements.txt.",
+        ripiego="`tools_manifest.py --check` esce con 2 senza; `validate_skills.py` avvisa e "
+                "salta il confronto con lo schema. La CI la installa da requirements.txt.",
     ),
     # R-305 (ADR-0192): il server MCP con l'SDK ufficiale, accanto a quello a mano,
     # canale testing (ADR-0099), fissata in requirements-mcp-sdk.txt.

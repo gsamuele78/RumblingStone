@@ -22,6 +22,9 @@ import confronto_skills_ref as conf  # noqa: E402
 import validate_skills as vs  # noqa: E402
 
 
+AVVISO = "schema (avviso): "
+
+
 def esito(cartella: str, testo: str) -> tuple[list[str], list[str]]:
     with tempfile.TemporaryDirectory() as d:
         (Path(d) / "skills" / cartella).mkdir(parents=True)
@@ -29,18 +32,24 @@ def esito(cartella: str, testo: str) -> tuple[list[str], list[str]]:
         return vs.check_skills(Path(d))
 
 
+def bocciature(cartella: str, testo: str) -> list[str]:
+    """Errori più avvisi dello schema: tutto ciò che dice «non valida»."""
+    errori, avvisi = esito(cartella, testo)
+    return errori + [a for a in avvisi if AVVISO in a]
+
+
 def skill(extra: str = "", nome: str = "prova", descrizione: str = "Prova.") -> str:
     return f"---\nname: {nome}\ndescription: {descrizione}\n{extra}---\ncorpo\n"
 
 
 class Sonde(unittest.TestCase):
-    def test_ogni_sonda_non_valida_e_bocciata_e_ogni_valida_passa(self):
+    def test_ogni_sonda_non_valida_e_segnalata_e_ogni_valida_passa(self):
         for s in conf.SONDE:
             if s.spec is None:
                 continue
             with self.subTest(s.id):
-                errori, _ = esito(s.cartella, s.testo)
-                self.assertEqual(not errori, s.spec, errori)
+                segnalate = bocciature(s.cartella, s.testo)
+                self.assertEqual(not segnalate, s.spec, segnalate)
 
 
 class DoveLaSpecificaNonDice(unittest.TestCase):
@@ -60,7 +69,7 @@ class DoveLaSpecificaNonDice(unittest.TestCase):
     def test_la_descrizione_di_soli_spazi_e_un_errore(self):
         errori, _ = esito("prova", skill(descrizione="'   '"))
         self.assertEqual(len(errori), 1, errori)
-        self.assertIn("`description`", errori[0])
+        self.assertIn("description", errori[0])
 
 
 class LoSchema(unittest.TestCase):
@@ -81,43 +90,143 @@ class LoSchema(unittest.TestCase):
         )
         for testo, atteso in casi:
             with self.subTest(atteso):
-                errori, _ = esito("prova", testo)
-                self.assertIn(f"skills/prova/SKILL.md: {atteso}", "\n".join(errori))
+                _, avvisi = esito("prova", testo)
+                self.assertIn(f"skills/prova/SKILL.md: {AVVISO}{atteso}", "\n".join(avvisi))
 
     def test_due_campi_mancanti_due_errori_senza_doppioni(self):
-        errori, _ = esito("prova", "---\nlicense: MIT\n---\n")
-        self.assertEqual(sum("manca" in e for e in errori), 2, errori)
+        _, avvisi = esito("prova", "---\nlicense: MIT\n---\n")
+        self.assertEqual(sum(AVVISO in a and "manca" in a for a in avvisi), 2, avvisi)
 
     def test_il_nome_accentato_lo_schema_non_lo_ammette(self):
-        errori, _ = esito("nomè", skill(nome="nomè"))
-        self.assertEqual(len(errori), 1, errori)
+        errori, avvisi = esito("nomè", skill(nome="nomè"))
+        self.assertEqual((errori, len(avvisi)), ([], 1), avvisi)
 
     def test_in_metadata_numeri_e_date_non_passano(self):
         for valore in ("1.0", "true", "2026-02-03"):
             with self.subTest(valore):
-                errori, _ = esito("prova", skill(f"metadata:\n  v: {valore}\n"))
-                self.assertEqual(len(errori), 1, errori)
+                errori, avvisi = esito("prova", skill(f"metadata:\n  v: {valore}\n"))
+                self.assertEqual((errori, len(avvisi)), ([], 1), avvisi)
 
     def test_un_campo_radice_non_stringa_e_un_avviso(self):
         errori, avvisi = esito("prova", skill("1: x\n"))
         self.assertEqual(errori, [])
         self.assertEqual(len(avvisi), 1, avvisi)
 
-    def test_senza_jsonschema_esce_2_e_dice_come_installare(self):
-        with mock.patch.dict(sys.modules, {"jsonschema": None}), \
-                mock.patch("sys.stderr", new_callable=io.StringIO) as err:
-            with self.assertRaises(SystemExit) as fine:
-                esito("prova", skill())
-        self.assertEqual(fine.exception.code, 2)
-        self.assertIn("pip install -r requirements.txt", err.getvalue())
+    def test_senza_jsonschema_un_avviso_solo_e_niente_exit(self):
+        with tempfile.TemporaryDirectory() as d:
+            for nome in ("a", "b"):
+                (Path(d) / "skills" / nome).mkdir(parents=True)
+                (Path(d) / "skills" / nome / "SKILL.md").write_text(
+                    skill(nome=nome), encoding="utf-8")
+            with mock.patch.dict(sys.modules, {"jsonschema": None}):
+                errori, avvisi = vs.check_skills(Path(d))
+        self.assertEqual(errori, [])
+        self.assertEqual(len(avvisi), 1, avvisi)
+        self.assertIn(AVVISO, avvisi[0])
+        self.assertIn("pip install -r requirements.txt", avvisi[0])
+
+
+class CheCosaBloccaEChiAvvisa(unittest.TestCase):
+    def test_i_bloccanti_di_main_restano_errori(self):
+        casi = {
+            "senza frontmatter": "corpo\n",
+            "name diverso": skill(nome="altro"),
+            "description mancante": "---\nname: prova\n---\n",
+            "description vuota": skill(descrizione="''"),
+            "description di spazi": skill(descrizione="'   '"),
+            "description oltre 1024": skill(descrizione="a" * 1025),
+        }
+        for nome, testo in casi.items():
+            with self.subTest(nome):
+                errori, _ = esito("prova", testo)
+                self.assertEqual(len(errori), 1, errori)
+
+    def test_description_non_testuale_avvisa_come_su_main(self):
+        errori, avvisi = esito("prova", skill(descrizione="[a]"))
+        self.assertEqual(errori, [])
+        self.assertTrue(any(AVVISO in a for a in avvisi), avvisi)
+
+    def test_una_violazione_solo_schema_lascia_exit_0_con_avviso(self):
+        altri = ("check_schede", "check_links", "check_yaml_data", "check_agents_routing",
+                 "check_orchestrazione", "check_regole_doro")
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "skills" / "prova").mkdir(parents=True)
+            (Path(d) / "skills" / "prova" / "SKILL.md").write_text(
+                skill("metadata: testo\n"), encoding="utf-8")
+            with mock.patch.multiple(vs, **{n: mock.DEFAULT for n in altri}) as finti, \
+                    mock.patch.object(sys, "argv", ["x", "--repo-root", d]), \
+                    mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+                for f in finti.values():
+                    f.return_value = []
+                codice = vs.main()
+        self.assertEqual(codice, 0, out.getvalue())
+        self.assertIn(f"WARN  skills/prova/SKILL.md: {AVVISO}campo `metadata`", out.getvalue())
+
+
+class AliasYaml(unittest.TestCase):
+    def test_un_alias_e_un_errore_leggibile(self):
+        errori, _ = esito("prova", skill("metadata:\n  a: &x y\n  b: *x\n"))
+        self.assertEqual(len(errori), 1, errori)
+        self.assertIn("skills/prova/SKILL.md: alias YAML", errori[0])
+
+    def test_la_bomba_di_alias_si_ferma_nel_loader(self):
+        righe = ["a0: &a0 [x, x, x, x, x, x, x, x, x]"]
+        righe += [f"a{i}: &a{i} [{', '.join([f'*a{i - 1}'] * 9)}]" for i in range(1, 10)]
+        with self.assertRaises(vs.FrontmatterRifiutato):
+            vs.parse_frontmatter("---\n" + "\n".join(righe) + "\n---\n")
+
+
+def _non_utf8(f: Path) -> None:
+    f.write_bytes(b"---\nname: prova\ndescription: \xff\n---\n")
+
+
+def _cartella(f: Path) -> None:
+    f.mkdir()
+
+
+def _link_rotto(f: Path) -> None:
+    f.symlink_to(f.parent / "non-esiste")
+
+
+class FileChePesanoSulLettore(unittest.TestCase):
+    """Un .md che non si legge è un errore col percorso, non un traceback."""
+
+    def _prova(self, percorso: str, guasta, controlli):
+        for controllo in controlli:
+            with self.subTest(percorso=percorso, guasto=guasta.__name__,
+                              controllo=controllo.__name__), \
+                    tempfile.TemporaryDirectory() as d:
+                f = Path(d) / percorso
+                f.parent.mkdir(parents=True)
+                (Path(d) / "AGENTS.md").write_text("", encoding="utf-8")
+                guasta(f)
+                esito_ = controllo(Path(d))
+                errori = esito_[0] if isinstance(esito_, tuple) else esito_
+                self.assertTrue(any(percorso in e and "non si legge" in e for e in errori)
+                                or (guasta is _link_rotto and controllo is vs.check_skills
+                                    and any("missing SKILL.md" in e for e in errori)),
+                                errori)
+
+    def test_skill_md(self):
+        for guasta in (_non_utf8, _cartella, _link_rotto):
+            self._prova("skills/prova/SKILL.md", guasta,
+                        (vs.check_skills, vs.check_schede, vs.check_links))
+
+    def test_gli_altri_md(self):
+        for guasta in (_non_utf8, _cartella, _link_rotto):
+            self._prova("skills/prova/references/x.md", guasta, (vs.check_links,))
+            self._prova("skills/ORCHESTRAZIONE.md", guasta,
+                        (vs.check_links, vs.check_orchestrazione))
+            self._prova("skills/REGOLE-DORO.md", guasta,
+                        (vs.check_links, vs.check_regole_doro))
 
 
 class CasiFuoriDalleSonde(unittest.TestCase):
     def test_campi_presenti_ma_vuoti(self):
         for riga in ("compatibility:\n", "metadata:\n", "allowed-tools:\n"):
             with self.subTest(riga):
-                errori, _ = esito("prova", skill(riga))
-                self.assertEqual(len(errori), 1, errori)
+                errori, avvisi = esito("prova", skill(riga))
+                self.assertEqual((errori, len(avvisi)), ([], 1), avvisi)
 
     def test_chiavi_di_tipo_diverso_non_sono_ripetute(self):
         errori, _ = esito("prova", skill("metadata:\n  1: x\n  '1': y\n"))
@@ -138,8 +247,9 @@ class CasiFuoriDalleSonde(unittest.TestCase):
         self.assertTrue(errori)
 
     def test_le_skill_del_repo_passano_senza_errori(self):
-        errori, _ = vs.check_skills(RADICE)
+        errori, avvisi = vs.check_skills(RADICE)
         self.assertEqual(errori, [])
+        self.assertEqual([a for a in avvisi if AVVISO in a], [])
 
 
 class FuoriDalleSonde(unittest.TestCase):
@@ -157,7 +267,7 @@ class FuoriDalleSonde(unittest.TestCase):
             "---\nname: prova\ndescription: x\nmetadata:\n  true: x\n---\n",
         ):
             with self.subTest(testo=testo[:60]):
-                self.assertTrue(esito("prova", testo)[0])
+                self.assertTrue(bocciature("prova", testo))
 
     def test_validi(self):
         for testo in (
@@ -165,7 +275,7 @@ class FuoriDalleSonde(unittest.TestCase):
             "---\nname: prova\n# --- sezione ---\ndescription: x\n---\ncorpo\n",
         ):
             with self.subTest(testo=testo):
-                self.assertEqual(esito("prova", testo)[0], [])
+                self.assertEqual(bocciature("prova", testo), [])
 
 
 class FonteDelloSchema(unittest.TestCase):
