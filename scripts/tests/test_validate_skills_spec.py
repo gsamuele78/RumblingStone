@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -298,6 +299,43 @@ class FonteDelloSchema(unittest.TestCase):
             with self.subTest(pagine=pagine):
                 self.assertEqual(len(vs.avvisi_fonte(fonte, pagine.__getitem__)), attesi)
 
+
+class TerzoGiro(unittest.TestCase):
+    """I crash trovati al terzo giro: la verifica a schema non ferma mai il controllo."""
+
+    def _esegui(self, frontmatter_extra: str, agents: bytes = b""):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "skills" / "prova").mkdir(parents=True)
+            (Path(d) / "skills" / "prova" / "SKILL.md").write_text(
+                skill(frontmatter_extra), encoding="utf-8")
+            (Path(d) / "AGENTS.md").write_bytes(agents)
+            return subprocess.run(
+                [sys.executable, str(RADICE / "scripts" / "validate_skills.py"),
+                 "--repo-root", d, "--json"], capture_output=True, timeout=60)
+
+    def test_intero_enorme_avvisa(self):
+        errori, avvisi = esito("prova", skill("license: 0x" + "f" * 5000 + "\n"))
+        self.assertEqual(errori, [])
+        self.assertIn("confronto non riuscito", avvisi[0])
+
+    def test_surrogato_isolato_non_fa_cadere_la_stampa(self):
+        for extra in ('"\\ud800": 1\n', 'metadata: {"\\ud800": 1}\n'):
+            with self.subTest(extra):
+                r = self._esegui(extra)
+                self.assertNotIn(b"Traceback", r.stderr)
+                json.loads(r.stdout)
+
+    def test_agents_non_leggibile(self):
+        r = self._esegui("", agents=b"\xff")
+        self.assertNotIn(b"Traceback", r.stderr)
+        self.assertIn("AGENTS.md: non si legge", r.stdout.decode())
+
+    def test_jsonschema_o_schema_rotto_avvisa(self):
+        with mock.patch.object(vs, "SCHEMA_FRONTMATTER", Path("/non/esiste.json")):
+            errori, avvisi = esito("prova", skill())
+        self.assertEqual(errori, [])
+        self.assertIn(AVVISO, avvisi[0])
+
+
 if __name__ == "__main__":
     unittest.main()
-

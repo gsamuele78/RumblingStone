@@ -180,12 +180,18 @@ AVVISO_SCHEMA = "schema (avviso): "
 
 
 def _validatore():
-    """Il validatore dello schema, None se `jsonschema` non e' installato."""
+    """`(validatore, motivo)`: senza validatore il motivo dice perche'.
+
+    `jsonschema` e' in testing (ADR-0099): niente di suo puo' fermare il controllo.
+    """
     try:
         from jsonschema import Draft202012Validator
+
+        return Draft202012Validator(json.loads(SCHEMA_FRONTMATTER.read_text(encoding="utf-8"))), ""
     except ImportError:
-        return None
-    return Draft202012Validator(json.loads(SCHEMA_FRONTMATTER.read_text(encoding="utf-8")))
+        return None, "manca jsonschema: pip install -r requirements.txt"
+    except Exception as e:
+        return None, f"jsonschema o lo schema non si caricano ({type(e).__name__})"
 
 
 def avvisi_schema(fm: dict, validatore) -> list[str]:
@@ -215,11 +221,13 @@ def avvisi_schema(fm: dict, validatore) -> list[str]:
 def _leggi(f: Path, root: Path, errors: list[str]) -> str | None:
     """Il testo di `f`, o None con l'errore aggiunto a `errors`."""
     try:
+        if f.exists() and not (f.is_file() or f.is_dir()):
+            raise OSError("non e' un file")
         return f.read_text(encoding="utf-8")
     except UnicodeDecodeError as e:
         motivo = f"non e' UTF-8 (byte {e.start})"
     except OSError as e:  # una cartella, un link rotto, un permesso
-        motivo = e.strerror or type(e).__name__
+        motivo = e.strerror or str(e) or type(e).__name__
     errors.append(f"{f.relative_to(root)}: non si legge: {motivo}")
     return None
 
@@ -232,11 +240,11 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
     if not skill_dirs:
         return ["no skill directories found under skills/"], warnings
 
-    validatore = _validatore()
+    validatore, motivo = _validatore()
     if validatore is None:
         warnings.append(
-            f"scripts/schemas/{SCHEMA_FRONTMATTER.name}: {AVVISO_SCHEMA}manca jsonschema, "
-            "frontmatter non confrontato con lo schema: pip install -r requirements.txt")
+            f"scripts/schemas/{SCHEMA_FRONTMATTER.name}: {AVVISO_SCHEMA}frontmatter non "
+            f"confrontato con lo schema: {motivo}")
 
     for skill in skill_dirs:
         skill_md = skill / "SKILL.md"
@@ -271,7 +279,10 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
                 f"{rel}: description di {len(descrizione)} caratteri, oltre i "
                 f"{TETTO_DESCRIZIONE} della specifica agentskills.io")
         if validatore is not None:
-            warnings += [f"{rel}: {a}" for a in avvisi_schema(fm, validatore)]
+            try:
+                warnings += [f"{rel}: {a}" for a in avvisi_schema(fm, validatore)]
+            except Exception as e:  # la verifica e' in avviso anche quando si rompe
+                warnings.append(f"{rel}: {AVVISO_SCHEMA}confronto non riuscito ({type(e).__name__})")
 
         # Orphaned reference files (warning only)
         refs_dir = skill / "references"
@@ -330,7 +341,9 @@ def check_agents_routing(root: Path) -> list[str]:
     agents = root / "AGENTS.md"
     if not agents.exists():
         return ["AGENTS.md: assente — non si puo' verificare l'instradamento (ADR-0041)"]
-    text = agents.read_text(encoding="utf-8")
+    text = _leggi(agents, root, errors)
+    if text is None:
+        return errors
 
     on_disk = {d.name for d in (root / "skills").iterdir()
                if d.is_dir() and (d / "SKILL.md").exists()}
@@ -524,7 +537,9 @@ def check_regole_doro(root: Path) -> list[str]:
             errors.append(
                 f"REGOLE-DORO.md: id mancanti nella sequenza: {', '.join(mancanti)}")
 
-    agents = (root / "AGENTS.md").read_text(encoding="utf-8")
+    agents = _leggi(root / "AGENTS.md", root, errors)
+    if agents is None:
+        return errors
     for gid in sorted(visti, key=lambda s: int(s[1:])):
         if gid not in agents:
             errors.append(
@@ -598,6 +613,9 @@ def main() -> int:
     ap.add_argument("--controlla-fonte", action="store_true",
                     help="confronta la copia dello schema con la fonte (serve la rete; non in CI)")
     args = ap.parse_args()
+    # un surrogato isolato in una chiave YAML non deve far cadere la stampa
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     if args.controlla_fonte:
         return controlla_fonte()
     root = args.repo_root.resolve()
