@@ -20,8 +20,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 08 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🛢 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 ⬜ 🏺 ⬜ ⬜ 🏺 ⬜ 🏰 🏰
 09 🏰 🏰 🏰 ⬜ ⬜ 🏮 ⬜ ⬜ 🏰 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰
 10 🏰 🏰 🏰 🏰 🚪 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🚪 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🚪 🏰 🏰 🏰 🏰 🏰
-11 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰
-12 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ 🧱 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰
+11 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰
+12 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰
 13 🏰 🏰 🚪 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🚪 🚪 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰
 14 🏰 ⬜ ⬜ ⬜ 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ ⬜ 🔥 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰
 15 🏰 ⬜ 🔼 ⬜ 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 ⬜ 🪑 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 ⬜ ⬜ 🪓 ⬜ 🪓 ⬜ 🏰 🏰
@@ -40,7 +40,6 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @collega C15 ; fuori mappa ; il livello 0 (sala del consiglio e corridoio principale) non ha una griglia tattica: M7-S lo mostra in sezione
 @mark 1 ; S17 ; Orchi che saccheggiano la fucina (GS ½)
 @mark 2 ; AF17 ; Orchi nell'armeria vuota (GS ½)
-@mark 3 ; N12 ; Retroguardia nanica alla barricata
 @path Ritirata: dalla scala del livello 0 alla scala delle gallerie ; C15 C12 U12 U15 Z20 ; #2c8c3c
 @path Riconquista: dalle gallerie verso il livello 0 ; Z20 W17 T13 K11 C12 C15 ; #1d6fd8
 @zone G11-H12 ; Volta crollata
@@ -61,9 +60,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 |---|---|---|---|---|---|
 | Orda | Orchi che saccheggiano la fucina | 🔴 | 12 | GS ½ | P16–U18 |
 | Orda | Orchi nell'armeria vuota | 🔴 | 4 | GS ½ | AE16–AG17 |
-| Hammerfist | Retroguardia nanica alla barricata | 🔵 | 6 | — | M11–N12 |
 
-- **Disposizione iniziale**: dodici orchi frugano la fucina (P16–U18) e quattro l'armeria (AE16–AG17), che è già vuota. Sono entrati dall'atrio della cittadella e dal corridoio principale, per la scala di C15: non sono i trenta che inseguono la colonna nelle gallerie (M7-E). Chi risale dalle gallerie sbuca in Z20, a 9 m dal primo orco della fucina e a 6 m dalla porta dell'armeria (AB17). Sei nani tengono la barricata di L11–L12, nel corridoio `[INFERRED — Chi sono questi sei nani?; base: la griglia li disegna, ma la ritirata passa dalle gallerie (D48) e ARC08-DEF-2, Scena 7, dice che gli orchi prendono una cittadella vuota]`.
+- **Disposizione iniziale**: dodici orchi frugano la fucina (P16–U18) e quattro l'armeria (AE16–AG17), che è già vuota. Sono entrati dall'atrio della cittadella e dal corridoio principale, per la scala di C15: non sono i trenta che inseguono la colonna nelle gallerie (M7-E). Chi risale dalle gallerie sbuca in Z20, a 9 m dal primo orco della fucina e a 6 m dalla porta dell'armeria (AB17). Alla barricata di L11–L12, nel corridoio, non c'è più nessuno: la cittadella è vuota `[CANONE — DM 2026-12-22]`. Resta un ostacolo sulla strada.
 - **Round 1-2**: gli orchi della fucina lasciano quello che hanno in mano e vanno addosso a chi esce dalla scala. I quattro dell'armeria arrivano dalla porta AB17, uno alla volta `[INFERRED — Gli orchi dell'armeria sentono lo scontro e arrivano subito?; base: scelta tattica; fra le due stanze c'è una porta sola]`.
 - **Round 3+**: nella fucina, larga 21 m, gli orchi girano attorno ai PG e cercano di prenderli ai fianchi `[INFERRED — Gli orchi cercano il fiancheggiamento?; base: scelta tattica]`. Per uscire nel corridoio si passa dal portone: T14 brucia, U14 no.
 - **Morale**: nessuna resa, come per il resto dell'orda (H3-1, «Bloodlust») `[INFERRED — Vale anche per chi saccheggia?; base: la H3-1 lo dice degli orchi che sfondano il cortile, e questi vengono da lì]`.
