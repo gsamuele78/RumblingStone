@@ -237,7 +237,7 @@ Quando mancano:
 `null` dice che una seconda via non c'è; la chiave assente dice che la misura
 non si può fare. Sulle 39 mappe d'arco, degli stand-alone e d'assedio con PG e
 nemici (2026-12-22, senza `plans/` e archivi, copie comprese) la seconda via si
-misura su 14 (mediana 1,23, da 1,08 a 1,27), manca su 7 e non è misurabile su
+misura su 17 (mediana 1,14, da 1,04 a 1,45), manca su 4 e non è misurabile su
 18; `controllo_pg` ha mediana 0,44, da 0,06 a 0,93. Una mappa chiusa per scelta
 (galleria, cripta) dà `null` senza avere un difetto.
 

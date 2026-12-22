@@ -198,6 +198,14 @@ class TestNelloStrumento(unittest.TestCase):
         p = Q.misura(_master(self.tmp, "w.md", righe, NORD), {})[0].profonde()
         self.assertEqual(p["ridondanza_vie"], 1.0)
 
+    def test_il_corridoio_oltre_un_muro_non_viene_vietato(self):
+        """La seconda via corre parallela, dietro una sola riga di muro."""
+        righe = ["🏰" * 18, "🏰🔵" + "⬜" * 14 + "🔴🏰", "🏰⬜" + "🏰" * 14 + "⬜🏰",
+                 "🏰" + "⬜" * 16 + "🏰", "🏰" * 18]
+        p = Q.misura(_master(self.tmp, "u.md", righe, NORD), {})[0].profonde()
+        self.assertIsNotNone(p["ridondanza_vie"])
+        self.assertGreater(p["ridondanza_vie"], 1.0)
+
     def test_via_troppo_corta_la_ridondanza_non_si_misura(self):
         """Tutta la via sta entro 3 celle dagli estremi: non c'e' niente da vietare,
         e la «seconda via» sarebbe la prima (un 1.0 falso in un corridoio)."""

@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-337: due misure di level design senza soglia nelle metriche profonde,… | 🟡 uscita testuale identica, JSON identico salvo le due chiavi, voto medio 97; sulle 39 mappe fuori da `plans/` con PG e nemici la seconda via manca su 7 e non… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-337: due misure di level design senza soglia nelle metriche profonde,… | 🟡 uscita testuale identica, JSON identico salvo le due chiavi, voto medio 97; sulle 39 mappe fuori da `plans/` con PG e nemici la seconda via manca su 4 e non… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: dieci baliste in guida DM, schede, registro perdite, segreti, MAPPA 2 e… | 🟡 contro CA 32 le baliste passano dal 25% al 5%; con 10 baliste servono tutti i 40 ingegneri; il libretto resta a una balista per torre |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-266: una decisione nulla nel file dati non vale più come decisione di Jfs, el… | 🟡 49 prove, uscita sul repo invariata; la negazione in zone ed etichette resta un limite dichiarato |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-274: lo stato di scena (schema, esempio) e il verificatore `stato_scena.py`,… | 🟡 33 prove con 54 sotto-casi, 7 criteri su 7 passano, passo CI non bloccante; letta la descrizione Universal VTT di Arkenforge: unità in quadretti, schema inva… |

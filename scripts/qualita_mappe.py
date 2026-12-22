@@ -743,13 +743,21 @@ class Qualita:
             p = prec[p]
             via.append(p)
         estremi = (via[0], via[-1])
-        vieta = {(x + dx, y + dy) for x, y in via for dx in range(-2, 3) for dy in range(-2, 3)
-                 if all(max(abs(x + dx - e[0]), abs(y + dy - e[1])) > 3 for e in estremi)}
+        def lontana(c):
+            return all(max(abs(c[0] - e[0]), abs(c[1] - e[1])) > 3 for e in estremi)
+
+        # il corridoio si allarga di 2 passi sul grafo: oltre un muro non arriva
+        vieta = {c for c in via if lontana(c)}
+        fronte = vieta
+        for _ in range(2):
+            fronte = {q for c in fronte for q in self.c.vicini(*c, perc)
+                      if q not in vieta and lontana(q)}
+            vieta |= fronte
         dn, _ = self._percorso(nemici, perc)
         raggiunte = d1.keys() | dn.keys()
         vicine = sum(1 for c in raggiunte if d1.get(c, math.inf) < dn.get(c, math.inf))
         esito = {"controllo_pg": round(vicine / len(raggiunte), 2)}
-        if vieta.intersection(via):
+        if vieta:
             d2, _ = self._percorso(pg, perc, frozenset(vieta))
             esito["ridondanza_vie"] = round(d2[t] / d1[t], 2) if t in d2 else None
         return esito
