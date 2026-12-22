@@ -96,15 +96,15 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @path Assalto orchi dalla BRECCIA EST ; BT36 BT16 BO16 AX16 AX14 AV14 ; #d62828
 @path Assalto orchi dalla BRECCIA OVEST ; A36 A16 G16 G10 W10 W14 Y14 ; #d62828
 @path Evacuazione nani → tunnel dietro la statua (NORD) ; AJ10 AI5 AI4 ; #2c8c3c
-@zone A4-F11 ; Bastione Nord B1, terrazza a +120 m (20 m sopra il cortile)
-@zone BO4-BT11 ; Bastione Nord B2, terrazza a +120 m: la torre di espansione del 1372
+@zone A4-F11 ; Bastione Nord B1, +120 m
+@zone BO4-BT11 ; B2, +120 m
 @zone AI24-AL25 ; PORTA INTERNA SFONDATA: le macerie dei battenti, l'orda entra da qui
 @zone C13-F18 ; BRECCIA OVEST nella cinta (macerie, terreno difficile)
-@zone BO13-BR18 ; BRECCIA EST nella cinta (macerie, terreno difficile)
-@zone AJ5-AK6 ; Statua del Re Antenato (4 m; base spingibile For CD 20 / Storia CD 15: rivela il tunnel)
+@zone BO13-BR18 ; BRECCIA EST
+@zone AJ5-AK6 ; Statua del Re Antenato
 @zone AL4-AO4 ; Porta dell'atrio
 @zone AQ4-AR4 ; torre nord del 372, con le campane
-@zone Y4-AV24 ; Nucleo: fucina, incudine, pozzo, gru, postierla, torre est
+@zone Y19-AV24 ; Nucleo: fucina, incudine, pozzo, gru, postierla, torre est
 @zone I5-V8 ; Caserma ovest: quartieri e armeria, 21 × 6 m
 @zone AY5-BL8 ; Caserma est: magazzino e quartieri, 21 × 6 m
 @zone I12-M21 ; Sala lunga ovest: la cappella, 7,5 × 15 m

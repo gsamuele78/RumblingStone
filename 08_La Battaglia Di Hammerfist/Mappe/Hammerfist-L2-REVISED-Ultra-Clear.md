@@ -47,7 +47,7 @@ spazio di manovra, mai la porta o il muro. Le decisioni del DM sono in
 | Tunnel di fuga | dietro la statua, una fila sola; scende al Cuore della Montagna | ❔ BG21, nel muro, a ovest della statua e nascosto dal suo basamento | — |
 | Atrio della cittadella | portale largo 6 m nel muro nord del nucleo, contro la roccia; cade il Giorno 3 | BJ-BM riga 21 | — |
 | Muri del 372 | restano il muro nord e le tracce a terra di ovest ed est; il muro sud è la Porta Interna, 9 m più a sud di quello del 372 (porta e targa rimontate sul riporto della scarpa) `[INFERRED — i muri ovest, est e sud del nucleo del 372 sono abbattuti e resta aperto sul cortile, con il muro sud coincidente con la Porta Interna?; base: ZONE-HAMMERFIST-372-1372 righe 6, 7 e 11; proposta per il DM]` | tracce in AW e BT, righe 24, 30 e 37 | — |
-| Fianchi della cinta | pareti di roccia accanto al cortile interno (+100 m), ghiaione ripido accanto al cortile esterno; alle brecce nella cinta del cortile interno si sale solo dalle due cenge; la breccia del Muro Est del Giorno 2 si raggiunge dalla rampa di macerie dei giganti | ⛰ e 🪨 oltre la cinta | — |
+| Fianchi della cinta | pareti di roccia accanto al cortile interno (+100 m), ghiaione ripido accanto al cortile esterno; alle brecce nella cinta del cortile interno si sale solo dalle due cenge; la breccia del Muro Est del Giorno 2 si raggiunge dalla rampa di macerie dei giganti, per questo a est resta una striscia di pendio praticabile fra cinta e ghiaione (CQ-CV, righe 46-73) | ⛰ e 🪨 oltre la cinta | — |
 | Breccia del Muro Est (Giorno 2) | 7,5 m | CM-CP, righe 59-63 | — |
 | Cuore della Montagna | 1,5 m per quadretto, altare a +3 m | L3, MAPPA 5 | — |
 | Strada a tornanti | larga 6 m, al 15%, circa 530 m dal ponte alla piana (80 m di quota al 15%: 533 m) | BG-BJ righe 79-80 (l'attacco) | MAPPA 1, dal ponte AD05 alla riga 100 |
@@ -225,7 +225,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone BH22-BI23 ; Statua del Re Antenato: 4 m, tunnel a ovest
 @zone BJ21-BM21 ; Porta dell'atrio (6 m)
 @zone BO21-BP21 ; torre nord del 372, con le campane
-@zone AW21-BT41 ; Nucleo: fucina, incudine, pozzo, gru, postierla, torre est
+@zone AW37-BT41 ; Nucleo: fucina, incudine, pozzo, gru, postierla, torre est
 @zone AM43-BF44 ; Scala ovest della scarpa: 30 m, da +80 a +100 m
 @zone BK43-CD44 ; Scala est, gemella della ovest
 @zone BG43-BJ44 ; Pianerottolo
