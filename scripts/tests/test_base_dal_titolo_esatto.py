@@ -1,7 +1,7 @@
 """La base dichiarata dal titolo (R-322, lotto B3): vale solo se il titolo è il nome esatto della base.
 
 Decisione di metodo: il titolo «Myconid Sovereign (sovrano miconide)» dichiara la base «myconid sovereign»;
-«Ogre Skullcrusher» e «Flind (Gnoll Elite — MM II)» non dichiarano la base «ogre» o «gnoll», perché il
+«Ogre Frantumacrani» e «Flind (Gnoll Elite — MM II)» non dichiarano la base «ogre» o «gnoll», perché il
 titolo non è il suo nome esatto (un nome proprio, un archetipo). Il grado di sfida di una base dichiarata
 avanza per dadi vita e taglia (SRD, «Improving Monsters»); di una base solo trovata per nome no.
 """
@@ -18,14 +18,14 @@ import verifica_scheda as V  # noqa: E402
 BESTIARIO = Path(__file__).resolve().parents[2] / "Bestiario" / "mostri"
 
 
-def giudica_copia(nome_file, sostituzioni=()):
+def giudica_copia(nome_file, sostituzioni=(), come=None):
     """La scheda reale del Bestiario copiata in una cartella a parte, con le sostituzioni (testo → testo)."""
     testo = (BESTIARIO / nome_file).read_text(encoding="utf-8")
     for vecchio, nuovo in sostituzioni:
         assert vecchio in testo, vecchio
         testo = testo.replace(vecchio, nuovo, 1)
     with tempfile.TemporaryDirectory() as d:
-        p = Path(d) / nome_file
+        p = Path(d) / (come or nome_file)
         p.write_text(testo, encoding="utf-8")
         return V.grado_di_sfida(p)
 
@@ -43,9 +43,16 @@ class TitoloEsatto(unittest.TestCase):
         v, _ = giudica_copia("myconid-guard-cr6.md", [("gs: 6", "gs: 7")])
         self.assertEqual([(x["atteso"], x["ha"]) for x in v], [("da 5 a 6", "7")])
 
+    def test_il_titolo_dichiara_la_base_col_suo_nome_intero(self):
+        """«Ogre Skullcrusher» è la base «ogre skullcrusher», non «ogre»."""
+        testo = (BESTIARIO / "ogre-skullcrusher-cr5.md").read_text(encoding="utf-8")
+        self.assertEqual(V._base_dal_titolo_esatto(testo, "dnd35")[0], "ogre skullcrusher")
+        self.assertEqual(giudica_copia("ogre-skullcrusher-cr5.md"), ([], []))
+
     def test_nome_proprio_non_dichiara_la_base(self):
-        """«Ogre Skullcrusher» non è «ogre»: nessun avanzamento dell'ogre, il grado resta non verificabile."""
-        v, nv = giudica_copia("ogre-skullcrusher-cr5.md")
+        """Un titolo che contiene «ogre» ma non è il nome di una base non dichiara nessun ogre."""
+        v, nv = giudica_copia("ogre-skullcrusher-cr5.md", [("# Ogre Skullcrusher", "# Ogre Frantumacrani")],
+                              come="ogre-frantumacrani-cr5.md")
         self.assertEqual(v, [])
         self.assertEqual(len(nv), 1)
         self.assertNotIn("contro i", nv[0]["testo"])

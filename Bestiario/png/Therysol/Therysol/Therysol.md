@@ -3,7 +3,7 @@
 
 ```statblocco
 gs: 9
-tipo: Medium dragon (augmented outsider, native), Expert 2 / Adept 6, CB
+tipo: Medium dragon (augmented outsider, native), Esperto 2 / Acolita 6, CB
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
