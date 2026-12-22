@@ -6710,3 +6710,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** il collocatore (`--colloca`, modo base) dà l'ondata D con fiducia 0,68, foglia nuova sotto D; i nodi hanno come padre R-292, come chiesto, e quindi stanno in D. Numeri R-323..R-329 liberi nel piano e non prenotati dalle PR aperte (le otto che portano un nodo R-nnn nel titolo lette sul diff del piano, e i rami remoti: nessun R-32x). R-322 non è creato: è del thread delle non verificabili, e nessun nodo lo cita nelle dipendenze. PF2e si deroga: R-327 e R-328 hanno R-326 e R-317 (o R-321) fra le dipendenze e non partono prima. Milestone: v1.6.0 per R-323..R-325, `continuo` per gli altri quattro, che non bloccano un rilascio. R-323 e R-326 restano `[ ]` e non `[!]`: manca l'id della card, e un `[!]` senza `Card` è un nodo dimenticato.
 - **Misura:** `piano_ripresa.py --check`: integro, 264 punti (257 prima); `verifica_scheda.py` sul file delle pregenerate PF1e: 1 scheda, 0 violazioni, 3 voci non verificabili (la misura di partenza di R-324); `validate_pg.py`: 4 schede coerenti.
 - **Questioni aperte:** l'id della card di R-323, da registrare quando Jfs risponde; i numeri dell'audit sulle 86 righe e sul 3.5 oltre l'SRD non sono rimisurati qui (il secondo ha un giorno di età); la prova al tavolo di `dm.py regola` resta di Jfs (R-297).
+
+### MS-0547 · 2026-12-22 · R-128, pip-audit esclude il CVE di Pillow senza versione corretta
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0192
+- **Nodo:** R-128
+- **Temi:** pip-audit pillow cve ignore-vuln scadenza dipendenze
+- **Origine:** Jfs, 22/12, sì sulla card del coordinatore: «si procedi come consigliato».
+- **Testo:** pip-audit era rosso su Pillow 13.0.0 (GHSA-rr9w-vmjp-9cg9, CVE-2026-137940: `ImageMath` divide `INT32_MIN` per -1 e il processo muore con SIGFPE, con un TIFF costruito apposta). PyPI non ha una versione successiva e l'avviso non indica nessuna versione corretta; Dependabot non aveva PR aperte su Pillow. Nel repo `ImageMath` non è usato (nessuna occorrenza nei .py fuori da `_vendor`). L'avviso è escluso con `--ignore-vuln` nei tre passi (`ci.yml`, due in `dipendenze.yml`), con il motivo scritto accanto.
+- **Misura:** `pip-audit -r requirements-dev.txt`: 1 vulnerabilità prima; con l'esclusione «No known vulnerabilities found, 1 ignored».
+- **Questioni aperte:** da rivedere entro il 2027-01-22 o appena esce un Pillow corretto; l'esclusione va tolta allora.

@@ -44,9 +44,13 @@ jobs:
       # 2026-10-24, poi si decide cosa blocca: pip-audit non filtra per
       # gravita', e «bloccante sulle alte» va tradotto in `--ignore-vuln`
       # dichiarati uno per uno.
+      # GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, ImageMath, SIGFPE): escluso il
+      # 2026-12-22 perche' PyPI non ha una versione corretta e il repo non usa
+      # ImageMath. Si toglie appena esce un Pillow corretto, e comunque da rivedere
+      # entro il 2027-01-22.
       - name: Dipendenze — vulnerabilita' note (pip-audit, non bloccante)
         continue-on-error: true
-        run: pip-audit -r requirements-dev.txt
+        run: pip-audit -r requirements-dev.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
       # ADR-0099: ruff e' STABLE dal 2026-11-08 (P3 di PIANO-PIATTAFORMA) e
       # blocca. 81 run di main dal 23/10: 76 puliti, 5 rossi il 7/11 per due
