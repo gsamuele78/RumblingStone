@@ -6872,7 +6872,87 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 86 → 80 non verificabili, violazioni 0 su 129 schede. La Guardia scelta Myconid è Grande, 12 DV, GS 7 calcolato (card di Jfs del 22/12), base «Monster Manual II, Myconid Guard».
 - **Questioni aperte:** rocce dei giganti senza fonte raggiungibile; `loxo-warrior3` dichiara «MM II» e ha 3 DV razziali contro i 5 di dndtools: riconoscere quella forma apre una violazione, da decidere nel lotto 3.
 
-### MS-0559 · 2026-12-22 · R-336, indice a titoli brevi e rimandi senza «§»
+### MS-0559 · 2026-12-22 · R-337, ridondanza delle vie e controllo d'area nelle metriche profonde
+
+- **Data:** 2026-12-22
+- **PR:** #1054
+- **ADR:** —
+- **Nodo:** R-337
+- **Temi:** mappe level design jaquays liapis seconda via controllo d'area qualita_mappe profonde
+- **Origine:** richiesta di Jfs del 22/12 di usare le prassi della community se migliorano; confronto in /mnt/project-files/pathfinding-mappe-2026-12-22/LEVEL-DESIGN-COMMUNITY.md.
+- **Testo:** `qualita_mappe.py --json --profonde` scrive per le tattiche `ridondanza_vie` (costo della seconda via diviso la prima, `null` se non esiste) e `controllo_pg` (quota delle celle raggiunte più vicine ai PG). Lo standard delle mappe dice quando le chiavi mancano.
+- **Decisioni:** nessun voto, avviso o soglia: non c'è un esito di gioco che li giustifichi. Il corridoio di 2 celle è una scelta del repo. Se la prima via non ha celle da vietare la chiave è assente, perché la «seconda» sarebbe la prima.
+- **Misura:** 104 mappe: uscita testuale identica a main, JSON identico salvo le due chiavi, 61 test verdi. Sulle 39 fuori da `plans/` con PG e nemici: seconda via misurata su 17 (mediana 1,14), assente su 4, non misurabile su 18. La revisione (bug-hunter) ha trovato che il divieto attorno alla prima via passava i muri e dava `null` falsi: corretto, il corridoio ora si allarga sul grafo. La mediana 1,00 del prototipo contava quei 18 casi come 1,0.
+- **Questioni aperte:** un playtest o una lettura a freddo sulle mappe senza seconda via; il conto del corpus intero include le mappe generate sotto `plans/esperimenti`.
+
+### MS-0560 · 2026-12-22 · R-307 chiuso, ADR-0195 accettata
+
+- **Data:** 2026-12-22
+- **PR:** #1053
+- **ADR:** ADR-0195, ADR-0099
+- **Nodo:** R-307
+- **Temi:** skills-ref frontmatter jsonschema promozione avviso bloccante approvazione
+- **Origine:** Jfs, 22/12, dopo aver letto `skills-ref.md` e ADR-0195: «ok letti approvata».
+- **Testo:** il nodo passa a `[x]` con Visto #1053 (5e0f11f3) e l'ADR ad accettata. Chiude la lettura lasciata aperta da MS-0553 e MS-0557.
+- **Decisioni:** sul blocco dei 15 casi che oggi avvisano soltanto Jfs ha chiesto il parere del thread; il thread ha consigliato di aspettare il 2027-01-04, senza eccezioni ad ADR-0099, e ha chiuso la card su «Aspetta il 4 gennaio» dicendolo a Jfs, salvo suo contrordine.
+- **Misura:** nessuna nuova; valgono quelle di MS-0557.
+- **Questioni aperte:** promozione di `jsonschema` non prima del 2027-01-04, con i criteri di ADR-0099; poi la verifica diventa bloccante e la parte doppia si toglie. Resta lo scarto di `tools_manifest.py --check`, già bloccante.
+
+### MS-0561 · 2026-12-22 · R-011, la misura della piattaforma e la lettura ripetuta dei TOML
+
+- **Data:** 2026-12-22
+- **PR:** #1047
+- **ADR:** ADR-0099
+- **Nodo:** R-011
+- **Temi:** piattaforma ci pytest misura sistemi cache toml
+- **Origine:** P2 di `PIANO-PIATTAFORMA-DI-SVILUPPO.md`; la quadruplicazione del passo pytest di novembre era rimasta senza causa (promozioni del 25/11).
+- **Testo:** `scripts/misura_piattaforma.py` in canale testing dal 22/12, con un passo non bloccante in `ci.yml`. **Problema trovato e non corretto, per `integratore-dm`:** `dmcore/sistemi.dati()` rilegge e rianalizza i TOML dei plugin a ogni chiamata e `genera_creatura.tratti_del_tipo` la chiama per ogni creatura dal 10/11 (677724ec). Con una cache temporanea su `_leggi`, provata fuori dal repo, l'impronta delle creature scende da circa 135 s a 42 s, identica alla fixture.
+- **Misura:** mediane di 10 run di `main`, dall'8/11 e fino al 21/11: passo pytest 257 s e 1.127,5 s, prove 2.513 e 3.395, secondi per prova 0,102 e 0,329; 6.770 letture di TOML in 60 s. Il 22/12 run 51018577961: 5.784 prove, passo 632 s; `--check` esce 0 con tre esecuzioni della suite; 19 test.
+- **Decisioni:** la cache non entra in questo lotto, perché `dmcore` è il motore e il nodo è una misura. Revisione dell'agente `sviluppatore`: 5 rilievi rossi e 5 gialli, corretti; i limiti restano scritti in `plans/esperimenti/piattaforma-2026-12-22/MISURE.md`.
+- **Questioni aperte:** la routine settimanale non lancia il comando; R-010 è aperto, quindi R-011 resta `[ ]`; due blocchi lenti su tre senza causa; `--check` non conta `strategy.matrix`, `release.yml` né un `pytest` senza percorso; 6.770, 42 s e 135 s vengono da script temporanei non salvati. Il numero MS-0550 è provvisorio: tre rami remoti usano già lo stesso, e chi unisce dopo rinumera.
+
+### MS-0562 · 2026-12-22 · R-322, schede non verificabili: lotto 2
+
+- **Data:** 2026-12-22
+- **PR:** #1056
+- **ADR:** —
+- **Nodo:** R-322
+- **Temi:** verifica_scheda non verificabili grado di sfida dadi vita base loxo skullcrusher miconidi dovil variante DM
+- **Origine:** Jfs, 22/12: le schede non verificabili non scendono a zero; per il loxo, regola del DM del 10/12 (build legale fino al GS).
+- **Testo:** la base «ogre skullcrusher» entra in `creature_base_dndtools.toml` da realmshelps (scheda invariata); un titolo che è il nome esatto di una base la dichiara; la variante di GS decisa dal DM vale anche dove la base manca; runecaster dovil e guardia miconide scrivono la composizione. Il loxo guerriero passa da Warrior 3 a Warrior 4 sui 5 DV della base: pf 51 → 67, BAB +6 → +9, lotta +15 → +18, mazza +11 (2d6+6) → +14/+9 a due mani (2d6+7), schianto +6 → +8, TS +7/+4/+6 → +8/+5/+7, un talento in più, CA e GS 4 invariati, titolo «Loxo Warrior 4», file invariato, riga aggiornata nella tabella delle armate.
+- **Decisioni:** il GS 4 del loxo si tiene alzando i livelli di Warrior. Il titolo dichiara la base solo col nome intero: nomi propri e archetipi no. La variante del DM senza base è verde senza verifica della base, ed è un limite dichiarato. Chiude la questione di MS-0558 sul loxo.
+- **Misura:** `verifica_scheda.py --json Bestiario`, rimisurato su `origin/main` e sul ramo: non verificabili 80 → 74 su 129 schede, violazioni 0 e 0. Il controllo a freddo ha trovato un test rosso e il danno della mazza, entrambi corretti.
+- **Questioni aperte:** dal controllo a freddo, gialli: attributi del loxo non derivati dalla base; talenti dello skullcrusher; fonti discordi sullo skullcrusher (Monster Manual III contro Races of Faerûn). Scelte del DM non in questa PR: Guardia scelta, Collezionista, operaio. La base dello skullcrusher ha una fonte sola.
+
+### MS-0563 · 2026-12-20 · R-290, il fregio diventa una linguetta lunga con le parti del capitolo
+
+- **Data:** 2026-12-20
+- **PR:** —
+- **ADR:** ADR-0189 ADR-0184
+- **Nodo:** R-290
+- **Temi:** r-290 fregio linguetta nastro booklet typst margine paizo wizards trono-cremisi stirpi
+- **Origine:** nodo R-290 del piano di ripresa; riga del 2026-12-20 in `plans/CHANGELOG.md`; messaggi di Jfs del 19/12 sul fregio.
+- **Testo:** la prima versione di R-290 metteva tre righe ruotate (titolo, capitolo, sottocapitolo) nella linguetta corta di ADR-0184. Jfs ha guardato due libri, *La maledizione del Trono Cremisi* e un manuale di Stirpi, e ha scelto la linguetta lunga a destra e a sinistra: 22,5 pt, 62 % dell'altezza, numero del capitolo in un medaglione, titolo del volume ruotato, un quadratino numerato per sottocapitolo di livello 2 con il corrente in negativo (finestra mobile oltre 12), cinque colori. In basso un nastro nel piede col sottocapitolo e il numero di pagina in un badge sul lato esterno, specchiato. Default `fregio=lunga`; restano `destra`, `entrambe`, `nessuno`.
+- **Decisioni:** si prende la struttura dei due libri e nessuna grafica. Scartate, con il motivo in ADR-0189: le tre righe ruotate, il modo «testata» (titolo e separatore con capitolo e sottocapitolo in testatina, provato e non scelto), il quadrato d'angolo di Paizo senza testo, le sole pagine destre. Margine alto 1,9 cm in A4 (2,1 senza fregio); A5 senza fregio.
+- **Verifica:** volume ARC07: 320 pagine contro 322 di main con `fregio=nessuno` (le tre righe 320 anch'esse); `misura_fregio --base`: testo uguale, 0 righe perse, 0 pagine con qualcosa sotto la linguetta, 2,3 pt dal testo, 5 mm dal bordo, 5 colori; misura rifatta il 20/12 sul tema finale. `pytest` su `test_misura_fregio.py`, `test_booklets.py`, `test_tabella_colonna.py`: 102 passati. `misura_stampa --tutti --check`: esce 0, nessuno dei 22 sopra i tetti (corsa del 20/12 con il tema a linguetta lunga).
+- **Questioni aperte:** i numeri nei quadratini contano le parti del capitolo e non coincidono con i § del testo; i sottotitoli lunghi si accorciano con «…» nel nastro; l'A5 non è misurato; non è misurato se il fregio aiuti a ritrovarsi (voto cieco del DM, R-169); non è contato quanti capitoli superino 12 sottocapitoli.
+- **Trovato nel repo:** `scripts/typst/tema-rumblingstone.typ` · `scripts/misura_fregio.py` · `scripts/misura_stampa.py` · `scripts/tests/test_misura_fregio.py` · `plans/esperimenti/fregio-margine-2026-12-18/MISURE.md`
+- **Solo qui:** le foto di Jfs dei due libri non entrano nel repo; le descrizioni sono quelle che Jfs ha dato nel thread.
+
+### MS-0564 · 2026-12-22 · R-340, la verifica standard delle mappe è un comando solo
+
+- **Data:** 2026-12-22
+- **PR:** #1058
+- **ADR:** ADR-0196
+- **Nodo:** R-340
+- **Temi:** mappe collaudo qualita sovrapposizione verifica_mappe ci gate deroga
+- **Origine:** richiesta di Jfs del 22/12: «magari diventa la verifica standard per le mappe?».
+- **Testo:** `scripts/verifica_mappe.py` chiama collaudo, qualità e sovrapposizione 372-1372 sul corpus senza `plans/` e decide che cosa blocca. In CI è un passo bloccante.
+- **Decisioni:** blocca solo ciò che oggi è a zero (rilievi E, quattro `percorso/*`, errori di qualità); un avviso si promuove con 14 giorni, 10 corse su main, zero falsi allarmi non spiegati, e solo se a zero. Exit 2 per un file passato a mano senza mappe e per una riga di griglia non raccolta.
+- **Misura:** 72 mappe in 1288 file, 0 bloccanti, 107 avvisi; senza seconda via M7C, M7-D, M7-E, GSC-1.
+- **Questioni aperte:** ADR proposta; porte chiuse contate aperte, telo 🎪 contato muro, volo non modellato.
+
+### MS-0565 · 2026-12-22 · R-336, indice a titoli brevi e rimandi senza «§»
 
 - **Data:** 2026-12-22
 - **PR:** —

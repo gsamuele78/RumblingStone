@@ -87,6 +87,9 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-336: indice dei booklet a titoli brevi senza EL né GS, livello accanto al tit… | 🟡 Terros 68→67 pagine e indice 3→1, volume ARC-07 322→325, Drappo DM 91→88 e indice 6→3 |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 2: base dell'ogre skullcrusher, base dichiarata dal titolo col nome… | 🟡 non verificabili da 80 a 74 su 129 schede, violazioni 0; restano aperti attributi del loxo, talenti dello skullcrusher e la fonte discordante sullo skullcrus… |
+| 2026-12-22 | PIANO-PIATTAFORMA-DI-SVILUPPO | P2 a metà (R-011): `misura_piattaforma.py` misura un run di `ci.yml` e dice qua… | 🟡 mediane di 10 run, prima e dopo: passo 257 s e 1.127,5 s, prove 2.513 e 3.395, secondi per prova 0,102 e 0,329; `--check` esce 0 con tre esecuzioni e nessun… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-337: due misure di level design senza soglia nelle metriche profonde,… | 🟡 uscita testuale identica, JSON identico salvo le due chiavi, voto medio 97; sulle 39 mappe fuori da `plans/` con PG e nemici la seconda via manca su 4 e non… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 1: `verifica_scheda` scala il dado degli attacchi naturali di tagli… | 🟡 6 righe chiuse su 86 |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: dieci baliste in guida DM, schede, registro perdite, segreti, MAPPA 2 e… | 🟡 contro CA 32 le baliste passano dal 25% al 5%; con 10 baliste servono tutti i 40 ingegneri; il libretto resta a una balista per torre |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-266: una decisione nulla nel file dati non vale più come decisione di Jfs, el… | 🟡 49 prove, uscita sul repo invariata; la negazione in zone ed etichette resta un limite dichiarato |
@@ -95,14 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: la mappa 2A di Hammerfist ha il piano di calpestio delle due torri, le b… | 🟡 collaudo: avvisi 88 → 87, errori 2 → 2; contratto identico. La torre Est era sul lato sbagliato (trovato dal custode del canone) ed è stata spostata. Aperto:… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-128: pip-audit esclude GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, `ImageMath`, SIGFP… | 🟢 pip-audit su requirements-dev.txt: 1 vulnerabilità prima, 0 con 1 esclusa dichiarata; aperture senza `formats=`: 13 prima, 0 dopo. 🟡 L'esclusione nasconde il… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-323..R-329: sette nodi nuovi sotto R-292 dall'audit regole PG e DM su tutti i… | 🟡 solo registrazione: `piano_ripresa.py --check` integro, 264 punti; nessun dato né codice toccato; i sette nodi sono tutti aperti |
-| 2026-12-22 | PIANO-COLLAUDO-E-GENERAZIONE-MAPPE | R-331: il collaudo delle mappe segnala con quattro avvisi (… | 🟡 corpus di 104 mappe: errori E 4 e 4, avvisi da 87 a 94, voto medio da 96,404 a 96,337, sette mappe a meno un punto; 11 test nuovi; non è verificato se le set… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 559 voci, l'ultima MS-0559 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 565 voci, l'ultima MS-0565 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -22,6 +22,10 @@ livelli.
 
 - **L'indice** porta capitoli e sezioni con un titolo breve, le creature
   dell'appendice, le mappe e le lettere ai giocatori. Non porta EL né GS.
+- **Nei capitoli numerati vince il manifest.** Dove l'indice tiene il numero
+  romano, il `breve` del file vale solo se comincia con le stesse due parole
+  del titolo nel manifest; se porta un altro nome, l'indice stampa il titolo
+  del manifest.
 - **Il livello dell'incontro** si legge accanto al titolo nella pagina, fuori
   dai segnalibri; il GS resta nelle schede.
 - **In stampa niente «§»**: il titolo esce senza numero di sezione e il
@@ -53,7 +57,8 @@ master già scrive: è una scelta di chi ha implementato, detta al DM.
 
 ## Le conseguenze
 
-Misure del 22/12, PDF composti prima (merge-base con main) e dopo:
+Misure del 22/12, PDF composti prima (merge-base con main) e dopo, prima che
+il ramo ricevesse il fregio nuovo (#967):
 
 | Booklet | Pagine | Pagine d'indice | «§» nel testo del PDF |
 |---|---|---|---|

@@ -26,6 +26,11 @@ corregge chi ha disegnato, col DM.
 
 ## Lo strumento
 
+La verifica standard è `python3 scripts/verifica_mappe.py [FILE.md]`
+([ADR-0196](../../../plans/adr/ADR-0196-la-verifica-standard-delle-mappe-e-un-comando-solo.md)):
+chiama questo strumento, quello di qualità e la sovrapposizione 372-1372, e
+decide che cosa blocca. I comandi qui sotto servono per il dettaglio.
+
 ```bash
 python3 scripts/collaudo_mappe.py FILE.md            # una mappa o un atlante
 python3 scripts/collaudo_mappe.py                    # tutto il corpus
@@ -63,7 +68,8 @@ oltre una fossa o una creatura), una creatura Grande occupa 2×2 e un'Enorme 3×
 
 Gli **errori** (E) pesano nella *distanza dalla giocabilità*, la somma che il
 rapporto stampa per ogni mappa; una mappa nuova esce a zero. Gli **avvisi** (A)
-non bloccano mai: un ponte stretto sul vuoto viola M1 e M2 di proposito.
+qui non fanno uscire 1: un ponte stretto sul vuoto viola M1 e M2 di proposito.
+Fanno eccezione i `percorso/*`, che la verifica standard blocca (ADR-0196).
 
 ## Le direttive nella griglia
 
@@ -186,9 +192,8 @@ sulla mappa.
 ## Il giro completo
 
 1. Chi disegna scrive la griglia con la legenda universale e le direttive.
-2. `collaudo_mappe.py` sul file, fino a zero errori o deroghe motivate.
-   Poi `qualita_mappe.py` sullo stesso file: zero errori, e gli avvisi
-   corretti o derogati per scritto
+2. `verifica_mappe.py` sul file, fino a zero bloccanti o deroghe motivate;
+   gli avvisi si correggono o si derogano per scritto
    ([standard-qualita-mappe.md](standard-qualita-mappe.md)).
 3. `render_map_svg.py`, poi il PNG, e la verifica a vista (STEP 5 di
    `audit-mappe-workflow.md`).

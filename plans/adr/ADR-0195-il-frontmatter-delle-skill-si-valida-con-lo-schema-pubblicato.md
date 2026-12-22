@@ -1,6 +1,6 @@
 # ADR-0195 · Il frontmatter delle skill si valida con lo schema pubblicato
 
-**Stato**: proposta (2026-12-22), in attesa della lettura di Jfs
+**Stato**: accettata (2026-12-22: Jfs ha letto l'ADR e `skills-ref.md` e ha approvato, «ok letti approvata»)
 **Data**: 2026-12-22
 **Decisione-fonte**: richiesta di Jfs di usare lo standard della community al posto di regole nostre scritte a mano.
 **Rapporti**: applica [ADR-0192](ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md); tocca il canale di `jsonschema` ([ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)). Nodo: R-307.
@@ -89,6 +89,10 @@ monte non si vede, e lo schema di una PR non unita può non diventare mai quello
 ufficiale.
 
 ## Il canale di jsonschema
+
+Sul blocco dei 15 casi Jfs ha chiesto il parere del thread, che ha consigliato
+di aspettare il 2027-01-04 senza fare eccezioni ad ADR-0099; la card è stata
+chiusa su «Aspetta il 4 gennaio» dicendolo a Jfs, salvo suo contrordine.
 
 `jsonschema` è entrato in testing il 2026-12-21 (#1020). ADR-0099 lo fa salire a
 stable quando sono veri tutti e quattro i criteri:

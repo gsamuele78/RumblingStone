@@ -206,6 +206,10 @@ python3 scripts/export_booklet_pdf.py <manifest> --outdir /tmp/pdf --browser /us
 5. Guarda l'indice e le pagine dei rimandi «senza pagina»: sono quelli che
    puntano fuori dal volume.
 
+Nei volumi che numerano i capitoli, accanto al numero vince il nome del
+manifest quando il `breve` del file ne porta un altro (cambiano le prime due
+parole): per cambiare quel nome si tocca il `title` nel manifest.
+
 Le quattro direttive: [RIFERIMENTO-BOOKLET §3-bis](../reference/RIFERIMENTO-BOOKLET.md#3-bis-lindice-e-i-rimandi).
 
 ---

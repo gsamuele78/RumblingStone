@@ -280,7 +280,7 @@ commenti:
 
 | Direttiva | Che cosa fa |
 |---|---|
-| `<!-- breve: Titolo breve -->` | il titolo che leggono indice e rimandi; `-` tiene il titolo fuori dall'indice. Senza, il titolo si ricava da quello intero |
+| `<!-- breve: Titolo breve -->` | il titolo che leggono indice e rimandi; `-` tiene il titolo fuori dall'indice. Senza, il titolo si ricava da quello intero. Sul capitolo numerato vale solo se comincia come il titolo del manifest; se no vince il manifest |
 | `<!-- livello: EL 13 -->` | il livello dell'incontro, stampato accanto al titolo nella pagina: non entra in indice né nei segnalibri |
 | `<!-- rimandi: master 1 -->` | i «§» di questa sezione sono del master 1; al posto di `master n` va anche un nome dichiarato con `detto` |
 | `<!-- detto: supplemento -->` | sotto il primo titolo: «supplemento, §10» punta a questo capitolo |

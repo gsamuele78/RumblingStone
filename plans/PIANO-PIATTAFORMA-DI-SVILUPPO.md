@@ -194,13 +194,18 @@ non hanno ancora il campo canale in `OPZIONALI`, e `converters/*/requirements.tx
 (torch, pydantic-settings) non è nel registro. La riga di §2 che li descrive
 resta scritta a mano.
 
-### P2 · La misura della piattaforma diventa un comando ⬜
+### P2 · La misura della piattaforma diventa un comando 🟡
 `[engine: Sonnet 5.5 · effort: medio · qualità: il comando rifà la tabella di MISURE §4 da un run qualsiasi; due esecuzioni sullo stesso run danno lo stesso JSON]`
 - `scripts/misura_piattaforma.py RUN_ID` legge i tempi dei passi con
   `gh run view --json jobs` e scrive un JSON con: secondi per passo, totale
   del job, numero di prove, rilievi di ruff, componenti fuori versione.
 - La routine settimanale lo esegue sull'ultimo run di `main` e lo confronta
   col precedente: è il «nessuna misura peggiora» del criterio di promozione.
+
+- **Fatto il 2026-12-22** (R-011): il comando c'è, in canale testing, con
+  `--check` non bloccante in CI. Spiega in parte la crescita di novembre
+  ([misura](esperimenti/piattaforma-2026-12-22/MISURE.md)). **Resta** il
+  secondo punto: la routine settimanale non lo lancia ancora.
 
 ### P3 · ruff da testing a stable ✅ 2026-11-08
 `[engine: Haiku 5.5 · effort: basso · qualità: i criteri di ADR-0099 §3 verificati e scritti qui]`
@@ -402,7 +407,7 @@ A2 → P7 → P8 quando Debian 14 si congela.
 
 - [x] P0 · audit, misure, ADR-0099, ruff in testing
 - [ ] P1 · il canale nel registro, la tabella generata
-- [ ] P2 · `misura_piattaforma.py`
+- [ ] P2 · `misura_piattaforma.py` (comando fatto il 2026-12-22, manca la routine settimanale)
 - [x] P3 · ruff stable (D5 ✅; in testing dal 2026-10-23, stable dal 2026-11-08)
 - [x] P4 · test una volta sola (D2 ✅, 2026-10-23: il passo unittest è uscito dalla CI); xdist (D3) stable dal 2026-11-25 nel passo pytest del job principale, job `testing` tolto (D8)
 - [~] P5 · uv (D4): installazione stable nel job principale dal 2026-11-08; il lock aspetta A3

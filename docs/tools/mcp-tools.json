@@ -1270,6 +1270,37 @@
       "deterministic": true
     },
     {
+      "name": "verifica_mappe",
+      "description": "«Le mappe passano? Che cosa mi ferma e che cosa e' solo un avviso?»\n\nLa verifica standard delle mappe, un comando solo sopra collaudo_mappe, qualita_mappe e sovrapposizione_372_1372, sul corpus del collaudo senza plans/. Bloccano i rilievi E del collaudo, i quattro percorso/* e gli errori di qualita_mappe non derogati; avvisano soltanto M1, M2, M4, gli altri rilievi, la sovrapposizione 372-1372 e le mappe con ridondanza_vie null. In sola lettura.",
+      "use_case": "«Le mappe passano? Che cosa mi ferma e che cosa e' solo un avviso?»",
+      "invocation": "python3 scripts/verifica_mappe.py [FILE ...] [--json OUT]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "string",
+            "description": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura)."
+          },
+          "json": {
+            "type": "string",
+            "description": "Scrive il rapporto in JSON (schema map_check/1)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>",
+        "<--json>"
+      ],
+      "exit_codes": {
+        "0": "nessun rilievo bloccante",
+        "1": "almeno un rilievo bloccante",
+        "2": "errore d'uso, file illeggibile o con una griglia non letta, file passato a mano senza mappe, dipendenze mancanti, --json non scrivibile"
+      },
+      "deterministic": true
+    },
+    {
       "name": "watabou_citta",
       "description": "«Mi serve la pianta di Dauth assediata: come la rigenero uguale fra un mese?»\n\nDa una scheda *.watabou.json committata (seme e parametri) ricava sempre lo stesso URL del Medieval Fantasy City Generator di Watabou, con export=svg|png|json se richiesto: la pianta di una città si rifà identica e il repo sa da dove viene (R5).",
       "use_case": "«Mi serve la pianta di Dauth assediata: come la rigenero uguale fra un mese?»",
@@ -5785,6 +5816,47 @@
         "1": "almeno una soglia non rispettata (solo `tutto`)"
       },
       "deterministic": false
+    },
+    {
+      "name": "misura_piattaforma",
+      "description": "«Perché la CI è diventata più lenta? Il passo pytest ha più prove o ogni prova costa di più?»\n\nMisura della piattaforma (P2): di un run di ci.yml dà secondi per job e passo, prove, rilievi di ruff e pacchetti fuori versione; con --check dice quante volte i workflow eseguono la suite e perché.",
+      "use_case": "«Perché la CI è diventata più lenta? Il passo pytest ha più prove o ogni prova costa di più?»",
+      "invocation": "python3 scripts/misura_piattaforma.py --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "integer",
+            "description": "Il run di ci.yml da misurare (posizionale)"
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Quante volte gira la suite e perché; esce 1 su un doppione"
+          },
+          "da-file": {
+            "type": "string",
+            "description": "Il grezzo di un run già scaricato, al posto dell'API"
+          },
+          "confronta": {
+            "type": "string",
+            "description": "La misura precedente: divide il tempo fra prove e secondi per prova"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository owner/nome"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "--check: un doppione o nessuna esecuzione della suite",
+        "2": "errore d'uso",
+        "3": "l'API non risponde"
+      },
+      "deterministic": true
     },
     {
       "name": "misura_sintassi",

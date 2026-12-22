@@ -1556,10 +1556,11 @@ def main() -> int:
                     help="«a5» compone il libretto a una colonna (9.6 pt): si impone poi "
                          "due pagine per foglio A4 con «dm volume --imposto», e il corpo "
                          "resta leggibile invece di scendere al 71%%")
-    ap.add_argument("--fregio", choices=("destra", "entrambe", "nessuno"), default=None,
-                    help="la linguetta del margine esterno (ADR-0184): «destra» solo sulle "
-                         "pagine destre (default del tema, come Paizo), «entrambe» anche a "
-                         "sinistra (come Wizards), «nessuno» il libro di prima")
+    ap.add_argument("--fregio", choices=("destra", "entrambe", "lunga", "nessuno"), default=None,
+                    help="il fregio del margine esterno (ADR-0189): «lunga» (default del tema) la "
+                         "linguetta lunga a destra e a sinistra con le parti del capitolo e il "
+                         "nastro in basso; «destra» e «entrambe» la linguetta a tre righe (solo "
+                         "sulle destre, o anche a sinistra); «nessuno» il libro di prima")
     ap.add_argument("--per-scheda", action="store_true",
                     help="in più, un PDF per ogni scheda in schede/ (da mandare a un giocatore solo)")
     args = ap.parse_args()

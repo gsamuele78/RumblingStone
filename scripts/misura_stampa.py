@@ -225,7 +225,20 @@ def _zona_senza_fregio(pagina):
     rc = _fregio(pagina)
     if rc is None:
         return None
-    return pymupdf.Rect(rc.x0 - 1, rc.y0 - 1, rc.x1 + 1, rc.y1 + 1)
+    # 2,5 pt verso il testo: le lettere ruotate del fregio hanno il riquadro
+    # spostato di qualche punto rispetto alla linguetta; il corpo, col centro
+    # oltre 552 pt, resta fuori (il suo margine è a 552,8 pt)
+    return pymupdf.Rect(rc.x0 - 2.5, rc.y0 - 1, rc.x1 + 1, rc.y1 + 1)
+
+
+def _dentro_zona(z, bbox) -> bool:
+    """Il centro del riquadro (lettera o riga) sta nella zona della linguetta.
+
+    Non «tutto il riquadro dentro»: il riquadro di una lettera ruotata sporge
+    di qualche decimo di punto dalla linguetta, e il testo del fregio è suo."""
+    import pymupdf
+    r = pymupdf.Rect(bbox)
+    return z.contains(pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))
 
 
 def _testo_fuori_fregio(pagina) -> str:
@@ -233,11 +246,10 @@ def _testo_fuori_fregio(pagina) -> str:
     z = _zona_senza_fregio(pagina)
     if z is None:
         return pagina.get_text()
-    import pymupdf
     out = []
     for blocco in pagina.get_text("dict")["blocks"]:
         for riga in blocco.get("lines", []):
-            if z.contains(pymupdf.Rect(riga["bbox"])):
+            if _dentro_zona(z, riga["bbox"]):
                 continue
             out.append("".join(s["text"] for s in riga["spans"]))
     return "\n".join(out) + "\n"
@@ -266,7 +278,7 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
                 for span in riga["spans"]:
                     glifi = [c for c in span["chars"] if c["c"].strip()]
                     if zona is not None:
-                        glifi = [c for c in glifi if not zona.contains(pymupdf.Rect(c["bbox"]))]
+                        glifi = [c for c in glifi if not _dentro_zona(zona, c["bbox"])]
                     if not glifi:
                         continue
                     testo = "".join(c["c"] for c in span["chars"]).strip()
