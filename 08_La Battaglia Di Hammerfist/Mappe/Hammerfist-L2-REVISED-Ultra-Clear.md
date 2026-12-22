@@ -39,14 +39,14 @@ spazio di manovra, mai la porta o il muro. Le decisioni del DM sono in
 | Cancello principale | luce 6 m, alto 8 m, **200 pf**; androne profondo 4,5 m | BG-BJ riga 73 (androne 70-72) | AD-AE riga 02 |
 | Fossato | largo 6 m, profondo 3 m, al piede del muro | W-CT, righe 74-77 | L-AW, righe 03-04 |
 | Ponte levatoio | 6 × 7,5 m, 80 pf: scavalca il fossato e poggia 1,5 m sulla riva | BG-BJ, righe 74-78 | AD-AE, righe 03-04 |
-| Porta Interna (il muro del 372, con la targa) | muro spesso 3 m, porta larga 6 m, 90 pf; sta in cima alla scarpa di 20 m, soglia a +100 m | muro AE-CL righe 41-42, porta BG-BJ | — |
+| Porta Interna (il muro del 372, con la targa) | muro spesso 3 m, alto 10,5 m con camminamento di 3 m in cima (2 quadretti) `[INFERRED — domanda al DM: l'altezza del muro del 372 vale anche per il muro della Porta Interna del 1372, e il parapetto sporge dai 3 m?; base: DM 2026-12-22 sulle mura del 372]`, porta larga 6 m, 90 pf, chiusa fino al round 4 nella H3-1; scale interne 🪜 BE39-BF40 e BK39-BL40 salgono al camminamento; sta in cima alla scarpa di 20 m, soglia a +100 m | muro AE-CL righe 41-42, porta BG-BJ | — |
 | Scarpa e scale | scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100); due scale di 30 m larghe 3 m che salgono al pianerottolo davanti alla porta (30 m = i 20 quadretti AM-BF) | scarpa AN-CC riga 45; scale AM-BF e BK-CD, righe 43-44; pianerottolo BG-BJ 43-44 | — |
 | Cortile interno | 90 × 30 m | AE-CL, righe 21-40 | — |
 | Cortile esterno | 90 × 40,5 m | AE-CL, righe 43-69 | — |
 | Statua del Re Antenato | alta 4 m, base 3 × 3 m, appoggiata al muro nord del nucleo del 372, sull'asse della Porta Interna | BH-BI, righe 22-23 | — |
 | Tunnel di fuga | dietro la statua, una fila sola; scende al Cuore della Montagna | ❔ BG21, nel muro, a ovest della statua e nascosto dal suo basamento | — |
 | Atrio della cittadella | portale largo 6 m nel muro nord del nucleo, contro la roccia; cade il Giorno 3 | BJ-BM riga 21 | — |
-| Muri del 372 | restano il muro nord e le tracce a terra di ovest ed est; il muro sud è la Porta Interna, 9 m più a sud di quello del 372 (porta e targa rimontate sul riporto della scarpa) `[INFERRED — i muri ovest, est e sud del nucleo del 372 sono abbattuti e resta aperto sul cortile, con il muro sud coincidente con la Porta Interna?; base: ZONE-HAMMERFIST-372-1372 righe 6, 7 e 11; proposta per il DM]` | tracce in AW e BT, righe 24, 30 e 37 | — |
+| Muri del 372 | alti 10,5 m, camminamento di 3 m in cima (DM 22/12, supera i 10 m del 9/12); restano il muro nord e le tracce a terra di ovest ed est; il muro sud è la Porta Interna, 9 m più a sud di quello del 372 (porta e targa rimontate sul riporto della scarpa) `[INFERRED — i muri ovest, est e sud del nucleo del 372 sono abbattuti e resta aperto sul cortile, con il muro sud coincidente con la Porta Interna?; base: ZONE-HAMMERFIST-372-1372 righe 6, 7 e 11; proposta per il DM]` | tracce in AW e BT, righe 24, 30 e 37 | — |
 | Fianchi della cinta | pareti di roccia accanto al cortile interno (+100 m), ghiaione ripido accanto al cortile esterno; alle brecce nella cinta del cortile interno si sale solo dalle due cenge; la breccia del Muro Est del Giorno 2 si raggiunge dalla rampa di macerie dei giganti, per questo a est resta una striscia di pendio praticabile fra cinta e ghiaione (CQ-CV, righe 46-73) | ⛰ e 🪨 oltre la cinta | — |
 | Breccia del Muro Est (Giorno 2) | 7,5 m | CM-CP, righe 59-63 | — |
 | Cuore della Montagna | 1,5 m per quadretto, altare a +3 m | L3, MAPPA 5 | — |
@@ -80,7 +80,7 @@ incrementi (180 m, SRD): per colpire le mura i giganti devono salire la
 strada fino al primo o al secondo gomito, a 50-100 m dalle mura.
 
 **La fortezza del 372** (Ombra sulla Montagna, ARC-07) aveva due livelli:
-il cortile a +100 (36 × 27 m, mura bianche alte 4,5 m) con la porta che è
+il cortile a +100 (36 × 27 m, mura bianche alte 10,5 m con camminamento di 3 m in cima, DM 22/12) con la porta che è
 oggi la Porta Interna, e la torre nord con la porta della montagna a +120,
 oggi inglobata nel muro nord del nucleo (il Bastione B2 è la torre di
 espansione del 1372). Il ripiano a +80 era la spianata nuda dove battevano
@@ -145,8 +145,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 36 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔵 ⬜ 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 37 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 38 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-39 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-40 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+39 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 ⬜ ⬜ ⬜ ⬜ 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+40 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🔵 🔵 🔵 🔵 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🪜 ⬜ ⬜ ⬜ ⬜ 🪜 🪜 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🗼 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 41 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🚪 🚪 🚪 🚪 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 42 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🚪 🚪 🚪 🚪 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 43 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🪨 🪨 🧱 🏰 🏰 🏰 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🔳 🔳 🔳 🔳 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🪜 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🏰 🏰 🏰 🧱 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -230,6 +230,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone BK43-CD44 ; Scala est, gemella della ovest
 @zone BG43-BJ44 ; Pianerottolo
 @zone AN45-CC45 ; Scarpa di 20 m fra il cortile esterno (+80) e il cortile interno (+100)
+@zone AE41-CL42 ; Muro della Porta Interna, 10,5 m
+@zone BE39-BF40 ; Salita O
+@zone BK39-BL40 ; Salita E
 ```
 
 ---
@@ -415,7 +418,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | Pendio sotto le mura | a sud del fossato (fuori griglia; MAPPA 1 e MAPPA 1D) | ~27%, 80 m di dislivello fino alla piana: fuori strada metà velocità; la strada a tornanti larga 6 m è terreno normale |
 | Elevazione torri | Torre Ovest AA-AF, Torre Est CK-CP, +20 m | copertura totale per gli occupanti da attacchi dal basso; baliste con incremento di gittata 36 m (SRD: 120 piedi) |
 | Bastioni sud G1/G2 | AW-BF e BK-BT, righe 66-73 | piattaforme 15 m sopra il cortile esterno ai lati del cancello; 40 nani + 2 baliste ciascuno |
-| Camminamento della cinta | dietro la merlatura 🧱, largo 4,5 m, +12 m | tre difensori affiancati; scale 🪜 ai piedi delle torri e dei bastioni |
+| Camminamento della cinta | dietro la merlatura 🧱, largo 4,5 m, +12 m | tre difensori affiancati; scale 🪜 ai piedi delle torri e dei bastioni, e in mezzo ai tratti: ovest AD26 e AE44, est CM26 e CL44, sud AR69, BY69 e sui bastioni BA66, BP66, più le torri AG68 e CJ68. Dieci salite contate sulla griglia 2A: ogni tratto del camminamento ne ha una |
 | Porta interna in cima alla scarpa | BG-BJ, righe 41-42; scale AM-BF e BK-CD righe 43-44 | 20 m sopra il cortile esterno, 6 m larga, 90 pf: chi sfonda il cancello deve salire le scale (metà velocità, 3 m di larghezza) sotto il tiro del muro: ultimo chokepoint prima del cortile interno |
 | Riserva | BS-CB, righe 56-57 | 30 nani (2 unità di balestrieri, 1 di veterani): il DM la manda dove si apre la breccia |
 | Montagna a nord | righe 01-20, tutte le colonne | roccia viva; l'unico ingresso è il portale dell'atrio (BJ-BM21) |

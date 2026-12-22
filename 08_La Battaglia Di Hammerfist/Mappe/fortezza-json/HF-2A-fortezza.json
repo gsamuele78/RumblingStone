@@ -312,7 +312,28 @@
     60.0,
     90.0,
     3.0
-   ]
+   ],
+   "label": "Muro del 372, alto 10,5 m: camminamento di 3 m in cima (2 quadretti); le scale interne salgono da nord"
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    84.0,
+    57.0,
+    3.0,
+    3.0
+   ],
+   "label": "Scala interna ovest del muro del 372: dal cortile interno al camminamento (+110,5 m)"
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    93.0,
+    57.0,
+    3.0,
+    3.0
+   ],
+   "label": "Scala interna est del muro del 372: dal cortile interno al camminamento (+110,5 m)"
   },
   {
    "type": "🚪",

@@ -973,6 +973,8 @@ round 1 (Scena 2).
 
 **In scena** — Dove: le mura — Chi: Gorthak il Trifronte · Fauci di Palude · i giganti
 
+**Quote**: cinta 12 m, torri 20 m, drago al sorvolo 45 m · fossato profondo 3 m, largo 6 m · caduta dalla cinta 4d6, dalle torri 6d6 (SRD); nel fossato si nuota, CD 15.
+
 **Domanda:** qualcuno esce dallo sportello a fermare Gorthak, o il cancello si tiene dalle mura?
 
 **Quando**: il Day 16, dal mattino al tramonto. **Durata**: 25 minuti di
@@ -1541,6 +1543,8 @@ testa, e la scorta lo insegue fino al fossato (scelta del modulo).
 ### SCENA 4 — Giorno 2, la breccia: Grimjaw e le Cantitrici (2C, 2D)
 
 **In scena** — Dove: le Mura — Chi: Grimjaw · le Cantitrici · Sigrun Cantoprofondo
+
+**Quote**: cinta 12 m · la rampa sale da fuori fin quasi alle merlature · caduta nel cortile: 12 m, 4d6.
 
 **Domanda:** qualcuno sfida Grimjaw sulla rampa, o il Re scende a cercarlo?
 
@@ -2386,6 +2390,8 @@ benedetta e gli allaccia l'armatura; l'armaiolo porta a Dara le frecce
 ### SCENA 6 — 2E, 2B · Giorno 3, il corno e il soffio
 
 **In scena** — Dove: il cancello — Chi: Re Thorek · Fauci di Palude · il cavaliere
+
+**Quote**: piattaforma del Re 15 m sopra il cortile, Torre Ovest 20 m · drago a 60 m (round 1), 45 m (round 2), 30 m sopra il fossato (round 3) · caduta dalla piattaforma 5d6, dalla torre 6d6 (SRD).
 
 **Quando**: il Day 18, dal mattino. **Durata**: 15 minuti di libretto, 25 di
 mappa.

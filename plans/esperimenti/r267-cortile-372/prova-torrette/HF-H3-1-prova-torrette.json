@@ -1,0 +1,940 @@
+{
+ "schema_version": "1.0",
+ "title": "MAPPA H3-1 REVISED: Cortile sfondato, ultima difesa ed evacuazione",
+ "units_in": "meters",
+ "scale_m_per_square": 1.5,
+ "map_size": [
+  108.0,
+  54.0
+ ],
+ "base_terrain": "🟩",
+ "north": "N",
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "regions": [
+  {
+   "terrain": "⛰",
+   "rect": [
+    0.0,
+    0.0,
+    108.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    9.0,
+    4.5,
+    90.0,
+    30.0
+   ]
+  },
+  {
+   "terrain": "🟫",
+   "rect": [
+    9.0,
+    37.5,
+    90.0,
+    16.5
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    37.5,
+    6.0,
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    42.0,
+    6.0,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    36.0,
+    4.5,
+    21.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    60.0,
+    4.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🏰",
+   "rect": [
+    66.0,
+    4.5,
+    6.0,
+    1.5
+   ]
+  },
+  {
+   "terrain": "🟦",
+   "rect": [
+    64.5,
+    10.5,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    12.0,
+    6.0,
+    21.0,
+    6.0
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    75.0,
+    6.0,
+    21.0,
+    6.0
+   ]
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    12.0,
+    16.5,
+    7.5,
+    15.0
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    78.0,
+    18.0,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    78.0,
+    25.5,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    84.0,
+    18.0,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    84.0,
+    25.5,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    90.0,
+    18.0,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "🎪",
+   "rect": [
+    90.0,
+    25.5,
+    6.0,
+    4.5
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    0.0,
+    16.5,
+    3.0,
+    10.5
+   ]
+  },
+  {
+   "terrain": "⛰",
+   "rect": [
+    105.0,
+    16.5,
+    3.0,
+    10.5
+   ]
+  }
+ ],
+ "structures": [
+  {
+   "type": "🏰",
+   "rect": [
+    3.0,
+    4.5,
+    6.0,
+    49.5
+   ]
+  },
+  {
+   "type": "🏰",
+   "rect": [
+    99.0,
+    4.5,
+    6.0,
+    49.5
+   ]
+  },
+  {
+   "type": "🧱",
+   "rect": [
+    3.0,
+    4.5,
+    1.5,
+    49.5
+   ]
+  },
+  {
+   "type": "🧱",
+   "rect": [
+    103.5,
+    4.5,
+    1.5,
+    49.5
+   ]
+  },
+  {
+   "type": "🔳",
+   "rect": [
+    0.0,
+    4.5,
+    9.0,
+    12.0
+   ],
+   "label": "Bastione Nord B1, terrazza a +120 m (20 m sopra il cortile)"
+  },
+  {
+   "type": "🧱",
+   "rect": [
+    0.0,
+    15.0,
+    9.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🔳",
+   "rect": [
+    99.0,
+    4.5,
+    9.0,
+    12.0
+   ],
+   "label": "Bastione Nord B2, terrazza a +120 m: la torre di espansione del 1372"
+  },
+  {
+   "type": "🧱",
+   "rect": [
+    99.0,
+    15.0,
+    9.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🏰",
+   "rect": [
+    9.0,
+    34.5,
+    90.0,
+    3.0
+   ],
+   "label": "Muro del 372, alto 10,5 m: camminamento di 3 m in cima (2 quadretti); da lì si tira sulle due scale fino al round 4"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    51.0,
+    34.5,
+    6.0,
+    3.0
+   ],
+   "label": "PORTA INTERNA (90 pf): chiusa fino al round 4, poi cade e fa da varco 6 m"
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    48.0,
+    31.5,
+    3.0,
+    3.0
+   ],
+   "label": "Scala interna ovest: dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    57.0,
+    31.5,
+    3.0,
+    3.0
+   ],
+   "label": "Scala interna est: dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
+  },
+  {
+   "type": "💀",
+   "at": [
+    24.0,
+    13.5
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    57.0,
+    19.5
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    36.0,
+    27.0
+   ]
+  },
+  {
+   "type": "💀",
+   "at": [
+    78.0,
+    24.0
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    21.0,
+    37.5,
+    30.0,
+    3.0
+   ],
+   "label": "Scala ovest della scarpa: 30 m di rampa, sale di 20 m dal cortile esterno (+80) al pianerottolo (+100); pendio ripido, metà velocità"
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    57.0,
+    37.5,
+    30.0,
+    3.0
+   ],
+   "label": "Scala est della scarpa, gemella della ovest; pendio ripido, metà velocità"
+  },
+  {
+   "type": "🔳",
+   "rect": [
+    51.0,
+    37.5,
+    6.0,
+    3.0
+   ],
+   "label": "Pianerottolo davanti alla Porta Interna, +100 m"
+  },
+  {
+   "type": "🏰",
+   "rect": [
+    22.5,
+    40.5,
+    63.0,
+    1.5
+   ],
+   "label": "Scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100)"
+  },
+  {
+   "type": "⚒",
+   "at": [
+    39.0,
+    9.0
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    37.5,
+    13.5
+   ],
+   "label": "Resti della gru del 372: basamento e anelli di ferro"
+  },
+  {
+   "type": "🏗",
+   "at": [
+    69.0,
+    13.5
+   ],
+   "label": "Resti della gru del 372: basamento e anelli di ferro"
+  },
+  {
+   "type": "🏮",
+   "rect": [
+    39.0,
+    6.0,
+    3.0,
+    1.5
+   ],
+   "label": "Fucina originale del 372, spenta, al suo posto"
+  },
+  {
+   "type": "🔔",
+   "at": [
+    64.5,
+    4.5
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    63.0,
+    4.5
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    70.5,
+    33.0
+   ],
+   "label": "Torre est del 372: mozzicone nel muro sud"
+  },
+  {
+   "type": "🗿",
+   "rect": [
+    52.5,
+    6.0,
+    3.0,
+    3.0
+   ],
+   "label": "Statua del Re Antenato (4 m; base spingibile For CD 20 / Storia CD 15: rivela il tunnel); sta appoggiata al muro nord del nucleo, sull'asse della Porta Interna"
+  },
+  {
+   "type": "🧱",
+   "at": [
+    69.0,
+    34.5
+   ],
+   "label": "Postierla del 372, murata nella Porta Interna"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    42.0,
+    7.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    42.0,
+    16.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    61.5,
+    7.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    61.5,
+    16.5,
+    3.0,
+    1.5
+   ]
+  },
+  {
+   "type": "❔",
+   "at": [
+    51.0,
+    4.5
+   ]
+  },
+  {
+   "type": "🔒",
+   "rect": [
+    55.5,
+    4.5,
+    6.0,
+    1.5
+   ],
+   "label": "Porta dell'atrio, sbarrata: gli orchi la sfondano dopo la ritirata"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    22.5,
+    10.5,
+    3.0,
+    1.5
+   ],
+   "label": "Caserma ovest: quartieri e armeria (porta sul cortile)"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    84.0,
+    10.5,
+    3.0,
+    1.5
+   ],
+   "label": "Caserma est: magazzino e quartieri (porta sul cortile)"
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    18.0,
+    22.5,
+    1.5,
+    3.0
+   ],
+   "label": "Sala lunga ovest: cappella (porta sul cortile)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    36.0,
+    9.0,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    70.5,
+    9.0,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    36.0,
+    18.0,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    70.5,
+    18.0,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    36.0,
+    28.5,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    70.5,
+    28.5,
+    1.5,
+    1.5
+   ],
+   "label": "Traccia del muro del 372, abbattuto (macerie)"
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    0.0,
+    42.0,
+    3.0,
+    12.0
+   ],
+   "label": "Ghiaione ripido sotto il fianco ovest (dal piano a +80 m)"
+  },
+  {
+   "type": "🪜",
+   "at": [
+    7.5,
+    12.0
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    99.0,
+    12.0
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    9.0,
+    39.0
+   ]
+  },
+  {
+   "type": "🪜",
+   "at": [
+    97.5,
+    39.0
+   ]
+  },
+  {
+   "type": "🗼",
+   "rect": [
+    48.0,
+    34.5,
+    3.0,
+    3.0
+   ],
+   "label": "Torretta ovest della Porta Interna"
+  },
+  {
+   "type": "🗼",
+   "rect": [
+    57.0,
+    34.5,
+    3.0,
+    3.0
+   ],
+   "label": "Torretta est della Porta Interna"
+  }
+ ],
+ "hazards": [
+  {
+   "type": "🔥",
+   "rect": [
+    40.5,
+    30.0,
+    6.0,
+    3.0
+   ],
+   "label": "Incendi ai lati della Porta Interna",
+   "effect": "1d6 fuoco/round; fumo: occultamento 20% entro 3 m"
+  },
+  {
+   "type": "🔥",
+   "rect": [
+    60.0,
+    30.0,
+    6.0,
+    3.0
+   ]
+  }
+ ],
+ "units": [
+  {
+   "faction": "Nani",
+   "name": "Nucleo (portatori, feriti, leader) (misti)",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     45.0,
+     12.0,
+     18.0,
+     4.5
+    ]
+   },
+   "quantity": 36
+  },
+  {
+   "faction": "Nani",
+   "name": "Anello difensivo — arco OVEST (guerrieri)",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     39.0,
+     10.5,
+     3.0,
+     10.5
+    ]
+   },
+   "quantity": 15
+  },
+  {
+   "faction": "Nani",
+   "name": "Anello difensivo — arco EST (guerrieri)",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     66.0,
+     10.5,
+     3.0,
+     10.5
+    ]
+   },
+   "quantity": 15
+  },
+  {
+   "faction": "Nani",
+   "name": "Anello difensivo — arco SUD (verso la Porta Interna) (guerrieri)",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     42.0,
+     21.0,
+     18.0,
+     3.0
+    ]
+   },
+   "quantity": 24
+  },
+  {
+   "faction": "Nani",
+   "name": "Re Thorek XIII (barella) (8 PF, morente)",
+   "token": "🔵",
+   "at": [
+    52.5,
+    13.5
+   ]
+  },
+  {
+   "faction": "Nani",
+   "name": "Harbek Runaforte (Clr)",
+   "token": "🔵",
+   "at": [
+    54.0,
+    13.5
+   ]
+  },
+  {
+   "faction": "Nani",
+   "name": "Borin Giuraferro (Ftr)",
+   "token": "🔵",
+   "at": [
+    51.0,
+    6.0
+   ]
+  },
+  {
+   "faction": "Nani",
+   "name": "Dara Occhiolesto (Rgr)",
+   "token": "🔵",
+   "at": [
+    54.0,
+    6.0
+   ]
+  },
+  {
+   "faction": "Nani",
+   "name": "Nala Cantapietre (Brd)",
+   "token": "🔵",
+   "at": [
+    49.5,
+    6.0
+   ]
+  },
+  {
+   "faction": "Mano Rossa",
+   "name": "Coda ovest ai piedi della scala, sale dietro la testa (GS 1/2)",
+   "token": "🔴",
+   "area": {
+    "rect": [
+     9.0,
+     40.5,
+     12.0,
+     13.5
+    ]
+   },
+   "quantity": 22
+  },
+  {
+   "faction": "Mano Rossa",
+   "name": "Coda est ai piedi della scala, sale dietro la testa (GS 1/2)",
+   "token": "🔴",
+   "area": {
+    "rect": [
+     87.0,
+     40.5,
+     12.0,
+     13.5
+    ]
+   },
+   "quantity": 22
+  },
+  {
+   "faction": "Mano Rossa",
+   "name": "Testa della colonna OVEST sulla rampa, 12 q dal pianerottolo (GS 1/2)",
+   "token": "🔴",
+   "area": {
+    "rect": [
+     21.0,
+     37.5,
+     13.5,
+     3.0
+    ]
+   },
+   "quantity": 18
+  },
+  {
+   "faction": "Mano Rossa",
+   "name": "Testa della colonna EST sulla rampa, 12 q dal pianerottolo (GS 1/2)",
+   "token": "🔴",
+   "area": {
+    "rect": [
+     73.5,
+     37.5,
+     13.5,
+     3.0
+    ]
+   },
+   "quantity": 18
+  },
+  {
+   "faction": "Mano Rossa",
+   "name": "Coda OVEST, ~60 nel cortile esterno: sale dietro la colonna ed entra dalla Porta Interna dopo il round 4 (GS 1/2)",
+   "token": "🔴",
+   "area": {
+    "rect": [
+     21.0,
+     42.0,
+     30.0,
+     12.0
+    ]
+   },
+   "quantity": 60
+  },
+  {
+   "faction": "Mano Rossa",
+   "name": "Coda EST, ~60 nel cortile esterno: sale dietro la colonna ed entra dalla Porta Interna dopo il round 4 (GS 1/2)",
+   "token": "🔴",
+   "area": {
+    "rect": [
+     57.0,
+     42.0,
+     30.0,
+     12.0
+    ]
+   },
+   "quantity": 60
+  }
+ ],
+ "movements": [
+  {
+   "name": "Assalto orchi su per la scala OVEST, dalla testa sulla rampa (12 q) fino al pianerottolo; entrano dalla PORTA INTERNA dal round 4",
+   "path": [
+    [
+     33.0,
+     39.0
+    ],
+    [
+     51.0,
+     39.0
+    ],
+    [
+     54.0,
+     36.0
+    ],
+    [
+     54.0,
+     25.5
+    ]
+   ],
+   "color": "#d62828"
+  },
+  {
+   "name": "Assalto orchi su per la scala EST, dalla testa sulla rampa (12 q) fino al pianerottolo; entrano dalla PORTA INTERNA dal round 4",
+   "path": [
+    [
+     73.5,
+     39.0
+    ],
+    [
+     57.0,
+     39.0
+    ],
+    [
+     54.0,
+     36.0
+    ],
+    [
+     54.0,
+     25.5
+    ]
+   ],
+   "color": "#d62828"
+  },
+  {
+   "name": "Evacuazione nani → tunnel dietro la statua (NORD)",
+   "path": [
+    [
+     52.5,
+     13.5
+    ],
+    [
+     51.0,
+     6.0
+    ],
+    [
+     51.0,
+     4.5
+    ]
+   ],
+   "color": "#2c8c3c"
+  }
+ ],
+ "luogo": "Hammerfist, cortile interno",
+ "quota": "620 m ; s.l.m., il cortile interno",
+ "dislivello": "+20 m ; sul cortile esterno, oltre la scarpa",
+ "deroghe": [
+  {
+   "codice": "oggetti/fuoco-enorme",
+   "motivo": "sono incendi delle baracche ai lati della Porta Interna, non fuochi da campo: 6 × 3 m ciascuno"
+  },
+  {
+   "codice": "oggetti/porta-enorme",
+   "motivo": "la porta dell'atrio è il portone della cittadella, 6 m come nella tabella MISURE in testa alla L2"
+  }
+ ]
+}
