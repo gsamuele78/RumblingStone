@@ -251,7 +251,7 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 > Uno contro uno: `Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md`
 
 **AU:** +10 | **Danno:** 3d8+2 (ignora durezza con la regola opzionale)
-*Quattro serventi per balista ricaricano in 1 round, due in 2 round (`ARC08-02`). I 40 ingegneri bastano per tutte e dieci, e nessuno resta libero.*
+*Quattro serventi per balista ricaricano in 1 round, due in 2 round (`ARC08-02`). I 40 ingegneri bastano giusto per tutte e dieci: chi si stacca per riparare lascia una balista a due serventi.*
 
 | # | Postazione | Stato | Note (Assegnata a Unità Ingegneri #) |
 | :- | :--- | :--- | :--- |

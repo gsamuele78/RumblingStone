@@ -796,7 +796,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 - **Dara (Torre Ovest):** Crossbow Heavy +1 attack (Extreme range -6, +19 final = +13)
   - Se hit: 1d10+3 danni (Insignificant vs drago PF 337 MA morale boost)
 - **Nala (Nascosta):** Ready action *Suggestione* quando drago vicino (Demoralize attempt)
-- **Baliste Torri:** Crew reload (Next round ready)
+- **Baliste Torri:** ricarica (1 round con 4 serventi, 2 con 2, `ARC08-02`)
 - **Madre Dana:** Cast *Mass Cure Serious Wounds* (8d8+25 healing distributed, salvage survivors)
 
 **Climax Momento:**
