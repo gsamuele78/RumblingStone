@@ -15655,6 +15655,151 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/misura_piattaforma": {
+   "post": {
+    "operationId": "misura_piattaforma",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "check": {
+          "description": "Quante volte gira la suite e perché; esce 1 su un doppione",
+          "type": "boolean"
+         },
+         "confronta": {
+          "description": "La misura precedente: divide il tempo fra prove e secondi per prova",
+          "type": "string"
+         },
+         "da-file": {
+          "description": "Il grezzo di un run già scaricato, al posto dell'API",
+          "type": "string"
+         },
+         "repo": {
+          "description": "Repository owner/nome",
+          "type": "string"
+         },
+         "run_id": {
+          "description": "Il run di ci.yml da misurare (posizionale)",
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Misura della piattaforma (P2): di un run di ci.yml dà secondi per job e passo, prove, rilievi di ruff e pacchetti fuori versione; con --check dice quante volte i workflow eseguono la suite e perché.",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/misura_resa": {
    "post": {
     "operationId": "misura_resa",
