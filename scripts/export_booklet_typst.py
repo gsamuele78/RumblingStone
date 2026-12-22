@@ -711,6 +711,19 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                     aloud = True
                 blocco.append(t)
                 i += 1
+            if any(t.startswith("|") for t in blocco):
+                # Una tabella citata va letta come tabella: unita in un solo
+                # paragrafo usciva con le barre (R-345). Sta nel riquadro, quindi
+                # non può scavalcare le colonne.
+                dentro = []
+                for n_riga, t in enumerate(blocco):
+                    if t.startswith("|") and (n_riga == 0 or not blocco[n_riga - 1].startswith("|")):
+                        dentro.append("<!-- tabella: colonna -->")
+                    dentro.append(t)
+                out.append("#leggi[" if aloud else "#nota[")
+                out.append(md_to_typ("\n".join(dentro), base))
+                out.append("]")
+                continue
             testo = " ".join(x for x in blocco if x)
             out.append(("#leggi[" if aloud else "#nota[") + inline(testo) + "]")
             continue
