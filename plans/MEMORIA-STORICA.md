@@ -6792,7 +6792,20 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 33 prove `unittest` con 54 sotto-casi (la prima CI era rossa: le prove erano funzioni `pytest` nude, che `unittest discover` non esegue), 7 mutazioni di controllo intercettate (riportate dallo sviluppatore); manifest a 193 tool. Atlante Hammerfist (`Hammerfist_Atlante_Completo_v2.zip`, fuori dal repo): 9 immagini `.dd2vtt` su 12 hanno la cella non quadrata oltre il 2% rispetto a `map_size`. Il thread ARC-08 aveva detto 30 mappe su 34, su un insieme diverso e non nel repo.
 - **Questioni aperte:** non esiste, per quanto trovato, una specifica ufficiale di Megasploot letta: la fonte è quella di un fornitore. Il verificatore assume `map_origin` a zero.
 
-### MS-0553 · 2026-12-22 · R-322, schede non verificabili: lotto 1
+### MS-0553 · 2026-12-22 · R-307, skills-ref accanto a validate_skills.py
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-307
+- **Temi:** skills-ref agent-skills validatore frontmatter validate_skills confronto unstable
+- **Origine:** richiesta di Jfs del 21/12 (sostituire le soluzioni custom con standard della community).
+- **Testo:** `plans/esperimenti/standard-vs-custom-2026-12-21/confronto_skills_ref.py` fa girare `skills-ref` 0.1.1 sulle skill del repo e su sonde del frontmatter, accanto a `check_skills` di `validate_skills.py`, e scrive `skills-ref.md`. La colonna «Specifica» di quel rapporto è un giudizio scritto a mano, sonda per sonda.
+- **Decisioni:** canale unstable, quindi `skills-ref` non entra nei requirements e lo script si lancia a mano; un passo di `ci.yml` fa girare i test senza la libreria, con un riferimento finto.
+- **Misura:** 18 skill, 0 bocciate da entrambi; 31 sonde, 13 esiti diversi; 13 test con la libreria, 11 passati e 2 saltati senza. Revisione dell'agente `sviluppatore`: 2 rossi (riga di changelog mancante; rapporto che affermava più della misura), corretti.
+- **Questioni aperte:** Jfs deve leggere il rapporto (misura del nodo) e decidere se portare in `validate_skills.py` i vincoli della specifica sul nome e su `compatibility`; R-307 resta `[ ]`.
+
+### MS-0554 · 2026-12-22 · R-322, schede non verificabili: lotto 1
 
 - **Data:** 2026-12-22
 - **PR:** —
