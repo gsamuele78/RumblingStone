@@ -63,7 +63,12 @@ class Base(unittest.TestCase):
         for k, v in h.items():
             c.putheader(k, v)
         c.putheader("Content-Length", str(len(dati or b"")))
-        c.endheaders(dati)
+        c.endheaders()
+        try:
+            if dati:
+                c.send(dati)
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # il server ha già risposto e chiuso: un corpo troppo grande si rifiuta senza leggerlo
         r = c.getresponse()
         testo = r.read().decode("utf-8")
         c.close()
@@ -146,6 +151,7 @@ class TestRobustezza(Base):
 
     def test_un_token_troppo_corto_non_parte(self):
         self.assertEqual(api_rotte.serve(0, False, "corto", 5, False), 2)
+        self.assertEqual(api_rotte.serve(0, False, None, 5, False), 2)
 
 
 class TestRotte(Base):

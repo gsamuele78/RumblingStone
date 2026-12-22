@@ -291,13 +291,17 @@ def controlla_rotte() -> list[str]:
 
 
 def serve(porta: int, scrittura: bool, token: str | None, timeout: int, verboso: bool) -> int:
-    if token is not None and len(token) < TOKEN_MINIMO:
+    if not token:
+        print("[api] manca DM_API_TOKEN: il token non si genera e non si stampa, così non finisce nei log. "
+              "Generalo e passalo:\n  export DM_API_TOKEN=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')",
+              file=sys.stderr)
+        return 2
+    if len(token) < TOKEN_MINIMO:
         print(f"[api] DM_API_TOKEN è troppo corto: servono almeno {TOKEN_MINIMO} caratteri", file=sys.stderr)
         return 2
     s = crea_server(None, scrittura, token, porta, timeout, verboso)
     print(f"[api] in ascolto su {s.indirizzo} ({'scrittura abilitata' if scrittura else 'sola lettura'}, "
           f"{len(s.catalogo)} tool)", file=sys.stderr)
-    print(f"[api] token: {s.token}", file=sys.stderr)
     try:
         s.serve_forever()
     except KeyboardInterrupt:

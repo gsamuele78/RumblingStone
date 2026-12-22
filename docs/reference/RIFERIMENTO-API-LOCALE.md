@@ -12,14 +12,14 @@ sola lettura, tempo e taglia) e la stessa busta JSON versionata.
 ## Come si avvia
 
 ```bash
-python3 scripts/dm.py api                    # 127.0.0.1:8765, sola lettura, token generato
+export DM_API_TOKEN=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')
+python3 scripts/dm.py api                    # 127.0.0.1:8765, sola lettura
 python3 scripts/dm.py api --porta 0          # la porta la sceglie il sistema
-DM_API_TOKEN=... python3 scripts/dm.py api   # token tuo, almeno 16 caratteri
 python3 scripts/dm.py api --allow-write      # lascia partire anche i tool che scrivono canone
 python3 scripts/dm.py api --check            # il contratto coincide col registro e con le rotte; esce 1 se no
 ```
 
-All'avvio il server stampa su stderr l'indirizzo e il token. `--allow-write` non parte con
+Il token viene sempre da `DM_API_TOKEN` (almeno 16 caratteri): senza, il server non parte e dice come generarlo. Non lo genera e non lo stampa, così non finisce nei log. All'avvio stampa su stderr solo l'indirizzo. `--allow-write` non parte con
 `--sola-lettura`. Il canone si scrive su un ramo di gruppo con l'occhio del DM sopra (ADR-0007):
 il default è la sola lettura, come per il server MCP.
 
@@ -35,7 +35,7 @@ Tutte chiedono `Authorization: Bearer TOKEN`.
 | `GET /v1/lavori/{id}` | stato di un lavoro: `in_corso` o `finito`, con la busta quando ha finito |
 
 ```bash
-T=...   # il token stampato all'avvio
+T="$DM_API_TOKEN"
 curl -s -H "Authorization: Bearer $T" http://127.0.0.1:8765/v1/salute
 curl -s -H "Authorization: Bearer $T" -X POST -d '{}' http://127.0.0.1:8765/v1/tool/regole_claude
 ```
@@ -82,7 +82,7 @@ Nessuna soglia fallisce, quindi Starlette con uvicorn non entra.
 ## Limiti dichiarati
 
 - Niente HTTPS, WebSocket o flusso di eventi. Un solo utente locale fidato: il token sta nella
-  memoria del processo e nella riga di avvio, e i log di terminale e di CI lo conservano.
+  memoria del processo e nell'ambiente di chi lo avvia.
 - `ThreadingHTTPServer` usa un filo per connessione: va bene per un uso locale, non per un
   carico di rete. Il carico misurato ha 20 richieste al secondo, non di più.
 - I lavori vivono nella memoria del processo e si perdono allo spegnimento; i processi figli di

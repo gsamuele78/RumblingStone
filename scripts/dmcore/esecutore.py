@@ -112,14 +112,12 @@ class Rifiuto(ValueError):
 
 def _path_sicuro(valore: str, chiave: str) -> str:
     """**S-4**: un percorso resta dentro il repo. Risolto, non solo guardato."""
-    p = Path(valore)
-    completo = (p if p.is_absolute() else ROOT / p).resolve()
-    try:
-        completo.relative_to(ROOT)
-    except ValueError:
+    radice = os.path.realpath(ROOT)
+    completo = os.path.realpath(os.path.join(radice, valore))
+    if completo != radice and not completo.startswith(radice + os.sep):
         raise Rifiuto(f"«{chiave}»: il percorso «{valore}» esce dalla radice del "
-                      f"repo. I tool girano solo su file di questo repo.") from None
-    return str(completo.relative_to(ROOT))
+                      f"repo. I tool girano solo su file di questo repo.")
+    return os.path.relpath(completo, radice)
 
 
 def _valida(valore: Any, a: dict, chiave: str) -> list[str]:
