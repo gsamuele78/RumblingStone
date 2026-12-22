@@ -6778,10 +6778,38 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** spenti i due plugin escono 4 voci (212 contro 216); foto delle uscite «uguali»; 11 candidati rimasti.
 - **Questioni aperte:** per gli 11 serve o spostare insieme anche il tool che li importa o togliere l'import; non si forza.
 
-### MS-0552 · 2026-12-22 · R-333, la mappa 2A di Hammerfist ha il piano di calpestio delle torri
+
+### MS-0552 · 2026-12-22 · R-274: lo stato di scena e il suo verificatore
 
 - **Data:** 2026-12-22
 - **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-274
+- **Temi:** stato scena token verificatore mappa linea di vista quota quadratura cella uvtt hammerfist
+- **Origine:** richiesta di Jfs del 16/12 (nodo R-274); il thread ARC-08 lo chiama da R-267.
+- **Testo:** `scripts/stato_scena.py` controlla uno stato di scena contro il contratto JSON della mappa, con schema, esempio e passo CI non bloccante. La griglia viene da `compile_map_json`, i passi da `collaudo_mappe`, i muri da `dmcore.legenda`; celle `[colonna, riga]` da 0, centro UVTT a +0,5. Uso e limiti in `docs/reference/RIFERIMENTO-MAPPE.md` §5.6.
+- **Decisioni:** canale unstable. Dalla revisione avversaria dello sviluppatore: 6 rilievi rossi, tutti corretti, e 9 gialli; diagonale fra sbarre, porte aperte per il passo, bosco trasparente, immagine della sola griglia e riferimento della quota restano limiti dichiarati; «1.200 m» si legge 1,2 m e l'esempio resta senza quota.
+- **Fonte UVTT:** dopo che Jfs ha consentito arkenforge.com (22/12) è stata letta la descrizione del formato pubblicata da Arkenforge (posizioni e misure in quadretti, `map_origin` di solito 0); non è una specifica di Megasploot ed è stata letta dopo lo schema, che non è cambiato.
+- **Misura:** 33 prove `unittest` con 54 sotto-casi (la prima CI era rossa: le prove erano funzioni `pytest` nude, che `unittest discover` non esegue), 7 mutazioni di controllo intercettate (riportate dallo sviluppatore); manifest a 193 tool. Atlante Hammerfist (`Hammerfist_Atlante_Completo_v2.zip`, fuori dal repo): 9 immagini `.dd2vtt` su 12 hanno la cella non quadrata oltre il 2% rispetto a `map_size`. Il thread ARC-08 aveva detto 30 mappe su 34, su un insieme diverso e non nel repo.
+- **Questioni aperte:** non esiste, per quanto trovato, una specifica ufficiale di Megasploot letta: la fonte è quella di un fornitore. Il verificatore assume `map_origin` a zero.
+
+### MS-0553 · 2026-12-22 · R-307, skills-ref accanto a validate_skills.py
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-307
+- **Temi:** skills-ref agent-skills validatore frontmatter validate_skills confronto unstable
+- **Origine:** richiesta di Jfs del 21/12 (sostituire le soluzioni custom con standard della community).
+- **Testo:** `plans/esperimenti/standard-vs-custom-2026-12-21/confronto_skills_ref.py` fa girare `skills-ref` 0.1.1 sulle skill del repo e su sonde del frontmatter, accanto a `check_skills` di `validate_skills.py`, e scrive `skills-ref.md`. La colonna «Specifica» di quel rapporto è un giudizio scritto a mano, sonda per sonda.
+- **Decisioni:** canale unstable, quindi `skills-ref` non entra nei requirements e lo script si lancia a mano; un passo di `ci.yml` fa girare i test senza la libreria, con un riferimento finto.
+- **Misura:** 18 skill, 0 bocciate da entrambi; 31 sonde, 13 esiti diversi; 13 test con la libreria, 11 passati e 2 saltati senza. Revisione dell'agente `sviluppatore`: 2 rossi (riga di changelog mancante; rapporto che affermava più della misura), corretti.
+- **Questioni aperte:** Jfs deve leggere il rapporto (misura del nodo) e decidere se portare in `validate_skills.py` i vincoli della specifica sul nome e su `compatibility`; R-307 resta `[ ]`.
+
+### MS-0554 · 2026-12-22 · R-333, la mappa 2A di Hammerfist ha il piano di calpestio delle torri
+
+- **Data:** 2026-12-22
+- **PR:** #1048
 - **ADR:** —
 - **Nodo:** R-333
 - **Temi:** mappe hammerfist 2a torri baliste percorso collaudo correzione
@@ -6789,4 +6817,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** le baliste 🎯 della mappa 2A stavano su torri disegnate come blocchi 🗼 senza pavimento, e nessun servente poteva raggiungerle a piedi. Aggiunte due piattaforme ⬜ di 7,5 × 6 m (AB69-AF72 e CK69-CO72) in `HF-2A-fortezza.json`. Nella prima versione la torre Est stava sul lato sbagliato, fuori dal lato interno e senza accesso dal cortile; l'ha trovato il custode del canone, e la piattaforma Est è stata spostata sul lato interno, come la Ovest. Dopo lo spostamento il master ricompilato cambia le righe 69-72 (69, 70, 71 e 72) e aggiunge due `@zone`.
 - **Decisioni:** correzione nel JSON e nel master, contratto identico; prima e dopo visivi in `/mnt/project-files/pathfinding-mappe-2026-12-22/prima-dopo/`.
 - **Misura:** collaudo su 104 mappe: avvisi da 88 a 87, errori E da 2 a 2; test del contratto e `validate_maps.py` verdi.
-- **Questioni aperte:** il numero totale di baliste, 10 sulla mappa e 6 nella scheda ARC08-02 (r. 1168), non è deciso: la domanda è su card a Jfs, e la mappa resta com'è finché non risponde. Dieci rilievi di sovrapposizione 372/1372 (sette oggetti del cortile del 372 assenti nel 1372, tre scarti di misura), con le scelte di canone su card a Jfs.
+- **Questioni aperte:** le 10 baliste disegnate contro le 6 di alcuni testi: scelta di Jfs il 22/12 (10 ovunque), l'allineamento è in una PR a parte; restano i rilievi 372/1372.
