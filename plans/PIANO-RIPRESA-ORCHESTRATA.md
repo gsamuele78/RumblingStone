@@ -2372,7 +2372,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] nessun booklet senza piè o sopra i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le pagine stampate · `non verificabile: la rilettura sta a Jfs`
 
-- [ ] **R-347** Nei booklet un titolo non resta in fondo alla colonna senza il suo contenuto
+- [ ] **R-350** Nei booklet un titolo non resta in fondo alla colonna senza il suo contenuto
   - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: R-335 · Dal: 2026-12-22 · Fonte: Jfs 2026-12-22 sulla prova completa del booklet di Terros · Budget: 10 · Milestone: v1.5.0
   - Chiusura: il `show heading` del tema ridà al titolo un blocco `sticky`; segnalibri e rimandi restano quelli di prima.
   - Misura: `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`; sui 22 manifest col piè i titoli in fondo colonna vanno da 73 a 10, le pagine da 1446 a 1441, con segnalibri identici.
