@@ -2412,6 +2412,8 @@
 <use href="#pr_lowwall" x="1978" y="532" width="28" height="28"/>
 <ellipse cx="117" cy="577" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="102" y="560" width="28" height="28"/>
+<circle cx="789.2" cy="576" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="788" cy="574" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <circle cx="845.2" cy="576" r="10.1" fill="#1d160d" opacity="0.3"/>
 <circle cx="844" cy="574" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <circle cx="873.2" cy="576" r="10.1" fill="#1d160d" opacity="0.3"/>
@@ -2470,6 +2472,8 @@
 <circle cx="1124" cy="602" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <circle cx="1153.2" cy="604" r="10.1" fill="#1d160d" opacity="0.3"/>
 <circle cx="1152" cy="602" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
+<circle cx="1293.2" cy="604" r="10.1" fill="#1d160d" opacity="0.3"/>
+<circle cx="1292" cy="602" r="10.1" fill="url(#g_1d6fd8)" stroke="#2e2316" stroke-width="1.4"/>
 <ellipse cx="1993" cy="605" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_lowwall" x="1978" y="588" width="28" height="28"/>
 <ellipse cx="117" cy="633" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>

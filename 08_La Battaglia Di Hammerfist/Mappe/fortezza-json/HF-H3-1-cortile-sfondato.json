@@ -716,7 +716,17 @@
      10.5
     ]
    },
-   "quantity": 15
+   "quantity": 14
+  },
+  {
+   "faction": "Nani",
+   "name": "Anello difensivo — arco OVEST, il quindicesimo (guerriero)",
+   "token": "🔵",
+   "at": [
+    39.0,
+    21.0
+   ],
+   "quantity": 1
   },
   {
    "faction": "Nani",
@@ -730,7 +740,17 @@
      10.5
     ]
    },
-   "quantity": 15
+   "quantity": 14
+  },
+  {
+   "faction": "Nani",
+   "name": "Anello difensivo — arco EST, il quindicesimo (guerriero)",
+   "token": "🔵",
+   "at": [
+    66.0,
+    22.5
+   ],
+   "quantity": 1
   },
   {
    "faction": "Nani",
