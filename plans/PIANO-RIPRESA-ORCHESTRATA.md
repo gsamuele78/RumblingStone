@@ -2408,9 +2408,9 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Limite dichiarato: 6 titoli restano sotto la propria tabella o mappa salita in cima alla pagina (volume d'arco 07, pp. 96, 99 e 298; serata Resurrezione p. 35; Palio p. 42; abbazia p. 7); il settimo è la pagina divisoria «Appendice: le mappe». Mandare il float in fondo pagina li curava ma sbagliava 7 numeri dell'indice dell'abbazia.
   - Seguito possibile: una direttiva nei sorgenti per i soli 6 casi. Non provata, non in questo nodo.
   - Criteri:
-    - [ ] il titolo ha sotto il suo testo nella stessa colonna e il segnalibro punta alla sua pagina · `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`
-    - [ ] un numero lungo nel medaglione di un titolo («0-bis») sta su una riga · `python3 -m pytest -q scripts/tests/test_medaglione.py`
-    - [ ] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [x] il titolo ha sotto il suo testo nella stessa colonna e il segnalibro punta alla sua pagina · `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`
+    - [x] un numero lungo nel medaglione di un titolo («0-bis») sta su una riga · `python3 -m pytest -q scripts/tests/test_medaglione.py`
+    - [x] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
