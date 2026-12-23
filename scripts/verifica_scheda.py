@@ -432,14 +432,14 @@ def _penalita_di_prova(testo: str, regole: dict, sistema: str) -> "tuple[int, st
 def _blocchi_dei_dati(p: Path, intero: str) -> "list[dict] | None":
     """Le schede di un file che si giudicano una per una, o None se il file è una scheda sola.
 
-    Un master con più recinti ```statblocco``` si taglia coi suoi recinti (come sempre); un file
-    senza recinti con più schede (le pregenerate di PF1e, un titolo di scheda per PG) si taglia coi
-    blocchi di `_blocchi_dei_fatti`. Un file con un recinto solo resta intero, come prima."""
+    Un master con più recinti ```statblocco``` si taglia coi suoi recinti (come sempre); un file di
+    pregenerate (`_di_pregenerate`) si taglia coi blocchi di `_blocchi_dei_fatti`. Ogni altro file
+    resta intero, come prima."""
     import conformita_statblocchi as C
     with contextlib.redirect_stderr(io.StringIO()):
         recinti = list(C._recinti_del_master(intero))
     blocchi = _blocchi_dei_fatti(intero.split("\n"), VT.sistema_di(p, intero))
-    if len(recinti) > 1 or (not recinti and len(blocchi) > 1):
+    if len(recinti) > 1 or (len(blocchi) > 1 and _di_pregenerate(p, intero)):
         return blocchi
     return None
 
@@ -2144,10 +2144,21 @@ def blocco_di(blocchi: "list[dict]", riga: int) -> "int | None":
 
 
 _RECINTO_SB = re.compile(r"^```statblocco\s*$")
+_CA_DI_PREGEN = re.compile(r"^\*\*CA\*\*[^\n]*contatto[^\n]*colto alla sprovvista", re.M)
 _INTESTAZIONE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
 _TITOLO_DI_SCHEDA = re.compile(r"^#{1,2}\s")
 #: la scheda dei fatti di un PG (`PG/schede/*.md`, generata da render_pg.py): una scheda, senza blocchi
 _SCHEDA_DEI_FATTI = re.compile(r"^#\s+.+?\s+—\s+scheda dei fatti\s*$", re.M)
+
+
+def _ha_forma_di_pregenerate(testo: str) -> bool:
+    """Nessun recinto statblocco e la riga «**CA** …, contatto …» delle pregenerate."""
+    return bool(_CA_DI_PREGEN.search(testo)) and not any(map(_RECINTO_SB.match, testo.split("\n")))
+
+
+def _di_pregenerate(p: Path, testo: str) -> bool:
+    """Un master di pregenerate: non la sua copia generata `.hb.md`, che ripeterebbe le stesse schede (R-324)."""
+    return not p.name.endswith(".hb.md") and _ha_forma_di_pregenerate(testo)
 
 
 def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
@@ -2162,6 +2173,7 @@ def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
     file. Un recinto senza talenti seguito dai talenti in prosa è una scheda
     sola. I talenti sono quelli della prima riga «Talenti» non citata del blocco."""
     partenze: "list[int]" = []          # indice (da 0) della riga che apre un blocco
+    pregen = _ha_forma_di_pregenerate("\n".join(righe))
     dentro, ultimo, suoi = False, -1, None          # `suoi`: i talenti del blocco aperto, o None
     for i, r in enumerate(righe):
         m = None if r.lstrip().startswith(">") else VT.RIGA.match(r)
@@ -2186,15 +2198,16 @@ def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
     inizi = []
     for k, i in enumerate(partenze):
         prima = partenze[k - 1] if k else -1
-        # il titolo della scheda è il «##» sopra il blocco, non il «###» «Statistiche» che gli sta sotto
         sopra = [j for j in range(i, prima, -1) if _INTESTAZIONE.match(righe[j])]
-        t = next((j for j in sopra if _TITOLO_DI_SCHEDA.match(righe[j])), sopra[0] if sopra else None)
+        # nelle pregenerate il titolo della scheda è il «##», non il «### Statistiche» che gli sta sotto
+        t = next((j for j in sopra if pregen and _TITOLO_DI_SCHEDA.match(righe[j])), sopra[0] if sopra else None)
         # con una scheda sola il blocco è il file; con più schede parte dal suo titolo
         inizi.append(0 if len(partenze) == 1 else (t if t is not None else i))
     fuori = []
     for k, i in enumerate(inizi):
         fine = (inizi[k + 1] if k + 1 < len(inizi) else len(righe)) - 1
-        t = next((m.group(1) for m in [_INTESTAZIONE.match(righe[i])] if m), fuori[-1]["titolo"] if fuori else "")
+        t = next((m.group(1) for j in range(i if pregen else partenze[k], i - 1, -1)
+                  if (m := _INTESTAZIONE.match(righe[j]))), fuori[-1]["titolo"] if fuori else "")
         n, riga = next(((j + 1, m.group(1)) for j in range(i, fine + 1)
                         if not righe[j].lstrip().startswith(">") and (m := VT.RIGA.match(righe[j]))), (None, ""))
         fuori.append({"titolo": re.sub(r"[*#`]", "", t).strip() if k >= len(fuori) else t, "inizio": i + 1, "fine": fine + 1,
@@ -3485,7 +3498,7 @@ _VOCE_CA_PREGEN = re.compile(r"([+-]\d+)\s+([\w ]+?)\s*(?=,|$)")
 #: la sprovvista (senza Destrezza e schivata). PF1e, Core Rulebook, «Classe Armatura».
 _CA_ENTRA = {"armatura": {"ca", "sprovvista"}, "scudo": {"ca", "sprovvista"}, "naturale": {"ca", "sprovvista"},
              "Des": {"ca", "contatto"}, "deviazione": {"ca", "contatto", "sprovvista"},
-             "schivata": {"ca", "contatto"}}
+             "schivata": {"ca", "contatto"}, "taglia": {"ca", "contatto", "sprovvista"}}
 
 
 def pregen_pf1e(p: Path) -> "tuple[list[dict], list[dict]]":
@@ -3495,23 +3508,32 @@ def pregen_pf1e(p: Path) -> "tuple[list[dict], list[dict]]":
     e «**Iniziativa** +5» accanto alle caratteristiche. La CA è 10 più le voci elencate, più la Destrezza se la
     lista non la nomina; il contatto è 10 più Destrezza, deviazione e schivata; la sprovvista è 10 più armatura,
     scudo, naturale e deviazione (senza Destrezza). L'iniziativa è la Destrezza, più 4 con Iniziativa Migliorata
-    (PRD, «Iniziativa»). Una voce che la regola non conosce non si giudica."""
+    (PRD, «Iniziativa»). La taglia vale per tutte e tre. Una voce che la regola non conosce, o una riga
+    che il lettore non capisce, si dichiara fra i non verificabili."""
     testo = p.read_text(encoding="utf-8", errors="replace")
-    # il formato è quello delle pregenerate: un file con recinti ```statblocco``` lo giudica il cancello dei moduli
-    if "**CA**" not in testo or re.search(r"^```statblocco\s*$", testo, re.M):
+    # un file con recinti ```statblocco``` lo giudica il cancello dei moduli
+    if not _di_pregenerate(p, testo):
         return [], []
     sis = VT.sistema_di(p, testo)
     fonte = "prd" if sis == "pf1e" else "srd"
     righe = testo.split("\n")
     viol, nv = [], []
     for b in _blocchi_dei_fatti(righe, sis):
-        blocco = "\n".join(righe[b["inizio"] - 1:b["fine"]])
+        # il meno tipografico «−» vale come il trattino
+        blocco = "\n".join(righe[b["inizio"] - 1:b["fine"]]).replace("\u2212", "-")
         base = {"file": VT_rel(p), "verifica": "difese", "fonte": fonte, "scheda": b["titolo"]}
         des = _DES_PREGEN.search(blocco)
+        m = _CA_PREGEN.search(blocco)
+        it = _INIZ_PREGEN.search(blocco)
+        for etichetta, campo, letta in (("**CA**", "numero.CA", m and des),
+                                        ("**Iniziativa**", "numero.iniziativa", it and des)):
+            if etichetta in blocco and not letta:
+                riga = b["inizio"] + blocco[:blocco.index(etichetta)].count("\n")
+                nv.append(dict(base, riga=riga, regola=campo,
+                               testo=f"riga {etichetta} o Destrezza in una forma che il lettore non capisce"))
         if not des:
             continue
         mod = int(des.group(1))
-        m = _CA_PREGEN.search(blocco)
         if m:
             voci = [(int(x.group(1)), x.group(2).strip()) for x in _VOCE_CA_PREGEN.finditer(m.group(4) or "")]
             ignote = sorted({n for _, n in voci if n not in _CA_ENTRA})
@@ -3531,7 +3553,6 @@ def pregen_pf1e(p: Path) -> "tuple[list[dict], list[dict]]":
                     if scritte[campo] != atteso:
                         viol.append(dict(base, riga=riga, regola=f"numero.{campo}", atteso=atteso,
                                          ha=scritte[campo], testo=f"{campo} {scritte[campo]}, la regola dà {atteso}"))
-        it = _INIZ_PREGEN.search(blocco)
         if it:
             atteso = mod + (4 if re.search(r"Iniziativa\s+Migliorata", blocco) else 0)
             if int(it.group(1)) != atteso:
@@ -3542,13 +3563,11 @@ def pregen_pf1e(p: Path) -> "tuple[list[dict], list[dict]]":
 
 
 def _schede_lette(p: Path, letta: bool) -> int:
-    """Quante schede conta il file: una per blocco se è giudicato a blocchi, una per la scheda dei fatti di PG."""
-    if _SCHEDA_DEI_FATTI.search(p.read_text(encoding="utf-8", errors="replace")):
-        return 1
-    if not letta:
-        return 0
-    blocchi = _blocchi_dei_dati(p, p.read_text(encoding="utf-8", errors="replace"))
-    return len(blocchi) if blocchi else 1
+    """Quante schede conta il file: una per blocco nelle pregenerate, una per gli altri file letti."""
+    testo = p.read_text(encoding="utf-8", errors="replace")
+    if _di_pregenerate(p, testo):
+        return len(_blocchi_dei_fatti(testo.split("\n"), VT.sistema_di(p, testo)))
+    return 1 if letta or _SCHEDA_DEI_FATTI.search(testo) else 0
 
 
 def main(argv: "list[str] | None" = None) -> int:
