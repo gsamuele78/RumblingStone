@@ -7116,7 +7116,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0577 · 2026-12-23 · R-354: la linguetta sulle schede PG
 
 - **Data:** 2026-12-23
-- **PR:** —
+- **PR:** #1071
 - **ADR:** ADR-0184
 - **Nodo:** R-354
 - **Temi:** r-354 schede pg linguetta fregio margine scheda-pg.typ drappo
