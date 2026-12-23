@@ -725,8 +725,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] i sei gruppi di funzioni essenziali hanno ciascuno una schermata provata con risposte registrate · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k essenziali`
     - [x] funziona senza rete · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k senza_rete`
 
-- [ ] **R-239** Il motore di regole si sceglie dall'interfaccia: `motore` nell'API e il selettore
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-175, R-178, R-237, R-238 · Dal: 2026-12-10 · Fonte: ADR-0181 §7; richiesta di Jfs del 10/12 (gestione di più motori di regole) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-239** Il motore di regole si sceglie dall'interfaccia: `motore` nell'API e il selettore
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-175, R-178, R-237, R-238 · Dal: 2026-12-10 · Fonte: ADR-0181 §7; richiesta di Jfs del 10/12 (gestione di più motori di regole) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1079 · 6a2a279b · 2026-12-23 · claude
   - Chiusura: l'API espone l'elenco dei sistemi attivi di `sistemi.py` e il parametro `motore` (srd35, dnd35, pf1e, rumblingstone) come enumerazione del contratto; l'interfaccia mostra un selettore e lo passa ai tool; un valore fuori elenco è rifiutato con un errore del contratto. Parte dopo R-175 e R-178, che definiscono il parametro e lo espongono nel server MCP.
   - Misura: `python3 -m pytest -q scripts/tests/test_api.py -k motore` e `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k motore` passano.
   - Lotti: 1 fatto (23/12/2026: `GET /v1/motori`, enumerazione `Motore` nel contratto, menu del motore nell'interfaccia, corretto il 403 sui moduli senza JavaScript di #1073). La prova in Chromium è a mano, non in CI; il menu offre i quattro motori anche con un sistema spento; il `--sistema` di `regola_consulta` non è toccato.
