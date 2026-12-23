@@ -7112,3 +7112,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Revisione:** una marca citata in un codice in linea non apre, non chiude e non taglia (tagliando lasciava uscire testo del DM o si portava via un paragrafo); i blocchi incrociati sono un difetto, quelli annidati no; il controllo sui titoli ignora la punteggiatura in coda.
 - **Questioni aperte:** fuori dai manifest restano `storico` mai chiuso in P3-BATTAGLIA-FINALE:207 e la forma ambigua in REVISIONE-ARC07-DEF-4-r1:2971-2976. Un codice in linea che attraversa una riga vuota non è riconosciuto. Gli HTML committati di ARC-07 non erano allineati ai sorgenti già su main prima di questo lotto: da aprire a parte.
 - **Trovato nel repo:** `scripts/dmcore/testo.py` · `scripts/validate_booklets.py` · `scripts/tests/test_blocchi_non_chiusi.py`
+
+### MS-0577 · 2026-12-23 · R-354: la linguetta sulle schede PG
+
+- **Data:** 2026-12-23
+- **PR:** #1071
+- **ADR:** ADR-0184
+- **Nodo:** R-354
+- **Temi:** r-354 schede pg linguetta fregio margine scheda-pg.typ drappo
+- **Origine:** pagine 3 e 5 delle schede del Drappo, testo sotto la linguetta.
+- **Testo:** `scheda-pg.typ` ha margini `inside` 1 cm e `outside` 1,4 cm. La linguetta sta sulle dispari dalla 3 e la targa del numero di pagina su tutte dalla 2, entrambe nel margine esterno.
+- **Misura:** con 1 cm il test trova righe coperte a pagina 3 e 5, con 1,4 cm nessuna; 6 pagine nel volume e una per scheda con `--per-scheda`.
+- **Questioni aperte:** il controllo dei margini di `misura_stampa` usa 1 cm per il formato `scheda` (comune alle carte da tavolo) e non vede da solo una regressione: la vede il test. La rilettura sta a Jfs.
+- **Trovato nel repo:** `scripts/typst/scheda-pg.typ` · `scripts/tests/test_schede_pg_linguetta.py`

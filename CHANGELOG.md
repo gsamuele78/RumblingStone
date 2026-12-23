@@ -59,6 +59,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ### Corretto
 
+- Nelle schede PG stampate la linguetta del margine esterno non copre più il testo: succedeva alle pagine 3 e 5 delle schede del Drappo. Il margine esterno passa da 1 a 1,4 cm e ogni scheda resta di una pagina (R-354).
 - Un blocco `storico`, `consegna` o `apparato` chiuso male non taglia più il booklet fino alla chiusura successiva: la stampa e `validate_booklets` si fermano con file e riga (R-352). Le due forme ammesse stanno nella guida ai booklet, §4-bis.
 
 ## [1.1.2] - 2026-12-06

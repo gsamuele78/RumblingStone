@@ -2431,6 +2431,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] un blocco non chiuso o chiuso in modo ambiguo è un errore con file e riga · `python3 -m pytest -q scripts/tests/test_blocchi_non_chiusi.py`
     - [x] i sorgenti dei booklet non hanno difetti di blocco · `python3 scripts/validate_booklets.py`
 
+- [ ] **R-354** Nelle schede PG la linguetta del margine esterno non copre il testo
+  - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: R-335 · Dal: 2026-12-23 · Fonte: thread dei booklet, pagine 3 e 5 delle schede del Drappo (difetto già presente prima di R-335) · Budget: 2 · Milestone: v1.5.0
+  - Chiusura: il margine esterno di `scheda-pg.typ` lascia il posto alla linguetta (1,4 cm) e le schede restano una pagina a testa.
+  - Misura: `python3 -m pytest -q scripts/tests/test_schede_pg_linguetta.py`; sugli altri booklet la linguetta non copre testo (controllate le 22 stampe: solo il suo numero nel medaglione).
+  - Criteri:
+    - [x] nessuna riga di testo sotto la linguetta, 6 pagine · `python3 -m pytest -q scripts/tests/test_schede_pg_linguetta.py`
+    - [x] le schede restano entro i tetti di stampa · `python3 scripts/misura_stampa.py 10-stand-alone/Il-Drappo-di-Tarsilia/homebrew/DRAPPO-SCHEDE-PG.manifest.json --check`
+    - [ ] Jfs rivede le schede · `non verificabile: la rilettura sta a Jfs`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.

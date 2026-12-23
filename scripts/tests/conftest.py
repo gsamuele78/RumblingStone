@@ -38,6 +38,8 @@ SCRIVONO_NEL_REPO = {
     # creano e tolgono nello stesso istante sarebbero «toccati» da un comando di
     # sola lettura (R-314). Gira in serie.
     "test_permessi_plugin.py",
+    # il PDF e il .typ delle schede del Drappo, gli stessi nomi di test_pdfua (R-354)
+    "test_schede_pg_linguetta.py",
 }
 
 
