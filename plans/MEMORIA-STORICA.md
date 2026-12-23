@@ -7283,3 +7283,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** un tetto si mette dove lo script, lanciato da solo, stampa molto; il posto in classifica non basta. Le righe di `tools_manifest.py --check` in errore restano tutte, perché sono quelle da correggere.
 - **Misura:** lanciati da soli e quando il controllo passa, `memoria.py` 23 byte, 42 con `--check`; `tools_manifest.py` 70 con `--check`, 69 con `--ci`, 48 con `--emit-all`, 1.909 senza argomenti (guida d'uso, uscita 2). In classifica, su 466 trascrizioni di una sola sandbox: `memoria.py` 120.221 caratteri in 139 chiamate, `tools_manifest.py` 117.224 in 80, mai lanciati da soli; `rami_git.py` 75.367 in 129, di cui 128 con l'uscita su file.
 - **Questioni aperte:** `misura_contesto.py --uscite` assegna l'uscita di tutta la chiamata a uno script solo, e `in_catena` non conta `fase1.py` né i comandi che non sono script del repo: chi legge la classifica deve misurare lo script da solo prima di mettergli un tetto.
+
+### MS-0589 · 2026-12-23 · R-324: le pregenerate PF1e lette come sei schede, iniziativa di Tesio Marca a +6
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-324
+- **Temi:** verifica_scheda validate_pg pregenerate pf1e iniziativa drappo schede pg
+- **Origine:** richiesta di Jfs del 22/12, dopo l'audit che contava una scheda nel file delle sei pregenerate.
+- **Testo:** un file senza recinti statblocco con la riga «CA, contatto, colto alla sprovvista» si giudica per blocco, col titolo «##»; la scheda dei fatti di un PG (`PG/schede/*.md`) conta come una scheda. CA, contatto, sprovvista e iniziativa si giudicano contro le voci scritte nella scheda (PRD, fonte in `sistemi/pf1e/dati/conformita.toml`). Il meno tipografico si legge e una riga illeggibile va fra i non verificabili. Le copie `.hb.md` non si ricontano.
+- **Decisioni:** l'iniziativa di Tesio Marca passa da +2 a +6 (Destrezza +2, Iniziativa Migliorata +4) per la regola del DM di ADR-0118: il +2 contava la sola Destrezza. La Chiusura del nodo lasciava ogni numero a una card; la deroga è scritta nel nodo. `validate_pg` legge le pregenerate in modo informativo: l'esito resta quello dei quattro PG del 3.5.
+- **Misura:** pregenerate da 1 scheda, 0 violazioni, 3 non verificabili a 6 schede, 1 violazione, 3 non verificabili; dopo la correzione 0 violazioni. `PG/schede` da 0 a 4 schede. Bestiario 129 schede, 0 violazioni, 67 non verificabili, prima e dopo. 74 test verdi in `test_verifica_scheda.py` e `test_validate_pg.py`.
+- **Questioni aperte:** le 3 voci non verificabili delle pregenerate restano. La rilettura a freddo di c108e011 aveva trovato quattro difetti (titoli e conteggi spostati nei master, meno tipografico, riga illeggibile taciuta, voce «taglia» mancante), corretti in un commit a parte.
