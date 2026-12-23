@@ -29,7 +29,8 @@
 // livello 1 lì dentro typst con `pdf_standards: ua-1` si ferma su «the first
 // heading must be of level 1». Questo è fuori dall'indice e dai segnalibri,
 // che restano di quello nascosto, e si disegna com'era: `corpo` porta già la
-// sua forma, e le spaziature del `show heading` del tema qui non valgono.
+// sua forma. Il blocco `sticky` che `libro` ridà ai titoli vale anche qui e ha
+// le sue spaziature, ma ai bordi della cella non spostano il titolo.
 //
 // Con `segnalibro: true` (l'apertura di capitolo) è lui a fare il segnalibro:
 // typst annida un segnalibro sotto l'ultimo titolo che lo precede, e se il
@@ -66,7 +67,17 @@
         if fregio != none { pdf.artifact(image(fregio, width: 1.5cm)) } else { [] },
         // un titolo di capitolo non va a capo con il trattino: «read-» sporgeva
         // di 4 pt dal margine e toccava la linguetta del fregio (ADR-0184)
-        titolo-visibile(1, text(font: TITOLI, size: 17pt, weight: 600, fill: rosso, hyphenate: false)[#titolo], segnalibro: true))
+        // il sottotitolo sta sulla sua riga, più piccolo e senza il trattino
+        // lungo (Jfs, 2026-12-22): l'indice e il piè usano il titolo intero.
+        titolo-visibile(1, {
+          let parti = titolo.split(" — ")
+          set text(font: TITOLI, weight: 600, fill: rosso, hyphenate: false)
+          text(size: 17pt, parti.first())
+          if parti.len() > 1 {
+            linebreak()
+            text(size: 12.5pt, parti.slice(1).join(" — "))
+          }
+        }, segnalibro: true))
       #v(5pt)
       #line(length: 100%, stroke: 0.6pt + seppia)
     ]
@@ -189,12 +200,18 @@
   // «riquadro»: il box da leggere senza fondo né filetto, confuso col testo.
   // `varianti_stampa.py --prova` è l'unico che la passa.
   prova: sys.inputs.at("prova", default: "nessuna"),
-  // il fregio del margine esterno (vedi `fregio-margine`): «lunga» (default,
-  // ADR-0189) la linguetta lunga a destra e a sinistra con le parti del capitolo
-  // e il nastro in basso; «destra» e «entrambe» la linguetta a tre righe (solo
-  // sulle destre, come Paizo, o anche a sinistra, come Wizards); «nessuno» è il
-  // libro di prima
-  fregio: sys.inputs.at("fregio", default: "lunga"),
+  // il fregio del margine esterno (vedi `fregio-margine`): «piede» (default,
+  // Jfs 22/12) la linguetta lunga sulle destre, il nome del booklet e del
+  // capitolo in basso e il numero di pagina nella targa; «lunga» la linguetta su
+  // entrambe le facciate (ADR-0189); «destra» e «entrambe» la linguetta a tre
+  // righe; «nessuno» il libro di prima
+  fregio: sys.inputs.at("fregio", default: "piede"),
+  // la forma che contiene il numero di pagina col fregio «piede»: la targa antica,
+  // o una delle alternative (stemmi/CREDITI.md)
+  sigillo: sys.inputs.at("sigillo", default: "antica"),
+  // la forma della bandella in basso: «filo» (default, scelta di Jfs del 22/12),
+  // «piatta», «coda», «cartiglio»
+  bandella: sys.inputs.at("bandella", default: "filo"),
 )
 #let inchiostroLeggi = rgb("#5b3417")
 
@@ -213,6 +230,10 @@
 // riesce a stampare (5 mm dal bordo, anche dall'alto): quindi non cambia lo
 // spazio del testo, e la gabbia è la stessa su ogni pagina.
 #let _fregio-colori = (rosso, seppia, rgb("#3b5a3a"), rgb("#2d4a62"), rgb("#55375c"))
+// nelle prove del piè la linguetta sta ferma in alto e il capitolo si riconosce
+// dalla tinta: dodici toni scuri, tutti leggibili col testo avorio (Jfs 22/12)
+#let _fregio-tinte = ("#7d2b1f", "#784110", "#5d4e11", "#39571e", "#1f5a3c", "#14565a",
+                     "#1f4a70", "#2b3478", "#4a2d78", "#6e2568", "#4a4a4a", "#7d1f45").map(h => rgb(h))
 #let _fregio-romano = regex("^([IVXL]+)\s*[·.\-–—]\s*")
 // «lunga» (Jfs 19/12): la linguetta lunga a destra e a sinistra, con il numero
 // del capitolo in un medaglione, il titolo del volume e l'elenco delle parti del
@@ -253,19 +274,120 @@
     let v = valori.at(c, default: 0)
     if v < prec { numero -= v } else { numero += v; prec = v }
   }
-  let colore = if numero == 0 { seppia } else { _fregio-colori.at(calc.rem(numero - 1, _fregio-colori.len())) }
+  let tinte = if VARIANTE.fregio == "piede" { _fregio-tinte } else { _fregio-colori }
+  let colore = if numero == 0 { seppia } else { tinte.at(calc.rem(numero - 1, tinte.len())) }
   (numero: numero, colore: colore, capitolo: riga-capitolo, parti: parti, corrente: corrente,
    sotto: if corrente >= 0 { to-string(parti.at(corrente).body) } else { "" })
+}
+// Il piè di pagina scelto da Jfs il 22/12: nastro col nome del booklet sulle
+// sinistre e del capitolo sulle destre, numero di pagina in un contenitore
+// nell'angolo basso esterno, linguetta sempre alla stessa altezza.
+#let _PIEDE = ("piede",)
+// Il contenitore del numero (Jfs 22/12): grande, nella colonna della linguetta,
+// tre la targa antica e le alternative (`--input sigillo=`). Disegni nostri; dagli AP viene solo
+// l'idea (numero in un sigillo nell'angolo esterno, RHoD; in una targa, Paizo).
+#let _oro = rgb("#b8924a")
+// «Ouroboros» di Lorc, game-icons.net, CC BY 3.0 (va
+// nel colophon con l'attribuzione)
+#let _OUROBOROS = read("stemmi/drago.svg")
+// stemmi alternativi (Jfs 22/12: il primario è la targa antica); autori e
+// licenze in stemmi/CREDITI.md
+#let _ICONE = (nastro: read("stemmi/nastro.svg"),
+              ulivo: read("stemmi/ulivo.svg"),
+              cartiglio: read("stemmi/cartiglio.svg"),
+              alloro: read("stemmi/alloro.svg"),
+              alato: read("stemmi/alato.svg"),
+              stendardo: read("stemmi/stendardo.svg"))
+#let _sigillo(forma, colore, numero) = {
+  let W = 22.5pt
+  let cifre = text(font: TITOLI, size: if numero > 99 { 9.5pt } else { 12pt }, weight: 700, fill: avorio, tracking: 0pt)[#numero]
+  // poligono pieno con bordo d'oro e un secondo filo sottile all'interno
+  let doppio(H, punti, dentro) = {
+    place(polygon(fill: colore, stroke: (paint: _oro, thickness: 1.1pt, join: "round"), ..punti))
+    place(polygon(fill: none, stroke: 0.35pt + _oro, ..dentro))
+  }
+  box(width: W, height: if forma == "antica" { 37pt } else { 31pt })[
+    #if forma in _ICONE {
+      let inchiostro = if forma in ("alloro", "alato", "ulivo", "cartiglio") { colore } else { avorio }
+      let dim = if numero > 99 { 8pt } else { 10.5pt }
+      // lo stendardo ha due filetti chiari: sotto il numero si ricopre il campo
+      place(dy: 4pt, image(bytes(_ICONE.at(forma).replace("currentColor", colore.to-hex())), format: "svg", width: W))
+      if forma == "stendardo" { place(dx: 6.2pt, dy: 9pt, rect(width: 10.1pt, height: 13pt, fill: colore)) }
+      place(dy: 4pt, box(width: W, height: W, align(center + horizon,
+        text(font: TITOLI, size: dim, weight: 700, fill: inchiostro, tracking: 0pt)[#numero])))
+    } else if forma == "drago" {
+      place(dy: 4pt, image(bytes(_OUROBOROS.replace("currentColor", colore.to-hex())), format: "svg", width: W))
+      place(dy: 4pt, box(width: W, height: W, align(center + horizon,
+        text(font: TITOLI, size: if numero > 99 { 8pt } else { 10.5pt }, weight: 700, fill: colore, tracking: 0pt)[#numero])))
+    } else if forma == "antica" {
+      // targa antica: cuspidi in alto e in basso, doppio filo d'oro, gemme ai
+      // fianchi e tacche a forma di runa (disegno nostro)
+      doppio(37pt,
+        ((11.25pt, 0pt), (14pt, 5pt), (22.5pt, 8.5pt), (20.8pt, 18.5pt), (22.5pt, 28.5pt), (14pt, 32pt),
+         (11.25pt, 37pt), (8.5pt, 32pt), (0pt, 28.5pt), (1.7pt, 18.5pt), (0pt, 8.5pt), (8.5pt, 5pt)),
+        ((11.25pt, 3.6pt), (13.1pt, 7pt), (20.1pt, 10pt), (18.5pt, 18.5pt), (20.1pt, 27pt), (13.1pt, 30pt),
+         (11.25pt, 33.4pt), (9.4pt, 30pt), (2.4pt, 27pt), (4pt, 18.5pt), (2.4pt, 10pt), (9.4pt, 7pt)))
+      for y in (8.2pt, 27.4pt) {
+        for (x, verso) in ((7.6pt, 1), (11.25pt, 0), (14.9pt, -1)) {
+          place(line(start: (x, y), end: (x, y + 2.6pt), stroke: 0.5pt + _oro))
+          place(line(start: (x, y + 0.4pt), end: (x + 1.3pt * verso + if verso == 0 { 1.2pt } else { 0pt }, y + 1.5pt), stroke: 0.5pt + _oro))
+        }
+      }
+      for x in (0.1pt, 19.4pt) {
+        place(dx: x, dy: 17pt, polygon(fill: _oro, stroke: 0.3pt + seppia, (1.5pt, 0pt), (3pt, 1.5pt), (1.5pt, 3pt), (0pt, 1.5pt)))
+      }
+      place(top + center, dy: 14pt)[#cifre]
+    } else if forma == "scudo" {
+      place(curve(fill: colore, stroke: (paint: _oro, thickness: 1.1pt, join: "round"),
+        curve.move((0pt, 3pt)), curve.quad((5.6pt, 4.5pt), (11.25pt, 0pt)), curve.quad((16.9pt, 4.5pt), (22.5pt, 3pt)),
+        curve.line((22.5pt, 17pt)), curve.quad((21pt, 26pt), (11.25pt, 31pt)), curve.quad((1.5pt, 26pt), (0pt, 17pt)), curve.close(mode: "straight")))
+      place(curve(fill: none, stroke: 0.35pt + _oro,
+        curve.move((2pt, 5pt)), curve.quad((6.6pt, 6pt), (11.25pt, 2.6pt)), curve.quad((15.9pt, 6pt), (20.5pt, 5pt)),
+        curve.line((20.5pt, 17pt)), curve.quad((19pt, 24.6pt), (11.25pt, 28.6pt)), curve.quad((3.5pt, 24.6pt), (2pt, 17pt)), curve.close(mode: "straight")))
+      place(top + center, dy: 9pt)[#cifre]
+    } else if forma == "runa" {
+      doppio(31pt, ((11.25pt, 0pt), (22.5pt, 8pt), (22.5pt, 23pt), (11.25pt, 31pt), (0pt, 23pt), (0pt, 8pt)),
+             ((11.25pt, 2.6pt), (20.4pt, 9.1pt), (20.4pt, 21.9pt), (11.25pt, 28.4pt), (2.1pt, 21.9pt), (2.1pt, 9.1pt)))
+      for y in (4.6pt, 23.6pt) {
+        place(dx: 9.75pt, dy: y, polygon(fill: _oro, (1.5pt, 0pt), (3pt, 1.5pt), (1.5pt, 3pt), (0pt, 1.5pt)))
+      }
+      place(top + center, dy: 11pt)[#cifre]
+    } else {
+      // sigillo: due nastri a coda di rondine sotto il disco dentellato
+      for x in (3.5pt, 12pt) {
+        place(dx: x, dy: 17pt, polygon(fill: colore, stroke: 0.6pt + _oro,
+          (0pt, 0pt), (7pt, 0pt), (7pt, 14pt), (3.5pt, 10pt), (0pt, 14pt)))
+      }
+      place(circle(radius: 11.25pt, fill: colore, stroke: 1.1pt + _oro))
+      for i in range(24) {
+        let a = i * 15deg
+        place(dx: 11.25pt + 9.3pt * calc.cos(a) - 0.55pt, dy: 11.25pt + 9.3pt * calc.sin(a) - 0.55pt, circle(radius: 0.55pt, fill: _oro))
+      }
+      place(dx: 0pt, dy: 0pt, box(width: W, height: 22.5pt, align(center + horizon, cifre)))
+    }
+  ]
+}
+#let _sigillo-pagina() = context {
+  if here().page() == 1 { return }
+  let pag = counter(page).get().first()
+  let destra = calc.odd(pag)
+  let d = _lunga-dati()
+  // centrato sulla colonna della linguetta: 0,5 cm dal bordo, larga 22,5 pt
+  pdf.artifact(place(bottom + (if destra { right } else { left }), dx: if destra { -0.5cm } else { 0.5cm }, dy: -24pt)[
+    #_sigillo(VARIANTE.sigillo, d.colore, pag)])
 }
 #let fregio-lunga(titolo) = context {
   let pag = here().page()
   if pag == 1 { return }
   let destra = calc.odd(pag)
+  // nelle prove del piè di pagina il nome del booklet sta solo sulle destre (Jfs 22/12)
+  if VARIANTE.fregio in _PIEDE and not destra { return }
   let d = _lunga-dati()
   let W = 22.5pt
   let H = page.height * 0.62
   let giro = if destra { 90deg } else { -90deg }
-  let N = d.parti.len()
+  // nelle prove del piè i quadratini non ci sono (Jfs 22/12: doppioni)
+  let N = if VARIANTE.fregio in _PIEDE { 0 } else { d.parti.len() }
   let MAXQ = 12
   let da = if N > MAXQ { calc.max(0, calc.min(d.corrente - calc.quo(MAXQ, 2), N - MAXQ)) } else { 0 }
   let a = calc.min(N, da + MAXQ)
@@ -310,19 +432,70 @@
     ]
   ])
 }
+// La forma della bandella (`--input bandella=`; Jfs 22/12 ha scelto «filo»): «filo» è disegno
+// nostro, con le cuspidi e il filo d'oro della targa antica; «coda» e «cartiglio»
+// vengono da Openclipart, CC0 (stemmi/CREDITI.md). Le code restano in scala, si
+// allunga solo il tratto piano, dove sta la scritta.
+#let _bandella(forma, colore, larga, scritta) = {
+  let alta = if forma == "cartiglio" { 15pt } else { 17pt }
+  if forma == "filo" {
+    let p = 9pt
+    box(width: larga, height: alta, {
+      place(polygon(fill: colore, stroke: (paint: _oro, thickness: 1pt, join: "miter"),
+        (0pt, alta / 2), (p, 0pt), (larga - p, 0pt), (larga, alta / 2), (larga - p, alta), (p, alta)))
+      for y in (2.4pt, alta - 2.4pt) {
+        place(dx: p, dy: y, line(length: larga - 2 * p, stroke: 0.4pt + _oro))
+      }
+      for x in (p - 1pt, larga - p - 4pt) {
+        place(dx: x, dy: alta / 2 - 2.5pt, polygon(fill: _oro, (2.5pt, 0pt), (5pt, 2.5pt), (2.5pt, 5pt), (0pt, 2.5pt)))
+      }
+      place(dx: p + 9pt, box(width: larga - 2 * p - 18pt, height: alta, align(horizon, scritta)))
+    })
+  } else {
+    // (file, rapporto altezza/larghezza, inizio e fine del tratto piano in
+    // frazioni dell'altezza, larghezza di una coda in frazione del disegno)
+    let (rapporto, su, giu, coda) = if forma == "coda" {
+      (355 / 2637, 0.0, 0.50, 0.23)
+    } else { (214.31 / 1276.2, 0.345, 0.958, 0.235) }
+    let H = alta / (giu - su)
+    let W = H / rapporto
+    let c = W * coda
+    let img = image(bytes(read("stemmi/bandella-" + forma + ".svg").replace("currentColor", colore.to-hex())),
+                    format: "svg", width: W, height: H)
+    box(width: larga, height: alta, {
+      place(dy: -H * su, box(width: c, height: H, clip: true, img))
+      place(dx: larga - c, dy: -H * su, box(width: c, height: H, clip: true, place(dx: c - W, img)))
+      place(dx: c - 0.5pt, rect(width: larga - 2 * c + 1pt, height: alta, fill: colore))
+      place(dx: c, box(width: larga - 2 * c, height: alta, align(horizon, scritta)))
+    })
+  }
+}
 // Il nastro in basso della linguetta lunga: capitolo e sottocapitolo, col numero
 // di pagina in un badge sul lato esterno (a destra sulle destre, a sinistra sulle
 // sinistre). Sta nel piede della pagina, dove c'era il numero.
-#let nastro-lunga() = context {
+#let nastro-lunga(titolo: "") = context {
   let pag = counter(page).get().first()
   let destra = calc.odd(pag)
   if here().page() == 1 { return align(center)[#text(size: 9pt, fill: seppia)[#text(size: 7pt)[⬦]~#pag~#text(size: 7pt)[⬦]]] }
   let d = _lunga-dati()
-  let testo = if d.sotto != "" { d.sotto } else { d.capitolo }
-  let badge = box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
-    #text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#pag]]
-  let larg = page.width - 3.5cm - 30pt
-  let provo(s) = text(font: TITOLI, size: 7pt, tracking: 0.5pt, fill: avorio)[#s]
+  let modo = VARIANTE.fregio
+  // col piè: a sinistra il nome del booklet, a destra il capitolo
+  let testo = if modo in _PIEDE { if destra { d.capitolo } else { titolo } }
+              else if d.sotto != "" { d.sotto } else { d.capitolo }
+  // il numero del capitolo è già in testa alla linguetta, e il § è un numero
+  // da redazione: nella bandella resta il nome (Jfs 22/12)
+  if modo in _PIEDE {
+    testo = testo.replace(_fregio-romano, "").replace(regex("^§\s*[0-9]+[a-z]?(-[a-z]+)?\s*[—–·.\-]*\s*"), "")
+  }
+  let badge = if modo in _PIEDE { none } else {
+    box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
+      #text(font: TITOLI, size: 8pt, weight: 700, fill: avorio)[#pag]]
+  }
+  let larg = page.width - 3.5cm - 30pt - (if VARIANTE.bandella == "piatta" { 0pt } else if VARIANTE.bandella == "filo" { 24pt } else { 130pt })
+  // col piè la scritta è più grande (Jfs 22/12: a 7 pt si legge poco)
+  let grande = modo in _PIEDE
+  let provo(s) = text(font: TITOLI, size: if grande { 9.5pt } else { 7pt },
+                      weight: if grande { 700 } else { "regular" }, tracking: 0.5pt, fill: avorio)[#s]
   let testo-fit = {
     if measure(provo(testo)).width <= larg { testo } else {
       let parole = testo.split(" ")
@@ -332,12 +505,22 @@
       parole.join(" ") + "…"
     }
   }
-  let band = box(width: 1fr, fill: d.colore, radius: 2pt, inset: (x: 6pt, y: 3pt))[
-    #align(if destra { left } else { right })[#provo(upper(testo-fit))]]
+  let scritta = align(if destra { left } else { right })[#provo(upper(testo-fit))]
+  // il filo d'oro è del piè: le altre forme del fregio tengono il nastro piatto
+  let band = if VARIANTE.bandella == "piatta" or modo not in _PIEDE {
+    box(width: 1fr, fill: d.colore, radius: 2pt, inset: (x: 6pt, y: if grande { 3.5pt } else { 3pt }))[#scritta]
+  } else {
+    // le code restano a 5 mm dal bordo e le volute sotto l'ultima riga del corpo
+    let sposta = if VARIANTE.bandella == "coda" { -3pt } else if VARIANTE.bandella == "cartiglio" { 1.5pt } else { 0pt }
+    box(width: 1fr, move(dy: sposta, layout(spazio => _bandella(VARIANTE.bandella, d.colore, spazio.width, scritta))))
+  }
+  // col piè il numero sta nella colonna della linguetta (`_sigillo-pagina`)
+  if modo in _PIEDE { return grid(columns: 1fr, band) }
   grid(columns: if destra { (1fr, auto) } else { (auto, 1fr) }, column-gutter: 4pt, align: horizon,
     ..if destra { (band, badge) } else { (badge, band) })
 }
 #let fregio-margine(titolo: "", capitolo: "") = context {
+  if VARIANTE.fregio in _PIEDE { return { fregio-lunga(titolo); _sigillo-pagina() } }
   if VARIANTE.fregio == "lunga" { return fregio-lunga(titolo) }
   let pag = here().page()
   if pag == 1 or VARIANTE.fregio == "nessuno" { return }
@@ -1222,7 +1405,8 @@
   // notte; 1,9 converge su tutti e due.
   // L'A5 non ha il fregio: il margine esterno è 1,1 cm e la linguetta, a 5 mm
   // dal bordo, ci sporgerebbe nel testo.
-  let con-fregio = not a5 and VARIANTE.fregio in ("destra", "entrambe", "lunga")
+  let con-fregio = not a5 and VARIANTE.fregio in ("destra", "entrambe", "lunga") + _PIEDE
+  let lungo = VARIANTE.fregio == "lunga" or VARIANTE.fregio in _PIEDE
   set page(
     paper: if a5 { "a5" } else { "a4" },
     // Margini SPECULARI: rilegato o pinzato, il margine interno finisce nella
@@ -1249,8 +1433,8 @@
     } },
     // il nastro in basso sta 10 pt più su del numero centrato di prima: validate_corredo
     // esige 30 pt dal bordo del foglio, e il badge con il suo respiro ne lasciava 29
-    footer-descent: if con-fregio and VARIANTE.fregio == "lunga" { 18% } else { 30% },
-    footer: if con-fregio and VARIANTE.fregio == "lunga" { nastro-lunga() } else { context {
+    footer-descent: if con-fregio and lungo { 18% } else { 30% },
+    footer: if con-fregio and lungo { nastro-lunga(titolo: titolo) } else { context {
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
     } },
@@ -1267,16 +1451,17 @@
   // circolare dei fregi di capitolo, così il libro ha un segno solo invece di
   // due. Nei RIMANDI dentro il testo il § resta piatto: serve a ritrovare la
   // sezione («vedi §4»), e sostituirlo lì romperebbe i riferimenti.
-  let medaglione(n) = box(baseline: 16%)[
-    #circle(radius: 0.52em, stroke: 0.7pt + seppia, fill: none)[
-      #align(center + horizon)[
-        #text(font: TITOLI, size: 0.66em, fill: seppia, weight: 600)[#n]
-      ]
-    ]
-  ]
-  // Un titolo in fondo alla colonna, col suo testo nella colonna dopo, è il
-  // difetto che si nota per primo sfogliando: `sticky` lo tiene attaccato.
-  show heading: set block(above: 1.1em, below: 0.65em, sticky: true)
+  // un numero lungo («0-bis», «0-ter») nel cerchio va a capo e non si legge:
+  // il medaglione si allarga a pastiglia e il numero resta su una riga
+  let medaglione(n) = box(baseline: 16%, {
+    let cifra = box(text(font: TITOLI, size: 0.66em, fill: seppia, weight: 600)[#n])
+    if n.len() <= 2 {
+      circle(radius: 0.52em, stroke: 0.7pt + seppia, fill: none, align(center + horizon, cifra))
+    } else {
+      box(height: 1.04em, radius: 0.52em, inset: (x: 0.22em), stroke: 0.7pt + seppia,
+          align(horizon, cifra))
+    }
+  })
   show heading: it => {
     let etichetta = it.at("label", default: none)
     // `<come-N>`: un titolo che nei master saltava un livello sale nell'albero
@@ -1304,6 +1489,12 @@
       }
     }
   }
+  // Un titolo in fondo alla colonna, col suo testo nella colonna dopo, è il
+  // difetto che si nota per primo sfogliando. La regola sopra ridisegna il
+  // titolo come testo e così perde il suo blocco: glielo si ridà, `sticky`
+  // (nodo R-350, misure lì). Il titolo e il paragrafo che lo segue
+  // perdono con questo il rientro di prima riga che ereditavano.
+  show heading: it => block(above: 1.1em, below: 0.65em, sticky: true, it)
   // «ariosi» (fascicolo cieco di R-169): più aria sopra e sotto il titolo. La
   // regola sopra disegna il titolo come testo, e il `set block` non lo
   // raggiunge (misurato: stessa posizione con e senza): serve un blocco suo.

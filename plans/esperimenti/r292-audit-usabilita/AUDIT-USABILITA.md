@@ -55,7 +55,7 @@ Lettura: ogni capacità con dati ha un lettore. Le dodici che prima non ne aveva
 | `regole.modelli` | DM | dati | dati | **nessuno** | `dmcore/modelli_35.py` |
 | `regole.trappole` | DM | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
 | `regole.veleni_malattie` | DM | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
-| `regole.ambienti` | DM | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.ambienti` | DM | dati | dati | `regola_consulta`, `verifica_scheda` | `dmcore/consulta_regole.py`, `dmcore/danno.py` |
 | `regole.archetipi` | PG | non_supportato | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
 | `regole.tratti` | PG | non_supportato | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
 | `regole.domini` | PG | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |

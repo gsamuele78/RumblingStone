@@ -59,6 +59,7 @@ from dmcore.testo import (  # noqa: E402
 )
 from dmcore.schede import Scheda, SchedaError, leggi_schede  # noqa: E402
 from dmcore import carte_tavolo  # noqa: E402
+from dmcore import indice_stampa  # noqa: E402
 from dmcore.statblock import (  # noqa: E402
     StatblockError, accosta_parte_leggibile, etichetta_gs, caratteristiche, ingombro, leggi as leggi_statblocco,
     sezioni_leggibili, senza_caratteristiche,
@@ -1377,7 +1378,10 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
             print("  · indice analitico chiesto ma nessun nome del glossario "
                   "compare in questo volume: la pagina non si aggiunge",
                   file=sys.stderr)
-    return testo
+    # R-336: indice di una pagina e «§» convertiti in numeri di pagina
+    esito = indice_stampa.applica(testo, man, base, elenco, ROOT)
+    print(f"  · {indice_stampa.riassunto(esito)}", file=sys.stderr)
+    return esito.typ
 
 
 def appendice_mappe(mappe: dict, indice, base: Path) -> str:
@@ -1565,11 +1569,16 @@ def main() -> int:
                     help="«a5» compone il libretto a una colonna (9.6 pt): si impone poi "
                          "due pagine per foglio A4 con «dm volume --imposto», e il corpo "
                          "resta leggibile invece di scendere al 71%%")
-    ap.add_argument("--fregio", choices=("destra", "entrambe", "lunga", "nessuno"), default=None,
-                    help="il fregio del margine esterno (ADR-0189): «lunga» (default del tema) la "
-                         "linguetta lunga a destra e a sinistra con le parti del capitolo e il "
-                         "nastro in basso; «destra» e «entrambe» la linguetta a tre righe (solo "
+    ap.add_argument("--sigillo", choices=("sigillo", "scudo", "runa", "antica", "drago", "alloro", "alato", "stendardo", "nastro", "ulivo", "cartiglio"), default=None,
+                    help="la forma che contiene il numero di pagina col fregio «piede» (default del "
+                         "tema: la targa antica; autori e licenze in typst/stemmi/CREDITI.md)")
+    ap.add_argument("--fregio", choices=("destra", "entrambe", "piede", "lunga", "nessuno"), default=None,
+                    help="il fregio del margine esterno: «piede» (default del tema) linguetta a destra, "
+                         "booklet e capitolo in basso, numero nella targa; «lunga» la linguetta su "
+                         "entrambe le facciate (ADR-0189); «destra» e «entrambe» la linguetta a tre righe (solo "
                          "sulle destre, o anche a sinistra); «nessuno» il libro di prima")
+    ap.add_argument("--bandella", choices=("piatta", "filo", "coda", "cartiglio"), default=None,
+                    help="la forma della bandella in basso col fregio «piede» (default del tema: filo, con le cuspidi e il filo d'oro)")
     ap.add_argument("--per-scheda", action="store_true",
                     help="in più, un PDF per ogni scheda in schede/ (da mandare a un giocatore solo)")
     args = ap.parse_args()
@@ -1591,7 +1600,7 @@ def main() -> int:
     # La regola di degradazione pulita sta in `binari.py` (ADR-0027): se manca,
     # dice come installarlo ed esce con 2 — prima di aprire qualunque file.
     binario = typst_motore.esigi()
-    ingressi = {"fregio": args.fregio} if args.fregio else None
+    ingressi = {k: v for k, v in (("fregio", args.fregio), ("sigillo", args.sigillo), ("bandella", args.bandella)) if v} or None
 
     typ = base / f"{mp.stem.replace('.manifest', '')}.typ"
     pdf = base / f"{mp.stem.replace('.manifest', '')}-STAMPA.pdf"

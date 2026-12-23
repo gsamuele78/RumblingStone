@@ -215,6 +215,16 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: intestazione del piano, riga di `INDEX.md` e riga di `CHANGELOG.md` dicono ✅ nello stesso commit.
   - Misura: `python3 scripts/check_plans_discipline.py` esce 0 e `grep -n "✅" plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` trova l'intestazione.
 
+- [ ] **R-336** Indice di una pagina e rimandi senza «§» nei booklet da stampa
+  - Padre: B · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: Jfs 22/12 nel thread «Chiudere il piano standard stampa» (cmsg_019sykApdKEBBe8D8NJyiFEGKPorvi1roQxoGoYWZxExnE, cmsg_019sykApdKEBBe8D8NJyiFEGNgvvz7d8fLkW11bGeB2PXH, cmsg_019sykApdKEBBe8D8NJyiFEGHSGHfjYQBqJutJ6bMynZZJ) · Budget: 40 · Thread: Chiudere il piano standard stampa · Milestone: v1.6.0
+  - Chiusura: l'indice dei booklet porta titoli brevi su due livelli, senza EL né GS; il livello sta accanto al titolo nella pagina; in stampa i rimandi danno la pagina al posto del «§», che resta nei sorgenti (ADR-0198). Il volume d'arco tiene `indice_profondita: 1`.
+  - Misura: `python3 scripts/misura_stampa.py --tutti --check`; PDF composti prima e dopo il 22/12. Sessione di Terros 68 → 66 pagine e indice 3 → 1; volume d'arco ARC-07 320 → 320; Drappo del DM 91 → 87 e indice 6 → 3.
+  - Criteri:
+    - [x] la conversione ha i suoi test, con il rimando ambiguo che si segnala · `python3 -m pytest -q scripts/tests/test_indice_stampa.py`
+    - [x] le misure di stampa passano sui tetti, ordine compreso · `python3 scripts/misura_stampa.py --tutti --check`
+    - [x] il catalogo dei mostri è allineato senza il master DEF-1 · `python3 scripts/build_monster_catalog.py --check`
+    - [ ] Jfs ha letto l'indice stampato · `non verificabile: la risposta sta nella chat`
+
 - [x] **R-169** Un misuratore automatico della qualità editoriale dei booklet, accanto al cieco di Jfs e mai al suo posto
   - Padre: B · Canale: unstable · Resp: `sviluppatore` con `autore-documenti`, Jfs per il fascicolo cieco · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 11:35, «un misuratore automatico di standard editoriale per i booklet di stampa nello stesso modo del misuratore automatico della qualità della prosa»; ricerca in `plans/esperimenti/giudice-impaginazione-2026-12-05/RICERCA.md` · Card: cmsg_019sykApdKEBBe8D8NJyiFEGQsJWDhcCidGQWWk7eRjmQP, Jfs 5/12 12:03 «Sì, dopo la prova a verità nota» · Budget: 30 · Thread: Misurare in automatico la qualità editoriale dei booklet · Milestone: v1.5.0 · Visto: #965 · 9846d2f5 · 2026-12-20 · azione piano
   - Chiusura: il giudice ha tre strati (ADR-0187): la guardia di `scripts/misura_stampa.py` con i suoi tetti in CI (fuori margine, schede spezzate, pagine corte, sovrapposizioni), i vincoli di leggibilità con fonte (occhio ≥ 1,46 mm, interlinea 1,20-1,45 e ≥ 3 volte l'occhio, 45-66 caratteri per riga, contrasto ≥ 7:1) e il voto cieco di Jfs fra le composizioni che passano i primi due; il modello visivo non decide mai. La quarta guardia, su `text.costs` di `widow` e `orphan` (typst 0.15 le impedisce con ogni valore diverso da `0%`; 0 e 0 sui due booklet dell'arco 07, misurati il 5/12), è in `misura_stampa.py --costi` e gira dentro `--check` prima della compilazione. Soddisfatta nel codice: manca solo la PR, e con lei il Visto per il [x].
@@ -1088,6 +1098,23 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] le schede giocatore hanno l'equipaggiamento · `test "$(grep -c "Equipaggiamento" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md")" -ge 6`
     - [ ] le sei schede giocatore hanno la riga Talenti · `test "$(grep -c '^- \*\*Talenti\*\*' "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md")" -ge 6`
     - [ ] le card di Jfs sulle scelte di regola hanno risposta · `non verificabile: la risposta sta nella chat`
+
+- [ ] **R-338** Le mura di Hammerfist nel 372 sono alte 10,5 m e le quote si leggono a colpo d'occhio
+  - Padre: E · Ramo: campagna · Resp: `sviluppatore` e `cartografo`, poi `regolista`, `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: Jfs 22/12 nel thread «Chiarire il Salto della Fiamma di Tordek» (le quote delle mura non si vedevano nel booklet e al tavolo ha improvvisato; mura a 10,5 m, camminamento largo 3 m in cima, card «Sì, le macerie stringono il passo» per Zog'tar) · Budget: 60 · Thread: Chiarire il Salto della Fiamma di Tordek · Milestone: continuo
+  - Chiusura: master, mappa M7-B con il suo contratto JSON, booklet e simulazione di Zog'tar dicono le stesse quote: mura 10,5 m, camminamento 3 m con scale e rampe dal cortile. La scelta supera i 10 m del 9/12. Il passo stretto contro Zog'tar è una regola di tavolo del DM, motivata dalle macerie: non è la soglia SRD dello stretto, perché 3 m bastano a una creatura Grande. Le scene di scontro toccate hanno la riga «Quote». Restano a Jfs le domande aperte di MS-0561.
+  - Misura: righe con «**Quote» nei DEF 1, 4 e 5 dell'ARC-07, da 0 su main a 10: `grep -c "\*\*Quote" "07_il Portale Della Forgia Eterna"/ARC07-DEF-[145]-*.md`; booklet e collaudo senza errori. Le lunghezze delle scale (circa 11 m) e il rientro di Thorik (4 round, 5 dalla rampa) sono [INFERRED]; la baseline passa da 68 a 71.
+  - Criteri:
+    - [x] il master del viaggio scrive il camminamento a 10,5 m · `grep -q "camminamento in cima alle mura (+10,5 m" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
+    - [x] la mappa M7-B mette il camminamento a 10,5 m · `grep -q "camminamento sul colmo +10,5 m" "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md"`
+    - [x] i DEF 1, 4 e 5 hanno le righe delle quote · `test "$(grep -h '\*\*Quote' "07_il Portale Della Forgia Eterna/ARC07-DEF-1-PIANO-TERRA-TERROS.md" "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md" "07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md" | wc -l)" -ge 10`
+    - [x] la mappa M7-B passa il collaudo · `python3 scripts/collaudo_mappe.py "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md"`
+    - [x] il contratto JSON è identico alla griglia · `python3 -m pytest -q scripts/tests/test_contratti_mappe.py`
+    - [x] il confronto 372/1372 segue le gru spostate · `python3 -m pytest -q scripts/tests/test_sovrapposizione_372_1372.py`
+    - [x] i master restano conformi · `python3 scripts/validate_modules.py`
+    - [x] i manifest dei booklet sono validi · `python3 scripts/validate_booklets.py`
+    - [x] le marche INFERRED tornano con la baseline · `python3 scripts/inventory_inferred.py --check`
+    - [ ] Jfs ha scelto sulle domande aperte (gru, argani, drago a 19,5 m, GS di M7-B, passaggio segreto) · `non verificabile: la risposta sta nella chat`
+    - [ ] le quote si leggono a colpo d'occhio al tavolo · `non verificabile: lo dice Jfs dopo una serata col booklet`
 
 ## 8. Ondata F · Casi in sospeso e disciplina
 
@@ -2189,14 +2216,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-322** Portare a zero le schede «non verificabili» che si possono provare da fonte legale, a lotti
   - Padre: R-319 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-319 · Dal: 2026-12-22 · Fonte: richiesta di Jfs del 22/12 («le schede non verificabili non scendono a zero, cosa manca?»); elenco per causa in `/mnt/project-files/schede-non-verificabili-2026-12-22/` (86 righe in 49 schede) · Budget: 40 · Milestone: v1.2.0
   - Chiusura: ogni riga non verificabile ha una causa e una soluzione. Si chiudono i limiti del lettore e dei dati con fonte legale; dove la fonte non c'è (githyanki, orog, loxo, abishai azzurro, rocce dei giganti) la riga resta dichiarata con il motivo, per scelta di Jfs del 22/12 («opzione A»). Gli scarti si chiudono con una build legale al GS attuale, su card se cambiano i numeri.
-  - Misura: `python3 scripts/verifica_scheda.py --json Bestiario` prima e dopo, violazioni 0, non verificabili in calo per causa. Lotto 1: da 86 a 80. Lotto 2: da 80 a 74. Lotto 3: da 74 a 73.
+  - Misura: `python3 scripts/verifica_scheda.py --json Bestiario` prima e dopo, violazioni 0, non verificabili in calo per causa. Lotto 1: da 86 a 80. Lotto 2: da 80 a 74. Lotto 3: da 74 a 73. Lotto 4: da 73 a 69. Lotto 5: da 69 a 67; delle 67, 24 aspettano una scelta del DM e 43 non si chiudono senza un manuale che il repo non ha o un dato mancante (classificazione non verificata riga per riga).
   - Criteri:
     - [x] lotto 1: il dado di un attacco naturale segue la taglia in su e in giù lungo la catena dei dadi singoli; lo scudo senza specie si legge dalla voce di scudo della CA; «(For N)» nel nome di un arco non spezza l'attacco · `python3 -m pytest -q scripts/tests/test_danno_lotto1.py scripts/tests/test_danno_naturale.py`
     - [x] lotto 1: la Guardia scelta Myconid ha una build legale a GS 7 · `python3 scripts/verifica_scheda.py Bestiario/mostri/myconid-elite-guard-cr5.md`
-    - [ ] lotto 1: le righe senza fonte legale (rocce dei giganti, balista pesante, abishai azzurro, githyanki, orog, loxo) sono dichiarate con il motivo · `non verificabile: la fonte legale non è raggiungibile dal container`
+    - [ ] lotto 1: le righe senza fonte legale (rocce dei giganti, abishai azzurro, githyanki, orog, loxo) sono dichiarate con il motivo · `non verificabile: la fonte legale non è raggiungibile dal container`
     - [x] lotto 2: base dell'ogre skullcrusher, base dal titolo col nome esatto e variante di GS del DM senza base; il loxo guerriero è Warrior 4 a GS 4 (non è più fra le righe senza fonte legale) · `python3 -m pytest -q scripts/tests/test_base_dal_titolo_esatto.py scripts/tests/test_gs_variante_dm_prima_del_perche.py scripts/tests/test_r322_skullcrusher_base.py`
     - [x] lotto 3: un druido in forma selvatica con soli livelli da PG ha il grado di sfida dei suoi livelli (derivato da due righe dell'SRD: la forma alternativa conserva livelli e privilegi di classe, e il grado viene dai livelli); non vale senza livelli da druido né per le razze fuori dalla fonte · `python3 -m pytest -q scripts/tests/test_r322_lotto3.py`
-    - [ ] il resto della composizione dei DV, le razze senza fonte (githyanki, orog, Krusk, gnoll in sella, ogre micelio, Azarr Kul), la scelta del DM su Lorana e Varis, e i lotti 4-5: avanzamento, razze, talenti e CA/incantatori/psionici, più i gialli del lotto 2 (attributi del loxo, talenti e fonte dello skullcrusher) · `non verificabile: lavoro non ancora fatto; la misura intera dura oltre 120 s`
+    - [x] lotto 4: i gradi di abilità e i prerequisiti di classe e di divinità dei talenti si leggono dal `.pcg` citato in testa alla scheda, solo se i livelli di classe coincidono · `python3 -m pytest -q scripts/tests/test_verifica_talenti_pcgen.py`
+    - [x] lotto 5: la balista si legge dalla tabella Siege Engines dell'SRD quando non è nella tabella delle armi, con un dado che non scala con chi la serve; i `PREMULT` di razza e regione si leggono dal `.pcg`; ciò che i lettori non capiscono resta non verificabile · `python3 -m pytest -q scripts/tests/test_balista_assedio.py scripts/tests/test_revisione_freddo_r322.py scripts/tests/test_verifica_talenti_pcgen.py`
+    - [ ] il resto della composizione dei DV, le razze senza fonte (githyanki, orog, Krusk, gnoll in sella, ogre micelio, Azarr Kul), la scelta del DM su Lorana e Varis, il `PREMULT` con `PREABILITY` di Strong Soul, il gnoll senza export PCGen, i casi Des, Shield Proficiency e Improved Unarmed Strike che cambierebbero numeri e talenti, e i lotti successivi con quanto resta di avanzamento, razze e CA/incantatori/psionici, più i gialli del lotto 2 (attributi del loxo, talenti e fonte dello skullcrusher) · `non verificabile: lavoro non ancora fatto; la misura intera dura oltre 120 s`
 - [ ] **R-320** I dati di D&D 5.x e Pathfinder 2e oltre le condizioni, a lotti, solo nomi e numeri
   - Padre: R-298 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-298, R-297 · Dal: 2026-12-21 · Fonte: richiesta di Jfs del 21/12 (prova estesa su 5.x e PF2e dopo i lotti di R-292); via del coordinatore delle 14:08; rapporto `/mnt/project-files/regole-copertura-2026-12-20/PROVA-ESTESA-5X-PF2E.md` · Budget: 80 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
   - Chiusura: ogni lotto porta una capacità del catalogo per 5.x o per PF2e, con estrattore `--scrivi` e `--check` e cache via variabile (ADR-0126), e misura prima e dopo con l'audit a quattro sistemi. Le fonti sono l'indice di Archives of Nethys (PF2e) e l'API dnd5eapi.co (5.x, SRD 5.2.1 sotto CC-BY-4.0, letta dal PDF il 21/12). Niente testo di regole: solo nomi e numeri. Dove la fonte è d'avventura (Product Identity di Paizo) i nomi non entrano nel repo, che è pubblico: resta il conto per fonte. Prima di far uscire qualcosa dal repo si passa il gate di `rumblingstone-edizione`.
@@ -2251,6 +2280,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] la CI lo esegue come passo bloccante · `grep -n "run: python scripts/verifica_mappe.py$" .github/workflows/ci.yml`
     - [x] la skill delle mappe lo indica come verifica standard · `grep -n "verifica_mappe" skills/rumblingstone-mapmaking/SKILL.md`
     - [ ] Jfs ha letto ADR-0196 e le soglie di blocco · `non verificabile: la risposta sta nella chat`
+
+- [ ] **R-341** I quattro avvisi `percorso/*` dicono quanto è spesso l'ostacolo da attraversare
+  - Padre: R-265 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-340 · Dal: 2026-12-22 · Fonte: ADR-0194; il rilievo diceva che un bersaglio si raggiunge solo da quel terreno e non quanto ne va attraversato · Budget: 10 · Thread: Verificare il pathfinding nelle mappe · Milestone: v1.6.0
+  - Chiusura: ogni rilievo `percorso/*` porta nel messaggio «almeno N quadretti, M m», con i metri alla scala della griglia, e nel JSON il campo `spessore` (`celle`, `metri`), previsto da `map_findings.schema.json`; codici, celle, classi e deroghe restano quelli di prima. Il costo in movimento e le opere d'assedio restano fuori (ADR-0194, punto 4).
+  - Misura: `python3 scripts/collaudo_mappe.py --json OUT.json` su 104 mappe, contro main: 6 rilievi `percorso/*` prima senza spessore e dopo con; codici, celle, classi e deroghe identici; 2 errori e 87 avvisi prima e dopo. `python3 scripts/verifica_mappe.py`: 72 mappe, 0 bloccanti, 107 avvisi prima e dopo.
+  - Criteri:
+    - [x] messaggio, campo JSON, scala della griglia e via più sottile hanno i loro test · `python3 -m pytest -q scripts/tests/test_collaudo_mappe.py`
+    - [x] lo schema dei rilievi descrive `spessore` · `grep -n '"spessore"' scripts/schemas/map_findings.schema.json`
+    - [x] il riferimento del collaudo lo dice · `grep -n "spessore" skills/rumblingstone-mapmaking/references/collaudo-mappe.md`
+    - [x] il corpus passa come prima · `python3 scripts/verifica_mappe.py`
 
 - [ ] **R-323** Le righe «non verificabili» che nessuna fonte legale prova (githyanki, orog, loxo, abishai azzurro): si cerca la fonte per ciascuna, e dove non si trova la riga resta non verificabile con il motivo scritto
   - Padre: R-292 · Canale: unstable · Resp: `Jfs`, con il coordinatore che porta la card · Dip: R-319 · Dal: 2026-12-22 · Fonte: audit `/mnt/project-files/audit-regole-pg-dm-2026-12-22/AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §1 e §4; richiesta di Jfs (via coordinatore, 22/12: perché le schede non verificabili non scendono a zero) · Budget: 10 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
@@ -2353,8 +2392,39 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le pagine con le tabelle · `non verificabile: la rilettura sta a Jfs`
 
+- [ ] **R-335** I booklet hanno il piè di pagina scelto da Jfs: targa col numero, filo d'oro, booklet a sinistra e capitolo a destra, una tinta per capitolo
+  - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: R-345 · Dal: 2026-12-22 · Fonte: scelte di Jfs del 22/12 sulle prove (variante C, targa antica, bandella col filo d'oro) · Budget: 10 · Milestone: v1.5.0
+  - Chiusura: `fregio=piede` è il default del tema (ADR-0197): linguetta solo sulle destre, numero nella colonna del fregio, una tinta per capitolo su linguetta, bandella e targa; `misura_stampa` esige il piè (`pagine_senza_pie`, tetto 0).
+  - Misura: `python3 scripts/misura_stampa.py --tutti --check`; sui 22 manifest il piè c'è dalla pagina 2, tranne le carte da tavolo e le schede PG del Drappo, che hanno un modello proprio; contrasto del testo sulla tinta almeno 7,09:1. In bianco e nero le tinte non si distinguono.
+  - Criteri:
+    - [ ] il numero sta nella targa e il piè si riconosce · `python3 -m pytest -q scripts/tests/test_misura_fregio.py`
+    - [ ] nessun booklet senza piè o sopra i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [ ] Jfs rivede le pagine stampate · `non verificabile: la rilettura sta a Jfs`
+
+- [ ] **R-350** Nei booklet un titolo non resta in fondo alla colonna senza il suo contenuto
+  - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: R-335 · Dal: 2026-12-22 · Fonte: Jfs 2026-12-22 sulla prova completa del booklet di Terros · Budget: 10 · Milestone: v1.5.0
+  - Chiusura: il `show heading` del tema ridà al titolo un blocco `sticky`; segnalibri e rimandi restano quelli di prima.
+  - Misura: `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`; sui 22 manifest col piè su tutti i titoli spariscono il rientro di prima riga e quello del primo paragrafo sotto; contro main bd8a4e9d i titoli in fondo colonna vanno da 95 a 8, le pagine da 1440 a 1435, con segnalibri identici.
+  - Limite dichiarato: 7 titoli restano sotto la propria tabella o mappa salita in cima alla pagina (volume d'arco 07, pp. 96, 99 e 302; serata Resurrezione p. 35; sessione Terros p. 47; Palio p. 42; abbazia p. 7); l'ottavo è la pagina divisoria «Appendice: le mappe». Mandare il float in fondo pagina li curava ma sbagliava 7 numeri dell'indice dell'abbazia.
+  - Seguito possibile: una direttiva nei sorgenti per i soli 7 casi. Non provata, non in questo nodo.
+  - Criteri:
+    - [x] il titolo ha sotto il suo testo nella stessa colonna e il segnalibro punta alla sua pagina · `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`
+    - [x] un numero lungo nel medaglione di un titolo («0-bis») sta su una riga · `python3 -m pytest -q scripts/tests/test_medaglione.py`
+    - [x] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
+
+- [ ] **R-353** Le regole 3.5 sulle scale stanno nel riferimento di combattimento della skill SRD
+  - Padre: D · Resp: `regolista`, poi `autore-documenti` · Dip: — · Dal: 2026-12-23 · Fonte: SRD 3.5, d20srd.org/srd/dungeons.htm, «Stairs» · Budget: 5 · Milestone: continuo
+  - Chiusura: `skills/dnd-35-srd/references/combat.md` ha la sezione «Stairs» (scale dolci, ripide e a chiocciola) con la fonte.
+  - Misura: intestazioni «### Stairs» nel file, da 0 su f164df0bd a 1: `grep -c "^### Stairs" skills/dnd-35-srd/references/combat.md`. Il testo è stato confrontato con la pagina SRD il 2026-12-23.
+  - Limiti: la tabella «Movement and Terrain» dello stesso file non cita fonti. Le righe «Steep slope/rubble» (2 quadretti) e «Dense undergrowth» (4 quadretti) non sono nella pagina Dungeons; stanno in d20srd.org/srd/wilderness.htm con condizioni che la tabella non dice (il pendio ripido costa solo in salita, per le macerie vale «dense rubble», il sottobosco da 4 l'SRD lo chiama «heavy»). Non corrette in questo nodo. `scripts/fase1.py` esce con `NotImplementedError` se riceve un percorso assoluto: annotato, non corretto.
+  - Criteri:
+    - [x] la sezione è nel file · `grep -q "^### Stairs" skills/dnd-35-srd/references/combat.md`
+    - [x] la sezione dice la sua fonte · `grep -q "d20srd.org/srd/dungeons.htm" skills/dnd-35-srd/references/combat.md`
+    - [x] la skill resta valida · `python3 scripts/validate_skills.py`
+
 - [ ] **R-352** Un blocco fuori stampa (`storico`, `consegna`, `apparato`) chiuso male ferma la stampa con file e riga, invece di tagliare il PDF con i controlli verdi
-  - Padre: B · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-23 · Fonte: assegnazione del coordinatore dopo un PDF sceso da 55 a 21 pagine con i controlli verdi (MS-0567) · Budget: 10 · Milestone: v1.5.0
+  - Padre: B · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-23 · Fonte: assegnazione del coordinatore dopo un PDF sceso da 55 a 21 pagine con i controlli verdi (MS-0575) · Budget: 10 · Milestone: v1.5.0
   - Chiusura: in `scripts/dmcore/testo.py` la regola dei blocchi a righe non scavalca una chiusura dello stesso nome e `difetti_blocchi` ferma le due catene di stampa e `validate_booklets`; le due forme ammesse stanno in `docs/how-to/GUIDA-BOOKLET-E-PDF.md` §4-bis. Si aprono a parte: gli HTML committati di ARC-07, già non allineati ai sorgenti; i blocchi nei sorgenti fuori dai manifest (`storico` mai chiuso in `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-ARMATE-SYNC.md` riga 207 e in questo piano nel punto del 2026-11-25; `apparato` chiuso in modo ambiguo in `REVISIONE-ARC07-DEF-4-VIAGGIO-MILLE-ANNI-r1.md` righe 2971-2976; marche citate fra apici inversi in `plans/esperimenti/def4-giro4/def4-giro4-DM.md` riga 5, che il controllo non conta).
   - Misura: `python3 -m pytest -q scripts/tests/test_blocchi_non_chiusi.py` e `python3 scripts/validate_booklets.py` (22 manifest verdi, testo stampato invariato).
   - Criteri:
