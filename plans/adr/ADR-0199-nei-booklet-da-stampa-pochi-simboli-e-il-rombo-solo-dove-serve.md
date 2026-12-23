@@ -1,6 +1,6 @@
 # ADR-0199 · Nei booklet da stampa i titoli non portano simboli, nel testo ne restano pochi e il rombo separa solo dove non c'è un titolo
 
-**Stato**: accettata (2026-12-23); Jfs ha scelto sulle prove, il booklet di Terros composto dal ramo va ancora mostrato a Jfs prima del merge
+**Stato**: accettata (2026-12-23); Jfs ha scelto sulle prove, ha visto il booklet di Terros composto dal ramo e chiesto tre correzioni, fatte; la rilettura dopo le correzioni precede il merge
 **Data**: 2026-12-23
 **Decisione-fonte**: Jfs, 2026-12-23. Versione «leggera» e separatore «A, rombo e due punti» (`cmsg_019sykApdKEBBe8D8NJyiFEGDZQLdxNHvVr1tkCDDvbYhT`); il rombo solo negli stacchi senza titolo dopo, altrove spazio (`cmsg_019sykApdKEBBe8D8NJyiFEGXNmExS7vnbJQ9Ub2erHPeF`); ogni scelta di stampa approvata diventa standard, mai una correzione file per file (`cmsg_019sykApdKEBBe8D8NJyiFEG9TLzacvhnaa16sKLVgpYEw`).
 **Rapporti**: completa [ADR-0198](ADR-0198-l-indice-porta-titoli-brevi-e-i-rimandi-stampano-la-pagina.md) e tocca il tema come [ADR-0197](ADR-0197-il-pie-di-pagina-ha-la-targa-il-filo-d-oro-e-una-tinta-per-capitolo.md). Lo standard di stampa intero è in [RIFERIMENTO-STANDARD-DI-STAMPA](../../docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md). Nodo: R-348.
