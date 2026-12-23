@@ -23,6 +23,11 @@ Un oggetto assente, o uno scarto, si puo' **dichiarare** nel file dati con il
 motivo e il riferimento alla decisione di Jfs: lo script lo conta come
 dichiarato e non come mancante. Una dichiarazione senza decisione non vale.
 
+Limite: la presenza e' una parola trovata, non una frase capita. Una zona, un
+richiamo o un'etichetta che nega («le campane non ci sono piu'») conta come
+presenza: capire la negazione non e' deterministico. Le «notes» dei contratti
+non contano, perche' non hanno un posto nel cortile.
+
 Uso:
     python3 scripts/sovrapposizione_372_1372.py                # riepilogo e rilievi
     python3 scripts/sovrapposizione_372_1372.py --json OUT.json
@@ -67,8 +72,37 @@ def carica_dati(percorso: Path) -> dict:
         raise ErroreDati(f"file dati illeggibile: {percorso} ({e.strerror})") from e
     except json.JSONDecodeError as e:
         raise ErroreDati(f"file dati non e' JSON: {percorso} ({e})") from e
+    except UnicodeDecodeError as e:
+        raise ErroreDati(f"file dati non e' UTF-8: {percorso} ({e.reason})") from e
     valida_dati(dati)
     return dati
+
+
+def _esige(condizione, messaggio: str) -> None:
+    if not condizione:
+        raise ErroreDati(messaggio)
+
+
+def _numero(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def _testi(x) -> bool:
+    return isinstance(x, list) and all(isinstance(t, str) for t in x)
+
+
+def _oggetto_con(x, dove: str, *chiavi: str) -> None:
+    """x e' un oggetto JSON e le chiavi date portano del testo."""
+    _esige(isinstance(x, dict), f"{dove}: deve essere un oggetto JSON")
+    for k in chiavi:
+        _esige(isinstance(x.get(k), str), f"{dove}: «{k}» manca o non e' testo")
+
+
+def _regex(rx: str, dove: str) -> None:
+    try:
+        re.compile(rx)
+    except re.error as e:
+        raise ErroreDati(f"{dove}: espressione regolare rotta «{rx}» ({e})") from e
 
 
 def valida_dati(d: dict) -> None:
@@ -79,37 +113,69 @@ def valida_dati(d: dict) -> None:
     for k in CHIAVI:
         if k not in d:
             raise ErroreDati(f"manca la chiave «{k}» nel file dati")
+    _esige(_numero(d["scala_m"]) and d["scala_m"] > 0, "scala_m deve essere un numero maggiore di zero")
+    _oggetto_con(d["mappa372"], "mappa372", "file", "titolo")
+    for k in ("ancore372", "ancore1372"):
+        _esige(isinstance(d[k], dict), f"«{k}» deve essere un oggetto JSON")
+    # Un elenco vuoto non misura niente: senza questo il rapporto sarebbe verde.
+    for k in ("mappe1372", "oggetti", "scarti"):
+        _esige(isinstance(d[k], list) and d[k], f"«{k}» deve essere un elenco non vuoto")
+    for m in d["mappe1372"]:
+        _oggetto_con(m, "mappe1372", "id", "file", "titolo")
+        _esige(isinstance(m.get("contratto") or "", str), f"mappa «{m['id']}»: contratto non e' testo")
+        righe = m["cortile"].get("righe") if isinstance(m.get("cortile"), dict) else None
+        _esige(isinstance(righe, list) and len(righe) == 2 and all(type(r) is int for r in righe),
+               f"mappa «{m['id']}»: cortile.righe deve essere [prima, ultima]")
+    for nome, a in d["ancore372"].items():
+        _oggetto_con(a, f"ancora372 «{nome}»")
+        _esige(_testi(a.get("celle")) and a["celle"], f"ancora372 «{nome}»: celle mancanti o non testuali")
+        _esige(_testi(a.get("simboli", [])), f"ancora372 «{nome}»: simboli deve essere un elenco di testi")
+    for nome, a in d["ancore1372"].items():
+        _oggetto_con(a, f"ancora1372 «{nome}»", "zona")
+        _regex(a["zona"], f"ancora1372 «{nome}»")
     for ruolo, lista in (("oggetti", d["oggetti"]), ("scarti", d["scarti"])):
         visti: set = set()
         for voce in lista:
+            _oggetto_con(voce, ruolo, "id", "nome")
             if voce.get("id") in visti:
                 raise ErroreDati(f"{ruolo}: id doppio «{voce.get('id')}»")
             visti.add(voce.get("id"))
     for o in d["oggetti"]:
+        _oggetto_con(o, f"oggetto «{o['id']}»", "ancora372")
         if o.get("ancora372") not in d["ancore372"]:
             raise ErroreDati(f"oggetto «{o.get('id')}»: ancora372 «{o.get('ancora372')}» non dichiarata")
         cerca = o.get("cerca1372")
         if not isinstance(cerca, dict) or not (cerca.get("testo") or cerca.get("simboli")):
             raise ErroreDati(f"oggetto «{o.get('id')}»: cerca1372 vuota (serve «testo» o «simboli»)")
+        for k in ("testo", "simboli"):
+            _esige(_testi(cerca.get(k, [])), f"oggetto «{o['id']}»: cerca1372.{k} deve essere un elenco di testi")
+        for rx in cerca.get("testo", []):
+            _regex(rx, f"oggetto «{o['id']}»")
+        _esige(_testi(o.get("mappe") or []), f"oggetto «{o['id']}»: mappe deve essere un elenco di testi")
     for s in d["scarti"]:
         for k, fonte in (("da372", "ancore372"), ("su372", "ancore372"),
                          ("da1372", "ancore1372"), ("su1372", "ancore1372")):
+            _oggetto_con(s, f"scarto «{s['id']}»", k)
             if s.get(k) not in d[fonte]:
                 raise ErroreDati(f"scarto «{s.get('id')}»: {k} «{s.get(k)}» non e' in {fonte}")
         metriche = s.get("metriche")
-        if not metriche:
-            raise ErroreDati(f"scarto «{s.get('id')}»: nessuna metrica")
+        _esige(isinstance(metriche, list) and metriche, f"scarto «{s['id']}»: nessuna metrica")
         for m in metriche:
+            _oggetto_con(m, f"scarto «{s['id']}», metriche")
             if m.get("tipo") not in METRICHE:
                 raise ErroreDati(f"scarto «{s.get('id')}»: metrica «{m.get('tipo')}» sconosciuta")
             tol = m.get("tolleranza_colonne")
-            if not isinstance(tol, (int, float)) or tol < 0:
+            if not _numero(tol) or tol < 0:
                 raise ErroreDati(f"scarto «{s.get('id')}»: tolleranza_colonne non valida")
 
 
 def dichiarazione_valida(dic) -> bool:
-    return (isinstance(dic, dict) and len(str(dic.get("motivo", "")).strip()) >= MOTIVO_MINIMO
-            and bool(str(dic.get("decisione", "")).strip()))
+    if not isinstance(dic, dict):
+        return False
+    motivo, decisione = dic.get("motivo"), dic.get("decisione")
+    # Solo testo: `str(None)` e `str(False)` non sono vuoti.
+    return (isinstance(motivo, str) and len(motivo.strip()) >= MOTIVO_MINIMO
+            and isinstance(decisione, str) and bool(decisione.strip()))
 
 
 # --- le mappe ------------------------------------------------------------------
@@ -133,6 +199,8 @@ def _carica_mappa(radice: Path, file: str, titolo: str) -> dict:
         testo = p.read_text(encoding="utf-8")
     except OSError as e:
         raise ErroreDati(f"master illeggibile: {file} ({e.strerror})") from e
+    except UnicodeDecodeError as e:
+        raise ErroreDati(f"master non e' UTF-8: {file} ({e.reason})") from e
     trovate = [m for m in R.extract_maps(testo) if titolo in (m.get("title") or "")]
     if not trovate:
         raise ErroreDati(f"nessuna mappa «{titolo}» in {file}")
@@ -169,6 +237,8 @@ def ancora_372(g: dict, nome: str, ancora: dict) -> dict:
 def _bbox_contratto(voce: dict, scala: float):
     """(col0, riga0, col1, riga1) in righe stampate, o None se la voce non ha posto."""
     def da_rect(x, y, w, h):
+        _esige(all(_numero(v) for v in (x, y, w, h)),
+               f"contratto: coordinate non numeriche in «{voce.get('label') or voce.get('name')}»")
         return (int(math.floor(round(x / scala, 6))), int(math.floor(round(y / scala, 6))) + 1,
                 max(int(math.ceil(round((x + w) / scala, 6))) - 1, int(math.floor(round(x / scala, 6)))),
                 max(int(math.ceil(round((y + h) / scala, 6))), int(math.floor(round(y / scala, 6))) + 1))
@@ -181,6 +251,8 @@ def _bbox_contratto(voce: dict, scala: float):
         return da_rect(voce["at"][0], voce["at"][1], 0, 0)
     punti = voce.get("path")
     if isinstance(punti, list) and punti and all(isinstance(p, list) and len(p) == 2 for p in punti):
+        _esige(all(_numero(v) for p in punti for v in p),
+               f"contratto: coordinate non numeriche in «{voce.get('label') or voce.get('name')}»")
         xs, ys = [p[0] for p in punti], [p[1] for p in punti]
         return da_rect(min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys))
     return None
@@ -200,13 +272,12 @@ def elementi_1372(g: dict, contratto: dict | None, scala: float) -> list[dict]:
         els.append({"testo": m["text"], "bbox": (c, r, c, r), "origine": f"richiamo {R.col_label(c)}{r:02d}"})
     if contratto:
         s = contratto.get("scale_m_per_square") or scala
+        _esige(_numero(s) and s > 0, "contratto: scale_m_per_square deve essere un numero maggiore di zero")
         for chiave, lista in contratto.items():
             if not isinstance(lista, list):
                 continue
             for voce in lista:
-                if isinstance(voce, str) and chiave == "notes":
-                    els.append({"testo": voce, "bbox": None, "origine": "contratto notes"})
-                elif isinstance(voce, dict):
+                if isinstance(voce, dict):
                     testo = voce.get("label") or voce.get("name")
                     if isinstance(testo, str):
                         els.append({"testo": testo, "bbox": _bbox_contratto(voce, s),
@@ -275,6 +346,9 @@ def misura(dati: dict, radice: Path = REPO) -> dict:
                 raise ErroreDati(f"contratto illeggibile: {cfg['contratto']} ({e.strerror})") from e
             except json.JSONDecodeError as e:
                 raise ErroreDati(f"contratto non e' JSON: {cfg['contratto']} ({e})") from e
+            except UnicodeDecodeError as e:
+                raise ErroreDati(f"contratto non e' UTF-8: {cfg['contratto']} ({e.reason})") from e
+            _esige(isinstance(contratto, dict), f"contratto non e' un oggetto JSON: {cfg['contratto']}")
         mappe.append({"cfg": cfg, "g": g, "els": elementi_1372(g, contratto, scala)})
 
     ancore372: dict = {}
@@ -440,7 +514,11 @@ def main(argv=None) -> int:
     for r in rap["rilievi"]:
         print(f"  {'(dichiarato) ' if r['dichiarato'] else ''}{r['codice']} · {r['messaggio']}")
     if args.json:
-        Path(args.json).write_text(json.dumps(rap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        try:
+            Path(args.json).write_text(json.dumps(rap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        except OSError as e:
+            print(f"✗ rapporto JSON non scritto: {args.json} ({e.strerror})", file=sys.stderr)
+            return 2
     if args.strict and rap["riepilogo"]["da_dichiarare"]:
         return 1
     return 0

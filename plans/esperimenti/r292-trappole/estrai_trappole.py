@@ -35,22 +35,22 @@ def trappole_35(srd_dir: Path) -> list[dict]:
     testo = (srd_dir / "basic-rules-and-legal" / "traps.md").read_text(encoding="utf-8")
     out = []
     for riga in testo.split("\n"):
-        m = re.match(r"^\*\*(.+?):\*\* CR (\d+); (.*)$", riga)
+        m = re.match(r"^\*\*(.+?):_?\*\* CR (\d+); (.*)$", riga)
         if not m:
             continue
         nome, cr, resto = _nome(m.group(1)), int(m.group(2)), m.group(3)
         parti = [p.strip() for p in resto.split(";")]
-        tipo = "magic" if parti[0].startswith("magic") else "mechanical"
-        innesco = next((p.replace(" trigger", "").split(",")[0] for p in parti if "trigger" in p), None)
+        tipo = "magic" if parti[0].startswith(("magic", "spell")) else "mechanical"
+        innesco = next((e.replace(" trigger", "").strip() for p in parti for e in p.split(",") if "trigger" in e), None)
         ripristino = next((p for p in parti if "reset" in p), "")
         ripristino = next((w for w in ("manual", "automatic", "repair", "no") if w in ripristino), None)
         voce = {"nome": nome, "cr": cr, "tipo": tipo}
         if innesco:
-            voce["innesco"] = innesco.strip()
+            voce["innesco"] = re.sub(r"\s*[_(].*$", "", innesco.replace("_", "")).strip()
         if ripristino:
             voce["ripristino"] = ripristino
         for chiave, rx in (("attacco", r"Atk \+(\d+)"), ("cd_ts", r"DC (\d+) (?:Reflex|Fortitude|Will)"),
-                           ("cerca_cd", r"Search DC (\d+)"), ("disattiva_cd", r"Disable Device DC (\d+)"),
+                           ("cerca_cd", r"(?:^|[;,)] ?)Search DC (\d+)"), ("disattiva_cd", r"Disable Device DC (\d+)"),
                            ("prezzo_mo", r"(?:Market Price|Cost):_? ([\d,]+) gp")):
             v = _num(rx, resto)
             if v is not None:

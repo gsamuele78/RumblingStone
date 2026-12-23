@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-20 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: undici casi della W50 e il caso 1 della W51 | ✅ `plans/instradamento/agenti-oro.json` 42 → 54 casi (12 entrati, 0 tolti, tutti «tieni» su card di Jfs del 20/12). Cambia il set, non l'hook. Test sul set: gi… |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 4: veleni e malattie dell'SRD 3.5 (28 e 10) e veleni, malattie e ma… | 🟡 Lotto 4 di 8: seguono mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora i dati. |
-| 2026-12-20 | PIANO-RIPRESA (R-296) | Quando una milestone è pronta, `milestone.yml` apre da solo la PR di rilascio i… | 🟡 Scelta di Jfs su card «Sì, PR in bozza»; ADR-0191. Release-please e changesets valutati e non adottati (Conventional Commits, CHANGELOG scritto a mano). Prov… |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 3: le trappole dell'SRD 3.5 (103) e del PRD PF1e (57) nei plugin co… | 🟡 Lotto 3 di 8: seguono veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento legge ancora le trappole. |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 2: i 11 modelli dell'SRD 3.5 nei plugin come nomi e numeri (GS per… | 🟡 Lotto 2 di 8: seguono trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessuno strumento chiama ancora i conti. |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-169, la guardia su `text.costs`: `misura_stampa.py --costi` ferma `widow` e… | 🟡 Criteri 5 su 5; il [x] attende il Visto della #965. Passa oggi (nessun `text.costs` nel tema); con `#set text(costs: (widow: 0%))` esce 1. Test nuovi 20 verd… |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-292 lotto 1: le condizioni di 3.5 (38) e PF1e (34) nei plugin come nomi e num… | 🟡 Lotto 1 di 8: seguono modelli 3.5, trappole, veleni e malattie, mostri, ambienti, archetipi e il resto; nessun codice legge ancora i dati. |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-184, ogni PR ha la sua milestone (ADR-0190) | Su richiesta di Jfs ogni PR, unita o aperta, ha una milestone di GitHub: unita prima del 23/10 `v1.0.0` (milestone nuova, chiusa), fino al 5/12 `v1.1.0`, dopo… |
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-295: ARCHITETTURA.md in pari con gli ADR 0174-0188 | ADR citati nella mappa da 1 su 14 a 14 su 14; diagrammi da 33 a 36 (§10.7, §14.3, §19.4); README e indice dicono 36; `documentazione_allineata.py --attiva` da… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-352: un blocco `apparato`/`storico`/`consegna` chiuso male non taglia più fin… | ✅ test `test_blocchi_non_chiusi.py`; 22 manifest verdi, testo stampato invariato |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350: nei booklet il titolo non resta in fondo alla colonna senza il suo conte… | 🟡 titoli soli 95 → 8 sui 22 manifest, segnalibri identici, `misura_stampa --tutti --check`; restano 7 titoli sotto la propria tabella e la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-353: la regola 3.5 sulle scale (dolci, ripide, a chiocciola) entra nel riferi… | sezione «Stairs» da 0 a 1; limiti sulla tabella del terreno e su `fase1.py` in MS-0573 |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-340 (unstable, resta aperto): tattiche compilate nelle mappe M7-D, M7-E e M7-… | verifica mappe 72 mappe, 0 bloccanti, 111 avvisi come su main; mappe con una sola via da 4 a 3; baseline INFERRED da 71 a 85 |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350 (correzione): `titolo-visibile` e il titolo nascosto di capitolo fuori da… | 🟡 titoli soli 95 → 8 invariati, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-354: nelle schede PG il margine esterno passa da 1 a 1,4 cm e la linguetta de… | 🟡 schede del Drappo una pagina a testa, `misura_stampa --check` verde sul manifest; resta la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-355 (unstable) | `scripts/export_booklet_typst.py` · `scripts/dmcore/indice_stampa.py` · `scripts/tests/test_titolo_nel_riquadro.py` |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-140: `--thread` legge il `thread.tsv` che il nodo prescrive | La Misura di R-140 chiedeva `--thread /mnt/project-files/thread.tsv`, ma lo script accettava solo un elenco JSON: su un TSV vero usciva 2 («illeggibile»). Ora… |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-117, terzo e quarto lotto: un tetto all'uscita di `fase1.py` e… | `--limite N` (`0` = tutte, negativo esce 2) taglia gli elenchi con «… e altri K»: default 8 in `fase1.py`, dove un archivio ⛔ si nomina sempre e `--check` cont… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-238 lotto 2: le sei schermate curate delle funzioni essenziali, con… | 🟡 82 test verdi nei cinque file toccati (38 dell'interfaccia, 9 con `-k essenziali`), corretti i rilievi dei due revisori; chiusura piena inviata da Chromium h… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-238 lotto 1: l'interfaccia locale generica (moduli dagli schemi del contratto… | 🟡 28 test verdi (tool finto, senza rete, Host e Origin, escape, confine d'importazione, errori mostrati con htmx); prova a mano contro l'API vera: elenco, modu… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-332: nodo per le mappe staccabili senza etichette, una selezione degli incont… | 🟡 Solo il nodo: parte dopo R-299 e la prova P2 di R-288. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 490 voci, l'ultima MS-0490 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 583 voci, l'ultima MS-0583 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

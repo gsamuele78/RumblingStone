@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 186,
+  "tool_count": 197,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -647,10 +647,10 @@
         "notes": "commit di Noto fissato"
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
         "network": true,
-        "notes": "solo senza --check: raw.githubusercontent.com"
+        "notes": "solo senza --check: raw.githubusercontent.com Misurato il 20/12/2026 (R-235): lanciato senza argomenti riscrive scripts/emoji-noto/indice.json; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -1879,6 +1879,222 @@
       ]
     },
     {
+      "id": "mappa_dipinta",
+      "path": "scripts/mappa_dipinta.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/mappa_dipinta.py [--parametri F] (piano | prepara --pianta PNG --uscita DIR | pittura [--kernel v3|v5] [--lancia] [--registro F] | cpu --dettaglio PNG --colore PNG [--muri PNG] [--contratto JSON] --uscita DIR [--stile S] | misure --pittura PNG [--contratto JSON] [--pagine-ap DIR] [--controllo])",
+      "summary": "La pipeline ibrida delle mappe dipinte (R-288, ADR-0186) rifacibile con i parametri di PARAMETRI-P4.json: piano dei passi e di ciò che non fa; ritaglio e Canny della pianta, con confronto col Canny dei kernel; la pittura su Kaggle (stampa `kaggle kernels push -p`, spinge solo con --lancia e solo se l'ultima richiesta di qualunque kernel del progetto ha più di 4 ore, e registra il lancio); i quattro passi sulla CPU (colore della v3 sulla luminosità della v5, celle muro dalla v3, CLAHE e nitidezza, strati con griglia marcata, coordinate, chiavi, scala e bussola); le misure contro gli AP, il gate sulla posizione degli oggetti e muri contro pavimento. Non dipinge, non vota, non passa il gate d'uscita sulle licenze (unstable: OpenCV è in canale testing).",
+      "use_case": "«Come rifaccio la mappa dipinta standard della Stanza della Corona, o di un'altra mappa con lo stesso contratto, dalla pianta alle misure?»",
+      "stability": "internal",
+      "stdlib_only": false,
+      "external_bins": [
+        "kaggle"
+      ],
+      "external_deps": [
+        "opencv-python-headless",
+        "Pillow",
+        "scikit-image"
+      ],
+      "optional_deps": [
+        "opencv-python-headless",
+        "scikit-image"
+      ],
+      "args": [
+        {
+          "name": "--parametri",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "PARAMETRI-P4.json (predefinito: quello di plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18)."
+        },
+        {
+          "name": "--pianta",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "prepara: PNG del render a pianta, fuori dal repo."
+        },
+        {
+          "name": "--uscita",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "prepara e cpu: cartella delle immagini prodotte (fuori dal repo)."
+        },
+        {
+          "name": "--kernel",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": [
+            "v3",
+            "v5"
+          ],
+          "repeatable": false,
+          "desc": "pittura: v3 o v5; senza, stampa i comandi di tutti e due."
+        },
+        {
+          "name": "--lancia",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "pittura: spinge davvero, solo a regola delle 4 ore rispettata; senza non spinge mai."
+        },
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "pittura: registro dei lanci (predefinito quello di kaggle_attesa.py)."
+        },
+        {
+          "name": "--dettaglio",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu: pittura v5, da cui viene la luminosità."
+        },
+        {
+          "name": "--colore",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu: pittura v3, da cui vengono il colore e, senza --muri, le celle muro."
+        },
+        {
+          "name": "--muri",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu: pittura da cui prendere le celle muro."
+        },
+        {
+          "name": "--contratto",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "cpu e misure: contratto JSON della mappa (predefinito: Stanza della Corona)."
+        },
+        {
+          "name": "--stile",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": [
+            "marcata",
+            "ciano",
+            "ap"
+          ],
+          "repeatable": false,
+          "desc": "cpu: stile della griglia."
+        },
+        {
+          "name": "--pittura",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "misure: la sola scacchiera senza margini (3-contrasto.png)."
+        },
+        {
+          "name": "--pagine-ap",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "misure: cartella dei ritagli PNG delle pagine AP, che stanno solo in /mnt; se mancano il passo si salta."
+        },
+        {
+          "name": "--controllo",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "misure: anche il controllo negativo del gate (oggetti spostati: deve bocciare)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/PARAMETRI-P4.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "07_il Portale Della Forgia Eterna/Mappe/contratti-json/ARC07-STANZA-DELLA-CORONA.json",
+          "kind": "json",
+          "required": false,
+          "schema": "scripts/schemas/tactical_map.schema.json"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<--uscita>/*.png",
+          "kind": "png",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        },
+        {
+          "path": "/mnt/project-files/consumi/kaggle-attesa.jsonl",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "regola delle 4 ore non rispettata con --lancia, push fallito, gate sugli oggetti non superato, Canny diverso da quello dei kernel",
+        "2": "uso errato o file mancante",
+        "3": "manca una libreria facoltativa (il messaggio dice quale)"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "i passi sulla CPU sono deterministici a parità di versione di OpenCV; la pittura su Kaggle non è qui"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/mappa_dipinta.py piano",
+      "tests": [
+        "scripts/tests/test_mappa_dipinta.py"
+      ],
+      "docs": [
+        "docs/how-to/GUIDA-MAPPA-DIPINTA.md",
+        "plans/adr/ADR-0186-la-mappa-si-dipinge-dalla-pianta-e-la-griglia-si-disegna-dal-json.md",
+        "skills/rumblingstone-mapmaking/references/hero-map-comfyui.md"
+      ]
+    },
+    {
       "id": "misura_resa",
       "path": "scripts/misura_resa.py",
       "category": "B-maps-pipeline",
@@ -2701,7 +2917,7 @@
       "exit_codes": {
         "0": "rapporto prodotto, anche con rilievi",
         "1": "rilievi non dichiarati con --strict",
-        "2": "errore d'uso, dati o master illeggibili"
+        "2": "errore d'uso; dati, master o contratti illeggibili o malformati; --json non scrivibile"
       },
       "determinism": {
         "deterministic": true,
@@ -2723,6 +2939,103 @@
       ],
       "docs": [
         "plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md"
+      ]
+    },
+    {
+      "id": "stato_scena",
+      "path": "scripts/stato_scena.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/stato_scena.py STATO.json",
+      "summary": "Controlla uno stato di scena (dove sono i token) contro il contratto JSON della mappa: cella dentro la mappa e fuori dagli ostacoli, nessuna sovrapposizione, raggiungibile da un ingresso, quota in metri, quadratura dell'immagine; dice se fra due token la vista è libera. R-274, canale unstable.",
+      "use_case": "«Questo schieramento è possibile su questa mappa, e l'arciere vede il mago?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [],
+      "external_deps": [
+        "jsonschema",
+        "pillow"
+      ],
+      "args": [
+        {
+          "name": "stati",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "File di stato di scena (JSON)."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Controlla gli esempi di scripts/schemas/esempi/."
+        },
+        {
+          "name": "--immagine",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Boccia un'immagine con celle non quadrate oltre il 2%."
+        },
+        {
+          "name": "--vista",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Due id di token: dice se la linea di vista è libera (un solo stato)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "scripts/schemas/esempi/stato_scena.json",
+          "kind": "json",
+          "required": true,
+          "schema": "scripts/schemas/stato_scena.schema.json"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "nessun errore",
+        "1": "almeno un errore",
+        "2": "un file non si legge o uso errato"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Aritmetica intera sulla griglia."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": "scripts/schemas/stato_scena.schema.json",
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/stato_scena.py --check",
+      "tests": [
+        "scripts/tests/test_stato_scena.py"
+      ],
+      "docs": [
+        "docs/reference/RIFERIMENTO-MAPPE.md"
       ]
     },
     {
@@ -2806,6 +3119,103 @@
       "tests": [],
       "docs": [
         "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "verifica_mappe",
+      "path": "scripts/verifica_mappe.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/verifica_mappe.py [FILE ...] [--json OUT]",
+      "summary": "La verifica standard delle mappe, un comando solo sopra collaudo_mappe, qualita_mappe e sovrapposizione_372_1372, sul corpus del collaudo senza plans/. Bloccano i rilievi E del collaudo, i quattro percorso/* e gli errori di qualita_mappe non derogati; avvisano soltanto M1, M2, M4, gli altri rilievi, la sovrapposizione 372-1372 e le mappe con ridondanza_vie null. In sola lettura.",
+      "use_case": "«Le mappe passano? Che cosa mi ferma e che cosa e' solo un avviso?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_deps": [
+        "tcod",
+        "scipy"
+      ],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "files",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura)."
+        },
+        {
+          "name": "--json",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Scrive il rapporto in JSON (schema map_check/1)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "**/*.md",
+          "kind": "markdown",
+          "required": false,
+          "schema": null
+        },
+        {
+          "path": "scripts/legend.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "plans/sovrapposizione-372-1372.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false
+        },
+        {
+          "path": "<--json>",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "nessun rilievo bloccante",
+        "1": "almeno un rilievo bloccante",
+        "2": "errore d'uso, file illeggibile o con una griglia non letta, file passato a mano senza mappe, dipendenze mancanti, --json non scrivibile"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Stesso input, stesso rapporto al byte."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/verifica_mappe.py --help",
+      "tests": [
+        "scripts/tests/test_verifica_mappe.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md",
+        "plans/adr/ADR-0196-la-verifica-standard-delle-mappe-e-un-comando-solo.md"
       ]
     },
     {
@@ -2968,6 +3378,156 @@
       ]
     },
     {
+      "id": "cerca_scheda",
+      "path": "scripts/cerca_scheda.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/cerca_scheda.py",
+      "summary": "Cerca le schede di Bestiario/{mostri,png,villain} per parole nel nome (senza accenti né maiuscole) o ne stampa una, solo se sta dentro Bestiario/. Sola lettura (R-238).",
+      "use_case": "«Dov'è la scheda di quel PNG, e cosa c'è scritto?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--cerca",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Parole che il nome della scheda deve contenere, tutte."
+        },
+        {
+          "name": "--file",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Percorso della scheda da stampare, dentro Bestiario/."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "Bestiario/",
+          "kind": "directory",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok (anche senza esiti)",
+        "1": "scheda inesistente",
+        "2": "errore d'uso o percorso fuori da Bestiario/"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Legge file del repo, ordine stabile."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/cerca_scheda.py --cerca kul",
+      "tests": [
+        "scripts/tests/test_cerca_scheda.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "leggi_stato",
+      "path": "scripts/leggi_stato.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/leggi_stato.py",
+      "summary": "Stampa una sezione di campaign/state.md (default §0, il cruscotto) o l'elenco dei titoli. Sola lettura (R-238).",
+      "use_case": "«Com'è messa la campagna adesso, senza aprire tutto state.md?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--sezione",
+          "type": "int",
+          "required": false,
+          "default": 0,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Numero della sezione (§N)."
+        },
+        {
+          "name": "--elenco",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Stampa i titoli delle sezioni."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "campaign/state.md",
+          "kind": "markdown",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "sezione o file inesistente",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Legge file del repo, ordine stabile."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/leggi_stato.py --elenco",
+      "tests": [
+        "scripts/tests/test_leggi_stato.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
       "id": "next_session",
       "path": "scripts/next_session.py",
       "category": "C-post-session-canon",
@@ -3038,10 +3598,10 @@
         "notes": "Aggregatore puro; nomi file e intestazioni includono la data corrente (timbro wall-clock)."
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
         "network": false,
-        "notes": "Scrive artefatti generati sotto next/, non canone."
+        "notes": "Scrive artefatti generati sotto next/, non canone. Misurato il 20/12/2026 (R-235): lanciato senza argomenti crea campaign/next/; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -3221,6 +3781,24 @@
       ],
       "args": [
         {
+          "name": "--domande",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Stampa in JSON le domande di fine sessione (chiave, titolo, tipo); non chiede il ramo di gruppo e non scrive."
+        },
+        {
+          "name": "--risposte-json",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Le risposte come JSON inline (oggetto), in alternativa a --answers."
+        },
+        {
           "name": "--answers",
           "type": "path",
           "required": false,
@@ -3281,7 +3859,8 @@
       "exit_codes": {
         "0": "ok",
         "1": "errore (guardia branch / scrittura)",
-        "130": "interrotto dall'utente"
+        "130": "interrotto dall'utente",
+        "2": "uso: risposte non valide (JSON non oggetto, tipi sbagliati, date o number non accettati), --answers illeggibile o --out che non è un nome .md semplice"
       },
       "determinism": {
         "deterministic": true,
@@ -3562,10 +4141,10 @@
         "notes": ""
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
         "network": false,
-        "notes": "xp-ledger e' un file derivato, non canone editato a mano."
+        "notes": "xp-ledger e' un file derivato, non canone editato a mano. Misurato il 20/12/2026 (R-235): lanciato senza argomenti crea campaign/pg/; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "sistema": {
@@ -4355,9 +4934,10 @@
         "notes": "Contenuto estratto alla lettera da state.md; l'header stampa la data di generazione (timbro wall-clock)."
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "Misurato il 20/12/2026 (R-235): lanciato senza argomenti riscrive campaign/DM-DOSSIER.hb.md; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -4812,9 +5392,10 @@
         "notes": ""
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "Misurato il 20/12/2026 (R-235): lanciato senza argomenti riscrive campaign/recaps/homebrew/00-CRONOLOGIA.hb.md; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -5251,8 +5832,9 @@
         {
           "path": "**/*.md",
           "kind": "markdown",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -6196,9 +6778,10 @@
         "notes": "Con --seed il corpo e' riproducibile; il nome file e l'header includono la data corrente."
       },
       "side_effects": {
-        "writes_canon": false,
+        "writes_canon": true,
         "git_commit": false,
-        "network": false
+        "network": false,
+        "notes": "Misurato il 20/12/2026 (R-235): lanciato senza argomenti crea un file campaign/recaps/recap-AAAA-MM-GG.md; per questo è marcato come scrittura."
       },
       "idempotent": true,
       "consumes_schema": null,
@@ -8047,26 +8630,30 @@
         {
           "path": "<uscita>/piano.json",
           "kind": "json",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": "<piano>/ESITO.md",
           "kind": "markdown",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": ".claude/agent-evals/ESITI.jsonl",
           "kind": "json",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         },
         {
           "path": "<uscita>/<caso>/ (risposta.md, trace.jsonl, files/, cli.txt)",
           "kind": "directory",
-          "required": false,
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -8275,7 +8862,8 @@
       "stdlib_only": false,
       "external_bins": [],
       "external_deps": [
-        "pyyaml"
+        "pyyaml",
+        "jsonschema"
       ],
       "args": [
         {
@@ -8302,7 +8890,7 @@
           "path": "skills/**/*.md",
           "kind": "markdown",
           "required": true,
-          "schema": null
+          "schema": "scripts/schemas/skill_frontmatter.schema.json"
         }
       ],
       "outputs": [
@@ -9287,14 +9875,17 @@
         {
           "path": "*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "required": true
         }
       ],
       "outputs": [
         {
           "path": "REVISIONE-*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -10633,7 +11224,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/dm.py",
-      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.",
+      "summary": "Entrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi/mappa-dipinta). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml, con `--check` ne verifica il contratto e con `--check-commenti` che ogni chiave del file abbia un commento con un esempio (R-318); `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`. «api» (R-237) serve l'API REST locale su 127.0.0.1 con token, in sola lettura per difetto (`--allow-write` come il server MCP, non con `--sola-lettura`), e con `--check` verifica che il contratto OpenAPI coincida col registro e con le rotte del server. «doctor» (R-313) raccoglie anche i controlli `dm_verifica` di ogni plugin acceso (ne esegue il codice): `--plugin NOME` limita il rapporto a uno e `--json` aggiunge la chiave `plugin`; esce 1 se un plugin ha un errore.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
       "stability": "stable",
       "stdlib_only": true,
@@ -10642,7 +11233,7 @@
       ],
       "args": [
         {
-          "name": "prep|post|session|recap|handout|maps|hype|dossier|skills|doctor|volume|corredo|bestiario|prosa|regole|asset|ambiente|booklet|prompts|gruppo|sistemi",
+          "name": "prep|post|session|recap|handout|maps|hype|dossier|skills|doctor|volume|corredo|bestiario|prosa|regole|asset|ambiente|booklet|prompts|gruppo|sistemi|mappa-dipinta|regola|registro|api|plugin|integrazioni",
           "type": "subcommand",
           "required": true,
           "default": null,
@@ -10667,10 +11258,16 @@
             "booklet",
             "prompts",
             "gruppo",
-            "sistemi"
+            "sistemi",
+            "mappa-dipinta",
+            "regola",
+            "registro",
+            "api",
+            "plugin",
+            "integrazioni"
           ],
           "repeatable": false,
-          "desc": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check."
+          "desc": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check. «regola» consulta in sola lettura le regole nei dati dei sistemi (R-297) e passa dall'esecutore di R-235 allo strumento regola_consulta."
         }
       ],
       "inputs": [
@@ -10692,7 +11289,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "errore del sottocomando",
+        "1": "errore del sottocomando; per doctor, almeno un avviso (con --ci non fallisce) o un errore di un plugin (R-313)",
         "2": "errore uso"
       },
       "determinism": {
@@ -11130,6 +11727,13 @@
           "required": false,
           "default": false,
           "desc": "esce 1 se un bersaglio e' un archivio dichiarato"
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": 8,
+          "desc": "righe per elenco (norme, bersagli, rami); 0 = tutte. Gli archivi si nominano sempre e --check conta ogni bersaglio"
         }
       ],
       "inputs": [
@@ -11629,14 +12233,17 @@
         {
           "path": "skills/*/references/*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "required": true
         }
       ],
       "outputs": [
         {
           "path": "skills/*/references/*.md",
           "kind": "markdown",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -12630,6 +13237,83 @@
         "network": false
       },
       "idempotent": true
+    },
+    {
+      "id": "mcp_server_sdk",
+      "path": "scripts/mcp_server_sdk.py",
+      "invocation": "python3 scripts/mcp_server_sdk.py --self-check",
+      "summary": "Lo stesso server MCP di mcp_server.py, costruito con l'SDK ufficiale `mcp` (R-305, canale testing, ADR-0099): stesso catalogo, stessa porta dmcore.esecutore, stesse difese. Gira accanto a quello a mano finche' le soglie del nodo R-305 non lo promuovono. Senza l'SDK esce 2.",
+      "use_case": "«L'SDK ufficiale dice le stesse cose del server a mano, e quanto costa?»",
+      "stdlib_only": false,
+      "external_deps": [
+        "mcp"
+      ],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--allow-write",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Abilita i tool che scrivono contenuto o fanno commit."
+        },
+        {
+          "name": "--self-check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Costruisce il server, conta i tool e esce."
+        },
+        {
+          "name": "--timeout",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Secondi massimi per chiamata."
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "stdin chiuso, uscita pulita (o --self-check senza guasti)",
+        "2": "SDK `mcp` non installato"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "il catalogo dipende solo dal manifest"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "stability": "beta",
+      "inputs": [],
+      "consumes_schema": null,
+      "produces_schema": null,
+      "idempotent": true,
+      "docs": [
+        "plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md"
+      ],
+      "tests": [
+        "scripts/tests/test_mcp_sdk.py"
+      ]
     },
     {
       "id": "memoria",
@@ -14002,6 +14686,194 @@
       ]
     },
     {
+      "id": "misura_mcp_sdk",
+      "path": "scripts/misura_mcp_sdk.py",
+      "invocation": "python3 scripts/misura_mcp_sdk.py tutto --prove 5",
+      "summary": "Misura il server MCP con l'SDK contro quello a mano: parita' tool per tool, tempo di avvio, e il bundle (numero, peso e ruote compilate di `pip download` per una piattaforma). Esce 1 se non rispetta le soglie del nodo R-305.",
+      "use_case": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»",
+      "stdlib_only": true,
+      "external_deps": [],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "comando",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": [
+            "parita",
+            "avvio",
+            "bundle",
+            "tutto"
+          ],
+          "repeatable": false,
+          "desc": "parita, avvio, bundle o tutto."
+        },
+        {
+          "name": "--prove",
+          "type": "int",
+          "required": false,
+          "default": 5,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Prove di avvio (mediana)."
+        },
+        {
+          "name": "--piattaforma",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Piattaforma pip del bundle, es. manylinux2014_x86_64."
+        },
+        {
+          "name": "--python",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Versione di Python del bundle."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Una riga sola."
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "soglie rispettate",
+        "1": "almeno una soglia non rispettata (solo `tutto`)"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "tempi e scarico dipendono dalla macchina e dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "stability": "beta",
+      "inputs": [],
+      "consumes_schema": null,
+      "produces_schema": null,
+      "idempotent": true,
+      "docs": [
+        "plans/adr/ADR-0192-dove-esiste-uno-standard-maturo-si-adotta-e-il-nostro-resta-solo-se-la-misura-lo-boccia.md"
+      ],
+      "tests": [
+        "scripts/tests/test_mcp_sdk.py"
+      ]
+    },
+    {
+      "id": "misura_piattaforma",
+      "path": "scripts/misura_piattaforma.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/misura_piattaforma.py --check",
+      "summary": "Misura della piattaforma (P2): di un run di ci.yml dà secondi per job e passo, prove, rilievi di ruff e pacchetti fuori versione; con --check dice quante volte i workflow eseguono la suite e perché.",
+      "use_case": "«Perché la CI è diventata più lenta? Il passo pytest ha più prove o ogni prova costa di più?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "gh",
+        "git"
+      ],
+      "args": [
+        {
+          "name": "run_id",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il run di ci.yml da misurare (posizionale)"
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Quante volte gira la suite e perché; esce 1 su un doppione"
+        },
+        {
+          "name": "--da-file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il grezzo di un run già scaricato, al posto dell'API"
+        },
+        {
+          "name": "--confronta",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La misura precedente: divide il tempo fra prove e secondi per prova"
+        },
+        {
+          "name": "--repo",
+          "type": "str",
+          "required": false,
+          "default": "$GITHUB_REPOSITORY",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Repository owner/nome"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "--check: un doppione o nessuna esecuzione della suite",
+        "2": "errore d'uso",
+        "3": "l'API non risponde"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "sullo stesso run dà lo stesso JSON finché GitHub conserva il log; --check e --da-file non usano la rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_misura_piattaforma.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
       "id": "misura_sintassi",
       "path": "scripts/misura_sintassi.py",
       "category": "G-orchestration-governance",
@@ -14427,7 +15299,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/piano_ripresa.py --json",
-      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
+      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro (con --ordine, al più --limite N righe per elenco, default 10, 0 = tutte), --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -14450,6 +15322,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Esce 1 se il registro è rotto, 0 altrimenti."
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": 10,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Righe per elenco di --ordine e per tipo di deviazione di --rientro; 0 = tutte, negativo esce 2."
         },
         {
           "name": "--github",
@@ -15006,7 +15887,9 @@
         {
           "path": "plans/letture-a-freddo.json",
           "kind": "json",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -15035,6 +15918,143 @@
         "plans/PIANO-AGENT-SKILLS-ESTERNE.md",
         "plans/PIANO-LETTORE-E-PLAYTESTER.md"
       ]
+    },
+    {
+      "id": "regola_consulta",
+      "path": "scripts/regola_consulta.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/regola_consulta.py [CAPACITA [CHIAVE]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]",
+      "summary": "Consulta in sola lettura le regole che i plugin di sistema hanno nei dati (R-297): condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli. Senza argomenti elenca le dodici capacità e i sistemi che le hanno; con la capacità elenca i nomi; con la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco; se ambiguo elenca i candidati). Dove il sistema non ha la capacità dice «non supportata» col motivo del plugin ed esce 3. Legge con dmcore.sistemi.dati, non scrive nulla. Dal DM: `python3 scripts/dm.py regola ...`, che passa dall'esecutore di R-235.",
+      "use_case": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "capacita",
+          "type": "choice",
+          "required": false,
+          "default": null,
+          "choices": [
+            "condizioni",
+            "trappole",
+            "veleni-malattie",
+            "ambienti",
+            "archetipi",
+            "tratti",
+            "domini",
+            "epico",
+            "mitico",
+            "tabelle-gioco",
+            "abilita-usi",
+            "png-livelli"
+          ],
+          "repeatable": false,
+          "desc": "La capacità da consultare (senza: l'elenco delle capacità e dei sistemi che le hanno)."
+        },
+        {
+          "name": "chiave",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il nome da cercare, senza maiuscole; parziale se univoco. Senza: l'elenco delle voci."
+        },
+        {
+          "name": "--sistema",
+          "type": "choice",
+          "required": false,
+          "default": null,
+          "choices": [
+            "dnd35",
+            "dnd5e",
+            "pf1e",
+            "pf2e"
+          ],
+          "repeatable": false,
+          "desc": "Il sistema di gioco (predefinito: quello di sistemi.toml)."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita JSON."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "sistemi/*/sistema.toml",
+          "kind": "text",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "sistemi/*/dati/*.toml",
+          "kind": "text",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "la chiave non trova voci, o ne trova più d'una (e le elenca)",
+        "2": "uso: capacità o sistema sconosciuti",
+        "3": "la capacità non è supportata in quel sistema (col motivo del plugin)"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Solo dati TOML e ordine dei dati."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/regola_consulta.py condizioni blinded",
+      "tests": [
+        "scripts/tests/test_regola_consulta.py",
+        "scripts/tests/test_regola_manifest.py",
+        "scripts/tests/test_regola_rimandi.py"
+      ],
+      "docs": [
+        "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+        "plans/adr/ADR-0111-il-sistema-di-gioco-e-un-plugin-di-dati.md"
+      ],
+      "sistema": {
+        "capacita": [
+          "creature.png_livelli",
+          "regole.abilita_usi",
+          "regole.ambienti",
+          "regole.archetipi",
+          "regole.condizioni",
+          "regole.domini",
+          "regole.epico",
+          "regole.mitico",
+          "regole.tabelle_gioco",
+          "regole.trappole",
+          "regole.tratti",
+          "regole.veleni_malattie"
+        ]
+      }
     },
     {
       "id": "regole-claude",
@@ -16399,7 +17419,7 @@
       "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json. Con --ci dice quali verificatori non girano in CI né nel registro delle misure.",
       "use_case": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»",
       "stability": "stable",
-      "stdlib_only": true,
+      "stdlib_only": false,
       "external_bins": [],
       "args": [
         {
@@ -16503,6 +17523,9 @@
       ],
       "docs": [
         "docs/reference/TOOL-AUTHORING-STANDARD.md"
+      ],
+      "external_deps": [
+        "jsonschema"
       ]
     },
     {
@@ -16542,7 +17565,7 @@
           "default": false,
           "choices": null,
           "repeatable": false,
-          "desc": "Rapporto machine-readable invece del testo."
+          "desc": "Rapporto machine-readable invece del testo. Con --sorgenti conta i documenti in docs_totali e li elenca solo con --verbose."
         },
         {
           "name": "--prossimo-adr",
@@ -17433,6 +18456,7 @@
           "creature.talenti",
           "fonti.regole",
           "formule.regole",
+          "regole.ambienti",
           "statblocco.campi"
         ]
       },
@@ -17843,7 +18867,9 @@
         {
           "path": "plans/scrittura/voti.json",
           "kind": "json",
-          "schema": null
+          "schema": null,
+          "overwrites": false,
+          "generated_header": false
         }
       ],
       "exit_codes": {
@@ -18225,6 +19251,50 @@
       ]
     },
     {
+      "id": "api_rotte",
+      "path": "scripts/api_rotte.py",
+      "category": "lib",
+      "language": "library",
+      "invocation": "python3 scripts/dm.py api",
+      "summary": "Il server dell'API REST locale (R-237, ADR-0181 §3): http.server a libreria standard su 127.0.0.1, con token, in sola lettura per difetto, sopra l'esecutore di dmcore. Non è un CLI: si avvia con `dm.py api`; il contratto è docs/tools/openapi.json, generato dal registro.",
+      "use_case": "«Come chiamo gli strumenti del motore da un'interfaccia o da Foundry, senza passare dal server MCP?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [],
+      "inputs": [
+        {
+          "path": "scripts/tools.manifest.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {},
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "il contratto dipende solo dal registro"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "apre una porta su 127.0.0.1 finché è in esecuzione; i tool che scrivono partono solo con --allow-write"
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_api.py"
+      ],
+      "docs": [
+        "docs/reference/RIFERIMENTO-API-LOCALE.md"
+      ]
+    },
+    {
       "id": "binari",
       "path": "scripts/binari.py",
       "category": "lib",
@@ -18409,6 +19479,63 @@
       ],
       "docs": [
         "plans/adr/ADR-0154-l-instradamento-degli-agenti-si-misura-su-messaggi-veri.md"
+      ]
+    },
+    {
+      "id": "mappa_dipinta_passi",
+      "path": "scripts/mappa_dipinta_passi.py",
+      "category": "lib",
+      "language": "python",
+      "invocation": "python3 scripts/mappa_dipinta_passi.py",
+      "summary": "I passi sulla CPU della pipeline ibrida delle mappe dipinte come funzioni su array e parametri (ritaglio e Canny, trasferimento del colore, unione dei muri, CLAHE e nitidezza, strati, misure contro gli AP, gate sugli oggetti, muri e pavimento), pensati per provarsi su pitture sintetiche; le librerie (OpenCV, numpy, Pillow, scikit-image) si importano dentro le funzioni e `LibreriaMancante` dice cosa installare. Lo usa mappa_dipinta.py.",
+      "use_case": "«Posso avere un passo della pipeline dipinta come funzione, senza file né riga di comando?»",
+      "stability": "library",
+      "stdlib_only": false,
+      "external_bins": [],
+      "external_deps": [
+        "opencv-python-headless",
+        "Pillow",
+        "scikit-image"
+      ],
+      "optional_deps": [
+        "opencv-python-headless",
+        "Pillow",
+        "scikit-image"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "funzioni pure su array"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_mappa_dipinta.py"
+      ],
+      "docs": [
+        "docs/how-to/GUIDA-MAPPA-DIPINTA.md",
+        "skills/rumblingstone-mapmaking/references/hero-map-comfyui.md"
       ]
     },
     {

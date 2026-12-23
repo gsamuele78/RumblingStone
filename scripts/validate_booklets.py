@@ -55,6 +55,7 @@ ESPORTATORE = ROOT / "scripts" / "export_booklet_typst.py"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import typst_motore  # noqa: E402  (ADR-0116)
+from dmcore.testo import difetti_blocchi  # noqa: E402
 
 # Chi consuma cosa. La fonte di verità è lo schema (campo `description`), qui
 # c'è la lettura operativa: se una chiave non compare in nessuna delle due, è
@@ -171,6 +172,22 @@ def _schemi_ascii_stampati(master: Path, nome: str) -> list[str]:
     return errori
 
 
+def _blocchi_chiusi(man: dict, base: Path, rel) -> list[str]:
+    """Ogni sorgente del volume ha i blocchi `storico`/`consegna`/`apparato`
+    chiusi senza ambiguità, e i suoi titoli arrivano in stampa (R-352)."""
+    nomi = [man.get("intro_md")]
+    for cap in man.get("chapters", []):
+        if isinstance(cap, dict):
+            nomi += [cap.get(k) for k in ("file", "apertura", "chiusura")]
+    errori = []
+    for nome in dict.fromkeys(n for n in nomi if n):
+        f = (base / nome).resolve()
+        if f.is_file():
+            errori += [f"{rel}: {nome}:{n}: {d}"
+                       for n, d in difetti_blocchi(f.read_text(encoding="utf-8"))]
+    return errori
+
+
 def _hb_allineato(mp: Path, rel) -> list[str]:
     """Il .hb.md committato è quello che il manifest produce oggi. Si rifà
     con l'HTML (ADR-0003), ma nessuno lo controllava: il 2026-10-30 tre volumi
@@ -229,6 +246,7 @@ def controlla_manifest(mp: Path, schema: dict) -> tuple[list[str], list[str]]:
         errori.extend(f"{rel}: {e}" for e in _griglie_stampate(f, cap["file"]))
         errori.extend(f"{rel}: {e}" for e in _schemi_ascii_stampati(f, cap["file"]))
 
+    errori += _blocchi_chiusi(man, base, rel)
     errori += _hb_allineato(mp, rel)
 
     inattive_stampa = sorted(set(man) & SOLO_HTML)

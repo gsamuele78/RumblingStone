@@ -31,8 +31,8 @@ Il registro è un **DAG a due livelli** (ADR-0161, regola 8). Ogni punto ha
 `Dip:` sono gli archi fra punti: possono attraversare i rami, mai chiudersi in
 un ciclo. Un punto `x` vale solo con `Visto: #PR o SHA · data · chi` (la prova).
 Lo stato di una ondata si calcola dai figli; non si scrive. Un thread entra nel
-piano col campo `Thread:` di un punto: `--thread FILE.json` (elenco dei titoli
-dei thread) rifiuta i thread non agganciati; `--thread-fonti FILE.json` (con `--check`: uscita della
+piano col campo `Thread:` di un punto: `--thread FILE` (il `thread.tsv` di R-140,
+o un elenco JSON dei titoli) rifiuta i thread non agganciati; `--thread-fonti FILE.json` (con `--check`: uscita della
 sveglia o {titolo: fonte}) conta come agganciato un thread col nodo nel corpo di una PR aperta o nella coda.
 
     python3 scripts/piano_ripresa.py --mermaid      # il grafo, da incollare nella documentazione
@@ -109,8 +109,8 @@ Il seguito di R-139 (tre pezzi; solo l'hook, e solo in modalità «soglia», scr
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
-`--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile
-o che non sia una lista di stringhe esce 2.
+`--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile,
+un TSV senza righe di dati o un JSON che non sia una lista di stringhe esce 2.
 
 Exit: 0 registro integro (anche con punti aperti: è una misura) · 1 registro
 rotto sotto `--check` · 2 errore d'uso (file mancante, o `--colloca-modo completo` senza librerie e modelli). Stdlib;
@@ -138,6 +138,8 @@ import sys
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore import gh as ghapi  # noqa: E402
 PIANO = Path("plans") / "PIANO-RIPRESA-ORCHESTRATA.md"
 LAVORO = Path("plans") / "lavoro-in-corso.json"
 WIP = 1
@@ -336,6 +338,30 @@ def thread_non_agganciati(titoli: list[str], punti: list[dict], fonti: dict[str,
     return [t for t in titoli if t.lower() not in agganciati and t.lower() not in dichiarati]
 
 
+STATI_THREAD_CHIUSI = {"done", "resolved", "risolto", "chiuso"}
+
+
+def leggi_thread(testo, nome=""):
+    """I titoli dei thread aperti: da un `.tsv` (titolo, stato, ultimo movimento), altrimenti da un elenco JSON.
+
+    Nel TSV l'intestazione è facoltativa e le righe con uno stato chiuso si
+    scartano, perché R-140 chiede un nodo per ogni thread *aperto*. Un TSV senza
+    righe di dati, o con una riga senza stato, alza ValueError: un export
+    troncato non deve sembrare «nessun thread senza nodo».
+    """
+    if not str(nome).endswith(".tsv"):
+        return json.loads(testo)
+    righe = [[c.strip() for c in r.split("\t")] for r in testo.removeprefix("\ufeff").splitlines() if r.strip()]
+    if righe and [c.lower() for c in righe[0][:2]] == ["titolo", "stato"]:
+        righe = righe[1:]
+    if not righe:
+        raise ValueError("il TSV non ha righe di dati")
+    for r in righe:
+        if len(r) < 2 or not r[0] or not r[1]:
+            raise ValueError(f"riga TSV senza titolo o stato: {' '.join(r)[:80]!r}")
+    return [r[0] for r in righe if r[1].lower() not in STATI_THREAD_CHIUSI]
+
+
 def fonti_thread(dati) -> dict[str, str] | None:
     """Da `--thread-fonti`: o {titolo: fonte} o l'uscita JSON della sveglia (`fermi` con `nodi` e `fonte_nodo`).
     Un thread senza nodi non entra. None se la forma non si riconosce."""
@@ -482,7 +508,37 @@ def con_pr_entrata(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None)
     return out
 
 
-def sequenza(punti: list[dict], entrati: dict[str, str] | None = None) -> list[str]:
+LIMITE = 10  # righe per elenco di --ordine e --rientro; 0 = tutte (R-117, quarto lotto)
+
+
+def taglia(righe: list[str], limite: int, prefisso: str = "  ", tieni=None) -> list[str]:
+    """Le prime `limite` righe e, se ne restano, una riga che dice quante e come vederle (0 = tutte).
+
+    `tieni` riconosce la riga che chi legge cerca: la prima che lo soddisfa resta anche oltre il tetto."""
+    if not limite or len(righe) <= limite:
+        return righe
+    mostrate = righe[:limite]
+    if tieni and not any(map(tieni, mostrate)):
+        mostrate += [r for r in righe[limite:] if tieni(r)][:1]
+    resto = len(righe) - len(mostrate)
+    return mostrate + ([f"{prefisso}… e altri {resto} (`--limite 0` per tutti)"] if resto else [])
+
+
+TIPI_RIENTRO = ("ha una PR entrata senza", "non ha un nodo. Aggiungi sotto", "non ha un nodo. Aggiungi «Thread",
+                "è [x] senza prova", "attende Jfs e non ha una card", "è aperto da", "è [~] ma nessun thread")
+
+
+def taglia_rientri(righe: list[str], limite: int) -> list[str]:
+    """Il tetto vale per ogni tipo di deviazione: 91 proposte di Visto non devono nascondere un thread senza nodo."""
+    if not limite:
+        return righe
+    gruppi: dict[int, list[str]] = {}
+    for r in righe:
+        gruppi.setdefault(next((i for i, t in enumerate(TIPI_RIENTRO) if t in r), len(TIPI_RIENTRO)), []).append(r)
+    return [x for g in gruppi.values() for x in taglia(g, limite, "")]
+
+
+def sequenza(punti: list[dict], entrati: dict[str, str] | None = None, limite: int = 0) -> list[str]:
     """La sequenza concordata: ogni punto non chiuso con `Ordine:`, in ordine, e che cosa lo ferma."""
     per_id = {p["id"]: p for p in punti}
     righe = []
@@ -495,10 +551,12 @@ def sequenza(punti: list[dict], entrati: dict[str, str] | None = None) -> list[s
             if not aperte and p["id"] in (entrati or {}):
                 esito = "pronto, ma ha già una PR su main: serve il Visto (--rientro)"
         righe.append(f"  {p['campi']['Ordine'].strip():>3}. {p['id']} {p['titolo'][:60]} · {esito}")
-    return ["Sequenza concordata (campo Ordine; il primo pronto è il prossimo):"] + (righe or ["  nessun punto con Ordine"])
+    # il primo pronto è il prossimo: resta visibile anche oltre il tetto. «pronto, ma ha già una PR» non lo è
+    mostrate = taglia(righe, limite, tieni=lambda r: r.endswith("· pronto"))
+    return ["Sequenza concordata (campo Ordine; il primo pronto è il prossimo):"] + (mostrate or ["  nessun punto con Ordine"])
 
 
-def ordine(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None = None) -> list[str]:
+def ordine(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None = None, limite: int = 0) -> list[str]:
     """Ordine di ripresa: i punti non chiusi i cui Dip sono tutti [x], per ondata e numero; poi i fermi con la loro card."""
     righe = []
     entrati = con_pr_entrata(punti, lavoro)
@@ -513,9 +571,10 @@ def ordine(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None = None) 
     in_sospeso = [p["id"] for p in non_pronti if any(d in sospesi for d in dipendenze(p))]
     bloccati = [p["id"] for p in non_pronti if p["id"] not in in_sospeso]
     # un nodo in sospeso (attende una scelta) ferma solo ciò che ne dipende: i rami indipendenti proseguono (regola 17)
-    return ["Pronti a partire (uno alla volta, WIP 1), indipendenti dai nodi in sospeso:"] + [f"  {r}" for r in righe] + \
-           sequenza(punti, entrati) + \
-           ["Attendono Jfs (non bloccano gli altri rami):"] + [f"  {r}" for r in attesa] + \
+    return ["Pronti a partire (uno alla volta, WIP 1), indipendenti dai nodi in sospeso:"] + \
+           taglia([f"  {r}" for r in righe], limite, tieni=lambda r: not r.endswith("serve il Visto")) + \
+           sequenza(punti, entrati, limite) + \
+           ["Attendono Jfs (non bloccano gli altri rami):"] + taglia([f"  {r}" for r in attesa], limite) + \
            [f"Fermi solo per un nodo in sospeso: {len(in_sospeso)}", f"Bloccati da una dipendenza aperta: {len(bloccati)}"]
 
 
@@ -760,18 +819,11 @@ def pr_citate(testo: str) -> set[int]:
 def deriva(testo: str, github: bool) -> dict:
     citate = pr_citate(testo)
     if github:
-        gh = shutil.which("gh")
-        if not gh:
-            return {"fonte": "gh", "misurata": False, "motivo": "gh assente"}
         try:
-            r = subprocess.run(
-                [gh, "api", "repos/{owner}/{repo}/pulls?state=open&per_page=100", "--jq", ".[].number"],
-                capture_output=True, text=True, timeout=60, cwd=RADICE)
-        except (OSError, subprocess.TimeoutExpired) as e:
-            return {"fonte": "gh", "misurata": False, "motivo": str(e)}
-        if r.returncode != 0:
-            return {"fonte": "gh", "misurata": False, "motivo": r.stderr.strip()[:200]}
-        aperte = {int(x) for x in r.stdout.split()}
+            pagine = ghapi.api("repos/{owner}/{repo}/pulls?state=open&per_page=100", paginate=True, cwd=RADICE)
+            aperte = {int(p["number"]) for p in pagine}
+        except ghapi.GhError as e:
+            return {"fonte": "gh", "misurata": False, "motivo": str(e)[:200]}
         fonte = "gh"
     else:
         f = RADICE / LAVORO
@@ -2461,7 +2513,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--corse", type=int, default=None, help="corse verdi su main, per la promozione a stable")
     ap.add_argument("--blocchi", default="", help="nodi con un 🔴, un bug o una misura peggiore, separati da virgola")
     ap.add_argument("--rientro", action="store_true", help="elenca le deviazioni e come riportarle nel piano")
-    ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
+    ap.add_argument("--limite", type=int, default=LIMITE, metavar="N",
+                    help=f"righe per elenco di --ordine e per tipo di deviazione di --rientro (default {LIMITE}, 0 = tutte)")
+    ap.add_argument("--thread", default=None, help="thread.tsv del piano (titolo, stato, ultimo movimento; le righe chiuse si scartano) o JSON con i titoli dei thread aperti")
     ap.add_argument("--colloca", default=None, metavar="TESTO",
                     help="dove entra una richiesta nuova: ondata, tipo, fiducia (modo base o completo, soglia misurata; R-139). Esce 0 sopra la soglia, 3 sotto")
     ap.add_argument("--colloca-card", action="store_true",
@@ -2492,6 +2546,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--oggi", default=None, help="AAAA-MM-GG, per misure ripetibili")
     ap.add_argument("--radice", default=None, help="radice del repo (per i test)")
     a = ap.parse_args(argv)
+    if a.limite < 0:
+        ap.error("--limite vuole un numero da 0 in su (0 = tutte)")
     if a.hook:
         return esegui_hook(sys.stdin.read(), Path.cwd())
     global RADICE
@@ -2521,12 +2577,12 @@ def main(argv: list[str] | None = None) -> int:
     titoli = None
     if a.thread:
         try:
-            titoli = json.loads(Path(a.thread).read_text(encoding="utf-8"))
+            titoli = leggi_thread(Path(a.thread).read_text(encoding="utf-8"), a.thread)
         except (OSError, ValueError) as e:
             print(f"piano_ripresa: --thread illeggibile: {e}", file=sys.stderr)
             return 2
         if not isinstance(titoli, list) or not all(isinstance(t, str) for t in titoli):
-            print("piano_ripresa: --thread vuole un elenco JSON di titoli (stringhe)", file=sys.stderr)
+            print("piano_ripresa: --thread vuole un elenco JSON di titoli (stringhe) o il thread.tsv del piano", file=sys.stderr)
             return 2
         fonti = None
         if a.thread_fonti:
@@ -2716,12 +2772,12 @@ def main(argv: list[str] | None = None) -> int:
         return paralleli(punti, a.paralleli, RADICE, a.json)
     if a.ordine:
         lav = lavoro_in_git()
-        print("\n".join(ordine(punti, lav if isinstance(lav, dict) else None)))
+        print("\n".join(ordine(punti, lav if isinstance(lav, dict) else None, a.limite)))
         return 1 if (a.check and errori) else 0
     if a.rientro:
         lav = lavoro_in_git()
         r = rientri(punti, oggi, deriva(testo, a.github), titoli, lav if isinstance(lav, dict) else None)
-        print("\n".join(f"- {x}" for x in r) if r else "Nessuna deviazione: ogni lavoro ha il suo nodo.")
+        print("\n".join(taglia_rientri([f"- {x}" for x in r], a.limite)) if r else "Nessuna deviazione: ogni lavoro ha il suo nodo.")
         return 1 if a.check and errori else 0
     if a.milestone:
         stati = None

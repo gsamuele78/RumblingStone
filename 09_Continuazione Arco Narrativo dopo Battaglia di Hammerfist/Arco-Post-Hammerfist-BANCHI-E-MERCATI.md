@@ -298,7 +298,7 @@ Torneo finisce dopodomani, e dopodomani non ne ho più.»*
 | Anello della caduta morbida | 2.200 mo | 1 | |
 | Periapto della saggezza +2 · Guanti della destrezza +2 | 4.000 mo | 1 · 1 | |
 | Stivali del passo e del balzo | 5.500 mo | 1 | appena sotto il valore base della fiera: dal Giorno 33 non c'è più |
-| Amuleto dei pugni possenti +1 | 6.000 mo | 0 | sopra il valore base: ce l'ha la Rete Nera, più sotto |
+| Amuleto dei pugni potenti +1 | 6.000 mo | 0 | sopra il valore base: ce l'ha la Rete Nera, più sotto |
 | Cintura del monaco | 13.000 mo | 1 | **non si vende**. È il premio del Torneo, accanto alla borsa del campione `[CANONE — DM 2026-10-07, D42]`: i premi oggi sono in `...DAUTH-CONSEGUENZE-ECHI-LUNGO-PERIODO.md`, e la cintura lì non c'è |
 
 **Identificare.** La speziala identifica le pozioni: Sapienza Magica +15 e
@@ -341,7 +341,7 @@ fluviale (Raccogliere Informazioni **CD 20**) o lasciandosi trovare.
 
 | Cosa | Prezzo | Quante | Nota per il DM |
 |---|---:|---:|---|
-| Amuleto dei pugni possenti +1 | 7.200 mo | 1 | il prezzo SRD più un quinto, il ricarico della Rete |
+| Amuleto dei pugni potenti +1 | 7.200 mo | 1 | il prezzo SRD più un quinto, il ricarico della Rete |
 | Pietra ioun, fuso trasparente | 4.800 mo | 1 | |
 | Pietra ioun, rosa polverosa | 6.000 mo | 1 | |
 | Pietra ioun, azzurro pallido · incandescente blu | 9.600 mo | 1 · 1 | Forza +2 · Saggezza +2 |
@@ -751,7 +751,7 @@ bacchette e le pergamene fino al 4° livello ci sono sempre.
 | Ascia da guerra nanica +3 | 18.330 mo | il Bastione |
 | Corazza di piastre completa +4 | 17.650 mo | il Bastione |
 | Cintura della forza del gigante +6 | 36.000 mo | il Bastione |
-| Amuleto dei pugni possenti +2 | 24.000 mo | all'asta della Piuma d'Oro, il secondo giorno |
+| Amuleto dei pugni potenti +2 | 24.000 mo | all'asta della Piuma d'Oro, il secondo giorno |
 | Anello della libertà di movimento | 40.000 mo | le Guglie |
 | Anello di protezione +3 | 18.000 mo | la Piuma d'Oro |
 | Mantello di resistenza +4 | 16.000 mo | la Piuma d'Oro |
