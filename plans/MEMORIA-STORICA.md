@@ -7129,7 +7129,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0578 · 2026-12-23 · R-355: titoli ed elenchi nei riquadri
 
 - **Data:** 2026-12-23
-- **PR:** da assegnare
+- **PR:** —
 - **ADR:** ADR-0105
 - **Nodo:** R-355
 - **Temi:** r-355 citazioni titoli elenchi cancelletti export_booklet_typst riquadro
