@@ -57,6 +57,10 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 - `verifica_scheda.py` legge il cambio di taglia di un passo in su dalla creatura base (R-319): l'armatura naturale attesa è quella della base più l'incremento della taglia (Medium→Large +2, Large→Huge +3, Huge→Gargantuan +4, Gargantuan→Colossal +5, come in Improving Monsters dell'SRD), e il dado dell'attacco naturale della base si scala di conseguenza. Prima una fonte che scriveva «avanzato» saltava il controllo. Su 129 schede le violazioni restano 0 e i non verificabili scendono da 87 a 86 (il dado dello schianto della guardia Myconid). Due passi o più e un passo in giù restano non verificabili.
 - I booklet escono con un corpo più grande: 10,8 pt invece di 10,2 (A5 a 9,6 pt), e il riquadro read-aloud è in tondo invece che in corsivo, ancora a 10 pt (R-169, ADR-0187, #658). Lo ha scelto Jfs sul fascicolo cieco 3: su 22 coppie la variante più leggibile vince 16 a 4, con 2 pari. Sui 23 manifest le pagine passano da 1.355 a 1.430 (+5,5%), le righe fuori margine restano 181 e le pagine corte vanno da 5 a 6. La soglia dei riquadri lunghi nel tema scende da 0,33 a 0,25, perché col corpo nuovo il volume d'arco non convergeva. Chi stampa vecchi manifest trova più pagine. Resta aperta la guardia su `text.costs` (vedove e orfane).
 
+### Corretto
+
+- Un blocco `storico`, `consegna` o `apparato` chiuso male non taglia più il booklet fino alla chiusura successiva: la stampa e `validate_booklets` si fermano con file e riga (R-352). Le due forme ammesse stanno nella guida ai booklet, §4-bis.
+
 ## [1.1.2] - 2026-12-06
 
 Correzione di un controllo di distribuzione. Il guardiano di distribuzione avrebbe fermato la 1.1.1 verso EarlRagnar78/Rumblingstone: quattro indirizzi e-mail di prova scritti per intero nei test e in un'ADR risultano ai suoi controlli dati personali (misura sull'albero del tag). La 1.1.2 porta i 3 commit di `main` dopo il tag `v1.1.1` (`git rev-list --count v1.1.1..origin/main` al 2026-12-06, testa 4f0b0998) più questa correzione.
