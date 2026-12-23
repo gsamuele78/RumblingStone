@@ -656,8 +656,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] il tag v1.1.0 è su origin · `git ls-remote --tags origin refs/tags/v1.1.0 | grep -q .`
     - [x] la release v1.1.0 è pubblicata su GitHub · `test "$(gh api repos/gsamuele78/RumblingStone/releases/tags/v1.1.0 --jq .tag_name)" = v1.1.0`
 
-- [ ] **R-184** Ogni nodo dichiara la sua milestone, e la milestone si calcola dai nodi (ADR-0177)
-  - Padre: D · Canale: unstable · Resp: coordinatore con `autore-documenti` · Dip: — · Dal: 2026-12-09 · Fonte: card di Jfs del 9/12 (opzione D, thread «Legare le milestone al piano master»), PROPOSTA-MILESTONE-E-PIANO · Budget: 30 · Milestone: continuo
+- [x] **R-184** Ogni nodo dichiara la sua milestone, e la milestone si calcola dai nodi (ADR-0177)
+  - Padre: D · Canale: unstable · Resp: coordinatore con `autore-documenti` · Dip: — · Dal: 2026-12-09 · Fonte: card di Jfs del 9/12 (opzione D, thread «Legare le milestone al piano master»), PROPOSTA-MILESTONE-E-PIANO · Budget: 30 · Milestone: continuo · Visto: #971 · 4adf5c2c · 2026-12-20 · azione piano
   - Chiusura: il campo `Milestone:` (una versione del registro, `continuo` o `da-collocare`) è su tutti i nodi; `milestone.json` ha il criterio `piano` `nodi-fatti` per v1.2.0..v1.5.0; `piano_ripresa.py --check` boccia un nodo aperto senza campo, un valore fuori dal registro e un nodo del ramo campagna su un rilascio; `--milestone [--stati FILE]` dà avanzamento e prontezza per milestone, separati, e le eccezioni (aperti su una milestone rilasciata, da collocare). Scelte di Jfs del 9/12: ondata H in v1.5.0, C e F continuo, G e I continuo (la consigliata, finché la card non ha risposta). Resta fuori, per R-105 e per «Far avanzare il piano in automatico»: il cruscotto del README e il giro della sveglia che legge `--milestone`. Dal 20/12 (ADR-0190, che supera il punto 5 di ADR-0177 solo per le PR, Jfs 20/12): ogni PR ha una milestone di GitHub, messa da `scripts/milestone_pr.py` (unita prima del 23/10 `v1.0.0`, fino al 5/12 `v1.1.0`, dopo la milestone del suo nodo; senza una versione dal nodo, la versione che la contiene scelta dal contenuto) e dal workflow `milestone-pr.yml` per le PR nuove; l'avanzamento del piano sta nella descrizione di ogni milestone (`--descrizioni`, in `milestone.yml`).
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e `python3 -m pytest -q scripts/tests/test_piano_ripresa.py scripts/tests/test_milestone_pronte.py scripts/tests/test_milestone_pr.py` passa; `python3 scripts/piano_ripresa.py --milestone --stati <uscita di milestone_pronte.py --json>` elenca R-031 e R-036 come aperti su v1.1.0, già rilasciata.
   - Criteri:
@@ -678,8 +678,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] i sette nodi figli sono nel piano · `test "$(grep -c '^- \[.\] \*\*R-23[5-9]\*\*\|^- \[.\] \*\*R-24[01]\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md)" = 7`
     - [x] il piano del ciclo cita ADR-0181 · `grep -q "superata" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md && grep -q "ADR-0181" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md`
 
-- [ ] **R-235** La porta del motore: l'esecutore del manifest esce dal server MCP e la busta JSON ha una versione
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0181 §1, §8; bozza di ADR-0068 nel §7 di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-235** La porta del motore: l'esecutore del manifest esce dal server MCP e la busta JSON ha una versione
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0181 §1, §8; bozza di ADR-0068 nel §7 di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #999 · db903c4d · 2026-12-23 · claude
   - Chiusura: `dmcore/esecutore.py` applica le sei difese S-1..S-6 e restituisce una busta JSON con versione; `mcp_server.py` lo usa e non ha più una sua copia; l'uscita dei 179 tool (o quanti il manifest ne conta allora) è identica a prima; `dm.py` ha `--json` su almeno `sistemi`, `doctor` e `bestiario` con stdout di soli dati; i codici di uscita sono nel manifest. Misura prima e dopo dichiarata nella PR. Parte dopo R-178, che tocca lo stesso `mcp_server.py`, e solo quando quel nodo ha davvero esposto `motore` nel server MCP (`grep -q motore scripts/mcp_server.py`). Prima del refactoring il thread salva la foto delle uscite dei tool in `scripts/tests/dati/uscite-tool-prima.json`: è la baseline del banco.
   - Misura: `python3 scripts/mcp_server.py --self-check` esce 0 e `python3 -m pytest -q scripts/tests/test_esecutore.py` passa con il banco prima/dopo.
   - Criteri:
@@ -700,8 +700,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] un modulo non in elenco o fuori dalle cartelle del repo non si carica · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k ostile`
     - [ ] disabilitare un plugin toglie i suoi comandi e riabilitarlo li rimette (provato col plugin d'esempio; ComfyUI e Homebrewery nel lotto dei piloti) · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k abilita`
 
-- [ ] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal registro e server a libreria standard
-  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal registro e server a libreria standard
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1035 · e002b250 · 2026-12-23 · claude
   - Chiusura: `dm.py api` serve su `127.0.0.1` con token, in sola lettura per difetto; il file OpenAPI 3.1 è generato dal registro e committato, e un cancello in CI boccia il disallineamento; un lavoro lungo risponde 202 con un identificativo e si interroga; un tool che scrive canone è rifiutato; il contratto sta in `docs/tools/openapi.json` (lo scrive `dm.py registro --emit-openapi`, R-315); le soglie di ADR-0181 (`wc -l` di `scripts/api_rotte.py` entro 400, lo script `scripts/tests/carico_api.py` a 20 richieste al secondo per 10 secondi con mediana sotto 200 ms, nessun caso vero che chieda WebSocket) sono misurate e riportate nella PR. Se una fallisce, il nodo propone Starlette con uvicorn con una card.
   - Misura: `python3 scripts/dm.py api --check` esce 0 e `python3 -m pytest -q scripts/tests/test_api.py` passa.
   - Criteri:
@@ -2467,6 +2467,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] la conversione ha i suoi test · `python3 -m pytest -q scripts/tests/test_titolo_nel_riquadro.py`
 
+- [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
+  - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
+  - Misura: `python3 scripts/misura_stampa.py --tutti --check`; sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0 (16 booklet), segnalibri con un simbolo 211 → 0, pagine 1436 → 1430, stacchi 604 di cui 36 col rombo e 568 con lo spazio.
+  - Limiti: spunte e sigle si controllano sul sorgente typst e non sul PDF, dove sono disegni; le righe tutte in monospazio o nelle legende SVG non entrano nel controllo delle icone; un simbolo citato per nome resta disegnato solo nella forma «marcati X».
+  - Criteri:
+    - [x] la conversione e il controllo hanno i loro test · `python3 -m pytest -q scripts/tests/test_simboli_stampa.py`
+    - [x] la prima pagina senza piè e il frontespizio senza fiorellino hanno i loro test · `python3 -m pytest -q scripts/tests/test_prima_pagina_stampa.py`
+    - [x] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [ ] Jfs rivede le prove prima e dopo · `non verificabile: la rilettura sta a Jfs`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude

@@ -7211,6 +7211,24 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** R-117 resta aperto. La classifica del 23/12 ha due script sopra i 50.000 caratteri non esaminati, `memoria` (106.759) e `tools_manifest` (80.761), in buona parte per chiamate in catena. `misura_contesto.py` attribuisce tutta la catena al primo script e gonfia quelli innocenti: correggerlo è lavoro a parte. In «Pronti a partire» un nodo già in corso senza PR può contare come riga da tenere (dedotto dal codice, oggi non succede).
 - **Solo qui:** i due lotti sono del 9/12 (#722 e #725) e la #725 li contiene entrambi. I 4.910 byte dichiarati allora per `fase1.py` nascondevano gli archivi.
 
+### MS-0584 · 2026-12-23 · R-348, i simboli dei booklet da stampa
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0199
+- **Nodo:** R-348
+- **Temi:** r-348 simboli emoji titoli spunte sigle rombo pergamena separatore stacco booklet stampa misura_stampa
+- **Origine:** commenti di Jfs sulle pagine del booklet di Terros e scelte sulle prove prima e dopo del 23/12.
+- **Testo:** nessun simbolo nei titoli; nel testo restano rombo, pergamena, cerchio triangolo quadrato, i simboli di mappa e i glifi di testo; spunte e sigle si tolgono quando precedono parole, una cella di soli simboli resta. L'elenco sta in `scripts/typst/simboli.json`; la conversione in `export_booklet_typst.py`, il controllo in `misura_stampa.py`. Lo standard di stampa intero sta in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`: scelta, file, controllo, buchi. Aperti: il fronte-retro non ha un ADR, ADR-0133 dice ancora «in prova», lo stacco e le pagine d'indice non hanno una misura sul PDF. Il numero 0199 non è prenotato su main.
+- **Decisioni di Jfs:** la versione «leggera» dei simboli; il separatore «A, rombo e due punti», solo dove non segue un titolo.
+- **INFERRED:** «esito» seguito dalla croce diventa «esito di fallimento»; una sigla citata con «marcati» resta disegnata; la croce cristiana e il punto interrogativo restano come segni di mappa.
+- **Correzioni dopo il composto (Jfs):** nella colonna che ha «inerte» la spunta si toglie senza «Attivo:»; nessun fiorellino, nemmeno sul frontespizio; la prima pagina non ha piè né numero. Tetti `pie_in_prima_pagina` e `fiorellini` a zero.
+- **Sigle di colonna e celle (scelta del DM, 23/12):** via S1-S4 dalla tabella «Sinergia» di Terros, restano i nomi; nessun capitolo le richiamava. La regola vale per le colonne di `sigle_di_colonna` (oggi solo «Sinergia»); le altre tabelle col doppione non sono state toccate. La prima colonna delle tabelle va a bandiera, perché nella cella stretta dei nomi la giustificazione apriva buchi; se la tabella scavalca lo decide la tabella giustificata. Misura sui 22 (base 1430 pagine): tutte le celle a bandiera 1445, con la soglia giustificata 1441, sola prima colonna 1430 (scelta), limiti di giustificazione 1429 senza togliere i buchi.
+- **Rilievi del revisore a freddo:** le sigle citate si calcolano sul volume e passano ai riquadri (prima un riquadro perdeva il 🌙 citato fuori); resta la spunta o la sigla senza parole davanti a sé, sola nel neretto, o in coppia con «o», «e» o «/»; «marcati» e «segnati» valgono a parola intera. I sorgenti dei 22 booklet non cambiano. Limite: un simbolo solo a metà frase usato come nome («chi ha 🛡️ passa») si toglie ancora; nei 22 booklet di oggi i casi sono zero (scansione del 23/12).
+- **Misura:** sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0, pagine 1436 → 1425, stacchi 36 col rombo e 568 con lo spazio; dopo le correzioni una pagina in meno nel booklet del DM del Drappo e nel fascicolo delle schede; con main unito, `misura_stampa --tutti --check` sotto i tetti.
+- **Questioni aperte:** la rilettura di Jfs sulle prove.
+- **Trovato nel repo:** `scripts/typst/simboli.json` · `scripts/export_booklet_typst.py` · `scripts/misura_stampa.py` · `scripts/tests/test_simboli_stampa.py`
+
 ### MS-0585 · 2026-12-23 · R-239: il motore di regole si sceglie dall'interfaccia
 
 - **Data:** 2026-12-23
