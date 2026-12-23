@@ -7147,7 +7147,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-332
 - **Temi:** r-332 r-288 r-299 mappe staccabili miniature booklet
 - **Origine:** Jfs il 22/12 alle 07:16 (cmsg_019sykApdKEBBe8D8NJyiFEGHuPSNuTDNPmZo8Fx8BweDU): sulla card P2 ha scelto la mini-mappa nella scena con le etichette d'area come negli AP, e come opzione, quando la struttura del volume è completa e di livello professionale, una selezione di mappe staccabili senza etichette per le miniature, come in Red Hand of Doom e negli AP di D&D 5. Il coordinatore ha detto sì al nodo.
-- **Testo:** nodo R-332, Milestone v1.6.0, dipende da R-299; tre criteri, tutti «non verificabile» finché non c'è la prima pagina staccabile.
+- **Testo:** nodo R-332, Milestone v1.6.0, dipende da R-299; tre criteri, tutti «non verificabile» finché non c'è la prima pagina staccabile. Ogni mappa, o la sola area dello scontro, va su uno o più fogli A4 affiancati; le pagine, destinate ai giocatori, non mostrano porte segrete, trappole (D9), nemici nascosti né segnalini dei nemici.
 - **Decisioni:** la selezione si sceglie con una misura (incontri a GS alto, mappe già dipinte con lo standard di R-299), non a vista. Le chiavi d'area restano sulle mappe del testo e dell'appendice; le pagine staccabili non ne portano. Questa PR scrive solo il nodo.
 - **Verifica:** `piano_ripresa.py --check`, `memoria.py --check` e `memoria_storica.py --check` passano.
 - **Questioni aperte:** la scala (25 mm contro il quadretto da 1,5 m) si fissa con la prima pagina; le mappe staccabili di RHoD si misurano solo in /mnt.
