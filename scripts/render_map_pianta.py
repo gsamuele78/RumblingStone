@@ -28,6 +28,7 @@ import random
 import re
 
 import render_map_svg as R
+import rosa_venti
 from dmcore import chiusure, legenda
 
 CELL = R.CELL
@@ -258,7 +259,9 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     lunghe = [] if stampa else [v for v in voci if _corto(v[1], int(car) - 4).endswith("…")]   # in stampa vanno già a capo
     voci = [v for v in voci if v not in lunghe]
     a_tutta_riga = [(v[0], _a_capo(v[1], car_riga)) for v in lunghe + ([quote_leg] if quote_leg else [])]
-    y_sb = oy + gh + 30
+    cr = rosa_venti.corpo(width, gh)
+    alta, bassa, _ = rosa_venti.bande(ann["north"], cr)
+    y_sb = oy + gh + 30 + bassa
     y_l = y_sb + 34
     h_luoghi = 0
     if righe_luoghi:
@@ -305,18 +308,22 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         # una mappa alta la pagina la stringerebbe in altezza (21 cm, 595 pt) e
         # le scritte tornerebbero sotto i 7 pt: allora si allarga il foglio
         # finché il rapporto è quello della pagina, con la mappa al centro
-        testa = 23 + (16.5 if sfalsa else 8.5) + 11 + 12
+        cr = rosa_venti.corpo(width, gh, R.CORPO_STAMPA_PT * u)
+        alta, bassa, _ = rosa_venti.bande(ann["north"], cr)
+        testa = 23 + (16.5 if sfalsa else 8.5) + 11 + 12 + (alta + bassa) / u
         if gh > (590 - testa) * u:
             width = round(R.LARGHEZZA_STAMPA_PT * gh / (590 - testa))
             ox = MARGIN + (width - 2 * MARGIN - gw) / 2
             u = width / R.LARGHEZZA_STAMPA_PT
             cz = R.CORPO_STAMPA_PT * u
         oy = round(23 * u + (16.5 if sfalsa else 8.5) * u)
-        y_sb = round(oy + gh + 11 * u)
+        cr = rosa_venti.corpo(width, gh, R.CORPO_STAMPA_PT * u)
+        alta, bassa, _ = rosa_venti.bande(ann["north"], cr)
+        y_sb = round(oy + gh + 11 * u) + bassa
         height = round(y_sb + 12 * u)
 
     o: list[str] = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{_n(width)}" height="{height}" '
-                    f'viewBox="0 0 {_n(width)} {height}" font-family="{R.FONT}">']
+                    f'viewBox="0 0 {_n(width)} {height}" font-family="{R.FONT}" data-griglia="{ox} {oy} {gw} {gh}">']
     defs = ["<defs>", R._stile_font()]
     defs.append(f'<clipPath id="pt-telaio"><rect x="{_n(ox)}" y="{oy}" width="{gw}" height="{gh}"/></clipPath>')
     defs.append('<filter id="pt-ombra" x="-10%" y="-10%" width="120%" height="120%">'
@@ -421,11 +428,13 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         corpo, comprimi = R._corpo_titolo(grid["title"], width - 2 * MARGIN, 21.0)
         spazio_t = width - 2 * MARGIN
     stretto = (f' textLength="{_n(spazio_t)}" lengthAdjust="spacingAndGlyphs"' if comprimi else "")
+    w(f'<g class="testata" transform="translate(0,{-alta})">')        # sopra la banda della rosa
     w(f'<text x="{MARGIN}" y="{_n(12 * u) if stampa else 34}" font-size="{_n(corpo)}" font-weight="bold" '
       f'fill="{C["inchiostro"]}"{stretto}>{R._esc(grid["title"])}</text>')
     lato = f"{nc * scala:g} × {nr * scala:g} m · quadretto di {scala:g} m · {nc}×{nr} quadretti"
     w(_testo(MARGIN, 21 * u if stampa else 54, lato.replace(".", ","), cz if stampa else 12,
              fill=C["sbiadito"], style="italic"))
+    w("</g>")
 
     # ---- pavimenti
     w(f'<rect x="{_n(ox)}" y="{oy}" width="{gw}" height="{gh}" fill="{C["piatto"]}"/>')
@@ -663,15 +672,6 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     for cx, cy, q in aloni:
         w(f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(CELL * min(3.0, max(1.2, q / 3)))}" fill="url(#pt-luce)"/>')
 
-    # la bussola sta nel primo angolo senza pedine, creature o richiami; se no in alto a destra
-    occupate = unita_celle | set(sotto_il_capo) | set(capi) | {m["coord"] for m in ann["marks"]}
-    angoli = [(e, s) for s in (False, True) for e in (True, False)]        # NE, NO, SE, SO
-    est, sud = next(((e, s) for e, s in angoli
-                     if not any((c_, rn_) in occupate
-                                for c_ in ((nc - 2, nc - 1) if e else (0, 1))
-                                for rn_ in ((row_nums[-2], row_nums[-1]) if s else (row_nums[0], row_nums[0] + 1)))),
-                    (True, False))
-    bx_n, by_n = ox + gw - 24 if est else ox + 24, oy + gh - 24 if sud else oy + 26
 
     # ---- zone, percorsi e luoghi numerati
     r0 = row_nums[0]
@@ -738,7 +738,6 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                                                 assorbite, ox, oy)
         for k in cammini:
             ostacoli += R._ostacoli_camminamento(k, ox, oy)
-        ostacoli.append(R.Ostacolo("simbolo", R.Box(bx_n - 20, by_n - 26, bx_n + 20, by_n + 20)))   # bussola
         frecce = []
         for rampa in R._scale(rows, row_nums, ann)[0]:
             if rampa["sale"]:
@@ -765,10 +764,6 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             w(_testo(ox - 4, oy + r * CELL + CELL / 2 + 0.36 * cz, f"{rn:02d}", cz, "end", C["sbiadito"]))
         else:
             w(_testo(ox - 7, oy + r * CELL + CELL / 2 + 3, f"{rn:02d}", 9, "end", C["sbiadito"]))
-    if stampa:
-        w(R._compass_svg(ox + gw - 26, oy + 34, 15, ann["north"], cz))
-    else:
-        w(R._compass_svg(bx_n, by_n, 15, ann["north"]))
     passo_m = next(v for v in (1.5, 3, 7.5, 15, 30, 75, 150) if v * 5 >= nc * scala / 4 or v == 150)
     seg = passo_m / scala * CELL
     n_seg = max(2, min(5, int(gw / seg)))
@@ -783,7 +778,9 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         w("</svg>")
         # niente filtri (render_map_svg, LARGHEZZA_STAMPA_PT)
         disegno = "\n".join(re.sub(r' filter="url\(#[\w-]+\)"', "", r) for r in o)
-        return R._fasce_ai_margini(disegno, ann, row_nums, oy, cz, ox, gw)
+        disegno = R._fasce_ai_margini(disegno, ann, row_nums, oy, cz, ox, gw)
+        return rosa_venti.allarga(disegno, ann["north"], cr, (ox, oy, gw, gh), round(23 * u),
+                                  C["inchiostro"], C["carta"])
 
     # ---- luoghi e legenda
     if righe_luoghi:
@@ -816,7 +813,10 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         yy += 19 + 13 * (len(righe) - 1)
     w("</svg>")
     disegno = "\n".join(o)
-    return R._fasce_ai_margini(disegno, ann, row_nums, oy, 14.0, ox, gw) if parte == "mappa" else disegno
+    if parte != "mappa":
+        return disegno
+    disegno = R._fasce_ai_margini(disegno, ann, row_nums, oy, 14.0, ox, gw)
+    return rosa_venti.allarga(disegno, ann["north"], cr, (ox, oy, gw, gh), 62, C["inchiostro"], C["carta"])
 
 
 def _scritta_zona(testo: str, ancora) -> "R.Etichetta":

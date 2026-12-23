@@ -11,6 +11,10 @@ Le direttive e i segni di R-346 valgono solo nelle mappe il cui blocco porta
 renderer e le loro SVG non cambiano. `RS_STILE_MAPPE=simboli` accende lo stile
 per tutte, solo per i fogli di confronto: non si usa per rigenerare il repo.
 
+Con lo stile acceso la mappa porta nel margine la rosa dei venti e «NORD»/«SUD»
+(da `@north`), e `--tavole` divide le mappe con `@tavola` in tavole con la legenda
+a parte.
+
 ## 5. Consegna: SVG, PNG, UVTT
 
 | Formato | Comando | Quando |

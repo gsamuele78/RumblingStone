@@ -4,6 +4,7 @@
   "scripts/piante/comune.py": "scripts/piante/rethmar.py",
   "scripts/piante/*.py": "scripts/genera_pianta_citta.py",
   "scripts/posa_etichette.py": "scripts/render_map_svg.py",
+  "scripts/rosa_venti.py": "scripts/render_map_svg.py",
   "scripts/render_map_classico.py": "scripts/render_map_svg.py",
   "scripts/render_map_classico_pianta.py": "scripts/render_map_classico.py"
  },

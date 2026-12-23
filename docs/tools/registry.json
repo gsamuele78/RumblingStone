@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 200,
+  "tool_count": 201,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -19726,6 +19726,35 @@
         "docs/how-to/GUIDA-MAPPE.md",
         "plans/adr/ADR-0102-lo-stile-delle-piante-e-i-generatori-delle-citta-nel-repo.md"
       ]
+    },
+    {
+      "id": "rosa_venti",
+      "path": "scripts/rosa_venti.py",
+      "category": "lib",
+      "language": "python",
+      "invocation": "(libreria: la importa render_map_svg.py)",
+      "summary": "Rosa dei venti con N, E, S, O e le scritte NORD e SUD nel margine delle mappe con «@stile simboli» (R-346, ADR-0200), orientate da @north.",
+      "use_case": "«Da che parte è il nord su questa mappa, anche in stampa A4?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "libreria: non ha un comando"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "solo geometria"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true
     },
     {
       "id": "typst_motore",

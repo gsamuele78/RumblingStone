@@ -2478,6 +2478,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] a. senza la direttiva il disegno è quello di prima · `python3 -m pytest -q scripts/tests/test_stile_opt_in.py`
     - [x] b. taglie, segni, scale, porte, soffi e scritte · `python3 -m pytest -q scripts/tests/test_simboli_mappe.py`
     - [x] c. segnalino dorato per pregenerati, Re e Madre Dagmar, nota per le Cantatrici · `python3 -m pytest -q scripts/tests/test_segni_eroi.py`
+    - [x] f. rosa dei venti, NORD e SUD nel margine e tavole con legenda a parte · `python3 -m pytest -q scripts/tests/test_rosa_venti.py`
     - [ ] d. Jfs approva lo stile e le mappe di ARC-08 lo accendono · `non verificabile: la risposta sta nella chat`
     - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
 

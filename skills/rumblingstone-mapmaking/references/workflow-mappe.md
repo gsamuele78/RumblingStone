@@ -59,6 +59,13 @@ vede il prima e il dopo.
 - **Controllo.** Con la direttiva `collaudo_mappe.py` avvisa anche
   `disegno/mancante` e `posa/coperta`.
 
+- **Nord.** Rosa dei venti e «NORD»/«SUD» stanno nel margine, da soli, secondo
+  `@north` (`E`: il nord è a destra). Niente da scrivere nel master.
+- **Tavole.** `@tavola Nord ; 1-102 ; testo`, poi
+  `python3 scripts/render_map_svg.py <file.md> --tavole -o <cartella>`: una SVG
+  per tavola e la legenda a parte. Ogni tavola porta coordinate e scala
+  «caselle da 1,5 m».
+
 ## 4. Export PNG ad alta risoluzione (stampa / VTT / hero map)
 
 ```bash

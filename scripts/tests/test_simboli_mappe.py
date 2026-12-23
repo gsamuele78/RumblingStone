@@ -1662,11 +1662,16 @@ class MappaCompattaTest(unittest.TestCase):
         self.assertLessEqual(cx + r, 46 + 4 * 28)
         self.assertLessEqual(cy + r, 80 + 4 * 28)
 
-    def test_la_bussola_lascia_il_posto_al_capo(self):
+    def test_la_rosa_sta_fuori_dalla_griglia_anche_col_capo_nell_angolo(self):
         righe = ["🟫🟫🟫🟫🟫🟫🟫🔴"] + ["🟫🟫🟫🟫🟫🟫🟫🟫"] * 5
         svg = R.render_svg(_griglia(righe, ["@mark 1 ; H1 ; Il drago ; SK ; capo", "@taglia H1 ; Enorme"]), "b.md")
-        (x,) = re.findall(r'<g transform="translate\(([\d.]+),[\d.]+\) rotate\([^)]*\)"><circle r="20"', svg)
-        self.assertLess(float(x), 46 + 4 * 28)
+        self.assertLess(_fondo_rosa(svg), 80)
+
+
+def _fondo_rosa(svg):
+    m = re.search(r'class="rosa-venti" data-centro="\S+ ([^"]+)" data-raggio="([^"]+)" data-corpo="([^"]+)"', svg)
+    cy, r, c = map(float, m.groups())
+    return cy + r + 1.2 * c
 
 
 class TorreInPiantaTest(unittest.TestCase):
@@ -1676,10 +1681,13 @@ class TorreInPiantaTest(unittest.TestCase):
         self.assertIn('class="anello"', torre)
         self.assertIn('class="chiocciola-mini"', torre)
 
-    def test_la_bussola_sta_tutta_nella_cornice(self):
+    def test_la_rosa_sta_tutta_nella_cornice(self):
         svg = R.render_svg(_griglia(["🟫🟫🟫🟫"] * 4), "b.md")
-        (cy,) = re.findall(r'<g transform="translate\([\d.]+,([\d.]+)\) rotate\([^)]*\)"><circle r="20"', svg)
-        self.assertGreaterEqual(float(cy) - 15 - 6 - 9, 80)     # la «N» sta sotto il bordo della griglia
+        y0 = float(re.search(r'viewBox="\S+ (\S+)', svg)[1])
+        cy = float(re.search(r'class="rosa-venti" data-centro="\S+ ([^"]+)"', svg)[1])
+        c = float(re.search(r'data-corpo="([^"]+)"', svg)[1])
+        self.assertGreater(cy - 1.8 * c - c, y0 + 9)     # la «N» sta dentro il filetto
+        self.assertLess(_fondo_rosa(svg), 80)            # e tutta sopra la griglia
 
     def test_la_porta_a_terra_nel_muro_della_torre(self):
         righe = ["🟫🟫🟫🟫🟫"] + ["🟫🔳🔳🔳🔳", "🟫🚪🔳🔳🔳", "🟫🔳🔳🔳🔳", "🟫🔳🔳🔳🔳"]
@@ -2443,12 +2451,14 @@ class FasceDaZeroTest(unittest.TestCase):
     def test_le_fasce_stanno_dentro_la_cornice_e_niente_le_ricopre(self):
         svg = self._con_fasce(["@fascia 1-6 ; 80 m ; cortile esterno"])
         x0, _, largo, _ = map(float, re.search(r'viewBox="([^"]+)"', svg)[1].split())
+        # il filetto interno (9 px) sale con la banda della rosa
+        y9 = f'{float(re.search(r'viewBox="\S+ (\S+)', svg)[1]) + 9:g}'
         cornici = [(float(x), float(w)) for x, w in
-                   re.findall(r'<rect x="(-?[\d.]+)" y="9" width="([\d.]+)" height="[\d.]+" fill="none"', svg)]
+                   re.findall(rf'<rect x="(-?[\d.]+)" y="{y9}" width="([\d.]+)" height="[\d.]+" fill="none"', svg)]
         self.assertEqual(cornici, [(x0 + 9, largo - 18)])
         for x in map(float, re.findall(r'<text x="(-?[\d.]+)"[^>]*rotate\(-90', svg)):
             self.assertTrue(x0 + 9 < x - 7 and x + 7 < x0 + largo - 9, x)
-        dopo = svg[svg.index('y="9" width='):]
+        dopo = svg[svg.index(f'y="{y9}" width='):]
         self.assertNotIn(f'width="45" height=', dopo)      # nessuna carta stesa sopra la cornice
 
     def test_con_le_sole_fasce_la_voce_quote_c_e_e_non_promette_targhette(self):
@@ -2464,12 +2474,9 @@ class PiantaBussolaELegendaTest(unittest.TestCase):
             "@zone A3-F4 ; Camminamento del muro"]
     RIGHE = ["⬜⬜⬜⬜🔴⬜", "⬜⬜⬜⬜⬜⬜", "🔳🔳🔳🔳🔳🔳", "🔳🔳🔳🔳🔳🔳", "⬜⬜⬜⬜⬜⬜", "⬜⬜⬜⬜⬜⬜"]
 
-    def test_la_bussola_cambia_angolo_se_sotto_c_e_una_creatura(self):
-        def x_bussola(righe, note):
-            svg = R.render_svg(_griglia(righe, note), "p.md", "pianta")
-            return float(re.search(r'<g transform="translate\(([\d.]+),[\d.]+\) rotate\([^)]*\)"><circle r="20"', svg)[1])
-        vuota = ["⬜⬜⬜⬜⬜⬜"] * 6
-        self.assertLess(x_bussola(self.RIGHE, self.NOTE), x_bussola(vuota, []))
+    def test_la_rosa_sta_sopra_la_griglia_anche_con_una_creatura(self):
+        svg = R.render_svg(_griglia(self.RIGHE, self.NOTE), "p.md", "pianta")
+        self.assertLess(_fondo_rosa(svg), 82)
 
     def test_le_voci_lunghe_vanno_a_capo_invece_di_finire_coi_puntini(self):
         svg = R.render_svg(_griglia(self.RIGHE, self.NOTE), "p.md", "pianta")

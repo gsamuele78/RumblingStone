@@ -20,6 +20,9 @@ Sulle mappe di Hammerfist difensori e orda erano cerchi colorati uguali fra loro
 7. **Le scritte si posano da sole** nelle posizioni candidate di Christensen, Marks e Shieber (1995), senza casuale (`scripts/posa_etichette.py`).
 8. **Quello che la resa deve sapere sta nel dato della mappa**; la griglia resta la fonte per le regole.
 
+9. **Il nord si vede a occhio nudo** (richiesta di Jfs del 23/12: «la rosa dei venti con il nord, un simbolo per il nord e uno per il sud ben visibile»). `scripts/rosa_venti.py` disegna nel margine, mai sulle caselle, una rosa con N, E, S, O (ovest = O, punta nord rossa) e le scritte «NORD» e «SUD» sui bordi che il dato `@north` indica. Le lettere sono l'1,8% del foglio (15 px al minimo): a 190 mm utili di un A4 restano sopra i 3 mm. Il foglio si allarga, la griglia non si muove. Il nord in alto resta la convenzione quando la mappa lo consente; i manuali di cartografia consigliano un segno semplice e non sovrapposto al disegno (https://mgimond.github.io/Spatial/good-map-making-tips.html). Una norma specifica per le mappe da gioco non è stata trovata.
+10. **Una mappa lunga si divide in tavole.** `@tavola nome ; righe ; testo` e `render_map_svg.py --tavole` danno una SVG per tavola, con coordinate comuni, rosa, NORD e SUD e la scala «7,5 m (5 caselle da 1,5 m)», più la legenda in un foglio a parte. Jfs ha approvato il 23/12 le due tavole della mappa 1 e il nome «campo avanzato» per le tende. Il taglio delle tavole in fogli A4 resta nello script di prova.
+
 ## Alternative considerate
 
 | Opzione | Esito |
@@ -35,6 +38,10 @@ Sulle mappe di Hammerfist difensori e orda erano cerchi colorati uguali fra loro
 - Le SVG del repo non cambiano in questa PR. Accendere una mappa è una riga nel master e la rigenerazione della sua SVG, con il prima e il dopo davanti al DM.
 - I segni nuovi compaiono per intero solo dove il master porta le direttive.
 - `scripts/scheda-resa.json` misura le mappe allo stile di prima. Per le mappe accese i glifi ridisegnati vanno rimisurati, con l'ok del DM.
+
+## La rosa sulle mappe di prima: proposta, non applicata
+
+`rosa_venti.allarga` lavora sull'SVG finito e si può chiamare anche dalle copie congelate. Cambierebbero 255 SVG: 73 a pergamena, 73 a texture, 36 a pianta e 73 da stampa (le legende da stampa no). Serve l'ok di Jfs, con il prima e il dopo, in una PR sua.
 
 ## Quello che resta aperto
 

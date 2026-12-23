@@ -7305,7 +7305,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-346
 - **Temi:** mappe simboli segnalini taglie scale torrette soffio quote opt-in Hammerfist
 - **Origine:** commenti di Jfs sulle immagini delle mappe, 22 e 23/12.
-- **Testo:** il renderer ha i segni di R-346 dietro la riga `@stile simboli`. Senza, la mappa passa dalle copie congelate `render_map_classico*.py` e il suo SVG resta identico. Le griglie dei master restano fuori: arrivano con la PR 975 e dopo il prima e dopo.
+- **Testo:** con la rosa dei venti (NORD e SUD nel margine) e le tavole `@tavola` approvate da Jfs il 23/12 insieme al nome «campo avanzato», il renderer ha i segni di R-346 dietro la riga `@stile simboli`. Senza, la mappa passa dalle copie congelate `render_map_classico*.py` e il suo SVG resta identico. Le griglie dei master restano fuori: arrivano con la PR 975 e dopo il prima e dopo.
 - **Decisioni del DM, riportate nel thread:** casella 1,5 m, Media 1, Grande 4, Enorme 9; segnalini dorati per pregenerati e Re; scale architettoniche; due porte ferrate per torre sud; porte delle torrette di legno rinforzato; due balestrieri per torretta; H3-1 a 72×40. Lo stile nel suo insieme è approvato sulla H3-1, non sulle altre mappe.
 - **Misura:** con il renderer nuovo `validate_maps` lascia allineate tutte le SVG del repo (prima dell'opt-in: 328 da rigenerare).
 - **Questioni aperte:** approvazione mappa per mappa; scheda di resa da rimisurare per le mappe accese; libreria di posa al banco; mappa 1 a 7,5 m, tavole e tende di pelle restano prove fuori dal repo.

@@ -5,7 +5,7 @@
 
 > Vista umana del contratto machine-readable [`registry.json`](registry.json). Fonte di verita': `scripts/tools.manifest.json`.
 
-**200 tool** · convenzione exit code `0=ok · 1=errore-dominio · 2=errore-uso`.
+**201 tool** · convenzione exit code `0=ok · 1=errore-dominio · 2=errore-uso`.
 
 **Da un client MCP** ([`mcp-tools.json`](mcp-tools.json), [ADR-0030](../../plans/adr/ADR-0030-server-mcp-sui-tool.md)): `python3 scripts/mcp_server.py` — JSON-RPC su stdio, catalogo preso da questo stesso manifest. È **read-only per difetto**: i tool marcati «Canone» qui sotto sono elencati ma non partono senza `--allow-write`, perché il canone si scrive su un branch di gruppo con l'occhio del DM sopra (ADR-0007). Le voci esposte sono 184: le cartelle di `converters/` non sono programmi e non compaiono.
 
@@ -252,6 +252,7 @@
 | `render_map_classico.py` | «Perché questa mappa non ha i segni nuovi?»<br>La copia congelata di render_map_svg com'era prima di R-346: disegna le mappe che non dichiarano «@stile simboli» (ADR-0200). Non si modifica. Non è un CLI. | — | ✔ | — | — | — |
 | `render_map_classico_pianta.py` | «Come si disegna la pianta di una mappa rimasta allo stile di prima?»<br>La copia congelata del tema «pianta» di prima di R-346, per le mappe che non dichiarano «@stile simboli» (ADR-0200). Non si modifica. Non è un CLI. | — | ✔ | — | — | — |
 | `render_map_pianta.py` | «Come vedo la Fucina grande nello stesso stile delle piante di Rethmar e Dauth?»<br>Il tema «pianta» di render_map_svg (ADR-0102): le griglie emoji nello stile delle piante delle città, con roccia tratteggiata dai contorni frastagliati, lastricato a corsi, pannello «Luoghi» e legenda sotto la mappa, in rendered-pianta/. Stessi simboli e stessa griglia del tema pergamena. Non è un CLI. | — | ✔ | — | — | — |
+| `rosa_venti.py` | «Da che parte è il nord su questa mappa, anche in stampa A4?»<br>Rosa dei venti con N, E, S, O e le scritte NORD e SUD nel margine delle mappe con «@stile simboli» (R-346, ADR-0200), orientate da @north. | — | ✔ | — | — | `0` |
 | `typst_motore.py` | «Con cosa compila typst su questa macchina, e perché proprio quello?»<br>Un solo modo di compilare e interrogare un .typ (ADR-0116): il pacchetto PyPI «typst» di requirements.txt è lo standard, una CLI typst nel PATH il ripiego (RUMBLINGSTONE_TYPST=cli la chiede, =pypi vieta il ripiego). Porta il ripiego senza tag PDF per il bug di typst 0.15.1. Lo usano export_booklet_typst, misura_stampa, varianti_stampa, validate_booklets e validate_corredo. Eseguito da solo, dice chi compila e quale versione. | — | ✔ | — | — | `0` · `2` |
 
 ---

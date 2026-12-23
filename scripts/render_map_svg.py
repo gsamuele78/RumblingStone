@@ -81,6 +81,7 @@ from posa_etichette import Box, Etichetta, Ostacolo, Posa, area, conta  # noqa: 
 from posa_etichette import area as sovrapposta  # noqa: E402
 from posa_etichette import taglia as taglia_box  # noqa: E402
 from posa_etichette import colloca as posa  # noqa: E402
+import rosa_venti  # noqa: E402
 
 
 def nome_mappa(title: str) -> str:
@@ -1054,7 +1055,7 @@ def parse_annotations(raw_lines: list[str]) -> dict:
     ann = {"north": 0, "paths": [], "marks": [], "zones": [], "taglie": {}, "sale": [], "ambiente": _ambiente(raw_lines), "volo": {}, "tratti": [], "acidi": [], "fasce": [], "ruoli": [], "forze": [],
            "livelli": [], "sezione": [],
            "salti": [], "archi": [], "continua": [],
-           "torrette": [], "vuoti": [], "ponticelli": [], "porte": [], "nomi": {}, "soffio": None}
+           "torrette": [], "vuoti": [], "ponticelli": [], "porte": [], "nomi": {}, "soffio": None, "tavole": []}
     for line in raw_lines:
         s = line.strip()
         if not s.startswith("@"):
@@ -1062,6 +1063,9 @@ def parse_annotations(raw_lines: list[str]) -> dict:
         kind, _, rest = s[1:].partition(" ")
         kind = kind.lower()
         parts = [p.strip() for p in rest.split(";")]
+        if kind == "tavola" and len(parts) >= 2 and re.fullmatch(r"\d+-\d+", parts[1]):
+            r0, r1 = map(int, parts[1].split("-"))
+            ann["tavole"].append({"nome": parts[0], "righe": (r0, r1), "testo": parts[2] if len(parts) > 2 else ""})
         if kind == "north":
             v = rest.strip().upper()
             if v in _DIR_DEG:
@@ -1564,24 +1568,6 @@ def _region_path(cells: set[tuple[int, int]], ox: int, oy: int) -> str:
         coords = [f"{_n(ox + x * CELL)} {_n(oy + y * CELL)}" for x, y in sm]
         parts.append("M" + "L".join(coords) + "Z")
     return "".join(parts)
-
-
-def _compass_svg(cx: float, cy: float, r: float, north_deg: float, corpo: float = 11) -> str:
-    """Compass rose; the needle/'N' point to 'north_deg' measured clockwise
-    from screen-up (0 = North is up)."""
-    g = [f'<g transform="translate({_n(cx)},{_n(cy)}) rotate({_n(north_deg)})">']
-    g.append(f'<circle r="{_n(r + 5)}" fill="{PAPER}" fill-opacity="0.82" '
-             f'stroke="{INK}" stroke-width="1"/>')
-    d = r * 0.16
-    g.append(f'<path d="M0 {_n(-r)}L{_n(d)} {_n(-d)}L{_n(r)} 0L{_n(d)} {_n(d)}'
-             f'L0 {_n(r)}L{_n(-d)} {_n(d)}L{_n(-r)} 0L{_n(-d)} {_n(-d)}Z" '
-             f'fill="{INK_SOFT}" opacity="0.5"/>')
-    g.append(f'<path d="M0 {_n(-r)}L{_n(r * 0.24)} 0L0 {_n(-r * 0.22)}'
-             f'L{_n(-r * 0.24)} 0Z" fill="{INK}"/>')
-    g.append(f'<text x="0" y="{_n(-r - 6)}" font-size="{_n(corpo)}" font-weight="bold" '
-             f'text-anchor="middle" fill="{INK}">N</text>')
-    g.append("</g>")
-    return "".join(g)
 
 
 def _arrowhead(x1: float, y1: float, x2: float, y2: float, color: str, size: float = 7.0) -> str:
@@ -5833,7 +5819,10 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
     header_h = 58
     ox = MARGIN
     oy = header_h + 22
-    sb_y = oy + grid_h + 24
+    # R-346: rosa dei venti e NORD/SUD hanno il loro margine, fuori dalla griglia
+    cr = rosa_venti.corpo(width, grid_h)
+    alta, bassa, _ = rosa_venti.bande(ann["north"], cr)
+    sb_y = oy + grid_h + 24 + bassa
     ann_y = sb_y + 30
     ly = sb_y + 32 + (ann_h + 12 if ann_items else 0)
     two_cols = width >= 940 and len(in_legenda) > 10
@@ -5863,7 +5852,9 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         # oltre la Z le colonne hanno due lettere, e a 7 pt due vicine si
         # toccano: le dispari salgono di una riga
         oy = round(header_h + (16.5 if n_cols > 26 else 8.5) * u)
-        sb_y = round(oy + grid_h + 9 * u)
+        cr = rosa_venti.corpo(width, grid_h, CORPO_STAMPA_PT * u)
+        alta, bassa, _ = rosa_venti.bande(ann["north"], cr)
+        sb_y = round(oy + grid_h + 9 * u) + bassa
         height = round(sb_y + 8 * u)
     elif sola_legenda:
         # coordinate virtuali: tutto il gruppo è scalato di k_leg
@@ -5925,7 +5916,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
     out: list[str] = []
     out.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" font-family="{FONT}">'
+        f'viewBox="0 0 {width} {height}" font-family="{FONT}" data-griglia="{ox} {oy} {grid_w} {grid_h}">'
     )
 
     # --- defs: filters, vignette, terrain patterns, props, token gradients --
@@ -6043,6 +6034,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
 
     if not sola_legenda:
         # --- header --------------------------------------------------------------
+        out.append(f'<g class="testata" transform="translate(0,{-alta})">')   # sopra la banda della rosa
         title = _esc(grid["title"])
         if stampa:
             # il titolo non scende sotto il corpo minimo: se non ci sta, si comprime
@@ -6065,6 +6057,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                if _passo_fine(scale_m) > 1 else
                f'{n_cols}×{n_rows} quadretti · scala {scale_txt} m/quadretto') + '</text>'
         )
+        out.append("</g>")
 
         # --- map plate -----------------------------------------------------------
         out.append(
@@ -6558,19 +6551,9 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             out.extend(_continuazioni(ann, row_nums, ox, oy))
             out.extend(livelli)
 
-        # compass rose (always), top-right inside the map plate
-        if stampa:
-            out.append(_compass_svg(ox + grid_w - 26, oy + 34, 15, ann["north"],
-                                    CORPO_STAMPA_PT * u))
-        else:
-            # un capo nell'angolo di nord-est: la bussola passa a nord-ovest
-            coperta = any((c_ + lato_) * CELL > grid_w - 42 and (rn_ - row_min) * CELL < 42
-                          for (c_, rn_), lato_ in capi.items())
-            bx0 = ox + (2 if coperta else grid_w - 42)
-            out.append(_compass_svg(bx0 + 20, oy + 31, 15, ann["north"]))
+        if not stampa:
             ostacoli = _ostacoli_pedine_e_simboli(rows, row_nums, ann, capi, sotto_il_capo,
                                                   sigle_celle, assorbite, ox, oy)
-            bussola = Box(bx0, oy, bx0 + 40, oy + 52)
             n_percorsi = len(tratti)
             for rampa in _scale(rows, row_nums, ann)[0]:
                 if rampa["sale"] and not rampa.get("piega"):
@@ -6621,7 +6604,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             ostacoli += [Ostacolo("simbolo", _box_zona(z, row_nums, ox, oy))
                          for z in ann["torrette"] + ann["vuoti"] + ann["continua"]]
             if colloca:
-                pose = posa(scritte, ostacoli + [Ostacolo("simbolo", bussola)], tratti, confini)
+                pose = posa(scritte, ostacoli, tratti, confini)
             else:
                 pose = [Posa(Box(*e.partenza, e.partenza[0] + e.forme[0][0],
                                  e.partenza[1] + e.forme[0][1]), 0, None, True) for e in scritte]
@@ -6629,7 +6612,7 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             if registro is not None:
                 registro.update(etichette=scritte, pose=pose, confini=confini, percorsi=percorsi,
                                 opere=_opere(rows, row_nums, torri, ox, oy, _baliste(rows, row_nums, ann)),
-                                ostacoli=ostacoli + [Ostacolo("simbolo", bussola)])
+                                ostacoli=list(ostacoli))
 
         # --- scale bar (5 squares = 7,5 m, alternating cartographic segments) -------
         for i in range(5):
@@ -6805,7 +6788,63 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                                     MARGIN, n_cols * CELL)
         if not stampa:
             disegno = _profilo(disegno, ann)
+        disegno = rosa_venti.allarga(disegno, ann["north"], cr, (ox, oy, n_cols * CELL, grid_h), header_h,
+                                     INK, PAPER)
     return disegno
+
+
+def render_tavole(grid: dict, source_name: str, tema: str = "pergamena") -> dict[str, str]:
+    """R-346: una mappa lunga si divide con `@tavola nome ; righe ; testo`.
+    Ogni tavola ha coordinate, scala, rosa dei venti e NORD/SUD suoi; la legenda
+    è un foglio a parte. Senza direttive (o senza «@stile simboli»), niente."""
+    ann = parse_annotations(grid.get("annotations", []) or [])
+    if not ann["tavole"] or not stile_nuovo(grid) or tema == "pianta":
+        return {}
+    intera = render_svg(grid, source_name, tema)
+    ox, oy, gw, _ = map(float, re.search(r'data-griglia="([^"]+)"', intera)[1].split())
+    dentro = intera[intera.index(">", intera.index("<svg")) + 1:intera.rindex("</svg>")]
+    prima, ultima = min(grid["rows"]), max(grid["rows"])
+    passo = float(grid.get("scale_m") or 1.5)
+    metri = lambda v: f"{v:g}".replace(".", ",")  # noqa: E731
+    uscita: dict[str, str] = {}
+    for t in ann["tavole"]:
+        r0, r1 = max(prima, t["righe"][0]), min(ultima, t["righe"][1])
+        if r1 < r0:
+            continue
+        gh = (r1 - r0 + 1) * CELL
+        cr = rosa_venti.corpo(gw, gh)
+        alta, bassa, _ = rosa_venti.bande(ann["north"], cr)
+        titolo_c = round(1.5 * cr)
+        x0, testa = MARGIN, round(titolo_c * 2)
+        y0 = testa + 24
+        larga = round(gw + 2 * x0)
+        alto = round(y0 + gh + bassa + 2 * cr + 16)
+        titolo = f"Tavola {t['nome']}" + (f": {t['testo']}" if t["testo"] else "")
+        o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{larga}" height="{alto}" '
+             f'viewBox="0 0 {larga} {alto}" font-family="{FONT}">',
+             f'<rect width="{larga}" height="{alto}" fill="{PAPER}"/>',
+             f'<g transform="translate(0,{-alta})"><text x="{x0}" y="{titolo_c + 8}" font-size="{titolo_c}" '
+             f'font-weight="bold" fill="{INK}">{_esc(titolo)} (righe {r0}-{r1})</text></g>',
+             f'<svg class="ritaglio" x="{x0}" y="{y0}" width="{_n(gw)}" height="{gh}" '
+             f'viewBox="{_n(ox)} {_n(oy + (r0 - prima) * CELL)} {_n(gw)} {gh}">{dentro}</svg>',
+             f'<rect x="{x0}" y="{y0}" width="{_n(gw)}" height="{gh}" fill="none" stroke="{INK}" stroke-width="2"/>']
+        for c in range(int(gw // CELL)):
+            o.append(f'<text x="{_n(x0 + (c + 0.5) * CELL)}" y="{y0 - 7}" font-size="9" text-anchor="middle" '
+                     f'fill="{INK_SOFT}">{col_label(c)}</text>')
+        for k, rn in enumerate(range(r0, r1 + 1)):
+            o.append(f'<text x="{x0 - 7}" y="{_n(y0 + (k + 0.5) * CELL + 3)}" font-size="9" text-anchor="end" '
+                     f'fill="{INK_SOFT}">{rn:02d}</text>')
+        y_sb = y0 + gh + bassa + round(cr / 2)
+        for i in range(5):
+            o.append(f'<rect x="{x0 + i * CELL}" y="{y_sb}" width="{CELL}" height="10" '
+                     f'fill="{INK if i % 2 == 0 else PAPER}" stroke="{INK}" stroke-width="1"/>')
+        o.append(f'<text x="{x0 + 5 * CELL + 12}" y="{y_sb + 11}" font-size="{_n(cr)}" fill="{INK}">'
+                 f'{metri(5 * passo)} m (5 caselle da {metri(passo)} m)</text>')
+        o.append("</svg>")
+        uscita[slug(t["nome"])] = rosa_venti.allarga("\n".join(o), ann["north"], cr, (x0, y0, gw, gh), testa,
+                                                     INK, PAPER)
+    uscita["legenda"] = render_svg(grid, source_name, tema, "legenda", True)
+    return uscita
 
 
 def _avvisa_scale_senza_verso(grid: dict, nome: str) -> None:
@@ -6839,6 +6878,8 @@ def main() -> int:
     ap.add_argument("--stampa", action="store_true",
                     help="modo stampa del tema: scritte in punti per il booklet A4, mappa e "
                          "legenda in due SVG, in rendered-stampa-<tema>/ (GUIDA-MAPPE §5.5)")
+    ap.add_argument("--tavole", action="store_true",
+                    help="le mappe con «@tavola»: una SVG per tavola più la legenda, in tavole/ (R-346)")
     args = ap.parse_args()
     if args.tutti_i_master:
         radice = Path(__file__).resolve().parent.parent
@@ -6882,6 +6923,18 @@ def main() -> int:
                 rows = g["rows"]
                 n_cols = max(len(c) for c in rows.values())
                 print(f"  {i:2d}. {g['title']}  ({n_cols}×{len(rows)} celle)")
+            continue
+        if args.tavole:
+            outdir = Path(args.outdir) if args.outdir else path.parent / "tavole"
+            outdir.mkdir(parents=True, exist_ok=True)
+            for i, g in enumerate(maps, 1):
+                if args.map and i != args.map:
+                    continue
+                for nome, svg in render_tavole(g, path.name, args.tema).items():
+                    out_ = outdir / f"{path.stem}_map{i:02d}_{nome}.svg"
+                    out_.write_text(svg, encoding="utf-8")
+                    print(f"✓ {out_}")
+                    total += 1
             continue
         outdir = Path(args.outdir) if args.outdir else path.parent / (
             cartella_stampa(args.tema) if args.stampa else CARTELLA_TEMA[args.tema])
