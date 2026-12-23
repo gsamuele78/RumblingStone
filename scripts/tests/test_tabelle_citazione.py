@@ -18,8 +18,11 @@ class TestTabellaNellaCitazione(unittest.TestCase):
 
     def test_il_testo_attorno_resta_nel_riquadro(self):
         out = md_to_typ("> Prima.\n>\n> | A |\n> |---|\n> | uno |\n>\n> Dopo.\n")
-        self.assertLess(out.index("Prima"), out.index("#tabella("))
-        self.assertLess(out.index("#tabella("), out.index("Dopo"))
+        # «Prima.» presenta la tabella: viaggia con lei, sempre dentro il riquadro
+        self.assertIn("presenta: [Prima.]", out)
+        self.assertLess(out.index("#nota["), out.index("Prima"))
+        self.assertLess(out.index("Prima"), out.index("[uno]"))
+        self.assertLess(out.index("[uno]"), out.index("Dopo"))
 
     def test_una_citazione_senza_tabella_non_cambia(self):
         self.assertEqual(md_to_typ("> Una riga\n> e un'altra."),

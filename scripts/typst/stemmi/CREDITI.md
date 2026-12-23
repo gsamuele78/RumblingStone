@@ -26,3 +26,12 @@ CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 | bandella-cartiglio.svg | Elaborate Banner | ivak | CC0 1.0 | https://openclipart.org/detail/28923 |
 
 La bandella predefinita, «filo», è disegnata nel tema.
+
+## Simboli del testo e separatore (R-348)
+
+| File | Che cosa è | Autore | Licenza |
+|---|---|---|---|
+| simbolo-*.svg | rombo dell'avviso, pergamena, forme degli esiti, spunta, croce, sigle | disegnati per il progetto | come il progetto |
+| rombo.svg | il separatore «rombo e due punti» | disegnato per il progetto | come il progetto |
+
+Quali simboli vanno in stampa sta in `../simboli.json`.

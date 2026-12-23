@@ -678,8 +678,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] i sette nodi figli sono nel piano · `test "$(grep -c '^- \[.\] \*\*R-23[5-9]\*\*\|^- \[.\] \*\*R-24[01]\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md)" = 7`
     - [x] il piano del ciclo cita ADR-0181 · `grep -q "superata" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md && grep -q "ADR-0181" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md`
 
-- [ ] **R-235** La porta del motore: l'esecutore del manifest esce dal server MCP e la busta JSON ha una versione
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0181 §1, §8; bozza di ADR-0068 nel §7 di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-235** La porta del motore: l'esecutore del manifest esce dal server MCP e la busta JSON ha una versione
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0181 §1, §8; bozza di ADR-0068 nel §7 di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #999 · db903c4d · 2026-12-23 · claude
   - Chiusura: `dmcore/esecutore.py` applica le sei difese S-1..S-6 e restituisce una busta JSON con versione; `mcp_server.py` lo usa e non ha più una sua copia; l'uscita dei 179 tool (o quanti il manifest ne conta allora) è identica a prima; `dm.py` ha `--json` su almeno `sistemi`, `doctor` e `bestiario` con stdout di soli dati; i codici di uscita sono nel manifest. Misura prima e dopo dichiarata nella PR. Parte dopo R-178, che tocca lo stesso `mcp_server.py`, e solo quando quel nodo ha davvero esposto `motore` nel server MCP (`grep -q motore scripts/mcp_server.py`). Prima del refactoring il thread salva la foto delle uscite dei tool in `scripts/tests/dati/uscite-tool-prima.json`: è la baseline del banco.
   - Misura: `python3 scripts/mcp_server.py --self-check` esce 0 e `python3 -m pytest -q scripts/tests/test_esecutore.py` passa con il banco prima/dopo.
   - Criteri:
@@ -700,8 +700,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] un modulo non in elenco o fuori dalle cartelle del repo non si carica · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k ostile`
     - [ ] disabilitare un plugin toglie i suoi comandi e riabilitarlo li rimette (provato col plugin d'esempio; ComfyUI e Homebrewery nel lotto dei piloti) · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k abilita`
 
-- [ ] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal registro e server a libreria standard
-  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal registro e server a libreria standard
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1035 · e002b250 · 2026-12-23 · claude
   - Chiusura: `dm.py api` serve su `127.0.0.1` con token, in sola lettura per difetto; il file OpenAPI 3.1 è generato dal registro e committato, e un cancello in CI boccia il disallineamento; un lavoro lungo risponde 202 con un identificativo e si interroga; un tool che scrive canone è rifiutato; il contratto sta in `docs/tools/openapi.json` (lo scrive `dm.py registro --emit-openapi`, R-315); le soglie di ADR-0181 (`wc -l` di `scripts/api_rotte.py` entro 400, lo script `scripts/tests/carico_api.py` a 20 richieste al secondo per 10 secondi con mediana sotto 200 ms, nessun caso vero che chieda WebSocket) sono misurate e riportate nella PR. Se una fallisce, il nodo propone Starlette con uvicorn con una card.
   - Misura: `python3 scripts/dm.py api --check` esce 0 e `python3 -m pytest -q scripts/tests/test_api.py` passa.
   - Criteri:
@@ -728,9 +728,11 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-175, R-178, R-237, R-238 · Dal: 2026-12-10 · Fonte: ADR-0181 §7; richiesta di Jfs del 10/12 (gestione di più motori di regole) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
   - Chiusura: l'API espone l'elenco dei sistemi attivi di `sistemi.py` e il parametro `motore` (srd35, dnd35, pf1e, rumblingstone) come enumerazione del contratto; l'interfaccia mostra un selettore e lo passa ai tool; un valore fuori elenco è rifiutato con un errore del contratto. Parte dopo R-175 e R-178, che definiscono il parametro e lo espongono nel server MCP.
   - Misura: `python3 -m pytest -q scripts/tests/test_api.py -k motore` e `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k motore` passano.
+  - Lotti: 1 fatto (23/12/2026: `GET /v1/motori`, enumerazione `Motore` nel contratto, menu del motore nell'interfaccia, corretto il 403 sui moduli senza JavaScript di #1073). La prova in Chromium è a mano, non in CI; il menu offre i quattro motori anche con un sistema spento; il `--sistema` di `regola_consulta` non è toccato.
   - Criteri:
-    - [ ] il contratto ha l'enumerazione dei motori · `python3 scripts/dm.py api --check && grep -q '"pf1e"' interfacce/api/openapi.json`
+    - [ ] il contratto ha l'enumerazione dei motori · `python3 scripts/dm.py api --check && python3 -c "import json,sys; e=json.load(open('docs/tools/openapi.json'))['components']['schemas']['Motore']['enum']; sys.exit(e!=['srd35','dnd35','pf1e','rumblingstone'])"`
     - [ ] un motore fuori elenco è rifiutato · `python3 -m pytest -q scripts/tests/test_api.py -k motore_sconosciuto`
+    - [ ] l'interfaccia mostra il selettore e lo passa ai tool che lo accettano · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k motore`
 
 - [ ] **R-240** Il modulo di Foundry VTT: scene da UVTT e handout dall'API, attori per il PF1e
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: R-237 · Dal: 2026-12-10 · Fonte: ADR-0181 §5; scelta di Jfs del 10/12 (Foundry principale al tavolo); roadmap «Foundry al tavolo, aperta» · Budget: 80 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
@@ -1640,7 +1642,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] ogni `Image.open` di `scripts/` e `converters/` dichiara i formati che il repo usa (PNG, JPEG, WEBP; GIF solo nei due convertitori di pagine di terzi) e il TIFF non si apre · `python3 -m pytest -q scripts/tests/test_formati_immagini.py`
     - [x] un avviso di pip-audit escluso porta motivo, prova e data di rientro accanto a `--ignore-vuln` (caso GHSA-rr9w-vmjp-9cg9, rientro entro il 2027-01-22) · `grep -c "GHSA-rr9w-vmjp-9cg9" .github/workflows/ci.yml .github/workflows/dipendenze.yml`
-    - [ ] ogni passo con `continue-on-error` in `ci.yml` porta `# canale: testing dal AAAA-MM-GG` · `test "$(grep -c 'continue-on-error: true' .github/workflows/ci.yml)" = "$(grep -c '# canale: testing' .github/workflows/ci.yml)"`
+    - [x] ogni passo o job con `continue-on-error` in `ci.yml` porta `# canale: … dal AAAA-MM-GG` (unstable per lo stato di scena, testing per gli altri) · `python3 -m pytest -q scripts/tests/test_canali.py -k non_bloccante`
+    - [x] un nodo a cui manca solo il visto di Jfs risulta `ASPETTA JFS`, `--schede-promozione` ne scrive la scheda e `Scheda-ok:` evita il secondo invio (ADR-0099, addendum 2026-12-23) · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k "promozi or aspetta_jfs or scheda or ok_deve"`
 
 - [ ] **R-129** Ogni passo CI e ogni test nuovo entra in unstable, sale a testing e poi a stable
   - Padre: I · Ordine: 15 · Canale: unstable · Resp: `piattaforma` con `sviluppatore` · Dip: R-128 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:36), ADR-0099, R-128 · Parte dopo il merge della #560 · Milestone: continuo
@@ -2465,6 +2468,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] la conversione ha i suoi test · `python3 -m pytest -q scripts/tests/test_titolo_nel_riquadro.py`
 
+- [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
+  - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
+  - Misura: `python3 scripts/misura_stampa.py --tutti --check`; sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0 (16 booklet), segnalibri con un simbolo 211 → 0, pagine 1436 → 1430, stacchi 604 di cui 36 col rombo e 568 con lo spazio.
+  - Limiti: spunte e sigle si controllano sul sorgente typst e non sul PDF, dove sono disegni; le righe tutte in monospazio o nelle legende SVG non entrano nel controllo delle icone; un simbolo citato per nome resta disegnato solo nella forma «marcati X».
+  - Criteri:
+    - [x] la conversione e il controllo hanno i loro test · `python3 -m pytest -q scripts/tests/test_simboli_stampa.py`
+    - [x] la prima pagina senza piè e il frontespizio senza fiorellino hanno i loro test · `python3 -m pytest -q scripts/tests/test_prima_pagina_stampa.py`
+    - [x] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [ ] Jfs rivede le prove prima e dopo · `non verificabile: la rilettura sta a Jfs`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
@@ -2520,10 +2533,11 @@ Jfs (2/12, 09:44) chiede che il passaggio unstable → testing → stable segua 
 | britney: un pacchetto sale da unstable a testing dopo N giorni, N per urgenza (low 10, medium 5, high 2) | `Urgenza:` sul nodo (default medium) e gli stessi N, contati dal Visto del nodo del canale di sotto | sì, valori di Debian |
 | autopkgtest e bug critici: non sale se rompe qualcosa | il canale di sotto è chiuso, il nodo non è `[!]`, nessun 🔴 o bug con etichetta `bloccante` che citi il nodo, nessuna misura peggiore | in parte: 🔴, bug e misure si passano allo script (`--blocchi`), non li legge da solo |
 | Bodhi: l'aggiornamento va in stable con tempo in testing e karma positivo | stable vuole almeno 14 giorni, 10 corse su `main` (ADR-0099) e `Ok: Jfs` sul nodo | sì, con il karma ridotto al visto di Jfs: un solo manutentore |
-| «excuses»: perché un pacchetto non migra | `piano_ripresa.py --promozioni` stampa per ogni nodo PRONTO o il motivo del blocco; il job lo mette nel riepilogo del lunedì | sì |
+| «excuses»: perché un pacchetto non migra | `piano_ripresa.py --promozioni` stampa per ogni nodo PRONTO o il motivo del blocco; il job giornaliero lo mette nel riepilogo | sì |
+| Bodhi: chi può dare karma riceve la richiesta | a un nodo a cui manca solo il visto `--promozioni` dice `ASPETTA JFS`; `--schede-promozione` scrive la scheda, che una sessione Claude manda in chat (ADR-0099, addendum 2026-12-23) | in parte: GitHub Actions non scrive in chat |
 | migrazione automatica | lo script non cambia il canale e non unisce niente: scrive `Promozione: data` sul nodo in una PR in bozza, e la PR passa dalla coda di merge del coordinatore | in parte, di proposito: ADR-0099 vuole l'ok del DM |
 
-I valori di N vengono da Debian perché sono lo standard di fatto (regola 6 di AGENTS.md) e il repo non ha ancora una misura propria dei falsi allarmi: R-114 dirà se vanno cambiati. Per stable vale il maggiore fra l'età dell'urgenza e 14 giorni. Il job `promozioni` di `piano.yml` gira il lunedì e a richiesta; le corse su `main` sono quelle del workflow `piano.yml`, quindi per componenti che non toccano il piano il numero è un indizio, non una prova, e il bloccante vero resta `Ok: Jfs`.
+I valori di N vengono da Debian perché sono lo standard di fatto (regola 6 di AGENTS.md) e il repo non ha ancora una misura propria dei falsi allarmi: R-114 dirà se vanno cambiati. Per stable vale il maggiore fra l'età dell'urgenza e 14 giorni. Il job `promozioni` di `piano.yml` gira una volta al giorno (quattro orari di riserva, l'ora non è garantita) e a richiesta; le corse su `main` sono quelle del workflow `piano.yml`, quindi per componenti che non toccano il piano il numero è un indizio, non una prova, e il bloccante vero resta `Ok: Jfs`.
 
 **Non fatto**: il job non è mai girato su GitHub, la lettura delle etichette `bloccante` non è provata, e la misura peggiore del canale di sotto non la calcola nessuno, la dichiara chi apre la PR. Il rilascio resta legato a stable (ADR-0100).
 

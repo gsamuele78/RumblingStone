@@ -58,12 +58,12 @@ def indice() -> str:
     return f'<h2>Funzioni essenziali</h2><ul>{voci}</ul><h2>Tutti i tool</h2>'
 
 
-def blocco(b: Blocco, tool: dict | None) -> str:
+def blocco(b: Blocco, tool: dict | None, predefiniti: dict[str, str] | None = None) -> str:
     aiuto = f"<p><small>{pagine.esc(b.aiuto)}</small></p>" if b.aiuto else ""
     if tool is None:
         return (f'<section><h2>{pagine.esc(b.titolo)}</h2>'
                 f'{pagine.errore(f"Il tool {b.tool} non è in questo catalogo.")}</section>')
-    form = moduli.modulo(tool.get("inputSchema", {}), "/tool/" + b.tool)
+    form = moduli.modulo(tool.get("inputSchema", {}), "/tool/" + b.tool, predefiniti)
     # un riquadro per blocco: ogni modulo ha il suo esito
     ident = f"esito-{b.tool}"
     form = form.replace('hx-target="#esito"', f'hx-target="#{ident}"')

@@ -36,9 +36,19 @@ def elenco(tool: list[dict], filtro: str = "") -> str:
     return f'{cerca}<p>{len(giusti)} di {len(tool)} tool.</p><ul>{voci}</ul>'
 
 
-def scheda_tool(t: dict) -> str:
+def selettore(motori: list[str], sistemi_attivi: list[str], scelto: str) -> str:
+    """Il selettore del motore di regole (R-239): preseleziona il campo nei tool che lo accettano."""
+    if not motori:
+        return ""
+    schema = {"type": "string", "enum": motori, "title": "Motore di regole",
+              "description": f"Sistemi attivi: {', '.join(sistemi_attivi)}. (nessuno): decide il file."}
+    return (f'<form method="post" action="/motore">{moduli.campo("motore", schema, False, scelto)} '
+            f'<button type="submit">Usa questo motore</button></form>')
+
+
+def scheda_tool(t: dict, predefiniti: dict[str, str] | None = None) -> str:
     return (f'<p>{esc(t.get("description", ""))}</p>'
-            f'{moduli.modulo(t.get("inputSchema", {}), "/tool/" + t["name"])}'
+            f'{moduli.modulo(t.get("inputSchema", {}), "/tool/" + t["name"], predefiniti)}'
             f'<div id="esito" aria-live="polite"></div>')
 
 

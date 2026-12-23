@@ -36,7 +36,7 @@ def _attr(nome: str, **kw: str) -> str:
                     [f'{k}="{html.escape(v, quote=True)}"' for k, v in kw.items() if v != ""])
 
 
-def campo(nome: str, s: dict, richiesto: bool) -> str:
+def campo(nome: str, s: dict, richiesto: bool, scelto: str = "") -> str:
     """Il controllo HTML di un parametro, con etichetta e descrizione."""
     molti = _ripetibile(s)
     if "oneOf" in s and "type" not in s:
@@ -47,8 +47,8 @@ def campo(nome: str, s: dict, richiesto: bool) -> str:
     if t == "boolean":
         ctrl = f'<input type="checkbox" {_attr(nome, value="1")}>'
     elif t == "enum":
-        ops = "".join(f'<option value="{html.escape(str(v), quote=True)}">{html.escape(str(v))}</option>'
-                      for v in s["enum"])
+        ops = "".join(f'<option value="{html.escape(str(v), quote=True)}"{" selected" if str(v) == scelto else ""}>'
+                      f'{html.escape(str(v))}</option>' for v in s["enum"])
         vuota = "" if richiesto or molti else '<option value="">(nessuno)</option>'
         ctrl = f'<select {_attr(nome)}{" multiple" if molti else ""} {req}>{vuota}{ops}</select>'
     elif t == "array" or molti:
@@ -70,11 +70,12 @@ def campo(nome: str, s: dict, richiesto: bool) -> str:
             f'<small>{desc}</small></label>')
 
 
-def modulo(schema: dict, azione: str) -> str:
+def modulo(schema: dict, azione: str, predefiniti: dict[str, str] | None = None) -> str:
     """Il `<form>` completo di un tool: un controllo per ogni proprietà dello schema."""
     props = schema.get("properties", {})
     req = set(schema.get("required", []))
-    righe = [campo(n, s if isinstance(s, dict) else {}, n in req) for n, s in props.items()]
+    scelti = predefiniti or {}  # vale solo su un `enum` che contiene il valore
+    righe = [campo(n, s if isinstance(s, dict) else {}, n in req, scelti.get(n, "")) for n, s in props.items()]
     corpo = "\n".join(righe) or "<p>Questo tool non ha parametri.</p>"
     return (f'<form method="post" action="{html.escape(azione, quote=True)}" '
             f'hx-post="{html.escape(azione, quote=True)}" hx-target="#esito" hx-swap="innerHTML" '

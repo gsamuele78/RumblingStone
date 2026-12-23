@@ -7,6 +7,12 @@
  "esenzioni": [
   {
    "file": [
+    "plans/esperimenti/promozioni-2026-12-23/scarica_log.sh"
+   ],
+   "ragione": "Scarica con gh circa 250 MB di log delle corse su main: vuole rete e token, ed è il comando di rifacimento di una misura datata, non parte della piattaforma."
+  },
+  {
+   "file": [
     "scripts/blender/*.py"
    ],
    "ragione": "Girano dentro Blender (`import bpy` dentro la funzione principale): non sono eseguibili con Python di sistema. Li lancia scripts/render_map_blender.py con il binario di Blender, assente dal runner."
