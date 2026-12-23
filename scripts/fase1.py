@@ -247,7 +247,7 @@ def main() -> int:
                     help="esce 1 se un bersaglio e' un archivio dichiarato")
     ap.add_argument("--limite", type=int, default=8, metavar="N",
                     help="righe per elenco (norme, bersagli, rami); 0 = tutte. "
-                         "--check conta comunque ogni bersaglio")
+                         "Gli archivi si nominano sempre e --check conta ogni bersaglio")
     args = ap.parse_args()
     if args.limite < 0:
         ap.error("--limite vuole 0 (tutte) o un numero positivo")
@@ -311,7 +311,8 @@ def main() -> int:
     print("    `Bestiario/` e dalla prima colonna di `campaign/state.md`.")
     print("    Non scrivere una lista di nomi: usare questa.\n")
     # Il tetto taglia solo cio' che si stampa: `archiviati` conta ogni
-    # bersaglio, perche' `--check` non deve passare per un elenco corto.
+    # bersaglio, perche' `--check` non deve passare per un elenco corto. Un
+    # archivio (⛔) si nomina sempre: oltre il tetto perde solo il dettaglio.
     archiviati, voci = [], []
     for f in files:
         rel = f.relative_to(ROOT)
@@ -319,7 +320,8 @@ def main() -> int:
         righe_matrice = matrici.get(f.name, [])
         if detto:
             archiviati.append(rel)
-            voci.append([f"    ⛔ {rel}"] + [f"         {d}" for d in detto])
+            dettaglio = not limite or len(archiviati) <= limite
+            print("\n".join([f"    ⛔ {rel}"] + [f"         {d}" for d in detto if dettaglio]))
         if righe_matrice:
             voci.append([f"    📜 {rel} — nominato in una matrice delle versioni:"]
                         + [f"         {r[:150]}" for r in righe_matrice[:2]])

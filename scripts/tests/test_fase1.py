@@ -49,6 +49,11 @@ class TestFase1(unittest.TestCase):
         self.assertLessEqual(len(righe), 3 * 8, r.stdout)
         self.assertGreater(len(tutte), len(righe), "con --limite 0 si vede tutto")
         self.assertIn("--limite 0", r.stdout, "il taglio si dichiara")
+        # un archivio si nomina sempre: chi legge non deve modificarlo per un elenco corto
+        archivi = [x for x in tutte if x.startswith("    ⛔")]
+        self.assertGreater(len(archivi), 1)
+        stretta = self.corri("--limite", "1", "07_*/*.md").stdout.splitlines()
+        self.assertEqual([x for x in stretta if x.startswith("    ⛔")], archivi)
 
     def test_il_tetto_non_nasconde_un_archivio_a_check(self):
         snap = next(ROOT.rglob("_SNAPSHOT-STORICO.md"))

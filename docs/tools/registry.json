@@ -11564,7 +11564,7 @@
           "type": "int",
           "required": false,
           "default": 8,
-          "desc": "righe per elenco (norme, bersagli, rami); 0 = tutte. --check conta comunque ogni bersaglio"
+          "desc": "righe per elenco (norme, bersagli, rami); 0 = tutte. Gli archivi si nominano sempre e --check conta ogni bersaglio"
         }
       ],
       "inputs": [
@@ -15161,7 +15161,7 @@
           "default": 10,
           "choices": null,
           "repeatable": false,
-          "desc": "Righe per elenco di --ordine e --rientro; 0 = tutte, negativo esce 2."
+          "desc": "Righe per elenco di --ordine e per tipo di deviazione di --rientro; 0 = tutte, negativo esce 2."
         },
         {
           "name": "--github",

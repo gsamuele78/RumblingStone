@@ -487,11 +487,31 @@ def con_pr_entrata(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None)
 LIMITE = 10  # righe per elenco di --ordine e --rientro; 0 = tutte (R-117, quarto lotto)
 
 
-def taglia(righe: list[str], limite: int, prefisso: str = "  ") -> list[str]:
-    """Le prime `limite` righe e, se ne restano, una riga che dice quante e come vederle (0 = tutte)."""
+def taglia(righe: list[str], limite: int, prefisso: str = "  ", tieni=None) -> list[str]:
+    """Le prime `limite` righe e, se ne restano, una riga che dice quante e come vederle (0 = tutte).
+
+    `tieni` riconosce la riga che chi legge cerca: la prima che lo soddisfa resta anche oltre il tetto."""
     if not limite or len(righe) <= limite:
         return righe
-    return righe[:limite] + [f"{prefisso}… e altri {len(righe) - limite} (`--limite 0` per tutti)"]
+    mostrate = righe[:limite]
+    if tieni and not any(map(tieni, mostrate)):
+        mostrate += [r for r in righe[limite:] if tieni(r)][:1]
+    resto = len(righe) - len(mostrate)
+    return mostrate + ([f"{prefisso}… e altri {resto} (`--limite 0` per tutti)"] if resto else [])
+
+
+TIPI_RIENTRO = ("ha una PR entrata senza", "non ha un nodo. Aggiungi sotto", "non ha un nodo. Aggiungi «Thread",
+                "è [x] senza prova", "attende Jfs e non ha una card", "è aperto da", "è [~] ma nessun thread")
+
+
+def taglia_rientri(righe: list[str], limite: int) -> list[str]:
+    """Il tetto vale per ogni tipo di deviazione: 91 proposte di Visto non devono nascondere un thread senza nodo."""
+    if not limite:
+        return righe
+    gruppi: dict[int, list[str]] = {}
+    for r in righe:
+        gruppi.setdefault(next((i for i, t in enumerate(TIPI_RIENTRO) if t in r), len(TIPI_RIENTRO)), []).append(r)
+    return [x for g in gruppi.values() for x in taglia(g, limite, "")]
 
 
 def sequenza(punti: list[dict], entrati: dict[str, str] | None = None, limite: int = 0) -> list[str]:
@@ -507,15 +527,8 @@ def sequenza(punti: list[dict], entrati: dict[str, str] | None = None, limite: i
             if not aperte and p["id"] in (entrati or {}):
                 esito = "pronto, ma ha già una PR su main: serve il Visto (--rientro)"
         righe.append(f"  {p['campi']['Ordine'].strip():>3}. {p['id']} {p['titolo'][:60]} · {esito}")
-    # il primo pronto è il prossimo: resta visibile anche oltre il tetto
-    primo = next((r for r in righe if "· pronto" in r), None)
-    if limite and primo and righe.index(primo) >= limite:
-        mostrate = righe[:limite] + [primo]
-        resto = len(righe) - limite - 1
-        if resto:
-            mostrate.append(f"  … e altri {resto} (`--limite 0` per tutti)")
-    else:
-        mostrate = taglia(righe, limite)
+    # il primo pronto è il prossimo: resta visibile anche oltre il tetto. «pronto, ma ha già una PR» non lo è
+    mostrate = taglia(righe, limite, tieni=lambda r: r.endswith("· pronto"))
     return ["Sequenza concordata (campo Ordine; il primo pronto è il prossimo):"] + (mostrate or ["  nessun punto con Ordine"])
 
 
@@ -535,7 +548,7 @@ def ordine(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None = None, 
     bloccati = [p["id"] for p in non_pronti if p["id"] not in in_sospeso]
     # un nodo in sospeso (attende una scelta) ferma solo ciò che ne dipende: i rami indipendenti proseguono (regola 17)
     return ["Pronti a partire (uno alla volta, WIP 1), indipendenti dai nodi in sospeso:"] + \
-           taglia([f"  {r}" for r in righe], limite) + \
+           taglia([f"  {r}" for r in righe], limite, tieni=lambda r: not r.endswith("serve il Visto")) + \
            sequenza(punti, entrati, limite) + \
            ["Attendono Jfs (non bloccano gli altri rami):"] + taglia([f"  {r}" for r in attesa], limite) + \
            [f"Fermi solo per un nodo in sospeso: {len(in_sospeso)}", f"Bloccati da una dipendenza aperta: {len(bloccati)}"]
@@ -2477,7 +2490,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--blocchi", default="", help="nodi con un 🔴, un bug o una misura peggiore, separati da virgola")
     ap.add_argument("--rientro", action="store_true", help="elenca le deviazioni e come riportarle nel piano")
     ap.add_argument("--limite", type=int, default=LIMITE, metavar="N",
-                    help=f"righe per elenco di --ordine e --rientro (default {LIMITE}, 0 = tutte)")
+                    help=f"righe per elenco di --ordine e per tipo di deviazione di --rientro (default {LIMITE}, 0 = tutte)")
     ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
     ap.add_argument("--colloca", default=None, metavar="TESTO",
                     help="dove entra una richiesta nuova: ondata, tipo, fiducia (modo base o completo, soglia misurata; R-139). Esce 0 sopra la soglia, 3 sotto")
@@ -2740,7 +2753,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.rientro:
         lav = lavoro_in_git()
         r = rientri(punti, oggi, deriva(testo, a.github), titoli, lav if isinstance(lav, dict) else None)
-        print("\n".join(taglia([f"- {x}" for x in r], a.limite, "")) if r else "Nessuna deviazione: ogni lavoro ha il suo nodo.")
+        print("\n".join(taglia_rientri([f"- {x}" for x in r], a.limite)) if r else "Nessuna deviazione: ogni lavoro ha il suo nodo.")
         return 1 if a.check and errori else 0
     if a.milestone:
         stati = None

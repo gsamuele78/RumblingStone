@@ -4601,7 +4601,7 @@
           },
           "limite": {
             "type": "integer",
-            "description": "righe per elenco (norme, bersagli, rami); 0 = tutte. --check conta comunque ogni bersaglio"
+            "description": "righe per elenco (norme, bersagli, rami); 0 = tutte. Gli archivi si nominano sempre e --check conta ogni bersaglio"
           }
         },
         "required": [
@@ -6051,7 +6051,7 @@
           },
           "limite": {
             "type": "integer",
-            "description": "Righe per elenco di --ordine e --rientro; 0 = tutte, negativo esce 2."
+            "description": "Righe per elenco di --ordine e per tipo di deviazione di --rientro; 0 = tutte, negativo esce 2."
           },
           "github": {
             "type": "boolean",
