@@ -2380,6 +2380,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Seguito possibile: una direttiva nei sorgenti per i soli 9 casi. Non provata, non in questo nodo.
   - Criteri:
     - [ ] il titolo ha sotto il suo testo nella stessa colonna e il segnalibro punta alla sua pagina · `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`
+    - [ ] un numero lungo nel medaglione di un titolo («0-bis») sta su una riga · `python3 -m pytest -q scripts/tests/test_medaglione.py`
     - [ ] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
 
