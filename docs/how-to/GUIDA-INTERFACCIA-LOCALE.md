@@ -64,13 +64,16 @@ un momento del lavoro, e ogni modulo ha il suo riquadro di esito.
 | `/schermata/materiali` | Produrre recap, handout e booklet. |
 | `/schermata/mappa` | Disegnare una mappa, controllare le griglie, esportare per il tavolo virtuale. |
 
-La chiusura chiede l'API con `--allow-write`. `session_wizard` è un tool che scrive, quindi in sola
-lettura l'API rifiuta anche la richiesta delle domande (`--domande`), e la schermata lo dice. Per
-usarla riavvia l'API così e poi riavvia l'interfaccia:
+La chiusura chiede l'API con `--allow-write`, perché `session_wizard` è un tool che scrive. In sola
+lettura la schermata non chiama l'API: dice di riavviarla così e di riavviare l'interfaccia. Il flag
+abilita tutti i tool che scrivono, non solo la chiusura.
 
 ```bash
 python3 scripts/dm.py api --allow-write
 ```
+
+L'invio scrive il log e lo committa sul ramo di gruppo (`campaign/group.yaml`). Da un altro ramo,
+quando il gruppo è configurato, o da `main`, l'esito è «non riuscito» e il log non viene scritto.
 
 Un campo lasciato vuoto prende il valore predefinito del wizard; i giocatori sono quelli dell'ultima
 sessione. Nei campi lunghi ogni riga diventa una voce del log, nel riassunto un paragrafo. Un modulo
@@ -78,7 +81,8 @@ senza titolo né riassunto è rifiutato (400) e non scrive niente. Il wizard rif
 un numero di sessione non validi, con codice di uscita 2.
 
 Durante l'invio il bottone resta disattivato. Senza JavaScript questa protezione manca: un secondo
-clic manda il modulo un'altra volta.
+invio scrive una seconda sessione, numerata dopo la prima, con un secondo commit. Prima di reinviare
+controlla il log con `git log --oneline -3`.
 
 ## Come si usa
 
@@ -89,8 +93,8 @@ clic manda il modulo un'altra volta.
 3. «Esegui» manda il modulo e mostra stato, durata, codice di uscita e uscita del tool. Con htmx si
    sostituisce solo il riquadro sotto il modulo; senza JavaScript il modulo parte come un form normale
    e la pagina si ricarica con l'esito. Anche un errore
-   compare lì: campo sbagliato, tool sconosciuto, modulo troppo grande, argomento troppo lungo per
-   lanciare il tool.
+   compare lì: campo sbagliato, tool sconosciuto, argomento troppo lungo per lanciare il tool. Un
+   modulo oltre 256 KiB mostra «Richiesta non valida.».
 
 La barra in alto dice se l'API è in sola lettura. I tool che scrivono canone partono solo se l'API è
 stata avviata con `--allow-write`, e il DM tiene l'occhio sopra (ADR-0007).
@@ -116,7 +120,10 @@ oltre il tempo massimo della richiesta finisce in errore.
 
 La prova automatica parla con un'API vera su una porta libera e con un tool finto, ma non apre un
 browser. htmx e il modulo sono stati provati a parte in Chromium headless con Playwright: un comando
-riuscito, un errore 403 mostrato nel riquadro dell'esito e un parametro ripetibile. L'usabilità delle
+riuscito, un errore 403 mostrato nel riquadro dell'esito e un parametro ripetibile. È stata inviata anche una
+chiusura piena, su un clone usa e getta nel ramo `campaign-group-prova`: una sola richiesta POST, il
+log scritto e committato nel clone, i giocatori presi dall'ultima sessione, nessun errore JavaScript
+e il repo vero intatto. L'usabilità delle
 pagine non l'ha ancora giudicata una persona. Il tracker di combattimento e i dadi al tavolo restano
 fuori dal ripiego (ADR-0181 §6): senza Foundry il tavolo usa i booklet.
 

@@ -34,7 +34,7 @@ SCHERMATE: tuple[Schermata, ...] = (
         Blocco("validate_corredo", "Controllare il corredo da stampare"))),
     Schermata("scheda", "Cercare una scheda", "Creature, PNG e antagonisti del Bestiario.", (
         Blocco("cerca_scheda", "Cerca o apri una scheda",
-               "Scrivi le parole nel primo campo, oppure il percorso di una scheda nel secondo."),)),
+               "Scrivi le parole nel primo campo, oppure il percorso di una scheda .md dentro Bestiario/ nel secondo."),)),
     Schermata("stato", "Stato della campagna", "Il cruscotto §0 di campaign/state.md.", (
         Blocco("leggi_stato", "Leggere un'altra sezione",
                "Il numero della sezione, oppure l'elenco dei titoli."),)),
