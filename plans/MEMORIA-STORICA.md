@@ -7039,7 +7039,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 ### MS-0571 · 2026-12-23 · R-322, schede non verificabili: lotti 4 e 5
 
 - **Data:** 2026-12-23
-- **PR:** —
+- **PR:** #1067
 - **ADR:** —
 - **Nodo:** R-322
 - **Temi:** verifica_talenti non verificabili gradi abilità prerequisiti PCGen pcg preclass predeity danno balista macchine d'assedio Siege Engines mastro artigliere PREMULT PRERACE PREREGION Strong Soul revisione a freddo
