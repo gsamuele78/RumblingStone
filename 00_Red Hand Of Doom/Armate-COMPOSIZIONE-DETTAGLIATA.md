@@ -215,7 +215,7 @@ Contingente Shaar, ~480 unità. Revolt trigger se PG diplomazia.
 
 | Unità | CR | File | Note |
 |---|---|---|---|
-| Loxo Warrior 3 | 4 | [CANONE — DM 2026-05-05] `Bestiario/mostri/loxo-warrior3-cr4.md` | MM II Loxo + Warrior 3 |
+| Loxo Warrior 4 | 4 | [CANONE — DM 2026-05-05] `Bestiario/mostri/loxo-warrior3-cr4.md` | MM II Loxo + Warrior 4 |
 | Loxo Shaman 6 | 7 | [CANONE — DM 2026-05-05] `Bestiario/mostri/loxo-shaman6-cr7.md` | Druid variant |
 | Centaur Ranger 4 (corrotto) | 5 | [CANONE — DM 2026-05-05] `Bestiario/mostri/centaur-ranger4-corrupted-cr5.md` | MM Centaur + Ranger 4 |
 | Centaur Chieftain (Fighter 6) | 7 | [CANONE — DM 2026-05-05] `Bestiario/mostri/centaur-chieftain-cr7.md` | Leader band |

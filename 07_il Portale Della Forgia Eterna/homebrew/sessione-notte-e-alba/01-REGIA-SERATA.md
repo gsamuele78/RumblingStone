@@ -1,4 +1,5 @@
 # Regia della serata — dal barile al drago
+<!-- detto: regia -->
 
 > **Cos'è.** La scaletta della serata, in ordine di gioco. Non riscrive il
 > master: dice **quale paragrafo aprire, quando, per quanto**, cosa consegnare

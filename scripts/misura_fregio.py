@@ -20,7 +20,7 @@ fregio c'è, dove sta, quanto pesa sulla pagina e se leggerlo costa fatica.
 | `colori_distinti` | quanti colori compaiono nelle linguette |
 | `contrasto_etichetta` | WCAG 2.1 SC 1.4.3 fra il colore del testo e quello della linguetta, minimo 4,5 |
 | `posizione_costante` | la linguetta sta alla stessa quota su tutte le pagine che la portano |
-| `testo_orizzontale_uguale` | col `--base`: il testo orizzontale di ogni pagina, il corpo, identico al PDF di main (zero densità in più) |
+| `testo_uguale`, `righe_perse` | col `--base`: ogni riga di main ricompare lettera per lettera nel volume nuovo (il testo non cambia; a capo e numero di pagina possono cambiare). La testatina di main e la linguetta vecchia non contano. Dal 2026-12-18 il fregio toglie la testatina e il margine alto scende: il confronto è sull'intero volume, non più pagina per pagina |
 
 I tre tipi leggono la linguetta in modo diverso perché gli AP la fanno
 diversa: Paizo è un rettangolo pieno d'angolo, senza testo; Wizards è
@@ -37,7 +37,7 @@ repo); qui entrano solo le misure.
 from __future__ import annotations
 
 import argparse
-import hashlib
+import collections
 import json
 import statistics
 import sys
@@ -81,7 +81,8 @@ def _linguette(pagina, tipo: str) -> list[dict]:
         rc = d["rect"]
         if not f or rc.width < 8 or rc.width > 45 or rc.height < 20:
             continue
-        if rc.y0 > 5 or rc.y1 > r.height * 0.8:
+        # la nostra parte dal bordo superiore a 0,5 cm (ADR-0184): 16 pt di tolleranza
+        if rc.y0 > 16 or rc.y1 > r.height * 0.8:
             continue
         a_destra = rc.x0 > r.width - fascia
         a_sinistra = rc.x1 < fascia
@@ -92,19 +93,63 @@ def _linguette(pagina, tipo: str) -> list[dict]:
     return out[:1]
 
 
-def _testo_orizzontale(pagina, fuori=None) -> str:
-    """Il testo orizzontale della pagina; `fuori` esclude lo spazio della linguetta (il suo numero di capitolo)."""
+# sotto questa quota (pt dal bordo alto) una riga è la testatina di main: il corpo
+# comincia a 2,1 cm = 59,5 pt. La testatina non c'è più col fregio (ADR-0184).
+QUOTA_CORPO_MAIN_PT = 59.5
+
+
+def _righe(pagina) -> list[dict]:
+    """Le righe di testo della pagina, con l'inchiostro di ogni span.
+
+    Il riquadro di uno span di PyMuPDF include lo spazio finale della riga,
+    che si stampa dopo l'ultima lettera: misurare su quello dice che il testo
+    tocca la linguetta quando non la tocca. Qui il bordo è quello delle lettere.
+    """
     import pymupdf
-    righe = []
-    for b in pagina.get_text("dict")["blocks"]:
+    out = []
+    for b in pagina.get_text("rawdict")["blocks"]:
         if b["type"]:
             continue
         for ln in b["lines"]:
-            if ln["dir"] == (1.0, 0.0):
-                if fuori is not None and pymupdf.Rect(ln["bbox"]).intersects(fuori):
+            spans = []
+            for sp in ln["spans"]:
+                lettere = [c for c in sp["chars"] if c["c"].strip()]
+                if not lettere:
                     continue
-                righe.append("".join(s["text"] for s in ln["spans"]))
-    return hashlib.sha1("\n".join(righe).encode()).hexdigest()
+                ink = pymupdf.Rect(
+                    min(c["bbox"][0] for c in lettere), min(c["bbox"][1] for c in lettere),
+                    max(c["bbox"][2] for c in lettere), max(c["bbox"][3] for c in lettere))
+                spans.append({"text": "".join(c["c"] for c in sp["chars"]), "ink": ink,
+                              "color": sp["color"], "bbox": sp["bbox"]})
+            if spans:
+                ink_riga = spans[0]["ink"]
+                for sp in spans[1:]:
+                    ink_riga = ink_riga | sp["ink"]
+                out.append({"dir": ln["dir"], "spans": spans, "ink": ink_riga,
+                            "blocco": b["bbox"]})
+    return out
+
+
+def _testi_corpo(doc, nums, tipo: str, sotto_testatina: bool = False) -> list[str]:
+    """Le lettere di ogni riga del corpo (non linguetta, non testatina di main)."""
+    out = []
+    for n in nums:
+        if n > len(doc):
+            continue
+        p = doc[n - 1]
+        lg = _linguette(p, tipo)
+        zona = lg[0]["rect"] if lg else None
+        for ln in _righe(p):
+            if ln["dir"] != (1.0, 0.0):
+                continue
+            if zona is not None and ln["ink"].intersects(zona):
+                continue
+            if sotto_testatina and ln["ink"].y1 <= QUOTA_CORPO_MAIN_PT:
+                continue
+            t = "".join(ch for sp in ln["spans"] for ch in sp["text"] if ch.isalpha())
+            if len(t) >= 7:
+                out.append(t)
+    return out
 
 
 def misura(pdf: Path, tipo: str, base: Path | None, pagine: range | None) -> dict:
@@ -132,6 +177,7 @@ def misura(pdf: Path, tipo: str, base: Path | None, pagine: range | None) -> dic
                 etichette += 1
                 con[lato] += 1
             continue
+        righe = _righe(p)
         for lg in _linguette(p, tipo):
             rc = lg["rect"]
             con[lg["lato"]] += 1
@@ -141,16 +187,13 @@ def misura(pdf: Path, tipo: str, base: Path | None, pagine: range | None) -> dic
             bordi.append(round(bordo / MM, 1))
             y0s.append(round(rc.y0, 1))
             colori.add(tuple(round(c, 2) for c in lg["fill"]))
-            for b in p.get_text("dict")["blocks"]:
-                if b["type"] != 0:
-                    continue
-                for ln in b["lines"]:
-                    for s in ln["spans"]:
-                        if pymupdf.Rect(s["bbox"]).intersects(rc) and s["text"].strip():
-                            etichette += 1
-                            # il numero nel medaglione sta su un fondo chiaro: si misura l'etichetta
-                            if s["bbox"][3] < rc.y1 - 26:
-                                contrasti.append(round(contrasto(int_a_rgb(s["color"]), lg["fill"]), 1))
+            for ln in righe:
+                for sp in ln["spans"]:
+                    if sp["ink"].intersects(rc) and sp["text"].strip():
+                        etichette += 1
+                        # il numero nel medaglione sta su un fondo chiaro: si misura l'etichetta
+                        if sp["ink"].y1 < rc.y1 - 26:
+                            contrasti.append(round(contrasto(int_a_rgb(sp["color"]), lg["fill"]), 1))
             # che cosa sta sotto la linguetta (la linguetta sta sopra a tutto)
             sotto = 0
             for im in p.get_image_info():
@@ -164,14 +207,14 @@ def misura(pdf: Path, tipo: str, base: Path | None, pagine: range | None) -> dic
             sotto_il_fregio.append(sotto)
             lato_x = rc.x0 if lg["lato"] == "destra" else rc.x1
             dist = []
-            for b in p.get_text("dict")["blocks"]:
-                if b["type"] != 0 or not any(ln["dir"] == (1.0, 0.0) for ln in b["lines"]):
+            for ln in righe:
+                if ln["dir"] != (1.0, 0.0) or ln["blocco"][1] >= rc.y1:
                     continue
-                bb = b["bbox"]
-                if lg["lato"] == "destra" and bb[2] <= lato_x + 0.1 and bb[1] < rc.y1:
-                    dist.append(lato_x - bb[2])
-                if lg["lato"] == "sinistra" and bb[0] >= lato_x - 0.1 and bb[1] < rc.y1:
-                    dist.append(bb[0] - lato_x)
+                ink = ln["ink"]
+                if lg["lato"] == "destra" and ink.x1 <= lato_x + 0.1:
+                    dist.append(lato_x - ink.x1)
+                if lg["lato"] == "sinistra" and ink.x0 >= lato_x - 0.1:
+                    dist.append(ink.x0 - lato_x)
             if dist:
                 distanze.append(round(min(dist), 1))
     r = {
@@ -194,17 +237,20 @@ def misura(pdf: Path, tipo: str, base: Path | None, pagine: range | None) -> dic
             "contrasto_etichetta": min(contrasti) if contrasti else None,
         })
     if base_doc is not None:
-        diverse = []
-        for n in nums:
-            if n > len(base_doc):
-                continue
-            lg = _linguette(doc[n - 1], tipo)
-            zona = lg[0]["rect"] + (-2, 0, 2, 28) if lg else None
-            if _testo_orizzontale(doc[n - 1], zona) != _testo_orizzontale(base_doc[n - 1], zona):
-                diverse.append(n)
+        # Il confronto è sull'intero volume, non pagina per pagina: col fregio
+        # la testatina non c'è più e il corpo guadagna spazio, quindi il testo
+        # scorre diversamente. Si chiede che ogni riga di main ricompaia, lettera
+        # per lettera, nel volume nuovo (a capo diverso, stesse lettere). Le
+        # righe ripetute in main (intestazioni di tabella «(segue)») non contano:
+        # il loro numero dipende dai punti di rottura, e il testo no.
+        da_main = _testi_corpo(base_doc, nums, tipo, sotto_testatina=True)
+        da_nuovo = "".join(_testi_corpo(doc, nums, tipo))
+        # «(segue)» è l'intestazione che una tabella lunga ripete su ogni pagina:
+        # quante volte compare dipende dove cade il punto di rottura, non dal testo
+        perse = sorted({t for t in da_main if not t.endswith("segue") and t not in da_nuovo})
         r["pagine_base"] = len(base_doc)
-        r["pagine_con_testo_orizzontale_diverso"] = len(diverse)
-        r["testo_orizzontale_uguale"] = len(doc) == len(base_doc) and not diverse
+        r["righe_perse"] = len(perse)
+        r["testo_uguale"] = not perse
     return r
 
 
@@ -241,8 +287,8 @@ def main(argv: list[str] | None = None) -> int:
         guasti.append("copre il testo")
     if r.get("contrasto_etichetta") is not None and r["contrasto_etichetta"] < CONTRASTO_MIN:
         guasti.append("contrasto sotto 4,5")
-    if r.get("testo_orizzontale_uguale") is False:
-        guasti.append("il corpo del testo è cambiato")
+    if r.get("testo_uguale") is False:
+        guasti.append("il testo del volume è cambiato (lettere diverse da main)")
     for g in guasti:
         print("✗", g, file=sys.stderr)
     return 1 if guasti else 0

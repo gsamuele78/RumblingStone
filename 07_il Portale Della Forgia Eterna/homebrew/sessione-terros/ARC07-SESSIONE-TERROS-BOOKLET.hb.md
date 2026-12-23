@@ -2113,7 +2113,7 @@ muove, ed è fuori dallo scontro, costretto a guardare.
 | i Bracieri | i guanti di Tordek, con una coscienza da vecchio fabbro | in nanico, dentro la mente di Tordek, per frasi corte. Parlano al completamento, e poi di rado |
 
 {{note
-##### Sentinella Silenziosa (Golem di Mithral)
+##### Sentinella Silenziosa (Golem di Mithral) · GS 11
 **CA** 29, contatto 10, colto 27 (−2 taglia, +2 DES, +19 naturale) · **pf** 160 (18 DV) · *scheda in appendice*
 }}
 
@@ -2222,7 +2222,7 @@ golem (~5.000 mo di frammenti di mithral).
 
 ---
 
-## §8 — BOSS: TERROS L'ANTICO (CR 15 · «Hard Mode» voluto) — economia d'azione 3.5
+## §8 — BOSS: TERROS L'ANTICO («Hard Mode» voluto) — economia d'azione 3.5
 
 ### SCENA 8 — Terros l'Antico
 
@@ -3609,7 +3609,7 @@ di chi prepara la casa prima che l'ospite arrivi.*
 
 {{monster,frame
 ## Sentinella Silenziosa (Golem di Mithral)
-*Costrutto Enorme*
+*Costrutto Enorme* · GS 11
 ___
 **Taglia** Enorme · **Spazio** 4,5 m (3×3 quadretti) · **Portata** 4,5 m (3 quadretti)
 **Iniziativa** +2
