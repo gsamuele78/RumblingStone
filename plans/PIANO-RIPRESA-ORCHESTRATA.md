@@ -2401,6 +2401,18 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] nessun booklet senza piè o sopra i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le pagine stampate · `non verificabile: la rilettura sta a Jfs`
 
+- [ ] **R-350** Nei booklet un titolo non resta in fondo alla colonna senza il suo contenuto
+  - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: R-335 · Dal: 2026-12-22 · Fonte: Jfs 2026-12-22 sulla prova completa del booklet di Terros · Budget: 10 · Milestone: v1.5.0
+  - Chiusura: il `show heading` del tema ridà al titolo un blocco `sticky`; segnalibri e rimandi restano quelli di prima.
+  - Misura: `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`; sui 22 manifest col piè su tutti i titoli spariscono il rientro di prima riga e quello del primo paragrafo sotto; contro main bd8a4e9d i titoli in fondo colonna vanno da 95 a 8, le pagine da 1440 a 1435, con segnalibri identici.
+  - Limite dichiarato: 7 titoli restano sotto la propria tabella o mappa salita in cima alla pagina (volume d'arco 07, pp. 96, 99 e 302; serata Resurrezione p. 35; sessione Terros p. 47; Palio p. 42; abbazia p. 7); l'ottavo è la pagina divisoria «Appendice: le mappe». Mandare il float in fondo pagina li curava ma sbagliava 7 numeri dell'indice dell'abbazia.
+  - Seguito possibile: una direttiva nei sorgenti per i soli 7 casi. Non provata, non in questo nodo.
+  - Criteri:
+    - [x] il titolo ha sotto il suo testo nella stessa colonna e il segnalibro punta alla sua pagina · `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`
+    - [x] un numero lungo nel medaglione di un titolo («0-bis») sta su una riga · `python3 -m pytest -q scripts/tests/test_medaglione.py`
+    - [x] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.
