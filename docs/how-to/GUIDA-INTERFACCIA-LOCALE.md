@@ -102,8 +102,10 @@ quanto la sessione del browser). Un valore fuori elenco è rifiutato con 400.
 
 Limiti:
 
-- Il menu offre i quattro motori anche se un sistema è spento in `sistemi.toml`: l'elenco viene dal
-  manifest dei tool.
+- Il menu offre i quattro motori anche se un sistema è spento in `sistemi.toml`, perché l'elenco
+  viene dal manifest dei tool. Funzionano anche con il sistema spento: con `attivi = ["dnd35"]`,
+  `verifica_scheda` con `pf1e` e con `rumblingstone` dà la stessa uscita di prima (misura del
+  23/12/2026).
 - Il `--sistema` di `regola_consulta` è un altro asse (quale sistema consultare) e il menu non lo
   tocca.
 

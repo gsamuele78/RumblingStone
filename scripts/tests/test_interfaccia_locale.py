@@ -484,6 +484,30 @@ class TestModuloWizardLog(unittest.TestCase):
                 self.assertIn(f"- prima {k}\n- seconda {k}", log)
 
 
+class TestInvioComeIlBrowser(BaseRegistrata):
+    """Il POST di un modulo senza JavaScript, con l'`Origin` che il browser ricava dalla pagina."""
+
+    sola_lettura = False  # così la chiusura ha il modulo: il client è finto e non scrive
+
+    def _invia(self, pagina: str, azione: str, dati: dict) -> int:
+        st, corpo, h = self.chiedi("GET", pagina)
+        self.assertEqual(st, 200)
+        self.assertIn(f'action="{azione}"', corpo)
+        # Fetch, «append a request Origin header», POST di navigazione verso la stessa origine
+        origine = f"http://127.0.0.1:{self.ui.porta}"
+        if h["Referrer-Policy"] == "no-referrer":
+            origine = "null"
+        return self.chiedi("POST", azione, dati, {"Origin": origine, "Sec-Fetch-Site": "same-origin"})[0]
+
+    def test_invio_senza_javascript_di_un_tool_del_motore_e_della_chiusura(self):
+        for pagina, azione, dati, atteso in (
+                ("/tool/leggi_stato", "/tool/leggi_stato", {}, 200),
+                ("/", "/motore", {"motore": "pf1e"}, 303),
+                ("/schermata/chiusura", "/schermata/chiusura", {"title": "Guado"}, 200)):
+            with self.subTest(azione=azione):
+                self.assertEqual(self._invia(pagina, azione, dati), atteso)
+
+
 class TestModuli(unittest.TestCase):
     def test_una_scelta_ripetibile_e_una_selezione_multipla(self):
         ramo = {"type": "string", "enum": ["a", "b", "c"]}
