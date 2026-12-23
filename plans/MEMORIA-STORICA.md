@@ -7196,3 +7196,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Dopo la revisione a freddo** (`code-reviewer`, `security-auditor`): i campi lunghi della chiusura partono come lista di righe (prima ogni lettera diventava un paragrafo); `leggi_stato` trova anche i titoli `## N.`; il wizard esce 2 su `date`, `number`, `--out` o tipi non validi; il modulo di chiusura vuoto è un 400 e il bottone si disattiva durante l'invio; `players` vuoto prende quelli dell'ultima sessione; un argomento che il sistema non lancia dà una busta di rifiuto.
 - **Prova in browser:** una chiusura piena inviata da Chromium headless su un clone usa e getta (ramo `campaign-group-prova`): una sola POST, log scritto e committato nel clone, giocatori presi dall'ultima sessione, nessun errore JavaScript, repo vero intatto.
 - **Questioni aperte:** il lavoro lungo (`Prefer: respond-async`) non è ancora usato; l'usabilità delle pagine non è giudicata da una persona; senza JavaScript un secondo invio scrive una seconda sessione con un secondo commit.
+
+### MS-0583 · 2026-12-23 · R-239: il motore di regole si sceglie dall'interfaccia
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-239
+- **Temi:** r-239 motore api interfaccia locale cookie origin referrer-policy 403
+- **Origine:** nodo R-239 del piano di ripresa; numero di voce provvisorio fino al merge.
+- **Testo:** l'API ha `GET /v1/motori` (sistemi attivi e motori) e il contratto generato ha `components.schemas.Motore`, ricavato dall'`enum` di `motore` nel manifest. L'interfaccia ha un menu che salva la scelta nel cookie `motore` e preseleziona il campo nei tool che lo vincolano, oggi `verifica_scheda`. Il criterio 1 del nodo puntava a un file inesistente e ora legge `docs/tools/openapi.json`.
+- **Difetto corretto:** nel codice unito con R-238 (#1073) senza JavaScript ogni invio dei moduli riceveva 403, perché `Referrer-Policy: no-referrer` faceva mandare `Origin: null` e il controllo dell'origine lo rifiutava. Ora l'intestazione è `same-origin`. La voce MS-0582 descrive il doppio invio senza JavaScript: fino a questa correzione l'invio non partiva affatto.
+- **Decisioni:** il cookie si legge dividendo su «;», perché `SimpleCookie` scarta tutto davanti a un cookie malformato di un'altra applicazione su 127.0.0.1. Il menu non si filtra sui sistemi attivi. Il `--sistema` di `regola_consulta` è un altro asse e resta com'è.
+- **Misura:** `pytest test_api.py test_interfaccia_locale.py`: 72 passati; con `-k motore` 10 passati.
+- **Verifica:** prova a mano in Chromium con e senza JavaScript; la CI non apre un browser.
+- **Questioni aperte:** il menu offre `pf1e` e gli altri anche con il sistema spento in `sistemi.toml`; le sei schermate curate non includono `verifica_scheda`, quindi lì la scelta oggi non ha campi da preselezionare.

@@ -31,6 +31,7 @@ Tutte chiedono `Authorization: Bearer TOKEN`.
 |---|---|
 | `GET /v1/salute` | versione, `sola_lettura`, numero dei tool |
 | `GET /v1/tool` | l'elenco dei tool esposti, con lo schema d'ingresso (come `tools/list` di MCP) |
+| `GET /v1/motori` | `versione`, `sistemi_attivi` (da `sistemi.toml`) e `motori` (i valori di `motore`) |
 | `POST /v1/tool/{nome}` | esegue il tool con gli argomenti nel corpo JSON; risponde 200 con la busta |
 | `GET /v1/lavori/{id}` | stato di un lavoro: `in_corso` o `finito`, con la busta quando ha finito |
 
@@ -39,6 +40,11 @@ T="$DM_API_TOKEN"
 curl -s -H "Authorization: Bearer $T" http://127.0.0.1:8765/v1/salute
 curl -s -H "Authorization: Bearer $T" -X POST -d '{}' http://127.0.0.1:8765/v1/tool/regole_claude
 ```
+
+**Motori di regole.** `motori` è l'`enum` del parametro `motore` dei tool che lo vincolano
+(`srd35`, `dnd35`, `pf1e`, `rumblingstone`), letto dal manifest; nel contratto è
+`components.schemas.Motore`. Non si restringe ai sistemi attivi, che stanno nell'altro campo. Un
+`motore` fuori elenco passato a un tool è rifiutato con 422.
 
 **Lavori lunghi.** Con l'intestazione `Prefer: respond-async` (RFC 7240, §4.1: il client dice
 di preferire una risposta asincrona e il server può rispondere 202) il server avvia il tool in un
