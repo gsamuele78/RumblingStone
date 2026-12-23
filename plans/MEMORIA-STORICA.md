@@ -7271,7 +7271,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Limite:** il ruleset di `main` richiede solo «Validate skills & scripts», «Build skill packages», «Convertitori (import su 3.13)» e «Riscontro SRD (ARC-08)». Pedine e varianti (job «Misure di stampa dei booklet») e verificatori (job «Verificatori delle regole sulle schede (ADR-0124)») diventano rossi ma non fermano il merge finché Jfs non aggiunge i due job dal web.
 - **Questioni aperte:** la voce `instradamento_agenti` di `plans/eval/componenti.json` e scikit-learn restano `testing`, ma il runner ora blocca anche su di loro, contro ADR-0099: scelta di Jfs. Il +5% di tempo e il «nessun test in meno» di ADR-0099 §3 non sono misurati.
 
-### MS-0588 · 2026-12-23 · R-324: le pregenerate PF1e lette come sei schede, iniziativa di Tesio Marca a +6
+### MS-0589 · 2026-12-23 · R-324: le pregenerate PF1e lette come sei schede, iniziativa di Tesio Marca a +6
 
 - **Data:** 2026-12-23
 - **PR:** —
