@@ -186,11 +186,22 @@ class Griglia:
         self.H = len(self.celle)
         self.W = max(len(r) for r in self.celle)
         self.locali = {n(k): v for k, v in g["local_legend"].items()}
+        self._vestite = None
 
     def at(self, x: int, y: int):
         if not (0 <= y < self.H and 0 <= x < len(self.celle[y])):
             return FUORI
         return self.celle[y][x]
+
+    def muro(self, x: int, y: int) -> bool:
+        """Muro per le regole, o disegnato come muro da `@veste`: il dato 🔳 di un
+        camminamento vestito 🏰 e' un muro col passaggio in cima, e regge una porta."""
+        if murario(self.at(x, y)):
+            return True
+        if self._vestite is None:
+            self._vestite = R._vestita(self.g)["rows"]
+        riga = self._vestite[self.righe[y]] if 0 <= y < self.H else []
+        return 0 <= x < len(riga) and murario(n(riga[x]))
 
     def tutte(self):
         for y in range(self.H):
@@ -506,10 +517,10 @@ class Collaudo:
             xx, yy = x, y
             while F.get(G.at(xx, yy), {}).get("posa") == "nel_muro":
                 xx, yy = xx + dx, yy + dy
-            return G.at(xx, yy)
+            return G.muro(xx, yy)
 
-        oriz = murario(capo(-1, 0)) and murario(capo(1, 0))
-        vert = murario(capo(0, -1)) and murario(capo(0, 1))
+        oriz = capo(-1, 0) and capo(1, 0)
+        vert = capo(0, -1) and capo(0, 1)
         if not (oriz or vert):
             self.rileva("posa/nel-muro", (x, y), f"«{c}»{quante} non sta fra due muri (o un muro e il bordo)")
             return

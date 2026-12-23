@@ -406,6 +406,33 @@ class TestSimboloCoperto(unittest.TestCase):
         self.assertNotIn("posa/coperta", self._codici_di(["@zone D2-D2 ; balista"], righe))
 
 
+class TestPortaSottoIlCamminamento(unittest.TestCase):
+    """Un muro col camminamento in cima: per le regole 🔳, disegnato 🏰 (@veste).
+    La porta che ci passa sotto sta fra due muri."""
+
+    RIGHE = [
+        "⬜⬜⬜⬜⬜⬜",
+        "🔳🔳🚪🚪🔳🔳",
+        "⬜⬜⬜⬜⬜⬜",
+    ]
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def test_la_veste_di_muro_regge_la_porta(self):
+        p = _master(self.tmp, "v.md", self.RIGHE,
+                    ["@north N", "@veste A2-B2 ; 🔳 ; 🏰", "@veste E2-F2 ; 🔳 ; 🏰"])
+        self.assertNotIn("posa/nel-muro", _codici(p))
+
+    def test_senza_veste_la_porta_resta_sospesa(self):
+        p = _master(self.tmp, "p.md", self.RIGHE, ["@north N"])
+        self.assertIn("posa/nel-muro", _codici(p))
+
+    def test_un_muro_da_un_lato_solo_non_basta(self):
+        p = _master(self.tmp, "u.md", self.RIGHE, ["@north N", "@veste A2-B2 ; 🔳 ; 🏰"])
+        self.assertIn("posa/nel-muro", _codici(p))
+
+
 if __name__ == "__main__":
     unittest.main()
 
