@@ -325,12 +325,12 @@
 <text x="37" y="629.0" font-size="10" text-anchor="end" fill="#7a6a50">20</text>
 <text x="37" y="657.0" font-size="10" text-anchor="end" fill="#7a6a50">21</text>
 <text x="37" y="685.0" font-size="10" text-anchor="end" fill="#7a6a50">22</text>
-<path d="M452 122L452 262L732 374L872 374" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M452 122L452 262L732 374L872 374" fill="none" stroke="#2c8c3c" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452 122L452 262L508 318L704 318L760 374L872 374" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452 122L452 262L508 318L704 318L760 374L872 374" fill="none" stroke="#2c8c3c" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="452" cy="122" r="3.4" fill="#2c8c3c" stroke="#ffffff" stroke-width="1"/>
 <path d="M872 374L865.94 377.5L865.94 370.5Z" fill="#2c8c3c"/>
-<path d="M872 402L620 402L452 262L452 122" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M872 402L620 402L452 262L452 122" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M872 402L760 402L704 458L620 458L452 262L452 122" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M872 402L760 402L704 458L620 458L452 262L452 122" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="872" cy="402" r="3.4" fill="#1d6fd8" stroke="#ffffff" stroke-width="1"/>
 <path d="M452 122L455.5 128.06L448.5 128.06Z" fill="#1d6fd8"/>
 <circle cx="712.4" cy="393.6" r="7" fill="#1a140a" stroke="#ffffff" stroke-width="1.1"/>
@@ -350,19 +350,19 @@
 <path d="M142 746H886" stroke="#7a6a50" stroke-width="0.7" opacity="0.7"/>
 <circle cx="54" cy="763" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="766.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">1</text>
-<text x="68" y="767" font-size="11" fill="#3b2e1e">X12 — Retroguardia: gli ultimi a scendere al Cuore</text>
+<text x="68" y="767" font-size="11" fill="#3b2e1e">X12 — Retroguardia: gli ultimi a scendere al Cuore (stato B)</text>
 <circle cx="54" cy="778" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="781.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">2</text>
-<text x="68" y="782" font-size="11" fill="#3b2e1e">O8 — Orchi dalla scala delle gallerie, meno gli uccisi dalle rune (GS 2)</text>
+<text x="68" y="782" font-size="11" fill="#3b2e1e">O8 — Solo stato B, se nessuno ha tenuto la bocca del tunnel: gli inseguitori, 30 − N (N uccisi dalle rune) (GS 2)</text>
 <circle cx="54" cy="793" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="796.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">3</text>
 <text x="68" y="797" font-size="11" fill="#3b2e1e">P4 — Solo stato C: i fuggiti dal Cuore, 28 al massimo (GS ½, EL 10)</text>
 <line x1="46" y1="808" x2="62" y2="808" stroke="#2c8c3c" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 808L59.67 810.5L59.67 805.5Z" fill="#2c8c3c"/>
-<text x="70" y="812" font-size="11" fill="#3b2e1e">Ritirata verso il Cuore della Montagna: O2 → O7 → Y11 → AD11</text>
+<text x="70" y="812" font-size="11" fill="#3b2e1e">Ritirata verso il Cuore della Montagna: O2 → O7 → Q9 → X9 → Z11 → AD11</text>
 <line x1="46" y1="823" x2="62" y2="823" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 823L59.67 825.5L59.67 820.5Z" fill="#1d6fd8"/>
-<text x="70" y="827" font-size="11" fill="#3b2e1e">Riconquista: dal Cuore verso le gallerie: AD12 → U12 → O7 → O2</text>
+<text x="70" y="827" font-size="11" fill="#3b2e1e">Riconquista: dal Cuore verso le gallerie: AD12 → Z12 → X14 → U14 → O7 → O2</text>
 <text x="46" y="861" font-size="12" font-weight="bold" fill="#3b2e1e" letter-spacing="2">LEGENDA</text>
 <path d="M120 857H886" stroke="#7a6a50" stroke-width="0.7" opacity="0.7"/>
 <rect x="46" y="867" width="19" height="15" fill="url(#t_struct)" stroke="#7a6a50" stroke-width="0.7"/>

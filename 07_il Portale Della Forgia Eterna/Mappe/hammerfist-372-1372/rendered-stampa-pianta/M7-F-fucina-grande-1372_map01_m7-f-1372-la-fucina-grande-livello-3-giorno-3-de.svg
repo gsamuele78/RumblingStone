@@ -210,11 +210,11 @@
 <use href="#pr_anvil" x="634" y="578" width="28" height="28"/>
 <ellipse cx="761" cy="595" rx="9" ry="4.5" fill="#1d160d" opacity="0.18"/>
 <use href="#pr_anvil" x="746" y="578" width="28" height="28"/>
-<path d="M452 116L452 256L732 368L872 368" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
-<path d="M452 116L452 256L732 368L872 368" fill="none" stroke="#2c8c3c" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452 116L452 256L508 312L704 312L760 368L872 368" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
+<path d="M452 116L452 256L508 312L704 312L760 368L872 368" fill="none" stroke="#2c8c3c" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M872 368L865.94 371.5L865.94 364.5Z" fill="#2c8c3c"/>
-<path d="M872 396L620 396L452 256L452 116" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
-<path d="M872 396L620 396L452 256L452 116" fill="none" stroke="#1d6fd8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M872 396L760 396L704 452L620 452L452 256L452 116" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
+<path d="M872 396L760 396L704 452L620 452L452 256L452 116" fill="none" stroke="#1d6fd8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M452 116L455.5 122.06L448.5 122.06Z" fill="#1d6fd8"/>
 <circle cx="713" cy="387" r="9.5" fill="#7a1f1f" stroke="#fbf1dc" stroke-width="1.4"/>
 <text x="713" y="392" font-size="13.9" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">1</text>
