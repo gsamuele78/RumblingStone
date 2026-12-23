@@ -1163,7 +1163,7 @@ def sigle_citate(md: str) -> frozenset[str]:
 
 # dopo l'icona viene una parola o un numero, anche dietro segni che li aprono
 # (neretto, virgolette, «+», e in Typst `#strong[`); «/» e «=» non aprono niente
-_SEGUE_TESTO = re.compile(r"""(?:\s|\#[\w-]+(?:\([^)]*\))?\[|\*+\s|[*_(\[«“"'`\\+\-−–—~≈])*[^\W_]""")
+_SEGUE_TESTO = re.compile(r"""(?:\s|\#[\w-]+(?:\([^)]*\))?\[|[*_(\[«“"'`\\+\-−–—~≈])*[^\W_]""")
 # due simboli uniti solo da una congiunzione o da una barra: «🛡️ o ⚒️», «✅ / ❌»
 _UNITI = r"\s*(?:\b(?:o|od|oppure|e|ed|né)\b|/)\s*"
 _UNITO_DOPO = re.compile(_UNITI + ICONA.pattern)
