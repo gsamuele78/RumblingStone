@@ -53,6 +53,10 @@ class TitoliEdElenchiNelRiquadro(unittest.TestCase):
         fuori = md_to_typ(md)
         assert fuori.startswith("#leggi[") and "\n" not in fuori.strip()
 
+    def test_le_direttive_valgono_anche_sotto_il_quinto_livello(self):
+        from dmcore.indice_stampa import _TITOLO_MD
+        self.assertEqual(_TITOLO_MD.match("##### Il banco").group(1), "#####")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -87,7 +87,7 @@ def norma(titolo: str) -> str:
     return "".join(c for c in _COMANDI.sub("", titolo).lower() if c.isalnum())
 
 
-_TITOLO_MD = re.compile(r"^(#{1,4})\s+(.*?)\s*$")
+_TITOLO_MD = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 _DIRETTIVA = re.compile(r"^\s*<!--\s*(breve|livello|rimandi|detto):\s*(.*?)\s*-->\s*$")
 
 
