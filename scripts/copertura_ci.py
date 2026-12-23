@@ -160,7 +160,11 @@ def classifica() -> dict:
     delegati = list(esenzioni.get("delegati", {}))
     for genere, lista in inv.items():
         # i file delegati dopo gli altri: il chiamante deve essere già classificato
-        for f in sorted(lista, key=lambda x: any(fnmatch.fnmatch(x, g) for g in delegati) and x.endswith("comune.py")):
+        def ordine(x: str) -> tuple[bool, bool]:
+            d = any(fnmatch.fnmatch(x, g) for g in delegati)
+            return d, d and x.endswith("comune.py")
+
+        for f in sorted(lista, key=ordine):
             reali, solo_help = menzioni(f, righe)
             if reali:
                 livello, nota = "A", f"{reali} passo/i di workflow"

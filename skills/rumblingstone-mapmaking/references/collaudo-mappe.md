@@ -56,6 +56,7 @@ oltre una fossa o una creatura), una creatura Grande occupa 2×2 e un'Enorme 3×
 | `raggiungibile/unita` · `raggiungibile/obiettivo` | E | nemici o obiettivi in una zona che i PG non raggiungono |
 | `zone/separate` | A | zone percorribili non collegate: un piano superiore lo giustifica, una svista no |
 | `ingombro/grande` | A | la creatura dichiarata con `@taglia` non arriva ai PG col suo ingombro |
+| `posa/coperta` | A | un segnalino o un riquadro di schiera copre una balista o una scala a chiocciola, o due riquadri si accavallano (geometria del renderer, `coperture`) |
 | `posa/sul-pavimento` | A | un mobile che chiude l'unico varco |
 | `posa/recinto` | A | una cella di sbarre senza porta né grata |
 | `tipo/mancante` | A | la mappa non dichiara `@tipo`: si collauda come tattica |

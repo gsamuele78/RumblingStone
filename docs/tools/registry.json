@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 197,
+  "tool_count": 200,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -19540,6 +19540,35 @@
       ]
     },
     {
+      "id": "posa_etichette",
+      "path": "scripts/posa_etichette.py",
+      "category": "lib",
+      "language": "python",
+      "invocation": "(libreria: la importa render_map_svg.py)",
+      "summary": "Posa delle scritte sulle mappe (R-346): posizioni candidate di Christensen, Marks e Shieber (1995), costo delle sovrapposizioni, giro greedy e ricerca locale. Deterministica, solo geometria.",
+      "use_case": "«Dove va questa scritta perché non copra un segnalino, un simbolo o un'altra scritta?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "libreria: non ha un comando"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "nessun casuale e nessun limite di tempo"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true
+    },
+    {
       "id": "qualita_mappe_profonde",
       "path": "scripts/qualita_mappe_profonde.py",
       "category": "lib",
@@ -19570,6 +19599,80 @@
       ],
       "docs": [
         "skills/rumblingstone-mapmaking/references/standard-qualita-mappe.md"
+      ]
+    },
+    {
+      "id": "render_map_classico",
+      "path": "scripts/render_map_classico.py",
+      "category": "lib",
+      "language": "library",
+      "invocation": "(libreria: la chiama render_map_svg.py)",
+      "summary": "La copia congelata di render_map_svg com'era prima di R-346: disegna le mappe che non dichiarano «@stile simboli» (ADR-0200). Non si modifica. Non è un CLI.",
+      "use_case": "«Perché questa mappa non ha i segni nuovi?»",
+      "stability": "library",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {},
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "il frastagliamento della roccia viene da un rumore fisso legato al nome del master"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_tema_pianta.py"
+      ],
+      "docs": [
+        "docs/how-to/GUIDA-MAPPE.md",
+        "plans/adr/ADR-0102-lo-stile-delle-piante-e-i-generatori-delle-citta-nel-repo.md"
+      ]
+    },
+    {
+      "id": "render_map_classico_pianta",
+      "path": "scripts/render_map_classico_pianta.py",
+      "category": "lib",
+      "language": "library",
+      "invocation": "(libreria: la chiama render_map_pianta.py)",
+      "summary": "La copia congelata del tema «pianta» di prima di R-346, per le mappe che non dichiarano «@stile simboli» (ADR-0200). Non si modifica. Non è un CLI.",
+      "use_case": "«Come si disegna la pianta di una mappa rimasta allo stile di prima?»",
+      "stability": "library",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {},
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "il frastagliamento della roccia viene da un rumore fisso legato al nome del master"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_tema_pianta.py"
+      ],
+      "docs": [
+        "docs/how-to/GUIDA-MAPPE.md",
+        "plans/adr/ADR-0102-lo-stile-delle-piante-e-i-generatori-delle-citta-nel-repo.md"
       ]
     },
     {

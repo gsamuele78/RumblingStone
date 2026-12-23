@@ -7296,3 +7296,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** l'iniziativa di Tesio Marca passa da +2 a +6 (Destrezza +2, Iniziativa Migliorata +4) per la regola del DM di ADR-0118: il +2 contava la sola Destrezza. La Chiusura del nodo lasciava ogni numero a una card; la deroga è scritta nel nodo. `validate_pg` legge le pregenerate in modo informativo: l'esito resta quello dei quattro PG del 3.5.
 - **Misura:** pregenerate da 1 scheda, 0 violazioni, 3 non verificabili a 6 schede, 1 violazione, 3 non verificabili; dopo la correzione 0 violazioni. `PG/schede` da 0 a 4 schede. Bestiario 129 schede, 0 violazioni, 67 non verificabili, prima e dopo. 74 test verdi in `test_verifica_scheda.py` e `test_validate_pg.py`.
 - **Questioni aperte:** le 3 voci non verificabili delle pregenerate restano. La rilettura a freddo di c108e011 aveva trovato quattro difetti (titoli e conteggi spostati nei master, meno tipografico, riga illeggibile taciuta, voce «taglia» mancante), corretti in un commit a parte.
+
+### MS-???? · 2026-12-23 · R-346: i simboli delle mappe entrano accesi per mappa
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0200
+- **Nodo:** R-346
+- **Temi:** mappe simboli segnalini taglie scale torrette soffio quote opt-in Hammerfist
+- **Origine:** commenti di Jfs sulle immagini delle mappe, 22 e 23/12.
+- **Testo:** il renderer ha i segni di R-346 dietro la riga `@stile simboli`. Senza, la mappa passa dalle copie congelate `render_map_classico*.py` e il suo SVG resta identico. Le griglie dei master restano fuori: arrivano con la PR 975 e dopo il prima e dopo.
+- **Decisioni del DM, riportate nel thread:** casella 1,5 m, Media 1, Grande 4, Enorme 9; segnalini dorati per pregenerati e Re; scale architettoniche; due porte ferrate per torre sud; porte delle torrette di legno rinforzato; due balestrieri per torretta; H3-1 a 72×40. Lo stile nel suo insieme è approvato sulla H3-1, non sulle altre mappe.
+- **Misura:** con il renderer nuovo `validate_maps` lascia allineate tutte le SVG del repo (prima dell'opt-in: 328 da rigenerare).
+- **Questioni aperte:** approvazione mappa per mappa; scheda di resa da rimisurare per le mappe accese; libreria di posa al banco; mappa 1 a 7,5 m, tavole e tende di pelle restano prove fuori dal repo.
+- **Rimandi:** `plans/adr/ADR-0200-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md`, `/mnt/project-files/simboli-mappe/`.

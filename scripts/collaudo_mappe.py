@@ -80,6 +80,8 @@ CLASSE = {codice: "E" for codice in PESI}
 CLASSE.update({
     "zone/separate": "A",
     "ingombro/grande": "A",
+    "disegno/mancante": "A",
+    "posa/coperta": "A",
     "posa/sul-pavimento": "A",
     "posa/recinto": "A",
     "posa/asse-ambiguo": "A",
@@ -165,6 +167,15 @@ def direttive(annotazioni: list[str]) -> dict:
         elif tipo == "north":
             d["north"] = True
     return d
+
+
+# Un marcatore che comincia col nome di una struttura o di un oggetto: sul solo
+# terreno resta un numero in un bollino, e la cosa al tavolo non si vede.
+OGGETTO_RE = re.compile(
+    r"^(?:(?:il|la|lo|i|gli|le|un|una) |l['’])?"
+    r"(balist\w*|catapult\w*|trabucco|ariete|porta|portone|cancello|postierla|scala|scale|rampa|torre|ponte|"
+    r"pozzo|fontana|statua|altare|campan\w*|fucina|incudine|gru|argano|colonn\w*|pilastro|trono|bracier\w*|"
+    r"forziere|leva|barricata|palizzata|fossato|gabbi\w*|recinto|carro|tenda)\b", re.IGNORECASE)
 
 
 class Griglia:
@@ -328,6 +339,10 @@ class Collaudo:
                             f"la legenda locale dice «{k} = {v[:50]}», la universale "
                             f"«{LEG[k].get('label', '')}»: si cambia il simbolo, non la legenda")
 
+        if R.stile_nuovo(self.G.g):      # i segni nuovi si collaudano sulle mappe che li hanno
+            self._senza_disegno()
+            self._coperture()
+
         if not self.d["tipo"]:
             self.rileva("tipo/mancante", None,
                         "la mappa non dichiara @tipo: si collauda come tattica. "
@@ -408,6 +423,30 @@ class Collaudo:
                             f"M4 = {m4:.2f}: da una cella qualunque si vede in media il {m4:.0%} "
                             "del percorribile (soglia euristica 0,45, non calibrata)")
         return self
+
+    def _senza_disegno(self):
+        """Marcatori che nominano una cosa su una casella di solo terreno (il
+        pozzo dal mark ha il suo disegno, R._pozzi)."""
+        G = self.G
+        ann = R.parse_annotations(G.g.get("annotations", []))
+        pozzi = {posto for posto, _ in R._pozzi(G.g["rows"], G.righe, ann)}
+        marcatori = [(m["coord"], m["text"]) for m in ann["marks"]] + \
+            [(z["a"], z["text"]) for z in ann["zones"] if z["a"] == z["b"]]
+        for (c, rn), testo in marcatori:
+            if rn not in G.righe or not OGGETTO_RE.match(testo.strip()):
+                continue
+            y = G.righe.index(rn)
+            simbolo = G.at(c, y)
+            if (c, y) not in pozzi and (simbolo == FUORI or MODO.get(simbolo) == "fill"):
+                self.rileva("disegno/mancante", (c, y),
+                            f"«{testo[:50]}» sta su «{simbolo}», solo terreno: il marcatore non ha un disegno")
+
+    def _coperture(self):
+        """Segnalini e riquadri sopra balista o chiocciola, e riquadri accavallati."""
+        for cosa, (c, rn), altra, (c2, rn2) in R.coperture(self.G.g):
+            y = self.G.righe.index(rn)
+            self.rileva("posa/coperta", (c, y),
+                        f"{cosa} e {altra} si coprono: l'altro è in {a1(c2, self.G.righe.index(rn2), self.G.righe)}")
 
     def _assi(self, annotazioni):
         """L'asse di ogni chiusura (ADR-0083): lo stesso dato che il renderer

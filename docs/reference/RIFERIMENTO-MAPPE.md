@@ -4,6 +4,13 @@
 
 ---
 
+## Lo stile dei simboli si accende per mappa
+
+Le direttive e i segni di R-346 valgono solo nelle mappe il cui blocco porta
+`@stile simboli` (ADR-0200). Le altre si disegnano con la copia congelata del
+renderer e le loro SVG non cambiano. `RS_STILE_MAPPE=simboli` accende lo stile
+per tutte, solo per i fogli di confronto: non si usa per rigenerare il repo.
+
 ## 5. Consegna: SVG, PNG, UVTT
 
 | Formato | Comando | Quando |
@@ -460,6 +467,17 @@ del repo (ADR-0106):
   nella griglia e `nomi_in_legenda` nel contratto JSON. Il disegno resta lo
   stesso. Il nome vale in tutti e tre i temi, a schermo e in stampa, e anche
   per il terreno base; non può contenere «;», «·» né andare a capo.
+- il soffio di acido (zona «Cono» o «Linea» con «acido» nel testo) ha righe
+  oblique con gocce e bordo a tratti, e una voce in legenda: si distingue dal
+  prato anche in bianco e nero;
+- `@tratto <etichetta> ; <col,riga col,riga …> ; #colore ; <col,riga> ; <testo>`
+  disegna un tratto di rotta con la punta e la targa (numero e quota) nel posto
+  indicato; il testo va in elenco sotto la mappa. Le coordinate accettano i
+  decimali e uscire di poco dalla griglia.
+- `@acido <cella>-<cella> ; <testo>` segna la strisciata di un soffio a terra
+  sulle caselle della linea; dove attraversa un muro disegna la breccia.
+- `@torretta <zona> ; rinforzata <lato>` mette una porta di legno rinforzata di
+  ferro, distinta dalla porta `ferrata`.
 
 Pergamena e texture restano per lo schermo e per i VTT.
 
@@ -510,3 +528,14 @@ questa non è una sua specifica) dice che posizioni e misure sono in quadretti:
 - `quota_m` usa il riferimento della `quota` della mappa, perciò un token in
   volo o su una torre oltre la tolleranza risulta un errore;
 - `--immagine` vuole l'immagine della sola griglia, senza titolo né legenda.
+
+### 5.7 Il verso di una scala: `@sale`
+
+Dice da che parte sale una scala 🪜 quando la mappa non lo scrive. Il renderer disegna la freccia e, se ci sono, le due quote.
+
+```text
+@sale <cella o intervallo> ; N|S|E|O [; quota_da ; quota_a]
+@sale C8-C16 ; N ; ; +10,5 m
+```
+
+Nel contratto JSON il campo è `sale`, un elenco di voci con `at` ([x, y]) oppure `rect` ([x, y, larghezza, altezza]), `verso` (N, S, E, O) e le quote facoltative `quota_da` e `quota_a`, col segno (`"+10,5"`). È un campo nostro perché lo standard degli editor di mappe non ha un posto per il verso: Universal VTT porta solo muri, porte e luci.

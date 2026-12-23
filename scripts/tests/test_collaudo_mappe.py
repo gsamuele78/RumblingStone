@@ -362,5 +362,50 @@ class TestPercorsiDifficili(unittest.TestCase):
         self.assertEqual(C.main([str(p), "--strict"]), 0)
 
 
+class TestDisegnoMancante(unittest.TestCase):
+    """Un marcatore che nomina una struttura o un oggetto vuole un disegno."""
+
+    @classmethod
+    def setUpClass(cls):          # segni di R-346: opt-in
+        cls._stile, C.R.STILE = C.R.STILE, "simboli"
+        cls.addClassCleanup(lambda: setattr(C.R, "STILE", cls._stile))
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def _codici_di(self, direttive, righe=STANZA):
+        return _codici(_master(self.tmp, "d.md", righe, ["@north N", *direttive]))
+
+    def test_morde_sul_marcatore_di_un_oggetto_sul_solo_pavimento(self):
+        self.assertIn("disegno/mancante", self._codici_di(["@mark 1 ; B2 ; La statua del re"]))
+
+    def test_tace_se_il_nome_e_solo_un_luogo_di_riferimento(self):
+        self.assertNotIn("disegno/mancante", self._codici_di(["@mark 1 ; B2 ; Il chierico, accanto alla statua"]))
+
+    def test_tace_se_la_casella_ha_il_suo_simbolo(self):
+        righe = [STANZA[0], "🏰🗿⬜⬜⬜🏰", *STANZA[2:]]
+        self.assertNotIn("disegno/mancante", self._codici_di(["@mark 1 ; B2 ; La statua del re"], righe))
+
+class TestSimboloCoperto(unittest.TestCase):
+    """R-346: nessun segnalino o riquadro copre una balista, una chiocciola o un altro riquadro."""
+
+    @classmethod
+    def setUpClass(cls):          # segni di R-346: opt-in
+        cls._stile, C.R.STILE = C.R.STILE, "simboli"
+        cls.addClassCleanup(lambda: setattr(C.R, "STILE", cls._stile))
+
+    setUp = TestDisegnoMancante.setUp
+    _codici_di = TestDisegnoMancante._codici_di
+
+    def test_morde_sul_segnalino_accanto_alla_balista(self):
+        righe = [STANZA[0], "🏰🔵🎯⬜⬜🏰", *STANZA[2:]]
+        self.assertIn("posa/coperta", self._codici_di(["@zone C2-C2 ; balista"], righe))
+
+    def test_tace_a_due_quadretti(self):
+        righe = [STANZA[0], "🏰🔵⬜🎯⬜🏰", *STANZA[2:]]
+        self.assertNotIn("posa/coperta", self._codici_di(["@zone D2-D2 ; balista"], righe))
+
+
 if __name__ == "__main__":
     unittest.main()
+

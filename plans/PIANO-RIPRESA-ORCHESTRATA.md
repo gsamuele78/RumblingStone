@@ -2470,6 +2470,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] la conversione ha i suoi test · `python3 -m pytest -q scripts/tests/test_titolo_nel_riquadro.py`
 
+- [ ] **R-346** I simboli delle mappe si leggono: chi è chi, quanto è grande e da che parte si sale
+  - Padre: B · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: commenti di Jfs sulle immagini delle mappe del 22 e 23/12 · Budget: 80 · Milestone: v1.6.0
+  - Chiusura: con `@stile simboli` una mappa disegna segnalini, taglie, scale, torrette, porte, soffi, quote a fasce e scritte di ADR-0200; senza, il suo SVG non cambia di un byte. Le griglie dei master restano fuori: arrivano con la PR 975 e dopo il prima e dopo.
+  - Misura: `python3 scripts/validate_maps.py` (73 SVG a pergamena, 36 a pianta, 146 da stampa allineate con il renderer nuovo) e le prove dei criteri.
+  - Criteri:
+    - [x] a. senza la direttiva il disegno è quello di prima · `python3 -m pytest -q scripts/tests/test_stile_opt_in.py`
+    - [x] b. taglie, segni, scale, porte, soffi e scritte · `python3 -m pytest -q scripts/tests/test_simboli_mappe.py`
+    - [x] c. segnalino dorato per pregenerati, Re e Madre Dagmar, nota per le Cantatrici · `python3 -m pytest -q scripts/tests/test_segni_eroi.py`
+    - [ ] d. Jfs approva lo stile e le mappe di ARC-08 lo accendono · `non verificabile: la risposta sta nella chat`
+    - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
