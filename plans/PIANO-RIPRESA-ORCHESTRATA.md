@@ -2471,7 +2471,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] la conversione ha i suoi test · `python3 -m pytest -q scripts/tests/test_titolo_nel_riquadro.py`
 
 - [ ] **R-346** I simboli delle mappe si leggono: chi è chi, quanto è grande e da che parte si sale
-  - Padre: B · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: commenti di Jfs sulle immagini delle mappe del 22 e 23/12 · Budget: 80 · Milestone: v1.6.0
+  - Padre: B · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-22 · Fonte: commenti di Jfs sulle immagini delle mappe del 22 e 23/12 · Budget: 80 · Thread: Chiudere RENDER-MAPPE e altri tre piani (cmsg_019sykApdKEBBe8D8NJyiFEGJwZUDzeiWbbBh7aQ4VG1Wc) · Milestone: v1.6.0
   - Chiusura: con `@stile simboli` una mappa disegna segnalini, taglie, scale, torrette, porte, soffi, quote a fasce e scritte di ADR-0200; senza, il suo SVG non cambia di un byte. Le griglie dei master restano fuori: arrivano con la PR 975 e dopo il prima e dopo.
   - Misura: `python3 scripts/validate_maps.py` (73 SVG a pergamena, 36 a pianta, 146 da stampa allineate con il renderer nuovo) e le prove dei criteri.
   - Criteri:

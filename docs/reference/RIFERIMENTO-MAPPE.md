@@ -13,7 +13,8 @@ per tutte, solo per i fogli di confronto: non si usa per rigenerare il repo.
 
 Con lo stile acceso la mappa porta nel margine la rosa dei venti e «NORD»/«SUD»
 (da `@north`), e `--tavole` divide le mappe con `@tavola` in tavole con la legenda
-a parte.
+a parte. Direttive in §5.8, tavole in §5.9, legenda a fogli in §5.10. Come si usa:
+[GUIDA-MAPPE §2.7](../how-to/GUIDA-MAPPE.md#27-accendere-i-segni-che-dicono-chi-è-chi).
 
 ## 5. Consegna: SVG, PNG, UVTT
 
@@ -543,3 +544,59 @@ Dice da che parte sale una scala 🪜 quando la mappa non lo scrive. Il renderer
 ```
 
 Nel contratto JSON il campo è `sale`, un elenco di voci con `at` ([x, y]) oppure `rect` ([x, y, larghezza, altezza]), `verso` (N, S, E, O) e le quote facoltative `quota_da` e `quota_a`, col segno (`"+10,5"`). È un campo nostro perché lo standard degli editor di mappe non ha un posto per il verso: Universal VTT porta solo muri, porte e luci.
+
+### 5.8 Le direttive dello stile simboli
+
+Vanno nel blocco della griglia, dopo le righe. Le coordinate sono quelle del
+righello (`M6`, `A9-C21`); i campi si separano con «;». `@sale` è in §5.7.
+
+| Direttiva | Che cosa dice |
+|---|---|
+| `@stile simboli` | accende lo stile su questa mappa |
+| `@north <gradi o N, NE, E…>` | dove punta il nord, in senso orario dall'alto del disegno; vale anche senza lo stile, per la bussola |
+| `@taglia <casella> ; Grande\|Enorme\|Mastodontica\|Colossale` | ingombro 2×2, 3×3, 4×4, 6×6, dalla casella nord-ovest |
+| `@volo <casella> ; <quota>` | la creatura del richiamo su quella casella è in volo |
+| `@ruolo <area> ; <tipo>` | tipo delle pedine (`reale`, `elite`, `balestriere`, `ingegnere` o un tipo dell'orda) |
+| `@forze <area> ; N <ruolo> ; … ; nome <testo>` | quante creature stanno nell'area («×N») |
+| `@porta <casella> ; N\|S\|E\|O` | porta ferrata nel muro, su quel lato |
+| `@torretta <area> ; …` | torretta scalare; `ferrata`, `rinforzata` o `porta` seguiti dal lato |
+| `@veste <area> ; <glifo dei dati> ; <glifo disegnato>` | la griglia dà le regole, il disegno mostra altro |
+| `@vuoto <area>`, `@ponticello <area>` | camminamento tagliato; tavole che si tolgono |
+| `@archi <area>` | scala su arcate: sotto si passa |
+| `@salto <area> ; lato` | il piano cambia quota su quel lato |
+| `@continua <area> ; N\|S ; testo` | il disegno prosegue oltre il bordo |
+| `@fascia <righe> ; <quota> ; <nome>` | quota del terreno, al margine |
+| `@livello <casella> ; <quota>` | indicatore di livello di un piano |
+| `@sezione <righe> ; <quota> ; <nome> ; <tipo>` | un pezzo del profilo nord-sud (`suolo`, `opera`, `oltre`, `acqua`, `lontano`, `rampa`) |
+| `@soffio <bocca> ; <area> ; …` | cono inclinato: bocca e caselle prese |
+| `@acido <cella>-<cella> ; testo` | strisciata di un soffio a terra |
+| `@tratto <etichetta> ; <punti> ; #colore ; <targa> ; testo` | tratto di rotta numerato |
+| `@tavola <nome> ; <da-a> ; <testo>` | una tavola (§5.9) |
+
+Il contratto JSON scrive `north`, `sale`, `taglia`, `sigla` e `capo`. Non ha un
+campo per `@stile` né per `@tavola`: ricompilando un master dal suo JSON quelle
+righe si perdono e vanno rimesse.
+
+### 5.9 Le tavole: `@tavola`
+
+```text
+@tavola <nome> ; <prima riga>-<ultima riga> ; <testo>
+```
+
+```bash
+python3 scripts/render_map_svg.py <master.md> --tavole [-o <cartella>]
+```
+
+Vale con `@stile simboli`, nei temi pergamena e texture. Per ogni tavola esce
+`<master>_mapNN_<nome>.svg`, con coordinate comuni alla mappa intera, rosa dei
+venti, NORD e SUD e la barra di scala («7,5 m (5 caselle da 1,5 m)»); la legenda
+è in `…_legenda.svg`. La cartella di default è `tavole/` accanto al master, e
+`validate_maps.py` non la controlla.
+
+### 5.10 La legenda da stampa su più fogli
+
+Nel tema pianta in modo di stampa, con o senza `@stile simboli`, la legenda che
+non entra in una pagina passa a due colonne e a più fogli: `…_legenda.svg`,
+`…_legenda2.svg`, `…_legenda3.svg`. Nessuna scritta scende sotto i 7 pt. Se entra
+in una pagina, il file è uno. `validate_maps.py` e `validate_booklets.py`
+chiedono tutti i fogli.

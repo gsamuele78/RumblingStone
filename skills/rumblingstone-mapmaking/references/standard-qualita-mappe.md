@@ -301,6 +301,18 @@ collaudatore a freddo controllano sul PNG:
 - **Leggibilità.** Nord, barra di scala e legenda nell'SVG; i simboli si
   distinguono senza la legenda locale; colonne e corridoi stanno sulla griglia;
   le annotazioni non coprono le celle.
+- **Segni accesi (`@stile simboli`).** Lista di controllo, sul PNG:
+  - [ ] rosa dei venti, «NORD» e «SUD» nel margine, leggibili senza zoom e
+        coerenti con `@north`;
+  - [ ] pregenerati e alleati nominati col cerchio dorato, orda col segno del
+        tipo, capi col nome;
+  - [ ] taglie dalla scheda: Grande 2×2, Enorme 3×3;
+  - [ ] ogni scala con il suo verso, porte e torrette sul lato giusto;
+  - [ ] nessuna scritta sopra segnalini o simboli;
+  - [ ] in stampa nessuna scritta sotto i 7 pt, legenda con tutti i fogli;
+  - [ ] con `@tavola`, le righe di tutte le tavole coprono la parte che si
+        gioca, e le tavole sono rigenerate (`validate_maps.py` non le guarda);
+  - [ ] il DM ha visto il prima e il dopo.
 - **Verticalità.** Dove ci sono dislivelli, una tavola di profilo con le quote
   (SKILL.md, «Le tavole di supporto»).
 
