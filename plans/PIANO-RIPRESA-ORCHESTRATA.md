@@ -725,6 +725,7 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Criteri:
     - [ ] il contratto ha l'enumerazione dei motori · `python3 scripts/dm.py api --check && python3 -c "import json,sys; e=json.load(open('docs/tools/openapi.json'))['components']['schemas']['Motore']['enum']; sys.exit(e!=['srd35','dnd35','pf1e','rumblingstone'])"`
     - [ ] un motore fuori elenco è rifiutato · `python3 -m pytest -q scripts/tests/test_api.py -k motore_sconosciuto`
+    - [ ] l'interfaccia mostra il selettore e lo passa ai tool che lo accettano · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k motore`
 
 - [ ] **R-240** Il modulo di Foundry VTT: scene da UVTT e handout dall'API, attori per il PF1e
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: R-237 · Dal: 2026-12-10 · Fonte: ADR-0181 §5; scelta di Jfs del 10/12 (Foundry principale al tavolo); roadmap «Foundry al tavolo, aperta» · Budget: 80 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0

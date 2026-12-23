@@ -242,7 +242,7 @@
         }
        }
       },
-      "description": "`motori` sono i valori di `motore` nei tool che lo accettano; ogni altro valore è rifiutato (422)."
+      "description": "`motori` è l'elenco di `motore` nei tool che lo vincolano con un `enum`, e lì ogni altro valore è rifiutato (422). Un `motore` senza `enum` (gpu_orchestra) è un altro parametro."
      },
      "401": {
       "$ref": "#/components/responses/NonAutorizzato"

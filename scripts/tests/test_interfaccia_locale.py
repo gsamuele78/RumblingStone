@@ -154,6 +154,11 @@ class TestMotore(unittest.TestCase):
                 intest = {"Cookie": f"{altro}; motore=pf1e; altro2={altro}"}
                 self.assertIn('<option value="pf1e" selected>', self.chiedi("GET", "/tool/regole", intest=intest)[1])
 
+    def test_motore_nessuno_si_accetta_e_toglie_il_cookie(self):
+        st, _, h = self.chiedi("POST", "/motore", {"motore": ""}, self._origine())
+        self.assertEqual((st, h["Location"]), (303, "/"))
+        self.assertIn("Max-Age=0", h["Set-Cookie"])
+
     def test_motore_da_un_altra_origine_e_rifiutato(self):
         st, _, h = self.chiedi("POST", "/motore", {"motore": "pf1e"}, {"Origin": "http://evil.example"})
         self.assertEqual(st, 403)

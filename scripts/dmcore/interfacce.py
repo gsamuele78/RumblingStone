@@ -124,8 +124,9 @@ PERCORSI_FISSI: dict[str, dict[str, Any]] = {
                                        "401": _rif("NonAutorizzato"), "403": _rif("Vietato")}}},
     "/v1/motori": {"get": {
         "operationId": "motori", "summary": "I sistemi attivi di sistemi.toml e i motori di regole.",
-        "tags": ["api"], "responses": {"200": {"description": "`motori` sono i valori di `motore` nei tool che lo "
-                                                              "accettano; ogni altro valore è rifiutato (422).",
+        "tags": ["api"], "responses": {"200": {"description": "`motori` è l'elenco di `motore` nei tool che lo vincolano con "
+                                                              "un `enum`, e lì ogni altro valore è rifiutato (422). Un `motore` "
+                                                              "senza `enum` (gpu_orchestra) è un altro parametro.",
             "content": {"application/json": {"schema": {"type": "object", "properties": {
                 "versione": {"type": "integer"},
                 "sistemi_attivi": {"type": "array", "items": {"type": "string"}},

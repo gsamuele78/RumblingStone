@@ -9,6 +9,7 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -235,6 +236,10 @@ class TestMotore(Base):
         self.assertEqual(stato, 200)
         self.assertEqual(dati["sistemi_attivi"], sistemi.attivi())
         self.assertEqual(dati["motori"], list(motore_scheda.MOTORI))
+
+    def test_motore_i_sistemi_attivi_si_leggono_da_sistemi_toml_a_ogni_richiesta(self):
+        with mock.patch.object(sistemi, "attivi", return_value=["pf2e"]):
+            self.assertEqual(self.chiedi("GET", "/v1/motori")[1]["sistemi_attivi"], ["pf2e"])
 
     def test_motore_e_una_enumerazione_del_contratto(self):
         contratto = json.loads(ifc.OPENAPI_FILE.read_text(encoding="utf-8"))
