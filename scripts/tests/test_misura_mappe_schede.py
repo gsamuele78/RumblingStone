@@ -16,21 +16,38 @@ import misura_mappe_schede as M  # noqa: E402
 
 
 class TestCheck(unittest.TestCase):
+    """Sul repo vero; indice delle schede e mappe si leggono una volta per tutte le prove."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.indice, cls.tutte = M.indice_schede(), M.mappe()
+        misure = [M.misura(m, cls.indice) for m in cls.tutte]
+        cls.oggi = {k: sum(v[k] for v in misure) for k in M.MISURE}
+
     def _check(self, **variazione) -> int:
-        oggi = {k: sum(M.misura(m, M.indice_schede())[k] for m in M.mappe()) for k in M.MISURE}
-        prima = {k: oggi[k] + variazione.get(k, 0) for k in oggi}
+        prima = {k: self.oggi[k] + variazione.get(k, 0) for k in self.oggi}
         with tempfile.TemporaryDirectory() as d:
             registro = Path(d) / "mappe-schede.json"
             registro.write_text(json.dumps({"totale": prima}), encoding="utf-8")
-            with mock.patch.object(M, "REGISTRO", registro), \
-                    redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-                return M.main(["--check"])
+            return self._main(registro)
+
+    def _main(self, registro: Path) -> int:
+        with mock.patch.object(M, "REGISTRO", registro), \
+                mock.patch.object(M, "indice_schede", return_value=self.indice), \
+                mock.patch.object(M, "mappe", return_value=self.tutte), \
+                redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            return M.main(["--check"])
 
     def test_senza_peggioramenti_esce_0(self):
         self.assertEqual(self._check(), 0)
 
-    def test_un_collegamento_perso_esce_1(self):
-        self.assertEqual(self._check(collegate=1), 1)
+    def test_ogni_misura_al_peggio_esce_1(self):
+        for chiave in M.MISURE:
+            if chiave == "nominate":     # conta le unità, non è un difetto
+                continue
+            with self.subTest(chiave):
+                self.assertEqual(self._check(**{chiave: 1 if chiave == "collegate" else -1}), 1)
 
-    def test_un_collegamento_rotto_in_piu_esce_1(self):
-        self.assertEqual(self._check(rotte=-1), 1)
+    def test_senza_registro_esce_1(self):
+        # un cancello stable senza il suo tetto non deve passare
+        self.assertEqual(self._main(Path("registro-che-non-esiste.json")), 1)

@@ -937,7 +937,7 @@ jobs:
           set -o pipefail
           { echo "## Pedine delle mappe contro le schede"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           python scripts/misura_mappe_schede.py --check --dettaglio 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
-          python scripts/misura_mappe_schede.py --booklet 2>/dev/null | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/misura_mappe_schede.py --booklet | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
   # ADR-0103, canale STABLE dal 2026-12-02: le regole dei master ARC-08 riscontrate sull'SRD

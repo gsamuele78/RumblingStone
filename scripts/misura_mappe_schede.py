@@ -328,7 +328,10 @@ def main(argv: list[str] | None = None) -> int:
             for chiave in ("rotte", "taglie_discordi"):
                 for voce in v["dettaglio"][chiave]:
                     print(f"  {Path(n).name}: {chiave}: {voce}")
-    if a.check and REGISTRO.is_file():
+    if a.check:
+        if not REGISTRO.is_file():
+            print(f"✗ manca il registro {REGISTRO.name}: si riscrive con --aggiorna", file=sys.stderr)
+            return 1
         prima = json.loads(REGISTRO.read_text(encoding="utf-8"))["totale"]
         peggio = [f"{k} = {totale[k]}, era {prima[k]}" for k in ("rotte", "taglie_discordi", "senza_scala")
                   if totale[k] > prima.get(k, 0)]

@@ -18,8 +18,9 @@ Cosa salta, e lo dice:
 - con `--rapido`, il corridore dei test (`pytest`).
 
 Un passo con `continue-on-error` che fallisce è un avviso, non un errore. Lo è
-anche un passo che fallisce nominando uno strumento che in CI porta un passo
-«Install X» saltato qui (typst, per esempio), se sulla macchina manca.
+anche un passo che fallisce nominando uno strumento che in CI c'è (lo porta un
+passo «Install X» saltato qui, come typst, o il runner lo ha già, come
+shellcheck), se sulla macchina manca.
 
     python3 scripts/gate_locale.py              # tutto il job validate
     python3 scripts/gate_locale.py --rapido     # senza il corridore dei test
@@ -83,11 +84,15 @@ def passi(ci: Path = CI, base: str = "main") -> list[dict]:
     return out
 
 
+#: Strumenti che il runner di GitHub ha già, senza un passo «Install X» in ci.yml.
+DEL_RUNNER = ("shellcheck",)
+
+
 def mancanti(elenco: list[dict]) -> set[str]:
-    """Gli strumenti che un passo saltato «Install X» avrebbe portato e che qui
-    non ci sono: un passo che poi fallisce nominandoli non è un rosso del codice."""
+    """Gli strumenti che in CI ci sono (un passo saltato «Install X», o DEL_RUNNER)
+    e qui no: un passo che poi fallisce nominandoli non è un rosso del codice."""
     import shutil
-    out = set()
+    out = {s for s in DEL_RUNNER if shutil.which(s) is None}
     for v in elenco:
         m = re.match(r"install\s+(\w[\w-]*)", v["nome"], re.I)
         if v["salta"] == "installa" and m and m.group(1).lower() != "dependencies":
@@ -167,10 +172,11 @@ def main(argv=None) -> int:
         if rc == 0:
             print(f"✓ {v['nome']} ({sec:.0f} s)")
             continue
-        colpa = [s for s in assenti if s in testo.lower()]
+        # uno strumento del runner scusa solo il passo che lo lancia, non chi lo nomina
+        colpa = [s for s in assenti if s in testo.lower() and (s not in DEL_RUNNER or s in v["run"])]
         avviso = v["avviso"] or bool(colpa)
         segno = "⚠" if avviso else "✗"
-        nota = f" — manca {', '.join(colpa)}, che in CI installa un passo saltato qui" if colpa else ""
+        nota = f" — manca {', '.join(colpa)}, che in CI c'è" if colpa else ""
         print(f"{segno} {v['nome']} — uscita {rc} ({sec:.0f} s){nota}")
         for riga in testo.splitlines()[-8:]:
             print(f"    {riga}")
