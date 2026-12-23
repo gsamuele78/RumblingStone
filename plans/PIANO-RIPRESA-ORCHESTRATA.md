@@ -2389,6 +2389,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] nessun booklet senza piè o sopra i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le pagine stampate · `non verificabile: la rilettura sta a Jfs`
 
+- [ ] **R-353** Le regole 3.5 sulle scale stanno nel riferimento di combattimento della skill SRD
+  - Padre: D · Resp: `regolista`, poi `autore-documenti` · Dip: — · Dal: 2026-12-23 · Fonte: SRD 3.5, d20srd.org/srd/dungeons.htm, «Stairs» · Budget: 5 · Milestone: continuo
+  - Chiusura: `skills/dnd-35-srd/references/combat.md` ha la sezione «Stairs» (scale dolci, ripide e a chiocciola) con la fonte.
+  - Misura: intestazioni «### Stairs» nel file, da 0 su f164df0bd a 1: `grep -c "^### Stairs" skills/dnd-35-srd/references/combat.md`. Il testo è stato confrontato con la pagina SRD il 2026-12-23.
+  - Limiti: la tabella «Movement and Terrain» dello stesso file non cita fonti. Le righe «Steep slope/rubble» (2 quadretti) e «Dense undergrowth» (4 quadretti) non sono nella pagina Dungeons; stanno in d20srd.org/srd/wilderness.htm con condizioni che la tabella non dice (il pendio ripido costa solo in salita, per le macerie vale «dense rubble», il sottobosco da 4 l'SRD lo chiama «heavy»). Non corrette in questo nodo. `scripts/fase1.py` esce con `NotImplementedError` se riceve un percorso assoluto: annotato, non corretto.
+  - Criteri:
+    - [x] la sezione è nel file · `grep -q "^### Stairs" skills/dnd-35-srd/references/combat.md`
+    - [x] la sezione dice la sua fonte · `grep -q "d20srd.org/srd/dungeons.htm" skills/dnd-35-srd/references/combat.md`
+    - [x] la skill resta valida · `python3 scripts/validate_skills.py`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.
