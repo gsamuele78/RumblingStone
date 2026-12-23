@@ -134,7 +134,8 @@ def compila_misurabile(mp: Path) -> tuple[Path, list[dict], str]:
     finally:
         typ.unlink(missing_ok=True)
     # Un volume fatto solo di schede o di carte da tavolo ha la gabbia del
-    # foglio sciolto (scheda-pg.typ, carte-tavolo.typ: 1 cm per lato), non
+    # foglio sciolto (carte-tavolo.typ: 1 cm per lato; scheda-pg.typ: 1 cm
+    # dentro e 1,4 cm fuori, R-354), non
     # quella del libro.
     if man.get("chapters") and all(c.get("layout") in ("schede", "carte") for c in man["chapters"]):
         formato = "scheda"
