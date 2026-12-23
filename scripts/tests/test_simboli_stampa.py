@@ -157,9 +157,6 @@ class TestElenco(unittest.TestCase):
         self.assertTrue((ROOT / "scripts/typst/stemmi/rombo.svg").is_file())
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class TestSigleDiColonna(unittest.TestCase):
     """La sigla che ripete l'intestazione della sua colonna (S1 sotto «Sinergia»)."""
@@ -197,3 +194,7 @@ class TestSigleDiColonna(unittest.TestCase):
                      "Trinità Divina"):
             self.assertIn(f"#strong[{nome}]", typ.replace("\\", ""))
         self.assertNotRegex(typ, r"\bS[1-4] —")
+
+
+if __name__ == "__main__":
+    unittest.main()
