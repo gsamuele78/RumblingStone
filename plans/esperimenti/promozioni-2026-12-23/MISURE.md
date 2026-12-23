@@ -49,7 +49,7 @@ La data è quella in cui il nome del passo compare in `ci.yml` (`git log -S`).
 | `tools_manifest --ci` | 2026-12-05 | 29 su 321, 9-10/12 | verificatori fuori registro: rilievi veri, da classificare |
 | `pip-audit` | 2026-09-24 | 11 su 321 | vulnerabilità vera di Pillow; bloccante vorrebbe dire che ogni CVE nuova ferma i merge |
 | Script eseguiti davvero (R-161) | 2026-12-05 | 5 su 322 | 4 il 10/12 sono un falso allarme (`azzera_partita.py --check` rifiuta di girare su `main`), 1 il 19/12 in `bats` |
-| Agenti toccati senza esito (ADR-0148) | 2026-11-20 | 0 corse su `main` | gira solo sulle PR: il criterio «10 corse su main» non si può soddisfare |
+| Agenti toccati senza esito (ADR-0148) | 2026-11-20 | 0 corse su `main` | gira solo sulle PR: vanno contate le corse di PR, come per le marche di ADR-0109, e qui non sono state contate |
 | Python 3.14 | 2026-11-09 | 0 su 322 | non è una promozione normale: ADR-0099 §6 lega il salto a Debian 14 (nodo R-121) |
 | Fregio del margine (R-287) | 2026-12-18 | 0 | 5 giorni su 14 |
 | `opencv-python-headless`, `jsonschema` | 2026-12-21 | — | 2 giorni su 14: non prima del 2027-01-04 |

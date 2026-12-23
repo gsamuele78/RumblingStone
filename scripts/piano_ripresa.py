@@ -479,7 +479,9 @@ def promozioni(punti: list[dict], oggi: dt.date, corse: int | None = None, blocc
                 motivi.append(MANCA_OK)
         aspetta_jfs = motivi == [MANCA_OK]
         if aspetta_jfs and c.get("Scheda-ok"):
-            motivi = [f"scheda già inviata il {c['Scheda-ok']}, manca la risposta"]
+            ok = c.get("Ok", "").strip()
+            motivi = [f"Jfs ha detto no alla scheda del {c['Scheda-ok']}, resta in testing: {ok}" if ok.lower().startswith("no")
+                      else f"scheda già inviata il {c['Scheda-ok']}, manca la risposta"]
             aspetta_jfs = False
         if c.get("Promozione") and not motivi:
             motivi.append(f"promozione già proposta il {c['Promozione']}")
@@ -495,14 +497,14 @@ def schede_promozione(righe: list[dict], oggi: dt.date, corse: int | None) -> st
     """Il testo delle schede da mandare a Jfs per i nodi in cui manca solo il suo visto."""
     schede = [f"""Scheda {x['nodo']}
 Domanda: Promuovo {x['nodo']} «{x['titolo']}» a stable?
-Misura: {x['giorni']} giorni in testing (minimo {x['minimo']}), {corse} corse verdi su main (minimo {CORSE_STABLE}).
+Misura: {x['giorni']} giorni in testing (minimo {x['minimo']}), {corse} corse verdi di piano.yml su main (minimo {CORSE_STABLE}; un indizio, non le corse del componente).
 Che cosa cambia: il componente passa al canale stable e il suo controllo diventa bloccante.
 Scelte:
 - «Sì, a stable» (consigliata)
 - «No, resta in testing (dimmi il motivo)»
 Consigliata: «Sì, a stable», solo per quanto lo script misura (età, corse, blocchi dichiarati).
 I falsi allarmi e il +5% di tempo lo script non li misura: vanno letti dai log prima di inviare la scheda.
-Dopo l'invio: scrivi «Scheda-ok: {oggi.isoformat()}» sul nodo; col sì aggiungi «Ok: Jfs».
+Dopo l'invio: scrivi «Scheda-ok: {oggi.isoformat()}» sul nodo; col sì aggiungi «Ok: Jfs», col no «Ok: no, motivo».
 """ for x in righe if x["aspetta_jfs"]]
     return "\n".join(schede) if schede else "Nessuna scheda di promozione da inviare.\n"
 

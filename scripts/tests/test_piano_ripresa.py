@@ -640,11 +640,15 @@ class Automatismi(unittest.TestCase):
     def test_scheda_di_promozione(self):
         r = esegui(self._stable(), "--schede-promozione", "--oggi", "2026-12-02", "--corse", "12")
         self.assertEqual(r.returncode, 0, r.stderr)
-        for pezzo in ("Promuovo R-004 «Titolo R-004» a stable?", "31 giorni in testing", "12 corse verdi su main",
+        for pezzo in ("Promuovo R-004 «Titolo R-004» a stable?", "31 giorni in testing", "12 corse verdi di piano.yml su main",
                       "bloccante", "canale stable", "«Sì, a stable»", "«No, resta in testing (dimmi il motivo)»",
                       "Consigliata", "falsi allarmi", "+5%", "non li misura", "prima di inviar",
                       "Scheda-ok: 2026-12-02"):
             self.assertIn(pezzo, r.stdout)
+
+    def test_il_no_di_jfs_si_legge(self):
+        out = self._promozioni(self._stable(ok="no, rumore", scheda="2026-11-30"))
+        self.assertIn("Jfs ha detto no alla scheda del 2026-11-30, resta in testing: no, rumore", out)
 
     def test_nessuna_scheda_lo_dice(self):
         r = esegui(self._stable(scheda="2026-11-30"), "--schede-promozione", "--oggi", "2026-12-02", "--corse", "10")

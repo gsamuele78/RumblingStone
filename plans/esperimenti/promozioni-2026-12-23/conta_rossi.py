@@ -18,14 +18,16 @@ for f in glob.glob(os.path.join(base, "logs", "*.txt")):
             if not cmd.startswith("set -o pipefail"):
                 corse[(job[2], cmd)] += 1
             continue
-        if cmd and cmd.startswith("set -o pipefail") and len(testa) < 14:
+        if cmd and cmd.startswith("set -o pipefail") and len(testa) < 40 and not x.startswith("##[error]"):
             testa.append(x)
-            m = re.search(r"python \S*?(\w+\.py)", x)
+            m = re.search(r"python \S*?(misura_\w+\.py|lessico_regole\.py|copertura_ci\.py)", x)
             if m and not any(t.startswith("=") for t in testa):
+                # il primo misura_*: nel passo del fregio è misura_fregio, non l'export
                 testa.append("=" + m.group(1))
                 corse[(job[2], m.group(1))] += 1
         if x.startswith("##[error]Process completed") and cmd:
             nome = next((t[1:] for t in testa if t.startswith("=")), cmd) if cmd.startswith("set -o") else cmd
+            # un blocco pipefail senza script riconosciuto resta sotto il suo comando: non sparisce
             rossi[(job[2], nome)].append(ts[:10])
 for k in sorted(corse, key=lambda k: -len(rossi[k])):
     d = rossi[k]

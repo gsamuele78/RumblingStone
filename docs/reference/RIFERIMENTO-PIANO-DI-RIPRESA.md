@@ -318,7 +318,7 @@ Le soglie vivono nello script come costanti (`ETA_URGENZA`, `ETA_STABLE`, `CORSE
 |---|---|
 | `unstable` → `testing` | Almeno un nodo del canale di sotto da cui il nodo dipende; tutti i nodi `unstable` da cui dipende sono `[x]`; sono passati almeno N giorni dal Visto più recente fra loro, con N per urgenza: `low` 10, `medium` 5, `high` 2; il nodo non è `[!]`; né il nodo né i nodi di sotto compaiono in `--blocchi`. |
 | `testing` → `stable` | Le stesse, con N uguale al maggiore fra quello dell'urgenza e 14 (`ETA_STABLE`); inoltre `--corse` presente e almeno 10 (`CORSE_STABLE`); inoltre `Ok:` che comincia con «Jfs». |
-| Manca solo il visto | `ASPETTA JFS`, e `--schede-promozione` genera la scheda. Con `Scheda-ok: data` il nodo risulta fermo con «scheda già inviata» finché non c'è la risposta. |
+| Manca solo il visto | `ASPETTA JFS`, e `--schede-promozione` genera la scheda. Con `Scheda-ok: data` il nodo risulta fermo con «scheda già inviata» finché non c'è la risposta; con `Ok: no, motivo` la riga dice che Jfs ha detto no. |
 | Già proposta | Se il nodo ha `Promozione: data` e nessun altro motivo, risulta fermo con «promozione già proposta». |
 
 Che cosa **non** controlla, rispetto a ADR-0099:

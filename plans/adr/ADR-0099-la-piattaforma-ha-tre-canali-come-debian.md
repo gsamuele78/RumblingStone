@@ -144,10 +144,10 @@ componente passa a stable; con il no resta in testing e si scrive il motivo.
 | Passo | Chi lo fa |
 |---|---|
 | Segnalare il nodo a cui manca solo l'ok (`ASPETTA JFS`) | `piano_ripresa.py --promozioni`, nel job giornaliero `promozioni` di `piano.yml` e nella issue «Stato del piano» |
-| Generare il testo della scheda | `piano_ripresa.py --schede-promozione --corse N` |
+| Generare il testo della scheda | `piano_ripresa.py --schede-promozione --corse N --blocchi R-nnn,…` (i nodi delle issue aperte con etichetta `bloccante`, come fa il job) |
 | Leggere dai log i falsi allarmi e il +5% di tempo | a mano, prima di inviare |
 | Mandare la scheda in chat | una sessione Claude (l'audit del lunedì): GitHub Actions non può scrivere in chat |
-| Scrivere `Scheda-ok: data` sul nodo, e `Ok: Jfs` dopo il sì | la stessa sessione |
+| Scrivere `Scheda-ok: data` sul nodo, poi `Ok: Jfs` col sì o `Ok: no, motivo` col no | la stessa sessione, con una PR per nodo che dichiara `Nodo:` quel nodo |
 
 **Conseguenze.** La richiesta di ok ha un testo fisso e, con `Scheda-ok:`, non
 si ripete mentre aspetta risposta. Restano tre limiti. Nessun controllo verifica
