@@ -351,8 +351,8 @@ class PregenPF1e(unittest.TestCase):
     def test_pregen_pf1e_sei_schede(self):
         rc, d = self._esegui(str(PREGEN))
         self.assertEqual(d["schede"], 6)
-        # la sola violazione vera sta nella scheda di Tesio (iniziativa): va dichiarata, non corretta qui
-        self.assertEqual([(x["scheda"][:1], x["regola"]) for x in d["violazioni"]], [("4", "numero.iniziativa")])
+        # la violazione sull'iniziativa di Tesio (+2 col talento Iniziativa Migliorata) è corretta: +6
+        self.assertEqual(d["violazioni"], [])
 
     def test_pregen_pf1e_sbagliata_bocciata(self):
         with tempfile.TemporaryDirectory() as tmp:
