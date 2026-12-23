@@ -7256,3 +7256,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** una scheda per componente; sì porta a stable, no lascia in testing col motivo. La scheda la porta il coordinatore dal suo controllo già attivo (passo 5c di `CONTROLLO-PROGRAMMATO.md`), perché GitHub Actions non scrive in chat e l'audit del lunedì era troppo lento. Ogni `continue-on-error` di `ci.yml` porta canale e data, con un test.
 - **Verifica:** misura in `plans/esperimenti/promozioni-2026-12-23/MISURE.md`: 322 corse `push` di `ci.yml` su `main` dal 9 al 23/12, nessuna promozione fatta.
 - **Questioni aperte:** nessun controllo verifica che la scheda sia partita; le corse contate dallo script sono quelle di `piano.yml`; i passi di `ci.yml` senza nodo `stable` non sono visti finché R-128 non è completo; falsi allarmi e +5% di tempo si leggono dai log a mano.
+
+### MS-0587 · 2026-12-23 · R-128: otto controlli di CI salgono a stable
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0099, ADR-0124, ADR-0148, ADR-0155, ADR-0171, ADR-0172
+- **Nodo:** R-128
+- **Temi:** canali promozione stable CI ruleset shellcheck pedine verificatori eval_componenti
+- **Origine:** le schede a Jfs, una per controllo, secondo l'addendum del 2026-12-23 di ADR-0099.
+- **Testo:** salgono a stable le pedine delle mappe contro le schede, le varianti di stampa, i verificatori delle regole sulle schede, l'indice dei prompt media, le misure dei componenti, i rimandi per sezione, `shellcheck` sugli `.sh` e la misura dei plugin 3.5 e PF1e. Resta in testing il job dei convertitori su Python 3.14.
+- **Decisioni:** `misura_mappe_schede --check` esce 1 su un peggioramento o senza registro; `shellcheck` passa dal job `copertura-script`, ancora in testing, al job `validate`; `gate_locale.py` tratta la sua assenza in locale come avviso per il solo passo che lo lancia; il test delle pedine legge indice e mappe una volta (da circa 115 s a meno di 1 s).
+- **Misura:** `plans/esperimenti/promozioni-2026-12-23/MISURE.md`: corse `push` di `ci.yml` su `main` dal 9 al 23/12, zero rosse per gli otto controlli.
+- **Limite:** il ruleset di `main` richiede solo «Validate skills & scripts», «Build skill packages», «Convertitori (import su 3.13)» e «Riscontro SRD (ARC-08)». Pedine e varianti (job «Misure di stampa dei booklet») e verificatori (job «Verificatori delle regole sulle schede (ADR-0124)») diventano rossi ma non fermano il merge finché Jfs non aggiunge i due job dal web.
+- **Questioni aperte:** la voce `instradamento_agenti` di `plans/eval/componenti.json` e scikit-learn restano `testing`, ma il runner ora blocca anche su di loro, contro ADR-0099: scelta di Jfs. Il +5% di tempo e il «nessun test in meno» di ADR-0099 §3 non sono misurati.

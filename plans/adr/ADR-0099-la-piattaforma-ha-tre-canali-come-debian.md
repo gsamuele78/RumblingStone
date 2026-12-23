@@ -158,3 +158,30 @@ stable`: la maggior parte dei passi di `ci.yml` non ce l'ha finché R-128 non è
 completo, e per quelli la misura e la scheda si fanno a mano. La procedura è
 coerente con la regola 18 di
 [ADR-0161](ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md).
+
+## Addendum 2026-12-23 · Le prime schede: otto controlli a stable
+
+**Contesto.** Lo stesso giorno Jfs ha risposto alle schede, una per controllo,
+con le misure di
+[`plans/esperimenti/promozioni-2026-12-23/`](../esperimenti/promozioni-2026-12-23/MISURE.md).
+
+**Decisione.** Salgono a stable: pedine delle mappe contro le schede (`--check`
+ora esce 1), varianti di stampa, verificatori delle regole sulle schede
+(ADR-0124), indice dei prompt media (ADR-0172), misure dei componenti
+(ADR-0155), rimandi per sezione (ADR-0148), `shellcheck` sugli `.sh` (spostato
+nel job `validate`), misura dei plugin 3.5 e PF1e. I convertitori su Python 3.14
+restano in testing.
+
+**Che cosa blocca davvero.** Il ruleset di `main` richiede quattro job:
+«Validate skills & scripts», «Build skill packages», «Convertitori (import su
+3.13)» e «Riscontro SRD (ARC-08)». Pedine e varianti stanno nel job «Misure di
+stampa dei booklet», i verificatori in «Verificatori delle regole sulle schede
+(ADR-0124)»: diventano rossi ma non fermano il merge finché Jfs non aggiunge i
+due job al ruleset dal web. «Stable» qui vuol dire che il passo non ha più
+`continue-on-error`.
+
+**Scelta aperta di Jfs.** La voce `instradamento_agenti` di
+`plans/eval/componenti.json` e scikit-learn restano `testing`, ma il runner
+delle misure ora blocca anche su di loro. La decisione 2 dice che un componente
+in testing non blocca. Le strade sono promuovere anche loro, oppure far sì che
+il runner avvisi senza uscire 1 sulle voci in testing.
