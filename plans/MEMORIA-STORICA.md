@@ -7059,7 +7059,35 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** Jfs, 22/12, sulla prova completa del booklet di Terros: titoli soli in fondo colonna davanti alle tabelle.
 - **Testo:** `show heading` ridisegnava il titolo senza blocco e lo `sticky` di Typst si perdeva. Il tema ora lo rimette con `block(sticky: true)` attorno al titolo: dentro la regola di disegno il blocco dava 59 segnalibri all'indietro. Un numero di oltre due caratteri nel medaglione diventa una pastiglia. Effetto su tutti i titoli, non solo su quelli in fondo colonna: perdono il rientro di prima riga, lo perde anche il primo paragrafo sotto, gli spazi sono 1,1em sopra e 0,65em sotto e il titolo non sta più dentro un tag di paragrafo. Provato e scartato il float in fondo pagina, in tre varianti: l'indice dell'abbazia non convergeva e sbagliava 7 numeri. Provato e annullato prima del merge il titolo spostato dentro il float (R-345): 55 segnalibri all'indietro.
 
-### MS-0573 · 2026-12-23 · R-350, correzione: le carte da tavolo
+### MS-0573 · 2026-12-23 · R-353, la regola 3.5 sulle scale nel riferimento di combattimento
+
+- **Data:** 2026-12-23
+- **PR:** #1065
+- **ADR:** —
+- **Nodo:** R-353
+- **Temi:** r-353 scale stairs srd 3.5 movimento terreno combat.md dnd-35-srd
+- **Origine:** emersa lavorando alle scale della M7-B (R-338, decisione del coordinatore del 22/12): il riferimento di combattimento della skill `dnd-35-srd` non diceva niente sulle scale; la sezione viene dalla pagina Dungeons dell'SRD 3.5.
+- **Testo:** `combat.md` ha la sezione «Stairs»: scale dolci (nessun effetto sul movimento, +1 a colpire chi sta sotto), ripide (2 quadretti per salire, Balance CD 10 correndo o caricando in discesa, +5 alle CD di Tumble) e a chiocciola (ripide, con copertura contro chi sta sotto).
+- **Verifica:** testo confrontato con d20srd.org/srd/dungeons.htm il 2026-12-23; `grep -c "^### Stairs"` da 0 su f164df0bd a 1.
+- **Questioni aperte:** (a) la tabella «Movement and Terrain» di `combat.md` non cita fonti. Il regolista non ha trovato le righe «Steep slope/rubble» 2 e «Dense undergrowth» 4 nel testo che aveva letto. Il controllo successivo le ha trovate in d20srd.org/srd/wilderness.htm, con condizioni che la tabella non dice: il pendio ripido costa 2 solo in salita, per le macerie la voce è «dense rubble» (2), il sottobosco da 4 l'SRD lo chiama «heavy undergrowth». File non toccato per queste righe. (b) `scripts/fase1.py` va in errore (`NotImplementedError`, riga 186) se riceve un percorso assoluto, perché passa il modello a `ROOT.glob`: annotato, non corretto.
+- **Trovato nel repo:** `skills/dnd-35-srd/references/combat.md` · `scripts/fase1.py`
+
+### MS-0574 · 2026-12-23 · R-340, le tattiche delle mappe di Hammerfist e le scelte di Jfs sul Giorno 3
+
+- **Data:** 2026-12-23
+- **PR:** #1066
+- **ADR:** —
+- **Nodo:** R-340
+- **Temi:** mappe M7-D M7-E M7-F Hammerfist 372 1372 ritirata riconquista rune fucina orchi retroguardia barricata cripta T-2 legenda test_dm_volume
+- **Origine:** card a Jfs del 22 e del 23/12 nel thread del ramo delle gallerie; D48 (2026-10-08) per il percorso del 1372.
+- **Testo:** le tre mappe sotto la montagna hanno le tattiche al posto dei segnaposto, nel 1372 e nel 372 (nel 372 senza scontro, dalla Scena 5 di ARC07-DEF-4). La legenda di T-2 dice i nomi della scena. La cripta del Giardino di Sale e Calce si apre anche senza chiave. `test_dm_volume.py` lavora su una copia del manifest dell'Abbazia ed esce da `SCRIVONO_NEL_REPO`.
+- **Decisioni di Jfs:** (1) la via delle miniere è ingombra; (2) gli orchi uccisi dalle rune e quelli morti nella fucina grande si tolgono dai trenta inseguitori; (3) via i sei nani dalla barricata; (4) dieci nani di retroguardia al muretto, contati nei novanta; (5) nella riconquista la fucina grande ha i fuggiti dal Cuore, al massimo 28 e almeno sei; (6) la ritirata passa anche dal corridoio della fucina al livello −1, e questo aggiorna D48; (7) di lì scendono i nani che hanno sbarrato la porta dell'atrio, contati nei novanta, e i due fabbri anziani, fuori dai novanta (card del 23/12).
+- **INFERRED:** tutto il resto di nuovo, fra cui quando scendono i nani dell'atrio, quanti sono e dove aspettano la colonna, lo stato di fuoco e crollo e la barricata, il motivo per cui il Re non passa di là, comportamento e PX dei fuggiti. Baseline da 71 a 85.
+- **Misura:** `verifica_mappe.py` su main a008ed78 e sul ramo: 72 mappe, 0 bloccanti, 111 avvisi in entrambi; mappe con una sola via fino al nemico da 4 a 3 (M7-D 1372 ne ha due). `validate_maps` su 73 SVG ben formati; `test_dm_volume.py` 13 passate.
+- **Questioni aperte:** le marche INFERRED aspettano Jfs; R-340 resta aperto per il suo criterio di lettura. Gli SVG rigenerati non sono stati guardati a occhio in questo passaggio di documentazione.
+- **Trovato nel repo:** `07_il Portale Della Forgia Eterna/Mappe/hammerfist-372-1372/` · `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md` · `scripts/tests/test_dm_volume.py`
+
+### MS-0575 · 2026-12-23 · R-350, correzione: le carte da tavolo
 
 - **Data:** 2026-12-23
 - **PR:** —
