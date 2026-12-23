@@ -710,6 +710,7 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `piattaforma`, poi `lettore-a-freddo` e `autore-documenti` · Dip: R-237 · Dal: 2026-12-10 · Fonte: ADR-0181 §6; lotti 0c e 1a/1b di PIANO-CICLO-DI-SESSIONE-E-MENU (schemi `--domande` e `--answers`) · Budget: 80 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
   - Chiusura: un adattatore separato (`interfacce/locale/`) che non importa `dmcore` e parla solo con l'API; htmx fissato con sha256 in `LIBRERIE.toml`; un'interfaccia generica disegna i moduli dagli schemi del contratto, e un tool nuovo del manifest compare senza codice di interfaccia (prova con un tool finto); schermate curate per le funzioni essenziali: preparare la serata, cercare una scheda, leggere lo stato e il cruscotto §0, chiudere la sessione a domande, produrre recap, handout e booklet, rendere una mappa (sei gruppi). I flag `--domande` e `--answers` esistono già in `dm.py`; i lotti 0c e 1b del piano del ciclo, che ne fissano lo schema, non sono nodi del piano master: se non sono fatti, questo nodo scrive lo schema solo per la chiusura a domande e lo dice nella PR. Gira con Foundry spento e senza rete. Il tracker di combattimento è fuori ambito, dichiarato in ADR-0181.
   - Misura: `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py` passa; la ricerca di `import dmcore` nel pacchetto dell'interfaccia non trova nulla.
+  - Lotti: 1 fatto (22/12/2026: interfaccia generica con moduli dagli schemi, htmx con sha256, difese di Host e Origin; sono provati `tool_finto`, `senza_rete` e il confine d'importazione); resta il lotto 2, le schermate curate dei sei gruppi con risposte registrate (`-k essenziali`).
   - Criteri:
     - [ ] l'interfaccia non importa il motore · `! grep -rq "dmcore" interfacce/locale/`
     - [ ] un tool finto del manifest compare nell'interfaccia senza codice nuovo · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tool_finto`
@@ -2372,6 +2373,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] P3: il confronto coi modelli Typst ha le licenze lette alla fonte e l'esito scritto · `grep -q "Esito di P3" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
     - [x] P4: una hero map provata su Kaggle, con l'esito scritto (gate dei muri fallito, voto di Jfs del 18/12: preferisce la dipinta) · `grep -q "Esito di P4" plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`
 
+- [ ] **R-332** Mappe staccabili senza etichette per le miniature: una selezione dei combattimenti importanti, a scala di gioco, quando la struttura del volume è completa
+  - Padre: B · Canale: unstable · Resp: `cartografo` con `impaginatore`, poi `autore-documenti` · Dip: R-299 · Dal: 2026-12-22 · Fonte: Jfs 22/12 07:16 (cmsg_019sykApdKEBBe8D8NJyiFEGHuPSNuTDNPmZo8Fx8BweDU, «opzionale, quando la struttura del booklet e dell'AP è davvero completa e al livello professionale») e coordinatore · Budget: 30 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: v1.6.0
+  - Chiusura: nel volume d'arco una selezione delle mappe degli incontri importanti esce anche come pagine staccabili, come le mappe per le miniature in fondo a Red Hand of Doom e agli AP di D&D 5: scala di gioco (quadretto da 1,5 m che corrisponde a 25 mm), nessuna etichetta su stanze e mostri (le chiavi d'area restano sulle mappe del testo e dell'appendice), ogni mappa, o la sola area dello scontro, su uno o più fogli A4 affiancati, con margini di taglio e riferimenti di giunzione. Le pagine vanno ai giocatori: non mostrano porte segrete né trappole (D9, versione `@vista giocatori`; oggi `collaudo_mappe.py` segnala solo gli elementi `solo_master`, cioè la porta segreta) e nemmeno nemici nascosti o segnalini dei nemici. La selezione si sceglie con una misura e non a vista (incontri a GS alto, mappe già dipinte con lo standard di R-299). È opzionale e parte solo quando il volume passa il suo standard di struttura (S1-S5, `misura_distanza_pagine.py --volume`) e la prova P2 di R-288 (mini-mappa e chiavi d'area nella scena) è chiusa. Le mappe dipinte non escono dal repo senza il gate di `rumblingstone-edizione` (R-299, criterio g).
+  - Misura: `non verificabile: la misura si scrive con la prima mappa staccabile`; il confronto è con la scala e i margini delle mappe staccabili di Red Hand of Doom, misurate in `/mnt` e mai nel repo.
+  - Criteri:
+    - [ ] a. il volume d'arco 07 ha le pagine staccabili senza etichette per gli incontri scelti, a scala di gioco, e la stampa misurata non peggiora S1-S5 · `non verificabile: parte dopo R-299 e la prova P2 di R-288`
+    - [ ] b. un controllo conta che le pagine staccabili non portino chiavi d'area, nomi di mostri, porte segrete, trappole (D9), nemici nascosti o segnalini dei nemici, e che il quadretto da 1,5 m stampi a 25 mm · `non verificabile: il controllo si scrive con la prima pagina`
+    - [ ] c. Jfs rivede la selezione e le pagine · `non verificabile: la rilettura sta a Jfs`
+
 
 - [ ] **R-290** Il fregio è una linguetta lunga con le parti del capitolo e un nastro nel piede, a destra e a sinistra
   - Padre: B · Canale: testing · Resp: `impaginatore` con `autore-documenti` · Dip: R-287 · Dal: 2026-12-18 · Fonte: Jfs 18/12 (fregio «come quello dei Paizo», «se ci riesce l'intestazione in testa alla pagina non serve più») e 19/12 (card e voce: «meglio quello con la linguetta lunga» a destra e a sinistra, con idee da Trono Cremisi e dal manuale Stirpi) · Budget: 10 · Milestone: v1.5.0
@@ -2423,6 +2433,23 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] la sezione dice la sua fonte · `grep -q "d20srd.org/srd/dungeons.htm" skills/dnd-35-srd/references/combat.md`
     - [x] la skill resta valida · `python3 scripts/validate_skills.py`
 
+- [ ] **R-352** Un blocco fuori stampa (`storico`, `consegna`, `apparato`) chiuso male ferma la stampa con file e riga, invece di tagliare il PDF con i controlli verdi
+  - Padre: B · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-23 · Fonte: assegnazione del coordinatore dopo un PDF sceso da 55 a 21 pagine con i controlli verdi (MS-0576) · Budget: 10 · Milestone: v1.5.0
+  - Chiusura: in `scripts/dmcore/testo.py` la regola dei blocchi a righe non scavalca una chiusura dello stesso nome e `difetti_blocchi` ferma le due catene di stampa e `validate_booklets`; le due forme ammesse stanno in `docs/how-to/GUIDA-BOOKLET-E-PDF.md` §4-bis. Si aprono a parte: gli HTML committati di ARC-07, già non allineati ai sorgenti; i blocchi nei sorgenti fuori dai manifest (`storico` mai chiuso in `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-ARMATE-SYNC.md` riga 207 e in questo piano nel punto del 2026-11-25; `apparato` chiuso in modo ambiguo in `REVISIONE-ARC07-DEF-4-VIAGGIO-MILLE-ANNI-r1.md` righe 2971-2976; marche citate fra apici inversi in `plans/esperimenti/def4-giro4/def4-giro4-DM.md` riga 5, che il controllo non conta).
+  - Misura: `python3 -m pytest -q scripts/tests/test_blocchi_non_chiusi.py` e `python3 scripts/validate_booklets.py` (22 manifest verdi, testo stampato invariato).
+  - Criteri:
+    - [x] un blocco non chiuso o chiuso in modo ambiguo è un errore con file e riga · `python3 -m pytest -q scripts/tests/test_blocchi_non_chiusi.py`
+    - [x] i sorgenti dei booklet non hanno difetti di blocco · `python3 scripts/validate_booklets.py`
+
+- [ ] **R-354** Nelle schede PG la linguetta del margine esterno non copre il testo
+  - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: R-335 · Dal: 2026-12-23 · Fonte: thread dei booklet, pagine 3 e 5 delle schede del Drappo (difetto già presente prima di R-335) · Budget: 2 · Milestone: v1.5.0
+  - Chiusura: il margine esterno di `scheda-pg.typ` lascia il posto alla linguetta (1,4 cm) e le schede restano una pagina a testa.
+  - Misura: `python3 -m pytest -q scripts/tests/test_schede_pg_linguetta.py`; sugli altri booklet la linguetta non copre testo (controllate le 22 stampe: solo il suo numero nel medaglione).
+  - Criteri:
+    - [x] nessuna riga di testo sotto la linguetta, 6 pagine · `python3 -m pytest -q scripts/tests/test_schede_pg_linguetta.py`
+    - [x] le schede restano entro i tetti di stampa · `python3 scripts/misura_stampa.py 10-stand-alone/Il-Drappo-di-Tarsilia/homebrew/DRAPPO-SCHEDE-PG.manifest.json --check`
+    - [ ] Jfs rivede le schede · `non verificabile: la rilettura sta a Jfs`
+
 - [ ] **R-355** Nei booklet i titoli dentro un riquadro e quelli di quinto e sesto livello non si stampano coi «###»
   - Padre: B · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-23 · Fonte: visto nel thread «Chiudere il piano standard stampa» su Terros p. 43 · Budget: 8 · Thread: Chiudere il piano standard stampa · Milestone: v1.6.0
   - Chiusura: `scripts/export_booklet_typst.py` riconosce i titoli fino a sei cancelletti, e dentro una citazione li stampa in neretto senza metterli in indice.
@@ -2433,11 +2460,12 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
-  - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha tre tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
+  - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
   - Misura: `python3 scripts/misura_stampa.py --tutti --check`; sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0 (16 booklet), segnalibri con un simbolo 211 → 0, pagine 1436 → 1425, stacchi 604 di cui 36 col rombo e 568 con lo spazio.
   - Limiti: spunte e sigle si controllano sul sorgente typst e non sul PDF, dove sono disegni; le righe tutte in monospazio o nelle legende SVG non entrano nel controllo delle icone; un simbolo citato per nome resta disegnato solo nella forma «marcati X».
   - Criteri:
     - [x] la conversione e il controllo hanno i loro test · `python3 -m pytest -q scripts/tests/test_simboli_stampa.py`
+    - [x] la prima pagina senza piè e il frontespizio senza fiorellino hanno i loro test · `python3 -m pytest -q scripts/tests/test_prima_pagina_stampa.py`
     - [x] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le prove prima e dopo · `non verificabile: la rilettura sta a Jfs`
 

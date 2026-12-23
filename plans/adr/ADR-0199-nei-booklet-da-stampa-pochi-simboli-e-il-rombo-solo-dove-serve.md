@@ -36,7 +36,8 @@ riquadro o l'etichetta.
 3. **Si tolgono** spunte, croci e sigle quando precedono parole, e le icone
    decorative che non sono simboli di mappa.
 4. **Dove il simbolo è il dato resta**: una cella di soli simboli, una spunta a
-   fine voce, una sigla che il testo nomina («i momenti marcati 🌙»). Dove
+   fine voce, una sigla che il testo nomina («i momenti marcati 🌙»), una spunta
+   sola nel suo neretto, due simboli in coppia («✅ / ❌», «🛡️ o ⚒️»). Dove
    toglierlo lascerebbe la frase senza senso entra una parola («esito di
    fallimento»). Nelle tabelle con «inerte» la spunta si toglie e basta, senza
    parole al suo posto: l'esito si capisce dal confronto.

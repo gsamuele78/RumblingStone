@@ -7098,7 +7098,91 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** il blocco `sticky` ridato ai titoli scavalcava il `set block` di `titolo-visibile`: nelle carte del Drappo il nome saliva di 15,6 pt fino al numero. Le misure della #1068 (pagine, segnalibri, titoli soli, tetti di stampa) non lo vedevano. Ora quei titoli, e quello del foglio di carte in `carte-tavolo.typ`, portano l’etichetta `<fuori-flusso>` e il blocco li salta (`test_titolo_nella_carta.py`): le 4 pagine delle carte tornano identiche, parola per parola, a prima della #1068.
 - **Questioni aperte:** restano 8 titoli in fondo colonna contro main bd8a4e9d (7 sotto la propria tabella o mappa, 1 divisoria), misurati su 1440 → 1436 pagine; manca la rilettura di Jfs. MS-0572 è la PR #1068.
 
-### MS-0576 · 2026-12-23 · R-348, i simboli dei booklet da stampa
+### MS-0576 · 2026-12-23 · R-352: un blocco chiuso male non si porta via mezzo booklet
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0070
+- **Nodo:** R-352
+- **Temi:** r-352 booklet apparato storico consegna blocco non chiuso testo.py
+- **Origine:** un PDF sceso da 55 a 21 pagine con tutti i controlli verdi.
+- **Testo:** la regola dei blocchi a righe in `dmcore/testo.py`, con l'apertura sola e la chiusura con del testo accanto, saltava fino alla chiusura isolata successiva. Ora non scavalca una chiusura dello stesso nome, e `difetti_blocchi` ferma stampa e `validate_booklets`.
+- **Decisioni:** due forme buone, marche entrambe sole sulla riga o nessuna delle due. In DEF-4 la chiusura di riga 5702 va sola sulla riga: cambia solo la marca, non il testo stampato.
+- **Misura:** 22 manifest verdi dopo la correzione; prima, un solo sorgente stampato ambiguo (DEF-4:5697-5702).
+- **Revisione:** una marca citata in un codice in linea non apre, non chiude e non taglia (tagliando lasciava uscire testo del DM o si portava via un paragrafo); i blocchi incrociati sono un difetto, quelli annidati no; il controllo sui titoli ignora la punteggiatura in coda.
+- **Questioni aperte:** fuori dai manifest restano `storico` mai chiuso in P3-BATTAGLIA-FINALE:207 e la forma ambigua in REVISIONE-ARC07-DEF-4-r1:2971-2976. Un codice in linea che attraversa una riga vuota non è riconosciuto. Gli HTML committati di ARC-07 non erano allineati ai sorgenti già su main prima di questo lotto: da aprire a parte.
+- **Trovato nel repo:** `scripts/dmcore/testo.py` · `scripts/validate_booklets.py` · `scripts/tests/test_blocchi_non_chiusi.py`
+
+### MS-0577 · 2026-12-23 · R-354: la linguetta sulle schede PG
+
+- **Data:** 2026-12-23
+- **PR:** #1071
+- **ADR:** ADR-0184
+- **Nodo:** R-354
+- **Temi:** r-354 schede pg linguetta fregio margine scheda-pg.typ drappo
+- **Origine:** pagine 3 e 5 delle schede del Drappo, testo sotto la linguetta.
+- **Testo:** `scheda-pg.typ` ha margini `inside` 1 cm e `outside` 1,4 cm. La linguetta sta sulle dispari dalla 3 e la targa del numero di pagina su tutte dalla 2, entrambe nel margine esterno.
+- **Misura:** con 1 cm il test trova righe coperte a pagina 3 e 5, con 1,4 cm nessuna; 6 pagine nel volume e una per scheda con `--per-scheda`.
+- **Questioni aperte:** il controllo dei margini di `misura_stampa` usa 1 cm per il formato `scheda` (comune alle carte da tavolo) e non vede da solo una regressione: la vede il test. La rilettura sta a Jfs.
+- **Trovato nel repo:** `scripts/typst/scheda-pg.typ` · `scripts/tests/test_schede_pg_linguetta.py`
+
+### MS-0578 · 2026-12-23 · R-355: titoli ed elenchi nei riquadri
+
+- **Data:** 2026-12-23
+- **PR:** #1072
+- **ADR:** ADR-0105
+- **Nodo:** R-355
+- **Temi:** r-355 citazioni titoli elenchi cancelletti export_booklet_typst riquadro
+- **Origine:** Terros p. 43 stampava «### ✅ CANONE GIOCATO» dentro un riquadro.
+- **Testo:** il ramo delle citazioni ricorre su `md_to_typ` quando il blocco ha titoli, elenchi o tabelle; il titolo citato resta in neretto nel riquadro e non va in indice; i titoli si riconoscono fino a sei cancelletti.
+- **Misura:** «##» nel testo di sei PDF da 10-14 a 0; voci d'elenco stampate in linea sui 22 manifest 103 → 0; pagine 1436 → 1437 (volume d'arco +1).
+- **Questioni aperte:** elenco annidato in citazione a un solo livello; `#####` sotto `##` disegnato più grande di `####`; due read-aloud senza corsivo nei file artefatto di Tordek (fuori dai booklet) passano da lettura a nota.
+- **Trovato nel repo:** `scripts/export_booklet_typst.py` · `scripts/tests/test_titolo_nel_riquadro.py`
+
+### MS-0579 · 2026-12-22 · R-332: il nodo per le mappe staccabili senza etichette
+
+- **Data:** 2026-12-22
+- **PR:** #1040
+- **ADR:** ADR-0161
+- **Nodo:** R-332
+- **Temi:** r-332 r-288 r-299 mappe staccabili miniature booklet
+- **Origine:** Jfs il 22/12 alle 07:16 (cmsg_019sykApdKEBBe8D8NJyiFEGHuPSNuTDNPmZo8Fx8BweDU): sulla card P2 ha scelto la mini-mappa nella scena con le etichette d'area come negli AP, e come opzione, quando la struttura del volume è completa e di livello professionale, una selezione di mappe staccabili senza etichette per le miniature, come in Red Hand of Doom e negli AP di D&D 5. Il coordinatore ha detto sì al nodo.
+- **Testo:** nodo R-332, Milestone v1.6.0, dipende da R-299; tre criteri, tutti «non verificabile» finché non c'è la prima pagina staccabile. Ogni mappa, o la sola area dello scontro, va su uno o più fogli A4 affiancati; le pagine, destinate ai giocatori, non mostrano porte segrete, trappole (D9), nemici nascosti né segnalini dei nemici.
+- **Decisioni:** la selezione si sceglie con una misura (incontri a GS alto, mappe già dipinte con lo standard di R-299), non a vista. Le chiavi d'area restano sulle mappe del testo e dell'appendice; le pagine staccabili non ne portano. Questa PR scrive solo il nodo.
+- **Verifica:** `piano_ripresa.py --check`, `memoria.py --check` e `memoria_storica.py --check` passano.
+- **Questioni aperte:** la scala (25 mm contro il quadretto da 1,5 m) si fissa con la prima pagina; le mappe staccabili di RHoD si misurano solo in /mnt.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Solo qui:** niente.
+
+### MS-0580 · 2026-12-22 · R-238, lotto 1: l'interfaccia locale generica
+
+- **Data:** 2026-12-22
+- **PR:** #1049
+- **ADR:** ADR-0181
+- **Nodo:** R-238
+- **Temi:** interfaccia locale htmx moduli schema api loopback origin csp lotto
+- **Origine:** il coordinatore, mentre la #1042 aspettava in coda.
+- **Testo:** `interfacce/locale/` è un server `http.server` su 127.0.0.1 che parla solo con l'API (`client.py`, solo loopback), disegna il modulo di ogni tool dallo schema (`moduli.py`, funzioni pure) e mostra la busta (`pagine.py`). htmx 2.0.4 (0BSD) è portato dentro con sha256 in `interfacce/locale/LIBRERIE.toml`, preso dal pacchetto npm perché unpkg.com non è raggiungibile dal sandbox e il registro npm sì.
+- **Decisioni:** il token dell'API resta sul server dell'interfaccia e non va al browser; un POST è accettato solo con Origin e Host propri (altrimenti un altro sito aperto nello stesso browser farebbe eseguire un tool); CSP `default-src 'self'` con htmx senza `allowEval`; senza JavaScript il modulo parte come form normale. Il percorso del contratto è `docs/tools/openapi.json`, non la cartella `api` di `interfacce` come diceva l'ADR-0181 §2: l'interfaccia non lo legge, usa `GET /v1/tool`.
+- **Misura:** 28 test verdi (e 35 sottocasi) in 3,3 s. Chiusi prima della consegna: tre Low del revisore di sicurezza (Content-Length ostile, redirect con il token, CSP senza base-uri); un avviso alto di CodeQL sul percorso dei file statici, che ora vengono da una tabella fissa; i rilievi di `integratore-dm` (con htmx gli errori 4xx e 5xx restavano invisibili, i parametri ripetibili mandavano un solo valore, una porta che non parla HTTP dava una traccia, 404 e 413 tornavano come pagina intera dentro il riquadro dell'esito); prova a mano contro l'API vera di `dm.py api`: elenco, modulo di `suggest_loot` (7 campi) e uscita di `regole_claude` (ok, 0,05 s); `! grep -rq dmcore interfacce/locale/` passa.
+- **Questioni aperte:** le schermate curate dei sei gruppi di funzioni essenziali (preparare la serata, cercare una scheda, leggere stato e §0, chiudere la sessione a domande, recap-handout-booklet, rendere una mappa) e la prova con risposte registrate; il lavoro lungo (`Prefer: respond-async`) non è ancora usato dall'interfaccia, un tool che dura oltre il timeout dà un errore; htmx e il modulo sono provati in Chromium headless (comando riuscito, errore 403 nel riquadro, parametro ripetibile), l'usabilità non è giudicata da una persona.
+
+### MS-0581 · 2026-12-23 · R-140: `--thread` legge il thread.tsv del piano
+
+- **Data:** 2026-12-23
+- **PR:** #966
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** r-140 thread thread-tsv piano-ripresa thread-fermi routine-lunedi
+- **Origine:** domanda di Jfs del 20/12 sui thread inattivi, passata dal coordinatore al nodo R-140; riga del 2026-12-23 in `plans/CHANGELOG.md`.
+- **Testo:** Chiusura e Misura di R-140 dicono che il coordinatore esporta `thread.tsv` (titolo, stato, ultimo movimento) in `/mnt/project-files/` e che `piano_ripresa.py --thread` lo confronta col piano. Lo script leggeva solo un elenco JSON: con il TSV usciva 2, quindi il criterio come scritto non poteva passare. La funzione nuova `leggi_thread` accetta il JSON di prima e il TSV; nel TSV salta l'intestazione `titolo<TAB>stato` (facoltativa, BOM tollerato) e le righe con stato chiuso (`done`, `resolved`, `risolto`, `chiuso`). Un TSV senza righe di dati o con una riga senza titolo o stato alza un errore e il comando esce 2; un file con soli thread chiusi esce 0.
+- **Decisioni:** il formato si riconosce solo dall'estensione: `.tsv` è TSV, ogni altro nome di file è letto come JSON. La prima versione riconosceva il JSON anche dal primo carattere (`[` o `{`) quando l'estensione non era `.tsv`; il verificatore indipendente ha trovato il difetto il 22/12 e la regola è stata tolta. Il difetto: un file vuoto dava rc 0 («nessun thread senza nodo», regressione, corretta), mentre un JSON scalare (`null`, `123`, `"abc"`) o un testo libero davano rc 1, perché finivano letti come TSV; ora tutti escono 2. Lo stato `done` conta come chiuso anche se il thread non è ancora risolto, perché il lavoro è finito. Il testo di R-140 non cambia: era il codice a non seguire il piano.
+- **Verifica:** `pytest scripts/tests/test_piano_ripresa.py`: 203 passati, 7 saltati. I test nuovi sono sei, due del 20/12 e quattro del 22/12, ciascuno rosso prima della propria correzione. Sul `thread.tsv` del 20/12 13:25 UTC le righe sono 13 e una, `done`, è scartata: se ne confrontano 12; col piano di quel giorno 8 non sono agganciate (il ramo esce 1; main esce 2).
+- **Questioni aperte:** con lo stesso `thread.tsv` del 20/12 e il piano del 23/12 i thread non agganciati scendono da 8 a 4: «Tabelle a una colonna nei booklet», «Aggiornare la documentazione di architettura», «Capire perché la 1.1.0 non è arrivata su EarlRagnar78», «Chiudere RENDER-MAPPE e altri tre piani». Per la regola 10 ogni thread scrive il campo `Thread:` nella PR del proprio nodo. Il confronto va fatto anche sui rami delle PR aperte (`--thread-fonti`), altrimenti un nodo che sta in una PR conta come mancante. Il TSV lo scrive ancora un thread a mano da `list_threads`; il coordinatore non lo esporta da solo.
+- **Trovato nel repo:** `scripts/piano_ripresa.py` · `scripts/tests/test_piano_ripresa.py` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Solo qui:** la stima del 14/12 che `--thread` uscisse 0 su un file mancante era sbagliata: l'rc 0 veniva dalla pipe. Esce 2.
+
+### MS-0582 · 2026-12-23 · R-348, i simboli dei booklet da stampa
 
 - **Data:** 2026-12-23
 - **PR:** —
@@ -7108,7 +7192,9 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** commenti di Jfs sulle pagine del booklet di Terros e scelte sulle prove prima e dopo del 23/12.
 - **Testo:** nessun simbolo nei titoli; nel testo restano rombo, pergamena, cerchio triangolo quadrato, i simboli di mappa e i glifi di testo; spunte e sigle si tolgono quando precedono parole, una cella di soli simboli resta. L'elenco sta in `scripts/typst/simboli.json`; la conversione in `export_booklet_typst.py`, il controllo in `misura_stampa.py`. Lo standard di stampa intero sta in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`: scelta, file, controllo, buchi. Aperti: il fronte-retro non ha un ADR, ADR-0133 dice ancora «in prova», lo stacco e le pagine d'indice non hanno una misura sul PDF. Il numero 0199 non è prenotato su main.
 - **Decisioni di Jfs:** la versione «leggera» dei simboli; il separatore «A, rombo e due punti», solo dove non segue un titolo.
-- **INFERRED:** tre celle di Terros dicono «Attivo:» al posto della spunta, nella colonna che ha «inerte»; «esito» seguito dalla croce diventa «esito di fallimento»; una sigla citata con «marcati» resta disegnata; la croce cristiana e il punto interrogativo restano come segni di mappa.
-- **Misura:** sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0, pagine 1436 → 1425, stacchi 36 col rombo e 568 con lo spazio; `misura_stampa --tutti --check` sotto i tetti.
-- **Questioni aperte:** la rilettura di Jfs sulle prove; il fregio del frontespizio resta.
+- **INFERRED:** «esito» seguito dalla croce diventa «esito di fallimento»; una sigla citata con «marcati» resta disegnata; la croce cristiana e il punto interrogativo restano come segni di mappa.
+- **Correzioni dopo il composto (Jfs):** nella colonna che ha «inerte» la spunta si toglie senza «Attivo:»; nessun fiorellino, nemmeno sul frontespizio; la prima pagina non ha piè né numero. Tetti `pie_in_prima_pagina` e `fiorellini` a zero.
+- **Rilievi del revisore a freddo:** le sigle citate si calcolano sul volume e passano ai riquadri (prima un riquadro perdeva il 🌙 citato fuori); resta la spunta o la sigla senza parole davanti a sé, sola nel neretto, o in coppia con «o», «e» o «/»; «marcati» e «segnati» valgono a parola intera. I sorgenti dei 22 booklet non cambiano. Limite: un simbolo solo a metà frase usato come nome («chi ha 🛡️ passa») si toglie ancora.
+- **Misura:** sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0, pagine 1436 → 1425, stacchi 36 col rombo e 568 con lo spazio; dopo le correzioni una pagina in meno nel booklet del DM del Drappo e nel fascicolo delle schede; con main unito, `misura_stampa --tutti --check` sotto i tetti.
+- **Questioni aperte:** la rilettura di Jfs sulle prove.
 - **Trovato nel repo:** `scripts/typst/simboli.json` · `scripts/export_booklet_typst.py` · `scripts/misura_stampa.py` · `scripts/tests/test_simboli_stampa.py`

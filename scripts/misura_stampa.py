@@ -142,7 +142,8 @@ def compila_misurabile(mp: Path) -> tuple[Path, list[dict], str]:
     finally:
         typ.unlink(missing_ok=True)
     # Un volume fatto solo di schede o di carte da tavolo ha la gabbia del
-    # foglio sciolto (scheda-pg.typ, carte-tavolo.typ: 1 cm per lato), non
+    # foglio sciolto (carte-tavolo.typ: 1 cm per lato; scheda-pg.typ: 1 cm
+    # dentro e 1,4 cm fuori, R-354), non
     # quella del libro.
     if man.get("chapters") and all(c.get("layout") in ("schede", "carte") for c in man["chapters"]):
         formato = "scheda"
@@ -191,7 +192,8 @@ def accoppia_segnaposti(segnaposti: list) -> list[dict]:
 # I margini del tema (`libro` in tema-rumblingstone.typ), speculari: la pagina 1
 # è una destra, quindi sulle dispari l'interno è a sinistra.
 MARGINI_CM = {"a4": {"interno": 2.0, "esterno": 1.5}, "a5": {"interno": 1.5, "esterno": 1.1},
-              # la scheda da tavolo: un foglio sciolto, margini uguali sui due lati
+              # la scheda da tavolo: un foglio sciolto. 1 cm è il minimo dei due modelli
+              # (le schede PG hanno 1,4 cm all'esterno per la linguetta, R-354)
               "scheda": {"interno": 1.0, "esterno": 1.0}}
 # Testatine e folio stanno nel margine alto e basso: si controlla solo che non
 # arrivino al bordo, dove la taglierina o la stampante li mangiano.
