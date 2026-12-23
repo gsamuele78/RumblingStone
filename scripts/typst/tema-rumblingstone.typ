@@ -184,7 +184,8 @@
   #pdf.artifact(image("stemmi/rombo.svg", width: 3.2cm))
   #v(0.3em)
 ]
-#let stacco() = v(0.9em, weak: true)
+// non «weak»: si somma allo spazio del titolo, sennò il titolo si incolla al testo
+#let stacco() = v(1.1em)
 
 // Segno di fine voce: il rombo che i manuali mettono in coda a una sezione per
 // dire «questa voce finisce qui» senza spendere una riga bianca.
