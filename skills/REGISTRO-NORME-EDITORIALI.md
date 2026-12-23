@@ -194,7 +194,7 @@ EOF
 
 | | Norme registrate |
 |---|---:|
-| 🟢 misurate | 50 |
+| 🟢 misurate | 52 |
 | 🟡 misurate in parte, con il limite scritto | 45 |
 | 🔴 **non misurate, con la ragione scritta** | 13 |
 | ⚪ non applicabili | 0 |
