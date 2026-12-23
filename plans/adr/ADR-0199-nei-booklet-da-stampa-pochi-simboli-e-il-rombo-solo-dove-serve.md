@@ -1,0 +1,76 @@
+# ADR-0199 · Nei booklet da stampa i titoli non portano simboli, nel testo ne restano pochi e il rombo separa solo dove non c'è un titolo
+
+**Stato**: accettata (2026-12-23); Jfs ha scelto sulle prove, il booklet di Terros composto dal ramo va ancora mostrato a Jfs prima del merge
+**Data**: 2026-12-23
+**Decisione-fonte**: Jfs, 2026-12-23. Versione «leggera» e separatore «A, rombo e due punti» (`cmsg_019sykApdKEBBe8D8NJyiFEGDZQLdxNHvVr1tkCDDvbYhT`); il rombo solo negli stacchi senza titolo dopo, altrove spazio (`cmsg_019sykApdKEBBe8D8NJyiFEGXNmExS7vnbJQ9Ub2erHPeF`); ogni scelta di stampa approvata diventa standard, mai una correzione file per file (`cmsg_019sykApdKEBBe8D8NJyiFEG9TLzacvhnaa16sKLVgpYEw`).
+**Rapporti**: completa [ADR-0198](ADR-0198-l-indice-porta-titoli-brevi-e-i-rimandi-stampano-la-pagina.md) e tocca il tema come [ADR-0197](ADR-0197-il-pie-di-pagina-ha-la-targa-il-filo-d-oro-e-una-tinta-per-capitolo.md). Lo standard di stampa intero è in [RIFERIMENTO-STANDARD-DI-STAMPA](../../docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md). Nodo: R-348.
+
+## Contesto
+
+I booklet stampavano le emoji dei master: 237 righe di titolo con un simbolo in
+16 booklet e 211 segnalibri. Quasi tutte ripetevano il testo accanto. Lo stacco
+fra due parti usava un fiorellino (❦), anche sopra un titolo che separava già.
+
+## Il confronto con gli Adventure Path
+
+| Volume | Che cosa fa | Pagine |
+|---|---|---|
+| *Burnt Offerings* (PF1e) | riquadro con emblema; la lettera ai giocatori sta in un riquadro intitolato «Handout 1»; etichette in grassetto | 16 e 43; 20; 41 |
+| *Red Hand of Doom* (3.5) | riquadri fra filetti | 8 e 44 (numeri stampati) |
+| *Season of Ghosts, Player's Guide* | riquadri colorati; etichette come «RARE» | 3; 12 |
+
+La guida di *Season of Ghosts* non è un'avventura e pesa meno come confronto.
+Le pagine di *Red Hand of Doom* sono state riaperte per questo ADR; le altre
+vengono dalla lettura fatta nel thread con Jfs. In nessuna delle pagine citate
+un simbolo nel titolo dice il tipo di contenuto: lo dicono le parole, il
+riquadro o l'etichetta.
+
+## Decisione
+
+1. **Nessun simbolo nei titoli**, a ogni livello, nei segnalibri, nel titolo di
+   capitolo e nel piè. Un capitolo che porta la busta senza la parola «handout»
+   nel nome prende sopra il titolo l'etichetta «HANDOUT».
+2. **Nel testo restano** il rombo degli avvisi, la pergamena quando si cita un
+   handout, cerchio, triangolo e quadrato per i tre esiti, i simboli delle
+   mappe e i glifi di testo (frecce, numeri cerchiati).
+3. **Si tolgono** spunte, croci e sigle quando precedono parole, e le icone
+   decorative che non sono simboli di mappa.
+4. **Dove il simbolo è il dato resta**: una cella di soli simboli, una spunta a
+   fine voce, una sigla che il testo nomina («i momenti marcati 🌙»). Dove
+   toglierlo perderebbe l'esito entra una parola («Attivo:» accanto a «inerte»,
+   «esito di fallimento»).
+5. **Il separatore** è il rombo con due punti, solo negli stacchi senza un
+   titolo dopo. Se segue un titolo, o il capitolo finisce, resta lo spazio.
+6. **L'elenco consentito** sta in `scripts/typst/simboli.json`, letto dal tema,
+   dall'esportatore e da `misura_stampa.py`, che ha tre tetti a zero:
+   `simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`.
+
+I master non cambiano: la regola sta in `export_booklet_typst.py` e nel tema.
+
+## Alternative
+
+- **Disegnare tutti i simboli al posto delle emoji** (la «proposta A», provata
+  sul ramo): ogni icona aveva il suo disegno, titoli compresi. Jfs ha scelto la
+  versione leggera.
+- **Il rombo in ogni stacco**: dove segue un titolo il segno è di troppo, e lì
+  gli AP lasciano lo spazio.
+- **Ripulire i master a mano**: la regola andrebbe rifatta per ogni file nuovo.
+
+## Le conseguenze
+
+Misure sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un
+simbolo da 237 a 0, segnalibri con un simbolo da 211 a 0, pagine da 1436 a
+1425, 604 stacchi di cui 36 col rombo. `misura_stampa.py --tutti --check` è
+verde sui 22.
+
+Quello che si paga:
+
+- i simboli delle mappe restano anche nella prosa, compresi ⭐, 🎯 e ✨, che a
+  volte sono solo decorazione;
+- spunte e sigle si controllano sul sorgente typst, perché sul PDF sono
+  disegni;
+- le righe tutte in monospazio o delle legende SVG non entrano nel controllo
+  delle icone;
+- una sigla nominata in prosa resta solo nella forma «marcati X» o «segnati X»;
+- che il testo senza il simbolo dica ancora l'esito lo giudica chi rilegge;
+- la catena HTML e Homebrewery stampa ancora le emoji.

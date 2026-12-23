@@ -7102,11 +7102,11 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 
 - **Data:** 2026-12-23
 - **PR:** —
-- **ADR:** —
+- **ADR:** ADR-0199
 - **Nodo:** R-348
 - **Temi:** r-348 simboli emoji titoli spunte sigle rombo pergamena separatore stacco booklet stampa misura_stampa
 - **Origine:** commenti di Jfs sulle pagine del booklet di Terros e scelte sulle prove prima e dopo del 23/12.
-- **Testo:** nessun simbolo nei titoli; nel testo restano rombo, pergamena, cerchio triangolo quadrato, i simboli di mappa e i glifi di testo; spunte e sigle si tolgono quando precedono parole, una cella di soli simboli resta. L'elenco sta in `scripts/typst/simboli.json`; la conversione in `export_booklet_typst.py`, il controllo in `misura_stampa.py`.
+- **Testo:** nessun simbolo nei titoli; nel testo restano rombo, pergamena, cerchio triangolo quadrato, i simboli di mappa e i glifi di testo; spunte e sigle si tolgono quando precedono parole, una cella di soli simboli resta. L'elenco sta in `scripts/typst/simboli.json`; la conversione in `export_booklet_typst.py`, il controllo in `misura_stampa.py`. Lo standard di stampa intero sta in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`: scelta, file, controllo, buchi. Aperti: il fronte-retro non ha un ADR, ADR-0133 dice ancora «in prova», lo stacco e le pagine d'indice non hanno una misura sul PDF. Il numero 0199 non è prenotato su main.
 - **Decisioni di Jfs:** la versione «leggera» dei simboli; il separatore «A, rombo e due punti», solo dove non segue un titolo.
 - **INFERRED:** tre celle di Terros dicono «Attivo:» al posto della spunta, nella colonna che ha «inerte»; «esito» seguito dalla croce diventa «esito di fallimento»; una sigla citata con «marcati» resta disegnata; la croce cristiana e il punto interrogativo restano come segni di mappa.
 - **Misura:** sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0, pagine 1436 → 1425, stacchi 36 col rombo e 568 con lo spazio; `misura_stampa --tutti --check` sotto i tetti.

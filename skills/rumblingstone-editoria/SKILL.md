@@ -89,7 +89,11 @@ HTML si apre ovunque e un PDF no.
 ### §2-bis · Come si fa un booklet: la tecnica, in ordine
 
 Canone (ADR-0069, ADR-0070): il prossimo volume nasce già così invece di essere
-corretto dopo.
+corretto dopo. Le scelte di stampa già prese, con il controllo di ciascuna e i
+buchi, stanno in una pagina sola:
+[Lo standard di stampa](../../docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md).
+Si legge prima di toccare tema o esportatore; una scelta nuova ci prende una
+riga, con il suo test o tetto.
 
 | # | Passo | Dove sta la regola | Chi lo controlla |
 |---|---|---|---|
@@ -124,6 +128,7 @@ Non si ridiscutono a ogni volume. Se una serve diversa, si cambia **il tema**.
 | **Mappa** | entra in colonna (≤ 48 celle) o va su una **pagina A4 a una colonna**, col suo titolo. Mai a capo, mai rimpicciolita dentro la colonna. Vale per la griglia e per la mappa disegnata verticale | una mappa che va a capo è una fila di simboli; in una colonna da 8 cm una pianta non si legge |
 | **Schema o comando largo** | non è una mappa: scende di corpo in colonna fino a 5,5 pt, oltre le 78 celle scavalca le due colonne | una pagina A4 per una riga di `bash` lascia mezza colonna vuota |
 | **Corpo del testo** | 10,8 pt, interlinea 1,27 (ADR-0187; prima 10,2 pt) | voto cieco di Jfs 18/12: la variante più leggibile vince 16 a 4; costa il 5,5% di pagine (1.355 → 1.430 sui 23 manifest) |
+| **Simboli e stacchi** | nessun simbolo nei titoli; nel testo solo quelli di `scripts/typst/simboli.json` e delle mappe; il rombo solo negli stacchi senza titolo dopo. Il master si scrive come sempre: li applica l'esportatore (ADR-0199) | il titolo e le parole dicono già il tipo di contenuto |
 | **Riquadro** | `#leggi` = si legge ad alta voce, testo in tondo a 10 pt (prima corsivo a 9,4; ADR-0187) · `#nota` = regia del DM · `#riquadro` = regola opzionale | tre casi diversi che a occhio nudo devono restare diversi |
 | **Titolo** | blocco `sticky`: resta col testo che lo segue, salvo quando la tabella o la mappa della sezione sale in cima alla pagina (nodo R-350). Niente rientro di prima riga, né sul titolo né sul primo paragrafo sotto. Un numero di oltre due caratteri nel medaglione («0-bis») diventa una pastiglia. `titolo-visibile` (carte, schede) resta fuori da quel blocco | un titolo staccato dal suo testo si nota per primo sfogliando |
 | **Apertura di capitolo** | fregio + titolo a piena larghezza, e un **versale** sul primo paragrafo | dice dove sei prima che tu legga il titolo |
