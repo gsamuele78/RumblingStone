@@ -1466,7 +1466,7 @@ For 18, Des 12, Cos 20, Int 10, Sag 12, Car 10.
 STATISTICHE UNITÀ: 10 Nani Esperti 4° per unità
 - PF Unità: 8/8 | CA Unità: 16 | Morale: -1
 - Attacco Unità: +4 (Martello da Guerra)
-- Capacità: Caricano 6 Baliste Pesanti Naniche (+10, 3d8+2, incremento di gittata 36 m; ognuna la punta un mastro artigliere, Guerriero 8, scheda nel Bestiario), Riparazione Rapida (ripristina 1d4 PF a strutture), Trappole Improvvisate.
+- Capacità: Caricano 10 Baliste Pesanti Naniche (+10, 3d8+2, incremento di gittata 36 m; ricarica: 1 round con 4 serventi, 2 round con 2, vedi `ARC08-02`; ognuna la punta un mastro artigliere, Guerriero 8, scheda nel Bestiario), Riparazione Rapida (ripristina 1d4 PF a strutture), Trappole Improvvisate. Dieci baliste con 4 serventi occupano tutti e 40 gli ingegneri: chi ne stacca per riparare o per le trappole lascia qualche balista a 2 serventi.
 ---
 STATISTICHE CREATURA SINGOLA (Esperto Nano di 4° liv.):
 GS 3; 

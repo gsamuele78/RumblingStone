@@ -1165,7 +1165,7 @@ Scheda intera: `Bestiario/mostri/hobgoblin-sergente-cr5.md` `[CANONE — DM 2026
 **Movimento:** 6m
 
 **Capacità Speciali:**
-*   **Operare Baliste Pesanti (6 totali):**
-    *   **Balista Pesante Nanica:** AU +10, Danno 3d8+2, incremento di gittata 36 m (SRD). Gli ingegneri caricano, un mastro artigliere punta [CANONE — regola, ADR-0118: SRD 3.5, la balista dà −4 a una creatura Media; la punta un mastro artigliere, `Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md`]. Richiede un round per ricaricare.
+*   **Operare Baliste Pesanti (10 totali):**
+    *   **Balista Pesante Nanica:** AU +10, Danno 3d8+2, incremento di gittata 36 m (SRD). Gli ingegneri caricano, un mastro artigliere punta [CANONE — regola, ADR-0118: SRD 3.5, la balista dà −4 a una creatura Media; la punta un mastro artigliere, `Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md`]. Ricarica: 1 round con 4 serventi, 2 round con 2 [INFERRED — La balista pesante si ricarica in 1 round con 4 serventi e in 2 con 2?; base: la tabella delle macchine d'assedio di Heroes of Battle (non OGL) dà 4 azioni di round completo; la pagina SRD non è stata verificata].
 *   **Riparazione Rapida (3/giorno):** Ripristina 1d4 danni strutturali a una sezione di mura o a un cancello.
 *   **Trappole (1/battaglia):** La prima unità nemica che attraversa un'area di 6m subisce 2d6 danni.

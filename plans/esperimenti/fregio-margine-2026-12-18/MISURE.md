@@ -67,6 +67,42 @@ Dove siamo diversi dall'AP, dichiarato:
 - Paizo ha un colore per sezione del libro (4), noi uno per capitolo (5 che ciclano): il capitolo 6 riprende il colore del 1.
 - Non misurato: se aiuti davvero a ritrovarsi. Lo dice il DM, alla cieca, con il fascicolo di R-169, non questo script.
 
+## 4. La linguetta lunga (19/12/2026, ADR-0189)
+
+Jfs ha scelto la linguetta lunga a destra e a sinistra, con idee prese da *La maledizione del Trono Cremisi* e da un manuale di Stirpi (Pathfinder 2e): le foto sono sue e non entrano nel repo; qui sta solo la struttura che hanno in comune, come l'ha descritta lui.
+
+| elemento | Trono Cremisi / Stirpi | nostro |
+|---|---|---|
+| numero del capitolo | medaglione in alto | medaglione in alto (20 pt) |
+| elenco delle parti | nella linguetta, parte corrente evidenziata | un quadratino numerato per sottocapitolo di livello 2, corrente in negativo, finestra mobile oltre 12 |
+| titolo | nastro in basso | nastro nel piede col sottocapitolo (o il capitolo) |
+| numero di pagina | badge speculare in basso | badge sul lato esterno, specchiato |
+| titolo del volume | non descritto | ruotato nella linguetta, 7 pt, accorciato con «…» |
+| altezza | non misurata | 62 % della pagina (Paizo 5,7 %, la nostra prima 36 %) |
+
+Misure sul volume ARC07 (A4), rifatte il 20/12 sul tema finale (default `lunga`):
+
+| misura | main con `fregio=nessuno` | linguetta lunga | tre righe (R-290, prima versione) |
+|---|---|---|---|
+| pagine | 322 | 320 | 320 |
+| testo orizzontale uguale a main (`misura_fregio --base`) | | sì | |
+| righe perse | | 0 | |
+| pagine con qualcosa sotto la linguetta | | 0 | |
+| distanza dal testo | | 2,3 pt | 3,8 pt |
+| distanza dal bordo | | 5 mm | 5 mm |
+| colori distinti | | 5 | 5 |
+
+Le prove: `python3 -m pytest -q scripts/tests/test_misura_fregio.py scripts/tests/test_booklets.py scripts/tests/test_tabella_colonna.py` passa (102 prove, 22 sottoprove, rifatte il 20/12).
+
+Limiti dichiarati:
+
+- Sui tetti di stampa (`misura_stampa --tutti --check`, 22 booklet): esce 0, nessuno dei 22 sopra i tetti (corsa del 20/12). Il log ha 16 righe di avviso in prova che non fermano (per esempio l'abbazia, parole ripetute 1827 contro 1758), non confrontate con main.
+- Non misurato l'A5: non ha il fregio, il margine esterno è 1,1 cm.
+- I numeri nei quadratini contano le parti del capitolo in ordine e non coincidono con i § del testo.
+- Nel nastro un sottotitolo lungo si accorcia con «…».
+- Non misurato se il fregio aiuti a ritrovarsi: lo dice il DM, alla cieca, con il fascicolo di R-169.
+- La distanza dal testo è 2,3 pt contro i 3,8 pt delle tre righe, misurate in momenti diversi del tema; resta sopra i 2 pt che il tema si è dato come minimo.
+
 ## Fonti lette
 
 - Legge, G. E., Bigelow, C. A. (2011), *Does print size matter for reading?*, Journal of Vision 11(5):8. Letto il 18/12/2026 il riassunto in un risultato di ricerca (<https://pmc.ncbi.nlm.nih.gov/articles/PMC3428264>), non il testo: «fluent range» di un fattore 10 sull'altezza della x, da circa 0,2° a 2°, che a 40 cm sono 1,4 mm e 14 mm. Il dominio non si apre da questa sessione (rete chiusa): la pagina intera non è stata letta.

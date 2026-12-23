@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-20 | PIANO-RIPRESA-ORCHESTRATA | R-140: `--thread` legge il `thread.tsv` che il nodo prescrive | La Misura di R-140 chiedeva `--thread /mnt/project-files/thread.tsv`, ma lo script accettava solo un elenco JSON: su un TSV vero usciva 2 («illeggibile»). Ora… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 5: il truenaming del Tome of Magic per nome | 65 enunciati in tre lessici, letti da `magic/truenameMagic/utterances.html` di srd.dndtools.org: Evolving Mind 43 (5, 8, 8, 8, 8 e 6 per livello da 1 a 6), Cra… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, correzione dopo il merge del lotto 4: la marca di fonte privata sui dati… | Il revisore automatico ha lasciato due rilievi sulla #954. Il primo era giusto: le tabelle [tob], [ombra], [patto] e… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 6: i soulmeld del Magic of Incarnum per nome | 117 soulmeld, uno per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), con la loro chakra (11 distinte; alcuni soulmeld ne han… |
-| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 7: i poteri psionici dell'SRD per nome | 255 poteri dell'Expanded Psionics Handbook: 161 della lista Psion/Wilder (livelli 1-9 con 42, 29, 22, 17, 12, 12, 12, 8 e 7) e 94 della lista Psychic Warrior (… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, tracciatura del nuovo default dei booklet dopo la #658: nota di superame… | 🟡 Solo documentazione. R-169 resta aperto per la guardia su `text.costs`. |
-| 2026-12-18 | PIANO-RIPRESA (R-291) | Le tabelle dei booklet seguono gli AP: da una a tre colonne restano in colonna,… | ✅ Scelta di Jfs su card («Come gli AP, con guardia 12 cm»); ADR-0188 supera in parte ADR-0185. Nel tema tolte `TABELLA-SOGLIA` e `TABELLA-COLONNE-LARGHE`. Volu… |
-| 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
-| 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
-| 2026-12-18 | PIANO-RIPRESA (R-287) | I booklet portano nel margine esterno la linguetta della sezione e del capitolo… | ✅ Nel tema typst `fregio-margine`: linguetta di 19 pt per il 36 % dell'altezza, a 5 mm dal bordo, con il titolo del volume ruotato e il numero del capitolo in… |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-352: un blocco `apparato`/`storico`/`consegna` chiuso male non taglia più fin… | ✅ test `test_blocchi_non_chiusi.py`; 22 manifest verdi, testo stampato invariato |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350: nei booklet il titolo non resta in fondo alla colonna senza il suo conte… | 🟡 titoli soli 95 → 8 sui 22 manifest, segnalibri identici, `misura_stampa --tutti --check`; restano 7 titoli sotto la propria tabella e la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-353: la regola 3.5 sulle scale (dolci, ripide, a chiocciola) entra nel riferi… | sezione «Stairs» da 0 a 1; limiti sulla tabella del terreno e su `fase1.py` in MS-0573 |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-340 (unstable, resta aperto): tattiche compilate nelle mappe M7-D, M7-E e M7-… | verifica mappe 72 mappe, 0 bloccanti, 111 avvisi come su main; mappe con una sola via da 4 a 3; baseline INFERRED da 71 a 85 |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350 (correzione): `titolo-visibile` e il titolo nascosto di capitolo fuori da… | 🟡 titoli soli 95 → 8 invariati, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-354: nelle schede PG il margine esterno passa da 1 a 1,4 cm e la linguetta de… | 🟡 schede del Drappo una pagina a testa, `misura_stampa --check` verde sul manifest; resta la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-355 (unstable) | `scripts/export_booklet_typst.py` · `scripts/dmcore/indice_stampa.py` · `scripts/tests/test_titolo_nel_riquadro.py` |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-140: `--thread` legge il `thread.tsv` che il nodo prescrive | La Misura di R-140 chiedeva `--thread /mnt/project-files/thread.tsv`, ma lo script accettava solo un elenco JSON: su un TSV vero usciva 2 («illeggibile»). Ora… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-332: nodo per le mappe staccabili senza etichette, una selezione degli incont… | 🟡 Solo il nodo: parte dopo R-299 e la prova P2 di R-288. |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 5: il lettore del danno legge la balista dalla tabella Siege Engine… | 🟡 non verificabili da 69 a 67 su 129 schede, violazioni 0, nessuna scheda cambiata; delle 67, 24 aspettano il DM e 43 non si chiudono senza un manuale che il r… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 4: i gradi di abilità e i prerequisiti di classe e di divinità dei… | 🟡 non verificabili da 73 a 69 su 129 schede, violazioni 0, nessuna scheda cambiata; chiuse Mounted Archery e Mounted Combat del goblin worg raider, classe e di… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-335: piè di pagina dei booklet con targa, filo d'oro, booklet a sinistra e ca… | 🟡 piè sui 22 manifest salvo carte e schede PG del Drappo, contrasto minimo 7,09:1, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 482 voci, l'ultima MS-0482 del 2026-12-20 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 580 voci, l'ultima MS-0581 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

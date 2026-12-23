@@ -24,6 +24,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Prova | CD |
 |---|---|---:|
+| SCENA 2 | di pietra larghi 2-3 m, Equilibrio | 10 |
 | SCENA 2 | pietra galleggiante larghi 2-3 m (Equilibrio | 10 |
 | SCENA 2 | con la Benedizione | 15 |
 | SCENA 2 | Nuotare | 20 |
@@ -33,6 +34,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 2 | gni zona (Sopravvivenza/Equilibrio | 12 |
 | SCENA 2 | 3d10 perforanti, raggio 3 m, Riflessi | 18 |
 | SCENA 2 | risalita Scalare | 20 |
+| SCENA 3 | fenditure profonde 18 m, risalita Scalare | 20 |
 | SCENA 3 | Conoscenze (Ingegneria/Dungeoneering) | 18 |
 | SCENA 3 | per l'angolo di rottura (oltre la | 10 |
 | SCENA 3 | i nani possono tirare invece Cercare | 18 |
@@ -71,6 +73,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 7 | Tempra | 18 |
 | SCENA 7 | 2d6 fuoco agli adiacenti, Riflessi | 18 |
 | SCENA 7 | critico confermato, frantumare a LI 13 | 16 |
+| SCENA 8 | contro una superficie Riflessi | 22 |
+| SCENA 8 | Riflessi | 15 |
 | SCENA 8 | Intrattenere Canto | 18 |
 | SCENA 8 | azione standard, Intrattenere (Canto) | 18 |
 | SCENA 8 | dalle superfici (azione di movimento, Equilibrio | 10 |
