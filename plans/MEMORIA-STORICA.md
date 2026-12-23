@@ -7067,5 +7067,5 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-350
 - **Temi:** r-350 carte da tavolo titolo-visibile sticky show heading spaziatura regressione drappo
 - **Origine:** secondo sguardo a freddo sul tema dopo la PR #1068, chiesto dal coordinatore.
-- **Testo:** il blocco `sticky` ridato ai titoli scavalcava il `set block` di `titolo-visibile`: nelle carte del Drappo il nome saliva di 15,6 pt fino al numero. Le misure della #1068 (pagine, segnalibri, titoli soli, tetti di stampa) non lo vedevano. Ora quei titoli portano l'etichetta `<fuori-flusso>` e il blocco li salta (`test_titolo_nella_carta.py`).
+- **Testo:** il blocco `sticky` ridato ai titoli scavalcava il `set block` di `titolo-visibile`: nelle carte del Drappo il nome saliva di 15,6 pt fino al numero. Le misure della #1068 (pagine, segnalibri, titoli soli, tetti di stampa) non lo vedevano. Ora quei titoli, e quello del foglio di carte in `carte-tavolo.typ`, portano l’etichetta `<fuori-flusso>` e il blocco li salta (`test_titolo_nella_carta.py`): le 4 pagine delle carte tornano identiche, parola per parola, a prima della #1068.
 - **Questioni aperte:** restano 8 titoli in fondo colonna contro main bd8a4e9d (7 sotto la propria tabella o mappa, 1 divisoria), misurati su 1440 → 1436 pagine; manca la rilettura di Jfs. MS-0572 è la PR #1068.
