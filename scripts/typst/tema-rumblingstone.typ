@@ -29,8 +29,9 @@
 // livello 1 lì dentro typst con `pdf_standards: ua-1` si ferma su «the first
 // heading must be of level 1». Questo è fuori dall'indice e dai segnalibri,
 // che restano di quello nascosto, e si disegna com'era: `corpo` porta già la
-// sua forma. Il blocco `sticky` che `libro` ridà ai titoli vale anche qui e ha
-// le sue spaziature, ma ai bordi della cella non spostano il titolo.
+// sua forma. L'etichetta `<fuori-flusso>` lo tiene fuori dal blocco che `libro`
+// ridà ai titoli: le spaziature di quel blocco vincono sul `set` qui sopra, e
+// nelle carte da tavolo il nome finiva incollato al numero (R-350).
 //
 // Con `segnalibro: true` (l'apertura di capitolo) è lui a fare il segnalibro:
 // typst annida un segnalibro sotto l'ultimo titolo che lo precede, e se il
@@ -38,7 +39,7 @@
 // primo livello. Era la causa dei segnalibri piatti (ADR-0145).
 #let titolo-visibile(livello, corpo, segnalibro: false) = {
   show heading: set block(above: 0pt, below: 0pt, sticky: false)
-  heading(level: livello, outlined: false, bookmarked: segnalibro, corpo)
+  [#heading(level: livello, outlined: false, bookmarked: segnalibro, corpo) <fuori-flusso>]
 }
 
 #let SERIF = "EB Garamond"
@@ -57,7 +58,9 @@
   // altrimenti la testatina della pagina d'apertura mostra ancora il capitolo
   // precedente, perché la query si risolve prima che il float atterri.
   // Il segnalibro lo fa il titolo visibile (sotto): vedi `titolo-visibile`.
-  hide(heading(level: 1, bookmarked: false, titolo))
+  // fuori dal blocco `sticky`: altrimenti segue il blocco dopo nella pagina
+  // seguente, e indice e fregio leggono la pagina sbagliata
+  hide[#heading(level: 1, bookmarked: false, titolo) <fuori-flusso>]
   place(top, float: true, scope: "parent", clearance: 14pt)[
     #block(width: 100%, above: 0pt)[
       #line(length: 100%, stroke: 0.6pt + seppia)
@@ -1494,11 +1497,12 @@
   // titolo come testo e così perde il suo blocco: glielo si ridà, `sticky`
   // (nodo R-350, misure lì). Il titolo e il paragrafo che lo segue
   // perdono con questo il rientro di prima riga che ereditavano.
-  show heading: it => block(above: 1.1em, below: 0.65em, sticky: true, it)
-  // «ariosi» (fascicolo cieco di R-169): più aria sopra e sotto il titolo. La
-  // regola sopra disegna il titolo come testo, e il `set block` non lo
-  // raggiunge (misurato: stessa posizione con e senza): serve un blocco suo.
-  show heading: it => if VARIANTE.titoli == "ariosi" {
+  let fuori = it => it.at("label", default: none) == <fuori-flusso>
+  show heading: it => if fuori(it) { it } else { block(above: 1.1em, below: 0.65em, sticky: true, it) }
+  // «ariosi» (fascicolo cieco di R-169): più aria sopra e sotto il titolo. Il
+  // titolo è ridisegnato come testo, e il `set block` non lo raggiunge
+  // (misurato: stessa posizione con e senza): serve un blocco suo.
+  show heading: it => if VARIANTE.titoli == "ariosi" and not fuori(it) {
     block(above: 1.9em, below: 0.9em, sticky: true, it)
   } else { it }
   show strong: set text(fill: rgb("#4a2c12"), weight: 600)
