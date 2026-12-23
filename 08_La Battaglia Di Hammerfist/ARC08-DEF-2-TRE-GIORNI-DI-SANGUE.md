@@ -2747,7 +2747,8 @@ cortile esterno fino alla Porta Interna, la scala della scarpa (30 m, a
 gradini rotti: costa come 60) e il cortile interno fino alla statua. **Due
 portatori**, a metà velocità: sono circa 130 m di cammino, che coi gradini
 rotti ne costano 160; a 6 m a round col doppio movimento sono circa **27 round
-di griglia**, dal round 3 al round 5 di battaglia. Sono anche 27 round di
+di griglia**, dal round 3 al round 5 di battaglia
+`[CANONE — DM 2026-12-23, card «i gradini della scarpa rallentano anche la barella»]`. Sono anche 27 round di
 acido (Scena 6, «Il conto del Re»): chi
 lo cura lungo la strada lo dice al DM round per round. Si torna al libretto: round 3 e 4 del Giorno 3.
 
