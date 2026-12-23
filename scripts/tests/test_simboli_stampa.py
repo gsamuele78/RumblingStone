@@ -159,3 +159,41 @@ class TestElenco(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSigleDiColonna(unittest.TestCase):
+    """La sigla che ripete l'intestazione della sua colonna (S1 sotto «Sinergia»)."""
+
+    TABELLA = ("| Sinergia | Effetto |\n|---|---|\n"
+               "| **S1 — Paradox** (Corona) | a |\n| **S3 — Alba** | b |")
+
+    def test_la_sigla_non_richiamata_se_ne_va_e_resta_il_nome(self):
+        fuori = ex.alleggerisci(self.TABELLA)
+        self.assertIn("| **Paradox** (Corona) | a |", fuori)
+        self.assertIn("| **Alba** | b |", fuori)
+
+    def test_la_sigla_richiamata_nel_capitolo_resta(self):
+        fuori = ex.alleggerisci(self.TABELLA + "\n\nPoi usa S3.")
+        self.assertIn("**S3 — Alba**", fuori)
+        self.assertIn("| **Paradox**", fuori)
+
+    def test_la_sigla_richiamata_da_un_altro_capitolo_resta(self):
+        citate = ex.sigle_citate("vedi la sinergia S3 del capitolo II, e le sinergie S1")
+        self.assertEqual(citate, {"S1", "S3"})
+        self.assertEqual(ex.sigle_citate("la Corona allo stadio S3"), frozenset())
+        self.assertIn("**S3 — Alba**", ex.alleggerisci(self.TABELLA, citate))
+
+    def test_solo_le_colonne_dell_elenco(self):
+        for md in ("| Serata | x |\n|---|---|\n| **S1** | a |",
+                   "| Sinergia | x |\n|---|---|\n| **G1 — Alba** | a |",
+                   "| x | Sinergia |\n|---|---|\n| S1 — a | b |"):
+            self.assertEqual(ex.alleggerisci(md), md)
+
+    def test_nel_master_di_terros(self):
+        md = (ROOT / "07_il Portale Della Forgia Eterna/ARC07-DEF-1-PIANO-TERRA-TERROS.md"
+              ).read_text(encoding="utf-8")
+        typ = ex.md_to_typ(md)
+        for nome in ("Paradox Blessing", "Corona+Anello attiva", "Colpo dell'Alba Oscura",
+                     "Trinità Divina"):
+            self.assertIn(f"#strong[{nome}]", typ.replace("\\", ""))
+        self.assertNotRegex(typ, r"\bS[1-4] —")

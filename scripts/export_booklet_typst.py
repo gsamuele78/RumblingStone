@@ -50,6 +50,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1155,10 +1156,52 @@ def senza_icone(titolo: str) -> str:
     return titolo if pulito == titolo else pulito.rstrip()
 
 
+_CITATA_PER_NOME = {h: re.compile(rf"\b{h[:-1]}[ae]\s+({h[0]}\d{{1,2}})(?!\w)", re.I)
+                    for h in SIMBOLI["sigle_di_colonna"]}
+
+
 def sigle_citate(md: str) -> frozenset[str]:
-    """Le sigle che il testo nomina («i momenti marcati 🌙»): toglierle romperebbe il rimando."""
-    return frozenset(m.group(1) for m in re.finditer(r"\b(?:marcat|segnat)[oiae]\s+(\S)\uFE0F?", md)
-                     if m.group(1) in SIGLE)
+    """Le sigle che il testo nomina («i momenti marcati 🌙», «la sinergia S3»):
+    toglierle romperebbe il rimando."""
+    icone = frozenset(m.group(1) for m in re.finditer(r"\b(?:marcat|segnat)[oiae]\s+(\S)\uFE0F?", md)
+                      if m.group(1) in SIGLE)
+    return icone.union(m.group(1).upper() for r in _CITATA_PER_NOME.values() for m in r.finditer(md))
+
+
+def togli_sigle_di_colonna(righe: list[str], citate: frozenset[str]) -> None:
+    """Sotto «Sinergia», «**S1 — Paradox Blessing**» perde «S1 — »: ripete
+    l'intestazione e il nome basta (scelta del DM del 2026-12-23, ADR-0199).
+
+    Vale per le colonne di `sigle_di_colonna` in `typst/simboli.json`. La sigla
+    resta se il capitolo la richiama fuori dalla sua cella, o se un altro
+    capitolo la nomina con la parola intera («la sinergia S1»).
+    """
+    celle: list[tuple[int, int, re.Match]] = []
+    colonne: dict[int, str] = {}
+    for n, r in enumerate(righe):
+        if not r.lstrip().startswith("|"):
+            colonne = {}
+            continue
+        parti = _PALO.split(r)
+        if n + 1 < len(righe) and _SEPARATORE.match(righe[n + 1]):
+            colonne = {k: h.strip(" *_")[0] for k, h in enumerate(parti)
+                       if h.strip(" *_") in SIMBOLI["sigle_di_colonna"]}
+            continue
+        for k, iniziale in colonne.items():
+            m = re.match(rf"(\s*\**)({iniziale}\d{{1,2}}) — ", parti[k]) if k < len(parti) else None
+            if m:
+                celle.append((n, k, m))
+    if not celle:
+        return
+    testo = "\n".join(righe)
+    definite = Counter(m.group(2) for _, _, m in celle)
+    for n, k, m in celle:
+        sigla = m.group(2)
+        if sigla in citate or len(re.findall(rf"(?<![\w.]){sigla}(?!\w)", testo)) > definite[sigla]:
+            continue
+        parti = _PALO.split(righe[n])
+        parti[k] = m.group(1) + parti[k][m.end():]
+        righe[n] = "|".join(parti)
 
 
 # dopo l'icona viene una parola o un numero, anche dietro segni che li aprono
@@ -1293,6 +1336,7 @@ def alleggerisci(md: str, citate: frozenset[str] = frozenset()) -> str:
                 righe[n] = "|".join(pulisci_cella(c, citate) for c in _PALO.split(r))
             else:
                 righe[n] = pulisci_cella(r, citate)
+    togli_sigle_di_colonna(righe, citate)
     return "\n".join(righe)
 
 

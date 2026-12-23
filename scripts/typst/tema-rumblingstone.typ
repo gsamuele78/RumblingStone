@@ -899,7 +899,14 @@
 // Lasciato nel flusso, un float in cima alla pagina ci finisce sopra: viaggia
 // con la tabella, al posto della riga di `sezione` (R-348).
 #let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, ..celle) = {
-  let griglia = table(
+  // Celle a bandiera: in una colonna stretta la giustificazione apriva buchi
+  // fra le parole (R-348). La sillabazione resta, sennò una parola lunga esce
+  // dalla cella, e l'a capo resta quello ottimizzato, sennò le tabelle si
+  // allungano.
+  let griglia = {
+    set par(justify: false, linebreaks: "optimized")
+    set text(hyphenate: true)
+    table(
     columns: n,
     stroke: none,
     inset: (x: 6pt, y: 4.5pt),
@@ -909,7 +916,8 @@
     // colonna e la ripete se la tabella continua (R-345)
     table.header(repeat: true, ..celle.pos().slice(0, n)),
     ..celle.pos().slice(n),
-  )
+    )
+  }
   let corpo = {
     titolo
     if presenta != none { attacco(presenta, tabella: true, rientro: rientro) }

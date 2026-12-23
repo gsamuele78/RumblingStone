@@ -53,6 +53,16 @@ riquadro o l'etichetta.
 8. **Nessun fiorellino** (❦, ❧, ☙), nemmeno sul frontespizio. `misura_stampa.py`
    ha due tetti a zero in più: `pie_in_prima_pagina` e `fiorellini`.
 
+9. **La sigla che ripete l'intestazione della sua colonna** e che niente
+   richiama si toglie in stampa: sotto «Sinergia», «S1 — Paradox Blessing»
+   diventa «Paradox Blessing». Vale per le colonne elencate in
+   `sigle_di_colonna` di `scripts/typst/simboli.json`; oggi solo «Sinergia».
+   La sigla resta se il capitolo la richiama fuori dalla sua cella, o se un
+   altro capitolo la nomina con la parola intera («la sinergia S1»). Le chiavi
+   d'area delle mappe non sono in elenco.
+10. **Le celle delle tabelle vanno a bandiera**, con la sillabazione accesa: in
+    una cella stretta la giustificazione apriva buchi fra le parole.
+
 I master non cambiano: la regola sta in `export_booklet_typst.py` e nel tema.
 
 ## Le tre correzioni di Jfs sul booklet composto (2026-12-23)
@@ -62,6 +72,21 @@ rimettere la spunta, via il fiorellino di pagina 1, nessun piè sulla pagina
 iniziale. Sono i punti 4, 7 e 8. Togliendo il fiorellino si è visto che nel
 booklet del DM del Drappo e nel fascicolo delle schede il frontespizio passava
 sulla pagina 2: ora stanno in una, e i due volumi hanno una pagina in meno.
+
+## Le sigle di colonna e le celle (2026-12-23, scelta del DM)
+
+Il DM ha chiesto di togliere S1-S4 dalla tabella delle sinergie di Terros.
+Nei 22 booklet nessun capitolo le richiama: le altre «S1»-«S4» sono serate,
+decisioni, aree e lo stadio della Corona. Non è servito scrivere nessun «vedi
+pagina N». Le altre tabelle con lo stesso doppione non sono state toccate: in
+elenco solo «Sinergia», e un'altra colonna si aggiunge dopo una scelta.
+
+Se un giorno una sigla di colonna viene richiamata, la regola la lascia dov'è.
+La sostituzione del richiamo col nome e la pagina (ADR-0198) non è automatica.
+
+Le celle a bandiera costano pagine: sui 22 booklet si passa da 1430 a 1445,
+in sette volumi (il volume d'arco di ARC-07 ne prende 6, Terros 1). I tetti di
+`misura_stampa` restano quelli.
 
 ## Alternative
 
