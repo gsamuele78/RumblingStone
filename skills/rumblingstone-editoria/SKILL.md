@@ -267,17 +267,17 @@ I primi da cercare quando «il PDF viene male».
    stessa riga si stampa in un volume e non in un altro; ogni volume ha il suo
    tetto, col perché, in `scripts/apparato-residui.json`, e il bersaglio è zero.
 
-### Il fregio del margine e il carattere (ADR-0184, ADR-0189)
+### Il fregio del margine e il carattere (ADR-0184, ADR-0189, ADR-0197)
 
-Il tema disegna una linguetta lunga nel margine esterno, a destra e a sinistra
-(62 % dell'altezza, 22,5 pt, a 5 mm dal bordo): numero del capitolo in un
-medaglione, titolo del volume ruotato, un quadratino numerato per ogni
-sottocapitolo di livello 2 con quello corrente in negativo, colore per
-capitolo. In basso un nastro nel piede col sottocapitolo e il numero di pagina
-in un badge sul lato esterno; la testatina non c'è e il margine alto è 1,9 cm.
-Si regola con l'input `fregio=lunga|destra|entrambe|nessuno` (default `lunga`,
-scelta di Jfs del 19/12); l'A5 non ha il fregio. I quadratini contano le parti
-del capitolo e non coincidono con i § del testo. Si misura con
+Il default è il piè di pagina (`fregio=piede`, scelta di Jfs del 22/12): la
+linguetta lunga sta solo sulle destre, con una tinta per capitolo; il numero di
+pagina è nella targa antica, nella colonna della linguetta, a destra e a
+sinistra; la bandella in basso ha il filo d'oro, col nome del booklet sulle
+pagine sinistre e del capitolo sulle destre. Si cambiano con `--sigillo` e
+`--bandella`. Restano le forme `fregio=lunga|destra|entrambe|nessuno`
+(`lunga` ha i quadratini delle parti del capitolo); l'A5 non ha il fregio.
+`misura_stampa` boccia un booklet senza piè (`pagine_senza_pie`). La
+linguetta si misura con
 `python3 scripts/misura_fregio.py PDF --base MAIN.pdf --check` (5 mm dal
 bordo, contrasto 4,5, niente sotto, corpo uguale a main) e il carattere con
 `python3 scripts/misura_carattere.py PDF --pagine A-B` contro gli AP. Il

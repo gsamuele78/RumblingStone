@@ -71,6 +71,9 @@ ESPORTATORE = ROOT / "scripts" / "export_booklet_typst.py"
 #: Il margine del «controllo a vista» di `rumblingstone-editoria` §4: testo
 #: più vicino di così al bordo del foglio è uscito dalla colonna.
 MARGINE_PT = 30.0
+#: la colonna della linguetta: parte a 0,5 cm dal lato ed è larga 22,5 pt
+LINGUETTA_PT = 14.0
+COLONNA_PT = 40.0
 #: Due righe si sovrappongono se l'intersezione è alta più di metà della riga
 #: più bassa e larga più di 2 pt. Tarato sui tre volumi della serata ARC-07
 #: (168 pagine, 0 rilievi) e su un PDF con due righe sovrapposte apposta.
@@ -273,10 +276,21 @@ def _linguetta(pagina):
 
 
 def fuori_margine(righe, larghezza: float, altezza: float) -> "list[str]":
-    """Le righe di testo a meno di `MARGINE_PT` dal bordo del foglio."""
+    """Le righe di testo a meno di `MARGINE_PT` dal bordo del foglio.
+
+    Fa eccezione il numero di pagina nella colonna della linguetta (ADR-0197):
+    solo cifre, nella metà bassa, a non meno di `LINGUETTA_PT` dal lato, e
+    sempre ad almeno `MARGINE_PT` dal fondo."""
+    def numero_in_colonna(x0, y0, x1, y1, t):
+        lato = min(x0, larghezza - x1)        # dal bordo vicino all'inizio del numero
+        dentro = min(x1, larghezza - x0)      # dal bordo vicino alla fine del numero
+        return (t.isdigit() and y0 > altezza / 2 and y1 <= altezza - MARGINE_PT
+                and lato >= LINGUETTA_PT and dentro <= COLONNA_PT)
+
     return [t for (x0, y0, x1, y1), t in righe
-            if x0 < MARGINE_PT or y0 < MARGINE_PT
-            or x1 > larghezza - MARGINE_PT or y1 > altezza - MARGINE_PT]
+            if (x0 < MARGINE_PT or y0 < MARGINE_PT
+                or x1 > larghezza - MARGINE_PT or y1 > altezza - MARGINE_PT)
+            and not numero_in_colonna(x0, y0, x1, y1, t)]
 
 
 # ─────────────────────────────────────────────── l'apparato in stampa (ADR-0070)

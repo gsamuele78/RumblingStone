@@ -254,5 +254,68 @@ class TestFregioLungo(unittest.TestCase):
                          [w for w in parole(senza) if w.isalpha() and w.lower() in ("testo", "uno", "due", "tre", "altro")])
 
 
+class TestNumeroNellaTarga(unittest.TestCase):
+    def test_solo_cifre_nell_angolo_basso_esterno(self):
+        import misura_stampa
+        p = type("P", (), {"rect": type("R", (), {"width": 595.0, "height": 842.0})()})()
+        f = misura_stampa._numero_nella_targa
+        self.assertTrue(f("31", (560, 790, 572, 806), p))
+        self.assertTrue(f("32", (20, 790, 32, 806), p))
+        self.assertFalse(f("testo", (20, 790, 32, 806), p))
+        self.assertFalse(f("31", (2, 790, 12, 806), p))      # a meno di 5 mm dal bordo
+        self.assertFalse(f("31", (560, 825, 572, 838), p))   # troppo in basso
+
+
+@unittest.skipIf(pymupdf is None or not typst_motore.disponibile(), "PyMuPDF o typst assenti")
+class TestCancelloDelPie(unittest.TestCase):
+    """Un booklet che esce senza il piè del tema supera il tetto di misura_stampa."""
+
+    def test_conta_le_pagine_senza_pie(self):
+        import misura_stampa
+        CORPO = "= I · Uno\n\nTesto.\n#pagebreak()\nDue.\n#pagebreak()\nTre.\n"
+        uno = {"chapters": [{}]}
+        for modo, attese in (("piede", []), ("nessuno", [2, 3, 4])):
+            with tempfile.TemporaryDirectory(dir=REPO) as d:
+                pdf = Path(d) / "t.pdf"
+                doc = TestFregioCompilato()._pdf(CORPO, modo)
+                doc.save(pdf)
+                self.assertEqual(misura_stampa.pagine_senza_pie(uno, pdf)[:3], attese[:len(doc) - 1], modo)
+                self.assertEqual(misura_stampa.pagine_senza_pie({"chapters": [{"layout": "carte"}]}, pdf), [])
+        self.assertIn("pagine_senza_pie", misura_stampa.CON_TETTO)
+
+
+class TestPiede(unittest.TestCase):
+    """Il piè di pagina scelto da Jfs il 22/12 (fregio=piede, default del tema)."""
+
+    CORPO = TestFregioLungo.CORPO
+
+    def _basso(self, pagina):
+        clip = pymupdf.Rect(0, pagina.rect.height - 60, pagina.rect.width, pagina.rect.height)
+        return pagina.get_text("text", clip=clip).upper()
+
+    def test_la_bandella_predefinita_ha_il_filo_d_oro(self):
+        doc = TestFregioCompilato()._pdf(self.CORPO, "piede")
+        p = doc[2]
+        oro = [d for d in p.get_drawings()
+               if d.get("color") and d["rect"].y0 > p.rect.height - 60 and d["rect"].width > 300
+               and [round(c * 255) for c in d["color"]] == [184, 146, 74]]
+        self.assertTrue(oro)
+
+    def test_linguetta_solo_sulle_destre(self):
+        doc = TestFregioCompilato()._pdf(self.CORPO, "piede")
+        lati = {lg["lato"] for p in list(doc)[1:] for lg in misura_fregio._linguette(p, "nostro")}
+        self.assertEqual(lati, {"destra"})
+
+    def test_booklet_a_sinistra_capitolo_a_destra_numero_nella_targa(self):
+        doc = TestFregioCompilato()._pdf(self.CORPO, "piede")
+        sinistra, destra = self._basso(doc[1]), self._basso(doc[2])
+        self.assertIn("PROVA", sinistra)
+        self.assertNotIn("UNO", sinistra)
+        self.assertIn("UNO", destra)
+        self.assertNotIn("I ·", destra)
+        self.assertIn("2", sinistra.split())
+        self.assertIn("3", destra.split())
+
+
 if __name__ == "__main__":
     unittest.main()
