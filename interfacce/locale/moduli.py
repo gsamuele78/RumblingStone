@@ -58,10 +58,15 @@ def campo(nome: str, s: dict, richiesto: bool) -> str:
         ctrl = f'<input type="number" step="{passo}" {_attr(nome)} {req}>'
     elif t == "object":
         ctrl = f'<textarea rows="4" {_attr(nome, placeholder="JSON")} {req}></textarea>'
+    elif t == "json":
+        ctrl = f'<textarea rows="4" {_attr(nome, placeholder="JSON")} {req}></textarea>'
+    elif s.get("format") == "textarea":
+        ctrl = f'<textarea rows="4" {_attr(nome)} {req}></textarea>'
     else:
         ctrl = f'<input type="text" {_attr(nome)} {req}>'
     segno = " *" if richiesto else ""
-    return (f'<label><span class="nome">{html.escape(nome)}{segno}</span> {ctrl}'
+    etichetta = html.escape(str(s.get("title") or nome))
+    return (f'<label><span class="nome">{etichetta}{segno}</span> {ctrl}'
             f'<small>{desc}</small></label>')
 
 
@@ -72,7 +77,8 @@ def modulo(schema: dict, azione: str) -> str:
     righe = [campo(n, s if isinstance(s, dict) else {}, n in req) for n, s in props.items()]
     corpo = "\n".join(righe) or "<p>Questo tool non ha parametri.</p>"
     return (f'<form method="post" action="{html.escape(azione, quote=True)}" '
-            f'hx-post="{html.escape(azione, quote=True)}" hx-target="#esito" hx-swap="innerHTML">\n'
+            f'hx-post="{html.escape(azione, quote=True)}" hx-target="#esito" hx-swap="innerHTML" '
+            f'hx-disabled-elt="find button">\n'
             f'{corpo}\n<button type="submit">Esegui</button>\n</form>')
 
 
@@ -89,6 +95,8 @@ def _converti(nome: str, grezzo: str, s: dict) -> Any:
             return float(grezzo)
         if t == "array":
             return [r.strip() for r in grezzo.splitlines() if r.strip()]
+        if t == "json":
+            return json.loads(grezzo)
         if t == "object":
             v = json.loads(grezzo)
             if not isinstance(v, dict):
