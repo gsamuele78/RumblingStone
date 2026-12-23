@@ -439,7 +439,7 @@
 <use href="#pr_rocks" x="46" y="1198" width="18" height="18"/>
 <text x="73" y="1211" font-size="11" fill="#3b2e1e">🪨 — Rocce/macerie (copertura +4 CA, terreno difficile)</text>
 <use href="#pr_stairs" x="46" y="1220" width="18" height="18"/>
-<text x="73" y="1233" font-size="11" fill="#3b2e1e">🪜 — Scale +10,5 m · 6 m: O 1, E 2 round · 9 m: 1 round</text>
+<text x="73" y="1233" font-size="11" fill="#3b2e1e">🪜 — Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)</text>
 <use href="#pr_statue" x="46" y="1242" width="18" height="18"/>
 <text x="73" y="1255" font-size="11" fill="#3b2e1e">🗿 — Statua</text>
 <use href="#pr_tower" x="46" y="1264" width="18" height="18"/>

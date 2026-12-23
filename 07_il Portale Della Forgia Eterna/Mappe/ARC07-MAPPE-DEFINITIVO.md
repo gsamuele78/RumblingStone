@@ -708,9 +708,11 @@ salita con 6 m: ovest 1 round, est 2; con 9 m: 1 round) · 🚪 porta principale
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
 @nome 🔳 ; Camminamento sulle mura, +10,5 m
-@nome 🪜 ; Scale +10,5 m · 6 m: O 1, E 2 round · 9 m: 1 round
+@nome 🪜 ; Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)
 @nome 🚪 ; A terra: porta principale, della montagna, postierla
 @north N
+@deroga legenda/funzione-opposta ; il camminamento e' il colmo del muro, a +10,5 m: ci si cammina sopra, quindi e' la pedana rialzata e non il muro pieno; dal cortile si sale solo dalle due scale
+@deroga posa/nel-muro ; porta principale, postierla e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
 @mark 3 ; G16 ; Tordek
