@@ -98,6 +98,7 @@
 
 ### PIANO-RIPRESA-ORCHESTRATA
 - ⬜ _(2026-12-23, R-353, regola 3.5 sulle scale nella skill SRD: resta il Visto al merge; la tabella del terreno dello stesso file è senza fonte scritta, MS-0570)_
+- ⬜ _(2026-12-23, R-340: tattiche di M7-D, M7-E e M7-F compilate con le scelte di Jfs del 22-23/12; restano le marche INFERRED di MS-0574 e la lettura di Jfs che tiene aperto il nodo)_
 - ⬜ _(2026-12-22, R-338, mura di Hammerfist nel 372 a 10,5 m e quote a colpo d'occhio: master, mappa M7-B, booklet e simulazione aggiornati; restano le domande per il DM di MS-0569)_
 - ⬜ _(2026-12-22, R-307 chiuso, ADR-0195 accettata: resta la promozione di `jsonschema`, non prima del 2027-01-04; poi la verifica a schema del frontmatter diventa bloccante e la parte doppia si toglie)_
 - ⬜ _(2026-12-22, R-341: i `percorso/*` dicono lo spessore dell'ostacolo; il nodo si chiude dopo R-340, da cui dipende)_

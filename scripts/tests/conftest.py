@@ -21,7 +21,6 @@ xdist è salito a stable nel job principale, ne sono entrati altri tre
 
 SCRIVONO_NEL_REPO = {
     "test_archivi_non_indicizzati.py",  # scripts/monster_catalog.yaml
-    "test_dm_volume.py",                # l'HTML homebrew dell'abbazia
     "test_norme_editoriali.py",         # skills/REGISTRO-NORME-EDITORIALI.md
     "test_orchestrazione_skill.py",     # skills/ORCHESTRAZIONE.md
     "test_validate_docs.py",            # ADR finti in plans/adr/, fixtures/_tmp_*
