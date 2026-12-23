@@ -7071,3 +7071,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** testo confrontato con d20srd.org/srd/dungeons.htm il 2026-12-23; `grep -c "^### Stairs"` da 0 su f164df0bd a 1.
 - **Questioni aperte:** (a) la tabella «Movement and Terrain» di `combat.md` non cita fonti. Il regolista non ha trovato le righe «Steep slope/rubble» 2 e «Dense undergrowth» 4 nel testo che aveva letto. Il controllo successivo le ha trovate in d20srd.org/srd/wilderness.htm, con condizioni che la tabella non dice: il pendio ripido costa 2 solo in salita, per le macerie la voce è «dense rubble» (2), il sottobosco da 4 l'SRD lo chiama «heavy undergrowth». File non toccato per queste righe. (b) `scripts/fase1.py` va in errore (`NotImplementedError`, riga 186) se riceve un percorso assoluto, perché passa il modello a `ROOT.glob`: annotato, non corretto.
 - **Trovato nel repo:** `skills/dnd-35-srd/references/combat.md` · `scripts/fase1.py`
+
+### MS-0574 · 2026-12-23 · R-340, le tattiche delle mappe di Hammerfist e le scelte di Jfs sul Giorno 3
+
+- **Data:** 2026-12-23
+- **PR:** #1066
+- **ADR:** —
+- **Nodo:** R-340
+- **Temi:** mappe M7-D M7-E M7-F Hammerfist 372 1372 ritirata riconquista rune fucina orchi retroguardia barricata cripta T-2 legenda test_dm_volume
+- **Origine:** card a Jfs del 22 e del 23/12 nel thread del ramo delle gallerie; D48 (2026-10-08) per il percorso del 1372.
+- **Testo:** le tre mappe sotto la montagna hanno le tattiche al posto dei segnaposto, nel 1372 e nel 372 (nel 372 senza scontro, dalla Scena 5 di ARC07-DEF-4). La legenda di T-2 dice i nomi della scena. La cripta del Giardino di Sale e Calce si apre anche senza chiave. `test_dm_volume.py` lavora su una copia del manifest dell'Abbazia ed esce da `SCRIVONO_NEL_REPO`.
+- **Decisioni di Jfs:** (1) la via delle miniere è ingombra; (2) gli orchi uccisi dalle rune e quelli morti nella fucina grande si tolgono dai trenta inseguitori; (3) via i sei nani dalla barricata; (4) dieci nani di retroguardia al muretto, contati nei novanta; (5) nella riconquista la fucina grande ha i fuggiti dal Cuore, al massimo 28 e almeno sei; (6) la ritirata passa anche dal corridoio della fucina al livello −1, e questo aggiorna D48; (7) di lì scendono i nani che hanno sbarrato la porta dell'atrio, contati nei novanta, e i due fabbri anziani, fuori dai novanta (card del 23/12).
+- **INFERRED:** tutto il resto di nuovo, fra cui quando scendono i nani dell'atrio, quanti sono e dove aspettano la colonna, lo stato di fuoco e crollo e la barricata, il motivo per cui il Re non passa di là, comportamento e PX dei fuggiti. Baseline da 71 a 85.
+- **Misura:** `verifica_mappe.py` su main a008ed78 e sul ramo: 72 mappe, 0 bloccanti, 111 avvisi in entrambi; mappe con una sola via fino al nemico da 4 a 3 (M7-D 1372 ne ha due). `validate_maps` su 73 SVG ben formati; `test_dm_volume.py` 13 passate.
+- **Questioni aperte:** le marche INFERRED aspettano Jfs; R-340 resta aperto per il suo criterio di lettura. Gli SVG rigenerati non sono stati guardati a occhio in questo passaggio di documentazione.
+- **Trovato nel repo:** `07_il Portale Della Forgia Eterna/Mappe/hammerfist-372-1372/` · `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md` · `scripts/tests/test_dm_volume.py`

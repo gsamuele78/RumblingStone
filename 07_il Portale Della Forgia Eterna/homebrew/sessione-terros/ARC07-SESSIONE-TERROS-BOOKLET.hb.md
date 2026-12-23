@@ -1382,7 +1382,7 @@ Sotto 15 pf scavano via.
 
 - **Prima del contatto.** Fauci di Diamante (🟣 **G09**, Grande: G09-H10) sta divorando la vena
   di mithral alla base del pilastro (💠 G08); i due Xorn standard pattugliano
-  in Earth Glide sotto il sentiero (🕳️ **G02** e **O05**). **Percezione
+  in Earth Glide sotto il sentiero (🌱 **G02** e **O05**). **Percezione
   tremorica 18 m**: sentono il party dai passi appesantiti dalla gravità ben
   prima di vederlo. Se il party si ferma a parlamentare (via C), emergono a
   metà; se avanza in armi, tendono l'agguato.
@@ -1395,7 +1395,7 @@ Sotto 15 pf scavano via.
   Xorn non guardano e non ascoltano, sentono il peso.
 - **Round 1 — l'agguato.** I due standard emergono **sotto/dietro** i PG più
   arretrati (bersaglio preferito: **Artemis**, il più leggero e il più
-  metallico di anelli). Le 🕳️ G02 e O05 sono dove pattugliano: mentre il
+  metallico di anelli). I 🌱 G02 e O05 sono dove pattugliano: mentre il
   party si avvicina si portano sotto il bersaglio, e al round 1 emergono già
   accanto a lui. Se il party non li ha sentiti, è un round di sorpresa, in
   cui emergere è la loro sola azione; il morso arriva col round normale. Fauci di Diamante NON emerge: aspetta di sentire dove
@@ -1405,7 +1405,7 @@ Sotto 15 pf scavano via.
   **cura 30 pf** e i suoi occhi si accendono di fame). I due standard, già in
   superficie dal round 1, fanno l'attacco completo su chi hanno accanto; se
   il bersaglio si è spostato, si rituffano e riemergono accanto a un altro.
-- **Round 3+ — logoramento.** Emersioni alternate dai punti 🕳️; Fauci di
+- **Round 3+ — logoramento.** Emersioni alternate dai punti 🌱; Fauci di
   Diamante ruota attorno a Thorik per tenere il pilastro (la sua dispensa)
   alle spalle. Se un PG resta isolato oltre una colonna (copertura totale che
   taglia le linee di vista), è LUI il prossimo bersaglio.

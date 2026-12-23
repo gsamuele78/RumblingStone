@@ -21,6 +21,7 @@
 | **D46** | il 372 è il nucleo della fortezza del 1372: fossato, cortile esterno, torri da 20 m e bastioni vengono dopo |
 | **D47** | l'armeria è accanto alla fucina di Gunnvor |
 | **D48** | il percorso del 1372 (ritirata e riconquista), le misure delle griglie; le rune di Zeth sono glifi di interdizione contro chi non è nano; i leoni di pietra sono vuoti |
+| **2026-12-23** | nel 1372 la ritirata passa anche dal corridoio della fucina, al livello −1 (M7-D, via verde da C15 a Z20) `[CANONE — DM 2026-12-23]`; ci scendono i nani che hanno sbarrato la porta dell'atrio, contati nei novanta, e i due fabbri anziani, fuori dai novanta `[CANONE — DM 2026-12-23]` |
 
 ---
 
@@ -72,9 +73,12 @@ griglia a mano.
       gallerie (Zeth), e dall'affaccio si vede la fucina grande.
  1372 (D48): la ritirata del Giorno 3 parte dal cortile per il tunnel dietro
       la statua del Re Antenato (H3-1), entra nelle gallerie di Zeth, scende alla
-      fucina grande e per il ponte sospeso e l'incrocio arriva al Cuore. Gli
-      orchi saccheggiano il livello −1 dal corridoio principale. La riconquista
-      fa la strada al contrario, dal Cuore verso l'alto.
+      fucina grande e per il ponte sospeso e l'incrocio arriva al Cuore. La
+      riconquista fa la strada al contrario, dal Cuore verso l'alto.
+ 1372 (DM, 2026-12-23): la ritirata passa anche dal livello −1. Chi ha
+      sbarrato l'atrio scende per la fucina di Gunnvor, coi due fabbri anziani,
+      e aspetta la colonna nelle gallerie (M7-D 1372, stato B). Poi arrivano gli orchi, dal
+      corridoio principale, e saccheggiano il livello.
 LEGENDA · ⛰️ roccia · 🔔 campane · 🗼 torri · ▫ postierla · 🚪 porte ·
 🪜 scale fra i livelli · ⇣ discesa · ═ corridoio principale.
 ════════════════════════════════════════════════════════════════════════════════
