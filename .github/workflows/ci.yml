@@ -106,10 +106,11 @@ jobs:
         continue-on-error: true
         run: python scripts/misura_piattaforma.py --check
 
-      - name: Shell scripts lint (shellcheck) — non-blocking
-        # canale: testing dal 2026-07-24
-        continue-on-error: true
-        run: shellcheck -S warning scripts/*.sh || true
+      # Tutti gli .sh tracciati, tranne l'archivio. Spostato qui dal job R-161,
+      # che resta in testing, per poter fermare il merge.
+      - name: shellcheck sugli .sh (avvisi ed errori)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
+        run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
 
       - name: Validate skill trees (frontmatter, links, data YAML)
         run: python scripts/validate_skills.py
@@ -146,17 +147,13 @@ jobs:
       - name: Skill routing (instradamento_skill.py --check)
         run: python scripts/instradamento_skill.py --check
 
-      # ADR-0155 (lotto E1), canale testing dal merge, stable non prima di 14
-      # giorni e 10 run su main: il runner unico delle misure dei componenti,
-      # sul registro plans/eval/componenti.json. Sostituisce il passo di
-      # instradamento_agenti.py --check (ADR-0154, testing, stessi tetti letti
-      # dal set d'oro) e misura anche instradamento_skill; il passo bloccante
-      # qui sopra resta finché il runner non è stable, perché un runner in
-      # testing non può bloccare un componente stable. Esce 1 anche se un
-      # tetto è peggiorato rispetto al ramo di base (cricchetto, fetch-depth 0).
-      - name: Component evals (eval_componenti.py) — testing, non bloccante (ADR-0155)
-        # canale: testing dal 2026-11-27
-        continue-on-error: true
+      # ADR-0155 (lotto E1): il runner unico delle misure dei componenti, sul
+      # registro plans/eval/componenti.json. Ripete la misura di
+      # instradamento_skill del passo qui sopra e aggiunge instradamento_agenti
+      # (ADR-0154), che usa scikit-learn, ancora in canale testing. Esce 1 anche
+      # se un tetto è peggiorato rispetto al ramo di base (fetch-depth 0).
+      - name: Component evals (eval_componenti.py, ADR-0155)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         env:
           BASE: ${{ github.base_ref || 'main' }}
         run: python scripts/eval_componenti.py --rispetto-a "origin/${BASE:-main}"
@@ -212,23 +209,20 @@ jobs:
       - name: Documentazione — la misura (R-081)
         run: python scripts/misura_documentazione.py --check
 
-      # ADR-0148, canale testing fino al 2026-12-04 (14 giorni e 10 run su main):
+      # ADR-0148:
       # i rimandi «FILE §N» e «vedi §N» puntano a un titolo che esiste. La regola
       # sul «§N» senza nome è tarata sul repo del 20/11; sullo storico (tre
       # istantanee) 2 rotture vere e 0 falsi allarmi; 41% dei rimandi non
       # giudicabile. Le violazioni portate al DM stanno in IN_ATTESA.
-      - name: Rimandi per sezione — non bloccante fino al 2026-12-04 (ADR-0148, testing)
-        # canale: testing dal 2026-11-20
-        continue-on-error: true
+      - name: Rimandi per sezione (ADR-0148)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         run: python scripts/verifica_rimandi.py --check
 
-      # ADR-0172, canale testing (ADR-0099): l'albero dei prompt media ha
+      # ADR-0172: l'albero dei prompt media ha
       # front matter validi, rimandi che esistono, un registro dei file esterni
-      # completo e un INDICE.md generato che non resta indietro. Non bloccante
-      # finché non passano 14 giorni e 10 run su main dal merge.
-      - name: Indice dei prompt media — non bloccante (ADR-0172, testing)
-        # canale: testing dal 2026-12-06
-        continue-on-error: true
+      # completo e un INDICE.md generato che non resta indietro.
+      - name: Indice dei prompt media (ADR-0172)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         run: python scripts/indice_prompt.py --check
 
       - name: Decisioni aperte al DM — l'aggregato combacia coi piani
@@ -927,23 +921,21 @@ jobs:
 
       # R-161: varianti_stampa compila il booklet tre volte e le misura. Lo
       # girano qui, dove typst e pymupdf ci sono, con un booklet vero.
-      - name: Varianti di stampa compilate e misurate (testing, non bloccante)
-        # canale: testing dal 2026-12-05
-        continue-on-error: true
+      - name: Varianti di stampa compilate e misurate
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         run: |
           python scripts/varianti_stampa.py \
             "07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/ARC07-NOTTE-E-ALBA-GIOCATORI.manifest.json" \
             --out "$RUNNER_TEMP/varianti" --coppie 1
 
-      # Giro di lettura del 2026-11-10, canale TESTING: le pedine delle mappe
+      # Giro di lettura del 2026-11-10: le pedine delle mappe
       # dichiarano la loro scheda; avvisa se i collegamenti calano o le taglie
-      # della pianta non sono più quelle delle schede. Non ferma.
-      - name: Pedine delle mappe contro le schede (testing, non bloccante)
-        # canale: testing dal 2026-11-11
-        continue-on-error: true
+      # della pianta non sono più quelle delle schede.
+      - name: Pedine delle mappe contro le schede
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         run: |
           set -o pipefail
-          { echo "## Pedine delle mappe contro le schede (testing)"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Pedine delle mappe contro le schede"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           python scripts/misura_mappe_schede.py --check --dettaglio 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           python scripts/misura_mappe_schede.py --booklet 2>/dev/null | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
@@ -994,10 +986,9 @@ jobs:
 
       # R-032, ADR-0152: la misura dei plugin di sistema contro le stesse fonti. Esce 1
       # sotto il 100% delle righe coperte e giuste (conto esatto), e senza fonti in cache.
-      # canale: testing dal 2026-12-05, non bloccante finché non ha 30 corse verdi su main.
       - name: Misura dei plugin 3.5 e PF1e (--check)
+        # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
         if: env.SRD_RETE_ASSENTE != '1'
-        continue-on-error: true
         env:
           RUMBLINGSTONE_SRD_CACHE: ${{ runner.temp }}/srd
         run: python plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check
@@ -1064,11 +1055,6 @@ jobs:
       - name: sync-skills.sh in prova (--dry-run, non scrive niente)
         run: ./scripts/sync-skills.sh --dry-run --no-build
 
-      - name: shellcheck sugli .sh (avvisi e errori; non bloccante nel canale testing)
-        # canale: testing dal 2026-12-05
-        continue-on-error: true
-        run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
-
       # R-183 (testing, ADR-0171): gli .sh con i comandi di sistema finti si provano
       # con bats-core, standard di fatto per gli script shell. Versione fissata,
       # installata con npm fuori dall'albero (nessuna dipendenza nuova a runtime).
@@ -1126,15 +1112,15 @@ jobs:
           python scripts/copertura_ci.py --check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
-  # ADR-0124 (accettata il 2026-12-05): i due verificatori delle schede, nel
-  # canale TESTING di ADR-0099. Misura, non cancello: il job non blocca e dice
-  # quante violazioni ci sono. Sul Bestiario: talenti 0 violazioni in 74 schede
-  # (3 s); schede 0 violazioni in 133 schede (circa 4 minuti, perciò un job a parte).
+  # ADR-0124 (accettata il 2026-12-05): i due verificatori delle schede.
+  # Stable dal 2026-12-23: il job diventa rosso su una violazione; ferma il
+  # merge solo se sta fra i controlli richiesti dal ruleset di main. Sul
+  # Bestiario: talenti 0 violazioni in 77 schede (3 s); schede 0 violazioni in
+  # 129 (circa 3 minuti, perciò un job a parte).
   verificatori-regole:
-    name: Verificatori delle regole sulle schede (ADR-0124, testing)
+    name: Verificatori delle regole sulle schede (ADR-0124)
     runs-on: ubuntu-24.04
-    # canale: testing dal 2026-12-05
-    continue-on-error: true
+    # canale: stable dal 2026-12-23 (ok di Jfs su card, ADR-0099)
     steps:
       - uses: actions/checkout@v7
 
