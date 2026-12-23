@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-239: il motore di regole si sceglie dall'interfaccia (`GET /v1/motori`, enume… | 🟡 test `-k motore` verdi; prova in Chromium a mano, non in CI; il menu offre i quattro motori anche con un sistema spento; nodo da spuntare |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-352: un blocco `apparato`/`storico`/`consegna` chiuso male non taglia più fin… | ✅ test `test_blocchi_non_chiusi.py`; 22 manifest verdi, testo stampato invariato |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350: nei booklet il titolo non resta in fondo alla colonna senza il suo conte… | 🟡 titoli soli 95 → 8 sui 22 manifest, segnalibri identici, `misura_stampa --tutti --check`; restano 7 titoli sotto la propria tabella e la rilettura di Jfs |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-353: la regola 3.5 sulle scale (dolci, ripide, a chiocciola) entra nel riferi… | sezione «Stairs» da 0 a 1; limiti sulla tabella del terreno e su `fase1.py` in MS-0573 |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-117, terzo e quarto lotto: un tetto all'uscita di `fase1.py` e… | `--limite N` (`0` = tutte, negativo esce 2) taglia gli elenchi con «… e altri K»: default 8 in `fase1.py`, dove un archivio ⛔ si nomina sempre e `--check` cont… |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-348 (resta aperto): nei booklet da stampa nessun simbolo nei titoli, spunte e… | titoli con simboli 237 → 0 in 16 booklet, pagine 1436 → 1425; resta la rilettura di Jfs |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-128, una parte: quando manca solo l'ok di Jfs per salire a stable si manda un… | 🟡 Lo script segnala e scrive il testo; l'invio in chat lo fa il coordinatore. Ogni `continue-on-error` di `ci.yml` ha canale e data. Misura dei componenti in t… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-238 lotto 2: le sei schermate curate delle funzioni essenziali, con… | 🟡 82 test verdi nei cinque file toccati (38 dell'interfaccia, 9 con `-k essenziali`), corretti i rilievi dei due revisori; chiusura piena inviata da Chromium h… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 585 voci, l'ultima MS-0585 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 586 voci, l'ultima MS-0586 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
