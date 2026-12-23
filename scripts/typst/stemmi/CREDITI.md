@@ -15,6 +15,9 @@ Lo stemma primario è la targa antica, disegnata nel tema. Questi si scelgono co
 
 I file sono ricolorati (`currentColor`) rispetto agli originali.
 
+Testo delle licenze: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ ·
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
 ## Bandelle alternative (`--bandella`)
 
 | File | Opera | Autore | Licenza | Fonte |

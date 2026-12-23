@@ -505,7 +505,8 @@
     }
   }
   let scritta = align(if destra { left } else { right })[#provo(upper(testo-fit))]
-  let band = if VARIANTE.bandella == "piatta" {
+  // il filo d'oro è del piè: le altre forme del fregio tengono il nastro piatto
+  let band = if VARIANTE.bandella == "piatta" or modo not in _PIEDE {
     box(width: 1fr, fill: d.colore, radius: 2pt, inset: (x: 6pt, y: if grande { 3.5pt } else { 3pt }))[#scritta]
   } else {
     // le code restano a 5 mm dal bordo e le volute sotto l'ultima riga del corpo
