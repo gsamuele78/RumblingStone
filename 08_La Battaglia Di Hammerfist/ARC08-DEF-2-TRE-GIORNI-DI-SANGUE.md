@@ -1285,13 +1285,17 @@ i danni del Giorno 3, per le due soglie della Scena 6.
 ⚙️ **Le baliste contro il drago** `[CANONE — DM 2026-11-04, P16]`: le
 baliste tirano (*Guida del DM* 3.5, fuori SRD: balista, incremento 36 m,
 quindi −2 a 45 m; la balista pesante di PF1e, 54 m senza penalità, non si usa).
-Le due baliste della torre che il drago sorvola tirano una volta a testa: +16
-(il +18 della MAPPA 3, −2) contro CA **40**, 3d8+10, cioè solo col 20 naturale;
-dissolta l'*armatura magica*, CA **36**, ancora solo col 20; senza il
-corredo, CA **32**, col 16 o più (25%). Ricaricano in due round:
-al passaggio dopo non sono pronte. Il d20 + 10 del libretto è la balista
-contro i reparti, e qui non vale. La nota delle mappe («sorvoli a 45 m, fuori
-gittata baliste») è superata.
+Le due baliste della torre che il drago sorvola tirano una volta a testa: +8
+(il +10 del mastro artigliere, ADR-0118, −2) contro CA **40**, 36 o 32,
+3d8+2: in tutti e tre i casi solo col 20 naturale (5%) `[CANONE — DM
+2026-12-22]`. La ricarica segue `ARC08-02` (un round
+con 4 serventi, due con 2) e qui non conta: il passaggio è uno solo. La nota delle mappe
+(«sorvoli a 45 m, fuori gittata baliste») è superata.
+
+<!-- storico -->
+*Fino al 2026-12-22: +16, 3d8+10, col 16 o più contro CA 32, ricarica in due
+round. Il +16 veniva da un +18 che ADR-0118 ha portato a +10.*
+<!-- /storico -->
 
 Il resto della scena non cambia. Il Giorno 3 vale lo stesso:
 le baliste delle torri sono su Fauci al round della picchiata (Scena 6).
@@ -2840,12 +2844,23 @@ più, sono 90 (`ARC08-10` §5.3, «Quanti arrivano»)
 `[CANONE — DM 2026-12-16, card «quanti nani al Cuore»]`.
 <!-- storico -->Fino al 2026-12-16: «I 90 sono i nani che restano attorno al Re al momento della ritirata, non i reparti del libretto: quanti reparti sono vivi lo dice la riga «Posizioni tenute», e non cambia la colonna. 90 è il tetto: la 3A comincia con 90 meno i caduti di questa scena meno quelli dell'incrocio (Scena 8)».<!-- /storico -->
 
+**Chi c'è nei 90.** I nani dei reparti che il Registro conta, da qualunque
+strada scendano. La colonna passa dietro la statua. Dal livello −1 scendono
+quelli che hanno sbarrato la porta dell'atrio, e nei 90 contano; con loro
+scendono i due fabbri anziani, che nei 90 non contano, come i civili
+`[CANONE — DM 2026-12-23]`. I nani dell'atrio aspettano la colonna nelle
+gallerie (M7-E, P10), e da lì stanno nell'anello o coi balestrieri, secondo il
+reparto. Sono pochi, e i 18 round della statua non cambiano
+`[INFERRED — I nani dell'atrio sono pochi, aspettano a P10 e poi stanno nell'anello o coi balestrieri?; base: la scala della fucina sbuca nella M7-E, sulla strada della colonna; quanti nani abbiano sbarrato l'atrio non lo dice nessuna fonte]`.
+
 **Sviluppi.** L'ultimo a entrare chiude la statua dietro di sé (una Forza CD
 20 dall'interno, o un'azione di Nala sul meccanismo). Se nella fase 3 nessuno
 ha tenuto il chokepoint, trenta orchi passano prima che la statua si chiuda e
 seguono la colonna: sono quelli della Scena 8, round 4. Gli orchi sfondano la
-porta dell'atrio e prendono una cittadella vuota. Il punto di taglio B è
-qui.
+porta dell'atrio e prendono una cittadella vuota. La ritirata passa anche dal
+corridoio della fucina: ci scendono i nani che avevano sbarrato la porta, coi
+due fabbri anziani `[CANONE — DM 2026-12-23]`. Sono scesi al suono del corno, e
+aspettano la colonna nelle gallerie (M7-D, stato B). Il punto di taglio B è qui.
 
 ---
 
@@ -2884,7 +2899,9 @@ veterani nell'anello, 20 balestrieri dentro, e **dieci** intorno alla
 barella. I dieci sono i due portatori, le Guardie Reali vive dopo il soffio
 (Scena 6, «Gli effetti del soffio»), le Cantitrici rimaste (Scena 4), e i
 feriti che camminano fino a fare dieci. Stanno dentro il cerchio dei
-balestrieri, accanto al Re e a Dana, e non tengono un lato dell'anello
+balestrieri, accanto al Re e a Dana, e non tengono un lato dell'anello. I due
+fabbri del livello −1 sono fuori dal conto `[CANONE — DM 2026-12-23]` (Scena 7,
+«Chi c'è nei 90») e camminano con loro
 `[INFERRED — I dieci della colonna che non stanno nell'anello sono la scorta della barella (portatori, Guardie Reali vive, Cantitrici, feriti)?; base: la MAPPA 3Z schiera 60 veterani e 20 balestrieri (Hammerfist-L3-REVISED, Scena 2F), la H3-1 fa partire 90 nani, e la Scena 7 dà due portatori della Guardia Reale]`.
 Se portatori, Guardie Reali e Cantitrici sono più di dieci, i feriti non ci
 sono, e chi è di troppo entra nell'anello al posto di un veterano: le
@@ -2938,6 +2955,12 @@ Giorno 3 del DEF-2 sotto il tetto?»]`.
 | **4-5 · La mischia nel cerchio** | i bugbear combattono in coppia per fiancheggiare; gli hobgoblin tengono l'anello | gli ordini dei pregen (sotto) |
 | **4, o dopo** | **30 orchi** dal tunnel sud, solo se nella Scena 7 la fase 3 si è chiusa senza nessuno al chokepoint (lo dice la Scena 7), e solo quando la diversione è caduta: al round 4 se i sette hobgoblin sono già a terra, altrimenti il round dopo l'ultimo. Il round prima si sentono: passi di ferro nel tunnel sud, e chi è all'anello sud lo dice | gli orchi si fermano all'anello sud; ogni round che lo premono è un round «senza ordine» per quel lato |
 | **6+ · La risoluzione** | caduti più di 4 bugbear, gli altri svaniscono nei tunnel (nuova prova di Nascondersi); gli hobgoblin combattono fino all'ultimo | |
+
+**Gli orchi e le rune.** I trenta orchi del round 4 sono meno, se le rune
+di Zeth nelle gallerie (M7-E) ne hanno uccisi, o se ne sono morti nella
+fucina grande (M7-F): gli uni e gli altri si tolgono dai trenta
+`[CANONE — DM 2026-12-22]`. Con N uccisi dalle rune e F morti nella fucina,
+all'incrocio ne arrivano 30 − N − F.
 
 **L'attacco mortale, in chiaro.** L'SRD lo dà solo a un furtivo portato in
 mischia, entro tre round dalla fine dello studio `[SRD: Death Attack]`. Lo
@@ -3212,7 +3235,7 @@ logorati» è in §0-bis, «I bonus»: per default lo sostituisce.
 | **fanno una sortita invisibili** o di notte | di notte, con *invisibilità* o *passare senza tracce*, la sola meta a portata è la rampa dei giganti: è la contingenza della Scena 3 («Se vanno a rompere la rampa»), coi suoi tiri. Il campo dell'orda resta a 500 m-1 km, e all'alba i pregen devono essere ai loro settori |
 | **combattono il drago sulla piattaforma** dopo il soffio | se è atterrato su un bastione, è la mappa: 337 pf (meno i danni), gli attacchi in mischia di A.5, e se ne va sotto i ~230. Morirebbe solo coi dadi di un altro mondo, e allora vale `ARC08-02`, «Esito della battaglia»: l'orda ha un drago in meno nel finale, a Rethmar |
 | **lasciano il Re e salvano i nani** | si può: il Re ordina di lasciarlo, e lo dice sul serio. Se i pregen obbediscono, il Re muore sulla piattaforma e vale `ARC08-10` §2 |
-| **portano il Re per un'altra via** | non ce n'è un'altra. La via del Re è già quella delle gallerie di Zeth, la M7-E, dal tunnel della statua (Scena 7; D48 (a)). La rete della Scena 5 è un altro pezzo della stessa rete: dalle cantine delle torri scende nelle camere di mina e allo Zeth-A, e arriva alla M7-E solo per la giunzione dello Zeth-B, che è il punto debole e va aperta, dopo la scala della cantina, il pozzo centrale, stretto, e i rami antichi crollati a tratti. Il Giorno 3 le torri sono sotto l'orda, il Re è sul cancello e poi sulla barella, e la barella nei pozzi non passa `[INFERRED — La barella non passa nei pozzi da un quadretto, e la via delle torri non è una via per il Re?; base: la scala delle cantine e il pozzo centrale sono larghi un quadretto (Scena 5, «La galleria»; mappa in arrivo, R-268); la Scena 7 porta il Re sulla barella]` |
+| **portano il Re per un'altra via** | una c'è, e al Re non serve: il corridoio della fucina (M7-D), da cui passa anche la ritirata: ci scendono i nani che hanno sbarrato la porta dell'atrio, coi due fabbri anziani `[CANONE — DM 2026-12-23]`. Per portarci la barella bisogna togliere le sbarre a un portone di 6 m con l'orda in cortile, e dietro al Re entrano gli orchi; la statua invece si richiude. Il DM lo dice prima che ci provino `[INFERRED — È il portone dell'atrio a impedire al Re la via del livello −1?; base: la H3-1 lo dà sbarrato dall'interno e largo 6 m, e gli orchi lo sfondano; l'ultimo a entrare chiude la statua (Scena 7)]`. Altre non ce ne sono. La via del Re è già quella delle gallerie di Zeth, la M7-E, dal tunnel della statua (Scena 7; D48 (a)). La rete della Scena 5 è un altro pezzo della stessa rete: dalle cantine delle torri scende nelle camere di mina e allo Zeth-A, e arriva alla M7-E solo per la giunzione dello Zeth-B, che è il punto debole e va aperta, dopo la scala della cantina, il pozzo centrale, stretto, e i rami antichi crollati a tratti. Il Giorno 3 le torri sono sotto l'orda, il Re è sul cancello e poi sulla barella, e la barella nei pozzi non passa `[INFERRED — La barella non passa nei pozzi da un quadretto, e la via delle torri non è una via per il Re?; base: la scala delle cantine e il pozzo centrale sono larghi un quadretto (Scena 5, «La galleria»; mappa in arrivo, R-268); la Scena 7 porta il Re sulla barella]` |
 | **qualcuno non vuole più giocare il pregen** | passa al capitano (libretto §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
 
 ### Se va male — cosa costa ogni fallimento
@@ -3352,7 +3375,7 @@ Fauci con e senza il corredo, per le scene 2 e 6. La CA si legge così: con *arm
 | Tempra · Riflessi · Volontà | +24 · +19 · +22 | +24 · +19 · +22 | +21 · +16 · +19 |
 | Dara nella Scena 2 (arco +20 a 45 m), tiro minimo | 20 | 16 | 12 |
 | Dara nella Scena 6 (arco +19 a 80 m), tiro minimo | 20 | 17 | 13 |
-| baliste (+16), tiro minimo | 20 | 20 | 16 |
+| baliste (+8 a 45 m), tiro minimo | 20 | 20 | 20 |
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 

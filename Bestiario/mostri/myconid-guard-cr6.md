@@ -1,5 +1,5 @@
 # Myconid Guard (guardia) [TRANSCRIBED — homebrew 3.5, L1 2026-07-08]
-**Faction**: aberration | **Role**: melee-heavy | **Environment**: underdark | **CR**: 6 | **Source**: Myconid Guard, Monster Manual II (OGL, non SRD; dati da realmshelps.net), avanzato a 8 DV e taglia Grande con Improving Monsters dell'SRD, encounter homebrew 3.5 `Bestiario/pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt` | **Status**: transcribed
+**Faction**: aberration | **Role**: melee-heavy | **Environment**: underdark | **CR**: 6 | **Source**: Myconid Guard, Monster Manual II (OGL, non SRD; dati da realmshelps.net), avanzamento a 8 DV e taglia Grande con Improving Monsters dell'SRD, encounter homebrew 3.5 `Bestiario/pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt` | **Status**: transcribed
 
 
 ```statblocco

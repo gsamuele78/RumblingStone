@@ -1069,6 +1069,8 @@ pesante, i passi che affondano. Le distanze del §4 sono lunghe **apposta**.
 
 **In scena** — Dove: le piattaforme — Chi: nessuno
 
+**Quote:** piattaforme e ponti sospesi nel vuoto, sopra e sotto · ponti di pietra larghi 2-3 m, Equilibrio **CD 10** (15 di corsa) · chi cade dal ponte va alla deriva: **nessun danno immediato**, si recupera con corda o volo
+
 La scena copre l'arrivo e la Zona 1. Le zone dopo hanno la loro scena: la
 foresta è la Scena 3 (§5), il giardino dei cristalli la Scena 4 (§6),
 l'oceano di roccia la Scena 6 (§7a). Il box d'ingresso di ogni zona si legge
@@ -1235,6 +1237,8 @@ Vedi **MAPPA T-1** (orizzonte) e **MAPPA T-2** (foresta).
 
 **In scena** — Dove: la foresta — Chi: Fauci di Diamante · gli Xorn
 
+**Quote:** colonne alte 30-60 m · fenditure profonde **18 m**, risalita Scalare **CD 20** · caduta nella fenditura **6d10** (gravità aumentata, 1d10 ogni 3 m: §3)
+
 > **Read-aloud — la foresta.** *Le piattaforme
 > finiscono e comincia la foresta. Nessun albero è mai cresciuto così: colonne
 > di cristallo spesse come torri di guardia, che salgono nel buio finché la
@@ -1378,7 +1382,7 @@ Sotto 15 pf scavano via.
 
 - **Prima del contatto.** Fauci di Diamante (🟣 **G09**, Grande: G09-H10) sta divorando la vena
   di mithral alla base del pilastro (💠 G08); i due Xorn standard pattugliano
-  in Earth Glide sotto il sentiero (🕳️ **G02** e **O05**). **Percezione
+  in Earth Glide sotto il sentiero (🌱 **G02** e **O05**). **Percezione
   tremorica 18 m**: sentono il party dai passi appesantiti dalla gravità ben
   prima di vederlo. Se il party si ferma a parlamentare (via C), emergono a
   metà; se avanza in armi, tendono l'agguato.
@@ -1391,7 +1395,7 @@ Sotto 15 pf scavano via.
   Xorn non guardano e non ascoltano, sentono il peso.
 - **Round 1 — l'agguato.** I due standard emergono **sotto/dietro** i PG più
   arretrati (bersaglio preferito: **Artemis**, il più leggero e il più
-  metallico di anelli). Le 🕳️ G02 e O05 sono dove pattugliano: mentre il
+  metallico di anelli). I 🌱 G02 e O05 sono dove pattugliano: mentre il
   party si avvicina si portano sotto il bersaglio, e al round 1 emergono già
   accanto a lui. Se il party non li ha sentiti, è un round di sorpresa, in
   cui emergere è la loro sola azione; il morso arriva col round normale. Fauci di Diamante NON emerge: aspetta di sentire dove
@@ -1401,7 +1405,7 @@ Sotto 15 pf scavano via.
   **cura 30 pf** e i suoi occhi si accendono di fame). I due standard, già in
   superficie dal round 1, fanno l'attacco completo su chi hanno accanto; se
   il bersaglio si è spostato, si rituffano e riemergono accanto a un altro.
-- **Round 3+ — logoramento.** Emersioni alternate dai punti 🕳️; Fauci di
+- **Round 3+ — logoramento.** Emersioni alternate dai punti 🌱; Fauci di
   Diamante ruota attorno a Thorik per tenere il pilastro (la sua dispensa)
   alle spalle. Se un PG resta isolato oltre una colonna (copertura totale che
   taglia le linee di vista), è LUI il prossimo bersaglio.
@@ -1920,6 +1924,8 @@ anni prima di lui, e per un mercante non c'è niente di più interessante.
 
 **In scena** — Dove: l'oceano di roccia — Chi: nessuno
 
+**Quote:** portale del Tempio **50 m** sopra l'oceano, a **40 m** dalla riva · attorno al Tempio gravità zero: si va alla deriva, **senza danno** · se crolla la scala di blocchi, **1d10 ogni 3 m** dalla quota raggiunta (§3)
+
 > **Read-aloud — l'oceano di roccia e il cubo sospeso.** *Qui il suolo
 > smette di fingere di essere solido. Fino a un orizzonte che non esiste si
 > stende un oceano di roccia grigia: onde lente come pensieri di montagna,
@@ -2107,7 +2113,7 @@ muove, ed è fuori dallo scontro, costretto a guardare.
 | i Bracieri | i guanti di Tordek, con una coscienza da vecchio fabbro | in nanico, dentro la mente di Tordek, per frasi corte. Parlano al completamento, e poi di rado |
 
 {{note
-##### Sentinella Silenziosa (Golem di Mithral)
+##### Sentinella Silenziosa (Golem di Mithral) · GS 11
 **CA** 29, contatto 10, colto 27 (−2 taglia, +2 DES, +19 naturale) · **pf** 160 (18 DV) · *scheda in appendice*
 }}
 
@@ -2216,11 +2222,13 @@ golem (~5.000 mo di frammenti di mithral).
 
 ---
 
-## §8 — BOSS: TERROS L'ANTICO (CR 15 · «Hard Mode» voluto) — economia d'azione 3.5
+## §8 — BOSS: TERROS L'ANTICO («Hard Mode» voluto) — economia d'azione 3.5
 
 ### SCENA 8 — Terros l'Antico
 
 **In scena** — Dove: la soglia · l'Altare — Chi: Terros
+
+**Quote:** sfera di **60 m** di diametro a gravità zero, gravità normale solo sull'Altare · l'Onda sposta di **9 m**: contro una superficie Riflessi **CD 22** o **4d6** e prono, altrimenti sospesi senza danni · ricaduta sull'Altare: Riflessi **CD 15** o prono, senza danni
 
 **Scheda d'entrata — Terros l'Antico, l'Incudine del Mondo** *(statistiche: qui sotto, dopo 8b)*
 
@@ -3601,7 +3609,7 @@ di chi prepara la casa prima che l'ospite arrivi.*
 
 {{monster,frame
 ## Sentinella Silenziosa (Golem di Mithral)
-*Costrutto Enorme*
+*Costrutto Enorme* · GS 11
 ___
 **Taglia** Enorme · **Spazio** 4,5 m (3×3 quadretti) · **Portata** 4,5 m (3 quadretti)
 **Iniziativa** +2

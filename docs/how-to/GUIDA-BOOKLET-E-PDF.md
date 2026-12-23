@@ -158,6 +158,48 @@ scheda, nessun capitolo.
 
 ---
 
+## 4-bis. Tenere un pezzo fuori dalla stampa
+
+Tre blocchi restano nel sorgente e non vanno in stampa: `storico` (com'era
+prima), `consegna` (l'istruzione su quando dare il foglio al giocatore) e
+`apparato` (i metadati del repo, ADR-0070). Le forme ammesse sono due.
+
+Marche ciascuna sola sulla sua riga (davanti possono esserci spazi o il `>`
+della citazione):
+
+```markdown
+<!-- apparato -->
+La griglia sta nel file delle mappe.
+<!-- /apparato -->
+La tenda misura 13,5 m × 7,5 m.
+```
+
+Oppure nessuna delle due sola sulla riga, con il blocco dentro il testo:
+
+```markdown
+Coerente con il canone<!-- apparato --> (`state.md` §6)<!-- /apparato -->.
+```
+
+Per una riga di tabella si scrive `<!-- storico: riga -->` dentro una cella:
+esce la riga intera.
+
+La stampa (HTML, Homebrewery e Typst) si ferma con `BloccoNonChiuso`, e
+`python3 scripts/validate_booklets.py` segnala lo stesso difetto, con file e riga:
+
+| Messaggio | Rimedio |
+|---|---|
+| `«X» aperto e mai chiuso` | aggiungi `<!-- /X -->` |
+| `«/X» senza apertura` | togli la chiusura o rimetti l'apertura |
+| `«X» riaperto prima di chiudere quello di riga N` | chiudi il primo blocco |
+| `«X» aperto a riga N e chiuso in modo ambiguo` | una marca è sola sulla riga e l'altra no: di solito è del testo accanto alla chiusura, da mandare a capo |
+| `il titolo «…» non arriva in stampa` | un titolo fuori dai blocchi è stato tagliato: cerca una marca sbagliata sopra |
+
+I blocchi si annidano, ma non si incrociano (`«X» e «Y» si incrociano`): si
+chiude prima quello aperto per ultimo. Una marca citata in un codice in linea,
+fra apici inversi, non apre, non chiude e non taglia.
+
+---
+
 ## 5. Generare
 
 ```bash
@@ -189,6 +231,28 @@ python3 scripts/export_booklet_pdf.py <manifest> --pane c2 c4
 # cartella di output diversa / browser specifico
 python3 scripts/export_booklet_pdf.py <manifest> --outdir /tmp/pdf --browser /usr/bin/chromium
 ```
+
+---
+
+## 5-bis. Un titolo nuovo o un rimando che ferma l'esportazione
+
+1. Sotto il titolo di sezione scrivi `<!-- breve: … -->`, con parole che stanno
+   anche nel titolo, così chi segue un rimando lo ritrova in pagina.
+2. Se la sezione è un incontro, aggiungi `<!-- livello: EL N -->` e togli il
+   livello dal titolo.
+3. Compila con `python3 scripts/export_booklet_typst.py MANIFEST.json --all` e
+   leggi la riga «rimandi convertiti».
+4. Se esce «rimandi ambigui», il messaggio nomina il capitolo e il numero:
+   metti `<!-- rimandi: master N -->` sotto il titolo di quella sezione e
+   ricompila.
+5. Guarda l'indice e le pagine dei rimandi «senza pagina»: sono quelli che
+   puntano fuori dal volume.
+
+Nei volumi che numerano i capitoli, accanto al numero vince il nome del
+manifest quando il `breve` del file ne porta un altro (cambiano le prime due
+parole): per cambiare quel nome si tocca il `title` nel manifest.
+
+Le quattro direttive: [RIFERIMENTO-BOOKLET §3-bis](../reference/RIFERIMENTO-BOOKLET.md#3-bis-lindice-e-i-rimandi).
 
 ---
 
@@ -254,6 +318,7 @@ nella solita cartella `pdf/` con i permessi del tuo utente.
 | PDF con la pergamena bianca | nella stampa manuale manca **«Grafica di sfondo»** → attivala (lo script headless la attiva da solo) |
 | Mappe ASCII tagliate sul lato | in stampa i blocchi `pre` si riducono da soli; se resta tagliata, la mappa è troppo larga: accorcia le righe nel master |
 | Emoji delle mappe non renderizzate nel container | manca il font emoji → l'immagine include `fonts-noto-color-emoji`; se hai personalizzato il Dockerfile, rimettilo |
+| `BloccoNonChiuso: file:riga: …` | un blocco `storico`, `consegna` o `apparato` è chiuso male → §4-bis |
 | `git status` mostra i PDF | non dovrebbe: `*.pdf` è gitignored. Se compaiono, hai un `.gitignore` modificato |
 | `⚠ non è PDF/UA-1` dopo `export_booklet_typst` | il volume c'è, ma un lettore di schermo lo legge peggio (ADR-0129). Il motivo è nella riga dopo: `missing alt text` = un'immagine del master con `![](…)` senza testo fra le parentesi quadre, da scrivere; un altro motivo va riportato come difetto del tema |
 
