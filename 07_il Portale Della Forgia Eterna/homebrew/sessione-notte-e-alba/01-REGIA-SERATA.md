@@ -316,14 +316,15 @@ nello stesso round o se il gruppo si ritira.
 passa alla regia veloce, `DEF-4` Appendice C.3, tre scambi. Le ferite si
 registrano lo stesso.
 
-**Gli scontri senza griglia.** Zog'tar sulla breccia (Scena 10) si gioca su un
-camminamento che nessuna mappa disegna: traccia una striscia larga un
-quadretto e lunga dodici, con il bordo e la caduta di 4,5 m. È il tratto est:
-dal muro sud, sul ciglio del gradone, chi cade fuori arriva sulla spianata,
-24,5 m più in basso. Il duello sulla spianata, se il tavolo ha sabotato gli
-arieti, non usa M7-B: basta un campo aperto, con le mura 24,5 m più in alto e
+**Gli scontri senza griglia.** Zog'tar sulla breccia (Scena 10) si gioca sul
+tratto est del camminamento: usa il lato est di M7-B, oppure traccia una
+striscia larga due quadretti e lunga dodici, con il bordo e la caduta di
+10,5 m (3d6). Le macerie della breccia stringono il passo, e Zog'tar si
+stringe. Dal muro sud, invece, che sta sul ciglio del gradone, chi cade fuori
+arriva sulla spianata, 30,5 m più in basso (10d6). Il duello sulla spianata, se il tavolo ha sabotato gli
+arieti, non usa M7-B: basta un campo aperto, con le mura 30,5 m più in alto e
 la rampa della porta che sale a nord. Il cortile del duello è a +100 m: dal
-camminamento sud si vedono la spianata, 20 m sotto, e la piana, 100 m sotto.
+camminamento sud si vedono la spianata, 30,5 m sotto, e la piana, circa 110 m sotto.
 
 ---
 

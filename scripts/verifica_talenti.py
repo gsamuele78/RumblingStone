@@ -19,6 +19,12 @@ Scopo
   si conosce: per questo le violazioni di livello d'incantatore o di classe
   vanno lette con la scheda accanto.
 
+  I gradi di abilità e i prerequisiti `PRECLASS` e `PREDEITY` vengono dal
+  `.pcg` che la scheda cita in testa (se cita l'export `.htm`, si legge il
+  `.pcg` con lo stesso nome). L'export vale solo se i suoi livelli di classe
+  sono quelli della scheda. Gradi e divinità si prendono per buoni dal `.pcg`
+  di quella build; il nome del personaggio non è confrontato.
+
 Uso
   python3 scripts/verifica_talenti.py                       # tutto il Bestiario
   python3 scripts/verifica_talenti.py Bestiario/png/x.md    # una scheda o una cartella
@@ -219,7 +225,185 @@ def leggi_testo(t: str, p: Path) -> "dict | None":
             "senza_regole": senza_regole, "ignoti": ignoti, "classi_ignote": ignote,
             "piu_schede": len(L.BLOCCO.findall(s.testo)) > 1,
             "fonte_ufficiale": bool(re.search(r"^# .*\[TRANSCRIBED — (?!PCGen)", s.testo, re.M)),
-            "fisici": fatti_fisici(s)}
+            "fisici": fatti_fisici(s),
+            "pcgen": leggi_pcgen(s.testo)}
+
+
+#: l'export PCGen che la scheda cita in testa (`Bestiario/pregen-pcgen/…/x.htm` o `.pcg`)
+_CITA_PCGEN = re.compile(r"`(Bestiario/pregen-pcgen/[^`]+?\.(?:pcg|htm))`")
+
+
+def leggi_pcgen(testo: str) -> "dict | None":
+    """I fatti del `.pcg` che la scheda cita, nel repo: gradi di abilità (solo i positivi) e divinità.
+
+    Sola lettura. Se la scheda non cita un export, o l'export non è nel repo, restituisce None:
+    allora i gradi e i prerequisiti PCGen restano non verificabili, senza numeri inventati.
+    """
+    m = _CITA_PCGEN.search(testo)
+    if not m:
+        return None
+    pcg = ROOT / (m.group(1).rsplit(".", 1)[0] + ".pcg")
+    if not pcg.is_file():
+        return None
+    righe = pcg.read_text(encoding="utf-8", errors="replace").splitlines()
+    divinita = None
+    razza = None
+    regione = None
+    classi: dict[str, int] = {}
+    for riga in righe:
+        if riga.startswith("DEITY:") and divinita is None:
+            divinita = riga[len("DEITY:"):].split("|", 1)[0].strip()
+        # R-322 lotto 6: la razza e la regione del personaggio (PREMULT di PRERACE e PREREGION)
+        if riga.startswith("RACE:") and razza is None:
+            razza = riga[len("RACE:"):].split("|", 1)[0].strip()
+        if riga.startswith("REGION:") and regione is None:
+            regione = riga[len("REGION:"):].split("|", 1)[0].strip()
+        c = re.match(r"CLASS:([^|]+)\|(?:.*\|)?LEVEL:(\d+)", riga)
+        if c:
+            classi[c.group(1).strip().lower()] = int(c.group(2))
+    return {"gradi": gradi_pcgen(righe), "divinita": divinita, "razza": razza, "regione": regione,
+            "classi": classi}
+
+
+def gradi_pcgen(righe: "list[str]") -> "dict[str, float]":
+    """I gradi positivi per abilità; righe ripetute si sommano, `PRERANKS:` non è un grado."""
+    gradi: dict[str, float] = {}
+    for riga in righe:
+        if riga.startswith("SKILL:"):
+            nome = riga[len("SKILL:"):].split("|", 1)[0].strip().lower()
+            ranghi = sum(float(x) for x in re.findall(r"(?<![A-Z])RANKS:([\d.]+)", riga))
+            if ranghi > 0:
+                gradi[nome] = gradi.get(nome, 0) + ranghi
+    return gradi
+
+
+def pcgen_della_scheda(pcgen: "dict | None", livelli: "dict[str, int]") -> "dict | None":
+    """L'export vale solo se i suoi livelli di classe sono quelli della scheda: se no è un'altra build."""
+    if not pcgen or not pcgen.get("classi"):
+        return None
+    # R-322 revisione: le classi coincidono nei due versi: una classe in più da una parte è un'altra build
+    for c in set(pcgen["classi"]) | {k for k, v in livelli.items() if v}:
+        if livelli.get(c, 0) != pcgen["classi"].get(c, 0):
+            return None
+    return pcgen
+
+
+def giudica_gradi(atteso: dict, pcgen: "dict | None") -> bool:
+    """True solo se l'export dà per ogni abilità richiesta almeno un grado positivo.
+
+    Conservativo: un'abilità senza gradi nell'export non è una violazione, resta non verificabile.
+    """
+    if not pcgen or not isinstance(atteso, dict):
+        return False
+    return all(pcgen["gradi"].get(str(k).lower(), 0) >= float(v) for k, v in atteso.items())
+
+
+def giudica_pcgen(prerequisito: str, pcgen: dict, livelli: "dict[str, int]") -> "tuple[bool, str] | None":
+    """(soddisfatto, che cosa ha la scheda) di PRECLASS e PREDEITY del .pcg, o None se non si sa leggere."""
+    t = prerequisito.strip()
+    m = re.fullmatch(r"PRECLASS:1,(.+)", t)
+    if m:
+        ammessi = [x.split("=") for x in m.group(1).split(",")]
+        if not all(len(x) == 2 and x[1].isdigit() and re.fullmatch(r"[A-Za-z][A-Za-z ]*", x[0])
+                   for x in ammessi):
+            return None                              # jolly («Classe%»), SPELLCASTER(.Arcane): non si leggono
+        ha = {c.lower(): livelli.get(c.lower(), 0) for c, _ in ammessi}
+        ok = any(ha[c.lower()] >= int(n) for c, n in ammessi)
+        return ok, "livelli " + ", ".join(f"{c} {v}" for c, v in ha.items())
+    m = re.fullmatch(r"PREDEITY:1,(.+)", t)
+    if m:
+        ha = _dato(pcgen.get("divinita")) if pcgen else None
+        if ha is None:
+            return None
+        ammesse = {_norma(x) for x in m.group(1).split(",")}
+        return _norma(ha) in ammesse, "divinità " + ha
+    if t.startswith("PREMULT:"):
+        esito = _premult(t, pcgen)
+        if esito is None:
+            return None
+        return esito, f"razza {pcgen.get('razza')}, regione {pcgen.get('regione')}"
+    return None
+
+
+def _spezza_di_primo_livello(testo: str) -> "list[str] | None":
+    """Le voci separate da virgole fuori dalle parentesi quadre; None se le parentesi non tornano."""
+    voci, cur, prof = [], "", 0
+    for ch in testo:
+        if ch == "[":
+            prof += 1
+        elif ch == "]":
+            prof -= 1
+            if prof < 0:
+                return None
+        if ch == "," and prof == 0:
+            voci.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    if prof != 0:
+        return None
+    voci.append(cur)
+    return voci
+
+
+def _premult(termine: str, pcgen: "dict | None") -> "bool | None":
+    """PCGen PREMULT:N,[voce],[voce]…: vero se almeno N voci sono vere. None se una voce non si legge.
+
+    Voci lette: PRERACE:1,razza, PREREGION:regione e PREMULT annidati (SRD di PCGen, Strong Soul di PGF).
+    Il resto (PREABILITY, !negazioni) non si legge: resta non verificabile, senza inventare."""
+    if not pcgen:
+        return None
+    t = termine.strip()
+    if t.startswith("[") and t.endswith("]"):
+        return _premult_voce(t[1:-1], pcgen)
+    m = re.fullmatch(r"PREMULT:(\d+),(.+)", t)
+    if not m:
+        return None
+    voci = _spezza_di_primo_livello(m.group(2))
+    if not voci:
+        return None
+    esiti = [_premult_voce(v.strip(), pcgen) for v in voci]
+    if any(e is None for e in esiti):
+        return None
+    return sum(1 for e in esiti if e) >= int(m.group(1))
+
+
+def _dato(x: "str | None") -> "str | None":
+    """Un dato del .pcg, o None se è assente («None» o vuoto)."""
+    if x is None or not x.strip() or x.strip().lower() == "none":
+        return None
+    return x.strip()
+
+
+def _norma(nome: str) -> str:
+    """Un nome per il confronto: minuscole, senza l'articolo iniziale («The North» è «North»)."""
+    n = nome.strip().lower()
+    return n[4:] if n.startswith("the ") else n
+
+
+def _premult_voce(voce: str, pcgen: dict) -> "bool | None":
+    v = voce.strip()
+    if v.startswith("[") and v.endswith("]"):
+        return _premult_voce(v[1:-1], pcgen)
+    if v.startswith("PREMULT:"):
+        return _premult(v, pcgen)
+    m = re.fullmatch(r"PRERACE:1,(.+)", v)
+    if m:
+        nomi = [x.strip() for x in m.group(1).split(",")]
+        if any("%" in x or "(" in x for x in nomi):
+            return None                              # jolly e sottotipi nella richiesta: non si leggono
+        razza = _dato(pcgen.get("razza"))
+        if razza is None:
+            return None
+        base = re.sub(r"\s*\(.*\)\s*$", "", razza)   # «Dwarf (Shield)» è un Dwarf
+        return any(_norma(n) in {_norma(razza), _norma(base)} for n in nomi)
+    m = re.fullmatch(r"PREREGION:(.+)", v)
+    if m:
+        regione = _dato(pcgen.get("regione"))
+        if regione is None or "%" in m.group(1):
+            return None
+        return _norma(regione) == _norma(m.group(1))
+    return None
 
 
 # --- i prerequisiti «fisici»: movimento, taglia, tipo, attacchi naturali (ADR-0124 §9) ---
@@ -414,8 +598,12 @@ def verifica(f: dict) -> "tuple[list[dict], list[dict]]":
         # fatto solo di classi nessuna regola lo dà
         if r.get("bonus") and (f["dv"] or 0) > sum((f["livelli"] or {}).values()):
             continue
+        pcgen = pcgen_della_scheda(f.get("pcgen"), f["livelli"])
         for v in T.violazioni(sis, en, st):
             if v["regola"] == "bab" and f["bab"] is None:
+                continue
+            # i gradi e i prerequisiti PCGen si leggono dal .pcg che la scheda cita (R-322)
+            if v["regola"] == "gradi" and giudica_gradi(v["atteso"], pcgen):
                 continue
             voce = {"file": f["file"], "riga": f["riga"], "talento": en,
                     "talento_it": T.italiano(sis, en), **v, "fonte": r["fonte"]}
@@ -429,6 +617,14 @@ def verifica(f: dict) -> "tuple[list[dict], list[dict]]":
                 # PCGen e la tabella del manuale non danno gli stessi prerequisiti (ADR-0124 §6)
                 nv.append({**voce, "nota": "le due fonti del manuale divergono su questo talento: rileggere sul libro"})
                 continue
+            if v["regola"] == "altro" and pcgen and f.get("livelli") and not senza_classe:
+                esito = giudica_pcgen(str(v["atteso"]), pcgen, f["livelli"])
+                if esito is not None:
+                    if esito[0]:
+                        continue
+                    viol.append({**voce, "regola": "pcgen", "ha": esito[1],
+                                 "testo": f"{v['atteso']} (ha: {esito[1]})"})
+                    continue
             if v["regola"] == "altro" and f.get("fisici"):
                 esito = giudica_altro(str(v["atteso"]), f["fisici"])
                 if esito is not None:

@@ -456,6 +456,10 @@ del repo (ADR-0106):
 - in stampa la voce di legenda è intera, parentesi comprese («copertura +4
   CA, terreno difficile»), e i simboli locali prendono il nome dalla legenda
   del master.
+- un simbolo universale può avere un nome suo su una mappa: `@nome 🔳 ; …`
+  nella griglia e `nomi_in_legenda` nel contratto JSON. Il disegno resta lo
+  stesso. Il nome vale in tutti e tre i temi, a schermo e in stampa, e anche
+  per il terreno base; non può contenere «;», «·» né andare a capo.
 
 Pergamena e texture restano per lo schermo e per i VTT.
 
