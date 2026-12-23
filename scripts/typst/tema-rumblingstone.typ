@@ -527,7 +527,7 @@
 #let nastro-lunga(titolo: "") = context {
   let pag = counter(page).get().first()
   let destra = calc.odd(pag)
-  if here().page() == 1 { return align(center)[#text(size: 9pt, fill: seppia)[#text(size: 7pt)[⬦]~#pag~#text(size: 7pt)[⬦]]] }
+  if here().page() == 1 { return }
   let d = _lunga-dati()
   let modo = VARIANTE.fregio
   // col piè: a sinistra il nome del booklet, a destra il capitolo
@@ -1496,7 +1496,10 @@
     // il nastro in basso sta 10 pt più su del numero centrato di prima: validate_corredo
     // esige 30 pt dal bordo del foglio, e il badge con il suo respiro ne lasciava 29
     footer-descent: if con-fregio and lungo { 18% } else { 30% },
+    // La prima pagina (copertina o frontespizio, sempre una destra) non ha
+    // piè né numero (R-348, eccezione di ADR-0197).
     footer: if con-fregio and lungo { nastro-lunga(titolo: titolo) } else { context {
+      if here().page() == 1 { return }
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
     } },
@@ -1586,31 +1589,42 @@
     return
   }
 
-  // Frontespizio
-  align(center)[
-    #v(if copertina == none { 3.2cm } else { 1.4cm })
-    #text(font: TITOLI, size: 11pt, fill: seppia, tracking: 3pt)[#brand]
-    #v(0.6cm)
-    #line(length: 45%, stroke: 0.6pt + seppia)
-    #v(0.5cm)
-    #text(font: TITOLI, size: 27pt, weight: 600, fill: rosso)[#titolo]
-    #v(0.25cm)
-    #text(size: 11.5pt, style: "italic", fill: seppia)[#sottotitolo]
-    #v(0.5cm)
-    #line(length: 45%, stroke: 0.6pt + seppia)
-    #if copertina != none [
-      #v(0.7cm)
-      #block(clip: true, radius: 2pt, stroke: 0.7pt + seppia,
-        image(copertina, width: 11cm, alt: titolo))
-    ]
-    #v(0.8cm)
-    #text(font: TITOLI, size: 8.5pt, fill: seppia, tracking: 1.5pt)[#banner]
-    #if meta != "" [
+  // Frontespizio. È una pagina sola (R-348): una copertina alta si
+  // rimpicciolisce, o striscione e riga di dati passano sul verso.
+  let testata = {
+    v(if copertina == none { 3.2cm } else { 1.4cm })
+    text(font: TITOLI, size: 11pt, fill: seppia, tracking: 3pt)[#brand]
+    v(0.6cm)
+    line(length: 45%, stroke: 0.6pt + seppia)
+    v(0.5cm)
+    text(font: TITOLI, size: 27pt, weight: 600, fill: rosso)[#titolo]
+    v(0.25cm)
+    text(size: 11.5pt, style: "italic", fill: seppia)[#sottotitolo]
+    v(0.5cm)
+    line(length: 45%, stroke: 0.6pt + seppia)
+  }
+  let coda = {
+    v(0.8cm)
+    text(font: TITOLI, size: 8.5pt, fill: seppia, tracking: 1.5pt)[#banner]
+    if meta != "" [
       #v(0.35cm)
       #text(size: 8.5pt, style: "italic", fill: seppia)[#meta]
     ]
-    #v(1.2cm)
-    #text(fill: seppia, size: 15pt)[❦]
+  }
+  align(center)[
+    #testata
+    #if copertina != none [
+      #v(0.7cm)
+      #layout(spazio => {
+        let larga = image(copertina, width: 11cm, alt: titolo)
+        let intorno = measure(block(width: spazio.width, testata + coda)).height
+        // 1,5 cm: lo stacco sopra l'immagine più gli spazi fra i blocchi
+        let libera = spazio.height - intorno - 1.5cm
+        block(clip: true, radius: 2pt, stroke: 0.7pt + seppia,
+          if measure(larga).height <= libera { larga } else { image(copertina, height: libera, alt: titolo) })
+      })
+    ]
+    #coda
   ]
   pagebreak()
 

@@ -52,10 +52,17 @@ class TestTesto(unittest.TestCase):
         self.assertEqual(self.a("il suo esito ❌ della tabella"),
                          "il suo esito di fallimento della tabella")
 
-    def test_tabella_con_inerte_dice_attivo(self):
-        md = "| C | Su Terros |\n|---|---|\n| a | ✅ +2 |\n| b | ❌ **inerte** |"
-        self.assertIn("| a | **Attivo:** +2 |", self.a(md))
-        self.assertIn("| b | **inerte** |", self.a(md))
+    def test_con_inerte_la_spunta_sparisce_senza_parole_aggiunte(self):
+        md = "| C | Su Terros |\n|---|---|\n| a | ✅ +2 |\n| b | ❌ **inerte** |\n| c | ✅ |"
+        fuori = self.a(md)
+        self.assertIn("| a | +2 |", fuori)
+        self.assertIn("| b | **inerte** |", fuori)
+        self.assertIn("| c | ✅ |", fuori)  # di solo simbolo: il dato resta
+        self.assertNotIn("Attivo", fuori)
+
+    def test_il_fiorellino_non_e_in_elenco(self):
+        self.assertEqual(self.a("fine ❦ qui"), "fine qui")
+        self.assertEqual(ms.icone_fuori_elenco_in("a ❦"), ["❦"])
 
 
 class TestStacco(unittest.TestCase):

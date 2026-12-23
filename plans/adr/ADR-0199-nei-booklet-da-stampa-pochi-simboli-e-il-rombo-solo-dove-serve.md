@@ -37,15 +37,30 @@ riquadro o l'etichetta.
    decorative che non sono simboli di mappa.
 4. **Dove il simbolo è il dato resta**: una cella di soli simboli, una spunta a
    fine voce, una sigla che il testo nomina («i momenti marcati 🌙»). Dove
-   toglierlo perderebbe l'esito entra una parola («Attivo:» accanto a «inerte»,
-   «esito di fallimento»).
+   toglierlo lascerebbe la frase senza senso entra una parola («esito di
+   fallimento»). Nelle tabelle con «inerte» la spunta si toglie e basta, senza
+   parole al suo posto: l'esito si capisce dal confronto.
 5. **Il separatore** è il rombo con due punti, solo negli stacchi senza un
    titolo dopo. Se segue un titolo, o il capitolo finisce, resta lo spazio.
 6. **L'elenco consentito** sta in `scripts/typst/simboli.json`, letto dal tema,
    dall'esportatore e da `misura_stampa.py`, che ha tre tetti a zero:
    `simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`.
 
+7. **La prima pagina** (copertina o frontespizio, sempre una destra) non ha
+   piè né numero, in ogni booklet, compresi quelli senza frontespizio. Il
+   frontespizio sta in una pagina: una copertina alta si rimpicciolisce.
+8. **Nessun fiorellino** (❦, ❧, ☙), nemmeno sul frontespizio. `misura_stampa.py`
+   ha due tetti a zero in più: `pie_in_prima_pagina` e `fiorellini`.
+
 I master non cambiano: la regola sta in `export_booklet_typst.py` e nel tema.
+
+## Le tre correzioni di Jfs sul booklet composto (2026-12-23)
+
+Vista la stampa di Terros, Jfs ha chiesto tre cose: via «Attivo:» senza
+rimettere la spunta, via il fiorellino di pagina 1, nessun piè sulla pagina
+iniziale. Sono i punti 4, 7 e 8. Togliendo il fiorellino si è visto che nel
+booklet del DM del Drappo e nel fascicolo delle schede il frontespizio passava
+sulla pagina 2: ora stanno in una, e i due volumi hanno una pagina in meno.
 
 ## Alternative
 

@@ -25,6 +25,8 @@ quello che un controllo di prestampa misura, più le schede delle creature:
 | `schede_spezzate` | riquadri di creatura che cominciano su una pagina e finiscono su un'altra | 0 |
 | `simboli_nei_titoli` | segnalibri e righe in Cinzel con un pittogramma (R-348; l'elenco è `typst/simboli.json`) | 0 |
 | `icone_fuori_elenco` | pittogrammi rimasti nel testo del PDF che non sono di mappa né di testo; escluse le righe di griglie e legende SVG | 0 |
+| `pie_in_prima_pagina` | piè o numero sulla prima pagina (copertina, frontespizio), che non li porta (R-348) | 0 |
+| `fiorellini` | ❦ ❧ ☙ nel testo del PDF e nel sorgente typst composto (R-348) | 0 |
 | `spunte_nel_testo` | spunte, croci e sigle davanti a testo, nel sorgente typst composto (sul PDF sono disegni e non si leggono) | 0 |
 | `rimandi_sbagliati` | «scheda a pagina N» senza la creatura a pagina N, «continua a pagina N» senza «(segue)» a pagina N, «continua nella colonna accanto» senza «(segue)» sulla stessa pagina | 0 |
 | `pagine_con_immagine` | quota di pagine con un'immagine raster di almeno un quarto di pagina | da registrare |
@@ -87,7 +89,8 @@ REGISTRO = ROOT / "docs" / "audit" / "stampa-booklet.json"
 CON_TETTO = ("testi_sotto_minimo", "fuori_margine", "immagini_sotto_300dpi",
              "schede_spezzate", "font_non_incorporati", "rimandi_sbagliati",
              "immagini_tagliate", "difetti_ordine", "pagine_senza_pie",
-             "simboli_nei_titoli", "spunte_nel_testo", "icone_fuori_elenco")
+             "simboli_nei_titoli", "spunte_nel_testo", "icone_fuori_elenco",
+             "pie_in_prima_pagina", "fiorellini")
 REGISTRATE = ("pagine", "corpo_mediano_pt", "corpo_minimo_pt", "schede", "pagine_con_immagine",
               "pagine_con_immagine_decimo", "parole", "quota_parole_ripetute")
 #: Le misure in prova (canale testing, ADR-0099): nate dal giro di lettura del
@@ -282,6 +285,7 @@ ORO_PIE = (184, 146, 74)
 def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int]:
     """Le pagine dalla 2 in poi senza il piè di pagina del tema (ADR-0197).
 
+    La prima è l'eccezione: non deve averlo (`pie_in_prima_pagina`).
     Restano fuori per scelta l'A5, che non ha il fregio, e i booklet fatti solo
     di schede o di carte, che hanno un modello loro."""
     capitoli = manifest.get("chapters", [])
@@ -297,6 +301,29 @@ def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int
                     for d in pagina.get_drawings()):
                 senza.append(n)
     return senza
+
+
+def pie_in_prima_pagina(doc) -> list[str]:
+    """Il piè o il numero rimasti sulla prima pagina (copertina, frontespizio):
+    il filo d'oro della bandella, o una riga in basso che è solo il numero 1."""
+    pagina = doc[0]
+    trovati = ["filo d'oro" for d in pagina.get_drawings()
+               if d.get("color") and tuple(round(c * 255) for c in d["color"]) == ORO_PIE
+               and d["rect"].y0 > pagina.rect.height - 70 and d["rect"].width > 200]
+    for blocco in pagina.get_text("dict")["blocks"]:
+        for riga in blocco.get("lines", []):
+            testo = "".join(s["text"] for s in riga["spans"]).strip()
+            if riga["bbox"][1] > pagina.rect.height - 60 and re.fullmatch(r"[\s⬦◇\-–—·]*1[\s⬦◇\-–—·]*", testo):
+                trovati.append(testo)
+    return trovati
+
+
+#: I fiorellini (❦ ❧ ☙): il DM li ha tolti dai booklet (R-348).
+FIORELLINI = re.compile("[\u2766\u2767\u2619]")
+
+
+def fiorellini_nel_testo(testo: str) -> int:
+    return len(FIORELLINI.findall(testo))
 
 
 def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
@@ -377,6 +404,8 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
     return {
         "simboli_nei_titoli": len(in_titoli),
         "icone_fuori_elenco": len(estranee),
+        "pie_in_prima_pagina": len(pie_in_prima_pagina(doc)),
+        "fiorellini": sum(fiorellini_nel_testo(p.get_text()) for p in doc),
         "pagine": len(doc),
         "font_non_incorporati": sorted(font_mancanti),
         "corpo_mediano_pt": statistics.median(corpi.elements()) if corpi else None,
@@ -704,7 +733,9 @@ def main(argv: list[str] | None = None) -> int:
         mp = mp.resolve()
         pdf, schede, formato = compila_misurabile(mp)
         v = misura_pdf(pdf, schede, formato)
-        spunte = spunte_nel_sorgente(pdf.with_suffix(".typ").read_text(encoding="utf-8"))
+        composto = pdf.with_suffix(".typ").read_text(encoding="utf-8")
+        spunte = spunte_nel_sorgente(composto)
+        v["fiorellini"] += fiorellini_nel_testo(composto)
         v["spunte_nel_testo"], v["dettaglio"]["spunte_nel_testo"] = len(spunte), spunte[:30]
         v["difetti_ordine"], v["dettaglio"]["ordine"] = difetti_ordine(mp, pdf)
         senza = pagine_senza_pie(json.loads(mp.read_text(encoding="utf-8")), pdf, formato)

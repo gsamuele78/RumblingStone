@@ -1250,33 +1250,10 @@ def _titoli_della_tabella(out: list[str], righe: list[str], dopo: int) -> list[s
     return titoli
 
 
-def _tabelle_con_opposto(righe: list[str]) -> None:
-    """In una colonna che dice «❌ **inerte**», la spunta da sola non dice l'esito:
-    al suo posto va la parola contraria («Attivo»)."""
-    inizio = 0
-    while inizio < len(righe):
-        if not righe[inizio].lstrip().startswith("|"):
-            inizio += 1
-            continue
-        fine = inizio
-        while fine < len(righe) and righe[fine].lstrip().startswith("|"):
-            fine += 1
-        celle = [_PALO.split(r) for r in righe[inizio:fine]]
-        for parola, contraria in SIMBOLI["opposto_di"].items():
-            no = re.compile(rf"\s*❌\uFE0F?\s*\*\*{parola}\b")
-            for colonna in {j for r in celle for j, c in enumerate(r) if no.match(c)}:
-                for r in celle:
-                    if colonna < len(r):
-                        r[colonna] = re.sub(r"^(\s*)(?:✅\uFE0F?\s*)+(?=[^\s|])", rf"\1**{contraria}:** ", r[colonna])
-        righe[inizio:fine] = ["|".join(r) for r in celle]
-        inizio = fine
-
-
 def alleggerisci(md: str) -> str:
     """Il markdown con le regole dei simboli applicate; i blocchi di codice restano intatti."""
     citate = sigle_citate(md)
     righe = md.split("\n")
-    _tabelle_con_opposto(righe)
     recinto = False
     for n, r in enumerate(righe):
         if r.lstrip().startswith("```"):

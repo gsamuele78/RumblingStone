@@ -18,8 +18,7 @@
   "spunte": "✅❌",
   "sigle": "🛡⚒🔮🌙🐾⏳",
   "mappa": "🌱✝❓",
-  "testo": "✓✗✦★☐❦⬦",
+  "testo": "✓✗✦★☐⬦",
   "caratteri_di_mappa": ["Inconsolata", "NewCMMath"],
-  "opposto_di": {"inerte": "Attivo"},
   "esito_in_parole": {"✅": "di riuscita", "❌": "di fallimento"}
 }
