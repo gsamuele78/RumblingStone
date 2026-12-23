@@ -19,6 +19,8 @@ Sulle stampe di ADR-0189 Jfs ha trovato il numero di pagina poco visibile, il ti
 6. `misura_stampa.py --check` esige il piè (`pagine_senza_pie`, tetto 0, fuori l'A5 e i booklet di sole schede o carte): un booklet nuovo che esce senza fallisce in CI.
 7. `misura_stampa.py` non conta come fuori margine il numero nella targa: solo cifre, nell'angolo basso esterno, fra 5 mm e la larghezza della targa.
 
+**Eccezione (2026-12-23, [ADR-0199](ADR-0199-nei-booklet-da-stampa-pochi-simboli-e-il-rombo-solo-dove-serve.md), R-348).** La prima pagina (copertina o frontespizio) non ha né piè né numero. `pagine_senza_pie` guarda dalla pagina 2; `pie_in_prima_pagina` (tetto 0) esige che la prima resti pulita.
+
 ## Le conseguenze
 
 Il nome del capitolo non compare più sulle pagine sinistre, dove c'è il nome del booklet. In bianco e nero le tinte non si distinguono: il capitolo si riconosce dal numero e dal titolo. Nei capitoli VIII e IX del volume dell'arco 07 le tinte sono le più vicine fra loro (ΔE00 7,8). La tinta grigia e quella rossa spostata cambiano l'ordine rispetto a quello visto nelle prime stampe.

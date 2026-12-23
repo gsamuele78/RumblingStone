@@ -349,6 +349,7 @@ nella solita cartella `pdf/` con i permessi del tuo utente.
 | Domanda | Documento |
 |---|---|
 | Cosa fa ogni script, con quali parametri | [`scripts/README-automation.md`](../../scripts/README-automation.md) |
+| Le scelte di stampa (indice, piè, simboli, tabelle) e chi le controlla | [`docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`](../reference/RIFERIMENTO-STANDARD-DI-STAMPA.md) |
 | Perché i booklet sono fatti così (struttura, anti-spoiler, PDF) | [ADR-0013](../../plans/adr/ADR-0013-standard-generazione-booklet-sessioni.md) |
 | Perché ogni scena ha la sua regia e le stanze si descrivono così | [ADR-0014](../../plans/adr/ADR-0014-regia-sensoriale-obbligatoria.md) |
 | Editor Homebrewery in locale (nativo o Docker) | [`scripts/homebrew-local/README.md`](../../scripts/homebrew-local/README.md) |

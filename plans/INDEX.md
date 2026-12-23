@@ -97,6 +97,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(2026-12-23, R-348, ADR-0199: simboli e separatore dei booklet con cinque tetti a zero, e lo standard di stampa in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`; manca la rilettura di Jfs del booklet di Terros. Senza misura: stacco sul PDF, pagine d'indice fuori ARC-07, fronte-retro, MS-0576)_
 - ⬜ _(2026-12-23, R-353, regola 3.5 sulle scale nella skill SRD: resta il Visto al merge; la tabella del terreno dello stesso file è senza fonte scritta, MS-0570)_
 - ⬜ _(2026-12-23, R-340: tattiche di M7-D, M7-E e M7-F compilate con le scelte di Jfs del 22-23/12; restano le marche INFERRED di MS-0574 e la lettura di Jfs che tiene aperto il nodo)_
 - ⬜ _(2026-12-22, R-338, mura di Hammerfist nel 372 a 10,5 m e quote a colpo d'occhio: master, mappa M7-B, booklet e simulazione aggiornati; restano le domande per il DM di MS-0569)_
