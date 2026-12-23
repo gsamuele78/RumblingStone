@@ -199,13 +199,20 @@
   })
 }
 
-// La riga che introduce un elenco («Portate:») non resta sola a fondo colonna:
-// `sticky` la tiene col primo punto. Spazi e rientro restano quelli di un paragrafo.
-#let attacco(corpo, stretto: false, rientro: false) = context {
+// La riga che introduce un elenco o una tabella non resta sola a fondo colonna:
+// `sticky` la tiene col primo punto o con la testata. Spazi e rientro restano
+// quelli di un paragrafo; sotto, la tabella tiene il suo spazio.
+#let attacco(corpo, stretto: false, rientro: false, tabella: false) = context {
   set par(first-line-indent: (amount: par.first-line-indent.amount, all: true)) if rientro
   block(sticky: true, width: 100%, above: par.spacing,
-        below: if stretto { par.leading } else { par.spacing }, par(corpo))
+        below: if tabella { auto } else if stretto { par.leading } else { par.spacing }, par(corpo))
 }
+// La voce che apre un sotto-elenco resta col primo punto di quello. `sopra` e
+// `sotto`: attaccata (nessuna riga bianca nel sorgente), come in un elenco stretto.
+#let voce-che-apre(corpo, sopra: false, sotto: false) = context block(
+  sticky: true, width: 100%,
+  above: if sopra { par.leading } else { par.spacing },
+  below: if sotto { par.leading } else { par.spacing }, corpo)
 // non «weak»: si somma allo spazio del titolo, sennò il titolo si incolla al testo
 #let stacco() = v(1.1em)
 
@@ -886,7 +893,9 @@
 // `sezione`: il titolo della sezione in cui la tabella è citata. Un float sale
 // in cima alla pagina e può finire sopra il suo titolo, o nella pagina dopo;
 // scavalcando porta con sé una riga che dice a quale sezione appartiene.
-#let tabella(n, pagina: false, larga: auto, sezione: none, ..celle) = {
+// `presenta`: la riga che nel master precede la tabella. Sta con lei: in colonna
+// attaccata alla testata (`attacco`), e dentro il float quando la tabella scavalca.
+#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, rientro: false, ..celle) = {
   let griglia = table(
     columns: n,
     stroke: none,
@@ -898,7 +907,10 @@
     table.header(repeat: true, ..celle.pos().slice(0, n)),
     ..celle.pos().slice(n),
   )
-  let corpo = block(breakable: true, griglia)
+  let corpo = {
+    if presenta != none { attacco(presenta, tabella: true, rientro: rientro) }
+    block(breakable: true, griglia)
+  }
   // `clearance` 18pt, non 10: con 10 la riga della `sezione` di un float in
   // fondo alla pagina finiva sulla stessa linea della didascalia di un
   // ritratto nella colonna sopra, 7 pt dentro lo spazio riservato (booklet
@@ -918,6 +930,7 @@
       #text(font: TITOLI, size: 7.5pt, fill: seppia, tracking: 0.3pt)[#upper(sezione)]
       #v(-4pt)
     ]
+    #if presenta != none { par(first-line-indent: 0pt, presenta) }
     #griglia
   ]
   let scavalca = place(dove, float: true, scope: "parent", clearance: 18pt, block(width: 100%, dentro))

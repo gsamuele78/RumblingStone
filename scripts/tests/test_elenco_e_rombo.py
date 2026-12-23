@@ -1,4 +1,5 @@
-"""R-348: la riga che introduce un elenco e il rombo di stacco non restano soli in colonna.
+"""R-348: la riga che introduce un elenco o una tabella, la voce che introduce un sotto-elenco
+e il rombo di stacco non restano soli in colonna.
 
 Si compila davvero una pagina a due colonne e si sposta il punto di rottura un
 poco alla volta: a ogni passo si guarda dove sono finite le cose nel PDF.
@@ -36,6 +37,35 @@ class TestConversione(unittest.TestCase):
         self.assertIn("#attacco(rientro: true)[", ex.md_to_typ("Prima.\n\nPorta:\n\n- uno"))
         self.assertIn("#attacco[", ex.md_to_typ("## T\n\nPorta:\n\n- uno"))
 
+    TABELLA = "| Clausola | Su Terros |\n|---|---|\n| paura | inerte |\n| colpi | inerte |"
+
+    def test_la_riga_che_apre_una_tabella(self):
+        for riga in ("La Trinità, clausola per clausola.", "**La Trinità, clausola per clausola.**",
+                     "Le due tariffe:", "**Le due tariffe**:"):
+            for stacco in ("\n\n", "\n", "\n\n<!-- tabella: colonna -->\n"):
+                self.assertRegex(ex.md_to_typ(riga + stacco + self.TABELLA),
+                                 r"(?m)^#tabella\(2,.* presenta: \[", riga)
+
+    def test_non_ogni_riga_prima_di_una_tabella(self):
+        for md in ("Un capoverso lungo " * 10 + "finisce qui.\n\n" + self.TABELLA,
+                   "Senza punto\n\n" + self.TABELLA,
+                   "Qui.\n\n<!-- nuova-pagina -->\n\n" + self.TABELLA):
+            self.assertNotIn("presenta:", ex.md_to_typ(md), md)
+
+    def test_la_voce_che_apre_un_sotto_elenco(self):
+        md = "- prima\n- apre:\n  - sotto\n- dopo"
+        typ = ex.md_to_typ(md)
+        self.assertIn("#voce-che-apre(sopra: true, sotto: true)[- apre:]", typ)
+        self.assertEqual(typ.count("#voce-che-apre"), 1)
+        self.assertIn("[3. apre:]", ex.md_to_typ("1. a\n2. b\n3. apre:\n   - sotto"))
+        self.assertNotIn("#voce-che-apre", ex.md_to_typ("- a\n- b\n\n  seguito\n- c"))
+
+    def test_la_pagina_automatica_non_sposta_gli_attacchi(self):
+        righe = "".join(f"| {n} | a | b | c |\n" for n in range(ex.RIGHE_TABELLA_FLOTTANTE + 1))
+        typ = ex.md_to_typ("## Titolo\n\nL'elenco:\n\n- uno\n\n| a | b | c | d |\n|-|-|-|-|\n" + righe)
+        self.assertIn("#page(columns: 1)[", typ.split("\n"))
+        self.assertRegex(typ, r"(?m)^#attacco\[L.elenco:\]$")
+
 
 @unittest.skipIf(pymupdf is None or not typst_motore.disponibile(), "servono typst e PyMuPDF")
 class TestInColonna(unittest.TestCase):
@@ -67,6 +97,28 @@ class TestInColonna(unittest.TestCase):
             corpo = ex.md_to_typ("riempi\n\n" * n + "**Portate:**\n\n- primo\n- secondo\n- terzo")
             colonna = next(c for c in self._pdf(corpo) if "Portate:" in c)
             self.assertIn("primo", colonna, f"{n} righe di riempimento")
+
+    def test_la_riga_sta_con_la_tabella(self):
+        for n in range(1, 16):
+            corpo = ex.md_to_typ("riempi\n\n" * n + "**Portate tre cose.**\n\n"
+                                 "| Nome | Peso |\n|---|---|\n| primo | 1 |\n| secondo | 2 |")
+            colonna = next(c for c in self._pdf(corpo) if "Portate" in c)
+            self.assertIn("primo", colonna, f"{n} righe di riempimento")
+
+    def test_la_riga_sta_con_la_tabella_che_scavalca(self):
+        md = ("**Portate tre cose.**\n\n| Nome | Peso | Uso | Nota |\n|-|-|-|-|\n"
+              "| primo | 1 | a | b |\n| secondo | 2 | c | d |")
+        for n in range(1, 16):
+            corpo = ex.md_to_typ("riempi\n\n" * n + md)
+            colonna = next(c for c in self._pdf(corpo) if "Portate" in c)
+            self.assertIn("Nome", colonna, f"{n} righe di riempimento")
+            self.assertLess(colonna.index("Portate"), colonna.index("Nome"))
+
+    def test_la_voce_sta_col_suo_sotto_elenco(self):
+        for n in range(1, 16):
+            corpo = ex.md_to_typ("riempi\n\n" * n + "- zero\n- apre questo:\n  - figlio\n- poi")
+            colonna = next(c for c in self._pdf(corpo) if "questo:" in c)
+            self.assertIn("figlio", colonna, f"{n} righe di riempimento")
 
     def test_il_rombo_ha_testo_sopra_e_sotto(self):
         visti = 0

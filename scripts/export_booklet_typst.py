@@ -597,6 +597,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
     # livello o superiore, cioè quando finisce la sezione della mappa.
     auto: int | None = None
     forza_tabella: str | None = None
+    presenta = ""                  # la riga che presenta la tabella che viene
     i = 0
 
     def _su_a4(cosa: str = "una griglia o una mappa più larga della colonna") -> None:
@@ -606,7 +607,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
         mezzo ci sia solo testo: un titolo lasciato in fondo alla colonna, con
         la sua mappa sulla pagina dopo, è il difetto che si nota per primo.
         """
-        nonlocal aperte, auto
+        nonlocal aperte, auto, attacchi, paragrafi, primo_paragrafo
         k, livello = len(out), 4
         j = len(out) - 1
         while j >= 0 and len(out) - j <= 8:
@@ -618,6 +619,11 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             j -= 1
         # Il fregio prima del titolo resta nella colonna: chiude la sezione di prima.
         out.insert(k, "#page(columns: 1)[")
+        # ciò che si era segnato per posizione scala con l'inserimento
+        attacchi = [(n + (n >= k), o) for n, o in attacchi]
+        paragrafi = {n + (n >= k) for n in paragrafi}
+        if primo_paragrafo is not None and primo_paragrafo >= k:
+            primo_paragrafo += 1
         aperte += 1
         auto = livello
         print(f"  · {cosa} va su una pagina A4: "
@@ -698,7 +704,9 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             if ultimo_titolo:
                 forza += " sezione: " + json.dumps(_testo_semplice(ultimo_titolo), ensure_ascii=False) + ","
             forza_tabella = None
-            out.append(f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}")
+            testa_typ = f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}"
+            out.append(testa_typ + presenta)
+            presenta = ""
             out += [f"  [*{inline(h)}*]," if h.strip() else "  []," for h in testa]
             for r in corpo:
                 out += [f"  [{inline(c)}]," for c in (r + [""] * n)[:n]]
@@ -784,6 +792,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             # master vanno spesso a capo, e trattarle come paragrafi a sé
             # staccava la coda della frase dal suo punto elenco.
             segno = "-" if re.match(r"^\s*[-*]\s+", ln) else "+"
+            prima_riga = i
             voce = [re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", ln)]
             while i + 1 < len(righe) and righe[i + 1].strip() and not _BLOCCO.match(righe[i + 1]):
                 i += 1
@@ -796,7 +805,17 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 numero = re.match(r"^\s*(\d+)\.", ln).group(1)
                 if int(numero) > 1 and not re.match(r"^(?:\+|\d+\.) ", prima):
                     segno = numero + "."
-            out.append(f"{segno} " + inline(" ".join(voce)))
+            if introduce_sotto_elenco(righe, prima_riga, i):
+                # La voce si stampa come elenco a sé, in un blocco che resta col
+                # primo punto del sotto-elenco: il numero va scritto.
+                if segno != "-":
+                    segno = re.match(r"^\s*(\d+)\.", ln).group(1) + "."
+                sopra = bool(prima_riga and righe[prima_riga - 1].strip())
+                sotto = bool(righe[i + 1].strip())
+                out.append(f"#voce-che-apre(sopra: {str(sopra).lower()}, sotto: {str(sotto).lower()})"
+                           f"[{segno} " + inline(" ".join(voce)) + "]")
+            else:
+                out.append(f"{segno} " + inline(" ".join(voce)))
         elif ln.strip() == "":
             out.append("")
         else:
@@ -810,12 +829,20 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             if primo_paragrafo is None:
                 primo_paragrafo = len(out)
             testo = " ".join(x.strip() for x in para)
+            prima = next((n for n in range(len(out) - 1, -1, -1) if out[n].strip()), None)
+            dopo_paragrafo = prima in paragrafi      # allora la prima riga rientra
+            if introduce_tabella(testo, righe, i):
+                # la riga va con la tabella: anche quella che scavalca le colonne
+                presenta = f" presenta: [{inline(testo)}],"
+                if dopo_paragrafo:
+                    presenta += " rientro: true,"
+                i += 1
+                continue
             if introduce_elenco(testo, righe, i):
                 opzioni = []
                 if i + 1 < len(righe) and righe[i + 1].strip():
                     opzioni.append("stretto: true")
-                prima = next((n for n in range(len(out) - 1, -1, -1) if out[n].strip()), None)
-                if prima in paragrafi:    # dopo un paragrafo la prima riga rientra
+                if dopo_paragrafo:
                     opzioni.append("rientro: true")
                 attacchi.append((len(out), f"({', '.join(opzioni)})" if opzioni else ""))
             paragrafi.add(len(out))
@@ -1164,6 +1191,33 @@ def introduce_elenco(testo: str, righe: list[str], i: int) -> bool:
         return False
     dopo = next((r for r in righe[i + 1:] if r.strip()), "")
     return bool(_VOCE_ELENCO.match(dopo))
+
+
+_SEPARATORE = re.compile(r"\s*\|[\s:|-]+\|\s*$")
+# oltre questa misura (due righe di colonna) è un capoverso, non la riga che presenta
+RIGA_CHE_PRESENTA = 120
+
+
+def introduce_tabella(testo: str, righe: list[str], i: int) -> bool:
+    """Una riga breve che finisce con «.» o «:» (anche in neretto) e sotto comincia una tabella."""
+    piano = re.sub(r"[*_`]+", "", testo).strip()
+    if len(piano) > RIGA_CHE_PRESENTA or not piano.endswith((".", ":")):
+        return False
+    j = i + 1
+    while j < len(righe) and (not righe[j].strip() or re.match(r"\s*<!--\s*tabella:[^>]*-->\s*$", righe[j])):
+        j += 1
+    return (j + 1 < len(righe) and righe[j].lstrip().startswith("|")
+            and bool(_SEPARATORE.match(righe[j + 1])))
+
+
+_PUNTO = re.compile(r"(\s*)(?:[-*]|\d+\.)\s")
+
+
+def introduce_sotto_elenco(righe: list[str], prima: int, ultima: int) -> bool:
+    """La voce (righe `prima`..`ultima`) è seguita da un punto più rientrato."""
+    dopo = next((r for r in righe[ultima + 1:] if r.strip()), "")
+    m = _PUNTO.match(dopo)
+    return bool(m) and len(m.group(1)) > len(_PUNTO.match(righe[prima]).group(1))
 
 
 _RIGA_TITOLO = re.compile(r"\s*(>\s*)*#{1,6}\s")
