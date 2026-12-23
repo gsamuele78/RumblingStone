@@ -128,16 +128,21 @@ def esente(percorso: str, esenzioni: dict) -> str | None:
     return None
 
 
-def delegato(percorso: str, esenzioni: dict, esito: dict, righe: list[str]) -> str | None:
+def delegato(percorso: str, esenzioni: dict, esito: dict, righe: list[str],
+             visti: frozenset[str] = frozenset()) -> str | None:
     """Uno script lanciato da un altro che un workflow esegue davvero (livello A).
 
     ``delegati`` in plans/copertura-ci-esenzioni.json: {glob: script chiamante}.
     Vale solo se il chiamante è già A e ne cita il nome nel sorgente: il rimando
-    non si inventa, si legge.
+    non si inventa, si legge. Un chiamante a sua volta delegato e non ancora
+    classificato si risolve seguendo la catena.
     """
     for glob, chiamante in esenzioni.get("delegati", {}).items():
         if fnmatch.fnmatch(percorso, glob):
-            if esito.get(chiamante, {}).get("livello") != "A":
+            if chiamante in esito:
+                if esito[chiamante].get("livello") != "A":
+                    continue
+            elif chiamante in visti or not delegato(chiamante, esenzioni, esito, righe, visti | {percorso}):
                 continue
             testo = (RADICE / chiamante).read_text(encoding="utf-8")
             nome = Path(percorso).name
