@@ -29,7 +29,8 @@
 // livello 1 lì dentro typst con `pdf_standards: ua-1` si ferma su «the first
 // heading must be of level 1». Questo è fuori dall'indice e dai segnalibri,
 // che restano di quello nascosto, e si disegna com'era: `corpo` porta già la
-// sua forma, e le spaziature del `show heading` del tema qui non valgono.
+// sua forma. Il blocco `sticky` che `libro` ridà ai titoli vale anche qui e ha
+// le sue spaziature, ma ai bordi della cella non spostano il titolo.
 //
 // Con `segnalibro: true` (l'apertura di capitolo) è lui a fare il segnalibro:
 // typst annida un segnalibro sotto l'ultimo titolo che lo precede, e se il
@@ -1461,9 +1462,6 @@
           align(horizon, cifra))
     }
   })
-  // Un titolo in fondo alla colonna, col suo testo nella colonna dopo, è il
-  // difetto che si nota per primo sfogliando: `sticky` lo tiene attaccato.
-  show heading: set block(above: 1.1em, below: 0.65em, sticky: true)
   show heading: it => {
     let etichetta = it.at("label", default: none)
     // `<come-N>`: un titolo che nei master saltava un livello sale nell'albero
@@ -1491,9 +1489,11 @@
       }
     }
   }
-  // La regola sopra ridisegna il titolo come testo, e il `set block` con
-  // `sticky` non lo raggiunge: il titolo restava in fondo alla colonna col suo
-  // contenuto in quella dopo (57 volte sui 22 booklet). Gli si ridà un blocco.
+  // Un titolo in fondo alla colonna, col suo testo nella colonna dopo, è il
+  // difetto che si nota per primo sfogliando. La regola sopra ridisegna il
+  // titolo come testo e così perde il suo blocco: glielo si ridà, `sticky`
+  // (nodo R-350, misure lì). Il titolo e il paragrafo che lo segue
+  // perdono con questo il rientro di prima riga che ereditavano.
   show heading: it => block(above: 1.1em, below: 0.65em, sticky: true, it)
   // «ariosi» (fascicolo cieco di R-169): più aria sopra e sotto il titolo. La
   // regola sopra disegna il titolo come testo, e il `set block` non lo
