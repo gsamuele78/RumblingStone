@@ -179,11 +179,33 @@
 
 // Lo stacco senza titolo dopo porta il rombo e due punti (R-348); dove segue un
 // titolo, o il capitolo finisce, basta lo spazio, come negli AP.
-#let fregio() = align(center)[
-  #v(0.3em)
-  #pdf.artifact(image("stemmi/rombo.svg", width: 3.2cm))
-  #v(0.3em)
-]
+// Il rombo sta fra due testi della stessa colonna: `sticky` lo porta di là col
+// testo che segue, e se ci arriva da solo si nasconde. Lo dice un segno senza
+// ingombro lasciato dove finisce il testo di prima (`place` non migra col blocco
+// sticky): se è in un'altra colonna, sopra il rombo non c'è niente. Vale anche
+// sotto un titolo o una tabella a tutta pagina, dove la colonna comincia più in
+// basso del margine. `hide` tiene l'ingombro, quindi l'impaginazione converge.
+#let fregio() = {
+  place(left, [#metadata(none) <prima-del-rombo>])
+  block(sticky: true, breakable: false, width: 100%, context {
+    let qui = here().position()
+    let prima = query(selector(<prima-del-rombo>).before(here())).last().location().position()
+    let segno = align(center)[
+      #v(0.3em)
+      #pdf.artifact(image("stemmi/rombo.svg", width: 3.2cm))
+      #v(0.3em)
+    ]
+    if prima.page != qui.page or calc.abs((prima.x - qui.x).pt()) > 30 { hide(segno) } else { segno }
+  })
+}
+
+// La riga che introduce un elenco («Portate:») non resta sola a fondo colonna:
+// `sticky` la tiene col primo punto. Spazi e rientro restano quelli di un paragrafo.
+#let attacco(corpo, stretto: false, rientro: false) = context {
+  set par(first-line-indent: (amount: par.first-line-indent.amount, all: true)) if rientro
+  block(sticky: true, width: 100%, above: par.spacing,
+        below: if stretto { par.leading } else { par.spacing }, par(corpo))
+}
 // non «weak»: si somma allo spazio del titolo, sennò il titolo si incolla al testo
 #let stacco() = v(1.1em)
 

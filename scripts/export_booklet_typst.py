@@ -587,6 +587,8 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
     md = _COMMENTO.sub(lambda m: m.group(0) if _DIRETTIVA.fullmatch(m.group(0)) else "", md)
     righe = _spoglia_homebrewery(md.split("\n"))
     primo_paragrafo = None
+    paragrafi: set[int] = set()           # dove stanno in `out` i paragrafi veri
+    attacchi: list[tuple[int, str]] = []  # le righe che introducono un elenco
     ultimo_titolo = ""
     out: list[str] = []
     aperte = 0
@@ -807,7 +809,17 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 para.append(righe[i])
             if primo_paragrafo is None:
                 primo_paragrafo = len(out)
-            out.append(inline(" ".join(x.strip() for x in para)))
+            testo = " ".join(x.strip() for x in para)
+            if introduce_elenco(testo, righe, i):
+                opzioni = []
+                if i + 1 < len(righe) and righe[i + 1].strip():
+                    opzioni.append("stretto: true")
+                prima = next((n for n in range(len(out) - 1, -1, -1) if out[n].strip()), None)
+                if prima in paragrafi:    # dopo un paragrafo la prima riga rientra
+                    opzioni.append("rientro: true")
+                attacchi.append((len(out), f"({', '.join(opzioni)})" if opzioni else ""))
+            paragrafi.add(len(out))
+            out.append(inline(testo))
         i += 1
 
     # Il versale d'apertura va sul primo paragrafo VERO del capitolo, e solo se
@@ -819,6 +831,9 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 "#capolettera(" + json.dumps(testo[0], ensure_ascii=False)
                 + ", [" + testo[1:] + "])"
             )
+    for n, opzioni in attacchi:
+        if not out[n].startswith("#capolettera("):
+            out[n] = f"#attacco{opzioni}[{out[n]}]"
     # Una pagina a una colonna lasciata aperta chiude col capitolo: Typst
     # altrimenti muore con «unclosed delimiter» in fondo al volume.
     out.extend("]" * aperte)
@@ -1138,6 +1153,17 @@ def pulisci_cella(cella: str, citate: frozenset[str] = frozenset()) -> str:
         elif not fuori or fuori[-1] in " (*«[":
             fin = len(cella) - len(resto)
     return fuori + cella[fin:]
+
+
+_VOCE_ELENCO = re.compile(r"\s*(?:[-*]|1\.)\s")
+
+
+def introduce_elenco(testo: str, righe: list[str], i: int) -> bool:
+    """La riga finisce con «:» (anche in neretto o corsivo) e sotto comincia un elenco."""
+    if not re.sub(r"[*_\s]+$", "", testo).endswith(":"):
+        return False
+    dopo = next((r for r in righe[i + 1:] if r.strip()), "")
+    return bool(_VOCE_ELENCO.match(dopo))
 
 
 _RIGA_TITOLO = re.compile(r"\s*(>\s*)*#{1,6}\s")
