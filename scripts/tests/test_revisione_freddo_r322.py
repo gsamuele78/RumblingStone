@@ -89,3 +89,10 @@ class DadoDellaBalista(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PassoDiDadoFuoriTabella(unittest.TestCase):
+    def test_shuriken_minuscolo_resta_non_verificabile(self):
+        scarti, nv = D.giudica("Distanza shuriken +0 (1/19-20)", 0, tipo="Tiny humanoid")
+        self.assertTrue(any("passo" in x["nota"] for x in nv))
+        self.assertEqual([s for s in scarti if s["campo"] == "danno.dado"], [])
