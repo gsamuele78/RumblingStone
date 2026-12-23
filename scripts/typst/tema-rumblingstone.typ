@@ -45,10 +45,19 @@
 #let SERIF = "EB Garamond"
 #let TITOLI = "Cinzel"
 #let MONO = "Inconsolata"
+#let SIMBOLI = json("simboli.json")
+// le stesse classi di `ICONA` nell'esportatore; i glifi di testo restano
+#let _icona-titolo = regex("[\u{2139}\u{2300}-\u{23ff}\u{2600}-\u{2712}\u{2714}-\u{2716}\u{2718}-\u{2725}\u{2727}-\u{27bf}\u{2b00}-\u{2b25}\u{2b27}-\u{2bff}\u{1F000}-\u{1FAFF}]\u{FE0F}? ?")
+
+#let _senza-icone(t) = t.replace(_icona-titolo, "").trim()
 
 // Apertura di capitolo: il medaglione + il titolo, su tutta la larghezza delle
 // due colonne. È il segno che dice al lettore dov'è prima che legga il titolo.
 #let capitolo-aperto(titolo, fregio) = {
+  // Nessun simbolo nei titoli (R-348): al loro posto, per la lettera da
+  // consegnare senza «handout» nel nome, l'etichetta a parole.
+  let lettera = titolo.contains("\u{2709}") and not lower(titolo).contains("handout")
+  let titolo = _senza-icone(titolo)
   // Un capitolo si apre su una pagina sua. Il titolo è un float in cima alla
   // pagina: se il capitolo di prima finiva a metà pagina, il titolo nuovo
   // saliva SOPRA la coda di quello (volume del −1000, 2026-09-25: le note del
@@ -72,7 +81,12 @@
         // di 4 pt dal margine e toccava la linguetta del fregio (ADR-0184)
         // il sottotitolo sta sulla sua riga, più piccolo e senza il trattino
         // lungo (Jfs, 2026-12-22): l'indice e il piè usano il titolo intero.
-        titolo-visibile(1, {
+        {
+          // R-348: la lettera da consegnare si dichiara a parole, come «Handout N» negli AP
+          if lettera {
+            block(above: 0pt, below: 4pt, text(font: TITOLI, size: 8.5pt, tracking: 1.5pt, fill: seppia)[HANDOUT])
+          }
+          titolo-visibile(1, {
           let parti = titolo.split(" — ")
           set text(font: TITOLI, weight: 600, fill: rosso, hyphenate: false)
           text(size: 17pt, parti.first())
@@ -80,7 +94,8 @@
             linebreak()
             text(size: 12.5pt, parti.slice(1).join(" — "))
           }
-        }, segnalibro: true))
+        }, segnalibro: true)
+        })
       #v(5pt)
       #line(length: 100%, stroke: 0.6pt + seppia)
     ]
@@ -162,11 +177,44 @@
   else { corpo }
 }
 
-#let fregio() = align(center)[
-  #v(0.3em)
-  #text(fill: seppia, size: 11pt)[❦]
-  #v(0.3em)
-]
+// Lo stacco senza titolo dopo porta il rombo e due punti (R-348); dove segue un
+// titolo, o il capitolo finisce, basta lo spazio, come negli AP.
+// Il rombo sta fra due testi della stessa colonna: `sticky` lo porta di là col
+// testo che segue, e se ci arriva da solo si nasconde. Lo dice un segno senza
+// ingombro lasciato dove finisce il testo di prima (`place` non migra col blocco
+// sticky): se è in un'altra colonna, sopra il rombo non c'è niente. Vale anche
+// sotto un titolo o una tabella a tutta pagina, dove la colonna comincia più in
+// basso del margine. `hide` tiene l'ingombro, quindi l'impaginazione converge.
+#let fregio() = {
+  place(left, [#metadata(none) <prima-del-rombo>])
+  block(sticky: true, breakable: false, width: 100%, context {
+    let qui = here().position()
+    let prima = query(selector(<prima-del-rombo>).before(here())).last().location().position()
+    let segno = align(center)[
+      #v(0.3em)
+      #pdf.artifact(image("stemmi/rombo.svg", width: 3.2cm))
+      #v(0.3em)
+    ]
+    if prima.page != qui.page or calc.abs((prima.x - qui.x).pt()) > 30 { hide(segno) } else { segno }
+  })
+}
+
+// La riga che introduce un elenco o una tabella non resta sola a fondo colonna:
+// `sticky` la tiene col primo punto o con la testata. Spazi e rientro restano
+// quelli di un paragrafo; sotto, la tabella tiene il suo spazio.
+#let attacco(corpo, stretto: false, rientro: false, tabella: false) = context {
+  set par(first-line-indent: (amount: par.first-line-indent.amount, all: true)) if rientro
+  block(sticky: true, width: 100%, above: par.spacing,
+        below: if tabella { auto } else if stretto { par.leading } else { par.spacing }, par(corpo))
+}
+// La voce che apre un sotto-elenco resta col primo punto di quello. `sopra` e
+// `sotto`: attaccata (nessuna riga bianca nel sorgente), come in un elenco stretto.
+#let voce-che-apre(corpo, sopra: false, sotto: false) = context block(
+  sticky: true, width: 100%,
+  above: if sopra { par.leading } else { par.spacing },
+  below: if sotto { par.leading } else { par.spacing }, corpo)
+// non «weak»: si somma allo spazio del titolo, sennò il titolo si incolla al testo
+#let stacco() = v(1.1em)
 
 // Segno di fine voce: il rombo che i manuali mettono in coda a una sezione per
 // dire «questa voce finisce qui» senza spendere una riga bianca.
@@ -479,7 +527,7 @@
 #let nastro-lunga(titolo: "") = context {
   let pag = counter(page).get().first()
   let destra = calc.odd(pag)
-  if here().page() == 1 { return align(center)[#text(size: 9pt, fill: seppia)[#text(size: 7pt)[⬦]~#pag~#text(size: 7pt)[⬦]]] }
+  if here().page() == 1 { return }
   let d = _lunga-dati()
   let modo = VARIANTE.fregio
   // col piè: a sinistra il nome del booklet, a destra il capitolo
@@ -845,8 +893,19 @@
 // `sezione`: il titolo della sezione in cui la tabella è citata. Un float sale
 // in cima alla pagina e può finire sopra il suo titolo, o nella pagina dopo;
 // scavalcando porta con sé una riga che dice a quale sezione appartiene.
-#let tabella(n, pagina: false, larga: auto, sezione: none, ..celle) = {
-  let griglia = table(
+// `presenta`: la riga che nel master precede la tabella. Sta con lei: in colonna
+// attaccata alla testata (`attacco`), e dentro il float quando la tabella scavalca.
+// `titolo`: il titolo (o i titoli) di una tabella che chiude il capitolo.
+// Lasciato nel flusso, un float in cima alla pagina ci finisce sopra: viaggia
+// con la tabella, al posto della riga di `sezione` (R-348).
+#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, ..celle) = {
+  // `misurata` è la griglia tutta giustificata: decide se la tabella scavalca.
+  // `griglia` è quella che si stampa, con la prima colonna (i nomi, in celle
+  // strette) a bandiera, perché la giustificazione ci apriva buchi (R-348).
+  // Tutte le celle a bandiera allungavano le tabelle e le facevano salire a
+  // tutta pagina (da 1430 a 1445 pagine sui 22 booklet). La sillabazione resta,
+  // sennò una parola lunga esce dalla cella.
+  let misurata = table(
     columns: n,
     stroke: none,
     inset: (x: 6pt, y: 4.5pt),
@@ -857,7 +916,16 @@
     table.header(repeat: true, ..celle.pos().slice(0, n)),
     ..celle.pos().slice(n),
   )
-  let corpo = block(breakable: true, griglia)
+  let griglia = {
+    show table.cell.where(x: 0): set par(justify: false, linebreaks: "optimized")
+    show table.cell.where(x: 0): set text(hyphenate: true)
+    misurata
+  }
+  let corpo = {
+    titolo
+    if presenta != none { attacco(presenta, tabella: true, rientro: rientro) }
+    block(breakable: true, griglia)
+  }
   // `clearance` 18pt, non 10: con 10 la riga della `sezione` di un float in
   // fondo alla pagina finiva sulla stessa linea della didascalia di un
   // ritratto nella colonna sopra, 7 pt dentro lo spazio riservato (booklet
@@ -873,10 +941,12 @@
   // Alba p. 114, Resurrezione p. 128; validate_corredo, 98 difetti).
   let dove = top
   let dentro = [
-    #if sezione != none [
+    #titolo
+    #if sezione != none and titolo == none [
       #text(font: TITOLI, size: 7.5pt, fill: seppia, tracking: 0.3pt)[#upper(sezione)]
       #v(-4pt)
     ]
+    #if presenta != none { par(first-line-indent: 0pt, presenta) }
     #griglia
   ]
   let scavalca = place(dove, float: true, scope: "parent", clearance: 18pt, block(width: 100%, dentro))
@@ -902,8 +972,8 @@
     context {
       // una pagina a una colonna (A5, appendici A4) non ha niente da scavalcare
       if page.columns < 2 { return corpo }
-      let alta = measure(griglia, width: TABELLA-PAGINA).height
-      let stretta = measure(griglia, width: TABELLA-COLONNA).height
+      let alta = measure(misurata, width: TABELLA-PAGINA).height
+      let stretta = measure(misurata, width: TABELLA-COLONNA).height
       if n >= 4 { if troppo-alta() { su-pagina } else { scavalca } }
       else if alta > TABELLA-FLOAT-MAX { corpo }
       else if stretta > TABELLA-INTERA-IN-COLONNA { scavalca }
@@ -1437,7 +1507,10 @@
     // il nastro in basso sta 10 pt più su del numero centrato di prima: validate_corredo
     // esige 30 pt dal bordo del foglio, e il badge con il suo respiro ne lasciava 29
     footer-descent: if con-fregio and lungo { 18% } else { 30% },
+    // La prima pagina (copertina o frontespizio, sempre una destra) non ha
+    // piè né numero (R-348, eccezione di ADR-0197).
     footer: if con-fregio and lungo { nastro-lunga(titolo: titolo) } else { context {
+      if here().page() == 1 { return }
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
     } },
@@ -1507,6 +1580,11 @@
   } else { it }
   show strong: set text(fill: rgb("#4a2c12"), weight: 600)
   show raw: set text(font: MONO, size: 9pt)
+  // Simboli disegnati al posto delle emoji (R-348): l'elenco sta in simboli.json.
+  show regex("(" + SIMBOLI.disegnati.map(d => d.at(0)).join("|") + ")\u{FE0F}?"): it => {
+    let d = SIMBOLI.disegnati.find(d => it.text.starts-with(d.at(0)))
+    box(baseline: 0.18em, image("stemmi/" + d.at(1), height: 1.05em, alt: d.at(2)))
+  }
   // Un percorso in `codice` è una parola sola: senza punti di rottura esce
   // dalla colonna e si stampa sopra quella accanto (il volume del −1000 e la
   // sessione di Terros, 2026-09-25). Si spezza dopo / _ . - e fra una
@@ -1522,31 +1600,42 @@
     return
   }
 
-  // Frontespizio
-  align(center)[
-    #v(if copertina == none { 3.2cm } else { 1.4cm })
-    #text(font: TITOLI, size: 11pt, fill: seppia, tracking: 3pt)[#brand]
-    #v(0.6cm)
-    #line(length: 45%, stroke: 0.6pt + seppia)
-    #v(0.5cm)
-    #text(font: TITOLI, size: 27pt, weight: 600, fill: rosso)[#titolo]
-    #v(0.25cm)
-    #text(size: 11.5pt, style: "italic", fill: seppia)[#sottotitolo]
-    #v(0.5cm)
-    #line(length: 45%, stroke: 0.6pt + seppia)
-    #if copertina != none [
-      #v(0.7cm)
-      #block(clip: true, radius: 2pt, stroke: 0.7pt + seppia,
-        image(copertina, width: 11cm, alt: titolo))
-    ]
-    #v(0.8cm)
-    #text(font: TITOLI, size: 8.5pt, fill: seppia, tracking: 1.5pt)[#banner]
-    #if meta != "" [
+  // Frontespizio. È una pagina sola (R-348): una copertina alta si
+  // rimpicciolisce, o striscione e riga di dati passano sul verso.
+  let testata = {
+    v(if copertina == none { 3.2cm } else { 1.4cm })
+    text(font: TITOLI, size: 11pt, fill: seppia, tracking: 3pt)[#brand]
+    v(0.6cm)
+    line(length: 45%, stroke: 0.6pt + seppia)
+    v(0.5cm)
+    text(font: TITOLI, size: 27pt, weight: 600, fill: rosso)[#titolo]
+    v(0.25cm)
+    text(size: 11.5pt, style: "italic", fill: seppia)[#sottotitolo]
+    v(0.5cm)
+    line(length: 45%, stroke: 0.6pt + seppia)
+  }
+  let coda = {
+    v(0.8cm)
+    text(font: TITOLI, size: 8.5pt, fill: seppia, tracking: 1.5pt)[#banner]
+    if meta != "" [
       #v(0.35cm)
       #text(size: 8.5pt, style: "italic", fill: seppia)[#meta]
     ]
-    #v(1.2cm)
-    #text(fill: seppia, size: 15pt)[❦]
+  }
+  align(center)[
+    #testata
+    #if copertina != none [
+      #v(0.7cm)
+      #layout(spazio => {
+        let larga = image(copertina, width: 11cm, alt: titolo)
+        let intorno = measure(block(width: spazio.width, testata + coda)).height
+        // 1,5 cm: lo stacco sopra l'immagine più gli spazi fra i blocchi
+        let libera = spazio.height - intorno - 1.5cm
+        block(clip: true, radius: 2pt, stroke: 0.7pt + seppia,
+          if measure(larga).height <= libera { larga } else { image(copertina, height: libera, alt: titolo) })
+      })
+    ]
+    #coda
   ]
   pagebreak()
 

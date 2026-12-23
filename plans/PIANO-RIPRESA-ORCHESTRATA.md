@@ -2465,6 +2465,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] la conversione ha i suoi test · `python3 -m pytest -q scripts/tests/test_titolo_nel_riquadro.py`
 
+- [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
+  - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.
+  - Misura: `python3 scripts/misura_stampa.py --tutti --check`; sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0 (16 booklet), segnalibri con un simbolo 211 → 0, pagine 1436 → 1430, stacchi 604 di cui 36 col rombo e 568 con lo spazio.
+  - Limiti: spunte e sigle si controllano sul sorgente typst e non sul PDF, dove sono disegni; le righe tutte in monospazio o nelle legende SVG non entrano nel controllo delle icone; un simbolo citato per nome resta disegnato solo nella forma «marcati X».
+  - Criteri:
+    - [x] la conversione e il controllo hanno i loro test · `python3 -m pytest -q scripts/tests/test_simboli_stampa.py`
+    - [x] la prima pagina senza piè e il frontespizio senza fiorellino hanno i loro test · `python3 -m pytest -q scripts/tests/test_prima_pagina_stampa.py`
+    - [x] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
+    - [ ] Jfs rivede le prove prima e dopo · `non verificabile: la rilettura sta a Jfs`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
