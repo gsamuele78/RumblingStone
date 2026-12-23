@@ -86,6 +86,8 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 5: il lettore del danno legge la balista dalla tabella Siege Engine… | 🟡 non verificabili da 69 a 67 su 129 schede, violazioni 0, nessuna scheda cambiata; delle 67, 24 aspettano il DM e 43 non si chiudono senza un manuale che il r… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 4: i gradi di abilità e i prerequisiti di classe e di divinità dei… | 🟡 non verificabili da 73 a 69 su 129 schede, violazioni 0, nessuna scheda cambiata; chiuse Mounted Archery e Mounted Combat del goblin worg raider, classe e di… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-335: piè di pagina dei booklet con targa, filo d'oro, booklet a sinistra e ca… | 🟡 piè sui 22 manifest salvo carte e schede PG del Drappo, contrasto minimo 7,09:1, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-336: indice dei booklet a titoli brevi senza EL né GS, livello accanto al tit… | 🟡 Terros 68→66 pagine e indice 3→1, volume ARC-07 320→320, Drappo DM 91→87 e indice 6→3 |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-345: le tabelle dentro le citazioni si impaginano come tabelle e la testata n… | ✅ testate sole 37 → 0, pagine con barre 5 → 1, 1446 pagine invariate; `misura_stampa --tutti --check` |
@@ -96,13 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 1: `verifica_scheda` scala il dado degli attacchi naturali di tagli… | 🟡 6 righe chiuse su 86 |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: dieci baliste in guida DM, schede, registro perdite, segreti, MAPPA 2 e… | 🟡 contro CA 32 le baliste passano dal 25% al 5%; con 10 baliste servono tutti i 40 ingegneri; il libretto resta a una balista per torre |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-266: una decisione nulla nel file dati non vale più come decisione di Jfs, el… | 🟡 49 prove, uscita sul repo invariata; la negazione in zone ed etichette resta un limite dichiarato |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-274: lo stato di scena (schema, esempio) e il verificatore `stato_scena.py`,… | 🟡 33 prove con 54 sotto-casi, 7 criteri su 7 passano, passo CI non bloccante; letta la descrizione Universal VTT di Arkenforge: unità in quadretti, schema inva… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 3: i plugin «asset_cc0» e «prosa_locale», quattro tool | 🟡 spenti i due plugin escono 4 voci (212 contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; nodo aperto: 11 candidati |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 570 voci, l'ultima MS-0570 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 571 voci, l'ultima MS-0571 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
