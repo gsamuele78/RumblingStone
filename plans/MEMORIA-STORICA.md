@@ -7154,10 +7154,23 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md`
 - **Solo qui:** niente.
 
+### MS-0580 · 2026-12-22 · R-238, lotto 1: l'interfaccia locale generica
+
+- **Data:** 2026-12-22
+- **PR:** #1049
+- **ADR:** ADR-0181
+- **Nodo:** R-238
+- **Temi:** interfaccia locale htmx moduli schema api loopback origin csp lotto
+- **Origine:** il coordinatore, mentre la #1042 aspettava in coda.
+- **Testo:** `interfacce/locale/` è un server `http.server` su 127.0.0.1 che parla solo con l'API (`client.py`, solo loopback), disegna il modulo di ogni tool dallo schema (`moduli.py`, funzioni pure) e mostra la busta (`pagine.py`). htmx 2.0.4 (0BSD) è portato dentro con sha256 in `interfacce/locale/LIBRERIE.toml`, preso dal pacchetto npm perché unpkg.com non è raggiungibile dal sandbox e il registro npm sì.
+- **Decisioni:** il token dell'API resta sul server dell'interfaccia e non va al browser; un POST è accettato solo con Origin e Host propri (altrimenti un altro sito aperto nello stesso browser farebbe eseguire un tool); CSP `default-src 'self'` con htmx senza `allowEval`; senza JavaScript il modulo parte come form normale. Il percorso del contratto è `docs/tools/openapi.json`, non la cartella `api` di `interfacce` come diceva l'ADR-0181 §2: l'interfaccia non lo legge, usa `GET /v1/tool`.
+- **Misura:** 28 test verdi (e 35 sottocasi) in 3,3 s. Chiusi prima della consegna: tre Low del revisore di sicurezza (Content-Length ostile, redirect con il token, CSP senza base-uri); un avviso alto di CodeQL sul percorso dei file statici, che ora vengono da una tabella fissa; i rilievi di `integratore-dm` (con htmx gli errori 4xx e 5xx restavano invisibili, i parametri ripetibili mandavano un solo valore, una porta che non parla HTTP dava una traccia, 404 e 413 tornavano come pagina intera dentro il riquadro dell'esito); prova a mano contro l'API vera di `dm.py api`: elenco, modulo di `suggest_loot` (7 campi) e uscita di `regole_claude` (ok, 0,05 s); `! grep -rq dmcore interfacce/locale/` passa.
+- **Questioni aperte:** le schermate curate dei sei gruppi di funzioni essenziali (preparare la serata, cercare una scheda, leggere stato e §0, chiudere la sessione a domande, recap-handout-booklet, rendere una mappa) e la prova con risposte registrate; il lavoro lungo (`Prefer: respond-async`) non è ancora usato dall'interfaccia, un tool che dura oltre il timeout dà un errore; htmx e il modulo sono provati in Chromium headless (comando riuscito, errore 403 nel riquadro, parametro ripetibile), l'usabilità non è giudicata da una persona.
+
 ### MS-0581 · 2026-12-23 · R-140: `--thread` legge il thread.tsv del piano
 
 - **Data:** 2026-12-23
-- **PR:** —
+- **PR:** #966
 - **ADR:** ADR-0161
 - **Nodo:** R-140
 - **Temi:** r-140 thread thread-tsv piano-ripresa thread-fermi routine-lunedi

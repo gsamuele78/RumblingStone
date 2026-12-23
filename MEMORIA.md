@@ -94,15 +94,15 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-354: nelle schede PG il margine esterno passa da 1 a 1,4 cm e la linguetta de… | 🟡 schede del Drappo una pagina a testa, `misura_stampa --check` verde sul manifest; resta la rilettura di Jfs |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-355 (unstable) | `scripts/export_booklet_typst.py` · `scripts/dmcore/indice_stampa.py` · `scripts/tests/test_titolo_nel_riquadro.py` |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-140: `--thread` legge il `thread.tsv` che il nodo prescrive | La Misura di R-140 chiedeva `--thread /mnt/project-files/thread.tsv`, ma lo script accettava solo un elenco JSON: su un TSV vero usciva 2 («illeggibile»). Ora… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-238 lotto 1: l'interfaccia locale generica (moduli dagli schemi del contratto… | 🟡 28 test verdi (tool finto, senza rete, Host e Origin, escape, confine d'importazione, errori mostrati con htmx); prova a mano contro l'API vera: elenco, modu… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-332: nodo per le mappe staccabili senza etichette, una selezione degli incont… | 🟡 Solo il nodo: parte dopo R-299 e la prova P2 di R-288. |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 5: il lettore del danno legge la balista dalla tabella Siege Engine… | 🟡 non verificabili da 69 a 67 su 129 schede, violazioni 0, nessuna scheda cambiata; delle 67, 24 aspettano il DM e 43 non si chiudono senza un manuale che il r… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 4: i gradi di abilità e i prerequisiti di classe e di divinità dei… | 🟡 non verificabili da 73 a 69 su 129 schede, violazioni 0, nessuna scheda cambiata; chiuse Mounted Archery e Mounted Combat del goblin worg raider, classe e di… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-335: piè di pagina dei booklet con targa, filo d'oro, booklet a sinistra e ca… | 🟡 piè sui 22 manifest salvo carte e schede PG del Drappo, contrasto minimo 7,09:1, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 580 voci, l'ultima MS-0581 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 581 voci, l'ultima MS-0581 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
