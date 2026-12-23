@@ -700,8 +700,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] un modulo non in elenco o fuori dalle cartelle del repo non si carica · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k ostile`
     - [ ] disabilitare un plugin toglie i suoi comandi e riabilitarlo li rimette (provato col plugin d'esempio; ComfyUI e Homebrewery nel lotto dei piloti) · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k abilita`
 
-- [ ] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal registro e server a libreria standard
-  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal registro e server a libreria standard
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #1035 · e002b250 · 2026-12-23 · claude
   - Chiusura: `dm.py api` serve su `127.0.0.1` con token, in sola lettura per difetto; il file OpenAPI 3.1 è generato dal registro e committato, e un cancello in CI boccia il disallineamento; un lavoro lungo risponde 202 con un identificativo e si interroga; un tool che scrive canone è rifiutato; il contratto sta in `docs/tools/openapi.json` (lo scrive `dm.py registro --emit-openapi`, R-315); le soglie di ADR-0181 (`wc -l` di `scripts/api_rotte.py` entro 400, lo script `scripts/tests/carico_api.py` a 20 richieste al secondo per 10 secondi con mediana sotto 200 ms, nessun caso vero che chieda WebSocket) sono misurate e riportate nella PR. Se una fallisce, il nodo propone Starlette con uvicorn con una card.
   - Misura: `python3 scripts/dm.py api --check` esce 0 e `python3 -m pytest -q scripts/tests/test_api.py` passa.
   - Criteri:
