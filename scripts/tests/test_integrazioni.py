@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import dm  # noqa: E402
+import mcp_server  # noqa: E402
 from dmcore import esecutore as e  # noqa: E402
 from dmcore import integrazioni as ig  # noqa: E402
 from dmcore import registro as reg  # noqa: E402
@@ -405,11 +406,28 @@ class TestPluginHomebrewery(unittest.TestCase):
             r = reg.costruisci(ap, appartenenza=ig.appartenenza(t))
             self.assertEqual({i for i in ids if i in r}, ids if acceso else set())
 
-    def test_abilita_spento_i_tool_escono_dal_catalogo_di_mcp_e_api(self):
+    def test_i_tool_toccano_la_macchina_e_non_sono_nel_catalogo_anche_a_plugin_acceso(self):
+        """`side_effects.system`: MCP e API non li lanciano mai, nemmeno con --allow-write."""
         ids = {tool for tool, _ in HOMEBREWERY.values()}
-        self.assertLessEqual(ids, set(e.carica()))
-        with mock.patch.object(ig, "tool_spenti", return_value=set(ids)):
-            self.assertFalse(ids & set(e.carica()))
+        per_id = {t["id"]: t for t in reg.tool_del_manifest()}
+        for i in ids:
+            self.assertIs(per_id[i]["side_effects"].get("system"), True, i)
+        self.assertFalse(ids & set(e.carica()))
+        r = reg.costruisci(dm.costruisci_parser())
+        for i in ids:
+            self.assertFalse(r.get(i)["esponibile_mcp"], i)
+
+    def test_mcp_rifiuta_anche_con_allow_write_e_non_lancia_niente(self):
+        server = mcp_server.Server(e.carica(), scrittura=True, timeout=5)
+        with mock.patch.object(e.subprocess, "run") as run:
+            for tool, _ in HOMEBREWERY.values():
+                r = server.gestisci({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                                     "params": {"name": tool, "arguments": {}}})
+                self.assertIn("tool sconosciuto", r["error"]["message"], tool)
+            # la via indiretta: il tool `dm` non accetta l'azione che `hype` chiede
+            busta = e.chiama(e.carica(), "dm", {"comando": "hype", "action": "docker"}, scrittura=True)
+            self.assertEqual(busta["errore"], "rifiuto")
+        run.assert_not_called()
 
     def test_dm_hype_acceso_lancia_lo_stesso_comando_di_prima(self):
         for azione, (_, script) in HOMEBREWERY.items():

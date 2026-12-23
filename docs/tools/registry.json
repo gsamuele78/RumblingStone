@@ -12133,6 +12133,7 @@
         "writes_canon": true,
         "git_commit": false,
         "network": true,
+        "system": true,
         "notes": "Scrive il clone e config/docker.json (gitignorati), scarica le immagini e avvia i container; marcato scrittura."
       },
       "idempotent": true,
@@ -12177,6 +12178,7 @@
         "writes_canon": true,
         "git_commit": false,
         "network": false,
+        "system": true,
         "notes": "Non scrive file, ma ferma servizi della macchina: marcato scrittura perché non parta in sola lettura."
       },
       "idempotent": true,
@@ -12223,6 +12225,7 @@
         "writes_canon": true,
         "git_commit": false,
         "network": true,
+        "system": true,
         "notes": "Scrive il clone in scripts/homebrew-local/homebrewery/ (gitignorato) e scarica i pacchetti npm; marcato scrittura."
       },
       "idempotent": true,
@@ -12268,6 +12271,7 @@
         "writes_canon": true,
         "git_commit": false,
         "network": true,
+        "system": true,
         "notes": "Server in primo piano sulla porta 8000; scrive i file del proprio clone e i brew in MongoDB; marcato scrittura."
       },
       "idempotent": true,
