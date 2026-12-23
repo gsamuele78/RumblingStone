@@ -11,7 +11,6 @@ import json
 import os
 import re
 import sys
-from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -29,9 +28,10 @@ STATICI = {
 TETTO_CORPO = 256 * 1024
 NOME = re.compile(r"^/tool/(?P<nome>[A-Za-z0-9_.-]+)$")
 SCHERMATA = re.compile(r"^/schermata/(?P<slug>[a-z]+)$")
+# `same-origin`, non `no-referrer`: quello fa mandare `Origin: null` ai form senza JavaScript (403)
 INTESTAZIONI = {
     "Content-Security-Policy": "default-src 'self'; style-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'",
-    "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin", "Cache-Control": "no-store",
 }
 
 
@@ -85,12 +85,12 @@ class Gestore(BaseHTTPRequestHandler):
 
     def _motore(self) -> str:
         """Il motore scelto, dal cookie. Il valore non si fida: chi lo usa lo confronta con l'`enum`."""
-        c = SimpleCookie()
-        try:
-            c.load(self.headers.get("Cookie") or "")
-        except CookieError:
-            return ""
-        return c["motore"].value if "motore" in c else ""
+        # non `SimpleCookie`: un cookie malformato di un'altra app su 127.0.0.1 gli fa scartare tutto
+        for voce in (self.headers.get("Cookie") or "").split(";"):
+            nome, _, valore = voce.partition("=")
+            if nome.strip() == "motore":
+                return valore.strip()
+        return ""
 
     def _scegli_motore(self, scelto: str) -> None:
         """Ricorda il motore nel browser e torna alla prima pagina; vuoto lo toglie."""

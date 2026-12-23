@@ -147,10 +147,32 @@ class TestMotore(unittest.TestCase):
         st, corpo, _ = self.chiedi("POST", "/tool/regole", {"motore": "dnd5e"}, self._origine())
         self.assertEqual(st, 422)
 
+    def test_motore_si_legge_anche_accanto_al_cookie_malformato_di_un_altra_app(self):
+        # i cookie di 127.0.0.1 valgono su tutte le porte: arrivano anche quelli di altre app
+        for altro in ('a[1]=x', 'prefs={"a":1}', 'x', 'spazio nel nome=1'):
+            with self.subTest(altro=altro):
+                intest = {"Cookie": f"{altro}; motore=pf1e; altro2={altro}"}
+                self.assertIn('<option value="pf1e" selected>', self.chiedi("GET", "/tool/regole", intest=intest)[1])
+
     def test_motore_da_un_altra_origine_e_rifiutato(self):
         st, _, h = self.chiedi("POST", "/motore", {"motore": "pf1e"}, {"Origin": "http://evil.example"})
         self.assertEqual(st, 403)
         self.assertNotIn("Set-Cookie", h)
+
+
+class TestModuloNativo(Base):
+    """Senza htmx è il browser a fare il POST: l'`Origin` che manda dipende dalla `Referrer-Policy`."""
+
+    def test_la_referrer_policy_lascia_al_modulo_nativo_il_suo_origin(self):
+        # con `no-referrer` il Fetch standard manda `Origin: null` sui POST di navigazione
+        for percorso in ("/", "/tool/tool_finto"):
+            self.assertEqual(self.chiedi("GET", percorso)[2]["Referrer-Policy"], "same-origin")
+
+    def test_origin_null_ed_estranea_restano_rifiutate(self):
+        for origine in ("null", "http://evil.example", f"http://127.0.0.1:{self.ui.porta + 1}"):
+            with self.subTest(origine=origine):
+                st, _, _ = self.chiedi("POST", "/tool/tool_finto", {"nome": "x"}, {"Origin": origine})
+                self.assertEqual(st, 403)
 
 
 class TestToolFinto(Base):
