@@ -1384,6 +1384,8 @@
 // `carta: "bianca"` toglie il fondo avorio. Sessanta pagine di fondo pieno su
 // una stampante di casa sono una cartuccia: il volume «da leggere» e il volume
 // «da stampare stasera» non sono lo stesso file.
+#let _simbolo(file, alt) = box(baseline: 0.18em, image(file, height: 1.05em, alt: alt))
+
 #let libro(titolo: "", sottotitolo: "", brand: "", banner: "", meta: "", capitolo: "",
            apparato: true, carta: "avorio", formato: "a4", copertina: none, intro: none,
            crediti: none, indice-profondita: 4,
@@ -1507,6 +1509,9 @@
   } else { it }
   show strong: set text(fill: rgb("#4a2c12"), weight: 600)
   show raw: set text(font: MONO, size: 9pt)
+  // Simboli disegnati al posto delle emoji (R-348). Se ne aggiunge uno per riga.
+  show regex("\u{26A0}\u{FE0F}?"): _simbolo("stemmi/simbolo-avviso.svg", "Avviso")
+  show regex("\u{2709}\u{FE0F}?"): _simbolo("stemmi/simbolo-handout.svg", "Handout")
   // Un percorso in `codice` è una parola sola: senza punti di rottura esce
   // dalla colonna e si stampa sopra quella accanto (il volume del −1000 e la
   // sessione di Terros, 2026-09-25). Si spezza dopo / _ . - e fra una
