@@ -4011,6 +4011,13 @@
           "required": false,
           "default": false,
           "desc": "esce 1 se un bersaglio e' un archivio dichiarato"
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": 8,
+          "desc": "righe per elenco (norme, bersagli, rami); 0 = tutte. Gli archivi si nominano sempre e --check conta ogni bersaglio"
         }
       ],
       "inputs": [
@@ -8839,7 +8846,7 @@
           "default": false,
           "choices": null,
           "repeatable": false,
-          "desc": "Rapporto machine-readable invece del testo."
+          "desc": "Rapporto machine-readable invece del testo. Con --sorgenti conta i documenti in docs_totali e li elenca solo con --verbose."
         },
         {
           "name": "--prossimo-adr",
@@ -18547,7 +18554,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/piano_ripresa.py --json",
-      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
+      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro (con --ordine, al più --limite N righe per elenco, default 10, 0 = tutte), --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -18570,6 +18577,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Esce 1 se il registro è rotto, 0 altrimenti."
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": 10,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Righe per elenco di --ordine e per tipo di deviazione di --rientro; 0 = tutte, negativo esce 2."
         },
         {
           "name": "--github",
