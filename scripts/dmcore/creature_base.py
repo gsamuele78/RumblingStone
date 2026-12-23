@@ -19,7 +19,7 @@ from dmcore import sistemi as S
 __all__ = ["tabella", "creatura", "dichiarata", "drago", "attacco_naturale", "passo_di_taglia"]
 
 #: dopo queste parole la fonte nomina la creatura: «SRD», «MM», «MM p.33», «Monster Manual»
-_PRIMA = r"(?:\bsrd(?:\s+3\.5)?|\bmm(?:\s+i)?|\bmonster manual(?:\s+i)?)(?:\s+p\.?\s*\d+)?\s*[:,]?\s*(?:\(\s*)?(?:base\s+)?[*_]{0,2}"
+_PRIMA = r"(?:\bsrd(?:\s+3\.5)?|\bmm(?:\s+i)?|\bmonster manual\s+i{2,3}(?=\s*,)|\bmonster manual(?:\s+i)?)(?:\s+p\.?\s*\d+)?\s*[:,]?\s*(?:\(\s*)?(?:base\s+)?[*_]{0,2}"
 _ARCHETIPO = re.compile(
     r"template|archetipo|skeleton|scheletr|zombi|fiendish|immond|celestial|half-|mezzo-|mezz[oa] |ghost|"
     r"spettral|vampir|lich|lycanthrop|licantrop|were\w+|mannar|advanced|avanzat|innest|graft|pseudonatural", re.I)
@@ -165,6 +165,18 @@ def attacco_naturale(nome: str, base: dict) -> "dict | None":
 
 #: le taglie dell'SRD dalla più grande di Media in su, nell'ordine di *Improving Monsters*
 _TAGLIE_SU = ("Medium", "Large", "Huge", "Gargantuan", "Colossal")
+
+
+_TAGLIE_TUTTE = ("Fine", "Diminutive", "Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan", "Colossal")
+
+
+def passi_tra(da: str, a: str) -> "int | None":
+    """Quanti passi di taglia separano `da` da `a` (positivo se `a` è più grande), su tutta la scala
+    dell'SRD da Fine a Colossal. Serve al dado degli attacchi naturali, che segue la taglia in
+    entrambe le direzioni (SRD, *Improving Monsters*). None se una delle due taglie non si legge."""
+    if da not in _TAGLIE_TUTTE or a not in _TAGLIE_TUTTE:
+        return None
+    return _TAGLIE_TUTTE.index(a) - _TAGLIE_TUTTE.index(da)
 
 
 def passo_di_taglia(da: str, a: str, sistema: str = "dnd35") -> "dict | None":

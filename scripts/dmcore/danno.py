@@ -26,8 +26,8 @@ from dmcore import sistemi as S
 __all__ = ["Attacco", "tabella", "arma_di", "passi_di_taglia", "dado_per_taglia", "leggi", "giudica"]
 
 _ATTACCO = re.compile(
-    r"(?P<prima>[^;()]*?)(?P<bonus>[+-]\d+(?:\s*/\s*[+-]\d+)*)\s*"
-    r"(?:in mischia|a distanza|mischia|distanza|melee|ranged)?\s*\((?P<danno>[^()]*)\)", re.I)
+    r"(?P<prima>(?:[^;()]|\((?:For|Str)\s*[+\d][^()]*\))*?)(?P<bonus>[+-]\d+(?:\s*/\s*[+-]\d+)*)\s*"
+    r"(?:in mischia|a distanza|mischia|distanza|melee|ranged)?\s*\((?!\s*(?:For|Str)\b)(?P<danno>[^()]*)\)", re.I)
 _DADO = re.compile(r"^\s*(\d+d\d+|\d+)\s*([+-]\s*\d+)?")
 _CRITICO = re.compile(r"(?:(\d+)\s*-\s*20)\s*(?:/?\s*[x×]\s*(\d))?|[x×]\s*(\d)")
 _CONDIZIONE = re.compile(
@@ -110,10 +110,60 @@ def tabella(sistema: str = "dnd35") -> dict:
             "taglie_re": taglie, "sorgenti": sorgenti}
 
 
+_BALISTA = re.compile(r"\b(?:balista|ballista)\b", re.I)
+#: le balliste di altri manuali o le varianti («leggera», a ripetizione): non sono la balista dell'SRD
+_BALISTA_VARIANTE = re.compile(r"leggera|light|ripetent|repeating|a mano|da mano|scorpio|doppia", re.I)
+
+
 def arma_di(nome: str, sistema: str = "dnd35") -> "dict | None":
     t = tabella(sistema)
     m = t["schema"].search(nome)
-    return t["nomi"][m.group(1).lower()] if m else None
+    if m:
+        return t["nomi"][m.group(1).lower()]
+    # R-322, lotto 5: la balista è la «Ballista» della tabella delle macchine d'assedio (SRD 3.5, Siege Engines),
+    # che non è nella tabella delle armi: 3d8, critico 19-20 (×2), gittata 120 piedi, con la mano del lanciatore
+    if _BALISTA.search(nome) and not _BALISTA_VARIANTE.search(nome):
+        return _balista_d_assedio(sistema)
+    return None
+
+
+def _balista_d_assedio(sistema: str) -> "dict | None":
+    from dmcore import sistemi as S
+    try:
+        tab = S.dati(sistema, "regole.ambienti").get("tabelle", [])
+    except S.ErroreSistemi:
+        return None
+    riga = next((r for t in tab if t.get("nome") == "Siege Engines" for r in t.get("righe", [])
+                 if r and r[0] == "Ballista"), None)
+    if riga is None:
+        return None
+    return {"nome": "Ballista", "nomi": ["ballista", "balista"], "dado": riga[2],
+            "minaccia": 19, "moltiplicatore": 2, "impugnatura": "distanza", "gittata": "120 ft.",
+            "forza_distanza": "nessuna", "fissa": True}
+
+
+_SCUDO = re.compile(r"\bscud[oi]\b|\bshield\b", re.I)
+_SPUNTONE = re.compile(r"spuntone|spuntoni|chiodat|spiked", re.I)
+_SCUDO_PESANTE = re.compile(r"pesante|heavy", re.I)
+_SCUDO_LEGGERO = re.compile(r"leggero|light", re.I)
+
+
+def scudo_generico(nome: str, ca_dettaglio: str, sistema: str = "dnd35") -> "dict | None":
+    """L'arma-scudo di un attacco che nomina «scudo» o «spuntone dello scudo» senza dire quale.
+
+    Quale scudo è lo dice la voce di scudo della CA («+2 scudo pesante chiodato»): SRD 3.5,
+    *Table: Weapons*, scudo leggero 1d3, pesante 1d4, con le punte 1d4 e 1d6. Senza voce nella CA, None."""
+    if not _SCUDO.search(nome):
+        return None
+    voce = re.search(r"[^,()]*(?:scud[oi]|shield)[^,()]*", ca_dettaglio or "", re.I)
+    if not voce:
+        return None
+    pesante = bool(_SCUDO_PESANTE.search(voce.group(0)))
+    if not pesante and not _SCUDO_LEGGERO.search(voce.group(0)):
+        return None
+    punte = bool(_SPUNTONE.search(nome) or _SPUNTONE.search(voce.group(0)))
+    chiave = ("Spiked shield, " if punte else "Shield, ") + ("heavy" if pesante else "light")
+    return next((a for a in tabella(sistema)["nomi"].values() if a["nome"] == chiave), None)
 
 
 _TAGLIA_IN_CA = re.compile(r"([+-]\d+)\s*(?:taglia|size)", re.I)
@@ -137,6 +187,20 @@ def dado_per_taglia(dado: str, passi: int, sistema: str = "dnd35") -> "str | Non
         if dado is None:
             return None
     return dado
+
+
+def dado_naturale_per_taglia(dado: str, passi: int, sistema: str = "dnd35") -> "str | None":
+    """Il dado di un attacco naturale per `passi` di taglia, sulla catena dei dadi singoli della tabella
+    delle armi (SRD, *Tiny and Large Weapon Damage*): 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 3d6, 4d6, 6d6.
+    Fuori catena (1d10, 2d8, 1d12, 2d4) o oltre il bordo: None, il dado non si giudica."""
+    su = tabella(sistema)["scala"]["su"]
+    catena = ["1d2"]
+    while catena[-1] in su and su[catena[-1]] not in catena:
+        catena.append(su[catena[-1]])
+    if dado not in catena:
+        return None
+    i = catena.index(dado) + passi
+    return catena[i] if 0 <= i < len(catena) else None
 
 
 def leggi(riga: str) -> "list[Attacco]":
@@ -243,7 +307,7 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
     for a in leggi(riga):
         if a.nome.startswith("\0"):
             continue
-        arma = arma_di(a.nome, sistema)
+        arma = arma_di(a.nome, sistema) or scudo_generico(a.nome, ca_dettaglio, sistema)
         if arma is None and _RAFFICA.search(a.nome) and _MONACO.search(tipo):
             _colpo_senz_armi_del_monaco(a, a.nome.strip(), tipo, mod_for, talenti, passi, sistema, scarti, nv)
             continue
@@ -256,7 +320,7 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
                 nv.append({"campo": "danno", "nota": f"«{a.nome.strip()}»: attacco naturale, il dado viene dalla creatura"})
                 continue
             if passi_dalla_base:
-                scalato = dado_per_taglia(nat["dado"], passi_dalla_base, sistema)
+                scalato = dado_naturale_per_taglia(nat["dado"], passi_dalla_base, sistema)
                 if scalato is None:
                     nv.append({"campo": "danno", "nota": f"«{a.nome.strip()}»: attacco naturale, il dado per taglia non è nella tabella"})
                     continue
@@ -273,11 +337,18 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
             _colpo_senz_armi_del_monaco(a, chi, tipo, mod_for, talenti, passi, sistema, scarti, nv)
             continue
         # dado
-        atteso = dado_per_taglia(arma["dado"], passi, sistema)
+        # una macchina d'assedio ha il suo dado: non cambia con la taglia di chi la serve
+        passi_dado = 0 if arma.get("fissa") else passi
+        atteso = dado_per_taglia(arma["dado"], passi_dado, sistema)
+        if atteso is None and passi_dado:
+            # la taglia cambia il dado ma la tabella non ha il passo: non è né un conto né un'assenza
+            nv.append({"campo": "danno", "nota": f"«{chi}»: {arma['nome']} {arma['dado']} per taglia, "
+                       f"{passi:+d} passi: il passo di dado non è nella tabella"})
+            continue
         if atteso and a.dado != atteso:
             scarti.append({"parentesi": a.testo, "campo": "danno.dado", "scritto": a.dado, "atteso": atteso,
                            "nota": f"«{chi}»: {arma['nome']} {arma['dado']} per taglia Media"
-                                   + (f", {passi:+d} di taglia" if passi else "")})
+                                   + (f", {passi_dado:+d} di taglia" if passi_dado else "")})
         # critico
         base = arma["minaccia"]
         doppia = 21 - 2 * (21 - base)

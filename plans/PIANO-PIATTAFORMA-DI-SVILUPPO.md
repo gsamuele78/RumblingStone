@@ -98,7 +98,7 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | fonttools | ≥ 4.66.1 | font delle mappe | **stable** |
 | shapely | = 2.2.0 | piante delle città, `scripts/piante/` (ADR-0102) | **stable** dal 2026-12-03 (#550; scelta di Jfs sulla card del 27/11): misura del 29/11, 263 run su `main` dal 23/10 con il passo attivo, 263 allineati, 0 rossi del passo, passo 11 s su 751 s di job ([misura](esperimenti/promozioni-2026-11-27/MISURE.md)); in testing dal 2026-10-23 |
 | scikit-learn | = 1.9.1 | metriche dei classificatori (`eval_metriche.py`) e baseline statistica di M3 (ADR-0154); porta joblib, threadpoolctl (BSD-3-Clause) e narwhals (MIT). BSD-3-Clause. Import a freddo 1,2 s, solo fuori dall'hook | **testing** dal 2026-11-27 (Jfs: «le librerie standard de facto della community») |
-| jsonschema | ≥ 4.26.0 | validazione del manifest dei tool contro lo schema (`tools_manifest.py`, R-302, ADR-0192); porta attrs, jsonschema-specifications, referencing e rpds-py (compilata). MIT. Il banco con 22 difetti iniettati passa da 19 a 22 presi; 5 ruote e 574 KB per piattaforma | **testing** dal 2026-12-21 (scelta di Jfs sulla card: «jsonschema e importa tutte le dipendenze», ruote compilate incluse) |
+| jsonschema | ≥ 4.26.0 | validazione del manifest dei tool contro lo schema (`tools_manifest.py`, R-302, ADR-0192) e del frontmatter delle skill contro lo schema pubblicato (`validate_skills.py`, R-307, ADR-0195: solo avviso fino alla promozione, non prima del 2027-01-04); porta attrs, jsonschema-specifications, referencing e rpds-py (compilata). MIT. Il banco con 22 difetti iniettati passa da 19 a 22 presi; 5 ruote e 574 KB per piattaforma | **testing** dal 2026-12-21 (scelta di Jfs sulla card: «jsonschema e importa tutte le dipendenze», ruote compilate incluse) |
 | mcp | = 2.4.0 | SDK ufficiale del server MCP, accanto al server a mano (R-305, ADR-0192): `requirements-mcp-sdk.txt`, solo nel job `mcp-sdk` della CI. MIT. Parità 8 su 8, avvio 0,6 s contro 0,04 s, 28 ruote e 10,1 MB, 4 compilate | **testing** dal 2026-12-21 (Jfs, 14:03Z: banco di prova, poi stable al posto del server a mano) |
 | opencv-python-headless | = 5.1.0.95 | passi sulla CPU delle mappe dipinte (`mappa_dipinta_passi.py`, R-288, ADR-0186): colore, CLAHE, Canny, unione dei muri. Apache-2.0. Misura del 21/12 (OpenCV 5.1.0.95): i quattro passi portati danno gli stessi byte degli script di `plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/` sulle pitture v5 e v3 del 19/12 (differenza massima 0 su colore, muri, contrasto e strati); 38 test su pitture sintetiche. Guadagno: la mappa dipinta si rifà con un comando e i parametri di `PARAMETRI-P4.json`, non con sette script a mano. Senza la libreria `prepara`, `cpu` e `misure` escono con 3 e il resto del repo non cambia | **testing** dal 2026-12-21, **richiede l'ok del DM sulla PR #943** per entrare in `requirements-dev.txt`; stable non prima di 14 giorni e 10 run su `main`, con l'ok del DM (la CI prova i passi su pitture sintetiche; sulle pitture vere non può, perché non stanno nel repo) |
 | bpy, torch, piq | `requirements-completo.txt` | 3D e seconda misura della resa, fuori CI | **testing** locale (non girano in CI: ADR-0084) |
@@ -194,13 +194,18 @@ non hanno ancora il campo canale in `OPZIONALI`, e `converters/*/requirements.tx
 (torch, pydantic-settings) non è nel registro. La riga di §2 che li descrive
 resta scritta a mano.
 
-### P2 · La misura della piattaforma diventa un comando ⬜
+### P2 · La misura della piattaforma diventa un comando 🟡
 `[engine: Sonnet 5.5 · effort: medio · qualità: il comando rifà la tabella di MISURE §4 da un run qualsiasi; due esecuzioni sullo stesso run danno lo stesso JSON]`
 - `scripts/misura_piattaforma.py RUN_ID` legge i tempi dei passi con
   `gh run view --json jobs` e scrive un JSON con: secondi per passo, totale
   del job, numero di prove, rilievi di ruff, componenti fuori versione.
 - La routine settimanale lo esegue sull'ultimo run di `main` e lo confronta
   col precedente: è il «nessuna misura peggiora» del criterio di promozione.
+
+- **Fatto il 2026-12-22** (R-011): il comando c'è, in canale testing, con
+  `--check` non bloccante in CI. Spiega in parte la crescita di novembre
+  ([misura](esperimenti/piattaforma-2026-12-22/MISURE.md)). **Resta** il
+  secondo punto: la routine settimanale non lo lancia ancora.
 
 ### P3 · ruff da testing a stable ✅ 2026-11-08
 `[engine: Haiku 5.5 · effort: basso · qualità: i criteri di ADR-0099 §3 verificati e scritti qui]`
@@ -402,7 +407,7 @@ A2 → P7 → P8 quando Debian 14 si congela.
 
 - [x] P0 · audit, misure, ADR-0099, ruff in testing
 - [ ] P1 · il canale nel registro, la tabella generata
-- [ ] P2 · `misura_piattaforma.py`
+- [ ] P2 · `misura_piattaforma.py` (comando fatto il 2026-12-22, manca la routine settimanale)
 - [x] P3 · ruff stable (D5 ✅; in testing dal 2026-10-23, stable dal 2026-11-08)
 - [x] P4 · test una volta sola (D2 ✅, 2026-10-23: il passo unittest è uscito dalla CI); xdist (D3) stable dal 2026-11-25 nel passo pytest del job principale, job `testing` tolto (D8)
 - [~] P5 · uv (D4): installazione stable nel job principale dal 2026-11-08; il lock aspetta A3

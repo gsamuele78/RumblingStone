@@ -9,7 +9,7 @@
 
 ```statblocco
 gs: 7
-tipo: Medium humanoid (dwarf, hill), Diviner 5 / Deep Diviner 1 / Fighter 1, N
+tipo: Medium humanoid (dwarf, hill), Wizard 5 (Diviner) / Deep Diviner 1 / Fighter 1, N
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

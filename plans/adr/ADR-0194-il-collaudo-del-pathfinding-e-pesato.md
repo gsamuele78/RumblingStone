@@ -49,4 +49,6 @@ Quello che si paga: sette righe di deroga, se tutte sono volute, e un punto di v
 
 Quello che il lotto non fa: non misura i costi (un bosco fitto rallenta e non blocca), non dice la larghezza dei passaggi per le armate, non legge la quota, non modella chiavi e serrature, non considera le opere temporanee. Sono i nodi seguenti, e ognuno parte da una misura.
 
+Aggiornamento del 2026-12-22 (R-341): ogni rilievo `percorso/*` dice anche il minimo di celle di quel terreno da attraversare per arrivare al bersaglio più facile, con i metri alla scala della griglia (campo JSON `spessore`). La funzione calcola ora quel minimo con una BFS a pesi 0 e 1 sulle stesse regole di movimento, invece di togliere le celle dal grafo; chi ha almeno una cella è segnalato, e sul corpus codici, celle, classi e deroghe non cambiano. Lo spessore conta celle di un terreno alla volta, non il movimento speso: il punto sui costi qui sopra resta vero.
+
 Le sensibilità dei quattro avvisi sono provate da 11 test (`TestPercorsiDifficili`) su mappe costruite apposta, non da una validazione su mappe vere: l'avviso sul ciglio non trova nulla nel corpus, quindi non è mai stato visto su un caso reale.

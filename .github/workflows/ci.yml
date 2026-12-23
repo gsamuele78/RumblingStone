@@ -89,6 +89,19 @@ jobs:
         continue-on-error: true
         run: python scripts/tools_manifest.py --ci
 
+      # R-274, canale unstable (ADR-0099): l'esempio di stato di scena contro il
+      # contratto della sua mappa. Non ferma: i test dello stesso verificatore sì.
+      - name: Stato di scena (stato_scena.py --check) — unstable, non bloccante
+        continue-on-error: true
+        run: python scripts/stato_scena.py --check
+
+      # P2 di PIANO-PIATTAFORMA (R-011): la suite di scripts/tests gira una volta
+      # per job; le altre esecuzioni (3.14, versioni minime) hanno un motivo che il
+      # comando stampa. canale: testing dal 2026-12-22, non bloccante.
+      - name: Piattaforma — quante volte gira la suite, e perché (testing, non bloccante)
+        continue-on-error: true
+        run: python scripts/misura_piattaforma.py --check
+
       - name: Shell scripts lint (shellcheck) — non-blocking
         continue-on-error: true
         run: shellcheck -S warning scripts/*.sh || true
@@ -458,6 +471,15 @@ jobs:
         continue-on-error: true
         run: python scripts/sovrapposizione_372_1372.py --strict
 
+      # La verifica standard delle mappe, BLOCCANTE: rilievi E del collaudo, i
+      # quattro percorso/* ed errori di qualita' non derogati, sul corpus senza
+      # plans/. M1, M2, M4 e la sovrapposizione 372-1372 avvisano soltanto. E'
+      # uno script del repo sopra gli altri tre, non un componente di terzi:
+      # i canali di ADR-0099 non si applicano. I tre passi sopra restano come
+      # rapporto per intero.
+      - name: Verifica standard delle mappe (bloccante)
+        run: python scripts/verifica_mappe.py
+
       # D23 di RESA-ASSET: la resa delle mappe si misura simbolo per simbolo e
       # terreno per terreno, e nessuna misura peggiora oltre il 5% rispetto a
       # scripts/scheda-resa.json senza che la scheda sia stata riscritta (e
@@ -482,6 +504,7 @@ jobs:
           python scripts/collaudo_mappe.py --help > /dev/null
           python scripts/qualita_mappe.py --help > /dev/null
           python scripts/sovrapposizione_372_1372.py --help > /dev/null
+          python scripts/verifica_mappe.py --help > /dev/null
           python scripts/update_xp.py --check > /dev/null
           python scripts/hype_homebrew.py --help > /dev/null
           python scripts/dm_dossier.py --help > /dev/null
@@ -1070,6 +1093,11 @@ jobs:
 
       - name: Test fuori da scripts/tests (esperimento degli scontri epici)
         run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
+
+      # R-307 (unstable): skills-ref non è installato qui, le due prove che lo
+      # chiedono saltano; le altre provano il confronto con un riferimento finto.
+      - name: Test fuori da scripts/tests (confronto con skills-ref, R-307)
+        run: python -m pytest plans/esperimenti/standard-vs-custom-2026-12-21/test_confronto_skills_ref.py -q -o addopts=""
 
       - name: Nessun file nuovo senza prova di esecuzione (copertura_ci --check)
         run: |

@@ -79,12 +79,13 @@ l'interfaccia, altrimenti la barra continua a dire «sola lettura».
   `allowEval` spento.
 - La sola libreria portata dentro è htmx 2.0.4 (0BSD), con sha256 in `interfacce/locale/LIBRERIE.toml`.
 
-## Che cosa non si può provare qui
+## Che cosa è provato e che cosa no
 
 La prova automatica parla con un'API vera su una porta libera e con un tool finto, ma non apre un
-browser: l'aspetto delle pagine e il comportamento di htmx nel browser li guardi tu. Il tracker di
-combattimento e i dadi al tavolo restano fuori dal ripiego (ADR-0181 §6): senza Foundry il tavolo usa i
-booklet.
+browser. htmx e il modulo sono stati provati a parte in Chromium headless con Playwright: un comando
+riuscito, un errore 403 mostrato nel riquadro dell'esito e un parametro ripetibile. L'usabilità delle
+pagine non l'ha ancora giudicata una persona. Il tracker di combattimento e i dadi al tavolo restano
+fuori dal ripiego (ADR-0181 §6): senza Foundry il tavolo usa i booklet.
 
 ## Come si prova
 

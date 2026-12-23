@@ -15655,6 +15655,151 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/misura_piattaforma": {
+   "post": {
+    "operationId": "misura_piattaforma",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "check": {
+          "description": "Quante volte gira la suite e perché; esce 1 su un doppione",
+          "type": "boolean"
+         },
+         "confronta": {
+          "description": "La misura precedente: divide il tempo fra prove e secondi per prova",
+          "type": "string"
+         },
+         "da-file": {
+          "description": "Il grezzo di un run già scaricato, al posto dell'API",
+          "type": "string"
+         },
+         "repo": {
+          "description": "Repository owner/nome",
+          "type": "string"
+         },
+         "run_id": {
+          "description": "Il run di ci.yml da misurare (posizionale)",
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Misura della piattaforma (P2): di un run di ci.yml dà secondi per job e passo, prove, rilievi di ruff e pacchetti fuori versione; con --check dice quante volte i workflow eseguono la suite e perché.",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/misura_resa": {
    "post": {
     "operationId": "misura_resa",
@@ -22140,6 +22285,159 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/stato_scena": {
+   "post": {
+    "operationId": "stato_scena",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "check": {
+          "description": "Controlla gli esempi di scripts/schemas/esempi/.",
+          "type": "boolean"
+         },
+         "immagine": {
+          "description": "Boccia un'immagine con celle non quadrate oltre il 2%.",
+          "type": "string"
+         },
+         "stati": {
+          "description": "File di stato di scena (JSON).",
+          "oneOf": [
+           {
+            "description": "File di stato di scena (JSON).",
+            "type": "string"
+           },
+           {
+            "items": {
+             "description": "File di stato di scena (JSON).",
+             "type": "string"
+            },
+            "type": "array"
+           }
+          ]
+         },
+         "vista": {
+          "description": "Due id di token: dice se la linea di vista è libera (un solo stato).",
+          "type": "string"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Controlla uno stato di scena (dove sono i token) contro il contratto JSON della mappa: cella dentro la mappa e fuori dagli ostacoli, nessuna sovrapposizione, raggiungibile da un ingresso, quota in metri, quadratura dell'immagine; dice se fra due token la vista è libera. R-274, canale unstable.",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/suggest_encounter": {
    "post": {
     "operationId": "suggest_encounter",
@@ -25476,6 +25774,151 @@
      }
     },
     "summary": "Compila lo stesso booklet in più varianti del tema (interlinea, box da leggere senza riquadro), passate con typst --input; misura ogni PDF con misura_stampa e scarta la variante che peggiora una misura con tetto rispetto al libro di sempre. Con le varianti rimaste prepara CIECO.pdf: coppie di pagine con lo stesso testo, una per versione, in ordine casuale, e la chiave in CHIAVE.json. Serve PyMuPDF.",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
+  "/v1/tool/verifica_mappe": {
+   "post": {
+    "operationId": "verifica_mappe",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "files": {
+          "description": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura).",
+          "oneOf": [
+           {
+            "description": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura).",
+            "type": "string"
+           },
+           {
+            "items": {
+             "description": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura).",
+             "type": "string"
+            },
+            "type": "array"
+           }
+          ]
+         },
+         "json": {
+          "description": "Scrive il rapporto in JSON (schema map_check/1).",
+          "type": "string"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "La verifica standard delle mappe, un comando solo sopra collaudo_mappe, qualita_mappe e sovrapposizione_372_1372, sul corpus del collaudo senza plans/. Bloccano i rilievi E del collaudo, i quattro percorso/* e gli errori di qualita_mappe non derogati; avvisano soltanto M1, M2, M4, gli altri rilievi, la sovrapposizione 372-1372 e le mappe con ridondanza_vie null. In sola lettura.",
     "tags": [
      "nucleo"
     ],

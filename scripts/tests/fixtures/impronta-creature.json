@@ -11344,7 +11344,7 @@
      "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 4) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
      "Des 10 **letta da ca-dettaglio** — il vincolo batte l'array",
-     "Cos 16 **ricavata da pf 51 su 6 DV** — il vincolo batte l'array",
+     "Cos 16 **ricavata da pf 67 su 9 DV** — il vincolo batte l'array",
      "For 20 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
    ],
@@ -11353,36 +11353,36 @@
     "decisione": null,
     "esito": {
      "BAB": [
-      6,
-      6,
+      9,
+      9,
       0
      ],
      "Rifl": [
-      4,
-      4,
+      5,
+      5,
       0
      ],
      "Temp": [
-      7,
-      7,
+      8,
+      8,
       0
      ],
      "Vol": [
-      6,
-      6,
+      7,
+      7,
       0
      ],
      "lotta": [
-      15,
-      15,
+      18,
+      18,
       0
      ],
      "pf": [
-      51,
-      "24-66",
+      67,
+      "36-99",
       0
      ],
-     "pf_media": 45
+     "pf_media": 67
     },
     "file": "Bestiario/mostri/loxo-warrior3-cr4.md",
     "provenienza": "copiate",
@@ -11401,7 +11401,7 @@
         "vol"
        ],
        "dado": 8,
-       "n": 3,
+       "n": 5,
        "nome": "monstrous humanoid"
       },
       {
@@ -11410,7 +11410,7 @@
         "temp"
        ],
        "dado": 8,
-       "n": 3,
+       "n": 4,
        "nome": "Warrior"
       }
      ],
@@ -11418,26 +11418,26 @@
     ],
     "dadi_di_pf": [
      [
-      3,
+      5,
       8
      ],
      [
-      3,
+      4,
       8
      ]
     ],
     "dadi_vita": [
      [
       [
-       3,
+       5,
        8
       ],
       [
-       3,
+       4,
        8
       ]
      ],
-     18,
+     27,
      "formula scritta"
     ],
     "dalla_fonte": null,
@@ -11452,35 +11452,37 @@
      },
      "letta dalla riga delle caratteristiche della scheda stessa"
     ],
-    "dv_totali": 6,
+    "dv_totali": 9,
     "iniziativa_ambigua": null,
     "numeri_della_fonte": {},
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 906,
+    "senza_note": 942,
     "sestine_citate": [],
     "taglia": -1,
-    "talenti": {},
+    "talenti": {
+     "init": 4
+    },
     "template_dichiarati": [],
     "tetti_dai_ts": {
      "Cos": [
       3,
-      "ricavata da Temp +7 (base +4)"
+      "ricavata da Temp +8 (base +5)"
      ],
      "Des": [
       0,
-      "ricavata da Rifl +4 (base +4)"
+      "ricavata da Rifl +5 (base +5)"
      ],
      "Sag": [
       2,
-      "ricavata da Vol +6 (base +4)"
+      "ricavata da Vol +7 (base +5)"
      ]
     },
     "vincoli": {
      "cos_da_pf": [
       16,
-      "ricavata da pf 51 su 6 DV"
+      "ricavata da pf 67 su 9 DV"
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
@@ -11498,16 +11500,16 @@
     "bonus": "è quello scritto nella formula",
     "dadi": "dalla formula che la scheda scrive",
     "fascia": [
-     24,
-     66
+     36,
+     99
     ],
     "file": "Bestiario/mostri/loxo-warrior3-cr4.md",
     "legale": true,
-    "media": 45,
+    "media": 67,
     "motivo": null,
-    "nuovo": "3d8+3d8+18",
-    "pf": 51,
-    "vecchio": "3d8+3d8+18"
+    "nuovo": "5d8+4d8+27",
+    "pf": 67,
+    "vecchio": "5d8+4d8+27"
    },
    "scheda": {
     "attributi": {
@@ -11518,7 +11520,7 @@
      "Int": 10,
      "Sag": 14
     },
-    "bab": 6,
+    "bab": 9,
     "composizione_nota": true,
     "gruppi": [
      {
@@ -11528,7 +11530,7 @@
        "vol"
       ],
       "dado": 8,
-      "n": 3,
+      "n": 5,
       "nome": "monstrous humanoid"
      },
      {
@@ -11537,20 +11539,20 @@
        "temp"
       ],
       "dado": 8,
-      "n": 3,
+      "n": 4,
       "nome": "Warrior"
      }
     ],
     "gs": 4.0,
-    "lotta": 15,
+    "lotta": 18,
     "mischia": "",
-    "pf": 51,
+    "pf": 67,
     "provenienza": "copiate",
-    "tipo": "Large monstrous humanoid HD 3d8+3d8+18 (51 HP)",
+    "tipo": "Large monstrous humanoid HD 5d8+4d8+27 (67 HP)",
     "ts": [
-     7,
-     4,
-     6
+     8,
+     5,
+     7
     ]
    }
   },
@@ -12035,8 +12037,9 @@
      "array elite del Manuale del DM (creatura)",
      "variazione a seme fisso: Des +1, Sag −1",
      "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 7) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
      "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
-     "Cos 18 **ricavata da pf 85 su 10 DV** — il vincolo batte l'array",
+     "Cos 18 **ricavata da pf 105 su 12 DV** — il vincolo batte l'array",
      "For 24 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
    ],
@@ -12045,41 +12048,41 @@
     "decisione": null,
     "esito": {
      "BAB": [
-      7,
-      7,
+      9,
+      9,
       0
      ],
      "Rifl": [
-      5,
-      5,
+      6,
+      6,
       0
      ],
      "Temp": [
-      11,
-      11,
+      12,
+      12,
       0
      ],
      "Vol": [
-      6,
-      6,
+      7,
+      7,
       0
      ],
      "attacco": [
-      14,
-      14,
+      15,
+      15,
       0
      ],
      "lotta": [
-      14,
-      14,
+      20,
+      20,
       0
      ],
      "pf": [
-      85,
-      "50-120",
+      105,
+      "63-147",
       0
      ],
-     "pf_media": 85
+     "pf_media": 105
     },
     "file": "Bestiario/mostri/myconid-elite-guard-cr5.md",
     "provenienza": "trascritte",
@@ -12097,7 +12100,7 @@
         "temp"
        ],
        "dado": 8,
-       "n": 10,
+       "n": 12,
        "nome": "plant"
       }
      ],
@@ -12105,18 +12108,18 @@
     ],
     "dadi_di_pf": [
      [
-      10,
+      12,
       8
      ]
     ],
     "dadi_vita": [
      [
       [
-       10,
+       12,
        8
       ]
      ],
-     40,
+     51,
      "pf-dado"
     ],
     "dalla_fonte": [
@@ -12131,7 +12134,7 @@
      "trascritta da `Fight_fungi_colony-formatted.txt`, sotto l'intestazione che porta il suo nome"
     ],
     "dalla_scheda": null,
-    "dv_totali": 10,
+    "dv_totali": 12,
     "iniziativa_ambigua": null,
     "numeri_della_fonte": {
      "BAB": 10,
@@ -12144,7 +12147,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1270,
+    "senza_note": 1405,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt",
@@ -12212,7 +12215,7 @@
       ]
      ]
     ],
-    "taglia": 0,
+    "taglia": -1,
     "talenti": {
      "Vol": 1,
      "init": 4
@@ -12221,21 +12224,21 @@
     "tetti_dai_ts": {
      "Cos": [
       4,
-      "ricavata da Temp +11 (base +7)"
+      "ricavata da Temp +12 (base +8)"
      ],
      "Des": [
       2,
-      "ricavata da Rifl +5 (base +3)"
+      "ricavata da Rifl +6 (base +4)"
      ],
      "Sag": [
       2,
-      "ricavata da Vol +6 (base +4)"
+      "ricavata da Vol +7 (base +5)"
      ]
     },
     "vincoli": {
      "cos_da_pf": [
       18,
-      "ricavata da pf 85 su 10 DV"
+      "ricavata da pf 105 su 12 DV"
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
@@ -12250,19 +12253,19 @@
    },
    "pf_dado_corretto": null,
    "pf_dado_corretto_forzato": {
-    "bonus": "da Cos 18",
+    "bonus": "da Cos 18 e Robustezza",
     "dadi": "dalle classi del `tipo` coi dadi SRD e dai DV razziali dichiarati",
     "fascia": [
-     50,
-     120
+     63,
+     147
     ],
     "file": "Bestiario/mostri/myconid-elite-guard-cr5.md",
     "legale": true,
-    "media": 85,
+    "media": 105,
     "motivo": null,
-    "nuovo": "10d8+40",
-    "pf": 85,
-    "vecchio": "10d8+40"
+    "nuovo": "12d8+51",
+    "pf": 105,
+    "vecchio": "12d8+51"
    },
    "scheda": {
     "attributi": {
@@ -12273,7 +12276,7 @@
      "Int": 10,
      "Sag": 14
     },
-    "bab": 7,
+    "bab": 9,
     "composizione_nota": true,
     "gruppi": [
      {
@@ -12282,20 +12285,20 @@
        "temp"
       ],
       "dado": 8,
-      "n": 10,
+      "n": 12,
       "nome": "plant"
      }
     ],
     "gs": 7.0,
-    "lotta": 14,
-    "mischia": "schianto +14 (1d8+7)",
-    "pf": 85,
+    "lotta": 20,
+    "mischia": "schianto +15 (1d8+7)",
+    "pf": 105,
     "provenienza": "trascritte",
-    "tipo": "Medium plant, 10d8+40",
+    "tipo": "Large plant, 12d8+51",
     "ts": [
-     11,
-     5,
-     6
+     12,
+     6,
+     7
     ]
    }
   },
@@ -12441,7 +12444,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 1655,
+    "senza_note": 1658,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt",
@@ -13315,7 +13318,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 1771,
+    "senza_note": 1773,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {},
@@ -17676,6 +17679,26 @@
     "come_la_fonte": [],
     "decisione": null,
     "esito": {
+     "BAB": [
+      3,
+      3,
+      0
+     ],
+     "Rifl": [
+      3,
+      3,
+      0
+     ],
+     "Temp": [
+      5,
+      5,
+      0
+     ],
+     "Vol": [
+      6,
+      6,
+      0
+     ],
      "attacco": [
       6,
       5,
@@ -17690,7 +17713,13 @@
       4,
       4,
       0
-     ]
+     ],
+     "pf": [
+      37,
+      "21-48",
+      0
+     ],
+     "pf_media": 34
     },
     "file": "Bestiario/mostri/underdark-dovil-runecaster-cr7.md",
     "provenienza": "trascritte",
@@ -17702,6 +17731,15 @@
    "letture": {
     "composizione": [
      [
+      {
+       "bab": 0.5,
+       "buoni": [
+        "vol"
+       ],
+       "dado": 4,
+       "n": 5,
+       "nome": "Wizard"
+      },
       {
        "bab": 0.5,
        "buoni": [
@@ -17721,7 +17759,7 @@
        "nome": "Fighter"
       }
      ],
-     false
+     true
     ],
     "dadi_di_pf": [],
     "dadi_vita": null,
@@ -17751,7 +17789,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 2242,
+    "senza_note": 2251,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Underdark dovil runecaster deep diviner cr7.htm",
@@ -17772,7 +17810,20 @@
      "init": 4
     },
     "template_dichiarati": [],
-    "tetti_dai_ts": {},
+    "tetti_dai_ts": {
+     "Cos": [
+      2,
+      "ricavata da Temp +5 (base +3)"
+     ],
+     "Des": [
+      2,
+      "ricavata da Rifl +3 (base +1)"
+     ],
+     "Sag": [
+      0,
+      "ricavata da Vol +6 (base +6)"
+     ]
+    },
     "vincoli": {
      "cos_da_pf": null,
      "des_da_iniziativa": [
@@ -17801,8 +17852,17 @@
      "Sag": 10
     },
     "bab": 3,
-    "composizione_nota": false,
+    "composizione_nota": true,
     "gruppi": [
+     {
+      "bab": 0.5,
+      "buoni": [
+       "vol"
+      ],
+      "dado": 4,
+      "n": 5,
+      "nome": "Wizard"
+     },
      {
       "bab": 0.5,
       "buoni": [
@@ -17827,7 +17887,7 @@
     "mischia": "spadone +1 a due mani +6 (2d6+2/19-20)",
     "pf": 37,
     "provenienza": "trascritte",
-    "tipo": "Medium humanoid (dwarf, hill), Diviner 5 / Deep Diviner 1 / Fighter 1, N",
+    "tipo": "Medium humanoid (dwarf, hill), Wizard 5 (Diviner) / Deep Diviner 1 / Fighter 1, N",
     "ts": [
      5,
      3,

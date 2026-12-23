@@ -456,5 +456,57 @@ del repo (ADR-0106):
 - in stampa la voce di legenda è intera, parentesi comprese («copertura +4
   CA, terreno difficile»), e i simboli locali prendono il nome dalla legenda
   del master.
+- un simbolo universale può avere un nome suo su una mappa: `@nome 🔳 ; …`
+  nella griglia e `nomi_in_legenda` nel contratto JSON. Il disegno resta lo
+  stesso. Il nome vale in tutti e tre i temi, a schermo e in stampa, e anche
+  per il terreno base; non può contenere «;», «·» né andare a capo.
 
 Pergamena e texture restano per lo schermo e per i VTT.
+
+### 5.6 Lo stato di una scena: `stato_scena.py` (R-274)
+
+Uno stato di scena è un file JSON che dice dove sono i token in un momento
+(schieramento, ondata, fine serata) sopra il contratto JSON di una mappa. Lo
+schema è `scripts/schemas/stato_scena.schema.json`, l'esempio
+`scripts/schemas/esempi/stato_scena.json`. Il verificatore è in canale
+`unstable`: in CI gira senza fermare la PR.
+
+```bash
+python3 scripts/stato_scena.py STATO.json                      # uno o più stati
+python3 scripts/stato_scena.py --check                         # l'esempio del repo
+python3 scripts/stato_scena.py STATO.json --vista thorik nemico-1
+python3 scripts/stato_scena.py STATO.json --immagine griglia.png
+```
+
+Esce 0 senza errori, 1 con almeno un errore, 2 se un file non si legge o la
+chiamata è sbagliata. Sono errori: uno stato fuori schema, un `id` ripetuto, un
+token o un ingresso fuori dalla mappa o dentro un ostacolo, due token nella
+stessa cella, un token che nessun ingresso raggiunge, un `quota_m` a più di
+0,5 m dalla quota della mappa e, con `--immagine`, una cella non quadrata
+oltre il 2%. Se la `quota` della mappa non è un numero in metri, il confronto
+salta con un avviso.
+
+**Le celle.** `[colonna, riga]`, intere, da 0, origine in alto a sinistra: la
+convenzione di `at` nel contratto e delle `lights` di `export_uvtt.py`. In
+unità di griglia UVTT il centro di `[c, r]` è `(c + 0.5, r + 0.5)`.
+
+La [descrizione del formato Universal VTT](https://arkenforge.com/universal-vtt-files/)
+pubblicata da Arkenforge (letta il 22/12/2026; il formato è di Megasploot, e
+questa non è una sua specifica) dice che posizioni e misure sono in quadretti:
+`map_size` in quadretti, `pixels_per_grid` intero, muri, porte e luci come punti
+`{x, y}`. La cella `[c, r]` copre quindi il quadretto da `(c, r)` a
+`(c + 1, r + 1)`. Il verificatore assume `map_origin` a zero, come scrive
+`export_uvtt.py`; l'origine in alto a sinistra è la convenzione di
+`export_uvtt.py`, la pagina non la dichiara.
+
+**Limiti:**
+
+- ogni token occupa una cella, quindi le creature Grandi non sono controllate;
+- per il passo tutte le porte sono aperte, comprese quelle chiuse a chiave,
+  segrete e le grate;
+- fra due sbarre in diagonale si passa;
+- 🌲 e 🌳 non fermano la vista;
+- la vista ignora la quota e i `simboli_locali` non bloccano;
+- `quota_m` usa il riferimento della `quota` della mappa, perciò un token in
+  volo o su una torre oltre la tolleranza risulta un errore;
+- `--immagine` vuole l'immagine della sola griglia, senza titolo né legenda.
