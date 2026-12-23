@@ -2481,6 +2481,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] f. rosa dei venti, NORD e SUD nel margine e tavole con legenda a parte · `python3 -m pytest -q scripts/tests/test_rosa_venti.py`
     - [ ] d. Jfs approva lo stile e le mappe di ARC-08 lo accendono · `non verificabile: la risposta sta nella chat`
     - [ ] e. la libreria di posa delle etichette è messa al banco (ADR-0192) · `non verificabile: banco non ancora scritto`
+  Aperto (2026-12-23): il collaudo `freccia/bloccata` segna tre frecce con lo stile simboli, sulla 3Z (diversione hobgoblin, L09) e sulla Mappa 5 (Ondata 3 ovest, AE06, ed est, AK06) di `Hammerfist-L3-REVISED-Ultra-Clear.md`. Vanno corrette quando quelle mappe passano allo stile.
 
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0

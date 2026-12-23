@@ -188,6 +188,7 @@ class Griglia:
         self.W = max(len(r) for r in self.celle)
         self.locali = {n(k): v for k, v in g["local_legend"].items()}
         self._vestite = None
+        self.spostabili: set = set()      # «@spostabile»: oggetti che il gioco sposta
 
     def at(self, x: int, y: int):
         if not (0 <= y < self.H and 0 <= x < len(self.celle[y])):
@@ -351,6 +352,7 @@ class Collaudo:
                             f"la legenda locale dice «{k} = {v[:50]}», la universale "
                             f"«{LEG[k].get('label', '')}»: si cambia il simbolo, non la legenda")
 
+        G.spostabili = self._spostabili()
         if R.stile_nuovo(self.G.g):      # i segni nuovi si collaudano sulle mappe che li hanno
             self._senza_disegno()
             self._coperture()
@@ -454,6 +456,22 @@ class Collaudo:
                 self.rileva("disegno/mancante", (c, y),
                             f"«{testo[:50]}» sta su «{simbolo}», solo terreno: il marcatore non ha un disegno")
 
+    def _spostabili(self) -> set:
+        """«@spostabile c1-c2 ; motivo»: le caselle di un oggetto che il gioco
+        sposta (la statua davanti alla porta segreta). Senza un motivo non vale."""
+        celle = set()
+        for riga in self.G.g["annotations"]:
+            testa, _, resto = riga.strip().partition(" ")
+            area, _, motivo = resto.partition(";")
+            if testa.lower() != "@spostabile" or len(motivo.strip()) < MOTIVO_MINIMO:
+                continue
+            capi = [_cella(t, self.G.righe) for t in area.strip().split("-")]
+            if all(capi):
+                (x0, y0), (x1, y1) = capi[0], capi[-1]
+                celle |= {(x, y) for x in range(min(x0, x1), max(x0, x1) + 1)
+                          for y in range(min(y0, y1), max(y0, y1) + 1)}
+        return celle
+
     def _frecce(self):
         """Ogni «@path» passa per caselle dove si cammina (porte aperte, anche
         segrete), senza tagliare l'angolo di un muro, e le ultime due caselle non
@@ -470,6 +488,7 @@ class Collaudo:
             xy = [(c, G.righe.index(r)) for c, r in celle]
             # la freccia che parte da un oggetto pieno lo sta spostando: non blocca se stesso
             mosso = self._blocco(*xy[0]) if blocca(G.at(*xy[0])) else set()
+            mosso |= G.spostabili
 
             def guasto():
                 for i, (x, y) in enumerate(xy):
@@ -574,9 +593,10 @@ class Collaudo:
             return
 
         def lati(px, py):
-            return [G.at(px, py - 1), G.at(px, py + 1)] if oriz else [G.at(px - 1, py), G.at(px + 1, py)]
+            return [(px, py - 1), (px, py + 1)] if oriz else [(px - 1, py), (px + 1, py)]
         # una fila e' un varco solo: basta che una delle sue celle si attraversi
-        if all(all(murario(s) or s == FUORI for s in lati(px, py)) for px, py in fila):
+        if all(all(q not in G.spostabili and (murario(G.at(*q)) or G.at(*q) == FUORI)
+                   for q in lati(px, py)) for px, py in fila):
             self.rileva("posa/nel-muro", (x, y), f"«{c}»{quante} e' murata: nessuno dei due lati e' percorribile")
 
     def _fra_livelli(self, x, y, c):

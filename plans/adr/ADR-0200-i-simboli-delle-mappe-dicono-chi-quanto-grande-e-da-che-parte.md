@@ -25,6 +25,7 @@ Sulle mappe di Hammerfist difensori e orda erano cerchi colorati uguali fra loro
 11. **In stampa nessuna scritta scende sotto i 7 pt, anche con decine di voci.** La legenda pianta che non entra in una pagina passa a due colonne e a più fogli (`_legenda.svg`, `_legenda2.svg`, …, `scripts/legenda_pagine.py`); se entra, il foglio resta byte per byte quello di prima. La mappa con le fasce al margine ricalcola il corpo sul foglio allargato. La correzione sta nel renderer e vale per tutte le mappe; la soglia resta 7 pt. `validate_maps.py` e `validate_booklets.py` chiedono tutti i fogli.
 12. **Una porta sotto un camminamento sta fra due muri.** Dove `@veste` disegna 🏰 ciò che per le regole è 🔳, `collaudo_mappe.py` conta quella casella come muro nel controllo `posa/nel-muro`. Senza la veste il rilievo resta.
 13. **Una freccia di percorso arriva dove dice.** Con `@stile simboli`, `collaudo_mappe.py` boccia (`freccia/bloccata`) un `@path` che attraversa una casella non percorribile, taglia l'angolo di un muro o ha un segnalino nominato sulle ultime due caselle. L'oggetto pieno da cui la freccia parte si sta spostando e non conta.
+14. **Un oggetto che il gioco sposta si dichiara.** `@spostabile c1-c2 ; motivo` (la statua davanti alla porta segreta): per il collaudo quelle caselle non murano la porta e non fermano la freccia. Il disegno non cambia. Senza un motivo la direttiva non vale.
 
 ## Alternative considerate
 

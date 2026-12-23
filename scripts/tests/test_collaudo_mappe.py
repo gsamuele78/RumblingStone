@@ -473,6 +473,39 @@ class TestFreccePercorso(unittest.TestCase):
         self.assertNotIn("freccia/bloccata", _codici(p))
 
 
+class TestOggettoSpostabile(unittest.TestCase):
+    """«@spostabile c1-c2 ; motivo»: la statua davanti alla porta segreta si
+    sposta, quindi la porta non e' murata e la freccia ci passa."""
+
+    RIGHE = [
+        "🏰🏰❔🏰🏰🏰",
+        "⬜⬜🗿⬜⬜⬜",
+        "⬜⬜⬜⬜⬜⬜",
+        "⬜⬜⬜⬜⬜⬜",
+    ]
+    FUGA = "@path Fuga ; C4 C1 ; #2c8c3c"
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def codici(self, *direttive):
+        p = _master(self.tmp, "s.md", self.RIGHE, ["@north N", "@stile simboli", self.FUGA, *direttive])
+        return _codici(p)
+
+    def test_senza_dichiararlo_la_porta_e_murata_e_la_freccia_bloccata(self):
+        c = self.codici()
+        self.assertIn("posa/nel-muro", c)
+        self.assertIn("freccia/bloccata", c)
+
+    def test_dichiarato_spostabile_la_porta_si_apre_e_la_freccia_passa(self):
+        c = self.codici("@spostabile C2-C2 ; la statua scorre e scopre la porta")
+        self.assertNotIn("posa/nel-muro", c)
+        self.assertNotIn("freccia/bloccata", c)
+
+    def test_senza_un_motivo_non_vale(self):
+        self.assertIn("posa/nel-muro", self.codici("@spostabile C2-C2 ; si"))
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -68,6 +68,8 @@ oltre una fossa o una creatura), una creatura Grande occupa 2×2 e un'Enorme 3×
 | `percorso/solo-a-nuoto` · `percorso/solo-nel-pericolo` · `percorso/solo-nel-folto` · `percorso/solo-sul-ciglio` | A | unità o obiettivi che i PG raggiungono solo nuotando, attraverso un pericolo `major` o `lethal`, nel folto (`move_cost` da 4) o camminando sul ciglio di un vuoto in cui si cade. Si conta quante celle di quel terreno bisogna attraversare per arrivare: chi ne ha almeno una è segnalato, e il messaggio e il JSON (`spessore`) dicono il minimo fra i segnalati («almeno 3 quadretti, 4,5 m»). Vale anche per le mappe strategiche. Un fossato o una vasca possono essere voluti: si deroga con `@deroga <codice> ; <motivo>` (ADR-0194) |
 | `m1/copertura` · `m2/vuoto` · `m4/esposizione` | A | poche coperture, troppo campo aperto, troppo visibile da ovunque (M4 esatta con `tcod`, su tutte le celle; soglie euristiche, non calibrate) |
 
+`@spostabile c1-c2 ; motivo` dichiara un oggetto che il gioco sposta (la statua davanti alla porta segreta): per `posa/nel-muro` e `freccia/bloccata` quelle caselle sono libere.
+
 Gli **errori** (E) pesano nella *distanza dalla giocabilità*, la somma che il
 rapporto stampa per ogni mappa; una mappa nuova esce a zero. Gli **avvisi** (A)
 qui non fanno uscire 1: un ponte stretto sul vuoto viola M1 e M2 di proposito.
