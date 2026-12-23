@@ -335,5 +335,82 @@ class ClasseDiPrestigioEOggetto(unittest.TestCase):
 
 
 
+PREGEN = ROOT / "10-stand-alone" / "Il-Drappo-di-Tarsilia" / "PREGEN-SEI-SCHEDE-PF1E.md"
+PG_SCHEDE = ROOT / "PG" / "schede"
+
+
+class PregenPF1e(unittest.TestCase):
+    """Le sei pregenerate PF1e (R-324): sei schede, non una; un numero sbagliato si vede (ADR-0126)."""
+
+    def _esegui(self, *argv):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = V.main([*argv, "--json"])
+        return rc, json.loads(buf.getvalue())
+
+    def test_pregen_pf1e_sei_schede(self):
+        rc, d = self._esegui(str(PREGEN))
+        self.assertEqual(d["schede"], 6)
+        # la violazione sull'iniziativa di Tesio (+2 col talento Iniziativa Migliorata) è corretta: +6
+        self.assertEqual(d["violazioni"], [])
+
+    def test_pregen_pf1e_sbagliata_bocciata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / PREGEN.name
+            testo = PREGEN.read_text(encoding="utf-8")
+            # la CA della prima scheda (Vanna Corsari) è 10+5+2+1 = 18: la si gonfia a 19
+            self.assertIn("**CA** 18, contatto 11", testo)
+            p.write_text(testo.replace("**CA** 18, contatto 11", "**CA** 19, contatto 11", 1), encoding="utf-8")
+            rc, d = self._esegui(str(p), "--check")
+        self.assertEqual(rc, 1)
+        v = [x for x in d["violazioni"] if x["regola"] == "numero.CA"]
+        self.assertEqual([(x["ha"], x["atteso"]) for x in v], [(19, 18)], d["violazioni"])
+        self.assertIn("VANNA", str(v[0].get("scheda", "")).upper())
+
+    def _variante(self, prima, dopo):
+        testo = PREGEN.read_text(encoding="utf-8")
+        self.assertIn(prima, testo)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / PREGEN.name
+            p.write_text(testo.replace(prima, dopo, 1), encoding="utf-8")
+            return self._esegui(str(p))[1]
+
+    def test_meno_unicode_non_salta_la_scheda(self):
+        d = self._variante("**Des** 13 (+1)", "**Des** 9 (\u22121)")
+        self.assertIn(("numero.contatto", 9), [(x["regola"], x["atteso"]) for x in d["violazioni"]], d["violazioni"])
+
+    def test_riga_illeggibile_si_dichiara(self):
+        for prima, dopo, regola in (("**CA** 18, contatto 11", "**CA** 18, contatto: 11", "numero.CA"),
+                                    ("**Des** 13 (+1)", "**Des** tredici", "numero.CA"),
+                                    ("**Iniziativa** +", "**Iniziativa** circa +", "numero.iniziativa")):
+            d = self._variante(prima, dopo)
+            self.assertIn(regola, [x["regola"] for x in d["non_verificabili"] if x["verifica"] == "difese"
+                                   and x["scheda"].startswith("1")], dopo)
+
+    def test_taglia_la_ca_di_nocca_si_verifica(self):
+        d = self._variante("**CA** 18, contatto 15", "**CA** 19, contatto 15")
+        v = [(x["ha"], x["atteso"]) for x in d["violazioni"] if x["regola"] == "numero.CA"]
+        self.assertEqual(v, [(19, 18)], d["violazioni"])
+
+    def test_fuori_dalle_pregenerate_si_conta_e_si_taglia_come_prima(self):
+        # un master senza recinti con più «Talenti» resta una scheda, e la copia generata non ricontata
+        arco = ROOT / "08_La Battaglia Di Hammerfist" / "ARC08-01-GUIDA-DM.md"
+        self.assertEqual(self._esegui(str(arco))[1]["schede"], 1)
+        hb = PREGEN.parent / "homebrew" / "DRAPPO-FASCICOLO-SCHEDE.hb.md"
+        d = self._esegui(str(hb))[1]
+        self.assertEqual((d["schede"], d["violazioni"]), (1, []))
+
+    def test_il_titolo_nei_master_resta_quello_piu_vicino(self):
+        for recinto in (["```statblocco", "Talenti: Allerta", "```"], ["Talenti: Allerta"]):
+            righe = ["## Capitolo", "### Grimjaw", *recinto, "## Altro", "### Gorthak", *recinto[:-1],
+                     recinto[-1] if len(recinto) > 1 else "Talenti: Robustezza"]
+            self.assertEqual([b["titolo"] for b in V._blocchi_dei_fatti(righe, "dnd35")], ["Grimjaw", "Gorthak"])
+
+    def test_pg_schede_una_per_pg(self):
+        rc, d = self._esegui(str(PG_SCHEDE))
+        self.assertEqual(d["schede"], 4)
+        self.assertEqual(d["violazioni"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
