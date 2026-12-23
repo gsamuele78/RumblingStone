@@ -132,6 +132,7 @@ Diamante (élite) · 💠 base corrosa del pilastro (crolla → ponte) · 🛡�
 profonde 18 m (J-L 01-04 e K-M 08-10: caduta 6d10, risalita Scalare CD 20) ·
 💚 geodi di cristallo alti 3-5 m (D-E 06-07 e N-O 06-07: copertura totale, PF 80,
 Durezza 8, si spaccano).
+@nome 🟫 ; Roccia frastagliata (terreno difficile)
 @north N
 @taglia G9 ; Grande
 @tipo tattica caverna

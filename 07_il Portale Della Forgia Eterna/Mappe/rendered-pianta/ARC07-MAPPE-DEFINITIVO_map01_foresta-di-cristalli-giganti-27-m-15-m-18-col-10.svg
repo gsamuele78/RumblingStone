@@ -885,7 +885,7 @@
 <circle cx="54" cy="489.5" r="7" fill="url(#g_9d4edd)" stroke="#2e2316"/>
 <text x="70" y="494" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Creatura speciale</text>
 <rect x="46" y="502" width="16" height="13" fill="#cfb98d" stroke="#2e2316" stroke-width="0.8"/>
-<text x="70" y="513" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Terra battuta / sentiero</text>
+<text x="70" y="513" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Roccia frastagliata (terreno difficile)</text>
 <use href="#nt_1f319" x="46" y="519" width="16" height="16"/>
 <text x="70" y="532" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Artemis (I04)</text>
 <use href="#nt_1f331" x="380" y="443" width="16" height="16"/>
