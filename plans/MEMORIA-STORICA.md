@@ -7072,7 +7072,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** (a) la tabella «Movement and Terrain» di `combat.md` non cita fonti. Il regolista non ha trovato le righe «Steep slope/rubble» 2 e «Dense undergrowth» 4 nel testo che aveva letto. Il controllo successivo le ha trovate in d20srd.org/srd/wilderness.htm, con condizioni che la tabella non dice: il pendio ripido costa 2 solo in salita, per le macerie la voce è «dense rubble» (2), il sottobosco da 4 l'SRD lo chiama «heavy undergrowth». File non toccato per queste righe. (b) `scripts/fase1.py` va in errore (`NotImplementedError`, riga 186) se riceve un percorso assoluto, perché passa il modello a `ROOT.glob`: annotato, non corretto.
 - **Trovato nel repo:** `skills/dnd-35-srd/references/combat.md` · `scripts/fase1.py`
 
-### MS-0575 · 2026-12-23 · R-352: un blocco chiuso male non si porta via mezzo booklet
+### MS-0576 · 2026-12-23 · R-352: un blocco chiuso male non si porta via mezzo booklet
 
 - **Data:** 2026-12-23
 - **PR:** —
