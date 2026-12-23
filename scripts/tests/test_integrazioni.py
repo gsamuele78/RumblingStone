@@ -1,19 +1,23 @@
 """R-236: integrazioni.toml, il caricatore di plugin e gli hook pluggy."""
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import json
 import shutil
 import sys
 import tempfile
 import tomllib
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import dm  # noqa: E402
+from dmcore import esecutore as e  # noqa: E402
 from dmcore import integrazioni as ig  # noqa: E402
 from dmcore import registro as reg  # noqa: E402
 
@@ -371,3 +375,62 @@ class TestDivisioneInPlugin(unittest.TestCase):
 
     def test_il_repo_rispetta_il_criterio(self):
         self.assertEqual(ig.controlla_divisione()["errori"], [])
+
+
+HOMEBREWERY = {"setup": ("homebrewery_setup", "setup.sh"), "start": ("homebrewery_start", "start.sh"),
+               "docker": ("homebrewery_docker", "setup-docker.sh"),
+               "docker-stop": ("homebrewery_docker_stop", "stop-docker.sh")}
+
+
+class TestPluginHomebrewery(unittest.TestCase):
+    """Il secondo pilota di R-236: gli script di Homebrewery sono tool di un plugin."""
+
+    def test_i_quattro_tool_sono_del_plugin_acceso_e_scrivono(self):
+        appartenenza = ig.appartenenza()
+        r = reg.costruisci(dm.costruisci_parser())
+        for tool, script in HOMEBREWERY.values():
+            self.assertEqual(appartenenza.get(tool), ("homebrewery", True), tool)
+            voce = r.get(tool)
+            self.assertEqual((voce["plugin"], voce["scrive"]), ("homebrewery", True), tool)
+
+    def test_disabilita_e_abilita_homebrewery_toglie_e_rimette_i_tool(self):
+        t = Path(tempfile.mkdtemp())
+        shutil.copy(ROOT / ig.FILE, t / ig.FILE)
+        shutil.copytree(ROOT / "plugins", t / "plugins", ignore=shutil.ignore_patterns("__pycache__"))
+        ids = {tool for tool, _ in HOMEBREWERY.values()}
+        ap = dm.costruisci_parser()
+        for acceso in (False, True):
+            ig.imposta(t, "homebrewery", acceso)
+            self.assertEqual(ids & ig.tool_spenti(t), set() if acceso else ids)
+            r = reg.costruisci(ap, appartenenza=ig.appartenenza(t))
+            self.assertEqual({i for i in ids if i in r}, ids if acceso else set())
+
+    def test_abilita_spento_i_tool_escono_dal_catalogo_di_mcp_e_api(self):
+        ids = {tool for tool, _ in HOMEBREWERY.values()}
+        self.assertLessEqual(ids, set(e.carica()))
+        with mock.patch.object(ig, "tool_spenti", return_value=set(ids)):
+            self.assertFalse(ids & set(e.carica()))
+
+    def test_dm_hype_acceso_lancia_lo_stesso_comando_di_prima(self):
+        for azione, (_, script) in HOMEBREWERY.items():
+            with mock.patch.object(dm.subprocess, "call", return_value=0) as call, \
+                    contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(dm.main(["hype", azione, "--extra"]), 0)
+            call.assert_called_once_with(["bash", str(dm.SCRIPTS / "homebrew-local" / script), "--extra"],
+                                         cwd=dm.REPO)
+
+    def test_dm_hype_spento_non_lancia_niente_e_dice_come_riaccendere(self):
+        spento = {tool: ("homebrewery", False) for tool, _ in HOMEBREWERY.values()}
+        for azione in HOMEBREWERY:
+            err = io.StringIO()
+            with mock.patch.object(ig, "appartenenza", return_value=spento), \
+                    mock.patch.object(dm.subprocess, "call") as call, contextlib.redirect_stderr(err):
+                self.assertEqual(dm.main(["hype", azione]), 2)
+            call.assert_not_called()
+            self.assertIn("«homebrewery» è spento", err.getvalue())
+            self.assertIn("dm.py integrazioni abilita homebrewery", err.getvalue())
+
+    def test_dm_hype_in_sola_lettura_e_rifiutato(self):
+        with mock.patch.object(dm.subprocess, "call") as call, contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(dm.main(["--sola-lettura", "hype", "docker-stop"]), 2)
+        call.assert_not_called()
