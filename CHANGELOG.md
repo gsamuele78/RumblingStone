@@ -18,7 +18,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ## [Non rilasciato]
 
 ### Aggiunto
-- Nei booklet stampati un titolo non resta più in fondo alla colonna senza il suo testo, e un numero lungo nel medaglione («0-bis») sta su una riga. Titoli e primo paragrafo sotto non hanno più il rientro di prima riga.
+- Nei booklet stampati un titolo resta in fondo alla colonna senza il suo testo molto più di rado (restano i casi sotto una tabella o una mappa salita in cima alla pagina), e un numero lungo nel medaglione («0-bis») sta su una riga. Titoli e primo paragrafo sotto non hanno più il rientro di prima riga. Corretto nelle carte da tavolo il nome che finiva incollato al numero.
 - I booklet stampati da Typst hanno il piè di pagina scelto dal DM: targa col numero nella colonna del fregio, filo d’oro, booklet a sinistra e capitolo a destra, una tinta per capitolo. `export_booklet_typst.py` accetta `--sigillo` e `--bandella` (R-335, ADR-0197).
 - I booklet da stampa hanno un indice con titoli brevi (due livelli, o i soli capitoli con `indice_profondita: 1`), senza EL né GS: il livello dell'incontro si legge accanto al titolo nella pagina. In stampa non c'è più «§»: ogni rimando dà il numero di pagina, e uno ambiguo ferma l'esportazione. Nei sorgenti il «§» resta, con le direttive `breve`, `livello`, `rimandi` e `detto`. La catena HTML e Homebrewery non cambia (R-336, ADR-0198).
 - I quattro avvisi `percorso/*` di `collaudo_mappe.py` dicono quanto è spesso l'ostacolo: «almeno N quadretti, M m» nel messaggio e il campo `spessore` nel JSON, con i metri alla scala della griglia. Nessun esito cambia (R-341).

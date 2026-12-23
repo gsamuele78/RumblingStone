@@ -125,7 +125,7 @@ Non si ridiscutono a ogni volume. Se una serve diversa, si cambia **il tema**.
 | **Schema o comando largo** | non è una mappa: scende di corpo in colonna fino a 5,5 pt, oltre le 78 celle scavalca le due colonne | una pagina A4 per una riga di `bash` lascia mezza colonna vuota |
 | **Corpo del testo** | 10,8 pt, interlinea 1,27 (ADR-0187; prima 10,2 pt) | voto cieco di Jfs 18/12: la variante più leggibile vince 16 a 4; costa il 5,5% di pagine (1.355 → 1.430 sui 23 manifest) |
 | **Riquadro** | `#leggi` = si legge ad alta voce, testo in tondo a 10 pt (prima corsivo a 9,4; ADR-0187) · `#nota` = regia del DM · `#riquadro` = regola opzionale | tre casi diversi che a occhio nudo devono restare diversi |
-| **Titolo** | `sticky`: non resta in fondo alla colonna senza il suo testo | è il difetto che si nota per primo sfogliando |
+| **Titolo** | blocco `sticky`: resta col testo che lo segue, salvo quando la tabella o la mappa della sezione sale in cima alla pagina (nodo R-350). Niente rientro di prima riga, né sul titolo né sul primo paragrafo sotto. Un numero di oltre due caratteri nel medaglione («0-bis») diventa una pastiglia. `titolo-visibile` (carte, schede) resta fuori da quel blocco | un titolo staccato dal suo testo si nota per primo sfogliando |
 | **Apertura di capitolo** | fregio + titolo a piena larghezza, e un **versale** sul primo paragrafo | dice dove sei prima che tu legga il titolo |
 | **Statistiche** | `#statblocco()`, mai prosa (ADR-0021) | a metà combattimento la CA non si cerca dentro un paragrafo |
 | **Margini** | speculari (`inside` 2.0 cm / `outside` 1.5 cm) | rilegato, il margine interno finisce nella piega |

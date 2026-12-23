@@ -7058,3 +7058,14 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Temi:** r-350 booklet titoli orfani fondo colonna sticky medaglione tabella float impaginazione typst
 - **Origine:** Jfs, 22/12, sulla prova completa del booklet di Terros: titoli soli in fondo colonna davanti alle tabelle.
 - **Testo:** `show heading` ridisegnava il titolo senza blocco e lo `sticky` di Typst si perdeva. Il tema ora lo rimette con `block(sticky: true)` attorno al titolo: dentro la regola di disegno il blocco dava 59 segnalibri all'indietro. Un numero di oltre due caratteri nel medaglione diventa una pastiglia. Effetto su tutti i titoli, non solo su quelli in fondo colonna: perdono il rientro di prima riga, lo perde anche il primo paragrafo sotto, gli spazi sono 1,1em sopra e 0,65em sotto e il titolo non sta più dentro un tag di paragrafo. Provato e scartato il float in fondo pagina, in tre varianti: l'indice dell'abbazia non convergeva e sbagliava 7 numeri. Provato e annullato prima del merge il titolo spostato dentro il float (R-345): 55 segnalibri all'indietro.
+
+### MS-0573 · 2026-12-23 · R-350, correzione: le carte da tavolo
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-350
+- **Temi:** r-350 carte da tavolo titolo-visibile sticky show heading spaziatura regressione drappo
+- **Origine:** secondo sguardo a freddo sul tema dopo la PR #1068, chiesto dal coordinatore.
+- **Testo:** il blocco `sticky` ridato ai titoli scavalcava il `set block` di `titolo-visibile`: nelle carte del Drappo il nome saliva di 15,6 pt fino al numero. Le misure della #1068 (pagine, segnalibri, titoli soli, tetti di stampa) non lo vedevano. Ora quei titoli portano l'etichetta `<fuori-flusso>` e il blocco li salta (`test_titolo_nella_carta.py`).
+- **Questioni aperte:** restano 8 titoli in fondo colonna contro main bd8a4e9d (7 sotto la propria tabella o mappa, 1 divisoria), misurati su 1440 → 1436 pagine; manca la rilettura di Jfs. MS-0572 è la PR #1068.
