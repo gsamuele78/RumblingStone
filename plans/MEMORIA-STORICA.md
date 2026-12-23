@@ -6978,3 +6978,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** sui PDF dei manifest, contro il tema con la linguetta lunga: testate sole 37 → 0, pagine con barre 5 → 1, 1446 pagine invariate; `pytest scripts/tests/test_tabelle_citazione.py`; `misura_stampa --tutti --check`.
 - **Questioni aperte:** la pagina 57 di PALIO-BOOKLET ha ancora la tabella spezzata nel sorgente. I titoli in fondo alla colonna restano: spostare il titolo col float a tutta pagina è stato provato (commit d95a5a3e) e annullato, perché il titolo finiva dopo il testo della sua sezione (55 segnalibri all'indietro in 12 volumi). Si riprendono in un nodo a parte.
 - **Trovato nel repo:** `scripts/export_booklet_typst.py` · `scripts/typst/tema-rumblingstone.typ` · `scripts/tests/test_tabelle_citazione.py`
+
+### MS-0567 · 2026-12-22 · R-336, indice a titoli brevi e rimandi senza «§»
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0198, ADR-0144, ADR-0145
+- **Nodo:** R-336
+- **Temi:** indice sommario booklet stampa rimandi paragrafo pagina EL GS segnalibri typst titoli-brevi
+- **Origine:** Jfs, 22/12, thread «Chiudere il piano standard stampa»: indice in una pagina a due livelli; poi «togli el dall inidice ma mettilo nella pagina»; poi ok a togliere «CR 15» dal titolo di Terros.
+- **Testo:** `scripts/dmcore/indice_stampa.py` e `scripts/typst/indice-stampa.typ` compongono l'indice e trasformano ogni «§» in pagina; i sorgenti tengono il «§» e le direttive `breve`, `livello`, `rimandi`, `detto`; un rimando ambiguo ferma l'esportazione. Piè di pagina e testatina non toccati (li sostituisce R-335).
+- **Decisioni:** EL fuori da indice e segnalibri, accanto al titolo nella pagina; GS nelle schede. GS 11 alla Sentinella Silenziosa dal «CR ~11» del master: scelta di chi ha implementato, detta al DM. Il volume d'arco tiene `indice_profondita: 1`.
+- **Forma dei rimandi:** il titolo si aggiunge solo se il rimando porta a un altro capitolo che non l'ha ancora nominato, mai in tabella; con la forma precedente il volume prendeva pagine in più per i soli rimandi. Scelta di chi ha implementato, da dire al DM.
+- **Misura:** main e44404ab → ramo: Terros 68 → 66 pagine, indice 3 → 1; volume ARC-07 320 → 320, ogni capitolo uguale; Drappo DM 91 → 87, indice 6 → 3; «§» nel testo del PDF 421 → 1, 1087 → 2, 465 → 0 (i tre rimasti stanno nelle mappe). 22 manifest compilati senza rimandi ambigui. Rimandi controllati in Terros 167 e Drappo 188 senza sbagli, volume 369 link di cui 9 dell'indice analitico non leggibili dallo script; il controllo prova che il numero porta a un titolo, non che sia quello giusto.
+- **Questioni aperte:** La catena HTML stampa ancora i «§»; A5 non provato; pagine interne non rilette tutte; «sez. N» verso fuori volume senza pagina; l'indice del Drappo DM è di tre pagine; nel Drappo il titolo del §6 è separato da un'immagine (c'era già).

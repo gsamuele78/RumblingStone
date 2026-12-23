@@ -1610,7 +1610,7 @@ muove, ed è fuori dallo scontro, costretto a guardare.
 
 {{monster,frame
 ## Sentinella Silenziosa (Golem di Mithral)
-*Costrutto Enorme*
+*Costrutto Enorme* · GS 11
 ___
 **Taglia** Enorme · **Spazio** 4,5 m (3×3 quadretti) · **Portata** 4,5 m (3 quadretti)
 **Iniziativa** +2
@@ -1739,7 +1739,7 @@ golem (~5.000 mo di frammenti di mithral).
 
 ---
 
-## §8 — BOSS: TERROS L'ANTICO (CR 15 · «Hard Mode» voluto) — economia d'azione 3.5
+## §8 — BOSS: TERROS L'ANTICO («Hard Mode» voluto) — economia d'azione 3.5
 
 ### SCENA 8 — Terros l'Antico
 
