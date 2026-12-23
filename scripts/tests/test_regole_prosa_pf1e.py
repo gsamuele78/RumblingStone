@@ -33,7 +33,8 @@ def _estrattore():
 
 def _prd_dir() -> Path | None:
     p = Path(os.environ.get("RS_PRD_CACHE", PRD_DEFAULT))
-    return p if (p / "book-cr.db").exists() else None
+    # os.path.exists, non Path.exists: in CI /root non è leggibile e Path.exists solleva invece di dire no
+    return p if os.path.exists(p / "book-cr.db") else None
 
 
 class Regole(unittest.TestCase):
