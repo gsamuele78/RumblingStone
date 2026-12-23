@@ -153,11 +153,15 @@ CANALI = ("unstable", "testing", "stable")
 ETA_URGENZA = {"low": 10, "medium": 5, "high": 2}
 ETA_STABLE = 14
 CORSE_STABLE = 10
+# Il visto di Jfs è un «Ok:» che comincia col suo nome: «Ok: no Jfs» non vale.
+RE_OK_JFS = re.compile(r"jfs(\s*\([^)]*\))?\s*$", re.I)
+RE_OK_NO = re.compile(r"no\b", re.I)
+MANCA_OK = "manca il visto di Jfs (Ok: Jfs)"
 STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_RIGA = re.compile(r"^  - (.+)$")
-RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Promozione|Ordine|Milestone|Collocato-da): ")
+RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Scheda-ok|Promozione|Ordine|Milestone|Collocato-da): ")
 RE_ONDATA = re.compile(r"^## .*Ondata ([A-Z])\b")
 RE_PROVA = re.compile(r"(?:#\d+|\b[0-9a-f]{7,40}\b)")
 RE_CHIUSURA = re.compile(r"^(Chiusura|Misura): (.*)$")
@@ -236,6 +240,12 @@ def controlla(punti: list[dict], ondate: set[str] | None = None,
         mis = p["campi"].get("Misura", "")
         if mis and "`" not in mis and "non verificabile" not in mis:
             errori.append(f"{i}: Misura senza comando fra apici né «non verificabile»")
+        scheda = p["campi"].get("Scheda-ok", "")
+        if scheda:
+            try:
+                dt.date.fromisoformat(scheda)
+            except ValueError:
+                errori.append(f"{i}: Scheda-ok «{scheda}» non è una data AAAA-MM-GG")
         ordn = p["campi"].get("Ordine", "")
         if ordn and not ordn.strip().isdigit():
             errori.append(f"{i}: Ordine «{ordn}» non è un numero intero (la sequenza concordata, ADR-0161)")
@@ -420,7 +430,8 @@ def promozioni(punti: list[dict], oggi: dt.date, corse: int | None = None, blocc
     Un nodo `testing` o `stable` ancora aperto sale quando il nodo del canale di sotto da cui
     dipende è chiuso da abbastanza giorni (Visto), nessun 🔴, bug o misura peggiore lo blocca
     (`blocchi`, passati da chi chiama), e per stable ci sono almeno CORSE_STABLE corse su main e
-    il visto di Jfs (`Ok: Jfs`, il karma di Bodhi). Non unisce niente: dice «pronto» o il motivo."""
+    il visto di Jfs (`Ok: Jfs`, il karma di Bodhi). Non unisce niente: dice «pronto» o il motivo.
+    Se manca solo il visto, `aspetta_jfs` chiede la scheda; con `Scheda-ok: data` non la richiede."""
     per_id = {p["id"]: p for p in punti}
     blocchi = blocchi or set()
     out = []
@@ -465,15 +476,40 @@ def promozioni(punti: list[dict], oggi: dt.date, corse: int | None = None, blocc
                 motivi.append("corse su main non misurate")
             elif corse < CORSE_STABLE:
                 motivi.append(f"corse su main {corse} su {CORSE_STABLE}")
-            if "jfs" not in c.get("Ok", "").lower():
-                motivi.append("manca il visto di Jfs (Ok: Jfs)")
+            if not RE_OK_JFS.match(c.get("Ok", "").strip()):
+                motivi.append(MANCA_OK)
+        aspetta_jfs = motivi == [MANCA_OK]
+        ok = c.get("Ok", "").strip()
+        if aspetta_jfs and RE_OK_NO.match(ok):
+            motivi = [f"Jfs ha detto no, resta in testing: {ok}"]
+            aspetta_jfs = False
+        elif aspetta_jfs and c.get("Scheda-ok"):
+            motivi = [f"scheda già inviata il {c['Scheda-ok']}, manca la risposta"]
+            aspetta_jfs = False
         if c.get("Promozione") and not motivi:
             motivi.append(f"promozione già proposta il {c['Promozione']}")
             gia = True
         else:
             gia = False
-        out.append({"nodo": p["id"], "da": da, "a": a, "pronto": not motivi, "gia": gia, "motivi": motivi})
+        out.append({"nodo": p["id"], "da": da, "a": a, "pronto": not motivi, "gia": gia, "motivi": motivi,
+                    "aspetta_jfs": aspetta_jfs, "titolo": p["titolo"], "giorni": giorni, "minimo": minimo})
     return out
+
+
+def schede_promozione(righe: list[dict], oggi: dt.date, corse: int | None) -> str:
+    """Il testo delle schede da mandare a Jfs per i nodi in cui manca solo il suo visto."""
+    schede = [f"""Scheda {x['nodo']}
+Domanda: Promuovo {x['nodo']} «{x['titolo']}» a stable?
+Misura: {x['giorni']} giorni in testing (minimo {x['minimo']}), {corse} corse verdi di piano.yml su main (minimo {CORSE_STABLE}; un indizio, non le corse del componente).
+Che cosa cambia: il componente passa al canale stable e il suo controllo diventa bloccante.
+Scelte:
+- «Sì, a stable» (consigliata)
+- «No, resta in testing (dimmi il motivo)»
+Consigliata: «Sì, a stable», solo per quanto lo script misura (età, corse, blocchi dichiarati).
+I falsi allarmi e il +5% di tempo lo script non li misura: vanno letti dai log prima di inviare la scheda.
+Dopo l'invio: scrivi «Scheda-ok: {oggi.isoformat()}» sulla riga «Padre:» del nodo; col sì aggiungi «Ok: Jfs», col no «Ok: no, motivo».
+""" for x in righe if x["aspetta_jfs"]]
+    return "\n".join(schede) if schede else "Nessuna scheda di promozione da inviare.\n"
 
 
 def metti_promozione(testo: str, nodo: str, oggi: dt.date) -> str | None:
@@ -2509,6 +2545,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="con --diff-nodo: il piano di main; i nodi uguali a main sono arrivati da lì (riallineo, ADR-0169)")
     ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge); registra anche l'esito di una collocazione dell'hook")
     ap.add_argument("--promozioni", action="store_true", help="chi può salire di canale e perché no (ADR-0099)")
+    ap.add_argument("--schede-promozione", action="store_true",
+                    help="il testo della scheda per Jfs di ogni nodo a cui manca solo il suo visto (non invia niente)")
     ap.add_argument("--proponi", default=None, metavar="NODO", help="scrive Promozione: oggi sul nodo pronto (la PR di promozione)")
     ap.add_argument("--corse", type=int, default=None, help="corse verdi su main, per la promozione a stable")
     ap.add_argument("--blocchi", default="", help="nodi con un 🔴, un bug o una misura peggiore, separati da virgola")
@@ -2649,7 +2687,9 @@ def main(argv: list[str] | None = None) -> int:
         if scelta:
             print(f"{nodo}: esito della collocazione registrato, ondata {scelta} ({REGISTRO_COLLOCA})")
         return 0
-    if a.promozioni or a.proponi:
+    if a.schede_promozione and a.corse is None:
+        ap.error("--schede-promozione vuole --corse N (le corse verdi su main)")
+    if a.promozioni or a.proponi or a.schede_promozione:
         r = promozioni(punti, oggi, a.corse, {x.strip() for x in a.blocchi.split(",") if x.strip()})
         if a.proponi:
             q = [x for x in r if x["nodo"] == a.proponi and x["pronto"]]
@@ -2660,8 +2700,11 @@ def main(argv: list[str] | None = None) -> int:
             f.write_text(nuovo, encoding="utf-8")
             print(f"{a.proponi}: promozione {q[0]['da']} → {q[0]['a']} proposta")
             return 0
+        if a.schede_promozione:
+            print(schede_promozione(r, oggi, a.corse), end="")
+            return 0
         for x in r:
-            esito = "PRONTO" if x["pronto"] else "fermo"
+            esito = "PRONTO" if x["pronto"] else "ASPETTA JFS" if x["aspetta_jfs"] else "fermo"
             print(f"{x['nodo']} {x['da']} → {x['a']}: {esito}" + ("" if x["pronto"] else " · " + "; ".join(x["motivi"])))
         return 0
     if a.colloca_esiti:

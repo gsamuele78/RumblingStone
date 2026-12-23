@@ -51,6 +51,7 @@ jobs:
       # pacchetto, non come la usiamo. Si toglie appena esce un Pillow corretto, e comunque da rivedere
       # entro il 2027-01-22.
       - name: Dipendenze — vulnerabilita' note (pip-audit, non bloccante)
+        # canale: testing dal 2026-09-24
         continue-on-error: true
         run: pip-audit -r requirements-dev.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
@@ -86,12 +87,14 @@ jobs:
       # plans/eval/componenti.json, o avere in ESENTI_CI la sua ragione. Testing:
       # non bloccante finché non si misura quanti ne restano fuori.
       - name: Verificatori fuori da CI e dal registro (tools_manifest --ci) — testing, non bloccante
+        # canale: testing dal 2026-12-05
         continue-on-error: true
         run: python scripts/tools_manifest.py --ci
 
       # R-274, canale unstable (ADR-0099): l'esempio di stato di scena contro il
       # contratto della sua mappa. Non ferma: i test dello stesso verificatore sì.
       - name: Stato di scena (stato_scena.py --check) — unstable, non bloccante
+        # canale: unstable dal 2026-12-22
         continue-on-error: true
         run: python scripts/stato_scena.py --check
 
@@ -99,10 +102,12 @@ jobs:
       # per job; le altre esecuzioni (3.14, versioni minime) hanno un motivo che il
       # comando stampa. canale: testing dal 2026-12-22, non bloccante.
       - name: Piattaforma — quante volte gira la suite, e perché (testing, non bloccante)
+        # canale: testing dal 2026-12-22
         continue-on-error: true
         run: python scripts/misura_piattaforma.py --check
 
       - name: Shell scripts lint (shellcheck) — non-blocking
+        # canale: testing dal 2026-07-24
         continue-on-error: true
         run: shellcheck -S warning scripts/*.sh || true
 
@@ -150,6 +155,7 @@ jobs:
       # testing non può bloccare un componente stable. Esce 1 anche se un
       # tetto è peggiorato rispetto al ramo di base (cricchetto, fetch-depth 0).
       - name: Component evals (eval_componenti.py) — testing, non bloccante (ADR-0155)
+        # canale: testing dal 2026-11-27
         continue-on-error: true
         env:
           BASE: ${{ github.base_ref || 'main' }}
@@ -212,6 +218,7 @@ jobs:
       # istantanee) 2 rotture vere e 0 falsi allarmi; 41% dei rimandi non
       # giudicabile. Le violazioni portate al DM stanno in IN_ATTESA.
       - name: Rimandi per sezione — non bloccante fino al 2026-12-04 (ADR-0148, testing)
+        # canale: testing dal 2026-11-20
         continue-on-error: true
         run: python scripts/verifica_rimandi.py --check
 
@@ -220,6 +227,7 @@ jobs:
       # completo e un INDICE.md generato che non resta indietro. Non bloccante
       # finché non passano 14 giorni e 10 run su main dal merge.
       - name: Indice dei prompt media — non bloccante (ADR-0172, testing)
+        # canale: testing dal 2026-12-06
         continue-on-error: true
         run: python scripts/indice_prompt.py --check
 
@@ -274,6 +282,7 @@ jobs:
       # lotto G4; ADR-0088). Canale testing (ADR-0099): non blocca finché il DM
       # non lo promuove. Se sale per una ragione: --update-baseline nello stesso commit.
       - name: Ratchet dei [INFERRED] aperti — non bloccante (ADR-0088, testing)
+        # canale: testing dal 2026-10-24
         continue-on-error: true
         run: python scripts/inventory_inferred.py --check
 
@@ -294,6 +303,7 @@ jobs:
         run: python scripts/validate_bestiario.py
 
       - name: Bestiario rules check (GS benchmark, flag policy) — non-blocking
+        # canale: testing dal 2026-07-10
         continue-on-error: true
         run: python scripts/validate_bestiario.py --rules
 
@@ -444,12 +454,14 @@ jobs:
       # caratteri per riga dalle metriche vere del font, e le coppie di colori
       # che sotto una dicromia diventano lo stesso colore. ADR-0032.
       - name: Tipografia — titoli, caratteri per riga, daltonismo (non bloccante)
+        # canale: testing dal 2026-09-02
         continue-on-error: true
         run: python scripts/validate_tipografia.py
 
       # ADR-0082, PIANO-COLLAUDO-E-GENERAZIONE-MAPPE V1: il rapporto del collaudo
       # delle mappe, in sola lettura. Non blocca: il gate a tetto e' il lotto V4.
       - name: Collaudo delle mappe (rapporto, non bloccante)
+        # canale: testing dal 2026-10-08
         continue-on-error: true
         run: python scripts/collaudo_mappe.py --solo-errori
 
@@ -457,6 +469,7 @@ jobs:
       # errori sono solo fatti (intestazione che mente, direttiva fuori griglia),
       # e il passo non blocca: lo storico ha ancora mappe da rifare.
       - name: Qualita' delle mappe (rapporto, non bloccante)
+        # canale: testing dal 2026-10-22
         continue-on-error: true
         run: python scripts/qualita_mappe.py --solo-errori
 
@@ -643,6 +656,7 @@ jobs:
       # continue-on-error.
       - name: Agenti toccati senza esito registrato — non bloccante (ADR-0148, testing)
         if: github.event_name == 'pull_request'
+        # canale: testing dal 2026-11-20
         continue-on-error: true
         run: python scripts/prove_skill.py cricchetto --rigoroso --base "origin/${{ github.base_ref }}"
 
@@ -711,6 +725,7 @@ jobs:
   python-314:
     name: Python 3.14 in prova — non bloccante
     runs-on: ubuntu-24.04
+    # canale: testing dal 2026-11-09
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
@@ -890,6 +905,7 @@ jobs:
       # il passo sopra ha appena compilato. Oggi nessun booklet le passa tutte:
       # il passo avvisa e non blocca finché il DM non sceglie la nuova struttura.
       - name: Standard del volume — non bloccante (ADR-0122, testing)
+        # canale: testing dal 2026-11-10
         continue-on-error: true
         run: |
           set -o pipefail
@@ -901,6 +917,7 @@ jobs:
       # l'area stampabile (5 mm), non copre il testo, non ha niente sotto e il suo
       # testo ha contrasto 4,5. Il confronto con main (`--base`) si fa a mano.
       - name: Il fregio del margine, misurato (R-287, testing, non bloccante)
+        # canale: testing dal 2026-12-18
         continue-on-error: true
         run: |
           set -o pipefail
@@ -911,6 +928,7 @@ jobs:
       # R-161: varianti_stampa compila il booklet tre volte e le misura. Lo
       # girano qui, dove typst e pymupdf ci sono, con un booklet vero.
       - name: Varianti di stampa compilate e misurate (testing, non bloccante)
+        # canale: testing dal 2026-12-05
         continue-on-error: true
         run: |
           python scripts/varianti_stampa.py \
@@ -921,6 +939,7 @@ jobs:
       # dichiarano la loro scheda; avvisa se i collegamenti calano o le taglie
       # della pianta non sono più quelle delle schede. Non ferma.
       - name: Pedine delle mappe contro le schede (testing, non bloccante)
+        # canale: testing dal 2026-11-11
         continue-on-error: true
         run: |
           set -o pipefail
@@ -1046,6 +1065,7 @@ jobs:
         run: ./scripts/sync-skills.sh --dry-run --no-build
 
       - name: shellcheck sugli .sh (avvisi e errori; non bloccante nel canale testing)
+        # canale: testing dal 2026-12-05
         continue-on-error: true
         run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
 
@@ -1113,6 +1133,7 @@ jobs:
   verificatori-regole:
     name: Verificatori delle regole sulle schede (ADR-0124, testing)
     runs-on: ubuntu-24.04
+    # canale: testing dal 2026-12-05
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
@@ -1139,6 +1160,7 @@ jobs:
   mcp-sdk:
     name: Server MCP con SDK ufficiale (R-305, testing)
     runs-on: ubuntu-24.04
+    # canale: testing dal 2026-12-21
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
@@ -1180,6 +1202,7 @@ jobs:
   mcp-sdk-bundle:
     name: Bundle di prova dell'SDK (${{ matrix.piattaforma }})
     runs-on: ubuntu-24.04
+    # canale: testing dal 2026-12-21
     continue-on-error: true
     strategy:
       fail-fast: false

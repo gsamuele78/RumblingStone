@@ -600,6 +600,73 @@ class Automatismi(unittest.TestCase):
         giovane = piano.replace("2026-11-01", "2026-11-25")
         self.assertIn("età 7 giorni su 14", esegui(giovane, "--promozioni", "--oggi", "2026-12-02", "--corse", "10").stdout)
 
+    def _stable(self, ok="", scheda="", visto="2026-11-01"):
+        """R-004 sale a stable da R-003 (testing, chiuso il `visto`)."""
+        sotto = punto("R-003", casella="x").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs").replace(
+            "Fonte: prova", f"Visto: #1 · abcdef01 · {visto} · a · Fonte: prova")
+        extra = (f" · Ok: {ok}" if ok else "") + (f" · Scheda-ok: {scheda}" if scheda else "")
+        su = punto("R-004", dip="R-003").replace("Resp: Jfs", f"Padre: A · Canale: stable{extra} · Resp: Jfs")
+        return dag() + "\n" + sotto + "\n" + su
+
+    def _promozioni(self, piano, *args):
+        return esegui(piano, "--promozioni", "--oggi", "2026-12-02", "--corse", "10", *args).stdout
+
+    def test_solo_il_visto_mancante_dice_aspetta_jfs(self):
+        out = self._promozioni(self._stable())
+        self.assertIn("R-004 testing → stable: ASPETTA JFS · manca il visto di Jfs (Ok: Jfs)\n", out)
+        self.assertNotRegex(out, r"(?m): PRONTO$")
+
+    def test_con_altri_motivi_resta_fermo(self):
+        out = self._promozioni(self._stable(visto="2026-11-25"))
+        self.assertIn("R-004 testing → stable: fermo · età 7 giorni su 14", out)
+        self.assertNotIn("ASPETTA JFS", out)
+
+    def test_scheda_gia_inviata_non_si_richiede(self):
+        piano = self._stable(scheda="2026-11-30")
+        out = self._promozioni(piano)
+        self.assertIn("R-004 testing → stable: fermo · scheda già inviata il 2026-11-30, manca la risposta", out)
+        self.assertEqual(esegui(piano, "--check").returncode, 0, esegui(piano, "--check").stdout)
+        self.assertIn("R-004 testing → stable: PRONTO", self._promozioni(self._stable(ok="Jfs", scheda="2026-11-30")))
+
+    def test_scheda_ok_vuole_una_data(self):
+        r = esegui(self._stable(scheda="ieri"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Scheda-ok «ieri» non è una data", r.stdout)
+
+    def test_ok_deve_iniziare_con_jfs(self):
+        self.assertIn("Jfs ha detto no", self._promozioni(self._stable(ok="no Jfs")))
+        self.assertIn(": PRONTO", self._promozioni(self._stable(ok="Jfs (card del 1/12)")))
+
+    def test_scheda_di_promozione(self):
+        r = esegui(self._stable(), "--schede-promozione", "--oggi", "2026-12-02", "--corse", "12")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for pezzo in ("Promuovo R-004 «Titolo R-004» a stable?", "31 giorni in testing", "12 corse verdi di piano.yml su main",
+                      "bloccante", "canale stable", "«Sì, a stable»", "«No, resta in testing (dimmi il motivo)»",
+                      "Consigliata", "falsi allarmi", "+5%", "non li misura", "prima di inviar",
+                      "Scheda-ok: 2026-12-02"):
+            self.assertIn(pezzo, r.stdout)
+
+    def test_il_no_di_jfs_si_legge(self):
+        out = self._promozioni(self._stable(ok="no, rumore", scheda="2026-11-30"))
+        self.assertIn("Jfs ha detto no, resta in testing: no, rumore", out)
+
+    def test_ok_jfs_seguito_da_un_no_non_promuove(self):
+        self.assertNotIn(": PRONTO", self._promozioni(self._stable(ok="Jfs ha detto no")))
+
+    def test_il_no_vale_anche_senza_scheda_ok(self):
+        self.assertIn("Jfs ha detto no", self._promozioni(self._stable(ok="no, rumore")))
+        self.assertIn("scheda già inviata", self._promozioni(self._stable(ok="nota: vedi log", scheda="2026-11-30")))
+
+    def test_schede_senza_corse_si_ferma(self):
+        r = esegui(self._stable(), "--schede-promozione", "--oggi", "2026-12-02")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("--corse", r.stderr)
+
+    def test_nessuna_scheda_lo_dice(self):
+        r = esegui(self._stable(scheda="2026-11-30"), "--schede-promozione", "--oggi", "2026-12-02", "--corse", "10")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.strip(), "Nessuna scheda di promozione da inviare.")
+
     def test_proponi_scrive_solo_il_nodo_e_non_due_volte(self):
         piano = self._catena()
         r, nuovo, _ = esegui_file(piano, "--proponi", "R-004", "--oggi", "2026-12-02")

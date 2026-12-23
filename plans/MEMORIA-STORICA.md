@@ -7243,3 +7243,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `pytest test_api.py test_interfaccia_locale.py`: 72 passati; con `-k motore` 10 passati.
 - **Verifica:** prova a mano in Chromium con e senza JavaScript; la CI non apre un browser.
 - **Questioni aperte:** il menu offre `pf1e` e gli altri anche con il sistema spento in `sistemi.toml`; le sei schermate curate non includono `verifica_scheda`, quindi lì la scelta oggi non ha campi da preselezionare.
+
+### MS-0586 · 2026-12-23 · R-128: l'ok per salire a stable si chiede a Jfs con una scheda
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0099, ADR-0161
+- **Nodo:** R-128
+- **Temi:** canali promozione stable testing scheda ok Jfs piano_ripresa
+- **Origine:** Jfs, 23/12: «la regola ci metti solo una aggiunta quando serve l'ok mandare un ok come scheda al thread master in modo che si possa accettare e renderlo stable».
+- **Testo:** `piano_ripresa.py --promozioni` dice `ASPETTA JFS` quando a un nodo diretto a stable manca solo il visto; `--schede-promozione` scrive la scheda; `Scheda-ok: data` evita di richiederla; `Ok:` vale solo se è «Jfs» (con al più una nota fra parentesi) e un «no» registra il rifiuto. La regola è l'addendum del 2026-12-23 di ADR-0099.
+- **Decisioni:** una scheda per componente; sì porta a stable, no lascia in testing col motivo. La scheda la porta il coordinatore dal suo controllo già attivo (passo 5c di `CONTROLLO-PROGRAMMATO.md`), perché GitHub Actions non scrive in chat e l'audit del lunedì era troppo lento. Ogni `continue-on-error` di `ci.yml` porta canale e data, con un test.
+- **Verifica:** misura in `plans/esperimenti/promozioni-2026-12-23/MISURE.md`: 322 corse `push` di `ci.yml` su `main` dal 9 al 23/12, nessuna promozione fatta.
+- **Questioni aperte:** nessun controllo verifica che la scheda sia partita; le corse contate dallo script sono quelle di `piano.yml`; i passi di `ci.yml` senza nodo `stable` non sono visti finché R-128 non è completo; falsi allarmi e +5% di tempo si leggono dai log a mano.

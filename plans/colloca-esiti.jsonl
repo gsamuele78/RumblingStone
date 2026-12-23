@@ -8,3 +8,5 @@
 {"id": "C-547e1aae", "esito_reale": "D", "data": "2026-12-20"}
 {"id": "C-c74ac93f", "data": "2026-12-21", "richiesta": "<wake reason=\"thread-computer-status\" current-time=\"2026-12-21T07:21:16Z\"> <project id=\"chan_019sykA", "modo": "base", "proposta": "I", "probabilita": 0.86, "fiducia": 0.58, "azione": "suggerito", "esito_reale": null}
 {"id": "C-c74ac93f", "esito_reale": "B", "data": "2026-12-21"}
+{"id": "C-1ba4ecab", "data": "2026-12-23", "richiesta": "<wake reason=\"thread-computer-status\" current-time=\"2026-12-23T15:49:29Z\"> <project id=\"chan_019sykA", "modo": "base", "proposta": "I", "probabilita": 0.86, "fiducia": 0.58, "azione": "suggerito", "esito_reale": null}
+{"id": "C-1ba4ecab", "esito_reale": "I", "data": "2026-12-23"}

@@ -1642,7 +1642,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] ogni `Image.open` di `scripts/` e `converters/` dichiara i formati che il repo usa (PNG, JPEG, WEBP; GIF solo nei due convertitori di pagine di terzi) e il TIFF non si apre · `python3 -m pytest -q scripts/tests/test_formati_immagini.py`
     - [x] un avviso di pip-audit escluso porta motivo, prova e data di rientro accanto a `--ignore-vuln` (caso GHSA-rr9w-vmjp-9cg9, rientro entro il 2027-01-22) · `grep -c "GHSA-rr9w-vmjp-9cg9" .github/workflows/ci.yml .github/workflows/dipendenze.yml`
-    - [ ] ogni passo con `continue-on-error` in `ci.yml` porta `# canale: testing dal AAAA-MM-GG` · `test "$(grep -c 'continue-on-error: true' .github/workflows/ci.yml)" = "$(grep -c '# canale: testing' .github/workflows/ci.yml)"`
+    - [x] ogni passo o job con `continue-on-error` in `ci.yml` porta `# canale: … dal AAAA-MM-GG` (unstable per lo stato di scena, testing per gli altri) · `python3 -m pytest -q scripts/tests/test_canali.py -k non_bloccante`
+    - [x] un nodo a cui manca solo il visto di Jfs risulta `ASPETTA JFS`, `--schede-promozione` ne scrive la scheda e `Scheda-ok:` evita il secondo invio (ADR-0099, addendum 2026-12-23) · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k "promozi or aspetta_jfs or scheda or ok_deve"`
 
 - [ ] **R-129** Ogni passo CI e ogni test nuovo entra in unstable, sale a testing e poi a stable
   - Padre: I · Ordine: 15 · Canale: unstable · Resp: `piattaforma` con `sviluppatore` · Dip: R-128 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:36), ADR-0099, R-128 · Parte dopo il merge della #560 · Milestone: continuo
@@ -2532,10 +2533,11 @@ Jfs (2/12, 09:44) chiede che il passaggio unstable → testing → stable segua 
 | britney: un pacchetto sale da unstable a testing dopo N giorni, N per urgenza (low 10, medium 5, high 2) | `Urgenza:` sul nodo (default medium) e gli stessi N, contati dal Visto del nodo del canale di sotto | sì, valori di Debian |
 | autopkgtest e bug critici: non sale se rompe qualcosa | il canale di sotto è chiuso, il nodo non è `[!]`, nessun 🔴 o bug con etichetta `bloccante` che citi il nodo, nessuna misura peggiore | in parte: 🔴, bug e misure si passano allo script (`--blocchi`), non li legge da solo |
 | Bodhi: l'aggiornamento va in stable con tempo in testing e karma positivo | stable vuole almeno 14 giorni, 10 corse su `main` (ADR-0099) e `Ok: Jfs` sul nodo | sì, con il karma ridotto al visto di Jfs: un solo manutentore |
-| «excuses»: perché un pacchetto non migra | `piano_ripresa.py --promozioni` stampa per ogni nodo PRONTO o il motivo del blocco; il job lo mette nel riepilogo del lunedì | sì |
+| «excuses»: perché un pacchetto non migra | `piano_ripresa.py --promozioni` stampa per ogni nodo PRONTO o il motivo del blocco; il job giornaliero lo mette nel riepilogo | sì |
+| Bodhi: chi può dare karma riceve la richiesta | a un nodo a cui manca solo il visto `--promozioni` dice `ASPETTA JFS`; `--schede-promozione` scrive la scheda, che una sessione Claude manda in chat (ADR-0099, addendum 2026-12-23) | in parte: GitHub Actions non scrive in chat |
 | migrazione automatica | lo script non cambia il canale e non unisce niente: scrive `Promozione: data` sul nodo in una PR in bozza, e la PR passa dalla coda di merge del coordinatore | in parte, di proposito: ADR-0099 vuole l'ok del DM |
 
-I valori di N vengono da Debian perché sono lo standard di fatto (regola 6 di AGENTS.md) e il repo non ha ancora una misura propria dei falsi allarmi: R-114 dirà se vanno cambiati. Per stable vale il maggiore fra l'età dell'urgenza e 14 giorni. Il job `promozioni` di `piano.yml` gira il lunedì e a richiesta; le corse su `main` sono quelle del workflow `piano.yml`, quindi per componenti che non toccano il piano il numero è un indizio, non una prova, e il bloccante vero resta `Ok: Jfs`.
+I valori di N vengono da Debian perché sono lo standard di fatto (regola 6 di AGENTS.md) e il repo non ha ancora una misura propria dei falsi allarmi: R-114 dirà se vanno cambiati. Per stable vale il maggiore fra l'età dell'urgenza e 14 giorni. Il job `promozioni` di `piano.yml` gira una volta al giorno (quattro orari di riserva, l'ora non è garantita) e a richiesta; le corse su `main` sono quelle del workflow `piano.yml`, quindi per componenti che non toccano il piano il numero è un indizio, non una prova, e il bloccante vero resta `Ok: Jfs`.
 
 **Non fatto**: il job non è mai girato su GitHub, la lettura delle etichette `bloccante` non è provata, e la misura peggiore del canale di sotto non la calcola nessuno, la dichiara chi apre la PR. Il rilascio resta legato a stable (ADR-0100).
 
