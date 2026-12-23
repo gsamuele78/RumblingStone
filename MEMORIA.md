@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350: nei booklet il titolo non resta in fondo alla colonna senza il suo conte… | 🟡 titoli soli 97 → 7 sui 22 manifest, segnalibri identici, `misura_stampa --tutti --check`; restano 6 titoli sotto la propria tabella e la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350: nei booklet il titolo non resta in fondo alla colonna senza il suo conte… | 🟡 titoli soli 95 → 8 sui 22 manifest, segnalibri identici, `misura_stampa --tutti --check`; restano 7 titoli sotto la propria tabella e la rilettura di Jfs |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 5: il lettore del danno legge la balista dalla tabella Siege Engine… | 🟡 non verificabili da 69 a 67 su 129 schede, violazioni 0, nessuna scheda cambiata; delle 67, 24 aspettano il DM e 43 non si chiudono senza un manuale che il r… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 4: i gradi di abilità e i prerequisiti di classe e di divinità dei… | 🟡 non verificabili da 73 a 69 su 129 schede, violazioni 0, nessuna scheda cambiata; chiuse Mounted Archery e Mounted Combat del goblin worg raider, classe e di… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-335: piè di pagina dei booklet con targa, filo d'oro, booklet a sinistra e ca… | 🟡 piè sui 22 manifest salvo carte e schede PG del Drappo, contrasto minimo 7,09:1, `misura_stampa --tutti --check`; resta la rilettura di Jfs |

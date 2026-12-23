@@ -2404,9 +2404,9 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-350** Nei booklet un titolo non resta in fondo alla colonna senza il suo contenuto
   - Padre: B · Canale: testing · Resp: `impaginatore` · Dip: R-335 · Dal: 2026-12-22 · Fonte: Jfs 2026-12-22 sulla prova completa del booklet di Terros · Budget: 10 · Milestone: v1.5.0
   - Chiusura: il `show heading` del tema ridà al titolo un blocco `sticky`; segnalibri e rimandi restano quelli di prima.
-  - Misura: `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`; sui 22 manifest col piè contro main 4ce4de5d i titoli in fondo colonna vanno da 97 a 7, le pagine da 1430 a 1426, con segnalibri identici.
-  - Limite dichiarato: 6 titoli restano sotto la propria tabella o mappa salita in cima alla pagina (volume d'arco 07, pp. 96, 99 e 298; serata Resurrezione p. 35; Palio p. 42; abbazia p. 7); il settimo è la pagina divisoria «Appendice: le mappe». Mandare il float in fondo pagina li curava ma sbagliava 7 numeri dell'indice dell'abbazia.
-  - Seguito possibile: una direttiva nei sorgenti per i soli 6 casi. Non provata, non in questo nodo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`; sui 22 manifest col piè contro main bd8a4e9d i titoli in fondo colonna vanno da 95 a 8, le pagine da 1440 a 1435, con segnalibri identici.
+  - Limite dichiarato: 7 titoli restano sotto la propria tabella o mappa salita in cima alla pagina (volume d'arco 07, pp. 96, 99 e 302; serata Resurrezione p. 35; sessione Terros p. 47; Palio p. 42; abbazia p. 7); l'ottavo è la pagina divisoria «Appendice: le mappe». Mandare il float in fondo pagina li curava ma sbagliava 7 numeri dell'indice dell'abbazia.
+  - Seguito possibile: una direttiva nei sorgenti per i soli 7 casi. Non provata, non in questo nodo.
   - Criteri:
     - [x] il titolo ha sotto il suo testo nella stessa colonna e il segnalibro punta alla sua pagina · `python3 -m pytest -q scripts/tests/test_titoli_in_colonna.py`
     - [x] un numero lungo nel medaglione di un titolo («0-bis») sta su una riga · `python3 -m pytest -q scripts/tests/test_medaglione.py`
