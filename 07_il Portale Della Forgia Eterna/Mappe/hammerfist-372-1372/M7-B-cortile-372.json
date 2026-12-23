@@ -941,7 +941,7 @@
     "Canone DM 2026-12-22: cinta alta 10,5 m; camminamento sul colmo largo 3 m = 2 quadretti (🔳). Due scale lungo le facce interne, non simmetriche. Ovest: C08-C15 (12 m, circa 41°), sale a S, piede in C08 lontano dalla porta, pianerottolo in cima in C16 accanto al colmo (B16 e C17). Est: V06-V14 (13,5 m, circa 38°), sale a N, piede a sud, pianerottolo in cima in V05 accanto al colmo (W05). Pianerottoli a +10,5 m; scale sotto i 45°, nessun costo di movimento in più (SRD, gradual stairs). Dal primo gradino al pianerottolo: 6 m, ovest 1 round ed est 2; 9 m, 1 round. Varchi a terra: M17 sotto la porta principale, V17-W17 per la postierla; la fucina in B05-B06 interrompe il colmo ovest.",
     "Passaggio segreto non disegnato: nota DM [INFERRED] accanto alla statua (L-M05), fonte ARC08-DEF-2 r.878 (mai aperto nel 1372), decide il DM."
   ],
-  "deroghe": [{"codice": "legenda/funzione-opposta", "motivo": "il camminamento e' il colmo del muro, a +10,5 m: ci si cammina sopra, quindi e' la pedana rialzata e non il muro pieno; dal cortile si sale solo dalle due scale"}, {"codice": "posa/nel-muro", "motivo": "porta principale, postierla e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro"}],
+  "deroghe": [{"codice": "posa/nel-muro", "motivo": "porta principale, postierla e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro"}],
   "nomi_in_legenda": {"🔳": "Camminamento sulle mura, +10,5 m", "🪜": "Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)", "🚪": "A terra: porta principale, della montagna, postierla"},
   "simboli_locali": {
     "☁️": "zona aerea: serve volo o gittata"

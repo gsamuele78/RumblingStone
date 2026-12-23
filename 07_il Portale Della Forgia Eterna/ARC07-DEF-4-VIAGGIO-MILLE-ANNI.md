@@ -418,7 +418,7 @@ Il read-aloud apre la **Scena 10**, ed è quello su cui si chiude la prima delle
 sessioni del viaggio<!-- storico --> (la serata del 2026-09-25)<!-- /storico -->.
 
 **Terreno (callout):** camminamento in cima alle mura (+10,5 m,
-largo 3 m, con scale dal cortile: su M7-B due rampe lungo le facce interne, C08-C16 a ovest e V06-V14 a est) `[CANONE — DM 2026-12-22]`; brecce dove gli
+largo 3 m, con scale dal cortile: su M7-B due rampe lungo le facce interne, C08-C15 a ovest, col pianerottolo in C16, e V06-V14 a est, col pianerottolo in V05) `[CANONE — DM 2026-12-22]`; brecce dove gli
 arieti mordono; scale d'assedio (Forza per rovesciarle); il cortile interno
 dove, alla fine, Skullcrusher cala. Vedi M7-B (arena del duello).
 
@@ -5629,7 +5629,7 @@ LEGENDA · ☁️ zona aerea, righe 01-02 (serve volo o gittata) · ⚫ Skullcru
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
 principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
-🔳 camminamento sul colmo delle mura (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
+🔳 pedana rialzata, il camminamento sul colmo (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
 dal cortile al camminamento (pianerottoli in C16 e V05, a +10,5 m;
 salita con 6 m: ovest 1 round, est 2; con 9 m: 1 round) · 🚪 porta principale (L-M18), postierla
 (W18) e porta della montagna (O-P04), tutte a livello del cortile · 🔵 PG e Re Thorek I ·
@@ -5639,7 +5639,6 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 @nome 🪜 ; Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)
 @nome 🚪 ; A terra: porta principale, della montagna, postierla
 @north N
-@deroga legenda/funzione-opposta ; il camminamento e' il colmo del muro, a +10,5 m: ci si cammina sopra, quindi e' la pedana rialzata e non il muro pieno; dal cortile si sale solo dalle due scale
 @deroga posa/nel-muro ; porta principale, postierla e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik

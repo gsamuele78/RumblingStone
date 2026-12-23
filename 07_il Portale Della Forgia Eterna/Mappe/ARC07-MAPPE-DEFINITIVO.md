@@ -701,7 +701,7 @@ LEGENDA · ☁️ zona aerea, righe 01-02 (serve volo o gittata) · ⚫ Skullcru
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
 principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
-🔳 camminamento sul colmo delle mura (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
+🔳 pedana rialzata, il camminamento sul colmo (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
 dal cortile al camminamento (pianerottoli in C16 e V05, a +10,5 m;
 salita con 6 m: ovest 1 round, est 2; con 9 m: 1 round) · 🚪 porta principale (L-M18), postierla
 (W18) e porta della montagna (O-P04), tutte a livello del cortile · 🔵 PG e Re Thorek I ·
@@ -711,7 +711,6 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 @nome 🪜 ; Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)
 @nome 🚪 ; A terra: porta principale, della montagna, postierla
 @north N
-@deroga legenda/funzione-opposta ; il camminamento e' il colmo del muro, a +10,5 m: ci si cammina sopra, quindi e' la pedana rialzata e non il muro pieno; dal cortile si sale solo dalle due scale
 @deroga posa/nel-muro ; porta principale, postierla e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
@@ -752,7 +751,7 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
   rampa), che sale a sud dal piede in C08, lontano dalla porta, al pianerottolo
   in C16 accanto al colmo; a est V06-V14 (9 quadretti, 13,5 m), che sale a nord
   fino al pianerottolo in V05. I due pianerottoli sono a quota **+10,5 m**. Le
-  rampe stanno sotto i 45° (circa 41° e 38°): per l'SRD sono scale non ripide,
+  rampe stanno sotto i 45° (circa 41° e 38°): per l'SRD (capitolo Dungeons, «Stairs») sono scale non ripide,
   che non costano movimento in più, e chi attacca in mischia un nemico più in
   basso ha +1. Dal primo gradino al pianerottolo, con due azioni di movimento
   se serve: **con 6 m** ovest un round, est due round; **con 9 m** un round per

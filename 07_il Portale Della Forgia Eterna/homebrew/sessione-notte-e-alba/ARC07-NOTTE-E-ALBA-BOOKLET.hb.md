@@ -2697,7 +2697,7 @@ Il read-aloud apre la **Scena 10**, ed è quello su cui si chiude la prima delle
 sessioni del viaggio.
 
 **Terreno (callout):** camminamento in cima alle mura (+10,5 m,
-largo 3 m, con scale dal cortile: su M7-B due rampe lungo le facce interne, C08-C16 a ovest e V06-V14 a est); brecce dove gli
+largo 3 m, con scale dal cortile: su M7-B due rampe lungo le facce interne, C08-C15 a ovest, col pianerottolo in C16, e V06-V14 a est, col pianerottolo in V05); brecce dove gli
 arieti mordono; scale d'assedio (Forza per rovesciarle); il cortile interno
 dove, alla fine, Skullcrusher cala. Vedi M7-B (arena del duello).
 
