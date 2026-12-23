@@ -7270,3 +7270,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `plans/esperimenti/promozioni-2026-12-23/MISURE.md`: corse `push` di `ci.yml` su `main` dal 9 al 23/12, zero rosse per gli otto controlli.
 - **Limite:** il ruleset di `main` richiede solo «Validate skills & scripts», «Build skill packages», «Convertitori (import su 3.13)» e «Riscontro SRD (ARC-08)». Pedine e varianti (job «Misure di stampa dei booklet») e verificatori (job «Verificatori delle regole sulle schede (ADR-0124)») diventano rossi ma non fermano il merge finché Jfs non aggiunge i due job dal web.
 - **Questioni aperte:** la voce `instradamento_agenti` di `plans/eval/componenti.json` e scikit-learn restano `testing`, ma il runner ora blocca anche su di loro, contro ADR-0099: scelta di Jfs. Il +5% di tempo e il «nessun test in meno» di ADR-0099 §3 non sono misurati.
+
+### MS-0589 · 2026-12-23 · R-236: l'editor Homebrewery passa dal meccanismo dei plugin
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0004, ADR-0181, ADR-0193
+- **Nodo:** R-236
+- **Temi:** plugin integrazioni homebrewery dm.py hype side_effects system MCP API languagetool timeout
+- **Origine:** il secondo pilota chiesto dalla «Chiusura» di R-236 (ComfyUI era già in `plugins/immagini`); numero di voce provvisorio fino al merge.
+- **Testo:** `plugins/homebrewery` (acceso nel repo) possiede `homebrewery_setup`, `homebrewery_start`, `homebrewery_docker` e `homebrewery_docker_stop`, sugli script di `scripts/homebrew-local/`. Spento, `dm.py hype` esce 2 e dice `dm.py integrazioni abilita homebrewery`; acceso, lancia lo stesso comando di prima. `docker`, `node` e `npm` sono nel registro di `binari.py`.
+- **Decisioni:** i quattro tool sono `system: true`, perché cambiano la macchina (clone, `npm install`, container, un server che non termina) e solo marcati come scrittura partivano da MCP e API con `--allow-write`. Si lanciano da `dm.py hype` o dalla shell. `hype_homebrew.py` resta nel nucleo: non usa rete né eseguibili esterni.
+- **Misura:** tool del manifest 197 → 201, registro 224 → 228, catalogo MCP 184 e percorsi di `openapi.json` 188 invariati.
+- **Verifica:** `test_integrazioni.py` e `test_api.py` con `subprocess` finto: nessuno script Homebrewery è stato eseguito davvero.
+- **Questioni aperte:** `avvia_languagetool` non è `system` e non scrive canone, quindi parte da MCP e API anche in sola lettura; il timeout dell'esecutore (`subprocess.run`) uccide solo il figlio diretto; i quattro script Homebrewery restano da provare su una macchina con Docker o con Node e MongoDB.
