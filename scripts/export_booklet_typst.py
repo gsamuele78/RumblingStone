@@ -704,8 +704,13 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             if ultimo_titolo:
                 forza += " sezione: " + json.dumps(_testo_semplice(ultimo_titolo), ensure_ascii=False) + ","
             forza_tabella = None
+            titoli = [] if aperte else _titoli_della_tabella(out, righe, i)
             testa_typ = f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}"
-            out.append(testa_typ + presenta)
+            if titoli:
+                # il titolo va con la tabella, che può salire in cima alla pagina
+                out += [testa_typ + presenta + " titolo: [", *titoli, "],"]
+            else:
+                out.append(testa_typ + presenta)
             presenta = ""
             out += [f"  [*{inline(h)}*]," if h.strip() else "  []," for h in testa]
             for r in corpo:
@@ -1222,6 +1227,27 @@ def introduce_sotto_elenco(righe: list[str], prima: int, ultima: int) -> bool:
 
 _RIGA_TITOLO = re.compile(r"\s*(>\s*)*#{1,6}\s")
 _PALO = re.compile(r"(?<!\\)\|")
+
+
+def _titoli_della_tabella(out: list[str], righe: list[str], dopo: int) -> list[str]:
+    """Toglie da `out`, e restituisce, i titoli di una tabella che chiude il capitolo.
+
+    Vale se fra titolo e tabella non c'è altro e dalla riga `dopo` in poi non
+    viene niente. Con un'altra sezione dopo, un float rimandato alla pagina
+    seguente se la lascerebbe passare davanti (33 casi nei booklet, R-348).
+    Il livello 1 apre un capitolo e non si sposta.
+    """
+    for r in righe[dopo:]:
+        t = r.strip()
+        if t and not re.match(r"---+$", t) and not (t.startswith("<!--") and t.endswith("-->")):
+            return []
+    k = len(out)
+    while k and (not out[k - 1].strip() or re.match(r"={2,6} ", out[k - 1])):
+        k -= 1
+    titoli = [r for r in out[k:] if r.strip()]
+    if titoli:
+        del out[k:]
+    return titoli
 
 
 def _tabelle_con_opposto(righe: list[str]) -> None:

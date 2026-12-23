@@ -895,7 +895,10 @@
 // scavalcando porta con sé una riga che dice a quale sezione appartiene.
 // `presenta`: la riga che nel master precede la tabella. Sta con lei: in colonna
 // attaccata alla testata (`attacco`), e dentro il float quando la tabella scavalca.
-#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, rientro: false, ..celle) = {
+// `titolo`: il titolo (o i titoli) di una tabella che chiude il capitolo.
+// Lasciato nel flusso, un float in cima alla pagina ci finisce sopra: viaggia
+// con la tabella, al posto della riga di `sezione` (R-348).
+#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, ..celle) = {
   let griglia = table(
     columns: n,
     stroke: none,
@@ -908,6 +911,7 @@
     ..celle.pos().slice(n),
   )
   let corpo = {
+    titolo
     if presenta != none { attacco(presenta, tabella: true, rientro: rientro) }
     block(breakable: true, griglia)
   }
@@ -926,7 +930,8 @@
   // Alba p. 114, Resurrezione p. 128; validate_corredo, 98 difetti).
   let dove = top
   let dentro = [
-    #if sezione != none [
+    #titolo
+    #if sezione != none and titolo == none [
       #text(font: TITOLI, size: 7.5pt, fill: seppia, tracking: 0.3pt)[#upper(sezione)]
       #v(-4pt)
     ]

@@ -40,7 +40,7 @@ Nella colonna «Che cosa manca», ciò che oggi nessuna macchina controlla.
 | **Rimandi con la pagina**, niente «§» | ADR-0198, [ADR-0144](../../plans/adr/ADR-0144-due-stampe-per-arco-e-rimandi-con-la-pagina.md) | l'esportazione si ferma su un rimando ambiguo; `test_indice_stampa.py`; tetto `rimandi_sbagliati` per i rimandi alle schede | **nessuno conta i «§»** nel PDF; che il numero porti al titolo giusto lo dice la rilettura |
 | **Piè di pagina**: targa col numero, filo d'oro, booklet a sinistra e capitolo a destra, una tinta per capitolo | [ADR-0197](../../plans/adr/ADR-0197-il-pie-di-pagina-ha-la-targa-il-filo-d-oro-e-una-tinta-per-capitolo.md); tema, `fregio=piede` | tetto `pagine_senza_pie` | fuori l'A5, le carte e le schede a modello proprio; disegno e tinte non hanno cancello |
 | **Linguetta** solo sulle pagine destre, a 5 mm dal bordo, sopra il vuoto | [ADR-0184](../../plans/adr/ADR-0184-il-booklet-ha-un-fregio-nel-margine-esterno.md), [ADR-0189](../../plans/adr/ADR-0189-il-fregio-e-una-linguetta-lunga-con-le-parti-del-capitolo.md), ADR-0197 | `misura_fregio.py PDF --check`; `test_misura_fregio.py` | in CI **non blocca** e guarda un booklet solo |
-| **Titoli col loro testo**, mai in fondo alla colonna; numero lungo del medaglione su una riga | nodo R-350 del piano di ripresa; `show heading` del tema | `test_titoli_in_colonna.py`, `test_medaglione.py`, `test_titolo_nella_carta.py` | **nessun tetto sui booklet veri**; restano 7 titoli sotto la propria tabella o mappa salita in cima |
+| **Titoli col loro testo**, mai in fondo alla colonna; numero lungo del medaglione su una riga | nodo R-350 del piano di ripresa; `show heading` del tema | `test_titoli_in_colonna.py`, `test_medaglione.py`, `test_titolo_nella_carta.py`, `test_titolo_con_tabella.py` | **nessun tetto sui booklet veri**; un titolo può ancora stare sotto la propria tabella o mappa salita in cima (vedi «Il titolo e la tabella che sale») |
 | **Titoli ed elenchi citati** stampati come tali, senza «###» né trattini a vista | nodo R-355; `md_to_typ` | `test_titolo_nel_riquadro.py` | **nessuna misura sul PDF** |
 | **Tabelle**: fino a tre colonne stanno in colonna, scavalcano oltre 12 cm; da quattro a tutta pagina | [ADR-0188](../../plans/adr/ADR-0188-le-tabelle-seguono-gli-ap-con-una-guardia-sull-altezza.md) | `test_tabella_colonna.py`, `test_booklets.py` (classe `TestTabelleLargheCompilate`), `test_tabelle_citazione.py` | sui booklet veri c'è solo il tetto `fuori_margine` |
 | **Scheda a due colonne** dentro il riquadro, nelle pagine a una colonna | [ADR-0133](../../plans/adr/ADR-0133-la-scheda-a-tutta-pagina-va-su-due-colonne.md) (tenuta da Jfs il 22/12; l'ADR dice ancora «in prova») | `test_scheda_due_colonne.py`; tetto `schede_spezzate` | la lunghezza delle righe non ha tetto |
@@ -50,3 +50,22 @@ Nella colonna «Che cosa manca», ciò che oggi nessuna macchina controlla.
 
 I tetti di `immagini_sotto_300dpi` e `testi_sotto_minimo` oggi non sono a zero:
 impediscono di peggiorare, non dicono che il volume è pulito.
+
+## Il titolo e la tabella che sale
+
+Se una tabella chiude il capitolo, il suo titolo viaggia con lei: quando la
+tabella sale a tutta pagina, il titolo le sta sopra (`_titoli_della_tabella`
+nell'esportatore, `titolo:` di `tabella` nel tema).
+
+La regola non vale quando dopo la tabella viene altro nel capitolo. La prova
+del 2026-12-23 la estendeva alle sezioni seguite da un altro titolo: in 33
+punti la tabella passava alla pagina dopo col suo titolo, e il titolo della
+sezione seguente la precedeva. In quei casi il titolo resta nel flusso e la
+tabella porta in testa la riga con il nome della sezione, quindi può ancora
+stampare sopra il proprio titolo.
+
+Misura sui 22 booklet il 2026-12-23, prima e dopo la regola: pagine 1432 e
+1432, titoli senza niente sotto in colonna da 10 a 6, pagine col titolo sotto
+la riga di sezione omonima da 63 a 61, segnalibri fuori ordine 0 e 0. I due
+conteggi sui titoli vengono da uno script di sessione che non è nel repo e
+contano anche falsi positivi (capolettera, frammenti in Cinzel).
