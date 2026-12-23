@@ -116,7 +116,7 @@
     },
     "north": {
       "type": "string",
-      "description": "Orientamento cartografico: verso in alto della mappa. Valori N/NE/E/SE/S/SW/W/NW oppure gradi (0-359). Ruota la bussola nell'SVG. Default: N (nord in alto)."
+      "description": "Orientamento cartografico: dove punta il nord, in senso orario dall'alto del disegno (E = nord a destra). Valori N/NE/E/SE/S/SW/W/NW oppure gradi (0-359). Ruota la bussola nell'SVG. Default: N (nord in alto)."
     },
     "sale": {
       "type": "array",

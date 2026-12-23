@@ -7297,7 +7297,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** pregenerate da 1 scheda, 0 violazioni, 3 non verificabili a 6 schede, 1 violazione, 3 non verificabili; dopo la correzione 0 violazioni. `PG/schede` da 0 a 4 schede. Bestiario 129 schede, 0 violazioni, 67 non verificabili, prima e dopo. 74 test verdi in `test_verifica_scheda.py` e `test_validate_pg.py`.
 - **Questioni aperte:** le 3 voci non verificabili delle pregenerate restano. La rilettura a freddo di c108e011 aveva trovato quattro difetti (titoli e conteggi spostati nei master, meno tipografico, riga illeggibile taciuta, voce «taglia» mancante), corretti in un commit a parte.
 
-### MS-???? · 2026-12-23 · R-346: i simboli delle mappe entrano accesi per mappa
+### MS-0593 · 2026-12-23 · R-346: i simboli delle mappe entrano accesi per mappa
 
 - **Data:** 2026-12-23
 - **PR:** —

@@ -11,7 +11,7 @@ Sulle mappe di Hammerfist difensori e orda erano cerchi colorati uguali fra loro
 
 ## Decisione
 
-1. **Lo stile si accende mappa per mappa** con la riga `@stile simboli` nel blocco della griglia. Senza, la mappa passa da `render_map_classico.py` e `render_map_classico_pianta.py`, copie congelate del renderer di prima: l'SVG resta byte per byte quello di prima (`validate_maps.py`). Le copie non si modificano e si cancellano quando tutte le mappe sono passate.
+1. **Lo stile si accende mappa per mappa** con la riga `@stile simboli` nel blocco della griglia. Senza, la mappa passa da `render_map_classico.py` e `render_map_classico_pianta.py`, copie congelate del renderer di prima: l'SVG resta byte per byte quello di prima (`validate_maps.py`). Le copie non si modificano e si cancellano quando tutte le mappe sono passate. Fa eccezione la legenda da stampa a più fogli del punto 11: `render_map_classico_pianta.py` la porta perché vale per tutte le mappe, e i fogli che stavano in una pagina restano identici.
 2. **La casella è di 1,5 m.** Una creatura Media occupa 1 casella, una Grande 4 (2×2), una Enorme 9 (3×3), anche sulle mappe a 3 m per quadretto, che disegnano una griglia fine e lo scrivono nella riga di scala. La taglia viene dalla scheda.
 3. **I numeri di una schiera vengono dal testo** (`@forze`), non dall'area colorata.
 4. **I nostri hanno il segnalino dorato con due lettere**, l'orda un rombo rosso col segno del tipo, i capi nominati un rombo nero col nome, le Cantatrici la nota.

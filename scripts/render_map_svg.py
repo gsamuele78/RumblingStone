@@ -22,7 +22,7 @@ emits print-quality SVG battlemaps in the "pergamena" (parchment) style:
 Optional `@`-directives inside the fenced block (after the grid) add a
 professional overlay + an "INDICAZIONI" legend — orientation, movement
 routes, numbered callouts and labelled zones (see parse_annotations):
-    @north <deg|N|NE|E|SE|S|SW|W|NW>   rotate the compass ("up" = this dir)
+    @north <deg|N|NE|E|SE|S|SW|W|NW>   where north points, clockwise from the top
     @path  <label> ; <c1 c2 c3 ...[ loop]> ; [#rrggbb]   movement route
     @mark  <n> ; <coord> ; <text>                        numbered callout
     @zone  <c1-c2> ; <text>                               labelled area
@@ -1016,7 +1016,7 @@ def col_label(i: int) -> str:
 # rendered as an overlay + an "INDICAZIONI" legend. Coordinates use the same
 # A1 labels as the ruler (column letters + printed row number), e.g. "M6".
 #
-#   @north <deg|N|NE|E|SE|S|SW|W|NW>   rotate the compass ("up" = this dir)
+#   @north <deg|N|NE|E|SE|S|SW|W|NW>   where north points, clockwise from the top
 #   @path  <label> ; <c1 c2 c3 ...[ loop]> ; [#rrggbb]
 #   @mark  <n> ; <coord> ; <text>
 #   @zone  <c1-c2> ; <text>            (c1 top-left, c2 bottom-right)
