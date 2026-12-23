@@ -15,7 +15,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import api_rotte  # noqa: E402
 import dm  # noqa: E402
+import motore_scheda  # noqa: E402
 from dmcore import esecutore as e  # noqa: E402
+from dmcore import interfacce as ifc  # noqa: E402
+from dmcore import sistemi  # noqa: E402
 
 TOKEN = "token-di-prova"
 
@@ -33,12 +36,16 @@ class Base(unittest.TestCase):
     scrittura = False
 
     @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return {"lento": _tool_finto(cartella, "lento", 0.6),
+                "svelto": _tool_finto(cartella, "svelto", 0.0),
+                "scrive_canone": {**_tool_finto(cartella, "scrive_canone", 0.0),
+                                  "side_effects": {"writes_canon": True, "git_commit": False}}}
+
+    @classmethod
     def setUpClass(cls):
         cls._tmp = tempfile.TemporaryDirectory()
-        cls.catalogo = {"lento": _tool_finto(Path(cls._tmp.name), "lento", 0.6),
-                        "svelto": _tool_finto(Path(cls._tmp.name), "svelto", 0.0),
-                        "scrive_canone": {**_tool_finto(Path(cls._tmp.name), "scrive_canone", 0.0),
-                                          "side_effects": {"writes_canon": True, "git_commit": False}}}
+        cls.catalogo = cls.crea_catalogo(Path(cls._tmp.name))
         cls.server = api_rotte.crea_server(cls.catalogo, cls.scrittura, TOKEN, 0)
         cls.porta = cls.server.server_address[1]
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
@@ -214,6 +221,33 @@ class TestScrittura(Base):
         stato, busta, _ = self.chiedi("POST", "/v1/tool/scrive_canone", {})
         self.assertEqual((stato, busta["ok"]), (200, True))
         self.assertEqual(self.chiedi("GET", "/v1/salute")[1]["sola_lettura"], False)
+
+
+class TestMotore(Base):
+    """R-239: il motore di regole nel contratto e nell'API (ADR-0181 §7)."""
+
+    @classmethod
+    def crea_catalogo(cls, cartella: Path) -> dict:
+        return {"verifica_scheda": e.carica()["verifica_scheda"]}   # il tool vero, col suo manifest
+
+    def test_motore_elenco_dei_sistemi_attivi_e_dei_motori(self):
+        stato, dati, _ = self.chiedi("GET", "/v1/motori")
+        self.assertEqual(stato, 200)
+        self.assertEqual(dati["sistemi_attivi"], sistemi.attivi())
+        self.assertEqual(dati["motori"], list(motore_scheda.MOTORI))
+
+    def test_motore_e_una_enumerazione_del_contratto(self):
+        contratto = json.loads(ifc.OPENAPI_FILE.read_text(encoding="utf-8"))
+        self.assertEqual(contratto["components"]["schemas"]["Motore"]["enum"], list(motore_scheda.MOTORI))
+        self.assertIn("/v1/motori", contratto["paths"])
+
+    def test_motore_sconosciuto_e_rifiutato_con_un_errore_del_contratto(self):
+        stato, dati, _ = self.chiedi("POST", "/v1/tool/verifica_scheda",
+                                     {"percorsi": "Bestiario", "motore": "dnd5e"})
+        self.assertEqual(stato, 422)
+        self.assertIn("srd35, dnd35, pf1e, rumblingstone", dati["errore"])
+        contratto = json.loads(ifc.OPENAPI_FILE.read_text(encoding="utf-8"))
+        self.assertIn("422", contratto["paths"]["/v1/tool/verifica_scheda"]["post"]["responses"])
 
 
 class TestCarico(unittest.TestCase):

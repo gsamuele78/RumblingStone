@@ -116,6 +116,17 @@
     "description": "Il tool scrive e il server è in sola lettura (S-5), o l'Host non è ammesso."
    }
   },
+  "schemas": {
+   "Motore": {
+    "enum": [
+     "srd35",
+     "dnd35",
+     "pf1e",
+     "rumblingstone"
+    ],
+    "type": "string"
+   }
+  },
   "securitySchemes": {
    "bearer": {
     "scheme": "bearer",
@@ -192,6 +203,55 @@
      }
     },
     "summary": "Lo stato di un lavoro avviato con `Prefer: respond-async`.",
+    "tags": [
+     "api"
+    ]
+   }
+  },
+  "/v1/motori": {
+   "get": {
+    "operationId": "motori",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "motori": {
+           "items": {
+            "$ref": "#/components/schemas/Motore"
+           },
+           "type": "array"
+          },
+          "sistemi_attivi": {
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "sistemi_attivi",
+          "motori"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "`motori` sono i valori di `motore` nei tool che lo accettano; ogni altro valore è rifiutato (422)."
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     }
+    },
+    "summary": "I sistemi attivi di sistemi.toml e i motori di regole.",
     "tags": [
      "api"
     ]

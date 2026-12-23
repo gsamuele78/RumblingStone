@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -52,12 +53,13 @@ class Gestore(BaseHTTPRequestHandler):
     def log_message(self, *a):  # silenzio: niente query nei log
         pass
 
-    def _risposta(self, stato: int, corpo: str | bytes, tipo: str = "text/html; charset=utf-8") -> None:
+    def _risposta(self, stato: int, corpo: str | bytes, tipo: str = "text/html; charset=utf-8",
+                  altre: dict[str, str] | None = None) -> None:
         b = corpo.encode() if isinstance(corpo, str) else corpo
         self.send_response(stato)
         self.send_header("Content-Type", tipo)
         self.send_header("Content-Length", str(len(b)))
-        for k, v in INTESTAZIONI.items():
+        for k, v in {**INTESTAZIONI, **(altre or {})}.items():
             self.send_header(k, v)
         self.end_headers()
         self.wfile.write(b)
@@ -81,6 +83,23 @@ class Gestore(BaseHTTPRequestHandler):
             return self.headers.get("Sec-Fetch-Site", "same-origin") in ("same-origin", "none")
         return o.lower() in (f"http://{HOST}:{self.server.porta}", f"http://localhost:{self.server.porta}")
 
+    def _motore(self) -> str:
+        """Il motore scelto, dal cookie. Il valore non si fida: chi lo usa lo confronta con l'`enum`."""
+        c = SimpleCookie()
+        try:
+            c.load(self.headers.get("Cookie") or "")
+        except CookieError:
+            return ""
+        return c["motore"].value if "motore" in c else ""
+
+    def _scegli_motore(self, scelto: str) -> None:
+        """Ricorda il motore nel browser e torna alla prima pagina; vuoto lo toglie."""
+        if scelto and scelto not in self.server.client.motori()["motori"]:
+            return self._errore_post(400, f"Motore sconosciuto: {scelto}")
+        eta = "" if scelto else "; Max-Age=0"
+        self._risposta(303, "", altre={"Location": "/",
+                                       "Set-Cookie": f"motore={scelto}; Path=/; HttpOnly; SameSite=Strict{eta}"})
+
     def _tool(self, nome: str) -> dict | None:
         return next((t for t in self.server.client.tool() if t["name"] == nome), None)
 
@@ -102,7 +121,8 @@ class Gestore(BaseHTTPRequestHandler):
         testa = ""
         if sc.slug == "stato" and "leggi_stato" in catalogo:  # il cruscotto §0 si vede subito
             testa = pagine.esito(self.server.client.esegui("leggi_stato", {}))
-        corpo = "".join(schermate.blocco(b, catalogo.get(b.tool)) for b in sc.blocchi)
+        scelti = {"motore": self._motore()}
+        corpo = "".join(schermate.blocco(b, catalogo.get(b.tool), scelti) for b in sc.blocchi)
         self._pagina(200, sc.titolo, f"<p>{pagine.esc(sc.intro)}</p>{testa}{corpo}")
 
     def do_GET(self) -> None:  # noqa: N802
@@ -119,7 +139,11 @@ class Gestore(BaseHTTPRequestHandler):
             if u.path == "/":
                 q = parse_qs(u.query).get("q", [""])[0]
                 corpo = pagine.elenco(self.server.client.tool(), q)
-                return self._pagina(200, "I tool del DM", corpo if q else schermate.indice() + corpo)
+                if not q:
+                    m = self.server.client.motori()
+                    corpo = (pagine.selettore(m["motori"], m["sistemi_attivi"], self._motore())
+                             + schermate.indice() + corpo)
+                return self._pagina(200, "I tool del DM", corpo)
             s = SCHERMATA.match(u.path)
             if s and s["slug"] in schermate.PER_SLUG:
                 return self._schermata(schermate.PER_SLUG[s["slug"]])
@@ -128,7 +152,7 @@ class Gestore(BaseHTTPRequestHandler):
                 t = self._tool(m["nome"])
                 if t is None:
                     return self._pagina(404, "Non trovato", pagine.errore("Tool sconosciuto."))
-                return self._pagina(200, t["name"], pagine.scheda_tool(t))
+                return self._pagina(200, t["name"], pagine.scheda_tool(t, {"motore": self._motore()}))
         except ErroreApi as exc:
             return self._pagina(502, "L'API non risponde", pagine.errore(str(exc)))
         self._pagina(404, "Non trovato", pagine.errore("Pagina sconosciuta."))
@@ -139,7 +163,8 @@ class Gestore(BaseHTTPRequestHandler):
             return self._risposta(403, "Richiesta non ammessa", "text/plain; charset=utf-8")
         percorso = urlsplit(self.path).path
         chiude = percorso == "/schermata/chiusura"
-        m = NOME.match(percorso) if not chiude else NOME.match("/tool/session_wizard")
+        sceglie = percorso == "/motore"
+        m = NOME.match("/tool/session_wizard" if chiude else "/tool/motore" if sceglie else percorso)
         try:
             n = int(self.headers.get("Content-Length") or 0)
         except ValueError:
@@ -152,6 +177,8 @@ class Gestore(BaseHTTPRequestHandler):
                                              keep_blank_values=True).items()}
         frammento = self.headers.get("HX-Request") == "true"
         try:
+            if sceglie:
+                return self._scegli_motore(dati.get("motore", ""))
             t = self._tool(m["nome"])
             if t is None:
                 return self._errore_post(404, "Tool sconosciuto.")

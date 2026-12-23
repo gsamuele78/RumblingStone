@@ -69,5 +69,8 @@ class Client:
     def tool(self) -> list[dict]:
         return self._chiedi("GET", "/v1/tool")["tool"]
 
+    def motori(self) -> dict:
+        return self._chiedi("GET", "/v1/motori")
+
     def esegui(self, nome: str, argomenti: dict) -> dict:
         return self._chiedi("POST", f"/v1/tool/{nome}", argomenti)

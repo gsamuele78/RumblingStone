@@ -32,6 +32,7 @@ import api_rotte  # noqa: E402
 import session_wizard  # noqa: E402
 from dmcore import esecutore  # noqa: E402
 from dmcore import interfacce as ifc  # noqa: E402
+from dmcore import sistemi  # noqa: E402
 from interfacce.locale import client, moduli, pagine, schermate, server  # noqa: E402
 from interfacce.locale.server import Interfaccia  # noqa: E402
 
@@ -82,6 +83,74 @@ class Base(unittest.TestCase):
         out = (r.status, r.read().decode(), dict(r.getheaders()))
         c.close()
         return out
+
+
+def _finto_motore(cartella: Path, nome: str, scelte: list[str] | None) -> dict:
+    """Un tool con `--motore`: di regole se ha le scelte, altro (come gpu_orchestra) se non le ha."""
+    t = _finto(cartella)
+    t["id"] = nome
+    t["args"] = [{"name": "--motore", "type": "str", "required": False, "default": None,
+                  "choices": scelte, "repeatable": False, "desc": "motore"}]
+    return t
+
+
+class TestMotore(unittest.TestCase):
+    """R-239: il selettore del motore di regole."""
+
+    MOTORI = ["srd35", "dnd35", "pf1e", "rumblingstone"]
+    chiedi = Base.chiedi
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        d = Path(cls._tmp.name)
+        cat = {"regole": _finto_motore(d, "regole", cls.MOTORI), "grafica": _finto_motore(d, "grafica", None)}
+        cls.api = api_rotte.crea_server(cat, False, TOKEN, 0)
+        threading.Thread(target=cls.api.serve_forever, daemon=True).start()
+        cls.ui = Interfaccia(client.Client(f"http://127.0.0.1:{cls.api.server_address[1]}", TOKEN))
+        threading.Thread(target=cls.ui.serve_forever, daemon=True).start()
+
+    tearDownClass = classmethod(Base.tearDownClass.__func__)
+
+    def _origine(self):
+        return {"Origin": f"http://127.0.0.1:{self.ui.porta}"}
+
+    def test_motore_il_selettore_e_in_prima_pagina_con_i_sistemi_attivi(self):
+        st, corpo, _ = self.chiedi("GET", "/")
+        self.assertEqual(st, 200)
+        self.assertIn('action="/motore"', corpo)
+        for m in self.MOTORI:
+            self.assertIn(f'<option value="{m}">', corpo)
+        self.assertIn("Sistemi attivi: dnd35, pf1e", corpo)
+
+    def test_motore_scelto_arriva_solo_ai_tool_che_lo_accettano(self):
+        st, _, h = self.chiedi("POST", "/motore", {"motore": "pf1e"}, self._origine())
+        self.assertEqual((st, h["Location"]), (303, "/"))
+        self.assertIn("HttpOnly", h["Set-Cookie"])
+        self.assertIn("SameSite=Strict", h["Set-Cookie"])
+        cookie = {"Cookie": h["Set-Cookie"].split(";")[0]}
+        for percorso in ("/", "/tool/regole"):
+            self.assertIn('<option value="pf1e" selected>', self.chiedi("GET", percorso, intest=cookie)[1])
+        self.assertNotIn("pf1e", self.chiedi("GET", "/tool/grafica", intest=cookie)[1])
+
+    def test_motore_del_modulo_arriva_al_tool(self):
+        st, corpo, _ = self.chiedi("POST", "/tool/regole", {"motore": "srd35"}, self._origine())
+        self.assertEqual(st, 200)
+        self.assertIn("--motore=srd35", corpo)
+
+    def test_motore_sconosciuto_non_si_sceglie(self):
+        st, _, h = self.chiedi("POST", "/motore", {"motore": "dnd5e"}, self._origine())
+        self.assertEqual(st, 400)
+        self.assertNotIn("Set-Cookie", h)
+        corpo = self.chiedi("GET", "/tool/regole", intest={"Cookie": "motore=dnd5e"})[1]
+        self.assertNotIn(" selected>", corpo)
+        st, corpo, _ = self.chiedi("POST", "/tool/regole", {"motore": "dnd5e"}, self._origine())
+        self.assertEqual(st, 422)
+
+    def test_motore_da_un_altra_origine_e_rifiutato(self):
+        st, _, h = self.chiedi("POST", "/motore", {"motore": "pf1e"}, {"Origin": "http://evil.example"})
+        self.assertEqual(st, 403)
+        self.assertNotIn("Set-Cookie", h)
 
 
 class TestToolFinto(Base):
@@ -267,6 +336,10 @@ class Registrate:
 
     def tool(self):
         return self.catalogo
+
+    def motori(self):
+        r = ifc.registro_di_catalogo(esecutore.carica())
+        return {"sistemi_attivi": sistemi.attivi(), "motori": ifc.motori(r)}
 
     def esegui(self, nome, args):
         self.chiamate.append((nome, args))
