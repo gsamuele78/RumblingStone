@@ -32,6 +32,7 @@ import api_rotte  # noqa: E402
 import session_wizard  # noqa: E402
 from dmcore import esecutore  # noqa: E402
 from dmcore import interfacce as ifc  # noqa: E402
+from dmcore import sistemi  # noqa: E402
 from interfacce.locale import client, moduli, pagine, schermate, server  # noqa: E402
 from interfacce.locale.server import Interfaccia  # noqa: E402
 
@@ -82,6 +83,101 @@ class Base(unittest.TestCase):
         out = (r.status, r.read().decode(), dict(r.getheaders()))
         c.close()
         return out
+
+
+def _finto_motore(cartella: Path, nome: str, scelte: list[str] | None) -> dict:
+    """Un tool con `--motore`: di regole se ha le scelte, altro (come gpu_orchestra) se non le ha."""
+    t = _finto(cartella)
+    t["id"] = nome
+    t["args"] = [{"name": "--motore", "type": "str", "required": False, "default": None,
+                  "choices": scelte, "repeatable": False, "desc": "motore"}]
+    return t
+
+
+class TestMotore(unittest.TestCase):
+    """R-239: il selettore del motore di regole."""
+
+    MOTORI = ["srd35", "dnd35", "pf1e", "rumblingstone"]
+    chiedi = Base.chiedi
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        d = Path(cls._tmp.name)
+        cat = {"regole": _finto_motore(d, "regole", cls.MOTORI), "grafica": _finto_motore(d, "grafica", None)}
+        cls.api = api_rotte.crea_server(cat, False, TOKEN, 0)
+        threading.Thread(target=cls.api.serve_forever, daemon=True).start()
+        cls.ui = Interfaccia(client.Client(f"http://127.0.0.1:{cls.api.server_address[1]}", TOKEN))
+        threading.Thread(target=cls.ui.serve_forever, daemon=True).start()
+
+    tearDownClass = classmethod(Base.tearDownClass.__func__)
+
+    def _origine(self):
+        return {"Origin": f"http://127.0.0.1:{self.ui.porta}"}
+
+    def test_motore_il_selettore_e_in_prima_pagina_con_i_sistemi_attivi(self):
+        st, corpo, _ = self.chiedi("GET", "/")
+        self.assertEqual(st, 200)
+        self.assertIn('action="/motore"', corpo)
+        for m in self.MOTORI:
+            self.assertIn(f'<option value="{m}">', corpo)
+        self.assertIn("Sistemi attivi: dnd35, pf1e", corpo)
+
+    def test_motore_scelto_arriva_solo_ai_tool_che_lo_accettano(self):
+        st, _, h = self.chiedi("POST", "/motore", {"motore": "pf1e"}, self._origine())
+        self.assertEqual((st, h["Location"]), (303, "/"))
+        self.assertIn("HttpOnly", h["Set-Cookie"])
+        self.assertIn("SameSite=Strict", h["Set-Cookie"])
+        cookie = {"Cookie": h["Set-Cookie"].split(";")[0]}
+        for percorso in ("/", "/tool/regole"):
+            self.assertIn('<option value="pf1e" selected>', self.chiedi("GET", percorso, intest=cookie)[1])
+        self.assertNotIn("pf1e", self.chiedi("GET", "/tool/grafica", intest=cookie)[1])
+
+    def test_motore_del_modulo_arriva_al_tool(self):
+        st, corpo, _ = self.chiedi("POST", "/tool/regole", {"motore": "srd35"}, self._origine())
+        self.assertEqual(st, 200)
+        self.assertIn("--motore=srd35", corpo)
+
+    def test_motore_sconosciuto_non_si_sceglie(self):
+        st, _, h = self.chiedi("POST", "/motore", {"motore": "dnd5e"}, self._origine())
+        self.assertEqual(st, 400)
+        self.assertNotIn("Set-Cookie", h)
+        corpo = self.chiedi("GET", "/tool/regole", intest={"Cookie": "motore=dnd5e"})[1]
+        self.assertNotIn(" selected>", corpo)
+        st, corpo, _ = self.chiedi("POST", "/tool/regole", {"motore": "dnd5e"}, self._origine())
+        self.assertEqual(st, 422)
+
+    def test_motore_si_legge_anche_accanto_al_cookie_malformato_di_un_altra_app(self):
+        # i cookie di 127.0.0.1 valgono su tutte le porte: arrivano anche quelli di altre app
+        for altro in ('a[1]=x', 'prefs={"a":1}', 'x', 'spazio nel nome=1'):
+            with self.subTest(altro=altro):
+                intest = {"Cookie": f"{altro}; motore=pf1e; altro2={altro}"}
+                self.assertIn('<option value="pf1e" selected>', self.chiedi("GET", "/tool/regole", intest=intest)[1])
+
+    def test_motore_nessuno_si_accetta_e_toglie_il_cookie(self):
+        st, _, h = self.chiedi("POST", "/motore", {"motore": ""}, self._origine())
+        self.assertEqual((st, h["Location"]), (303, "/"))
+        self.assertIn("Max-Age=0", h["Set-Cookie"])
+
+    def test_motore_da_un_altra_origine_e_rifiutato(self):
+        st, _, h = self.chiedi("POST", "/motore", {"motore": "pf1e"}, {"Origin": "http://evil.example"})
+        self.assertEqual(st, 403)
+        self.assertNotIn("Set-Cookie", h)
+
+
+class TestModuloNativo(Base):
+    """Senza htmx è il browser a fare il POST: l'`Origin` che manda dipende dalla `Referrer-Policy`."""
+
+    def test_la_referrer_policy_lascia_al_modulo_nativo_il_suo_origin(self):
+        # con `no-referrer` il Fetch standard manda `Origin: null` sui POST di navigazione
+        for percorso in ("/", "/tool/tool_finto"):
+            self.assertEqual(self.chiedi("GET", percorso)[2]["Referrer-Policy"], "same-origin")
+
+    def test_origin_null_ed_estranea_restano_rifiutate(self):
+        for origine in ("null", "http://evil.example", f"http://127.0.0.1:{self.ui.porta + 1}"):
+            with self.subTest(origine=origine):
+                st, _, _ = self.chiedi("POST", "/tool/tool_finto", {"nome": "x"}, {"Origin": origine})
+                self.assertEqual(st, 403)
 
 
 class TestToolFinto(Base):
@@ -268,6 +364,10 @@ class Registrate:
     def tool(self):
         return self.catalogo
 
+    def motori(self):
+        r = ifc.registro_di_catalogo(esecutore.carica())
+        return {"sistemi_attivi": sistemi.attivi(), "motori": ifc.motori(r)}
+
     def esegui(self, nome, args):
         self.chiamate.append((nome, args))
         out = json.dumps(DOMANDE) if args.get("domande") else f"uscita registrata di {nome}"
@@ -382,6 +482,30 @@ class TestModuloWizardLog(unittest.TestCase):
         for k in lunghi:
             if k != "summary":
                 self.assertIn(f"- prima {k}\n- seconda {k}", log)
+
+
+class TestInvioComeIlBrowser(BaseRegistrata):
+    """Il POST di un modulo senza JavaScript, con l'`Origin` che il browser ricava dalla pagina."""
+
+    sola_lettura = False  # così la chiusura ha il modulo: il client è finto e non scrive
+
+    def _invia(self, pagina: str, azione: str, dati: dict) -> int:
+        st, corpo, h = self.chiedi("GET", pagina)
+        self.assertEqual(st, 200)
+        self.assertIn(f'action="{azione}"', corpo)
+        # Fetch, «append a request Origin header», POST di navigazione verso la stessa origine
+        origine = f"http://127.0.0.1:{self.ui.porta}"
+        if h["Referrer-Policy"] == "no-referrer":
+            origine = "null"
+        return self.chiedi("POST", azione, dati, {"Origin": origine, "Sec-Fetch-Site": "same-origin"})[0]
+
+    def test_invio_senza_javascript_di_un_tool_del_motore_e_della_chiusura(self):
+        for pagina, azione, dati, atteso in (
+                ("/tool/leggi_stato", "/tool/leggi_stato", {}, 200),
+                ("/", "/motore", {"motore": "pf1e"}, 303),
+                ("/schermata/chiusura", "/schermata/chiusura", {"title": "Guado"}, 200)):
+            with self.subTest(azione=azione):
+                self.assertEqual(self._invia(pagina, azione, dati), atteso)
 
 
 class TestModuli(unittest.TestCase):

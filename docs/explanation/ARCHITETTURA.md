@@ -1572,15 +1572,16 @@ vigore (S-1 allowlist, S-2 niente shell, S-3 schema, S-4 percorsi, S-5 sola
 lettura, S-6 tempo e taglia) e restituisce una busta JSON con versione. Ogni
 interfaccia è un adattatore che chiama la porta e non ha logica propria: la riga
 di comando `dm.py`, il server MCP per gli agenti e l'API REST (contratto
-OpenAPI 3.1 generato dal manifest, server a libreria standard su `127.0.0.1` con
+OpenAPI 3.1 generato dal registro dei comandi, server a libreria standard su `127.0.0.1` con
 token e in sola lettura per difetto); sopra l'API e mai dentro il motore stanno
 l'interfaccia locale (pagine htmx, che disegna i moduli dagli schemi del
 contratto) e il modulo di Foundry VTT, l'interfaccia principale al tavolo, che
 importa le scene dall'esportazione UVTT. Le integrazioni che si accendono e si
 spengono (ComfyUI, Homebrewery, Kaggle, Canva, l'esportazione per Foundry) le
 dichiara `integrazioni.toml`, nello stesso formato TOML di `sistemi.toml`. Lo
-stato è «accettata» e il codice arriva per nodi (R-235…R-239): oggi esiste il
-server MCP, non la porta in `dmcore/` né l'API
+stato è «accettata» e il codice arriva per nodi: oggi esistono la porta in
+`dmcore/`, il server MCP, le integrazioni, l'API e l'interfaccia locale con il
+menu del motore di regole; il modulo di Foundry (R-240) non c'è ancora
 ([ADR-0181](../../plans/adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md)).
 
 ```mermaid

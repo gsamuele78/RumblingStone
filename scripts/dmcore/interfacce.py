@@ -67,6 +67,17 @@ def registro_di_catalogo(catalogo: dict[str, dict]) -> reg.Registro:
     return r
 
 
+def motori(r: reg.Registro) -> list[str]:
+    """I motori di regole (R-239): l'`enum` del parametro `motore` dei tool che lo vincolano.
+
+    Il manifest è l'unica fonte. Un `motore` senza `enum` (gpu_orchestra) è un'altra cosa."""
+    trovate = {tuple(s["enum"]) for v in esposte(r)
+               if "enum" in (s := v["schema_ingresso"].get("properties", {}).get("motore", {}))}
+    if len(trovate) > 1:
+        raise reg.VoceNonValida(f"il parametro «motore» ha elenchi diversi fra i tool: {sorted(trovate)}")
+    return list(trovate.pop()) if trovate else []
+
+
 def _risposta(descrizione: str) -> dict[str, Any]:
     return {"description": descrizione, "content": {"application/json": {"schema": {
         "type": "object", "properties": {"errore": {"type": "string"}}, "required": ["errore"]}}}}
@@ -111,6 +122,17 @@ PERCORSI_FISSI: dict[str, dict[str, Any]] = {
         "tags": ["api"], "responses": {"200": {"description": "L'elenco (stesso formato di `tools/list` di MCP).",
                                                 "content": {"application/json": {"schema": {"type": "object"}}}},
                                        "401": _rif("NonAutorizzato"), "403": _rif("Vietato")}}},
+    "/v1/motori": {"get": {
+        "operationId": "motori", "summary": "I sistemi attivi di sistemi.toml e i motori di regole.",
+        "tags": ["api"], "responses": {"200": {"description": "`motori` è l'elenco di `motore` nei tool che lo vincolano con "
+                                                              "un `enum`, e lì ogni altro valore è rifiutato (422). Un `motore` "
+                                                              "senza `enum` (gpu_orchestra) è un altro parametro.",
+            "content": {"application/json": {"schema": {"type": "object", "properties": {
+                "versione": {"type": "integer"},
+                "sistemi_attivi": {"type": "array", "items": {"type": "string"}},
+                "motori": {"type": "array", "items": {"$ref": "#/components/schemas/Motore"}}},
+                "required": ["versione", "sistemi_attivi", "motori"]}}}},
+            "401": _rif("NonAutorizzato"), "403": _rif("Vietato")}}},
     "/v1/lavori/{id}": {"get": {
         "operationId": "lavoro", "summary": "Lo stato di un lavoro avviato con `Prefer: respond-async`.",
         "tags": ["api"],
@@ -152,6 +174,8 @@ def openapi(r: reg.Registro) -> dict[str, Any]:
                                     "Il server che la serve è `scripts/api_rotte.py` (R-237), solo su 127.0.0.1 e con token."},
             "security": [{"bearer": []}],
             "components": {"securitySchemes": {"bearer": {"type": "http", "scheme": "bearer"}},
+                           # senza tool che lo vincolino non c'è `enum`: un elenco vuoto non è uno schema
+                           "schemas": {"Motore": {"type": "string", **({"enum": m} if (m := motori(r)) else {})}},
                            "responses": RISPOSTE_COMUNI,
                            "parameters": PARAMETRI_COMUNI},
             "paths": dict(sorted({**PERCORSI_FISSI, **paths}.items()))}
