@@ -242,6 +242,13 @@ PIANO_DAG = """**Schema**: 1
 """
 
 
+def carica_modulo():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("piano_ripresa_tetto", SCRIPT)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
 def sezioni_di(testo):
     import importlib.util
     spec = importlib.util.spec_from_file_location("piano_ripresa_sezioni", SCRIPT)
@@ -418,6 +425,67 @@ class Grafo(unittest.TestCase):
 
     def test_ordine_check_esce_1_se_rotto(self):
         self.assertEqual(esegui(dag(padre="Z"), "--ordine", "--check").returncode, 1)
+
+    def test_ordine_ha_un_tetto_e_tiene_il_primo_pronto(self):
+        # R-117, quarto lotto: dodici nodi in sequenza, il primo pronto è l'ultimo
+        nodi = [punto(f"R-{n:03d}", dip="R-099").replace("Resp: Jfs", f"Padre: A · Ordine: {n} · Resp: Jfs")
+                for n in range(10, 22)]
+        pronto = punto("R-030").replace("Resp: Jfs", "Padre: A · Ordine: 30 · Resp: Jfs")
+        testo = dag() + "\n" + "\n".join(nodi) + "\n" + pronto + "\n" + punto("R-099", casella="!").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        r = esegui(testo, "--ordine", "--limite", "3")
+        seq = r.stdout.split("Sequenza concordata")[1].split("Attendono Jfs")[0]
+        self.assertIn("R-030", seq)
+        self.assertIn("… e altri 9 (`--limite 0` per tutti)", seq)
+        self.assertNotIn("R-013", seq)
+        tutte = esegui(testo, "--ordine", "--limite", "0").stdout
+        self.assertIn("R-021", tutte)
+        self.assertNotIn("e altri", tutte)
+
+    def test_rientro_ha_un_tetto(self):
+        sospesi = "\n".join(punto(f"R-{n:03d}", casella="!", resp="Jfs").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+                             for n in range(10, 15))
+        r = esegui(dag(extra="\n" + sospesi), "--rientro", "--limite", "2")
+        self.assertEqual(r.stdout.count("attende Jfs e non ha una card"), 2)
+        self.assertIn("… e altri 3 (`--limite 0` per tutti)", r.stdout)
+        r = esegui(dag(extra="\n" + sospesi), "--rientro", "--limite", "0")
+        self.assertEqual(r.stdout.count("attende Jfs e non ha una card"), 5)
+
+    def test_il_tetto_non_scambia_un_visto_mancante_per_il_prossimo(self):
+        """«pronto, ma ha già una PR su main» non è il prossimo nodo: resta visibile quello pronto davvero."""
+        m = carica_modulo()
+        punti = [{"id": f"R-{n:03d}", "stato": " ", "titolo": "t", "campi": {"Ordine": str(n), "Padre": "A", "Resp": "x"}}
+                 for n in range(1, 8)]
+        lavoro = {f"R-{n:03d}": ("abc", "no") for n in range(1, 6)}
+        out = m.ordine(punti, lavoro, 2)
+        pronti, seq = "\n".join(out).split("Sequenza concordata")
+        for parte in (pronti, seq):
+            self.assertIn("R-006", parte)
+            self.assertNotIn("R-004", parte)
+            self.assertIn("… e altri 4 (", parte)
+
+    def test_il_tetto_di_rientro_vale_per_tipo(self):
+        m = carica_modulo()
+        punti = [{"id": f"R-{n:03d}", "stato": " ", "titolo": "t", "campi": {"Padre": "A", "Resp": "x"}} for n in range(1, 8)]
+        r = m.rientri(punti, m.dt.date(2026, 12, 2), {}, ["Un thread inventato"], {p["id"]: ("abc", "no") for p in punti})
+        out = m.taglia_rientri(r, 2)
+        self.assertEqual(sum("PR entrata" in x for x in out), 2)
+        self.assertTrue(any("Un thread inventato" in x for x in out), out)
+        self.assertIn("… e altri 5 (`--limite 0` per tutti)", out)
+        self.assertEqual(m.taglia_rientri(r, 0), r)
+
+    def test_ogni_deviazione_ha_un_tipo(self):
+        """Un messaggio nuovo di rientri() senza il suo tipo finirebbe in coda agli altri."""
+        import inspect
+        m = carica_modulo()
+        corpo = inspect.getsource(m.rientri)
+        self.assertEqual(corpo.count("out.append("), len(m.TIPI_RIENTRO))
+        for t in m.TIPI_RIENTRO:
+            self.assertIn(t, corpo)
+
+    def test_limite_negativo_esce_2(self):
+        r = esegui(dag(), "--ordine", "--limite", "-1")
+        self.assertEqual(r.returncode, 2)
+        self.assertNotIn("Traceback", r.stderr)
 
     def test_rientro_card_mancante(self):
         r = esegui(dag(extra="\n" + punto("R-004", casella="!", resp="Jfs").replace("Resp: Jfs", "Padre: A · Resp: Jfs")), "--rientro")
