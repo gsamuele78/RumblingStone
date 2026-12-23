@@ -7021,3 +7021,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Deroghe (ADR-0196):** resta solo `posa/nel-muro`, per porta principale, postierla e porta della montagna (passano a terra sotto il camminamento, che la griglia a un livello disegna sopra di loro). La deroga `legenda/funzione-opposta` per 🔳 non serve: la riga di legenda apre con «pedana rialzata», che è la voce universale. Limite: la deroga spegne il codice per tutta la mappa, e in griglia il camminamento confina col cortile senza parapetto, quindi «si sale solo dalle scale» sta solo nel testo. Il DEF-4 aveva ancora la griglia precedente ed è stato risincronizzato. Gli SVG rigenerati non sono stati ispezionati a occhio.
 - **Questioni aperte:** (a) le corde delle gru partono dal camminamento (DEF-4, scheda A.5) o dal ciglio del cortile (atlante M7-B)? Dal camminamento il drago a terra resta a circa 16 m, con gittata 15. (b) Argani sovrapposti alle gru C10 e V10. (c) Il drago chiude le passate a 19,5 m: che gittata ha Tordek dalle mura sul drago in volo? (d) GS di M7-B: 14 nell'atlante, EL 17 col Vecchio e 14 con l'Adulto nel DEF-4. (e) Nel 372 c'è il passaggio segreto dietro la statua del re (L-M05)? ARC08-DEF-2 dà quello del 1372 come mai aperto. (f) La scheda da tavolo della Scena 11 è al tetto di 720 parole. (g) La lavagna del 30/11 mostrava il camminamento sul solo lato est. Restano in `/mnt/project-files/mura-quote-2026-12-22/` l'elenco degli scontri senza quota e il ricalcolo del duello.
 - **Coda:** `chiarire-il-salto-della-fiamma-di-tordek`
+
+### MS-0570 · 2026-12-22 · R-341, gli avvisi percorso/* dicono quanto è spesso l'ostacolo
+
+- **Data:** 2026-12-22
+- **PR:** #1062
+- **ADR:** ADR-0194 ADR-0196
+- **Nodo:** R-341
+- **Temi:** r-341 mappe collaudo pathfinding percorso spessore scala griglia
+- **Origine:** nodo R-341; riga del 2026-12-22 in `plans/CHANGELOG.md`.
+- **Testo:** i quattro `percorso/*` dicevano che un bersaglio si raggiunge solo da quel terreno, non quanto ne va attraversato. Ora il messaggio porta «almeno N quadretti, M m» e il JSON il campo `spessore`.
+- **Decisioni:** minimo di celle per terreno con una 0-1 BFS sulle regole di movimento del collaudo, nessuna libreria; con più bersagli vale il minimo, e la cella indicata resta la prima in ordine di riga. Codici, classi e deroghe non cambiano.
+- **Misura:** 104 mappe contro main: 6 rilievi con spessore (A16 e X09 1 quadretto, le due E18 2, le due Q14 3), tutti in deroga; codici, celle, classi e deroghe identici; 2 errori e 87 avvisi. `verifica_mappe.py`: 72 mappe, 0 bloccanti, 107 avvisi prima e dopo.
+- **Questioni aperte:** lo spessore non è il movimento speso e non somma terreni diversi; R-341 dipende da R-340, ancora aperto per la lettura di ADR-0196.
+- **Trovato nel repo:** `scripts/collaudo_mappe.py` · `scripts/schemas/map_findings.schema.json` · `scripts/tests/test_collaudo_mappe.py` · `skills/rumblingstone-mapmaking/references/collaudo-mappe.md`
