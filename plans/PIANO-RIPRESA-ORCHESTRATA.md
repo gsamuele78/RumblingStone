@@ -2322,13 +2322,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] `validate_pg` legge le sei pregenerate senza cambiare l'esito sui quattro PG del 3.5 · `python3 scripts/validate_pg.py`
 
 - [ ] **R-325** Le regole in prosa di PF1e (combattimento, magia, esplorazione) come nomi e numeri, a pari del lotto 20 del 3.5
-  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `autore-documenti` · Dip: R-292 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §2 (regole in prosa: 3.5 ha 13 voci, PF1e nessuna) e §4; lotto 20 di R-292 · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `autore-documenti` · Dip: R-292 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §2 (regole in prosa: 3.5 ha 13 voci, PF1e nessuna) e §4; lotto 20 di R-292 · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e; Portare a zero le schede non verificabili · Milestone: v1.6.0
   - Chiusura: `sistemi/pf1e/dati/` ha il suo `regole_prosa.toml`, scritto da un estrattore con `--scrivi` e `--check` dal Core Rulebook del PRD (Open Game License, la fonte che il sistema PF1e già usa per condizioni e abilità), con gli attacchi speciali del combattimento (le manovre di combattimento al posto delle prove di lotta del 3.5), le portate degli incantesimi, le etichette di durata, di bersaglio e i tempi di lancio, solo nomi e numeri e mai il testo delle regole. Le differenze dal 3.5 sono scritte nell'intestazione del file, come per le condizioni. Entra come dato di `regole.tabelle_gioco`, senza capacità nuova.
   - Misura: `python3 scripts/dm.py regola tabelle-gioco --sistema pf1e`. Prima: nessuna voce di prosa per PF1e (3.5: 13 attacchi speciali). Dopo: il conto per PF1e, dichiarato nella PR insieme a ciò che il PRD non scrive come numero.
+  - Esito (23/12): `dm.py regola tabelle-gioco --sistema pf1e` da 24 voci a 42 (12 attacchi speciali, 3 portate, 3 gruppi di magia; MS-0590). `--check` dell'estrattore esce 0 sulla cache del PRD 76ea4784.
   - Criteri:
-    - [ ] l'estrattore PF1e ha `--scrivi` e `--check` e il file corrisponde alla fonte · `python3 -m pytest -q scripts/tests/test_regole_prosa_pf1e.py`
-    - [ ] il lettore `dm.py regola` mostra le voci PF1e · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k prosa_pf1e`
-    - [ ] la fonte e la licenza sono in `LICENSES.md` e nel riferimento dei dati delle regole · `python3 scripts/validate_docs.py`
+    - [x] l'estrattore PF1e ha `--scrivi` e `--check` e il file corrisponde alla fonte · `python3 -m pytest -q scripts/tests/test_regole_prosa_pf1e.py`
+    - [x] il lettore `dm.py regola` mostra le voci PF1e · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k prosa_pf1e`
+    - [x] la fonte e la licenza sono in `LICENSES.md` e nel riferimento dei dati delle regole · `python3 scripts/validate_docs.py`
 
 - [ ] **R-326** D&D 5e 2014 (SRD 5.1) accanto alla 2024: la scelta di Jfs è aggiungerla
   - Padre: R-292 · Canale: unstable · Resp: `Jfs`, con il coordinatore che porta la card · Dip: R-320, R-317 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §4 (la 5e del repo è solo la 2024, SRD 5.2.1 sotto CC-BY-4.0); richiesta di Jfs (via coordinatore, 22/12) · Budget: 30 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: continuo
