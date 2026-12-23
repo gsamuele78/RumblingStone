@@ -53,6 +53,7 @@ oltre una fossa o una creatura), una creatura Grande occupa 2×2 e un'Enorme 3×
 | `posa/nel-muro` | E | una porta, una grata, una finestra fuori da un muro, o murata da due lati |
 | `posa/fra-livelli` | E | una scala o una botola senza la sua gemella, o con una gemella nello stesso verso |
 | `posa/solo-master` | E | una porta segreta nella versione per i giocatori |
+| `freccia/bloccata` | E | con `@stile simboli`: un `@path` attraversa una casella non percorribile, taglia l'angolo di un muro o ha un segnalino nominato sull'arrivo |
 | `raggiungibile/unita` · `raggiungibile/obiettivo` | E | nemici o obiettivi in una zona che i PG non raggiungono |
 | `zone/separate` | A | zone percorribili non collegate: un piano superiore lo giustifica, una svista no |
 | `ingombro/grande` | A | la creatura dichiarata con `@taglia` non arriva ai PG col suo ingombro |

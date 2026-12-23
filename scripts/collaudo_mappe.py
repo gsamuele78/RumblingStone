@@ -75,6 +75,7 @@ PESI = {
     "tipo/illeggibile": 1,
     "raggiungibile/unita": 5,
     "raggiungibile/obiettivo": 5,
+    "freccia/bloccata": 3,
 }
 CLASSE = {codice: "E" for codice in PESI}
 CLASSE.update({
@@ -353,6 +354,7 @@ class Collaudo:
         if R.stile_nuovo(self.G.g):      # i segni nuovi si collaudano sulle mappe che li hanno
             self._senza_disegno()
             self._coperture()
+            self._frecce()
 
         if not self.d["tipo"]:
             self.rileva("tipo/mancante", None,
@@ -451,6 +453,52 @@ class Collaudo:
             if (c, y) not in pozzi and (simbolo == FUORI or MODO.get(simbolo) == "fill"):
                 self.rileva("disegno/mancante", (c, y),
                             f"«{testo[:50]}» sta su «{simbolo}», solo terreno: il marcatore non ha un disegno")
+
+    def _frecce(self):
+        """Ogni «@path» passa per caselle dove si cammina (porte aperte, anche
+        segrete), senza tagliare l'angolo di un muro, e le ultime due caselle non
+        hanno un segnalino nominato: la punta si vede."""
+        G = self.G
+        ann = R.parse_annotations(G.g["annotations"])
+        nominati = {m["coord"] for m in ann["marks"] if m.get("sigla") or m.get("capo")}
+        for path in ann["paths"]:
+            if any(r not in G.righe for _, r in path["coords"]):
+                continue
+            celle = [path["coords"][0]]
+            for a, b in zip(path["coords"], path["coords"][1:]):
+                celle += R._linea_di_celle(a, b)[1:]
+            xy = [(c, G.righe.index(r)) for c, r in celle]
+            # la freccia che parte da un oggetto pieno lo sta spostando: non blocca se stesso
+            mosso = self._blocco(*xy[0]) if blocca(G.at(*xy[0])) else set()
+
+            def guasto():
+                for i, (x, y) in enumerate(xy):
+                    if (x, y) not in mosso and blocca(G.at(x, y)):
+                        return (x, y), f"attraversa «{G.at(x, y)}»"
+                    if i:
+                        px, py = xy[i - 1]
+                        if px != x and py != y and any(angolo(G.at(*q)) and q not in mosso
+                                                       for q in ((px, y), (x, py))):
+                            return (x, y), "taglia l'angolo di un muro"
+                for i in range(max(1, len(xy) - 2), len(xy)):
+                    if celle[i] in nominati:
+                        return xy[i], "ha un segnalino sull'arrivo"
+                return None
+
+            trovato = guasto()
+            if trovato:
+                self.rileva("freccia/bloccata", trovato[0], f"la freccia «{path['label']}» {trovato[1]}")
+
+    def _blocco(self, x: int, y: int) -> set:
+        """Le caselle contigue con lo stesso simbolo."""
+        simbolo, viste, coda = self.G.at(x, y), {(x, y)}, deque([(x, y)])
+        while coda:
+            a, b = coda.popleft()
+            for q in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if q not in viste and self.G.at(*q) == simbolo:
+                    viste.add(q)
+                    coda.append(q)
+        return viste
 
     def _coperture(self):
         """Segnalini e riquadri sopra balista o chiocciola, e riquadri accavallati."""

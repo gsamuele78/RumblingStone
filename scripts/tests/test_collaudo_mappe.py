@@ -433,6 +433,46 @@ class TestPortaSottoIlCamminamento(unittest.TestCase):
         self.assertIn("posa/nel-muro", _codici(p))
 
 
+class TestFreccePercorso(unittest.TestCase):
+    """Una freccia di @path passa solo dove si cammina e arriva libera (stile simboli)."""
+
+    RIGHE = [
+        "🏰❔🏰🏰🏰🏰",
+        "⬜⬜🗿⬜⬜⬜",
+        "⬜⬜🗿⬜⬜⬜",
+        "⬜⬜⬜⬜⬜⬜",
+    ]
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def codici(self, *direttive):
+        p = _master(self.tmp, "f.md", self.RIGHE, ["@north N", "@stile simboli", *direttive])
+        return _codici(p).count("freccia/bloccata")
+
+    def test_la_freccia_libera_arriva_al_tunnel(self):
+        self.assertEqual(self.codici("@path Fuga ; A4 B3 B1 ; #2c8c3c"), 0)
+
+    def test_non_attraversa_una_statua(self):
+        self.assertEqual(self.codici("@path Fuga ; D4 C2 B1 ; #2c8c3c"), 1)
+
+    def test_non_taglia_l_angolo_di_un_muro(self):
+        self.assertEqual(self.codici("@path Fuga ; A2 B1 ; #2c8c3c"), 1)
+
+    def test_non_finisce_nel_muro(self):
+        self.assertEqual(self.codici("@path Fuga ; A4 A2 A1 ; #2c8c3c"), 1)
+
+    def test_nessuna_pedina_nominata_all_arrivo(self):
+        self.assertEqual(self.codici("@path Fuga ; A4 B3 B1 ; #2c8c3c", "@mark 1 ; B2 ; Borin ; BG"), 1)
+
+    def test_la_cosa_che_si_muove_non_blocca_se_stessa(self):
+        self.assertEqual(self.codici("@path La statua scorre ; C3 D3 ; #6b4c36"), 0)
+
+    def test_senza_lo_stile_nuovo_non_si_controlla(self):
+        p = _master(self.tmp, "v.md", self.RIGHE, ["@north N", "@path Fuga ; D4 C2 B1 ; #2c8c3c"])
+        self.assertNotIn("freccia/bloccata", _codici(p))
+
+
 if __name__ == "__main__":
     unittest.main()
 
