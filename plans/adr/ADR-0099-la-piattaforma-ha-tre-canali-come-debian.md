@@ -125,3 +125,36 @@ nessuno lo promuova o lo tolga (allora la soglia di promozione è sbagliata o
 nessuno guarda il registro); oppure una migrazione di Python fatta con questa
 regola rompe il portatile del DM la sera di una sessione; oppure Debian
 cambia ciclo di rilascio.
+
+## Addendum 2026-12-23 · L'ok si chiede con una scheda
+
+**Contesto.** La decisione 3 vuole l'ok del DM per salire a stable, e nessuno
+glielo chiedeva: un componente con età, corse e falsi allarmi a posto restava in
+testing. Jfs, il 23/12: *«la regola ci metti solo una aggiunta quando serve
+l'ok mandare un ok come scheda al thread master in modo che si possa accettare e
+renderlo stable»*. Il thread master è la chat del progetto, cioè il
+coordinatore.
+
+**Decisione.** Quando 14 giorni, 10 run su `main`, zero falsi allarmi non
+spiegati e nessuna misura peggiore sono soddisfatti e manca solo l'ok, parte
+una scheda verso il coordinatore, che la porta a Jfs. Una scheda per
+componente, con la misura, che cosa cambia e la scelta consigliata. Con il sì il
+componente passa a stable; con il no resta in testing e si scrive il motivo.
+
+| Passo | Chi lo fa |
+|---|---|
+| Segnalare il nodo a cui manca solo l'ok (`ASPETTA JFS`) | `piano_ripresa.py --promozioni`, nel job giornaliero `promozioni` di `piano.yml` e nella issue «Stato del piano» |
+| Generare il testo della scheda | `piano_ripresa.py --schede-promozione --corse N` |
+| Leggere dai log i falsi allarmi e il +5% di tempo | a mano, prima di inviare |
+| Mandare la scheda in chat | una sessione Claude (l'audit del lunedì): GitHub Actions non può scrivere in chat |
+| Scrivere `Scheda-ok: data` sul nodo, e `Ok: Jfs` dopo il sì | la stessa sessione |
+
+**Conseguenze.** La richiesta di ok ha un testo fisso e, con `Scheda-ok:`, non
+si ripete mentre aspetta risposta. Restano tre limiti. Nessun controllo verifica
+che la scheda sia partita. Lo script conta le corse di `piano.yml`, non quelle
+di `ci.yml`, quindi per un componente di `ci.yml` il numero è un indizio e non
+una prova. Vede solo i componenti che hanno nel piano un nodo con `Canale:
+stable`: la maggior parte dei passi di `ci.yml` non ce l'ha finché R-128 non è
+completo, e per quelli la misura e la scheda si fanno a mano. La procedura è
+coerente con la regola 18 di
+[ADR-0161](ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md).

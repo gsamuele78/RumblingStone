@@ -7210,3 +7210,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** la verifica indipendente del 23/12 ha trovato tre righe utili nascoste dal tetto, tutte corrette e rilette. In `--ordine` un nodo «pronto, ma ha già una PR su main» passava per il primo pronto e R-020 spariva: ora conta solo «pronto». In `--rientro` 91 proposte di Visto coprivano thread e PR senza nodo: ora il tetto vale per ogni tipo di deviazione. In `fase1.py` sparivano 11 archivi ⛔ su 16 con i glob della Forgia e della Corona: ora ogni ⛔ si nomina, e oltre il tetto perde solo il motivo. Byte prima e dopo: `--ordine` 16.644 → 3.799, `--rientro` 42.106 → 4.513 (cambia con la storia di git), `fase1.py` su `07_*/*.md` 7.130 → 6.336, `validate_docs.py --sorgenti --json` 130.626 → 67. Con `--limite 0`, `--ordine` e `--rientro` sono identici a main. Test: 209 passati e 7 saltati in `test_piano_ripresa.py`, 13 in `test_fase1.py`, 77 in `test_validate_docs.py`. I test nuovi del tetto e due dei tre del JSON erano rossi prima della modifica (9/12).
 - **Questioni aperte:** R-117 resta aperto. La classifica del 23/12 ha due script sopra i 50.000 caratteri non esaminati, `memoria` (106.759) e `tools_manifest` (80.761), in buona parte per chiamate in catena. `misura_contesto.py` attribuisce tutta la catena al primo script e gonfia quelli innocenti: correggerlo è lavoro a parte. In «Pronti a partire» un nodo già in corso senza PR può contare come riga da tenere (dedotto dal codice, oggi non succede).
 - **Solo qui:** i due lotti sono del 9/12 (#722 e #725) e la #725 li contiene entrambi. I 4.910 byte dichiarati allora per `fase1.py` nascondevano gli archivi.
+
+### MS-0584 · 2026-12-23 · R-128: l'ok per salire a stable si chiede a Jfs con una scheda
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0099, ADR-0161
+- **Nodo:** R-128
+- **Temi:** canali promozione stable testing scheda ok Jfs piano_ripresa
+- **Origine:** Jfs, 23/12: «la regola ci metti solo una aggiunta quando serve l'ok mandare un ok come scheda al thread master in modo che si possa accettare e renderlo stable».
+- **Testo:** `piano_ripresa.py --promozioni` dice `ASPETTA JFS` quando a un nodo diretto a stable manca solo il visto; `--schede-promozione` scrive la scheda; `Scheda-ok: data` evita di richiederla; `Ok:` vale solo se comincia con «Jfs». La regola è l'addendum del 2026-12-23 di ADR-0099.
+- **Decisioni:** una scheda per componente; sì porta a stable, no lascia in testing col motivo. La scheda la manda una sessione Claude (l'audit del lunedì), perché GitHub Actions non scrive in chat.
+- **Verifica:** misura in `plans/esperimenti/promozioni-2026-12-23/MISURE.md`: 322 corse `push` di `ci.yml` su `main` dal 9 al 23/12, nessuna promozione fatta.
+- **Questioni aperte:** nessun controllo verifica che la scheda sia partita; le corse contate dallo script sono quelle di `piano.yml`; i passi di `ci.yml` senza nodo `stable` non sono visti finché R-128 non è completo; falsi allarmi e +5% di tempo si leggono dai log a mano.
