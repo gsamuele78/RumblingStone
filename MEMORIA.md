@@ -92,17 +92,17 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-340 (unstable, resta aperto): tattiche compilate nelle mappe M7-D, M7-E e M7-… | verifica mappe 72 mappe, 0 bloccanti, 111 avvisi come su main; mappe con una sola via da 4 a 3; baseline INFERRED da 71 a 85 |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350 (correzione): `titolo-visibile` e il titolo nascosto di capitolo fuori da… | 🟡 titoli soli 95 → 8 invariati, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-354: nelle schede PG il margine esterno passa da 1 a 1,4 cm e la linguetta de… | 🟡 schede del Drappo una pagina a testa, `misura_stampa --check` verde sul manifest; resta la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-355 (unstable) | `scripts/export_booklet_typst.py` · `scripts/dmcore/indice_stampa.py` · `scripts/tests/test_titolo_nel_riquadro.py` |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 5: il lettore del danno legge la balista dalla tabella Siege Engine… | 🟡 non verificabili da 69 a 67 su 129 schede, violazioni 0, nessuna scheda cambiata; delle 67, 24 aspettano il DM e 43 non si chiudono senza un manuale che il r… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 4: i gradi di abilità e i prerequisiti di classe e di divinità dei… | 🟡 non verificabili da 73 a 69 su 129 schede, violazioni 0, nessuna scheda cambiata; chiuse Mounted Archery e Mounted Combat del goblin worg raider, classe e di… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-335: piè di pagina dei booklet con targa, filo d'oro, booklet a sinistra e ca… | 🟡 piè sui 22 manifest salvo carte e schede PG del Drappo, contrasto minimo 7,09:1, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-336: indice dei booklet a titoli brevi senza EL né GS, livello accanto al tit… | 🟡 Terros 68→66 pagine e indice 3→1, volume ARC-07 320→320, Drappo DM 91→87 e indice 6→3 |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-345: le tabelle dentro le citazioni si impaginano come tabelle e la testata n… | ✅ testate sole 37 → 0, pagine con barre 5 → 1, 1446 pagine invariate; `misura_stampa --tutti --check` |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 3: un druido in forma selvatica con soli livelli da PG ha il grado… | 🟡 non verificabili da 74 a 73 su 129 schede, violazioni 0, nessuna scheda cambiata; nodo aperto |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 577 voci, l'ultima MS-0577 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 578 voci, l'ultima MS-0578 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

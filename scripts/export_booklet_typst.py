@@ -444,7 +444,7 @@ def _celle(riga: str) -> list[str]:
     return [c.strip() for c in riga.strip().strip("|").split("|")]
 
 
-_BLOCCO = re.compile(r"^(#{1,4}\s|\s*>|---+\s*$|\s*[-*]\s+|\s*\d+\.\s+|\s*\||```|!\[|§§HB-|<!--)")
+_BLOCCO = re.compile(r"^(#{1,6}\s|\s*>|---+\s*$|\s*[-*]\s+|\s*\d+\.\s+|\s*\||```|!\[|§§HB-|<!--)")
 
 
 _IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
@@ -708,19 +708,31 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             blocco, aloud = [], False
             while i < len(righe) and righe[i].lstrip().startswith(">"):
                 t = righe[i].lstrip().lstrip(">").strip()
-                if t.startswith("*") and not t.startswith("**"):
+                if t.startswith("*") and not t.startswith(("**", "* ")):
                     aloud = True
                 blocco.append(t)
                 i += 1
-            if any(t.startswith("|") for t in blocco):
-                # Una tabella citata va letta come tabella: unita in un solo
-                # paragrafo usciva con le barre (R-345). Sta nel riquadro, quindi
-                # non può scavalcare le colonne.
+            titolo = re.compile(r"#{1,6}\s+(.*)")
+            # Come in CommonMark: un numero diverso da 1 apre un elenco solo a
+            # inizio capoverso, altrimenti è una frase andata a capo («…il giorno / 24.»).
+            elenco = any(
+                re.match(r"(?:[-*]|1\.)\s", t)
+                or (re.match(r"\d+\.\s", t) and (n == 0 or not blocco[n - 1]))
+                for n, t in enumerate(blocco)
+            )
+            if elenco or any(t.startswith("|") or titolo.match(t) for t in blocco):
+                # Tabelle, titoli ed elenchi citati si leggono come tali: uniti
+                # in un solo paragrafo uscivano con le barre (R-345), coi «###»
+                # o coi trattini a vista (R-355). La tabella sta nel riquadro,
+                # quindi non può scavalcare le colonne.
                 dentro = []
                 for n_riga, t in enumerate(blocco):
                     if t.startswith("|") and (n_riga == 0 or not blocco[n_riga - 1].startswith("|")):
                         dentro.append("<!-- tabella: colonna -->")
-                    dentro.append(t)
+                    # un titolo dentro un riquadro resta nel riquadro, in neretto:
+                    # come titolo vero finirebbe in indice e segnalibri (R-355)
+                    m_tit = titolo.match(t)
+                    dentro += ["", f"**{m_tit.group(1).replace('**', '')}**", ""] if m_tit else [t]
                 out.append("#leggi[" if aloud else "#nota[")
                 out.append(md_to_typ("\n".join(dentro), base))
                 out.append("]")
@@ -753,7 +765,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             i += 1
             continue
 
-        if re.match(r"^#{1,4}\s", ln):
+        if re.match(r"^#{1,6}\s", ln):
             lvl = len(ln) - len(ln.lstrip("#"))
             if auto is not None and lvl <= auto:
                 out.append("]")

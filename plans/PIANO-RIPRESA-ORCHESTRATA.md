@@ -2440,6 +2440,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] le schede restano entro i tetti di stampa · `python3 scripts/misura_stampa.py 10-stand-alone/Il-Drappo-di-Tarsilia/homebrew/DRAPPO-SCHEDE-PG.manifest.json --check`
     - [ ] Jfs rivede le schede · `non verificabile: la rilettura sta a Jfs`
 
+- [ ] **R-355** Nei booklet i titoli dentro un riquadro e quelli di quinto e sesto livello non si stampano coi «###»
+  - Padre: B · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-23 · Fonte: visto nel thread «Chiudere il piano standard stampa» su Terros p. 43 · Budget: 8 · Thread: Chiudere il piano standard stampa · Milestone: v1.6.0
+  - Chiusura: `scripts/export_booklet_typst.py` riconosce i titoli fino a sei cancelletti, e dentro una citazione li stampa in neretto senza metterli in indice.
+  - Misura: «##» nel testo dei PDF composti con `--all`, main 295b8929 contro il ramo: Notte e Alba 10 → 0, Serata Resurrezione 10 → 0, Terros 1 → 0, volume d'arco 11 → 0, Mille Anni 10 → 0, Drappo prop 14 → 0; pagine invariate. Elenchi citati, sui 22 manifest con `--all`: voci stampate in linea 103 → 0 (su 117; una voce ripetuta in più volumi conta ogni volta), pagine 1436 → 1437 (+1 nel volume d'arco, 321 → 322).
+  - Limiti: un elenco annidato in una citazione esce a un solo livello; un numero diverso da 1 apre un elenco solo a inizio capoverso, come in CommonMark.
+  - Criteri:
+    - [x] la conversione ha i suoi test · `python3 -m pytest -q scripts/tests/test_titolo_nel_riquadro.py`
+
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.
