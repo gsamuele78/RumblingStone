@@ -1069,6 +1069,8 @@ pesante, i passi che affondano. Le distanze del §4 sono lunghe **apposta**.
 
 **In scena** — Dove: le piattaforme — Chi: nessuno
 
+**Quote:** piattaforme e ponti sospesi nel vuoto, sopra e sotto · ponti di pietra larghi 2-3 m, Equilibrio **CD 10** (15 di corsa) · chi cade dal ponte va alla deriva: **nessun danno immediato**, si recupera con corda o volo
+
 La scena copre l'arrivo e la Zona 1. Le zone dopo hanno la loro scena: la
 foresta è la Scena 3 (§5), il giardino dei cristalli la Scena 4 (§6),
 l'oceano di roccia la Scena 6 (§7a). Il box d'ingresso di ogni zona si legge
@@ -1234,6 +1236,8 @@ Vedi **MAPPA T-1** (orizzonte) e **MAPPA T-2** (foresta).
 ### SCENA 3 — La foresta, e gli Xorn al pilastro
 
 **In scena** — Dove: la foresta — Chi: Fauci di Diamante · gli Xorn
+
+**Quote:** colonne alte 30-60 m · fenditure profonde **18 m**, risalita Scalare **CD 20** · caduta nella fenditura **6d10** (gravità aumentata, 1d10 ogni 3 m: §3)
 
 > **Read-aloud — la foresta.** *Le piattaforme
 > finiscono e comincia la foresta. Nessun albero è mai cresciuto così: colonne
@@ -1920,6 +1924,8 @@ anni prima di lui, e per un mercante non c'è niente di più interessante.
 
 **In scena** — Dove: l'oceano di roccia — Chi: nessuno
 
+**Quote:** portale del Tempio **50 m** sopra l'oceano, a **40 m** dalla riva · attorno al Tempio gravità zero: si va alla deriva, **senza danno** · se crolla la scala di blocchi, **1d10 ogni 3 m** dalla quota raggiunta (§3)
+
 > **Read-aloud — l'oceano di roccia e il cubo sospeso.** *Qui il suolo
 > smette di fingere di essere solido. Fino a un orizzonte che non esiste si
 > stende un oceano di roccia grigia: onde lente come pensieri di montagna,
@@ -2107,7 +2113,7 @@ muove, ed è fuori dallo scontro, costretto a guardare.
 | i Bracieri | i guanti di Tordek, con una coscienza da vecchio fabbro | in nanico, dentro la mente di Tordek, per frasi corte. Parlano al completamento, e poi di rado |
 
 {{note
-##### Sentinella Silenziosa (Golem di Mithral)
+##### Sentinella Silenziosa (Golem di Mithral) · GS 11
 **CA** 29, contatto 10, colto 27 (−2 taglia, +2 DES, +19 naturale) · **pf** 160 (18 DV) · *scheda in appendice*
 }}
 
@@ -2216,11 +2222,13 @@ golem (~5.000 mo di frammenti di mithral).
 
 ---
 
-## §8 — BOSS: TERROS L'ANTICO (CR 15 · «Hard Mode» voluto) — economia d'azione 3.5
+## §8 — BOSS: TERROS L'ANTICO («Hard Mode» voluto) — economia d'azione 3.5
 
 ### SCENA 8 — Terros l'Antico
 
 **In scena** — Dove: la soglia · l'Altare — Chi: Terros
+
+**Quote:** sfera di **60 m** di diametro a gravità zero, gravità normale solo sull'Altare · l'Onda sposta di **9 m**: contro una superficie Riflessi **CD 22** o **4d6** e prono, altrimenti sospesi senza danni · ricaduta sull'Altare: Riflessi **CD 15** o prono, senza danni
 
 **Scheda d'entrata — Terros l'Antico, l'Incudine del Mondo** *(statistiche: qui sotto, dopo 8b)*
 
@@ -3601,7 +3609,7 @@ di chi prepara la casa prima che l'ospite arrivi.*
 
 {{monster,frame
 ## Sentinella Silenziosa (Golem di Mithral)
-*Costrutto Enorme*
+*Costrutto Enorme* · GS 11
 ___
 **Taglia** Enorme · **Spazio** 4,5 m (3×3 quadretti) · **Portata** 4,5 m (3 quadretti)
 **Iniziativa** +2

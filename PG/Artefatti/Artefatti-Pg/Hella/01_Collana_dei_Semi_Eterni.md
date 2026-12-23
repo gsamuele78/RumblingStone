@@ -91,6 +91,7 @@ proprio, finché uno dei due ha pietra sotto i piedi) e *Legame* (ordini col
 pensiero entro 18 m).<!-- apparato --> Vedi `02_Durik_Guardiano_di_Pietra.html`.<!-- /apparato -->
 
 #### 6. I Doni dei Semi (3 slot) `[CANONE — DM 2026-09-12]`
+<!-- rimandi: master 3 -->
 I tre semi custodiscono i **sacrifici che i compagni offrirono al
 rituale**, e da oggi si sa **quali**: al rito ogni PG dona **un potere del
 proprio artefatto**, che lascia quell'artefatto **per sempre** e
