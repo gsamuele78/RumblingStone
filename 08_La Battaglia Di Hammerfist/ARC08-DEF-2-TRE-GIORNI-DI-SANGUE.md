@@ -2848,8 +2848,10 @@ più, sono 90 (`ARC08-10` §5.3, «Quanti arrivano»)
 20 dall'interno, o un'azione di Nala sul meccanismo). Se nella fase 3 nessuno
 ha tenuto il chokepoint, trenta orchi passano prima che la statua si chiuda e
 seguono la colonna: sono quelli della Scena 8, round 4. Gli orchi sfondano la
-porta dell'atrio e prendono una cittadella vuota. Il punto di taglio B è
-qui.
+porta dell'atrio e prendono una cittadella vuota. La ritirata passa anche dal
+corridoio della fucina `[CANONE — DM 2026-12-23]`: chi aveva sbarrato la porta
+è sceso di lì al suono del corno, e aspetta la colonna nelle gallerie (M7-D,
+stato B). Il punto di taglio B è qui.
 
 ---
 
@@ -3221,7 +3223,7 @@ logorati» è in §0-bis, «I bonus»: per default lo sostituisce.
 | **fanno una sortita invisibili** o di notte | di notte, con *invisibilità* o *passare senza tracce*, la sola meta a portata è la rampa dei giganti: è la contingenza della Scena 3 («Se vanno a rompere la rampa»), coi suoi tiri. Il campo dell'orda resta a 500 m-1 km, e all'alba i pregen devono essere ai loro settori |
 | **combattono il drago sulla piattaforma** dopo il soffio | se è atterrato su un bastione, è la mappa: 337 pf (meno i danni), gli attacchi in mischia di A.5, e se ne va sotto i ~230. Morirebbe solo coi dadi di un altro mondo, e allora vale `ARC08-02`, «Esito della battaglia»: l'orda ha un drago in meno nel finale, a Rethmar |
 | **lasciano il Re e salvano i nani** | si può: il Re ordina di lasciarlo, e lo dice sul serio. Se i pregen obbediscono, il Re muore sulla piattaforma e vale `ARC08-10` §2 |
-| **portano il Re per un'altra via** | non ce n'è un'altra. La via del Re è già quella delle gallerie di Zeth, la M7-E, dal tunnel della statua (Scena 7; D48 (a)). La rete della Scena 5 è un altro pezzo della stessa rete: dalle cantine delle torri scende nelle camere di mina e allo Zeth-A, e arriva alla M7-E solo per la giunzione dello Zeth-B, che è il punto debole e va aperta, dopo la scala della cantina, il pozzo centrale, stretto, e i rami antichi crollati a tratti. Il Giorno 3 le torri sono sotto l'orda, il Re è sul cancello e poi sulla barella, e la barella nei pozzi non passa `[INFERRED — La barella non passa nei pozzi da un quadretto, e la via delle torri non è una via per il Re?; base: la scala delle cantine e il pozzo centrale sono larghi un quadretto (Scena 5, «La galleria»; mappa in arrivo, R-268); la Scena 7 porta il Re sulla barella]` |
+| **portano il Re per un'altra via** | per il Re non ce n'è un'altra. La ritirata passa anche dal corridoio della fucina (M7-D) `[CANONE — DM 2026-12-23]`, ma da lì scendono i nani che hanno sbarrato la porta dell'atrio (chi sono: M7-D, stato B). Per farci passare la barella bisogna riaprire un portone di 6 m con l'orda in cortile, e gli orchi entrano dietro; la statua invece si richiude `[INFERRED — È il portone dell'atrio a impedire al Re la via del livello −1?; base: la H3-1 lo dà sbarrato dall'interno e largo 6 m, e gli orchi lo sfondano; l'ultimo a entrare chiude la statua (Scena 7)]`. La via del Re è già quella delle gallerie di Zeth, la M7-E, dal tunnel della statua (Scena 7; D48 (a)). La rete della Scena 5 è un altro pezzo della stessa rete: dalle cantine delle torri scende nelle camere di mina e allo Zeth-A, e arriva alla M7-E solo per la giunzione dello Zeth-B, che è il punto debole e va aperta, dopo la scala della cantina, il pozzo centrale, stretto, e i rami antichi crollati a tratti. Il Giorno 3 le torri sono sotto l'orda, il Re è sul cancello e poi sulla barella, e la barella nei pozzi non passa `[INFERRED — La barella non passa nei pozzi da un quadretto, e la via delle torri non è una via per il Re?; base: la scala delle cantine e il pozzo centrale sono larghi un quadretto (Scena 5, «La galleria»; mappa in arrivo, R-268); la Scena 7 porta il Re sulla barella]` |
 | **qualcuno non vuole più giocare il pregen** | passa al capitano (libretto §9), da quel momento. Il suo pregen lo muove il DM, senza tiri |
 
 ### Se va male — cosa costa ogni fallimento

@@ -560,7 +560,7 @@
   {
    "stato": "B · La ritirata",
    "trigger": "la statua del cortile è aperta e la colonna entra nel tunnel (ARC-08, H3-1)",
-   "griglia": "i 🔵 vanno per P10, P19 e AA19 e scendono da AA22; i 🔴 entrano da A16, se nella fase 3 nessuno ha tenuto la bocca del tunnel",
+   "griglia": "i 🔵 vanno per P10, P19 e AA19 e scendono da AA22; in P10 li aspettano i nani scesi dal livello −1 per Z02 (chi sono e quanti contano: M7-D, stato B); i 🔴 entrano da A16, se nella fase 3 nessuno ha tenuto la bocca del tunnel",
    "effetto": "le rune colpiscono solo chi insegue, e gli orchi uccisi si tolgono dai trenta della Scena 8 `[CANONE — DM 2026-12-22]`"
   },
   {
