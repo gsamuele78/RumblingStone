@@ -561,12 +561,15 @@ def _spoglia_homebrewery(righe: list[str]) -> list[str]:
     return fuori
 
 
-def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> str:
+def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
+              citate: frozenset[str] = frozenset()) -> str:
     """Il sottoinsieme di markdown che i master usano davvero → sorgente Typst.
 
     `base` accende le immagini (senza, restano testo: è il caso delle schede,
     dove il ritratto arriva per un'altra strada). `capolettera` mette il
-    versale d'apertura sul primo paragrafo vero del capitolo.
+    versale d'apertura sul primo paragrafo vero del capitolo. `citate` sono
+    le sigle nominate nel volume intero: un riquadro, che si converte da sé,
+    le deve conoscere.
     """
     md = accosta_parte_leggibile(md)      # la scheda è un riquadro solo (ADR-0105)
     # Un'immagine in mezzo a una riga di testo diventa una riga sua: il resto
@@ -580,7 +583,8 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
     # «[CANONE — DM 2026-07-31]») resta nel sorgente e non va in stampa. Prima
     # dei commenti: i marcatori sono commenti, e il testo fra i due non lo è.
     md = togli_storico(md)
-    md = alleggerisci(md)                 # le regole dei simboli (R-348)
+    citate = citate | sigle_citate(md)
+    md = alleggerisci(md, citate)         # le regole dei simboli (R-348)
     # I commenti HTML non sono testo: la catena HTML li toglie, questa li
     # stampava letterali («<!-- … -->» in mezzo alla pagina). Restano solo le
     # direttive d'impaginazione, che diventano pagine a una colonna.
@@ -751,7 +755,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                     m_tit = titolo.match(t)
                     dentro += ["", f"**{m_tit.group(1).replace('**', '')}**", ""] if m_tit else [t]
                 out.append("#leggi[" if aloud else "#nota[")
-                out.append(md_to_typ("\n".join(dentro), base))
+                out.append(md_to_typ("\n".join(dentro), base, citate=citate))
                 out.append("]")
                 continue
             testo = " ".join(x for x in blocco if x)
@@ -1153,13 +1157,33 @@ def senza_icone(titolo: str) -> str:
 
 def sigle_citate(md: str) -> frozenset[str]:
     """Le sigle che il testo nomina («i momenti marcati 🌙»): toglierle romperebbe il rimando."""
-    return frozenset(m.group(1) for m in re.finditer(r"(?:marcat|segnat)[oiae]\s+(\S)\uFE0F?", md)
+    return frozenset(m.group(1) for m in re.finditer(r"\b(?:marcat|segnat)[oiae]\s+(\S)\uFE0F?", md)
                      if m.group(1) in SIGLE)
 
 
-# dopo l'icona viene del testo (non la fine della cella, né un segno di punteggiatura)
-_SEGUE_TESTO = re.compile(r"\s*(?:\*+\s+)?(?![\s|.,;:!?)\]»])\S")
+# dopo l'icona viene una parola o un numero, anche dietro segni che li aprono
+# (neretto, virgolette, «+», e in Typst `#strong[`); «/» e «=» non aprono niente
+_SEGUE_TESTO = re.compile(r"""(?:\s|\#[\w-]+(?:\([^)]*\))?\[|\*+\s|[*_(\[«“"'`\\+\-−–—~≈])*[^\W_]""")
+# due simboli uniti solo da una congiunzione o da una barra: «🛡️ o ⚒️», «✅ / ❌»
+_UNITI = r"\s*(?:\b(?:o|od|oppure|e|ed|né)\b|/)\s*"
+_UNITO_DOPO = re.compile(_UNITI + ICONA.pattern)
+_UNITO_PRIMA = re.compile(ICONA.pattern + _UNITI + "$")
 _COORDINATA = re.compile(r"\s*\*{0,2}[A-Z]\d{2}\b")
+
+
+def decora(prima: str, dopo: str) -> bool:
+    """La spunta o la sigla fra `prima` e `dopo` accompagna delle parole.
+
+    Se no è il dato e resta: davanti non ha una parola, sta da sola nel suo
+    neretto, oppure è in coppia con un altro simbolo («chi ha 🛡️ o ⚒️»).
+    """
+    if _UNITO_DOPO.match(dopo) or _UNITO_PRIMA.search(prima):
+        return False
+    prima, dopo = ICONA.sub("", prima), ICONA.sub("", dopo)
+    enfasi = re.search(r"(?:\*+|_+)$", prima)
+    if enfasi and dopo.startswith(enfasi[0]) and prima.count(enfasi[0]) % 2:
+        return False
+    return bool(_SEGUE_TESTO.match(dopo))
 
 
 def pulisci_cella(cella: str, citate: frozenset[str] = frozenset()) -> str:
@@ -1173,7 +1197,7 @@ def pulisci_cella(cella: str, citate: frozenset[str] = frozenset()) -> str:
             continue
         if c in SPUNTE | SIGLE:
             # «**1** ✅»: non precede niente, è il dato
-            if not _SEGUE_TESTO.match(ICONA.sub("", dopo)) or c in citate:
+            if c in citate or not decora(cella[:m.start()], dopo):
                 continue
             if c in mappa and _COORDINATA.match(dopo):
                 continue
@@ -1250,9 +1274,9 @@ def _titoli_della_tabella(out: list[str], righe: list[str], dopo: int) -> list[s
     return titoli
 
 
-def alleggerisci(md: str) -> str:
+def alleggerisci(md: str, citate: frozenset[str] = frozenset()) -> str:
     """Il markdown con le regole dei simboli applicate; i blocchi di codice restano intatti."""
-    citate = sigle_citate(md)
+    citate = citate | sigle_citate(md)
     righe = md.split("\n")
     recinto = False
     for n, r in enumerate(righe):
@@ -1502,6 +1526,18 @@ def marca_indice(typ: str) -> str:
     return "\n".join(fuori)
 
 
+def citate_nel_volume(base: Path, elenco: list, nel_volume) -> frozenset[str]:
+    """Le sigle che un capitolo qualunque del volume nomina."""
+    testi = []
+    for cap, _, f in elenco:
+        if cap.get("layout") in ("schede", "carte"):
+            continue
+        testi.append(togli_storico(leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))))
+        testi += [togli_storico((base / cap[k]).read_text(encoding="utf-8"))
+                  for k in ("apertura", "chiusura") if cap.get(k)]
+    return frozenset().union(*map(sigle_citate, testi))
+
+
 def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
              formato: str = "a4") -> str:
     elenco = capitoli(man, base, tutti)
@@ -1542,6 +1578,7 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
             m_ = re.match(r"^\s*([IVXLC]+)\s*·", titolo)
             for c in chi_si_incontra.mappe_stampate(leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))):
                 volume["native"].setdefault(c, f"capitolo {m_.group(1)}" if m_ else f"capitolo «{titolo}»")
+    citate = citate_nel_volume(base, elenco, nel_volume)
     for cap, titolo, f in elenco:
         if cap.get("layout") == "schede":
             parti.append(schede(cap, base, f))
@@ -1580,7 +1617,7 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
             md = fondi_contratto_e_scheda(md)
         if volume is not None:
             md = sigle_d_appendice(md)
-        corpo = md_to_typ(md, f.parent,
+        corpo = md_to_typ(md, f.parent, citate=citate,
                           capolettera=bool(cap.get("capolettera", predefinito)))
         corpo = re.sub(r"\A\s*=\s[^\n]*\n", "", corpo)   # il titolo lo dà il manifest
         if man.get("pagine_nei_rimandi"):

@@ -488,9 +488,9 @@ def spunte_nel_sorgente(typ: str) -> list[str]:
     trovate = []
     for n, riga in enumerate(typ.split("\n"), 1):
         for x in ex.ICONA.finditer(riga):
-            c, dopo = x.group(0)[0], ex.ICONA.sub("", riga[x.end():])
+            c = x.group(0)[0]
             if (c in ex.SPUNTE | ex.SIGLE and c not in citate
-                    and re.match(r"\s*(?![\s|.,;:!?)\]»\[])\S", dopo)
+                    and ex.decora(riga[:x.start()], riga[x.end():])
                     and not (c in ex.simboli_di_mappa() and ex._COORDINATA.match(riga[x.end():]))):
                 trovate.append(f"{n}: {riga[x.start():x.start() + 60]}")
                 break

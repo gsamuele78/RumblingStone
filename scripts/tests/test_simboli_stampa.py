@@ -48,6 +48,27 @@ class TestTesto(unittest.TestCase):
         md = "Trovi i momenti marcati 🌙.\n\n3. 🌙 **Poi** legge."
         self.assertEqual(self.a(md), md)
 
+    def test_sigla_citata_resta_anche_dentro_un_riquadro(self):
+        typ = ex.md_to_typ("Trovi i momenti marcati 🌙.\n\n> - 🌙 Poi legge")
+        self.assertEqual(typ.count("🌙"), 2)
+        self.assertEqual(ex.md_to_typ("> - 🌙 Poi legge", citate=frozenset("🌙")).count("🌙"), 1)
+
+    def test_la_citazione_vuole_la_parola_intera(self):
+        self.assertEqual(ex.sigle_citate("i disegnati ⚒ e i contrassegnati 🌙"), frozenset())
+        self.assertEqual(ex.sigle_citate("marcata 🌙, segnati ⚒️"), {"🌙", "⚒"})
+
+    def test_il_simbolo_che_e_il_dato_resta(self):
+        for riga in ("✅ / ❌",
+                     "Legenda: ✅ = vinta, ❌ = persa",
+                     "**✅** entra",
+                     "Solo chi ha 🛡️ o ⚒️ passa",
+                     "| ✅ / ❌ | **✅** entra |"):
+            self.assertEqual(self.a(riga), riga)
+
+    def test_il_simbolo_che_decora_se_ne_va_anche_a_meta_frase(self):
+        self.assertEqual(self.a("Il momento di 🛡️ Thorik"), "Il momento di Thorik")
+        self.assertEqual(self.a("- ✅ «Va bene»"), "- «Va bene»")
+
     def test_esito_nominato_diventa_parola(self):
         self.assertEqual(self.a("il suo esito ❌ della tabella"),
                          "il suo esito di fallimento della tabella")
@@ -84,6 +105,12 @@ class TestControllo(unittest.TestCase):
         self.assertEqual(len(ms.spunte_nel_sorgente("🛡️ #strong[Thorik]")), 1)
         for pulito in ("[✅],", "#strong[1] ✅],", '#griglia("✅ a")', "marcati 🌙. poi 🌙 legge"):
             self.assertEqual(ms.spunte_nel_sorgente(pulito), [], pulito)
+
+    def test_il_controllo_non_conta_il_simbolo_che_e_il_dato(self):
+        for riga in ("✅ / ❌", "Legenda: ✅ = vinta, ❌ = persa", "#strong[✅] entra",
+                     "Solo chi ha 🛡️ o ⚒️ passa"):
+            self.assertEqual(ms.spunte_nel_sorgente(riga), [], riga)
+        self.assertEqual(len(ms.spunte_nel_sorgente("disegnati ⚒ poi ⚒ Tordek")), 1)
 
     def test_icone_fuori_elenco(self):
         self.assertEqual(ms.icone_fuori_elenco_in("a 🎚️ b"), ["🎚"])
