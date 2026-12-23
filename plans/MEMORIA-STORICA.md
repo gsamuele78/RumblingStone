@@ -7097,3 +7097,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** secondo sguardo a freddo sul tema dopo la PR #1068, chiesto dal coordinatore.
 - **Testo:** il blocco `sticky` ridato ai titoli scavalcava il `set block` di `titolo-visibile`: nelle carte del Drappo il nome saliva di 15,6 pt fino al numero. Le misure della #1068 (pagine, segnalibri, titoli soli, tetti di stampa) non lo vedevano. Ora quei titoli, e quello del foglio di carte in `carte-tavolo.typ`, portano l’etichetta `<fuori-flusso>` e il blocco li salta (`test_titolo_nella_carta.py`): le 4 pagine delle carte tornano identiche, parola per parola, a prima della #1068.
 - **Questioni aperte:** restano 8 titoli in fondo colonna contro main bd8a4e9d (7 sotto la propria tabella o mappa, 1 divisoria), misurati su 1440 → 1436 pagine; manca la rilettura di Jfs. MS-0572 è la PR #1068.
+
+### MS-0576 · 2026-12-23 · R-348, i simboli dei booklet da stampa
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-348
+- **Temi:** r-348 simboli emoji titoli spunte sigle rombo pergamena separatore stacco booklet stampa misura_stampa
+- **Origine:** commenti di Jfs sulle pagine del booklet di Terros e scelte sulle prove prima e dopo del 23/12.
+- **Testo:** nessun simbolo nei titoli; nel testo restano rombo, pergamena, cerchio triangolo quadrato, i simboli di mappa e i glifi di testo; spunte e sigle si tolgono quando precedono parole, una cella di soli simboli resta. L'elenco sta in `scripts/typst/simboli.json`; la conversione in `export_booklet_typst.py`, il controllo in `misura_stampa.py`.
+- **Decisioni di Jfs:** la versione «leggera» dei simboli; il separatore «A, rombo e due punti», solo dove non segue un titolo.
+- **INFERRED:** tre celle di Terros dicono «Attivo:» al posto della spunta, nella colonna che ha «inerte»; «esito» seguito dalla croce diventa «esito di fallimento»; una sigla citata con «marcati» resta disegnata; la croce cristiana e il punto interrogativo restano come segni di mappa.
+- **Misura:** sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0, pagine 1436 → 1425, stacchi 36 col rombo e 568 con lo spazio; `misura_stampa --tutti --check` sotto i tetti.
+- **Questioni aperte:** la rilettura di Jfs sulle prove; il fregio del frontespizio resta.
+- **Trovato nel repo:** `scripts/typst/simboli.json` · `scripts/export_booklet_typst.py` · `scripts/misura_stampa.py` · `scripts/tests/test_simboli_stampa.py`

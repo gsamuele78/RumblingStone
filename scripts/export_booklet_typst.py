@@ -60,6 +60,7 @@ from dmcore.testo import (  # noqa: E402
 from dmcore.schede import Scheda, SchedaError, leggi_schede  # noqa: E402
 from dmcore import carte_tavolo  # noqa: E402
 from dmcore import indice_stampa  # noqa: E402
+from dmcore import legenda  # noqa: E402
 from dmcore.statblock import (  # noqa: E402
     StatblockError, accosta_parte_leggibile, etichetta_gs, caratteristiche, ingombro, leggi as leggi_statblocco,
     sezioni_leggibili, senza_caratteristiche,
@@ -567,7 +568,6 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
     dove il ritratto arriva per un'altra strada). `capolettera` mette il
     versale d'apertura sul primo paragrafo vero del capitolo.
     """
-    md = alleggerisci(md)
     md = accosta_parte_leggibile(md)      # la scheda è un riquadro solo (ADR-0105)
     # Un'immagine in mezzo a una riga di testo diventa una riga sua: il resto
     # del convertitore lavora per blocchi, e una figura non è un blocco inline.
@@ -580,6 +580,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
     # «[CANONE — DM 2026-07-31]») resta nel sorgente e non va in stampa. Prima
     # dei commenti: i marcatori sono commenti, e il testo fra i due non lo è.
     md = togli_storico(md)
+    md = alleggerisci(md)                 # le regole dei simboli (R-348)
     # I commenti HTML non sono testo: la catena HTML li toglie, questa li
     # stampava letterali («<!-- … -->» in mezzo alla pagina). Restano solo le
     # direttive d'impaginazione, che diventano pagine a una colonna.
@@ -775,7 +776,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             ultimo_titolo = re.sub(r"\s*\[[^\]]*\]\s*$", "", ln[lvl:].strip())
             out.append("=" * lvl + " " + inline(ln[lvl:].strip()))
         elif re.match(r"^---+\s*$", ln):
-            out.append("#fregio()")
+            out.append(segno_di_stacco(righe, i))
         elif re.match(r"^\s*[-*]\s+", ln) or re.match(r"^\s*\d+\.\s+", ln):
             # Anche la voce di elenco assorbe le righe di continuazione: nei
             # master vanno spesso a capo, e trattarle come paragrafi a sé
@@ -1071,23 +1072,136 @@ def carte(cap: dict, base: Path, f: Path) -> str:
 
 # ── assemblaggio ─────────────────────────────────────────────────────────────
 
-_PITTOGRAMMI = "[\u2300-\u23ff\u2600-\u27bf\U0001F300-\U0001FAFF]\uFE0F?"
-# nel testo corrente la parola basta: questi si tolgono quando precedono del testo
-_RIPETONO = "(?:\u2705|\u274C|\U0001F6E1|\u2692|\U0001F52E|\U0001F319|\U0001F43E|\u23F3)\uFE0F?"
+# ── i simboli (R-348) ────────────────────────────────────────────────────────
+# Nessun simbolo nei titoli. Nel testo restano i disegnati (rombo, pergamena,
+# cerchio, triangolo, quadrato), i simboli delle mappe e i glifi di testo;
+# spunte e sigle si tolgono quando precedono testo, le decorative sempre; una
+# cella di soli simboli resta com'è, perché lì il simbolo è il dato. L'elenco
+# sta in `typst/simboli.json`, che leggono anche il tema e il controllo.
+
+SIMBOLI = json.loads((ROOT / "scripts" / "typst" / "simboli.json").read_text(encoding="utf-8"))
+ICONA = re.compile("[\u2139\u2300-\u23ff\u2600-\u27bf\u2b00-\u2bff\U0001F000-\U0001FAFF]\uFE0F?")
+_ICONA_E_SPAZI = re.compile(f"(?P<i>{ICONA.pattern}) *")
+TESTO = frozenset(SIMBOLI["testo"])
+SPUNTE = frozenset(SIMBOLI["spunte"])
+SIGLE = frozenset(SIMBOLI["sigle"])
+
+
+def simboli_di_mappa() -> frozenset[str]:
+    """La legenda (fonte unica, ADR-0048) più i pochi segni che i master usano in mappa."""
+    return frozenset(k[0] for k in legenda.simboli()) | frozenset(SIMBOLI["mappa"])
+
+
+def _nel_testo() -> frozenset[str]:
+    """Le icone che restano dove stanno: disegnate (salvo spunte e sigle) e di mappa."""
+    disegnate = frozenset(c for c, _, _ in SIMBOLI["disegnati"])
+    return (disegnate | simboli_di_mappa() | TESTO) - SPUNTE - SIGLE
+
+
+def senza_icone(titolo: str) -> str:
+    """Un titolo senza simboli: restano le parole e i glifi di testo (→, ①)."""
+    pulito = _ICONA_E_SPAZI.sub(lambda m: m.group(0) if m.group("i")[0] in TESTO else "", titolo)
+    return titolo if pulito == titolo else pulito.rstrip()
+
+
+def sigle_citate(md: str) -> frozenset[str]:
+    """Le sigle che il testo nomina («i momenti marcati 🌙»): toglierle romperebbe il rimando."""
+    return frozenset(m.group(1) for m in re.finditer(r"(?:marcat|segnat)[oiae]\s+(\S)\uFE0F?", md)
+                     if m.group(1) in SIGLE)
+
+
+# dopo l'icona viene del testo (non la fine della cella, né un segno di punteggiatura)
+_SEGUE_TESTO = re.compile(r"\s*(?:\*+\s+)?(?![\s|.,;:!?)\]»])\S")
+_COORDINATA = re.compile(r"\s*\*{0,2}[A-Z]\d{2}\b")
+
+
+def pulisci_cella(cella: str, citate: frozenset[str] = frozenset()) -> str:
+    if not ICONA.search(cella) or not re.sub(r"[*_\s]", "", ICONA.sub("", cella)):
+        return cella
+    restano, mappa = _nel_testo(), simboli_di_mappa()
+    fuori, fin = "", 0
+    for m in ICONA.finditer(cella):
+        c, dopo = m.group(0)[0], cella[m.end():]
+        if c in restano:
+            continue
+        if c in SPUNTE | SIGLE:
+            # «**1** ✅»: non precede niente, è il dato
+            if not _SEGUE_TESTO.match(ICONA.sub("", dopo)) or c in citate:
+                continue
+            if c in mappa and _COORDINATA.match(dopo):
+                continue
+        fuori += cella[fin:m.start()]
+        fin = m.end()
+        resto = cella[fin:].lstrip(" ")
+        if not resto or resto[0] in ".,;:!?)»]" or (resto.startswith("**") and fuori.count("**") % 2):
+            fuori = fuori.rstrip(" ") if fuori.strip() else fuori
+        elif not fuori or fuori[-1] in " (*«[":
+            fin = len(cella) - len(resto)
+    return fuori + cella[fin:]
+
+
+_RIGA_TITOLO = re.compile(r"\s*(>\s*)*#{1,6}\s")
+_PALO = re.compile(r"(?<!\\)\|")
+
+
+def _tabelle_con_opposto(righe: list[str]) -> None:
+    """In una colonna che dice «❌ **inerte**», la spunta da sola non dice l'esito:
+    al suo posto va la parola contraria («Attivo»)."""
+    inizio = 0
+    while inizio < len(righe):
+        if not righe[inizio].lstrip().startswith("|"):
+            inizio += 1
+            continue
+        fine = inizio
+        while fine < len(righe) and righe[fine].lstrip().startswith("|"):
+            fine += 1
+        celle = [_PALO.split(r) for r in righe[inizio:fine]]
+        for parola, contraria in SIMBOLI["opposto_di"].items():
+            no = re.compile(rf"\s*❌\uFE0F?\s*\*\*{parola}\b")
+            for colonna in {j for r in celle for j, c in enumerate(r) if no.match(c)}:
+                for r in celle:
+                    if colonna < len(r):
+                        r[colonna] = re.sub(r"^(\s*)(?:✅\uFE0F?\s*)+(?=[^\s|])", rf"\1**{contraria}:** ", r[colonna])
+        righe[inizio:fine] = ["|".join(r) for r in celle]
+        inizio = fine
 
 
 def alleggerisci(md: str) -> str:
-    """R-348, prova «leggera»: nessun simbolo nei titoli; nel testo via spunte e sigle."""
-    if not os.environ.get("R348_LEGGERA"):
-        return md
-    righe = []
-    for r in md.split("\n"):
-        if re.match(r"\s*(>\s*)*#{1,6}\s", r):
-            r = re.sub(_PITTOGRAMMI + " *", "", r)
+    """Il markdown con le regole dei simboli applicate; i blocchi di codice restano intatti."""
+    citate = sigle_citate(md)
+    righe = md.split("\n")
+    _tabelle_con_opposto(righe)
+    recinto = False
+    for n, r in enumerate(righe):
+        if r.lstrip().startswith("```"):
+            recinto = not recinto
+        elif recinto or not ICONA.search(r):
+            continue
+        elif _RIGA_TITOLO.match(r):
+            righe[n] = senza_icone(r)
         else:
-            r = re.sub(f"(?:{_RIPETONO} *)+(?=[^|\\s])", "", r)
-        righe.append(r)
+            for simbolo, parole in SIMBOLI["esito_in_parole"].items():
+                r = re.sub(rf"\b(esito) {simbolo}\uFE0F?", rf"\1 {parole}", r)
+            if r.lstrip().startswith("|"):
+                righe[n] = "|".join(pulisci_cella(c, citate) for c in _PALO.split(r))
+            else:
+                righe[n] = pulisci_cella(r, citate)
     return "\n".join(righe)
+
+
+def segno_di_stacco(righe: list[str], i: int) -> str:
+    """Il rombo solo se dopo lo stacco viene del testo: un titolo separa già,
+    e alla fine del capitolo non c'è niente da separare."""
+    for r in righe[i + 1:]:
+        t = r.strip()
+        if "nuova-pagina" in t:
+            break
+        if not t or (t.startswith("<!--") and t.endswith("-->")):
+            continue
+        if _RIGA_TITOLO.match(r) or re.match(r"---+$", t):
+            break
+        return "#fregio()"
+    return "#stacco()"
 
 
 def capitoli(man: dict, base: Path, tutti: bool) -> list[tuple[dict, str, Path]]:

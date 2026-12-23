@@ -23,6 +23,9 @@ quello che un controllo di prestampa misura, più le schede delle creature:
 | `immagini_sotto_300dpi` | immagini sotto 300 dpi alla dimensione stampata | 0 |
 | `immagini_tagliate` | immagini che escono dal foglio oltre la smarginatura di 3 mm, quindi tagliate in stampa | 0 |
 | `schede_spezzate` | riquadri di creatura che cominciano su una pagina e finiscono su un'altra | 0 |
+| `simboli_nei_titoli` | segnalibri e righe in Cinzel con un pittogramma (R-348; l'elenco è `typst/simboli.json`) | 0 |
+| `icone_fuori_elenco` | pittogrammi rimasti nel testo del PDF che non sono di mappa né di testo; escluse le righe di griglie e legende SVG | 0 |
+| `spunte_nel_testo` | spunte, croci e sigle davanti a testo, nel sorgente typst composto (sul PDF sono disegni e non si leggono) | 0 |
 | `rimandi_sbagliati` | «scheda a pagina N» senza la creatura a pagina N, «continua a pagina N» senza «(segue)» a pagina N, «continua nella colonna accanto» senza «(segue)» sulla stessa pagina | 0 |
 | `pagine_con_immagine` | quota di pagine con un'immagine raster di almeno un quarto di pagina | da registrare |
 | `pagine_con_immagine_decimo` | la stessa quota con la soglia di 1/10 di pagina, dove il piano pone l'obiettivo ≥ 0,3 (Paizo 0,40) | da registrare |
@@ -83,7 +86,8 @@ REGISTRO = ROOT / "docs" / "audit" / "stampa-booklet.json"
 #: Le misure con un tetto: si scende soltanto. Le altre si registrano e basta.
 CON_TETTO = ("testi_sotto_minimo", "fuori_margine", "immagini_sotto_300dpi",
              "schede_spezzate", "font_non_incorporati", "rimandi_sbagliati",
-             "immagini_tagliate", "difetti_ordine", "pagine_senza_pie")
+             "immagini_tagliate", "difetti_ordine", "pagine_senza_pie",
+             "simboli_nei_titoli", "spunte_nel_testo", "icone_fuori_elenco")
 REGISTRATE = ("pagine", "corpo_mediano_pt", "corpo_minimo_pt", "schede", "pagine_con_immagine",
               "pagine_con_immagine_decimo", "parole", "quota_parole_ripetute")
 #: Le misure in prova (canale testing, ADR-0099): nate dal giro di lettura del
@@ -131,6 +135,7 @@ def compila_misurabile(mp: Path) -> tuple[Path, list[dict], str]:
             raise RuntimeError(f"{mp.name}: l'impaginazione non converge, i rimandi di pagina "
                                f"possono essere sbagliati\n" + "\n".join(instabili[:6]))
         schede = interroga_schede(typ)
+        pdf.with_suffix(".typ").write_text(typ.read_text(encoding="utf-8"), encoding="utf-8")
     finally:
         typ.unlink(missing_ok=True)
     # Un volume fatto solo di schede o di carte da tavolo ha la gabbia del
@@ -367,7 +372,11 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
     rimandi = rimandi_sbagliati(doc)
     sigle, brevi, titoli = sigle_morte(doc), righe_brevi_incomplete(doc), titoli_rovinati(doc)
     parole, ripetute, passi = parole_ripetute(doc)
+    in_titoli = simboli_nei_titoli(doc)
+    estranee = [(n, c) for n, p in enumerate(doc, 1) for c in icone_fuori_elenco(p)]
     return {
+        "simboli_nei_titoli": len(in_titoli),
+        "icone_fuori_elenco": len(estranee),
         "pagine": len(doc),
         "font_non_incorporati": sorted(font_mancanti),
         "corpo_mediano_pt": statistics.median(corpi.elements()) if corpi else None,
@@ -388,6 +397,7 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
         "pagine_con_immagine": round(pagine_illustrate / len(doc), 3) if len(doc) else 0,
         "pagine_con_immagine_decimo": round(pagine_illustrate_decimo / len(doc), 3) if len(doc) else 0,
         "dettaglio": {
+            "simboli_nei_titoli": in_titoli[:30], "icone_fuori_elenco": estranee[:30],
             "sotto_minimo": sotto[:30], "fuori_margine": fuori[:30],
             "immagini_basse": immagini_basse[:30], "immagini_tagliate": tagliate[:30],
             "schede_spezzate": spezzate, "rimandi_sbagliati": rimandi[:30],
@@ -402,6 +412,60 @@ def _piano(testo: str) -> str:
     """Il testo senza trattini morbidi e con gli spazi ridotti: un nome che va a
     capo nel titolo si ritrova lo stesso."""
     return re.sub(r"\s+", " ", testo.replace("\xad", "").replace("\u00ad", "")).strip()
+
+
+def icone_fuori_elenco_in(testo: str) -> list[str]:
+    """I pittogrammi che nel testo estratto dal PDF non dovrebbero esserci: i
+    disegnati escono come immagini, quindi se si leggono qui il disegno è saltato."""
+    ammessi = ex.simboli_di_mappa() | ex.TESTO
+    return [x[0] for x in ex.ICONA.findall(testo) if x[0] not in ammessi]
+
+
+def icone_fuori_elenco(pagina) -> list[str]:
+    """Le icone fuori elenco di una pagina, escluse mappe e diagrammi: le righe
+    composte tutte nei caratteri delle griglie e delle legende SVG."""
+    di_mappa = tuple(ex.SIMBOLI["caratteri_di_mappa"])
+    trovate = []
+    for blocco in pagina.get_text("dict")["blocks"]:
+        for riga in blocco.get("lines", []):
+            fonts = [s["font"] for s in riga["spans"]]
+            prosa = any("Garamond" in f or "Cinzel" in f for f in fonts)
+            if not prosa and any(f.startswith(di_mappa) for f in fonts):
+                continue
+            trovate += icone_fuori_elenco_in("".join(s["text"] for s in riga["spans"]))
+    return trovate
+
+
+def _ha_icone(testo: str) -> bool:
+    return ex.senza_icone(testo) != testo
+
+
+def simboli_nei_titoli(doc) -> list[tuple]:
+    """(pagina, titolo): i segnalibri, e le righe in Cinzel da 9 pt in su."""
+    trovati = [(pagina, titolo) for _, titolo, pagina in doc.get_toc() if _ha_icone(titolo)]
+    for n, pagina in enumerate(doc, 1):
+        for blocco in pagina.get_text("dict")["blocks"]:
+            for riga in blocco.get("lines", []):
+                testo = "".join(s["text"] for s in riga["spans"])
+                if _ha_icone(testo) and any("Cinzel" in s["font"] and s["size"] >= 9 for s in riga["spans"]):
+                    trovati.append((n, testo[:60]))
+    return trovati
+
+
+def spunte_nel_sorgente(typ: str) -> list[str]:
+    """`riga: testo` dove una spunta, una croce o una sigla precede ancora del testo."""
+    typ = re.sub(r'#(?:griglia|raw)\("(?:[^"\\]|\\.)*"', "", typ)
+    citate = ex.sigle_citate(typ)
+    trovate = []
+    for n, riga in enumerate(typ.split("\n"), 1):
+        for x in ex.ICONA.finditer(riga):
+            c, dopo = x.group(0)[0], ex.ICONA.sub("", riga[x.end():])
+            if (c in ex.SPUNTE | ex.SIGLE and c not in citate
+                    and re.match(r"\s*(?![\s|.,;:!?)\]»\[])\S", dopo)
+                    and not (c in ex.simboli_di_mappa() and ex._COORDINATA.match(riga[x.end():]))):
+                trovate.append(f"{n}: {riga[x.start():x.start() + 60]}")
+                break
+    return trovate
 
 
 def rimandi_sbagliati(doc) -> list[tuple]:
@@ -640,6 +704,8 @@ def main(argv: list[str] | None = None) -> int:
         mp = mp.resolve()
         pdf, schede, formato = compila_misurabile(mp)
         v = misura_pdf(pdf, schede, formato)
+        spunte = spunte_nel_sorgente(pdf.with_suffix(".typ").read_text(encoding="utf-8"))
+        v["spunte_nel_testo"], v["dettaglio"]["spunte_nel_testo"] = len(spunte), spunte[:30]
         v["difetti_ordine"], v["dettaglio"]["ordine"] = difetti_ordine(mp, pdf)
         senza = pagine_senza_pie(json.loads(mp.read_text(encoding="utf-8")), pdf, formato)
         v["pagine_senza_pie"], v["dettaglio"]["senza_pie"] = len(senza), senza[:30]

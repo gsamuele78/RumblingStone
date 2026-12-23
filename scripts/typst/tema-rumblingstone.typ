@@ -45,12 +45,19 @@
 #let SERIF = "EB Garamond"
 #let TITOLI = "Cinzel"
 #let MONO = "Inconsolata"
+#let SIMBOLI = json("simboli.json")
+// le stesse classi di `ICONA` nell'esportatore; i glifi di testo restano
+#let _icona-titolo = regex("[\u{2139}\u{2300}-\u{23ff}\u{2600}-\u{2712}\u{2714}-\u{2716}\u{2718}-\u{2725}\u{2727}-\u{27bf}\u{2b00}-\u{2b25}\u{2b27}-\u{2bff}\u{1F000}-\u{1FAFF}]\u{FE0F}? ?")
+
+#let _senza-icone(t) = t.replace(_icona-titolo, "").trim()
 
 // Apertura di capitolo: il medaglione + il titolo, su tutta la larghezza delle
 // due colonne. È il segno che dice al lettore dov'è prima che legga il titolo.
 #let capitolo-aperto(titolo, fregio) = {
-  // nel titolo di capitolo c'è già il medaglione: niente busta accanto
-  show regex("[\u{2300}-\u{23ff}\u{2600}-\u{27bf}\u{1F300}-\u{1FAFF}]\u{FE0F}? ?"): none
+  // Nessun simbolo nei titoli (R-348): al loro posto, per la lettera da
+  // consegnare senza «handout» nel nome, l'etichetta a parole.
+  let lettera = titolo.contains("\u{2709}") and not lower(titolo).contains("handout")
+  let titolo = _senza-icone(titolo)
   // Un capitolo si apre su una pagina sua. Il titolo è un float in cima alla
   // pagina: se il capitolo di prima finiva a metà pagina, il titolo nuovo
   // saliva SOPRA la coda di quello (volume del −1000, 2026-09-25: le note del
@@ -76,10 +83,10 @@
         // lungo (Jfs, 2026-12-22): l'indice e il piè usano il titolo intero.
         {
           // R-348: la lettera da consegnare si dichiara a parole, come «Handout N» negli AP
-          if titolo.contains("\u{2709}") and not lower(titolo).contains("handout") {
+          if lettera {
             block(above: 0pt, below: 4pt, text(font: TITOLI, size: 8.5pt, tracking: 1.5pt, fill: seppia)[HANDOUT])
           }
-        titolo-visibile(1, {
+          titolo-visibile(1, {
           let parti = titolo.split(" — ")
           set text(font: TITOLI, weight: 600, fill: rosso, hyphenate: false)
           text(size: 17pt, parti.first())
@@ -170,11 +177,14 @@
   else { corpo }
 }
 
+// Lo stacco senza titolo dopo porta il rombo e due punti (R-348); dove segue un
+// titolo, o il capitolo finisce, basta lo spazio, come negli AP.
 #let fregio() = align(center)[
   #v(0.3em)
-  #text(fill: seppia, size: 11pt)[❦]
+  #pdf.artifact(image("stemmi/rombo.svg", width: 3.2cm))
   #v(0.3em)
 ]
+#let stacco() = v(0.9em, weak: true)
 
 // Segno di fine voce: il rombo che i manuali mettono in coda a una sezione per
 // dire «questa voce finisce qui» senza spendere una riga bianca.
@@ -496,7 +506,7 @@
   // il numero del capitolo è già in testa alla linguetta, e il § è un numero
   // da redazione: nella bandella resta il nome (Jfs 22/12)
   if modo in _PIEDE {
-    testo = testo.replace(_fregio-romano, "").replace(regex("^§\s*[0-9]+[a-z]?(-[a-z]+)?\s*[—–·.\-]*\s*"), "").replace(regex("\u{2709}\u{FE0F}? ?"), "")
+    testo = testo.replace(_fregio-romano, "").replace(regex("^§\s*[0-9]+[a-z]?(-[a-z]+)?\s*[—–·.\-]*\s*"), "")
   }
   let badge = if modo in _PIEDE { none } else {
     box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
@@ -1392,8 +1402,6 @@
 // `carta: "bianca"` toglie il fondo avorio. Sessanta pagine di fondo pieno su
 // una stampante di casa sono una cartuccia: il volume «da leggere» e il volume
 // «da stampare stasera» non sono lo stesso file.
-#let _simbolo(file, alt) = box(baseline: 0.18em, image(file, height: 1.05em, alt: alt))
-
 #let libro(titolo: "", sottotitolo: "", brand: "", banner: "", meta: "", capitolo: "",
            apparato: true, carta: "avorio", formato: "a4", copertina: none, intro: none,
            crediti: none, indice-profondita: 4,
@@ -1517,22 +1525,11 @@
   } else { it }
   show strong: set text(fill: rgb("#4a2c12"), weight: 600)
   show raw: set text(font: MONO, size: 9pt)
-  // Simboli disegnati al posto delle emoji (R-348). Se ne aggiunge uno per riga.
-  show regex("\u{26A0}\u{FE0F}?"): _simbolo("stemmi/simbolo-avviso.svg", "Avviso")
-  show regex("\u{2709}\u{FE0F}?"): _simbolo("stemmi/simbolo-handout.svg", "Handout")
-  show regex("\u{2705}\u{FE0F}?"): _simbolo("stemmi/simbolo-si.svg", "Sì")
-  show regex("\u{274C}\u{FE0F}?"): _simbolo("stemmi/simbolo-no.svg", "No")
-  show regex("\u{1F7E2}\u{FE0F}?"): _simbolo("stemmi/simbolo-esito-buono.svg", "Esito favorevole")
-  show regex("\u{1F7E1}\u{FE0F}?"): _simbolo("stemmi/simbolo-esito-dubbio.svg", "Esito incerto")
-  show regex("\u{1F534}\u{FE0F}?"): _simbolo("stemmi/simbolo-esito-grave.svg", "Esito grave")
-  show regex("\u{1F6E1}\u{FE0F}?"): _simbolo("stemmi/simbolo-thorik.svg", "Thorik")
-  show regex("\u{2692}\u{FE0F}?"): _simbolo("stemmi/simbolo-tordek.svg", "Tordek")
-  show regex("\u{1F52E}\u{FE0F}?"): _simbolo("stemmi/simbolo-artemis.svg", "Artemis")
-  show regex("\u{1F319}\u{FE0F}?"): _simbolo("stemmi/simbolo-hella.svg", "Hella")
-  show regex("\u{1F43E}\u{FE0F}?"): _simbolo("stemmi/simbolo-creatura.svg", "Pathfinder")
-  show regex("\u{23F3}\u{FE0F}?"): _simbolo("stemmi/simbolo-tempo.svg", "Tempo")
-  // decorative: non si stampano; ⭐ e 🌱 restano, stanno nelle legende di mappa
-  show regex("(\u{2728}|\u{1F31F}|\u{1F4A5}|\u{1F39A}|\u{1F9ED}|\u{1F3AD}|\u{1F9E0}|\u{2696}|\u{2708}|\u{1F50E}|\u{1F504}|\u{1F517}|\u{1F3B2}|\u{1F4D7}|\u{1F6AB}|\u{1F3AC}|\u{1F3AF}|\u{1F4CD}|\u{1F4D6}|\u{2699})\u{FE0F}? ?"): none
+  // Simboli disegnati al posto delle emoji (R-348): l'elenco sta in simboli.json.
+  show regex("(" + SIMBOLI.disegnati.map(d => d.at(0)).join("|") + ")\u{FE0F}?"): it => {
+    let d = SIMBOLI.disegnati.find(d => it.text.starts-with(d.at(0)))
+    box(baseline: 0.18em, image("stemmi/" + d.at(1), height: 1.05em, alt: d.at(2)))
+  }
   // Un percorso in `codice` è una parola sola: senza punti di rottura esce
   // dalla colonna e si stampa sopra quella accanto (il volume del −1000 e la
   // sessione di Terros, 2026-09-25). Si spezza dopo / _ . - e fra una
