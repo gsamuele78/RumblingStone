@@ -276,7 +276,7 @@ def _colpo_senz_armi_del_monaco(a, chi: str, tipo: str, mod_for: "int | None", t
     if a.dado != atteso:
         scarti.append({"parentesi": a.testo, "campo": "danno.dado", "scritto": a.dado, "atteso": atteso,
                        "nota": f"«{chi}»: colpo senz'armi del monaco {liv}° livello, {medio} per taglia Media"
-                               + (f", {passi_dado:+d} di taglia" if passi_dado else "")})
+                               + (f", {passi:+d} di taglia" if passi else "")})
     if mod_for is None:
         nv.append({"campo": "danno", "nota": f"«{chi}»: Forza non leggibile, il bonus non si giudica"})
         return
