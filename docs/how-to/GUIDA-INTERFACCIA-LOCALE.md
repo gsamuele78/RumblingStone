@@ -1,8 +1,9 @@
 # Guida: l'interfaccia locale del DM, senza Foundry e senza rete
 
 > Forma: **how-to** (Diátaxis). Il perché della scelta è nell'ADR-0181 §6; l'API su cui poggia è
-> descritta in `docs/reference/RIFERIMENTO-API-LOCALE.md`. Questa guida copre R-238: le sei schermate
-> delle funzioni essenziali e l'interfaccia generica, che offre ogni tool del catalogo.
+> descritta in `docs/reference/RIFERIMENTO-API-LOCALE.md`. Questa guida copre R-238 (le sei schermate
+> delle funzioni essenziali e l'interfaccia generica, che offre ogni tool del catalogo) e R-239 (il
+> selettore del motore di regole).
 
 L'interfaccia locale è un sito che gira sul tuo computer. Chiede all'API l'elenco dei tool, disegna
 un modulo per ciascuno dallo schema dei suoi parametri e ti mostra l'uscita. Non conosce il motore:
@@ -84,6 +85,30 @@ Durante l'invio il bottone resta disattivato. Senza JavaScript questa protezione
 invio scrive una seconda sessione, numerata dopo la prima, con un secondo commit. Prima di reinviare
 controlla il log con `git log --oneline -3`.
 
+Fino alla correzione di R-239 senza JavaScript ogni modulo riceveva 403 e non partiva: il codice di
+R-238 (#1073) inviava `Referrer-Policy: no-referrer`, che fa mandare `Origin: null` al browser. Ora
+l'intestazione è `same-origin`.
+
+## Il motore di regole
+
+La pagina iniziale ha il menu «Motore di regole» con `srd35`, `dnd35`, `pf1e` e `rumblingstone`,
+e accanto i sistemi attivi di `sistemi.toml`. Scegli una voce e premi «Usa questo motore»: nei tool
+che hanno `motore` come elenco di valori ammessi il campo arriva già selezionato, e puoi cambiarlo
+prima di eseguire. Oggi quel tool è `verifica_scheda`. La voce «(nessuno)» toglie la scelta, e il
+motore lo decide il file.
+
+La scelta sta nel cookie `motore` (`HttpOnly`, `SameSite=Strict`, senza scadenza propria: dura
+quanto la sessione del browser). Un valore fuori elenco è rifiutato con 400.
+
+Limiti:
+
+- Il menu offre i quattro motori anche se un sistema è spento in `sistemi.toml`, perché l'elenco
+  viene dal manifest dei tool. Funzionano anche con il sistema spento: con `attivi = ["dnd35"]`,
+  `verifica_scheda` con `pf1e` e con `rumblingstone` dà la stessa uscita di prima (misura del
+  23/12/2026).
+- Il `--sistema` di `regola_consulta` è un altro asse (quale sistema consultare) e il menu non lo
+  tocca.
+
 ## Come si usa
 
 1. L'elenco dei tool ha una casella di ricerca che filtra per nome e descrizione.
@@ -123,7 +148,8 @@ browser. htmx e il modulo sono stati provati a parte in Chromium headless con Pl
 riuscito, un errore 403 mostrato nel riquadro dell'esito e un parametro ripetibile. È stata inviata anche una
 chiusura piena, su un clone usa e getta nel ramo `campaign-group-prova`: una sola richiesta POST, il
 log scritto e committato nel clone, i giocatori presi dall'ultima sessione, nessun errore JavaScript
-e il repo vero intatto. L'usabilità delle
+e il repo vero intatto. Il selettore e l'invio dei moduli con e senza JavaScript sono stati verificati a mano in Chromium:
+la CI non apre un browser, quindi questa verifica non si ripete da sola. L'usabilità delle
 pagine non l'ha ancora giudicata una persona. Il tracker di combattimento e i dadi al tavolo restano
 fuori dal ripiego (ADR-0181 §6): senza Foundry il tavolo usa i booklet.
 
@@ -132,6 +158,7 @@ fuori dal ripiego (ADR-0181 §6): senza Foundry il tavolo usa i booklet.
 ```bash
 python3 -m pytest -q scripts/tests/test_interfaccia_locale.py
 python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tool_finto   # un tool nuovo compare da solo
+python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k motore       # il selettore del motore
 python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k essenziali   # le sei schermate, risposte registrate
 python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k senza_rete   # non esce da 127.0.0.1
 ```

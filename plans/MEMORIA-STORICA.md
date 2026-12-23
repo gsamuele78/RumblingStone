@@ -7210,3 +7210,63 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** la verifica indipendente del 23/12 ha trovato tre righe utili nascoste dal tetto, tutte corrette e rilette. In `--ordine` un nodo «pronto, ma ha già una PR su main» passava per il primo pronto e R-020 spariva: ora conta solo «pronto». In `--rientro` 91 proposte di Visto coprivano thread e PR senza nodo: ora il tetto vale per ogni tipo di deviazione. In `fase1.py` sparivano 11 archivi ⛔ su 16 con i glob della Forgia e della Corona: ora ogni ⛔ si nomina, e oltre il tetto perde solo il motivo. Byte prima e dopo: `--ordine` 16.644 → 3.799, `--rientro` 42.106 → 4.513 (cambia con la storia di git), `fase1.py` su `07_*/*.md` 7.130 → 6.336, `validate_docs.py --sorgenti --json` 130.626 → 67. Con `--limite 0`, `--ordine` e `--rientro` sono identici a main. Test: 209 passati e 7 saltati in `test_piano_ripresa.py`, 13 in `test_fase1.py`, 77 in `test_validate_docs.py`. I test nuovi del tetto e due dei tre del JSON erano rossi prima della modifica (9/12).
 - **Questioni aperte:** R-117 resta aperto. La classifica del 23/12 ha due script sopra i 50.000 caratteri non esaminati, `memoria` (106.759) e `tools_manifest` (80.761), in buona parte per chiamate in catena. `misura_contesto.py` attribuisce tutta la catena al primo script e gonfia quelli innocenti: correggerlo è lavoro a parte. In «Pronti a partire» un nodo già in corso senza PR può contare come riga da tenere (dedotto dal codice, oggi non succede).
 - **Solo qui:** i due lotti sono del 9/12 (#722 e #725) e la #725 li contiene entrambi. I 4.910 byte dichiarati allora per `fase1.py` nascondevano gli archivi.
+
+### MS-0584 · 2026-12-23 · R-348, i simboli dei booklet da stampa
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0199
+- **Nodo:** R-348
+- **Temi:** r-348 simboli emoji titoli spunte sigle rombo pergamena separatore stacco booklet stampa misura_stampa
+- **Origine:** commenti di Jfs sulle pagine del booklet di Terros e scelte sulle prove prima e dopo del 23/12.
+- **Testo:** nessun simbolo nei titoli; nel testo restano rombo, pergamena, cerchio triangolo quadrato, i simboli di mappa e i glifi di testo; spunte e sigle si tolgono quando precedono parole, una cella di soli simboli resta. L'elenco sta in `scripts/typst/simboli.json`; la conversione in `export_booklet_typst.py`, il controllo in `misura_stampa.py`. Lo standard di stampa intero sta in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`: scelta, file, controllo, buchi. Aperti: il fronte-retro non ha un ADR, ADR-0133 dice ancora «in prova», lo stacco e le pagine d'indice non hanno una misura sul PDF. Il numero 0199 non è prenotato su main.
+- **Decisioni di Jfs:** la versione «leggera» dei simboli; il separatore «A, rombo e due punti», solo dove non segue un titolo.
+- **INFERRED:** «esito» seguito dalla croce diventa «esito di fallimento»; una sigla citata con «marcati» resta disegnata; la croce cristiana e il punto interrogativo restano come segni di mappa.
+- **Correzioni dopo il composto (Jfs):** nella colonna che ha «inerte» la spunta si toglie senza «Attivo:»; nessun fiorellino, nemmeno sul frontespizio; la prima pagina non ha piè né numero. Tetti `pie_in_prima_pagina` e `fiorellini` a zero.
+- **Sigle di colonna e celle (scelta del DM, 23/12):** via S1-S4 dalla tabella «Sinergia» di Terros, restano i nomi; nessun capitolo le richiamava. La regola vale per le colonne di `sigle_di_colonna` (oggi solo «Sinergia»); le altre tabelle col doppione non sono state toccate. La prima colonna delle tabelle va a bandiera, perché nella cella stretta dei nomi la giustificazione apriva buchi; se la tabella scavalca lo decide la tabella giustificata. Misura sui 22 (base 1430 pagine): tutte le celle a bandiera 1445, con la soglia giustificata 1441, sola prima colonna 1430 (scelta), limiti di giustificazione 1429 senza togliere i buchi.
+- **Rilievi del revisore a freddo:** le sigle citate si calcolano sul volume e passano ai riquadri (prima un riquadro perdeva il 🌙 citato fuori); resta la spunta o la sigla senza parole davanti a sé, sola nel neretto, o in coppia con «o», «e» o «/»; «marcati» e «segnati» valgono a parola intera. I sorgenti dei 22 booklet non cambiano. Limite: un simbolo solo a metà frase usato come nome («chi ha 🛡️ passa») si toglie ancora; nei 22 booklet di oggi i casi sono zero (scansione del 23/12).
+- **Misura:** sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0, pagine 1436 → 1425, stacchi 36 col rombo e 568 con lo spazio; dopo le correzioni una pagina in meno nel booklet del DM del Drappo e nel fascicolo delle schede; con main unito, `misura_stampa --tutti --check` sotto i tetti.
+- **Questioni aperte:** la rilettura di Jfs sulle prove.
+- **Trovato nel repo:** `scripts/typst/simboli.json` · `scripts/export_booklet_typst.py` · `scripts/misura_stampa.py` · `scripts/tests/test_simboli_stampa.py`
+
+### MS-0585 · 2026-12-23 · R-239: il motore di regole si sceglie dall'interfaccia
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-239
+- **Temi:** r-239 motore api interfaccia locale cookie origin referrer-policy 403
+- **Origine:** nodo R-239 del piano di ripresa; numero di voce provvisorio fino al merge.
+- **Testo:** l'API ha `GET /v1/motori` (sistemi attivi e motori) e il contratto generato ha `components.schemas.Motore`, ricavato dall'`enum` di `motore` nel manifest. L'interfaccia ha un menu che salva la scelta nel cookie `motore` e preseleziona il campo nei tool che lo vincolano, oggi `verifica_scheda`. Il criterio 1 del nodo puntava a un file inesistente e ora legge `docs/tools/openapi.json`.
+- **Difetto corretto:** nel codice unito con R-238 (#1073) senza JavaScript ogni invio dei moduli riceveva 403, perché `Referrer-Policy: no-referrer` faceva mandare `Origin: null` e il controllo dell'origine lo rifiutava. Ora l'intestazione è `same-origin`. La voce MS-0582 descrive il doppio invio senza JavaScript: fino a questa correzione l'invio non partiva affatto.
+- **Decisioni:** il cookie si legge dividendo su «;», perché `SimpleCookie` scarta tutto davanti a un cookie malformato di un'altra applicazione su 127.0.0.1. Il menu non si filtra sui sistemi attivi. Il `--sistema` di `regola_consulta` è un altro asse e resta com'è.
+- **Misura:** `pytest test_api.py test_interfaccia_locale.py`: 72 passati; con `-k motore` 10 passati.
+- **Verifica:** prova a mano in Chromium con e senza JavaScript; la CI non apre un browser.
+- **Questioni aperte:** il menu offre `pf1e` e gli altri anche con il sistema spento in `sistemi.toml`; le sei schermate curate non includono `verifica_scheda`, quindi lì la scelta oggi non ha campi da preselezionare.
+
+### MS-0586 · 2026-12-23 · R-128: l'ok per salire a stable si chiede a Jfs con una scheda
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0099, ADR-0161
+- **Nodo:** R-128
+- **Temi:** canali promozione stable testing scheda ok Jfs piano_ripresa
+- **Origine:** Jfs, 23/12: «la regola ci metti solo una aggiunta quando serve l'ok mandare un ok come scheda al thread master in modo che si possa accettare e renderlo stable».
+- **Testo:** `piano_ripresa.py --promozioni` dice `ASPETTA JFS` quando a un nodo diretto a stable manca solo il visto; `--schede-promozione` scrive la scheda; `Scheda-ok: data` evita di richiederla; `Ok:` vale solo se è «Jfs» (con al più una nota fra parentesi) e un «no» registra il rifiuto. La regola è l'addendum del 2026-12-23 di ADR-0099.
+- **Decisioni:** una scheda per componente; sì porta a stable, no lascia in testing col motivo. La scheda la porta il coordinatore dal suo controllo già attivo (passo 5c di `CONTROLLO-PROGRAMMATO.md`), perché GitHub Actions non scrive in chat e l'audit del lunedì era troppo lento. Ogni `continue-on-error` di `ci.yml` porta canale e data, con un test.
+- **Verifica:** misura in `plans/esperimenti/promozioni-2026-12-23/MISURE.md`: 322 corse `push` di `ci.yml` su `main` dal 9 al 23/12, nessuna promozione fatta.
+- **Questioni aperte:** nessun controllo verifica che la scheda sia partita; le corse contate dallo script sono quelle di `piano.yml`; i passi di `ci.yml` senza nodo `stable` non sono visti finché R-128 non è completo; falsi allarmi e +5% di tempo si leggono dai log a mano.
+
+### MS-0587 · 2026-12-23 · R-128: otto controlli di CI salgono a stable
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0099, ADR-0124, ADR-0148, ADR-0155, ADR-0171, ADR-0172
+- **Nodo:** R-128
+- **Temi:** canali promozione stable CI ruleset shellcheck pedine verificatori eval_componenti
+- **Origine:** le schede a Jfs, una per controllo, secondo l'addendum del 2026-12-23 di ADR-0099.
+- **Testo:** salgono a stable le pedine delle mappe contro le schede, le varianti di stampa, i verificatori delle regole sulle schede, l'indice dei prompt media, le misure dei componenti, i rimandi per sezione, `shellcheck` sugli `.sh` e la misura dei plugin 3.5 e PF1e. Resta in testing il job dei convertitori su Python 3.14.
+- **Decisioni:** `misura_mappe_schede --check` esce 1 su un peggioramento o senza registro; `shellcheck` passa dal job `copertura-script`, ancora in testing, al job `validate`; `gate_locale.py` tratta la sua assenza in locale come avviso per il solo passo che lo lancia; il test delle pedine legge indice e mappe una volta (da circa 115 s a meno di 1 s).
+- **Misura:** `plans/esperimenti/promozioni-2026-12-23/MISURE.md`: corse `push` di `ci.yml` su `main` dal 9 al 23/12, zero rosse per gli otto controlli.
+- **Limite:** il ruleset di `main` richiede solo «Validate skills & scripts», «Build skill packages», «Convertitori (import su 3.13)» e «Riscontro SRD (ARC-08)». Pedine e varianti (job «Misure di stampa dei booklet») e verificatori (job «Verificatori delle regole sulle schede (ADR-0124)») diventano rossi ma non fermano il merge finché Jfs non aggiunge i due job dal web.
+- **Questioni aperte:** la voce `instradamento_agenti` di `plans/eval/componenti.json` e scikit-learn restano `testing`, ma il runner ora blocca anche su di loro, contro ADR-0099: scelta di Jfs. Il +5% di tempo e il «nessun test in meno» di ADR-0099 §3 non sono misurati.
