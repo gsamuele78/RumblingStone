@@ -24,3 +24,5 @@ Sulle stampe di ADR-0189 Jfs ha trovato il numero di pagina poco visibile, il ti
 Il nome del capitolo non compare più sulle pagine sinistre, dove c'è il nome del booklet. In bianco e nero le tinte non si distinguono: il capitolo si riconosce dal numero e dal titolo. Nei capitoli VIII e IX del volume dell'arco 07 le tinte sono le più vicine fra loro (ΔE00 7,8). La tinta grigia e quella rossa spostata cambiano l'ordine rispetto a quello visto nelle prime stampe.
 
 Misure: `misura_stampa.py --tutti --check` senza booklet sopra i tetti (22). Le bandelle alternative sono state viste solo sul volume dell'arco 07. Restano senza il piè l'A5, le carte da tavolo e le schede dei PG del Drappo (modelli propri) e le versioni HTML e Homebrewery, che sono pagine web con un piede loro.
+
+Il numero sta nella colonna della linguetta, a 7,6 mm dal lato, quindi sotto i 30 pt che `validate_corredo` esige dal bordo del foglio. Il cancello ora lo esenta, solo se è fatto di cifre, sta nella metà bassa, parte ad almeno 14 pt dal lato e resta ad almeno 30 pt dal fondo (test in `scripts/tests/test_corredo.py`).
