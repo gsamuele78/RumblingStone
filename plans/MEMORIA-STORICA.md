@@ -7271,6 +7271,19 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Limite:** il ruleset di `main` richiede solo «Validate skills & scripts», «Build skill packages», «Convertitori (import su 3.13)» e «Riscontro SRD (ARC-08)». Pedine e varianti (job «Misure di stampa dei booklet») e verificatori (job «Verificatori delle regole sulle schede (ADR-0124)») diventano rossi ma non fermano il merge finché Jfs non aggiunge i due job dal web.
 - **Questioni aperte:** la voce `instradamento_agenti` di `plans/eval/componenti.json` e scikit-learn restano `testing`, ma il runner ora blocca anche su di loro, contro ADR-0099: scelta di Jfs. Il +5% di tempo e il «nessun test in meno» di ADR-0099 §3 non sono misurati.
 
+### MS-0588 · 2026-12-23 · R-117: gli ultimi tre script restano senza tetto, con la misura
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-117
+- **Temi:** consumo di contesto uscita script tetto limite memoria tools_manifest rami_git misura_contesto
+- **Origine:** la classifica del 23/12 di `misura_contesto.py --uscite` aveva script sopra i 50.000 caratteri non ancora esaminati; il coordinatore ha chiesto di scrivere nel nodo la misura e il motivo dello scarto.
+- **Testo:** `memoria.py`, `tools_manifest.py` e `rami_git.py` non prendono `--limite`. Con questo lotto i criteri di R-117 sono tutti spuntati.
+- **Decisioni:** un tetto si mette dove lo script, lanciato da solo, stampa molto; il posto in classifica non basta. Le righe di `tools_manifest.py --check` in errore restano tutte, perché sono quelle da correggere.
+- **Misura:** lanciati da soli e quando il controllo passa, `memoria.py` 23 byte, 42 con `--check`; `tools_manifest.py` 70 con `--check`, 69 con `--ci`, 48 con `--emit-all`, 1.909 senza argomenti (guida d'uso, uscita 2). In classifica, su 466 trascrizioni di una sola sandbox: `memoria.py` 120.221 caratteri in 139 chiamate, `tools_manifest.py` 117.224 in 80, mai lanciati da soli; `rami_git.py` 75.367 in 129, di cui 128 con l'uscita su file.
+- **Questioni aperte:** `misura_contesto.py --uscite` assegna l'uscita di tutta la chiamata a uno script solo, e `in_catena` non conta `fase1.py` né i comandi che non sono script del repo: chi legge la classifica deve misurare lo script da solo prima di mettergli un tetto.
+
 ### MS-0589 · 2026-12-23 · R-236: l'editor Homebrewery passa dal meccanismo dei plugin
 
 - **Data:** 2026-12-23
