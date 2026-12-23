@@ -634,7 +634,7 @@ class Automatismi(unittest.TestCase):
         self.assertIn("Scheda-ok «ieri» non è una data", r.stdout)
 
     def test_ok_deve_iniziare_con_jfs(self):
-        self.assertIn("ASPETTA JFS", self._promozioni(self._stable(ok="no Jfs")))
+        self.assertIn("Jfs ha detto no", self._promozioni(self._stable(ok="no Jfs")))
         self.assertIn(": PRONTO", self._promozioni(self._stable(ok="Jfs (card del 1/12)")))
 
     def test_scheda_di_promozione(self):
@@ -648,7 +648,19 @@ class Automatismi(unittest.TestCase):
 
     def test_il_no_di_jfs_si_legge(self):
         out = self._promozioni(self._stable(ok="no, rumore", scheda="2026-11-30"))
-        self.assertIn("Jfs ha detto no alla scheda del 2026-11-30, resta in testing: no, rumore", out)
+        self.assertIn("Jfs ha detto no, resta in testing: no, rumore", out)
+
+    def test_ok_jfs_seguito_da_un_no_non_promuove(self):
+        self.assertNotIn(": PRONTO", self._promozioni(self._stable(ok="Jfs ha detto no")))
+
+    def test_il_no_vale_anche_senza_scheda_ok(self):
+        self.assertIn("Jfs ha detto no", self._promozioni(self._stable(ok="no, rumore")))
+        self.assertIn("scheda già inviata", self._promozioni(self._stable(ok="nota: vedi log", scheda="2026-11-30")))
+
+    def test_schede_senza_corse_si_ferma(self):
+        r = esegui(self._stable(), "--schede-promozione", "--oggi", "2026-12-02")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("--corse", r.stderr)
 
     def test_nessuna_scheda_lo_dice(self):
         r = esegui(self._stable(scheda="2026-11-30"), "--schede-promozione", "--oggi", "2026-12-02", "--corse", "10")

@@ -154,7 +154,8 @@ ETA_URGENZA = {"low": 10, "medium": 5, "high": 2}
 ETA_STABLE = 14
 CORSE_STABLE = 10
 # Il visto di Jfs è un «Ok:» che comincia col suo nome: «Ok: no Jfs» non vale.
-RE_OK_JFS = re.compile(r"jfs\b", re.I)
+RE_OK_JFS = re.compile(r"jfs(\s*\([^)]*\))?\s*$", re.I)
+RE_OK_NO = re.compile(r"no\b", re.I)
 MANCA_OK = "manca il visto di Jfs (Ok: Jfs)"
 STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
@@ -478,10 +479,12 @@ def promozioni(punti: list[dict], oggi: dt.date, corse: int | None = None, blocc
             if not RE_OK_JFS.match(c.get("Ok", "").strip()):
                 motivi.append(MANCA_OK)
         aspetta_jfs = motivi == [MANCA_OK]
-        if aspetta_jfs and c.get("Scheda-ok"):
-            ok = c.get("Ok", "").strip()
-            motivi = [f"Jfs ha detto no alla scheda del {c['Scheda-ok']}, resta in testing: {ok}" if ok.lower().startswith("no")
-                      else f"scheda già inviata il {c['Scheda-ok']}, manca la risposta"]
+        ok = c.get("Ok", "").strip()
+        if aspetta_jfs and RE_OK_NO.match(ok):
+            motivi = [f"Jfs ha detto no, resta in testing: {ok}"]
+            aspetta_jfs = False
+        elif aspetta_jfs and c.get("Scheda-ok"):
+            motivi = [f"scheda già inviata il {c['Scheda-ok']}, manca la risposta"]
             aspetta_jfs = False
         if c.get("Promozione") and not motivi:
             motivi.append(f"promozione già proposta il {c['Promozione']}")
@@ -504,7 +507,7 @@ Scelte:
 - «No, resta in testing (dimmi il motivo)»
 Consigliata: «Sì, a stable», solo per quanto lo script misura (età, corse, blocchi dichiarati).
 I falsi allarmi e il +5% di tempo lo script non li misura: vanno letti dai log prima di inviare la scheda.
-Dopo l'invio: scrivi «Scheda-ok: {oggi.isoformat()}» sul nodo; col sì aggiungi «Ok: Jfs», col no «Ok: no, motivo».
+Dopo l'invio: scrivi «Scheda-ok: {oggi.isoformat()}» sulla riga «Padre:» del nodo; col sì aggiungi «Ok: Jfs», col no «Ok: no, motivo».
 """ for x in righe if x["aspetta_jfs"]]
     return "\n".join(schede) if schede else "Nessuna scheda di promozione da inviare.\n"
 
@@ -2684,6 +2687,8 @@ def main(argv: list[str] | None = None) -> int:
         if scelta:
             print(f"{nodo}: esito della collocazione registrato, ondata {scelta} ({REGISTRO_COLLOCA})")
         return 0
+    if a.schede_promozione and a.corse is None:
+        ap.error("--schede-promozione vuole --corse N (le corse verdi su main)")
     if a.promozioni or a.proponi or a.schede_promozione:
         r = promozioni(punti, oggi, a.corse, {x.strip() for x in a.blocchi.split(",") if x.strip()})
         if a.proponi:

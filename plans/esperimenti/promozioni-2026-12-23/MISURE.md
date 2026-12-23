@@ -60,16 +60,88 @@ La data è quella in cui il nome del passo compare in `ci.yml` (`git log -S`).
 | Tipografia, collaudo e qualità delle mappe, controllo del Bestiario | 7/10 - 10/10 | 0 | nati come rapporti, senza ingresso in testing dichiarato |
 | Automatismi del piano (R-120) | unstable | — | PR di promozione #711 aperta in bozza dall'8/12, mai decisa; lo stesso la #712 (R-128) |
 
-## Scheda pronta (una per componente)
+## Come sono stati provati gli «zero rossi»
 
-Domanda: «Porto a stable il controllo <nome>?»
+Il conteggio legge le righe `##[error]` nei log, non l'esito del job: con
+`continue-on-error` un passo fallito risulta `success`. Tutti i 3.564 log dei
+job non saltati sono pieni. Due eccezioni trovate:
 
-- Misura: in testing dal <data> (<giorni> giorni), <corse> corse su `main` fra il
-  9 e il 23/12, 0 rosse. Tempo del job non misurato.
-- Che cosa cambia: il passo perde `continue-on-error`; da allora un suo rosso
-  ferma i merge.
-- Sì: PR che lo rende bloccante, dalla coda di merge.
-- No: resta in testing, col motivo scritto.
-- Consigliata: sì per Rimandi, Component evals, Indice dei prompt, Verificatori
-  delle regole e Pedine, che escono con errore quando trovano un difetto. Per
-  Varianti di stampa, `shellcheck` e plugin, sì dopo aver misurato il tempo.
+- Convertitori su 3.14: una corsa su 322 è fallita allo scarico del repo
+  (timeout SSL di GitHub). Lì non ha verificato niente; il job risulta verde.
+- Misura dei plugin: un passo saltato su 322.
+
+Nessuno dei nove lancia una suite di test, e nei loro blocchi non ci sono righe
+di prove saltate. Restano le voci che i controlli dichiarano di non poter
+verificare (ultima corsa letta): Rimandi 759 su 1.839; Verificatori 67 voci e 6
+prerequisiti.
+
+## Tempo (criterio del +5%)
+
+Mediane su 322 corse, dai tempi dei passi dell'API. Il job principale,
+`Validate skills & scripts`, dura 982 s. I nove passi girano già: toglierne
+`continue-on-error` non aggiunge secondi.
+
+| Componente | Mediana del passo | Job | Quota del job |
+|---|---|---|---|
+| Rimandi per sezione | 7 s | principale | 0,7% |
+| Component evals | 2 s | principale | 0,2% |
+| Indice dei prompt | meno di 1 s | principale | 0% |
+| Pedine delle mappe | 12 s (massimo 114) | stampa, 318 s | 4% |
+| Varianti di stampa | 1 s | stampa | 0,4% |
+| `shellcheck` | 2 s | script eseguiti | 3% |
+| Misura dei plugin | 28 s | Riscontro SRD | 43% di quel job |
+| Verificatori delle regole (job) | 201 s | suo, in parallelo | — |
+| Convertitori su 3.14 (job) | 54 s | suo, in parallelo | — |
+
+## Che cosa vuol dire «bloccante» qui
+
+Il ruleset di `main` richiede quattro controlli: `Validate skills & scripts`,
+`Build skill packages`, `Convertitori (import su 3.13)`, `Riscontro SRD
+(ARC-08)`. Un passo fuori da quei quattro job, reso bloccante, diventa rosso ma
+non ferma il merge finché Jfs non aggiunge il suo job al ruleset.
+
+## Le schede
+
+Domanda di ogni scheda: «Porto a stable il controllo <nome>?». Scelte: «Sì» (PR
+che toglie `continue-on-error`) oppure «No, resta in testing» col motivo.
+
+| # | Componente | Che cos'è | Misura | Con il sì | Consigliata |
+|---|---|---|---|---|---|
+| 1 | Rimandi per sezione | controlla che «vedi § tale» porti a una sezione che esiste | 321 corse, 0 rosse, 7 s; 759 rimandi non verificabili | un rimando rotto ferma il merge | **Sì** |
+| 2 | Component evals | misura che agenti e skill non peggiorino rispetto ai tetti registrati | 321 corse, 0 rosse, 2 s | un peggioramento ferma il merge | **Sì** |
+| 3 | Indice dei prompt media | controlla che i prompt delle immagini abbiano intestazione e indice aggiornato | 321 corse, 0 rosse, meno di 1 s | un indice vecchio ferma il merge | **Sì** |
+| 4 | Misura dei plugin 3.5 e PF1e | controlla che i dati di regola dei plugin reggano la misura | 321 corse, 0 rosse, 28 s | ferma il merge (il job è richiesto) | **Sì** |
+| 5 | Verificatori delle regole | controlla talenti e numeri delle schede contro le regole | 322 corse, 0 rosse, 201 s | job rosso; ferma il merge solo se aggiunto al ruleset | **Sì**, e aggiungerlo al ruleset |
+| 6 | Pedine delle mappe | controlla che le pedine puntino a una scheda e abbiano la taglia giusta | 322 corse, 0 rosse, 12 s | job di stampa rosso; non ferma il merge | **Sì** |
+| 7 | `shellcheck` | cerca errori negli script di shell | 322 corse, 0 rosse, 2 s | il passo va spostato fuori dal job R-161, che non è pronto | **Sì**, spostandolo nel job principale |
+| 8 | Varianti di stampa | prova che lo strumento che confronta le impaginazioni parta e finisca | 322 corse, 0 rosse, 1 s; non giudica la qualità | job di stampa rosso se lo strumento si rompe | **Sì**, sapendo che prova poco |
+| 9 | Convertitori su 3.14 | prova che i convertitori si importino con il Python nuovo | 321 corse verificate su 322 | job rosso su una versione che non usiamo ancora | **No**: resta in testing fino al salto a 3.14 (Debian 14) |
+
+## Standard del volume: il controllo funziona, i volumi no
+
+È rosso 322 volte su 322: 46-47 misure sotto soglia (ultima corsa: 15 capitoli
+senza introduzione, 12 appendici mancanti, 11 mappe lontane dal testo, 9 senza
+chiavi d'area, 1 ritratto). Le soglie e lo standard li ha scelti Jfs (ADR-0122,
+card del 10/11 e del 14/12) e l'applicazione ai booklet è il nodo R-293 (PR
+#963, in bozza). Rilievo: non correggerlo e non toglierlo; agganciarlo a R-293
+e, fino ad allora, farlo fallire solo se il numero sale sopra il valore di oggi.
+I singoli rilievi non sono stati riscontrati uno per uno sui PDF.
+
+## PR #711 e #712
+
+Scrivono solo `Promozione: 2026-12-08` sui nodi R-120 e R-128 (da unstable a
+testing). Oggi confliggono con `main`: vanno rifatte o chiuse. Lo script le
+dice ancora «PRONTO», perché guarda solo età e blocchi.
+
+- **R-120** (automatismi del piano): **No per ora**. La sua misura chiede
+  `--check` sotto 100 ms e oggi ne impiega 250, avvio di Python compreso; il
+  guadagno in token non è misurato.
+- **R-128** (canali dei passi CI): **No**. Il suo criterio principale è aperto
+  (le date di canale sui passi) e dipende da R-120.
+
+## Vedere tutti i controlli in prova
+
+Il modo più semplice è il criterio ancora aperto di R-128: un commento
+`# canale: testing dal AAAA-MM-GG` sopra ogni passo con `continue-on-error`, e
+`--promozioni` che li legge da `ci.yml` come legge i nodi. I pacchetti Python
+hanno già canale e data in `binari.CANALI`. Nessun nodo nuovo: una PR.
