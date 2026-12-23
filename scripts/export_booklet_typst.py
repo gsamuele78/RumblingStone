@@ -567,6 +567,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
     dove il ritratto arriva per un'altra strada). `capolettera` mette il
     versale d'apertura sul primo paragrafo vero del capitolo.
     """
+    md = alleggerisci(md)
     md = accosta_parte_leggibile(md)      # la scheda è un riquadro solo (ADR-0105)
     # Un'immagine in mezzo a una riga di testo diventa una riga sua: il resto
     # del convertitore lavora per blocchi, e una figura non è un blocco inline.
@@ -1069,6 +1070,25 @@ def carte(cap: dict, base: Path, f: Path) -> str:
 
 
 # ── assemblaggio ─────────────────────────────────────────────────────────────
+
+_PITTOGRAMMI = "[\u2300-\u23ff\u2600-\u27bf\U0001F300-\U0001FAFF]\uFE0F?"
+# nel testo corrente la parola basta: questi si tolgono quando precedono del testo
+_RIPETONO = "(?:\u2705|\u274C|\U0001F6E1|\u2692|\U0001F52E|\U0001F319|\U0001F43E|\u23F3)\uFE0F?"
+
+
+def alleggerisci(md: str) -> str:
+    """R-348, prova «leggera»: nessun simbolo nei titoli; nel testo via spunte e sigle."""
+    if not os.environ.get("R348_LEGGERA"):
+        return md
+    righe = []
+    for r in md.split("\n"):
+        if re.match(r"\s*(>\s*)*#{1,6}\s", r):
+            r = re.sub(_PITTOGRAMMI + " *", "", r)
+        else:
+            r = re.sub(f"(?:{_RIPETONO} *)+(?=[^|\\s])", "", r)
+        righe.append(r)
+    return "\n".join(righe)
+
 
 def capitoli(man: dict, base: Path, tutti: bool) -> list[tuple[dict, str, Path]]:
     fuori = []

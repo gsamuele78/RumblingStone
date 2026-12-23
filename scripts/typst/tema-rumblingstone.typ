@@ -50,7 +50,7 @@
 // due colonne. È il segno che dice al lettore dov'è prima che legga il titolo.
 #let capitolo-aperto(titolo, fregio) = {
   // nel titolo di capitolo c'è già il medaglione: niente busta accanto
-  show regex("\u{2709}\u{FE0F}? ?"): none
+  show regex("[\u{2300}-\u{23ff}\u{2600}-\u{27bf}\u{1F300}-\u{1FAFF}]\u{FE0F}? ?"): none
   // Un capitolo si apre su una pagina sua. Il titolo è un float in cima alla
   // pagina: se il capitolo di prima finiva a metà pagina, il titolo nuovo
   // saliva SOPRA la coda di quello (volume del −1000, 2026-09-25: le note del
@@ -74,6 +74,11 @@
         // di 4 pt dal margine e toccava la linguetta del fregio (ADR-0184)
         // il sottotitolo sta sulla sua riga, più piccolo e senza il trattino
         // lungo (Jfs, 2026-12-22): l'indice e il piè usano il titolo intero.
+        {
+          // R-348: la lettera da consegnare si dichiara a parole, come «Handout N» negli AP
+          if titolo.contains("\u{2709}") and not lower(titolo).contains("handout") {
+            block(above: 0pt, below: 4pt, text(font: TITOLI, size: 8.5pt, tracking: 1.5pt, fill: seppia)[HANDOUT])
+          }
         titolo-visibile(1, {
           let parti = titolo.split(" — ")
           set text(font: TITOLI, weight: 600, fill: rosso, hyphenate: false)
@@ -82,7 +87,8 @@
             linebreak()
             text(size: 12.5pt, parti.slice(1).join(" — "))
           }
-        }, segnalibro: true))
+        }, segnalibro: true)
+        })
       #v(5pt)
       #line(length: 100%, stroke: 0.6pt + seppia)
     ]
