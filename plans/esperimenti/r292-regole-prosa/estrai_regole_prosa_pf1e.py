@@ -4,8 +4,9 @@
 Uso: estrai_regole_prosa_pf1e.py PRD_DIR [--scrivi] [--check]
   PRD_DIR  la cache di devonjones/PSRD-Data (book-cr.db, Core Rulebook: capitoli Special Attacks e Magic)
 
-Dal capitolo «Special Attacks» (Combat), per i nove attacchi speciali del PRD (Aid Another, Charge, Feint e le sei
-manovre di combattimento: Bull Rush, Disarm, Grapple, Overrun, Sunder, Trip): il tipo di azione, se il testo dice
+Dal capitolo «Special Attacks» (Combat), per dodici attacchi speciali del PRD (Aid Another, Charge, Feint, le sei
+manovre di combattimento Bull Rush, Disarm, Grapple, Overrun, Sunder e Trip, poi Throw Splash Weapon, Mounted Combat
+e Two-Weapon Fighting): il tipo di azione, se il testo dice
 che l'attacco provoca un attacco di opportunità (`testo_cita_aoo`) e i modificatori numerici che il testo cita, nell'ordine.
 Dal capitolo «Magic»: le tre portate standard con base e incremento per livello, i tipi di durata scelti, i bersagli
 (i figli di «Aiming a Spell») e i tempi di lancio della sola sezione «Casting Time».

@@ -255,7 +255,7 @@ class TestDmPassaDall_Esecutore(unittest.TestCase):
 class TestProsaPf1e(unittest.TestCase):
     """R-325: le regole in prosa di PF1e (lotto 20 per il 3.5) si leggono con `dm.py regola tabelle-gioco`."""
 
-    def test_prosa_pf1e_il_lettore_mostra_nove_attacchi_e_le_portate(self):
+    def test_prosa_pf1e_il_lettore_mostra_dodici_attacchi_e_le_portate(self):
         rc, out, _ = lancia("tabelle-gioco", "--sistema", "pf1e")
         self.assertEqual(rc, 0)
         self.assertIn("attacchi_speciali 12", out)

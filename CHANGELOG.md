@@ -18,6 +18,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ## [Non rilasciato]
 
 ### Aggiunto
+- `dm.py regola tabelle-gioco --sistema pf1e` mostra anche le regole in prosa di combattimento e magia del Core Rulebook come nomi e numeri: 12 attacchi speciali, portate, durate, bersagli e tempi di lancio (R-325).
 - `verifica_scheda` legge le sei pregenerate di PF1e e le schede di `PG/schede` come schede separate; `validate_pg` legge anche le pregenerate, senza che cambino il suo esito. Nel Drappo di Tarsilia l'iniziativa di Tesio Marca passa da +2 a +6 (R-324).
 - Promozione a stable: quando a un nodo del piano manca solo il visto di Jfs, `piano_ripresa.py --promozioni` scrive `ASPETTA JFS` e `--schede-promozione` prepara la scheda da portare a Jfs; `Scheda-ok:` sul nodo evita di richiederla. `Ok:` vale solo se comincia con «Jfs» (R-128, ADR-0099).
 - Nei booklet da stampa i titoli non portano più simboli; nel testo restano rombo degli avvisi, pergamena, le tre forme degli esiti e i simboli delle mappe; il rombo separa solo dove non segue un titolo. La prima pagina non ha piè né numero e il fiorellino è uscito. La tabella delle sinergie di Terros perde le sigle S1-S4 e tiene i nomi; la prima colonna delle tabelle non è più giustificata. I titoli e gli elenchi dentro un riquadro non si stampano più con cancelletti o trattini a vista. Le scelte di stampa sono raccolte in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md` (R-348, R-355, ADR-0199).

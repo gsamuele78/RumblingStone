@@ -7296,3 +7296,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** l'iniziativa di Tesio Marca passa da +2 a +6 (Destrezza +2, Iniziativa Migliorata +4) per la regola del DM di ADR-0118: il +2 contava la sola Destrezza. La Chiusura del nodo lasciava ogni numero a una card; la deroga è scritta nel nodo. `validate_pg` legge le pregenerate in modo informativo: l'esito resta quello dei quattro PG del 3.5.
 - **Misura:** pregenerate da 1 scheda, 0 violazioni, 3 non verificabili a 6 schede, 1 violazione, 3 non verificabili; dopo la correzione 0 violazioni. `PG/schede` da 0 a 4 schede. Bestiario 129 schede, 0 violazioni, 67 non verificabili, prima e dopo. 74 test verdi in `test_verifica_scheda.py` e `test_validate_pg.py`.
 - **Questioni aperte:** le 3 voci non verificabili delle pregenerate restano. La rilettura a freddo di c108e011 aveva trovato quattro difetti (titoli e conteggi spostati nei master, meno tipografico, riga illeggibile taciuta, voce «taglia» mancante), corretti in un commit a parte.
+
+### MS-0590 · 2026-12-23 · R-325: le regole in prosa di PF1e come nomi e numeri
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-325
+- **Temi:** pf1e regole prosa estrattore attacchi speciali portate durate manovre
+- **Origine:** richiesta di Jfs del 22/12: PF1e a pari del lotto 20 del 3.5.
+- **Testo:** `estrai_regole_prosa_pf1e.py` legge `book-cr.db` di PSRD-Data 76ea4784 (Core Rulebook) e scrive `sistemi/pf1e/dati/regole_prosa.toml` con `--scrivi`; `--check` lo confronta con la fonte. Il dato entra in `regole.tabelle_gioco`, senza capacità nuova. Nessuna frase del PRD è copiata, e i test usano esempi inventati.
+- **Decisioni:** 12 attacchi speciali, perché nel Core anche Throw Splash Weapon, Mounted Combat e Two-Weapon Fighting stanno sotto Special Attacks. `modificatori` tiene solo i numeri generali dell'attacco: quelli legati a un caso (Bull Rush oltre la prima creatura, Grapple per Tie Up e Move, il +1 di BAB di Charge) sono esclusi. «does not provoke» non conta come provoca.
+- **Misura:** `dm.py regola tabelle-gioco --sistema pf1e` da 24 a 42 voci. `--check` esce 0.
+- **Questioni aperte:** il tipo d'azione resta vuoto dove il primo capoverso non lo dice (Disarm, Sunder, Trip, Throw Splash Weapon, Mounted Combat, Two-Weapon Fighting); durate, bersagli e tempi di lancio sono sole etichette. La verifica separata aveva trovato 5 difetti, corretti prima del commit.
