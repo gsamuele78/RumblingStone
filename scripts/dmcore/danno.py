@@ -110,10 +110,36 @@ def tabella(sistema: str = "dnd35") -> dict:
             "taglie_re": taglie, "sorgenti": sorgenti}
 
 
+_BALISTA = re.compile(r"\b(?:balista|ballista)\b", re.I)
+#: le balliste di altri manuali o le varianti («leggera», a ripetizione): non sono la balista dell'SRD
+_BALISTA_VARIANTE = re.compile(r"leggera|light|ripetent|repeating|a mano|da mano|scorpio|doppia", re.I)
+
+
 def arma_di(nome: str, sistema: str = "dnd35") -> "dict | None":
     t = tabella(sistema)
     m = t["schema"].search(nome)
-    return t["nomi"][m.group(1).lower()] if m else None
+    if m:
+        return t["nomi"][m.group(1).lower()]
+    # R-322, lotto 5: la balista è la «Ballista» della tabella delle macchine d'assedio (SRD 3.5, Siege Engines),
+    # che non è nella tabella delle armi: 3d8, critico 19-20 (×2), gittata 120 piedi, con la mano del lanciatore
+    if _BALISTA.search(nome) and not _BALISTA_VARIANTE.search(nome):
+        return _balista_d_assedio(sistema)
+    return None
+
+
+def _balista_d_assedio(sistema: str) -> "dict | None":
+    from dmcore import sistemi as S
+    try:
+        tab = S.dati(sistema, "regole.ambienti").get("tabelle", [])
+    except S.ErroreSistemi:
+        return None
+    riga = next((r for t in tab if t.get("nome") == "Siege Engines" for r in t.get("righe", [])
+                 if r and r[0] == "Ballista"), None)
+    if riga is None:
+        return None
+    return {"nome": "Ballista", "nomi": ["ballista", "balista"], "dado": riga[2],
+            "minaccia": 19, "moltiplicatore": 2, "impugnatura": "distanza", "gittata": "120 ft.",
+            "forza_distanza": "nessuna", "fissa": True}
 
 
 _SCUDO = re.compile(r"\bscud[oi]\b|\bshield\b", re.I)
@@ -311,11 +337,18 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
             _colpo_senz_armi_del_monaco(a, chi, tipo, mod_for, talenti, passi, sistema, scarti, nv)
             continue
         # dado
-        atteso = dado_per_taglia(arma["dado"], passi, sistema)
+        # una macchina d'assedio ha il suo dado: non cambia con la taglia di chi la serve
+        passi_dado = 0 if arma.get("fissa") else passi
+        atteso = dado_per_taglia(arma["dado"], passi_dado, sistema)
+        if atteso is None and passi_dado:
+            # la taglia cambia il dado ma la tabella non ha il passo: non è né un conto né un'assenza
+            nv.append({"campo": "danno", "nota": f"«{chi}»: {arma['nome']} {arma['dado']} per taglia, "
+                       f"{passi:+d} passi: il passo di dado non è nella tabella"})
+            continue
         if atteso and a.dado != atteso:
             scarti.append({"parentesi": a.testo, "campo": "danno.dado", "scritto": a.dado, "atteso": atteso,
                            "nota": f"«{chi}»: {arma['nome']} {arma['dado']} per taglia Media"
-                                   + (f", {passi:+d} di taglia" if passi else "")})
+                                   + (f", {passi_dado:+d} di taglia" if passi_dado else "")})
         # critico
         base = arma["minaccia"]
         doppia = 21 - 2 * (21 - base)

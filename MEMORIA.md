@@ -86,7 +86,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350: nei booklet il titolo non resta in fondo alla colonna senza il suo conte… | 🟡 titoli soli 95 → 8 sui 22 manifest, segnalibri identici, `misura_stampa --tutti --check`; restano 7 titoli sotto la propria tabella e la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-353: la regola 3.5 sulle scale (dolci, ripide, a chiocciola) entra nel riferi… | sezione «Stairs» da 0 a 1; limiti sulla tabella del terreno e su `fase1.py` in MS-0573 |
 | 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-340 (unstable, resta aperto): tattiche compilate nelle mappe M7-D, M7-E e M7-… | verifica mappe 72 mappe, 0 bloccanti, 111 avvisi come su main; mappe con una sola via da 4 a 3; baseline INFERRED da 71 a 85 |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 5: il lettore del danno legge la balista dalla tabella Siege Engine… | 🟡 non verificabili da 69 a 67 su 129 schede, violazioni 0, nessuna scheda cambiata; delle 67, 24 aspettano il DM e 43 non si chiudono senza un manuale che il r… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 4: i gradi di abilità e i prerequisiti di classe e di divinità dei… | 🟡 non verificabili da 73 a 69 su 129 schede, violazioni 0, nessuna scheda cambiata; chiuse Mounted Archery e Mounted Combat del goblin worg raider, classe e di… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-335: piè di pagina dei booklet con targa, filo d'oro, booklet a sinistra e ca… | 🟡 piè sui 22 manifest salvo carte e schede PG del Drappo, contrasto minimo 7,09:1, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-336: indice dei booklet a titoli brevi senza EL né GS, livello accanto al tit… | 🟡 Terros 68→66 pagine e indice 3→1, volume ARC-07 320→320, Drappo DM 91→87 e indice 6→3 |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-345: le tabelle dentro le citazioni si impaginano come tabelle e la testata n… | ✅ testate sole 37 → 0, pagine con barre 5 → 1, 1446 pagine invariate; `misura_stampa --tutti --check` |
@@ -94,15 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 2: base dell'ogre skullcrusher, base dichiarata dal titolo col nome… | 🟡 non verificabili da 80 a 74 su 129 schede, violazioni 0; restano aperti attributi del loxo, talenti dello skullcrusher e la fonte discordante sullo skullcrus… |
 | 2026-12-22 | PIANO-PIATTAFORMA-DI-SVILUPPO | P2 a metà (R-011): `misura_piattaforma.py` misura un run di `ci.yml` e dice qua… | 🟡 mediane di 10 run, prima e dopo: passo 257 s e 1.127,5 s, prove 2.513 e 3.395, secondi per prova 0,102 e 0,329; `--check` esce 0 con tre esecuzioni e nessun… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-337: due misure di level design senza soglia nelle metriche profonde,… | 🟡 uscita testuale identica, JSON identico salvo le due chiavi, voto medio 97; sulle 39 mappe fuori da `plans/` con PG e nemici la seconda via manca su 4 e non… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 1: `verifica_scheda` scala il dado degli attacchi naturali di tagli… | 🟡 6 righe chiuse su 86 |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: dieci baliste in guida DM, schede, registro perdite, segreti, MAPPA 2 e… | 🟡 contro CA 32 le baliste passano dal 25% al 5%; con 10 baliste servono tutti i 40 ingegneri; il libretto resta a una balista per torre |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-266: una decisione nulla nel file dati non vale più come decisione di Jfs, el… | 🟡 49 prove, uscita sul repo invariata; la negazione in zone ed etichette resta un limite dichiarato |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-274: lo stato di scena (schema, esempio) e il verificatore `stato_scena.py`,… | 🟡 33 prove con 54 sotto-casi, 7 criteri su 7 passano, passo CI non bloccante; letta la descrizione Universal VTT di Arkenforge: unità in quadretti, schema inva… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 571 voci, l'ultima MS-0571 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 574 voci, l'ultima MS-0574 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

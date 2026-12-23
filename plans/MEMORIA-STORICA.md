@@ -7036,10 +7036,46 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** lo spessore non è il movimento speso e non somma terreni diversi; R-341 dipende da R-340, ancora aperto per la lettura di ADR-0196.
 - **Trovato nel repo:** `scripts/collaudo_mappe.py` · `scripts/schemas/map_findings.schema.json` · `scripts/tests/test_collaudo_mappe.py` · `skills/rumblingstone-mapmaking/references/collaudo-mappe.md`
 
-### MS-0571 · 2026-12-23 · R-340, le tattiche delle mappe di Hammerfist e le scelte di Jfs sul Giorno 3
+### MS-0571 · 2026-12-23 · R-322, schede non verificabili: lotti 4 e 5
+
+- **Data:** 2026-12-23
+- **PR:** #1067
+- **ADR:** —
+- **Nodo:** R-322
+- **Temi:** verifica_talenti non verificabili gradi abilità prerequisiti PCGen pcg preclass predeity danno balista macchine d'assedio Siege Engines mastro artigliere PREMULT PRERACE PREREGION Strong Soul revisione a freddo
+- **Origine:** lotti 4 e 5 di R-322 (Jfs, 22/12: le schede non verificabili non scendono a zero), in una PR sola.
+- **Testo:** Lotto 4: `scripts/verifica_talenti.py` legge il `.pcg` che la scheda cita in testa; se la scheda cita l'export `.htm`, legge il `.pcg` con lo stesso nome. Ne prende i gradi di abilità, che chiudono un prerequisito solo se positivi e sufficienti, e la divinità per `PREDEITY`; `PRECLASS` si giudica coi livelli di classe. Lotto 5: `arma_di` in `scripts/dmcore/danno.py`, quando il nome non è nella tabella delle armi e contiene «balista» o «ballista», prende la riga Ballista della tabella Siege Engines di `sistemi/dnd35/dati/ambienti.toml`: 3d8, critico 19-20, gittata 120 piedi. Si chiude il danno di `nano-mastro-artigliere-guerriero8-cr8.md`, senza toccare la scheda. `verifica_talenti.py` legge poi i `PREMULT` con `PRERACE` e `PREREGION`, dalla razza e dalla regione del `.pcg`, e chiude la riga di Strong Soul di Avarthel legata alla regione (mezzelfo di Dalelands).
+- **Decisioni:** Lotto 4: l'export vale solo se i suoi livelli di classe coincidono con quelli della scheda nei due versi (stretto nella revisione a freddo, commit c1aee790), altrimenti è un'altra build e non si usa. Il giudizio PCGen viene dopo le guardie della scheda (divergenza fra le fonti, classi non lette). Un grado mancante nell'export non diventa una violazione: la riga resta non verificabile. Le righe che cambierebbero numeri o talenti di una scheda (Des, Shield Proficiency, Improved Unarmed Strike) non si toccano in questo lotto. Lotto 5: il dado si legge dalla tabella del repo; minaccia, moltiplicatore e impugnatura a distanza stanno nel codice. Il dado della macchina d'assedio non scala con la taglia di chi la serve: il test che lo faceva scalare è stato tolto. Balliste leggere o a ripetizione non sono quella dell'SRD e non entrano. Revisione a freddo dei lettori, con queste correzioni: liste e sottorazze in `PRERACE`, jolly e `SPELLCASTER` in `PRECLASS`, `REGION:None` e `DEITY:None` come dato assente, giudizio PCGen dopo le guardie, passo di dado assente dalla tabella dichiarato non verificabile, sola balista dell'SRD, livelli di classe coincidenti nei due versi.
+- **Misura:** Lotto 4: `verifica_scheda.py --json Bestiario`: non verificabili 73 → 69 su 129 schede, violazioni 0. Chiuse Mounted Archery e Mounted Combat del goblin worg raider e i prerequisiti di classe e divinità di Initiate of Nature di Avarthel; nessuna scheda cambia. `test_verifica_talenti_pcgen.py`: 10 passati alla chiusura del lotto. Lotto 5: `verifica_scheda.py --json Bestiario`: non verificabili 69 → 68 con la balista, 68 → 67 con il `PREMULT`, violazioni 0 su 129 schede. I file di test dei lotti 4 e 5 insieme: 30 passati.
+- **Questioni aperte:** delle 67 righe, 24 aspettano una scelta del DM e 43 non si chiudono senza un manuale che il repo non ha o un dato mancante (classificazione non verificata riga per riga su ogni manuale). Fra le 43, la riga di Strong Soul con `PREABILITY` (il lettore non sa quali talenti sono regionali) e i gradi in Cavalcare del gnoll, che non ha un export PCGen nel repo. Il passo di dado fuori tabella non ha un test proprio dopo la rimozione di quello sulla balista. Limite dichiarato: divinità e gradi si fidano del `.pcg` della stessa build; `CHARACTERNAME` non è confrontato.
+
+### MS-0572 · 2026-12-23 · R-350: i titoli non restano in fondo alla colonna
 
 - **Data:** 2026-12-23
 - **PR:** —
+- **ADR:** —
+- **Nodo:** R-350
+- **Temi:** r-350 booklet titoli orfani fondo colonna sticky medaglione tabella float impaginazione typst
+- **Origine:** Jfs, 22/12, sulla prova completa del booklet di Terros: titoli soli in fondo colonna davanti alle tabelle.
+- **Testo:** `show heading` ridisegnava il titolo senza blocco e lo `sticky` di Typst si perdeva. Il tema ora lo rimette con `block(sticky: true)` attorno al titolo: dentro la regola di disegno il blocco dava 59 segnalibri all'indietro. Un numero di oltre due caratteri nel medaglione diventa una pastiglia. Effetto su tutti i titoli, non solo su quelli in fondo colonna: perdono il rientro di prima riga, lo perde anche il primo paragrafo sotto, gli spazi sono 1,1em sopra e 0,65em sotto e il titolo non sta più dentro un tag di paragrafo. Provato e scartato il float in fondo pagina, in tre varianti: l'indice dell'abbazia non convergeva e sbagliava 7 numeri. Provato e annullato prima del merge il titolo spostato dentro il float (R-345): 55 segnalibri all'indietro.
+
+### MS-0573 · 2026-12-23 · R-353, la regola 3.5 sulle scale nel riferimento di combattimento
+
+- **Data:** 2026-12-23
+- **PR:** #1065
+- **ADR:** —
+- **Nodo:** R-353
+- **Temi:** r-353 scale stairs srd 3.5 movimento terreno combat.md dnd-35-srd
+- **Origine:** emersa lavorando alle scale della M7-B (R-338, decisione del coordinatore del 22/12): il riferimento di combattimento della skill `dnd-35-srd` non diceva niente sulle scale; la sezione viene dalla pagina Dungeons dell'SRD 3.5.
+- **Testo:** `combat.md` ha la sezione «Stairs»: scale dolci (nessun effetto sul movimento, +1 a colpire chi sta sotto), ripide (2 quadretti per salire, Balance CD 10 correndo o caricando in discesa, +5 alle CD di Tumble) e a chiocciola (ripide, con copertura contro chi sta sotto).
+- **Verifica:** testo confrontato con d20srd.org/srd/dungeons.htm il 2026-12-23; `grep -c "^### Stairs"` da 0 su f164df0bd a 1.
+- **Questioni aperte:** (a) la tabella «Movement and Terrain» di `combat.md` non cita fonti. Il regolista non ha trovato le righe «Steep slope/rubble» 2 e «Dense undergrowth» 4 nel testo che aveva letto. Il controllo successivo le ha trovate in d20srd.org/srd/wilderness.htm, con condizioni che la tabella non dice: il pendio ripido costa 2 solo in salita, per le macerie la voce è «dense rubble» (2), il sottobosco da 4 l'SRD lo chiama «heavy undergrowth». File non toccato per queste righe. (b) `scripts/fase1.py` va in errore (`NotImplementedError`, riga 186) se riceve un percorso assoluto, perché passa il modello a `ROOT.glob`: annotato, non corretto.
+- **Trovato nel repo:** `skills/dnd-35-srd/references/combat.md` · `scripts/fase1.py`
+
+### MS-0574 · 2026-12-23 · R-340, le tattiche delle mappe di Hammerfist e le scelte di Jfs sul Giorno 3
+
+- **Data:** 2026-12-23
+- **PR:** #1066
 - **ADR:** —
 - **Nodo:** R-340
 - **Temi:** mappe M7-D M7-E M7-F Hammerfist 372 1372 ritirata riconquista rune fucina orchi retroguardia barricata cripta T-2 legenda test_dm_volume
