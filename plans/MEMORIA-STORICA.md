@@ -6965,28 +6965,86 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `verifica_scheda.py --json Bestiario` su `origin/main` e sul ramo: non verificabili 74 → 73 su 129 schede, violazioni 0 e 0; cambia solo quella riga. Impronta delle creature identica. Il controllo a freddo ha trovato due falsi verdi (classe non druido, razza fuori fonte), corretti con un test visto rosso.
 - **Questioni aperte:** senza fonte restano non verificabili githyanki, orog, Krusk (gigante), gnoll in sella, ogre micelio e Azarr Kul; Lorana e Varis aspettano la scelta del DM.
 
-### MS-0566 · 2026-12-22 · R-322, schede non verificabili: lotto 4
+### MS-0566 · 2026-12-22 · R-345: tabelle nelle citazioni e testata che non resta sola
 
 - **Data:** 2026-12-22
 - **PR:** —
-- **ADR:** —
-- **Nodo:** R-322
-- **Temi:** verifica_talenti non verificabili gradi abilità prerequisiti PCGen pcg preclass predeity
-- **Origine:** lotto 4 di R-322 (Jfs, 22/12: le schede non verificabili non scendono a zero); PR da aprire.
-- **Testo:** `scripts/verifica_talenti.py` legge il `.pcg` che la scheda cita in testa; se la scheda cita l'export `.htm`, legge il `.pcg` con lo stesso nome. Ne prende i gradi di abilità, che chiudono un prerequisito solo se positivi e sufficienti, e la divinità per `PREDEITY`; `PRECLASS` si giudica coi livelli di classe.
-- **Decisioni:** l'export vale solo se i suoi livelli di classe coincidono con quelli della scheda nei due versi (stretto nella revisione a freddo, commit c1aee790), altrimenti è un'altra build e non si usa. Il giudizio PCGen viene dopo le guardie della scheda (divergenza fra le fonti, classi non lette). Un grado mancante nell'export non diventa una violazione: la riga resta non verificabile. Le righe che cambierebbero numeri o talenti di una scheda (Des, Shield Proficiency, Improved Unarmed Strike) non si toccano in questo lotto.
-- **Misura:** `verifica_scheda.py --json Bestiario`: non verificabili 73 → 69 su 129 schede, violazioni 0. Chiuse Mounted Archery e Mounted Combat del goblin worg raider e i prerequisiti di classe e divinità di Initiate of Nature di Avarthel; nessuna scheda cambia. `test_verifica_talenti_pcgen.py`: 10 passati alla chiusura del lotto.
-- **Questioni aperte:** alla chiusura del lotto restavano i `PREMULT` annidati di Strong Soul (letti in parte nel lotto 5), il gnoll senza export PCGen nel repo e i casi Des, Shield Proficiency e Improved Unarmed Strike. Limite dichiarato: divinità e gradi si fidano del `.pcg` della stessa build; `CHARACTERNAME` non è confrontato.
+- **ADR:** ADR-0188
+- **Nodo:** R-345
+- **Temi:** r-345 booklet tabelle citazioni testata typst impaginazione
+- **Origine:** controllo a vista dei PDF del 22/12 dopo ADR-0188: tabelle stampate con le barre e testate sole in fondo alla colonna.
+- **Testo:** le righe di tabella dentro una citazione finivano nel riquadro come testo; ora passano da `md_to_typ`. La testata è `table.header(repeat: true)`, così Typst non la separa dalla prima riga.
+- **Decisioni:** la tabella nel riquadro è di colonna. La tabella spezzata nel sorgente di `09_` resta: si corregge nel testo, che non è impaginazione.
+- **Verifica:** sui PDF dei manifest, contro il tema con la linguetta lunga: testate sole 37 → 0, pagine con barre 5 → 1, 1446 pagine invariate; `pytest scripts/tests/test_tabelle_citazione.py`; `misura_stampa --tutti --check`.
+- **Questioni aperte:** la pagina 57 di PALIO-BOOKLET ha ancora la tabella spezzata nel sorgente. I titoli in fondo alla colonna restano: spostare il titolo col float a tutta pagina è stato provato (commit d95a5a3e) e annullato, perché il titolo finiva dopo il testo della sua sezione (55 segnalibri all'indietro in 12 volumi). Si riprendono in un nodo a parte.
+- **Trovato nel repo:** `scripts/export_booklet_typst.py` · `scripts/typst/tema-rumblingstone.typ` · `scripts/tests/test_tabelle_citazione.py`
 
-### MS-0567 · 2026-12-22 · R-322, schede non verificabili: lotto 5
+### MS-0567 · 2026-12-22 · R-336, indice a titoli brevi e rimandi senza «§»
 
 - **Data:** 2026-12-22
 - **PR:** —
+- **ADR:** ADR-0198, ADR-0144, ADR-0145
+- **Nodo:** R-336
+- **Temi:** indice sommario booklet stampa rimandi paragrafo pagina EL GS segnalibri typst titoli-brevi
+- **Origine:** Jfs, 22/12, thread «Chiudere il piano standard stampa»: indice in una pagina a due livelli; poi «togli el dall inidice ma mettilo nella pagina»; poi ok a togliere «CR 15» dal titolo di Terros.
+- **Testo:** `scripts/dmcore/indice_stampa.py` e `scripts/typst/indice-stampa.typ` compongono l'indice e trasformano ogni «§» in pagina; i sorgenti tengono il «§» e le direttive `breve`, `livello`, `rimandi`, `detto`; un rimando ambiguo ferma l'esportazione. Piè di pagina e testatina non toccati (li sostituisce R-335).
+- **Decisioni:** EL fuori da indice e segnalibri, accanto al titolo nella pagina; GS nelle schede. GS 11 alla Sentinella Silenziosa dal «CR ~11» del master: scelta di chi ha implementato, detta al DM. Il volume d'arco tiene `indice_profondita: 1`.
+- **Forma dei rimandi:** il titolo si aggiunge solo se il rimando porta a un altro capitolo che non l'ha ancora nominato, mai in tabella; con la forma precedente il volume prendeva pagine in più per i soli rimandi. Scelta di chi ha implementato, da dire al DM.
+- **Misura:** main e44404ab → ramo: Terros 68 → 66 pagine, indice 3 → 1; volume ARC-07 320 → 320, ogni capitolo uguale; Drappo DM 91 → 87, indice 6 → 3; «§» nel testo del PDF 421 → 1, 1087 → 2, 465 → 0 (i tre rimasti stanno nelle mappe). 22 manifest compilati senza rimandi ambigui. Rimandi controllati in Terros 167 e Drappo 188 senza sbagli, volume 369 link di cui 9 dell'indice analitico non leggibili dallo script; il controllo prova che il numero porta a un titolo, non che sia quello giusto.
+- **Questioni aperte:** La catena HTML stampa ancora i «§»; A5 non provato; pagine interne non rilette tutte; «sez. N» verso fuori volume senza pagina; l'indice del Drappo DM è di tre pagine; nel Drappo il titolo del §6 è separato da un'immagine (c'era già).
+
+### MS-0568 · 2026-12-22 · R-335: il piè di pagina dei booklet
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0197
+- **Nodo:** R-335
+- **Temi:** r-335 booklet piè di pagina fregio targa tinta impaginazione
+- **Origine:** Jfs, 22/12, sulle prove di stampa: numero più visibile nella colonna del fregio, titolo in basso più grande, via i quadratini, niente aspetto da libro scolastico.
+- **Testo:** `fregio=piede` è il default: targa antica col numero nella colonna del fregio, bandella col filo d'oro, booklet a sinistra e capitolo a destra, linguetta solo sulle destre e sempre alla stessa altezza, una tinta per capitolo.
+- **Decisioni:** variante C, targa antica come stemma primario (gli altri selezionabili con `sigillo=`), bandella «filo d'oro». Le tinte II-IV sono state scurite per il contrasto, la XI è grigia per staccarla dalla I.
+- **Verifica:** `pytest scripts/tests/test_misura_fregio.py`; `misura_stampa --tutti --check` sui 22 manifest; contro main b308a409: 1430 pagine invariate, segnalibri identici, 3617 rimandi e 1270 numeri di pagina stampati, 0 sbagliati; contrasto minimo 7,09:1; ΔE00 minima 7,8 (VIII-IX).
+- **Questioni aperte:** in bianco e nero le tinte non si distinguono; HTML, Homebrewery e A5 non hanno il piè; rilettura di Jfs delle pagine stampate.
+- **Trovato nel repo:** `scripts/typst/tema-rumblingstone.typ` · `scripts/typst/stemmi/` · `scripts/misura_stampa.py`
+
+### MS-0569 · 2026-12-22 · R-338, le mura di Hammerfist nel 372 a 10,5 m e le quote a colpo d'occhio
+
+- **Data:** 2026-12-22
+- **PR:** #1057
+- **ADR:** —
+- **Nodo:** R-338
+- **Temi:** Hammerfist 372 mura camminamento quote M7-B Skullcrusher Zog'tar breccia macerie scale gru booklet ARC-07
+- **Origine:** Jfs, 22/12, nel thread «Chiarire il Salto della Fiamma di Tordek»: le quote delle mura non si vedevano a colpo d'occhio nel booklet e al tavolo ha improvvisato; «se non cambia moto metti le mura iniziali a 10.5 metri se hanno senso».
+- **Testo:** nel 372 le mura sono alte 10,5 m, con il camminamento in cima largo 3 m (due soldati nanici affiancati), rampe e scale dal cortile. Il passaggio segreto chiesto da Jfs non è disegnato nel 372 per mancanza di fonte. La scelta supera i 10 m del 9/12 e il camminamento a 4,5 m. Scritte nel DEF-4, nella mappa M7-B con il suo contratto `Mappe/hammerfist-372-1372/M7-B-cortile-372.json`, nei booklet e nella simulazione di Zog'tar, con le righe «Quote» nelle scene di scontro toccate di ARC-07 DEF-1, DEF-4, DEF-5 e di ARC-08 DEF-1. Il primo commit del ramo porta «R-225» nel messaggio perché è di prima che il nodo fosse R-338.
+- **Decisioni:** (1) mura 10,5 m e camminamento 3 m. (2) Card delle 15:50 UTC, «Sì, le macerie stringono il passo»: contro Zog'tar il -4/-4 del passo stretto resta per le macerie della breccia. È una regola di tavolo del DM e non la soglia SRD dello stretto, perché 3 m bastano a una creatura Grande. (3) Caduta nel cortile o sul pendio est 3d6, dal muro sud alla spianata 30,5 m 10d6.
+- **Misura:** rientro di Thorik 4 round, 5 dalla rampa [INFERRED]; scale d'assedio circa 11 m [INFERRED]; baseline INFERRED da 68 a 71. Duello rifatto su 10.000 prove, probabilità di almeno un PG morto nei tre casi canone/pieno/separa: `zogtar-costo` 9/32/28% col passo stretto e 23/73/70% senza (prima 10/32/28%); `zogtar-breccia` (283 pf) 8/34/36% e 21/76/78%. M7-B dopo le scale a verso invertito (ovest C08-C15, pianerottolo C16; est V06-V14, pianerottolo V05): collaudo senza errori non derogati, 2 errori in tutto il corpus come su main, avvisi 89 contro 87 (le soglie M1, M2 e M4 non sono calibrate); verifica delle mappe 0 bloccanti; dal ciglio del cortile la gru C10 è a 12 m dal drago posato (prima 13,5) e V10 a 13,5 m (prima 15). L'ancora «gru» di `plans/sovrapposizione-372-1372.json` segue la mappa: 0 ancore rotte, 10 rilievi come su main. Il custode del canone aveva trovato nella bozza di M7-B il re fuori posto, la postierla chiusa, il camminamento ovest e la fonte del passaggio: corretti. SRD e Vegezio non riscontrati sulle scale (usati valori sostitutivi).
+- **Deroghe (ADR-0196):** resta solo `posa/nel-muro`, per porta principale, postierla e porta della montagna (passano a terra sotto il camminamento, che la griglia a un livello disegna sopra di loro). La deroga `legenda/funzione-opposta` per 🔳 non serve: la riga di legenda apre con «pedana rialzata», che è la voce universale. Limite: la deroga spegne il codice per tutta la mappa, e in griglia il camminamento confina col cortile senza parapetto, quindi «si sale solo dalle scale» sta solo nel testo. Il DEF-4 aveva ancora la griglia precedente ed è stato risincronizzato. Gli SVG rigenerati non sono stati ispezionati a occhio.
+- **Questioni aperte:** (a) le corde delle gru partono dal camminamento (DEF-4, scheda A.5) o dal ciglio del cortile (atlante M7-B)? Dal camminamento il drago a terra resta a circa 16 m, con gittata 15. (b) Argani sovrapposti alle gru C10 e V10. (c) Il drago chiude le passate a 19,5 m: che gittata ha Tordek dalle mura sul drago in volo? (d) GS di M7-B: 14 nell'atlante, EL 17 col Vecchio e 14 con l'Adulto nel DEF-4. (e) Nel 372 c'è il passaggio segreto dietro la statua del re (L-M05)? ARC08-DEF-2 dà quello del 1372 come mai aperto. (f) La scheda da tavolo della Scena 11 è al tetto di 720 parole. (g) La lavagna del 30/11 mostrava il camminamento sul solo lato est. Restano in `/mnt/project-files/mura-quote-2026-12-22/` l'elenco degli scontri senza quota e il ricalcolo del duello.
+- **Coda:** `chiarire-il-salto-della-fiamma-di-tordek`
+
+### MS-0570 · 2026-12-22 · R-341, gli avvisi percorso/* dicono quanto è spesso l'ostacolo
+
+- **Data:** 2026-12-22
+- **PR:** #1062
+- **ADR:** ADR-0194 ADR-0196
+- **Nodo:** R-341
+- **Temi:** r-341 mappe collaudo pathfinding percorso spessore scala griglia
+- **Origine:** nodo R-341; riga del 2026-12-22 in `plans/CHANGELOG.md`.
+- **Testo:** i quattro `percorso/*` dicevano che un bersaglio si raggiunge solo da quel terreno, non quanto ne va attraversato. Ora il messaggio porta «almeno N quadretti, M m» e il JSON il campo `spessore`.
+- **Decisioni:** minimo di celle per terreno con una 0-1 BFS sulle regole di movimento del collaudo, nessuna libreria; con più bersagli vale il minimo, e la cella indicata resta la prima in ordine di riga. Codici, classi e deroghe non cambiano.
+- **Misura:** 104 mappe contro main: 6 rilievi con spessore (A16 e X09 1 quadretto, le due E18 2, le due Q14 3), tutti in deroga; codici, celle, classi e deroghe identici; 2 errori e 87 avvisi. `verifica_mappe.py`: 72 mappe, 0 bloccanti, 107 avvisi prima e dopo.
+- **Questioni aperte:** lo spessore non è il movimento speso e non somma terreni diversi; R-341 dipende da R-340, ancora aperto per la lettura di ADR-0196.
+- **Trovato nel repo:** `scripts/collaudo_mappe.py` · `scripts/schemas/map_findings.schema.json` · `scripts/tests/test_collaudo_mappe.py` · `skills/rumblingstone-mapmaking/references/collaudo-mappe.md`
+
+### MS-0571 · 2026-12-23 · R-322, schede non verificabili: lotti 4 e 5
+
+- **Data:** 2026-12-23
+- **PR:** —
 - **ADR:** —
 - **Nodo:** R-322
-- **Temi:** verifica_scheda non verificabili danno balista macchine d'assedio Siege Engines mastro artigliere PREMULT PRERACE PREREGION Strong Soul revisione a freddo
-- **Origine:** lotto 5 di R-322 (Jfs, 22/12: le schede non verificabili non scendono a zero); PR da aprire insieme al lotto 4.
-- **Testo:** `arma_di` in `scripts/dmcore/danno.py`, quando il nome non è nella tabella delle armi e contiene «balista» o «ballista», prende la riga Ballista della tabella Siege Engines di `sistemi/dnd35/dati/ambienti.toml`: 3d8, critico 19-20, gittata 120 piedi. Si chiude il danno di `nano-mastro-artigliere-guerriero8-cr8.md`, senza toccare la scheda. `verifica_talenti.py` legge poi i `PREMULT` con `PRERACE` e `PREREGION`, dalla razza e dalla regione del `.pcg`, e chiude la riga di Strong Soul di Avarthel legata alla regione (mezzelfo di Dalelands).
-- **Decisioni:** il dado si legge dalla tabella del repo; minaccia, moltiplicatore e impugnatura a distanza stanno nel codice. Il dado della macchina d'assedio non scala con la taglia di chi la serve: il test che lo faceva scalare è stato tolto. Balliste leggere o a ripetizione non sono quella dell'SRD e non entrano. Revisione a freddo dei lettori, con queste correzioni: liste e sottorazze in `PRERACE`, jolly e `SPELLCASTER` in `PRECLASS`, `REGION:None` e `DEITY:None` come dato assente, giudizio PCGen dopo le guardie, passo di dado assente dalla tabella dichiarato non verificabile, sola balista dell'SRD, livelli di classe coincidenti nei due versi.
-- **Misura:** `verifica_scheda.py --json Bestiario`: non verificabili 69 → 68 con la balista, 68 → 67 con il `PREMULT`, violazioni 0 su 129 schede. I file di test dei lotti 4 e 5 insieme: 30 passati.
-- **Questioni aperte:** delle 67 righe, 24 aspettano una scelta del DM e 43 non si chiudono senza un manuale che il repo non ha o un dato mancante (classificazione non verificata riga per riga su ogni manuale). Fra le 43, la riga di Strong Soul con `PREABILITY` (il lettore non sa quali talenti sono regionali) e i gradi in Cavalcare del gnoll, che non ha un export PCGen nel repo. Il passo di dado fuori tabella non ha un test proprio dopo la rimozione di quello sulla balista.
+- **Temi:** verifica_talenti non verificabili gradi abilità prerequisiti PCGen pcg preclass predeity danno balista macchine d'assedio Siege Engines mastro artigliere PREMULT PRERACE PREREGION Strong Soul revisione a freddo
+- **Origine:** lotti 4 e 5 di R-322 (Jfs, 22/12: le schede non verificabili non scendono a zero), in una PR sola.
+- **Testo:** Lotto 4: `scripts/verifica_talenti.py` legge il `.pcg` che la scheda cita in testa; se la scheda cita l'export `.htm`, legge il `.pcg` con lo stesso nome. Ne prende i gradi di abilità, che chiudono un prerequisito solo se positivi e sufficienti, e la divinità per `PREDEITY`; `PRECLASS` si giudica coi livelli di classe. Lotto 5: `arma_di` in `scripts/dmcore/danno.py`, quando il nome non è nella tabella delle armi e contiene «balista» o «ballista», prende la riga Ballista della tabella Siege Engines di `sistemi/dnd35/dati/ambienti.toml`: 3d8, critico 19-20, gittata 120 piedi. Si chiude il danno di `nano-mastro-artigliere-guerriero8-cr8.md`, senza toccare la scheda. `verifica_talenti.py` legge poi i `PREMULT` con `PRERACE` e `PREREGION`, dalla razza e dalla regione del `.pcg`, e chiude la riga di Strong Soul di Avarthel legata alla regione (mezzelfo di Dalelands).
+- **Decisioni:** Lotto 4: l'export vale solo se i suoi livelli di classe coincidono con quelli della scheda nei due versi (stretto nella revisione a freddo, commit c1aee790), altrimenti è un'altra build e non si usa. Il giudizio PCGen viene dopo le guardie della scheda (divergenza fra le fonti, classi non lette). Un grado mancante nell'export non diventa una violazione: la riga resta non verificabile. Le righe che cambierebbero numeri o talenti di una scheda (Des, Shield Proficiency, Improved Unarmed Strike) non si toccano in questo lotto. Lotto 5: il dado si legge dalla tabella del repo; minaccia, moltiplicatore e impugnatura a distanza stanno nel codice. Il dado della macchina d'assedio non scala con la taglia di chi la serve: il test che lo faceva scalare è stato tolto. Balliste leggere o a ripetizione non sono quella dell'SRD e non entrano. Revisione a freddo dei lettori, con queste correzioni: liste e sottorazze in `PRERACE`, jolly e `SPELLCASTER` in `PRECLASS`, `REGION:None` e `DEITY:None` come dato assente, giudizio PCGen dopo le guardie, passo di dado assente dalla tabella dichiarato non verificabile, sola balista dell'SRD, livelli di classe coincidenti nei due versi.
+- **Misura:** Lotto 4: `verifica_scheda.py --json Bestiario`: non verificabili 73 → 69 su 129 schede, violazioni 0. Chiuse Mounted Archery e Mounted Combat del goblin worg raider e i prerequisiti di classe e divinità di Initiate of Nature di Avarthel; nessuna scheda cambia. `test_verifica_talenti_pcgen.py`: 10 passati alla chiusura del lotto. Lotto 5: `verifica_scheda.py --json Bestiario`: non verificabili 69 → 68 con la balista, 68 → 67 con il `PREMULT`, violazioni 0 su 129 schede. I file di test dei lotti 4 e 5 insieme: 30 passati.
+- **Questioni aperte:** delle 67 righe, 24 aspettano una scelta del DM e 43 non si chiudono senza un manuale che il repo non ha o un dato mancante (classificazione non verificata riga per riga su ogni manuale). Fra le 43, la riga di Strong Soul con `PREABILITY` (il lettore non sa quali talenti sono regionali) e i gradi in Cavalcare del gnoll, che non ha un export PCGen nel repo. Il passo di dado fuori tabella non ha un test proprio dopo la rimozione di quello sulla balista. Limite dichiarato: divinità e gradi si fidano del `.pcg` della stessa build; `CHARACTERNAME` non è confrontato.

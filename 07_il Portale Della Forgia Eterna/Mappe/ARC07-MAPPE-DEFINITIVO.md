@@ -642,12 +642,12 @@ Skullcrusher entra dall'alto sul cortile interno → M7-B.
   addossata al gradone sotto il muro sud. Gli arieti si montano sulla spianata
   e si spingono su per la rampa, sotto il tiro del camminamento, fino al
   battente. Le scale d'assedio sul fronte sud non arrivano, perché lì le mura
-  stanno sul ciglio, 24,5 m sopra la spianata: salgono sul tratto est, dove il
+  stanno sul ciglio, e la cima è 30,5 m sopra la spianata: salgono sul tratto est, dove il
   fianco della montagna arriva al piede delle mura. È il camminamento est di
   Hrodgar (DEF-4 Scena 10).
 - **La torre nord** `[CANONE — DM 2026-11-04, P16, già risolta, quote del 2026-10-22]`. Sta sul gradone di
-  +120, sopra il muro nord del cortile: su M7-B la riga 04 è il piede della
-  roccia, S04 la base della torre e della sua scala, che sale di 20 m dentro
+  +120, sopra il muro nord del cortile: su M7-B la riga 04 è il camminamento
+  nord, appoggiato al piede della roccia, S04 la base della torre e della sua scala, che sale di 20 m dentro
   la pietra. La porta di O-P04 entra nella montagna al livello del cortile,
   verso la sala del consiglio (M7-S).
 - **Gli altri tempi.** Nel −1000 Hammerfist è più piccola e ha meno gradoni.
@@ -670,7 +670,7 @@ Skullcrusher entra dall'alto sul cortile interno → M7-B.
 - **Evoluzione**: raggiunto il cortile all'alba → **Skullcrusher** entra dall'alto → M7-B.
 - **Riferimento**: DEF-4 Scene 2-9; la tenda del comando è la mappa M7-C (`ARC07-MAPPE-M7C-TENDA-DEL-COMANDO.md`).
 
-## MAPPA M7-B — L'ARENA DEL DUELLO: SKULLCRUSHER IL NERO (tattica BOSS · GS 14)
+## MAPPA M7-B — L'ARENA DEL DUELLO: SKULLCRUSHER IL NERO (tattica BOSS · EL 17)
 
 ```
 ════════════════════════════════════════════════════════════════════════
@@ -680,31 +680,38 @@ Skullcrusher entra dall'alto sul cortile interno → M7-B.
 COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 01    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️⚫☁️☁️   Skullcrusher in quota, circa 45 m (V1)
 02    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️   zona aerea: serve volo o gittata
-03    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️
-04    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🗼🔔🏰🏰🏰🏰   mura +4,5 m · O-P porta alla montagna · S torre nord, T campane
-05    🏰⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫🟫🟫🏰   B-E fucina originale (C-D forgia) · L-M la statua del re
-06    🏰⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🟫🟫🏰   macerie: copertura +4 CA
-07    🏰🟫⚒🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰   C l'incudine del rito (Scena 12)
-08    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🟫🟫🏰   T il pozzo: sotto c'è la cisterna
-09    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰   impronta del drago, 4,5 m
-10    🏰🏗🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰   B e W le gru: dal camminamento la corda scende qui
-11    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-12    🏰🟫🟫🟫🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🟫🟫🟫🏰   macerie: copertura +4 CA
-13    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-14    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-15    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-16    🏰🟫🟫🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🟫🟫🟫🏰   i 4 PG
-17    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🔵⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜🏰   Re Thorek I, alle spalle dei PG
-18    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
+03    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳
+04    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🗼🔔🔳🔳🔳🔳   camminamento +10,5 m (righe 03-04) · O-P porta alla montagna · S torre nord, T campane
+05    🔳⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫🔳🔳🔳   B-E fucina originale (C-D forgia) · L-M la statua del re
+06    🔳⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🪜🔳🔳   macerie: copertura +4 CA
+07    🔳🔳🟫⚒🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D l'incudine del rito (Scena 12)
+08    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🪜🔳🔳   T il pozzo: sotto c'è la cisterna
+09    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   impronta del drago, 4,5 m
+10    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D e U le gru, con le corde; C e V le scale
+11    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+12    🔳🔳🪜🏗🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🏗🪜🔳🔳   macerie: copertura +4 CA
+13    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+14    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+15    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🔳🔳
+16    🔳🔳🔳🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🔵🟫🔳🔳   i 4 PG
+17    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔵⬜🔳🔳🔳🔳🔳🔳🔳🔳⬜⬜🔳   Re Thorek I, alle spalle dei PG
+18    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
 ════════════════════════════════════════════════════════════════════════
-LEGENDA · ☁️ zona aerea (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
+LEGENDA · ☁️ zona aerea, righe 01-02 (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
 principale alla statua, alla porta della montagna e alla postierla ·
 🪨 macerie (copertura +4) ·
-🏰 mura e camminamenti (+4,5 m, arcieri nani) · 🔵 PG e Re Thorek I ·
+🔳 pedana rialzata, il camminamento sul colmo (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
+dal cortile al camminamento (pianerottoli in C16 e V05, a +10,5 m;
+salita con 6 m: ovest 1 round, est 2; con 9 m: 1 round) · 🚪 porta principale (L-M18), postierla
+(W18) e porta della montagna (O-P04), tutte a livello del cortile · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
+@nome 🔳 ; Camminamento sulle mura, +10,5 m
+@nome 🪜 ; Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)
+@nome 🚪 ; A terra: porta principale, della montagna, postierla
 @north N
+@deroga posa/nel-muro ; porta principale, postierla e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro
 @mark 1 ; V1 ; Skullcrusher (quota ~45 m)
 @mark 2 ; D16 ; Thorik
 @mark 3 ; G16 ; Tordek
@@ -716,49 +723,70 @@ del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri ·
 @mark 9 ; T4 ; Le campane della torre nord
 @mark 10 ; W18 ; La postierla
 @mark 11 ; U16 ; Durik, accanto a Hella
-@mark 12 ; W2 ; Wyvern 1, di scorta: entra dal round 2
-@mark 13 ; X2 ; Wyvern 2, di scorta: entra dal round 2
+@mark 12 ; N2 ; Wyvern 1, di scorta: entra dal round 2
+@mark 13 ; O2 ; Wyvern 2, di scorta: entra dal round 2
+@zone A03-X04 ; CAMMINAMENTO +10,5 m
+@zone A17-X18 ; CAMMINAMENTO +10,5 m
+@zone A08-B16 ; +10,5 m
+@zone W05-X16 ; +10,5 m
 @tipo tattica esterno
 @luogo Hammerfist ≈372 DR, il cortile interno e la porta principale
 @quota 620 m ; s.l.m. [CANONE — DM 2026-11-04: piana a 520 m, come nel 1372 di ARC-08]
 @dislivello +100 m ; sulla piana dell'orda, a sud
 ```
-- **Tipo / scala**: tattica BOSS, 24×18. **Skullcrusher il Nero, GS 14** (capostipite
-  di Fauci di Palude). Cielo aperto.
+- **Tipo / scala**: tattica BOSS, 24×18. **Skullcrusher il Nero** (capostipite
+  di Fauci di Palude): col Vecchio GS 17, con le 2 wyvern **EL 17**; con
+  l'Adulto GS 14, EL 14. Cielo aperto.
 - **Quota** `[CANONE — DM 2026-10-22]`: il cortile e la porta stanno a **+100 m** sulla
   piana dell'orda, la torre nord a +120 (M7-A, «Le quote»). Dal camminamento
-  sud si guarda giù: la spianata degli arieti 20 m più in basso, nuda, e oltre
-  il ciglio la piana, 100 m sotto, con le tende fino all'orizzonte.
-- **Terreno & altitudini**: **zona aerea** ☁️ (righe 01-03, quota; il drago vi resta:
-  serve **volo o gittata**); **camminamenti +4,5 m** 🏰 (arcieri nani, copertura e
-  altezza); **macerie** 🪨 (copertura +4 CA) al suolo; **impronta d'atterraggio** ⚔
+  sud si guarda giù: la spianata degli arieti 30,5 m più in basso, nuda, e oltre
+  il ciglio la piana, circa 110 m sotto, con le tende fino all'orizzonte.
+- **Terreno & altitudini**: **zona aerea** ☁️ (righe 01-02, quota; il drago vi resta:
+  serve **volo o gittata**); **camminamento sul colmo +10,5 m** 🔳 (arcieri nani, copertura e
+  altezza; il colmo ovest è interrotto dalla fucina in B05-B06, il cui muro fa da secondo quadretto); **macerie** 🪨 (copertura +4 CA) al suolo; **impronta d'atterraggio** ⚔
   (dove il drago Enorme si posa se scende).
+- **Spazio utile**: fra le due scale (colonne D-U, righe 05-16) restano 27 m
+  × 18 m, meno fucina, statua e pozzo.
+- **Le due scale**, non simmetriche: a ovest C08-C15 (8 quadretti, 12 m di
+  rampa), che sale a sud dal piede in C08, lontano dalla porta, al pianerottolo
+  in C16 accanto al colmo; a est V06-V14 (9 quadretti, 13,5 m), che sale a nord
+  fino al pianerottolo in V05. I due pianerottoli sono a quota **+10,5 m**. Le
+  rampe stanno sotto i 45° (circa 41° e 38°): per l'SRD (capitolo Dungeons, «Stairs») sono scale non ripide,
+  che non costano movimento in più, e chi attacca in mischia un nemico più in
+  basso ha +1. Dal primo gradino al pianerottolo, con due azioni di movimento
+  se serve: **con 6 m** ovest un round, est due round; **con 9 m** un round per
+  tutte e due.
 - **Cosa c'è nel cortile** (la tabella «IL CORTILE» della Scena 11, sulla
   griglia dal 2026-10-08, lotto D28): la **fucina originale** a B-E05, con la
   forgia accesa a C-D05, che è la prima forgia della fortezza (D45); davanti,
-  l'**incudine del rito** a C07 (Scena 12); il **pozzo** a T08, sopra la
-  cisterna; le **campane** della torre nord a T04; le due **gru** a B10 e W10,
-  con le corde che scendono dal camminamento; la **statua del re** a L-M05 (la
+  l'**incudine del rito** a D07 (Scena 12); il **pozzo** a T08, sopra la
+  cisterna; le **campane** della torre nord a T04; le due **gru** a D12 e U12,
+  con le corde sul ciglio del cortile; la **statua del re** a L-M05 (la
   sola, Scena 3); la **porta principale** con la targa a L-M18, la **postierla**
   a W18 sotto la torre est (D44); la porta che entra nella montagna a O-P04.
   Distanze utili: dall'impronta del drago (K-M 09-11) la forgia è a ~12 m, il
   pozzo a ~10 m. **Le gru non sono alla pari**: il gancio arriva a 15 m contando
-  la quota; da B10 il bordo dell'impronta è a 13,5 m in piano, quindi il gancio
-  prende il drago posato o a un paio di metri d'altezza; da W10 è già a 15 m in
-  piano, e il gancio arriva solo se il drago picchia verso il muro est.
+  la quota; da D12 il bordo dell'impronta è a 10,5 m
+  in piano, quindi il gancio prende il drago posato o fino a 10,5 m di quota; da
+  U12 è a 12 m in piano, e il gancio lo prende fino a 9 m di quota.
+  Le gru ora stanno sul ciglio interno del cortile, non sul camminamento.
 - **Nel 1372** (D46, D48): questo cortile è il nucleo del cortile interno di
   ARC-08 (D46), ingrandito nei secoli; la statua del re è la **statua del Re
-  Antenato** di H3-1, e il tunnel di fuga dietro di lei viene scavato dopo il
-  372. La griglia del 1372 è H3-1 (`08_.../Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`).
+  Antenato** di H3-1, e il tunnel di fuga dietro di lei non è in questa mappa. La griglia del 1372 è H3-1 (`08_.../Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md`).
 - **Posizioni iniziali**: PG a riga 16 (Thorik D16, Tordek G16, Artemis Q16, Hella
-  T16, con Durik accanto a U16); **Re Thorek I** alle loro spalle, a L17.
+  T16, con Durik accanto a U16); **Re Thorek I** alle loro spalle, a L17 (il varco della cinta sotto la porta).
   Sono le posizioni di riferimento: le sceglie il tavolo, e se non le sceglie
   sfalsale su due righe, perché una linea di 30 m lungo la riga 16 li prende tutti.
   Skullcrusher a V1, quota ~45 m: il soffio è una linea
   di 30 m, quindi al round 1 prima scende entro 30 m dai PG (movimento), poi
-  soffia (azione standard). Le 2 wyvern di scorta (W2, X2) entrano dal round 2
+  soffia (azione standard). Le 2 wyvern di scorta (N2, O2) entrano dal round 2
   (Scena 11, sidebar di scala). I Treant dell'alba, se uno viene richiamato,
   entrano dalla porta principale L-M18.
+  **Nota DM [INFERRED]**. Domanda: nel 372 c'è un passaggio segreto dietro la statua del
+  Re Antenato (L-M05), e in che stato? Base: ARC08-DEF-2 r.878 lo dà come mai aperto
+  nel 1372; per il 372 non c'è fonte, quindi non è disegnato. Decide il DM.
+  Il varco sotto la porta principale (L17) e l'accesso alla postierla (V17) sono a terra:
+  il camminamento sud è interrotto lì.
 - **Tattiche Skullcrusher (nemico — dilemma centrale)**: **NON vuole atterrare** (in
   cielo è un dio): soffio d'acido in picchiata, poi risale. A terra è vulnerabile al
   **full-attack** ma devastante. **Meccanica «la Forgia ricorda le ferite»**: ogni
