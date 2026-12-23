@@ -53,7 +53,7 @@ griglia a mano.
   NORD (la montagna)                                          SUD (il campo)
   ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️
   ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️ 🔔🗼          🗼▫
-  ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️ ║ CORTILE  ║  mura +4,5 m      ⛺⛺⛺⛺
+  ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️ ║ CORTILE  ║  mura +10,5 m      ⛺⛺⛺⛺
    0  sala del consiglio ═══🚪══ ║  M7-B    ║🚪 porta (targa)   campo dell'orda
       (lunga quanto una strada)  ║ forgia · statua ║
   ────────────── 🪜 ──────────────────────────────────────────────────────────
