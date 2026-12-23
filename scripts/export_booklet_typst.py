@@ -59,6 +59,7 @@ from dmcore.testo import (  # noqa: E402
 )
 from dmcore.schede import Scheda, SchedaError, leggi_schede  # noqa: E402
 from dmcore import carte_tavolo  # noqa: E402
+from dmcore import indice_stampa  # noqa: E402
 from dmcore.statblock import (  # noqa: E402
     StatblockError, accosta_parte_leggibile, etichetta_gs, caratteristiche, ingombro, leggi as leggi_statblocco,
     sezioni_leggibili, senza_caratteristiche,
@@ -443,7 +444,7 @@ def _celle(riga: str) -> list[str]:
     return [c.strip() for c in riga.strip().strip("|").split("|")]
 
 
-_BLOCCO = re.compile(r"^(#{1,4}\s|\s*>|---+\s*$|\s*[-*]\s+|\s*\d+\.\s+|\s*\||```|!\[|§§HB-|<!--)")
+_BLOCCO = re.compile(r"^(#{1,6}\s|\s*>|---+\s*$|\s*[-*]\s+|\s*\d+\.\s+|\s*\||```|!\[|§§HB-|<!--)")
 
 
 _IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
@@ -707,10 +708,35 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             blocco, aloud = [], False
             while i < len(righe) and righe[i].lstrip().startswith(">"):
                 t = righe[i].lstrip().lstrip(">").strip()
-                if t.startswith("*") and not t.startswith("**"):
+                if t.startswith("*") and not t.startswith(("**", "* ")):
                     aloud = True
                 blocco.append(t)
                 i += 1
+            titolo = re.compile(r"#{1,6}\s+(.*)")
+            # Come in CommonMark: un numero diverso da 1 apre un elenco solo a
+            # inizio capoverso, altrimenti è una frase andata a capo («…il giorno / 24.»).
+            elenco = any(
+                re.match(r"(?:[-*]|1\.)\s", t)
+                or (re.match(r"\d+\.\s", t) and (n == 0 or not blocco[n - 1]))
+                for n, t in enumerate(blocco)
+            )
+            if elenco or any(t.startswith("|") or titolo.match(t) for t in blocco):
+                # Tabelle, titoli ed elenchi citati si leggono come tali: uniti
+                # in un solo paragrafo uscivano con le barre (R-345), coi «###»
+                # o coi trattini a vista (R-355). La tabella sta nel riquadro,
+                # quindi non può scavalcare le colonne.
+                dentro = []
+                for n_riga, t in enumerate(blocco):
+                    if t.startswith("|") and (n_riga == 0 or not blocco[n_riga - 1].startswith("|")):
+                        dentro.append("<!-- tabella: colonna -->")
+                    # un titolo dentro un riquadro resta nel riquadro, in neretto:
+                    # come titolo vero finirebbe in indice e segnalibri (R-355)
+                    m_tit = titolo.match(t)
+                    dentro += ["", f"**{m_tit.group(1).replace('**', '')}**", ""] if m_tit else [t]
+                out.append("#leggi[" if aloud else "#nota[")
+                out.append(md_to_typ("\n".join(dentro), base))
+                out.append("]")
+                continue
             testo = " ".join(x for x in blocco if x)
             out.append(("#leggi[" if aloud else "#nota[") + inline(testo) + "]")
             continue
@@ -739,7 +765,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             i += 1
             continue
 
-        if re.match(r"^#{1,4}\s", ln):
+        if re.match(r"^#{1,6}\s", ln):
             lvl = len(ln) - len(ln.lstrip("#"))
             if auto is not None and lvl <= auto:
                 out.append("]")
@@ -1364,7 +1390,10 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
             print("  · indice analitico chiesto ma nessun nome del glossario "
                   "compare in questo volume: la pagina non si aggiunge",
                   file=sys.stderr)
-    return testo
+    # R-336: indice di una pagina e «§» convertiti in numeri di pagina
+    esito = indice_stampa.applica(testo, man, base, elenco, ROOT)
+    print(f"  · {indice_stampa.riassunto(esito)}", file=sys.stderr)
+    return esito.typ
 
 
 def appendice_mappe(mappe: dict, indice, base: Path) -> str:
@@ -1480,7 +1509,7 @@ def titoli_annidati(src: str) -> str:
 
 
 def compila(motore: str, typ: Path, pdf: Path,
-            esito_completo: list | None = None) -> tuple[subprocess.CompletedProcess, bool]:
+            esito_completo: list | None = None, ingressi: dict[str, str] | None = None) -> tuple[subprocess.CompletedProcess, bool]:
     """Un `typst compile` (ADR-0116), col ripiego sui tag PDF dichiarato dal chiamante.
 
     Typst 0.15.1 ha un bug interno nella costruzione dell'albero dei tag PDF
@@ -1494,7 +1523,7 @@ def compila(motore: str, typ: Path, pdf: Path,
     # come misura_stampa e varianti_stampa: emoji e simboli non cadono più su
     # un font della macchina che compila (ADR-0130).
     e = typst_motore.compila(typ, pdf, root=ROOT, font=FONTS, pacchetti=PACCHETTI,
-                             solo_font_del_repo=True, pdfua=True, pdfa=PDFA)
+                             solo_font_del_repo=True, pdfua=True, pdfa=PDFA, ingressi=ingressi)
     if esito_completo is not None:
         esito_completo.append(e)
     return subprocess.CompletedProcess([motore, "compile", str(typ)], 0 if e.ok else 1, "", e.errore), e.senza_tag
@@ -1552,6 +1581,16 @@ def main() -> int:
                     help="«a5» compone il libretto a una colonna (9.6 pt): si impone poi "
                          "due pagine per foglio A4 con «dm volume --imposto», e il corpo "
                          "resta leggibile invece di scendere al 71%%")
+    ap.add_argument("--sigillo", choices=("sigillo", "scudo", "runa", "antica", "drago", "alloro", "alato", "stendardo", "nastro", "ulivo", "cartiglio"), default=None,
+                    help="la forma che contiene il numero di pagina col fregio «piede» (default del "
+                         "tema: la targa antica; autori e licenze in typst/stemmi/CREDITI.md)")
+    ap.add_argument("--fregio", choices=("destra", "entrambe", "piede", "lunga", "nessuno"), default=None,
+                    help="il fregio del margine esterno: «piede» (default del tema) linguetta a destra, "
+                         "booklet e capitolo in basso, numero nella targa; «lunga» la linguetta su "
+                         "entrambe le facciate (ADR-0189); «destra» e «entrambe» la linguetta a tre righe (solo "
+                         "sulle destre, o anche a sinistra); «nessuno» il libro di prima")
+    ap.add_argument("--bandella", choices=("piatta", "filo", "coda", "cartiglio"), default=None,
+                    help="la forma della bandella in basso col fregio «piede» (default del tema: filo, con le cuspidi e il filo d'oro)")
     ap.add_argument("--per-scheda", action="store_true",
                     help="in più, un PDF per ogni scheda in schede/ (da mandare a un giocatore solo)")
     args = ap.parse_args()
@@ -1573,6 +1612,7 @@ def main() -> int:
     # La regola di degradazione pulita sta in `binari.py` (ADR-0027): se manca,
     # dice come installarlo ed esce con 2 — prima di aprire qualunque file.
     binario = typst_motore.esigi()
+    ingressi = {k: v for k, v in (("fregio", args.fregio), ("sigillo", args.sigillo), ("bandella", args.bandella)) if v} or None
 
     typ = base / f"{mp.stem.replace('.manifest', '')}.typ"
     pdf = base / f"{mp.stem.replace('.manifest', '')}-STAMPA.pdf"
@@ -1589,7 +1629,7 @@ def main() -> int:
     typ.write_text(src, encoding="utf-8")
 
     completo: list = []
-    esito, degradato = compila(binario, typ, pdf, completo)
+    esito, degradato = compila(binario, typ, pdf, completo, ingressi)
 
     if not args.keep_typ:
         typ.unlink(missing_ok=True)

@@ -383,5 +383,11 @@
   ],
   "note_dm": [
     "**La Grande Cisterna misura 57 × 37,5 m** di pianta interna. La volta è a +18 m, le passerelle alte a +15, i ponti della quota media a +6, il fondo delle navate a 0, la vasca centrale scende a −6 e sotto di lei il Santuario di Sale sta a −12."
+  ],
+  "deroghe": [
+    {
+      "codice": "percorso/solo-nel-folto",
+      "motivo": "gli ⚫ stanno nei nidi di ragnatele dei Ragni delle Catene (costo 4 a cella): il folto e' il loro nido ed e' voluto"
+    }
   ]
 }

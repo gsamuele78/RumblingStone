@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-117, quarto lotto: tetto di `piano_ripresa.py --ordine` e `--rientro` | `piano_ripresa.py --limite N` (default 10, `0` = tutte, negativo esce 2) taglia pronti, sequenza e attese di `--ordine` e l'elenco di `--rientro` con «… e altr… |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-117, terzo lotto: tetto di `fase1.py` e JSON compatto di… | `fase1.py --limite N` (default 8, `0` = tutte) taglia gli elenchi di norme, bersagli e rami con «… e altri K»; `--check` conta ogni bersaglio.… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: il cancello degli indirizzi della distribuzione gira in CI sull'albero c… | in corso: PR non unita |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.2 preparato (CHANGELOG `## [1.1.2]`, `__version__` 1.1.2):… | in corso: PR di rilascio non unita, nessun tag |
-| 2026-12-06 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-010 (P1 per i pacchetti Python): `binari.CANALI` dà il canale a ognuno dei 24… | 🟡 R-010 al 67%: restano i binari e `converters/*/requirements.txt` |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.1 preparato come PR in bozza (CHANGELOG… | in corso: PR di rilascio non unita, nessun tag |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: dopo l'unione il job crea su EarlRagnar78 il tag e la Release del tag (… | ✅ lotto chiuso |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il criterio «v1.1.0 allineata su EarlRagnar78» è chiuso: il run vero (47… | Misura: albero di EarlRagnar78 main 591541d5 uguale a quello del ramo `allineamento/v1.1.0`; `git diff --name-only v1.1.0 370e7774` elenca 10 file, tutti in… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, secondo seguito: la sveglia dichiara i thread senza nodo (`senza_nodo`,… | ✅ 225 test della sveglia; sul giro delle 05:53 del 6/12 16 thread senza nodo, 2 con proposta (R-015, R-051) e 14 da proporre; `--check-nodi` sul registro reale… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo (b): undici nodi senza «Criteri:» ricevono i loro criteri eseguibi… | ✅ nodi con criteri da 25 a 36; cinque nodi al 100%, R-151 al 75% (la coda del thread non passa per difetti di un altro file della cartella), R-155 al 67%, R-15… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-352: un blocco `apparato`/`storico`/`consegna` chiuso male non taglia più fin… | ✅ test `test_blocchi_non_chiusi.py`; 22 manifest verdi, testo stampato invariato |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350: nei booklet il titolo non resta in fondo alla colonna senza il suo conte… | 🟡 titoli soli 95 → 8 sui 22 manifest, segnalibri identici, `misura_stampa --tutti --check`; restano 7 titoli sotto la propria tabella e la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-353: la regola 3.5 sulle scale (dolci, ripide, a chiocciola) entra nel riferi… | sezione «Stairs» da 0 a 1; limiti sulla tabella del terreno e su `fase1.py` in MS-0573 |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-340 (unstable, resta aperto): tattiche compilate nelle mappe M7-D, M7-E e M7-… | verifica mappe 72 mappe, 0 bloccanti, 111 avvisi come su main; mappe con una sola via da 4 a 3; baseline INFERRED da 71 a 85 |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-350 (correzione): `titolo-visibile` e il titolo nascosto di capitolo fuori da… | 🟡 titoli soli 95 → 8 invariati, `misura_stampa --tutti --check`; resta la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-354: nelle schede PG il margine esterno passa da 1 a 1,4 cm e la linguetta de… | 🟡 schede del Drappo una pagina a testa, `misura_stampa --check` verde sul manifest; resta la rilettura di Jfs |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-355 (unstable) | `scripts/export_booklet_typst.py` · `scripts/dmcore/indice_stampa.py` · `scripts/tests/test_titolo_nel_riquadro.py` |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-117, terzo lotto: tetto di `fase1.py` e JSON compatto di… | `fase1.py --limite N` (default 8, `0` = tutte) taglia gli elenchi di norme, bersagli e rami con «… e altri K»; `--check` conta ogni bersaglio.… |
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-117, quarto lotto: tetto di `piano_ripresa.py --ordine` e `--rientro` | `piano_ripresa.py --limite N` (default 10, `0` = tutte, negativo esce 2) taglia pronti, sequenza e attese di `--ordine` e l'elenco di `--rientro` con «… e altr… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-238 lotto 1: l'interfaccia locale generica (moduli dagli schemi del contratto… | 🟡 28 test verdi (tool finto, senza rete, Host e Origin, escape, confine d'importazione, errori mostrati con htmx); prova a mano contro l'API vera: elenco, modu… |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-332: nodo per le mappe staccabili senza etichette, una selezione degli incont… | 🟡 Solo il nodo: parte dopo R-299 e la prova P2 di R-288. |
+| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 5: il lettore del danno legge la balista dalla tabella Siege Engine… | 🟡 non verificabili da 69 a 67 su 129 schede, violazioni 0, nessuna scheda cambiata; delle 67, 24 aspettano il DM e 43 non si chiudono senza un manuale che il r… |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 360 voci, l'ultima MS-0360 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 582 voci, l'ultima MS-0583 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

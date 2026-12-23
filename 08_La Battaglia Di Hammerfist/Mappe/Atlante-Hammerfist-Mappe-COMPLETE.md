@@ -521,7 +521,7 @@ Mappa schematica mostra DOVE ogni unità nanica posizionata all'inizio Giorno 1.
 **INGEGNERI (40):**
 - 4 Unit Ingegneri Guerra
 - Funzione: Riparano strutture (1d4 PF/round), Baliste, Trappole improvvisate
-- Posizione: Sparsi Cortile Interno (Ready emergenze)
+- Posizione: alle 10 baliste (4 serventi l'una); chi si stacca ripara
 
 **Modifiche Durante Battaglia:**
 DM aggiorna posizioni quando:
@@ -597,9 +597,9 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 - Se trovano apertura: Infiltrano cortile (disaster scenario)
 
 **Fauci di Palude:** Inizia sorvoli (Preparazione picchiata Giorno 2)
-- Quota: 45m (Fuori gittata baliste 120m)
+- Quota: 45m (le baliste tirano a −2)
 - Vola sopra bastioni, torri (Intimidazione, Presenza Terrificante CD 25)
-- Soffio occasionale: 1 volta ogni 1d4 round, linea 24m acido, 14d4 danni
+- Soffio occasionale: 1 volta ogni 1d4 round, linea 30m acido, 16d4 danni
   - Target priorità: Concentrazioni difensori, baliste crew
 
 **Risultato Fase 2:**
@@ -783,7 +783,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 
 **Meccaniche Soffio Cono:**
 - **Area:** Cono 18m (Copre TUTTA walkway bastioni centrali)
-- **Danni:** 14d4 acido (Media 35 danni)
+- **Danni:** 16d4 acido (Media 40 danni)
 - **TS:** Riflessi CD 29 dimezza (VERY hard)
 - **Targets:** Re Thorek + 10 Guardie + Borin + Harbek (13 totali)
 - **Risultato Probabile:** 
@@ -796,7 +796,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 - **Dara (Torre Ovest):** Crossbow Heavy +1 attack (Extreme range -6, +19 final = +13)
   - Se hit: 1d10+3 danni (Insignificant vs drago PF 337 MA morale boost)
 - **Nala (Nascosta):** Ready action *Suggestione* quando drago vicino (Demoralize attempt)
-- **Baliste Torri:** Crew reload (Next round ready)
+- **Baliste Torri:** ricarica (1 round con 4 serventi, 2 con 2, `ARC08-02`)
 - **Madre Dana:** Cast *Mass Cure Serious Wounds* (8d8+25 healing distributed, salvage survivors)
 
 **Climax Momento:**
@@ -1254,7 +1254,7 @@ Rappresenta absolute APEX campagna - every element converges single moment glory
 
 **ARTEMIS BLACKROCK (Solo Aereo PG):**
 - **Altitude:** 30m (Below melee swarm)
-- **Tattiche:** Deflagrazione occulta (6d6, 18 m) [Private source — Complete Arcane]
+- **Tattiche:** Deflagrazione occulta (5d6, 18 m) [Private source — Complete Arcane]
   - Target: Fauci wings (Maneuverability penalty)
   - Ali Ombra: Superior maneuverability (Turn instant)
 
@@ -1263,7 +1263,7 @@ Rappresenta absolute APEX campagna - every element converges single moment glory
 **Round 18-20: LA PICCHIATA SU THORIK** `[CANONE — DM 2026-10-19, D9]`
 - Fauci scende per scelta, solo per Thorik (scheda, `ARC08-02` §1; Odio della stirpe +4); sotto i 112 pf fugge `[CANONE — DM 2026-11-15]`. Picchiata in volo con Attacco in Volo e **presa di Thorik** `[CANONE — DM 2026-10-19]`: morso e presa al round 18, salita con lui in bocca al 19, soffio sui compagni e caduta al 20 (scheda, «La presa di Thorik», una volta)
 - Orion sulla schiena, solo nei round in cui vince la lotta contrapposta; un fulmine di *chiamare fulmini* (3d10) su un'ala
-- Artemis Deflagrazione occulta (6d6) ala sinistra
+- Artemis Deflagrazione occulta (5d6) ala sinistra
 - **Result:** Thorik cade nella zona ⚡ (AB30-AG32 della MAPPA 4 REVISED), alle spalle della punta, a circa 30 m dalla linea; Fauci ci atterra al round 21 per finirlo; i PG convergono in 2 round
 - **Se i PG volano** con le pozioni: Fauci combatte in aria e non fugge (Fluttuare, soffio in linea, *Ghermire* solo su Thorik; guida § Incontro 4A, «ROUND 18-23»)
 

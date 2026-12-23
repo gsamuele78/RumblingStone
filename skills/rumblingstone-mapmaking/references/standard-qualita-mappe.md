@@ -90,7 +90,11 @@ funzione disegna un luogo in cui poi si combatte.
 
 ## Le regole misurabili
 
-Il comando:
+La verifica standard di una mappa è `python3 scripts/verifica_mappe.py [FILE.md]`
+([ADR-0196](../../../plans/adr/ADR-0196-la-verifica-standard-delle-mappe-e-un-comando-solo.md)):
+di questo standard blocca solo gli errori, gli avvisi restano avvisi.
+
+Per metriche e voto:
 
 ```bash
 python3 scripts/qualita_mappe.py FILE.md            # metriche, rilievi e voto
@@ -197,8 +201,9 @@ della profondità a piedi (§3 della ricerca, e le metriche profonde qui sotto)
 python3 scripts/qualita_mappe.py --json OUT.json --profonde
 ```
 
-Le calcola `scripts/qualita_mappe_profonde.py` e finiscono **solo nel JSON**
-(`map_quality/1`), sotto la chiave `profonde` di ogni mappa. Non hanno soglia,
+Finiscono **solo nel JSON** (`map_quality/1`), sotto la chiave `profonde` di
+ogni mappa; le calcola `scripts/qualita_mappe_profonde.py`, salvo
+`ridondanza_vie` e `controllo_pg`, che stanno in `scripts/qualita_mappe.py`. Non hanno soglia,
 non cambiano il voto e non danno avvisi: nessuna fonte dà un numero giusto per
 una battlemap, e servono a confrontare due mappe, o due versioni della stessa,
 come vuole il metodo di Smith e Whitehead. Le mappe strategiche e gli schemi si
@@ -212,6 +217,34 @@ vista è quadratica nelle celle.
 | `vista_accesso_r` | r di Pearson fra l'integrazione di ogni cella alla vista e a piedi. Basso: quello che si vede non è quello che si raggiunge (la lava, i ponti, le feritoie) | Martin, [*A spatial analysis of the JBA headquarters in Splinter Cell: Double Agent*](https://nottingham-repository.worktribe.com/output/722027/a-spatial-analysis-of-the-jba-headquarters-in-splinter-cell-double-agent) (2014). La formula è della ricerca: l'abstract di Martin non la dà |
 | `simmetria` | quota di celle uguali allo specchio sinistra-destra (`orizzontale`), alto-basso (`verticale`) e alla rotazione di 180 gradi, sulle classi di cella (muro, ostacolo, porta, scala, pericolo, copertura, creatura, pavimento, fuori) | Summerville et al., [*Understanding Mario*](https://webdocs.cs.ualberta.ca/~santanad/papers/2017/summervilleMSOL17.pdf) (2017) |
 | `pattern_2x2` | le finestre 2 × 2 sulle stesse classi: quante (`finestre`), quante diverse (`distinti`), entropia di Shannon della distribuzione in bit (`entropia_bit`) | Lucas e Volz, [*Tile Pattern KL-Divergence*](https://arxiv.org/pdf/1905.05077) (2019); [ETPKLDiv](https://github.com/amidos2006/ETPKLDiv) (MIT) |
+
+### Vie e controllo d'area
+
+| Chiave | Che cosa misura | Fonte |
+|---|---|---|
+| `ridondanza_vie` | costo della seconda via dai PG al nemico raggiungibile più vicino, vietando un corridoio di 2 celle attorno alla prima (salvo entro 3 celle dalla partenza e dall'arrivo), diviso il costo della prima | Jaquays, «more than one route» |
+| `controllo_pg` | quota delle celle raggiunte da almeno una delle due parti che sono più vicine ai PG che ai nemici; a pari distanza la cella non è di nessuno | Liapis, Yannakakis e Togelius (2013), «area control» |
+
+Il grafo è quello di movimento del collaudo, ma qui la diagonale costa 1,5 e il
+`move_cost` del terreno moltiplica il passo. Il corridoio di 2 celle e le 3
+celle agli estremi sono una scelta del repo, senza una fonte.
+
+Quando mancano:
+
+| Caso | `ridondanza_vie` | `controllo_pg` |
+|---|---|---|
+| mappa strategica o schema (`"saltata"`) | assente | assente |
+| nessun PG, nessun nemico o nessun nemico raggiungibile | assente | assente |
+| la prima via non ha celle da vietare: sta tutta entro 3 celle dagli estremi | assente | presente |
+| tolto il corridoio, il nemico non si raggiunge più | `null` | presente |
+
+`null` dice che una seconda via non c'è; la chiave assente dice che la misura
+non si può fare. Sulle 39 mappe d'arco, degli stand-alone e d'assedio con PG e
+nemici (2026-12-22, senza `plans/` e archivi, copie comprese) la seconda via si
+misura su 17 (mediana 1,14, da 1,04 a 1,45), manca su 4 e non è misurabile su
+18; `controllo_pg` ha mediana 0,44, da 0,06 a 0,93. Una mappa chiusa per scelta
+(galleria, cripta) dà `null` senza avere un difetto. La griglia non modella il volo:
+dove i PG arrivano dall'alto, `controllo_pg` li misura chiusi a terra.
 
 Come si leggono, e i limiti:
 

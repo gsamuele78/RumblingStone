@@ -19,6 +19,7 @@ quello che un controllo di prestampa misura, più le schede delle creature:
 | `testi_sotto_minimo` | righe con testo sotto 7 pt (i numeri soli esclusi), etichette delle mappe comprese | 0 |
 | `corpo_mediano_pt` | il corpo più frequente del testo | 9,5-11 pt (C8 di RIFERIMENTI-AP) |
 | `fuori_margine` | righe che escono dall'area di stampa | 0 |
+| `pagine_senza_pie` | pagine dalla 2 senza il piè del tema (ADR-0197); fuori l'A5 e i booklet di sole schede o carte | 0 |
 | `immagini_sotto_300dpi` | immagini sotto 300 dpi alla dimensione stampata | 0 |
 | `immagini_tagliate` | immagini che escono dal foglio oltre la smarginatura di 3 mm, quindi tagliate in stampa | 0 |
 | `schede_spezzate` | riquadri di creatura che cominciano su una pagina e finiscono su un'altra | 0 |
@@ -34,8 +35,10 @@ tema mette in ogni `#statblocco`; si leggono con `typst eval`.
 
 Le mappe e le griglie vettoriali non contano come immagini (sono
 disegni, non raster): `pagine_con_immagine` dice quanta illustrazione c'è,
-non quante mappe. Vedove e orfane, il rapporto fra titoli e testo, la bellezza. Le prime due
-chiedono di ricostruire i paragrafi dal PDF, e lo farà un passo successivo.
+non quante mappe. Il rapporto fra titoli e testo, la bellezza. Vedove e orfane: il tema le
+lascia a typst, che le impedisce finché `text.costs` non porta `widow` o
+`orphan` a `0%`; la guardia statica `--costi` ferma chi le riaccende così, ma
+la loro misura sul PDF resta fuori (chiede di ricostruire i paragrafi).
 La bellezza la giudica il DM, alla cieca, fra versioni che queste misure
 dichiarano senza errori.
 
@@ -45,6 +48,7 @@ dichiarano senza errori.
     python3 scripts/misura_stampa.py --tutti --json            # ogni booklet, in JSON
     python3 scripts/misura_stampa.py MANIFEST --dettaglio      # cosa sfora, pagina per pagina
     python3 scripts/misura_stampa.py --tutti --check           # nessun booklet sopra i suoi tetti (CI)
+    python3 scripts/misura_stampa.py --costi                   # guardia statica: né widow né orphan a 0% (senza PyMuPDF)
     python3 scripts/misura_stampa.py --tutti --aggiorna        # riscrive il registro, tetti solo in giù
 
 Il registro è `docs/audit/stampa-booklet.json`: per ogni booklet il tetto di
@@ -79,7 +83,7 @@ REGISTRO = ROOT / "docs" / "audit" / "stampa-booklet.json"
 #: Le misure con un tetto: si scende soltanto. Le altre si registrano e basta.
 CON_TETTO = ("testi_sotto_minimo", "fuori_margine", "immagini_sotto_300dpi",
              "schede_spezzate", "font_non_incorporati", "rimandi_sbagliati",
-             "immagini_tagliate", "difetti_ordine")
+             "immagini_tagliate", "difetti_ordine", "pagine_senza_pie")
 REGISTRATE = ("pagine", "corpo_mediano_pt", "corpo_minimo_pt", "schede", "pagine_con_immagine",
               "pagine_con_immagine_decimo", "parole", "quota_parole_ripetute")
 #: Le misure in prova (canale testing, ADR-0099): nate dal giro di lettura del
@@ -130,7 +134,8 @@ def compila_misurabile(mp: Path) -> tuple[Path, list[dict], str]:
     finally:
         typ.unlink(missing_ok=True)
     # Un volume fatto solo di schede o di carte da tavolo ha la gabbia del
-    # foglio sciolto (scheda-pg.typ, carte-tavolo.typ: 1 cm per lato), non
+    # foglio sciolto (carte-tavolo.typ: 1 cm per lato; scheda-pg.typ: 1 cm
+    # dentro e 1,4 cm fuori, R-354), non
     # quella del libro.
     if man.get("chapters") and all(c.get("layout") in ("schede", "carte") for c in man["chapters"]):
         formato = "scheda"
@@ -179,7 +184,8 @@ def accoppia_segnaposti(segnaposti: list) -> list[dict]:
 # I margini del tema (`libro` in tema-rumblingstone.typ), speculari: la pagina 1
 # è una destra, quindi sulle dispari l'interno è a sinistra.
 MARGINI_CM = {"a4": {"interno": 2.0, "esterno": 1.5}, "a5": {"interno": 1.5, "esterno": 1.1},
-              # la scheda da tavolo: un foglio sciolto, margini uguali sui due lati
+              # la scheda da tavolo: un foglio sciolto. 1 cm è il minimo dei due modelli
+              # (le schede PG hanno 1,4 cm all'esterno per la linguetta, R-354)
               "scheda": {"interno": 1.0, "esterno": 1.0}}
 # Testatine e folio stanno nel margine alto e basso: si controlla solo che non
 # arrivino al bordo, dove la taglierina o la stampante li mangiano.
@@ -202,6 +208,94 @@ def area_di_stampa(area, pagina: int, formato: str):
                         area.x1 - destro * pt + TOLLERANZA_PT, area.y1 - BORDO_CM * pt)
 
 
+def _fregio(pagina):
+    """Il rettangolo della linguetta del margine esterno (scripts/misura_fregio.py), o None."""
+    from misura_fregio import _linguette
+    lg = _linguette(pagina, "nostro")
+    return lg[0]["rect"] if lg else None
+
+
+def _zona_senza_fregio(pagina):
+    """Il rettangolo della linguetta (allargato di un punto), o None.
+
+    Il testo della linguetta (il nome della sezione, il numero del capitolo)
+    non è testo della pagina e non conta né come fuori margine né come parola
+    ripetuta. Si toglie solo quello: il resto della striscia del margine
+    resta misurato, così il testo che sconfina oltre la linguetta si vede."""
+    import pymupdf
+    if not hasattr(pagina, "get_drawings"):
+        return None     # una pagina finta (i test) non ha disegni, quindi nemmeno linguetta
+    rc = _fregio(pagina)
+    if rc is None:
+        return None
+    # 2,5 pt verso il testo: le lettere ruotate del fregio hanno il riquadro
+    # spostato di qualche punto rispetto alla linguetta; il corpo, col centro
+    # oltre 552 pt, resta fuori (il suo margine è a 552,8 pt)
+    return pymupdf.Rect(rc.x0 - 2.5, rc.y0 - 1, rc.x1 + 1, rc.y1 + 1)
+
+
+def _dentro_zona(z, bbox) -> bool:
+    """Il centro del riquadro (lettera o riga) sta nella zona della linguetta.
+
+    Non «tutto il riquadro dentro»: il riquadro di una lettera ruotata sporge
+    di qualche decimo di punto dalla linguetta, e il testo del fregio è suo."""
+    import pymupdf
+    r = pymupdf.Rect(bbox)
+    return z.contains(pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))
+
+
+def _testo_fuori_fregio(pagina) -> str:
+    """Il testo della pagina senza le righe che stanno dentro la linguetta."""
+    z = _zona_senza_fregio(pagina)
+    if z is None:
+        return pagina.get_text()
+    out = []
+    for blocco in pagina.get_text("dict")["blocks"]:
+        for riga in blocco.get("lines", []):
+            if _dentro_zona(z, riga["bbox"]):
+                continue
+            out.append("".join(s["text"] for s in riga["spans"]))
+    return "\n".join(out) + "\n"
+
+
+def _numero_nella_targa(testo: str, bbox, pagina) -> bool:
+    """Il numero di pagina nella targa del piè (tema, fregio «piede»): solo cifre,
+    nell'angolo basso esterno, fra 5 mm e 5 mm + 22,5 pt dal bordo del foglio.
+    Sta fuori dall'area di stampa per scelta (Jfs 22/12), come la linguetta."""
+    if not testo.isdigit() or len(testo) > 4:
+        return False
+    da = 0.5 / 2.54 * 72 - 0.5
+    fino = da + 22.5 + 1
+    w, h = pagina.rect.width, pagina.rect.height
+    x0, x1 = bbox[0], bbox[2]
+    nel_lato = (da <= x0 and x1 <= fino) or (w - fino <= x0 and x1 <= w - da)
+    return nel_lato and h - 72 <= bbox[1] and bbox[3] <= h - 24
+
+
+#: Il filo d'oro della bandella (tema, `_oro`): è il segno che il piè c'è.
+ORO_PIE = (184, 146, 74)
+
+
+def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int]:
+    """Le pagine dalla 2 in poi senza il piè di pagina del tema (ADR-0197).
+
+    Restano fuori per scelta l'A5, che non ha il fregio, e i booklet fatti solo
+    di schede o di carte, che hanno un modello loro."""
+    capitoli = manifest.get("chapters", [])
+    if formato == "a5" or (capitoli and all(c.get("layout") in ("schede", "carte") for c in capitoli)):
+        return []
+    import pymupdf
+    senza = []
+    with pymupdf.open(pdf) as doc:
+        for n, pagina in enumerate(doc, 1):
+            if n > 1 and not any(
+                    d.get("color") and tuple(round(c * 255) for c in d["color"]) == ORO_PIE
+                    and d["rect"].y0 > pagina.rect.height - 70 and d["rect"].width > 200
+                    for d in pagina.get_drawings()):
+                senza.append(n)
+    return senza
+
+
 def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
     import pymupdf
     doc = pymupdf.open(pdf)
@@ -218,11 +312,14 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
                 font_mancanti.add(f[3])
         area = pagina.rect
         dentro = area_di_stampa(area, n, formato)
+        zona = _zona_senza_fregio(pagina)
         for blocco in pagina.get_text("rawdict")["blocks"]:
             for riga in blocco.get("lines", []):
                 piccola = None
                 for span in riga["spans"]:
                     glifi = [c for c in span["chars"] if c["c"].strip()]
+                    if zona is not None:
+                        glifi = [c for c in glifi if not _dentro_zona(zona, c["bbox"])]
                     if not glifi:
                         continue
                     testo = "".join(c["c"] for c in span["chars"]).strip()
@@ -235,7 +332,7 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
                     # giustificata porta con sé lo spazio finale.
                     inchiostro = pymupdf.Rect(min(c["bbox"][0] for c in glifi), min(c["bbox"][1] for c in glifi),
                                               max(c["bbox"][2] for c in glifi), max(c["bbox"][3] for c in glifi))
-                    if not dentro.contains(inchiostro):
+                    if not dentro.contains(inchiostro) and not _numero_nella_targa(testo, inchiostro, pagina):
                         fuori.append((n, testo[:40]))
                 # Si conta la riga, non lo span: un glifo che cade su un font
                 # di sistema spezza lo span, e i font di sistema cambiano da
@@ -318,13 +415,20 @@ def rimandi_sbagliati(doc) -> list[tuple]:
     testi = [_piano(p.get_text()) for p in doc]
     sbagliati = []
     for n, pagina in enumerate(doc, 1):
+        prima = ""   # il primo pezzo del blocco precedente
         for blocco in pagina.get_text("dict")["blocks"]:
             righe = [[s["text"] for s in r["spans"] if s["text"].strip()] for r in blocco.get("lines", [])]
+            righe = [r for r in righe if r]
             for parti in righe:
                 testo = _piano(" ".join(parti))
                 if m := re.search(r"scheda a pagina (\d+)", testo):
                     # Il nome apre la riga dell'incontro: è il primo pezzo del blocco.
+                    # Quando il nome è lungo e va a capo da solo, PyMuPDF 2.3 lo
+                    # mette in un blocco suo, e questo comincia da «GS N» o dal
+                    # rimando: allora il nome è il blocco di prima.
                     nome, dove = _piano(righe[0][0]), int(m.group(1))
+                    if re.fullmatch(r"(GS \S+|scheda a pagina \d+)", nome) and prima:
+                        nome = prima
                     # senza trattini né spazi: «mezzo-immondo» spezzato a fine riga
                     # nel titolo della scheda torna dal PDF come «mezzo- immondo»
                     stretto = lambda t: re.sub(r"[-\s]", "", t)  # noqa: E731
@@ -336,6 +440,8 @@ def rimandi_sbagliati(doc) -> list[tuple]:
                         sbagliati.append((n, "", f"continua a pagina {dove}"))
                 elif "continua nella colonna accanto" in testo and "(segue)" not in testi[n - 1]:
                     sbagliati.append((n, "", "continua nella colonna accanto"))
+            if righe:
+                prima = _piano(righe[0][0])
     return sbagliati
 
 
@@ -358,7 +464,7 @@ def parole_ripetute(doc, passo: int = PASSO_RIPETUTO) -> tuple[int, int, list[tu
     # Le righe in testa e in coda che tornano uguali su un'altra pagina sono
     # testatine e piè di pagina: fuori prima di contare, anche nei capitoli
     # corti, dove il conto delle pagine non le riconosce.
-    pagine = [pagina.get_text().replace("\xad", "").split("\n") for pagina in doc]
+    pagine = [_testo_fuori_fregio(pagina).replace("\xad", "").split("\n") for pagina in doc]
     bordo: dict[str, int] = {}
     for righe in pagine:
         for r in {x.strip() for x in righe[:RIGHE_DI_BORDO] + righe[-RIGHE_DI_BORDO:]}:
@@ -461,6 +567,48 @@ def titoli_rovinati(doc) -> list[tuple]:
     return rovinati
 
 
+#: Le sorgenti che portano typst: il tema, il motore, le stringhe dell'esportatore.
+_COSTI = re.compile(r"\bcosts\s*:\s*\(")
+_ZERO = re.compile(r"\b(widow|orphan)\s*:\s*0+(?:\.0*)?\s*%")
+#: I commenti typst (`// …` non preceduto da `:`, che è un URL, e `/* … */`).
+_COMMENTO = re.compile(r"(?<![:/])//[^\n]*|/\*.*?\*/", re.S)
+
+
+def _senza_commenti(testo: str) -> str:
+    """Il testo coi commenti typst sostituiti da spazi: righe e posizioni restano."""
+    return _COMMENTO.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), testo)
+
+
+def costi_vedove_orfane(testo: str) -> list[str]:
+    """Le righe («riga: …») dove un `costs: (...)` porta widow o orphan a 0%.
+
+    Con 0% typst non impedisce più vedove e orfane (il default è 100%). Il blocco
+    `costs: (...)` si legge a parentesi bilanciate, anche su più righe; un
+    commento typst non conta.
+    """
+    testo = _senza_commenti(testo)
+    trovate = []
+    for m in _COSTI.finditer(testo):
+        livello, fine = 1, m.end()
+        while fine < len(testo) and livello:
+            livello += {"(": 1, ")": -1}.get(testo[fine], 0)
+            fine += 1
+        blocco = testo[m.end():fine]
+        for z in _ZERO.finditer(blocco):
+            riga = testo.count("\n", 0, m.end() + z.start()) + 1
+            trovate.append(f"{riga}: {z.group(0)}")
+    return trovate
+
+
+def costi_nelle_sorgenti() -> list[str]:
+    """`file:riga: costo` per ogni sorgente del repo che spegne vedove o orfane."""
+    sorgenti = sorted(p for p in (ROOT / "scripts" / "typst").glob("*.typ"))
+    sorgenti += [ROOT / "scripts" / "export_booklet_typst.py", ROOT / "scripts" / "varianti_stampa.py"]
+    return [f"{p.relative_to(ROOT).as_posix()}:{r}"
+            for p in sorgenti if p.is_file()
+            for r in costi_vedove_orfane(p.read_text(encoding="utf-8"))]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("manifest", nargs="*", type=Path)
@@ -469,7 +617,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dettaglio", action="store_true")
     ap.add_argument("--check", action="store_true", help="nessun booklet sopra i suoi tetti")
     ap.add_argument("--aggiorna", action="store_true", help="riscrive il registro, tetti solo verso il basso")
+    ap.add_argument("--costi", action="store_true", help="solo la guardia: né widow né orphan a 0%% nel typst")
     a = ap.parse_args(argv)
+    if a.costi or a.check:
+        cattivi = costi_nelle_sorgenti()
+        for c in cattivi:
+            print(f"✗ {c}: vedove/orfane riaccese con 0% (typst le impedisce con ogni altro valore)", file=sys.stderr)
+        if cattivi:
+            return 1
+        if a.costi:
+            print("✓ nessun text.costs porta widow o orphan a 0%")
+            return 0
     try:
         import pymupdf  # noqa: F401
     except ImportError:
@@ -485,6 +643,8 @@ def main(argv: list[str] | None = None) -> int:
         pdf, schede, formato = compila_misurabile(mp)
         v = misura_pdf(pdf, schede, formato)
         v["difetti_ordine"], v["dettaglio"]["ordine"] = difetti_ordine(mp, pdf)
+        senza = pagine_senza_pie(json.loads(mp.read_text(encoding="utf-8")), pdf, formato)
+        v["pagine_senza_pie"], v["dettaglio"]["senza_pie"] = len(senza), senza[:30]
         risultati[mp.relative_to(ROOT).as_posix()] = v
     if a.json:
         print(json.dumps(risultati, ensure_ascii=False, indent=2))
