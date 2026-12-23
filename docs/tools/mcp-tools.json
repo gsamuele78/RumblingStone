@@ -1374,6 +1374,66 @@
       "deterministic": true
     },
     {
+      "name": "cerca_scheda",
+      "description": "«Dov'è la scheda di quel PNG, e cosa c'è scritto?»\n\nCerca le schede di Bestiario/{mostri,png,villain} per parole nel nome (senza accenti né maiuscole) o ne stampa una, solo se sta dentro Bestiario/. Sola lettura (R-238).",
+      "use_case": "«Dov'è la scheda di quel PNG, e cosa c'è scritto?»",
+      "invocation": "python3 scripts/cerca_scheda.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cerca": {
+            "type": "string",
+            "description": "Parole che il nome della scheda deve contenere, tutte."
+          },
+          "file": {
+            "type": "string",
+            "description": "Percorso della scheda da stampare, dentro Bestiario/."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "ok (anche senza esiti)",
+        "1": "scheda inesistente",
+        "2": "errore d'uso o percorso fuori da Bestiario/"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "leggi_stato",
+      "description": "«Com'è messa la campagna adesso, senza aprire tutto state.md?»\n\nStampa una sezione di campaign/state.md (default §0, il cruscotto) o l'elenco dei titoli. Sola lettura (R-238).",
+      "use_case": "«Com'è messa la campagna adesso, senza aprire tutto state.md?»",
+      "invocation": "python3 scripts/leggi_stato.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sezione": {
+            "type": "integer",
+            "description": "Numero della sezione (§N)."
+          },
+          "elenco": {
+            "type": "boolean",
+            "description": "Stampa i titoli delle sezioni."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "sezione o file inesistente",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "next_session",
       "description": "«Fra sette giorni si gioca: cosa devo avere in testa io, e cosa posso mandare ai giocatori senza spoiler?»\n\nAggregatore deterministico: brief DM (SOLO DM) + teaser player spoiler-safe per la prossima sessione. Non inventa nulla (AGENTS.md).",
       "use_case": "«Fra sette giorni si gioca: cosa devo avere in testa io, e cosa posso mandare ai giocatori senza spoiler?»",
@@ -1467,6 +1527,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "domande": {
+            "type": "boolean",
+            "description": "Stampa in JSON le domande di fine sessione (chiave, titolo, tipo); non chiede il ramo di gruppo e non scrive."
+          },
+          "risposte-json": {
+            "type": "string",
+            "description": "Le risposte come JSON inline (oggetto), in alternativa a --answers."
+          },
           "answers": {
             "type": "string",
             "description": "Risposte da file JSON (non-interattivo, test/CI)."
@@ -1490,7 +1558,8 @@
       "exit_codes": {
         "0": "ok",
         "1": "errore (guardia branch / scrittura)",
-        "130": "interrotto dall'utente"
+        "130": "interrotto dall'utente",
+        "2": "uso: risposte non valide (JSON non oggetto, tipi sbagliati, date o number non accettati), --answers illeggibile o --out che non è un nome .md semplice"
       },
       "deterministic": true
     },

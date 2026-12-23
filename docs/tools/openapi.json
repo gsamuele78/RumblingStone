@@ -3254,6 +3254,139 @@
     "x-scrive": false
    }
   },
+  "/v1/tool/cerca_scheda": {
+   "post": {
+    "operationId": "cerca_scheda",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "cerca": {
+          "description": "Parole che il nome della scheda deve contenere, tutte.",
+          "type": "string"
+         },
+         "file": {
+          "description": "Percorso della scheda da stampare, dentro Bestiario/.",
+          "type": "string"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Cerca le schede di Bestiario/{mostri,png,villain} per parole nel nome (senza accenti né maiuscole) o ne stampa una, solo se sta dentro Bestiario/. Sola lettura (R-238).",
+    "tags": [
+     "nucleo"
+    ],
+    "x-scrive": false
+   }
+  },
   "/v1/tool/check_plans_discipline": {
    "post": {
     "operationId": "check_plans_discipline",
@@ -11810,6 +11943,139 @@
     "summary": "L'istantanea dal vivo del lavoro in sviluppo fuori da main, complementare a MEMORIA.md (che resta il cancello deterministico di ciò che è su main). Legge il registro curato plans/lavoro-in-corso.json (filoni con thread, PR, rami, cartelle condivise, che cosa aspettano, il passo dopo), le PR aperte dalla REST di GitHub o da --pr-json (formato REST o gh pr list --json), i rami di origin e le cartelle di primo livello di /mnt/project-files (solo nome, data e primo titolo del LEGGIMI). Attacca una PR a un filone per numero, ramo o thread=cmsg_… nel corpo; segnala PR, rami claude/* recenti e cartelle senza filone, PR del registro non più aperte, PR ferme da oltre 30 giorni e filoni non aggiornati da 14. Conta anche i canali di ADR-0099 (stable, testing, unstable…) dalle tabelle di §2 di plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md, scritte a mano fino al lotto P1, e il campo facoltativo canale dei filoni. Scrive plans/LAVORO-IN-CORSO.md. --check valida solo il registro, offline.",
     "tags": [
      "github"
+    ],
+    "x-scrive": false
+   }
+  },
+  "/v1/tool/leggi_stato": {
+   "post": {
+    "operationId": "leggi_stato",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/Prefer"
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "elenco": {
+          "description": "Stampa i titoli delle sezioni.",
+          "type": "boolean"
+         },
+         "sezione": {
+          "description": "Numero della sezione (§N).",
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "codice": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "durata_s": {
+           "type": "number"
+          },
+          "errore": {
+           "enum": [
+            null,
+            "timeout",
+            "eseguibile_mancante",
+            "rifiuto"
+           ],
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "messaggio": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "senso_codice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "stderr": {
+           "type": "string"
+          },
+          "stdout": {
+           "type": "string"
+          },
+          "timeout_s": {
+           "type": "integer"
+          },
+          "tool": {
+           "type": "string"
+          },
+          "troncato": {
+           "type": "boolean"
+          },
+          "versione": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "versione",
+          "tool",
+          "ok",
+          "codice",
+          "stdout",
+          "stderr",
+          "durata_s",
+          "troncato",
+          "senso_codice",
+          "errore",
+          "messaggio"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "La busta dell'esecutore (versione 1): l'esito è nei campi `ok`, `codice` ed `errore`."
+     },
+     "202": {
+      "$ref": "#/components/responses/Accettato"
+     },
+     "401": {
+      "$ref": "#/components/responses/NonAutorizzato"
+     },
+     "403": {
+      "$ref": "#/components/responses/Vietato"
+     },
+     "404": {
+      "$ref": "#/components/responses/NonTrovato"
+     },
+     "422": {
+      "$ref": "#/components/responses/NonElaborabile"
+     }
+    },
+    "summary": "Stampa una sezione di campaign/state.md (default §0, il cruscotto) o l'elenco dei titoli. Sola lettura (R-238).",
+    "tags": [
+     "nucleo"
     ],
     "x-scrive": false
    }
@@ -21055,12 +21321,20 @@
           "description": "Risposte da file JSON (non-interattivo, test/CI).",
           "type": "string"
          },
+         "domande": {
+          "description": "Stampa in JSON le domande di fine sessione (chiave, titolo, tipo); non chiede il ramo di gruppo e non scrive.",
+          "type": "boolean"
+         },
          "no-commit": {
           "description": "Non committare il file.",
           "type": "boolean"
          },
          "out": {
           "description": "Nome file esplicito sotto sessions/.",
+          "type": "string"
+         },
+         "risposte-json": {
+          "description": "Le risposte come JSON inline (oggetto), in alternativa a --answers.",
           "type": "string"
          }
         },

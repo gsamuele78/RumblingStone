@@ -7181,3 +7181,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** con lo stesso `thread.tsv` del 20/12 e il piano del 23/12 i thread non agganciati scendono da 8 a 4: «Tabelle a una colonna nei booklet», «Aggiornare la documentazione di architettura», «Capire perché la 1.1.0 non è arrivata su EarlRagnar78», «Chiudere RENDER-MAPPE e altri tre piani». Per la regola 10 ogni thread scrive il campo `Thread:` nella PR del proprio nodo. Il confronto va fatto anche sui rami delle PR aperte (`--thread-fonti`), altrimenti un nodo che sta in una PR conta come mancante. Il TSV lo scrive ancora un thread a mano da `list_threads`; il coordinatore non lo esporta da solo.
 - **Trovato nel repo:** `scripts/piano_ripresa.py` · `scripts/tests/test_piano_ripresa.py` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
 - **Solo qui:** la stima del 14/12 che `--thread` uscisse 0 su un file mancante era sbagliata: l'rc 0 veniva dalla pipe. Esce 2.
+
+### MS-0582 · 2026-12-22 · R-238, lotto 2: le schermate delle funzioni essenziali
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-238
+- **Temi:** interfaccia locale schermate essenziali session_wizard domande stato scheda lotto
+- **Origine:** il coordinatore, lotto 2 di R-238.
+- **Testo:** `interfacce/locale/schermate.py` definisce sei schermate (`/schermata/{serata,scheda,stato,chiusura,materiali,mappa}`), ciascuna una scelta di tool del catalogo con i moduli generati dagli schemi. Poiché l'interfaccia passa solo dall'API, sono nati `scripts/leggi_stato.py` e `scripts/cerca_scheda.py` (sola lettura) e `session_wizard.py` ha `--domande` e `--risposte-json`.
+- **Decisioni:** la chiusura a domande richiede l'API con `--allow-write` e il riavvio dell'interfaccia: `session_wizard` scrive, quindi in sola lettura l'API rifiuta anche `--domande`, e la schermata lo dice. Lo schema delle domande è scritto solo per la chiusura, come prevede il nodo.
+- **Misura:** 38 test verdi in `test_interfaccia_locale.py`, 9 con `-k essenziali`; 30 verdi in `test_leggi_stato.py`, `test_cerca_scheda.py` e `test_session_wizard.py`; 14 in `test_esecutore.py`.
+- **Dopo la revisione a freddo** (`code-reviewer`, `security-auditor`): i campi lunghi della chiusura partono come lista di righe (prima ogni lettera diventava un paragrafo); `leggi_stato` trova anche i titoli `## N.`; il wizard esce 2 su `date`, `number`, `--out` o tipi non validi; il modulo di chiusura vuoto è un 400 e il bottone si disattiva durante l'invio; `players` vuoto prende quelli dell'ultima sessione; un argomento che il sistema non lancia dà una busta di rifiuto.
+- **Prova in browser:** una chiusura piena inviata da Chromium headless su un clone usa e getta (ramo `campaign-group-prova`): una sola POST, log scritto e committato nel clone, giocatori presi dall'ultima sessione, nessun errore JavaScript, repo vero intatto.
+- **Questioni aperte:** il lavoro lungo (`Prefer: respond-async`) non è ancora usato; l'usabilità delle pagine non è giudicata da una persona; senza JavaScript un secondo invio scrive una seconda sessione con un secondo commit.

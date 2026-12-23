@@ -245,6 +245,10 @@ def esegui(t: dict, argv: list[str], timeout: int = TIMEOUT,
         busta.update(errore="eseguibile_mancante",
                      messaggio=f"✗ eseguibile non trovato per «{t['id']}»: {argv[0]}")
         return busta
+    except (OSError, ValueError) as exc:  # argv troppo lungo (E2BIG) o con un byte nullo
+        busta.update(errore="rifiuto",
+                     messaggio=f"✗ «{t['id']}» non si lancia: {getattr(exc, 'strerror', None) or exc}")
+        return busta
     corpo, tagliato = _tronca(esito.stdout or "", tetto)
     errore, tagliato_e = _tronca(esito.stderr or "", tetto // 4)
     busta.update(

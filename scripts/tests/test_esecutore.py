@@ -54,6 +54,13 @@ class TestBancoPrimaDopo(unittest.TestCase):
 
 
 class TestBusta(unittest.TestCase):
+    def test_un_argv_che_il_sistema_non_lancia_e_una_busta_d_errore(self):
+        for argomento in ("x" * 3_000_000, "a\x00b"):
+            with self.subTest(lunghezza=len(argomento)):
+                b = e.esegui({"id": "finto"}, [sys.executable, "-c", "pass", argomento])
+                self.assertEqual((b["ok"], b["codice"], b["errore"]), (False, None, "rifiuto"))
+                self.assertTrue(b["messaggio"])
+
     def test_versione_e_campi(self):
         b = e.chiama(CATALOGO, "sistemi", {})
         self.assertEqual(b["versione"], e.VERSIONE_BUSTA)
