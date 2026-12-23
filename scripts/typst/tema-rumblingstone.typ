@@ -1450,13 +1450,17 @@
   // circolare dei fregi di capitolo, così il libro ha un segno solo invece di
   // due. Nei RIMANDI dentro il testo il § resta piatto: serve a ritrovare la
   // sezione («vedi §4»), e sostituirlo lì romperebbe i riferimenti.
-  let medaglione(n) = box(baseline: 16%)[
-    #circle(radius: 0.52em, stroke: 0.7pt + seppia, fill: none)[
-      #align(center + horizon)[
-        #text(font: TITOLI, size: 0.66em, fill: seppia, weight: 600)[#n]
-      ]
-    ]
-  ]
+  // un numero lungo («0-bis», «0-ter») nel cerchio va a capo e non si legge:
+  // il medaglione si allarga a pastiglia e il numero resta su una riga
+  let medaglione(n) = box(baseline: 16%, {
+    let cifra = box(text(font: TITOLI, size: 0.66em, fill: seppia, weight: 600)[#n])
+    if n.len() <= 2 {
+      circle(radius: 0.52em, stroke: 0.7pt + seppia, fill: none, align(center + horizon, cifra))
+    } else {
+      box(height: 1.04em, radius: 0.52em, inset: (x: 0.22em), stroke: 0.7pt + seppia,
+          align(horizon, cifra))
+    }
+  })
   // Un titolo in fondo alla colonna, col suo testo nella colonna dopo, è il
   // difetto che si nota per primo sfogliando: `sticky` lo tiene attaccato.
   show heading: set block(above: 1.1em, below: 0.65em, sticky: true)
