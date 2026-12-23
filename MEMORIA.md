@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-23 | PIANO-RIPRESA-ORCHESTRATA | R-352: un blocco `apparato`/`storico`/`consegna` chiuso male non taglia più fin… | ✅ test `test_blocchi_non_chiusi.py`; 22 manifest verdi, testo stampato invariato |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-345: le tabelle dentro le citazioni si impaginano come tabelle e la testata n… | ✅ testate sole 37 → 0, pagine con barre 5 → 1, 1446 pagine invariate; `misura_stampa --tutti --check` |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 3: un druido in forma selvatica con soli livelli da PG ha il grado… | 🟡 non verificabili da 74 a 73 su 129 schede, violazioni 0, nessuna scheda cambiata; nodo aperto |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-322 lotto 2: base dell'ogre skullcrusher, base dichiarata dal titolo col nome… | 🟡 non verificabili da 80 a 74 su 129 schede, violazioni 0; restano aperti attributi del loxo, talenti dello skullcrusher e la fonte discordante sullo skullcrus… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-274: lo stato di scena (schema, esempio) e il verificatore `stato_scena.py`,… | 🟡 33 prove con 54 sotto-casi, 7 criteri su 7 passano, passo CI non bloccante; letta la descrizione Universal VTT di Arkenforge: unità in quadretti, schema inva… |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 3: i plugin «asset_cc0» e «prosa_locale», quattro tool | 🟡 spenti i due plugin escono 4 voci (212 contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; nodo aperto: 11 candidati |
 | 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-317 lotto 2: il plugin «github» con otto tool (gh e REST di GitHub) | 🟡 spento il plugin escono 8 tool (208 voci contro 216); `integrazioni --check` verde; foto delle uscite «uguali»; avvio `dm.py --help` 56 ms contro 67 ms su ma… |
-| 2026-12-22 | PIANO-RIPRESA-ORCHESTRATA | R-333: la mappa 2A di Hammerfist ha il piano di calpestio delle due torri, le b… | 🟡 collaudo: avvisi 88 → 87, errori 2 → 2; contratto identico. La torre Est era sul lato sbagliato (trovato dal custode del canone) ed è stata spostata. Aperto:… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 566 voci, l'ultima MS-0566 del 2026-12-22 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 567 voci, l'ultima MS-0567 del 2026-12-23 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa
