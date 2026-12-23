@@ -7,7 +7,7 @@ Senza JavaScript il modulo si invia come un form normale; con htmx si sostituisc
 from __future__ import annotations
 
 import argparse
-import hmac
+import json
 import os
 import re
 import sys
@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from . import moduli, pagine
+from . import moduli, pagine, schermate
 from .client import Client, ErroreApi
 
 HOST = "127.0.0.1"
@@ -27,6 +27,7 @@ STATICI = {
 }
 TETTO_CORPO = 256 * 1024
 NOME = re.compile(r"^/tool/(?P<nome>[A-Za-z0-9_.-]+)$")
+SCHERMATA = re.compile(r"^/schermata/(?P<slug>[a-z]+)$")
 INTESTAZIONI = {
     "Content-Security-Policy": "default-src 'self'; style-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'",
     "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
@@ -83,6 +84,27 @@ class Gestore(BaseHTTPRequestHandler):
     def _tool(self, nome: str) -> dict | None:
         return next((t for t in self.server.client.tool() if t["name"] == nome), None)
 
+    def _domande(self) -> list[dict]:
+        """Le domande di chiusura, lette dall'API (in sola lettura l'API le rifiuta, 403)."""
+        busta = self.server.client.esegui("session_wizard", {"domande": True})
+        try:
+            return json.loads(busta.get("stdout", ""))
+        except ValueError:
+            raise ErroreApi(500, f"le domande non si leggono: {busta.get('stderr', '')[:200]}") from None
+
+    def _schermata(self, sc: schermate.Schermata) -> None:
+        if sc.slug == "chiusura":
+            if self.server.sola_lettura:
+                return self._pagina(200, sc.titolo, pagine.errore(
+                    "La chiusura scrive canone: avvia l'API con --allow-write e riavvia l'interfaccia."))
+            return self._pagina(200, sc.titolo, schermate.chiusura(self._domande()))
+        catalogo = {t["name"]: t for t in self.server.client.tool()}
+        testa = ""
+        if sc.slug == "stato" and "leggi_stato" in catalogo:  # il cruscotto §0 si vede subito
+            testa = pagine.esito(self.server.client.esegui("leggi_stato", {}))
+        corpo = "".join(schermate.blocco(b, catalogo.get(b.tool)) for b in sc.blocchi)
+        self._pagina(200, sc.titolo, f"<p>{pagine.esc(sc.intro)}</p>{testa}{corpo}")
+
     def do_GET(self) -> None:  # noqa: N802
         if not self._host_ammesso():
             return self._risposta(403, "Host non ammesso", "text/plain; charset=utf-8")
@@ -96,7 +118,11 @@ class Gestore(BaseHTTPRequestHandler):
                 return self._risposta(200, percorso.read_bytes(), tipo)
             if u.path == "/":
                 q = parse_qs(u.query).get("q", [""])[0]
-                return self._pagina(200, "I tool del DM", pagine.elenco(self.server.client.tool(), q))
+                corpo = pagine.elenco(self.server.client.tool(), q)
+                return self._pagina(200, "I tool del DM", corpo if q else schermate.indice() + corpo)
+            s = SCHERMATA.match(u.path)
+            if s and s["slug"] in schermate.PER_SLUG:
+                return self._schermata(schermate.PER_SLUG[s["slug"]])
             m = NOME.match(u.path)
             if m:
                 t = self._tool(m["nome"])
@@ -111,7 +137,9 @@ class Gestore(BaseHTTPRequestHandler):
         if not self._host_ammesso() or not self._stessa_origine():
             self.close_connection = True
             return self._risposta(403, "Richiesta non ammessa", "text/plain; charset=utf-8")
-        m = NOME.match(urlsplit(self.path).path)
+        percorso = urlsplit(self.path).path
+        chiude = percorso == "/schermata/chiusura"
+        m = NOME.match(percorso) if not chiude else NOME.match("/tool/session_wizard")
         try:
             n = int(self.headers.get("Content-Length") or 0)
         except ValueError:
@@ -127,7 +155,13 @@ class Gestore(BaseHTTPRequestHandler):
             t = self._tool(m["nome"])
             if t is None:
                 return self._errore_post(404, "Tool sconosciuto.")
-            args = moduli.argomenti(t.get("inputSchema", {}), dati)
+            if chiude:
+                testo = schermate.risposte(self._domande(), dati)  # prima: nomina il campo sbagliato
+                if not (dati.get("title", "").strip() or dati.get("summary", "").strip()):
+                    raise moduli.ModuloNonValido("servono almeno il titolo o il riassunto della sessione")
+                args = {"risposte-json": testo}
+            else:
+                args = moduli.argomenti(t.get("inputSchema", {}), dati)
             corpo = pagine.esito(self.server.client.esegui(t["name"], args))
             stato = 200
         except moduli.ModuloNonValido as exc:

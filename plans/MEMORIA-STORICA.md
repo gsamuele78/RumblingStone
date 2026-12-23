@@ -7182,7 +7182,22 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `scripts/piano_ripresa.py` · `scripts/tests/test_piano_ripresa.py` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
 - **Solo qui:** la stima del 14/12 che `--thread` uscisse 0 su un file mancante era sbagliata: l'rc 0 veniva dalla pipe. Esce 2.
 
-### MS-0582 · 2026-12-23 · R-348, i simboli dei booklet da stampa
+### MS-0582 · 2026-12-22 · R-238, lotto 2: le schermate delle funzioni essenziali
+
+- **Data:** 2026-12-22
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-238
+- **Temi:** interfaccia locale schermate essenziali session_wizard domande stato scheda lotto
+- **Origine:** il coordinatore, lotto 2 di R-238.
+- **Testo:** `interfacce/locale/schermate.py` definisce sei schermate (`/schermata/{serata,scheda,stato,chiusura,materiali,mappa}`), ciascuna una scelta di tool del catalogo con i moduli generati dagli schemi. Poiché l'interfaccia passa solo dall'API, sono nati `scripts/leggi_stato.py` e `scripts/cerca_scheda.py` (sola lettura) e `session_wizard.py` ha `--domande` e `--risposte-json`.
+- **Decisioni:** la chiusura a domande richiede l'API con `--allow-write` e il riavvio dell'interfaccia: `session_wizard` scrive, quindi in sola lettura l'API rifiuta anche `--domande`, e la schermata lo dice. Lo schema delle domande è scritto solo per la chiusura, come prevede il nodo.
+- **Misura:** 38 test verdi in `test_interfaccia_locale.py`, 9 con `-k essenziali`; 30 verdi in `test_leggi_stato.py`, `test_cerca_scheda.py` e `test_session_wizard.py`; 14 in `test_esecutore.py`.
+- **Dopo la revisione a freddo** (`code-reviewer`, `security-auditor`): i campi lunghi della chiusura partono come lista di righe (prima ogni lettera diventava un paragrafo); `leggi_stato` trova anche i titoli `## N.`; il wizard esce 2 su `date`, `number`, `--out` o tipi non validi; il modulo di chiusura vuoto è un 400 e il bottone si disattiva durante l'invio; `players` vuoto prende quelli dell'ultima sessione; un argomento che il sistema non lancia dà una busta di rifiuto.
+- **Prova in browser:** una chiusura piena inviata da Chromium headless su un clone usa e getta (ramo `campaign-group-prova`): una sola POST, log scritto e committato nel clone, giocatori presi dall'ultima sessione, nessun errore JavaScript, repo vero intatto.
+- **Questioni aperte:** il lavoro lungo (`Prefer: respond-async`) non è ancora usato; l'usabilità delle pagine non è giudicata da una persona; senza JavaScript un secondo invio scrive una seconda sessione con un secondo commit.
+
+### MS-0584 · 2026-12-23 · R-348, i simboli dei booklet da stampa
 
 - **Data:** 2026-12-23
 - **PR:** —
@@ -7194,7 +7209,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni di Jfs:** la versione «leggera» dei simboli; il separatore «A, rombo e due punti», solo dove non segue un titolo.
 - **INFERRED:** «esito» seguito dalla croce diventa «esito di fallimento»; una sigla citata con «marcati» resta disegnata; la croce cristiana e il punto interrogativo restano come segni di mappa.
 - **Correzioni dopo il composto (Jfs):** nella colonna che ha «inerte» la spunta si toglie senza «Attivo:»; nessun fiorellino, nemmeno sul frontespizio; la prima pagina non ha piè né numero. Tetti `pie_in_prima_pagina` e `fiorellini` a zero.
-- **Rilievi del revisore a freddo:** le sigle citate si calcolano sul volume e passano ai riquadri (prima un riquadro perdeva il 🌙 citato fuori); resta la spunta o la sigla senza parole davanti a sé, sola nel neretto, o in coppia con «o», «e» o «/»; «marcati» e «segnati» valgono a parola intera. I sorgenti dei 22 booklet non cambiano. Limite: un simbolo solo a metà frase usato come nome («chi ha 🛡️ passa») si toglie ancora.
+- **Rilievi del revisore a freddo:** le sigle citate si calcolano sul volume e passano ai riquadri (prima un riquadro perdeva il 🌙 citato fuori); resta la spunta o la sigla senza parole davanti a sé, sola nel neretto, o in coppia con «o», «e» o «/»; «marcati» e «segnati» valgono a parola intera. I sorgenti dei 22 booklet non cambiano. Limite: un simbolo solo a metà frase usato come nome («chi ha 🛡️ passa») si toglie ancora; nei 22 booklet di oggi i casi sono zero (scansione del 23/12).
 - **Misura:** sui 22 manifest, main 295b8929 contro il ramo: righe di titolo con un simbolo 237 → 0, pagine 1436 → 1425, stacchi 36 col rombo e 568 con lo spazio; dopo le correzioni una pagina in meno nel booklet del DM del Drappo e nel fascicolo delle schede; con main unito, `misura_stampa --tutti --check` sotto i tetti.
 - **Questioni aperte:** la rilettura di Jfs sulle prove.
 - **Trovato nel repo:** `scripts/typst/simboli.json` · `scripts/export_booklet_typst.py` · `scripts/misura_stampa.py` · `scripts/tests/test_simboli_stampa.py`
