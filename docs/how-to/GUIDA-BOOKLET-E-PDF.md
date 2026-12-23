@@ -194,8 +194,9 @@ La stampa (HTML, Homebrewery e Typst) si ferma con `BloccoNonChiuso`, e
 | `«X» aperto a riga N e chiuso in modo ambiguo` | una marca è sola sulla riga e l'altra no: di solito è del testo accanto alla chiusura, da mandare a capo |
 | `il titolo «…» non arriva in stampa` | un titolo fuori dai blocchi è stato tagliato: cerca una marca sbagliata sopra |
 
-Il controllo non conta una marca citata fra apici inversi, ma la stampa può
-tagliarla lo stesso: in un sorgente che va in un booklet non citarla.
+I blocchi si annidano, ma non si incrociano (`«X» e «Y» si incrociano`): si
+chiude prima quello aperto per ultimo. Una marca citata in un codice in linea,
+fra apici inversi, non apre, non chiude e non taglia.
 
 ---
 

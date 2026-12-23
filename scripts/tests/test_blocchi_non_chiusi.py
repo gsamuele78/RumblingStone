@@ -50,6 +50,47 @@ class TestBlocchiNonChiusi(unittest.TestCase):
                 self.assertNotIn("nota del repo", out)
                 self.assertNotIn("altra nota", out)
 
+    def test_marca_citata_non_taglia_e_non_chiude(self):
+        md = ("<!-- apparato -->\nchiude con `<!-- /apparato -->` sulla riga\nSEGRETO DM\n"
+              "<!-- /apparato -->\nfine")
+        self.assertEqual(testo.togli_storico(md), "fine")
+        self.assertEqual(testo.difetti_blocchi(md), [])
+
+    def test_marca_citata_non_apre(self):
+        md = ("La marca `<!-- storico -->` si cita.\n\nQuesto paragrafo resta.\n\n"
+              "<!-- storico -->\nvia\n<!-- /storico -->\nFine.\n")
+        out = testo.togli_storico(md)
+        for resta in ("`<!-- storico -->` si cita.", "Questo paragrafo resta.", "Fine."):
+            self.assertIn(resta, out)
+        self.assertNotIn("via", out)
+        self.assertEqual(testo.difetti_blocchi(md), [])
+        in_linea = md.replace("<!-- storico -->\nvia\n<!-- /storico -->", "A <!-- storico -->via <!-- /storico -->B.")
+        out = testo.togli_storico(in_linea)
+        self.assertIn("Questo paragrafo resta.", out)
+        self.assertIn("A B.", out)
+        self.assertEqual(testo.difetti_blocchi(in_linea), [])
+
+    def test_marca_dentro_un_codice_in_linea_piu_lungo(self):
+        md = "Si scrive `<!-- storico: riga -->` o ``<!-- apparato --> x <!-- /apparato -->``.\n"
+        self.assertEqual(testo.togli_storico(md), md)
+
+    def test_codice_in_linea_a_capo(self):
+        md = "Vedi `git show\nX` e le parti fra `<!-- storico -->` e `<!-- apparato -->`.\n"
+        self.assertEqual(testo.difetti_blocchi(md), [])
+        # un apice spaiato non nasconde la marca sola della riga dopo
+        md = "Un apice ` spaiato\n<!-- apparato -->\nSEGRETO `x`\n<!-- /apparato -->\nfine\n"
+        self.assertNotIn("SEGRETO", testo.togli_storico(md))
+
+    def test_blocchi_incrociati(self):
+        md = ("<!-- storico -->\n<!-- apparato -->\nx\n<!-- /storico -->\n"
+              "<!-- /apparato -->\n")
+        self.assertIn(4, [n for n, d in testo.difetti_blocchi(md) if "incroci" in d])
+
+    def test_titolo_seguito_da_una_marca_con_il_punto(self):
+        for marca in ("[CANONE — DM 2026-07-31]", "(ADR-0007)"):
+            with self.subTest(marca):
+                self.assertEqual(testo.difetti_blocchi(f"## La soglia\n{marca}. Testo.\n"), [])
+
     def test_difetti_con_la_riga(self):
         for md, riga in DIFETTOSI:
             with self.subTest(md=md):

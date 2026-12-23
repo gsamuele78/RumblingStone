@@ -253,13 +253,35 @@ _PARENTESI_FILE = re.compile(
 _CITAZIONE_FONTI = re.compile(r"[ \t]*\*\(Font[ei]:[^()]*?(?:\([^()]*\)[^()]*?)*\)\*")
 
 
+# Una marca dentro un codice in linea è citata, non è una marca (R-352): prima
+# di tagliare o contare si nasconde il suo «<» con un segnaposto lungo uguale,
+# così le posizioni e le righe restano quelle del sorgente.
+# Il codice in linea può andare a capo, ma non attraversa una riga vuota, un
+# recinto o una riga che comincia con un commento: lì il paragrafo è finito.
+_CODICE_IN_LINEA = re.compile(r"(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t>]*(?:\n|<!--|```)))*?(?<!`)\1(?!`)")
+_MARCA_CITABILE = re.compile(r"<(?=!--\s*/?(?:storico|consegna|apparato)\b)")
+
+
+def _nascondi_citate(md: str) -> str:
+    return _CODICE_IN_LINEA.sub(lambda m: _MARCA_CITABILE.sub("\0", m.group()), md)
+
+
+def _mostra_citate(md: str) -> str:
+    return md.replace("\0!--", "<!--")
+
+
 def togli_blocchi_storici(md: str) -> str:
-    """Solo la prima metà: i blocchi e le righe segnati a mano, non le attribuzioni."""
+    """Solo la prima metà: i blocchi e le righe segnati a mano, non le attribuzioni.
+
+    >>> togli_blocchi_storici("Si scrive `<!-- storico -->`. <!-- storico -->v1<!-- /storico -->")
+    'Si scrive `<!-- storico -->`. '
+    """
+    md = _nascondi_citate(md)
     md = _METADATI_BESTIARIO.sub("", md)
     md = _DIRETTIVE_INDICE.sub("", md)
     md = _STORICO_RIGA.sub("", md)
     md = _STORICO_RIGHE.sub("", md)
-    return _STORICO_IN_LINEA.sub("", md)
+    return _mostra_citate(_STORICO_IN_LINEA.sub("", md))
 
 
 def togli_storico(md: str) -> str:
@@ -631,6 +653,7 @@ def _bilancia_marche(md: str) -> str:
     >>> _bilancia_marche("<!-- /apparato -->\\nResta.\\n<!-- apparato -->via<!-- /apparato -->")
     'Resta.\\n<!-- apparato -->via<!-- /apparato -->'
     """
+    md = _nascondi_citate(md)
     for nome in _MARCHE_DI_BLOCCO:
         tok = re.compile(r"<!--\s*(/?)" + nome + r"\s*-->\n?")
         aperte: list = []
@@ -642,7 +665,7 @@ def _bilancia_marche(md: str) -> str:
                 aperte.append(m)
         for m in sorted(via + aperte, key=lambda m: m.start(), reverse=True):
             md = md[:m.start()] + md[m.end():]
-    return md
+    return _mostra_citate(md)
 
 
 _PAGINA_APRE = re.compile(r"^\s*<!--\s*pagina:[^>]*-->\s*$")
@@ -813,7 +836,8 @@ def difetti_blocchi(md: str) -> "list[tuple[int, str]]":
     fuori dai blocchi che `togli_storico` non porta in stampa.
 
     Le forme buone sono due: le marche ciascuna su una riga sua, oppure
-    nessuna delle due. Una marca citata fra apici inversi non conta.
+    nessuna delle due. I blocchi si annidano ma non si incrociano. Una marca
+    citata in un codice in linea non conta.
 
     >>> difetti_blocchi("<!-- apparato -->\\nx\\n<!-- /apparato --> testo\\n")[0][0]
     3
@@ -824,9 +848,7 @@ def difetti_blocchi(md: str) -> "list[tuple[int, str]]":
     difetti: "list[tuple[int, str]]" = []
     aperti: "dict[str, re.Match]" = {}
     tolti: "list[tuple[int, int]]" = []
-    for m in _MARCA_DI_BLOCCO.finditer(md):
-        if md[max(m.start() - 1, 0):m.start()] == "`" and md[m.end():m.end() + 1] == "`":
-            continue
+    for m in _MARCA_DI_BLOCCO.finditer(_nascondi_citate(md)):
         chiude, nome = m.group(1), m.group(2)
         if not chiude:
             if nome in aperti:
@@ -835,10 +857,14 @@ def difetti_blocchi(md: str) -> "list[tuple[int, str]]":
             else:
                 aperti[nome] = m
             continue
-        apre = aperti.pop(nome, None)
-        if apre is None:
+        if nome not in aperti:
             difetti.append((riga(m.start()), f"«/{nome}» senza apertura"))
             continue
+        ultimo = next(reversed(aperti))          # il dizionario fa da pila
+        apre = aperti.pop(nome)
+        if ultimo != nome:
+            difetti.append((riga(m.start()), f"«{nome}» e «{ultimo}» si incrociano: si chiude prima "
+                                             f"il blocco aperto per ultimo"))
         tolti.append((apre.start(), m.end()))
         if _da_sola(md, apre) != _da_sola(md, m):
             difetti.append((riga(m.start()),
@@ -851,7 +877,8 @@ def difetti_blocchi(md: str) -> "list[tuple[int, str]]":
     # La controprova sul risultato: ogni titolo fuori dai blocchi arriva.
     def titolo(r: str) -> "str | None":
         t = _TITOLO_MD.match(r.lstrip(" \t>"))
-        return _normale(re.sub(r"<!--.*?-->", "", t.group(2))) if t else None
+        # senza la punteggiatura in coda: una marca sulla riga dopo lascia il suo punto al titolo
+        return _normale(re.sub(r"<!--.*?-->", "", t.group(2))).rstrip(" .,;:") if t else None
 
     arrivati: "dict[str, int]" = {}
     for r in togli_storico(md).split("\n"):
