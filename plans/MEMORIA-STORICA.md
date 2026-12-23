@@ -7219,7 +7219,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Nodo:** R-128
 - **Temi:** canali promozione stable testing scheda ok Jfs piano_ripresa
 - **Origine:** Jfs, 23/12: «la regola ci metti solo una aggiunta quando serve l'ok mandare un ok come scheda al thread master in modo che si possa accettare e renderlo stable».
-- **Testo:** `piano_ripresa.py --promozioni` dice `ASPETTA JFS` quando a un nodo diretto a stable manca solo il visto; `--schede-promozione` scrive la scheda; `Scheda-ok: data` evita di richiederla; `Ok:` vale solo se comincia con «Jfs». La regola è l'addendum del 2026-12-23 di ADR-0099.
-- **Decisioni:** una scheda per componente; sì porta a stable, no lascia in testing col motivo. La scheda la manda una sessione Claude (l'audit del lunedì), perché GitHub Actions non scrive in chat.
+- **Testo:** `piano_ripresa.py --promozioni` dice `ASPETTA JFS` quando a un nodo diretto a stable manca solo il visto; `--schede-promozione` scrive la scheda; `Scheda-ok: data` evita di richiederla; `Ok:` vale solo se è «Jfs» (con al più una nota fra parentesi) e un «no» registra il rifiuto. La regola è l'addendum del 2026-12-23 di ADR-0099.
+- **Decisioni:** una scheda per componente; sì porta a stable, no lascia in testing col motivo. La scheda la porta il coordinatore dal suo controllo già attivo (passo 5c di `CONTROLLO-PROGRAMMATO.md`), perché GitHub Actions non scrive in chat e l'audit del lunedì era troppo lento. Ogni `continue-on-error` di `ci.yml` porta canale e data, con un test.
 - **Verifica:** misura in `plans/esperimenti/promozioni-2026-12-23/MISURE.md`: 322 corse `push` di `ci.yml` su `main` dal 9 al 23/12, nessuna promozione fatta.
 - **Questioni aperte:** nessun controllo verifica che la scheda sia partita; le corse contate dallo script sono quelle di `piano.yml`; i passi di `ci.yml` senza nodo `stable` non sono visti finché R-128 non è completo; falsi allarmi e +5% di tempo si leggono dai log a mano.

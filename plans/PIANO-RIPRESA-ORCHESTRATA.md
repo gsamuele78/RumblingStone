@@ -1640,7 +1640,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] ogni `Image.open` di `scripts/` e `converters/` dichiara i formati che il repo usa (PNG, JPEG, WEBP; GIF solo nei due convertitori di pagine di terzi) e il TIFF non si apre · `python3 -m pytest -q scripts/tests/test_formati_immagini.py`
     - [x] un avviso di pip-audit escluso porta motivo, prova e data di rientro accanto a `--ignore-vuln` (caso GHSA-rr9w-vmjp-9cg9, rientro entro il 2027-01-22) · `grep -c "GHSA-rr9w-vmjp-9cg9" .github/workflows/ci.yml .github/workflows/dipendenze.yml`
-    - [ ] ogni passo con `continue-on-error` in `ci.yml` porta `# canale: testing dal AAAA-MM-GG` · `test "$(grep -c 'continue-on-error: true' .github/workflows/ci.yml)" = "$(grep -c '# canale: testing' .github/workflows/ci.yml)"`
+    - [x] ogni passo o job con `continue-on-error` in `ci.yml` porta `# canale: … dal AAAA-MM-GG` (unstable per lo stato di scena, testing per gli altri) · `python3 -m pytest -q scripts/tests/test_canali.py -k non_bloccante`
     - [x] un nodo a cui manca solo il visto di Jfs risulta `ASPETTA JFS`, `--schede-promozione` ne scrive la scheda e `Scheda-ok:` evita il secondo invio (ADR-0099, addendum 2026-12-23) · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k "promozi or aspetta_jfs or scheda or ok_deve"`
 
 - [ ] **R-129** Ogni passo CI e ogni test nuovo entra in unstable, sale a testing e poi a stable
