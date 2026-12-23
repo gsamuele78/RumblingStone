@@ -31,8 +31,8 @@ Il registro è un **DAG a due livelli** (ADR-0161, regola 8). Ogni punto ha
 `Dip:` sono gli archi fra punti: possono attraversare i rami, mai chiudersi in
 un ciclo. Un punto `x` vale solo con `Visto: #PR o SHA · data · chi` (la prova).
 Lo stato di una ondata si calcola dai figli; non si scrive. Un thread entra nel
-piano col campo `Thread:` di un punto: `--thread FILE.json` (elenco dei titoli
-dei thread) rifiuta i thread non agganciati; `--thread-fonti FILE.json` (con `--check`: uscita della
+piano col campo `Thread:` di un punto: `--thread FILE` (il `thread.tsv` di R-140,
+o un elenco JSON dei titoli) rifiuta i thread non agganciati; `--thread-fonti FILE.json` (con `--check`: uscita della
 sveglia o {titolo: fonte}) conta come agganciato un thread col nodo nel corpo di una PR aperta o nella coda.
 
     python3 scripts/piano_ripresa.py --mermaid      # il grafo, da incollare nella documentazione
@@ -109,8 +109,8 @@ Il seguito di R-139 (tre pezzi; solo l'hook, e solo in modalità «soglia», scr
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
-`--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile
-o che non sia una lista di stringhe esce 2.
+`--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile,
+un TSV senza righe di dati o un JSON che non sia una lista di stringhe esce 2.
 
 Exit: 0 registro integro (anche con punti aperti: è una misura) · 1 registro
 rotto sotto `--check` · 2 errore d'uso (file mancante, o `--colloca-modo completo` senza librerie e modelli). Stdlib;
@@ -336,6 +336,30 @@ def thread_non_agganciati(titoli: list[str], punti: list[dict], fonti: dict[str,
     agganciati = " ".join(p["campi"].get("Thread", "") + " " + p["titolo"] for p in punti).lower()
     dichiarati = {k.lower() for k, v in (fonti or {}).items() if v}
     return [t for t in titoli if t.lower() not in agganciati and t.lower() not in dichiarati]
+
+
+STATI_THREAD_CHIUSI = {"done", "resolved", "risolto", "chiuso"}
+
+
+def leggi_thread(testo, nome=""):
+    """I titoli dei thread aperti: da un `.tsv` (titolo, stato, ultimo movimento), altrimenti da un elenco JSON.
+
+    Nel TSV l'intestazione è facoltativa e le righe con uno stato chiuso si
+    scartano, perché R-140 chiede un nodo per ogni thread *aperto*. Un TSV senza
+    righe di dati, o con una riga senza stato, alza ValueError: un export
+    troncato non deve sembrare «nessun thread senza nodo».
+    """
+    if not str(nome).endswith(".tsv"):
+        return json.loads(testo)
+    righe = [[c.strip() for c in r.split("\t")] for r in testo.removeprefix("\ufeff").splitlines() if r.strip()]
+    if righe and [c.lower() for c in righe[0][:2]] == ["titolo", "stato"]:
+        righe = righe[1:]
+    if not righe:
+        raise ValueError("il TSV non ha righe di dati")
+    for r in righe:
+        if len(r) < 2 or not r[0] or not r[1]:
+            raise ValueError(f"riga TSV senza titolo o stato: {' '.join(r)[:80]!r}")
+    return [r[0] for r in righe if r[1].lower() not in STATI_THREAD_CHIUSI]
 
 
 def fonti_thread(dati) -> dict[str, str] | None:
@@ -2491,7 +2515,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rientro", action="store_true", help="elenca le deviazioni e come riportarle nel piano")
     ap.add_argument("--limite", type=int, default=LIMITE, metavar="N",
                     help=f"righe per elenco di --ordine e per tipo di deviazione di --rientro (default {LIMITE}, 0 = tutte)")
-    ap.add_argument("--thread", default=None, help="JSON con i titoli dei thread aperti")
+    ap.add_argument("--thread", default=None, help="thread.tsv del piano (titolo, stato, ultimo movimento; le righe chiuse si scartano) o JSON con i titoli dei thread aperti")
     ap.add_argument("--colloca", default=None, metavar="TESTO",
                     help="dove entra una richiesta nuova: ondata, tipo, fiducia (modo base o completo, soglia misurata; R-139). Esce 0 sopra la soglia, 3 sotto")
     ap.add_argument("--colloca-card", action="store_true",
@@ -2553,12 +2577,12 @@ def main(argv: list[str] | None = None) -> int:
     titoli = None
     if a.thread:
         try:
-            titoli = json.loads(Path(a.thread).read_text(encoding="utf-8"))
+            titoli = leggi_thread(Path(a.thread).read_text(encoding="utf-8"), a.thread)
         except (OSError, ValueError) as e:
             print(f"piano_ripresa: --thread illeggibile: {e}", file=sys.stderr)
             return 2
         if not isinstance(titoli, list) or not all(isinstance(t, str) for t in titoli):
-            print("piano_ripresa: --thread vuole un elenco JSON di titoli (stringhe)", file=sys.stderr)
+            print("piano_ripresa: --thread vuole un elenco JSON di titoli (stringhe) o il thread.tsv del piano", file=sys.stderr)
             return 2
         fonti = None
         if a.thread_fonti:
