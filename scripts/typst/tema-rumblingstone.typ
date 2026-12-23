@@ -49,6 +49,8 @@
 // Apertura di capitolo: il medaglione + il titolo, su tutta la larghezza delle
 // due colonne. È il segno che dice al lettore dov'è prima che legga il titolo.
 #let capitolo-aperto(titolo, fregio) = {
+  // nel titolo di capitolo c'è già il medaglione: niente busta accanto
+  show regex("\u{2709}\u{FE0F}? ?"): none
   // Un capitolo si apre su una pagina sua. Il titolo è un float in cima alla
   // pagina: se il capitolo di prima finiva a metà pagina, il titolo nuovo
   // saliva SOPRA la coda di quello (volume del −1000, 2026-09-25: le note del
@@ -488,7 +490,7 @@
   // il numero del capitolo è già in testa alla linguetta, e il § è un numero
   // da redazione: nella bandella resta il nome (Jfs 22/12)
   if modo in _PIEDE {
-    testo = testo.replace(_fregio-romano, "").replace(regex("^§\s*[0-9]+[a-z]?(-[a-z]+)?\s*[—–·.\-]*\s*"), "")
+    testo = testo.replace(_fregio-romano, "").replace(regex("^§\s*[0-9]+[a-z]?(-[a-z]+)?\s*[—–·.\-]*\s*"), "").replace(regex("\u{2709}\u{FE0F}? ?"), "")
   }
   let badge = if modo in _PIEDE { none } else {
     box(fill: d.colore, radius: 7pt, inset: (x: 5pt, y: 2.5pt))[
@@ -1512,6 +1514,19 @@
   // Simboli disegnati al posto delle emoji (R-348). Se ne aggiunge uno per riga.
   show regex("\u{26A0}\u{FE0F}?"): _simbolo("stemmi/simbolo-avviso.svg", "Avviso")
   show regex("\u{2709}\u{FE0F}?"): _simbolo("stemmi/simbolo-handout.svg", "Handout")
+  show regex("\u{2705}\u{FE0F}?"): _simbolo("stemmi/simbolo-si.svg", "Sì")
+  show regex("\u{274C}\u{FE0F}?"): _simbolo("stemmi/simbolo-no.svg", "No")
+  show regex("\u{1F7E2}\u{FE0F}?"): _simbolo("stemmi/simbolo-esito-buono.svg", "Esito favorevole")
+  show regex("\u{1F7E1}\u{FE0F}?"): _simbolo("stemmi/simbolo-esito-dubbio.svg", "Esito incerto")
+  show regex("\u{1F534}\u{FE0F}?"): _simbolo("stemmi/simbolo-esito-grave.svg", "Esito grave")
+  show regex("\u{1F6E1}\u{FE0F}?"): _simbolo("stemmi/simbolo-thorik.svg", "Thorik")
+  show regex("\u{2692}\u{FE0F}?"): _simbolo("stemmi/simbolo-tordek.svg", "Tordek")
+  show regex("\u{1F52E}\u{FE0F}?"): _simbolo("stemmi/simbolo-artemis.svg", "Artemis")
+  show regex("\u{1F319}\u{FE0F}?"): _simbolo("stemmi/simbolo-hella.svg", "Hella")
+  show regex("\u{1F43E}\u{FE0F}?"): _simbolo("stemmi/simbolo-creatura.svg", "Pathfinder")
+  show regex("\u{23F3}\u{FE0F}?"): _simbolo("stemmi/simbolo-tempo.svg", "Tempo")
+  // decorative: non si stampano; ⭐ e 🌱 restano, stanno nelle legende di mappa
+  show regex("(\u{2728}|\u{1F31F}|\u{1F4A5}|\u{1F39A}|\u{1F9ED}|\u{1F3AD}|\u{1F9E0}|\u{2696}|\u{2708}|\u{1F50E}|\u{1F504}|\u{1F517}|\u{1F3B2}|\u{1F4D7}|\u{1F6AB}|\u{1F3AC}|\u{1F3AF}|\u{1F4CD}|\u{1F4D6}|\u{2699})\u{FE0F}? ?"): none
   // Un percorso in `codice` è una parola sola: senza punti di rottura esce
   // dalla colonna e si stampa sopra quella accanto (il volume del −1000 e la
   // sessione di Terros, 2026-09-25). Si spezza dopo / _ . - e fra una
