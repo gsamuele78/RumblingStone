@@ -429,6 +429,21 @@ def _penalita_di_prova(testo: str, regole: dict, sistema: str) -> "tuple[int, st
     return trovate[0] if len(trovate) == 1 else (0, "")
 
 
+def _blocchi_dei_dati(p: Path, intero: str) -> "list[dict] | None":
+    """Le schede di un file che si giudicano una per una, o None se il file è una scheda sola.
+
+    Un master con più recinti ```statblocco``` si taglia coi suoi recinti (come sempre); un file
+    senza recinti con più schede (le pregenerate di PF1e, un titolo di scheda per PG) si taglia coi
+    blocchi di `_blocchi_dei_fatti`. Un file con un recinto solo resta intero, come prima."""
+    import conformita_statblocchi as C
+    with contextlib.redirect_stderr(io.StringIO()):
+        recinti = list(C._recinti_del_master(intero))
+    blocchi = _blocchi_dei_fatti(intero.split("\n"), VT.sistema_di(p, intero))
+    if len(recinti) > 1 or (not recinti and len(blocchi) > 1):
+        return blocchi
+    return None
+
+
 def _scheda_per_scheda(p: Path, giudica) -> "tuple[list[dict], list[dict]]":
     """Applica `giudica(p, testo, riga0, dal_nome)` al file, o a ognuna delle sue schede.
 
@@ -438,15 +453,13 @@ def _scheda_per_scheda(p: Path, giudica) -> "tuple[list[dict], list[dict]]":
     che precedono il pezzo nel file; `dal_nome` le parole del nome del file che
     aiutano a riconoscere la razza (vuote in un master, dove il nome del file
     non dice di chi è la scheda)."""
-    import conformita_statblocchi as C
     intero = p.read_text(encoding="utf-8", errors="replace")
-    with contextlib.redirect_stderr(io.StringIO()):
-        recinti = list(C._recinti_del_master(intero))
-    if len(recinti) <= 1:
-        return giudica(p, intero, 0, p.stem.replace("-", " "))
     righe = intero.split("\n")
+    blocchi = _blocchi_dei_dati(p, intero)
+    if blocchi is None:
+        return giudica(p, intero, 0, p.stem.replace("-", " "))
     viol, nv = [], []
-    for b in _blocchi_dei_fatti(righe, VT.sistema_di(p, intero)):
+    for b in blocchi:
         v, n = giudica(p, "\n".join(righe[b["inizio"] - 1:b["fine"]]), b["inizio"] - 1, "")
         viol += [dict(x, scheda=b["titolo"]) for x in v]
         nv += [dict(x, scheda=b["titolo"]) for x in n]
@@ -2132,6 +2145,9 @@ def blocco_di(blocchi: "list[dict]", riga: int) -> "int | None":
 
 _RECINTO_SB = re.compile(r"^```statblocco\s*$")
 _INTESTAZIONE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
+_TITOLO_DI_SCHEDA = re.compile(r"^#{1,2}\s")
+#: la scheda dei fatti di un PG (`PG/schede/*.md`, generata da render_pg.py): una scheda, senza blocchi
+_SCHEDA_DEI_FATTI = re.compile(r"^#\s+.+?\s+—\s+scheda dei fatti\s*$", re.M)
 
 
 def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
@@ -2170,14 +2186,15 @@ def _blocchi_dei_fatti(righe: "list[str]", sistema: str) -> "list[dict]":
     inizi = []
     for k, i in enumerate(partenze):
         prima = partenze[k - 1] if k else -1
-        t = next((j for j in range(i, prima, -1) if _INTESTAZIONE.match(righe[j])), None)
+        # il titolo della scheda è il «##» sopra il blocco, non il «###» «Statistiche» che gli sta sotto
+        sopra = [j for j in range(i, prima, -1) if _INTESTAZIONE.match(righe[j])]
+        t = next((j for j in sopra if _TITOLO_DI_SCHEDA.match(righe[j])), sopra[0] if sopra else None)
         # con una scheda sola il blocco è il file; con più schede parte dal suo titolo
         inizi.append(0 if len(partenze) == 1 else (t if t is not None else i))
     fuori = []
     for k, i in enumerate(inizi):
         fine = (inizi[k + 1] if k + 1 < len(inizi) else len(righe)) - 1
-        t = next((m.group(1) for j in range(partenze[k], i - 1, -1) if (m := _INTESTAZIONE.match(righe[j]))),
-                 fuori[-1]["titolo"] if fuori else "")
+        t = next((m.group(1) for m in [_INTESTAZIONE.match(righe[i])] if m), fuori[-1]["titolo"] if fuori else "")
         n, riga = next(((j + 1, m.group(1)) for j in range(i, fine + 1)
                         if not righe[j].lstrip().startswith(">") and (m := VT.RIGA.match(righe[j]))), (None, ""))
         fuori.append({"titolo": re.sub(r"[*#`]", "", t).strip() if k >= len(fuori) else t, "inizio": i + 1, "fine": fine + 1,
@@ -3459,6 +3476,81 @@ def dal_libro(voci: "list[dict]") -> "tuple[list[dict], list[dict]]":
     return restano, chiuse
 
 
+_CA_PREGEN = re.compile(r"\*\*CA\*\*\s*(\d+),\s*contatto\s*(\d+),\s*colto alla sprovvista\s*(\d+)"
+                        r"(?:\s*\*?\(([^)]*)\))?")
+_DES_PREGEN = re.compile(r"\*\*Des\*\*\s*\d+\s*\(([+-]\d+)\)")
+_INIZ_PREGEN = re.compile(r"\*\*Iniziativa\*\*\s*([+-]\d+)")
+_VOCE_CA_PREGEN = re.compile(r"([+-]\d+)\s+([\w ]+?)\s*(?=,|$)")
+#: i bonus che la CA elenca (dove entrano): la CA intera, il contatto (senza armatura, scudo, naturale),
+#: la sprovvista (senza Destrezza e schivata). PF1e, Core Rulebook, «Classe Armatura».
+_CA_ENTRA = {"armatura": {"ca", "sprovvista"}, "scudo": {"ca", "sprovvista"}, "naturale": {"ca", "sprovvista"},
+             "Des": {"ca", "contatto"}, "deviazione": {"ca", "contatto", "sprovvista"},
+             "schivata": {"ca", "contatto"}}
+
+
+def pregen_pf1e(p: Path) -> "tuple[list[dict], list[dict]]":
+    """(violazioni, non verificabili) della CA e dell'iniziativa delle schede senza recinti (R-324).
+
+    Le pregenerate scrivono «**CA** 18, contatto 11, colto alla sprovvista 17 (+5 armatura, +2 scudo, +1 Des)»
+    e «**Iniziativa** +5» accanto alle caratteristiche. La CA è 10 più le voci elencate, più la Destrezza se la
+    lista non la nomina; il contatto è 10 più Destrezza, deviazione e schivata; la sprovvista è 10 più armatura,
+    scudo, naturale e deviazione (senza Destrezza). L'iniziativa è la Destrezza, più 4 con Iniziativa Migliorata
+    (PRD, «Iniziativa»). Una voce che la regola non conosce non si giudica."""
+    testo = p.read_text(encoding="utf-8", errors="replace")
+    # il formato è quello delle pregenerate: un file con recinti ```statblocco``` lo giudica il cancello dei moduli
+    if "**CA**" not in testo or re.search(r"^```statblocco\s*$", testo, re.M):
+        return [], []
+    sis = VT.sistema_di(p, testo)
+    fonte = "prd" if sis == "pf1e" else "srd"
+    righe = testo.split("\n")
+    viol, nv = [], []
+    for b in _blocchi_dei_fatti(righe, sis):
+        blocco = "\n".join(righe[b["inizio"] - 1:b["fine"]])
+        base = {"file": VT_rel(p), "verifica": "difese", "fonte": fonte, "scheda": b["titolo"]}
+        des = _DES_PREGEN.search(blocco)
+        if not des:
+            continue
+        mod = int(des.group(1))
+        m = _CA_PREGEN.search(blocco)
+        if m:
+            voci = [(int(x.group(1)), x.group(2).strip()) for x in _VOCE_CA_PREGEN.finditer(m.group(4) or "")]
+            ignote = sorted({n for _, n in voci if n not in _CA_ENTRA})
+            riga = b["inizio"] + blocco[:m.start()].count("\n")
+            if ignote:
+                nv.append(dict(base, riga=riga, regola="numero.CA",
+                               testo=f"voci di CA che la regola non legge: {', '.join(ignote)}"))
+            else:
+                nomina_des = any(n == "Des" for _, n in voci)
+                attese = {
+                    "CA": 10 + sum(v for v, _ in voci) + (0 if nomina_des else mod),
+                    "contatto": 10 + mod + sum(v for v, n in voci if "contatto" in _CA_ENTRA[n] and n != "Des"),
+                    "sprovvista": 10 + sum(v for v, n in voci if "sprovvista" in _CA_ENTRA[n]),
+                }
+                scritte = {"CA": int(m.group(1)), "contatto": int(m.group(2)), "sprovvista": int(m.group(3))}
+                for campo, atteso in attese.items():
+                    if scritte[campo] != atteso:
+                        viol.append(dict(base, riga=riga, regola=f"numero.{campo}", atteso=atteso,
+                                         ha=scritte[campo], testo=f"{campo} {scritte[campo]}, la regola dà {atteso}"))
+        it = _INIZ_PREGEN.search(blocco)
+        if it:
+            atteso = mod + (4 if re.search(r"Iniziativa\s+Migliorata", blocco) else 0)
+            if int(it.group(1)) != atteso:
+                riga = b["inizio"] + blocco[:it.start()].count("\n")
+                viol.append(dict(base, riga=riga, regola="numero.iniziativa", atteso=atteso,
+                                 ha=int(it.group(1)), testo=f"iniziativa {it.group(1)}, la regola dà {atteso:+d}"))
+    return viol, nv
+
+
+def _schede_lette(p: Path, letta: bool) -> int:
+    """Quante schede conta il file: una per blocco se è giudicato a blocchi, una per la scheda dei fatti di PG."""
+    if _SCHEDA_DEI_FATTI.search(p.read_text(encoding="utf-8", errors="replace")):
+        return 1
+    if not letta:
+        return 0
+    blocchi = _blocchi_dei_dati(p, p.read_text(encoding="utf-8", errors="replace"))
+    return len(blocchi) if blocchi else 1
+
+
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -3524,8 +3616,12 @@ def main(argv: "list[str] | None" = None) -> int:
         rv, rn = ricchezza(p)
         sv, sn = psionici(p)
         wv, wn = invocazioni(p)
-        lette += bool(tv or tn or ti or nvv or nn or av or an or iv or inn or cv or cn or dv or dn or mv or mn
-                      or pv or pn or L.leggi(p))
+        kv, kn = pregen_pf1e(p)
+        viol += kv
+        nv += kn
+        letta = bool(tv or tn or ti or nvv or nn or av or an or iv or inn or cv or cn or dv or dn or mv or mn
+                     or pv or pn or L.leggi(p))
+        lette += _schede_lette(p, letta)
         viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv + wv
         restano, chiuse = dal_libro(tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn)
         dal_libro_chiuse += chiuse

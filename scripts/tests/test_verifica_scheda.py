@@ -335,5 +335,43 @@ class ClasseDiPrestigioEOggetto(unittest.TestCase):
 
 
 
+PREGEN = ROOT / "10-stand-alone" / "Il-Drappo-di-Tarsilia" / "PREGEN-SEI-SCHEDE-PF1E.md"
+PG_SCHEDE = ROOT / "PG" / "schede"
+
+
+class PregenPF1e(unittest.TestCase):
+    """Le sei pregenerate PF1e (R-324): sei schede, non una; un numero sbagliato si vede (ADR-0126)."""
+
+    def _esegui(self, *argv):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = V.main([*argv, "--json"])
+        return rc, json.loads(buf.getvalue())
+
+    def test_pregen_pf1e_sei_schede(self):
+        rc, d = self._esegui(str(PREGEN))
+        self.assertEqual(d["schede"], 6)
+        # la sola violazione vera sta nella scheda di Tesio (iniziativa): va dichiarata, non corretta qui
+        self.assertEqual([(x["scheda"][:1], x["regola"]) for x in d["violazioni"]], [("4", "numero.iniziativa")])
+
+    def test_pregen_pf1e_sbagliata_bocciata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / PREGEN.name
+            testo = PREGEN.read_text(encoding="utf-8")
+            # la CA della prima scheda (Vanna Corsari) è 10+5+2+1 = 18: la si gonfia a 19
+            self.assertIn("**CA** 18, contatto 11", testo)
+            p.write_text(testo.replace("**CA** 18, contatto 11", "**CA** 19, contatto 11", 1), encoding="utf-8")
+            rc, d = self._esegui(str(p), "--check")
+        self.assertEqual(rc, 1)
+        v = [x for x in d["violazioni"] if x["regola"] == "numero.CA"]
+        self.assertEqual([(x["ha"], x["atteso"]) for x in v], [(19, 18)], d["violazioni"])
+        self.assertIn("VANNA", str(v[0].get("scheda", "")).upper())
+
+    def test_pg_schede_una_per_pg(self):
+        rc, d = self._esegui(str(PG_SCHEDE))
+        self.assertEqual(d["schede"], 4)
+        self.assertEqual(d["violazioni"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
