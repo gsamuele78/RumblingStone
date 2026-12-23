@@ -899,14 +899,13 @@
 // Lasciato nel flusso, un float in cima alla pagina ci finisce sopra: viaggia
 // con la tabella, al posto della riga di `sezione` (R-348).
 #let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, ..celle) = {
-  // Celle a bandiera: in una colonna stretta la giustificazione apriva buchi
-  // fra le parole (R-348). La sillabazione resta, sennò una parola lunga esce
-  // dalla cella, e l'a capo resta quello ottimizzato, sennò le tabelle si
-  // allungano.
-  let griglia = {
-    set par(justify: false, linebreaks: "optimized")
-    set text(hyphenate: true)
-    table(
+  // `misurata` è la griglia tutta giustificata: decide se la tabella scavalca.
+  // `griglia` è quella che si stampa, con la prima colonna (i nomi, in celle
+  // strette) a bandiera, perché la giustificazione ci apriva buchi (R-348).
+  // Tutte le celle a bandiera allungavano le tabelle e le facevano salire a
+  // tutta pagina (da 1430 a 1445 pagine sui 22 booklet). La sillabazione resta,
+  // sennò una parola lunga esce dalla cella.
+  let misurata = table(
     columns: n,
     stroke: none,
     inset: (x: 6pt, y: 4.5pt),
@@ -916,7 +915,11 @@
     // colonna e la ripete se la tabella continua (R-345)
     table.header(repeat: true, ..celle.pos().slice(0, n)),
     ..celle.pos().slice(n),
-    )
+  )
+  let griglia = {
+    show table.cell.where(x: 0): set par(justify: false, linebreaks: "optimized")
+    show table.cell.where(x: 0): set text(hyphenate: true)
+    misurata
   }
   let corpo = {
     titolo
@@ -969,8 +972,8 @@
     context {
       // una pagina a una colonna (A5, appendici A4) non ha niente da scavalcare
       if page.columns < 2 { return corpo }
-      let alta = measure(griglia, width: TABELLA-PAGINA).height
-      let stretta = measure(griglia, width: TABELLA-COLONNA).height
+      let alta = measure(misurata, width: TABELLA-PAGINA).height
+      let stretta = measure(misurata, width: TABELLA-COLONNA).height
       if n >= 4 { if troppo-alta() { su-pagina } else { scavalca } }
       else if alta > TABELLA-FLOAT-MAX { corpo }
       else if stretta > TABELLA-INTERA-IN-COLONNA { scavalca }

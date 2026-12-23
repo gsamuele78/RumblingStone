@@ -60,8 +60,10 @@ riquadro o l'etichetta.
    La sigla resta se il capitolo la richiama fuori dalla sua cella, o se un
    altro capitolo la nomina con la parola intera («la sinergia S1»). Le chiavi
    d'area delle mappe non sono in elenco.
-10. **Le celle delle tabelle vanno a bandiera**, con la sillabazione accesa: in
-    una cella stretta la giustificazione apriva buchi fra le parole.
+10. **La prima colonna delle tabelle va a bandiera**, con la sillabazione
+    accesa: nella cella stretta dei nomi la giustificazione apriva buchi fra le
+    parole. Se la tabella scavalca le colonne lo decide ancora la tabella tutta
+    giustificata, così l'impaginazione non cambia.
 
 I master non cambiano: la regola sta in `export_booklet_typst.py` e nel tema.
 
@@ -84,9 +86,16 @@ elenco solo «Sinergia», e un'altra colonna si aggiunge dopo una scelta.
 Se un giorno una sigla di colonna viene richiamata, la regola la lascia dov'è.
 La sostituzione del richiamo col nome e la pagina (ADR-0198) non è automatica.
 
-Le celle a bandiera costano pagine: sui 22 booklet si passa da 1430 a 1445,
-in sette volumi (il volume d'arco di ARC-07 ne prende 6, Terros 1). I tetti di
-`misura_stampa` restano quelli.
+La bandiera su tutte le celle è stata provata e scartata: sui 22 booklet le
+pagine passavano da 1430 a 1445, e la tabella delle sinergie saliva a tutta
+pagina sopra il suo titolo.
+
+| Prova sui 22 booklet (base 1430 pagine) | Pagine | Che cosa resta |
+|---|---:|---|
+| tutte le celle a bandiera | 1445 | sette volumi più lunghi |
+| tutte a bandiera, soglia misurata sulla tabella giustificata | 1441 | quattro volumi più lunghi |
+| **prima colonna a bandiera, soglia giustificata** (scelta) | 1430 | gli spazi delle altre colonne |
+| limiti di giustificazione di Typst su tutte le celle | 1429 | attenua i buchi e non li vieta |
 
 ## Alternative
 

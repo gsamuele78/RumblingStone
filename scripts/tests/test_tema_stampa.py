@@ -144,10 +144,10 @@ class TestStandardDiRepo(unittest.TestCase):
 
 
 @unittest.skipIf(pymupdf is None or not typst_motore.disponibile(), "PyMuPDF o typst assenti")
-class TestCelleNonGiustificate(unittest.TestCase):
-    """R-348: in una cella stretta la giustificazione apriva buchi fra le parole."""
+class TestPrimaColonnaABandiera(unittest.TestCase):
+    """R-348: nella prima colonna, stretta, la giustificazione apriva buchi fra le parole."""
 
-    def test_gli_spazi_di_una_cella_sono_tutti_uguali(self):
+    def test_gli_spazi_della_prima_colonna_sono_tutti_uguali(self):
         cella = ("S3 Colpo dell'Alba Oscura, Aegis Fang e Anello, una volta al giorno, "
                  "con molte parole lunghissime che vanno a capo nella cella stretta")
         with tempfile.TemporaryDirectory(dir=ROOT) as d:
