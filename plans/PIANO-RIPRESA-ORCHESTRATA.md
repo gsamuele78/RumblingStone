@@ -2433,8 +2433,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] nessun booklet supera i tetti di stampa · `python3 scripts/misura_stampa.py --tutti --check`
     - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
 
-- [ ] **R-353** Le regole 3.5 sulle scale stanno nel riferimento di combattimento della skill SRD
-  - Padre: D · Resp: `regolista`, poi `autore-documenti` · Dip: — · Dal: 2026-12-23 · Fonte: SRD 3.5, d20srd.org/srd/dungeons.htm, «Stairs» · Budget: 5 · Milestone: continuo
+- [x] **R-353** Le regole 3.5 sulle scale stanno nel riferimento di combattimento della skill SRD
+  - Padre: D · Resp: `regolista`, poi `autore-documenti` · Dip: — · Dal: 2026-12-23 · Fonte: SRD 3.5, d20srd.org/srd/dungeons.htm, «Stairs» · Budget: 5 · Milestone: continuo · Visto: #1065 · ea856259 · 2026-12-23 · azione piano
   - Chiusura: `skills/dnd-35-srd/references/combat.md` ha la sezione «Stairs» (scale dolci, ripide e a chiocciola) con la fonte.
   - Misura: intestazioni «### Stairs» nel file, da 0 su f164df0bd a 1: `grep -c "^### Stairs" skills/dnd-35-srd/references/combat.md`. Il testo è stato confrontato con la pagina SRD il 2026-12-23.
   - Limiti: la tabella «Movement and Terrain» dello stesso file non cita fonti. Le righe «Steep slope/rubble» (2 quadretti) e «Dense undergrowth» (4 quadretti) non sono nella pagina Dungeons; stanno in d20srd.org/srd/wilderness.htm con condizioni che la tabella non dice (il pendio ripido costa solo in salita, per le macerie vale «dense rubble», il sottobosco da 4 l'SRD lo chiama «heavy»). Non corrette in questo nodo. `scripts/fase1.py` esce con `NotImplementedError` se riceve un percorso assoluto: annotato, non corretto.
