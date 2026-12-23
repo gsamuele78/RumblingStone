@@ -2314,10 +2314,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-292 · Canale: unstable · Resp: `integratore-dm` con `regolista`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §3 (il file `PREGEN-SEI-SCHEDE-PF1E.md` ha sei PG e `verifica_scheda` ne conta una); richiesta di Jfs (via coordinatore, 22/12) · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
   - Chiusura: le sei pregenerate di PF1e (352 righe in `10-stand-alone/Il-Drappo-di-Tarsilia/PREGEN-SEI-SCHEDE-PF1E.md`) sono lette come sei schede dai due controlli, con le stesse regole delle altre schede PF1e, e i quattro PG del 3.5 restano coerenti. Una violazione vera trovata sulle sei pregenerate si dichiara e non si corregge qui: i numeri di una scheda di gioco sono canone e passano da una card. I PG di 5e e PF2e non esistono e restano fuori.
   - Misura: `python3 scripts/verifica_scheda.py 10-stand-alone/Il-Drappo-di-Tarsilia/PREGEN-SEI-SCHEDE-PF1E.md`. Prima (22/12): «1 schede, 0 violazioni, 3 voci non verificabili». Dopo: 6 schede, con le violazioni e le voci non verificabili dichiarate una per una. `python3 scripts/validate_pg.py`: 4 schede coerenti, che deve restare.
+  - Esito (23/12): pregenerate da 1 scheda a 6 (MS-0588). La violazione trovata, iniziativa di Tesio Marca +2 contro +6, è stata corretta nello stesso ramo per la regola del DM di ADR-0118, in deroga alla Chiusura che la lasciava a una card; 0 violazioni, 3 voci non verificabili.
   - Criteri:
-    - [ ] `verifica_scheda` conta sei schede nel file delle pregenerate · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k pregen_pf1e`
-    - [ ] il caso che non deve passare: una pregenerata con un numero sbagliato è bocciata · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k pregen_pf1e_sbagliata`
-    - [ ] `validate_pg` legge le sei pregenerate senza cambiare l'esito sui quattro PG del 3.5 · `python3 scripts/validate_pg.py`
+    - [x] `verifica_scheda` conta sei schede nel file delle pregenerate · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k pregen_pf1e`
+    - [x] il caso che non deve passare: una pregenerata con un numero sbagliato è bocciata · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k pregen_pf1e_sbagliata`
+    - [x] `validate_pg` legge le sei pregenerate senza cambiare l'esito sui quattro PG del 3.5 · `python3 scripts/validate_pg.py`
 
 - [ ] **R-325** Le regole in prosa di PF1e (combattimento, magia, esplorazione) come nomi e numeri, a pari del lotto 20 del 3.5
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `autore-documenti` · Dip: R-292 · Dal: 2026-12-22 · Fonte: audit `AUDIT-PG-DM-TUTTI-I-SISTEMI.md` §2 (regole in prosa: 3.5 ha 13 voci, PF1e nessuna) e §4; lotto 20 di R-292 · Budget: 40 · Thread: Verificare la copertura delle regole 3.5 e PF1e · Milestone: v1.6.0
