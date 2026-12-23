@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 195,
+  "tool_count": 197,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -3378,6 +3378,156 @@
       ]
     },
     {
+      "id": "cerca_scheda",
+      "path": "scripts/cerca_scheda.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/cerca_scheda.py",
+      "summary": "Cerca le schede di Bestiario/{mostri,png,villain} per parole nel nome (senza accenti né maiuscole) o ne stampa una, solo se sta dentro Bestiario/. Sola lettura (R-238).",
+      "use_case": "«Dov'è la scheda di quel PNG, e cosa c'è scritto?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--cerca",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Parole che il nome della scheda deve contenere, tutte."
+        },
+        {
+          "name": "--file",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Percorso della scheda da stampare, dentro Bestiario/."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "Bestiario/",
+          "kind": "directory",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok (anche senza esiti)",
+        "1": "scheda inesistente",
+        "2": "errore d'uso o percorso fuori da Bestiario/"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Legge file del repo, ordine stabile."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/cerca_scheda.py --cerca kul",
+      "tests": [
+        "scripts/tests/test_cerca_scheda.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "leggi_stato",
+      "path": "scripts/leggi_stato.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/leggi_stato.py",
+      "summary": "Stampa una sezione di campaign/state.md (default §0, il cruscotto) o l'elenco dei titoli. Sola lettura (R-238).",
+      "use_case": "«Com'è messa la campagna adesso, senza aprire tutto state.md?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--sezione",
+          "type": "int",
+          "required": false,
+          "default": 0,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Numero della sezione (§N)."
+        },
+        {
+          "name": "--elenco",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Stampa i titoli delle sezioni."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "campaign/state.md",
+          "kind": "markdown",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "sezione o file inesistente",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Legge file del repo, ordine stabile."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/leggi_stato.py --elenco",
+      "tests": [
+        "scripts/tests/test_leggi_stato.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
       "id": "next_session",
       "path": "scripts/next_session.py",
       "category": "C-post-session-canon",
@@ -3631,6 +3781,24 @@
       ],
       "args": [
         {
+          "name": "--domande",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Stampa in JSON le domande di fine sessione (chiave, titolo, tipo); non chiede il ramo di gruppo e non scrive."
+        },
+        {
+          "name": "--risposte-json",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Le risposte come JSON inline (oggetto), in alternativa a --answers."
+        },
+        {
           "name": "--answers",
           "type": "path",
           "required": false,
@@ -3691,7 +3859,8 @@
       "exit_codes": {
         "0": "ok",
         "1": "errore (guardia branch / scrittura)",
-        "130": "interrotto dall'utente"
+        "130": "interrotto dall'utente",
+        "2": "uso: risposte non valide (JSON non oggetto, tipi sbagliati, date o number non accettati), --answers illeggibile o --out che non è un nome .md semplice"
       },
       "determinism": {
         "deterministic": true,

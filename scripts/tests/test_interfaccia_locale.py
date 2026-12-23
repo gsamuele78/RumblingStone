@@ -29,7 +29,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 import api_rotte  # noqa: E402
-from interfacce.locale import client, moduli, pagine, server  # noqa: E402
+import session_wizard  # noqa: E402
+from dmcore import esecutore  # noqa: E402
+from dmcore import interfacce as ifc  # noqa: E402
+from interfacce.locale import client, moduli, pagine, schermate, server  # noqa: E402
 from interfacce.locale.server import Interfaccia  # noqa: E402
 
 LOCALE = ROOT / "interfacce" / "locale"
@@ -244,6 +247,141 @@ class TestAvvio(Base):
                 contextlib.redirect_stderr(io.StringIO()) as err:
             self.assertEqual(server.main(["--api", api, "--porta", str(self.ui.porta)]), 1)
         self.assertIn("non parto", err.getvalue())
+
+
+DOMANDE = [{"chiave": "number", "titolo": "Numero sessione", "tipo": "intero"},
+           {"chiave": "summary", "titolo": "Riassunto", "tipo": "testo_lungo"},
+           {"chiave": "splits", "titolo": "Gruppo diviso", "tipo": "json"}]
+
+
+class Registrate:
+    """Un client con risposte registrate: il catalogo vero, le uscite fisse, le chiamate annotate."""
+
+    def __init__(self, sola_lettura=True):
+        self.sola = sola_lettura
+        self.chiamate = []
+        self.catalogo = ifc.catalogo_mcp(ifc.registro_di_catalogo(esecutore.carica()))
+
+    def salute(self):
+        return {"sola_lettura": self.sola}
+
+    def tool(self):
+        return self.catalogo
+
+    def esegui(self, nome, args):
+        self.chiamate.append((nome, args))
+        out = json.dumps(DOMANDE) if args.get("domande") else f"uscita registrata di {nome}"
+        return {"ok": True, "codice": 0, "durata_s": 0.1, "stdout": out, "stderr": ""}
+
+
+class BaseRegistrata(Base):
+    sola_lettura = True
+
+    @classmethod
+    def setUpClass(cls):
+        cls.client = Registrate(cls.sola_lettura)
+        cls.ui = Interfaccia(cls.client)
+        threading.Thread(target=cls.ui.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.ui.shutdown()
+        cls.ui.server_close()
+
+
+class TestEssenzialiSchermate(BaseRegistrata):
+    """I sei gruppi di funzioni essenziali, ciascuno con la sua schermata."""
+
+    def test_essenziali_i_sei_gruppi_sono_nella_prima_pagina(self):
+        _, corpo, _ = self.chiedi("GET", "/")
+        self.assertEqual(len(schermate.SCHERMATE), 6)
+        for s in schermate.SCHERMATE:
+            self.assertIn(f'/schermata/{s.slug}', corpo)
+
+    def test_essenziali_i_tool_delle_schermate_sono_nel_catalogo_vero(self):
+        nomi = {t["name"] for t in self.client.catalogo}
+        for s in schermate.SCHERMATE:
+            for b in s.blocchi:
+                with self.subTest(schermata=s.slug, tool=b.tool):
+                    self.assertIn(b.tool, nomi)
+
+    def test_essenziali_ogni_schermata_ha_i_moduli_dei_suoi_tool(self):
+        for s in schermate.SCHERMATE:
+            if s.slug == "chiusura":
+                continue
+            with self.subTest(schermata=s.slug):
+                st, corpo, _ = self.chiedi("GET", f"/schermata/{s.slug}")
+                self.assertEqual(st, 200)
+                for b in s.blocchi:
+                    self.assertIn(f'action="/tool/{b.tool}"', corpo)
+                    self.assertIn(f'id="esito-{b.tool}"', corpo)
+
+    def test_essenziali_lo_stato_mostra_subito_il_cruscotto(self):
+        _, corpo, _ = self.chiedi("GET", "/schermata/stato")
+        self.assertIn("uscita registrata di leggi_stato", corpo)
+
+    def test_essenziali_la_chiusura_in_sola_lettura_dice_come_abilitarla(self):
+        st, corpo, _ = self.chiedi("GET", "/schermata/chiusura")
+        self.assertEqual(st, 200)
+        self.assertIn("--allow-write", corpo)
+        self.assertNotIn(("session_wizard", {"domande": True}), self.client.chiamate)
+
+
+class TestEssenzialiChiusura(BaseRegistrata):
+    sola_lettura = False
+
+    def test_essenziali_le_domande_diventano_il_modulo(self):
+        _, corpo, _ = self.chiedi("GET", "/schermata/chiusura")
+        self.assertIn("Numero sessione", corpo)
+        self.assertIn('type="number" step="1" name="number"', corpo)
+        self.assertIn('<textarea rows="3" name="summary"', corpo)
+        self.assertIn('hx-disabled-elt="find button"', corpo)
+
+    def test_essenziali_le_risposte_partono_come_json(self):
+        st, corpo, _ = self.chiedi("POST", "/schermata/chiusura",
+                                   {"number": "7", "summary": "Uno\r\nDue", "splits": '[{"pgs": "Hella"}]'},
+                                   {"Origin": f"http://127.0.0.1:{self.ui.porta}"})
+        self.assertEqual(st, 200)
+        nome, args = self.client.chiamate[-1]
+        self.assertEqual(nome, "session_wizard")
+        self.assertEqual(json.loads(args["risposte-json"]),
+                         {"number": 7, "summary": ["Uno", "Due"], "splits": [{"pgs": "Hella"}]})
+
+    def test_essenziali_un_json_sbagliato_e_400_e_non_parte(self):
+        prima = len(self.client.chiamate)
+        st, corpo, _ = self.chiedi("POST", "/schermata/chiusura", {"splits": "{"},
+                                   {"Origin": f"http://127.0.0.1:{self.ui.porta}"})
+        self.assertEqual(st, 400)
+        self.assertIn("splits", corpo)
+        self.assertNotIn("risposte-json", [k for _, a in self.client.chiamate[prima:] for k in a])
+
+
+    def test_essenziali_un_modulo_senza_titolo_ne_riassunto_e_400_e_non_parte(self):
+        for dati in ({}, {"title": " ", "summary": "\r\n ", "number": "3"}):
+            with self.subTest(dati=dati):
+                prima = len(self.client.chiamate)
+                st, corpo, _ = self.chiedi("POST", "/schermata/chiusura", dati,
+                                           {"Origin": f"http://127.0.0.1:{self.ui.porta}"})
+                self.assertEqual(st, 400)
+                self.assertIn("titolo", corpo)
+                self.assertNotIn("risposte-json", [k for _, a in self.client.chiamate[prima:] for k in a])
+
+
+class TestModuloWizardLog(unittest.TestCase):
+    def test_il_testo_lungo_del_modulo_arriva_intero_nel_log(self):
+        domande = [{"chiave": k, "titolo": t, "tipo": tipo} for k, t, tipo in session_wizard.DOMANDE]
+        lunghi = [k for k, _, tipo in session_wizard.DOMANDE if tipo == "testo_lungo"]
+        inviato = {k: f"prima {k}\r\nseconda {k}" for k in lunghi} | {"title": "Guado", "date": "2026-08-01"}
+        testo_json = schermate.risposte(domande, inviato)
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            rc = session_wizard.main(["--risposte-json", testo_json, "--repo-root", tmp,
+                                      "--no-guard", "--no-commit"])
+            self.assertEqual(rc, 0)
+            log = (Path(tmp) / "campaign" / "sessions" / "2026-08-01_session-1.md").read_text(encoding="utf-8")
+        self.assertIn("prima summary\n\nseconda summary", log)
+        for k in lunghi:
+            if k != "summary":
+                self.assertIn(f"- prima {k}\n- seconda {k}", log)
 
 
 class TestModuli(unittest.TestCase):
