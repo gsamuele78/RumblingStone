@@ -678,8 +678,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] i sette nodi figli sono nel piano · `test "$(grep -c '^- \[.\] \*\*R-23[5-9]\*\*\|^- \[.\] \*\*R-24[01]\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md)" = 7`
     - [x] il piano del ciclo cita ADR-0181 · `grep -q "superata" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md && grep -q "ADR-0181" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md`
 
-- [ ] **R-235** La porta del motore: l'esecutore del manifest esce dal server MCP e la busta JSON ha una versione
-  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0181 §1, §8; bozza di ADR-0068 nel §7 di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+- [x] **R-235** La porta del motore: l'esecutore del manifest esce dal server MCP e la busta JSON ha una versione
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0181 §1, §8; bozza di ADR-0068 nel §7 di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0 · Visto: #999 · db903c4d · 2026-12-23 · claude
   - Chiusura: `dmcore/esecutore.py` applica le sei difese S-1..S-6 e restituisce una busta JSON con versione; `mcp_server.py` lo usa e non ha più una sua copia; l'uscita dei 179 tool (o quanti il manifest ne conta allora) è identica a prima; `dm.py` ha `--json` su almeno `sistemi`, `doctor` e `bestiario` con stdout di soli dati; i codici di uscita sono nel manifest. Misura prima e dopo dichiarata nella PR. Parte dopo R-178, che tocca lo stesso `mcp_server.py`, e solo quando quel nodo ha davvero esposto `motore` nel server MCP (`grep -q motore scripts/mcp_server.py`). Prima del refactoring il thread salva la foto delle uscite dei tool in `scripts/tests/dati/uscite-tool-prima.json`: è la baseline del banco.
   - Misura: `python3 scripts/mcp_server.py --self-check` esce 0 e `python3 -m pytest -q scripts/tests/test_esecutore.py` passa con il banco prima/dopo.
   - Criteri:
