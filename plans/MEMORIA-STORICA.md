@@ -6978,3 +6978,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** sui PDF dei manifest, contro il tema con la linguetta lunga: testate sole 37 → 0, pagine con barre 5 → 1, 1446 pagine invariate; `pytest scripts/tests/test_tabelle_citazione.py`; `misura_stampa --tutti --check`.
 - **Questioni aperte:** la pagina 57 di PALIO-BOOKLET ha ancora la tabella spezzata nel sorgente. I titoli in fondo alla colonna restano: spostare il titolo col float a tutta pagina è stato provato (commit d95a5a3e) e annullato, perché il titolo finiva dopo il testo della sua sezione (55 segnalibri all'indietro in 12 volumi). Si riprendono in un nodo a parte.
 - **Trovato nel repo:** `scripts/export_booklet_typst.py` · `scripts/typst/tema-rumblingstone.typ` · `scripts/tests/test_tabelle_citazione.py`
+
+### MS-0567 · 2026-12-23 · R-352: un blocco chiuso male non si porta via mezzo booklet
+
+- **Data:** 2026-12-23
+- **PR:** —
+- **ADR:** ADR-0070
+- **Nodo:** R-352
+- **Temi:** r-352 booklet apparato storico consegna blocco non chiuso testo.py
+- **Origine:** un PDF sceso da 55 a 21 pagine con tutti i controlli verdi.
+- **Testo:** la regola dei blocchi a righe in `dmcore/testo.py`, con l'apertura sola e la chiusura con del testo accanto, saltava fino alla chiusura isolata successiva. Ora non scavalca una chiusura dello stesso nome, e `difetti_blocchi` ferma stampa e `validate_booklets`.
+- **Decisioni:** due forme buone, marche entrambe sole sulla riga o nessuna delle due. In DEF-4 la chiusura di riga 5702 va sola sulla riga: cambia solo la marca, non il testo stampato.
+- **Misura:** 22 manifest verdi dopo la correzione; prima, un solo sorgente stampato ambiguo (DEF-4:5697-5702).
+- **Questioni aperte:** fuori dai manifest restano `storico` mai chiuso in P3-BATTAGLIA-FINALE:207 e in PIANO-RIPRESA:1942, e la forma ambigua in REVISIONE-ARC07-DEF-4-r1:2971. Una marca citata fra apici inversi in un sorgente stampato viene ancora tagliata dalla stampa; la ferma il controllo sui titoli solo se si porta via un titolo. Gli HTML committati di ARC-07 non sono allineati ai sorgenti già su main.
+- **Trovato nel repo:** `scripts/dmcore/testo.py` · `scripts/validate_booklets.py` · `scripts/tests/test_blocchi_non_chiusi.py`
+

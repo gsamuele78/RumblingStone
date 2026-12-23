@@ -5699,7 +5699,8 @@ La griglia e i tre blocchi di accompagnamento stanno in
 `Mappe/ARC07-MAPPE-M7C-TENDA-DEL-COMANDO.md`, compilati dal contratto JSON
 `Mappe/ARC07-MAPPE-M7C-TENDA-DEL-COMANDO.json` (modalità 3 della skill delle
 mappe: la griglia non si scrive a mano).
-<!-- /apparato --> La tenda misura 13,5 m × 7,5 m di pavimento, 16,5 m ×
+<!-- /apparato -->
+La tenda misura 13,5 m × 7,5 m di pavimento, 16,5 m ×
 10,5 m col telo: un padiglione di pelle nera a tre pali in fila sotto il colmo,
 alto 6 m al colmo e 3 m alle pareti. Sta sola in mezzo allo spiazzo del
 capo, terra battuta senza recinto, come il campo di un capo nomade: davanti

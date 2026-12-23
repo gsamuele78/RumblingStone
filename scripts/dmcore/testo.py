@@ -178,10 +178,14 @@ def riscala_link(testo: str, da_cartella, a_cartella) -> str:
 # file un master è stato fuso, il suo stato di consolidamento, «MASTER
 # DEFINITIVO», i promemoria di sistema («MAI 5e», «CD non DC»), i nomi di file.
 # Servono a chi lavora sul repo; la versione a ritroso la tiene git.
+# La regola a righe non scavalca mai una chiusura dello stesso nome (R-352):
+# prima, se la chiusura aveva del testo accanto, il taglio arrivava alla chiusura
+# isolata successiva. Le forme ambigue le ferma `difetti_blocchi`.
 _STORICO_RIGHE = re.compile(
-    r"^[ \t>]*<!--\s*(storico|consegna|apparato)\s*-->[ \t]*\n.*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
+    r"^[ \t>]*<!--\s*(storico|consegna|apparato)\s*-->[ \t]*\n"
+    r"(?:(?!<!--\s*/\1\s*-->).)*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
     re.S | re.M)
-_STORICO_IN_LINEA = re.compile(r"<!--\s*(storico|apparato)\s*-->.*?<!--\s*/\1\s*-->", re.S)
+_STORICO_IN_LINEA = re.compile(r"<!--\s*(storico|consegna|apparato)\s*-->.*?<!--\s*/\1\s*-->", re.S)
 # Una riga di tabella non si può chiudere fra due marcatori senza spezzare la
 # tabella su GitHub: si segna con `<!-- storico: riga -->` dentro una cella, e
 # in stampa se ne va la riga intera.
@@ -764,6 +768,7 @@ def con_apertura(md: str, apertura: str) -> str:
     >>> con_apertura("## §5", "> **Read-aloud (Salvatore lead) — ai giocatori.** *Il fumo.*")
     '> **Read-aloud — ai giocatori.** *Il fumo.*\\n\\n## §5'
     """
+    controlla_blocchi(apertura, "apertura")
     apertura = togli_etichette_pilastri(apertura.strip())
     m = re.match(r"\s*# [^\n]*\n", md)
     if m:
@@ -779,7 +784,98 @@ def con_chiusura(md: str, chiusura: str) -> str:
     >>> con_chiusura("## §5\\ntesto\\n\\n", " ## I PX\\nTabella. ")
     '## §5\\ntesto\\n\\n## I PX\\nTabella.\\n'
     """
+    controlla_blocchi(chiusura, "chiusura")
     return md.rstrip("\n") + "\n\n" + chiusura.strip() + "\n"
+
+
+# ── Un blocco chiuso male ferma la stampa (R-352) ────────────────────────────
+
+_MARCA_DI_BLOCCO = re.compile(r"<!--\s*(/?)(storico|consegna|apparato)\s*-->")
+
+
+class BloccoNonChiuso(ValueError):
+    """Un blocco `storico`/`consegna`/`apparato` che la stampa non sa tagliare."""
+
+
+def _da_sola(md: str, m: "re.Match") -> bool:
+    inizio = md.rfind("\n", 0, m.start()) + 1
+    fine = md.find("\n", m.end())
+    return (not md[inizio:m.start()].strip(" \t>")
+            and not md[m.end():len(md) if fine < 0 else fine].strip())
+
+
+def difetti_blocchi(md: str) -> "list[tuple[int, str]]":
+    """(riga, difetto) di ogni blocco non chiuso o ambiguo, e di ogni titolo
+    fuori dai blocchi che `togli_storico` non porta in stampa.
+
+    Le forme buone sono due: le marche ciascuna su una riga sua, oppure
+    nessuna delle due. Una marca citata fra apici inversi non conta.
+
+    >>> difetti_blocchi("<!-- apparato -->\\nx\\n<!-- /apparato --> testo\\n")[0][0]
+    3
+    """
+    def riga(pos: int) -> int:
+        return md.count("\n", 0, pos) + 1
+
+    difetti: "list[tuple[int, str]]" = []
+    aperti: "dict[str, re.Match]" = {}
+    tolti: "list[tuple[int, int]]" = []
+    for m in _MARCA_DI_BLOCCO.finditer(md):
+        if md[max(m.start() - 1, 0):m.start()] == "`" and md[m.end():m.end() + 1] == "`":
+            continue
+        chiude, nome = m.group(1), m.group(2)
+        if not chiude:
+            if nome in aperti:
+                difetti.append((riga(m.start()), f"«{nome}» riaperto prima di chiudere quello "
+                                                 f"di riga {riga(aperti[nome].start())}"))
+            else:
+                aperti[nome] = m
+            continue
+        apre = aperti.pop(nome, None)
+        if apre is None:
+            difetti.append((riga(m.start()), f"«/{nome}» senza apertura"))
+            continue
+        tolti.append((apre.start(), m.end()))
+        if _da_sola(md, apre) != _da_sola(md, m):
+            difetti.append((riga(m.start()),
+                            f"«{nome}» aperto a riga {riga(apre.start())} e chiuso in modo ambiguo: "
+                            f"le due marche vanno sole sulla riga, o nessuna delle due"))
+    difetti += [(riga(m.start()), f"«{nome}» aperto e mai chiuso") for nome, m in aperti.items()]
+    if difetti:
+        return sorted(difetti)
+
+    # La controprova sul risultato: ogni titolo fuori dai blocchi arriva.
+    def titolo(r: str) -> "str | None":
+        t = _TITOLO_MD.match(r.lstrip(" \t>"))
+        return _normale(re.sub(r"<!--.*?-->", "", t.group(2))) if t else None
+
+    arrivati: "dict[str, int]" = {}
+    for r in togli_storico(md).split("\n"):
+        if (t := titolo(r)) is not None:
+            arrivati[t] = arrivati.get(t, 0) + 1
+    pos, recinto = 0, False
+    for n, r in enumerate(md.split("\n"), 1):
+        dentro = any(a <= pos < b for a, b in tolti)
+        pos += len(r) + 1
+        if _RECINTO.match(r):
+            recinto = not recinto
+        if recinto or dentro or titolo(r) is None or "storico: riga" in r:
+            continue
+        atteso = titolo(togli_storico(r))
+        if atteso is None:
+            continue
+        if arrivati.get(atteso, 0):
+            arrivati[atteso] -= 1
+        else:
+            difetti.append((n, f"il titolo «{atteso[:60]}» non arriva in stampa"))
+    return difetti
+
+
+def controlla_blocchi(md: str, nome: str) -> None:
+    """Ferma la build con file e riga se `difetti_blocchi` trova qualcosa."""
+    difetti = difetti_blocchi(md)
+    if difetti:
+        raise BloccoNonChiuso("\n".join(f"{nome}:{n}: {d}" for n, d in difetti))
 
 
 def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
@@ -790,6 +886,7 @@ def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
     del master, per il booklet di serata (ADR-0122).
     """
     md = f.read_text(encoding="utf-8")
+    controlla_blocchi(md, str(f))
     if sezioni:
         md = estrai_sezioni(md, sezioni)
         md = _SENZA_SCHEDA.sub("", md)
