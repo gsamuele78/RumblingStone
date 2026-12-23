@@ -252,5 +252,22 @@ class TestDmPassaDall_Esecutore(unittest.TestCase):
         self.assertIn("vuota", r.stderr)
 
 
+class TestProsaPf1e(unittest.TestCase):
+    """R-325: le regole in prosa di PF1e (lotto 20 per il 3.5) si leggono con `dm.py regola tabelle-gioco`."""
+
+    def test_prosa_pf1e_il_lettore_mostra_nove_attacchi_e_le_portate(self):
+        rc, out, _ = lancia("tabelle-gioco", "--sistema", "pf1e")
+        self.assertEqual(rc, 0)
+        self.assertIn("attacchi_speciali 12", out)
+        self.assertIn("portate 3", out)
+        self.assertIn("magia 3", out)
+
+    def test_prosa_pf1e_una_voce_si_trova_per_nome(self):
+        rc, out, _ = lancia("tabelle-gioco", "Bull Rush", "--sistema", "pf1e")
+        self.assertEqual(rc, 0)
+        self.assertIn("Bull Rush", out)
+        self.assertIn("testo_cita_aoo", out)
+
+
 if __name__ == "__main__":
     unittest.main()
