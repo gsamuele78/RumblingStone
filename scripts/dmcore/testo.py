@@ -878,7 +878,7 @@ def difetti_blocchi(md: str) -> "list[tuple[int, str]]":
     def titolo(r: str) -> "str | None":
         t = _TITOLO_MD.match(r.lstrip(" \t>"))
         # senza la punteggiatura in coda: una marca sulla riga dopo lascia il suo punto al titolo
-        return _normale(re.sub(r"<!--.*?-->", "", t.group(2))).rstrip(" .,;:") if t else None
+        return _normale(re.sub(r"<!--.*?-->", "", t.group(2), flags=re.S)).rstrip(" .,;:") if t else None
 
     arrivati: "dict[str, int]" = {}
     for r in togli_storico(md).split("\n"):

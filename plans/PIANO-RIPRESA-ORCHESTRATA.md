@@ -2428,8 +2428,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: in `scripts/dmcore/testo.py` la regola dei blocchi a righe non scavalca una chiusura dello stesso nome e `difetti_blocchi` ferma le due catene di stampa e `validate_booklets`; le due forme ammesse stanno in `docs/how-to/GUIDA-BOOKLET-E-PDF.md` §4-bis. Si aprono a parte: gli HTML committati di ARC-07, già non allineati ai sorgenti; i blocchi nei sorgenti fuori dai manifest (`storico` mai chiuso in `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-ARMATE-SYNC.md` riga 207 e in questo piano nel punto del 2026-11-25; `apparato` chiuso in modo ambiguo in `REVISIONE-ARC07-DEF-4-VIAGGIO-MILLE-ANNI-r1.md` righe 2971-2976; marche citate fra apici inversi in `plans/esperimenti/def4-giro4/def4-giro4-DM.md` riga 5, che il controllo non conta).
   - Misura: `python3 -m pytest -q scripts/tests/test_blocchi_non_chiusi.py` e `python3 scripts/validate_booklets.py` (22 manifest verdi, testo stampato invariato).
   - Criteri:
-    - [ ] un blocco non chiuso o chiuso in modo ambiguo è un errore con file e riga · `python3 -m pytest -q scripts/tests/test_blocchi_non_chiusi.py`
-    - [ ] i sorgenti dei booklet non hanno difetti di blocco · `python3 scripts/validate_booklets.py`
+    - [x] un blocco non chiuso o chiuso in modo ambiguo è un errore con file e riga · `python3 -m pytest -q scripts/tests/test_blocchi_non_chiusi.py`
+    - [x] i sorgenti dei booklet non hanno difetti di blocco · `python3 scripts/validate_booklets.py`
 
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
