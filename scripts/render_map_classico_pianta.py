@@ -26,6 +26,7 @@ import math
 import random
 import re
 
+import legenda_pagine
 import render_map_classico as R
 from dmcore import chiusure, legenda
 
@@ -220,7 +221,8 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     cz = R.CORPO_STAMPA_PT * u
     sfalsa = nc > 26
     voci_st: list[tuple[str, str, list[str]]] = []
-    if stampa and parte == "legenda":
+    pagine: list[dict] = []
+    if stampa and parte.startswith("legenda"):
         k_leg = R.CORPO_STAMPA_PT * u / 9.5
         larga_v = width / k_leg
         # la voce intera, a capo nella colonna: la parentesi porta la regola
@@ -248,7 +250,18 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             y_leg_v = alto_v + 16 if voci_st else 22
             height = round((y_leg_v + h_leg) * k_leg)
             if height <= width * 590 / R.LARGHEZZA_STAMPA_PT:
+                pagine = [{"y_leg": y_leg_v, "alto": height / k_leg,
+                           "st": [(i, int(i >= taglio_v), sum(alti_v[taglio_v if i >= taglio_v else 0:i]))
+                                  for i in range(len(voci_st))],
+                           "leg": [(i, int(i >= taglio), sum(alti[taglio if i >= taglio else 0:i]))
+                                   for i in range(len(voci_leg))]}]
                 break
+        if not pagine:
+            # non entra in una pagina neanche a due colonne: più fogli (R-346)
+            car_v = (mezza - 34) / 5.5
+            voci_st = [(tipo, segno, _a_capo(" ".join(righe), car_v)) for tipo, segno, righe in voci_st]
+            pagine = legenda_pagine.impagina([15 + 13 * (len(t) - 1) for _, _, t in voci_st], alti, 2, 2,
+                                             width * 590 / R.LARGHEZZA_STAMPA_PT / k_leg)
     elif stampa:
         # una mappa alta la pagina la stringerebbe in altezza (21 cm, 595 pt) e
         # le scritte tornerebbero sotto i 7 pt: allora si allarga il foglio
@@ -323,14 +336,24 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     defs.append("</defs>")
     o.extend(defs)
     w = o.append
-    if stampa and parte == "legenda":
+    if stampa and parte.startswith("legenda"):
+        k_pag = int(parte[7:] or 1)
+        if k_pag > len(pagine):
+            return ""
+        pag = pagine[k_pag - 1]
+        quale = f" ({k_pag} di {len(pagine)})" if len(pagine) > 1 else ""
+        if len(pagine) > 1:
+            height = round(pag["alto"] * k_leg)
+            o[0] = re.sub(r'height="\d+" viewBox="0 0 ([\d.]+) \d+"',
+                          lambda m: f'height="{height}" viewBox="0 0 {m[1]} {height}"', o[0])
         w(f'<rect width="{_n(width)}" height="{height}" fill="{C["carta"]}"/>')
         w(f'<g transform="scale({R._n(k_leg)})">')
-        if voci_st:
-            w(_testo(14, 30, "Luoghi, zone e percorsi", 13.5, weight="bold"))
-        for kk, (tipo, segno, righe) in enumerate(voci_st):
-            x = 14 + (kk >= taglio_v) * larga_c
-            yy = 56 + sum(alti_v[taglio_v if kk >= taglio_v else 0:kk])
+        larga_c = larga_c if len(pagine) == 1 else mezza
+        if pag["st"]:
+            w(_testo(14, 30, "Luoghi, zone e percorsi" + quale, 13.5, weight="bold"))
+        for kk, colonna, sopra_ in pag["st"]:
+            tipo, segno, righe = voci_st[kk]
+            x, yy = 14 + colonna * larga_c, 56 + sopra_
             if tipo == "mark":
                 w(f'<circle cx="{_n(x + 8)}" cy="{_n(yy - 4)}" r="8" fill="{C["marker"]}"/>')
                 w(_testo(x + 8, yy - 0.5, segno, 9.5, "middle", C["marker_t"], "bold"))
@@ -343,10 +366,12 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                   f'stroke-width="2" stroke-dasharray="6 3"/>')
             for j, riga in enumerate(righe):
                 w(_testo(x + 24, yy + j * 13, riga, 11))
-        w(_testo(14, y_leg_v + 8, "Legenda", 13.5, weight="bold"))
-        for kk, (e, righe) in enumerate(voci_leg):
-            cx_ = 14 + (kk >= taglio) * mezza
-            yy = y_leg_v + 30 + sum(alti[taglio if kk >= taglio else 0:kk])
+        y_leg_v = pag["y_leg"]
+        if y_leg_v is not None:
+            w(_testo(14, y_leg_v + 8, "Legenda" + quale, 13.5, weight="bold"))
+        for kk, colonna, sopra_ in pag["leg"]:
+            e, righe = voci_leg[kk]
+            cx_, yy = 14 + colonna * mezza, y_leg_v + 30 + sopra_
             _voce_legenda(w, e, cx_, yy, simboli, noto, locale, righe=righe, nomi=nomi)
         w("</g>")
         w("</svg>")

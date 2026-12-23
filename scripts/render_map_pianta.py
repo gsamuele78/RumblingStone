@@ -27,6 +27,7 @@ import math
 import random
 import re
 
+import legenda_pagine
 import render_map_svg as R
 import rosa_venti
 from dmcore import chiusure, legenda
@@ -149,7 +150,7 @@ def _uniforma_rampe(base: dict, rampe: list, row_nums: list, diretto) -> None:
                 base[row_nums[r]][c] = scelto
 
 
-def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str = "mappa") -> str:
+def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str = "mappa", foglio: float = 0.0) -> str:
     """`stampa`: il modo di stampa di render_map_svg (LARGHEZZA_STAMPA_PT), con
     `parte` "mappa" o "legenda" (luoghi, zone, percorsi e legenda)."""
     if not R.stile_nuovo(grid):
@@ -271,11 +272,12 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     y_leg = y_l + h_luoghi + (10 if righe_luoghi else 0)
     righe_leg = math.ceil((len(leg) + len(voci)) / colonne)
     height = int(y_leg + 26 + righe_leg * 19 + 22) + sum(19 + 13 * (len(t) - 1) for _, t in a_tutta_riga)
-    u = width / R.LARGHEZZA_STAMPA_PT
+    u = max(width, foglio) / R.LARGHEZZA_STAMPA_PT
     cz = R.CORPO_STAMPA_PT * u
     sfalsa = nc > 26
     voci_st: list[tuple[str, str, list[str]]] = []
-    if stampa and parte == "legenda":
+    pagine: list[dict] = []
+    if stampa and parte.startswith("legenda"):
         k_leg = R.CORPO_STAMPA_PT * u / 9.5
         larga_v = width / k_leg
         # luoghi, zone e percorsi su una colonna; su due, poi su tre (e tre
@@ -303,7 +305,19 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
             y_leg_v = alto_v + 16 if voci_st else 22
             height = round((y_leg_v + h_leg) * k_leg)
             if height <= width * 590 / R.LARGHEZZA_STAMPA_PT:
+                pagine = [{"st": [(i, *p) for i, p in enumerate(posti_v)], "y_leg": y_leg_v, "alto": height / k_leg,
+                           "leg": [(i, *p) for i, p in enumerate(posti_l)]}]
                 break
+        if not pagine:
+            # non entra in una pagina neanche a tre colonne: due colonne e più fogli
+            larga_c, mezza = (larga_v - 28) / 2, (larga_v - 28) / 2
+            car_v, car_l = (larga_c - 34) / 5.5, int((mezza - 30) / 5.5)
+            voci_leg = [(e, _a_capo(_nome_voce(e, simboli, locale, nomi), car_l)) for e in leg]
+            voci_leg += [(chiave, _a_capo(t, car_l)) for chiave, t in voci]
+            voci_st = [(tipo, segno, _a_capo(" ".join(righe), car_v)) for tipo, segno, righe in voci_st]
+            pagine = legenda_pagine.impagina([15 + 13 * (len(t) - 1) for _, _, t in voci_st],
+                                             [19 + 13 * (len(t) - 1) for _, t in voci_leg], 2, 2,
+                                             width * 590 / R.LARGHEZZA_STAMPA_PT / k_leg)
     elif stampa:
         # una mappa alta la pagina la stringerebbe in altezza (21 cm, 595 pt) e
         # le scritte tornerebbero sotto i 7 pt: allora si allarga il foglio
@@ -314,7 +328,7 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         if gh > (590 - testa) * u:
             width = round(R.LARGHEZZA_STAMPA_PT * gh / (590 - testa))
             ox = MARGIN + (width - 2 * MARGIN - gw) / 2
-            u = width / R.LARGHEZZA_STAMPA_PT
+            u = max(width, foglio) / R.LARGHEZZA_STAMPA_PT
             cz = R.CORPO_STAMPA_PT * u
         oy = round(23 * u + (16.5 if sfalsa else 8.5) * u)
         cr = rosa_venti.corpo(width, gh, R.CORPO_STAMPA_PT * u)
@@ -383,13 +397,22 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
     defs.append("</defs>")
     o.extend(defs)
     w = o.append
-    if stampa and parte == "legenda":
+    if stampa and parte.startswith("legenda"):
+        k_pag = int(parte[7:] or 1)
+        if k_pag > len(pagine):
+            return ""
+        pag = pagine[k_pag - 1]
+        quale = f" ({k_pag} di {len(pagine)})" if len(pagine) > 1 else ""
+        if len(pagine) > 1:
+            height = round(pag["alto"] * k_leg)
+            o[0] = re.sub(r'height="\d+" viewBox="0 0 ([\d.]+) \d+"',
+                          lambda m: f'height="{height}" viewBox="0 0 {m[1]} {height}"', o[0])
         w(f'<rect width="{_n(width)}" height="{height}" fill="{C["carta"]}"/>')
         w(f'<g transform="scale({R._n(k_leg)})">')
-        if voci_st:
-            w(_testo(14, 30, "Luoghi, zone e percorsi", 13.5, weight="bold"))
-        for kk, (tipo, segno, righe) in enumerate(voci_st):
-            colonna, sopra_ = posti_v[kk]
+        if pag["st"]:
+            w(_testo(14, 30, "Luoghi, zone e percorsi" + quale, 13.5, weight="bold"))
+        for kk, colonna, sopra_ in pag["st"]:
+            tipo, segno, righe = voci_st[kk]
             x, yy = 14 + colonna * larga_c, 56 + sopra_
             if tipo == "mark":
                 w(f'<circle cx="{_n(x + 8)}" cy="{_n(yy - 4)}" r="8" fill="{C["marker"]}"/>')
@@ -404,9 +427,11 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
                   f'stroke-width="2" stroke-dasharray="6 3"/>')
             for j, riga in enumerate(righe):
                 w(_testo(x + 24, yy + j * 13, riga, 11))
-        w(_testo(14, y_leg_v + 8, "Legenda", 13.5, weight="bold"))
-        for kk, (e, righe) in enumerate(voci_leg):
-            colonna, sopra_ = posti_l[kk]
+        y_leg_v = pag["y_leg"]
+        if pag["leg"]:
+            w(_testo(14, y_leg_v + 8, "Legenda" + quale, 13.5, weight="bold"))
+        for kk, colonna, sopra_ in pag["leg"]:
+            e, righe = voci_leg[kk]
             cx_, yy = 14 + colonna * mezza, y_leg_v + 30 + sopra_
             if kk >= len(leg):      # le voci dei disegni, dopo i simboli
                 w(R._voce_simbolo(e, cx_, yy))
@@ -779,6 +804,9 @@ def render_pianta(grid: dict, source_name: str, stampa: bool = False, parte: str
         # niente filtri (render_map_svg, LARGHEZZA_STAMPA_PT)
         disegno = "\n".join(re.sub(r' filter="url\(#[\w-]+\)"', "", r) for r in o)
         disegno = R._fasce_ai_margini(disegno, ann, row_nums, oy, cz, ox, gw)
+        finito = float(re.search(r'width="([\d.]+)"', disegno)[1])
+        if finito > u * R.LARGHEZZA_STAMPA_PT * 1.005:      # le fasce lo hanno allargato: corpo sul foglio vero
+            return render_pianta(grid, source_name, stampa, parte, finito)
         return rosa_venti.allarga(disegno, ann["north"], cr, (ox, oy, gw, gh), round(23 * u),
                                   C["inchiostro"], C["carta"])
 

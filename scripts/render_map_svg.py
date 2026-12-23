@@ -6847,6 +6847,14 @@ def render_tavole(grid: dict, source_name: str, tema: str = "pergamena") -> dict
     return uscita
 
 
+def pagine_legenda(grid: dict, source_name: str, tema: str = "pianta") -> list[str]:
+    """I fogli della legenda in stampa: più d'uno solo se non entra in una pagina."""
+    fogli = [render_svg(grid, source_name, tema, "legenda", True)]
+    while tema == "pianta" and (dopo := render_svg(grid, source_name, tema, f"legenda{len(fogli) + 1}", True)):
+        fogli.append(dopo)
+    return fogli
+
+
 def _avvisa_scale_senza_verso(grid: dict, nome: str) -> None:
     """Una scala senza verso nei dati resta senza freccia: lo si dice a chi rende."""
     rows = grid["rows"]
@@ -6953,11 +6961,11 @@ def main() -> int:
             print(f"✓ {outdir / name}")
             total += 1
             if args.stampa:
-                leg = name.removesuffix(".svg") + "_legenda.svg"
-                (outdir / leg).write_text(render_svg(g, path.name, args.tema, "legenda", True),
-                                          encoding="utf-8")
-                print(f"✓ {outdir / leg}")
-                total += 1
+                for k, foglio in enumerate(pagine_legenda(g, path.name, args.tema), 1):
+                    leg = name.removesuffix(".svg") + f"_legenda{k if k > 1 else ''}.svg"
+                    (outdir / leg).write_text(foglio, encoding="utf-8")
+                    print(f"✓ {outdir / leg}")
+                    total += 1
     if not args.list:
         print(f"Totale: {total} SVG generati")
     if args.strict and dim_errors:

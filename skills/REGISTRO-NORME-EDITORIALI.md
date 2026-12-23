@@ -147,6 +147,7 @@ EOF
 | `rumblingstone-mapmaking` · R-346 (commento del DM sulle mappe) | un **marcatore che nomina una struttura o un oggetto ha un disegno**: un `@mark` o una zona di una casella che comincia col nome di una cosa non sta sul solo terreno | **minore** | 🟡 `collaudo_mappe.py` — `disegno/mancante` (avviso). Il 2026-12-23 sul corpus: 2 avvisi (gabbie e recinto del supplemento P1C), da correggere col DM; i simboli fuori legenda li conta già `simbolo/ignoto`. Parziale: riconosce il nome solo in testa al testo |
 | `rumblingstone-mapmaking` · R-346 (verificatore del giro 15) | **nessun simbolo copre un altro**: segnalini e riquadri di schiera non stanno sopra balista o chiocciola, e i riquadri non si accavallano | **minore** | 🟡 `collaudo_mappe.py` — `posa/coperta` (avviso). Il 2026-12-23 sul corpus: 7 avvisi, tutti riquadri accavallati in master esistenti, non ritoccati. Non guarda porte, gru, incudini e gli altri oggetti |
 | `rumblingstone-mapmaking` · R-346 · ADR-0200 | una mappa con `@stile simboli` ha **rosa dei venti, NORD e SUD nel margine**, orientati da `@north`; le **tavole** hanno legenda a parte e la misura delle caselle | **maggiore** | 🟢 `test_rosa_venti.py` |
+| `rumblingstone-mapmaking` · R-346 · ADR-0200 | in **stampa** nessuna scritta di mappa o legenda pianta scende **sotto i 7 pt**: la legenda lunga passa a due colonne e a più fogli, e il booklet li porta tutti | **maggiore** | 🟢 `test_legenda_stampa.py` e `test_tema_stampa.py`; `validate_maps.py` e `validate_booklets.py` chiedono ogni foglio |
 | `rumblingstone-mapmaking` · R-346 · ADR-0200 | senza `@stile simboli` il disegno di una mappa non cambia; con la riga porta segnalini, taglie e scale di ADR-0200 | maggiore | 🟢 `test_stile_opt_in.py`, `validate_maps.py` |
 | `rumblingstone-mapmaking` · R-346 | una **creatura con `@taglia` dichiarata occupa nel disegno le caselle di quella taglia** (Grande 2×2, Enorme 3×3), anche sui ponti e se vola | **maggiore** | 🟢 `test_simboli_mappe.py` — `CreaturaGrandeTest` |
 | `rumblingstone-mapmaking` regola 5 · ADR-0085 · D9 di RESA-ASSET | un **file di terzi** entra in una mappa solo con una licenza che ne permette la ridistribuzione senza imporsi (CC0, CC BY, CC BY-NC, Apache-2.0, OFL, MIT), con licenza e crediti nella sua cartella; un pacchetto di 2-Minute Tabletop **premium** non entra in niente che esca dal repo, e i suoi PNG restano in `asset-esterni/` | **maggiore** | 🟡 `asset_2mtt.py controlla` boccia la tabella simbolo → file che usa un pacchetto premium o un file assente, `build_texture_cc0.py --check` boccia una texture la cui licenza nell'indice non è CC0 1.0, e `build_emoji_noto.py --check` boccia un'emoji locale senza il suo SVG con licenza. ⚠️ La categoria di un pacchetto la dichiara il DM all'installazione: nessun file dello zip la dice, e lo script non la può verificare |
@@ -199,7 +200,7 @@ EOF
 
 | | Norme registrate |
 |---|---:|
-| 🟢 misurate | 55 |
+| 🟢 misurate | 56 |
 | 🟡 misurate in parte, con il limite scritto | 47 |
 | 🔴 **non misurate, con la ragione scritta** | 13 |
 | ⚪ non applicabili | 0 |

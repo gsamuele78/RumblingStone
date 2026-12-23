@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 201,
+  "tool_count": 202,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -19481,6 +19481,35 @@
       "docs": [
         "plans/adr/ADR-0154-l-instradamento-degli-agenti-si-misura-su-messaggi-veri.md"
       ]
+    },
+    {
+      "id": "legenda_pagine",
+      "path": "scripts/legenda_pagine.py",
+      "category": "lib",
+      "language": "python",
+      "invocation": "(libreria: la importa render_map_svg.py)",
+      "summary": "Impagina la legenda pianta in stampa su più fogli e due colonne quando non entra in una pagina, senza scendere sotto i 7 pt (R-346, ADR-0200).",
+      "use_case": "«La legenda ha 71 voci: come la stampo leggibile?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "libreria: non ha un comando"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "solo geometria"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true
     },
     {
       "id": "mappa_dipinta_passi",
