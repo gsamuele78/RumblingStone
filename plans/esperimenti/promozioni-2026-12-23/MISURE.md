@@ -3,6 +3,10 @@
 Finestra: corse `push` di `ci.yml` su `main` dal 2026-12-09 al 2026-12-23
 (14 giorni, 322 corse, 3.564 job). Nessuna promozione fatta.
 
+Esito, lo stesso giorno: con l'ok di Jfs su card sono saliti a stable i
+controlli 1-8 delle schede qui sotto; il 9 resta in testing (ADR-0099, secondo
+addendum del 2026-12-23).
+
 Come si rifà:
 
 ```bash

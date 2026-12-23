@@ -17,8 +17,9 @@ passano (11 test). Il «70/70» del 24/7 non è stato rilanciato come cifra: non
 comando che lo riproduca. I due residui opzionali sono già lotti della
 [milestone v1.5.0](https://github.com/gsamuele78/RumblingStone/milestone/5),
 con i criteri `shellcheck-bloccante` e `convertitori-test` in
-`plans/milestone.json`; in CI shellcheck resta non bloccante
-(`.github/workflows/ci.yml`, righe 79-81 e 970-972). Qui non restano lotti.
+`plans/milestone.json`; in CI shellcheck è bloccante dal 2026-12-23, su tutti
+gli `.sh` tracciati tranne `scripts/Old/` (job `validate` di
+`.github/workflows/ci.yml`). Qui non restano lotti.
 
 ## Lotti
 
@@ -46,7 +47,7 @@ con i criteri `shellcheck-bloccante` e `convertitori-test` in
 
 ## Condizioni scritte (rimandate alla milestone v1.5.0)
 
-- 📅 shellcheck: oggi **non bloccante** (non verificabile nell'ambiente di sviluppo);
+- ✅ 2026-12-23: shellcheck **bloccante** in CI (ok di Jfs su card). Storia della voce: era **non bloccante** (non verificabile nell'ambiente di sviluppo);
   promuovere a bloccante dopo una passata pulita su `converters/Image-to-webp`.
   *Condizione*: la passata pulita. 🔀 **Spostata il 2026-11-09 in
   [AMBIENTE A6](PIANO-AMBIENTE-RIPRODUCIBILE.md)**, che ha la stessa voce
