@@ -29,7 +29,8 @@
 // livello 1 lì dentro typst con `pdf_standards: ua-1` si ferma su «the first
 // heading must be of level 1». Questo è fuori dall'indice e dai segnalibri,
 // che restano di quello nascosto, e si disegna com'era: `corpo` porta già la
-// sua forma, e le spaziature del `show heading` del tema qui non valgono.
+// sua forma. Il blocco `sticky` che `libro` ridà ai titoli vale anche qui e ha
+// le sue spaziature, ma ai bordi della cella non spostano il titolo.
 //
 // Con `segnalibro: true` (l'apertura di capitolo) è lui a fare il segnalibro:
 // typst annida un segnalibro sotto l'ultimo titolo che lo precede, e se il
@@ -1450,16 +1451,17 @@
   // circolare dei fregi di capitolo, così il libro ha un segno solo invece di
   // due. Nei RIMANDI dentro il testo il § resta piatto: serve a ritrovare la
   // sezione («vedi §4»), e sostituirlo lì romperebbe i riferimenti.
-  let medaglione(n) = box(baseline: 16%)[
-    #circle(radius: 0.52em, stroke: 0.7pt + seppia, fill: none)[
-      #align(center + horizon)[
-        #text(font: TITOLI, size: 0.66em, fill: seppia, weight: 600)[#n]
-      ]
-    ]
-  ]
-  // Un titolo in fondo alla colonna, col suo testo nella colonna dopo, è il
-  // difetto che si nota per primo sfogliando: `sticky` lo tiene attaccato.
-  show heading: set block(above: 1.1em, below: 0.65em, sticky: true)
+  // un numero lungo («0-bis», «0-ter») nel cerchio va a capo e non si legge:
+  // il medaglione si allarga a pastiglia e il numero resta su una riga
+  let medaglione(n) = box(baseline: 16%, {
+    let cifra = box(text(font: TITOLI, size: 0.66em, fill: seppia, weight: 600)[#n])
+    if n.len() <= 2 {
+      circle(radius: 0.52em, stroke: 0.7pt + seppia, fill: none, align(center + horizon, cifra))
+    } else {
+      box(height: 1.04em, radius: 0.52em, inset: (x: 0.22em), stroke: 0.7pt + seppia,
+          align(horizon, cifra))
+    }
+  })
   show heading: it => {
     let etichetta = it.at("label", default: none)
     // `<come-N>`: un titolo che nei master saltava un livello sale nell'albero
@@ -1487,6 +1489,12 @@
       }
     }
   }
+  // Un titolo in fondo alla colonna, col suo testo nella colonna dopo, è il
+  // difetto che si nota per primo sfogliando. La regola sopra ridisegna il
+  // titolo come testo e così perde il suo blocco: glielo si ridà, `sticky`
+  // (nodo R-350, misure lì). Il titolo e il paragrafo che lo segue
+  // perdono con questo il rientro di prima riga che ereditavano.
+  show heading: it => block(above: 1.1em, below: 0.65em, sticky: true, it)
   // «ariosi» (fascicolo cieco di R-169): più aria sopra e sotto il titolo. La
   // regola sopra disegna il titolo come testo, e il `set block` non lo
   // raggiunge (misurato: stessa posizione con e senza): serve un blocco suo.
