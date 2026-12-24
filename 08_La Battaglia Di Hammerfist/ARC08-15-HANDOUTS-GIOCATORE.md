@@ -94,7 +94,7 @@
   +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2,
   Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5
 - **Lingue**: Comune, Nanico, Terran
-- **Talenti**: Incantesimi Potenziati, Creare Oggetti Meravigliosi, Volontà di Ferro, Scacciare Extra, Incidere Rune [Private source — Forgotten Realms Campaign Setting]
+- **Talenti**: Incantesimi Potenziati, Creare Oggetti Meravigliosi, Volontà di Ferro, Scacciare Extra, Incidere Rune<!-- apparato --> [Private source — Forgotten Realms Campaign Setting]<!-- /apparato -->
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Amuleto della Salute +2*, *Simbolo Sacro di Mithral*, una coppia di anelli di platino da 50 mo ciascuno (*scudo su altri*).
 - **Componenti**: due dosi di polvere di diamante da 250 mo (*pelle di
@@ -146,7 +146,7 @@
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, un *bastone ferrato*; polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 - **Battaglia campale**: Combattere **+5**; i suoi incantesimi migliori sono
-  gesti a sé (carta dei poteri). Settore e reparti: quelli di chi manca (Borin, Harbek o Nala), come nel libretto §1.
+  gesti a sé (carta dei poteri). Settore e reparti: quelli di chi manca fra Harbek (le Mura) e Nala (la Torre Est), due reparti di veterani ciascuno. Il Cancello di Borin lo prende Yrsa; con Yrsa assente è tuo, con due reparti di Guardia del Cancello.
 
 ### HANDOUT 4b — YRSA PORTASTENDARDO, *lo Stendardo dei Novanta*
 *Nana Cavaliera 12°, Ordine del Drago — GS 12*
@@ -168,7 +168,7 @@
 - **Talenti**: Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa (Furious Focus; non vale con lo scudo), Iniziativa Migliorata, Riflessi in Combattimento, Scudo Focalizzato, Muro di Scudi (Shield Wall), Difesa Coordinata (Coordinated Defense)
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura Completa +3*, *Scudo Pesante d'Acciaio +2*, *Ascia da Guerra Nanica +3*, *Cintura della Forza del Gigante +4*, *Fascia del Fascino Seducente +2*, *Mantello della Resistenza +3*, *Anello di Protezione +2*, *Amuleto dell'Armatura Naturale +2*, *Stivali dell'Andatura e del Balzo*, 3 *Pozioni di Cura Ferite Gravi* (3d8+5 l'una), lo stendardo. Il cavallo da guerra resta nelle stalle durante l'assedio.
-- **Battaglia campale**: Combattere **+23**. Settore e reparti: quelli di chi manca (Borin, Harbek o Nala), come nel libretto §1.
+- **Battaglia campale**: Combattere **+23**. Tieni **il Cancello** con **due reparti di Guardia del Cancello** (fronte 3), perché Borin non è fra gli eroi dei giocatori. Se Borin gioca, prendi il posto di chi manca fra Harbek (le Mura, due reparti di veterani) e Nala (la Torre Est, due reparti di veterani).
 
 ---
 
@@ -191,6 +191,7 @@
 
 > **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
+<!-- colonne: 1.5 1.3 3 1.2 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Attacco base** | sempre | +21/+16/+11, danni 1d8+9 (×3 sul critico) | Combattere +21 |
@@ -205,6 +206,7 @@
 
 > **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge. Si somma al Nemico Prescelto: contro gli orchi in tutto +7 sul +20 di base.
 
+<!-- colonne: 1.5 1.3 3 1.2 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Arco** | sempre | +20/+15/+10, danni 1d8+6 (×3); entro 9 m **+21/+16/+11**, danni 1d8+7. Incremento di gittata 49,5 m, −1 per ogni incremento in più. Da posizione più alta del bersaglio: +1 a colpire e +2 ai danni | Combattere +20 |
@@ -238,6 +240,7 @@ Incantesimi Potenziati aumenta del 50% il risultato di tutti i dadi, ma occupa u
 livelli più alto: si può usare solo con incantesimi fino al 4°.
 I conti qui sotto stanno in questi slot e non oltre.
 
+<!-- colonne: 1.5 1.3 3 1.2 -->
 | Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | ***Guarigione*** (6°) | tocco | cura **120 pf** e toglie cecità, sordità, malattia, confusione, veleno, stordimento, fatica | **+1 PFU** a un reparto |
@@ -282,6 +285,7 @@ I conti qui sotto stanno in questi slot e non oltre.
 
 Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°** al giorno, scegliendo al momento fra quelli che conosce (3 di 3°, 4 di 2°, 4 di 1°). CD **14 + livello** dell'incantesimo.
 
+<!-- colonne: 1.5 1.3 3 1.2 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Ispirare Coraggio** | 8 usi di musica al giorno, azione standard; dura finché canti e 5 round dopo | gli alleati che ti sentono hanno **+2** a colpire e ai danni, e ai TS contro paura e charme. Con il **Canto di Guerra Nanico** i nani alleati hanno **+3** invece di +2, per le stesse cose | **+1** ai tuoi reparti per il giorno (un solo aiuto per il giorno: cantarlo dopo il primo round non serve); il Canto di Guerra Nanico non cambia niente, perché il +1 è lo stesso per tutti i reparti |
@@ -323,6 +327,7 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 *lungo* 276 m. Al giorno: **3** di 7°, **4** di 6°, **5** di 5°, **6** di 4°,
 **7** di 3°, **8** di 2°, **7** di 1°, **5** trucchetti (uno è lo slot da specialista).
 
+<!-- colonne: 1.5 1.3 3 1.2 -->
 | Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | ***Palla di Fuoco Ritardata*** (7°) | fino a 276 m | **13d6** di fuoco in 6 m di raggio (in media 45; TS Riflessi CD 26, metà); puoi farla scoppiare fino a 5 round dopo | **1d4+1 PFU** a un reparto |
@@ -373,10 +378,11 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 
 > **Contro orchi e goblinoidi** aggiungi **+1** a colpire ai tiri di arma di questa carta; nel gesto **Combattere** della battaglia il +1 non si aggiunge.
 
+<!-- colonne: 1.5 1.3 3 1.2 -->
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
 | **Attacco base** | sempre | +23/+18/+13, danni 1d10+10 (×3 sul critico) | Combattere +23 |
-| **Attacco Poderoso** | prima di tirare | togli 4 a colpire e aggiungi 8 ai danni (regola PF1e della scheda canone): **+19/+14/+9**, danni **1d10+18** | no |
+| **Attacco Poderoso** | prima di tirare | togli 4 a colpire e aggiungi 8 ai danni (regola PF1e): **+19/+14/+9**, danni **1d10+18** | no |
 | **Sfida** | 4 volte al giorno, azione veloce | scegli un nemico: contro di lui fai **+18** danni in mischia (12 della sfida, 6 del bonus della classe preferita), e i tuoi alleati hanno **+4** a colpirlo finché lo minacci; finché resta vicino a te, lui ha **−2** alla CA contro gli attacchi degli altri. Tu hai **−2** alla CA contro tutti tranne lui | sì, nel duello del gesto **Sfidare** |
 | **Stendardo** | finché si vede | gli alleati entro 18 m hanno **+3** ai TS contro la paura e **+2** a colpire in carica | è già dentro il gesto Comandare |
 | **Tattico** | 3 volte al giorno, azione veloce | per 9 round gli alleati entro 9 m che ti vedono e ti sentono hanno un talento di squadra a tua scelta: **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, **+2** alla DMC, +4 se chi tenta la manovra è più grande di te e dell'alleato) | no: dura meno di un round di battaglia |

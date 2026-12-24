@@ -96,5 +96,27 @@ class TestOccorrenza(unittest.TestCase):
             self.estrai(self.md, ["testa:Scalare lo scontro@3"])
 
 
+
+class TestTitoloNudo(unittest.TestCase):
+    """`titolo-nudo:X` stampa la sezione senza «X» in testa al titolo."""
+
+    def test_la_sigla_sparisce_dal_titolo_e_il_testo_resta(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "m.md"
+            f.write_text("### HANDOUT 2 — DARA, *Morte*\nHANDOUT 2 — nel testo.\n", encoding="utf-8")
+            md = leggi_per_la_stampa(f, {}, ["titolo-nudo:HANDOUT 2 —"])
+        self.assertIn("### DARA, *Morte*", md)
+        self.assertIn("HANDOUT 2 — nel testo.", md)
+
+
+class TestPesiDelleColonne(unittest.TestCase):
+    def test_la_direttiva_da_le_larghezze_alla_tabella_che_segue(self):
+        import export_booklet_typst as ex
+        md = ("<!-- colonne: 1.4 1 3 1.2 -->\n| a | b | c | d |\n|---|---|---|---|\n| 1 | 2 | 3 | 4 |\n\n"
+              "| a | b |\n|---|---|\n| 1 | 2 |\n")
+        typ = ex.md_to_typ(md)
+        self.assertEqual(typ.count("pesi: (1.4fr, 1fr, 3fr, 1.2fr)"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

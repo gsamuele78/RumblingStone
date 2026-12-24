@@ -824,6 +824,7 @@ def estrai_sezioni(md: str, voci: "list[str]", radice: "Path | None" = None) -> 
     (ARC-08, stampa). Un file mancante ferma la stampa.
     `senza-immagini:Titolo` stampa la sezione senza le sue figure (le mappe
     già accanto alla scena) e senza i salti pagina che le separavano.
+    `titolo-nudo:HANDOUT 2 —` stampa la sezione senza quella sigla nel titolo.
 
     >>> md = "# M\\n## §1 — A\\nuno\\n### Dett\\nd\\n## §2 — B\\n```\\n# non è un titolo\\n```\\n## §3 — C\\ntre\\n"
     >>> print(estrai_sezioni(md, ["§3", "§1"]), end="")
@@ -873,6 +874,9 @@ def estrai_sezioni(md: str, voci: "list[str]", radice: "Path | None" = None) -> 
         muta = voce.startswith("senza-immagini:")
         if muta:
             voce = voce[len("senza-immagini:"):]
+        nuda = voce.startswith("titolo-nudo:")
+        if nuda:
+            voce = voce[len("titolo-nudo:"):]
         solo_testa = voce.startswith("testa:")
         testo_voce, occ = voce, None
         m_occ = re.match(r"^(.*)@(\d+)$", voce)
@@ -898,6 +902,8 @@ def estrai_sezioni(md: str, voci: "list[str]", radice: "Path | None" = None) -> 
             pezzo = "".join(f"<!-- {n} -->\n" for n in aperti) + pezzo
         if muta:
             pezzo = _FIGURA_SOLA.sub("", pezzo)
+        if nuda:                       # la sigla serve a chi scrive, non a chi legge
+            pezzo = re.sub(r"(?m)^(#{1,6} )" + re.escape(voce) + r"[ \t]*", r"\1", pezzo, count=1)
         pezzi.append(_bilancia_marche(pezzo))
     return "\n".join(pezzi)
 

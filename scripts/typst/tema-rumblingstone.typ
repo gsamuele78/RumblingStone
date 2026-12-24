@@ -930,7 +930,7 @@
 // `titolo`: il titolo (o i titoli) di una tabella che chiude il capitolo.
 // Lasciato nel flusso, un float in cima alla pagina ci finisce sopra: viaggia
 // con la tabella, al posto della riga di `sezione` (R-348).
-#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, ..celle) = {
+#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, pesi: none, ..celle) = {
   // `misurata` è la griglia tutta giustificata: decide se la tabella scavalca.
   // `griglia` è quella che si stampa, con la prima colonna (i nomi, in celle
   // strette) a bandiera, perché la giustificazione ci apriva buchi (R-348).
@@ -938,7 +938,7 @@
   // tutta pagina (da 1430 a 1445 pagine sui 22 booklet). La sillabazione resta,
   // sennò una parola lunga esce dalla cella.
   let misurata = table(
-    columns: n,
+    columns: if pesi == none { n } else { pesi },
     stroke: none,
     inset: (x: 6pt, y: 4.5pt),
     fill: (_, row) => if row == 0 { seppia.lighten(60%) }

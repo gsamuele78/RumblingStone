@@ -459,7 +459,7 @@ _COMMENTO = re.compile(r"<!--.*?-->", re.S)
 #: il salto di pagina scritto in HTML: in stampa è un salto, non testo
 _SALTO_HTML = re.compile(
     r'^<div style="page-break-(?:before|after):\s*always;?"></div>[ \t]*$', re.M)
-_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|indice-mappe|tabella:\s*(?:larga|colonna))\s*-->")
+_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna))\s*-->")
 
 # Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco preformattato)
 # che va a capo non è più una mappa: è una fila di simboli. Nel volume della
@@ -685,7 +685,11 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
                 # vale per la prima tabella che segue: `larga` la fa scavalcare
                 # le due colonne, `colonna` la tiene dentro anche se la misura
                 # direbbe il contrario
+                pesi_tabella: list[str] = []
                 forza_tabella = "true" if d.group(1).endswith("larga") else "false"
+            elif d.group(1).startswith("colonne"):
+                # larghezze relative per la prima tabella che segue
+                pesi_tabella = [x + "fr" for x in d.group(1).split(":", 1)[1].split()]
             elif d.group(1) == "indice-mappe":
                 out.append("#indice-mappe()")
             elif d.group(1) == "nuova-pagina":
@@ -768,6 +772,9 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             forza_tabella = None
             titoli = [] if aperte else _titoli_della_tabella(out, righe, i)
             testa_typ = f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}"
+            if len(pesi_tabella) == n:
+                testa_typ += f" pesi: ({', '.join(pesi_tabella)}),"
+            pesi_tabella = []
             if titoli:
                 # il titolo va con la tabella, che può salire in cima alla pagina
                 out += [testa_typ + presenta + " titolo: [", *titoli, "],"]
