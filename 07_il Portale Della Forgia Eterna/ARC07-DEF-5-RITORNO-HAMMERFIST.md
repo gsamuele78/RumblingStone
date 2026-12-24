@@ -473,6 +473,8 @@ lo trovano.*
 
 **In scena** — Dove: la caverna — Chi: Re Thorek · Madre Superiora Dagmar Forgiapietra · i novanta nani · gli orchi e il loro capo
 
+**Quote:** caverna alta 40 m · altare **+3 m** (si sale con Scalare **CD 15** in un round), piattaforme laterali **+1,5 m** · salto dall'altare **1d6**, o niente con Saltare o Acrobazia **CD 15**
+
 I PG compaiono sull'altare nell'istante in cui le porte di mithral cedono, e la
 loro luce mette in fuga gli orchi.
 

@@ -242,7 +242,7 @@ def _out(repo: Path, *args: str) -> str:
 
 
 def _esiste(repo: Path, ref: str) -> bool:
-    return _git(repo, "rev-parse", "--verify", "--quiet", ref + "^{commit}",
+    return _git(repo, "rev-parse", "--verify", "--quiet", "--end-of-options", ref + "^{commit}",
                 check=False).returncode == 0
 
 
@@ -709,6 +709,12 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--prima", default="ORIG_HEAD", help="con --dopo-merge: il ramo prima del merge")
     ap.add_argument("--main", help="con --dopo-merge: il main fuso (default <remoto>/main)")
     a = ap.parse_args(argv)
+    # «git fetch <remoto>» accetta anche un URL o un «ext::comando»: solo un nome già configurato
+    remoti = _git(a.repo, "remote", check=False).stdout.split()
+    if a.remoto != ap.get_default("remoto") and a.remoto not in remoti:
+        print(f"sincronia_giocato: remoto sconosciuto «{a.remoto}» (noti: {', '.join(remoti) or 'nessuno'})",
+              file=sys.stderr)
+        return 2
     try:
         errore = aggiorna(a.repo, a.registro, a.remoto) if a.aggiorna else None
         if a.dopo_merge:
