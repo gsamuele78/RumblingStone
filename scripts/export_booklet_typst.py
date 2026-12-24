@@ -456,7 +456,10 @@ _IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 # sta in mezzo su pagine A4 a una colonna (appendici, statistiche, mappe), e
 # `<!-- nuova-pagina -->` va a capo pagina. Ogni altro commento si butta.
 _COMMENTO = re.compile(r"<!--.*?-->", re.S)
-_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|tabella:\s*(?:larga|colonna))\s*-->")
+#: il salto di pagina scritto in HTML: in stampa è un salto, non testo
+_SALTO_HTML = re.compile(
+    r'^<div style="page-break-(?:before|after):\s*always;?"></div>[ \t]*$', re.M)
+_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna))\s*-->")
 
 # Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco preformattato)
 # che va a capo non è più una mappa: è una fila di simboli. Nel volume della
@@ -628,6 +631,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
     # stampava letterali («<!-- … -->» in mezzo alla pagina). Restano solo le
     # direttive d'impaginazione, che diventano pagine a una colonna.
     md = _COMMENTO.sub(lambda m: m.group(0) if _DIRETTIVA.fullmatch(m.group(0)) else "", md)
+    md = _SALTO_HTML.sub("<!-- nuova-pagina -->", md)
     righe = _spoglia_homebrewery(md.split("\n"))
     primo_paragrafo = None
     paragrafi: set[int] = set()           # dove stanno in `out` i paragrafi veri
@@ -640,6 +644,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
     # livello o superiore, cioè quando finisce la sezione della mappa.
     auto: int | None = None
     forza_tabella: str | None = None
+    pesi_tabella: list[str] = []
     presenta = ""                  # la riga che presenta la tabella che viene
     i = 0
 
@@ -682,6 +687,11 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
                 # le due colonne, `colonna` la tiene dentro anche se la misura
                 # direbbe il contrario
                 forza_tabella = "true" if d.group(1).endswith("larga") else "false"
+            elif d.group(1).startswith("colonne"):
+                # larghezze relative per la prima tabella che segue
+                pesi_tabella = [x + "fr" for x in d.group(1).split(":", 1)[1].split()]
+            elif d.group(1) == "indice-mappe":
+                out.append("#indice-mappe()")
             elif d.group(1) == "nuova-pagina":
                 out.append("#pagebreak(weak: true)")
             elif d.group(1) == "/pagina":
@@ -762,6 +772,12 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             forza_tabella = None
             titoli = [] if aperte else _titoli_della_tabella(out, righe, i)
             testa_typ = f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}"
+            if pesi_tabella and len(pesi_tabella) != n:
+                print(f"  ⚠ colonne: {len(pesi_tabella)} pesi per una tabella di {n} colonne, ignorati",
+                      file=sys.stderr)
+            if len(pesi_tabella) == n:
+                testa_typ += f" pesi: ({', '.join(pesi_tabella)}),"
+            pesi_tabella = []
             if titoli:
                 # il titolo va con la tabella, che può salire in cima alla pagina
                 out += [testa_typ + presenta + " titolo: [", *titoli, "],"]

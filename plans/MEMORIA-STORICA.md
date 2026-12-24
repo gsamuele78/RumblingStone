@@ -45,7 +45,7 @@ Tre regole (ADR-0127, ADR-0137, ADR-0138):
 
 - **A fine di ogni blocco di lavoro che non finisce in una PR** (scelta su
   card, dato verificato, file solo nella cartella condivisa, thread che si
-  risolve) il thread scrive la voce, con la testa `### MS-0607 · data · titolo`,
+  risolve) il thread scrive la voce, con la testa `### MS-???? · data · titolo`,
   nel suo file della coda `/mnt/project-files/memoria-storica-coda/`.
   `python3 scripts/memoria_coda.py DIR --thread "Titolo"` esce 1 se manca;
   `--piega` la porta qui col numero e col campo `Coda`. Una voce piegata non
@@ -7526,8 +7526,21 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** verifica_copie_pregen: 7 personaggi coincidono; controlla_marche contro main: nessuna.
 - **Questioni aperte:** un verificatore senza sistema, LI e Boost log nel mandato produce falsi positivi: vanno messi nel mandato.
 
+### MS-0607 · 2026-12-24 · ARC-08: schede e handout da stampa, e le voci nuove di `sezioni`
 
-### MS-0607 · 2026-12-24 · Battaglia campale ARC-08: libretto dei giocatori, scaramuccia di prova e simulatore
+- **Data:** 2026-12-24
+- **PR:** —
+- **ADR:** ADR-0070
+- **Nodo:** —
+- **Temi:** arc08 stampa booklet manifest sezioni inserisci indice-mappe pregen schede serate mappe
+- **Origine:** Jfs, 24/12: l'arco 08 va stampato per la settimana del 6 gennaio. Il gruppo ha già giocato il salto e scelto i pregen: ai giocatori va prima della serata la scheda corretta, col libretto della campale quando è pronto. I giocatori criticano l'italiano che sa di inglese tradotto: va misurato e ridotto.
+- **Testo:** sette manifest in `08_La Battaglia Di Hammerfist/homebrew/`: quattro volumetti per giocatore, eroi del DM, sei schede insieme, handout. Leggono ARC08-15 con `sezioni`, senza copie. `sezioni` acquista `inserisci:`, `Titolo@N`, `senza-immagini:` e `titolo-nudo:`; `<!-- colonne: … -->` pesa le colonne della tabella che segue; la direttiva `<!-- indice-mappe -->` elenca le figure con la pagina; il `<div style="page-break…">` diventa un salto di pagina. Il censimento delle schede (`misura_statblocchi_booklet`) non conta più le righe delle tabelle che cominciano con «Potere» o «Incantesimo».
+- **Decisioni:** le serate 1 e 2 (due manifest, i fogli serata e le mappe accanto alla scena) escono da questa PR e vanno in una a parte dopo la prova della campale del 6 gennaio (indicazione del coordinatore). Il layout «schede» non è adottato: vuole dati strutturati che ARC08-15 non ha. Gli handout 0 e 6 restano fuori dal volume dei giocatori perché anticipano il finale.
+- **Misura:** schede insieme 16 pagine, eroi del DM 6, volumetti da 2 a 3, handout 1. `validate_booklets --stampa`: verde sui sette. `misura_stampa --tutti --check`: 29 booklet, nessuno sopra i tetti. Nessun testo sotto 7 pt e niente fuori margine. Fogli letti dal coordinatore: corretti il settore di Yrsa (per esteso), la marca di fonte privata, «scheda canone», le colonne dei poteri, la sigla «HANDOUT» nel titolo.
+- **Questioni aperte:** il nodo del piano è da proporre; il gate d'uscita non è passato (v0.1-prova nel colophon). Per la PR delle serate, misurato sulla prova locale: serate di 56 e 88 pagine, 3 rilievi d'apparato ciascuna da ARC08-03 (li corregge la PR di MS-0605); `### Scalare lo scontro` di DEF-2 non stava in nessuna voce e spariva dalla stampa senza avviso, e nessun controllo lo cerca; la versione da stampa della 2A approvata non è stata trovata; la legenda della H3-1 occupa tre pagine semivuote; la testatina di pagina 1 esce dal margine; la frase di DEF-1 «Sotto c'è la mappa del pendio» non vale con le mappe spostate.
+
+
+### MS-0610 · 2026-12-24 · Battaglia campale ARC-08: libretto dei giocatori, scaramuccia di prova e simulatore
 
 - **Data:** 2026-12-24
 - **PR:** —
@@ -7538,5 +7551,6 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `ARC08-18` riscritto; fogli `ARC08-05`, `06`, `07` per la scaramuccia al ponte; simulatore in `plans/esperimenti/battaglia-campale-2026-12-24/`. Ai lettori simulati i punti oscuri del libretto sono scesi da 4/4/11 a 0/0/0 in tre giri; nella scaramuccia, al terzo giro, due lettori su tre senza punti oscuri e il terzo uno solo, poi chiuso. Sono letture simulate, non il tavolo. I numeri dei giudici a freddo sul testo di partenza: giocatori 6/10, DM 4/10.
 - **Decisioni:** di Jfs: 2 urgenze al giorno, una da due eroi, orda che reagisce, orsi e fumo, tutorial a gradini, pausa col foglio perdite, «Comandare non due round di fila», finale fisso con perdite possibili, libretto ai giocatori prima del DM (card «Sì, si parte»); il sorvolo di Fauci colpisce un solo reparto di balestrieri; l'eroe del settore caduto continua altrove; un solo modo di gioco per tutto il gruppo, di norma B; la tabella «Chi difende cosa» segue lo schema originale, con chi muove e i sostituti. Del thread, reversibili: Yrsa al Cancello, duello col comandante al primo dei due round dell'urgenza, con la retroguardia nemmeno 0 PFU costa morale, soglia della scaramuccia a 18. Del coordinatore, regole di prova e non canone: 2 PFU senza tiro ed eroe ferito senza 3d6.
 - **Misura:** 62 test del simulatore verdi, ora lanciati anche dalla CI. INFERRED aperti da 107 a 118 (baseline aggiornata); box read-aloud da 609 a 614. Regole di partenza, senza brecce nei giorni 1-2: 73% giocando bene, 19% a caso. Scaramuccia, vittorie simulate 74/80/86% con scelte buone al 50/60/70. Durata dei round stimata 40-95 minuti se si tira tutti insieme. Il gesto di Muro di Pietra, reso come gesto vero, porta il terzo giorno solo da 43,4±1,4 a 41,7±1,1; la «terza voce» di Nala è contro il canone (il Coro vuole tre Cantitrici) ed è diventata Ispirare Competenza su Sigrun.
-- **Questioni aperte:** `ARC08-DEF-1` dice ancora che i giocatori non hanno il libretto e spiega le regole a pezzi; `ARC08-19` ha ancora la domanda sul sorvolo, già decisa; `ARC08-DEF-2` dice che Dara non è mai del DM, la tabella e DEF-1 dicono che la muove il DM se nessuno la gioca. Mancano il booklet del DM, il foglio perdite del DM, la mappa disegnata della scaramuccia e la prova al tavolo. Il secondo e il terzo giorno restano fuori soglia nella taratura; `urgenze.py` risolve il comandante col solo invio, il libretto chiede il duello.
+- **Seconda parte della giornata:** battaglia media (`ARC08-08`, `09`) col duello su canale, pedana e carico; booklet del DM `ARC08-19`; fascicoli brevi generati da `fascicoli.py` (scaramuccia 8 e 3 pagine, battaglia media 10 e 4). Col duello vero il terzo giorno ha danno serio 45-48% contro un obiettivo di 10-40: per la prova valgono morale 2 e i due gesti, regola di prova.
+- **Questioni aperte:** se il presagio di Dara tolga agli orchi il +1 AU e il −2 DU (consigliato sì); le varianti del duello con Grimjaw, dopo il 6/1; in `battaglia media` Harbek supera la fascia (82% con la fune) e il duello in coppia si vince fra 88 e 100%. Manca la prova al tavolo.
 - **Rimandi:** nodi R-364..R-374; dipendenza da R-264 (schede dei pregen).

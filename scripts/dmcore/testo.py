@@ -805,7 +805,11 @@ def _con_la_pagina(righe: "list[str]", inizio: int, fine: int) -> str:
     return "".join(tenute).rstrip("\n") + "\n"
 
 
-def estrai_sezioni(md: str, voci: "list[str]") -> str:
+#: una figura sola sulla riga, o il salto di pagina che la separa dalla seguente
+_FIGURA_SOLA = re.compile(r"^(?:!\[[^\n]*\]\([^\n]*\)|<!--\s*nuova-pagina\s*-->)[ \t]*\n", re.M)
+
+
+def estrai_sezioni(md: str, voci: "list[str]", radice: "Path | None" = None) -> str:
     """Solo le sezioni del master che il volume chiede, nell'ordine chiesto.
 
     Ogni voce è l'inizio del testo di un titolo markdown (senza i `#`, senza
@@ -814,6 +818,13 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
     titoli. Una voce che non trova il suo titolo, o ne trova due, ferma la
     stampa: un capitolo con un pezzo mancante non deve uscire in silenzio.
     `testa:§2` prende solo il testo del titolo fino al primo sottotitolo.
+    `Titolo@2` prende la seconda occorrenza di un titolo che torna uguale.
+    `inserisci:percorso` mette nel punto della lista il file indicato, relativo a
+    `radice` (la cartella del master): una mappa accanto alla scena in cui si gioca
+    (ARC-08, stampa). Un file mancante ferma la stampa.
+    `senza-immagini:Titolo` stampa la sezione senza le sue figure (le mappe
+    già accanto alla scena) e senza i salti pagina che le separavano.
+    `titolo-nudo:HANDOUT 2 —` stampa la sezione senza quella sigla nel titolo.
 
     >>> md = "# M\\n## §1 — A\\nuno\\n### Dett\\nd\\n## §2 — B\\n```\\n# non è un titolo\\n```\\n## §3 — C\\ntre\\n"
     >>> print(estrai_sezioni(md, ["§3", "§1"]), end="")
@@ -855,11 +866,30 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
             titoli.append((i, len(m.group(1)), _normale(m.group(2))))
     pezzi = []
     for voce in voci:
+        if voce.startswith("inserisci:"):
+            if radice is None:
+                raise ValueError(f"inserisci senza cartella di riferimento: {voce!r}")
+            pezzi.append((radice / voce[len("inserisci:"):]).read_text(encoding="utf-8").rstrip("\n") + "\n")
+            continue
+        muta = voce.startswith("senza-immagini:")
+        if muta:
+            voce = voce[len("senza-immagini:"):]
+        nuda = voce.startswith("titolo-nudo:")
+        if nuda:
+            voce = voce[len("titolo-nudo:"):]
         solo_testa = voce.startswith("testa:")
-        v = _normale(voce[len("testa:"):] if solo_testa else voce)
+        testo_voce, occ = voce, None
+        m_occ = re.match(r"^(.*)@(\d+)$", voce)
+        if m_occ:                      # «Titolo@2»: la seconda occorrenza uguale
+            testo_voce, occ = m_occ.group(1), int(m_occ.group(2))
+        v = _normale(testo_voce[len("testa:"):] if solo_testa else testo_voce)
         trovati = [k for k, t in enumerate(titoli) if t[2].startswith(v)]
         if not trovati:
             raise ValueError(f"sezione non trovata: {voce!r}")
+        if occ is not None:
+            if not 1 <= occ <= len(trovati):
+                raise ValueError(f"occorrenza fuori range: {voce!r} ({len(trovati)} titoli)")
+            trovati = [trovati[occ - 1]]
         if len(trovati) > 1:
             raise ValueError(f"sezione ambigua: {voce!r} ({len(trovati)} titoli)")
         k = trovati[0]
@@ -870,6 +900,10 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
         aperti = _blocchi_aperti("".join(righe[:inizio]))
         if aperti:
             pezzo = "".join(f"<!-- {n} -->\n" for n in aperti) + pezzo
+        if muta:
+            pezzo = _FIGURA_SOLA.sub("", pezzo)
+        if nuda:                       # la sigla serve a chi scrive, non a chi legge
+            pezzo = re.sub(r"(?m)^(#{1,6} )" + re.escape(testo_voce.removeprefix("testa:")) + r"[ \t]*", r"\1", pezzo, count=1)
         pezzi.append(_bilancia_marche(pezzo))
     return "\n".join(pezzi)
 
@@ -1015,7 +1049,7 @@ def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
     md = f.read_text(encoding="utf-8")
     controlla_blocchi(md, str(f))
     if sezioni:
-        md = estrai_sezioni(md, sezioni)
+        md = estrai_sezioni(md, sezioni, radice=f.parent)
         md = _SENZA_SCHEDA.sub("", md)
         # non in testa al capitolo, che comincia già a pagina nuova
         md = _SCENA_CON_SCHEDA.sub(
