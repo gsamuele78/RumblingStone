@@ -2768,7 +2768,10 @@ Il libretto riprende senza la carta. Il morale ha il **−2** del Re a terra
 «Posizioni tenute» (`ARC08-19` §4: tre quarti o più pieno, da un terzo a tre
 quarti parziale, meno di un terzo fallito).
 
-**Sviluppi.** I bastioni nord coprono la ritirata dall'alto; i settori
+**Sviluppi.** I bastioni nord coprono la ritirata dall'alto. Chi è sul
+camminamento laterale può entrarci da una porta di ferro alla base (2A AD28 e
+CM28), cinque a round in fila; l'ultimo la sbarra, perché da aperta porta al
+cortile interno scavalcando la Porta Interna. Gli altri settori
 scendono per le scale della scarpa, l'ultimo a passare la Porta Interna è
 chi tiene il Cancello. La Porta Interna regge pochi minuti: l'orda la sfonda
 al round 4 della Scena 7.

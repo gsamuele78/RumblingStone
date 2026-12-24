@@ -645,6 +645,8 @@
    ],
    "label": "Balista del Bastione Nord B2 (come nella 2A)"
   },
+  {"type": "🚪", "rect": [7.5, 15.0, 1.5, 1.5], "label": "Porta di ferro dal camminamento laterale alla scala chiusa del bastione B1: durezza 10, 60 pf, Forza CD 28, sbarrata da dentro"},
+  {"type": "🚪", "rect": [99.0, 15.0, 1.5, 1.5], "label": "Porta di ferro dal camminamento laterale alla scala chiusa del bastione B2: durezza 10, 60 pf, Forza CD 28, sbarrata da dentro"},
   {
    "type": "🪨",
    "rect": [

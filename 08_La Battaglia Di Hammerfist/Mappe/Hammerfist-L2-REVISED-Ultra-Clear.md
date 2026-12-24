@@ -35,7 +35,7 @@ spazio di manovra, mai la porta o il muro. Le decisioni del DM sono in
 | Cinta (ovest, est, sud) | spessa 6 m: merlatura 1,5 m + camminamento 4,5 m; alta 12 m | 4 q: AA-AD, CM-CP, righe 70-73 | 2 righe (01-02) |
 | Torre Ovest, Torre Est | 9 × 9 m, alte 20 m; 2 baliste e 10 balestrieri ciascuna | AA-AF e CK-CP, righe 68-73 | N-P e AS-AU |
 | Bastioni sud G1, G2 | 15 × 12 m (80 q), 15 m sul cortile esterno; 40 nani + 2 baliste ciascuno | AW-BF e BK-BT, righe 66-73 | Y-AC e AF-AJ |
-| Bastioni nord B1, B2 | 12 × 12 m (64 q), terrazza a +120 m (20 m sopra il cortile interno), sporgono 6 m dalla cinta contro la roccia; 30 nani + 1 balista. Ci si sale da una scala chiusa nella roccia (🪜 AD26 e CM26, circa 36 m di gradini): 6 round, 3 col doppio movimento `[CANONE — DM 2026-12-22, card «salita ai bastioni nord»]`. B2 è la torre di espansione del 1372: la torre nord del 372 è inglobata nel muro nord del nucleo (BO21, campane in BP21) | W-AD e CM-CT, righe 21-28 | — |
+| Bastioni nord B1, B2 | 12 × 12 m (64 q), terrazza a +120 m (20 m sopra il cortile interno), sporgono 6 m dalla cinta contro la roccia; 30 nani + 1 balista. Ci si sale da una scala chiusa nella roccia (🪜 AD26 e CM26, circa 36 m di gradini): 6 round, 3 col doppio movimento `[CANONE — DM 2026-12-22, card «salita ai bastioni nord»]`. Dal camminamento laterale si entra nella stessa scala per una porta di ferro alla base del bastione (AD28 e CM28): 1 casella, durezza 10, 60 pf, Forza CD 28 per sfondarla, sbarrata da dentro `[CANONE — DM 2026-12-23, «una piccola apertura per far salire anche i nani in ritirata, se ha senso»]`. B2 è la torre di espansione del 1372: la torre nord del 372 è inglobata nel muro nord del nucleo (BO21, campane in BP21) | W-AD e CM-CT, righe 21-28 | — |
 | Cancello principale | luce 6 m, alto 8 m, **200 pf**; androne profondo 4,5 m | BG-BJ riga 73 (androne 70-72) | AD-AE riga 02 |
 | Piattaforma sopra il cancello | 15 m sul cortile esterno (615 m s.l.m.), fra i bastioni G1 e G2: il posto del Re il Giorno 3 | BG-BJ, sopra l'androne | — |
 | Fossato | largo 6 m, profondo 3 m, al piede del muro | W-CT, righe 74-77 | L-AW, righe 03-04 |
@@ -135,7 +135,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 25 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔵 🔵 🔵 🔵 🔵 🔵 🔳 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ 🚪 🚪 ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🟦 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ 🚪 🚪 ⬛ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ 🔳 🔵 🔵 🔵 🔵 🔵 🔵 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 26 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔵 🔵 🔵 🔵 🔵 🔵 🪜 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪜 🔵 🔵 🔵 🔵 🔵 🔵 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 27 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🔳 🔳 🎯 🔳 🔳 🔳 🔳 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏗 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏗 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🔳 🔳 🔳 🔳 🎯 🔳 🔳 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-28 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+28 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🧱 🧱 🧱 🧱 🧱 🧱 🚪 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🚪 🧱 🧱 🧱 🧱 🧱 🧱 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 29 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 30 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🪨 ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 31 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ 🧱 🏰 🏰 🏰 ⬜ ⬜ ⬛ ⬛ ⬛ ⬛ ⬛ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜ 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 🎪 ⬜ ⬜ 🏰 🏰 🏰 🧱 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -230,7 +230,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone W21-AD28 ; Bastione Nord B1: 12 × 12 m, terrazza a +120 m, 30 nani + 1 balista
 @zone CM21-CT28 ; Bastione Nord B2: 12 × 12 m, terrazza a +120 m (la torre di espansione del 1372), 30 nani + 1 balista
 @zone AD26-AD26 ; Scala chiusa nella roccia al bastione B1: 20 m, 6 round (3 col doppio movimento)
+@zone AD28-AD28 ; Porta di ferro dal camminamento alla scala chiusa del bastione B1: durezza 10, 60 pf, Forza CD 28, sbarrata da dentro
 @zone CM26-CM26 ; Scala chiusa nella roccia al bastione B2: 20 m, 6 round (3 col doppio movimento)
+@zone CM28-CM28 ; Porta di ferro dal camminamento alla scala chiusa del bastione B2: durezza 10, 60 pf, Forza CD 28, sbarrata da dentro
 @zone AW66-BF73 ; Bastione Sud G1 (Porta Ovest): 40 nani + 2 baliste
 @zone BK66-BT73 ; Bastione Sud G2: 40 nani + 2 baliste
 @zone BG73-BJ73 ; CANCELLO PRINCIPALE: luce 6 m, alto 8 m, 200 pf; soglia a +80 m sulla piana (600 m s.l.m.)
@@ -709,7 +711,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 
 **Il conto fa 300** (DM, 2026-10-22): 30 unità da 10. Veterani 13 (130, di cui 2 sono le Guardie Reali), balestrieri 8 (80), élite 5 (50), ingegneri 4 (40). Alle postazioni ne stanno 270: le torri 10 ciascuna, i bastioni sud 40, i nord 30, l'élite 50, le Guardie 20, gli ingegneri 40. I 30 che non hanno posto sono la **riserva** nel cortile esterno: il DM la manda dove si apre la breccia, e lì si combatte con quei 30 in più.
 
-**Ordini di ritirata progressiva:** Cortile Esterno → scale della scarpa (AM-BF o BK-CD, righe 43-44) → Porta Interna (BG-BJ, righe 41-42) → Cortile Interno → statua del Re Antenato e tunnel di fuga (BG21, vedi `Hammerfist-L3-REVISED-Ultra-Clear.md` MAPPA H3-1). I bastioni nord coprono la ritirata dall'alto e scendono per ultimi.
+**Ordini di ritirata progressiva:** Cortile Esterno → scale della scarpa (AM-BF o BK-CD, righe 43-44) → Porta Interna (BG-BJ, righe 41-42) → Cortile Interno → statua del Re Antenato e tunnel di fuga (BG21, vedi `Hammerfist-L3-REVISED-Ultra-Clear.md` MAPPA H3-1). I bastioni nord coprono la ritirata dall'alto e scendono per ultimi. Chi è sul camminamento laterale può entrare nel bastione dalla porta di ferro (AD28, CM28), cinque a round in fila, senza passare dalle scale della scarpa; l'ultimo la sbarra.
 
 ---
 
