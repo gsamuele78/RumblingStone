@@ -2803,7 +2803,8 @@ sono quelli della mappa, sei secondi: 18 round di fila indiana contati da
 quando la statua è aperta. La tabella delle fasi conta questi, i round della
 colonna: la fase 1 comincia quando la statua si apre. L'orda arriva coi suoi
 tempi, contati dall'inizio della scena: dal round 2 dalle due scale della scarpa, est e ovest; dal round
-4 dalla Porta Interna, che a quel punto è sfondata (90 pf).
+4 dalla Porta Interna, che a quel punto è sfondata (90 pf); più tardi dalle
+due torrette, a ovest e a est, quando cedono (sotto, «Le torrette»).
 
 **Aprire il tunnel.** La statua si sposta con Forza **CD 20** (Borin) o con
 Conoscenze (storia) o *sapere bardico* **CD 15** (Nala, +10: sa dove
@@ -2819,7 +2820,7 @@ una via da tenere, o resta col Re.
 |---|---|---|
 | **1** (round 1-6) | ~40 orchi per lato dalle scale della scarpa; dal round 4, ~120 dalla Porta Interna | la scala est, la scala ovest, l'arco sud della Porta Interna |
 | **2** (round 7-12) | gli stessi, di più | le stesse tre |
-| **3** (round 13-18) | tutti, contro la bocca del tunnel | una sola: il chokepoint (AI05 sulla H3-1); gli altri dentro con la colonna |
+| **3** (round 13-18) | tutti, contro la bocca del tunnel | il chokepoint (AI05 sulla H3-1), più un lato per ogni torretta caduta (sotto); gli altri dentro con la colonna |
 
 **Come si tiene una via** `[CANONE — DM 2026-10-22]`. Una prova
 per fase per ogni via tenuta da un pregen: d20 + il suo bonus Combattere
@@ -2835,6 +2836,65 @@ alla fine della scena. Dana ha il suo ultimo
 *muro di pietra*: lo lancia se un pregen glielo chiede, e poi entra nel tunnel
 con 20 pf `[CANONE — DM 2026-10-19: arriva al Cuore con 20 pf e un muro
 di pietra]`. Se lo lancia qui, al Cuore non ce l'ha più: il DM lo dice prima.
+
+**I nani ai posti** `[CANONE — DM 2026-12-23: la mappa H3-1 e i due
+balestrieri per torretta, «due come in mappa va bene, questa mappa è perfetta
+con tutte le modifiche fatte»]`. Sono tutti dei 90 della colonna
+`[INFERRED — La provenienza è quella dell'ultima colonna?; base: i segnalini della H3-1 fanno 90, e la Scena 8 ha 60 veterani, 20 balestrieri e dieci di scorta]`.
+
+| Dove (H3-1) | Quanti | Da dove vengono |
+|---|---|---|
+| torretta ovest (D27, F27) e torretta est (BO27, BQ27) | 2 balestrieri ciascuna | dai 20 balestrieri |
+| camminamenti laterali, davanti alle torrette (D24, F24; BO24, BQ24) | 2 soldati per lato | dai 60 veterani |
+| muro della Porta Interna (riga 25, intorno a R e a BA) | 4 balestrieri per lato, che tirano sulle rampe fino al round 4 e poi scendono | dai 20 balestrieri |
+| archi ovest, est e sud | 9, 9 e 20 | dai 60 veterani |
+| nucleo, attorno alla barella | 36 | gli altri 8 balestrieri, gli altri 18 veterani, i dieci della scorta (Scena 8) |
+
+**Le torrette.** Dalle rampe della cinta gli orchi salgono anche lì. La porta
+bassa e quella alta sono di legno rinforzato di ferro, sbarrate da dentro
+`[CANONE — DM 2026-12-23, card «porte delle torrette»]`; il camminamento
+davanti alla bassa è tagliato, e il ponticello non c'è più. Restano di ferro
+le porticine dei bastioni nord (E11 e BP11). I round qui si contano
+dall'inizio della scena, come quelli dell'orda: aperta la statua al round 1 o
+2, l'ultimo della colonna entra al 19 o al 20.
+
+| Chi c'è nella torretta | Quando gli orchi arrivano nel cortile da quel lato |
+|---|---|
+| nessuno | al round **14** |
+| 1 balestriere | **1d6+14** |
+| 2 balestrieri | **1d8+17**, di solito il 22 |
+
+Il DM tira una volta per torretta, di nascosto. Con due balestrieri per parte
+almeno una cede entro il 19 circa 4 volte su 10, entro il 20 circa 6: **i lati reggono
+di sicuro solo se qualcuno ci va**
+`[INFERRED — Il round d'arrivo si tira così, o si usa il 22 fisso?; base: SRD 3.5 per la porta (durezza 5, 20 pf), un orco in furia per volta sulla chiocciola contro nani da CA 17 e 24 pf (ARC08-01), sei round di scale e quattro di camminamento; i nani non feriscono l'orco. Senza furia la mediana è 27]`.
+
+**Un lato caduto è una via in più.** Dal round d'arrivo gli orchi corrono sul
+camminamento e scendono dalla salita interna di quel lato (Z23-AH23 a ovest,
+AM23-AU23 a est). Valgono le regole di «Come si tiene una via», con la CD
+della fase: vuota costa **1d4 nani a round**, chiusa niente. Un pregen può
+tenere il lato anche prima, nella torretta o sul camminamento: finché
+la prova gli riesce gli orchi non arrivano. Se fallisce paga il prezzo della
+via, e quel lato cade al round tirato
+`[INFERRED — Il lato della torretta caduta conta come una via, anche nella fase 3?; base: «Come si tiene una via», DM 2026-10-22; la fase 3 aveva solo il chokepoint, e gli orchi delle torrette arrivano lì]`.
+
+**Richiamarli, e quando.** Dalla torretta al cortile ci vogliono **4 o 5
+round**: porticina, camminamento, salita interna. Per entrare con gli ultimi
+vanno chiamati **entro il round 14**. Chi li chiama lascia il lato vuoto: gli
+orchi arrivano quattro round dopo che la torretta si è svuotata, e mai prima del 14: chiamando al 14, arrivano al 18. Chi non li chiama tiene il lato, e perde
+i quattro che ci sono, due balestrieri e due soldati: il tunnel si chiude
+senza di loro, e nel Registro contano fra i caduti. Vale anche per un pregen,
+che però sceglie da solo
+`[INFERRED — Chi non è richiamato in tempo resta indietro?; proposta per il DM; base: 44 quadretti di camminamento e scale a 12 per round, più l'uscita dalla torretta]`.
+
+**UN BALESTRIERE (dalla feritoia, a chi lo chiama):** *«Ancora uno. Questo sale piano.»*
+
+**L'acido a est.** Una strisciata di 30 × 1,5 m parte dalla pozza in BA17,
+attraversa la tettoia e rompe la merlatura della cinta est (BR23). Chi la
+attraversa prende **1d6** a round; evapora in una decina di minuti. Taglia il
+camminamento fra la torretta est e la porticina BP11: di lì, verso il
+bastione, si passa solo nell'acido
+`[INFERRED — La strisciata è del soffio a linea di Fauci, e vale come le pozze della H3-1?; base: la mappa approvata il 2026-12-23, dove è segnata «proposta»]`.
 
 **Gli esiti** (MAPPA H3-1, stato E): tutti e 90 salvi (Re salvo); 80-89 (dieci
 lasciati alla retroguardia); meno di 80, e il rischio che la colonna si
